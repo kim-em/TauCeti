@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.SupNorm.Basic
 public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Polynomial.CauchyBound
 
+set_option doc.verso true
+
 /-!
 # Root bounds in terms of the coefficient sup norm
 
@@ -19,9 +21,9 @@ Applying this to the reversed polynomial also bounds nonzero roots away from zer
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation* (2019), ch. 3, Exercise 3.1(ii).
+* J.-H. Evertse, _Diophantine Approximation_ (2019), ch. 3, Exercise 3.1(ii).
 
-The root estimate uses Mathlib's `Polynomial.IsRoot.norm_lt_cauchyBound`.
+The root estimate uses Mathlib's {name}`Polynomial.IsRoot.norm_lt_cauchyBound`.
 -/
 
 public section

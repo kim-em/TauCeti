@@ -15,25 +15,28 @@ import TauCeti.MeasureTheory.Integral.AbsRpow
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 
+set_option doc.verso true
+
 /-!
 # Positive smooth test functions for the Yamabe quotient
 
-On a nonempty compact Riemannian manifold of dimension greater than two, the infimum of the
-Yamabe quotient over nonzero `C^n` real functions equals its infimum over strictly positive
-`C^n` functions, for every `n ≥ 1`. More precisely, every strict upper bound for the quotient of a
+On a nonempty compact Riemannian manifold of dimension greater than two, the infimum of the Yamabe
+quotient over nonzero $`C^n` real functions equals its infimum over strictly positive $`C^n`
+functions, for every $`n \ge 1`. More precisely, every strict upper bound for the quotient of a
 signed test function is also realized by a positive test function of the same regularity.
 
-The regularization `v = √(u² + ε)`, for `ε > 0`, decreases the gradient term, while its scalar
-curvature term differs from that of `u` by `ε ∫ Scal`. Its critical mass converges to that of
-`u`. This argument needs no assumption on the sign of scalar curvature and does not require
-regularity of the nodal set of `u`.
+The regularization $`v = \sqrt{u^2 + \varepsilon}`, for $`\varepsilon > 0`, decreases the gradient
+term, while its scalar curvature term differs from that of $`u` by
+$`\varepsilon \int \operatorname{Scal}`. Its critical mass converges to that of $`u`. This argument
+needs no assumption on the sign of scalar curvature and does not require regularity of the nodal set
+of $`u`.
 
-These are statements about `C^n` test functions, not an identification of their infimum with
+These are statements about $`C^n` test functions, not an identification of their infimum with
 an infimum over a weak Sobolev domain.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2.
 -/
 
 public section
@@ -113,8 +116,8 @@ private theorem continuous_regularized_criticalMass (hn : 2 < finrank ℝ E) {u 
     (fun _ ↦ Or.inr (criticalExponent_pos hn).le)
 
 /-- On a compact Riemannian manifold of dimension greater than two, every strict upper bound
-for the Yamabe quotient of a nonzero `C^n` real function, `n ≥ 1`, is realized by a strictly
-positive `C^n` function. No sign condition on scalar curvature is needed. -/
+for the Yamabe quotient of a nonzero $`C^n` real function, $`n \ge 1`, is realized by a strictly
+positive $`C^n` function. No sign condition on scalar curvature is needed. -/
 theorem exists_contMDiff_pos_yamabeQuotient_lt (hn : 2 < finrank ℝ E) {n : ℕ∞ω}
     (hn1 : 1 ≤ n) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) n u) (hu0 : u ≠ 0)
     {c : ℝ} (hc : yamabeQuotient I u < c) :
@@ -159,8 +162,8 @@ theorem exists_contMDiff_pos_yamabeQuotient_lt (hn : 2 < finrank ℝ E) {n : ℕ
       (Real.rpow_nonneg (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _) _)
 
 /-- On a nonempty compact Riemannian manifold of dimension greater than two, the infimum of the
-Yamabe quotient over positive `C^n` functions is its infimum over all nonzero `C^n` real functions,
-for every `n ≥ 1`. -/
+Yamabe quotient over positive $`C^n` functions is its infimum over all nonzero $`C^n` real
+functions, for every $`n \ge 1`. -/
 theorem sInf_yamabeQuotient_pos_eq [Nonempty M] (hn : 2 < finrank ℝ E) {n : ℕ∞ω}
     (hn1 : 1 ≤ n) :
     sInf (yamabeQuotient I '' {u : M → ℝ | ContMDiff I 𝓘(ℝ) n u ∧ ∀ x, 0 < u x}) =

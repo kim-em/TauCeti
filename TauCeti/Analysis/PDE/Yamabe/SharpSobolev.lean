@@ -20,28 +20,32 @@ import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.SchwarzRearrangement.PolyaSzego
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp Euclidean Sobolev inequality
 
-For a finite-dimensional real inner product space `E` of dimension `n > 2` with Lebesgue measure,
-let `aₙ = 4 (n - 1) / (n - 2)` (`TauCeti.Yamabe.conformalCoefficient`),
-`pₙ = 2 n / (n - 2)` (`TauCeti.Yamabe.criticalExponent`), and
-`Y(Sⁿ) = n (n - 1) |Sⁿ| ^ (2 / n)` (`TauCeti.Yamabe.sphereYamabeConstant`).
+For a finite-dimensional real inner product space $`E` of dimension $`n > 2` with Lebesgue measure,
+let $`a_n = 4 (n - 1) / (n - 2)` ({name}`TauCeti.Yamabe.conformalCoefficient`),
+$`p_n = 2 n / (n - 2)` ({name}`TauCeti.Yamabe.criticalExponent`), and
+$`Y(S^n) = n (n - 1) |S^n|^{2 / n}` ({name}`TauCeti.Yamabe.sphereYamabeConstant`).
 
 This file establishes the sharp Euclidean Sobolev inequality
-`Y(Sⁿ) (∫ |u| ^ pₙ) ^ (2 / pₙ) ≤ aₙ ∫ ‖du‖²` for:
+$`Y(S^n) \left(\int |u|^{p_n}\right)^{2 / p_n} \le a_n \int \|du\|^2` for:
 * compactly supported Lipschitz functions
-  (`sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral_of_lipschitzWith`);
-* compactly supported `C¹` functions
-  (`sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral`);
-* elements of `D1p0 volume ⊤ 2`, in both norm and integral form, together with sharpness on
-  `D1p0 volume ⊤ 2` and `C_c^∞(E)`.
+  ({forward (full := TauCeti.Yamabe.sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral_of_lipschitzWith)}`sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral_of_lipschitzWith`);
+* compactly supported $`C^1` functions
+  ({forward (full := TauCeti.Yamabe.sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral)}`sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral`);
+* elements of $`\operatorname{D1p0}(\operatorname{volume}, \top, 2)`, in both norm and integral
+  form, together with sharpness on $`\operatorname{D1p0}(\operatorname{volume}, \top, 2)` and
+  $`C_c^{\infty}(E)`.
 
 ## References
 
-* T. Aubin, *Problèmes isopérimétriques et espaces de Sobolev*, J. Differential Geom. 11 (1976).
-* G. Talenti, *Best constant in Sobolev inequality*, Ann. Mat. Pura Appl. 110 (1976), 353–372.
+* T. Aubin, _Problèmes isopérimétriques et espaces de Sobolev_, J. Differential Geom. 11 (1976).
+* G. Talenti, _Best constant in Sobolev inequality_, Ann. Mat. Pura Appl. 110 (1976), 353–372.
 * D. Cordero-Erausquin, B. Nazaret, C. Villani, *A mass-transportation approach to sharp Sobolev and
   Gagliardo–Nirenberg inequalities*, Adv. Math. 182 (2004), 307–332.
 -/
@@ -170,7 +174,7 @@ private theorem radial_sharp_sobolev (hn : 2 < finrank ℝ E) {K : ℝ≥0} {v :
   refine le_of_mul_le_mul_right ?_ (div_pos hS_pos hM_rpow)
   rwa [hcancel]
 
-/-- **The sharp Euclidean Sobolev inequality for compactly supported Lipschitz functions.** -/
+/-- *The sharp Euclidean Sobolev inequality for compactly supported Lipschitz functions.* -/
 theorem sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral_of_lipschitzWith
     (hn : 2 < finrank ℝ E) {K : ℝ≥0} {u : E → ℝ} (hu : LipschitzWith K u)
     (hsupp : HasCompactSupport u) :
@@ -218,7 +222,7 @@ theorem sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral_of_li
   exact (radial_sharp_sobolev hn hv_lip hv_supp (fun _ ↦ ENNReal.toReal_nonneg)
     hv_anti hR hvR).trans (mul_le_mul_of_nonneg_left hps (conformalCoefficient_pos hn).le)
 
-/-- **The sharp Euclidean Sobolev inequality for compactly supported `C¹` functions.** -/
+/-- *The sharp Euclidean Sobolev inequality for compactly supported $`C^1` functions.* -/
 theorem sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral
     (hn : 2 < finrank ℝ E) {u : E → ℝ} (hu : ContDiff ℝ 1 u) (hsupp : HasCompactSupport u) :
     sphereYamabeConstant (finrank ℝ E) *
@@ -240,7 +244,7 @@ private theorem norm_lp_criticalExponent_sq (hn : 2 < finrank ℝ E)
   rw [hLp, ← Real.rpow_mul (Lp.norm_def w ▸ ENNReal.toReal_nonneg),
     mul_div_cancel₀ _ hpₙ.ne', Real.rpow_two]
 
-/-- **The sharp Euclidean Sobolev inequality on `D^{1,2}_0(E)`**, in norm form. -/
+/-- *The sharp Euclidean Sobolev inequality on $`D^{1,2}_0(E)`*, in norm form. -/
 theorem sphereYamabeConstant_mul_norm_sobolevEmbeddingL_sq_le_conformalCoefficient_mul_norm_sq
     (hn : 2 < finrank ℝ E) (u : D1p0 volume (⊤ : Opens E) 2) :
     sphereYamabeConstant (finrank ℝ E) *
@@ -270,7 +274,7 @@ theorem sphereYamabeConstant_mul_norm_sobolevEmbeddingL_sq_le_conformalCoefficie
   exact sphereYamabeConstant_mul_rpow_le_conformalCoefficient_mul_integral hn
     (φ.contDiff.of_le (by simp)) φ.hasCompactSupport
 
-/-- **The sharp Euclidean Sobolev inequality on `D^{1,2}_0(E)`**, in integral form. -/
+/-- *The sharp Euclidean Sobolev inequality on $`D^{1,2}_0(E)`*, in integral form. -/
 theorem sphereYamabeConstant_mul_rpow_sobolevEmbeddingL_le_conformalCoefficient_mul_integral
     (hn : 2 < finrank ℝ E) (u : D1p0 volume (⊤ : Opens E) 2) :
     sphereYamabeConstant (finrank ℝ E) *
@@ -285,8 +289,9 @@ theorem sphereYamabeConstant_mul_rpow_sobolevEmbeddingL_le_conformalCoefficient_
   rw [← norm_lp_criticalExponent_sq hn, hsq]
   exact sphereYamabeConstant_mul_norm_sobolevEmbeddingL_sq_le_conformalCoefficient_mul_norm_sq hn u
 
-/-- **Sharpness on `D^{1,2}_0(E)`**: `Y(Sⁿ)` is the least value of the Euclidean Sobolev quotient
-on nonzero elements of `D1p0 volume ⊤ 2`, attained by the Aubin–Talenti bubbles. -/
+/-- *Sharpness on $`D^{1,2}_0(E)`*: $`Y(S^n)` is the least value of the Euclidean Sobolev quotient
+on nonzero elements of {lean}`D1p0 volume (⊤ : Opens E) 2`, attained by the Aubin–Talenti bubbles.
+-/
 theorem isLeast_image_conformalCoefficient_mul_norm_sq_div (hn : 2 < finrank ℝ E) :
     IsLeast
       ((fun u : D1p0 volume (⊤ : Opens E) 2 ↦
@@ -325,8 +330,8 @@ theorem isLeast_image_conformalCoefficient_mul_norm_sq_div (hn : 2 < finrank ℝ
     exact (le_div_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr hemb_ne))).2
       (sphereYamabeConstant_mul_norm_sobolevEmbeddingL_sq_le_conformalCoefficient_mul_norm_sq hn u)
 
-/-- **Sharpness on `C_c^∞(E)`**: `Y(Sⁿ)` is the greatest lower bound of the Euclidean Sobolev
-quotient on smooth compactly supported functions with positive critical mass. -/
+/-- *Sharpness on $`C_c^{\infty}(E)`*: $`Y(S^n)` is the greatest lower bound of the Euclidean
+Sobolev quotient on smooth compactly supported functions with positive critical mass. -/
 theorem isGLB_image_conformalCoefficient_mul_integral_div (hn : 2 < finrank ℝ E) :
     IsGLB
       ((fun u : E → ℝ ↦

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.Puiseux.Nonmonic.Basic
 public import TauCeti.Analysis.Polynomial.Puiseux.Laurent.Basic
 import TauCeti.Analysis.Analytic.Laurent.Global
 
+set_option doc.verso true
+
 /-!
 # Construction of nonmonic Puiseux Laurent factorizations
 
@@ -20,11 +22,12 @@ Both the integer exponents and the analytic units are global throughout the simp
 and their pole orders are bounded by the substituted leading-coefficient exponent. Degree drops
 and nullified fibers on the hyperplane are allowed.
 
-The construction joins `exists_analyticOnNhd_nonmonic_powerSubstitution`, which constructs
-roots and removes their poles, with `TauCeti.exists_root_eq_zpow_mul_unit`, which extracts
-unit forms from the analytic roots of integral normalization. Neither a root labelling nor
-a splitting is an input. The trailing-coefficient hypothesis prevents roots from vanishing
-identically or acquiring a parameter-dependent order.
+The construction joins
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_nonmonic_powerSubstitution)}`exists_analyticOnNhd_nonmonic_powerSubstitution`,
+which constructs roots and removes their poles, with {name}`TauCeti.exists_root_eq_zpow_mul_unit`,
+which extracts unit forms from the analytic roots of integral normalization. Neither a root
+labelling nor a splitting is an input. The trailing-coefficient hypothesis prevents roots from
+vanishing identically or acquiring a parameter-dependent order.
 
 ## References
 
@@ -42,13 +45,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {U : Set E} [SimplyConnectedSpace U] {F : E × ℂ → ℂ[X]} {d a c : ℕ} {R : ℝ}
   {u v : E × ℂ → ℂ}
 
-/-- **Nonmonic Puiseux Laurent factorization with parameters.** Analytic coefficients,
-constant degree and nonzero discriminant off `y = 0`, and power-times-unit leading and
-constant coefficients suffice to construct a complete distinct splitting after `y = t ^ d!`.
-All roots simultaneously have the form `t ^ e * w` throughout the punctured product, with one
-integer exponent vector `e ≥ -(d! * a)` and one analytic nowhere-zero unit per label on the
-entire product, including `t = 0`.
-The same root labels have analytic extensions after multiplication by `t ^ (d! * a)`.
+/-- *Nonmonic Puiseux Laurent factorization with parameters.* Analytic coefficients,
+constant degree and nonzero discriminant off $`y = 0`, and power-times-unit leading and
+constant coefficients suffice to construct a complete distinct splitting after $`y = t^d!`.
+All roots simultaneously have the form $`t^e \cdot w` throughout the punctured product, with one
+integer exponent vector $`e \ge -(d! \cdot a)` and one analytic nowhere-zero unit per label on the
+entire product, including $`t = 0`.
+The same root labels have analytic extensions after multiplication by $`t^{d! \cdot a}`.
 The original fibers on the hyperplane may drop degree or be zero. Degree zero is included. -/
 theorem exists_analyticOnNhd_nonmonic_laurent
     (hU : IsOpen U) (hR : 0 < R)

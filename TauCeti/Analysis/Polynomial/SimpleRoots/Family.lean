@@ -9,27 +9,31 @@ public import TauCeti.Analysis.Polynomial.SimpleRoots.Basic
 public import TauCeti.Topology.PiCurry.Analytic
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic coordinate changes for families of simple roots
 
-An elementary-symmetric chart on a symmetric power of a surface separates a tuple into the
-points lying in finitely many disjoint coordinate patches. If the multiplicity in patch `i` is
-`m i`, its coordinates form a block `Fin (m i) → 𝕜`; a bijection
-`(Σ i, Fin (m i)) ≃ Fin n` regroups those blocks into the model space `Fin n → 𝕜`.
+An elementary-symmetric chart on a symmetric power of a surface separates a tuple into the points
+lying in finitely many disjoint coordinate patches. If the multiplicity in patch $`i` is $`m(i)`,
+its coordinates form a block $`\operatorname{Fin}(m(i)) \to \Bbbk`; a bijection
+$`\left(\Sigma_i \operatorname{Fin}(m(i))\right) \simeq \operatorname{Fin}(n)` regroups those blocks
+into the model space {forward_lean}`Fin n → 𝕜`.
 
-`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm` proves that changing the surface
+{name}`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm` proves that changing the surface
 coordinate is analytic on one block when its roots are distinct. This file applies that result to
 a finite family of blocks and then conjugates the family by the possibly different source and
 target regroupings. The assembled statement is
-`Sym.analyticAt_piSigmaConstHomeomorph_coeffEquiv_map_coeffEquiv_symm`.
+{forward}`Sym.analyticAt_piSigmaConstHomeomorph_coeffEquiv_map_coeffEquiv_symm`.
 
 Thus the blockwise coordinate-change expression used by elementary-symmetric charts is analytic
 at tuples that are multiplicity-free inside every block. At colliding tuples, the polynomial case
-is `Polynomial.analyticOnNhd_coeffEquiv_map_eval_coeffEquiv_symm` in
-`TauCeti/Analysis/Polynomial/SymmetricPower.lean`. The complex colliding-point case, including
+is {name}`Polynomial.analyticOnNhd_coeffEquiv_map_eval_coeffEquiv_symm` in
+{module}`TauCeti.Analysis.Polynomial.SymmetricPower`. The complex colliding-point case, including
 general holomorphic coordinate changes, is proved separately in
-`TauCeti/Analysis/Polynomial/RootSum/Family.lean`.
+{module -checked}`TauCeti.Analysis.Polynomial.RootSum.Family`.
 
 The statements hold over any complete nontrivially normed algebraically closed field. For complex
 symmetric powers, this is the multiplicity-free assembly step for the complex structure from
@@ -50,11 +54,12 @@ variable {ι : Type*} [Finite ι] {m : ι → ℕ} {n : ℕ}
 
 attribute [local instance] Fintype.ofFinite
 
-/-- **Coordinate changes on a finite family of multiplicity-free root blocks are analytic.**
+/-- *Coordinate changes on a finite family of multiplicity-free root blocks are analytic.*
 
-For each `i`, the coefficient tuple `c₀ i` represents the pairwise distinct roots `z i`. Applying
-`φ i` to those roots and returning to elementary-symmetric coordinates is analytic jointly in
-the family of coefficient blocks, provided `φ i` is analytic at every represented root. -/
+For each $`i`, the coefficient tuple $`c_0 i` represents the pairwise distinct roots $`z(i)`.
+Applying $`\varphi i` to those roots and returning to elementary-symmetric coordinates is analytic
+jointly in the family of coefficient blocks, provided $`\varphi i` is analytic at every represented
+root. -/
 private theorem analyticAt_pi_coeffEquiv_map_coeffEquiv_symm
     {φ : ι → 𝕜 → 𝕜} {c₀ z : ∀ i, Fin (m i) → 𝕜}
     (hz : ∀ i, Function.Injective (z i))
@@ -68,12 +73,12 @@ private theorem analyticAt_pi_coeffEquiv_map_coeffEquiv_symm
     (analyticAt_coeffEquiv_map_coeffEquiv_symm (hz i) (hc₀ i) (hφ i))
     ((ContinuousLinearMap.proj (R := 𝕜) (φ := fun i => Fin (m i) → 𝕜) i).analyticAt c₀)
 
-/-- **A blockwise elementary-symmetric coordinate change is analytic after regrouping.**
+/-- *A blockwise elementary-symmetric coordinate change is analytic after regrouping.*
 
-The bijections `e` and `e'` are the independent choices used to identify the source and target
-families of coefficient blocks with `Fin n → 𝕜`. The transition first undoes `e`, changes the
-underlying coordinate separately on each root block, and then regroups along `e'`. It is analytic
-at every tuple whose roots are pairwise distinct inside each block. -/
+The bijections {lean}`e` and {lean}`e'` are the independent choices used to identify the source and
+target families of coefficient blocks with {lean}`Fin n → 𝕜`. The transition first undoes {lean}`e`,
+changes the underlying coordinate separately on each root block, and then regroups along {lean}`e'`.
+It is analytic at every tuple whose roots are pairwise distinct inside each block. -/
 theorem analyticAt_piSigmaConstHomeomorph_coeffEquiv_map_coeffEquiv_symm
     (e e' : (Σ i, Fin (m i)) ≃ Fin n)
     {φ : ι → 𝕜 → 𝕜} {c₀ z : ∀ i, Fin (m i) → 𝕜}

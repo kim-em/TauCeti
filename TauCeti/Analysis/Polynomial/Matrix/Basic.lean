@@ -12,6 +12,8 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.MvPolynomial.Polynomial
 import Mathlib.RingTheory.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Matrix products and polynomial tests on paths
 
@@ -65,8 +67,8 @@ theorem IsPolynomialPath.matrix_mul [Fintype κ] {M : ℝ → Matrix ι κ ℝ}
     IsPolynomialPath (d + e) (fun t ↦ Function.uncurry (M t * N t)) :=
   ⟨fun ⟨i, j⟩ ↦ (hM.matrix_row i).exists_polynomial_dotProduct (hN.matrix_col j)⟩
 
-/-- Substituting a path of degree at most `d` into a polynomial of total
-degree `k` gives a univariate polynomial of degree at most `k * d`. -/
+/-- Substituting a path of degree at most {lean}`d` into a polynomial of total
+degree $`k` gives a univariate polynomial of degree at most $`k \cdot d`. -/
 theorem IsPolynomialPath.exists_polynomial_mvPolynomial_eval {f : ℝ → ι → ℝ}
     (hf : IsPolynomialPath d f) (P : MvPolynomial ι ℝ) :
     ∃ q : ℝ[X], q.natDegree ≤ P.totalDegree * d ∧

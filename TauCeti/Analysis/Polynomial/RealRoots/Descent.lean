@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Polynomial.Roots
 public import TauCeti.Analysis.Analytic.FiniteFamily
 public import TauCeti.Analysis.Polynomial.Conjugation
 
+set_option doc.verso true
+
 /-!
 # Real descent of finite root labellings
 

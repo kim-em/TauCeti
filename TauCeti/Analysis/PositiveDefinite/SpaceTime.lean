@@ -22,46 +22,53 @@ import TauCeti.Analysis.CompletelyMonotone.Laplace.Kernel
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.PositiveDefinite.CompletelyMonotone
 import TauCeti.Analysis.PositiveDefinite.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Space–time covariance functions
 
-Positive definite functions on space–time `ℝ^d × ℝ`: the Cressie–Huang criterion, the damping
-criterion, and Gneiting's nonseparable space–time covariances.
+Positive definite functions on space–time $`\mathbb{R}^d \times \mathbb{R}`: the Cressie–Huang
+criterion, the damping criterion, and Gneiting's nonseparable space–time covariances.
 
 ## Main results
 
-* `TauCeti.isPositiveDefiniteSub_iff_ae_spatialFourier`: **the Cressie–Huang criterion**, a
-  continuous integrable real `C` is positive definite if and only if, for almost every spatial
-  frequency `ω`, the spatial Fourier transform `u ↦ ∫ e^{−i⟨h, ω⟩} C(h, u) dh` agrees almost
-  everywhere with a continuous positive definite function of the time lag.
-* `TauCeti.isPositiveDefiniteSub_iff_forall_exp_mul`: **the damping criterion**, a real `C` is
-  positive definite if and only if `e^{−a‖h‖−b|u|} C(h, u)` is for all `a, b > 0`.
-* `TauCeti.isPositiveDefiniteSub_gneiting`: **Gneiting's construction**
-  `σ² ψ(u²)^{−d/2} φ(‖h‖²/ψ(u²))` for `φ` completely monotone and `ψ` a positive Bernstein
-  function.
-* `TauCeti.isPositiveDefiniteSub_gneiting_family`: the parametric family
-  `φ(t) = e^{−c t^γ}`, `ψ(t) = (a t^α + 1)^β`.
+* {forward}`TauCeti.isPositiveDefiniteSub_iff_ae_spatialFourier`: *the Cressie–Huang criterion*, a
+  continuous integrable real $`C` is positive definite if and only if, for almost every spatial
+  frequency $`\omega`, the spatial Fourier transform
+  $`u \mapsto \int e^{-i\langle h, \omega\rangle} C(h, u)\, dh` agrees almost everywhere with a
+  continuous positive definite function of the time lag.
+* {forward}`TauCeti.isPositiveDefiniteSub_iff_forall_exp_mul`: *the damping criterion*, a real $`C`
+  is positive definite if and only if $`e^{-a\|h\|-b|u|} C(h, u)` is for all $`a, b > 0`.
+* {forward}`TauCeti.isPositiveDefiniteSub_gneiting`: *Gneiting's construction*
+  $`\sigma^2 \psi(u^2)^{-d/2} \varphi(\|h\|^2/\psi(u^2))` for $`\varphi` completely monotone and
+  $`\psi` a positive Bernstein function.
+* {forward}`TauCeti.isPositiveDefiniteSub_gneiting_family`: the parametric family
+  $`\varphi(t) = e^{-c t^{\gamma}}`, $`\psi(t) = (a t^{\alpha} + 1)^{\beta}`.
 
 ## Implementation notes
 
 The Cressie–Huang criterion is the partial-Fourier criterion
-`TauCeti.isPositiveDefiniteSub_iff_ae_exists_fourier_fst`, rescaled from ordinary to angular
-frequency. The damping criterion multiplies by the positive definite `e^{−a‖h‖} e^{−b|u|}` and
-passes to the pointwise limit `a = b → 0`. Gneiting's construction writes `φ` by Bernstein's
-theorem as a mixture of `e^{−rt}`; for each `r`, the function `ψ(u²)^{−d/2} e^{−r‖h‖²/ψ(u²)}`
-is, up to a constant, the Gaussian integral `∫ e^{−ψ(u²)‖ξ‖²} e^{2i√r⟨h, ξ⟩} dξ`, a mixture of
-products of the characters `e^{2i√r⟨h, ξ⟩}` with `e^{−ψ(u²)‖ξ‖²}`, which is positive definite in
-`u` because `t ↦ e^{−‖ξ‖² ψ(t)}` is completely monotone.
+{name}`TauCeti.isPositiveDefiniteSub_iff_ae_exists_fourier_fst`, rescaled from ordinary to angular
+frequency. The damping criterion multiplies by the positive definite $`e^{-a\|h\|} e^{-b|u|}` and
+passes to the pointwise limit $`a = b \to 0`. Gneiting's construction writes $`\varphi` by
+Bernstein's theorem as a mixture of $`e^{-rt}`; for each $`r`, the function
+$`\psi(u^2)^{-d/2} e^{-r\|h\|^2/\psi(u^2)}` is, up to a constant, the Gaussian integral
+$`\int e^{-\psi(u^2)\|\xi\|^2} e^{2i\sqrt{r}\langle h, \xi\rangle}\, d\xi`, a mixture of products of
+the characters $`e^{2i\sqrt{r}\langle h, \xi\rangle}` with $`e^{-\psi(u^2)\|\xi\|^2}`, which is
+positive definite in $`u` because $`t \mapsto e^{-\|\xi\|^2 \psi(t)}` is completely monotone.
 
-The results and their proofs follow `MSSS/RandomFields/SpaceTime.lean` of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>).
+The results and their proofs follow
+[MSSS/RandomFields/SpaceTime.lean](https://github.com/bjbraams/lean-MSSS/blob/HEAD/MSSS/RandomFields/SpaceTime.lean)
+of B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`).
 
 ## References
 
-* T. Gneiting, *Nonseparable, stationary covariance functions for space–time data*, J. Amer.
+* T. Gneiting, _Nonseparable, stationary covariance functions for space–time data_, J. Amer.
   Statist. Assoc. 97 (2002), 590–600, Theorems 1 and 2.
-* A. E. Gelfand, P. J. Diggle, M. Fuentes, P. Guttorp (eds.), *Handbook of Spatial Statistics*,
+* A. E. Gelfand, P. J. Diggle, M. Fuentes, P. Guttorp (eds.), _Handbook of Spatial Statistics_,
   CRC Press, 2010, Chapter 23.
 -/
 
@@ -76,8 +83,8 @@ namespace TauCeti
 
 variable {d : ℕ}
 
-/-- **The damping criterion**: a real `C` on `ℝ^d × ℝ` is positive definite if and only if
-`e^{−a‖h‖ − b|u|} C(h, u)` is positive definite for all `a, b > 0`. -/
+/-- *The damping criterion*: a real {lean}`C` on $`\mathbb{R}^d \times \mathbb{R}` is positive
+definite if and only if $`e^{-a\|h\| - b|u|} C(h, u)` is positive definite for all $`a, b > 0`. -/
 theorem isPositiveDefiniteSub_iff_forall_exp_mul
     {C : EuclideanSpace ℝ (Fin d) × ℝ → ℝ} :
     IsPositiveDefiniteSub (fun z ↦ (C z : ℂ)) ↔
@@ -102,10 +109,10 @@ theorem isPositiveDefiniteSub_iff_forall_exp_mul
         (hcont.continuousAt (x := (0 : ℝ))).tendsto.mono_left
           (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
 
-/-- **The Cressie–Huang criterion**: a continuous integrable real `C` on `ℝ^d × ℝ` is positive
-definite if and only if, for almost every `ω`, the spatial Fourier transform
-`u ↦ ∫ e^{−i⟨h, ω⟩} C(h, u) dh` agrees almost everywhere with a continuous positive definite
-function of the time lag. -/
+/-- *The Cressie–Huang criterion*: a continuous integrable real {lean}`C` on
+$`\mathbb{R}^d \times \mathbb{R}` is positive definite if and only if, for almost every $`\omega`,
+the spatial Fourier transform $`u \mapsto \int e^{-i\langle h, \omega\rangle} C(h, u)\, dh` agrees
+almost everywhere with a continuous positive definite function of the time lag. -/
 theorem isPositiveDefiniteSub_iff_ae_spatialFourier
     {C : EuclideanSpace ℝ (Fin d) × ℝ → ℝ} (hc : Continuous C) (hi : Integrable C) :
     IsPositiveDefiniteSub (fun z ↦ (C z : ℂ)) ↔
@@ -203,9 +210,10 @@ private theorem isPositiveDefiniteSub_gneiting_gaussian {ψ : ℝ → ℝ}
     Real.rpow_neg Real.pi_pos.le, Real.rpow_neg hb.le]
   field_simp
 
-/-- **Gneiting's construction**: for `φ` continuous completely monotone, `ψ` continuous and
-positive at zero and differentiable on `(0, ∞)` with completely monotone derivative, and
-`σ² ≥ 0`, `C(h, u) = σ² ψ(u²)^{−d/2} φ(‖h‖²/ψ(u²))` is positive definite on `ℝ^d × ℝ`. -/
+/-- *Gneiting's construction*: for {lean}`φ` continuous completely monotone, {lean}`ψ` continuous
+and positive at zero and differentiable on $`(0, \infty)` with completely monotone derivative, and
+$`\sigma^2 \ge 0`, $`C(h, u) = \sigma^2 \psi(u^2)^{-d/2} \varphi(\|h\|^2/\psi(u^2))` is positive
+definite on $`\mathbb{R}^d \times \mathbb{R}`. -/
 theorem isPositiveDefiniteSub_gneiting {φ ψ : ℝ → ℝ}
     (hφ : IsContinuousCompletelyMonotoneOnIoi φ) (hψc : ContinuousOn ψ (Ici 0))
     (hψpos : 0 < ψ 0) (hψd : DifferentiableOn ℝ ψ (Ioi 0))
@@ -238,9 +246,10 @@ theorem isPositiveDefiniteSub_gneiting {φ ψ : ℝ → ℝ}
   simp only [ofReal_mul, integral_const_mul, integral_complex_ofReal, div_eq_mul_inv,
     ofReal_inv, mul_assoc]
 
-/-- **Gneiting's parametric family**: `φ(t) = e^{−c t^γ}`, `ψ(t) = (a t^α + 1)^β` with
-`a, c ≥ 0`, `α, β, γ ∈ [0, 1]` and `σ² ≥ 0`; `β = 0` gives a separable covariance and `β`
-measures space–time interaction. -/
+/-- *Gneiting's parametric family*: $`\varphi(t) = e^{-c t^{\gamma}}`,
+$`\psi(t) = (a t^{\alpha} + 1)^{\beta}` with $`a, c \ge 0`, $`\alpha, \beta, \gamma \in [0, 1]` and
+$`\sigma^2 \ge 0`; $`\beta = 0` gives a separable covariance and {lean}`β` measures space–time
+interaction. -/
 theorem isPositiveDefiniteSub_gneiting_family {a c α β γ σsq : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
     (hα₀ : 0 ≤ α) (hα₁ : α ≤ 1) (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1) (hβ₀ : 0 ≤ β) (hβ₁ : β ≤ 1)
     (hσ : 0 ≤ σsq) :

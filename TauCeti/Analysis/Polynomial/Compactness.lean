@@ -12,11 +12,13 @@ import Mathlib.Analysis.Normed.Group.Constructions
 import Mathlib.Topology.Sequences
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # Compactness of polynomial paths from finitely many samples
 
-For paths of degree at most `d` with samples at `0,…,d` in a compact set, a subsequence
-converges even at moving times. A bounded sample set gives a common time `1/N` at
+For paths of degree at most $`d` with samples at $`0,\ldots,d` in a compact set, a subsequence
+converges even at moving times. A bounded sample set gives a common time $`1/N` at
 which all paths stay close to their initial values.
 -/
 
@@ -49,7 +51,7 @@ private theorem eval_interpolate (hp : IsPolynomialPath d P) (j : J) (t : ℝ) :
 
 variable {K : Set (J → ℝ)}
 
-/-- Suppose the paths eventually have degree at most `d`. If their values at `0, …, d`
+/-- Suppose the paths eventually have degree at most {lean}`d`. If their values at $`0, \ldots, d`
 lie in a fixed compact set for infinitely many indices, a subsequence converges at all
 convergent sequences of arguments to the corresponding values of a polynomial path. -/
 theorem exists_tendsto_subseq_of_isPolynomialPath [Countable J] {P : ℕ → ℝ → J → ℝ}
@@ -82,8 +84,8 @@ theorem exists_tendsto_subseq_of_isPolynomialPath [Countable J] {P : ℕ → ℝ
 
 variable [Fintype J]
 
-/-- For bounded `K`, some `N > 0` gives `dist (P (1/N)) (P 0) < ε` for every path
-of degree at most `d` with `P j ∈ K` for all natural numbers `j ≤ d`. -/
+/-- For bounded {lean}`K`, some $`N > 0` gives $`\operatorname{dist} (P (1/N)) (P 0) < \varepsilon`
+for every path of degree at most {lean}`d` with $`P j \in K` for all natural numbers $`j \le d`. -/
 theorem exists_pos_nat_dist_inv_lt_of_isPolynomialPath (d : ℕ)
     (hk : Bornology.IsBounded K) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, 0 < N ∧ ∀ P : ℝ → J → ℝ, IsPolynomialPath d P →

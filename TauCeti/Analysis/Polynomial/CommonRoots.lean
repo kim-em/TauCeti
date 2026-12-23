@@ -8,36 +8,40 @@ module
 public import TauCeti.Analysis.Polynomial.GCD
 
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common root matching for finite families of polynomials
 
-Let `F k x`, for `k` in a finite index type, be polynomials over a proper algebraically closed
-normed field whose coefficients depend continuously on a parameter `x`, each of fixed degree.
-For a single member, `Polynomial.eventually_exists_bijOn_roots_toFinset` matches the distinct roots
-of `F k x` with those of `F k x₀`, preserving multiplicities, as long as the number of distinct
-roots does not increase near `x₀`. Separate matchings need not be compatible: two members sharing
-a root at `x₀` could have nearby roots that drift apart.
+Let $`F(k, x)`, for $`k` in a finite index type, be polynomials over a proper algebraically closed
+normed field whose coefficients depend continuously on a parameter $`x`, each of fixed degree. For a
+single member, {name}`Polynomial.eventually_exists_bijOn_roots_toFinset` matches the distinct roots
+of $`F(k, x)` with those of $`F k x_0`, preserving multiplicities, as long as the number of distinct
+roots does not increase near $`x_0`. Separate matchings need not be compatible: two members sharing
+a root at $`x_0` could have nearby roots that drift apart.
 
 This file shows that if, in addition, the degree of the gcd of every pair of members is locally
-constant, then one bijection between the union of the distinct roots of the members at `x₀` and
-at `x` works for all members simultaneously. It moves each root by less than a prescribed `ε` and
-preserves its multiplicity in every member; in particular it preserves membership in every root
-set. Consequently the total number of distinct roots of the family is locally constant.
+constant, then one bijection between the union of the distinct roots of the members at $`x_0` and at
+$`x` works for all members simultaneously. It moves each root by less than a prescribed
+$`\varepsilon` and preserves its multiplicity in every member; in particular it preserves membership
+in every root set. Consequently the total number of distinct roots of the family is locally
+constant.
 
 Only pairwise gcd data are needed. The persistence of a common root of two members comes from
-`TauCeti.eventually_exists_common_root_norm_sub_lt`; the individual matchings then force every
+{name}`TauCeti.eventually_exists_common_root_norm_sub_lt`; the individual matchings then force every
 nearby common root to be the partner of the central root in both members.
 
 ## Main results
 
-* `Polynomial.eventually_exists_bijOn_biUnion_roots_toFinset`: the family matching lemma.
-* `Polynomial.eventually_card_biUnion_roots_toFinset_eq`: local constancy of the number of
+* {forward}`Polynomial.eventually_exists_bijOn_biUnion_roots_toFinset`: the family matching lemma.
+* {forward}`Polynomial.eventually_card_biUnion_roots_toFinset_eq`: local constancy of the number of
   distinct roots of the family.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Springer, 2006, §5.1 (continuity of roots and delineability).
 -/
 
@@ -52,12 +56,12 @@ variable {K : Type*} [NormedField K] [IsAlgClosed K] [ProperSpace K] {B : Type*}
 
 omit [IsAlgClosed K] [ProperSpace K] in
 open scoped Classical in
-/-- Gluing step of the family matching lemma. Suppose the distinct roots of the family `P` are more
-than `2 * ρ` apart, each `P k` is matched with `Q k` by a bijection `e k` of the distinct roots
-that moves each root by less than `ρ` and preserves multiplicities, and every common root of two
-members of `P` is approached within `ρ` by a common root of the corresponding members of `Q`.
-Then the `e k` agree on common roots, and glue to one bijection of the unions of the distinct roots
-with the same properties for every member. -/
+/-- Gluing step of the family matching lemma. Suppose the distinct roots of the family {lean}`P` are
+more than $`2 \cdot \rho` apart, each $`P(k)` is matched with $`Q(k)` by a bijection $`e(k)` of the
+distinct roots that moves each root by less than {lean}`ρ` and preserves multiplicities, and every
+common root of two members of {lean}`P` is approached within {lean}`ρ` by a common root of the
+corresponding members of {lean}`Q`. Then the $`e(k)` agree on common roots, and glue to one
+bijection of the unions of the distinct roots with the same properties for every member. -/
 private theorem exists_bijOn_biUnion_roots_toFinset_of_matchings {P Q : ι → K[X]} {ρ : ℝ}
     (hP : ∀ k, P k ≠ 0) (hQ : ∀ k, Q k ≠ 0)
     (hsep : ∀ z ∈ Finset.univ.biUnion (fun k => (P k).roots.toFinset),
@@ -123,12 +127,13 @@ private theorem exists_bijOn_biUnion_roots_toFinset_of_matchings {P Q : ι → K
       exact (huniq k hz ((mem_roots (hQ k)).2 h) (hEclose hz)).1
 
 open scoped Classical in
-/-- **Family matching lemma.** Let `F k x` be polynomials of degree `d k` near `x₀`, for `k` in a
-finite index type, whose coefficients of index at most `d k` are continuous at `x₀`. Suppose that
-near `x₀` no member has more distinct roots than at `x₀`, and that the degree of the gcd of every
-pair of distinct members is the same as at `x₀`. Then for `x` near `x₀` there is a single
-bijection `e` from the distinct roots of all the `F k x₀` onto those of all the `F k x` that moves
-each root by less than `ε` and preserves its multiplicity in every member. -/
+/-- *Family matching lemma.* Let $`F(k, x)` be polynomials of degree $`d(k)` near {lean}`x₀`, for
+$`k` in a finite index type, whose coefficients of index at most $`d(k)` are continuous at
+{lean}`x₀`. Suppose that near {lean}`x₀` no member has more distinct roots than at {lean}`x₀`, and
+that the degree of the gcd of every pair of distinct members is the same as at {lean}`x₀`. Then for
+$`x` near {lean}`x₀` there is a single bijection $`e` from the distinct roots of all the $`F k x_0`
+onto those of all the $`F(k, x)` that moves each root by less than {lean}`ε` and preserves its
+multiplicity in every member. -/
 theorem eventually_exists_bijOn_biUnion_roots_toFinset
     (hF : ∀ k, ∀ i ≤ d k, ContinuousAt (fun x => (F k x).coeff i) x₀)
     (hdeg : ∀ k, ∀ᶠ x in 𝓝 x₀, (F k x).degree = d k)
@@ -176,9 +181,9 @@ theorem eventually_exists_bijOn_biUnion_roots_toFinset
   exact ⟨E, hE, fun z hz => ⟨(hEρ z hz).1.trans_le (min_le_left ε r), (hEρ z hz).2⟩⟩
 
 open scoped Classical in
-/-- **Local constancy of the number of distinct roots of a family.** Under the hypotheses of the
+/-- *Local constancy of the number of distinct roots of a family.* Under the hypotheses of the
 family matching lemma, the members of the family have, together, as many distinct roots near
-`x₀` as at `x₀`. -/
+{lean}`x₀` as at {lean}`x₀`. -/
 theorem eventually_card_biUnion_roots_toFinset_eq
     (hF : ∀ k, ∀ i ≤ d k, ContinuousAt (fun x => (F k x).coeff i) x₀)
     (hdeg : ∀ k, ∀ᶠ x in 𝓝 x₀, (F k x).degree = d k)

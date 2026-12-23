@@ -7,18 +7,23 @@ module
 
 public import Mathlib.Analysis.Polynomial.CauchyBound
 import Mathlib.Analysis.Normed.Group.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Cauchy root bounds along filters
 
-Along any filter where the coefficients of a polynomial family `p` up to `q.natDegree` converge to
-those of a nonzero polynomial `q` over a normed division ring and the degrees eventually do not
-exceed `q.natDegree`, any eventual root selection is eventually bounded in norm
-(`TauCeti.eventually_norm_le_of_isRoot`).
+Along any filter where the coefficients of a polynomial family $`p` up to
+{name}`Polynomial.natDegree` of $`q` converge to those of a nonzero polynomial $`q` over a normed
+division ring and the degrees eventually do not exceed {name}`Polynomial.natDegree` of $`q`, any
+eventual root selection is eventually bounded in norm
+({forward}`TauCeti.eventually_norm_le_of_isRoot`).
 
-Because `q.coeff q.natDegree ≠ 0`, the `q.natDegree`-th coefficient of `p y` eventually stays
-bounded away from zero while the lower coefficients stay bounded above, so Mathlib's Cauchy root
-bound `Polynomial.IsRoot.norm_lt_cauchyBound` (Daniel Weber) is eventually uniformly bounded.
+Because $`\operatorname{coeff}(q, \operatorname{natDegree}(q)) \ne 0`, the
+{name}`Polynomial.natDegree` of $`q`-th coefficient of $`p(y)` eventually stays bounded away from
+zero while the lower coefficients stay bounded above, so Mathlib's Cauchy root bound
+{name}`Polynomial.IsRoot.norm_lt_cauchyBound` (Daniel Weber) is eventually uniformly bounded.
 -/
 
 public section
@@ -27,9 +32,9 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- Along any filter where the coefficients up to `q.natDegree` converge to those of a nonzero
-polynomial `q` over a normed division ring and the degrees eventually do not exceed `q.natDegree`,
-any root selection is eventually bounded in norm by Cauchy's bound. -/
+/-- Along any filter where the coefficients up to {lean}`q.natDegree` converge to those of a nonzero
+polynomial {lean}`q` over a normed division ring and the degrees eventually do not exceed
+{lean}`q.natDegree`, any root selection is eventually bounded in norm by Cauchy's bound. -/
 theorem eventually_norm_le_of_isRoot {α K : Type*} [NormedDivisionRing K]
     {l : Filter α} {p : α → Polynomial K} {q : Polynomial K} {f : α → K} (hq : q ≠ 0)
     (hcoeff : ∀ i ≤ q.natDegree, Tendsto (fun y ↦ (p y).coeff i) l (𝓝 (q.coeff i)))

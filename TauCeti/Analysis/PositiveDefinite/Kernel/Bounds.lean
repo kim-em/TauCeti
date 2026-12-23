@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Matrix.PosSemidef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian symmetry and bounds for subtraction kernels
 
-This file records the reality of `ψ 0` and symmetry under negation for Hermitian subtraction
-kernels `(a, b) ↦ ψ (a - b)`. For positive-semidefinite subtraction kernels, the scalar
-Cauchy--Schwarz estimates from `TauCeti.Analysis.Matrix.PosSemidef.Basic` give nonnegativity of
-`re (ψ 0)` and the uniform norm bound `‖ψ z‖ ≤ re (ψ 0)`. These properties supply the conjugate
-symmetry and boundedness used in the Fourier analysis of positive-definite functions.
+This file records the reality of $`\psi 0` and symmetry under negation for Hermitian subtraction
+kernels $`(a, b) \mapsto \psi (a - b)`. For positive-semidefinite subtraction kernels, the scalar
+Cauchy--Schwarz estimates from {module}`TauCeti.Analysis.Matrix.PosSemidef.Basic` give nonnegativity
+of $`re (\psi 0)` and the uniform norm bound $`\|\psi z\| \le re (\psi 0)`. These properties supply
+the conjugate symmetry and boundedness used in the Fourier analysis of positive-definite functions.
 
 ## Main declarations
 
-* `Matrix.IsHermitian.map_neg_eq_star`: a function with Hermitian subtraction kernel satisfies
-  `ψ (-v) = star (ψ v)`.
-* `Matrix.IsHermitian.map_zero_eq_ofReal_re`: for an `RCLike`-valued function with Hermitian
-  subtraction kernel, the value at `0` is real.
-* `Matrix.PosSemidef.map_zero_re_nonneg` and `Matrix.PosSemidef.norm_apply_le_map_zero_re`:
-  for an `RCLike`-valued function with positive-semidefinite subtraction kernel, the real part of
-  its value at `0` is nonnegative and bounds the function uniformly in norm.
+* {forward}`Matrix.IsHermitian.map_neg_eq_star`: a function with Hermitian subtraction kernel
+  satisfies $`\psi(-v) = \operatorname{star}(\psi(v))`.
+* {forward}`Matrix.IsHermitian.map_zero_eq_ofReal_re`: for an {name}`RCLike`-valued function with
+  Hermitian subtraction kernel, the value at $`0` is real.
+* {forward}`Matrix.PosSemidef.map_zero_re_nonneg` and
+  {forward}`Matrix.PosSemidef.norm_apply_le_map_zero_re`: for an {name}`RCLike`-valued function with
+  positive-semidefinite subtraction kernel, the real part of its value at $`0` is nonnegative and
+  bounds the function uniformly in norm.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
 -/
 
@@ -41,7 +45,7 @@ namespace Matrix
 
 namespace IsHermitian
 
-/-- A function with Hermitian subtraction kernel satisfies `ψ (-v) = star (ψ v)`. -/
+/-- A function with Hermitian subtraction kernel satisfies {lean}`ψ (-v) = star (ψ v)`. -/
 theorem map_neg_eq_star {R V : Type*} [Star R] [SubNegZeroMonoid V] {ψ : V → R}
     (h : Matrix.IsHermitian fun a b : V => ψ (a - b)) (v : V) :
     ψ (-v) = star (ψ v) := by
@@ -49,7 +53,8 @@ theorem map_neg_eq_star {R V : Type*} [Star R] [SubNegZeroMonoid V] {ψ : V → 
 
 variable {𝕜 : Type*} [RCLike 𝕜] {V : Type*} {ψ : V → 𝕜}
 
-/-- The value at `0` of an `RCLike`-valued function with Hermitian subtraction kernel is real. -/
+/-- The value at $`0` of an {name}`RCLike`-valued function with Hermitian subtraction kernel is
+real. -/
 theorem map_zero_eq_ofReal_re [SubNegZeroMonoid V]
     (h : Matrix.IsHermitian fun a b : V => ψ (a - b)) :
     ψ 0 = (RCLike.re (ψ 0) : 𝕜) := by
@@ -63,7 +68,7 @@ namespace PosSemidef
 
 variable {𝕜 : Type*} [RCLike 𝕜] {V : Type*} {ψ : V → 𝕜}
 
-/-- The value at `0` of a function with positive-semidefinite subtraction kernel has nonnegative
+/-- The value at $`0` of a function with positive-semidefinite subtraction kernel has nonnegative
 real part. -/
 theorem map_zero_re_nonneg [SubNegZeroMonoid V]
     (hpd : Matrix.PosSemidef fun a b : V => ψ (a - b)) :
@@ -73,7 +78,7 @@ theorem map_zero_re_nonneg [SubNegZeroMonoid V]
   exact (RCLike.nonneg_iff.mp h).1
 
 /-- A function with positive-semidefinite subtraction kernel is uniformly bounded by the real part
-of its value at `0`. -/
+of its value at $`0`. -/
 theorem norm_apply_le_map_zero_re [AddGroup V]
     (hpd : Matrix.PosSemidef fun a b : V => ψ (a - b)) (z : V) :
     ‖ψ z‖ ≤ RCLike.re (ψ 0) := by

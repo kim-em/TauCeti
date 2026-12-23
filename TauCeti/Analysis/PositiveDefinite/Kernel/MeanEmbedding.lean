@@ -12,66 +12,73 @@ public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel mean embeddings and universal kernels
 
-Let `k : X → X → 𝕜` be a positive-definite kernel, with canonical feature map
-`Φ = hk.kolmogorovFeature` into its Kolmogorov space `H`, so that `⟪Φ x, Φ y⟫ = k x y`. The
-*kernel mean embedding* of a measure `μ` on `X` is the Bochner integral `m μ = ∫ Φ dμ ∈ H`. When
-`Φ` is integrable for `μ` and `ν`, inner products of mean embeddings are double integrals of the
-kernel,
+Let $`k : X \to X \to \mathbb{k}` be a positive-definite kernel, with canonical feature map $`\Phi`
+given by {name}`Matrix.PosSemidef.kolmogorovFeature` of $`hk` into its Kolmogorov space $`H`, so
+that $`\langle \Phi(x), \Phi(y) \rangle = k(x, y)`. The _kernel mean embedding_ of a measure $`\mu`
+on $`X` is the Bochner integral $`m(\mu) = \int \Phi \, d\mu \in H`. When $`\Phi` is integrable for
+$`\mu` and $`\nu`, inner products of mean embeddings are double integrals of the kernel,
 
-`⟪m μ, m ν⟫ = ∫ y, ∫ x, k x y ∂μ ∂ν`,
+$`\langle m(\mu), m(\nu) \rangle = \int \int k(x, y) \, d\mu(x) \, d\nu(y)`,
 
-so the *kernel energy* of the difference `μ - ν`, the double integral of `k` against
-`(μ - ν) ⊗ (μ - ν)`, is the squared norm `‖m μ - m ν‖ ^ 2` and is nonnegative. The distance
-`‖m μ - m ν‖` is the maximum mean discrepancy of Gretton et al. Every finite signed measure is such
-a difference `μ - ν` of finite measures, so this is the energy of a signed measure against a
-positive-definite kernel. The mean embedding is defined for real kernels, whose Kolmogorov space is
-a real Hilbert space in which Bochner integrals are taken.
+so the _kernel energy_ of the difference $`\mu - \nu`, the double integral of $`k` against
+$`(\mu - \nu) \otimes (\mu - \nu)`, is the squared norm $`\|m \mu - m \nu\|^2` and is nonnegative.
+The distance $`\|m \mu - m \nu\|` is the maximum mean discrepancy of Gretton et al. Every finite
+signed measure is such a difference $`\mu - \nu` of finite measures, so this is the energy of a
+signed measure against a positive-definite kernel. The mean embedding is defined for real kernels,
+whose Kolmogorov space is a real Hilbert space in which Bochner integrals are taken.
 
-A kernel is *universal* (`TauCeti.IsUniversalKernel`, defined in
-`TauCeti.Analysis.PositiveDefinite.Kernel.Universal`) when its continuous sections `k x` span a
-dense subspace of `C(X, 𝕜)`. On a compact metrizable space the integrals of the sections against a
-finite Borel measure determine the measure, for any universal kernel. For a continuous universal
-positive-definite kernel the mean embedding is therefore injective on finite Borel measures, so the
-kernel energy of `μ - ν` vanishes only when `μ = ν`. Positive-definiteness, universality and
-pointwise positivity of the kernel are distinct conditions; separation of measures needs the first
-two. On a finite discrete space every positive-definite kernel is universal, while the constant
-kernel `1`, which is positive semidefinite and pointwise positive, is not universal on two points.
+A kernel is _universal_ ({name}`TauCeti.IsUniversalKernel`, defined in
+{module}`TauCeti.Analysis.PositiveDefinite.Kernel.Universal`) when its continuous sections $`k(x)`
+span a dense subspace of $`C(X, \mathbb{k})`. On a compact metrizable space the integrals of the
+sections against a finite Borel measure determine the measure, for any universal kernel. For a
+continuous universal positive-definite kernel the mean embedding is therefore injective on finite
+Borel measures, so the kernel energy of $`\mu - \nu` vanishes only when $`\mu = \nu`.
+Positive-definiteness, universality and pointwise positivity of the kernel are distinct conditions;
+separation of measures needs the first two. On a finite discrete space every positive-definite
+kernel is universal, while the constant kernel $`1`, which is positive semidefinite and pointwise
+positive, is not universal on two points.
 
 These are the energy and separation facts behind the definiteness of Sinkhorn divergences, whose
-Gibbs kernels `exp (-c / ε)` are required to be positive definite and universal.
+Gibbs kernels $`\exp (-c / \varepsilon)` are required to be positive definite and universal.
 
 ## Main definitions
 
-* `Matrix.PosSemidef.kernelMeanEmbedding`: the kernel mean embedding `∫ Φ dμ` of a measure.
+* {forward}`Matrix.PosSemidef.kernelMeanEmbedding`: the kernel mean embedding $`\int \Phi \, d\mu`
+  of a measure.
 
 ## Main results
 
-* `Matrix.PosSemidef.inner_kernelMeanEmbedding`: `⟪m μ, m ν⟫ = ∫ y, ∫ x, k x y ∂μ ∂ν`.
-* `Matrix.PosSemidef.norm_kernelMeanEmbedding_sub_sq`: the kernel energy of `μ - ν` is
-  `‖m μ - m ν‖ ^ 2`, hence nonnegative.
-* `Matrix.PosSemidef.inner_kernelMeanEmbedding_eq_integral_inner`: every `f ∈ H` integrates
-  against `μ` through the embedding, `⟪f, m μ⟫ = ∫ ⟪f, Φ x⟫ dμ`; hence
-  `Matrix.PosSemidef.integral_inner_sub_integral_inner` for a difference of measures.
-* `Matrix.PosSemidef.inner_kolmogorovFeature_kernelMeanEmbedding_sub`: the coefficient
-  `⟪Φ x, m μ - m ν⟫` is `∫ k x y dμ - ∫ k x y dν`.
-* `Matrix.PosSemidef.integrable_kolmogorovFeature`: on a compact space the feature map of a
+* {forward}`Matrix.PosSemidef.inner_kernelMeanEmbedding`:
+  $`\langle m(\mu), m(\nu) \rangle = \int \int k(x, y) \, d\mu(x) \, d\nu(y)`.
+* {forward}`Matrix.PosSemidef.norm_kernelMeanEmbedding_sub_sq`: the kernel energy of $`\mu - \nu` is
+  $`\|m \mu - m \nu\|^2`, hence nonnegative.
+* {forward}`Matrix.PosSemidef.inner_kernelMeanEmbedding_eq_integral_inner`: every $`f \in H`
+  integrates against $`\mu` through the embedding,
+  $`\langle f, m(\mu) \rangle = \int \langle f, \Phi(x) \rangle \, d\mu`; hence
+  {forward}`Matrix.PosSemidef.integral_inner_sub_integral_inner` for a difference of measures.
+* {forward}`Matrix.PosSemidef.inner_kolmogorovFeature_kernelMeanEmbedding_sub`: the coefficient
+  $`\langle \Phi(x), m(\mu) - m(\nu) \rangle` is $`\int k(x, y) \, d\mu - \int k(x, y) \, d\nu`.
+* {forward}`Matrix.PosSemidef.integrable_kolmogorovFeature`: on a compact space the feature map of a
   continuous kernel is integrable for every finite measure.
-* `Matrix.PosSemidef.integrable_kolmogorovFeature_iff`: an a.e. strongly measurable feature map
-  is integrable exactly when `x ↦ √(re (k x x))` is.
-* `Matrix.PosSemidef.integrable_kolmogorovFeature_of_le`: on a second-countable space the feature
-  map of a continuous kernel with bounded diagonal is integrable for every finite measure.
-* `TauCeti.IsUniversalKernel.ext_of_forall_integral_eq`: on a compact metrizable space, finite
-  Borel measures with the same integrals of the sections of a universal kernel are equal.
-* `Matrix.PosSemidef.kernelMeanEmbedding_inj`: for a continuous universal positive-definite kernel
-  on a compact metrizable space, the mean embedding separates finite Borel measures.
+* {forward}`Matrix.PosSemidef.integrable_kolmogorovFeature_iff`: an a.e. strongly measurable feature
+  map is integrable exactly when $`x \mapsto \sqrt{\operatorname{re}(k(x, x))}` is.
+* {forward}`Matrix.PosSemidef.integrable_kolmogorovFeature_of_le`: on a second-countable space the
+  feature map of a continuous kernel with bounded diagonal is integrable for every finite measure.
+* {forward}`TauCeti.IsUniversalKernel.ext_of_forall_integral_eq`: on a compact metrizable space,
+  finite Borel measures with the same integrals of the sections of a universal kernel are equal.
+* {forward}`Matrix.PosSemidef.kernelMeanEmbedding_inj`: for a continuous universal positive-definite
+  kernel on a compact metrizable space, the mean embedding separates finite Borel measures.
 
 ## References
 
-* A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, *A kernel two-sample test*,
+* A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, _A kernel two-sample test_,
   J. Mach. Learn. Res. 13 (2012), 723--773, Lemma 4 and Theorem 5.
 * B. K. Sriperumbudur, K. Fukumizu and G. R. G. Lanckriet, *Universality, characteristic kernels
   and RKHS embedding of measures*, J. Mach. Learn. Res. 12 (2011), 2389--2410.
@@ -90,8 +97,8 @@ namespace TauCeti
 
 variable {𝕜 X : Type*} [RCLike 𝕜] [TopologicalSpace X]
 
-/-- **Universal kernels separate finite measures.** On a compact metrizable space, two finite
-Borel measures against which every section `k x` of a universal kernel has the same integral are
+/-- *Universal kernels separate finite measures.* On a compact metrizable space, two finite
+Borel measures against which every section $`k(x)` of a universal kernel has the same integral are
 equal. -/
 theorem IsUniversalKernel.ext_of_forall_integral_eq [CompactSpace X] [MeasurableSpace X]
     [BorelSpace X] [HasOuterApproxClosed X] {k : X → X → 𝕜} (hk : IsUniversalKernel k)
@@ -135,10 +142,10 @@ theorem integrable_kolmogorovFeature {𝕜 : Type*} [RCLike 𝕜] [TopologicalSp
     Integrable hk.kolmogorovFeature μ :=
   ContinuousMap.integrable ⟨_, hk.continuous_kolmogorovFeature hkc⟩ μ
 
-/-- **Integrability criterion for the feature map.** An almost everywhere strongly measurable
-feature map is integrable exactly when the square root of the diagonal of the kernel is, since
-`‖Φ x‖ = √(re (k x x))`. For an unbounded kernel this reduces the integrability of `Φ` to a moment
-condition on `μ`. -/
+/-- *Integrability criterion for the feature map.* An almost everywhere strongly measurable feature
+map is integrable exactly when the square root of the diagonal of the kernel is, since
+$`\|\Phi(x)\| = \sqrt{\operatorname{re}(k(x, x))}`. For an unbounded kernel this reduces the
+integrability of $`\Phi` to a moment condition on {lean}`μ`. -/
 theorem integrable_kolmogorovFeature_iff {𝕜 : Type*} [RCLike 𝕜] {k : X → X → 𝕜}
     (hk : Matrix.PosSemidef k) {μ : Measure X}
     (hΦ : AEStronglyMeasurable hk.kolmogorovFeature μ) :
@@ -146,9 +153,9 @@ theorem integrable_kolmogorovFeature_iff {𝕜 : Type*} [RCLike 𝕜] {k : X →
   rw [← integrable_norm_iff hΦ]
   simp only [norm_kolmogorovFeature]
 
-/-- On a second-countable space, the canonical feature map of a jointly continuous
-positive-definite kernel whose diagonal is bounded above, `re (k x x) ≤ C`, is integrable for every
-finite measure: it is continuous, hence strongly measurable, and bounded in norm by `√C`. -/
+/-- On a second-countable space, the canonical feature map of a jointly continuous positive-definite
+kernel whose diagonal is bounded above, $`\operatorname{re}(k(x, x)) \le C`, is integrable for every
+finite measure: it is continuous, hence strongly measurable, and bounded in norm by $`\sqrt{C}`. -/
 theorem integrable_kolmogorovFeature_of_le {𝕜 : Type*} [RCLike 𝕜] [TopologicalSpace X]
     [SecondCountableTopology X] [OpensMeasurableSpace X] {k : X → X → 𝕜}
     (hk : Matrix.PosSemidef k) (hkc : Continuous (uncurry k)) {C : ℝ}
@@ -159,11 +166,12 @@ theorem integrable_kolmogorovFeature_of_le {𝕜 : Type*} [RCLike 𝕜] [Topolog
 
 variable {k : X → X → ℝ}
 
-/-- The *kernel mean embedding* of a measure `μ` for a real positive-definite kernel `k`: the
-Bochner integral `∫ Φ dμ` of the canonical feature map `Φ` in the Kolmogorov space of `k`. It is
-meaningful when `Φ` is `μ`-integrable, for example for a continuous kernel and a finite measure on a
-compact space (`Matrix.PosSemidef.integrable_kolmogorovFeature`), or on a second-countable space
-when the kernel has bounded diagonal (`Matrix.PosSemidef.integrable_kolmogorovFeature_of_le`). -/
+/-- The _kernel mean embedding_ of a measure {lean}`μ` for a real positive-definite kernel
+{lean}`k`: the Bochner integral $`\int \Phi \, d\mu` of the canonical feature map $`\Phi` in the
+Kolmogorov space of {lean}`k`. It is meaningful when $`\Phi` is {lean}`μ`-integrable, for example
+for a continuous kernel and a finite measure on a compact space
+({name}`Matrix.PosSemidef.integrable_kolmogorovFeature`), or on a second-countable space when the
+kernel has bounded diagonal ({name}`Matrix.PosSemidef.integrable_kolmogorovFeature_of_le`). -/
 def kernelMeanEmbedding (hk : Matrix.PosSemidef k) (μ : Measure X) : KolmogorovSpace hk :=
   ∫ x, hk.kolmogorovFeature x ∂μ
 
@@ -200,8 +208,8 @@ theorem inner_kolmogorovFeature_kernelMeanEmbedding (hk : Matrix.PosSemidef k) {
   rw [kernelMeanEmbedding, ← integral_inner hμ]
   simp only [inner_kolmogorovFeature]
 
-/-- **Inner products of kernel mean embeddings** are double integrals of the kernel:
-`⟪m μ, m ν⟫ = ∫ y, ∫ x, k x y ∂μ ∂ν`. -/
+/-- *Inner products of kernel mean embeddings* are double integrals of the kernel:
+$`\langle m(\mu), m(\nu) \rangle = \int \int k(x, y) \, d\mu(x) \, d\nu(y)`. -/
 theorem inner_kernelMeanEmbedding (hk : Matrix.PosSemidef k) {μ ν : Measure X}
     (hμ : Integrable hk.kolmogorovFeature μ) (hν : Integrable hk.kolmogorovFeature ν) :
     ⟪hk.kernelMeanEmbedding μ, hk.kernelMeanEmbedding ν⟫_ℝ = ∫ y, ∫ x, k x y ∂μ ∂ν := by
@@ -211,10 +219,10 @@ theorem inner_kernelMeanEmbedding (hk : Matrix.PosSemidef k) {μ ν : Measure X}
   rw [real_inner_comm, inner_kolmogorovFeature_kernelMeanEmbedding hk hμ]
   exact integral_congr_ae (ae_of_all _ fun x ↦ hk.isHermitian.apply x y)
 
-/-- **The kernel energy of a difference of measures.** The squared distance of two kernel mean
-embeddings is the double integral of `k` against `(μ - ν) ⊗ (μ - ν)`, written out as
-`∫∫ k dμ dμ - 2 ∫∫ k dμ dν + ∫∫ k dν dν`, the two cross terms being equal by symmetry of `k`; in
-particular this energy is nonnegative. -/
+/-- *The kernel energy of a difference of measures.* The squared distance of two kernel mean
+embeddings is the double integral of {lean}`k` against $`(\mu - \nu) \otimes (\mu - \nu)`, written
+out as $`\iint k \, d\mu \, d\mu - 2 \iint k \, d\mu \, d\nu + \iint k \, d\nu \, d\nu`, the two
+cross terms being equal by symmetry of {lean}`k`; in particular this energy is nonnegative. -/
 theorem norm_kernelMeanEmbedding_sub_sq (hk : Matrix.PosSemidef k) {μ ν : Measure X}
     (hμ : Integrable hk.kolmogorovFeature μ) (hν : Integrable hk.kolmogorovFeature ν) :
     ‖hk.kernelMeanEmbedding μ - hk.kernelMeanEmbedding ν‖ ^ 2 =
@@ -223,15 +231,15 @@ theorem norm_kernelMeanEmbedding_sub_sq (hk : Matrix.PosSemidef k) {μ ν : Meas
     inner_kernelMeanEmbedding hk hμ hμ, inner_kernelMeanEmbedding hk hμ hν,
     inner_kernelMeanEmbedding hk hν hν]
 
-/-- Every vector `f` of the Kolmogorov space integrates against `μ` through the mean embedding:
-`⟪f, m μ⟫ = ∫ ⟪f, Φ x⟫ dμ`. -/
+/-- Every vector {lean}`f` of the Kolmogorov space integrates against {lean}`μ` through the mean
+embedding: $`\langle f, m(\mu) \rangle = \int \langle f, \Phi(x) \rangle \, d\mu`. -/
 theorem inner_kernelMeanEmbedding_eq_integral_inner (hk : Matrix.PosSemidef k) {μ : Measure X}
     (hμ : Integrable hk.kolmogorovFeature μ) (f : hk.KolmogorovSpace) :
     ⟪f, hk.kernelMeanEmbedding μ⟫_ℝ = ∫ x, ⟪f, hk.kolmogorovFeature x⟫_ℝ ∂μ := by
   rw [kernelMeanEmbedding_def, integral_inner hμ]
 
-/-- The difference of the integrals of `x ↦ ⟪f, Φ x⟫` is the coefficient of `f` against the
-difference of the mean embeddings. -/
+/-- The difference of the integrals of $`x \mapsto \langle f, \Phi(x) \rangle` is the coefficient of
+{lean}`f` against the difference of the mean embeddings. -/
 theorem integral_inner_sub_integral_inner (hk : Matrix.PosSemidef k) {μ ν : Measure X}
     (hμ : Integrable hk.kolmogorovFeature μ) (hν : Integrable hk.kolmogorovFeature ν)
     (f : hk.KolmogorovSpace) :
@@ -240,8 +248,8 @@ theorem integral_inner_sub_integral_inner (hk : Matrix.PosSemidef k) {μ ν : Me
   rw [inner_sub_right, hk.inner_kernelMeanEmbedding_eq_integral_inner hμ,
     hk.inner_kernelMeanEmbedding_eq_integral_inner hν]
 
-/-- **The witness function.** The coefficient of a feature vector `Φ x` against `m μ - m ν` is
-`∫ k x y dμ - ∫ k x y dν`. -/
+/-- *The witness function.* The coefficient of a feature vector $`\Phi x` against $`m \mu - m \nu`
+is $`\int k(x, y) \, d\mu - \int k(x, y) \, d\nu`. -/
 theorem inner_kolmogorovFeature_kernelMeanEmbedding_sub (hk : Matrix.PosSemidef k)
     {μ ν : Measure X} (hμ : Integrable hk.kolmogorovFeature μ)
     (hν : Integrable hk.kolmogorovFeature ν) (x : X) :
@@ -254,7 +262,7 @@ section Universal
 
 variable [TopologicalSpace X] [CompactSpace X] [BorelSpace X] [HasOuterApproxClosed X]
 
-/-- **The mean embedding of a universal kernel is injective.** For a jointly continuous universal
+/-- *The mean embedding of a universal kernel is injective.* For a jointly continuous universal
 positive-definite kernel on a compact metrizable space, two finite Borel measures have the same
 mean embedding exactly when they are equal. -/
 theorem kernelMeanEmbedding_inj (hk : Matrix.PosSemidef k) (hkc : Continuous (uncurry k))

@@ -9,26 +9,28 @@ public import TauCeti.Analysis.Polynomial.Monic.OfCoeff
 public import TauCeti.Analysis.Complex.RemovableSingularity
 import Mathlib.RingTheory.Polynomial.IntegralNormalization
 
+set_option doc.verso true
+
 /-!
 # Extending analytic polynomial root branches across a hyperplane
 
-An analytic root branch of a monic polynomial family on `U × (s \ {c₀})`
-extends analytically to `U × s` when the lower coefficients are continuous there.
+An analytic root branch of a monic polynomial family on $`U \times (s \setminus \{c_0\})`
+extends analytically to $`U \times s` when the lower coefficients are continuous there.
 A complete factorization extends with all factors, so multiplicities are retained.
 The extension still solves the polynomial equation, including on the hyperplane.
 For a nonmonic family of fixed degree off the hyperplane, with continuous coefficients
 and analytic leading coefficient, multiplying a root branch by the leading coefficient
 gives an analytic extension. In particular, if that
-coefficient is `(z - c₀)^a` times a nowhere-zero analytic function, the branch
-has a Laurent form with pole order at most `a`.
+coefficient is $`(z - c_0)^a` times a nowhere-zero analytic function, the branch
+has a Laurent form with pole order at most $`a`.
 
 These results supply the extension step in Puiseux arguments with parameters;
 they start with single-valued analytic branches on the punctured domain. No
 simplicity or distinctness of the roots is required at the hyperplane.
 
-The proofs use Mathlib's `Polynomial.integralNormalization` to scale a root
+The proofs use Mathlib's {name}`Polynomial.integralNormalization` to scale a root
 by the leading coefficient, Cauchy's root bound in coefficient coordinates,
-and `TauCeti.exists_analyticOnNhd_prod_eqOn` for joint analytic extension.
+and {name}`TauCeti.exists_analyticOnNhd_prod_eqOn` for joint analytic extension.
 
 Reference: S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's
 method for CAD construction*, J. Symbolic Comput. 92 (2019), §4.
@@ -43,10 +45,10 @@ namespace TauCeti.Polynomial
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   {U : Set V} {s : Set ℂ} {c₀ : ℂ} {d : ℕ}
 
-/-- An analytic root branch of a monic family extends across `z = c₀`, and its
+/-- An analytic root branch of a monic family extends across $`z = c_0`, and its
 extension remains a root. The coefficients need only be continuous on the full
 domain. The extension is unique there by
-`TauCeti.eqOn_prod_of_eqOn_prod_diff_singleton`. -/
+{name}`TauCeti.eqOn_prod_of_eqOn_prod_diff_singleton`. -/
 theorem exists_analyticOnNhd_isRoot_monicOfCoeff
     (c : V × ℂ → Fin d → ℂ) {r : V × ℂ → ℂ} (hU : IsOpen U) (hs : IsOpen s)
     (hc : ContinuousOn c (U ×ˢ s)) (hr : AnalyticOnNhd ℂ r (U ×ˢ (s \ {c₀})))
@@ -78,7 +80,7 @@ theorem exists_analyticOnNhd_isRoot_monicOfCoeff
   exact TauCeti.eqOn_prod_of_eqOn_prod_diff_singleton hs heval continuousOn_const hzero
 
 /-- A complete analytic factorization of a monic family on the punctured domain
-extends to a factorization on the full domain, even when roots collide at `z = c₀`.
+extends to a factorization on the full domain, even when roots collide at $`z = c_0`.
 The indexing retains all factors, including repetitions. -/
 theorem exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C
     (c : V × ℂ → Fin d → ℂ) (r : Fin d → V × ℂ → ℂ) (hU : IsOpen U) (hs : IsOpen s)
@@ -104,7 +106,7 @@ theorem exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C
   simp only [hfac y hy, eval_prod, eval_sub, eval_X, eval_C, hgr _ hy]
 
 /-- For a polynomial family with continuous coefficients and fixed degree off
-`z = c₀`, multiplying an analytic root branch by the degree-`d` coefficient removes
+$`z = c_0`, multiplying an analytic root branch by the degree-{lean}`d` coefficient removes
 its singularity. That coefficient may vanish on the hyperplane. -/
 theorem exists_analyticOnNhd_coeff_mul_of_isRoot
     (F : V × ℂ → ℂ[X]) {r : V × ℂ → ℂ} (hU : IsOpen U) (hs : IsOpen s)
@@ -147,9 +149,9 @@ theorem exists_analyticOnNhd_coeff_mul_of_isRoot
   obtain ⟨g, hg, hgr, _⟩ := exists_analyticOnNhd_isRoot_monicOfCoeff c hU hs hc ha hscaled
   exact ⟨g, hg, hgr⟩
 
-/-- If the leading coefficient is `(z - c₀)^a` times a nowhere-zero analytic
-function, an analytic root branch has a Laurent form with pole order at most `a`:
-`(z - c₀)^a * r` extends analytically to the full domain. -/
+/-- If the leading coefficient is $`(z - c_0)^a` times a nowhere-zero analytic
+function, an analytic root branch has a Laurent form with pole order at most {lean}`a`:
+$`(z - c_0)^a \cdot r` extends analytically to the full domain. -/
 theorem exists_analyticOnNhd_pow_mul_of_isRoot
     (F : V × ℂ → ℂ[X]) {r u : V × ℂ → ℂ} {a : ℕ} (hU : IsOpen U) (hs : IsOpen s)
     (hF : ∀ i ≤ d, ContinuousOn (fun x => (F x).coeff i) (U ×ˢ s))

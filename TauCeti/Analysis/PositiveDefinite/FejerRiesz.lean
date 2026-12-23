@@ -16,41 +16,47 @@ import TauCeti.Algebra.Polynomial.OfFn
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.Complex.Polynomial.Circle
 import TauCeti.Analysis.Complex.Polynomial.ConjugateReflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fejér–Riesz theorem
 
-A trigonometric polynomial `p z = ∑_{|k| ≤ n} a k z ^ k` that is nonnegative on the unit circle
-and not identically zero there is `‖q z‖ ^ 2` on the circle for exactly one polynomial `q` of
-degree at most `n` with no zero in the open unit disc and a constant coefficient `q.coeff 0` that
-is real and positive. Here `0 < q.coeff 0` is the order of the `ComplexOrder` scope, in which
-`0 < c` means that `c` is real and positive.
+A trigonometric polynomial $`p z = \sum_{|k| \le n} a k z^k` that is nonnegative on the unit circle
+and not identically zero there is $`\|q z\|^2` on the circle for exactly one polynomial $`q` of
+degree at most $`n` with no zero in the open unit disc and a constant coefficient
+$`\operatorname{coeff}(q, 0)` that is real and positive. Here $`0 < \operatorname{coeff}(q, 0)` is
+the order {name}`Complex.partialOrder`, made an instance by {lit}`open scoped ComplexOrder`, in
+which $`0 < c` means that $`c` is real and positive.
 
 ## Main statements
 
-* `TauCeti.existsUnique_polynomial_fejerRiesz`: the Fejér–Riesz theorem, with uniqueness of the
-  outer factor `q`.
+* {forward}`TauCeti.existsUnique_polynomial_fejerRiesz`: the Fejér–Riesz theorem, with uniqueness of
+  the outer factor $`q`.
 
 ## Implementation notes
 
-We work with the polynomial `P = ∑ k, a k X ^ (k + n)`, so that `p z = conj z ^ n * P z` on the
-circle. Since `p` is real there, `P` has degree at most `2 n` and equals its conjugate reflection
-`X ^ (2 n) * conj P (1 / X)`, so its nonzero roots come in pairs `ζ`, `(conj ζ)⁻¹`. A root on the
-circle has multiplicity at least two, since `p` has a minimum there. Existence goes by induction
-on `n`, and only nonnegativity is carried through the induction: the degree bound follows from
-it at each step. If the constant coefficient of `P` is `0`, divide out `X`. Otherwise write
-`P = (X - C η) * ((X - C (conj η)⁻¹) * R)` for a root `η` with `1 ≤ ‖η‖`. On the circle `p` is
-`‖z - η‖ ^ 2` times the twisted values of `C (-(conj η)⁻¹) * R` at index `n - 1`, which are
-therefore nonnegative for `z ≠ η` and, by continuity, at `η`. Multiply the outer factor of that
-polynomial by `X - C η`.
-For uniqueness, `‖q‖ ^ 2` on the circle determines the product of `q` and its conjugate
-reflection, and this product determines an outer factor `q` with real positive `q.coeff 0`
-(`Polynomial.eq_of_mul_reflect_map_conj_eq`).
+We work with the polynomial $`P = \sum_k a(k) X^{k + n}`, so that
+$`p(z) = \operatorname{conj}(z)^n \cdot P(z)` on the circle. Since $`p` is real there, $`P` has
+degree at most $`2 n` and equals its conjugate reflection
+$`X^{2 n} \cdot \operatorname{conj}(P, 1 / X)`, so its nonzero roots come in pairs $`\zeta`,
+$`\operatorname{conj}(\zeta)^{-1}`. A root on the circle has multiplicity at least two, since $`p`
+has a minimum there. Existence goes by induction on $`n`, and only nonnegativity is carried through
+the induction: the degree bound follows from it at each step. If the constant coefficient of $`P` is
+$`0`, divide out $`X`. Otherwise write
+$`P = (X - C(\eta)) \cdot ((X - C(\operatorname{conj}(\eta)^{-1})) \cdot R)` for a root $`\eta` with
+$`1 \le \|\eta\|`. On the circle $`p` is $`\|z - \eta\|^2` times the twisted values of
+$`C(-\operatorname{conj}(\eta)^{-1}) \cdot R` at index $`n - 1`, which are therefore nonnegative for
+$`z \ne \eta` and, by continuity, at $`\eta`. Multiply the outer factor of that polynomial by
+$`X - C \eta`. For uniqueness, $`\|q\|^2` on the circle determines the product of $`q` and its
+conjugate reflection, and this product determines an outer factor $`q` with real positive
+$`\operatorname{coeff}(q, 0)` ({name}`Polynomial.eq_of_mul_reflect_map_conj_eq`).
 
 ## References
 
-* Michael A. Dritschel and James Rovnyak, *The operator Fejér–Riesz theorem*, arXiv:0903.3639,
-  version 1 (March 2009), published in *A Glimpse at Hilbert Space Operators*, Birkhäuser, 2010:
+* Michael A. Dritschel and James Rovnyak, _The operator Fejér–Riesz theorem_, arXiv:0903.3639,
+  version 1 (March 2009), published in _A Glimpse at Hilbert Space Operators_, Birkhäuser, 2010:
   §1, p. 2 (the classical Fejér–Riesz theorem); Theorem 2.1, p. 4, and the remark on uniqueness
   after its proof, p. 7.
 -/
@@ -64,14 +70,14 @@ namespace TauCeti
 
 namespace FejerRiesz
 
-/-- Nonnegative twisted values `conj z ^ n * P z` are real. -/
+/-- Nonnegative twisted values $`\operatorname{conj}(z)^n \cdot P(z)` are real. -/
 private lemma im_eq_zero_of_nonneg {n : ℕ} {P : ℂ[X]}
     (hnn : ∀ z : Circle, 0 ≤ conj (z : ℂ) ^ n * P.eval (z : ℂ)) (z : Circle) :
     (conj (z : ℂ) ^ n * P.eval (z : ℂ)).im = 0 :=
   (Complex.nonneg_iff.1 (hnn z)).2.symm
 
-/-- Nonnegativity of `conj z ^ n * P z` on the circle minus one point extends to the whole
-circle, by continuity. -/
+/-- Nonnegativity of $`\operatorname{conj}(z)^n \cdot P(z)` on the circle minus one point extends to
+the whole circle, by continuity. -/
 private lemma nonneg_of_forall_ne {n : ℕ} {P : ℂ[X]} (η : ℂ)
     (h : ∀ z : Circle, (z : ℂ) ≠ η → 0 ≤ conj (z : ℂ) ^ n * P.eval (z : ℂ)) (z : Circle) :
     0 ≤ conj (z : ℂ) ^ n * P.eval (z : ℂ) := by
@@ -84,8 +90,9 @@ private lemma nonneg_of_forall_ne {n : ℕ} {P : ℂ[X]} (η : ℂ)
     (fun w hw ↦ h w fun h' ↦ mem_compl_singleton_iff.1 hw (Circle.coe_injective (h'.trans hz.symm)))
     continuousOn_const hg.continuousOn (dense_compl_singleton z z)
 
-/-- On the circle, the twisted value of `(X - C η) * ((X - C (conj η)⁻¹) * R)` at index `n + 1` is
-`‖z - η‖ ^ 2` times the twisted value of `C (-(conj η)⁻¹) * R` at index `n`. -/
+/-- On the circle, the twisted value of {lean}`(X - C η) * ((X - C (conj η)⁻¹) * R)` at index
+$`n + 1` is $`\|z - \eta\|^2` times the twisted value of {lean}`C (-(conj η)⁻¹) * R` at index
+{lean}`n`. -/
 private lemma conj_pow_mul_eval_eq {n : ℕ} {η : ℂ} (hη : η ≠ 0) (R : ℂ[X]) (z : Circle) :
     conj (z : ℂ) ^ (n + 1) * ((X - C η) * ((X - C (conj η)⁻¹) * R)).eval (z : ℂ) =
       ((‖(z : ℂ) - η‖ ^ 2 : ℝ) : ℂ) * (conj (z : ℂ) ^ n * (C (-(conj η)⁻¹) * R).eval (z : ℂ)) := by
@@ -94,13 +101,14 @@ private lemma conj_pow_mul_eval_eq {n : ℕ} {η : ℂ} (hη : η ≠ 0) (R : �
   linear_combination (-(conj η)⁻¹ * ((‖(z : ℂ) - η‖ ^ 2 : ℝ) : ℂ) * R.eval (z : ℂ) *
     conj (z : ℂ) ^ n) * Circle.conj_coe_mul_self z
 
-/-- `P` has an outer factor of degree at most `n`: a polynomial `q` of degree at most `n` with no
-zero in the open unit disc and `conj z ^ n * P z = ‖q z‖ ^ 2` on the circle. -/
+/-- {lean}`P` has an outer factor of degree at most {lean}`n`: a polynomial $`q` of degree at most
+{lean}`n` with no zero in the open unit disc and $`\operatorname{conj}(z)^n \cdot P(z) = \|q(z)\|^2`
+on the circle. -/
 private def HasOuterFactor (n : ℕ) (P : ℂ[X]) : Prop :=
   ∃ q : ℂ[X], q.natDegree ≤ n ∧ (∀ w : ℂ, ‖w‖ < 1 → q.eval w ≠ 0) ∧
     ∀ z : Circle, conj (z : ℂ) ^ n * P.eval (z : ℂ) = ((‖q.eval (z : ℂ)‖ ^ 2 : ℝ) : ℂ)
 
-/-- The case `n = 0`: a positive constant is the square of the norm of its square root. -/
+/-- The case $`n = 0`: a positive constant is the square of the norm of its square root. -/
 private lemma hasOuterFactor_zero {P : ℂ[X]} (hP0 : P ≠ 0)
     (hnn : ∀ z : Circle, 0 ≤ conj (z : ℂ) ^ 0 * P.eval (z : ℂ)) : HasOuterFactor 0 P := by
   have hP : P.natDegree ≤ 0 :=
@@ -117,9 +125,10 @@ private lemma hasOuterFactor_zero {P : ℂ[X]} (hP0 : P ≠ 0)
   · rw [eval_C, eval_C, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _),
       Real.sq_sqrt hpos.le, pow_zero, one_mul, ← hcre]
 
-/-- Assume that each nonzero `P` with `conj z ^ n * P z ≥ 0` on the circle has an outer factor of
-degree at most `n`. Then a nonzero `P` with `conj z ^ (n + 1) * P z ≥ 0` on the circle and
-`P.coeff 0 = 0` has one of degree at most `n + 1`. -/
+/-- Assume that each nonzero {lean}`P` with $`\operatorname{conj}(z)^n \cdot P(z) \ge 0` on the
+circle has an outer factor of degree at most {lean}`n`. Then a nonzero {lean}`P` with
+$`\operatorname{conj}(z)^{n + 1} \cdot P(z) \ge 0` on the circle and {lean}`P.coeff 0 = 0` has one
+of degree at most $`n + 1`. -/
 private lemma hasOuterFactor_of_coeff_zero {n : ℕ}
     (ih : ∀ P : ℂ[X], P ≠ 0 → (∀ z : Circle, 0 ≤ conj (z : ℂ) ^ n * P.eval (z : ℂ)) →
       HasOuterFactor n P)
@@ -135,9 +144,10 @@ private lemma hasOuterFactor_of_coeff_zero {n : ℕ}
     ih P₁ (right_ne_zero_of_mul hP0) (fun z ↦ by rw [← heq]; exact hnn z)
   exact ⟨q, hq1.trans n.le_succ, hq2, fun z ↦ by rw [heq, hq3]⟩
 
-/-- A polynomial `P` with `conj z ^ (n + 1) * P z ≥ 0` on the circle and nonzero constant
-coefficient has a root `η` with `1 ≤ ‖η‖` such that `P = (X - C η) * ((X - C (conj η)⁻¹) * R)`
-for a polynomial `R`. -/
+/-- A polynomial {lean}`P` with $`\operatorname{conj}(z)^{n + 1} \cdot P(z) \ge 0` on the circle and
+nonzero constant coefficient has a root $`\eta` with $`1 \le \|\eta\|` such that
+$`P = (X - C(\eta)) \cdot ((X - C(\operatorname{conj}(\eta)^{-1})) \cdot R)` for a polynomial $`R`.
+-/
 private lemma exists_eq_mul_root_pair {n : ℕ} {P : ℂ[X]}
     (hnn : ∀ z : Circle, 0 ≤ conj (z : ℂ) ^ (n + 1) * P.eval (z : ℂ)) (h0 : P.coeff 0 ≠ 0) :
     ∃ (η : ℂ) (R : ℂ[X]), 1 ≤ ‖η‖ ∧ P = (X - C η) * ((X - C (conj η)⁻¹) * R) := by
@@ -180,9 +190,11 @@ private lemma exists_eq_mul_root_pair {n : ℕ} {P : ℂ[X]}
       eval_divByMonic_X_sub_C_self]
     exact eval_derivative_eq_zero_of_nonneg (ζ := ζ') hnn hη
 
-/-- Assume that each nonzero `P` with `conj z ^ n * P z ≥ 0` on the circle has an outer factor of
-degree at most `n`. Then a nonzero `P = (X - C η) * ((X - C (conj η)⁻¹) * R)` with `1 ≤ ‖η‖`
-and `conj z ^ (n + 1) * P z ≥ 0` on the circle has one of degree at most `n + 1`. -/
+/-- Assume that each nonzero {lean}`P` with $`\operatorname{conj}(z)^n \cdot P(z) \ge 0` on the
+circle has an outer factor of degree at most {lean}`n`. Then a nonzero
+{lean}`P = (X - C η) * ((X - C (conj η)⁻¹) * R)` with $`1 \le \|\eta\|` and
+$`\operatorname{conj}(z)^{n + 1} \cdot P(z) \ge 0` on the circle has one of degree at most $`n + 1`.
+-/
 private lemma hasOuterFactor_of_eq_mul {n : ℕ}
     (ih : ∀ P : ℂ[X], P ≠ 0 → (∀ z : Circle, 0 ≤ conj (z : ℂ) ^ n * P.eval (z : ℂ)) →
       HasOuterFactor n P)
@@ -213,8 +225,8 @@ private lemma hasOuterFactor_of_eq_mul {n : ℕ}
     push_cast
     ring
 
-/-- A nonzero polynomial `P` with `conj z ^ n * P z ≥ 0` on the circle has an outer factor of
-degree at most `n`. -/
+/-- A nonzero polynomial {lean}`P` with $`\operatorname{conj}(z)^n \cdot P(z) \ge 0` on the circle
+has an outer factor of degree at most {lean}`n`. -/
 private lemma hasOuterFactor : ∀ (n : ℕ) (P : ℂ[X]), P ≠ 0 →
     (∀ z : Circle, 0 ≤ conj (z : ℂ) ^ n * P.eval (z : ℂ)) → HasOuterFactor n P
   | 0, _, hP0, hnn => hasOuterFactor_zero hP0 hnn
@@ -224,11 +236,12 @@ private lemma hasOuterFactor : ∀ (n : ℕ) (P : ℂ[X]), P ≠ 0 →
     · obtain ⟨η, R, hη, hPR⟩ := exists_eq_mul_root_pair hnn h0
       exact hasOuterFactor_of_eq_mul (hasOuterFactor n) hη hPR hP0 hnn
 
-/-- The polynomial `∑ k, a k X ^ (k + n)` attached to a trigonometric polynomial. -/
+/-- The polynomial $`\sum_k a(k) X^{k + n}` attached to a trigonometric polynomial. -/
 private noncomputable def toPolynomial (n : ℕ) (a : ℤ → ℂ) : ℂ[X] :=
   ofFn (2 * n + 1) fun i ↦ a ((i : ℕ) - n)
 
-/-- On the circle, the trigonometric polynomial is `conj z ^ n` times its attached polynomial. -/
+/-- On the circle, the trigonometric polynomial is $`\operatorname{conj}(z)^n` times its attached
+polynomial. -/
 private lemma conj_pow_mul_eval_toPolynomial (n : ℕ) (a : ℤ → ℂ) (z : Circle) :
     conj (z : ℂ) ^ n * (toPolynomial n a).eval (z : ℂ) =
       ∑ k ∈ Finset.Icc (-(n : ℤ)) n, a k * (z : ℂ) ^ k := by
@@ -244,10 +257,10 @@ end FejerRiesz
 
 open FejerRiesz
 
-/-- **The Fejér–Riesz theorem**, existence. A trigonometric polynomial
-`∑_{|k| ≤ n} a k z ^ k` that is nonnegative on the circle and not identically zero there is
-`‖q z‖ ^ 2` on the circle for a polynomial `q` of degree at most `n` with no zero in the open
-unit disc and a positive constant coefficient. -/
+/-- *The Fejér–Riesz theorem*, existence. A trigonometric polynomial $`\sum_{|k| \le n} a k z^k`
+that is nonnegative on the circle and not identically zero there is $`\|q z\|^2` on the circle for a
+polynomial $`q` of degree at most {lean}`n` with no zero in the open unit disc and a positive
+constant coefficient. -/
 private theorem exists_polynomial_fejerRiesz (n : ℕ) (a : ℤ → ℂ)
     (hnonneg : ∀ z : Circle, 0 ≤ ∑ k ∈ Finset.Icc (-(n : ℤ)) n, a k * (z : ℂ) ^ k)
     (hne : ∃ z : Circle, ∑ k ∈ Finset.Icc (-(n : ℤ)) n, a k * (z : ℂ) ^ k ≠ 0) :
@@ -272,11 +285,12 @@ private theorem exists_polynomial_fejerRiesz (n : ℕ) (a : ℤ → ℂ)
   · rw [← conj_pow_mul_eval_toPolynomial, hq3]
     simp only [eval_mul, eval_C, norm_mul, Circle.norm_coe, one_mul]
 
-/-- **The Fejér–Riesz theorem.** A trigonometric polynomial `∑_{|k| ≤ n} a k z ^ k` that is
-nonnegative on the circle and not identically zero there is `‖q z‖ ^ 2` on the circle for exactly
-one polynomial `q` of degree at most `n` with no zero in the open unit disc and `q.coeff 0` real
-and positive. Nonnegativity and positivity in `ℂ` are those of the `ComplexOrder` scope: `0 ≤ c`
-means that `c` is real and nonnegative, `0 < c` that it is real and positive. -/
+/-- *The Fejér–Riesz theorem.* A trigonometric polynomial $`\sum_{|k| \le n} a k z^k` that is
+nonnegative on the circle and not identically zero there is $`\|q z\|^2` on the circle for exactly
+one polynomial $`q` of degree at most {lean}`n` with no zero in the open unit disc and
+$`\operatorname{coeff}(q, 0)` real and positive. Nonnegativity and positivity in $`\mathbb{C}` are
+those of {name}`Complex.partialOrder`, made an instance by {lit}`open scoped ComplexOrder`:
+$`0 \le c` means that $`c` is real and nonnegative, $`0 < c` that it is real and positive. -/
 theorem existsUnique_polynomial_fejerRiesz (n : ℕ) (a : ℤ → ℂ)
     (hnonneg : ∀ z : Circle, 0 ≤ ∑ k ∈ Finset.Icc (-(n : ℤ)) n, a k * (z : ℂ) ^ k)
     (hne : ∃ z : Circle, ∑ k ∈ Finset.Icc (-(n : ℤ)) n, a k * (z : ℂ) ^ k ≠ 0) :

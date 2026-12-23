@@ -7,59 +7,65 @@ module
 
 public import Mathlib.Topology.Algebra.Polynomial
 public import TauCeti.Analysis.Polynomial.L1Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds in terms of root bounds
 
-Mathlib's `Polynomial.coeff_le_of_roots_le` bounds every coefficient of a monic polynomial by
-`B ^ (p.natDegree - i)` times a binomial coefficient, where `B` bounds all its roots. This file
-adds the estimate for the constant coefficient that keeps the factor of a distinguished root `w`
-separate:
+Mathlib's {name}`Polynomial.coeff_le_of_roots_le` bounds every coefficient of a monic polynomial by
+$`B^{\operatorname{natDegree}(p) - i}` times a binomial coefficient, where $`B` bounds all its
+roots. This file adds the estimate for the constant coefficient that keeps the factor of a
+distinguished root $`w` separate:
 
-  `‖p.coeff 0‖ ≤ ‖w‖ * B ^ (p.natDegree - 1)`
+  $`\|\operatorname{coeff}(p, 0)\| \le \|w\| \cdot B^{\operatorname{natDegree}(p) - 1}`
 
-for a monic `p` with a root `w` and all roots in the closed disc of radius `B`.
+for a monic $`p` with a root $`w` and all roots in the closed disc of radius $`B`.
 
-It also bounds an explicit finite product `∏ₖ (X - zₖ)` over a seminormed commutative ring with
-`‖1‖ = 1`. If `‖zₖ‖ ≤ Mₖ`, every coefficient has norm at most `∏ₖ (1 + Mₖ)`; the bounds `Mₖ`
-may differ from root to root. If the roots are moved to `wₖ` with `‖zₖ‖ ≤ M` and
-`‖wₖ - zₖ‖ ≤ δ`, every coefficient moves by at most `h δ (1 + M + δ) ^ (h - 1)`, where `h` is
-the number of factors; in particular it moves by less than `1 / 4` once
-`4 h (2 + M) ^ (h - 1) δ < 1`. These are the estimates used to recover a polynomial with integer
-coefficients, such as a Hilbert class polynomial, from sufficiently precise approximations to
-its roots.
+It also bounds an explicit finite product $`\prod_k (X - z_k)` over a seminormed commutative ring
+with $`\|1\| = 1`. If $`\|z_k\| \le M_k`, every coefficient has norm at most $`\prod_k (1 + M_k)`;
+the bounds $`M_k` may differ from root to root. If the roots are moved to $`w_k` with
+$`\|z_k\| \le M` and $`\|w_k - z_k\| \le \delta`, every coefficient moves by at most
+$`h \delta (1 + M + \delta)^{h - 1}`, where $`h` is the number of factors; in particular it moves by
+less than $`1 / 4` once $`4 h (2 + M)^{h - 1} \delta < 1`. These are the estimates used to recover a
+polynomial with integer coefficients, such as a Hilbert class polynomial, from sufficiently precise
+approximations to its roots.
 
-The recovery step itself is the last part of the file. An integer polynomial is determined by
-real intervals around its coefficients that each contain a single integer, and two integer
-polynomials whose coefficients lie within a combined distance `< 1` of those of a common
-polynomial over `ℝ` or `ℂ` are equal. Consequently, if an integer polynomial `Q` is
-`∏ₖ (X - zₖ)` and the roots are known to precision `δ` as above, then `Q` is the only integer
-polynomial whose coefficients lie within `3 / 4` of those of the approximate product.
+The recovery step itself is the last part of the file. An integer polynomial is determined by real
+intervals around its coefficients that each contain a single integer, and two integer polynomials
+whose coefficients lie within a combined distance $`< 1` of those of a common polynomial over
+$`\mathbb{R}` or $`\mathbb{C}` are equal. Consequently, if an integer polynomial $`Q` is
+$`\prod_k (X - z_k)` and the roots are known to precision $`\delta` as above, then $`Q` is the only
+integer polynomial whose coefficients lie within $`3 / 4` of those of the approximate product.
 
 ## Main results
 
-* `Polynomial.norm_coeff_zero_le_norm_mul_pow_of_roots_le`: the constant coefficient of a monic
-  polynomial with bounded roots is at most `‖w‖ * B ^ (p.natDegree - 1)` at each root `w`.
-* `Polynomial.norm_coeff_le_of_roots_erase_le`: the coefficients of a monic polynomial with a
-  distinguished root of norm at most `B` and all other roots of norm at most `1`.
-* `Polynomial.l1Norm_prod_X_sub_C_le`, `Polynomial.norm_coeff_prod_X_sub_C_le`: the coefficients
-  of `∏ₖ (X - zₖ)` with `‖zₖ‖ ≤ Mₖ` are bounded by `∏ₖ (1 + Mₖ)`.
-* `Polynomial.l1Norm_prod_X_sub_C_sub_prod_X_sub_C_le`,
-  `Polynomial.norm_coeff_prod_X_sub_C_sub_prod_X_sub_C_le`: perturbing every root by at most `δ`
-  changes each coefficient by at most `h δ (1 + M + δ) ^ (h - 1)`.
-* `Polynomial.norm_coeff_prod_X_sub_C_sub_prod_X_sub_C_lt_one_div_four`: the perturbation is
-  below `1 / 4` once `4 h (2 + M) ^ (h - 1) δ < 1`.
-* `Polynomial.eq_of_coeff_mem_Icc`: an integer polynomial is the one whose coefficients are the
-  unique integers in real intervals containing its coefficients.
-* `Polynomial.eq_of_norm_coeff_sub_add_norm_coeff_sub_lt_one`: two integer polynomials whose
-  coefficients are within a combined distance `< 1` of those of a common polynomial are equal.
-* `Polynomial.eq_of_map_eq_prod_X_sub_C_of_norm_coeff_sub_le`: an integer polynomial
-  `∏ₖ (X - zₖ)` is recovered from approximations `wₖ` to its roots at the precision above, as the
-  only integer polynomial within `3 / 4` of `∏ₖ (X - wₖ)` coefficientwise.
+* {forward}`Polynomial.norm_coeff_zero_le_norm_mul_pow_of_roots_le`: the constant coefficient of a
+  monic polynomial with bounded roots is at most $`\|w\| \cdot B^{\operatorname{natDegree}(p) - 1}`
+  at each root $`w`.
+* {forward}`Polynomial.norm_coeff_le_of_roots_erase_le`: the coefficients of a monic polynomial with
+  a distinguished root of norm at most $`B` and all other roots of norm at most $`1`.
+* {forward}`Polynomial.l1Norm_prod_X_sub_C_le`, {forward}`Polynomial.norm_coeff_prod_X_sub_C_le`:
+  the coefficients of $`\prod_k (X - z_k)` with $`\|z_k\| \le M_k` are bounded by
+  $`\prod_k (1 + M_k)`.
+* {forward}`Polynomial.l1Norm_prod_X_sub_C_sub_prod_X_sub_C_le`,
+  {forward}`Polynomial.norm_coeff_prod_X_sub_C_sub_prod_X_sub_C_le`: perturbing every root by at
+  most $`\delta` changes each coefficient by at most $`h \delta (1 + M + \delta)^{h - 1}`.
+* {forward}`Polynomial.norm_coeff_prod_X_sub_C_sub_prod_X_sub_C_lt_one_div_four`: the perturbation
+  is below $`1 / 4` once $`4 h (2 + M)^{h - 1} \delta < 1`.
+* {forward}`Polynomial.eq_of_coeff_mem_Icc`: an integer polynomial is the one whose coefficients are
+  the unique integers in real intervals containing its coefficients.
+* {forward}`Polynomial.eq_of_norm_coeff_sub_add_norm_coeff_sub_lt_one`: two integer polynomials
+  whose coefficients are within a combined distance $`< 1` of those of a common polynomial are
+  equal.
+* {forward}`Polynomial.eq_of_map_eq_prod_X_sub_C_of_norm_coeff_sub_le`: an integer polynomial
+  $`\prod_k (X - z_k)` is recovered from approximations $`w_k` to its roots at the precision above,
+  as the only integer polynomial within $`3 / 4` of $`\prod_k (X - w_k)` coefficientwise.
 
 ## References
 
-* A. V. Sutherland, *Computing Hilbert class polynomials with the Chinese Remainder Theorem*,
+* A. V. Sutherland, _Computing Hilbert class polynomials with the Chinese Remainder Theorem_,
   Math. Comp. 80 (2011), Appendix 1, Lemma 8.
 -/
 
@@ -71,10 +77,10 @@ namespace Polynomial
 
 variable {K : Type*} [NormedField K]
 
-/-- **The constant coefficient against a distinguished root.** A monic polynomial `p` that splits
-over a normed field, all of whose roots are bounded by `B`, has constant coefficient at most
-`‖w‖ * B ^ (p.natDegree - 1)` at each root `w`: it is `±w` times the product of the remaining
-roots, each of modulus at most `B`. -/
+/-- *The constant coefficient against a distinguished root.* A monic polynomial {lean}`p` that
+splits over a normed field, all of whose roots are bounded by {lean}`B`, has constant coefficient at
+most {lean}`‖w‖ * B ^ (p.natDegree - 1)` at each root {lean}`w`: it is $`\pm w` times the product of
+the remaining roots, each of modulus at most {lean}`B`. -/
 theorem norm_coeff_zero_le_norm_mul_pow_of_roots_le {p : K[X]} {B : ℝ} (hp : p.Monic)
     (hs : Splits p) (hB : ∀ z ∈ p.roots, ‖z‖ ≤ B) {w : K} (hw : p.IsRoot w) :
     ‖p.coeff 0‖ ≤ ‖w‖ * B ^ (p.natDegree - 1) := by
@@ -107,11 +113,12 @@ theorem norm_coeff_zero_le_norm_mul_pow_of_roots_le {p : K[X]} {B : ℝ} (hp : p
   rw [hconst, norm_mul, norm_neg, ← hqdeg]
   exact mul_le_mul_of_nonneg_left hcoeff (norm_nonneg w)
 
-/-- **The coefficients against a distinguished root.** A monic polynomial `p` that splits over a
-normed field, with a root `w` of norm at most `B` whose remaining roots have norm at most `1`,
-has its coefficient of `X ^ (n - k)`, for `k < n = p.natDegree`, bounded in norm by
-`C(n-1, k-1) * B + C(n-1, k)`: it is `q_(n-k-1) - w * q_(n-k)` for the cofactor `q` of `X - w`,
-whose coefficients are bounded by Mathlib's `coeff_le_of_roots_le`. -/
+/-- *The coefficients against a distinguished root.* A monic polynomial {lean}`p` that splits over a
+normed field, with a root {lean}`w` of norm at most {lean}`B` whose remaining roots have norm at
+most $`1`, has its coefficient of $`X^{n - k}`, for $`k < n` with $`n =` {lean}`p.natDegree`,
+bounded in norm by $`C(n-1, k-1) \cdot B + C(n-1, k)`: it is $`q_{n-k-1} - w \cdot q_{n-k}` for the
+cofactor $`q` of $`X - w`, whose coefficients are bounded by Mathlib's {name}`coeff_le_of_roots_le`.
+-/
 theorem norm_coeff_le_of_roots_erase_le [DecidableEq K] {p : K[X]} {B : ℝ} (hp : p.Monic)
     (hs : Splits p) {w : K} (hw : p.IsRoot w) (hwB : ‖w‖ ≤ B)
     (hB : ∀ z ∈ p.roots.erase w, ‖z‖ ≤ 1) {k : ℕ} (hkn : k < p.natDegree) :
@@ -161,24 +168,25 @@ open scoped Finset
 
 variable {R : Type*} [SeminormedCommRing R] [NormOneClass R] {ι : Type*}
 
-/-- **Coefficient length of a root product.** If `‖z i‖ ≤ M i` for every `i ∈ s`, the
-coefficient l¹-norm of `∏ i ∈ s, (X - C (z i))` is at most `∏ i ∈ s, (1 + M i)`. -/
+/-- *Coefficient length of a root product.* If $`\|z i\| \le M i` for every $`i \in s`, the
+coefficient l¹-norm of {lean}`∏ i ∈ s, (X - C (z i))` is at most {lean}`∏ i ∈ s, (1 + M i)`. -/
 theorem l1Norm_prod_X_sub_C_le (s : Finset ι) (z : ι → R) {M : ι → ℝ}
     (hz : ∀ i ∈ s, ‖z i‖ ≤ M i) :
     (∏ i ∈ s, (X - C (z i))).l1Norm ≤ ∏ i ∈ s, (1 + M i) :=
   (l1Norm_prod_le s _).trans <| Finset.prod_le_prod₀ (fun _ _ ↦ l1Norm_nonneg _) fun i hi ↦ by
     simpa only [l1Norm_X_sub_C, add_le_add_iff_left] using hz i hi
 
-/-- **Coefficients of a root product.** If `‖z i‖ ≤ M i` for every `i ∈ s`, every coefficient
-of `∏ i ∈ s, (X - C (z i))` has norm at most `∏ i ∈ s, (1 + M i)`. -/
+/-- *Coefficients of a root product.* If $`\|z i\| \le M i` for every $`i \in s`, every coefficient
+of {lean}`∏ i ∈ s, (X - C (z i))` has norm at most {lean}`∏ i ∈ s, (1 + M i)`. -/
 theorem norm_coeff_prod_X_sub_C_le (s : Finset ι) (z : ι → R) {M : ι → ℝ}
     (hz : ∀ i ∈ s, ‖z i‖ ≤ M i) (n : ℕ) :
     ‖(∏ i ∈ s, (X - C (z i))).coeff n‖ ≤ ∏ i ∈ s, (1 + M i) :=
   (norm_coeff_le_l1Norm _ n).trans (l1Norm_prod_X_sub_C_le s z hz)
 
-/-- **Perturbing the roots of a product.** Let `s` have `h` elements, `‖z i‖ ≤ M` and
-`‖w i - z i‖ ≤ δ` for every `i ∈ s`. Then the coefficient l¹-norm of
-`∏ i ∈ s, (X - C (w i)) - ∏ i ∈ s, (X - C (z i))` is at most `h δ (1 + M + δ) ^ (h - 1)`. -/
+/-- *Perturbing the roots of a product.* Let {lean}`s` have $`h` elements, $`\|z i\| \le M` and
+$`\|w i - z i\| \le \delta` for every $`i \in s`. Then the coefficient l¹-norm of
+{lean}`∏ i ∈ s, (X - C (w i)) - ∏ i ∈ s, (X - C (z i))` is at most
+$`h \delta (1 + M + \delta)^{h - 1}`. -/
 theorem l1Norm_prod_X_sub_C_sub_prod_X_sub_C_le (s : Finset ι) (z w : ι → R) {M δ : ℝ}
     (hz : ∀ i ∈ s, ‖z i‖ ≤ M) (hw : ∀ i ∈ s, ‖w i - z i‖ ≤ δ) :
     (∏ i ∈ s, (X - C (w i)) - ∏ i ∈ s, (X - C (z i))).l1Norm ≤
@@ -228,20 +236,20 @@ theorem l1Norm_prod_X_sub_C_sub_prod_X_sub_C_le (s : Finset ι) (z w : ι → R)
           rw [hpow]
           ring
 
-/-- **Perturbing the roots of a product, coefficientwise.** Let `s` have `h` elements,
-`‖z i‖ ≤ M` and `‖w i - z i‖ ≤ δ` for every `i ∈ s`. Then every coefficient of
-`∏ i ∈ s, (X - C (w i)) - ∏ i ∈ s, (X - C (z i))` has norm at most
-`h δ (1 + M + δ) ^ (h - 1)`. -/
+/-- *Perturbing the roots of a product, coefficientwise.* Let {lean}`s` have $`h` elements,
+$`\|z i\| \le M` and $`\|w i - z i\| \le \delta` for every $`i \in s`. Then every coefficient of
+{lean}`∏ i ∈ s, (X - C (w i)) - ∏ i ∈ s, (X - C (z i))` has norm at most
+$`h \delta (1 + M + \delta)^{h - 1}`. -/
 theorem norm_coeff_prod_X_sub_C_sub_prod_X_sub_C_le (s : Finset ι) (z w : ι → R) {M δ : ℝ}
     (hz : ∀ i ∈ s, ‖z i‖ ≤ M) (hw : ∀ i ∈ s, ‖w i - z i‖ ≤ δ) (n : ℕ) :
     ‖(∏ i ∈ s, (X - C (w i)) - ∏ i ∈ s, (X - C (z i))).coeff n‖ ≤
       #s * δ * (1 + M + δ) ^ (#s - 1) :=
   (norm_coeff_le_l1Norm _ n).trans (l1Norm_prod_X_sub_C_sub_prod_X_sub_C_le s z w hz hw)
 
-/-- **A safe precision for the roots of a product.** Let `s` have `h` elements, `‖z i‖ ≤ M` and
-`‖w i - z i‖ ≤ δ` for every `i ∈ s`. If `4 h (2 + M) ^ (h - 1) δ < 1`, every coefficient of
-`∏ i ∈ s, (X - C (w i))` differs from the corresponding coefficient of
-`∏ i ∈ s, (X - C (z i))` by less than `1 / 4`. -/
+/-- *A safe precision for the roots of a product.* Let {lean}`s` have $`h` elements,
+$`\|z i\| \le M` and $`\|w i - z i\| \le \delta` for every $`i \in s`. If
+$`4 h (2 + M)^{h - 1} \delta < 1`, every coefficient of {lean}`∏ i ∈ s, (X - C (w i))` differs from
+the corresponding coefficient of {lean}`∏ i ∈ s, (X - C (z i))` by less than $`1 / 4`. -/
 theorem norm_coeff_prod_X_sub_C_sub_prod_X_sub_C_lt_one_div_four (s : Finset ι) (z w : ι → R)
     {M δ : ℝ} (hz : ∀ i ∈ s, ‖z i‖ ≤ M) (hw : ∀ i ∈ s, ‖w i - z i‖ ≤ δ)
     (hδ : 4 * #s * (2 + M) ^ (#s - 1) * δ < 1) (n : ℕ) :
@@ -270,12 +278,13 @@ section Recovery
 
 open scoped Finset
 
-/-- **Recovery from coefficient intervals.** Let `P` and `Q` be integer polynomials and, for each
-`k ≤ max P.natDegree Q.natDegree`, let `[l k, u k]` be a real interval that contains `Q.coeff k`
-and contains no integer other than `P.coeff k`. Then `P = Q`.
+/-- *Recovery from coefficient intervals.* Let {lean}`P` and {lean}`Q` be integer polynomials and,
+for each $`k \le` {lean}`max P.natDegree Q.natDegree`, let $`[l(k), u(k)]` be a real interval that
+contains $`\operatorname{coeff}(Q, k)` and contains no integer other than
+$`\operatorname{coeff}(P, k)`. Then $`P = Q`.
 
-The hypothesis is on the exact coefficient `Q.coeff k`, not on an approximation to it; the width
-of the intervals plays no role beyond the uniqueness of the integer they contain. -/
+The hypothesis is on the exact coefficient $`\operatorname{coeff}(Q, k)`, not on an approximation to
+it; the width of the intervals plays no role beyond the uniqueness of the integer they contain. -/
 theorem eq_of_coeff_mem_Icc {P Q : ℤ[X]} {l u : ℕ → ℝ}
     (hQ : ∀ k ≤ max P.natDegree Q.natDegree, (Q.coeff k : ℝ) ∈ Set.Icc (l k) (u k))
     (hP : ∀ k ≤ max P.natDegree Q.natDegree, ∀ m : ℤ, (m : ℝ) ∈ Set.Icc (l k) (u k) →
@@ -286,9 +295,11 @@ theorem eq_of_coeff_mem_Icc {P Q : ℤ[X]} {l u : ℕ → ℝ}
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Integer polynomials near a common polynomial.** Let `P` and `Q` be integer polynomials and
-`A` a polynomial over `ℝ` or `ℂ`. If for each `k ≤ max P.natDegree Q.natDegree` the distances
-from `P.coeff k` and from `Q.coeff k` to `A.coeff k` add up to less than `1`, then `P = Q`. -/
+/-- *Integer polynomials near a common polynomial.* Let {lean}`P` and {lean}`Q` be integer
+polynomials and {lean}`A` a polynomial over $`\mathbb{R}` or $`\mathbb{C}`. If for each $`k \le`
+{lean}`max P.natDegree Q.natDegree` the distances from $`\operatorname{coeff}(P, k)` and from
+$`\operatorname{coeff}(Q, k)` to $`\operatorname{coeff}(A, k)` add up to less than $`1`, then
+$`P = Q`. -/
 theorem eq_of_norm_coeff_sub_add_norm_coeff_sub_lt_one {P Q : ℤ[X]} (A : 𝕜[X])
     (h : ∀ k ≤ max P.natDegree Q.natDegree,
       ‖(P.coeff k : 𝕜) - A.coeff k‖ + ‖(Q.coeff k : 𝕜) - A.coeff k‖ < 1) :
@@ -302,14 +313,15 @@ theorem eq_of_norm_coeff_sub_add_norm_coeff_sub_lt_one {P Q : ℤ[X]} (A : 𝕜[
   have := abs_lt.mp (show |P.coeff k - Q.coeff k| < 1 by exact_mod_cast hlt)
   omega
 
-/-- **Recovering an integer root product from approximate roots.** Let `Q` be an integer
-polynomial equal to `∏ i ∈ s, (X - C (z i))` over `ℝ` or `ℂ`, where `s` has `h` elements and
-`‖z i‖ ≤ M`, and let `‖w i - z i‖ ≤ δ` with `4 h (2 + M) ^ (h - 1) δ < 1`. Then `Q` is the only
-integer polynomial `P` each of whose coefficients of index at most `max P.natDegree Q.natDegree`
-lies within `3 / 4` of the corresponding coefficient of `∏ i ∈ s, (X - C (w i))`.
+/-- *Recovering an integer root product from approximate roots.* Let {lean}`Q` be an integer
+polynomial equal to {lean}`∏ i ∈ s, (X - C (z i))` over $`\mathbb{R}` or $`\mathbb{C}`, where
+{lean}`s` has $`h` elements and $`\|z i\| \le M`, and let $`\|w i - z i\| \le \delta` with
+$`4 h (2 + M)^{h - 1} \delta < 1`. Then {lean}`Q` is the only integer polynomial {lean}`P` each of
+whose coefficients of index at most {lean}`max P.natDegree Q.natDegree` lies within $`3 / 4` of the
+corresponding coefficient of {lean}`∏ i ∈ s, (X - C (w i))`.
 
-The coefficients of `Q` lie within `1 / 4` of those of the approximate product, so rounding each
-coefficient of that product to a nearest integer produces such a `P`. -/
+The coefficients of {lean}`Q` lie within $`1 / 4` of those of the approximate product, so rounding
+each coefficient of that product to a nearest integer produces such a {lean}`P`. -/
 theorem eq_of_map_eq_prod_X_sub_C_of_norm_coeff_sub_le {ι : Type*} {P Q : ℤ[X]}
     (s : Finset ι) (z w : ι → 𝕜) {M δ : ℝ}
     (hQ : Q.map (Int.castRingHom 𝕜) = ∏ i ∈ s, (X - C (z i)))

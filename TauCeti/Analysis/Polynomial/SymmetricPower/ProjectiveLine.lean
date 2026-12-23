@@ -10,38 +10,47 @@ public import TauCeti.Topology.Algebra.Projectivization
 public import TauCeti.Topology.Sym.Basic
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Topology.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric power of the Riemann sphere is complex projective space
 
-The binary form `Sym.binaryForm` sends an unordered `n`-tuple of points `[vᵢ₀ : vᵢ₁]` of the
-projective line `ℙ¹ = ℙ K (Fin 2 → K)` to the point of `ℙⁿ = ℙ K (Fin (n + 1) → K)` given by the
-coefficients of `∏ᵢ (vᵢ₁ X - vᵢ₀ Y)`. Those coefficients are polynomial in the homogeneous
-coordinates `vᵢ` (`TauCeti.continuous_binaryFormCoeff`), and a tuple of points of `ℙ¹` lifts
-locally to a tuple of nonzero vectors because the quotient map `Fin n → (K² ∖ 0) → Fin n → ℙ¹` is
-an open quotient map. So the binary form is continuous for the quotient topology of the symmetric
-power, over any topological field (`Sym.continuous_binaryForm`).
+The binary form {name}`Sym.binaryForm` sends an unordered $`n`-tuple of points $`[v_{i0} : v_{i1}]`
+of the projective line $`\mathbb{P}^1 = \mathbb{P}(K, \operatorname{Fin}(2) \to K)` to the point of
+$`\mathbb{P}^n = \mathbb{P}(K, \operatorname{Fin}(n + 1) \to K)` given by the coefficients of
+$`\prod_i (v_{i1} X - v_{i0} Y)`. Those coefficients are polynomial in the homogeneous coordinates
+$`v_i` ({forward}`TauCeti.continuous_binaryFormCoeff`), and a tuple of points of $`\mathbb{P}^1`
+lifts locally to a tuple of nonzero vectors because the quotient map
+$`(\operatorname{Fin}(n) \to K^2 \setminus 0) \to (\operatorname{Fin}(n) \to \mathbb{P}^1)` is an
+open quotient map. So the binary form is continuous for the quotient topology of the symmetric
+power, over any topological field ({forward}`Sym.continuous_binaryForm`).
 
-Over `ℂ` the binary form is a bijection (`Sym.binaryFormEquiv`), the symmetric power of the compact
-space `ℂP¹` is compact, and `ℂPⁿ` is Hausdorff, so it is a homeomorphism
-`Sym.binaryFormHomeomorph : Sym ℂP¹ n ≃ₜ ℂPⁿ`. This is the topological identification of the
-`n`-th symmetric power of the Riemann sphere with complex projective `n`-space. On the tuples of
-finite points it is the elementary symmetric chart `Sym.coeffEquiv`, whose topological form is
-`Sym.coeffHomeomorph`, followed by the inverse of the standard affine chart of `ℂPⁿ` at the top
-coordinate (`Sym.binaryForm_map_eq_affineChart_symm_coeffEquiv`).
+Over $`\mathbb{C}` the binary form is a bijection ({name}`Sym.binaryFormEquiv`), the symmetric power
+of the compact space $`\mathbb{C}P^1` is compact, and $`\mathbb{C}P^n` is Hausdorff, so it is a
+homeomorphism {forward}`Sym.binaryFormHomeomorph` from $`\operatorname{Sym}^n(\mathbb{C}P^1)` to
+$`\mathbb{C}P^n`. This is the topological identification of the $`n`-th symmetric power of the
+Riemann sphere with complex projective $`n`-space. On the tuples of finite points
+it is the elementary symmetric chart {name}`Sym.coeffEquiv`, whose topological form is
+{name (scope := "TauCeti.Analysis.Polynomial.SymmetricPower")}`Sym.coeffHomeomorph`, followed by the
+inverse of the standard affine chart of $`\mathbb{C}P^n` at the top coordinate
+({name}`Sym.binaryForm_map_eq_affineChart_symm_coeffEquiv`).
 
 ## Main declarations
 
-* `TauCeti.continuous_binaryFormCoeff`: the coefficients of `∏ᵢ (vᵢ₁ X - vᵢ₀ Y)` depend
-  continuously on the vectors `vᵢ`.
-* `Sym.continuous_binaryForm`: the binary form of an unordered tuple of points of the projective
-  line depends continuously on the tuple.
-* `Sym.binaryFormHomeomorph`: the homeomorphism `Sym ℂP¹ n ≃ₜ ℂPⁿ`.
+* {forward}`TauCeti.continuous_binaryFormCoeff`: the coefficients of
+  $`\prod_i (v_{i1} X - v_{i0} Y)` depend continuously on the vectors $`v_i`.
+* {forward}`Sym.continuous_binaryForm`: the binary form of an unordered tuple of points of the
+  projective line depends continuously on the tuple.
+* {forward}`Sym.binaryFormHomeomorph`: the homeomorphism from
+  $`\operatorname{Sym}(\mathbb{C}P^1, n)` onto $`\mathbb{C}P^n`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric products of an algebraic curve*, Topology **1** (1962), 319–343, for
-  the symmetric products of curves, of which `Sym^n(ℙ¹) ≅ ℙⁿ` is the genus-zero case.
+* I. G. Macdonald, _Symmetric products of an algebraic curve_, Topology *1* (1962), 319–343, for the
+  symmetric products of curves, of which $`\operatorname{Sym}^n(\mathbb{P}^1) \cong \mathbb{P}^n` is
+  the genus-zero case.
 -/
 
 public section
@@ -53,8 +62,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] {n : ℕ}
 
-/-- The coefficients of the binary form `∏ᵢ (vᵢ₁ X - vᵢ₀ Y)` are continuous in the vectors `vᵢ`:
-each is a polynomial in their coordinates. -/
+/-- The coefficients of the binary form $`\prod_i (v_{i1} X - v_{i0} Y)` are continuous in the
+vectors $`v_i`: each is a polynomial in their coordinates. -/
 theorem continuous_binaryFormCoeff :
     Continuous (binaryFormCoeff : (Fin n → Fin 2 → R) → Fin (n + 1) → R) := by
   refine continuous_pi fun k => continuous_iff_continuousAt.2 fun v₀ => ?_
@@ -73,8 +82,8 @@ open TauCeti
 
 variable {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] {n : ℕ}
 
-/-- **The binary form is continuous**: the point of `ℙⁿ` of the binary form of an unordered
-`n`-tuple of points of the projective line depends continuously on the tuple. -/
+/-- *The binary form is continuous*: the point of $`\mathbb{P}^n` of the binary form of an unordered
+{lean}`n`-tuple of points of the projective line depends continuously on the tuple. -/
 theorem continuous_binaryForm :
     Continuous (binaryForm : Sym (ℙ K (Fin 2 → K)) n → ℙ K (Fin (n + 1) → K)) := by
   rw [Sym.continuous_iff_comp_ofFn]
@@ -90,9 +99,9 @@ theorem continuous_binaryForm :
   rw [h]
   exact continuous_mk (continuous_binaryFormCoeff.comp (by fun_prop)) _
 
-/-- **The symmetric power of the Riemann sphere is complex projective space**: the binary form is
-a homeomorphism from the `n`-th symmetric power of `ℂP¹` onto `ℂPⁿ`. It is a continuous bijection
-from a compact space onto a Hausdorff space. -/
+/-- *The symmetric power of the Riemann sphere is complex projective space*: the binary form is a
+homeomorphism from the {lean}`n`-th symmetric power of $`\mathbb{C}P^1` onto $`\mathbb{C}P^n`. It is
+a continuous bijection from a compact space onto a Hausdorff space. -/
 noncomputable def binaryFormHomeomorph : Sym (ℙ ℂ (Fin 2 → ℂ)) n ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ) :=
   Continuous.homeoOfEquivCompactToT2 (f := binaryFormEquiv)
     (by rw [coe_binaryFormEquiv]; exact continuous_binaryForm)

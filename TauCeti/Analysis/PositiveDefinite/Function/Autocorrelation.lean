@@ -10,13 +10,15 @@ public import TauCeti.Analysis.PositiveDefinite.AddGroup
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.PosSemidef
 
+set_option doc.verso true
+
 /-!
 # Positive definiteness of autocorrelations
 
 Convolving a real square-integrable function with its reflection gives a positive-definite
 function. This supplies positive-definite test functions with controlled support. Translation
 invariance expresses the subtraction kernel as an integral of rank-one matrices, to which
-we apply `TauCeti.posSemidef_integral`.
+we apply {name}`TauCeti.posSemidef_integral`.
 -/
 
 public section
@@ -24,8 +26,8 @@ public section
 open MeasureTheory Matrix
 open scoped ComplexOrder Convolution
 
-/-- The value of the autocorrelation `f ⋆ f(-·)` at a difference `a - b` is the integral of the
-product of the translates `f(· + a)` and `f(· + b)`. -/
+/-- The value of the autocorrelation $`f \star f(-\cdot)` at a difference $`a - b` is the integral
+of the product of the translates $`f(\cdot + a)` and $`f(\cdot + b)`. -/
 theorem TauCeti.convolution_comp_neg_sub_eq_integral
     {G : Type*} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd G]
     {μ : Measure G} [μ.IsAddRightInvariant] (f : G → ℝ) (a b : G) :

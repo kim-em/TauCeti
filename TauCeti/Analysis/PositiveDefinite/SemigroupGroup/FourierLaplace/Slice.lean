@@ -17,59 +17,64 @@ import Mathlib.MeasureTheory.MeasurableSpace.Prod
 import TauCeti.Analysis.Bochner.Fourier.Convention
 import TauCeti.Analysis.CompletelyMonotone.Laplace.Kernel
 import TauCeti.Probability.Moments.LaplaceDeterminacy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spatial slices of a measure on `ℝ≥0 × V`
+# Spatial slices of a measure on $`\mathbb{R}\ge0 \times V`
 
 The Berg--Christensen--Ressel representation writes a bounded continuous positive-definite
-function on the involutive semigroup `ℝ≥0 × V` as the Laplace--Fourier transform
+function on the involutive semigroup $`\mathbb{R}\ge0 \times V` as the Laplace--Fourier transform
 
-`F (t, a) = ∫ (p, q), exp (-t p) * exp (-2πi⟪a, q⟫) ∂μ`
+$`F(t, a) = \int e^{-t p} \, e^{-2\pi i \langle a, q \rangle} \, d\mu(p, q)`
 
-of a finite measure `μ` on `ℝ≥0 × V`. Freezing the time variable at `t` leaves a *spatial*
-representation: weighting `μ` by the Laplace factor `exp (-t p)` and forgetting the time
-coordinate produces a finite measure on `V` whose Fourier-convention transform is the time
-slice `F (t, ·)`. This file develops that slicing operation, `TauCeti.spatialSlice`, and the
-companion time marginal of a slab `ℝ≥0 × B`.
+of a finite measure $`\mu` on $`\mathbb{R}\ge0 \times V`. Freezing the time variable at $`t` leaves
+a _spatial_ representation: weighting $`\mu` by the Laplace factor $`\exp(-t(p))` and forgetting the
+time coordinate produces a finite measure on $`V` whose Fourier-convention transform is the time
+slice $`F (t, \cdot)`. This file develops that slicing operation, {forward}`TauCeti.spatialSlice`,
+and the companion time marginal of a slab $`\mathbb{R}\ge0 \times B`.
 
-The two structural results are the *necessary conditions* a representing measure satisfies,
+The two structural results are the _necessary conditions_ a representing measure satisfies,
 each phrased against the representation theorem it consumes:
 
-* by Bochner's theorem on `V`, each spatial slice of a representing measure **is** the Bochner
-  measure of the corresponding time slice of `F`, and conversely a finite measure whose spatial
-  slices are those Bochner measures represents `F`
-  (`TauCeti.representsLaplaceFourier_iff_forall_spatialSlice_eq`);
+* by Bochner's theorem on $`V`, each spatial slice of a representing measure *is* the Bochner
+  measure of the corresponding time slice of $`F`, and conversely a finite measure whose spatial
+  slices are those Bochner measures represents $`F`
+  ({forward}`TauCeti.representsLaplaceFourier_iff_forall_spatialSlice_eq`);
 * the mass a spatial slice assigns to a fixed measurable set is, as a function of the time,
-  the Laplace transform of a finite measure on `ℝ≥0`
-  (`TauCeti.representsLaplace_timeMarginal`).
+  the Laplace transform of a finite measure on $`\mathbb{R}\ge0`
+  ({forward}`TauCeti.representsLaplace_timeMarginal`).
 
 Together they say what a representing measure has to look like: its slices are prescribed by
-Bochner's theorem, and the resulting set functions `t ↦ μ_t B` are Laplace transforms. The
+Bochner's theorem, and the resulting set functions $`t \mapsto \mu_t B` are Laplace transforms. The
 existence half of the Berg--Christensen--Ressel theorem has to reverse both implications, and
 the criterion above is what it discharges last.
 
 ## Main declarations
 
-* `TauCeti.spatialSlice`: the Laplace-weighted spatial marginal of a measure on `ℝ≥0 × V`.
-* `TauCeti.spatialSlice_apply`, `TauCeti.spatialSlice_real_apply`: the mass of a measurable set
-  under a spatial slice, as a lower and as a Bochner integral over the corresponding slab.
-* `TauCeti.integral_fourierAtom_spatialSlice`, `TauCeti.charFun_spatialSlice`: the
+* {forward}`TauCeti.spatialSlice`: the Laplace-weighted spatial marginal of a measure on
+  $`\mathbb{R}\ge0 \times V`.
+* {forward}`TauCeti.spatialSlice_apply`, {forward}`TauCeti.spatialSlice_real_apply`: the mass of a
+  measurable set under a spatial slice, as a lower and as a Bochner integral over the corresponding
+  slab.
+* {forward}`TauCeti.integral_fourierAtom_spatialSlice`, {forward}`TauCeti.charFun_spatialSlice`: the
   Fourier-convention transform, and the characteristic function, of a spatial slice are the
   Laplace--Fourier transform at that time.
-* `TauCeti.spatialSlice_antitone`: spatial slices decrease in time.
-* `TauCeti.timeMarginal`: the time marginal of the slab `ℝ≥0 × B`.
-* `TauCeti.RepresentsLaplaceFourier.spatialSlice_eq` and
-  `TauCeti.representsLaplaceFourier_iff_forall_spatialSlice_eq`: the spatial slices of a
+* {forward}`TauCeti.spatialSlice_antitone`: spatial slices decrease in time.
+* {forward}`TauCeti.timeMarginal`: the time marginal of the slab $`\mathbb{R}\ge0 \times B`.
+* {forward}`TauCeti.RepresentsLaplaceFourier.spatialSlice_eq` and
+  {forward}`TauCeti.representsLaplaceFourier_iff_forall_spatialSlice_eq`: the spatial slices of a
   representing measure are the Bochner measures of the time slices, and this property
   characterizes the representing measure.
-* `TauCeti.representsLaplace_timeMarginal`: the slab masses of the spatial slices are Laplace
-  transforms.
-* `TauCeti.Measure.ext_of_forall_spatialSlice_eq`: a finite measure on `ℝ≥0 × V` is determined
-  by its spatial slices.
+* {forward}`TauCeti.representsLaplace_timeMarginal`: the slab masses of the spatial slices are
+  Laplace transforms.
+* {forward}`TauCeti.Measure.ext_of_forall_spatialSlice_eq`: a finite measure on
+  $`\mathbb{R}\ge0 \times V` is determined by its spatial slices.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Theorem 4.1.13.
 -/
 
@@ -86,10 +91,10 @@ section Slices
 
 variable {V : Type*} [MeasurableSpace V]
 
-/-- The **spatial slice** of a measure on `ℝ≥0 × V` at time `t`: weight by the Laplace factor
-`exp (-t p)`, then forget the time coordinate. Its characteristic function is the
-Laplace--Fourier transform at time `t`, up to the `-2π` Fourier rescaling
-(`TauCeti.charFun_spatialSlice`). -/
+/-- The *spatial slice* of a measure on $`\mathbb{R}\ge0 \times V` at time {lean}`t`: weight by the
+Laplace factor $`\exp(-t(p))`, then forget the time coordinate. Its characteristic function is the
+Laplace--Fourier transform at time {lean}`t`, up to the $`-2\pi` Fourier rescaling
+({forward}`TauCeti.charFun_spatialSlice`). -/
 noncomputable def spatialSlice (μ : Measure (ℝ≥0 × V)) (t : ℝ≥0) : Measure V :=
   (μ.withDensity fun y =>
     ((Real.toNNReal (Real.exp (-(t : ℝ) * (y.1 : ℝ))) : ℝ≥0) : ℝ≥0∞)).snd
@@ -99,7 +104,7 @@ private theorem measurable_laplaceWeight (t : ℝ≥0) :
   fun_prop
 
 omit [MeasurableSpace V] in
-/-- The Laplace weight is bounded by `1`, both parameters being nonnegative. -/
+/-- The Laplace weight is bounded by $`1`, both parameters being nonnegative. -/
 private theorem laplaceWeight_le_one (t : ℝ≥0) (y : ℝ≥0 × V) :
     Real.toNNReal (Real.exp (-(t : ℝ) * (y.1 : ℝ))) ≤ 1 := by
   rw [← Real.toNNReal_one, neg_mul]
@@ -117,7 +122,7 @@ private theorem isFiniteMeasure_laplaceWithDensity (μ : Measure (ℝ≥0 × V))
           exact laplaceWeight_le_one t y
       _ < ⊤ := by simp
 
-/-- A spatial slice of a finite measure is finite: the Laplace weight is at most `1`. -/
+/-- A spatial slice of a finite measure is finite: the Laplace weight is at most $`1`. -/
 instance isFiniteMeasure_spatialSlice (μ : Measure (ℝ≥0 × V)) [IsFiniteMeasure μ] (t : ℝ≥0) :
     IsFiniteMeasure (spatialSlice μ t) :=
   have := isFiniteMeasure_laplaceWithDensity μ t
@@ -159,7 +164,7 @@ theorem spatialSlice_real_apply (μ : Measure (ℝ≥0 × V)) (t : ℝ≥0)
   exact (integral_eq_lintegral_of_nonneg_ae (.of_forall fun y => (Real.exp_pos _).le)
     (by fun_prop)).symm
 
-/-- At time `0` the Laplace weight is trivial, so the spatial slice is the spatial marginal. -/
+/-- At time $`0` the Laplace weight is trivial, so the spatial slice is the spatial marginal. -/
 @[simp]
 theorem spatialSlice_zero (μ : Measure (ℝ≥0 × V)) : spatialSlice μ 0 = μ.snd := by
   have hone : (fun y : ℝ≥0 × V =>
@@ -174,8 +179,8 @@ theorem spatialSlice_zero_measure (t : ℝ≥0) :
     spatialSlice (0 : Measure (ℝ≥0 × V)) t = 0 := by
   rw [spatialSlice, withDensity_zero_left, Measure.snd_zero]
 
-/-- **The spatial slices decrease in time**: the Laplace weight `exp (-t p)` is nonincreasing
-in `t` at every frequency `p ≥ 0`. -/
+/-- *The spatial slices decrease in time*: the Laplace weight $`\exp(-t(p))` is nonincreasing
+in $`t` at every frequency $`p \ge 0`. -/
 theorem spatialSlice_antitone (μ : Measure (ℝ≥0 × V)) : Antitone (spatialSlice μ) := by
   refine fun t u htu => Measure.le_iff.mpr fun B hB => ?_
   rw [spatialSlice_apply μ t hB, spatialSlice_apply μ u hB]
@@ -187,9 +192,9 @@ theorem spatialSlice_antitone (μ : Measure (ℝ≥0 × V)) : Antitone (spatialS
 theorem spatialSlice_le_snd (μ : Measure (ℝ≥0 × V)) (t : ℝ≥0) : spatialSlice μ t ≤ μ.snd :=
   spatialSlice_zero μ ▸ spatialSlice_antitone μ t.coe_nonneg
 
-/-- The **time marginal** of the slab `ℝ≥0 × B`, as a measure on `ℝ≥0`. It is the measure whose
-Laplace transform records the masses `t ↦ (spatialSlice μ t).real B`
-(`TauCeti.representsLaplace_timeMarginal`). -/
+/-- The *time marginal* of the slab $`\mathbb{R}\ge0 \times B`, as a measure on $`\mathbb{R}\ge0`.
+It is the measure whose Laplace transform records the masses
+{lean}`fun t ↦ (spatialSlice μ t).real B` ({forward}`TauCeti.representsLaplace_timeMarginal`). -/
 noncomputable def timeMarginal (μ : Measure (ℝ≥0 × V)) (B : Set V) : Measure ℝ≥0 :=
   (μ.restrict (Prod.snd ⁻¹' B)).fst
 
@@ -210,10 +215,10 @@ theorem timeMarginal_apply (μ : Measure (ℝ≥0 × V)) {A : Set ℝ≥0} (hA :
   rw [timeMarginal, Measure.fst_apply hA, Measure.restrict_apply (measurable_fst hA),
     Set.prod_eq]
 
-/-- **The slab masses of the spatial slices are Laplace transforms.** For a measurable `B ⊆ V`,
-the function `t ↦ (spatialSlice μ t).real B` on `[0, ∞)` is the Laplace transform of the finite
-measure `timeMarginal μ B` on `ℝ≥0`. This is the time-direction necessary condition on a
-Berg--Christensen--Ressel representing measure. -/
+/-- *The slab masses of the spatial slices are Laplace transforms.* For a measurable
+$`B \subseteq V`, the function {lean}`fun t ↦ (spatialSlice μ t).real B` on $`[0, \infty)` is the
+Laplace transform of the finite measure {lean}`timeMarginal μ B` on $`\mathbb{R}\ge0`. This is the
+time-direction necessary condition on a Berg--Christensen--Ressel representing measure. -/
 theorem representsLaplace_timeMarginal (μ : Measure (ℝ≥0 × V)) [IsFiniteMeasure μ] {B : Set V}
     (hB : MeasurableSet B) :
     RepresentsLaplace (timeMarginal μ B) fun t : ℝ => (spatialSlice μ t.toNNReal).real B := by
@@ -222,13 +227,14 @@ theorem representsLaplace_timeMarginal (μ : Measure (ℝ≥0 × V)) [IsFiniteMe
   simp_rw [← neg_mul]
   rw [integral_exp_timeMarginal]
 
-/-- **A finite measure on `ℝ≥0 × V` is determined by its spatial slices.** Testing a slice
-against a measurable set `B` leaves the Laplace transform of the finite time marginal of the
-slab `ℝ≥0 × B` (`TauCeti.representsLaplace_timeMarginal`), and Laplace determinacy pins that
-marginal down; measurable rectangles then form a π-system generating the product σ-algebra.
+/-- *A finite measure on $`\mathbb{R}\ge0 \times V` is determined by its spatial slices.* Testing a
+slice against a measurable set $`B` leaves the Laplace transform of the finite time marginal of the
+slab $`\mathbb{R}\ge0 \times B` ({name}`TauCeti.representsLaplace_timeMarginal`), and Laplace
+determinacy pins that marginal down; measurable rectangles then form a π-system generating the
+product σ-algebra.
 
-Together with `TauCeti.representsLaplaceFourier_iff_forall_spatialSlice_eq`, this reduces the
-Berg--Christensen--Ressel representation to the prescribed-slices problem: the representing
+Together with {forward}`TauCeti.representsLaplaceFourier_iff_forall_spatialSlice_eq`, this reduces
+the Berg--Christensen--Ressel representation to the prescribed-slices problem: the representing
 measure is the unique finite measure whose spatial slices are the Bochner measures of the time
 slices. -/
 theorem Measure.ext_of_forall_spatialSlice_eq {μ ν : Measure (ℝ≥0 × V)} [IsFiniteMeasure μ]
@@ -287,9 +293,9 @@ section Transform
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MeasurableSpace V]
   [BorelSpace V]
 
-/-- **The Fourier-convention transform of a spatial slice is the Laplace--Fourier transform.**
-Freezing the time variable at `t` turns the two-variable transform into the spatial transform
-of the slice at `t`. -/
+/-- *The Fourier-convention transform of a spatial slice is the Laplace--Fourier transform.*
+Freezing the time variable at {lean}`t` turns the two-variable transform into the spatial transform
+of the slice at {lean}`t`. -/
 theorem integral_fourierAtom_spatialSlice (μ : Measure (ℝ≥0 × V)) (t : ℝ≥0) (a : V) :
     ∫ q, fourierAtom a q ∂(spatialSlice μ t) = laplaceFourierTransform μ (t, a) := by
   rw [integral_spatialSlice μ t (continuous_fourierAtom a), laplaceFourierTransform_apply]
@@ -299,7 +305,7 @@ theorem integral_fourierAtom_spatialSlice (μ : Measure (ℝ≥0 × V)) (t : ℝ
   rw [laplaceAtom_comm, laplaceAtom_def]
 
 /-- The characteristic function of a spatial slice is the Laplace--Fourier transform, after the
-`-2π` rescaling that converts Mathlib's Fourier convention into the characteristic-function
+$`-2\pi` rescaling that converts Mathlib's Fourier convention into the characteristic-function
 convention. -/
 theorem charFun_spatialSlice (μ : Measure (ℝ≥0 × V)) (t : ℝ≥0) (a : V) :
     charFun (spatialSlice μ t) ((-2 * Real.pi) • a) = laplaceFourierTransform μ (t, a) := by
@@ -314,20 +320,19 @@ section Bochner
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {μ : Measure (ℝ≥0 × V)} {F : ℝ≥0 × V → ℂ}
 
-/-- **The spatial slices of a Berg--Christensen--Ressel representing measure are the Bochner
-measures of the time slices.** Bochner's theorem on `V` has a unique representing measure, and
-the spatial slice at `t` represents the time slice `F (t, ·)`, so the two coincide. -/
+/-- *The spatial slices of a Berg--Christensen--Ressel representing measure are the Bochner
+measures of the time slices.* Bochner's theorem on {lean}`V` has a unique representing measure, and
+the spatial slice at {lean}`t` represents the time slice $`F (t, \cdot)`, so the two coincide. -/
 theorem RepresentsLaplaceFourier.spatialSlice_eq (h : RepresentsLaplaceFourier μ F) (t : ℝ≥0) :
     spatialSlice μ t = bochnerMeasure fun a => F (t, a) :=
   have := h.isFiniteMeasure
   eq_bochnerMeasure _ fun a => by
     rw [integral_fourierAtom_spatialSlice, ← h.eq_laplaceFourierTransform (t, a)]
 
-/-- **The converse.** A measure whose spatial slices are the Bochner measures of the
-continuous positive-definite time slices of `F` represents `F`; it is finite, since its spatial
-marginal is the Bochner measure at time `0`. Positive definiteness and
-continuity enter through Bochner's theorem, which is what makes those Bochner measures represent
-the slices. -/
+/-- *The converse.* A measure whose spatial slices are the Bochner measures of the continuous
+positive-definite time slices of {lean}`F` represents {lean}`F`; it is finite, since its spatial
+marginal is the Bochner measure at time $`0`. Positive definiteness and continuity enter through
+Bochner's theorem, which is what makes those Bochner measures represent the slices. -/
 theorem representsLaplaceFourier_of_forall_spatialSlice_eq
     (hFpd : ∀ t : ℝ≥0, IsPositiveDefiniteSub fun a => F (t, a))
     (hFcont : ∀ t : ℝ≥0, Continuous fun a => F (t, a))
@@ -339,11 +344,11 @@ theorem representsLaplaceFourier_of_forall_spatialSlice_eq
   rw [← Prod.mk.eta (p := x), ← integral_fourierAtom_spatialSlice, h x.1,
     integral_fourierAtom_bochnerMeasure (hFcont x.1) (hFpd x.1) x.2]
 
-/-- **The slice criterion for the Berg--Christensen--Ressel representation.** A measure
-on `ℝ≥0 × V` represents `F` by its Laplace--Fourier transform if and only if each of its spatial
-slices is the Bochner measure of the corresponding continuous positive-definite time slice of
-`F`. The existence half of the representation theorem is exactly the problem of producing a
-measure with these prescribed slices. -/
+/-- *The slice criterion for the Berg--Christensen--Ressel representation.* A measure on
+$`\mathbb{R}\ge0 \times V` represents {lean}`F` by its Laplace--Fourier transform if and only if
+each of its spatial slices is the Bochner measure of the corresponding continuous positive-definite
+time slice of {lean}`F`. The existence half of the representation theorem is exactly the problem of
+producing a measure with these prescribed slices. -/
 theorem representsLaplaceFourier_iff_forall_spatialSlice_eq
     (hFpd : ∀ t : ℝ≥0, IsPositiveDefiniteSub fun a => F (t, a))
     (hFcont : ∀ t : ℝ≥0, Continuous fun a => F (t, a)) :
@@ -353,7 +358,7 @@ theorem representsLaplaceFourier_iff_forall_spatialSlice_eq
     representsLaplaceFourier_of_forall_spatialSlice_eq hFpd hFcont⟩
 
 omit [FiniteDimensional ℝ V] [BorelSpace V] in
-/-- The total mass of the spatial slice at `t` is the value of `F` on the time axis. -/
+/-- The total mass of the spatial slice at {lean}`t` is the value of {lean}`F` on the time axis. -/
 theorem RepresentsLaplaceFourier.spatialSlice_real_univ (h : RepresentsLaplaceFourier μ F)
     (t : ℝ≥0) : (spatialSlice μ t).real univ = (F (t, 0)).re := by
   have hrep := h.eq_laplaceFourierTransform (t, 0)
@@ -362,11 +367,11 @@ theorem RepresentsLaplaceFourier.spatialSlice_real_univ (h : RepresentsLaplaceFo
   simp only [inner_zero_left, Complex.ofReal_zero, mul_zero, Complex.exp_zero, mul_one]
   rw [integral_complex_ofReal, Complex.ofReal_re]
 
-/-- **The Bochner measures of the time slices have Laplace-transform masses.** Reading
-`TauCeti.representsLaplace_timeMarginal` through the identification of the spatial slices with
-the Bochner measures: for a represented `F` and a measurable `B ⊆ V`, the mass that the Bochner
-measure of the time slice `F (t, ·)` assigns to `B` is, as a function of `t`, the Laplace
-transform of a finite measure on `ℝ≥0`. -/
+/-- *The Bochner measures of the time slices have Laplace-transform masses.* Reading
+{name}`TauCeti.representsLaplace_timeMarginal` through the identification of the spatial slices with
+the Bochner measures: for a represented {lean}`F` and a measurable $`B \subseteq V`, the mass that
+the Bochner measure of the time slice $`F (t, \cdot)` assigns to {lean}`B` is, as a function of
+$`t`, the Laplace transform of a finite measure on $`\mathbb{R}\ge0`. -/
 theorem RepresentsLaplaceFourier.representsLaplace_bochnerMeasure
     (h : RepresentsLaplaceFourier μ F) {B : Set V} (hB : MeasurableSet B) :
     RepresentsLaplace (timeMarginal μ B)

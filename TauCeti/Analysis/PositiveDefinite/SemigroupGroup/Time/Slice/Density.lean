@@ -9,56 +9,61 @@ public import Mathlib.Data.NNRat.Encodable
 public import TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Laplace
 public import TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Rational
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.Time.Slice.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibrewise spatial densities of a Berg--Christensen--Ressel positive-definite function
 
-Let `F` be a bounded continuous positive-definite function on the involutive semigroup `ℝ≥0 × V`,
-with `V` a finite-dimensional real inner-product space. Its spatial Bochner measures
-`bochnerMeasure (F (t, ·))` decrease in time, so each of them has a Radon--Nikodym derivative
-against the one at time `0`
-(`TauCeti.withDensity_rnDeriv_bochnerMeasure_timeSlice`). The existence half of the
+Let $`F` be a bounded continuous positive-definite function on the involutive semigroup
+$`\mathbb{R}\ge0 \times V`, with $`V` a finite-dimensional real inner-product space. Its spatial
+Bochner measures $`\operatorname{bochnerMeasure}(F(t, \cdot))` decrease in time, so each of them has
+a Radon--Nikodym derivative against the one at time $`0`
+({name}`TauCeti.withDensity_rnDeriv_bochnerMeasure_timeSlice`). The existence half of the
 Berg--Christensen--Ressel representation is exactly the problem of realizing that family of
-densities as a family of *fibrewise Laplace transforms*
-(`TauCeti.exists_representsLaplaceFourier_iff_exists_timeKernel`), which is a Bernstein problem in
-the time variable at almost every spatial frequency.
+densities as a family of _fibrewise Laplace transforms_
+({name (scope := "TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Kernel")}`TauCeti.exists_representsLaplaceFourier_iff_exists_timeKernel`),
+which is a Bernstein problem in the time variable at almost every spatial frequency.
 
 This file supplies the input of that Bernstein problem. Two obstacles have to be cleared.
 
-* A Radon--Nikodym derivative is defined only up to a null set, so the alternating time
-  differences of the densities can only be controlled at *countably many* times at once, whereas
-  complete monotonicity quantifies over all real times. The countable version is
-  `TauCeti.toReal_rnDeriv_bochnerMeasure_timeSlice_listTimeDifference`: the density of the Bochner
-  measure of a list time difference of `F` is, almost everywhere, the corresponding mixed forward
-  difference of the densities, and it is nonnegative because it is a density.
+* A Radon--Nikodym derivative is defined only up to a null set, so the alternating time differences
+  of the densities can only be controlled at _countably many_ times at once, whereas complete
+  monotonicity quantifies over all real times. The countable version is
+  {forward}`TauCeti.toReal_rnDeriv_bochnerMeasure_timeSlice_listTimeDifference`: the density of the
+  Bochner measure of a list time difference of $`F` is, almost everywhere, the corresponding mixed
+  forward difference of the densities, and it is nonnegative because it is a density.
 * The version of the density that is used must be right-continuous in time, since
-  `TauCeti.isDifferenceCompletelyMonotone_of_forall_rat` upgrades rational data to real data only
-  for a right-continuous function. `TauCeti.timeSliceDensity` is that version: the supremum of the
-  Radon--Nikodym derivatives over rational times `r > t`. Being a supremum over a shrinking family
-  of rational times it is antitone and right-continuous *for every* spatial frequency, with no null
-  set attached, and it agrees almost everywhere with the Radon--Nikodym derivative at each fixed
-  time (`TauCeti.timeSliceDensity_ae_eq_rnDeriv`) because the total masses are continuous in time.
+  {name}`TauCeti.isDifferenceCompletelyMonotone_of_forall_rat` upgrades rational data to real data
+  only for a right-continuous function. {forward}`TauCeti.timeSliceDensity` is that version: the
+  supremum of the Radon--Nikodym derivatives over rational times $`r > t`. Being a supremum over a
+  shrinking family of rational times it is antitone and right-continuous _for every_ spatial
+  frequency, with no null set attached, and it agrees almost everywhere with the Radon--Nikodym
+  derivative at each fixed time ({forward}`TauCeti.timeSliceDensity_ae_eq_rnDeriv`) because the
+  total masses are continuous in time.
 
-The conclusion is `TauCeti.ae_isContinuousCompletelyMonotoneOnIoi_timeSliceDensity`: almost every
-fibre of `TauCeti.timeSliceDensity` is a completely monotone function of time, hence a Laplace
-transform.
+The conclusion is {forward}`TauCeti.ae_isContinuousCompletelyMonotoneOnIoi_timeSliceDensity`: almost
+every fibre of {forward}`TauCeti.timeSliceDensity` is a completely monotone function of time, hence
+a Laplace transform.
 
 ## Main declarations
 
-* `TauCeti.bochnerMeasure_timeSlice_listTimeDifference_le`: the Bochner measure of a list time
-  difference is dominated by the Bochner measure of the time slice it differences.
-* `TauCeti.toReal_rnDeriv_bochnerMeasure_timeSlice_listTimeDifference`: mixed forward differences
-  of the densities are themselves densities, almost everywhere.
-* `TauCeti.timeSliceDensity`: the right-continuous version of the family of densities.
-* `TauCeti.timeSliceDensity_ae_eq_rnDeriv`: it is a Radon--Nikodym derivative at every fixed time.
-* `TauCeti.ae_isDifferenceCompletelyMonotone_timeSliceDensity` and
-  `TauCeti.ae_isContinuousCompletelyMonotoneOnIoi_timeSliceDensity`: almost every fibre is
+* {forward}`TauCeti.bochnerMeasure_timeSlice_listTimeDifference_le`: the Bochner measure of a list
+  time difference is dominated by the Bochner measure of the time slice it differences.
+* {forward}`TauCeti.toReal_rnDeriv_bochnerMeasure_timeSlice_listTimeDifference`: mixed forward
+  differences of the densities are themselves densities, almost everywhere.
+* {forward}`TauCeti.timeSliceDensity`: the right-continuous version of the family of densities.
+* {forward}`TauCeti.timeSliceDensity_ae_eq_rnDeriv`: it is a Radon--Nikodym derivative at every
+  fixed time.
+* {forward}`TauCeti.ae_isDifferenceCompletelyMonotone_timeSliceDensity` and
+  {forward}`TauCeti.ae_isContinuousCompletelyMonotoneOnIoi_timeSliceDensity`: almost every fibre is
   completely monotone in time.
-* `TauCeti.ae_timeSliceDensity_zero_eq_one`: almost every fibre is normalized at time `0`.
+* {forward}`TauCeti.ae_timeSliceDensity_zero_eq_one`: almost every fibre is normalized at time $`0`.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Theorem 4.1.13.
 -/
 
@@ -76,9 +81,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ## Time differences of the spatial Bochner measures -/
 
-/-- **A list time difference has a smaller Bochner measure than the slice it differences.** Each
+/-- *A list time difference has a smaller Bochner measure than the slice it differences.* Each
 further first difference splits the Bochner measure of the previous one into two summands
-(`TauCeti.bochnerMeasure_timeSlice_eq_add`), and a summand of measures is dominated by their
+({name}`TauCeti.bochnerMeasure_timeSlice_eq_add`), and a summand of measures is dominated by their
 sum. -/
 theorem bochnerMeasure_timeSlice_listTimeDifference_le (hFpd : IsSemigroupGroupPD F)
     (hFcont : Continuous F) (hFbdd : Bornology.IsBounded (range F)) (l : List ℝ≥0) (t : ℝ≥0) :
@@ -92,7 +97,7 @@ theorem bochnerMeasure_timeSlice_listTimeDifference_le (hFpd : IsSemigroupGroupP
       rw [listTimeDifference_cons]
       exact ((Measure.le_add_right le_rfl).trans hsplit.ge).trans ih
 
-/-- **The densities decrease in time**, almost everywhere against the time-`0` Bochner measure:
+/-- *The densities decrease in time*, almost everywhere against the time-$`0` Bochner measure:
 the earlier spatial measure is the later one plus the Bochner measure of the time difference
 between them. -/
 theorem rnDeriv_bochnerMeasure_timeSlice_ae_le (hFpd : IsSemigroupGroupPD F)
@@ -107,8 +112,8 @@ theorem rnDeriv_bochnerMeasure_timeSlice_ae_le (hFpd : IsSemigroupGroupPD F)
   rw [hsplit, hq, Pi.add_apply]
   exact le_add_self
 
-/-- **Mixed forward differences of the densities are densities.** The Radon--Nikodym derivative of
-the Bochner measure of a list time difference of `F` is, almost everywhere, the corresponding
+/-- *Mixed forward differences of the densities are densities.* The Radon--Nikodym derivative of
+the Bochner measure of a list time difference of {lean}`F` is, almost everywhere, the corresponding
 mixed forward difference of the Radon--Nikodym derivatives of the time slices. Since the left-hand
 side is a density it is nonnegative, which is the sign condition of the
 Hausdorff--Bernstein--Widder theorem at the times involved. -/
@@ -153,21 +158,21 @@ theorem toReal_rnDeriv_bochnerMeasure_timeSlice_listTimeDifference (hFpd : IsSem
 
 /-! ## The right-continuous version of the densities -/
 
-/-- **The right-continuous spatial density** of a function on `ℝ≥0 × V` at time `t`: the supremum,
-over rational times `r > t`, of the Radon--Nikodym derivative of the spatial Bochner measure at
-time `r` against the one at time `0`.
+/-- *The right-continuous spatial density* of a function on $`\mathbb{R}\ge0 \times V` at time
+{lean}`t`: the supremum, over rational times $`r > t`, of the Radon--Nikodym derivative of the
+spatial Bochner measure at time $`r` against the one at time $`0`.
 
-Taking the supremum over rational times to the right of `t` costs nothing at a fixed time — the
-family of Radon--Nikodym derivatives decreases in time and the total masses are continuous, so
-`TauCeti.timeSliceDensity_ae_eq_rnDeriv` identifies this with the Radon--Nikodym derivative itself
-— while it buys antitonicity and right-continuity in time at *every* point of `V`, with no null
-set attached. That is what makes a fibrewise Bernstein argument possible. -/
+Taking the supremum over rational times to the right of {lean}`t` costs nothing at a fixed time —
+the family of Radon--Nikodym derivatives decreases in time and the total masses are continuous, so
+{forward}`TauCeti.timeSliceDensity_ae_eq_rnDeriv` identifies this with the Radon--Nikodym derivative
+itself — while it buys antitonicity and right-continuity in time at _every_ point of {lean}`V`, with
+no null set attached. That is what makes a fibrewise Bernstein argument possible. -/
 def timeSliceDensity (F : ℝ≥0 × V → ℂ) (t : ℝ≥0) (q : V) : ℝ≥0∞ :=
   ⨆ r : {r : ℚ≥0 // t < (r : ℝ≥0)},
     (bochnerMeasure fun a ↦ F ((r.val : ℝ≥0), a)).rnDeriv (bochnerMeasure fun a ↦ F (0, a)) q
 
-/-- Each Radon--Nikodym derivative at a rational time to the right of `t` is dominated by the
-right-continuous density at `t`. -/
+/-- Each Radon--Nikodym derivative at a rational time to the right of {lean}`t` is dominated by the
+right-continuous density at {lean}`t`. -/
 theorem rnDeriv_le_timeSliceDensity (F : ℝ≥0 × V → ℂ) {t : ℝ≥0} {r : ℚ≥0}
     (hr : t < (r : ℝ≥0)) (q : V) :
     (bochnerMeasure fun a ↦ F ((r : ℝ≥0), a)).rnDeriv (bochnerMeasure fun a ↦ F (0, a)) q
@@ -219,9 +224,9 @@ theorem timeSliceDensity_le_rnDeriv (hFpd : IsSemigroupGroupPD F) (hFcont : Cont
     rnDeriv_bochnerMeasure_timeSlice_ae_le hFpd hFcont hFbdd r.property.le] with q hq
   exact iSup_le hq
 
-/-- **The right-continuous density is a Radon--Nikodym derivative at every fixed time.** The
+/-- *The right-continuous density is a Radon--Nikodym derivative at every fixed time.* The
 supremum over rational times to the right loses no mass, because the total mass
-`t ↦ (F (t, 0)).re` is continuous. -/
+{lean}`fun t : ℝ≥0 ↦ (F (t, 0)).re` is continuous. -/
 theorem timeSliceDensity_ae_eq_rnDeriv (hFpd : IsSemigroupGroupPD F) (hFcont : Continuous F)
     (hFbdd : Bornology.IsBounded (range F)) (t : ℝ≥0) :
     timeSliceDensity F t
@@ -253,7 +258,7 @@ theorem timeSliceDensity_ae_eq_rnDeriv (hFpd : IsSemigroupGroupPD F) (hFcont : C
   rw [Measure.lintegral_rnDeriv (hac t)]
   exact measure_ne_top _ _
 
-/-- Almost every fibre of the right-continuous density is normalized at time `0`. -/
+/-- Almost every fibre of the right-continuous density is normalized at time $`0`. -/
 theorem ae_timeSliceDensity_zero_eq_one (hFpd : IsSemigroupGroupPD F) (hFcont : Continuous F)
     (hFbdd : Bornology.IsBounded (range F)) :
     ∀ᵐ q ∂(bochnerMeasure fun a ↦ F (0, a)), timeSliceDensity F 0 q = 1 := by
@@ -261,9 +266,9 @@ theorem ae_timeSliceDensity_zero_eq_one (hFpd : IsSemigroupGroupPD F) (hFcont : 
     Measure.rnDeriv_self (bochnerMeasure fun a ↦ F (0, a))] with q h₁ h₂
   rw [h₁, h₂]
 
-/-- **The right-continuous density is right-continuous in time.** No null set is involved: the
-supremum defining it runs over the rational times to the right of `t`, so it is both antitone and
-its own right limit. -/
+/-- *The right-continuous density is right-continuous in time.* No null set is involved: the
+supremum defining it runs over the rational times to the right of {lean}`t`, so it is both antitone
+and its own right limit. -/
 theorem tendsto_timeSliceDensity_nhdsGT (F : ℝ≥0 × V → ℂ) (t : ℝ≥0) (q : V) :
     Tendsto (fun s ↦ timeSliceDensity F s q) (𝓝[>] t) (𝓝 (timeSliceDensity F t q)) := by
   refine tendsto_order.2 ⟨fun a ha ↦ ?_, fun b hb ↦ ?_⟩
@@ -288,11 +293,11 @@ theorem tendsto_toReal_timeSliceDensity_nhdsGT (F : ℝ≥0 × V → ℂ) {q : V
 
 /-! ## Complete monotonicity of the fibres -/
 
-/-- **Almost every fibre of the right-continuous density is completely monotone in the
-finite-difference sense.** The mixed forward differences at rational data are densities of the
-Bochner measures of the corresponding list time differences of `F`, hence nonnegative; rational
-data suffice because the fibres are right-continuous
-(`TauCeti.isDifferenceCompletelyMonotone_of_forall_rat`). -/
+/-- *Almost every fibre of the right-continuous density is completely monotone in the
+finite-difference sense.* The mixed forward differences at rational data are densities of the
+Bochner measures of the corresponding list time differences of {lean}`F`, hence nonnegative;
+rational data suffice because the fibres are right-continuous
+({name}`TauCeti.isDifferenceCompletelyMonotone_of_forall_rat`). -/
 theorem ae_isDifferenceCompletelyMonotone_timeSliceDensity (hFpd : IsSemigroupGroupPD F)
     (hFcont : Continuous F) (hFbdd : Bornology.IsBounded (range F)) :
     ∀ᵐ q ∂(bochnerMeasure fun a ↦ F (0, a)),
@@ -346,9 +351,10 @@ theorem ae_isDifferenceCompletelyMonotone_timeSliceDensity (hFpd : IsSemigroupGr
   rw [hcongr]
   exact hq₃ (l, s) hl hs
 
-/-- **Almost every fibre of the right-continuous density is a completely monotone function of
-time.** This is the hypothesis of `TauCeti.bernsteinMeasureKernel`, so almost every fibre carries a
-Bernstein representing measure on `ℝ≥0`. -/
+/-- *Almost every fibre of the right-continuous density is a completely monotone function of time.*
+This is the hypothesis of
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.Kernel")}`TauCeti.bernsteinMeasureKernel`,
+so almost every fibre carries a Bernstein representing measure on $`\mathbb{R}\ge0`. -/
 theorem ae_isContinuousCompletelyMonotoneOnIoi_timeSliceDensity (hFpd : IsSemigroupGroupPD F)
     (hFcont : Continuous F) (hFbdd : Bornology.IsBounded (range F)) :
     ∀ᵐ q ∂(bochnerMeasure fun a ↦ F (0, a)),

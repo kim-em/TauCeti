@@ -10,39 +10,46 @@ public import TauCeti.RingTheory.Polynomial.RootEnumeration
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Polynomial.Tower
 import TauCeti.Analysis.Polynomial.SupNorm.MahlerMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root location and separated-disc evaluation estimates
 
-If a complex polynomial `p` of degree at most `n` has no root in the open disc of radius `r ≤ 1`
-around `z`, then each root factor `‖z - α‖` is bounded below by a fixed multiple of `max 1 ‖α‖`:
-roots of modulus at most `2 (‖z‖ + 1)` use `r ≤ ‖z - α‖`, while larger roots satisfy
-`‖α‖ / 2 ≤ ‖α‖ - ‖z‖ ≤ ‖z - α‖`. Multiplying over the roots bounds `p.mahlerMeasure`, and hence
-`p.supNorm`, by `‖p.eval z‖` up to `(r / (4 (‖z‖ + 1))) ^ (-n)`
-(`Polynomial.pow_mul_mahlerMeasure_le_norm_eval_of_forall_isRoot_le_norm_sub`,
-`Polynomial.pow_mul_supNorm_le_norm_eval_of_forall_isRoot_le_norm_sub`). Contrapositively, a value
-strictly below `(r / (4 (‖z‖ + 1))) ^ n * p.supNorm` forces a complex root within `r` of `z`
-(`Polynomial.exists_isRoot_norm_sub_lt_of_norm_eval_lt`).
+If a complex polynomial $`p` of degree at most $`n` has no root in the open disc of radius
+$`r \le 1` around $`z`, then each root factor $`\|z - \alpha\|` is bounded below by a fixed multiple
+of $`\max 1 \|\alpha\|`: roots of modulus at most $`2 (\|z\| + 1)` use $`r \le \|z - \alpha\|`,
+while larger roots satisfy $`\|\alpha\| / 2 \le \|\alpha\| - \|z\| \le \|z - \alpha\|`. Multiplying
+over the roots bounds {name}`Polynomial.mahlerMeasure` of $`p`, and hence {name}`Polynomial.supNorm`
+of $`p`, by $`\|p(z)\|` up to $`(r / (4 (\|z\| + 1)))^{-n}`
+({forward}`Polynomial.pow_mul_mahlerMeasure_le_norm_eval_of_forall_isRoot_le_norm_sub`,
+{forward}`Polynomial.pow_mul_supNorm_le_norm_eval_of_forall_isRoot_le_norm_sub`). Contrapositively,
+a value strictly below $`(r / (4 (\|z\| + 1)))^n \cdot \operatorname{supNorm}(p)` forces a complex
+root within $`r` of $`z` ({forward}`Polynomial.exists_isRoot_norm_sub_lt_of_norm_eval_lt`).
 
-When this small-value condition holds simultaneously at `n` points `β₀, …, βₙ₋₁` whose open
-`r`-discs are pairwise disjoint, `p` acquires one root `αᵢ` in each disc; these `n` distinct roots
-exhaust the degree bound, so `p` has degree `n` and simple roots enumerated by `α`
-(`Polynomial.exists_isRootEnumeration_of_forall_norm_eval_lt`). Over any coefficient ring `R` in a
-scalar tower `R → ℝ → ℂ` (such as `ℤ`, `ℚ`, or `ℝ`), evaluating `p.map (algebraMap R ℂ)` at
-`(x : ℂ)` has norm `|aeval x p|` (`Polynomial.norm_eval_map_algebraMap_ofReal`), and any complex
-root strictly closer to `x` than every other complex root is real and comes from a real root of `p`
-(`Polynomial.im_eq_zero_of_aeval_eq_zero_of_norm_sub_lt`,
-`Polynomial.IsRootEnumeration.im_eq_zero_of_norm_sub_lt`,
-`Polynomial.IsRootEnumeration.exists_ofReal_eq_and_aeval_eq_zero_of_norm_sub_lt`). Conversely, when
-all other roots stay at distance at least `1` from `z` and all roots are bounded by `B ≥ 1`,
-`p.supNorm * ‖z - αᵢ‖` is bounded above by `(2 B) ^ n * ‖p.eval z‖`
-(`Polynomial.IsRootEnumeration.supNorm_mul_norm_sub_le_two_mul_pow_mul_norm_eval`).
+When this small-value condition holds simultaneously at $`n` points $`\beta_0, \ldots, \beta_{n-1}`
+whose open $`r`-discs are pairwise disjoint, $`p` acquires one root $`\alpha_i` in each disc; these
+$`n` distinct roots exhaust the degree bound, so $`p` has degree $`n` and simple roots enumerated by
+$`\alpha` ({forward}`Polynomial.exists_isRootEnumeration_of_forall_norm_eval_lt`). Over any
+coefficient ring $`R` in a scalar tower $`R \to \mathbb{R} \to \mathbb{C}` (such as $`\mathbb{Z}`,
+$`\mathbb{Q}`, or $`\mathbb{R}`), evaluating $`p` mapped by {name}`Polynomial.map` along
+{name}`algebraMap` from $`R` to $`\mathbb{C}` at $`(x : \mathbb{C})` has norm
+$`|\operatorname{aeval}(x, p)|` ({forward}`Polynomial.norm_eval_map_algebraMap_ofReal`), and any
+complex root strictly closer to $`x` than every other complex root is real and comes from a real
+root of $`p` ({forward}`Polynomial.im_eq_zero_of_aeval_eq_zero_of_norm_sub_lt`,
+{forward}`Polynomial.IsRootEnumeration.im_eq_zero_of_norm_sub_lt`,
+{forward}`Polynomial.IsRootEnumeration.exists_ofReal_eq_and_aeval_eq_zero_of_norm_sub_lt`).
+Conversely, when all other roots stay at distance at least $`1` from $`z` and all roots are bounded
+by $`B \ge 1`, $`\operatorname{supNorm}(p) \cdot \|z - \alpha_i\|` is bounded above by
+$`(2 B)^n \cdot \|p(z)\|`
+({forward}`Polynomial.IsRootEnumeration.supNorm_mul_norm_sub_le_two_mul_pow_mul_norm_eval`).
 
 ## References
 
-* E. Wirsing, *Approximation mit algebraischen Zahlen beschränkten Grades*, J. reine angew. Math.
-  **206** (1961), 67–77, §2.
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge University Press (2004), §3.4,
+* E. Wirsing, _Approximation mit algebraischen Zahlen beschränkten Grades_, J. reine angew. Math.
+  *206* (1961), 67–77, §2.
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge University Press (2004), §3.4,
   Lemma 3.4 and Theorem 3.4.
 -/
 
@@ -54,8 +61,8 @@ namespace Polynomial
 
 /-! ### Value lower bounds away from the roots -/
 
-/-- If `0 ≤ r ≤ 1` and `r ≤ ‖z - α‖`, then `‖z - α‖` controls `max 1 ‖α‖` with constant
-`r / (2 (‖z‖ + 1))`. -/
+/-- If $`0 \le r \le 1` and $`r \le \|z - \alpha\|`, then $`\|z - \alpha\|` controls
+{lean}`max 1 ‖α‖` with constant $`r / (2 (\|z\| + 1))`. -/
 private theorem div_two_mul_norm_add_one_mul_max_le_norm_sub {z α : ℂ} {r : ℝ} (hr₀ : 0 ≤ r)
     (hr₁ : r ≤ 1) (h : r ≤ ‖z - α‖) :
     r / (2 * (‖z‖ + 1)) * max 1 ‖α‖ ≤ ‖z - α‖ := by
@@ -78,8 +85,9 @@ private theorem div_two_mul_norm_add_one_mul_max_le_norm_sub {z α : ℂ} {r : �
       _ ≤ ‖α‖ - ‖z‖ := by linarith
       _ ≤ ‖z - α‖ := htri
 
-/-- If `p ∈ ℂ[X]` has no root within `r` (`0 ≤ r ≤ 1`) of `z`, then its Mahler measure is bounded
-in terms of `‖p.eval z‖`: `(r / (2 (‖z‖ + 1))) ^ deg p * M(p) ≤ ‖p(z)‖`. -/
+/-- If $`p \in \mathbb{C}[X]` has no root within {lean}`r` ($`0 \le r \le 1`) of {lean}`z`, then its
+Mahler measure is bounded in terms of {lean}`‖p.eval z‖`:
+$`(r / (2 (\|z\| + 1)))^{\deg p} \cdot M(p) \le \|p(z)\|`. -/
 theorem pow_mul_mahlerMeasure_le_norm_eval_of_forall_isRoot_le_norm_sub (p : ℂ[X]) (z : ℂ) {r : ℝ}
     (hr₀ : 0 ≤ r) (hr₁ : r ≤ 1) (hroot : ∀ α : ℂ, p.IsRoot α → r ≤ ‖z - α‖) :
     (r / (2 * (‖z‖ + 1))) ^ p.natDegree * p.mahlerMeasure ≤ ‖p.eval z‖ := by
@@ -103,8 +111,8 @@ theorem pow_mul_mahlerMeasure_le_norm_eval_of_forall_isRoot_le_norm_sub (p : ℂ
             (p.roots.map fun α ↦ max 1 ‖α‖).prod) := by ring
     _ ≤ ‖p.leadingCoeff‖ * ‖(p.roots.map fun α ↦ z - α).prod‖ := by gcongr
 
-/-- If `p ∈ ℂ[X]` of degree at most `n` has no root within `r` (`0 ≤ r ≤ 1`) of `z`, then
-`(r / (4 (‖z‖ + 1))) ^ n * p.supNorm ≤ ‖p.eval z‖`. -/
+/-- If $`p \in \mathbb{C}[X]` of degree at most {lean}`n` has no root within {lean}`r`
+($`0 \le r \le 1`) of {lean}`z`, then {lean}`(r / (4 * (‖z‖ + 1))) ^ n * p.supNorm ≤ ‖p.eval z‖`. -/
 theorem pow_mul_supNorm_le_norm_eval_of_forall_isRoot_le_norm_sub (p : ℂ[X]) (z : ℂ) {n : ℕ}
     (hn : p.natDegree ≤ n) {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r ≤ 1)
     (hroot : ∀ α : ℂ, p.IsRoot α → r ≤ ‖z - α‖) :
@@ -125,9 +133,9 @@ theorem pow_mul_supNorm_le_norm_eval_of_forall_isRoot_le_norm_sub (p : ℂ[X]) (
     _ ≤ ‖p.eval z‖ :=
         p.pow_mul_mahlerMeasure_le_norm_eval_of_forall_isRoot_le_norm_sub z hr₀ hr₁ hroot
 
-/-- **Root location from a small value.** If `p ∈ ℂ[X]` of degree at most `n` satisfies
-`‖p.eval z‖ < (r / (4 (‖z‖ + 1))) ^ n * p.supNorm` for `0 ≤ r ≤ 1`, then `p` has a complex root
-strictly within `r` of `z`. -/
+/-- *Root location from a small value.* If $`p \in \mathbb{C}[X]` of degree at most {lean}`n`
+satisfies {lean}`‖p.eval z‖ < (r / (4 * (‖z‖ + 1))) ^ n * p.supNorm` for $`0 \le r \le 1`, then
+{lean}`p` has a complex root strictly within {lean}`r` of {lean}`z`. -/
 theorem exists_isRoot_norm_sub_lt_of_norm_eval_lt (p : ℂ[X]) (z : ℂ) {n : ℕ}
     (hn : p.natDegree ≤ n) {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r ≤ 1)
     (hlt : ‖p.eval z‖ < (r / (4 * (‖z‖ + 1))) ^ n * p.supNorm) :
@@ -137,10 +145,11 @@ theorem exists_isRoot_norm_sub_lt_of_norm_eval_lt (p : ℂ[X]) (z : ℂ) {n : �
 
 /-! ### Complete root enumeration from separated small values -/
 
-/-- If `p ∈ ℂ[X]` of degree at most `Fintype.card ι` is small relative to `p.supNorm` at points
-`β : ι → ℂ` pairwise at distance at least `2 r` (`0 ≤ r ≤ 1`), then `p` has degree
-`Fintype.card ι` and an injective root enumeration `α : ι → ℂ` with `‖β i - α i‖ < r` for every
-`i`. -/
+/-- If $`p \in \mathbb{C}[X]` of degree at most {lean}`Fintype.card ι` is small relative to
+{lean}`p.supNorm` at points $`\beta : \iota \to \mathbb{C}` pairwise at distance at least
+{lean}`2 * r` ($`0 \le r \le 1`), then {lean}`p` has degree {lean}`Fintype.card ι` and an injective
+root enumeration $`\alpha : \iota \to \mathbb{C}` with $`\|\beta i - \alpha i\| < r` for every $`i`.
+-/
 theorem exists_isRootEnumeration_of_forall_norm_eval_lt {ι : Type*} [Fintype ι] (p : ℂ[X])
     (hn : p.natDegree ≤ Fintype.card ι) {β : ι → ℂ} {r : ℝ} (hr₀ : 0 ≤ r)
     (hr₁ : r ≤ 1) (hsep : Pairwise fun i j ↦ 2 * r ≤ ‖β i - β j‖)
@@ -164,17 +173,18 @@ theorem exists_isRootEnumeration_of_forall_norm_eval_lt {ι : Type*} [Fintype ι
       (by simpa using hn)
   exact ⟨α, hinj, henum, le_antisymm hn henum.card_le_natDegree, hdist⟩
 
-/-- Evaluating `p.map (algebraMap R ℂ)` at a real point `(x : ℂ)` for a scalar tower `R → ℝ → ℂ`
-has norm `|aeval x p|`. -/
+/-- Evaluating {lean}`p.map (algebraMap R ℂ)` at a real point $`(x : \mathbb{C})` for a scalar tower
+$`R \to \mathbb{R} \to \mathbb{C}` has norm {lean}`|aeval x p|`. -/
 theorem norm_eval_map_algebraMap_ofReal {R : Type*} [CommSemiring R] [Algebra R ℝ] [Algebra R ℂ]
     [IsScalarTower R ℝ ℂ] (p : R[X]) (x : ℝ) :
     ‖(p.map (algebraMap R ℂ)).eval (x : ℂ)‖ = |aeval x p| := by
   simpa [eval_map_algebraMap] using congrArg norm (aeval_algebraMap_apply ℂ x p)
 
-/-- If `z ∈ ℂ` is a root of a polynomial `p` over a base `R` in a scalar tower `R → ℝ → ℂ`
-(such as `ℤ`, `ℚ`, or `ℝ`) and is strictly closer to a real point `x` than every other complex
-root of `p`, then `z` is real: complex conjugation preserves `aeval · p = 0` and distance to
-`x`. -/
+/-- If $`z \in \mathbb{C}` is a root of a polynomial {lean}`p` over a base {lean}`R` in a scalar
+tower $`R \to \mathbb{R} \to \mathbb{C}` (such as $`\mathbb{Z}`, $`\mathbb{Q}`, or $`\mathbb{R}`)
+and is strictly closer to a real point {lean}`x` than every other complex root of {lean}`p`, then
+{lean}`z` is real: complex conjugation preserves {lean}`fun w : ℂ => aeval w p = 0` and distance to
+{lean}`x`. -/
 theorem im_eq_zero_of_aeval_eq_zero_of_norm_sub_lt {R : Type*} [CommSemiring R] [Algebra R ℝ]
     [Algebra R ℂ] [IsScalarTower R ℝ ℂ] {p : R[X]} {z : ℂ} (hz : aeval z p = 0) {x : ℝ}
     (hfar : ∀ w : ℂ, aeval w p = 0 → w ≠ z → ‖(x : ℂ) - z‖ < ‖(x : ℂ) - w‖) :
@@ -188,9 +198,10 @@ theorem im_eq_zero_of_aeval_eq_zero_of_norm_sub_lt {R : Type*} [CommSemiring R] 
 
 namespace IsRootEnumeration
 
-/-- If `α : ι → ℂ` is a root enumeration of `p ∈ R[X]` for a scalar tower `R → ℝ → ℂ` (such as
-`R = ℤ`, `ℚ`, or `ℝ`) and `α i` is strictly closer to a real point `x` than every distinct entry
-`α j`, then `α i` is real. -/
+/-- If $`\alpha : \iota \to \mathbb{C}` is a root enumeration of $`p \in R[X]` for a scalar tower
+$`R \to \mathbb{R} \to \mathbb{C}` (such as $`R = \mathbb{Z}`, $`\mathbb{Q}`, or $`\mathbb{R}`) and
+{lean}`α i` is strictly closer to a real point {lean}`x` than every distinct entry $`\alpha j`, then
+{lean}`α i` is real. -/
 theorem im_eq_zero_of_norm_sub_lt {R ι : Type*} [CommRing R] [Algebra R ℝ] [Algebra R ℂ]
     [IsScalarTower R ℝ ℂ] [Fintype ι] {p : R[X]} {α : ι → ℂ} (hα : p.IsRootEnumeration α)
     {i : ι} {x : ℝ} (hfar : ∀ j, α j ≠ α i → ‖(x : ℂ) - α i‖ < ‖(x : ℂ) - α j‖) :
@@ -201,9 +212,10 @@ theorem im_eq_zero_of_norm_sub_lt {R ι : Type*} [CommRing R] [Algebra R ℝ] [A
   obtain ⟨j, rfl⟩ := hα.range_eq_rootSet.symm ▸ (mem_rootSet'.2 ⟨hp0, hw⟩)
   exact hfar j hne
 
-/-- If `α : ι → ℂ` is a root enumeration of `p ∈ R[X]` for a scalar tower `R → ℝ → ℂ` (such as
-`R = ℤ`, `ℚ`, or `ℝ`) and `α i` is strictly closer to a real point `x` than every distinct entry
-`α j`, then `α i` is the cast of a real root of `p`. -/
+/-- If $`\alpha : \iota \to \mathbb{C}` is a root enumeration of $`p \in R[X]` for a scalar tower
+$`R \to \mathbb{R} \to \mathbb{C}` (such as $`R = \mathbb{Z}`, $`\mathbb{Q}`, or $`\mathbb{R}`) and
+{lean}`α i` is strictly closer to a real point {lean}`x` than every distinct entry $`\alpha j`, then
+{lean}`α i` is the cast of a real root of {lean}`p`. -/
 theorem exists_ofReal_eq_and_aeval_eq_zero_of_norm_sub_lt {R ι : Type*} [CommRing R] [Algebra R ℝ]
     [Algebra R ℂ] [IsScalarTower R ℝ ℂ] [Fintype ι] {p : R[X]} {α : ι → ℂ}
     (hα : p.IsRootEnumeration α) {i : ι} {x : ℝ}
@@ -216,10 +228,10 @@ theorem exists_ofReal_eq_and_aeval_eq_zero_of_norm_sub_lt {R ι : Type*} [CommRi
   have hev : aeval (((α i).re : ℝ) : ℂ) p = 0 := hyC ▸ (mem_rootSet'.1 hmem).2
   exact Complex.ofReal_eq_zero.1 (by simpa [hev] using (aeval_algebraMap_apply ℂ (α i).re p).symm)
 
-/-- **Value lower bound near an isolated simple root.** Let `α : ι → ℂ` enumerate the roots of
-`p ∈ ℂ[X]`. If all roots have norm at most `B ≥ 1` and all entries `α j` with `j ≠ i` stay at
-distance at least `1` from `z`, then
-`p.supNorm * ‖z - α i‖ ≤ (2 * B) ^ Fintype.card ι * ‖p.eval z‖`. -/
+/-- *Value lower bound near an isolated simple root.* Let $`\alpha : \iota \to \mathbb{C}` enumerate
+the roots of $`p \in \mathbb{C}[X]`. If all roots have norm at most $`B \ge 1` and all entries
+$`\alpha j` with $`j \ne i` stay at distance at least $`1` from {lean}`z`, then
+{lean}`p.supNorm * ‖z - α i‖ ≤ (2 * B) ^ Fintype.card ι * ‖p.eval z‖`. -/
 theorem supNorm_mul_norm_sub_le_two_mul_pow_mul_norm_eval {ι : Type*} [Fintype ι] {p : ℂ[X]}
     {α : ι → ℂ} (hα : p.IsRootEnumeration α) (i : ι) {z : ℂ} {B : ℝ}
     (hB : 1 ≤ B) (hαB : ∀ j, ‖α j‖ ≤ B) (hfar : ∀ j ≠ i, 1 ≤ ‖z - α j‖) :

@@ -11,69 +11,80 @@ public import TauCeti.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic expansion of the adjoint symbol
 
-Let `a` be a symbol of order `m` with compact spatial support, with values in operators between
-complex Hilbert spaces. Its adjoint symbol `a*` (`TauCeti.Symbol.adjoint`), whose quantization is
-the formal adjoint of the quantization of `a`, has the asymptotic expansion
+Let $`a` be a symbol of order $`m` with compact spatial support, with values in operators between
+complex Hilbert spaces. Its adjoint symbol $`a^*` ({name}`TauCeti.Symbol.adjoint`), whose
+quantization is the formal adjoint of the quantization of $`a`, has the asymptotic expansion
 
-`a* ∼ ∑_α (1 / α!) ∂_ξ^α D_x^α a†`, with `D_x = -i ∂_x`,
+$`a^* \sim \sum_\alpha \frac{1}{\alpha!} \partial_\xi^\alpha D_x^\alpha a^\dagger`, with
+$`D_x = -i \partial_x`,
 
-where `a†(x, ξ) = a(x, ξ)†` is the pointwise Hilbert space adjoint. This file proves the expansion
-with an actual remainder symbol after every number of terms:
+where $`a^\dagger(x, \xi) = a(x, \xi)^\dagger` is the pointwise Hilbert space adjoint. This file
+proves the expansion with an actual remainder symbol after every number of terms:
 
-* `TauCeti.Symbol.adjointTerm a k`: the term `((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†` of
-  order `m - k`, the sum running over the words `w` of coordinate indices of length `k`
-  (`TauCeti.Symbol.coefficient_adjointTerm`). Grouping the words by the multi-index they
-  determine gives the sum over `|α| = k` above. The leading term `adjointTerm a 0` is `a†`.
-* `TauCeti.Symbol.adjointRemainder a ha N`: the remainder `a* - ∑_{k < N} adjointTerm a k`, a symbol
-  of order `m - N` with estimates uniform in the position
-  (`TauCeti.Symbol.isUniform_adjointRemainder`).
-* `TauCeti.Symbol.adjoint_eq_sum_adjointTerm_add_adjointRemainder`: **the adjoint expansion**,
-  `a* = ∑_{k < N} adjointTerm a k + adjointRemainder a ha N` for every `N`. In particular
-  `a* - a†` has order `m - 1` (`TauCeti.Symbol.adjoint_eq_map_add_adjointRemainder_one`), and
-  `a*` is an asymptotic sum of the terms (`TauCeti.Symbol.isAsymptoticSum_adjoint`), which
-  determines it modulo smoothing symbols.
-* `TauCeti.Symbol.exists_seminorm_adjointRemainder_le`: **the seminorm estimate of the
-  remainder.** For compact sets `K` and `L`, each seminorm `p_{L,α,β}` of the remainder after `N`
-  terms, in the class of order `m - N`, is at most a constant times finitely many seminorms on `K`
-  of `a`, for all `a` vanishing at positions outside `K`. Its case `N = 0` is the estimate
-  `TauCeti.Symbol.exists_seminorm_adjoint_le` for `a*` itself. Together with the additivity of the
-  terms and remainders (`TauCeti.Symbol.adjointTerm_add`, `TauCeti.Symbol.adjointRemainder_add`),
-  these give the continuity of `a ↦ a*` and of the remainders in
-  `TauCeti.Analysis.Pseudodifferential.Adjoint.Continuity`. Like `a ↦ a*`, the terms and
-  remainders are conjugate-linear in `a` (`TauCeti.Symbol.adjointTerm_smul`,
-  `TauCeti.Symbol.adjointRemainder_smul`).
+* {forward}`TauCeti.Symbol.adjointTerm` applied to $`a` and $`k`: the term
+  $`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger` of order $`m - k`, the
+  sum running over the words $`w` of coordinate indices of length $`k`
+  ({forward}`TauCeti.Symbol.coefficient_adjointTerm`). Grouping the words by the multi-index they
+  determine gives the sum over $`|\alpha| = k` above. The leading term
+  {forward}`TauCeti.Symbol.adjointTerm` applied to $`a` and $`0` is $`a^\dagger`.
+* {forward}`TauCeti.Symbol.adjointRemainder` applied to $`a`, $`\mathit{ha}` and $`N`: the remainder
+  $`a^* - \sum_{k < N} \operatorname{adjointTerm}(a, k)`, a symbol of order $`m - N` with estimates
+  uniform in the position ({forward}`TauCeti.Symbol.isUniform_adjointRemainder`).
+* {forward}`TauCeti.Symbol.adjoint_eq_sum_adjointTerm_add_adjointRemainder`: *the adjoint
+  expansion*,
+  $`a^* = \sum_{k < N} \operatorname{adjointTerm}(a, k) + \operatorname{adjointRemainder}(a, \mathit{ha}, N)`
+  for every $`N`. In particular $`a^* - a^\dagger` has order $`m - 1`
+  ({forward}`TauCeti.Symbol.adjoint_eq_map_add_adjointRemainder_one`), and $`a^*` is an asymptotic
+  sum of the terms ({forward}`TauCeti.Symbol.isAsymptoticSum_adjoint`), which determines it modulo
+  smoothing symbols.
+* {forward}`TauCeti.Symbol.exists_seminorm_adjointRemainder_le`: *the seminorm estimate of the
+  remainder.* For compact sets $`K` and $`L`, each seminorm $`p_{L,\alpha,\beta}` of the remainder
+  after $`N` terms, in the class of order $`m - N`, is at most a constant times finitely many
+  seminorms on $`K` of $`a`, for all $`a` vanishing at positions outside $`K`. Its case $`N = 0` is
+  the estimate {forward}`TauCeti.Symbol.exists_seminorm_adjoint_le` for $`a^*` itself. Together with
+  the additivity of the terms and remainders ({forward}`TauCeti.Symbol.adjointTerm_add`,
+  {forward}`TauCeti.Symbol.adjointRemainder_add`), these give the continuity of $`a \mapsto a^*` and
+  of the remainders in {module -checked}`TauCeti.Analysis.Pseudodifferential.Adjoint.Continuity`.
+  Like $`a \mapsto a^*`, the terms and remainders are conjugate-linear in $`a`
+  ({forward}`TauCeti.Symbol.adjointTerm_smul`, {forward}`TauCeti.Symbol.adjointRemainder_smul`).
 
 ## Proof outline
 
-Write `â(θ, ξ)` for the Fourier transform of the position slice `x ↦ a(x, ξ)`. For a real
-parameter `t` consider
+Write $`\hat{a}(\theta, \xi)` for the Fourier transform of the position slice
+$`x \mapsto a(x, \xi)`. For a real parameter $`t` consider
 
-`A_t(x, ξ) = (∫ exp(2πi ⟪θ, x⟫) â(θ, ξ - 2πtθ) dθ)†`,
+$`A_t(x, \xi) = \left(\int \exp(2\pi i \langle\theta, x\rangle) \hat{a}(\theta, \xi - 2\pi t\theta) \, d\theta\right)^\dagger`,
 
-so that `A_1 = a*` by definition and `A_0 = a†` by Fourier inversion. Since
-`(∂_{x_j} a)^(θ, ξ) = 2πi θⱼ â(θ, ξ)`, differentiating under the integral sign gives
-`d/dt A_t(a) = -i ∑ⱼ A_t(∂_{x_j} ∂_{ξ_j} a)`. The terms satisfy the matching recursion
-`adjointTerm a (k + 1) = (-i / (k + 1)) ∑ⱼ adjointTerm (∂_{x_j} ∂_{ξ_j} a) k`, so the remainder
-`R_N(t) = A_t(a) - ∑_{k < N} t^k adjointTerm a k` satisfies
-`d/dt R_{N+1}(t)(a) = -i ∑ⱼ R_N(t)(∂_{x_j} ∂_{ξ_j} a)` and `R_{N+1}(0) = 0`. The mean value theorem
-and induction on `N` bound `R_N(t)` by `C ⟨ξ⟩ ^ (m - N)` uniformly for `t ∈ [0, 1]`, starting from
-the decay of `â(θ, ξ - 2πtθ)` in `θ`
-(`TauCeti.Symbol.exists_norm_fourier_slice_sub_smul_le_sum_seminorm`). Derivatives
-commute with the adjoint symbol and with the terms, so every mixed derivative of the remainder is
-the remainder of a derivative of `a`, which gives the symbol estimates of order `m - N`. The
-constants are tracked through the induction: for `a` vanishing outside a compact set `K`, the
-decay constant is a finite sum of seminorms of `a` on `K`, and the derivative `∂_{x_j} ∂_{ξ_j} a`
-has the seminorms of `a` with `j` appended to both words, so every constant is a finite sum of
-seminorms of `a` on `K`.
+so that $`A_1 = a^*` by definition and $`A_0 = a^\dagger` by Fourier inversion. Since
+$`\widehat{\partial_{x_j} a}(\theta, \xi) = 2\pi i \theta_j \hat{a}(\theta, \xi)`, differentiating
+under the integral sign gives
+$`\frac{d}{dt} A_t(a) = -i \sum_j A_t(\partial_{x_j} \partial_{\xi_j} a)`. The terms satisfy the
+matching recursion
+$`\operatorname{adjointTerm}(a, k + 1) = \frac{-i}{k + 1} \sum_j \operatorname{adjointTerm}(\partial_{x_j} \partial_{\xi_j} a, k)`,
+so the remainder $`R_N(t) = A_t(a) - \sum_{k < N} t^k \operatorname{adjointTerm}(a, k)` satisfies
+$`\frac{d}{dt} R_{N+1}(t)(a) = -i \sum_j R_N(t)(\partial_{x_j} \partial_{\xi_j} a)` and
+$`R_{N+1}(0) = 0`. The mean value theorem and induction on $`N` bound $`R_N(t)` by
+$`C \langle\xi\rangle^{m - N}` uniformly for $`t \in [0, 1]`, starting from the decay of
+$`\hat{a}(\theta, \xi - 2\pi t\theta)` in $`\theta`
+({name}`TauCeti.Symbol.exists_norm_fourier_slice_sub_smul_le_sum_seminorm`). Derivatives commute
+with the adjoint symbol and with the terms, so every mixed derivative of the remainder is the
+remainder of a derivative of $`a`, which gives the symbol estimates of order $`m - N`. The constants
+are tracked through the induction: for $`a` vanishing outside a compact set $`K`, the decay constant
+is a finite sum of seminorms of $`a` on $`K`, and the derivative
+$`\partial_{x_j} \partial_{\xi_j} a` has the seminorms of $`a` with $`j` appended to both words, so
+every constant is a finite sum of seminorms of $`a` on $`K`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7.
 -/
 
 public section
@@ -99,12 +110,12 @@ section Term
 
 variable [CompleteSpace V] [CompleteSpace W]
 
-/-- The term of order `m - k` in the asymptotic expansion of the adjoint symbol:
-`((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†`, the sum running over the words `w` of coordinate
-indices of length `k` and `†` denoting the pointwise Hilbert space adjoint
-(`coefficient_adjointTerm`). It is defined by the recursion
-`adjointTerm a (k + 1) = (-i / (k + 1)) ∑ⱼ adjointTerm (∂_{xⱼ} ∂_{ξⱼ} a) k`, starting from the
-pointwise adjoint `adjointTerm a 0 = a†`. -/
+/-- The term of order $`m - k` in the asymptotic expansion of the adjoint symbol:
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger`, the sum running over
+the words $`w` of coordinate indices of length {lean}`k` and $`\dagger` denoting the pointwise
+Hilbert space adjoint ({forward}`coefficient_adjointTerm`). It is defined by the recursion
+$`\operatorname{adjointTerm}(a, k + 1) = \frac{-i}{k + 1} \sum_j \operatorname{adjointTerm}(\partial_{x_j} \partial_{\xi_j} a, k)`,
+starting from the pointwise adjoint $`\operatorname{adjointTerm}(a, 0) = a^\dagger`. -/
 def adjointTerm : {m : ℝ} → Symbol n V W m → (k : ℕ) → Symbol n W V (m - k)
   | _, a, 0 => inclusion (by simp) (a.map adjointRealCLM)
   | _, a, k + 1 => inclusion (by push_cast; linarith)
@@ -131,10 +142,12 @@ theorem coefficient_adjointTerm_succ (a : Symbol n V W m) (k : ℕ)
       ∑ j, ((spatialDeriv j (frequencyDeriv j a)).adjointTerm k).coefficient p := by
   simp [adjointTerm_succ]
 
-/-- **The terms of the adjoint expansion** are `((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†`, the
-sum running over the words `w` of coordinate indices of length `k`. Grouping the words by the
-multi-index they determine gives the familiar form `∑_{|α| = k} (1 / α!) ∂_ξ^α D_x^α a†` with
-`D_x = -i ∂_x`. -/
+/-- *The terms of the adjoint expansion* are
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger`, the sum running over
+the words $`w` of coordinate indices of length {lean}`k`. Grouping the words by the multi-index they
+determine gives the familiar form
+$`\sum_{|\alpha| = k} \frac{1}{\alpha!} \partial_\xi^\alpha D_x^\alpha a^\dagger` with
+$`D_x = -i \partial_x`. -/
 theorem coefficient_adjointTerm (a : Symbol n V W m) (k : ℕ) (x ξ : CoordinateSpace n) :
     (a.adjointTerm k).coefficient (x, ξ) = ((-Complex.I) ^ k / k.factorial) •
       ∑ w : Fin k → Fin n,
@@ -172,7 +185,8 @@ theorem adjointTerm_sub (a b : Symbol n V W m) (k : ℕ) :
   rw [eq_sub_iff_add_eq, ← adjointTerm_add, sub_add_cancel]
 
 /-- The terms of the adjoint expansion are conjugate-linear in the symbol:
-`adjointTerm (c • a) k = conj c • adjointTerm a k`. -/
+$`\operatorname{adjointTerm}(c \cdot a, k) = \operatorname{conj}(c) \cdot \operatorname{adjointTerm}(a, k)`.
+-/
 @[simp]
 theorem adjointTerm_smul (c : ℂ) (a : Symbol n V W m) (k : ℕ) :
     (c • a).adjointTerm k = (starRingEnd ℂ) c • a.adjointTerm k := by
@@ -197,7 +211,7 @@ theorem spatialDeriv_adjointTerm (l : Fin n) (a : Symbol n V W m) (k : ℕ) :
     rw [spatialDeriv_comm l j, spatialDeriv_frequencyDeriv_comm l j]
 
 /-- Frequency derivatives commute with the terms of the adjoint expansion. The orders
-`m - k - 1` and `m - 1 - k` of the two sides differ syntactically, so the rule is stated for
+$`m - k - 1` and $`m - 1 - k` of the two sides differ syntactically, so the rule is stated for
 their coefficients. -/
 theorem coefficient_frequencyDeriv_adjointTerm (l : Fin n) (a : Symbol n V W m) (k : ℕ)
     (p : CoordinateSpace n × CoordinateSpace n) :
@@ -213,21 +227,22 @@ theorem coefficient_frequencyDeriv_adjointTerm (l : Fin n) (a : Symbol n V W m) 
 
 end Term
 
-/-! ### The interpolating family `A_t` -/
+/-! ### The interpolating family $`A_t` -/
 
 section Scaled
 
 variable (a : Symbol n V W m)
 
-/-- The integrand `exp(2πi ⟪θ, x⟫) â(θ, ξ - sθ)` of the interpolating family, with the frequency
-shift `2πθ` of the adjoint symbol scaled to `sθ`. -/
+/-- The integrand $`\exp(2\pi i \langle\theta, x\rangle) \hat{a}(\theta, \xi - s\theta)` of the
+interpolating family, with the frequency shift $`2\pi\theta` of the adjoint symbol scaled to
+$`s\theta`. -/
 private def shiftIntegrand (s : ℝ) (x ξ θ : CoordinateSpace n) : V →L[ℂ] W :=
   (𝐞 ⟪θ, x⟫ : ℂ) • 𝓕 (fun y ↦ a.coefficient (y, ξ - s • θ)) θ
 
 variable {a}
 
-/-- The integrand decays like `(1 + ‖θ‖) ^ (-(n + 1)) ⟨ξ⟩ ^ m`, uniformly in the position and in
-the shifts `|s| ≤ 4π`. -/
+/-- The integrand decays like $`(1 + \|\theta\|)^{-(n + 1)} \langle\xi\rangle^m`, uniformly in the
+position and in the shifts $`|s| \le 4\pi`. -/
 private theorem exists_norm_shiftIntegrand_le
     (ha : a.HasCompactSpatialSupport) :
     ∃ C, 0 ≤ C ∧ ∀ s : ℝ, |s| ≤ 4 * π → ∀ x ξ θ : CoordinateSpace n,
@@ -238,13 +253,15 @@ private theorem exists_norm_shiftIntegrand_le
   rw [shiftIntegrand, norm_smul, Circle.norm_coe, one_mul]
   exact hC s hs θ ξ
 
-/-- The frequency shifts `2πtθ` of the family with `|t| ≤ 2` are at most `4π ‖θ‖`. -/
+/-- The frequency shifts $`2\pi t\theta` of the family with $`|t| \le 2` are at most
+$`4\pi \|\theta\|`. -/
 private theorem abs_mul_two_pi_le {t : ℝ} (ht : |t| ≤ 2) : |t * (2 * π)| ≤ 4 * π := by
   rw [abs_mul, abs_of_pos two_pi_pos]
   nlinarith [pi_pos]
 
-/-- **Differentiation in the parameter** of the integrand: since `2π θⱼ â = -i (∂_{xⱼ} a)^`,
-`d/dt` of the integrand of `A_t(a)` is `i ∑ⱼ` the integrand of `A_t(∂_{xⱼ} ∂_{ξⱼ} a)`, before the
+/-- *Differentiation in the parameter* of the integrand: since
+$`2\pi \theta_j \hat{a} = -i \widehat{\partial_{x_j} a}`, $`\frac{d}{dt}` of the integrand of
+$`A_t(a)` is $`i \sum_j` the integrand of $`A_t(\partial_{x_j} \partial_{\xi_j} a)`, before the
 adjoint is taken. -/
 private theorem hasDerivAt_shiftIntegrand
     (ha : a.HasCompactSpatialSupport) (t : ℝ) (x ξ θ : CoordinateSpace n) :
@@ -276,13 +293,14 @@ private theorem hasDerivAt_shiftIntegrand
 variable [CompleteSpace V] [CompleteSpace W]
 
 variable (a) in
-/-- The family `A_t(x, ξ) = (∫ exp(2πi ⟪θ, x⟫) â(θ, ξ - 2πtθ) dθ)†` interpolating between the
-pointwise adjoint (`t = 0`) and the adjoint symbol (`t = 1`). -/
+/-- The family
+$`A_t(x, \xi) = \left(\int \exp(2\pi i \langle\theta, x\rangle) \hat{a}(\theta, \xi - 2\pi t\theta) \, d\theta\right)^\dagger`
+interpolating between the pointwise adjoint ($`t = 0`) and the adjoint symbol ($`t = 1`). -/
 private def scaledAdjoint (t : ℝ) (x ξ : CoordinateSpace n) : W →L[ℂ] V :=
   ContinuousLinearMap.adjoint (∫ θ, shiftIntegrand a (t * (2 * π)) x ξ θ)
 
-/-- `‖A_t(x, ξ)‖ ≤ C (∑_α p_{K,α,[]}(a)) ⟨ξ⟩ ^ m` for every symbol `a` vanishing at positions
-outside `K`, uniformly in the position and in `|t| ≤ 2`. -/
+/-- $`\|A_t(x, \xi)\| \le C (\sum_{\alpha} p_{K,\alpha,[]}(a)) \langle\xi\rangle^m` for every symbol
+$`a` vanishing at positions outside {lean}`K`, uniformly in the position and in $`|t| \le 2`. -/
 private theorem exists_norm_scaledAdjoint_le (K : Compacts (CoordinateSpace n)) :
     ∃ (s : Finset (List (Fin n))) (C : ℝ), 0 ≤ C ∧ ∀ a : Symbol n V W m,
       (∀ x ∉ K, ∀ ξ, a.coefficient (x, ξ) = 0) → ∀ t : ℝ, |t| ≤ 2 → ∀ x ξ : CoordinateSpace n,
@@ -295,12 +313,12 @@ private theorem exists_norm_scaledAdjoint_le (K : Compacts (CoordinateSpace n)) 
   rw [scaledAdjoint, LinearIsometryEquiv.norm_map]
   exact hC a haK _ (abs_mul_two_pi_le ht) x ξ
 
-/-- At `t = 1` the family is the adjoint symbol. -/
+/-- At $`t = 1` the family is the adjoint symbol. -/
 private theorem scaledAdjoint_one (ha : a.HasCompactSpatialSupport)
     (x ξ : CoordinateSpace n) : scaledAdjoint a 1 x ξ = (adjoint a ha).coefficient (x, ξ) := by
   simp only [scaledAdjoint, shiftIntegrand, one_mul, coefficient_adjoint]
 
-/-- At `t = 0` the family is the pointwise adjoint, by Fourier inversion. -/
+/-- At $`t = 0` the family is the pointwise adjoint, by Fourier inversion. -/
 private theorem scaledAdjoint_zero (ha : a.HasCompactSpatialSupport)
     (x ξ : CoordinateSpace n) :
     scaledAdjoint a 0 x ξ = ContinuousLinearMap.adjoint (a.coefficient (x, ξ)) := by
@@ -319,8 +337,8 @@ private theorem scaledAdjoint_zero (ha : a.HasCompactSpatialSupport)
           Circle.smul_def, f]
     _ = f x := by rw [hinv]
 
-/-- **Differentiation in the parameter** under the integral sign:
-`d/dt A_t(a) = -i ∑ⱼ A_t(∂_{xⱼ} ∂_{ξⱼ} a)`. -/
+/-- *Differentiation in the parameter* under the integral sign:
+$`\frac{d}{dt} A_t(a) = -i \sum_j A_t(\partial_{x_j} \partial_{\xi_j} a)`. -/
 private theorem hasDerivAt_scaledAdjoint
     (ha : a.HasCompactSpatialSupport) {t₀ : ℝ} (ht₀ : |t₀| ≤ 1) (x ξ : CoordinateSpace n) :
     HasDerivAt (fun t ↦ scaledAdjoint a t x ξ)
@@ -373,13 +391,13 @@ variable [CompleteSpace V] [CompleteSpace W]
 variable {a : Symbol n V W m}
 
 variable (a) in
-/-- The remainder `A_t(a) - ∑_{k < N} t^k adjointTerm a k` of the expansion along the
-interpolating family. -/
+/-- The remainder $`A_t(a) - \sum_{k < N} t^k \operatorname{adjointTerm}(a, k)` of the expansion
+along the interpolating family. -/
 private def remainderAt (N : ℕ) (t : ℝ) (x ξ : CoordinateSpace n) : W →L[ℂ] V :=
   scaledAdjoint a t x ξ - ∑ k ∈ range N, t ^ k • (a.adjointTerm k).coefficient (x, ξ)
 
-/-- The derivative of the polynomial part `∑_{k < N + 1} t^k adjointTerm a k` is given by the
-recursion defining `adjointTerm`. -/
+/-- The derivative of the polynomial part $`\sum_{k < N + 1} t^k \operatorname{adjointTerm}(a, k)`
+is given by the recursion defining {name}`adjointTerm`. -/
 private theorem hasDerivAt_sum_pow_smul_adjointTerm (N : ℕ) (a : Symbol n V W m)
     (x ξ : CoordinateSpace n) (t : ℝ) :
     HasDerivAt (fun t : ℝ ↦ ∑ k ∈ range (N + 1), t ^ k • (a.adjointTerm k).coefficient (x, ξ))
@@ -398,8 +416,8 @@ private theorem hasDerivAt_sum_pow_smul_adjointTerm (N : ℕ) (a : Symbol n V W 
   push_cast
   field_simp
 
-/-- The derivative in `t` of the remainder with `N + 1` terms is `-i ∑ⱼ` the remainders with `N`
-terms of `∂_{xⱼ} ∂_{ξⱼ} a`. -/
+/-- The derivative in {lean}`t` of the remainder with $`N + 1` terms is $`-i \sum_j` the remainders
+with {lean}`N` terms of $`\partial_{x_j} \partial_{\xi_j} a`. -/
 private theorem hasDerivAt_remainderAt (ha : a.HasCompactSpatialSupport)
     (N : ℕ) {t : ℝ} (ht : |t| ≤ 1) (x ξ : CoordinateSpace n) :
     HasDerivAt (fun t ↦ remainderAt a (N + 1) t x ξ)
@@ -409,16 +427,16 @@ private theorem hasDerivAt_remainderAt (ha : a.HasCompactSpatialSupport)
   simp only [remainderAt, smul_sub, Finset.smul_sum, Finset.sum_sub_distrib, smul_comm (t ^ _)]
   rw [Finset.sum_comm]
 
-/-- The remainder vanishes at `t = 0`. -/
+/-- The remainder vanishes at $`t = 0`. -/
 private theorem remainderAt_zero (ha : a.HasCompactSpatialSupport)
     (N : ℕ) (x ξ : CoordinateSpace n) : remainderAt a (N + 1) 0 x ξ = 0 := by
   rw [remainderAt, scaledAdjoint_zero ha, Finset.sum_range_succ']
   simp
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The seminorms of `∂_{x_j} ∂_{ξ_j} a` on `K` are those of `a` with the letter `j` appended to
-both words, so their sum over a finite set of pairs of words is at most the sum of the seminorms of
-`a` over the images of that set. -/
+/-- The seminorms of $`\partial_{x_j} \partial_{\xi_j} a` on {lean}`K` are those of {lean}`a` with
+the letter {lean}`j` appended to both words, so their sum over a finite set of pairs of words is at
+most the sum of the seminorms of {lean}`a` over the images of that set. -/
 private theorem sum_seminorm_spatialDeriv_frequencyDeriv_le [DecidableEq (List (Fin n))]
     (K : Compacts (CoordinateSpace n)) (s : Finset (List (Fin n) × List (Fin n))) (j : Fin n)
     (a : Symbol n V W m) :
@@ -431,10 +449,11 @@ private theorem sum_seminorm_spatialDeriv_frequencyDeriv_le [DecidableEq (List (
   simp only [Prod.mk.injEq, List.append_cancel_right_eq] at h
   exact Prod.ext h.1 h.2
 
-/-- **The remainder estimate, with seminorm constants.** For a compact set `K` there are finitely
-many pairs of words and a constant `C` such that
-`‖A_t(a) - ∑_{k < N} t^k adjointTerm a k‖ ≤ C (∑ᵢ p_{K,αᵢ,βᵢ}(a)) ⟨ξ⟩ ^ (m - N)` for every symbol
-`a` vanishing at positions outside `K`, uniformly in the position and in `t ∈ [0, 1]`. -/
+/-- *The remainder estimate, with seminorm constants.* For a compact set {lean}`K` there are
+finitely many pairs of words and a constant $`C` such that
+$`\left\|A_t(a) - \sum_{k < N} t^k \operatorname{adjointTerm}(a, k)\right\| \le C \left(\sum_i p_{K,\alpha_i,\beta_i}(a)\right) \langle\xi\rangle^{m - N}`
+for every symbol $`a` vanishing at positions outside {lean}`K`, uniformly in the position and in
+$`t \in [0, 1]`. -/
 private theorem exists_norm_remainderAt_le (K : Compacts (CoordinateSpace n)) (N : ℕ) :
     ∀ {m : ℝ}, ∃ (s : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ a : Symbol n V W m, (∀ x ∉ K, ∀ ξ, a.coefficient (x, ξ) = 0) →
@@ -502,7 +521,8 @@ variable [CompleteSpace V] [CompleteSpace W]
 variable {a : Symbol n V W m}
 
 variable (a) in
-/-- The remainder `a* - ∑_{k < N} adjointTerm a k`, as a symbol of order `m`. -/
+/-- The remainder $`a^* - \sum_{k < N} \operatorname{adjointTerm}(a, k)`, as a symbol of order
+{lean}`m`. -/
 private def remainderSymbol (ha : a.HasCompactSpatialSupport) (N : ℕ) : Symbol n W V m :=
   adjoint a ha - ∑ k ∈ range N, inclusion (sub_le_self _ (Nat.cast_nonneg k)) (a.adjointTerm k)
 
@@ -528,12 +548,12 @@ private theorem frequencyDeriv_remainderSymbol (ha : a.HasCompactSpatialSupport)
     frequencyDeriv_inclusion, coefficient_inclusion, Pi.sub_apply, Finset.sum_apply,
     frequencyDeriv_adjoint, coefficient_frequencyDeriv_adjointTerm]
 
-/-- **The symbol estimates of the remainder, with seminorm constants.** For a compact set `K` and
-words `α`, `β` there are finitely many pairs of words and a constant `C` such that
-`‖∂_x^α ∂_ξ^β (a* - ∑_{k < N} adjointTerm a k)‖ ≤ C (∑ᵢ p_{K,αᵢ,βᵢ}(a)) ⟨ξ⟩ ^ (m - N - |β|)` for
-every symbol `a` vanishing at positions outside `K`, uniformly in the position: every mixed
-derivative of the remainder of `a` is the remainder of a derivative of `a`, and a frequency
-derivative lowers the order of `a` by one. -/
+/-- *The symbol estimates of the remainder, with seminorm constants.* For a compact set {lean}`K`
+and words {lean}`α`, {lean}`β` there are finitely many pairs of words and a constant $`C` such that
+$`\left\|\partial_x^\alpha \partial_\xi^\beta \left(a^* - \sum_{k < N} \operatorname{adjointTerm}(a, k)\right)\right\| \le C \left(\sum_i p_{K,\alpha_i,\beta_i}(a)\right) \langle\xi\rangle^{m - N - |\beta|}`
+for every symbol $`a` vanishing at positions outside {lean}`K`, uniformly in the position: every
+mixed derivative of the remainder of $`a` is the remainder of a derivative of $`a`, and a frequency
+derivative lowers the order of $`a` by one. -/
 private theorem exists_bound_remainderSymbol (K : Compacts (CoordinateSpace n)) (N : ℕ)
     (α β : List (Fin n)) :
     ∀ {m : ℝ}, ∃ (s : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
@@ -578,7 +598,7 @@ private theorem exists_bound_remainderSymbol (K : Compacts (CoordinateSpace n)) 
       simpa using hC _ (ha.frequencyDeriv j)
         (fun y hy ↦ coefficient_frequencyDeriv_eq_zero (haK y hy) j) x ξ
 
-/-- The symbol estimates of order `m - N` for the remainder of a symbol with compact spatial
+/-- The symbol estimates of order $`m - N` for the remainder of a symbol with compact spatial
 support, uniformly in the position. -/
 private theorem HasCompactSpatialSupport.exists_bound_remainderSymbol
     (ha : a.HasCompactSpatialSupport) (N : ℕ) (α β : List (Fin n)) :
@@ -590,8 +610,9 @@ private theorem HasCompactSpatialSupport.exists_bound_remainderSymbol
   exact ⟨_, mul_nonneg hC0 (Finset.sum_nonneg fun _ _ ↦ apply_nonneg _ _), hC a ha haK⟩
 
 variable (a) in
-/-- The remainder `a* - ∑_{k < N} adjointTerm a k` of the adjoint expansion after `N` terms, a
-symbol of order `m - N` (`adjoint_eq_sum_adjointTerm_add_adjointRemainder`). -/
+/-- The remainder $`a^* - \sum_{k < N} \operatorname{adjointTerm}(a, k)` of the adjoint expansion
+after {lean}`N` terms, a symbol of order $`m - N`
+({forward}`adjoint_eq_sum_adjointTerm_add_adjointRemainder`). -/
 def adjointRemainder (ha : a.HasCompactSpatialSupport) (N : ℕ) : Symbol n W V (m - N) where
   coefficient := (remainderSymbol a ha N).coefficient
   contDiff_coefficient := (remainderSymbol a ha N).contDiff_coefficient
@@ -611,14 +632,15 @@ theorem isUniform_adjointRemainder (ha : a.HasCompactSpatialSupport) (N : ℕ) :
     (a.adjointRemainder ha N).IsUniform :=
   isUniform_iff.2 fun α β ↦ ha.exists_bound_remainderSymbol N α β
 
-/-- **Seminorm estimate for the remainder of the adjoint expansion.** For compact sets `K` and `L`
-of positions, every `N` and words `α`, `β`, there are finitely many pairs of words and a constant
-`C` such that the remainder `R_N(a) = a* - ∑_{k < N} adjointTerm a k`, a symbol of order `m - N`,
+/-- *Seminorm estimate for the remainder of the adjoint expansion.* For compact sets {lean}`K` and
+{lean}`L` of positions, every {lean}`N` and words {lean}`α`, {lean}`β`, there are finitely many
+pairs of words and a constant $`C` such that the remainder
+$`R_N(a) = a^* - \sum_{k < N} \operatorname{adjointTerm}(a, k)`, a symbol of order $`m - N`,
 satisfies
 
-`p_{L,α,β}(R_N(a)) ≤ C ∑ᵢ p_{K,αᵢ,βᵢ}(a)`
+$`p_{L,\alpha,\beta}(R_N(a)) \le C \sum_i p_{K,\alpha_i,\beta_i}(a)`
 
-for every symbol `a` of order `m` vanishing at positions outside `K`. -/
+for every symbol $`a` of order {lean}`m` vanishing at positions outside {lean}`K`. -/
 theorem exists_seminorm_adjointRemainder_le (K L : Compacts (CoordinateSpace n)) (N : ℕ)
     (α β : List (Fin n)) :
     ∃ (s : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
@@ -630,13 +652,14 @@ theorem exists_seminorm_adjointRemainder_le (K L : Compacts (CoordinateSpace n))
   exact ⟨s, C, hC0, fun a ha haK ↦ seminorm_le_bound L α β _
     (mul_nonneg hC0 (Finset.sum_nonneg fun _ _ ↦ apply_nonneg _ _)) fun x _ ξ ↦ hC a ha haK x ξ⟩
 
-/-- **Seminorm estimate for the adjoint symbol.** For compact sets `K` and `L` of positions and
-words `α`, `β`, there are finitely many pairs of words and a constant `C` such that
+/-- *Seminorm estimate for the adjoint symbol.* For compact sets {lean}`K` and {lean}`L` of
+positions and words {lean}`α`, {lean}`β`, there are finitely many pairs of words and a constant $`C`
+such that
 
-`p_{L,α,β}(a*) ≤ C ∑ᵢ p_{K,αᵢ,βᵢ}(a)`
+$`p_{L,\alpha,\beta}(a^*) \le C \sum_i p_{K,\alpha_i,\beta_i}(a)`
 
-for every symbol `a` of order `m` vanishing at positions outside `K`. This is the case of no terms
-of the remainder estimate `exists_seminorm_adjointRemainder_le`. -/
+for every symbol $`a` of order {lean}`m` vanishing at positions outside {lean}`K`. This is the case
+of no terms of the remainder estimate {name}`exists_seminorm_adjointRemainder_le`. -/
 theorem exists_seminorm_adjoint_le (K L : Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     ∃ (s : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ (a : Symbol n V W m) (ha : a.HasCompactSpatialSupport),
@@ -658,7 +681,7 @@ theorem adjointRemainder_add {b : Symbol n V W m} (ha : a.HasCompactSpatialSuppo
   abel
 
 /-- The remainder of the adjoint expansion is conjugate-linear in the symbol:
-`R_N(c • a) = conj c • R_N(a)`. -/
+$`R_N(c \cdot a) = \operatorname{conj}(c) \cdot R_N(a)`. -/
 @[simp]
 theorem adjointRemainder_smul (c : ℂ) (ha : a.HasCompactSpatialSupport) (N : ℕ) :
     (c • a).adjointRemainder (ha.smul c) N = (starRingEnd ℂ) c • a.adjointRemainder ha N := by
@@ -675,10 +698,11 @@ theorem adjointRemainder_sub {b : Symbol n V W m} (ha : a.HasCompactSpatialSuppo
   congr 1
   exact sub_add_cancel a b
 
-/-- **The asymptotic expansion of the adjoint symbol.** For every `N`,
-`a* = ∑_{k < N} adjointTerm a k + adjointRemainder a ha N`, where `adjointTerm a k` is the term
-`((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†` of order `m - k` and the remainder is a symbol of
-order `m - N`. -/
+/-- *The asymptotic expansion of the adjoint symbol.* For every {lean}`N`,
+$`a^* = \sum_{k < N} \operatorname{adjointTerm}(a, k) + \operatorname{adjointRemainder}(a, \mathit{ha}, N)`,
+where {name}`adjointTerm` applied to $`a` and $`k` is the term
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger` of order $`m - k` and
+the remainder is a symbol of order $`m - N`. -/
 theorem adjoint_eq_sum_adjointTerm_add_adjointRemainder (ha : a.HasCompactSpatialSupport)
     (N : ℕ) :
     adjoint a ha = ∑ k ∈ range N, inclusion (sub_le_self _ (Nat.cast_nonneg k)) (a.adjointTerm k) +
@@ -686,16 +710,17 @@ theorem adjoint_eq_sum_adjointTerm_add_adjointRemainder (ha : a.HasCompactSpatia
   ext1
   simp
 
-/-- The adjoint symbol `a*` is the pointwise adjoint `a†` up to a symbol of order `m - 1`. -/
+/-- The adjoint symbol $`a^*` is the pointwise adjoint $`a^\dagger` up to a symbol of order
+$`m - 1`. -/
 theorem adjoint_eq_map_add_adjointRemainder_one (ha : a.HasCompactSpatialSupport) :
     adjoint a ha = a.map adjointRealCLM + inclusion (by simp) (a.adjointRemainder ha 1) := by
   ext1
   funext p
   simp [adjointRealCLM_apply]
 
-/-- The adjoint symbol is an asymptotic sum `a* ∼ ∑ₖ adjointTerm a k` of the terms of the
-expansion, of orders `m - k`. In particular it is determined by the terms modulo smoothing
-symbols (`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). -/
+/-- The adjoint symbol is an asymptotic sum $`a^* \sim \sum_k \operatorname{adjointTerm}(a, k)` of
+the terms of the expansion, of orders $`m - k`. In particular it is determined by the terms modulo
+smoothing symbols ({name}`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). -/
 theorem isAsymptoticSum_adjoint (ha : a.HasCompactSpatialSupport) :
     IsAsymptoticSum (m := fun k : ℕ ↦ m - k) (inclusion (by simp) (adjoint a ha))
       a.adjointTerm :=

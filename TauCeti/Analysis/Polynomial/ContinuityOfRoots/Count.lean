@@ -8,32 +8,36 @@ module
 public import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Basic
 import TauCeti.Data.Multiset.Rel
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant number of roots in a set along a connected family
 
-Let `F x` be polynomials of degree `n` over a proper algebraically closed normed field, with
-coefficients continuous on a preconnected set `S` of parameters. Let `U` and `V` be sets with
-disjoint open neighbourhoods (`SeparatedNhds U V`), such as two disjoint closed sets or two
-disjoint open sets. Suppose that for every `x ∈ S` each root of `F x` lies in `U` or in `V`.
-Then the number of roots of `F x` in `U`, counted with multiplicity, does not depend on `x ∈ S`.
+Let $`F(x)` be polynomials of degree $`n` over a proper algebraically closed normed field, with
+coefficients continuous on a preconnected set $`S` of parameters. Let $`U` and $`V` be sets with
+disjoint open neighbourhoods ({name}`SeparatedNhds` of $`U` and $`V`), such as two disjoint closed
+sets or two disjoint open sets. Suppose that for every $`x \in S` each root of $`F(x)` lies in $`U`
+or in $`V`. Then the number of roots of $`F(x)` in $`U`, counted with multiplicity, does not depend
+on $`x \in S`.
 
 The proof is the continuity of roots with multiplicity
-(`Polynomial.eventually_rel_roots_norm_sub_lt`): near a parameter `x`, the roots of `F y` are
-matched one-to-one with those of `F x`, with matched roots close. The roots of `F x` are finitely
-many, so a small radius keeps the points of `U ∪ V` near a root of `F x` in the set of that root:
-the disc about a root in `U` (in `V`) stays in the open neighbourhood of `U` (of `V`).
-Thus the count is locally constant on `S`, hence constant, as `S` is preconnected.
+({name}`Polynomial.eventually_rel_roots_norm_sub_lt`): near a parameter $`x`, the roots of $`F(y)`
+are matched one-to-one with those of $`F(x)`, with matched roots close. The roots of $`F(x)` are
+finitely many, so a small radius keeps the points of $`U \cup V` near a root of $`F(x)` in the set
+of that root: the disc about a root in $`U` (in $`V`) stays in the open neighbourhood of $`U` (of
+$`V`). Thus the count is locally constant on $`S`, hence constant, as $`S` is preconnected.
 
 ## Main statements
 
-* `Polynomial.countP_roots_eq_of_isPreconnected`: along a preconnected family of polynomials of
-  degree `n` whose roots stay in the union of two sets `U` and `V` with disjoint open
-  neighbourhoods, the number of roots in `U`, counted with multiplicity, is constant.
+* {forward}`Polynomial.countP_roots_eq_of_isPreconnected`: along a preconnected family of
+  polynomials of degree $`n` whose roots stay in the union of two sets $`U` and $`V` with disjoint
+  open neighbourhoods, the number of roots in $`U`, counted with multiplicity, is constant.
 
 ## References
 
-* Yousef Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
+* Yousef Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
   Theorem 3.12 (p. 78), the continuity argument for Gershgorin's count.
 -/
 
@@ -45,12 +49,12 @@ namespace Polynomial
 
 variable {K : Type*} [NormedField K] [IsAlgClosed K] [ProperSpace K]
 
-/-- **The number of roots in a set is constant along a connected family.** Let `F x` be
-polynomials of degree `n`, with coefficients continuous at the points of a preconnected set `S`.
-Let `U` and `V` have disjoint open neighbourhoods, for instance disjoint closed sets or disjoint
-open sets. If for every `x ∈ S` each root of `F x` lies in `U` or `V`, then
-`F x₀` and `F x₁` have the same number of roots in `U`, counted with multiplicity, for all
-`x₀ x₁ ∈ S`. -/
+/-- *The number of roots in a set is constant along a connected family.* Let $`F(x)` be polynomials
+of degree {lean}`n`, with coefficients continuous at the points of a preconnected set {lean}`S`. Let
+{lean}`U` and {lean}`V` have disjoint open neighbourhoods, for instance disjoint closed sets or
+disjoint open sets. If for every $`x \in S` each root of $`F(x)` lies in {lean}`U` or {lean}`V`,
+then {lean}`F x₀` and {lean}`F x₁` have the same number of roots in {lean}`U`, counted with
+multiplicity, for all $`x_0 x_1 \in S`. -/
 theorem countP_roots_eq_of_isPreconnected {B : Type*} [TopologicalSpace B]
     {F : B → K[X]} {S : Set B} (hS : IsPreconnected S) {n : ℕ}
     (hF : ∀ x ∈ S, ∀ i ≤ n, ContinuousAt (fun y => (F y).coeff i) x)

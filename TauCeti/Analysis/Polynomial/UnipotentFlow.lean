@@ -14,14 +14,17 @@ import Mathlib.Algebra.Group.AddChar
 import Mathlib.Topology.Instances.Rat
 import Mathlib.Tactic.FieldSimp
 import TauCeti.LinearAlgebra.Charpoly.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial coordinates of unipotent flows
 
 The Newton polynomial gives the coordinates of a continuous unipotent flow.
-Each entry of an `n` by `n` real matrix flow has degree at most `n - 1`.
+Each entry of an $`n` by $`n` real matrix flow has degree at most $`n - 1`.
 If the flow meets an algebraic set at infinitely many times, the entire flow
-lies in that set. See `TauCeti.IsAlgebraicSet.mem_of_unipotent_flow`.
+lies in that set. See {forward}`TauCeti.IsAlgebraicSet.mem_of_unipotent_flow`.
 
 See G. A. Margulis and G. M. Tomanov, *Invariant measures for actions of unipotent groups
 over local fields on homogeneous spaces*, Invent. Math. 116 (1994), §3.
@@ -95,8 +98,8 @@ end TauCeti
 
 open TauCeti
 
-/-- Every entry of a continuous real unipotent flow of matrices of size `n` is a
-polynomial of degree at most `n - 1`. No differentiability hypothesis is necessary. -/
+/-- Every entry of a continuous real unipotent flow of matrices of size $`n` is a
+polynomial of degree at most $`n - 1`. No differentiability hypothesis is necessary. -/
 theorem Continuous.isPolynomialPath_uncurry_of_unipotent_flow
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     {u : ℝ → Matrix ι ι ℝ} (hc : Continuous u)

@@ -10,72 +10,78 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.MeasureTheory.Integral.AbsRpow
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Yamabe quotient and its Euler–Lagrange equation
 
-On a Riemannian manifold `(M, g)` of dimension `n`, the *Yamabe quotient* of a function `u` is
+On a Riemannian manifold $`(M, g)` of dimension $`n`, the _Yamabe quotient_ of a function $`u` is
 
-`Q_g(u) = (∫ (aₙ |grad u|² + Scal_g u²) dV_g) / (∫ |u| ^ pₙ dV_g) ^ (2 / pₙ)`,
+$`Q_g(u) = \left(\int (a_n |\operatorname{grad} u|^2 + \operatorname{Scal}_g u^2) \, dV_g\right) / \left(\int |u|^{p_n} \, dV_g\right)^{2 / p_n}`,
 
-with `aₙ = 4 (n - 1) / (n - 2)` and `pₙ = 2 n / (n - 2)` (`TauCeti.Yamabe.yamabeQuotient`). It is
-invariant under multiplication of `u` by a nonzero constant. For a positive function `u` on a
-closed manifold, `Q_g(u)` is the volume-normalized total scalar curvature of the conformal metric
-`u ^ (4 / (n - 2)) g`, by
-`TauCeti.Yamabe.integral_scalarCurvature_rescale_div_riemannianTotalVolume_rpow` together with the
-energy identity `TauCeti.Yamabe.integral_mul_conformalLaplacian_self`, and the Yamabe problem asks
-for a minimizer.
+with $`a_n = 4 (n - 1) / (n - 2)` and $`p_n = 2 n / (n - 2)`
+({forward}`TauCeti.Yamabe.yamabeQuotient`). It is invariant under multiplication of $`u` by a
+nonzero constant. For a positive function $`u` on a closed manifold, $`Q_g(u)` is the
+volume-normalized total scalar curvature of the conformal metric $`u^{4 / (n - 2)} g`, by
+{name}`TauCeti.Yamabe.integral_scalarCurvature_rescale_div_riemannianTotalVolume_rpow` together with
+the energy identity {name}`TauCeti.Yamabe.integral_mul_conformalLaplacian_self`, and the Yamabe
+problem asks for a minimizer.
 
-This file computes the first variation of `Q_g` on a compact manifold. Write
-`N(u) = ∫ |u| ^ pₙ dV`. For `C¹` functions `u ≠ 0` and `v`,
+This file computes the first variation of $`Q_g` on a compact manifold. Write
+$`N(u) = \int |u|^{p_n} \, dV`. For $`C^1` functions $`u \ne 0` and $`v`,
 
-`d/dt Q_g(u + t v) |_(t = 0) =
-  2 ((∫ (aₙ ⟪grad v, grad u⟫ + Scal_g v u) dV) / N(u) ^ (2 / pₙ) -
-    Q_g(u) (∫ |u| ^ (pₙ - 2) u v dV) / N(u))`.
+$`\frac{d}{dt} Q_g(u + t v) \big|_{t = 0} = 2 \left( \left(\int (a_n \langle \operatorname{grad} v, \operatorname{grad} u \rangle + \operatorname{Scal}_g v u) \, dV\right) / N(u)^{2 / p_n} - Q_g(u) \left(\int |u|^{p_n - 2} u v \, dV\right) / N(u) \right)`.
 
-The energy is quadratic in `t`, and `|·| ^ pₙ` is differentiable with derivative
-`pₙ |s| ^ (pₙ - 2) s` because `pₙ > 1`, so `N(u + t v)` is differentiated under the integral
-sign. On a closed manifold, integration by parts turns the first term into `∫ v L_g u dV`, where
-`L_g` is the conformal Laplacian. Since smooth functions separate continuous functions under
-integration, this gives the **Euler–Lagrange equation**: a nonzero `C²` function `u` is a critical
-point of `Q_g` in every smooth direction exactly when it solves
+The energy is quadratic in $`t`, and $`|\cdot|^{p_n}` is differentiable with derivative
+$`p_n |s|^{p_n - 2} s` because $`p_n > 1`, so $`N(u + t v)` is differentiated under the integral
+sign. On a closed manifold, integration by parts turns the first term into $`\int v L_g u \, dV`,
+where $`L_g` is the conformal Laplacian. Since smooth functions separate continuous functions under
+integration, this gives the *Euler–Lagrange equation*: a nonzero $`C^2` function $`u` is a critical
+point of $`Q_g` in every smooth direction exactly when it solves
 
-`L_g u = λ |u| ^ (pₙ - 2) u`
+$`L_g u = \lambda |u|^{p_n - 2} u`
 
-for some constant `λ`. Integrating the equation against `u` identifies the constant:
-`Q_g(u) = λ N(u) ^ (1 - 2 / pₙ)`, so `λ = Q_g(u)` when `u` has unit `L^pₙ` norm. For a nonnegative
-`u` the equation is the Yamabe equation `L_g u = λ u ^ (pₙ - 1)`; for a positive smooth `u` it says
-that `u ^ (4 / (n - 2)) g` has constant scalar curvature `λ`
-(`TauCeti.Yamabe.scalarCurvature_rescale_eq_iff_conformalLaplacian_eq`).
+for some constant $`\lambda`. Integrating the equation against $`u` identifies the constant:
+$`Q_g(u) = \lambda N(u)^{1 - 2 / p_n}`, so $`\lambda = Q_g(u)` when $`u` has unit $`L^p_n` norm. For
+a nonnegative $`u` the equation is the Yamabe equation $`L_g u = \lambda u^{p_n - 1}`; for a
+positive smooth $`u` it says that $`u^{4 / (n - 2)} g` has constant scalar curvature $`\lambda`
+({name}`TauCeti.Yamabe.scalarCurvature_rescale_eq_iff_conformalLaplacian_eq`).
 
 The quotient is defined for every function, through the Riemannian gradient and Bochner integrals;
 its classical meaning and variational results concern differentiable functions, while scale
-invariance (`yamabeQuotient_smul`) and nonnegativity under nonnegative scalar curvature hold for
-every function. The metric is the
-`RiemannianBundle` instance of the tangent bundle and the volume is `TauCeti.riemannianVolume`, as
-for `TauCeti.Yamabe.conformalLaplacian`.
+invariance ({forward (full := TauCeti.Yamabe.yamabeQuotient_smul)}`yamabeQuotient_smul`) and
+nonnegativity under nonnegative scalar curvature hold for every function. The metric is the
+{name (full := Bundle.RiemannianBundle)}`RiemannianBundle` instance of the tangent bundle and the
+volume is {name}`TauCeti.riemannianVolume`, as for {name}`TauCeti.Yamabe.conformalLaplacian`.
 
 ## Main declarations
 
-All in the namespace `TauCeti.Yamabe`.
+All in the namespace TauCeti.Yamabe.
 
-* `yamabeQuotient`: the Yamabe quotient `Q_g(u)`.
-* `yamabeQuotient_nonneg_of_scalarCurvature_nonneg`: nonnegative scalar curvature gives
-  nonnegative quotients, without regularity assumptions on `u`.
-* `yamabeQuotient_smul`: `Q_g(c u) = Q_g(u)` for `c ≠ 0`.
-* `yamabeQuotient_one`: on a compact manifold, `Q_g(1) = (∫ Scal_g dV_g) / Vol(g) ^ (2 / pₙ)`.
-* `hasDerivAt_yamabeQuotient_add_smul`: the first variation of `Q_g`.
-* `forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq`: the Euler–Lagrange
-  equation `L_g u = λ |u| ^ (pₙ - 2) u` characterizes the critical points of `Q_g`.
-* `forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq_of_nonneg`:
-  for `u ≥ 0` it is the Yamabe equation `L_g u = λ u ^ (pₙ - 1)`.
-* `yamabeQuotient_eq_of_conformalLaplacian_eq`: a solution of the Euler–Lagrange equation has
-  `Q_g(u) = λ N(u) ^ (1 - 2 / pₙ)`, and
-  `yamabeQuotient_eq_of_conformalLaplacian_eq_of_integral_eq_one`: `Q_g(u) = λ` at unit norm.
+* {forward (full := TauCeti.Yamabe.yamabeQuotient)}`yamabeQuotient`: the Yamabe quotient $`Q_g(u)`.
+* {forward (full := TauCeti.Yamabe.yamabeQuotient_nonneg_of_scalarCurvature_nonneg)}`yamabeQuotient_nonneg_of_scalarCurvature_nonneg`:
+  nonnegative scalar curvature gives nonnegative quotients, without regularity assumptions on $`u`.
+* {forward (full := TauCeti.Yamabe.yamabeQuotient_smul)}`yamabeQuotient_smul`: $`Q_g(c u) = Q_g(u)`
+  for $`c \ne 0`.
+* {forward (full := TauCeti.Yamabe.yamabeQuotient_one)}`yamabeQuotient_one`: on a compact manifold,
+  $`Q_g(1) = \left(\int \operatorname{Scal}_g \, dV_g\right) / \operatorname{Vol}(g)^{2 / p_n}`.
+* {forward (full := TauCeti.Yamabe.hasDerivAt_yamabeQuotient_add_smul)}`hasDerivAt_yamabeQuotient_add_smul`:
+  the first variation of $`Q_g`.
+* {forward (full := TauCeti.Yamabe.forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq)}`forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq`:
+  the Euler–Lagrange equation $`L_g u = \lambda |u|^{p_n - 2} u` characterizes the critical points
+  of $`Q_g`.
+* {forward (full := TauCeti.Yamabe.forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq_of_nonneg)}`forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq_of_nonneg`:
+  for $`u \ge 0` it is the Yamabe equation $`L_g u = \lambda u^{p_n - 1}`.
+* {forward (full := TauCeti.Yamabe.yamabeQuotient_eq_of_conformalLaplacian_eq)}`yamabeQuotient_eq_of_conformalLaplacian_eq`:
+  a solution of the Euler–Lagrange equation has $`Q_g(u) = \lambda N(u)^{1 - 2 / p_n}`, and
+  {forward (full := TauCeti.Yamabe.yamabeQuotient_eq_of_conformalLaplacian_eq_of_integral_eq_one)}`yamabeQuotient_eq_of_conformalLaplacian_eq_of_integral_eq_one`:
+  $`Q_g(u) = \lambda` at unit norm.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2 (the
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2 (the
   Yamabe functional, its Euler–Lagrange equation and the identification of the multiplier).
 -/
 
@@ -96,10 +102,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The **Yamabe quotient**
-`Q_g(u) = (∫ (aₙ |grad u|² + Scal_g u²) dV_g) / (∫ |u| ^ pₙ dV_g) ^ (2 / pₙ)` of a function `u`
-on a Riemannian manifold of dimension `n`, where `aₙ = 4 (n - 1) / (n - 2)` and
-`pₙ = 2 n / (n - 2)`. Its classical meaning is for differentiable `u`. -/
+/-- The *Yamabe quotient*
+$`Q_g(u) = \left(\int (a_n |\operatorname{grad} u|^2 + \operatorname{Scal}_g u^2) \, dV_g\right) / \left(\int |u|^{p_n} \, dV_g\right)^{2 / p_n}`
+of a function {lean}`u` on a Riemannian manifold of dimension $`n`, where
+$`a_n = 4 (n - 1) / (n - 2)` and $`p_n = 2 n / (n - 2)`. Its classical meaning is for differentiable
+{lean}`u`. -/
 def yamabeQuotient (u : M → ℝ) : ℝ :=
   (∫ x, (conformalCoefficient (finrank ℝ E) * ‖mgradient I u x‖ ^ 2 +
       (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x * u x ^ 2)
@@ -107,7 +114,7 @@ def yamabeQuotient (u : M → ℝ) : ℝ :=
     (∫ x, |u x| ^ criticalExponent (finrank ℝ E) ∂riemannianVolume I M) ^
       (2 / criticalExponent (finrank ℝ E))
 
-/-- Unfolding lemma for `TauCeti.Yamabe.yamabeQuotient`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.yamabeQuotient`. -/
 theorem yamabeQuotient_def (u : M → ℝ) :
     yamabeQuotient I u =
       (∫ x, (conformalCoefficient (finrank ℝ E) * ‖mgradient I u x‖ ^ 2 +
@@ -120,9 +127,9 @@ theorem yamabeQuotient_def (u : M → ℝ) :
 variable {I}
 
 /-- Nonnegative scalar curvature makes the total Yamabe quotient nonnegative, even without
-regularity or integrability assumptions on the function. In dimension `n = 2` the coefficient and
-exponent are junk values of the real division by zero; for `n = 0, 1` they are the algebraic
-extensions of the formulas `4 (n - 1) / (n - 2)` and `2 n / (n - 2)`. -/
+regularity or integrability assumptions on the function. In dimension $`n = 2` the coefficient and
+exponent are junk values of the real division by zero; for $`n = 0, 1` they are the algebraic
+extensions of the formulas $`4 (n - 1) / (n - 2)` and $`2 n / (n - 2)`. -/
 theorem yamabeQuotient_nonneg_of_scalarCurvature_nonneg (u : M → ℝ)
     (hS : ∀ x, 0 ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x) :
     0 ≤ yamabeQuotient I u := by
@@ -132,7 +139,7 @@ theorem yamabeQuotient_nonneg_of_scalarCurvature_nonneg (u : M → ℝ)
     (mul_nonneg (hS x) (sq_nonneg _)))
     (Real.rpow_nonneg (integral_nonneg fun x ↦ Real.rpow_nonneg (abs_nonneg _) _) _)
 
-/-- **Scale invariance of the Yamabe quotient.** In dimension `n > 2`, multiplying a
+/-- *Scale invariance of the Yamabe quotient.* In dimension $`n > 2`, multiplying a
 function by a nonzero constant does not change its Yamabe quotient. -/
 theorem yamabeQuotient_smul (hn : 2 < finrank ℝ E) {u : M → ℝ} {c : ℝ} (hc : c ≠ 0) :
     yamabeQuotient I (c • u) = yamabeQuotient I u := by
@@ -157,8 +164,9 @@ theorem yamabeQuotient_smul (hn : 2 < finrank ℝ E) {u : M → ℝ} {c : ℝ} (
       (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _), hc2,
     mul_div_mul_left _ _ (pow_ne_zero 2 hc)]
 
-/-- On a compact manifold of dimension `n`, the Yamabe quotient of the constant function `1` is
-the volume-normalized total scalar curvature `(∫ Scal_g dV_g) / Vol(g) ^ (2 / pₙ)`. -/
+/-- On a compact manifold of dimension $`n`, the Yamabe quotient of the constant function $`1` is
+the volume-normalized total scalar curvature
+$`\left(\int \operatorname{Scal}_g \, dV_g\right) / \operatorname{Vol}(g)^{2 / p_n}`. -/
 @[simp]
 theorem yamabeQuotient_one [CompactSpace M] :
     yamabeQuotient I (fun _ : M ↦ (1 : ℝ)) =
@@ -173,8 +181,11 @@ section FirstVariation
 
 variable [CompactSpace M]
 
-/-- The energy `∫ (aₙ |grad (u + t v)|² + Scal_g (u + t v)²) dV` of `u + t v` is a quadratic
-polynomial in `t`, with derivative `2 ∫ (aₙ ⟪grad v, grad u⟫ + Scal_g v u) dV` at `t = 0`. -/
+/-- The energy
+$`\int (a_n |\operatorname{grad}(u + t v)|^2 + \operatorname{Scal}_g (u + t v)^2) \, dV` of
+$`u + t v` is a quadratic polynomial in $`t`, with derivative
+$`2 \int (a_n \langle \operatorname{grad} v, \operatorname{grad} u \rangle + \operatorname{Scal}_g v u) \, dV`
+at $`t = 0`. -/
 private theorem hasDerivAt_integral_energy_add_smul {u v : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 1 u)
     (hv : ContMDiff I 𝓘(ℝ) 1 v) :
     HasDerivAt (fun t : ℝ ↦ ∫ x, (conformalCoefficient (finrank ℝ E) *
@@ -224,11 +235,11 @@ private theorem hasDerivAt_integral_energy_add_smul {u v : M → ℝ} (hu : Cont
     ring
   · simp
 
-/-- **The first variation of the Yamabe quotient.** On a compact manifold of dimension `n > 2`,
-let `u ≠ 0` and `v` be `C¹` functions, and write `N(u) = ∫ |u| ^ pₙ dV`. Then
-`t ↦ Q_g(u + t v)` has derivative
-`2 ((∫ (aₙ ⟪grad v, grad u⟫ + Scal_g v u) dV) / N(u) ^ (2 / pₙ) -
-  Q_g(u) (∫ |u| ^ (pₙ - 2) u v dV) / N(u))` at `t = 0`. -/
+/-- *The first variation of the Yamabe quotient.* On a compact manifold of dimension $`n > 2`, let
+$`u \ne 0` and {lean}`v` be $`C^1` functions, and write $`N(u) = \int |u|^{p_n} \, dV`. Then
+$`t \mapsto Q_g(u + t v)` has derivative
+$`2 \left( \left(\int (a_n \langle \operatorname{grad} v, \operatorname{grad} u \rangle + \operatorname{Scal}_g v u) \, dV\right) / N(u)^{2 / p_n} - Q_g(u) \left(\int |u|^{p_n - 2} u v \, dV\right) / N(u) \right)`
+at $`t = 0`. -/
 theorem hasDerivAt_yamabeQuotient_add_smul (hn : 2 < finrank ℝ E) {u v : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) 1 u) (hv : ContMDiff I 𝓘(ℝ) 1 v) (hu0 : u ≠ 0) :
     HasDerivAt (fun t : ℝ ↦ yamabeQuotient I (u + t • v))
@@ -287,9 +298,9 @@ theorem hasDerivAt_yamabeQuotient_add_smul (hn : 2 < finrank ℝ E) {u v : M →
 
 variable [I.Boundaryless]
 
-/-- **The multiplier of the Euler–Lagrange equation.** On a closed manifold of dimension `n > 2`,
-if a `C²` function `u` solves `L_g u = λ |u| ^ (pₙ - 2) u`, then
-`Q_g(u) = λ (∫ |u| ^ pₙ dV) ^ (1 - 2 / pₙ)`. -/
+/-- *The multiplier of the Euler–Lagrange equation.* On a closed manifold of dimension $`n > 2`,
+if a $`C^2` function {lean}`u` solves $`L_g u = \lambda |u|^{p_n - 2} u`, then
+$`Q_g(u) = \lambda \left(\int |u|^{p_n} \, dV\right)^{1 - 2 / p_n}`. -/
 theorem yamabeQuotient_eq_of_conformalLaplacian_eq (hn : 2 < finrank ℝ E) {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) 2 u) {c : ℝ}
     (h : ∀ x, conformalLaplacian I u x =
@@ -319,8 +330,9 @@ theorem yamabeQuotient_eq_of_conformalLaplacian_eq (hn : 2 < finrank ℝ E) {u :
       linarith
   · rw [Real.rpow_sub hN, Real.rpow_one, mul_div_assoc]
 
-/-- **The multiplier at unit norm.** On a closed manifold of dimension `n > 2`, if a `C²` function
-`u` with `∫ |u| ^ pₙ dV = 1` solves `L_g u = λ |u| ^ (pₙ - 2) u`, then `λ = Q_g(u)`. -/
+/-- *The multiplier at unit norm.* On a closed manifold of dimension $`n > 2`, if a $`C^2` function
+{lean}`u` with $`\int |u|^{p_n} \, dV = 1` solves $`L_g u = \lambda |u|^{p_n - 2} u`, then
+$`\lambda = Q_g(u)`. -/
 theorem yamabeQuotient_eq_of_conformalLaplacian_eq_of_integral_eq_one (hn : 2 < finrank ℝ E)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u) {c : ℝ}
     (h : ∀ x, conformalLaplacian I u x =
@@ -329,8 +341,8 @@ theorem yamabeQuotient_eq_of_conformalLaplacian_eq_of_integral_eq_one (hn : 2 < 
     yamabeQuotient I u = c := by
   rw [yamabeQuotient_eq_of_conformalLaplacian_eq hn hu h, h1, Real.one_rpow, mul_one]
 
-/-- The first variation of the Yamabe quotient on a closed manifold, as the integral of `v`
-against `L_g u - λ |u| ^ (pₙ - 2) u` with `λ = Q_g(u) N(u) ^ (2 / pₙ) / N(u)`. -/
+/-- The first variation of the Yamabe quotient on a closed manifold, as the integral of {lean}`v`
+against $`L_g u - \lambda |u|^{p_n - 2} u` with $`\lambda = Q_g(u) N(u)^{2 / p_n} / N(u)`. -/
 private theorem hasDerivAt_yamabeQuotient_add_smul_eq_integral (hn : 2 < finrank ℝ E)
     {u v : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u) (hv : ContMDiff I 𝓘(ℝ) 1 v) (hu0 : u ≠ 0) :
     HasDerivAt (fun t : ℝ ↦ yamabeQuotient I (u + t • v))
@@ -363,10 +375,10 @@ private theorem hasDerivAt_yamabeQuotient_add_smul_eq_integral (hn : 2 < finrank
     ← integral_mul_conformalLaplacian hv (HasCompactSupport.of_compactSpace v) hu]
   field_simp
 
-/-- **The Euler–Lagrange equation of the Yamabe quotient.** On a closed manifold of dimension
-`n > 2`, a nonzero `C²` function `u` is a critical point of the Yamabe quotient, in the sense that
-`t ↦ Q_g(u + t v)` has derivative `0` at `t = 0` for every smooth `v`, exactly when it solves
-`L_g u = λ |u| ^ (pₙ - 2) u` for some constant `λ`. -/
+/-- *The Euler–Lagrange equation of the Yamabe quotient.* On a closed manifold of dimension
+$`n > 2`, a nonzero $`C^2` function {lean}`u` is a critical point of the Yamabe quotient, in the
+sense that $`t \mapsto Q_g(u + t v)` has derivative $`0` at $`t = 0` for every smooth $`v`, exactly
+when it solves $`L_g u = \lambda |u|^{p_n - 2} u` for some constant $`\lambda`. -/
 theorem forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq
     (hn : 2 < finrank ℝ E) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u) (hu0 : u ≠ 0) :
     (∀ v : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ v →
@@ -412,9 +424,10 @@ theorem forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_
     exact (mul_eq_zero_of_right _ ((integral_congr_ae (ae_of_all _ hint)).trans
       (integral_zero M ℝ))).symm
 
-/-- **The Euler–Lagrange equation for nonnegative functions.** On a closed manifold of dimension
-`n > 2`, a nonzero nonnegative `C²` function `u` is a critical point of the Yamabe quotient
-exactly when it solves the Yamabe equation `L_g u = λ u ^ (pₙ - 1)` for some constant `λ`. -/
+/-- *The Euler–Lagrange equation for nonnegative functions.* On a closed manifold of dimension
+$`n > 2`, a nonzero nonnegative $`C^2` function {lean}`u` is a critical point of the Yamabe quotient
+exactly when it solves the Yamabe equation $`L_g u = \lambda u^{p_n - 1}` for some constant
+$`\lambda`. -/
 theorem forall_hasDerivAt_yamabeQuotient_add_smul_iff_exists_conformalLaplacian_eq_of_nonneg
     (hn : 2 < finrank ℝ E) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u) (hu0 : u ≠ 0)
     (hnn : 0 ≤ u) :

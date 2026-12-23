@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import TauCeti.Analysis.PositiveDefinite.AddGroup
 
+set_option doc.verso true
+
 /-!
 # Stationary inner products
 

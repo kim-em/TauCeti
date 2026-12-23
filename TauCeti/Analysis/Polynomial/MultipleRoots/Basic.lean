@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Analysis.Analytic.Constructions
 import TauCeti.Algebra.Polynomial.Roots
 
+set_option doc.verso true
+
 /-!
 # Analytic roots with constant multiplicity
 
@@ -22,13 +24,14 @@ already established constant multiplicities. The polynomial degree need only be 
 no separability of the original family is required.
 
 The reduction to a simple root does not depend on the regularity of the coefficients
-(`isRoot_iterate_derivative_pred_and_eval_derivative_ne_zero_of_eventually_rootMultiplicity_eq`,
-in `TauCeti.Algebra.Polynomial.Roots`): it serves the analytic theorem here and its smooth
-counterpart `TauCeti.Polynomial.contDiffAt_of_eventually_rootMultiplicity_eq`.
+({name (full := TauCeti.Polynomial.isRoot_iterate_derivative_pred_and_eval_derivative_ne_zero_of_eventually_rootMultiplicity_eq)}`isRoot_iterate_derivative_pred_and_eval_derivative_ne_zero_of_eventually_rootMultiplicity_eq`,
+in {module}`TauCeti.Algebra.Polynomial.Roots`): it serves the analytic theorem here and its smooth
+counterpart
+{name (scope := "TauCeti.Analysis.Polynomial.MultipleRoots.ContDiff")}`TauCeti.Polynomial.contDiffAt_of_eventually_rootMultiplicity_eq`.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268 (analytic delineability).
 -/
 

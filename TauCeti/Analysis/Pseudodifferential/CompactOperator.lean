@@ -11,70 +11,80 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.StrongConvergence
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Analysis.Sobolev.BesselPotential.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of quantizations with compact spatial support
 
-Let `a` be a symbol of order `m` on `ℝⁿ` that vanishes for positions outside a compact set `K`.
-Its quantization `Op(a)` is bounded from `H^s(ℝⁿ; V)` to `H^{s - m}(ℝⁿ; W)`
-(`TauCeti.Symbol.quantizeSobolev`). This file shows that, for a finite-dimensional fibre `W`, it
-is moreover **compact** as an operator `H^s → H^r` for every `r < s - m`. In particular:
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` that vanishes for positions outside a compact
+set $`K`. Its quantization $`\operatorname{Op}(a)` is bounded from $`H^s(\mathbb{R}^n; V)` to
+$`H^{s - m}(\mathbb{R}^n; W)` ({name}`TauCeti.Symbol.quantizeSobolev`). This file shows that, for a
+finite-dimensional fibre $`W`, it is moreover *compact* as an operator $`H^s \to H^r` for every
+$`r < s - m`. In particular:
 
-* a symbol of negative order `m < 0` with compact spatial support quantizes to a compact operator
-  `H^s → H^s` (`TauCeti.Symbol.exists_isCompactOperator_quantizeSobolev` with `r = s`);
-* a smoothing symbol with compact spatial support quantizes to a compact operator `H^s → H^r` for
-  all real `s` and `r` (`TauCeti.Symbol.IsSmoothing.exists_isCompactOperator_quantizeSobolev`).
+* a symbol of negative order $`m < 0` with compact spatial support quantizes to a compact operator
+  $`H^s \to H^s` ({forward}`TauCeti.Symbol.exists_isCompactOperator_quantizeSobolev` with $`r = s`);
+* a smoothing symbol with compact spatial support quantizes to a compact operator $`H^s \to H^r` for
+  all real $`s` and $`r`
+  ({forward}`TauCeti.Symbol.IsSmoothing.exists_isCompactOperator_quantizeSobolev`).
 
 These are the local compactness statements behind the Fredholm theory of elliptic operators: the
 remainders of a parametrix are of negative order, hence compact. The hypothesis on the support
-cannot be dropped: the constant symbol `1` of order `0` (or `⟨ξ⟩ ^ m`, of order `m`) quantizes to a
-Fourier multiplier, which commutes with translations and is not compact.
+cannot be dropped: the constant symbol $`1` of order $`0` (or $`\langle\xi\rangle^m`, of order $`m`)
+quantizes to a Fourier multiplier, which commutes with translations and is not compact.
 
-For a classical symbol the principal symbol decides compactness at the critical order: with `W`
-finite-dimensional, `Op(a) : H^s → H^{s - m}` is compact if and only if the principal symbol
-`σ(a)` vanishes (`TauCeti.ClassicalSymbol.isCompactOperator_quantizeSobolev_iff`), whatever `s`.
-If `σ(a) = 0`, then `a` has order `m - 1` and the statement above applies. Conversely, the wave
-packets `u_t(y) = t ^ (-s) exp(i ⟪y, t ξ⟫) φ(y) v` are bounded in `H^s` and tend to `0` weakly as
-`t → ∞`, so a compact `Op(a)` sends them to a sequence that tends to `0` in norm. Paired with the
-test functions `t ^ (s - m) exp(-i ⟪x, t ξ⟫) ψ(x)`, which are bounded in `H^{m - s}`, the images
-nevertheless converge to `∫ ψ(x) σ(a)(x, ξ) (φ(x) v) dx`
-(`TauCeti.ClassicalSymbol.tendsto_integral_smul_quantizeSchwartzValue_cutoffExponential`), which
-therefore vanishes for all `ψ`, `φ` and `v`.
+For a classical symbol the principal symbol decides compactness at the critical order: with $`W`
+finite-dimensional, $`\operatorname{Op}(a) : H^s \to H^{s - m}` is compact if and only if the
+principal symbol $`\sigma(a)` vanishes
+({forward}`TauCeti.ClassicalSymbol.isCompactOperator_quantizeSobolev_iff`), whatever $`s`. If
+$`\sigma(a) = 0`, then $`a` has order $`m - 1` and the statement above applies. Conversely, the wave
+packets $`u_t(y) = t^{-s} \exp(i \langle y, t \xi \rangle) \varphi(y) v` are bounded in $`H^s` and
+tend to $`0` weakly as $`t \to \infty`, so a compact $`\operatorname{Op}(a)` sends them to a
+sequence that tends to $`0` in norm. Paired with the test functions
+$`t^{s - m} \exp(-i \langle x, t \xi \rangle) \psi(x)`, which are bounded in $`H^{m - s}`, the
+images nevertheless converge to $`\int \psi(x) \sigma(a)(x, \xi) (\varphi(x) v) \, dx`
+({name}`TauCeti.ClassicalSymbol.tendsto_integral_smul_quantizeSchwartzValue_cutoffExponential`),
+which therefore vanishes for all $`\psi`, $`\varphi` and $`v`.
 
 The proof combines the Sobolev mapping theorem with the Rellich theorem for a common compact
-support. Since `a(x, ξ) = 0` for `x ∉ K`, the function `Op(a) u` vanishes outside `K`, so
-`φ · Op(a) u = Op(a) u` for every Schwartz function `φ` equal to `1` on `K`
-(`TauCeti.Symbol.smulLeftCLM_comp_quantizeSobolev`). Hence the operator `H^s → H^r` factors as
-`Op(a) : H^s → H^{s - m}` followed by `u ↦ φ u` from `H^{s - m}` to `H^r`, which is compact for
-`r < s - m` (`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`).
+support. Since $`a(x, \xi) = 0` for $`x \notin K`, the function $`\operatorname{Op}(a) u` vanishes
+outside $`K`, so $`\varphi \cdot \operatorname{Op}(a) u = \operatorname{Op}(a) u` for every Schwartz
+function $`\varphi` equal to $`1` on $`K`
+({forward}`TauCeti.Symbol.smulLeftCLM_comp_quantizeSobolev`). Hence the operator $`H^s \to H^r`
+factors as $`\operatorname{Op}(a) : H^s \to H^{s - m}` followed by $`u \mapsto \varphi u` from
+$`H^{s - m}` to $`H^r`, which is compact for $`r < s - m`
+({name}`BesselPotentialSpace.isCompactOperator_inclusion_comp_smulLeftCLM`).
 
 ## Main results
 
-* `TauCeti.Symbol.smulLeftCLM_comp_quantizeSobolev`: multiplying `Op(a) u` by a Schwartz function
-  equal to `1` on a set outside which `a` vanishes does not change it.
-* `TauCeti.Symbol.isCompactOperator_inclusion_comp_quantizeSobolev`: `Op(a) : H^s → H^r` is
-  compact for `r < s - m`, between complex Hilbert spaces `V` and `W` with `W` finite-dimensional.
-* `TauCeti.Symbol.exists_isCompactOperator_quantizeSobolev`: the same for finite-dimensional
-  complex normed `V` and `W`.
-* `TauCeti.Symbol.IsSmoothing.exists_isCompactOperator_quantizeSobolev`: smoothing symbols with
-  compact spatial support give compact operators between any two Bessel-potential spaces.
-* `TauCeti.ClassicalSymbol.principal_eq_zero_of_isCompactOperator`: a classical symbol with
-  compact spatial support whose quantization `H^s → H^{s - m}` is compact has vanishing principal
+* {forward}`TauCeti.Symbol.smulLeftCLM_comp_quantizeSobolev`: multiplying $`\operatorname{Op}(a) u`
+  by a Schwartz function equal to $`1` on a set outside which $`a` vanishes does not change it.
+* {forward}`TauCeti.Symbol.isCompactOperator_inclusion_comp_quantizeSobolev`:
+  $`\operatorname{Op}(a) : H^s \to H^r` is compact for $`r < s - m`, between complex Hilbert spaces
+  $`V` and $`W` with $`W` finite-dimensional.
+* {forward}`TauCeti.Symbol.exists_isCompactOperator_quantizeSobolev`: the same for
+  finite-dimensional complex normed $`V` and $`W`.
+* {forward}`TauCeti.Symbol.IsSmoothing.exists_isCompactOperator_quantizeSobolev`: smoothing symbols
+  with compact spatial support give compact operators between any two Bessel-potential spaces.
+* {forward}`TauCeti.ClassicalSymbol.principal_eq_zero_of_isCompactOperator`: a classical symbol with
+  compact spatial support whose quantization $`H^s \to H^{s - m}` is compact has vanishing principal
   symbol.
-* `TauCeti.ClassicalSymbol.isCompactOperator_quantizeSobolev_iff`: for finite-dimensional `W`, the
-  quantization `H^s → H^{s - m}` of a classical symbol of order `m` with compact spatial support is
-  compact exactly when its principal symbol vanishes.
+* {forward}`TauCeti.ClassicalSymbol.isCompactOperator_quantizeSobolev_iff`: for finite-dimensional
+  $`W`, the quantization $`H^s \to H^{s - m}` of a classical symbol of order $`m` with compact
+  spatial support is compact exactly when its principal symbol vanishes.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators I*, Ann. of Math. 87 (1968),
-  (5.2) (operators of negative order on a compact manifold are compact on `H^s`; the operators of
-  order `m` with vanishing principal symbol are the compact ones `H^s → H^{s - m}`).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (testing
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators I_, Ann. of Math. 87 (1968),
+  (5.2) (operators of negative order on a compact manifold are compact on $`H^s`; the operators of
+  order $`m` with vanishing principal symbol are the compact ones $`H^s \to H^{s - m}`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (testing
   pseudodifferential operators on high-frequency wave packets).
-* G. B. Folland, *Introduction to Partial Differential Equations*, 2nd ed., Princeton University
+* G. B. Folland, _Introduction to Partial Differential Equations_, 2nd ed., Princeton University
   Press, 1995, Chapter 6 (Rellich's theorem).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.31).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (3.31).
 -/
 
 public section
@@ -95,9 +105,10 @@ section Hilbert
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {a : Symbol n V W m}
 
-/-- **Locality of the quantization.** If the symbol `a` vanishes at every position outside `K`,
-and the Schwartz function `φ` equals `1` on `K`, then multiplying `Op(a) u` by `φ` does not change
-it: `φ · Op(a) = Op(a)` as operators `H^s → H^{s - m}`. -/
+/-- *Locality of the quantization.* If the symbol {lean}`a` vanishes at every position outside
+{lean}`K`, and the Schwartz function {lean}`φ` equals $`1` on {lean}`K`, then multiplying
+$`\operatorname{Op}(a) u` by {lean}`φ` does not change it:
+$`\varphi \cdot \operatorname{Op}(a) = \operatorname{Op}(a)` as operators $`H^s \to H^{s - m}`. -/
 theorem smulLeftCLM_comp_quantizeSobolev (ha : a.HasCompactSpatialSupport) (s : ℝ)
     {K : Set (CoordinateSpace n)} (hK : ∀ x ∉ K, ∀ ξ, a.coefficient (x, ξ) = 0)
     {φ : 𝓢(CoordinateSpace n, ℂ)} (hφ : EqOn φ 1 K) :
@@ -118,11 +129,11 @@ theorem smulLeftCLM_comp_quantizeSobolev (ha : a.HasCompactSpatialSupport) (s : 
   · rw [quantizeSchwartzValue_congr_left (b := 0) (hK x hx), quantizeSchwartzValue_zero_left,
       smul_zero, smul_zero]
 
-/-- **Compactness of quantizations with compact spatial support.** For a symbol `a` of order `m`
-with compact spatial support and a finite-dimensional complex Hilbert space `W`, the quantization
-`Op(a)`, followed by the inclusion `H^{s - m} ⊆ H^r`, is a compact operator `H^s → H^r` for every
-`r < s - m`. For `m < 0` and `r = s` this says that operators of negative order are compact
-on `H^s`. -/
+/-- *Compactness of quantizations with compact spatial support.* For a symbol {lean}`a` of order
+{lean}`m` with compact spatial support and a finite-dimensional complex Hilbert space {lean}`W`, the
+quantization $`\operatorname{Op}(a)`, followed by the inclusion $`H^{s - m} \subseteq H^r`, is a
+compact operator $`H^s \to H^r` for every $`r < s - m`. For $`m < 0` and $`r = s` this says that
+operators of negative order are compact on $`H^s`. -/
 theorem isCompactOperator_inclusion_comp_quantizeSobolev [FiniteDimensional ℂ W]
     (ha : a.HasCompactSpatialSupport) {r s : ℝ} (h : r < s - m) :
     IsCompactOperator (BesselPotentialSpace.inclusion h.le ∘L a.quantizeSobolev ha s) := by
@@ -150,15 +161,16 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   [FiniteDimensional ℂ W]
 
-/-- **Compactness of quantizations with compact spatial support.** For a symbol `a` of order `m`
-with compact spatial support between finite-dimensional complex normed spaces, and real orders
-`r < s - m`, the quantization `Op(a)` extends from Schwartz functions to a compact operator
-`H^s(ℝⁿ; V) → H^r(ℝⁿ; W)`.
+/-- *Compactness of quantizations with compact spatial support.* For a symbol {lean}`a` of order
+{lean}`m` with compact spatial support between finite-dimensional complex normed spaces, and real
+orders $`r < s - m`, the quantization $`\operatorname{Op}(a)` extends from Schwartz functions to a
+compact operator $`H^s(\mathbb{R}^n; V) \to H^r(\mathbb{R}^n; W)`.
 
-As in `TauCeti.Symbol.exists_quantizeSobolev`, isomorphisms `e₁ : V ≃L[ℂ] ℂ^k`,
-`e₂ : W ≃L[ℂ] ℂ^l` reduce this to the Hilbert-space statement
-`TauCeti.Symbol.isCompactOperator_inclusion_comp_quantizeSobolev`, through
-`TauCeti.Symbol.toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply`. -/
+As in {name}`TauCeti.Symbol.exists_quantizeSobolev`, isomorphisms $`e_1`, a continuous
+$`\mathbb{C}`-linear equivalence from $`V` to $`\mathbb{C}^k`, $`e_2`, a continuous
+$`\mathbb{C}`-linear equivalence from $`W` to $`\mathbb{C}^l` reduce this to the Hilbert-space
+statement {name}`TauCeti.Symbol.isCompactOperator_inclusion_comp_quantizeSobolev`, through
+{name}`TauCeti.Symbol.toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply`. -/
 theorem exists_isCompactOperator_quantizeSobolev (a : Symbol n V W m)
     (ha : a.HasCompactSpatialSupport) {r s : ℝ} (h : r < s - m) :
     ∃ T : H^{s}(CoordinateSpace n, V) →L[ℂ] H^{r}(CoordinateSpace n, W), IsCompactOperator T ∧
@@ -179,10 +191,10 @@ theorem exists_isCompactOperator_quantizeSobolev (a : Symbol n V W m)
   rw [ContinuousLinearMap.comp_apply, BesselPotentialSpace.toDistr_inclusion,
     toDistr_quantizeSobolev_toBesselPotentialSpaceCLM_apply]
 
-/-- **Smoothing operators with compact spatial support are compact.** If `a` is a smoothing
+/-- *Smoothing operators with compact spatial support are compact.* If {lean}`a` is a smoothing
 symbol with compact spatial support between finite-dimensional complex normed spaces, its
-quantization `Op(a)` extends from Schwartz functions to a compact operator
-`H^s(ℝⁿ; V) → H^r(ℝⁿ; W)` for all real `s` and `r`. -/
+quantization $`\operatorname{Op}(a)` extends from Schwartz functions to a compact operator
+$`H^s(\mathbb{R}^n; V) \to H^r(\mathbb{R}^n; W)` for all real {lean}`s` and {lean}`r`. -/
 theorem IsSmoothing.exists_isCompactOperator_quantizeSobolev {a : Symbol n V W m}
     (ha : a.IsSmoothing) (hc : a.HasCompactSpatialSupport) (s r : ℝ) :
     ∃ T : H^{s}(CoordinateSpace n, V) →L[ℂ] H^{r}(CoordinateSpace n, W), IsCompactOperator T ∧
@@ -207,13 +219,14 @@ variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [InnerProductS
 
 open Filter Topology
 
-/-- The test functions `χ_k(x) = t_k ^ r exp(-i ⟪x, t_k ξ⟫) ψ(x)`, `t_k = k + 1`, against which
-the quantizations of wave packets of frequency `t_k ξ` are paired. -/
+/-- The test functions $`\chi_k(x) = t_k^{r} \exp(-i \langle x, t_k \xi \rangle) \psi(x)`,
+$`t_k = k + 1`, against which the quantizations of wave packets of frequency $`t_k \xi` are paired.
+-/
 private noncomputable def testPacket (ψ : 𝓢(CoordinateSpace n, ℂ)) (ξ : CoordinateSpace n)
     (r : ℝ) (k : ℕ) : 𝓢(CoordinateSpace n, ℂ) :=
   ((((k : ℝ) + 1) ^ r : ℝ) : ℂ) • ψ.cutoffExponential 1 (-(((k : ℝ) + 1) • ξ)) (1 : ℂ)
 
-/-- The `H^{-r'}` norm of `χ_k` grows at most like `t_k ^ (r - r')`. -/
+/-- The $`H^{-r'}` norm of $`\chi_k` grows at most like $`t_k^{r - r'}`. -/
 private lemma exists_norm_toBesselPotentialSpaceCLM_testPacket_le (ψ : 𝓢(CoordinateSpace n, ℂ))
     {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) (r r' : ℝ) :
     ∃ C, ∀ k : ℕ, ‖SchwartzMap.toBesselPotentialSpaceCLM (-r') 2 (testPacket ψ ξ r k)‖ ≤
@@ -232,7 +245,7 @@ private lemma exists_norm_toBesselPotentialSpaceCLM_testPacket_le (ψ : 𝓢(Coo
         rw [sub_eq_add_neg, Real.rpow_add (by positivity)]
         ring
 
-/-- Pairing with `χ_k` as a continuous linear functional on `H^r`. -/
+/-- Pairing with $`\chi_k` as a continuous linear functional on $`H^r`. -/
 private noncomputable def testFunctional (ψ : 𝓢(CoordinateSpace n, ℂ)) (ξ : CoordinateSpace n)
     (r : ℝ) (k : ℕ) : H^{r}(CoordinateSpace n, W) →L[ℂ] W :=
   PointwiseConvergenceCLM.evalCLM (RingHom.id ℂ) W (testPacket ψ ξ r k) ∘L
@@ -243,7 +256,7 @@ private lemma testFunctional_apply (ψ : 𝓢(CoordinateSpace n, ℂ)) (ξ : Coo
     testFunctional ψ ξ r k f = f.toDistr (testPacket ψ ξ r k) := by
   rw [testFunctional, BesselPotentialSpace.evalCLM_comp_toDistrCLM_apply]
 
-/-- The pairings with `χ_k` are uniformly bounded on `H^r`. -/
+/-- The pairings with $`\chi_k` are uniformly bounded on $`H^r`. -/
 private lemma exists_norm_testFunctional_le (ψ : 𝓢(CoordinateSpace n, ℂ))
     {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) (r : ℝ) :
     ∃ C, ∀ k, ‖testFunctional (W := W) ψ ξ r k‖ ≤ C := by
@@ -255,8 +268,8 @@ private lemma exists_norm_testFunctional_le (ψ : 𝓢(CoordinateSpace n, ℂ))
   gcongr
   simpa using hC k
 
-/-- **High-frequency test functions tend weakly to zero.** The pairings with `χ_k` tend to `0`
-on every element of `H^r`. -/
+/-- *High-frequency test functions tend weakly to zero.* The pairings with $`\chi_k` tend to $`0`
+on every element of $`H^r`. -/
 private lemma tendsto_testFunctional (ψ : 𝓢(CoordinateSpace n, ℂ)) {ξ : CoordinateSpace n}
     (hξ : ξ ≠ 0) {r : ℝ} (f : H^{r}(CoordinateSpace n, W)) :
     Tendsto (fun k ↦ testFunctional ψ ξ r k f) atTop (𝓝 0) := by
@@ -283,10 +296,10 @@ private lemma tendsto_testFunctional (ψ : 𝓢(CoordinateSpace n, ℂ)) {ξ : C
     tendsto_natCast_atTop_atTop)).const_mul
       (‖SchwartzMap.toBesselPotentialSpaceCLM (r + 1) 2 h‖ * C')
 
-/-- **Compact quantizations have vanishing principal symbol, tested against wave packets.** If
-`Op(a) : H^s → H^{s - m}` is compact, then for every nonzero frequency `ξ`, Schwartz amplitude
-`φ`, compactly supported Schwartz function `ψ` and `v ∈ V`,
-`∫ ψ(x) σ(a)(x, ξ) (φ(x) v) dx = 0`. -/
+/-- *Compact quantizations have vanishing principal symbol, tested against wave packets.* If
+$`\operatorname{Op}(a) : H^s \to H^{s - m}` is compact, then for every nonzero frequency {lean}`ξ`,
+Schwartz amplitude {lean}`φ`, compactly supported Schwartz function {lean}`ψ` and $`v \in V`,
+$`\int \psi(x) \sigma(a)(x, \xi) (\varphi(x) v) \, dx = 0`. -/
 private theorem integral_smul_principal_eq_zero_of_isCompactOperator
     (ha : a.toSymbol.HasCompactSpatialSupport) {s : ℝ}
     (hT : IsCompactOperator (a.toSymbol.quantizeSobolev ha s)) {ξ : CoordinateSpace n}
@@ -334,10 +347,11 @@ private theorem integral_smul_principal_eq_zero_of_isCompactOperator
   -- The scalars combine as `t ^ (-s) * t ^ (s - m) = t ^ (-m)`.
   rw [hts, Complex.coe_smul]
 
-/-- **Compact quantizations have vanishing principal symbol.** If a classical symbol `a` of order
-`m` with compact spatial support quantizes to a compact operator `Op(a) : H^s → H^{s - m}` for
-some real `s`, then its principal symbol vanishes, so `a` has order `m - 1`
-(`TauCeti.ClassicalSymbol.principal_eq_zero_iff_exists_inclusion`). -/
+/-- *Compact quantizations have vanishing principal symbol.* If a classical symbol {lean}`a` of
+order {lean}`m` with compact spatial support quantizes to a compact operator
+$`\operatorname{Op}(a) : H^s \to H^{s - m}` for some real {lean}`s`, then its principal symbol
+vanishes, so {lean}`a` has order $`m - 1`
+({name}`TauCeti.ClassicalSymbol.principal_eq_zero_iff_exists_inclusion`). -/
 theorem principal_eq_zero_of_isCompactOperator (ha : a.toSymbol.HasCompactSpatialSupport) {s : ℝ}
     (hT : IsCompactOperator (a.toSymbol.quantizeSobolev ha s)) : a.principal = 0 := by
   refine HomogeneousSymbol.ext_of_ne_zero fun x₀ ξ hξ ↦ ContinuousLinearMap.ext fun v ↦ ?_
@@ -367,9 +381,10 @@ theorem principal_eq_zero_of_isCompactOperator (ha : a.toSymbol.HasCompactSpatia
   simpa [g, hφb, b.one_of_mem_closedBall (Metric.mem_closedBall_self zero_le_one)] using
     congrFun hg0 x₀
 
-/-- **Symbols of lower order give compact quantizations.** If the principal symbol of a classical
-symbol `a` of order `m` with compact spatial support vanishes, then `a` has order `m - 1`, so
-`Op(a) : H^s → H^{s - m}` is compact for every real `s`, for a finite-dimensional `W`. -/
+/-- *Symbols of lower order give compact quantizations.* If the principal symbol of a classical
+symbol {lean}`a` of order {lean}`m` with compact spatial support vanishes, then {lean}`a` has order
+$`m - 1`, so $`\operatorname{Op}(a) : H^s \to H^{s - m}` is compact for every real {lean}`s`, for a
+finite-dimensional {lean}`W`. -/
 theorem isCompactOperator_quantizeSobolev_of_principal_eq_zero [FiniteDimensional ℂ W]
     (ha : a.toSymbol.HasCompactSpatialSupport) (s : ℝ) (h : a.principal = 0) :
     IsCompactOperator (a.toSymbol.quantizeSobolev ha s) := by
@@ -388,10 +403,11 @@ theorem isCompactOperator_quantizeSobolev_of_principal_eq_zero [FiniteDimensiona
   rw [heq]
   exact b.toSymbol.isCompactOperator_inclusion_comp_quantizeSobolev hb hr
 
-/-- **Compactness of quantizations and the principal symbol.** A classical symbol `a` of order `m`
-on `ℝⁿ` with compact spatial support, with values in operators from a complex Hilbert space `V` to a
-finite-dimensional one `W`, quantizes to a compact operator `Op(a) : H^s → H^{s - m}` if and only if
-its principal symbol vanishes. In particular this does not depend on `s`. -/
+/-- *Compactness of quantizations and the principal symbol.* A classical symbol {lean}`a` of order
+{lean}`m` on $`\mathbb{R}^n` with compact spatial support, with values in operators from a complex
+Hilbert space {lean}`V` to a finite-dimensional one {lean}`W`, quantizes to a compact operator
+$`\operatorname{Op}(a) : H^s \to H^{s - m}` if and only if its principal symbol vanishes. In
+particular this does not depend on {lean}`s`. -/
 theorem isCompactOperator_quantizeSobolev_iff [FiniteDimensional ℂ W]
     (ha : a.toSymbol.HasCompactSpatialSupport) (s : ℝ) :
     IsCompactOperator (a.toSymbol.quantizeSobolev ha s) ↔ a.principal = 0 :=

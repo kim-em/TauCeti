@@ -10,34 +10,37 @@ public import Mathlib.Analysis.RCLike.Lemmas
 public import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Basic
 
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real roots of a family of real polynomials
 
-Let `F x` be real polynomials of fixed degree whose coefficients depend continuously on a
-parameter `x`. Nearby members of the family can lose real roots, or gain them, when two real roots
-collide and leave the real line as a pair of complex conjugates, or when such a pair lands on the
-real line. Both events lower the number of distinct complex roots at the collision. This file
-shows that if the number of distinct **complex** roots of `F x` does not exceed that of `F x₀` for
-`x` near `x₀`, then the distinct real roots of `F x` correspond bijectively to those of `F x₀`,
-each moved by an arbitrarily small amount and with its multiplicity unchanged. In particular the
-number of distinct real roots is then locally constant.
+Let $`F x` be real polynomials of fixed degree whose coefficients depend continuously on a parameter
+$`x`. Nearby members of the family can lose real roots, or gain them, when two real roots collide
+and leave the real line as a pair of complex conjugates, or when such a pair lands on the real line.
+Both events lower the number of distinct complex roots at the collision. This file shows that if the
+number of distinct *complex* roots of $`F x` does not exceed that of $`F x_0` for $`x` near $`x_0`,
+then the distinct real roots of $`F x` correspond bijectively to those of $`F x_0`, each moved by an
+arbitrarily small amount and with its multiplicity unchanged. In particular the number of distinct
+real roots is then locally constant.
 
-The proof applies `Polynomial.eventually_exists_bijOn_roots_toFinset` to the complex roots and uses
-complex conjugation. The disc around a real root of `F x₀` contains a single distinct root of
-`F x`, and the conjugate of that root is a root in the same disc, so it is real. The discs around
-the non-real roots of `F x₀` are chosen to miss the real line, so they contain no real roots.
+The proof applies {name}`Polynomial.eventually_exists_bijOn_roots_toFinset` to the complex roots and
+uses complex conjugation. The disc around a real root of $`F x_0` contains a single distinct root of
+$`F x`, and the conjugate of that root is a root in the same disc, so it is real. The discs around
+the non-real roots of $`F x_0` are chosen to miss the real line, so they contain no real roots.
 
 ## Main results
 
-* `Polynomial.eventually_exists_bijOn_roots_toFinset_of_card_aroots_le`: the distinct real roots
-  of `F x` and `F x₀` correspond bijectively, nearby and with the same multiplicities.
-* `Polynomial.eventually_card_roots_toFinset_eq_of_card_aroots_le`: the number of distinct real
-  roots is locally constant.
+* {forward}`Polynomial.eventually_exists_bijOn_roots_toFinset_of_card_aroots_le`: the distinct real
+  roots of $`F x` and $`F x_0` correspond bijectively, nearby and with the same multiplicities.
+* {forward}`Polynomial.eventually_card_roots_toFinset_eq_of_card_aroots_le`: the number of distinct
+  real roots is locally constant.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Springer, 2006, §5.1 (continuity of the roots of a polynomial with respect to its coefficients).
 -/
 
@@ -47,11 +50,11 @@ open Filter Metric Topology TauCeti ComplexConjugate
 
 namespace Polynomial
 
-/-- **Real roots under a matching of complex roots.** Let `e` be a bijection from the distinct
-complex roots of a real polynomial `f` onto those of a real polynomial `g`, moving each root by less
-than `ρ` and preserving multiplicities. If the roots of `f` are more than `2 * ρ` apart and every
-point within `ρ` of a non-real root of `f` is non-real, then `e` restricts to such a bijection
-between the distinct real roots. -/
+/-- *Real roots under a matching of complex roots.* Let {lean}`e` be a bijection from the distinct
+complex roots of a real polynomial {lean}`f` onto those of a real polynomial {lean}`g`, moving each
+root by less than {lean}`ρ` and preserving multiplicities. If the roots of {lean}`f` are more than
+$`2 \cdot \rho` apart and every point within {lean}`ρ` of a non-real root of {lean}`f` is non-real,
+then {lean}`e` restricts to such a bijection between the distinct real roots. -/
 private theorem exists_bijOn_roots_toFinset_of_bijOn_aroots {f g : ℝ[X]} {ρ : ℝ} {e : ℂ → ℂ}
     (hsep : ∀ z ∈ (f.aroots ℂ).toFinset, ∀ w ∈ (f.aroots ℂ).toFinset, z ≠ w → 2 * ρ < dist z w)
     (him : ∀ z ∈ (f.aroots ℂ).toFinset, z.im ≠ 0 → ∀ w, dist w z < ρ → w.im ≠ 0)
@@ -110,11 +113,11 @@ private theorem exists_bijOn_roots_toFinset_of_bijOn_aroots {f g : ℝ[X]} {ρ :
       eq_rootMultiplicity_map (algebraMap ℝ ℂ).injective t, Complex.coe_algebraMap, hreal t ht]
     exact (hed t (Multiset.mem_toFinset.1 (hmem.1 ht))).2
 
-/-- **Real roots in a family.** Let `F x` be real polynomials of degree `d`, near `x₀`, whose
-coefficients of index at most `d` are continuous at `x₀`, and suppose that near `x₀` the polynomial
-`F x` has at most as many distinct complex roots as `F x₀`. Then for `x` near `x₀` there is a
-bijection `e` from the distinct real roots of `F x₀` onto those of `F x` that moves each root by
-less than `ε` and preserves its multiplicity. -/
+/-- *Real roots in a family.* Let $`F x` be real polynomials of degree {lean}`d`, near {lean}`x₀`,
+whose coefficients of index at most {lean}`d` are continuous at {lean}`x₀`, and suppose that near
+{lean}`x₀` the polynomial $`F x` has at most as many distinct complex roots as {lean}`F x₀`. Then
+for $`x` near {lean}`x₀` there is a bijection $`e` from the distinct real roots of {lean}`F x₀` onto
+those of $`F x` that moves each root by less than {lean}`ε` and preserves its multiplicity. -/
 theorem eventually_exists_bijOn_roots_toFinset_of_card_aroots_le {B : Type*}
     [TopologicalSpace B] {F : B → ℝ[X]} {x₀ : B} {d : ℕ}
     (hF : ∀ i ≤ d, ContinuousAt (fun x => (F x).coeff i) x₀)
@@ -151,10 +154,11 @@ theorem eventually_exists_bijOn_roots_toFinset_of_card_aroots_le {B : Type*}
     he hed
   exact ⟨e', he', fun t ht => ⟨(hed' t ht).1.trans_le (min_le_left ε r), (hed' t ht).2⟩⟩
 
-/-- **Local constancy of the number of real roots.** Let `F x` be real polynomials of degree `d`,
-near `x₀`, whose coefficients of index at most `d` are continuous at `x₀`, and suppose that near
-`x₀` the polynomial `F x` has at most as many distinct complex roots as `F x₀`. Then for `x` near
-`x₀` the polynomials `F x` and `F x₀` have the same number of distinct real roots. -/
+/-- *Local constancy of the number of real roots.* Let $`F x` be real polynomials of degree
+{lean}`d`, near {lean}`x₀`, whose coefficients of index at most {lean}`d` are continuous at
+{lean}`x₀`, and suppose that near {lean}`x₀` the polynomial $`F x` has at most as many distinct
+complex roots as {lean}`F x₀`. Then for $`x` near {lean}`x₀` the polynomials $`F x` and {lean}`F x₀`
+have the same number of distinct real roots. -/
 theorem eventually_card_roots_toFinset_eq_of_card_aroots_le {B : Type*} [TopologicalSpace B]
     {F : B → ℝ[X]} {x₀ : B} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).degree = d)

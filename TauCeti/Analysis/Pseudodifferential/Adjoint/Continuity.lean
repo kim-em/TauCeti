@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Adjoint.Expansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the adjoint symbol and of the remainders of its expansion
 
-Let `a` be a symbol of order `m` that vanishes at positions outside a fixed compact set `K`, with
-values in operators between complex Hilbert spaces. This file proves that the adjoint symbol `a*`
-(`TauCeti.Symbol.adjoint`), whose quantization is the formal adjoint of the quantization of `a`,
-depends continuously on `a` in the seminorm topologies of the symbol classes
-(`TauCeti.Symbol.instTopologicalSpace`), and so do the remainders
-`R_N(a) = a* - ∑_{k < N} adjointTerm a k` of its asymptotic expansion
-(`TauCeti.Symbol.adjointRemainder`), in the class of order `m - N`:
+Let $`a` be a symbol of order $`m` that vanishes at positions outside a fixed compact set $`K`, with
+values in operators between complex Hilbert spaces. This file proves that the adjoint symbol $`a^*`
+({name}`TauCeti.Symbol.adjoint`), whose quantization is the formal adjoint of the quantization of
+$`a`, depends continuously on $`a` in the seminorm topologies of the symbol classes
+({name}`TauCeti.Symbol.instTopologicalSpace`), and so do the remainders
+$`R_N(a) = a^* - \sum_{k < N} \operatorname{adjointTerm}(a, k)` ({name}`TauCeti.Symbol.adjointTerm`)
+of its asymptotic expansion ({name}`TauCeti.Symbol.adjointRemainder`), in the class of order
+$`m - N`:
 
-* `Continuous.symbol_adjoint`: a continuous family `t ↦ a t` of symbols, all vanishing outside one
-  compact set, has a continuous family `t ↦ (a t)*` of adjoint symbols;
-* `Continuous.symbol_adjointRemainder`: for every `N`, the remainders `t ↦ R_N(a t)` form a
-  continuous family of symbols of order `m - N`.
+* {forward}`Continuous.symbol_adjoint`: a continuous family $`t \mapsto a t` of symbols, all
+  vanishing outside one compact set, has a continuous family $`t \mapsto (a t)^*` of adjoint
+  symbols;
+* {forward}`Continuous.symbol_adjointRemainder`: for every $`N`, the remainders
+  $`t \mapsto R_N(a t)` form a continuous family of symbols of order $`m - N`.
 
-Continuity of the remainders in the class of order `m - N` does not follow from that of `a*` and of
-the finitely many terms, which only gives continuity in the class of order `m`. It rests on the
-seminorm estimate `p_{L,α,β}(R_N(a)) ≤ C ∑ᵢ p_{K,αᵢ,βᵢ}(a)` of
-`TauCeti.Symbol.exists_seminorm_adjointRemainder_le`, whose case `N = 0` is the estimate
-`TauCeti.Symbol.exists_seminorm_adjoint_le` for `a*`, together with the additivity of the adjoint
-symbol and of the remainders (`TauCeti.Symbol.adjoint_sub`, `TauCeti.Symbol.adjointRemainder_sub`).
-Continuous families of symbols arise as homotopies of symbols and as parameter-dependent symbols;
-these statements let them pass to the formal adjoints of the corresponding pseudodifferential
-operators, with every truncation of the adjoint expansion.
+Continuity of the remainders in the class of order $`m - N` does not follow from that of $`a^*` and
+of the finitely many terms, which only gives continuity in the class of order $`m`. It rests on the
+seminorm estimate $`p_{L,\alpha,\beta}(R_N(a)) \le C \sum_i p_{K,\alpha_i,\beta_i}(a)` of
+{name}`TauCeti.Symbol.exists_seminorm_adjointRemainder_le`, whose case $`N = 0` is the estimate
+{name}`TauCeti.Symbol.exists_seminorm_adjoint_le` for $`a^*`, together with the additivity of the
+adjoint symbol and of the remainders ({name}`TauCeti.Symbol.adjoint_sub`,
+{name}`TauCeti.Symbol.adjointRemainder_sub`). Continuous families of symbols arise as homotopies of
+symbols and as parameter-dependent symbols; these statements let them pass to the formal adjoints of
+the corresponding pseudodifferential operators, with every truncation of the adjoint expansion.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3).
 -/
 
 public section
@@ -52,9 +57,9 @@ namespace Symbol
 variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
   [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- **Continuity of the adjoint symbol.** If `t ↦ a t` is a continuous family of symbols of order
-`m`, all vanishing at positions outside one compact set `K`, then `t ↦ (a t)*` is a continuous
-family of symbols of order `m`. -/
+/-- *Continuity of the adjoint symbol.* If $`t \mapsto a t` is a continuous family of symbols of
+order {lean}`m`, all vanishing at positions outside one compact set {lean}`K`, then
+$`t \mapsto (a t)^*` is a continuous family of symbols of order {lean}`m`. -/
 theorem _root_.Continuous.symbol_adjoint {X : Type*} [TopologicalSpace X]
     {a : X → Symbol n V W m} (ha : Continuous a) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (haK : ∀ t, ∀ x ∉ K, ∀ ξ, (a t).coefficient (x, ξ) = 0) :
@@ -65,10 +70,11 @@ theorem _root_.Continuous.symbol_adjoint {X : Type*} [TopologicalSpace X]
   rw [← adjoint_sub]
   exact hC _ _ fun x hx ξ ↦ by simp [haK t x hx ξ, haK t₀ x hx ξ]
 
-/-- **Continuity of the remainders of the adjoint expansion.** If `t ↦ a t` is a continuous family
-of symbols of order `m`, all vanishing at positions outside one compact set `K`, then for every `N`
-the remainders `t ↦ (a t)* - ∑_{k < N} adjointTerm (a t) k` form a continuous family of symbols of
-order `m - N`. -/
+/-- *Continuity of the remainders of the adjoint expansion.* If $`t \mapsto a t` is a continuous
+family of symbols of order {lean}`m`, all vanishing at positions outside one compact set {lean}`K`,
+then for every {lean}`N` the remainders
+$`t \mapsto (a(t))^* - \sum_{k < N} \operatorname{adjointTerm}(a(t), k)`
+({name}`TauCeti.Symbol.adjointTerm`) form a continuous family of symbols of order $`m - N`. -/
 theorem _root_.Continuous.symbol_adjointRemainder {X : Type*} [TopologicalSpace X]
     {a : X → Symbol n V W m} (ha : Continuous a) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (haK : ∀ t, ∀ x ∉ K, ∀ ξ, (a t).coefficient (x, ξ) = 0) (N : ℕ) :

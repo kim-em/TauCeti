@@ -6,40 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PositiveDefinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive-definite function ↔ positive-definite kernel correspondence
 
-A positive-definite function `F : M → ℂ` on an involutive additive monoid and a positive-definite
-kernel `K : M → M → ℂ` are two views of the same data, linked by the assignment
-`K(a, b) = F(a + b⋆)`. This file records the forward and reverse correspondence, packages them
-as an iff, and records the translation-invariant group specialization.
+A positive-definite function $`F : M \to \mathbb{C}` on an involutive additive monoid and a
+positive-definite kernel $`K : M \to M \to \mathbb{C}` are two views of the same data, linked by the
+assignment $`K(a, b) = F(a + b^\star)`. This file records the forward and reverse correspondence,
+packages them as an iff, and records the translation-invariant group specialization.
 
 Both sides express nonnegativity of finite quadratic forms; the two-variable kernel is viewed
-directly as a matrix and tested with Mathlib's `Matrix.PosSemidef` predicate.
+directly as a matrix and tested with Mathlib's {name}`Matrix.PosSemidef` predicate.
 
-Under the negation involution `a⋆ = -a` the kernel takes the familiar translation-invariant shape
-`K(a, b) = F(a - b)`, the form in which positive definiteness is usually stated on groups such as
-`ℝᵈ` or a real inner-product space. We record that specialization as a corollary parameterized by
-the hypothesis `star a = -a` (Mathlib pins no such `StarAddMonoid` instance, since `star` is the
-identity on a real vector space, so the negation involution is supplied as a side hypothesis rather
-than an instance).
+Under the negation involution $`a^\star = -a` the kernel takes the familiar translation-invariant
+shape $`K(a, b) = F(a - b)`, the form in which positive definiteness is usually stated on groups
+such as $`\mathbb{R}^d` or a real inner-product space. We record that specialization as a corollary
+parameterized by the hypothesis {forward_lean}`star a = -a` (Mathlib pins no such
+{name}`StarAddMonoid` instance, since {name}`star` is the identity on a real vector space, so the
+negation involution is supplied as a side hypothesis rather than an instance).
 
-The function-side predicate `IsPositiveDefinite` lives in Tau Ceti, while the kernel side uses
-Mathlib's `Matrix.PosSemidef`; this file connects them and records the group form. No Mathlib code
-is vendored.
+The function-side predicate {name}`TauCeti.IsPositiveDefinite` lives in Tau Ceti, while the kernel
+side uses Mathlib's {name}`Matrix.PosSemidef`; this file connects them and records the group form.
+No Mathlib code is vendored.
 
 ## Main declarations
 
-* `TauCeti.isPositiveDefinite_iff_posSemidef`: the equivalence of the two predicates,
+* {forward}`TauCeti.isPositiveDefinite_iff_posSemidef`: the equivalence of the two predicates,
   packaging the two halves.
-* `TauCeti.IsPositiveDefinite.posSemidef_sub` and
-  `TauCeti.isPositiveDefinite_iff_posSemidef_sub`: the subtraction form
-  `K(a, b) = F(a - b)` under the negation involution `star a = -a`.
+* {forward}`TauCeti.IsPositiveDefinite.posSemidef_sub` and
+  {forward}`TauCeti.isPositiveDefinite_iff_posSemidef_sub`: the subtraction form
+  $`K(a, b) = F(a - b)` under the negation involution {forward_lean}`star a = -a`.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
 -/
 
@@ -52,8 +55,8 @@ namespace TauCeti
 
 variable {M : Type*} [AddMonoid M] [StarAddMonoid M] {F : M → ℂ}
 
-/-- A function `F` on an involutive additive monoid is positive definite if and only if the
-two-variable kernel `K(a, b) = F(a + b⋆)` is positive definite. -/
+/-- A function {lean}`F` on an involutive additive monoid is positive definite if and only if the
+two-variable kernel $`K(a, b) = F(a + b^\star)` is positive definite. -/
 theorem isPositiveDefinite_iff_posSemidef :
     IsPositiveDefinite F ↔ Matrix.PosSemidef (fun a b => F (a + star b)) :=
   ⟨IsPositiveDefinite.posSemidef, IsPositiveDefinite.of_posSemidef⟩
@@ -62,9 +65,10 @@ namespace IsPositiveDefinite
 
 variable {G : Type*} [SubNegMonoid G] [StarAddMonoid G] {F : G → ℂ}
 
-/-- Under the negation involution `a⋆ = -a`, a positive-definite function `F` gives the
-translation-invariant positive-definite kernel `K(a, b) = F(a - b)`. This is the form in which
-positive definiteness is usually stated on groups such as `ℝᵈ` or a real inner-product space. -/
+/-- Under the negation involution $`a^\star = -a`, a positive-definite function {lean}`F` gives the
+translation-invariant positive-definite kernel $`K(a, b) = F(a - b)`. This is the form in which
+positive definiteness is usually stated on groups such as $`\mathbb{R}^d` or a real inner-product
+space. -/
 theorem posSemidef_sub (hstar : ∀ a : G, star a = -a) (hF : IsPositiveDefinite F) :
     Matrix.PosSemidef (fun a b => F (a - b)) := by
   have hfun : (fun a b : G => F (a + star b)) = fun a b => F (a - b) := by
@@ -77,8 +81,8 @@ end IsPositiveDefinite
 
 variable {G : Type*} [SubNegMonoid G] [StarAddMonoid G] {F : G → ℂ}
 
-/-- Under the negation involution `a⋆ = -a`, `F` is positive definite if and only if the
-translation-invariant kernel `K(a, b) = F(a - b)` is positive definite. -/
+/-- Under the negation involution $`a^\star = -a`, {lean}`F` is positive definite if and only if the
+translation-invariant kernel $`K(a, b) = F(a - b)` is positive definite. -/
 theorem isPositiveDefinite_iff_posSemidef_sub (hstar : ∀ a : G, star a = -a) :
     IsPositiveDefinite F ↔ Matrix.PosSemidef (fun a b => F (a - b)) := by
   have hfun : (fun a b : G => F (a + star b)) = fun a b => F (a - b) := by

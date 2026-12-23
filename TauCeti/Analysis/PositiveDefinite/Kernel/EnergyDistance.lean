@@ -10,48 +10,55 @@ public import TauCeti.MeasureTheory.Integral.MeanDistance
 
 import Mathlib.Analysis.InnerProductSpace.Completion
 import TauCeti.Analysis.PositiveDefinite.Kernel.NormRpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance-induced kernel and the energy distance
 
-The distance-induced kernel `k₀(x, y) = (‖x‖ + ‖y‖ - ‖x - y‖) / 2` of a real inner product space
-is positive semidefinite: it is half of the kernel obtained by centring the conditionally negative
-semidefinite kernel `‖x - y‖` at the origin. The energy distance
-`2 E‖X - Y‖ - E‖X - X'‖ - E‖Y - Y'‖` of two probability measures with finite first moments, and
-more generally of two finite measures of equal total mass, is twice the squared maximum mean
+The distance-induced kernel $`k_0(x, y) = (\|x\| + \|y\| - \|x - y\|) / 2` of a real inner product
+space is positive semidefinite: it is half of the kernel obtained by centring the conditionally
+negative semidefinite kernel $`\|x - y\|` at the origin. The energy distance
+$`2 E\|X - Y\| - E\|X - X'\| - E\|Y - Y'\|` of two probability measures with finite first moments,
+and more generally of two finite measures of equal total mass, is twice the squared maximum mean
 discrepancy of this kernel, the first moments cancelling; in particular it is nonnegative. The
-measure-theoretic statements assume `AEStronglyMeasurable id μ`, which holds for every measure
-on a second-countable space with its Borel `σ`-algebra (`aestronglyMeasurable_id`).
+measure-theoretic statements assume almost-everywhere strong measurability of {name}`id` with
+respect to $`\mu`, which holds for every measure on a second-countable space with its Borel
+$`\sigma`-algebra ({name}`aestronglyMeasurable_id`).
 
 ## Main definitions
 
-* `TauCeti.distanceKernel x y`: the distance-induced kernel `(‖x‖ + ‖y‖ - ‖x - y‖) / 2`.
-* `TauCeti.energyDist μ ν`: the energy distance of two measures, as iterated integrals.
+* {forward}`TauCeti.distanceKernel` $`x` $`y`: the distance-induced kernel
+  $`(\|x\| + \|y\| - \|x - y\|) / 2`.
+* {forward_lean}`TauCeti.energyDist μ ν`: the energy distance of two measures,
+  as iterated integrals.
 
 ## Main results
 
-* `TauCeti.posSemidef_distanceKernel`: the distance-induced kernel of a real inner product space
-  is positive semidefinite.
-* `TauCeti.integrable_kolmogorovFeature_distanceKernel`: the canonical feature map of the
+* {forward}`TauCeti.posSemidef_distanceKernel`: the distance-induced kernel of a real inner product
+  space is positive semidefinite.
+* {forward}`TauCeti.integrable_kolmogorovFeature_distanceKernel`: the canonical feature map of the
   distance-induced kernel is integrable for a finite measure with a finite first moment.
-* `TauCeti.energyDist_eq_two_mul_mmd_sq`: for finite measures of equal total mass, in particular
-  probability measures, with finite first moments, the energy distance is twice the squared
-  maximum mean discrepancy of the distance-induced kernel.
-* `TauCeti.energyDist_nonneg`, `TauCeti.energyDist_eq_zero_iff_kernelMeanEmbedding_eq`: the
-  energy distance is then nonnegative, and it vanishes exactly when the two kernel mean
-  embeddings agree.
+* {forward}`TauCeti.energyDist_eq_two_mul_mmd_sq`: for finite measures of equal total mass, in
+  particular probability measures, with finite first moments, the energy distance is twice the
+  squared maximum mean discrepancy of the distance-induced kernel.
+* {forward}`TauCeti.energyDist_nonneg`,
+  {forward}`TauCeti.energyDist_eq_zero_iff_kernelMeanEmbedding_eq`: the energy distance is then
+  nonnegative, and it vanishes exactly when the two kernel mean embeddings agree.
 
 ## References
 
-* G. J. Székely, M. L. Rizzo, *Energy statistics: a class of statistics based on distances*,
+* G. J. Székely, M. L. Rizzo, _Energy statistics: a class of statistics based on distances_,
   J. Statist. Plann. Inference 143 (2013), 1249–1272.
 * D. Sejdinovic, B. Sriperumbudur, A. Gretton, K. Fukumizu, *Equivalence of distance-based and
   RKHS-based statistics in hypothesis testing*, Ann. Statist. 41 (2013), 2263–2291.
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups*, Springer GTM 100,
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_, Springer GTM 100,
   1984, Chapter 3, §2 (kernels centred at a point).
 * The definitions, the bounds on the kernel and the cancellation of the first moments are adapted
-  from B. Braams, `lean-CKSD` (<https://github.com/bjbraams/lean-CKSD>), files
-  `CKSD/Geometry/Kernels/Distance.lean` and `CKSD/Geometry/Kernels/EnergyDistance.lean`.
+  from B. Braams, [bjbraams/lean-CKSD](https://github.com/bjbraams/lean-CKSD)
+  ({url}`https://github.com/bjbraams/lean-CKSD`), files CKSD/Geometry/Kernels/Distance.lean and
+  CKSD/Geometry/Kernels/EnergyDistance.lean.
 -/
 
 public section
@@ -67,7 +74,7 @@ section Kernel
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- The **distance-induced kernel** `k₀(x, y) = (‖x‖ + ‖y‖ - ‖x - y‖) / 2`. -/
+/-- The *distance-induced kernel* $`k_0(x, y) = (\|x\| + \|y\| - \|x - y\|) / 2`. -/
 def distanceKernel (x y : E) : ℝ := (‖x‖ + ‖y‖ - ‖x - y‖) / 2
 
 /-- The defining formula of the distance-induced kernel. -/
@@ -113,8 +120,8 @@ theorem continuous_distanceKernel :
   simp only [Function.uncurry_def, distanceKernel_def]
   fun_prop
 
-/-- The **distance-induced kernel** of a real inner product space is positive semidefinite: it is
-half of the kernel obtained by centring the conditionally negative semidefinite kernel `‖x - y‖`
+/-- The *distance-induced kernel* of a real inner product space is positive semidefinite: it is
+half of the kernel obtained by centring the conditionally negative semidefinite kernel $`\|x - y\|`
 at the origin. -/
 theorem posSemidef_distanceKernel [InnerProductSpace ℝ E] :
     Matrix.PosSemidef (distanceKernel : E → E → ℝ) := by
@@ -136,9 +143,9 @@ section EnergyDist
 
 variable {E : Type*} [SeminormedAddCommGroup E] [MeasurableSpace E]
 
-/-- The **energy distance** `2 E‖X - Y‖ - E‖X - X'‖ - E‖Y - Y'‖` of two measures, for independent
-`X, X'` with law `μ` and `Y, Y'` with law `ν`, written with iterated integrals. It is meaningful
-for probability measures with finite first moments. -/
+/-- The *energy distance* $`2 E\|X - Y\| - E\|X - X'\| - E\|Y - Y'\|` of two measures, for
+independent $`X, X'` with law {lean}`μ` and $`Y, Y'` with law {lean}`ν`, written with iterated
+integrals. It is meaningful for probability measures with finite first moments. -/
 def energyDist (μ ν : Measure E) : ℝ :=
   2 * ∫ x, ∫ y, ‖x - y‖ ∂ν ∂μ - ∫ x, ∫ x', ‖x - x'‖ ∂μ ∂μ - ∫ y, ∫ y', ‖y - y'‖ ∂ν ∂ν
 
@@ -148,7 +155,7 @@ theorem energyDist_def (μ ν : Measure E) :
       2 * ∫ x, ∫ y, ‖x - y‖ ∂ν ∂μ - ∫ x, ∫ x', ‖x - x'‖ ∂μ ∂μ - ∫ y, ∫ y', ‖y - y'‖ ∂ν ∂ν :=
   (rfl)
 
-/-- The energy distance of a measure to itself is `0`. -/
+/-- The energy distance of a measure to itself is $`0`. -/
 @[simp]
 theorem energyDist_self (μ : Measure E) : energyDist μ μ = 0 := by
   rw [energyDist_def]
@@ -161,8 +168,9 @@ section MeanDistance
 variable {E : Type*} [SeminormedAddCommGroup E] [MeasurableSpace E] {μ ν : Measure E}
   [IsFiniteMeasure μ]
 
-/-- For finite measures `μ` and `ν` with finite first moments, the iterated integral of the
-distance-induced kernel is `(ν(E) E_μ‖X‖ + μ(E) E_ν‖Y‖ - ∫∫ ‖y - x‖ dμ dν) / 2`. -/
+/-- For finite measures {lean}`μ` and {lean}`ν` with finite first moments, the iterated integral of
+the distance-induced kernel is
+$`(\nu(E)\, E_\mu\|X\| + \mu(E)\, E_\nu\|Y\| - \iint \|y - x\| \, d\mu \, d\nu) / 2`. -/
 private theorem integral_integral_distanceKernel [IsFiniteMeasure ν]
     (hμ : Integrable (fun x ↦ ‖x‖) μ) (hμm : AEStronglyMeasurable id μ)
     (hν : Integrable (fun x ↦ ‖x‖) ν) (hνm : AEStronglyMeasurable id ν) :
@@ -194,10 +202,10 @@ section MMD
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   {μ ν : Measure E} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
-/-- The canonical feature map `Φ` of the distance-induced kernel is integrable for a finite
-measure `μ` with a finite first moment for which the identity is almost everywhere strongly
-measurable (as it is on a second-countable space with its Borel `σ`-algebra): `Φ` is continuous
-and `‖Φ x‖ = √‖x‖ ≤ 1 + ‖x‖`. -/
+/-- The canonical feature map $`\Phi` of the distance-induced kernel is integrable for a finite
+measure {lean}`μ` with a finite first moment for which the identity is almost everywhere strongly
+measurable (as it is on a second-countable space with its Borel $`\sigma`-algebra): $`\Phi` is
+continuous and $`\|\Phi x\| = \sqrt{\|}x\| \le 1 + \|x\|`. -/
 theorem integrable_kolmogorovFeature_distanceKernel (hμ : Integrable (fun x ↦ ‖x‖) μ)
     (hμm : AEStronglyMeasurable id μ) :
     Integrable (posSemidef_distanceKernel (E := E)).kolmogorovFeature μ := by
@@ -212,10 +220,10 @@ theorem integrable_kolmogorovFeature_distanceKernel (hμ : Integrable (fun x ↦
   exact ⟨by positivity, by nlinarith [norm_nonneg x]⟩
 
 /-- For finite measures of equal total mass with finite first moments, in particular for
-probability measures with finite first moments, the **energy distance** is twice the squared
+probability measures with finite first moments, the *energy distance* is twice the squared
 maximum mean discrepancy of the distance-induced kernel: the first moments cancel. The identity
 is assumed almost everywhere strongly measurable for both measures, as it is on a
-second-countable space with its Borel `σ`-algebra. -/
+second-countable space with its Borel $`\sigma`-algebra. -/
 theorem energyDist_eq_two_mul_mmd_sq (h : μ Set.univ = ν Set.univ)
     (hμ : Integrable (fun x ↦ ‖x‖) μ) (hμm : AEStronglyMeasurable id μ)
     (hν : Integrable (fun x ↦ ‖x‖) ν) (hνm : AEStronglyMeasurable id ν) :

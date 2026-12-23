@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.Product
 public import TauCeti.Analysis.PositiveDefinite.FourierAtom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace--Fourier atoms for semigroup-group positive-definite functions
 
 This file records the atomic positive-definite functions that appear inside the
 Berg--Christensen--Ressel Laplace--Fourier representation. For a nonnegative Laplace parameter
-`p : ℝ≥0` and a spatial frequency `q : V`, the separated function
+$`p : \mathbb{R}\ge0` and a spatial frequency $`q : V`, the separated function
 
-`(t, v) ↦ exp (-t p) * exp (-2πi ⟪v, q⟫)`
+$`(t, v) \mapsto \exp(-t p) \cdot \exp(-2\pi i \langle v, q \rangle)`
 
-is semigroup-group positive definite on `ℝ≥0 × V`, and is continuous when `V` is topological.
-The proof is just the rank-one-kernel calculation for each factor, followed by the existing
-separated-product constructor.
+is semigroup-group positive definite on $`\mathbb{R}\ge0 \times V`, and is continuous when $`V` is
+topological. The proof is just the rank-one-kernel calculation for each factor, followed by the
+existing separated-product constructor.
 
 In the BCR semigroup--Bochner representation, the represented function is a finite-measure integral
 of these atoms.
 
 ## Main declarations
 
-* `TauCeti.posSemidef_laplaceAtom`: the time kernel
-  `(t, u) ↦ exp (-(t + u) p)` is positive definite.
-* `TauCeti.isSemigroupGroupPD_laplaceFourierAtom`: the separated BCR atom is positive definite.
-* `TauCeti.isSemigroupGroupPD_laplaceFourierAtom_and_continuous`: the same result packaged with
-  continuity.
+* {forward}`TauCeti.posSemidef_laplaceAtom`: the time kernel
+  $`(t, u) \mapsto \exp (-(t + u) p)` is positive definite.
+* {forward}`TauCeti.isSemigroupGroupPD_laplaceFourierAtom`: the separated BCR atom is positive
+  definite.
+* {forward}`TauCeti.isSemigroupGroupPD_laplaceFourierAtom_and_continuous`: the same result packaged
+  with continuity.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 4.
 -/
 
@@ -47,7 +51,7 @@ namespace TauCeti
 
 variable {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The Laplace atom at `p : ℝ≥0`, as a complex-valued function on nonnegative time. -/
+/-- The Laplace atom at $`p : \mathbb{R}\ge0`, as a complex-valued function on nonnegative time. -/
 public noncomputable def laplaceAtom (p : ℝ≥0) (t : ℝ≥0) : ℂ :=
   (Real.exp (-(t : ℝ) * (p : ℝ)) : ℂ)
 
@@ -58,7 +62,7 @@ theorem laplaceAtom_def (p : ℝ≥0) (t : ℝ≥0) :
   by simp [laplaceAtom]
 
 /-- The Laplace atom is symmetric in its two nonnegative arguments: the frequency and the time
-enter `exp (-t p)` in the same way. -/
+enter $`\exp(-t(p))` in the same way. -/
 theorem laplaceAtom_comm (p t : ℝ≥0) : laplaceAtom p t = laplaceAtom t p := by
   rw [laplaceAtom_def, laplaceAtom_def, neg_mul, neg_mul, mul_comm]
 

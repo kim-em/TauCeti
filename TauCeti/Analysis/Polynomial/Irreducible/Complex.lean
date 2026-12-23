@@ -8,17 +8,19 @@ module
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import TauCeti.Analysis.Polynomial.Irreducible.Basic
 
+set_option doc.verso true
+
 /-!
 # Irreducibility from a single complex root outside the open unit disc
 
 The strict and equality forms of Perron's criterion share an integral factorization argument.
-For the map `Int.castRingHom ℂ`, splitting is automatic and each divisor of a nonzero integer
+For the map {lean}`Int.castRingHom ℂ`, splitting is automatic and each divisor of a nonzero integer
 has complex norm at least one. Thus the general root-count criterion applies to monic integer
 polynomials with nonzero constant coefficient.
 
 ## References
 
-* V. V. Prasolov, *Polynomials* (Russian edition, 2003), Chapter 2, §7.2, Theorem 7.2(a),
+* V. V. Prasolov, _Polynomials_ (Russian edition, 2003), Chapter 2, §7.2, Theorem 7.2(a),
   integral-factor argument, pp. 68–69.
 -/
 

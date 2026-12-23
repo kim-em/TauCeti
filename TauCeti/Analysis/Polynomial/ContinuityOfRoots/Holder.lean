@@ -12,63 +12,71 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Combinatorics.SimpleGraph.Paths
 import TauCeti.Analysis.Polynomial.RootLocation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder dependence of the roots of a polynomial on its coefficients
 
-The roots of a monic polynomial of degree `n` depend continuously on its coefficients, with
-multiplicity (`Polynomial.Monic.exists_rel_roots_norm_sub_lt`), but not in a Lipschitz way: the
-roots `±√ε` of `X² - ε` move by `√ε` when the constant coefficient moves by `ε`. Ostrowski's
-theorem makes the dependence quantitative, with the Hölder exponent `1 / n`. For monic complex
-polynomials `f` and `g` of degree `n ≥ 1` whose lower coefficients are bounded by `B` and differ
-by at most `δ`, the roots of `f` and `g`, counted with multiplicity, can be matched one-to-one so
-that matched roots are at distance at most
+The roots of a monic polynomial of degree $`n` depend continuously on its coefficients, with
+multiplicity ({name}`Polynomial.Monic.exists_rel_roots_norm_sub_lt`), but not in a Lipschitz way:
+the roots $`\pm\sqrt{\varepsilon}` of $`X^2 - \varepsilon` move by $`\sqrt{\varepsilon}` when the
+constant coefficient moves by $`\varepsilon`. Ostrowski's theorem makes the dependence quantitative,
+with the Hölder exponent $`1 / n`. For monic complex polynomials $`f` and $`g` of degree $`n \ge 1`
+whose lower coefficients are bounded by $`B` and differ by at most $`\delta`, the roots of $`f` and
+$`g`, counted with multiplicity, can be matched one-to-one so that matched roots are at distance at
+most
 
-`(2n - 1) (n δ (B + 1)ⁿ⁻¹)^(1/n)`
+$`(2n - 1) (n \delta (B + 1)^{n-1})^{1/n}`
 
-(`Polynomial.Monic.rel_roots_norm_sub_le`). Applied at pairs of parameters, it shows that if a
-family of monic polynomials of degree `n` has bounded coefficients, Hölder continuous of exponent
-`α`, then its root multisets are Hölder continuous of exponent `α / n` for the distance of
-optimal matchings. This is what is needed to pass Hölder regularity from the coefficients of a
-family to symmetric functions of its roots that are not polynomial in the coefficients.
+({forward}`Polynomial.Monic.rel_roots_norm_sub_le`). Applied at pairs of parameters, it shows that
+if a family of monic polynomials of degree $`n` has bounded coefficients, Hölder continuous of
+exponent $`\alpha`, then its root multisets are Hölder continuous of exponent $`\alpha / n` for the
+distance of optimal matchings. This is what is needed to pass Hölder regularity from the
+coefficients of a family to symmetric functions of its roots that are not polynomial in the
+coefficients.
 
-The one-sided estimate is elementary: if `g(z) = 0`, then `∏ ‖z - a‖ = ‖f(z)‖ = ‖(f - g)(z)‖` over
-the roots `a` of `f`, so some root of `f` lies within `‖(f - g)(z)‖^(1/n)` of `z`
-(`Polynomial.Splits.exists_mem_roots_norm_sub_pow_le`; compare
-`Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt`). The matching needs more, because
-several roots of `g` could cluster near a single simple root of `f`. It comes from a continuity
-argument along a path of polynomials, which holds over any proper algebraically closed normed
-field (`Polynomial.rel_roots_norm_sub_le_of_isPreconnected`): suppose `F x` are polynomials of
-degree `n`, with coefficients continuous on a preconnected set `S`, whose roots stay within `ρ`
-of the roots of `F x₀` for every `x ∈ S`. Group the distinct roots of `F x₀` into clusters,
-the connected components of the graph joining two roots at distance at most `2ρ`. The closed
-`ρ`-discs about different clusters are disjoint, so by continuity of roots the number of roots of
-`F x` near each cluster is locally constant on `S`, hence constant. Matching the roots of `F x₀`
-and `F x₁` within each cluster then moves a root by at most `ρ` plus the length `2ρ (n - 1)` of a
-path through the cluster. For complex polynomials the straight path `f + t (g - f)`,
-`t ∈ [0, 1]`, satisfies the hypothesis with the one-sided estimate.
+The one-sided estimate is elementary: if $`g(z) = 0`, then
+$`\prod \|z - a\| = \|f(z)\| = \|(f - g)(z)\|` over the roots $`a` of $`f`, so some root of $`f`
+lies within $`\|(f - g)(z)\|^{1/n}` of $`z`
+({name}`Polynomial.Splits.exists_mem_roots_norm_sub_pow_le`; compare
+{name (scope := "Mathlib.Analysis.Normed.Field.Approximation")}`Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt`).
+The matching needs more, because several roots of $`g` could cluster near a single simple root of
+$`f`. It comes from a continuity argument along a path of polynomials, which holds over any proper
+algebraically closed normed field ({forward}`Polynomial.rel_roots_norm_sub_le_of_isPreconnected`):
+suppose $`F x` are polynomials of degree $`n`, with coefficients continuous on a preconnected set
+$`S`, whose roots stay within $`\rho` of the roots of $`F x_0` for every $`x \in S`. Group the
+distinct roots of $`F x_0` into clusters, the connected components of the graph joining two roots at
+distance at most $`2\rho`. The closed $`\rho`-discs about different clusters are disjoint, so by
+continuity of roots the number of roots of $`F x` near each cluster is locally constant on $`S`,
+hence constant. Matching the roots of $`F x_0` and $`F x_1` within each cluster then moves a root by
+at most $`\rho` plus the length $`2\rho (n - 1)` of a path through the cluster. For complex
+polynomials the straight path $`f + t(g - f)`, $`t \in [0, 1]`, satisfies the hypothesis with the
+one-sided estimate.
 
 ## Main results
 
-* `Polynomial.rel_roots_norm_sub_le_of_isPreconnected`: along a preconnected family of
-  polynomials of degree `n` whose roots stay within `ρ` of those of `F x₀`, the roots of `F x₀`
-  and `F x₁` match with multiplicity within `(2n - 1) ρ`.
-* `Polynomial.Monic.rel_roots_norm_sub_le`: **Ostrowski's theorem** on the Hölder continuity of
-  the roots of monic complex polynomials in their coefficients.
-* `Multiset.rel_norm_sub_le_of_norm_esymm_sub_le`: the same for multisets of complex numbers, read
-  off their elementary symmetric functions, the coefficients of `∏_{w ∈ s} (X - w)` up to sign.
-* `Multiset.Rel.norm_sub_le_of_norm_sub_le_cons`: a function of multisets that changes by at most
-  `L ‖a - b‖` when one element `a` is replaced by `b` changes by at most `n L d` between multisets
-  of `n` elements matched within `d`. With Ostrowski's theorem it turns Hölder coefficients into
-  Hölder symmetric functions of the roots.
-* `Multiset.Rel.norm_sum_map_sub_sum_map_le`: the sums of a `K`-Lipschitz function over two
-  multisets matched within `d` differ by at most `card s * (K * d)`.
+* {forward}`Polynomial.rel_roots_norm_sub_le_of_isPreconnected`: along a preconnected family of
+  polynomials of degree $`n` whose roots stay within $`\rho` of those of $`F x_0`, the roots of
+  $`F x_0` and $`F x_1` match with multiplicity within $`(2n - 1) \rho`.
+* {forward}`Polynomial.Monic.rel_roots_norm_sub_le`: *Ostrowski's theorem* on the Hölder continuity
+  of the roots of monic complex polynomials in their coefficients.
+* {forward}`Multiset.rel_norm_sub_le_of_norm_esymm_sub_le`: the same for multisets of complex
+  numbers, read off their elementary symmetric functions, the coefficients of
+  $`\prod_{w \in s} (X - w)` up to sign.
+* {forward}`Multiset.Rel.norm_sub_le_of_norm_sub_le_cons`: a function of multisets that changes by
+  at most $`L \|a - b\|` when one element $`a` is replaced by $`b` changes by at most $`n L d`
+  between multisets of $`n` elements matched within $`d`. With Ostrowski's theorem it turns Hölder
+  coefficients into Hölder symmetric functions of the roots.
+* {forward}`Multiset.Rel.norm_sum_map_sub_sum_map_le`: the sums of a $`K`-Lipschitz function over
+  two multisets matched within $`d` differ by at most $`\operatorname{card} s \cdot (K \cdot d)`.
 
 ## References
 
-* A. M. Ostrowski, *Solution of Equations in Euclidean and Banach Spaces*, Academic Press, 1973,
+* A. M. Ostrowski, _Solution of Equations in Euclidean and Banach Spaces_, Academic Press, 1973,
   Appendix A.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Chapter VIII.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Chapter VIII.
 -/
 
 public section
@@ -83,8 +91,8 @@ variable {K : Type*} [NormedField K]
 
 /-! ### Clusters of roots -/
 
-/-- The graph on a finite set `R` of points joining two distinct points at distance at most
-`2ρ`; its connected components are the clusters of `R` at scale `ρ`. -/
+/-- The graph on a finite set {lean}`R` of points joining two distinct points at distance at most
+$`2\rho`; its connected components are the clusters of {lean}`R` at scale {lean}`ρ`. -/
 private def clusterGraph (R : Finset K) (ρ : ℝ) : SimpleGraph R :=
   SimpleGraph.fromRel fun a b => ‖(a : K) - b‖ ≤ 2 * ρ
 
@@ -92,7 +100,7 @@ private theorem clusterGraph_adj {R : Finset K} {ρ : ℝ} {a b : R} :
     (clusterGraph R ρ).Adj a b ↔ a ≠ b ∧ ‖(a : K) - b‖ ≤ 2 * ρ := by
   rw [clusterGraph, SimpleGraph.fromRel_adj, norm_sub_rev (b : K), or_self]
 
-/-- Along a walk in the cluster graph, the endpoints are at distance at most `2ρ` times its
+/-- Along a walk in the cluster graph, the endpoints are at distance at most $`2\rho` times its
 length. -/
 private theorem norm_sub_le_of_walk {R : Finset K} {ρ : ℝ} {u v : R}
     (p : (clusterGraph R ρ).Walk u v) : ‖(u : K) - v‖ ≤ 2 * ρ * p.length := by
@@ -102,8 +110,8 @@ private theorem norm_sub_le_of_walk {R : Finset K} {ρ : ℝ} {u v : R}
     rw [SimpleGraph.Walk.length_cons, Nat.cast_add_one]
     linarith [norm_sub_le_norm_sub_add_norm_sub (a : K) b c, (clusterGraph_adj.1 h).2]
 
-/-- Two points of the same cluster are at distance at most `2ρ (#R - 1)`: they are joined by a
-path, which visits each point of `R` at most once. -/
+/-- Two points of the same cluster are at distance at most $`2\rho (\#R - 1)`: they are joined by a
+path, which visits each point of {lean}`R` at most once. -/
 private theorem norm_sub_le_of_reachable {R : Finset K} {ρ : ℝ} (hρ : 0 ≤ ρ) {u v : R}
     (h : (clusterGraph R ρ).Reachable u v) : ‖(u : K) - v‖ ≤ 2 * ρ * (R.card - 1) := by
   classical
@@ -116,15 +124,16 @@ private theorem norm_sub_le_of_reachable {R : Finset K} {ρ : ℝ} (hρ : 0 ≤ 
   exact (norm_sub_le_of_walk p.bypass).trans (by gcongr)
 
 open scoped Classical in
-/-- The cluster label of a point `z`: the cluster of a point of `R` within `ρ` of `z`, if there is
-one. -/
+/-- The cluster label of a point {lean}`z`: the cluster of a point of {lean}`R` within {lean}`ρ` of
+{lean}`z`, if there is one. -/
 private noncomputable def clusterLabel (R : Finset K) (ρ : ℝ) (z : K) :
     Option (clusterGraph R ρ).ConnectedComponent :=
   if h : ∃ a : R, ‖z - a‖ ≤ ρ then some ((clusterGraph R ρ).connectedComponentMk h.choose)
   else none
 
-/-- The cluster label of a point within `ρ` of a point `a` of `R` is the cluster of `a`: all
-points of `R` within `ρ` of `z` are within `2ρ` of each other. -/
+/-- The cluster label of a point within {lean}`ρ` of a point {lean}`a` of {lean}`R` is the cluster
+of {lean}`a`: all points of {lean}`R` within {lean}`ρ` of {lean}`z` are within $`2\rho` of each
+other. -/
 private theorem clusterLabel_eq {R : Finset K} {ρ : ℝ} {z : K} {a : R} (ha : ‖z - a‖ ≤ ρ) :
     clusterLabel R ρ z = some ((clusterGraph R ρ).connectedComponentMk a) := by
   have h : ∃ a : R, ‖z - a‖ ≤ ρ := ⟨a, ha⟩
@@ -135,7 +144,8 @@ private theorem clusterLabel_eq {R : Finset K} {ρ : ℝ} {z : K} {a : R} (ha : 
     linarith [norm_sub_le_norm_sub_add_norm_sub (h.choose : K) z a, norm_sub_rev (h.choose : K) z,
       h.choose_spec]
 
-/-- A gap between the distances of points of `R`: distances above `2ρ` are at least `2ρ + η`. -/
+/-- A gap between the distances of points of {lean}`R`: distances above $`2\rho` are at least
+$`2\rho + \eta`. -/
 private theorem exists_pos_add_le_norm_sub (R : Finset K) (ρ : ℝ) :
     ∃ η > 0, ∀ a ∈ R, ∀ b ∈ R, 2 * ρ < ‖a - b‖ → 2 * ρ + η ≤ ‖a - b‖ := by
   classical
@@ -151,8 +161,8 @@ private theorem exists_pos_add_le_norm_sub (R : Finset K) (ρ : ℝ) :
       ⟨(a, b), Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨ha, hb⟩, hab⟩, rfl⟩
     linarith [T.min'_le _ hmem]
 
-/-- Points within `ρ` of points of `R` and closer to each other than the gap `η` have the same
-cluster label. -/
+/-- Points within {lean}`ρ` of points of {lean}`R` and closer to each other than the gap {lean}`η`
+have the same cluster label. -/
 private theorem clusterLabel_eq_clusterLabel {R : Finset K} {ρ η : ℝ}
     (hη : ∀ a ∈ R, ∀ b ∈ R, 2 * ρ < ‖a - b‖ → 2 * ρ + η ≤ ‖a - b‖) {z w a b : K} (ha : a ∈ R)
     (hb : b ∈ R) (hza : ‖z - a‖ ≤ ρ) (hwb : ‖w - b‖ ≤ ρ) (hzw : ‖z - w‖ < η) :
@@ -172,12 +182,12 @@ private theorem clusterLabel_eq_clusterLabel {R : Finset K} {ρ η : ℝ}
 
 variable [IsAlgClosed K] [ProperSpace K]
 
-/-- **Matching roots along a path.** Let `F x` be polynomials of degree `n` over a proper
-algebraically closed normed field, with coefficients continuous at the points of a preconnected
-set `S`. Suppose that for every `x ∈ S` every root of `F x` lies within `ρ` of a root of `F x₀`,
-where `x₀ ∈ S`. Then for every `x₁ ∈ S` the roots of `F x₀` and `F x₁`, counted with
-multiplicity, can be matched one-to-one so that matched roots are at distance at most
-`(2n - 1) ρ`. -/
+/-- *Matching roots along a path.* Let $`F x` be polynomials of degree {lean}`n` over a proper
+algebraically closed normed field, with coefficients continuous at the points of a preconnected set
+{lean}`S`. Suppose that for every $`x \in S` every root of $`F x` lies within {lean}`ρ` of a root of
+{lean}`F x₀`, where $`x_0 \in S`. Then for every $`x_1 \in S` the roots of {lean}`F x₀` and
+{lean}`F x₁`, counted with multiplicity, can be matched one-to-one so that matched roots are at
+distance at most $`(2n - 1) \rho`. -/
 theorem rel_roots_norm_sub_le_of_isPreconnected {B : Type*} [TopologicalSpace B]
     {F : B → K[X]} {S : Set B} (hS : IsPreconnected S) {n : ℕ}
     (hF : ∀ x ∈ S, ∀ i ≤ n, ContinuousAt (fun y => (F y).coeff i) x)
@@ -224,7 +234,7 @@ end Path
 
 section Complex
 
-/-- The straight path `f + t (g - f)` from `f` to `g`. -/
+/-- The straight path $`f + t(g - f)` from {lean}`f` to {lean}`g`. -/
 private noncomputable def segment (f g : ℂ[X]) (t : ℝ) : ℂ[X] :=
   f + (t : ℂ) • (g - f)
 
@@ -252,7 +262,7 @@ private theorem degree_segment (hf : f.Monic) (hg : g.Monic) (hdeg : g.natDegree
     ((degree_smul_le _ _).trans_lt (degree_sub_lt_of_monic hf hg hdeg)),
     degree_eq_natDegree hf.ne_zero]
 
-/-- On the segment, the lower coefficients stay bounded by a common bound `B` of those of the
+/-- On the segment, the lower coefficients stay bounded by a common bound {lean}`B` of those of the
 endpoints. -/
 private theorem norm_coeff_segment_le {B : ℝ} {i : ℕ} (hf : ‖f.coeff i‖ ≤ B)
     (hg : ‖g.coeff i‖ ≤ B) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -272,7 +282,7 @@ private theorem norm_coeff_segment_le {B : ℝ} {i : ℕ} (hf : ‖f.coeff i‖ 
       · exact ht.1
     _ = B := by ring
 
-/-- By Cauchy's bound, the roots of the polynomials on the segment have norm at most `B + 1`. -/
+/-- By Cauchy's bound, the roots of the polynomials on the segment have norm at most $`B + 1`. -/
 private theorem norm_le_of_mem_roots_segment (hf : f.Monic) (hg : g.Monic)
     (hdeg : g.natDegree = f.natDegree) {B : ℝ}
     (hfB : ∀ i < f.natDegree, ‖f.coeff i‖ ≤ B) (hgB : ∀ i < f.natDegree, ‖g.coeff i‖ ≤ B)
@@ -282,8 +292,8 @@ private theorem norm_le_of_mem_roots_segment (hf : f.Monic) (hg : g.Monic)
     (hgB i (by rwa [natDegree_eq_of_degree_eq_some (degree_segment hf hg hdeg t)] at hi)) ht)
     (isRoot_of_mem_roots hz)).le
 
-/-- The one-sided estimate: every root of `f + t (g - f)`, `0 ≤ t ≤ 1`, lies within
-`(n δ (B + 1)ⁿ⁻¹)^(1/n)` of a root of `f`. -/
+/-- The one-sided estimate: every root of $`f + t(g - f)`, $`0 \le t \le 1`, lies within
+$`(n \delta (B + 1)^{n-1})^{1/n}` of a root of {lean}`f`. -/
 private theorem exists_mem_roots_norm_sub_le_of_mem_roots_segment (hf : f.Monic) (hg : g.Monic)
     (hdeg : g.natDegree = f.natDegree) (hn : f.natDegree ≠ 0) {B δ : ℝ} (hB : 0 ≤ B)
     (hfB : ∀ i < f.natDegree, ‖f.coeff i‖ ≤ B) (hgB : ∀ i < f.natDegree, ‖g.coeff i‖ ≤ B)
@@ -323,11 +333,12 @@ private theorem exists_mem_roots_norm_sub_le_of_mem_roots_segment (hf : f.Monic)
   calc ‖z - a‖ = (‖z - a‖ ^ n) ^ (n⁻¹ : ℝ) := (Real.pow_rpow_inv_natCast (norm_nonneg _) hn).symm
     _ ≤ _ := Real.rpow_le_rpow (by positivity) (hpow.trans (hfz.trans hgfz)) (by positivity)
 
-/-- **Ostrowski's theorem.** Let `f` and `g` be monic complex polynomials of the same degree `n`,
-whose coefficients below degree `n` are bounded by `B` and differ by at most `δ`. Then the roots
-of `f` and `g`, counted with multiplicity, can be matched one-to-one so that matched roots are at
-distance at most `(2n - 1) (n δ (B + 1)ⁿ⁻¹)^(1/n)`. So the roots depend Hölder continuously, with
-exponent `1 / n`, on the coefficients, uniformly for bounded coefficients. -/
+/-- *Ostrowski's theorem.* Let {lean}`f` and {lean}`g` be monic complex polynomials of the same
+degree $`n`, whose coefficients below degree $`n` are bounded by {lean}`B` and differ by at most
+{lean}`δ`. Then the roots of {lean}`f` and {lean}`g`, counted with multiplicity, can be matched
+one-to-one so that matched roots are at distance at most $`(2n - 1) (n \delta (B + 1)^{n-1})^{1/n}`.
+So the roots depend Hölder continuously, with exponent $`1 / n`, on the coefficients, uniformly for
+bounded coefficients. -/
 theorem Monic.rel_roots_norm_sub_le (hf : f.Monic) (hg : g.Monic)
     (hdeg : g.natDegree = f.natDegree) {B δ : ℝ} (hfB : ∀ i < f.natDegree, ‖f.coeff i‖ ≤ B)
     (hgB : ∀ i < f.natDegree, ‖g.coeff i‖ ≤ B)
@@ -357,15 +368,15 @@ namespace Multiset
 
 open Polynomial
 
-/-- The index `card s - i` of the coefficient of degree `i < card s` is a positive degree at most
-`card s`. -/
+/-- The index $`\operatorname{card} s - i` of the coefficient of degree $`i < \operatorname{card} s`
+is a positive degree at most $`\operatorname{card} s`. -/
 private theorem card_sub_mem_Icc {n i : ℕ} (hi : i < n) : n - i ∈ Finset.Icc 1 n :=
   Finset.mem_Icc.2 ⟨by omega, by omega⟩
 
-/-- **Ostrowski's theorem for multisets.** Let `s` and `t` be multisets of `n` complex numbers
-whose elementary symmetric functions of positive degree have norm at most `B` and differ by at most
-`δ`. Then `s` and `t` match one-to-one, with multiplicity, within
-`(2n - 1) (n δ (B + 1)ⁿ⁻¹)^(1/n)`. -/
+/-- *Ostrowski's theorem for multisets.* Let {lean}`s` and {lean}`t` be multisets of $`n` complex
+numbers whose elementary symmetric functions of positive degree have norm at most {lean}`B` and
+differ by at most {lean}`δ`. Then {lean}`s` and {lean}`t` match one-to-one, with multiplicity,
+within $`(2n - 1) (n \delta (B + 1)^{n-1})^{1/n}`. -/
 theorem rel_norm_sub_le_of_norm_esymm_sub_le {s t : Multiset ℂ} (hst : card t = card s) {B δ : ℝ}
     (hs : ∀ j ∈ Finset.Icc 1 (card s), ‖s.esymm j‖ ≤ B)
     (ht : ∀ j ∈ Finset.Icc 1 (card s), ‖t.esymm j‖ ≤ B)
@@ -390,10 +401,11 @@ theorem rel_norm_sub_le_of_norm_esymm_sub_le {s t : Multiset ℂ} (hst : card t 
       norm_pow, norm_neg, norm_one, one_pow, one_mul]
     exact hδ _ (card_sub_mem_Icc hi)
 
-/-- **Functions of matched multisets.** Let `Φ` be a function of multisets that changes by at most
-`L ‖a - b‖` when an element `a` is replaced by `b`, for elements of norm at most `M` and multisets
-of fewer than `n` further elements of norm at most `M`. If two multisets `s` and `t` of at most
-`n` elements of norm at most `M` match within `d`, then `‖Φ s - Φ t‖ ≤ card s * (L * d)`. -/
+/-- *Functions of matched multisets.* Let {lean}`Φ` be a function of multisets that changes by at
+most $`L \|a - b\|` when an element $`a` is replaced by $`b`, for elements of norm at most {lean}`M`
+and multisets of fewer than {lean}`n` further elements of norm at most {lean}`M`. If two multisets
+{lean}`s` and {lean}`t` of at most {lean}`n` elements of norm at most {lean}`M` match within
+{lean}`d`, then {lean}`‖Φ s - Φ t‖ ≤ card s * (L * d)`. -/
 theorem Rel.norm_sub_le_of_norm_sub_le_cons {α E : Type*} [SeminormedAddCommGroup α]
     [SeminormedAddCommGroup E] {Φ : Multiset α → E} {n : ℕ} {M L d : ℝ} (hL : 0 ≤ L)
     (hΦ : ∀ a b u, ‖a‖ ≤ M → ‖b‖ ≤ M → (∀ w ∈ u, ‖w‖ ≤ M) → card u < n →
@@ -425,8 +437,9 @@ theorem Rel.norm_sub_le_of_norm_sub_le_cons {α E : Type*} [SeminormedAddCommGro
       _ ≤ L * d + card as * (L * d) := add_le_add h₁ h₂
       _ = card (a ::ₘ as) * (L * d) := by rw [card_cons]; push_cast; ring
 
-/-- **Sums over matched multisets.** If two multisets `s` and `t` match within `d` and `F` is
-`K`-Lipschitz, the sums of `F` over `s` and over `t` differ by at most `card s * (K * d)`. -/
+/-- *Sums over matched multisets.* If two multisets {lean}`s` and {lean}`t` match within {lean}`d`
+and {lean}`F` is {lean}`K`-Lipschitz, the sums of {lean}`F` over {lean}`s` and over {lean}`t` differ
+by at most {lean}`card s * (K * d)`. -/
 theorem Rel.norm_sum_map_sub_sum_map_le {α E : Type*} [PseudoMetricSpace α]
     [SeminormedAddCommGroup E] {F : α → E} {K : NNReal} (hF : LipschitzWith K F) {d : ℝ}
     {s t : Multiset α} (h : s.Rel (fun a b ↦ dist a b ≤ d) t) :

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import TauCeti.Topology.Connected.FiniteFamily
 import Mathlib.Analysis.RCLike.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of continuous polynomial root branches
@@ -25,9 +28,9 @@ power-substitution variable. The punctured product is connected and the roots ar
 there. The conclusions concern the given branches; their construction and their extension
 across the missing hyperplane are separate results.
 
-`existsUnique_root_conj_perm_of_subset_closure` extends this permutation to a larger
-parameter set on which the branches are continuous. Distinctness is needed only on the
-preconnected dense subset; roots may collide on its boundary.
+{forward (full := TauCeti.existsUnique_root_conj_perm_of_subset_closure)}`existsUnique_root_conj_perm_of_subset_closure`
+extends this permutation to a larger parameter set on which the branches are continuous.
+Distinctness is needed only on the preconnected dense subset; roots may collide on its boundary.
 
 For real polynomial families, persistence of collisions also gives a local realness criterion
 without distinctness: a labelled root is real nearby exactly when it is real at the center.

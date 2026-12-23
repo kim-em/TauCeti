@@ -9,12 +9,15 @@ public import TauCeti.Analysis.MvPolynomial.CurveOrder
 public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.RingTheory.Polynomial.IntegralNormalization
 import TauCeti.RingTheory.Polynomial.Resultant.RootCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient order in reciprocal polynomial coordinates
 
-For a polynomial family `p` in one distinguished variable, reflection at a fixed degree
-bound represents `z ^ N * p(x, z⁻¹)`. Away from `z = 0`, reciprocal coordinates preserve
+For a polynomial family $`p` in one distinguished variable, reflection at a fixed degree
+bound represents $`z^N \cdot p(x, z^{-1})`. Away from $`z = 0`, reciprocal coordinates preserve
 ambient polynomial order. This compares the order in all variables, rather than only the
 multiplicity of a root in a fiber. It allows section-order conclusions in reciprocal
 coordinates to be transported back to the original polynomial family.
@@ -24,25 +27,25 @@ Reversal is the specialization to the formal degree of the family.
 
 Integral normalization also preserves ambient order, once the distinguished coordinate is
 rescaled by the leading coefficient at base points where that coefficient does not vanish.
-Translating to a center `τ`, reversing and normalizing turns a family whose leading
+Translating to a center $`\tau`, reversing and normalizing turns a family whose leading
 coefficient may vanish into a monic one: the translated reversal has leading coefficient the
-value `p(τ)`, and integral normalization then makes it monic.
-Ambient orders of the monic family at the image of a point `(t, x)` with `t ≠ τ` and
-`p(τ)(x) ≠ 0` are the ambient orders of `p` at `(t, x)`.
+value $`p(\tau)`, and integral normalization then makes it monic.
+Ambient orders of the monic family at the image of a point $`(t, x)` with $`t \ne \tau` and
+$`p(\tau)(x) \ne 0` are the ambient orders of $`p` at $`(t, x)`.
 
 ## Main results
 
-* `Polynomial.orderAt_reflect`, `Polynomial.orderAt_reverse`: reciprocal coordinates preserve
-  ambient order.
-* `Polynomial.orderAt_integralNormalization`: integral normalization preserves ambient order
-  after rescaling the distinguished coordinate by the leading coefficient.
-* `Polynomial.orderAt_integralNormalization_reverse_comp_X_add_C`: normalized reciprocal
-  coordinates centered at `τ` preserve ambient order.
+* {forward}`Polynomial.orderAt_reflect`, {forward}`Polynomial.orderAt_reverse`: reciprocal
+  coordinates preserve ambient order.
+* {forward}`Polynomial.orderAt_integralNormalization`: integral normalization preserves ambient
+  order after rescaling the distinguished coordinate by the leading coefficient.
+* {forward}`Polynomial.orderAt_integralNormalization_reverse_comp_X_add_C`: normalized reciprocal
+  coordinates centered at $`\tau` preserve ambient order.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998),
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998),
   Sections 2–3 (ambient order and delineability).
 -/
 
@@ -110,10 +113,10 @@ theorem orderAt_reverse (p : Polynomial (MvPolynomial (Fin n) 𝕜))
       ((finSuccEquiv 𝕜 n).symm p).orderAt (Fin.cons z a) :=
   by simpa only [reverse] using p.orderAt_reflect le_rfl a hz
 
-/-- Integral normalization preserves ambient order when its distinguished coordinate is
-rescaled by the leading coefficient: at a base point `a` where the leading coefficient of `p`
-does not vanish, the order of `p.integralNormalization` at `(p.leadingCoeff(a) * z, a)` is the
-order of `p` at `(z, a)`. -/
+/-- Integral normalization preserves ambient order when its distinguished coordinate is rescaled by
+the leading coefficient: at a base point {lean}`a` where the leading coefficient of {lean}`p` does
+not vanish, the order of {lean}`p.integralNormalization` at
+$`(\operatorname{leadingCoeff}(p)(a) \cdot z, a)` is the order of {lean}`p` at $`(z, a)`. -/
 @[simp]
 theorem orderAt_integralNormalization (p : Polynomial (MvPolynomial (Fin n) 𝕜))
     {a : Fin n → 𝕜} (ha : MvPolynomial.eval a p.leadingCoeff ≠ 0) (z : 𝕜) :
@@ -159,10 +162,10 @@ theorem orderAt_integralNormalization (p : Polynomial (MvPolynomial (Fin n) 𝕜
     rw [inv_mul_cancel_left₀ hl0] at h
     exact h
 
-/-- Normalized reciprocal coordinates centered at `τ` preserve ambient order. If the value
-`c = p(τ)` of the family does not vanish at the base point `a`, then the normalized reversal
-`(p.comp (X + C τ)).reverse.integralNormalization` has order at `(c(a) / (t - τ), a)` equal to
-the order of `p` at `(t, a)`, for every `t ≠ τ`. -/
+/-- Normalized reciprocal coordinates centered at {lean}`τ` preserve ambient order. If the value
+$`c = p(\tau)` of the family does not vanish at the base point {lean}`a`, then the normalized
+reversal {lean}`(p.comp (X + C (MvPolynomial.C τ))).reverse.integralNormalization` has order at
+$`(c(a) / (t - \tau), a)` equal to the order of {lean}`p` at $`(t, a)`, for every $`t \ne \tau`. -/
 @[simp]
 theorem orderAt_integralNormalization_reverse_comp_X_add_C
     (p : Polynomial (MvPolynomial (Fin n) 𝕜)) {τ : 𝕜} {a : Fin n → 𝕜}

@@ -11,61 +11,69 @@ import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.MetricSpace.Pseudo.Real
 import Mathlib.Topology.Order.Compact
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue functions, Lebesgue constants and Lebesgue's inequality
 
-For a finite set of nodes `v i`, `i ∈ s`, with Lagrange basis polynomials
-`ℓᵢ = Lagrange.basis s v i`, the *Lebesgue function* `TauCeti.lebesgueFunction s v` is
-`x ↦ ∑ᵢ |ℓᵢ(x)|`, and the *Lebesgue constant* `TauCeti.lebesgueConstant a b s v`, written `Λ`, is
-its supremum over `[a, b]`. The Lebesgue function is continuous, so on a nonempty interval the
-supremum is a maximum (`TauCeti.exists_lebesgueFunction_eq_lebesgueConstant`).
+For a finite set of nodes $`v(i)`, $`i \in s`, with Lagrange basis polynomials $`\ell_i`, given by
+{forward_lean}`Lagrange.basis s v i`, the _Lebesgue function_ {forward}`TauCeti.lebesgueFunction` of
+$`s` and $`v` is $`x \mapsto \sum_i |\ell_i(x)|`, and the _Lebesgue constant_
+{forward}`TauCeti.lebesgueConstant` of $`a`, $`b`, $`s` and $`v`, written $`\Lambda`, is its
+supremum over $`[a, b]`. The Lebesgue function is continuous, so on a nonempty interval the supremum
+is a maximum ({forward}`TauCeti.exists_lebesgueFunction_eq_lebesgueConstant`).
 
-The value at `x` of the interpolating polynomial of values bounded by `C` is at most
-`λ(x) C` (`TauCeti.abs_eval_interpolate_le`), so interpolation at nodes of `[a, b]`, seen as an
-operator on `C(Set.Icc a b, ℝ)`, has norm at most `Λ`
-(`TauCeti.norm_interpolate_toContinuousMapOn_le`). Since interpolation at `#s` distinct nodes
-reproduces every polynomial of degree less than `#s`, this gives *Lebesgue's inequality*
-(`TauCeti.norm_sub_interpolate_le`): the interpolant `p` of `f` at `n + 1` (or more) distinct nodes
-of `[a, b]` satisfies `‖f - p‖ ≤ (1 + Λ) Eₙ(f)`, where `Eₙ(f) = TauCeti.bestApproxError a b n f`
-is the error of best uniform approximation by polynomials of degree at most `n`. So
-interpolation is within the factor `1 + Λ` of best approximation.
+The value at $`x` of the interpolating polynomial of values bounded by $`C` is at most
+$`\lambda(x) C` ({forward}`TauCeti.abs_eval_interpolate_le`), so interpolation at nodes of
+$`[a, b]`, seen as an operator on {forward_lean (ns := TauCeti)}`C(Set.Icc (a : ℝ) b, ℝ)`, has norm
+at most $`\Lambda` ({forward}`TauCeti.norm_interpolate_toContinuousMapOn_le`). Since interpolation
+at $`\#s` distinct nodes reproduces every polynomial of degree less than $`\#s`, this gives
+_Lebesgue's inequality_ ({forward}`TauCeti.norm_sub_interpolate_le`): the interpolant $`p` of $`f`
+at $`n + 1` (or more) distinct nodes of $`[a, b]` satisfies $`\|f - p\| \le (1 + \Lambda) E_n(f)`,
+where $`E_n(f)`, given by {forward_lean}`TauCeti.bestApproxError a b n f` is the error of best
+uniform approximation by polynomials of degree at most $`n`. So interpolation is within the factor
+$`1 + \Lambda` of best approximation.
 
-The bound `‖I g‖ ≤ Λ ‖g‖` is sharp: some `g` with `‖g‖ ≤ 1` has an interpolant of norm exactly
-`Λ`, so `Λ` is the norm of the interpolation operator
-(`TauCeti.norm_interpolate_le_and_exists_eq`). Such a `g` takes at each node the sign of its
-Lagrange basis polynomial at a point where the Lebesgue function attains `Λ`. Labels need not be
-distinct: if two labels of `s` name the same point, both their basis polynomials vanish
-(`Lagrange.basis_eq_zero_iff`), so the sign chosen there does not matter.
+The bound $`\|I g\| \le \Lambda \|g\|` is sharp: some $`g` with $`\|g\| \le 1` has an interpolant of
+norm exactly $`\Lambda`, so $`\Lambda` is the norm of the interpolation operator
+({forward}`TauCeti.norm_interpolate_le_and_exists_eq`). Such a $`g` takes at each node the sign of
+its Lagrange basis polynomial at a point where the Lebesgue function attains $`\Lambda`. Labels need
+not be distinct: if two labels of $`s` name the same point, both their basis polynomials vanish
+({name}`Lagrange.basis_eq_zero_iff`), so the sign chosen there does not matter.
 
-If `d + 1` nodes in `[a,b]` have pairwise distances at least `η (b - a)` for `η > 0`,
-each basis polynomial has absolute value at most `η⁻¹ ^ d` on the interval. The Lebesgue
-function is at most `(d + 1) η⁻¹ ^ d`. A polynomial of degree at most `d` with absolute
-values at most `M` at the nodes has absolute value at most `(d + 1) M η⁻¹ ^ d` throughout.
+If $`d + 1` nodes in $`[a,b]` have pairwise distances at least $`\eta (b - a)` for $`\eta > 0`,
+each basis polynomial has absolute value at most $`{\eta^{-1}}^d` on the interval. The Lebesgue
+function is at most $`(d + 1) {\eta^{-1}}^d`. A polynomial of degree at most $`d` with absolute
+values at most $`M` at the nodes has absolute value at most $`(d + 1) M {\eta^{-1}}^d` throughout.
 
 ## Main declarations
 
-* `TauCeti.abs_eval_basis_le_of_separated` bounds each basis polynomial for separated nodes.
-* `TauCeti.lebesgueFunction_le_of_separated` bounds the sum of their absolute values.
-* `TauCeti.abs_eval_le_of_separated` extends the bound at the nodes to the interval.
+* {forward}`TauCeti.abs_eval_basis_le_of_separated` bounds each basis polynomial for separated
+  nodes.
+* {forward}`TauCeti.lebesgueFunction_le_of_separated` bounds the sum of their absolute values.
+* {forward}`TauCeti.abs_eval_le_of_separated` extends the bound at the nodes to the interval.
 
-* `TauCeti.lebesgueFunction`: the Lebesgue function `x ↦ ∑ᵢ |ℓᵢ(x)|` of the nodes.
-* `TauCeti.lebesgueConstant`: its supremum `Λ` over `[a, b]`.
-* `TauCeti.one_le_lebesgueFunction`, `TauCeti.one_le_lebesgueConstant`: for distinct nodes the
-  Lebesgue function is at least `1`, with equality at the nodes
-  (`TauCeti.lebesgueFunction_at_node`).
-* `TauCeti.norm_interpolate_toContinuousMapOn_le`: `‖I g‖ ≤ Λ ‖g‖` for interpolation `I` at nodes
-  of `[a, b]`.
-* `TauCeti.norm_sub_interpolate_le`: Lebesgue's inequality `‖f - p‖ ≤ (1 + Λ) Eₙ(f)`.
-* `TauCeti.norm_interpolate_le_and_exists_eq`: `Λ` is the norm of the interpolation operator on
-  `C(Set.Icc a b, ℝ)`.
-* `TauCeti.abs_eval_le_lebesgueConstant_mul_sum_abs_eval`: a polynomial of degree less than the
-  number of nodes is bounded on `[a, b]` by `Λ ∑ᵢ |q(a + vᵢ (b - a))|`, with `Λ` the Lebesgue
-  constant of the nodes on `[0, 1]`.
+* {forward}`TauCeti.lebesgueFunction`: the Lebesgue function $`x \mapsto \sum_i |\ell_i(x)|` of the
+  nodes.
+* {forward}`TauCeti.lebesgueConstant`: its supremum $`\Lambda` over $`[a, b]`.
+* {forward}`TauCeti.one_le_lebesgueFunction`, {forward}`TauCeti.one_le_lebesgueConstant`: for
+  distinct nodes the Lebesgue function is at least $`1`, with equality at the nodes
+  ({forward}`TauCeti.lebesgueFunction_at_node`).
+* {forward}`TauCeti.norm_interpolate_toContinuousMapOn_le`: $`\|I g\| \le \Lambda \|g\|` for
+  interpolation $`I` at nodes of $`[a, b]`.
+* {forward}`TauCeti.norm_sub_interpolate_le`: Lebesgue's inequality
+  $`\|f - p\| \le (1 + \Lambda) E_n(f)`.
+* {forward}`TauCeti.norm_interpolate_le_and_exists_eq`: $`\Lambda` is the norm of the interpolation
+  operator on {forward_lean (ns := TauCeti)}`C(Set.Icc (a : ℝ) b, ℝ)`.
+* {forward}`TauCeti.abs_eval_le_lebesgueConstant_mul_sum_abs_eval`: a polynomial of degree less than
+  the number of nodes is bounded on $`[a, b]` by $`\Lambda \sum_i |q(a + v_i (b - a))|`, with
+  $`\Lambda` the Lebesgue constant of the nodes on $`[0, 1]`.
 
 ## References
 
-* Qiyu Sun, *Elementary Approximation Theory*, lecture notes (2011), §3.7: eqs. (3.7.2) and
+* Qiyu Sun, _Elementary Approximation Theory_, lecture notes (2011), §3.7: eqs. (3.7.2) and
   (3.7.3) for the Lebesgue function and constant, Theorem 3.7.1 for Lebesgue's inequality.
 * L. N. Trefethen and J. A. C. Weideman, *Two results on polynomial interpolation in equally
   spaced points*, J. Approx. Theory 65 (1991), 247–260: the Lebesgue constant as the norm of the
@@ -84,8 +92,8 @@ variable {ι : Type*} [DecidableEq ι] {s : Finset ι} {v : ι → ℝ} {a b : �
 
 /-! ### The Lebesgue function -/
 
-/-- The Lebesgue function `x ↦ ∑ᵢ |ℓᵢ(x)|` of the nodes `v i`, `i ∈ s`, where
-`ℓᵢ = Lagrange.basis s v i` are the Lagrange basis polynomials. -/
+/-- The Lebesgue function $`x \mapsto \sum_i |\ell_i(x)|` of the nodes $`v(i)`, $`i \in s`, where
+$`\ell_i`, given by {forward_lean}`Lagrange.basis s v i` are the Lagrange basis polynomials. -/
 def lebesgueFunction (s : Finset ι) (v : ι → ℝ) (x : ℝ) : ℝ :=
   ∑ i ∈ s, |(Lagrange.basis s v i).eval x|
 
@@ -105,13 +113,13 @@ theorem continuous_lebesgueFunction : Continuous (lebesgueFunction s v) :=
 theorem lebesgueFunction_empty (v : ι → ℝ) (x : ℝ) : lebesgueFunction ∅ v x = 0 := by
   simp [lebesgueFunction_def]
 
-/-- With one node, the Lebesgue function is `1` everywhere. -/
+/-- With one node, the Lebesgue function is $`1` everywhere. -/
 @[simp]
 theorem lebesgueFunction_singleton (i : ι) (v : ι → ℝ) (x : ℝ) :
     lebesgueFunction {i} v x = 1 := by
   simp [lebesgueFunction_def]
 
-/-- At a node, the Lebesgue function of distinct nodes is `1`. -/
+/-- At a node, the Lebesgue function of distinct nodes is $`1`. -/
 @[simp]
 theorem lebesgueFunction_at_node (hv : InjOn v s) {i : ι} (hi : i ∈ s) :
     lebesgueFunction s v (v i) = 1 := by
@@ -120,8 +128,8 @@ theorem lebesgueFunction_at_node (hv : InjOn v s) {i : ι} (hi : i ∈ s) :
   exact Finset.sum_eq_zero fun j hj ↦ by
     rw [Lagrange.eval_basis_of_ne (Finset.mem_erase.mp hj).1 hi, abs_zero]
 
-/-- The Lagrange basis polynomials of distinct nodes sum to `1`, so their absolute values sum to
-at least `1`: the Lebesgue function of a nonempty set of distinct nodes is at least `1`. -/
+/-- The Lagrange basis polynomials of distinct nodes sum to $`1`, so their absolute values sum to
+at least $`1`: the Lebesgue function of a nonempty set of distinct nodes is at least $`1`. -/
 theorem one_le_lebesgueFunction (hv : InjOn v s) (hs : s.Nonempty) (x : ℝ) :
     1 ≤ lebesgueFunction s v x :=
   calc (1 : ℝ) = |(∑ i ∈ s, Lagrange.basis s v i).eval x| := by
@@ -130,8 +138,8 @@ theorem one_le_lebesgueFunction (hv : InjOn v s) (hs : s.Nonempty) (x : ℝ) :
         rw [eval_finsetSum, lebesgueFunction_def]
         exact Finset.abs_sum_le_sum_abs _ _
 
-/-- The interpolating polynomial of values bounded by `C` is bounded by `C` times the Lebesgue
-function. -/
+/-- The interpolating polynomial of values bounded by {name}`C` is bounded by {name}`C` times the
+Lebesgue function. -/
 theorem abs_eval_interpolate_le {r : ι → ℝ} {C : ℝ} (hr : ∀ i ∈ s, |r i| ≤ C) (x : ℝ) :
     |(Lagrange.interpolate s v r).eval x| ≤ lebesgueFunction s v x * C := by
   rw [Lagrange.interpolate_apply, eval_finsetSum, lebesgueFunction_def, Finset.sum_mul]
@@ -141,8 +149,8 @@ theorem abs_eval_interpolate_le {r : ι → ℝ} {C : ℝ} (hr : ∀ i ∈ s, |r
 
 /-! ### The Lebesgue constant -/
 
-/-- The Lebesgue constant `Λ` of the nodes `v i`, `i ∈ s`, on `[a, b]`: the supremum of the
-Lebesgue function over `[a, b]`. It is `0` when `[a, b]` is empty. -/
+/-- The Lebesgue constant $`\Lambda` of the nodes $`v(i)`, $`i \in s`, on $`[a, b]`: the supremum of
+the Lebesgue function over $`[a, b]`. It is $`0` when $`[a, b]` is empty. -/
 def lebesgueConstant (a b : ℝ) (s : Finset ι) (v : ι → ℝ) : ℝ :=
   sSup (lebesgueFunction s v '' Icc a b)
 
@@ -160,7 +168,7 @@ theorem lebesgueFunction_le_lebesgueConstant {x : ℝ} (hx : x ∈ Icc a b) :
 theorem lebesgueConstant_nonneg : 0 ≤ lebesgueConstant a b s v :=
   Real.sSup_nonneg (by rintro _ ⟨x, -, rfl⟩; exact lebesgueFunction_nonneg x)
 
-/-- A nonnegative bound for the Lebesgue function on `[a, b]` bounds the Lebesgue constant, and
+/-- A nonnegative bound for the Lebesgue function on $`[a, b]` bounds the Lebesgue constant, and
 conversely. -/
 theorem lebesgueConstant_le_iff {C : ℝ} (hC : 0 ≤ C) :
     lebesgueConstant a b s v ≤ C ↔ ∀ x ∈ Icc a b, lebesgueFunction s v x ≤ C :=
@@ -173,13 +181,13 @@ theorem exists_lebesgueFunction_eq_lebesgueConstant (hab : a ≤ b) :
   (isCompact_Icc.image continuous_lebesgueFunction).sSup_mem ((nonempty_Icc.mpr hab).image _)
 
 /-- On a nonempty interval, the Lebesgue constant of a nonempty set of distinct nodes is at
-least `1`. -/
+least $`1`. -/
 theorem one_le_lebesgueConstant (hv : InjOn v s) (hs : s.Nonempty) (hab : a ≤ b) :
     1 ≤ lebesgueConstant a b s v :=
   (one_le_lebesgueFunction hv hs a).trans
     (lebesgueFunction_le_lebesgueConstant (left_mem_Icc.mpr hab))
 
-/-- On a nonempty interval, the Lebesgue constant of one node is `1`. -/
+/-- On a nonempty interval, the Lebesgue constant of one node is $`1`. -/
 theorem lebesgueConstant_singleton (i : ι) (v : ι → ℝ) (hab : a ≤ b) :
     lebesgueConstant a b {i} v = 1 := by
   simp [lebesgueConstant_def, (nonempty_Icc.mpr hab).image_const]
@@ -191,10 +199,10 @@ theorem lebesgueConstant_empty (v : ι → ℝ) : lebesgueConstant a b ∅ v = 0
   · simp [lebesgueConstant_def, h]
   · simp [lebesgueConstant_def, h.image_const]
 
-/-- **Bound by the values at affinely mapped nodes.** For distinct nodes `v i`, `i ∈ s`, every
-real polynomial `q` of degree less than `#s` satisfies `|q(x)| ≤ Λ ∑ᵢ |q(a + vᵢ (b - a))|` for
-`x ∈ [a, b]`, on every interval with `a < b`, where `Λ` is the Lebesgue constant of the nodes on
-`[0, 1]`. -/
+/-- *Bound by the values at affinely mapped nodes.* For distinct nodes $`v(i)`, $`i \in s`, every
+real polynomial {lean}`q` of degree less than $`\#s` satisfies
+$`|q(x)| \le \Lambda \sum_i |q(a + v_i (b - a))|` for $`x \in [a, b]`, on every interval with
+$`a < b`, where $`\Lambda` is the Lebesgue constant of the nodes on $`[0, 1]`. -/
 theorem abs_eval_le_lebesgueConstant_mul_sum_abs_eval (hv : InjOn v s) (hab : a < b) {q : ℝ[X]}
     (hq : q.degree < s.card) {x : ℝ} (hx : x ∈ Icc a b) :
     |q.eval x| ≤ lebesgueConstant 0 1 s v * ∑ i ∈ s, |q.eval (a + v i * (b - a))| := by
@@ -223,8 +231,9 @@ theorem abs_eval_le_lebesgueConstant_mul_sum_abs_eval (hv : InjOn v s) (hab : a 
 
 /-! ### Lebesgue's inequality -/
 
-/-- Interpolation at nodes of `[a, b]` has norm at most the Lebesgue constant as an operator on
-`C(Set.Icc a b, ℝ)`: the interpolating polynomial `I g` of `g` satisfies `‖I g‖ ≤ Λ ‖g‖`. -/
+/-- Interpolation at nodes of $`[a, b]` has norm at most the Lebesgue constant as an operator on
+{lean}`C(Set.Icc a b, ℝ)`: the interpolating polynomial $`I g` of {lean}`g` satisfies
+$`\|I g\| \le \Lambda \|g\|`. -/
 theorem norm_interpolate_toContinuousMapOn_le {v : ι → Icc a b} (g : C(Icc a b, ℝ)) :
     ‖(Lagrange.interpolate s (fun i ↦ (v i : ℝ)) (fun i ↦ g (v i))).toContinuousMapOn
         (Icc a b)‖ ≤ lebesgueConstant a b s (fun i ↦ (v i : ℝ)) * ‖g‖ := by
@@ -235,8 +244,10 @@ theorem norm_interpolate_toContinuousMapOn_le {v : ι → Icc a b} (g : C(Icc a 
     (mul_le_mul_of_nonneg_right (lebesgueFunction_le_lebesgueConstant x.property) (norm_nonneg g))
   simpa [Real.norm_eq_abs] using g.norm_coe_le_norm (v i)
 
-/-- Interpolation at the distinct nodes `v i`, `i ∈ s`, of `[a, b]` is within the factor `1 + Λ`
-of the distance from `f` to any polynomial `q` of degree less than `#s`. -/
+/-- Interpolation at the distinct nodes $`v(i)`, $`i \in s`, of $`[a, b]` is within the factor
+$`1 + \Lambda` of the distance from {lean}`f` to any polynomial {lean}`q` of degree less than
+$`\#s`.
+-/
 theorem norm_sub_interpolate_le_mul_norm_sub {v : ι → Icc a b}
     (hv : InjOn (fun i ↦ (v i : ℝ)) s) (f : C(Icc a b, ℝ)) {q : ℝ[X]} (hq : q.degree < s.card) :
     ‖f - (Lagrange.interpolate s (fun i ↦ (v i : ℝ)) (fun i ↦ f (v i))).toContinuousMapOn
@@ -265,11 +276,12 @@ theorem norm_sub_interpolate_le_mul_norm_sub {v : ι → Icc a b}
   linarith [norm_sub_le g
     ((Lagrange.interpolate s (fun i ↦ (v i : ℝ)) (fun i ↦ g (v i))).toContinuousMapOn (Icc a b))]
 
-/-- **Lebesgue's inequality.** If `p` is the interpolating polynomial of `f ∈ C(Set.Icc a b, ℝ)`
-at distinct nodes `v i`, `i ∈ s`, of `[a, b]`, and there are more than `n` nodes, then
-`‖f - p‖ ≤ (1 + Λ) Eₙ(f)`, where `Λ` is the Lebesgue constant of the nodes on `[a, b]` and `Eₙ(f)`
-is the error of best uniform approximation by polynomials of degree at most `n`. With exactly
-`n + 1` nodes, `p` has degree at most `n`. -/
+/-- *Lebesgue's inequality.* If $`p` is the interpolating polynomial of {lean}`f` in
+{lean}`C(Set.Icc a b, ℝ)` at distinct nodes $`v(i)`, $`i \in s`, of $`[a, b]`, and there are more
+than {lean}`n` nodes, then $`\|f - p\| \le (1 + \Lambda) E_n(f)`, where $`\Lambda` is the Lebesgue
+constant of the nodes on $`[a, b]` and $`E_n(f)` is the error of best uniform approximation by
+polynomials of degree at most {lean}`n`. With exactly $`n + 1` nodes, $`p` has degree at most
+{lean}`n`. -/
 theorem norm_sub_interpolate_le {n : ℕ} (hn : n < s.card) {v : ι → Icc a b}
     (hv : InjOn (fun i ↦ (v i : ℝ)) s) (f : C(Icc a b, ℝ)) :
     ‖f - (Lagrange.interpolate s (fun i ↦ (v i : ℝ)) (fun i ↦ f (v i))).toContinuousMapOn
@@ -282,8 +294,8 @@ theorem norm_sub_interpolate_le {n : ℕ} (hn : n < s.card) {v : ι → Icc a b}
 
 /-! ### The Lebesgue constant is the norm of interpolation -/
 
-/-- The sign data at the node points: `-1` at a point carrying a label `i` with `ℓᵢ(x) < 0`,
-and `1` elsewhere. -/
+/-- The sign data at the node points: $`-1` at a point carrying a label $`i` with
+$`\mathcal{l}_i(x) < 0`, and $`1` elsewhere. -/
 private def signAt (s : Finset ι) (v : ι → ℝ) (x y : ℝ) : ℝ :=
   open scoped Classical in
   if ∃ i ∈ s, v i = y ∧ (Lagrange.basis s v i).eval x < 0 then -1 else 1
@@ -292,8 +304,9 @@ private theorem abs_signAt (s : Finset ι) (v : ι → ℝ) (x y : ℝ) : |signA
   unfold signAt
   split_ifs <;> simp
 
-/-- At a node, the sign data turn `ℓᵢ(x)` into `|ℓᵢ(x)|`: if the sign is `-1` while
-`ℓᵢ(x) ≥ 0`, another label names the same point, so `ℓᵢ = 0`. -/
+/-- At a node, the sign data turn $`\mathcal{l}_i(x)` into $`|\mathcal{l}_i(x)|`: if the sign is
+$`-1` while $`\mathcal{l}_i(x) \ge 0`, another label names the same point, so $`\mathcal{l}_i = 0`.
+-/
 private theorem signAt_mul_eval_basis (s : Finset ι) (v : ι → ℝ) (x : ℝ) {i : ι} (hi : i ∈ s) :
     signAt s v x (v i) * (Lagrange.basis s v i).eval x = |(Lagrange.basis s v i).eval x| := by
   unfold signAt
@@ -306,8 +319,8 @@ private theorem signAt_mul_eval_basis (s : Finset ι) (v : ι → ℝ) (x : ℝ)
   · push Not at h
     rw [one_mul, abs_of_nonneg (h i hi rfl)]
 
-/-- A continuous function on `[a, b]` with values in `[-1, 1]` taking the sign data at the node
-points: the interpolant of the signs at the distinct node points, clamped to `[-1, 1]`. -/
+/-- A continuous function on $`[a, b]` with values in $`[-1, 1]` taking the sign data at the node
+points: the interpolant of the signs at the distinct node points, clamped to $`[-1, 1]`. -/
 private def signFunction (s : Finset ι) (v : ι → Icc a b) (x : ℝ) : C(Icc a b, ℝ) :=
   let q := Lagrange.interpolate (s.image fun i ↦ (v i : ℝ)) id
     (signAt s (fun i ↦ (v i : ℝ)) x)
@@ -330,9 +343,9 @@ private theorem signFunction_apply_node (s : Finset ι) (v : ι → Icc a b) (x 
   rcases abs_eq (zero_le_one' ℝ) |>.1 (abs_signAt s (fun i ↦ (v i : ℝ)) x (v i)) with h | h <;>
     rw [h] <;> norm_num
 
-/-- The Lebesgue constant is the norm of the interpolation operator on `C(Set.Icc a b, ℝ)`:
-interpolation at nodes of `[a, b]` multiplies sup norms by at most `Λ`, and some `f` with
-`‖f‖ ≤ 1` has an interpolant of norm exactly `Λ`. -/
+/-- The Lebesgue constant is the norm of the interpolation operator on {lean}`C(Set.Icc a b, ℝ)`:
+interpolation at nodes of $`[a, b]` multiplies sup norms by at most $`\Lambda`, and some $`f` with
+$`\|f\| \le 1` has an interpolant of norm exactly $`\Lambda`. -/
 theorem norm_interpolate_le_and_exists_eq (s : Finset ι) (v : ι → Icc a b) :
     (∀ f : C(Icc a b, ℝ),
       ‖(Lagrange.interpolate s (fun i ↦ (v i : ℝ)) (fun i ↦ f (v i))).toContinuousMapOn
@@ -394,7 +407,7 @@ theorem abs_eval_basis_le_of_separated (hη : 0 < η)
   rw [inv_mul_le_iff₀ hpos, le_mul_inv_iff₀' hη]
   exact (mul_le_mul_of_nonneg_left hty hη.le).trans hd
 
-/-- The Lebesgue function for `d + 1` separated nodes is bounded on the interval.
+/-- The Lebesgue function for $`d + 1` separated nodes is bounded on the interval.
 This uses the interpolation estimate in Kleinbock and Margulis (1998), Proposition 3.2. -/
 theorem lebesgueFunction_le_of_separated (hη : 0 < η)
     (hs : ∀ x ∈ s, x ∈ Icc a b)
@@ -406,8 +419,8 @@ theorem lebesgueFunction_le_of_separated (hη : 0 < η)
     abs_eval_basis_le_of_separated hη hs hsep hcard hx ht).trans
   simp [hcard, nsmul_eq_mul]
 
-/-- A bound for the whole interval from `d + 1` values separated by a fraction
-`η` of its length. -/
+/-- A bound for the whole interval from $`d + 1` values separated by a fraction
+{lean}`η` of its length. -/
 theorem abs_eval_le_of_separated {p : ℝ[X]} (hp : p.natDegree ≤ d)
     (hη : 0 < η)
     (hs : ∀ x ∈ s, x ∈ Icc a b)

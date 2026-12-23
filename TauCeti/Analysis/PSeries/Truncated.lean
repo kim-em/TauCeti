@@ -8,32 +8,35 @@ module
 public import Mathlib.Analysis.PSeries
 import TauCeti.Analysis.Asymptotics.Sum.Rpow
 import TauCeti.Analysis.PSeries.Tail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Truncated `p`-series weighted by the cut-off
+# Truncated $`p`-series weighted by the cut-off
 
-For a level `y ≥ 0`, the sums of `(y / k) ^ r` over the natural numbers `k ≥ y` and over those
-`k < y` are bounded by a constant multiple of `y`:
+For a level $`y \ge 0`, the sums of $`(y / k)^r` over the natural numbers $`k \ge y` and over those
+$`k < y` are bounded by a constant multiple of $`y`:
 
-* for `r > 1`, `∑_{k ≥ y} (y / k) ^ r ≤ r / (r - 1) * y`;
-* for `0 < r < 1`, `∑_{k < y} (y / k) ^ r ≤ y / (1 - r)`.
+* for $`r > 1`, $`\sum_{k \ge y} (y / k)^r \le r / (r - 1) \cdot y`;
+* for $`0 < r < 1`, $`\sum_{k < y} (y / k)^r \le y / (1 - r)`.
 
-These are the deterministic estimates behind truncation arguments for strong laws of large
-numbers: when `y = |x| ^ p` is the `p`-th power of an observation `x` truncated at the levels
-`k ^ (1 / p)`, they bound the total contribution of the truncated moments by `E |x| ^ p`. The
-second rests on the bound `∑_{1 ≤ k ≤ n} k ^ (-r) ≤ n ^ (1 - r) / (1 - r)` for `0 ≤ r < 1` on
-the partial sums of the divergent series `∑ k ^ (-r)` (`TauCeti.sum_range_add_one_rpow_le`).
+These are the deterministic estimates behind truncation arguments for strong laws of large numbers:
+when $`y = |x|^p` is the $`p`-th power of an observation $`x` truncated at the levels $`k^{1 / p}`,
+they bound the total contribution of the truncated moments by $`E |x|^p`. The second rests on the
+bound $`\sum_{1 \le k \le n} k^{-r} \le n^{1 - r} / (1 - r)` for $`0 \le r < 1` on the partial sums
+of the divergent series $`\sum_k k^{-r}` ({name}`TauCeti.sum_range_add_one_rpow_le`).
 
 ## Main results
 
-* `TauCeti.sum_range_filter_le_div_rpow_le`: `∑_{k < n, y ≤ k} (y / k) ^ r ≤ r / (r - 1) * y`
-  for `1 < r`.
-* `TauCeti.sum_range_filter_lt_div_rpow_le`: `∑_{k < n, k < y} (y / k) ^ r ≤ y / (1 - r)` for
-  `0 < r < 1`.
+* {forward}`TauCeti.sum_range_filter_le_div_rpow_le`:
+  $`\sum_{k < n, y \le k} (y / k)^r \le r / (r - 1) \cdot y` for $`1 < r`.
+* {forward}`TauCeti.sum_range_filter_lt_div_rpow_le`:
+  $`\sum_{k < n, k < y} (y / k)^r \le y / (1 - r)` for $`0 < r < 1`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, proof of Theorem 2.5.12.
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, proof of Theorem 2.5.12.
 -/
 
 public section
@@ -42,14 +45,14 @@ open Finset
 
 namespace TauCeti
 
-/-- Splitting `(y / k) ^ r` into `y ^ r * k ^ (-r)`, for `y ≥ 0`. -/
+/-- Splitting $`(y / k)^r` into $`y^r \cdot k^{-r}`, for $`y \ge 0`. -/
 private theorem div_natCast_rpow_eq {r y : ℝ} (hy : 0 ≤ y) (k : ℕ) :
     (y / k) ^ r = y ^ r * (k : ℝ) ^ (-r) := by
   rw [Real.div_rpow hy (Nat.cast_nonneg k), Real.rpow_neg (Nat.cast_nonneg k), div_eq_mul_inv]
 
-/-- **The tail of a `p`-series weighted by the cut-off.** For `r > 1` and `y ≥ 0`, the sum of
-`(y / k) ^ r` over the natural numbers `k ≥ y` (below any bound `n`) is at most
-`r / (r - 1) * y`. -/
+/-- *The tail of a $`p`-series weighted by the cut-off.* For $`r > 1` and $`y \ge 0`, the sum of
+$`(y / k)^r` over the natural numbers $`k \ge y` (below any bound {lean}`n`) is at most
+$`r / (r - 1) \cdot y`. -/
 theorem sum_range_filter_le_div_rpow_le {r y : ℝ} (hr : 1 < r) (hy : 0 ≤ y) (n : ℕ) :
     ∑ k ∈ range n with y ≤ (k : ℕ), (y / k) ^ r ≤ r / (r - 1) * y := by
   rcases hy.eq_or_lt with rfl | hy
@@ -93,9 +96,9 @@ theorem sum_range_filter_le_div_rpow_le {r y : ℝ} (hr : 1 < r) (hy : 0 ≤ y) 
       field_simp
       ring
 
-/-- **The head of a `p`-series weighted by the cut-off.** For `0 < r < 1` and `y ≥ 0`, the sum
-of `(y / k) ^ r` over the natural numbers `k < y` (below any bound `n`) is at most
-`y / (1 - r)`. The term `k = 0` vanishes since `0⁻¹ = 0` in the reals. -/
+/-- *The head of a $`p`-series weighted by the cut-off.* For $`0 < r < 1` and $`y \ge 0`, the sum
+of $`(y / k)^r` over the natural numbers $`k < y` (below any bound {lean}`n`) is at most
+$`y / (1 - r)`. The term $`k = 0` vanishes since $`0^{-1} = 0` in the reals. -/
 theorem sum_range_filter_lt_div_rpow_le {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1) (hy : 0 ≤ y)
     (n : ℕ) : ∑ k ∈ range n with (k : ℕ) < y, (y / k) ^ r ≤ y / (1 - r) := by
   set m := ⌊y⌋₊

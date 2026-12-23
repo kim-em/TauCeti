@@ -11,25 +11,31 @@ public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.ImplicitContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth simple roots of a family of polynomials
 
-Let `F x` be polynomials over a normed field `𝕜` whose coefficients are `Cⁿ` functions of a
-parameter `x` in a Banach space over `𝕂 = ℝ` or `ℂ`, with `𝕜` a normed `𝕂`-algebra; the case of
-interest is `𝕂 = ℝ`, `𝕜 = ℂ`, for polynomials with real-differentiable but not holomorphic
-coefficients. Near a simple root `z₀` of `F x₀`, by the implicit function theorem applied to
-`(x, z) ↦ F x (z)`, the roots of the nearby `F x` form the graph of a `Cⁿ` function of `x`. A
-continuous function `r` picking a root of `F x` for every `x` near `x₀` is that function, hence
-`Cⁿ` at `x₀`, when `r x₀` is a simple root. This is the smooth counterpart of
-`TauCeti.Polynomial.analyticAt_of_eventually_isRoot`, which needs analytic coefficients.
+Let $`F(x)` be polynomials over a normed field $`\mathbb{k}` whose coefficients are $`C^n` functions
+of a parameter $`x` in a Banach space over $`\mathbb{K} = \mathbb{R}` or $`\mathbb{C}`, with
+$`\mathbb{k}` a normed $`\mathbb{K}`-algebra; the case of interest is $`\mathbb{K} = \mathbb{R}`,
+$`\mathbb{k} = \mathbb{C}`, for polynomials with real-differentiable but not holomorphic
+coefficients. Near a simple root $`z_0` of $`F x_0`, by the implicit function theorem applied to
+$`(x, z) \mapsto F x (z)`, the roots of the nearby $`F(x)` form the graph of a $`C^n` function of
+$`x`. A continuous function $`r` picking a root of $`F(x)` for every $`x` near $`x_0` is that
+function, hence $`C^n` at $`x_0`, when $`r x_0` is a simple root. This is the smooth counterpart of
+{name (scope := "TauCeti.Analysis.Polynomial.SimpleRoots.Covering")}`TauCeti.Polynomial.analyticAt_of_eventually_isRoot`,
+which needs analytic coefficients.
 
 ## Main results
 
-* `TauCeti.Polynomial.contDiffAt_eval_of_contDiffAt_coeff`: `(x, z) ↦ F x (z)` is `Cⁿ`.
-* `TauCeti.Polynomial.exists_contDiffAt_isRoot_iff`: near a simple root, the roots of the nearby
-  members form the graph of a `Cⁿ` function.
-* `TauCeti.Polynomial.contDiffAt_of_eventually_isRoot`: a continuous simple root is `Cⁿ`.
+* {forward}`TauCeti.Polynomial.contDiffAt_eval_of_contDiffAt_coeff`: $`(x, z) \mapsto F x (z)` is
+  $`C^n`.
+* {forward}`TauCeti.Polynomial.exists_contDiffAt_isRoot_iff`: near a simple root, the roots of the
+  nearby members form the graph of a $`C^n` function.
+* {forward}`TauCeti.Polynomial.contDiffAt_of_eventually_isRoot`: a continuous simple root is $`C^n`.
 -/
 
 public section
@@ -42,8 +48,9 @@ variable {𝕂 : Type*} [RCLike 𝕂] {𝕜 : Type*} [NontriviallyNormedField �
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕂 E] {F : E → 𝕜[X]} {x₀ : E} {d : ℕ}
   {n : WithTop ℕ∞}
 
-/-- A family of polynomials whose coefficients are `Cⁿ` at `x₀`, and whose degree stays at most
-`d` near `x₀`, is `Cⁿ` at `(x₀, z₀)` as a function of the parameter and the argument jointly. -/
+/-- A family of polynomials whose coefficients are $`C^n` at {lean}`x₀`, and whose degree stays at
+most {lean}`d` near {lean}`x₀`, is $`C^n` at $`(x_0, z_0)` as a function of the parameter and the
+argument jointly. -/
 theorem contDiffAt_eval_of_contDiffAt_coeff
     (hF : ∀ i ≤ d, ContDiffAt 𝕂 n (fun x ↦ (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).natDegree ≤ d) (z₀ : 𝕜) :
@@ -57,10 +64,11 @@ theorem contDiffAt_eval_of_contDiffAt_coeff
   filter_upwards [continuousAt_fst.tendsto.eventually hdeg] with v hv
   exact eval_eq_sum_range' (Nat.lt_succ_of_le hv) v.2
 
-/-- **Implicit `Cⁿ` roots of a family of polynomials.** Let `F` be a family of polynomials over `𝕜`
-with coefficients `Cⁿ` at `x₀` over `𝕂`, `n ≠ 0`, and degree at most `d` near `x₀`, and let `z₀` be
-a simple root of `F x₀`. Then near `(x₀, z₀)` the pairs `(x, z)` with `z` a root of `F x` form the
-graph of a function `v`, `Cⁿ` at `x₀` with `v x₀ = z₀`. -/
+/-- *Implicit $`C^n` roots of a family of polynomials.* Let {lean}`F` be a family of polynomials
+over {lean}`𝕜` with coefficients $`C^n` at {lean}`x₀` over {lean}`𝕂`, $`n \ne 0`, and degree at most
+{lean}`d` near {lean}`x₀`, and let {lean}`z₀` be a simple root of {lean}`F x₀`. Then near
+$`(x_0, z_0)` the pairs $`(x, z)` with $`z` a root of $`F(x)` form the graph of a function $`v`,
+$`C^n` at {lean}`x₀` with $`v x_0 = z_0`. -/
 theorem exists_contDiffAt_isRoot_iff [CompleteSpace 𝕜] [CompleteSpace E] (hn : n ≠ 0)
     (hF : ∀ i ≤ d, ContDiffAt 𝕂 n (fun x ↦ (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).natDegree ≤ d) {z₀ : 𝕜} (hz₀ : (F x₀).IsRoot z₀)
@@ -91,10 +99,11 @@ theorem exists_contDiffAt_isRoot_iff [CompleteSpace 𝕜] [CompleteSpace E] (hn 
   rw [IsRoot.def, ← hp]
   simp only [G, hz₀.eq_zero]
 
-/-- **A continuous simple root of a `Cⁿ` family of polynomials is `Cⁿ`.** Let `F` be a family of
-polynomials over `𝕜` with coefficients `Cⁿ` at `x₀` over `𝕂`, `n ≠ 0`, and degree at most `d` near
-`x₀`. If `r` is continuous at `x₀`, `r x` is a root of `F x` for all `x` near `x₀`, and `r x₀` is
-a simple root of `F x₀`, then `r` is `Cⁿ` at `x₀`. -/
+/-- *A continuous simple root of a $`C^n` family of polynomials is $`C^n`.* Let {lean}`F` be a
+family of polynomials over {lean}`𝕜` with coefficients $`C^n` at {lean}`x₀` over {lean}`𝕂`,
+$`n \ne 0`, and degree at most {lean}`d` near {lean}`x₀`. If {lean}`r` is continuous at {lean}`x₀`,
+$`r(x)` is a root of $`F(x)` for all $`x` near {lean}`x₀`, and {lean}`r x₀` is a simple root of
+{lean}`F x₀`, then {lean}`r` is $`C^n` at {lean}`x₀`. -/
 theorem contDiffAt_of_eventually_isRoot [CompleteSpace 𝕜] [CompleteSpace E] (hn : n ≠ 0)
     (hF : ∀ i ≤ d, ContDiffAt 𝕂 n (fun x ↦ (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).natDegree ≤ d) {r : E → 𝕜} (hr : ContinuousAt r x₀)

@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Polynomial.Resultant.Normalization
 public import TauCeti.RingTheory.Polynomial.Resultant.RootCoordinates
 import Mathlib.Analysis.Analytic.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Monic preparation in reciprocal root coordinates
 
@@ -26,7 +28,7 @@ taken before specialization; it must not be recomputed at the smaller fiber degr
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), Sections 2–3 (reciprocal coordinates in the discriminant theorem).
 -/
 
@@ -39,10 +41,11 @@ namespace Polynomial
 variable {𝕜 E σ : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- Near a fiber that does not vanish at `τ`, the translated formal reversal has an analytic
+/-- Near a fiber that does not vanish at {lean}`τ`, the translated formal reversal has an analytic
 monic normalization of the original formal degree. Its discriminant is the original formal
-discriminant times a nonvanishing power of the value at `τ`. No preservation of the original
-fiber degree is required. The center `τ` can be chosen in the real field before complexifying. -/
+discriminant times a nonvanishing power of the value at {lean}`τ`. No preservation of the original
+fiber degree is required. The center {lean}`τ` can be chosen in the real field before complexifying.
+-/
 theorem exists_analytic_monic_reciprocal_normalization
     (p : Polynomial (MvPolynomial σ 𝕜)) {Φ : E → σ → 𝕜} {S : Set E} {x₀ : E} (τ : 𝕜)
     (hS : IsOpen S) (hx₀ : x₀ ∈ S)

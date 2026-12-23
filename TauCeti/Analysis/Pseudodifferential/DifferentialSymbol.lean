@@ -6,19 +6,22 @@ Authors: Tau Ceti
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantization of polynomial differential symbols
 
-A finite differential expression `u ↦ ∑ i ∈ s, bᵢ(x) (∂^{vᵢ} u)(x)` has left
-Fourier symbol `∑ i ∈ s, (∏ j, i ⟪ξ, vᵢⱼ⟫) bᵢ(x)`. Here the directions are arbitrary
-real vectors, the derivative orders may vary with the summand, and the coefficients are
-continuous complex-linear maps between the input and output fibers.
+A finite differential expression $`u \mapsto \sum_{i \in s} b_i(x) (\partial^{v_i} u)(x)` has left
+Fourier symbol $`\sum_{i \in s} \left(\prod_j i \langle \xi, v_{ij} \rangle\right) b_i(x)`. Here the
+directions are arbitrary real vectors, the derivative orders may vary with the summand, and the
+coefficients are continuous complex-linear maps between the input and output fibers.
 
-`TauCeti.quantizeSchwartzValue_differentialSymbol` proves exact equality between this
+{forward}`TauCeti.quantizeSchwartzValue_differentialSymbol` proves exact equality between this
 expression and Kohn–Nirenberg quantization on Schwartz input. In particular the factor for
-an order-`k` derivative is `i^k`, and there is no residual smoothing term. The frequency
-rescaling by `2π` is the one in `TauCeti.quantizeSchwartzValue`.
+an order-$`k` derivative is $`i^k`, and there is no residual smoothing term. The frequency
+rescaling by $`2\pi` is the one in {name}`TauCeti.quantizeSchwartzValue`.
 
 No regularity or boundedness of the position-dependent coefficients is needed for the
 pointwise identity or its absolute convergence: at a fixed position these are finitely
@@ -27,7 +30,7 @@ coefficients give smooth outputs. The support theorem records locality of these 
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.1)–(1.4), for quantization and its differential-operator convention.
 -/
 
@@ -45,8 +48,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup W] [NormedSpace ℂ W]
   {ι : Type*} {k : ι → ℕ}
 
-/-- The left Fourier symbol of a finite differential expression with coefficient maps `b`
-and derivative directions `v`. Each directional derivative contributes `i ⟪ξ, v⟫`. -/
+/-- The left Fourier symbol of a finite differential expression with coefficient maps {lean}`b` and
+derivative directions {lean}`v`. Each directional derivative contributes
+$`i \langle \xi, v \rangle`. -/
 def differentialSymbol (s : Finset ι) (v : ∀ i, Fin (k i) → E)
     (b : ι → E → V →L[ℂ] W) : E × E → V →L[ℂ] W :=
   fun p ↦ ∑ i ∈ s, (∏ j, (Complex.I * (⟪p.2, v i j⟫ : ℂ))) • b i p.1
@@ -56,7 +60,7 @@ theorem differentialSymbol_def (s : Finset ι) (v : ∀ i, Fin (k i) → E)
     differentialSymbol s v b p =
       ∑ i ∈ s, (∏ j, (Complex.I * (⟪p.2, v i j⟫ : ℂ))) • b i p.1 := (rfl)
 
-/-- The Fourier symbol of a differential expression is `i^order` times its geometric
+/-- The Fourier symbol of a differential expression is $`i^{\mathrm{order}}` times its geometric
 polynomial symbol, separately in each summand. -/
 theorem differentialSymbol_eq_sum_pow_mul (s : Finset ι) (v : ∀ i, Fin (k i) → E)
     (b : ι → E → V →L[ℂ] W) (p : E × E) :
@@ -98,8 +102,8 @@ theorem differentialSymbol_add (s : Finset ι) (v : ∀ i, Fin (k i) → E)
       differentialSymbol s v b p + differentialSymbol s v c p := by
   simp [differentialSymbol, smul_add, Finset.sum_add_distrib]
 
-/-- The symbol of a differential expression of order at most `N` is the sum over `j ≤ N` of the
-symbols of its summands of order `j`. -/
+/-- The symbol of a differential expression of order at most {lean}`N` is the sum over $`j \le N` of
+the symbols of its summands of order $`j`. -/
 theorem differentialSymbol_eq_sum_range_filter (N : ℕ) (s : Finset ι)
     (v : ∀ i, Fin (k i) → E) (b : ι → E → V →L[ℂ] W) (hk : ∀ i ∈ s, k i ≤ N) (p : E × E) :
     differentialSymbol s v b p =
@@ -115,16 +119,16 @@ theorem differentialSymbol_smul (s : Finset ι) (v : ∀ i, Fin (k i) → E)
   funext p
   simp [differentialSymbol, smul_comm _ z, Finset.smul_sum]
 
-/-- Multiplying every coefficient by a scalar function `c` of the position multiplies the symbol by
-`c(x)`. -/
+/-- Multiplying every coefficient by a scalar function {lean}`c` of the position multiplies the
+symbol by $`c(x)`. -/
 @[simp]
 theorem differentialSymbol_fun_smul (s : Finset ι) (v : ∀ i, Fin (k i) → E) (c : E → ℂ)
     (b : ι → E → V →L[ℂ] W) (p : E × E) :
     differentialSymbol s v (fun i x ↦ c x • b i x) p = c p.1 • differentialSymbol s v b p := by
   simp [differentialSymbol, smul_comm _ (c p.1), Finset.smul_sum]
 
-/-- The symbol of a differential expression indexed by a disjoint union `s ⊕ t` is the sum of the
-symbols of its two parts. -/
+/-- The symbol of a differential expression indexed by a disjoint union $`s \oplus t` is the sum of
+the symbols of its two parts. -/
 @[simp]
 theorem differentialSymbol_disjSum {κ : Type*} {l : ι ⊕ κ → ℕ} (s : Finset ι) (t : Finset κ)
     (v : ∀ i, Fin (l i) → E) (b : ι ⊕ κ → E → V →L[ℂ] W) (p : E × E) :
@@ -134,7 +138,7 @@ theorem differentialSymbol_disjSum {κ : Type*} {l : ι ⊕ κ → ℕ} (s : Fin
   Finset.sum_disjSum ..
 
 /-- The norm of a polynomial differential symbol is at most the sum over its summands of
-`‖ξ‖ ^ order` times the norms of the derivative directions and of the coefficient. -/
+$`\|\xi\|^{\mathrm{order}}` times the norms of the derivative directions and of the coefficient. -/
 theorem norm_differentialSymbol_le (s : Finset ι) (v : ∀ i, Fin (k i) → E)
     (b : ι → E → V →L[ℂ] W) (x ξ : E) :
     ‖differentialSymbol s v b (x, ξ)‖ ≤ ∑ i ∈ s, ‖ξ‖ ^ k i * (∏ j, ‖v i j‖) * ‖b i x‖ := by
@@ -149,7 +153,7 @@ theorem norm_differentialSymbol_le (s : Finset ι) (v : ∀ i, Fin (k i) → E)
     _ = ‖ξ‖ ^ k i * ∏ j, ‖v i j‖ := by
       rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
-/-- Coefficients of class `C^r` give a polynomial differential symbol of class `C^r` jointly in
+/-- Coefficients of class $`C^r` give a polynomial differential symbol of class $`C^r` jointly in
 the position and the frequency. -/
 theorem contDiff_differentialSymbol {r : ℕ∞} (s : Finset ι) (v : ∀ i, Fin (k i) → E)
     {b : ι → E → V →L[ℂ] W} (hb : ∀ i ∈ s, ContDiff ℝ r (b i)) :
@@ -160,8 +164,8 @@ theorem contDiff_differentialSymbol {r : ℕ∞} (s : Finset ι) (v : ∀ i, Fin
       (Complex.ofRealCLM.contDiff.comp (contDiff_snd.inner ℝ contDiff_const))
   exact hprod.smul ((hb i hi).comp contDiff_fst)
 
-/-- If every summand has order `d`, the polynomial differential symbol is homogeneous of
-degree `d` in the frequency. -/
+/-- If every summand has order {lean}`d`, the polynomial differential symbol is homogeneous of
+degree {lean}`d` in the frequency. -/
 theorem differentialSymbol_smul_snd (s : Finset ι) (v : ∀ i, Fin (k i) → E)
     (b : ι → E → V →L[ℂ] W) {d : ℕ} (hk : ∀ i ∈ s, k i = d) (x ξ : E) (t : ℝ) :
     differentialSymbol s v b (x, t • ξ) = t ^ d • differentialSymbol s v b (x, ξ) := by
@@ -179,7 +183,7 @@ theorem differentialSymbol_smul_snd (s : Finset ι) (v : ∀ i, Fin (k i) → E)
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- After frequency rescaling, a differential monomial times `𝓕 u` is exactly the Fourier
+/-- After frequency rescaling, a differential monomial times {lean}`𝓕 u` is exactly the Fourier
 transform of the corresponding derivative, with the coefficient map applied afterwards. -/
 private theorem smul_apply_fourier_eq_apply_fourier_iteratedLineDerivOp {r : ℕ} (v : Fin r → E)
     (B : V →L[ℂ] W) (u : 𝓢(E, V)) (ζ : E) :
@@ -231,7 +235,7 @@ private theorem integral_smul_apply_fourier_prod_inner {r : ℕ} (v : Fin r → 
         smul_apply_fourier_eq_apply_fourier_iteratedLineDerivOp]
     _ = _ := quantizeSchwartzValue_comp_fst (fun _ ↦ B) (∂^{v} u) x
 
-/-- **Exact differential-operator comparison.** The left quantization of the polynomial
+/-- *Exact differential-operator comparison.* The left quantization of the polynomial
 Fourier symbol of a finite differential expression equals that expression on Schwartz input.
 There are no derivatives of the coefficients in left quantization. -/
 @[simp]
@@ -255,7 +259,7 @@ theorem quantizeSchwartzValue_differentialSymbol_eq_sum_iteratedFDeriv (s : Fins
   simp only [quantizeSchwartzValue_differentialSymbol,
     SchwartzMap.iteratedLineDerivOp_eq_iteratedFDeriv]
 
-/-- Coefficients of class `C^n` give quantized differential expressions of class `C^n`.
+/-- Coefficients of class $`C^n` give quantized differential expressions of class $`C^n`.
 No global boundedness of any coefficient or its derivatives is required. -/
 theorem contDiff_quantizeSchwartzValue_differentialSymbol {n : ℕ∞} (s : Finset ι)
     (v : ∀ i, Fin (k i) → E) (b : ι → E → V →L[ℂ] W)
@@ -286,9 +290,9 @@ theorem support_quantizeSchwartzValue_differentialSymbol_subset (s : Finset ι)
   simp [hzero]
 
 
-/-- **Second-order symbols on the line.** The quantization of `c₂(x) ξ² + c₁(x) i ξ` on `ℝ` is the
-differential operator `-c₂ ∂² + c₁ ∂`; it is the explicit one-dimensional case of
-`quantizeSchwartzValue_differentialSymbol_eq_sum_iteratedFDeriv`. -/
+/-- *Second-order symbols on the line.* The quantization of $`c_2(x) \xi^2 + c_1(x) i \xi` on
+$`\mathbb{R}` is the differential operator $`-c_2 \partial^2 + c_1 \partial`; it is the explicit
+one-dimensional case of {name}`quantizeSchwartzValue_differentialSymbol_eq_sum_iteratedFDeriv`. -/
 theorem quantizeSchwartzValue_mul_sq_add_mul_I_mul (c₂ c₁ : ℝ → ℂ) (u : 𝓢(ℝ, ℂ)) (x : ℝ) :
     quantizeSchwartzValue (fun p : ℝ × ℝ ↦
       (c₂ p.1 * (p.2 : ℂ) ^ 2 + c₁ p.1 * (Complex.I * p.2)) • (1 : ℂ →L[ℂ] ℂ)) u x =
@@ -303,7 +307,8 @@ theorem quantizeSchwartzValue_mul_sq_add_mul_I_mul (c₂ c₁ : ℝ → ℂ) (u 
   rw [hsym, quantizeSchwartzValue_differentialSymbol_eq_sum_iteratedFDeriv]
   simp [Fin.sum_univ_two, iteratedFDeriv_apply_eq_iteratedDeriv_mul_prod, iteratedDeriv_succ]
 
-/-- The quantization of `c(x) ξ²` on `ℝ` is the differential operator `-c ∂²`. -/
+/-- The quantization of $`c(x) \xi^2` on $`\mathbb{R}` is the differential operator
+$`-c \partial^2`. -/
 theorem quantizeSchwartzValue_mul_sq (c : ℝ → ℂ) (u : 𝓢(ℝ, ℂ)) (x : ℝ) :
     quantizeSchwartzValue (fun p : ℝ × ℝ ↦ (c p.1 * (p.2 : ℂ) ^ 2) • (1 : ℂ →L[ℂ] ℂ)) u x =
       -c x * deriv (deriv u) x := by

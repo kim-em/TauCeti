@@ -11,18 +11,21 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
 public import TauCeti.Algebra.Polynomial.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic order of polynomial evaluation
 
-At zero, the analytic order of polynomial evaluation equals its trailing degree, including
-infinite order for the zero polynomial. This connects coefficient calculations for polynomial
-slices to the analytic order used in preparation theorems. At an arbitrary point, the analytic
-order of a nonzero polynomial function — including shifted evaluation `w ↦ p.eval (w - w₀)` and
-its product with a nonvanishing analytic factor — is the corresponding root multiplicity of the
-polynomial. As a natural number the analytic order is the root multiplicity even for the zero
-polynomial (`Polynomial.analyticOrderNatAt_eval`), and summed over a set these orders count the
-roots of the polynomial in that set (`Polynomial.finsum_mem_analyticOrderNatAt_eval`).
+At zero, the analytic order of polynomial evaluation equals its trailing degree, including infinite
+order for the zero polynomial. This connects coefficient calculations for polynomial slices to the
+analytic order used in preparation theorems. At an arbitrary point, the analytic order of a nonzero
+polynomial function — including shifted evaluation $`w \mapsto p(w - w_0)` and its product with a
+nonvanishing analytic factor — is the corresponding root multiplicity of the polynomial. As a
+natural number the analytic order is the root multiplicity even for the zero polynomial
+({forward}`Polynomial.analyticOrderNatAt_eval`), and summed over a set these orders count the roots
+of the polynomial in that set ({forward}`Polynomial.finsum_mem_analyticOrderNatAt_eval`).
 
 Dividing a power by the evaluation of the reversal of a nonzero polynomial gives a function
 analytic at zero, since the reversal takes the nonzero leading coefficient there. This is the
@@ -76,7 +79,7 @@ theorem analyticOrderAt_eval {p : Polynomial 𝕜} (hp : p ≠ 0) (a : 𝕜) :
   simp only [eval_mul, eval_pow, eval_sub, eval_X, eval_C, smul_eq_mul]
 
 /-- The analytic order of a polynomial function at a point, as a natural number, is the
-multiplicity of the point as a root. For the zero polynomial both sides are `0`. -/
+multiplicity of the point as a root. For the zero polynomial both sides are $`0`. -/
 @[simp]
 theorem analyticOrderNatAt_eval (p : Polynomial 𝕜) (a : 𝕜) :
     analyticOrderNatAt (fun t ↦ p.eval t) a = p.rootMultiplicity a := by
@@ -86,7 +89,7 @@ theorem analyticOrderNatAt_eval (p : Polynomial 𝕜) (a : 𝕜) :
   · rw [analyticOrderNatAt, analyticOrderAt_eval hp, ENat.toNat_natCast]
 
 /-- The analytic orders of a polynomial function, summed over a set, count the roots of the
-polynomial in that set with multiplicity. For the zero polynomial both sides are `0`. -/
+polynomial in that set with multiplicity. For the zero polynomial both sides are $`0`. -/
 theorem finsum_mem_analyticOrderNatAt_eval (p : Polynomial 𝕜) (s : Set 𝕜)
     [DecidablePred (· ∈ s)] :
     ∑ᶠ z ∈ s, analyticOrderNatAt (fun t ↦ p.eval t) z = (p.roots.filter (· ∈ s)).card := by
@@ -101,8 +104,8 @@ theorem finsum_mem_analyticOrderNatAt_eval (p : Polynomial 𝕜) (s : Set 𝕜)
   · intro z hz
     exact Multiset.of_mem_filter (Multiset.mem_toFinset.1 hz)
 
-/-- The analytic order of a shifted nonzero polynomial function `w ↦ p.eval (w - w₀)` at `a` is
-the multiplicity of `a - w₀` as a root of `p`. -/
+/-- The analytic order of a shifted nonzero polynomial function {lean}`fun w : 𝕜 ↦ p.eval (w - w₀)`
+at {lean}`a` is the multiplicity of $`a - w_0` as a root of {lean}`p`. -/
 theorem analyticOrderAt_eval_sub {p : Polynomial 𝕜} (hp : p ≠ 0) (w₀ a : 𝕜) :
     analyticOrderAt (fun w ↦ p.eval (w - w₀)) a = p.rootMultiplicity (a - w₀) := by
   obtain ⟨q, hpq, hq⟩ := p.exists_eq_pow_rootMultiplicity_mul_and_not_dvd hp (a - w₀)
@@ -118,8 +121,8 @@ theorem analyticOrderAt_eval_sub {p : Polynomial 𝕜} (hp : p ≠ 0) (w₀ a : 
   simp only [eval_mul, eval_pow, eval_sub, eval_X, eval_C, smul_eq_mul, sub_sub_sub_cancel_right]
 
 /-- The analytic order of the product of a shifted nonzero polynomial function
-`w ↦ p.eval (w - w₀)` with a function `v` analytic and nonzero at `a` is the multiplicity of
-`a - w₀` as a root of `p`. -/
+{lean}`fun w : 𝕜 ↦ p.eval (w - w₀)` with a function {lean}`v` analytic and nonzero at {lean}`a` is
+the multiplicity of $`a - w_0` as a root of {lean}`p`. -/
 theorem analyticOrderAt_eval_sub_mul_of_ne_zero {p : Polynomial 𝕜} (hp : p ≠ 0) (w₀ : 𝕜)
     {v : 𝕜 → 𝕜} {a : 𝕜} (hv : AnalyticAt 𝕜 v a) (hv0 : v a ≠ 0) :
     analyticOrderAt (fun w ↦ p.eval (w - w₀) * v w) a = p.rootMultiplicity (a - w₀) := by
@@ -129,9 +132,9 @@ theorem analyticOrderAt_eval_sub_mul_of_ne_zero {p : Polynomial 𝕜} (hp : p �
   exact (analyticOrderAt_mul hp_an hv).trans <| by
     rw [analyticOrderAt_eval_sub hp w₀ a, hv.analyticOrderAt_eq_zero.2 hv0, add_zero]
 
-/-- For a polynomial `p`, the function `w ↦ w ^ n / p.reverse.eval w` is analytic at `0`: for
-nonzero `p` the reversal does not vanish at `0`, where it takes the leading coefficient of `p`,
-and for `p = 0` the function is identically `0`. -/
+/-- For a polynomial {lean}`p`, the function {lean}`fun w : 𝕜 ↦ w ^ n / p.reverse.eval w` is
+analytic at $`0`: for nonzero {lean}`p` the reversal does not vanish at $`0`, where it takes the
+leading coefficient of {lean}`p`, and for $`p = 0` the function is identically $`0`. -/
 theorem analyticAt_pow_div_eval_reverse (p : Polynomial 𝕜) (n : ℕ) :
     AnalyticAt 𝕜 (fun w : 𝕜 ↦ w ^ n / p.reverse.eval w) 0 := by
   by_cases hp : p = 0

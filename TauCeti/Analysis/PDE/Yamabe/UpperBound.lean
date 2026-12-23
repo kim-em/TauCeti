@@ -15,51 +15,56 @@ import TauCeti.Geometry.Manifold.ContMDiff.ChartCutoff
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Yamabe quotient is at most the Yamabe constant of the sphere
 
-Let `(M, g)` be a Riemannian manifold without boundary of dimension `n > 2`, and let
-`Q_g(u) = (∫ (aₙ |grad u|² + Scal_g u²) dV_g) / (∫ |u| ^ pₙ dV_g) ^ (2 / pₙ)` be its Yamabe
-quotient (`TauCeti.Yamabe.yamabeQuotient`). This file proves that every nonempty open set of `M`
-carries a nonnegative smooth compactly supported test function `u` with positive critical mass and
-`Q_g(u) < Y(Sⁿ) + ε`, for any `ε > 0`, where `Y(Sⁿ) = n (n - 1) |Sⁿ| ^ (2 / n)` is the Yamabe
-constant of the round sphere
-(`TauCeti.Yamabe.exists_contMDiff_hasCompactSupport_yamabeQuotient_lt`).
-Consequently every lower bound of `Q_g` on such test functions is at most `Y(Sⁿ)`
-(`TauCeti.Yamabe.le_sphereYamabeConstant_of_forall_le_yamabeQuotient`). Thus the Yamabe invariant
-of a closed manifold, an infimum of `Q_g` over a class of functions containing these test
+Let $`(M, g)` be a Riemannian manifold without boundary of dimension $`n > 2`, and let
+$`Q_g(u) = \frac{\int (a_n |\operatorname{grad} u|^2 + \operatorname{Scal}_g u^2)\, dV_g}{\left(\int |u|^{p_n}\, dV_g\right)^{2 / p_n}}`
+be its Yamabe quotient ({name}`TauCeti.Yamabe.yamabeQuotient`). This file proves that every nonempty
+open set of $`M` carries a nonnegative smooth compactly supported test function $`u` with positive
+critical mass and $`Q_g(u) < Y(S^n) + \varepsilon`, for any $`\varepsilon > 0`, where
+$`Y(S^n) = n (n - 1) |S^n|^{2 / n}` is the Yamabe constant of the round sphere
+({forward}`TauCeti.Yamabe.exists_contMDiff_hasCompactSupport_yamabeQuotient_lt`). Consequently every
+lower bound of $`Q_g` on such test functions is at most $`Y(S^n)`
+({forward}`TauCeti.Yamabe.le_sphereYamabeConstant_of_forall_le_yamabeQuotient`). Thus the Yamabe
+invariant of a closed manifold, an infimum of $`Q_g` over a class of functions containing these test
 functions, is at most the Yamabe constant of the sphere.
 
-The test functions are transplanted Euclidean test functions concentrated at a point `p`. Choose
-coordinates at `p` which are orthonormal for `g_p`. In them, the Euclidean Sobolev quotient
-`aₙ ∫ |dv|² / ‖v‖_{pₙ}²` of a suitable cutoff of a Yamabe bubble is below `Y(Sⁿ) + ε / 2`
-(`TauCeti.Yamabe.exists_contDiff_hasCompactSupport_sobolev_quotient_lt`). Rescale it to
-`v (t⁻¹ x)`, supported in a coordinate ball of radius proportional to `t`, and transplant it to
-`M`. The Euclidean quotient is invariant under this rescaling, while on a small enough ball the
-metric and the volume density differ from their values at `p` by factors `1 ± η`, and the
-curvature term `∫ Scal_g u²` is of order `t²` relative to the energy. Hence `Q_g(u)` is at most
-`((1 + η) ³ aₙ ∫ |dv|² + O(t²)) / ((1 - η) ^ (2 / pₙ) ‖v‖_{pₙ}²)`, which is below `Y(Sⁿ) + ε` once
-`η` and `t` are small.
+The test functions are transplanted Euclidean test functions concentrated at a point $`p`. Choose
+coordinates at $`p` which are orthonormal for $`g_p`. In them, the Euclidean Sobolev quotient
+$`a_n \int |dv|^2 / \|v\|_{p_n}^2` of a suitable cutoff of a Yamabe bubble is below
+$`Y(S^n) + \varepsilon / 2`
+({name}`TauCeti.Yamabe.exists_contDiff_hasCompactSupport_sobolev_quotient_lt`). Rescale it to
+$`v(t^{-1} x)`, supported in a coordinate ball of radius proportional to $`t`, and transplant it to
+$`M`. The Euclidean quotient is invariant under this rescaling, while on a small enough ball the
+metric and the volume density differ from their values at $`p` by factors $`1 \pm \eta`, and the
+curvature term $`\int \operatorname{Scal}_g u^2` is of order $`t^2` relative to the energy. Hence
+$`Q_g(u)` is at most
+$`((1 + \eta)^3 a_n \int |dv|^2 + O(t^2)) / ((1 - \eta)^{2 / p_n} \|v\|_{p_n}^2)`, which is below
+$`Y(S^n) + \varepsilon` once $`\eta` and $`t` are small.
 
 The metric enters through the length of the Riemannian gradient
-(`TauCeti.Manifold.eventually_norm_mgradient_le_mul_norm_fderiv_comp_extChartAt_symm`) and the
-chart volume density, normalized at `p` by the orthonormal coordinates
-(`TauCeti.map_addHaar_eq_chartVolumeDensity_inv_smul_volume`).
+({name}`TauCeti.Manifold.eventually_norm_mgradient_le_mul_norm_fderiv_comp_extChartAt_symm`) and the
+chart volume density, normalized at $`p` by the orthonormal coordinates
+({name}`TauCeti.map_addHaar_eq_chartVolumeDensity_inv_smul_volume`).
 
 ## Main results
 
-* `TauCeti.Yamabe.exists_contMDiff_hasCompactSupport_yamabeQuotient_lt`: test functions supported
-  in any nonempty open set with Yamabe quotient below `Y(Sⁿ) + ε`.
-* `TauCeti.Yamabe.le_sphereYamabeConstant_of_forall_le_yamabeQuotient`: a lower bound of the
-  Yamabe quotient on nonnegative smooth compactly supported test functions is at most `Y(Sⁿ)`.
+* {forward}`TauCeti.Yamabe.exists_contMDiff_hasCompactSupport_yamabeQuotient_lt`: test functions
+  supported in any nonempty open set with Yamabe quotient below $`Y(S^n) + \varepsilon`.
+* {forward}`TauCeti.Yamabe.le_sphereYamabeConstant_of_forall_le_yamabeQuotient`: a lower bound of
+  the Yamabe quotient on nonnegative smooth compactly supported test functions is at most $`Y(S^n)`.
 
 ## References
 
 * T. Aubin, *Équations différentielles non linéaires et problème de Yamabe concernant la courbure
   scalaire*, J. Math. Pures Appl. 55 (1976), 269–296.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §3 (the
-  universal bound `λ(M) ≤ λ(Sⁿ)`, due to Aubin).
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §3 (the
+  universal bound $`\lambda(M) \le \lambda(S^n)`, due to Aubin).
 -/
 
 public section
@@ -82,11 +87,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] extChartAtMeasurableSpaceE extChartAtBorelSpaceE
 
 omit [SigmaCompactSpace M] [MeasurableSpace M] [BorelSpace M] in
-/-- Around the chart image of `p` there is a coordinate ball in the chart target whose chart
-preimage lies in a given neighbourhood `U` of `p`, on which the chart density is within a factor
-`1 ± η` of its value at `p`, the scalar curvature is bounded by `|Scal_g p| + 1`, and the length
-of every gradient is at most `1 + η` times the length of the coordinate differential measured with
-the metric at `p`. -/
+/-- Around the chart image of {lean}`p` there is a coordinate ball in the chart target whose chart
+preimage lies in a given neighbourhood {lean}`U` of {lean}`p`, on which the chart density is within
+a factor $`1 \pm \eta` of its value at {lean}`p`, the scalar curvature is bounded by
+$`|\operatorname{Scal}_g(p)| + 1`, and the length of every gradient is at most $`1 + \eta` times the
+length of the coordinate differential measured with the metric at {lean}`p`. -/
 private lemma exists_ball_forall_chart_close [I.Boundaryless] (p : M) {η : ℝ} (hη : 0 < η)
     {U : Set M} (hU : U ∈ 𝓝 p) :
     ∃ R > 0, ball (extChartAt I p p) R ⊆ (extChartAt I p).target ∧
@@ -125,10 +130,12 @@ private lemma exists_ball_forall_chart_close [I.Boundaryless] (p : M) {η : ℝ}
   rw [φ.right_inv (hRt hy)] at h
   exact h hf
 
-/-- A Euclidean test function `v` supported in the unit ball, together with a distortion
-`η ∈ (0, 1)` for which the bound
-`((1 + η) ³ A + S (1 + η) η ² B) / ((1 - η) ^ (2 / pₙ) D ^ (2 / pₙ))` on the Yamabe quotient of its
-transplant is below `Y(Sⁿ) + ε`; here `A = aₙ ∫ |dv|²`, `B = ∫ v²` and `D = ∫ |v| ^ pₙ`. -/
+/-- A Euclidean test function $`v` supported in the unit ball, together with a distortion
+$`\eta \in (0, 1)` for which the bound
+$`((1 + \eta)^3 A + S (1 + \eta) \eta^2 B) / ((1 - \eta)^{2 / p_n} D^{2 / p_n})` on the Yamabe
+quotient of its transplant is below $`Y(S^n) + \varepsilon`; here $`A = a_n \int |dv|^2`,
+$`B = \int v^2` and $`D = \int |v|^{p_n}`.
+-/
 private lemma exists_contDiff_hasCompactSupport_and_distortion {n : ℕ} (hn : 2 < n) {ε S : ℝ}
     (hε : 0 < ε) :
     ∃ v : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ ∞ v ∧ HasCompactSupport v ∧
@@ -165,9 +172,10 @@ private lemma exists_contDiff_hasCompactSupport_and_distortion {n : ℕ} (hn : 2
 omit [T2Space M] [SigmaCompactSpace M] [MeasurableSpace M] [BorelSpace M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- The Riemannian gradient of the transplant `u` of `v ∘ Ψ`, where `Ψ y = t⁻¹ • L (y - φ p)` and
-`L` is orthonormal for the metric at `p` (through `O`), is at most `(1 + η) t⁻¹ |dv (Ψ y)|` at
-every point where gradients are controlled by coordinate differentials up to the factor `1 + η`. -/
+/-- The Riemannian gradient of the transplant {lean}`u` of $`v \circ \Psi`, where
+$`\Psi(y) = t^{-1} \cdot L(y - \varphi(p))` and {lean}`L` is orthonormal for the metric at {lean}`p`
+(through {lean}`O`), is at most $`(1 + \eta) t^{-1} |dv (\Psi y)|` at every point where gradients
+are controlled by coordinate differentials up to the factor $`1 + \eta`. -/
 private lemma norm_mgradient_transplant_le (p : M) {R t η : ℝ} (ht0 : 0 < t) (hη : 0 ≤ 1 + η)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E)))
     (O : TangentSpace I p ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E)))
@@ -212,8 +220,8 @@ private lemma norm_mgradient_transplant_le (p : M) {R t η : ℝ} (ht0 : 0 < t) 
     Real.norm_of_nonneg (inv_nonneg.2 ht0.le)]
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- The Dirichlet energy of the transplant `u` is at most `(1 + η) ³ t ^ (n - 2)` times the
-Euclidean energy of `v`, where `Ψ` rescales coordinates by `t⁻¹`. -/
+/-- The Dirichlet energy of the transplant {lean}`u` is at most $`(1 + \eta)^3 t^{n - 2}` times the
+Euclidean energy of {lean}`v`, where {lean}`Ψ` rescales coordinates by $`t^{-1}`. -/
 private lemma integral_norm_mgradient_sq_le (p : M) {R t η : ℝ} (hn : 2 < finrank ℝ E)
     (ht0 : 0 < t) (hη0 : 0 < η) (hρp : 0 < chartVolumeDensity (I := I) p p)
     (hballt : ball (extChartAt I p p) R ⊆ (extChartAt I p).target)
@@ -262,8 +270,8 @@ private lemma integral_norm_mgradient_sq_le (p : M) {R t η : ℝ} (hn : 2 < fin
   field_simp
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- The squared `L²` norm `∫ u ^ 2` of the transplant `u` is at most `(1 + η) t ^ n` times that of
-`v`. -/
+/-- The squared $`L^2` norm $`\int u^2` of the transplant {lean}`u` is at most $`(1 + \eta) t^n`
+times that of {lean}`v`. -/
 private lemma integral_sq_le (p : M) {R t η : ℝ} (ht0 : 0 < t) (hη0 : 0 < η)
     (hρp : 0 < chartVolumeDensity (I := I) p p)
     (hballt : ball (extChartAt I p p) R ⊆ (extChartAt I p).target)
@@ -297,7 +305,8 @@ private lemma integral_sq_le (p : M) {R t η : ℝ} (ht0 : 0 < t) (hη0 : 0 < η
   field_simp
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- The critical mass of the transplant `u` is at least `(1 - η) t ^ n` times that of `v`. -/
+/-- The critical mass of the transplant {lean}`u` is at least $`(1 - \eta) t^n` times that of
+{lean}`v`. -/
 private lemma le_integral_abs_rpow {R t η : ℝ} (p : M) (hn : 2 < finrank ℝ E)
     (hballt : ball (extChartAt I p p) R ⊆ (extChartAt I p).target)
     {v : EuclideanSpace ℝ (Fin (finrank ℝ E)) → ℝ} (hv : ContDiff ℝ ∞ v)
@@ -336,8 +345,9 @@ private lemma le_integral_abs_rpow {R t η : ℝ} (p : M) (hn : 2 < finrank ℝ 
   rw [hcv (fun z ↦ |v z| ^ criticalExponent (finrank ℝ E))]
   field_simp
 
-/-- The Yamabe numerator of the transplant `u` is controlled by the bounds on its Dirichlet energy
-and squared `L²` norm, where the scalar curvature is at most `S` on the support of `u`. -/
+/-- The Yamabe numerator of the transplant {lean}`u` is controlled by the bounds on its Dirichlet
+energy and squared $`L^2` norm, where the scalar curvature is at most {lean}`S` on the support of
+{lean}`u`. -/
 private lemma integral_numerator_le (p : M) {R t η a S J B : ℝ} {u : M → ℝ}
     (hn : 2 < finrank ℝ E) (ha : 0 ≤ a) (hS : 0 ≤ S) (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (huc : HasCompactSupport u)
@@ -390,8 +400,8 @@ private lemma integral_numerator_le (p : M) {R t η a S J B : ℝ} {u : M → �
     _ = t ^ (finrank ℝ E - 2) * ((1 + η) ^ 3 * (a * J) + S * (1 + η) * t ^ 2 * B) := by
         rw [htn]; ring
 
-/-- The `(2 / pₙ)`-th power of the critical mass is at least `(1 - η) ^ (2 / pₙ) t ^ (n - 2)` times
-that of `v`, using `(t ^ n) ^ (2 / pₙ) = t ^ (n - 2)`. -/
+/-- The $`(2 / p_n)`-th power of the critical mass is at least $`(1 - \eta)^{2 / p_n} t^{n - 2}`
+times that of $`v`, using $`(t^n)^{2 / p_n} = t^{n - 2}`. -/
 private lemma rpow_two_div_criticalExponent_le {n : ℕ} (hn : 2 < n) {η t D J : ℝ} (hη : η < 1)
     (ht0 : 0 < t) (hD : 0 < D) (hIP : (1 - η) * t ^ n * D ≤ J) :
     (1 - η) ^ (2 / criticalExponent n) * t ^ (n - 2) * D ^ (2 / criticalExponent n) ≤
@@ -410,9 +420,9 @@ private lemma rpow_two_div_criticalExponent_le {n : ℕ} (hn : 2 < n) {η t D J 
         rw [Real.mul_rpow (by positivity) hD.le, Real.mul_rpow hη1'.le (by positivity), htP]
     _ ≤ _ := Real.rpow_le_rpow (by positivity) hIP (by positivity)
 
-/-- A quotient estimate with distortion `η`: if `N ≤ t ^ m ((1 + η) ³ A + S (1 + η) t² B)` and
-`(1 - η) ^ q t ^ m D ^ q ≤ J ^ q`, then, using `t ≤ η`,
-`N / J ^ q ≤ ((1 + η) ³ A + S (1 + η) η² B) / ((1 - η) ^ q D ^ q)`. -/
+/-- A quotient estimate with distortion {lean}`η`: if
+$`N \le t^m ((1 + \eta)^3 A + S (1 + \eta) t^2 B)` and $`(1 - \eta)^q t^m D^q \le J^q`, then, using
+$`t \le \eta`, $`N / J^q \le ((1 + \eta)^3 A + S (1 + \eta) \eta^2 B) / ((1 - \eta)^q D^q)`. -/
 private theorem div_rpow_le_distortion_bound {m : ℕ} {q η t S A B D N J : ℝ} (hη1 : η < 1)
     (ht0 : 0 < t) (htη : t ≤ η) (hS : 0 ≤ S) (hA : 0 ≤ A) (hB : 0 ≤ B) (hD : 0 < D)
     (hnum : N ≤ t ^ m * ((1 + η) ^ 3 * A + S * (1 + η) * t ^ 2 * B))
@@ -429,9 +439,9 @@ private theorem div_rpow_le_distortion_bound {m : ℕ} {q η t S A B D N J : ℝ
         field_simp
     _ ≤ _ := by gcongr
 
-/-- The set of points whose rescaled coordinate `Ψ y = t⁻¹ • L (y - x)` lies in the support of a
-function supported in the unit ball is contained in a compact subset of the ball of radius `R`
-around `x`, as soon as `t ‖L⁻¹‖ < R`. -/
+/-- The set of points whose rescaled coordinate $`\Psi y = t^{-1} \cdot L (y - x)` lies in the
+support of a function supported in the unit ball is contained in a compact subset of the ball of
+radius {lean}`R` around {lean}`x`, as soon as $`t \|L^{-1}\| < R`. -/
 private theorem exists_isCompact_subset_ball_forall_mem_tsupport {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (L : X ≃L[ℝ] Y) (x : X) {t R : ℝ} (ht0 : 0 < t) (htR : t * ‖(L.symm : Y →L[ℝ] X)‖ < R)
@@ -443,9 +453,9 @@ private theorem exists_isCompact_subset_ball_forall_mem_tsupport {X Y : Type*}
   refine ⟨(fun z ↦ x + L.symm (t • z)) '' tsupport v, hvc.isCompact.image (by fun_prop),
     L.image_add_symm_smul_subset_ball x ht0.le htR hvsupp, fun y hy ↦ ⟨Ψ y, hy, (hΨ_eq y).symm⟩⟩
 
-/-- A continuous function of the rescaled coordinate `Ψ`, vanishing outside a set `T`, is
-integrable and supported in the ball of radius `R`, when the preimage of `T` under the continuous
-map `Ψ` lies in a compact subset of that ball. -/
+/-- A continuous function of the rescaled coordinate {lean}`Ψ`, vanishing outside a set {lean}`T`,
+is integrable and supported in the ball of radius {lean}`R`, when the preimage of {lean}`T` under
+the continuous map {lean}`Ψ` lies in a compact subset of that ball. -/
 private theorem integrable_comp_and_support_subset_ball {X Y : Type*} [NormedAddCommGroup X]
     [TopologicalSpace Y] [MeasurableSpace X] [OpensMeasurableSpace X]
     {μ : Measure X} [IsFiniteMeasureOnCompacts μ] {R : ℝ} {x : X} {Ψ : X → Y}
@@ -457,13 +467,14 @@ private theorem integrable_comp_and_support_subset_ball {X Y : Type*} [NormedAdd
     fun y hy ↦ hKR (hΨK y (by_contra fun h ↦ hy (hkz _ h)))⟩
 
 omit [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- **The transplanted test function.** Given orthonormal coordinates `L` at `p` (see
-`TauCeti.exists_equiv_map_addHaar_eq_smul_volume`), a Euclidean test function `v` supported in the
-unit ball and a scale `t` with `t ‖L⁻¹‖ < R`, the function `v (t⁻¹ • L (· - φ p))` transplants to a
-smooth nonnegative compactly supported function `u` on `M`, supported in `U`, with Dirichlet energy
-and squared `L²` norm at most `(1 + η) ³ t ^ (n - 2)` and `(1 + η) t ^ n` times those of `v`, and
-critical mass at least `(1 - η) t ^ n` times that of `v`, where the density and the metric are
-`η`-close to their values at `p` on the chart ball of radius `R`. -/
+/-- *The transplanted test function.* Given orthonormal coordinates {lean}`L` at {lean}`p` (see
+{name}`TauCeti.exists_equiv_map_addHaar_eq_smul_volume`), a Euclidean test function {lean}`v`
+supported in the unit ball and a scale {lean}`t` with $`t \|L^{-1}\| < R`, the function
+$`v(t^{-1} \cdot L(\cdot - \varphi(p)))` transplants to a smooth nonnegative compactly supported
+function $`u` on {lean}`M`, supported in {lean}`U`, with Dirichlet energy and squared $`L^2` norm at
+most $`(1 + \eta)^3 t^{n - 2}` and $`(1 + \eta) t^n` times those of {lean}`v`, and critical mass at
+least $`(1 - \eta) t^n` times that of {lean}`v`, where the density and the metric are
+{lean}`η`-close to their values at {lean}`p` on the chart ball of radius {lean}`R`. -/
 private lemma exists_transplant_bounds (p : M) {R t η : ℝ} {U : Set M} (hn : 2 < finrank ℝ E)
     (hη0 : 0 < η) (ht0 : 0 < t) (hρp : 0 < chartVolumeDensity (I := I) p p)
     (hballt : ball (extChartAt I p p) R ⊆ (extChartAt I p).target)
@@ -529,10 +540,11 @@ private lemma exists_transplant_bounds (p : M) {R t η : ℝ} {U : Set M} (hn : 
     le_integral_abs_rpow p hn hballt hv hu huc hu_symm (fun y hy ↦ (hρ y hy).1)
       hsb hcv⟩
 
-/-- **Test functions with Yamabe quotient below the sphere constant.** On a Riemannian manifold
-without boundary of dimension `n > 2`, every nonempty open set `U` contains the support of a
-nonnegative smooth compactly supported function `u` with positive critical mass
-`∫ |u| ^ pₙ dV > 0` and Yamabe quotient `Q_g(u) < Y(Sⁿ) + ε`, for any `ε > 0`. -/
+/-- *Test functions with Yamabe quotient below the sphere constant.* On a Riemannian manifold
+without boundary of dimension $`n > 2`, every nonempty open set {lean}`U` contains the support of a
+nonnegative smooth compactly supported function $`u` with positive critical mass
+$`\int |u|^{p_n}\, dV > 0` and Yamabe quotient $`Q_g(u) < Y(S^n) + \varepsilon`, for any
+$`\varepsilon > 0`. -/
 theorem exists_contMDiff_hasCompactSupport_yamabeQuotient_lt [I.Boundaryless]
     (hn : 2 < finrank ℝ E) {U : Set M} (hU : IsOpen U) (hUne : U.Nonempty) {ε : ℝ}
     (hε : 0 < ε) :
@@ -570,10 +582,10 @@ theorem exists_contMDiff_hasCompactSupport_yamabeQuotient_lt [I.Boundaryless]
     (mul_nonneg (conformalCoefficient_pos hn).le (integral_nonneg fun _ ↦ sq_nonneg _))
     (integral_nonneg fun _ ↦ sq_nonneg _) hD hnum hden).trans_lt hGη
 
-/-- **The Yamabe invariant is at most that of the sphere.** On a nonempty Riemannian manifold
-without boundary of dimension `n > 2`, a lower bound `c` for the Yamabe quotient of all
+/-- *The Yamabe invariant is at most that of the sphere.* On a nonempty Riemannian manifold
+without boundary of dimension $`n > 2`, a lower bound {lean}`c` for the Yamabe quotient of all
 nonnegative smooth compactly supported functions with positive critical mass satisfies
-`c ≤ Y(Sⁿ)`. -/
+$`c \le Y(S^n)`. -/
 theorem le_sphereYamabeConstant_of_forall_le_yamabeQuotient [I.Boundaryless] [Nonempty M]
     (hn : 2 < finrank ℝ E) {c : ℝ}
     (hc : ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ u → HasCompactSupport u → (∀ x, 0 ≤ u x) →

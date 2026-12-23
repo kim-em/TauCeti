@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Analysis.Polynomial.RootLocation
 
+set_option doc.verso true
+
 /-!
 # Irreducibility from a single root outside the open unit disc
 
-Let `f` be monic over a commutative semiring without zero divisors and let `φ : R →+* K` map
-its coefficients into a seminormed commutative domain. Suppose `f.map φ` splits and every
-divisor of `f.coeff 0` maps to an element of norm at least one.
+Let $`f` be monic over a commutative semiring without zero divisors and let a ring homomorphism
+$`\varphi` from $`R` to $`K` map its coefficients into a seminormed commutative domain. Suppose
+$`\operatorname{map}(\varphi, f)` splits and every divisor of $`\operatorname{coeff}(f, 0)` maps to
+an element of norm at least one.
 
-For every nonconstant monic factor `g` of `f`, the polynomial `g.map φ` also splits and its
-constant coefficient has norm at least one. Applying `Polynomial.Monic.exists_mem_roots_one_le_norm`
-to this mapped factor gives a root of `g.map φ` of norm at least one. Since multiplicities add,
-a single such root of `f.map φ`, counted with multiplicity, forces `f` to be irreducible.
+For every nonconstant monic factor $`g` of $`f`, the polynomial $`\operatorname{map}(\varphi, g)`
+also splits and its constant coefficient has norm at least one. Applying
+{name}`Polynomial.Monic.exists_mem_roots_one_le_norm` to this mapped factor gives a root of
+$`\operatorname{map}(\varphi, g)` of norm at least one. Since multiplicities add, a single such root
+of $`\operatorname{map}(\varphi, f)`, counted with multiplicity, forces $`f` to be irreducible.
 
 ## References
 
-* V. V. Prasolov, *Polynomials* (Russian edition, 2003), Chapter 2, §7.2, Theorem 7.2(a),
+* V. V. Prasolov, _Polynomials_ (Russian edition, 2003), Chapter 2, §7.2, Theorem 7.2(a),
   integral-factor argument, pp. 68–69.
 -/
 
@@ -29,14 +33,14 @@ public section
 
 namespace Polynomial
 
-/-- A monic polynomial `f` over a commutative semiring without zero divisors is irreducible if its
-image under a ring homomorphism `φ : R →+* K` into a seminormed commutative domain splits, every
-divisor of `f.coeff 0` in `R` maps to an element of norm at least one, and `f.map φ` has
-precisely one root of norm at least one, counted with multiplicity.
+/-- A monic polynomial {lean}`f` over a commutative semiring without zero divisors is irreducible if
+its image under a ring homomorphism {lean}`φ : R →+* K` into a seminormed commutative domain splits,
+every divisor of {lean}`f.coeff 0` in {lean}`R` maps to an element of norm at least one, and
+{lean}`f.map φ` has precisely one root of norm at least one, counted with multiplicity.
 
-The root-count hypothesis already implies `f ≠ 1`, and `hnorm` implies `f.coeff 0 ≠ 0`. In
-particular, this applies to degree-one polynomials, and counts repeated roots with their full
-multiplicity. -/
+The root-count hypothesis already implies $`f \ne 1`, and {lean}`hnorm` implies
+{lean}`f.coeff 0 ≠ 0`. In particular, this applies to degree-one polynomials, and counts repeated
+roots with their full multiplicity. -/
 theorem Monic.irreducible_of_card_filter_roots_map_one_le_norm_eq_one
     {R K : Type*} [CommSemiring R] [NoZeroDivisors R]
     [SeminormedCommRing K] [IsDomain K] {φ : R →+* K} {f : R[X]}

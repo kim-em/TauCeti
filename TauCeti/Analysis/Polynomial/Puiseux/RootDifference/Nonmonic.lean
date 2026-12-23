@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Puiseux.RootDifference.Basic
 public import TauCeti.RingTheory.Polynomial.Resultant.Normalization
 
+set_option doc.verso true
+
 /-!
 # Laurent unit forms of nonmonic root differences
 
@@ -91,7 +93,7 @@ private theorem eventually_discr_normalized_splitting_eq {d a c : ℕ}
 
 /-- Differences of nonmonic root branches are Laurent powers times analytic units when the
 leading coefficient and discriminant are centered powers times analytic units. The scaled
-roots `s i` must extend analytically and split the integral normalization off the hyperplane.
+roots {lean}`s i` must extend analytically and split the integral normalization off the hyperplane.
 Only the selected pair of original roots must satisfy the scaling identities, and they may
 have poles there. The exponent is constant in the parameters, and the unit is nonzero on a
 neighborhood including the hyperplane. -/

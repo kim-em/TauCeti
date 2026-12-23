@@ -17,41 +17,45 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier atoms
 
 This file records the spatial Fourier atom used by the positive-definite and Bochner APIs.
-It uses Mathlib's `2π` Fourier convention.
+It uses Mathlib's $`2\pi` Fourier convention.
 
 ## Main declarations
 
-* `TauCeti.fourierAtom`: the spatial atom `v ↦ exp (-2πi⟪v, q⟫)`.
-* `TauCeti.posSemidef_fourierAtom`: the subtraction kernel attached to a
+* {forward}`TauCeti.fourierAtom`: the spatial atom $`v \mapsto \exp(-2\pi i \langle v, q\rangle)`.
+* {forward}`TauCeti.posSemidef_fourierAtom`: the subtraction kernel attached to a
   Fourier atom is positive definite.
-* `TauCeti.continuous_fourierAtom`: Fourier atoms are continuous in the spatial variable.
-* `TauCeti.contDiff_fourierAtom`: Fourier atoms are smooth in the spatial variable.
-* `TauCeti.contDiff_uncurry_fourierAtom`: Fourier atoms are jointly smooth in the frequency and
-  the spatial variable.
-* `TauCeti.norm_iteratedFDeriv_fourierAtom_le`: the `k`-th derivative of the Fourier atom at
-  frequency `q` has norm at most `(2π ‖q‖) ^ k`.
-* `Real.norm_iteratedFDeriv_fourierChar_inner_le`: the same bound `(2π ‖η‖) ^ k` for the plane
-  wave `x ↦ 𝐞 ⟪x, η⟫ = TauCeti.fourierAtom (-η) x`.
-* `TauCeti.norm_iteratedFDeriv_one_sub_fourierAtom_le`: for `‖q‖ ≤ 1`, the derivatives of
-  `1 - fourierAtom q` at `v` are `O((1 + ‖v‖) ‖q‖)`.
-* `TauCeti.contDiff_tsum_smul_fourierAtom`: a series of Fourier atoms with coefficients decaying
-  faster than every power of the frequency is smooth.
-* `TauCeti.continuous_and_isPositiveDefiniteSub_fourierAtom`: the Fourier atom
-  `v ↦ fourierAtom v ξ` is continuous and positive definite.
-* `TauCeti.norm_fourierAtom`: Fourier atoms have unit norm.
-* `TauCeti.integrable_fourierAtom`: Fourier atoms are integrable against a finite measure.
-* `TauCeti.fourierAtom_add_left` and `TauCeti.fourierAtom_add_right`: a Fourier atom is an
-  additive character of each argument.
-* `TauCeti.fourierAtom_nsmul_right`: natural multiples of the spatial argument give powers.
-* `TauCeti.inner_eq_of_fourierAtom_eq`: atoms with phases in `(-1/2, 1/2)` agree only when
+* {forward}`TauCeti.continuous_fourierAtom`: Fourier atoms are continuous in the spatial variable.
+* {forward}`TauCeti.contDiff_fourierAtom`: Fourier atoms are smooth in the spatial variable.
+* {forward}`TauCeti.contDiff_uncurry_fourierAtom`: Fourier atoms are jointly smooth in the frequency
+  and the spatial variable.
+* {forward}`TauCeti.norm_iteratedFDeriv_fourierAtom_le`: the $`k`-th derivative of the Fourier atom
+  at frequency $`q` has norm at most $`(2\pi \|q\|)^k`.
+* {forward}`Real.norm_iteratedFDeriv_fourierChar_inner_le`: the same bound $`(2\pi \|\eta\|)^k` for
+  the plane wave
+  $`x \mapsto \mathbf{e}(\langle x, \eta\rangle) = \operatorname{fourierAtom}(-\eta)(x)`.
+* {forward}`TauCeti.norm_iteratedFDeriv_one_sub_fourierAtom_le`: for $`\|q\| \le 1`, the derivatives
+  of $`1 - \operatorname{fourierAtom}(q)` at $`v` are $`O((1 + \|v\|) \|q\|)`.
+* {forward}`TauCeti.contDiff_tsum_smul_fourierAtom`: a series of Fourier atoms with coefficients
+  decaying faster than every power of the frequency is smooth.
+* {forward}`TauCeti.continuous_and_isPositiveDefiniteSub_fourierAtom`: the Fourier atom
+  $`v \mapsto \operatorname{fourierAtom}(v, \xi)` is continuous and positive definite.
+* {forward}`TauCeti.norm_fourierAtom`: Fourier atoms have unit norm.
+* {forward}`TauCeti.integrable_fourierAtom`: Fourier atoms are integrable against a finite measure.
+* {forward}`TauCeti.fourierAtom_add_left` and {forward}`TauCeti.fourierAtom_add_right`: a Fourier
+  atom is an additive character of each argument.
+* {forward}`TauCeti.fourierAtom_nsmul_right`: natural multiples of the spatial argument give powers.
+* {forward}`TauCeti.inner_eq_of_fourierAtom_eq`: atoms with phases in $`(-1/2, 1/2)` agree only when
   the phases agree.
-* `TauCeti.fourierAtom_zero_left` and `TauCeti.fourierAtom_zero_right`: a Fourier atom is `1`
-  when either argument is `0`.
+* {forward}`TauCeti.fourierAtom_zero_left` and {forward}`TauCeti.fourierAtom_zero_right`: a Fourier
+  atom is $`1` when either argument is $`0`.
 -/
 
 public section
@@ -63,11 +67,11 @@ namespace TauCeti
 
 variable {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The Fourier atom at frequency `q`, using Mathlib's `2π` Fourier convention. -/
+/-- The Fourier atom at frequency {lean}`q`, using Mathlib's $`2\pi` Fourier convention. -/
 public noncomputable def fourierAtom (q : V) (v : V) : ℂ :=
   (Real.fourierChar (-(inner ℝ v q)) : ℂ)
 
-/-- The `Real.fourierChar` form of a Fourier atom. -/
+/-- The {name}`Real.fourierChar` form of a Fourier atom. -/
 theorem fourierAtom_eq_fourierChar (q : V) (v : V) :
     fourierAtom q v = (Real.fourierChar (-(inner ℝ v q)) : ℂ) :=
   by simp [fourierAtom]
@@ -92,15 +96,15 @@ inner product space. -/
 theorem fourierAtom_comm (q v : V) : fourierAtom q v = fourierAtom v q := by
   simp only [fourierAtom_eq_fourierChar, real_inner_comm]
 
-/-- A Fourier atom at the zero frequency is `1`.
+/-- A Fourier atom at the zero frequency is $`1`.
 
-Not a `@[simp]` lemma: `simp` already proves it through `fourierAtom_apply`, and the simpNF
-linter reports the tagged form as a duplicate. -/
+Not a {attr}`@[simp]` lemma: {tactic}`simp` already proves it through {name}`fourierAtom_apply`, and
+the simpNF linter reports the tagged form as a duplicate. -/
 theorem fourierAtom_zero_left (v : V) : fourierAtom (0 : V) v = 1 := by
   simp [fourierAtom]
 
-/-- A Fourier atom evaluated at the zero point is `1`. Not a `@[simp]` lemma, for the same
-reason as `fourierAtom_zero_left`. -/
+/-- A Fourier atom evaluated at the zero point is $`1`. Not a {attr}`@[simp]` lemma, for the same
+reason as {name}`fourierAtom_zero_left`. -/
 theorem fourierAtom_zero_right (q : V) : fourierAtom q (0 : V) = 1 := by
   simp [fourierAtom]
 
@@ -121,7 +125,7 @@ theorem fourierAtom_nsmul_right (q v : V) (k : ℕ) :
   | zero => rw [zero_nsmul, fourierAtom_zero_right, pow_zero]
   | succ k hk => rw [succ_nsmul, fourierAtom_add_right, hk, pow_succ]
 
-/-- Two Fourier atoms with phases in `(-1/2, 1/2)` agree only when the phases agree. -/
+/-- Two Fourier atoms with phases in $`(-1/2, 1/2)` agree only when the phases agree. -/
 theorem inner_eq_of_fourierAtom_eq {q r v : V}
     (hq : |inner ℝ v q| < 1 / 2) (hr : |inner ℝ v r| < 1 / 2)
     (h : fourierAtom q v = fourierAtom r v) : inner ℝ v q = inner ℝ v r := by
@@ -160,9 +164,9 @@ theorem posSemidef_fourierAtom (q : V) :
 
 /-- Fourier atoms take values on the unit circle.
 
-Not a `@[simp]` lemma: `simp` rewrites the atom through `fourierAtom_apply` first, and the
-simpNF linter reports the tagged form as unusable for the same reason as
-`fourierAtom_zero_left`. -/
+Not a {attr}`@[simp]` lemma: {tactic}`simp` rewrites the atom through {name}`fourierAtom_apply`
+first, and the simpNF linter reports the tagged form as unusable for the same reason as
+{name}`fourierAtom_zero_left`. -/
 theorem norm_fourierAtom (q v : V) : ‖fourierAtom q v‖ = 1 := by
   rw [fourierAtom_eq_fourierChar, Circle.norm_coe]
 
@@ -187,7 +191,8 @@ theorem contDiff_uncurry_fourierAtom : ContDiff ℝ n (Function.uncurry (fourier
 theorem contDiff_fourierAtom (q : W) : ContDiff ℝ n (fourierAtom q) :=
   contDiff_uncurry_fourierAtom.comp (contDiff_const.prodMk contDiff_id)
 
-/-- The `k`-th derivative of the Fourier atom at frequency `q` has norm at most `(2π ‖q‖) ^ k`. -/
+/-- The {lean}`k`-th derivative of the Fourier atom at frequency {lean}`q` has norm at most
+$`(2\pi \|q\|)^k`. -/
 theorem norm_iteratedFDeriv_fourierAtom_le (q v : W) (k : ℕ) :
     ‖iteratedFDeriv ℝ k (fourierAtom q) v‖ ≤ (2 * Real.pi * ‖q‖) ^ k := by
   -- The atom is `exp ∘ ℓ` for the real-linear phase `ℓ y = -2πi ⟪q, y⟫`.
@@ -214,9 +219,9 @@ theorem norm_iteratedFDeriv_fourierAtom_le (q v : W) (k : ℕ) :
   rw [hv, one_mul]
   gcongr
 
-/-- **Derivatives of a plane wave.** The derivative of order `k` of the plane wave
-`x ↦ 𝐞 ⟪x, η⟫ = exp(2πi ⟪x, η⟫)`, the Fourier atom of frequency `-η`, is bounded by `(2π ‖η‖) ^ k`
-at every point. -/
+/-- *Derivatives of a plane wave.* The derivative of order {lean}`k` of the plane wave
+$`x \mapsto \mathbf{e}(\langle x, \eta\rangle) = \exp(2\pi i \langle x, \eta\rangle)`, the Fourier
+atom of frequency $`-\eta`, is bounded by $`(2\pi \|\eta\|)^k` at every point. -/
 theorem _root_.Real.norm_iteratedFDeriv_fourierChar_inner_le (η : W) (k : ℕ) (x : W) :
     ‖iteratedFDeriv ℝ k (fun x : W ↦ (Real.fourierChar (inner ℝ x η) : ℂ)) x‖ ≤
       (2 * Real.pi * ‖η‖) ^ k := by
@@ -225,9 +230,10 @@ theorem _root_.Real.norm_iteratedFDeriv_fourierChar_inner_le (η : W) (k : ℕ) 
   rw [h, ← norm_neg η]
   exact norm_iteratedFDeriv_fourierAtom_le (-η) x k
 
-/-- For a frequency `q` of norm at most `1`, the `k`-th derivative of `1 - fourierAtom q` at `v`
-has norm at most `(2π) ^ (k + 1) (1 + ‖v‖) ‖q‖`: the atom is `1` at `q = 0`, uniformly on bounded
-sets of `v` together with all its derivatives. -/
+/-- For a frequency {lean}`q` of norm at most $`1`, the {lean}`k`-th derivative of
+{lean}`1 - fourierAtom q` at {lean}`v` has norm at most $`(2\pi)^{k + 1} (1 + \|v\|) \|q\|`: the
+atom is $`1` at $`q = 0`, uniformly on bounded sets of {lean}`v` together with all its derivatives.
+-/
 theorem norm_iteratedFDeriv_one_sub_fourierAtom_le {q : W} (hq : ‖q‖ ≤ 1) (v : W) (k : ℕ) :
     ‖iteratedFDeriv ℝ k (fun w ↦ 1 - fourierAtom q w) v‖ ≤
       (2 * Real.pi) ^ (k + 1) * (1 + ‖v‖) * ‖q‖ := by
@@ -266,8 +272,9 @@ theorem norm_iteratedFDeriv_one_sub_fourierAtom_le {q : W} (hq : ‖q‖ ≤ 1) 
       _ = _ := by ring
 
 open scoped ContDiff in
-/-- A series `v ↦ ∑ i, b i • fourierAtom (q i) v` of Fourier atoms is smooth when its coefficients
-decay faster than every power of the frequency: `∑ i, (1 + ‖q i‖) ^ k ‖b i‖ < ∞` for every `k`. -/
+/-- A series {lean}`fun v => ∑' i, b i • fourierAtom (q i) v` of Fourier atoms is smooth when its
+coefficients decay faster than every power of the frequency:
+$`\sum_i (1 + \|q(i)\|)^k \|b(i)\| < \infty` for every $`k`. -/
 theorem contDiff_tsum_smul_fourierAtom {ι : Type*} {b : ι → ℂ} {q : ι → W}
     (hb : ∀ k : ℕ, Summable fun i ↦ (1 + ‖q i‖) ^ k * ‖b i‖) :
     ContDiff ℝ ∞ fun v ↦ ∑' i, b i • fourierAtom (q i) v := by
@@ -287,9 +294,9 @@ theorem contDiff_tsum_smul_fourierAtom {ι : Type*} {b : ι → ℂ} {q : ι →
 
 end ContDiff
 
-/-- The Fourier atom `v ↦ fourierAtom v ξ` is continuous and positive definite: by symmetry of
-the real inner product it is the atom `fourierAtom ξ`, whose subtraction kernel is positive
-definite. -/
+/-- The Fourier atom $`v \mapsto \operatorname{fourierAtom}(v, \xi)` is continuous and positive
+definite: by symmetry of the real inner product it is the atom {lean}`fourierAtom ξ`, whose
+subtraction kernel is positive definite. -/
 theorem continuous_and_isPositiveDefiniteSub_fourierAtom (ξ : V) :
     Continuous (fun v => fourierAtom v ξ) ∧ IsPositiveDefiniteSub (fun v => fourierAtom v ξ) := by
   have h : (fun v => fourierAtom v ξ) = fourierAtom ξ :=

@@ -12,20 +12,25 @@ import Mathlib.Analysis.Polynomial.Order
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Algebra.Polynomial.Splits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commonly interlaced real polynomials
 
-The real roots of a real polynomial `p`, counted with multiplicity and listed in nonincreasing
-order, form the list `p.sortedRoots`; its entry of index `j` is the `(j + 1)`-st largest root.
+The real roots of a real polynomial $`p`, counted with multiplicity and listed in nonincreasing
+order, form the list {forward}`TauCeti.sortedRoots` of $`p`; its entry of index $`j` is the
+$`(j + 1)`-st largest root.
 
-A family `f : ι → ℝ[X]` is *commonly interlaced* (`TauCeti.CommonlyInterlaced`) when every member
-splits over `ℝ` and, for all members `f i`, `f i'` and every `j` with `j + 1 < natDegree (f i)`,
-the `(j + 2)`-nd largest root of `f i` is at most the `(j + 1)`-st largest root of `f i'`. For
-real-rooted polynomials of one degree `n`, this says that the largest roots of all members lie in
+A family $`f : \iota \to \mathbb{R}[X]` is _commonly interlaced_
+({forward}`TauCeti.CommonlyInterlaced`) when every member splits over $`\mathbb{R}` and, for all
+members $`f(i)`, $`f(i')` and every $`j` with $`j + 1 < \operatorname{natDegree}(f(i))`, the
+$`(j + 2)`-nd largest root of $`f(i)` is at most the $`(j + 1)`-st largest root of $`f(i')`. For
+real-rooted polynomials of one degree $`n`, this says that the largest roots of all members lie in
 one interval, the second largest roots in the next interval below it, and so on. Marcus, Spielman
-and Srivastava define common interlacing as the existence of one polynomial of degree `n - 1`
-interlacing every member, and remark that for real-rooted polynomials of degree `n` this is the
+and Srivastava define common interlacing as the existence of one polynomial of degree $`n - 1`
+interlacing every member, and remark that for real-rooted polynomials of degree $`n` this is the
 condition used here.
 
 The main result is their lemma on a single level of an interlacing family: if the members of a
@@ -37,14 +42,15 @@ Only the comparison of second largest roots with largest roots enters the proof.
 
 ## Main definitions
 
-* `Polynomial.sortedRoots`: the real roots of a real polynomial in nonincreasing order.
-* `TauCeti.CommonlyInterlaced`: a family of real-rooted polynomials with a common interlacing.
+* {forward}`Polynomial.sortedRoots`: the real roots of a real polynomial in nonincreasing order.
+* {forward}`TauCeti.CommonlyInterlaced`: a family of real-rooted polynomials with a common
+  interlacing.
 
 ## Main results
 
-* `TauCeti.exists_isRoot_le_of_commonlyInterlaced`: in a nonempty finite commonly interlaced
-  family with positive leading coefficients, some member has every root at most some root of the
-  sum of the family.
+* {forward}`TauCeti.exists_isRoot_le_of_commonlyInterlaced`: in a nonempty finite commonly
+  interlaced family with positive leading coefficients, some member has every root at most some root
+  of the sum of the family.
 
 ## References
 
@@ -60,33 +66,33 @@ open Finset
 namespace Polynomial
 
 /-- The real roots of a real polynomial, counted with multiplicity, in nonincreasing order: the
-entry of index `j` is the `(j + 1)`-st largest root. The zero polynomial has no roots in Mathlib's
+entry of index $`j` is the $`(j + 1)`-st largest root. The zero polynomial has no roots in Mathlib's
 convention, so its list is empty. -/
 noncomputable def sortedRoots (p : ℝ[X]) : List ℝ :=
   p.roots.sort (· ≥ ·)
 
 variable {p : ℝ[X]} {x : ℝ}
 
-/-- The sorted roots of `p` are its roots, as a multiset. -/
+/-- The sorted roots of {lean}`p` are its roots, as a multiset. -/
 @[simp]
 theorem coe_sortedRoots (p : ℝ[X]) : (p.sortedRoots : Multiset ℝ) = p.roots :=
   Multiset.sort_eq _ _
 
-/-- The sorted roots of `p` are its roots. -/
+/-- The sorted roots of {lean}`p` are its roots. -/
 @[simp]
 theorem mem_sortedRoots : x ∈ p.sortedRoots ↔ x ∈ p.roots :=
   Multiset.mem_sort _
 
-/-- `p.sortedRoots` lists every root of `p` as often as its multiplicity. -/
+/-- {lean}`p.sortedRoots` lists every root of {lean}`p` as often as its multiplicity. -/
 @[simp]
 theorem length_sortedRoots (p : ℝ[X]) : p.sortedRoots.length = p.roots.card :=
   Multiset.length_sort _
 
-/-- The sorted roots of `p` are in nonincreasing order. -/
+/-- The sorted roots of {lean}`p` are in nonincreasing order. -/
 theorem pairwise_sortedRoots (p : ℝ[X]) : p.sortedRoots.Pairwise (· ≥ ·) :=
   Multiset.pairwise_sort _ _
 
-/-- The sorted roots of `p` are the only nonincreasing list with the roots of `p` as its
+/-- The sorted roots of {lean}`p` are the only nonincreasing list with the roots of {lean}`p` as its
 multiset. -/
 theorem sortedRoots_eq_iff {l : List ℝ} :
     p.sortedRoots = l ↔ l.Pairwise (· ≥ ·) ∧ (l : Multiset ℝ) = p.roots := by
@@ -95,14 +101,14 @@ theorem sortedRoots_eq_iff {l : List ℝ} :
     (pairwise_sortedRoots p) hl ?_
   rw [← Multiset.coe_eq_coe, hlp, coe_sortedRoots]
 
-/-- Within range, each entry of `p.sortedRoots` is at most the one before it. -/
+/-- Within range, each entry of {lean}`p.sortedRoots` is at most the one before it. -/
 theorem sortedRoots_getD_succ_le_getD {j : ℕ} (hj : j + 1 < p.sortedRoots.length) :
     p.sortedRoots.getD (j + 1) 0 ≤ p.sortedRoots.getD j 0 := by
   simp only [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hj,
     List.getElem?_eq_getElem (Nat.lt_of_succ_lt hj), Option.getD_some]
   exact List.pairwise_iff_getElem.1 (pairwise_sortedRoots p) _ _ _ _ (Nat.lt_succ_self j)
 
-/-- Every root of `p` is at most the head of `p.sortedRoots`, its largest root. -/
+/-- Every root of {lean}`p` is at most the head of {lean}`p.sortedRoots`, its largest root. -/
 theorem le_sortedRoots_getD_zero (hx : x ∈ p.roots) : x ≤ p.sortedRoots.getD 0 0 := by
   rw [← mem_sortedRoots] at hx
   obtain ⟨a, l, hal⟩ := List.exists_cons_of_ne_nil (List.ne_nil_of_mem hx)
@@ -112,15 +118,15 @@ theorem le_sortedRoots_getD_zero (hx : x ∈ p.roots) : x ≤ p.sortedRoots.getD
   · exact le_rfl
   · exact List.rel_of_pairwise_cons hp hx
 
-/-- A polynomial with a root has its largest root `p.sortedRoots.getD 0 0` among its roots. -/
+/-- A polynomial with a root has its largest root {lean}`p.sortedRoots.getD 0 0` among its roots. -/
 theorem sortedRoots_getD_zero_mem_roots (hp : p.roots ≠ 0) : p.sortedRoots.getD 0 0 ∈ p.roots := by
   have hl : p.sortedRoots ≠ [] := fun h ↦ hp (by rw [← coe_sortedRoots, h, Multiset.coe_nil])
   obtain ⟨a, l, hal⟩ := List.exists_cons_of_ne_nil hl
   rw [← mem_sortedRoots, hal]
   simp
 
-/-- Once the largest root is removed, every remaining root of `p` is at most the second largest
-root `p.sortedRoots.getD 1 0`. -/
+/-- Once the largest root is removed, every remaining root of {lean}`p` is at most the second
+largest root {lean}`p.sortedRoots.getD 1 0`. -/
 theorem le_sortedRoots_getD_one_of_mem_erase (hx : x ∈ p.roots.erase (p.sortedRoots.getD 0 0)) :
     x ≤ p.sortedRoots.getD 1 0 := by
   rw [← coe_sortedRoots] at hx
@@ -142,11 +148,12 @@ namespace TauCeti
 
 open Polynomial
 
-/-- A family of real polynomials is *commonly interlaced* when every member splits over `ℝ` and,
-for all members `f i`, `f i'` and every `j` with `j + 1 < natDegree (f i)`, the `(j + 2)`-nd
-largest root of `f i` is at most the `(j + 1)`-st largest root of `f i'`. For real-rooted
-polynomials of one degree, this says that the `(j + 1)`-st largest roots of all members lie in
-an interval that lies above the `(j + 2)`-nd largest roots of all members. -/
+/-- A family of real polynomials is _commonly interlaced_ when every member splits over
+$`\mathbb{R}` and, for all members $`f(i)`, $`f(i')` and every $`j` with
+$`j + 1 < \operatorname{natDegree}(f(i))`, the $`(j + 2)`-nd largest root of $`f(i)` is at most the
+$`(j + 1)`-st largest root of $`f(i')`. For real-rooted polynomials of one degree, this says that
+the $`(j + 1)`-st largest roots of all members lie in an interval that lies above the $`(j + 2)`-nd
+largest roots of all members. -/
 def CommonlyInterlaced {ι : Type*} (f : ι → ℝ[X]) : Prop :=
   (∀ i, (f i).Splits) ∧
     ∀ i i' (j : ℕ), j + 1 < (f i).natDegree →
@@ -160,12 +167,12 @@ theorem commonlyInterlaced_iff : CommonlyInterlaced f ↔ (∀ i, (f i).Splits) 
       (f i).sortedRoots.getD (j + 1) 0 ≤ (f i').sortedRoots.getD j 0 :=
   Iff.rfl
 
-/-- Every member of a commonly interlaced family splits over `ℝ`. -/
+/-- Every member of a commonly interlaced family splits over $`\mathbb{R}`. -/
 theorem CommonlyInterlaced.splits (hf : CommonlyInterlaced f) (i : ι) : (f i).Splits :=
   hf.1 i
 
-/-- In a commonly interlaced family, the `(j + 2)`-nd largest root of one member is at most the
-`(j + 1)`-st largest root of every member. -/
+/-- In a commonly interlaced family, the $`(j + 2)`-nd largest root of one member is at most the
+$`(j + 1)`-st largest root of every member. -/
 theorem CommonlyInterlaced.sortedRoots_getD_succ_le (hf : CommonlyInterlaced f) {j : ℕ}
     (i i' : ι) (hj : j + 1 < (f i).natDegree) :
     (f i).sortedRoots.getD (j + 1) 0 ≤ (f i').sortedRoots.getD j 0 :=
@@ -185,7 +192,7 @@ theorem commonlyInterlaced_of_subsingleton [Subsingleton ι] (hf : ∀ i, (f i).
   exact sortedRoots_getD_succ_le_getD <| by
     rwa [length_sortedRoots, splits_iff_card_roots.1 (hf i)]
 
-/-- **One level of an interlacing family** (Marcus–Spielman–Srivastava, Lemma 4.2). If the
+/-- *One level of an interlacing family* (Marcus–Spielman–Srivastava, Lemma 4.2). If the
 members of a nonempty finite commonly interlaced family of real polynomials have positive leading
 coefficients, then some member has every root at most some root of the sum of the family. -/
 theorem exists_isRoot_le_of_commonlyInterlaced [Fintype ι] [Nonempty ι]

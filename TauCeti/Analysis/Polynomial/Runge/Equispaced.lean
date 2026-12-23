@@ -14,49 +14,59 @@ import Mathlib.Analysis.SumIntegralComparisons
 import TauCeti.Analysis.SpecialFunctions.Integrals.Log.Interval
 import TauCeti.Data.Nat.Choose.Central
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runge's phenomenon at equally spaced points
 
-Let `xⱼ = -1 + 2 j / n`, `0 ≤ j ≤ n`, be the `n + 1` equally spaced points of `[-1, 1]`
-(`TauCeti.equispacedNode`) and `ω = ∏ⱼ (X - xⱼ)` their node polynomial. Interpolating Runge's
-function `1 / (1 + 25 x ^ 2)` at these points errs at `x` by `ω(x) Im((ω(i / 5) (x - i / 5))⁻¹) / 5`
-(`TauCeti.rungeFunction_sub_eval_interpolate`), so its size near `1` is governed by the quotient of
-`|ω|` at the midpoint `1 - 1 / n` of the last gap and at `i / 5`. This file bounds both factors and
-shows that the error at `1 - 1 / n` grows at least like `(7 / 5) ^ n`.
+Let $`x_j = -1 + 2 j / n`, $`0 \le j \le n`, be the $`n + 1` equally spaced points of $`[-1, 1]`
+({name}`TauCeti.equispacedNode`) and $`\omega = \prod_j (X - x_j)` their node polynomial.
+Interpolating Runge's function $`1 / (1 + 25 x^2)` at these points errs at $`x` by
+$`\omega(x) \operatorname{Im}((\omega(i / 5) (x - i / 5))^{-1}) / 5`
+({name}`TauCeti.rungeFunction_sub_eval_interpolate`), so its size near $`1` is governed by the
+quotient of $`|\omega|` at the midpoint $`1 - 1 / n` of the last gap and at $`i / 5`. This file
+bounds both factors and shows that the error at $`1 - 1 / n` grows at least like $`(7 / 5)^n`.
 
-* At the midpoint, `|1 - 1 / n - xⱼ| = |2 (n - j) - 1| / n`, so
-  `|ω(1 - 1 / n)| = 1 · 3 ⋯ (2 n - 1) / n ^ (n + 1)`, which by `4 ^ n ≤ 2 n C(2 n, n)` and
-  `n ^ n ≤ n! e ^ n` is at least `(2 / e) ^ n / (2 n ^ 2)`.
-* Off the axis, `|ω(i c)| ^ 2 = ∏ⱼ (xⱼ ^ 2 + c ^ 2)`. The logarithm `ψ(t) = log (c ^ 2 + t ^ 2)` is
-  monotone on each side of `0`, so comparing each node with the gap next to it on the side away
-  from `0` bounds `∑ⱼ ψ(xⱼ)` by `n / 2` times `∫_{-1}^{1} ψ`, up to the two end values and the one
-  gap left over at `0`. With the antiderivative `x ψ(x) - 2 x + 2 c arctan (x / c)` this gives
-  `∏ⱼ (xⱼ ^ 2 + c ^ 2) ≤ (1 + c ^ 2) ^ 2 / c ^ 2 · exp (n K(c))` for
-  `K(c) = log (1 + c ^ 2) - 2 + 2 c arctan (1 / c)`.
+* At the midpoint, $`|1 - 1 / n - x_j| = |2 (n - j) - 1| / n`, so
+  $`|\omega(1 - 1 / n)| = 1 \cdot 3 \cdots (2 n - 1) / n^{n + 1}`, which by $`4^n \le 2 n C(2 n, n)`
+  and $`n^n \le n! e^n` is at least $`(2 / e)^n / (2 n^2)`.
+* Off the axis, $`|\omega(i c)|^2 = \prod_j (x_j^2 + c^2)`. The logarithm
+  $`\psi(t) = \log (c^2 + t^2)` is monotone on each side of $`0`, so comparing each node with the
+  gap next to it on the side away from $`0` bounds $`\sum_j \psi(x_j)` by $`n / 2` times
+  $`\int_{-1}^1 \psi`, up to the two end values and the one gap left over at $`0`. With the
+  antiderivative $`x \psi(x) - 2 x + 2 c \arctan (x / c)` this gives
+  $`\prod_j (x_j^2 + c^2) \le (1 + c^2)^2 / c^2 \cdot \exp (n K(c))` for
+  $`K(c) = \log (1 + c^2) - 2 + 2 c \arctan (1 / c)`.
 
-For `c = 1 / 5` the two bounds combine, through `exp ((2 / 5) arctan 5) < exp (π / 5) < 1.89`, into
-`(7 / 5) ^ n / (1352 n ^ 2) ≤ |ω(1 - 1 / n)| / (26 |ω(i / 5)|)`. The true exponential rate of the
-quotient is `(2 / e) exp (-(log (26 / 25) - 2 + (2 / 5) arctan 5) / 2) ≈ 1.4901`.
+For $`c = 1 / 5` the two bounds combine, through
+$`\exp ((2 / 5) \arctan 5) < \exp (\pi / 5) < 1.89`, into
+$`(7 / 5)^n / (1352 n^2) \le |\omega(1 - 1 / n)| / (26 |\omega(i / 5)|)`. The true exponential rate
+of the quotient is $`(2 / e) \exp (-(\log (26 / 25) - 2 + (2 / 5) \arctan 5) / 2) \approx 1.4901`.
 
-The nodes are symmetric about `0`, so `conj (ω(i / 5)) = ω(-i / 5) = (-1) ^ (n + 1) ω(i / 5)`:
-`ω(i / 5)` is real for odd `n` and purely imaginary for even `n`. In both cases
-`|Im (ω(i / 5) (x - i / 5))| ≥ |ω(i / 5)| / 5` at `x = 1 - 1 / n`, and with
-`x ^ 2 + 1 / 25 ≤ 26 / 25` the error is at least
-`|ω(1 - 1 / n)| / (26 |ω(i / 5)|) ≥ (7 / 5) ^ n / (1352 n ^ 2)`, which tends to infinity: the
-interpolants diverge near `1`.
+The nodes are symmetric about $`0`, so
+$`\overline{\omega(i / 5)} = \omega(-i / 5) = (-1)^{n + 1} \omega(i / 5)`: $`\omega(i / 5)` is real
+for odd $`n` and purely imaginary for even $`n`. In both cases
+$`|\operatorname{Im} (\omega(i / 5) (x - i / 5))| \ge |\omega(i / 5)| / 5` at $`x = 1 - 1 / n`, and
+with $`x^2 + 1 / 25 \le 26 / 25` the error is at least
+$`|\omega(1 - 1 / n)| / (26 |\omega(i / 5)|) \ge (7 / 5)^n / (1352 n^2)`, which tends to infinity:
+the interpolants diverge near $`1`.
 
 ## Main results
 
-* `TauCeti.two_div_exp_one_pow_div_le_prod_abs_sub_equispaced`: the lower bound at `1 - 1 / n`.
-* `TauCeti.prod_equispaced_sq_add_sq_le`: the upper bound for `∏ⱼ (xⱼ ^ 2 + c ^ 2)`, `c ≠ 0`.
-* `TauCeti.pow_div_le_prod_abs_sub_div_sqrt_prod_equispaced`: the combined bound for `c = 1 / 5`.
-* `TauCeti.pow_div_le_abs_rungeFunction_sub_interpolate_equispaced`: Runge's phenomenon, the
-  interpolation error of Runge's function at `1 - 1 / n` is at least `(7 / 5) ^ n / (1352 n ^ 2)`.
+* {forward}`TauCeti.two_div_exp_one_pow_div_le_prod_abs_sub_equispaced`: the lower bound at
+  $`1 - 1 / n`.
+* {forward}`TauCeti.prod_equispaced_sq_add_sq_le`: the upper bound for $`\prod_j (x_j^2 + c^2)`,
+  $`c \ne 0`.
+* {forward}`TauCeti.pow_div_le_prod_abs_sub_div_sqrt_prod_equispaced`: the combined bound for
+  $`c = 1 / 5`.
+* {forward}`TauCeti.pow_div_le_abs_rungeFunction_sub_interpolate_equispaced`: Runge's phenomenon,
+  the interpolation error of Runge's function at $`1 - 1 / n` is at least $`(7 / 5)^n / (1352 n^2)`.
 
 ## References
 
-* C. Runge, *Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten*,
+* C. Runge, _Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten_,
   Z. Math. Phys. 46 (1901), 224–243.
 * L. N. Trefethen and J. A. C. Weideman, *Two results on polynomial interpolation in equally
   spaced points*, J. Approx. Theory 65 (1991), 247–260.
@@ -69,9 +79,9 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- For `n ≥ 1`, at the midpoint `1 - 1 / n` of the last gap between the `n + 1` equally spaced
-points `-1 + 2 j / n` of `[-1, 1]`, their node polynomial has absolute value at least
-`(2 / e) ^ n / (2 n ^ 2)`. For `n = 0` the left side is `0`. -/
+/-- For $`n \ge 1`, at the midpoint $`1 - 1 / n` of the last gap between the $`n + 1` equally spaced
+points $`-1 + 2 j / n` of $`[-1, 1]`, their node polynomial has absolute value at least
+$`(2 / e)^n / (2 n^2)`. For $`n = 0` the left side is $`0`. -/
 theorem two_div_exp_one_pow_div_le_prod_abs_sub_equispaced (n : ℕ) :
     (2 / exp 1) ^ n / (2 * n ^ 2) ≤
       ∏ j ∈ range (n + 1), |1 - 1 / (n : ℝ) - equispacedNode n j| := by
@@ -113,8 +123,8 @@ theorem two_div_exp_one_pow_div_le_prod_abs_sub_equispaced (n : ℕ) :
     _ ≤ 2 * n * ((2 * n - 1)‼ : ℕ) * (exp 1 ^ n * n) := by gcongr
     _ = _ := by ring
 
-/-- Through the affine substitution `x = -1 + 2 u / n` taking `[0, n]` onto `[-1, 1]`,
-`∫₀ⁿ log ((-1 + 2 u / n) ^ 2 + c ^ 2) du = n (log (1 + c ^ 2) - 2 + 2 c arctan (1 / c))`. -/
+/-- Through the affine substitution $`x = -1 + 2 u / n` taking $`[0, n]` onto $`[-1, 1]`,
+$`\int_0^n \log ((-1 + 2 u / n)^2 + c^2) \, du = n (\log (1 + c^2) - 2 + 2 c \arctan (1 / c))`. -/
 private theorem integral_log_equispaced_sq_add_sq {n : ℕ} (hn : n ≠ 0) {c : ℝ} :
     ∫ u in (0 : ℝ)..n, log ((-1 + 2 * u / n) ^ 2 + c ^ 2) =
       n * (log (1 + c ^ 2) - 2 + 2 * c * arctan (1 / c)) := by
@@ -129,9 +139,9 @@ private theorem integral_log_equispaced_sq_add_sq {n : ℕ} (hn : n ≠ 0) {c : 
   norm_num [div_mul_cancel₀ (2 : ℝ) hn', arctan_neg, neg_div, add_comm (c ^ 2)]
   ring
 
-/-- The sum of `log (xⱼ ^ 2 + c ^ 2)` over the `n + 1` equally spaced points `xⱼ = -1 + 2 j / n`
-of `[-1, 1]` is at most `n / 2` times the integral of `log (x ^ 2 + c ^ 2)` over `[-1, 1]`, plus
-the two end values and the logarithm `-log (c ^ 2)` of the one gap at `0` left uncovered. -/
+/-- The sum of $`\log (x_j^2 + c^2)` over the $`n + 1` equally spaced points $`x_j = -1 + 2 j / n`
+of $`[-1, 1]` is at most $`n / 2` times the integral of $`\log (x^2 + c^2)` over $`[-1, 1]`, plus
+the two end values and the logarithm $`-\log (c^2)` of the one gap at $`0` left uncovered. -/
 private theorem sum_log_equispaced_sq_add_sq_le {n : ℕ} (hn : n ≠ 0) {c : ℝ} (hc : c ≠ 0) :
     ∑ j ∈ range (n + 1), log ((-1 + 2 * j / n : ℝ) ^ 2 + c ^ 2) ≤
       2 * log (1 + c ^ 2) - log (c ^ 2) +
@@ -185,11 +195,11 @@ private theorem sum_log_equispaced_sq_add_sq_le {n : ℕ} (hn : n ≠ 0) {c : �
   rw [hsplit, hend₀, hend₁]
   linarith
 
-/-- For `c ≠ 0`, the `n + 1` equally spaced points `xⱼ = -1 + 2 j / n` of `[-1, 1]` satisfy
-`∏ⱼ (xⱼ ^ 2 + c ^ 2) ≤ (1 + c ^ 2) ^ 2 / c ^ 2 · exp (n K)` with
-`K = log (1 + c ^ 2) - 2 + 2 c arctan (1 / c)`. The left side is the squared absolute value of
-their node polynomial at `i c`, and `n K` is `n / 2` times the integral of `log (x ^ 2 + c ^ 2)`
-over `[-1, 1]`. -/
+/-- For $`c \ne 0`, the $`n + 1` equally spaced points $`x_j = -1 + 2 j / n` of $`[-1, 1]` satisfy
+$`\prod_j (x_j^2 + c^2) \le (1 + c^2)^2 / c^2 \cdot \exp (n K)` with
+$`K = \log (1 + c^2) - 2 + 2 c \arctan (1 / c)`. The left side is the squared absolute value of
+their node polynomial at $`i c`, and $`n K` is $`n / 2` times the integral of $`\log (x^2 + c^2)`
+over $`[-1, 1]`. -/
 theorem prod_equispaced_sq_add_sq_le (n : ℕ) {c : ℝ} (hc : c ≠ 0) :
     ∏ j ∈ range (n + 1), (equispacedNode n j ^ 2 + c ^ 2) ≤
       (1 + c ^ 2) ^ 2 / c ^ 2 * exp (n * (log (1 + c ^ 2) - 2 + 2 * c * arctan (1 / c))) := by
@@ -210,9 +220,9 @@ theorem prod_equispaced_sq_add_sq_le (n : ℕ) {c : ℝ} (hc : c ≠ 0) :
       rw [exp_add, exp_sub, exp_log (by positivity), two_mul, exp_add, exp_log (by positivity)]
       ring
 
-/-- The exponential rate of the quotient for `c = 1 / 5` exceeds `7 / 5`:
-`7 / 5 · exp (K / 2) ≤ 2 / e` for `K = log (26 / 25) - 2 + (2 / 5) arctan 5`, because
-`exp ((2 / 5) arctan 5) < exp (π / 5) < 1.885`. -/
+/-- The exponential rate of the quotient for $`c = 1 / 5` exceeds $`7 / 5`:
+$`7 / 5 \cdot \exp (K / 2) \le 2 / e` for $`K = \log (26 / 25) - 2 + (2 / 5) \arctan 5`, because
+$`\exp ((2 / 5) \arctan 5) < \exp (\pi / 5) < 1.885`. -/
 private theorem seven_div_five_mul_exp_le :
     7 / 5 * exp ((log (26 / 25) - 2 + 2 / 5 * arctan 5) / 2) ≤ 2 / exp 1 := by
   set K := log (26 / 25) - 2 + 2 / 5 * arctan 5 with hK
@@ -233,11 +243,11 @@ private theorem seven_div_five_mul_exp_le :
   rw [le_div_iff₀ (exp_pos 1)]
   exact (pow_le_pow_iff_left₀ (by positivity) (by norm_num) two_ne_zero).mp hsq
 
-/-- For `n ≥ 1` and the `n + 1` equally spaced points `xⱼ = -1 + 2 j / n` of `[-1, 1]`,
-`(7 / 5) ^ n / (1352 n ^ 2) ≤ ∏ⱼ |1 - 1 / n - xⱼ| / (26 √(∏ⱼ (xⱼ ^ 2 + 1 / 25)))`; for `n = 0` the
-left side is `0`. The numerator is the absolute value of the node polynomial `ω` at `1 - 1 / n`
-and the square root is `|ω(i / 5)|`, so the right side bounds from below the error at `1 - 1 / n`
-of interpolating Runge's function at these points. -/
+/-- For $`n \ge 1` and the $`n + 1` equally spaced points $`x_j = -1 + 2 j / n` of $`[-1, 1]`,
+$`(7 / 5)^n / (1352 n^2) \le \prod_j |1 - 1 / n - x_j| / \left(26 \sqrt{\prod_j (x_j^2 + 1 / 25)}\right)`;
+for $`n = 0` the left side is $`0`. The numerator is the absolute value of the node polynomial
+$`\omega` at $`1 - 1 / n` and the square root is $`|\omega(i / 5)|`, so the right side bounds from
+below the error at $`1 - 1 / n` of interpolating Runge's function at these points. -/
 theorem pow_div_le_prod_abs_sub_div_sqrt_prod_equispaced (n : ℕ) :
     (7 / 5 : ℝ) ^ n / (1352 * n ^ 2) ≤
       (∏ j ∈ range (n + 1), |1 - 1 / (n : ℝ) - equispacedNode n j|) /
@@ -273,14 +283,15 @@ section Interpolation
 
 open Complex ComplexConjugate
 
-/-- For real `x`, `|x - i / 5| ^ 2 = x ^ 2 + 1 / 25`. -/
+/-- For real {lean}`x`, $`|x - i / 5|^2 = x^2 + 1 / 25`. -/
 private theorem normSq_ofReal_sub_I_div_five (x : ℝ) :
     normSq ((x : ℂ) - I / 5) = x ^ 2 + 1 / 25 := by
   rw [normSq_apply]
   simp only [sub_re, sub_im, ofReal_re, ofReal_im, div_ofNat_re, div_ofNat_im, I_re, I_im]
   ring
 
-/-- If `W` is real, or purely imaginary and `x ≥ 1 / 5`, then `|Im (W (x - i / 5))| ≥ |W| / 5`. -/
+/-- If {lean}`W` is real, or purely imaginary and $`x \ge 1 / 5`, then
+$`|\operatorname{Im} (W (x - i / 5))| \ge |W| / 5`. -/
 private theorem norm_div_five_le_abs_im_mul_sub {W : ℂ} {x : ℝ}
     (h : W.im = 0 ∨ W.re = 0 ∧ 1 / 5 ≤ x) : ‖W‖ / 5 ≤ |(W * (x - I / 5)).im| := by
   have him : (W * (x - I / 5)).im = W.im * x - W.re / 5 := by
@@ -295,9 +306,9 @@ private theorem norm_div_five_le_abs_im_mul_sub {W : ℂ} {x : ℝ}
     gcongr
     exact hx.trans (le_abs_self x)
 
-/-- The node polynomial `ω` of the `n + 1` equally spaced points, `n ≥ 1`, satisfies
-`conj (ω(i / 5)) = (-1) ^ (n + 1) ω(i / 5)`: the nodes are real and symmetric about `0`, so
-`conj (ω(i / 5)) = ω(-i / 5) = (-1) ^ (n + 1) ω(i / 5)`. -/
+/-- The node polynomial $`\omega` of the $`n + 1` equally spaced points, $`n \ge 1`, satisfies
+$`\overline{\omega(i / 5)} = (-1)^{n + 1} \omega(i / 5)`: the nodes are real and symmetric about
+$`0`, so $`\overline{\omega(i / 5)} = \omega(-i / 5) = (-1)^{n + 1} \omega(i / 5)`. -/
 private theorem conj_eval_nodal_equispacedNode {n : ℕ} (hn : n ≠ 0) :
     conj ((Lagrange.nodal (range (n + 1)) fun j ↦ (equispacedNode n j : ℂ)).eval (I / 5)) =
       (-1) ^ (n + 1) *
@@ -307,9 +318,9 @@ private theorem conj_eval_nodal_equispacedNode {n : ℕ} (hn : n ≠ 0) :
     ← Lagrange.eval_map_nodal]
   simp [conj_ofReal, map_ofNat, neg_div]
 
-/-- For `n ≥ 1` the value `W = ω(i / 5)` of the node polynomial of the `n + 1` equally spaced points
-satisfies `|W| / 5 ≤ |Im (W (1 - 1 / n - i / 5))|`: `W` is real for odd `n`, and purely imaginary
-for even `n`, where `1 - 1 / n ≥ 1 / 2`. -/
+/-- For $`n \ge 1` the value $`W = \omega(i / 5)` of the node polynomial of the $`n + 1` equally
+spaced points satisfies $`|W| / 5 \le |\operatorname{Im} (W (1 - 1 / n - i / 5))|`: $`W` is real for
+odd {lean}`n`, and purely imaginary for even {lean}`n`, where $`1 - 1 / n \ge 1 / 2`. -/
 private theorem norm_div_five_le_abs_im_eval_nodal_equispacedNode_mul {n : ℕ} (hn : 1 ≤ n) :
     ‖(Lagrange.nodal (range (n + 1)) fun j ↦ (equispacedNode n j : ℂ)).eval (I / 5)‖ / 5 ≤
       |((Lagrange.nodal (range (n + 1)) fun j ↦ (equispacedNode n j : ℂ)).eval (I / 5) *
@@ -331,8 +342,8 @@ private theorem norm_div_five_le_abs_im_eval_nodal_equispacedNode_mul {n : ℕ} 
     rw [ho.add_one.neg_one_pow, one_mul, conj_im] at h
     linarith
 
-/-- The squared modulus of the node polynomial of the `n + 1` equally spaced points at `i / 5` is
-`∏ⱼ (xⱼ ^ 2 + 1 / 25)`. -/
+/-- The squared modulus of the node polynomial of the $`n + 1` equally spaced points at $`i / 5` is
+$`\prod_j (x_j^2 + 1 / 25)`. -/
 private theorem normSq_eval_nodal_equispacedNode (n : ℕ) :
     normSq ((Lagrange.nodal (range (n + 1)) fun j ↦ (equispacedNode n j : ℂ)).eval (I / 5)) =
       ∏ j ∈ range (n + 1), (equispacedNode n j ^ 2 + 1 / 25) := by
@@ -340,10 +351,10 @@ private theorem normSq_eval_nodal_equispacedNode (n : ℕ) :
   refine prod_congr rfl fun j _ ↦ ?_
   rw [← normSq_neg, neg_sub, normSq_ofReal_sub_I_div_five]
 
-/-- Divergence of equally spaced interpolation for Runge's function: for `n ≥ 1`, at the midpoint
-`1 - 1 / n` of the last gap between the `n + 1` equally spaced points of `[-1, 1]`, the interpolant
-of `rungeFunction` at these points errs by at least `(7 / 5) ^ n / (1352 n ^ 2)`, which tends to
-infinity. -/
+/-- Divergence of equally spaced interpolation for Runge's function: for $`n \ge 1`, at the midpoint
+$`1 - 1 / n` of the last gap between the $`n + 1` equally spaced points of $`[-1, 1]`, the
+interpolant of {name}`rungeFunction` at these points errs by at least $`(7 / 5)^n / (1352 n^2)`,
+which tends to infinity. -/
 theorem pow_div_le_abs_rungeFunction_sub_interpolate_equispaced {n : ℕ} (hn : 1 ≤ n) :
     (7 / 5 : ℝ) ^ n / (1352 * n ^ 2) ≤
       |rungeFunction (1 - 1 / (n : ℝ)) -

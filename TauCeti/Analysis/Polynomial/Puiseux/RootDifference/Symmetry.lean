@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Analytic.Laurent.Conjugation
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Polynomial.Puiseux.RootPermutation
 
+set_option doc.verso true
+
 /-!
 # Global conjugation symmetry of nonmonic root differences
 
@@ -20,10 +22,10 @@ labels have equal integer difference exponents and conjugate units on the whole 
 including the exceptional hyperplane. The parameter involution need not fix base points.
 
 The branches and difference units come from
-`TauCeti.Polynomial.exists_analyticOnNhd_nonmonic_root_sub_eq_zpow_mul_unit`.
+{name}`TauCeti.Polynomial.exists_analyticOnNhd_nonmonic_root_sub_eq_zpow_mul_unit`.
 The conjugation permutation comes from the complete distinct punctured root labelling, by
-`TauCeti.Polynomial.existsUnique_root_conj_perm_of_powerSubstitution`;
-`AnalyticAt.laurent_eq_of_conj` identifies the difference exponents at paired parameters.
+{name}`TauCeti.Polynomial.existsUnique_root_conj_perm_of_powerSubstitution`;
+{name}`AnalyticAt.laurent_eq_of_conj` identifies the difference exponents at paired parameters.
 Cancellation away from the hyperplane and continuity extend unit symmetry across it.
 No condition on the constant coefficient is needed, and individual branches may vanish
 identically or have poles.

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Puiseux.Multiplicity
 public import TauCeti.Analysis.Polynomial.RealRoots.Descent
 
+set_option doc.verso true
+
 /-!
 # Real roots on the exceptional hyperplane of a Puiseux splitting
 

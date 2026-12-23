@@ -6,36 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PositiveDefinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of positive-definite functions
 
-This file adds the pullback API for `TauCeti.IsPositiveDefinite`, the positive-definite
+This file adds the pullback API for {name}`TauCeti.IsPositiveDefinite`, the positive-definite
 function predicate on an involutive additive monoid. A star-preserving additive homomorphism
-`φ : N → M` pulls a positive-definite function `F : M → ℂ` back to the positive-definite
-function `F ∘ φ : N → ℂ`; if `φ` is surjective, positive-definiteness can also be descended
-from the pullback.
+$`\varphi : N \to M` pulls a positive-definite function $`F : M \to \mathbb{C}` back to the
+positive-definite function $`F \circ \varphi : N \to \mathbb{C}`; if $`\varphi` is surjective,
+positive-definiteness can also be descended from the pullback.
 
 ## Main declarations
 
-* `TauCeti.IsPositiveDefinite.comp`: positive-definiteness is preserved by precomposition with
-  any star-preserving additive homomorphism, stated using Mathlib's homomorphism classes.
-* `TauCeti.IsPositiveDefinite.comp_addMonoidHom`: the same statement for an explicit
-  `AddMonoidHom` plus a star-preservation hypothesis.
-* `TauCeti.IsPositiveDefinite.comp_smul`: rescaling the argument by a scalar preserves
+* {forward}`TauCeti.IsPositiveDefinite.comp`: positive-definiteness is preserved by precomposition
+  with any star-preserving additive homomorphism, stated using Mathlib's homomorphism classes.
+* {forward}`TauCeti.IsPositiveDefinite.comp_addMonoidHom`: the same statement for an explicit
+  {name}`AddMonoidHom` plus a star-preservation hypothesis.
+* {forward}`TauCeti.IsPositiveDefinite.comp_smul`: rescaling the argument by a scalar preserves
   positive-definiteness when the involution is negation.
-* `TauCeti.IsPositiveDefinite.of_comp_surjective` and
-  `TauCeti.IsPositiveDefinite.comp_iff_of_surjective`: descent and equivalence for surjective
-  star-preserving additive homomorphisms.
-* `TauCeti.IsPositiveDefinite.comp_addEquiv_iff`: invariance under a star-preserving additive
-  equivalence.
-* `TauCeti.IsPositiveDefinite.comp_fst`, `TauCeti.IsPositiveDefinite.comp_snd`, and
-  `TauCeti.IsPositiveDefinite.mul_comp_fst_snd`: the projection pullbacks and their pointwise
-  product on a product monoid.
+* {forward}`TauCeti.IsPositiveDefinite.of_comp_surjective` and
+  {forward}`TauCeti.IsPositiveDefinite.comp_iff_of_surjective`: descent and equivalence for
+  surjective star-preserving additive homomorphisms.
+* {forward}`TauCeti.IsPositiveDefinite.comp_addEquiv_iff`: invariance under a star-preserving
+  additive equivalence.
+* {forward}`TauCeti.IsPositiveDefinite.comp_fst`, {forward}`TauCeti.IsPositiveDefinite.comp_snd`,
+  and {forward}`TauCeti.IsPositiveDefinite.mul_comp_fst_snd`: the projection pullbacks and their
+  pointwise product on a product monoid.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100,
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100,
   1984), Chapter 3.
 -/
 
@@ -58,7 +61,7 @@ theorem comp {Φ : Type*} [FunLike Φ N M] [AddHomClass Φ N M] [StarHomClass Φ
   intro n c v
   simpa [map_add, map_star] using hF n c (fun i => φ (v i))
 
-/-- The explicit `AddMonoidHom` form of pullback: a star-preserving additive homomorphism
+/-- The explicit {name}`AddMonoidHom` form of pullback: a star-preserving additive homomorphism
 pulls back positive-definite functions to positive-definite functions. -/
 theorem comp_addMonoidHom (hF : IsPositiveDefinite F) (φ : N →+ M)
     (hstar : ∀ x : N, φ (star x) = star (φ x)) :
@@ -66,16 +69,16 @@ theorem comp_addMonoidHom (hF : IsPositiveDefinite F) (φ : N →+ M)
   intro n c v
   simpa [map_add, hstar] using hF n c (fun i => φ (v i))
 
-/-- Rescaling the argument by a scalar preserves positive-definiteness, whenever the involution
-on the domain is negation: if `F` is positive definite then so is `x ↦ F (r • x)`. -/
+/-- Rescaling the argument by a scalar preserves positive-definiteness, whenever the involution on
+the domain is negation: if {lean}`F` is positive definite then so is $`x \mapsto F (r \cdot x)`. -/
 theorem comp_smul {G : Type*} [AddGroup G] [StarAddMonoid G] {R : Type*} [DistribSMul R G]
     {F : G → ℂ} (hF : IsPositiveDefinite F) (hstar : ∀ x : G, star x = -x) (r : R) :
     IsPositiveDefinite fun x : G => F (r • x) :=
   hF.comp_addMonoidHom (DistribSMul.toAddMonoidHom G r) fun x => by simp [hstar, smul_neg]
 
-/-- Positive-definiteness descends along a surjective star-preserving additive homomorphism:
-if `F ∘ φ` is positive definite and every point of the codomain is in the range of `φ`, then
-`F` is positive definite. -/
+/-- Positive-definiteness descends along a surjective star-preserving additive homomorphism: if
+$`F \circ \varphi` is positive definite and every point of the codomain is in the range of
+{lean}`φ`, then {lean}`F` is positive definite. -/
 theorem of_comp_surjective {Φ : Type*} [FunLike Φ N M] [AddHomClass Φ N M]
     (φ : Φ) (hstar : ∀ x : N, φ (star x) = star (φ x))
     (hsurj : Function.Surjective φ) (hcomp : IsPositiveDefinite (fun x : N => F (φ x))) :
@@ -95,7 +98,7 @@ theorem comp_iff_of_surjective {Φ : Type*} [FunLike Φ N M] [AddHomClass Φ N M
     IsPositiveDefinite (fun x : N => F (φ x)) ↔ IsPositiveDefinite F :=
   ⟨of_comp_surjective φ (map_star φ) hsurj, fun hF => hF.comp φ⟩
 
-/-- The explicit `AddMonoidHom` form of the pullback equivalence for surjective maps. -/
+/-- The explicit {name}`AddMonoidHom` form of the pullback equivalence for surjective maps. -/
 theorem comp_addMonoidHom_iff_of_surjective (φ : N →+ M)
     (hstar : ∀ x : N, φ (star x) = star (φ x)) (hsurj : Function.Surjective φ) :
     IsPositiveDefinite (fun x : N => F (φ x)) ↔ IsPositiveDefinite F :=

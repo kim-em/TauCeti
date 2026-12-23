@@ -14,20 +14,24 @@ import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Basic
 import TauCeti.Topology.Algebra.Polynomial.Basic
 import TauCeti.Topology.Algebra.Polynomial.Root.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots at a puncture
 
-Let `F y` be polynomials over a proper algebraically closed normed field, such as `ℂ`, whose
-coefficients are continuous at a point `c`. If `F y` has degree exactly `d` near `c`, a root of
-`F y`, continuous on a punctured ball about `c` in a real normed space of dimension greater than
-one, converges at `c` to a root of `F c`
-(`TauCeti.Polynomial.exists_isRoot_tendsto_of_continuousOn`): near `c` the roots of `F y` lie close
-to the roots of `F c` (`Polynomial.eventually_rel_roots_norm_sub_lt`), so the root is bounded there,
-and the cluster set at `c` of a bounded root over the connected punctured balls is a single root
-of `F c` (`TauCeti.subsingleton_clusterSetOn_of_polynomial_root`). Taking these limits as values at
-`c` extends continuous roots on the punctured ball to continuous roots on the whole ball
-(`TauCeti.Polynomial.exists_continuousOn_isRoot_of_continuousOn`).
+Let $`F(y)` be polynomials over a proper algebraically closed normed field, such as $`\mathbb{C}`,
+whose coefficients are continuous at a point $`c`. If $`F(y)` has degree exactly $`d` near $`c`, a
+root of $`F(y)`, continuous on a punctured ball about $`c` in a real normed space of dimension
+greater than one, converges at $`c` to a root of $`F(c)`
+({forward}`TauCeti.Polynomial.exists_isRoot_tendsto_of_continuousOn`): near $`c` the roots of
+$`F(y)` lie close to the roots of $`F(c)` ({name}`Polynomial.eventually_rel_roots_norm_sub_lt`), so
+the root is bounded there, and the cluster set at $`c` of a bounded root over the connected
+punctured balls is a single root of $`F(c)`
+({name}`TauCeti.subsingleton_clusterSetOn_of_polynomial_root`). Taking these limits as values at
+$`c` extends continuous roots on the punctured ball to continuous roots on the whole ball
+({forward}`TauCeti.Polynomial.exists_continuousOn_isRoot_of_continuousOn`).
 -/
 
 public section
@@ -36,10 +40,11 @@ open Filter Metric Polynomial Set Topology
 
 namespace TauCeti.Polynomial
 
-/-- **A continuous root extends across a puncture.** Let `F y` be polynomials over a proper
-algebraically closed normed field, of degree `d` near `c`, a point of a real normed space of
-dimension greater than one, with coefficients continuous at `c`. A root `v` of `F`, continuous
-on a punctured ball about `c`, converges at `c` to a root of `F c`. -/
+/-- *A continuous root extends across a puncture.* Let $`F(y)` be polynomials over a proper
+algebraically closed normed field, of degree {lean}`d` near {lean}`c`, a point of a real normed
+space of dimension greater than one, with coefficients continuous at {lean}`c`. A root {lean}`v` of
+{lean}`F`, continuous on a punctured ball about {lean}`c`, converges at {lean}`c` to a root of
+{lean}`F c`. -/
 theorem exists_isRoot_tendsto_of_continuousOn {K E : Type*} [NormedField K] [IsAlgClosed K]
     [ProperSpace K] [NormedAddCommGroup E] [NormedSpace ℝ E] (hE : 1 < Module.rank ℝ E)
     {F : E → K[X]} {c : E} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun y => (F y).coeff i) c)
@@ -90,10 +95,11 @@ theorem exists_isRoot_tendsto_of_continuousOn {K E : Type*} [NormedField K] [IsA
   exact mem_singleton w
 
 
-/-- **Continuous roots extend continuously across a puncture.** Under the hypotheses of
-`TauCeti.Polynomial.exists_isRoot_tendsto_of_continuousOn`, roots `v_i` of `F` continuous on a
-punctured ball about `c` agree off `c` with roots `u_i` continuous on the whole ball, whose values
-at `c` are roots of `F c`: `u_i` takes at `c` the limit of `v_i`. -/
+/-- *Continuous roots extend continuously across a puncture.* Under the hypotheses of
+{name}`TauCeti.Polynomial.exists_isRoot_tendsto_of_continuousOn`, roots $`v_i` of {lean}`F`
+continuous on a punctured ball about {lean}`c` agree off {lean}`c` with roots $`u_i` continuous on
+the whole ball, whose values at {lean}`c` are roots of {lean}`F c`: $`u_i` takes at {lean}`c` the
+limit of $`v_i`. -/
 theorem exists_continuousOn_isRoot_of_continuousOn {K E : Type*} [NormedField K] [IsAlgClosed K]
     [ProperSpace K] [NormedAddCommGroup E] [NormedSpace ℝ E] (hE : 1 < Module.rank ℝ E)
     {F : E → K[X]} {c : E} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun y => (F y).coeff i) c)

@@ -8,20 +8,26 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.PDE.YangMills.GaugeIdentities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate calculus for Yang–Mills potentials
 
-For a potential on `EuclideanSpace ℝ ι` valued in a normed `ℝ`-algebra, this file defines
-`TauCeti.GeometricWaveEquations.partialDeriv`, `TauCeti.GeometricWaveEquations.ymCurvature`
-and `TauCeti.GeometricWaveEquations.covDeriv`. An example is the matrix algebra
-`Matrix (Fin r) (Fin r) ℂ`, whose skew-Hermitian part is the Lie algebra `𝔲(r)`.
+For a potential on {forward_lean}`EuclideanSpace ℝ ι` valued in a normed $`\mathbb{R}`-algebra, this
+file defines {forward}`TauCeti.GeometricWaveEquations.partialDeriv`,
+{forward}`TauCeti.GeometricWaveEquations.ymCurvature` and
+{forward}`TauCeti.GeometricWaveEquations.covDeriv`. An example is the matrix algebra
+{forward_lean}`Matrix (Fin r) (Fin r) ℂ`, whose skew-Hermitian part is the Lie algebra
+$`\mathfrak{u}(r)`.
 
-The Ricci identity `TauCeti.GeometricWaveEquations.covDeriv_covDeriv_sub_covDeriv_covDeriv`
-is obtained from `TauCeti.connectionCovariantDerivative_sub_connectionCovariantDerivative_swap`.
-Together with antisymmetry of the curvature, it gives the compatibility identity
-`TauCeti.GeometricWaveEquations.sum_covDeriv_sum_covDeriv_ymCurvature_eq_zero`:
-`∑_k D_k(∑_j D_jF_{jk}) = 0` for a potential of regularity at least `C³`.
+The Ricci identity {forward}`TauCeti.GeometricWaveEquations.covDeriv_covDeriv_sub_covDeriv_covDeriv`
+is obtained from
+{name}`TauCeti.connectionCovariantDerivative_sub_connectionCovariantDerivative_swap`. Together with
+antisymmetry of the curvature, it gives the compatibility identity
+{forward}`TauCeti.GeometricWaveEquations.sum_covDeriv_sum_covDeriv_ymCurvature_eq_zero`:
+$`\sum_k D_k\left(\sum_j D_j F_{jk}\right) = 0` for a potential of regularity at least $`C^3`.
 
 ## References
 
@@ -43,10 +49,10 @@ variable {ι : Type*} [DecidableEq ι]
 
 /-! ### Partial derivatives, curvature and covariant derivatives -/
 
-/-- Space `ℝ³`. -/
+/-- Space $`\mathbb{R}^3`. -/
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
-/-- The partial derivative `∂_jf` on `EuclideanSpace ℝ ι`. -/
+/-- The partial derivative $`\partial_j f` on {lean}`EuclideanSpace ℝ ι`. -/
 def partialDeriv {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] (j : ι)
     (f : EuclideanSpace ℝ ι → M) (x : EuclideanSpace ℝ ι) : M :=
   fderiv ℝ f x (EuclideanSpace.single j 1)
@@ -58,14 +64,14 @@ theorem partialDeriv_def {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] 
 
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [Fintype ι]
 
-/-- The magnetic part `F_{jk} = ∂_jA_k − ∂_kA_j + [A_j, A_k]` of the curvature of a potential
-on `EuclideanSpace ℝ ι` with values in a normed algebra. -/
+/-- The magnetic part $`F_{jk} = \partial_j A_k - \partial_k A_j + [A_j, A_k]` of the curvature of a
+potential on {lean}`EuclideanSpace ℝ ι` with values in a normed algebra. -/
 def ymCurvature (A : EuclideanSpace ℝ ι → ι → 𝔸) (x : EuclideanSpace ℝ ι) (j k : ι) : 𝔸 :=
   partialDeriv j (fun y ↦ A y k) x - partialDeriv k (fun y ↦ A y j) x +
     (A x j * A x k - A x k * A x j)
 
-/-- The covariant derivative `D_jB = ∂_jB + [A_j, B]` of a function `B` with values in a normed
-algebra. -/
+/-- The covariant derivative $`D_j B = \partial_j B + [A_j, B]` of a function {lean}`B` with values
+in a normed algebra. -/
 def covDeriv (A : EuclideanSpace ℝ ι → ι → 𝔸) (j : ι) (B : EuclideanSpace ℝ ι → 𝔸)
     (x : EuclideanSpace ℝ ι) : 𝔸 :=
   partialDeriv j B x + (A x j * B x - B x * A x j)
@@ -83,7 +89,7 @@ theorem covDeriv_def (A : EuclideanSpace ℝ ι → ι → 𝔸) (j : ι) (B : E
   (rfl)
 
 omit [Fintype ι] in
-/-- The curvature is antisymmetric: `F_{kj} = −F_{jk}`. -/
+/-- The curvature is antisymmetric: $`F_{kj} = -F_{jk}`. -/
 theorem ymCurvature_swap (A : EuclideanSpace ℝ ι → ι → 𝔸) (x : EuclideanSpace ℝ ι) (j k : ι) :
     ymCurvature A x k j = -ymCurvature A x j k := by
   simp only [ymCurvature_def]
@@ -99,7 +105,7 @@ omit [Fintype ι] in
   abel
 
 omit [Fintype ι] in
-/-- The covariant derivative of a finite sum of functions differentiable at `x` is the sum of
+/-- The covariant derivative of a finite sum of functions differentiable at {lean}`x` is the sum of
 their covariant derivatives. -/
 theorem covDeriv_sum [Finite ι] {κ : Type*} (s : Finset κ) (A : EuclideanSpace ℝ ι → ι → 𝔸) (j : ι)
     {B : κ → EuclideanSpace ℝ ι → 𝔸} {x : EuclideanSpace ℝ ι}
@@ -109,8 +115,8 @@ theorem covDeriv_sum [Finite ι] {κ : Type*} (s : Finset κ) (A : EuclideanSpac
   simp only [covDeriv_def, partialDeriv_def, fderiv_fun_sum hB, sum_apply,
     Finset.mul_sum, Finset.sum_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib]
 
-/-- The covariant derivative of a `C^n` function by a `C^m` potential is `C^m` when
-`m + 1 ≤ n`. -/
+/-- The covariant derivative of a $`C^n` function by a $`C^m` potential is $`C^m` when
+$`m + 1 \le n`. -/
 theorem _root_.ContDiffAt.covDeriv {m n : WithTop ℕ∞} {A : EuclideanSpace ℝ ι → ι → 𝔸}
     {B : EuclideanSpace ℝ ι → 𝔸} {x : EuclideanSpace ℝ ι} (hA : ContDiffAt ℝ m A x)
     (hB : ContDiffAt ℝ n B x) (hmn : m + 1 ≤ n) (j : ι) :
@@ -120,7 +126,7 @@ theorem _root_.ContDiffAt.covDeriv {m n : WithTop ℕ∞} {A : EuclideanSpace �
   exact ((hB.fderiv_right hmn).clm_apply contDiffAt_const).add
     ((hAj.mul hB').sub (hB'.mul hAj))
 
-/-- The curvature of a `C^n` potential is `C^m` when `m + 1 ≤ n`. -/
+/-- The curvature of a $`C^n` potential is $`C^m` when $`m + 1 \le n`. -/
 theorem _root_.ContDiffAt.ymCurvature {m n : WithTop ℕ∞} {A : EuclideanSpace ℝ ι → ι → 𝔸}
     {x : EuclideanSpace ℝ ι} (hA : ContDiffAt ℝ n A x) (hmn : m + 1 ≤ n) (j k : ι) :
     ContDiffAt ℝ m (fun y ↦ ymCurvature A y j k) x := by
@@ -140,7 +146,7 @@ theorem _root_.ContDiffAt.ymCurvature {m n : WithTop ℕ∞} {A : EuclideanSpace
 
 /-! ### The Ricci identity in coordinates -/
 
-/-- The one-form `v ↦ ∑ j, v_j A_j(y)` of a potential. -/
+/-- The one-form $`v \mapsto \sum_j v_j A_j(y)` of a potential. -/
 private def oneForm (A : EuclideanSpace ℝ ι → ι → 𝔸) (y : EuclideanSpace ℝ ι) :
     EuclideanSpace ℝ ι →L[ℝ] 𝔸 :=
   ∑ j, (EuclideanSpace.proj j : EuclideanSpace ℝ ι →L[ℝ] ℝ).smulRight (A y j)
@@ -181,8 +187,8 @@ private theorem ymCurvature_eq_connectionCurvature {A : EuclideanSpace ℝ ι �
   rw [connectionCurvature_apply, oneForm_apply_single, oneForm_apply_single, Ring.lie_def,
     ymCurvature_def, hpart, hpart]
 
-/-- **The Ricci identity** `D_jD_kB − D_kD_jB = [F_{jk}, B]`, for a potential differentiable at
-`x` and a function `B` that is `C²` at `x`. -/
+/-- *The Ricci identity* $`D_j D_k B - D_k D_j B = [F_{jk}, B]`, for a potential differentiable at
+{lean}`x` and a function {lean}`B` that is $`C^2` at {lean}`x`. -/
 theorem covDeriv_covDeriv_sub_covDeriv_covDeriv {n : WithTop ℕ∞} {A : EuclideanSpace ℝ ι → ι → 𝔸}
     {B : EuclideanSpace ℝ ι → 𝔸} {x : EuclideanSpace ℝ ι} (hA : DifferentiableAt ℝ A x)
     (hB : ContDiffAt ℝ n B x) (hn : 2 ≤ n) (j k : ι) :
@@ -195,8 +201,8 @@ theorem covDeriv_covDeriv_sub_covDeriv_covDeriv {n : WithTop ℕ∞} {A : Euclid
     Ring.lie_def] at h
   exact h
 
-/-- **The compatibility identity** `∑_k D_k(∑_j D_jF_{jk}) = 0` for a potential that is `C³` at
-`x`: the divergence of the Yang–Mills operator vanishes identically. -/
+/-- *The compatibility identity* $`\sum_k D_k\left(\sum_j D_j F_{jk}\right) = 0` for a potential
+that is $`C^3` at {lean}`x`: the divergence of the Yang–Mills operator vanishes identically. -/
 theorem sum_covDeriv_sum_covDeriv_ymCurvature_eq_zero {n : WithTop ℕ∞}
     {A : EuclideanSpace ℝ ι → ι → 𝔸}
     {x : EuclideanSpace ℝ ι} (hA : ContDiffAt ℝ n A x) (hn : 3 ≤ n) :

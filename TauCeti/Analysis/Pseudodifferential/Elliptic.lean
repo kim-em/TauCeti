@@ -11,48 +11,64 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic homogeneous symbols and their inverses
 
-A homogeneous symbol `a` of degree `m` is *elliptic* when its value `a (x, ξ)` is an invertible
-continuous linear map at every position `x` and every nonzero frequency `ξ`. Applied to the
+A homogeneous symbol $`a` of degree $`m` is _elliptic_ when its value $`a (x, \xi)` is an invertible
+continuous linear map at every position $`x` and every nonzero frequency $`\xi`. Applied to the
 principal term of a classical symbol, this is the ellipticity of a pseudodifferential operator,
 and the pointwise inverse of the principal term is the leading term of a parametrix.
 
 The file proves that this pointwise inverse is again a homogeneous symbol, of the opposite
 degree:
 
-* `TauCeti.HomogeneousSymbol.IsElliptic`: invertibility at every nonzero frequency; between
-  Banach spaces it is the same as bijectivity (`HomogeneousSymbol.isElliptic_iff_bijective`).
-* `TauCeti.HomogeneousSymbol.exists_isInvertible_and_norm_inverse_le_rpow`: invertibility at one
-  point `(x₀, ξ₀)` with `ξ₀ ≠ 0` persists, with `‖a (x, ξ)⁻¹‖ ≤ B ‖ξ‖^(-m)`, for `x` near `x₀` and
-  nonzero `ξ` in an open cone around `ξ₀`.
-* `TauCeti.HomogeneousSymbol.inverse`: for an elliptic `a` of degree `m` and a complete `V`, the
-  homogeneous symbol `(x, ξ) ↦ a (x, ξ)⁻¹` of degree `-m`. It is a two-sided inverse of `a` for
-  `HomogeneousSymbol.comp` (`inverse_comp`, `comp_inverse`) and the only one-sided inverse
-  (`eq_inverse_of_comp_eq_id_left`, `eq_inverse_of_comp_eq_id_right`).
-* `HomogeneousSymbol.spatialDeriv_inverse` and `HomogeneousSymbol.frequencyDeriv_inverse`: the
-  derivatives of the inverse are `-(a⁻¹ ∘ ∂a ∘ a⁻¹)`, the formula behind the derivative
-  estimates of inverse symbols.
-* `HomogeneousSymbol.isElliptic_adjoint_iff`: between Hilbert spaces, the pointwise adjoint of a
-  symbol is elliptic exactly when the symbol is.
-* `HomogeneousSymbol.isElliptic_ofSphere_iff`: the homogeneous extension `ofSphere m g` of a map
-  `g` from the unit sphere of frequencies is elliptic exactly when `g` is invertible there.
-* `HomogeneousSymbol.isElliptic_normRpow`: the powers `‖ξ‖ ^ m Id` of the frequency norm are
-  elliptic.
-* `HomogeneousSymbol.IsElliptic.compProdMap` and `HomogeneousSymbol.isElliptic_compProdMap_iff`:
+* {forward}`TauCeti.HomogeneousSymbol.IsElliptic`: invertibility at every nonzero frequency; between
+  Banach spaces it is the same as bijectivity
+  ({forward (full := TauCeti.HomogeneousSymbol.isElliptic_iff_bijective)}`HomogeneousSymbol.isElliptic_iff_bijective`).
+* {forward}`TauCeti.HomogeneousSymbol.exists_isInvertible_and_norm_inverse_le_rpow`: invertibility
+  at one point $`(x_0, \xi_0)` with $`\xi_0 \ne 0` persists, with
+  $`\|a (x, \xi)^{-1}\| \le B \|\xi\|^{-m}`, for $`x` near $`x_0` and nonzero $`\xi` in an open cone
+  around $`\xi_0`.
+* {forward}`TauCeti.HomogeneousSymbol.inverse`: for an elliptic $`a` of degree $`m` and a complete
+  $`V`, the homogeneous symbol $`(x, \xi) \mapsto a (x, \xi)^{-1}` of degree $`-m`. It is a
+  two-sided inverse of $`a` for
+  {name (full := TauCeti.HomogeneousSymbol.comp)}`HomogeneousSymbol.comp`
+  ({forward (full := TauCeti.HomogeneousSymbol.inverse_comp)}`inverse_comp`,
+  {forward (full := TauCeti.HomogeneousSymbol.comp_inverse)}`comp_inverse`) and the only one-sided
+  inverse
+  ({forward (full := TauCeti.HomogeneousSymbol.eq_inverse_of_comp_eq_id_left)}`eq_inverse_of_comp_eq_id_left`,
+  {forward (full := TauCeti.HomogeneousSymbol.eq_inverse_of_comp_eq_id_right)}`eq_inverse_of_comp_eq_id_right`).
+* {forward (full := TauCeti.HomogeneousSymbol.spatialDeriv_inverse)}`HomogeneousSymbol.spatialDeriv_inverse`
+  and
+  {forward (full := TauCeti.HomogeneousSymbol.frequencyDeriv_inverse)}`HomogeneousSymbol.frequencyDeriv_inverse`:
+  the derivatives of the inverse are $`-(a^{-1} \circ \partial a \circ a^{-1})`, the formula behind
+  the derivative estimates of inverse symbols.
+* {forward (full := TauCeti.HomogeneousSymbol.isElliptic_adjoint_iff)}`HomogeneousSymbol.isElliptic_adjoint_iff`:
+  between Hilbert spaces, the pointwise adjoint of a symbol is elliptic exactly when the symbol is.
+* {forward (full := TauCeti.HomogeneousSymbol.isElliptic_ofSphere_iff)}`HomogeneousSymbol.isElliptic_ofSphere_iff`:
+  the homogeneous extension $`\operatorname{ofSphere}(m, g)` of a map $`g` from the unit sphere of
+  frequencies is elliptic exactly when $`g` is invertible there.
+* {forward (full := TauCeti.HomogeneousSymbol.isElliptic_normRpow)}`HomogeneousSymbol.isElliptic_normRpow`:
+  the powers `‖ξ‖ ^ m Id` of the frequency norm are elliptic.
+* {forward (full := TauCeti.HomogeneousSymbol.IsElliptic.compProdMap)}`HomogeneousSymbol.IsElliptic.compProdMap`
+  and
+  {forward (full := TauCeti.HomogeneousSymbol.isElliptic_compProdMap_iff)}`HomogeneousSymbol.isElliptic_compProdMap_iff`:
   linear changes of variables preserve ellipticity, and invertible ones do not change it.
-* `HomogeneousSymbol.IsElliptic.finrank_eq`: when the frequency space is nontrivial, an elliptic
-  symbol identifies the two fibres, so they have the same dimension. On a trivial frequency space
-  every symbol is elliptic (`HomogeneousSymbol.isElliptic_of_subsingleton`), and no such
-  conclusion holds.
+* {forward (full := TauCeti.HomogeneousSymbol.IsElliptic.finrank_eq)}`HomogeneousSymbol.IsElliptic.finrank_eq`:
+  when the frequency space is nontrivial, an elliptic symbol identifies the two fibres, so they have
+  the same dimension. On a trivial frequency space every symbol is elliptic
+  ({forward (full := TauCeti.HomogeneousSymbol.isElliptic_of_subsingleton)}`HomogeneousSymbol.isElliptic_of_subsingleton`),
+  and no such conclusion holds.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.1)–(4.6).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -115,7 +131,7 @@ theorem isElliptic_castDegree_iff (h : m = m') {a : HomogeneousSymbol X E V W m}
     (a.castDegree h).IsElliptic ↔ a.IsElliptic := by
   simp only [isElliptic_iff, coefficient_castDegree]
 
-/-- A linear change of variables `(x, ξ) ↦ (P x, Q ξ)` preserves ellipticity. -/
+/-- A linear change of variables $`(x, \xi) \mapsto (P x, Q \xi)` preserves ellipticity. -/
 theorem IsElliptic.compProdMap {X' E' : Type*} [NormedAddCommGroup X'] [NormedSpace ℝ X']
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] {a : HomogeneousSymbol X E V W m}
     (ha : a.IsElliptic) (P : X' →L[ℝ] X) (Q : E' ≃L[ℝ] E) : (a.compProdMap P Q).IsElliptic :=
@@ -146,18 +162,19 @@ theorem IsElliptic.nonempty_continuousLinearEquiv [Nontrivial E]
   obtain ⟨e, -⟩ := ha 0 ξ hξ
   exact ⟨e⟩
 
-/-- **Ellipticity forces equal ranks.** Over a nontrivial frequency space, the fibres of an
-elliptic homogeneous symbol have the same dimension. The hypothesis `Nontrivial E` is needed:
+/-- *Ellipticity forces equal ranks.* Over a nontrivial frequency space, the fibres of an
+elliptic homogeneous symbol have the same dimension. The hypothesis {lean}`Nontrivial E` is needed:
 over the zero frequency space every symbol is elliptic
-(`HomogeneousSymbol.isElliptic_of_subsingleton`). -/
+({name}`HomogeneousSymbol.isElliptic_of_subsingleton`). -/
 theorem IsElliptic.finrank_eq [Nontrivial E] {a : HomogeneousSymbol X E V W m}
     (ha : a.IsElliptic) : Module.finrank ℂ V = Module.finrank ℂ W :=
   ha.nonempty_continuousLinearEquiv.some.toLinearEquiv.finrank_eq
 
 /-! ### Invertibility on conic neighbourhoods -/
 
-/-- Near `(x₀, ξ₀)` with `ξ₀ ≠ 0`, a homogeneous symbol read on the sphere of radius `‖ξ₀‖` is
-close to its value at `(x₀, ξ₀)`, on a neighbourhood of `x₀` times an open cone around `ξ₀`. -/
+/-- Near $`(x_0, \xi_0)` with $`\xi_0 \ne 0`, a homogeneous symbol read on the sphere of radius
+$`\|\xi_0\|` is close to its value at $`(x_0, \xi_0)`, on a neighbourhood of {lean}`x₀` times an
+open cone around {lean}`ξ₀`. -/
 private theorem exists_cone_norm_sub_lt (h : HomogeneousSymbol X E V W m) {x₀ : X} {ξ₀ : E}
     (hξ₀ : ξ₀ ≠ 0) {ε : ℝ} (hε : 0 < ε) :
     ∃ U ∈ 𝓝 x₀, ∃ Γ : Set E, IsOpen Γ ∧ ξ₀ ∈ Γ ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
@@ -194,10 +211,11 @@ private theorem exists_cone_norm_sub_lt (h : HomogeneousSymbol X E V W m) {x₀ 
     huv (Set.mk_mem_prod hx (interior_subset htξ))
   rwa [hν x ξ ht] at h'
 
-/-- **A homogeneous symbol invertible at a point is invertible on a conic neighbourhood.** If a
-homogeneous symbol `h` of degree `m` is invertible at `(x₀, ξ₀)` with `ξ₀ ≠ 0`, then for some
-neighbourhood `U` of `x₀`, some open cone `Γ` containing `ξ₀` and some constant `B`, the value
-`h(x, ξ)` is invertible with `‖h(x, ξ)⁻¹‖ ≤ B ‖ξ‖^(-m)` for all `x ∈ U` and nonzero `ξ ∈ Γ`. -/
+/-- *A homogeneous symbol invertible at a point is invertible on a conic neighbourhood.* If a
+homogeneous symbol {lean}`h` of degree {lean}`m` is invertible at $`(x_0, \xi_0)` with
+$`\xi_0 \ne 0`, then for some neighbourhood $`U` of {lean}`x₀`, some open cone $`\Gamma` containing
+{lean}`ξ₀` and some constant $`B`, the value $`h(x, \xi)` is invertible with
+$`\|h(x, \xi)^{-1}\| \le B \|\xi\|^{-m}` for all $`x \in U` and nonzero $`\xi \in \Gamma`. -/
 theorem exists_isInvertible_and_norm_inverse_le_rpow [CompleteSpace V]
     (h : HomogeneousSymbol X E V W m) {x₀ : X} {ξ₀ : E} (hξ₀ : ξ₀ ≠ 0)
     (ha : (h.coefficient (x₀, ξ₀)).IsInvertible) :
@@ -243,8 +261,8 @@ section Inverse
 
 variable [CompleteSpace V] (a : HomogeneousSymbol X E V W m) (ha : a.IsElliptic)
 
-/-- The inverse `(x, ξ) ↦ a (x, ξ)⁻¹` of an elliptic homogeneous symbol `a` of degree `m`, a
-homogeneous symbol of degree `-m`. -/
+/-- The inverse $`(x, \xi) \mapsto a (x, \xi)^{-1}` of an elliptic homogeneous symbol {lean}`a` of
+degree {lean}`m`, a homogeneous symbol of degree $`-m`. -/
 noncomputable def inverse (a : HomogeneousSymbol X E V W m) (ha : a.IsElliptic) :
     HomogeneousSymbol X E W V (-m) where
   coefficient p := (a.coefficient p).inverse
@@ -270,12 +288,12 @@ theorem coefficient_comp_coefficient_inverse {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     a.coefficient (x, ξ) ∘L (a.inverse ha).coefficient (x, ξ) = ContinuousLinearMap.id ℂ W :=
   (ha x ξ hξ).self_comp_inverse
 
-/-- The inverse is a left inverse for `HomogeneousSymbol.comp`. -/
+/-- The inverse is a left inverse for {name}`HomogeneousSymbol.comp`. -/
 @[simp]
 theorem inverse_comp : (a.inverse ha).comp a = (id X E V).castDegree (neg_add_cancel m).symm :=
   ext_of_ne_zero fun x ξ hξ ↦ by simp [(ha x ξ hξ).inverse_comp_self, hξ]
 
-/-- The inverse is a right inverse for `HomogeneousSymbol.comp`. -/
+/-- The inverse is a right inverse for {name}`HomogeneousSymbol.comp`. -/
 @[simp]
 theorem comp_inverse : a.comp (a.inverse ha) = (id X E W).castDegree (add_neg_cancel m).symm :=
   ext_of_ne_zero fun x ξ hξ ↦ by simp [(ha x ξ hξ).self_comp_inverse, hξ]
@@ -309,7 +327,7 @@ theorem inverse_inverse [CompleteSpace W] :
 /-! ### Derivatives of the inverse -/
 
 /-- The derivative of the inverse of an elliptic symbol: away from the zero frequency, the
-derivative of `a⁻¹` in the direction `q` is `-(a⁻¹ ∘ a' q ∘ a⁻¹)`. -/
+derivative of $`a^{-1}` in the direction {lean}`q` is $`-(a^{-1} \circ a' q \circ a^{-1})`. -/
 theorem fderiv_coefficient_inverse {p : X × E} (hp : p.2 ≠ 0) (q : X × E) :
     fderiv ℝ (a.inverse ha).coefficient p q =
       -((a.inverse ha).coefficient p ∘L (fderiv ℝ a.coefficient p q ∘L
@@ -325,7 +343,7 @@ theorem spatialDeriv_inverse (v : X) :
       fderiv_coefficient_inverse a ha (p := (x, ξ)) hξ]
 
 /-- The frequency derivative of the inverse of an elliptic symbol is `-(a⁻¹ ∘ ∂_ξa ∘ a⁻¹)`; its
-degree `-m + ((m - 1) + -m)` is transported to the degree `-m - 1` of the left side. -/
+degree $`-m + ((m - 1) + -m)` is transported to the degree $`-m - 1` of the left side. -/
 theorem frequencyDeriv_inverse (w : E) :
     (a.inverse ha).frequencyDeriv w =
       -((a.inverse ha).comp ((a.frequencyDeriv w).comp (a.inverse ha))).castDegree (by ring) :=
@@ -347,8 +365,8 @@ theorem isElliptic_adjoint_iff {V W : Type*} [NormedAddCommGroup V] [InnerProduc
 
 /-! ### Homogeneous extensions from the unit sphere -/
 
-/-- The homogeneous extension of `g` is elliptic exactly when `g` is invertible on the unit sphere
-of frequencies. -/
+/-- The homogeneous extension of {lean}`g` is elliptic exactly when {lean}`g` is invertible on the
+unit sphere of frequencies. -/
 theorem isElliptic_ofSphere_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {g : X × E → V →L[ℂ] W} (hg : ContDiffOn ℝ ∞ g {p | p.2 ≠ 0}) :
     (ofSphere m g hg).IsElliptic ↔ ∀ x ξ, ‖ξ‖ = 1 → (g (x, ξ)).IsInvertible := by

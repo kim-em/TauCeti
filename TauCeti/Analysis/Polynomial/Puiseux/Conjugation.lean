@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Conjugation
 public import TauCeti.Analysis.Polynomial.Puiseux.Extension
 
+set_option doc.verso true
+
 /-!
 # Conjugation of analytic branches across the distinguished hyperplane
 
@@ -24,13 +26,14 @@ a monic polynomial and only needs continuity on the full product. The given punc
 branches can be obtained after a power substitution; this theorem constructs their
 analytic extensions together with their conjugation action.
 
-The construction combines `exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C`
-with `TauCeti.existsUnique_root_conj_perm_of_subset_closure`, reusing the conjugation
+The construction combines
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C)}`exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C`
+with {name}`TauCeti.existsUnique_root_conj_perm_of_subset_closure`, reusing the conjugation
 permutation of a distinct root labelling and the analytic hyperplane extension.
 
 Fixed labels give real branches at every parameter fixed by the involution, including
 on the hyperplane. The converse requires distinctness and therefore is asserted only
-off the hyperplane by `TauCeti.root_conj_perm_apply_eq_self_iff_im_eq_zero`.
+off the hyperplane by {name}`TauCeti.root_conj_perm_apply_eq_self_iff_im_eq_zero`.
 
 ## References
 
@@ -47,8 +50,8 @@ namespace TauCeti.Polynomial
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   {U : Set V} {s : Set ℂ} {d : ℕ} {τ : V → V}
 
-/-- Extend a distinct punctured analytic splitting across `t = 0` together with its unique
-conjugation permutation. The branches may coincide at `t = 0`; neither distinctness nor
+/-- Extend a distinct punctured analytic splitting across $`t = 0` together with its unique
+conjugation permutation. The branches may coincide at $`t = 0`; neither distinctness nor
 separability is required there. Symmetry of the lower coefficients is enough to determine
 the action on all the extended branches. -/
 theorem exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C_conj

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.PositiveDefinite.AdditiveCharacter
 public import TauCeti.Analysis.Fourier.Pontryagin.Measure
 
+set_option doc.verso true
+
 /-!
 # Positive-definite transforms of measures on a Pontryagin dual
 

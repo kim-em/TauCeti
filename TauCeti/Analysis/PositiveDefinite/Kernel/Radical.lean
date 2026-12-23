@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Analysis.PositiveDefinite.Kernel.Finsupp
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of a positive-definite kernel Gram form
 
-This file records the next algebraic step in the GNS/Kolmogorov construction for a
-positive-definite kernel. The finitely supported Gram form from
-`TauCeti.Analysis.PositiveDefinite.Kernel.Finsupp` is bundled there as a sesquilinear form; here
-we define its radical, the submodule of finitely supported coefficient vectors that pair to zero
-with every vector. This is the submodule by which the free space is quotiented before completing.
+This file records the next algebraic step in the GNS/Kolmogorov construction for a positive-definite
+kernel. The finitely supported Gram form from
+{module}`TauCeti.Analysis.PositiveDefinite.Kernel.Finsupp` is bundled there as a sesquilinear form;
+here we define its radical, the submodule of finitely supported coefficient vectors that pair to
+zero with every vector. This is the submodule by which the free space is quotiented before
+completing.
 
 No Mathlib code is vendored; the proofs reuse Tau Ceti's finitely supported Gram form and
 sesquilinear-form bundle.
 
 ## Main declarations
 
-* `TauCeti.positiveDefiniteKernelFinsuppSesqFormKer`: the null submodule of the Gram form.
-* `TauCeti.mem_positiveDefiniteKernelFinsuppSesqFormKer`: membership means pairing to zero with
-  every finitely supported vector.
-* `TauCeti.positiveDefiniteKernelFinsuppForm_self_eq_zero_iff_mem_ker`: a positive-definite
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppSesqFormKer`: the null submodule of the Gram form.
+* {forward}`TauCeti.mem_positiveDefiniteKernelFinsuppSesqFormKer`: membership means pairing to zero
+  with every finitely supported vector.
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppForm_self_eq_zero_iff_mem_ker`: a positive-definite
   kernel has zero finitely supported Gram seminorm exactly on the null submodule.
-* `TauCeti.positiveDefiniteKernelFinsuppForm_eq_zero_of_mem_ker_left` and
-  `TauCeti.positiveDefiniteKernelFinsuppForm_eq_zero_of_mem_ker_right`: vectors in the
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppForm_eq_zero_of_mem_ker_left` and
+  {forward}`TauCeti.positiveDefiniteKernelFinsuppForm_eq_zero_of_mem_ker_right`: vectors in the
   null submodule pair to zero on the left and, for positive-definite kernels, on the right.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
 -/
 
@@ -50,7 +54,7 @@ variable {𝕜 : Type u} [RCLike 𝕜] {α : Type v} {K : α → α → 𝕜}
 
 /-- The radical, or null submodule, of the finitely supported Gram form attached to a kernel.
 
-This is the submodule by which the free space `α →₀ 𝕜` is quotiented in the algebraic
+This is the submodule by which the free space {lean}`α →₀ 𝕜` is quotiented in the algebraic
 GNS/Kolmogorov construction. It is defined as the kernel of the bundled sesquilinear form, so
 membership means pairing to zero with every finitely supported vector. -/
 noncomputable def positiveDefiniteKernelFinsuppSesqFormKer (K : α → α → 𝕜) : Submodule 𝕜 (α →₀ 𝕜) :=

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.SimpleRoots.Covering
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Analytic.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Central fibers of Laurent root factorizations
 
@@ -22,7 +24,7 @@ This applies to the divided monomial deformation of a Lazard evaluation: its cen
 is nonzero even when the ordinary fiber is nullified. It identifies all finite branch limits
 with that evaluation's root multiset, without assuming a root count or a matching at the
 center. Repeated limits and an empty family of branches are allowed. The scalar balance uses
-Mathlib’s `AnalyticAt.unique_eventuallyEq_zpow_smul_ne_zero`.
+Mathlib’s {name}`AnalyticAt.unique_eventuallyEq_zpow_smul_ne_zero`.
 
 ## References
 
@@ -41,8 +43,8 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
   {u : 𝕜 → 𝕜} {w : ι → 𝕜 → 𝕜}
 
 omit [Fintype ι] in
-/-- A pole branch `y ^ e * w` of negative exponent is cleared inside its linear factor, leaving the
-scalar `y ^ e` outside; the cleared factors `H i y` are analytic at the origin and take an
+/-- A pole branch $`y^e \cdot w` of negative exponent is cleared inside its linear factor, leaving
+the scalar $`y^e` outside; the cleared factors $`H(i, y)` are analytic at the origin and take an
 explicit value there. -/
 private theorem exists_clearing (hw : ∀ i, AnalyticAt 𝕜 (w i) 0) :
     ∃ H : ι → 𝕜 → Polynomial 𝕜,
@@ -77,7 +79,8 @@ private theorem exists_clearing (hw : ∀ i, AnalyticAt 𝕜 (w i) 0) :
     · simpa [hi] using ((hid.fun_pow (-e i).toNat).fun_mul hconst).fun_sub (hw i)
     · simpa [hi] using hconst.fun_sub ((hid.fun_pow (e i).toNat).fun_mul (hw i))
 
-/-- Pulling the scalar powers `y ^ min (e i) 0` out of the factors of the Laurent factorization. -/
+/-- Pulling the scalar powers $`y^{\min(e(i), 0)}` out of the factors of the Laurent factorization.
+-/
 private theorem eventually_eq_C_mul_prod_clearing {H : ι → 𝕜 → Polynomial 𝕜}
     (hlin : ∀ i y, y ≠ 0 → X - C (y ^ e i * w i y) = C (y ^ min (e i) 0) * H i y)
     (hfac : ∀ᶠ y in 𝓝[≠] (0 : 𝕜),

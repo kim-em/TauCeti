@@ -10,37 +10,42 @@ public import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Basic.Complex.BigOperators
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runge's function and its interpolation error
 
-Runge's function is `f(x) = 1 / (1 + 25 x²)` (`TauCeti.rungeFunction`); the usual form
-`1 / (1 + x²)` on `[-5, 5]` is the same function after the substitution `x ↦ 5 x`. In Runge's
-example its interpolants at equally spaced points of `[-1, 1]` diverge near `±1`
-(`TauCeti.pow_div_le_abs_rungeFunction_sub_interpolate_equispaced`), while those at the Chebyshev
-points converge to it geometrically (`TauCeti.abs_rungeFunction_sub_interpolate_chebyshevRoot_le`).
+Runge's function is $`f(x) = 1 / (1 + 25 x^2)` ({forward}`TauCeti.rungeFunction`); the usual form
+$`1 / (1 + x^2)` on $`[-5, 5]` is the same function after the substitution $`x \mapsto 5 x`. In
+Runge's example its interpolants at equally spaced points of $`[-1, 1]` diverge near $`\pm1`
+({name (scope := "TauCeti.Analysis.Polynomial.Runge.Equispaced")}`TauCeti.pow_div_le_abs_rungeFunction_sub_interpolate_equispaced`),
+while those at the Chebyshev points converge to it geometrically
+({name (scope := "TauCeti.Analysis.Polynomial.Runge.Chebyshev")}`TauCeti.abs_rungeFunction_sub_interpolate_chebyshevRoot_le`).
 
-Both behaviours are read off an exact formula for the interpolation error. For real `t`,
-`f(t) = Im((t - i / 5)⁻¹) / 5`, so the real interpolant of `f` at real nodes is `1 / 5` times the
-imaginary part of the complex interpolant of the Cauchy kernel `t ↦ (t - i / 5)⁻¹`, whose error is
-known exactly (`Lagrange.X_sub_C_mul_interpolate_inv_sub`). With `ω` the node polynomial and
-`z = i / 5`, this gives `f(x) - p(x) = ω(x) Im((ω(z) (x - z))⁻¹) / 5`, and since
-`|x - z| ≥ 1 / 5`, the bound `|f(x) - p(x)| ≤ |ω(x)| / |ω(z)|`.
+Both behaviours are read off an exact formula for the interpolation error. For real $`t`,
+$`f(t) = \operatorname{Im}((t - i / 5)^{-1}) / 5`, so the real interpolant of $`f` at real nodes is
+$`1 / 5` times the imaginary part of the complex interpolant of the Cauchy kernel
+$`t \mapsto (t - i / 5)^{-1}`, whose error is known exactly
+({name}`Lagrange.X_sub_C_mul_interpolate_inv_sub`). With $`\omega` the node polynomial and
+$`z = i / 5`, this gives $`f(x) - p(x) = \omega(x) \operatorname{Im}((\omega(z) (x - z))^{-1}) / 5`,
+and since $`|x - z| \ge 1 / 5`, the bound $`|f(x) - p(x)| \le |\omega(x)| / |\omega(z)|`.
 
 ## Main declarations
 
-* `TauCeti.rungeFunction`: Runge's function `x ↦ 1 / (1 + 25 x²)`.
-* `TauCeti.rungeFunction_eq_im_inv`: `f(x) = Im((x - i / 5)⁻¹) / 5`.
-* `TauCeti.rungeFunction_sub_eval_interpolate`: the exact interpolation error of `f` at real
-  nodes distinct on `s`.
-* `TauCeti.abs_rungeFunction_sub_eval_interpolate_le`: the error at `x` is at most
-  `|ω(x)| / |ω(i / 5)|`.
+* {forward}`TauCeti.rungeFunction`: Runge's function $`x \mapsto 1 / (1 + 25 x^2)`.
+* {forward}`TauCeti.rungeFunction_eq_im_inv`: $`f(x) = \operatorname{Im}((x - i / 5)^{-1}) / 5`.
+* {forward}`TauCeti.rungeFunction_sub_eval_interpolate`: the exact interpolation error of $`f` at
+  real nodes distinct on $`s`.
+* {forward}`TauCeti.abs_rungeFunction_sub_eval_interpolate_le`: the error at $`x` is at most
+  $`|\omega(x)| / |\omega(i / 5)|`.
 
 ## References
 
-* C. Runge, *Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten*,
+* C. Runge, _Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten_,
   Z. Math. Phys. 46 (1901), 224–243.
-* S. Bossoney and M. Troyanov, *A direct approach to Hermite interpolation*, arXiv:2607.17998,
+* S. Bossoney and M. Troyanov, _A direct approach to Hermite interpolation_, arXiv:2607.17998,
   eqs. (4.3)–(4.4): the exact error of interpolating a Cauchy kernel.
 -/
 
@@ -52,16 +57,17 @@ namespace TauCeti
 
 open Complex Polynomial
 
-/-- Runge's function `x ↦ 1 / (1 + 25 x²)`, the function of Runge's example of polynomial
-interpolation on `[-1, 1]`. It has poles at `± i / 5`. -/
+/-- Runge's function $`x \mapsto 1 / (1 + 25 x^2)`, the function of Runge's example of polynomial
+interpolation on $`[-1, 1]`. It has poles at $`\pm i / 5`. -/
 def rungeFunction (x : ℝ) : ℝ :=
   1 / (1 + 25 * x ^ 2)
 
-/-- The defining formula of `rungeFunction`. -/
+/-- The defining formula of {name}`rungeFunction`. -/
 theorem rungeFunction_def (x : ℝ) : rungeFunction x = 1 / (1 + 25 * x ^ 2) :=
   (rfl)
 
-/-- Runge's function is `1 / 5` times the imaginary part of the Cauchy kernel `(x - i / 5)⁻¹`. -/
+/-- Runge's function is $`1 / 5` times the imaginary part of the Cauchy kernel $`(x - i / 5)^{-1}`.
+-/
 theorem rungeFunction_eq_im_inv (x : ℝ) : rungeFunction x = ((x - I / 5 : ℂ)⁻¹).im / 5 := by
   rw [rungeFunction_def, inv_im, normSq_apply]
   simp only [sub_re, sub_im, ofReal_re, ofReal_im, div_ofNat_re, div_ofNat_im, I_re, I_im]
@@ -70,8 +76,8 @@ theorem rungeFunction_eq_im_inv (x : ℝ) : rungeFunction x = ((x - I / 5 : ℂ)
 
 variable {ι : Type*} [DecidableEq ι] {s : Finset ι} {v : ι → ℝ}
 
-/-- The interpolant of Runge's function at real nodes `v i`, `i ∈ s`, is `1 / 5` times the
-imaginary part of the complex interpolant of the Cauchy kernel `t ↦ (t - i / 5)⁻¹`. -/
+/-- The interpolant of Runge's function at real nodes $`v(i)`, $`i \in s`, is $`1 / 5` times the
+imaginary part of the complex interpolant of the Cauchy kernel $`t \mapsto (t - i / 5)^{-1}`. -/
 theorem eval_interpolate_rungeFunction (x : ℝ) :
     (Lagrange.interpolate s v fun i ↦ rungeFunction (v i)).eval x =
       ((Lagrange.interpolate s (fun i ↦ (v i : ℂ)) fun i ↦ ((v i : ℂ) - I / 5)⁻¹).eval
@@ -84,9 +90,10 @@ theorem eval_interpolate_rungeFunction (x : ℝ) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   ring
 
-/-- The interpolation error of Runge's function `f` at real nodes `v i` distinct on `s`: with
-`ω = nodal s v` the node polynomial, `p` the interpolant and `z = i / 5`,
-`f(x) - p(x) = ω(x) Im((ω(z) (x - z))⁻¹) / 5`, where `ω(z)` is computed over `ℂ`. -/
+/-- The interpolation error of Runge's function $`f` at real nodes $`v(i)` distinct on {lean}`s`:
+with $`\omega = \operatorname{nodal}(s, v)` the node polynomial, $`p` the interpolant and
+$`z = i / 5`, $`f(x) - p(x) = \omega(x) \operatorname{Im}((\omega(z) (x - z))^{-1}) / 5`, where
+$`\omega(z)` is computed over $`\mathbb{C}`. -/
 theorem rungeFunction_sub_eval_interpolate (hv : Set.InjOn v s) (x : ℝ) :
     rungeFunction x - (Lagrange.interpolate s v fun i ↦ rungeFunction (v i)).eval x =
       (Lagrange.nodal s v).eval x *
@@ -110,9 +117,9 @@ theorem rungeFunction_sub_eval_interpolate (hv : Set.InjOn v s) (x : ℝ) :
   rw [eval_interpolate_rungeFunction, rungeFunction_eq_im_inv, hpC, sub_im, im_ofReal_mul]
   ring
 
-/-- The interpolation error of Runge's function at real nodes `v i` distinct on `s` is at most
-`|ω(x)| / |ω(i / 5)|`, where `ω = nodal s v` is the node polynomial and `ω(i / 5)` is computed
-over `ℂ`. -/
+/-- The interpolation error of Runge's function at real nodes $`v(i)` distinct on {lean}`s` is at
+most $`|\omega(x)| / |\omega(i / 5)|`, where $`\omega = \operatorname{nodal}(s, v)` is the node
+polynomial and $`\omega(i / 5)` is computed over $`\mathbb{C}`. -/
 theorem abs_rungeFunction_sub_eval_interpolate_le (hv : Set.InjOn v s) (x : ℝ) :
     |rungeFunction x - (Lagrange.interpolate s v fun i ↦ rungeFunction (v i)).eval x| ≤
       |(Lagrange.nodal s v).eval x| / ‖(Lagrange.nodal s fun i ↦ (v i : ℂ)).eval (I / 5)‖ := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.FactorOrder
 public import Mathlib.RingTheory.Polynomial.IntegralNormalization
 
+set_option doc.verso true
+
 /-!
 # Laurent forms of nonmonic polynomial roots
 
@@ -18,8 +20,8 @@ distinguished variable times analytic units, each original root is a Laurent pow
 analytic unit. The exponent is independent of the other parameters, so the possibility of a
 pole does not vary with them.
 
-The constant coefficient hypothesis is essential: for `y * X - x`, the rescaled root is `x`,
-which has no such unit form near `(0, 0)`. The theorem below extracts the Laurent forms from
+The constant coefficient hypothesis is essential: for $`y \cdot X - x`, the rescaled root is $`x`,
+which has no such unit form near $`(0, 0)`. The theorem below extracts the Laurent forms from
 an already supplied analytic splitting of the normalized family; it does not construct that
 splitting or the power substitution that produces it. Repeated roots are allowed.
 The leading coefficient is the coefficient at the fixed punctured-fiber degree; the degree
@@ -94,13 +96,13 @@ private theorem eventually_prod_normalized_roots_eq {d a c : ℕ} (hd : 0 < d)
     inter_subset_left hclosure
   exact Filter.mem_of_superset (hU.mem_nhds hpU) heqU
 
-/-- **Laurent unit forms of nonmonic roots.** Suppose the leading and constant coefficients
-of a family are centered powers times analytic units. Given an analytic
-extension `s` of the leading-coefficient multiples of a complete list `r` of roots, expressed
-by a splitting of the integral normalization off the hyperplane, each `r i` is locally
-`(y - y₀) ^ (m i - c) * w i`, where `m i` is natural and `w i` is an analytic unit.
+/-- *Laurent unit forms of nonmonic roots.* Suppose the leading and constant coefficients of a
+family are centered powers times analytic units. Given an analytic extension {lean}`s` of the
+leading-coefficient multiples of a complete list {lean}`r` of roots, expressed by a splitting of the
+integral normalization off the hyperplane, each $`r(i)` is locally
+$`(y - y_0)^{m(i) - c} \cdot w(i)`, where $`m(i)` is natural and $`w(i)` is an analytic unit.
 
-The exponent `c` is that of the leading coefficient. The Laurent equality holds off the
+The exponent {lean}`c` is that of the leading coefficient. The Laurent equality holds off the
 hyperplane, on one common neighborhood for every label. The units are nonzero on that
 neighborhood, including on the hyperplane. No analyticity of the original roots at a pole
 is assumed, and no simplicity assumption is imposed. -/

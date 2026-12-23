@@ -17,31 +17,37 @@ import Mathlib.Algebra.Polynomial.Degree.Operations
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Analysis.Normed.Ring.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A scale-invariant root bound for monic polynomials
 
-Let `p = Xᵈ + a_{d-1} X^{d-1} + ⋯ + a₀` be a monic polynomial over a normed field whose
-coefficients satisfy `‖aᵢ‖ ≤ c^(d - i)`. Then every root `z` of `p` satisfies `‖z‖ ≤ 2 c`
-(`Polynomial.IsRoot.norm_le_two_mul`). Unlike Cauchy's bound `‖z‖ < 1 + maxᵢ ‖aᵢ‖`
-(`Polynomial.IsRoot.norm_lt_cauchyBound`), this bound is homogeneous: replacing the roots `z` by
-`t z` multiplies `aᵢ` by `t^(d - i)`, and the bound by `‖t‖`. It is a form of Fujiwara's bound
-`‖z‖ ≤ 2 maxᵢ ‖aᵢ‖^(1 / (d - i))`, stated without fractional powers.
+Let $`p = X^d + a_{d-1} X^{d-1} + \cdots + a_0` be a monic polynomial over a normed field whose
+coefficients satisfy $`\|a_i\| \le c^{d - i}`. Then every root $`z` of $`p` satisfies
+$`\|z\| \le 2 c` ({forward}`Polynomial.IsRoot.norm_le_two_mul`). Unlike Cauchy's bound
+$`\|z\| < 1 + \max_i \|a_i\|` ({name}`Polynomial.IsRoot.norm_lt_cauchyBound`), this bound is
+homogeneous: replacing the roots $`z` by $`t z` multiplies $`a_i` by $`t^{d - i}`, and the bound by
+$`\|t\|`. It is a form of Fujiwara's bound $`\|z\| \le 2 \max_i \|a_i\|^{1 / (d - i)}`, stated
+without fractional powers.
 
-If `‖z‖ > 2 c`, then `‖aᵢ zⁱ‖ ≤ 2^-(d - i) ‖z‖ᵈ`, and these weights sum to less than one, which
-contradicts `zᵈ = -∑_{i < d} aᵢ zⁱ`.
+If $`\|z\| > 2 c`, then $`\|a_i z^i\| \le 2^{-(d - i)} \|z\|^d`, and these weights sum to less than
+one, which contradicts $`z^d = -\sum_{i < d} a_i z^i`.
 
-Cauchy's bound, read off a bound `B` on the coefficients, gives `‖z‖ < B + 1`
-(`Polynomial.IsRoot.norm_lt_add_one`). For the multiset `s` of roots of `∏_{a ∈ s} (X - a)`,
-whose coefficients are `± s.esymm k` (`Multiset.norm_coeff_prod_X_sub_C`), it bounds the elements
-of `s` by its elementary symmetric functions (`Multiset.norm_lt_add_one_of_norm_esymm_le`).
+Cauchy's bound, read off a bound $`B` on the coefficients, gives $`\|z\| < B + 1`
+({forward}`Polynomial.IsRoot.norm_lt_add_one`). For the multiset $`s` of roots of
+$`\prod_{a \in s} (X - a)`, whose coefficients are $`\pm \operatorname{esymm}(s, k)`
+({forward}`Multiset.norm_coeff_prod_X_sub_C`), it bounds the elements of $`s` by its elementary
+symmetric functions ({forward}`Multiset.norm_lt_add_one_of_norm_esymm_le`).
 
 The converse bound of the coefficients by the roots is
-`‖s.esymm k‖ ≤ (card s).choose k * M ^ k` for a multiset `s` of elements of norm at most `M`
-(`Multiset.norm_esymm_le`), and likewise the power sums satisfy
-`‖∑_{a ∈ s} aᵏ‖ ≤ card s * M ^ k` (`Multiset.norm_sum_map_pow_le`). The first bound starts from
-the triangle inequality `‖s.esymm k‖ ≤ (s.map norm).esymm k`
-(`Multiset.norm_esymm_le_esymm_map_norm`).
+$`\|\operatorname{esymm}(s, k)\| \le \binom{\operatorname{card} s}{k} \cdot M^k` for a multiset $`s`
+of elements of norm at most $`M` ({forward}`Multiset.norm_esymm_le`), and likewise the power sums
+satisfy $`\|\sum_{a \in s} a^k\| \le \operatorname{card} s \cdot M^k`
+({forward}`Multiset.norm_sum_map_pow_le`). The first bound starts from the triangle inequality
+$`\|\operatorname{esymm}(s, k)\| \le \operatorname{esymm}(\operatorname{map}(\|\cdot\|, s), k)`
+({name}`Multiset.norm_esymm_le_esymm_map_norm`).
 
 ## References
 
@@ -55,9 +61,9 @@ namespace Polynomial
 
 variable {K : Type*} [NormedField K]
 
-/-- **A Fujiwara-type root bound.** If the coefficients of a monic polynomial `p` of degree `d`
-satisfy `‖p.coeff i‖ ≤ c ^ (d - i)` for every `i < d`, then every root `z` of `p` satisfies
-`‖z‖ ≤ 2 * c`. -/
+/-- *A Fujiwara-type root bound.* If the coefficients of a monic polynomial {lean}`p` of degree $`d`
+satisfy $`\|\operatorname{coeff}(p, i)\| \le c^{d - i}` for every $`i < d`, then every root
+{lean}`z` of {lean}`p` satisfies $`\|z\| \le 2 \cdot c`. -/
 theorem IsRoot.norm_le_two_mul {p : K[X]} (hp : p.Monic) {c : ℝ}
     (hc : ∀ i < p.natDegree, ‖p.coeff i‖ ≤ c ^ (p.natDegree - i)) {z : K} (hz : p.IsRoot z) :
     ‖z‖ ≤ 2 * c := by
@@ -100,8 +106,8 @@ theorem IsRoot.norm_le_two_mul {p : K[X]} (hp : p.Monic) {c : ℝ}
   have := mul_lt_mul_of_pos_left hw (pow_pos hz₀ d)
   linarith
 
-/-- **Cauchy's bound.** If the coefficients below the top of a monic polynomial `p` have norm at
-most `B`, every root `z` of `p` satisfies `‖z‖ < B + 1`. -/
+/-- *Cauchy's bound.* If the coefficients below the top of a monic polynomial {lean}`p` have norm at
+most {lean}`B`, every root {lean}`z` of {lean}`p` satisfies $`\|z\| < B + 1`. -/
 theorem IsRoot.norm_lt_add_one {K : Type*} [NormedDivisionRing K] {p : K[X]} (hp : p.Monic) {B : ℝ}
     (hB : ∀ i < p.natDegree, ‖p.coeff i‖ ≤ B) {z : K} (hz : p.IsRoot z) : ‖z‖ < B + 1 := by
   -- a root forces positive degree, so `B ≥ ‖p.coeff 0‖ ≥ 0`
@@ -121,17 +127,18 @@ theorem IsRoot.norm_lt_add_one {K : Type*} [NormedDivisionRing K] {p : K[X]} (hp
 
 end Polynomial
 
-/-- The coefficients below the top of `∏_{a ∈ s} (X - a)` are, up to sign, the elementary symmetric
-functions of `s`: the coefficient of degree `i ≤ card s` has the norm of `e_(card s - i)(s)`. -/
+/-- The coefficients below the top of $`\prod_{a \in s} (X - a)` are, up to sign, the elementary
+symmetric functions of {lean}`s`: the coefficient of degree $`i \le \operatorname{card} s` has the
+norm of $`e_{\operatorname{card} s - i}(s)`. -/
 theorem Multiset.norm_coeff_prod_X_sub_C {K : Type*} [NormedField K] {s : Multiset K} {i : ℕ}
     (hi : i ≤ Multiset.card s) :
     ‖(s.map fun a ↦ Polynomial.X - Polynomial.C a).prod.coeff i‖ =
       ‖s.esymm (Multiset.card s - i)‖ := by
   rw [Multiset.prod_X_sub_C_coeff s hi, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
 
-/-- **Cauchy's bound for a multiset.** If the elementary symmetric functions of positive degree of
-a multiset `s` have norm at most `B`, every element of `s` has norm less than `B + 1`: it is a root
-of the monic polynomial `∏_{a ∈ s} (X - a)`. -/
+/-- *Cauchy's bound for a multiset.* If the elementary symmetric functions of positive degree of a
+multiset {lean}`s` have norm at most {lean}`B`, every element of {lean}`s` has norm less than
+$`B + 1`: it is a root of the monic polynomial $`\prod_{a \in s} (X - a)`. -/
 theorem Multiset.norm_lt_add_one_of_norm_esymm_le {K : Type*} [NormedField K] {s : Multiset K}
     {B : ℝ} (hB : ∀ j ∈ Finset.Icc 1 (Multiset.card s), ‖s.esymm j‖ ≤ B) {a : K} (ha : a ∈ s) :
     ‖a‖ < B + 1 := by
@@ -143,11 +150,13 @@ theorem Multiset.norm_lt_add_one_of_norm_esymm_le {K : Type*} [NormedField K] {s
   rw [Multiset.norm_coeff_prod_X_sub_C hi.le]
   exact hB _ (Finset.mem_Icc.2 ⟨by omega, by omega⟩)
 
-/-- **Elementary symmetric functions are bounded by the elements.** If every element of a
-multiset `s` has norm at most `M`, then `‖s.esymm k‖ ≤ (card s).choose k * M ^ k`. Since the
-coefficients of `∏_{a ∈ s} (X - a)` are `± s.esymm k`, this bounds the coefficients of a monic
-polynomial by its roots, converse to `Polynomial.IsRoot.norm_le_two_mul`. The argument is the
-one inside the proof of Mathlib's `Polynomial.coeff_le_of_roots_le`. -/
+/-- *Elementary symmetric functions are bounded by the elements.* If every element of a multiset
+{lean}`s` has norm at most {lean}`M`, then
+$`\|\operatorname{esymm}(s, k)\| \le \binom{\operatorname{card} s}{k} \cdot M^k`. Since the
+coefficients of $`\prod_{a \in s} (X - a)` are $`\pm \operatorname{esymm}(s, k)`, this bounds the
+coefficients of a monic polynomial by its roots, converse to
+{name}`Polynomial.IsRoot.norm_le_two_mul`. The argument is the one inside the proof of Mathlib's
+{name (scope := "Mathlib.Topology.Algebra.Polynomial")}`Polynomial.coeff_le_of_roots_le`. -/
 theorem Multiset.norm_esymm_le {K : Type*} [NormedField K] {s : Multiset K} {M : ℝ}
     (hM : ∀ a ∈ s, ‖a‖ ≤ M) (k : ℕ) :
     ‖s.esymm k‖ ≤ (Multiset.card s).choose k * M ^ k := by
@@ -163,9 +172,10 @@ theorem Multiset.norm_esymm_le {K : Type*} [NormedField K] {s : Multiset K} {M :
       _ = M ^ Multiset.card t := by rw [Multiset.map_const', Multiset.prod_replicate]
   · rw [Multiset.card_map, Multiset.card_powersetCard, nsmul_eq_mul]
 
-/-- **Power sums are bounded by the elements.** If every element of a multiset `s` has norm at most
-`M`, then the power sum `∑_{a ∈ s} aᵏ` has norm at most `card s * M ^ k`. This is the power-sum
-analogue of `Multiset.norm_esymm_le`. -/
+/-- *Power sums are bounded by the elements.* If every element of a multiset {lean}`s` has norm at
+most {lean}`M`, then the power sum $`\sum_{a \in s} a^k` has norm at most
+$`\operatorname{card} s \cdot M^k`. This is the power-sum analogue of
+{name}`Multiset.norm_esymm_le`. -/
 theorem Multiset.norm_sum_map_pow_le {α : Type*} [SeminormedRing α] [NormOneClass α]
     {s : Multiset α} {M : ℝ} (hM : ∀ a ∈ s, ‖a‖ ≤ M) (k : ℕ) :
     ‖(s.map (· ^ k)).sum‖ ≤ Multiset.card s * M ^ k := by

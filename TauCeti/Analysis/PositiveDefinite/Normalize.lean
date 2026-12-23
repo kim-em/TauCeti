@@ -6,35 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PositiveDefinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing positive-definite functions
 
 This file records the standard normalization step for positive-definite functions: if
-`F : M → ℂ` is positive definite and `F 0 ≠ 0`, then multiplying by the reciprocal of the
-nonnegative real number `(F 0).re` gives a positive-definite function whose value at the origin
-is `1`.
+$`F : M \to \mathbb{C}` is positive definite and $`F 0 \ne 0`, then multiplying by the reciprocal of
+the nonnegative real number $`\operatorname{Re}(F(0))` gives a positive-definite function whose
+value at the origin is $`1`.
 
 Normalized positive-definite functions are the convenient form for characteristic functions and for
 the Bochner and GNS/Kolmogorov constructions: after normalization, the general bound
-`‖F a‖ ≤ (F 0).re` becomes the familiar `‖F a‖ ≤ 1`.
+$`\|F(a)\| \le \operatorname{Re}(F(0))` becomes the familiar $`\|F a\| \le 1`.
 
 The file deliberately keeps the hypotheses unbundled. It proves lemmas about the explicit
 normalized function rather than introducing a new bundled predicate.
 
 ## Main declarations
 
-* `TauCeti.IsPositiveDefinite.normalize`: multiplying by `((F 0).re)⁻¹` preserves
-  positive-definiteness.
-* `TauCeti.IsPositiveDefinite.normalize_apply_zero`: the normalized function has value `1` at
-  the origin.
-* `TauCeti.IsPositiveDefinite.norm_normalize_apply_le_one_of_add_star_eq_zero` and
-  `TauCeti.IsPositiveDefinite.norm_normalize_apply_le_one_of_star_eq_neg`: normalized functions
-  are bounded by `1` on the usual group-like points.
+* {forward}`TauCeti.IsPositiveDefinite.normalize`: multiplying by $`(\operatorname{Re}(F(0)))^{-1}`
+  preserves positive-definiteness.
+* {forward}`TauCeti.IsPositiveDefinite.normalize_apply_zero`: the normalized function has value $`1`
+  at the origin.
+* {forward}`TauCeti.IsPositiveDefinite.norm_normalize_apply_le_one_of_add_star_eq_zero` and
+  {forward}`TauCeti.IsPositiveDefinite.norm_normalize_apply_le_one_of_star_eq_neg`: normalized
+  functions are bounded by $`1` on the usual group-like points.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
 -/
 
@@ -48,19 +51,19 @@ namespace IsPositiveDefinite
 
 variable {M : Type*} [AddMonoid M] [StarAddMonoid M] {F : M → ℂ}
 
-/-- The normalizing scalar `((F 0).re)⁻¹`, viewed as a complex number, is nonnegative. -/
+/-- The normalizing scalar {lean}`((F 0).re)⁻¹`, viewed as a complex number, is nonnegative. -/
 private theorem normalizeScalar_nonneg (hF : IsPositiveDefinite F) :
     0 ≤ (((F 0).re)⁻¹ : ℂ) := by
   exact inv_nonneg.mpr ((RCLike.ofReal_nonneg (K := ℂ)).mpr hF.map_zero_re_nonneg)
 
 /-- Multiplying a positive-definite function by the reciprocal of its real value at the origin
-preserves positive-definiteness. If `F 0 = 0` this gives the zero scaling; the separate
-`normalize_apply_zero` lemma below records the useful nonzero case. -/
+preserves positive-definiteness. If {lean}`F 0 = 0` this gives the zero scaling; the separate
+{forward}`normalize_apply_zero` lemma below records the useful nonzero case. -/
 theorem normalize (hF : IsPositiveDefinite F) :
     IsPositiveDefinite (fun x => (((F 0).re)⁻¹ : ℂ) * F x) :=
   hF.const_mul hF.normalizeScalar_nonneg
 
-/-- The normalized positive-definite function has value `1` at the origin. -/
+/-- The normalized positive-definite function has value $`1` at the origin. -/
 @[simp]
 theorem normalize_apply_zero (hF : IsPositiveDefinite F) (h0 : F 0 ≠ 0) :
     (((F 0).re)⁻¹ : ℂ) * F 0 = 1 := by
@@ -69,8 +72,9 @@ theorem normalize_apply_zero (hF : IsPositiveDefinite F) (h0 : F 0 ≠ 0) :
   norm_cast
   exact inv_mul_cancel₀ hpos.ne'
 
-/-- At points satisfying `a + star a = 0`, the normalized positive-definite function is bounded
-by `1`. When `F 0 = 0` the normalizing scalar is `0`, so the bound holds trivially. -/
+/-- At points satisfying {lean}`a + star a = 0`, the normalized positive-definite function is
+bounded by $`1`. When {lean}`F 0 = 0` the normalizing scalar is $`0`, so the bound holds trivially.
+-/
 theorem norm_normalize_apply_le_one_of_add_star_eq_zero (hF : IsPositiveDefinite F)
     (a : M) (ha : a + star a = 0) :
     ‖(((F 0).re)⁻¹ : ℂ) * F a‖ ≤ 1 := by
@@ -89,7 +93,7 @@ section Group
 
 variable {G : Type*} [AddGroup G] [StarAddMonoid G] {H : G → ℂ}
 
-/-- Under the negation involution, the normalized positive-definite function is bounded by `1` at
+/-- Under the negation involution, the normalized positive-definite function is bounded by $`1` at
 every point. -/
 theorem norm_normalize_apply_le_one_of_star_eq_neg (hH : IsPositiveDefinite H)
     (a : G) (hstar_a : star a = -a) :
@@ -97,7 +101,7 @@ theorem norm_normalize_apply_le_one_of_star_eq_neg (hH : IsPositiveDefinite H)
   hH.norm_normalize_apply_le_one_of_add_star_eq_zero a (by rw [hstar_a, add_neg_cancel])
 
 /-- If the involution is negation everywhere, the normalized positive-definite function is
-uniformly bounded by `1`. -/
+uniformly bounded by $`1`. -/
 theorem norm_normalize_apply_le_one_of_forall_star_eq_neg (hH : IsPositiveDefinite H)
     (hstar : ∀ a : G, star a = -a) (a : G) :
     ‖(((H 0).re)⁻¹ : ℂ) * H a‖ ≤ 1 :=

@@ -6,37 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-spatial Berg--Christensen--Ressel theorem
 
 When the spatial inner-product space in the Berg--Christensen--Ressel representation is the
-zero space `PUnit`, its Laplace--Fourier transform has no Fourier factor and is just a Laplace
+zero space {name}`PUnit`, its Laplace--Fourier transform has no Fourier factor and is just a Laplace
 transform.  This file makes that specialization precise at both the measure and theorem levels.
 
-The measurable equivalence `ℝ≥0 × PUnit ≃ᵐ ℝ≥0` identifies finite representing measures.  Under
-this equivalence, `TauCeti.RepresentsLaplaceFourier` for the function
-`(t, _) ↦ f t` is exactly `TauCeti.RepresentsLaplace` for `f`.  Consequently the bounded,
-continuous positive-definite condition in the BCR theorem is equivalent to complete monotonicity
-on the closed half-line.  Thus the zero-spatial case of BCR is precisely the
+The measurable equivalence
+$`\mathbb{R}_{\ge 0} \times \operatorname{PUnit} \simeq_{m} \mathbb{R}_{\ge 0}` identifies finite
+representing measures. Under this equivalence, {name}`TauCeti.RepresentsLaplaceFourier` for the
+function $`(t, \_) \mapsto f(t)` is exactly {name}`TauCeti.RepresentsLaplace` for $`f`. Consequently
+the bounded, continuous positive-definite condition in the BCR theorem is equivalent to complete
+monotonicity on the closed half-line. Thus the zero-spatial case of BCR is precisely the
 Hausdorff--Bernstein--Widder theorem, including uniqueness of the representing measure.
 
 ## Main declarations
 
-* `TauCeti.laplaceFourierTransform_map_prodPUnit_symm`: transporting a measure from `ℝ≥0` to
-  `ℝ≥0 × PUnit` turns its Laplace--Fourier transform into its Laplace transform.
-* `TauCeti.representsLaplaceFourier_map_prodPUnit_symm_iff`: the corresponding equivalence of
-  representation predicates.
-* `TauCeti.bcr_zero_spatial_iff_hausdorff_bernstein_widder`: the BCR hypotheses with zero spatial
-  variable are equivalent to complete monotonicity.
-* `TauCeti.eq_map_prodPUnit_symm_bernsteinMeasure`: the unique BCR representing measure in the
-  zero-spatial case is the transported Bernstein measure.
+* {forward}`TauCeti.laplaceFourierTransform_map_prodPUnit_symm`: transporting a measure from
+  $`\mathbb{R}\ge0` to $`\mathbb{R}_{\ge 0} \times \operatorname{PUnit}` turns its Laplace--Fourier
+  transform into its Laplace transform.
+* {forward}`TauCeti.representsLaplaceFourier_map_prodPUnit_symm_iff`: the corresponding equivalence
+  of representation predicates.
+* {forward}`TauCeti.bcr_zero_spatial_iff_hausdorff_bernstein_widder`: the BCR hypotheses with zero
+  spatial variable are equivalent to complete monotonicity.
+* {forward}`TauCeti.eq_map_prodPUnit_symm_bernsteinMeasure`: the unique BCR representing measure in
+  the zero-spatial case is the transported Bernstein measure.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Theorem 4.1.13.
-* D. V. Widder, *The Laplace Transform*, Chapter IV.
+* D. V. Widder, _The Laplace Transform_, Chapter IV.
 -/
 
 public section
@@ -48,8 +53,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The Laplace--Fourier transform of a measure transported to `ℝ≥0 × PUnit` is its ordinary
-Laplace transform, viewed in `ℂ`. -/
+/-- The Laplace--Fourier transform of a measure transported to {lean}`ℝ≥0 × PUnit` is its ordinary
+Laplace transform, viewed in $`\mathbb{C}`. -/
 @[simp]
 theorem laplaceFourierTransform_map_prodPUnit_symm (μ : Measure ℝ≥0) (t : ℝ≥0)
     (u : PUnit.{1}) :
@@ -73,8 +78,8 @@ theorem laplaceFourierTransform_map_prodPUnit_symm (μ : Measure ℝ≥0) (t : �
       congr 1
       ring
 
-/-- In zero spatial dimension, Laplace--Fourier representation of `(t, _) ↦ f t` by the
-transported measure is exactly ordinary Laplace representation of `f`. -/
+/-- In zero spatial dimension, Laplace--Fourier representation of $`(t, \_) \mapsto f(t)` by the
+transported measure is exactly ordinary Laplace representation of {lean}`f`. -/
 -- This is intentionally not a simp lemma: the more general zero-spatial equivalence below
 -- already proves it by simplification, so tagging both is rejected by the `simpNF` linter.
 theorem representsLaplaceFourier_map_prodPUnit_symm_iff (μ : Measure ℝ≥0) (f : ℝ → ℝ) :
@@ -102,7 +107,7 @@ theorem representsLaplaceFourier_map_prodPUnit_symm_iff (μ : Measure ℝ≥0) (
     rw [laplaceFourierTransform_map_prodPUnit_symm]
     exact_mod_cast h.eq_laplaceTransform t.coe_nonneg
 
-/-- A measure on `ℝ≥0 × PUnit` represents a zero-spatial function if and only if its time
+/-- A measure on {lean}`ℝ≥0 × PUnit` represents a zero-spatial function if and only if its time
 marginal gives the corresponding Laplace representation. -/
 @[simp]
 theorem representsLaplaceFourier_zero_spatial_iff
@@ -113,11 +118,11 @@ theorem representsLaplaceFourier_zero_spatial_iff
   rw [← representsLaplaceFourier_map_prodPUnit_symm_iff]
   simp only [MeasurableEquiv.map_symm_map]
 
-/-- **The zero-spatial BCR theorem is the Hausdorff--Bernstein--Widder theorem.**
+/-- *The zero-spatial BCR theorem is the Hausdorff--Bernstein--Widder theorem.*
 
-For a real function `f`, the bounded, continuous positive-definite condition on
-`(t, _) ↦ f t : ℝ≥0 × PUnit → ℂ` holds exactly when `f` is continuous on `[0, ∞)` and completely
-monotone on `(0, ∞)`. -/
+For a real function {lean}`f`, the bounded, continuous positive-definite condition on
+{lean}`(fun (t, _) => (f t : ℂ) : ℝ≥0 × PUnit → ℂ)` holds exactly when {lean}`f` is continuous on
+$`[0, \infty)` and completely monotone on $`(0, \infty)`. -/
 theorem bcr_zero_spatial_iff_hausdorff_bernstein_widder (f : ℝ → ℝ) :
     (IsSemigroupGroupPD (fun x : ℝ≥0 × PUnit.{1} => (f x.1 : ℂ)) ∧
         Continuous (fun x : ℝ≥0 × PUnit.{1} => (f x.1 : ℂ)) ∧
@@ -139,7 +144,7 @@ theorem bcr_zero_spatial_iff_hausdorff_bernstein_widder (f : ℝ → ℝ) :
     exact hν.unique ((representsLaplaceFourier_map_prodPUnit_symm_iff _ _).mpr hμ)
 
 /-- In zero spatial dimension, the transported Bernstein measure represents a function that is
-continuous on `[0, ∞)` and completely monotone on `(0, ∞)`. -/
+continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)`. -/
 theorem representsLaplaceFourier_map_prodPUnit_symm_bernsteinMeasure {f : ℝ → ℝ}
     (hf : IsContinuousCompletelyMonotoneOnIoi f) :
     RepresentsLaplaceFourier

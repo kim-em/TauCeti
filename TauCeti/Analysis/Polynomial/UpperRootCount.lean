@@ -8,30 +8,34 @@ module
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Complex.Polynomial.Conjugation
 import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of a complex polynomial in the upper half-plane
 
-`Polynomial.upperRootCount p` is the number of roots of a complex polynomial `p` with positive
-imaginary part, counted with multiplicity, and `Polynomial.lowerRootCount p` the number of those
-with negative imaginary part. For a polynomial without real roots, the roots in the upper and in
-the lower half-plane together are all `natDegree p` roots
-(`Polynomial.upperRootCount_add_lowerRootCount`).
+{forward_lean}`Polynomial.upperRootCount p` is the number of roots of a complex polynomial $`p` with
+positive imaginary part, counted with multiplicity, and {forward_lean}`Polynomial.lowerRootCount p`
+the number of those with negative imaginary part. For a polynomial without real roots, the roots in
+the upper and in the lower half-plane together are all $`\operatorname{natDegree}(p)` roots
+({forward}`Polynomial.upperRootCount_add_lowerRootCount`).
 
 This count enters the theory of elliptic boundary problems: for a properly elliptic homogeneous
-symbol `P`, the number of roots `τ` of `P(ξ + τζ)` in the upper half-plane is the number of
-boundary conditions the operator takes. The results here are tools for computing it.
+symbol $`P`, the number of roots $`\tau` of $`P(\xi + \tau \zeta)` in the upper half-plane is the
+number of boundary conditions the operator takes. The results here are tools for computing it.
 
-* Reversing the variable, `p(-X)`, or conjugating the coefficients exchanges the roots in the two
-  half-planes (`Polynomial.upperRootCount_comp_neg_X`, `Polynomial.upperRootCount_map_conj` and
-  their `lowerRootCount` counterparts). So a
-  polynomial with real coefficients and no real roots has exactly half of its roots in the upper
-  half-plane (`Polynomial.two_mul_upperRootCount_of_map_conj_eq`).
+* Reversing the variable, $`p(-X)`, or conjugating the coefficients exchanges the roots in the two
+  half-planes ({forward}`Polynomial.upperRootCount_comp_neg_X`,
+  {forward}`Polynomial.upperRootCount_map_conj` and their
+  {forward (full := Polynomial.lowerRootCount)}`lowerRootCount` counterparts). So a polynomial with
+  real coefficients and no real roots has exactly half of its roots in the upper half-plane
+  ({forward}`Polynomial.two_mul_upperRootCount_of_map_conj_eq`).
 * Along a connected family of polynomials of fixed degree with continuous coefficients and no real
   roots, no root can cross the real axis, so the count is constant
-  (`Polynomial.upperRootCount_eq_of_isPreconnected`). This is the case of the two open half-planes
-  of `Polynomial.countP_roots_eq_of_isPreconnected`, which rests on the continuity of roots with
-  multiplicity, `Polynomial.eventually_rel_roots_norm_sub_lt`.
+  ({forward}`Polynomial.upperRootCount_eq_of_isPreconnected`). This is the case of the two open
+  half-planes of {name}`Polynomial.countP_roots_eq_of_isPreconnected`, which rests on the continuity
+  of roots with multiplicity, {name}`Polynomial.eventually_rel_roots_norm_sub_lt`.
 
 ## References
 
@@ -51,16 +55,16 @@ multiplicity. -/
 noncomputable def upperRootCount (p : ℂ[X]) : ℕ :=
   p.roots.countP fun z ↦ 0 < z.im
 
-/-- Unfolding `Polynomial.upperRootCount`. -/
+/-- Unfolding {name}`Polynomial.upperRootCount`. -/
 theorem upperRootCount_def (p : ℂ[X]) :
     p.upperRootCount = p.roots.countP fun z ↦ 0 < z.im :=
   (rfl)
 
-/-- A polynomial has at most `natDegree p` roots in the upper half-plane. -/
+/-- A polynomial has at most {lean}`natDegree p` roots in the upper half-plane. -/
 theorem upperRootCount_le_natDegree (p : ℂ[X]) : p.upperRootCount ≤ p.natDegree :=
   (Multiset.countP_le_card _ _).trans (card_roots' p)
 
-/-- The zero polynomial has no roots, by the convention of `Polynomial.roots`. -/
+/-- The zero polynomial has no roots, by the convention of {name}`Polynomial.roots`. -/
 @[simp]
 theorem upperRootCount_zero : (0 : ℂ[X]).upperRootCount = 0 := by
   simp [upperRootCount_def]
@@ -70,19 +74,19 @@ theorem upperRootCount_zero : (0 : ℂ[X]).upperRootCount = 0 := by
 theorem upperRootCount_C (a : ℂ) : (C a).upperRootCount = 0 := by
   simp [upperRootCount_def]
 
-/-- The constant polynomial `1` has no roots. -/
+/-- The constant polynomial $`1` has no roots. -/
 @[simp]
 theorem upperRootCount_one : (1 : ℂ[X]).upperRootCount = 0 := by
   simpa using upperRootCount_C 1
 
-/-- The root `z` of `X - C z` counts exactly when it lies in the upper half-plane. -/
+/-- The root {lean}`z` of {lean}`X - C z` counts exactly when it lies in the upper half-plane. -/
 @[simp]
 theorem upperRootCount_X_sub_C (z : ℂ) :
     (X - C z).upperRootCount = if 0 < z.im then 1 else 0 := by
   rw [upperRootCount_def, roots_X_sub_C]
   split_ifs with h <;> simp [Multiset.countP_eq_card_filter, Multiset.filter_singleton, h]
 
-/-- The root `0` of `X` is on the real axis. -/
+/-- The root $`0` of {name}`X` is on the real axis. -/
 @[simp]
 theorem upperRootCount_X : (X : ℂ[X]).upperRootCount = 0 := by
   simpa using upperRootCount_X_sub_C 0
@@ -98,7 +102,7 @@ theorem upperRootCount_C_mul {a : ℂ} (ha : a ≠ 0) (p : ℂ[X]) :
     (C a * p).upperRootCount = p.upperRootCount := by
   simp [upperRootCount_def, roots_C_mul p ha]
 
-/-- The roots of `p ^ n` are those of `p`, with multiplicities multiplied by `n`. -/
+/-- The roots of $`p^n` are those of {lean}`p`, with multiplicities multiplied by {lean}`n`. -/
 @[simp]
 theorem upperRootCount_pow (p : ℂ[X]) (n : ℕ) :
     (p ^ n).upperRootCount = n * p.upperRootCount := by
@@ -109,16 +113,16 @@ multiplicity. -/
 noncomputable def lowerRootCount (p : ℂ[X]) : ℕ :=
   p.roots.countP fun z ↦ z.im < 0
 
-/-- Unfolding `Polynomial.lowerRootCount`. -/
+/-- Unfolding {name}`Polynomial.lowerRootCount`. -/
 theorem lowerRootCount_def (p : ℂ[X]) :
     p.lowerRootCount = p.roots.countP fun z ↦ z.im < 0 :=
   (rfl)
 
-/-- A polynomial has at most `natDegree p` roots in the lower half-plane. -/
+/-- A polynomial has at most {lean}`natDegree p` roots in the lower half-plane. -/
 theorem lowerRootCount_le_natDegree (p : ℂ[X]) : p.lowerRootCount ≤ p.natDegree :=
   (Multiset.countP_le_card _ _).trans (card_roots' p)
 
-/-- The zero polynomial has no roots, by the convention of `Polynomial.roots`. -/
+/-- The zero polynomial has no roots, by the convention of {name}`Polynomial.roots`. -/
 @[simp]
 theorem lowerRootCount_zero : (0 : ℂ[X]).lowerRootCount = 0 := by
   simp [lowerRootCount_def]
@@ -128,19 +132,19 @@ theorem lowerRootCount_zero : (0 : ℂ[X]).lowerRootCount = 0 := by
 theorem lowerRootCount_C (a : ℂ) : (C a).lowerRootCount = 0 := by
   simp [lowerRootCount_def]
 
-/-- The constant polynomial `1` has no roots. -/
+/-- The constant polynomial $`1` has no roots. -/
 @[simp]
 theorem lowerRootCount_one : (1 : ℂ[X]).lowerRootCount = 0 := by
   simpa using lowerRootCount_C 1
 
-/-- The root `z` of `X - C z` counts exactly when it lies in the lower half-plane. -/
+/-- The root {lean}`z` of {lean}`X - C z` counts exactly when it lies in the lower half-plane. -/
 @[simp]
 theorem lowerRootCount_X_sub_C (z : ℂ) :
     (X - C z).lowerRootCount = if z.im < 0 then 1 else 0 := by
   rw [lowerRootCount_def, roots_X_sub_C]
   split_ifs with h <;> simp [Multiset.countP_eq_card_filter, Multiset.filter_singleton, h]
 
-/-- The root `0` of `X` is on the real axis. -/
+/-- The root $`0` of {name}`X` is on the real axis. -/
 @[simp]
 theorem lowerRootCount_X : (X : ℂ[X]).lowerRootCount = 0 := by
   simpa using lowerRootCount_X_sub_C 0
@@ -156,29 +160,29 @@ theorem lowerRootCount_C_mul {a : ℂ} (ha : a ≠ 0) (p : ℂ[X]) :
     (C a * p).lowerRootCount = p.lowerRootCount := by
   simp [lowerRootCount_def, roots_C_mul p ha]
 
-/-- The roots of `p ^ n` are those of `p`, with multiplicities multiplied by `n`. -/
+/-- The roots of $`p^n` are those of {lean}`p`, with multiplicities multiplied by {lean}`n`. -/
 @[simp]
 theorem lowerRootCount_pow (p : ℂ[X]) (n : ℕ) :
     (p ^ n).lowerRootCount = n * p.lowerRootCount := by
   simp [lowerRootCount_def, roots_pow]
 
-/-- The roots of `p(-X)` in the upper half-plane are the negatives of the roots of `p` in the lower
-half-plane. -/
+/-- The roots of $`p(-X)` in the upper half-plane are the negatives of the roots of {lean}`p` in the
+lower half-plane. -/
 @[simp]
 theorem upperRootCount_comp_neg_X (p : ℂ[X]) :
     (p.comp (-X)).upperRootCount = p.lowerRootCount := by
   simp [upperRootCount_def, lowerRootCount_def, roots_comp_neg_X, Multiset.countP_map,
     ← Multiset.countP_eq_card_filter]
 
-/-- The roots of `p(-X)` in the lower half-plane are the negatives of the roots of `p` in the upper
-half-plane. -/
+/-- The roots of $`p(-X)` in the lower half-plane are the negatives of the roots of {lean}`p` in the
+upper half-plane. -/
 @[simp]
 theorem lowerRootCount_comp_neg_X (p : ℂ[X]) :
     (p.comp (-X)).lowerRootCount = p.upperRootCount := by
   rw [← upperRootCount_comp_neg_X, comp_neg_X_comp_neg_X]
 
 /-- The roots of the conjugate polynomial in the upper half-plane are the conjugates of the roots
-of `p` in the lower half-plane (`Polynomial.roots_map_star`). -/
+of {lean}`p` in the lower half-plane ({name}`Polynomial.roots_map_star`). -/
 @[simp]
 theorem upperRootCount_map_conj (p : ℂ[X]) :
     (p.map (starRingEnd ℂ)).upperRootCount = p.lowerRootCount := by
@@ -187,9 +191,9 @@ theorem upperRootCount_map_conj (p : ℂ[X]) :
   rw [upperRootCount_def, h, Multiset.countP_map]
   simp [lowerRootCount_def, ← Multiset.countP_eq_card_filter]
 
-/-- The roots of the conjugate polynomial in the lower half-plane are the conjugates of the roots
-of `p` in the upper half-plane: apply `Polynomial.upperRootCount_map_conj` to the conjugate of
-`p`. -/
+/-- The roots of the conjugate polynomial in the lower half-plane are the conjugates of the roots of
+{lean}`p` in the upper half-plane: apply {name}`Polynomial.upperRootCount_map_conj` to the conjugate
+of {lean}`p`. -/
 @[simp]
 theorem lowerRootCount_map_conj (p : ℂ[X]) :
     (p.map (starRingEnd ℂ)).lowerRootCount = p.upperRootCount := by
@@ -212,7 +216,7 @@ theorem upperRootCount_add_lowerRootCount {p : ℂ[X]} (hreal : ∀ τ : ℝ, p.
   exact propext ⟨fun h ↦ not_lt.2 h.le,
     fun h ↦ lt_of_le_of_ne (not_lt.1 h) (im_ne_zero_of_mem_roots hreal hz)⟩
 
-/-- **Real coefficients.** A complex polynomial with real coefficients and no real roots has
+/-- *Real coefficients.* A complex polynomial with real coefficients and no real roots has
 exactly half of its roots in the upper half-plane, since its roots come in conjugate pairs. -/
 theorem two_mul_upperRootCount_of_map_conj_eq {p : ℂ[X]} (hp : p.map (starRingEnd ℂ) = p)
     (hreal : ∀ τ : ℝ, p.eval (τ : ℂ) ≠ 0) : 2 * p.upperRootCount = p.natDegree := by
@@ -225,10 +229,10 @@ theorem two_mul_upperRootCount_of_map_conj_eq {p : ℂ[X]} (hp : p.map (starRing
     natDegree_eq_two_mul_card_filter_im_pos_add_card_filter_im_eq_zero q, hreal',
     Multiset.card_zero, add_zero, upperRootCount_def, Multiset.countP_eq_card_filter, aroots_def]
 
-/-- **The count is constant along a connected family.** Let `F x` be complex polynomials of
-degree `n`, with coefficients continuous at the points of a preconnected set `S`, and without real
-roots for `x ∈ S`. Then `F x₀` and `F x₁` have equally many roots in the upper half-plane for all
-`x₀ x₁ ∈ S`. -/
+/-- *The count is constant along a connected family.* Let $`F(x)` be complex polynomials of degree
+{lean}`n`, with coefficients continuous at the points of a preconnected set {lean}`S`, and without
+real roots for $`x \in S`. Then {lean}`F x₀` and {lean}`F x₁` have equally many roots in the upper
+half-plane for all $`x_0 x_1 \in S`. -/
 theorem upperRootCount_eq_of_isPreconnected {B : Type*} [TopologicalSpace B] {F : B → ℂ[X]}
     {S : Set B} (hS : IsPreconnected S) {n : ℕ}
     (hF : ∀ x ∈ S, ∀ i ≤ n, ContinuousAt (fun y ↦ (F y).coeff i) x)

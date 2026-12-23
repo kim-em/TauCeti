@@ -9,35 +9,42 @@ public import TauCeti.Analysis.PDE.Yamabe.Sobolev
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Covering
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Yamabe quotient under finite Riemannian coverings
 
-Let a finite group `G` act on a Riemannian manifold `M` of dimension `n`, and let `q : M → N` be a
-quotient covering map for this action (`IsQuotientCoveringMap q G`) which is a local Riemannian
-isometry, such as the projection `Sⁿ → ℝPⁿ` with `|G| = 2`. Pulling back along `q` preserves the
-pointwise gradient norm and the scalar curvature, and multiplies integrals by the covering degree
-`|G|` (`IsQuotientCoveringMap.integral_comp_riemannianVolume`). The numerator of the Yamabe
-quotient therefore scales by `|G|` and its denominator by `|G| ^ (2 / pₙ)`, where
-`pₙ = 2 n / (n - 2)`. Since `1 - 2 / pₙ = 2 / n`,
+Let a finite group $`G` act on a Riemannian manifold $`M` of dimension $`n`, and let $`q : M \to N`
+be a quotient covering map for this action ({name}`IsQuotientCoveringMap` of $`q` and $`G`) which is
+a local Riemannian isometry, such as the projection $`S^n \to \mathbb{R}P^n` with $`|G| = 2`.
+Pulling back along $`q` preserves the pointwise gradient norm and the scalar curvature, and
+multiplies integrals by the covering degree $`|G|`
+({name}`IsQuotientCoveringMap.integral_comp_riemannianVolume`). The numerator of the Yamabe quotient
+therefore scales by $`|G|` and its denominator by $`|G|^{2 / p_n}`, where $`p_n = 2 n / (n - 2)`.
+Since $`1 - 2 / p_n = 2 / n`,
 
-`Q_M(u ∘ q) = |G| ^ (2 / n) Q_N(u)`.
+$`Q_M(u \circ q) = |G|^{2 / n} Q_N(u)`.
 
-We prove this for `C¹` functions (`TauCeti.Yamabe.yamabeQuotient_comp_of_isQuotientCoveringMap`)
-and, on compact manifolds of dimension `n > 2`, for the normalized pullback
-`SobolevH1.normalizedPullback` on `H¹`
-(`TauCeti.Yamabe.weakYamabeQuotient_normalizedPullback`), which also preserves the weak energy
-form (`TauCeti.Yamabe.energyForm_normalizedPullback`). Consequently the Yamabe invariants satisfy
+We prove this for $`C^1` functions
+({forward}`TauCeti.Yamabe.yamabeQuotient_comp_of_isQuotientCoveringMap`) and, on compact manifolds
+of dimension $`n > 2`, for the normalized pullback
+{name (full := TauCeti.Manifold.SobolevH1.normalizedPullback)}`SobolevH1.normalizedPullback` on
+$`H^1` ({forward}`TauCeti.Yamabe.weakYamabeQuotient_normalizedPullback`), which also preserves the
+weak energy form ({forward}`TauCeti.Yamabe.energyForm_normalizedPullback`). Consequently the Yamabe
+invariants satisfy
 
-`Y(M) ≤ |G| ^ (2 / n) Y(N)`
+$`Y(M) \le |G|^{2 / n} Y(N)`
 
-(`TauCeti.Yamabe.sInf_weakYamabeQuotient_le_of_isQuotientCoveringMap`). Only an inequality is
-claimed: the pullbacks are exactly the deck-invariant elements of `H¹(M)`
-(`SobolevH1.mem_range_normalizedPullback_iff`), and the infimum on `M` runs over all of `H¹(M)`.
+({forward}`TauCeti.Yamabe.sInf_weakYamabeQuotient_le_of_isQuotientCoveringMap`). Only an inequality
+is claimed: the pullbacks are exactly the deck-invariant elements of $`H^1(M)`
+({name (full := TauCeti.Manifold.SobolevH1.mem_range_normalizedPullback_iff)}`SobolevH1.mem_range_normalizedPullback_iff`),
+and the infimum on $`M` runs over all of $`H^1(M)`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §1–§2 (the
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §1–§2 (the
   Yamabe functional and the Yamabe invariant).
 -/
 
@@ -69,10 +76,10 @@ section Smooth
 
 variable [SigmaCompactSpace M] [SigmaCompactSpace N]
 
-/-- **The Yamabe quotient under a finite covering.** Let `q : M → N` be a finite quotient
-covering map for an action of `G` which is a local Riemannian isometry, in dimension `n ≠ 0`.
-Then the pullback of a `C¹` function `u` on `N` has Yamabe quotient
-`Q_M(u ∘ q) = |G| ^ (2 / n) Q_N(u)`. -/
+/-- *The Yamabe quotient under a finite covering.* Let $`q : M \to N` be a finite quotient covering
+map for an action of {lean}`G` which is a local Riemannian isometry, in dimension $`n \ne 0`. Then
+the pullback of a $`C^1` function {lean}`u` on {lean}`N` has Yamabe quotient
+$`Q_M(u \circ q) = |G|^{2 / n} Q_N(u)`. -/
 theorem yamabeQuotient_comp_of_isQuotientCoveringMap (hn : finrank ℝ E ≠ 0)
     (hq : IsQuotientCoveringMap q G) (hf : IsLocalRiemannianIsometry I I' q) {u : N → ℝ}
     (hu : ContMDiff I' 𝓘(ℝ) 1 u) :
@@ -115,9 +122,9 @@ section Weak
 
 variable [CompactSpace M] [CompactSpace N]
 
-/-- **The weak Yamabe energy form under a finite covering.** The normalized pullback
-`J = |G| ^ (-1/2) q^*` along a finite quotient covering map which is a local Riemannian isometry
-preserves the weak Yamabe energy form: `E_M(J w, J v) = E_N(w, v)`. -/
+/-- *The weak Yamabe energy form under a finite covering.* The normalized pullback
+$`J = |G|^{-1/2} q^*` along a finite quotient covering map which is a local Riemannian isometry
+preserves the weak Yamabe energy form: $`E_M(J w, J v) = E_N(w, v)`. -/
 @[simp]
 theorem energyForm_normalizedPullback (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) (w v : SobolevH1 I' N) :
@@ -144,9 +151,9 @@ theorem energyForm_normalizedPullback (hq : IsQuotientCoveringMap q G)
   rw [hw, hv, ← hf.scalarCurvature_map x, ← hc]
   ring
 
-/-- **The weak Yamabe quotient under a finite covering.** On compact manifolds of dimension
-`n > 2`, the normalized pullback `J = |G| ^ (-1/2) q^*` along a finite quotient covering map which
-is a local Riemannian isometry satisfies `Q_M(J w) = |G| ^ (2 / n) Q_N(w)` for `w ∈ H¹(N)`. -/
+/-- *The weak Yamabe quotient under a finite covering.* On compact manifolds of dimension
+$`n > 2`, the normalized pullback $`J = |G|^{-1/2} q^*` along a finite quotient covering map which
+is a local Riemannian isometry satisfies $`Q_M(J w) = |G|^{2 / n} Q_N(w)` for $`w \in H^1(N)`. -/
 theorem weakYamabeQuotient_normalizedPullback (hn : 2 < finrank ℝ E)
     (hq : IsQuotientCoveringMap q G) (hf : IsLocalRiemannianIsometry I I' q)
     (w : SobolevH1 I' N) :
@@ -187,10 +194,10 @@ theorem weakYamabeQuotient_normalizedPullback (hn : 2 < finrank ℝ E)
       (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _), hexp]
   field_simp
 
-/-- **The Yamabe invariant under a finite covering.** On compact manifolds of dimension `n > 2`,
-with `M` boundaryless,
-if `q : M → N` is a finite quotient covering map for an action of `G` which is a local Riemannian
-isometry, then the Yamabe invariants satisfy `Y(M) ≤ |G| ^ (2 / n) Y(N)`. -/
+/-- *The Yamabe invariant under a finite covering.* On compact manifolds of dimension $`n > 2`, with
+{lean}`M` boundaryless, if $`q : M \to N` is a finite quotient covering map for an action of
+{lean}`G` which is a local Riemannian isometry, then the Yamabe invariants satisfy
+$`Y(M) \le |G|^{2 / n} Y(N)`. -/
 theorem sInf_weakYamabeQuotient_le_of_isQuotientCoveringMap [I.Boundaryless] (hn : 2 < finrank ℝ E)
     (hq : IsQuotientCoveringMap q G) (hf : IsLocalRiemannianIsometry I I' q) :
     sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) ≤

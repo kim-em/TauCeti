@@ -8,27 +8,30 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.Analysis.PositiveDefinite.AddGroup
 import TauCeti.MeasureTheory.Integral.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixtures of positive definite functions
 
-An integral `z ↦ ∫ F x z dμ(x)` of positive definite functions `F x` is positive definite as
-soon as it exists at every point: its quadratic forms are integrals of nonnegative quadratic
-forms.
+An integral $`z \mapsto \int F(x, z)\, d\mu(x)` of positive definite functions $`F(x)` is positive
+definite as soon as it exists at every point: its quadratic forms are integrals of nonnegative
+quadratic forms.
 
 ## Main results
 
-* `TauCeti.isPositiveDefinite_integral`: mixtures of positive definite functions on an involutive
-  additive monoid.
-* `TauCeti.isPositiveDefiniteSub_integral`: mixtures of positive definite functions on an additive
-  group.
+* {forward}`TauCeti.isPositiveDefinite_integral`: mixtures of positive definite functions on an
+  involutive additive monoid.
+* {forward}`TauCeti.isPositiveDefiniteSub_integral`: mixtures of positive definite functions on an
+  additive group.
 
-The result follows `MSSS/RandomFields/SpaceTime.lean` of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>).
+The result follows the file MSSS/RandomFields/SpaceTime.lean of B. Braams,
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS) ({url}`https://github.com/bjbraams/lean-MSSS`).
 
 ## References
 
-* C. Gaetan, X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010, Proposition 1.1(5b).
+* C. Gaetan, X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010, Proposition 1.1(5b).
 -/
 
 public section
@@ -40,9 +43,9 @@ open scoped ComplexOrder
 
 namespace TauCeti
 
-/-- **Mixtures of positive definite functions on an involutive monoid.** If every `F x` is
-positive definite on an involutive additive monoid and every `x ↦ F x z` is `μ`-integrable, then
-the mixture `z ↦ ∫ F x z dμ(x)` is positive definite. -/
+/-- *Mixtures of positive definite functions on an involutive monoid.* If every $`F(x)` is positive
+definite on an involutive additive monoid and every $`x \mapsto F x z` is {lean}`μ`-integrable, then
+the mixture $`z \mapsto \int F(x, z)\, d\mu(x)` is positive definite. -/
 theorem isPositiveDefinite_integral {M X : Type*} [AddMonoid M] [StarAddMonoid M]
     [MeasurableSpace X] {μ : Measure X} {F : X → M → ℂ} (hp : ∀ x, IsPositiveDefinite (F x))
     (hi : ∀ z, Integrable (fun x ↦ F x z) μ) :
@@ -52,8 +55,9 @@ theorem isPositiveDefinite_integral {M X : Type*} [AddMonoid M] [StarAddMonoid M
   exact posSemidef_integral (ae_of_all _ fun x ↦ (hp x).posSemidef.submatrix v)
     (fun i j ↦ hi (v i + star (v j)))
 
-/-- **Mixtures** of positive definite functions: if every `F x` is positive definite and
-`x ↦ F x z` is `μ`-integrable for every `z`, then `z ↦ ∫ F x z dμ(x)` is positive definite. -/
+/-- *Mixtures* of positive definite functions: if every $`F(x)` is positive definite and
+$`x \mapsto F x z` is {lean}`μ`-integrable for every $`z`, then $`z \mapsto \int F(x, z)\, d\mu(x)`
+is positive definite. -/
 theorem isPositiveDefiniteSub_integral {G X : Type*} [AddCommGroup G] [MeasurableSpace X]
     {μ : Measure X} {F : X → G → ℂ} (hp : ∀ x, IsPositiveDefiniteSub (F x))
     (hi : ∀ z, Integrable (fun x ↦ F x z) μ) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Path
 public import TauCeti.Analysis.Normed.Group.Pi
 
+set_option doc.verso true
+
 /-!
 # Polynomial norms
 
@@ -24,8 +26,8 @@ namespace TauCeti.Polynomial
 
 variable {d e : ℕ} {f : ℝ → ℝ}
 
-/-- At each time, an absolute polynomial of degree at most `d` attains
-the value of `f` and is bounded above by `f` at all times. -/
+/-- At each time, an absolute polynomial of degree at most {lean}`d` attains
+the value of {lean}`f` and is bounded above by {lean}`f` at all times. -/
 structure IsPolynomialNorm (d : ℕ) (f : ℝ → ℝ) : Prop where
   /-- The norm varies continuously with time. -/
   continuous : Continuous f
@@ -43,8 +45,8 @@ theorem mono (h : IsPolynomialNorm d f) (hde : d ≤ e) : IsPolynomialNorm e f :
 
 end IsPolynomialNorm
 
-/-- The maximum norm of a polynomial path of degree at most `d` is a polynomial norm
-of degree at most `d`. -/
+/-- The maximum norm of a polynomial path of degree at most {lean}`d` is a polynomial norm
+of degree at most {lean}`d`. -/
 theorem IsPolynomialPath.isPolynomialNorm
     {ι : Type*} [Fintype ι] {Q : ℝ → ι → ℝ}
     (h : IsPolynomialPath d Q) : IsPolynomialNorm d (fun t ↦ ‖Q t‖) := by

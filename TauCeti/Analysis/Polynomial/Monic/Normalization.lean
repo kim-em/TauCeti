@@ -8,14 +8,16 @@ module
 public import Mathlib.Analysis.Analytic.Constructions
 public import TauCeti.RingTheory.Polynomial.Monic.Normalization
 
+set_option doc.verso true
+
 /-!
 # Analytic monic normalization across degree drops
 
-For an analytic coefficient family `F` and a fixed degree `d`, form the monic polynomial with
-lower coefficients `(F x).coeff i * (F x).coeff d ^ (d - 1 - i)`. Its coefficients are analytic
-even where the leading coefficient of `F` vanishes. At every nonzero degree-`d` fiber this
-polynomial is the integral normalization of `F x`; its roots are scaled by the leading
-coefficient and its discriminant has the corresponding normalization factor.
+For an analytic coefficient family $`F` and a fixed degree $`d`, form the monic polynomial with
+lower coefficients $`\operatorname{coeff}(F(x), i) \cdot \operatorname{coeff}(F(x), d)^{d - 1 - i}`.
+Its coefficients are analytic even where the leading coefficient of $`F` vanishes. At every nonzero
+degree-$`d` fiber this polynomial is the integral normalization of $`F(x)`; its roots are scaled by
+the leading coefficient and its discriminant has the corresponding normalization factor.
 
 This reduces nonmonic analytic polynomial families to monic families without dividing by a
 possibly vanishing leading coefficient. In particular, when the leading coefficient and the
@@ -38,10 +40,10 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {S : Set E} {F : E → 𝕜[X]} {d : ℕ}
 
-/-- An analytic coefficient family has an analytic monic normalization of any fixed degree `d`.
-It agrees with integral normalization at each nonzero degree-`d` fiber. The normalized family
-remains analytic at points
-where the original degree drops. No openness or finite-dimensionality assumption is needed. -/
+/-- An analytic coefficient family has an analytic monic normalization of any fixed degree
+{lean}`d`. It agrees with integral normalization at each nonzero degree-{lean}`d` fiber. The
+normalized family remains analytic at points where the original degree drops. No openness or
+finite-dimensionality assumption is needed. -/
 theorem exists_analytic_monic_normalization
     (hF : ∀ i ≤ d, AnalyticOnNhd 𝕜 (fun x ↦ (F x).coeff i) S) :
     ∃ Q : E → 𝕜[X],

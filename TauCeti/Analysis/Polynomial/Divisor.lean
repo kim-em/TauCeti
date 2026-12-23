@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Meromorphic.Divisor
 public import TauCeti.Analysis.Polynomial.Order
 public import TauCeti.FieldTheory.RatFunc.RootIndex
 
+set_option doc.verso true
+
 /-!
 # Divisors of polynomial and rational functions
 

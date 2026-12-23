@@ -22,54 +22,75 @@ import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
 import TauCeti.MeasureTheory.Integral.AbsRpow
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Yamabe quotient on the Sobolev space `H¹`
+# The Yamabe quotient on the Sobolev space $`H^1`
 
-On a closed smooth Riemannian manifold `(M, g)` of dimension `n`, the weak form of the conformal
-Laplacian `L_g = aₙ Δ⁺_g + Scal_g` on `H¹(M)` (`TauCeti.Manifold.SobolevH1`) is the continuous
-symmetric bilinear form `E_g(w, v) = aₙ D_g(w, v) + ∫ Scal_g w v dV_g`
-(`TauCeti.Yamabe.energyForm`). Dividing `E_g(w, w)` by `(∫ |w| ^ pₙ dV_g) ^ (2 / pₙ)`
-(`pₙ = 2 n / (n - 2)`) defines the **weak Yamabe quotient** `TauCeti.Yamabe.weakYamabeQuotient` on
-`H¹(M)`. Dividing instead by `(∫ |w| ^ q dV_g) ^ (2 / q)` for an exponent `q` defines the
-**subcritical Yamabe quotient** `TauCeti.Yamabe.subcriticalYamabeQuotient`, which is the weak
-Yamabe quotient at `q = pₙ` and is scale invariant for every `q ≠ 0`.
+On a closed smooth Riemannian manifold $`(M, g)` of dimension $`n`, the weak form of the conformal
+Laplacian $`L_g = a_n \Delta^+_g + \operatorname{Scal}_g` on $`H^1(M)`
+({name}`TauCeti.Manifold.SobolevH1`) is the continuous symmetric bilinear form
+$`E_g(w, v) = a_n D_g(w, v) + \int \operatorname{Scal}_g w v \, dV_g`
+({forward}`TauCeti.Yamabe.energyForm`). Dividing $`E_g(w, w)` by
+$`\left(\int |w|^{p_n} \, dV_g\right)^{2 / p_n}` ($`p_n = 2 n / (n - 2)`) defines the *weak Yamabe
+quotient* {forward}`TauCeti.Yamabe.weakYamabeQuotient` on $`H^1(M)`. Dividing instead by
+$`\left(\int |w|^{q} \, dV_g\right)^{2 / q}` for an exponent $`q` defines the *subcritical Yamabe
+quotient* {forward}`TauCeti.Yamabe.subcriticalYamabeQuotient`, which is the weak Yamabe quotient at
+$`q = p_n` and is scale invariant for every $`q \ne 0`.
 
-In dimension `n > 2`, the critical Sobolev embedding `SobolevH1.toLpOfLE` makes the denominator
-finite, norm-continuous, and positive away from `0`. We establish:
-* **Isometry and conformal invariance** (`energyForm_compRiemannianIsometry`,
-  `weakYamabeQuotient_compRiemannianIsometry`, `conformalMulEquiv`, `energyForm_conformalMulEquiv`,
-  `weakYamabeQuotient_conformalMulEquiv`, `sInf_weakYamabeQuotient_eq_of_mem_conformalClass`);
-* **First variation and weak Euler–Lagrange equation**
-  (`hasDerivAt_subcriticalYamabeQuotient_add_smul`, `hasDerivAt_weakYamabeQuotient_add_smul`,
-  `forall_hasDerivAt_weakYamabeQuotient_add_smul_iff_exists_energyForm_eq`,
-  `forall_ofSmooth_hasDerivAt_weakYamabeQuotient_iff_exists_energyForm_eq`,
-  `weakYamabeQuotient_eq_of_energyForm_eq`);
-* **Coercivity** (`isCoercive_energyForm_of_forall_mul_norm_toLp_sq_le`): a lower bound
-  `E_g(w, w) ≥ μ ‖w‖²_{L²}` with `μ > 0` makes `E_g` coercive on `H¹(M)`, since `Scal_g` is
-  bounded below (`CovariantDerivative.exists_nonneg_forall_neg_le_scalarCurvature`,
-  `neg_mul_norm_toLp_sq_le_integral_scalarCurvature_mul`, `neg_mul_norm_toLp_sq_le_energyForm`,
-  `conformalCoefficient_mul_dirichletForm_le`);
-* **Weak lower semicontinuity** (`tendsto_energyForm_sub_self`, `energyForm_self_le_of_tendsto`):
-  if `wₖ → w` weakly in `H¹(M)` and `E_g(wₖ, wₖ) → c`, then `E_g(wₖ - w, wₖ - w) → c - E_g(w, w)`
-  and `E_g(w, w) ≤ c`; if moreover `wₖ → w` in `L²(M)` and `c = E_g(w, w)`, then `wₖ → w` in
-  `H¹(M)` (`tendsto_of_tendsto_energyForm`);
-* **Absolute values** (`energyForm_self_le_of_toLp_eq_abs`,
-  `weakYamabeQuotient_le_of_toLp_eq_abs`, `exists_toLp_eq_abs_and_weakYamabeQuotient_le`,
-  `sInf_weakYamabeQuotient_nonneg_eq`): replacing `w` by its absolute value in `H¹(M)`
-  (`TauCeti.Manifold.SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le`) does not increase the
-  quotient, so the infimum over nonzero `H¹` elements is an infimum over nonnegative ones;
-* **Lower bounds, equality of weak and smooth infima, and Aubin's bound**
-  (`neg_integral_scalarCurvature_negPart_rpow_le_weakYamabeQuotient`,
-  `sInf_weakYamabeQuotient_mul_le_energyForm`,
-  `isLeast_image_weakYamabeQuotient_of_scalarCurvature_eq`,
-  `sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient`,
-  `sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient_pos`, `exists_yamabeQuotient_lt`,
-  `sInf_weakYamabeQuotient_le_sphereYamabeConstant`).
+In dimension $`n > 2`, the critical Sobolev embedding
+{name (full := TauCeti.Manifold.SobolevH1.toLpOfLE)}`SobolevH1.toLpOfLE` makes the denominator
+finite, norm-continuous, and positive away from $`0`. We establish:
+* *Isometry and conformal invariance*
+  ({forward (full := TauCeti.Yamabe.energyForm_compRiemannianIsometry)}`energyForm_compRiemannianIsometry`,
+  {forward (full := TauCeti.Yamabe.weakYamabeQuotient_compRiemannianIsometry)}`weakYamabeQuotient_compRiemannianIsometry`,
+  {forward (full := TauCeti.Yamabe.conformalMulEquiv)}`conformalMulEquiv`,
+  {forward (full := TauCeti.Yamabe.energyForm_conformalMulEquiv)}`energyForm_conformalMulEquiv`,
+  {forward (full := TauCeti.Yamabe.weakYamabeQuotient_conformalMulEquiv)}`weakYamabeQuotient_conformalMulEquiv`,
+  {forward (full := TauCeti.Yamabe.sInf_weakYamabeQuotient_eq_of_mem_conformalClass)}`sInf_weakYamabeQuotient_eq_of_mem_conformalClass`);
+* *First variation and weak Euler–Lagrange equation*
+  ({forward (full := TauCeti.Yamabe.hasDerivAt_subcriticalYamabeQuotient_add_smul)}`hasDerivAt_subcriticalYamabeQuotient_add_smul`,
+  {forward (full := TauCeti.Yamabe.hasDerivAt_weakYamabeQuotient_add_smul)}`hasDerivAt_weakYamabeQuotient_add_smul`,
+  {forward (full := TauCeti.Yamabe.forall_hasDerivAt_weakYamabeQuotient_add_smul_iff_exists_energyForm_eq)}`forall_hasDerivAt_weakYamabeQuotient_add_smul_iff_exists_energyForm_eq`,
+  {forward (full := TauCeti.Yamabe.forall_ofSmooth_hasDerivAt_weakYamabeQuotient_iff_exists_energyForm_eq)}`forall_ofSmooth_hasDerivAt_weakYamabeQuotient_iff_exists_energyForm_eq`,
+  {forward (full := TauCeti.Yamabe.weakYamabeQuotient_eq_of_energyForm_eq)}`weakYamabeQuotient_eq_of_energyForm_eq`);
+* *Coercivity*
+  ({forward (full := TauCeti.Yamabe.isCoercive_energyForm_of_forall_mul_norm_toLp_sq_le)}`isCoercive_energyForm_of_forall_mul_norm_toLp_sq_le`):
+  a lower bound $`E_g(w, w) \ge \mu \|w\|^2_{L^2}` with $`\mu > 0` makes $`E_g` coercive on
+  $`H^1(M)`, since $`\operatorname{Scal}_g` is bounded below
+  ({name}`CovariantDerivative.exists_nonneg_forall_neg_le_scalarCurvature`,
+  {forward (full := TauCeti.Yamabe.neg_mul_norm_toLp_sq_le_integral_scalarCurvature_mul)}`neg_mul_norm_toLp_sq_le_integral_scalarCurvature_mul`,
+  {forward (full := TauCeti.Yamabe.neg_mul_norm_toLp_sq_le_energyForm)}`neg_mul_norm_toLp_sq_le_energyForm`,
+  {forward (full := TauCeti.Yamabe.conformalCoefficient_mul_dirichletForm_le)}`conformalCoefficient_mul_dirichletForm_le`);
+* *Weak lower semicontinuity*
+  ({forward (full := TauCeti.Yamabe.tendsto_energyForm_sub_self)}`tendsto_energyForm_sub_self`,
+  {forward (full := TauCeti.Yamabe.energyForm_self_le_of_tendsto)}`energyForm_self_le_of_tendsto`):
+  if $`w_k \to w` weakly in $`H^1(M)` and $`E_g(w_k, w_k) \to c`, then
+  $`E_g(w_k - w, w_k - w) \to c - E_g(w, w)` and $`E_g(w, w) \le c`; if moreover $`w_k \to w` in
+  $`L^2(M)` and $`c = E_g(w, w)`, then $`w_k \to w` in $`H^1(M)`
+  ({forward (full := TauCeti.Yamabe.tendsto_of_tendsto_energyForm)}`tendsto_of_tendsto_energyForm`);
+* *Absolute values*
+  ({forward (full := TauCeti.Yamabe.energyForm_self_le_of_toLp_eq_abs)}`energyForm_self_le_of_toLp_eq_abs`,
+  {forward (full := TauCeti.Yamabe.weakYamabeQuotient_le_of_toLp_eq_abs)}`weakYamabeQuotient_le_of_toLp_eq_abs`,
+  {forward (full := TauCeti.Yamabe.exists_toLp_eq_abs_and_weakYamabeQuotient_le)}`exists_toLp_eq_abs_and_weakYamabeQuotient_le`,
+  {forward (full := TauCeti.Yamabe.sInf_weakYamabeQuotient_nonneg_eq)}`sInf_weakYamabeQuotient_nonneg_eq`):
+  replacing $`w` by its absolute value in $`H^1(M)`
+  ({name}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le`) does not increase the
+  quotient, so the infimum over nonzero $`H^1` elements is an infimum over nonnegative ones;
+* *Lower bounds, equality of weak and smooth infima, and Aubin's bound*
+  ({forward (full := TauCeti.Yamabe.neg_integral_scalarCurvature_negPart_rpow_le_weakYamabeQuotient)}`neg_integral_scalarCurvature_negPart_rpow_le_weakYamabeQuotient`,
+  {forward (full := TauCeti.Yamabe.sInf_weakYamabeQuotient_mul_le_energyForm)}`sInf_weakYamabeQuotient_mul_le_energyForm`,
+  {forward (full := TauCeti.Yamabe.isLeast_image_weakYamabeQuotient_of_scalarCurvature_eq)}`isLeast_image_weakYamabeQuotient_of_scalarCurvature_eq`,
+  {forward (full := TauCeti.Yamabe.sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient)}`sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient`,
+  {forward (full := TauCeti.Yamabe.sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient_pos)}`sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient_pos`,
+  {forward (full := TauCeti.Yamabe.exists_yamabeQuotient_lt)}`exists_yamabeQuotient_lt`,
+  {forward (full := TauCeti.Yamabe.sInf_weakYamabeQuotient_le_sphereYamabeConstant)}`sInf_weakYamabeQuotient_le_sphereYamabeConstant`).
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2–§3.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2–§3.
 * T. Aubin, *Équations différentielles non linéaires et problème de Yamabe concernant la courbure
   scalaire*, J. Math. Pures Appl. 55 (1976), 269–296.
 -/
@@ -93,22 +114,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The scalar curvature of `M` packaged as an element of `L^∞(M)`. -/
+/-- The scalar curvature of {lean}`M` packaged as an element of $`L^{\infty}(M)`. -/
 private def scalarCurvatureLp : Lp ℝ ⊤ (riemannianVolume I M) :=
   ContinuousMap.toLp ⊤ (riemannianVolume I M) ℝ
     ⟨(CovariantDerivative.leviCivitaConnection I M).scalarCurvature,
       (CovariantDerivative.leviCivitaConnection I M).continuous_scalarCurvature⟩
 
-/-- The **weak Yamabe energy form** `E_g(w, v) = aₙ D_g(w, v) + ∫ Scal_g w v dV_g` on `H¹(M)`, the
-continuous symmetric bilinear form associated with the conformal Laplacian `aₙ Δ⁺_g + Scal_g`. -/
+/-- The *weak Yamabe energy form*
+$`E_g(w, v) = a_n D_g(w, v) + \int \operatorname{Scal}_g w v \, dV_g` on $`H^1(M)`, the continuous
+symmetric bilinear form associated with the conformal Laplacian
+$`a_n \Delta^+_g + \operatorname{Scal}_g`. -/
 def energyForm : SobolevH1 I M →L[ℝ] SobolevH1 I M →L[ℝ] ℝ :=
   conformalCoefficient (finrank ℝ E) • SobolevH1.dirichletForm +
     SobolevH1.potentialForm (scalarCurvatureLp I)
 
 variable {I}
 
-/-- Formula for `TauCeti.Yamabe.energyForm` in terms of `SobolevH1.dirichletForm` and the `L²`
-scalar-curvature integral. -/
+/-- Formula for {name}`TauCeti.Yamabe.energyForm` in terms of {name}`SobolevH1.dirichletForm` and
+the $`L^2` scalar-curvature integral. -/
 theorem energyForm_apply (w v : SobolevH1 I M) :
     energyForm I w v =
       conformalCoefficient (finrank ℝ E) * SobolevH1.dirichletForm w v +
@@ -127,14 +150,16 @@ theorem energyForm_comm (w v : SobolevH1 I M) : energyForm I w v = energyForm I 
   rw [energyForm, add_apply, add_apply, add_apply, add_apply, smul_apply, smul_apply,
     smul_apply, smul_apply, SobolevH1.dirichletForm_comm, SobolevH1.potentialForm_comm]
 
-/-- Quadratic expansion of `energyForm` on a sum. -/
+/-- Quadratic expansion of {name}`energyForm` on a sum. -/
 theorem energyForm_add_self (w v : SobolevH1 I M) :
     energyForm I (w + v) (w + v) =
       energyForm I w w + 2 * energyForm I w v + energyForm I v v := by
   simp only [map_add, add_apply, energyForm_comm v w]; ring
 
-/-- On smooth functions `u` and `v`, `energyForm` is the classical Yamabe bilinear energy
-`∫ (aₙ ⟪grad u, grad v⟫ + Scal_g u v) dV_g`. -/
+/-- On smooth functions {lean}`u` and {lean}`v`, {name}`energyForm` is the classical Yamabe bilinear
+energy
+$`\int (a_n \langle \operatorname{grad} u, \operatorname{grad} v \rangle + \operatorname{Scal}_g u v) \, dV_g`.
+-/
 @[simp]
 theorem energyForm_ofSmooth (u v : C^∞⟮I, M; ℝ⟯) :
     energyForm I (SobolevH1.ofSmooth u) (SobolevH1.ofSmooth v) =
@@ -160,8 +185,8 @@ theorem energyForm_ofSmooth (u v : C^∞⟮I, M; ℝ⟯) :
   rw [energyForm_apply, SobolevH1.dirichletForm_ofSmooth, hpot, ← integral_const_mul,
     ← integral_add h1.integrable_of_compactSpace h2.integrable_of_compactSpace]
 
-/-- On the diagonal of a smooth function `u`, `energyForm` is the classical Yamabe energy
-`∫ (aₙ |grad u|² + Scal_g u²) dV_g`. -/
+/-- On the diagonal of a smooth function {lean}`u`, {name}`energyForm` is the classical Yamabe
+energy $`\int (a_n |\operatorname{grad} u|^2 + \operatorname{Scal}_g u^2) \, dV_g`. -/
 theorem energyForm_ofSmooth_self (u : C^∞⟮I, M; ℝ⟯) :
     energyForm I (SobolevH1.ofSmooth u) (SobolevH1.ofSmooth u) =
       ∫ x, (conformalCoefficient (finrank ℝ E) * ‖mgradient I u x‖ ^ 2 +
@@ -169,9 +194,9 @@ theorem energyForm_ofSmooth_self (u : C^∞⟮I, M; ℝ⟯) :
         ∂riemannianVolume I M := by
   simp only [energyForm_ofSmooth, real_inner_self_eq_norm_sq, sq]
 
-/-- **Green's identity for the weak Yamabe energy form.** On a closed manifold, pairing `w ∈ H¹(M)`
-with a smooth test function `φ` in `energyForm` integrates `toLp w` against
-`conformalLaplacian I φ`. -/
+/-- *Green's identity for the weak Yamabe energy form.* On a closed manifold, pairing
+$`w \in H^1(M)` with a smooth test function {lean}`φ` in {name}`energyForm` integrates
+$`\operatorname{toLp}(w)` against {lean}`conformalLaplacian I φ`. -/
 theorem energyForm_ofSmooth_right [I.Boundaryless] (w : SobolevH1 I M) (φ : C^∞⟮I, M; ℝ⟯) :
     energyForm I w (SobolevH1.ofSmooth φ) =
       ∫ x, SobolevH1.toLp w x * conformalLaplacian I φ x ∂riemannianVolume I M := by
@@ -199,7 +224,7 @@ theorem energyForm_ofSmooth_right [I.Boundaryless] (w : SobolevH1 I M) (φ : C^�
   exact integral_congr_ae (Eventually.of_forall fun x ↦ by
     dsimp only [Pi.add_apply]; rw [conformalLaplacian_def]; ring)
 
-/-- Nonnegative scalar curvature makes `energyForm` nonnegative on the diagonal. -/
+/-- Nonnegative scalar curvature makes {name}`energyForm` nonnegative on the diagonal. -/
 theorem energyForm_self_nonneg_of_scalarCurvature_nonneg (w : SobolevH1 I M)
     (hS : ∀ x, 0 ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x) :
     0 ≤ energyForm I w w := by
@@ -209,7 +234,8 @@ theorem energyForm_self_nonneg_of_scalarCurvature_nonneg (w : SobolevH1 I M)
   dsimp only [Pi.zero_apply]; rw [mul_assoc]
   exact mul_nonneg (hS x) (mul_self_nonneg (SobolevH1.toLp w x))
 
-/-- If `Scal_g ≥ -K`, then the scalar-curvature term of `E_g(w, w)` is at least `-K ‖w‖²_{L²}`. -/
+/-- If $`\operatorname{Scal}_g \ge -K`, then the scalar-curvature term of $`E_g(w, w)` is at least
+$`-K \|w\|^2_{L^2}`. -/
 theorem neg_mul_norm_toLp_sq_le_integral_scalarCurvature_mul {K : ℝ}
     (hS : ∀ x, -K ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x)
     (w : SobolevH1 I M) :
@@ -232,7 +258,8 @@ theorem neg_mul_norm_toLp_sq_le_integral_scalarCurvature_mul {K : ℝ}
   rw [mul_assoc, ← sq]
   exact mul_le_mul_of_nonneg_right (hS x) (sq_nonneg _)
 
-/-- If `Scal_g ≥ -K`, then `E_g(w, w) ≥ -K ‖w‖²_{L²}`, since the Dirichlet term is nonnegative. -/
+/-- If $`\operatorname{Scal}_g \ge -K`, then $`E_g(w, w) \ge -K \|w\|^2_{L^2}`, since the Dirichlet
+term is nonnegative. -/
 theorem neg_mul_norm_toLp_sq_le_energyForm {K : ℝ}
     (hS : ∀ x, -K ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x)
     (w : SobolevH1 I M) :
@@ -242,7 +269,7 @@ theorem neg_mul_norm_toLp_sq_le_energyForm {K : ℝ}
     (SobolevH1.dirichletForm_self_nonneg w))
     (neg_mul_norm_toLp_sq_le_integral_scalarCurvature_mul hS w)
 
-/-- If `Scal_g ≥ -K`, then `aₙ D(v, v) ≤ E_g(v, v) + K ‖v‖²_{L²}`. -/
+/-- If $`\operatorname{Scal}_g \ge -K`, then $`a_n D(v, v) \le E_g(v, v) + K \|v\|^2_{L^2}`. -/
 theorem conformalCoefficient_mul_dirichletForm_le {K : ℝ}
     (hS : ∀ x, -K ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x)
     (v : SobolevH1 I M) :
@@ -252,8 +279,8 @@ theorem conformalCoefficient_mul_dirichletForm_le {K : ℝ}
   rw [energyForm_apply]
   linarith
 
-/-- If `wₖ → x` weakly in `H¹(M)` and `E_g(wₖ, wₖ) → c`, then
-`E_g(wₖ - x, wₖ - x) → c - E_g(x, x)`. -/
+/-- If $`w_k \to x` weakly in $`H^1(M)` and $`E_g(w_k, w_k) \to c`, then
+$`E_g(w_k - x, w_k - x) \to c - E_g(x, x)`. -/
 theorem tendsto_energyForm_sub_self {w : ℕ → SobolevH1 I M} {x : SobolevH1 I M} {c : ℝ}
     (hw : Tendsto (fun k ↦ toWeakSpace ℝ (SobolevH1 I M) (w k)) atTop
       (𝓝 (toWeakSpace ℝ (SobolevH1 I M) x)))
@@ -269,8 +296,8 @@ theorem tendsto_energyForm_sub_self {w : ℕ → SobolevH1 I M} {x : SobolevH1 I
   · congr 1
     ring
 
-/-- **Weak lower semicontinuity of the energy.** On a closed manifold, if `wₖ → x` weakly in
-`H¹(M)` and `E_g(wₖ, wₖ) → c`, then `E_g(x, x) ≤ c`. -/
+/-- *Weak lower semicontinuity of the energy.* On a closed manifold, if $`w_k \to x` weakly in
+$`H^1(M)` and $`E_g(w_k, w_k) \to c`, then $`E_g(x, x) \le c`. -/
 theorem energyForm_self_le_of_tendsto [I.Boundaryless] {w : ℕ → SobolevH1 I M}
     {x : SobolevH1 I M} {c : ℝ}
     (hw : Tendsto (fun k ↦ toWeakSpace ℝ (SobolevH1 I M) (w k)) atTop
@@ -289,8 +316,8 @@ theorem energyForm_self_le_of_tendsto [I.Boundaryless] {w : ℕ → SobolevH1 I 
     fun k ↦ neg_mul_norm_toLp_sq_le_energyForm hS (w k - x)
   linarith
 
-/-- If `wₖ → z` weakly in `H¹(M)` and in `L²(M)`, and `E_g(wₖ, wₖ) → E_g(z, z)`, then `wₖ → z` in
-`H¹(M)`. -/
+/-- If $`w_k \to z` weakly in $`H^1(M)` and in $`L^2(M)`, and $`E_g(w_k, w_k) \to E_g(z, z)`, then
+$`w_k \to z` in $`H^1(M)`. -/
 theorem tendsto_of_tendsto_energyForm (hn : 2 < finrank ℝ E) {w : ℕ → SobolevH1 I M}
     {z : SobolevH1 I M}
     (hw : Tendsto (fun k ↦ toWeakSpace ℝ (SobolevH1 I M) (w k)) atTop
@@ -318,9 +345,9 @@ theorem tendsto_of_tendsto_energyForm (hn : 2 < finrank ℝ E) {w : ℕ → Sobo
   rw [tendsto_iff_norm_sub_tendsto_zero]
   simpa only [Real.sqrt_sq_eq_abs, abs_norm, Real.sqrt_zero] using hsq.sqrt
 
-/-- **An `L²` lower bound makes the energy form coercive.** In dimension `n > 2`, if
-`μ ‖w‖²_{L²} ≤ E_g(w, w)` for some `μ > 0` and every `w ∈ H¹(M)`, then `E_g` is coercive on
-`H¹(M)`. -/
+/-- *An $`L^2` lower bound makes the energy form coercive.* In dimension $`n > 2`, if
+$`\mu \|w\|^2_{L^2} \le E_g(w, w)` for some $`\mu > 0` and every $`w \in H^1(M)`, then $`E_g` is
+coercive on $`H^1(M)`. -/
 theorem isCoercive_energyForm_of_forall_mul_norm_toLp_sq_le (hn : 2 < finrank ℝ E) {μ : ℝ}
     (hμ : 0 < μ) (h : ∀ w : SobolevH1 I M, μ * ‖SobolevH1.toLp w‖ ^ 2 ≤ energyForm I w w) :
     IsCoercive (energyForm I (M := M)) := by
@@ -344,15 +371,16 @@ theorem isCoercive_energyForm_of_forall_mul_norm_toLp_sq_le (hn : 2 < finrank �
     _ = B * energyForm I w w := by ring
 
 variable (I) in
-/-- The **weak Yamabe quotient** `Q_g(w) = E_g(w, w) / (∫ |w| ^ pₙ dV_g) ^ (2 / pₙ)` of an element
-`w ∈ H¹(M)` on a closed Riemannian manifold of dimension `n`, where `pₙ = 2 n / (n - 2)`. -/
+/-- The *weak Yamabe quotient* $`Q_g(w) = E_g(w, w) / \left(\int |w|^{p_n} \, dV_g\right)^{2 / p_n}`
+of an element $`w \in H^1(M)` on a closed Riemannian manifold of dimension $`n`, where
+$`p_n = 2 n / (n - 2)`. -/
 def weakYamabeQuotient (w : SobolevH1 I M) : ℝ :=
   energyForm I w w /
     (∫ x, |SobolevH1.toLp w x| ^ criticalExponent (finrank ℝ E) ∂riemannianVolume I M) ^
       (2 / criticalExponent (finrank ℝ E))
 
 variable (I) in
-/-- Unfolding lemma for `TauCeti.Yamabe.weakYamabeQuotient`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.weakYamabeQuotient`. -/
 theorem weakYamabeQuotient_def (w : SobolevH1 I M) :
     weakYamabeQuotient I w =
       energyForm I w w /
@@ -360,34 +388,35 @@ theorem weakYamabeQuotient_def (w : SobolevH1 I M) :
           (2 / criticalExponent (finrank ℝ E)) := (rfl)
 
 variable (I) in
-/-- The **subcritical Yamabe quotient** `Q^q_g(w) = E_g(w, w) / (∫ |w| ^ q dV_g) ^ (2 / q)` of an
-element `w ∈ H¹(M)` at an exponent `q`. At the critical exponent `q = pₙ` it is the weak Yamabe
-quotient (`TauCeti.Yamabe.subcriticalYamabeQuotient_criticalExponent`); the exponents
-`2 ≤ q < pₙ` approximate the Yamabe problem from below. -/
+/-- The *subcritical Yamabe quotient*
+$`Q^q_g(w) = E_g(w, w) / \left(\int |w|^{q} \, dV_g\right)^{2 / q}` of an element $`w \in H^1(M)` at
+an exponent {lean}`q`. At the critical exponent $`q = p_n` it is the weak Yamabe quotient
+({forward}`TauCeti.Yamabe.subcriticalYamabeQuotient_criticalExponent`); the exponents
+$`2 \le q < p_n` approximate the Yamabe problem from below. -/
 def subcriticalYamabeQuotient (q : ℝ) (w : SobolevH1 I M) : ℝ :=
   energyForm I w w / (∫ x, |SobolevH1.toLp w x| ^ q ∂riemannianVolume I M) ^ (2 / q)
 
 variable (I) in
-/-- Unfolding lemma for `TauCeti.Yamabe.subcriticalYamabeQuotient`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.subcriticalYamabeQuotient`. -/
 theorem subcriticalYamabeQuotient_def (q : ℝ) (w : SobolevH1 I M) :
     subcriticalYamabeQuotient I q w =
       energyForm I w w / (∫ x, |SobolevH1.toLp w x| ^ q ∂riemannianVolume I M) ^ (2 / q) :=
   (rfl)
 
-/-- At the critical exponent `pₙ`, the subcritical Yamabe quotient is the weak Yamabe quotient. -/
+/-- At the critical exponent $`p_n`, the subcritical Yamabe quotient is the weak Yamabe quotient. -/
 @[simp]
 theorem subcriticalYamabeQuotient_criticalExponent (w : SobolevH1 I M) :
     subcriticalYamabeQuotient I (criticalExponent (finrank ℝ E)) w = weakYamabeQuotient I w := by
   rw [subcriticalYamabeQuotient_def, weakYamabeQuotient_def]
 
-/-- The subcritical Yamabe quotient of `0` is `0`. -/
+/-- The subcritical Yamabe quotient of $`0` is $`0`. -/
 @[simp]
 theorem subcriticalYamabeQuotient_zero (q : ℝ) :
     subcriticalYamabeQuotient I q (0 : SobolevH1 I M) = 0 := by
   simp [subcriticalYamabeQuotient_def]
 
-/-- **Scale invariance of the subcritical Yamabe quotient.** For an exponent `q ≠ 0`, multiplying
-`w ∈ H¹(M)` by a nonzero constant `c` preserves `subcriticalYamabeQuotient`. -/
+/-- *Scale invariance of the subcritical Yamabe quotient.* For an exponent $`q \ne 0`, multiplying
+$`w \in H^1(M)` by a nonzero constant {lean}`c` preserves {name}`subcriticalYamabeQuotient`. -/
 theorem subcriticalYamabeQuotient_smul {q : ℝ} (hq : q ≠ 0) {w : SobolevH1 I M} {c : ℝ}
     (hc : c ≠ 0) : subcriticalYamabeQuotient I q (c • w) = subcriticalYamabeQuotient I q w := by
   have hnum : energyForm I (c • w) (c • w) = c ^ 2 * energyForm I w w := by
@@ -404,7 +433,7 @@ theorem subcriticalYamabeQuotient_smul {q : ℝ} (hq : q ≠ 0) {w : SobolevH1 I
       (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _),
     hc2, mul_div_mul_left _ _ (pow_ne_zero 2 hc)]
 
-/-- On smooth functions, `weakYamabeQuotient` agrees with `yamabeQuotient`. -/
+/-- On smooth functions, {name}`weakYamabeQuotient` agrees with {name}`yamabeQuotient`. -/
 @[simp]
 theorem weakYamabeQuotient_ofSmooth (u : C^∞⟮I, M; ℝ⟯) :
     weakYamabeQuotient I (SobolevH1.ofSmooth u) = yamabeQuotient I u := by
@@ -417,15 +446,17 @@ theorem weakYamabeQuotient_ofSmooth (u : C^∞⟮I, M; ℝ⟯) :
 theorem weakYamabeQuotient_zero : weakYamabeQuotient I (0 : SobolevH1 I M) = 0 := by
   simp [weakYamabeQuotient_def]
 
-/-- Nonnegative scalar curvature makes `weakYamabeQuotient` nonnegative on all of `H¹(M)`. -/
+/-- Nonnegative scalar curvature makes {name}`weakYamabeQuotient` nonnegative on all of $`H^1(M)`.
+-/
 theorem weakYamabeQuotient_nonneg_of_scalarCurvature_nonneg (w : SobolevH1 I M)
     (hS : ∀ x, 0 ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x) :
     0 ≤ weakYamabeQuotient I w :=
   div_nonneg (energyForm_self_nonneg_of_scalarCurvature_nonneg w hS)
     (Real.rpow_nonneg (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _) _)
 
-/-- If the value of `w'` in `L²` is `|w|` and its Dirichlet energy is at most that of `w`, then its
-weak Yamabe energy is at most that of `w`: the scalar-curvature term only depends on `|w|`. -/
+/-- If the value of {lean}`w'` in $`L^2` is $`|w|` and its Dirichlet energy is at most that of
+{lean}`w`, then its weak Yamabe energy is at most that of {lean}`w`: the scalar-curvature term only
+depends on $`|w|`. -/
 theorem energyForm_self_le_of_toLp_eq_abs {w w' : SobolevH1 I M}
     (h : SobolevH1.toLp w' = |SobolevH1.toLp w|)
     (hD : SobolevH1.dirichletForm w' w' ≤ SobolevH1.dirichletForm w w) :
@@ -442,8 +473,8 @@ theorem energyForm_self_le_of_toLp_eq_abs {w w' : SobolevH1 I M}
   rw [energyForm_apply, energyForm_apply, hS]
   exact add_le_add_left (mul_le_mul_of_nonneg_left hD (conformalCoefficient_nonneg _)) _
 
-/-- If the value of `w'` in `L²` is `|w|` and its Dirichlet energy is at most that of `w`, then its
-weak Yamabe quotient is at most that of `w`. -/
+/-- If the value of {lean}`w'` in $`L^2` is $`|w|` and its Dirichlet energy is at most that of
+{lean}`w`, then its weak Yamabe quotient is at most that of {lean}`w`. -/
 theorem weakYamabeQuotient_le_of_toLp_eq_abs {w w' : SobolevH1 I M}
     (h : SobolevH1.toLp w' = |SobolevH1.toLp w|)
     (hD : SobolevH1.dirichletForm w' w' ≤ SobolevH1.dirichletForm w w) :
@@ -459,24 +490,25 @@ theorem weakYamabeQuotient_le_of_toLp_eq_abs {w w' : SobolevH1 I M}
   exact div_le_div_of_nonneg_right (energyForm_self_le_of_toLp_eq_abs h hD)
     (Real.rpow_nonneg (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _) _)
 
-/-- **Absolute values do not increase the weak Yamabe quotient.** Every `w ∈ H¹(M)` has an
-absolute value `w' ∈ H¹(M)`, with value `|w|` in `L²`, whose weak Yamabe quotient is at most that
-of `w`. -/
+/-- *Absolute values do not increase the weak Yamabe quotient.* Every $`w \in H^1(M)` has an
+absolute value $`w' \in H^1(M)`, with value $`|w|` in $`L^2`, whose weak Yamabe quotient is at most
+that of {lean}`w`. -/
 theorem exists_toLp_eq_abs_and_weakYamabeQuotient_le (w : SobolevH1 I M) :
     ∃ w' : SobolevH1 I M, SobolevH1.toLp w' = |SobolevH1.toLp w| ∧
       weakYamabeQuotient I w' ≤ weakYamabeQuotient I w :=
   (SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le w).imp fun _ h ↦
     ⟨h.1, weakYamabeQuotient_le_of_toLp_eq_abs h.1 h.2⟩
 
-/-- **Scale invariance of the weak Yamabe quotient.** In dimension `n > 2`, multiplying `w ∈ H¹(M)`
-by a nonzero constant `c` preserves `weakYamabeQuotient`. -/
+/-- *Scale invariance of the weak Yamabe quotient.* In dimension $`n > 2`, multiplying
+$`w \in H^1(M)` by a nonzero constant {lean}`c` preserves {name}`weakYamabeQuotient`. -/
 theorem weakYamabeQuotient_smul (hn : 2 < finrank ℝ E) {w : SobolevH1 I M} {c : ℝ} (hc : c ≠ 0) :
     weakYamabeQuotient I (c • w) = weakYamabeQuotient I w := by
   simpa only [subcriticalYamabeQuotient_criticalExponent] using
     subcriticalYamabeQuotient_smul (criticalExponent_pos hn).ne' (w := w) hc
 
-/-- **Norm continuity of the weak Yamabe quotient away from zero.** On a closed manifold of
-dimension `n > 2`, `weakYamabeQuotient I` is continuous at every nonzero `w ∈ H¹(M)`. -/
+/-- *Norm continuity of the weak Yamabe quotient away from zero.* On a closed manifold of dimension
+$`n > 2`, {name}`weakYamabeQuotient` (for the model $`I`) is continuous at every nonzero
+$`w \in H^1(M)`. -/
 theorem continuousAt_weakYamabeQuotient [I.Boundaryless] (hn : 2 < finrank ℝ E)
     {w : SobolevH1 I M} (hw : w ≠ 0) :
     ContinuousAt (weakYamabeQuotient I) w := by
@@ -491,7 +523,7 @@ theorem continuousAt_weakYamabeQuotient [I.Boundaryless] (hn : 2 < finrank ℝ E
 
 end EnergyAndQuotient
 
-/-! ### Isometry and conformal invariance on `H¹` -/
+/-! ### Isometry and conformal invariance on $`H^1` -/
 
 section Invariance
 
@@ -512,8 +544,8 @@ variable [T2Space M] [IsManifold I ∞ M] [MeasurableSpace M] [BorelSpace M]
   [IsContMDiffRiemannianBundle I' ∞ E (fun y : N ↦ TangentSpace I' y)]
   [IsContinuousRiemannianBundle E (fun y : N ↦ TangentSpace I' y)]
 
-/-- **Isometry invariance of the weak Yamabe energy form.** Pullback along a Riemannian isometry
-`Φ : M → N` preserves `energyForm`. -/
+/-- *Isometry invariance of the weak Yamabe energy form.* Pullback along a Riemannian isometry
+$`\Phi : M \to N` preserves {name}`energyForm`. -/
 @[simp]
 theorem energyForm_compRiemannianIsometry (Φ : RiemannianIsometry I I' M N)
     (w v : SobolevH1 I' N) :
@@ -532,8 +564,8 @@ theorem energyForm_compRiemannianIsometry (Φ : RiemannianIsometry I I' M N)
   rw [hxw, hxv, Function.comp_apply, Function.comp_apply,
     Φ.isLocalRiemannianIsometry.scalarCurvature_map x]
 
-/-- **Isometry invariance of the weak Yamabe quotient.** Pullback along a Riemannian isometry
-`Φ : M → N` preserves `weakYamabeQuotient`. -/
+/-- *Isometry invariance of the weak Yamabe quotient.* Pullback along a Riemannian isometry
+$`\Phi : M \to N` preserves {name}`weakYamabeQuotient`. -/
 @[simp]
 theorem weakYamabeQuotient_compRiemannianIsometry (Φ : RiemannianIsometry I I' M N)
     (w : SobolevH1 I' N) :
@@ -552,9 +584,10 @@ section ConformalCarrier
 
 variable [IsManifold I 1 M]
 
-/-- **Conformal transport on `H¹`.** Given a positive smooth function `u` on `M` with conformal
-metric `ĝ = u ^ (4 / (n - 2)) g`, transporting along `SobolevH1.congrRescale` and multiplying by
-`u` defines a continuous linear equivalence `H¹(WithMetric ĝ) ≃L[ℝ] H¹(WithMetric g)`. -/
+/-- *Conformal transport on $`H^1`.* Given a positive smooth function {lean}`u` on {lean}`M` with
+conformal metric $`\hat{g} = u^{4 / (n - 2)} g`, transporting along {name}`SobolevH1.congrRescale`
+and multiplying by {lean}`u` defines a continuous linear equivalence from
+$`H^1(\operatorname{WithMetric}(\hat{g}))` to $`H^1(\operatorname{WithMetric}(g))`. -/
 def conformalMulEquiv
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x)
@@ -587,8 +620,8 @@ theorem conformalMulEquiv_ofSmooth
             ∞).toContMDiffMap) := by
   simp [conformalMulEquiv]
 
-/-- Under `conformalMulEquiv`, the `L²` value on `WithMetric g` is almost everywhere `u` times the
-`L²` value on `WithMetric ĝ`. -/
+/-- Under {name}`conformalMulEquiv`, the $`L^2` value on {lean}`WithMetric g` is almost everywhere
+{lean}`u` times the $`L^2` value on $`\operatorname{WithMetric}(\hat{g})`. -/
 theorem toLp_conformalMulEquiv_ae_eq
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x)
@@ -619,8 +652,8 @@ end ConformalCarrier
 
 variable [IsManifold I ∞ M]
 
-/-- **Conformal invariance of the critical `Lᵖ` integral on `H¹`.** Under `conformalMulEquiv`, the
-integral of `|toLp ·| ^ pₙ` is preserved. -/
+/-- *Conformal invariance of the critical $`L^p` integral on $`H^1`.* Under
+{name}`conformalMulEquiv`, the integral of $`|\operatorname{toLp}(\cdot)|^{p_n}` is preserved. -/
 theorem integral_abs_toLp_conformalMulEquiv_rpow
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x)
@@ -643,7 +676,8 @@ theorem integral_abs_toLp_conformalMulEquiv_rpow
 
 variable [T2Space M] [MeasurableSpace M] [BorelSpace M]
 
-/-- Smooth energy on `WithMetric g` written as an integral over `WithMetric g` using `g` on `M`. -/
+/-- Smooth energy on {lean}`WithMetric g` written as an integral over {lean}`WithMetric g` using
+{lean}`g` on {lean}`M`. -/
 private theorem energyForm_ofSmooth_withMetric
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (φ : C^∞⟮I, M; ℝ⟯) :
     energyForm I (SobolevH1.ofSmooth (φ.comp (WithMetric.diffeomorph g ∞).toContMDiffMap))
@@ -664,8 +698,8 @@ private theorem energyForm_ofSmooth_withMetric
       conformalCoefficient (finrank ℝ E) * ‖mgradient I φ y‖ ^ 2 + g.scalarCurvature y * φ y ^ 2]
   simp only [g.scalarCurvature_def]
 
-/-- **Conformal invariance of the diagonal weak Yamabe energy.** On a closed manifold of dimension
-`n ≠ 2`, `conformalMulEquiv` preserves `w ↦ energyForm I w w`. -/
+/-- *Conformal invariance of the diagonal weak Yamabe energy.* On a closed manifold of dimension
+$`n \ne 2`, {name}`conformalMulEquiv` preserves $`w \mapsto \operatorname{energyForm}(I, w, w)`. -/
 theorem energyForm_conformalMulEquiv_self [I.Boundaryless]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x)
@@ -698,8 +732,8 @@ theorem energyForm_conformalMulEquiv_self [I.Boundaryless]
   exact (integral_energy_rescale g hn hu_pos (hf := hf) (hf_pos := hf_pos)
     (vM.contMDiff.of_le (by simp)) (HasCompactSupport.of_compactSpace _)).symm
 
-/-- **Conformal invariance of the weak Yamabe energy form.** On a closed manifold of dimension
-`n ≠ 2`, `conformalMulEquiv` preserves the bilinear form `energyForm`. -/
+/-- *Conformal invariance of the weak Yamabe energy form.* On a closed manifold of dimension
+$`n \ne 2`, {name}`conformalMulEquiv` preserves the bilinear form {name}`energyForm`. -/
 theorem energyForm_conformalMulEquiv [I.Boundaryless]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x)
@@ -716,9 +750,10 @@ theorem energyForm_conformalMulEquiv [I.Boundaryless]
     energyForm_conformalMulEquiv_self g hn hu hu_pos (hf := hf) (hf_pos := hf_pos) v] at hsum
   linarith
 
-/-- **Conformal invariance of the weak Yamabe quotient on `H¹`.** On a closed manifold of dimension
-`n ≠ 2`, let `ĝ = u ^ (4 / (n - 2)) g` for a positive smooth function `u`. Then
-`Q_g(conformalMulEquiv w) = Q_ĝ(w)` for every `w ∈ H¹(WithMetric ĝ)`. -/
+/-- *Conformal invariance of the weak Yamabe quotient on $`H^1`.* On a closed manifold of dimension
+$`n \ne 2`, let $`\hat{g} = u^{4 / (n - 2)} g` for a positive smooth function {lean}`u`. Then
+$`Q_g(\operatorname{conformalMulEquiv}(w)) = Q_{\hat{g}}(w)` for every
+$`w \in H^1(\operatorname{WithMetric}(\hat{g}))`. -/
 theorem weakYamabeQuotient_conformalMulEquiv [I.Boundaryless]
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x)
@@ -731,9 +766,10 @@ theorem weakYamabeQuotient_conformalMulEquiv [I.Boundaryless]
     energyForm_conformalMulEquiv_self g hn hu hu_pos w,
     integral_abs_toLp_conformalMulEquiv_rpow g hu hu_pos w]
 
-/-- **Conformal metrics have the same nonzero weak Yamabe quotients.** On a closed manifold of
-dimension `n ≠ 2`, if `g' ∈ g.conformalClass`, the set of values of `weakYamabeQuotient` on
-nonzero elements of `H¹(WithMetric g')` equals that on `H¹(WithMetric g)`. -/
+/-- *Conformal metrics have the same nonzero weak Yamabe quotients.* On a closed manifold of
+dimension $`n \ne 2`, if {lean}`g' ∈ g.conformalClass`, the set of values of
+{name}`weakYamabeQuotient` on nonzero elements of $`H^1(\operatorname{WithMetric}(g'))` equals that
+on $`H^1(\operatorname{WithMetric}(g))`. -/
 theorem image_weakYamabeQuotient_eq_of_mem_conformalClass [I.Boundaryless]
     (hn : finrank ℝ E ≠ 2)
     {g g' : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
@@ -756,9 +792,9 @@ theorem image_weakYamabeQuotient_eq_of_mem_conformalClass [I.Boundaryless]
     simpa only [Φ, ContinuousLinearEquiv.apply_symm_apply] using
       (weakYamabeQuotient_conformalMulEquiv g hn hu hu_pos (Φ.symm w)).symm
 
-/-- **Conformal invariance of the weak Yamabe infimum.** On a closed manifold of dimension `n ≠ 2`,
-the infimum of `weakYamabeQuotient` over nonzero `H¹` elements depends only on the conformal class
-of the metric. -/
+/-- *Conformal invariance of the weak Yamabe infimum.* On a closed manifold of dimension $`n \ne 2`,
+the infimum of {name}`weakYamabeQuotient` over nonzero $`H^1` elements depends only on the conformal
+class of the metric. -/
 theorem sInf_weakYamabeQuotient_eq_of_mem_conformalClass [I.Boundaryless]
     (hn : finrank ℝ E ≠ 2)
     {g g' : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
@@ -769,7 +805,7 @@ theorem sInf_weakYamabeQuotient_eq_of_mem_conformalClass [I.Boundaryless]
 
 end Invariance
 
-/-! ### First variation and weak Euler–Lagrange equation on `H¹` -/
+/-! ### First variation and weak Euler–Lagrange equation on $`H^1` -/
 
 section FirstVariation
 
@@ -781,7 +817,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- Quadratic derivative of `t ↦ energyForm I (w + t • v) (w + t • v)` at `t = 0`. -/
+/-- Quadratic derivative of {lean}`fun t : ℝ ↦ energyForm I (w + t • v) (w + t • v)` at $`t = 0`. -/
 private theorem hasDerivAt_energyForm_add_smul (w v : SobolevH1 I M) :
     HasDerivAt (fun t : ℝ ↦ energyForm I (w + t • v) (w + t • v))
       (2 * energyForm I v w) 0 := by
@@ -794,11 +830,12 @@ private theorem hasDerivAt_energyForm_add_smul (w v : SobolevH1 I M) :
   · funext t; simp only [Pi.add_apply, id]
   · simp
 
-/-- **First variation of the subcritical Yamabe quotient on `H¹`.** On a closed manifold, for
-`1 < q ≤ pₙ`, `w ≠ 0` and `v` in `H¹(M)` with `N_q(w) = ∫ |toLp w| ^ q dV`, the derivative of
-`t ↦ subcriticalYamabeQuotient I q (w + t • v)` at `t = 0` is
-`2 (E_g(v, w) / N_q(w) ^ (2 / q) - Q^q_g(w) (∫ |w| ^ (q - 2) w v dV) / N_q(w))`, where
-`|w| ^ (q - 2) w` is read as `0` where `w = 0`. -/
+/-- *First variation of the subcritical Yamabe quotient on $`H^1`.* On a closed manifold, for
+$`1 < q \le p_n`, $`w \ne 0` and {lean}`v` in $`H^1(M)` with
+$`N_q(w) = \int |\operatorname{toLp}(w)|^q \, dV`, the derivative of
+{lean}`fun t : ℝ ↦ subcriticalYamabeQuotient I q (w + t • v)` at $`t = 0` is
+$`2 \left(E_g(v, w) / N_q(w)^{2 / q} - Q^q_g(w) \left(\int |w|^{q - 2} w v \, dV\right) / N_q(w)\right)`,
+where $`|w|^{q - 2} w` is read as $`0` where $`w = 0`. -/
 theorem hasDerivAt_subcriticalYamabeQuotient_add_smul [I.Boundaryless] {q : ℝ} (hq : 1 < q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) {w : SobolevH1 I M} (hw : w ≠ 0)
     (v : SobolevH1 I M) :
@@ -841,10 +878,12 @@ theorem hasDerivAt_subcriticalYamabeQuotient_add_smul [I.Boundaryless] {q : ℝ}
     rw [hQw, Real.rpow_sub_one hN0.ne']
     dsimp only [μ]; field_simp
 
-/-- **First variation of the weak Yamabe quotient on `H¹`.** On a closed manifold of dimension
-`n > 2`, for `w ≠ 0` and `v` in `H¹(M)` with `N(w) = ∫ |toLp w| ^ pₙ dV`, the derivative of
-`t ↦ weakYamabeQuotient I (w + t • v)` at `t = 0` is
-`2 (E_g(v, w) / N(w) ^ (2 / pₙ) - Q_g(w) (∫ |w| ^ (pₙ - 2) w v dV) / N(w))`. -/
+/-- *First variation of the weak Yamabe quotient on $`H^1`.* On a closed manifold of dimension
+$`n > 2`, for $`w \ne 0` and {lean}`v` in $`H^1(M)` with
+$`N(w) = \int |\operatorname{toLp}(w)|^{p_n} \, dV`, the derivative of
+{lean}`fun t : ℝ ↦ weakYamabeQuotient I (w + t • v)` at $`t = 0` is
+$`2 \left(E_g(v, w) / N(w)^{2 / p_n} - Q_g(w) \left(\int |w|^{p_n - 2} w v \, dV\right) / N(w)\right)`.
+-/
 theorem hasDerivAt_weakYamabeQuotient_add_smul [I.Boundaryless] (hn : 2 < finrank ℝ E)
     {w : SobolevH1 I M} (hw : w ≠ 0) (v : SobolevH1 I M) :
     HasDerivAt (fun t : ℝ ↦ weakYamabeQuotient I (w + t • v))
@@ -860,9 +899,9 @@ theorem hasDerivAt_weakYamabeQuotient_add_smul [I.Boundaryless] (hn : 2 < finran
     hasDerivAt_subcriticalYamabeQuotient_add_smul (one_lt_two.trans (two_lt_criticalExponent hn))
       le_rfl hw v
 
-/-- **Multiplier of the weak Euler–Lagrange equation.** In dimension `n > 2`, if `w ∈ H¹(M)`
-satisfies `E_g(w, v) = c ∫ |w| ^ (pₙ - 2) w v dV` for all `v ∈ H¹(M)`, then
-`Q_g(w) = c (∫ |w| ^ pₙ dV) ^ (1 - 2 / pₙ)`. -/
+/-- *Multiplier of the weak Euler–Lagrange equation.* In dimension $`n > 2`, if $`w \in H^1(M)`
+satisfies $`E_g(w, v) = c \int |w|^{p_n - 2} w v \, dV` for all $`v \in H^1(M)`, then
+$`Q_g(w) = c \left(\int |w|^{p_n} \, dV\right)^{1 - 2 / p_n}`. -/
 theorem weakYamabeQuotient_eq_of_energyForm_eq (hn : 2 < finrank ℝ E) {w : SobolevH1 I M} {c : ℝ}
     (h : ∀ v : SobolevH1 I M, energyForm I w v =
       c * ∫ x, |SobolevH1.toLp w x| ^ (criticalExponent (finrank ℝ E) - 2) *
@@ -887,9 +926,9 @@ theorem weakYamabeQuotient_eq_of_energyForm_eq (hn : 2 < finrank ℝ E) {w : Sob
     rw [← hN, Real.zero_rpow (by positivity), Real.zero_rpow (by linarith)]; simp
   · rw [Real.rpow_sub hN, Real.rpow_one, mul_div_assoc]
 
-/-- **Multiplier of the weak Euler–Lagrange equation at unit critical norm.** If `w ∈ H¹(M)` solves
-`E_g(w, v) = c ∫ |w| ^ (pₙ - 2) w v dV` with `∫ |w| ^ pₙ dV = 1`, then
-`weakYamabeQuotient I w = c`. -/
+/-- *Multiplier of the weak Euler–Lagrange equation at unit critical norm.* If $`w \in H^1(M)`
+solves $`E_g(w, v) = c \int |w|^{p_n - 2} w v \, dV` with $`\int |w|^{p_n} \, dV = 1`, then
+{lean}`weakYamabeQuotient I w = c`. -/
 theorem weakYamabeQuotient_eq_of_energyForm_eq_of_integral_eq_one (hn : 2 < finrank ℝ E)
     {w : SobolevH1 I M} {c : ℝ}
     (h : ∀ v : SobolevH1 I M, energyForm I w v =
@@ -900,10 +939,12 @@ theorem weakYamabeQuotient_eq_of_energyForm_eq_of_integral_eq_one (hn : 2 < finr
     weakYamabeQuotient I w = c := by
   rw [weakYamabeQuotient_eq_of_energyForm_eq hn h, h1, Real.one_rpow, mul_one]
 
-/-- **Equivalence of variational and distributional weak solutions.** On a closed manifold of
-dimension `n > 2`, an element `w ∈ H¹(M)` satisfies `E_g(w, v) = c ∫ |w| ^ (pₙ - 2) w v dV` for
-every `v ∈ H¹(M)` if and only if it satisfies the integrated-by-parts identity
-`∫ w (L_g φ) dV = c ∫ |w| ^ (pₙ - 2) w φ dV` against every smooth function `φ`. -/
+/-- *Equivalence of variational and distributional weak solutions.* On a closed manifold of
+dimension $`n > 2`, an element $`w \in H^1(M)` satisfies
+$`E_g(w, v) = c \int |w|^{p_n - 2} w v \, dV` for every $`v \in H^1(M)` if and only if it satisfies
+the integrated-by-parts identity
+$`\int w (L_g \varphi) \, dV = c \int |w|^{p_n - 2} w \varphi \, dV` against every smooth function
+$`\varphi`. -/
 theorem forall_energyForm_eq_iff_forall_contMDiff_integral_conformalLaplacian_eq
     [I.Boundaryless] (hn : 2 < finrank ℝ E) (w : SobolevH1 I M) (c : ℝ) :
     (∀ v : SobolevH1 I M, energyForm I w v =
@@ -928,7 +969,7 @@ theorem forall_energyForm_eq_iff_forall_contMDiff_integral_conformalLaplacian_eq
           (by linarith) (criticalExponent_def _).le w)))
       fun φ ↦ by rw [energyForm_ofSmooth_right w φ, h φ, hφ_rhs]⟩
 
-/-- Smooth-direction stationarity implies the weak Euler–Lagrange equation on all of `H¹`. -/
+/-- Smooth-direction stationarity implies the weak Euler–Lagrange equation on all of $`H^1`. -/
 private theorem exists_energyForm_eq_of_forall_ofSmooth_hasDerivAt [I.Boundaryless]
     (hn : 2 < finrank ℝ E) {w : SobolevH1 I M} (hw : w ≠ 0)
     (hcrit : ∀ φ : C^∞⟮I, M; ℝ⟯,
@@ -952,10 +993,10 @@ private theorem exists_energyForm_eq_of_forall_ofSmooth_hasDerivAt [I.Boundaryle
   rw [energyForm_comm (SobolevH1.ofSmooth φ) w, div_eq_iff hNp.ne'] at hsub
   rw [hsub]; dsimp only [c₀]; ring
 
-/-- **The weak Euler–Lagrange equation of the Yamabe quotient on `H¹`.** On a closed manifold of
-dimension `n > 2`, a nonzero `w ∈ H¹(M)` has vanishing directional derivative of
-`weakYamabeQuotient` in every `H¹` direction `v` if and only if it satisfies
-`E_g(w, v) = c ∫ |w| ^ (pₙ - 2) w v dV` for some constant `c` and all `v ∈ H¹(M)`. -/
+/-- *The weak Euler–Lagrange equation of the Yamabe quotient on $`H^1`.* On a closed manifold of
+dimension $`n > 2`, a nonzero $`w \in H^1(M)` has vanishing directional derivative of
+{name}`weakYamabeQuotient` in every $`H^1` direction $`v` if and only if it satisfies
+$`E_g(w, v) = c \int |w|^{p_n - 2} w v \, dV` for some constant $`c` and all $`v \in H^1(M)`. -/
 theorem forall_hasDerivAt_weakYamabeQuotient_add_smul_iff_exists_energyForm_eq
     [I.Boundaryless] (hn : 2 < finrank ℝ E) {w : SobolevH1 I M} (hw : w ≠ 0) :
     (∀ v : SobolevH1 I M,
@@ -983,10 +1024,10 @@ theorem forall_hasDerivAt_weakYamabeQuotient_add_smul_iff_exists_energyForm_eq
       ∂riemannianVolume I M) ^ (2 / criticalExponent (finrank ℝ E)) ≠ 0 := hNp.ne'
   dsimp only [N, p]; field_simp; ring
 
-/-- **Smooth-direction stationarity suffices on `H¹`.** On a closed manifold of dimension `n > 2`,
-a nonzero `w ∈ H¹(M)` is stationary for `weakYamabeQuotient` along all smooth perturbations
-`ofSmooth φ` if and only if it satisfies the weak Euler–Lagrange equation against all
-`v ∈ H¹(M)`. -/
+/-- *Smooth-direction stationarity suffices on $`H^1`.* On a closed manifold of dimension $`n > 2`,
+a nonzero $`w \in H^1(M)` is stationary for {name}`weakYamabeQuotient` along all smooth
+perturbations $`\operatorname{ofSmooth}(\varphi)` if and only if it satisfies the weak
+Euler–Lagrange equation against all $`v \in H^1(M)`. -/
 theorem forall_ofSmooth_hasDerivAt_weakYamabeQuotient_iff_exists_energyForm_eq
     [I.Boundaryless] (hn : 2 < finrank ℝ E) {w : SobolevH1 I M} (hw : w ≠ 0) :
     (∀ φ : C^∞⟮I, M; ℝ⟯,
@@ -998,9 +1039,9 @@ theorem forall_ofSmooth_hasDerivAt_weakYamabeQuotient_iff_exists_energyForm_eq
     (forall_hasDerivAt_weakYamabeQuotient_add_smul_iff_exists_energyForm_eq hn hw).2 h
       (SobolevH1.ofSmooth φ)⟩
 
-/-- **Weak Euler–Lagrange equation for almost everywhere nonnegative `H¹` functions.** When
-`0 ≤ᵐ toLp w`, criticality of `w ≠ 0` is equivalent to the weak Yamabe equation
-`E_g(w, v) = c ∫ w ^ (pₙ - 1) v dV`. -/
+/-- *Weak Euler–Lagrange equation for almost everywhere nonnegative $`H^1` functions.* When
+{lean}`0 ≤ᵐ[riemannianVolume I M] SobolevH1.toLp w`, criticality of $`w \ne 0` is equivalent to the
+weak Yamabe equation $`E_g(w, v) = c \int w^{p_n - 1} v \, dV`. -/
 theorem forall_hasDerivAt_weakYamabeQuotient_add_smul_iff_exists_energyForm_eq_of_ae_nonneg
     [I.Boundaryless] (hn : 2 < finrank ℝ E) {w : SobolevH1 I M} (hw : w ≠ 0)
     (hnn : 0 ≤ᵐ[riemannianVolume I M] SobolevH1.toLp w) :
@@ -1036,7 +1077,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 /-- Smooth density and norm continuity propagate any lower bound from nonzero smooth functions to
-nonzero `H¹` elements. -/
+nonzero $`H^1` elements. -/
 private theorem le_weakYamabeQuotient_of_forall_ofSmooth (hn : 2 < finrank ℝ E) {c : ℝ}
     (hc : ∀ u : C^∞⟮I, M; ℝ⟯, (u : M → ℝ) ≠ 0 → c ≤ yamabeQuotient I u)
     {w : SobolevH1 I M} (hw : w ≠ 0) :
@@ -1054,8 +1095,8 @@ private theorem le_weakYamabeQuotient_of_forall_ofSmooth (hn : 2 < finrank ℝ E
   have hu0 : u = 0 := ContMDiffMap.ext (congrFun h)
   simp [hu0]
 
-/-- **Scalar-curvature lower bound on `H¹`.** On a closed manifold of dimension `n > 2`, every
-`w ∈ H¹(M)` satisfies `Q_g(w) ≥ -‖Scal_g⁻‖_{L^{n/2}}`. -/
+/-- *Scalar-curvature lower bound on $`H^1`.* On a closed manifold of dimension $`n > 2`, every
+$`w \in H^1(M)` satisfies $`Q_g(w) \ge -\|\operatorname{Scal}_g^-\|_{L^{n/2}}`. -/
 theorem neg_integral_scalarCurvature_negPart_rpow_le_weakYamabeQuotient
     (hn : 2 < finrank ℝ E) (w : SobolevH1 I M) :
     -(∫ x, ((CovariantDerivative.leviCivitaConnection I M).scalarCurvature x)⁻ ^
@@ -1069,15 +1110,15 @@ theorem neg_integral_scalarCurvature_negPart_rpow_le_weakYamabeQuotient
       (fun u _ ↦ neg_integral_scalarCurvature_negPart_rpow_le_yamabeQuotient hn
         (u.contMDiff.of_le (by simp))) hw
 
-/-- On a closed manifold of dimension `n > 2`, the weak Yamabe quotients of nonzero `H¹` elements
+/-- On a closed manifold of dimension $`n > 2`, the weak Yamabe quotients of nonzero $`H^1` elements
 are bounded below. -/
 theorem bddBelow_image_weakYamabeQuotient (hn : 2 < finrank ℝ E) :
     BddBelow (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) :=
   ⟨_, fun _ ⟨w, _, h⟩ ↦ h ▸ neg_integral_scalarCurvature_negPart_rpow_le_weakYamabeQuotient hn w⟩
 
-/-- **The Yamabe invariant bounds the energy.** In dimension `n > 2`, every `w ∈ H¹(M)` satisfies
-`Y (∫ |w| ^ pₙ dV) ^ (2 / pₙ) ≤ E_g(w, w)`, where `Y` is the infimum of the weak Yamabe quotient
-over the nonzero elements of `H¹(M)`. -/
+/-- *The Yamabe invariant bounds the energy.* In dimension $`n > 2`, every $`w \in H^1(M)` satisfies
+$`Y \left(\int |w|^{p_n} \, dV\right)^{2 / p_n} \le E_g(w, w)`, where $`Y` is the infimum of the
+weak Yamabe quotient over the nonzero elements of $`H^1(M)`. -/
 theorem sInf_weakYamabeQuotient_mul_le_energyForm (hn : 2 < finrank ℝ E) (w : SobolevH1 I M) :
     sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) *
         (∫ x, |SobolevH1.toLp w x| ^ criticalExponent (finrank ℝ E) ∂riemannianVolume I M) ^
@@ -1094,9 +1135,9 @@ theorem sInf_weakYamabeQuotient_mul_le_energyForm (hn : 2 < finrank ℝ E) (w : 
   have hQ := csInf_le (bddBelow_image_weakYamabeQuotient hn) (mem_image_of_mem _ hw)
   rwa [weakYamabeQuotient_def, le_div_iff₀ (Real.rpow_pos_of_pos (hpos.2 hw) _)] at hQ
 
-/-- **Positive scalar curvature bounds the weak Yamabe quotient away from zero.** On a closed
-manifold of dimension `n > 2` with `Scal_g > 0`, there is a constant `C > 0` such that
-`C ≤ weakYamabeQuotient I w` for every nonzero `w ∈ H¹(M)`. -/
+/-- *Positive scalar curvature bounds the weak Yamabe quotient away from zero.* On a closed manifold
+of dimension $`n > 2` with $`\operatorname{Scal}_g > 0`, there is a constant $`C > 0` such that
+$`C \le \operatorname{weakYamabeQuotient}(I, w)` for every nonzero $`w \in H^1(M)`. -/
 theorem exists_pos_le_weakYamabeQuotient_of_scalarCurvature_pos (hn : 2 < finrank ℝ E)
     (hS : ∀ x, 0 < (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x) :
     ∃ C, 0 < C ∧ ∀ w : SobolevH1 I M, w ≠ 0 → C ≤ weakYamabeQuotient I w := by
@@ -1104,11 +1145,11 @@ theorem exists_pos_le_weakYamabeQuotient_of_scalarCurvature_pos (hn : 2 < finran
   exact ⟨C, hC0, fun w hw ↦ le_weakYamabeQuotient_of_forall_ofSmooth hn
     (fun u hu0 ↦ hCu u (u.contMDiff.of_le (by simp)) hu0) hw⟩
 
-/-- **The Yamabe invariant for constant nonpositive scalar curvature.** If the scalar curvature
-of a nonempty closed manifold of dimension `n > 2` is a constant `c ≤ 0`, then the least weak
-Yamabe quotient of a nonzero `H¹` element is `c Vol(g) ^ (2 / n)`, attained by the constants. So a
-flat metric has Yamabe invariant `0`, and a hyperbolic metric, of scalar curvature
-`-n (n - 1)`, has Yamabe invariant `-n (n - 1) Vol(g) ^ (2 / n)`. -/
+/-- *The Yamabe invariant for constant nonpositive scalar curvature.* If the scalar curvature of a
+nonempty closed manifold of dimension $`n > 2` is a constant $`c \le 0`, then the least weak Yamabe
+quotient of a nonzero $`H^1` element is $`c \operatorname{Vol}(g)^{2 / n}`, attained by the
+constants. So a flat metric has Yamabe invariant $`0`, and a hyperbolic metric, of scalar curvature
+$`-n(n - 1)`, has Yamabe invariant $`-n (n - 1) \operatorname{Vol}(g)^{2 / n}`. -/
 theorem isLeast_image_weakYamabeQuotient_of_scalarCurvature_eq [Nonempty M]
     (hn : 2 < finrank ℝ E) {c : ℝ} (hc : c ≤ 0)
     (hS : ∀ x, (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x = c) :
@@ -1122,9 +1163,9 @@ theorem isLeast_image_weakYamabeQuotient_of_scalarCurvature_eq [Nonempty M]
     exact le_weakYamabeQuotient_of_forall_ofSmooth hn
       (fun u hu0 ↦ hle ⟨u, ⟨u.contMDiff.of_le (by simp), hu0⟩, rfl⟩) hw
 
-/-- **Equality of weak and smooth Yamabe infima.** On a closed manifold of dimension `n > 2`, the
-infimum of `weakYamabeQuotient` over nonzero `H¹` elements equals the infimum of `yamabeQuotient`
-over nonzero smooth functions. -/
+/-- *Equality of weak and smooth Yamabe infima.* On a closed manifold of dimension $`n > 2`, the
+infimum of {name}`weakYamabeQuotient` over nonzero $`H^1` elements equals the infimum of
+{name}`yamabeQuotient` over nonzero smooth functions. -/
 theorem sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient (hn : 2 < finrank ℝ E) :
     sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) =
       sInf (yamabeQuotient I '' {u : M → ℝ | ContMDiff I 𝓘(ℝ) ∞ u ∧ u ≠ 0}) := by
@@ -1156,9 +1197,10 @@ theorem sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient (hn : 2 < finrank ℝ E) 
   exact le_weakYamabeQuotient_of_forall_ofSmooth hn
     (fun u hu0 ↦ csInf_le (hbW.mono hSW) ⟨u, ⟨u.contMDiff, hu0⟩, rfl⟩) hw
 
-/-- **Equality of the weak Yamabe infimum and the positive smooth Yamabe infimum.** On a closed
-manifold of dimension `n > 2`, the infimum of `weakYamabeQuotient` over `{w : H¹(M) | w ≠ 0}` equals
-the infimum of `yamabeQuotient` over strictly positive smooth functions. -/
+/-- *Equality of the weak Yamabe infimum and the positive smooth Yamabe infimum.* On a closed
+manifold of dimension $`n > 2`, the infimum of {name}`weakYamabeQuotient` over
+$`\{w \in H^1(M) \mid w \ne 0\}` equals the infimum of {name}`yamabeQuotient` over strictly positive
+smooth functions. -/
 theorem sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient_pos (hn : 2 < finrank ℝ E) :
     sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) =
       sInf (yamabeQuotient I '' {u : M → ℝ | ContMDiff I 𝓘(ℝ) ∞ u ∧ ∀ x, 0 < u x}) := by
@@ -1173,9 +1215,9 @@ theorem sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient_pos (hn : 2 < finrank ℝ
   · rw [sInf_weakYamabeQuotient_eq_sInf_yamabeQuotient hn,
       ← sInf_yamabeQuotient_pos_eq hn (by simp : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))]
 
-/-- **The weak Yamabe invariant is an infimum over nonnegative elements.** On a closed manifold
-of dimension `n > 2`, the infimum of `weakYamabeQuotient` over nonzero `H¹` elements with
-nonnegative value in `L²` equals its infimum over all nonzero `H¹` elements. -/
+/-- *The weak Yamabe invariant is an infimum over nonnegative elements.* On a closed manifold
+of dimension $`n > 2`, the infimum of {name}`weakYamabeQuotient` over nonzero $`H^1` elements with
+nonnegative value in $`L^2` equals its infimum over all nonzero $`H^1` elements. -/
 theorem sInf_weakYamabeQuotient_nonneg_eq (hn : 2 < finrank ℝ E) :
     sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0 ∧ 0 ≤ SobolevH1.toLp w}) =
       sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) := by
@@ -1196,9 +1238,9 @@ theorem sInf_weakYamabeQuotient_nonneg_eq (hn : 2 < finrank ℝ E) :
   obtain ⟨w', hw'S, hQ⟩ := key w hw
   exact (csInf_le (hbT.mono (image_mono hST)) (mem_image_of_mem _ hw'S)).trans hQ
 
-/-- **Aubin's universal upper bound for positive smooth functions.** On a closed manifold of
-dimension `n > 2`, for every `ε > 0` there is a strictly positive smooth function `u` with
-`yamabeQuotient I u < sphereYamabeConstant n + ε`. -/
+/-- *Aubin's universal upper bound for positive smooth functions.* On a closed manifold of dimension
+$`n > 2`, for every $`\varepsilon > 0` there is a strictly positive smooth function $`u` with
+$`\operatorname{yamabeQuotient}(I, u) < \operatorname{sphereYamabeConstant}(n) + \varepsilon`. -/
 theorem exists_yamabeQuotient_lt (hn : 2 < finrank ℝ E) {ε : ℝ} (hε : 0 < ε) :
     ∃ u : M → ℝ, ContMDiff I 𝓘(ℝ) ∞ u ∧ (∀ x, 0 < u x) ∧
       yamabeQuotient I u < sphereYamabeConstant (finrank ℝ E) + ε := by
@@ -1214,9 +1256,9 @@ theorem exists_yamabeQuotient_lt (hn : 2 < finrank ℝ E) {ε : ℝ} (hε : 0 < 
   exact exists_contMDiff_pos_yamabeQuotient_lt hn (by simp) hv
     (fun h ↦ by subst h; simp [Real.zero_rpow (criticalExponent_pos hn).ne'] at hv_pos) hvQ
 
-/-- **Aubin's bound for the smooth Yamabe invariant.** On a closed manifold of dimension `n > 2`,
-the infimum of `yamabeQuotient` over strictly positive smooth functions is at most
-`sphereYamabeConstant n`. -/
+/-- *Aubin's bound for the smooth Yamabe invariant.* On a closed manifold of dimension $`n > 2`,
+the infimum of {name}`yamabeQuotient` over strictly positive smooth functions is at most
+{forward_lean}`sphereYamabeConstant n`. -/
 theorem sInf_yamabeQuotient_pos_le_sphereYamabeConstant (hn : 2 < finrank ℝ E) :
     sInf (yamabeQuotient I '' {u : M → ℝ | ContMDiff I 𝓘(ℝ) ∞ u ∧ ∀ x, 0 < u x}) ≤
       sphereYamabeConstant (finrank ℝ E) := by
@@ -1227,8 +1269,9 @@ theorem sInf_yamabeQuotient_pos_le_sphereYamabeConstant (hn : 2 < finrank ℝ E)
   obtain ⟨u, hu, hu_pos, huQ⟩ := exists_yamabeQuotient_lt (I := I) (M := M) hn hε
   exact (csInf_le hb ⟨u, ⟨hu, hu_pos⟩, rfl⟩).trans_lt huQ
 
-/-- **Aubin's bound for the weak Yamabe invariant.** On a closed manifold of dimension `n > 2`, the
-infimum of `weakYamabeQuotient` over nonzero `H¹` elements is at most `sphereYamabeConstant n`. -/
+/-- *Aubin's bound for the weak Yamabe invariant.* On a closed manifold of dimension $`n > 2`, the
+infimum of {name}`weakYamabeQuotient` over nonzero $`H^1` elements is at most
+{forward_lean}`sphereYamabeConstant n`. -/
 theorem sInf_weakYamabeQuotient_le_sphereYamabeConstant (hn : 2 < finrank ℝ E) :
     sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) ≤
       sphereYamabeConstant (finrank ℝ E) := by

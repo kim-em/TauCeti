@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Analysis.PositiveDefinite.CircleMoment
 import TauCeti.Analysis.Bochner.Herglotz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-definite sequences with a singular Toeplitz section
 
-By Herglotz's theorem a positive-definite sequence `φ : ℤ → ℂ` is the moment sequence
-`φ k = ∫ zᵏ dμ(z)` of a finite measure `μ` on the unit circle. If its Toeplitz section of size
-`n + 1` is not positive definite, then some set of at most `n` points carries `μ`, so `μ` is a
-finite sum of point masses: `φ k = ∑_{z ∈ s} w z zᵏ` for every `k : ℤ`, with at most `n` distinct
-points `z` and positive weights `w z`. The Toeplitz section of size `m` of `φ` then has rank
-`min m |s|`, so the ranks grow by one with the size until they reach the number of atoms, and stay
-there.
+By Herglotz's theorem a positive-definite sequence $`\varphi : \mathbb{Z} \to \mathbb{C}` is the
+moment sequence $`\varphi(k) = \int z^k \, d\mu(z)` of a finite measure $`\mu` on the unit circle.
+If its Toeplitz section of size $`n + 1` is not positive definite, then some set of at most $`n`
+points carries $`\mu`, so $`\mu` is a finite sum of point masses:
+$`\varphi k = \sum_{z \in s} w z z^k` for every $`k : \mathbb{Z}`, with at most $`n` distinct points
+$`z` and positive weights $`w(z)`. The Toeplitz section of size $`m` of $`\varphi` then has rank
+$`\min(m, |s|)`, so the ranks grow by one with the size until they reach the number of atoms, and
+stay there.
 
 ## Main results
 
-* `TauCeti.exists_finset_of_not_posDef_toeplitzSection`: a positive-definite sequence with a
-  singular Toeplitz section of size `n + 1` is the moment sequence of at most `n` positive point
-  masses on the circle, and the rank of its section of size `m` is `min m |s|`.
+* {forward}`TauCeti.exists_finset_of_not_posDef_toeplitzSection`: a positive-definite sequence with
+  a singular Toeplitz section of size $`n + 1` is the moment sequence of at most $`n` positive point
+  masses on the circle, and the rank of its section of size $`m` is $`\min(m, |s|)`.
 -/
 
 public section
@@ -33,10 +37,11 @@ open scoped ComplexOrder
 
 namespace TauCeti
 
-/-- **Singular Toeplitz sections and finitely many atoms.** If `φ : ℤ → ℂ` is positive definite
-and its Toeplitz section of size `n + 1` is not positive definite, then there are a set `s` of at
-most `n` points of the circle and weights `w` positive on `s` with `φ k = ∑_{z ∈ s} w z zᵏ` for
-every `k : ℤ`; moreover the section of every size `m` has rank `min m |s|`. -/
+/-- *Singular Toeplitz sections and finitely many atoms.* If $`\varphi : \mathbb{Z} \to \mathbb{C}`
+is positive definite and its Toeplitz section of size $`n + 1` is not positive definite, then there
+are a set $`s` of at most {lean}`n` points of the circle and weights $`w` positive on $`s` with
+$`\varphi k = \sum_{z \in s} w z z^k` for every $`k : \mathbb{Z}`; moreover the section of every
+size $`m` has rank $`\min(m, |s|)`. -/
 theorem exists_finset_of_not_posDef_toeplitzSection {φ : ℤ → ℂ} (hφ : IsPositiveDefiniteSub φ)
     {n : ℕ} (hn : ¬(toeplitzSection φ (n + 1)).PosDef) :
     ∃ (s : Finset Circle) (w : Circle → ℝ), s.card ≤ n ∧ (∀ z ∈ s, 0 < w z) ∧

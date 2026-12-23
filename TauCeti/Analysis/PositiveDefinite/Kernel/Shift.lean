@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Matrix.PosSemidef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded positive-definite kernels decrease along a symmetric shift
 
-Let `K` be a positive-definite kernel on a type `α` and let `σ : α → α` be a *symmetric shift*,
-meaning `K (σ p) q = K p (σ q)`. If the diagonal of `K` is bounded — which by Cauchy--Schwarz is
-the same as `K` being bounded — then the shifted kernel is dominated by `K`: the difference
+Let $`K` be a positive-definite kernel on a type $`\alpha` and let $`\sigma : \alpha \to \alpha` be
+a _symmetric shift_, meaning $`K(\sigma(p), q) = K(p, \sigma(q))`. If the diagonal of $`K` is
+bounded — which by Cauchy--Schwarz is the same as $`K` being bounded — then the shifted kernel is
+dominated by $`K`: the difference
 
-`(p, q) ↦ K p q - K (σ p) q`
+$`(p, q) \mapsto K(p, q) - K(\sigma(p), q)`
 
-is again positive definite. Boundedness cannot be dropped — for `K p q = exp (p + q)` on `ℝ` and
-`σ = (· + 1)` the difference is *negative* definite — and it is exactly what the proof consumes.
+is again positive definite. Boundedness cannot be dropped — for $`K(p, q) = \exp(p + q)` on
+$`\mathbb{R}` and $`\sigma = (\cdot + 1)` the difference is _negative_ definite — and it is exactly
+what the proof consumes.
 
 The mechanism is a moment-problem estimate. Fixing a finite family of points and coefficients, the
-numbers `a n = ∑ᵢⱼ conj (cᵢ) K (σⁿ pᵢ) (pⱼ) c ⱼ` form a positive-semidefinite Hankel matrix
-`(m, n) ↦ a (m + n)`, because the shift can be moved from one argument to the other, and they are
-bounded above. The matrix estimate `TauCeti.sub_nonneg_of_posSemidef_hankel` then gives
-`a 0 - a 1 ≥ 0`, which is the quadratic form of the difference kernel.
+numbers $`a(n) = \sum_{i,j} \overline{c_i} \, K(\sigma^n(p_i), p_j) \, c_j` form a
+positive-semidefinite Hankel matrix $`(m, n) \mapsto a (m + n)`, because the shift can be moved from
+one argument to the other, and they are bounded above. The matrix estimate
+{name}`TauCeti.sub_nonneg_of_posSemidef_hankel` then gives $`a 0 - a 1 \ge 0`, which is the
+quadratic form of the difference kernel.
 
-For the Berg--Christensen--Ressel kernel of a bounded positive-definite function on `ℝ≥0 × V`,
-applying this result to a time shift shows that the corresponding time difference is positive
-definite. Iterating these differences gives complete monotonicity of the zero-spatial time axis
-in the finite-difference sense.
+For the Berg--Christensen--Ressel kernel of a bounded positive-definite function on
+$`\mathbb{R}\ge0 \times V`, applying this result to a time shift shows that the corresponding time
+difference is positive definite. Iterating these differences gives complete monotonicity of the
+zero-spatial time axis in the finite-difference sense.
 
 ## Main declarations
 
-* `TauCeti.posSemidef_sub_comp_shift`: the difference of a bounded positive-definite kernel and its
-  shift by a symmetric shift is positive definite.
+* {forward}`TauCeti.posSemidef_sub_comp_shift`: the difference of a bounded positive-definite kernel
+  and its shift by a symmetric shift is positive definite.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 4.
 -/
 
@@ -59,7 +65,7 @@ variable {α : Type v} {K : α → α → 𝕜} {σ : α → α}
 
 omit [RCLike 𝕜] in
 /-- A symmetric shift can be split between the two arguments of the kernel:
-`K (σ^[m + n] p) q = K (σ^[m] p) (σ^[n] q)`. -/
+{lean}`K (σ^[m + n] p) q = K (σ^[m] p) (σ^[n] q)`. -/
 private theorem apply_iterate_add (hshift : ∀ p q, K (σ p) q = K p (σ q)) (m n : ℕ) (p q : α) :
     K (σ^[m + n] p) q = K (σ^[m] p) (σ^[n] q) := by
   induction n generalizing q with
@@ -75,11 +81,12 @@ private theorem apply_iterate_right (hshift : ∀ p q, K (σ p) q = K p (σ q)) 
   simpa using (apply_iterate_add hshift 0 n p q).symm
 
 /-- The quadratic forms of a positive-definite kernel along the iterates of a symmetric shift
-assemble into a positive-semidefinite **Hankel** matrix: for a fixed finite family of points `v`
-and coefficients `c`, the sequence `a n = ∑ᵢⱼ conj (cᵢ) · K (σⁿ (v i)) (v j) · cⱼ` has
-`(m, n) ↦ a (m + n)` positive semidefinite. Its entries are real because `K` is Hermitian and the
-shift can be moved between the two arguments, and its quadratic forms are quadratic forms of `K`
-itself, taken at the shifted points. -/
+assemble into a positive-semidefinite *Hankel* matrix: for a fixed finite family of points {lean}`v`
+and coefficients {lean}`c`, the sequence
+$`a(n) = \sum_{i,j} \overline{c_i} \cdot K(\sigma^n(v(i)), v(j)) \cdot c_j` has
+$`(m, n) \mapsto a (m + n)` positive semidefinite. Its entries are real because {lean}`K` is
+Hermitian and the shift can be moved between the two arguments, and its quadratic forms are
+quadratic forms of {lean}`K` itself, taken at the shifted points. -/
 private theorem posSemidef_hankel_of_iterate_shift {ι : Type v} [Fintype ι] {a : ℕ → 𝕜}
     (hK : Matrix.PosSemidef K) (hshift : ∀ p q, K (σ p) q = K p (σ q)) {v : ι → α} {c : ι → 𝕜}
     (hadef : ∀ n, a n = ∑ i, ∑ j, star (c i) * K (σ^[n] (v i)) (v j) * c j) :
@@ -117,11 +124,12 @@ private theorem posSemidef_hankel_of_iterate_shift {ι : Type v} [Fintype ι] {a
       _ = ∑ s, ∑ t, star (e s) * a (w s + w t) * e t := by
           simp only [hexp]
 
-/-- **The difference of a bounded positive-definite kernel and its shift is positive definite.**
-Here `σ` is a *symmetric* shift, `K (σ p) q = K p (σ q)`, and the diagonal of `K` is bounded in
-norm by `C` — which by Cauchy--Schwarz bounds `K` everywhere. Boundedness is essential: for the
-(unbounded) kernel `(p, q) ↦ exp (p + q)` on `ℝ` and the shift `σ = (· + 1)` the difference below
-is the negative of a positive-definite kernel. -/
+/-- *The difference of a bounded positive-definite kernel and its shift is positive definite.* Here
+{lean}`σ` is a _symmetric_ shift, $`K(\sigma(p), q) = K(p, \sigma(q))`, and the diagonal of
+{lean}`K` is bounded in norm by {lean}`C` — which by Cauchy--Schwarz bounds {lean}`K` everywhere.
+Boundedness is essential: for the (unbounded) kernel $`(p, q) \mapsto \exp (p + q)` on $`\mathbb{R}`
+and the shift $`\sigma = (\cdot + 1)` the difference below is the negative of a positive-definite
+kernel. -/
 theorem posSemidef_sub_comp_shift {C : ℝ} (hK : Matrix.PosSemidef K)
     (hshift : ∀ p q, K (σ p) q = K p (σ q)) (hbdd : ∀ p, ‖K p p‖ ≤ C) :
     Matrix.PosSemidef fun p q : α => K p q - K (σ p) q := by

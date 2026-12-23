@@ -10,17 +10,19 @@ public import TauCeti.Algebra.Polynomial.FieldDivision
 public import TauCeti.Analysis.Polynomial.L1Norm
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Bounded remainders of powers of the indeterminate
 
 If a polynomial splits, its roots lie in the closed unit disc and its roots on the
-unit circle are simple, the remainders of all powers of `X` have uniformly bounded
+unit circle are simple, the remainders of all powers of $`X` have uniformly bounded
 coefficient ℓ¹-norm. These remainders give the weights expressing any term of a
 homogeneous linear recurrence in terms of its initial values.
 
-Adjoining a factor `X - C z` to the divisor gives a contractive recurrence for the new
-remainders when `‖z‖ < 1`. On the boundary, simplicity lets us recover the correction
-to the old remainder by evaluating at `z`.
+Adjoining a factor $`X - C(z)` to the divisor gives a contractive recurrence for the new
+remainders when $`\|z\| < 1`. On the boundary, simplicity lets us recover the correction
+to the old remainder by evaluating at $`z`.
 -/
 
 public section
@@ -83,7 +85,7 @@ private theorem exists_l1Norm_X_pow_mod_le_of_eval_ne_zero
   exact mul_le_mul_of_nonneg_left hdiv q.l1Norm_nonneg
 
 /-- If the roots of a split polynomial lie in the closed unit disc and those on the
-unit circle are simple, the remainders of `X ^ n` modulo the polynomial have uniformly
+unit circle are simple, the remainders of $`X^n` modulo the polynomial have uniformly
 bounded coefficient ℓ¹-norm. The divisor need not be monic. -/
 theorem Splits.exists_l1Norm_X_pow_mod_le {p : K[X]} (hs : p.Splits)
     (hr : ∀ z : K, p.IsRoot z → ‖z‖ ≤ 1 ∧ (‖z‖ = 1 → p.rootMultiplicity z = 1)) :

@@ -22,9 +22,9 @@ set_option doc.verso true
 /-!
 # Strichartz estimates for the wave equation at the pairs $`(2, r)`
 
-Let $`E` have dimension $`n \ge 4`, let `W₊(t) = exp(itD)`, $`D = \sqrt{-\Delta}`, be the half-wave
-propagator, and let $`P_j`, $`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers with the
-homogeneous Littlewood–Paley cutoffs $`\psi_j` ({name}`ContDiffBump.littlewoodPaley`). The
+Let $`E` have dimension $`n \ge 4`, let $`W_+(t) = \exp(itD)`, $`D = \sqrt{-\Delta}`, be the
+half-wave propagator, and let $`P_j`, $`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers with
+the homogeneous Littlewood–Paley cutoffs $`\psi_j` ({name}`ContDiffBump.littlewoodPaley`). The
 wave-admissible pairs with time exponent $`q = 2` are the $`(2, r)` with
 $`1 + (n - 1) / r \le (n - 1) / 2`, that is $`r_0 \le r \le \infty` for the endpoint exponent
 $`r_0 = 2 (n - 1) / (n - 3)`. At $`r = r_0` the frequency-localized estimates are the Keel–Tao
@@ -32,30 +32,32 @@ endpoint estimates of {module}`TauCeti.Analysis.PDE.Wave.Endpoint`. This file pr
 *non-sharp pairs* $`(2, r)`, $`r_0 < r \le \infty`, where $`1 + (n - 1) / r < (n - 1) / 2`, with the
 scaling-critical regularity $`\gamma = n / 2 - n / r - 1 / 2`:
 
-* `‖W₊(t) Pⱼ f‖_{L²_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`, in mixed norm
+* $`\|W_+(t) P_j f\|_{L^2_t L^r_x} \le C 2^{j\gamma} \|f\|_2`, in mixed norm
   ({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_lt_endpoint`),
-  in weak form, and in the dual form `‖∫ W₊(-s) Pⱼ F(s) ds‖₂ ≤ C 2^{jγ} ‖F‖_{L²_t L^{r'}_x}`
+  in weak form, and in the dual form
+  $`\left\|\int W_+(-s) P_j F(s) \, ds\right\|_2 \le C 2^{j\gamma} \|F\|_{L^2_t L^{r'}_x}`
   ({forward}`ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_of_lt_endpoint`).
   Joined with the endpoint case, the mixed-norm form holds at every pair $`(2, r)`
   ({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_le_endpoint`);
-* on the whole time line, with data in the homogeneous Besov space `\dot B^γ_{2,1}`,
-  `‖W₊(t) f‖_{L²_t L^r_x} ≤ C ∑ⱼ 2^{jγ} ‖Pⱼ f‖₂` and the same for $`W_-(t) = W_+(-t)`, now at every
-  pair $`(2, r)`, the endpoint included
+* on the whole time line, with data in the homogeneous Besov space $`\dot B^{\gamma}_{2,1}`,
+  $`\|W_+(t) f\|_{L^2_t L^r_x} \le C \sum_j 2^{j\gamma} \|P_j f\|_2` and the same for
+  $`W_-(t) = W_+(-t)`, now at every pair $`(2, r)`, the endpoint included
   ({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_le_endpoint`). Joined
   with the pairs with $`q > 2` of {module}`TauCeti.Analysis.PDE.Wave.HomogeneousStrichartz`, this
   holds at every wave-admissible pair with $`2 \le q < \infty`, $`r = \infty` included
   ({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_two_le`);
-* for $`r < \infty`, with data in the homogeneous Sobolev space `\dot H^γ` in its Littlewood–Paley
-  form, `‖W₊(t) f‖_{L²_t L^r_x} ≤ C (∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2}` and the same for $`W_-(t)`, again
-  at every pair $`(2, r)`, the endpoint included
+* for $`r < \infty`, with data in the homogeneous Sobolev space $`\dot H^{\gamma}` in its
+  Littlewood–Paley form,
+  $`\|W_+(t) f\|_{L^2_t L^r_x} \le C \left(\sum_j 2^{2j\gamma} \|P_j f\|_2^2\right)^{1/2}` and the
+  same for $`W_-(t)`, again at every pair $`(2, r)`, the endpoint included
   ({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_sq_rpow_of_le_endpoint`).
 
-The same estimates hold for the propagators of the wave equation `∂ₜ²u = Δu`, at every pair
-$`(2, r)`, the endpoint included: for `cos(tD)` with the weight `2^{jγ}`, for `D⁻¹ sin(tD)` with the
-weight $`2^{j(\gamma - 1)}`, and for the free solution `u(t) = cos(tD) f + D⁻¹ sin(tD) g` with data
-$`u(0) = f` and `∂ₜu(0) = g`,
+The same estimates hold for the propagators of the wave equation $`\partial_t^2 u = \Delta u`, at
+every pair $`(2, r)`, the endpoint included: for $`\cos(tD)` with the weight $`2^{j\gamma}`, for
+$`D^{-1} \sin(tD)` with the weight $`2^{j(\gamma - 1)}`, and for the free solution
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g` with data $`u(0) = f` and $`\partial_t u(0) = g`,
 
-`‖u‖_{L²_t L^r_x} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ f‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ g‖₂)`
+$`\|u\|_{L^2_t L^r_x} \le C \left(\sum_j 2^{j\gamma} \|P_j f\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j g\|_2\right)`
 
 (in the {name}`ContDiffBump` namespace,
 {forward (full := ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_of_le_endpoint)}`exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_of_le_endpoint`),
@@ -67,13 +69,15 @@ and, joined with the pairs with $`q > 2` of {module}`TauCeti.Analysis.PDE.Wave.S
 so does the square-sum form when $`r < \infty` (in the {name}`ContDiffBump` namespace,
 {forward (full := ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_sq_rpow_of_two_le)}`exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_sq_rpow_of_two_le`).
 Every strong solution of the free equation on an interval of times containing $`0` agrees there with
-the free solution for $`f = u(0)` and `g = ∂ₜu(0)`, so it satisfies these estimates on that interval
+the free solution for $`f = u(0)` and $`g = \partial_t u(0)`, so it satisfies these estimates on
+that interval
 ({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_of_isWaveSolutionOn_of_le_endpoint`).
 Together with the pairs with $`q > 2` of {module}`TauCeti.Analysis.PDE.Wave.HomogeneousStrichartz`
 and {module}`TauCeti.Analysis.PDE.Wave.Sobolev.Strichartz`, which also treat $`q = \infty`, this
 gives the homogeneous estimates of Tao's Theorem 2.6 at every wave-admissible pair with finite $`r`
-in dimension $`n \ge 4`. At $`r = \infty` only the forms with `\dot B^γ_{2,1}` and
-`\dot B^{γ - 1}_{2,1}` data are proved, not the `\dot H^γ × \dot H^{γ - 1}` form of Tao's theorem.
+in dimension $`n \ge 4`. At $`r = \infty` only the forms with $`\dot B^{\gamma}_{2,1}` and
+$`\dot B^{\gamma - 1}_{2,1}` data are proved, not the $`\dot H^{\gamma} \times \dot H^{\gamma - 1}`
+form of Tao's theorem.
 
 At the pairs $`(2, r)` with $`r > r_0` the abstract endpoint theorem does not apply directly.
 Instead the estimates come from the endpoint ones by *Bernstein's inequality*: some dyadic
@@ -84,9 +88,9 @@ $`L^{r_0}` to $`L^r` with norm at most a constant times $`2^{jn (1/r_0 - 1/r)}`
 $`n / 2 - n / r_0 - 1 / 2 + n (1 / r_0 - 1 / r) = \gamma`, the powers of $`2^j` match. In the dual
 form Bernstein's inequality is applied to the forcing, from $`L^{r'}` to $`L^{r_0'}`.
 
-Since `cos(τD) = (W₊(τ) + W₊(-τ)) / 2` and `D⁻¹ sin(τD) Pⱼ` is $`2^{-j}` times a combination of
-$`W_+(\pm\tau)` applied to a reproducing multiplier of $`P_j`, the block estimates for `cos(tD)` and
-`D⁻¹ sin(tD)` follow from those for $`W_+(t)`
+Since $`\cos(\tau D) = (W_+(\tau) + W_+(-\tau)) / 2` and $`D^{-1} \sin(\tau D) P_j` is $`2^{-j}`
+times a combination of $`W_+(\pm\tau)` applied to a reproducing multiplier of $`P_j`, the block
+estimates for $`\cos(tD)` and $`D^{-1} \sin(tD)` follow from those for $`W_+(t)`
 ({name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_halfWavePropagator`,
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_halfWavePropagator`).
 All block estimates are summed over $`j` by Minkowski's inequality, in the $`\mathcal{l}^1` form
@@ -128,7 +132,7 @@ let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley symbol $
 exponent, $`r = \infty` included. Put $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for
 every $`j \in \mathbb{Z}` and every $`f \in L^2(E)`,
 
-`‖W₊(t) Pⱼ f‖_{L²_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|W_+(t) P_j f\|_{L^2_t L^r_x} \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_lt_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal < ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -184,7 +188,7 @@ let $`1 + (n - 1) / r < (n - 1) / 2`, with Hölder conjugate {lean}`r'`. Put
 $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`j \in \mathbb{Z}` and every
 almost everywhere strongly measurable $`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ W₊(-s) Pⱼ F(s) ds‖₂ ≤ C 2^{jγ} ‖F‖_{L²_t L^{r'}_x}`. -/
+$`\left\|\int W_+(-s) P_j F(s) \, ds\right\|_2 \le C 2^{j\gamma} \|F\|_{L^2_t L^{r'}_x}`. -/
 theorem exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_of_lt_endpoint
     [r'.HolderConjugate r] (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal < ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -233,7 +237,8 @@ let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley symbol $
 $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`j \in \mathbb{Z}`, every
 $`f \in L^2(E)` and every integrable $`G : \mathbb{R} \to L^2(E)`,
 
-`|∫ ⟪W₊(t) Pⱼ f, G(t)⟫ dt| ≤ C 2^{jγ} ‖f‖₂ ‖G‖_{L²_t L^{r'}_x}`. -/
+$`\left|\int \langle W_+(t) P_j f, G(t)\rangle \, dt\right| \le C 2^{j\gamma} \|f\|_2 \|G\|_{L^2_t L^{r'}_x}`.
+-/
 theorem exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le_of_lt_endpoint
     [r'.HolderConjugate r] (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal < ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -277,7 +282,7 @@ let $`1 + (n - 1) / r \le (n - 1) / 2`, the endpoint exponent and $`r = \infty` 
 $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`j \in \mathbb{Z}` and every
 $`f \in L^2(E)`,
 
-`‖W₊(t) Pⱼ f‖_{L²_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`.
+$`\|W_+(t) P_j f\|_{L^2_t L^r_x} \le C 2^{j\gamma} \|f\|_2`.
 
 This is the Keel–Tao endpoint estimate at $`r = r_0` and Bernstein's inequality beyond it. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_le_endpoint
@@ -355,12 +360,13 @@ private theorem exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_le_endpoint
     (two_le_of_le_endpoint hn hr0 hr) hr_top σ T (fun x ↦ (hT x).aestronglyMeasurable) hcomm hloc
 
 /-- *The Strichartz estimate for the half-wave propagator at the pairs $`(2, r)` with data in
-`\dot B^γ_{2,1}`.* Let {lean}`E` have dimension $`n \ge 4`, let $`\psi_j` be the Littlewood–Paley
-cutoffs built from {lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`.
-Let $`1 + (n - 1) / r \le (n - 1) / 2`, the endpoint exponent and $`r = \infty` included, and let
-$`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`f \in L^2(E)`,
+$`\dot B^{\gamma}_{2,1}`.* Let {lean}`E` have dimension $`n \ge 4`, let $`\psi_j` be the
+Littlewood–Paley cutoffs built from {lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with
+symbol $`\psi_j`. Let $`1 + (n - 1) / r \le (n - 1) / 2`, the endpoint exponent and $`r = \infty`
+included, and let $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every
+$`f \in L^2(E)`,
 
-`‖W₊(t) f‖_{L²_t L^r_x} ≤ C ∑ⱼ 2^{jγ} ‖Pⱼ f‖₂`. -/
+$`\|W_+(t) f\|_{L^2_t L^r_x} \le C \sum_j 2^{j\gamma} \|P_j f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -374,11 +380,11 @@ theorem exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_le_endpoint
     (φ.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_le_endpoint hn hr)
 
 /-- *The Strichartz estimate for the backward half-wave propagator at the pairs $`(2, r)` with data
-in `\dot B^γ_{2,1}`.* Under the hypotheses of
+in $`\dot B^{\gamma}_{2,1}`.* Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_le_endpoint`, for
 $`W_-(t) = W_+(-t)` there is $`C` such that for every $`f \in L^2(E)`,
 
-`‖W₊(-t) f‖_{L²_t L^r_x} ≤ C ∑ⱼ 2^{jγ} ‖Pⱼ f‖₂`. -/
+$`\|W_+(-t) f\|_{L^2_t L^r_x} \le C \sum_j 2^{j\gamma} \|P_j f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_neg_le_tsum_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -393,9 +399,9 @@ theorem exists_eLpNorm_eLpNorm_halfWavePropagator_neg_le_tsum_of_le_endpoint
     |>.eLpNorm_eLpNorm_comp_neg).trans_le (hC m hm f)⟩
 
 /-- *The Strichartz estimate for the half-wave propagator at every wave-admissible pair with
-$`2 \le q < \infty`, with data in `\dot B^γ_{2,1}`.* Let {lean}`E` be nontrivial of dimension $`n`,
-let $`\psi_j` be the Littlewood–Paley cutoffs built from {lean}`φ`, and let $`P_j` be the $`L^2`
-Fourier multiplier with symbol $`\psi_j`. Let $`(q, r)` be wave-admissible,
+$`2 \le q < \infty`, with data in $`\dot B^{\gamma}_{2,1}`.* Let {lean}`E` be nontrivial of
+dimension $`n`, let $`\psi_j` be the Littlewood–Paley cutoffs built from {lean}`φ`, and let $`P_j`
+be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let $`(q, r)` be wave-admissible,
 $`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty`, the exponent $`r = \infty`
 included, where $`q = 2` is allowed only in dimension $`n \ge 4`, and let
 $`\gamma = n / 2 - n / r - 1 / q`. The pairs $`(2, r)` are
@@ -403,7 +409,7 @@ $`\gamma = n / 2 - n / r - 1 / q`. The pairs $`(2, r)` are
 with $`q > 2` are {name}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum`. There is
 $`C` such that for every $`f \in L^2(E)`,
 
-`‖W₊(t) f‖_{L^q_t L^r_x} ≤ C ∑ⱼ 2^{jγ} ‖Pⱼ f‖₂`. -/
+$`\|W_+(t) f\|_{L^q_t L^r_x} \le C \sum_j 2^{j\gamma} \|P_j f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_two_le [Nontrivial E] {q : ℝ≥0}
     (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -422,11 +428,11 @@ theorem exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_two_le [Nontrivial 
     exact φ.exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_le_endpoint (hq2 rfl) hqr
 
 /-- *The Strichartz estimate for the backward half-wave propagator at every wave-admissible pair
-with $`2 \le q < \infty`, with data in `\dot B^γ_{2,1}`.* Under the hypotheses of
+with $`2 \le q < \infty`, with data in $`\dot B^{\gamma}_{2,1}`.* Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_of_two_le`, for
 $`W_-(t) = W_+(-t)` there is $`C` such that for every $`f \in L^2(E)`,
 
-`‖W₊(-t) f‖_{L^q_t L^r_x} ≤ C ∑ⱼ 2^{jγ} ‖Pⱼ f‖₂`. -/
+$`\|W_+(-t) f\|_{L^q_t L^r_x} \le C \sum_j 2^{j\gamma} \|P_j f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_neg_le_tsum_of_two_le [Nontrivial E]
     {q : ℝ≥0} (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -444,12 +450,12 @@ theorem exists_eLpNorm_eLpNorm_halfWavePropagator_neg_le_tsum_of_two_le [Nontriv
     |>.eLpNorm_eLpNorm_comp_neg).trans_le (hC m hm f)⟩
 
 /-- *The Strichartz estimate for the half-wave propagator at the pairs $`(2, r)` with data in
-`\dot H^γ`.* Let {lean}`E` have dimension $`n \ge 4`, let $`\psi_j` be the Littlewood–Paley cutoffs
-built from {lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let
-$`1 + (n - 1) / r \le (n - 1) / 2` with $`r < \infty`, the endpoint exponent included, and let
+$`\dot H^{\gamma}`.* Let {lean}`E` have dimension $`n \ge 4`, let $`\psi_j` be the Littlewood–Paley
+cutoffs built from {lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`.
+Let $`1 + (n - 1) / r \le (n - 1) / 2` with $`r < \infty`, the endpoint exponent included, and let
 $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`f \in L^2(E)`,
 
-`‖W₊(t) f‖_{L²_t L^r_x} ≤ C (∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2}`. -/
+$`\|W_+(t) f\|_{L^2_t L^r_x} \le C \left(\sum_j 2^{2j\gamma} \|P_j f\|_2^2\right)^{1/2}`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_sq_rpow_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -467,11 +473,11 @@ theorem exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_sq_rpow_of_le_endpoint
     (φ.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_le_endpoint hn hr)
 
 /-- *The Strichartz estimate for the backward half-wave propagator at the pairs $`(2, r)` with data
-in `\dot H^γ`.* Under the hypotheses of
+in $`\dot H^{\gamma}`.* Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_le_tsum_sq_rpow_of_le_endpoint`, for
 $`W_-(t) = W_+(-t)` there is $`C` such that for every $`f \in L^2(E)`,
 
-`‖W₊(-t) f‖_{L²_t L^r_x} ≤ C (∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2}`. -/
+$`\|W_+(-t) f\|_{L^2_t L^r_x} \le C \left(\sum_j 2^{2j\gamma} \|P_j f\|_2^2\right)^{1/2}`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_neg_le_tsum_sq_rpow_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -488,15 +494,16 @@ theorem exists_eLpNorm_eLpNorm_halfWavePropagator_neg_le_tsum_sq_rpow_of_le_endp
   exact ⟨C, fun m hm f ↦ ((continuous_phasePropagator_apply _ f).aestronglyMeasurable
     |>.eLpNorm_eLpNorm_comp_neg).trans_le (hC m hm f)⟩
 
-/-! ### `cos(tD)`, `D⁻¹ sin(tD)` and the free wave equation -/
+/-! ### $`\cos(tD)`, $`D^{-1} \sin(tD)` and the free wave equation -/
 
-/-- *The Strichartz estimate for the frequency-localized `cos(tD)` at the pairs $`(2, r)`* in mixed
-norm. Let {lean}`E` have dimension $`n \ge 4`, let $`P_j` be the $`L^2` Fourier multiplier with the
-Littlewood–Paley symbol $`\psi_j` built from {lean}`φ`, and let $`1 + (n - 1) / r \le (n - 1) / 2`,
-the endpoint exponent and $`r = \infty` included. Put $`\gamma = n / 2 - n / r - 1 / 2`. There is
-$`C` such that for every $`j \in \mathbb{Z}` and every $`f \in L^2(E)`,
+/-- *The Strichartz estimate for the frequency-localized $`\cos(tD)` at the pairs $`(2, r)`* in
+mixed norm. Let {lean}`E` have dimension $`n \ge 4`, let $`P_j` be the $`L^2` Fourier multiplier
+with the Littlewood–Paley symbol $`\psi_j` built from {lean}`φ`, and let
+$`1 + (n - 1) / r \le (n - 1) / 2`, the endpoint exponent and $`r = \infty` included. Put
+$`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`j \in \mathbb{Z}` and every
+$`f \in L^2(E)`,
 
-`‖cos(tD) Pⱼ f‖_{L²_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|\cos(tD) P_j f\|_{L^2_t L^r_x} \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -509,12 +516,12 @@ theorem exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_le_endpoi
   φ.exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_halfWavePropagator one_le_two
     (φ.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_le_endpoint hn hr)
 
-/-- *The Strichartz estimate for the frequency-localized `D⁻¹ sin(tD)` at the pairs $`(2, r)`* in
-mixed norm. Under the hypotheses of
+/-- *The Strichartz estimate for the frequency-localized $`D^{-1} \sin(tD)` at the pairs $`(2, r)`*
+in mixed norm. Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_le_endpoint`,
 there is $`C` such that for every $`j \in \mathbb{Z}` and every $`g \in L^2(E)`,
 
-`‖D⁻¹ sin(tD) Pⱼ g‖_{L²_t L^r_x} ≤ C 2^{j(γ - 1)} ‖g‖₂`.
+$`\|D^{-1} \sin(tD) P_j g\|_{L^2_t L^r_x} \le C 2^{j(\gamma - 1)} \|g\|_2`.
 
 The extra factor $`2^{-j}` is the size of $`D^{-1}` at frequencies $`\|\xi\| \approx 2^j`. -/
 theorem exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_le_endpoint
@@ -529,13 +536,14 @@ theorem exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_le_endpoi
   φ.exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_halfWavePropagator one_le_two
     (φ.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_le_endpoint hn hr)
 
-/-- *The Strichartz estimate for `cos(tD)` at the pairs $`(2, r)` with data in `\dot B^γ_{2,1}`.*
-Let {lean}`E` have dimension $`n \ge 4`, let $`\psi_j` be the Littlewood–Paley cutoffs built from
-{lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let
-$`1 + (n - 1) / r \le (n - 1) / 2`, the endpoint exponent and $`r = \infty` included, and let
-$`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`f \in L^2(E)`,
+/-- *The Strichartz estimate for $`\cos(tD)` at the pairs $`(2, r)` with data in
+$`\dot B^{\gamma}_{2,1}`.* Let {lean}`E` have dimension $`n \ge 4`, let $`\psi_j` be the
+Littlewood–Paley cutoffs built from {lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with
+symbol $`\psi_j`. Let $`1 + (n - 1) / r \le (n - 1) / 2`, the endpoint exponent and $`r = \infty`
+included, and let $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every
+$`f \in L^2(E)`,
 
-`‖cos(tD) f‖_{L²_t L^r_x} ≤ C ∑ⱼ 2^{jγ} ‖Pⱼ f‖₂`. -/
+$`\|\cos(tD) f\|_{L^2_t L^r_x} \le C \sum_j 2^{j\gamma} \|P_j f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -548,12 +556,12 @@ theorem exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_of_le_endpoint
   φ.exists_eLpNorm_eLpNorm_le_tsum_of_le_endpoint hn hr _ _ continuous_waveCosPropagator_apply
     (φ.exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_le_endpoint hn hr)
 
-/-- *The Strichartz estimate for `D⁻¹ sin(tD)` at the pairs $`(2, r)` with data in
-`\dot B^{γ - 1}_{2,1}`.* Under the hypotheses of
+/-- *The Strichartz estimate for $`D^{-1} \sin(tD)` at the pairs $`(2, r)` with data in
+$`\dot B^{\gamma - 1}_{2,1}`.* Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_of_le_endpoint`, there is $`C`
 such that for every $`g \in L^2(E)`,
 
-`‖D⁻¹ sin(tD) g‖_{L²_t L^r_x} ≤ C ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ g‖₂`. -/
+$`\|D^{-1} \sin(tD) g\|_{L^2_t L^r_x} \le C \sum_j 2^{j(\gamma - 1)} \|P_j g\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_waveSinPropagator_le_tsum_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -568,12 +576,13 @@ theorem exists_eLpNorm_eLpNorm_waveSinPropagator_le_tsum_of_le_endpoint
     (φ.exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_le_endpoint hn hr)
 
 /-- *The Strichartz estimate for the free wave equation at the pairs $`(2, r)` with data in
-`\dot B^γ_{2,1} × \dot B^{γ - 1}_{2,1}`.* Under the hypotheses of
+$`\dot B^{\gamma}_{2,1} \times \dot B^{\gamma - 1}_{2,1}`.* Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_of_le_endpoint`, there is $`C`
-such that for all $`f, g \in L^2(E)`, the solution `u(t) = cos(tD) f + D⁻¹ sin(tD) g` of `∂ₜ²u = Δu`
-with $`u(0) = f` and `∂ₜu(0) = g` satisfies
+such that for all $`f, g \in L^2(E)`, the solution $`u(t) = \cos(tD) f + D^{-1} \sin(tD) g` of
+$`\partial_t^2 u = \Delta u` with $`u(0) = f` and $`\partial_t u(0) = g` satisfies
 
-`‖u‖_{L²_t L^r_x} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ f‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ g‖₂)`. -/
+$`\|u\|_{L^2_t L^r_x} \le C \left(\sum_j 2^{j\gamma} \|P_j f\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j g\|_2\right)`.
+-/
 theorem exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -597,17 +606,18 @@ theorem exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_o
       (one_le_two.trans (two_le_of_le_endpoint hn hr0 hr)) (h₁ m hm f) (h₂ m hm g)⟩
 
 /-- *The Strichartz estimate for the free wave equation at every pair with $`2 \le q < \infty`, with
-data in `\dot B^γ_{2,1} × \dot B^{γ - 1}_{2,1}`.* Let {lean}`E` be nontrivial of dimension $`n`, let
-$`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty`,
-where $`q = 2` only in dimension $`n \ge 4`, and let $`\gamma = n / 2 - n / r - 1 / q`. The pairs
-$`(2, r)` are
+data in $`\dot B^{\gamma}_{2,1} \times \dot B^{\gamma - 1}_{2,1}`.* Let {lean}`E` be nontrivial of
+dimension $`n`, let $`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with
+$`2 \le q < \infty`, where $`q = 2` only in dimension $`n \ge 4`, and let
+$`\gamma = n / 2 - n / r - 1 / q`. The pairs $`(2, r)` are
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_of_le_endpoint`
 and the pairs with $`q > 2` are
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum`. There
-is $`C` such that for all $`f, g \in L^2(E)`, the solution `u(t) = cos(tD) f + D⁻¹ sin(tD) g` of
-`∂ₜ²u = Δu` with $`u(0) = f` and `∂ₜu(0) = g` satisfies
+is $`C` such that for all $`f, g \in L^2(E)`, the solution $`u(t) = \cos(tD) f + D^{-1} \sin(tD) g`
+of $`\partial_t^2 u = \Delta u` with $`u(0) = f` and $`\partial_t u(0) = g` satisfies
 
-`‖u‖_{L^q_t L^r_x} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ f‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ g‖₂)`. -/
+$`\|u\|_{L^q_t L^r_x} \le C \left(\sum_j 2^{j\gamma} \|P_j f\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j g\|_2\right)`.
+-/
 theorem exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_of_two_le
     [Nontrivial E] {q : ℝ≥0} (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -633,10 +643,11 @@ theorem exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_o
 /-- *The Strichartz estimate at the pairs $`(2, r)` for strong solutions of the free wave equation.*
 Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_of_le_endpoint`, there is $`C`
-such that for every interval $`I` containing $`0`, every strong solution $`u` of `∂ₜ²u = Δu` on
-$`I`, with velocity $`u'`, satisfies
+such that for every interval $`I` containing $`0`, every strong solution $`u` of
+$`\partial_t^2 u = \Delta u` on $`I`, with velocity $`u'`, satisfies
 
-`‖u‖_{L²(I; L^r_x)} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ u(0)‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ u'(0)‖₂)`. -/
+$`\|u\|_{L^2(I; L^r_x)} \le C \left(\sum_j 2^{j\gamma} \|P_j u(0)\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j u'(0)\|_2\right)`.
+-/
 theorem exists_eLpNorm_eLpNorm_le_tsum_of_isWaveSolutionOn_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -656,13 +667,13 @@ theorem exists_eLpNorm_eLpNorm_le_tsum_of_isWaveSolutionOn_of_le_endpoint
   exact ⟨C, fun m hm s _ h0 u u' u'' hu ↦
     (hu.eLpNorm_eLpNorm_restrict_le h0).trans (hC m hm _ _)⟩
 
-/-- *The Strichartz estimate for `cos(tD)` at the pairs $`(2, r)` with data in `\dot H^γ`.* Let
-{lean}`E` have dimension $`n \ge 4`, let $`\psi_j` be the Littlewood–Paley cutoffs built from
-{lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let
-$`1 + (n - 1) / r \le (n - 1) / 2` with $`r < \infty`, the endpoint exponent included, and let
+/-- *The Strichartz estimate for $`\cos(tD)` at the pairs $`(2, r)` with data in
+$`\dot H^{\gamma}`.* Let {lean}`E` have dimension $`n \ge 4`, let $`\psi_j` be the Littlewood–Paley
+cutoffs built from {lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`.
+Let $`1 + (n - 1) / r \le (n - 1) / 2` with $`r < \infty`, the endpoint exponent included, and let
 $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`f \in L^2(E)`,
 
-`‖cos(tD) f‖_{L²_t L^r_x} ≤ C (∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2}`. -/
+$`\|\cos(tD) f\|_{L^2_t L^r_x} \le C \left(\sum_j 2^{2j\gamma} \|P_j f\|_2^2\right)^{1/2}`. -/
 theorem exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -679,12 +690,13 @@ theorem exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow_of_le_endpoint
     (fun t n x ↦ (fourierMultiplierCLM_waveCosPropagator_apply t n x).symm)
     (φ.exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_le_endpoint hn hr)
 
-/-- *The Strichartz estimate for `D⁻¹ sin(tD)` at the pairs $`(2, r)` with data in
-`\dot H^{γ - 1}`.* Under the hypotheses of
+/-- *The Strichartz estimate for $`D^{-1} \sin(tD)` at the pairs $`(2, r)` with data in
+$`\dot H^{\gamma - 1}`.* Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow_of_le_endpoint`, there
 is $`C` such that for every $`g \in L^2(E)`,
 
-`‖D⁻¹ sin(tD) g‖_{L²_t L^r_x} ≤ C (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ g‖₂²)^{1/2}`. -/
+$`\|D^{-1} \sin(tD) g\|_{L^2_t L^r_x} \le C \left(\sum_j 2^{2j(\gamma - 1)} \|P_j g\|_2^2\right)^{1/2}`.
+-/
 theorem exists_eLpNorm_eLpNorm_waveSinPropagator_le_tsum_sq_rpow_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -702,12 +714,13 @@ theorem exists_eLpNorm_eLpNorm_waveSinPropagator_le_tsum_sq_rpow_of_le_endpoint
     (φ.exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_le_endpoint hn hr)
 
 /-- *The Strichartz estimate for the free wave equation at the pairs $`(2, r)` with data in
-`\dot H^γ × \dot H^{γ - 1}`.* Under the hypotheses of
+$`\dot H^{\gamma} \times \dot H^{\gamma - 1}`.* Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow_of_le_endpoint`, there
-is $`C` such that for all $`f, g \in L^2(E)`, the solution `u(t) = cos(tD) f + D⁻¹ sin(tD) g` of
-`∂ₜ²u = Δu` with $`u(0) = f` and `∂ₜu(0) = g` satisfies
+is $`C` such that for all $`f, g \in L^2(E)`, the solution $`u(t) = \cos(tD) f + D^{-1} \sin(tD) g`
+of $`\partial_t^2 u = \Delta u` with $`u(0) = f` and $`\partial_t u(0) = g` satisfies
 
-`‖u‖_{L²_t L^r_x} ≤ C ((∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2} + (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ g‖₂²)^{1/2})`. -/
+$`\|u\|_{L^2_t L^r_x} \le C \left(\left(\sum_j 2^{2j\gamma} \|P_j f\|_2^2\right)^{1/2} + \left(\sum_j 2^{2j(\gamma - 1)} \|P_j g\|_2^2\right)^{1/2}\right)`.
+-/
 theorem
     exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_sq_rpow_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)
@@ -735,18 +748,19 @@ theorem
       (one_le_two.trans (two_le_of_le_endpoint hn hr0 hr)) (h₁ m hm f) (h₂ m hm g)⟩
 
 /-- *The Strichartz estimate for the free wave equation at every pair with $`2 \le q < \infty`, with
-data in `\dot H^γ × \dot H^{γ - 1}`.* Let {lean}`E` be nontrivial of dimension $`n`, let $`(q, r)`
-be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty` and
-$`r < \infty`, and let $`\gamma = n / 2 - n / r - 1 / q`. For $`q = 2` and $`r \ne 0` admissibility
-forces $`n \ge 4` ({name}`TauCeti.three_lt_of_le_endpoint_of_ne_top`). In the {name}`ContDiffBump`
-namespace, the pairs $`(2, r)` are
+data in $`\dot H^{\gamma} \times \dot H^{\gamma - 1}`.* Let {lean}`E` be nontrivial of dimension
+$`n`, let $`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with
+$`2 \le q < \infty` and $`r < \infty`, and let $`\gamma = n / 2 - n / r - 1 / q`. For $`q = 2` and
+$`r \ne 0` admissibility forces $`n \ge 4` ({name}`TauCeti.three_lt_of_le_endpoint_of_ne_top`). In
+the {name}`ContDiffBump` namespace, the pairs $`(2, r)` are
 {name}`exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_sq_rpow_of_le_endpoint`
 and the pairs with $`q > 2` are
 {name}`exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_sq_rpow`. There is
-$`C` such that for all $`f, g \in L^2(E)`, the solution `u(t) = cos(tD) f + D⁻¹ sin(tD) g` of
-`∂ₜ²u = Δu` with $`u(0) = f` and `∂ₜu(0) = g` satisfies
+$`C` such that for all $`f, g \in L^2(E)`, the solution $`u(t) = \cos(tD) f + D^{-1} \sin(tD) g` of
+$`\partial_t^2 u = \Delta u` with $`u(0) = f` and $`\partial_t u(0) = g` satisfies
 
-`‖u‖_{L^q_t L^r_x} ≤ C ((∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2} + (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ g‖₂²)^{1/2})`. -/
+$`\|u\|_{L^q_t L^r_x} \le C \left(\left(\sum_j 2^{2j\gamma} \|P_j f\|_2^2\right)^{1/2} + \left(\sum_j 2^{2j(\gamma - 1)} \|P_j g\|_2^2\right)^{1/2}\right)`.
+-/
 theorem exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_sq_rpow_of_two_le
     [Nontrivial E] {q : ℝ≥0} (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -778,10 +792,10 @@ theorem exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_tsum_s
 /-- *The Strichartz estimate at the pairs $`(2, r)` for strong solutions of the free wave equation
 with homogeneous Sobolev data.* Under the hypotheses of
 {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow_of_le_endpoint`, there
-is $`C` such that for every interval $`I` containing $`0`, every strong solution $`u` of `∂ₜ²u = Δu`
-on $`I`, with velocity $`u'`, satisfies
+is $`C` such that for every interval $`I` containing $`0`, every strong solution $`u` of
+$`\partial_t^2 u = \Delta u` on $`I`, with velocity $`u'`, satisfies
 
-`‖u‖_{L²(I; L^r_x)} ≤ C ((∑ⱼ 2^{2jγ} ‖Pⱼ u(0)‖₂²)^{1/2} + (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ u'(0)‖₂²)^{1/2})`.
+$`\|u\|_{L^2(I; L^r_x)} \le C \left(\left(\sum_j 2^{2j\gamma} \|P_j u(0)\|_2^2\right)^{1/2} + \left(\sum_j 2^{2j(\gamma - 1)} \|P_j u'(0)\|_2^2\right)^{1/2}\right)`.
 -/
 theorem exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_isWaveSolutionOn_of_le_endpoint
     (hn : 3 < Module.finrank ℝ E)

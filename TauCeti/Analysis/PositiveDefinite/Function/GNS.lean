@@ -9,6 +9,8 @@ public import TauCeti.Analysis.PositiveDefinite.AddGroup
 public import TauCeti.Analysis.PositiveDefinite.Kernel.Kolmogorov
 import TauCeti.Analysis.Normed.Operator.Dense
 
+set_option doc.verso true
+
 /-!
 # The GNS translation representation of a positive-definite function
 
@@ -22,7 +24,7 @@ function. Its later use in LCA Bochner theory requires spectral measures and Pon
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups* (1962), Chapter 1.
+* W. Rudin, _Fourier Analysis on Groups_ (1962), Chapter 1.
 -/
 
 public section
@@ -37,7 +39,7 @@ namespace IsPositiveDefiniteSub
 
 variable {G : Type*} [AddCommGroup G] {F : G → ℂ} (hF : IsPositiveDefiniteSub F)
 
-/-- The canonical Hilbert space of the translation-invariant kernel `K(a,b) = F(a-b)`. -/
+/-- The canonical Hilbert space of the translation-invariant kernel $`K(a,b) = F(a-b)`. -/
 abbrev gnsSpace := Matrix.PosSemidef.KolmogorovSpace hF.posSemidef
 
 /-- The vector in the GNS space corresponding to a group element. -/
@@ -77,8 +79,8 @@ private theorem translated_gnsVector_dense (g : G) :
   rw [hrange]
   exact hF.gnsVector_dense
 
-/-- Translation by `g` is a unitary operator on the canonical GNS Hilbert space. Its action on
-the dense family of kernel vectors is `v(a) ↦ v(g+a)`. -/
+/-- Translation by {lean}`g` is a unitary operator on the canonical GNS Hilbert space. Its action on
+the dense family of kernel vectors is $`v(a) \mapsto v(g+a)`. -/
 def gnsTranslation (g : G) : hF.gnsSpace ≃ₗᵢ[ℂ] hF.gnsSpace :=
   hF.posSemidef.kolmogorovEquiv (fun a => hF.gnsVector (g + a))
     (by
@@ -125,7 +127,7 @@ theorem gnsTranslation_add (g k : G) :
           show hF.posSemidef.kolmogorovFeature a = hF.gnsVector a from rfl,
           hF.gnsTranslation_gnsVector, add_assoc])).symm
 
-/-- The GNS representation as a homomorphism from the multiplicative copy of `G` to the
+/-- The GNS representation as a homomorphism from the multiplicative copy of {lean}`G` to the
 unitary operators on its canonical Hilbert space. -/
 def gnsRepresentation : Multiplicative G →* (hF.gnsSpace ≃ₗᵢ[ℂ] hF.gnsSpace) :=
   MonoidHom.mk' (fun g => hF.gnsTranslation (Multiplicative.toAdd g)) (by
@@ -133,7 +135,7 @@ def gnsRepresentation : Multiplicative G →* (hF.gnsSpace ≃ₗᵢ[ℂ] hF.gns
     rw [toAdd_mul, LinearIsometryEquiv.mul_def]
     exact hF.gnsTranslation_add (Multiplicative.toAdd g) (Multiplicative.toAdd k))
 
-/-- The representation operator at `g` is translation by `g`. -/
+/-- The representation operator at {lean}`g` is translation by {lean}`g`. -/
 @[simp]
 theorem gnsRepresentation_ofAdd (g : G) :
     hF.gnsRepresentation (Multiplicative.ofAdd g) = hF.gnsTranslation g := by

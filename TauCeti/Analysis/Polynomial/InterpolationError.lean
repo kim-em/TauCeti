@@ -12,26 +12,30 @@ public import TauCeti.Analysis.Polynomial.LebesgueConstant
 import TauCeti.Analysis.Calculus.HermiteInterpolation
 import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lagrange interpolation error
 
-`TauCeti.exists_sub_eval_interpolate_eq` proves Cauchy’s remainder formula for Lagrange
-interpolation by specializing `TauCeti.exists_sub_eval_eq_hermite` to nodes of multiplicity one.
-`TauCeti.exists_sub_linear_interpolation_eq` is its case of two nodes, written out explicitly:
-the error of linear interpolation.
+{forward}`TauCeti.exists_sub_eval_interpolate_eq` proves Cauchy’s remainder formula for Lagrange
+interpolation by specializing {name}`TauCeti.exists_sub_eval_eq_hermite` to nodes of multiplicity
+one. {forward}`TauCeti.exists_sub_linear_interpolation_eq` is its case of two nodes, written out
+explicitly: the error of linear interpolation.
 
 For inexact data, the error splits into the exact interpolation remainder and a polynomial
 controlled by the nodal errors and the Lebesgue constant on the reference interval.
 
 ## Main results
 
-* `TauCeti.exists_sub_eval_interpolate_eq`: the interpolation error for distinct nodes.
-* `ContDiffOn.abs_sub_eval_le_of_nodal_error_le`: a uniform bound on a cell for interpolation
-  with inexact nodal values.
-* `TauCeti.exists_sub_linear_interpolation_eq`: for distinct `a, b ∈ [l, r]` and `x ∈ [l, r]`,
-  `f x - (f b + (f b - f a) / (b - a) * (x - b)) = f'' (ξ) / 2 * ((x - a) * (x - b))` for some
-  `ξ ∈ [l, r]`.
+* {forward}`TauCeti.exists_sub_eval_interpolate_eq`: the interpolation error for distinct nodes.
+* {forward}`ContDiffOn.abs_sub_eval_le_of_nodal_error_le`: a uniform bound on a cell for
+  interpolation with inexact nodal values.
+* {forward}`TauCeti.exists_sub_linear_interpolation_eq`: for distinct $`a, b \in [l, r]` and
+  $`x \in [l, r]`,
+  $`f(x) - (f(b) + (f(b) - f(a)) / (b - a) \cdot (x - b)) = f''(\xi) / 2 \cdot ((x - a) \cdot (x - b))`
+  for some $`\xi \in [l, r]`.
 -/
 
 public section
@@ -41,11 +45,11 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- **Cauchy’s interpolation error formula.** Let the nodes `v i`, `i ∈ s`, be distinct points
-of `Icc a b` and let `f` be `s.card` times continuously differentiable there. At `x ∈ Icc a b`,
-the Lagrange interpolation error is the node polynomial evaluated at `x` times the
-`s.card`-th derivative of `f` within `Icc a b` at some point of that interval, divided by
-`s.card!`. -/
+/-- *Cauchy’s interpolation error formula.* Let the nodes $`v(i)`, $`i \in s`, be distinct points of
+{lean}`Icc a b` and let {lean}`f` be {lean}`s.card` times continuously differentiable there. At
+{lean}`x ∈ Icc a b`, the Lagrange interpolation error is the node polynomial evaluated at {lean}`x`
+times the {lean}`s.card`-th derivative of {lean}`f` within {lean}`Icc a b` at some point of that
+interval, divided by {lean}`s.card !`. -/
 theorem exists_sub_eval_interpolate_eq {ι : Type*} [DecidableEq ι] {s : Finset ι} {v : ι → ℝ}
     {a b : ℝ} {f : ℝ → ℝ} (hf : ContDiffOn ℝ s.card f (Icc a b))
     (hv : InjOn v s) (hvab : ∀ i ∈ s, v i ∈ Icc a b) {x : ℝ} (hx : x ∈ Icc a b) :
@@ -65,10 +69,10 @@ theorem exists_sub_eval_interpolate_eq {ι : Type*} [DecidableEq ι] {s : Finset
     (by simpa only [hcard] using hf) (by simpa only [hcard] using hdegree) hfit hx
   exact ⟨ξ, hξ, by simpa only [hcard, pow_one, eval_nodal] using herr⟩
 
-/-- **The error of linear interpolation.** Let `f` be twice continuously differentiable on
-`[l, r]` and let `a ≠ b` and `x` lie in `[l, r]`. The error at `x` of the line through
-`(a, f a)` and `(b, f b)` is `f'' (ξ) / 2 * ((x - a) * (x - b))` for some `ξ ∈ [l, r]`, with the
-second derivative taken within `[l, r]`. -/
+/-- *The error of linear interpolation.* Let {lean}`f` be twice continuously differentiable on
+$`[l, r]` and let $`a \ne b` and {lean}`x` lie in $`[l, r]`. The error at {lean}`x` of the line
+through {lean}`(a, f a)` and {lean}`(b, f b)` is $`f''(\xi) / 2 \cdot ((x - a) \cdot (x - b))` for
+some $`\xi \in [l, r]`, with the second derivative taken within $`[l, r]`. -/
 theorem exists_sub_linear_interpolation_eq {f : ℝ → ℝ} {l r a b x : ℝ}
     (hf : ContDiffOn ℝ 2 f (Icc l r)) (ha : a ∈ Icc l r) (hb : b ∈ Icc l r) (hab : a ≠ b)
     (hx : x ∈ Icc l r) :
@@ -106,11 +110,12 @@ theorem exists_sub_linear_interpolation_eq {f : ℝ → ℝ} {l r a b x : ℝ}
   -- Write out the sum and product over the two nodes.
   simpa [hsum, hpeval, Fin.prod_univ_two] using he
 
-/-- Error on a closed cell `[a, b]` with inexact interpolation data. Let `n = #s` and let `f` be
-`Cⁿ` on an enclosing interval. Suppose its `n`-th derivative within that interval is bounded
-in absolute value by `M` on `[a, b]`. Let `q` have degree less than `n`. If `q` fits `f` within
-`ε` at the affine images of the distinct nodes `v` in `[0, 1]`, then the error is at most
-`M (b - a)ⁿ / n! + n Λ ε`, where `Λ` is the Lebesgue constant on `[0, 1]`. -/
+/-- Error on a closed cell $`[a, b]` with inexact interpolation data. Let $`n = \#s` and let
+{lean}`f` be $`C^n` on an enclosing interval. Suppose its $`n`-th derivative within that interval is
+bounded in absolute value by {lean}`M` on $`[a, b]`. Let {lean}`q` have degree less than $`n`. If
+{lean}`q` fits {lean}`f` within {lean}`ε` at the affine images of the distinct nodes {lean}`v` in
+$`[0, 1]`, then the error is at most $`M (b - a)^n / n! + n \Lambda \varepsilon`, where $`\Lambda`
+is the Lebesgue constant on $`[0, 1]`. -/
 theorem _root_.ContDiffOn.abs_sub_eval_le_of_nodal_error_le {ι : Type*} [DecidableEq ι]
     {s : Finset ι} {v : ι → ℝ} {a b l r M ε : ℝ} {f : ℝ → ℝ} {q : ℝ[X]}
     (hf : ContDiffOn ℝ s.card f (Icc l r))

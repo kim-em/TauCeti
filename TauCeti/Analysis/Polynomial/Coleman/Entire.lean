@@ -7,40 +7,43 @@ module
 
 public import TauCeti.Analysis.Polynomial.Coleman.Basic
 import TauCeti.RingTheory.PowerSeries.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coleman's transform with entire functional input
 
-For entire series `B` and `F`, with `B(0) = 0` and `F(0) = 1`,
-`PowerSeries.colemanDEntire B F` is the limit of the finite Coleman transforms of their
-polynomial truncations. The two truncation orders tend to infinity independently.
+For entire series $`B` and $`F`, with $`B(0) = 0` and $`F(0) = 1`,
+{forward_lean}`PowerSeries.colemanDEntire B F` is the limit of the finite Coleman transforms of
+their polynomial truncations. The two truncation orders tend to infinity independently.
 The coefficientwise Cauchy estimate constructs the limit, and a common null coefficient
 majorant upgrades convergence to every positive-radius Gauss norm. Thus the construction
 does not depend on a diagonal choice of truncations.
 
-The transform is entire, normalized, and uniquely characterized by coefficient convergence.
-It agrees with `Polynomial.colemanDSeries` on polynomial functional input, and the transforms
-of polynomial truncations of an entire function converge coefficientwise to it.
-The cases `B = 0`, `B = X`, and `F = 1` are included. The zero constant term of `B` is essential:
-otherwise padding finite ranks introduces extra factors from zero eigenvalues.
+The transform is entire, normalized, and uniquely characterized by coefficient convergence. It
+agrees with {name}`Polynomial.colemanDSeries` on polynomial functional input, and the transforms of
+polynomial truncations of an entire function converge coefficientwise to it. The cases $`B = 0`,
+$`B = X`, and $`F = 1` are included. The zero constant term of $`B` is essential: otherwise padding
+finite ranks introduces extra factors from zero eigenvalues.
 
-For a polynomial `B` the transform is the polynomial-input transform
-`Polynomial.colemanDSeries B F` (`PowerSeries.colemanDEntire_coe`), and for an entire `B` the
-polynomial-input transforms of the truncations of `B` converge coefficientwise to it
-(`PowerSeries.tendsto_coeff_colemanDSeries_trunc`). These two facts pass spectral mapping from
-polynomial to entire functions of an operator.
+For a polynomial $`B` the transform is the polynomial-input transform
+{forward_lean}`Polynomial.colemanDSeries B F` ({forward}`PowerSeries.colemanDEntire_coe`), and for
+an entire $`B` the polynomial-input transforms of the truncations of $`B` converge coefficientwise
+to it ({forward}`PowerSeries.tendsto_coeff_colemanDSeries_trunc`). These two facts pass spectral
+mapping from polynomial to entire functions of an operator.
 
-The transform is multiplicative in the functional input, `D(B, F G) = D(B, F) D(B, G)`
-(`PowerSeries.colemanDEntire_mul`). At finite level, the product of the transforms of the
-truncations of `F` and `G` at order `N + 1` is the transform of the product of those truncations,
-which agrees with the truncation of `F G` below degree `N + 1`. A Newton majorant common to all
+The transform is multiplicative in the functional input, $`D(B, F G) = D(B, F) D(B, G)`
+({forward}`PowerSeries.colemanDEntire_mul`). At finite level, the product of the transforms of the
+truncations of $`F` and $`G` at order $`N + 1` is the transform of the product of those truncations,
+which agrees with the truncation of $`F G` below degree $`N + 1`. A Newton majorant common to all
 these polynomials makes Coleman's perturbation bound applicable, so the two finite transforms
-differ by `O(2 ^ (-N))` in each coefficient
-(`PowerSeries.dist_coeff_colemanDBounded_trunc_mul_trunc_le`).
+differ by $`O(2^{-N})` in each coefficient
+({name}`PowerSeries.dist_coeff_colemanDBounded_trunc_mul_trunc_le`).
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A3.
 -/
 
@@ -53,9 +56,9 @@ open scoped Topology Polynomial
 
 variable {R : Type*} [NormedCommRing R]
 
-/-- The coefficientwise limit of the finite Coleman transforms of the truncations of `B` and
-`F`. Its convergence and entire-series interpretation hold when `B` and `F` are entire,
-`coeff 0 B = 0`, and `coeff 0 F = 1`. -/
+/-- The coefficientwise limit of the finite Coleman transforms of the truncations of {lean}`B` and
+{lean}`F`. Its convergence and entire-series interpretation hold when {lean}`B` and {lean}`F` are
+entire, {lean}`coeff 0 B = 0`, and {lean}`coeff 0 F = 1`. -/
 noncomputable def colemanDEntire (B F : R⟦X⟧) : R⟦X⟧ :=
   mk fun k ↦ limUnder atTop fun p : ℕ × ℕ ↦
     (Polynomial.colemanDBounded (trunc (p.2 + 1) B) (trunc (p.1 + 1) F) p.1 p.2).coeff k
@@ -84,8 +87,8 @@ theorem tendsto_coeff_colemanDBounded_trunc (hB : B.IsEntire) (hF : F.IsEntire)
   exact (cauchySeq_coeff_colemanDBounded_trunc (fun i ↦ (hρ₀ i).le) hρ hbound hF₀
     (fun i ↦ hB.isRestricted _) hB₀ k).tendsto_limUnder
 
-/-- A nonnegative antitone product majorant of `F` bounds the coefficients of the transform by
-products of the Coleman majorants of `B`. -/
+/-- A nonnegative antitone product majorant of {lean}`F` bounds the coefficients of the transform by
+products of the Coleman majorants of {lean}`B`. -/
 theorem norm_coeff_colemanDEntire_le {ρ : ℕ → ℝ} (hρ₀ : ∀ i, 0 ≤ ρ i)
     (hρ : Antitone ρ) (hbound : ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, ρ i)
     (hB : ∀ i, B.IsRestricted (ρ i)) (hB₀ : coeff 0 B = 0) (hF₀ : coeff 0 F = 1)
@@ -145,9 +148,9 @@ theorem tendsto_gaussNorm_colemanDBounded_trunc_sub_colemanDEntire
 
 end Entire
 
-/-- For zero-constant entire `B`, the polynomial-input transforms of its truncations converge
-coefficientwise to the entire-input transform. The rank used to compute coefficient `k` grows
-at least as fast as `k` times the truncation degree. -/
+/-- For zero-constant entire {lean}`B`, the polynomial-input transforms of its truncations converge
+coefficientwise to the entire-input transform. The rank used to compute coefficient {lean}`k` grows
+at least as fast as {lean}`k` times the truncation degree. -/
 theorem tendsto_coeff_colemanDSeries_trunc [CompleteSpace R] [NormOneClass R]
     [IsUltrametricDist R] (hB : B.IsEntire) (hF : F.IsEntire)
     (hB₀ : coeff 0 B = 0) (hF₀ : coeff 0 F = 1) (k : ℕ) :
@@ -172,8 +175,8 @@ theorem colemanDEntire_eq_of_tendsto_coeff
   rw [coeff_colemanDEntire]
   exact (hG k).limUnder_eq
 
-/-- On polynomial functional input with zero constant term, the entire Coleman transform
-agrees with the algebraic power-series transform. No analyticity hypothesis on `F` is needed. -/
+/-- On polynomial functional input with zero constant term, the entire Coleman transform agrees with
+the algebraic power-series transform. No analyticity hypothesis on {lean}`F` is needed. -/
 @[simp]
 theorem colemanDEntire_coe {B : R[X]} (hB₀ : B.coeff 0 = 0) (hF₀ : coeff 0 F = 1) :
     colemanDEntire (B : R⟦X⟧) F = B.colemanDSeries F := by
@@ -245,8 +248,8 @@ section Mul
 
 variable [CompleteSpace R] [NormOneClass R] [IsUltrametricDist R]
 
-/-- **Coleman's transform is multiplicative in the functional input.** For entire series `B`, `F`
-and `G` with `B(0) = 0` and `F(0) = G(0) = 1`, `D(B, F G) = D(B, F) D(B, G)`. -/
+/-- *Coleman's transform is multiplicative in the functional input.* For entire series {lean}`B`,
+{lean}`F` and {lean}`G` with $`B(0) = 0` and $`F(0) = G(0) = 1`, $`D(B, F G) = D(B, F) D(B, G)`. -/
 theorem colemanDEntire_mul (hB : B.IsEntire) (hF : F.IsEntire) (hG : G.IsEntire)
     (hB₀ : coeff 0 B = 0) (hF₀ : coeff 0 F = 1) (hG₀ : coeff 0 G = 1) :
     colemanDEntire B (F * G) = colemanDEntire B F * colemanDEntire B G := by

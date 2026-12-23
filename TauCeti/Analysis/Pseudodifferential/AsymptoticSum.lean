@@ -17,128 +17,139 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Data.Set.Finite.List
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic summation of symbols
 
-Let `m₀ ≥ m₁ ≥ ⋯` be real orders tending to `-∞` and let `aⱼ ∈ S^{mⱼ}` be symbols. The series
-`∑ⱼ aⱼ` need not converge, even pointwise, but it has an *asymptotic sum*: a symbol `b ∈ S^{m₀}`
-such that, for every `N`, the remainder `b - ∑_{j < N} aⱼ` is a symbol of order `m_N`
-(`TauCeti.Symbol.IsAsymptoticSum`, `TauCeti.Symbol.exists_asymptoticSum`). This is the analogue
-for symbols of Borel's theorem that every formal power series is the Taylor series of a smooth
-function, and it is what turns formal expansions such as `∑ⱼ a_{m-j}` of classical symbols,
-compositions and parametrices into actual symbols.
+Let $`m_0 \ge m_1 \ge \cdots` be real orders tending to $`-\infty` and let $`a_j \in S^{m_j}` be
+symbols. The series $`\sum_j a_j` need not converge, even pointwise, but it has an _asymptotic sum_:
+a symbol $`b \in S^{m_0}` such that, for every $`N`, the remainder $`b - \sum_{j < N} a_j` is a
+symbol of order $`m_N` ({forward}`TauCeti.Symbol.IsAsymptoticSum`,
+{forward}`TauCeti.Symbol.exists_asymptoticSum`). This is the analogue for symbols of Borel's theorem
+that every formal power series is the Taylor series of a smooth function, and it is what turns
+formal expansions such as $`\sum_j a_{m-j}` of classical symbols, compositions and parametrices into
+actual symbols.
 
-Following Borel, the sum is `b(x, ξ) = ∑ⱼ χ(ξ / tⱼ) aⱼ(x, ξ)` for a frequency cutoff `χ` and radii
-`tⱼ → ∞`. For each `ξ` only the finitely many terms with `tⱼ < ‖ξ‖` are nonzero, so `b` is smooth.
-The radii are chosen so large that the `j`-th term is at most `2^{-j}` in the estimates of order
-`mⱼ + 1` for the derivatives of length at most `j` on the ball of radius `j`; since `mⱼ + 1 ≤ m_N`
-for large `j`, the tail of the series is then summable in every estimate of order `m_N`. The
-removed cutoffs `(χ(ξ / tⱼ) - 1) aⱼ` have bounded frequency support, so they are symbols of every
-order (`TauCeti.Symbol.ofBoundedFrequencySupport`).
+Following Borel, the sum is $`b(x, \xi) = \sum_j \chi(\xi / t_j) a_j(x, \xi)` for a frequency cutoff
+$`\chi` and radii $`t_j \to \infty`. For each $`\xi` only the finitely many terms with
+$`t_j < \|\xi\|` are nonzero, so $`b` is smooth. The radii are chosen so large that the $`j`-th term
+is at most $`2^{-j}` in the estimates of order $`m_j + 1` for the derivatives of length at most $`j`
+on the ball of radius $`j`; since $`m_j + 1 \le m_N` for large $`j`, the tail of the series is then
+summable in every estimate of order $`m_N`. The removed cutoffs $`(\chi(\xi / t_j) - 1) a_j` have
+bounded frequency support, so they are symbols of every order
+({name}`TauCeti.Symbol.ofBoundedFrequencySupport`).
 
-The radii can be chosen independently of the position because the dilated cutoffs `χ(ξ / t)`,
-`t ≥ 1`, satisfy the order-zero symbol estimates uniformly in `t` and vanish for `‖ξ‖ ≤ t`. For a
-symbol `a` of order `m`, the products `χ(ξ / t) a(x, ξ)` therefore satisfy the estimates of every
-order `m' ≥ m` with constants `C t^{m - m'}`
-(`TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_le`), which tend to zero as `t → ∞` when
-`m' > m`.
+The radii can be chosen independently of the position because the dilated cutoffs $`\chi(\xi / t)`,
+$`t \ge 1`, satisfy the order-zero symbol estimates uniformly in $`t` and vanish for
+$`\|\xi\| \le t`. For a symbol $`a` of order $`m`, the products $`\chi(\xi / t) a(x, \xi)` therefore
+satisfy the estimates of every order $`m' \ge m` with constants $`C t^{m - m'}`
+({forward}`TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_le`), which tend to zero as
+$`t \to \infty` when $`m' > m`.
 
 The asymptotic sum is unique modulo smoothing symbols, and every symbol differing from it by a
 smoothing symbol is again an asymptotic sum
-(`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`).
+({forward}`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`).
 
-The construction also works for continuous families `aⱼ : T → S^{mⱼ}` over a compact space `T`,
-continuity being for the symbol topology of `TauCeti.Symbol.instTopologicalSpace`
-(`TauCeti.Symbol.exists_continuous_asymptoticSum`). Since `T` is compact, the seminorms of each
-`aⱼ(τ)` are bounded independently of `τ`, so one sequence of radii serves for every `τ`. The
-remainders after `N` terms are then continuous in `τ`: up to the tail of the series, which is
-uniformly small, they are finite sums of the families `aⱼ` composed with fixed symbols. Such
-families arise, for instance, from continuous homotopies of symbols. Such a family `b` is a
-*continuous asymptotic sum* of the `aⱼ` (`TauCeti.Symbol.IsContinuousAsymptoticSum`), and these are
-unique modulo continuous families of smoothing symbols (`TauCeti.Symbol.IsContinuousSmoothing`):
-another family `b'` is a continuous asymptotic sum of the `aⱼ` exactly when `b' - b` is continuous
-into every class `S^{m'}`
-(`Symbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub`).
+The construction also works for continuous families $`a_j : T \to S^{m_j}` over a compact space
+$`T`, continuity being for the symbol topology of {name}`TauCeti.Symbol.instTopologicalSpace`
+({forward}`TauCeti.Symbol.exists_continuous_asymptoticSum`). Since $`T` is compact, the seminorms of
+each $`a_j(\tau)` are bounded independently of $`\tau`, so one sequence of radii serves for every
+$`\tau`. The remainders after $`N` terms are then continuous in $`\tau`: up to the tail of the
+series, which is uniformly small, they are finite sums of the families $`a_j` composed with fixed
+symbols. Such families arise, for instance, from continuous homotopies of symbols. Such a family
+$`b` is a _continuous asymptotic sum_ of the $`a_j`
+({forward}`TauCeti.Symbol.IsContinuousAsymptoticSum`), and these are unique modulo continuous
+families of smoothing symbols ({forward}`TauCeti.Symbol.IsContinuousSmoothing`): another family
+$`b'` is a continuous asymptotic sum of the $`a_j` exactly when $`b' - b` is continuous into every
+class $`S^{m'}`
+({forward (full := TauCeti.Symbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub)}`Symbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub`).
 For constant families these notions are those of a single symbol
-(`TauCeti.Symbol.isContinuousAsymptoticSum_const_iff`,
-`TauCeti.Symbol.isContinuousSmoothing_const_iff`).
+({forward}`TauCeti.Symbol.isContinuousAsymptoticSum_const_iff`,
+{forward}`TauCeti.Symbol.isContinuousSmoothing_const_iff`).
 
-If every `aⱼ` satisfies its estimates uniformly in the position (`TauCeti.Symbol.IsUniform`), the
-radii can be chosen so that the `j`-th term is at most `2^{-j}` at every position. The Borel sum
-`b` is then uniform too, and so are all its remainders `b - ∑_{j < N} aⱼ`
-(`TauCeti.Symbol.exists_isUniformAsymptoticSum`). This is the asymptotic summation of the calculus
-of symbols with estimates uniform on all of `ℝⁿ`, used to construct the uniform left and right
-parametrix symbols of a uniformly elliptic symbol
-(`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_left`,
-`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_right`).
-Such sums are unique modulo uniformly smoothing symbols (`TauCeti.Symbol.IsUniformlySmoothing`).
+If every $`a_j` satisfies its estimates uniformly in the position
+({name}`TauCeti.Symbol.IsUniform`), the radii can be chosen so that the $`j`-th term is at most
+$`2^{-j}` at every position. The Borel sum $`b` is then uniform too, and so are all its remainders
+$`b - \sum_{j < N} a_j` ({forward}`TauCeti.Symbol.exists_isUniformAsymptoticSum`). This is the
+asymptotic summation of the calculus of symbols with estimates uniform on all of $`\mathbb{R}^n`,
+used to construct the uniform left and right parametrix symbols of a uniformly elliptic symbol
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Parametrix")}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_left`,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Parametrix")}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_right`).
+Such sums are unique modulo uniformly smoothing symbols
+({name}`TauCeti.Symbol.IsUniformlySmoothing`).
 
-Applied to the cut-off terms `χ(ξ) a_{m-j}(x, ξ)` of a sequence of homogeneous symbols, asymptotic
-summation constructs a classical symbol with these homogeneous terms. So the homogeneous terms
-identify the classical symbols of order `m` modulo smoothing symbols with all sequences of
-homogeneous symbols of degrees `m - j`.
+Applied to the cut-off terms $`\chi(\xi) a_{m-j}(x, \xi)` of a sequence of homogeneous symbols,
+asymptotic summation constructs a classical symbol with these homogeneous terms. So the homogeneous
+terms identify the classical symbols of order $`m` modulo smoothing symbols with all sequences of
+homogeneous symbols of degrees $`m - j`.
 
 ## Main declarations
 
-* `TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_le`: the estimates of the cut-off symbols
-  `χ(ξ / t) a(x, ξ)`, uniform in `t ≥ 1`.
-* `TauCeti.Symbol.dilatedCutoff`: the dilated cutoff `χ(ξ / t) id` as a symbol of order `0`;
-  composing with it gives `χ(ξ / t) a(x, ξ)` (`TauCeti.Symbol.coefficient_dilatedCutoff_comp`).
-* `TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_le_of_forall`,
-  `TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_sub_le_of_forall`: the estimates of the cut-off
-  terms `χ(ξ / t) a_τ(x, ξ)` and of the removed cutoffs `(χ(ξ / t) - 1) a_τ(x, ξ)` of a family of
-  symbols with estimates uniform in `τ`, uniformly in `τ`.
-* `TauCeti.Symbol.eventually_norm_mixedDeriv_cutoff_smul_le_of_forall`: for large `t` the cut-off
-  terms `χ(ξ / t) a_τ(x, ξ)` of such a family are at most `2^{-j}` in the estimates of order
-  `μ + 1` for the derivatives of length at most `j`, uniformly in `τ`.
-* `TauCeti.Symbol.borelSum`: the Borel sum `∑ⱼ χ(ξ / tⱼ) aⱼ(x, ξ)`, smooth by
-  `TauCeti.Symbol.contDiff_borelSum`;
-  `TauCeti.Symbol.exists_norm_mixedDeriv_borelSum_sub_le_of_forall` estimates its remainders for
-  families of symbols, uniformly in the family parameter.
-* `TauCeti.Symbol.IsAsymptoticSum`: `b` is an asymptotic sum of the symbols `aⱼ`.
-* `TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`: asymptotic sums are unique
-  modulo smoothing symbols.
-* `TauCeti.Symbol.IsContinuousAsymptoticSum`: `b` is a continuous asymptotic sum of the families
-  of symbols `aⱼ`; `TauCeti.Symbol.IsContinuousSmoothing`: a continuous family of smoothing symbols.
-* `Symbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub`:
+* {forward}`TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_le`: the estimates of the cut-off
+  symbols $`\chi(\xi / t) a(x, \xi)`, uniform in $`t \ge 1`.
+* {forward}`TauCeti.Symbol.dilatedCutoff`: the dilated cutoff $`\chi(\xi / t) id` as a symbol of
+  order $`0`; composing with it gives $`\chi(\xi / t) a(x, \xi)`
+  ({forward}`TauCeti.Symbol.coefficient_dilatedCutoff_comp`).
+* {forward}`TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_le_of_forall`,
+  {forward}`TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_sub_le_of_forall`: the estimates of
+  the cut-off terms $`\chi(\xi / t) a_{\tau}(x, \xi)` and of the removed cutoffs
+  $`(\chi(\xi / t) - 1) a_{\tau}(x, \xi)` of a family of symbols with estimates uniform in $`\tau`,
+  uniformly in $`\tau`.
+* {forward}`TauCeti.Symbol.eventually_norm_mixedDeriv_cutoff_smul_le_of_forall`: for large $`t` the
+  cut-off terms $`\chi(\xi / t) a_{\tau}(x, \xi)` of such a family are at most $`2^{-j}` in the
+  estimates of order $`\mu + 1` for the derivatives of length at most $`j`, uniformly in $`\tau`.
+* {forward}`TauCeti.Symbol.borelSum`: the Borel sum $`\sum_j \chi(\xi / t_j) a_j(x, \xi)`, smooth by
+  {forward}`TauCeti.Symbol.contDiff_borelSum`;
+  {forward}`TauCeti.Symbol.exists_norm_mixedDeriv_borelSum_sub_le_of_forall` estimates its
+  remainders for families of symbols, uniformly in the family parameter.
+* {forward}`TauCeti.Symbol.IsAsymptoticSum`: $`b` is an asymptotic sum of the symbols $`a_j`.
+* {forward}`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`: asymptotic sums are
+  unique modulo smoothing symbols.
+* {forward}`TauCeti.Symbol.IsContinuousAsymptoticSum`: $`b` is a continuous asymptotic sum of the
+  families of symbols $`a_j`; {forward}`TauCeti.Symbol.IsContinuousSmoothing`: a continuous family
+  of smoothing symbols.
+* {forward (full := TauCeti.Symbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub)}`Symbol.IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub`:
   continuous asymptotic sums are unique modulo continuous families of smoothing symbols.
-* `TauCeti.Symbol.exists_continuous_asymptoticSum`: continuous families of symbols over a compact
-  space, of orders decreasing to `-∞`, have a continuous asymptotic sum.
-* `TauCeti.Symbol.exists_asymptoticSum`: every sequence of symbols of orders decreasing to `-∞`
-  has an asymptotic sum; `TauCeti.Symbol.exists_asymptoticSum_sub_natCast` is the case of the
-  orders `μ - j`.
-* `TauCeti.Symbol.exists_forall_of_exists_add`: successive corrections of orders `μ - N` that
-  improve a symbol step by step can be summed to one symbol with every improved property;
-  `TauCeti.Symbol.exists_forall_of_exists_add_of_imp` lets a stronger, unstable property drive
-  the iteration.
-* `TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_cutoff_smul_le`: the estimates of the cut-off
-  symbols `χ(ξ / t) a(x, ξ)` of a uniform symbol, uniform in `t ≥ 1` and in the position.
-* `TauCeti.Symbol.IsUniformAsymptoticSum`: `b` is an asymptotic sum of the symbols `aⱼ` with
-  remainders whose estimates are uniform in the position; such sums are unique modulo uniformly
+* {forward}`TauCeti.Symbol.exists_continuous_asymptoticSum`: continuous families of symbols over a
+  compact space, of orders decreasing to $`-\infty`, have a continuous asymptotic sum.
+* {forward}`TauCeti.Symbol.exists_asymptoticSum`: every sequence of symbols of orders decreasing to
+  $`-\infty` has an asymptotic sum; {forward}`TauCeti.Symbol.exists_asymptoticSum_sub_natCast` is
+  the case of the orders $`\mu - j`.
+* {forward}`TauCeti.Symbol.exists_forall_of_exists_add`: successive corrections of orders $`\mu - N`
+  that improve a symbol step by step can be summed to one symbol with every improved property;
+  {forward}`TauCeti.Symbol.exists_forall_of_exists_add_of_imp` lets a stronger, unstable property
+  drive the iteration.
+* {forward}`TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_cutoff_smul_le`: the estimates of the
+  cut-off symbols $`\chi(\xi / t) a(x, \xi)` of a uniform symbol, uniform in $`t \ge 1` and in the
+  position.
+* {forward}`TauCeti.Symbol.IsUniformAsymptoticSum`: $`b` is an asymptotic sum of the symbols $`a_j`
+  with remainders whose estimates are uniform in the position; such sums are unique modulo uniformly
   smoothing symbols
-  (`TauCeti.Symbol.IsUniformAsymptoticSum.isUniformAsymptoticSum_iff_isUniformlySmoothing_sub`).
-* `TauCeti.Symbol.exists_isUniformAsymptoticSum`: every sequence of uniform symbols of orders
-  decreasing to `-∞` has an asymptotic sum with uniform remainders.
-* `TauCeti.Symbol.exists_isUniform_forall_of_exists_add`: the same summation of successive
+  ({forward}`TauCeti.Symbol.IsUniformAsymptoticSum.isUniformAsymptoticSum_iff_isUniformlySmoothing_sub`).
+* {forward}`TauCeti.Symbol.exists_isUniformAsymptoticSum`: every sequence of uniform symbols of
+  orders decreasing to $`-\infty` has an asymptotic sum with uniform remainders.
+* {forward}`TauCeti.Symbol.exists_isUniform_forall_of_exists_add`: the same summation of successive
   corrections inside the uniform symbols.
-* `TauCeti.ClassicalSymbol.exists_term_eq`: every sequence of homogeneous terms of degrees `m - j`
-  is the expansion of a classical symbol of order `m`.
-* `TauCeti.ClassicalSymbol.termsEquiv`: the classical symbols of order `m` modulo the smoothing
-  ones (`TauCeti.ClassicalSymbol.mem_ker_termsLinearMap`) are linearly equivalent to the sequences
-  of their homogeneous terms.
-* `TauCeti.ClassicalSymbol.ofIsAsymptoticSum`: an asymptotic sum of classical symbols of orders
-  `m - k` is classical; `TauCeti.ClassicalSymbol.exists_remainder_of_isAsymptoticSum` bounds its
-  remainders.
-* `TauCeti.ClassicalSymbol.exists_asymptoticSum`: classical symbols of orders `m - k` have an
-  asymptotic sum which is classical of order `m`, with remainders after `N` terms classical of
-  order `m - N`.
+* {forward}`TauCeti.ClassicalSymbol.exists_term_eq`: every sequence of homogeneous terms of degrees
+  $`m - j` is the expansion of a classical symbol of order $`m`.
+* {forward}`TauCeti.ClassicalSymbol.termsEquiv`: the classical symbols of order $`m` modulo the
+  smoothing ones ({name}`TauCeti.ClassicalSymbol.mem_ker_termsLinearMap`) are linearly equivalent to
+  the sequences of their homogeneous terms.
+* {forward}`TauCeti.ClassicalSymbol.ofIsAsymptoticSum`: an asymptotic sum of classical symbols of
+  orders $`m - k` is classical;
+  {forward}`TauCeti.ClassicalSymbol.exists_remainder_of_isAsymptoticSum` bounds its remainders.
+* {forward}`TauCeti.ClassicalSymbol.exists_asymptoticSum`: classical symbols of orders $`m - k` have
+  an asymptotic sum which is classical of order $`m`, with remainders after $`N` terms classical of
+  order $`m - N`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Proposition 18.1.3.
-* R. Melrose, *Introduction to Microlocal Analysis*, Proposition 2.3 and (2.55)–(2.57).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008, Lecture I.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Proposition 18.1.3.
+* R. Melrose, _Introduction to Microlocal Analysis_, Proposition 2.3 and (2.55)–(2.57).
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008, Lecture I.
 -/
 
 public section
@@ -158,17 +169,19 @@ namespace Symbol
 
 variable {m : ℝ}
 
-/-- The product `χ(ξ / t) a(x, ξ)` of a symbol with a dilated frequency cutoff is smooth. -/
+/-- The product $`\chi(\xi / t) a(x, \xi)` of a symbol with a dilated frequency cutoff is smooth. -/
 theorem contDiff_cutoff_smul_coefficient (χ : FrequencyCutoff (CoordinateSpace n)) (t : ℝ)
     (a : Symbol n V W m) :
     ContDiff ℝ ∞ fun p : CoordinateSpace n × CoordinateSpace n => χ (t⁻¹ • p.2) • a.coefficient p :=
   ((χ.contDiff (n := ⊤)).comp (contDiff_snd.const_smul t⁻¹)).smul a.contDiff_coefficient
 
-/-- **Cut-off families.** Let `a` be a family of symbols of order `m` whose derivatives
-`∂_x^α ∂_ξ^w a_τ` satisfy the estimates of order `m` on a set `K` of positions, uniformly in `τ`.
-Then the products `χ(ξ / t) a_τ(x, ξ)`, `t ≥ 1`, satisfy the estimate of every order `m' ≥ m` for
-`∂_x^α ∂_ξ^β` on `K` with constants `C t^(m - m')`, where `C` depends neither on `t`, `m'` nor `τ`.
-This is `TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_le` for families. -/
+/-- *Cut-off families.* Let {lean}`a` be a family of symbols of order {lean}`m` whose derivatives
+$`\partial_x^\alpha \partial_\xi^w a_\tau` satisfy the estimates of order {lean}`m` on a set
+{lean}`K` of positions, uniformly in $`\tau`. Then the products $`\chi(\xi / t) a_{\tau}(x, \xi)`,
+$`t \ge 1`, satisfy the estimate of every order $`m' \ge m` for
+$`\partial_x^\alpha \partial_\xi^\beta` on {lean}`K` with constants $`C t^{m - m'}`, where $`C`
+depends neither on $`t`, $`m'` nor $`\tau`. This is
+{forward}`TauCeti.Symbol.exists_norm_mixedDeriv_cutoff_smul_le` for families. -/
 theorem exists_norm_mixedDeriv_cutoff_smul_le_of_forall
     (χ : FrequencyCutoff (CoordinateSpace n)) {T : Type*} (a : T → Symbol n V W m)
     {K : Set (CoordinateSpace n)} (α β : List (Fin n))
@@ -214,10 +227,11 @@ theorem exists_norm_mixedDeriv_cutoff_smul_le_of_forall
         mul_le_mul_of_nonneg_left hweight hC0
     _ = _ := by ring
 
-/-- The products `χ(ξ / t) a(x, ξ)` of a symbol `a` of order `m` with the dilated frequency cutoffs,
-`t ≥ 1`, satisfy the symbol estimates of every order `m' ≥ m` with constants `C t^(m - m')`, where
-`C` depends neither on `t` nor on `m'`. This is because `χ(ξ / t)` vanishes for `‖ξ‖ ≤ t`, and
-`⟨ξ⟩^(m - m') ≤ t^(m - m')` for `‖ξ‖ ≥ t`. -/
+/-- The products $`\chi(\xi / t) a(x, \xi)` of a symbol {lean}`a` of order {lean}`m` with the
+dilated frequency cutoffs, $`t \ge 1`, satisfy the symbol estimates of every order $`m' \ge m` with
+constants $`C t^{m - m'}`, where $`C` depends neither on $`t` nor on $`m'`. This is because
+$`\chi(\xi / t)` vanishes for $`\|\xi\| \le t`, and $`\langle\xi\rangle^{m - m'} \le t^{m - m'}` for
+$`\|\xi\| \ge t`. -/
 theorem exists_norm_mixedDeriv_cutoff_smul_le (χ : FrequencyCutoff (CoordinateSpace n))
     (a : Symbol n V W m) {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ t : ℝ, 1 ≤ t → ∀ m' : ℝ, m ≤ m' → ∀ x ∈ K, ∀ ξ,
@@ -227,9 +241,10 @@ theorem exists_norm_mixedDeriv_cutoff_smul_le (χ : FrequencyCutoff (CoordinateS
     (a.exists_bound K hK α w).imp fun _ hD => ⟨hD.1, fun _ => hD.2⟩).imp fun _ hC =>
       ⟨hC.1, fun t ht m' hm' => hC.2 t ht m' hm' ()⟩
 
-/-- For a symbol `a` of order `m` with estimates uniform in the position, the products
-`χ(ξ / t) a(x, ξ)`, `t ≥ 1`, satisfy the symbol estimates of every order `m' ≥ m` uniformly in the
-position, with constants `C t^(m - m')` where `C` depends neither on `t` nor on `m'`. -/
+/-- For a symbol {lean}`a` of order {lean}`m` with estimates uniform in the position, the products
+$`\chi(\xi / t) a(x, \xi)`, $`t \ge 1`, satisfy the symbol estimates of every order $`m' \ge m`
+uniformly in the position, with constants $`C t^{m - m'}` where $`C` depends neither on $`t` nor on
+$`m'`. -/
 theorem IsUniform.exists_norm_mixedDeriv_cutoff_smul_le {a : Symbol n V W m} (ha : a.IsUniform)
     (χ : FrequencyCutoff (CoordinateSpace n)) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ t : ℝ, 1 ≤ t → ∀ m' : ℝ, m ≤ m' → ∀ x ξ,
@@ -240,8 +255,8 @@ theorem IsUniform.exists_norm_mixedDeriv_cutoff_smul_le {a : Symbol n V W m} (ha
       (isUniform_iff.1 ha α w).imp fun D hD => ⟨hD.1, fun _ x _ ξ => hD.2 x ξ⟩
   exact ⟨C, hC0, fun t ht m' hm' x ξ => hC t ht m' hm' () x (mem_univ x) ξ⟩
 
-/-- The dilated cutoff `χ(ξ / t)`, `t ≥ 1`, as the scalar symbol `χ(ξ / t) id` of order `0`.
-Composing with it cuts a symbol off below the frequency radius `t`. -/
+/-- The dilated cutoff $`\chi(\xi / t)`, $`t \ge 1`, as the scalar symbol $`\chi(\xi / t) id` of
+order $`0`. Composing with it cuts a symbol off below the frequency radius {lean}`t`. -/
 def dilatedCutoff (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℝ} (ht : 1 ≤ t) :
     Symbol n W W 0 where
   coefficient p :=
@@ -252,22 +267,24 @@ def dilatedCutoff (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℝ} (ht : 1 �
       |>.exists_norm_mixedDeriv_cutoff_smul_le χ hK α β
     exact ⟨C, hC0, fun x hx ξ => by simpa using hC t ht 0 le_rfl x hx ξ⟩
 
-/-- The coefficient of `dilatedCutoff χ ht` at `(x, ξ)` is `χ(ξ / t) id`. -/
+/-- The coefficient of {name}`dilatedCutoff` applied to {lean}`χ` and {lean}`ht` at $`(x, \xi)` is
+$`\chi(\xi / t) id`. -/
 @[simp]
 theorem coefficient_dilatedCutoff (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℝ} (ht : 1 ≤ t)
     (p : CoordinateSpace n × CoordinateSpace n) :
     (dilatedCutoff χ ht).coefficient p = χ (t⁻¹ • p.2) • ContinuousLinearMap.id ℂ W := by
   simp [dilatedCutoff]
 
-/-- Composing with `dilatedCutoff χ ht` multiplies the coefficient by `χ(ξ / t)`. -/
+/-- Composing with {name}`dilatedCutoff` applied to {lean}`χ` and {lean}`ht` multiplies the
+coefficient by $`\chi(\xi / t)`. -/
 theorem coefficient_dilatedCutoff_comp (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℝ}
     (ht : 1 ≤ t) {μ : ℝ} (a : Symbol n V W μ) :
     ((dilatedCutoff χ ht).comp a).coefficient = fun p => χ (t⁻¹ • p.2) • a.coefficient p :=
   funext fun p => by simp
 
-/-- The removed cutoff `χ(ξ / t) - 1`, `t ≥ 1`, as the scalar symbol `(χ(ξ / t) - 1) id`. It
-vanishes for `‖ξ‖ ≥ 2t`, so it is a symbol of every order `μ`. Composing with it removes the cutoff
-of the product `χ(ξ / t) a(x, ξ)`. -/
+/-- The removed cutoff $`\chi(\xi / t) - 1`, $`t \ge 1`, as the scalar symbol
+$`(\chi(\xi / t) - 1) id`. It vanishes for $`\|\xi\| \ge 2t`, so it is a symbol of every order
+{lean}`μ`. Composing with it removes the cutoff of the product $`\chi(\xi / t) a(x, \xi)`. -/
 private def removedCutoff (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℝ} (ht : 1 ≤ t) (μ : ℝ) :
     Symbol n W W μ :=
   ofBoundedFrequencySupport (fun p => (χ (t⁻¹ • p.2) - 1) • ContinuousLinearMap.id ℂ W)
@@ -281,10 +298,11 @@ private theorem coefficient_removedCutoff_comp (χ : FrequencyCutoff (Coordinate
       (fun p => χ (t⁻¹ • p.2) • a.coefficient p) - a.coefficient :=
   funext fun p => by simp [removedCutoff, sub_smul]
 
-/-- **Removed cutoffs of families.** Let `a` be a family of symbols of order `μ` satisfying the
-estimates on a compact set `K` of positions uniformly in `τ`. For `t ≥ 1` the removed cutoffs
-`(χ(ξ / t) - 1) a_τ(x, ξ)` vanish for `‖ξ‖ ≥ 2t`, so they satisfy the estimate of every order `μ'`
-for `∂_x^α ∂_ξ^β` on `K`, uniformly in `τ`. -/
+/-- *Removed cutoffs of families.* Let {lean}`a` be a family of symbols of order {lean}`μ`
+satisfying the estimates on a compact set {lean}`K` of positions uniformly in $`\tau`. For
+$`t \ge 1` the removed cutoffs $`(\chi(\xi / t) - 1) a_{\tau}(x, \xi)` vanish for $`\|\xi\| \ge 2t`,
+so they satisfy the estimate of every order {lean}`μ'` for $`\partial_x^\alpha \partial_\xi^\beta`
+on {lean}`K`, uniformly in $`\tau`. -/
 theorem exists_norm_mixedDeriv_cutoff_smul_sub_le_of_forall
     (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℝ} (ht : 1 ≤ t) {T : Type*} {μ : ℝ}
     (a : T → Symbol n V W μ) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
@@ -308,11 +326,11 @@ theorem exists_norm_mixedDeriv_cutoff_smul_sub_le_of_forall
   gcongr
   exact le_max_left _ _
 
-/-- **Small cut-off terms of families.** Let `a` be a family of symbols of order `μ` whose
-derivatives `∂_x^α ∂_ξ^w a_τ` satisfy the estimates of order `μ` on a set `K` of positions,
-uniformly in `τ`. Then for large `t` the cut-off terms `χ(ξ / t) a_τ(x, ξ)` are at most `2^{-j}`
-in the estimates of order `μ + 1` for the derivatives of length at most `j` on `K`, uniformly in
-`τ`. -/
+/-- *Small cut-off terms of families.* Let {lean}`a` be a family of symbols of order {lean}`μ` whose
+derivatives $`\partial_x^\alpha \partial_\xi^w a_\tau` satisfy the estimates of order {lean}`μ` on a
+set {lean}`K` of positions, uniformly in $`\tau`. Then for large $`t` the cut-off terms
+$`\chi(\xi / t) a_{\tau}(x, \xi)` are at most $`2^{-j}` in the estimates of order $`\mu + 1` for the
+derivatives of length at most {lean}`j` on {lean}`K`, uniformly in $`\tau`. -/
 theorem eventually_norm_mixedDeriv_cutoff_smul_le_of_forall
     (χ : FrequencyCutoff (CoordinateSpace n)) {T : Type*} {μ : ℝ} (a : T → Symbol n V W μ)
     {K : Set (CoordinateSpace n)} (j : ℕ)
@@ -337,9 +355,10 @@ theorem eventually_norm_mixedDeriv_cutoff_smul_le_of_forall
   calc C = (1 / 2) ^ j * (C * 2 ^ j) := by rw [mul_left_comm, ← mul_pow]; norm_num
     _ ≤ (1 / 2) ^ j * t := by gcongr
 
-/-- For large `t`, the cut-off terms `χ(ξ / t) a_τ(x, ξ)` of a continuous family `a` of symbols of
-order `μ` over a compact space of parameters `τ` are at most `2^{-j}` in the estimates of order
-`μ + 1` for the derivatives of length at most `j` on the ball of radius `j`, uniformly in `τ`. -/
+/-- For large $`t`, the cut-off terms $`\chi(\xi / t) a_{\tau}(x, \xi)` of a continuous family
+{lean}`a` of symbols of order {lean}`μ` over a compact space of parameters $`\tau` are at most
+$`2^{-j}` in the estimates of order $`\mu + 1` for the derivatives of length at most {lean}`j` on
+the ball of radius {lean}`j`, uniformly in $`\tau`. -/
 private theorem eventually_norm_mixedDeriv_cutoff_smul_le
     (χ : FrequencyCutoff (CoordinateSpace n)) {T : Type*} [TopologicalSpace T] [CompactSpace T]
     {μ : ℝ} {a : T → Symbol n V W μ} (ha : Continuous a) (j : ℕ) :
@@ -360,20 +379,22 @@ private theorem eventually_norm_mixedDeriv_cutoff_smul_le
       (mul_le_mul_of_nonneg_right ((hM' s s' τ).trans (le_max_left _ _))
         (rpow_weight_pos ξ _).le)⟩
 
-/-- The Borel sum `∑ⱼ χ(ξ / tⱼ) aⱼ(x, ξ)` of a sequence of symbols with cutoff radii `tⱼ`. -/
+/-- The Borel sum $`\sum_j \chi(\xi / t_j) a_j(x, \xi)` of a sequence of symbols with cutoff radii
+$`t_j`. -/
 def borelSum (χ : FrequencyCutoff (CoordinateSpace n)) (t : ℕ → ℝ) {m : ℕ → ℝ}
     (a : ∀ j, Symbol n V W (m j)) (p : CoordinateSpace n × CoordinateSpace n) : V →L[ℂ] W :=
   ∑ᶠ j, χ ((t j)⁻¹ • p.2) • (a j).coefficient p
 
-/-- With radii `tⱼ ≥ j + 1`, only the terms with `j < J` of the Borel sum can be nonzero at
-frequencies `‖ξ‖ < J`. -/
+/-- With radii $`t_j \ge j + 1`, only the terms with $`j < J` of the Borel sum can be nonzero at
+frequencies $`\|\xi\| < J`. -/
 theorem borelSum_eq_sum (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℕ → ℝ}
     (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j) {m : ℕ → ℝ} (a : ∀ j, Symbol n V W (m j)) {J : ℕ}
     {p : CoordinateSpace n × CoordinateSpace n} (hp : ‖p.2‖ < J) :
     borelSum χ t a p = ∑ j ∈ Finset.range J, χ ((t j)⁻¹ • p.2) • (a j).coefficient p :=
   χ.finsum_smul_eq_sum ht _ hp
 
-/-- Near a point with `‖ξ‖ < J`, the Borel sum is the finite sum of its first `J` terms. -/
+/-- Near a point with $`\|\xi\| < J`, the Borel sum is the finite sum of its first {lean}`J` terms.
+-/
 private theorem borelSum_eventuallyEq (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℕ → ℝ}
     (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j) {m : ℕ → ℝ} (a : ∀ j, Symbol n V W (m j)) {J : ℕ}
     {p₀ : CoordinateSpace n × CoordinateSpace n} (hJ : ‖p₀.2‖ < J) :
@@ -394,10 +415,11 @@ theorem contDiff_borelSum (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℕ �
       ContDiff.sum fun j _ => (a j).contDiff_cutoff_smul_coefficient χ (t j)
   exact hs.contDiffAt.congr_of_eventuallyEq (borelSum_eventuallyEq χ ht a hJ)
 
-/-- Given orders `mⱼ → -∞`, an index `N`, sets `Sⱼ` of positions which eventually contain a set
-`K`, and words `α`, `β`, there is `j₁ ≥ N` such that for every `j ≥ j₁`, a function that is at
-most `2^{-j}` in the estimates of order `mⱼ + 1` for the derivatives of length at most `j` on `Sⱼ`
-is also at most `2^{-j}` in the estimate of order `m_N` for `∂_x^α ∂_ξ^β` on `K`. -/
+/-- Given orders $`m_j \to -\infty`, an index {lean}`N`, sets $`S_j` of positions which eventually
+contain a set {lean}`K`, and words {lean}`α`, {lean}`β`, there is $`j_1 \ge N` such that for every
+$`j \ge j_1`, a function that is at most $`2^{-j}` in the estimates of order $`m_j + 1` for the
+derivatives of length at most $`j` on $`S_j` is also at most $`2^{-j}` in the estimate of order
+$`m_N` for $`\partial_x^\alpha \partial_\xi^\beta` on {lean}`K`. -/
 private theorem exists_forall_ge_norm_mixedDeriv_le {m : ℕ → ℝ} (hm' : Tendsto m atTop atBot)
     (N : ℕ) {S : ℕ → Set (CoordinateSpace n)} {K : Set (CoordinateSpace n)}
     (hKS : ∀ᶠ j in atTop, K ⊆ S j) (α β : List (Fin n)) :
@@ -418,9 +440,9 @@ private theorem exists_forall_ge_norm_mixedDeriv_le {m : ℕ → ℝ} (hm' : Ten
     (Real.rpow_le_rpow_of_exponent_le (by nlinarith [norm_nonneg ξ]) ?_) (by positivity))
   linarith [hj₀ j (by omega)]
 
-/-- Near `(x, ξ)` with `‖ξ‖ < J`, the remainder `b - ∑_{j < N} aⱼ` of the Borel sum `b` splits into
-the removed cutoffs `(χ(ξ / tⱼ) - 1) aⱼ`, `j < N`, and the cut-off terms with `N ≤ j < j₁` and with
-`j₁ ≤ j < J`; so do its mixed derivatives at `(x, ξ)`. -/
+/-- Near $`(x, \xi)` with $`\|\xi\| < J`, the remainder $`b - \sum_{j < N} a_j` of the Borel sum
+$`b` splits into the removed cutoffs $`(\chi(\xi / t_j) - 1) a_j`, $`j < N`, and the cut-off terms
+with $`N \le j < j_1` and with $`j_1 \le j < J`; so do its mixed derivatives at $`(x, \xi)`. -/
 private theorem mixedDeriv_borelSum_sub (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℕ → ℝ}
     (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j) {m : ℕ → ℝ} (a : ∀ j, Symbol n V W (m j)) {N j₁ J : ℕ}
     (hNj₁ : N ≤ j₁) (hj₁J : j₁ ≤ J) (α β : List (Fin n)) (x : CoordinateSpace n)
@@ -460,13 +482,14 @@ private theorem mixedDeriv_borelSum_sub (χ : FrequencyCutoff (CoordinateSpace n
       (fun j _ => (hg j).sub (a j).contDiff_coefficient),
     mixedDeriv_sum (fun j _ => hg j), mixedDeriv_sum (fun j _ => hg j)]
 
-/-- **The remainder estimates for families.** Let `aⱼ` be families of symbols of orders `mⱼ`, and
-let the radii `tⱼ ≥ j + 1` make the `j`-th terms of the Borel sums `b_τ` at most `2^{-j}` in the
-estimates of order `mⱼ + 1` for the derivatives of length at most `j` on sets `Sⱼ` of positions
-which eventually contain `K`, for every `τ`. Then the remainders `b_τ - ∑_{j < N} aⱼ(τ)` satisfy the
-estimate of order `m_N` for `∂_x^α ∂_ξ^β` on `K` uniformly in `τ`, provided that the removed
-cutoffs `(χ(ξ / tⱼ) - 1) aⱼ(τ)` and the cut-off terms `χ(ξ / s) aⱼ(τ)` satisfy their estimates on
-`K` uniformly in `τ`. -/
+/-- *The remainder estimates for families.* Let $`a_j` be families of symbols of orders $`m_j`, and
+let the radii $`t_j \ge j + 1` make the $`j`-th terms of the Borel sums $`b_{\tau}` at most
+$`2^{-j}` in the estimates of order $`m_j + 1` for the derivatives of length at most $`j` on sets
+$`S_j` of positions which eventually contain {lean}`K`, for every $`\tau`. Then the remainders
+$`b_{\tau} - \sum_{j < N} a_j(\tau)` satisfy the estimate of order $`m_N` for
+$`\partial_x^\alpha \partial_\xi^\beta` on {lean}`K` uniformly in $`\tau`, provided that the removed
+cutoffs $`(\chi(\xi / t_j) - 1) a_j(\tau)` and the cut-off terms $`\chi(\xi / s) a_j(\tau)` satisfy
+their estimates on {lean}`K` uniformly in $`\tau`. -/
 theorem exists_norm_mixedDeriv_borelSum_sub_le_of_forall
     (χ : FrequencyCutoff (CoordinateSpace n)) {m : ℕ → ℝ} (hm : Antitone m)
     (hm' : Tendsto m atTop atBot) {T : Type*} (a : T → ∀ j, Symbol n V W (m j)) {t : ℕ → ℝ}
@@ -526,9 +549,9 @@ theorem exists_norm_mixedDeriv_borelSum_sub_le_of_forall
   rw [← Finset.sum_mul, ← Finset.sum_mul]
   ring
 
-/-- If the radii `tⱼ ≥ j + 1` make the `j`-th term of the Borel sum `b` at most `2^{-j}` in the
-estimates of order `mⱼ + 1` for the derivatives of length at most `j` on the ball of radius `j`,
-then the remainder `b - ∑_{j < N} aⱼ` satisfies the estimates of order `m_N`. -/
+/-- If the radii $`t_j \ge j + 1` make the $`j`-th term of the Borel sum $`b` at most $`2^{-j}` in
+the estimates of order $`m_j + 1` for the derivatives of length at most $`j` on the ball of radius
+$`j`, then the remainder $`b - \sum_{j < N} a_j` satisfies the estimates of order $`m_N`. -/
 private theorem exists_norm_mixedDeriv_borelSum_sub_le (χ : FrequencyCutoff (CoordinateSpace n))
     {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto m atTop atBot) (a : ∀ j, Symbol n V W (m j))
     {t : ℕ → ℝ} (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j)
@@ -552,11 +575,12 @@ private theorem exists_norm_mixedDeriv_borelSum_sub_le (χ : FrequencyCutoff (Co
     fun j => ((a j).exists_norm_mixedDeriv_cutoff_smul_le χ hK α β).imp fun _ hD =>
       ⟨hD.1, fun s hs m' hm' _ => hD.2 s hs m' hm'⟩).imp fun _ hC => ⟨hC.1, hC.2 ()⟩
 
-/-- With radii `tⱼ ≥ j + 1`, the remainders after `N` terms of the Borel sums of two sequences `a`,
-`a'` of symbols differ at `(x, ξ)` by at most the differences of their first `j₂ ≥ N` terms (the
-removed cutoffs `(χ(ξ / tⱼ) - 1) aⱼ` for `j < N`, the cut-off terms `χ(ξ / tⱼ) aⱼ` for
-`N ≤ j < j₂`), plus `4 ⋅ 2^{-j₂}` in the estimate of order `m_N`, provided that from `j₂` on all
-the cut-off terms are at most `2^{-j}` in that estimate. -/
+/-- With radii $`t_j \ge j + 1`, the remainders after {lean}`N` terms of the Borel sums of two
+sequences {lean}`a`, {lean}`a'` of symbols differ at $`(x, \xi)` by at most the differences of their
+first $`j_2 \ge N` terms (the removed cutoffs $`(\chi(\xi / t_j) - 1) a_j` for $`j < N`, the cut-off
+terms $`\chi(\xi / t_j) a_j` for $`N \le j < j_2`), plus $`4 \cdot 2^{-j_2}` in the estimate of
+order $`m_N`, provided that from {lean}`j₂` on all the cut-off terms are at most $`2^{-j}` in that
+estimate. -/
 private theorem norm_mixedDeriv_borelSum_sub_sub_le (χ : FrequencyCutoff (CoordinateSpace n))
     {t : ℕ → ℝ} (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j) {m : ℕ → ℝ} (a a' : ∀ j, Symbol n V W (m j))
     {N j₂ : ℕ} (hNj₂ : N ≤ j₂) (α β : List (Fin n)) (x ξ : CoordinateSpace n)
@@ -602,9 +626,10 @@ private theorem norm_mixedDeriv_borelSum_sub_sub_le (χ : FrequencyCutoff (Coord
     (add_le_add (norm_sum_le _ _) (norm_sum_le _ _))) ((norm_sub_le _ _).trans ?_))
   linarith [hT a htail, hT a' htail']
 
-/-- Along a continuous family `F` of symbols of order `μ`, every mixed derivative converges
-uniformly for positions in a compact set `K`, after division by the weight: near `τ₀` it is within
-`ε ⟨ξ⟩^(μ - |β|)` of its value at `τ₀`. -/
+/-- Along a continuous family {lean}`F` of symbols of order {lean}`μ`, every mixed derivative
+converges uniformly for positions in a compact set {lean}`K`, after division by the weight: near
+{lean}`τ₀` it is within $`\varepsilon \langle\xi\rangle^{\mu - |\beta|}` of its value at {lean}`τ₀`.
+-/
 private theorem eventually_norm_mixedDeriv_sub_le {T : Type*} [TopologicalSpace T] {μ : ℝ}
     {F : T → Symbol n V W μ} (hF : Continuous F) (τ₀ : T) (K : Compacts (CoordinateSpace n))
     (α β : List (Fin n)) {ε : ℝ} (hε : 0 < ε) :
@@ -619,8 +644,9 @@ private theorem eventually_norm_mixedDeriv_sub_le {T : Type*} [TopologicalSpace 
   exact (le_seminorm K α β (F τ - F τ₀) hx ξ).trans
     (mul_le_mul_of_nonneg_right hτ.le (rpow_weight_pos ξ _).le)
 
-/-- For `t ≥ 1`, the removed cutoffs `(χ(ξ / t) - 1) a_τ(x, ξ)` of a continuous family `a` of
-symbols form a continuous family of symbols of every order `μ'`: they vanish for `‖ξ‖ ≥ 2t`. -/
+/-- For $`t \ge 1`, the removed cutoffs $`(\chi(\xi / t) - 1) a_{\tau}(x, \xi)` of a continuous
+family {lean}`a` of symbols form a continuous family of symbols of every order {lean}`μ'`: they
+vanish for $`\|\xi\| \ge 2t`. -/
 private theorem exists_continuous_cutoff_smul_sub (χ : FrequencyCutoff (CoordinateSpace n))
     {T : Type*} [TopologicalSpace T] {t : ℝ} (ht : 1 ≤ t) {μ : ℝ} {a : T → Symbol n V W μ}
     (ha : Continuous a) (μ' : ℝ) :
@@ -630,8 +656,9 @@ private theorem exists_continuous_cutoff_smul_sub (χ : FrequencyCutoff (Coordin
     (continuous_inclusion _).comp (continuous_const.symbol_comp ha), fun τ => ?_⟩
   rw [coefficient_inclusion, coefficient_removedCutoff_comp]
 
-/-- For `t ≥ 1`, the cut-off terms `χ(ξ / t) a_τ(x, ξ)` of a continuous family `a` of symbols of
-order `μ` form a continuous family of symbols of every order `μ' ≥ μ`. -/
+/-- For $`t \ge 1`, the cut-off terms $`\chi(\xi / t) a_{\tau}(x, \xi)` of a continuous family
+{lean}`a` of symbols of order {lean}`μ` form a continuous family of symbols of every order
+$`\mu' \ge \mu`. -/
 private theorem exists_continuous_cutoff_smul (χ : FrequencyCutoff (CoordinateSpace n))
     {T : Type*} [TopologicalSpace T] {t : ℝ} (ht : 1 ≤ t) {μ μ' : ℝ} (h : μ ≤ μ')
     {a : T → Symbol n V W μ} (ha : Continuous a) :
@@ -641,10 +668,11 @@ private theorem exists_continuous_cutoff_smul (χ : FrequencyCutoff (CoordinateS
     (continuous_inclusion _).comp (continuous_const.symbol_comp ha), fun τ => by
       rw [coefficient_inclusion, coefficient_dilatedCutoff_comp]⟩
 
-/-- If the radii `tⱼ ≥ j + 1` make the cut-off terms of continuous families `aⱼ` of symbols at most
-`2^{-j}` in the estimates of order `mⱼ + 1` for the derivatives of length at most `j` on the ball
-of radius `j`, uniformly in the parameter `τ`, then the remainders `b(τ) - ∑_{j < N} aⱼ(τ)` of the
-Borel sums `b(τ)` form a continuous family of symbols of order `m_N`. -/
+/-- If the radii $`t_j \ge j + 1` make the cut-off terms of continuous families $`a_j` of symbols at
+most $`2^{-j}` in the estimates of order $`m_j + 1` for the derivatives of length at most $`j` on
+the ball of radius $`j`, uniformly in the parameter $`\tau`, then the remainders
+$`b(\tau) - \sum_{j < N} a_j(\tau)` of the Borel sums $`b(\tau)` form a continuous family of symbols
+of order $`m_N`. -/
 private theorem exists_continuous_borelSum_sub (χ : FrequencyCutoff (CoordinateSpace n))
     {T : Type*} [TopologicalSpace T] {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto m atTop atBot)
     {a : ∀ j, T → Symbol n V W (m j)} (ha : ∀ j, Continuous (a j)) {t : ℕ → ℝ}
@@ -730,8 +758,10 @@ private theorem exists_continuous_borelSum_sub (χ : FrequencyCutoff (Coordinate
         · exact hτG j hj x hx ξ
     _ ≤ ε / 2 * w := by linarith
 
-/-- A symbol `b` of order `m₀` is an *asymptotic sum* `b ∼ ∑ⱼ aⱼ` of symbols `aⱼ` of orders `mⱼ` if
-for every `N` the remainder `b - ∑_{j < N} aⱼ` is a symbol of order `m_N`. -/
+/-- A symbol {lean}`b` of order $`m_0` is an _asymptotic sum_ $`b \sim \sum_j a_j` of symbols $`a_j`
+of orders $`m_j` if for every $`N` the remainder $`b - \sum_{j < N} a_j` is a symbol of order
+$`m_N`.
+-/
 def IsAsymptoticSum {m : ℕ → ℝ} (b : Symbol n V W (m 0)) (a : ∀ j, Symbol n V W (m j)) : Prop :=
   ∀ N, ∃ r : Symbol n V W (m N),
     b.coefficient - ∑ j ∈ Finset.range N, (a j).coefficient = r.coefficient
@@ -741,8 +771,8 @@ theorem isAsymptoticSum_iff {m : ℕ → ℝ} {b : Symbol n V W (m 0)} {a : ∀ 
       b.coefficient - ∑ j ∈ Finset.range N, (a j).coefficient = r.coefficient :=
   Iff.rfl
 
-/-- A finite sum of asymptotic sums is an asymptotic sum: if `bᵢ ∼ ∑ⱼ aᵢⱼ` for every `i ∈ s`, then
-`∑ᵢ bᵢ ∼ ∑ⱼ ∑ᵢ aᵢⱼ`. -/
+/-- A finite sum of asymptotic sums is an asymptotic sum: if $`b_i \sim \sum_j a_{ij}` for every
+$`i \in s`, then $`\sum_i b_i \sim \sum_j \sum_i a_{ij}`. -/
 theorem IsAsymptoticSum.sum {m : ℕ → ℝ} {ι : Type*} {s : Finset ι} {b : ι → Symbol n V W (m 0)}
     {a : ι → ∀ j, Symbol n V W (m j)} (h : ∀ i ∈ s, (b i).IsAsymptoticSum (a i)) :
     (∑ i ∈ s, b i).IsAsymptoticSum fun j ↦ ∑ i ∈ s, a i j := fun N ↦ by
@@ -753,8 +783,8 @@ theorem IsAsymptoticSum.sum {m : ℕ → ℝ} {ι : Type*} {s : Finset ι} {b : 
   rw [Finset.sum_comm, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl hr
 
-/-- Multiplying an asymptotic sum by a smooth function `ψ` of the position gives an asymptotic sum:
-if `b ∼ ∑ⱼ aⱼ`, then `ψ b ∼ ∑ⱼ ψ aⱼ`. -/
+/-- Multiplying an asymptotic sum by a smooth function {lean}`ψ` of the position gives an asymptotic
+sum: if $`b \sim \sum_j a_j`, then $`\psi b \sim \sum_j \psi a_j`. -/
 theorem IsAsymptoticSum.smulLeft {m : ℕ → ℝ} {b : Symbol n V W (m 0)}
     {a : ∀ j, Symbol n V W (m j)} (h : b.IsAsymptoticSum a) {ψ : CoordinateSpace n → ℂ}
     (hψ : ContDiff ℝ ∞ ψ) :
@@ -769,10 +799,11 @@ section Family
 
 variable {T : Type*} [TopologicalSpace T]
 
-/-- A family `c : T → S^m` of symbols is a *continuous family of smoothing symbols* if for every
-real order `m'` its coefficients are those of a continuous family `T → S^{m'}` of symbols of order
-`m'`. Each `c τ` is then smoothing (`TauCeti.Symbol.IsContinuousSmoothing.isSmoothing`), and `c`
-is continuous (`TauCeti.Symbol.IsContinuousSmoothing.continuous`). -/
+/-- A family $`c : T \to S^m` of symbols is a _continuous family of smoothing symbols_ if for every
+real order $`m'` its coefficients are those of a continuous family $`T \to S^{m'}` of symbols of
+order $`m'`. Each $`c \tau` is then smoothing
+({forward}`TauCeti.Symbol.IsContinuousSmoothing.isSmoothing`), and {lean}`c` is continuous
+({forward}`TauCeti.Symbol.IsContinuousSmoothing.continuous`). -/
 def IsContinuousSmoothing (c : T → Symbol n V W m) : Prop :=
   ∀ m' : ℝ, ∃ s : T → Symbol n V W m', Continuous s ∧ ∀ τ, (s τ).coefficient = (c τ).coefficient
 
@@ -847,11 +878,12 @@ theorem isContinuousSmoothing_inclusion_iff {m' : ℝ} {c : T → Symbol n V W m
   ⟨fun hc m'' => (hc m'').imp fun _ hs => ⟨hs.1, fun τ => by rw [hs.2, coefficient_inclusion]⟩,
     (·.inclusion h)⟩
 
-/-- A family `b : T → S^{m₀}` of symbols is a *continuous asymptotic sum* `b ∼ ∑ⱼ aⱼ` of families
-`aⱼ : T → S^{mⱼ}` if for every `N` the remainders `b(τ) - ∑_{j < N} aⱼ(τ)` are the coefficients of
-a continuous family `T → S^{m_N}` of symbols of order `m_N`. Then `b` is continuous
-(`TauCeti.Symbol.IsContinuousAsymptoticSum.continuous`) and each `b τ` is an asymptotic sum of the
-`aⱼ τ` (`TauCeti.Symbol.IsContinuousAsymptoticSum.isAsymptoticSum`). -/
+/-- A family $`b : T \to S^{m_0}` of symbols is a _continuous asymptotic sum_ $`b \sim \sum_j a_j`
+of families $`a_j : T \to S^{m_j}` if for every $`N` the remainders
+$`b(\tau) - \sum_{j < N} a_j(\tau)` are the coefficients of a continuous family $`T \to S^{m_N}` of
+symbols of order $`m_N`. Then {lean}`b` is continuous
+({forward}`TauCeti.Symbol.IsContinuousAsymptoticSum.continuous`) and each $`b \tau` is an asymptotic
+sum of the $`a_j \tau` ({forward}`TauCeti.Symbol.IsContinuousAsymptoticSum.isAsymptoticSum`). -/
 def IsContinuousAsymptoticSum {m : ℕ → ℝ} (b : T → Symbol n V W (m 0))
     (a : ∀ j, T → Symbol n V W (m j)) : Prop :=
   ∀ N, ∃ r : T → Symbol n V W (m N), Continuous r ∧
@@ -885,10 +917,11 @@ theorem isContinuousAsymptoticSum_const_iff [Nonempty T] {m : ℕ → ℝ} {b : 
   obtain ⟨r, hr⟩ := h N
   exact ⟨fun _ => r, continuous_const, fun _ => hr⟩
 
-/-- **Uniqueness of continuous asymptotic sums.** Continuous asymptotic sums are unique modulo
-continuous families of smoothing symbols: if `b` is a continuous asymptotic sum of families `aⱼ`
-whose orders tend to `-∞`, then `b'` is one exactly when `b' - b` is a continuous family of
-smoothing symbols. This holds over every parameter space `T`, compact or not. -/
+/-- *Uniqueness of continuous asymptotic sums.* Continuous asymptotic sums are unique modulo
+continuous families of smoothing symbols: if {lean}`b` is a continuous asymptotic sum of families
+$`a_j` whose orders tend to $`-\infty`, then {lean}`b'` is one exactly when $`b' - b` is a
+continuous family of smoothing symbols. This holds over every parameter space {lean}`T`, compact or
+not. -/
 theorem IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoothing_sub
     {m : ℕ → ℝ} (hm' : Tendsto m atTop atBot) {a : ∀ j, T → Symbol n V W (m j)}
     {b b' : T → Symbol n V W (m 0)} (hb : IsContinuousAsymptoticSum b a) :
@@ -907,11 +940,12 @@ theorem IsContinuousAsymptoticSum.isContinuousAsymptoticSum_iff_isContinuousSmoo
     rw [Pi.add_apply, coefficient_add, hs, ← hr, Pi.sub_apply, coefficient_sub]
     abel
 
-/-- **Asymptotic summation with parameters** (Borel). Let `m₀ ≥ m₁ ≥ ⋯` be real orders tending to
-`-∞`, let `T` be a compact space, and let `aⱼ : T → S^{mⱼ}` be continuous families of symbols.
-Then they have a continuous asymptotic sum: a family `b : T → S^{m₀}` such that for every `N` the
-remainders `b(τ) - ∑_{j < N} aⱼ(τ)` form a continuous family of symbols of order `m_N`. In
-particular `b` is continuous (`TauCeti.Symbol.IsContinuousAsymptoticSum.continuous`). -/
+/-- *Asymptotic summation with parameters* (Borel). Let $`m_0 \ge m_1 \ge \cdots` be real orders
+tending to $`-\infty`, let {lean}`T` be a compact space, and let $`a_j : T \to S^{m_j}` be
+continuous families of symbols. Then they have a continuous asymptotic sum: a family
+$`b : T \to S^{m_0}` such that for every $`N` the remainders $`b(\tau) - \sum_{j < N} a_j(\tau)`
+form a continuous family of symbols of order $`m_N`. In particular $`b` is continuous
+({name}`TauCeti.Symbol.IsContinuousAsymptoticSum.continuous`). -/
 theorem exists_continuous_asymptoticSum [CompactSpace T] {m : ℕ → ℝ} (hm : Antitone m)
     (hm' : Tendsto m atTop atBot) {a : ∀ j, T → Symbol n V W (m j)}
     (ha : ∀ j, Continuous (a j)) :
@@ -926,8 +960,9 @@ theorem exists_continuous_asymptoticSum [CompactSpace T] {m : ℕ → ℝ} (hm :
 
 end Family
 
-/-- Asymptotic sums are unique modulo smoothing symbols: if `b` is an asymptotic sum of symbols
-`aⱼ` whose orders tend to `-∞`, then `b'` is one exactly when `b' - b` is smoothing. -/
+/-- Asymptotic sums are unique modulo smoothing symbols: if {lean}`b` is an asymptotic sum of
+symbols $`a_j` whose orders tend to $`-\infty`, then {lean}`b'` is one exactly when $`b' - b` is
+smoothing. -/
 theorem IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub {m : ℕ → ℝ}
     (hm' : Tendsto m atTop atBot) {a : ∀ j, Symbol n V W (m j)} {b b' : Symbol n V W (m 0)}
     (hb : b.IsAsymptoticSum a) : b'.IsAsymptoticSum a ↔ (b' - b).IsSmoothing := by
@@ -938,9 +973,9 @@ theorem IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub {m : ℕ → ℝ}
     show ((fun _ : Unit => b') - fun _ => b) = fun _ => b' - b from rfl,
     isContinuousSmoothing_const_iff] at h
 
-/-- If a symbol `p` of order `μ`, included into order `m₀`, is an asymptotic sum of symbols `aⱼ`
-whose orders tend to `-∞`, then a symbol `c` of order `μ' ≤ μ`, included into order `m₀`, is one
-exactly when `p - c` is smoothing. -/
+/-- If a symbol {lean}`p` of order {lean}`μ`, included into order $`m_0`, is an asymptotic sum of
+symbols $`a_j` whose orders tend to $`-\infty`, then a symbol {lean}`c` of order $`\mu' \le \mu`,
+included into order $`m_0`, is one exactly when $`p - c` is smoothing. -/
 theorem IsAsymptoticSum.isAsymptoticSum_inclusion_iff_isSmoothing_sub {m : ℕ → ℝ} {μ μ' : ℝ}
     (hm' : Tendsto m atTop atBot) {a : ∀ j, Symbol n V W (m j)} {p : Symbol n V W μ}
     {c : Symbol n V W μ'} (hp : μ ≤ m 0) (hc : μ' ≤ m 0) (h : μ' ≤ μ)
@@ -950,17 +985,17 @@ theorem IsAsymptoticSum.isAsymptoticSum_inclusion_iff_isSmoothing_sub {m : ℕ �
     show inclusion hc c - inclusion hp p = -inclusion hp (p - inclusion h c) from
       Symbol.ext (funext fun _ ↦ by simp), isSmoothing_neg_iff, isSmoothing_inclusion_iff]
 
-/-- **Asymptotic summation** (Borel). Let `m₀ ≥ m₁ ≥ ⋯` be real orders tending to `-∞`, and let
-`aⱼ` be symbols of order `mⱼ`. Then there is a symbol `b` of order `m₀` such that for every `N` the
-remainder `b - ∑_{j < N} aⱼ` is a symbol of order `m_N`. -/
+/-- *Asymptotic summation* (Borel). Let $`m_0 \ge m_1 \ge \cdots` be real orders tending to
+$`-\infty`, and let $`a_j` be symbols of order $`m_j`. Then there is a symbol $`b` of order $`m_0`
+such that for every $`N` the remainder $`b - \sum_{j < N} a_j` is a symbol of order $`m_N`. -/
 theorem exists_asymptoticSum {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto m atTop atBot)
     (a : ∀ j, Symbol n V W (m j)) : ∃ b : Symbol n V W (m 0), b.IsAsymptoticSum a := by
   obtain ⟨b, hb⟩ := exists_continuous_asymptoticSum (T := Unit) hm hm' (a := fun j _ => a j)
     fun _ => continuous_const
   exact ⟨b (), hb.isAsymptoticSum ()⟩
 
-/-- Asymptotic summation for the orders `μ - j`: symbols `aⱼ` of orders `μ - j` have an asymptotic
-sum `b` of order `μ`. -/
+/-- Asymptotic summation for the orders $`\mu - j`: symbols $`a_j` of orders $`\mu - j` have an
+asymptotic sum $`b` of order {lean}`μ`. -/
 theorem exists_asymptoticSum_sub_natCast {μ : ℝ} (a : ∀ j : ℕ, Symbol n V W (μ - j)) :
     ∃ b : Symbol n V W μ, IsAsymptoticSum (m := fun j : ℕ => μ - j) (inclusion (by simp) b) a := by
   obtain ⟨b, hb⟩ := exists_asymptoticSum (antitone_const_tsub.comp_monotone Nat.mono_cast)
@@ -968,9 +1003,9 @@ theorem exists_asymptoticSum_sub_natCast {μ : ℝ} (a : ∀ j : ℕ, Symbol n V
       tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop) a
   exact ⟨inclusion (by simp) b, fun N => by simpa using hb N⟩
 
-/-- The successive approximations of `b₀`: if every `b` with `P N b` can be improved to
-`P (N + 1)` by a correction `d` of order `μ - N` with `Q N d`, then there are corrections `c N`
-with `Q N (c N)` such that each `b₀ + ∑_{j < N} c j` has the property `P N`. -/
+/-- The successive approximations of {lean}`b₀`: if every $`b` with $`P(N, b)` can be improved to
+$`P(N + 1)` by a correction $`d` of order $`\mu - N` with $`Q(N, d)`, then there are corrections
+$`c(N)` with $`Q(N, c(N))` such that each $`b_0 + \sum_{j < N} c j` has the property $`P(N)`. -/
 private theorem exists_corrections_of_exists_add {μ : ℝ} (P : ℕ → Symbol n V W μ → Prop)
     (Q : ∀ N : ℕ, Symbol n V W (μ - N) → Prop) {b₀ : Symbol n V W μ} (h₀ : P 0 b₀)
     (hsucc : ∀ (N : ℕ) b, P N b →
@@ -989,12 +1024,13 @@ private theorem exists_corrections_of_exists_add {μ : ℝ} (P : ℕ → Symbol 
     rw [Finset.sum_range_succ, ← add_assoc, ← ih]
     simp [s]
 
-/-- **Asymptotic summation of successive corrections**, with a stronger property driving the
-iteration. Let `Q N` be properties of symbols of order `μ` which are stable under changes by
-symbols of order `μ - N`, and `P N` stronger properties which `b₀` has for `N = 0` and which can be
-improved from `N` to `N + 1` by such a change. Then one symbol has all the properties `Q N`.
+/-- *Asymptotic summation of successive corrections*, with a stronger property driving the
+iteration. Let $`Q(N)` be properties of symbols of order {lean}`μ` which are stable under changes by
+symbols of order $`\mu - N`, and $`P(N)` stronger properties which {lean}`b₀` has for $`N = 0` and
+which can be improved from $`N` to $`N + 1` by such a change. Then one symbol has all the properties
+$`Q(N)`.
 
-The properties `P N` need not be stable under changes of order `μ - N`: they may for instance
+The properties $`P(N)` need not be stable under changes of order $`\mu - N`: they may for instance
 record where the successive approximations vanish, which an asymptotic sum does not preserve. -/
 theorem exists_forall_of_exists_add_of_imp {μ : ℝ} (P Q : ℕ → Symbol n V W μ → Prop)
     {b₀ : Symbol n V W μ} (h₀ : P 0 b₀) (hPQ : ∀ N b, P N b → Q N b)
@@ -1013,9 +1049,10 @@ theorem exists_forall_of_exists_add_of_imp {μ : ℝ} (P Q : ℕ → Symbol n V 
   rw [coefficient_add, ← hr, coefficient_inclusion, hbc]
   abel
 
-/-- **Asymptotic summation of successive corrections.** Let `P N` be properties of symbols of
-order `μ` which `b₀` has for `N = 0`, which are stable under changes by symbols of order `μ - N`,
-and which can be improved from `N` to `N + 1` by such a change. Then one symbol has all of them. -/
+/-- *Asymptotic summation of successive corrections.* Let $`P(N)` be properties of symbols of order
+{lean}`μ` which {lean}`b₀` has for $`N = 0`, which are stable under changes by symbols of order
+$`\mu - N`, and which can be improved from $`N` to $`N + 1` by such a change. Then one symbol has
+all of them. -/
 theorem exists_forall_of_exists_add {μ : ℝ} (P : ℕ → Symbol n V W μ → Prop)
     {b₀ : Symbol n V W μ} (h₀ : P 0 b₀)
     (hcongr : ∀ (N : ℕ) b b' (d : Symbol n V W (μ - N)), P N b →
@@ -1027,7 +1064,7 @@ theorem exists_forall_of_exists_add {μ : ℝ} (P : ℕ → Symbol n V W μ → 
 
 /-! ### Asymptotic sums of uniform symbols -/
 
-/-- The dilated cutoff `χ(ξ / t) id` satisfies its estimates uniformly in the position. -/
+/-- The dilated cutoff $`\chi(\xi / t) id` satisfies its estimates uniformly in the position. -/
 private theorem isUniform_dilatedCutoff (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℝ}
     (ht : 1 ≤ t) : (dilatedCutoff (W := W) χ ht).IsUniform := isUniform_iff.2 fun α β => by
   obtain ⟨C, hC0, hC⟩ :=
@@ -1036,8 +1073,8 @@ private theorem isUniform_dilatedCutoff (χ : FrequencyCutoff (CoordinateSpace n
   exact ⟨C, hC0, fun x ξ => by
     simpa [funext (coefficient_dilatedCutoff χ ht)] using hC t ht 0 le_rfl x ξ⟩
 
-/-- For `t ≥ 1`, the removed cutoff `(χ(ξ / t) - 1) a(x, ξ)` of a uniform symbol `a` is a uniform
-symbol of every order `μ'`: it vanishes for `‖ξ‖ ≥ 2t`. -/
+/-- For $`t \ge 1`, the removed cutoff $`(\chi(\xi / t) - 1) a(x, \xi)` of a uniform symbol
+{lean}`a` is a uniform symbol of every order {lean}`μ'`: it vanishes for $`\|\xi\| \ge 2t`. -/
 private theorem IsUniform.exists_isUniform_cutoff_smul_sub {μ : ℝ} {a : Symbol n V W μ}
     (ha : a.IsUniform) (χ : FrequencyCutoff (CoordinateSpace n)) {t : ℝ} (ht : 1 ≤ t) (μ' : ℝ) :
     ∃ E : Symbol n V W μ', E.IsUniform ∧
@@ -1050,9 +1087,9 @@ private theorem IsUniform.exists_isUniform_cutoff_smul_sub {μ : ℝ} {a : Symbo
   funext p
   simp [hEc]
 
-/-- For large `t`, the cut-off term `χ(ξ / t) a(x, ξ)` of a uniform symbol `a` of order `μ` is at
-most `2^{-j}` in the estimates of order `μ + 1` for the derivatives of length at most `j`, at
-every position. -/
+/-- For large $`t`, the cut-off term $`\chi(\xi / t) a(x, \xi)` of a uniform symbol {lean}`a` of
+order {lean}`μ` is at most $`2^{-j}` in the estimates of order $`\mu + 1` for the derivatives of
+length at most {lean}`j`, at every position. -/
 private theorem IsUniform.eventually_norm_mixedDeriv_cutoff_smul_le {μ : ℝ}
     {a : Symbol n V W μ} (ha : a.IsUniform) (χ : FrequencyCutoff (CoordinateSpace n)) (j : ℕ) :
     ∀ᶠ t : ℝ in atTop, ∀ α ∈ {l : List (Fin n) | l.length ≤ j},
@@ -1063,9 +1100,9 @@ private theorem IsUniform.eventually_norm_mixedDeriv_cutoff_smul_le {μ : ℝ}
     fun α w => (isUniform_iff.1 ha α w).imp fun _ hD => ⟨hD.1, fun _ x _ ξ => hD.2 x ξ⟩).mono
       fun _ h α hα β hβ => h α hα β hβ ()
 
-/-- A symbol `b` of order `m₀` is an *asymptotic sum with uniform remainders*, `b ∼ ∑ⱼ aⱼ`, of
-symbols `aⱼ` of orders `mⱼ` if for every `N` the remainder `b - ∑_{j < N} aⱼ` is a symbol of order
-`m_N` with estimates uniform in the position. -/
+/-- A symbol {lean}`b` of order $`m_0` is an _asymptotic sum with uniform remainders_,
+$`b \sim \sum_j a_j`, of symbols $`a_j` of orders $`m_j` if for every $`N` the remainder
+$`b - \sum_{j < N} a_j` is a symbol of order $`m_N` with estimates uniform in the position. -/
 def IsUniformAsymptoticSum {m : ℕ → ℝ} (b : Symbol n V W (m 0)) (a : ∀ j, Symbol n V W (m j)) :
     Prop :=
   ∀ N, ∃ r : Symbol n V W (m N), r.IsUniform ∧
@@ -1089,9 +1126,9 @@ theorem IsUniformAsymptoticSum.isUniform {m : ℕ → ℝ} {b : Symbol n V W (m 
   rw [isUniform_iff, hbr]
   exact isUniform_iff.1 hr
 
-/-- Asymptotic sums with uniform remainders are unique modulo uniformly smoothing symbols: if `b`
-is an asymptotic sum with uniform remainders of symbols `aⱼ` whose orders tend to `-∞`, then `b'`
-is one exactly when `b' - b` is uniformly smoothing. -/
+/-- Asymptotic sums with uniform remainders are unique modulo uniformly smoothing symbols: if
+{lean}`b` is an asymptotic sum with uniform remainders of symbols $`a_j` whose orders tend to
+$`-\infty`, then {lean}`b'` is one exactly when $`b' - b` is uniformly smoothing. -/
 theorem IsUniformAsymptoticSum.isUniformAsymptoticSum_iff_isUniformlySmoothing_sub {m : ℕ → ℝ}
     (hm' : Tendsto m atTop atBot) {a : ∀ j, Symbol n V W (m j)} {b b' : Symbol n V W (m 0)}
     (hb : b.IsUniformAsymptoticSum a) :
@@ -1109,10 +1146,10 @@ theorem IsUniformAsymptoticSum.isUniformAsymptoticSum_iff_isUniformlySmoothing_s
     rw [coefficient_add, hsc, ← hbr, coefficient_sub]
     abel
 
-/-- **Asymptotic summation of uniform symbols** (Borel). Let `m₀ ≥ m₁ ≥ ⋯` be real orders tending
-to `-∞`, and let `aⱼ` be symbols of order `mⱼ` with estimates uniform in the position. Then there
-is a symbol `b` of order `m₀` such that for every `N` the remainder `b - ∑_{j < N} aⱼ` is a symbol
-of order `m_N` with estimates uniform in the position. -/
+/-- *Asymptotic summation of uniform symbols* (Borel). Let $`m_0 \ge m_1 \ge \cdots` be real orders
+tending to $`-\infty`, and let $`a_j` be symbols of order $`m_j` with estimates uniform in the
+position. Then there is a symbol $`b` of order $`m_0` such that for every $`N` the remainder
+$`b - \sum_{j < N} a_j` is a symbol of order $`m_N` with estimates uniform in the position. -/
 theorem exists_isUniformAsymptoticSum {m : ℕ → ℝ} (hm : Antitone m)
     (hm' : Tendsto m atTop atBot) {a : ∀ j, Symbol n V W (m j)} (ha : ∀ j, (a j).IsUniform) :
     ∃ b : Symbol n V W (m 0), b.IsUniformAsymptoticSum a := by
@@ -1146,10 +1183,10 @@ theorem exists_isUniformAsymptoticSum {m : ℕ → ℝ} (hm : Antitone m)
   refine ⟨r 0, fun N => ⟨r N, hr N, ?_⟩⟩
   simp only [r, Finset.sum_range_zero, sub_zero]
 
-/-- **Asymptotic summation of successive uniform corrections.** Let `P N` be properties of symbols
-of order `μ` which the uniform symbol `b₀` has for `N = 0`, which uniform symbols keep under
-changes by uniform symbols of order `μ - N`, and which can be improved from `N` to `N + 1` by such
-a change of a uniform symbol. Then one uniform symbol has all of them. -/
+/-- *Asymptotic summation of successive uniform corrections.* Let $`P(N)` be properties of symbols
+of order {lean}`μ` which the uniform symbol {lean}`b₀` has for $`N = 0`, which uniform symbols keep
+under changes by uniform symbols of order $`\mu - N`, and which can be improved from $`N` to
+$`N + 1` by such a change of a uniform symbol. Then one uniform symbol has all of them. -/
 theorem exists_isUniform_forall_of_exists_add {μ : ℝ} (P : ℕ → Symbol n V W μ → Prop)
     {b₀ : Symbol n V W μ} (hb₀ : b₀.IsUniform) (h₀ : P 0 b₀)
     (hcongr : ∀ (N : ℕ) b b' (d : Symbol n V W (μ - N)), b.IsUniform → d.IsUniform → P N b →
@@ -1181,8 +1218,8 @@ open HomogeneousSymbol
 
 variable {m : ℝ}
 
-/-- **Borel summation of homogeneous terms.** Every sequence of homogeneous symbols `a_{m-j}` of
-degrees `m - j` is the sequence of homogeneous terms of a classical symbol of order `m`. -/
+/-- *Borel summation of homogeneous terms.* Every sequence of homogeneous symbols $`a_{m-j}` of
+degrees $`m - j` is the sequence of homogeneous terms of a classical symbol of order {lean}`m`. -/
 theorem exists_term_eq
     (a : ∀ j : ℕ, HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j)) :
     ∃ b : ClassicalSymbol n V W m, b.term = a := by
@@ -1193,16 +1230,17 @@ theorem exists_term_eq
   obtain ⟨r, hr⟩ := hb N
   exact ⟨r, fun p => by simp [← hr, Finset.sum_apply]⟩
 
-/-- Every sequence of homogeneous terms of degrees `m - j` is the expansion of a classical symbol of
-order `m`. -/
+/-- Every sequence of homogeneous terms of degrees $`m - j` is the expansion of a classical symbol
+of order {lean}`m`. -/
 theorem termsLinearMap_surjective : Function.Surjective (termsLinearMap n V W m) :=
   fun a => (exists_term_eq a).imp fun b hb => (termsLinearMap_apply b).trans hb
 
 variable (n V W m) in
-/-- Classical symbols of order `m` modulo smoothing symbols are the formal sums of homogeneous terms
-of degrees `m - j`: the homogeneous terms identify the quotient by the kernel of
-`TauCeti.ClassicalSymbol.termsLinearMap`, the smoothing classical symbols
-(`TauCeti.ClassicalSymbol.mem_ker_termsLinearMap`), with all sequences of homogeneous terms. -/
+/-- Classical symbols of order {lean}`m` modulo smoothing symbols are the formal sums of homogeneous
+terms of degrees $`m - j`: the homogeneous terms identify the quotient by the kernel of
+{name}`TauCeti.ClassicalSymbol.termsLinearMap`, the smoothing classical symbols
+({name}`TauCeti.ClassicalSymbol.mem_ker_termsLinearMap`), with all sequences of homogeneous terms.
+-/
 def termsEquiv : (ClassicalSymbol n V W m ⧸ LinearMap.ker (termsLinearMap n V W m)) ≃ₗ[ℂ]
     ∀ j : ℕ, HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j) :=
   (termsLinearMap n V W m).quotKerEquivOfSurjective termsLinearMap_surjective
@@ -1218,10 +1256,10 @@ section OfIsAsymptoticSum
 
 variable (c : (k : ℕ) → ClassicalSymbol n V W (m - k)) {b : Symbol n V W m}
 
-/-- The remainder of an asymptotic sum `b ∼ ∑ₖ cₖ` of classical symbols `cₖ` of orders `m - k` after
-the homogeneous terms `∑_{k ≤ j} (cₖ)_{j-k}`, `j < N`, has order `m - N`: it is the remainder of
-the asymptotic sum after `N` terms, plus the remainder after `N - k` homogeneous terms of each
-`cₖ`, `k < N`. -/
+/-- The remainder of an asymptotic sum $`b \sim \sum_k c_k` of classical symbols $`c_k` of orders
+$`m - k` after the homogeneous terms $`\sum_{k \le j} (c_k)_{j-k}`, $`j < N`, has order $`m - N`: it
+is the remainder of the asymptotic sum after {lean}`N` terms, plus the remainder after $`N - k`
+homogeneous terms of each $`c_k`, $`k < N`. -/
 theorem exists_remainder_of_isAsymptoticSum
     (hb : (Symbol.inclusion (by simp) b : Symbol n V W (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum
       fun k ↦ (c k).toSymbol)
@@ -1245,11 +1283,11 @@ theorem exists_remainder_of_isAsymptoticSum
   rw [Finset.sum_range_diag_flip N fun k i ↦ χ p.2 • ((c k).term i).coefficient p]
   abel
 
-/-- **An asymptotic sum of classical symbols is classical.** If a symbol `b` of order `m` is an
-asymptotic sum `b ∼ ∑ₖ cₖ` of classical symbols `cₖ` of orders `m - k`, then `b` is a classical
-symbol of order `m`, whose homogeneous term of degree `m - j` is `∑_{k ≤ j} (cₖ)_{j-k}`, the sum
-of the terms of degree `m - j` of the `cₖ`
-(`TauCeti.ClassicalSymbol.coefficient_term_ofIsAsymptoticSum`). -/
+/-- *An asymptotic sum of classical symbols is classical.* If a symbol {lean}`b` of order {lean}`m`
+is an asymptotic sum $`b \sim \sum_k c_k` of classical symbols $`c_k` of orders $`m - k`, then
+{lean}`b` is a classical symbol of order {lean}`m`, whose homogeneous term of degree $`m - j` is
+$`\sum_{k \le j} (c_k)_{j-k}`, the sum of the terms of degree $`m - j` of the $`c_k`
+({forward}`TauCeti.ClassicalSymbol.coefficient_term_ofIsAsymptoticSum`). -/
 def ofIsAsymptoticSum
     (hb : (Symbol.inclusion (by simp) b : Symbol n V W (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum
       fun k ↦ (c k).toSymbol) :
@@ -1273,8 +1311,8 @@ theorem toSymbol_ofIsAsymptoticSum
     (ofIsAsymptoticSum c hb).toSymbol = b :=
   (rfl)
 
-/-- The homogeneous term of degree `m - j` of an asymptotic sum `∑ₖ cₖ` of classical symbols is
-`∑_{k ≤ j} (cₖ)_{j-k}`. -/
+/-- The homogeneous term of degree $`m - j` of an asymptotic sum $`\sum_k c_k` of classical symbols
+is $`\sum_{k \le j} (c_k)_{j-k}`. -/
 @[simp]
 theorem coefficient_term_ofIsAsymptoticSum
     (hb : (Symbol.inclusion (by simp) b : Symbol n V W (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum
@@ -1286,7 +1324,8 @@ theorem coefficient_term_ofIsAsymptoticSum
   refine Finset.sum_congr rfl fun k hk ↦ ?_
   simp [Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)]
 
-/-- The principal symbol of an asymptotic sum `∑ₖ cₖ` of classical symbols is that of `c₀`. -/
+/-- The principal symbol of an asymptotic sum $`\sum_k c_k` of classical symbols is that of $`c_0`.
+-/
 @[simp]
 theorem coefficient_principal_ofIsAsymptoticSum
     (hb : (Symbol.inclusion (by simp) b : Symbol n V W (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum
@@ -1295,9 +1334,9 @@ theorem coefficient_principal_ofIsAsymptoticSum
     (ofIsAsymptoticSum c hb).principal.coefficient p = (c 0).principal.coefficient p := by
   simp
 
-/-- **Asymptotic summation of classical symbols** (Borel). Classical symbols `cₖ` of orders
-`m - k` have an asymptotic sum `b ∼ ∑ₖ cₖ` which is a classical symbol of order `m` and whose
-remainders `b - ∑_{k < N} cₖ` are classical symbols of order `m - N`. -/
+/-- *Asymptotic summation of classical symbols* (Borel). Classical symbols $`c_k` of orders $`m - k`
+have an asymptotic sum $`b \sim \sum_k c_k` which is a classical symbol of order {lean}`m` and whose
+remainders $`b - \sum_{k < N} c_k` are classical symbols of order $`m - N`. -/
 theorem exists_asymptoticSum :
     ∃ b : ClassicalSymbol n V W m, ∀ N : ℕ, ∃ r : ClassicalSymbol n V W (m - N),
       r.toSymbol.coefficient =

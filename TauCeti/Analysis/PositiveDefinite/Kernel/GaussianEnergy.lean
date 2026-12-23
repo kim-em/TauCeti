@@ -10,28 +10,35 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import TauCeti.Analysis.Bochner.CharFun.Basic
 import TauCeti.Analysis.Bochner.Gaussian.Basic
 import TauCeti.MeasureTheory.Integral.Prod.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian kernel energies of finite measures
 
-Let `E` be a finite-dimensional real inner product space and `c ≥ 0`. The Gaussian kernel
-`exp (-c ‖x - y‖²)` is the characteristic function of the standard Gaussian measure `γ` on `E` at
-`√(2c) • (x - y)`. Integrating it against `μ ⊗ ν` for finite measures `μ` and `ν` and applying
-Fubini's theorem gives the Gaussian average of `φ_μ(√(2c) • ξ) · conj φ_ν(√(2c) • ξ)`, where `φ_μ`
-and `φ_ν` are the characteristic functions. Consequently the Gaussian kernel energy of `μ - ν`,
-the double integral of the kernel against `(μ - ν) ⊗ (μ - ν)`, is the Gaussian average of
-`‖φ_μ(√(2c) • ξ) - φ_ν(√(2c) • ξ)‖²`, and in particular it is nonnegative. These identities are
-the positive-definiteness input of the Gaussian superposition arguments for the logarithmic kernel
-on `ℝ` and the power kernels `‖x - y‖ ^ α` on `E`.
+Let $`E` be a finite-dimensional real inner product space and $`c \ge 0`. The Gaussian kernel
+$`\exp(-c \|x - y\|^2)` is the characteristic function of the standard Gaussian measure $`\gamma` on
+$`E` at $`\sqrt{2c} \cdot (x - y)`. Integrating it against $`\mu \otimes \nu` for finite measures
+$`\mu` and $`\nu` and applying Fubini's theorem gives the Gaussian average of
+$`\varphi_{\mu}(\sqrt{2c} \cdot \xi) \cdot \operatorname{conj}(\varphi_{\nu}(\sqrt{2c} \cdot \xi))`,
+where $`\varphi_{\mu}` and $`\varphi_{\nu}` are the characteristic functions. Consequently the
+Gaussian kernel energy of $`\mu - \nu`, the double integral of the kernel against
+$`(\mu - \nu) \otimes (\mu - \nu)`, is the Gaussian average of
+$`\|\varphi_{\mu}(\sqrt{2c} \cdot \xi) - \varphi_{\nu}(\sqrt{2c} \cdot \xi)\|^2`, and in particular
+it is nonnegative. These identities are the positive-definiteness input of the Gaussian
+superposition arguments for the logarithmic kernel on $`\mathbb{R}` and the power kernels
+$`\|x - y\|^{\alpha}` on $`E`.
 
 ## Main results
 
-* `TauCeti.integrable_exp_neg_mul_sq_norm_sub`: the Gaussian kernel is integrable against a
-  finite measure on `E × E`.
-* `TauCeti.integral_exp_neg_mul_sq_norm_sub_prod`: the Gaussian kernel integrated against
-  `μ ⊗ ν` as a Gaussian average of `φ_μ · conj φ_ν`.
-* `TauCeti.integral_norm_charFun_sub_sq_stdGaussian`: the Gaussian kernel energy of `μ - ν` as a
-  Gaussian average of `‖φ_μ - φ_ν‖²`.
+* {forward}`TauCeti.integrable_exp_neg_mul_sq_norm_sub`: the Gaussian kernel is integrable against a
+  finite measure on $`E \times E`.
+* {forward}`TauCeti.integral_exp_neg_mul_sq_norm_sub_prod`: the Gaussian kernel integrated against
+  $`\mu \otimes \nu` as a Gaussian average of
+  $`\varphi_{\mu} \cdot \operatorname{conj}(\varphi_{\nu})`.
+* {forward}`TauCeti.integral_norm_charFun_sub_sq_stdGaussian`: the Gaussian kernel energy of
+  $`\mu - \nu` as a Gaussian average of $`\|\varphi_{\mu} - \varphi_{\nu}\|^2`.
 -/
 
 public section
@@ -43,8 +50,8 @@ open scoped ComplexConjugate
 
 namespace TauCeti
 
-/-- The Gaussian kernel `exp (-c ‖x - y‖²)`, `c ≥ 0`, is bounded by `1`, hence integrable against
-a finite measure. -/
+/-- The Gaussian kernel $`\exp(-c \|x - y\|^2)`, $`c \ge 0`, is bounded by $`1`, hence integrable
+against a finite measure. -/
 theorem integrable_exp_neg_mul_sq_norm_sub {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
     [BorelSpace E] [SecondCountableTopology E] (ρ : Measure (E × E)) [IsFiniteMeasure ρ] {c : ℝ}
     (hc : 0 ≤ c) : Integrable (fun z : E × E ↦ Real.exp (-(c * ‖z.1 - z.2‖ ^ 2))) ρ := by
@@ -56,9 +63,10 @@ theorem integrable_exp_neg_mul_sq_norm_sub {E : Type*} [NormedAddCommGroup E] [M
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ ν : Measure E}
 
-/-- The Gaussian kernel `exp (-c ‖x - y‖²)`, `c ≥ 0`, integrated against `μ ⊗ ν` is the average
-of `φ_μ · conj φ_ν` at `√(2c) • ξ` against the standard Gaussian measure, since the kernel is the
-characteristic function of the standard Gaussian at `√(2c) • (x - y)`. -/
+/-- The Gaussian kernel $`\exp(-c \|x - y\|^2)`, $`c \ge 0`, integrated against $`\mu \otimes \nu`
+is the average of $`\varphi_{\mu} \cdot \operatorname{conj}(\varphi_{\nu})` at
+$`\sqrt{2c} \cdot \xi` against the standard Gaussian measure, since the kernel is the characteristic
+function of the standard Gaussian at $`\sqrt{2c} \cdot (x - y)`. -/
 theorem integral_exp_neg_mul_sq_norm_sub_prod [IsFiniteMeasure μ] [IsFiniteMeasure ν] {c : ℝ}
     (hc : 0 ≤ c) :
     ((∫ z, Real.exp (-(c * ‖z.1 - z.2‖ ^ 2)) ∂μ.prod ν : ℝ) : ℂ) =
@@ -89,10 +97,11 @@ theorem integral_exp_neg_mul_sq_norm_sub_prod [IsFiniteMeasure μ] [IsFiniteMeas
   rw [integral_prod_mul (fun x : E ↦ cexp (inner ℝ x (r • ξ) * I))
     (fun y : E ↦ cexp (inner ℝ y (-(r • ξ)) * I)), ← charFun_apply, ← charFun_apply, charFun_neg]
 
-/-- **Gaussian kernel energy of a difference of measures.** For finite measures `μ` and `ν` on
-`E` and `c ≥ 0`, the double integral of `exp (-c ‖x - y‖²)` against `(μ - ν) ⊗ (μ - ν)` is the
-average of `‖φ_μ(√(2c) • ξ) - φ_ν(√(2c) • ξ)‖²` against the standard Gaussian measure. In
-particular it is nonnegative. -/
+/-- *Gaussian kernel energy of a difference of measures.* For finite measures {lean}`μ` and
+{lean}`ν` on {lean}`E` and $`c \ge 0`, the double integral of $`\exp(-c \|x - y\|^2)` against
+$`(\mu - \nu) \otimes (\mu - \nu)` is the average of
+$`\|\varphi_{\mu}(\sqrt{2c} \cdot \xi) - \varphi_{\nu}(\sqrt{2c} \cdot \xi)\|^2` against the
+standard Gaussian measure. In particular it is nonnegative. -/
 theorem integral_norm_charFun_sub_sq_stdGaussian [IsFiniteMeasure μ] [IsFiniteMeasure ν] {c : ℝ}
     (hc : 0 ≤ c) :
     ∫ ξ, ‖charFun μ (√(2 * c) • ξ) - charFun ν (√(2 * c) • ξ)‖ ^ 2 ∂stdGaussian E =

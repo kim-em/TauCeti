@@ -11,42 +11,49 @@ import TauCeti.Analysis.Matrix.PosSemidef.Exponential
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Bochner.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schoenberg's theorem
 
-A complex kernel `ψ` on an arbitrary index type is conditionally negative semidefinite if and only
-if the kernels `(a, b) ↦ exp (-t ψ(a, b))` are positive semidefinite for every `t > 0`.
+A complex kernel $`\psi` on an arbitrary index type is conditionally negative semidefinite if and
+only if the kernels $`(a, b) \mapsto \exp (-t \psi(a, b))` are positive semidefinite for every
+$`t > 0`.
 
 Conditionally negative semidefinite functions on a group produce, through this theorem, the
-semigroups of positive-definite functions `exp (-t ψ)` that approximate the constant function `1`
-as `t → 0`. When `ψ` vanishes at the identity these functions are normalized, and when the real
-part of `ψ` is proper they vanish at infinity; this is how one proves the Haagerup property of a
-group carrying a proper conditionally negative-definite function such as a tree length.
+semigroups of positive-definite functions $`\exp(-t(\psi))` that approximate the constant function
+$`1` as $`t \to 0`. When $`\psi` vanishes at the identity these functions are normalized, and when
+the real part of $`\psi` is proper they vanish at infinity; this is how one proves the Haagerup
+property of a group carrying a proper conditionally negative-definite function such as a tree
+length.
 
 The forward direction reduces to the Schur product theorem. Entrywise exponentials of
 positive-semidefinite kernels are positive semidefinite, being limits of sums of Schur powers with
-nonnegative coefficients (`Matrix.PosSemidef.map_cexp`). For a base point `a₀`, the centred kernel
-`L(a, b) = ψ(a, a₀) + ψ(a₀, b) - ψ(a, b) - ψ(a₀, a₀)` is positive semidefinite
-(`Matrix.IsHermitian.condNegSemidef_iff_posSemidef_centered`), and
-`exp (-t ψ(a, b)) = exp (t ψ(a₀, a₀)) · conj (g a) · g b · exp (t L(a, b))` with
-`g b = exp (-t ψ(a₀, b))`. The converse differentiates at `t = 0`: on coefficients summing to
-zero the quadratic form of `(exp (-t ψ) - 1) / t` is nonnegative and tends to that of `-ψ`.
+nonnegative coefficients ({name}`Matrix.PosSemidef.map_cexp`). For a base point $`a_0`, the centred
+kernel $`L(a, b) = \psi(a, a_0) + \psi(a_0, b) - \psi(a, b) - \psi(a_0, a_0)` is positive
+semidefinite ({name}`Matrix.IsHermitian.condNegSemidef_iff_posSemidef_centered`), and
+$`\exp(-t \psi(a, b)) = \exp(t \psi(a_0, a_0)) \cdot \overline{g(a)} \cdot g(b) \cdot \exp(t L(a, b))`
+with $`g b = \exp (-t \psi(a_0, b))`. The converse differentiates at $`t = 0`: on coefficients
+summing to zero the quadratic form of $`(\exp(-t(\psi)) - 1) / t` is nonnegative and tends to that
+of $`-\psi`.
 
 ## Main declarations
 
-* `Matrix.CondNegSemidef.posSemidef_cexp_neg_mul`: the forward direction of Schoenberg's theorem.
-* `Matrix.condNegSemidef_iff_forall_posSemidef_cexp_neg_mul`: **Schoenberg's theorem**.
-* `Matrix.condNegSemidef_sq_norm_sub`: the squared distance `‖f a - f b‖²` along a map into a
-  real inner product space is conditionally negative semidefinite.
+* {forward}`Matrix.CondNegSemidef.posSemidef_cexp_neg_mul`: the forward direction of Schoenberg's
+  theorem.
+* {forward}`Matrix.condNegSemidef_iff_forall_posSemidef_cexp_neg_mul`: *Schoenberg's theorem*.
+* {forward}`Matrix.condNegSemidef_sq_norm_sub`: the squared distance $`\|f(a) - f(b)\|^2` along a
+  map into a real inner product space is conditionally negative semidefinite.
 
 ## References
 
-* I. J. Schoenberg, *Metric spaces and positive definite functions*, Trans. Amer. Math. Soc. 44
+* I. J. Schoenberg, _Metric spaces and positive definite functions_, Trans. Amer. Math. Soc. 44
   (1938), 522–536.
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3, §2.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Examples 16.1.2.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Examples 16.1.2.
 -/
 
 public section
@@ -58,8 +65,8 @@ namespace Matrix
 
 variable {n : Type*}
 
-/-- **Schoenberg's theorem**, forward direction. If `ψ` is conditionally negative semidefinite,
-then `(a, b) ↦ exp (-t ψ(a, b))` is positive semidefinite for every `t ≥ 0`. -/
+/-- *Schoenberg's theorem*, forward direction. If {lean}`ψ` is conditionally negative semidefinite,
+then $`(a, b) \mapsto \exp (-t \psi(a, b))` is positive semidefinite for every $`t \ge 0`. -/
 theorem CondNegSemidef.posSemidef_cexp_neg_mul {ψ : Matrix n n ℂ} (hψ : ψ.CondNegSemidef)
     {t : ℝ} (ht : 0 ≤ t) : PosSemidef (of fun a b ↦ Complex.exp (-(t * ψ a b))) := by
   rcases isEmpty_or_nonempty n with hn | ⟨⟨a₀⟩⟩
@@ -82,8 +89,8 @@ theorem CondNegSemidef.posSemidef_cexp_neg_mul {ψ : Matrix n n ℂ} (hψ : ψ.C
   congr 1
   ring
 
-/-- **Schoenberg's theorem.** A complex kernel `ψ` is conditionally negative semidefinite if and
-only if `(a, b) ↦ exp (-t ψ(a, b))` is positive semidefinite for every `t > 0`. -/
+/-- *Schoenberg's theorem.* A complex kernel {lean}`ψ` is conditionally negative semidefinite if and
+only if $`(a, b) \mapsto \exp (-t \psi(a, b))` is positive semidefinite for every $`t > 0`. -/
 theorem condNegSemidef_iff_forall_posSemidef_cexp_neg_mul {ψ : Matrix n n ℂ} :
     ψ.CondNegSemidef ↔
       ∀ t : ℝ, 0 < t → PosSemidef (of fun a b ↦ Complex.exp (-(t * ψ a b))) := by
@@ -130,8 +137,8 @@ theorem condNegSemidef_iff_forall_posSemidef_cexp_neg_mul {ψ : Matrix n n ℂ} 
     have := ge_of_tendsto hlim' hquot
     simpa [mul_neg, neg_mul, Finset.sum_neg_distrib] using this
 
-/-- The squared distance `(a, b) ↦ ‖f a - f b‖²` along a map `f` into a real inner product space
-is a conditionally negative semidefinite kernel. -/
+/-- The squared distance $`(a, b) \mapsto \|f(a) - f(b)\|^2` along a map {lean}`f` into a real inner
+product space is a conditionally negative semidefinite kernel. -/
 theorem condNegSemidef_sq_norm_sub {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (f : n → E) : CondNegSemidef (of fun a b ↦ ((‖f a - f b‖ ^ 2 : ℝ) : ℂ)) := by
   refine condNegSemidef_iff_forall_posSemidef_cexp_neg_mul.mpr fun t ht ↦ ?_

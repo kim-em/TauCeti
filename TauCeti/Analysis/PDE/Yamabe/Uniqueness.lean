@@ -9,6 +9,9 @@ public import TauCeti.Analysis.PDE.Yamabe.ConformalLaplacian
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Conformal
 import TauCeti.Geometry.Manifold.Riemannian.Harmonic
 import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of nonpositive constant scalar curvature in a conformal class
@@ -18,30 +21,30 @@ scalar curvature is conformal to another constant-scalar-curvature metric only b
 If the two metrics have the same volume, they coincide. In particular, there is at most one
 unit-volume constant-scalar-curvature metric in such a conformal class.
 
-Write the second metric as `u ^ (4 / (n - 2)) g`. The scalar-curvature transformation gives
-`aₙ (-Δu) + c u = d u ^ (pₙ - 1)`. At the minimum of `u` it forces `d ≤ 0`. If `d < 0`, the
-maximum and minimum inequalities force those extrema to agree. If `d = 0`, they force `c = 0`,
-and the equation makes `u` harmonic; Green's identity and connectedness then make it constant.
-Thus the scalar-flat case is included, not inferred from a strict comparison principle.
+Write the second metric as $`u^{4 / (n - 2)} g`. The scalar-curvature transformation gives
+$`a_n(-\Delta u) + c u = d u^{p_n - 1}`. At the minimum of $`u` it forces $`d \le 0`. If $`d < 0`,
+the maximum and minimum inequalities force those extrema to agree. If $`d = 0`, they force $`c = 0`,
+and the equation makes $`u` harmonic; Green's identity and connectedness then make it constant. Thus
+the scalar-flat case is included, not inferred from a strict comparison principle.
 
-The metrics are native `Bundle.ContMDiffRiemannianMetric` values. Only the first metric is
+The metrics are native {name}`Bundle.ContMDiffRiemannianMetric` values. Only the first metric is
 installed as an instance in the analytic argument. Volumes are taken on their distinct
-`TauCeti.WithMetric` copies, so the statement never installs incompatible metric instances on
+{name}`TauCeti.WithMetric` copies, so the statement never installs incompatible metric instances on
 one carrier. Neither existence of a Yamabe minimizer nor a sign theorem for the Yamabe invariant
 is assumed or proved here.
 
 ## Main results
 
-In the namespace `Bundle.ContMDiffRiemannianMetric`:
+In the namespace {name}`Bundle.ContMDiffRiemannianMetric`:
 
-* `exists_rescale_const_eq_of_mem_conformalClass_of_scalarCurvature_nonpos`:
+* {forward (full := Bundle.ContMDiffRiemannianMetric.exists_rescale_const_eq_of_mem_conformalClass_of_scalarCurvature_nonpos)}`exists_rescale_const_eq_of_mem_conformalClass_of_scalarCurvature_nonpos`:
   constant-scalar-curvature metrics conformal to a nonpositive one are homothetic.
-* `eq_of_mem_conformalClass_of_scalarCurvature_nonpos_of_volume_eq`:
+* {forward (full := Bundle.ContMDiffRiemannianMetric.eq_of_mem_conformalClass_of_scalarCurvature_nonpos_of_volume_eq)}`eq_of_mem_conformalClass_of_scalarCurvature_nonpos_of_volume_eq`:
   equal volume removes that homothety.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2.
 -/
 
 public section
@@ -62,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [I.Boundaryless] [CompactSpace M] [ConnectedSpace M] [MeasurableSpace M] [BorelSpace M] in
 /-- Dividing the conformal factor equation by its positive unknown isolates the strictly
-increasing power `u ^ (pₙ - 2)`. -/
+increasing power $`u^{p_n - 2}`. -/
 private theorem conformalLaplacian_eq_div {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)
     {c d : ℝ} (hScal : ∀ x, (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x = c)
     (heq : ∀ x, conformalLaplacian I u x = d * u x ^ (criticalExponent (finrank ℝ E) - 1))

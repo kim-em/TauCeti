@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Puiseux.Nonmonic.Multiplicity
 public import TauCeti.Analysis.Polynomial.RealRoots.Descent
 
+set_option doc.verso true
+
 /-!
 # Ordered real roots of finite nonmonic Laurent limits
 
@@ -16,12 +18,12 @@ sections of a nonzero divided central-fiber family, with constant positive multi
 Branches with negative Laurent exponent contribute no finite root. Repeated finite limits
 are allowed and are removed by one fixed selection of labels on a common open neighborhood.
 
-The complex root multiset of the real divided family is an input along the real parameter
-space: for Lazard evaluations it is supplied by
-`MvPolynomial.roots_lazardEval_eq_map_of_laurent`. This family need not be the ordinary
-central fiber, which can be nullified. Nonzeroness of the divided family is required
-separately, including when there are no finite branches. Reality of the selected labels,
-their strict ordering, and constancy of their multiplicities are conclusions.
+The complex root multiset of the real divided family is an input along the real parameter space: for
+Lazard evaluations it is supplied by
+{name (scope := "TauCeti.Analysis.MvPolynomial.Lazard.RootFactorization")}`TauCeti.MvPolynomial.roots_lazardEval_eq_map_of_laurent`.
+This family need not be the ordinary central fiber, which can be nullified. Nonzeroness of the
+divided family is required separately, including when there are no finite branches. Reality of the
+selected labels, their strict ordering, and constancy of their multiplicities are conclusions.
 
 ## References
 
@@ -43,10 +45,11 @@ ordered analytic list of real roots of a nonzero divided central-fiber family. E
 has constant positive multiplicity on one open neighborhood. The real label set and distinct
 root count are derived, and an empty finite-label set or an empty real-root set is allowed.
 
-For Lazard evaluation, `MvPolynomial.roots_lazardEval_eq_map_of_laurent` supplies the root
-multiset identity; this statement concerns the real divided family `F`, not a possibly zero
-ordinary central fiber of `P`. Analyticity of the Laurent amplitudes `w i` is required only
-for the finite branches. -/
+For Lazard evaluation,
+{name (scope := "TauCeti.Analysis.MvPolynomial.Lazard.RootFactorization")}`TauCeti.MvPolynomial.roots_lazardEval_eq_map_of_laurent`
+supplies the root multiset identity; this statement concerns the real divided family {lean}`F`, not
+a possibly zero ordinary central fiber of {lean}`P`. Analyticity of the Laurent amplitudes
+{lean}`fun i => w i` is required only for the finite branches. -/
 theorem exists_analyticOnNhd_ordered_real_roots_of_finite_laurent_limits
     {d a c : ℕ} {P : E × ℂ → ℂ[X]} {r s : Fin d → E × ℂ → ℂ}
     {φ : B → E} {b₀ : B} {F : B → ℝ[X]}

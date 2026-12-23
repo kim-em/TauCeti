@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.Puiseux.Nonmonic.Basic
 public import TauCeti.Analysis.Polynomial.Puiseux.RootDifference.Nonmonic
 public import TauCeti.Analysis.Analytic.Laurent.Global
 
+set_option doc.verso true
+
 /-!
 # Constructing nonmonic Puiseux root differences
 
@@ -26,8 +28,9 @@ constant coefficient is needed: an individual root may vanish identically even t
 pairwise difference has a nonvanishing unit form.
 
 For Puiseux splittings without root-difference forms, see
-`exists_analyticOnNhd_nonmonic_powerSubstitution`. For Laurent unit forms for a supplied
-splitting, see `TauCeti.exists_root_sub_eq_zpow_mul_unit`.
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_nonmonic_powerSubstitution)}`exists_analyticOnNhd_nonmonic_powerSubstitution`.
+For Laurent unit forms for a supplied splitting, see
+{name}`TauCeti.exists_root_sub_eq_zpow_mul_unit`.
 
 ## References
 

@@ -19,59 +19,70 @@ import TauCeti.MeasureTheory.Group.Convolution.LIntegral
 import TauCeti.MeasureTheory.Group.Convolution.NullSingletonClass
 import TauCeti.MeasureTheory.Measure.Prod.Diagonal
 import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic kernel is conditionally strictly positive definite
 
-For finite measures `μ` and `ν` on `ℝ` with no atoms whose pair logarithms `log |x - y|` are
-integrable against `μ ⊗ μ` and `ν ⊗ ν`, the pair logarithm is also integrable against `μ ⊗ ν`.
-If moreover `μ` and `ν` have the same total mass, the logarithmic energies satisfy
-`∫∫ log |x - y| dμ dμ + ∫∫ log |x - y| dν dν ≤ 2 ∫∫ log |x - y| dμ dν`,
-with equality only when `μ = ν`. Equivalently, `-log |x - y|` is strictly positive definite on
-the atomless signed measures `μ - ν` of total mass zero, with `μ` and `ν` finite, whose parts
-have integrable pair logarithms. Hence `μ ↦ ∫∫ log |x - y| dμ dμ` is strictly concave on the
-convex set of atomless finite measures of a fixed mass with integrable pair logarithm. This is
-the strict convexity behind the uniqueness of the minimizer of a weighted logarithmic energy.
+For finite measures $`\mu` and $`\nu` on $`\mathbb{R}` with no atoms whose pair logarithms
+$`\log |x - y|` are integrable against $`\mu \otimes \mu` and $`\nu \otimes \nu`, the pair logarithm
+is also integrable against $`\mu \otimes \nu`. If moreover $`\mu` and $`\nu` have the same total
+mass, the logarithmic energies satisfy
+$`\iint \log |x - y| \, d\mu \, d\mu + \iint \log |x - y| \, d\nu \, d\nu \le 2 \iint \log |x - y| \, d\mu \, d\nu`,
+with equality only when $`\mu = \nu`. Equivalently, $`-\log |x - y|` is strictly positive definite
+on the atomless signed measures $`\mu - \nu` of total mass zero, with $`\mu` and $`\nu` finite,
+whose parts have integrable pair logarithms. Hence $`\mu \mapsto \iint \log |x - y| \, d\mu \, d\mu`
+is strictly concave on the convex set of atomless finite measures of a fixed mass with integrable
+pair logarithm. This is the strict convexity behind the uniqueness of the minimizer of a weighted
+logarithmic energy.
 
 The proof writes the kernel as a superposition of Gaussian kernels. By Frullani's integral
-`Real.integral_Ioi_inv_mul_exp_neg_mul_sub`,
-`∫₀^∞ s⁻¹ (exp (-a s) - exp (-b s)) ds = log (b / a)` for `a, b > 0`, so
-`-2 log |x - y| = ∫₀^∞ s⁻¹ (exp (-s (x - y)²) - exp (-s)) ds` off the diagonal. The Gaussian kernel
-`exp (-s (x - y)²)` is the characteristic function of `gaussianReal 0 (2 s)` at `x - y`, so its
-double integral against `μ - ν` is `∫ ‖φ_μ - φ_ν‖² d gaussianReal 0 (2 s)` for the characteristic
-functions `φ_μ` and `φ_ν`. The mass terms `exp (-s)` cancel because the masses agree, and
-Fubini's theorem applies to each of the three logarithmic energies separately. The resulting
-identity expresses the energy defect as `1/2 ∫₀^∞ s⁻¹ ∫ ‖φ_μ - φ_ν‖² d gaussianReal 0 (2 s) ds`.
-It vanishes only if the characteristic functions agree, which forces `μ = ν`.
+{name}`Real.integral_Ioi_inv_mul_exp_neg_mul_sub`,
+$`\int_0^\infty s^{-1} (\exp(-a s) - \exp(-b s)) \, ds = \log(b / a)` for $`a, b > 0`, so
+$`-2 \log |x - y| = \int_0^\infty s^{-1} (\exp(-s (x - y)^2) - \exp(-s)) \, ds` off the diagonal.
+The Gaussian kernel $`\exp (-s (x - y)^2)` is the characteristic function of
+$`\operatorname{gaussianReal}(0, 2s)` at $`x - y`, so its double integral against $`\mu - \nu` is
+$`\int \|\varphi_{\mu} - \varphi_{\nu}\|^2 \, d\operatorname{gaussianReal}(0, 2s)` for the
+characteristic functions $`\varphi_{\mu}` and $`\varphi_{\nu}`. The mass terms $`\exp (-s)` cancel
+because the masses agree, and Fubini's theorem applies to each of the three logarithmic energies
+separately. The resulting identity expresses the energy defect as
+$`\frac{1}{2} \int_0^\infty s^{-1} \int \|\varphi_{\mu} - \varphi_{\nu}\|^2 \, d\operatorname{gaussianReal}(0, 2s) \, ds`.
+It vanishes only if the characteristic functions agree, which forces $`\mu = \nu`.
 
-The mixed integrability needs no hypothesis of its own. The positive part of `log |x - y|` is at
-most `log (1 + |x|) + log (1 + |y|)`, and a Fubini section of the integrable `μ ⊗ μ` pair
-logarithm gives the logarithmic moment of `μ`. The negative part is at most
-`log (1 + (x - y)⁻²) / 2`. Frullani's integral with exponents `(x - y)²` and `(x - y)² + 1` gives
-`log (1 + (x - y)⁻²) = ∫₀^∞ s⁻¹ (1 - exp (-s)) exp (-s (x - y)²) ds`, and superposing the Gaussian
-kernel inequality `2 G_s(μ, ν) ≤ G_s(μ, μ) + G_s(ν, ν)` with Tonelli's theorem bounds the `μ ⊗ ν`
-integral of this term by its `μ ⊗ μ` and `ν ⊗ ν` integrals.
+The mixed integrability needs no hypothesis of its own. The positive part of $`\log |x - y|` is at
+most $`\log (1 + |x|) + \log (1 + |y|)`, and a Fubini section of the integrable $`\mu \otimes \mu`
+pair logarithm gives the logarithmic moment of $`\mu`. The negative part is at most
+$`\log (1 + (x - y)^{-2}) / 2`. Frullani's integral with exponents $`(x - y)^2` and $`(x - y)^2 + 1`
+gives $`\log(1 + (x - y)^{-2}) = \int_0^\infty s^{-1} (1 - \exp(-s)) \exp(-s (x - y)^2) \, ds`, and
+superposing the Gaussian kernel inequality $`2 G_s(\mu, \nu) \le G_s(\mu, \mu) + G_s(\nu, \nu)` with
+Tonelli's theorem bounds the $`\mu \otimes \nu` integral of this term by its $`\mu \otimes \mu` and
+$`\nu \otimes \nu` integrals.
 
 ## Main results
 
-* `MeasureTheory.integral_norm_charFun_sub_sq_gaussianReal`: the Gaussian kernel energy of
-  `μ - ν` as a Gaussian average of `‖φ_μ - φ_ν‖²`.
-* `MeasureTheory.integral_Ioi_inv_mul_integral_exp_neg_mul_sq_sub`: the Gaussian superposition
-  formula for the logarithmic energy of a finite measure on `ℝ × ℝ`.
-* `MeasureTheory.integrable_log_abs_sub_prod`: integrability of the pair logarithm against
-  `μ ⊗ ν` from its integrability against `μ ⊗ μ` and `ν ⊗ ν`.
-* `MeasureTheory.two_mul_integral_log_abs_sub_sub_sub`: the energy defect as a superposition of
-  Gaussian kernel energies.
-* `MeasureTheory.integral_log_abs_sub_add_le` and
-  `MeasureTheory.integral_log_abs_sub_add_eq_iff`: conditional strict positive definiteness.
-* `MeasureTheory.strictConcaveOn_integral_log_abs_sub_prod`: strict concavity of
-  `μ ↦ ∫∫ log |x - y| dμ dμ` at fixed mass.
-* `MeasureTheory.integral_log_abs_sub_prod_le_conv`: convolution with a probability measure only
-  raises `∫∫ log |x - y|`, since `‖φ_ρ‖ ≤ 1` lowers each Gaussian kernel energy.
+* {forward}`MeasureTheory.integral_norm_charFun_sub_sq_gaussianReal`: the Gaussian kernel energy of
+  $`\mu - \nu` as a Gaussian average of $`\|\varphi_{\mu} - \varphi_{\nu}\|^2`.
+* {forward}`MeasureTheory.integral_Ioi_inv_mul_integral_exp_neg_mul_sq_sub`: the Gaussian
+  superposition formula for the logarithmic energy of a finite measure on
+  $`\mathbb{R} \times \mathbb{R}`.
+* {forward}`MeasureTheory.integrable_log_abs_sub_prod`: integrability of the pair logarithm against
+  $`\mu \otimes \nu` from its integrability against $`\mu \otimes \mu` and $`\nu \otimes \nu`.
+* {forward}`MeasureTheory.two_mul_integral_log_abs_sub_sub_sub`: the energy defect as a
+  superposition of Gaussian kernel energies.
+* {forward}`MeasureTheory.integral_log_abs_sub_add_le` and
+  {forward}`MeasureTheory.integral_log_abs_sub_add_eq_iff`: conditional strict positive
+  definiteness.
+* {forward}`MeasureTheory.strictConcaveOn_integral_log_abs_sub_prod`: strict concavity of
+  $`\mu \mapsto \iint \log |x - y| \, d\mu \, d\mu` at fixed mass.
+* {forward}`MeasureTheory.integral_log_abs_sub_prod_le_conv`: convolution with a probability measure
+  only raises $`\iint \log |x - y|`, since $`\|\varphi_{\rho}\| \le 1` lowers each Gaussian kernel
+  energy.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_,
   proof of Lemma 2.6.2, which uses the same Gaussian representation of the logarithm.
 -/
 
@@ -86,9 +97,9 @@ namespace MeasureTheory
 
 variable {μ ν : Measure ℝ}
 
-/-- The pushforward of the standard Gaussian measure on `ℝ` under `t ↦ √(2s) t` is
-`gaussianReal 0 (2 s)`: the case `c = √(2s)` of
-`TauCeti.Probability.map_const_mul_stdGaussian_real`. -/
+/-- The pushforward of the standard Gaussian measure on $`\mathbb{R}` under $`t \mapsto \sqrt{2s} t`
+is $`\operatorname{gaussianReal}(0, 2s)`: the case $`c = \sqrt{2s}` of
+{name}`TauCeti.Probability.map_const_mul_stdGaussian_real`. -/
 private theorem map_sqrt_smul_stdGaussian (s : ℝ≥0) :
     (stdGaussian ℝ).map (fun t : ℝ ↦ √(2 * (s : ℝ)) • t) = gaussianReal 0 (2 * s) := by
   simp_rw [smul_eq_mul, TauCeti.Probability.map_const_mul_stdGaussian_real]
@@ -97,9 +108,10 @@ private theorem map_sqrt_smul_stdGaussian (s : ℝ≥0) :
   push_cast
   exact Real.sq_sqrt (by positivity)
 
-/-- The Gaussian kernel `exp (-s (x - y)²)` integrated against `μ ⊗ ν` is the Gaussian average
-of `φ_μ · conj φ_ν`, since the kernel is the characteristic function of `gaussianReal 0 (2 s)` at
-`x - y`. This is `TauCeti.integral_exp_neg_mul_sq_norm_sub_prod` on `ℝ`. -/
+/-- The Gaussian kernel $`\exp (-s (x - y)^2)` integrated against $`\mu \otimes \nu` is the Gaussian
+average of $`\varphi_{\mu} \cdot \operatorname{conj}(\varphi_{\nu})`, since the kernel is the
+characteristic function of $`\operatorname{gaussianReal}(0, 2s)` at $`x - y`. This is
+{name}`TauCeti.integral_exp_neg_mul_sq_norm_sub_prod` on $`\mathbb{R}`. -/
 theorem integral_exp_neg_mul_sq_sub_prod [IsFiniteMeasure μ] [IsFiniteMeasure ν] (s : ℝ≥0) :
     ((∫ z, Real.exp (-(s * (z.1 - z.2) ^ 2)) ∂μ.prod ν : ℝ) : ℂ) =
       ∫ t, charFun μ t * conj (charFun ν t) ∂gaussianReal 0 (2 * s) := by
@@ -108,10 +120,11 @@ theorem integral_exp_neg_mul_sq_sub_prod [IsFiniteMeasure μ] [IsFiniteMeasure �
   refine Eq.trans ?_ (TauCeti.integral_exp_neg_mul_sq_norm_sub_prod (E := ℝ) s.coe_nonneg)
   simp only [Real.norm_eq_abs, sq_abs]
 
-/-- **Gaussian kernel energy of a difference of measures.** For finite measures `μ` and `ν` on
-`ℝ`, the double integral of `exp (-s (x - y)²)` against `(μ - ν) ⊗ (μ - ν)` is the average of
-`‖φ_μ - φ_ν‖²` against `gaussianReal 0 (2 s)`. In particular it is nonnegative. This is
-`TauCeti.integral_norm_charFun_sub_sq_stdGaussian` on `ℝ`. -/
+/-- *Gaussian kernel energy of a difference of measures.* For finite measures {lean}`μ` and
+{lean}`ν` on $`\mathbb{R}`, the double integral of $`\exp (-s (x - y)^2)` against
+$`(\mu - \nu) \otimes (\mu - \nu)` is the average of $`\|\varphi_{\mu} - \varphi_{\nu}\|^2` against
+$`\operatorname{gaussianReal}(0, 2s)`. In particular it is nonnegative. This is
+{name}`TauCeti.integral_norm_charFun_sub_sq_stdGaussian` on $`\mathbb{R}`. -/
 theorem integral_norm_charFun_sub_sq_gaussianReal [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (s : ℝ≥0) :
     ∫ t, ‖charFun μ t - charFun ν t‖ ^ 2 ∂gaussianReal 0 (2 * s) =
@@ -172,9 +185,10 @@ private theorem integrableOn_and_integral_inv_mul_integral_exp_neg_mul_sq_sub
     simp only [F]
     rw [Real.integral_Ioi_inv_mul_exp_neg_mul_sub (hsec z hz) one_pos, hlog_eq z]
 
-/-- Let `α` be a finite measure on `ℝ × ℝ` under which collisions are null and the pair
-logarithm is integrable. Then `s ↦ s⁻¹ (∫ exp (-s (x - y)²) dα - α(ℝ × ℝ) exp (-s))` is
-integrable on `(0, ∞)`. -/
+/-- Let {lean}`α` be a finite measure on $`\mathbb{R} \times \mathbb{R}` under which collisions are
+null and the pair logarithm is integrable. Then
+$`s \mapsto s^{-1} \left(\int \exp(-s (x - y)^2) \, d\alpha - \alpha(\mathbb{R} \times \mathbb{R}) \exp(-s)\right)`
+is integrable on $`(0, \infty)`. -/
 theorem integrableOn_inv_mul_integral_exp_neg_mul_sq_sub {α : Measure (ℝ × ℝ)}
     [IsFiniteMeasure α] (hdiag : ∀ᵐ z ∂α, z.1 ≠ z.2)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) α) :
@@ -182,9 +196,11 @@ theorem integrableOn_inv_mul_integral_exp_neg_mul_sq_sub {α : Measure (ℝ × �
         ((∫ z, Real.exp (-(s * (z.1 - z.2) ^ 2)) ∂α) - α.real univ * Real.exp (-s))) (Ioi 0) :=
   (integrableOn_and_integral_inv_mul_integral_exp_neg_mul_sq_sub hdiag hlog).1
 
-/-- **Gaussian superposition of the logarithmic energy.** Let `α` be a finite measure on
-`ℝ × ℝ` under which collisions are null and the pair logarithm is integrable. Then
-`∫₀^∞ s⁻¹ (∫ exp (-s (x - y)²) dα - α(ℝ × ℝ) exp (-s)) ds = -2 ∫ log |x - y| dα`. -/
+/-- *Gaussian superposition of the logarithmic energy.* Let {lean}`α` be a finite measure on
+$`\mathbb{R} \times \mathbb{R}` under which collisions are null and the pair logarithm is
+integrable. Then
+$`\int_0^\infty s^{-1} \left(\int \exp(-s (x - y)^2) \, d\alpha - \alpha(\mathbb{R} \times \mathbb{R}) \exp(-s)\right) ds = -2 \int \log |x - y| \, d\alpha`.
+-/
 theorem integral_Ioi_inv_mul_integral_exp_neg_mul_sq_sub {α : Measure (ℝ × ℝ)}
     [IsFiniteMeasure α] (hdiag : ∀ᵐ z ∂α, z.1 ≠ z.2)
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) α) :
@@ -193,12 +209,12 @@ theorem integral_Ioi_inv_mul_integral_exp_neg_mul_sq_sub {α : Measure (ℝ × �
       -2 * ∫ z, Real.log |z.1 - z.2| ∂α :=
   (integrableOn_and_integral_inv_mul_integral_exp_neg_mul_sq_sub hdiag hlog).2
 
-/-- The singular term `log (1 + t⁻²)` is nonnegative. -/
+/-- The singular term $`\log (1 + t^{-2})` is nonnegative. -/
 private theorem log_one_add_inv_sq_nonneg (t : ℝ) : 0 ≤ Real.log (1 + (t ^ 2)⁻¹) :=
   Real.log_nonneg (le_add_of_nonneg_right (by positivity))
 
 /-- The pair logarithm is controlled by logarithmic moments of the two points and by the
-singular term `log (1 + (x - y)⁻²) / 2`, all three of which are nonnegative. -/
+singular term $`\log (1 + (x - y)^{-2}) / 2`, all three of which are nonnegative. -/
 private theorem abs_log_abs_sub_le (a b : ℝ) :
     |Real.log (|a - b|)| ≤
       Real.log (1 + |a|) + Real.log (1 + |b|) + Real.log (1 + ((a - b) ^ 2)⁻¹) / 2 := by
@@ -228,8 +244,9 @@ private theorem abs_log_abs_sub_le (a b : ℝ) :
     rw [Real.log_mul (by positivity) (by positivity)] at this
     linarith
 
-/-- **Logarithmic moments from the logarithmic energy.** A finite measure `μ` on `ℝ` whose pair
-logarithm `log |x - y|` is integrable against `μ ⊗ μ` integrates `log (1 + |x|)`. -/
+/-- *Logarithmic moments from the logarithmic energy.* A finite measure {lean}`μ` on $`\mathbb{R}`
+whose pair logarithm $`\log |x - y|` is integrable against $`\mu \otimes \mu` integrates
+$`\log (1 + |x|)`. -/
 theorem integrable_log_one_add_abs_of_integrable_log_abs_sub_prod [IsFiniteMeasure μ]
     (hμ : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ)) :
     Integrable (fun x ↦ Real.log (1 + |x|)) μ := by
@@ -251,8 +268,9 @@ theorem integrable_log_one_add_abs_of_integrable_log_abs_sub_prod [IsFiniteMeasu
   simp only [Pi.add_apply, Real.norm_eq_abs]
   linarith
 
-/-- The singular term `log (1 + (x - y)⁻²)` is integrable against a finite measure on `ℝ × ℝ`
-under which the pair logarithm is integrable, since it is at most `log 2 + 2 |log |x - y||`. -/
+/-- The singular term $`\log (1 + (x - y)^{-2})` is integrable against a finite measure on
+$`\mathbb{R} \times \mathbb{R}` under which the pair logarithm is integrable, since it is at most
+$`\log 2 + 2 \left|\log |x - y|\right|`. -/
 private theorem integrable_log_one_add_inv_sq_sub {α : Measure (ℝ × ℝ)} [IsFiniteMeasure α]
     (hlog : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) α) :
     Integrable (fun z : ℝ × ℝ ↦ Real.log (1 + ((z.1 - z.2) ^ 2)⁻¹)) α := by
@@ -266,10 +284,10 @@ private theorem integrable_log_one_add_inv_sq_sub {α : Measure (ℝ × ℝ)} [I
   rw [abs_two] at h
   linarith
 
-/-- **Gaussian superposition of the singular logarithm.** Let `α` be an s-finite measure on
-`ℝ × ℝ` under which collisions are null. Then
-`∫ log (1 + (x - y)⁻²) dα = ∫₀^∞ s⁻¹ (1 - exp (-s)) ∫ exp (-s (x - y)²) dα ds`, as lower
-integrals. -/
+/-- *Gaussian superposition of the singular logarithm.* Let {lean}`α` be an s-finite measure on
+$`\mathbb{R} \times \mathbb{R}` under which collisions are null. Then
+$`\int \log(1 + (x - y)^{-2}) \, d\alpha = \int_0^\infty s^{-1} (1 - \exp(-s)) \int \exp(-s (x - y)^2) \, d\alpha \, ds`,
+as lower integrals. -/
 theorem lintegral_ofReal_log_one_add_inv_sq_sub {α : Measure (ℝ × ℝ)} [SFinite α]
     (hdiag : ∀ᵐ z ∂α, z.1 ≠ z.2) :
     ∫⁻ z, ENNReal.ofReal (Real.log (1 + ((z.1 - z.2) ^ 2)⁻¹)) ∂α =
@@ -307,7 +325,7 @@ theorem lintegral_ofReal_log_one_add_inv_sq_sub {α : Measure (ℝ × ℝ)} [SFi
   exact lintegral_const_mul _ (by fun_prop)
 
 /-- The positive definiteness of the Gaussian kernels, superposed, gives
-`2 ∫∫ log (1 + (x - y)⁻²) dμ dν ≤ ∫∫ log (1 + (x - y)⁻²) dμ dμ + ∫∫ log (1 + (x - y)⁻²) dν dν`
+$`2 \iint \log(1 + (x - y)^{-2}) \, d\mu \, d\nu \le \iint \log(1 + (x - y)^{-2}) \, d\mu \, d\mu + \iint \log(1 + (x - y)^{-2}) \, d\nu \, d\nu`
 for lower integrals. -/
 private theorem two_mul_lintegral_ofReal_log_one_add_inv_sq_sub_le [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] [NullSingletonClass μ] [NullSingletonClass ν] :
@@ -340,9 +358,10 @@ private theorem two_mul_lintegral_ofReal_log_one_add_inv_sq_sub_le [IsFiniteMeas
     ← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_mul zero_le_two]
   exact ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- **Mixed logarithmic integrability.** Let `μ` and `ν` be finite measures on `ℝ` with null
-singletons whose pair logarithms `log |x - y|` are integrable against `μ ⊗ μ` and `ν ⊗ ν`. Then
-the pair logarithm is integrable against `μ ⊗ ν`. -/
+/-- *Mixed logarithmic integrability.* Let {lean}`μ` and {lean}`ν` be finite measures on
+$`\mathbb{R}` with null singletons whose pair logarithms $`\log |x - y|` are integrable against
+$`\mu \otimes \mu` and $`\nu \otimes \nu`. Then the pair logarithm is integrable against
+$`\mu \otimes \nu`. -/
 theorem integrable_log_abs_sub_prod [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     [NullSingletonClass μ] [NullSingletonClass ν]
     (hμ : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ))
@@ -373,7 +392,7 @@ theorem integrable_log_abs_sub_prod [IsFiniteMeasure μ] [IsFiniteMeasure ν]
   linarith
 
 /-- The Gaussian superposition of the logarithmic energy defect: the weighted Gaussian kernel
-energies of `μ - ν` are nonnegative and integrable on `(0, ∞)` and integrate to twice the
+energies of $`\mu - \nu` are nonnegative and integrable on $`(0, \infty)` and integrate to twice the
 defect. -/
 private theorem integrableOn_and_integral_inv_mul_integral_norm_charFun_sub_sq
     [IsFiniteMeasure μ] [NullSingletonClass μ] [NullSingletonClass ν] (hmass : μ univ = ν univ)
@@ -420,11 +439,13 @@ private theorem integrableOn_and_integral_inv_mul_integral_norm_charFun_sub_sq
     integral_add' i₁ i₂, integral_const_mul, e₁, e₂, e₃]
   ring
 
-/-- **The logarithmic energy defect as a superposition of Gaussian kernel energies.** For finite
-measures `μ` and `ν` on `ℝ` of equal mass, with null singletons and pair logarithms integrable
-against `μ ⊗ μ` and `ν ⊗ ν`,
-`2 ∫∫ log |x - y| dμ dν - ∫∫ log |x - y| dμ dμ - ∫∫ log |x - y| dν dν` equals
-`1/2 ∫₀^∞ s⁻¹ ∫ ‖φ_μ - φ_ν‖² d gaussianReal 0 (2 s) ds`. -/
+/-- *The logarithmic energy defect as a superposition of Gaussian kernel energies.* For finite
+measures {lean}`μ` and {lean}`ν` on $`\mathbb{R}` of equal mass, with null singletons and pair
+logarithms integrable against $`\mu \otimes \mu` and $`\nu \otimes \nu`,
+$`2 \iint \log |x - y| \, d\mu \, d\nu - \iint \log |x - y| \, d\mu \, d\mu - \iint \log |x - y| \, d\nu \, d\nu`
+equals
+$`\frac{1}{2} \int_0^\infty s^{-1} \int \|\varphi_{\mu} - \varphi_{\nu}\|^2 \, d\operatorname{gaussianReal}(0, 2s) \, ds`.
+-/
 theorem two_mul_integral_log_abs_sub_sub_sub [IsFiniteMeasure μ]
     [NullSingletonClass μ] [NullSingletonClass ν] (hmass : μ univ = ν univ)
     (hμ : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ))
@@ -436,9 +457,11 @@ theorem two_mul_integral_log_abs_sub_sub_sub [IsFiniteMeasure μ]
   rw [(integrableOn_and_integral_inv_mul_integral_norm_charFun_sub_sq hmass hμ hν).2.2]
   ring
 
-/-- **Conditional positive definiteness of the logarithmic kernel.** For finite measures `μ` and
-`ν` on `ℝ` of equal mass, with null singletons and pair logarithms integrable against `μ ⊗ μ`
-and `ν ⊗ ν`, `∫∫ log |x - y| dμ dμ + ∫∫ log |x - y| dν dν ≤ 2 ∫∫ log |x - y| dμ dν`. -/
+/-- *Conditional positive definiteness of the logarithmic kernel.* For finite measures {lean}`μ` and
+{lean}`ν` on $`\mathbb{R}` of equal mass, with null singletons and pair logarithms integrable
+against $`\mu \otimes \mu` and $`\nu \otimes \nu`,
+$`\iint \log |x - y| \, d\mu \, d\mu + \iint \log |x - y| \, d\nu \, d\nu \le 2 \iint \log |x - y| \, d\mu \, d\nu`.
+-/
 theorem integral_log_abs_sub_add_le [IsFiniteMeasure μ]
     [NullSingletonClass μ] [NullSingletonClass ν] (hmass : μ univ = ν univ)
     (hμ : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ))
@@ -452,10 +475,11 @@ theorem integral_log_abs_sub_add_le [IsFiniteMeasure μ]
       (integrableOn_and_integral_inv_mul_integral_norm_charFun_sub_sq hmass hμ hν).2.1
   linarith
 
-/-- **Conditional strict positive definiteness of the logarithmic kernel.** For finite measures
-`μ` and `ν` on `ℝ` of equal mass, with null singletons and pair logarithms integrable against
-`μ ⊗ μ` and `ν ⊗ ν`, `∫∫ log |x - y| dμ dμ + ∫∫ log |x - y| dν dν = 2 ∫∫ log |x - y| dμ dν`
-only when `μ = ν`. -/
+/-- *Conditional strict positive definiteness of the logarithmic kernel.* For finite measures
+{lean}`μ` and {lean}`ν` on $`\mathbb{R}` of equal mass, with null singletons and pair logarithms
+integrable against $`\mu \otimes \mu` and $`\nu \otimes \nu`,
+$`\iint \log |x - y| \, d\mu \, d\mu + \iint \log |x - y| \, d\nu \, d\nu = 2 \iint \log |x - y| \, d\mu \, d\nu`
+only when $`\mu = \nu`. -/
 theorem integral_log_abs_sub_add_eq_iff [IsFiniteMeasure μ]
     [NullSingletonClass μ] [NullSingletonClass ν] (hmass : μ univ = ν univ)
     (hμ : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ))
@@ -488,11 +512,11 @@ theorem integral_log_abs_sub_add_eq_iff [IsFiniteMeasure μ]
   exact Measure.ext_of_charFun ((Continuous.ae_eq_iff_eq volume continuous_charFun
     continuous_charFun).1 hvol)
 
-/-- **Strict concavity of the logarithmic self-energy.** Fix a mass `m`. The finite measures on
-`ℝ` of total mass `m` with null singletons and pair logarithm integrable against their square
-form a convex set, on which `μ ↦ ∫∫ log |x - y| dμ dμ` is strictly concave. Equivalently, the
-logarithmic energy `-∫∫ log |x - y| dμ dμ` is strictly convex there; this is what makes the
-minimizer of a weighted logarithmic energy unique. -/
+/-- *Strict concavity of the logarithmic self-energy.* Fix a mass {lean}`m`. The finite measures on
+$`\mathbb{R}` of total mass {lean}`m` with null singletons and pair logarithm integrable against
+their square form a convex set, on which $`\mu \mapsto \iint \log |x - y| \, d\mu \, d\mu` is
+strictly concave. Equivalently, the logarithmic energy $`-\iint \log |x - y| \, d\mu \, d\mu` is
+strictly convex there; this is what makes the minimizer of a weighted logarithmic energy unique. -/
 theorem strictConcaveOn_integral_log_abs_sub_prod (m : ℝ≥0∞) :
     StrictConcaveOn ℝ≥0
       {μ : Measure ℝ | IsFiniteMeasure μ ∧ NullSingletonClass μ ∧ μ univ = m ∧
@@ -522,12 +546,13 @@ theorem strictConcaveOn_integral_log_abs_sub_prod (m : ℝ≥0∞) :
     nlinarith [mul_pos hpos (sub_pos.2 hlt)]
 
 
-/-- **Smoothing raises the pair logarithm.** Let `μ` be a finite measure on `ℝ` with null
-singletons and `ρ` a probability measure, with pair logarithms integrable against `μ ⊗ μ` and
-`(μ ∗ ρ) ⊗ (μ ∗ ρ)`. Then
-`∫∫ log |x - y| dμ dμ ≤ ∫∫ log |x - y| d(μ ∗ ρ) d(μ ∗ ρ)`: convolution can only lower the
-logarithmic self-energy. In the Gaussian superposition each Gaussian kernel energy
-`∫ ‖φ_μ‖² d gaussianReal 0 (2 s)` drops when `φ_μ` is multiplied by `φ_ρ`, since `‖φ_ρ‖ ≤ 1`. -/
+/-- *Smoothing raises the pair logarithm.* Let {lean}`μ` be a finite measure on $`\mathbb{R}` with
+null singletons and {lean}`ρ` a probability measure, with pair logarithms integrable against
+$`\mu \otimes \mu` and $`(\mu * \rho) \otimes (\mu * \rho)`. Then
+$`\iint \log |x - y| \, d\mu \, d\mu \le \iint \log |x - y| \, d(\mu * \rho) \, d(\mu * \rho)`:
+convolution can only lower the logarithmic self-energy. In the Gaussian superposition each Gaussian
+kernel energy $`\int \|\varphi_{\mu}\|^2 \, d\operatorname{gaussianReal}(0, 2s)` drops when
+$`\varphi_{\mu}` is multiplied by $`\varphi_{\rho}`, since $`\|\varphi_{\rho}\| \le 1`. -/
 theorem integral_log_abs_sub_prod_le_conv [IsFiniteMeasure μ] (ρ : Measure ℝ)
     [IsProbabilityMeasure ρ] [NullSingletonClass μ]
     (hμ : Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|) (μ.prod μ))

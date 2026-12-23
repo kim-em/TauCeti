@@ -9,10 +9,12 @@ public import TauCeti.Analysis.Polynomial.Path
 public import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Plücker coordinates along a polynomial path
 
-If each column has degree at most `d`, a minor on `k` columns has degree at most `k * d`.
+If each column has degree at most $`d`, a minor on $`k` columns has degree at most $`k \cdot d`.
 -/
 
 public section

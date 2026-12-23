@@ -8,34 +8,37 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.ContinuousMap.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal kernels
 
-A kernel `k : X → X → 𝕜` with values in a topological semiring `𝕜` is *universal*
-(`TauCeti.IsUniversalKernel`) when its continuous sections `k x` span a dense `𝕜`-submodule of
-`C(X, 𝕜)` for the compact-open topology. For real or complex scalars (`RCLike 𝕜`) on a compact
-space the compact-open topology is that of uniform convergence, and for a continuous kernel the
-condition is Steinwart's universality. On a finite discrete space every kernel with invertible
-matrix is universal, over any topological semiring. For real or complex scalars this includes every
-positive-definite kernel, while the constant kernel `1`, which is positive semidefinite, is not
-universal on two points.
+A kernel $`k : X \to X \to \mathbb{k}` with values in a topological semiring $`\mathbb{k}` is
+_universal_ ({forward}`TauCeti.IsUniversalKernel`) when its continuous sections $`k(x)` span a dense
+$`\mathbb{k}`-submodule of $`C(X, \mathbb{k})` for the compact-open topology. For real or complex
+scalars ({forward_lean}`RCLike 𝕜`) on a compact space the compact-open topology is that of uniform
+convergence, and for a continuous kernel the condition is Steinwart's universality. On a finite
+discrete space every kernel with invertible matrix is universal, over any topological semiring. For
+real or complex scalars this includes every positive-definite kernel, while the constant kernel
+$`1`, which is positive semidefinite, is not universal on two points.
 
 ## Main definitions
 
-* `TauCeti.IsUniversalKernel`: the continuous sections of a kernel span a dense subspace of
-  `C(X, 𝕜)` for the compact-open topology.
+* {forward}`TauCeti.IsUniversalKernel`: the continuous sections of a kernel span a dense subspace of
+  $`C(X, \mathbb{k})` for the compact-open topology.
 
 ## Main results
 
-* `TauCeti.isUniversalKernel_of_isUnit`: on a finite discrete space, a kernel with invertible
-  matrix over a topological semiring is universal.
-* `Matrix.PosDef.isUniversalKernel`: on a finite discrete space, a positive-definite kernel with
-  real or complex values is universal.
+* {forward}`TauCeti.isUniversalKernel_of_isUnit`: on a finite discrete space, a kernel with
+  invertible matrix over a topological semiring is universal.
+* {forward}`Matrix.PosDef.isUniversalKernel`: on a finite discrete space, a positive-definite kernel
+  with real or complex values is universal.
 
 ## References
 
-* I. Steinwart, *On the influence of the kernel on the consistency of support vector machines*,
+* I. Steinwart, _On the influence of the kernel on the consistency of support vector machines_,
   J. Mach. Learn. Res. 2 (2001), 67--93, Definition 4.
 -/
 
@@ -48,12 +51,12 @@ namespace TauCeti
 variable {𝕜 X : Type*} [Semiring 𝕜] [TopologicalSpace 𝕜] [IsTopologicalSemiring 𝕜]
   [TopologicalSpace X]
 
-/-- A kernel `k : X → X → 𝕜` is *universal* when its continuous sections `k x` span a dense
-subspace of `C(X, 𝕜)` for the compact-open topology; sections that are not continuous are
-ignored. For real or complex scalars (`RCLike 𝕜`) on a compact space this says that every
-continuous function is a uniform limit of finite linear combinations `∑ i, c i • k (x i)` of
-sections, so for a continuous real or complex kernel on a compact space it is Steinwart's
-universality. -/
+/-- A kernel $`k : X \to X \to \mathbb{k}` is _universal_ when its continuous sections $`k(x)` span
+a dense subspace of $`C(X, \mathbb{k})` for the compact-open topology; sections that are not
+continuous are ignored. For real or complex scalars ({lean}`RCLike 𝕜`) on a compact space this says
+that every continuous function is a uniform limit of finite linear combinations
+$`\sum_i c(i) \cdot k(x(i))` of sections, so for a continuous real or complex kernel on a compact
+space it is Steinwart's universality. -/
 def IsUniversalKernel (k : X → X → 𝕜) : Prop :=
   Dense (Submodule.span 𝕜 {f : C(X, 𝕜) | ∃ x, ⇑f = k x} : Set C(X, 𝕜))
 
@@ -87,7 +90,7 @@ namespace Matrix.PosDef
 variable {𝕜 X : Type*} [RCLike 𝕜] [TopologicalSpace X]
 
 /-- On a finite discrete space, a positive-definite kernel is universal. A positive-semidefinite
-kernel need not be: the constant kernel `1` on two points has only constant sections. -/
+kernel need not be: the constant kernel $`1` on two points has only constant sections. -/
 theorem isUniversalKernel [Finite X] [DiscreteTopology X] {k : X → X → 𝕜}
     (hk : Matrix.PosDef k) : TauCeti.IsUniversalKernel k := by
   classical

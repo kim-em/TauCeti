@@ -8,17 +8,19 @@ module
 public import TauCeti.Analysis.MvPolynomial.GenericLine
 public import TauCeti.Analysis.Analytic.Order
 
+set_option doc.verso true
+
 /-!
 # Ambient order from Puiseux root contacts
 
-If a plane polynomial splits after `y = a 0 + t ^ N` into analytic roots `r i t`, with
+If a plane polynomial splits after $`y = a 0 + t^N` into analytic roots $`r_i(t)`, with
 a nonvanishing analytic leading factor, its ambient order at a specified point is computed
 by their contact orders with the second coordinate of that point:
 
-`N * order(p, a) = ∑ i, min N (analyticOrderAt (r i · - a 1) 0)`.
+$`N \cdot \operatorname{order}(p, a) = \sum_i \min(N, \operatorname{analyticOrderAt}(r_i(\cdot) - a(1), 0))`.
 
 The formula includes repeated roots and branches identically zero. It differs from
-the multiplicity in the vertical fiber: for `z² - y`, the fiber has multiplicity two
+the multiplicity in the vertical fiber: for $`z^2 - y`, the fiber has multiplicity two
 at zero but the ambient order is one. Generic lines avoid cancellation at roots
 whose contact order equals the ramification exponent. This is the transverse-slice
 calculation used to recover ambient order on root sections from ramified splittings.

@@ -11,56 +11,61 @@ public import TauCeti.Analysis.Polynomial.SimpleRoots.Basic
 import TauCeti.Topology.Covering.Graph
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Analytic.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The roots of a family of separable polynomials form a covering space
 
-Let `F : B → 𝕜[X]` be a family of polynomials of constant degree `d` over an algebraically closed
-complete nontrivially normed field, whose coefficients depend continuously on the parameter `b`.
-Its *root space* is the subtype `{q : B × 𝕜 // (F q.1).IsRoot q.2}` of pairs `(b, z)` with `z` a
-root of `F b`, and it comes with the projection `(b, z) ↦ b`. Over the parameters at which `F b`
-is separable, that is, at which its discriminant does not vanish, this projection is a covering
-map whose fibres have `d` points. No continuous labelling of all the roots exists globally in
-general, because of monodromy, but there is one near every separable member, and that local
+Let $`F : B \to \mathbb{k}[X]` be a family of polynomials of constant degree $`d` over an
+algebraically closed complete nontrivially normed field, whose coefficients depend continuously on
+the parameter $`b`. Its _root space_ is the subtype
+$`\{q : B \times \mathbb{k} \mid \operatorname{IsRoot}(F(q_1), q_2)\}` of pairs $`(b, z)` with $`z`
+a root of $`F(b)`, and it comes with the projection $`(b, z) \mapsto b`. Over the parameters at
+which $`F(b)` is separable, that is, at which its discriminant does not vanish, this projection is a
+covering map whose fibres have $`d` points. No continuous labelling of all the roots exists globally
+in general, because of monodromy, but there is one near every separable member, and that local
 labelling is the even covering.
 
 When the parameter space is a normed space and the coefficients are analytic, the sheets of the
-covering are analytic: a continuous function `r` with `r x` a root of `F x` is analytic at every
-point where that root is simple. This is the analytic implicit root theorem applied to
-`(x, z) ↦ (F x).eval z`, together with the uniqueness half of that theorem, which forces the
-continuous root `r` to agree with the implicit root near the point.
+covering are analytic: a continuous function $`r` with $`r(x)` a root of $`F(x)` is analytic at
+every point where that root is simple. This is the analytic implicit root theorem applied to
+$`(x, z) \mapsto \operatorname{eval}(z, F(x))`, together with the uniqueness half of that theorem,
+which forces the continuous root $`r` to agree with the implicit root near the point.
 
 These are the inputs for the Puiseux theorem with parameters: a monic polynomial with analytic
-coefficients on `U × D`, whose discriminant vanishes only on `U × {0}`, has a root space which is a
-`d`-sheeted covering of `U × (D \ {0})`. Lifting a power substitution through that covering gives
-continuous root functions, and the analyticity statement here makes them analytic.
+coefficients on $`U \times D`, whose discriminant vanishes only on $`U \times \{0\}`, has a root
+space which is a $`d`-sheeted covering of $`U \times (D \setminus \{0\})`. Lifting a power
+substitution through that covering gives continuous root functions, and the analyticity statement
+here makes them analytic.
 
 ## Main results
 
-* `TauCeti.Polynomial.analyticAt_eval_of_analyticAt_coeff`: a family with analytic coefficients
-  and locally bounded degree is analytic in the parameter and the argument jointly.
-* `TauCeti.Polynomial.analyticAt_of_eventually_isRoot`: **a continuous root of an analytic
-  family is analytic** at a point where it is a simple root.
-* `TauCeti.Polynomial.exists_continuousOn_isRoot_iff`: near a separable member of a continuous
-  family of constant degree, the roots can be labelled by `d` continuous, pairwise distinct
-  functions.
-* `TauCeti.Polynomial.isEvenlyCovered_fst_isRoot`: the projection from the root space is evenly
-  covered, with fibre `Fin d`, near every separable member.
-* `TauCeti.Polynomial.isCoveringMapOn_fst_isRoot`,
-  `TauCeti.Polynomial.isCoveringMap_fst_isRoot`: **the root space is a covering space** over the
-  separable members, and over the whole parameter space when every member is separable.
-* `TauCeti.Polynomial.preimageFstIsRootEquiv`: the fibre of the root space over `b` is the set of
-  roots of `F b`.
-* `TauCeti.Polynomial.finite_preimage_fst_isRoot`,
-  `TauCeti.Polynomial.natCard_preimage_fst_isRoot`: the fibre over a separable member of degree
-  `d` has exactly `d` points.
+* {forward}`TauCeti.Polynomial.analyticAt_eval_of_analyticAt_coeff`: a family with analytic
+  coefficients and locally bounded degree is analytic in the parameter and the argument jointly.
+* {forward}`TauCeti.Polynomial.analyticAt_of_eventually_isRoot`: *a continuous root of an analytic
+  family is analytic* at a point where it is a simple root.
+* {forward}`TauCeti.Polynomial.exists_continuousOn_isRoot_iff`: near a separable member of a
+  continuous family of constant degree, the roots can be labelled by $`d` continuous, pairwise
+  distinct functions.
+* {forward}`TauCeti.Polynomial.isEvenlyCovered_fst_isRoot`: the projection from the root space is
+  evenly covered, with fibre {forward_lean}`Fin d`, near every separable member.
+* {forward}`TauCeti.Polynomial.isCoveringMapOn_fst_isRoot`,
+  {forward}`TauCeti.Polynomial.isCoveringMap_fst_isRoot`: *the root space is a covering space* over
+  the separable members, and over the whole parameter space when every member is separable.
+* {forward}`TauCeti.Polynomial.preimageFstIsRootEquiv`: the fibre of the root space over $`b` is the
+  set of roots of $`F(b)`.
+* {forward}`TauCeti.Polynomial.finite_preimage_fst_isRoot`,
+  {forward}`TauCeti.Polynomial.natCard_preimage_fst_isRoot`: the fibre over a separable member of
+  degree $`d` has exactly $`d` points.
 
 ## References
 
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), 52–69, Section 4 (the root covering
   in the Puiseux theorem with parameters).
-* S. G. Krantz, H. R. Parks, *A Primer of Real Analytic Functions*, second edition, Birkhäuser
+* S. G. Krantz, H. R. Parks, _A Primer of Real Analytic Functions_, second edition, Birkhäuser
   (2002), Chapter 2 (the analytic implicit function theorem).
 -/
 
@@ -79,8 +84,9 @@ section Analytic
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {F : E → 𝕜[X]} {x₀ : E} {d : ℕ}
 
-/-- A family of polynomials whose coefficients are analytic at `x₀`, and whose degree stays at most
-`d` near `x₀`, is analytic at `(x₀, z₀)` as a function of the parameter and the argument jointly. -/
+/-- A family of polynomials whose coefficients are analytic at {lean}`x₀`, and whose degree stays at
+most {lean}`d` near {lean}`x₀`, is analytic at $`(x_0, z_0)` as a function of the parameter and the
+argument jointly. -/
 theorem analyticAt_eval_of_analyticAt_coeff
     (hF : ∀ i ≤ d, AnalyticAt 𝕜 (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).natDegree ≤ d) (z₀ : 𝕜) :
@@ -95,13 +101,15 @@ theorem analyticAt_eval_of_analyticAt_coeff
   filter_upwards [continuousAt_fst.tendsto.eventually hdeg] with v hv
   exact (eval_eq_sum_range' (Nat.lt_succ_of_le hv) v.2).symm
 
-/-- **A continuous root of an analytic family is analytic at a simple root.** Let `F` be a family
-of polynomials with coefficients analytic at `x₀` and degree at most `d` near `x₀`. If `r` is
-continuous at `x₀`, `r x` is a root of `F x` for all `x` near `x₀`, and `r x₀` is a simple root of
-`F x₀`, then `r` is analytic at `x₀`.
+/-- *A continuous root of an analytic family is analytic at a simple root.* Let {lean}`F` be a
+family of polynomials with coefficients analytic at {lean}`x₀` and degree at most {lean}`d` near
+{lean}`x₀`. If {lean}`r` is continuous at {lean}`x₀`, $`r(x)` is a root of $`F(x)` for all $`x` near
+{lean}`x₀`, and {lean}`r x₀` is a simple root of {lean}`F x₀`, then {lean}`r` is analytic at
+{lean}`x₀`.
 
-In particular, the root coordinate `x ↦ (s x).1.2` of a continuous local section `s` of the root
-space of such a family is analytic wherever the root it picks out is simple. -/
+In particular, the root coordinate $`x \mapsto \operatorname{pr}_2(s(x))` of a continuous local
+section $`s` of the root space of such a family is analytic wherever the root it picks out is
+simple. -/
 theorem analyticAt_of_eventually_isRoot [CompleteSpace 𝕜] [CompleteSpace E]
     (hF : ∀ i ≤ d, AnalyticAt 𝕜 (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).natDegree ≤ d) {r : E → 𝕜} (hr : ContinuousAt r x₀)
@@ -114,10 +122,11 @@ theorem analyticAt_of_eventually_isRoot [CompleteSpace 𝕜] [CompleteSpace E]
   filter_upwards [(tendsto_id.prodMk_nhds hr).eventually hg, hroot] with x hx hxr
   exact hx.1 hxr
 
-/-- **A continuous simple root of an analytic family of polynomials is analytic.** Let `Ω` be
-open and let `F` be a family with coefficients analytic on `Ω` and degree at most `d` on `Ω`. A
-function `r` that is continuous on `Ω` and picks, for every `x ∈ Ω`, a root of `F x` at which the
-derivative of `F x` does not vanish is analytic on `Ω`. Other roots of `F x` may be repeated. -/
+/-- *A continuous simple root of an analytic family of polynomials is analytic.* Let {lean}`Ω` be
+open and let {lean}`F` be a family with coefficients analytic on {lean}`Ω` and degree at most
+{lean}`d` on {lean}`Ω`. A function {lean}`r` that is continuous on {lean}`Ω` and picks, for every
+$`x \in \Omega`, a root of {lean}`F x` at which the derivative of {lean}`F x` does not vanish is
+analytic on {lean}`Ω`. Other roots of {lean}`F x` may be repeated. -/
 theorem analyticOnNhd_of_continuousOn_isRoot [CompleteSpace 𝕜] [CompleteSpace E] {Ω : Set E}
     (hΩ : IsOpen Ω) (hF : ∀ i ≤ d, AnalyticOnNhd 𝕜 (fun x => (F x).coeff i) Ω)
     (hdeg : ∀ x ∈ Ω, (F x).natDegree ≤ d) {r : E → 𝕜} (hrc : ContinuousOn r Ω)
@@ -136,8 +145,9 @@ section Covering
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
-/-- Near a coefficient tuple whose monic polynomial has `n` distinct roots, the roots of the nearby
-monic polynomials are labelled by a tuple `Ψ c` which is continuous in `c` and pairwise distinct. -/
+/-- Near a coefficient tuple whose monic polynomial has {lean}`n` distinct roots, the roots of the
+nearby monic polynomials are labelled by a tuple $`\Psi c` which is continuous in $`c` and pairwise
+distinct. -/
 private theorem exists_monicOfCoeff_eq_prod_X_sub_C_mem_nhds {n : ℕ} {c₀ z : Fin n → 𝕜}
     (hz : Function.Injective z) (hc₀ : monicOfCoeff c₀ = ∏ i, (X - C (z i))) :
     ∃ Ψ : (Fin n → 𝕜) → Fin n → 𝕜, {c | ContinuousAt Ψ c ∧
@@ -147,10 +157,10 @@ private theorem exists_monicOfCoeff_eq_prod_X_sub_C_mem_nhds {n : ℕ} {c₀ z :
 
 variable [IsAlgClosed 𝕜] {B : Type*} [TopologicalSpace B] {F : B → 𝕜[X]} {d : ℕ}
 
-/-- **The roots of a separable member can be labelled continuously nearby.** Let `F` be a family of
-polynomials of constant degree `d` with continuous coefficients. Near a parameter `b₀` at which
-`F b₀` is separable there are `d` continuous functions `σ i`, pairwise distinct at every
-parameter, whose values are exactly the roots of `F b`. -/
+/-- *The roots of a separable member can be labelled continuously nearby.* Let {lean}`F` be a family
+of polynomials of constant degree {lean}`d` with continuous coefficients. Near a parameter
+{lean}`b₀` at which {lean}`F b₀` is separable there are {lean}`d` continuous functions $`\sigma i`,
+pairwise distinct at every parameter, whose values are exactly the roots of $`F(b)`. -/
 theorem exists_continuousOn_isRoot_iff (hF : ∀ i ≤ d, Continuous fun b => (F b).coeff i)
     (hdeg : ∀ b, (F b).natDegree = d) {b₀ : B} (hsep : (F b₀).Separable) :
     ∃ U : Set B, IsOpen U ∧ b₀ ∈ U ∧ ∃ σ : Fin d → B → 𝕜, (∀ i, ContinuousOn (σ i) U) ∧
@@ -200,30 +210,30 @@ theorem exists_continuousOn_isRoot_iff (hF : ∀ i ≤ d, Continuous fun b => (F
       Finset.mem_univ, true_and, sub_eq_zero]
     exact exists_congr fun _ => eq_comm
 
-/-- **The root space is evenly covered near a separable member.** For a family of polynomials of
-constant degree `d` with continuous coefficients, the projection `(b, z) ↦ b` from the space of
-pairs with `z` a root of `F b` is evenly covered, with fibre `Fin d`, near every parameter `b₀` at
-which `F b₀` is separable. -/
+/-- *The root space is evenly covered near a separable member.* For a family of polynomials of
+constant degree {lean}`d` with continuous coefficients, the projection $`(b, z) \mapsto b` from the
+space of pairs with $`z` a root of $`F(b)` is evenly covered, with fibre {lean}`Fin d`, near every
+parameter {lean}`b₀` at which {lean}`F b₀` is separable. -/
 theorem isEvenlyCovered_fst_isRoot (hF : ∀ i ≤ d, Continuous fun b => (F b).coeff i)
     (hdeg : ∀ b, (F b).natDegree = d) {b₀ : B} (hsep : (F b₀).Separable) :
     IsEvenlyCovered (fun q : {q : B × 𝕜 // (F q.1).IsRoot q.2} => q.val.1) b₀ (Fin d) := by
   obtain ⟨U, hU, hb₀, σ, hσc, hσ⟩ := exists_continuousOn_isRoot_iff hF hdeg hsep
   exact IsEvenlyCovered.subtype_fst_of_continuousOn (P := fun b z => (F b).IsRoot z) hU hb₀ hσc hσ
 
-/-- **The root space is a covering space over the separable members.** For a family of polynomials
-of constant degree with continuous coefficients, the projection `(b, z) ↦ b` from the space of
-pairs with `z` a root of `F b` is a covering map over the set of parameters `b` at which `F b` is
-separable. -/
+/-- *The root space is a covering space over the separable members.* For a family of polynomials of
+constant degree with continuous coefficients, the projection $`(b, z) \mapsto b` from the space of
+pairs with $`z` a root of $`F(b)` is a covering map over the set of parameters $`b` at which $`F(b)`
+is separable. -/
 theorem isCoveringMapOn_fst_isRoot (hF : ∀ i ≤ d, Continuous fun b => (F b).coeff i)
     (hdeg : ∀ b, (F b).natDegree = d) :
     IsCoveringMapOn (fun q : {q : B × 𝕜 // (F q.1).IsRoot q.2} => q.val.1)
       {b | (F b).Separable} :=
   fun _ hb => (isEvenlyCovered_fst_isRoot hF hdeg hb).to_isEvenlyCovered_preimage
 
-/-- **The root space of a separable family is a covering space.** For a family of separable
+/-- *The root space of a separable family is a covering space.* For a family of separable
 polynomials of constant degree with continuous coefficients, for instance a family of monic
-polynomials whose discriminant vanishes nowhere, the projection `(b, z) ↦ b` from the space of
-pairs with `z` a root of `F b` is a covering map. -/
+polynomials whose discriminant vanishes nowhere, the projection $`(b, z) \mapsto b` from the space
+of pairs with $`z` a root of $`F(b)` is a covering map. -/
 theorem isCoveringMap_fst_isRoot (hF : ∀ i ≤ d, Continuous fun b => (F b).coeff i)
     (hdeg : ∀ b, (F b).natDegree = d) (hsep : ∀ b, (F b).Separable) :
     IsCoveringMap (fun q : {q : B × 𝕜 // (F q.1).IsRoot q.2} => q.val.1) :=
@@ -237,8 +247,8 @@ section Fibre
 
 variable {K : Type*} [Semiring K] {B : Type*}
 
-/-- The fibre of the root space over `b` is the set of roots of `F b`: a point `(b, z)` of the
-fibre corresponds to the root `z`. -/
+/-- The fibre of the root space over {lean}`b` is the set of roots of {lean}`F b`: a point $`(b, z)`
+of the fibre corresponds to the root $`z`. -/
 def preimageFstIsRootEquiv (F : B → K[X]) (b : B) :
     (fun q : {q : B × K // (F q.1).IsRoot q.2} => q.val.1) ⁻¹' {b} ≃ {z // (F b).IsRoot z} where
   toFun q := ⟨q.val.val.2, (mem_singleton_iff.1 q.property).subst (motive := fun b' =>
@@ -258,15 +268,15 @@ theorem preimageFstIsRootEquiv_symm_apply_coe_coe (F : B → K[X]) (b : B)
     (z : {z // (F b).IsRoot z}) :
     ((preimageFstIsRootEquiv F b).symm z).val.val = (b, z.val) := (rfl)
 
-/-- The fibre of the root space over a parameter `b` with `F b ≠ 0` is finite. -/
+/-- The fibre of the root space over a parameter {lean}`b` with {lean}`F b ≠ 0` is finite. -/
 theorem finite_preimage_fst_isRoot {K : Type*} [CommRing K] [IsDomain K]
     {F : B → K[X]} {b : B} (hb : F b ≠ 0) :
     Finite ((fun q : {q : B × K // (F q.1).IsRoot q.2} => q.val.1) ⁻¹' {b}) :=
   have : Finite {z // (F b).IsRoot z} := (finite_setOfPred_isRoot hb).to_subtype
   .of_equiv _ (preimageFstIsRootEquiv F b).symm
 
-/-- The fibre of the root space over a parameter `b` at which `F b` is separable of degree `d` has
-exactly `d` points, over an algebraically closed field. -/
+/-- The fibre of the root space over a parameter {lean}`b` at which {lean}`F b` is separable of
+degree {lean}`d` has exactly {lean}`d` points, over an algebraically closed field. -/
 theorem natCard_preimage_fst_isRoot {K : Type*} [Field K] [IsAlgClosed K] {F : B → K[X]} {b : B}
     {d : ℕ} (hdeg : (F b).natDegree = d) (hsep : (F b).Separable) :
     Nat.card ((fun q : {q : B × K // (F q.1).IsRoot q.2} => q.val.1) ⁻¹' {b}) = d := by

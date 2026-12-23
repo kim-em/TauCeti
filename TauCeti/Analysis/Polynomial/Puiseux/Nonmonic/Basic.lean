@@ -10,25 +10,28 @@ public import TauCeti.Analysis.Polynomial.Puiseux.Extension
 public import TauCeti.Analysis.Polynomial.Monic.Normalization
 public import TauCeti.RingTheory.Polynomial.Resultant.Normalization
 
+set_option doc.verso true
+
 /-!
 # Nonmonic Puiseux branches and pole removal
 
 A polynomial family with analytic coefficients, fixed degree and nonzero discriminant on a
 punctured product splits after a power substitution into distinct analytic linear factors.
-If its leading coefficient is `y ^ a` times a nowhere-zero analytic function on the full product,
-multiplication of every substituted root by `t ^ (n * a)` gives an analytic extension across
-`t = 0`. Degree drops and root collisions on that hyperplane are allowed.
+If its leading coefficient is $`y^a` times a nowhere-zero analytic function on the full product,
+multiplication of every substituted root by $`t^{n \cdot a}` gives an analytic extension across
+$`t = 0`. Degree drops and root collisions on that hyperplane are allowed.
 
-The construction uses integral normalization, whose coefficients remain analytic through a
-vanishing leading coefficient. Apply the monic punctured splitting theorem to this family,
-divide its roots by the original leading coefficient off the hyperplane, and apply
-`exists_analyticOnNhd_pow_mul_of_isRoot` to extend the scaled branches. The monic construction
-is `exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution`, and the analytic coefficient
-normalization is `TauCeti.exists_analytic_monic_normalization`.
-No root branches or analytic splitting are assumed. The discriminant need only be nonzero off
-the hyperplane; in particular it may be a power of the parameter times a unit. No condition on
-the constant coefficient is needed for construction or pole removal. A condition on that
-coefficient is needed to extract nonvanishing Laurent units from the extended branches.
+The construction uses integral normalization, whose coefficients remain analytic through a vanishing
+leading coefficient. Apply the monic punctured splitting theorem to this family, divide its roots by
+the original leading coefficient off the hyperplane, and apply
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_pow_mul_of_isRoot)}`exists_analyticOnNhd_pow_mul_of_isRoot`
+to extend the scaled branches. The monic construction is
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution)}`exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution`,
+and the analytic coefficient normalization is {name}`TauCeti.exists_analytic_monic_normalization`.
+No root branches or analytic splitting are assumed. The discriminant need only be nonzero off the
+hyperplane; in particular it may be a power of the parameter times a unit. No condition on the
+constant coefficient is needed for construction or pole removal. A condition on that coefficient is
+needed to extract nonvanishing Laurent units from the extended branches.
 
 ## References
 
@@ -112,14 +115,14 @@ theorem exists_analyticOnNhd_eq_C_mul_prod_X_sub_C_powerSubstitution [CompleteSp
   have heq := congrArg (C (l b) * ·) hfac
   simpa only [← mul_assoc, ← C_mul, mul_inv_cancel₀ (hl0 b hb), C_1, one_mul] using heq
 
-/-- **Construct nonmonic Puiseux branches with removable poles.** Suppose the coefficients of
-`F` through degree `d` are analytic on the full product, its degree is `d` and its discriminant
-is nonzero off `y = 0`, and its degree-`d` coefficient is `y ^ a * u` there, with `u` analytic and
-nowhere zero on the full product. For any positive power substitution divisible by `d!`, on a
-suitably resized disc there are `d` distinct analytic roots giving a complete factorization.
-Each `t ^ (n * a) * r i` extends analytically to the full product. The extended functions may
-vanish or coincide at `t = 0`; the original fibers there may have smaller degree or be zero.
-Degree zero is included. -/
+/-- *Construct nonmonic Puiseux branches with removable poles.* Suppose the coefficients of
+{lean}`F` through degree {lean}`d` are analytic on the full product, its degree is {lean}`d` and its
+discriminant is nonzero off $`y = 0`, and its degree-{lean}`d` coefficient is $`y^a \cdot u` there,
+with {lean}`u` analytic and nowhere zero on the full product. For any positive power substitution
+divisible by $`d!`, on a suitably resized disc there are {lean}`d` distinct analytic roots giving a
+complete factorization. Each $`t^{n \cdot a} \cdot r(i)` extends analytically to the full product.
+The extended functions may vanish or coincide at $`t = 0`; the original fibers there may have
+smaller degree or be zero. Degree zero is included. -/
 theorem exists_analyticOnNhd_nonmonic_powerSubstitution [FiniteDimensional ℂ E]
     [SimplyConnectedSpace U]
     (hU : IsOpen U) (hn : n ≠ 0) (hR : R' ^ n ≤ R)

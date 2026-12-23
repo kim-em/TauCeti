@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Polynomial.Puiseux.Monic
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Analytic.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Puiseux splitting in reciprocal root coordinates
 
@@ -25,7 +27,7 @@ coordinates and the existing root equation for integral normalization.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
   Springer (1998), Sections 2–3 (reciprocal coordinates in the discriminant theorem).
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), Section 4 (parameterized splitting).
@@ -41,7 +43,7 @@ variable {E σ : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimens
 
 /-- A nonnullified complex polynomial family with formal discriminant a power times an
 analytic unit has a full-disc analytic splitting in normalized reciprocal coordinates.
-The translation center `τ` need only avoid the central fiber's roots. The original fibers
+The translation center {lean}`τ` need only avoid the central fiber's roots. The original fibers
 may drop degree. Reversal is taken before specialization, at the original formal degree. -/
 theorem exists_analyticOnNhd_reciprocal_prod_X_sub_C_of_discr_eq_pow_mul
     (p : Polynomial (MvPolynomial σ ℂ)) {Φ : E × ℂ → σ → ℂ}

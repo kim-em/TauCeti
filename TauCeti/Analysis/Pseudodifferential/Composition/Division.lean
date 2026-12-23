@@ -9,55 +9,63 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.Classical
 public import TauCeti.Analysis.Pseudodifferential.Composition.Differential
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.SmulLeft
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Division by an elliptic classical symbol
 
-Let `a` be a classical symbol of order `m` whose principal symbol `a_m` is invertible at every
-nonzero frequency, and let `c` be a classical symbol of order `μ` vanishing at the positions
-outside a closed set `K`. Given a compactly supported smooth function `χ` equal to `1` on `K`,
-this file solves the equation `a # b = c` for a classical symbol `b` of order `μ - m` vanishing
-outside the support of `χ`, modulo smoothing symbols, so that `Op(a) Op(b) = Op(c)` up to an
-operator of order `-∞`. When `a` is the symbol of an elliptic differential operator `P`, this is
-how the symbol of a solution `u = Op(b) f` of `P u = Op(c) f` is found. The support hypothesis
-excludes `c = 1`: only the formal quotient `TauCeti.ClassicalSymbol.rightDivisionTerms`, defined
-in `TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix`, specializes to the formal inverse
-`TauCeti.ClassicalSymbol.rightInverseTerms`, and the right parametrix of `a` is
-`TauCeti.ClassicalSymbol.exists_sharpTerms_eq_right`.
+Let $`a` be a classical symbol of order $`m` whose principal symbol $`a_m` is invertible at every
+nonzero frequency, and let $`c` be a classical symbol of order $`\mu` vanishing at the positions
+outside a closed set $`K`. Given a compactly supported smooth function $`\chi` equal to $`1` on
+$`K`, this file solves the equation $`a \# b = c` for a classical symbol $`b` of order $`\mu - m`
+vanishing outside the support of $`\chi`, modulo smoothing symbols, so that
+$`\operatorname{Op}(a) \operatorname{Op}(b) = \operatorname{Op}(c)` up to an operator of order
+$`-\infty`. When $`a` is the symbol of an elliptic differential operator $`P`, this is how the
+symbol of a solution $`u = \operatorname{Op}(b) f` of $`P u = \operatorname{Op}(c) f` is found. The
+support hypothesis excludes $`c = 1`: only the formal quotient
+{name}`TauCeti.ClassicalSymbol.rightDivisionTerms`, defined in
+{module}`TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix`, specializes to the formal inverse
+{name}`TauCeti.ClassicalSymbol.rightInverseTerms`, and the right parametrix of $`a` is
+{name}`TauCeti.ClassicalSymbol.exists_sharpTerms_eq_right`.
 
-* **Formal division**, in `TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix`. The
-  homogeneous terms `b_{μ-m-k}` of a formal solution are determined by the recursion
-  `b_{μ-m} = a_m⁻¹ ∘ c_μ` and `b_{μ-m-k-1} = a_m⁻¹ ∘ (c_{μ-k-1} - ∑' sharpTerm (aᵢ) (bⱼ))`, where
-  the sum runs over the terms of `(a # b)_{μ-k-1}` in `sharpTerms a.term b` other than
-  `a_m ∘ b_{μ-m-k-1}` (`TauCeti.ClassicalSymbol.rightDivisionTerms`). They are the only sequence
-  whose formal composition with the terms of `a` is the expansion of `c`
-  (`TauCeti.ClassicalSymbol.sharpTerms_rightDivisionTerms`,
-  `TauCeti.ClassicalSymbol.eq_rightDivisionTerms_iff`).
-* **Locality**, also in `TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix`. Every term of
+* *Formal division*, in {module}`TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix`. The
+  homogeneous terms $`b_{\mu-m-k}` of a formal solution are determined by the recursion
+  $`b_{\mu-m} = a_m^{-1} \circ c_{\mu}` and
+  $`b_{\mu-m-k-1} = a_m^{-1} \circ \left(c_{\mu-k-1} - \sum \operatorname{sharpTerm}(a_i, b_j)\right)`,
+  where the sum runs over the terms of $`(a \# b)_{\mu-k-1}` in
+  {name}`TauCeti.ClassicalSymbol.sharpTerms` applied to the terms
+  ({name}`TauCeti.ClassicalSymbol.term`) of $`a` and to $`b` other than $`a_m \circ b_{\mu-m-k-1}`
+  ({name}`TauCeti.ClassicalSymbol.rightDivisionTerms`). They are the only sequence whose formal
+  composition with the terms of $`a` is the expansion of $`c`
+  ({name}`TauCeti.ClassicalSymbol.sharpTerms_rightDivisionTerms`,
+  {name}`TauCeti.ClassicalSymbol.eq_rightDivisionTerms_iff`).
+* *Locality*, also in {module}`TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix`. Every term of
   the formal composition is computed pointwise from derivatives in the position, so the terms
-  `b_{μ-m-k}` vanish on every open set of positions on which the terms of `c` vanish
-  (`TauCeti.ClassicalSymbol.coefficient_rightDivisionTerms_eq_zero`). In particular they vanish
-  at the positions where the full symbol `c` vanishes nearby, since the terms of a classical symbol
-  vanish wherever the symbol does
-  (`TauCeti.ClassicalSymbol.coefficient_term_eq_zero_of_forall`).
-* **Division with compact support.** If `c` vanishes at the positions outside a closed set `K`,
-  and `χ` is a compactly supported smooth function equal to `1` on `K`, a Borel sum of the formal
-  quotient multiplied by `χ` is a classical symbol `b` of order `μ - m`, vanishing outside the
-  support of `χ`, with principal symbol `a_m⁻¹ ∘ c_μ`, such that `a # b - c` is smoothing
-  (`TauCeti.ClassicalSymbol.exists_isSmoothing_sharp_sub`). The cutoff `χ` makes `b` a legitimate
-  right factor of a composition: the formal quotient itself vanishes outside `K`, but its Borel
-  sums need not.
-* **Division by a differential operator.** When `a` is the symbol `p` of an elliptic differential
-  operator, the smoothing error `p # b - c` also vanishes outside the support of `χ`, since `p`
-  does not enlarge position supports. So for every order `ν` it is a symbol of order `ν` with
-  compact spatial support, which can itself be quantized in a chart
-  (`TauCeti.ClassicalSymbol.exists_coefficient_ofDifferentialSymbol_sharp_eq_add`).
+  $`b_{\mu-m-k}` vanish on every open set of positions on which the terms of $`c` vanish
+  ({name}`TauCeti.ClassicalSymbol.coefficient_rightDivisionTerms_eq_zero`). In particular they
+  vanish at the positions where the full symbol $`c` vanishes nearby, since the terms of a classical
+  symbol vanish wherever the symbol does
+  ({name}`TauCeti.ClassicalSymbol.coefficient_term_eq_zero_of_forall`).
+* *Division with compact support.* If $`c` vanishes at the positions outside a closed set $`K`, and
+  $`\chi` is a compactly supported smooth function equal to $`1` on $`K`, a Borel sum of the formal
+  quotient multiplied by $`\chi` is a classical symbol $`b` of order $`\mu - m`, vanishing outside
+  the support of $`\chi`, with principal symbol $`a_m^{-1} \circ c_{\mu}`, such that $`a \# b - c`
+  is smoothing ({forward}`TauCeti.ClassicalSymbol.exists_isSmoothing_sharp_sub`). The cutoff $`\chi`
+  makes $`b` a legitimate right factor of a composition: the formal quotient itself vanishes outside
+  $`K`, but its Borel sums need not.
+* *Division by a differential operator.* When $`a` is the symbol $`p` of an elliptic differential
+  operator, the smoothing error $`p \# b - c` also vanishes outside the support of $`\chi`, since
+  $`p` does not enlarge position supports. So for every order $`\nu` it is a symbol of order $`\nu`
+  with compact spatial support, which can itself be quantized in a chart
+  ({forward}`TauCeti.ClassicalSymbol.exists_coefficient_ofDifferentialSymbol_sharp_eq_add`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (2.5)–(2.7) and §4.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -80,12 +88,13 @@ open HomogeneousSymbol
 
 variable [CompleteSpace V] [CompleteSpace W] {μ : ℝ}
 
-/-- **Division by an elliptic classical symbol.** Let `a` be a classical symbol of order `m` whose
-principal symbol is invertible at every nonzero frequency, and `c` a classical symbol of order `μ`
-vanishing at the positions outside a closed set `K`. For a compactly supported smooth function `χ`
-of the position with `χ = 1` on `K`, there is a classical symbol `b` of order `μ - m`, vanishing at
-the positions outside the support of `χ`, with principal symbol `a_m⁻¹ ∘ c_μ`, such that the
-composition symbol `a # b` is `c` up to a smoothing symbol. -/
+/-- *Division by an elliptic classical symbol.* Let {lean}`a` be a classical symbol of order
+{lean}`m` whose principal symbol is invertible at every nonzero frequency, and {lean}`c` a classical
+symbol of order {lean}`μ` vanishing at the positions outside a closed set {lean}`K`. For a compactly
+supported smooth function {lean}`χ` of the position with $`\chi = 1` on {lean}`K`, there is a
+classical symbol $`b` of order $`\mu - m`, vanishing at the positions outside the support of
+{lean}`χ`, with principal symbol $`a_m^{-1} \circ c_{\mu}`, such that the composition symbol
+$`a \# b` is {lean}`c` up to a smoothing symbol. -/
 theorem exists_isSmoothing_sharp_sub (a : ClassicalSymbol n V W m)
     (ha : a.principal.IsElliptic) (c : ClassicalSymbol n U W μ) {K : Set (CoordinateSpace n)}
     (hK : IsClosed K) (hcK : ∀ x ∉ K, ∀ ξ, c.toSymbol.coefficient (x, ξ) = 0)
@@ -124,14 +133,15 @@ theorem exists_isSmoothing_sharp_sub (a : ClassicalSymbol n V W m)
 
 /-! ### Division by an elliptic differential operator -/
 
-/-- **Division by an elliptic differential operator.** Let `p = ofDifferentialSymbol m s v b` be
-the classical symbol of a differential operator of order at most `m` on `ℝⁿ` with coefficients `b`,
-whose principal symbol is invertible at every nonzero frequency, `c` a classical symbol of order
-`μ` vanishing at the positions outside a closed set `K`, and `ψ` a compactly supported smooth
-function with `ψ = 1` on `K`. Then there is a classical symbol `b'` of order `μ' = μ - m`,
-vanishing at the positions outside the support of `ψ`, with principal symbol `p_m⁻¹ ∘ c_μ`, such
-that for every order `ν` the composition `p # b'` is `c` plus a symbol of order `ν` with compact
-spatial support. -/
+/-- *Division by an elliptic differential operator.* Let
+$`p = \operatorname{ofDifferentialSymbol}(m, s, v, b)` be the classical symbol of a differential
+operator of order at most {lean}`m` on $`\mathbb{R}^n` with coefficients {lean}`b`, whose principal
+symbol is invertible at every nonzero frequency, {lean}`c` a classical symbol of order {lean}`μ`
+vanishing at the positions outside a closed set {lean}`K`, and {lean}`ψ` a compactly supported
+smooth function with $`\psi = 1` on {lean}`K`. Then there is a classical symbol $`b'` of order
+$`\mu' = \mu - m`, vanishing at the positions outside the support of {lean}`ψ`, with principal
+symbol $`p_m^{-1} \circ c_{\mu}`, such that for every order $`\nu` the composition $`p \# b'` is
+{lean}`c` plus a symbol of order $`\nu` with compact spatial support. -/
 theorem exists_coefficient_ofDifferentialSymbol_sharp_eq_add {κ : Type*} {m : ℕ} {k : κ → ℕ}
     {s : Finset κ} {v : ∀ α, Fin (k α) → CoordinateSpace n}
     {b : κ → CoordinateSpace n → V →L[ℂ] W} (hb : ∀ α ∈ s, ContDiff ℝ ∞ (b α))

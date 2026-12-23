@@ -8,37 +8,41 @@ module
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.Basic
 public import Mathlib.Basic.NNReal.Star
 public import Mathlib.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product constructions for semigroup-group positive-definite functions
 
-This file builds Berg--Christensen--Ressel positive-definite functions on `ℝ≥0 × V`
-from separate time and spatial factors. If `f : ℝ≥0 → ℂ` supplies the positive-definite
-time kernel `(t, u) ↦ f (t + u)`, and `g : V → ℂ` supplies the positive-definite spatial
-subtraction kernel `(v, w) ↦ g (v - w)`, then `(t, v) ↦ f t * g v` is semigroup-group
-positive definite. We also provide the convenience form where the spatial kernel comes from
-a positive-definite function for the negation involution on `V`.
+This file builds Berg--Christensen--Ressel positive-definite functions on $`\mathbb{R}\ge0 \times V`
+from separate time and spatial factors. If $`f : \mathbb{R}\ge0 \to \mathbb{C}` supplies the
+positive-definite time kernel $`(t, u) \mapsto f (t + u)`, and $`g : V \to \mathbb{C}` supplies the
+positive-definite spatial subtraction kernel $`(v, w) \mapsto g (v - w)`, then
+$`(t, v) \mapsto f(t) \cdot g(v)` is semigroup-group positive definite. We also provide the
+convenience form where the spatial kernel comes from a positive-definite function for the negation
+involution on $`V`.
 
 The Laplace--Fourier examples have exactly this separated shape before integration: a time kernel
 multiplied by a spatial Fourier kernel.
 
 No Mathlib infrastructure is vendored. The proof reuses Tau Ceti's positive-definite
-function/kernel correspondence together with Mathlib's `Matrix.PosSemidef.submatrix` and
-`Matrix.PosSemidef.hadamard` operations.
+function/kernel correspondence together with Mathlib's {name}`Matrix.PosSemidef.submatrix` and
+{name}`Matrix.PosSemidef.hadamard` operations.
 
 ## Main declarations
 
-* `TauCeti.isSemigroupGroupPD_mul_time_spatial`: the product of a time positive-definite
+* {forward}`TauCeti.isSemigroupGroupPD_mul_time_spatial`: the product of a time positive-definite
   function and a spatial positive-definite function is BCR positive definite.
-* `TauCeti.isSemigroupGroupPD_mul_time_spatial_of_kernels`: the same construction when the time
-  factor and spatial subtraction factor are supplied as positive-definite kernels.
-* `TauCeti.continuous_mul_time_spatial`: continuity of separated products.
-* `TauCeti.isSemigroupGroupPD_mul_time_spatial_and_continuous`: the packaged positive-definite
-  and continuous form used by BCR-facing examples.
+* {forward}`TauCeti.isSemigroupGroupPD_mul_time_spatial_of_kernels`: the same construction when the
+  time factor and spatial subtraction factor are supplied as positive-definite kernels.
+* {forward}`TauCeti.continuous_mul_time_spatial`: continuity of separated products.
+* {forward}`TauCeti.isSemigroupGroupPD_mul_time_spatial_and_continuous`: the packaged
+  positive-definite and continuous form used by BCR-facing examples.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 4.
 -/
 
@@ -51,9 +55,9 @@ namespace TauCeti
 
 variable {V : Type*} [AddCommGroup V]
 
-/-- If the time factor gives a positive-definite kernel `(t, u) ↦ f (t + u)`, and the spatial
-factor gives a positive-definite subtraction kernel `(v, w) ↦ g (v - w)`, then their separated
-product is semigroup-group positive definite. -/
+/-- If the time factor gives a positive-definite kernel $`(t, u) \mapsto f (t + u)`, and the spatial
+factor gives a positive-definite subtraction kernel $`(v, w) \mapsto g (v - w)`, then their
+separated product is semigroup-group positive definite. -/
 theorem isSemigroupGroupPD_mul_time_spatial_of_kernels {f : ℝ≥0 → ℂ} {g : V → ℂ}
     (hf : Matrix.PosSemidef fun t u : ℝ≥0 => f (t + u))
     (hg : Matrix.PosSemidef fun v w : V => g (v - w)) :
@@ -67,7 +71,7 @@ theorem isSemigroupGroupPD_mul_time_spatial_of_kernels {f : ℝ≥0 → ℂ} {g 
 
 /-- A separated product of a time positive-definite function and a spatial positive-definite
 function is semigroup-group positive definite. The time factor uses Mathlib's trivial involution
-on `ℝ≥0`; the spatial factor uses the supplied negation-involution hypothesis. -/
+on $`\mathbb{R}\ge0`; the spatial factor uses the supplied negation-involution hypothesis. -/
 theorem isSemigroupGroupPD_mul_time_spatial [StarAddMonoid V] {f : ℝ≥0 → ℂ} {g : V → ℂ}
     (hf : IsPositiveDefinite f) (hg : IsPositiveDefinite g) (hstar : ∀ v : V, star v = -v) :
     IsSemigroupGroupPD fun p : ℝ≥0 × V => f p.1 * g p.2 := by

@@ -8,19 +8,24 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Analysis.Polynomial.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial functions on a half-line
 
-`IsPolynomialOnTail T f` means that `f` agrees with a real polynomial on `[T, ∞)`.
-The lemmas `congr` and `mono` transfer the formula to equal functions and later tails.
-The property is closed under addition, subtraction, multiplication and finite sums.
-If the entries of two matrix paths are polynomial on the tail, so are the entries of
+{forward_lean (ns := TauCeti.Polynomial.IsPolynomialPath)}`IsPolynomialOnTail T f` means that $`f`
+agrees with a real polynomial on $`[T, \infty)`. The lemmas {name}`congr` and
+{forward (full := TauCeti.Polynomial.IsPolynomialOnTail.mono)}`mono` transfer the formula to equal
+functions and later tails. The property is closed under addition, subtraction, multiplication and
+finite sums. If the entries of two matrix paths are polynomial on the tail, so are the entries of
 their product. Traces and determinants of square matrix paths also preserve this property.
 
-`eq_of_frequently_bounded` shows that a polynomial function on the tail is constant there
-if its absolute value stays below a fixed bound at arbitrarily large arguments.
-A polynomial starting at one has absolute value at least one for all sufficiently large arguments.
+{forward (full := TauCeti.Polynomial.IsPolynomialOnTail.eq_of_frequently_bounded)}`eq_of_frequently_bounded`
+shows that a polynomial function on the tail is constant there if its absolute value stays below a
+fixed bound at arbitrarily large arguments. A polynomial starting at one has absolute value at least
+one for all sufficiently large arguments.
 -/
 
 public section
@@ -31,7 +36,7 @@ namespace TauCeti.Polynomial
 
 variable {ι κ σ : Type*} {T : ℝ}
 
-/-- A polynomial formula valid from `T` onwards. -/
+/-- A polynomial formula valid from {lean}`T` onwards. -/
 def IsPolynomialOnTail (T : ℝ) (f : ℝ → ℝ) : Prop := ∃ p : ℝ[X], ∀ t ≥ T, f t = p.eval t
 
 /-- A scalar path is polynomial on the specified closed half-line. -/

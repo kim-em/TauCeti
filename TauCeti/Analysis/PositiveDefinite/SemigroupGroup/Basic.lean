@@ -8,41 +8,50 @@ module
 public import TauCeti.Analysis.PositiveDefinite.AddGroup
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
 public import Mathlib.Basic.NNReal.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positive-definite functions on `[0, ∞) × V`
+# Positive-definite functions on $`[0, \infty) \times V`
 
 This file records the Berg--Christensen--Ressel semigroup-group positive-definiteness predicate
-for functions on `ℝ≥0 × V`. For an additive group `V`, the intended involution is
-`(t, v) ↦ (t, -v)`, so the finite quadratic forms use the entries
-`F (tᵢ + tⱼ, vᵢ - vⱼ)`.
+for functions on $`\mathbb{R}\ge0 \times V`. For an additive group $`V`, the intended involution is
+$`(t, v) \mapsto (t, -v)`, so the finite quadratic forms use the entries
+$`F (t_i + t_j, v_i - v_j)`.
 
 The generic positive-definite-function predicate already captures the finite quadratic-form
-condition. The BCR predicate is that predicate on the product `ℝ≥0 × WithNegStar V`: `ℝ≥0` carries
-the trivial involution and `WithNegStar V` the negation, so the product involution is
-`(t, v) ↦ (t, -v)`. The type synonym `WithNegStar V` avoids installing a global negation
-`StarAddMonoid` instance on `V`, which would conflict with Mathlib's ordinary star conventions.
+condition. The BCR predicate is that predicate on the product
+$`\mathbb{R}\ge0 \times \operatorname{WithNegStar}(V)`: $`\mathbb{R}\ge0` carries the trivial
+involution and {forward_lean (ns := TauCeti.IsSemigroupGroupPD)}`WithNegStar V` the negation, so the
+product involution is $`(t, v) \mapsto (t, -v)`. The type synonym
+{forward_lean (ns := TauCeti.IsSemigroupGroupPD)}`WithNegStar V` avoids installing a global negation
+{name}`StarAddMonoid` instance on $`V`, which would conflict with Mathlib's ordinary star
+conventions.
 
 ## Main declarations
 
-* `TauCeti.IsSemigroupGroupPD`: the BCR positive-definiteness predicate on `ℝ≥0 × V`.
-* `TauCeti.isSemigroupGroupPD_iff_isPositiveDefinite`: the bridge to the generic predicate on the
-  involutive monoid `ℝ≥0 × WithNegStar V`.
-* `TauCeti.isSemigroupGroupPD_iff_posSemidef`: the bridge to the associated
+* {forward}`TauCeti.IsSemigroupGroupPD`: the BCR positive-definiteness predicate on
+  $`\mathbb{R}\ge0 \times V`.
+* {forward}`TauCeti.isSemigroupGroupPD_iff_isPositiveDefinite`: the bridge to the generic predicate
+  on the involutive monoid $`\mathbb{R}\ge0 \times \operatorname{WithNegStar}(V)`.
+* {forward}`TauCeti.isSemigroupGroupPD_iff_posSemidef`: the bridge to the associated
   positive-definite kernel.
-* `TauCeti.isSemigroupGroupPD_iff`: the finite quadratic-form characterization.
-* `TauCeti.IsSemigroupGroupPD.conj_symm`, diagonal, and origin lemmas: basic consequences of the
-  semigroup-group positive-definiteness condition.
-* `TauCeti.isSemigroupGroupPD_const_of_nonneg`, `TauCeti.isSemigroupGroupPD_zero`, and
-  `TauCeti.isSemigroupGroupPD_one`: basic constant examples.
-* `TauCeti.IsSemigroupGroupPD.add`, `TauCeti.IsSemigroupGroupPD.mul`, and finite
-  `sum`/`prod`: closure properties inherited from positive-definite kernels.
-* `TauCeti.IsSemigroupGroupPD.quadForm_two_nonneg`: the `2 × 2` BCR Hermitian sub-form is
-  nonnegative.
+* {forward}`TauCeti.isSemigroupGroupPD_iff`: the finite quadratic-form characterization.
+* {forward}`TauCeti.IsSemigroupGroupPD.conj_symm`, diagonal, and origin lemmas: basic consequences
+  of the semigroup-group positive-definiteness condition.
+* {forward}`TauCeti.isSemigroupGroupPD_const_of_nonneg`, {forward}`TauCeti.isSemigroupGroupPD_zero`,
+  and {forward}`TauCeti.isSemigroupGroupPD_one`: basic constant examples.
+* {forward}`TauCeti.IsSemigroupGroupPD.add`, {forward}`TauCeti.IsSemigroupGroupPD.mul`, and finite
+  {forward (full := TauCeti.IsSemigroupGroupPD.sum)}`sum` and
+  {forward (full := TauCeti.IsSemigroupGroupPD.prod)}`prod`: closure properties inherited from
+  positive-definite kernels.
+* {forward}`TauCeti.IsSemigroupGroupPD.quadForm_two_nonneg`: the $`2 \times 2` BCR Hermitian
+  sub-form is nonnegative.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 4.
 -/
 
@@ -56,18 +65,19 @@ namespace TauCeti
 
 variable {V : Type*} [AddCommGroup V] {F G : ℝ≥0 × V → ℂ}
 
-/-- A function on `ℝ≥0 × V` is semigroup-group positive definite, in the
+/-- A function on $`\mathbb{R}\ge0 \times V` is semigroup-group positive definite, in the
 Berg--Christensen--Ressel sense, if all finite quadratic forms formed using the involution
-`(t, v) ↦ (t, -v)` are nonnegative:
-`∑ᵢⱼ cᵢ conj(cⱼ) F(tᵢ + tⱼ, vᵢ - vⱼ) ≥ 0`.
+$`(t, v) \mapsto (t, -v)` are nonnegative:
+$`\sum_{i,j} c_i \operatorname{conj}(c_j) F(t_i + t_j, v_i - v_j) \ge 0`.
 
-It is the generic `IsPositiveDefinite` on the product `ℝ≥0 × WithNegStar V`, whose product
-involution is the BCR involution; see `isSemigroupGroupPD_iff_isPositiveDefinite`. -/
+It is the generic {name}`IsPositiveDefinite` on the product {lean}`ℝ≥0 × WithNegStar V`, whose
+product involution is the BCR involution; see {forward}`isSemigroupGroupPD_iff_isPositiveDefinite`.
+-/
 def IsSemigroupGroupPD (F : ℝ≥0 × V → ℂ) : Prop :=
   IsPositiveDefinite fun p : ℝ≥0 × WithNegStar V => F (p.1, WithNegStar.ofNegStar p.2)
 
 /-- Semigroup-group positive definiteness is positive definiteness on the involutive monoid
-`ℝ≥0 × WithNegStar V`, whose product involution is `(t, v) ↦ (t, -v)`. -/
+{lean}`ℝ≥0 × WithNegStar V`, whose product involution is $`(t, v) \mapsto (t, -v)`. -/
 theorem isSemigroupGroupPD_iff_isPositiveDefinite :
     IsSemigroupGroupPD F ↔
       IsPositiveDefinite fun p : ℝ≥0 × WithNegStar V => F (p.1, WithNegStar.ofNegStar p.2) :=
@@ -143,15 +153,15 @@ theorem isSemigroupGroupPD_iff :
 namespace IsSemigroupGroupPD
 
 /-- Positive-definiteness holds for arbitrary finite BCR families: for every finite family of
-scalars `c` and points `p`, the quadratic form
-`∑ i, ∑ j, c i * conj (c j) * F ((p i).1 + (p j).1, (p i).2 - (p j).2)` is nonnegative. -/
+scalars {lean}`c` and points {lean}`p`, the quadratic form
+{lean}`∑ i, ∑ j, c i * conj (c j) * F ((p i).1 + (p j).1, (p i).2 - (p j).2)` is nonnegative. -/
 theorem sum_nonneg (hF : IsSemigroupGroupPD F) {ι : Type*} [Fintype ι]
     (c : ι → ℂ) (p : ι → ℝ≥0 × V) :
     0 ≤ ∑ i, ∑ j, c i * conj (c j) *
       F ((p i).1 + (p j).1, (p i).2 - (p j).2) :=
   (isSemigroupGroupPD_iff.mp hF).2 c p
 
-/-- The `2 × 2` BCR Hermitian sub-form at two points. -/
+/-- The $`2 \times 2` BCR Hermitian sub-form at two points. -/
 theorem quadForm_two_nonneg (hF : IsSemigroupGroupPD F) (p q : ℝ≥0 × V) (c₀ c₁ : ℂ) :
     0 ≤ c₀ * conj c₀ * F (p.1 + p.1, p.2 - p.2)
       + c₀ * conj c₁ * F (p.1 + q.1, p.2 - q.2)
@@ -162,30 +172,30 @@ theorem quadForm_two_nonneg (hF : IsSemigroupGroupPD F) (p q : ℝ≥0 × V) (c�
       (p.1, WithNegStar.toNegStar p.2) (q.1, WithNegStar.toNegStar q.2) c₀ c₁
 
 /-- A semigroup-group positive-definite function is conjugate symmetric for the BCR kernel:
-`conj (F (t + u, v - w)) = F (u + t, w - v)`. -/
+$`\operatorname{conj}(F(t + u, v - w)) = F(u + t, w - v)`. -/
 @[simp]
 theorem conj_symm (hF : IsSemigroupGroupPD F) (p q : ℝ≥0 × V) :
     conj (F (p.1 + q.1, p.2 - q.2)) = F (q.1 + p.1, q.2 - p.2) := by
   simpa only [starRingEnd_apply] using hF.posSemidef.isHermitian.apply q p
 
-/-- Values of a semigroup-group positive-definite function on the time diagonal `(t + t, 0)` are
+/-- Values of a semigroup-group positive-definite function on the time diagonal $`(t + t, 0)` are
 real and nonnegative. -/
 theorem diagonal_nonneg (hF : IsSemigroupGroupPD F) (t : ℝ≥0) : 0 ≤ F (t + t, 0) := by
   simpa using hF.posSemidef.diag_nonneg (i := (t, 0))
 
-/-- Values of a semigroup-group positive-definite function on the time diagonal `(t + t, 0)` have
+/-- Values of a semigroup-group positive-definite function on the time diagonal $`(t + t, 0)` have
 zero imaginary part. -/
 @[simp]
 theorem diagonal_im (hF : IsSemigroupGroupPD F) (t : ℝ≥0) : (F (t + t, 0)).im = 0 :=
   ((Complex.nonneg_iff.mp (hF.diagonal_nonneg t)).2).symm
 
 /-- The real part of a semigroup-group positive-definite function on the time diagonal
-`(t + t, 0)` is nonnegative. -/
+$`(t + t, 0)` is nonnegative. -/
 theorem diagonal_re_nonneg (hF : IsSemigroupGroupPD F) (t : ℝ≥0) :
     0 ≤ (F (t + t, 0)).re :=
   (Complex.nonneg_iff.mp (hF.diagonal_nonneg t)).1
 
-/-- A semigroup-group positive-definite function on the time diagonal `(t + t, 0)` is equal to
+/-- A semigroup-group positive-definite function on the time diagonal $`(t + t, 0)` is equal to
 its real part, viewed as a complex number. -/
 theorem diagonal_eq_ofReal_re (hF : IsSemigroupGroupPD F) (t : ℝ≥0) :
     F (t + t, 0) = ((F (t + t, 0)).re : ℂ) := by
@@ -193,23 +203,23 @@ theorem diagonal_eq_ofReal_re (hF : IsSemigroupGroupPD F) (t : ℝ≥0) :
   · simp
   · simpa using hF.diagonal_im t
 
-/-- The value of a semigroup-group positive-definite function at `(0, 0)` is real and
+/-- The value of a semigroup-group positive-definite function at $`(0, 0)` is real and
 nonnegative. -/
 theorem map_zero_nonneg (hF : IsSemigroupGroupPD F) : 0 ≤ F (0, 0) := by
   simpa using hF.diagonal_nonneg 0
 
-/-- The value of a semigroup-group positive-definite function at `(0, 0)` has zero imaginary
+/-- The value of a semigroup-group positive-definite function at $`(0, 0)` has zero imaginary
 part. -/
 @[simp]
 theorem map_zero_im (hF : IsSemigroupGroupPD F) : (F (0, 0)).im = 0 :=
   by simpa using hF.diagonal_im 0
 
-/-- The real part of the value of a semigroup-group positive-definite function at `(0, 0)` is
+/-- The real part of the value of a semigroup-group positive-definite function at $`(0, 0)` is
 nonnegative. -/
 theorem map_zero_re_nonneg (hF : IsSemigroupGroupPD F) : 0 ≤ (F (0, 0)).re :=
   by simpa using hF.diagonal_re_nonneg 0
 
-/-- The value at `(0, 0)` of a semigroup-group positive-definite function is equal to its real
+/-- The value at $`(0, 0)` of a semigroup-group positive-definite function is equal to its real
 part, viewed as a complex number. -/
 theorem map_zero_eq_ofReal_re (hF : IsSemigroupGroupPD F) : F (0, 0) = ((F (0, 0)).re : ℂ) := by
   simpa using hF.diagonal_eq_ofReal_re 0

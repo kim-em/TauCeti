@@ -11,6 +11,8 @@ import TauCeti.Topology.Connected.FiniteFamily
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Algebra.Polynomial.Taylor
 
+set_option doc.verso true
+
 /-!
 # Analytic real roots in reciprocal coordinates
 
@@ -32,7 +34,7 @@ bound and removes the artificial zero root after undoing normalization.
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Sections 2–3 (local delineability in reciprocal coordinates).
 -/
 
@@ -148,8 +150,8 @@ theorem exists_analyticOnNhd_ordered_roots_of_reflect
     apply (rootMultiplicity_pos hF.self_of_nhds.1).2
     exact hcover.self_of_nhds _ |>.2 ⟨e i, rfl⟩
 
-/-- Descend from translated reciprocal coordinates. The translation center `τ` is chosen
-away from the roots of the original fibers. Reflection uses a fixed bound `N`, allowing
+/-- Descend from translated reciprocal coordinates. The translation center {lean}`τ` is chosen
+away from the roots of the original fibers. Reflection uses a fixed bound {lean}`N`, allowing
 fiber degrees strictly below that bound. The finite roots of the original family form a
 strictly ordered analytic list with constant positive multiplicities on a neighborhood. -/
 theorem exists_analyticOnNhd_ordered_roots_of_reflect_comp_X_add_C {τ : ℝ}

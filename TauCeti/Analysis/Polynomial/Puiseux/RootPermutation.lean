@@ -13,20 +13,22 @@ import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Topology.Covering.PowerSubstitution
 
+set_option doc.verso true
+
 /-!
 # The conjugation permutation of power-substituted root labels
 
-Let `F` be a family of complex polynomials over `U × ball 0 R` whose coefficients respect a
-parameter involution `τ` together with complex conjugation of the disc coordinate, and whose
-leading coefficient does not vanish off the hyperplane `t = 0`. After the power substitution
-`t = s ^ n`, a complete distinct labelling of the roots by continuous functions on the punctured
-product `U × (ball 0 R' \ {0})` is permuted by conjugation according to one unique involutive
-permutation of the labels.
+Let $`F` be a family of complex polynomials over $`U \times \operatorname{ball}(0, R)` whose
+coefficients respect a parameter involution $`\tau` together with complex conjugation of the disc
+coordinate, and whose leading coefficient does not vanish off the hyperplane $`t = 0`. After the
+power substitution $`t = s^n`, a complete distinct labelling of the roots by continuous functions on
+the punctured product $`U \times (\operatorname{ball}(0, R') \setminus \{0\})` is permuted by
+conjugation according to one unique involutive permutation of the labels.
 
-This specialises `TauCeti.existsUnique_root_conj_perm_of_subset_closure`: the punctured product
-is connected when `U` is, so a single permutation serves at every parameter. The labels only need
-to be continuous; the base `U` only needs to be connected, not simply connected. The nonmonic
-and Laurent Puiseux constructions and the root-difference symmetry apply it to the analytic
+This specialises {name}`TauCeti.existsUnique_root_conj_perm_of_subset_closure`: the punctured
+product is connected when $`U` is, so a single permutation serves at every parameter. The labels
+only need to be continuous; the base $`U` only needs to be connected, not simply connected. The
+nonmonic and Laurent Puiseux constructions and the root-difference symmetry apply it to the analytic
 labels they build.
 -/
 

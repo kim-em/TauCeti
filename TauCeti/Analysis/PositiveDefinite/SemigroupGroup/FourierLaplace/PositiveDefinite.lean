@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Transform
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive definiteness of Laplace--Fourier transforms
 
-A finite positive measure on `ℝ≥0 × V` has a bounded, continuous, semigroup-group
+A finite positive measure on $`\mathbb{R}\ge0 \times V` has a bounded, continuous, semigroup-group
 positive-definite Laplace--Fourier transform.  This is the easy direction of the
 Berg--Christensen--Ressel representation theorem: each point of the measure supplies the
 positive-definite atom
 
-`(t, a) ↦ exp (-t p) * exp (-2πi⟪a, q⟫)`,
+$`(t, a) \mapsto \exp(-t p) \cdot \exp(-2\pi i \langle a, q \rangle)`,
 
 and integration preserves its finite quadratic-form inequalities.  Continuity follows from
 dominated convergence, since every atom has norm at most one.
@@ -26,17 +29,17 @@ measure-to-function direction.
 
 ## Main declarations
 
-* `TauCeti.norm_laplaceFourierTransform_le`: the transform is bounded by the total mass.
-* `TauCeti.continuous_laplaceFourierTransform`: a finite measure's transform is continuous.
-* `TauCeti.isSemigroupGroupPD_laplaceFourierTransform`: a finite measure's transform is
+* {forward}`TauCeti.norm_laplaceFourierTransform_le`: the transform is bounded by the total mass.
+* {forward}`TauCeti.continuous_laplaceFourierTransform`: a finite measure's transform is continuous.
+* {forward}`TauCeti.isSemigroupGroupPD_laplaceFourierTransform`: a finite measure's transform is
   semigroup-group positive definite.
-* `TauCeti.RepresentsLaplaceFourier.isSemigroupGroupPD` and
-  `TauCeti.RepresentsLaplaceFourier.continuous`: every represented function inherits the two
-  structural properties.
+* {forward}`TauCeti.RepresentsLaplaceFourier.isSemigroupGroupPD` and
+  {forward}`TauCeti.RepresentsLaplaceFourier.continuous`: every represented function inherits the
+  two structural properties.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Theorem 4.1.13.
 -/
 
@@ -172,7 +175,8 @@ theorem continuous (h : RepresentsLaplaceFourier μ F) : Continuous F := by
   exact continuous_laplaceFourierTransform μ
 
 omit [OpensMeasurableSpace V] in
-/-- A function represented by `μ` is uniformly bounded in norm by the total mass of `μ`. -/
+/-- A function represented by {lean}`μ` is uniformly bounded in norm by the total mass of {lean}`μ`.
+-/
 theorem norm_le_mass (h : RepresentsLaplaceFourier μ F) (x : ℝ≥0 × V) :
     ‖F x‖ ≤ μ.real Set.univ := by
   let _ : IsFiniteMeasure μ := h.isFiniteMeasure

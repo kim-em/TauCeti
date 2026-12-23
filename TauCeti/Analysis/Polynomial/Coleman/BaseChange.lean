@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Polynomial.Coleman.Entire
 
+set_option doc.verso true
+
 /-!
 # Coefficient base change for the entire Coleman transform
 
@@ -21,7 +23,7 @@ on that ring.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A3.
 -/
 
@@ -33,7 +35,7 @@ variable {R S : Type*} [NormedCommRing R] [CompleteSpace R] [NormOneClass R]
   [IsUltrametricDist R] [NormedCommRing S] {B F : R⟦X⟧}
 
 /-- The entire Coleman transform commutes with continuous coefficient homomorphisms.
-A bounded coefficient homomorphism is continuous by `AddMonoidHomClass.continuous_of_bound`.
+A bounded coefficient homomorphism is continuous by {name}`AddMonoidHomClass.continuous_of_bound`.
 No completeness or ultrametric hypothesis on the target ring is needed for this identity. -/
 @[simp]
 theorem map_colemanDEntire (hB : B.IsEntire) (hF : F.IsEntire)

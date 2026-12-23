@@ -10,75 +10,90 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.Classical
 public import TauCeti.Analysis.Pseudodifferential.Composition.FrameChange
 import TauCeti.Analysis.Calculus.FDeriv.SumSq
 import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compressions of a quantization by spatial cutoffs
 
-For smooth real functions `φ` and `ψ` on `ℝⁿ`, with `ψ` compactly supported, the operator
-`u ↦ φ · Op(a) (ψ u)` is again a quantization: it is `Op(φ (a # ψ))`, where `a # ψ` is the
-composition symbol of `Op(a) ∘ Op(ψ)` (`TauCeti.Symbol.sharp`). This file calls `φ (a # ψ)` the
-*compression* `TauCeti.Symbol.compress` of `a` by the cutoffs `φ` and `ψ`; it is the frame change
-`TauCeti.Symbol.frameChange` by the scalar operators `φ id` and `ψ id`, from which it inherits its
-linearity, its quantization, its expansion and its locality modulo smoothing symbols.
-Compressions are the building blocks for patching local quantizations: with charts and cutoffs, a
-global operator is assembled as a locally finite sum of compressions. There are two standard ways
-to do this. This file treats both in a single chart, for finite sums of cutoffs `ψᵢ` (or `χᵢ`) with
-compact support whose partition identity holds on a set `U` outside which `a` vanishes.
+For smooth real functions $`\varphi` and $`\psi` on $`\mathbb{R}^n`, with $`\psi` compactly
+supported, the operator $`u \mapsto \varphi \cdot \operatorname{Op}(a) (\psi u)` is again a
+quantization: it is $`\operatorname{Op}(\varphi (a \# \psi))`, where $`a \# \psi` is the composition
+symbol of $`\operatorname{Op}(a) \circ \operatorname{Op}(\psi)` ({name}`TauCeti.Symbol.sharp`). This
+file calls $`\varphi (a \# \psi)` the _compression_ {forward}`TauCeti.Symbol.compress` of $`a` by
+the cutoffs $`\varphi` and $`\psi`; it is the frame change {name}`TauCeti.Symbol.frameChange` by the
+scalar operators $`\varphi id` and $`\psi id`, from which it inherits its linearity, its
+quantization, its expansion and its locality modulo smoothing symbols. Compressions are the building
+blocks for patching local quantizations: with charts and cutoffs, a global operator is assembled as
+a locally finite sum of compressions. There are two standard ways to do this. This file treats both
+in a single chart, for finite sums of cutoffs $`\psi_i` (or $`\chi_i`) with compact support whose
+partition identity holds on a set $`U` outside which $`a` vanishes.
 
-* **Ordinary partitions.** For `∑ᵢ φᵢ = 1` on `U` and cutoffs `ψᵢ` equal to `1` near the points
-  where `φᵢ ≠ 0`, the symbol `∑ᵢ φᵢ (a # ψᵢ)` is `a` up to a smoothing symbol
-  (`TauCeti.Symbol.isSmoothing_sum_compress_sub`), so the operator `∑ᵢ φᵢ Op(a) ψᵢ` differs from
-  `Op(a)` by the quantization of a smoothing symbol
-  (`TauCeti.Symbol.exists_isSmoothing_sum_smul_quantizeSchwartzValue_eq`). The sum is not
-  symmetric: its formal adjoint is `∑ᵢ ψᵢ Op(a*) φᵢ`.
-* **Square partitions.** For `∑ᵢ χᵢ² = 1` on `U`, the symmetric sum `∑ᵢ χᵢ Op(a) χᵢ` is formally
-  self-adjoint whenever `Op(a)` is: for `a` with compact spatial support between Hilbert spaces and
-  compactly supported cutoffs, the formal adjoint of a single compression `φ Op(a) ψ` is
-  `ψ Op(a*) φ` (`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_compress`). Its symbol is `a`
-  up to a symbol of order `m - 2` (`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub`): the
-  composition expansion gives `χᵢ (a # χᵢ) = χᵢ² a - i ∑ₖ χᵢ ∂ₖχᵢ ∂_{ξₖ} a` modulo order `m - 2`
-  (`TauCeti.Symbol.exists_coefficient_compress_eq`), and the terms of order `m - 1` cancel in the
-  sum because `∑ᵢ χᵢ ∂ₖχᵢ = ½ ∂ₖ (∑ᵢ χᵢ²) = 0`. In general the error of order `m - 2` is not
-  smoothing: on `ℝ`, where `∑ᵢ χᵢ² = 1` the identities `∑ᵢ χᵢ χᵢ' = 0` and
-  `∑ᵢ χᵢ χᵢ'' = -∑ᵢ (χᵢ')²` give `∑ᵢ χᵢ D² χᵢ = D² + ∑ᵢ (χᵢ')²` for `D = -i ∂`.
+* *Ordinary partitions.* For $`\sum_i \varphi_i = 1` on $`U` and cutoffs $`\psi_i` equal to $`1`
+  near the points where $`\varphi_i \ne 0`, the symbol $`\sum_i \varphi_i (a \# \psi_i)` is $`a` up
+  to a smoothing symbol ({forward}`TauCeti.Symbol.isSmoothing_sum_compress_sub`), so the operator
+  $`\sum_i \varphi_i \operatorname{Op}(a) \psi_i` differs from $`\operatorname{Op}(a)` by the
+  quantization of a smoothing symbol
+  ({forward}`TauCeti.Symbol.exists_isSmoothing_sum_smul_quantizeSchwartzValue_eq`). The sum is not
+  symmetric: its formal adjoint is $`\sum_i \psi_i \operatorname{Op}(a^*) \varphi_i`.
+* *Square partitions.* For $`\sum_i \chi_i^2 = 1` on $`U`, the symmetric sum
+  $`\sum_i \chi_i \operatorname{Op}(a) \chi_i` is formally self-adjoint whenever
+  $`\operatorname{Op}(a)` is: for $`a` with compact spatial support between Hilbert spaces and
+  compactly supported cutoffs, the formal adjoint of a single compression
+  $`\varphi \operatorname{Op}(a) \psi` is $`\psi \operatorname{Op}(a^*) \varphi`
+  ({forward}`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_compress`). Its symbol is $`a` up
+  to a symbol of order $`m - 2` ({forward}`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub`):
+  the composition expansion gives
+  $`\chi_i (a \# \chi_i) = \chi_i^2 a - i \sum_k \chi_i \partial_k\chi_i \partial_{\xi_k} a` modulo
+  order $`m - 2` ({forward}`TauCeti.Symbol.exists_coefficient_compress_eq`), and the terms of order
+  $`m - 1` cancel in the sum because
+  $`\sum_i \chi_i \partial_k\chi_i = \frac{1}{2} \partial_k \left(\sum_i \chi_i^2\right) = 0`. In
+  general the error of order $`m - 2` is not smoothing: on $`\mathbb{R}`, where
+  $`\sum_i \chi_i^2 = 1` the identities $`\sum_i \chi_i \chi_i' = 0` and
+  $`\sum_i \chi_i \chi_i'' = -\sum_i (\chi_i')^2` give
+  $`\sum_i \chi_i D^2 \chi_i = D^2 + \sum_i (\chi_i')^2` for $`D = -i \partial`.
 
-So the symbols `∑ᵢ χᵢ (a # χᵢ)` and `∑ⱼ φⱼ (a # ψⱼ)` of the symmetric and the ordinary
-constructions differ by a symbol of order `m - 2`
-(`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub_sum_compress`). Smooth square partitions of
-unity on manifolds are `SmoothPartitionOfUnity.sqrtNormalized`.
+So the symbols $`\sum_i \chi_i (a \# \chi_i)` and $`\sum_j \varphi_j (a \# \psi_j)` of the symmetric
+and the ordinary constructions differ by a symbol of order $`m - 2`
+({forward}`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub_sum_compress`). Smooth square
+partitions of unity on manifolds are
+{name (scope := "TauCeti.Geometry.Manifold.PartitionOfUnity.Square")}`SmoothPartitionOfUnity.sqrtNormalized`.
 
 ## Main declarations
 
-* `TauCeti.Symbol.compress a φ ψ`: the symbol `φ (a # ψ)` of `u ↦ φ · Op(a) (ψ u)`, with
-  `TauCeti.Symbol.quantizeSchwartzValue_compress`.
-* `TauCeti.Symbol.exists_coefficient_compress_eq`: its expansion to second order.
-* `TauCeti.Symbol.exists_isSmoothing_coefficient_compress_eq`,
-  `TauCeti.Symbol.isSmoothing_compress_of_eventuallyEq_zero`: if `ψ = 1` (resp. `ψ = 0`) near the
-  points where `φ ≠ 0`, the compression is `φ a` (resp. `0`) modulo smoothing symbols.
-* `TauCeti.Symbol.isSmoothing_compress_sub_compress`: the compression only depends on the germs of
-  `ψ` at the points where `φ ≠ 0`, modulo smoothing symbols.
-* `TauCeti.Symbol.isSmoothing_sum_compress_sub`: ordinary partitions reproduce `a` modulo smoothing
-  symbols, and `TauCeti.Symbol.exists_isSmoothing_sum_smul_quantizeSchwartzValue_eq` for the
-  operators.
-* `TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub`: square partitions reproduce `a` modulo
-  symbols of order `m - 2`, and `TauCeti.Symbol.exists_sum_smul_quantizeSchwartzValue_eq` for the
-  operators.
-* `TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub_sum_compress`: the symbols of the symmetric
-  and the ordinary constructions differ by a symbol of order `m - 2`.
-* `TauCeti.Symbol.integral_inner_quantizeSchwartzValue_compress`: for `a` with compact spatial
-  support and compactly supported cutoffs, the formal adjoint of the compression of `a` by `φ` and
-  `ψ` is the compression of the adjoint symbol by `ψ` and `φ`.
-* `TauCeti.ClassicalSymbol.coefficient_principal_eq_of_coefficient_eq_compress_add`: a classical
-  symbol with the coefficient `φ (c # φ) + d`, for `φ = 1` near `y` and `d` of lower order, has
-  the principal symbol of `c` at `y`.
-* `TauCeti.ClassicalSymbol.coefficient_eq_compress_add_of_sharpCommutator`: the symbol of
-  `u ↦ φ Op(a # b - b # a) (φ u) + Op(d) u` is the compression by `φ` and `φ` of the commutator
-  symbol of `a` and `b`, plus `d`.
+* {forward_lean}`TauCeti.Symbol.compress a φ ψ`: the symbol $`\varphi (a \# \psi)` of
+  $`u \mapsto \varphi \cdot \operatorname{Op}(a) (\psi u)`, with
+  {forward}`TauCeti.Symbol.quantizeSchwartzValue_compress`.
+* {forward}`TauCeti.Symbol.exists_coefficient_compress_eq`: its expansion to second order.
+* {forward}`TauCeti.Symbol.exists_isSmoothing_coefficient_compress_eq`,
+  {forward}`TauCeti.Symbol.isSmoothing_compress_of_eventuallyEq_zero`: if $`\psi = 1` (resp.
+  $`\psi = 0`) near the points where $`\varphi \ne 0`, the compression is $`\varphi a` (resp. $`0`)
+  modulo smoothing symbols.
+* {forward}`TauCeti.Symbol.isSmoothing_compress_sub_compress`: the compression only depends on the
+  germs of $`\psi` at the points where $`\varphi \ne 0`, modulo smoothing symbols.
+* {forward}`TauCeti.Symbol.isSmoothing_sum_compress_sub`: ordinary partitions reproduce $`a` modulo
+  smoothing symbols, and
+  {forward}`TauCeti.Symbol.exists_isSmoothing_sum_smul_quantizeSchwartzValue_eq` for the operators.
+* {forward}`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub`: square partitions reproduce $`a`
+  modulo symbols of order $`m - 2`, and
+  {forward}`TauCeti.Symbol.exists_sum_smul_quantizeSchwartzValue_eq` for the operators.
+* {forward}`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub_sum_compress`: the symbols of the
+  symmetric and the ordinary constructions differ by a symbol of order $`m - 2`.
+* {forward}`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_compress`: for $`a` with compact
+  spatial support and compactly supported cutoffs, the formal adjoint of the compression of $`a` by
+  $`\varphi` and $`\psi` is the compression of the adjoint symbol by $`\psi` and $`\varphi`.
+* {forward}`TauCeti.ClassicalSymbol.coefficient_principal_eq_of_coefficient_eq_compress_add`: a
+  classical symbol with the coefficient $`\varphi (c \# \varphi) + d`, for $`\varphi = 1` near $`y`
+  and $`d` of lower order, has the principal symbol of $`c` at $`y`.
+* {forward}`TauCeti.ClassicalSymbol.coefficient_eq_compress_add_of_sharpCommutator`: the symbol of
+  $`u \mapsto \varphi \operatorname{Op}(a \# b - b \# a) (\varphi u) + \operatorname{Op}(d) u` is
+  the compression by $`\varphi` and $`\varphi` of the commutator symbol of $`a` and $`b`, plus $`d`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.5)–(2.7).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.5)–(2.7).
 -/
 
 public section
@@ -101,10 +116,12 @@ section Compress
 
 variable {φ ψ : CoordinateSpace n → ℝ}
 
-/-- The **compression** of a symbol `a` of order `m` by smooth real cutoffs `φ` and `ψ`, with `ψ`
-compactly supported: the symbol `φ(x) (a # ψ)(x, ξ)` of order `m`, whose quantization is
-`u ↦ φ · Op(a) (ψ u)` (`TauCeti.Symbol.quantizeSchwartzValue_compress`). It is the frame change
-(`TauCeti.Symbol.frameChange`) by the scalar multiples `φ id` and `ψ id` of the identity. -/
+/-- The *compression* of a symbol {lean}`a` of order {lean}`m` by smooth real cutoffs {lean}`φ` and
+{lean}`ψ`, with {lean}`ψ` compactly supported: the symbol $`\varphi(x) (a \# \psi)(x, \xi)` of order
+{lean}`m`, whose quantization is $`u \mapsto \varphi \cdot \operatorname{Op}(a) (\psi u)`
+({forward}`TauCeti.Symbol.quantizeSchwartzValue_compress`). It is the frame change
+({name}`TauCeti.Symbol.frameChange`) by the scalar multiples $`\varphi id` and $`\psi id` of the
+identity. -/
 def compress (a : Symbol n V W m) (φ ψ : CoordinateSpace n → ℝ) (hφ : ContDiff ℝ ∞ φ)
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) : Symbol n V W m :=
   a.frameChange (fun x ↦ φ x • ContinuousLinearMap.id ℂ W)
@@ -113,7 +130,7 @@ def compress (a : Symbol n V W m) (φ ψ : CoordinateSpace n → ℝ) (hφ : Con
 
 variable {a : Symbol n V W m}
 
-/-- The coefficient of the compression `φ (a # ψ)`. -/
+/-- The coefficient of the compression $`\varphi (a \# \psi)`. -/
 @[simp]
 theorem coefficient_compress (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) (p : CoordinateSpace n × CoordinateSpace n) :
@@ -217,8 +234,8 @@ theorem IsSmoothing.compress (ha : a.IsSmoothing) (hφ : ContDiff ℝ ∞ φ) (h
     (hψc : HasCompactSupport ψ) : (a.compress φ ψ hφ hψ hψc).IsSmoothing :=
   ha.frameChange _ _ _
 
-/-- A germ condition on the cutoff `ψ` near the support of `φ` is the same condition on the
-transition map `ψ id` near the support of `φ id`. -/
+/-- A germ condition on the cutoff {lean}`ψ` near the support of {lean}`φ` is the same condition on
+the transition map $`\psi id` near the support of $`\varphi id`. -/
 private theorem eventuallyEq_smul_id {g : CoordinateSpace n → ℝ}
     (h : ∀ x ∈ Function.support φ, ψ =ᶠ[𝓝 x] g) :
     ∀ x ∈ Function.support fun x ↦ φ x • ContinuousLinearMap.id ℂ W,
@@ -228,12 +245,12 @@ private theorem eventuallyEq_smul_id {g : CoordinateSpace n → ℝ}
 
 variable [CompleteSpace V] [CompleteSpace W]
 
-/-- **The compression to second order.** The compression of a symbol `a` of order `m` by the
-cutoffs `φ` and `ψ` is
+/-- *The compression to second order.* The compression of a symbol {lean}`a` of order {lean}`m` by
+the cutoffs {lean}`φ` and {lean}`ψ` is
 
-`φ (a # ψ) = φ ψ a - i ∑ₖ φ ∂ₖψ ∂_{ξₖ} a`
+$`\varphi (a \# \psi) = \varphi \psi a - i \sum_k \varphi \partial_k\psi \partial_{\xi_k} a`
 
-up to a symbol of order `m - 2`. -/
+up to a symbol of order $`m - 2`. -/
 theorem exists_coefficient_compress_eq (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) :
     ∃ r : Symbol n V W (m - 2), ∀ x ξ, (a.compress φ ψ hφ hψ hψc).coefficient (x, ξ) =
@@ -254,9 +271,9 @@ theorem exists_coefficient_compress_eq (hφ : ContDiff ℝ ∞ φ) (hψ : ContDi
     ContinuousLinearMap.id_comp, ContinuousLinearMap.comp_id, smul_smul, Finset.smul_sum,
     mul_comm _ (φ x)]
 
-/-- **Compressions by a cutoff equal to `1` near the support of the left one.** If `ψ = 1` near
-every point where `φ ≠ 0`, the compression `φ (a # ψ)` is the product `φ a` up to a smoothing
-symbol. -/
+/-- *Compressions by a cutoff equal to $`1` near the support of the left one.* If $`\psi = 1` near
+every point where $`\varphi \ne 0`, the compression $`\varphi (a \# \psi)` is the product
+$`\varphi a` up to a smoothing symbol. -/
 theorem exists_isSmoothing_coefficient_compress_eq (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) (hψφ : ∀ x ∈ Function.support φ, ψ =ᶠ[𝓝 x] fun _ ↦ 1) :
     ∃ r : Symbol n V W m, r.IsSmoothing ∧ ∀ x ξ,
@@ -269,16 +286,16 @@ theorem exists_isSmoothing_coefficient_compress_eq (hφ : ContDiff ℝ ∞ φ) (
       simpa using eventuallyEq_smul_id (V := V) (W := W) hψφ x hx
   exact ⟨r, hr, fun x ξ ↦ by simpa [compress] using h x ξ⟩
 
-/-- **Compressions by a cutoff vanishing near the support of the left one.** If `ψ = 0` near every
-point where `φ ≠ 0`, the compression `φ (a # ψ)` is smoothing. -/
+/-- *Compressions by a cutoff vanishing near the support of the left one.* If $`\psi = 0` near every
+point where $`\varphi \ne 0`, the compression $`\varphi (a \# \psi)` is smoothing. -/
 theorem isSmoothing_compress_of_eventuallyEq_zero (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) (hψφ : ∀ x ∈ Function.support φ, ψ =ᶠ[𝓝 x] 0) :
     (a.compress φ ψ hφ hψ hψc).IsSmoothing :=
   isSmoothing_frameChange_of_eventuallyEq_zero _ _ _ fun x hx ↦ by
     simpa [Pi.zero_def] using eventuallyEq_smul_id (V := V) (W := W) hψφ x hx
 
-/-- **The quantization of a compression** is the compressed quantization:
-`Op(φ (a # ψ)) u = φ · Op(a) (ψ u)`. -/
+/-- *The quantization of a compression* is the compressed quantization:
+$`\operatorname{Op}(\varphi (a \# \psi)) u = \varphi \cdot \operatorname{Op}(a) (\psi u)`. -/
 theorem quantizeSchwartzValue_compress (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (a.compress φ ψ hφ hψ hψc).coefficient u x =
@@ -287,18 +304,20 @@ theorem quantizeSchwartzValue_compress (hφ : ContDiff ℝ ∞ φ) (hψ : ContDi
     fun y ↦ by simp [SchwartzMap.smulLeftCLM_apply_apply (hψc.hasTemperateGrowth hψ)]]
   simp
 
-/-- **Independence of the input cutoff.** If `ψ` and `ψ'` agree near every point where `φ ≠ 0`,
-the compressions of `a` by `φ, ψ` and by `φ, ψ'` differ by a smoothing symbol. -/
+/-- *Independence of the input cutoff.* If {lean}`ψ` and {lean}`ψ'` agree near every point where
+$`\varphi \ne 0`, the compressions of {lean}`a` by $`\varphi, \psi` and by $`\varphi, \psi'` differ
+by a smoothing symbol. -/
 theorem isSmoothing_compress_sub_compress {ψ' : CoordinateSpace n → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ' : ContDiff ℝ ∞ ψ')
     (hψ'c : HasCompactSupport ψ') (hψψ' : ∀ x ∈ Function.support φ, ψ =ᶠ[𝓝 x] ψ') :
     (a.compress φ ψ hφ hψ hψc - a.compress φ ψ' hφ hψ' hψ'c).IsSmoothing :=
   isSmoothing_frameChange_sub_frameChange _ _ _ _ _ (eventuallyEq_smul_id hψψ')
 
-/-- **Ordinary partitions of unity reproduce a symbol modulo smoothing symbols.** Let `φᵢ` be
-finitely many smooth functions with `∑ᵢ φᵢ = 1` on a set `U` outside which `a` vanishes, and `ψᵢ`
-compactly supported smooth functions with `ψᵢ = 1` near every point where `φᵢ ≠ 0`. Then the
-symbol `∑ᵢ φᵢ (a # ψᵢ)` of `∑ᵢ φᵢ Op(a) ψᵢ` is `a` up to a smoothing symbol. -/
+/-- *Ordinary partitions of unity reproduce a symbol modulo smoothing symbols.* Let $`\varphi_i` be
+finitely many smooth functions with $`\sum_i \varphi_i = 1` on a set {lean}`U` outside which
+{lean}`a` vanishes, and $`\psi_i` compactly supported smooth functions with $`\psi_i = 1` near every
+point where $`\varphi_i \ne 0`. Then the symbol $`\sum_i \varphi_i (a \# \psi_i)` of
+$`\sum_i \varphi_i \operatorname{Op}(a) \psi_i` is {lean}`a` up to a smoothing symbol. -/
 theorem isSmoothing_sum_compress_sub {ι : Type*} {s : Finset ι} {φ ψ : ι → CoordinateSpace n → ℝ}
     (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) (hψ : ∀ i, ContDiff ℝ ∞ (ψ i))
     (hψc : ∀ i, HasCompactSupport (ψ i))
@@ -326,9 +345,10 @@ theorem isSmoothing_sum_compress_sub {ι : Type*} {s : Finset ι} {φ ψ : ι �
   exact Finset.sum_induction _ IsSmoothing (fun _ _ ↦ IsSmoothing.add) isSmoothing_zero
     fun i _ ↦ (hr i i.property).1
 
-/-- **Ordinary partitions of unity, for the operators.** Under the hypotheses of
-`TauCeti.Symbol.isSmoothing_sum_compress_sub`, `∑ᵢ φᵢ Op(a) (ψᵢ u) = Op(a) u + Op(r) u` for a
-smoothing symbol `r`. -/
+/-- *Ordinary partitions of unity, for the operators.* Under the hypotheses of
+{name}`TauCeti.Symbol.isSmoothing_sum_compress_sub`,
+$`\sum_i \varphi_i \operatorname{Op}(a) (\psi_i u) = \operatorname{Op}(a) u + \operatorname{Op}(r) u`
+for a smoothing symbol $`r`. -/
 theorem exists_isSmoothing_sum_smul_quantizeSchwartzValue_eq {ι : Type*} {s : Finset ι}
     {φ ψ : ι → CoordinateSpace n → ℝ} (hφ : ∀ i ∈ s, ContDiff ℝ ∞ (φ i))
     (hψ : ∀ i ∈ s, ContDiff ℝ ∞ (ψ i)) (hψc : ∀ i ∈ s, HasCompactSupport (ψ i))
@@ -348,11 +368,14 @@ theorem exists_isSmoothing_sum_smul_quantizeSchwartzValue_eq {ι : Type*} {s : F
     ← quantizeSchwartzValue_sum_left, ← quantizeSchwartzValue_coefficient_add, coefficient_sub,
     add_sub_cancel]
 
-/-- **Square partitions of unity reproduce a symbol modulo order `m - 2`.** Let `χᵢ` be finitely
-many compactly supported smooth real functions with `∑ᵢ χᵢ² = 1` on a set `U` outside which the
-symbol `a` of order `m` vanishes. Then the symbol `∑ᵢ χᵢ (a # χᵢ)` of the symmetric sum
-`∑ᵢ χᵢ Op(a) χᵢ` is `a` up to a symbol of order `m - 2`. The terms of order `m - 1` cancel: on the
-interior of `U`, `∑ᵢ χᵢ ∂ₖχᵢ = ½ ∂ₖ (∑ᵢ χᵢ²) = 0`, and off it `a` vanishes by continuity. -/
+/-- *Square partitions of unity reproduce a symbol modulo order $`m - 2`.* Let $`\chi_i` be finitely
+many compactly supported smooth real functions with $`\sum_i \chi_i^2 = 1` on a set {lean}`U`
+outside which the symbol {lean}`a` of order {lean}`m` vanishes. Then the symbol
+$`\sum_i \chi_i (a \# \chi_i)` of the symmetric sum $`\sum_i \chi_i \operatorname{Op}(a) \chi_i` is
+{lean}`a` up to a symbol of order $`m - 2`. The terms of order $`m - 1` cancel: on the interior of
+{lean}`U`,
+$`\sum_i \chi_i \partial_k\chi_i = \frac{1}{2} \partial_k \left(\sum_i \chi_i^2\right) = 0`, and off
+it {lean}`a` vanishes by continuity. -/
 theorem exists_coefficient_eq_sum_compress_sub {ι : Type*} {s : Finset ι}
     {χ : ι → CoordinateSpace n → ℝ} (hχ : ∀ i, ContDiff ℝ ∞ (χ i))
     (hχc : ∀ i, HasCompactSupport (χ i)) {U : Set (CoordinateSpace n)}
@@ -390,9 +413,11 @@ theorem exists_coefficient_eq_sum_compress_sub {ι : Type*} {s : Finset ι}
   rw [Finset.sum_congr rfl fun i _ ↦ hr i x ξ, Finset.sum_add_distrib, Finset.sum_sub_distrib, h₀,
     h₁, sub_zero, add_sub_cancel_left]
 
-/-- **Square partitions of unity, for the operators.** Under the hypotheses of
-`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub`, there is a symbol `r` of order `m - 2`
-with `∑ᵢ χᵢ Op(a) (χᵢ u) = Op(a) u + Op(r) u` for every Schwartz function `u`. -/
+/-- *Square partitions of unity, for the operators.* Under the hypotheses of
+{name}`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub`, there is a symbol $`r` of order
+$`m - 2` with
+$`\sum_i \chi_i \operatorname{Op}(a) (\chi_i u) = \operatorname{Op}(a) u + \operatorname{Op}(r) u`
+for every Schwartz function $`u`. -/
 theorem exists_sum_smul_quantizeSchwartzValue_eq {ι : Type*} {s : Finset ι}
     {χ : ι → CoordinateSpace n → ℝ} (hχ : ∀ i ∈ s, ContDiff ℝ ∞ (χ i))
     (hχc : ∀ i ∈ s, HasCompactSupport (χ i)) {U : Set (CoordinateSpace n)}
@@ -410,11 +435,12 @@ theorem exists_sum_smul_quantizeSchwartzValue_eq {ι : Type*} {s : Finset ι}
     ← quantizeSchwartzValue_sum_left, ← quantizeSchwartzValue_coefficient_add, hr,
     add_sub_cancel]
 
-/-- **Symmetric and ordinary partitions.** For a square partition of unity `χᵢ` and an ordinary
-partition of unity `φⱼ` with cutoffs `ψⱼ`, as in
-`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub` and
-`TauCeti.Symbol.isSmoothing_sum_compress_sub`, the symbols `∑ᵢ χᵢ (a # χᵢ)` and `∑ⱼ φⱼ (a # ψⱼ)`
-of `∑ᵢ χᵢ Op(a) χᵢ` and `∑ⱼ φⱼ Op(a) ψⱼ` differ by a symbol of order `m - 2`. -/
+/-- *Symmetric and ordinary partitions.* For a square partition of unity $`\chi_i` and an ordinary
+partition of unity $`\varphi_j` with cutoffs $`\psi_j`, as in
+{name}`TauCeti.Symbol.exists_coefficient_eq_sum_compress_sub` and
+{name}`TauCeti.Symbol.isSmoothing_sum_compress_sub`, the symbols $`\sum_i \chi_i (a \# \chi_i)` and
+$`\sum_j \varphi_j (a \# \psi_j)` of $`\sum_i \chi_i \operatorname{Op}(a) \chi_i` and
+$`\sum_j \varphi_j \operatorname{Op}(a) \psi_j` differ by a symbol of order $`m - 2`. -/
 theorem exists_coefficient_eq_sum_compress_sub_sum_compress {ι κ : Type*} {s : Finset ι}
     {t : Finset κ} {χ : ι → CoordinateSpace n → ℝ} (hχ : ∀ i, ContDiff ℝ ∞ (χ i))
     (hχc : ∀ i, HasCompactSupport (χ i)) {φ ψ : κ → CoordinateSpace n → ℝ}
@@ -442,11 +468,13 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {a : Symbol n V W m}
   {φ ψ : CoordinateSpace n → ℝ}
 
-/-- **The formal adjoint of a compression.** For a symbol `a` with compact spatial support between
-complex Hilbert spaces, and compactly supported smooth real cutoffs `φ` and `ψ`, the formal adjoint
-of `u ↦ φ · Op(a) (ψ u)` is `v ↦ ψ · Op(a*) (φ v)`, where `a*` is the adjoint symbol
-(`TauCeti.Symbol.adjoint`). In particular the symmetric compression `χ Op(a) χ` of a formally
-self-adjoint quantization is formally self-adjoint. -/
+/-- *The formal adjoint of a compression.* For a symbol {lean}`a` with compact spatial support
+between complex Hilbert spaces, and compactly supported smooth real cutoffs {lean}`φ` and {lean}`ψ`,
+the formal adjoint of $`u \mapsto \varphi \cdot \operatorname{Op}(a) (\psi u)` is
+$`v \mapsto \psi \cdot \operatorname{Op}(a^*) (\varphi v)`, where $`a^*` is the adjoint symbol
+({name}`TauCeti.Symbol.adjoint`). In particular the symmetric compression
+$`\chi \operatorname{Op}(a) \chi` of a formally self-adjoint quantization is formally self-adjoint.
+-/
 theorem integral_inner_quantizeSchwartzValue_compress (ha : a.HasCompactSpatialSupport)
     (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) (u : 𝓢(CoordinateSpace n, V)) (v : 𝓢(CoordinateSpace n, W)) :
@@ -473,10 +501,11 @@ namespace ClassicalSymbol
 variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
 
-/-- **Compressing by a cutoff equal to one keeps the principal symbol.** Let `c` and `s` be
-classical symbols of order `m`, `φ` a compactly supported smooth real function with `φ = 1` near
-`y`, and `d` a symbol of order `m - 1`. If `s` has the coefficient `φ (c # φ) + d`, then `s` and
-`c` have the same principal symbol at `y`. -/
+/-- *Compressing by a cutoff equal to one keeps the principal symbol.* Let {lean}`c` and {lean}`s`
+be classical symbols of order {lean}`m`, {lean}`φ` a compactly supported smooth real function with
+$`\varphi = 1` near {lean}`y`, and {lean}`d` a symbol of order $`m - 1`. If {lean}`s` has the
+coefficient $`\varphi (c \# \varphi) + d`, then {lean}`s` and {lean}`c` have the same principal
+symbol at {lean}`y`. -/
 theorem coefficient_principal_eq_of_coefficient_eq_compress_add
     (c s : ClassicalSymbol n V W m) (d : Symbol n V W (m - 1))
     {φ : CoordinateSpace n → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
@@ -495,10 +524,11 @@ theorem coefficient_principal_eq_of_coefficient_eq_compress_add
   rw [hs, hr]
   simp [hφ1, hdφ, add_assoc]
 
-/-- **The coefficient of a compressed commutator.** Let `a` and `b` be classical symbols of
-compact spatial support and `c₀` the classical symbol of order `m' + m - 1` of their commutator
-`a # b - b # a`. If a classical symbol `s` quantizes to `u ↦ φ Op(a # b - b # a) (φ u) + Op(d) u`,
-then `s` has the coefficient `φ (c₀ # φ) + d`. -/
+/-- *The coefficient of a compressed commutator.* Let {lean}`a` and {lean}`b` be classical symbols
+of compact spatial support and {lean}`c₀` the classical symbol of order $`m' + m - 1` of their
+commutator $`a \# b - b \# a`. If a classical symbol {lean}`s` quantizes to
+$`u \mapsto \varphi \operatorname{Op}(a \# b - b \# a) (\varphi u) + \operatorname{Op}(d) u`, then
+{lean}`s` has the coefficient $`\varphi (c_0 \# \varphi) + d`. -/
 theorem coefficient_eq_compress_add_of_sharpCommutator {m m' : ℝ}
     {a : ClassicalSymbol n V V m'} {b : ClassicalSymbol n V V m}
     {ha : a.toSymbol.HasCompactSpatialSupport} {hb : b.toSymbol.HasCompactSpatialSupport}

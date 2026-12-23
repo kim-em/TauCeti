@@ -8,39 +8,43 @@ module
 public import TauCeti.Analysis.PositiveDefinite.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of positive-definite functions
 
 This file records the standard continuity upgrade for positive-definite functions on a seminormed
-additive group with the negation involution. A positive-definite function that is continuous at
-the origin is uniformly continuous. The file also records the local estimates
-`‖F x - F y‖² ≤ 2 F(0).re ((F 0).re - (F (x + star y)).re)` and
-`‖F x - F y‖² ≤ 2 F(0).re ‖F (x + star y) - F 0‖` at points satisfying
-`x + star x = 0` and `y + star y = 0`, together with their specializations to additive groups
-whose involution is negation.
+additive group with the negation involution. A positive-definite function that is continuous at the
+origin is uniformly continuous. The file also records the local estimates
+$`\|F(x) - F(y)\|^2 \le 2 \operatorname{Re} F(0) \left(\operatorname{Re} F(0) - \operatorname{Re} F(x + \operatorname{star}(y))\right)`
+and $`\|F(x) - F(y)\|^2 \le 2 \operatorname{Re} F(0) \, \|F(x + \operatorname{star}(y)) - F(0)\|` at
+points satisfying {forward_lean}`x + star x = 0` and {forward_lean}`y + star y = 0`, together with
+their specializations to additive groups whose involution is negation.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsPositiveDefinite`:
+In the namespace {name}`TauCeti.IsPositiveDefinite`:
 
-* `norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_star_eq_neg`:
+* {forward (full := TauCeti.IsPositiveDefinite.norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_star_eq_neg)}`norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_star_eq_neg`:
   the local real-part continuity estimate.
-* `norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_add_star_eq_zero`:
+* {forward (full := TauCeti.IsPositiveDefinite.norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_add_star_eq_zero)}`norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_add_star_eq_zero`:
   the monoid-level local real-part continuity estimate.
-* `norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_star_eq_neg`:
+* {forward (full := TauCeti.IsPositiveDefinite.norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_star_eq_neg)}`norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_star_eq_neg`:
   the local norm-valued continuity estimate.
-* `norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_add_star_eq_zero`:
+* {forward (full := TauCeti.IsPositiveDefinite.norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_add_star_eq_zero)}`norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_add_star_eq_zero`:
   the monoid-level local norm-valued continuity estimate.
-* `norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_forall_star_eq_neg` and
-  `norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_forall_star_eq_neg`:
+* {forward (full := TauCeti.IsPositiveDefinite.norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_forall_star_eq_neg)}`norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub_of_forall_star_eq_neg`
+  and
+  {forward (full := TauCeti.IsPositiveDefinite.norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_forall_star_eq_neg)}`norm_sub_sq_le_two_mul_map_zero_re_mul_norm_sub_of_forall_star_eq_neg`:
   specializations to a globally negating involution.
-* `uniformContinuous_of_continuousAt_zero_of_forall_star_eq_neg`:
-  continuity at `0` implies uniform continuity.
+* {forward (full := TauCeti.IsPositiveDefinite.uniformContinuous_of_continuousAt_zero_of_forall_star_eq_neg)}`uniformContinuous_of_continuousAt_zero_of_forall_star_eq_neg`:
+  continuity at $`0` implies uniform continuity.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
 -/
 

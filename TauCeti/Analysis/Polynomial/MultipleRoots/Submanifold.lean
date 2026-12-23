@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.MultipleRoots.Basic
 public import TauCeti.Analysis.Analytic.Submanifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Analytic roots on analytic submanifolds
 
@@ -20,7 +22,7 @@ This is the regularity step turning continuous delineations into analytic deline
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), 242–268 (analytic delineability).
 -/
 

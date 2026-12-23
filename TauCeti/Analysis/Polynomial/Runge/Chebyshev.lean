@@ -11,32 +11,38 @@ public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Roots
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ImaginaryAxis
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Nodal
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interpolation of Runge's function at the Chebyshev points
 
-The interpolant of Runge's function `f(x) = 1 / (1 + 25 x²)` at the `n + 1` Chebyshev points
-`chebyshevRoot (n + 1) i`, `i ≤ n`, is within `1 / sinh ((n + 1) arsinh (1 / 5))` of `f` on all of
-`[-1, 1]`. With `ρ = (1 + √26) / 5`, so that `arsinh (1 / 5) = log ρ`, the bound is
-`2 / (ρ ^ (n + 1) - ρ ^ (-(n + 1)))`, and the error decays geometrically with ratio `1 / ρ`. This
-is the convergent half of Runge's example: at equally spaced points the interpolants of the same
-function diverge near `±1`.
+The interpolant of Runge's function $`f(x) = 1 / (1 + 25 x^2)` at the $`n + 1` Chebyshev points
+{forward_lean (ns := TauCeti)}`chebyshevRoot (n + 1) i`, $`i \le n`, is within
+$`1 / \sinh((n + 1) \operatorname{arsinh}(1 / 5))` of $`f` on all of $`[-1, 1]`. With
+$`\rho = (1 + \sqrt{26}) / 5`, so that $`\operatorname{arsinh}(1 / 5) = \log \rho`, the bound is
+$`2 / (\rho^{n + 1} - \rho^{-(n + 1)})`, and the error decays geometrically with ratio $`1 / \rho`.
+This is the convergent half of Runge's example: at equally spaced points the interpolants of the
+same function diverge near $`\pm1`.
 
-The error at real nodes is at most `|ω(x)| / |ω(i / 5)|` for the node polynomial `ω`
-(`TauCeti.abs_rungeFunction_sub_eval_interpolate_le`). For the Chebyshev points
-`ω = T (n + 1) / 2 ⁿ`, so the quotient is `|T (n + 1) (x)| / |T (n + 1) (i / 5)|`. The numerator is
-at most `1` on `[-1, 1]`, and as `i / 5 = sinh (arsinh (1 / 5)) i`, the denominator is at least
-`sinh ((n + 1) arsinh (1 / 5))` (`Polynomial.Chebyshev.abs_sinh_mul_le_norm_T_complex_sinh_mul_I`).
+The error at real nodes is at most $`|\omega(x)| / |\omega(i / 5)|` for the node polynomial
+$`\omega` ({name}`TauCeti.abs_rungeFunction_sub_eval_interpolate_le`). For the Chebyshev points
+$`\omega = T_{n + 1} / 2^n`, so the quotient is $`|T_{n + 1}(x)| / |T_{n + 1}(i / 5)|`. The
+numerator is at most $`1` on $`[-1, 1]`, and as
+$`i / 5 = \operatorname{sinh}(\operatorname{arsinh}(1 / 5), i)`, the denominator is at least
+$`\sinh((n + 1) \operatorname{arsinh}(1 / 5))`
+({name}`Polynomial.Chebyshev.abs_sinh_mul_le_norm_T_complex_sinh_mul_I`).
 
 ## Main declarations
 
-* `TauCeti.abs_rungeFunction_sub_interpolate_chebyshevRoot_le`: on `[-1, 1]` the interpolant of
-  Runge's function at the `n + 1` Chebyshev points errs by at most
-  `1 / sinh ((n + 1) arsinh (1 / 5))`.
+* {forward}`TauCeti.abs_rungeFunction_sub_interpolate_chebyshevRoot_le`: on $`[-1, 1]` the
+  interpolant of Runge's function at the $`n + 1` Chebyshev points errs by at most
+  $`1 / \sinh((n + 1) \operatorname{arsinh}(1 / 5))`.
 
 ## References
 
-* C. Runge, *Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten*,
+* C. Runge, _Über empirische Funktionen und die Interpolation zwischen äquidistanten Ordinaten_,
   Z. Math. Phys. 46 (1901), 224–243.
 * L. N. Trefethen and J. A. C. Weideman, *Two results on polynomial interpolation in equally
   spaced points*, J. Approx. Theory 65 (1991), 247–260, p. 247 (Runge's phenomenon).
@@ -48,9 +54,11 @@ namespace TauCeti
 
 open Complex Polynomial Polynomial.Chebyshev
 
-/-- Convergence of Chebyshev interpolation for Runge's function: on `[-1, 1]` the interpolant of
-`rungeFunction` at the `n + 1` Chebyshev points `chebyshevRoot (n + 1) i`, `i ≤ n`, errs by at
-most `1 / sinh ((n + 1) arsinh (1 / 5))`, which tends to `0` geometrically. -/
+/-- Convergence of Chebyshev interpolation for Runge's function: on $`[-1, 1]` the interpolant of
+{name}`rungeFunction` at the $`n + 1` Chebyshev points {forward_lean}`chebyshevRoot (n + 1) i`,
+$`i \le n`, errs by at most $`1 / \sinh((n + 1) \operatorname{arsinh}(1 / 5))`, which tends to $`0`
+geometrically.
+-/
 theorem abs_rungeFunction_sub_interpolate_chebyshevRoot_le (n : ℕ) {x : ℝ}
     (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
     |rungeFunction x -

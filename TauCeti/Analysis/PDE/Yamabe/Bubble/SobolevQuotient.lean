@@ -22,7 +22,8 @@ $`a_n = 4 (n - 1) / (n - 2)`, $`p_n = 2 n / (n - 2)` and $`|S^n|` the area of th
 bubble with the round sphere:
 
 * $`\int U^{p_n} = |S^n|` for $`n \ne 2`, $`n > 0`;
-* $`a_n \int \|dU\|^2 = n (n - 1) |S^n|` for $`n > 2`, equivalently $`\int \|dU\|^2 = (n (n - 2) / 4) |S^n|`.
+* $`a_n \int \|dU\|^2 = n (n - 1) |S^n|` for $`n > 2`, equivalently
+  $`\int \|dU\|^2 = (n (n - 2) / 4) |S^n|`.
 
 Consequently, for $`n > 2`, the bubbles attain the constant $`Y(S^n) = n (n - 1) |S^n|^{2 / n}`
 ({name}`TauCeti.Yamabe.sphereYamabeConstant`) in the Sobolev quotient:
@@ -30,8 +31,8 @@ Consequently, for $`n > 2`, the bubbles attain the constant $`Y(S^n) = n (n - 1)
 $`a_n \int \|dU\|^2 = Y(S^n) \left(\int U^{p_n}\right)^{2 / p_n}`.
 
 This is the equality case of the sharp Euclidean Sobolev inequality
-$`a_n \int \|du\|^2 \ge Y(S^n) \left(\int |u|^{p_n}\right)^{2 / p_n}`; the inequality itself is not proved here. All three
-identities are independent of the scale $`t` and the centre $`b`.
+$`a_n \int \|du\|^2 \ge Y(S^n) \left(\int |u|^{p_n}\right)^{2 / p_n}`; the inequality itself is not
+proved here. All three identities are independent of the scale $`t` and the centre $`b`.
 
 ## Main declarations
 
@@ -124,8 +125,8 @@ theorem integral_norm_fderiv_bubble_sq_eq_roundSphereVolume
   linear_combination h
 
 /-- *The bubbles attain the Yamabe constant of the sphere*: in dimension $`n > 2`, for Lebesgue
-measure, $`a_n \int \|dU_{t,b}\|^2 = Y(S^n) \left(\int U_{t,b}^{p_n}\right)^{2 / p_n}`. This is the equality case of the
-sharp Euclidean Sobolev inequality. -/
+measure, $`a_n \int \|dU_{t,b}\|^2 = Y(S^n) \left(\int U_{t,b}^{p_n}\right)^{2 / p_n}`. This is the
+equality case of the sharp Euclidean Sobolev inequality. -/
 theorem conformalCoefficient_mul_integral_norm_fderiv_bubble_sq_eq_sphereYamabeConstant
     (hn : 2 < finrank ℝ E) {t : ℝ} (ht : 0 < t) (b : E) :
     conformalCoefficient (finrank ℝ E) * ∫ x, ‖fderiv ℝ (bubble t b) x‖ ^ 2 =

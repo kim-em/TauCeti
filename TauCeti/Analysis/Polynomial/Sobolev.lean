@@ -15,35 +15,42 @@ import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Polynomial.AtInfinity
 import TauCeti.Analysis.Sobolev.BesselPotential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sobolev regularity of rational functions of `1 + ‖P‖²`
+# Sobolev regularity of rational functions of $`1 + \|P\|^2`
 
-Let `P` be a complex polynomial of degree `m` and let `φ = (1 + ‖P‖²)⁻¹`. For polynomials `A`, `B`
-and `n : ℕ`, the function
+Let $`P` be a complex polynomial of degree $`m` and let $`\varphi = (1 + \|P\|^2)^{-1}`. For
+polynomials $`A`, $`B` and $`n : \mathbb{N}`, the function
 
-`z ↦ φ(z) ^ n conj (A z) B z`
+$`z \mapsto \varphi(z)^n \operatorname{conj}(A(z)) B(z)`
 
-(`Polynomial.conjMulDivOneAddNormSqPow P n A B`, that is `conj A B / (1 + ‖P‖²) ^ n`, smooth by
-`Polynomial.contDiff_conjMulDivOneAddNormSqPow`) decays at infinity like
-`‖z‖ ^ (deg A + deg B - 2 m n)`. Its directional derivatives are again of this form, with the decay
-improved by one power (`Polynomial.hasDerivAt_conjMulDivOneAddNormSqPow`): differentiating `φ ^ n`
-gives `-n φ ^ (n + 1) (conj P P' v + P conj P' conj v)`, and differentiating `A` or `B` lowers its
-degree. So if `deg A + deg B + 2 ≤ 2 m n`, so that the function is square integrable on the plane
-(`Polynomial.memLp_conjMulDivOneAddNormSqPow`), every derivative is square integrable as well, and
-the real part of the function lies in the Bessel-potential space `H^k(ℂ)` for every `k`
-(`Polynomial.re_mem_realSobolevFunctions_of_add_two_le`).
+({forward_lean}`Polynomial.conjMulDivOneAddNormSqPow P n A B`, that is
+$`\operatorname{conj}(A) B / (1 + \|P\|^2)^n`, smooth by
+{forward}`Polynomial.contDiff_conjMulDivOneAddNormSqPow`) decays at infinity like
+$`\|z\|^{\deg A + \deg B - 2 m n}`. Its directional derivatives are again of this form, with the
+decay improved by one power ({forward}`Polynomial.hasDerivAt_conjMulDivOneAddNormSqPow`):
+differentiating $`\varphi^n` gives
+$`-n \varphi^{n + 1} (\operatorname{conj}(P) P' v + P \operatorname{conj}(P') \operatorname{conj}(v))`,
+and differentiating $`A` or $`B` lowers its degree. So if $`\deg A + \deg B + 2 \le 2 m n`, so that
+the function is square integrable on the plane
+({forward}`Polynomial.memLp_conjMulDivOneAddNormSqPow`), every derivative is square integrable as
+well, and the real part of the function lies in the Bessel-potential space $`H^k(\mathbb{C})` for
+every $`k` ({forward}`Polynomial.re_mem_realSobolevFunctions_of_add_two_le`).
 
-In particular, for a nonconstant `P`, the defect `(1 + ‖P‖²)⁻¹` of the squared modulus
-`‖P‖² / (1 + ‖P‖²)` from `1` (`Polynomial.inv_one_add_norm_eval_sq_mem_realSobolevFunctions`) and,
-for every `P`, the density `‖P'‖² / (1 + ‖P‖²)²` of the pullback by `P` of the Fubini–Study area
-form (`Polynomial.norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_mem_realSobolevFunctions`)
-lie in every `H^s(ℂ)`. These are the coefficients of Taubes's reduced vortex equation for the zero
-divisor of `P`.
+In particular, for a nonconstant $`P`, the defect $`(1 + \|P\|^2)^{-1}` of the squared modulus
+$`\|P\|^2 / (1 + \|P\|^2)` from $`1`
+({forward}`Polynomial.inv_one_add_norm_eval_sq_mem_realSobolevFunctions`) and, for every $`P`, the
+density $`\|P'\|^2 / (1 + \|P\|^2)^2` of the pullback by $`P` of the Fubini–Study area form
+({forward}`Polynomial.norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_mem_realSobolevFunctions`)
+lie in every $`H^s(\mathbb{C})`. These are the coefficients of Taubes's reduced vortex equation for
+the zero divisor of $`P`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -58,8 +65,8 @@ open scoped ContDiff
 
 variable {P : ℂ[X]}
 
-/-- The function `z ↦ conj (A z) B z / (1 + ‖P z‖²) ^ n`, written `φ(z) ^ n conj (A z) B z` with
-`φ = (1 + ‖P‖²)⁻¹`. -/
+/-- The function $`z \mapsto \operatorname{conj}(A(z)) B(z) / (1 + \|P(z)\|^2)^n`, written
+$`\varphi(z)^n \operatorname{conj}(A(z)) B(z)` with $`\varphi = (1 + \|P\|^2)^{-1}`. -/
 def conjMulDivOneAddNormSqPow (P : ℂ[X]) (n : ℕ) (A B : ℂ[X]) (z : ℂ) : ℂ :=
   (((1 + ‖P.eval z‖ ^ 2)⁻¹ ^ n : ℝ) : ℂ) * (conj (A.eval z) * B.eval z)
 
@@ -68,7 +75,7 @@ theorem conjMulDivOneAddNormSqPow_apply (P : ℂ[X]) (n : ℕ) (A B : ℂ[X]) (z
       (((1 + ‖P.eval z‖ ^ 2)⁻¹ ^ n : ℝ) : ℂ) * (conj (A.eval z) * B.eval z) :=
   (rfl)
 
-/-- The function `φ ^ n conj A B` is smooth. -/
+/-- The function $`\varphi^n \operatorname{conj}(A) B` is smooth. -/
 theorem contDiff_conjMulDivOneAddNormSqPow (P : ℂ[X]) (n : ℕ) (A B : ℂ[X]) :
     ContDiff ℝ ∞ (conjMulDivOneAddNormSqPow P n A B) := by
   have heval (A : ℂ[X]) : ContDiff ℝ ∞ fun z ↦ A.eval z := by
@@ -79,8 +86,8 @@ theorem contDiff_conjMulDivOneAddNormSqPow (P : ℂ[X]) (n : ℕ) (A B : ℂ[X])
   exact (Complex.ofRealCLM.contDiff.comp hN).mul
     ((Complex.conjCLE.contDiff.comp (heval A)).mul (heval B))
 
-/-- The derivative of `φ ^ n conj A B` along the line `t ↦ z + t v` is again a sum of four
-functions of the same form. -/
+/-- The derivative of $`\varphi^n \operatorname{conj}(A) B` along the line $`t \mapsto z + t v` is
+again a sum of four functions of the same form. -/
 theorem hasDerivAt_conjMulDivOneAddNormSqPow (P : ℂ[X]) (n : ℕ) (A B : ℂ[X]) (z v : ℂ) :
     HasDerivAt (fun t : ℝ ↦ conjMulDivOneAddNormSqPow P n A B (z + t • v))
       (conjMulDivOneAddNormSqPow P (n + 1) (P * A) (C (-(n : ℂ) * v) * (derivative P * B)) z +
@@ -122,7 +129,7 @@ theorem hasDerivAt_conjMulDivOneAddNormSqPow (P : ℂ[X]) (n : ℕ) (A B : ℂ[X
   · simp only [div_eq_mul_inv, ← inv_pow, Nat.add_sub_cancel]
     ring
 
-/-- The directional derivatives of the real part of `φ ^ n conj A B`. -/
+/-- The directional derivatives of the real part of $`\varphi^n \operatorname{conj}(A) B`. -/
 private theorem fderiv_re_conjMulDivOneAddNormSqPow (P : ℂ[X]) (n : ℕ) (A B : ℂ[X]) (z v : ℂ) :
     fderiv ℝ (fun z ↦ (conjMulDivOneAddNormSqPow P n A B z).re) z v =
       (conjMulDivOneAddNormSqPow P (n + 1) (P * A) (C (-(n : ℂ) * v) * (derivative P * B)) z).re +
@@ -138,8 +145,8 @@ private theorem fderiv_re_conjMulDivOneAddNormSqPow (P : ℂ[X]) (n : ℕ) (A B 
   rw [hre, ContinuousLinearMap.comp_apply, Complex.reCLM_apply, hline]
   simp only [Complex.add_re]
 
-/-- The function `φ ^ n conj A B` is square integrable when `deg A + deg B + 2 ≤ 2 m n`, since
-its norm is `‖A‖ ‖B‖ / (1 + ‖P‖²) ^ n`. -/
+/-- The function $`\varphi^n \operatorname{conj}(A) B` is square integrable when
+$`\deg A + \deg B + 2 \le 2 m n`, since its norm is $`\|A\| \|B\| / (1 + \|P\|^2)^n`. -/
 theorem memLp_conjMulDivOneAddNormSqPow {n : ℕ} {A B : ℂ[X]}
     (h : A.natDegree + B.natDegree + 2 ≤ 2 * P.natDegree * n) :
     MemLp (conjMulDivOneAddNormSqPow P n A B) 2 := by
@@ -151,9 +158,10 @@ theorem memLp_conjMulDivOneAddNormSqPow {n : ℕ} {A B : ℂ[X]}
     Real.norm_eq_abs, abs_inv, abs_pow, hN, abs_div, abs_mul, abs_norm]
   rw [inv_pow, div_eq_inv_mul]
 
-/-- **Rational functions of `1 + ‖P‖²` lie in every Sobolev space.** Let `P`, `A`, `B` be complex
-polynomials and `n : ℕ` with `deg A + deg B + 2 ≤ 2 (deg P) n`. Then the real part of
-`conj (A z) B z / (1 + ‖P z‖²) ^ n` lies in `H^k(ℂ)` for every `k : ℕ`. -/
+/-- *Rational functions of $`1 + \|P\|^2` lie in every Sobolev space.* Let {lean}`P`, {lean}`A`,
+{lean}`B` be complex polynomials and $`n : \mathbb{N}` with $`\deg A + \deg B + 2 \le 2 (\deg P) n`.
+Then the real part of $`\operatorname{conj}(A(z)) B(z) / (1 + \|P(z)\|^2)^n` lies in
+$`H^k(\mathbb{C})` for every $`k : \mathbb{N}`. -/
 theorem re_mem_realSobolevFunctions_of_add_two_le {n : ℕ} {A B : ℂ[X]}
     (h : A.natDegree + B.natDegree + 2 ≤ 2 * P.natDegree * n) (k : ℕ) :
     (fun z ↦ ((((1 + ‖P.eval z‖ ^ 2)⁻¹ ^ n : ℝ) : ℂ) * (conj (A.eval z) * B.eval z)).re) ∈
@@ -192,8 +200,8 @@ theorem re_mem_realSobolevFunctions_of_add_two_le {n : ℕ} {A B : ℂ[X]}
     · have := natDegree_C_mul_le v (derivative B)
       omega
 
-/-- For a nonconstant complex polynomial `P`, the function `(1 + ‖P‖²)⁻¹` lies in `H^s(ℂ)` for
-every real `s`. -/
+/-- For a nonconstant complex polynomial {lean}`P`, the function $`(1 + \|P\|^2)^{-1}` lies in
+$`H^s(\mathbb{C})` for every real {lean}`s`. -/
 theorem inv_one_add_norm_eval_sq_mem_realSobolevFunctions (hm : 0 < P.natDegree) (s : ℝ) :
     (fun z ↦ (1 + ‖P.eval z‖ ^ 2)⁻¹) ∈ realSobolevFunctions ℂ s 2 := by
   have h := re_mem_realSobolevFunctions_of_add_two_le (P := P) (n := 1) (A := 1) (B := 1)
@@ -202,8 +210,8 @@ theorem inv_one_add_norm_eval_sq_mem_realSobolevFunctions (hm : 0 < P.natDegree)
   convert h using 2 with z
   simp only [eval_one, map_one, mul_one, pow_one, Complex.ofReal_re]
 
-/-- For every complex polynomial `P`, the function `‖P'‖² / (1 + ‖P‖²)²` lies in `H^s(ℂ)` for
-every real `s`. -/
+/-- For every complex polynomial {lean}`P`, the function $`\|P'\|^2 / (1 + \|P\|^2)^2` lies in
+$`H^s(\mathbb{C})` for every real {lean}`s`. -/
 theorem norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_mem_realSobolevFunctions (P : ℂ[X])
     (s : ℝ) :
     (fun z ↦ ‖P.derivative.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2) ∈

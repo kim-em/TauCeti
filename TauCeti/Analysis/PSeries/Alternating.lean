@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TauCeti.Analysis.PSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The alternating series of reciprocal squares
 
-The alternating series `∑_{n ≥ 0} (-1) ^ n / (n + 1) ^ 2` is absolutely summable, and its sum is
-`π ^ 2 / 12`. The proof starts from `TauCeti.hasSum_one_div_add_one_sq`: the terms
-`1 / (n + 1) ^ 2` have the sum `π ^ 2 / 6`. The odd indices `n` contribute `1 / (n + 1) ^ 2`
-with `n + 1` even, so their sum is one fourth of `π ^ 2 / 6`. The alternating sum is the full
-sum minus two times the sum over odd `n`, which is one half of `π ^ 2 / 6`.
+The alternating series $`\sum_{n \ge 0} (-1)^n / (n + 1)^2` is absolutely summable, and its sum is
+$`\pi^2 / 12`. The proof starts from {name}`TauCeti.hasSum_one_div_add_one_sq`: the terms
+$`1 / (n + 1)^2` have the sum $`\pi^2 / 6`. The odd indices $`n` contribute $`1 / (n + 1)^2`
+with $`n + 1` even, so their sum is one fourth of $`\pi^2 / 6`. The alternating sum is the full
+sum minus two times the sum over odd $`n`, which is one half of $`\pi^2 / 6`.
 
 ## Main statements
 
-* `TauCeti.summable_norm_neg_one_pow_div_add_one_sq`: the series is absolutely summable.
-* `TauCeti.hasSum_neg_one_pow_div_add_one_sq`: `∑_{n ≥ 0} (-1) ^ n / (n + 1) ^ 2 = π ^ 2 / 12`.
+* {forward}`TauCeti.summable_norm_neg_one_pow_div_add_one_sq`: the series is absolutely summable.
+* {forward}`TauCeti.hasSum_neg_one_pow_div_add_one_sq`:
+  $`\sum_{n \ge 0} (-1)^n / (n + 1)^2 = \pi^2 / 12`.
 
 ## References
 
@@ -35,12 +39,12 @@ open Real
 
 namespace TauCeti
 
-/-- The alternating series `∑_{n ≥ 0} (-1) ^ n / (n + 1) ^ 2` is absolutely summable. -/
+/-- The alternating series $`\sum_{n \ge 0} (-1)^n / (n + 1)^2` is absolutely summable. -/
 theorem summable_norm_neg_one_pow_div_add_one_sq :
     Summable fun n : ℕ ↦ ‖(-1 : ℝ) ^ n / ((n : ℝ) + 1) ^ 2‖ := by
   simpa [norm_div, norm_pow] using hasSum_one_div_add_one_sq.summable
 
-/-- **Alternating reciprocal squares.** `∑_{n ≥ 0} (-1) ^ n / (n + 1) ^ 2 = π ^ 2 / 12`. -/
+/-- *Alternating reciprocal squares.* $`\sum_{n \ge 0} (-1)^n / (n + 1)^2 = \pi^2 / 12`. -/
 theorem hasSum_neg_one_pow_div_add_one_sq :
     HasSum (fun n : ℕ ↦ (-1 : ℝ) ^ n / ((n : ℝ) + 1) ^ 2) (π ^ 2 / 12) := by
   -- The terms `(1 - (-1) ^ n) / (n + 1) ^ 2` vanish at even `n` and equal `2 / (n + 1) ^ 2`,

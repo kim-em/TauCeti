@@ -17,67 +17,77 @@ import TauCeti.Analysis.PositiveDefinite.FourierAtom
 import TauCeti.Analysis.Pseudodifferential.Sobolev
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudodifferential operators with compact spatial support on Besov spaces
 
-Let `a` be a scalar symbol of order `m` on `ℝⁿ` (`TauCeti.Symbol n ℂ ℂ m`) that vanishes for
-positions outside a compact set. Its left quantization `Op(a)` loses at most `m` derivatives on the
-Besov scale `B^s_{p,∞}`, for every real `s` and every `1 ≤ p ≤ ∞`: on Schwartz functions
+Let $`a` be a scalar symbol of order $`m` on $`\mathbb{R}^n`
+({forward_lean}`TauCeti.Symbol n ℂ ℂ m`) that vanishes for positions outside a compact set. Its left
+quantization $`\operatorname{Op}(a)` loses at most $`m` derivatives on the Besov scale
+$`B^s_{p,\infty}`, for every real $`s` and every $`1 \le p \le \infty`: on Schwartz functions
 
-`‖Op(a) u‖_{B^{s-m}_{p,∞}} ≤ C ‖u‖_{B^s_{p,∞}}`
+$`\|\operatorname{Op}(a) u\|_{B^{s-m}_{p,\infty}} \le C \|u\|_{B^s_{p,\infty}}`
 
-with `C` independent of `p`
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`).
-For `p = ∞` this is the Hölder–Zygmund estimate `‖Op(a) u‖_{𝒞^{s-m}} ≤ C ‖u‖_{𝒞^s}` for Schwartz
-`u`, on the scale `𝒞^s = B^s_{∞,∞}`, where operators of order `0` need not be bounded on `L^∞`.
-Consequently `Op(a)` extends to a bounded operator `b^s_{p,∞} → b^{s-m}_{p,∞}` between the little
-Besov spaces, the closures of the Schwartz functions (`TauCeti.Symbol.quantizeLittleBesov`), with
-operator norm bounded uniformly in `p`; for `p = ∞` these are the little Hölder–Zygmund spaces.
-For operator-valued symbols `TauCeti.Symbol n V W m` between finite-dimensional spaces, the
-Hölder–Zygmund estimate (`p = q = ∞`) is the theorem
-`HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional`
-in `TauCeti.Analysis.Pseudodifferential.Zygmund`.
+with $`C` independent of $`p`
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`).
+For $`p = \infty` this is the Hölder–Zygmund estimate
+$`\|\operatorname{Op}(a) u\|_{\mathcal{C}^{s-m}} \le C \|u\|_{\mathcal{C}^s}` for Schwartz $`u`, on
+the scale $`\mathcal{C}^s = B^s_{\infty,\infty}`, where operators of order $`0` need not be bounded
+on $`L^{\infty}`. Consequently $`\operatorname{Op}(a)` extends to a bounded operator
+$`b^s_{p,\infty} \to b^{s-m}_{p,\infty}` between the little Besov spaces, the closures of the
+Schwartz functions ({forward}`TauCeti.Symbol.quantizeLittleBesov`), with operator norm bounded
+uniformly in $`p`; for $`p = \infty` these are the little Hölder–Zygmund spaces. For operator-valued
+symbols (elements of {name}`TauCeti.Symbol` with values in the continuous linear maps
+$`V \to W`) between finite-dimensional spaces $`V` and $`W`, the Hölder–Zygmund estimate
+($`p = q = \infty`) is the theorem
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Zygmund")}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional`
+in {module -checked}`TauCeti.Analysis.Pseudodifferential.Zygmund`.
 
 ## The argument
 
-Write `g_η(ζ) = â(η, 2πζ)` for the Fourier transform of `a` in the position, at the angular
-frequency `2πζ`. Fourier inversion in the position writes `Op(a)` as a superposition of modulated
-Fourier multipliers,
+Write $`g_{\eta}(\zeta) = \hat{a}(\eta, 2\pi\zeta)` for the Fourier transform of $`a` in the
+position, at the angular frequency $`2\pi\zeta`. Fourier inversion in the position writes
+$`\operatorname{Op}(a)` as a superposition of modulated Fourier multipliers,
 
-`Op(a) u (x) = ∫ exp(2πi ⟪η, x⟫) (g_η(D) u)(x) dη`,
+$`\operatorname{Op}(a) u (x) = \int \exp(2\pi i \langle \eta, x \rangle) (g_{\eta}(D) u)(x) \, d\eta`,
 
-and the same holds for every Littlewood–Paley block `Δⱼ Op(a) u`, by Fubini's theorem. Each `g_η`
-is a symbol of order `m` in `ζ` whose constants decay faster than any power of `⟨η⟩`
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_smul_le`), so
-`g_η(D) : B^s_{p,∞} → B^{s-m}_{p,∞}` has norm `O(⟨η⟩ ^ (-r))` for every `r`
-(`TauCeti.BesovSpace.exists_toDistr_eq_fourierMultiplierCLM_and_norm_le`). Multiplication by the
-plane wave `exp(2πi ⟪η, x⟫)` costs only a polynomial factor in `η` on `B^{s-m}_{p,∞}`, by the
-derivative bounds `(2π ‖η‖) ^ k` (`Real.norm_iteratedFDeriv_fourierChar_inner_le`) and
-`TauCeti.BesovSpace.exists_toDistr_eq_smulLeftCLM_and_norm_le`.
-The `j`-th weighted block of the modulated piece of frequency `η` is therefore bounded by an
-integrable function of `η`, and Minkowski's integral inequality
-(`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm`) sums these bounds over `η`, block by block.
+and the same holds for every Littlewood–Paley block $`\Delta_j \operatorname{Op}(a) u`, by Fubini's
+theorem. Each $`g_{\eta}` is a symbol of order $`m` in $`\zeta` whose constants decay faster than
+any power of $`\langle\eta\rangle`
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_smul_le`),
+so $`g_{\eta}(D) : B^s_{p,\infty} \to B^{s-m}_{p,\infty}` has norm $`O(\langle\eta\rangle^{-r})` for
+every $`r` ({name}`TauCeti.BesovSpace.exists_toDistr_eq_fourierMultiplierCLM_and_norm_le`).
+Multiplication by the plane wave $`\exp(2\pi i \langle \eta, x \rangle)` costs only a polynomial
+factor in $`\eta` on $`B^{s-m}_{p,\infty}`, by the derivative bounds $`(2\pi \|\eta\|)^k`
+({name}`Real.norm_iteratedFDeriv_fourierChar_inner_le`) and
+{name}`TauCeti.BesovSpace.exists_toDistr_eq_smulLeftCLM_and_norm_le`. The $`j`-th weighted block of
+the modulated piece of frequency $`\eta` is therefore bounded by an integrable function of $`\eta`,
+and Minkowski's integral inequality ({name}`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm`) sums
+these bounds over $`\eta`, block by block.
 
 ## Main declarations
 
-* `TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`:
-  the estimate `B^s_{p,∞} → B^{s-m}_{p,∞}` on Schwartz functions, uniformly in `p`.
-* `TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_le`:
-  the estimate `B^r_{p,∞} → B^s_{p,∞}` on Schwartz functions for `s ≤ r - m`.
-* `TauCeti.Symbol.quantizeLittleBesov`: the bounded extension `b^s_{p,∞} → b^{s-m}_{p,∞}` between
-  the little Besov spaces, with its values on Schwartz functions
-  (`TauCeti.Symbol.coe_quantizeLittleBesov_toLittleBesovCLM`) and a bound on its operator norm
-  uniform in `p` (`TauCeti.Symbol.exists_norm_quantizeLittleBesov_le`).
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`:
+  the estimate $`B^s_{p,\infty} \to B^{s-m}_{p,\infty}` on Schwartz functions, uniformly in $`p`.
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_le`:
+  the estimate $`B^r_{p,\infty} \to B^s_{p,\infty}` on Schwartz functions for $`s \le r - m`.
+* {forward}`TauCeti.Symbol.quantizeLittleBesov`: the bounded extension
+  $`b^s_{p,\infty} \to b^{s-m}_{p,\infty}` between the little Besov spaces, with its values on
+  Schwartz functions ({forward}`TauCeti.Symbol.coe_quantizeLittleBesov_toLittleBesovCLM`) and a
+  bound on its operator norm uniform in $`p`
+  ({forward}`TauCeti.Symbol.exists_norm_quantizeLittleBesov_le`).
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.31)
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (3.31)
   (the Fourier transform in the position of a symbol with compact spatial support) and
   (3.32)–(3.34) (pseudodifferential operators on the Zygmund spaces).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Section 2.7 (Besov spaces).
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.19 (Minkowski's integral inequality).
 -/
 
@@ -96,8 +106,8 @@ variable {n : ℕ}
 
 /-! ### Plane waves -/
 
-/-- The derivatives of order at most `N` of the plane wave of frequency `η` are bounded by
-`(2π) ^ N (1 + ‖η‖) ^ N`. -/
+/-- The derivatives of order at most {lean}`N` of the plane wave of frequency {lean}`η` are bounded
+by $`(2\pi)^N (1 + \|\eta\|)^N`. -/
 private theorem norm_iteratedFDeriv_fourierChar_inner_le_pow (η : CoordinateSpace n) {N k : ℕ}
     (hk : k ≤ N) (x : CoordinateSpace n) :
     ‖iteratedFDeriv ℝ k (fun x : CoordinateSpace n ↦ (𝐞 ⟪x, η⟫ : ℂ)) x‖ ≤
@@ -115,16 +125,17 @@ private theorem norm_iteratedFDeriv_fourierChar_inner_le_pow (η : CoordinateSpa
 
 variable {m : ℝ} {a : Symbol n ℂ ℂ m}
 
-/-- Evaluation at `1`, which identifies `ℂ →L[ℂ] ℂ` with `ℂ`, as a real-linear map. -/
+/-- Evaluation at $`1`, which identifies {lean}`ℂ →L[ℂ] ℂ` with $`\mathbb{C}`, as a real-linear map.
+-/
 private def applyOne : (ℂ →L[ℂ] ℂ) →L[ℝ] ℂ :=
   (ContinuousLinearMap.apply ℂ ℂ (1 : ℂ)).restrictScalars ℝ
 
-/-- The scalar multiplier `ζ ↦ â(η, 2πζ)`: the Fourier transform in the position of a scalar
-symbol, at the angular frequency `2πζ`. -/
+/-- The scalar multiplier $`\zeta \mapsto \hat{a}(\eta, 2\pi\zeta)`: the Fourier transform in the
+position of a scalar symbol, at the angular frequency $`2\pi\zeta`. -/
 private def sliceMultiplier (a : Symbol n ℂ ℂ m) (η ζ : CoordinateSpace n) : ℂ :=
   applyOne (𝓕 (fun y ↦ a.coefficient (y, (2 * π) • ζ)) η)
 
-/-- A scalar operator `L : ℂ →L[ℂ] ℂ` is multiplication by `L 1`. -/
+/-- A scalar operator $`L` in {lean}`ℂ →L[ℂ] ℂ` is multiplication by $`L(1)`. -/
 private theorem fourier_slice_apply (η ζ : CoordinateSpace n) (w : ℂ) :
     𝓕 (fun y ↦ a.coefficient (y, (2 * π) • ζ)) η w = sliceMultiplier a η ζ • w := by
   set L := 𝓕 (fun y ↦ a.coefficient (y, (2 * π) • ζ)) η
@@ -137,7 +148,8 @@ private theorem HasCompactSpatialSupport.contDiff_sliceMultiplier
     ContDiff ℝ ∞ (sliceMultiplier a η) :=
   applyOne.contDiff.comp (ha.contDiff_fourier_slice_smul η)
 
-/-- `‖D^i â(η, 2πζ)‖ ≤ B ⟨ζ⟩ ^ (m - i) ⟨η⟩ ^ (-r)`, for every `i` and `r`. -/
+/-- $`\|D^i \hat{a}(\eta, 2\pi\zeta)\| \le B \langle\zeta\rangle^{m - i} \langle\eta\rangle^{-r}`,
+for every {lean}`i` and {lean}`r`. -/
 private theorem HasCompactSpatialSupport.exists_norm_iteratedFDeriv_sliceMultiplier_le
     (ha : a.HasCompactSpatialSupport) (i : ℕ) (r : ℝ) :
     ∃ B, 0 ≤ B ∧ ∀ η ζ : CoordinateSpace n,
@@ -165,7 +177,8 @@ private theorem HasCompactSpatialSupport.continuous_sliceMultiplier
   applyOne.continuous.comp (ha.continuous_fourier_slice.comp
     (continuous_fst.prodMk ((continuous_const_smul (2 * π)).comp continuous_snd)))
 
-/-- The multiplier `â(η, 2πζ)` is bounded by `B ⟨ζ⟩ ^ m ⟨η⟩ ^ (-(n + 1))`. -/
+/-- The multiplier $`\hat{a}(\eta, 2\pi\zeta)` is bounded by
+$`B \langle\zeta\rangle^m \langle\eta\rangle^{-(n + 1)}`. -/
 private theorem HasCompactSpatialSupport.exists_norm_sliceMultiplier_le
     (ha : a.HasCompactSpatialSupport) :
     ∃ B, 0 ≤ B ∧ ∀ η ζ : CoordinateSpace n, ‖sliceMultiplier a η ζ‖ ≤
@@ -175,8 +188,9 @@ private theorem HasCompactSpatialSupport.exists_norm_sliceMultiplier_le
 
 /-! ### The superposition of modulated multipliers -/
 
-/-- The modulated piece `x ↦ exp(2πi ⟪x, η⟫) (g_η(D) u)(x)` with the Fourier multiplier
-`g_η(ζ) = â(η, 2πζ)`. Its integral over `η` is `Op(a) u`. -/
+/-- The modulated piece $`x \mapsto \exp(2\pi i \langle x, \eta \rangle) (g_{\eta}(D) u)(x)` with
+the Fourier multiplier $`g_{\eta}(\zeta) = \hat{a}(\eta, 2\pi\zeta)`. Its integral over {lean}`η` is
+$`\operatorname{Op}(a) u`. -/
 private def modulatedPiece (a : Symbol n ℂ ℂ m) (u : 𝓢(CoordinateSpace n, ℂ))
     (η : CoordinateSpace n) : 𝓢(CoordinateSpace n, ℂ) :=
   SchwartzMap.smulLeftCLM ℂ (fun x ↦ (𝐞 ⟪x, η⟫ : ℂ))
@@ -192,7 +206,8 @@ private theorem HasCompactSpatialSupport.modulatedPiece_apply (ha : a.HasCompact
   simp only [SchwartzMap.smulLeftCLM_apply_apply (ha.hasTemperateGrowth_sliceMultiplier η),
     Circle.smul_def, real_inner_comm η x]
 
-/-- The modulated pieces are bounded by `C ⟨η⟩ ^ (-(n + 1))`, uniformly in the position. -/
+/-- The modulated pieces are bounded by $`C \langle\eta\rangle^{-(n + 1)}`, uniformly in the
+position. -/
 private theorem HasCompactSpatialSupport.exists_norm_modulatedPiece_le
     (ha : a.HasCompactSpatialSupport) (u : 𝓢(CoordinateSpace n, ℂ)) :
     ∃ C, 0 ≤ C ∧ ∀ η x : CoordinateSpace n,
@@ -246,9 +261,10 @@ private theorem HasCompactSpatialSupport.continuous_modulatedPiece
       ((ha.continuous_sliceMultiplier.comp (continuous_fst.prodMk continuous_const)).smul
         continuous_const)
 
-/-- **The superposition formula.** For a scalar symbol `a` with compact spatial support,
-`Op(a) u (x) = ∫ exp(2πi ⟪η, x⟫) (g_η(D) u)(x) dη`, with the Fourier multipliers
-`g_η(ζ) = â(η, 2πζ)` given by the Fourier transform of `a` in the position. -/
+/-- *The superposition formula.* For a scalar symbol {lean}`a` with compact spatial support,
+$`\operatorname{Op}(a) u (x) = \int \exp(2\pi i \langle \eta, x \rangle) (g_{\eta}(D) u)(x) \, d\eta`,
+with the Fourier multipliers $`g_{\eta}(\zeta) = \hat{a}(\eta, 2\pi\zeta)` given by the Fourier
+transform of {lean}`a` in the position. -/
 private theorem HasCompactSpatialSupport.quantizeSchwartzValue_eq_integral_modulatedPiece
     (ha : a.HasCompactSpatialSupport) (u : 𝓢(CoordinateSpace n, ℂ)) (x : CoordinateSpace n) :
     quantizeSchwartzValue a.coefficient u x = ∫ η, modulatedPiece a u η x := by
@@ -270,8 +286,8 @@ private theorem HasCompactSpatialSupport.quantizeSchwartzValue_eq_integral_modul
 
 variable {φ : ContDiffBump (0 : CoordinateSpace n)}
 
-/-- **The superposition formula for the blocks.** The Littlewood–Paley block `Δⱼ Op(a) u` is the
-superposition of the blocks of the modulated pieces. -/
+/-- *The superposition formula for the blocks.* The Littlewood–Paley block
+$`\Delta_j \operatorname{Op}(a) u` is the superposition of the blocks of the modulated pieces. -/
 private theorem HasCompactSpatialSupport.fourierMultiplierCLM_quantizeUniformCLM_eq_integral
     (ha : a.HasCompactSpatialSupport) (u : 𝓢(CoordinateSpace n, ℂ)) (j : ℕ)
     (x : CoordinateSpace n) :
@@ -328,7 +344,9 @@ private theorem HasCompactSpatialSupport.aestronglyMeasurable_fourierMultiplierC
 
 /-! ### The Besov estimate -/
 
-/-- `(1 + ‖η‖) ^ N ⟨η⟩ ^ (-(N + n + 1)) ≤ √2 ^ N ⟨η⟩ ^ (-(n + 1))`. -/
+/--
+$`(1 + \|\eta\|)^N \langle\eta\rangle^{-(N + n + 1)} \le \sqrt{2}^N \langle\eta\rangle^{-(n + 1)}`.
+-/
 private theorem one_add_norm_pow_mul_rpow_le (η : CoordinateSpace n) (N : ℕ) :
     (1 + ‖η‖) ^ N * (1 + ‖η‖ ^ 2) ^ (-((N : ℝ) + n + 1) / 2) ≤
       √2 ^ N * (1 + ‖η‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) := by
@@ -347,11 +365,12 @@ private theorem one_add_norm_pow_mul_rpow_le (η : CoordinateSpace n) (N : ℕ) 
         rw [← Real.rpow_add hη]
         ring_nf
 
-/-- **Besov bounds of the modulated pieces.** The modulated piece of frequency `η` has norm in
-`B^{s-m}_{p,q}` at most `K ⟨η⟩ ^ (-(n + 1))` times the norm of `u` in `B^s_{p,q}`. The plane wave
-costs a polynomial factor in `η` (`TauCeti.BesovSpace.exists_toDistr_eq_smulLeftCLM_and_norm_le`),
-which the decay in `η` of the multiplier `â(η, 2πζ)` of order `m`
-(`TauCeti.BesovSpace.exists_toDistr_eq_fourierMultiplierCLM_and_norm_le`) absorbs. -/
+/-- *Besov bounds of the modulated pieces.* The modulated piece of frequency $`\eta` has norm in
+$`B^{s-m}_{p,q}` at most $`K \langle\eta\rangle^{-(n + 1)}` times the norm of $`u` in $`B^s_{p,q}`.
+The plane wave costs a polynomial factor in $`\eta`
+({name}`TauCeti.BesovSpace.exists_toDistr_eq_smulLeftCLM_and_norm_le`), which the decay in $`\eta`
+of the multiplier $`\hat{a}(\eta, 2\pi\zeta)` of order {lean}`m`
+({name}`TauCeti.BesovSpace.exists_toDistr_eq_fourierMultiplierCLM_and_norm_le`) absorbs. -/
 private theorem HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_modulatedPiece_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) :
     ∃ K, 0 ≤ K ∧ ∀ {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] (u : 𝓢(CoordinateSpace n, ℂ))
@@ -401,9 +420,9 @@ private theorem HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_modulatedPi
           ‖SchwartzMap.toBesovSpaceCLM ℂ φ s p q u‖ := by gcongr
     _ = _ := by ring
 
-/-- **Block bounds of the modulated pieces.** The `j`-th Littlewood–Paley block of the modulated
-piece of frequency `η` has `Lᵖ` norm at most `2^{-j(s-m)} K ⟨η⟩ ^ (-(n + 1))` times the norm of `u`
-in `B^s_{p,∞}`. -/
+/-- *Block bounds of the modulated pieces.* The $`j`-th Littlewood–Paley block of the modulated
+piece of frequency $`\eta` has $`L^p` norm at most $`2^{-j(s-m)} K \langle\eta\rangle^{-(n + 1)}`
+times the norm of $`u` in $`B^s_{p,\infty}`. -/
 private theorem HasCompactSpatialSupport.exists_eLpNorm_fourierMultiplierCLM_modulatedPiece_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) :
     ∃ K, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : 𝓢(CoordinateSpace n, ℂ)) (j : ℕ)
@@ -434,14 +453,15 @@ private theorem HasCompactSpatialSupport.exists_eLpNorm_fourierMultiplierCLM_mod
         rw [Real.rpow_neg zero_le_two]
         ring
 
-/-- **Besov mapping of pseudodifferential operators with compact spatial support.** Let `a` be a
-scalar symbol of order `m` with compact spatial support and `s` real. There is `C ≥ 0` such that
-for every `1 ≤ p ≤ ∞` and every Schwartz function `u`,
+/-- *Besov mapping of pseudodifferential operators with compact spatial support.* Let {lean}`a` be a
+scalar symbol of order {lean}`m` with compact spatial support and {lean}`s` real. There is
+$`C \ge 0` such that for every $`1 \le p \le \infty` and every Schwartz function $`u`,
 
-`‖Op(a) u‖_{B^{s-m}_{p,∞}} ≤ C ‖u‖_{B^s_{p,∞}}`.
+$`\|\operatorname{Op}(a) u\|_{B^{s-m}_{p,\infty}} \le C \|u\|_{B^s_{p,\infty}}`.
 
-For `p = ∞` this is the Hölder–Zygmund estimate `‖Op(a) u‖_{𝒞^{s-m}} ≤ C ‖u‖_{𝒞^s}`. The constant
-does not depend on `p`. -/
+For $`p = \infty` this is the Hölder–Zygmund estimate
+$`\|\operatorname{Op}(a) u\|_{\mathcal{C}^{s-m}} \le C \|u\|_{\mathcal{C}^s}`. The constant does not
+depend on $`p`. -/
 theorem HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : 𝓢(CoordinateSpace n, ℂ)),
@@ -483,10 +503,11 @@ theorem HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_
         simp only [c, Real.rpow_neg zero_le_two]
         field_simp
 
-/-- **Besov mapping into a lower order.** Let `a` be a scalar symbol of order `m` with compact
-spatial support, `1 ≤ p ≤ ∞` and `s ≤ r - m`. There is `C` such that every Schwartz function `u`
-satisfies `‖Op(a) u‖_{B^s_{p,∞}} ≤ C ‖u‖_{B^r_{p,∞}}`: `Op(a)` maps `B^r_{p,∞}` to
-`B^{r-m}_{p,∞}`, which embeds into `B^s_{p,∞}`. -/
+/-- *Besov mapping into a lower order.* Let {lean}`a` be a scalar symbol of order {lean}`m` with
+compact spatial support, $`1 \le p \le \infty` and $`s \le r - m`. There is $`C` such that every
+Schwartz function $`u` satisfies
+$`\|\operatorname{Op}(a) u\|_{B^s_{p,\infty}} \le C \|u\|_{B^r_{p,\infty}}`: $`\operatorname{Op}(a)`
+maps $`B^r_{p,\infty}` to $`B^{r-m}_{p,\infty}`, which embeds into $`B^s_{p,\infty}`. -/
 theorem HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) {s r : ℝ}
     (hsr : s ≤ r - m) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
@@ -501,14 +522,15 @@ theorem HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_
 
 /-! ### The operator on the little Besov spaces -/
 
-/-- `Op(a)` on Schwartz functions, with values in the little Besov space `b^{s-m}_{p,∞}`. -/
+/-- $`\operatorname{Op}(a)` on Schwartz functions, with values in the little Besov space
+$`b^{s-m}_{p,\infty}`. -/
 private def quantizeToLittleBesov (ha : a.HasCompactSpatialSupport)
     (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     𝓢(CoordinateSpace n, ℂ) →ₗ[ℂ] BesovSpace.littleBesov ℂ φ (s - m) p :=
   (SchwartzMap.toLittleBesovCLM ℂ φ (s - m) p).toLinearMap ∘ₗ
     (quantizeUniformCLM a ha.isUniform).toLinearMap
 
-/-- The Besov estimate for `Op(a)`, read in the little Besov spaces. -/
+/-- The Besov estimate for $`\operatorname{Op}(a)`, read in the little Besov spaces. -/
 private theorem exists_norm_quantizeToLittleBesov_le (ha : a.HasCompactSpatialSupport)
     (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : 𝓢(CoordinateSpace n, ℂ)),
@@ -519,21 +541,22 @@ private theorem exists_norm_quantizeToLittleBesov_le (ha : a.HasCompactSpatialSu
   simpa only [quantizeToLittleBesov, LinearMap.comp_apply, ContinuousLinearMap.coe_coe,
     ← Submodule.norm_coe, SchwartzMap.coe_toLittleBesovCLM_apply] using hC u
 
-/-- **Pseudodifferential operators with compact spatial support on little Besov spaces.** Let `a`
-be a scalar symbol of order `m` with compact spatial support, `s` real and `1 ≤ p ≤ ∞`. The
-quantization `Op(a)` extends from Schwartz functions to a bounded operator
-`b^s_{p,∞} → b^{s-m}_{p,∞}` between the little Besov spaces, the closures of the Schwartz functions
-in `B^s_{p,∞}` and `B^{s-m}_{p,∞}`. For `p = ∞` these are the little Hölder–Zygmund spaces. On a
-Schwartz function `u` it is `Op(a) u`
-(`TauCeti.Symbol.coe_quantizeLittleBesov_toLittleBesovCLM`), and by density of the Schwartz
-functions it is the unique continuous linear map with this property
-(`TauCeti.BesovSpace.littleBesov_continuousLinearMap_ext`). -/
+/-- *Pseudodifferential operators with compact spatial support on little Besov spaces.* Let
+{lean}`a` be a scalar symbol of order {lean}`m` with compact spatial support, {lean}`s` real and
+$`1 \le p \le \infty`. The quantization $`\operatorname{Op}(a)` extends from Schwartz functions to a
+bounded operator $`b^s_{p,\infty} \to b^{s-m}_{p,\infty}` between the little Besov spaces, the
+closures of the Schwartz functions in $`B^s_{p,\infty}` and $`B^{s-m}_{p,\infty}`. For $`p = \infty`
+these are the little Hölder–Zygmund spaces. On a Schwartz function $`u` it is
+$`\operatorname{Op}(a) u` ({forward}`TauCeti.Symbol.coe_quantizeLittleBesov_toLittleBesovCLM`), and
+by density of the Schwartz functions it is the unique continuous linear map with this property
+({name}`TauCeti.BesovSpace.littleBesov_continuousLinearMap_ext`). -/
 def quantizeLittleBesov (a : Symbol n ℂ ℂ m) (ha : a.HasCompactSpatialSupport)
     (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     BesovSpace.littleBesov ℂ φ s p →L[ℂ] BesovSpace.littleBesov ℂ φ (s - m) p :=
   (quantizeToLittleBesov ha φ s p).extendOfNorm (SchwartzMap.toLittleBesovCLM ℂ φ s p).toLinearMap
 
-/-- On a Schwartz function `u`, the operator `Op(a) : b^s_{p,∞} → b^{s-m}_{p,∞}` gives `Op(a) u`. -/
+/-- On a Schwartz function {lean}`u`, the operator
+$`\operatorname{Op}(a) : b^s_{p,\infty} \to b^{s-m}_{p,\infty}` gives $`\operatorname{Op}(a) u`. -/
 @[simp]
 theorem coe_quantizeLittleBesov_toLittleBesovCLM (ha : a.HasCompactSpatialSupport)
     (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -548,8 +571,9 @@ theorem coe_quantizeLittleBesov_toLittleBesovCLM (ha : a.HasCompactSpatialSuppor
     quantizeToLittleBesov, LinearMap.comp_apply, ContinuousLinearMap.coe_coe,
     ContinuousLinearMap.coe_coe, SchwartzMap.coe_toLittleBesovCLM_apply]
 
-/-- **The norm of `Op(a)` on the little Besov spaces.** The operator norm of
-`Op(a) : b^s_{p,∞} → b^{s-m}_{p,∞}` is bounded uniformly in `1 ≤ p ≤ ∞`. -/
+/-- *The norm of $`\operatorname{Op}(a)` on the little Besov spaces.* The operator norm of
+$`\operatorname{Op}(a) : b^s_{p,\infty} \to b^{s-m}_{p,\infty}` is bounded uniformly in
+$`1 \le p \le \infty`. -/
 theorem exists_norm_quantizeLittleBesov_le (ha : a.HasCompactSpatialSupport)
     (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) :
     ∃ C, ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)], ‖a.quantizeLittleBesov ha φ s p‖ ≤ C := by

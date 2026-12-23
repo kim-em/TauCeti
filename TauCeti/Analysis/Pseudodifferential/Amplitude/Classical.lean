@@ -12,81 +12,90 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Cutoff
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical amplitudes and their left symbols
 
-A *classical amplitude* of order `m` on `ℝⁿ` (`TauCeti.ClassicalAmplitude n V W m`) is an amplitude
-`c(x, y, ξ)` with an expansion `c ∼ ∑ⱼ χ(ξ) c_{m-j}(x, y, ξ)` into terms homogeneous of degree
-`m - j` in the frequency: for every `N` the remainder `c - ∑_{j<N} χ(ξ) c_{m-j}` is an amplitude of
-order `m - N`. The terms are homogeneous symbols whose position is the pair `(x, y)`, and their
-cut-off terms `χ(ξ) c_{m-j}(x, y, ξ)` are the amplitudes
-`TauCeti.HomogeneousSymbol.cutoffAmplitude`.
+A _classical amplitude_ of order $`m` on $`\mathbb{R}^n` ({forward}`TauCeti.ClassicalAmplitude` with
+$`n`, $`V`, $`W`, $`m`) is an amplitude $`c(x, y, \xi)` with an expansion
+$`c \sim \sum_j \chi(\xi) c_{m-j}(x, y, \xi)` into terms homogeneous of degree $`m - j` in the
+frequency: for every $`N` the remainder $`c - \sum_{j<N} \chi(\xi) c_{m-j}` is an amplitude of order
+$`m - N`. The terms are homogeneous symbols whose position is the pair $`(x, y)`, and their cut-off
+terms $`\chi(\xi) c_{m-j}(x, y, \xi)` are the amplitudes
+{forward}`TauCeti.HomogeneousSymbol.cutoffAmplitude`.
 
 The left symbol of an amplitude with proper input support has the asymptotic expansion
-`∑ₖ ((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w c)(x, x, ξ)`
-(`TauCeti.Amplitude.isAsymptoticSum_leftSymbol`). This file shows that **the left symbol of a
-classical amplitude is a classical symbol** (`TauCeti.ClassicalAmplitude.leftSymbol`). Expanding
-each term of the left symbol expansion into the homogeneous terms of `c`, the term of degree
-`m - j` of the left symbol is
+$`\sum_k \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w c)(x, x, \xi)`
+({name}`TauCeti.Amplitude.isAsymptoticSum_leftSymbol`). This file shows that *the left symbol of a
+classical amplitude is a classical symbol* ({forward}`TauCeti.ClassicalAmplitude.leftSymbol`).
+Expanding each term of the left symbol expansion into the homogeneous terms of $`c`, the term of
+degree $`m - j` of the left symbol is
 
-`∑_{k ≤ j} ((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w c_{m-j+k})(x, x, ξ)`
+$`\sum_{k \le j} \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w c_{m-j+k})(x, x, \xi)`
 
-(`TauCeti.HomogeneousSymbol.leftTerms`), and its principal symbol is the restriction `c_m(x, x, ξ)`
-of the leading term to the diagonal (`TauCeti.ClassicalAmplitude.principal_leftSymbol`).
+({forward}`TauCeti.HomogeneousSymbol.leftTerms`), and its principal symbol is the restriction
+$`c_m(x, x, \xi)` of the leading term to the diagonal
+({forward}`TauCeti.ClassicalAmplitude.principal_leftSymbol`).
 
-The amplitudes `g(x, y) • b(κ x, M(x, y) ξ)` that express an operator in new coordinates are
-classical when `b` is (`TauCeti.ClassicalSymbol.compAmplitude`), with the terms
-`g(x, y) • b_{m-j}(κ x, M(x, y) ξ)`; so the left symbol of such an amplitude is classical, with
-principal symbol `g(x, x) • σ(b)(κ x, M(x, x) ξ)`
-(`TauCeti.ClassicalSymbol.coefficient_principal_leftSymbol_compAmplitude`). This is how classical
-symbols are seen to be invariant under changes of coordinates.
+The amplitudes $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)` that express an operator in new coordinates
+are classical when $`b` is ({forward}`TauCeti.ClassicalSymbol.compAmplitude`), with the terms
+$`g(x, y) \cdot b_{m-j}(\kappa x, M(x, y) \xi)`; so the left symbol of such an amplitude is
+classical, with principal symbol $`g(x, x) \cdot \sigma(b)(\kappa x, M(x, x) \xi)`
+({forward}`TauCeti.ClassicalSymbol.coefficient_principal_leftSymbol_compAmplitude`). This is how
+classical symbols are seen to be invariant under changes of coordinates.
 
-For data `κ(x, p)`, `M(x, y, p)` and `g(x, y, p)` depending smoothly on a parameter `p`, with `g`
-compactly supported in `(x, y, p)`, the classical amplitudes
-`c_p(x, y, ξ) = g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)`
-(`TauCeti.ClassicalSymbol.compAmplitudeFamily`) are controlled uniformly in `p`. Their full
-amplitudes form the family `TauCeti.Symbol.compAmplitudeFamily`, whose estimates are uniform and
-whose jets are jointly continuous. The jets of the homogeneous terms are jointly continuous in `p`
-and `((x, y), ξ)` away from the zero frequency
-(`TauCeti.ClassicalSymbol.continuousOn_iteratedFDeriv_coefficient_term_compAmplitudeFamily`). For
-every cutoff the remainders after `N` terms satisfy the estimates of order `m - N` with constants
-independent of `p` (`TauCeti.ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily`): at large
-frequencies the remainder of `c_p` is the amplitude of the remainder of `b`, and the difference is
+For data $`\kappa(x, p)`, $`M(x, y, p)` and $`g(x, y, p)` depending smoothly on a parameter $`p`,
+with $`g` compactly supported in $`(x, y, p)`, the classical amplitudes
+$`c_p(x, y, \xi) = g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)`
+({forward}`TauCeti.ClassicalSymbol.compAmplitudeFamily`) are controlled uniformly in $`p`. Their
+full amplitudes form the family {name}`TauCeti.Symbol.compAmplitudeFamily`, whose estimates are
+uniform and whose jets are jointly continuous. The jets of the homogeneous terms are jointly
+continuous in $`p` and $`((x, y), \xi)` away from the zero frequency
+({forward}`TauCeti.ClassicalSymbol.continuousOn_iteratedFDeriv_coefficient_term_compAmplitudeFamily`).
+For every cutoff the remainders after $`N` terms satisfy the estimates of order $`m - N` with
+constants independent of $`p`
+({forward}`TauCeti.ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily`): at large
+frequencies the remainder of $`c_p` is the amplitude of the remainder of $`b`, and the difference is
 smooth in all variables and vanishes outside a compact set. These are the hypotheses under which a
 compact family of classical amplitudes integrates to a classical amplitude, as when an operator is
 averaged over a compact group acting by diffeomorphisms.
 
 ## Main declarations
 
-* `TauCeti.HomogeneousSymbol.cutoffAmplitude`: the cut-off term `χ(ξ) a(x, y, ξ)` of a homogeneous
-  term, with its derivatives `TauCeti.HomogeneousSymbol.spatialDerivSnd_cutoffAmplitude` and
-  `TauCeti.HomogeneousSymbol.coefficient_frequencyDeriv_cutoffAmplitude`.
-* `TauCeti.HomogeneousSymbol.leftTerm` and `TauCeti.HomogeneousSymbol.leftTerms`: the homogeneous
-  terms of the left symbol expansion.
-* `TauCeti.ClassicalAmplitude`: classical amplitudes, with the remainders
-  `TauCeti.ClassicalAmplitude.remainder` for every cutoff and the uniqueness of the terms
-  (`TauCeti.ClassicalAmplitude.ext`); the restriction `TauCeti.ClassicalAmplitude.diagonal` to the
-  diagonal and the derivatives `TauCeti.ClassicalAmplitude.spatialDerivSnd` and
-  `TauCeti.ClassicalAmplitude.frequencyDeriv` are again classical.
-* `TauCeti.ClassicalAmplitude.leftTerm`: each term of the left symbol expansion is a classical
-  symbol.
-* `TauCeti.ClassicalAmplitude.leftSymbol`: **the left symbol of a classical amplitude is
-  classical**, with homogeneous terms `leftTerms c.term`.
-* `TauCeti.ClassicalSymbol.compAmplitude`: the classical amplitude `g(x, y) • b(κ x, M(x, y) ξ)` of
-  a classical symbol `b`.
-* `TauCeti.ClassicalSymbol.compAmplitudeFamily`: the classical amplitudes
-  `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` of data depending smoothly on a parameter `p`, with
-  jointly continuous jets of the homogeneous terms
-  (`TauCeti.ClassicalSymbol.continuousOn_iteratedFDeriv_coefficient_term_compAmplitudeFamily`) and
-  remainder estimates uniform in `p`
-  (`TauCeti.ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily`).
+* {forward}`TauCeti.HomogeneousSymbol.cutoffAmplitude`: the cut-off term $`\chi(\xi) a(x, y, \xi)`
+  of a homogeneous term, with its derivatives
+  {forward}`TauCeti.HomogeneousSymbol.spatialDerivSnd_cutoffAmplitude` and
+  {forward}`TauCeti.HomogeneousSymbol.coefficient_frequencyDeriv_cutoffAmplitude`.
+* {forward}`TauCeti.HomogeneousSymbol.leftTerm` and {forward}`TauCeti.HomogeneousSymbol.leftTerms`:
+  the homogeneous terms of the left symbol expansion.
+* {forward}`TauCeti.ClassicalAmplitude`: classical amplitudes, with the remainders
+  {forward}`TauCeti.ClassicalAmplitude.remainder` for every cutoff and the uniqueness of the terms
+  ({forward}`TauCeti.ClassicalAmplitude.ext`); the restriction
+  {forward}`TauCeti.ClassicalAmplitude.diagonal` to the diagonal and the derivatives
+  {forward}`TauCeti.ClassicalAmplitude.spatialDerivSnd` and
+  {forward}`TauCeti.ClassicalAmplitude.frequencyDeriv` are again classical.
+* {forward}`TauCeti.ClassicalAmplitude.leftTerm`: each term of the left symbol expansion is a
+  classical symbol.
+* {forward}`TauCeti.ClassicalAmplitude.leftSymbol`: *the left symbol of a classical amplitude is
+  classical*, with homogeneous terms
+  {forward_lean (ns := TauCeti.HomogeneousSymbol)}`leftTerms (ClassicalAmplitude.term c)`.
+* {forward}`TauCeti.ClassicalSymbol.compAmplitude`: the classical amplitude
+  $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)` of a classical symbol $`b`.
+* {forward}`TauCeti.ClassicalSymbol.compAmplitudeFamily`: the classical amplitudes
+  $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` of data depending smoothly on a parameter
+  $`p`, with jointly continuous jets of the homogeneous terms
+  ({forward}`TauCeti.ClassicalSymbol.continuousOn_iteratedFDeriv_coefficient_term_compAmplitudeFamily`)
+  and remainder estimates uniform in $`p`
+  ({forward}`TauCeti.ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.17 and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.17 and
   its proof, and Definition 18.1.5.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (1.21)–(1.28)
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (1.21)–(1.28)
   and §8.
 -/
 
@@ -106,8 +115,9 @@ namespace HomogeneousSymbol
 
 variable (χ : FrequencyCutoff (CoordinateSpace n))
 
-/-- The cut-off term `χ(ξ) a(x, y, ξ)` of a homogeneous term of degree `m` in the frequency,
-smooth in the pair of positions `(x, y)`, satisfies the amplitude estimates of order `m`. -/
+/-- The cut-off term $`\chi(\xi) a(x, y, \xi)` of a homogeneous term of degree {lean}`m` in the
+frequency, smooth in the pair of positions $`(x, y)`, satisfies the amplitude estimates of order
+{lean}`m`. -/
 private theorem exists_bound_iteratedFDerivAlong_smul_coefficient
     (a : HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W m)
     {K : Set (CoordinateSpace n × CoordinateSpace n)} (hK : IsCompact K) (α γ β : List (Fin n)) :
@@ -152,10 +162,10 @@ private theorem exists_bound_iteratedFDerivAlong_smul_coefficient
     (hF.of_le (by exact_mod_cast le_top))]
   exact h
 
-/-- The cut-off term `χ(ξ) a(x, y, ξ)` of a homogeneous term `a` of degree `m` in the frequency,
-whose position is the pair `(x, y)` of an output and an input position, as an amplitude of order
-`m`. The cutoff removes the singularity of `a` at `ξ = 0` and leaves `a` unchanged at frequencies
-of norm at least `2`. -/
+/-- The cut-off term $`\chi(\xi) a(x, y, \xi)` of a homogeneous term {lean}`a` of degree {lean}`m`
+in the frequency, whose position is the pair $`(x, y)` of an output and an input position, as an
+amplitude of order {lean}`m`. The cutoff removes the singularity of {lean}`a` at $`\xi = 0` and
+leaves {lean}`a` unchanged at frequencies of norm at least $`2`. -/
 def cutoffAmplitude (χ : FrequencyCutoff (CoordinateSpace n))
     (a : HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W m) :
     Amplitude n V W m where
@@ -171,7 +181,7 @@ theorem coefficient_cutoffAmplitude
     (cutoffAmplitude χ a).coefficient p = χ p.2.2 • a.coefficient ((p.1, p.2.1), p.2.2) :=
   (rfl)
 
-/-- At frequencies of norm at least `2` the cut-off term is the homogeneous term itself. -/
+/-- At frequencies of norm at least $`2` the cut-off term is the homogeneous term itself. -/
 theorem coefficient_cutoffAmplitude_of_two_le_norm
     (a : HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W m)
     {x y ξ : CoordinateSpace n} (hξ : 2 ≤ ‖ξ‖) :
@@ -227,7 +237,7 @@ theorem spatialDerivSnd_cutoffAmplitude (j : Fin n)
     simp
 
 /-- A frequency derivative of the cut-off term agrees with the cut-off term of the frequency
-derivative at all frequencies of norm greater than `2`, where the cutoff is identically `1`. -/
+derivative at all frequencies of norm greater than $`2`, where the cutoff is identically $`1`. -/
 theorem coefficient_frequencyDeriv_cutoffAmplitude (j : Fin n)
     (a : HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W m)
     {x y ξ : CoordinateSpace n} (hξ : 2 < ‖ξ‖) :
@@ -243,11 +253,13 @@ theorem coefficient_frequencyDeriv_cutoffAmplitude (j : Fin n)
 
 section LeftTerm
 
-/-- The term of degree `m - k` of the left symbol expansion of a homogeneous term `a(x, y, ξ)` of
-degree `m`: `((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w a)(x, x, ξ)`, a homogeneous symbol of degree
-`m - k` in `(x, ξ)`. It is defined by the recursion of `TauCeti.Amplitude.leftTerm`:
-`a.leftTerm 0` is the restriction `a(x, x, ξ)` of `a` to the diagonal and
-`a.leftTerm (k + 1) = (-i / (k + 1)) ∑ⱼ (∂_{y_j} ∂_{ξ_j} a).leftTerm k`. -/
+/-- The term of degree $`m - k` of the left symbol expansion of a homogeneous term $`a(x, y, \xi)`
+of degree {lean}`m`: $`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w a)(x, x, \xi)`,
+a homogeneous symbol of degree $`m - k` in $`(x, \xi)`. It is defined by the recursion of
+{name}`TauCeti.Amplitude.leftTerm`: $`\operatorname{leftTerm}(a, 0)` is the restriction
+$`a(x, x, \xi)` of $`a` to the diagonal and
+$`\operatorname{leftTerm}(a, k + 1) = \frac{-i}{k + 1} \sum_j \operatorname{leftTerm}(\partial_{y_j} \partial_{\xi_j} a, k)`.
+-/
 def leftTerm : {m : ℝ} →
     HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W m →
     (k : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - k)
@@ -281,8 +293,9 @@ theorem coefficient_leftTerm_succ (k : ℕ) (p : CoordinateSpace n × Coordinate
         (0, EuclideanSpace.single j 1)).leftTerm k).coefficient p := by
   simp [leftTerm_succ, coefficient_smul, coefficient_sum]
 
-/-- The homogeneous terms `cⱼ = ∑_{k ≤ j} (q_{j-k}).leftTerm k` of the left symbol of an amplitude
-with homogeneous terms `qᵢ` of degree `m - i`; the term `cⱼ` has degree `m - j`. -/
+/-- The homogeneous terms $`c_j = \sum_{k \le j} \operatorname{leftTerm}(q_{j-k}, k)` of the left
+symbol of an amplitude with homogeneous terms $`q_i` of degree $`m - i`; the term $`c_j` has degree
+$`m - j`. -/
 def leftTerms
     (q : (i : ℕ) →
       HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W (m - i))
@@ -290,7 +303,7 @@ def leftTerms
   ∑ k ∈ range (j + 1),
     if h : k ≤ j then ((q (j - k)).leftTerm k).castDegree (by rw [Nat.cast_sub h]; ring) else 0
 
-/-- The coefficient of `cⱼ` is `∑_{k ≤ j} (q_{j-k}).leftTerm k`. -/
+/-- The coefficient of $`c_j` is $`\sum_{k \le j} \operatorname{leftTerm}(q_{j-k}, k)`. -/
 theorem coefficient_leftTerms
     (q : (i : ℕ) →
       HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W (m - i))
@@ -326,20 +339,21 @@ end HomogeneousSymbol
 open HomogeneousSymbol
 
 variable (n V W m) in
-/-- A **classical amplitude** of order `m` on `ℝⁿ`: an amplitude `c(x, y, ξ)` of order `m` together
-with terms `c_{m-j}(x, y, ξ)`, smooth in the pair of positions `(x, y)` and homogeneous of degree
-`m - j` in the frequency, such that for some frequency cutoff `χ` and every `N` the remainder
-`c - ∑_{j<N} χ(ξ) c_{m-j}` is an amplitude of order `m - N`. The expansion then holds for every
-cutoff (`TauCeti.ClassicalAmplitude.exists_remainder`), and the terms are determined by the
-amplitude (`TauCeti.ClassicalAmplitude.ext`). -/
+/-- A *classical amplitude* of order {lean}`m` on $`\mathbb{R}^n`: an amplitude $`c(x, y, \xi)` of
+order {lean}`m` together with terms $`c_{m-j}(x, y, \xi)`, smooth in the pair of positions $`(x, y)`
+and homogeneous of degree $`m - j` in the frequency, such that for some frequency cutoff $`\chi` and
+every $`N` the remainder $`c - \sum_{j<N} \chi(\xi) c_{m-j}` is an amplitude of order $`m - N`. The
+expansion then holds for every cutoff ({forward}`TauCeti.ClassicalAmplitude.exists_remainder`), and
+the terms are determined by the amplitude ({forward}`TauCeti.ClassicalAmplitude.ext`). -/
 structure ClassicalAmplitude where
   /-- The full amplitude. -/
   toAmplitude : Amplitude n V W m
-  /-- The term `c_{m-j}` of degree `m - j`, homogeneous in the frequency. -/
+  /-- The term $`c_{m-j}` of degree $`m - j`, homogeneous in the frequency. -/
   term : (j : ℕ) →
     HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W (m - j)
-  /-- For some frequency cutoff `χ`, every remainder `c - ∑_{j<N} χ(ξ) c_{m-j}` has order `m - N`;
-  use `TauCeti.ClassicalAmplitude.exists_remainder` for an arbitrary cutoff. -/
+  /-- For some frequency cutoff $`\chi`, every remainder $`c - \sum_{j<N} \chi(\xi) c_{m-j}` has
+  order $`m - N`; use {forward}`TauCeti.ClassicalAmplitude.exists_remainder` for an arbitrary
+  cutoff. -/
   exists_remainder' : ∃ χ : FrequencyCutoff (CoordinateSpace n), ∀ N : ℕ,
     ∃ r : Amplitude n V W (m - N), ∀ p,
       r.coefficient p =
@@ -351,15 +365,16 @@ section Remainder
 
 variable (c : ClassicalAmplitude n V W m) (χ : FrequencyCutoff (CoordinateSpace n))
 
-/-- The truncated remainder `c - ∑_{j<N} χ(ξ) c_{m-j}` is smooth. -/
+/-- The truncated remainder $`c - \sum_{j<N} \chi(\xi) c_{m-j}` is smooth. -/
 private theorem contDiff_sub_sum (N : ℕ) :
     ContDiff ℝ ∞ fun p ↦
       c.toAmplitude.coefficient p - ∑ j ∈ range N, (cutoffAmplitude χ (c.term j)).coefficient p :=
   c.toAmplitude.contDiff_coefficient.sub
     (ContDiff.sum fun j _ ↦ (cutoffAmplitude χ (c.term j)).contDiff_coefficient)
 
-/-- **Independence of the cutoff.** For every frequency cutoff `χ` and every `N`, the remainder
-`c - ∑_{j<N} χ(ξ) c_{m-j}` of a classical amplitude is an amplitude of order `m - N`. -/
+/-- *Independence of the cutoff.* For every frequency cutoff {lean}`χ` and every {lean}`N`, the
+remainder $`c - \sum_{j<N} \chi(\xi) c_{m-j}` of a classical amplitude is an amplitude of order
+$`m - N`. -/
 theorem exists_remainder (N : ℕ) :
     ∃ r : Amplitude n V W (m - N), ∀ p, r.coefficient p = c.toAmplitude.coefficient p -
       ∑ j ∈ range N, (cutoffAmplitude χ (c.term j)).coefficient p := by
@@ -371,8 +386,8 @@ theorem exists_remainder (N : ℕ) :
       simp [hr₀, χ.apply_eq_one_of_two_le_norm hξ, χ₀.apply_eq_one_of_two_le_norm hξ]
   exact ⟨r, fun p ↦ congrFun hr p⟩
 
-/-- The remainder `c - ∑_{j<N} χ(ξ) c_{m-j}` of a classical amplitude after `N` terms, an
-amplitude of order `m - N`. -/
+/-- The remainder $`c - \sum_{j<N} \chi(\xi) c_{m-j}` of a classical amplitude after {lean}`N`
+terms, an amplitude of order $`m - N`. -/
 def remainder (N : ℕ) : Amplitude n V W (m - N) :=
   (c.exists_remainder χ N).choose
 
@@ -383,8 +398,8 @@ theorem coefficient_remainder (N : ℕ)
       c.toAmplitude.coefficient p - ∑ j ∈ range N, (cutoffAmplitude χ (c.term j)).coefficient p :=
   (c.exists_remainder χ N).choose_spec p
 
-/-- A derivative of the remainder after `N` terms is the derivative of the amplitude minus the
-derivatives of the first `N` cut-off terms. -/
+/-- A derivative of the remainder after {lean}`N` terms is the derivative of the amplitude minus the
+derivatives of the first {lean}`N` cut-off terms. -/
 private theorem iteratedFDerivAlong_coefficient_remainder (N : ℕ)
     (d : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n)
     (p : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n) :
@@ -406,7 +421,7 @@ end Remainder
 
 section Uniqueness
 
-/-- **Uniqueness of the homogeneous terms.** Two classical amplitudes with the same full amplitude
+/-- *Uniqueness of the homogeneous terms.* Two classical amplitudes with the same full amplitude
 have the same homogeneous terms. -/
 theorem term_eq_of_toAmplitude_eq {a b : ClassicalAmplitude n V W m}
     (h : a.toAmplitude = b.toAmplitude) (j : ℕ) : a.term j = b.term j := by
@@ -454,8 +469,8 @@ end Uniqueness
 
 section Operations
 
-/-- The restriction `(x, ξ) ↦ c(x, x, ξ)` of a classical amplitude to the diagonal is a classical
-symbol, whose homogeneous terms are the restrictions of the terms of `c`. -/
+/-- The restriction $`(x, \xi) \mapsto c(x, x, \xi)` of a classical amplitude to the diagonal is a
+classical symbol, whose homogeneous terms are the restrictions of the terms of {lean}`c`. -/
 def diagonal (c : ClassicalAmplitude n V W m) : ClassicalSymbol n V W m where
   toSymbol := c.toAmplitude.diagonal
   term j := (c.term j).compPosition (fun x ↦ (x, x)) (contDiff_id.prodMk contDiff_id)
@@ -471,8 +486,8 @@ theorem term_diagonal (c : ClassicalAmplitude n V W m) (j : ℕ) :
     c.diagonal.term j = (c.term j).compPosition (fun x ↦ (x, x)) (contDiff_id.prodMk contDiff_id) :=
   (rfl)
 
-/-- The derivative `∂_{y_j} c` of a classical amplitude in the input position is classical of the
-same order, with the derivatives of the terms of `c` as its terms. -/
+/-- The derivative $`\partial_{y_j} c` of a classical amplitude in the input position is classical
+of the same order, with the derivatives of the terms of {lean}`c` as its terms. -/
 def spatialDerivSnd (j : Fin n) (c : ClassicalAmplitude n V W m) : ClassicalAmplitude n V W m where
   toAmplitude := Amplitude.spatialDerivSnd j c.toAmplitude
   term i := (c.term i).spatialDeriv (0, EuclideanSpace.single j 1)
@@ -491,9 +506,9 @@ theorem term_spatialDerivSnd (j : Fin n) (c : ClassicalAmplitude n V W m) (i : �
     (spatialDerivSnd j c).term i = (c.term i).spatialDeriv (0, EuclideanSpace.single j 1) :=
   (rfl)
 
-/-- The frequency derivative of a classical amplitude has classical remainders: up to an
-amplitude vanishing at large frequencies, the derivative of the remainder of `c` after `N` terms
-is the remainder of `∂_{ξ_j} c` after `N` terms. -/
+/-- The frequency derivative of a classical amplitude has classical remainders: up to an amplitude
+vanishing at large frequencies, the derivative of the remainder of {lean}`c` after {lean}`N` terms
+is the remainder of $`\partial_{\xi_j} c` after {lean}`N` terms. -/
 private theorem exists_remainder_frequencyDeriv (j : Fin n) (c : ClassicalAmplitude n V W m)
     (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) :
     ∃ r : Amplitude n V W (m - 1 - N), ∀ p, r.coefficient p =
@@ -517,8 +532,9 @@ private theorem exists_remainder_frequencyDeriv (j : Fin n) (c : ClassicalAmplit
       simp
   exact ⟨r, fun p ↦ congrFun hr p⟩
 
-/-- The derivative `∂_{ξ_j} c` of a classical amplitude of order `m` in the frequency is
-classical of order `m - 1`, with the derivatives of the terms of `c` as its terms. -/
+/-- The derivative $`\partial_{\xi_j} c` of a classical amplitude of order {lean}`m` in the
+frequency is classical of order $`m - 1`, with the derivatives of the terms of {lean}`c` as its
+terms. -/
 def frequencyDeriv (j : Fin n) (c : ClassicalAmplitude n V W m) :
     ClassicalAmplitude n V W (m - 1) where
   toAmplitude := Amplitude.frequencyDeriv j c.toAmplitude
@@ -542,8 +558,8 @@ end Operations
 
 section LeftTerm
 
-/-- The remainder of the term `leftTerm c k` of the left symbol expansion of a classical amplitude
-after `N` homogeneous terms has order `m - k - N`. -/
+/-- The remainder of the term {lean}`leftTerm c k` of the left symbol expansion of a classical
+amplitude after {lean}`N` homogeneous terms has order $`m - k - N`. -/
 private theorem exists_remainder_leftTerm (χ : FrequencyCutoff (CoordinateSpace n)) (k : ℕ) :
     ∀ {m : ℝ} (c : ClassicalAmplitude n V W m) (N : ℕ), ∃ r : Symbol n V W (m - k - N), ∀ p,
       r.coefficient p = (c.toAmplitude.leftTerm k).coefficient p -
@@ -568,11 +584,12 @@ private theorem exists_remainder_leftTerm (χ : FrequencyCutoff (CoordinateSpace
     rw [Finset.sum_comm (s := range N)]
     simp only [smul_comm (χ p.2)]
 
-/-- The term `((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w c)(x, x, ξ)` of order `m - k` of the left
-symbol expansion of a classical amplitude `c` of order `m`, as a classical symbol: its full symbol
-is `TauCeti.Amplitude.leftTerm` (`TauCeti.ClassicalAmplitude.toSymbol_leftTerm`) and its
-homogeneous terms are the terms `(c_{m-j}).leftTerm k` of the homogeneous terms of `c`
-(`TauCeti.ClassicalAmplitude.term_leftTerm`). -/
+/-- The term $`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w c)(x, x, \xi)` of order
+$`m - k` of the left symbol expansion of a classical amplitude {lean}`c` of order {lean}`m`, as a
+classical symbol: its full symbol is {name}`TauCeti.Amplitude.leftTerm`
+({forward}`TauCeti.ClassicalAmplitude.toSymbol_leftTerm`) and its homogeneous terms are the terms
+$`\operatorname{leftTerm}(c_{m-j}, k)` of the homogeneous terms of {lean}`c`
+({forward}`TauCeti.ClassicalAmplitude.term_leftTerm`). -/
 def leftTerm (c : ClassicalAmplitude n V W m) (k : ℕ) : ClassicalSymbol n V W (m - k) where
   toSymbol := c.toAmplitude.leftTerm k
   term j := ((c.term j).leftTerm k).castDegree (by ring)
@@ -594,11 +611,12 @@ end LeftTerm
 
 section LeftSymbol
 
-/-- **Classical remainders of the left symbol expansion.** If a symbol `b` of order `m` is an
-asymptotic sum `b ∼ ∑ₖ leftTerm c k` of the terms of the left symbol expansion of a classical
-amplitude `c`, then its remainder after the first `N` homogeneous terms `leftTerms c.term` has order
-`m - N`: it is the remainder of the asymptotic sum after `N` terms, plus the remainder after
-`N - k` homogeneous terms of each term `leftTerm c k`, `k < N`. -/
+/-- *Classical remainders of the left symbol expansion.* If a symbol {lean}`b` of order {lean}`m` is
+an asymptotic sum $`b \sim \sum_k \operatorname{leftTerm}(c, k)` of the terms of the left symbol
+expansion of a classical amplitude {lean}`c`, then its remainder after the first {lean}`N`
+homogeneous terms {lean}`leftTerms c.term` has order $`m - N`: it is the remainder of the asymptotic
+sum after {lean}`N` terms, plus the remainder after $`N - k` homogeneous terms of each term
+$`\operatorname{leftTerm}(c, k)`, $`k < N`. -/
 theorem exists_remainder_leftTerms_of_isAsymptoticSum (c : ClassicalAmplitude n V W m)
     {b : Symbol n V W m}
     (hb : (Symbol.inclusion (by simp) b : Symbol n V W (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum
@@ -611,11 +629,12 @@ theorem exists_remainder_leftTerms_of_isAsymptoticSum (c : ClassicalAmplitude n 
 
 variable [CompleteSpace W]
 
-/-- **The left symbol of a classical amplitude is classical.** For a classical amplitude `c` of
-order `m` with proper input support, the left symbol `c.toAmplitude.leftSymbol hc`, whose
-quantization is that of `c`, is a classical symbol of order `m`. Its homogeneous terms are
-`leftTerms c.term`: the term of degree `m - j` is
-`∑_{k ≤ j} ((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w c_{m-j+k})(x, x, ξ)`. -/
+/-- *The left symbol of a classical amplitude is classical.* For a classical amplitude {lean}`c` of
+order {lean}`m` with proper input support, the left symbol {lean}`c.toAmplitude.leftSymbol hc`,
+whose quantization is that of {lean}`c`, is a classical symbol of order {lean}`m`. Its homogeneous
+terms are {lean}`leftTerms c.term`: the term of degree $`m - j` is
+$`\sum_{k \le j} \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w c_{m-j+k})(x, x, \xi)`.
+-/
 def leftSymbol (c : ClassicalAmplitude n V W m) (hc : c.toAmplitude.HasProperInputSupport) :
     ClassicalSymbol n V W m where
   toSymbol := c.toAmplitude.leftSymbol hc
@@ -633,8 +652,8 @@ theorem toSymbol_leftSymbol : (c.leftSymbol hc).toSymbol = c.toAmplitude.leftSym
 theorem term_leftSymbol (j : ℕ) : (c.leftSymbol hc).term j = leftTerms c.term j :=
   (rfl)
 
-/-- **The principal symbol of the left symbol** of a classical amplitude is the restriction
-`c_m(x, x, ξ)` of its leading term to the diagonal. -/
+/-- *The principal symbol of the left symbol* of a classical amplitude is the restriction
+$`c_m(x, x, \xi)` of its leading term to the diagonal. -/
 @[simp]
 theorem principal_leftSymbol : (c.leftSymbol hc).principal = c.diagonal.principal := by
   ext1
@@ -654,10 +673,10 @@ variable {κ : CoordinateSpace n → CoordinateSpace n}
   {M : CoordinateSpace n × CoordinateSpace n → CoordinateSpace n →L[ℝ] CoordinateSpace n}
   {g : CoordinateSpace n × CoordinateSpace n → ℝ}
 
-/-- The function `z ↦ G(z) • a(pos z, L(z) ξ(z))` built from a homogeneous symbol `a` and smooth
-maps is smooth near every `z` with `ξ(z) ≠ 0` at which `L(z)` is invertible if `z` lies in the
-support of `G`: on the support the frequency `L(z) ξ(z)` is nonzero, and off it the function
-vanishes nearby. -/
+/-- The function $`z \mapsto G(z) \cdot a(\operatorname{pos}(z), L(z) \xi(z))` built from a
+homogeneous symbol {lean}`a` and smooth maps is smooth near every {lean}`z` with $`\xi(z) \ne 0` at
+which $`L(z)` is invertible if {lean}`z` lies in the support of {lean}`G`: on the support the
+frequency $`L(z) \xi(z)` is nonzero, and off it the function vanishes nearby. -/
 private theorem contDiffAt_smul_coefficient_clm_apply {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {m' : ℝ} (a : HomogeneousSymbol X (CoordinateSpace n) V W m') {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] {G : Z → ℝ} {pos : Z → X}
@@ -679,10 +698,11 @@ private theorem contDiffAt_smul_coefficient_clm_apply {X : Type*} [NormedAddComm
       simp [image_eq_zero_of_notMem_tsupport hz']
     exact contDiffAt_const.congr_of_eventuallyEq h0
 
-/-- The term `g(x, y) • a(κ x, M(x, y) ξ)` of a homogeneous symbol `a` of degree `m`, for a smooth
-map `κ`, a smooth family `M(x, y)` of linear maps and a smooth weight `g` such that `M(x, y)` is
-invertible on the support of `g`; it is homogeneous of degree `m` in `ξ`. These are the terms of
-the amplitude `TauCeti.ClassicalSymbol.compAmplitude` of a classical symbol. -/
+/-- The term $`g(x, y) \cdot a(\kappa x, M(x, y) \xi)` of a homogeneous symbol {lean}`a` of degree
+{lean}`m`, for a smooth map {lean}`κ`, a smooth family $`M(x, y)` of linear maps and a smooth weight
+{lean}`g` such that $`M(x, y)` is invertible on the support of {lean}`g`; it is homogeneous of
+degree {lean}`m` in $`\xi`. These are the terms of the amplitude
+{forward}`TauCeti.ClassicalSymbol.compAmplitude` of a classical symbol. -/
 def HomogeneousSymbol.compAmplitude
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (hκ : ContDiff ℝ ∞ κ)
     (hM : ContDiff ℝ ∞ M) (hg : ContDiff ℝ ∞ g) (hgM : ∀ w ∈ tsupport g, IsUnit (M w)) :
@@ -707,10 +727,10 @@ theorem HomogeneousSymbol.coefficient_compAmplitude
     (a.compAmplitude hκ hM hg hgM).coefficient q = g q.1 • a.coefficient (κ q.1.1, M q.1 q.2) :=
   (rfl)
 
-/-- The amplitude `g(x, y) • b(κ x, M(x, y) ξ)` of a classical symbol `b` minus its first `N`
-cut-off terms is the amplitude of the remainder of `b` off the support of `g` and, if
-`‖v‖ ≤ c ‖M(x, y) v‖` on the support of `g`, at frequencies `‖ξ‖ ≥ 2 c`: there
-`χ(M(x, y) ξ) = χ(ξ) = 1`. -/
+/-- The amplitude $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)` of a classical symbol {lean}`b` minus
+its first {lean}`N` cut-off terms is the amplitude of the remainder of {lean}`b` off the support of
+{lean}`g` and, if $`\|v\| \le c \|M(x, y) v\|` on the support of {lean}`g`, at frequencies
+$`\|\xi\| \ge 2 c`: there $`\chi(M(x, y) \xi) = \chi(\xi) = 1`. -/
 private theorem coefficient_compAmplitude_sub_sum_eq (b : ClassicalSymbol n V W m)
     (hκ : ContDiff ℝ ∞ κ) (hM : ContDiff ℝ ∞ M) (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g)
     (hgM : ∀ w ∈ tsupport g, IsUnit (M w)) (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ)
@@ -731,9 +751,10 @@ private theorem coefficient_compAmplitude_sub_sum_eq (b : ClassicalSymbol n V W 
       Finset.smul_sum]
   · simp [image_eq_zero_of_notMem_tsupport hw]
 
-/-- The remainders of the amplitude `g(x, y) • b(κ x, M(x, y) ξ)` of a classical symbol `b`: at
-large frequencies, the remainder after `N` terms is the amplitude of the remainder of `b`, since
-`χ(M(x, y) ξ) = χ(ξ) = 1` there on the support of `g`. -/
+/-- The remainders of the amplitude $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)` of a classical symbol
+{lean}`b`: at large frequencies, the remainder after {lean}`N` terms is the amplitude of the
+remainder of {lean}`b`, since $`\chi(M(x, y) \xi) = \chi(\xi) = 1` there on the support of
+{lean}`g`. -/
 private theorem exists_remainder_compAmplitude (b : ClassicalSymbol n V W m)
     (hκ : ContDiff ℝ ∞ κ) (hM : ContDiff ℝ ∞ M) (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g)
     (hgM : ∀ w ∈ tsupport g, IsUnit (M w)) (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) :
@@ -752,10 +773,10 @@ private theorem exists_remainder_compAmplitude (b : ClassicalSymbol n V W m)
         (fun w hw v ↦ (hcS w hw v).2) (Or.inr hξ)
   exact ⟨r, fun p ↦ congrFun hr p⟩
 
-/-- The amplitude `g(x, y) • b(κ x, M(x, y) ξ)` of a classical symbol `b` of order `m`
-(`TauCeti.Symbol.compAmplitude`) is a classical amplitude of order `m`, whose terms are the
-amplitudes `g(x, y) • b_{m-j}(κ x, M(x, y) ξ)` of the homogeneous terms of `b`. These amplitudes
-arise from changes of coordinates (Kuranishi's trick). -/
+/-- The amplitude $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)` of a classical symbol {lean}`b` of order
+{lean}`m` ({name}`TauCeti.Symbol.compAmplitude`) is a classical amplitude of order {lean}`m`, whose
+terms are the amplitudes $`g(x, y) \cdot b_{m-j}(\kappa x, M(x, y) \xi)` of the homogeneous terms of
+{lean}`b`. These amplitudes arise from changes of coordinates (Kuranishi's trick). -/
 def ClassicalSymbol.compAmplitude (b : ClassicalSymbol n V W m)
     (hκ : ContDiff ℝ ∞ κ) (hM : ContDiff ℝ ∞ M) (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g)
     (hgM : ∀ w ∈ tsupport g, IsUnit (M w)) : ClassicalAmplitude n V W m where
@@ -776,15 +797,15 @@ theorem ClassicalSymbol.term_compAmplitude (j : ℕ) :
     (b.compAmplitude hκ hM hg hgc hgM).term j = (b.term j).compAmplitude hκ hM hg hgM :=
   (rfl)
 
-/-- The amplitude `g(x, y) • b(κ x, M(x, y) ξ)` has proper input support. -/
+/-- The amplitude $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)` has proper input support. -/
 theorem ClassicalSymbol.hasProperInputSupport_compAmplitude :
     (b.compAmplitude hκ hM hg hgc hgM).toAmplitude.HasProperInputSupport := by
   rw [ClassicalSymbol.toAmplitude_compAmplitude]
   exact b.toSymbol.hasProperInputSupport_compAmplitude hκ hM hg hgc hgM
 
-/-- **The principal symbol in moving frequency coordinates.** The left symbol of the amplitude
-`g(x, y) • b(κ x, M(x, y) ξ)` of a classical symbol `b` is a classical symbol whose principal
-symbol is `g(x, x) • σ(b)(κ x, M(x, x) ξ)`. -/
+/-- *The principal symbol in moving frequency coordinates.* The left symbol of the amplitude
+$`g(x, y) \cdot b(\kappa x, M(x, y) \xi)` of a classical symbol {lean}`b` is a classical symbol
+whose principal symbol is $`g(x, x) \cdot \sigma(b)(\kappa x, M(x, x) \xi)`. -/
 theorem ClassicalSymbol.coefficient_principal_leftSymbol_compAmplitude
     [CompleteSpace W] (x ξ : CoordinateSpace n) :
     ((b.compAmplitude hκ hM hg hgc hgM).leftSymbol
@@ -804,17 +825,18 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {M : (CoordinateSpace n × CoordinateSpace n) × P → CoordinateSpace n →L[ℝ] CoordinateSpace n}
   {g : (CoordinateSpace n × CoordinateSpace n) × P → ℝ}
 
-/-- The **classical amplitudes `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)`** of a classical symbol `b`
-of order `m`, for data depending smoothly on a parameter `p` in a normed space `P`: a smooth map
-`κ`, a smooth family `M` of linear maps of `ℝⁿ`, and a smooth weight `g` with compact support in
-`(x, y, p)` such that `M(x, y, p)` is invertible on the support of `g`. For each `p` this is the
-classical amplitude `TauCeti.ClassicalSymbol.compAmplitude` of the data at `p`. Its full amplitudes
-form the family `TauCeti.Symbol.compAmplitudeFamily`
-(`TauCeti.ClassicalSymbol.toAmplitude_compAmplitudeFamily`), the jets of its homogeneous terms are
-jointly continuous in `p`
-(`TauCeti.ClassicalSymbol.continuousOn_iteratedFDeriv_coefficient_term_compAmplitudeFamily`), and
-its remainders satisfy estimates uniform in `p`
-(`TauCeti.ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily`). -/
+/-- The *classical amplitudes $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)`* of a classical
+symbol {lean}`b` of order {lean}`m`, for data depending smoothly on a parameter {lean}`p` in a
+normed space {lean}`P`: a smooth map {lean}`κ`, a smooth family {lean}`M` of linear maps of
+$`\mathbb{R}^n`, and a smooth weight {lean}`g` with compact support in $`(x, y, p)` such that
+$`M(x, y, p)` is invertible on the support of {lean}`g`. For each {lean}`p` this is the classical
+amplitude {name}`TauCeti.ClassicalSymbol.compAmplitude` of the data at {lean}`p`. Its full
+amplitudes form the family {name}`TauCeti.Symbol.compAmplitudeFamily`
+({forward}`TauCeti.ClassicalSymbol.toAmplitude_compAmplitudeFamily`), the jets of its homogeneous
+terms are jointly continuous in {lean}`p`
+({forward}`TauCeti.ClassicalSymbol.continuousOn_iteratedFDeriv_coefficient_term_compAmplitudeFamily`),
+and its remainders satisfy estimates uniform in {lean}`p`
+({forward}`TauCeti.ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily`). -/
 def ClassicalSymbol.compAmplitudeFamily (b : ClassicalSymbol n V W m) (hκ : ContDiff ℝ ∞ κ)
     (hM : ContDiff ℝ ∞ M) (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g)
     (hgM : ∀ w ∈ tsupport g, IsUnit (M w)) (p : P) : ClassicalAmplitude n V W m :=
@@ -827,8 +849,8 @@ variable (hκ : ContDiff ℝ ∞ κ) (hM : ContDiff ℝ ∞ M) (hg : ContDiff �
   (hgc : HasCompactSupport g) (hgM : ∀ w ∈ tsupport g, IsUnit (M w))
 
 include hκ hM hg hgM in
-/-- The terms `g(x, y, p) • a(κ(x, p), M(x, y, p) ξ)` of a homogeneous symbol `a`, as one
-homogeneous symbol with the parameter `p` among the positions. -/
+/-- The terms $`g(x, y, p) \cdot a(\kappa(x, p), M(x, y, p) \xi)` of a homogeneous symbol {lean}`a`,
+as one homogeneous symbol with the parameter $`p` among the positions. -/
 private def HomogeneousSymbol.compAmplitudeFamilyUncurry {m' : ℝ}
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m') :
     HomogeneousSymbol ((CoordinateSpace n × CoordinateSpace n) × P) (CoordinateSpace n) V W m' where
@@ -846,8 +868,9 @@ private def HomogeneousSymbol.compAmplitudeFamilyUncurry {m' : ℝ}
     exact smul_comm _ _ _
 
 include hκ hM hg hgM in
-/-- The cut-off terms `χ(ξ) g(x, y, p) • a(κ(x, p), M(x, y, p) ξ)` of a homogeneous symbol `a` are
-smooth in `(x, y, ξ)` and `p` together: near the zero frequency the cutoff vanishes. -/
+/-- The cut-off terms $`\chi(\xi) g(x, y, p) \cdot a(\kappa(x, p), M(x, y, p) \xi)` of a homogeneous
+symbol {lean}`a` are smooth in $`(x, y, \xi)` and $`p` together: near the zero frequency the cutoff
+vanishes. -/
 private theorem contDiff_cutoff_smul_coefficient_family {m' : ℝ}
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m')
     (χ : FrequencyCutoff (CoordinateSpace n)) :
@@ -860,8 +883,9 @@ private theorem contDiff_cutoff_smul_coefficient_family {m' : ℝ}
 
 variable (b : ClassicalSymbol n V W m)
 
-/-- For each parameter `p`, the family member is the classical amplitude
-`TauCeti.ClassicalSymbol.compAmplitude` of the data `κ(·, p)`, `M(·, p)` and `g(·, p)`. -/
+/-- For each parameter {lean}`p`, the family member is the classical amplitude
+{name}`TauCeti.ClassicalSymbol.compAmplitude` of the data $`\kappa(\cdot, p)`, $`M(\cdot, p)` and
+$`g(\cdot, p)`. -/
 theorem ClassicalSymbol.compAmplitudeFamily_eq_compAmplitude (p : P) :
     b.compAmplitudeFamily hκ hM hg hgc hgM p =
       b.compAmplitude (κ := fun x ↦ κ (x, p)) (M := fun w ↦ M (w, p))
@@ -871,8 +895,8 @@ theorem ClassicalSymbol.compAmplitudeFamily_eq_compAmplitude (p : P) :
           hgM _ (tsupport_comp_subset_preimage (f := fun w ↦ (w, p)) g (by fun_prop) hw) :=
   (rfl)
 
-/-- The full amplitudes of the family are the amplitudes `TauCeti.Symbol.compAmplitudeFamily` of
-the full symbol. -/
+/-- The full amplitudes of the family are the amplitudes {name}`TauCeti.Symbol.compAmplitudeFamily`
+of the full symbol. -/
 @[simp]
 theorem ClassicalSymbol.toAmplitude_compAmplitudeFamily (p : P) :
     (b.compAmplitudeFamily hκ hM hg hgc hgM p).toAmplitude =
@@ -880,14 +904,15 @@ theorem ClassicalSymbol.toAmplitude_compAmplitudeFamily (p : P) :
   rw [Symbol.compAmplitudeFamily_eq_compAmplitude,
     ClassicalSymbol.compAmplitudeFamily_eq_compAmplitude, ClassicalSymbol.toAmplitude_compAmplitude]
 
-/-- Each classical amplitude `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` of the family has proper
-input support. -/
+/-- Each classical amplitude $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` of the family has
+proper input support. -/
 theorem ClassicalSymbol.hasProperInputSupport_compAmplitudeFamily (p : P) :
     (b.compAmplitudeFamily hκ hM hg hgc hgM p).toAmplitude.HasProperInputSupport := by
   rw [ClassicalSymbol.toAmplitude_compAmplitudeFamily]
   exact b.toSymbol.hasProperInputSupport_compAmplitudeFamily hκ hM hg hgc hgM p
 
-/-- The homogeneous terms of the family are `g(x, y, p) • b_{m-j}(κ(x, p), M(x, y, p) ξ)`. -/
+/-- The homogeneous terms of the family are
+$`g(x, y, p) \cdot b_{m-j}(\kappa(x, p), M(x, y, p) \xi)`. -/
 @[simp]
 theorem ClassicalSymbol.coefficient_term_compAmplitudeFamily (p : P) (j : ℕ)
     (q : (CoordinateSpace n × CoordinateSpace n) × CoordinateSpace n) :
@@ -896,9 +921,9 @@ theorem ClassicalSymbol.coefficient_term_compAmplitudeFamily (p : P) (j : ℕ)
   rw [ClassicalSymbol.compAmplitudeFamily_eq_compAmplitude, ClassicalSymbol.term_compAmplitude,
     HomogeneousSymbol.coefficient_compAmplitude]
 
-/-- **Joint continuity of the jets of the homogeneous terms.** Away from the zero frequency, every
-iterated derivative of the term `g(x, y, p) • b_{m-j}(κ(x, p), M(x, y, p) ξ)` in `((x, y), ξ)` is
-jointly continuous in the parameter `p` and in `((x, y), ξ)`. -/
+/-- *Joint continuity of the jets of the homogeneous terms.* Away from the zero frequency, every
+iterated derivative of the term $`g(x, y, p) \cdot b_{m-j}(\kappa(x, p), M(x, y, p) \xi)` in
+$`((x, y), \xi)` is jointly continuous in the parameter $`p` and in $`((x, y), \xi)`. -/
 theorem ClassicalSymbol.continuousOn_iteratedFDeriv_coefficient_term_compAmplitudeFamily
     (j k : ℕ) :
     ContinuousOn
@@ -922,9 +947,9 @@ theorem ClassicalSymbol.continuousOn_iteratedFDeriv_coefficient_term_compAmplitu
   simp only [e]
   exact h.comp continuous_swap.continuousOn fun q hq ↦ hq.2
 
-/-- The difference between the remainder after `N` terms of the classical amplitude
-`g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` and the amplitude of the remainder of `b` is smooth in
-`(x, y, ξ)` and `p` together. -/
+/-- The difference between the remainder after {lean}`N` terms of the classical amplitude
+$`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` and the amplitude of the remainder of {lean}`b`
+is smooth in $`(x, y, \xi)` and $`p` together. -/
 private theorem ClassicalSymbol.contDiff_coefficient_remainder_compAmplitudeFamily_sub
     (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) :
     ContDiff ℝ ∞ fun s : (CoordinateSpace n × CoordinateSpace n × CoordinateSpace n) × P ↦
@@ -943,10 +968,10 @@ private theorem ClassicalSymbol.contDiff_coefficient_remainder_compAmplitudeFami
   exact (b.toSymbol.contDiff_coefficient_compAmplitudeFamily_uncurry hκ hM hg hgc hgM).sub
     (ContDiff.sum fun j _ ↦ contDiff_cutoff_smul_coefficient_family hκ hM hg hgM (b.term j) χ)
 
-/-- **Uniform remainder estimates.** For every frequency cutoff `χ` and every `N`, the remainders
-after `N` terms of the classical amplitudes `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` satisfy the
-amplitude estimates of order `m - N` with constants independent of the parameter `p` and of the
-positions. -/
+/-- *Uniform remainder estimates.* For every frequency cutoff {lean}`χ` and every {lean}`N`, the
+remainders after {lean}`N` terms of the classical amplitudes
+$`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` satisfy the amplitude estimates of order
+$`m - N` with constants independent of the parameter $`p` and of the positions. -/
 theorem ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily
     (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) (α γ β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ p x y ξ, ‖iteratedFDerivAlong ℝ (amplitudeDirections α γ β)

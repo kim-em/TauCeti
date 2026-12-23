@@ -10,66 +10,81 @@ public import TauCeti.Analysis.Polynomial.Ultra
 public import TauCeti.LinearAlgebra.HermiteInterpolation
 import TauCeti.RingTheory.PowerSeries.GaussNorm.Estimates
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric coefficient bounds for Hermite interpolation
 
-Over an ultrametric normed field `K` (or more generally an ultrametric seminormed commutative ring
-with `‖1‖ = 1` and multiplicative norm), let `a : ι → K` be nodes in the closed unit ball whose
-differences from `a r` are units of norm at least `ϱ ∈ (0, 1]`. Although the Hermite basis
-polynomial `Polynomial.hermiteBasis ha m ⟨r, s⟩` has degree below `M = ∑ i, m i` and vanishes to
-order `m i` at every node `a i` with `i ≠ r` and to order `s` at `a r` (with Hasse jets `δ_{k, s}`
-for `k < m r`), bounding its coefficients by `ϱ ^ (-M)` requires working in a local shifted
-variable at radius `ϱ` rather than at radius `1`.
+Over an ultrametric normed field $`K` (or more generally an ultrametric seminormed commutative ring
+with $`\|1\| = 1` and multiplicative norm), let $`a : \iota \to K` be nodes in the closed unit ball
+whose differences from $`a(r)` are units of norm at least $`\varrho \in (0, 1]`. Although the
+Hermite basis polynomial {name}`Polynomial.hermiteBasis` $`ha`, $`m`, $`(r, s)` has degree below
+$`M = \sum_i m(i)` and vanishes to order $`m(i)` at every node $`a(i)` with $`i \ne r` and to order
+$`s` at $`a(r)` (with Hasse jets $`\delta_{k, s}` for $`k < m(r)`), bounding its coefficients by
+$`\varrho^{-M}` requires working in a local shifted variable at radius $`\varrho` rather than at
+radius $`1`.
 
-Specifically, `Polynomial.hermiteBasis_eq_prod_mul_pow_mul_taylor` expresses
-`hermiteBasis ha m ⟨r, s⟩` as
-`(∏ i ≠ r, (X - C (a i)) ^ m i) * (X - C (a r)) ^ s * taylor (-a r) h`, where `h` is the
-truncation `PowerSeries.trunc (m r - s)` of
-`∏ i ≠ r, (C (v i) * ∑ k, (-v i) ^ k * X ^ k) ^ m i` with `(a r - a i) * v i = 1`. Bounding each
-truncated geometric series naively at radius `1` would give a bound of `ϱ ^ (-(m r - s))` per
-linear factor and lose a quadratic exponent `ϱ ^ (-(m r - s) * ∑ i ≠ r, m i)`. At the Gauss radius
-`ϱ`, however, `‖v i‖ * ϱ ≤ 1` bounds the `ϱ`-weighted coefficients of each truncated geometric
-factor by `‖v i‖` (`PowerSeries.norm_coeff_trunc_C_mul_mk_pow_mul_pow_le`). Ultrametric
-submultiplicativity of `ϱ`-weighted coefficient bounds (`Polynomial.norm_coeff_prod_mul_pow_le`)
-then bounds the `d`-th coefficient of the truncated product by `(∏ i ≠ r, ‖v i‖ ^ m i) * ϱ ^ (-d)`
-for every `d`. Rescaling from `ϱ` to the node radius `B ≥ ϱ` across natural degree at most
-`m r - 1 - s` (`Polynomial.norm_coeff_mul_pow_le_of_natDegree_le`), shifting back by `-a r` via
-Taylor invariance (`Polynomial.norm_coeff_taylor_mul_pow_le`), and multiplying by the global linear
-factors gives the sharp exponent `M - 1 - s ≤ M`.
+Specifically, {name}`Polynomial.hermiteBasis_eq_prod_mul_pow_mul_taylor` expresses
+{name}`Polynomial.hermiteBasis` $`ha`, $`m`, $`(r, s)` as
+$`\left(\prod_{i \ne r} (X - C(a(i)))^{m(i)}\right) \cdot (X - C(a(r)))^s \cdot \operatorname{taylor}(-a(r), h)`,
+where $`h` is the truncation {name}`PowerSeries.trunc` at $`m(r) - s` of
+$`\prod_{i \ne r} \left(C(v(i)) \cdot \sum_k (-v(i))^k X^k\right)^{m(i)}` with
+$`(a(r) - a(i)) \cdot v(i) = 1`. Bounding each truncated geometric series naively at radius $`1`
+would give a bound of $`\varrho^{-(m r - s)}` per linear factor and lose a quadratic exponent
+$`\varrho^{-(m(r) - s) \cdot \sum_{i \ne r} m(i)}`. At the Gauss radius $`\varrho`, however,
+$`\|v(i)\| \cdot \varrho \le 1` bounds the $`\varrho`-weighted coefficients of each truncated
+geometric factor by $`\|v i\|` ({name}`PowerSeries.norm_coeff_trunc_C_mul_mk_pow_mul_pow_le`).
+Ultrametric submultiplicativity of $`\varrho`-weighted coefficient bounds
+({name}`Polynomial.norm_coeff_prod_mul_pow_le`) then bounds the $`d`-th coefficient of the truncated
+product by $`\left(\prod_{i \ne r} \|v(i)\|^{m(i)}\right) \cdot \varrho^{-d}` for every $`d`.
+Rescaling from $`\varrho` to the node radius $`B \ge \varrho` across natural degree at most
+$`m(r) - 1 - s` ({name}`Polynomial.norm_coeff_mul_pow_le_of_natDegree_le`), shifting back by
+$`-a(r)` via Taylor invariance ({name}`Polynomial.norm_coeff_taylor_mul_pow_le`), and multiplying by
+the global linear factors gives the sharp exponent $`M - 1 - s \le M`.
 
-In characteristic zero, passing from Hasse derivatives `hasseDeriv j` to ordinary derivatives
-`derivative^[j] = j ! • hasseDeriv j` divides the `(r, s)` basis polynomial by `s!`, multiplying the
-ultrametric coefficient bound by `‖((s! : ℕ) : K)⁻¹‖`
-(`Polynomial.exists_iterate_derivative_eval_eq_ite_of_isUltrametricDist`).
+In characteristic zero, passing from Hasse derivatives $`\operatorname{hasseDeriv}(j)` to ordinary
+derivatives $`\operatorname{derivative}^{[j]} = j! \cdot \operatorname{hasseDeriv}(j)` divides the
+$`(r, s)` basis polynomial by $`s!`, multiplying the ultrametric coefficient bound by
+$`\|((s! : \mathbb{N}) : K)^{-1}\|`
+({forward}`Polynomial.exists_iterate_derivative_eval_eq_ite_of_isUltrametricDist`).
 
 ## Main results
 
-* `Polynomial.norm_coeff_hermiteBasis_mul_pow_le`: `B`-weighted coefficient bound for
-  `hermiteBasis ha m x` over an ultrametric seminormed commutative ring in terms of explicit
-  inverses of `a x.1 - a i`.
-* `Polynomial.norm_coeff_hermiteBasis_mul_pow_le_prod_mul_pow_mul_pow`,
-  `Polynomial.norm_coeff_hermiteBasis_mul_pow_le_of_le_norm_sub`: `B`-weighted product and
-  uniform-separation bounds for `hermiteBasis ha m x` when `[NormMulClass R]`.
-* `Polynomial.norm_coeff_hermiteBasis_le_inv_prod_mul_inv_pow`,
-  `Polynomial.norm_coeff_hermiteBasis_le_inv_pow_sub`, `Polynomial.norm_coeff_hermiteBasis_le`:
-  unit-ball bounds for `hermiteBasis ha m x` under local separation from `a x.1`.
-* `Polynomial.norm_coeff_mul_pow_le_of_norm_eval_hasseDeriv_mul_pow_le`,
-  `Polynomial.norm_coeff_le_of_norm_eval_hasseDeriv_mul_pow_le`: `B`-weighted and unit-ball
-  coefficient bounds from Cauchy-scaled Hasse jets `‖(hasseDeriv k f).eval (a i)‖ * ϱ ^ k ≤ C`.
-* `Polynomial.norm_coeff_hermiteJetEquiv_symm_le`: coefficient bound
-  `C * (ϱ ^ ((∑ i, m i) - 1))⁻¹` for Hermite interpolation of Hasse jets bounded by `C`.
-* `Polynomial.exists_iterate_derivative_eval_eq_ite_of_isUltrametricDist`: existence of a
-  polynomial with Kronecker-delta iterated ordinary derivatives on `ϱ`-separated unit-ball nodes and
-  coefficients bounded by `‖((s.factorial : ℕ) : K)⁻¹‖ * (ϱ ^ (Fintype.card ι * S))⁻¹`.
+* {forward}`Polynomial.norm_coeff_hermiteBasis_mul_pow_le`: $`B`-weighted coefficient bound for
+  {name}`Polynomial.hermiteBasis` $`ha`, $`m`, $`x` over an ultrametric seminormed commutative ring
+  in terms of explicit inverses of $`a(x_1) - a(i)`.
+* {forward}`Polynomial.norm_coeff_hermiteBasis_mul_pow_le_prod_mul_pow_mul_pow`,
+  {forward}`Polynomial.norm_coeff_hermiteBasis_mul_pow_le_of_le_norm_sub`: $`B`-weighted product and
+  uniform-separation bounds for {name}`Polynomial.hermiteBasis` $`ha`, $`m`, $`x` when
+  {name}`NormMulClass` $`R`.
+* {forward}`Polynomial.norm_coeff_hermiteBasis_le_inv_prod_mul_inv_pow`,
+  {forward}`Polynomial.norm_coeff_hermiteBasis_le_inv_pow_sub`,
+  {forward}`Polynomial.norm_coeff_hermiteBasis_le`: unit-ball bounds for
+  {name}`Polynomial.hermiteBasis` $`ha`, $`m`, $`x` under local separation from $`a(x_1)`.
+* {forward}`Polynomial.norm_coeff_mul_pow_le_of_norm_eval_hasseDeriv_mul_pow_le`,
+  {forward}`Polynomial.norm_coeff_le_of_norm_eval_hasseDeriv_mul_pow_le`: $`B`-weighted and
+  unit-ball coefficient bounds from Cauchy-scaled Hasse jets
+  $`\|\operatorname{hasseDeriv}(k, f)(a(i))\| \cdot \varrho^k \le C`.
+* {forward}`Polynomial.norm_coeff_hermiteJetEquiv_symm_le`: coefficient bound
+  $`C \cdot \left(\varrho^{\sum_i m(i) - 1}\right)^{-1}` for Hermite interpolation of Hasse jets
+  bounded by $`C`.
+* {forward}`Polynomial.exists_iterate_derivative_eval_eq_ite_of_isUltrametricDist`: existence of a
+  polynomial with Kronecker-delta iterated ordinary derivatives on $`\varrho`-separated unit-ball
+  nodes and coefficients bounded by
+  $`\|((s! : \mathbb{N}) : K)^{-1}\| \cdot \left(\varrho^{\operatorname{card}(\iota) \cdot S}\right)^{-1}`.
 
 ## References
 
-* A. Baker, *Transcendental Number Theory*, Cambridge University Press (1975), Chapter 2, Lemma 7.
-* M. Karatarakis, Lean 4 formalization of `p`-adic Hermite interpolation in `mkaratarakis/mathlib4`
-  (branch `baker-padic`, commit `65cdef5722`,
-  `Mathlib/NumberTheory/Transcendental/Baker/Padic/Hermite.lean`), from which the statement of
-  `Polynomial.exists_iterate_derivative_eval_eq_ite_of_isUltrametricDist` is adapted.
+* A. Baker, _Transcendental Number Theory_, Cambridge University Press (1975), Chapter 2, Lemma 7.
+* M. Karatarakis, Lean 4 formalization of $`p`-adic Hermite interpolation in
+  [mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4) (branch
+  [baker-padic](https://github.com/mkaratarakis/mathlib4/tree/baker-padic), commit
+  [65cdef5722](https://github.com/mkaratarakis/mathlib4/commit/65cdef5722),
+  [Mathlib/NumberTheory/Transcendental/Baker/Padic/Hermite.lean](https://github.com/mkaratarakis/mathlib4/blob/65cdef5722/Mathlib/NumberTheory/Transcendental/Baker/Padic/Hermite.lean)),
+  from which the statement of
+  {forward}`Polynomial.exists_iterate_derivative_eval_eq_ite_of_isUltrametricDist` is adapted.
 -/
 
 public section
@@ -83,11 +98,12 @@ section SeminormedCommRing
 
 variable {ι R : Type*} [Fintype ι] [SeminormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
 
-/-- **Weighted ultrametric bound for the Hermite basis.** Over an ultrametric seminormed
-commutative ring with `‖1‖ = 1`, if all nodes lie in the closed ball of radius `B`, `0 < ϱ ≤ B`, and
-each difference `a x.1 - a i` (`i ≠ x.1`) has an inverse `v i` of norm at most `ϱ⁻¹`, then the
-`B`-weighted coefficients of `hermiteBasis ha m x` are bounded by
-`(∏ i ≠ x.1, (B * ‖v i‖) ^ m i) * B ^ x.2 * (B / ϱ) ^ (m x.1 - 1 - x.2)`. -/
+/-- *Weighted ultrametric bound for the Hermite basis.* Over an ultrametric seminormed commutative
+ring with $`\|1\| = 1`, if all nodes lie in the closed ball of radius {lean}`B`,
+$`0 < \varrho \le B`, and each difference $`a(x_1) - a(i)` ($`i \ne x_1`) has an inverse $`v(i)` of
+norm at most $`\varrho^{-1}`, then the {lean}`B`-weighted coefficients of
+{lean}`hermiteBasis ha m x` are bounded by
+{lean}`(∏ i ∈ univ.erase x.1, (B * ‖v i‖) ^ m i) * B ^ (x.2 : ℕ) * (B / ϱ) ^ (m x.1 - 1 - x.2)`. -/
 theorem norm_coeff_hermiteBasis_mul_pow_le [DecidableEq ι] {a : ι → R}
     (ha : Pairwise fun i j ↦ IsUnit (a i - a j)) (m : ι → ℕ) (x : Σ i, Fin (m i))
     {B ϱ : ℝ} (haB : ∀ i, ‖a i‖ ≤ B) (hϱ0 : 0 < ϱ) (hϱB : ϱ ≤ B) {v : ι → R}
@@ -140,11 +156,13 @@ theorem norm_coeff_hermiteBasis_mul_pow_le [DecidableEq ι] {a : ι → R}
 
 variable [NormMulClass R]
 
-/-- **Product-refined `B`-weighted bound for the Hermite basis.** Over an ultrametric seminormed
-commutative ring with `‖1‖ = 1` and multiplicative norm, if all nodes have norm at most `B`,
-`0 < ϱ ≤ B`, and every other node has distance at least `ϱ` from `a x.1`, then the `B`-weighted
-coefficients of `hermiteBasis ha m x` are bounded by
-`(∏ i ≠ x.1, (B / ‖a x.1 - a i‖) ^ m i) * B ^ x.2 * (B / ϱ) ^ (m x.1 - 1 - x.2)`. -/
+/-- *Product-refined {lean}`B`-weighted bound for the Hermite basis.* Over an ultrametric seminormed
+commutative ring with $`\|1\| = 1` and multiplicative norm, if all nodes have norm at most
+{lean}`B`, $`0 < \varrho \le B`, and every other node has distance at least {lean}`ϱ` from
+{lean}`a x.1`, then the {lean}`B`-weighted coefficients of {lean}`hermiteBasis ha m x` are bounded
+by
+{lean}`(∏ i ∈ univ.erase x.1, (B / ‖a x.1 - a i‖) ^ m i) * B ^ (x.2 : ℕ) * (B / ϱ) ^ (m x.1 - 1 - x.2)`.
+-/
 theorem norm_coeff_hermiteBasis_mul_pow_le_prod_mul_pow_mul_pow [DecidableEq ι] {a : ι → R}
     (ha : Pairwise fun i j ↦ IsUnit (a i - a j)) (m : ι → ℕ) (x : Σ i, Fin (m i))
     {B ϱ : ℝ} (haB : ∀ i, ‖a i‖ ≤ B) (hϱ0 : 0 < ϱ) (hϱB : ϱ ≤ B)
@@ -168,10 +186,11 @@ theorem norm_coeff_hermiteBasis_mul_pow_le_prod_mul_pow_mul_pow [DecidableEq ι]
     prod_congr rfl fun i hi ↦ by rw [hv_norm i (mem_erase.1 hi).1, div_eq_mul_inv]
   rw [hprod]
 
-/-- Over an ultrametric seminormed commutative ring with `‖1‖ = 1` and multiplicative norm, if all
-nodes have norm at most `B`, `0 < ϱ ≤ B`, and every other node has distance at least `ϱ` from
-`a x.1`, then the `B`-weighted coefficients of `hermiteBasis ha m x` are bounded by
-`B ^ x.2 * (B / ϱ) ^ ((∑ i, m i) - 1 - x.2)`. -/
+/-- Over an ultrametric seminormed commutative ring with $`\|1\| = 1` and multiplicative norm, if
+all nodes have norm at most {lean}`B`, $`0 < \varrho \le B`, and every other node has distance at
+least {lean}`ϱ` from {lean}`a x.1`, then the {lean}`B`-weighted coefficients of
+{lean}`hermiteBasis ha m x` are bounded by {lean}`B ^ (x.2 : ℕ) * (B / ϱ) ^ ((∑ i, m i) - 1 - x.2)`.
+-/
 theorem norm_coeff_hermiteBasis_mul_pow_le_of_le_norm_sub {a : ι → R}
     (ha : Pairwise fun i j ↦ IsUnit (a i - a j)) (m : ι → ℕ) (x : Σ i, Fin (m i))
     {B ϱ : ℝ} (haB : ∀ i, ‖a i‖ ≤ B) (hϱ0 : 0 < ϱ) (hϱB : ϱ ≤ B)
@@ -199,9 +218,10 @@ theorem norm_coeff_hermiteBasis_mul_pow_le_of_le_norm_sub {a : ι → R}
           ((B / ϱ) ^ (∑ i ∈ univ.erase x.1, m i) * (B / ϱ) ^ (m x.1 - 1 - x.2)) := by ring
     _ = B ^ (x.2 : ℕ) * (B / ϱ) ^ ((∑ i, m i) - 1 - x.2) := by rw [← pow_add, hsum]
 
-/-- **Product-refined unit-ball bound for the Hermite basis.** For nodes in the closed unit ball
-whose distances from `a x.1` are at least `ϱ ∈ (0, 1]`, every coefficient of `hermiteBasis ha m x`
-has norm at most `(∏ i ≠ x.1, ‖a x.1 - a i‖ ^ m i)⁻¹ * (ϱ ^ (m x.1 - 1 - x.2))⁻¹`. -/
+/-- *Product-refined unit-ball bound for the Hermite basis.* For nodes in the closed unit ball whose
+distances from {lean}`a x.1` are at least $`\varrho \in (0, 1]`, every coefficient of
+{lean}`hermiteBasis ha m x` has norm at most
+{lean}`(∏ i ≠ x.1, ‖a x.1 - a i‖ ^ m i)⁻¹ * (ϱ ^ (m x.1 - 1 - x.2))⁻¹`. -/
 theorem norm_coeff_hermiteBasis_le_inv_prod_mul_inv_pow [DecidableEq ι] {a : ι → R}
     (ha : Pairwise fun i j ↦ IsUnit (a i - a j)) (m : ι → ℕ) (x : Σ i, Fin (m i))
     (ha1 : ∀ i, ‖a i‖ ≤ 1) {ϱ : ℝ} (hϱ0 : 0 < ϱ) (hϱ1 : ϱ ≤ 1)
@@ -211,9 +231,9 @@ theorem norm_coeff_hermiteBasis_le_inv_prod_mul_inv_pow [DecidableEq ι] {a : ι
   simpa [inv_pow, prod_inv_distrib] using
     norm_coeff_hermiteBasis_mul_pow_le_prod_mul_pow_mul_pow ha m x ha1 hϱ0 hϱ1 hsep n
 
-/-- **Sharp uniform-separation bound for the Hermite basis.** For nodes in the closed unit ball
-whose distances from `a x.1` are at least `ϱ ∈ (0, 1]`, every coefficient of `hermiteBasis ha m x`
-has norm at most `(ϱ ^ ((∑ i, m i) - 1 - x.2))⁻¹`. -/
+/-- *Sharp uniform-separation bound for the Hermite basis.* For nodes in the closed unit ball whose
+distances from {lean}`a x.1` are at least $`\varrho \in (0, 1]`, every coefficient of
+{lean}`hermiteBasis ha m x` has norm at most {lean}`(ϱ ^ ((∑ i, m i) - 1 - x.2))⁻¹`. -/
 theorem norm_coeff_hermiteBasis_le_inv_pow_sub {a : ι → R}
     (ha : Pairwise fun i j ↦ IsUnit (a i - a j)) (m : ι → ℕ) (x : Σ i, Fin (m i))
     (ha1 : ∀ i, ‖a i‖ ≤ 1) {ϱ : ℝ} (hϱ0 : 0 < ϱ) (hϱ1 : ϱ ≤ 1)
@@ -222,8 +242,9 @@ theorem norm_coeff_hermiteBasis_le_inv_pow_sub {a : ι → R}
   simpa [inv_pow] using
     norm_coeff_hermiteBasis_mul_pow_le_of_le_norm_sub ha m x ha1 hϱ0 hϱ1 hsep n
 
-/-- For nodes in the closed unit ball whose distances from `a x.1` are at least `ϱ ∈ (0, 1]`, every
-coefficient of `hermiteBasis ha m x` has norm at most `(ϱ ^ ∑ i, m i)⁻¹`. -/
+/-- For nodes in the closed unit ball whose distances from {lean}`a x.1` are at least
+$`\varrho \in (0, 1]`, every coefficient of {lean}`hermiteBasis ha m x` has norm at most
+{lean}`(ϱ ^ ∑ i, m i)⁻¹`. -/
 theorem norm_coeff_hermiteBasis_le {a : ι → R}
     (ha : Pairwise fun i j ↦ IsUnit (a i - a j)) (m : ι → ℕ) (x : Σ i, Fin (m i))
     (ha1 : ∀ i, ‖a i‖ ≤ 1) {ϱ : ℝ} (hϱ0 : 0 < ϱ) (hϱ1 : ϱ ≤ 1)
@@ -232,10 +253,11 @@ theorem norm_coeff_hermiteBasis_le {a : ι → R}
   (norm_coeff_hermiteBasis_le_inv_pow_sub ha m x ha1 hϱ0 hϱ1 hsep n).trans <|
     inv_anti₀ (pow_pos hϱ0 _) (pow_le_pow_of_le_one hϱ0.le hϱ1 (by omega))
 
-/-- **Weighted polynomial coefficient bound from Cauchy-scaled Hasse jets.** If `f` has degree below
-`∑ i, m i`, all nodes have norm at most `B` with pairwise unit differences of norm at least
-`ϱ ∈ (0, B]`, and `‖(hasseDeriv k f).eval (a i)‖ * ϱ ^ k ≤ C` for all `i` and `k < m i`, then
-`‖f.coeff n‖ * B ^ n ≤ C * (B / ϱ) ^ ((∑ i, m i) - 1)`. -/
+/-- *Weighted polynomial coefficient bound from Cauchy-scaled Hasse jets.* If {lean}`f` has degree
+below {lean}`∑ i, m i`, all nodes have norm at most {lean}`B` with pairwise unit differences of norm
+at least $`\varrho \in (0, B]`, and
+$`\|\operatorname{hasseDeriv}(k, f)(a(i))\| \cdot \varrho^k \le C` for all $`i` and $`k < m(i)`,
+then {lean}`‖f.coeff n‖ * B ^ n ≤ C * (B / ϱ) ^ ((∑ i, m i) - 1)`. -/
 theorem norm_coeff_mul_pow_le_of_norm_eval_hasseDeriv_mul_pow_le {a : ι → R}
     (ha : Pairwise fun i j ↦ IsUnit (a i - a j)) {m : ι → ℕ} {f : R[X]}
     (hf : f.degree < ∑ i, m i) {B ϱ C : ℝ} (haB : ∀ i, ‖a i‖ ≤ B) (hϱ0 : 0 < ϱ) (hϱB : ϱ ≤ B)
@@ -263,10 +285,10 @@ theorem norm_coeff_mul_pow_le_of_norm_eval_hasseDeriv_mul_pow_le {a : ι → R}
     _ ≤ C * (B / ϱ) ^ ((∑ i, m i) - 1) :=
         mul_le_mul_of_nonneg_right (hjet x.1 x.2 x.2.isLt) (pow_nonneg hBϱ0 _)
 
-/-- **Ultrametric bound for Hasse-jet Hermite interpolation.** If the nodes lie in the closed unit
-ball with pairwise unit differences of norm at least `ϱ ∈ (0, 1]` and all prescribed Hasse jets have
-norm at most `C ≥ 0`, then every coefficient of the Hermite interpolation polynomial has norm at
-most `C * (ϱ ^ ((∑ i, m i) - 1))⁻¹`. -/
+/-- *Ultrametric bound for Hasse-jet Hermite interpolation.* If the nodes lie in the closed unit
+ball with pairwise unit differences of norm at least $`\varrho \in (0, 1]` and all prescribed Hasse
+jets have norm at most $`C \ge 0`, then every coefficient of the Hermite interpolation polynomial
+has norm at most {lean}`C * (ϱ ^ ((∑ i, m i) - 1))⁻¹`. -/
 theorem norm_coeff_hermiteJetEquiv_symm_le {a : ι → R}
     (ha : Pairwise fun i j ↦ IsUnit (a i - a j)) (m : ι → ℕ)
     (ha1 : ∀ i, ‖a i‖ ≤ 1) {ϱ C : ℝ} (hϱ0 : 0 < ϱ) (hϱ1 : ϱ ≤ 1)
@@ -286,11 +308,12 @@ section NormedField
 
 variable {ι K : Type*} [Fintype ι] [NormedField K] [IsUltrametricDist K]
 
-/-- **Polynomial coefficient bound from Cauchy-scaled Hasse jets.** If `f` has degree below
-`∑ i, m i`, the nodes lie in the closed unit ball with pairwise distance at least `ϱ ∈ (0, 1]`, and
-`‖(hasseDeriv k f).eval (a i)‖ * ϱ ^ k ≤ C` for all `i` and `k < m i`, then every coefficient of `f`
-has norm at most `C * (ϱ ^ ((∑ i, m i) - 1))⁻¹`. The factor `ϱ ^ (-k)` in the `k`-th jet bound
-cancels against the `ϱ ^ k` saving in `Polynomial.norm_coeff_hermiteBasis_le_inv_pow_sub`. -/
+/-- *Polynomial coefficient bound from Cauchy-scaled Hasse jets.* If {lean}`f` has degree below
+{lean}`∑ i, m i`, the nodes lie in the closed unit ball with pairwise distance at least
+$`\varrho \in (0, 1]`, and $`\|\operatorname{hasseDeriv}(k, f)(a(i))\| \cdot \varrho^k \le C` for
+all $`i` and $`k < m(i)`, then every coefficient of {lean}`f` has norm at most
+{lean}`C * (ϱ ^ ((∑ i, m i) - 1))⁻¹`. The factor $`\varrho^{-k}` in the $`k`-th jet bound cancels
+against the $`\varrho^k` saving in {name}`Polynomial.norm_coeff_hermiteBasis_le_inv_pow_sub`. -/
 theorem norm_coeff_le_of_norm_eval_hasseDeriv_mul_pow_le {a : ι → K} {m : ι → ℕ} {f : K[X]}
     (hf : f.degree < ∑ i, m i) (ha1 : ∀ i, ‖a i‖ ≤ 1) {ϱ C : ℝ} (hϱ0 : 0 < ϱ) (hϱ1 : ϱ ≤ 1)
     (hsep : ∀ i j, i ≠ j → ϱ ≤ ‖a i - a j‖) (hC0 : 0 ≤ C)
@@ -301,12 +324,14 @@ theorem norm_coeff_le_of_norm_eval_hasseDeriv_mul_pow_le {a : ι → K} {m : ι 
   simpa [inv_pow] using
     norm_coeff_mul_pow_le_of_norm_eval_hasseDeriv_mul_pow_le ha hf ha1 hϱ0 hϱ1 hsep hC0 hjet n
 
-/-- **Hermite interpolation with ultrametric bounds** (Baker, Chapter 2, Lemma 7, non-archimedean
-analogue). Given `ϱ`-separated points `σ : ι → K` in the closed unit ball of a characteristic-zero
-ultrametric normed field, a multiplicity bound `S`, an index `r : ι`, and an order `s < S`, there
-exists a polynomial `W : K[X]` whose ordinary derivatives `(derivative^[j] W).eval (σ i)` for
-`j < S` form the Kronecker delta at `(r, s)` and whose coefficients satisfy
-`‖W.coeff n‖ ≤ ‖((s.factorial : ℕ) : K)⁻¹‖ * (ϱ ^ (Fintype.card ι * S))⁻¹`. -/
+/-- *Hermite interpolation with ultrametric bounds* (Baker, Chapter 2, Lemma 7, non-archimedean
+analogue). Given {lean}`ϱ`-separated points $`\sigma : \iota \to K` in the closed unit ball of a
+characteristic-zero ultrametric normed field, a multiplicity bound {lean}`S`, an index $`r : \iota`,
+and an order $`s < S`, there exists a polynomial $`W : K[X]` whose ordinary derivatives
+$`(\operatorname{derivative}^{[j]} W)(\sigma(i))` for $`j < S` form the Kronecker delta at $`(r, s)`
+and whose coefficients satisfy
+$`\|\operatorname{coeff}(W, n)\| \le \|((s! : \mathbb{N}) : K)^{-1}\| \cdot \left(\varrho^{\operatorname{card}(\iota) \cdot S}\right)^{-1}`.
+-/
 theorem exists_iterate_derivative_eval_eq_ite_of_isUltrametricDist {K : Type*}
     [NormedField K] [IsUltrametricDist K] [CharZero K] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (σ : ι → K)

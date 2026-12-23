@@ -10,62 +10,72 @@ import TauCeti.Analysis.PDE.Yamabe.LowerBound
 import TauCeti.Geometry.Manifold.ContMDiff.RPow
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.MeasureTheory.Integral.AbsRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of the Yamabe quotient and eigenfunctions of the conformal Laplacian
 
-Let `(M, g)` be a Riemannian manifold of dimension `n > 2`, with conformal Laplacian
-`L_g = aₙ Δ⁺_g + Scal_g` and Yamabe quotient
-`Q_g(w) = (∫ (aₙ |grad w|² + Scal_g w²) dV_g) / (∫ |w| ^ pₙ dV_g) ^ (2 / pₙ)`, where
-`aₙ = 4 (n - 1) / (n - 2)` and `pₙ = 2 n / (n - 2)`. This file shows that a positive eigenfunction
-of `L_g` determines the sign of the Yamabe quotient.
+Let $`(M, g)` be a Riemannian manifold of dimension $`n > 2`, with conformal Laplacian
+$`L_g = a_n \Delta^+_g + \operatorname{Scal}_g` and Yamabe quotient
+$`Q_g(w) = \left(\int (a_n |\operatorname{grad} w|^2 + \operatorname{Scal}_g w^2) \, dV_g\right) / \left(\int |w|^{p_n} \, dV_g\right)^{2 / p_n}`,
+where $`a_n = 4 (n - 1) / (n - 2)` and $`p_n = 2 n / (n - 2)`. This file shows that a positive
+eigenfunction of $`L_g` determines the sign of the Yamabe quotient.
 
-Let `u` be a positive smooth function with `L_g u = λ u`, for instance a first eigenfunction of
-`L_g` on a connected closed manifold. By the transformation law of scalar curvature, the conformal
-metric `ĝ = u ^ (4 / (n - 2)) g` has scalar curvature `Scal_ĝ = λ u ^ (-4 / (n - 2))`, which has the
-sign of `λ` everywhere, although it is generally not constant. The Yamabe quotient is conformally
-invariant, `Q_ĝ(v) = Q_g(u v)`, so writing an arbitrary function as `w = u (w / u)` turns
-statements about the sign of `Scal_ĝ` into statements about `Q_g`:
+Let $`u` be a positive smooth function with $`L_g u = \lambda u`, for instance a first eigenfunction
+of $`L_g` on a connected closed manifold. By the transformation law of scalar curvature, the
+conformal metric $`\hat{g} = u^{4 / (n - 2)} g` has scalar curvature
+$`\operatorname{Scal}_{\hat{g}} = \lambda u^{-4 / (n - 2)}`, which has the sign of $`\lambda`
+everywhere, although it is generally not constant. The Yamabe quotient is conformally invariant,
+$`Q_{\hat{g}}(v) = Q_g(u v)`, so writing an arbitrary function as $`w = u(w / u)` turns statements
+about the sign of $`\operatorname{Scal}_{\hat{g}}` into statements about $`Q_g`:
 
-* if `λ < 0`, then `Q_g(u) < 0`, since `∫ u L_g u dV = λ ∫ u² dV`;
-* if `λ ≥ 0`, then `Q_ĝ ≥ 0` because `Scal_ĝ ≥ 0`, hence `Q_g ≥ 0`, and `Q_g(u) = 0` if `λ = 0`;
-* if `λ > 0`, then `Scal_ĝ` is bounded below by a positive constant on a closed manifold, and the
-  Sobolev inequality `‖v‖_{pₙ} ≤ K (‖grad v‖₂ + ‖v‖₂)` for `ĝ` bounds `Q_ĝ`, hence `Q_g`, below by a
-  positive constant.
+* if $`\lambda < 0`, then $`Q_g(u) < 0`, since $`\int u L_g u \, dV = \lambda \int u^2 \, dV`;
+* if $`\lambda \ge 0`, then $`Q_{\hat{g}} \ge 0` because $`\operatorname{Scal}_{\hat{g}} \ge 0`,
+  hence $`Q_g \ge 0`, and $`Q_g(u) = 0` if $`\lambda = 0`;
+* if $`\lambda > 0`, then $`\operatorname{Scal}_{\hat{g}}` is bounded below by a positive constant
+  on a closed manifold, and the Sobolev inequality
+  $`\|v\|_{p_n} \le K (\|\operatorname{grad} v\|_2 + \|v\|_2)` for {forward_lean}`ĝ` bounds
+  $`Q_{\hat{g}}`, hence $`Q_g`, below by a positive constant.
 
-Consequently, on a nonempty closed manifold, the infimum of `Q_g` over nonzero `C²` functions has
-the sign of `λ`. The quotient is compared on `C²` functions, the regularity at which the energy
-identity and the conformal invariance are proved; the comparison with the infimum over the Sobolev
-space `H¹` is not made here.
+Consequently, on a nonempty closed manifold, the infimum of $`Q_g` over nonzero $`C^2` functions has
+the sign of $`\lambda`. The quotient is compared on $`C^2` functions, the regularity at which the
+energy identity and the conformal invariance are proved; the comparison with the infimum over the
+Sobolev space $`H^1` is not made here.
 
-As in `TauCeti.Yamabe.integral_energy_rescale`, the two metrics `g` and `ĝ` are installed one at a
-time as the `RiemannianBundle` instance of the tangent bundle of `M`.
+As in {name}`TauCeti.Yamabe.integral_energy_rescale`, the two metrics $`g` and {forward_lean}`ĝ` are
+installed one at a time as the
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance of the tangent
+bundle of $`M`.
 
 ## Main results
 
-In the namespace `TauCeti.Yamabe`:
+In the namespace TauCeti.Yamabe:
 
-* `sign_yamabeQuotient_of_conformalLaplacian_eq_mul`: an eigenfunction `L_g u = λ u` has `Q_g(u)` of
-  the sign of `λ`.
+* {forward (full := TauCeti.Yamabe.sign_yamabeQuotient_of_conformalLaplacian_eq_mul)}`sign_yamabeQuotient_of_conformalLaplacian_eq_mul`:
+  an eigenfunction $`L_g u = \lambda u` has $`Q_g(u)` of the sign of $`\lambda`.
 
-In the namespace `Bundle.ContMDiffRiemannianMetric`, for a smooth metric `g`:
+In the namespace {name}`Bundle.ContMDiffRiemannianMetric`, for a smooth metric $`g`:
 
-* `yamabeQuotient_nonneg_of_conformalLaplacian_eq_mul` and
-  `exists_pos_le_yamabeQuotient_of_conformalLaplacian_eq_mul`: a positive eigenfunction with
-  `λ ≥ 0`, respectively `λ > 0`, makes `Q_g` nonnegative, respectively bounded below by a positive
-  constant.
-* `sign_sInf_yamabeQuotient_of_conformalLaplacian_eq_mul`: the infimum of `Q_g` over nonzero `C²`
-  functions has the sign of `λ`.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.yamabeQuotient_nonneg_of_conformalLaplacian_eq_mul)}`yamabeQuotient_nonneg_of_conformalLaplacian_eq_mul`
+  and
+  {forward (full := Bundle.ContMDiffRiemannianMetric.exists_pos_le_yamabeQuotient_of_conformalLaplacian_eq_mul)}`exists_pos_le_yamabeQuotient_of_conformalLaplacian_eq_mul`:
+  a positive eigenfunction with $`\lambda \ge 0`, respectively $`\lambda > 0`, makes $`Q_g`
+  nonnegative, respectively bounded below by a positive constant.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.sign_sInf_yamabeQuotient_of_conformalLaplacian_eq_mul)}`sign_sInf_yamabeQuotient_of_conformalLaplacian_eq_mul`:
+  the infimum of $`Q_g` over nonzero $`C^2` functions has the sign of $`\lambda`.
 
-The scalar curvature of `ĝ` is computed in
-`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_of_conformalLaplacian_eq_mul`, and the
-conformal invariance `Q_ĝ(v) = Q_g(u v)` is
-`Bundle.ContMDiffRiemannianMetric.yamabeQuotient_rescale`. The positive lower bound on `Q_g` for
-positive scalar curvature is `TauCeti.Yamabe.exists_pos_le_yamabeQuotient_of_scalarCurvature_pos`.
+The scalar curvature of {forward_lean}`ĝ` is computed in
+{name}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_of_conformalLaplacian_eq_mul`, and
+the conformal invariance $`Q_{\hat{g}}(v) = Q_g(u v)` is
+{name}`Bundle.ContMDiffRiemannianMetric.yamabeQuotient_rescale`. The positive lower bound on $`Q_g`
+for positive scalar curvature is
+{name}`TauCeti.Yamabe.exists_pos_le_yamabeQuotient_of_scalarCurvature_pos`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91
   (the Yamabe functional, its conformal invariance, and the sign of the first eigenvalue of the
   conformal Laplacian).
 -/
@@ -89,8 +99,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The Yamabe quotient of an eigenfunction.** On a closed manifold of dimension `n > 2`, a
-nonzero `C²` solution `u` of `L_g u = λ u` has a Yamabe quotient `Q_g(u)` of the sign of `λ`. -/
+/-- *The Yamabe quotient of an eigenfunction.* On a closed manifold of dimension $`n > 2`, a nonzero
+$`C^2` solution {lean}`u` of $`L_g u = \lambda u` has a Yamabe quotient $`Q_g(u)` of the sign of
+$`\lambda`. -/
 theorem sign_yamabeQuotient_of_conformalLaplacian_eq_mul (hn : 2 < finrank ℝ E) {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) 2 u) (hu0 : u ≠ 0) {c : ℝ}
     (h : ∀ x, conformalLaplacian I u x = c * u x) :
@@ -125,9 +136,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsManifold I ∞ M] [MeasurableSpace M] [BorelSpace M]
   (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
 
-/-- **A nonnegative eigenvalue gives nonnegative Yamabe quotients.** In dimension `n > 2`, let `u`
-be a positive smooth solution of `L_g u = λ u` with `λ ≥ 0` on a manifold without boundary. Then
-`Q_g(w) ≥ 0` for every compactly supported `C²` function `w`. -/
+/-- *A nonnegative eigenvalue gives nonnegative Yamabe quotients.* In dimension $`n > 2`, let
+{lean}`u` be a positive smooth solution of $`L_g u = \lambda u` with $`\lambda \ge 0` on a manifold
+without boundary. Then $`Q_g(w) \ge 0` for every compactly supported $`C^2` function {lean}`w`. -/
 theorem yamabeQuotient_nonneg_of_conformalLaplacian_eq_mul (hn : 2 < finrank ℝ E) {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ x, (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩;
@@ -155,9 +166,10 @@ theorem yamabeQuotient_nonneg_of_conformalLaplacian_eq_mul (hn : 2 < finrank ℝ
 
 variable [CompactSpace M]
 
-/-- **A positive eigenvalue bounds the Yamabe quotient away from zero.** On a closed manifold of
-dimension `n > 2`, let `u` be a positive smooth solution of `L_g u = λ u` with `λ > 0`. Then there
-is a constant `C > 0` such that `C ≤ Q_g(w)` for every nonzero `C²` function `w`. -/
+/-- *A positive eigenvalue bounds the Yamabe quotient away from zero.* On a closed manifold of
+dimension $`n > 2`, let {lean}`u` be a positive smooth solution of $`L_g u = \lambda u` with
+$`\lambda > 0`. Then there is a constant $`C > 0` such that $`C \le Q_g(w)` for every nonzero $`C^2`
+function $`w`. -/
 theorem exists_pos_le_yamabeQuotient_of_conformalLaplacian_eq_mul (hn : 2 < finrank ℝ E)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x) {c : ℝ} (hc : 0 < c)
     (h : ∀ x, (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩;
@@ -189,9 +201,9 @@ theorem exists_pos_le_yamabeQuotient_of_conformalLaplacian_eq_mul (hn : 2 < finr
   have hx := congrFun hv x
   simpa [(hu_pos x).ne'] using hx
 
-/-- **The sign of the Yamabe quotient's infimum.** On a nonempty closed manifold of dimension
-`n > 2`, let `u` be a positive smooth solution of `L_g u = λ u`. Then the infimum of the Yamabe
-quotient `Q_g` over nonzero `C²` functions has the sign of `λ`. -/
+/-- *The sign of the Yamabe quotient's infimum.* On a nonempty closed manifold of dimension
+$`n > 2`, let {lean}`u` be a positive smooth solution of $`L_g u = \lambda u`. Then the infimum of
+the Yamabe quotient $`Q_g` over nonzero $`C^2` functions has the sign of $`\lambda`. -/
 theorem sign_sInf_yamabeQuotient_of_conformalLaplacian_eq_mul [Nonempty M] (hn : 2 < finrank ℝ E)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x) {c : ℝ}
     (h : ∀ x, (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩;

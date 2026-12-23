@@ -10,26 +10,31 @@ public import Mathlib.Basic.Real.Basic
 import Mathlib.FieldTheory.IsRealClosed.Real
 import TauCeti.Algebra.Polynomial.RealClosed.SumTwoSquares
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative real binary forms are sums of two squares
 
-A real form of degree `2 * d` in two variables that is nonnegative on `ℝ²` is a sum of the squares
-of two real forms of degree `d` (`MvPolynomial.IsHomogeneous.exists_eq_sq_add_sq_of_nonneg`).
-Setting the second variable to `1` gives a nonnegative polynomial in one variable of degree at most
-`2 * d`. This is a sum of two squares of polynomials of at most half its degree
-(`Polynomial.exists_eq_sq_add_sq_of_nonneg`, over every ordered real closed field), and Mathlib's
-`Polynomial.homogenize` returns the two squares to forms of degree `d`. Together with the case of
-one variable, this is Hilbert's positive case of nonnegative forms in two variables.
+A real form of degree $`2 \cdot d` in two variables that is nonnegative on $`\mathbb{R}^2` is a sum
+of the squares of two real forms of degree $`d`
+({forward}`MvPolynomial.IsHomogeneous.exists_eq_sq_add_sq_of_nonneg`). Setting the second variable
+to $`1` gives a nonnegative polynomial in one variable of degree at most $`2 \cdot d`. This is a sum
+of two squares of polynomials of at most half its degree
+({name}`Polynomial.exists_eq_sq_add_sq_of_nonneg`, over every ordered real closed field), and
+Mathlib's {name}`Polynomial.homogenize` returns the two squares to forms of degree $`d`. Together
+with the case of one variable, this is Hilbert's positive case of nonnegative forms in two
+variables.
 
 ## Main results
 
-* `MvPolynomial.IsHomogeneous.exists_eq_sq_add_sq_of_nonneg`: a nonnegative real binary form of
-  degree `2 * d` is a sum of the squares of two real binary forms of degree `d`.
+* {forward}`MvPolynomial.IsHomogeneous.exists_eq_sq_add_sq_of_nonneg`: a nonnegative real binary
+  form of degree $`2 \cdot d` is a sum of the squares of two real binary forms of degree $`d`.
 
 ## References
 
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §3a.
 -/
 
@@ -37,9 +42,9 @@ public section
 
 namespace MvPolynomial
 
-/-- **Nonnegative binary forms are sums of two squares.** A real form `f` of degree `2 * d` in two
-variables that is nonnegative on `ℝ²` is `a ^ 2 + b ^ 2` for real forms `a` and `b` of degree `d`
-(Hilbert 1888; Reznick 2000, §3a). -/
+/-- *Nonnegative binary forms are sums of two squares.* A real form {lean}`f` of degree $`2 \cdot d`
+in two variables that is nonnegative on $`\mathbb{R}^2` is $`a^2 + b^2` for real forms $`a` and $`b`
+of degree {lean}`d` (Hilbert 1888; Reznick 2000, §3a). -/
 theorem IsHomogeneous.exists_eq_sq_add_sq_of_nonneg {f : MvPolynomial (Fin 2) ℝ} {d : ℕ}
     (hf : f.IsHomogeneous (2 * d)) (hnn : ∀ x, 0 ≤ eval x f) :
     ∃ a b : MvPolynomial (Fin 2) ℝ, a.IsHomogeneous d ∧ b.IsHomogeneous d ∧ f = a ^ 2 + b ^ 2 := by

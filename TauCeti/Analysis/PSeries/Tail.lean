@@ -9,23 +9,28 @@ public import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SumIntegralComparisons
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tails of `p`-series bounded by an integral
+# Tails of $`p`-series bounded by an integral
 
-For `p > 1` and a natural number `N ≥ 1`, comparison with the integral of `x ^ (-p)` over
-`(N, ∞)` gives `∑_{n > N} n ^ (-p) ≤ N ^ (1 - p) / (p - 1)`, with an explicit constant. Summing
-over both signs gives `∑_{|k| > N} |k| ^ (-p) ≤ 2 N ^ (1 - p) / (p - 1)` over the integers.
+For $`p > 1` and a natural number $`N \ge 1`, comparison with the integral of $`x^{-p}` over
+$`(N, \infty)` gives $`\sum_{n > N} n^{-p} \le N^{1 - p} / (p - 1)`, with an explicit constant.
+Summing over both signs gives $`\sum_{|k| > N} |k|^{-p} \le 2 N^{1 - p} / (p - 1)` over the
+integers.
 
 ## Main results
 
-* `TauCeti.tsum_natCast_add_rpow_neg_le`: `∑' n : ℕ, (n + N + 1) ^ (-p) ≤ N ^ (1 - p) / (p - 1)`.
-* `TauCeti.tsum_compl_Icc_abs_int_rpow_neg_le`: the sum of `|k| ^ (-p)` over the integers
-  `k` outside
-  `[-N, N]` is at most `2 * N ^ (1 - p) / (p - 1)`.
+* {forward}`TauCeti.tsum_natCast_add_rpow_neg_le`:
+  {lean}`∀ (N : ℕ) (p : ℝ), ∑' n : ℕ, ((n : ℝ) + N + 1) ^ (-p) ≤ (N : ℝ) ^ (1 - p) / (p - 1)`.
+* {forward}`TauCeti.tsum_compl_Icc_abs_int_rpow_neg_le`: the sum of $`|k|^{-p}` over the integers
+  $`k` outside
+  $`[-N, N]` is at most $`2 \cdot N^{1 - p} / (p - 1)`.
 
-Both are stated for `1 ≤ p`; at `p = 1` the series diverges and both sides are `0`, by the
-conventions for a sum that does not converge and for division by `0`.
+Both are stated for $`1 \le p`; at $`p = 1` the series diverges and both sides are $`0`, by the
+conventions for a sum that does not converge and for division by $`0`.
 -/
 
 public section
@@ -34,10 +39,10 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- **The tail of a `p`-series is bounded by an integral.** For `1 < p` and `N ≥ 1`,
-`∑_{n > N} n ^ (-p) ≤ N ^ (1 - p) / (p - 1)`, the integral of `x ^ (-p)` over `(N, ∞)`.
-At `p = 1` this is instead an identity between the zero values assigned by Lean to the
-divergent real `tsum` and to division by zero; it does not bound the divergent harmonic series. -/
+/-- *The tail of a {lean}`p`-series is bounded by an integral.* For $`1 < p` and $`N \ge 1`,
+$`\sum_{n > N} n^{-p} \le N^{1 - p} / (p - 1)`, the integral of $`x^{-p}` over $`(N, \infty)`. At
+$`p = 1` this is instead an identity between the zero values assigned by Lean to the divergent real
+{name}`tsum` and to division by zero; it does not bound the divergent harmonic series. -/
 theorem tsum_natCast_add_rpow_neg_le {p : ℝ} (hp : 1 ≤ p) {N : ℕ} (hN : 0 < N) :
     ∑' n : ℕ, ((n + N + 1 : ℕ) : ℝ) ^ (-p) ≤ (N : ℝ) ^ (1 - p) / (p - 1) := by
   rcases hp.eq_or_lt with rfl | hp
@@ -58,9 +63,9 @@ theorem tsum_natCast_add_rpow_neg_le {p : ℝ} (hp : 1 ≤ p) {N : ℕ} (hN : 0 
   have hden : p - 1 = -(-p + 1) := by ring
   rw [hexp, hden, div_neg, neg_div]
 
-/-- **The two-sided tail of a `p`-series over the integers.** For `1 < p` and `N ≥ 1`,
-`∑_{|k| > N} |k| ^ (-p) ≤ 2 * N ^ (1 - p) / (p - 1)`. The sum counts both signs of `k`, hence
-the factor `2`. At `p = 1`, Lean assigns zero to both the divergent real `tsum` and
+/-- *The two-sided tail of a {lean}`p`-series over the integers.* For $`1 < p` and $`N \ge 1`,
+$`\sum_{|k| > N} |k|^{-p} \le 2 \cdot N^{1 - p} / (p - 1)`. The sum counts both signs of $`k`, hence
+the factor $`2`. At $`p = 1`, Lean assigns zero to both the divergent real {name}`tsum` and
 the right side; this endpoint does not bound the divergent harmonic series. -/
 theorem tsum_compl_Icc_abs_int_rpow_neg_le {p : ℝ} (hp : 1 ≤ p) {N : ℕ} (hN : 0 < N) :
     ∑' k : {k : ℤ // k ∉ Finset.Icc (-(N : ℤ)) N}, |(k : ℝ)| ^ (-p) ≤

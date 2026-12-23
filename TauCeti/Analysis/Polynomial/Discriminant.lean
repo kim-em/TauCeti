@@ -12,26 +12,29 @@ import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Analysis.MvPolynomial.ContDiff
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 public import TauCeti.RingTheory.Polynomial.Resultant.Subdiscriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the Sylvester matrix, of the discriminant and of the subdiscriminants
 
 The entries of the Sylvester matrix of two polynomials are coefficients of those polynomials or
 zero, and the discriminant of a monic polynomial is, up to sign, the determinant of the Sylvester
-matrix of the polynomial and its derivative. So for polynomials whose coefficients depend `C^n` on
-a parameter, the Sylvester matrix and the discriminant depend `C^n` on it as well. The
-subdiscriminants of the roots (`Multiset.subdiscr`) are polynomials with integer coefficients in
-the elementary symmetric functions of the roots, hence `C^n` in the coefficients too.
+matrix of the polynomial and its derivative. So for polynomials whose coefficients depend $`C^n` on
+a parameter, the Sylvester matrix and the discriminant depend $`C^n` on it as well. The
+subdiscriminants of the roots ({name}`Multiset.subdiscr`) are polynomials with integer coefficients
+in the elementary symmetric functions of the roots, hence $`C^n` in the coefficients too.
 
 ## Main results
 
-* `TauCeti.contDiffOn_sylvester_apply`: an entry of the Sylvester matrix of two families of
-  polynomials with `C^n` coefficients is `C^n`.
-* `TauCeti.contDiffOn_discr_of_monic`: the discriminant of a family of monic polynomials of fixed
-  degree with `C^n` coefficients is `C^n`.
-* `TauCeti.contDiffOn_subdiscr`: if `b_j(y) = e_j(R(y))` are `C^n`, then every subdiscriminant of
-  `R(y)` is `C^n`; for `d = m` it is the discriminant of `∏_{w ∈ R(y)} (X - w)`
-  (`Multiset.subdiscr_card`).
+* {forward}`TauCeti.contDiffOn_sylvester_apply`: an entry of the Sylvester matrix of two families of
+  polynomials with $`C^n` coefficients is $`C^n`.
+* {forward}`TauCeti.contDiffOn_discr_of_monic`: the discriminant of a family of monic polynomials of
+  fixed degree with $`C^n` coefficients is $`C^n`.
+* {forward}`TauCeti.contDiffOn_subdiscr`: if $`b_j(y) = e_j(R(y))` are $`C^n`, then every
+  subdiscriminant of $`R(y)` is $`C^n`; for $`d = m` it is the discriminant of
+  $`\prod_{w \in R(y)} (X - w)` ({name}`Multiset.subdiscr_card`).
 -/
 
 public section
@@ -43,8 +46,8 @@ namespace TauCeti
 variable {𝕜 E 𝔸 : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedCommRing 𝔸] [NormedAlgebra 𝕜 𝔸] {n : WithTop ℕ∞} {s : Set E}
 
-/-- An entry of the Sylvester matrix of two families of polynomials whose coefficients are `C^n`
-on a set is `C^n` there. -/
+/-- An entry of the Sylvester matrix of two families of polynomials whose coefficients are $`C^n`
+on a set is $`C^n` there. -/
 theorem contDiffOn_sylvester_apply {f g : E → 𝔸[X]}
     (hf : ∀ k, ContDiffOn 𝕜 n (fun y ↦ (f y).coeff k) s)
     (hg : ∀ k, ContDiffOn 𝕜 n (fun y ↦ (g y).coeff k) s) (p q : ℕ) (i j : Fin (p + q)) :
@@ -61,9 +64,9 @@ theorem contDiffOn_sylvester_apply {f g : E → 𝔸[X]}
     · simpa only [sylvester, Matrix.of_apply, Fin.addCases_right, h, ↓reduceIte] using
         contDiffOn_const
 
-/-- **Regularity of the discriminant.** If `P y` is monic of degree `m` for `y ∈ s` and its
-coefficients are `C^n` on `s`, then its discriminant is `C^n` on `s`: up to sign, it is the
-determinant of the Sylvester matrix of `P y` and its derivative. -/
+/-- *Regularity of the discriminant.* If $`P(y)` is monic of degree {lean}`m` for $`y \in s` and its
+coefficients are $`C^n` on {lean}`s`, then its discriminant is $`C^n` on {lean}`s`: up to sign, it
+is the determinant of the Sylvester matrix of $`P(y)` and its derivative. -/
 theorem contDiffOn_discr_of_monic {m : ℕ} {P : E → 𝔸[X]} (hmon : ∀ y ∈ s, (P y).Monic)
     (hdeg : ∀ y ∈ s, (P y).natDegree = m) (hc : ∀ k, ContDiffOn 𝕜 n (fun y ↦ (P y).coeff k) s) :
     ContDiffOn 𝕜 n (fun y ↦ (P y).discr) s := by
@@ -74,10 +77,10 @@ theorem contDiffOn_discr_of_monic {m : ℕ} {P : E → 𝔸[X]} (hmon : ∀ y �
     fun y hy ↦ ?_
   rw [(hmon y hy).discr_eq_neg_one_pow_mul_resultant_deriv, hdeg y hy, resultant]
 
-/-- **Regularity of the subdiscriminants in the roots.** If `b₁, …, b_m` are `C^n` on `s` and
-`b_j(y) = e_j(R(y))` for a multiset `R(y)` of `m` points, then every subdiscriminant of `R(y)` is
-`C^n` on `s`: it is a polynomial with integer coefficients in the `e_j(R(y))`
-(`Multiset.exists_subdiscr_eq_aeval_esymm`). -/
+/-- *Regularity of the subdiscriminants in the roots.* If $`b_1, \ldots, b_m` are $`C^n` on
+{lean}`s` and $`b_j(y) = e_j(R(y))` for a multiset $`R(y)` of {lean}`m` points, then every
+subdiscriminant of $`R(y)` is $`C^n` on {lean}`s`: it is a polynomial with integer coefficients in
+the $`e_j(R(y))` ({name}`Multiset.exists_subdiscr_eq_aeval_esymm`). -/
 theorem contDiffOn_subdiscr {m : ℕ} {b : ℕ → E → 𝔸} {R : E → Multiset 𝔸}
     (hb : ∀ j ∈ Icc 1 m, ContDiffOn 𝕜 n (b j) s)
     (hR : ∀ y ∈ s, Multiset.card (R y) = m ∧ ∀ j ∈ Icc 1 m, b j y = (R y).esymm j) (d : ℕ) :

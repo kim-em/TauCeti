@@ -18,69 +18,75 @@ import Mathlib.Topology.ContinuousMap.Units
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 import TauCeti.RingTheory.Polynomial.Roots
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic functions summed over the roots of a polynomial
 
-Let `g` be holomorphic near the roots of a monic complex polynomial `P₀`. This file proves that the
-sum `∑ g(z)` over the roots `z` of a monic polynomial `P`, counted with multiplicity, depends
-analytically on the coefficients of `P` near those of `P₀`, **with no assumption that the roots of
-`P₀` are distinct**. By Newton's identities the same then holds for the elementary symmetric
-functions of the values `g(z)`, that is, for the coefficients of `∏ (X - g(z))`.
+Let $`g` be holomorphic near the roots of a monic complex polynomial $`P_0`. This file proves that
+the sum $`\sum g(z)` over the roots $`z` of a monic polynomial $`P`, counted with multiplicity,
+depends analytically on the coefficients of $`P` near those of $`P_0`, *with no assumption that the
+roots of $`P_0` are distinct*. By Newton's identities the same then holds for the elementary
+symmetric functions of the values $`g(z)`, that is, for the coefficients of $`\prod (X - g(z))`.
 
-Read through the elementary symmetric chart `Sym.coeffEquiv`, which identifies `Sym^n ℂ`
-with `Fin n → ℂ`, this says that a holomorphic change of coordinate `φ` acts analytically on
-elementary symmetric coordinates everywhere, including along the diagonal where points collide:
-`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm_of_analyticAt`. This is the local analytic
+Read through the elementary symmetric chart {name}`Sym.coeffEquiv`, which identifies
+$`\operatorname{Sym}^n \mathbb{C}` with {forward_lean}`Fin n → ℂ`, this says that a holomorphic
+change of coordinate $`\varphi` acts analytically on elementary symmetric coordinates everywhere,
+including along the diagonal where points collide:
+{forward}`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm_of_analyticAt`. This is the local analytic
 input needed to prove that the transition maps of the elementary symmetric atlas on the symmetric
 power of a Riemann surface are holomorphic (Ozsváth--Szabó,
 [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1). At tuples of distinct points the
 same local conclusion is
-`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm`, obtained there from the implicit function
-theorem, which is unavailable once roots collide.
+{name (scope := "TauCeti.Analysis.Polynomial.SimpleRoots.Basic")}`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm`,
+obtained there from the implicit function theorem, which is unavailable once roots collide.
 
 ## The argument
 
-Around each distinct root `w` of `P₀` choose a small circle `C(w, r)`, the closed discs being
-pairwise disjoint and inside the region where `g` is holomorphic. By the argument principle weighted
-by `g` (Ahlfors, *Complex Analysis*, Ch. 4, §5.2),
+Around each distinct root $`w` of $`P_0` choose a small circle $`C(w, r)`, the closed discs being
+pairwise disjoint and inside the region where $`g` is holomorphic. By the argument principle
+weighted by $`g` (Ahlfors, _Complex Analysis_, Ch. 4, §5.2),
 
-`(2πi)⁻¹ ∮_{C(w, r)} g(t) P'(t) / P(t) dt = ∑_{z root of P, |z - w| < r} g(z)`,
+$`(2\pi i)^{-1} \oint_{C(w, r)} g(t) P'(t) / P(t) \, dt = \sum_{z \text{ root of } P, |z - w| < r} g(z)`,
 
-and for `P` near `P₀` every root of `P` lies in one of the discs, by continuity of the roots
-(`Sym.coeffHomeomorph`). Summing over `w` expresses `∑ g(z)` as a finite sum of contour
-integrals; summing only over the `w` lying in a region `U` whose frontier contains no root of
-`P₀` expresses the sum over the roots in `U`. Each of these is analytic in the coefficients `c` of
-`P`: restricted to the circle, `P` and `P'` are affine functions of `c` with values in the Banach
-algebra `C(sphere w r, ℂ)`, `P₀` is a unit there since it does not vanish on the circle, inversion
-is analytic on the units of a Banach algebra (`analyticAt_inverse`), and integration over the
-circle is a continuous linear functional on `C(sphere w r, ℂ)`.
+and for $`P` near $`P_0` every root of $`P` lies in one of the discs, by continuity of the roots
+({name}`Sym.coeffHomeomorph`). Summing over $`w` expresses $`\sum g(z)` as a finite sum of contour
+integrals; summing only over the $`w` lying in a region $`U` whose frontier contains no root of
+$`P_0` expresses the sum over the roots in $`U`. Each of these is analytic in the coefficients $`c`
+of $`P`: restricted to the circle, $`P` and $`P'` are affine functions of $`c` with values in the
+Banach algebra $`C(\operatorname{sphere}(w, r), \mathbb{C})`, $`P_0` is a unit there since it does
+not vanish on the circle, inversion is analytic on the units of a Banach algebra
+({name}`analyticAt_inverse`), and integration over the circle is a continuous linear functional on
+$`C(\operatorname{sphere}(w, r), \mathbb{C})`.
 
 ## Main results
 
-* `Polynomial.circleIntegral_mul_derivative_div_eval`: the argument principle for a polynomial,
-  weighted by a holomorphic function.
-* `Polynomial.sum_circleIntegral_eq_sum_map_filter_roots`: for roots confined to separated discs,
-  the sum of a holomorphic function over the roots in a region is the sum of the normalised contour
-  integrals about the disc centres lying in the region.
-* `TauCeti.Polynomial.analyticAt_circleIntegral_mul_derivative_div_monicOfCoeff`: such a contour
-  integral depends analytically on the coefficients of a monic polynomial not vanishing on the
-  circle.
-* `TauCeti.analyticAt_esymm_of_forall_analyticAt_sum_map_pow`: analyticity passes from the power
-  sums of a family of multisets to its elementary symmetric functions.
-* `Sym.analyticAt_sum_map_filter_coeffEquiv_symm`: **sums of a holomorphic function over
-  the roots lying in a region are analytic in the coefficients**, colliding roots included, provided
-  no root lies on the frontier of the region; `Sym.analyticAt_sum_map_coeffEquiv_symm` is
+* {forward}`Polynomial.circleIntegral_mul_derivative_div_eval`: the argument principle for a
+  polynomial, weighted by a holomorphic function.
+* {forward}`Polynomial.sum_circleIntegral_eq_sum_map_filter_roots`: for roots confined to separated
+  discs, the sum of a holomorphic function over the roots in a region is the sum of the normalised
+  contour integrals about the disc centres lying in the region.
+* {forward}`TauCeti.Polynomial.analyticAt_circleIntegral_mul_derivative_div_monicOfCoeff`: such a
+  contour integral depends analytically on the coefficients of a monic polynomial not vanishing on
+  the circle.
+* {name}`TauCeti.analyticAt_esymm_of_forall_analyticAt_sum_map_pow`: analyticity passes from the
+  power sums of a family of multisets to its elementary symmetric functions.
+* {forward}`Sym.analyticAt_sum_map_filter_coeffEquiv_symm`: *sums of a holomorphic function over
+  the roots lying in a region are analytic in the coefficients*, colliding roots included, provided
+  no root lies on the frontier of the region; {forward}`Sym.analyticAt_sum_map_coeffEquiv_symm` is
   the case of the whole plane.
-* `Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm_of_analyticAt`: **a holomorphic
-  coordinate change acts analytically on elementary symmetric coordinates**, colliding points
+* {forward}`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm_of_analyticAt`: *a holomorphic
+  coordinate change acts analytically on elementary symmetric coordinates*, colliding points
   included.
-* `TauCeti.eventually_forall_mem_nthRoots`: for `s` near `0`, all the `m`-th roots of `s` lie in
-  any prescribed neighbourhood of `0`.
-* `TauCeti.analyticAt_sum_map_nthRoots`: the sum of a holomorphic function over the `m`-th roots
-  of `s` is analytic in `s` at `0`, where all the roots collide.
-* `TauCeti.analyticAt_prod_map_nthRoots` and `TauCeti.analyticOrderAt_prod_map_nthRoots`: so is
-  the product, and it vanishes at `0` to the order of the function at `0`.
+* {forward}`TauCeti.eventually_forall_mem_nthRoots`: for $`s` near $`0`, all the $`m`-th roots of
+  $`s` lie in any prescribed neighbourhood of $`0`.
+* {forward}`TauCeti.analyticAt_sum_map_nthRoots`: the sum of a holomorphic function over the $`m`-th
+  roots of $`s` is analytic in $`s` at $`0`, where all the roots collide.
+* {forward}`TauCeti.analyticAt_prod_map_nthRoots` and
+  {forward}`TauCeti.analyticOrderAt_prod_map_nthRoots`: so is the product, and it vanishes at $`0`
+  to the order of the function at $`0`.
 -/
 
 public section
@@ -95,7 +101,7 @@ section Circle
 
 variable {w : ℂ} {r : ℝ}
 
-/-- The circle `C(w, r)` as a continuous map into the sphere it parametrizes. -/
+/-- The circle $`C(w, r)` as a continuous map into the sphere it parametrizes. -/
 private noncomputable def sphereCircleMap (w : ℂ) {r : ℝ} (hr : 0 ≤ r) : C(ℝ, sphere w r) :=
   ⟨fun θ => ⟨circleMap w r θ, circleMap_mem_sphere w hr θ⟩,
     (continuous_circleMap w r).subtype_mk _⟩
@@ -104,7 +110,7 @@ private theorem coe_sphereCircleMap (hr : 0 ≤ r) (θ : ℝ) :
     (sphereCircleMap w hr θ : ℂ) = circleMap w r θ :=
   rfl
 
-/-- Integration over the circle `C(w, r)`, as a continuous linear functional on the continuous
+/-- Integration over the circle $`C(w, r)`, as a continuous linear functional on the continuous
 functions on the sphere. -/
 private noncomputable def sphereIntegral (w : ℂ) {r : ℝ} (hr : 0 ≤ r) :
     C(sphere w r, ℂ) →L[ℂ] ℂ :=
@@ -127,8 +133,8 @@ private noncomputable def sphereIntegral (w : ℂ) {r : ℝ} (hr : 0 ≤ r) :
             rw [sub_zero, abs_of_pos two_pi_pos]
             ring
 
-/-- `sphereIntegral` computes the circle integral of any function agreeing with its argument on the
-sphere. -/
+/-- {name}`sphereIntegral` computes the circle integral of any function agreeing with its argument
+on the sphere. -/
 private theorem sphereIntegral_apply (hr : 0 ≤ r) {f : C(sphere w r, ℂ)} {F : ℂ → ℂ}
     (hF : ∀ t : sphere w r, f t = F t) : sphereIntegral w hr f = ∮ t in C(w, r), F t := by
   simp only [sphereIntegral, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk,
@@ -138,11 +144,11 @@ private theorem sphereIntegral_apply (hr : 0 ≤ r) {f : C(sphere w r, ℂ)} {F 
 
 variable {n : ℕ}
 
-/-- **Contour integrals against the logarithmic derivative of a monic polynomial depend
-analytically on its coefficients.** If the monic polynomial with lower coefficients `c₀` does not
-vanish on the circle `C(w, r)`, and `g` is continuous there, then
-`c ↦ ∮_{C(w, r)} g(t) P_c'(t) / P_c(t) dt`, where `P_c` is the monic polynomial with lower
-coefficients `c`, is analytic at `c₀`. -/
+/-- *Contour integrals against the logarithmic derivative of a monic polynomial depend analytically
+on its coefficients.* If the monic polynomial with lower coefficients {lean}`c₀` does not vanish on
+the circle $`C(w, r)`, and {lean}`g` is continuous there, then
+$`c \mapsto \oint_{C(w, r)} g(t) P_c'(t) / P_c(t) \, dt`, where $`P_c` is the monic polynomial with
+lower coefficients $`c`, is analytic at {lean}`c₀`. -/
 theorem analyticAt_circleIntegral_mul_derivative_div_monicOfCoeff {g : ℂ → ℂ} (hr : 0 ≤ r)
     (hg : ContinuousOn g (sphere w r)) {c₀ : Fin n → ℂ}
     (hc₀ : ∀ t ∈ sphere w r, (monicOfCoeff c₀).eval t ≠ 0) :
@@ -183,8 +189,8 @@ section Trace
 variable {w : ℂ} {r : ℝ} {g : ℂ → ℂ}
 
 open scoped Classical in
-/-- The Cauchy integral formula, summed over a multiset of points off the circle `C(w, r)`: the
-points inside contribute `2πi g(z)`, those outside nothing. -/
+/-- The Cauchy integral formula, summed over a multiset of points off the circle $`C(w, r)`: the
+points inside contribute $`2\pi i \, g(z)`, those outside nothing. -/
 private theorem circleIntegral_sum_map_inv_sub_mul (hr : 0 < r) (hg : DiffContOnCl ℂ g (ball w r))
     (m : Multiset ℂ) (hm : ∀ z ∈ m, z ∉ sphere w r) :
     CircleIntegrable (fun t => (m.map fun z => (t - z)⁻¹ * g t).sum) w r ∧
@@ -220,11 +226,11 @@ private theorem circleIntegral_sum_map_inv_sub_mul (hr : 0 < r) (hg : DiffContOn
       simp [hzb, hzero]
 
 open scoped Classical in
-/-- **The argument principle for a polynomial, weighted by a holomorphic function.** If `g` is
-holomorphic on the disc `ball w r` and continuous up to its boundary, and no root of `p` lies on the
-circle `C(w, r)`, then integrating `g` against the logarithmic derivative `p' / p` over the circle
-gives `2πi` times the sum of the values of `g` at the roots of `p` inside, counted with
-multiplicity. -/
+/-- *The argument principle for a polynomial, weighted by a holomorphic function.* If {lean}`g` is
+holomorphic on the disc {lean}`ball w r` and continuous up to its boundary, and no root of {lean}`p`
+lies on the circle $`C(w, r)`, then integrating {lean}`g` against the logarithmic derivative
+$`p' / p` over the circle gives $`2\pi i` times the sum of the values of {lean}`g` at the roots of
+{lean}`p` inside, counted with multiplicity. -/
 theorem _root_.Polynomial.circleIntegral_mul_derivative_div_eval (p : ℂ[X]) (hr : 0 < r)
     (hg : DiffContOnCl ℂ g (ball w r)) (hp : ∀ z ∈ p.roots, z ∉ sphere w r) :
     ∮ t in C(w, r), g t * (p.derivative.eval t / p.eval t) =
@@ -286,11 +292,12 @@ private theorem sum_sum_map_filter_mem_ball (g : ℂ → ℂ) {m : Multiset ℂ}
 
 end Separated
 
-/-- If every root of the polynomial `p` lies in one of the separated discs `ball w r` about the
-points `w` of `T`, with `g` holomorphic on the open discs centred in `U` and continuous up to
-their boundary, and the open discs centred in `U` inside `U` while the other open discs miss `U`,
-then the sum of `g` over the roots of `p` in `U` is the sum, over the points `w ∈ T ∩ U`, of
-`(2πi)⁻¹` times the contour integral of `g · p' / p` about `w`. -/
+/-- If every root of the polynomial {lean}`p` lies in one of the separated discs
+$`\operatorname{ball}(w, r)` about the points $`w` of {lean}`T`, with {lean}`g` holomorphic on the
+open discs centred in {lean}`U` and continuous up to their boundary, and the open discs centred in
+{lean}`U` inside {lean}`U` while the other open discs miss {lean}`U`, then the sum of {lean}`g` over
+the roots of {lean}`p` in {lean}`U` is the sum, over the points $`w \in T \cap U`, of
+$`(2\pi i)^{-1}` times the contour integral of $`g \cdot p' / p` about $`w`. -/
 theorem _root_.Polynomial.sum_circleIntegral_eq_sum_map_filter_roots {T : Finset ℂ} {r : ℝ}
     (hsep : ∀ w ∈ T, ∀ w' ∈ T, w ≠ w' → 2 * r < dist w w') {g : ℂ → ℂ} {U : Set ℂ}
     [DecidablePred (· ∈ U)] (hr : 0 < r)
@@ -323,12 +330,12 @@ namespace Sym
 
 variable {n : ℕ}
 
-/-- **Sums of a holomorphic function over the roots in a region depend analytically on the
-coefficients.** Let `U` be a set of complex numbers whose frontier contains no point of the
-unordered tuple with elementary symmetric coordinates `c₀`, and let `g` be holomorphic at every
-point of that tuple lying in `U`. Then `c ↦ ∑ g(z)`, the sum running over the points `z` of the
-tuple with coordinates `c` that lie in `U`, counted with multiplicity, is analytic at `c₀`. No
-distinctness is assumed: the points of the tuple may collide. -/
+/-- *Sums of a holomorphic function over the roots in a region depend analytically on the
+coefficients.* Let {lean}`U` be a set of complex numbers whose frontier contains no point of the
+unordered tuple with elementary symmetric coordinates {lean}`c₀`, and let {lean}`g` be holomorphic
+at every point of that tuple lying in {lean}`U`. Then $`c \mapsto \sum g(z)`, the sum running over
+the points $`z` of the tuple with coordinates $`c` that lie in {lean}`U`, counted with multiplicity,
+is analytic at {lean}`c₀`. No distinctness is assumed: the points of the tuple may collide. -/
 theorem analyticAt_sum_map_filter_coeffEquiv_symm {g : ℂ → ℂ} {U : Set ℂ} [DecidablePred (· ∈ U)]
     {c₀ : Fin n → ℂ} (hU : ∀ z ∈ (coeffEquiv ℂ n).symm c₀, z ∉ frontier U)
     (hg : ∀ z ∈ (coeffEquiv ℂ n).symm c₀, z ∈ U → AnalyticAt ℂ g z) :
@@ -396,11 +403,11 @@ theorem analyticAt_sum_map_filter_coeffEquiv_symm {g : ℂ → ℂ} {U : Set ℂ
     exact h0
   exact TauCeti.notMem_sphere_of_mem_ball hsep hw ht0 (mem_ball_self hr) ht
 
-/-- **Sums of a holomorphic function over the roots depend analytically on the coefficients.**
-If `g` is holomorphic at every point of the unordered tuple with elementary symmetric coordinates
-`c₀`, then `c ↦ ∑ g(z)`, the sum running over the points `z` of the tuple with coordinates `c`,
-counted with multiplicity, is analytic at `c₀`. No distinctness is assumed: the points of the tuple
-may collide. -/
+/-- *Sums of a holomorphic function over the roots depend analytically on the coefficients.* If
+{lean}`g` is holomorphic at every point of the unordered tuple with elementary symmetric coordinates
+{lean}`c₀`, then $`c \mapsto \sum g(z)`, the sum running over the points $`z` of the tuple with
+coordinates $`c`, counted with multiplicity, is analytic at {lean}`c₀`. No distinctness is assumed:
+the points of the tuple may collide. -/
 theorem analyticAt_sum_map_coeffEquiv_symm {g : ℂ → ℂ} {c₀ : Fin n → ℂ}
     (hg : ∀ z ∈ (coeffEquiv ℂ n).symm c₀, AnalyticAt ℂ g z) :
     AnalyticAt ℂ (fun c => (((coeffEquiv ℂ n).symm c : Multiset ℂ).map g).sum) c₀ := by
@@ -408,11 +415,11 @@ theorem analyticAt_sum_map_coeffEquiv_symm {g : ℂ → ℂ} {c₀ : Fin n → �
     analyticAt_sum_map_filter_coeffEquiv_symm (U := Set.univ) (fun z _ => by simp)
       fun z hz _ => hg z hz
 
-/-- **A holomorphic coordinate change acts analytically on elementary symmetric coordinates, also
-where points collide.** A map `φ` of `ℂ` induces a map of coefficient tuples, sending the lower
-coefficients of a monic polynomial to those of the monic polynomial whose roots are the `φ`-images
-of its roots. This induced map is analytic at every coefficient tuple `c₀` at each of whose roots
-`φ` is analytic, whether or not those roots are distinct.
+/-- *A holomorphic coordinate change acts analytically on elementary symmetric coordinates, also
+where points collide.* A map {lean}`φ` of $`\mathbb{C}` induces a map of coefficient tuples, sending
+the lower coefficients of a monic polynomial to those of the monic polynomial whose roots are the
+{lean}`φ`-images of its roots. This induced map is analytic at every coefficient tuple {lean}`c₀` at
+each of whose roots {lean}`φ` is analytic, whether or not those roots are distinct.
 
 Read on the symmetric power of a Riemann surface, this is the local analytic input for the
 holomorphy of the corresponding transition map of elementary symmetric charts. -/
@@ -432,10 +439,11 @@ end Sym
 
 namespace TauCeti
 
-/-! ### Sums and products over the roots of `X ^ m - s` -/
+/-! ### Sums and products over the roots of $`X^m - s` -/
 
-/-- **Small radicands have small roots.** For `0 < m`, if a property holds near `0`, then for
-every `s` near `0` it holds at all the `m`-th roots of `s`: those roots have norm `‖s‖ ^ (1 / m)`.
+/-- *Small radicands have small roots.* For $`0 < m`, if a property holds near $`0`, then for every
+$`s` near $`0` it holds at all the {lean}`m`-th roots of $`s`: those roots have norm
+$`\|s\|^{1 / m}`.
 -/
 theorem eventually_forall_mem_nthRoots {K : Type*} [NormedField K] {m : ℕ} (hm : 0 < m)
     {P : K → Prop} (hP : ∀ᶠ w in 𝓝 0, P w) : ∀ᶠ s in 𝓝 0, ∀ w ∈ nthRoots m s, P w := by
@@ -446,11 +454,11 @@ theorem eventually_forall_mem_nthRoots {K : Type*} [NormedField K] {m : ℕ} (hm
   refine lt_of_pow_lt_pow_left₀ m hr.le ?_
   rwa [← norm_pow, (mem_nthRoots hm).1 hw]
 
-/-- **Sums over the `m`-th roots depend analytically on the radicand.** If `G` is holomorphic at
-the origin, then `s ↦ ∑ G(w)`, the sum running over the `m`-th roots `w` of `s` counted with
-multiplicity, is analytic at `s = 0`. At `s = 0` all `m` roots collide at the origin, and for
-`m ≥ 2` no single root is a holomorphic function of `s` near `0`; only their symmetric combinations
-are. -/
+/-- *Sums over the {lean}`m`-th roots depend analytically on the radicand.* If {lean}`G` is
+holomorphic at the origin, then $`s \mapsto \sum G(w)`, the sum running over the {lean}`m`-th roots
+$`w` of $`s` counted with multiplicity, is analytic at $`s = 0`. At $`s = 0` all {lean}`m` roots
+collide at the origin, and for $`m \ge 2` no single root is a holomorphic function of $`s` near
+$`0`; only their symmetric combinations are. -/
 theorem analyticAt_sum_map_nthRoots {G : ℂ → ℂ} (hG : AnalyticAt ℂ G 0) (m : ℕ) :
     AnalyticAt ℂ (fun s ↦ ((nthRoots m s).map G).sum) 0 := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -471,10 +479,10 @@ theorem analyticAt_sum_map_nthRoots {G : ℂ → ℂ} (hG : AnalyticAt ℂ G 0) 
   rw [← Sym.mem_coe, ← hroots, nthRoots_zero_right] at hz
   rwa [Multiset.eq_of_mem_replicate hz]
 
-/-- **Products over the `m`-th roots depend analytically on the radicand.** If `G` is holomorphic
-at the origin, then `s ↦ ∏ G(w)`, the product running over the `m`-th roots `w` of `s` counted with
-multiplicity, is analytic at `s = 0`. It is the top elementary symmetric function of the values
-`G(w)`. -/
+/-- *Products over the {lean}`m`-th roots depend analytically on the radicand.* If {lean}`G` is
+holomorphic at the origin, then $`s \mapsto \prod G(w)`, the product running over the {lean}`m`-th
+roots $`w` of $`s` counted with multiplicity, is analytic at $`s = 0`. It is the top elementary
+symmetric function of the values $`G(w)`. -/
 theorem analyticAt_prod_map_nthRoots {G : ℂ → ℂ} (hG : AnalyticAt ℂ G 0) (m : ℕ) :
     AnalyticAt ℂ (fun s ↦ ((nthRoots m s).map G).prod) 0 := by
   -- Over `ℂ` there are exactly `m` roots, so the product is the `m`-th elementary symmetric
@@ -489,10 +497,10 @@ theorem analyticAt_prod_map_nthRoots {G : ℂ → ℂ} (hG : AnalyticAt ℂ G 0)
     simpa only [Multiset.map_map, Function.comp_def] using
       analyticAt_sum_map_nthRoots (hG.fun_pow j) m
 
-/-- **The product over the `m`-th roots vanishes to the order of the factor.** For `G` holomorphic
-at the origin and `0 < m`, the product `s ↦ ∏ G(w)` over the `m`-th roots `w` of `s`, counted with
-multiplicity, vanishes at `s = 0` to the same order as `G` at `0`, whatever the number `m` of
-colliding roots. -/
+/-- *The product over the {lean}`m`-th roots vanishes to the order of the factor.* For {lean}`G`
+holomorphic at the origin and $`0 < m`, the product $`s \mapsto \prod G(w)` over the {lean}`m`-th
+roots $`w` of $`s`, counted with multiplicity, vanishes at $`s = 0` to the same order as {lean}`G`
+at $`0`, whatever the number {lean}`m` of colliding roots. -/
 theorem analyticOrderAt_prod_map_nthRoots {G : ℂ → ℂ} (hG : AnalyticAt ℂ G 0) {m : ℕ}
     (hm : 0 < m) :
     analyticOrderAt (fun s ↦ ((nthRoots m s).map G).prod) 0 = analyticOrderAt G 0 := by

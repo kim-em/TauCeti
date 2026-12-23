@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squared modulus of a polynomial as a quadratic form in its coefficients
 
-Over `ℝ` or `ℂ`, the squared modulus of the value of a polynomial `Q` of degree at most `n` is the
-Hermitian form `‖Q z‖² = ∑_{i, j ≤ n} conj (Q_i) Q_j conj z ^ i z ^ j` in its coefficients
-(`Polynomial.ofReal_norm_eval_sq_eq_sum`).
+Over $`\mathbb{R}` or $`\mathbb{C}`, the squared modulus of the value of a polynomial $`Q` of degree
+at most $`n` is the Hermitian form
+$`\|Q(z)\|^2 = \sum_{i, j \le n} \overline{Q_i} Q_j \overline{z}^i z^j` in its coefficients
+({forward}`Polynomial.ofReal_norm_eval_sq_eq_sum`).
 -/
 
 public section
@@ -24,8 +28,8 @@ open ComplexConjugate
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- `‖Q.eval z‖² = ∑ conj (Q_i) Q_j conj z ^ i z ^ j` for a polynomial `Q` of degree at most
-`n`. -/
+/-- $`\|\operatorname{eval}(z, Q)\|^2 = \sum \overline{Q_i} Q_j \overline{z}^i z^j` for a polynomial
+{lean}`Q` of degree at most {lean}`n`. -/
 theorem ofReal_norm_eval_sq_eq_sum {Q : 𝕜[X]} {n : ℕ} (hQ : Q.natDegree < n + 1) (z : 𝕜) :
     ((‖Q.eval z‖ ^ 2 : ℝ) : 𝕜) =
       ∑ i : Fin (n + 1), ∑ j : Fin (n + 1),

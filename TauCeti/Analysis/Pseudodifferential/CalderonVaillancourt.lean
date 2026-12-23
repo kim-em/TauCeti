@@ -16,65 +16,72 @@ import TauCeti.Analysis.InnerProductSpace.CotlarStein
 import TauCeti.Analysis.Pseudodifferential.Sobolev
 import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
 import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Calderón–Vaillancourt theorem
 
-Let `a` be a symbol of order `0` on `ℝⁿ` whose estimates
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{α,β} ⟨ξ⟩^(-|β|)` hold uniformly in the position
-(`TauCeti.Symbol.IsUniform`). Its left quantization
-`Op(a) u (x) = ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (𝓕 u ζ) dζ` (`TauCeti.quantizeSchwartzValue`) extends
-from Schwartz functions to a bounded operator on `L²(ℝⁿ)`. Unlike the Sobolev mapping theorem for
-symbols with compact spatial support (`TauCeti.Symbol.exists_quantizeSobolev`), no support
-condition in the position is needed, so this covers symbols such as `a(x, ξ) = b(x)` with `b`
-bounded together with all its derivatives, or classical symbols with bounded coefficients.
+Let $`a` be a symbol of order $`0` on $`\mathbb{R}^n` whose estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{\alpha,\beta} \langle\xi\rangle^{-|\beta|}`
+hold uniformly in the position ({name}`TauCeti.Symbol.IsUniform`). Its left quantization
+$`\operatorname{Op}(a) u(x) = \int \exp(2\pi i \langle \zeta, x\rangle) a(x, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`
+({name}`TauCeti.quantizeSchwartzValue`) extends from Schwartz functions to a bounded operator on
+$`L^2(\mathbb{R}^n)`. Unlike the Sobolev mapping theorem for symbols with compact spatial support
+({name}`TauCeti.Symbol.exists_quantizeSobolev`), no support condition in the position is needed, so
+this covers symbols such as $`a(x, \xi) = b(x)` with $`b` bounded together with all its derivatives,
+or classical symbols with bounded coefficients.
 
 ## Main results
 
-* `TauCeti.Symbol.exists_quantizeUniformOrderZeroLp`: for complex Hilbert spaces `V` and `W`, a
-  bounded operator `T : L²(ℝⁿ; V) → L²(ℝⁿ; W)` with `T u = Op(a) u` almost everywhere for every
-  Schwartz function `u`.
-* `TauCeti.Symbol.exists_quantizeUniformOrderZero`: for finite-dimensional `V` and `W`, the same
-  statement on the Bessel-potential space `H⁰ = L²`, in the form of
-  `TauCeti.Symbol.exists_quantizeSobolev`.
-* `TauCeti.Symbol.exists_forall_eLpNorm_quantizeSchwartzValue_le`,
-  `TauCeti.Symbol.exists_forall_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional`: the
-  bound is controlled by finitely many seminorms. There is a constant `K` such that
-  `‖Op(a) u‖_{L²} ≤ K C ‖u‖_{L²}` whenever the derivatives of `a` of order at most `4n` in the
-  position and in the frequency are bounded by `C`, uniformly in the position.
+* {forward}`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp`: for complex Hilbert spaces $`V` and
+  $`W`, a bounded operator $`T : L^2(\mathbb{R}^n; V) \to L^2(\mathbb{R}^n; W)` with
+  $`T u = \operatorname{Op}(a) u` almost everywhere for every Schwartz function $`u`.
+* {forward}`TauCeti.Symbol.exists_quantizeUniformOrderZero`: for finite-dimensional $`V` and $`W`,
+  the same statement on the Bessel-potential space $`H^0 = L^2`, in the form of
+  {name}`TauCeti.Symbol.exists_quantizeSobolev`.
+* {forward}`TauCeti.Symbol.exists_forall_eLpNorm_quantizeSchwartzValue_le`,
+  {forward}`TauCeti.Symbol.exists_forall_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional`: the
+  bound is controlled by finitely many seminorms. There is a constant $`K` such that
+  $`\|\operatorname{Op}(a) u\|_{L^2} \le K C \|u\|_{L^2}` whenever the derivatives of $`a` of order
+  at most $`4n` in the position and in the frequency are bounded by $`C`, uniformly in the position.
 
 ## Proof
 
-The symbol is cut into pieces localized at unit scale both in the position and in the frequency:
-for the smooth partition of unity `∑_{j ∈ ℤⁿ} χ(x - j) = 1` by integer translates of
-`χ = TauCeti.latticeBump n`, the piece at `ν = (j, k) ∈ ℤⁿ × ℤⁿ` is the integral operator `G_ν` on
-`L²` with the bounded, compactly supported kernel `𝐞⟪ζ, x⟫ χ(x - j) χ(ζ - k) a(x, 2πζ)`, and
-`G_ν ∘ 𝓕` is the quantization of `χ(x - j) χ(ξ / 2π - k) a(x, ξ)`. The kernel of `G_ν† G_μ` is,
-up to the cut-offs in the frequency, the Fourier transform in the position of
-`χ(x - j) χ(x - j') a(x, 2πζ')† a(x, 2πζ)`. It vanishes unless the cells of `j` and `j'` are
-neighbours, and integrating by parts `4n` times in the position
-(`TauCeti.one_add_norm_pow_mul_norm_fourier_le_of_tsupport_subset`) shows that it decays like
-`(1 + |k - k'|)^(-4n)`. Symmetrically the kernel of `G_ν G_μ†` is a Fourier transform in the
-frequency, vanishes unless the frequency cells are neighbours, and decays in `j - j'`. By Schur's
-test both operator norms are at most `C ∏ᵢ (1 + |jᵢ - j'ᵢ|)⁻⁴ (1 + |kᵢ - k'ᵢ|)⁻⁴`, whose square root
-is summable over `ℤⁿ × ℤⁿ`. The Cotlar–Stein lemma
-(`TauCeti.exists_hasSum_apply_of_almost_orthogonal`) then sums the pieces to a bounded operator
-on `L²`, and at every point the pieces of the quantization integral sum to `Op(a) u`, which
-identifies the two
-(`MeasureTheory.Lp.ae_eq_of_hasSum_of_ae_hasSum`).
+The symbol is cut into pieces localized at unit scale both in the position and in the frequency: for
+the smooth partition of unity $`\sum_{j \in \mathbb{Z}^n} \chi(x - j) = 1` by integer translates of
+$`\chi` = {name}`TauCeti.latticeBump` $`n`, the piece at
+$`\nu = (j, k) \in \mathbb{Z}^n \times \mathbb{Z}^n` is the integral operator $`G_{\nu}` on $`L^2`
+with the bounded, compactly supported kernel
+$`\mathbf{e}\langle \zeta, x\rangle \chi(x - j) \chi(\zeta - k) a(x, 2\pi\zeta)`, and
+$`G_{\nu} \circ \mathcal{F}` is the quantization of $`\chi(x - j) \chi(\xi / 2\pi - k) a(x, \xi)`.
+The kernel of $`G_{\nu}^\dagger G_{\mu}` is, up to the cut-offs in the frequency, the Fourier
+transform in the position of $`\chi(x - j) \chi(x - j') a(x, 2\pi\zeta')^\dagger a(x, 2\pi\zeta)`.
+It vanishes unless the cells of $`j` and $`j'` are neighbours, and integrating by parts $`4n` times
+in the position ({name}`TauCeti.one_add_norm_pow_mul_norm_fourier_le_of_tsupport_subset`) shows that
+it decays like $`(1 + |k - k'|)^{-4n}`. Symmetrically the kernel of $`G_{\nu} G_{\mu}^\dagger` is a
+Fourier transform in the frequency, vanishes unless the frequency cells are neighbours, and decays
+in $`j - j'`. By Schur's test both operator norms are at most
+$`C \prod_i (1 + |j_i - j'_i|)^{-4} (1 + |k_i - k'_i|)^{-4}`, whose square root is summable over
+$`\mathbb{Z}^n \times \mathbb{Z}^n`. The Cotlar–Stein lemma
+({name}`TauCeti.exists_hasSum_apply_of_almost_orthogonal`) then sums the pieces to a bounded
+operator on $`L^2`, and at every point the pieces of the quantization integral sum to
+$`\operatorname{Op}(a) u`, which identifies the two
+({name}`MeasureTheory.Lp.ae_eq_of_hasSum_of_ae_hasSum`).
 
-Only the derivatives of order at most `4n` in the position and in the frequency separately
+Only the derivatives of order at most $`4n` in the position and in the frequency separately
 enter, and their decay in the frequency is not used: this is the argument for the class
-`S⁰_{0,0}`, which contains the uniform symbols of order `0`. The Schur bounds on the pieces are
-quadratic in a common bound `C` on these derivatives, so the constant of the Cotlar–Stein lemma,
-and with it the norm of the operator, is `K C` for a constant `K` independent of the symbol.
+$`S^0_{0,0}`, which contains the uniform symbols of order $`0`. The Schur bounds on the pieces are
+quadratic in a common bound $`C` on these derivatives, so the constant of the Cotlar–Stein lemma,
+and with it the norm of the operator, is $`K C` for a constant $`K` independent of the symbol.
 
 ## References
 
-* A. P. Calderón and R. Vaillancourt, *On the boundedness of pseudo-differential operators*,
-  J. Math. Soc. Japan **23** (1971), 374–378.
-* E. M. Stein, *Harmonic Analysis*, Princeton University Press, 1993, Chapter VII, §2.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.1).
+* A. P. Calderón and R. Vaillancourt, _On the boundedness of pseudo-differential operators_,
+  J. Math. Soc. Japan *23* (1971), 374–378.
+* E. M. Stein, _Harmonic Analysis_, Princeton University Press, 1993, Chapter VII, §2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (3.1).
 -/
 
 public section
@@ -89,7 +96,8 @@ namespace TauCeti
 
 /-! ### The lattice weights -/
 
-/-- A displacement `d` with `|dᵢ| ≤ 1` for every `i` has `latticeWeight d ^ 2 ≥ 16⁻ⁿ`. -/
+/-- A displacement {lean}`d` with $`|d_i| \le 1` for every $`i` has
+$`\operatorname{latticeWeight}(d)^2 \ge 16^{-n}`. -/
 private theorem one_le_latticeWeight_sq {n : ℕ} {d : Fin n → ℤ} (hd : ∀ i, |d i| ≤ 1) :
     1 ≤ 16 ^ n * latticeWeight d ^ 2 := by
   have h : ∀ i, (16 : ℝ)⁻¹ ≤ (((1 + |(d i : ℝ)|) ^ 2)⁻¹) ^ 2 := fun i ↦ by
@@ -105,8 +113,8 @@ private theorem one_le_latticeWeight_sq {n : ℕ} {d : Fin n → ℤ} (hd : ∀ 
   calc 1 = 16 ^ n * (16 ^ n)⁻¹ := (mul_inv_cancel₀ h16.ne').symm
     _ ≤ 16 ^ n * latticeWeight d ^ 2 := by gcongr
 
-/-- Decay at distance `‖x - y‖` between points of the unit cells of `j` and `j'` controls the
-lattice weight of `j - j'`. -/
+/-- Decay at distance $`\|x - y\|` between points of the unit cells of {lean}`j` and {lean}`j'`
+controls the lattice weight of $`j - j'`. -/
 private theorem inv_one_add_norm_pow_le {n : ℕ} {x y : EuclideanSpace ℝ (Fin n)}
     {j j' : Fin n → ℤ} (hx : x ∈ closedBall (latticePoint j) √n)
     (hy : y ∈ closedBall (latticePoint j') √n) :
@@ -140,8 +148,8 @@ private theorem inv_one_add_norm_pow_le {n : ℕ} {x y : EuclideanSpace ℝ (Fin
 
 /-! ### The unit cells -/
 
-/-- The volume of the closed ball of radius `√n` in `ℝⁿ`, which contains the support of
-`latticeBump n`. -/
+/-- The volume of the closed ball of radius $`\sqrt{n}` in $`\mathbb{R}^n`, which contains the
+support of {lean}`latticeBump n`. -/
 private def cellVolume (n : ℕ) : ℝ≥0 :=
   (volume (closedBall (0 : EuclideanSpace ℝ (Fin n)) √n)).toNNReal
 
@@ -150,8 +158,8 @@ private theorem volume_closedBall_eq_cellVolume {n : ℕ} (c : EuclideanSpace �
   rw [cellVolume, Measure.addHaar_closedBall_center, ENNReal.coe_toNNReal
     measure_closedBall_lt_top.ne]
 
-/-- The row and column integrals of a kernel bounded by `c` and supported in the product of the
-cells of `j` and `k`. -/
+/-- The row and column integrals of a kernel bounded by {lean}`c` and supported in the product of
+the cells of {lean}`j` and {lean}`k`. -/
 private theorem ae_lintegral_enorm_le_of_cell {n : ℕ} {Y Z : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℂ Y] [NormedAddCommGroup Z] [NormedSpace ℂ Z]
     {K : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → Y →L[ℂ] Z} {c : ℝ≥0}
@@ -175,7 +183,7 @@ private theorem ae_lintegral_enorm_le_of_cell {n : ℕ} {Y Z : Type*} [NormedAdd
   · refine (lintegral_enorm_column_le_of_le_indicator measurableSet_closedBall h y).trans_eq ?_
     rw [volume_closedBall_eq_cellVolume, ENNReal.coe_mul]
 
-/-- The weight `∏ᵢ (1 + |jᵢ|)⁻² (1 + |kᵢ|)⁻²` of a pair of lattice displacements. -/
+/-- The weight $`\prod_i (1 + |j_i|)^{-2} (1 + |k_i|)^{-2}` of a pair of lattice displacements. -/
 private def pairWeight {n : ℕ} (d : (Fin n → ℤ) × (Fin n → ℤ)) : ℝ :=
   latticeWeight d.1 * latticeWeight d.2
 
@@ -186,8 +194,8 @@ private theorem summable_pairWeight {n : ℕ} : Summable (pairWeight (n := n)) :
   summable_latticeWeight.mul_of_nonneg summable_latticeWeight latticeWeight_nonneg
     latticeWeight_nonneg
 
-/-- A bound decaying like `(1 + ‖x - y‖)^(-4n)` for `x, y` in the cells of `k, k'`, for cells
-`j, j'` that are neighbours, is a multiple of the square of the weight of `(j - j', k - k')`. -/
+/-- A bound decaying like $`(1 + \|x - y\|)^{-4n}` for $`x, y` in the cells of $`k, k'`, for cells
+$`j, j'` that are neighbours, is a multiple of the square of the weight of $`(j - j', k - k')`. -/
 private theorem le_mul_latticeWeight_sq {n : ℕ} {K F₀ : ℝ} (hK : 0 ≤ K) {j j' k k' : Fin n → ℤ}
     {x y : EuclideanSpace ℝ (Fin n)} (hj : ∀ i, |(j - j') i| ≤ 1)
     (hx : x ∈ closedBall (latticePoint k) √n) (hy : y ∈ closedBall (latticePoint k') √n)
@@ -234,10 +242,11 @@ private theorem norm_iteratedFDeriv_latticeBump_mul_le {n : ℕ} {Cχ : ℝ}
   exact (hφ p hp x).trans
     (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one_le_two hp) (mul_self_nonneg Cχ))
 
-/-- **Fourier decay of a cut-off product.** If `f` and `g` have derivatives of order at most
-`N = 4n` bounded by `C`, then the Fourier transform of
-`x ↦ χ(x - j) χ(x - j') • B (f x) (g x)` decays like `(1 + ‖w‖)^(-N)`, with a constant
-depending only on `C`, on `n` and on a bound `Cχ` for the derivatives of `χ = latticeBump n`. -/
+/-- *Fourier decay of a cut-off product.* If {lean}`f` and {lean}`g` have derivatives of order at
+most $`N = 4n` bounded by {lean}`C`, then the Fourier transform of
+$`x \mapsto \chi(x - j) \chi(x - j') \cdot B(f(x), g(x))` decays like $`(1 + \|w\|)^{-N}`, with a
+constant depending only on {lean}`C`, on {lean}`n` and on a bound {lean}`Cχ` for the derivatives of
+$`\chi = \operatorname{latticeBump}(n)`. -/
 private theorem norm_fourier_cutoff_bilinear_le {n : ℕ} {F G U : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup U]
     [NormedSpace ℂ U] (B : F →L[ℝ] G →L[ℝ] U) (hB : ‖B‖ ≤ 1)
@@ -290,10 +299,11 @@ private theorem norm_fourier_cutoff_bilinear_le {n : ℕ} {F G U : Type*} [Norme
   rw [le_mul_inv_iff₀ hpos, mul_comm]
   exact h
 
-/-- **Almost orthogonality of a cut-off product.** The Fourier transform of
-`z ↦ χ(z - j) χ(z - j') • B (f z) (g z)` at a point `w` with `‖w‖ = ‖x - y‖`, scaled by
-`χ(x - k) χ(y - k')`, is at most `pieceConst n Cχ C` times the squared weight of
-`(j - j', k - k')`. It vanishes unless the cells of `j` and `j'` are neighbours. -/
+/-- *Almost orthogonality of a cut-off product.* The Fourier transform of
+$`z \mapsto \chi(z - j) \chi(z - j') \cdot B(f(z), g(z))` at a point {lean}`w` with
+$`\|w\| = \|x - y\|`, scaled by $`\chi(x - k) \chi(y - k')`, is at most {lean}`pieceConst n Cχ C`
+times the squared weight of $`(j - j', k - k')`. It vanishes unless the cells of {lean}`j` and
+{lean}`j'` are neighbours. -/
 private theorem norm_cutoff_smul_fourier_cutoff_bilinear_le {n : ℕ} {F G U : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup U] [NormedSpace ℂ U] (B : F →L[ℝ] G →L[ℝ] U) (hB : ‖B‖ ≤ 1)
@@ -335,10 +345,11 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
 
 /-! ### The phase-space pieces -/
 
-/-- The kernel `𝐞⟪ζ, x⟫ χ(x - j) χ(ζ - k) a(x, 2πζ)` of the phase-space piece of `a` at
-`ν = (j, k)`, for `χ = latticeBump n`. It is supported in the product of the cells of `j` in
-position and of `k` in frequency, and integrating it against `𝓕 u` gives the part of `Op(a) u`
-localized there. -/
+/-- The kernel $`\mathbf{e}\langle \zeta, x\rangle \chi(x - j) \chi(\zeta - k) a(x, 2\pi\zeta)` of
+the phase-space piece of {lean}`a` at $`\nu = (j, k)`, for $`\chi = \operatorname{latticeBump}(n)`.
+It is supported in the product of the cells of $`j` in position and of $`k` in frequency, and
+integrating it against $`\mathcal{F} u` gives the part of $`\operatorname{Op}(a) u` localized there.
+-/
 private def pieceKernel (a : Symbol n V W 0) (ν : (Fin n → ℤ) × (Fin n → ℤ))
     (x ζ : CoordinateSpace n) : V →L[ℂ] W :=
   𝐞 ⟪ζ, x⟫ • ((latticeBump n (x - latticePoint ν.1) * latticeBump n (ζ - latticePoint ν.2)) •
@@ -408,8 +419,8 @@ private theorem pieceKernel_comp_adjoint_pieceKernel (a : Symbol n V W 0)
   push_cast
   ring
 
-/-- The kernel `∫ x, (pieceKernel a ν x ζ')† pieceKernel a μ x ζ` of `G_ν† G_μ` is a Fourier
-transform in the position. -/
+/-- The kernel {lean}`∫ x, adjoint (pieceKernel a ν x ζ') ∘L pieceKernel a μ x ζ` of
+$`G_{\nu}^\dagger G_{\mu}` is a Fourier transform in the position. -/
 private theorem integral_adjoint_pieceKernel_comp (a : Symbol n V W 0)
     (ν μ : (Fin n → ℤ) × (Fin n → ℤ)) (ζ' ζ : CoordinateSpace n) :
     ∫ x, adjoint (pieceKernel a ν x ζ') ∘L pieceKernel a μ x ζ =
@@ -420,8 +431,8 @@ private theorem integral_adjoint_pieceKernel_comp (a : Symbol n V W 0)
   simp_rw [adjoint_pieceKernel_comp_pieceKernel]
   rw [integral_smul, Real.fourier_eq]
 
-/-- The kernel `∫ ζ, pieceKernel a ν x ζ (pieceKernel a μ y ζ)†` of `G_ν G_μ†` is a Fourier
-transform in the frequency. -/
+/-- The kernel {lean}`∫ ζ, pieceKernel a ν x ζ ∘L adjoint (pieceKernel a μ y ζ)` of
+$`G_{\nu} G_{\mu}^\dagger` is a Fourier transform in the frequency. -/
 private theorem integral_pieceKernel_comp_adjoint (a : Symbol n V W 0)
     (ν μ : (Fin n → ℤ) × (Fin n → ℤ)) (x y : CoordinateSpace n) :
     ∫ ζ, pieceKernel a ν x ζ ∘L adjoint (pieceKernel a μ y ζ) =
@@ -434,8 +445,8 @@ private theorem integral_pieceKernel_comp_adjoint (a : Symbol n V W 0)
 
 /-! ### Almost orthogonality of the pieces -/
 
-/-- The kernel of `G_ν† G_μ` decays in the frequency displacement and vanishes unless the
-position cells of `ν` and `μ` are neighbours. -/
+/-- The kernel of $`G_{\nu}^\dagger G_{\mu}` decays in the frequency displacement and vanishes
+unless the position cells of {lean}`ν` and {lean}`μ` are neighbours. -/
 private theorem norm_integral_adjoint_pieceKernel_comp_le (a : Symbol n V W 0) {Cχ C : ℝ}
     (hχ : ∀ p ≤ 4 * n, ∀ x, ‖iteratedFDeriv ℝ p (latticeBump n) x‖ ≤ Cχ)
     (hC : ∀ p ≤ 4 * n, ∀ x ξ, ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C)
@@ -450,8 +461,8 @@ private theorem norm_integral_adjoint_pieceKernel_comp_le (a : Symbol n V W 0) {
       rw [one_mul]; exact norm_adjointCompL_apply_le S T)
     (hf _) (hf _) hχ (fun p hp x ↦ hC p hp x _) (fun p hp x ↦ hC p hp x _) ν.1 μ.1 ν.2 μ.2 rfl
 
-/-- The kernel of `G_ν G_μ†` decays in the position displacement and vanishes unless the
-frequency cells of `ν` and `μ` are neighbours. -/
+/-- The kernel of $`G_{\nu} G_{\mu}^\dagger` decays in the position displacement and vanishes unless
+the frequency cells of {lean}`ν` and {lean}`μ` are neighbours. -/
 private theorem norm_integral_pieceKernel_comp_adjoint_le (a : Symbol n V W 0) {Cχ C : ℝ}
     (hχ : ∀ p ≤ 4 * n, ∀ x, ‖iteratedFDeriv ℝ p (latticeBump n) x‖ ≤ Cχ)
     (hC : ∀ p ≤ 4 * n, ∀ x ξ, ‖iteratedFDeriv ℝ p (fun η ↦ a.coefficient (x, η)) ξ‖ ≤ C)
@@ -476,11 +487,11 @@ private theorem norm_integral_pieceKernel_comp_adjoint_le (a : Symbol n V W 0) {
     ((hf y).comp (contDiff_const_smul _)) ((hf x).comp (contDiff_const_smul _)) hχ (hfC y)
     (hfC x) ν.2 μ.2 ν.1 μ.1 (norm_sub_rev y x)
 
-/-! ### The pieces as operators on `L²` -/
+/-! ### The pieces as operators on $`L^2` -/
 
-/-- The phase-space piece `G_ν` of `a` at `ν`, as the integral operator on `L²` with kernel
-`pieceKernel a ν`. Composed with the Fourier transform it is the quantization of the symbol
-`χ(x - j) χ(ξ / 2π - k) a(x, ξ)`. -/
+/-- The phase-space piece $`G_{\nu}` of {lean}`a` at {lean}`ν`, as the integral operator on $`L^2`
+with kernel {lean}`pieceKernel a ν`. Composed with the Fourier transform it is the quantization of
+the symbol $`\chi(x - j) \chi(\xi / 2\pi - k) a(x, \xi)`. -/
 private def pieceOp (a : Symbol n V W 0) {C : ℝ≥0} (hC : ∀ p, ‖a.coefficient p‖ ≤ C)
     (ν : (Fin n → ℤ) × (Fin n → ℤ)) :
     Lp V 2 (volume : Measure (CoordinateSpace n)) →L[ℂ]
@@ -491,9 +502,9 @@ private def pieceOp (a : Symbol n V W 0) {C : ℝ≥0} (hC : ∀ p, ‖a.coeffic
     (ae_lintegral_enorm_le_of_cell (fun _ _ h ↦ pieceKernel_ne_zero h)
       (norm_pieceKernel_le hC ν)).2
 
-/-- **Schur's test on a pair of cells.** An operator on `L²` equal to the integral operator of a
-kernel `K x y = χ(x - k) χ(y - k') • F x y` with `‖K‖ ≤ r` has norm at most
-`r * cellVolume n`. -/
+/-- *Schur's test on a pair of cells.* An operator on $`L^2` equal to the integral operator of a
+kernel $`K x y = \chi(x - k) \chi(y - k') \cdot F x y` with $`\|K\| \le r` has norm at most
+{lean}`r * cellVolume n`. -/
 private theorem norm_le_of_eq_integralOperatorLp {Y Z : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℂ Y] [NormedAddCommGroup Z] [NormedSpace ℂ Z]
     {K F : CoordinateSpace n → CoordinateSpace n → Y →L[ℂ] Z} {k k' : Fin n → ℤ}
@@ -552,8 +563,8 @@ private theorem sum_pairWeight_sub_le (ν : (Fin n → ℤ) × (Fin n → ℤ))
   exact ((Equiv.subLeft ν).summable_iff.2 summable_pairWeight).sum_le_tsum s
     fun μ _ ↦ pairWeight_nonneg _
 
-/-- Square roots of bounds by `pairWeight (ν - μ) ^ 2` sum to at most a multiple of the total
-weight, as the Cotlar–Stein lemma requires. -/
+/-- Square roots of bounds by {lean}`fun μ => pairWeight (ν - μ) ^ 2` sum to at most a multiple of
+the total weight, as the Cotlar–Stein lemma requires. -/
 private theorem sum_sqrt_le_mul_tsum_pairWeight {Cχ C : ℝ} {P : (Fin n → ℤ) × (Fin n → ℤ) → ℝ}
     {ν : (Fin n → ℤ) × (Fin n → ℤ)}
     (hP : ∀ μ, P μ ≤ pieceConst n Cχ C * pairWeight (ν - μ) ^ 2 * cellVolume n)
@@ -578,10 +589,10 @@ private theorem pieceConst_eq_mul_sq (n : ℕ) (Cχ C : ℝ) :
   unfold pieceConst
   ring
 
-/-- **Cotlar–Stein for the phase-space pieces.** The pieces of a symbol of order `0` whose
-derivatives of order at most `4n` in the position and in the frequency are bounded by `C`,
+/-- *Cotlar–Stein for the phase-space pieces.* The pieces of a symbol of order $`0` whose
+derivatives of order at most $`4n` in the position and in the frequency are bounded by $`C`,
 uniformly in the position, are almost orthogonal, so their sum converges strongly to an operator
-on `L²` of norm at most `K * C`, for a constant `K` independent of the symbol. -/
+on $`L^2` of norm at most $`K \cdot C`, for a constant $`K` independent of the symbol. -/
 private theorem exists_hasSum_pieceOp :
     ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) {Ca : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ Ca ∧
@@ -629,7 +640,8 @@ private theorem exists_hasSum_pieceOp :
 /-! ### Summing the pieces -/
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The products `χ(x - j) χ(ζ - k)` over `(j, k) ∈ ℤⁿ × ℤⁿ` sum to one. -/
+/-- The products $`\chi(x - j) \chi(\zeta - k)` over $`(j, k) \in \mathbb{Z}^n \times \mathbb{Z}^n`
+sum to one. -/
 private theorem hasSum_latticeBump_mul (x ζ : CoordinateSpace n) :
     HasSum (fun ν : (Fin n → ℤ) × (Fin n → ℤ) ↦
       latticeBump n (x - latticePoint ν.1) * latticeBump n (ζ - latticePoint ν.2)) 1 := by
@@ -638,7 +650,8 @@ private theorem hasSum_latticeBump_mul (x ζ : CoordinateSpace n) :
       (fun _ ↦ latticeBump_nonneg _) fun _ ↦ latticeBump_nonneg _)
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- At every position the pieces of the quantization integral sum to `Op(a) u (x)`. -/
+/-- At every position the pieces of the quantization integral sum to $`\operatorname{Op}(a) u(x)`.
+-/
 private theorem hasSum_integral_pieceKernel (a : Symbol n V W 0) {C : ℝ}
     (hC : ∀ p, ‖a.coefficient p‖ ≤ C) (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     HasSum (fun ν ↦ ∫ ζ, pieceKernel a ν x ζ (𝓕 u ζ))
@@ -665,10 +678,10 @@ private theorem hasSum_integral_pieceKernel (a : Symbol n V W 0) {C : ℝ}
 
 /-! ### The Calderón–Vaillancourt theorem -/
 
-/-- **The Calderón–Vaillancourt theorem with a finite-seminorm bound**, on `L²`. There is a
-constant `K` such that the quantization of every symbol `a` of order `0` whose derivatives of order
-at most `4n` in the position and in the frequency are bounded by `C`, uniformly in the position,
-extends to a bounded operator on `L²` of norm at most `K * C`. -/
+/-- *The Calderón–Vaillancourt theorem with a finite-seminorm bound*, on $`L^2`. There is a constant
+$`K` such that the quantization of every symbol $`a` of order $`0` whose derivatives of order at
+most $`4n` in the position and in the frequency are bounded by $`C`, uniformly in the position,
+extends to a bounded operator on $`L^2` of norm at most $`K \cdot C`. -/
 private theorem exists_quantizeOrderZeroLp_norm_le :
     ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) {C : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C ∧
@@ -704,10 +717,11 @@ private theorem exists_quantizeOrderZeroLp_norm_le :
   filter_upwards [h1] with x hx
   simpa only [hx] using hasSum_integral_pieceKernel a hC₀ u x
 
-/-- **The Calderón–Vaillancourt theorem.** The quantization of a symbol of order `0` whose
-estimates hold uniformly in the position extends from Schwartz functions to a bounded operator on
-`L²(ℝⁿ)`: there is a bounded operator `T` on `L²` with `T u = Op(a) u` almost everywhere for every
-Schwartz function `u`. No support condition in the position is needed. -/
+/-- *The Calderón–Vaillancourt theorem.* The quantization of a symbol of order $`0` whose estimates
+hold uniformly in the position extends from Schwartz functions to a bounded operator on
+$`L^2(\mathbb{R}^n)`: there is a bounded operator $`T` on $`L^2` with
+$`T u = \operatorname{Op}(a) u` almost everywhere for every Schwartz function $`u`. No support
+condition in the position is needed. -/
 theorem exists_quantizeUniformOrderZeroLp (a : Symbol n V W 0) (ha : a.IsUniform) :
     ∃ T : Lp V 2 (volume : Measure (CoordinateSpace n)) →L[ℂ]
         Lp W 2 (volume : Measure (CoordinateSpace n)),
@@ -718,13 +732,13 @@ theorem exists_quantizeUniformOrderZeroLp (a : Symbol n V W 0) (ha : a.IsUniform
   obtain ⟨T, -, hT⟩ := hK a hC
   exact ⟨T, hT⟩
 
-/-- **The Calderón–Vaillancourt estimate with finitely many seminorms.** There is a constant `K`
-such that for every symbol `a` of order `0` between complex Hilbert spaces whose derivatives of
-order at most `4n` in the position and in the frequency are bounded by `C`, uniformly in the
-position, `‖Op(a) u‖_{L²} ≤ K C ‖u‖_{L²}` for every Schwartz function `u`.
+/-- *The Calderón–Vaillancourt estimate with finitely many seminorms.* There is a constant $`K`
+such that for every symbol $`a` of order $`0` between complex Hilbert spaces whose derivatives of
+order at most $`4n` in the position and in the frequency are bounded by $`C`, uniformly in the
+position, $`\|\operatorname{Op}(a) u\|_{L^2} \le K C \|u\|_{L^2}` for every Schwartz function $`u`.
 
 The symbol need not satisfy the estimates of all orders uniformly in the position
-(`TauCeti.Symbol.IsUniform`), and the decay of its frequency derivatives is not used. -/
+({name}`TauCeti.Symbol.IsUniform`), and the decay of its frequency derivatives is not used. -/
 theorem exists_forall_eLpNorm_quantizeSchwartzValue_le :
     ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) {C : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C ∧
@@ -752,14 +766,16 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   [FiniteDimensional ℂ W]
 
-/-- **The Calderón–Vaillancourt theorem** on `H⁰ = L²`, for finite-dimensional coefficient
-spaces. The quantization of a symbol of order `0` whose estimates hold uniformly in the position
-extends from Schwartz functions to a bounded operator `H⁰(ℝⁿ; V) → H⁰(ℝⁿ; W)`.
+/-- *The Calderón–Vaillancourt theorem* on $`H^0 = L^2`, for finite-dimensional coefficient spaces.
+The quantization of a symbol of order $`0` whose estimates hold uniformly in the position extends
+from Schwartz functions to a bounded operator $`H^0(\mathbb{R}^n; V) \to H^0(\mathbb{R}^n; W)`.
 
-The norms of `V` and `W` need not come from inner products: isomorphisms `e₁ : V ≃L[ℂ] ℂ^k` and
-`e₂ : W ≃L[ℂ] ℂ^l` reduce the statement
-(`TauCeti.Symbol.toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply`) to
-`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp` for the conjugated symbol `e₂ a e₁⁻¹`. -/
+The norms of {lean}`V` and {lean}`W` need not come from inner products: isomorphisms $`e_1`, a
+continuous $`\mathbb{C}`-linear equivalence from $`V` to $`\mathbb{C}^k`, and $`e_2`, a continuous
+$`\mathbb{C}`-linear equivalence from $`W` to $`\mathbb{C}^l`, reduce the statement
+({name}`TauCeti.Symbol.toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply`) to
+{name}`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp` for the conjugated symbol
+$`e_2 a e_1^{-1}`. -/
 theorem exists_quantizeUniformOrderZero (a : Symbol n V W 0) (ha : a.IsUniform) :
     ∃ T : H^{0}(CoordinateSpace n, V) →L[ℂ] H^{0}(CoordinateSpace n, W),
       ∀ (u : 𝓢(CoordinateSpace n, V)) (φ : 𝓢(CoordinateSpace n, ℂ)),
@@ -790,8 +806,9 @@ theorem exists_quantizeUniformOrderZero (a : Symbol n V W 0) (ha : a.IsUniform) 
   exact integral_congr_ae (by filter_upwards [hT₀ u] with x hx; rw [hx])
 
 omit [CompleteSpace V] [CompleteSpace W] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- An `L²` estimate `c` for the quantization of the conjugated symbol `e₂ a e₁⁻¹` gives the
-estimate `‖e₂⁻¹‖ c ‖e₁‖` for that of `a`, since `Op(a) u = e₂⁻¹ (Op(e₂ a e₁⁻¹) (e₁ u))`. -/
+/-- An $`L^2` estimate {lean}`c` for the quantization of the conjugated symbol $`e_2 a e_1^{-1}`
+gives the estimate $`\|e_2^{-1}\| c \|e_1\|` for that of {lean}`a`, since
+$`\operatorname{Op}(a) u = e_2^{-1} (\operatorname{Op}(e_2 a e_1^{-1}) (e_1 u))`. -/
 private theorem eLpNorm_quantizeSchwartzValue_le_of_arrowCongr {V' W' : Type*}
     [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W'] [NormedSpace ℂ W']
     (e₁ : V ≃L[ℂ] V') (e₂ : W ≃L[ℂ] W') (a : Symbol n V W 0) {c : ℝ} (hc : 0 ≤ c)
@@ -832,13 +849,14 @@ private theorem eLpNorm_quantizeSchwartzValue_le_of_arrowCongr {V' W' : Type*}
         ring
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **The Calderón–Vaillancourt estimate with finitely many seminorms**, for finite-dimensional
-coefficient spaces. There is a constant `K` such that for every symbol `a` of order `0` whose
-derivatives of order at most `4n` in the position and in the frequency are bounded by `C`,
-uniformly in the position, `‖Op(a) u‖_{L²} ≤ K C ‖u‖_{L²}` for every Schwartz function `u`.
+/-- *The Calderón–Vaillancourt estimate with finitely many seminorms*, for finite-dimensional
+coefficient spaces. There is a constant $`K` such that for every symbol $`a` of order $`0` whose
+derivatives of order at most $`4n` in the position and in the frequency are bounded by $`C`,
+uniformly in the position, $`\|\operatorname{Op}(a) u\|_{L^2} \le K C \|u\|_{L^2}` for every
+Schwartz function $`u`.
 
-The norms of `V` and `W` need not come from inner products; `K` depends only on `n`, `V`
-and `W`. -/
+The norms of {lean}`V` and {lean}`W` need not come from inner products; $`K` depends only on
+{lean}`n`, {lean}`V` and {lean}`W`. -/
 theorem exists_forall_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional :
     ∃ K, 0 ≤ K ∧ ∀ (a : Symbol n V W 0) {C : ℝ}, (∀ p ≤ 4 * n, ∀ x ξ,
       ‖iteratedFDeriv ℝ p (fun y ↦ a.coefficient (y, ξ)) x‖ ≤ C ∧

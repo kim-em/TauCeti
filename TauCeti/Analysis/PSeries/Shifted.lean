@@ -14,48 +14,57 @@ import Mathlib.Analysis.PSeries
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Summable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shifted `p`-series
+# Shifted $`p`-series
 
-The weights `(1 + |n|) ^ r` are summable over `n : ℤ` for `r < -1`. This is the form in which the
-`p`-series enters weighted sequence spaces. It follows from Mathlib's `Real.summable_abs_int_rpow`
-(the unshifted series `∑ |n| ^ (-b)` for `1 < b`) by the general comparison
-`Summable.const_add_rpow`: shifting a base that is positive outside a finite set by a constant
-keeps a summable family of nonpositive powers summable.
+The weights $`(1 + |n|)^r` are summable over $`n : \mathbb{Z}` for $`r < -1`. This is the form in
+which the $`p`-series enters weighted sequence spaces. It follows from Mathlib's
+{name}`Real.summable_abs_int_rpow` (the unshifted series $`\sum |n|^{-b}` for $`1 < b`) by the
+general comparison {name}`Summable.const_add_rpow`: shifting a base that is positive outside a
+finite set by a constant keeps a summable family of nonpositive powers summable.
 
-For real translates of the naturals, `Real.summable_one_div_nat_add_pow_iff` gives the exact
-convergence criterion for reciprocal natural powers.
-`TauCeti.hasSum_one_div_sub_pow_add_one_div_add_pow` uses this criterion to split the paired
-series into the nearest term and the remaining paired tail. In `ℝ≥0`,
-`NNReal.summable_one_div_nat_add_one_rpow_iff` is the criterion for real powers of `1 / (n + 1)`.
+For real translates of the naturals, {forward}`Real.summable_one_div_nat_add_pow_iff` gives the
+exact convergence criterion for reciprocal natural powers.
+{forward}`TauCeti.hasSum_one_div_sub_pow_add_one_div_add_pow` uses this criterion to split the
+paired series into the nearest term and the remaining paired tail. In $`\mathbb{R}\ge0`,
+{forward}`NNReal.summable_one_div_nat_add_one_rpow_iff` is the criterion for real powers of
+$`1 / (n + 1)`.
 
-A nonnegative sequence bounded by `E (m + n₀) ^ (e - s)` with `e ≤ 0 < 1 < s` has shifted tails
-`∑ᵢ b (i + t)` of order `(t + n₀) ^ e`. In particular the tails `∑ᵢ (i + k)^{-(N + 2)}` of the
-`p`-series with a natural exponent `N + 2` are `O(k^{-N})`.
+A nonnegative sequence bounded by $`E (m + n_0)^{e - s}` with $`e \le 0 < 1 < s` has shifted tails
+$`\sum_i b(i + t)` of order $`(t + n_0)^e`. In particular the tails $`\sum_i (i + k)^{-(N + 2)}` of
+the $`p`-series with a natural exponent $`N + 2` are $`O(k^{-N})`.
 
-For complex shifts, the terms `c / (k + w) ^ p` with `‖w‖ ≤ R` are at most `‖c‖ 2ᵖ / kᵖ` once
-`k ≥ 2R`, so for `p ≥ 2` the series `∑ₖ c / (k + w) ^ p` converges uniformly on bounded sets.
-Its summands use Lean's convention `x / 0 = 0` at the poles `w = -k`.
+For complex shifts, the terms $`c / (k + w)^p` with $`\|w\| \le R` are at most $`\|c\| 2^p / k^p`
+once $`k \ge 2R`, so for $`p \ge 2` the series $`\sum_k c / (k + w)^p` converges uniformly on
+bounded sets. Its summands use Lean's convention $`x / 0 = 0` at the poles $`w = -k`.
 
 ## Main results
 
-* `Real.summable_one_div_nat_add_pow_iff` — `∑ n : ℕ, 1 / (n + a) ^ k` converges exactly when
-  `1 < k`; `Real.summable_div_natCast_add_one_pow_three` is the cubic case `∑ c / (n + 1) ^ 3`.
-* `Real.summable_one_div_mul_nat_add_pow_iff` — for `a ≠ 0`, `∑ n : ℕ, 1 / (a n + b) ^ k`
-  converges exactly when `1 < k`.
-* `NNReal.summable_one_div_nat_add_one_rpow_iff` — `∑ n : ℕ, (1 / (n + 1)) ^ r` converges in `ℝ≥0`
-  exactly when `1 < r`.
-* `TauCeti.summable_one_add_abs_int_rpow` — `∑ n : ℤ, (1 + |n|) ^ r` converges for `r < -1`.
-* `TauCeti.summable_norm_comp_add_int_mul` — a function that is `O(|x| ^ (-b))` at infinity,
-  `b > 1`, is absolutely summable along every arithmetic progression `a + n c` with `c ≠ 0`.
-* `TauCeti.tsum_nat_add_le_of_le_rpow` — a nonnegative sequence bounded by `E (m + n₀) ^ (e - s)`
-  with `e ≤ 0` and `1 < s` has shifted tails `∑ᵢ b (i + t) ≤ E S (t + n₀) ^ e`.
-* `TauCeti.tsum_inv_natCast_add_pow_le` — the tails `∑ᵢ (i + k)^{-(N + 2)}` of the `p`-series with
-  natural exponent `N + 2` are at most `(∑ᵢ (i + 1)^{-2}) k^{-N}` for `k ≥ 1`.
-* `TauCeti.norm_div_natCast_add_pow_le`, `TauCeti.hasSumUniformlyOn_div_natCast_add_pow`: the
-  bound `‖c / (k + w) ^ p‖ ≤ ‖c‖ 2ᵖ / kᵖ` for `‖w‖ ≤ R ≤ k / 2`, and uniform convergence of
-  `∑ₖ c / (k + w) ^ p` on bounded sets for `p ≥ 2`.
+* {forward}`Real.summable_one_div_nat_add_pow_iff` — $`\sum_{n : \mathbb{N}} 1 / (n + a)^k`
+  converges exactly when $`1 < k`; {forward}`Real.summable_div_natCast_add_one_pow_three` is the
+  cubic case $`\sum c / (n + 1)^3`.
+* {forward}`Real.summable_one_div_mul_nat_add_pow_iff` — for $`a \ne 0`,
+  $`\sum_{n : \mathbb{N}} 1 / (a n + b)^k` converges exactly when $`1 < k`.
+* {forward}`NNReal.summable_one_div_nat_add_one_rpow_iff` — $`\sum_{n : \mathbb{N}} (1 / (n + 1))^r`
+  converges in $`\mathbb{R}\ge0` exactly when $`1 < r`.
+* {forward}`TauCeti.summable_one_add_abs_int_rpow` — $`\sum_{n : \mathbb{Z}} (1 + |n|)^r` converges
+  for $`r < -1`.
+* {forward}`TauCeti.summable_norm_comp_add_int_mul` — a function that is $`O(|x|^{-b})` at infinity,
+  $`b > 1`, is absolutely summable along every arithmetic progression $`a + n c` with $`c \ne 0`.
+* {forward}`TauCeti.tsum_nat_add_le_of_le_rpow` — a nonnegative sequence bounded by
+  $`E (m + n_0)^{e - s}` with $`e \le 0` and $`1 < s` has shifted tails
+  $`\sum_i b(i + t) \le E S (t + n_0)^e`.
+* {forward}`TauCeti.tsum_inv_natCast_add_pow_le` — the tails $`\sum_i (i + k)^{-(N + 2)}` of the
+  $`p`-series with natural exponent $`N + 2` are at most $`\left(\sum_i (i + 1)^{-2}\right) k^{-N}`
+  for $`k \ge 1`.
+* {forward}`TauCeti.norm_div_natCast_add_pow_le`,
+  {forward}`TauCeti.hasSumUniformlyOn_div_natCast_add_pow`: the bound
+  $`\|c / (k + w)^p\| \le \|c\| 2^p / k^p` for $`\|w\| \le R \le k / 2`, and uniform convergence of
+  $`\sum_k c / (k + w)^p` on bounded sets for $`p \ge 2`.
 -/
 
 public section
@@ -76,7 +85,7 @@ theorem summable_one_div_nat_add_pow_iff (a : ℝ) {k : ℕ} :
   rw [summable_congr_atTop heq, summable_one_div_nat_add_rpow]
   norm_cast
 
-/-- The reciprocal natural-power series of a real arithmetic progression `a n + b` with `a ≠ 0`
+/-- The reciprocal natural-power series of a real arithmetic progression $`a n + b` with $`a \ne 0`
 is summable exactly when its exponent exceeds one. -/
 theorem summable_one_div_mul_nat_add_pow_iff {a : ℝ} (ha : a ≠ 0) (b : ℝ) {k : ℕ} :
     Summable (fun n : ℕ ↦ 1 / (a * n + b) ^ k) ↔ 1 < k := by
@@ -85,7 +94,7 @@ theorem summable_one_div_mul_nat_add_pow_iff {a : ℝ} (ha : a ≠ 0) (b : ℝ) 
   simp_rw [h]
   rw [summable_mul_left_iff (inv_ne_zero (pow_ne_zero k ha)), summable_one_div_nat_add_pow_iff]
 
-/-- The shifted cubic series `∑ₙ c / (n + 1)³` converges. -/
+/-- The shifted cubic series $`\sum_n c / (n + 1)^3` converges. -/
 theorem summable_div_natCast_add_one_pow_three (c : ℝ) :
     Summable fun n : ℕ ↦ c / ((n : ℝ) + 1) ^ 3 := by
   simpa only [mul_one_div] using
@@ -95,8 +104,8 @@ end Real
 
 namespace NNReal
 
-/-- The `p`-series test for the coefficients `1 / (n + 1)` in `ℝ≥0`: `Σ (1 / (n + 1))^r` converges
-exactly when `1 < r`. -/
+/-- The $`p`-series test for the coefficients $`1 / (n + 1)` in $`\mathbb{R}\ge0`:
+$`\Sigma (1 / (n + 1))^r` converges exactly when $`1 < r`. -/
 theorem summable_one_div_nat_add_one_rpow_iff {r : ℝ} :
     Summable (fun n : ℕ ↦ (1 / (n + 1) : ℝ≥0) ^ r) ↔ 1 < r := by
   simpa [NNReal.inv_rpow] using
@@ -107,8 +116,8 @@ end NNReal
 
 namespace TauCeti
 
-/-- The paired reciprocal-power series converges for every shift when `k > 1`. Its sum
-splits into the term at `1 - |t|` and the paired tail with successive starting indices. -/
+/-- The paired reciprocal-power series converges for every shift when $`k > 1`. Its sum
+splits into the term at $`1 - |t|` and the paired tail with successive starting indices. -/
 theorem hasSum_one_div_sub_pow_add_one_div_add_pow {k : ℕ} (hk : 1 < k) (t : ℝ) :
     HasSum (fun n : ℕ ↦ 1 / ((n : ℝ) + 1 - t) ^ k + 1 / ((n : ℝ) + 1 + t) ^ k)
       (1 / (1 - |t|) ^ k +
@@ -136,7 +145,7 @@ theorem hasSum_one_div_sub_pow_add_one_div_add_pow {k : ℕ} (hk : 1 < k) (t : �
   simp only [Nat.cast_add, Nat.cast_one, add_assoc, one_add_one_eq_two]
   exact add_comm _ _
 
-/-- The weights `(1 + |n|) ^ r` are summable over `ℤ` for `r < -1`. -/
+/-- The weights $`(1 + |n|)^r` are summable over $`\mathbb{Z}` for $`r < -1`. -/
 theorem summable_one_add_abs_int_rpow {r : ℝ} (hr : r < -1) :
     Summable fun n : ℤ ↦ (1 + |(n : ℝ)|) ^ r := by
   have h := Real.summable_abs_int_rpow (b := -r) (by linarith)
@@ -144,9 +153,9 @@ theorem summable_one_add_abs_int_rpow {r : ℝ} (hr : r < -1) :
   exact h.const_add_rpow (by linarith) ((Filter.eventually_cofinite_ne 0).mono fun n hn ↦
     abs_pos.2 (Int.cast_ne_zero.2 hn)) 1
 
-/-- **Shifted tails dominated by shifted powers.** If `0 ≤ b m ≤ E (m + n₀) ^ (e - s)` with
-`e ≤ 0` and `1 < s`, then for every `t` with `0 < t + n₀` the shifted tail satisfies
-`∑ᵢ b (i + t) ≤ E S (t + n₀) ^ e`, where `S = ∑ₘ (m + n₀) ^ (-s)`. -/
+/-- *Shifted tails dominated by shifted powers.* If $`0 \le b m \le E (m + n_0)^{e - s}` with
+$`e \le 0` and $`1 < s`, then for every {lean}`t` with $`0 < t + n_0` the shifted tail satisfies
+$`\sum_i b(i + t) \le E S (t + n_0)^e`, where $`S = \sum_m (m + n_0)^{-s}`. -/
 theorem tsum_nat_add_le_of_le_rpow {b : ℕ → ℝ} {E e s : ℝ} {n₀ : ℕ} (hE : 0 ≤ E) (he : e ≤ 0)
     (hs : 1 < s) (hb0 : ∀ m, 0 ≤ b m) (hb : ∀ m, b m ≤ E * ((m + n₀ : ℕ) : ℝ) ^ (e - s))
     {t : ℕ} (ht : 0 < t + n₀) :
@@ -175,9 +184,10 @@ theorem tsum_nat_add_le_of_le_rpow {b : ℕ → ℝ} {E e s : ℝ} {n₀ : ℕ} 
           (fun _ _ ↦ by positivity) (fun _ ↦ le_rfl) hsumm₂) (by positivity)
     _ = _ := by ring
 
-/-- **Tails of `∑ k^{-(N + 2)}` are `O(k^{-N})`.** For `k ≥ 1`,
-`∑ᵢ (i + k)^{-(N + 2)} ≤ (∑ᵢ (i + 1)^{-2}) k^{-N}`. This is
-`TauCeti.tsum_nat_add_le_of_le_rpow` for `b m = (m + 1)^{-(N + 2)}` and the shift `k - 1`. -/
+/-- *Tails of $`\sum k^{-(N + 2)}` are $`O(k^{-N})`.* For $`k \ge 1`,
+$`\sum_i (i + k)^{-(N + 2)} \le \left(\sum_i (i + 1)^{-2}\right) k^{-N}`. This is
+{name}`TauCeti.tsum_nat_add_le_of_le_rpow` for $`b m = (m + 1)^{-(N + 2)}` and the shift $`k - 1`.
+-/
 theorem tsum_inv_natCast_add_pow_le (N : ℕ) {k : ℕ} (hk : 1 ≤ k) :
     ∑' i : ℕ, (((i + k : ℕ) : ℝ) ^ (N + 2))⁻¹ ≤
       (∑' i : ℕ, (((i : ℝ) + 1) ^ 2)⁻¹) * ((k : ℝ) ^ N)⁻¹ := by
@@ -194,10 +204,10 @@ theorem tsum_inv_natCast_add_pow_le (N : ℕ) {k : ℕ} (hk : 1 ≤ k) :
   congr 1
   exact tsum_congr fun i ↦ by rw [hinv _ (by positivity) 2]; push_cast; rfl
 
-/-- **Terms of a shifted complex `p`-series.** For `‖w‖ ≤ R` and `2R ≤ k`, the term
-`c / (k + w) ^ p` has norm at most `‖c‖ 2ᵖ / kᵖ`. For `k = 0` the hypotheses force `w = 0`, and
-both sides are `‖c‖` for `p = 0` and `0` otherwise, by the conventions `0 ^ 0 = 1` and
-`x / 0 = 0`. -/
+/-- *Terms of a shifted complex {lean}`p`-series.* For $`\|w\| \le R` and $`2R \le k`, the term
+$`c / (k + w)^p` has norm at most $`\|c\| 2^p / k^p`. For $`k = 0` the hypotheses force $`w = 0`,
+and both sides are $`\|c\|` for $`p = 0` and $`0` otherwise, by the conventions $`0^0 = 1` and
+$`x / 0 = 0`. -/
 theorem norm_div_natCast_add_pow_le (c : ℂ) (p : ℕ) {R : ℝ} {w : ℂ} (hw : ‖w‖ ≤ R) {k : ℕ}
     (hk : 2 * R ≤ k) : ‖c / ((k : ℂ) + w) ^ p‖ ≤ ‖c‖ * 2 ^ p * (1 / (k : ℝ) ^ p) := by
   rcases Nat.eq_zero_or_pos k with rfl | hk1
@@ -214,9 +224,9 @@ theorem norm_div_natCast_add_pow_le (c : ℂ) (p : ℕ) {R : ℝ} {w : ℂ} (hw 
   calc (‖(k : ℂ) + w‖ ^ p)⁻¹ ≤ (((k : ℝ) / 2) ^ p)⁻¹ := inv_anti₀ (pow_pos (half_pos hk0) p) hpow
     _ = 2 ^ p * (1 / (k : ℝ) ^ p) := by rw [div_pow, inv_div, one_div, div_eq_mul_inv]
 
-/-- **Uniform convergence of a shifted complex `p`-series.** For `p ≥ 2`, the series
-`∑ₖ c / (k + w) ^ p` converges uniformly on every bounded set `K`, with Lean's summands, which are
-`0` at the poles `w = -k`. -/
+/-- *Uniform convergence of a shifted complex {lean}`p`-series.* For $`p \ge 2`, the series
+$`\sum_k c / (k + w)^p` converges uniformly on every bounded set {lean}`K`, with Lean's summands,
+which are $`0` at the poles $`w = -k`. -/
 theorem hasSumUniformlyOn_div_natCast_add_pow (c : ℂ) {p : ℕ} (hp : 2 ≤ p) {K : Set ℂ} {R : ℝ}
     (hK : ∀ w ∈ K, ‖w‖ ≤ R) :
     HasSumUniformlyOn (fun (k : ℕ) w ↦ c / ((k : ℂ) + w) ^ p)
@@ -228,8 +238,8 @@ theorem hasSumUniformlyOn_div_natCast_add_pow (c : ℂ) {p : ℕ} (hp : 2 ≤ p)
   exact norm_div_natCast_add_pow_le c p (hK w hw) (Nat.ceil_le.1 hk)
 
 open Asymptotics in
-/-- A function on `ℝ` that is `O(|x| ^ (-b))` at infinity, with `1 < b`, is absolutely summable
-along every arithmetic progression `a + n c` with nonzero step `c`. -/
+/-- A function on $`\mathbb{R}` that is $`O(|x|^{-b})` at infinity, with $`1 < b`, is absolutely
+summable along every arithmetic progression $`a + n c` with nonzero step {lean}`c`. -/
 theorem summable_norm_comp_add_int_mul {E : Type*} [SeminormedAddGroup E] {g : ℝ → E}
     {b : ℝ} (hb : 1 < b) (hg : g =O[cocompact ℝ] (|·| ^ (-b))) (a : ℝ) {c : ℝ} (hc : c ≠ 0) :
     Summable fun n : ℤ ↦ ‖g (a + n * c)‖ :=

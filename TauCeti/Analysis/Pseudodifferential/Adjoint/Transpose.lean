@@ -9,40 +9,49 @@ public import TauCeti.Analysis.Pseudodifferential.Adjoint.Basic
 public import TauCeti.Analysis.Pseudodifferential.Composition.Basic
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transpose of a quantization
 
-Let `a` be a scalar symbol of order `m` on `ℝⁿ` whose estimates hold uniformly in the position
-(`TauCeti.Symbol.IsUniform`). Its quantization `Op(a)` is a continuous operator on Schwartz space
-(`TauCeti.Symbol.quantizeUniformCLM`), and so is its transpose `Op(a)ᵗ` for the bilinear pairing
-`⟨φ, u⟩ = ∫ φ u`: `∫ φ · Op(a) u = ∫ Op(a)ᵗ φ · u` for all Schwartz functions `u` and `φ`
-(`TauCeti.Symbol.transposeUniformCLM`, `TauCeti.Symbol.integral_mul_quantizeUniformCLM`). The
-transpose is obtained from the formal adjoint `Op_R(ā)`
-(`TauCeti.Symbol.integral_inner_quantizeUniformCLM`) by conjugating its input and output, and it
-is the only operator with this property (`TauCeti.Symbol.eq_transposeUniformCLM`). It is the
-bilinear analogue of the formal adjoint, and extends `Op(a)` to tempered distributions by duality
-(`TauCeti.Analysis.Pseudodifferential.TemperedDistribution`).
+Let $`a` be a scalar symbol of order $`m` on $`\mathbb{R}^n` whose estimates hold uniformly in the
+position ({name}`TauCeti.Symbol.IsUniform`). Its quantization $`\operatorname{Op}(a)` is a
+continuous operator on Schwartz space ({name}`TauCeti.Symbol.quantizeUniformCLM`), and so is its
+transpose $`\operatorname{Op}(a)^t` for the bilinear pairing
+$`\langle \varphi, u \rangle = \int \varphi u`:
+$`\int \varphi \cdot \operatorname{Op}(a) u = \int \operatorname{Op}(a)^t \varphi \cdot u` for all
+Schwartz functions $`u` and $`\varphi` ({forward}`TauCeti.Symbol.transposeUniformCLM`,
+{forward}`TauCeti.Symbol.integral_mul_quantizeUniformCLM`). The transpose is obtained from the
+formal adjoint $`\operatorname{Op}_R(\bar{a})`
+({name}`TauCeti.Symbol.integral_inner_quantizeUniformCLM`) by conjugating its input and output, and
+it is the only operator with this property ({forward}`TauCeti.Symbol.eq_transposeUniformCLM`). It is
+the bilinear analogue of the formal adjoint, and extends $`\operatorname{Op}(a)` to tempered
+distributions by duality
+({module -checked}`TauCeti.Analysis.Pseudodifferential.TemperedDistribution`).
 
 Since an identity between transposes is detected by testing against Schwartz functions, the rules
 of the calculus on Schwartz space transpose:
 
-* the transpose is linear in the symbol (`TauCeti.Symbol.transposeUniformCLM_add`,
-  `TauCeti.Symbol.transposeUniformCLM_smul`) and depends only on its coefficient
-  (`TauCeti.Symbol.transposeUniformCLM_congr`); a constant symbol `T` is its own transpose
-  (`TauCeti.Symbol.transposeUniformCLM_const`);
-* `Op(a)ᵗ (∂_j φ) = ∂_j (Op(a)ᵗ φ) - Op(∂_{x_j} a)ᵗ φ`
-  (`TauCeti.Symbol.transposeUniformCLM_lineDerivOp`);
-* `Op(a ⟪ξ, v⟫)ᵗ φ = i ∂_v (Op(a)ᵗ φ)` (`TauCeti.Symbol.transposeUniformCLM_comp_ofInner`);
-* `Op(a)ᵗ (x_j φ) = x_j Op(a)ᵗ φ + i Op(∂_{ξ_j} a)ᵗ φ`
-  (`TauCeti.Symbol.transposeUniformCLM_smulLeftCLM`);
-* for `b` with compact spatial support, `Op(a # b)ᵗ = Op(b)ᵗ ∘ Op(a)ᵗ`
-  (`TauCeti.Symbol.transposeUniformCLM_sharp`).
+* the transpose is linear in the symbol ({forward}`TauCeti.Symbol.transposeUniformCLM_add`,
+  {forward}`TauCeti.Symbol.transposeUniformCLM_smul`) and depends only on its coefficient
+  ({forward}`TauCeti.Symbol.transposeUniformCLM_congr`); a constant symbol $`T` is its own transpose
+  ({forward}`TauCeti.Symbol.transposeUniformCLM_const`);
+* $`\operatorname{Op}(a)^t (\partial_j \varphi) = \partial_j (\operatorname{Op}(a)^t \varphi) - \operatorname{Op}(\partial_{x_j} a)^t \varphi`
+  ({forward}`TauCeti.Symbol.transposeUniformCLM_lineDerivOp`);
+* $`\operatorname{Op}(a \langle\!\langle \xi, v \rangle\!\rangle)^t \varphi = i \partial_v (\operatorname{Op}(a)^t \varphi)`
+  ({forward}`TauCeti.Symbol.transposeUniformCLM_comp_ofInner`);
+* $`\operatorname{Op}(a)^t (x_j \varphi) = x_j \operatorname{Op}(a)^t \varphi + i \operatorname{Op}(\partial_{\xi_j} a)^t \varphi`
+  ({forward}`TauCeti.Symbol.transposeUniformCLM_smulLeftCLM`);
+* for $`b` with compact spatial support,
+  $`\operatorname{Op}(a \# b)^t = \operatorname{Op}(b)^t \circ \operatorname{Op}(a)^t`
+  ({forward}`TauCeti.Symbol.transposeUniformCLM_sharp`).
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §1.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -65,12 +74,15 @@ section Transpose
 
 variable (a : Symbol n ℂ ℂ m) (ha : a.IsUniform)
 
-/-- **The transpose of a uniform quantization.** For a scalar symbol `a` whose estimates are
-uniform in the position, the transpose `Op(a)ᵗ` of its quantization for the bilinear pairing
-`⟨φ, u⟩ = ∫ φ u`, a continuous operator on Schwartz space with
-`∫ φ · Op(a) u = ∫ Op(a)ᵗ φ · u` (`TauCeti.Symbol.integral_mul_quantizeUniformCLM`). It is the
-formal adjoint `Op_R(ā)` with conjugated input and output, `Op(a)ᵗ φ = conj (Op_R(ā) (conj φ))`
-(`TauCeti.Symbol.transposeUniformCLM_apply`). -/
+/-- *The transpose of a uniform quantization.* For a scalar symbol {lean}`a` whose estimates are
+uniform in the position, the transpose $`\operatorname{Op}(a)^t` of its quantization for the
+bilinear pairing $`\langle \varphi, u \rangle = \int \varphi u`, a continuous operator on Schwartz
+space with
+$`\int \varphi \cdot \operatorname{Op}(a) u = \int \operatorname{Op}(a)^t \varphi \cdot u`
+({forward}`TauCeti.Symbol.integral_mul_quantizeUniformCLM`). It is the formal adjoint
+$`\operatorname{Op}_R(\bar{a})` with conjugated input and output,
+$`\operatorname{Op}(a)^t \varphi = \operatorname{conj}(\operatorname{Op}_R(\bar{a})(\operatorname{conj}(\varphi)))`
+({forward}`TauCeti.Symbol.transposeUniformCLM_apply`). -/
 def transposeUniformCLM : 𝓢(CoordinateSpace n, ℂ) →L[ℂ] 𝓢(CoordinateSpace n, ℂ) where
   toFun φ := SchwartzMap.conjCLM
     (quantizeRightUniformCLM (a.map adjointRealCLM) (ha.map _) (SchwartzMap.conjCLM φ))
@@ -81,14 +93,17 @@ def transposeUniformCLM : 𝓢(CoordinateSpace n, ℂ) →L[ℂ] 𝓢(Coordinate
   cont := SchwartzMap.conjCLM.continuous.comp
     ((quantizeRightUniformCLM _ (ha.map _)).continuous.comp SchwartzMap.conjCLM.continuous)
 
-/-- `Op(a)ᵗ φ = conj (Op_R(ā) (conj φ))`, where `ā` is the pointwise adjoint of the symbol. -/
+/-- $`\operatorname{Op}(a)^t \varphi` equals
+$`\operatorname{conj}(\operatorname{Op}_R(\bar{a})(\operatorname{conj}(\varphi)))`,
+where {forward_lean}`ā` is the pointwise adjoint of the symbol. -/
 theorem transposeUniformCLM_apply (φ : 𝓢(CoordinateSpace n, ℂ)) (x : CoordinateSpace n) :
     transposeUniformCLM a ha φ x = conj (quantizeRightUniformCLM (a.map adjointRealCLM)
       (ha.map _) (SchwartzMap.conjCLM φ) x) :=
   SchwartzMap.conjCLM_apply _ _
 
-/-- **The transpose identity.** `∫ φ · Op(a) u = ∫ Op(a)ᵗ φ · u` for all Schwartz functions `u`
-and `φ`. -/
+/-- *The transpose identity.*
+$`\int \varphi \cdot \operatorname{Op}(a) u = \int \operatorname{Op}(a)^t \varphi \cdot u` for all
+Schwartz functions {lean}`u` and {lean}`φ`. -/
 theorem integral_mul_quantizeUniformCLM (u φ : 𝓢(CoordinateSpace n, ℂ)) :
     ∫ x, φ x * quantizeUniformCLM a ha u x = ∫ x, transposeUniformCLM a ha φ x * u x := by
   -- Conjugate the adjoint identity `∫ ⟪Op(a) u, conj φ⟫ = ∫ ⟪u, Op_R(ā) (conj φ)⟫`.
@@ -106,8 +121,9 @@ theorem integral_mul_quantizeUniformCLM (u φ : 𝓢(CoordinateSpace n, ℂ)) :
         simp [transposeUniformCLM_apply]
 
 variable {a ha} in
-/-- **Uniqueness of the transpose.** An operator `B` on Schwartz space with
-`∫ φ · Op(a) u = ∫ B φ · u` for all Schwartz functions `u` and `φ` is the transpose of `Op(a)`. -/
+/-- *Uniqueness of the transpose.* An operator {lean}`B` on Schwartz space with
+$`\int \varphi \cdot \operatorname{Op}(a) u = \int B \varphi \cdot u` for all Schwartz functions
+$`u` and $`\varphi` is the transpose of $`\operatorname{Op}(a)`. -/
 theorem eq_transposeUniformCLM {B : 𝓢(CoordinateSpace n, ℂ) →L[ℂ] 𝓢(CoordinateSpace n, ℂ)}
     (hB : ∀ u φ : 𝓢(CoordinateSpace n, ℂ),
       ∫ x, φ x * quantizeUniformCLM a ha u x = ∫ x, B φ x * u x) :
@@ -145,14 +161,15 @@ theorem transposeUniformCLM_inclusion {a : Symbol n ℂ ℂ m} (ha : a.IsUniform
   (eq_transposeUniformCLM fun u φ ↦ by
     rw [quantizeUniformCLM_inclusion, integral_mul_quantizeUniformCLM]).symm
 
-/-- The transpose of `Op(a)` depends only on the coefficient of `a`. -/
+/-- The transpose of $`\operatorname{Op}(a)` depends only on the coefficient of {lean}`a`. -/
 theorem transposeUniformCLM_congr {a : Symbol n ℂ ℂ m} {b : Symbol n ℂ ℂ m'} (ha : a.IsUniform)
     (hb : b.IsUniform) (h : a.coefficient = b.coefficient) :
     transposeUniformCLM a ha = transposeUniformCLM b hb :=
   eq_transposeUniformCLM fun u φ ↦ by
     rw [← quantizeUniformCLM_congr ha hb h, integral_mul_quantizeUniformCLM]
 
-/-- A constant symbol `T` is its own transpose: `Op(T)ᵗ` is multiplication by `T 1`. -/
+/-- A constant symbol {lean}`T` is its own transpose: $`\operatorname{Op}(T)^t` is multiplication by
+{lean}`T 1`. -/
 theorem transposeUniformCLM_const (T : ℂ →L[ℂ] ℂ) :
     transposeUniformCLM (n := n) (const T) (isUniform_const T) = T 1 • ContinuousLinearMap.id ℂ _ :=
   (eq_transposeUniformCLM fun u φ ↦ by
@@ -164,9 +181,11 @@ theorem transposeUniformCLM_const (T : ℂ →L[ℂ] ℂ) :
     rw [hT]
     ring).symm
 
-/-- **The transpose of a commutator with a derivative.** Transposing
-`∂_j (Op(a) u) = Op(a) (∂_j u) + Op(∂_{x_j} a) u` gives
-`Op(a)ᵗ (∂_j φ) = ∂_j (Op(a)ᵗ φ) - Op(∂_{x_j} a)ᵗ φ`. -/
+/-- *The transpose of a commutator with a derivative.* Transposing
+$`\partial_j (\operatorname{Op}(a) u) = \operatorname{Op}(a) (\partial_j u) + \operatorname{Op}(\partial_{x_j} a) u`
+gives
+$`\operatorname{Op}(a)^t (\partial_j \varphi) = \partial_j (\operatorname{Op}(a)^t \varphi) - \operatorname{Op}(\partial_{x_j} a)^t \varphi`.
+-/
 theorem transposeUniformCLM_lineDerivOp {a : Symbol n ℂ ℂ m} (ha : a.IsUniform) (j : Fin n)
     (φ : 𝓢(CoordinateSpace n, ℂ)) :
     transposeUniformCLM a ha (∂_{EuclideanSpace.single j (1 : ℝ)} φ) =
@@ -192,8 +211,11 @@ theorem transposeUniformCLM_lineDerivOp {a : Symbol n ℂ ℂ m} (ha : a.IsUnifo
           SchwartzMap.integral_mul_lineDerivOp_right_eq_neg_left]
         ring
 
-/-- **The transpose of a derivative on the right.** Transposing `Op(a) (∂_v u) = i Op(a ⟪ξ, v⟫) u`
-gives `Op(a ⟪ξ, v⟫)ᵗ φ = i ∂_v (Op(a)ᵗ φ)`. -/
+/-- *The transpose of a derivative on the right.* Transposing
+$`\operatorname{Op}(a) (\partial_v u) = i \operatorname{Op}(a \langle\!\langle \xi, v \rangle\!\rangle) u`
+gives
+$`\operatorname{Op}(a \langle\!\langle \xi, v \rangle\!\rangle)^t \varphi = i \partial_v (\operatorname{Op}(a)^t \varphi)`.
+-/
 theorem transposeUniformCLM_comp_ofInner {a : Symbol n ℂ ℂ m} (ha : a.IsUniform)
     (v : CoordinateSpace n) (φ : 𝓢(CoordinateSpace n, ℂ)) :
     transposeUniformCLM (a.comp (ofInner v)) (ha.comp (isUniform_ofInner v)) φ =
@@ -208,9 +230,11 @@ theorem transposeUniformCLM_comp_ofInner {a : Symbol n ℂ ℂ m} (ha : a.IsUnif
     (∫ x, transposeUniformCLM (a.comp (ofInner v)) (ha.comp (isUniform_ofInner v)) φ x * u x) *
       I_sq
 
-/-- **The transpose of a commutator with a coordinate function.** Transposing
-`x_j Op(a) u = Op(a) (x_j u) + i Op(∂_{ξ_j} a) u` gives
-`Op(a)ᵗ (x_j φ) = x_j Op(a)ᵗ φ + i Op(∂_{ξ_j} a)ᵗ φ`. -/
+/-- *The transpose of a commutator with a coordinate function.* Transposing
+$`x_j \operatorname{Op}(a) u = \operatorname{Op}(a) (x_j u) + i \operatorname{Op}(\partial_{\xi_j} a) u`
+gives
+$`\operatorname{Op}(a)^t (x_j \varphi) = x_j \operatorname{Op}(a)^t \varphi + i \operatorname{Op}(\partial_{\xi_j} a)^t \varphi`.
+-/
 theorem transposeUniformCLM_smulLeftCLM {a : Symbol n ℂ ℂ m} (ha : a.IsUniform) (j : Fin n)
     (φ : 𝓢(CoordinateSpace n, ℂ)) :
     transposeUniformCLM a ha
@@ -252,8 +276,8 @@ theorem transposeUniformCLM_smulLeftCLM {a : Symbol n ℂ ℂ m} (ha : a.IsUnifo
           SchwartzMap.smulLeftCLM_apply_apply hg', smul_eq_mul, Complex.real_smul]
         ring
 
-/-- **The transpose of a composition.** For a symbol `b` with compact spatial support,
-`Op(a # b)ᵗ = Op(b)ᵗ ∘ Op(a)ᵗ`. -/
+/-- *The transpose of a composition.* For a symbol {lean}`b` with compact spatial support,
+$`\operatorname{Op}(a \# b)^t = \operatorname{Op}(b)^t \circ \operatorname{Op}(a)^t`. -/
 theorem transposeUniformCLM_sharp {a : Symbol n ℂ ℂ m'} {b : Symbol n ℂ ℂ m} (ha : a.IsUniform)
     (hb : b.HasCompactSpatialSupport) :
     transposeUniformCLM (a.sharp b hb) (ha.sharp hb) =

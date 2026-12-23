@@ -8,41 +8,46 @@ module
 public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Analysis.PSeries
 import Mathlib.Analysis.Real.Pi.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight-two row sums on a finite group
 
-For a function `W` on a finite additive group `M` and a point `a ∈ M`, the row sum
-`∑_{n ∈ ℤ} W(n • a) n⁻²` converges absolutely, being dominated by `∑_{n ∈ ℤ} n⁻² = π² / 3`. On
-even functions these row sums are diagonally dominant: the terms `n = ±1` contribute `2 W(a)`,
-while the remaining terms have norm at most `(π² / 3 - 2) ‖W‖_∞ < 2 ‖W‖_∞`. Hence an even
-function whose row sums vanish on its support is zero.
+For a function $`W` on a finite additive group $`M` and a point $`a \in M`, the row sum
+$`\sum_{n \in \mathbb{Z}} W(n \cdot a) n^{-2}` converges absolutely, being dominated by
+$`\sum_{n \in \mathbb{Z}} n^{-2} = \pi^2 / 3`. On even functions these row sums are diagonally
+dominant: the terms $`n = \pm1` contribute $`2 W(a)`, while the remaining terms have norm at most
+$`(\pi^2 / 3 - 2) \|W\|_{\infty} < 2 \|W\|_{\infty}`. Hence an even function whose row sums vanish
+on its support is zero.
 
-This is the injectivity input for the weight-two cusp–Eisenstein decomposition, where `M` is the
-group of residue pairs modulo `N` and the row sums are the constant terms of weighted weight-two
+This is the injectivity input for the weight-two cusp–Eisenstein decomposition, where $`M` is the
+group of residue pairs modulo $`N` and the row sums are the constant terms of weighted weight-two
 Eisenstein series.
 
 ## Main results
 
-* `TauCeti.norm_intCast_zpow_neg_two`: `‖(n : ℂ) ^ (-2)‖ = (n ^ 2)⁻¹`.
-* `TauCeti.summable_zsmul_mul_zpow_neg_two`: the row sums converge absolutely.
-* `TauCeti.eq_zero_of_forall_tsum_zsmul_mul_zpow_neg_two_eq_zero`: the injectivity of the row
-  sums on even functions.
+* {forward}`TauCeti.norm_intCast_zpow_neg_two`: $`\|(n : \mathbb{C})^{-2}\| = (n^2)^{-1}`.
+* {forward}`TauCeti.summable_zsmul_mul_zpow_neg_two`: the row sums converge absolutely.
+* {forward}`TauCeti.eq_zero_of_forall_tsum_zsmul_mul_zpow_neg_two_eq_zero`: the injectivity of the
+  row sums on even functions.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The norm of `(n : ℂ) ^ (-2)` for an integer `n` is the real number `(n ^ 2)⁻¹`. -/
+/-- The norm of $`(n : \mathbb{C})^{-2}` for an integer {lean}`n` is the real number $`(n^2)^{-1}`.
+-/
 theorem norm_intCast_zpow_neg_two (n : ℤ) : ‖(n : ℂ) ^ (-2 : ℤ)‖ = ((n : ℝ) ^ 2)⁻¹ := by
   rw [norm_zpow, Complex.norm_intCast, _root_.zpow_neg, ← sq_abs (n : ℝ)]
   norm_cast
 
 variable {M : Type*} [AddGroup M] [Finite M]
 
-/-- On a finite additive group, the weight-two row sums `∑_{n ∈ ℤ} W(n • a) n⁻²` converge
-absolutely. -/
+/-- On a finite additive group, the weight-two row sums
+$`\sum_{n \in \mathbb{Z}} W(n \cdot a) n^{-2}` converge absolutely. -/
 theorem summable_zsmul_mul_zpow_neg_two (W : M → ℂ) (a : M) :
     Summable fun n : ℤ ↦ W (n • a) * (n : ℂ) ^ (-2 : ℤ) := by
   obtain ⟨C, hC⟩ := (Set.finite_range fun a ↦ ‖W a‖).bddAbove
@@ -52,9 +57,9 @@ theorem summable_zsmul_mul_zpow_neg_two (W : M → ℂ) (a : M) :
   exact mul_le_mul_of_nonneg_right (hC ⟨_, rfl⟩) (by positivity)
 
 open Real in
-/-- **Diagonal dominance of the weight-two row sums.** Let `W` be an even function on a finite
-additive group. If the row sum `∑_{n ∈ ℤ} W(n • a) n⁻²` vanishes at every point `a` of the
-support of `W`, then `W = 0`. -/
+/-- *Diagonal dominance of the weight-two row sums.* Let {lean}`W` be an even function on a finite
+additive group. If the row sum $`\sum_{n \in \mathbb{Z}} W(n \cdot a) n^{-2}` vanishes at every
+point $`a` of the support of {lean}`W`, then $`W = 0`. -/
 theorem eq_zero_of_forall_tsum_zsmul_mul_zpow_neg_two_eq_zero
     {W : M → ℂ} (heven : ∀ a, W (-a) = W a)
     (h : ∀ a, W a ≠ 0 → ∑' n : ℤ, W (n • a) * (n : ℂ) ^ (-2 : ℤ) = 0) : W = 0 := by

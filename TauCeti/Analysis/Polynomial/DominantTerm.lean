@@ -8,43 +8,48 @@ module
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant terms of polynomials over normed rings
 
-Let `g = ∑ gᵢ Xⁱ` be a polynomial over a seminormed ring and `r ≥ 0` a radius; call
-`‖gᵢ‖ rⁱ` the weighted coefficient norms of `g` at `r`. Over an ultrametric normed division
-ring, at a point `x` with `‖x‖ ≤ 1` where one weighted coefficient norm `‖g_k‖ ‖x‖ ^ k` is
-strictly larger than all the others, the value is bounded below: `‖g_d‖ ‖x‖ ^ D ≤ ‖g(x)‖` for
-`d ≤ D` (`Polynomial.norm_coeff_mul_pow_le_norm_eval`). This is the norm form of
-`IsNonarchimedean.apply_eval_eq_coeff_mul_pow`.
+Let $`g = \sum_i g_i X^i` be a polynomial over a seminormed ring and $`r \ge 0` a radius; call
+$`\|g_i\| r^i` the weighted coefficient norms of $`g` at $`r`. Over an ultrametric normed division
+ring, at a point $`x` with $`\|x\| \le 1` where one weighted coefficient norm $`\|g_k\| \|x\|^k` is
+strictly larger than all the others, the value is bounded below: $`\|g_d\| \|x\|^D \le \|g(x)\|` for
+$`d \le D` ({forward}`Polynomial.norm_coeff_mul_pow_le_norm_eval`). This is the norm form of
+{name}`IsNonarchimedean.apply_eval_eq_coeff_mul_pow`.
 
-The radii `0 < r < 1` at which the maximum of the weighted coefficient norms is attained at
-least twice are few, independently of the degree of `g`: if `0 < ‖g_d‖` and the coefficient
-norms at least `‖g_d‖` lie in a finite set `S`, there are at most `d + #S` of them
-(`Polynomial.card_le_of_forall_not_exists_norm_coeff_mul_pow_lt`). As the radius grows, an index
-attaining the maximum does not decrease (`Polynomial.index_le_of_forall_norm_coeff_mul_pow_le`,
-the polynomial form, without Gauss norms, of
-`TauCeti.PowerSeries.index_le_of_norm_coeff_mul_pow_eq`), and the coefficient norm at such an
-index is the largest one among the lower indices
-(`Polynomial.norm_coeff_le_of_forall_norm_coeff_mul_pow_le`); so at successive radii with a tie
-the least maximal index and the norm of its coefficient both strictly increase. In the language of
-Newton polygons, with `‖x‖ = b ^ (-v(x))` for some `b > 1`, the radii with a tie are the
-`b ^ σ` for the slopes `σ` of the Newton polygon of the points `(i, v(gᵢ))`.
+The radii $`0 < r < 1` at which the maximum of the weighted coefficient norms is attained at least
+twice are few, independently of the degree of $`g`: if $`0 < \|g_d\|` and the coefficient norms at
+least $`\|g_d\|` lie in a finite set $`S`, there are at most $`d + \#S` of them
+({forward}`Polynomial.card_le_of_forall_not_exists_norm_coeff_mul_pow_lt`). As the radius grows, an
+index attaining the maximum does not decrease
+({forward}`Polynomial.index_le_of_forall_norm_coeff_mul_pow_le`, the polynomial form, without Gauss
+norms, of
+{name (scope := "TauCeti.RingTheory.PowerSeries.Active")}`TauCeti.PowerSeries.index_le_of_norm_coeff_mul_pow_eq`),
+and the coefficient norm at such an index is the largest one among the lower indices
+({forward}`Polynomial.norm_coeff_le_of_forall_norm_coeff_mul_pow_le`); so at successive radii with a
+tie the least maximal index and the norm of its coefficient both strictly increase. In the language
+of Newton polygons, with $`\|x\| = b^{-v(x)}` for some $`b > 1`, the radii with a tie are the
+$`b^{\sigma}` for the slopes $`\sigma` of the Newton polygon of the points $`(i, v(g_i))`.
 
 ## Main results
 
-* `Polynomial.norm_coeff_mul_pow_le_norm_eval`: a strictly dominant term bounds the value below.
-* `Polynomial.norm_coeff_le_of_forall_norm_coeff_mul_pow_le`: a maximal weighted coefficient
-  norm has the largest coefficient norm among the lower indices.
-* `Polynomial.index_le_of_forall_norm_coeff_mul_pow_le`: maximal indices do not decrease with the
-  radius.
-* `Polynomial.card_le_of_forall_not_exists_norm_coeff_mul_pow_lt`: the number of radii in
-  `(0, 1)` without a strictly dominant term is at most `d + #S`.
+* {forward}`Polynomial.norm_coeff_mul_pow_le_norm_eval`: a strictly dominant term bounds the value
+  below.
+* {forward}`Polynomial.norm_coeff_le_of_forall_norm_coeff_mul_pow_le`: a maximal weighted
+  coefficient norm has the largest coefficient norm among the lower indices.
+* {forward}`Polynomial.index_le_of_forall_norm_coeff_mul_pow_le`: maximal indices do not decrease
+  with the radius.
+* {forward}`Polynomial.card_le_of_forall_not_exists_norm_coeff_mul_pow_lt`: the number of radii in
+  $`(0, 1)` without a strictly dominant term is at most $`d + \#S`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4 (Newton polygons).
 -/
 
@@ -56,10 +61,10 @@ namespace Polynomial
 
 variable {R : Type*} [SeminormedRing R] {g : R[X]} {r r' : ℝ} {d i j k l : ℕ}
 
-/-- **A strictly dominant term bounds the value of a polynomial below.** Over an ultrametric
-normed division ring, if `‖g.coeff i‖ * ‖x‖ ^ i < ‖g.coeff k‖ * ‖x‖ ^ k` for every `i ≠ k` and
-`‖x‖ ≤ 1`, then `‖g.coeff d‖ * ‖x‖ ^ D ≤ ‖g.eval x‖` for every `d ≤ D`. In valuation terms,
-`v(g(x)) ≤ v(g_d) + D v(x)`. -/
+/-- *A strictly dominant term bounds the value of a polynomial below.* Over an ultrametric normed
+division ring, if {lean}`∀ i ≠ k, ‖g.coeff i‖ * ‖x‖ ^ i < ‖g.coeff k‖ * ‖x‖ ^ k` for every
+$`i \ne k` and $`\|x\| \le 1`, then {lean}`‖g.coeff d‖ * ‖x‖ ^ D ≤ ‖g.eval x‖` for every $`d \le D`.
+In valuation terms, $`v(g(x)) \le v(g_d) + D v(x)`. -/
 theorem norm_coeff_mul_pow_le_norm_eval {K : Type*} [NormedDivisionRing K] [IsUltrametricDist K]
     {g : K[X]} {x : K} {d D k : ℕ} (hd : d ≤ D) (hx : ‖x‖ ≤ 1)
     (hk : ∀ i ≠ k, ‖g.coeff i‖ * ‖x‖ ^ i < ‖g.coeff k‖ * ‖x‖ ^ k) :
@@ -73,15 +78,15 @@ theorem norm_coeff_mul_pow_le_norm_eval {K : Type*} [NormedDivisionRing K] [IsUl
   · exact le_rfl
   · exact (hk d h).le
 
-/-- At a radius `0 < r ≤ 1`, an index `i` attaining the maximum of the weighted coefficient
-norms `‖g.coeff l‖ * r ^ l` has the largest coefficient norm among the indices `l ≤ i`. -/
+/-- At a radius $`0 < r \le 1`, an index {lean}`i` attaining the maximum of the weighted coefficient
+norms {lean}`‖g.coeff l‖ * r ^ l` has the largest coefficient norm among the indices $`l \le i`. -/
 theorem norm_coeff_le_of_forall_norm_coeff_mul_pow_le (hr0 : 0 < r) (hr1 : r ≤ 1)
     (hmax : ∀ l, ‖g.coeff l‖ * r ^ l ≤ ‖g.coeff i‖ * r ^ i) (hl : l ≤ i) :
     ‖g.coeff l‖ ≤ ‖g.coeff i‖ :=
   le_of_mul_le_mul_right ((hmax l).trans (mul_le_mul_of_nonneg_left
     (pow_le_pow_of_le_one hr0.le hr1 hl) (norm_nonneg _))) (pow_pos hr0 l)
 
-/-- Two equal weighted coefficient norms at a radius `0 < r < 1`: the larger index has the
+/-- Two equal weighted coefficient norms at a radius $`0 < r < 1`: the larger index has the
 strictly larger coefficient norm. -/
 private lemma norm_coeff_lt_of_eq (hr0 : 0 < r) (hr1 : r < 1) (hij : i < j)
     (hj : 0 < ‖g.coeff j‖) (heq : ‖g.coeff i‖ * r ^ i = ‖g.coeff j‖ * r ^ j) :
@@ -90,11 +95,12 @@ private lemma norm_coeff_lt_of_eq (hr0 : 0 < r) (hr1 : r < 1) (hij : i < j)
   rw [heq]
   exact mul_lt_mul_of_pos_left (pow_lt_pow_right_of_lt_one₀ hr0 hr1 hij) hj
 
-/-- **The index of a maximal weighted coefficient norm does not decrease with the radius.** An
-index `k` with `0 < ‖g.coeff k‖` attaining the maximum of the weighted coefficient norms
-`‖g.coeff i‖ * r ^ i` at a radius `0 < r` is at most an index `l` attaining it at a radius
-`r' > r`. This is the polynomial form, without Gauss norms, of
-`TauCeti.PowerSeries.index_le_of_norm_coeff_mul_pow_eq`. -/
+/-- *The index of a maximal weighted coefficient norm does not decrease with the radius.* An index
+{lean}`k` with {lean}`0 < ‖g.coeff k‖` attaining the maximum of the weighted coefficient norms
+$`\|g_i\| r^i` at a radius $`0 < r` is at most an index {lean}`l` attaining it at a radius
+$`r' > r`. This is the polynomial form, without Gauss norms, of
+{name (scope := "TauCeti.RingTheory.PowerSeries.Active")}`TauCeti.PowerSeries.index_le_of_norm_coeff_mul_pow_eq`.
+-/
 theorem index_le_of_forall_norm_coeff_mul_pow_le (hr0 : 0 < r) (hrr : r < r')
     (hk : 0 < ‖g.coeff k‖) (hmk : ∀ i, ‖g.coeff i‖ * r ^ i ≤ ‖g.coeff k‖ * r ^ k)
     (hml : ∀ i, ‖g.coeff i‖ * r' ^ i ≤ ‖g.coeff l‖ * r' ^ l) : k ≤ l := by
@@ -111,8 +117,8 @@ theorem index_le_of_forall_norm_coeff_mul_pow_le (hr0 : 0 < r) (hrr : r < r')
   exact (pow_lt_pow_left₀ hrr hr0.le ht).not_ge
     (le_of_mul_le_mul_left h3 hk)
 
-/-- If no weighted coefficient norm is strictly dominant at `r`, the maximum is attained at two
-indices `i < j`. -/
+/-- If no weighted coefficient norm is strictly dominant at {lean}`r`, the maximum is attained at
+two indices $`i < j`. -/
 private lemma exists_lt_of_not_exists
     (h : ¬∃ k, ∀ i ≠ k, ‖g.coeff i‖ * r ^ i < ‖g.coeff k‖ * r ^ k) :
     ∃ i j, i < j ∧ (∀ l, ‖g.coeff l‖ * r ^ l ≤ ‖g.coeff i‖ * r ^ i) ∧
@@ -133,17 +139,17 @@ private lemma exists_lt_of_not_exists
   · exact ⟨i, k, hlt, fun l ↦ (hmax l).trans_eq heq.symm, heq⟩
   · exact ⟨k, i, hlt, hmax, heq.symm⟩
 
-/-- An index attaining the maximum of the weighted coefficient norms at `r > 0` has a
-coefficient of positive norm when `g.coeff d` has. -/
+/-- An index attaining the maximum of the weighted coefficient norms at $`r > 0` has a
+coefficient of positive norm when {lean}`g.coeff d` has. -/
 private lemma norm_coeff_pos_of_isMax (hd : 0 < ‖g.coeff d‖) (hr0 : 0 < r)
     (hmax : ∀ l, ‖g.coeff l‖ * r ^ l ≤ ‖g.coeff i‖ * r ^ i) : 0 < ‖g.coeff i‖ :=
   pos_of_mul_pos_left ((mul_pos hd (pow_pos hr0 d)).trans_le (hmax d)) (pow_nonneg hr0.le i)
 
-/-- **Few radii without a dominant term.** Let `g` be a polynomial over a seminormed ring with
-`0 < ‖g.coeff d‖`, and suppose every coefficient norm at least `‖g.coeff d‖` lies in a finite set
-`S`. Then at most `d + #S` radii `0 < r < 1` admit no index `k` with
-`‖g.coeff i‖ * r ^ i < ‖g.coeff k‖ * r ^ k` for all `i ≠ k`. The bound does not involve the
-degree of `g`. -/
+/-- *Few radii without a dominant term.* Let {lean}`g` be a polynomial over a seminormed ring with
+{lean}`0 < ‖g.coeff d‖`, and suppose every coefficient norm at least {lean}`‖g.coeff d‖` lies in a
+finite set {lean}`S`. Then at most $`d + \#S` radii $`0 < r < 1` admit no index $`k` with
+$`\|g_i\| r^i < \|g_k\| r^k` for all $`i \ne k`. The bound does not involve the
+degree of {lean}`g`. -/
 theorem card_le_of_forall_not_exists_norm_coeff_mul_pow_lt (hd : 0 < ‖g.coeff d‖)
     {S : Finset ℝ} (hS : ∀ i, ‖g.coeff d‖ ≤ ‖g.coeff i‖ → ‖g.coeff i‖ ∈ S) {T : Finset ℝ}
     (hT : ∀ r ∈ T, 0 < r ∧ r < 1 ∧ ¬∃ k, ∀ i ≠ k, ‖g.coeff i‖ * r ^ i < ‖g.coeff k‖ * r ^ k) :

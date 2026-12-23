@@ -12,53 +12,59 @@ import TauCeti.Algebra.Polynomial.Splits
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Analysis.Polynomial.SupNorm.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative at a root and the nearest root of a polynomial
 
-Let `f ∈ ℂ[X]` have degree `d`, leading coefficient `a` and roots `α₁, …, α_d`, and let `M(f)` be
-its Mahler measure. The discriminant pairs the roots into a square,
-`disc f = a ^ (2 d - 2) ∏_{i < j} (αᵢ - αⱼ) ^ 2`, while the derivative at the root `α = α₁` is
-`f'(α) = a ∏_{j ≠ 1} (α - αⱼ)`. Splitting off the factors that involve `α₁` and bounding every
-other difference by `|αᵢ - αⱼ| ≤ 2 max(1, |αᵢ|) max(1, |αⱼ|)` gives, for `d ≥ 2`,
+Let $`f \in \mathbb{C}[X]` have degree $`d`, leading coefficient $`a` and roots
+$`\alpha_1, \ldots, \alpha_d`, and let $`M(f)` be its Mahler measure. The discriminant pairs the
+roots into a square, $`\operatorname{disc}(f) = a^{2 d - 2} \prod_{i < j} (\alpha_i - \alpha_j)^2`,
+while the derivative at the root $`\alpha = \alpha_1` is
+$`f'(\alpha) = a \prod_{j \ne 1} (\alpha - \alpha_j)`. Splitting off the factors that involve
+$`\alpha_1` and bounding every other difference by
+$`|\alpha_i - \alpha_j| \le 2 \max(1, |\alpha_i|) \max(1, |\alpha_j|)` gives, for $`d \ge 2`,
 
-`|disc f| ≤ (2 ^ C(d - 1, 2) M(f) ^ (d - 2) |f'(α)|) ^ 2`.
+$`|\operatorname{disc}(f)| \le \left(2^{\binom{d - 1}{2}} M(f)^{d - 2} |f'(\alpha)|\right)^2`.
 
-For `P ∈ ℤ[X]` with nonzero discriminant, `|disc P| ≥ 1`, so the derivative at every complex root
-is bounded below: `1 ≤ 2 ^ C(d - 1, 2) M(P) ^ (d - 2) |P'(α)|`, which also holds in degree one,
-where `P'(α)` is the leading coefficient.
+For $`P \in \mathbb{Z}[X]` with nonzero discriminant, $`|\operatorname{disc}(P)| \ge 1`, so the
+derivative at every complex root is bounded below: $`1 \le 2^C(d - 1, 2) M(P)^{d - 2} |P'(\alpha)|`,
+which also holds in degree one, where $`P'(\alpha)` is the leading coefficient.
 
-If `α` is a root of `f` nearest to a point `z`, then `|α - αⱼ| ≤ 2 |z - αⱼ|` for every other root,
-and comparing `f(z) = a ∏ (z - αⱼ)` with `f'(α)` gives `|z - α| |f'(α)| ≤ 2 ^ (d - 1) |f(z)|`; this
-holds for a split polynomial over any normed field.
-Together with the lower bound for the derivative, a small value of an integer polynomial at `z`
-forces a root nearby: `|z - α| ≤ 2 ^ C(d, 2) M(P) ^ (d - 2) |P(z)|`, and, since
-`M(P) ≤ √(d + 1) H(P)` for the naive height `H(P)`, also
-`|z - α| ≤ 2 ^ C(d, 2) (√(d + 1) H(P)) ^ (d - 2) |P(z)|`. This is the nearest-root estimate
-behind Wirsing's lower bound for approximation by algebraic numbers in terms of Mahler's
-exponent: it turns a polynomial taking a small value at `ξ` into an algebraic number close to `ξ`.
+If $`\alpha` is a root of $`f` nearest to a point $`z`, then
+$`|\alpha - \alpha_j| \le 2 |z - \alpha_j|` for every other root, and comparing
+$`f(z) = a \prod (z - \alpha_j)` with $`f'(\alpha)` gives
+$`|z - \alpha| |f'(\alpha)| \le 2^{d - 1} |f(z)|`; this holds for a split polynomial over any normed
+field. Together with the lower bound for the derivative, a small value of an integer polynomial at
+$`z` forces a root nearby: $`|z - \alpha| \le 2^C(d, 2) M(P)^{d - 2} |P(z)|`, and, since
+$`M(P) \le \sqrt{d + 1} H(P)` for the naive height $`H(P)`, also
+$`|z - \alpha| \le 2^C(d, 2) (\sqrt{d + 1} H(P))^{d - 2} |P(z)|`. This is the nearest-root estimate
+behind Wirsing's lower bound for approximation by algebraic numbers in terms of Mahler's exponent:
+it turns a polynomial taking a small value at $`\xi` into an algebraic number close to $`\xi`.
 
 ## Main results
 
-* `Polynomial.norm_discr_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval_derivative_sq`: the
-  bound on `|disc f|` for `f ∈ ℂ[X]` of degree at least `2`.
-* `Polynomial.one_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval_derivative`: the lower bound for
-  the derivative of an integer polynomial with nonzero discriminant at a complex root.
-* `Polynomial.norm_sub_mul_norm_eval_derivative_le_two_pow_mul_norm_eval`: the distance to a
-  nearest root times the derivative there is at most `2 ^ (d - 1) |f(z)|`, for a split polynomial
+* {forward}`Polynomial.norm_discr_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval_derivative_sq`: the
+  bound on $`|\operatorname{disc}(f)|` for $`f \in \mathbb{C}[X]` of degree at least $`2`.
+* {forward}`Polynomial.one_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval_derivative`: the lower
+  bound for the derivative of an integer polynomial with nonzero discriminant at a complex root.
+* {forward}`Polynomial.norm_sub_mul_norm_eval_derivative_le_two_pow_mul_norm_eval`: the distance to
+  a nearest root times the derivative there is at most $`2^{d - 1} |f(z)|`, for a split polynomial
   over any normed field.
-* `Polynomial.norm_sub_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval` and
-  `Polynomial.norm_sub_le_two_pow_mul_sqrt_mul_supNorm_pow_mul_norm_eval`: the nearest-root
+* {forward}`Polynomial.norm_sub_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval` and
+  {forward}`Polynomial.norm_sub_le_two_pow_mul_sqrt_mul_supNorm_pow_mul_norm_eval`: the nearest-root
   estimate for an integer polynomial with nonzero discriminant, with the Mahler measure and with
   the naive height.
 
 ## References
 
-* K. Mahler, *An inequality for the discriminant of a polynomial*, Michigan Math. J. **11**
+* K. Mahler, _An inequality for the discriminant of a polynomial_, Michigan Math. J. *11*
   (1964), 257–262.
-* E. Wirsing, *Approximation mit algebraischen Zahlen beschränkten Grades*, J. reine angew. Math.
-  **206** (1961), 67–77.
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge University Press (2004), Chapter 3
+* E. Wirsing, _Approximation mit algebraischen Zahlen beschränkten Grades_, J. reine angew. Math.
+  *206* (1961), 67–77.
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge University Press (2004), Chapter 3
   and Appendix A.
 -/
 
@@ -68,14 +74,15 @@ namespace Polynomial
 
 /-! ### Products of differences of complex numbers -/
 
-/-- The product of `‖β - γ‖` over the ordered pairs `(β, γ)` of members of the multiset `t` at
-distinct positions. For the roots of `f`, it is `|disc f|` divided by `|a| ^ (2 d - 2)`. -/
+/-- The product of $`\|\beta - \gamma\|` over the ordered pairs $`(\beta, \gamma)` of members of the
+multiset {lean}`t` at distinct positions. For the roots of $`f`, it is $`|\operatorname{disc}(f)|`
+divided by $`|a|^{2 d - 2}`. -/
 private noncomputable def pairProd (t : Multiset ℂ) : ℝ :=
   (t.map fun β ↦ ((t.erase β).map fun γ ↦ ‖β - γ‖).prod).prod
 
-/-- Adjoining `α` to `t` multiplies the product over pairs by the square of the product of the
-distances from `α` to the members of `t`: each such distance occurs once with `α` first and once
-with `α` second. -/
+/-- Adjoining {lean}`α` to {lean}`t` multiplies the product over pairs by the square of the product
+of the distances from {lean}`α` to the members of {lean}`t`: each such distance occurs once with
+{lean}`α` first and once with {lean}`α` second. -/
 private theorem pairProd_cons (α : ℂ) (t : Multiset ℂ) :
     pairProd (α ::ₘ t) = (t.map fun γ ↦ ‖α - γ‖).prod ^ 2 * pairProd t := by
   have h : ∀ β ∈ t, (((α ::ₘ t).erase β).map fun γ ↦ ‖β - γ‖).prod =
@@ -86,8 +93,8 @@ private theorem pairProd_cons (α : ℂ) (t : Multiset ℂ) :
   rw [Multiset.map_congr rfl h, Multiset.prod_map_mul]
   ring
 
-/-- The distances from `α` to the members of `t` multiply to at most
-`(2 max(1, |α|)) ^ #t ∏_{γ ∈ t} max(1, |γ|)`. -/
+/-- The distances from {lean}`α` to the members of {lean}`t` multiply to at most
+$`(2 \max(1, |\alpha|))^{\#t} \prod_{\gamma \in t} \max(1, |\gamma|)`. -/
 private theorem prod_map_norm_sub_le (α : ℂ) (t : Multiset ℂ) :
     (t.map fun γ ↦ ‖α - γ‖).prod ≤
       (2 * max 1 ‖α‖) ^ Multiset.card t * (t.map fun γ ↦ max 1 ‖γ‖).prod := by
@@ -102,8 +109,9 @@ private theorem prod_map_norm_sub_le (α : ℂ) (t : Multiset ℂ) :
         Multiset.prod_map_le_prod_map₀ _ _ (fun _ _ ↦ norm_nonneg _) fun γ _ ↦ hle γ
     _ = _ := by rw [Multiset.prod_map_mul, Multiset.map_const', Multiset.prod_replicate]
 
-/-- The product over pairs is at most `(2 ^ C(#t, 2) ∏_{γ ∈ t} max(1, |γ|) ^ (#t - 1)) ^ 2`: every
-member of `t` takes part in `#t - 1` of the `C(#t, 2)` unordered pairs. -/
+/-- The product over pairs is at most
+$`\left(2^{\binom{\#t}{2}} \prod_{\gamma \in t} \max(1, |\gamma|)^{\#t - 1}\right)^2`: every member
+of {lean}`t` takes part in $`\#t - 1` of the $`\binom{\#t}{2}` unordered pairs. -/
 private theorem pairProd_le (t : Multiset ℂ) :
     pairProd t ≤ (2 ^ (Multiset.card t).choose 2 *
       (t.map fun γ ↦ max 1 ‖γ‖).prod ^ (Multiset.card t - 1)) ^ 2 := by
@@ -133,9 +141,10 @@ private theorem pairProd_le (t : Multiset ℂ) :
 
 /-! ### The derivative at a root -/
 
-/-- The discriminant of `f ∈ ℂ[X]` of degree `d` is `|a| ^ (2 d - 2)` times the product of the
-differences of its roots over ordered pairs: this is the root-product formula
-`Multiset.prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr` for `f.roots`, in norm. -/
+/-- The discriminant of $`f \in \mathbb{C}[X]` of degree $`d` is $`|a|^{2 d - 2}` times the product
+of the differences of its roots over ordered pairs: this is the root-product formula
+{name}`Multiset.prod_map_prod_map_sub_erase_eq_neg_one_pow_mul_discr` for {lean}`f.roots`, in norm.
+-/
 private theorem norm_discr_eq_mul_pairProd {f : ℂ[X]} (hf₀ : f ≠ 0) :
     ‖f.discr‖ = ‖f.leadingCoeff‖ ^ (2 * f.natDegree - 2) * pairProd f.roots := by
   have hs : f.Splits := IsAlgClosed.splits f
@@ -146,9 +155,10 @@ private theorem norm_discr_eq_mul_pairProd {f : ℂ[X]} (hf₀ : f ≠ 0) :
   conv_lhs => rw [hs.eq_prod_roots]
   rw [TauCeti.discr_C_mul _ (leadingCoeff_ne_zero.2 hf₀), hd, norm_mul, norm_pow, ← h, pairProd]
 
-/-- **The discriminant against the derivative at one root.** Let `f ∈ ℂ[X]` have degree
-`d ≥ 2` and let `α` be a root of `f`. Then
-`|disc f| ≤ (2 ^ C(d - 1, 2) M(f) ^ (d - 2) |f'(α)|) ^ 2`, where `M(f)` is the Mahler measure. -/
+/-- *The discriminant against the derivative at one root.* Let $`f \in \mathbb{C}[X]` have degree
+$`d \ge 2` and let {lean}`α` be a root of {lean}`f`. Then
+$`|\operatorname{disc}(f)| \le \left(2^{\binom{d - 1}{2}} M(f)^{d - 2} |f'(\alpha)|\right)^2`, where
+$`M(f)` is the Mahler measure. -/
 theorem norm_discr_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval_derivative_sq {f : ℂ[X]}
     (hf : 2 ≤ f.natDegree) {α : ℂ} (hα : f.IsRoot α) :
     ‖f.discr‖ ≤ (2 ^ (f.natDegree - 1).choose 2 * f.mahlerMeasure ^ (f.natDegree - 2) *
@@ -188,9 +198,9 @@ theorem norm_discr_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval_derivative_sq 
         gcongr
         exact le_mul_of_one_le_left (zero_le_one.trans hM₁) (le_max_left _ _)
 
-/-- **The derivative of an integer polynomial at a root.** Let `P ∈ ℤ[X]` have degree `d` and
-nonzero discriminant. At every complex root `α` of `P`,
-`1 ≤ 2 ^ C(d - 1, 2) M(P) ^ (d - 2) |P'(α)|`, where `M(P)` is the Mahler measure. -/
+/-- *The derivative of an integer polynomial at a root.* Let $`P \in \mathbb{Z}[X]` have degree $`d`
+and nonzero discriminant. At every complex root {lean}`α` of {lean}`P`,
+$`1 \le 2^C(d - 1, 2) M(P)^{d - 2} |P'(\alpha)|`, where $`M(P)` is the Mahler measure. -/
 theorem one_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval_derivative {P : ℤ[X]}
     (hdisc : P.discr ≠ 0) {α : ℂ} (hα : α ∈ (P.map (Int.castRingHom ℂ)).roots) :
     1 ≤ 2 ^ (P.natDegree - 1).choose 2 *
@@ -225,9 +235,9 @@ theorem one_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval_derivative {P : ℤ[X
 
 /-! ### The nearest root -/
 
-/-- **The nearest root.** Let `f` be a polynomial of degree `d` that splits over a normed field
-`K`, and let `α` be a root of `f` that is nearest to `z` among the roots of `f`. Then
-`|z - α| |f'(α)| ≤ 2 ^ (d - 1) |f(z)|`. -/
+/-- *The nearest root.* Let {lean}`f` be a polynomial of degree $`d` that splits over a normed field
+{lean}`K`, and let {lean}`α` be a root of {lean}`f` that is nearest to {lean}`z` among the roots of
+{lean}`f`. Then $`|z - \alpha| |f'(\alpha)| \le 2^{d - 1} |f(z)|`. -/
 theorem norm_sub_mul_norm_eval_derivative_le_two_pow_mul_norm_eval {K : Type*} [NormedField K]
     {f : K[X]} (hs : f.Splits) {z α : K} (hα : α ∈ f.roots)
     (hmin : ∀ β ∈ f.roots, ‖z - α‖ ≤ ‖z - β‖) :
@@ -255,9 +265,9 @@ theorem norm_sub_mul_norm_eval_derivative_le_two_pow_mul_norm_eval {K : Type*} [
         gcongr
     _ = _ := by ring
 
-/-- **The nearest-root estimate.** Let `P ∈ ℤ[X]` have degree `d` and nonzero discriminant, and let
-`α` be a complex root of `P` nearest to `z ∈ ℂ`. Then
-`|z - α| ≤ 2 ^ C(d, 2) M(P) ^ (d - 2) |P(z)|`, where `M(P)` is the Mahler measure. -/
+/-- *The nearest-root estimate.* Let $`P \in \mathbb{Z}[X]` have degree $`d` and nonzero
+discriminant, and let {lean}`α` be a complex root of {lean}`P` nearest to $`z \in \mathbb{C}`. Then
+$`|z - \alpha| \le 2^C(d, 2) M(P)^{d - 2} |P(z)|`, where $`M(P)` is the Mahler measure. -/
 theorem norm_sub_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval {P : ℤ[X]} (hdisc : P.discr ≠ 0)
     {z α : ℂ} (hα : α ∈ (P.map (Int.castRingHom ℂ)).roots)
     (hmin : ∀ β ∈ (P.map (Int.castRingHom ℂ)).roots, ‖z - α‖ ≤ ‖z - β‖) :
@@ -284,10 +294,10 @@ theorem norm_sub_le_two_pow_mul_mahlerMeasure_pow_mul_norm_eval {P : ℤ[X]} (hd
     _ ≤ 2 ^ n.choose 2 * f.mahlerMeasure ^ (n + 1 - 2) * (2 ^ n * ‖f.eval z‖) := by gcongr
     _ = 2 ^ n * 2 ^ n.choose 2 * f.mahlerMeasure ^ (n + 1 - 2) * ‖f.eval z‖ := by ring
 
-/-- **The nearest-root estimate with the naive height.** Let `P ∈ ℤ[X]` have degree `d`, nonzero
-discriminant and naive height `H(P)`, the largest absolute value of a coefficient, and let `α` be
-a complex root of `P` nearest to `z ∈ ℂ`. Then
-`|z - α| ≤ 2 ^ C(d, 2) (√(d + 1) H(P)) ^ (d - 2) |P(z)|`. -/
+/-- *The nearest-root estimate with the naive height.* Let $`P \in \mathbb{Z}[X]` have degree $`d`,
+nonzero discriminant and naive height $`H(P)`, the largest absolute value of a coefficient, and let
+{lean}`α` be a complex root of {lean}`P` nearest to $`z \in \mathbb{C}`. Then
+$`|z - \alpha| \le 2^C(d, 2) (\sqrt{d + 1} H(P))^{d - 2} |P(z)|`. -/
 theorem norm_sub_le_two_pow_mul_sqrt_mul_supNorm_pow_mul_norm_eval {P : ℤ[X]}
     (hdisc : P.discr ≠ 0) {z α : ℂ} (hα : α ∈ (P.map (Int.castRingHom ℂ)).roots)
     (hmin : ∀ β ∈ (P.map (Int.castRingHom ℂ)).roots, ‖z - α‖ ≤ ‖z - β‖) :

@@ -6,41 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the Berg--Christensen--Ressel representing measure
 
-For a *finite-dimensional* real inner product space `V`, the Berg--Christensen--Ressel
+For a _finite-dimensional_ real inner product space $`V`, the Berg--Christensen--Ressel
 representation writes a bounded continuous positive-definite function on the involutive
-semigroup `ℝ≥0 × V` as the Laplace--Fourier transform
+semigroup $`\mathbb{R}\ge0 \times V` as the Laplace--Fourier transform
 
-`F (t, a) = ∫ (p, q), exp (-t p) * exp (-2πi⟪a, q⟫) ∂μ`
+$`F(t, a) = \int e^{-t p} \, e^{-2\pi i \langle a, q \rangle} \, d\mu(p, q)`
 
-of a finite measure `μ` on `ℝ≥0 × V`. This file supplies the **uniqueness half**: a finite
-measure on `ℝ≥0 × V` is determined by its Laplace--Fourier transform. Uniqueness needs no
-finite-dimensionality — a complete, second-countable `V` with its Borel σ-algebra suffices —
-and it is independent of the existence half, which consumes Bochner's theorem on the
-finite-dimensional `V`; the transform itself and the representation predicate live in
-`TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Transform`, which both halves
-share.
+of a finite measure $`\mu` on $`\mathbb{R}\ge0 \times V`. This file supplies the *uniqueness half*:
+a finite measure on $`\mathbb{R}\ge0 \times V` is determined by its Laplace--Fourier transform.
+Uniqueness needs no finite-dimensionality — a complete, second-countable $`V` with its Borel
+σ-algebra suffices — and it is independent of the existence half, which consumes Bochner's theorem
+on the finite-dimensional $`V`; the transform itself and the representation predicate live in
+{module}`TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Transform`, which both
+halves share.
 
-The proof separates the two variables. The characteristic function of the spatial slice at
-time `t` (`TauCeti.charFun_spatialSlice`) is, after the `-2π` rescaling of Mathlib's Fourier
-convention, the Laplace--Fourier transform at time `t`; Fourier uniqueness for finite measures
-on `V` therefore pins down every spatial slice. That a finite measure on `ℝ≥0 × V` is in turn
-determined by its spatial slices is `TauCeti.Measure.ext_of_forall_spatialSlice_eq`, proved
-through Laplace determinacy in the time variable.
+The proof separates the two variables. The characteristic function of the spatial slice at time $`t`
+({name}`TauCeti.charFun_spatialSlice`) is, after the $`-2\pi` rescaling of Mathlib's Fourier
+convention, the Laplace--Fourier transform at time $`t`; Fourier uniqueness for finite measures on
+$`V` therefore pins down every spatial slice. That a finite measure on $`\mathbb{R}\ge0 \times V` is
+in turn determined by its spatial slices is {name}`TauCeti.Measure.ext_of_forall_spatialSlice_eq`,
+proved through Laplace determinacy in the time variable.
 
 ## Main declarations
 
-* `TauCeti.Measure.ext_of_forall_laplaceFourierTransform_eq`: **finite measures on `ℝ≥0 × V`
-  are determined by their Laplace--Fourier transforms**.
-* `TauCeti.RepresentsLaplaceFourier.unique`: a function has at most one representing finite
+* {forward}`TauCeti.Measure.ext_of_forall_laplaceFourierTransform_eq`: *finite measures on
+  $`\mathbb{R}\ge0 \times V` are determined by their Laplace--Fourier transforms*.
+* {forward}`TauCeti.RepresentsLaplaceFourier.unique`: a function has at most one representing finite
   measure.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Theorem 4.1.13.
 -/
 
@@ -58,7 +61,8 @@ section Uniqueness
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MeasurableSpace V]
   [BorelSpace V] [SecondCountableTopology V] [CompleteSpace V]
 
-/-- **A finite measure on `ℝ≥0 × V` is determined by its Laplace--Fourier transform.**
+/-- *A finite measure on $`\mathbb{R}\ge0 \times V` is determined by its Laplace--Fourier
+transform.*
 
 This is the uniqueness half of the Berg--Christensen--Ressel representation theorem. Its proof uses
 no positive-definiteness: it is pure transform injectivity, Fourier in the spatial variable and
@@ -77,7 +81,7 @@ theorem Measure.ext_of_forall_laplaceFourierTransform_eq {μ ν : Measure (ℝ�
 
 namespace RepresentsLaplaceFourier
 
-/-- **A function has at most one representing finite measure.** -/
+/-- *A function has at most one representing finite measure.* -/
 protected theorem unique {μ ν : Measure (ℝ≥0 × V)} {F : ℝ≥0 × V → ℂ}
     (hμ : RepresentsLaplaceFourier μ F) (hν : RepresentsLaplaceFourier ν F) : μ = ν := by
   have := hμ.isFiniteMeasure

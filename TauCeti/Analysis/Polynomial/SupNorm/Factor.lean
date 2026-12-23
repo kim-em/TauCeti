@@ -9,29 +9,33 @@ public import Mathlib.Analysis.Polynomial.MahlerMeasure
 public import TauCeti.Analysis.Polynomial.SupNorm.Basic
 public import TauCeti.Data.Nat.Choose.Central
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfond bound for polynomial factors
 
-For complex polynomials with product of degree `d`, the product of the coefficient
-sup norms is at most `2 ^ d` times the sup norm of the product. The same bound passes
-along any norm-preserving ring homomorphism into `ℂ`, such as `ℤ →+* ℂ` or `ℝ →+* ℂ`.
-Over `ℤ`, every nonzero factor has coefficient sup norm at least `1`, so any divisor of a
-nonzero integer polynomial `q` has sup norm at most `2 ^ q.natDegree * q.supNorm`
-(`Polynomial.supNorm_le_two_pow_mul_supNorm_of_dvd`). Together with the reverse bound in
-`SupNorm.Basic`, this controls coefficient heights under factorization. Zero factors and
-empty products are included.
+For complex polynomials with product of degree $`d`, the product of the coefficient sup norms is at
+most $`2^d` times the sup norm of the product. The same bound passes along any norm-preserving ring
+homomorphism into $`\mathbb{C}`, such as {lean}`ℤ →+* ℂ` or {lean}`ℝ →+* ℂ`. Over $`\mathbb{Z}`,
+every nonzero factor has coefficient sup norm at least $`1`, so any divisor of a nonzero integer
+polynomial $`q` has sup norm at most
+{forward_lean (ns := Polynomial)}`2 ^ (q : Polynomial ℤ).natDegree * (q : Polynomial ℤ).supNorm`
+({forward}`Polynomial.supNorm_le_two_pow_mul_supNorm_of_dvd`). Together with the reverse bound in
+{module}`TauCeti.Analysis.Polynomial.SupNorm.Basic`, this controls coefficient heights under
+factorization. Zero factors and empty products are included.
 
 The Gelfond bound combines Mathlib's coefficient-to-Mahler and Landau estimates
 with supermultiplicativity and the square-root bound for middle binomial coefficients.
-Pulling back along a norm-preserving ring homomorphism into `ℂ` extends the bound to
-polynomials over `ℤ`, `ℚ`, or `ℝ`.
+Pulling back along a norm-preserving ring homomorphism into $`\mathbb{C}` extends the bound to
+polynomials over $`\mathbb{Z}`, $`\mathbb{Q}`, or $`\mathbb{R}`.
 
 ## References
 
-* Xiaorun Wu, *Diophantine geometry, week 08: arithmetic heights* (2023), Lemmas 3.5–3.6.
-* Lukas Pottmeyer, *Diophantine Approximation* (2022), Lemma 3.2.10.
-* Y. Bugeaud, *Approximation by Algebraic Numbers*, Cambridge University Press (2004), Lemma A.3.
+* Xiaorun Wu, _Diophantine geometry, week 08: arithmetic heights_ (2023), Lemmas 3.5–3.6.
+* Lukas Pottmeyer, _Diophantine Approximation_ (2022), Lemma 3.2.10.
+* Y. Bugeaud, _Approximation by Algebraic Numbers_, Cambridge University Press (2004), Lemma A.3.
 -/
 
 public section
@@ -39,7 +43,7 @@ public section
 namespace Polynomial
 
 /-- The Gelfond factor bound: the product of the coefficient sup norms of complex
-polynomials is at most `2^d` times the sup norm of their degree-`d` product. -/
+polynomials is at most $`2^d` times the sup norm of their degree-$`d` product. -/
 theorem prod_supNorm_le_two_pow_mul_supNorm_prod
     {ι : Type*} (s : Finset ι) (f : ι → ℂ[X]) :
     ∏ i ∈ s, (f i).supNorm ≤
@@ -84,8 +88,9 @@ namespace RingHom
 
 open Polynomial
 
-/-- The Gelfond factor bound over any seminormed commutative ring admitting a norm-preserving
-ring homomorphism into `ℂ` (such as `ℂ` or `ℤ` via `RingHom.id ℂ` or `Int.castRingHom ℂ`). -/
+/-- The Gelfond factor bound over any seminormed commutative ring admitting a norm-preserving ring
+homomorphism into $`\mathbb{C}` (such as $`\mathbb{C}` or $`\mathbb{Z}` via {lean}`RingHom.id ℂ` or
+{lean}`Int.castRingHom ℂ`). -/
 theorem prod_supNorm_le_two_pow_mul_supNorm_prod_of_ringHomIsometric
     {R ι : Type*} [SeminormedCommRing R] (φ : R →+* ℂ) [RingHomIsometric φ]
     (s : Finset ι) (f : ι → R[X]) :
@@ -101,9 +106,9 @@ theorem prod_supNorm_le_two_pow_mul_supNorm_prod_of_ringHomIsometric
         mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one_le_two natDegree_map_le)
           (supNorm_nonneg _)
 
-/-- Binary Gelfond bound over any seminormed ring admitting a norm-preserving ring
-homomorphism into `ℂ` (such as `ℂ` or `ℤ` via `RingHom.id ℂ` or `Int.castRingHom ℂ`):
-`‖p‖∞ ‖q‖∞ ≤ 2 ^ deg(p q) ‖p q‖∞`. -/
+/-- Binary Gelfond bound over any seminormed ring admitting a norm-preserving ring homomorphism into
+$`\mathbb{C}` (such as $`\mathbb{C}` or $`\mathbb{Z}` via {lean}`RingHom.id ℂ` or
+{lean}`Int.castRingHom ℂ`): $`\|p\|_\infty \|q\|_\infty \le 2^{\deg(p q)} \|p q\|_\infty`. -/
 theorem supNorm_mul_supNorm_le_two_pow_mul_supNorm_mul_of_ringHomIsometric
     {R : Type*} [SeminormedRing R] (φ : R →+* ℂ) [RingHomIsometric φ] (p q : R[X]) :
     p.supNorm * q.supNorm ≤ 2 ^ (p * q).natDegree * (p * q).supNorm := by
@@ -117,8 +122,8 @@ end RingHom
 
 namespace Polynomial
 
-/-- Every divisor `p` of a nonzero integer polynomial `q` has coefficient sup norm at most
-`2 ^ q.natDegree * q.supNorm`. -/
+/-- Every divisor {lean}`p` of a nonzero integer polynomial {lean}`q` has coefficient sup norm at
+most {lean}`2 ^ q.natDegree * q.supNorm`. -/
 theorem supNorm_le_two_pow_mul_supNorm_of_dvd {p q : ℤ[X]} (hdvd : p ∣ q) (hq : q ≠ 0) :
     p.supNorm ≤ 2 ^ q.natDegree * q.supNorm := by
   obtain ⟨r, rfl⟩ := hdvd

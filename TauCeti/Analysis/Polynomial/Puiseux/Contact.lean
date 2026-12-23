@@ -11,14 +11,16 @@ import TauCeti.Analysis.Complex.RootsOfUnity.Branches
 import TauCeti.Analysis.Normed.Module.Ball
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
+set_option doc.verso true
+
 /-!
 # Capped contacts of Puiseux branches
 
-A complete analytic splitting after `y = t ^ N` is permuted by `t ↦ ζ * t`
-for a primitive `N`th root of unity. If its discriminant is a power of `t`
+A complete analytic splitting after $`y = t^N` is permuted by $`t \mapsto \zeta \cdot t`
+for a primitive $`N`th root of unity. If its discriminant is a power of $`t`
 times an analytic unit, the orders of differences between distinct labels are
 locally constant. Rotation then shows that the orders of contact with each
-branch's value at `t = 0`, capped at `N`, are locally constant too.
+branch's value at $`t = 0`, capped at $`N`, are locally constant too.
 
 The capped contacts with any labelled root on the hyperplane are also locally
 constant, including when several labels coincide there. These are the summands
@@ -37,7 +39,7 @@ open Filter Function Metric Polynomial Set Topology
 namespace TauCeti
 
 /-- Rotation permutes a complete continuous splitting of a power-substituted polynomial
-family. The permutation is unique even if roots collide at `t = 0`; distinctness is
+family. The permutation is unique even if roots collide at $`t = 0`; distinctness is
 required only on the punctured disc. -/
 theorem existsUnique_root_rotation_perm {E : Type*} [TopologicalSpace E]
     {U : Set E} {R : ℝ} {N n : ℕ} {ζ : ℂ}

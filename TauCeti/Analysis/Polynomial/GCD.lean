@@ -11,6 +11,8 @@ import Mathlib.Topology.Instances.Matrix
 import TauCeti.Topology.Algebra.Polynomial.Basic
 import TauCeti.RingTheory.Polynomial.Roots
 
+set_option doc.verso true
+
 /-!
 # Continuous monic gcds of polynomial families
 
@@ -30,7 +32,7 @@ constant. This counting result needs no topology on the coefficient or extension
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapters 4 and 5 (subresultant gcd recovery and continuity of roots).
 -/
 
@@ -80,9 +82,9 @@ theorem continuousAt_coeff_subresultant
   · exact continuousAt_subresultantCoeff hF hG j k
   · exact continuousAt_const
 
-/-- The resultant of `monicOfCoeff a` and its derivative, taken with the formal degrees `n` and
-`n - 1`, is a continuous function of the coefficient tuple `a`. It is the subresultant coefficient
-of index `0 0`, a determinant of the Sylvester matrix. -/
+/-- The resultant of $`\operatorname{monicOfCoeff}(a)` and its derivative, taken with the formal
+degrees {lean}`n` and $`n - 1`, is a continuous function of the coefficient tuple $`a`. It is the
+subresultant coefficient of index $`(0, 0)`, a determinant of the Sylvester matrix. -/
 theorem Polynomial.continuous_resultant_derivative_monicOfCoeff :
     Continuous fun a : Fin n → R ↦
       resultant (Polynomial.monicOfCoeff a) (derivative (Polynomial.monicOfCoeff a)) n (n - 1) :=
@@ -249,10 +251,10 @@ end TauCeti
 
 namespace Polynomial
 
-/-- **Distinct roots from derivative gcd data.** Let `f x` be polynomials over a field `k`,
-with roots counted in an algebraically closed characteristic-zero extension `K`. If their degree
-is fixed near `x₀` and the degree of their gcd with their derivative is locally constant, then
-the number of distinct roots in `K` is locally constant. -/
+/-- *Distinct roots from derivative gcd data.* Let $`f(x)` be polynomials over a field {lean}`k`,
+with roots counted in an algebraically closed characteristic-zero extension {lean}`K`. If their
+degree is fixed near {lean}`x₀` and the degree of their gcd with their derivative is locally
+constant, then the number of distinct roots in {lean}`K` is locally constant. -/
 theorem eventually_card_aroots_toFinset_eq_of_natDegree_gcd_derivative {B k K : Type*}
     [TopologicalSpace B] [Field k] [DecidableEq k] [Field K] [DecidableEq K]
     [Algebra k K] [IsAlgClosed K] [CharZero K] {x₀ : B} {f : B → k[X]} {n : ℕ}

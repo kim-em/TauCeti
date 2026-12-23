@@ -14,36 +14,40 @@ public import TauCeti.Analysis.InnerProductSpace.FiniteSeparation
 public import TauCeti.LinearAlgebra.Matrix.OfReal
 import Mathlib.LinearAlgebra.Vandermonde
 import TauCeti.Analysis.Bochner.Fourier.Convention
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly positive definite functions from the spectral support
 
-A function `Φ` on an additive group is strictly positive definite when the translation kernel
-`(x, y) ↦ Φ (x - y)` is Mathlib's `Matrix.PosDef`, which quantifies over finitely supported
-coefficient vectors. This file proves that the Fourier transform `v ↦ ∫ q, fourierAtom v q ∂μ`
-of a finite Borel measure `μ` on a real inner product space is strictly positive definite as soon
-as the support of `μ` has an interior point. The quadratic form of a coefficient vector `c` is
-`∫ ‖∑ᵢ conj (cᵢ) e^{-2πi⟪xᵢ, q⟫}‖² ∂μ`; if it vanishes, the exponential sum vanishes on the support
-of `μ`, hence on an open set, and exponentials with distinct frequencies are linearly independent
-on every nonempty open set.
+A function $`\Phi` on an additive group is strictly positive definite when the translation kernel
+$`(x, y) \mapsto \Phi (x - y)` is Mathlib's {name}`Matrix.PosDef`, which quantifies over finitely
+supported coefficient vectors. This file proves that the Fourier transform
+$`v \mapsto \int \operatorname{fourierAtom}(v, q) \, d\mu(q)` of a finite Borel measure $`\mu` on a
+real inner product space is strictly positive definite as soon as the support of $`\mu` has an
+interior point. The quadratic form of a coefficient vector $`c` is
+$`\int \left\| \sum_i \overline{c_i} \, e^{-2\pi i \langle x_i, q \rangle} \right\|^2 \, d\mu(q)`;
+if it vanishes, the exponential sum vanishes on the support of $`\mu`, hence on an open set, and
+exponentials with distinct frequencies are linearly independent on every nonempty open set.
 
 ## Main results
 
-* `TauCeti.posDef_ofReal_iff`: a real function is strictly positive definite with complex
+* {forward}`TauCeti.posDef_ofReal_iff`: a real function is strictly positive definite with complex
   coefficients exactly when it is with real ones.
-* `TauCeti.eq_zero_of_sum_fourierAtom_eq_zero`: Fourier atoms at distinct points are linearly
-  independent on every nonempty open set.
-* `MeasureTheory.Measure.posDef_of_interior_support_nonempty`: the strict form of the
+* {forward}`TauCeti.eq_zero_of_sum_fourierAtom_eq_zero`: Fourier atoms at distinct points are
+  linearly independent on every nonempty open set.
+* {forward}`MeasureTheory.Measure.posDef_of_interior_support_nonempty`: the strict form of the
   easy half of Bochner's theorem.
 
 The linear independence of the exponentials and the strict positivity follow
-`NASC/SplinesAndKernels/PositiveDefiniteKernels.lean` of B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>): the exponential sum is sampled at equally spaced
+the file NASC/SplinesAndKernels/PositiveDefiniteKernels.lean of B. Braams, lean-NASC
+({url}`https://github.com/bjbraams/lean-NASC`): the exponential sum is sampled at equally spaced
 points of a short segment, which gives a nonsingular Vandermonde system.
 
 ## References
 
-* H. Wendland, *Scattered Data Approximation*, Cambridge University Press, 2005, Theorem 6.3,
+* H. Wendland, _Scattered Data Approximation_, Cambridge University Press, 2005, Theorem 6.3,
   Lemma 6.7 and Theorem 6.8.
 -/
 
@@ -59,7 +63,7 @@ namespace TauCeti
 /-- A real function on a type with a subtraction, such as an additive group, is strictly positive
 definite with complex coefficients exactly when it is with real ones; the real condition
 includes symmetry of the kernel (and hence evenness of the function on an additive group).
-Wendland, *Scattered Data Approximation*, Theorem 6.3. -/
+Wendland, _Scattered Data Approximation_, Theorem 6.3. -/
 theorem posDef_ofReal_iff {G : Type*} [Sub G] (Φ : G → ℝ) :
     Matrix.PosDef (fun x y : G ↦ (Φ (x - y) : ℂ)) ↔ Matrix.PosDef (fun x y : G ↦ Φ (x - y)) :=
   Matrix.posDef_map_ofReal_iff (A := fun x y : G ↦ Φ (x - y))
@@ -68,8 +72,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### Exponentials are independent on open sets -/
 
-/-- A step `δ` so small that `N` steps from `w` in the direction `v` stay in the ball of radius
-`ε`, and that the phases `δ t i` stay in `(-1/2, 1/2)`. -/
+/-- A step $`\delta` so small that {lean}`N` steps from {lean}`w` in the direction {lean}`v` stay in
+the ball of radius {lean}`ε`, and that the phases $`\delta t i` stay in $`(-1/2, 1/2)`. -/
 private theorem exists_sample_step {N : ℕ} (t : Fin N → ℝ) (v w : E) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > (0 : ℝ), (∀ i, |δ * t i| < 1 / 2) ∧
       ∀ k : Fin N, w + ((k.val : ℝ) * δ) • v ∈ Metric.ball w ε := by
@@ -94,9 +98,9 @@ private theorem exists_sample_step {N : ℕ} (t : Fin N → ℝ) (v w : E) {ε :
       _ < δ * (((N : ℝ) + 1) * (‖v‖ + 1)) := mul_lt_mul_of_pos_left hprod hδ
       _ ≤ ε := (le_div_iff₀ (by positivity)).mp (min_le_left _ _)
 
-/-- **Fourier atoms at distinct points are linearly independent on every nonempty open set**: if
-`∑ⱼ cⱼ e^{-2πi⟪xⱼ, ω⟫} = 0` for all `ω` in a nonempty open set and the `xⱼ` are distinct, then
-`c = 0`. Wendland, *Scattered Data Approximation*, Lemma 6.7. -/
+/-- *Fourier atoms at distinct points are linearly independent on every nonempty open set*: if
+$`\sum_j c_j e^{-2\pi i \langle x_j, \omega \rangle} = 0` for all $`\omega` in a nonempty open set
+and the $`x_j` are distinct, then $`c = 0`. Wendland, _Scattered Data Approximation_, Lemma 6.7. -/
 theorem eq_zero_of_sum_fourierAtom_eq_zero {ι : Type*} [Fintype ι] {x : ι → E}
     (hx : Function.Injective x) {U : Set E} (hU : IsOpen U) (hU' : U.Nonempty) (c : ι → ℂ)
     (h : ∀ ω ∈ U, ∑ j, c j * fourierAtom (x j) ω = 0) : c = 0 := by
@@ -162,9 +166,9 @@ private theorem sum_integral_fourierAtom_sub (μ : Measure E) [IsFiniteMeasure �
         ring
     _ = _ := by simp only [h, hq]
 
-/-- **Strict Bochner**: if the support of a finite Borel measure `μ` has an interior point, then
-`v ↦ ∫ q, fourierAtom v q ∂μ` is strictly positive definite. Wendland, *Scattered Data
-Approximation*, Theorem 6.8. -/
+/-- *Strict Bochner*: if the support of a finite Borel measure {lean}`μ` has an interior point, then
+$`v \mapsto \int \operatorname{fourierAtom}(v, q) \, d\mu(q)` is strictly positive definite.
+Wendland, *Scattered Data Approximation*, Theorem 6.8. -/
 theorem posDef_of_interior_support_nonempty (μ : Measure E) [IsFiniteMeasure μ]
     (hμ : (interior μ.support).Nonempty) :
     Matrix.PosDef (fun x y : E ↦ ∫ q, fourierAtom (x - y) q ∂μ) := by

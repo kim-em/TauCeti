@@ -9,30 +9,34 @@ public import TauCeti.Analysis.PositiveDefinite.CircleMoment
 import TauCeti.Algebra.Polynomial.OfFn
 import TauCeti.MeasureTheory.Group.Circle
 import TauCeti.Probability.Moments.CompactDeterminacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinacy of the truncated moment problem on the circle for singular sections
 
-Let `φ : ℤ → ℂ` and `N : ℕ`. If the Toeplitz section `toeplitzSection φ N` is not positive
-definite, at most one finite measure on the unit circle has the moments
-`μ.circleMoment k = φ k` for `|k| < N`.
+Let $`\varphi : \mathbb{Z} \to \mathbb{C}` and $`N : \mathbb{N}`. If the Toeplitz section
+{forward_lean (ns := TauCeti)}`toeplitzSection φ N` is not positive definite, at most one finite
+measure on the unit circle has the moments $`\operatorname{circleMoment}(\mu, k) = \varphi(k)` for
+$`|k| < N`.
 
-Every such measure has `toeplitzSection φ N` as the section of size `N` of its moments. That
-section is positive semidefinite and not positive definite, so its quadratic form has a nonzero
-null vector `x`, and the polynomial `p = ∑ⱼ conj(xⱼ) Xʲ` of degree less than `N` vanishes almost
-everywhere for each such measure. Hence all of them are carried by the same set of fewer than `N`
-points, the roots of `p`, and their masses there are determined by the moments of orders
-`0, …, N - 1` through an invertible Vandermonde system
-(`TauCeti.Measure.ext_of_forall_lt_card_integral_pow_eq_of_support`).
+Every such measure has {forward_lean (ns := TauCeti)}`toeplitzSection φ N` as the section of size
+$`N` of its moments. That section is positive semidefinite and not positive definite, so its
+quadratic form has a nonzero null vector $`x`, and the polynomial $`p = \sum_j \overline{x_j} X^j`
+of degree less than $`N` vanishes almost everywhere for each such measure. Hence all of them are
+carried by the same set of fewer than $`N` points, the roots of $`p`, and their masses there are
+determined by the moments of orders $`0, \ldots, N - 1` through an invertible Vandermonde system
+({name}`TauCeti.Measure.ext_of_forall_lt_card_integral_pow_eq_of_support`).
 
-The hypothesis cannot be dropped: for `N = 1` and `φ 0 = 1` the section `[1]` is positive
-definite, and every Dirac mass on the circle has the moment `1` of order `0`.
+The hypothesis cannot be dropped: for $`N = 1` and $`\varphi 0 = 1` the section $`[1]` is positive
+definite, and every Dirac mass on the circle has the moment $`1` of order $`0`.
 
 ## Main results
 
-* `TauCeti.measure_eq_of_not_posDef_toeplitzSection`: uniqueness of the finite measure on the
-  circle with prescribed moments `φ k`, `|k| < N`, when the section of size `N` of `φ` is not
-  positive definite.
+* {forward}`TauCeti.measure_eq_of_not_posDef_toeplitzSection`: uniqueness of the finite measure on
+  the circle with prescribed moments $`\varphi k`, $`|k| < N`, when the section of size $`N` of
+  $`\varphi` is not positive definite.
 
 ## References
 
@@ -51,9 +55,10 @@ namespace TauCeti
 
 open MeasureTheory.Measure
 
-/-- **Uniqueness for singular Toeplitz sections.** If the Toeplitz section of size `N` of
-`φ : ℤ → ℂ` is not positive definite, any two finite measures on the circle whose moments
-`circleMoment k` agree with `φ k` for `|k| < N` are equal. -/
+/-- *Uniqueness for singular Toeplitz sections.* If the Toeplitz section of size {lean}`N` of
+$`\varphi : \mathbb{Z} \to \mathbb{C}` is not positive definite, any two finite measures on the
+circle whose moments {forward_lean}`circleMoment k` agree with $`\varphi k` for $`|k| < N` are
+equal. -/
 theorem measure_eq_of_not_posDef_toeplitzSection {φ : ℤ → ℂ} {N : ℕ}
     (h : ¬(toeplitzSection φ N).PosDef) {μ ν : Measure Circle} [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] (hμ : ∀ k : ℤ, |k| < N → circleMoment μ k = φ k)

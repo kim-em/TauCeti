@@ -16,55 +16,63 @@ import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Rellich
 import TauCeti.MeasureTheory.Integral.BrezisLieb
 import TauCeti.Order.Filter.Extr
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Yamabe minimizing sequences below the sphere threshold
 
-Let `(M, g)` be a closed smooth Riemannian manifold of dimension `n > 2`, with energy form
-`E_g(w, w) = aₙ ∫ |∇w|² dV + ∫ Scal_g w² dV` on `H¹(M)` (`TauCeti.Yamabe.energyForm`), critical
-exponent `pₙ = 2 n / (n - 2)` and weak Yamabe quotient
-`Q_g(w) = E_g(w, w) / (∫ |w| ^ pₙ dV) ^ (2 / pₙ)` (`TauCeti.Yamabe.weakYamabeQuotient`). Let `Y` be
-the infimum of `Q_g` over the nonzero elements of `H¹(M)`, and `Y(Sⁿ)` the Yamabe constant of the
-round sphere (`TauCeti.Yamabe.sphereYamabeConstant`). Since `H¹(M) → L^{pₙ}(M)` is not compact, a
-minimizing sequence of `Q_g` may lose its `L^{pₙ}` mass by concentrating at points. This file shows
-that this cannot happen when `Y < Y(Sⁿ)`, which is the analytic core of the theorem of Yamabe,
-Trudinger and Aubin (Theorem A).
+Let $`(M, g)` be a closed smooth Riemannian manifold of dimension $`n > 2`, with energy form
+$`E_g(w, w) = a_n \int |\nabla w|^2 \, dV + \int \operatorname{Scal}_g w^2 \, dV` on $`H^1(M)`
+({name}`TauCeti.Yamabe.energyForm`), critical exponent $`p_n = 2 n / (n - 2)` and weak Yamabe
+quotient $`Q_g(w) = E_g(w, w) / \left(\int |w|^{p_n} \, dV\right)^{2 / p_n}`
+({name}`TauCeti.Yamabe.weakYamabeQuotient`). Let $`Y` be the infimum of $`Q_g` over the nonzero
+elements of $`H^1(M)`, and $`Y(S^n)` the Yamabe constant of the round sphere
+({name}`TauCeti.Yamabe.sphereYamabeConstant`). Since $`H^1(M) \to L^{p_n}(M)` is not compact, a
+minimizing sequence of $`Q_g` may lose its $`L^{p_n}` mass by concentrating at points. This file
+shows that this cannot happen when $`Y < Y(S^n)`, which is the analytic core of the theorem of
+Yamabe, Trudinger and Aubin (Theorem A).
 
-Let `wₖ` be a minimizing sequence with `∫ |wₖ| ^ pₙ dV = 1`. It is bounded in `H¹(M)`, so after
-passing to a subsequence it converges weakly in `H¹(M)` to some `z`, in `L²(M)` by Rellich's
-theorem, and almost everywhere. Write `vₖ = wₖ - z` and `α = ∫ |z| ^ pₙ dV`.
+Let $`w_k` be a minimizing sequence with $`\int |w_k|^{p_n} \, dV = 1`. It is bounded in $`H^1(M)`,
+so after passing to a subsequence it converges weakly in $`H^1(M)` to some $`z`, in $`L^2(M)` by
+Rellich's theorem, and almost everywhere. Write $`v_k = w_k - z` and
+$`\alpha = \int |z|^{p_n} \, dV`.
 
-* By the Brezis–Lieb lemma (`TauCeti.tendsto_integral_norm_rpow_sub_integral_norm_sub_rpow`),
-  `∫ |vₖ| ^ pₙ dV → 1 - α`.
-* By weak convergence, `E_g(vₖ, vₖ) → Y - E_g(z, z)` (`TauCeti.Yamabe.tendsto_energyForm_sub_self`).
-* By the sharp Sobolev inequality on `M` up to `ε`
-  (`TauCeti.Yamabe.exists_integral_abs_toLp_rpow_rpow_le_mul_dirichletForm_add_mul_of_lt`), applied
-  with a leading constant `aₙ / c` for some `c` with `max Y 0 < c < Y(Sⁿ)`, and since `vₖ → 0` in
-  `L²(M)`, `c (1 - α) ^ (2 / pₙ) ≤ Y - E_g(z, z)`.
-* By definition of `Y`, `Y α ^ (2 / pₙ) ≤ E_g(z, z)`
-  (`TauCeti.Yamabe.sInf_weakYamabeQuotient_mul_le_energyForm`).
+* By the Brezis–Lieb lemma ({name}`TauCeti.tendsto_integral_norm_rpow_sub_integral_norm_sub_rpow`),
+  $`\int |v_k|^{p_n} \, dV \to 1 - \alpha`.
+* By weak convergence, $`E_g(v_k, v_k) \to Y - E_g(z, z)`
+  ({name}`TauCeti.Yamabe.tendsto_energyForm_sub_self`).
+* By the sharp Sobolev inequality on $`M` up to $`\varepsilon`
+  ({name}`TauCeti.Yamabe.exists_integral_abs_toLp_rpow_rpow_le_mul_dirichletForm_add_mul_of_lt`),
+  applied with a leading constant $`a_n / c` for some $`c` with $`\max Y 0 < c < Y(S^n)`, and since
+  $`v_k \to 0` in $`L^2(M)`, $`c (1 - \alpha)^{2 / p_n} \le Y - E_g(z, z)`.
+* By definition of $`Y`, $`Y \alpha^{2 / p_n} \le E_g(z, z)`
+  ({name}`TauCeti.Yamabe.sInf_weakYamabeQuotient_mul_le_energyForm`).
 
-Hence `c (1 - α) ^ (2 / pₙ) + Y α ^ (2 / pₙ) ≤ Y`, and since `2 / pₙ < 1` and `c > max Y 0`, this
-forces `α = 1` (`Real.eq_one_of_mul_rpow_add_mul_rpow_le`): no mass is lost. Then `z ≠ 0` and
-`E_g(z, z) ≤ Y` by weak lower semicontinuity, so `z` minimizes `Q_g`; and `E_g(vₖ, vₖ) → 0`
-upgrades the weak convergence to convergence in `H¹(M)`.
+Hence $`c (1 - \alpha)^{2 / p_n} + Y \alpha^{2 / p_n} \le Y`, and since $`2 / p_n < 1` and
+{forward_lean}`c > max Y 0`, this forces $`\alpha = 1`
+({name}`Real.eq_one_of_mul_rpow_add_mul_rpow_le`): no mass is lost. Then $`z \ne 0` and
+$`E_g(z, z) \le Y` by weak lower semicontinuity, so $`z` minimizes $`Q_g`; and
+$`E_g(v_k, v_k) \to 0` upgrades the weak convergence to convergence in $`H^1(M)`.
 
 ## Main results
 
-* `TauCeti.Yamabe.tendsto_subseq_of_tendsto_weakYamabeQuotient`: if `Y < Y(Sⁿ)`, every minimizing
-  sequence of `Q_g` with unit `pₙ`-th moments has a subsequence converging in `H¹(M)` to a minimizer
-  of `Q_g` with unit `pₙ`-th moment.
-* `TauCeti.Yamabe.exists_isMinOn_weakYamabeQuotient_of_lt`: if `Y < Y(Sⁿ)`, the weak Yamabe
-  quotient attains its infimum at a nonnegative `w ∈ H¹(M)` with `∫ w ^ pₙ dV = 1`.
-* `TauCeti.Yamabe.exists_weakYamabeQuotient_eq_sInf_and_energyForm_eq_of_lt`: such a minimizer
-  weakly solves the Yamabe equation `L_g w = Y w ^ (pₙ - 1)`.
+* {forward}`TauCeti.Yamabe.tendsto_subseq_of_tendsto_weakYamabeQuotient`: if $`Y < Y(S^n)`, every
+  minimizing sequence of $`Q_g` with unit $`p_n`-th moments has a subsequence converging in
+  $`H^1(M)` to a minimizer of $`Q_g` with unit $`p_n`-th moment.
+* {forward}`TauCeti.Yamabe.exists_isMinOn_weakYamabeQuotient_of_lt`: if $`Y < Y(S^n)`, the weak
+  Yamabe quotient attains its infimum at a nonnegative $`w \in H^1(M)` with
+  $`\int w^{p_n} \, dV = 1`.
+* {forward}`TauCeti.Yamabe.exists_weakYamabeQuotient_eq_sInf_and_energyForm_eq_of_lt`: such a
+  minimizer weakly solves the Yamabe equation $`L_g w = Y w^{p_n - 1}`.
 
 The minimizer is not shown here to be smooth or positive; that is the critical regularity bootstrap
 of Lee–Parker, Theorem 4.1.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §4,
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §4,
   Theorem 4.5.
 * T. Aubin, *Équations différentielles non linéaires et problème de Yamabe concernant la courbure
   scalaire*, J. Math. Pures Appl. 55 (1976), 269–296.
@@ -90,8 +98,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- **Splitting of the critical moment.** If `wₖ → z` almost everywhere and every `wₖ` has unit
-`pₙ`-th moment, then `∫ |wₖ - z| ^ pₙ dV → 1 - ∫ |z| ^ pₙ dV`, by the Brezis–Lieb lemma. -/
+/-- *Splitting of the critical moment.* If $`w_k \to z` almost everywhere and every $`w_k` has unit
+$`p_n`-th moment, then $`\int |w_k - z|^{p_n} \, dV \to 1 - \int |z|^{p_n} \, dV`, by the
+Brezis–Lieb lemma. -/
 private theorem tendsto_integral_abs_toLp_sub_rpow (hn : 2 < finrank ℝ E)
     {w : ℕ → SobolevH1 I M} {z : SobolevH1 I M}
     (hw1 : ∀ k, ∫ x, |SobolevH1.toLp (w k) x| ^ criticalExponent (finrank ℝ E)
@@ -126,9 +135,9 @@ private theorem tendsto_integral_abs_toLp_sub_rpow (hn : 2 < finrank ℝ E)
   simp only [Pi.sub_apply]
   ring
 
-/-- **No loss of mass below the sphere threshold.** In dimension `n > 2`, suppose `Y < Y(Sⁿ)`. If
-`wₖ` has unit `pₙ`-th moments and energies converging to `Y`, and `wₖ → z` weakly in `H¹(M)`, in
-`L²(M)` and almost everywhere, then `z` has unit `pₙ`-th moment. -/
+/-- *No loss of mass below the sphere threshold.* In dimension $`n > 2`, suppose $`Y < Y(S^n)`. If
+$`w_k` has unit $`p_n`-th moments and energies converging to $`Y`, and $`w_k \to z` weakly in
+$`H^1(M)`, in $`L^2(M)` and almost everywhere, then {lean}`z` has unit $`p_n`-th moment. -/
 private theorem integral_abs_toLp_rpow_eq_one_of_lt (hn : 2 < finrank ℝ E)
     (hY : sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) <
       sphereYamabeConstant (finrank ℝ E))
@@ -185,11 +194,11 @@ private theorem integral_abs_toLp_rpow_eq_one_of_lt (hn : 2 < finrank ℝ E)
     (integral_nonneg fun _ ↦ Real.rpow_nonneg (abs_nonneg _) _) hα1 hc0 hYc
     (by linarith [sInf_weakYamabeQuotient_mul_le_energyForm hn z])
 
-/-- **Compactness of Yamabe minimizing sequences below the sphere threshold.** On a closed
-manifold of dimension `n > 2`, let `Y` be the infimum of the weak Yamabe quotient `Q_g` over the
-nonzero elements of `H¹(M)`, and suppose `Y < Y(Sⁿ)`. Then every sequence `uₖ` in `H¹(M)` with
-`∫ |uₖ| ^ pₙ dV = 1` and `Q_g(uₖ) → Y` has a subsequence converging in `H¹(M)` to some `z` with
-`∫ |z| ^ pₙ dV = 1` which minimizes `Q_g`. -/
+/-- *Compactness of Yamabe minimizing sequences below the sphere threshold.* On a closed manifold of
+dimension $`n > 2`, let $`Y` be the infimum of the weak Yamabe quotient $`Q_g` over the nonzero
+elements of $`H^1(M)`, and suppose $`Y < Y(S^n)`. Then every sequence $`u_k` in $`H^1(M)` with
+$`\int |u_k|^{p_n} \, dV = 1` and $`Q_g(u_k) \to Y` has a subsequence converging in $`H^1(M)` to
+some $`z` with $`\int |z|^{p_n} \, dV = 1` which minimizes $`Q_g`. -/
 theorem tendsto_subseq_of_tendsto_weakYamabeQuotient (hn : 2 < finrank ℝ E)
     (hY : sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) <
       sphereYamabeConstant (finrank ℝ E))
@@ -228,10 +237,10 @@ theorem tendsto_subseq_of_tendsto_weakYamabeQuotient (hn : 2 < finrank ℝ E)
   refine ⟨z, φ₁ ∘ φ₂, hφ₁.comp hφ₂, tendsto_of_tendsto_energyForm hn hw hL2w (hEz ▸ hEw), hzN,
     (isMinOn_iff_eq_csInf hz0 (bddBelow_image_weakYamabeQuotient hn)).2 (hQ hzN ▸ hEz)⟩
 
-/-- **Existence of a weak Yamabe minimizer below the sphere threshold.** On a nonempty closed
-manifold of dimension `n > 2`, if the infimum `Y` of the weak Yamabe quotient `Q_g` over the
-nonzero elements of `H¹(M)` satisfies `Y < Y(Sⁿ)`, then `Q_g` attains `Y` at a nonnegative
-`w ∈ H¹(M)` with `∫ |w| ^ pₙ dV = 1`. -/
+/-- *Existence of a weak Yamabe minimizer below the sphere threshold.* On a nonempty closed
+manifold of dimension $`n > 2`, if the infimum $`Y` of the weak Yamabe quotient $`Q_g` over the
+nonzero elements of $`H^1(M)` satisfies $`Y < Y(S^n)`, then $`Q_g` attains $`Y` at a nonnegative
+$`w \in H^1(M)` with $`\int |w|^{p_n} \, dV = 1`. -/
 theorem exists_isMinOn_weakYamabeQuotient_of_lt [Nonempty M] (hn : 2 < finrank ℝ E)
     (hY : sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) <
       sphereYamabeConstant (finrank ℝ E)) :
@@ -254,11 +263,11 @@ theorem exists_isMinOn_weakYamabeQuotient_of_lt [Nonempty M] (hn : 2 < finrank �
   exact ⟨z', hae.mono fun y hy ↦ hy ▸ abs_nonneg _, hz'N,
     isMinOn_iff.2 fun v hv ↦ hz'Q.trans (isMinOn_iff.1 hmin v hv)⟩
 
-/-- **The Yamabe equation below the sphere threshold.** On a nonempty closed manifold of dimension
-`n > 2`, if the infimum `Y` of the weak Yamabe quotient over the nonzero elements of `H¹(M)`
-satisfies `Y < Y(Sⁿ)`, there is a nonnegative `w ∈ H¹(M)` with `∫ w ^ pₙ dV = 1` and
-`Q_g(w) = Y` which weakly solves the Yamabe equation `L_g w = Y w ^ (pₙ - 1)`:
-`E_g(w, v) = Y ∫ w ^ (pₙ - 1) v dV` for every `v ∈ H¹(M)`. -/
+/-- *The Yamabe equation below the sphere threshold.* On a nonempty closed manifold of dimension
+$`n > 2`, if the infimum $`Y` of the weak Yamabe quotient over the nonzero elements of $`H^1(M)`
+satisfies $`Y < Y(S^n)`, there is a nonnegative $`w \in H^1(M)` with $`\int w^{p_n} \, dV = 1` and
+$`Q_g(w) = Y` which weakly solves the Yamabe equation $`L_g w = Y w^{p_n - 1}`:
+$`E_g(w, v) = Y \int w^{p_n - 1} v \, dV` for every $`v \in H^1(M)`. -/
 theorem exists_weakYamabeQuotient_eq_sInf_and_energyForm_eq_of_lt [Nonempty M]
     (hn : 2 < finrank ℝ E)
     (hY : sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0}) <

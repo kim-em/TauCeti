@@ -14,72 +14,84 @@ import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints of quantizations of uniform symbols
 
-Let `c` be a symbol of order `m` on `ℝⁿ` whose estimates hold uniformly in the position
-(`TauCeti.Symbol.IsUniform`). Its right quantization
-`Op_R(c) u (x) = (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) c(y, ξ) u(y) dy dξ`
-(`TauCeti.Symbol.quantizeRightUniformCLM`) is the left quantization of a symbol of order `m` with
-estimates uniform in the position (`TauCeti.Symbol.IsUniform.exists_quantizeRightUniformCLM_eq`).
-For a symbol with compact spatial support this left symbol is `TauCeti.Symbol.ofRight`, which is
-built from the Fourier transforms of the position slices of `c`; a uniform symbol such as `c = 1`
-has no such Fourier transforms, and here no support condition is assumed.
+Let $`c` be a symbol of order $`m` on $`\mathbb{R}^n` whose estimates hold uniformly in the position
+({name}`TauCeti.Symbol.IsUniform`). Its right quantization
+$`\operatorname{Op}_R(c) u(x) = (2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) c(y, \xi) u(y) \, dy \, d\xi`
+({name}`TauCeti.Symbol.quantizeRightUniformCLM`) is the left quantization of a symbol of order $`m`
+with estimates uniform in the position
+({forward}`TauCeti.Symbol.IsUniform.exists_quantizeRightUniformCLM_eq`). For a symbol with compact
+spatial support this left symbol is {name}`TauCeti.Symbol.ofRight`, which is built from the Fourier
+transforms of the position slices of $`c`; a uniform symbol such as $`c = 1` has no such Fourier
+transforms, and here no support condition is assumed.
 
-Since the formal adjoint of the left quantization `Op(a)` of a uniform symbol `a` is the right
-quantization of the pointwise adjoint `a(y, ξ)†`
-(`TauCeti.Symbol.integral_inner_quantizeUniformCLM`), the formal adjoint of `Op(a)` is again the
-quantization of a uniform symbol of order `m`
-(`TauCeti.Symbol.IsUniform.exists_integral_inner_quantizeUniformCLM_eq`). Together with the
-composition of uniform symbols (`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`), this
-shows that the quantizations of uniform symbols are closed under composition and formal adjoints,
-with no compact support condition in the position. When `a` has compact spatial support, the
-symbol is the adjoint symbol `TauCeti.Symbol.adjoint`, by uniqueness of symbols
-(`TauCeti.Symbol.quantizeSchwartzValue_injective`).
+Since the formal adjoint of the left quantization $`\operatorname{Op}(a)` of a uniform symbol $`a`
+is the right quantization of the pointwise adjoint $`a(y, \xi)^\dagger`
+({name}`TauCeti.Symbol.integral_inner_quantizeUniformCLM`), the formal adjoint of
+$`\operatorname{Op}(a)` is again the quantization of a uniform symbol of order $`m`
+({forward}`TauCeti.Symbol.IsUniform.exists_integral_inner_quantizeUniformCLM_eq`). Together with the
+composition of uniform symbols
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Basic")}`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`),
+this shows that the quantizations of uniform symbols are closed under composition and formal
+adjoints, with no compact support condition in the position. When $`a` has compact spatial support,
+the symbol is the adjoint symbol {name}`TauCeti.Symbol.adjoint`, by uniqueness of symbols
+({name}`TauCeti.Symbol.quantizeSchwartzValue_injective`).
 
 ## The construction
 
-Cut `c` into the pieces `cⱼ(y, ξ) = χ(y - j) c(y, ξ)`, `j ∈ ℤⁿ`, by the integer translates of the
-bump `χ = TauCeti.latticeBump n` (`TauCeti.Symbol.isBallFamily_smulLeft_latticeBump`). Each piece
-has compact spatial support, so it has the left symbol `bⱼ = cⱼ.ofRight`,
+Cut $`c` into the pieces $`c_j(y, \xi) = \chi(y - j) c(y, \xi)`, $`j \in \mathbb{Z}^n`, by the
+integer translates of the bump $`\chi` = {name}`TauCeti.latticeBump` $`n`
+({name}`TauCeti.Symbol.isBallFamily_smulLeft_latticeBump`). Each piece has compact spatial support,
+so it has the left symbol $`b_j` = {name}`TauCeti.Symbol.ofRight` of $`c_j`,
 
-`bⱼ(x, ξ) = ∫ exp(2πi ⟪θ, x⟫) 𝓕cⱼ(θ, ξ + 2πθ) dθ`,
+$`b_j(x, \xi) = \int \exp(2\pi i \langle \theta, x\rangle) \mathcal{F}c_j(\theta, \xi + 2\pi\theta) \, d\theta`,
 
-where `𝓕cⱼ(θ, ξ)` is the Fourier transform at `θ` of the position slice `y ↦ cⱼ(y, ξ)`. The
-estimates of `bⱼ` are uniform in `j`, since the Fourier transforms `𝓕cⱼ` of the slices decay
-uniformly in `j` (`TauCeti.Symbol.IsBallFamily.exists_norm_fourier_le_rpow`). Away from `j`, `bⱼ`
-decays faster than every power of the distance, by the commutator identity
+where $`\mathcal{F}c_j(\theta, \xi)` is the Fourier transform at $`\theta` of the position slice
+$`y \mapsto c_j(y, \xi)`. The estimates of $`b_j` are uniform in $`j`, since the Fourier transforms
+$`\mathcal{F}c_j` of the slices decay uniformly in $`j`
+({name}`TauCeti.Symbol.IsBallFamily.exists_norm_fourier_le_rpow`). Away from $`j`, $`b_j` decays
+faster than every power of the distance, by the commutator identity
 
-`(x - z)ₖ cᵒ = ((y - z)ₖ c)ᵒ + i (∂_{ξₖ} c)ᵒ`
+$`(x - z)_k c^o = ((y - z)_k c)^o + i (\partial_{\xi_k} c)^o`
 
-for the left symbols `cᵒ = c.ofRight` (`TauCeti.Symbol.coordSub_smul_coefficient_ofRight`), which
-trades a factor `(x - j)ₖ` for a frequency derivative of `cⱼ` or a factor bounded on its support.
-Every mixed derivative of `bⱼ` is the left symbol of the corresponding derivative of `cⱼ`, so it
-is bounded by `C ⟨x - j⟩ ^ (-2n) ⟨ξ⟩ ^ (m - |β|)`, and the series `b = ∑ⱼ bⱼ` converges to a
-symbol of order `m` with uniform estimates
-(`TauCeti.Symbol.exists_isUniform_hasSum_coefficient`).
+for the left symbols $`c^o` = {name}`TauCeti.Symbol.ofRight` of $`c`
+({forward}`TauCeti.Symbol.coordSub_smul_coefficient_ofRight`), which trades a factor $`(x - j)_k`
+for a frequency derivative of $`c_j` or a factor bounded on its support. Every mixed derivative of
+$`b_j` is the left symbol of the corresponding derivative of $`c_j`, so it is bounded by
+$`C \langle x - j\rangle^{-2n} \langle\xi\rangle^{m - |\beta|}`, and the series $`b = \sum_j b_j`
+converges to a symbol of order $`m` with uniform estimates
+({name}`TauCeti.Symbol.exists_isUniform_hasSum_coefficient`).
 
-Finally `Op(b) = Op_R(c)`: on a Schwartz function `u`,
-`Op(bⱼ) u = Op_R(cⱼ) u = Op_R(c) (χ(· - j) u)`, and `∑ⱼ χ(· - j) u` converges to `u` in Schwartz
-space (`SchwartzMap.hasSum_smulLeftCLM_latticeBump_sub`), on which `Op_R(c)` is continuous.
+Finally $`\operatorname{Op}(b) = \operatorname{Op}_R(c)`: on a Schwartz function $`u`,
+$`\operatorname{Op}(b_j) u = \operatorname{Op}_R(c_j) u = \operatorname{Op}_R(c) (\chi(\cdot - j) u)`,
+and $`\sum_j \chi(\cdot - j) u` converges to $`u` in Schwartz space
+({name}`SchwartzMap.hasSum_smulLeftCLM_latticeBump_sub`), on which $`\operatorname{Op}_R(c)` is
+continuous.
 
 ## Main results
 
-* `TauCeti.Symbol.coordSub_smul_coefficient_ofRight`: **commutator with a coordinate function**,
-  `(x - z)ⱼ cᵒ = ((y - z)ⱼ c)ᵒ + i (∂_{ξⱼ} c)ᵒ` for a symbol `c` with compact spatial support.
-* `TauCeti.Symbol.IsUniform.exists_quantizeRightUniformCLM_eq`: the right quantization of a
-  uniform symbol of order `m` is the quantization of a uniform symbol of order `m`.
-* `TauCeti.Symbol.IsUniform.exists_integral_inner_quantizeUniformCLM_eq`: **adjoints of uniform
-  symbols**. For a uniform symbol `a` of order `m` with values in operators between complex
-  Hilbert spaces, there is a uniform symbol `b` of order `m` with `∫ ⟪Op(a) u, v⟫ = ∫ ⟪u, Op(b) v⟫`
-  for all Schwartz functions `u` and `v`.
+* {forward}`TauCeti.Symbol.coordSub_smul_coefficient_ofRight`: *commutator with a coordinate
+  function*, $`(x - z)_j c^o = ((y - z)_j c)^o + i (\partial_{\xi_j} c)^o` for a symbol $`c` with
+  compact spatial support.
+* {forward}`TauCeti.Symbol.IsUniform.exists_quantizeRightUniformCLM_eq`: the right quantization of a
+  uniform symbol of order $`m` is the quantization of a uniform symbol of order $`m`.
+* {forward}`TauCeti.Symbol.IsUniform.exists_integral_inner_quantizeUniformCLM_eq`: *adjoints of
+  uniform symbols*. For a uniform symbol $`a` of order $`m` with values in operators between complex
+  Hilbert spaces, there is a uniform symbol $`b` of order $`m` with
+  $`\int \langle \operatorname{Op}(a) u, v\rangle = \int \langle u, \operatorname{Op}(b) v\rangle`
+  for all Schwartz functions $`u` and $`v`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1,
-  Theorem 18.1.7 (adjoints in the symbol classes with estimates uniform on `ℝⁿ`).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1,
+  Theorem 18.1.7 (adjoints in the symbol classes with estimates uniform on $`\mathbb{R}^n`).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3).
 -/
 
 public section
@@ -102,8 +114,8 @@ section Commutator
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] {c : Symbol n V W m}
 
-/-- Multiplying a symbol with compact spatial support by `(y - z)ⱼ` before passing to the left
-symbol of its right quantization multiplies the input of that quantization by `(y - z)ⱼ`. -/
+/-- Multiplying a symbol with compact spatial support by $`(y - z)_j` before passing to the left
+symbol of its right quantization multiplies the input of that quantization by $`(y - z)_j`. -/
 private theorem quantizeSchwartzValue_ofRight_coordSubSymbol_comp
     (hc : c.HasCompactSpatialSupport) (z : CoordinateSpace n) (j : Fin n)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
@@ -123,10 +135,11 @@ private theorem quantizeSchwartzValue_ofRight_coordSubSymbol_comp
     quantizeRightUniformCLM_eq_quantizeUniformCLM_ofRight hc, quantizeUniformCLM_apply,
     quantizeUniformCLM_apply] at h
 
-/-- **Commutator with a coordinate function.** For a symbol `c` with compact spatial support and
-the left symbol `cᵒ = c.ofRight` of its right quantization,
-`(x - z)ⱼ cᵒ = ((y - z)ⱼ c)ᵒ + i (∂_{ξⱼ} c)ᵒ`: multiplying `Op_R(c) u` by `(x - z)ⱼ` either falls
-on the input `u` or differentiates `c` in the frequency. -/
+/-- *Commutator with a coordinate function.* For a symbol {lean}`c` with compact spatial support and
+the left symbol $`c^o = \operatorname{ofRight}(c)` of its right quantization,
+$`(x - z)_j c^o = ((y - z)_j c)^o + i (\partial_{\xi_j} c)^o`: multiplying
+$`\operatorname{Op}_R(c) u` by $`(x - z)_j` either falls on the input $`u` or differentiates
+{lean}`c` in the frequency. -/
 theorem coordSub_smul_coefficient_ofRight (hc : c.HasCompactSpatialSupport)
     (z : CoordinateSpace n) (j : Fin n) (x ξ : CoordinateSpace n) :
     ((x - z) j : ℂ) • (c.ofRight hc).coefficient (x, ξ) =
@@ -181,8 +194,9 @@ section BallFamily
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {ι : Type*} {z : ι → CoordinateSpace n} {r : ℝ}
 
-/-- **The left symbols are bounded uniformly in the family.** If `c` is a ball family of order
-`m`, then `‖cᵢᵒ(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` with `C` independent of `i` and `x`. -/
+/-- *The left symbols are bounded uniformly in the family.* If {lean}`c` is a ball family of order
+{lean}`m`, then $`\|c_i^o(x, \xi)\| \le C \langle\xi\rangle^m` with $`C` independent of $`i` and
+$`x`. -/
 private theorem IsBallFamily.exists_norm_ofRight_le {c : ι → Symbol n V W m}
     (hc : IsBallFamily z r c) :
     ∃ C, ∀ i x ξ, ‖((c i).ofRight (hc.hasCompactSpatialSupport i)).coefficient (x, ξ)‖ ≤
@@ -218,9 +232,9 @@ private theorem IsBallFamily.exists_norm_ofRight_le {c : ι → Symbol n V W m}
 
 variable [CompleteSpace V] [CompleteSpace W]
 
-/-- Applying the commutator with a coordinate function twice bounds
-`(x - z)ⱼ² ‖cᵒ(x, ξ)‖` by the norms of the left symbols of `(y - z)ⱼ² c`, `∂_{ξⱼ} ((y - z)ⱼ c)`,
-`(y - z)ⱼ ∂_{ξⱼ} c` and `∂_{ξⱼ}² c`. -/
+/-- Applying the commutator with a coordinate function twice bounds $`(x - z)_j^2 \|c^o(x, \xi)\|`
+by the norms of the left symbols of $`(y - z)_j^2 c`, $`\partial_{\xi_j} ((y - z)_j c)`,
+$`(y - z)_j \partial_{\xi_j} c` and $`\partial_{\xi_j}^2 c`. -/
 private theorem sq_coordSub_mul_norm_coefficient_ofRight_le {c : Symbol n V W m}
     (hc : c.HasCompactSpatialSupport) (z : CoordinateSpace n) (j : Fin n)
     (x ξ : CoordinateSpace n) :
@@ -258,9 +272,9 @@ private theorem sq_coordSub_mul_norm_coefficient_ofRight_le {c : Symbol n V W m}
   · rw [norm_smul, Complex.norm_I, one_mul]
   · rw [norm_smul, Complex.norm_I, one_mul]
 
-/-- **Decay away from the centres.** If `c` is a ball family of order `m`, then the left symbol
-`cᵢᵒ(x, ξ)` decays in the distance from `x` to the centre `zᵢ` faster than every power, uniformly
-in `i`: `‖x - zᵢ‖ ^ (2N) ‖cᵢᵒ(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m`. -/
+/-- *Decay away from the centres.* If {lean}`c` is a ball family of order {lean}`m`, then the left
+symbol $`c_i^o(x, \xi)` decays in the distance from $`x` to the centre $`z_i` faster than every
+power, uniformly in $`i`: $`\|x - z_i\|^{2N} \|c_i^o(x, \xi)\| \le C \langle\xi\rangle^m`. -/
 private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_ofRight_le (N : ℕ) :
     ∀ {m : ℝ} {c : ι → Symbol n V W m} (hc : IsBallFamily z r c), ∃ C, 0 ≤ C ∧ ∀ i x ξ,
       ‖x - z i‖ ^ (2 * N) *
@@ -315,9 +329,10 @@ private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_ofRight_le (N : ℕ) :
             exact (mul_left_comm _ _ _).trans_le (hj j)
       _ = _ := by rw [Finset.sum_mul]
 
-/-- **Decay of the derivatives away from the centres.** Every mixed derivative
-`∂ₓ^α ∂_ξ^β cᵢᵒ` satisfies `‖x - zᵢ‖ ^ (2N) ‖∂ₓ^α ∂_ξ^β cᵢᵒ(x, ξ)‖ ≤ C ⟨ξ⟩ ^ (m - |β|)`, uniformly
-in `i`: it is the left symbol of the corresponding derivative of `cᵢ`. -/
+/-- *Decay of the derivatives away from the centres.* Every mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta c_i^o` satisfies
+$`\|x - z_i\|^{2N} \|\partial_x^\alpha \partial_\xi^\beta c_i^o(x, \xi)\| \le C \langle\xi\rangle^{m - |\beta|}`,
+uniformly in $`i`: it is the left symbol of the corresponding derivative of $`c_i`. -/
 private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_mixedDeriv_ofRight_le (N : ℕ)
     (α β : List (Fin n)) :
     ∀ {m : ℝ} {c : ι → Symbol n V W m} (hc : IsBallFamily z r c), ∃ C, 0 ≤ C ∧ ∀ i x ξ,
@@ -347,7 +362,9 @@ private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_mixedDeriv_ofRight_le 
       rw [← mixedDeriv_frequencyDeriv, frequencyDeriv_ofRight, ← order_sub_one_sub_length]
       exact hC i x ξ
 
-/-- The derivative estimates of `cᵢᵒ` with the weight `(1 + ‖x - zᵢ‖²) ^ (-n)` in the position. -/
+/-- The derivative estimates of $`c_i^o` with the weight $`(1 + \|x - z_i\|^2)^{-n}` in the
+position.
+-/
 private theorem IsBallFamily.exists_norm_mixedDeriv_ofRight_le {c : ι → Symbol n V W m}
     (hc : IsBallFamily z r c) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ i x ξ,
@@ -371,8 +388,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The right quantization of `χ(y - j) c(y, ξ)` is the right quantization of `c` applied to
-`χ(· - j) u`. -/
+/-- The right quantization of $`\chi(y - j) c(y, \xi)` is the right quantization of {lean}`c`
+applied to $`\chi(\cdot - j) u`. -/
 private theorem quantizeRightUniformCLM_latticeBump_comp {c : Symbol n V W m} (hc : c.IsUniform)
     (u : 𝓢(CoordinateSpace n, V)) (j : Fin n → ℤ) :
     quantizeRightUniformCLM _ ((isBallFamily_smulLeft_latticeBump hc).hasCompactSpatialSupport
@@ -383,12 +400,12 @@ private theorem quantizeRightUniformCLM_latticeBump_comp {c : Symbol n V W m} (h
   simp [SchwartzMap.smulLeftCLM_apply_apply (hasTemperateGrowth_latticeBump_sub j),
     ContinuousLinearMap.map_smul_of_tower]
 
-/-- **The right quantization of a uniform symbol is a left quantization.** If `c` is a symbol of
-order `m` whose estimates hold uniformly in the position, then its right quantization `Op_R(c)` is
-the quantization of a symbol of order `m` whose estimates hold uniformly in the position. No
-compact spatial support is assumed. The symbol is unique
-(`TauCeti.Symbol.quantizeSchwartzValue_injective`); when `c` has compact spatial support it is
-`c.ofRight`. -/
+/-- *The right quantization of a uniform symbol is a left quantization.* If {lean}`c` is a symbol of
+order {lean}`m` whose estimates hold uniformly in the position, then its right quantization
+$`\operatorname{Op}_R(c)` is the quantization of a symbol of order {lean}`m` whose estimates hold
+uniformly in the position. No compact spatial support is assumed. The symbol is unique
+({name}`TauCeti.Symbol.quantizeSchwartzValue_injective`); when {lean}`c` has compact spatial support
+it is {lean}`c.ofRight`. -/
 theorem IsUniform.exists_quantizeRightUniformCLM_eq {c : Symbol n V W m} (hc : c.IsUniform) :
     ∃ (b : Symbol n V W m) (hb : b.IsUniform),
       quantizeRightUniformCLM c hc = quantizeUniformCLM b hb := by
@@ -433,12 +450,13 @@ section Adjoint
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- **Adjoints of uniform symbols.** For a symbol `a` of order `m` whose estimates hold uniformly
-in the position, with values in operators between complex Hilbert spaces, the formal adjoint of
-its quantization is the quantization of a symbol `b` of order `m` whose estimates hold uniformly in
-the position: `∫ ⟪Op(a) u, v⟫ = ∫ ⟪u, Op(b) v⟫` for all Schwartz functions `u` and `v`. No compact
-spatial support is assumed. When `a` has compact spatial support, `b` is the adjoint symbol
-`TauCeti.Symbol.adjoint`. -/
+/-- *Adjoints of uniform symbols.* For a symbol {lean}`a` of order {lean}`m` whose estimates hold
+uniformly in the position, with values in operators between complex Hilbert spaces, the formal
+adjoint of its quantization is the quantization of a symbol $`b` of order {lean}`m` whose estimates
+hold uniformly in the position:
+$`\int \langle \operatorname{Op}(a) u, v\rangle = \int \langle u, \operatorname{Op}(b) v\rangle` for
+all Schwartz functions $`u` and $`v`. No compact spatial support is assumed. When {lean}`a` has
+compact spatial support, $`b` is the adjoint symbol {name}`TauCeti.Symbol.adjoint`. -/
 theorem IsUniform.exists_integral_inner_quantizeUniformCLM_eq {a : Symbol n V W m}
     (ha : a.IsUniform) :
     ∃ (b : Symbol n W V m) (hb : b.IsUniform), ∀ (u : 𝓢(CoordinateSpace n, V))

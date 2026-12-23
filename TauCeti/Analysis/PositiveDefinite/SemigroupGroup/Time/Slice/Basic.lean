@@ -8,13 +8,16 @@ module
 public import TauCeti.Analysis.PositiveDefinite.AddGroup
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.Basic
 public import Mathlib.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time slices of semigroup-group positive-definite functions
 
-A Berg--Christensen--Ressel positive-definite function on `ℝ≥0 × V` is positive definite in the
-spatial variable at every fixed time. Indeed, to test the kernel
-`(v, w) ↦ F (t, v - w)`, apply the BCR kernel to the family of points `(t / 2, v)`.
+A Berg--Christensen--Ressel positive-definite function on $`\mathbb{R}\ge0 \times V` is positive
+definite in the spatial variable at every fixed time. Indeed, to test the kernel
+$`(v, w) \mapsto F (t, v - w)`, apply the BCR kernel to the family of points $`(t / 2, v)`.
 
 This file records that fixed-time-slice API in kernel form, together with the predicate form for the
 fixed-time slice. These lemmas let the spatial Bochner theorem be applied to each time slice before
@@ -22,27 +25,28 @@ the remaining Laplace/semigroup structure is handled.
 
 ## Main declarations
 
-* `TauCeti.IsSemigroupGroupPD.posSemidef_timeSlice`: the fixed-time spatial
+* {forward}`TauCeti.IsSemigroupGroupPD.posSemidef_timeSlice`: the fixed-time spatial
   kernel is positive definite.
-* `TauCeti.IsSemigroupGroupPD.timeSlice_conj_symm` and diagonal lemmas: basic symmetry and
+* {forward}`TauCeti.IsSemigroupGroupPD.timeSlice_conj_symm` and diagonal lemmas: basic symmetry and
   real-nonnegative diagonal facts for fixed-time slices.
-* `TauCeti.IsSemigroupGroupPD.timeSlice_sum_nonneg`: the fixed-time spatial quadratic form is
-  nonnegative for arbitrary finite families.
-* `TauCeti.IsSemigroupGroupPD.timeSlice_normSq_le`: the fixed-time spatial Cauchy--Schwarz
+* {forward}`TauCeti.IsSemigroupGroupPD.timeSlice_sum_nonneg`: the fixed-time spatial quadratic form
+  is nonnegative for arbitrary finite families.
+* {forward}`TauCeti.IsSemigroupGroupPD.timeSlice_normSq_le`: the fixed-time spatial Cauchy--Schwarz
   estimate.
-* `TauCeti.IsSemigroupGroupPD.norm_apply_le_timeSlice_diagonal_re`: the direct fixed-time bound
-  `‖F (t, v)‖ ≤ (F (t, 0)).re`.
-* `TauCeti.IsSemigroupGroupPD.timeSlice_eq_zero_of_timeSlice_diagonal_eq_zero`: a zero
+* {forward}`TauCeti.IsSemigroupGroupPD.norm_apply_le_timeSlice_diagonal_re`: the direct fixed-time
+  bound
+  {lean}`∀ (V : Type) [AddCommGroup V] (F : NNReal × V → ℂ) (t : NNReal) (v : V), ‖F (t, v)‖ ≤ (F (t, 0)).re`.
+* {forward}`TauCeti.IsSemigroupGroupPD.timeSlice_eq_zero_of_timeSlice_diagonal_eq_zero`: a zero
   fixed-time diagonal value kills the whole fixed-time spatial slice.
-* `TauCeti.IsSemigroupGroupPD.timeSlice_isPositiveDefinite` and
-  `TauCeti.IsSemigroupGroupPD.isPositiveDefiniteSub_timeSlice`: the predicate forms, for the
-  negation involution and in the subtraction form Bochner's theorem uses.
-* `TauCeti.IsSemigroupGroupPD.posSemidef_timeSlice_and_continuous`: packages
+* {forward}`TauCeti.IsSemigroupGroupPD.timeSlice_isPositiveDefinite` and
+  {forward}`TauCeti.IsSemigroupGroupPD.isPositiveDefiniteSub_timeSlice`: the predicate forms, for
+  the negation involution and in the subtraction form Bochner's theorem uses.
+* {forward}`TauCeti.IsSemigroupGroupPD.posSemidef_timeSlice_and_continuous`: packages
   the fixed-time positive-definite kernel with continuity of the fixed-time slice.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 4.
 -/
 
@@ -58,8 +62,8 @@ variable {V : Type*} [AddCommGroup V] {F : ℝ≥0 × V → ℂ}
 
 namespace IsSemigroupGroupPD
 
-/-- At every fixed time `t`, a semigroup-group positive-definite function gives the spatial
-positive-definite kernel `(v, w) ↦ F (t, v - w)`. -/
+/-- At every fixed time {lean}`t`, a semigroup-group positive-definite function gives the spatial
+positive-definite kernel $`(v, w) \mapsto F (t, v - w)`. -/
 theorem posSemidef_timeSlice (hF : IsSemigroupGroupPD F) (t : ℝ≥0) :
     Matrix.PosSemidef fun v w : V => F (t, v - w) := by
   have h := hF.posSemidef.submatrix
@@ -74,28 +78,28 @@ theorem posSemidef_timeSlice (hF : IsSemigroupGroupPD F) (t : ℝ≥0) :
   exact heq ▸ h
 
 /-- Fixed-time slices are conjugate-symmetric in the spatial variable:
-`conj (F (t, v - w)) = F (t, w - v)`. -/
+{lean}`conj (F (t, v - w)) = F (t, w - v)`. -/
 @[simp]
 theorem timeSlice_conj_symm (hF : IsSemigroupGroupPD F) (t : ℝ≥0) (v w : V) :
     conj (F (t, v - w)) = F (t, w - v) := by
   simpa only [starRingEnd_apply] using
     (hF.posSemidef_timeSlice t).isHermitian.apply w v
 
-/-- The diagonal value `F (t, 0)` of a fixed-time slice is real and nonnegative. -/
+/-- The diagonal value {lean}`F (t, 0)` of a fixed-time slice is real and nonnegative. -/
 theorem timeSlice_diagonal_nonneg (hF : IsSemigroupGroupPD F) (t : ℝ≥0) : 0 ≤ F (t, 0) := by
   simpa using (hF.posSemidef_timeSlice t).diag_nonneg (i := (0 : V))
 
-/-- The diagonal value `F (t, 0)` of a fixed-time slice has zero imaginary part. -/
+/-- The diagonal value {lean}`F (t, 0)` of a fixed-time slice has zero imaginary part. -/
 @[simp]
 theorem timeSlice_diagonal_im (hF : IsSemigroupGroupPD F) (t : ℝ≥0) : (F (t, 0)).im = 0 :=
   ((Complex.nonneg_iff.mp (hF.timeSlice_diagonal_nonneg t)).2).symm
 
-/-- The real part of the diagonal value `F (t, 0)` of a fixed-time slice is nonnegative. -/
+/-- The real part of the diagonal value {lean}`F (t, 0)` of a fixed-time slice is nonnegative. -/
 theorem timeSlice_diagonal_re_nonneg (hF : IsSemigroupGroupPD F) (t : ℝ≥0) :
     0 ≤ (F (t, 0)).re :=
   (Complex.nonneg_iff.mp (hF.timeSlice_diagonal_nonneg t)).1
 
-/-- The diagonal value `F (t, 0)` of a fixed-time slice is equal to its real part, viewed as a
+/-- The diagonal value {lean}`F (t, 0)` of a fixed-time slice is equal to its real part, viewed as a
 complex number. -/
 theorem timeSlice_diagonal_eq_ofReal_re (hF : IsSemigroupGroupPD F) (t : ℝ≥0) :
     F (t, 0) = ((F (t, 0)).re : ℂ) := by
@@ -111,7 +115,7 @@ theorem timeSlice_sum_nonneg (hF : IsSemigroupGroupPD F) (t : ℝ≥0) {ι : Typ
     simpa only [RCLike.star_def, mul_comm, mul_left_comm, mul_assoc] using
       (posSemidef_iff_finite_sum.mp (hF.posSemidef_timeSlice t)).2 v x
 
-/-- The fixed-time spatial Cauchy--Schwarz bound for the kernel entry `F (t, v - w)`. -/
+/-- The fixed-time spatial Cauchy--Schwarz bound for the kernel entry {lean}`F (t, v - w)`. -/
 theorem timeSlice_normSq_le (hF : IsSemigroupGroupPD F) (t : ℝ≥0) (v w : V) :
     RCLike.normSq (F (t, v - w)) ≤ RCLike.re (F (t, 0)) * RCLike.re (F (t, 0)) := by
   simpa using (hF.posSemidef_timeSlice t).normSq_le v w
@@ -130,14 +134,14 @@ theorem timeSlice_eq_zero_of_timeSlice_diagonal_eq_zero (hF : IsSemigroupGroupPD
   simpa using (hF.posSemidef_timeSlice t).eq_zero_of_apply_self_eq_zero_left
     (a := v) (b := 0) (by simpa using ht)
 
-/-- Normalized fixed-time slices are bounded by `1`. -/
+/-- Normalized fixed-time slices are bounded by $`1`. -/
 theorem norm_apply_le_one_of_timeSlice_diagonal_eq_one (hF : IsSemigroupGroupPD F)
     {t : ℝ≥0} (ht : F (t, 0) = 1) (v : V) : ‖F (t, v)‖ ≤ 1 := by
   have hbound := hF.norm_apply_le_timeSlice_diagonal_re t v
   simpa [ht] using hbound
 
 /-- If the spatial type is equipped with the negation involution, then each fixed-time slice is a
-positive-definite function in the generic `IsPositiveDefinite` sense. -/
+positive-definite function in the generic {name}`IsPositiveDefinite` sense. -/
 theorem timeSlice_isPositiveDefinite [StarAddMonoid V]
     (hF : IsSemigroupGroupPD F) (hstar : ∀ v : V, star v = -v) (t : ℝ≥0) :
     IsPositiveDefinite fun v : V => F (t, v) :=

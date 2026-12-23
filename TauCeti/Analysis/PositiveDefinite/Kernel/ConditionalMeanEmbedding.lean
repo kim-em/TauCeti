@@ -8,35 +8,43 @@ module
 public import TauCeti.Analysis.PositiveDefinite.Kernel.Kolmogorov
 import TauCeti.Analysis.InnerProductSpace.PenalizedLeastSquares
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of the regularized conditional mean embedding
 
-Let `k` be a real positive-semidefinite kernel on `X` with feature map `Φ = hk.kolmogorovFeature`
-into its Kolmogorov space `H`, let `xs : Fin n → X` be sample points with Gram matrix
-`K = (k (xs i) (xs j))ᵢⱼ` and let `λ > 0`. The regularized conditional mean embedding of a sample
-`(xᵢ, yᵢ)` is `Û_{Y|x} = ∑ᵢ βᵢ(x) l(yᵢ, ·)` with the weights
+Let $`k` be a real positive-semidefinite kernel on $`X` with feature map $`\Phi` =
+{name}`Matrix.PosSemidef.kolmogorovFeature` of $`hk` into its Kolmogorov space $`H`, let
+$`xs \colon \operatorname{Fin}(n) \to X` be sample points with Gram matrix
+$`K = (k (xs i) (xs j))_{ij}` and let $`\lambda > 0`. The regularized conditional mean embedding of
+a sample $`(x_i, y_i)` is $`\hat{U}_{Y|x} = \sum_i \beta_i(x)\, l(y_i, \cdot)` with the weights
 
-`cmeWeights k xs λ x = (K + n λ I)⁻¹ (k(x, xᵢ))ᵢ`.
+$`\operatorname{cmeWeights}(k, xs, \lambda, x) = (K + n \lambda I)^{-1} (k(x, x_i))_i`.
 
-For values `v ∈ ℝⁿ` (for instance `vᵢ = g(yᵢ)`), the element `f = ∑ᵢ ((K + n λ I)⁻¹ v)ᵢ Φ(xᵢ)`
-of `H` evaluates to `⟪f, Φ x⟫ = cmeWeights k xs λ x ⬝ v` at every `x`, and it minimizes the
-kernel ridge regression objective `f' ↦ n⁻¹ ∑ᵢ (vᵢ - ⟪f', Φ xᵢ⟫)² + λ ‖f'‖²` over the whole space.
-So the estimate `⟪g, Û_{Y|x}⟫ = ∑ᵢ βᵢ(x) g(yᵢ)` is the kernel ridge regression of `g(Y)` on `X`:
-`f` satisfies the normal equation `λ f = n⁻¹ ∑ᵢ (vᵢ - ⟪f, Φ xᵢ⟫) Φ xᵢ` of that objective.
+For values $`v \in \mathbb{R}^n` (for instance $`v_i = g(y_i)`), the element
+$`f = \sum_i ((K + n \lambda I)^{-1} v)_i\, \Phi(x_i)` of $`H` evaluates to
+$`\langle f, \Phi(x) \rangle = \operatorname{cmeWeights}(k, xs, \lambda, x) \cdot v` at every $`x`,
+and it minimizes the kernel ridge regression objective
+$`f' \mapsto n^{-1} \sum_i (v_i - \langle f', \Phi(x_i) \rangle)^2 + \lambda \|f'\|^2` over the
+whole space. So the estimate $`\langle g, \hat{U}_{Y|x} \rangle = \sum_i \beta_i(x)\, g(y_i)` is the
+kernel ridge regression of $`g(Y)` on $`X`: $`f` satisfies the normal equation
+$`\lambda f = n^{-1} \sum_i (v_i - \langle f, \Phi(x_i) \rangle)\, \Phi(x_i)` of that objective.
 
 ## Main definitions
 
-* `TauCeti.cmeWeights k xs λ x`: the weights `(K + n λ I)⁻¹ (k(x, xᵢ))ᵢ`.
+* $`\operatorname{cmeWeights}(k, xs, \lambda, x)`: the weights
+  $`(K + n \lambda I)^{-1} (k(x, x_i))_i`.
 
 ## Main results
 
-* `Matrix.PosSemidef.eq_cmeWeights_iff`: for `λ > 0`, the weights are the unique solution of
-  the regularized Gram system.
-* `Matrix.PosSemidef.inner_sum_smul_kolmogorovFeature_eq_cmeWeights_dotProduct`: the evaluation
-  formula, for every `λ`.
-* `Matrix.PosSemidef.inner_eq_cmeWeights_dotProduct_and_isMinOn`: for `λ > 0`, the evaluation
-  formula and the minimization of the kernel ridge regression objective.
+* {forward}`Matrix.PosSemidef.eq_cmeWeights_iff`: for $`\lambda > 0`, the weights are the unique
+  solution of the regularized Gram system.
+* {forward}`Matrix.PosSemidef.inner_sum_smul_kolmogorovFeature_eq_cmeWeights_dotProduct`: the
+  evaluation formula, for every $`\lambda`.
+* {forward}`Matrix.PosSemidef.inner_eq_cmeWeights_dotProduct_and_isMinOn`: for $`\lambda > 0`, the
+  evaluation formula and the minimization of the kernel ridge regression objective.
 
 ## References
 
@@ -55,9 +63,9 @@ namespace TauCeti
 
 variable {X : Type*}
 
-/-- The weights `β(x) = (K + n λ I)⁻¹ (k(x, xᵢ))ᵢ` of the regularized conditional mean embedding
-`Û_{Y|x} = ∑ᵢ βᵢ(x) l(yᵢ, ·)`, where `K = (k (xs i) (xs j))ᵢⱼ` is the Gram matrix of the sample
-points `xs`. -/
+/-- The weights $`\beta(x) = (K + n \lambda I)^{-1} (k(x, x_i))_i` of the regularized conditional
+mean embedding $`\hat{U}_{Y|x} = \sum_i \beta_i(x)\, l(y_i, \cdot)`, where
+$`K = (k (xs i) (xs j))_{ij}` is the Gram matrix of the sample points {lean}`xs`. -/
 noncomputable def cmeWeights (k : X → X → ℝ) {n : ℕ} (xs : Fin n → X) (lam : ℝ) (x : X) :
     Fin n → ℝ :=
   (Matrix.of (fun i j ↦ k (xs i) (xs j)) + ((n : ℝ) * lam) • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ *ᵥ
@@ -77,8 +85,9 @@ open TauCeti
 
 variable {X : Type*} {k : X → X → ℝ}
 
-/-- For positive regularization, the conditional mean embedding weights are the unique solution
-of the regularized Gram system `(K + n λ I) β = (k(x, xᵢ))ᵢ`. This includes the empty sample. -/
+/-- For positive regularization, the conditional mean embedding weights are the unique solution of
+the regularized Gram system $`(K + n \lambda I) \beta = (k(x, x_i))_i`. This includes the empty
+sample. -/
 theorem eq_cmeWeights_iff (hk : Matrix.PosSemidef k) {n : ℕ} (xs : Fin n → X)
     {lam : ℝ} (hlam : 0 < lam) (x : X) (β : Fin n → ℝ) :
     β = cmeWeights k xs lam x ↔
@@ -95,9 +104,10 @@ theorem eq_cmeWeights_iff (hk : Matrix.PosSemidef k) {n : ℕ} (xs : Fin n → X
       mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hpd.isUnit), one_mulVec]
   exact ⟨fun hβ ↦ hβ ▸ hweights, fun hβ ↦ hpd.mulVec_injective (hβ.trans hweights.symm)⟩
 
-/-- **Evaluation of the regularized estimate.** For a real positive-semidefinite kernel and any
-`λ`, the element `∑ᵢ ((K + n λ I)⁻¹ v)ᵢ Φ(xᵢ)` of the Kolmogorov space evaluates at `x` to the
-weighted sum `cmeWeights k xs λ x ⬝ v` of the values `v`. -/
+/-- *Evaluation of the regularized estimate.* For a real positive-semidefinite kernel and any
+$`\lambda`, the element $`\sum_i ((K + n \lambda I)^{-1} v)_i\, \Phi(x_i)` of the Kolmogorov space
+evaluates at {lean}`x` to the weighted sum $`\operatorname{cmeWeights}(k, xs, \lambda, x) \cdot v`
+of the values {lean}`v`. -/
 theorem inner_sum_smul_kolmogorovFeature_eq_cmeWeights_dotProduct (hk : Matrix.PosSemidef k)
     {n : ℕ} (xs : Fin n → X) (lam : ℝ) (v : Fin n → ℝ) (x : X) :
     ⟪∑ i, ((Matrix.of (fun i j ↦ k (xs i) (xs j)) +
@@ -112,10 +122,11 @@ theorem inner_sum_smul_kolmogorovFeature_eq_cmeWeights_dotProduct (hk : Matrix.P
   simp only [sum_inner, real_inner_smul_left, PosSemidef.inner_kolmogorovFeature, dotProduct]
   exact Finset.sum_congr rfl fun i _ ↦ by rw [hk.isHermitian.isSymm.apply]
 
-/-- **The regularized conditional mean embedding is kernel ridge regression.** For a real
-positive-semidefinite kernel, sample points `xs`, `λ > 0` and values `v`, the element
-`f = ∑ᵢ ((K + n λ I)⁻¹ v)ᵢ Φ(xᵢ)` of the Kolmogorov space evaluates at every `x` to
-`cmeWeights k xs λ x ⬝ v`, and minimizes `f' ↦ n⁻¹ ∑ᵢ (vᵢ - ⟪f', Φ(xᵢ)⟫)² + λ ‖f'‖²` over the
+/-- *The regularized conditional mean embedding is kernel ridge regression.* For a real
+positive-semidefinite kernel, sample points {lean}`xs`, $`\lambda > 0` and values {lean}`v`, the
+element $`f = \sum_i ((K + n \lambda I)^{-1} v)_i\, \Phi(x_i)` of the Kolmogorov space evaluates at
+every $`x` to $`\operatorname{cmeWeights}(k, xs, \lambda, x) \cdot v`, and minimizes
+$`f' \mapsto n^{-1} \sum_i (v_i - \langle f', \Phi(x_i) \rangle)^2 + \lambda \|f'\|^2` over the
 whole space. -/
 theorem inner_eq_cmeWeights_dotProduct_and_isMinOn (hk : Matrix.PosSemidef k) {n : ℕ}
     (xs : Fin n → X) {lam : ℝ} (hlam : 0 < lam) (v : Fin n → ℝ) (f : hk.KolmogorovSpace)

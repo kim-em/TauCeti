@@ -13,88 +13,98 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Map
 import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.SmulLeft
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averages of pseudodifferential operators over families of changes of coordinates
 
-Let `κ_p` be homeomorphisms of `ℝⁿ` depending smoothly on a parameter `p` in a finite-dimensional
-real normed space `P`, let `ι : Y → P` be a continuous map from a compact space `Y` carrying a
-finite measure `ν`, and let `a` be a classical symbol of order `m` vanishing at positions outside
-a compact set `K`. In the coordinates `x` with `z = κ_{ι y} x`, the operator `Op(a)` acting on
-functions cut off by `ψ` becomes `u ↦ Op(a) ((ψ u) ∘ κ_{ι y}⁻¹) ∘ κ_{ι y}`. This file shows that
-the **average**
+Let $`\kappa_p` be homeomorphisms of $`\mathbb{R}^n` depending smoothly on a parameter $`p` in a
+finite-dimensional real normed space $`P`, let $`\iota : Y \to P` be a continuous map from a compact
+space $`Y` carrying a finite measure $`\nu`, and let $`a` be a classical symbol of order $`m`
+vanishing at positions outside a compact set $`K`. In the coordinates $`x` with
+$`z = \kappa_{\iota y} x`, the operator $`\operatorname{Op}(a)` acting on functions cut off by
+$`\psi` becomes
+$`u \mapsto \operatorname{Op}(a) ((\psi u) \circ \kappa_{\iota y}^{-1}) \circ \kappa_{\iota y}`.
+This file shows that the *average*
 
-`u ↦ ∫ Op(a) ((ψ u) ∘ κ_{ι y}⁻¹) (κ_{ι y} x) dν(y)`
+$`u \mapsto \int \operatorname{Op}(a)((\psi u) \circ \kappa_{\iota y}^{-1})(\kappa_{\iota y} x) \, d\nu(y)`
 
-of these transported operators is again `Op(b)` for a classical symbol `b` of order `m`, whose
-principal symbol is the average of the pullbacks of the principal symbol of `a` by the cotangent
-maps of the `κ_{ι y}`:
+of these transported operators is again $`\operatorname{Op}(b)` for a classical symbol $`b` of order
+$`m`, whose principal symbol is the average of the pullbacks of the principal symbol of $`a` by the
+cotangent maps of the $`\kappa_{\iota y}`:
 
-`σ(b)(x, ξ) = ψ(x) ∫ σ(a)(κ_{ι y} x, (Dκ_{ι y}(x)*)⁻¹ ξ) dν(y)`
+$`\sigma(b)(x, \xi) = \psi(x) \int \sigma(a)(\kappa_{\iota y} x, (D\kappa_{\iota y}(x)^*)^{-1} \xi) \, d\nu(y)`
 
-(`TauCeti.ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq`). The hypotheses are those
-of a single change of coordinates (`TauCeti.ClassicalSymbol.exists_quantizeSchwartzValue_comp_eq`),
-for every parameter `ι y`: `Dκ_{ι y}` is invertible on the support of `ψ`, and the averaged
-derivative of `κ_{ι y}` on the segment from `z` to `x` is invertible whenever `κ_{ι y} x ∈ K` and
-`z` lies in the support of `ψ`.
+({forward}`TauCeti.ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq`). The hypotheses
+are those of a single change of coordinates
+({name}`TauCeti.ClassicalSymbol.exists_quantizeSchwartzValue_comp_eq`), for every parameter
+$`\iota y`: $`D\kappa_{\iota y}` is invertible on the support of $`\psi`, and the averaged
+derivative of $`\kappa_{\iota y}` on the segment from $`z` to $`x` is invertible whenever
+$`\kappa_{\iota y} x \in K` and $`z` lies in the support of $`\psi`.
 
-The function `y ↦ Op(a) v_y (κ_{ι y} x)` is integrable, so the average may be split along a
-partition of unity of `Y`.
+The function $`y \mapsto \operatorname{Op}(a) v_y (\kappa_{\iota y} x)` is integrable, so the
+average may be split along a partition of unity of $`Y`.
 
 This is how averaging over a compact group acting by diffeomorphisms is read in a chart: each
-conjugate `g · P · g⁻¹` of a pseudodifferential operator `P` is, in coordinates, a transported
-operator of this form, with the chart transition maps of `g` as the changes of coordinates. Those
-are only defined on open sets. For a family `κ (·, p)` of local changes of coordinates, smooth in
-`(x, p)` on an open set and with the partial derivative of `x ↦ κ (x, p₀)` invertible at `x₀`, the
-same holds for cutoffs supported near `x₀` and parameters near `p₀`
-(`TauCeti.ClassicalSymbol.exists_isOpen_forall_integral_smul_quantizeSchwartzValue_comp_eq`): near
-`(x₀, p₀)` the family agrees with a family of global diffeomorphisms
-(`ContDiffOn.exists_homeomorph_family_eventuallyEq_nnNorm_fderiv_sub_le`), to which the theorem
-above applies after cutting the symbol off in space.
+conjugate $`g \cdot P \cdot g^{-1}` of a pseudodifferential operator $`P` is, in coordinates, a
+transported operator of this form, with the chart transition maps of $`g` as the changes of
+coordinates. Those are only defined on open sets. For a family $`\kappa (\cdot, p)` of local changes
+of coordinates, smooth in $`(x, p)` on an open set and with the partial derivative of
+$`x \mapsto \kappa (x, p_0)` invertible at $`x_0`, the same holds for cutoffs supported near $`x_0`
+and parameters near $`p_0`
+({forward}`TauCeti.ClassicalSymbol.exists_isOpen_forall_integral_smul_quantizeSchwartzValue_comp_eq`):
+near $`(x_0, p_0)` the family agrees with a family of global diffeomorphisms
+({name}`ContDiffOn.exists_homeomorph_family_eventuallyEq_nnNorm_fderiv_sub_le`), to which the
+theorem above applies after cutting the symbol off in space.
 
 ## Maps of the fibres
 
-For operators between vector bundles, a conjugate `g · P · g⁻¹` read in charts and local frames
-also carries the action of `g` on the fibres. With smooth families `L(x, p) : W → W'` and
-`R(z, p) : V' → V` of maps of finite-dimensional fibres, the average
+For operators between vector bundles, a conjugate $`g \cdot P \cdot g^{-1}` read in charts and local
+frames also carries the action of $`g` on the fibres. With smooth families $`L(x, p) : W \to W'` and
+$`R(z, p) : V' \to V` of maps of finite-dimensional fibres, the average
 
-`u ↦ ∫ L(x, ι y) (Op(a) v_y (κ_{ι y} x)) dν(y)`, where `v_y (κ_{ι y} z) = ψ(z) R(z, ι y) (u z)`,
+$`u \mapsto \int L(x, \iota y)(\operatorname{Op}(a) v_y (\kappa_{\iota y} x)) \, d\nu(y)`, where
+$`v_y (\kappa_{\iota y} z) = \psi(z) R(z, \iota y)(u(z))`,
 
-is again `Op(b)` for a classical symbol `b` of order `m`, with principal symbol
-`σ(b)(x, ξ) = ψ(x) ∫ L(x, ι y) ∘ σ(a)(κ_{ι y} x, (Dκ_{ι y}(x)*)⁻¹ ξ) ∘ R(x, ι y) dν(y)`
-(`TauCeti.ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq`), and likewise for
-local changes of coordinates, with `L` and `R` smooth only on the open set where `κ` is
-(`TauCeti.ClassicalSymbol.exists_isOpen_forall_integral_smul_apply_quantizeSchwartzValue_comp_eq`).
-Expanding `L` and `R` in real bases `(eᵢ)`, `(fⱼ)` of the spaces of maps of the fibres,
-`L ∘ T ∘ R = ∑ᵢⱼ Lⁱ Rʲ eᵢ ∘ T ∘ fⱼ` with smooth scalar coordinates `Lⁱ(x, p)`, `Rʲ(z, p)`. These
-coordinates are absorbed into the scalar weight of the amplitudes, `Lⁱ(x, p) Rʲ(z, p) g(x, z, p)`,
-of the symbols `eᵢ ∘ a ∘ fⱼ`, and the average is the sum over `i` and `j` of the averages of the
-quantizations of these amplitudes
-(`TauCeti.ClassicalSymbol.exists_integral_quantizeAmplitudeValue_compAmplitudeFamily_eq`).
+is again $`\operatorname{Op}(b)` for a classical symbol $`b` of order $`m`, with principal symbol
+$`\sigma(b)(x, \xi) = \psi(x) \int L(x, \iota y) \circ \sigma(a)(\kappa_{\iota y} x, (D\kappa_{\iota y}(x)^*)^{-1} \xi) \circ R(x, \iota y) \, d\nu(y)`
+({forward}`TauCeti.ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq`), and
+likewise for local changes of coordinates, with $`L` and $`R` smooth only on the open set where
+$`\kappa` is
+({forward}`TauCeti.ClassicalSymbol.exists_isOpen_forall_integral_smul_apply_quantizeSchwartzValue_comp_eq`).
+Expanding $`L` and $`R` in real bases $`(e_i)`, $`(f_j)` of the spaces of maps of the fibres,
+$`L \circ T \circ R = \sum_{i,j} L^i R^j e_i \circ T \circ f_j` with smooth scalar coordinates
+$`L^i(x, p)`, $`R^j(z, p)`. These coordinates are absorbed into the scalar weight of the amplitudes,
+$`L^i(x, p) R^j(z, p) g(x, z, p)`, of the symbols $`e_i \circ a \circ f_j`, and the average is the
+sum over $`i` and $`j` of the averages of the quantizations of these amplitudes
+({forward}`TauCeti.ClassicalSymbol.exists_integral_quantizeAmplitudeValue_compAmplitudeFamily_eq`).
 
 ## The argument
 
 Kuranishi's trick for a family of changes of coordinates
-(`TauCeti.exists_forall_quantizeSchwartzValue_comp_eq_compAmplitudeFamily`) writes each transported
-operator as the quantization of a classical amplitude `c_p(x, z, ξ) = g(x, z, p) • a(κ_p x,
-M(x, z, p) ξ)` (`TauCeti.ClassicalSymbol.compAmplitudeFamily`) whose data `M` and `g` are smooth in
-`p`. So the jets of the `c_{ι y}` and of their homogeneous terms are jointly continuous in `y`, and
-their remainders satisfy estimates uniform in `y`
-(`TauCeti.ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily`). These are the hypotheses
-under which the integral of the amplitudes is a classical amplitude whose left symbol quantizes to
-the average of the operators
-(`TauCeti.ClassicalAmplitude.quantizeSchwartzValue_leftSymbol_integral`), with principal symbol
-the average of the restrictions of the leading terms to the diagonal
-(`TauCeti.ClassicalAmplitude.coefficient_principal_leftSymbol_integral`). On the diagonal,
-`g(x, x, p) = ψ(x)` and `M(x, x, p) = (Dκ_p(x)*)⁻¹`, so these leading terms are the pullbacks of
-the principal symbol of `a`
-(`TauCeti.ClassicalSymbol.coefficient_term_zero_compAmplitudeFamily_self`).
+({name}`TauCeti.exists_forall_quantizeSchwartzValue_comp_eq_compAmplitudeFamily`) writes each
+transported operator as the quantization of a classical amplitude
+$`c_p(x, z, \xi) = g(x, z, p) \cdot a(\kappa_p x, M(x, z, p) \xi)`
+({name}`TauCeti.ClassicalSymbol.compAmplitudeFamily`) whose data $`M` and $`g` are smooth in $`p`.
+So the jets of the $`c_{\iota y}` and of their homogeneous terms are jointly continuous in $`y`, and
+their remainders satisfy estimates uniform in $`y`
+({name}`TauCeti.ClassicalSymbol.exists_bound_remainder_compAmplitudeFamily`). These are the
+hypotheses under which the integral of the amplitudes is a classical amplitude whose left symbol
+quantizes to the average of the operators
+({name}`TauCeti.ClassicalAmplitude.quantizeSchwartzValue_leftSymbol_integral`), with principal
+symbol the average of the restrictions of the leading terms to the diagonal
+({name}`TauCeti.ClassicalAmplitude.coefficient_principal_leftSymbol_integral`). On the diagonal,
+$`g(x, x, p) = \psi(x)` and $`M(x, x, p) = (D\kappa_p(x)^*)^{-1}`, so these leading terms are the
+pullbacks of the principal symbol of $`a`
+({name}`TauCeti.ClassicalSymbol.coefficient_term_zero_compAmplitudeFamily_self`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1,
   Theorem 18.1.17 and its proof.
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, (5.5)–(5.6), pp. 516–517: averaging pseudodifferential operators over a compact group.
 -/
 
@@ -113,17 +123,18 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Com
   {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
 
 omit [FiniteDimensional ℝ P] in
-/-- **Averages of the amplitudes of a family of changes of coordinates.** Let `a` be a classical
-symbol of order `m`, and let `κ`, `M` and `g` be smooth data, with `g` compactly supported and `M`
-invertible on its support, so that `c_p(x, z, ξ) = g(x, z, p) • a(κ(x, p), M(x, z, p) ξ)` are
-classical amplitudes (`TauCeti.ClassicalSymbol.compAmplitudeFamily`). For a continuous `ι : Y → P`
-on a compact space `Y` with a finite measure `ν`, there is a classical symbol `b` of order `m` such
-that the function `y ↦ Op(c_{ι y}) u (x)` is integrable and
+/-- *Averages of the amplitudes of a family of changes of coordinates.* Let {lean}`a` be a classical
+symbol of order {lean}`m`, and let {lean}`κ`, {lean}`M` and {lean}`g` be smooth data, with {lean}`g`
+compactly supported and {lean}`M` invertible on its support, so that
+$`c_p(x, z, \xi) = g(x, z, p) \cdot a(\kappa(x, p), M(x, z, p) \xi)` are classical amplitudes
+({name}`TauCeti.ClassicalSymbol.compAmplitudeFamily`). For a continuous $`\iota : Y \to P` on a
+compact space {lean}`Y` with a finite measure {lean}`ν`, there is a classical symbol $`b` of order
+{lean}`m` such that the function $`y \mapsto \operatorname{Op}(c_{\iota y}) u (x)` is integrable and
 
-`∫ Op(c_{ι y}) u (x) dν(y) = Op(b) u (x)`
+$`\int \operatorname{Op}(c_{\iota y}) u (x) \, d\nu(y) = \operatorname{Op}(b) u (x)`
 
-for every Schwartz function `u`, and the principal symbol of `b` is the average of the leading
-terms of the `c_{ι y}` on the diagonal, which are integrable in `y`. -/
+for every Schwartz function $`u`, and the principal symbol of $`b` is the average of the leading
+terms of the $`c_{\iota y}` on the diagonal, which are integrable in $`y`. -/
 theorem ClassicalSymbol.exists_integral_quantizeAmplitudeValue_compAmplitudeFamily_eq
     (a : ClassicalSymbol n V W m) {κ : CoordinateSpace n × P → CoordinateSpace n}
     (hκ : ContDiff ℝ ∞ κ)
@@ -186,20 +197,25 @@ theorem ClassicalSymbol.exists_integral_quantizeAmplitudeValue_compAmplitudeFami
   simp only [Function.comp_def, iteratedFDeriv_zero_eq_comp] at h
   exact integrableOn_univ.1 (h.continuousOn.integrableOn_compact' isCompact_univ .univ)
 
-/-- **Averages of transported classical operators are classical.** Let `κ_p` be homeomorphisms of
-`ℝⁿ`, smooth in `(x, p)` jointly with inverses continuous in `(z, p)`, for parameters `p` in a
-finite-dimensional real normed space, and let `ι : Y → P` be continuous on a compact space `Y` with
-a finite measure `ν`. Let `a` be a classical symbol of order `m` vanishing at positions outside a
-compact set `K`, and `ψ` a smooth compactly supported cutoff such that, for every `y`, `Dκ_{ι y}` is
-invertible on the support of `ψ` and the averaged derivative `hadamardFactor (κ (ι y)) z x` is
-invertible whenever `κ_{ι y} x ∈ K` and `z` lies in the support of `ψ`. Then there is a classical
-symbol `b` of order `m` such that, whenever `v_y ∘ κ_{ι y} = ψ • u` for every `y`, the function
-`y ↦ Op(a) v_y (κ_{ι y} x)` is integrable and
+/-- *Averages of transported classical operators are classical.* Let $`\kappa_p` be homeomorphisms
+of $`\mathbb{R}^n`, smooth in $`(x, p)` jointly with inverses continuous in $`(z, p)`, for
+parameters $`p` in a finite-dimensional real normed space, and let $`\iota : Y \to P` be continuous
+on a compact space {lean}`Y` with a finite measure {lean}`ν`. Let {lean}`a` be a classical symbol of
+order {lean}`m` vanishing at positions outside a compact set {lean}`K`, and {lean}`ψ` a smooth
+compactly supported cutoff such that, for every $`y`, $`D\kappa_{\iota y}` is invertible on the
+support of {lean}`ψ` and the averaged derivative
+$`\operatorname{hadamardFactor}(\kappa(\iota(y)), z, x)` is invertible whenever
+$`\kappa_{\iota y} x \in K` and $`z` lies in the support of {lean}`ψ`. Then there is a classical
+symbol $`b` of order {lean}`m` such that, whenever $`v_y \circ \kappa_{\iota y} = \psi \cdot u` for
+every $`y`, the function $`y \mapsto \operatorname{Op}(a) v_y (\kappa_{\iota y} x)` is integrable
+and
 
-`∫ Op(a) v_y (κ_{ι y} x) dν(y) = Op(b) u (x)`,
+$`\int \operatorname{Op}(a) v_y (\kappa_{\iota y} x) \, d\nu(y) = \operatorname{Op}(b) u (x)`,
 
-and the principal symbol of `b` is the average of the pullbacks of that of `a` by the cotangent
-maps: `σ(b)(x, ξ) = ψ(x) ∫ σ(a)(κ_{ι y} x, (Dκ_{ι y}(x)*)⁻¹ ξ) dν(y)`. -/
+and the principal symbol of $`b` is the average of the pullbacks of that of {lean}`a` by the
+cotangent maps:
+$`\sigma(b)(x, \xi) = \psi(x) \int \sigma(a)(\kappa_{\iota y} x, (D\kappa_{\iota y}(x)^*)^{-1} \xi) \, d\nu(y)`.
+-/
 theorem ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq
     (a : ClassicalSymbol n V W m) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (haK : ∀ z ∉ K, ∀ η, a.toSymbol.coefficient (z, η) = 0) (ν : Measure Y) [IsFiniteMeasure ν]
@@ -239,13 +255,13 @@ theorem ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq
   exact hbop u x
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **Transported homogeneous symbols are continuous in the parameter.** Let `κ_p` be maps of `ℝⁿ`
-indexed by a topological space, whose value `κ_p z` and derivative `Dκ_p(z)` at the point `z`
-depend continuously on `p`, with `Dκ_p(z)` invertible for every `p`. The value
-`a(κ_p z, (Dκ_p(z)*)⁻¹ η)` of a homogeneous symbol `a` at the moved point and the transported
-frequency, the integrand of the principal symbol in
-`TauCeti.ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq`, depends continuously on
-`p`. -/
+/-- *Transported homogeneous symbols are continuous in the parameter.* Let $`\kappa_p` be maps of
+$`\mathbb{R}^n` indexed by a topological space, whose value $`\kappa_p z` and derivative
+$`D\kappa_p(z)` at the point {lean}`z` depend continuously on $`p`, with $`D\kappa_p(z)` invertible
+for every $`p`. The value $`a(\kappa_p z, (D\kappa_p(z)^*)^{-1} \eta)` of a homogeneous symbol
+{lean}`a` at the moved point and the transported frequency, the integrand of the principal symbol in
+{name}`TauCeti.ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq`, depends continuously
+on $`p`. -/
 theorem HomogeneousSymbol.continuous_coefficient_adjoint_ringInverse_fderiv {X : Type*}
     [TopologicalSpace X] (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
     {κ : X → CoordinateSpace n → CoordinateSpace n} {z : CoordinateSpace n}
@@ -266,9 +282,9 @@ theorem HomogeneousSymbol.continuous_coefficient_adjoint_ringInverse_fderiv {X :
   exact (ContinuousLinearMap.isUnit_iff_bijective.1 hu).1 (h0.trans (map_zero _).symm)
 
 omit [CompleteSpace V] in
-/-- If `v ∘ κ = ψ • u` on a set `N` containing the support of `ψ`, and `v` vanishes off the image of
-the support of `ψ`, then `v ∘ g = ψ • u` on the whole space for any injective `g` agreeing with `κ`
-on `N`. -/
+/-- If $`v \circ \kappa = \psi \cdot u` on a set {lean}`N` containing the support of {lean}`ψ`, and
+{lean}`v` vanishes off the image of the support of {lean}`ψ`, then $`v \circ g = \psi \cdot u` on
+the whole space for any injective {lean}`g` agreeing with {lean}`κ` on {lean}`N`. -/
 private theorem apply_homeomorph_eq_smul {g : CoordinateSpace n ≃ₜ CoordinateSpace n}
     {κ : CoordinateSpace n → CoordinateSpace n} {N : Set (CoordinateSpace n)}
     (hgN : ∀ x ∈ N, g x = κ x) {ψ : CoordinateSpace n → ℝ} (hψN : tsupport ψ ⊆ N)
@@ -282,12 +298,12 @@ private theorem apply_homeomorph_eq_smul {g : CoordinateSpace n ≃ₜ Coordinat
   exact hv0 _ fun ⟨z', hz', hzz'⟩ ↦ hψz (g.injective ((hgN z' (hψN hz')).trans hzz') ▸ hz')
 
 omit [MeasurableSpace Y] [OpensMeasurableSpace Y] in
-/-- Near `(x₀, p₀)`, a family `κ` of local changes of coordinates agrees with a family `g` of
-global diffeomorphisms with invertible derivatives and Hadamard factors: for `p` in an open
-neighbourhood `O` of `p₀`, `g p` and its derivative agree with `κ (·, p)` and its derivative on an
-open neighbourhood `N` of `x₀`, with `N × O ⊆ U`. For a continuous `ι : Y → P` and a compactly
-supported `φ`, a smooth compactly supported cutoff `θ` equals `1` at the positions `g (ι y) x` with
-`φ x ≠ 0`. -/
+/-- Near $`(x_0, p_0)`, a family {lean}`κ` of local changes of coordinates agrees with a family $`g`
+of global diffeomorphisms with invertible derivatives and Hadamard factors: for $`p` in an open
+neighbourhood $`O` of {lean}`p₀`, $`g(p)` and its derivative agree with $`\kappa (\cdot, p)` and its
+derivative on an open neighbourhood $`N` of {lean}`x₀`, with $`N \times O \subseteq U`. For a
+continuous $`\iota : Y \to P` and a compactly supported $`\varphi`, a smooth compactly supported
+cutoff $`\theta` equals $`1` at the positions $`g(\iota(y))(x)` with $`\varphi x \ne 0`. -/
 private theorem exists_isOpen_eqOn_homeomorph_family_cutoff
     {κ : CoordinateSpace n × P → CoordinateSpace n} {U : Set (CoordinateSpace n × P)}
     (hκ : ContDiffOn ℝ ∞ κ U) (hU : IsOpen U) {x₀ : CoordinateSpace n} {p₀ : P}
@@ -318,23 +334,26 @@ private theorem exists_isOpen_eqOn_homeomorph_family_cutoff
   exact ⟨θ, hθ, hθc, fun y x hx ↦
     (hθ1 _ ⟨(x, y), ⟨subset_tsupport _ hx, mem_univ y⟩, rfl⟩).self_of_nhds⟩
 
-/-- **Averages over families of local changes of coordinates.** Let `κ : ℝⁿ × P → ℝⁿ` be smooth on
-an open set `U`, where `P` is a finite-dimensional real normed space of parameters, let
-`(x₀, p₀) ∈ U`, and let `x ↦ κ (x, p₀)` have an invertible derivative at `x₀`. For instance, for
-a smooth action `ρ` of a Lie group on a manifold, charts `e`, `e'` of the manifold and a chart of
-the group, `κ (x, p) = e' ((ρ g)⁻¹ (e⁻¹ x))`, where `g` has chart coordinates `p`. Then there
-are open neighbourhoods `N` of `x₀` and `O` of `p₀` such that the local changes of coordinates
-`κ_p = κ (·, p)`, `p ∈ O`, average as in
-`TauCeti.ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq`, for cutoffs supported in
-`N`: for every classical symbol `a` of order `m`, every compact space `Y` with a finite measure `ν`,
-every continuous `ι : Y → P` with values in `O`, and all smooth cutoffs `φ`, `ψ` with compact
-supports in `N`, there is a classical symbol `b` of order `m` with principal symbol
+/-- *Averages over families of local changes of coordinates.* Let
+$`\kappa : \mathbb{R}^n \times P \to \mathbb{R}^n` be smooth on an open set {lean}`U`, where
+{lean}`P` is a finite-dimensional real normed space of parameters, let $`(x_0, p_0) \in U`, and let
+$`x \mapsto \kappa (x, p_0)` have an invertible derivative at {lean}`x₀`. For instance, for a smooth
+action $`\rho` of a Lie group on a manifold, charts $`e`, $`e'` of the manifold and a chart of the
+group, $`\kappa (x, p) = e' ((\rho g)^{-1} (e^{-1} x))`, where $`g` has chart coordinates $`p`. Then
+there are open neighbourhoods $`N` of {lean}`x₀` and $`O` of {lean}`p₀` such that the local changes
+of coordinates $`\kappa_p = \kappa (\cdot, p)`, $`p \in O`, average as in
+{name}`TauCeti.ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq`, for cutoffs supported
+in $`N`: for every classical symbol $`a` of order {lean}`m`, every compact space {lean}`Y` with a
+finite measure $`\nu`, every continuous $`\iota : Y \to P` with values in $`O`, and all smooth
+cutoffs $`\varphi`, $`\psi` with compact supports in $`N`, there is a classical symbol $`b` of order
+{lean}`m` with principal symbol
 
-`σ(b)(x, ξ) = φ(x) ψ(x) ∫ σ(a)(κ_{ι y} x, (Dκ_{ι y}(x)*)⁻¹ ξ) dν(y)`
+$`\sigma(b)(x, \xi) = \varphi(x) \psi(x) \int \sigma(a)(\kappa_{\iota y} x, (D\kappa_{\iota y}(x)^*)^{-1} \xi) \, d\nu(y)`
 
-such that, whenever `v_y ∘ κ_{ι y} = ψ • u` on `N` and `v_y` vanishes off `κ_{ι y}(supp ψ)` for
-every `y`, the function `y ↦ φ(x) Op(a) v_y (κ_{ι y} x)` is integrable with integral
-`Op(b) u (x)`. -/
+such that, whenever $`v_y \circ \kappa_{\iota y} = \psi \cdot u` on $`N` and $`v_y` vanishes off
+$`\kappa_{\iota y}(\operatorname{supp} \psi)` for every $`y`, the function
+$`y \mapsto \varphi(x) \operatorname{Op}(a) v_y (\kappa_{\iota y} x)` is integrable with integral
+$`\operatorname{Op}(b) u (x)`. -/
 theorem ClassicalSymbol.exists_isOpen_forall_integral_smul_quantizeSchwartzValue_comp_eq
     {κ : CoordinateSpace n × P → CoordinateSpace n} {U : Set (CoordinateSpace n × P)}
     (hκ : ContDiffOn ℝ ∞ κ U) (hU : IsOpen U) {x₀ : CoordinateSpace n} {p₀ : P}
@@ -404,10 +423,10 @@ variable {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAdd
   [NormedSpace ℂ W']
 
 omit [CompleteSpace V] [CompleteSpace W] [FiniteDimensional ℝ P] in
-/-- For a smooth family `R(z, p)` of maps of the fibres, a basis `(fⱼ)` of the space of such maps,
-a Schwartz function `u` and a compact set `C`, there are Schwartz functions `wʲ_p` with
-`wʲ_p(z) = Rʲ(z, p) fⱼ (u z)` on `C`, where `Rʲ` are the coordinates of `R`: cut off by a smooth
-compactly supported function equal to `1` on `C`. -/
+/-- For a smooth family $`R(z, p)` of maps of the fibres, a basis $`(f_j)` of the space of such
+maps, a Schwartz function {lean}`u` and a compact set {lean}`C`, there are Schwartz functions
+$`w^j_p` with $`w^j_p(z) = R^j(z, p) f_j(u(z))` on {lean}`C`, where $`R^j` are the coordinates of
+{lean}`R`: cut off by a smooth compactly supported function equal to $`1` on {lean}`C`. -/
 private theorem exists_schwartzMap_eq_basis_repr_smul {ιR : Type*}
     (bR : Module.Basis ιR ℝ (V' →L[ℂ] V)) [FiniteDimensional ℝ (V' →L[ℂ] V)]
     {R : CoordinateSpace n × P → V' →L[ℂ] V} (hR : ContDiff ℝ ∞ R) (u : 𝓢(CoordinateSpace n, V'))
@@ -429,24 +448,24 @@ variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [FiniteDimensional 
   [FiniteDimensional ℂ W']
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **Averages of transported classical operators with maps of the fibres are classical.** Let
-`κ_p`, `ι : Y → P`, `ν`, the classical symbol `a` of order `m` vanishing at positions outside the
-compact set `K`, and the cutoff `ψ` be as in
-`TauCeti.ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq`, and let
-`L(x, p) : W → W'` and `R(z, p) : V' → V` be maps of finite-dimensional fibres, smooth in the
-position and the parameter. Then there is a classical symbol `b` of order `m` such that, whenever
-`v_y (κ_{ι y} z) = ψ(z) R(z, ι y) (u z)` for every `y`, the function
-`y ↦ L(x, ι y) (Op(a) v_y (κ_{ι y} x))` is integrable and
+/-- *Averages of transported classical operators with maps of the fibres are classical.* Let
+$`\kappa_p`, $`\iota : Y \to P`, {lean}`ν`, the classical symbol {lean}`a` of order {lean}`m`
+vanishing at positions outside the compact set {lean}`K`, and the cutoff {lean}`ψ` be as in
+{name}`TauCeti.ClassicalSymbol.exists_integral_quantizeSchwartzValue_comp_eq`, and let
+$`L(x, p) : W \to W'` and $`R(z, p) : V' \to V` be maps of finite-dimensional fibres, smooth in the
+position and the parameter. Then there is a classical symbol $`b` of order {lean}`m` such that,
+whenever $`v_y (\kappa_{\iota y} z) = \psi(z) R(z, \iota y)(u(z))` for every $`y`, the function
+$`y \mapsto L(x, \iota y)(\operatorname{Op}(a) v_y (\kappa_{\iota y} x))` is integrable and
 
-`∫ L(x, ι y) (Op(a) v_y (κ_{ι y} x)) dν(y) = Op(b) u (x)`,
+$`\int L(x, \iota y)(\operatorname{Op}(a) v_y (\kappa_{\iota y} x)) \, d\nu(y) = \operatorname{Op}(b) u (x)`,
 
-and the principal symbol of `b` is
-`σ(b)(x, ξ) = ψ(x) ∫ L(x, ι y) ∘ σ(a)(κ_{ι y} x, (Dκ_{ι y}(x)*)⁻¹ ξ) ∘ R(x, ι y) dν(y)`.
+and the principal symbol of $`b` is
+$`\sigma(b)(x, \xi) = \psi(x) \int L(x, \iota y) \circ \sigma(a)(\kappa_{\iota y} x, (D\kappa_{\iota y}(x)^*)^{-1} \xi) \circ R(x, \iota y) \, d\nu(y)`.
 
-Read in charts and local frames, the conjugate `g · P · g⁻¹` of an operator `P` between vector
-bundles by a group acting on the bundles is a transported operator of this form, with the
-transition maps of `g` on the base as the changes of coordinates and its actions on the fibres,
-read in the frames, as `L` and `R`. -/
+Read in charts and local frames, the conjugate $`g \cdot P \cdot g^{-1}` of an operator {lean}`P`
+between vector bundles by a group acting on the bundles is a transported operator of this form, with
+the transition maps of $`g` on the base as the changes of coordinates and its actions on the fibres,
+read in the frames, as {lean}`L` and {lean}`R`. -/
 theorem ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq
     (a : ClassicalSymbol n V W m) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (haK : ∀ z ∉ K, ∀ η, a.toSymbol.coefficient (z, η) = 0) (ν : Measure Y) [IsFiniteMeasure ν]
@@ -572,22 +591,24 @@ theorem ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq
   exact Finset.sum_congr rfl fun k _ ↦ (hbop k u x).2
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **Averages over families of local changes of coordinates, with maps of the fibres.** Let
-`κ : ℝⁿ × P → ℝⁿ` be smooth on an open set `U`, let `(x₀, p₀) ∈ U`, and let `x ↦ κ (x, p₀)` have
-an invertible derivative at `x₀`. Then there are open neighbourhoods `N` of `x₀` and `O` of `p₀`
-such that the local changes of coordinates `κ_p = κ (·, p)`, `p ∈ O`, average as in
-`TauCeti.ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq`, for cutoffs
-supported in `N`: for every classical symbol `a` of order `m`, every compact space `Y` with a
-finite measure `ν`, every continuous `ι : Y → P` with values in `O`, all smooth cutoffs `φ`, `ψ`
-with compact supports in `N`, and all families `L(x, p) : W → W'` and `R(z, p) : V' → V` of maps
-of finite-dimensional fibres smooth on `U`, there is a classical symbol `b` of order `m` with
-principal symbol
+/-- *Averages over families of local changes of coordinates, with maps of the fibres.* Let
+$`\kappa : \mathbb{R}^n \times P \to \mathbb{R}^n` be smooth on an open set {lean}`U`, let
+$`(x_0, p_0) \in U`, and let $`x \mapsto \kappa (x, p_0)` have an invertible derivative at
+{lean}`x₀`. Then there are open neighbourhoods $`N` of {lean}`x₀` and $`O` of {lean}`p₀` such that
+the local changes of coordinates $`\kappa_p = \kappa (\cdot, p)`, $`p \in O`, average as in
+{name}`TauCeti.ClassicalSymbol.exists_integral_apply_quantizeSchwartzValue_comp_eq`, for cutoffs
+supported in $`N`: for every classical symbol $`a` of order {lean}`m`, every compact space {lean}`Y`
+with a finite measure $`\nu`, every continuous $`\iota : Y \to P` with values in $`O`, all smooth
+cutoffs $`\varphi`, $`\psi` with compact supports in $`N`, and all families $`L(x, p) : W \to W'`
+and $`R(z, p) : V' \to V` of maps of finite-dimensional fibres smooth on {lean}`U`, there is a
+classical symbol $`b` of order {lean}`m` with principal symbol
 
-`σ(b)(x, ξ) = φ(x) ψ(x) ∫ L(x, ι y) ∘ σ(a)(κ_{ι y} x, (Dκ_{ι y}(x)*)⁻¹ ξ) ∘ R(x, ι y) dν(y)`
+$`\sigma(b)(x, \xi) = \varphi(x) \psi(x) \int L(x, \iota y) \circ \sigma(a)(\kappa_{\iota y} x, (D\kappa_{\iota y}(x)^*)^{-1} \xi) \circ R(x, \iota y) \, d\nu(y)`
 
-such that, whenever `v_y (κ_{ι y} z) = ψ(z) R(z, ι y) (u z)` for `z ∈ N` and `v_y` vanishes off
-`κ_{ι y}(supp ψ)` for every `y`, the function `y ↦ φ(x) L(x, ι y) (Op(a) v_y (κ_{ι y} x))` is
-integrable with integral `Op(b) u (x)`. -/
+such that, whenever $`v_y (\kappa_{\iota y} z) = \psi(z) R(z, \iota y)(u(z))` for $`z \in N` and
+$`v_y` vanishes off $`\kappa_{\iota y}(\operatorname{supp} \psi)` for every $`y`, the function
+$`y \mapsto \varphi(x) L(x, \iota y)(\operatorname{Op}(a) v_y (\kappa_{\iota y} x))` is integrable
+with integral $`\operatorname{Op}(b) u (x)`. -/
 theorem ClassicalSymbol.exists_isOpen_forall_integral_smul_apply_quantizeSchwartzValue_comp_eq
     {κ : CoordinateSpace n × P → CoordinateSpace n} {U : Set (CoordinateSpace n × P)}
     (hκ : ContDiffOn ℝ ∞ κ U) (hU : IsOpen U) {x₀ : CoordinateSpace n} {p₀ : P}

@@ -7,37 +7,43 @@ module
 
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finitely supported Gram form of a positive-definite kernel
 
-This file packages the finitely supported Hermitian form attached to a positive-definite kernel.
-For a kernel `K : α → α → 𝕜` and finitely supported coefficient vectors `x y : α →₀ 𝕜`, the form is
+This file packages the finitely supported Hermitian form attached to a positive-definite kernel. For
+a kernel $`K : \alpha \to \alpha \to \mathbb{k}` and finitely supported coefficient vectors
+$`x, y`, functions $`\alpha \to \mathbb{k}` of finite support, the form is
 
-`∑ a ∈ x.support, ∑ b ∈ y.support, conj (x a) * y b * K a b`.
+$`\sum_{a \in \operatorname{supp}(x)} \sum_{b \in \operatorname{supp}(y)} \overline{x(a)}\, y(b)\, K(a, b)`.
 
 The diagonal nonnegativity of this form is exactly the quadratic-form content of
-`Matrix.PosSemidef`, but a named finitely supported form is the object needed by the GNS/Kolmogorov
-construction: its null space is quotiented, then completed.
+{name}`Matrix.PosSemidef`, but a named finitely supported form is the object needed by the
+GNS/Kolmogorov construction: its null space is quotiented, then completed.
 
 No Mathlib code is vendored; kernels are passed directly to Mathlib's positive-semidefinite matrix
-API via `Matrix.of`.
+API via {name}`Matrix.of`.
 
 ## Main declarations
 
-* `TauCeti.positiveDefiniteKernelFinsuppForm`: the finitely supported Gram form attached to a
-  kernel.
-* `TauCeti.positiveDefiniteKernelFinsuppSesqForm`: the same form bundled as a sesquilinear form.
-* `TauCeti.positiveDefiniteKernelFinsuppForm_self_nonneg`: nonnegativity on the diagonal for
-  positive-definite kernels.
-* `TauCeti.positiveDefiniteKernelFinsuppForm_add_left` and related lemmas: sesquilinearity of
-  the form.
-* `TauCeti.positiveDefiniteKernelFinsuppForm_conj_symm`: conjugate symmetry of the form.
-* `TauCeti.positiveDefiniteKernelFinsuppForm_single_single`: the value on two basis vectors.
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppForm`: the finitely supported Gram form attached to
+  a kernel.
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppSesqForm`: the same form bundled as a sesquilinear
+  form.
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppForm_self_nonneg`: nonnegativity on the diagonal
+  for positive-definite kernels.
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppForm_add_left` and related lemmas: sesquilinearity
+  of the form.
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppForm_conj_symm`: conjugate symmetry of the form.
+* {forward}`TauCeti.positiveDefiniteKernelFinsuppForm_single_single`: the value on two basis
+  vectors.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
 -/
 
@@ -52,18 +58,17 @@ universe u v
 
 variable {𝕜 : Type u} [RCLike 𝕜] {α : Type v}
 
-/-- The finitely supported Gram expression associated to a kernel `K`.
+/-- The finitely supported Gram expression associated to a kernel {lean}`K`.
 
-For positive-definite `K`, the diagonal value
-`positiveDefiniteKernelFinsuppForm K x x` is nonnegative, and the form is Hermitian. This is the
-pre-inner-product expression used before quotienting by its null space in the GNS/Kolmogorov
-construction. -/
+For positive-definite {lean}`K`, the diagonal value {lean}`positiveDefiniteKernelFinsuppForm K x x`
+is nonnegative, and the form is Hermitian. This is the pre-inner-product expression used before
+quotienting by its null space in the GNS/Kolmogorov construction. -/
 noncomputable def positiveDefiniteKernelFinsuppForm (K : α → α → 𝕜) (x y : α →₀ 𝕜) : 𝕜 :=
   x.sum fun a xa => y.sum fun b yb => conj xa * yb * K a b
 
 variable {K : α → α → 𝕜}
 
-/-- The finitely supported Gram form unfolds to the double `Finsupp.sum` expression. -/
+/-- The finitely supported Gram form unfolds to the double {name}`Finsupp.sum` expression. -/
 theorem positiveDefiniteKernelFinsuppForm_def (K : α → α → 𝕜) (x y : α →₀ 𝕜) :
     positiveDefiniteKernelFinsuppForm K x y =
       x.sum fun a xa => y.sum fun b yb => conj xa * yb * K a b := by

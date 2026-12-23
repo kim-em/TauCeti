@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.Puiseux.Contact
 public import TauCeti.Analysis.Polynomial.Puiseux.Order
 import TauCeti.Topology.LocallyConstant.Preconnected
 
+set_option doc.verso true
+
 /-!
 # Constant plane order on Puiseux root sections
 
@@ -25,8 +27,8 @@ transverse restrictions of polynomials in more variables; identifying their
 orders with those of the original polynomials requires order-detecting slices.
 Root labels may collide on the distinguished hyperplane.
 
-The results combine `TauCeti.eventually_min_analyticOrderAt_root_sub_eq` with
-`MvPolynomial.orderAt_mul_eq_sum_min_of_puiseux`.
+The results combine {name}`TauCeti.eventually_min_analyticOrderAt_root_sub_eq` with
+{name}`MvPolynomial.orderAt_mul_eq_sum_min_of_puiseux`.
 
 ## References
 

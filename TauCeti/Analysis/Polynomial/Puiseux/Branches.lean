@@ -11,6 +11,9 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Analytic.Constructions
 import TauCeti.Analysis.Polynomial.Puiseux.PowerSubstitution
 import TauCeti.Topology.ContinuousOn.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic root branches after a power substitution
@@ -21,15 +24,16 @@ is divisible by the factorial of the degree kills that monodromy. The resulting 
 branches are analytic when the coefficients are analytic, since all roots on the punctured disc
 are simple.
 
-`TauCeti.Polynomial.exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution` gives a complete
-factorization of a monic family into pairwise distinct analytic linear factors after substitution.
-The functions are defined on the ambient normed space and are analytic on the punctured product;
-no analyticity at the puncture is asserted. This is the input to removable-singularity arguments
-that extend the factorization to the full disc, where roots may collide.
+{forward}`TauCeti.Polynomial.exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution` gives a
+complete factorization of a monic family into pairwise distinct analytic linear factors after
+substitution. The functions are defined on the ambient normed space and are analytic on the
+punctured product; no analyticity at the puncture is asserted. This is the input to
+removable-singularity arguments that extend the factorization to the full disc, where roots may
+collide.
 
 The parameter domain may be any open simply connected subset of a complex Banach space, including
-a polydisc. The substituted disc has radius `R'`, with `R' ^ n ≤ R`; the exponent may be any
-nonzero multiple of `d!`, in particular `d!` itself. Degree-zero monic families are included.
+a polydisc. The substituted disc has radius $`R'`, with $`R'^n \le R`; the exponent may be any
+nonzero multiple of $`d!`, in particular $`d!` itself. Degree-zero monic families are included.
 
 ## References
 
@@ -51,7 +55,7 @@ variable {E : Type*} [TopologicalSpace E]
   {U : Set E} {F : E × ℂ → ℂ[X]} {d n : ℕ} {R R' : ℝ}
 
 /-- The finite root covering gives a continuous, pointwise injective list of roots after a power
-substitution. The list is indexed by `Fin d`, using the cardinality of one fibre. -/
+substitution. The list is indexed by {lean}`Fin d`, using the cardinality of one fibre. -/
 private theorem exists_continuousOn_isRoot_powerSubstitution
     [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
     (hR' : 0 < R') (hn : n ≠ 0) (hR : R' ^ n ≤ R) (hdvd : d.factorial ∣ n)
@@ -91,15 +95,15 @@ end Continuous
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {U : Set E} {F : E × ℂ → ℂ[X]} {d n : ℕ} {R R' : ℝ}
 
-/-- **A power substitution splits a monic analytic family on a punctured disc.** On an open
-simply connected parameter domain, let `F` be monic of constant degree `d`, with analytic
-coefficients and separable fibres on the punctured product of radius `R`. For every nonzero
-multiple `n` of `d!` and `R'` with `R' ^ n ≤ R` (for `R' ≤ 0` the disc is empty), there are `d`
-analytic branches on the punctured product of radius `R'`. They are pointwise distinct and their
-linear factors multiply to `F (x, t ^ n)`.
+/-- *A power substitution splits a monic analytic family on a punctured disc.* On an open simply
+connected parameter domain, let {lean}`F` be monic of constant degree {lean}`d`, with analytic
+coefficients and separable fibres on the punctured product of radius {lean}`R`. For every nonzero
+multiple {lean}`n` of $`d!` and {lean}`R'` with $`R'^n \le R` (for $`R' \le 0` the disc is empty),
+there are {lean}`d` analytic branches on the punctured product of radius {lean}`R'`. They are
+pointwise distinct and their linear factors multiply to $`F (x, t^n)`.
 
 The branches are ambient functions, so they can be passed directly to analytic extension
-results. Their values outside the punctured product are unconstrained. No regularity at `t = 0`
+results. Their values outside the punctured product are unconstrained. No regularity at $`t = 0`
 is required of the original family or asserted of the branches. -/
 theorem exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution [CompleteSpace E]
     [SimplyConnectedSpace U]

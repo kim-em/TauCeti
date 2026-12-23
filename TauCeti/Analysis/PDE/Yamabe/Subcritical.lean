@@ -12,74 +12,82 @@ import TauCeti.Analysis.Variational.MinimizingSequence
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Rellich
 import TauCeti.MeasureTheory.Integral.AbsRpow
 import TauCeti.Order.Filter.Extr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcritical Yamabe quotients and their infima
 
-Let `(M, g)` be a closed smooth Riemannian manifold of dimension `n > 2`, with volume `V`, energy
-form `E_g(w, w) = aₙ ∫ |∇w|² dV + ∫ Scal_g w² dV` on `H¹(M)` (`TauCeti.Yamabe.energyForm`) and
-critical exponent `pₙ = 2 n / (n - 2)`. For an exponent `q`, the subcritical Yamabe quotient is
+Let $`(M, g)` be a closed smooth Riemannian manifold of dimension $`n > 2`, with volume $`V`, energy
+form $`E_g(w, w) = a_n \int |\nabla w|^2 \, dV + \int \operatorname{Scal}_g w^2 \, dV` on $`H^1(M)`
+({name}`TauCeti.Yamabe.energyForm`) and critical exponent $`p_n = 2 n / (n - 2)`. For an exponent
+$`q`, the subcritical Yamabe quotient is
 
-`Q^q(w) = E_g(w, w) / (∫ |w| ^ q dV) ^ (2 / q)`
+$`Q^q(w) = E_g(w, w) / \left(\int |w|^q \, dV\right)^{2 / q}`
 
-(`TauCeti.Yamabe.subcriticalYamabeQuotient`), and its infimum over nonzero `w ∈ H¹(M)` is the
-subcritical Yamabe constant `Y_q`. At `q = pₙ` these are the weak Yamabe quotient and the Yamabe
-invariant `Y` of the conformal class of `g`. The subcritical problems `2 ≤ q < pₙ` approximate the
-Yamabe problem from below. This file compares the constants `Y_q` across exponents, and shows that
-below the critical exponent they are attained.
+({name}`TauCeti.Yamabe.subcriticalYamabeQuotient`), and its infimum over nonzero $`w \in H^1(M)` is
+the subcritical Yamabe constant $`Y_q`. At $`q = p_n` these are the weak Yamabe quotient and the
+Yamabe invariant $`Y` of the conformal class of $`g`. The subcritical problems $`2 \le q < p_n`
+approximate the Yamabe problem from below. This file compares the constants $`Y_q` across exponents,
+and shows that below the critical exponent they are attained.
 
-Hölder's inequality `(∫ |w| ^ q dV) ^ (2 / q) ≤ (∫ |w| ^ q' dV) ^ (2 / q') V ^ (2 / q - 2 / q')`
-for `q ≤ q'` drives the comparison of the constants `Y_q`:
+Hölder's inequality
+$`\left(\int |w|^q \, dV\right)^{2 / q} \le \left(\int |w|^{q'} \, dV\right)^{2 / q'} V^{2 / q - 2 / q'}`
+for $`q \le q'` drives the comparison of the constants $`Y_q`:
 
-* For `2 ≤ q ≤ pₙ`, comparing with `q = 2` bounds the scalar-curvature term below, so
-  `Q^q ≥ -K V ^ (1 - 2 / q)` whenever `Scal_g ≥ -K` with `K ≥ 0`, and the constants `Y_q` are finite
-  (`TauCeti.Yamabe.bddBelow_image_subcriticalYamabeQuotient`).
-* For unit volume, `Q^q(w)` decreases in `q` when `E_g(w, w) ≥ 0` and increases in `q` when
-  `E_g(w, w) ≤ 0`. Hence `|Y_q|` is nonincreasing in `q ∈ [2, pₙ]`
-  (`TauCeti.Yamabe.antitoneOn_abs_sInf_subcriticalYamabeQuotient`). Unit volume is needed: on the
-  unit round `S³`, of volume `2π²`, the constant function has `Q^4(1) = 6 (2π²) ^ (1 / 2) ≈ 26.66`,
-  below `|Y_6| = Y(S³) ≈ 43.82`.
-* If `Y ≥ 0`, then `Y_q → Y` as `q` increases to `pₙ`, for any volume
-  (`TauCeti.Yamabe.tendsto_sInf_subcriticalYamabeQuotient_nhdsLT`). Below, every quotient is at
-  least `Y V ^ (2 / pₙ - 2 / q)`, since the energy is nonnegative; above, the quotient of a fixed
-  `w` converges to `Q^{pₙ}(w)` because the moments of `w` depend continuously on the exponent.
+* For $`2 \le q \le p_n`, comparing with $`q = 2` bounds the scalar-curvature term below, so
+  $`Q^q \ge -K V^{1 - 2 / q}` whenever $`\operatorname{Scal}_g \ge -K` with $`K \ge 0`, and the
+  constants $`Y_q` are finite ({forward}`TauCeti.Yamabe.bddBelow_image_subcriticalYamabeQuotient`).
+* For unit volume, $`Q^q(w)` decreases in $`q` when $`E_g(w, w) \ge 0` and increases in $`q` when
+  $`E_g(w, w) \le 0`. Hence $`|Y_q|` is nonincreasing in $`q \in [2, p_n]`
+  ({forward}`TauCeti.Yamabe.antitoneOn_abs_sInf_subcriticalYamabeQuotient`). Unit volume is needed:
+  on the unit round $`S^3`, of volume $`2\pi^2`, the constant function has
+  $`Q^4(1) = 6 (2\pi^2)^{1 / 2} \approx 26.66`, below $`|Y_6| = Y(S^3) \approx 43.82`.
+* If $`Y \ge 0`, then $`Y_q \to Y` as $`q` increases to $`p_n`, for any volume
+  ({forward}`TauCeti.Yamabe.tendsto_sInf_subcriticalYamabeQuotient_nhdsLT`). Below, every quotient
+  is at least $`Y V^{2 / p_n - 2 / q}`, since the energy is nonnegative; above, the quotient of a
+  fixed $`w` converges to $`Q^{p_n}(w)` because the moments of $`w` depend continuously on the
+  exponent.
 
-The sign of `Y_q` does not depend on `q ∈ [2, pₙ]`
-(`TauCeti.Yamabe.sign_sInf_subcriticalYamabeQuotient_eq`):
+The sign of $`Y_q` does not depend on $`q \in [2, p_n]`
+({forward}`TauCeti.Yamabe.sign_sInf_subcriticalYamabeQuotient_eq`):
 
-* `Y_q < 0` exactly when `E_g(w, w) < 0` for some `w`
-  (`TauCeti.Yamabe.sInf_subcriticalYamabeQuotient_neg_iff`);
-* on a nonempty `M`, `Y_q > 0` exactly when `E_g` is coercive on `H¹(M)`
-  (`TauCeti.Yamabe.sInf_subcriticalYamabeQuotient_pos_iff_isCoercive`). Hölder's inequality turns
-  `Y_q > 0` into a lower bound `E_g(w, w) ≥ μ ‖w‖²_{L²}` with `μ > 0`, which controls the Dirichlet
-  energy since `Scal_g` is bounded; conversely the Sobolev embedding `H¹(M) → L^q(M)` bounds the
-  denominator of `Q^q` by `‖w‖²_{H¹}`.
+* $`Y_q < 0` exactly when $`E_g(w, w) < 0` for some $`w`
+  ({forward}`TauCeti.Yamabe.sInf_subcriticalYamabeQuotient_neg_iff`);
+* on a nonempty $`M`, $`Y_q > 0` exactly when $`E_g` is coercive on $`H^1(M)`
+  ({forward}`TauCeti.Yamabe.sInf_subcriticalYamabeQuotient_pos_iff_isCoercive`). Hölder's inequality
+  turns $`Y_q > 0` into a lower bound $`E_g(w, w) \ge \mu \|w\|^2_{L^2}` with $`\mu > 0`, which
+  controls the Dirichlet energy since $`\operatorname{Scal}_g` is bounded; conversely the Sobolev
+  embedding $`H^1(M) \to L^q(M)` bounds the denominator of $`Q^q` by $`\|w\|^2_{H^1}`.
 
-For `1 < q ≤ pₙ`, every local minimizer `w` of `Q^q_g` weakly solves its Euler–Lagrange equation
-`E_g(w, v) = Q^q_g(w) (∫ |w| ^ q dV) ^ (2 / q - 1) ∫ |w| ^ (q - 2) w v dV` for every `v ∈ H¹(M)`,
-where the integrand is read as `0` where `w = 0`
-(`TauCeti.Yamabe.energyForm_eq_of_isLocalMin_subcriticalYamabeQuotient`).
+For $`1 < q \le p_n`, every local minimizer $`w` of $`Q^q_g` weakly solves its Euler–Lagrange
+equation
+$`E_g(w, v) = Q^q_g(w) \left(\int |w|^q \, dV\right)^{2 / q - 1} \int |w|^{q - 2} w v \, dV` for
+every $`v \in H^1(M)`, where the integrand is read as $`0` where $`w = 0`
+({forward}`TauCeti.Yamabe.energyForm_eq_of_isLocalMin_subcriticalYamabeQuotient`).
 
-For `2 ≤ q < pₙ` on a nonempty `M`, the subcritical Yamabe constant `Y_q` is attained:
+For $`2 \le q < p_n` on a nonempty $`M`, the subcritical Yamabe constant $`Y_q` is attained:
 
-* **Minimizers** (`TauCeti.Yamabe.exists_isMinOn_subcriticalYamabeQuotient`): there is a
-  nonnegative `w ∈ H¹(M)` with `∫ w ^ q dV = 1` minimizing `Q^q_g` over the nonzero elements of
-  `H¹(M)`. Unit-moment elements have `Q^q_g(w) = E_g(w, w)`
-  (`TauCeti.Yamabe.subcriticalYamabeQuotient_eq_of_integral_eq_one`), and their `H¹` norms are
-  bounded by their energies (`TauCeti.Yamabe.norm_sq_le_of_integral_eq_one`);
-* **The subcritical Yamabe equation**
-  (`TauCeti.Yamabe.exists_subcriticalYamabeQuotient_eq_sInf_and_energyForm_eq`): such a minimizer
-  weakly solves `L_g w = Y_q w ^ (q - 1)`, that is `E_g(w, v) = Y_q ∫ w ^ (q - 1) v dV` for every
-  `v ∈ H¹(M)`.
+* *Minimizers* ({forward}`TauCeti.Yamabe.exists_isMinOn_subcriticalYamabeQuotient`): there is a
+  nonnegative $`w \in H^1(M)` with $`\int w^q \, dV = 1` minimizing $`Q^q_g` over the nonzero
+  elements of $`H^1(M)`. Unit-moment elements have $`Q^q_g(w) = E_g(w, w)`
+  ({forward}`TauCeti.Yamabe.subcriticalYamabeQuotient_eq_of_integral_eq_one`), and their $`H^1`
+  norms are bounded by their energies ({forward}`TauCeti.Yamabe.norm_sq_le_of_integral_eq_one`);
+* *The subcritical Yamabe equation*
+  ({forward}`TauCeti.Yamabe.exists_subcriticalYamabeQuotient_eq_sInf_and_energyForm_eq`): such a
+  minimizer weakly solves $`L_g w = Y_q w^{q - 1}`, that is
+  $`E_g(w, v) = Y_q \int w^{q - 1} v \, dV` for every $`v \in H^1(M)`.
 
-At `q = pₙ` the embedding `H¹(M) → L^q(M)` is not compact, and the existence of a minimizer is the
-Yamabe problem itself. Regularity and positivity of the subcritical minimizers are not proved here.
+At $`q = p_n` the embedding $`H^1(M) \to L^q(M)` is not compact, and the existence of a minimizer is
+the Yamabe problem itself. Regularity and positivity of the subcritical minimizers are not proved
+here.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §4,
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §4,
   Theorem 4.1 and Lemma 4.3.
-* H. Yamabe, *On a deformation of Riemannian structures on compact manifolds*, Osaka Math. J. 12
+* H. Yamabe, _On a deformation of Riemannian structures on compact manifolds_, Osaka Math. J. 12
   (1960), 21–37.
 -/
 
@@ -103,8 +111,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-! ### Comparison of denominators -/
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- **Hölder comparison of the denominators.** For `0 < q ≤ q' ≤ pₙ` and `w ∈ H¹(M)`,
-`(∫ |w| ^ q dV) ^ (2 / q) ≤ (∫ |w| ^ q' dV) ^ (2 / q') V ^ (2 / q - 2 / q')`. -/
+/-- *Hölder comparison of the denominators.* For $`0 < q \le q' \le p_n` and $`w \in H^1(M)`,
+$`\left(\int |w|^q \, dV\right)^{2 / q} \le \left(\int |w|^{q'} \, dV\right)^{2 / q'} V^{2 / q - 2 / q'}`.
+-/
 private theorem rpow_integral_abs_toLp_rpow_le {q q' : ℝ} (hq : 0 < q) (hqq' : q ≤ q')
     (hq' : q' ≤ criticalExponent (finrank ℝ E)) (w : SobolevH1 I M) :
     (∫ x, |SobolevH1.toLp w x| ^ q ∂riemannianVolume I M) ^ (2 / q) ≤
@@ -126,8 +135,8 @@ private theorem rpow_integral_abs_toLp_rpow_le {q q' : ℝ} (hq : 0 < q) (hqq' :
   congr 2 <;> field_simp
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- Under unit volume the denominators increase with the exponent: for `0 < q ≤ q' ≤ pₙ`,
-`(∫ |w| ^ q dV) ^ (2 / q) ≤ (∫ |w| ^ q' dV) ^ (2 / q')`. -/
+/-- Under unit volume the denominators increase with the exponent: for $`0 < q \le q' \le p_n`,
+$`\left(\int |w|^q \, dV\right)^{2 / q} \le \left(\int |w|^{q'} \, dV\right)^{2 / q'}`. -/
 private theorem rpow_integral_abs_toLp_rpow_le_of_riemannianTotalVolume_eq_one
     (hV : riemannianTotalVolume I M = 1) {q q' : ℝ} (hq : 0 < q)
     (hqq' : q ≤ q') (hq' : q' ≤ criticalExponent (finrank ℝ E)) (w : SobolevH1 I M) :
@@ -136,8 +145,8 @@ private theorem rpow_integral_abs_toLp_rpow_le_of_riemannianTotalVolume_eq_one
   simpa only [hV, Real.one_rpow, mul_one] using rpow_integral_abs_toLp_rpow_le hq hqq' hq' w
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- **Hölder comparison with the `L²` norm.** For `2 ≤ q ≤ pₙ` and `w ∈ H¹(M)`,
-`‖w‖²_{L²} ≤ (∫ |w| ^ q dV) ^ (2 / q) V ^ (1 - 2 / q)`. -/
+/-- *Hölder comparison with the $`L^2` norm.* For $`2 \le q \le p_n` and $`w \in H^1(M)`,
+$`\|w\|^2_{L^2} \le \left(\int |w|^q \, dV\right)^{2 / q} V^{1 - 2 / q}`. -/
 private theorem norm_toLp_sq_le {q : ℝ} (hq : 2 ≤ q) (hqp : q ≤ criticalExponent (finrank ℝ E))
     (w : SobolevH1 I M) :
     ‖SobolevH1.toLp w‖ ^ 2 ≤
@@ -147,7 +156,7 @@ private theorem norm_toLp_sq_le {q : ℝ} (hq : 2 ≤ q) (hqp : q ≤ criticalEx
   rw [div_self two_ne_zero, Real.rpow_one] at h
   simpa only [Real.rpow_two, sq_abs, SobolevH1.integral_toLp_sq_eq_norm_sq] using h
 
-/-- The denominator of a nonzero `w ∈ H¹(M)` is positive for `0 < q ≤ pₙ`. -/
+/-- The denominator of a nonzero $`w \in H^1(M)` is positive for $`0 < q \le p_n`. -/
 private theorem rpow_integral_abs_toLp_rpow_pos {q : ℝ} (hq : 0 < q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) {w : SobolevH1 I M} (hw : w ≠ 0) :
     0 < (∫ x, |SobolevH1.toLp w x| ^ q ∂riemannianVolume I M) ^ (2 / q) :=
@@ -157,8 +166,9 @@ private theorem rpow_integral_abs_toLp_rpow_pos {q : ℝ} (hq : 0 < q)
 
 /-! ### Lower bounds -/
 
-/-- **Lower bound for the subcritical Yamabe quotient.** If `Scal_g ≥ -K` with `K ≥ 0`, then for
-`2 ≤ q ≤ pₙ` every `w ∈ H¹(M)` satisfies `Q^q(w) ≥ -K V ^ (1 - 2 / q)`. -/
+/-- *Lower bound for the subcritical Yamabe quotient.* If $`\operatorname{Scal}_g \ge -K` with
+$`K \ge 0`, then for $`2 \le q \le p_n` every $`w \in H^1(M)` satisfies
+$`Q^q(w) \ge -K V^{1 - 2 / q}`. -/
 theorem neg_mul_rpow_le_subcriticalYamabeQuotient {q K : ℝ} (hq : 2 ≤ q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) (hK : 0 ≤ K)
     (hS : ∀ x, -K ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x)
@@ -181,8 +191,8 @@ theorem neg_mul_rpow_le_subcriticalYamabeQuotient {q K : ℝ} (hq : 2 ≤ q)
       mul_le_mul_of_nonpos_left h2 (neg_nonpos.2 hK)
     _ ≤ energyForm I w w := neg_mul_norm_toLp_sq_le_energyForm hS w
 
-/-- On a closed manifold of dimension `n > 2`, the subcritical Yamabe quotients of nonzero `H¹`
-elements are bounded below for every exponent `2 ≤ q ≤ pₙ`. -/
+/-- On a closed manifold of dimension $`n > 2`, the subcritical Yamabe quotients of nonzero $`H^1`
+elements are bounded below for every exponent $`2 \le q \le p_n`. -/
 theorem bddBelow_image_subcriticalYamabeQuotient {q : ℝ} (hq : 2 ≤ q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) :
     BddBelow (subcriticalYamabeQuotient I q '' {w : SobolevH1 I M | w ≠ 0}) := by
@@ -190,9 +200,9 @@ theorem bddBelow_image_subcriticalYamabeQuotient {q : ℝ} (hq : 2 ≤ q)
     (CovariantDerivative.leviCivitaConnection I M).exists_nonneg_forall_neg_le_scalarCurvature
   exact ⟨_, fun _ ⟨w, _, h⟩ ↦ h ▸ neg_mul_rpow_le_subcriticalYamabeQuotient hq hqp hK hS w⟩
 
-/-- **Negative subcritical Yamabe constants.** For `2 ≤ q ≤ pₙ`, the constant
-`Y_q = inf {Q^q(w) | w ≠ 0}` is negative exactly when `E_g(w, w) < 0` for some `w ∈ H¹(M)`. In
-particular, whether `Y_q` is negative does not depend on `q`. -/
+/-- *Negative subcritical Yamabe constants.* For $`2 \le q \le p_n`, the constant
+$`Y_q = \inf \{Q^q(w) \mid w \ne 0\}` is negative exactly when $`E_g(w, w) < 0` for some
+$`w \in H^1(M)`. In particular, whether $`Y_q` is negative does not depend on {lean}`q`. -/
 theorem sInf_subcriticalYamabeQuotient_neg_iff {q : ℝ} (hq : 2 ≤ q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) :
     sInf (subcriticalYamabeQuotient I q '' {w : SobolevH1 I M | w ≠ 0}) < 0 ↔
@@ -212,8 +222,8 @@ theorem sInf_subcriticalYamabeQuotient_neg_iff {q : ℝ} (hq : 2 ≤ q)
 
 /-! ### Monotonicity in the exponent under unit volume -/
 
-/-- **Nonnegative energy makes the quotient decrease in the exponent.** For unit volume,
-`0 < q ≤ q' ≤ pₙ` and `w ≠ 0` with `E_g(w, w) ≥ 0`, `Q^{q'}(w) ≤ Q^q(w)`. -/
+/-- *Nonnegative energy makes the quotient decrease in the exponent.* For unit volume,
+$`0 < q \le q' \le p_n` and $`w \ne 0` with $`E_g(w, w) \ge 0`, $`Q^{q'}(w) \le Q^q(w)`. -/
 theorem subcriticalYamabeQuotient_le_of_energyForm_nonneg
     (hV : riemannianTotalVolume I M = 1) {q q' : ℝ} (hq : 0 < q) (hqq' : q ≤ q')
     (hq' : q' ≤ criticalExponent (finrank ℝ E)) {w : SobolevH1 I M}
@@ -225,8 +235,8 @@ theorem subcriticalYamabeQuotient_le_of_energyForm_nonneg
   exact div_le_div_of_nonneg_left hE (rpow_integral_abs_toLp_rpow_pos hq (hqq'.trans hq') hw)
     (rpow_integral_abs_toLp_rpow_le_of_riemannianTotalVolume_eq_one hV hq hqq' hq' w)
 
-/-- **Nonpositive energy makes the quotient increase in the exponent.** For unit volume,
-`0 < q ≤ q' ≤ pₙ` and `w ≠ 0` with `E_g(w, w) ≤ 0`, `Q^q(w) ≤ Q^{q'}(w)`. -/
+/-- *Nonpositive energy makes the quotient increase in the exponent.* For unit volume,
+$`0 < q \le q' \le p_n` and $`w \ne 0` with $`E_g(w, w) \le 0`, $`Q^q(w) \le Q^{q'}(w)`. -/
 theorem subcriticalYamabeQuotient_le_of_energyForm_nonpos
     (hV : riemannianTotalVolume I M = 1) {q q' : ℝ} (hq : 0 < q) (hqq' : q ≤ q')
     (hq' : q' ≤ criticalExponent (finrank ℝ E)) {w : SobolevH1 I M}
@@ -240,8 +250,8 @@ theorem subcriticalYamabeQuotient_le_of_energyForm_nonpos
     (rpow_integral_abs_toLp_rpow_pos hq (hqq'.trans hq') hw)
     (rpow_integral_abs_toLp_rpow_le_of_riemannianTotalVolume_eq_one hV hq hqq' hq' w)
 
-/-- **Monotonicity of the subcritical Yamabe constants.** On a closed manifold of dimension `n > 2`
-and unit volume, `|Y_q| = |inf {Q^q(w) | w ≠ 0}|` is nonincreasing in `q ∈ [2, pₙ]`. -/
+/-- *Monotonicity of the subcritical Yamabe constants.* On a closed manifold of dimension $`n > 2`
+and unit volume, $`|Y_q| = |\inf \{Q^q(w) \mid w \ne 0\}|` is nonincreasing in $`q \in [2, p_n]`. -/
 theorem antitoneOn_abs_sInf_subcriticalYamabeQuotient (hV : riemannianTotalVolume I M = 1) :
     AntitoneOn (fun q ↦ |sInf (subcriticalYamabeQuotient I q '' {w : SobolevH1 I M | w ≠ 0})|)
       (Icc 2 (criticalExponent (finrank ℝ E))) := by
@@ -286,8 +296,8 @@ theorem antitoneOn_abs_sInf_subcriticalYamabeQuotient (hV : riemannianTotalVolum
 
 /-! ### Left continuity at the critical exponent -/
 
-/-- If the energy is nonnegative, then for `0 < q ≤ pₙ` the subcritical constant `Y_q` is at least
-`Y / V ^ (2 / q - 2 / pₙ)`. -/
+/-- If the energy is nonnegative, then for $`0 < q \le p_n` the subcritical constant $`Y_q` is at
+least $`Y / V^{2 / q - 2 / p_n}`. -/
 private theorem div_rpow_le_sInf_subcriticalYamabeQuotient [Nonempty M]
     (hE : ∀ w : SobolevH1 I M, 0 ≤ energyForm I w w) {q : ℝ} (hq : 0 < q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) :
@@ -316,7 +326,7 @@ private theorem div_rpow_le_sInf_subcriticalYamabeQuotient [Nonempty M]
         (rpow_integral_abs_toLp_rpow_pos hq hqp hw)
         (rpow_integral_abs_toLp_rpow_le hq hqp le_rfl w)
 
-/-- For a fixed nonzero `w ∈ H¹(M)`, `Q^q(w) → Q^{pₙ}(w)` as `q` increases to `pₙ`. -/
+/-- For a fixed nonzero $`w \in H^1(M)`, $`Q^q(w) \to Q^{p_n}(w)` as $`q` increases to $`p_n`. -/
 private theorem tendsto_subcriticalYamabeQuotient_nhdsLT (hn : 2 < finrank ℝ E)
     {w : SobolevH1 I M} (hw : w ≠ 0) :
     Tendsto (fun q ↦ subcriticalYamabeQuotient I q w) (𝓝[<] criticalExponent (finrank ℝ E))
@@ -336,9 +346,9 @@ private theorem tendsto_subcriticalYamabeQuotient_nhdsLT (hn : 2 < finrank ℝ E
   refine (tendsto_const_nhds.div hD (Real.rpow_pos_of_pos hN0 _).ne').congr fun q ↦ ?_
   simp only [subcriticalYamabeQuotient_def, Pi.div_apply, id_eq]
 
-/-- **Left continuity of the subcritical Yamabe constants at the critical exponent.** On a closed
-manifold of dimension `n > 2` whose Yamabe invariant `Y = inf {Q^{pₙ}(w) | w ≠ 0}` is nonnegative,
-`Y_q = inf {Q^q(w) | w ≠ 0}` tends to `Y` as `q` increases to `pₙ`. -/
+/-- *Left continuity of the subcritical Yamabe constants at the critical exponent.* On a closed
+manifold of dimension $`n > 2` whose Yamabe invariant $`Y = \inf \{Q^{p_n}(w) \mid w \ne 0\}` is
+nonnegative, $`Y_q = \inf \{Q^q(w) \mid w \ne 0\}` tends to $`Y` as $`q` increases to $`p_n`. -/
 theorem tendsto_sInf_subcriticalYamabeQuotient_nhdsLT (hn : 2 < finrank ℝ E)
     (hY : 0 ≤ sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0})) :
     Tendsto (fun q ↦ sInf (subcriticalYamabeQuotient I q '' {w : SobolevH1 I M | w ≠ 0}))
@@ -385,8 +395,8 @@ theorem tendsto_sInf_subcriticalYamabeQuotient_nhdsLT (hn : 2 < finrank ℝ E)
 
 /-! ### The sign of the subcritical Yamabe constants -/
 
-/-- If `Y_q > 0` for some `2 ≤ q ≤ pₙ`, then `E_g(w, w) ≥ μ ‖w‖²_{L²}` with
-`μ = Y_q / V ^ (1 - 2 / q) > 0`. -/
+/-- If $`Y_q > 0` for some $`2 \le q \le p_n`, then $`E_g(w, w) \ge \mu \|w\|^2_{L^2}` with
+$`\mu = Y_q / V^{1 - 2 / q} > 0`. -/
 private theorem forall_mul_norm_toLp_sq_le_energyForm [Nonempty M] {q : ℝ} (hq : 2 ≤ q)
     (hqp : q ≤ criticalExponent (finrank ℝ E))
     (hY : 0 < sInf (subcriticalYamabeQuotient I q '' {w : SobolevH1 I M | w ≠ 0}))
@@ -415,7 +425,7 @@ private theorem forall_mul_norm_toLp_sq_le_energyForm [Nonempty M] {q : ℝ} (hq
     _ ≤ energyForm I w w := hQ
 
 /-- A coercive energy form gives positive subcritical Yamabe constants: the Sobolev embedding
-`H¹(M) → L^q(M)` bounds the denominator of `Q^q` by a multiple of `‖w‖²_{H¹}`. -/
+$`H^1(M) \to L^q(M)` bounds the denominator of $`Q^q` by a multiple of $`\|w\|^2_{H^1}`. -/
 private theorem sInf_subcriticalYamabeQuotient_pos_of_isCoercive [Nonempty M] {q : ℝ}
     (hq : 2 ≤ q) (hqp : q ≤ criticalExponent (finrank ℝ E))
     (hE : IsCoercive (energyForm I (M := M))) :
@@ -445,10 +455,10 @@ private theorem sInf_subcriticalYamabeQuotient_pos_of_isCoercive [Nonempty M] {q
         nlinarith [mul_nonneg hC.le (sq_nonneg ‖w‖)]
     _ ≤ energyForm I w w := hE
 
-/-- **Positive subcritical Yamabe constants and coercivity.** On a nonempty closed manifold, for
-`2 ≤ q ≤ pₙ` the constant `Y_q = inf {Q^q(w) | w ≠ 0}` is positive exactly when the energy form is
-coercive on `H¹(M)`: `C ‖w‖²_{H¹} ≤ E_g(w, w)` for some `C > 0` and all `w`. In particular, whether
-`Y_q` is positive does not depend on `q`. -/
+/-- *Positive subcritical Yamabe constants and coercivity.* On a nonempty closed manifold, for
+$`2 \le q \le p_n` the constant $`Y_q = \inf \{Q^q(w) \mid w \ne 0\}` is positive exactly when the
+energy form is coercive on $`H^1(M)`: $`C \|w\|^2_{H^1} \le E_g(w, w)` for some $`C > 0` and all
+$`w`. In particular, whether $`Y_q` is positive does not depend on {lean}`q`. -/
 theorem sInf_subcriticalYamabeQuotient_pos_iff_isCoercive [Nonempty M] {q : ℝ} (hq : 2 ≤ q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) :
     0 < sInf (subcriticalYamabeQuotient I q '' {w : SobolevH1 I M | w ≠ 0}) ↔
@@ -459,8 +469,8 @@ theorem sInf_subcriticalYamabeQuotient_pos_iff_isCoercive [Nonempty M] {q : ℝ}
       (forall_mul_norm_toLp_sq_le_energyForm hq hqp hY),
     sInf_subcriticalYamabeQuotient_pos_of_isCoercive hq hqp⟩
 
-/-- **The sign of the subcritical Yamabe constants does not depend on the exponent.** For
-`q, q' ∈ [2, pₙ]`, the constants `Y_q` and `Y_{q'}` have the same sign. -/
+/-- *The sign of the subcritical Yamabe constants does not depend on the exponent.* For
+$`q, q' \in [2, p_n]`, the constants $`Y_q` and $`Y_{q'}` have the same sign. -/
 theorem sign_sInf_subcriticalYamabeQuotient_eq {q q' : ℝ} (hq : 2 ≤ q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) (hq' : 2 ≤ q')
     (hq'p : q' ≤ criticalExponent (finrank ℝ E)) :
@@ -486,19 +496,19 @@ theorem sign_sInf_subcriticalYamabeQuotient_eq {q q' : ℝ} (hq : 2 ≤ q)
 /-! ### Minimizers -/
 
 omit [I.Boundaryless] in
-/-- At unit `q`-th moment `∫ |w| ^ q dV = 1`, the subcritical Yamabe quotient of `w` is its
-energy `E_g(w, w)`. -/
+/-- At unit {lean}`q`-th moment $`\int |w|^q \, dV = 1`, the subcritical Yamabe quotient of
+{lean}`w` is its energy $`E_g(w, w)`. -/
 theorem subcriticalYamabeQuotient_eq_of_integral_eq_one {q : ℝ} {w : SobolevH1 I M}
     (hw : ∫ x, |SobolevH1.toLp w x| ^ q ∂riemannianVolume I M = 1) :
     subcriticalYamabeQuotient I q w = energyForm I w w := by
   rw [subcriticalYamabeQuotient_def, hw, Real.one_rpow, div_one]
 
 omit [I.Boundaryless] in
-/-- **Unit moment bounds the `H¹` norm by the energy.** In dimension `n > 2`, for `2 ≤ q`, if
-`Scal_g ≥ -K` with `K ≥ 0` and `∫ |w| ^ q dV = 1`, then
-`‖w‖²_{H¹} ≤ (E_g(w, w) + K V ^ (1 - 2 / q)) / aₙ + V ^ (1 - 2 / q)`. In particular, unit-moment
-sequences with bounded energies, such as normalized minimizing sequences of `Q^q_g`, are bounded in
-`H¹(M)`. -/
+/-- *Unit moment bounds the $`H^1` norm by the energy.* In dimension $`n > 2`, for $`2 \le q`, if
+$`\operatorname{Scal}_g \ge -K` with $`K \ge 0` and $`\int |w|^q \, dV = 1`, then
+$`\|w\|^2_{H^1} \le (E_g(w, w) + K V^{1 - 2 / q}) / a_n + V^{1 - 2 / q}`. In particular, unit-moment
+sequences with bounded energies, such as normalized minimizing sequences of $`Q^q_g`, are bounded in
+$`H^1(M)`. -/
 theorem norm_sq_le_of_integral_eq_one {q K : ℝ} (hn : 2 < finrank ℝ E) (hq : 2 ≤ q) (hK : 0 ≤ K)
     (hS : ∀ x, -K ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x)
     {w : SobolevH1 I M} (hw : ∫ x, |SobolevH1.toLp w x| ^ q ∂riemannianVolume I M = 1) :
@@ -527,8 +537,8 @@ theorem norm_sq_le_of_integral_eq_one {q K : ℝ} (hn : 2 < finrank ℝ E) (hq :
   rw [SobolevH1.norm_sq_eq_dirichletForm_add]
   exact add_le_add hD h2
 
-/-- On a nonempty closed manifold, for `2 ≤ q ≤ pₙ` there is a minimizing sequence of `Q^q_g` with
-unit `q`-th moments. -/
+/-- On a nonempty closed manifold, for $`2 \le q \le p_n` there is a minimizing sequence of $`Q^q_g`
+with unit {lean}`q`-th moments. -/
 theorem exists_seq_integral_eq_one_tendsto_sInf [Nonempty M] {q : ℝ} (hq : 2 ≤ q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) :
     ∃ w : ℕ → SobolevH1 I M,
@@ -551,8 +561,8 @@ theorem exists_seq_integral_eq_one_tendsto_sInf [Nonempty M] {q : ℝ} (hq : 2 �
   · rw [← hu k, subcriticalYamabeQuotient_smul hq0.ne' (Real.rpow_pos_of_pos (hN k) (-q⁻¹)).ne']
 
 omit [I.Boundaryless] in
-/-- In dimension `n > 2`, for `2 ≤ q`, a sequence in `H¹(M)` with unit `q`-th moments and
-energies bounded above is bounded. -/
+/-- In dimension $`n > 2`, for $`2 \le q`, a sequence in $`H^1(M)` with unit {lean}`q`-th moments
+and energies bounded above is bounded. -/
 theorem isBounded_range_of_integral_eq_one {q : ℝ} (hn : 2 < finrank ℝ E) (hq : 2 ≤ q)
     {w : ℕ → SobolevH1 I M}
     (hw : ∀ k, ∫ x, |SobolevH1.toLp (w k) x| ^ q ∂riemannianVolume I M = 1)
@@ -573,8 +583,8 @@ theorem isBounded_range_of_integral_eq_one {q : ℝ} (hn : 2 < finrank ℝ E) (h
   nlinarith [sq_nonneg (‖w k‖ - 1)]
 
 omit [T2Space M] [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- For `1 ≤ q < pₙ`, the Rellich–Kondrachov theorem makes unit `q`-th moments pass to weak limits
-in `H¹(M)`. -/
+/-- For $`1 \le q < p_n`, the Rellich–Kondrachov theorem makes unit {lean}`q`-th moments pass to
+weak limits in $`H^1(M)`. -/
 private theorem integral_abs_toLp_rpow_eq_one_of_tendsto {q : ℝ} (hq : 1 ≤ q)
     (hqp : q < criticalExponent (finrank ℝ E)) {w : ℕ → SobolevH1 I M} {z : SobolevH1 I M}
     (hw : ∀ k, ∫ x, |SobolevH1.toLp (w k) x| ^ q ∂riemannianVolume I M = 1)
@@ -597,9 +607,9 @@ private theorem integral_abs_toLp_rpow_eq_one_of_tendsto {q : ℝ} (hq : 1 ≤ q
   refine tendsto_nhds_unique (hT.norm.rpow_const (Or.inr hq0.le)) ?_
   simp only [← hNT, hw, tendsto_const_nhds_iff]
 
-/-- **Existence of subcritical Yamabe minimizers.** On a nonempty closed manifold, for
-`2 ≤ q < pₙ` the subcritical Yamabe quotient `Q^q_g` attains its infimum over the nonzero elements
-of `H¹(M)` at a nonnegative `w` with `∫ |w| ^ q dV = 1`. -/
+/-- *Existence of subcritical Yamabe minimizers.* On a nonempty closed manifold, for
+$`2 \le q < p_n` the subcritical Yamabe quotient $`Q^q_g` attains its infimum over the nonzero
+elements of $`H^1(M)` at a nonnegative $`w` with $`\int |w|^q \, dV = 1`. -/
 theorem exists_isMinOn_subcriticalYamabeQuotient [Nonempty M] {q : ℝ} (hq : 2 ≤ q)
     (hqp : q < criticalExponent (finrank ℝ E)) :
     ∃ w : SobolevH1 I M, (∀ᵐ x ∂riemannianVolume I M, 0 ≤ SobolevH1.toLp w x) ∧
@@ -636,10 +646,10 @@ theorem exists_isMinOn_subcriticalYamabeQuotient [Nonempty M] {q : ℝ} (hq : 2 
   rw [hQ hz'N]
   exact (energyForm_self_le_of_toLp_eq_abs hz'abs hz'D).trans (hQ hzN ▸ isMinOn_iff.1 hmin v hv)
 
-/-- **The weak Euler–Lagrange equation of the subcritical Yamabe quotient.** For `1 < q ≤ pₙ`, a
-local minimizer `w` of `Q^q_g` on `H¹(M)` satisfies
-`E_g(w, v) = Q^q_g(w) N_q(w) ^ (2 / q - 1) ∫ |w| ^ (q - 2) w v dV` for every `v ∈ H¹(M)`, where
-`N_q(w) = ∫ |w| ^ q dV` and `|w| ^ (q - 2) w` is read as `0` where `w = 0`. -/
+/-- *The weak Euler–Lagrange equation of the subcritical Yamabe quotient.* For $`1 < q \le p_n`, a
+local minimizer {lean}`w` of $`Q^q_g` on $`H^1(M)` satisfies
+$`E_g(w, v) = Q^q_g(w) N_q(w)^{2 / q - 1} \int |w|^{q - 2} w v \, dV` for every $`v \in H^1(M)`,
+where $`N_q(w) = \int |w|^q \, dV` and $`|w|^{q - 2} w` is read as $`0` where $`w = 0`. -/
 theorem energyForm_eq_of_isLocalMin_subcriticalYamabeQuotient {q : ℝ} (hq : 1 < q)
     (hqp : q ≤ criticalExponent (finrank ℝ E)) {w : SobolevH1 I M}
     (hmin : IsLocalMin (subcriticalYamabeQuotient I q) w) (v : SobolevH1 I M) :
@@ -662,11 +672,12 @@ theorem energyForm_eq_of_isLocalMin_subcriticalYamabeQuotient {q : ℝ} (hq : 1 
   rw [energyForm_comm, hsub, Real.rpow_sub_one hN.ne']
   ring
 
-/-- **Subcritical Yamabe minimizers and their Euler–Lagrange equation.** On a nonempty closed
-manifold, for `2 ≤ q < pₙ` there is a nonnegative `w ∈ H¹(M)` with `∫ w ^ q dV = 1` whose
-subcritical Yamabe quotient is the subcritical Yamabe constant
-`Y_q = inf {Q^q_g(v) | v ∈ H¹(M), v ≠ 0}` and which weakly solves the subcritical Yamabe equation
-`L_g w = Y_q w ^ (q - 1)`: `E_g(w, v) = Y_q ∫ w ^ (q - 1) v dV` for every `v ∈ H¹(M)`. -/
+/-- *Subcritical Yamabe minimizers and their Euler–Lagrange equation.* On a nonempty closed
+manifold, for $`2 \le q < p_n` there is a nonnegative $`w \in H^1(M)` with $`\int w^q \, dV = 1`
+whose subcritical Yamabe quotient is the subcritical Yamabe constant
+$`Y_q = \inf \{Q^q_g(v) \mid v \in H^1(M), v \ne 0\}` and which weakly solves the subcritical Yamabe
+equation $`L_g w = Y_q w^{q - 1}`: $`E_g(w, v) = Y_q \int w^{q - 1} v \, dV` for every
+$`v \in H^1(M)`. -/
 theorem exists_subcriticalYamabeQuotient_eq_sInf_and_energyForm_eq [Nonempty M] {q : ℝ}
     (hq : 2 ≤ q) (hqp : q < criticalExponent (finrank ℝ E)) :
     ∃ w : SobolevH1 I M, (∀ᵐ x ∂riemannianVolume I M, 0 ≤ SobolevH1.toLp w x) ∧

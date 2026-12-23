@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Analytic.Laurent.Conjugation
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Polynomial.Puiseux.RootPermutation
 
+set_option doc.verso true
+
 /-!
 # Conjugation symmetry of constructed Laurent factorizations
 
@@ -19,12 +21,13 @@ exponents are independent of the base parameter. Units at two conjugate paramete
 after conjugation on a full neighborhood, including the exceptional hyperplane; the base
 parameters need not be fixed points of the involution.
 
-The branches are constructed by `exists_analyticOnNhd_nonmonic_laurent`. The unique
-conjugation permutation of a distinct root labelling,
-`existsUnique_root_conj_perm_of_powerSubstitution`, then acts on those same branches.
-`AnalyticAt.laurent_eq_of_conj` identifies the exponents and unit germs at paired parameters.
-No symmetry assumption on the leading or trailing coefficient units is needed. Original
-fibers may drop degree or be nullified on the hyperplane.
+The branches are constructed by
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_nonmonic_laurent)}`exists_analyticOnNhd_nonmonic_laurent`.
+The unique conjugation permutation of a distinct root labelling,
+{name (full := TauCeti.Polynomial.existsUnique_root_conj_perm_of_powerSubstitution)}`existsUnique_root_conj_perm_of_powerSubstitution`,
+then acts on those same branches. {name}`AnalyticAt.laurent_eq_of_conj` identifies the exponents and
+unit germs at paired parameters. No symmetry assumption on the leading or trailing coefficient units
+is needed. Original fibers may drop degree or be nullified on the hyperplane.
 
 ## References
 

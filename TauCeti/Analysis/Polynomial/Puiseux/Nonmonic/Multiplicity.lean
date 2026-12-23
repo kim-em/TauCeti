@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Analytic.ConstantOrder.Laurent
 public import TauCeti.Topology.ContinuousOn.Dense
 public import TauCeti.Analysis.Polynomial.Puiseux.RootDifference.Nonmonic
 
+set_option doc.verso true
+
 /-!
 # Collisions and multiplicities of finite nonmonic branches
 
@@ -20,12 +22,13 @@ contact order, and hence locally persistent collisions, on the exceptional hyper
 Collision persistence also holds for independent analytic extensions of selected labels.
 Other branches may have poles there.
 
-For Laurent branches, the nonnegative-exponent labels have explicit analytic extensions.
-If a polynomial's root multiset consists of their finite limits, its multiplicity at each
-labelled limit is locally constant. In particular this applies to the root multisets of
-Lazard evaluations identified by `MvPolynomial.roots_lazardEval_eq_map_of_laurent`.
-Repeated finite limits and an empty set of finite branches are allowed. No preservation of
-the original central fiber's degree, or nonnullification of that fiber, is required.
+For Laurent branches, the nonnegative-exponent labels have explicit analytic extensions. If a
+polynomial's root multiset consists of their finite limits, its multiplicity at each labelled limit
+is locally constant. In particular this applies to the root multisets of Lazard evaluations
+identified by
+{name (scope := "TauCeti.Analysis.MvPolynomial.Lazard.RootFactorization")}`MvPolynomial.roots_lazardEval_eq_map_of_laurent`.
+Repeated finite limits and an empty set of finite branches are allowed. No preservation of the
+original central fiber's degree, or nonnullification of that fiber, is required.
 
 ## References
 
@@ -173,7 +176,7 @@ theorem eventually_finite_laurent_limit_eq_iff
 
 /-- Multiplicities of finite Laurent limits are locally constant when the nonmonic
 leading coefficient and discriminant have power-times-unit forms. The root multiset
-identity is an input, so the polynomial `Q` can be a divided central fiber, such as a
+identity is an input, so the polynomial {lean}`Q` can be a divided central fiber, such as a
 Lazard evaluation, rather than the possibly nullified ordinary fiber. -/
 theorem eventually_rootMultiplicity_eq_of_finite_laurent_limits
     (hs : ∀ i, AnalyticAt 𝕜 (s i) (x₀, y₀))

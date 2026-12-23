@@ -11,77 +11,84 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Integral
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Cutoff
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of compact parameter families of amplitudes
 
-For a finite measure `μ` on a compact parameter space `Y`, `TauCeti.Amplitude.integral` integrates
-the coefficients of a family `y ↦ a_y` of amplitudes of the same order `m`,
+For a finite measure $`\mu` on a compact parameter space $`Y`, {forward}`TauCeti.Amplitude.integral`
+integrates the coefficients of a family $`y \mapsto a_y` of amplitudes of the same order $`m`,
 
-`(∫ a_y dμ(y))(x, z, ξ) = ∫ a_y(x, z, ξ) dμ(y)`.
+$`\left(\int a_y \, d\mu(y)\right)(x, z, \xi) = \int a_y(x, z, \xi) \, d\mu(y)`.
 
-Every jet of the coefficients must be jointly continuous in the parameter and in `(x, z, ξ)`, and
+Every jet of the coefficients must be jointly continuous in the parameter and in $`(x, z, \xi)`, and
 the amplitude estimates on each compact set of pairs of positions must hold with constants
 independent of the parameter. Directional derivatives commute with the integral
-(`TauCeti.Amplitude.iteratedFDerivAlong_integral_of_continuous_jets`), which gives the estimates
-of the integral.
+({forward}`TauCeti.Amplitude.iteratedFDerivAlong_integral_of_continuous_jets`), which gives the
+estimates of the integral.
 
-If moreover the amplitudes have **uniform proper input support** (for output positions in a
-compact set, all of them vanish at input positions outside one compact set), then so does their
-integral (`TauCeti.Amplitude.hasProperInputSupport_integral`), and quantization commutes with the
-integral (`TauCeti.Amplitude.quantizeAmplitudeValue_integral`):
+If moreover the amplitudes have *uniform proper input support* (for output positions in a compact
+set, all of them vanish at input positions outside one compact set), then so does their integral
+({forward}`TauCeti.Amplitude.hasProperInputSupport_integral`), and quantization commutes with the
+integral ({forward}`TauCeti.Amplitude.quantizeAmplitudeValue_integral`):
 
-`Op(∫ a_y dμ(y)) u (x) = ∫ Op(a_y) u (x) dμ(y)`,
+$`\operatorname{Op}\left(\int a_y \, d\mu(y)\right) u(x) = \int \operatorname{Op}(a_y) u(x) \, d\mu(y)`,
 
-where `y ↦ Op(a_y) u (x)` is integrable (`TauCeti.Amplitude.integrable_quantizeAmplitudeValue`).
+where $`y \mapsto \operatorname{Op}(a_y) u (x)` is integrable
+({forward}`TauCeti.Amplitude.integrable_quantizeAmplitudeValue`).
 
-So the average of the operators `Op(a_y)` is the quantization of a symbol, the left symbol of the
-integrated amplitude (`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol_integral`).
+So the average of the operators $`\operatorname{Op}(a_y)` is the quantization of a symbol, the left
+symbol of the integrated amplitude
+({forward}`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol_integral`).
 
-`TauCeti.ClassicalAmplitude.integral` does the same for classical amplitudes. The full
+{forward}`TauCeti.ClassicalAmplitude.integral` does the same for classical amplitudes. The full
 amplitudes must have jointly continuous jets, the homogeneous terms jointly continuous jets away
-from the zero frequency, and the remainders after `N` terms, for one frequency cutoff, amplitude
-estimates independent of the parameter for every `N`. The integral is classical of order `m`,
-with homogeneous terms the integrals of the homogeneous terms
-(`TauCeti.ClassicalAmplitude.term_integral`) and remainders the integrals of the remainders
-(`TauCeti.ClassicalAmplitude.coefficient_remainder_integral`,
-`TauCeti.ClassicalAmplitude.remainder_integral`). Its left symbol is therefore a classical symbol,
-whose quantization is the average of the operators
-(`TauCeti.ClassicalAmplitude.quantizeSchwartzValue_leftSymbol_integral`) and whose principal
-symbol is the average of the restrictions `c_{y,m}(x, x, ξ)` of the leading terms to the diagonal
-(`TauCeti.ClassicalAmplitude.coefficient_principal_leftSymbol_integral`).
+from the zero frequency, and the remainders after $`N` terms, for one frequency cutoff, amplitude
+estimates independent of the parameter for every $`N`. The integral is classical of order $`m`, with
+homogeneous terms the integrals of the homogeneous terms
+({forward}`TauCeti.ClassicalAmplitude.term_integral`) and remainders the integrals of the remainders
+({forward}`TauCeti.ClassicalAmplitude.coefficient_remainder_integral`,
+{forward}`TauCeti.ClassicalAmplitude.remainder_integral`). Its left symbol is therefore a classical
+symbol, whose quantization is the average of the operators
+({forward}`TauCeti.ClassicalAmplitude.quantizeSchwartzValue_leftSymbol_integral`) and whose
+principal symbol is the average of the restrictions $`c_{y,m}(x, x, \xi)` of the leading terms to
+the diagonal ({forward}`TauCeti.ClassicalAmplitude.coefficient_principal_leftSymbol_integral`).
 
 ## Motivation
 
-Averaging a pseudodifferential operator `P` on a manifold over a compact group `G` acting by
-diffeomorphisms produces `∫ g · P · g⁻¹ dg`. Read in a chart, each conjugate `g · P · g⁻¹` is, by
-Kuranishi's trick (`TauCeti.Symbol.compAmplitude`), the quantization of an amplitude `c_g` given
-by an explicit formula in the symbol of `P` and the chart transition maps, so the jets of `c_g`
-depend continuously on `g`; continuity of its left symbol in `g` would instead need estimates of
-the left symbol in terms of the amplitude. This file shows that the averaged operator
-`∫ Op(c_g) dg` is the quantization of the integrated amplitude `∫ c_g dg`, and so of its left
-symbol, which is classical when the `c_g` are. This is the analogue for amplitudes of
-`TauCeti.Symbol.integral` and `TauCeti.Symbol.quantizeSchwartzValue_integral`.
+Averaging a pseudodifferential operator $`P` on a manifold over a compact group $`G` acting by
+diffeomorphisms produces $`\int g \cdot P \cdot g^{-1} \, dg`. Read in a chart, each conjugate
+$`g \cdot P \cdot g^{-1}` is, by Kuranishi's trick ({name}`TauCeti.Symbol.compAmplitude`), the
+quantization of an amplitude $`c_g` given by an explicit formula in the symbol of $`P` and the chart
+transition maps, so the jets of $`c_g` depend continuously on $`g`; continuity of its left symbol in
+$`g` would instead need estimates of the left symbol in terms of the amplitude. This file shows that
+the averaged operator $`\int \operatorname{Op}(c_g) \, dg` is the quantization of the integrated
+amplitude $`\int c_g \, dg`, and so of its left symbol, which is classical when the $`c_g` are. This
+is the analogue for amplitudes of {name}`TauCeti.Symbol.integral` and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Integral.Basic")}`TauCeti.Symbol.quantizeSchwartzValue_integral`.
 
 ## The argument
 
-The coefficient integral is smooth, with the derivatives of the integrand, by differentiation
-under the integral sign over a compact parameter space
-(`TauCeti.iteratedFDeriv_integral_of_continuous_jets`). For the quantization at `x`, write
-`Op(a) u (x) = ∫ exp(2πi ⟪ζ, x⟫) 𝓕(z ↦ a(x, z, 2πζ) u(z))(ζ) dζ`. The functions
-`z ↦ a_y(x, z, 2πζ) u(z)` vanish outside a compact set `L` independent of `y` and `ζ`, and their
-derivatives up to any order `N` are bounded by `B ⟨2πζ⟩ ^ m` with `B` independent of `y`, by the
-Leibniz rule (`TauCeti.Amplitude.exists_norm_iteratedFDeriv_slice_apply_le`). Integration by
-parts then bounds their Fourier transforms at `ζ` by `C ⟨ζ⟩ ^ (|m| - N)`
-(`TauCeti.exists_norm_fourier_le_of_tsupport_subset`), which is integrable on `Y × ℝⁿ` for
-`N > n + |m|`. Fubini's theorem exchanges the parameter integral first with the
-Fourier transform and then with the frequency integral.
+The coefficient integral is smooth, with the derivatives of the integrand, by differentiation under
+the integral sign over a compact parameter space
+({name}`TauCeti.iteratedFDeriv_integral_of_continuous_jets`). For the quantization at $`x`, write
+$`\operatorname{Op}(a) u(x) = \int \exp(2\pi i \langle\zeta, x\rangle) \mathcal{F}(z \mapsto a(x, z, 2\pi\zeta) u(z))(\zeta) \, d\zeta`.
+The functions $`z \mapsto a_y(x, z, 2\pi\zeta) u(z)` vanish outside a compact set $`L` independent
+of $`y` and $`\zeta`, and their derivatives up to any order $`N` are bounded by
+$`B \langle 2\pi\zeta\rangle^m` with $`B` independent of $`y`, by the Leibniz rule
+({name}`TauCeti.Amplitude.exists_norm_iteratedFDeriv_slice_apply_le`). Integration by parts then
+bounds their Fourier transforms at $`\zeta` by $`C \langle\zeta\rangle^{|m| - N}`
+({name}`TauCeti.exists_norm_fourier_le_of_tsupport_subset`), which is integrable on
+$`Y \times \mathbb{R}^n` for $`N > n + |m|`. Fubini's theorem exchanges the parameter integral first
+with the Fourier transform and then with the frequency integral.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (amplitudes and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (amplitudes and
   their reduction to symbols).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, (5.5)–(5.6), pp. 516–517: averaging pseudodifferential operators over a compact group.
 -/
 
@@ -162,9 +169,9 @@ variable (hbound : ∀ K : Set (CoordinateSpace n × CoordinateSpace n), IsCompa
     ‖iteratedFDerivAlong ℝ (amplitudeDirections α γ β) (a y).coefficient (x, z, ξ)‖ ≤
       C * (1 + ‖ξ‖ ^ 2) ^ ((m - β.length) / 2))
 
-/-- The coefficient integral `(x, z, ξ) ↦ ∫ a_y(x, z, ξ) dμ(y)` of a compact family of amplitudes
-of order `m`, with jets jointly continuous in the parameter and amplitude estimates independent
-of the parameter, is an amplitude of order `m`. -/
+/-- The coefficient integral $`(x, z, \xi) \mapsto \int a_y(x, z, \xi) \, d\mu(y)` of a compact
+family of amplitudes of order {lean}`m`, with jets jointly continuous in the parameter and amplitude
+estimates independent of the parameter, is an amplitude of order {lean}`m`. -/
 def integral : Amplitude n V W m where
   coefficient p := ∫ y, (a y).coefficient p ∂μ
   contDiff_coefficient := contDiff_coefficient_integral μ a hjets
@@ -195,9 +202,9 @@ theorem hasProperInputSupport_integral : (integral μ a hjets hbound).HasProperI
 
 omit [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] hjets in
 include hbound in
-/-- If the family vanishes for input positions outside a compact set `L`, the Fourier transforms
-at `ζ` of the slices `z ↦ a_y(x, z, 2πζ) (u z)` decay like `⟨ζ⟩ ^ (-r)` for some `r > n`,
-uniformly in the parameter. -/
+/-- If the family vanishes for input positions outside a compact set {lean}`L`, the Fourier
+transforms at $`\zeta` of the slices $`z \mapsto a_y(x, z, 2\pi\zeta)(u(z))` decay like
+$`\langle\zeta\rangle^{-r}` for some $`r > n`, uniformly in the parameter. -/
 private theorem exists_norm_fourier_slice_apply_le {x : CoordinateSpace n}
     {L : Set (CoordinateSpace n)} (hL : IsCompact L)
     (hLa : ∀ y, ∀ z ∉ L, ∀ ξ, (a y).coefficient (x, z, ξ) = 0) (u : 𝓢(CoordinateSpace n, V)) :
@@ -218,7 +225,7 @@ private theorem exists_norm_fourier_slice_apply_le {x : CoordinateSpace n}
       fun r ↦ by simpa using hC l r y x z ⟨mem_singleton x, hz⟩ _⟩
 
 /-- If the family vanishes for input positions outside a compact set, the parameter integral
-commutes with the Fourier transform of the slices `z ↦ a_y(x, z, 2πζ) (u z)`. -/
+commutes with the Fourier transform of the slices $`z \mapsto a_y(x, z, 2\pi\zeta)(u(z))`. -/
 private theorem fourier_integral_coefficient_slice_apply
     {x : CoordinateSpace n} {L : Set (CoordinateSpace n)} (hL : IsCompact L)
     (hLa : ∀ y, ∀ z ∉ L, ∀ ξ, (a y).coefficient (x, z, ξ) = 0) (u : 𝓢(CoordinateSpace n, V))
@@ -256,9 +263,10 @@ private theorem fourier_integral_coefficient_slice_apply
   exact (MeasureTheory.integral_smul _ _).symm
 
 include hbound hsupp in
-/-- The integrand `(ζ, y) ↦ exp(2πi ⟪ζ, x⟫) 𝓕(z ↦ a_y(x, z, 2πζ) u(z))(ζ)` of the quantizations of
-the family at `x`, as a function of the frequency and the parameter, is integrable: it is continuous
-and dominated by `C ⟨ζ⟩ ^ (-r)` with `r > n`. -/
+/-- The integrand
+$`(\zeta, y) \mapsto \exp(2\pi i \langle\zeta, x\rangle) \mathcal{F}(z \mapsto a_y(x, z, 2\pi\zeta) u(z))(\zeta)`
+of the quantizations of the family at {lean}`x`, as a function of the frequency and the parameter,
+is integrable: it is continuous and dominated by $`C \langle\zeta\rangle^{-r}` with $`r > n`. -/
 private theorem integrable_uncurry_fourier_slice (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
     Integrable (Function.uncurry fun (ζ : CoordinateSpace n) (y : Y) ↦
@@ -290,21 +298,22 @@ private theorem integrable_uncurry_fourier_slice (u : 𝓢(CoordinateSpace n, V)
   exact hC y ζ
 
 include hbound hsupp in
-/-- **The quantizations of a compact family of amplitudes are integrable in the parameter.** For a
+/-- *The quantizations of a compact family of amplitudes are integrable in the parameter.* For a
 compact family of amplitudes with jointly continuous jets, amplitude estimates independent of the
-parameter and uniform proper input support, `y ↦ Op(a_y) u (x)` is integrable, so that its integral
-is the quantization of the integrated amplitude
-(`TauCeti.Amplitude.quantizeAmplitudeValue_integral`). -/
+parameter and uniform proper input support, $`y \mapsto \operatorname{Op}(a_y) u (x)` is integrable,
+so that its integral is the quantization of the integrated amplitude
+({forward}`TauCeti.Amplitude.quantizeAmplitudeValue_integral`). -/
 theorem integrable_quantizeAmplitudeValue (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     Integrable (fun y ↦ quantizeAmplitudeValue (a y).coefficient u x) μ := by
   simpa only [quantizeAmplitudeValue_def, Function.uncurry_apply_pair] using
     (integrable_uncurry_fourier_slice μ a hjets hbound hsupp u x).integral_prod_right
 
 include hsupp in
-/-- **Quantization commutes with the integral of amplitudes.** For a compact family of amplitudes
-with jointly continuous jets, amplitude estimates independent of the parameter and uniform proper
-input support, the quantization of the integral at `x` is the integral of the quantizations:
-`Op(∫ a_y dμ(y)) u (x) = ∫ Op(a_y) u (x) dμ(y)`. -/
+/-- *Quantization commutes with the integral of amplitudes.* For a compact family of amplitudes with
+jointly continuous jets, amplitude estimates independent of the parameter and uniform proper input
+support, the quantization of the integral at {lean}`x` is the integral of the quantizations:
+$`\operatorname{Op}\left(\int a_y \, d\mu(y)\right) u(x) = \int \operatorname{Op}(a_y) u(x) \, d\mu(y)`.
+-/
 theorem quantizeAmplitudeValue_integral (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeAmplitudeValue (integral μ a hjets hbound).coefficient u x =
       ∫ y, quantizeAmplitudeValue (a y).coefficient u x ∂μ := by
@@ -325,9 +334,9 @@ theorem quantizeAmplitudeValue_integral (u : 𝓢(CoordinateSpace n, V)) (x : Co
     _ = _ := by simp only [quantizeAmplitudeValue_def]
 
 include hsupp in
-/-- **The average of amplitude quantizations is the quantization of a symbol.** Under the
-hypotheses of `TauCeti.Amplitude.quantizeAmplitudeValue_integral`, the quantization of the left
-symbol of the integrated amplitude is the integral of the quantizations of the amplitudes. -/
+/-- *The average of amplitude quantizations is the quantization of a symbol.* Under the hypotheses
+of {name}`TauCeti.Amplitude.quantizeAmplitudeValue_integral`, the quantization of the left symbol of
+the integrated amplitude is the integral of the quantizations of the amplitudes. -/
 theorem quantizeSchwartzValue_leftSymbol_integral [CompleteSpace V] (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
     quantizeSchwartzValue ((integral μ a hjets hbound).leftSymbol
@@ -344,7 +353,7 @@ end Amplitude
 namespace HomogeneousSymbol
 
 omit [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] in
-/-- The cut-off terms `χ(ξ) t_y(x, z, ξ)` of a family of homogeneous terms with jets jointly
+/-- The cut-off terms $`\chi(\xi) t_y(x, z, \xi)` of a family of homogeneous terms with jets jointly
 continuous away from the zero frequency have jointly continuous jets. -/
 theorem continuous_iteratedFDeriv_cutoffAmplitude {m' : ℝ}
     (t : Y → HomogeneousSymbol (CoordinateSpace n × CoordinateSpace n) (CoordinateSpace n) V W m')
@@ -393,7 +402,8 @@ variable (a : Y → ClassicalAmplitude n V W m)
 
 omit [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] in
 include hjets htjets in
-/-- The remainders of the family after `N` terms, for any cutoff, have jointly continuous jets. -/
+/-- The remainders of the family after {lean}`N` terms, for any cutoff, have jointly continuous
+jets. -/
 theorem continuous_iteratedFDeriv_remainder (χ : FrequencyCutoff (CoordinateSpace n))
     (N k : ℕ) :
     Continuous (fun p : Y × (CoordinateSpace n × CoordinateSpace n × CoordinateSpace n) ↦
@@ -422,7 +432,7 @@ theorem continuous_iteratedFDeriv_remainder (χ : FrequencyCutoff (CoordinateSpa
 omit [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] in
 include hbound in
 /-- Parameter-uniform estimates on the remainders give the parameter-uniform estimates of
-`TauCeti.Amplitude.integral` for the full amplitudes: the remainder after no terms is the full
+{name}`TauCeti.Amplitude.integral` for the full amplitudes: the remainder after no terms is the full
 amplitude. -/
 theorem exists_uniform_bound_toAmplitude_of_remainder
     (K : Set (CoordinateSpace n × CoordinateSpace n)) (hK : IsCompact K) (α γ β : List (Fin n)) :
@@ -454,11 +464,11 @@ private theorem integral_coefficient_remainder (χ : FrequencyCutoff (Coordinate
   simp only [coefficient_cutoffAmplitude, HomogeneousSymbol.coefficient_integral,
     MeasureTheory.integral_smul]
 
-/-- **Integration preserves classical amplitudes.** The integral of a compact family of classical
-amplitudes of order `m` is classical of order `m`, with homogeneous terms the integrals of the
-homogeneous terms. The full amplitudes must have jointly continuous jets, the homogeneous terms
-jointly continuous jets away from the zero frequency, and the remainders after `N` terms, for
-some frequency cutoff, amplitude estimates independent of the parameter for every `N`. -/
+/-- *Integration preserves classical amplitudes.* The integral of a compact family of classical
+amplitudes of order {lean}`m` is classical of order {lean}`m`, with homogeneous terms the integrals
+of the homogeneous terms. The full amplitudes must have jointly continuous jets, the homogeneous
+terms jointly continuous jets away from the zero frequency, and the remainders after $`N` terms, for
+some frequency cutoff, amplitude estimates independent of the parameter for every $`N`. -/
 def integral : ClassicalAmplitude n V W m where
   toAmplitude := Amplitude.integral μ (fun y ↦ (a y).toAmplitude) hjets
     (exists_uniform_bound_toAmplitude_of_remainder a hbound)
@@ -487,7 +497,7 @@ theorem term_integral (j : ℕ) :
       HomogeneousSymbol.integral μ (fun y ↦ (a y).term j) (htjets j) :=
   (rfl)
 
-/-- The remainder of the integral of classical amplitudes after `N` terms, for any frequency
+/-- The remainder of the integral of classical amplitudes after {lean}`N` terms, for any frequency
 cutoff, is the integral of the remainders. -/
 theorem coefficient_remainder_integral (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ)
     (p : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n) :
@@ -496,7 +506,7 @@ theorem coefficient_remainder_integral (χ : FrequencyCutoff (CoordinateSpace n)
   rw [coefficient_remainder, integral_coefficient_remainder μ a hjets htjets]
   simp
 
-/-- The remainder of the integral of classical amplitudes after `N` terms, for any frequency
+/-- The remainder of the integral of classical amplitudes after {lean}`N` terms, for any frequency
 cutoff, is the amplitude integral of the remainders, given parameter-uniform estimates on them. -/
 theorem remainder_integral (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ)
     (hb : ∀ K : Set (CoordinateSpace n × CoordinateSpace n), IsCompact K →
@@ -521,18 +531,18 @@ theorem hasProperInputSupport_integral :
     (exists_uniform_bound_toAmplitude_of_remainder a hbound) hsupp
 
 include hjets hbound hsupp in
-/-- The quantizations `y ↦ Op(a_y) u (x)` of a compact family of classical amplitudes as in
-`TauCeti.ClassicalAmplitude.integral`, with uniform proper input support, are integrable in the
-parameter. -/
+/-- The quantizations $`y \mapsto \operatorname{Op}(a_y) u (x)` of a compact family of classical
+amplitudes as in {name}`TauCeti.ClassicalAmplitude.integral`, with uniform proper input support, are
+integrable in the parameter. -/
 theorem integrable_quantizeAmplitudeValue (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     Integrable (fun y ↦ quantizeAmplitudeValue (a y).toAmplitude.coefficient u x) μ :=
   Amplitude.integrable_quantizeAmplitudeValue μ (fun y ↦ (a y).toAmplitude) hjets
     (exists_uniform_bound_toAmplitude_of_remainder a hbound) hsupp u x
 
 include hsupp in
-/-- **The average of classical amplitude quantizations is the quantization of a classical
-symbol.** For a compact family of classical amplitudes as in
-`TauCeti.ClassicalAmplitude.integral` with uniform proper input support, the classical left
+/-- *The average of classical amplitude quantizations is the quantization of a classical
+symbol.* For a compact family of classical amplitudes as in
+{name}`TauCeti.ClassicalAmplitude.integral` with uniform proper input support, the classical left
 symbol of the integrated amplitude quantizes to the integral of the quantizations of the
 amplitudes. -/
 theorem quantizeSchwartzValue_leftSymbol_integral [CompleteSpace V] [CompleteSpace W]
@@ -545,7 +555,7 @@ theorem quantizeSchwartzValue_leftSymbol_integral [CompleteSpace V] [CompleteSpa
     (exists_uniform_bound_toAmplitude_of_remainder a hbound) hsupp u x
 
 /-- The principal symbol of the left symbol of the integral of classical amplitudes is the
-integral of the restrictions `c_{y,m}(x, x, ξ)` of the leading terms to the diagonal. -/
+integral of the restrictions $`c_{y,m}(x, x, \xi)` of the leading terms to the diagonal. -/
 theorem coefficient_principal_leftSymbol_integral [CompleteSpace W]
     (h : (integral μ a hjets htjets hbound).toAmplitude.HasProperInputSupport)
     (x ξ : CoordinateSpace n) :

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Polynomial.Monic.Normalization
 public import TauCeti.Analysis.Analytic.FiniteFamily
 import Mathlib.Analysis.Analytic.Constructions
 
+set_option doc.verso true
+
 /-!
 # Descending analytic roots of integral normalizations
 
@@ -27,7 +29,7 @@ including preparation of formal reflections whose degree exceeds that of the ori
 
 ## References
 
-S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
+S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
 Springer (1998), Sections 2–3 (monic preparation and analytic delineability).
 -/
 

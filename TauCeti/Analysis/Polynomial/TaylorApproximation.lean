@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Calculus.Taylor.Basic
 public import TauCeti.RingTheory.Polynomial.DegreeLT
 
+set_option doc.verso true
+
 /-!
 # Polynomial approximation by Taylor's theorem
 
-A function of class `C^(m + 1)` admits a degree-at-most-`m` polynomial approximation on
+A function of class $`C^{m + 1}` admits a degree-at-most-$`m` polynomial approximation on
 a closed interval, with uniform error controlled by the integral of the norm of its
-`(m + 1)`st derivative.
+$`(m + 1)`st derivative.
 -/
 
 public section
@@ -22,9 +24,9 @@ open Set MeasureTheory Polynomial
 
 namespace TauCeti
 
-/-- A real function of class `C^(m+1)` admits a polynomial approximation of degree at most
-`m` on `[a, b]`. The uniform error is bounded by `(b - a)^m / m!` times the integral of
-the absolute value of its `(m + 1)`st derivative. -/
+/-- A real function of class $`C^{m+1}` admits a polynomial approximation of degree at most
+{lean}`m` on $`[a, b]`. The uniform error is bounded by $`(b - a)^m / m!` times the integral of
+the absolute value of its $`(m + 1)`st derivative. -/
 theorem exists_polynomial_norm_sub_eval_le_integral_iteratedDeriv {m : ℕ} {u : ℝ → ℝ}
     (hu : ContDiff ℝ (m + 1 : ℕ) u) {a b : ℝ} (hab : a ≤ b) :
     ∃ p : degreeLT ℝ (m + 1), ∀ x ∈ Icc a b,

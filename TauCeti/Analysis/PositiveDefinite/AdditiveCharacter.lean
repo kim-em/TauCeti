@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.PositiveDefinite.AddGroup
 public import Mathlib.Topology.Algebra.PontryaginDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pontryagin characters are positive-definite atoms
 
-A continuous character of a topological abelian group becomes a continuous function on the
-additive group after transporting `G` to `Multiplicative G`. This file proves that every such
-character is a continuous subtraction-positive-definite function. The character-level fact is
-an atomic input for Fourier analysis on locally compact abelian groups; it does not assert a
+A continuous character of a topological abelian group becomes a continuous function on the additive
+group after transporting $`G` to {forward_lean}`Multiplicative G`. This file proves that every such
+character is a continuous subtraction-positive-definite function. The character-level fact is an
+atomic input for Fourier analysis on locally compact abelian groups; it does not assert a
 measure-representation or Pontryagin-duality theorem.
 
 ## Main declarations
 
-* `PontryaginDual.isPositiveDefiniteSub`: a continuous Pontryagin character is a
+* {forward}`PontryaginDual.isPositiveDefiniteSub`: a continuous Pontryagin character is a
   continuous positive-definite function in the additive subtraction form.
 -/
 
@@ -34,8 +37,8 @@ open TauCeti
 
 variable {G : Type*} [AddCommGroup G] [TopologicalSpace G]
 
-/-- Precomposing a Pontryagin character with `Multiplicative.ofAdd` gives a continuous function in
-subtraction-positive-definite form. -/
+/-- Precomposing a Pontryagin character with {name}`Multiplicative.ofAdd` gives a continuous
+function in subtraction-positive-definite form. -/
 theorem isPositiveDefiniteSub
     (χ : PontryaginDual (Multiplicative G)) :
     Continuous (fun g : G => (χ (Multiplicative.ofAdd g) : ℂ)) ∧

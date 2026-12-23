@@ -11,32 +11,36 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic coefficient sup-norm estimates
 
 This file collects elementary properties and product estimates for Mathlib's coefficient sup norm
-`Polynomial.supNorm`:
+{name}`Polynomial.supNorm`:
 
-* Coefficientwise characterization (`Polynomial.supNorm_le_iff`) and identification with
-  `Polynomial.gaussNorm v 1` for any function `v` agreeing with the norm
-  (`Polynomial.supNorm_eq_gaussNorm`).
-* Invariance under norm-preserving coefficient maps (`Polynomial.supNorm_map`) and polynomial
-  reversal (`Polynomial.supNorm_reverse`), and scaling under constant multiplication when the
-  coefficient norm is multiplicative (`Polynomial.supNorm_mul_C`).
-* Lower bounds: `1 ≤ q.supNorm` for monic polynomials (`Polynomial.Monic.one_le_supNorm`) and
-  for nonzero integer polynomials (`Polynomial.one_le_supNorm_of_ne_zero_int`).
-* Product bounds: each coefficient of a finite product is bounded by its binomial weight in the
-  sum of the degrees times the product of the coefficient sup norms
-  (`Polynomial.norm_coeff_prod_le_choose_mul_prod_supNorm`), yielding the middle-binomial bound
-  (`Polynomial.supNorm_prod_le_choose_mul_prod_supNorm`) and, without zero divisors, the factor
-  `2 ^ d` where `d` is the degree of the product
-  (`Polynomial.supNorm_prod_le_two_pow_mul_prod_supNorm`). These include zero factors and empty
-  products.
+* Coefficientwise characterization ({forward}`Polynomial.supNorm_le_iff`) and identification with
+  $`\operatorname{gaussNorm}(v, 1)` for any function $`v` agreeing with the norm
+  ({forward}`Polynomial.supNorm_eq_gaussNorm`).
+* Invariance under norm-preserving coefficient maps ({forward}`Polynomial.supNorm_map`) and
+  polynomial reversal ({forward}`Polynomial.supNorm_reverse`), and scaling under constant
+  multiplication when the coefficient norm is multiplicative ({forward}`Polynomial.supNorm_mul_C`).
+* Lower bounds: $`1 \le \operatorname{supNorm}(q)` for monic polynomials
+  ({forward}`Polynomial.Monic.one_le_supNorm`) and for nonzero integer polynomials
+  ({forward}`Polynomial.one_le_supNorm_of_ne_zero_int`).
+* Product bounds: each coefficient of a finite product is bounded by its binomial weight in the sum
+  of the degrees times the product of the coefficient sup norms
+  ({forward}`Polynomial.norm_coeff_prod_le_choose_mul_prod_supNorm`), yielding the middle-binomial
+  bound ({forward}`Polynomial.supNorm_prod_le_choose_mul_prod_supNorm`) and, without zero divisors,
+  the factor $`2^d` where $`d` is the degree of the product
+  ({forward}`Polynomial.supNorm_prod_le_two_pow_mul_prod_supNorm`). These include zero factors and
+  empty products.
 
 ## References
 
-* Xiaorun Wu, *Diophantine geometry, week 08: arithmetic heights* (2023), Lemma 3.6.
+* Xiaorun Wu, _Diophantine geometry, week 08: arithmetic heights_ (2023), Lemma 3.6.
 -/
 
 public section
@@ -49,14 +53,16 @@ section Basic
 
 variable {R : Type*} [SeminormedRing R]
 
-/-- `p.supNorm ≤ η` if and only if every coefficient of `p` has norm at most `η`. -/
+/-- {lean}`p.supNorm ≤ η` if and only if every coefficient of {lean}`p` has norm at most {lean}`η`.
+-/
 theorem supNorm_le_iff {p : R[X]} {η : ℝ} :
     p.supNorm ≤ η ↔ ∀ i : ℕ, ‖p.coeff i‖ ≤ η := by
   refine ⟨fun h i ↦ (p.le_supNorm i).trans h, fun h ↦ ?_⟩
   obtain ⟨i, hi⟩ := p.exists_eq_supNorm
   exact hi.trans_le (h i)
 
-/-- If `v : R → ℝ` agrees with the norm on `R`, then `p.supNorm` equals `p.gaussNorm v 1`. -/
+/-- If $`v : R \to \mathbb{R}` agrees with the norm on {lean}`R`, then {lean}`p.supNorm` equals
+{lean}`p.gaussNorm v 1`. -/
 theorem supNorm_eq_gaussNorm {F : Type*} [FunLike F R ℝ] (v : F)
     (hv : ∀ x : R, v x = ‖x‖) (p : R[X]) : p.supNorm = p.gaussNorm v 1 := by
   rw [supNorm_def', gaussNorm]
@@ -94,12 +100,12 @@ end Basic
 
 /-! ### Lower bounds -/
 
-/-- Every monic polynomial over a seminormed ring with `‖1‖ = 1` has `1 ≤ q.supNorm`. -/
+/-- Every monic polynomial over a seminormed ring with $`\|1\| = 1` has {lean}`1 ≤ q.supNorm`. -/
 theorem Monic.one_le_supNorm {R : Type*} [SeminormedRing R] [NormOneClass R] {q : R[X]}
     (hq : q.Monic) : 1 ≤ q.supNorm := by
   simpa [hq.coeff_natDegree] using q.le_supNorm q.natDegree
 
-/-- A nonzero integer polynomial has coefficient sup norm at least `1`. -/
+/-- A nonzero integer polynomial has coefficient sup norm at least $`1`. -/
 theorem one_le_supNorm_of_ne_zero_int {p : ℤ[X]} (hp : p ≠ 0) : 1 ≤ p.supNorm := by
   have hlc : (1 : ℝ) ≤ ‖p.leadingCoeff‖ := by
     rw [Int.norm_eq_abs, ← Int.cast_abs]
@@ -155,8 +161,8 @@ theorem supNorm_prod_le_choose_mul_prod_supNorm (s : Finset ι) (f : ι → R[X]
       (Finset.prod_nonneg fun i _ ↦ (f i).supNorm_nonneg)
 
 /-- The coefficient sup norm of a product of polynomials over a seminormed commutative ring with
-`‖1‖ = 1` and no zero divisors is at most `2 ^ d` times the product of the coefficient sup norms,
-where `d` is the degree of the product. -/
+$`\|1\| = 1` and no zero divisors is at most $`2^d` times the product of the coefficient sup norms,
+where $`d` is the degree of the product. -/
 theorem supNorm_prod_le_two_pow_mul_prod_supNorm [NoZeroDivisors R]
     (s : Finset ι) (f : ι → R[X]) :
     (∏ i ∈ s, f i).supNorm ≤

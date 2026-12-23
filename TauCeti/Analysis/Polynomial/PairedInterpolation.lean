@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Analysis.Polynomial.HermiteInterpolation
 
+set_option doc.verso true
+
 /-!
 # Integrality from paired evaluations
 
-On a Weierstrass curve, a polynomial function in normal form is `P(x) + y * Q(x)`.
-Evaluating it at two points with the same `x` and with `y`-coordinates differing by a
+On a Weierstrass curve, a polynomial function in normal form is $`P(x) + y \cdot Q(x)`.
+Evaluating it at two points with the same $`x` and with $`y`-coordinates differing by a
 unit recovers the values of both polynomials without dividing by the residue characteristic.
-Enough such pairs with distinct `x`-reductions detect integrality of all the coefficients.
+Enough such pairs with distinct $`x`-reductions detect integrality of all the coefficients.
 
-This is the interpolation argument of `New.CMLattice.norm_coeff_le_one_of_hasIntegralValues`
-in [`Lib/CM/Integrality/IntegralSections.lean` of grh-lean][short-proof]. The coefficient
-estimate uses `Polynomial.norm_coeff_le_of_norm_eval_hasseDeriv_mul_pow_le` with all
+This is the interpolation argument of
+[New.CMLattice.norm\_coeff\_le\_one\_of\_hasIntegralValues][IntegralSections-395] in the file
+Lib/CM/Integrality/IntegralSections.lean of [grh-lean][short-proof]. The coefficient
+estimate uses {name}`Polynomial.norm_coeff_le_of_norm_eval_hasseDeriv_mul_pow_le` with all
 multiplicities one.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean
+[IntegralSections-395]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean#L395
 -/
 
 public section
@@ -29,10 +33,10 @@ open scoped NNReal
 
 namespace Polynomial
 
-/-- Coefficients of `P` and `Q` are bounded by `B` exactly when the paired samples of
-`P(x) + y * Q(x)` are bounded by `B`, provided there are more nodes than either degree.
-All coordinates are in the closed unit ball, different `x`-nodes have unit differences,
-and the two `y`-coordinates above each node have unit difference. -/
+/-- Coefficients of {lean}`P` and {lean}`Q` are bounded by {lean}`B` exactly when the paired samples
+of $`P(x) + y \cdot Q(x)` are bounded by {lean}`B`, provided there are more nodes than either
+degree. All coordinates are in the closed unit ball, different {lean}`x`-nodes have unit
+differences, and the two {lean}`y`-coordinates above each node have unit difference. -/
 theorem forall_norm_coeff_le_iff_norm_paired_eval_le {K ι : Type*} [NormedField K]
     [IsUltrametricDist K] [Fintype ι] (P Q : K[X]) {x y z : ι → K}
     (hP : P.degree < Fintype.card ι) (hQ : Q.degree < Fintype.card ι)

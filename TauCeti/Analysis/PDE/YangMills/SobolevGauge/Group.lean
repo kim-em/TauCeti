@@ -10,50 +10,63 @@ public import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Topology.Algebra.Module.Star
 import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products and inverses of Sobolev maps into a closed subgroup of `U(n)`
+# Products and inverses of Sobolev maps into a closed subgroup of $`U(n)`
 
-Let `G` be a closed subgroup of the unitary group `U(n)`. Elements of the Sobolev classes
-`G^{k,p}(Ω)` and `G^{k,p}_loc(Ω)` (`ClosedSubgroup.MemWkp`, `ClosedSubgroup.MemWkpLoc`) take values
-in `G` only almost everywhere, and at the critical exponent they need not be continuous. This file
-shows that the group operations of `G` act on them, and computes the weak derivatives of products
-and inverses.
+Let $`G` be a closed subgroup of the unitary group $`U(n)`. Elements of the Sobolev classes
+$`G^{k,p}(\Omega)` and $`G^{k,p}_{\mathrm{loc}}(\Omega)` ({name}`ClosedSubgroup.MemWkp`,
+{name}`ClosedSubgroup.MemWkpLoc`) take values in $`G` only almost everywhere, and at the critical
+exponent they need not be continuous. This file shows that the group operations of $`G` act on them,
+and computes the weak derivatives of products and inverses.
 
-* Inversion `O ↦ O⁻¹` preserves `G^{k,p}` and `G^{k,p}_loc` for every `k` and `p`
-  (`ClosedSubgroup.MemWkp.inv`, `ClosedSubgroup.MemWkpLoc.inv`). Almost everywhere `O⁻¹` is the
-  conjugate transpose `Oᴴ`, and the conjugate transpose is a real-linear isometry of the matrices.
-* For `p > 1` the pointwise product preserves `G^{1,p}` and `G^{1,p}_loc`
-  (`ClosedSubgroup.MemWkp.mul`, `ClosedSubgroup.MemWkpLoc.mul`).
-* For `p > 1`, the weak derivatives of products and inverses of elements of `G^{1,p}_loc`, and so
-  of `G^{k,p}_loc` for every `k ≥ 1`, are given by the Leibniz rule `∂ᵥ(O₁O₂) = (∂ᵥO₁)O₂ + O₁∂ᵥO₂`
-  (`ClosedSubgroup.MemWkpLoc.hasWeakFDerivOn_mul`) and by `∂ᵥ(O⁻¹) = -O⁻¹(∂ᵥO)O⁻¹`
-  (`ClosedSubgroup.MemWkpLoc.hasWeakFDerivOn_inv`).
-* Consequently the right Maurer–Cartan forms `O;v = (∂ᵥO)O⁻¹`, formed with weak derivatives,
-  satisfy almost everywhere the identities `(O₁O₂);v = O₁;v + Ad(O₁)(O₂;v)`
-  (`ClosedSubgroup.MemWkpLoc.ae_rightMaurerCartan_mul`) and `(O⁻¹);v = -Ad(O⁻¹)(O;v)`
-  (`ClosedSubgroup.MemWkpLoc.ae_rightMaurerCartan_inv`), the Sobolev counterparts of
-  `TauCeti.rightMaurerCartan_mul` and `TauCeti.rightMaurerCartan_ringInverse` for smooth maps.
+* Inversion $`O \mapsto O^{-1}` preserves $`G^{k,p}` and $`G^{k,p}_{\mathrm{loc}}` for every $`k`
+  and $`p` ({forward}`ClosedSubgroup.MemWkp.inv`, {forward}`ClosedSubgroup.MemWkpLoc.inv`). Almost
+  everywhere $`O^{-1}` is the conjugate transpose $`O^{\mathsf{H}}`, and the conjugate transpose is
+  a real-linear isometry of the matrices.
+* For $`p > 1` the pointwise product preserves $`G^{1,p}` and $`G^{1,p}_{\mathrm{loc}}`
+  ({forward}`ClosedSubgroup.MemWkp.mul`, {forward}`ClosedSubgroup.MemWkpLoc.mul`).
+* For $`p > 1`, the weak derivatives of products and inverses of elements of
+  $`G^{1,p}_{\mathrm{loc}}`, and so of $`G^{k,p}_{\mathrm{loc}}` for every $`k \ge 1`, are given by
+  the Leibniz rule $`\partial_v(O_1 O_2) = (\partial_v O_1) O_2 + O_1 \partial_v O_2`
+  ({forward}`ClosedSubgroup.MemWkpLoc.hasWeakFDerivOn_mul`) and by
+  $`\partial_v(O^{-1}) = -O^{-1} (\partial_v O) O^{-1}`
+  ({forward}`ClosedSubgroup.MemWkpLoc.hasWeakFDerivOn_inv`).
+* Consequently the right Maurer–Cartan forms $`O;v = (\partial_v O) O^{-1}`, formed with weak
+  derivatives, satisfy almost everywhere the identities
+  $`(O_1 O_2);v = O_1;v + \operatorname{Ad}(O_1)(O_2;v)`
+  ({forward}`ClosedSubgroup.MemWkpLoc.ae_rightMaurerCartan_mul`) and
+  $`(O^{-1});v = -\operatorname{Ad}(O^{-1})(O;v)`
+  ({forward}`ClosedSubgroup.MemWkpLoc.ae_rightMaurerCartan_inv`), the Sobolev counterparts of
+  {name (scope := "TauCeti.Analysis.PDE.YangMills.GaugeIdentities")}`TauCeti.rightMaurerCartan_mul`
+  and
+  {name (scope := "TauCeti.Analysis.PDE.YangMills.GaugeIdentities")}`TauCeti.rightMaurerCartan_ringInverse`
+  for smooth maps.
 
 The only property of the values used is that they are unitary, hence bounded, so that the
 Leibniz rule for weak derivatives applies with a bounded factor
-(`TauCeti.HasWeakFDerivOn.bilin_of_memLp_top`); that rule asks for derivatives in `Lᵖ` with
-`p > 1`, which covers the critical exponents `p = d / k`, `1 ≤ k < d`. At order one the two
-terms of the Leibniz rule are products of an `Lᵖ` derivative and a bounded factor, so the product
-stays in `G^{1,p}`. At orders `k ≥ 2` the Leibniz rule produces products of intermediate
-derivatives of both factors, and membership of the product in `G^{k,p}` at the critical exponent
-`p = d / k` rests on the Sobolev embeddings of these derivatives; this file treats the product at
+({name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp_top`); that rule asks for derivatives in $`L^p` with
+$`p > 1`, which covers the critical exponents $`p = d / k`, $`1 \le k < d`. At order one the two
+terms of the Leibniz rule are products of an $`L^p` derivative and a bounded factor, so the product
+stays in $`G^{1,p}`. At orders $`k \ge 2` the Leibniz rule produces products of intermediate
+derivatives of both factors, and membership of the product in $`G^{k,p}` at the critical exponent
+$`p = d / k` rests on the Sobolev embeddings of these derivatives; this file treats the product at
 order one.
 
 ## Main declarations
 
-* `ClosedSubgroup.MemWkp.inv`, `ClosedSubgroup.MemWkpLoc.inv`: inverses.
-* `ClosedSubgroup.MemWkp.mul`, `ClosedSubgroup.MemWkpLoc.mul`: products at order one.
-* `ClosedSubgroup.MemWkpLoc.hasWeakFDerivOn_mul`, `ClosedSubgroup.MemWkpLoc.hasWeakFDerivOn_inv`:
-  the weak derivatives of products and inverses.
-* `ClosedSubgroup.MemWkpLoc.ae_rightMaurerCartan_mul`,
-  `ClosedSubgroup.MemWkpLoc.ae_rightMaurerCartan_inv`: the right Maurer–Cartan identities almost
-  everywhere.
+* {forward}`ClosedSubgroup.MemWkp.inv`, {forward}`ClosedSubgroup.MemWkpLoc.inv`: inverses.
+* {forward}`ClosedSubgroup.MemWkp.mul`, {forward}`ClosedSubgroup.MemWkpLoc.mul`: products at order
+  one.
+* {forward}`ClosedSubgroup.MemWkpLoc.hasWeakFDerivOn_mul`,
+  {forward}`ClosedSubgroup.MemWkpLoc.hasWeakFDerivOn_inv`: the weak derivatives of products and
+  inverses.
+* {forward}`ClosedSubgroup.MemWkpLoc.ae_rightMaurerCartan_mul`,
+  {forward}`ClosedSubgroup.MemWkpLoc.ae_rightMaurerCartan_inv`: the right Maurer–Cartan identities
+  almost everywhere.
 
 ## References
 
@@ -79,16 +92,16 @@ variable {n 𝕜 E : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜] [NormedAdd
 /-! ### Inverses -/
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The product of two maps with values in `G` almost everywhere has values in `G` almost
-everywhere. -/
+/-- The product of two maps with values in {lean}`G` almost everywhere has values in {lean}`G`
+almost everywhere. -/
 private theorem ae_mul_mem_image {ν : Measure E}
     (h₁ : ∀ᵐ x ∂ν, O₁ x ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G)
     (h₂ : ∀ᵐ x ∂ν, O₂ x ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
     ∀ᵐ x ∂ν, (O₁ * O₂) x ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G := by
   filter_upwards [h₁, h₂] with x using mul_mem_image_coe_matrix
 
-/-- The inverse of an element of `G^{k,p}_loc(Ω)` agrees almost everywhere on `Ω` with its
-conjugate transpose. -/
+/-- The inverse of an element of $`G^{k,p}_{\mathrm{loc}}(\Omega)` agrees almost everywhere on
+{lean}`Ω` with its conjugate transpose. -/
 private theorem MemWkpLoc.inv_ae_eq_star (h : G.MemWkpLoc k p Ω O μ) :
     (fun x => star (O x)) =ᵐ[μ.restrict Ω] O⁻¹ :=
   h.ae_mem.mono fun _ ⟨g, _, hg⟩ => by
@@ -98,14 +111,15 @@ section Inv
 
 variable [OpensMeasurableSpace E]
 
-/-- **Inverses in `G^{k,p}`.** If `O ∈ G^{k,p}(Ω)`, then `O⁻¹ ∈ G^{k,p}(Ω)`. -/
+/-- *Inverses in $`G^{k,p}`.* If $`O \in G^{k,p}(\Omega)`, then $`O^{-1} \in G^{k,p}(\Omega)`. -/
 theorem MemWkp.inv (h : G.MemWkp k p Ω O μ) : G.MemWkp k p Ω O⁻¹ μ :=
   memWkp_iff.2 ⟨(h.memWkp.clm_comp
       (starL' ℝ : Matrix n n 𝕜 ≃L[ℝ] Matrix n n 𝕜).toContinuousLinearMap).congr_ae
       h.memWkpLoc.inv_ae_eq_star,
     h.ae_mem.mono fun _ => inv_mem_image_coe_matrix⟩
 
-/-- **Inverses in `G^{k,p}_loc`.** If `O ∈ G^{k,p}_loc(Ω)`, then `O⁻¹ ∈ G^{k,p}_loc(Ω)`. -/
+/-- *Inverses in $`G^{k,p}_{\mathrm{loc}}`.* If $`O \in G^{k,p}_{\mathrm{loc}}(\Omega)`, then
+$`O^{-1} \in G^{k,p}_{\mathrm{loc}}(\Omega)`. -/
 theorem MemWkpLoc.inv (h : G.MemWkpLoc k p Ω O μ) : G.MemWkpLoc k p Ω O⁻¹ μ :=
   memWkpLoc_iff.2 ⟨fun _ hW hWΩ => (h.memWkp_of_isCompact_closure hW hWΩ).inv.memWkp,
     h.ae_mem.mono fun _ => inv_mem_image_coe_matrix⟩
@@ -123,9 +137,10 @@ section WeakDeriv
 -- equal to it but not reducibly so.
 variable [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure]
 
-/-- **The Leibniz rule in `G^{1,p}_loc`.** For `p > 1`, if `O₁, O₂ ∈ G^{1,p}_loc(Ω)` have weak
-derivatives `D₁` and `D₂`, then `O₁ O₂` has weak derivative `v ↦ (D₁ v) O₂ + O₁ (D₂ v)` on `Ω`.
-This applies to `G^{k,p}_loc(Ω) ⊆ G^{1,p}_loc(Ω)` for every `k ≥ 1`. -/
+/-- *The Leibniz rule in $`G^{1,p}_{\mathrm{loc}}`.* For $`p > 1`, if
+$`O_1, O_2 \in G^{1,p}_{\mathrm{loc}}(\Omega)` have weak derivatives {lean}`D₁` and {lean}`D₂`, then
+$`O_1 O_2` has weak derivative $`v \mapsto D_1(v) O_2 + O_1 D_2(v)` on {lean}`Ω`. This applies to
+$`G^{k,p}_{\mathrm{loc}}(\Omega) \subseteq G^{1,p}_{\mathrm{loc}}(\Omega)` for every $`k \ge 1`. -/
 theorem MemWkpLoc.hasWeakFDerivOn_mul (h₁ : G.MemWkpLoc 1 p Ω O₁ μ) (h₂ : G.MemWkpLoc 1 p Ω O₂ μ)
     (hp : 1 < p) {D₁ D₂} (hD₁ : TauCeti.HasWeakFDerivOn μ Ω O₁ D₁)
     (hD₂ : TauCeti.HasWeakFDerivOn μ Ω O₂ D₂) :
@@ -144,8 +159,9 @@ theorem MemWkpLoc.hasWeakFDerivOn_mul (h₁ : G.MemWkpLoc 1 p Ω O₁ μ) (h₂ 
     (fun _ hK hKΩ => TauCeti.memLpLoc_iff.1
       ((h₂.memW1pLoc le_rfl).memLpLoc_of_hasWeakFDerivOn hD₂) _ hKΩ hK)
 
-/-- **The weak derivative of the inverse in `G^{1,p}_loc`.** For `p > 1`, if `O ∈ G^{1,p}_loc(Ω)`
-has weak derivative `D`, then `O⁻¹` has weak derivative `v ↦ -O⁻¹ (D v) O⁻¹` on `Ω`. -/
+/-- *The weak derivative of the inverse in $`G^{1,p}_{\mathrm{loc}}`.* For $`p > 1`, if
+$`O \in G^{1,p}_{\mathrm{loc}}(\Omega)` has weak derivative {lean}`D`, then $`O^{-1}` has weak
+derivative $`v \mapsto -O^{-1} D(v) O^{-1}` on {lean}`Ω`. -/
 theorem MemWkpLoc.hasWeakFDerivOn_inv (h : G.MemWkpLoc 1 p Ω O μ) (hp : 1 < p)
     {D} (hD : TauCeti.HasWeakFDerivOn μ Ω O D) :
     TauCeti.HasWeakFDerivOn μ Ω O⁻¹ fun x =>
@@ -167,11 +183,11 @@ theorem MemWkpLoc.hasWeakFDerivOn_inv (h : G.MemWkpLoc 1 p Ω O μ) (hp : 1 < p)
     eq_neg_of_add_eq_zero_right hv]
   simp only [neg_apply, comp_apply, mulLeftRight_apply, Matrix.mul_neg, Matrix.mul_assoc]
 
-/-- **The Maurer–Cartan form of a product, almost everywhere.** For `p > 1`, let
-`O₁, O₂ ∈ G^{1,p}_loc(Ω)` have weak derivatives `D₁`, `D₂`, and let `D` be a weak derivative of
-`O₁ O₂`. Then the right Maurer–Cartan forms satisfy `(O₁O₂);v = O₁;v + Ad(O₁)(O₂;v)` almost
-everywhere on `Ω`, that is,
-`(D v) (O₁ O₂)⁻¹ = (D₁ v) O₁⁻¹ + O₁ ((D₂ v) O₂⁻¹) O₁⁻¹`. -/
+/-- *The Maurer–Cartan form of a product, almost everywhere.* For $`p > 1`, let
+$`O_1, O_2 \in G^{1,p}_{\mathrm{loc}}(\Omega)` have weak derivatives {lean}`D₁`, {lean}`D₂`, and let
+{lean}`D` be a weak derivative of $`O_1 O_2`. Then the right Maurer–Cartan forms satisfy
+$`(O_1 O_2);v = O_1;v + \operatorname{Ad}(O_1)(O_2;v)` almost everywhere on {lean}`Ω`, that is,
+$`(D v) (O_1 O_2)^{-1} = (D_1 v) O_1^{-1} + O_1 ((D_2 v) O_2^{-1}) O_1^{-1}`. -/
 theorem MemWkpLoc.ae_rightMaurerCartan_mul (h₁ : G.MemWkpLoc 1 p Ω O₁ μ)
     (h₂ : G.MemWkpLoc 1 p Ω O₂ μ) (hp : 1 < p) {D₁ D₂ D}
     (hD₁ : TauCeti.HasWeakFDerivOn μ Ω O₁ D₁) (hD₂ : TauCeti.HasWeakFDerivOn μ Ω O₂ D₂)
@@ -184,10 +200,11 @@ theorem MemWkpLoc.ae_rightMaurerCartan_mul (h₁ : G.MemWkpLoc 1 p Ω O₁ μ)
     Matrix.mul_inv_rev, Matrix.add_mul, Matrix.mul_assoc,
     Matrix.mul_nonsing_inv_cancel_left _ _ (isUnit_det_of_mem_image_coe_matrix hO₂)]
 
-/-- **The Maurer–Cartan form of the inverse, almost everywhere.** For `p > 1`, let
-`O ∈ G^{1,p}_loc(Ω)` have weak derivative `D`, and let `D'` be a weak derivative of `O⁻¹`. Then the
-right Maurer–Cartan forms satisfy `(O⁻¹);v = -Ad(O⁻¹)(O;v)` almost everywhere on `Ω`, that is,
-`(D' v) (O⁻¹)⁻¹ = -O⁻¹ ((D v) O⁻¹) O`. -/
+/-- *The Maurer–Cartan form of the inverse, almost everywhere.* For $`p > 1`, let
+$`O \in G^{1,p}_{\mathrm{loc}}(\Omega)` have weak derivative {lean}`D`, and let {lean}`D'` be a weak
+derivative of $`O^{-1}`. Then the right Maurer–Cartan forms satisfy
+$`(O^{-1});v = -\operatorname{Ad}(O^{-1})(O;v)` almost everywhere on {lean}`Ω`, that is,
+$`(D' v) (O^{-1})^{-1} = -O^{-1} ((D v) O^{-1}) O`. -/
 theorem MemWkpLoc.ae_rightMaurerCartan_inv (h : G.MemWkpLoc 1 p Ω O μ) (hp : 1 < p)
     {D D'} (hD : TauCeti.HasWeakFDerivOn μ Ω O D) (hD' : TauCeti.HasWeakFDerivOn μ Ω O⁻¹ D') :
     ∀ᵐ x ∂μ.restrict Ω, ∀ v, D' x v * ((O x)⁻¹)⁻¹ = -((O x)⁻¹ * (D x v * (O x)⁻¹) * O x) := by
@@ -203,8 +220,8 @@ section Mul
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure]
 
-/-- **Products in `G^{1,p}`.** For `p > 1`, if `O₁, O₂ ∈ G^{1,p}(Ω)`, then
-`O₁ O₂ ∈ G^{1,p}(Ω)`. -/
+/-- *Products in $`G^{1,p}`.* For $`p > 1`, if $`O_1, O_2 \in G^{1,p}(\Omega)`, then
+$`O_1 O_2 \in G^{1,p}(\Omega)`. -/
 theorem MemWkp.mul (h₁ : G.MemWkp 1 p Ω O₁ μ) (h₂ : G.MemWkp 1 p Ω O₂ μ) (hp : 1 < p) :
     G.MemWkp 1 p Ω (O₁ * O₂) μ := by
   obtain ⟨D₁, hD₁p, hD₁⟩ := h₁.memWkp.exists_memLp_hasWeakFDerivOn (k := 0)
@@ -222,8 +239,9 @@ theorem MemWkp.mul (h₁ : G.MemWkp 1 p Ω O₁ μ) (h₂ : G.MemWkp 1 p Ω O₂
         hD₂p)),
     ae_mul_mem_image h₁.ae_mem h₂.ae_mem⟩
 
-/-- **Products in `G^{1,p}_loc`.** For `p > 1`, if `O₁, O₂ ∈ G^{1,p}_loc(Ω)`, then
-`O₁ O₂ ∈ G^{1,p}_loc(Ω)`. -/
+/-- *Products in $`G^{1,p}_{\mathrm{loc}}`.* For $`p > 1`, if
+$`O_1, O_2 \in G^{1,p}_{\mathrm{loc}}(\Omega)`, then $`O_1 O_2 \in G^{1,p}_{\mathrm{loc}}(\Omega)`.
+-/
 theorem MemWkpLoc.mul (h₁ : G.MemWkpLoc 1 p Ω O₁ μ) (h₂ : G.MemWkpLoc 1 p Ω O₂ μ) (hp : 1 < p) :
     G.MemWkpLoc 1 p Ω (O₁ * O₂) μ :=
   memWkpLoc_iff.2 ⟨fun _ hW hWΩ => ((h₁.memWkp_of_isCompact_closure hW hWΩ).mul

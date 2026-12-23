@@ -11,67 +11,79 @@ public import TauCeti.Analysis.Pseudodifferential.LinearChange
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Map
 public import TauCeti.Topology.Algebra.Module.Equiv.AutomorphismGroup
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging symbols over a compact group
 
-Let a compact group `G` act linearly on `ℝⁿ` by `ρ`, and on the coefficient spaces `V` and `W` by
-representations `σ` and `τ`, all continuously in the operator norm. Then `G` acts on functions by
-`(g • u)(x) = σ(g) u(ρ(g)⁻¹ x)`, and on symbols by
+Let a compact group $`G` act linearly on $`\mathbb{R}^n` by $`\rho`, and on the coefficient spaces
+$`V` and $`W` by representations $`\sigma` and $`\tau`, all continuously in the operator norm. Then
+$`G` acts on functions by $`(g \cdot u)(x) = \sigma(g) u(\rho(g)^{-1} x)`, and on symbols by
 
-`(g • a)(x, ξ) = τ(g) ∘ a(ρ(g)⁻¹ x, ρ(g)ᵀ ξ) ∘ σ(g)⁻¹`,
+$`(g \cdot a)(x, \xi) = \tau(g) \circ a(\rho(g)^{-1} x, \rho(g)^T \xi) \circ \sigma(g)^{-1}`,
 
-so that positions move by `ρ(g)` and frequencies, being covectors, by the inverse transpose. The
-quantization intertwines the two actions exactly: `Op(g • a) = g • Op(a) • g⁻¹`
-(`TauCeti.Symbol.quantizeSchwartzValue_transport`). This is the linear change of coordinates of
-`TauCeti.Symbol.quantizeSchwartzValue_compProdMap_symm_adjointEquiv`, followed by conjugation of
-the coefficients. More generally a symbol can be transported along isomorphisms `V ≃ V'`,
-`W ≃ W'` of the coefficient spaces (`TauCeti.Symbol.transport`). Transport is functorial
-(`TauCeti.Symbol.transport_transport`, `TauCeti.Symbol.transport_mul`), and, as a linear change of
-variables followed by a change of coefficients (`TauCeti.Symbol.transport_eq_map_compProdMap`), it
-preserves smoothing symbols, uniform estimates and compact spatial support
-(`TauCeti.Symbol.IsSmoothing.transport`, `TauCeti.Symbol.IsUniform.transport`,
-`TauCeti.Symbol.HasCompactSpatialSupport.transport`).
+so that positions move by $`\rho(g)` and frequencies, being covectors, by the inverse transpose. The
+quantization intertwines the two actions exactly:
+$`\operatorname{Op}(g \cdot a) = g \cdot \operatorname{Op}(a) \cdot g^{-1}`
+({forward}`TauCeti.Symbol.quantizeSchwartzValue_transport`). This is the linear change of
+coordinates of {name}`TauCeti.Symbol.quantizeSchwartzValue_compProdMap_symm_adjointEquiv`, followed
+by conjugation of the coefficients. More generally a symbol can be transported along isomorphisms
+$`V \simeq V'`, $`W \simeq W'` of the coefficient spaces ({forward}`TauCeti.Symbol.transport`).
+Transport is functorial ({forward}`TauCeti.Symbol.transport_transport`,
+{forward}`TauCeti.Symbol.transport_mul`), and, as a linear change of variables followed by a change
+of coefficients ({forward}`TauCeti.Symbol.transport_eq_map_compProdMap`), it preserves smoothing
+symbols, uniform estimates and compact spatial support
+({forward}`TauCeti.Symbol.IsSmoothing.transport`, {forward}`TauCeti.Symbol.IsUniform.transport`,
+{forward}`TauCeti.Symbol.HasCompactSpatialSupport.transport`).
 
-For a left-invariant finite measure `μ` on `G`, such as the normalized Haar measure
-`TauCeti.haarProb G`, the **average** `∫ g • a dμ(g)` of a symbol `a` of order `m` is again a
-symbol of order `m` (`TauCeti.Symbol.average`). The symbol estimates of `g • a` hold with
-constants independent of `g`, since `ρ`, `σ` and `τ` are bounded on the compact group and
-positions in a compact set `K` are sent into the compact set `ρ(G)⁻¹ K`; so the average is an
-instance of the compact parameter integral `TauCeti.Symbol.integral`
-(`TauCeti.Symbol.average_eq_integral`). Its main properties are:
+For a left-invariant finite measure $`\mu` on $`G`, such as the normalized Haar measure
+$`\operatorname{haarProb}(G)`, the *average* $`\int g \cdot a \, d\mu(g)` of a symbol $`a` of order
+$`m` is again a symbol of order $`m` ({forward}`TauCeti.Symbol.average`). The symbol estimates of
+$`g \cdot a` hold with constants independent of $`g`, since $`\rho`, $`\sigma` and $`\tau` are
+bounded on the compact group and positions in a compact set $`K` are sent into the compact set
+$`\rho(G)^{-1} K`; so the average is an instance of the compact parameter integral
+{name}`TauCeti.Symbol.integral` ({forward}`TauCeti.Symbol.average_eq_integral`). Its main properties
+are:
 
-* `TauCeti.Symbol.transport_average`: the average is invariant, `h • avg(a) = avg(a)`.
-* `TauCeti.Symbol.quantizeSchwartzValue_average_transport`: hence the averaged operator is
-  equivariant, `Op(avg a)(h • u) = h • Op(avg a) u`. More generally every invariant symbol
-  quantizes to an equivariant operator (`TauCeti.Symbol.quantizeSchwartzValue_of_transport_eq`),
-  for the representation `TauCeti.schwartzRep` of `G` on Schwartz functions
-  (`TauCeti.Symbol.quantizeSchwartzValue_schwartzRep`).
-* `TauCeti.Symbol.quantizeSchwartzValue_average`: the averaged operator is the average of the
-  conjugated operators, `Op(avg a) u = ∫ g • Op(a)(g⁻¹ • u) dμ(g)`.
-* `TauCeti.Symbol.average_eq_smul_self`: averaging multiplies an invariant symbol by the total
-  mass of `μ`. So for a probability measure, averaging fixes invariant symbols
-  (`TauCeti.Symbol.average_eq_self`), and these are exactly the symbols it fixes
-  (`TauCeti.Symbol.average_eq_self_iff`); in particular it is idempotent
-  (`TauCeti.Symbol.average_average`). Trivial actions fix every symbol
-  (`TauCeti.Symbol.transport_one`), so for them averaging is the identity.
-* Seminorm bounds on `g • a` uniform in `g` pass to the average
-  (`TauCeti.Symbol.seminorm_average_le`, `TauCeti.Symbol.seminorm_average_le_of_probability`).
-* Averaging is `ℂ`-linear (`TauCeti.Symbol.average_add`, `TauCeti.Symbol.average_smul`) and
-  preserves smoothing symbols, estimates uniform in the position and compact spatial support
-  (`TauCeti.Symbol.IsSmoothing.average`, `TauCeti.Symbol.IsUniform.average`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.average`). For compact spatial support, the
-  transported symbols `g • a` all vanish at positions outside one compact set
-  (`TauCeti.Symbol.exists_compacts_coefficient_transport_eq_zero`).
+* {forward}`TauCeti.Symbol.transport_average`: the average is invariant,
+  $`h \cdot \operatorname{avg}(a) = \operatorname{avg}(a)`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_average_transport`: hence the averaged operator is
+  equivariant,
+  $`\operatorname{Op}(\operatorname{avg}(a))(h \cdot u) = h \cdot \operatorname{Op}(\operatorname{avg}(a))(u)`.
+  More generally every invariant symbol quantizes to an equivariant operator
+  ({forward}`TauCeti.Symbol.quantizeSchwartzValue_of_transport_eq`), for the representation
+  {forward}`TauCeti.schwartzRep` of $`G` on Schwartz functions
+  ({forward}`TauCeti.Symbol.quantizeSchwartzValue_schwartzRep`).
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_average`: the averaged operator is the average of
+  the conjugated operators,
+  $`\operatorname{Op}(\operatorname{avg}(a))(u) = \int g \cdot \operatorname{Op}(a)(g^{-1} \cdot u) \, d\mu(g)`.
+* {forward}`TauCeti.Symbol.average_eq_smul_self`: averaging multiplies an invariant symbol by the
+  total mass of $`\mu`. So for a probability measure, averaging fixes invariant symbols
+  ({forward}`TauCeti.Symbol.average_eq_self`), and these are exactly the symbols it fixes
+  ({forward}`TauCeti.Symbol.average_eq_self_iff`); in particular it is idempotent
+  ({forward}`TauCeti.Symbol.average_average`). Trivial actions fix every symbol
+  ({forward}`TauCeti.Symbol.transport_one`), so for them averaging is the identity.
+* Seminorm bounds on $`g \cdot a` uniform in $`g` pass to the average
+  ({forward}`TauCeti.Symbol.seminorm_average_le`,
+  {forward}`TauCeti.Symbol.seminorm_average_le_of_probability`).
+* Averaging is $`\mathbb{C}`-linear ({forward}`TauCeti.Symbol.average_add`,
+  {forward}`TauCeti.Symbol.average_smul`) and preserves smoothing symbols, estimates uniform in the
+  position and compact spatial support ({forward}`TauCeti.Symbol.IsSmoothing.average`,
+  {forward}`TauCeti.Symbol.IsUniform.average`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.average`). For compact spatial support, the
+  transported symbols $`g \cdot a` all vanish at positions outside one compact set
+  ({forward}`TauCeti.Symbol.exists_compacts_coefficient_transport_eq_zero`).
 
-For instance, for the reflection group `{±1}` acting on `ℝ` with trivial actions on the
-coefficients, the average of the order-zero symbol `x` is `(x - x)/2 = 0`.
+For instance, for the reflection group $`\{\pm 1\}` acting on $`\mathbb{R}` with trivial actions on
+the coefficients, the average of the order-zero symbol $`x` is $`(x - x)/2 = 0`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   (5.5)–(5.6), pp. 516–517: averaging pseudodifferential operators over a compact group.
-* H. B. Lawson, Jr. and M.-L. Michelsohn, *Spin Geometry*, Chapter III, proof of Theorem 9.7,
+* H. B. Lawson, Jr. and M.-L. Michelsohn, _Spin Geometry_, Chapter III, proof of Theorem 9.7,
   p. 214: compact-group averaging of operators.
 -/
 
@@ -91,8 +103,9 @@ variable {G E V W : Type*} [Group G] [TopologicalSpace G] [ContinuousInv G]
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {ρ : G →* (E ≃L[ℝ] E)}
   {σ : G →* (V ≃L[ℂ] V)} {τ : G →* (W ≃L[ℂ] W)}
 
-/-- The parameters `(ρ(g)⁻¹, ρ(g)ᵀ, τ(g), σ(g)⁻¹)` of the transport along `g ∈ G` depend
-continuously on `g` in the operator norm, for representations `ρ`, `σ` and `τ` that do. -/
+/-- The parameters $`(\rho(g)^{-1}, \rho(g)^T, \tau(g), \sigma(g)^{-1})` of the transport along
+$`g \in G` depend continuously on $`g` in the operator norm, for representations {lean}`ρ`,
+{lean}`σ` and {lean}`τ` that do. -/
 theorem continuous_symm_prodMk_adjointEquiv_prodMk
     (hρ : Continuous fun g ↦ (ρ g : E →L[ℝ] E))
     (hσ : Continuous fun g ↦ (σ g : V →L[ℂ] V)) (hτ : Continuous fun g ↦ (τ g : W →L[ℂ] W)) :
@@ -103,10 +116,11 @@ theorem continuous_symm_prodMk_adjointEquiv_prodMk
     (hτ.prodMk hσ.continuous_symm_of_monoidHom)
 
 omit [TopologicalSpace G] [ContinuousInv G] in
-/-- **Averaged coefficients are invariant.** For a left-invariant measure `μ` and any coefficient
-function `c`, the average `∫ τ(g) ∘ c(ρ(g)⁻¹ x, ρ(g)ᵀ ξ) ∘ σ(g)⁻¹ dμ(g)` of its transports is
-fixed by the transport along any `h ∈ G`. This is the common core of the invariance of averaged
-symbols and averaged homogeneous symbols. -/
+/-- *Averaged coefficients are invariant.* For a left-invariant measure {lean}`μ` and any
+coefficient function {lean}`c`, the average
+$`\int \tau(g) \circ c(\rho(g)^{-1} x, \rho(g)^T \xi) \circ \sigma(g)^{-1} \, d\mu(g)` of its
+transports is fixed by the transport along any $`h \in G`. This is the common core of the invariance
+of averaged symbols and averaged homogeneous symbols. -/
 theorem comp_integral_transport_comp [MeasurableSpace G] [MeasurableMul G] (μ : Measure G)
     [μ.IsMulLeftInvariant] (c : E × E → V →L[ℂ] W) (h : G) (p : E × E) :
     (τ h : W →L[ℂ] W) ∘L (∫ g, (τ g : W →L[ℂ] W) ∘L
@@ -136,9 +150,10 @@ section SchwartzRep
 
 variable {G : Type*} [Group G] {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The representation of `G` on `V`-valued Schwartz functions induced by actions `ρ` on `ℝⁿ` and
-`σ` on `V`: `(g • u)(x) = σ(g) u(ρ(g)⁻¹ x)`. This is the action on inputs in
-`TauCeti.Symbol.quantizeSchwartzValue_transport`. -/
+/-- The representation of {lean}`G` on {lean}`V`-valued Schwartz functions induced by actions
+{lean}`ρ` on $`\mathbb{R}^n` and {lean}`σ` on {lean}`V`:
+$`(g \cdot u)(x) = \sigma(g) u(\rho(g)^{-1} x)`. This is the action on inputs in
+{forward}`TauCeti.Symbol.quantizeSchwartzValue_transport`. -/
 def schwartzRep (ρ : G →* (CoordinateSpace n ≃L[ℝ] CoordinateSpace n)) (σ : G →* (V ≃L[ℂ] V)) :
     G →* (𝓢(CoordinateSpace n, V) →L[ℂ] 𝓢(CoordinateSpace n, V)) where
   toFun g := (SchwartzMap.postcompCLM (σ g : V →L[ℂ] V)).comp
@@ -168,17 +183,19 @@ variable {n : ℕ} {V W V' W' V'' W'' : Type*}
 
 section Transport
 
-/-- **Transport of a symbol along a linear symmetry.** For a linear automorphism `A` of `ℝⁿ` and
-isomorphisms `e : V ≃ V'` and `f : W ≃ W'`, the symbol `(x, ξ) ↦ f ∘ a(A⁻¹ x, Aᵀ ξ) ∘ e⁻¹` of
-order `m`. Its quantization is `Op(a)` conjugated by `u ↦ e ∘ u ∘ A⁻¹` on inputs and by
-`v ↦ f ∘ v ∘ A⁻¹` on outputs (`TauCeti.Symbol.quantizeSchwartzValue_transport`). -/
+/-- *Transport of a symbol along a linear symmetry.* For a linear automorphism {lean}`A` of
+$`\mathbb{R}^n` and isomorphisms $`e : V \simeq V'` and $`f : W \simeq W'`, the symbol
+$`(x, \xi) \mapsto f \circ a(A^{-1} x, A^T \xi) \circ e^{-1}` of order {lean}`m`. Its quantization
+is $`\operatorname{Op}(a)` conjugated by $`u \mapsto e \circ u \circ A^{-1}` on inputs and by
+$`v \mapsto f \circ v \circ A^{-1}` on outputs
+({forward}`TauCeti.Symbol.quantizeSchwartzValue_transport`). -/
 def transport (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (e : V ≃L[ℂ] V') (f : W ≃L[ℂ] W')
     (a : Symbol n V W m) : Symbol n V' W' m :=
   (compProdMap (A.symm : CoordinateSpace n →L[ℝ] CoordinateSpace n) A.adjointEquiv a).map
     ((e.arrowCongr f).toContinuousLinearMap.restrictScalars ℝ)
 
-/-- The coefficient of the transported symbol, as the conjugation `T ↦ f ∘ T ∘ e⁻¹` applied to a
-linear change of variables of the coefficient. -/
+/-- The coefficient of the transported symbol, as the conjugation
+$`T \mapsto f \circ T \circ e^{-1}` applied to a linear change of variables of the coefficient. -/
 private theorem coefficient_transport_eq_comp (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n)
     (e : V ≃L[ℂ] V') (f : W ≃L[ℂ] W') (a : Symbol n V W m) :
     (transport A e f a).coefficient =
@@ -225,7 +242,7 @@ theorem transport_refl (a : Symbol n V W m) :
     transport (.refl ℝ (CoordinateSpace n)) (.refl ℂ V) (.refl ℂ W) a = a := by
   simpa only [ContinuousLinearEquiv.one_eq_refl] using transport_one a
 
-/-- Transport is functorial: transporting along `(B, e₁, f₁)` and then along `(A, e₂, f₂)` is
+/-- Transport is functorial: transporting along $`(B, e_1, f_1)` and then along $`(A, e_2, f_2)` is
 transporting along the composites. -/
 @[simp]
 theorem transport_transport (A B : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (e₁ : V ≃L[ℂ] V')
@@ -243,8 +260,8 @@ theorem transport_mul (A B : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (e e
     transport (A * B) (e * e') (f * f') a = transport A e f (transport B e' f' a) := by
   simp only [ContinuousLinearEquiv.mul_eq_trans, transport_transport]
 
-/-- Transport is the linear change of variables `(y, η) ↦ (A⁻¹ y, Aᵀ η)` followed by the change
-`T ↦ f ∘ T ∘ e⁻¹` of coefficients. -/
+/-- Transport is the linear change of variables $`(y, \eta) \mapsto (A^{-1} y, A^T \eta)` followed
+by the change $`T \mapsto f \circ T \circ e^{-1}` of coefficients. -/
 theorem transport_eq_map_compProdMap (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n)
     (e : V ≃L[ℂ] V') (f : W ≃L[ℂ] W') (a : Symbol n V W m) :
     transport A e f a = (compProdMap (A.symm : CoordinateSpace n →L[ℝ] CoordinateSpace n)
@@ -285,8 +302,8 @@ theorem IsUniform.transport {a : Symbol n V W m} (ha : a.IsUniform)
     (Symbol.transport A e f a).IsUniform :=
   (ha.compProdMap _ _).map _
 
-/-- Transport preserves compact spatial support: if `a` vanishes outside `K`, its transport
-vanishes outside `A K`. -/
+/-- Transport preserves compact spatial support: if {lean}`a` vanishes outside $`K`, its transport
+vanishes outside $`A K`. -/
 theorem HasCompactSpatialSupport.transport {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n)
     (e : V ≃L[ℂ] V') (f : W ≃L[ℂ] W') : (Symbol.transport A e f a).HasCompactSpatialSupport :=
@@ -294,9 +311,11 @@ theorem HasCompactSpatialSupport.transport {a : Symbol n V W m}
 
 open scoped FourierTransform
 
-/-- **Quantization of a transported symbol.** Quantizing the transport of `a` along `(A, e, f)`
-conjugates `Op(a)` by the actions `u ↦ e ∘ u ∘ A⁻¹` on inputs and `w ↦ f ∘ w ∘ A⁻¹` on outputs:
-`Op(transport A e f a)(e ∘ v ∘ A⁻¹)(y) = f (Op(a) v (A⁻¹ y))`. -/
+/-- *Quantization of a transported symbol.* Quantizing the transport of {lean}`a` along $`(A, e, f)`
+conjugates $`\operatorname{Op}(a)` by the actions $`u \mapsto e \circ u \circ A^{-1}` on inputs and
+$`w \mapsto f \circ w \circ A^{-1}` on outputs:
+$`\operatorname{Op}(\operatorname{transport}(A, e, f, a))(e \circ v \circ A^{-1})(y) = f(\operatorname{Op}(a)(v)(A^{-1} y))`.
+-/
 theorem quantizeSchwartzValue_transport (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n)
     (e : V ≃L[ℂ] V') (f : W ≃L[ℂ] W') (a : Symbol n V W m) (v : 𝓢(CoordinateSpace n, V))
     (y : CoordinateSpace n) :
@@ -313,8 +332,9 @@ theorem quantizeSchwartzValue_transport (A : CoordinateSpace n ≃L[ℝ] Coordin
     quantizeSchwartzValue_arrowCongr, ← A.apply_symm_apply y,
     quantizeSchwartzValue_compProdMap_symm_adjointEquiv, hv, A.apply_symm_apply]
 
-/-- **Invariant symbols quantize to equivariant operators.** If the transport of `a` along
-`(A, e, f)` is `a`, then `Op(a)(e ∘ v ∘ A⁻¹)(y) = f (Op(a) v (A⁻¹ y))`. -/
+/-- *Invariant symbols quantize to equivariant operators.* If the transport of {lean}`a` along
+$`(A, e, f)` is {lean}`a`, then
+$`\operatorname{Op}(a)(e \circ v \circ A^{-1})(y) = f(\operatorname{Op}(a)(v)(A^{-1} y))`. -/
 theorem quantizeSchwartzValue_of_transport_eq {A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n}
     {e : V ≃L[ℂ] V} {f : W ≃L[ℂ] W} {a : Symbol n V W m} (ha : transport A e f a = a)
     (v : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n) :
@@ -324,9 +344,10 @@ theorem quantizeSchwartzValue_of_transport_eq {A : CoordinateSpace n ≃L[ℝ] C
   conv_lhs => rw [← ha]
   exact quantizeSchwartzValue_transport A e f a v y
 
-/-- **Invariant symbols quantize to equivariant operators**, in terms of the representation
-`TauCeti.schwartzRep` on Schwartz functions: if `a` is invariant under the action of `G`, then
-`Op(a)(g • u)(ρ(g) x) = τ(g) (Op(a) u x)`. -/
+/-- *Invariant symbols quantize to equivariant operators*, in terms of the representation
+{name}`TauCeti.schwartzRep` on Schwartz functions: if {lean}`a` is invariant under the action of
+{lean}`G`, then $`\operatorname{Op}(a)(g \cdot u)(\rho(g) x) = \tau(g) (\operatorname{Op}(a) u x)`.
+-/
 theorem quantizeSchwartzValue_schwartzRep {G : Type*} [Group G]
     {ρ : G →* (CoordinateSpace n ≃L[ℝ] CoordinateSpace n)} {σ : G →* (V ≃L[ℂ] V)}
     {τ : G →* (W ≃L[ℂ] W)} {a : Symbol n V W m} (ha : ∀ g, transport (ρ g) (σ g) (τ g) a = a)
@@ -340,8 +361,8 @@ theorem quantizeSchwartzValue_schwartzRep {G : Type*} [Group G]
     simp
   rw [hrep, quantizeSchwartzValue_of_transport_eq (ha g), ContinuousLinearEquiv.symm_apply_apply]
 
-/-- The quantization of a transported symbol on an arbitrary input `u`: at `y` it is
-`f (Op(a) (e⁻¹ ∘ u ∘ A) (A⁻¹ y))`. -/
+/-- The quantization of a transported symbol on an arbitrary input {lean}`u`: at {lean}`y` it is
+$`f (\operatorname{Op}(a) (e^{-1} \circ u \circ A) (A^{-1} y))`. -/
 theorem quantizeSchwartzValue_transport_apply (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n)
     (e : V ≃L[ℂ] V') (f : W ≃L[ℂ] W') (a : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V'))
     (y : CoordinateSpace n) :
@@ -371,7 +392,7 @@ variable (hρ : Continuous fun g ↦ (ρ g : CoordinateSpace n →L[ℝ] Coordin
 
 omit [CompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hρ hσ hτ in
-/-- The jets of the transported symbols `g • a` are jointly continuous in `g` and the
+/-- The jets of the transported symbols $`g \cdot a` are jointly continuous in $`g` and the
 position-frequency variables. -/
 theorem continuous_iteratedFDeriv_transport (a : Symbol n V W m) (k : ℕ) :
     Continuous fun q : G × (CoordinateSpace n × CoordinateSpace n) ↦
@@ -402,10 +423,10 @@ theorem continuous_iteratedFDeriv_transport (a : Symbol n V W m) (k : ℕ) :
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hρ hσ hτ in
-/-- **Uniform estimates for transported symbols.** If `a` satisfies the estimates of order `m`
-with constants `C α' β'` at every position of a set `S`, then all the transported symbols `g • a`
-satisfy the estimate for `(α, β)`, with one constant, at every position `x` with
-`ρ(g)⁻¹ x ∈ S`. -/
+/-- *Uniform estimates for transported symbols.* If {lean}`a` satisfies the estimates of order
+{lean}`m` with constants $`C \alpha' \beta'` at every position of a set {lean}`S`, then all the
+transported symbols $`g \cdot a` satisfy the estimate for $`(\alpha, \beta)`, with one constant, at
+every position $`x` with $`\rho(g)^{-1} x \in S`. -/
 private theorem exists_bound_mixedDeriv_transport (a : Symbol n V W m)
     {S : Set (CoordinateSpace n)} (C : List (Fin n) → List (Fin n) → ℝ)
     (hC : ∀ α' β', ∀ y ∈ S, ∀ η, ‖mixedDeriv α' β' a.coefficient y η‖ ≤
@@ -449,8 +470,8 @@ private theorem exists_bound_mixedDeriv_transport (a : Symbol n V W m)
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hρ hσ hτ in
-/-- The transported symbols `g • a` satisfy the estimates of order `m` on each compact set of
-positions with constants independent of `g`. -/
+/-- The transported symbols $`g \cdot a` satisfy the estimates of order {lean}`m` on each compact
+set of positions with constants independent of $`g`. -/
 theorem exists_bound_transport (a : Symbol n V W m) (K : Set (CoordinateSpace n))
     (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ B, 0 ≤ B ∧ ∀ g, ∀ x ∈ K, ∀ ξ,
@@ -464,18 +485,20 @@ theorem exists_bound_transport (a : Symbol n V W m) (K : Set (CoordinateSpace n)
   obtain ⟨B, hB0, hB⟩ := exists_bound_mixedDeriv_transport hρ hσ hτ a C hC α β
   exact ⟨B, hB0, fun g x hx ξ ↦ hB g x ⟨(g, x), ⟨Set.mem_univ _, hx⟩, rfl⟩ ξ⟩
 
-/-- **The average of a symbol over a compact group.** For a compact group `G` acting continuously
-by `ρ` on `ℝⁿ` and by `σ`, `τ` on `V`, `W`, and a finite measure `μ` on `G`, the symbol
-`∫ g • a dμ(g)` of order `m`, where `(g • a)(x, ξ) = τ(g) ∘ a(ρ(g)⁻¹ x, ρ(g)ᵀ ξ) ∘ σ(g)⁻¹`
-(`TauCeti.Symbol.transport`). For the normalized Haar measure this is the Haar average, which is
-invariant (`TauCeti.Symbol.transport_average`) and fixes invariant symbols
-(`TauCeti.Symbol.average_eq_self`). -/
+/-- *The average of a symbol over a compact group.* For a compact group {lean}`G` acting
+continuously by {lean}`ρ` on $`\mathbb{R}^n` and by {lean}`σ`, {lean}`τ` on {lean}`V`, {lean}`W`,
+and a finite measure {lean}`μ` on {lean}`G`, the symbol $`\int g \cdot a \, d\mu(g)` of order
+{lean}`m`, where
+$`(g \cdot a)(x, \xi) = \tau(g) \circ a(\rho(g)^{-1} x, \rho(g)^T \xi) \circ \sigma(g)^{-1}`
+({name}`TauCeti.Symbol.transport`). For the normalized Haar measure this is the Haar average, which
+is invariant ({forward}`TauCeti.Symbol.transport_average`) and fixes invariant symbols
+({forward}`TauCeti.Symbol.average_eq_self`). -/
 def average (a : Symbol n V W m) : Symbol n V W m :=
   integral μ (fun g ↦ transport (ρ g) (σ g) (τ g) a)
     (continuous_iteratedFDeriv_transport hρ hσ hτ a) (exists_bound_transport hρ hσ hτ a)
 
 /-- The average is the integral of the transported symbols, so the lemmas about
-`TauCeti.Symbol.integral` apply to it. -/
+{name}`TauCeti.Symbol.integral` apply to it. -/
 theorem average_eq_integral (a : Symbol n V W m) :
     average μ hρ hσ hτ a = integral μ (fun g ↦ transport (ρ g) (σ g) (τ g) a)
       (continuous_iteratedFDeriv_transport hρ hσ hτ a) (exists_bound_transport hρ hσ hτ a) :=
@@ -513,16 +536,16 @@ theorem average_inclusion {m' : ℝ} (h : m ≤ m') (a : Symbol n V W m) :
     average μ hρ hσ hτ (inclusion h a) = inclusion h (average μ hρ hσ hτ a) :=
   Symbol.ext (funext fun p ↦ by simp [coefficient_inclusion])
 
-/-- **Seminorm control.** A bound `C` on the seminorm `p_{K,α,β}` of the transported symbols
-`g • a`, uniform in `g`, bounds the seminorm of the average by `μ(G) C`. -/
+/-- *Seminorm control.* A bound {lean}`C` on the seminorm $`p_{K,\alpha,\beta}` of the transported
+symbols $`g \cdot a`, uniform in $`g`, bounds the seminorm of the average by $`\mu(G) C`. -/
 theorem seminorm_average_le (a : Symbol n V W m) (K : TopologicalSpace.Compacts (CoordinateSpace n))
     (α β : List (Fin n)) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ g, Symbol.seminorm K α β (transport (ρ g) (σ g) (τ g) a) ≤ C) :
     Symbol.seminorm K α β (average μ hρ hσ hτ a) ≤ μ.real Set.univ * C :=
   seminorm_integral_le μ _ _ _ K α β hC h
 
-/-- **Seminorm control.** Averaging over a probability measure preserves every bound on the
-seminorm `p_{K,α,β}` of the transported symbols `g • a` that is uniform in `g`. -/
+/-- *Seminorm control.* Averaging over a probability measure preserves every bound on the
+seminorm $`p_{K,\alpha,\beta}` of the transported symbols $`g \cdot a` that is uniform in $`g`. -/
 theorem seminorm_average_le_of_probability [IsProbabilityMeasure μ] (a : Symbol n V W m)
     (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) {C : ℝ}
     (hC : 0 ≤ C) (h : ∀ g, Symbol.seminorm K α β (transport (ρ g) (σ g) (τ g) a) ≤ C) :
@@ -531,8 +554,8 @@ theorem seminorm_average_le_of_probability [IsProbabilityMeasure μ] (a : Symbol
 
 variable [MeasurableMul G] [μ.IsMulLeftInvariant]
 
-/-- **The average is invariant.** For a left-invariant measure, transporting the average along
-the action of any `h ∈ G` gives the average back. -/
+/-- *The average is invariant.* For a left-invariant measure, transporting the average along
+the action of any $`h \in G` gives the average back. -/
 theorem transport_average (a : Symbol n V W m) (h : G) :
     transport (ρ h) (σ h) (τ h) (average μ hρ hσ hτ a) = average μ hρ hσ hτ a :=
   Symbol.ext (funext fun p ↦ by
@@ -540,9 +563,9 @@ theorem transport_average (a : Symbol n V W m) (h : G) :
       comp_integral_transport_comp μ a.coefficient h p)
 
 open scoped FourierTransform in
-/-- **The averaged operator is equivariant.** For a left-invariant measure, the quantization of
-the average commutes with the actions `u ↦ σ(h) ∘ u ∘ ρ(h)⁻¹` on inputs and
-`w ↦ τ(h) ∘ w ∘ ρ(h)⁻¹` on outputs. -/
+/-- *The averaged operator is equivariant.* For a left-invariant measure, the quantization of the
+average commutes with the actions $`u \mapsto \sigma(h) \circ u \circ \rho(h)^{-1}` on inputs and
+$`w \mapsto \tau(h) \circ w \circ \rho(h)^{-1}` on outputs. -/
 theorem quantizeSchwartzValue_average_transport (a : Symbol n V W m) (h : G)
     (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n) :
     quantizeSchwartzValue (average μ hρ hσ hτ a).coefficient
@@ -552,8 +575,10 @@ theorem quantizeSchwartzValue_average_transport (a : Symbol n V W m) (h : G)
   quantizeSchwartzValue_of_transport_eq (transport_average μ hρ hσ hτ a h) u y
 
 omit [MeasurableMul G] [μ.IsMulLeftInvariant] in
-/-- **The averaged operator is the average of the conjugated operators.** On a Schwartz input `u`,
-`Op(avg a) u (x) = ∫ τ(g) (Op(a)(σ(g)⁻¹ ∘ u ∘ ρ(g)) (ρ(g)⁻¹ x)) dμ(g)`. -/
+/-- *The averaged operator is the average of the conjugated operators.* On a Schwartz input
+{lean}`u`,
+$`\operatorname{Op}(\operatorname{avg}(a))(u)(x) = \int \tau(g)(\operatorname{Op}(a)(\sigma(g)^{-1} \circ u \circ \rho(g))(\rho(g)^{-1} x)) \, d\mu(g)`.
+-/
 theorem quantizeSchwartzValue_average (a : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
     quantizeSchwartzValue (average μ hρ hσ hτ a).coefficient u x =
@@ -571,8 +596,8 @@ theorem quantizeSchwartzValue_average (a : Symbol n V W m) (u : 𝓢(CoordinateS
   rw [← quantizeSchwartzValue_transport (ρ g) (σ g) (τ g), hu]
 
 omit [MeasurableMul G] [μ.IsMulLeftInvariant] in
-/-- **Averaging an invariant symbol.** A symbol invariant under the action of every `g ∈ G`
-averages to its multiple by the total mass of `μ`. -/
+/-- *Averaging an invariant symbol.* A symbol invariant under the action of every $`g \in G`
+averages to its multiple by the total mass of {lean}`μ`. -/
 theorem average_eq_smul_self [CompleteSpace (V →L[ℂ] W)] {a : Symbol n V W m}
     (ha : ∀ g, transport (ρ g) (σ g) (τ g) a = a) :
     average μ hρ hσ hτ a = (μ.real Set.univ : ℂ) • a := by
@@ -580,14 +605,14 @@ theorem average_eq_smul_self [CompleteSpace (V →L[ℂ] W)] {a : Symbol n V W m
   exact integral_const μ a
 
 omit [MeasurableMul G] [μ.IsMulLeftInvariant] in
-/-- **Averaging fixes invariant symbols.** For a probability measure, a symbol invariant under
-the action of every `g ∈ G` is its own average. -/
+/-- *Averaging fixes invariant symbols.* For a probability measure, a symbol invariant under
+the action of every $`g \in G` is its own average. -/
 theorem average_eq_self [CompleteSpace (V →L[ℂ] W)] [IsProbabilityMeasure μ]
     {a : Symbol n V W m} (ha : ∀ g, transport (ρ g) (σ g) (τ g) a = a) :
     average μ hρ hσ hτ a = a := by
   rw [average_eq_smul_self μ hρ hσ hτ ha, probReal_univ, Complex.ofReal_one, one_smul]
 
-/-- **Averaging is idempotent** for a left-invariant probability measure. -/
+/-- *Averaging is idempotent* for a left-invariant probability measure. -/
 @[simp]
 theorem average_average [CompleteSpace (V →L[ℂ] W)] [IsProbabilityMeasure μ]
     (a : Symbol n V W m) :
@@ -595,7 +620,7 @@ theorem average_average [CompleteSpace (V →L[ℂ] W)] [IsProbabilityMeasure μ
   average_eq_self μ hρ hσ hτ (transport_average μ hρ hσ hτ a)
 
 /-- For a left-invariant probability measure, such as the normalized Haar measure, a symbol is
-its own average exactly when it is invariant under the action of every `g ∈ G`. -/
+its own average exactly when it is invariant under the action of every $`g \in G`. -/
 theorem average_eq_self_iff [CompleteSpace (V →L[ℂ] W)] [IsProbabilityMeasure μ]
     {a : Symbol n V W m} :
     average μ hρ hσ hτ a = a ↔ ∀ g, transport (ρ g) (σ g) (τ g) a = a :=
@@ -628,8 +653,8 @@ theorem IsUniform.average {a : Symbol n V W m} (ha : a.IsUniform) :
 
 omit [ContinuousInv G] [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hρ in
-/-- If `a` vanishes at positions outside a compact set `K`, the transported symbols `g • a` all
-vanish at positions outside the compact set `ρ(G) K`. -/
+/-- If {lean}`a` vanishes at positions outside a compact set $`K`, the transported symbols
+$`g \cdot a` all vanish at positions outside the compact set $`\rho(G) K`. -/
 theorem exists_compacts_coefficient_transport_eq_zero {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) :
     ∃ L : TopologicalSpace.Compacts (CoordinateSpace n),
@@ -641,8 +666,8 @@ theorem exists_compacts_coefficient_transport_eq_zero {a : Symbol n V W m}
   have hg : (ρ g).symm x ∉ K := fun hgx ↦ hx ⟨(g, (ρ g).symm x), ⟨Set.mem_univ _, hgx⟩, by simp⟩
   simp [hKa _ hg]
 
-/-- The average of a symbol with compact spatial support has compact spatial support: if `a`
-vanishes at positions outside `K`, its average vanishes outside the compact set `ρ(G) K`. -/
+/-- The average of a symbol with compact spatial support has compact spatial support: if {lean}`a`
+vanishes at positions outside $`K`, its average vanishes outside the compact set $`\rho(G) K`. -/
 theorem HasCompactSpatialSupport.average {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) :
     (Symbol.average μ hρ hσ hτ a).HasCompactSpatialSupport := by
   obtain ⟨L, hL⟩ := exists_compacts_coefficient_transport_eq_zero (σ := σ) (τ := τ) hρ ha

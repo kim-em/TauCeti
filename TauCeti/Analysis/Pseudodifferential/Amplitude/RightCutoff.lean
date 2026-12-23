@@ -6,51 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Amplitude.Expansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right quantizations cut off near the diagonal
 
-Let `b` be a symbol of order `m` on `ℝⁿ`, with no support condition in the position and no
-estimates uniform in the position. Its right quantization
+Let $`b` be a symbol of order $`m` on $`\mathbb{R}^n`, with no support condition in the position and
+no estimates uniform in the position. Its right quantization
 
-`u ↦ (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) b(y, ξ) u(y) dy dξ`
+$`u \mapsto (2\pi)^{-n} \iint e^{i \langle x - y, \xi \rangle} b(y, \xi) u(y) \, dy \, d\xi`
 
-has the amplitude `b(y, ξ)` (`TauCeti.Amplitude.ofRight`); formal adjoints of left quantizations
-are of this form. Unless `b` has compact spatial support, in which case `TauCeti.Symbol.ofRight` is
+has the amplitude $`b(y, \xi)` ({name}`TauCeti.Amplitude.ofRight`); formal adjoints of left
+quantizations are of this form. Unless $`b` has compact spatial support, in which case
+{name (scope := "TauCeti.Analysis.Pseudodifferential.RightQuantization")}`TauCeti.Symbol.ofRight` is
 its exact left symbol, this amplitude does not have proper input support, so
-`TauCeti.Amplitude.leftSymbol` does not apply to it. Cutting its kernel off near the diagonal by
-`χ(x - y)`, for a smooth compactly supported
-`χ`, gives the amplitude `χ(x - y) b(y, ξ)` (`TauCeti.Amplitude.ofRightCutoff`), which has proper
-input support. Its quantization
+{name}`TauCeti.Amplitude.leftSymbol` does not apply to it. Cutting its kernel off near the diagonal
+by $`\chi(x - y)`, for a smooth compactly supported $`\chi`, gives the amplitude
+$`\chi(x - y) b(y, \xi)` ({forward}`TauCeti.Amplitude.ofRightCutoff`), which has proper input
+support. Its quantization
 
-`u ↦ (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) χ(x - y) b(y, ξ) u(y) dy dξ`
+$`u \mapsto (2\pi)^{-n} \iint e^{i \langle x - y, \xi \rangle} \chi(x - y) b(y, \xi) u(y) \, dy \, d\xi`
 
-is therefore the left quantization of a symbol `c` of order `m`, its left symbol. When `χ = 1` near
-`0`, the terms of the expansion of `c` only see `b` near the diagonal, where the cutoff is `1`, so
+is therefore the left quantization of a symbol $`c` of order $`m`, its left symbol. When $`\chi = 1`
+near $`0`, the terms of the expansion of $`c` only see $`b` near the diagonal, where the cutoff is
+$`1`, so
 
-`c ∼ ∑_k ((-i)^k / k!) ∑_{|w| = k} ∂_x^w ∂_ξ^w b = ∑_γ (1 / γ!) ∂_ξ^γ D_x^γ b`, `D_x = -i ∂_x`,
+$`c \sim \sum_k \frac{(-i)^k}{k!} \sum_{|w| = k} \partial_x^w \partial_\xi^w b = \sum_\gamma \frac{1}{\gamma!} \partial_\xi^\gamma D_x^\gamma b`,
+$`D_x = -i \partial_x`,
 
 the expansion of the left symbol of a right quantization, with an actual remainder of order
-`m - N` after `N` terms. Already when `χ 0 = 1`, `c - b` has order `m - 1`.
+$`m - N` after $`N` terms. Already when $`\chi 0 = 1`, $`c - b` has order $`m - 1`.
 
 ## Main declarations
 
-* `TauCeti.Amplitude.ofRightCutoff χ hχ b`: the amplitude `χ(x - y) b(y, ξ)`, with proper input
-  support when `χ` has compact support (`TauCeti.Amplitude.hasProperInputSupport_ofRightCutoff`).
-* `TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol_ofRightCutoff`: the quantization of its left
-  symbol is the right quantization of `b` with kernel cut off by `χ(x - y)`.
-* `TauCeti.Amplitude.leftTerm_ofRightCutoff`: for `χ = 1` near `0`, the terms of the expansion are
-  those of `b(y, ξ)`, computed by `TauCeti.Amplitude.coefficient_leftTerm_ofRight`.
-* `TauCeti.Amplitude.leftSymbol_ofRightCutoff_eq_sum_leftTerm_add_leftRemainder` and
-  `TauCeti.Amplitude.isAsymptoticSum_leftSymbol_ofRightCutoff`: the expansion of the left symbol.
-* `TauCeti.Amplitude.leftSymbol_ofRightCutoff_eq_add_leftRemainder_one`: the left symbol is `b` up
-  to a symbol of order `m - 1`.
+* {forward}`TauCeti.Amplitude.ofRightCutoff` applied to χ, hχ and b: the amplitude
+  $`\chi(x - y) b(y, \xi)`, with proper input support when $`\chi` has compact support
+  ({forward}`TauCeti.Amplitude.hasProperInputSupport_ofRightCutoff`).
+* {forward}`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol_ofRightCutoff`: the quantization of
+  its left symbol is the right quantization of $`b` with kernel cut off by $`\chi(x - y)`.
+* {forward}`TauCeti.Amplitude.leftTerm_ofRightCutoff`: for $`\chi = 1` near $`0`, the terms of the
+  expansion are those of $`b(y, \xi)`, computed by
+  {name}`TauCeti.Amplitude.coefficient_leftTerm_ofRight`.
+* {forward}`TauCeti.Amplitude.leftSymbol_ofRightCutoff_eq_sum_leftTerm_add_leftRemainder` and
+  {forward}`TauCeti.Amplitude.isAsymptoticSum_leftSymbol_ofRightCutoff`: the expansion of the left
+  symbol.
+* {forward}`TauCeti.Amplitude.leftSymbol_ofRightCutoff_eq_add_leftRemainder_one`: the left symbol is
+  $`b` up to a symbol of order $`m - 1`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.21)–(1.28).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -67,9 +76,10 @@ namespace Amplitude
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m : ℝ} {χ : CoordinateSpace n → ℂ}
 
-/-- The amplitude `χ(x - y) b(y, ξ)` of the right quantization of a symbol `b` with its kernel
-cut off by `χ(x - y)`. For compactly supported `χ` it has proper input support
-(`TauCeti.Amplitude.hasProperInputSupport_ofRightCutoff`), so it reduces to a left symbol. -/
+/-- The amplitude $`\chi(x - y) b(y, \xi)` of the right quantization of a symbol {lean}`b` with its
+kernel cut off by $`\chi(x - y)`. For compactly supported {lean}`χ` it has proper input support
+({forward}`TauCeti.Amplitude.hasProperInputSupport_ofRightCutoff`), so it reduces to a left symbol.
+-/
 def ofRightCutoff (χ : CoordinateSpace n → ℂ) (hχ : ContDiff ℝ ∞ χ) (b : Symbol n V W m) :
     Amplitude n V W m :=
   (ofRight b).smulPositions (fun p ↦ χ (p.1 - p.2)) (hχ.comp (contDiff_fst.sub contDiff_snd))
@@ -80,8 +90,8 @@ theorem coefficient_ofRightCutoff (hχ : ContDiff ℝ ∞ χ) (b : Symbol n V W 
     (ofRightCutoff χ hχ b).coefficient p = χ (p.1 - p.2.1) • b.coefficient p.2 := by
   simp [ofRightCutoff]
 
-/-- For compactly supported `χ`, the amplitude `χ(x - y) b(y, ξ)` vanishes away from the diagonal,
-so it has proper input support. -/
+/-- For compactly supported {lean}`χ`, the amplitude $`\chi(x - y) b(y, \xi)` vanishes away from the
+diagonal, so it has proper input support. -/
 theorem hasProperInputSupport_ofRightCutoff (hχ : ContDiff ℝ ∞ χ) (hχs : HasCompactSupport χ)
     (b : Symbol n V W m) : (ofRightCutoff χ hχ b).HasProperInputSupport := by
   obtain ⟨R, hR⟩ := hχs.isCompact.isBounded.subset_closedBall 0
@@ -91,18 +101,22 @@ theorem hasProperInputSupport_ofRightCutoff (hχ : ContDiff ℝ ∞ χ) (hχs : 
   rw [Metric.mem_closedBall, dist_zero_right, ← dist_eq_norm] at h
   exact (lt_irrefl _ (hxy.trans_le h))
 
-/-- For `χ = 1` near `0`, the terms of the expansion of the left symbol of `χ(x - y) b(y, ξ)` are
-those of `b(y, ξ)`: they only depend on the amplitude near the diagonal. -/
+/-- For $`\chi = 1` near $`0`, the terms of the expansion of the left symbol of
+$`\chi(x - y) b(y, \xi)` are those of $`b(y, \xi)`: they only depend on the amplitude near the
+diagonal. -/
 theorem leftTerm_ofRightCutoff (hχ : ContDiff ℝ ∞ χ) (hχ₁ : χ =ᶠ[𝓝 0] 1) (b : Symbol n V W m)
     (k : ℕ) : (ofRightCutoff χ hχ b).leftTerm k = (ofRight b).leftTerm k := by
   refine leftTerm_smulPositions _ (fun x ↦ ?_) _ k
   exact ((continuous_fst.sub continuous_snd).tendsto' (x, x) 0 (by simp)).eventually hχ₁
 
-/-- **The right quantization cut off near the diagonal is a left quantization.** Requires `V` to be
-complete (when `W` is incomplete, both sides vanish by the Bochner integral convention); for
-compactly supported `χ`, the quantization of the left symbol of `χ(x - y) b(y, ξ)` at a Schwartz
-function `u` is `(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) χ(x - y) b(y, ξ) u(y) dy dξ`, in the iterated form
-`∫ exp(2πi ⟪ζ, x⟫) 𝓕(y ↦ χ(x - y) b(y, 2πζ) u(y))(ζ) dζ`. -/
+/-- *The right quantization cut off near the diagonal is a left quantization.* Requires {lean}`V` to
+be complete (when {lean}`W` is incomplete, both sides vanish by the Bochner integral convention);
+for compactly supported {lean}`χ`, the quantization of the left symbol of $`\chi(x - y) b(y, \xi)`
+at a Schwartz function {lean}`u` is
+$`(2\pi)^{-n} \iint e^{i \langle x - y, \xi \rangle} \chi(x - y) b(y, \xi) u(y) \, dy \, d\xi`, in
+the iterated form
+$`\int e^{2\pi i \langle \zeta, x \rangle} \mathcal{F}(y \mapsto \chi(x - y) b(y, 2\pi\zeta) u(y))(\zeta) \, d\zeta`.
+-/
 theorem quantizeSchwartzValue_leftSymbol_ofRightCutoff [CompleteSpace V] (hχ : ContDiff ℝ ∞ χ)
     (hχs : HasCompactSupport χ) (b : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
@@ -114,11 +128,12 @@ theorem quantizeSchwartzValue_leftSymbol_ofRightCutoff [CompleteSpace V] (hχ : 
 
 variable [CompleteSpace W]
 
-/-- **The expansion of the left symbol of a right quantization**, without compact spatial support.
-For compactly supported `χ` with `χ = 1` near `0` and every `N`, the left symbol `c` of
-`χ(x - y) b(y, ξ)` is `∑_{k < N} leftTerm (ofRight b) k` plus a symbol of order `m - N`, where
-`leftTerm (ofRight b) k = ((-i)^k / k!) ∑_{|w| = k} ∂_x^w ∂_ξ^w b`
-(`TauCeti.Amplitude.coefficient_leftTerm_ofRight`). -/
+/-- *The expansion of the left symbol of a right quantization*, without compact spatial support. For
+compactly supported {lean}`χ` with $`\chi = 1` near $`0` and every {lean}`N`, the left symbol $`c`
+of $`\chi(x - y) b(y, \xi)` is the sum over $`k < N` of {lean}`fun k : ℕ => (ofRight b).leftTerm k`
+plus a symbol of order $`m - N`, where
+$`\operatorname{leftTerm}(\operatorname{ofRight}(b), k) = \frac{(-i)^k}{k!} \sum_{|w| = k} \partial_x^w \partial_\xi^w b`
+({name}`TauCeti.Amplitude.coefficient_leftTerm_ofRight`). -/
 theorem leftSymbol_ofRightCutoff_eq_sum_leftTerm_add_leftRemainder (hχ : ContDiff ℝ ∞ χ)
     (hχs : HasCompactSupport χ) (hχ₁ : χ =ᶠ[𝓝 0] 1) (b : Symbol n V W m) (N : ℕ) :
     (ofRightCutoff χ hχ b).leftSymbol (hasProperInputSupport_ofRightCutoff hχ hχs b) =
@@ -129,8 +144,9 @@ theorem leftSymbol_ofRightCutoff_eq_sum_leftTerm_add_leftRemainder (hχ : ContDi
   simp only [← leftTerm_ofRightCutoff hχ hχ₁ b]
   exact leftSymbol_eq_sum_leftTerm_add_leftRemainder _ N
 
-/-- For compactly supported `χ` with `χ = 1` near `0`, the left symbol of `χ(x - y) b(y, ξ)` is an
-asymptotic sum of the terms `leftTerm (ofRight b) k` of order `m - k`. -/
+/-- For compactly supported {lean}`χ` with $`\chi = 1` near $`0`, the left symbol of
+$`\chi(x - y) b(y, \xi)` is an asymptotic sum of the terms
+$`\operatorname{leftTerm}(\operatorname{ofRight}(b), k)` of order $`m - k`. -/
 theorem isAsymptoticSum_leftSymbol_ofRightCutoff (hχ : ContDiff ℝ ∞ χ)
     (hχs : HasCompactSupport χ) (hχ₁ : χ =ᶠ[𝓝 0] 1) (b : Symbol n V W m) :
     (Symbol.inclusion (by simp)
@@ -139,8 +155,8 @@ theorem isAsymptoticSum_leftSymbol_ofRightCutoff (hχ : ContDiff ℝ ∞ χ)
   simpa only [funext (leftTerm_ofRightCutoff hχ hχ₁ b)] using
     isAsymptoticSum_leftSymbol (hasProperInputSupport_ofRightCutoff hχ hχs b)
 
-/-- For compactly supported `χ` with `χ 0 = 1`, the left symbol of `χ(x - y) b(y, ξ)` is `b` up to
-a symbol of order `m - 1`. -/
+/-- For compactly supported {lean}`χ` with {lean}`χ 0 = 1`, the left symbol of
+$`\chi(x - y) b(y, \xi)` is {lean}`b` up to a symbol of order $`m - 1`. -/
 theorem leftSymbol_ofRightCutoff_eq_add_leftRemainder_one (hχ : ContDiff ℝ ∞ χ)
     (hχs : HasCompactSupport χ) (hχ0 : χ 0 = 1) (b : Symbol n V W m) :
     (ofRightCutoff χ hχ b).leftSymbol (hasProperInputSupport_ofRightCutoff hχ hχs b) =

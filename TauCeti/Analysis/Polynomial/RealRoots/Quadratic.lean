@@ -8,16 +8,19 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real quadratic with a given conjugate pair of complex roots
 
-For a complex number `z`, the real quadratic `X² - 2 Re z · X + ‖z‖²` has exactly the complex
-roots `conj z` and `z`.
+For a complex number $`z`, the real quadratic $`X^2 - 2 \operatorname{Re}(z) \cdot X + \|z\|^2` has
+exactly the complex roots $`\operatorname{conj}(z)` and $`z`.
 
 ## Main results
 
-* `Polynomial.aroots_quadratic_eq_conj_pair`: the complex roots of this quadratic.
+* {forward}`Polynomial.aroots_quadratic_eq_conj_pair`: the complex roots of this quadratic.
 -/
 
 public section
@@ -26,7 +29,8 @@ open ComplexConjugate
 
 namespace Polynomial
 
-/-- The real quadratic `X² - 2 Re z · X + ‖z‖²` has exactly the complex roots `conj z` and `z`. -/
+/-- The real quadratic $`X^2 - 2 \operatorname{Re}(z) \cdot X + \|z\|^2` has exactly the complex
+roots {lean}`conj z` and {lean}`z`. -/
 lemma aroots_quadratic_eq_conj_pair (z : ℂ) :
     (X ^ 2 - C (2 * z.re) * X + C (‖z‖ ^ 2) : ℝ[X]).aroots ℂ = {conj z, z} := by
   have hQ : (X ^ 2 - C (2 * z.re) * X + C (‖z‖ ^ 2) : ℝ[X]) =

@@ -11,26 +11,30 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.Analysis.Normed.Group.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A root bound and smooth coefficients in monic coefficient coordinates
 
-A root of `TauCeti.Polynomial.monicOfCoeff c` has norm strictly less than
-`‖c‖ + 1`. Thus locally bounded coefficient tuples give locally bounded roots,
+A root of {name}`TauCeti.Polynomial.monicOfCoeff` applied to $`c` has norm strictly less than
+$`\|c\| + 1`. Thus locally bounded coefficient tuples give locally bounded roots,
 without choosing or continuously labelling them. This is the bound used to remove
 singularities of analytic root branches.
 
-The estimate specializes Mathlib's `Polynomial.IsRoot.norm_lt_cauchyBound`
+The estimate specializes Mathlib's {name}`Polynomial.IsRoot.norm_lt_cauchyBound`
 (Daniel Weber's formalization of Cauchy's root bound) to the finite coefficient tuple.
 
-Over a nontrivially normed field, every coefficient of `monicOfCoeff c` and of its derivative is
-a smooth function of `c` (`TauCeti.Polynomial.contDiff_coeff_monicOfCoeff`,
-`TauCeti.Polynomial.contDiff_coeff_derivative_monicOfCoeff`): it is a coordinate of `c`, the
-constant `1` or `0`, or such a coordinate times a constant. So the value of `monicOfCoeff c` at a
-point is smooth jointly in `c` and the point (`TauCeti.Polynomial.contDiff_eval_monicOfCoeff`).
-That value is affine in `c`: its derivative in the direction `v` is the value of the polynomial of
-degree less than `d` with coefficients `v` (`TauCeti.Polynomial.fderiv_eval_monicOfCoeff_apply`),
-the tangent vector of the coefficient chart of `Sym^d`.
+Over a nontrivially normed field, every coefficient of $`\operatorname{monicOfCoeff}(c)` and of its
+derivative is a smooth function of $`c` ({forward}`TauCeti.Polynomial.contDiff_coeff_monicOfCoeff`,
+{forward}`TauCeti.Polynomial.contDiff_coeff_derivative_monicOfCoeff`): it is a coordinate of $`c`,
+the constant $`1` or $`0`, or such a coordinate times a constant. So the value of
+$`\operatorname{monicOfCoeff}(c)` at a point is smooth jointly in $`c` and the point
+({forward}`TauCeti.Polynomial.contDiff_eval_monicOfCoeff`). That value is affine in $`c`: its
+derivative in the direction $`v` is the value of the polynomial of degree less than $`d` with
+coefficients $`v` ({forward}`TauCeti.Polynomial.fderiv_eval_monicOfCoeff_apply`), the tangent vector
+of the coefficient chart of $`\operatorname{Sym}^d`.
 -/
 
 public section
@@ -39,8 +43,8 @@ open Polynomial
 
 namespace TauCeti.Polynomial
 
-/-- Every root of the monic polynomial with lower coefficients `c` has norm
-strictly less than `‖c‖ + 1`. -/
+/-- Every root of the monic polynomial with lower coefficients {lean}`c` has norm
+strictly less than $`\|c\| + 1`. -/
 theorem norm_lt_of_isRoot_monicOfCoeff {K : Type*} [NormedField K] {d : ℕ}
     (c : Fin d → K) {z : K} (hz : (monicOfCoeff c).IsRoot z) : ‖z‖ < ‖c‖ + 1 := by
   have hsup : (Finset.range d).sup (fun i => ‖(monicOfCoeff c).coeff i‖₊) ≤ ‖c‖₊ := by
@@ -69,7 +73,8 @@ section ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {d : ℕ} {n : WithTop ℕ∞}
 
-/-- Each coefficient of the monic polynomial with lower coefficients `c` depends smoothly on `c`. -/
+/-- Each coefficient of the monic polynomial with lower coefficients $`c` depends smoothly on $`c`.
+-/
 theorem contDiff_coeff_monicOfCoeff (k : ℕ) :
     ContDiff 𝕜 n fun c : Fin d → 𝕜 ↦ (monicOfCoeff c).coeff k := by
   rcases lt_trichotomy k d with hk | rfl | hk
@@ -84,8 +89,8 @@ theorem contDiff_coeff_monicOfCoeff (k : ℕ) :
     simp_rw [h]
     exact contDiff_const
 
-/-- Each coefficient of the derivative of the monic polynomial with lower coefficients `c`
-depends smoothly on `c`. -/
+/-- Each coefficient of the derivative of the monic polynomial with lower coefficients $`c`
+depends smoothly on $`c`. -/
 theorem contDiff_coeff_derivative_monicOfCoeff (k : ℕ) :
     ContDiff 𝕜 n fun c : Fin d → 𝕜 ↦ (monicOfCoeff c).derivative.coeff k := by
   simp_rw [coeff_derivative]
@@ -106,8 +111,8 @@ section FDeriv
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {d : ℕ}
 
-/-- The value at `z` of the monic polynomial with lower coefficients `c` is affine in `c`, with
-linear part `v ↦ ∑ᵢ vᵢ zⁱ`. -/
+/-- The value at {lean}`z` of the monic polynomial with lower coefficients {lean}`c` is affine in
+{lean}`c`, with linear part $`v \mapsto \sum_i v_i z^i`. -/
 theorem hasFDerivAt_eval_monicOfCoeff (c : Fin d → 𝕜) (z : 𝕜) :
     HasFDerivAt (fun c' : Fin d → 𝕜 ↦ (monicOfCoeff c').eval z)
       (∑ i : Fin d, (ContinuousLinearMap.proj i : (Fin d → 𝕜) →L[𝕜] 𝕜).smulRight (z ^ (i : ℕ)))
@@ -120,9 +125,10 @@ theorem hasFDerivAt_eval_monicOfCoeff (c : Fin d → 𝕜) (z : 𝕜) :
   rw [h]
   exact ((hasFDerivAt_const (z ^ d) c).add L.hasFDerivAt).congr_fderiv (zero_add L)
 
-/-- **The coefficient derivative of `monicOfCoeff`.** The derivative in `c`, in the direction `v`,
-of the value at `z` of the monic polynomial with lower coefficients `c` is the value at `z` of the
-polynomial of degree less than `d` with coefficients `v`. -/
+/-- *The coefficient derivative of {name}`monicOfCoeff`.* The derivative in {lean}`c`, in the
+direction {lean}`v`, of the value at {lean}`z` of the monic polynomial with lower coefficients
+{lean}`c` is the value at {lean}`z` of the polynomial of degree less than {lean}`d` with
+coefficients {lean}`v`. -/
 theorem fderiv_eval_monicOfCoeff_apply (c v : Fin d → 𝕜) (z : 𝕜) :
     fderiv 𝕜 (fun c' : Fin d → 𝕜 ↦ (monicOfCoeff c').eval z) c v =
       ((degreeLTEquiv 𝕜 d).symm v : 𝕜[X]).eval z := by

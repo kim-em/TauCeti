@@ -24,124 +24,144 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Regularization
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pseudodifferential operators with compact spatial support on `H^{s,p}`
+# Pseudodifferential operators with compact spatial support on $`H^{s,p}`
 
-Let `a` be a symbol of order `m` on `ℝⁿ` (`TauCeti.Symbol n V W m`) that vanishes for positions
-outside a compact set, with values in operators between finite-dimensional complex normed spaces
-`V` and `W`, and let `1 < p < ∞`. Its left quantization `Op(a)` extends from Schwartz functions to
-a bounded operator `H^{s,p}(ℝⁿ; V) → H^{s - m,p}(ℝⁿ; W)` between Mathlib's Bessel-potential spaces,
-for every real `s`. This file defines this extension for every symbol whose estimates are uniform
-in the position (`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`) and proves that it extends
-`Op(a)` for symbols with compact spatial support; for complex Hilbert fibres and uniform symbols
-this is proved in `TauCeti/Analysis/Pseudodifferential/Lp/BesselPotentialSpace.lean`. This is the
-`Lᵖ` form of the Sobolev mapping theorem `TauCeti.Symbol.exists_quantizeSobolev` for `p = 2`; it is
-the estimate behind the `Lᵖ` versions of local elliptic regularity
-(`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`).
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` ({name}`TauCeti.Symbol` applied to $`n`, $`V`,
+$`W` and $`m`) that vanishes for positions outside a compact set, with values in operators between
+finite-dimensional complex normed spaces $`V` and $`W`, and let $`1 < p < \infty`. Its left
+quantization $`\operatorname{Op}(a)` extends from Schwartz functions to a bounded operator
+$`H^{s,p}(\mathbb{R}^n; V) \to H^{s - m,p}(\mathbb{R}^n; W)` between Mathlib's Bessel-potential
+spaces, for every real $`s`. This file defines this extension for every symbol whose estimates are
+uniform in the position ({forward}`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`) and proves
+that it extends $`\operatorname{Op}(a)` for symbols with compact spatial support; for complex
+Hilbert fibres and uniform symbols this is proved in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Lp.BesselPotentialSpace`. This is the $`L^p`
+form of the Sobolev mapping theorem {name}`TauCeti.Symbol.exists_quantizeSobolev` for $`p = 2`; it
+is the estimate behind the $`L^p` versions of local elliptic regularity
+({name (scope := "TauCeti.Analysis.Pseudodifferential.InteriorRegularity")}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`).
 
 ## The argument
 
-Plancherel's theorem, which gives the case `p = 2`, is not available for `p ≠ 2`; the
+Plancherel's theorem, which gives the case $`p = 2`, is not available for $`p \ne 2`; the
 Mihlin–Hörmander multiplier theorem replaces it. Composition with a frequency multiplier on the
-right is exact in the left quantization, so `Op(a) J^{-s} = Op(b)` for the symbol
-`b = a ⟨ξ⟩^(-s)` of order `t = m - s` with compact spatial support, where `J^r` is the Bessel
-potential. Composition on the left is given by the composition symbol `TauCeti.Symbol.sharp`, so
-the estimate to prove is the `Lᵖ` bound for `Op(⟨ξ⟩^(-t) # b) = J^{-t} Op(b)`.
+right is exact in the left quantization, so $`\operatorname{Op}(a) J^{-s} = \operatorname{Op}(b)`
+for the symbol $`b = a \langle\xi\rangle^{-s}` of order $`t = m - s` with compact spatial support,
+where $`J^r` is the Bessel potential. Composition on the left is given by the composition symbol
+{name}`TauCeti.Symbol.sharp`, so the estimate to prove is the $`L^p` bound for
+$`\operatorname{Op}(\langle\xi\rangle^{-t} \# b) = J^{-t} \operatorname{Op}(b)`.
 
-Expanding `b` in its Fourier transform `b̂(η, ξ)` in the position writes this operator as a
-superposition of modulated Fourier multipliers,
+Expanding $`b` in its Fourier transform $`\hat{b}(\eta, \xi)` in the position writes this operator
+as a superposition of modulated Fourier multipliers,
 
-`Op(⟨ξ⟩^(-t) # b) w (x) = ∫ exp(2πi ⟪η, x⟫) 𝓕⁻ (N_η 𝓕 w) (x) dη`, with
-`N_η(ζ) = ⟨ζ + η⟩ ^ (-t) b̂(η, 2πζ)`.
+$`\operatorname{Op}(\langle\xi\rangle^{-t} \# b)(w)(x) = \int \exp(2\pi i \langle \eta, x\rangle) \mathcal{F}^{-1}(N_\eta \mathcal{F} w)(x) \, d\eta`,
+with $`N_\eta(\zeta) = \langle\zeta + \eta\rangle^{-t} \hat{b}(\eta, 2\pi\zeta)`.
 
-The rapid decay of `b̂` in `η`, its symbol estimates in the frequency
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_le`) and
-Peetre's inequality give Mihlin's condition `‖D^k N_η(ζ)‖ ≤ A_η / ‖ζ‖ ^ k` with
-`A_η = C ⟨η⟩ ^ (-(n + 1))` integrable in `η`. The operator-valued Mihlin–Hörmander theorem
-(`TauCeti.exists_eLpNorm_fourierInv_apply_le_of_norm_iteratedFDeriv_le`) bounds each multiplier
-by `C A_η` on `Lᵖ`, and Minkowski's integral inequality
-(`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top`) sums these bounds over `η`.
+The rapid decay of $`\hat{b}` in $`\eta`, its symbol estimates in the frequency
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_le`) and
+Peetre's inequality give Mihlin's condition $`\|D^k N_{\eta}(\zeta)\| \le A_{\eta} / \|\zeta\|^k`
+with $`A_{\eta} = C \langle\eta\rangle^{-(n + 1)}` integrable in $`\eta`. The operator-valued
+Mihlin–Hörmander theorem
+({name}`TauCeti.exists_eLpNorm_fourierInv_apply_le_of_norm_iteratedFDeriv_le`) bounds each
+multiplier by $`C A_{\eta}` on $`L^p`, and Minkowski's integral inequality
+({name}`TauCeti.eLpNorm_integral_le_lintegral_eLpNorm_of_ne_top`) sums these bounds over $`\eta`.
 
-Every constant in this argument is linear in the bounds on the Fourier slices of `b`, and those are
-controlled by continuous seminorms of `a` uniformly over the symbols vanishing outside a fixed
-compact set (`TauCeti.Symbol.exists_norm_iteratedFDeriv_fourier_slice_le_seminorm`). So the
-operator norm of `Op(a) : H^{s,p} → H^{s - m,p}` is at most a continuous seminorm of `a` on such
-symbols (`TauCeti.Symbol.exists_norm_quantizeUniformBesselPotentialSpace_le_seminorm`), and a
+Every constant in this argument is linear in the bounds on the Fourier slices of $`b`, and those are
+controlled by continuous seminorms of $`a` uniformly over the symbols vanishing outside a fixed
+compact set ({name}`TauCeti.Symbol.exists_norm_iteratedFDeriv_fourier_slice_le_seminorm`). So the
+operator norm of $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` is at most a continuous seminorm
+of $`a` on such symbols
+({forward}`TauCeti.Symbol.exists_norm_quantizeUniformBesselPotentialSpace_le_seminorm`), and a
 continuous family of them has quantizations that depend continuously on the parameter in the
-operator norm
-(`TauCeti.Symbol.continuous_quantizeUniformBesselPotentialSpace`). Unlike the case `p = 2`
-(`TauCeti.Symbol.exists_norm_quantizeSobolev_le_sum_seminorm`), the seminorm involves frequency
-derivatives of `a` of order up to `n + 1`, through Mihlin's condition.
+operator norm ({forward}`TauCeti.Symbol.continuous_quantizeUniformBesselPotentialSpace`). Unlike the
+case $`p = 2` ({name}`TauCeti.Symbol.exists_norm_quantizeSobolev_le_sum_seminorm`), the seminorm
+involves frequency derivatives of $`a` of order up to $`n + 1`, through Mihlin's condition.
 
 ## Main declarations
 
-All in the namespace `TauCeti.Symbol`:
+All in the namespace {name}`TauCeti.Symbol`:
 
-* `quantizeUniformBesselPotentialSpace`: the bounded operator `H^{s,p} → H^{s - m,p}`, which for
-  symbols with compact spatial support extends `Op(a)` from Schwartz functions
-  (`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM`).
-  For `p = 2`, complex Hilbert spaces as fibres and compact spatial support it is
-  `quantizeSobolev` (`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_two`).
-* `HasBesselPotentialSpaceExtension`: the property that the operator extends `Op(a)` from Schwartz
-  functions for every `s`. For `p < ∞` it is closed under the linear operations on symbols, under
-  raising the order, and under `uniformSharp` (`HasBesselPotentialSpaceExtension.add`,
-  `HasBesselPotentialSpaceExtension.uniformSharp`, and the lemmas after them). The linearity of the
-  operator in the symbol, its compatibility with the inclusions, with composition
-  (`HasBesselPotentialSpaceExtension.quantizeUniformBesselPotentialSpace_uniformSharp`,
-  `HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_uniformSharp`), and
-  across exponents
-  (`HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent`),
-  and the multiplication operators of symbols `f(x)`
-  (`HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_ofSpatial`) are
-  proved once from this property
-  (`HasBesselPotentialSpaceExtension.quantizeUniformBesselPotentialSpace_add` and the lemmas after
-  it), through the density lemma
-  `HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall`, and
-  specialized to symbols with compact spatial support
-  (`HasCompactSpatialSupport.hasBesselPotentialSpaceExtension`).
-* `IsUniformlySmoothing.exists_toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall`,
-  `IsUniformlySmoothing.memSobolev_toDistr_quantizeUniformBesselPotentialSpace_of_forall`: if
-  uniform symbols have the `H^{·,p}` extension property (`p < ∞`), uniformly smoothing symbols gain
-  every order of `H^{·,p}` regularity.
-* `hasBesselPotentialSpaceExtension_const`, `quantizeUniformBesselPotentialSpace_const`,
-  `hasBesselPotentialSpaceExtension_besselPotential`,
-  `quantizeUniformBesselPotentialSpace_besselPotential`,
-  `toDistr_quantizeUniformBesselPotentialSpace_besselPotential`: for `p < ∞`, constant symbols and
-  Bessel-potential symbols have the extension property over arbitrary complete complex normed
-  fibres, quantizing to `BesselPotentialSpace.postcomp` and the canonical isometric isomorphism
-  `H^{s,p} → H^{s - m,p}` (`TemperedDistribution.besselPotential` on tempered distributions).
-* `exists_norm_quantizeUniformBesselPotentialSpace_le_seminorm`: for symbols vanishing outside a
-  fixed compact set, the operator norm is at most a continuous seminorm of the symbol.
-* `continuous_quantizeUniformBesselPotentialSpace`: continuity of `Op(a)` in the operator norm
-  along a continuous family of such symbols.
-* `quantizeUniformBesselPotentialSpace_map`: for `1 < p < ∞` and compact spatial support, the
-  symbol `L ∘ a ∘ K` quantizes to `L ∘ Op(a) ∘ K` for constant fibre maps `L` and `K`, the
-  `H^{s,p}` form of `quantizeSobolev_map`.
-* `HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_sub`: the operator takes
-  differences of symbols to differences of operators.
-* `HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr`: the operators for
-  different orders `s` and for symbols with the same coefficient agree as maps of tempered
-  distributions;
-  `HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent` is the same
-  for different exponents `p` and `q`, through the Sobolev embedding `H^{s,p} ⊆ H^{s - δ,q}` for
-  `p < q`.
-* `HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_smulLeft`: the symbol
-  `ψ(x) a(x, ξ)` quantizes to `ψ Op(a)`.
-* `toDistr_quantizeUniformBesselPotentialSpace_ofSpatial_smul_id`: the symbol `φ(x)` quantizes to
-  multiplication by `φ`.
-* `toDistr_quantizeUniformBesselPotentialSpace_sharp`: `Op(a # b) = Op(a) ∘ Op(b)`.
-* `toDistr_apply_apply_eq_add_of_comp_eq_id_add`: the parametrix identity
-  `Op(b) Op(a) = 1 + Op(r)` passes from Schwartz space to bounded extensions of these operators on
-  Bessel-potential spaces, as an identity of tempered distributions.
+* {forward (full := TauCeti.Symbol.quantizeUniformBesselPotentialSpace)}`quantizeUniformBesselPotentialSpace`:
+  the bounded operator $`H^{s,p} \to H^{s - m,p}`, which for symbols with compact spatial support
+  extends $`\operatorname{Op}(a)` from Schwartz functions
+  ({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM)}`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM`).
+  For $`p = 2`, complex Hilbert spaces as fibres and compact spatial support it is
+  {name (full := TauCeti.Symbol.quantizeSobolev)}`quantizeSobolev`
+  ({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_two)}`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_two`).
+* {forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension)}`HasBesselPotentialSpaceExtension`:
+  the property that the operator extends $`\operatorname{Op}(a)` from Schwartz functions for every
+  $`s`. For $`p < \infty` it is closed under the linear operations on symbols, under raising the
+  order, and under
+  {forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.uniformSharp)}`uniformSharp`
+  ({forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.add)}`HasBesselPotentialSpaceExtension.add`,
+  {forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.uniformSharp)}`HasBesselPotentialSpaceExtension.uniformSharp`,
+  and the lemmas after them). The linearity of the operator in the symbol, its compatibility with
+  the inclusions, with composition
+  ({forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.quantizeUniformBesselPotentialSpace_uniformSharp)}`HasBesselPotentialSpaceExtension.quantizeUniformBesselPotentialSpace_uniformSharp`,
+  {forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_uniformSharp)}`HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_uniformSharp`),
+  and across exponents
+  ({forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent)}`HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent`),
+  and the multiplication operators of symbols $`f(x)`
+  ({forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_ofSpatial)}`HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_ofSpatial`)
+  are proved once from this property
+  ({forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.quantizeUniformBesselPotentialSpace_add)}`HasBesselPotentialSpaceExtension.quantizeUniformBesselPotentialSpace_add`
+  and the lemmas after it), through the density lemma
+  {forward (full := TauCeti.Symbol.HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall)}`HasBesselPotentialSpaceExtension.toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall`,
+  and specialized to symbols with compact spatial support
+  ({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.hasBesselPotentialSpaceExtension)}`HasCompactSpatialSupport.hasBesselPotentialSpaceExtension`).
+* {forward (full := TauCeti.Symbol.IsUniformlySmoothing.exists_toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall)}`IsUniformlySmoothing.exists_toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall`,
+  {forward (full := TauCeti.Symbol.IsUniformlySmoothing.memSobolev_toDistr_quantizeUniformBesselPotentialSpace_of_forall)}`IsUniformlySmoothing.memSobolev_toDistr_quantizeUniformBesselPotentialSpace_of_forall`:
+  if uniform symbols have the $`H^{\cdot,p}` extension property ($`p < \infty`), uniformly smoothing
+  symbols gain every order of $`H^{\cdot,p}` regularity.
+* {forward (full := TauCeti.Symbol.hasBesselPotentialSpaceExtension_const)}`hasBesselPotentialSpaceExtension_const`,
+  {forward (full := TauCeti.Symbol.quantizeUniformBesselPotentialSpace_const)}`quantizeUniformBesselPotentialSpace_const`,
+  {forward (full := TauCeti.Symbol.hasBesselPotentialSpaceExtension_besselPotential)}`hasBesselPotentialSpaceExtension_besselPotential`,
+  {forward (full := TauCeti.Symbol.quantizeUniformBesselPotentialSpace_besselPotential)}`quantizeUniformBesselPotentialSpace_besselPotential`,
+  {forward (full := TauCeti.Symbol.toDistr_quantizeUniformBesselPotentialSpace_besselPotential)}`toDistr_quantizeUniformBesselPotentialSpace_besselPotential`:
+  for $`p < \infty`, constant symbols and Bessel-potential symbols have the extension property over
+  arbitrary complete complex normed fibres, quantizing to {name}`BesselPotentialSpace.postcomp` and
+  the canonical isometric isomorphism $`H^{s,p} \to H^{s - m,p}`
+  ({name}`TemperedDistribution.besselPotential` on tempered distributions).
+* {forward (full := TauCeti.Symbol.exists_norm_quantizeUniformBesselPotentialSpace_le_seminorm)}`exists_norm_quantizeUniformBesselPotentialSpace_le_seminorm`:
+  for symbols vanishing outside a fixed compact set, the operator norm is at most a continuous
+  seminorm of the symbol.
+* {forward (full := TauCeti.Symbol.continuous_quantizeUniformBesselPotentialSpace)}`continuous_quantizeUniformBesselPotentialSpace`:
+  continuity of $`\operatorname{Op}(a)` in the operator norm along a continuous family of such
+  symbols.
+* {forward (full := TauCeti.Symbol.quantizeUniformBesselPotentialSpace_map)}`quantizeUniformBesselPotentialSpace_map`:
+  for $`1 < p < \infty` and compact spatial support, the symbol $`L \circ a \circ K` quantizes to
+  $`L \circ \operatorname{Op}(a) \circ K` for constant fibre maps $`L` and $`K`, the $`H^{s,p}` form
+  of {name (full := TauCeti.Symbol.quantizeSobolev_map)}`quantizeSobolev_map`.
+* {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_sub)}`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_sub`:
+  the operator takes differences of symbols to differences of operators.
+* {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr)}`HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr`:
+  the operators for different orders $`s` and for symbols with the same coefficient agree as maps of
+  tempered distributions;
+  {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent)}`HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent`
+  is the same for different exponents $`p` and $`q`, through the Sobolev embedding
+  $`H^{s,p} \subseteq H^{s - \delta,q}` for $`p < q`.
+* {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_smulLeft)}`HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_smulLeft`:
+  the symbol $`\psi(x) a(x, \xi)` quantizes to $`\psi \operatorname{Op}(a)`.
+* {forward (full := TauCeti.Symbol.toDistr_quantizeUniformBesselPotentialSpace_ofSpatial_smul_id)}`toDistr_quantizeUniformBesselPotentialSpace_ofSpatial_smul_id`:
+  the symbol $`\varphi(x)` quantizes to multiplication by $`\varphi`.
+* {forward (full := TauCeti.Symbol.toDistr_quantizeUniformBesselPotentialSpace_sharp)}`toDistr_quantizeUniformBesselPotentialSpace_sharp`:
+  $`\operatorname{Op}(a \# b) = \operatorname{Op}(a) \circ \operatorname{Op}(b)`.
+* {forward (full := TauCeti.Symbol.toDistr_apply_apply_eq_add_of_comp_eq_id_add)}`toDistr_apply_apply_eq_add_of_comp_eq_id_add`:
+  the parametrix identity $`\operatorname{Op}(b) \operatorname{Op}(a) = 1 + \operatorname{Op}(r)`
+  passes from Schwartz space to bounded extensions of these operators on Bessel-potential spaces, as
+  an identity of tempered distributions.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.31)
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (3.31)
   (the Fourier transform in the position of a symbol with compact spatial support, used there
-  for `p = 2`).
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Theorem 6.2.7 (Mihlin–Hörmander).
-* G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2nd ed.,
+  for $`p = 2`).
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Theorem 6.2.7 (Mihlin–Hörmander).
+* G. B. Folland, _Real Analysis: Modern Techniques and Their Applications_, 2nd ed.,
   Theorem 6.19 (Minkowski's integral inequality).
 -/
 
@@ -159,12 +179,13 @@ namespace Symbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {t : ℝ} {b : Symbol n V W t}
 
-/-- The multiplier `ζ ↦ ⟨ζ + η⟩ ^ (-t) b̂(η, 2πζ)`. -/
+/-- The multiplier $`\zeta \mapsto \langle\zeta + \eta\rangle^{-t} \hat{b}(\eta, 2\pi\zeta)`. -/
 private def shiftedMultiplier (b : Symbol n V W t) (η ζ : CoordinateSpace n) :
     V →L[ℂ] W :=
   (1 + ‖ζ + η‖ ^ 2) ^ (-t / 2) • 𝓕 (fun y ↦ b.coefficient (y, (2 * π) • ζ)) η
 
-/-- The weight `ζ ↦ ⟨ζ + η⟩ ^ (-t)` of the shifted multiplier is smooth. -/
+/-- The weight $`\zeta \mapsto \langle\zeta + \eta\rangle^{-t}` of the shifted multiplier is smooth.
+-/
 private theorem contDiff_shiftedWeight (t : ℝ) (η : CoordinateSpace n) :
     ContDiff ℝ ∞ fun ζ : CoordinateSpace n ↦ (1 + ‖ζ + η‖ ^ 2) ^ (-t / 2) :=
   (Function.hasTemperateGrowth_one_add_norm_sq_rpow (CoordinateSpace n) _).1.comp
@@ -176,16 +197,17 @@ private theorem HasCompactSpatialSupport.contDiff_shiftedMultiplier
   (contDiff_shiftedWeight t η).smul (hb.contDiff_fourier_slice_smul η)
 
 /-- The constants of a family of nonnegative per-order bounds combine into one bound: their sum
-over `Finset.range N` is nonnegative and dominates each of its terms. -/
+over {lean}`Finset.range N` is nonnegative and dominates each of its terms. -/
 private theorem sum_range_nonneg_and_le {B : ℕ → ℝ} (hB0 : ∀ j, 0 ≤ B j) (N : ℕ) :
     0 ≤ ∑ j ∈ Finset.range N, B j ∧ ∀ j < N, B j ≤ ∑ i ∈ Finset.range N, B i :=
   ⟨Finset.sum_nonneg fun j _ ↦ hB0 j,
     fun _ hj ↦ Finset.single_le_sum (fun i _ ↦ hB0 i) (Finset.mem_range.2 hj)⟩
 
-/-- **Mihlin bounds of the shifted multiplier.** There is a constant `M`, depending only on `n`,
-`t`, `k` and `r`, with the following property. If the derivatives of order at most `k` of
-`ξ ↦ b̂(η, ξ)` are bounded by `B ⟨ξ⟩ ^ (t - j) ⟨η⟩ ^ (-(r + |t| + k))`, then
-`‖D^k N_η(ζ)‖ ≤ M B ⟨ζ⟩ ^ (-k) ⟨η⟩ ^ (-r)`. -/
+/-- *Mihlin bounds of the shifted multiplier.* There is a constant $`M`, depending only on
+{lean}`n`, {lean}`t`, {lean}`k` and {lean}`r`, with the following property. If the derivatives of
+order at most {lean}`k` of $`\xi \mapsto \hat{b}(\eta, \xi)` are bounded by
+$`B \langle\xi\rangle^{t - j} \langle\eta\rangle^{-(r + |t| + k)}`, then
+$`\|D^k N_{\eta}(\zeta)\| \le M B \langle\zeta\rangle^{-k} \langle\eta\rangle^{-r}`. -/
 private theorem exists_norm_iteratedFDeriv_shiftedMultiplier_le_mul (k : ℕ) (r : ℝ) :
     ∃ M, 0 ≤ M ∧ ∀ b : Symbol n V W t, b.HasCompactSpatialSupport → ∀ B, 0 ≤ B →
       (∀ j ≤ k, ∀ η ξ : CoordinateSpace n,
@@ -230,8 +252,9 @@ private theorem exists_norm_iteratedFDeriv_shiftedMultiplier_le_mul (k : ℕ) (r
         have : (i : ℝ) ≤ k := mod_cast hik
         linarith
 
-/-- **Mihlin bounds of the shifted multiplier.** `‖D^k N_η(ζ)‖ ≤ C ⟨ζ⟩ ^ (-k) ⟨η⟩ ^ (-r)`, for
-every `k` and `r`. -/
+/-- *Mihlin bounds of the shifted multiplier.*
+$`\|D^k N_{\eta}(\zeta)\| \le C \langle\zeta\rangle^{-k} \langle\eta\rangle^{-r}`, for every
+{lean}`k` and {lean}`r`. -/
 private theorem HasCompactSpatialSupport.exists_norm_iteratedFDeriv_shiftedMultiplier_le
     (hb : b.HasCompactSpatialSupport) (k : ℕ) (r : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ η ζ : CoordinateSpace n,
@@ -247,7 +270,7 @@ private theorem HasCompactSpatialSupport.exists_norm_iteratedFDeriv_shiftedMulti
   gcongr
   exact hS j (by omega)
 
-/-- The shifted multiplier is bounded by `C ⟨η⟩ ^ (-r)`, uniformly in `ζ`. -/
+/-- The shifted multiplier is bounded by $`C \langle\eta\rangle^{-r}`, uniformly in $`\zeta`. -/
 private theorem HasCompactSpatialSupport.exists_norm_shiftedMultiplier_le
     (hb : b.HasCompactSpatialSupport) (r : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ η ζ : CoordinateSpace n,
@@ -266,8 +289,9 @@ private theorem HasCompactSpatialSupport.continuous_shiftedMultiplier
       1 + ‖q.1 + q.2‖ ^ 2).rpow_const fun _ ↦ Or.inl (by positivity)
   exact hw.smul h
 
-/-- The composition symbol of the Bessel weight of order `-t` with `b`, at the angular frequency
-`2πζ`, is the superposition `∫ exp(2πi ⟪η, x⟫) N_η(ζ) dη`. -/
+/-- The composition symbol of the Bessel weight of order $`-t` with {lean}`b`, at the angular
+frequency $`2\pi\zeta`, is the superposition
+$`\int \exp(2\pi i \langle\eta, x\rangle) N_\eta(\zeta) \, d\eta`. -/
 private theorem coefficient_besselPotential_sharp (hb : b.HasCompactSpatialSupport)
     (x ζ : CoordinateSpace n) :
     ((besselPotential (-t) : Symbol n W W (-t)).sharp b hb).coefficient (x, (2 * π) • ζ) =
@@ -279,9 +303,10 @@ private theorem coefficient_besselPotential_sharp (hb : b.HasCompactSpatialSuppo
   simp only [coefficient_besselPotential, h, shiftedMultiplier]
   rw [ContinuousLinearMap.smul_comp, ContinuousLinearMap.id_comp, Complex.coe_smul]
 
-/-- **The superposition formula.** The quantization of the composition symbol of the Bessel
-weight of order `-t` with `b` is a superposition of modulated Fourier multipliers:
-`Op(⟨ξ⟩^(-t) # b) w (x) = ∫ exp(2πi ⟪η, x⟫) 𝓕⁻ (N_η 𝓕 w) (x) dη`. -/
+/-- *The superposition formula.* The quantization of the composition symbol of the Bessel weight of
+order $`-t` with {lean}`b` is a superposition of modulated Fourier multipliers:
+$`\operatorname{Op}(\langle\xi\rangle^{-t} \# b)(w)(x) = \int \exp(2\pi i \langle \eta, x\rangle) \mathcal{F}^{-1}(N_\eta \mathcal{F} w)(x) \, d\eta`.
+-/
 private theorem quantizeSchwartzValue_besselPotential_sharp_eq_integral
     (hb : b.HasCompactSpatialSupport) (w : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue ((besselPotential (-t) : Symbol n W W (-t)).sharp b hb).coefficient w x =
@@ -292,9 +317,9 @@ private theorem quantizeSchwartzValue_besselPotential_sharp_eq_integral
     integrable_one_add_norm_sq_rpow_neg_succ_div_two (fun η ζ ↦ (hC η ζ).trans_eq (by simp))
     (coefficient_besselPotential_sharp hb x) w
 
-/-- In dimension `0` every quantization is bounded on `Lᵖ`: positions and frequencies range over
-a single point of mass `μ`, so `Op(a) w = μ a(0, 0) (w 0)` up to that mass, and
-`‖Op(a) w‖_p ≤ μ ‖a(0, 0)‖ μ ‖w‖_p`. -/
+/-- In dimension $`0` every quantization is bounded on $`L^p`: positions and frequencies range over
+a single point of mass $`\mu`, so $`\operatorname{Op}(a) w = \mu a(0, 0) (w 0)` up to that mass, and
+$`\|\operatorname{Op}(a) w\|_p \le \mu \|a(0, 0)\| \mu \|w\|_p`. -/
 private theorem eLpNorm_quantizeSchwartzValue_le_of_dim_zero {m : ℝ} (a : Symbol 0 V W m)
     (p : ℝ≥0∞) (w : 𝓢(CoordinateSpace 0, V)) :
     eLpNorm (quantizeSchwartzValue a.coefficient w) p volume ≤
@@ -316,9 +341,9 @@ private theorem eLpNorm_quantizeSchwartzValue_le_of_dim_zero {m : ℝ} (a : Symb
     (le_of_eq (by ring))
   rw [Circle.norm_smul, Subsingleton.elim y x]
 
-/-- In dimension `0`, the value at the single point of the composition symbol of the Bessel
-weight of order `-t` with `b` is at most `μ B`, where `μ` is the mass of the point and `B` bounds
-the Fourier transform `b̂` of the position slice. -/
+/-- In dimension $`0`, the value at the single point of the composition symbol of the Bessel weight
+of order $`-t` with {lean}`b` is at most $`\mu B`, where $`\mu` is the mass of the point and
+{lean}`B` bounds the Fourier transform $`\hat{b}` of the position slice. -/
 private theorem norm_coefficient_besselPotential_sharp_le_of_dim_zero {b : Symbol 0 V W t}
     (hb : b.HasCompactSpatialSupport) {B : ℝ}
     (hB : ‖𝓕 (fun y ↦ b.coefficient (y, 0)) 0‖ ≤ B) :
@@ -332,8 +357,8 @@ private theorem norm_coefficient_besselPotential_sharp_le_of_dim_zero {b : Symbo
     zero_add, norm_zero]
   simpa using hB
 
-/-- The modulated multipliers `(η, x) ↦ 𝓕⁻ (N_η 𝓕 w) (x)` of the superposition formula are jointly
-continuous, by dominated convergence. -/
+/-- The modulated multipliers $`(\eta, x) \mapsto \mathcal{F}^- (N_{\eta} \mathcal{F} w) (x)` of the
+superposition formula are jointly continuous, by dominated convergence. -/
 private theorem HasCompactSpatialSupport.continuous_fourierInv_shiftedMultiplier
     (hb : b.HasCompactSpatialSupport) (w : 𝓢(CoordinateSpace n, V)) :
     Continuous fun q : CoordinateSpace n × CoordinateSpace n ↦
@@ -356,10 +381,12 @@ private theorem HasCompactSpatialSupport.continuous_fourierInv_shiftedMultiplier
 
 variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
 
-/-- **The Mihlin–Hörmander bound for each multiplier.** Let `1 < p < ∞` in positive dimension.
-There is a constant `C₀`, depending only on `n`, `p`, `V` and `W`, such that if the multipliers
-`N_η` satisfy Mihlin's condition `‖D^k N_η(ζ)‖ ≤ S ⟨ζ⟩ ^ (-k) ⟨η⟩ ^ (-(n + 1))` for `k ≤ n + 1`,
-then `‖𝓕⁻ (N_η 𝓕 w)‖_p ≤ C₀ S ⟨η⟩ ^ (-(n + 1)) ‖w‖_p`. -/
+/-- *The Mihlin–Hörmander bound for each multiplier.* Let $`1 < p < \infty` in positive dimension.
+There is a constant $`C_0`, depending only on {lean}`n`, {lean}`p`, {lean}`V` and {lean}`W`, such
+that if the multipliers $`N_{\eta}` satisfy Mihlin's condition
+$`\|D^k N_{\eta}(\zeta)\| \le S \langle\zeta\rangle^{-k} \langle\eta\rangle^{-(n + 1)}` for
+$`k \le n + 1`, then
+$`\|\mathcal{F}^- (N_{\eta} \mathcal{F} w)\|_p \le C_0 S \langle\eta\rangle^{-(n + 1)} \|w\|_p`. -/
 private theorem exists_eLpNorm_fourierInv_shiftedMultiplier_le_mul [NeZero n] {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C₀ : ℝ≥0, ∀ (b : Symbol n V W t), b.HasCompactSpatialSupport → ∀ S : ℝ, 0 ≤ S →
@@ -395,12 +422,14 @@ private theorem exists_eLpNorm_fourierInv_shiftedMultiplier_le_mul [NeZero n] {p
   rw [← ENNReal.ofNNReal_toNNReal]
   exact hC₀ hgrowth hA w
 
-/-- **The `Lᵖ` estimate in positive dimension.** Let `1 < p < ∞`. There is a constant `L`,
-depending only on `n`, `p`, `V` and `W`, such that if the multipliers `N_η` satisfy Mihlin's
-condition `‖D^k N_η(ζ)‖ ≤ S ⟨ζ⟩ ^ (-k) ⟨η⟩ ^ (-(n + 1))` for `k ≤ n + 1`, then the quantization
-of the composition symbol `⟨ξ⟩ ^ (-t) # b` satisfies `‖Op(⟨ξ⟩ ^ (-t) # b) w‖_p ≤ L S ‖w‖_p` on
-Schwartz functions: the superposition formula and Minkowski's integral inequality sum the bounds
-for the single multipliers over `η`. -/
+/-- *The $`L^p` estimate in positive dimension.* Let $`1 < p < \infty`. There is a constant $`L`,
+depending only on {lean}`n`, {lean}`p`, {lean}`V` and {lean}`W`, such that if the multipliers
+$`N_{\eta}` satisfy Mihlin's condition
+$`\|D^k N_{\eta}(\zeta)\| \le S \langle\zeta\rangle^{-k} \langle\eta\rangle^{-(n + 1)}` for
+$`k \le n + 1`, then the quantization of the composition symbol $`\langle\xi\rangle^{-t} \# b`
+satisfies $`\|\operatorname{Op}(\langle\xi\rangle^{-t} \# b) w\|_p \le L S \|w\|_p` on Schwartz
+functions: the superposition formula and Minkowski's integral inequality sum the bounds for the
+single multipliers over $`\eta`. -/
 private theorem exists_eLpNorm_quantizeSchwartzValue_sharp_le_mul_of_shiftedMultiplier [NeZero n]
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ L : ℝ≥0, ∀ (b : Symbol n V W t) (hb : b.HasCompactSpatialSupport) (S : ℝ), 0 ≤ S →
@@ -452,12 +481,13 @@ private theorem exists_eLpNorm_quantizeSchwartzValue_sharp_le_mul_of_shiftedMult
     _ = _ := by
         rw [ENNReal.coe_mul, ENNReal.coe_toNNReal hI]
 
-/-- **The `Lᵖ` estimate.** Let `1 < p < ∞`. There is a constant `L`, depending only on `n`, `t`,
-`p`, `V` and `W`, with the following property. If `b` is a symbol of order `t` with compact spatial
-support and the derivatives of order at most `n + 1` of `ξ ↦ b̂(η, ξ)` are bounded by
-`B ⟨ξ⟩ ^ (t - j) ⟨η⟩ ^ (-R)`, where `R = (n + 1) + |t| + (n + 1)`, then the quantization of the
-composition symbol `⟨ξ⟩ ^ (-t) # b` satisfies `‖Op(⟨ξ⟩ ^ (-t) # b) w‖_p ≤ L B ‖w‖_p` on Schwartz
-functions. -/
+/-- *The $`L^p` estimate.* Let $`1 < p < \infty`. There is a constant $`L`, depending only on
+{lean}`n`, {lean}`t`, {lean}`p`, {lean}`V` and {lean}`W`, with the following property. If $`b` is a
+symbol of order {lean}`t` with compact spatial support and the derivatives of order at most $`n + 1`
+of $`\xi \mapsto \hat{b}(\eta, \xi)` are bounded by
+$`B \langle\xi\rangle^{t - j} \langle\eta\rangle^{-R}`, where $`R = (n + 1) + |t| + (n + 1)`, then
+the quantization of the composition symbol $`\langle\xi\rangle^{-t} \# b` satisfies
+$`\|\operatorname{Op}(\langle\xi\rangle^{-t} \# b) w\|_p \le L B \|w\|_p` on Schwartz functions. -/
 private theorem exists_eLpNorm_quantizeSchwartzValue_sharp_le_mul {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ L : ℝ≥0, ∀ (b : Symbol n V W t) (hb : b.HasCompactSpatialSupport) (B : ℝ), 0 ≤ B →
@@ -505,9 +535,10 @@ private theorem exists_eLpNorm_quantizeSchwartzValue_sharp_le_mul {p : ℝ≥0�
 variable [CompleteSpace V] [CompleteSpace W]
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **From `Lᵖ` to `H^{s,p}`.** Let `b = a ⟨ξ⟩ ^ (-s)`, of order `m - s`. A constant `C` in the
-`Lᵖ` estimate for `Op(⟨ξ⟩ ^ (s - m) # b)` on Schwartz functions bounds
-`Op(a) : H^{s,p} → H^{s - m,p}` on Schwartz functions. -/
+/-- *From $`L^p` to $`H^{s,p}`.* Let $`b = a \langle\xi\rangle^{-s}`, of order $`m - s`. A constant
+{lean}`C` in the $`L^p` estimate for $`\operatorname{Op}(\langle\xi\rangle^{s - m} \# b)` on
+Schwartz functions bounds $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` on Schwartz functions.
+-/
 private theorem HasCompactSpatialSupport.norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le
     {m : ℝ} {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (s : ℝ)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {C : ℝ≥0}
@@ -558,7 +589,7 @@ private theorem HasCompactSpatialSupport.norm_toBesselPotentialSpaceCLM_quantize
     (w.memLp p (zero_lt_one.trans_le Fact.out).ne').eLpNorm_ne_top)
     (hC w)
 
-/-- On Schwartz functions, `Op(a) : H^{s,p} → H^{s - m,p}` is bounded. -/
+/-- On Schwartz functions, $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` is bounded. -/
 private theorem HasCompactSpatialSupport.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le
     {m : ℝ} {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (s : ℝ)
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -578,22 +609,24 @@ private theorem HasCompactSpatialSupport.exists_norm_toBesselPotentialSpaceCLM_q
     exact hB' j (by omega)
   · rw [ENNReal.coe_mul, ENNReal.ofNNReal_toNNReal]
 
-/-! ### The operator on `H^{s,p}` -/
+/-! ### The operator on $`H^{s,p}` -/
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **Pseudodifferential operators on `H^{s,p}`.** For a symbol `a` of order `m` whose estimates
-are uniform in the position, the left quantization `Op(a)` as a bounded operator
-`H^{s,p}(ℝⁿ; V) → H^{s - m,p}(ℝⁿ; W)`. Let `1 < p < ∞`. If `a` has compact spatial support and
-`V` and `W` are finite-dimensional, or if `V` and `W` are complex Hilbert spaces, it extends
-`Op(a)` from Schwartz functions: on a Schwartz function `u` it is the Schwartz function `Op(a) u`
-(`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM` and
-`quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM` in the namespace `TauCeti.Symbol`),
-and by density of the Schwartz functions it is the unique continuous linear map with this property
-(`BesselPotentialSpace.continuousLinearMap_ext`). Otherwise its value is unspecified. For `p = 2`,
-complex Hilbert spaces `V` and `W` and compact spatial support it is
-`TauCeti.Symbol.quantizeSobolev`
-(`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_two` in the namespace
-`TauCeti.Symbol`). -/
+/-- *Pseudodifferential operators on $`H^{s,p}`.* For a symbol {lean}`a` of order {lean}`m` whose
+estimates are uniform in the position, the left quantization $`\operatorname{Op}(a)` as a bounded
+operator $`H^{s,p}(\mathbb{R}^n; V) \to H^{s - m,p}(\mathbb{R}^n; W)`. Let $`1 < p < \infty`. If
+{lean}`a` has compact spatial support and {lean}`V` and {lean}`W` are finite-dimensional, or if
+{lean}`V` and {lean}`W` are complex Hilbert spaces, it extends $`\operatorname{Op}(a)` from Schwartz
+functions: on a Schwartz function $`u` it is the Schwartz function $`\operatorname{Op}(a) u`
+({forward}`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM`
+and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Lp.BesselPotentialSpace")}`TauCeti.Symbol.quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM`
+in the namespace {name}`TauCeti.Symbol`), and by density of the Schwartz functions it is the unique
+continuous linear map with this property ({name}`BesselPotentialSpace.continuousLinearMap_ext`).
+Otherwise its value is unspecified. For $`p = 2`, complex Hilbert spaces {lean}`V` and {lean}`W` and
+compact spatial support it is {name}`TauCeti.Symbol.quantizeSobolev`
+({forward}`HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_two` in the namespace
+{name}`TauCeti.Symbol`). -/
 def quantizeUniformBesselPotentialSpace {m : ℝ} (a : Symbol n V W m) (ha : a.IsUniform) (s : ℝ)
     (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     H^{s, p}(CoordinateSpace n, V) →L[ℂ] H^{s - m, p}(CoordinateSpace n, W) :=
@@ -606,9 +639,11 @@ section Operator
 variable {m m' : ℝ} {a : Symbol n V W m} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **The extension property from the `H^{s,p}` estimate.** Let `p < ∞`. If
-`‖Op(a) u‖_{H^{s - m,p}} ≤ C ‖u‖_{H^{s,p}}` for every Schwartz function `u`, then on a Schwartz
-function `u` the operator `Op(a) : H^{s,p} → H^{s - m,p}` is the Schwartz function `Op(a) u`. -/
+/-- *The extension property from the $`H^{s,p}` estimate.* Let $`p < \infty`. If
+$`\|\operatorname{Op}(a) u\|_{H^{s - m,p}} \le C \|u\|_{H^{s,p}}` for every Schwartz function
+{lean}`u`, then on a Schwartz function {lean}`u` the operator
+$`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` is the Schwartz function
+$`\operatorname{Op}(a) u`. -/
 theorem quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM_of_norm_le
     (ha : a.IsUniform) {s : ℝ} (hp_top : p ≠ (∞ : ℝ≥0∞)) {C : ℝ}
     (hC : ∀ u : 𝓢(CoordinateSpace n, V),
@@ -627,13 +662,15 @@ section Extension
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
 
-/-- **The extension property.** `a.HasBesselPotentialSpaceExtension ha p` states that for every
-real `s` the operator `Op(a) : H^{s,p} → H^{s - m,p}` extends `Op(a)` from Schwartz functions: on a
-Schwartz function `u` it is the Schwartz function `Op(a) u`. For `1 < p < ∞` this holds if `a` has
-compact spatial support and `V` and `W` are finite-dimensional
-(`TauCeti.Symbol.HasCompactSpatialSupport.hasBesselPotentialSpaceExtension`), and if `V` and `W`
-are complex Hilbert spaces (`TauCeti.Symbol.IsUniform.hasBesselPotentialSpaceExtension`). The
-linearity of the operator in the symbol and its compatibility with the inclusions and with
+/-- *The extension property.* {lean}`a.HasBesselPotentialSpaceExtension ha p` states that for every
+real $`s` the operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` extends
+$`\operatorname{Op}(a)` from Schwartz functions: on a Schwartz function $`u` it is the Schwartz
+function $`\operatorname{Op}(a) u`. For $`1 < p < \infty` this holds if {lean}`a` has compact
+spatial support and {lean}`V` and {lean}`W` are finite-dimensional
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.hasBesselPotentialSpaceExtension`), and if
+{lean}`V` and {lean}`W` are complex Hilbert spaces
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Lp.BesselPotentialSpace")}`TauCeti.Symbol.IsUniform.hasBesselPotentialSpaceExtension`).
+The linearity of the operator in the symbol and its compatibility with the inclusions and with
 composition follow from this property alone. -/
 def HasBesselPotentialSpaceExtension (a : Symbol n V W m) (ha : a.IsUniform) (p : ℝ≥0∞)
     [Fact (1 ≤ p)] : Prop :=
@@ -641,7 +678,7 @@ def HasBesselPotentialSpaceExtension (a : Symbol n V W m) (ha : a.IsUniform) (p 
     a.quantizeUniformBesselPotentialSpace ha s p (toBesselPotentialSpaceCLM s p u) =
       toBesselPotentialSpaceCLM (s - m) p (quantizeUniformCLM a ha u)
 
-/-- Unfolding `TauCeti.Symbol.HasBesselPotentialSpaceExtension`. -/
+/-- Unfolding {name}`TauCeti.Symbol.HasBesselPotentialSpaceExtension`. -/
 theorem hasBesselPotentialSpaceExtension_iff {ha : a.IsUniform} :
     a.HasBesselPotentialSpaceExtension ha p ↔
       ∀ (s : ℝ) (u : 𝓢(CoordinateSpace n, V)),
@@ -653,17 +690,18 @@ namespace HasBesselPotentialSpaceExtension
 
 variable {ha : a.IsUniform}
 
-/-- On a Schwartz function `u`, the operator `Op(a) : H^{s,p} → H^{s - m,p}` is the Schwartz
-function `Op(a) u`. -/
+/-- On a Schwartz function {lean}`u`, the operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}`
+is the Schwartz function $`\operatorname{Op}(a) u`. -/
 theorem quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM
     (h : a.HasBesselPotentialSpaceExtension ha p) (s : ℝ) (u : 𝓢(CoordinateSpace n, V)) :
     a.quantizeUniformBesselPotentialSpace ha s p (toBesselPotentialSpaceCLM s p u) =
       toBesselPotentialSpaceCLM (s - m) p (quantizeUniformCLM a ha u) :=
   h s u
 
-/-- **Identities of tempered distributions by density.** Let `p < ∞`. If a continuous linear map
-`T : H^{s,p} → 𝓢'` takes each Schwartz function `u` to the Schwartz function `Op(a) u`, then it
-takes every `u ∈ H^{s,p}` to the tempered distribution of `Op(a) u`. -/
+/-- *Identities of tempered distributions by density.* Let $`p < \infty`. If a continuous linear map
+$`T : H^{s,p} \to \mathcal{S}'` takes each Schwartz function {lean}`u` to the Schwartz function
+$`\operatorname{Op}(a) u`, then it takes every $`u \in H^{s,p}` to the tempered distribution of
+$`\operatorname{Op}(a) u`. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall
     (h : a.HasBesselPotentialSpaceExtension ha p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s : ℝ}
     (T : H^{s, p}(CoordinateSpace n, V) →L[ℂ] 𝓢'(CoordinateSpace n, W))
@@ -676,9 +714,10 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall
     BesselPotentialSpace.continuousLinearMap_ext hp_top fun v ↦ by simp [h s v, hT v]
   simpa using congr($key u)
 
-/-- **The extension property from comparison operators.** Let `p < ∞`. If for every real `s`
-some continuous linear map `H^{s,p} → H^{s - m,p}` takes each Schwartz function `u` to the Schwartz
-function `Op(a) u`, then `a` has the extension property. -/
+/-- *The extension property from comparison operators.* Let $`p < \infty`. If for every real
+{lean}`s` some continuous linear map $`H^{s,p} \to H^{s - m,p}` takes each Schwartz function
+{lean}`u` to the Schwartz function $`\operatorname{Op}(a) u`, then {lean}`a` has the extension
+property. -/
 private theorem of_forall_exists (hp_top : p ≠ (∞ : ℝ≥0∞))
     (h : ∀ s, ∃ T : H^{s, p}(CoordinateSpace n, V) →L[ℂ] H^{s - m, p}(CoordinateSpace n, W),
       ∀ u, T (toBesselPotentialSpaceCLM s p u) =
@@ -688,7 +727,7 @@ private theorem of_forall_exists (hp_top : p ≠ (∞ : ℝ≥0∞))
   exact quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM_of_norm_le ha hp_top
     (C := ‖T‖) (fun v ↦ hT v ▸ T.le_opNorm _) u
 
-/-- Let `p < ∞`. The extension property is preserved by sums of symbols. -/
+/-- Let $`p < \infty`. The extension property is preserved by sums of symbols. -/
 theorem add {b : Symbol n V W m} {hb : b.IsUniform} (ha' : a.HasBesselPotentialSpaceExtension ha p)
     (hb' : b.HasBesselPotentialSpaceExtension hb p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (a + b).HasBesselPotentialSpaceExtension (ha.add hb) p :=
@@ -696,19 +735,19 @@ theorem add {b : Symbol n V W m} {hb : b.IsUniform} (ha' : a.HasBesselPotentialS
     b.quantizeUniformBesselPotentialSpace hb s p,
     fun u ↦ by simp [ha' s u, hb' s u, quantizeUniformCLM_add ha hb]⟩
 
-/-- Let `p < ∞`. The extension property is preserved by scalar multiples of symbols. -/
+/-- Let $`p < \infty`. The extension property is preserved by scalar multiples of symbols. -/
 theorem smul (ha' : a.HasBesselPotentialSpaceExtension ha p) (c : ℂ) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (c • a).HasBesselPotentialSpaceExtension (ha.smul c) p :=
   of_forall_exists hp_top fun s ↦ ⟨c • a.quantizeUniformBesselPotentialSpace ha s p,
     fun u ↦ by simp [ha' s u, quantizeUniformCLM_smul ha]⟩
 
-/-- Let `p < ∞`. The extension property is preserved by negating the symbol. -/
+/-- Let $`p < \infty`. The extension property is preserved by negating the symbol. -/
 theorem neg (ha' : a.HasBesselPotentialSpaceExtension ha p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (-a).HasBesselPotentialSpaceExtension ha.neg p :=
   of_forall_exists hp_top fun s ↦ ⟨-a.quantizeUniformBesselPotentialSpace ha s p,
     fun u ↦ by simp [ha' s u, quantizeUniformCLM_neg ha]⟩
 
-/-- Let `p < ∞`. The extension property is preserved by differences of symbols. -/
+/-- Let $`p < \infty`. The extension property is preserved by differences of symbols. -/
 theorem sub {b : Symbol n V W m} {hb : b.IsUniform} (ha' : a.HasBesselPotentialSpaceExtension ha p)
     (hb' : b.HasBesselPotentialSpaceExtension hb p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (a - b).HasBesselPotentialSpaceExtension (ha.sub hb) p :=
@@ -716,8 +755,8 @@ theorem sub {b : Symbol n V W m} {hb : b.IsUniform} (ha' : a.HasBesselPotentialS
     b.quantizeUniformBesselPotentialSpace hb s p,
     fun u ↦ by simp [ha' s u, hb' s u, quantizeUniformCLM_sub ha hb]⟩
 
-/-- Let `p < ∞`. The extension property is preserved by viewing a symbol of order `m` as a symbol
-of order `m' ≥ m`. -/
+/-- Let $`p < \infty`. The extension property is preserved by viewing a symbol of order {lean}`m` as
+a symbol of order $`m' \ge m`. -/
 theorem inclusion (ha' : a.HasBesselPotentialSpaceExtension ha p) (h : m ≤ m')
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (Symbol.inclusion h a).HasBesselPotentialSpaceExtension (ha.inclusion h) p :=
@@ -726,7 +765,7 @@ theorem inclusion (ha' : a.HasBesselPotentialSpaceExtension ha p) (h : m ≤ m')
     fun u ↦ by simp [ha' s u, BesselPotentialSpace.inclusion_toBesselPotentialSpaceCLM,
       quantizeUniformCLM_inclusion ha h]⟩
 
-/-- The operator `Op(a) : H^{s,p} → H^{s - m,p}` is additive in the symbol. -/
+/-- The operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` is additive in the symbol. -/
 theorem quantizeUniformBesselPotentialSpace_add {b : Symbol n V W m} {hb : b.IsUniform}
     (ha' : a.HasBesselPotentialSpaceExtension ha p) (hb' : b.HasBesselPotentialSpaceExtension hb p)
     (s : ℝ) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -736,7 +775,7 @@ theorem quantizeUniformBesselPotentialSpace_add {b : Symbol n V W m} {hb : b.IsU
   refine BesselPotentialSpace.continuousLinearMap_ext hp_top fun u ↦ ?_
   simp [ha' s u, hb' s u, ha'.add hb' hp_top s u, quantizeUniformCLM_add ha hb]
 
-/-- The operator `Op(a) : H^{s,p} → H^{s - m,p}` is homogeneous in the symbol. -/
+/-- The operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` is homogeneous in the symbol. -/
 theorem quantizeUniformBesselPotentialSpace_smul (ha' : a.HasBesselPotentialSpaceExtension ha p)
     (c : ℂ) (s : ℝ) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (c • a).quantizeUniformBesselPotentialSpace (ha.smul c) s p =
@@ -744,8 +783,8 @@ theorem quantizeUniformBesselPotentialSpace_smul (ha' : a.HasBesselPotentialSpac
   refine BesselPotentialSpace.continuousLinearMap_ext hp_top fun u ↦ ?_
   simp [ha' s u, ha'.smul c hp_top s u, quantizeUniformCLM_smul ha]
 
-/-- The operator `Op(a) : H^{s,p} → H^{s - m,p}` takes the negated symbol to the negated
-operator. -/
+/-- The operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` takes the negated symbol to the
+negated operator. -/
 theorem quantizeUniformBesselPotentialSpace_neg (ha' : a.HasBesselPotentialSpaceExtension ha p)
     (s : ℝ) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (-a).quantizeUniformBesselPotentialSpace ha.neg s p =
@@ -753,8 +792,8 @@ theorem quantizeUniformBesselPotentialSpace_neg (ha' : a.HasBesselPotentialSpace
   refine BesselPotentialSpace.continuousLinearMap_ext hp_top fun u ↦ ?_
   simp [ha' s u, ha'.neg hp_top s u, quantizeUniformCLM_neg ha]
 
-/-- The operator `Op(a) : H^{s,p} → H^{s - m,p}` takes differences of symbols to differences of
-operators. -/
+/-- The operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` takes differences of symbols to
+differences of operators. -/
 theorem quantizeUniformBesselPotentialSpace_sub {b : Symbol n V W m} {hb : b.IsUniform}
     (ha' : a.HasBesselPotentialSpaceExtension ha p) (hb' : b.HasBesselPotentialSpaceExtension hb p)
     (s : ℝ) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -764,9 +803,9 @@ theorem quantizeUniformBesselPotentialSpace_sub {b : Symbol n V W m} {hb : b.IsU
   refine BesselPotentialSpace.continuousLinearMap_ext hp_top fun u ↦ ?_
   simp [ha' s u, hb' s u, ha'.sub hb' hp_top s u, quantizeUniformCLM_sub ha hb]
 
-/-- **Changing the order of the symbol.** Viewing a symbol of order `m` as a symbol of order
-`m' ≥ m` gives the operator `H^{s,p} → H^{s - m,p}` followed by the inclusion
-`H^{s - m,p} ⊆ H^{s - m',p}`. -/
+/-- *Changing the order of the symbol.* Viewing a symbol of order {lean}`m` as a symbol of order
+$`m' \ge m` gives the operator $`H^{s,p} \to H^{s - m,p}` followed by the inclusion
+$`H^{s - m,p} \subseteq H^{s - m',p}`. -/
 theorem quantizeUniformBesselPotentialSpace_inclusion
     (ha' : a.HasBesselPotentialSpaceExtension ha p) (h : m ≤ m') (s : ℝ)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -777,8 +816,9 @@ theorem quantizeUniformBesselPotentialSpace_inclusion
   simp [ha' s u, ha'.inclusion h hp_top s u,
     BesselPotentialSpace.inclusion_toBesselPotentialSpaceCLM, quantizeUniformCLM_inclusion ha h]
 
-/-- **Changing the Sobolev order.** The operators `Op(a) : H^{s,p} → H^{s - m,p}` for the different
-orders `s` are compatible with the inclusions `H^{s,p} ⊆ H^{r,p}`. -/
+/-- *Changing the Sobolev order.* The operators $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}`
+for the different orders {lean}`s` are compatible with the inclusions $`H^{s,p} \subseteq H^{r,p}`.
+-/
 theorem quantizeUniformBesselPotentialSpace_comp_inclusion
     (ha' : a.HasBesselPotentialSpaceExtension ha p) {r s : ℝ} (h : r ≤ s)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -788,10 +828,11 @@ theorem quantizeUniformBesselPotentialSpace_comp_inclusion
   refine BesselPotentialSpace.continuousLinearMap_ext hp_top fun u ↦ ?_
   simp [ha' r u, ha' s u, BesselPotentialSpace.inclusion_toBesselPotentialSpaceCLM]
 
-/-- **Compatibility of the extensions.** The operator `Op(a) : H^{s,p} → H^{s - m,p}` only depends
-on the coefficient of `a` and on the tempered distribution of its argument: symbols `a` and `b` of
-orders `m` and `m'` with the same coefficient give the same tempered distribution on
-`u ∈ H^{s,p}` and `v ∈ H^{t,p}` whenever `u` and `v` have the same tempered distribution. -/
+/-- *Compatibility of the extensions.* The operator
+$`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` only depends on the coefficient of {lean}`a` and
+on the tempered distribution of its argument: symbols {lean}`a` and {lean}`b` of orders {lean}`m`
+and {lean}`m'` with the same coefficient give the same tempered distribution on $`u \in H^{s,p}` and
+$`v \in H^{t,p}` whenever {lean}`u` and {lean}`v` have the same tempered distribution. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_congr {b : Symbol n V W m'} {hb : b.IsUniform}
     (ha' : a.HasBesselPotentialSpaceExtension ha p) (hb' : b.HasBesselPotentialSpaceExtension hb p)
     (hab : a.coefficient = b.coefficient) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s t : ℝ}
@@ -803,10 +844,11 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_congr {b : Symbol n V W m'} 
     (ContinuousLinearMap.ext fun u ↦ by simp [ha' s u])
     (ContinuousLinearMap.ext fun u ↦ by simp [hb' t u, quantizeUniformCLM_congr ha hb hab]) huv
 
-/-- **Composition of quantizations on `H^{s,p}`.** If the symbol `c` of order `m''` quantizes to
-the composition `Op(a) ∘ Op(b)` of symbols of orders `m'` and `m` on Schwartz space, then
-`Op(c) : H^{s,p} → H^{s - m'',p}` is the composition of `Op(b) : H^{s,p} → H^{s - m,p}` and
-`Op(a) : H^{s - m,p} → H^{s - m - m',p}`, as maps of tempered distributions. -/
+/-- *Composition of quantizations on $`H^{s,p}`.* If the symbol {lean}`c` of order {lean}`m''`
+quantizes to the composition $`\operatorname{Op}(a) \circ \operatorname{Op}(b)` of symbols of orders
+{lean}`m'` and {lean}`m` on Schwartz space, then $`\operatorname{Op}(c) : H^{s,p} \to H^{s - m'',p}`
+is the composition of $`\operatorname{Op}(b) : H^{s,p} \to H^{s - m,p}` and
+$`\operatorname{Op}(a) : H^{s - m,p} \to H^{s - m - m',p}`, as maps of tempered distributions. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_comp {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℂ U] [CompleteSpace U] {m'' : ℝ} {a : Symbol n W U m'} {b : Symbol n V W m}
     {c : Symbol n V U m''} {ha : a.IsUniform} {hb : b.IsUniform} {hc : c.IsUniform}
@@ -823,8 +865,8 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_comp {U : Type*} [NormedAddC
         b.quantizeUniformBesselPotentialSpace hb s p)
     (fun v ↦ by simp [ha' (s - m) (quantizeUniformCLM b hb v), hb' s v, ← habc]) u
 
-/-- If `a` and `b` have the `H^{s,p}` extension property (`p < ∞`), so does their explicit
-composition `a.uniformSharp b hb`. -/
+/-- If {lean}`a` and {lean}`b` have the $`H^{s,p}` extension property ($`p < \infty`), so does their
+explicit composition {lean}`a.uniformSharp b hb`. -/
 theorem uniformSharp {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] [CompleteSpace U]
     {a : Symbol n W U m'} {b : Symbol n V W m} {ha : a.IsUniform} {hb : b.IsUniform}
     (ha' : a.HasBesselPotentialSpaceExtension ha p) (hb' : b.HasBesselPotentialSpaceExtension hb p)
@@ -838,8 +880,9 @@ theorem uniformSharp {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] [Com
         BesselPotentialSpace.inclusion_toBesselPotentialSpaceCLM,
         quantizeUniformCLM_uniformSharp ha hb]⟩
 
-/-- **Composition of uniform quantizations on `H^{s,p}`**: `Op(a # b) = Op(a) ∘ Op(b)` up to the
-order-associativity inclusion `s - (m' + m) = s - m - m'`. -/
+/-- *Composition of uniform quantizations on $`H^{s,p}`*:
+$`\operatorname{Op}(a \# b) = \operatorname{Op}(a) \circ \operatorname{Op}(b)` up to the
+order-associativity inclusion $`s - (m' + m) = s - m - m'`. -/
 theorem quantizeUniformBesselPotentialSpace_uniformSharp {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℂ U] [CompleteSpace U] {a : Symbol n W U m'} {b : Symbol n V W m}
     {ha : a.IsUniform} {hb : b.IsUniform} (ha' : a.HasBesselPotentialSpaceExtension ha p)
@@ -854,7 +897,7 @@ theorem quantizeUniformBesselPotentialSpace_uniformSharp {U : Type*} [NormedAddC
       BesselPotentialSpace.inclusion_toBesselPotentialSpaceCLM,
       quantizeUniformCLM_uniformSharp ha hb]
 
-/-- **Composition of uniform quantizations on `H^{s,p}`**, as tempered distributions. -/
+/-- *Composition of uniform quantizations on $`H^{s,p}`*, as tempered distributions. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_uniformSharp {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℂ U] [CompleteSpace U] {a : Symbol n W U m'} {b : Symbol n V W m}
     {ha : a.IsUniform} {hb : b.IsUniform} (ha' : a.HasBesselPotentialSpaceExtension ha p)
@@ -866,9 +909,9 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_uniformSharp {U : Type*} [No
   toDistr_quantizeUniformBesselPotentialSpace_comp ha' hb' (ha'.uniformSharp hb' hp_top)
     (quantizeUniformCLM_uniformSharp ha hb).symm s hp_top u
 
-/-- **Compatibility of the extensions for different exponents, the case `p < q`.** The Sobolev
-embedding `H^{s,p} ⊆ H^{s - δ,q}`, `δ = n (1 / p - 1 / q)`, keeps the tempered distribution and
-commutes with `Op(a)`. -/
+/-- *Compatibility of the extensions for different exponents, the case $`p < q`.* The Sobolev
+embedding $`H^{s,p} \subseteq H^{s - \delta,q}`, $`\delta = n (1 / p - 1 / q)`, keeps the tempered
+distribution and commutes with $`\operatorname{Op}(a)`. -/
 private theorem toDistr_quantizeUniformBesselPotentialSpace_congr_of_lt [NeZero n]
     {b : Symbol n V W m'} {hb : b.IsUniform} {p q : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     [Fact (1 ≤ (q : ℝ≥0∞))] (hap : a.HasBesselPotentialSpaceExtension ha p)
@@ -903,9 +946,10 @@ private theorem toDistr_quantizeUniformBesselPotentialSpace_congr_of_lt [NeZero 
   exact haq.toDistr_quantizeUniformBesselPotentialSpace_congr hbq hab ENNReal.coe_ne_top
     ((hι u).trans huv)
 
-/-- **Compatibility of the extensions for different exponents.** For `1 < p, q < ∞` in positive
-dimension, the operators `Op(a)` on `H^{s,p}` and `Op(b)` on `H^{t,q}`, for symbols with the same
-coefficient, agree on any `u ∈ H^{s,p}` and `v ∈ H^{t,q}` with the same tempered distribution. -/
+/-- *Compatibility of the extensions for different exponents.* For $`1 < p, q < \infty` in positive
+dimension, the operators $`\operatorname{Op}(a)` on $`H^{s,p}` and $`\operatorname{Op}(b)` on
+$`H^{t,q}`, for symbols with the same coefficient, agree on any $`u \in H^{s,p}` and
+$`v \in H^{t,q}` with the same tempered distribution. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_congr_exponent [NeZero n]
     {b : Symbol n V W m'} {hb : b.IsUniform} {p q : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     [Fact (1 ≤ (q : ℝ≥0∞))] (hap : a.HasBesselPotentialSpaceExtension ha p)
@@ -922,10 +966,11 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_congr_exponent [NeZero n]
       huv.symm).symm
 
 open scoped ContDiff in
-/-- **Multiplication operators.** Let `p < ∞` and let `V` and `W` be finite-dimensional. For a
-smooth `f : ℝⁿ → (V →L[ℂ] W)` such that the symbol `f(x)` of order `0` is uniform
-(`TauCeti.Symbol.isUniform_ofSpatial_iff`) and has the extension property, this symbol quantizes to
-multiplication by `f` on `H^{s,p}`. -/
+/-- *Multiplication operators.* Let $`p < \infty` and let {lean}`V` and {lean}`W` be
+finite-dimensional. For a smooth $`f : \mathbb{R}^n \to (V \to_{L[\mathbb{C}]} W)`
+such that the symbol $`f(x)` of order $`0` is uniform
+({name}`TauCeti.Symbol.isUniform_ofSpatial_iff`) and has the extension property, this symbol
+quantizes to multiplication by {lean}`f` on $`H^{s,p}`. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_ofSpatial [FiniteDimensional ℂ V]
     [FiniteDimensional ℂ W] {f : CoordinateSpace n → V →L[ℂ] W} {hf : ContDiff ℝ ∞ f}
     {ha : (ofSpatial f hf).IsUniform} (h : (ofSpatial f hf).HasBesselPotentialSpaceExtension ha p)
@@ -947,13 +992,13 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_ofSpatial [FiniteDimensional
 
 end HasBesselPotentialSpaceExtension
 
-/-- Let `p < ∞`. The zero symbol has the extension property. -/
+/-- Let $`p < \infty`. The zero symbol has the extension property. -/
 theorem hasBesselPotentialSpaceExtension_zero {h : (0 : Symbol n V W m).IsUniform}
     (hp_top : p ≠ (∞ : ℝ≥0∞)) : (0 : Symbol n V W m).HasBesselPotentialSpaceExtension h p :=
   fun s u ↦ quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM_of_norm_le h hp_top
     (C := 0) (fun v ↦ by simp [quantizeUniformCLM_zero h]) u
 
-/-- The zero symbol quantizes to the zero operator `H^{s,p} → H^{s - m,p}`. -/
+/-- The zero symbol quantizes to the zero operator $`H^{s,p} \to H^{s - m,p}`. -/
 @[simp]
 theorem quantizeUniformBesselPotentialSpace_zero {h : (0 : Symbol n V W m).IsUniform} (s : ℝ)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -961,8 +1006,8 @@ theorem quantizeUniformBesselPotentialSpace_zero {h : (0 : Symbol n V W m).IsUni
   refine BesselPotentialSpace.continuousLinearMap_ext hp_top fun u ↦ ?_
   simp [hasBesselPotentialSpaceExtension_zero hp_top s u, quantizeUniformCLM_zero h]
 
-/-- Every constant symbol `T : V →L[ℂ] W` has the `H^{s,p}` extension property (`p < ∞`),
-unconditionally over arbitrary complete complex normed fibres. -/
+/-- Every constant symbol {lean}`T : V →L[ℂ] W` has the $`H^{s,p}` extension property
+($`p < \infty`), unconditionally over arbitrary complete complex normed fibres. -/
 theorem hasBesselPotentialSpaceExtension_const (T : V →L[ℂ] W) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (const T : Symbol n V W 0).HasBesselPotentialSpaceExtension (isUniform_const T) p :=
   HasBesselPotentialSpaceExtension.of_forall_exists hp_top fun s ↦
@@ -971,8 +1016,9 @@ theorem hasBesselPotentialSpaceExtension_const (T : V →L[ℂ] W) (hp_top : p �
       rw [ContinuousLinearMap.comp_apply, ← SchwartzMap.toBesselPotentialSpaceCLM_postcompCLM,
         BesselPotentialSpace.inclusion_toBesselPotentialSpaceCLM, quantizeUniformCLM_const]⟩
 
-/-- A constant symbol `T : V →L[ℂ] W` quantizes on `H^{s,p}` (`p < ∞`) to
-`BesselPotentialSpace.postcomp`, unconditionally over arbitrary complete complex normed fibres. -/
+/-- A constant symbol {lean}`T : V →L[ℂ] W` quantizes on $`H^{s,p}` ($`p < \infty`) to
+{name}`BesselPotentialSpace.postcomp`, unconditionally over arbitrary complete complex normed
+fibres. -/
 theorem quantizeUniformBesselPotentialSpace_const (T : V →L[ℂ] W) (s : ℝ)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (const T : Symbol n V W 0).quantizeUniformBesselPotentialSpace (isUniform_const T) s p =
@@ -995,8 +1041,8 @@ private theorem toLpₗᵢ_symm_toLpₗᵢ_eq_quantizeUniformCLM_besselPotential
     simp [quantizeUniformCLM_besselPotential,
       ← TemperedDistribution.besselPotential_toTemperedDistributionCLM_eq]
 
-/-- The Bessel-potential symbol `⟨ξ / 2π⟩ ^ m` has the `H^{s,p}` extension property (`p < ∞`),
-unconditionally over arbitrary complete complex normed fibres. -/
+/-- The Bessel-potential symbol $`\langle\xi / 2\pi\rangle^m` has the $`H^{s,p}` extension property
+($`p < \infty`), unconditionally over arbitrary complete complex normed fibres. -/
 theorem hasBesselPotentialSpaceExtension_besselPotential (m : ℝ) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (besselPotential m : Symbol n V V m).HasBesselPotentialSpaceExtension
       (isUniform_besselPotential m) p :=
@@ -1008,9 +1054,9 @@ theorem hasBesselPotentialSpaceExtension_besselPotential (m : ℝ) (hp_top : p �
         H^{s, p}(CoordinateSpace n, V) →L[ℂ] Lp V p (volume : Measure (CoordinateSpace n))),
       toLpₗᵢ_symm_toLpₗᵢ_eq_quantizeUniformCLM_besselPotential m s⟩
 
-/-- **Action of `Symbol.besselPotential` on `H^{s,p}`** (`p < ∞`) as the canonical isometric
-isomorphism `H^{s,p} → H^{s - m,p}`, unconditionally over arbitrary complete complex normed
-fibres. -/
+/-- *Action of {name}`Symbol.besselPotential` on $`H^{s,p}`* ($`p < \infty`) as the canonical
+isometric isomorphism $`H^{s,p} \to H^{s - m,p}`, unconditionally over arbitrary complete complex
+normed fibres. -/
 theorem quantizeUniformBesselPotentialSpace_besselPotential (m s : ℝ) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     (besselPotential m : Symbol n V V m).quantizeUniformBesselPotentialSpace
         (isUniform_besselPotential m) s p =
@@ -1025,8 +1071,8 @@ theorem quantizeUniformBesselPotentialSpace_besselPotential (m s : ℝ) (hp_top 
       ← toLpₗᵢ_symm_toLpₗᵢ_eq_quantizeUniformCLM_besselPotential m s u]
     rfl
 
-/-- On tempered distributions, `Op(⟨ξ / 2π⟩ ^ m)` acts on `H^{s,p}` (`p < ∞`) as
-`TemperedDistribution.besselPotential`. -/
+/-- On tempered distributions, $`\operatorname{Op}(\langle\xi / 2\pi\rangle^m)` acts on $`H^{s,p}`
+($`p < \infty`) as {name}`TemperedDistribution.besselPotential`. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_besselPotential (m s : ℝ)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) (u : H^{s, p}(CoordinateSpace n, V)) :
     ((besselPotential m : Symbol n V V m).quantizeUniformBesselPotentialSpace
@@ -1036,10 +1082,11 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_besselPotential (m s : ℝ)
     ContinuousLinearMap.comp_apply]
   simpa [sub_sub_cancel] using BesselPotentialSpace.toDistr_toLpₗᵢ_symm_toLpₗᵢ (r := s - m) u
 
-/-- **Uniformly smoothing operators gain every number of derivatives.** If uniform symbols between
-`V` and `W` have the `H^{·,p}` extension property (`p < ∞`), a uniformly smoothing symbol `a`
-quantizes to a bounded operator `T : H^{r,p} →L[ℂ] H^{s,p}` agreeing with `Op(a)` on tempered
-distributions across all orders `t`. -/
+/-- *Uniformly smoothing operators gain every number of derivatives.* If uniform symbols between
+{lean}`V` and {lean}`W` have the $`H^{\cdot,p}` extension property ($`p < \infty`), a uniformly
+smoothing symbol {lean}`a` quantizes to a bounded operator $`T`, a continuous $`\mathbb{C}`-linear
+map from $`H^{r,p}` to $`H^{s,p}`, agreeing with $`\operatorname{Op}(a)` on tempered distributions
+across all orders $`t`. -/
 theorem IsUniformlySmoothing.exists_toDistr_quantizeUniformBesselPotentialSpace_eq_of_forall
     (ha : a.IsUniformlySmoothing) (r s : ℝ) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hext : ∀ ⦃μ : ℝ⦄ ⦃b : Symbol n V W μ⦄ (hb : b.IsUniform),
@@ -1055,10 +1102,10 @@ theorem IsUniformlySmoothing.exists_toDistr_quantizeUniformBesselPotentialSpace_
   exact (hext ha.isUniform).toDistr_quantizeUniformBesselPotentialSpace_congr (hext hb)
     hba.symm hp_top huv
 
-/-- **Uniformly smoothing operators gain every order of regularity.** If uniform symbols between
-`V` and `W` have the `H^{·,p}` extension property (`p < ∞`),
-`(a.quantizeUniformBesselPotentialSpace ha.isUniform s p u).toDistr` belongs to `H^{t,p}`
-(`TemperedDistribution.MemSobolev t p`) for every real `t`. -/
+/-- *Uniformly smoothing operators gain every order of regularity.* If uniform symbols between
+{lean}`V` and {lean}`W` have the $`H^{\cdot,p}` extension property ($`p < \infty`),
+{lean}`(a.quantizeUniformBesselPotentialSpace ha.isUniform s p u).toDistr` belongs to $`H^{t,p}`
+({name}`TemperedDistribution.MemSobolev` with $`t` and $`p`) for every real {lean}`t`. -/
 theorem IsUniformlySmoothing.memSobolev_toDistr_quantizeUniformBesselPotentialSpace_of_forall
     (ha : a.IsUniformlySmoothing) (s t : ℝ) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hext : ∀ ⦃μ : ℝ⦄ ⦃b : Symbol n V W μ⦄ (hb : b.IsUniform),
@@ -1073,9 +1120,10 @@ theorem IsUniformlySmoothing.memSobolev_toDistr_quantizeUniformBesselPotentialSp
 
 end Extension
 
-/-- **Mapping of pseudodifferential operators with compact spatial support on `H^{s,p}`.** Let
-`1 < p < ∞`. On a Schwartz function `u`, the operator `Op(a) : H^{s,p} → H^{s - m,p}` is the
-Schwartz function `Op(a) u`. -/
+/-- *Mapping of pseudodifferential operators with compact spatial support on $`H^{s,p}`.* Let
+$`1 < p < \infty`. On a Schwartz function {lean}`u`, the operator
+$`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` is the Schwartz function
+$`\operatorname{Op}(a) u`. -/
 @[simp]
 theorem HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM
     (ha : a.HasCompactSpatialSupport) (s : ℝ) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
@@ -1086,16 +1134,17 @@ theorem HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_toBesselPot
   exact quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM_of_norm_le ha.isUniform
     hp_top hC u
 
-/-- For `1 < p < ∞`, a symbol with compact spatial support has the extension property
-`TauCeti.Symbol.HasBesselPotentialSpaceExtension`. -/
+/-- For $`1 < p < \infty`, a symbol with compact spatial support has the extension property
+{name}`TauCeti.Symbol.HasBesselPotentialSpaceExtension`. -/
 theorem HasCompactSpatialSupport.hasBesselPotentialSpaceExtension (ha : a.HasCompactSpatialSupport)
     (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) : a.HasBesselPotentialSpaceExtension ha.isUniform p :=
   fun s ↦ ha.quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM s hp hp_top
 
-/-- **Composing a quantization on `H^{s,p}` with fibre maps.** Let `1 < p < ∞`. For continuous
-linear maps `L : W → W'` and `K : V' → V` of the fibres and a symbol `a` with compact spatial
-support, the symbol `L ∘ a ∘ K` quantizes on `H^{s,p}` to `L ∘ Op(a) ∘ K`. This is the `H^{s,p}`
-form of `TauCeti.Symbol.quantizeSobolev_map`. -/
+/-- *Composing a quantization on $`H^{s,p}` with fibre maps.* Let $`1 < p < \infty`. For continuous
+linear maps $`L : W \to W'` and $`K : V' \to V` of the fibres and a symbol {lean}`a` with compact
+spatial support, the symbol $`L \circ a \circ K` quantizes on $`H^{s,p}` to
+$`L \circ \operatorname{Op}(a) \circ K`. This is the $`H^{s,p}` form of
+{name}`TauCeti.Symbol.quantizeSobolev_map`. -/
 theorem quantizeUniformBesselPotentialSpace_map {V' W' : Type*} [NormedAddCommGroup V']
     [NormedSpace ℂ V'] [CompleteSpace V'] [FiniteDimensional ℂ V'] [NormedAddCommGroup W']
     [NormedSpace ℂ W'] [CompleteSpace W'] [FiniteDimensional ℂ W']
@@ -1119,9 +1168,9 @@ theorem quantizeUniformBesselPotentialSpace_map {V' W' : Type*} [NormedAddCommGr
   simp only [quantizeUniformCLM_apply, SchwartzMap.postcompCLM_apply,
     coefficient_map_eq_comp_comp L K hΦ, quantizeSchwartzValue_comp_comp]
 
-/-- For `p = 2`, complex Hilbert spaces as fibres and a symbol `a` of order `m` with compact
-spatial support, the operator `Op(a) : H^{s,p} → H^{s - m,p}` is the operator
-`TauCeti.Symbol.quantizeSobolev` on `H^s`. -/
+/-- For $`p = 2`, complex Hilbert spaces as fibres and a symbol {lean}`a` of order {lean}`m` with
+compact spatial support, the operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` is the
+operator {name}`TauCeti.Symbol.quantizeSobolev` on $`H^s`. -/
 theorem HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_two {H₁ H₂ : Type*}
     [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁] [NormedAddCommGroup H₂]
     [InnerProductSpace ℂ H₂] [CompleteSpace H₂] {a : Symbol n H₁ H₂ m}
@@ -1141,8 +1190,8 @@ theorem HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_two {H₁ H
     ‖a.quantizeSobolev ha s‖ (fun u ↦ ?_) _ (LinearMap.ext h)
   simpa [h] using (a.quantizeSobolev ha s).le_opNorm (toBesselPotentialSpaceCLM s 2 u)
 
-/-- The operator `Op(a) : H^{s,p} → H^{s - m,p}` takes differences of symbols to differences of
-operators. -/
+/-- The operator $`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` takes differences of symbols to
+differences of operators. -/
 theorem HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_sub {b : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) (hb : b.HasCompactSpatialSupport) (s : ℝ) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -1152,11 +1201,11 @@ theorem HasCompactSpatialSupport.quantizeUniformBesselPotentialSpace_sub {b : Sy
   (ha.hasBesselPotentialSpaceExtension hp hp_top).quantizeUniformBesselPotentialSpace_sub
     (hb.hasBesselPotentialSpaceExtension hp hp_top) s hp_top
 
-/-- **The operator norm is controlled by a continuous seminorm of the symbol.** Let `1 < p < ∞`.
-For a compact set `K` and a real `s` there is a continuous seminorm `q` on the symbols of order
-`m` such that every symbol `a` vanishing at positions outside `K` satisfies
-`‖Op(a)‖_{H^{s,p} → H^{s - m,p}} ≤ q(a)`. Frequency derivatives of `a` up to order `n + 1` enter
-`q`, through Mihlin's condition. -/
+/-- *The operator norm is controlled by a continuous seminorm of the symbol.* Let $`1 < p < \infty`.
+For a compact set {lean}`K` and a real {lean}`s` there is a continuous seminorm $`q` on the symbols
+of order {lean}`m` such that every symbol $`a` vanishing at positions outside {lean}`K` satisfies
+$`\|\operatorname{Op}(a)\|_{H^{s,p} \to H^{s - m,p}} \le q(a)`. Frequency derivatives of $`a` up to
+order $`n + 1` enter $`q`, through Mihlin's condition. -/
 theorem exists_norm_quantizeUniformBesselPotentialSpace_le_seminorm
     (K : TopologicalSpace.Compacts (CoordinateSpace n)) (s : ℝ) (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -1203,9 +1252,10 @@ theorem exists_norm_quantizeUniformBesselPotentialSpace_le_seminorm
     (mul_nonneg L.val_nonneg hB0) fun u ↦ ?_
   simpa [NNReal.coe_mul, Real.coe_toNNReal _ hB0] using hu u
 
-/-- **Continuity in the symbol.** Let `1 < p < ∞`. If `t ↦ a t` is a continuous family of symbols
-of order `m` that all vanish at positions outside a fixed compact set `K`, then `t ↦ Op(a t)` is
-continuous into the bounded operators `H^{s,p} → H^{s - m,p}` with the operator norm. -/
+/-- *Continuity in the symbol.* Let $`1 < p < \infty`. If $`t \mapsto a t` is a continuous family of
+symbols of order {lean}`m` that all vanish at positions outside a fixed compact set {lean}`K`, then
+$`t \mapsto \operatorname{Op}(a t)` is continuous into the bounded operators
+$`H^{s,p} \to H^{s - m,p}` with the operator norm. -/
 theorem continuous_quantizeUniformBesselPotentialSpace {X : Type*} [TopologicalSpace X]
     {a : X → Symbol n V W m} (hcont : Continuous a)
     {K : TopologicalSpace.Compacts (CoordinateSpace n)}
@@ -1225,10 +1275,11 @@ theorem continuous_quantizeUniformBesselPotentialSpace {X : Type*} [TopologicalS
   · simpa [Function.comp_def] using
       (hq.comp (hcont.sub (continuous_const (y := a t₀)))).tendsto t₀
 
-/-- **Compatibility of the extensions.** The operator `Op(a) : H^{s,p} → H^{s - m,p}` only depends
-on the coefficient of `a` and on the tempered distribution of its argument: symbols `a` and `b` of
-orders `m` and `m'` with the same coefficient give the same tempered distribution on
-`u ∈ H^{s,p}` and `v ∈ H^{t,p}` whenever `u` and `v` have the same tempered distribution. -/
+/-- *Compatibility of the extensions.* The operator
+$`\operatorname{Op}(a) : H^{s,p} \to H^{s - m,p}` only depends on the coefficient of {lean}`a` and
+on the tempered distribution of its argument: symbols {lean}`a` and {lean}`b` of orders {lean}`m`
+and {lean}`m'` with the same coefficient give the same tempered distribution on $`u \in H^{s,p}` and
+$`v \in H^{t,p}` whenever {lean}`u` and {lean}`v` have the same tempered distribution. -/
 theorem HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr
     {b : Symbol n V W m'} (ha : a.HasCompactSpatialSupport) (hb : b.HasCompactSpatialSupport)
     (hab : a.coefficient = b.coefficient) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) {s t : ℝ}
@@ -1239,10 +1290,10 @@ theorem HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_con
   (ha.hasBesselPotentialSpaceExtension hp hp_top).toDistr_quantizeUniformBesselPotentialSpace_congr
     (hb.hasBesselPotentialSpaceExtension hp hp_top) hab hp_top huv
 
-/-- **Multiplication operators.** For a Schwartz function `φ` such that the symbol `φ(x) id` of
-order `0` has compact spatial support, for instance a compactly supported `φ`
-(`TauCeti.Symbol.hasCompactSpatialSupport_ofSpatial_smul_id`), this symbol quantizes to
-multiplication by `φ` on `H^{s,p}`. -/
+/-- *Multiplication operators.* For a Schwartz function {lean}`φ` such that the symbol
+$`\varphi(x) id` of order $`0` has compact spatial support, for instance a compactly supported
+{lean}`φ` ({name}`TauCeti.Symbol.hasCompactSpatialSupport_ofSpatial_smul_id`), this symbol quantizes
+to multiplication by {lean}`φ` on $`H^{s,p}`. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_ofSpatial_smul_id (φ : 𝓢(CoordinateSpace n, ℂ))
     (h : (ofSpatial (fun x ↦ φ x • ContinuousLinearMap.id ℂ V)
       ((φ.smooth ⊤).smul contDiff_const)).HasCompactSpatialSupport)
@@ -1253,9 +1304,10 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_ofSpatial_smul_id (φ : 𝓢
     (h.hasBesselPotentialSpaceExtension hp hp_top) s hp_top,
     TemperedDistribution.mulLeftCLM_smul_id φ.hasTemperateGrowth]
 
-/-- **Composition of quantizations on `H^{s,p}`.** For symbols `a` and `b` with compact spatial
-support, the operator `Op(a # b) : H^{s,p} → H^{s - (m' + m),p}` is the composition of
-`Op(b) : H^{s,p} → H^{s - m,p}` and `Op(a) : H^{s - m,p} → H^{s - m - m',p}`. -/
+/-- *Composition of quantizations on $`H^{s,p}`.* For symbols {lean}`a` and {lean}`b` with compact
+spatial support, the operator $`\operatorname{Op}(a \# b) : H^{s,p} \to H^{s - (m' + m),p}` is the
+composition of $`\operatorname{Op}(b) : H^{s,p} \to H^{s - m,p}` and
+$`\operatorname{Op}(a) : H^{s - m,p} \to H^{s - m - m',p}`. -/
 theorem toDistr_quantizeUniformBesselPotentialSpace_sharp {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℂ U] [FiniteDimensional ℂ U] [CompleteSpace U] {a : Symbol n W U m'}
     {b : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (hb : b.HasCompactSpatialSupport)
@@ -1278,9 +1330,10 @@ theorem toDistr_quantizeUniformBesselPotentialSpace_sharp {U : Type*} [NormedAdd
     ((ha.sharp hb).hasBesselPotentialSpaceExtension hp hp_top)
     (ContinuousLinearMap.ext fun v ↦ (hq v).symm) s hp_top u
 
-/-- **Compatibility of the extensions for different exponents.** For `1 < p, q < ∞` in positive
-dimension, the operators `Op(a)` on `H^{s,p}` and `Op(b)` on `H^{t,q}`, for symbols with the same
-coefficient, agree on any `u ∈ H^{s,p}` and `v ∈ H^{t,q}` with the same tempered distribution. -/
+/-- *Compatibility of the extensions for different exponents.* For $`1 < p, q < \infty` in positive
+dimension, the operators $`\operatorname{Op}(a)` on $`H^{s,p}` and $`\operatorname{Op}(b)` on
+$`H^{t,q}`, for symbols with the same coefficient, agree on any $`u \in H^{s,p}` and
+$`v \in H^{t,q}` with the same tempered distribution. -/
 theorem HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent
     [NeZero n] {b : Symbol n V W m'} (ha : a.HasCompactSpatialSupport)
     (hb : b.HasCompactSpatialSupport) (hab : a.coefficient = b.coefficient) {p q : ℝ≥0}
@@ -1295,8 +1348,9 @@ theorem HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_con
     (hb.hasBesselPotentialSpaceExtension (mod_cast hp) ENNReal.coe_ne_top)
     (hb.hasBesselPotentialSpaceExtension (mod_cast hq) ENNReal.coe_ne_top) hab hp hq huv
 
-/-- **Spatial cutoffs.** For a smooth function `ψ` of temperate growth, the symbol `ψ(x) a(x, ξ)`
-(`TauCeti.Symbol.smulLeft`) quantizes on `H^{s,p}` to `ψ` times the quantization of `a`. -/
+/-- *Spatial cutoffs.* For a smooth function {lean}`ψ` of temperate growth, the symbol
+$`\psi(x) a(x, \xi)` ({name}`TauCeti.Symbol.smulLeft`) quantizes on $`H^{s,p}` to {lean}`ψ` times
+the quantization of {lean}`a`. -/
 theorem HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_smulLeft
     (ha : a.HasCompactSpatialSupport) {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞ ψ)
     (hψt : ψ.HasTemperateGrowth) (s : ℝ) (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞))
@@ -1323,10 +1377,12 @@ theorem HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_smu
 
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **The parametrix identity on `H^{s,p}`.** Let `p < ∞`. If `Op(b) Op(a) = 1 + Op(r)` on
-Schwartz space, then `B (T u) = u + R u` as tempered distributions, for all bounded operators
-`T : H^{σ,p} → H^{τ,p}`, `B : H^{τ,p} → H^{ρ,p}` and `R : H^{σ,p} → H^{ρ',p}` extending `Op(a)`,
-`Op(b)` and `Op(r)` from Schwartz functions, whatever their orders. -/
+/-- *The parametrix identity on $`H^{s,p}`.* Let $`p < \infty`. If
+$`\operatorname{Op}(b) \operatorname{Op}(a) = 1 + \operatorname{Op}(r)` on Schwartz space, then
+$`B(T(u)) = u + R(u)` as tempered distributions, for all bounded operators
+$`T : H^{\sigma,p} \to H^{\tau,p}`, $`B : H^{\tau,p} \to H^{\rho,p}` and
+$`R : H^{\sigma,p} \to H^{\rho',p}` extending $`\operatorname{Op}(a)`, $`\operatorname{Op}(b)` and
+$`\operatorname{Op}(r)` from Schwartz functions, whatever their orders. -/
 theorem toDistr_apply_apply_eq_add_of_comp_eq_id_add (hp_top : p ≠ (∞ : ℝ≥0∞)) {k : ℝ}
     {ha : a.IsUniform} {b : Symbol n W V m'} {hb : b.IsUniform} {r : Symbol n V V k}
     {hr : r.IsUniform}

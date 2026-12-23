@@ -17,31 +17,31 @@ set_option doc.verso true
 /-!
 # Moments of the Euclidean Yamabe bubbles
 
-Let $`U = U_{t,b}` be a Yamabe bubble on an $`n`-dimensional real inner product space.  This file
-computes the radial moments `∫ ‖x - b‖ ^ p …` of order $`p \ge 0` of its critical density $`U^p_n`,
-of its Dirichlet-energy density `|dU|²`, and of its square $`U^2`. For $`t > 0`,
+Let $`U = U_{t,b}` be a Yamabe bubble on an $`n`-dimensional real inner product space. This file
+computes the radial moments $`\int \|x - b\|^p \cdots` of order $`p \ge 0` of its critical density
+$`U^p_n`, of its Dirichlet-energy density $`|dU|^2`, and of its square $`U^2`. For $`t > 0`,
 
 * the moment of order $`p` of $`U^p_n` is finite when $`n \ne 2` and $`p < n`, and scales as
   $`t^p`;
-* the moment of order $`p` of `|dU|²` is finite when $`p < n - 2`, and also scales as $`t^p`;
+* the moment of order $`p` of $`|dU|^2` is finite when $`p < n - 2`, and also scales as $`t^p`;
 * the moment of order $`p` of $`U^2` is finite when $`p < n - 4`, and scales as $`t^{p + 2}`.
   Thus its second moment has scale $`t^4` in dimensions at least seven.
 
 The exact values hold for every additive Haar measure and retain the beta integral and the
 measure of the unit ball.  This form makes both the scale and the loss of integrability at the
 critical moment transparent.  In particular, the fourth energy moment is covered in dimensions
-at least seven.  The integrability and the value of `∫ U ^ pₙ` in
+at least seven.  The integrability and the value of $`\int U^{p_n}` in
 {module -checked}`TauCeti.Analysis.PDE.Yamabe.Bubble.Energy` are the moments of order $`0`.
 
 At the endpoint orders $`p = n` for $`U^p_n` (in dimension $`n \ne 2` with $`n > 0`), and
-$`p = n - 2` for `|dU|²` and $`p = n - 4` for $`U^2` (both in dimension $`n > 2`), the moments
+$`p = n - 2` for $`|dU|^2` and $`p = n - 4` for $`U^2` (both in dimension $`n > 2`), the moments
 diverge logarithmically. For these the file computes the moments truncated to a ball $`B(b, R)`
 exactly, in the same dimensions. Each is a constant times $`t^q (\log (1 + (R / t)^2) - S_j)`, where
 $`q` is $`n` for $`U^p_n` and $`n - 2` for the other two densities, and $`S_j` is the partial
 logarithmic series $`\sum_{k < j} w^{k + 1} / (k + 1)` in $`w = R^2 / (t^2 + R^2) \in [0, 1)`, with
-$`j = n - 1` for $`U^p_n` and `|dU|²` and $`j = n - 3` for $`U^2`. Hence the truncated moment is the
-logarithmic term up to an error of at most the same constant times $`t^q H_j`, with $`H_j` the
-$`j`-th harmonic number. In dimension six these are the fourth moment of `|dU|²` and the second
+$`j = n - 1` for $`U^p_n` and $`|dU|^2` and $`j = n - 3` for $`U^2`. Hence the truncated moment is
+the logarithmic term up to an error of at most the same constant times $`t^q H_j`, with $`H_j` the
+$`j`-th harmonic number. In dimension six these are the fourth moment of $`|dU|^2` and the second
 moment of $`U^2`, which grow like $`t^4 \log (1 / t)` as $`t \to 0`.
 
 ## Main declarations
@@ -61,9 +61,12 @@ moment of $`U^2`, which grow like $`t^4 \log (1 / t)` as $`t \to 0`.
   integrable positive-order moment tends to zero with the bubble scale.
 * {forward}`TauCeti.Yamabe.setIntegral_ball_norm_sub_rpow_mul_bubble_rpow_criticalExponent`,
   {forward}`TauCeti.Yamabe.setIntegral_ball_norm_sub_rpow_mul_norm_fderiv_bubble_sq` and
-  {forward}`TauCeti.Yamabe.setIntegral_ball_norm_sub_rpow_mul_bubble_sq`, with their
-  `abs_…_sub_mul_log_le` companions: the truncated logarithmic moments of $`U^p_n`, `|dU|²` and
-  $`U^2`. They specialize the truncated moments of the powers of the bubble profile,
+  {forward}`TauCeti.Yamabe.setIntegral_ball_norm_sub_rpow_mul_bubble_sq`, with their companions
+  {forward}`TauCeti.Yamabe.abs_setIntegral_ball_norm_sub_rpow_mul_bubble_rpow_criticalExponent_sub_mul_log_le`,
+  {forward}`TauCeti.Yamabe.abs_setIntegral_ball_norm_sub_rpow_mul_norm_fderiv_bubble_sq_sub_mul_log_le`
+  and {forward}`TauCeti.Yamabe.abs_setIntegral_ball_norm_sub_rpow_mul_bubble_sq_sub_mul_log_le`:
+  the truncated logarithmic moments of $`U^p_n`, $`|dU|^2` and $`U^2`. They specialize the truncated
+  moments of the powers of the bubble profile,
   {name}`TauCeti.setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow` and
   {name}`TauCeti.abs_setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow_sub_mul_log_le`.
 * {forward}`TauCeti.Yamabe.integrableOn_bubbleRadialWeight`,
@@ -363,7 +366,7 @@ theorem integrable_norm_sub_rpow_mul_bubble_sq
     (.of_forall fun x ↦ (squareMoment_profile ht hn b x).symm)
 
 /-- The moment of order $`0 \le p < n - 4` of $`U^2` equals
-`n μ(B(0,1)) 2^(n-3) Β((n+p)/2, (n-p-4)/2) t^(p+2)`.
+$`n\, \mu(B(0,1))\, 2^{n-3}\, \mathrm{B}\left(\frac{n+p}{2}, \frac{n-p-4}{2}\right) t^{p+2}`.
 The excluded endpoint $`p = n - 4` is the logarithmic case. -/
 theorem integral_norm_sub_rpow_mul_bubble_sq
     (μ : Measure E) [μ.IsAddHaarMeasure] {p : ℝ} (hp : 0 ≤ p)
@@ -402,9 +405,9 @@ end SquareMoments
 /-! ### Truncated moments at the logarithmic endpoint
 
 The moments of order $`n` of $`U^p_n` (in dimension $`n \ne 2` with $`n > 0`), of order $`n - 2` of
-`|dU|²` and of order $`n - 4` of $`U^2` (both in dimension $`n > 2`) diverge logarithmically, and
+$`|dU|^2` and of order $`n - 4` of $`U^2` (both in dimension $`n > 2`) diverge logarithmically, and
 the moments truncated to a ball are computed instead. Each density is a power of the bubble profile
-`2 t / (t² + ‖x - b‖²)`, so these are specializations of
+$`2t / (t^2 + \|x - b\|^2)`, so these are specializations of
 {name}`TauCeti.setIntegral_ball_norm_sub_rpow_mul_div_add_norm_sub_sq_pow`. -/
 
 section TruncatedCritical
@@ -593,8 +596,8 @@ theorem integrableOn_bubbleRadialWeight {n : ℕ} (hn : 0 < n) :
   (integrableOn_pow_mul_div_one_add_sq_pow (n := n) (k := n - 1) (by omega)).congr_fun
     (fun s _ ↦ (bubbleRadialWeight_def n s).symm) measurableSet_Ioi
 
-/-- For $`n > 2`, the second moment `s ↦ s ^ 2 * bubbleRadialWeight n s` is integrable on
-$`(0, \infty)`.
+/-- For $`n > 2`, the second moment {lean}`fun s : ℝ ↦ s ^ 2 * bubbleRadialWeight n s` is integrable
+on $`(0, \infty)`.
 -/
 theorem integrableOn_sq_mul_bubbleRadialWeight {n : ℕ} (hn : 2 < n) :
     IntegrableOn (fun s ↦ s ^ 2 * bubbleRadialWeight n s) (Ioi 0) :=
@@ -612,7 +615,8 @@ theorem integral_bubbleRadialWeight_pos {n : ℕ} (hn : 0 < n) :
     (measure_mono fun _ hs ↦ ⟨(bubbleRadialWeight_pos hs).ne', hs⟩)
 
 /-- For $`n > 2`, the second moment of {lean}`bubbleRadialWeight n` on $`(0, \infty)` satisfies
-`(n - 2) ∫_{s > 0} s ^ 2 * bubbleRadialWeight n s = n ∫_{s > 0} bubbleRadialWeight n s`. -/
+$`(n - 2) \int_{s > 0} s^2 \operatorname{bubbleRadialWeight}(n, s) = n \int_{s > 0} \operatorname{bubbleRadialWeight}(n, s)`.
+-/
 theorem sub_two_mul_integral_sq_mul_bubbleRadialWeight {n : ℕ} (hn : 2 < n) :
     ((n : ℝ) - 2) * ∫ s in Ioi (0 : ℝ), s ^ 2 * bubbleRadialWeight n s =
       (n : ℝ) * ∫ s in Ioi (0 : ℝ), bubbleRadialWeight n s := by
@@ -620,7 +624,7 @@ theorem sub_two_mul_integral_sq_mul_bubbleRadialWeight {n : ℕ} (hn : 2 < n) :
     sub_two_mul_integral_pow_mul_div_sq_add_sq_pow hn 1
 
 /-- Tail bound for the radial bubble weight: for $`n > 0` and $`s > 0`,
-`s ^ n * ∫_{σ > s} bubbleRadialWeight n σ ≤ 2 ^ n`. -/
+$`s^n \int_{\sigma > s} \operatorname{bubbleRadialWeight}(n, \sigma) \le 2^n`. -/
 theorem pow_mul_integral_Ioi_bubbleRadialWeight_le {n : ℕ} (hn : 0 < n) {s : ℝ} (hs : 0 < s) :
     s ^ n * ∫ σ in Ioi s, bubbleRadialWeight n σ ≤ 2 ^ n := by
   have ha : -(n : ℝ) - 1 < -1 := by linarith [show (0 : ℝ) < n by exact_mod_cast hn]

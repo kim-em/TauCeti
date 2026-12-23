@@ -12,42 +12,49 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.Factorial.BigOperators
 import TauCeti.Data.Nat.Factorial.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lagrange basis of equally spaced points
 
-Let `xⱼ = -1 + 2 j / n`, `0 ≤ j ≤ n`, be the `n + 1` equally spaced points of `[-1, 1]`
-(`TauCeti.equispacedNode`) and `ℓⱼ` their Lagrange basis polynomials. The sum `∑ⱼ |ℓⱼ(x)|` is the
-Lebesgue function of these points: it bounds the interpolant of a function by the function's
-values at the nodes, and its supremum over `[-1, 1]` is the Lebesgue constant. This file shows that
-it is at most `2 ^ n` on `[-1, 1]` and exceeds `2 ^ n / (4 n ^ 2)` at the midpoint `-1 + 1 / n` of
-the first gap, so for `n ≥ 1` the Lebesgue constant of equally spaced points lies between these two
-exponentially growing bounds.
+Let $`x_j = -1 + 2 j / n`, $`0 \le j \le n`, be the $`n + 1` equally spaced points of $`[-1, 1]`
+({name}`TauCeti.equispacedNode`) and $`\mathcal{l}_j` their Lagrange basis polynomials. The sum
+$`\sum_j |\mathcal{l}_j(x)|` is the Lebesgue function of these points: it bounds the interpolant of
+a function by the function's values at the nodes, and its supremum over $`[-1, 1]` is the Lebesgue
+constant. This file shows that it is at most $`2^n` on $`[-1, 1]` and exceeds $`2^n / (4 n^2)` at
+the midpoint $`-1 + 1 / n` of the first gap, so for $`n \ge 1` the Lebesgue constant of equally
+spaced points lies between these two exponentially growing bounds.
 
-The substitution `t = n (x + 1) / 2` takes the nodes to `0, 1, …, n` and leaves each `ℓⱼ`
-unchanged, so `ℓⱼ(x) = ∏_{k ≠ j} (t - k) / (j - k)` and
-`|ℓⱼ(x)| = C(n, j) / n! · ∏_{k ≠ j} |t - k|`. For `x ∈ [-1, 1]` the product is at most `n!`, giving
-`|ℓⱼ(x)| ≤ C(n, j)`; summing, with `∑ⱼ C(n, j) = 2 ^ n`, bounds the Lebesgue function by `2 ^ n`. At
-`t = 1 / 2` the product is at least `(n - 1)! / (2 (2 n - 1))`, which gives
-`|ℓⱼ(-1 + 1 / n)| ≥ C(n, j) / (2 n (2 n - 1))` and the lower bound.
+The substitution $`t = n(x + 1) / 2` takes the nodes to $`0, 1, \ldots, n` and leaves each
+$`\mathcal{l}_j` unchanged, so $`\mathcal{l}_j(x) = \prod_{k \ne j} (t - k) / (j - k)` and
+$`|\mathcal{l}_j(x)| = C(n, j) / n! \cdot \prod_{k \ne j} |t - k|`. For $`x \in [-1, 1]` the product
+is at most $`n!`, giving $`|\mathcal{l}_j(x)| \le C(n, j)`; summing, with $`\sum_j C(n, j) = 2^n`,
+bounds the Lebesgue function by $`2^n`. At $`t = 1 / 2` the product is at least
+$`(n - 1)! / (2 (2 n - 1))`, which gives
+$`|\mathcal{l}_j(-1 + 1 / n)| \ge C(n, j) / (2 n (2 n - 1))` and the lower bound.
 
 ## Main results
 
-* `TauCeti.eval_basis_equispacedNode`: `ℓⱼ(x) = ∏_{k ≠ j} (t - k) / (j - k)` with
-  `t = n (x + 1) / 2`.
-* `TauCeti.abs_eval_basis_equispacedNode`: `|ℓⱼ(x)| = C(n, j) / n! · ∏_{k ≠ j} |t - k|`.
-* `TauCeti.abs_eval_basis_equispacedNode_le_choose`: `|ℓⱼ(x)| ≤ C(n, j)` on `[-1, 1]`.
-* `TauCeti.sum_abs_eval_basis_equispacedNode_le`: `∑ⱼ |ℓⱼ(x)| ≤ 2 ^ n` on `[-1, 1]`.
-* `TauCeti.choose_div_le_abs_eval_basis_equispacedNode`:
-  `C(n, j) / (2 n (2 n - 1)) ≤ |ℓⱼ(-1 + 1 / n)|`.
-* `TauCeti.two_pow_div_lt_sum_abs_eval_basis_equispacedNode`:
-  `2 ^ n / (4 n ^ 2) < ∑ⱼ |ℓⱼ(-1 + 1 / n)|`.
+* {forward}`TauCeti.eval_basis_equispacedNode`:
+  $`\mathcal{l}_j(x) = \prod_{k \ne j} (t - k) / (j - k)` with $`t = n(x + 1) / 2`.
+* {forward}`TauCeti.abs_eval_basis_equispacedNode`:
+  $`|\mathcal{l}_j(x)| = C(n, j) / n! \cdot \prod_{k \ne j} |t - k|`.
+* {forward}`TauCeti.abs_eval_basis_equispacedNode_le_choose`: $`|\mathcal{l}_j(x)| \le C(n, j)` on
+  $`[-1, 1]`.
+* {forward}`TauCeti.sum_abs_eval_basis_equispacedNode_le`: $`\sum_j |\mathcal{l}_j(x)| \le 2^n` on
+  $`[-1, 1]`.
+* {forward}`TauCeti.choose_div_le_abs_eval_basis_equispacedNode`:
+  $`C(n, j) / (2 n (2 n - 1)) \le |\mathcal{l}_j(-1 + 1 / n)|`.
+* {forward}`TauCeti.two_pow_div_lt_sum_abs_eval_basis_equispacedNode`:
+  $`2^n / (4 n^2) < \sum_j |\mathcal{l}_j(-1 + 1 / n)|`.
 
 ## References
 
 * L. N. Trefethen and J. A. C. Weideman, *Two results on polynomial interpolation in equally
   spaced points*, J. Approx. Theory 65 (1991), 247–260, Theorem 2: the Lebesgue constant of
-  `n + 1` equally spaced points exceeds `2 ^ (n - 2) / n ^ 2`.
+  $`n + 1` equally spaced points exceeds $`2^{n - 2} / n^2`.
 -/
 
 public section
@@ -57,7 +64,7 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- `∏_{k ≤ m + 1} |1 / 2 - k| ≥ m! / 4`. -/
+/-- $`\prod_{k \le m + 1} |1 / 2 - k| \ge m! / 4`. -/
 private theorem factorial_div_four_le_prod_abs_half_sub (m : ℕ) :
     (m ! : ℝ) / 4 ≤ ∏ k ∈ range (m + 2), |1 / 2 - (k : ℝ)| := by
   -- The factors are `1 / 2` for `k = 0, 1` and `k - 1 / 2 ≥ k - 1` for `k ≥ 2`.
@@ -72,8 +79,9 @@ private theorem factorial_div_four_le_prod_abs_half_sub (m : ℕ) :
   norm_num
   linarith
 
-/-- Lagrange basis polynomials of equally spaced points in the variable `t = n (x + 1) / 2`, which
-takes the nodes `-1 + 2 k / n` to `k`: `ℓⱼ(x) = ∏_{k ≤ n, k ≠ j} (t - k) / (j - k)`. -/
+/-- Lagrange basis polynomials of equally spaced points in the variable $`t = n(x + 1) / 2`, which
+takes the nodes $`-1 + 2 k / n` to $`k`:
+$`\mathcal{l}_j(x) = \prod_{k \le n, k \ne j} (t - k) / (j - k)`. -/
 theorem eval_basis_equispacedNode (n j : ℕ) (x : ℝ) :
     (Lagrange.basis (range (n + 1)) (equispacedNode n) j).eval x =
       ∏ k ∈ (range (n + 1)).erase j, (n * (x + 1) / 2 - k) / (j - k) := by
@@ -88,8 +96,9 @@ theorem eval_basis_equispacedNode (n j : ℕ) (x : ℝ) :
   field_simp
   ring
 
-/-- The absolute value of a Lagrange basis polynomial of the `n + 1` equally spaced points
-`-1 + 2 k / n`: with `t = n (x + 1) / 2`, `|ℓⱼ(x)| = C(n, j) / n! · ∏_{k ≤ n, k ≠ j} |t - k|`. -/
+/-- The absolute value of a Lagrange basis polynomial of the $`n + 1` equally spaced points
+$`-1 + 2 k / n`: with $`t = n(x + 1) / 2`,
+$`|\mathcal{l}_j(x)| = C(n, j) / n! \cdot \prod_{k \le n, k \ne j} |t - k|`. -/
 theorem abs_eval_basis_equispacedNode {n j : ℕ} (hj : j ≤ n) (x : ℝ) :
     |(Lagrange.basis (range (n + 1)) (equispacedNode n) j).eval x| =
       n.choose j / n ! * ∏ k ∈ (range (n + 1)).erase j, |n * (x + 1) / 2 - k| := by
@@ -102,8 +111,8 @@ theorem abs_eval_basis_equispacedNode {n j : ℕ} (hj : j ≤ n) (x : ℝ) :
   push_cast
   field_simp
 
-/-- On `[-1, 1]` the Lagrange basis polynomial `ℓⱼ` of the `n + 1` equally spaced points is
-bounded in absolute value by the binomial coefficient `C(n, j)`. -/
+/-- On $`[-1, 1]` the Lagrange basis polynomial $`\mathcal{l}_j` of the $`n + 1` equally spaced
+points is bounded in absolute value by the binomial coefficient $`C(n, j)`. -/
 theorem abs_eval_basis_equispacedNode_le_choose {n j : ℕ} (hj : j ≤ n) {x : ℝ}
     (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
     |(Lagrange.basis (range (n + 1)) (equispacedNode n) j).eval x| ≤ n.choose j := by
@@ -115,8 +124,8 @@ theorem abs_eval_basis_equispacedNode_le_choose {n j : ℕ} (hj : j ≤ n) {x : 
       ≤ n.choose j / n ! * n ! := by gcongr
     _ = n.choose j := by field_simp
 
-/-- On `[-1, 1]` the Lebesgue function `∑ⱼ |ℓⱼ(x)|` of the `n + 1` equally spaced points is at
-most `2 ^ n`. -/
+/-- On $`[-1, 1]` the Lebesgue function $`\sum_j |\mathcal{l}_j(x)|` of the $`n + 1` equally spaced
+points is at most $`2^n`. -/
 theorem sum_abs_eval_basis_equispacedNode_le (n : ℕ) {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 1) :
     ∑ j ∈ range (n + 1), |(Lagrange.basis (range (n + 1)) (equispacedNode n) j).eval x| ≤
       2 ^ n := by
@@ -126,9 +135,9 @@ theorem sum_abs_eval_basis_equispacedNode_le (n : ℕ) {x : ℝ} (hx : x ∈ Set
           abs_eval_basis_equispacedNode_le_choose (Nat.lt_succ_iff.mp (mem_range.mp hj)) hx
     _ = 2 ^ n := by exact_mod_cast Nat.sum_range_choose n
 
-/-- At the midpoint `-1 + 1 / n` of the first gap between the `n + 1` equally spaced points, the
-Lagrange basis polynomial `ℓⱼ` has absolute value at least `C(n, j) / (2 n (2 n - 1))`. For `n = 0`
-the left side is `0`, since division by `0` gives `0`. -/
+/-- At the midpoint $`-1 + 1 / n` of the first gap between the $`n + 1` equally spaced points, the
+Lagrange basis polynomial $`\mathcal{l}_j` has absolute value at least $`C(n, j) / (2 n (2 n - 1))`.
+For $`n = 0` the left side is $`0`, since division by $`0` gives $`0`. -/
 theorem choose_div_le_abs_eval_basis_equispacedNode (n j : ℕ) :
     n.choose j / (2 * n * (2 * n - 1)) ≤
       |(Lagrange.basis (range (n + 1)) (equispacedNode n) j).eval (-1 + 1 / n : ℝ)| := by
@@ -159,10 +168,10 @@ theorem choose_div_le_abs_eval_basis_equispacedNode (n j : ℕ) :
         field_simp
     _ ≤ (m + 1).choose j / (m + 1)! * P := by gcongr
 
-/-- The Lebesgue function `∑ⱼ |ℓⱼ(x)|` of the `n + 1` equally spaced points exceeds
-`2 ^ n / (4 n ^ 2)` at the midpoint `-1 + 1 / n` of the first gap, a point of `[-1, 1]` for
-`n ≥ 1` (Trefethen–Weideman, Theorem 2). For `n = 0` the left side is `0`, since division by `0`
-gives `0`. -/
+/-- The Lebesgue function $`\sum_j |\mathcal{l}_j(x)|` of the $`n + 1` equally spaced points exceeds
+$`2^n / (4 n^2)` at the midpoint $`-1 + 1 / n` of the first gap, a point of $`[-1, 1]` for
+$`n \ge 1` (Trefethen–Weideman, Theorem 2). For $`n = 0` the left side is $`0`, since division by
+$`0` gives $`0`. -/
 theorem two_pow_div_lt_sum_abs_eval_basis_equispacedNode (n : ℕ) :
     2 ^ n / (4 * n ^ 2) <
       ∑ j ∈ range (n + 1),

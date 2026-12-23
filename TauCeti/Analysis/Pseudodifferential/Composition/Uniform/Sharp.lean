@@ -23,35 +23,56 @@ import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit composition symbol with a uniform right factor
 
-Constructs `a.uniformSharp b hb : Symbol n V U (m' + m)` for every symbol `a` of order `m'` and
-uniform symbol `b` (`IsUniform`) of order `m`, dropping the compact spatial support hypothesis of
-`Composition.Basic`. Integrating by parts `2(n + 1)` times in frequency via
-`oneSubFrequencyLaplacian` and `weightedSlice` yields
-`(a # b)(x, ξ) = ∫ ((1 - Δ_ξ) ^ (n + 1) a)(x, ξ + 2πη) ∘ 𝓕 (weightedSlice b x ξ) η dη`.
+Constructs {forward}`TauCeti.Symbol.uniformSharp` applied to $`a`, $`b` and the uniformity proof
+$`hb`, of type {forward_lean (ns := TauCeti.Symbol)}`Symbol n V U (m' + m)` for every symbol $`a` of
+order $`m'` and uniform symbol $`b` ({name}`TauCeti.Symbol.IsUniform`) of order $`m`, dropping the
+compact spatial support hypothesis of
+{module}`TauCeti.Analysis.Pseudodifferential.Composition.Basic`. Integrating by parts $`2(n + 1)`
+times in frequency via {name}`TauCeti.Symbol.oneSubFrequencyLaplacian` and
+{name}`TauCeti.Symbol.weightedSlice` yields
+$`(a \mathbin{\#} b)(x, \xi) = \int ((1 - \Delta_\xi)^{n + 1} a)(x, \xi + 2\pi\eta) \circ \mathcal{F}(\operatorname{weightedSlice}(b, x, \xi))(\eta) \, d\eta`.
 
 ## Main results
 
-* `uniformSharp`, `IsUniform.uniformSharp`, `coefficient_uniformSharp_congr`,
-  `spatialDeriv_uniformSharp`, `frequencyDeriv_uniformSharp`: composition symbol, preservation of
-  `IsUniform`, order independence, and Leibniz rules.
-* `IsUniformlySmoothing.uniformSharp_right`, `IsUniformlySmoothing.uniformSharp_left`,
-  `IsUniformlySmoothing.isSmoothing_uniformSharp_left`: ideal closure under `uniformSharp`.
-* `quantizeSchwartzValue_uniformSharp`, `quantizeUniformCLM_uniformSharp`, `uniformSharp_eq_sharp`:
-  `Op(a # b) = Op(a) ∘ Op(b)` on Schwartz space and agreement with `sharp`.
-* `const_uniformSharp`, `const_id_uniformSharp`, `uniformSharp_eq_comp_of_coefficient_eq`,
-  `uniformSharp_const`, `uniformSharp_const_id`, `uniformSharp_assoc`, `uniformSharp_ofFrequency`,
-  `uniformSharp_besselPotential`, `quantizeUniformCLM_besselPotential_uniformSharp`: unit laws,
-  associativity, and composition with frequency multipliers and Bessel potentials.
+* {forward}`TauCeti.Symbol.uniformSharp`,
+  {forward (full := TauCeti.Symbol.IsUniform.uniformSharp)}`IsUniform.uniformSharp`,
+  {forward (full := TauCeti.Symbol.coefficient_uniformSharp_congr)}`coefficient_uniformSharp_congr`,
+  {forward (full := TauCeti.Symbol.spatialDeriv_uniformSharp)}`spatialDeriv_uniformSharp`,
+  {forward (full := TauCeti.Symbol.frequencyDeriv_uniformSharp)}`frequencyDeriv_uniformSharp`:
+  composition symbol, preservation of {name}`TauCeti.Symbol.IsUniform`, order independence, and
+  Leibniz rules.
+* {forward (full := TauCeti.Symbol.IsUniformlySmoothing.uniformSharp_right)}`IsUniformlySmoothing.uniformSharp_right`,
+  {forward (full := TauCeti.Symbol.IsUniformlySmoothing.uniformSharp_left)}`IsUniformlySmoothing.uniformSharp_left`,
+  {forward (full := TauCeti.Symbol.IsUniformlySmoothing.isSmoothing_uniformSharp_left)}`IsUniformlySmoothing.isSmoothing_uniformSharp_left`:
+  ideal closure under {forward}`TauCeti.Symbol.uniformSharp`.
+* {forward (full := TauCeti.Symbol.quantizeSchwartzValue_uniformSharp)}`quantizeSchwartzValue_uniformSharp`,
+  {forward (full := TauCeti.Symbol.quantizeUniformCLM_uniformSharp)}`quantizeUniformCLM_uniformSharp`,
+  {forward (full := TauCeti.Symbol.uniformSharp_eq_sharp)}`uniformSharp_eq_sharp`:
+  $`\operatorname{Op}(a \mathbin{\#} b) = \operatorname{Op}(a) \circ \operatorname{Op}(b)` on
+  Schwartz space and agreement with {name}`TauCeti.Symbol.sharp`.
+* {forward (full := TauCeti.Symbol.const_uniformSharp)}`const_uniformSharp`,
+  {forward (full := TauCeti.Symbol.const_id_uniformSharp)}`const_id_uniformSharp`,
+  {forward (full := TauCeti.Symbol.uniformSharp_eq_comp_of_coefficient_eq)}`uniformSharp_eq_comp_of_coefficient_eq`,
+  {forward (full := TauCeti.Symbol.uniformSharp_const)}`uniformSharp_const`,
+  {forward (full := TauCeti.Symbol.uniformSharp_const_id)}`uniformSharp_const_id`,
+  {forward (full := TauCeti.Symbol.uniformSharp_assoc)}`uniformSharp_assoc`,
+  {forward (full := TauCeti.Symbol.uniformSharp_ofFrequency)}`uniformSharp_ofFrequency`,
+  {forward (full := TauCeti.Symbol.uniformSharp_besselPotential)}`uniformSharp_besselPotential`,
+  {forward (full := TauCeti.Symbol.quantizeUniformCLM_besselPotential_uniformSharp)}`quantizeUniformCLM_besselPotential_uniformSharp`:
+  unit laws, associativity, and composition with frequency multipliers and Bessel potentials.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.8.
-* H. Kumano-go, *Pseudo-Differential Operators*, MIT Press, 1981, Chapter 2, §1–§2.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §2.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.8.
+* H. Kumano-go, _Pseudo-Differential Operators_, MIT Press, 1981, Chapter 2, §1–§2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §2.
 -/
 
 public section
@@ -324,16 +345,16 @@ private theorem exists_bound_uniformCompCoeff (P : ∀ {m' : ℝ}, Symbol n W U 
 
 end Integrand
 
-/-! ### The composition symbol `uniformSharp` -/
+/-! ### The composition symbol {forward}`uniformSharp` -/
 
 section UniformSharp
 
 variable {a : Symbol n W U m'} {b : Symbol n V W m}
 
 variable (a b) in
-/-- **The composition symbol with a uniform right factor.** For `a : Symbol n W U m'` and uniform
-`b : Symbol n V W m`, `a.uniformSharp b hb` is a symbol of order `m' + m` quantizing on Schwartz
-functions to `Op(a) ∘ Op(b)`. -/
+/-- *The composition symbol with a uniform right factor.* For {lean}`a : Symbol n W U m'` and
+uniform {lean}`b : Symbol n V W m`, {lean}`a.uniformSharp b hb` is a symbol of order $`m' + m`
+quantizing on Schwartz functions to $`\operatorname{Op}(a) \circ \operatorname{Op}(b)`. -/
 def uniformSharp (hb : b.IsUniform) : Symbol n V U (m' + m) where
   coefficient := uniformCompCoeff a b
   contDiff_coefficient := contDiff_uniformCompCoeff hb
@@ -349,8 +370,9 @@ theorem coefficient_uniformSharp (hb : b.IsUniform) (x ξ : CoordinateSpace n) :
 private lemma coefficient_uniformSharp_eq_uniformCompCoeff (hb : b.IsUniform) :
     (a.uniformSharp b hb).coefficient = uniformCompCoeff a b := (rfl)
 
-/-- The coefficient of `a.uniformSharp b hb` depends only on the coefficients of `a` and `b`, not on
-their symbol orders. -/
+/-- The coefficient of {name (full := TauCeti.Symbol.uniformSharp)}`uniformSharp` applied to $`a`,
+$`b` and the uniformity proof $`hb` depends only on the coefficients of $`a` and $`b`, not on their
+symbol orders. -/
 theorem coefficient_uniformSharp_congr {m₁ m₂ k₁ k₂ : ℝ} {a₁ : Symbol n W U m₁}
     {a₂ : Symbol n W U m₂} {b₁ : Symbol n V W k₁} {b₂ : Symbol n V W k₂}
     (hb₁ : b₁.IsUniform) (hb₂ : b₂.IsUniform)
@@ -360,7 +382,7 @@ theorem coefficient_uniformSharp_congr {m₁ m₂ k₁ k₂ : ℝ} {a₁ : Symbo
   simp only [coefficient_uniformSharp_eq_uniformCompCoeff, uniformCompCoeff, uniformCompIntegrand,
     ha', weightedSlice_congr hb]
 
-/-- **Leibniz rule in the position** for `uniformSharp`. -/
+/-- *Leibniz rule in the position* for {name}`uniformSharp`. -/
 theorem spatialDeriv_uniformSharp (hb : b.IsUniform) (j : Fin n) :
     spatialDeriv j (a.uniformSharp b hb) =
       (spatialDeriv j a).uniformSharp b hb +
@@ -369,7 +391,7 @@ theorem spatialDeriv_uniformSharp (hb : b.IsUniform) (j : Fin n) :
   rw [coefficient_spatialDeriv, coefficient_add, Pi.add_apply]
   exact coordinateDeriv_fst_uniformCompCoeff hb j x ξ
 
-/-- **Leibniz rule in the frequency** for `uniformSharp`, on coefficients. -/
+/-- *Leibniz rule in the frequency* for {name}`uniformSharp`, on coefficients. -/
 theorem coefficient_frequencyDeriv_uniformSharp (hb : b.IsUniform) (j : Fin n)
     (x ξ : CoordinateSpace n) :
     (frequencyDeriv j (a.uniformSharp b hb)).coefficient (x, ξ) =
@@ -377,7 +399,7 @@ theorem coefficient_frequencyDeriv_uniformSharp (hb : b.IsUniform) (j : Fin n)
         (a.uniformSharp (frequencyDeriv j b) (hb.frequencyDeriv j)).coefficient (x, ξ) := by
   rw [coefficient_frequencyDeriv]; exact coordinateDeriv_snd_uniformCompCoeff hb j x ξ
 
-/-- **Leibniz rule in the frequency** for `uniformSharp`, as an equality of symbols. -/
+/-- *Leibniz rule in the frequency* for {name}`uniformSharp`, as an equality of symbols. -/
 theorem frequencyDeriv_uniformSharp (hb : b.IsUniform) (j : Fin n) :
     frequencyDeriv j (a.uniformSharp b hb) =
       inclusion (by linarith) ((frequencyDeriv j a).uniformSharp b hb) +
@@ -386,7 +408,7 @@ theorem frequencyDeriv_uniformSharp (hb : b.IsUniform) (j : Fin n) :
   rw [coefficient_add, Pi.add_apply, coefficient_inclusion,
     coefficient_inclusion, coefficient_frequencyDeriv_uniformSharp]
 
-/-- **Composition preserves uniform symbol estimates.** -/
+/-- *Composition preserves uniform symbol estimates.* -/
 theorem IsUniform.uniformSharp (ha : a.IsUniform) (hb : b.IsUniform) :
     (a.uniformSharp b hb).IsUniform := isUniform_iff.2 fun α β ↦ by
   obtain ⟨C, hC0, hC⟩ := exists_bound_uniformCompCoeff IsUniform (fun ha' j ↦ ha'.spatialDeriv j)
@@ -487,7 +509,7 @@ theorem IsUniformlySmoothing.isSmoothing_uniformSharp_left {b : Symbol n V W m}
   ⟨Symbol.inclusion (by linarith) (a.uniformSharp b' hb'u),
     by rw [coefficient_inclusion]; exact coefficient_uniformSharp_congr hb'u hb.isUniform rfl hb'⟩
 
-/-- Uniformly smoothing symbols form a right ideal under `uniformSharp`. -/
+/-- Uniformly smoothing symbols form a right ideal under {name}`uniformSharp`. -/
 theorem IsUniformlySmoothing.uniformSharp_right (ha : a.IsUniformlySmoothing)
     {b : Symbol n V W m} (hb : b.IsUniform) :
     (a.uniformSharp b hb).IsUniformlySmoothing := isUniformlySmoothing_iff.mpr fun m'' ↦
@@ -495,7 +517,7 @@ theorem IsUniformlySmoothing.uniformSharp_right (ha : a.IsUniformlySmoothing)
   ⟨Symbol.inclusion (by linarith) (a'.uniformSharp b hb), (ha'u.uniformSharp hb).inclusion _,
     by rw [coefficient_inclusion]; exact coefficient_uniformSharp_congr hb hb ha' rfl⟩
 
-/-- Uniformly smoothing symbols form a left ideal under `uniformSharp`. -/
+/-- Uniformly smoothing symbols form a left ideal under {name}`uniformSharp`. -/
 theorem IsUniformlySmoothing.uniformSharp_left {b : Symbol n V W m}
     (hb : b.IsUniformlySmoothing) {a : Symbol n W U m'} (ha : a.IsUniform) :
     (a.uniformSharp b hb.isUniform).IsUniformlySmoothing := isUniformlySmoothing_iff.mpr fun m'' ↦
@@ -608,8 +630,10 @@ private theorem IsUniform.integrable_fourier_weightedSlice_apply (hb : b.IsUnifo
   simp only [neg_zero, zero_div, Real.rpow_zero, mul_one] at h; rw [Circle.norm_smul]
   exact ((le_opNorm _ _).trans (mul_le_mul_of_nonneg_right h (norm_nonneg _))).trans_eq (by ring)
 
-/-- **Composition of quantizations.** For any symbol `a` of order `m'` and any uniform symbol `b`
-of order `m`, `Op(a # b) u = Op(a) (Op(b) u)` on Schwartz functions. -/
+/-- *Composition of quantizations.* For any symbol {lean}`a` of order {lean}`m'` and any uniform
+symbol {lean}`b` of order {lean}`m`,
+$`\operatorname{Op}(a \mathbin{\#} b) u = \operatorname{Op}(a)(\operatorname{Op}(b) u)` on Schwartz
+functions. -/
 theorem quantizeSchwartzValue_uniformSharp [CompleteSpace W] [CompleteSpace U] (hb : b.IsUniform)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (a.uniformSharp b hb).coefficient u x =
@@ -640,7 +664,8 @@ theorem quantizeSchwartzValue_uniformSharp [CompleteSpace W] [CompleteSpace U] (
     simp only [F, uniformCompIntegrand, aN, add_sub_cancel_right, smul_add,
       add_comm ((2 * π) • η), Circle.smul_def, comp_apply])
 
-/-- **Composition of uniform quantizations on Schwartz space**: `Op(a # b) = Op(a) ∘ Op(b)`. -/
+/-- *Composition of uniform quantizations on Schwartz space*:
+$`\operatorname{Op}(a \mathbin{\#} b) = \operatorname{Op}(a) \circ \operatorname{Op}(b)`. -/
 theorem quantizeUniformCLM_uniformSharp [CompleteSpace W] [CompleteSpace U]
     (ha : a.IsUniform) (hb : b.IsUniform) :
     quantizeUniformCLM (a.uniformSharp b hb) (ha.uniformSharp hb) =
@@ -648,8 +673,9 @@ theorem quantizeUniformCLM_uniformSharp [CompleteSpace W] [CompleteSpace U]
   ext u x; simp only [quantizeUniformCLM_apply, comp_apply]
   exact quantizeSchwartzValue_uniformSharp hb u x
 
-/-- **Uniqueness of the uniform composition symbol.** Any symbol whose quantization on compactly
-supported Schwartz functions agrees with `Op(a) ∘ Op(b)` has the coefficient of `a # b`. -/
+/-- *Uniqueness of the uniform composition symbol.* Any symbol whose quantization on compactly
+supported Schwartz functions agrees with $`\operatorname{Op}(a) \circ \operatorname{Op}(b)` has the
+coefficient of $`a \mathbin{\#} b`. -/
 theorem coefficient_eq_uniformSharp_of_forall_quantizeSchwartzValue_eq [CompleteSpace V]
     [CompleteSpace W] [CompleteSpace U] (hb : b.IsUniform) {m'' : ℝ} {c : Symbol n V U m''}
     (h : ∀ u : 𝓢(CoordinateSpace n, V), HasCompactSupport u → ∀ x,
@@ -659,7 +685,7 @@ theorem coefficient_eq_uniformSharp_of_forall_quantizeSchwartzValue_eq [Complete
   coefficient_eq_of_forall_quantizeSchwartzValue_eq fun u hu ↦ funext fun x ↦
     (h u hu x).trans (quantizeSchwartzValue_uniformSharp hb u x).symm
 
-/-- **Agreement with `Symbol.sharp`** when `b` has compact spatial support. -/
+/-- *Agreement with {name}`Symbol.sharp`* when {lean}`b` has compact spatial support. -/
 theorem uniformSharp_eq_sharp [CompleteSpace V] [CompleteSpace W] [CompleteSpace U]
     (hb : b.HasCompactSpatialSupport) :
     a.uniformSharp b hb.isUniform = a.sharp b hb := by
@@ -667,7 +693,7 @@ theorem uniformSharp_eq_sharp [CompleteSpace V] [CompleteSpace W] [CompleteSpace
   rw [quantizeSchwartzValue_uniformSharp]
   congr 1; ext y; simp [HasCompactSupport.toSchwartzMap_toFun]
 
-/-- Left composition with a constant symbol is exact: `T # b = T ∘ b`. -/
+/-- Left composition with a constant symbol is exact: $`T \mathbin{\#} b = T \circ b`. -/
 theorem const_uniformSharp [CompleteSpace W] [CompleteSpace U] (T : W →L[ℂ] U)
     (hb : b.IsUniform) : (const T).uniformSharp b hb = (const T).comp b := by
   ext ⟨x, ξ⟩ : 2
@@ -683,12 +709,14 @@ theorem const_uniformSharp [CompleteSpace W] [CompleteSpace U] (T : W →L[ℂ] 
   rw [coefficient_uniformSharp, iterate_oneSubFrequencyLaplacian_const, coefficient_comp]
   simpa [compL_apply] using ((compL ℂ V W U T).integral_comp_comm hFf_int).trans (congrArg _ hinv)
 
-/-- The constant identity symbol `1` is a left identity for `uniformSharp`. -/
+/-- The constant identity symbol $`1` is a left identity for {name}`uniformSharp`. -/
 @[simp] theorem const_id_uniformSharp [CompleteSpace W] (hb : b.IsUniform) :
     (const (ContinuousLinearMap.id ℂ W)).uniformSharp b hb = inclusion (by simp) b := by
   rw [const_uniformSharp, const_id_comp]
 
-/-- **Associativity of `uniformSharp`**: `(a # b) # c = a # (b # c)` up to order associativity. -/
+/-- *Associativity of {name}`uniformSharp`*:
+$`(a \mathbin{\#} b) \mathbin{\#} c = a \mathbin{\#} (b \mathbin{\#} c)` up to order associativity.
+-/
 theorem uniformSharp_assoc {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℂ U']
     [CompleteSpace V] [CompleteSpace W] [CompleteSpace U] [CompleteSpace U'] {m'' : ℝ}
     (a : Symbol n U U' m'') {b : Symbol n W U m'} {c : Symbol n V W m}
@@ -703,8 +731,9 @@ theorem uniformSharp_assoc {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℂ
 
 /-! ### Frequency multipliers and Bessel potentials in the uniform calculus -/
 
-/-- **Right composition with a frequency-only uniform symbol is exact**: if `b` is uniform and
-`b(x, ξ) = c(ξ)` for a function `c` of temperate growth, then `a # b = a ∘ b`. -/
+/-- *Right composition with a frequency-only uniform symbol is exact*: if {lean}`b` is uniform and
+$`b(x, \xi) = c(\xi)` for a function {lean}`c` of temperate growth, then
+$`a \mathbin{\#} b = a \circ b`. -/
 theorem uniformSharp_eq_comp_of_coefficient_eq [CompleteSpace V] [CompleteSpace W] [CompleteSpace U]
     (a : Symbol n W U m') {b : Symbol n V W m} (hb : b.IsUniform)
     {c : CoordinateSpace n → V →L[ℂ] W} (hc : c.HasTemperateGrowth)
@@ -716,18 +745,19 @@ theorem uniformSharp_eq_comp_of_coefficient_eq [CompleteSpace V] [CompleteSpace 
   rw [hq, quantizeSchwartzValue_quantizeFrequencyCLM hc]
   exact congrFun (congrArg (fun f ↦ quantizeSchwartzValue f u) (funext fun p ↦ by simp [hbc p])) x
 
-/-- Right composition with a constant symbol is exact: `a # T = a ∘ T`. -/
+/-- Right composition with a constant symbol is exact: $`a \mathbin{\#} T = a \circ T`. -/
 theorem uniformSharp_const [CompleteSpace V] [CompleteSpace W] [CompleteSpace U]
     (a : Symbol n W U m') (T : V →L[ℂ] W) :
     a.uniformSharp (const T) (isUniform_const T) = a.comp (const T) :=
   uniformSharp_eq_comp_of_coefficient_eq a (isUniform_const T) (.const T) (coefficient_const T)
 
-/-- The constant identity symbol `1` is a right identity for `uniformSharp`. -/
+/-- The constant identity symbol $`1` is a right identity for {name}`uniformSharp`. -/
 @[simp] theorem uniformSharp_const_id [CompleteSpace V] [CompleteSpace W] (a : Symbol n V W m) :
     a.uniformSharp (const (ContinuousLinearMap.id ℂ V)) (isUniform_const _) =
       inclusion (by simp) a := by rw [uniformSharp_const, comp_const_id]
 
-/-- **Right composition with a frequency-only symbol is exact**: `a # c(ξ) = a ∘ c(ξ)`. -/
+/-- *Right composition with a frequency-only symbol is exact*:
+$`a \mathbin{\#} c(\xi) = a \circ c(\xi)`. -/
 theorem uniformSharp_ofFrequency [CompleteSpace V] [CompleteSpace W] [CompleteSpace U]
     (a : Symbol n W U m') {c : CoordinateSpace n → V →L[ℂ] W} (hc : ContDiff ℝ ∞ c)
     (hcbound : ∀ k : ℕ, ∃ C, ∀ ξ,
@@ -738,8 +768,8 @@ theorem uniformSharp_ofFrequency [CompleteSpace V] [CompleteSpace W] [CompleteSp
     (Function.HasTemperateGrowth.of_norm_iteratedFDeriv_le_one_add_norm_sq_rpow hc hcbound)
     (coefficient_ofFrequency hc hcbound)
 
-/-- **Right composition with the Bessel potential symbol is exact**:
-`a # ⟨ξ / 2π⟩ ^ s = a ∘ ⟨ξ / 2π⟩ ^ s`. -/
+/-- *Right composition with the Bessel potential symbol is exact*:
+$`a \mathbin{\#} \langle \xi / 2\pi \rangle^{s} = a \circ \langle \xi / 2\pi \rangle^{s}`. -/
 @[simp] theorem uniformSharp_besselPotential [CompleteSpace V] [CompleteSpace W]
     (a : Symbol n V W m) (s : ℝ) :
     a.uniformSharp (besselPotential s) (isUniform_besselPotential s) = a.comp (besselPotential s) :=
@@ -747,7 +777,8 @@ theorem uniformSharp_ofFrequency [CompleteSpace V] [CompleteSpace W] [CompleteSp
     (c := fun ξ ↦ (((1 + ‖(2 * π)⁻¹ • ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V)
     (by fun_prop) (coefficient_besselPotential s)
 
-/-- **Left composition with a frequency-only symbol**: `c(D) ∘ Op(b) = Op(c # b)`. -/
+/-- *Left composition with a frequency-only symbol*:
+$`c(D) \circ \operatorname{Op}(b) = \operatorname{Op}(c \mathbin{\#} b)`. -/
 theorem quantizeUniformCLM_ofFrequency_uniformSharp [CompleteSpace W] [CompleteSpace U]
     {c : CoordinateSpace n → W →L[ℂ] U} (hc : ContDiff ℝ ∞ c)
     (hcbound : ∀ k : ℕ, ∃ C, ∀ ξ,
@@ -758,7 +789,9 @@ theorem quantizeUniformCLM_ofFrequency_uniformSharp [CompleteSpace W] [CompleteS
   rw [quantizeUniformCLM_uniformSharp (isUniform_ofFrequency hc hcbound) hb]; congr 1; ext u x
   rw [quantizeUniformCLM_apply]; exact quantizeSchwartzValue_ofFrequency hc hcbound u x
 
-/-- **Left composition with the Bessel multiplier**: `J^s ∘ Op(b) = Op(⟨ξ / 2π⟩ ^ s # b)`. -/
+/-- *Left composition with the Bessel multiplier*:
+$`J^{s} \circ \operatorname{Op}(b) = \operatorname{Op}(\langle \xi / 2\pi \rangle^{s} \mathbin{\#} b)`.
+-/
 theorem quantizeUniformCLM_besselPotential_uniformSharp [CompleteSpace W]
     (hb : b.IsUniform) (s : ℝ) :
     quantizeUniformCLM ((besselPotential s : Symbol n W W s).uniformSharp b hb)

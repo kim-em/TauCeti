@@ -10,17 +10,23 @@ public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.PSeries
 public import TauCeti.Data.Nat.Factorization.Square
 
+set_option doc.verso true
+
 /-!
 # Power weights on pairs with square product
 
-For `s < -1/2`, the weight `(m * n) ^ s` is summable over pairs of natural numbers with square
-product, and over pairs for which the `p`-free part of the product is square. Pairs with a zero
-coordinate have weight zero in this range. For `p = 2`, the latter sum gives a nonnegative
+For $`s < -1/2`, the weight $`(m \cdot n)^s` is summable over pairs of natural numbers with square
+product, and over pairs for which the $`p`-free part of the product is square. Pairs with a zero
+coordinate have weight zero in this range. For $`p = 2`, the latter sum gives a nonnegative
 summable majorant for the square contribution to quadratic-twist second moments.
 
-The estimate corresponds to `New.exists_summable_ge_of_isSquare_ordCompl`, used in
-`New.sum_sq_thetaSeries_jacobiSym_le` in `Lib/Analytic/QuadraticTwist.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit `72fead1`.
+The estimate corresponds to the source's existence-of-summable-majorant lemma for square $`p`-free
+parts, used in the source's bound on the second moment of Jacobi-symbol theta series in
+[Lib/Analytic/QuadraticTwist.lean][QuadraticTwist] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit [72fead1][grhlean-72fead1].
+
+[QuadraticTwist]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,8 +35,8 @@ open Set
 
 namespace TauCeti
 
-/-- The weight `(m * n) ^ s` restricted to pairs with square product is summable for
-`s < -1/2`. -/
+/-- The weight $`(m \cdot n)^s` restricted to pairs with square product is summable for
+$`s < -1/2`. -/
 theorem summable_rpow_isSquare_mul {s : ℝ} (hs : s < -1 / 2) :
     Summable ({q : ℕ × ℕ | IsSquare (q.1 * q.2)}.indicator
       (fun q ↦ ((q.1 : ℝ) * q.2) ^ s)) := by
@@ -63,9 +69,10 @@ end TauCeti
 
 namespace Nat
 
-/-- The weight `(m * n) ^ s` restricted to pairs for which the `p`-free part of `m * n` is
-square is summable for `s < -1/2`. For `p = 2` this is the square diagonal of the
-Jacobi-symbol second moment; for nonprime `p`, `ordCompl[p]` is the identity. -/
+/-- The weight $`(m \cdot n)^s` restricted to pairs for which the {lean}`p`-free part of
+$`m \cdot n` is square is summable for $`s < -1/2`. For $`p = 2` this is the square diagonal of the
+Jacobi-symbol second moment; for nonprime {lean}`p`, {lean}`fun n : ℕ ↦ ordCompl[p] n` is the
+identity. -/
 theorem summable_rpow_isSquare_ordCompl (p : ℕ) {s : ℝ} (hs : s < -1 / 2) :
     Summable ({q : ℕ × ℕ | IsSquare (ordCompl[p] (q.1 * q.2))}.indicator
       (fun q ↦ ((q.1 : ℝ) * q.2) ^ s)) := by

@@ -7,55 +7,68 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.HodgeStar.CrossProduct
 public import TauCeti.Analysis.Pseudodifferential.DeRham.Symbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of the curl
 
-Let `E` be an oriented three-dimensional real inner product space, the frequency (cotangent)
-space of an oriented Riemannian three-manifold at a point. On one-forms the curl is `curl = ⋆ d`,
-the exterior derivative `d : Ω¹ → Ω²` followed by the Hodge star `⋆ : Ω² → Ω¹`; identifying
-one-forms with vector fields by the metric, it is the classical curl of a vector field. In the
-Fourier convention `σ(∂ⱼ) = i ξⱼ` its principal symbol is
+Let $`E` be an oriented three-dimensional real inner product space, the frequency (cotangent) space
+of an oriented Riemannian three-manifold at a point. On one-forms the curl is
+$`\operatorname{curl} = \star d`, the exterior derivative $`d : \Omega^1 \to \Omega^2` followed by
+the Hodge star $`\star : \Omega^2 \to \Omega^1`; identifying one-forms with vector fields by the
+metric, it is the classical curl of a vector field. In the Fourier convention
+$`\sigma(\partial_j) = i \xi_j` its principal symbol is
 
-`σ(curl)(x, ξ) = i ⋆(ξ ∧ ·) : (⋀¹ E)_ℂ → (⋀¹ E)_ℂ`
+$`\sigma(\operatorname{curl})(x, \xi) = i \star(\xi \wedge \cdot) : (\textstyle\bigwedge^1 E)_{\mathbb{C}} \to (\textstyle\bigwedge^1 E)_{\mathbb{C}}`
 
-(`TauCeti.HomogeneousSymbol.curl`), the complexification of `i` times the cross product
-`v ↦ ξ × v`, characterized by `⟪⋆(ξ ∧ v), w⟫ = vol(ξ, v, w)`
-(`Orientation.inner_hodgeStar_wedgeLeft_ιMulti`). It is the Hodge star applied to the de Rham
-symbol `σ(d) = i ε_ξ` (`TauCeti.HomogeneousSymbol.coefficient_curl_eq_comp_extDeriv`).
+({forward}`TauCeti.HomogeneousSymbol.curl`), the complexification of $`i` times the cross product
+$`v \mapsto \xi \times v`, characterized by
+$`\langle \star(\xi \wedge v), w \rangle = \operatorname{vol}(\xi, v, w)`
+({name}`Orientation.inner_hodgeStar_wedgeLeft_ιMulti`). It is the Hodge star applied to the de Rham
+symbol $`\sigma(d) = i \varepsilon_{\xi}`
+({forward}`TauCeti.HomogeneousSymbol.coefficient_curl_eq_comp_extDeriv`).
 
-The cross product is skew-adjoint, so `σ(curl)` is self-adjoint: the curl is formally self-adjoint
-(`TauCeti.HomogeneousSymbol.adjoint_curl`). Write `σ(grad) = σ(d) = i ξ` on functions and
-`σ(d*) = σ(grad)† = -i ⟪ξ, ·⟫` for the symbol of the codifferential `d* = -div` on one-forms.
-Then
+The cross product is skew-adjoint, so $`\sigma(\operatorname{curl})` is self-adjoint: the curl is
+formally self-adjoint ({forward}`TauCeti.HomogeneousSymbol.adjoint_curl`). Write
+$`\sigma(\operatorname{grad}) = \sigma(d) = i \xi` on functions and
+$`\sigma(d^*) = \sigma(\operatorname{grad})^\dagger = -i \langle \xi, \cdot \rangle` for the symbol
+of the codifferential $`d^* = -\operatorname{div}` on one-forms. Then
 
-* `curl ∘ grad = 0` and `d* ∘ curl = 0` (that is, `div ∘ curl = 0`) on symbols
-  (`TauCeti.HomogeneousSymbol.curl_comp_extDeriv_zero`,
-  `TauCeti.HomogeneousSymbol.adjoint_extDeriv_zero_comp_curl`);
-* `σ(curl)² + σ(grad) σ(d*) = ‖ξ‖² Id`, the symbol of the identity
-  `curl curl + grad d* = curl curl - grad div = -Δ` on vector fields of `ℝ³`
-  (`TauCeti.HomogeneousSymbol.curl_comp_curl_add_extDeriv_zero_comp_adjoint`). It is the
-  Laplacian of the de Rham symbol complex on one-forms, rewritten with `⋆` and `σ(curl)† = σ(curl)`.
-  Equivalently, the Laplacians of the symbol sequences `σ(grad), σ(curl)` and `σ(curl), σ(d*)`
-  are both `‖ξ‖² Id` (`TauCeti.HomogeneousSymbol.hodgeLaplacian_extDeriv_zero_curl`,
-  `TauCeti.HomogeneousSymbol.hodgeLaplacian_curl_adjoint_extDeriv_zero`).
+* $`\operatorname{curl} \circ \operatorname{grad} = 0` and $`d^* \circ \operatorname{curl} = 0`
+  (that is, $`\operatorname{div} \circ \operatorname{curl} = 0`) on symbols
+  ({forward}`TauCeti.HomogeneousSymbol.curl_comp_extDeriv_zero`,
+  {forward}`TauCeti.HomogeneousSymbol.adjoint_extDeriv_zero_comp_curl`);
+* $`\sigma(\operatorname{curl})^2 + \sigma(\operatorname{grad}) \sigma(d^*) = \|\xi\|^2 \operatorname{Id}`,
+  the symbol of the identity
+  $`\operatorname{curl} \operatorname{curl} + \operatorname{grad} d^* = \operatorname{curl} \operatorname{curl} - \operatorname{grad} \operatorname{div} = -\Delta`
+  on vector fields of $`\mathbb{R}^3`
+  ({forward}`TauCeti.HomogeneousSymbol.curl_comp_curl_add_extDeriv_zero_comp_adjoint`). It is the
+  Laplacian of the de Rham symbol complex on one-forms, rewritten with $`\star` and
+  $`\sigma(\operatorname{curl})^\dagger = \sigma(\operatorname{curl})`. Equivalently, the Laplacians
+  of the symbol sequences $`\sigma(\operatorname{grad}), \sigma(\operatorname{curl})` and
+  $`\sigma(\operatorname{curl}), \sigma(d^*)` are both $`\|\xi\|^2 \operatorname{Id}`
+  ({forward}`TauCeti.HomogeneousSymbol.hodgeLaplacian_extDeriv_zero_curl`,
+  {forward}`TauCeti.HomogeneousSymbol.hodgeLaplacian_curl_adjoint_extDeriv_zero`).
 
-Consequently the symbol sequence of the complex `grad`, `curl`, `d*`,
+Consequently the symbol sequence of the complex $`\operatorname{grad}`,
+{forward (full := TauCeti.HomogeneousSymbol.curl)}`curl`, $`d^*`,
 
-`0 → ℂ → (⋀¹ E)_ℂ → (⋀¹ E)_ℂ → ℂ → 0`,
+$`0 \to \mathbb{C} \to (\textstyle\bigwedge^1 E)_{\mathbb{C}} \to (\textstyle\bigwedge^1 E)_{\mathbb{C}} \to \mathbb{C} \to 0`,
 
 is exact at both middle terms at every nonzero covector
-(`TauCeti.HomogeneousSymbol.exact_extDeriv_zero_curl`,
-`TauCeti.HomogeneousSymbol.exact_curl_adjoint_extDeriv_zero`). In particular the kernel of
-`σ(curl)(x, ξ)` is the line `ℂ ξ` of gradient symbols, so **the curl is not elliptic**
-(`TauCeti.HomogeneousSymbol.not_isElliptic_curl`). Reversing the orientation negates the curl
-(`TauCeti.HomogeneousSymbol.curl_neg_orientation`).
+({forward}`TauCeti.HomogeneousSymbol.exact_extDeriv_zero_curl`,
+{forward}`TauCeti.HomogeneousSymbol.exact_curl_adjoint_extDeriv_zero`). In particular the kernel of
+$`\sigma(\operatorname{curl})(x, \xi)` is the line $`\mathbb{C} \xi` of gradient symbols, so *the
+curl is not elliptic* ({forward}`TauCeti.HomogeneousSymbol.not_isElliptic_curl`). Reversing the
+orientation negates the curl ({forward}`TauCeti.HomogeneousSymbol.curl_neg_orientation`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (symbol sequences of elliptic complexes).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1 (the Hodge star).
 -/
 
@@ -73,10 +86,10 @@ variable (X E : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddComm
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Fact (finrank ℝ E = 3)]
   (o : Orientation ℝ E (Fin 3))
 
-/-- **The principal symbol of the curl** `⋆ d` on one-forms of an oriented three-dimensional
-space, in the Fourier convention `σ(∂ⱼ) = i ξⱼ`: at every position and every covector `ξ`, the
-complexification of `i ⋆(ξ ∧ ·)`, that is of `i` times the cross product `v ↦ ξ × v`. It is
-homogeneous of degree `1`. -/
+/-- *The principal symbol of the curl* $`\star d` on one-forms of an oriented three-dimensional
+space, in the Fourier convention $`\sigma(\partial_j) = i \xi_j`: at every position and every
+covector $`\xi`, the complexification of $`i \star(\xi \wedge \cdot)`, that is of $`i` times the
+cross product $`v \mapsto \xi \times v`. It is homogeneous of degree $`1`. -/
 def curl :
     HomogeneousSymbol X E (WithLp 2 (Complexification (⋀[ℝ]^1 E)))
       (WithLp 2 (Complexification (⋀[ℝ]^1 E))) 1 :=
@@ -89,7 +102,8 @@ def curl :
 
 variable {X E}
 
-/-- The value of the curl symbol at `(x, ξ)` is the complexification of `i ⋆(ξ ∧ ·)`. -/
+/-- The value of the curl symbol at $`(x, \xi)` is the complexification of
+$`i \star(\xi \wedge \cdot)`. -/
 @[simp]
 theorem coefficient_curl (p : X × E) :
     (curl X E o).coefficient p =
@@ -98,8 +112,9 @@ theorem coefficient_curl (p : X × E) :
           ExteriorAlgebra.wedgeLeft p.2 1).toContinuousLinearMap.complexifyL2 := by
   simp [curl, LinearMap.llcomp_apply']
 
-/-- The curl symbol is the Hodge star `⋆ : (⋀² E)_ℂ → (⋀¹ E)_ℂ` applied to the de Rham symbol
-`σ(d) = i ε_ξ` on one-forms. -/
+/-- The curl symbol is the Hodge star
+$`\star : (\textstyle\bigwedge^2 E)_{\mathbb{C}} \to (\textstyle\bigwedge^1 E)_{\mathbb{C}}` applied
+to the de Rham symbol $`\sigma(d) = i \varepsilon_{\xi}` on one-forms. -/
 theorem coefficient_curl_eq_comp_extDeriv (p : X × E) :
     (curl X E o).coefficient p =
       ContinuousLinearMap.complexifyL2 (LinearMap.toContinuousLinearMap
@@ -113,8 +128,8 @@ theorem coefficient_curl_eq_comp_extDeriv (p : X × E) :
   rw [ContinuousLinearMap.toLinearMap_comp, LinearMap.coe_toContinuousLinearMap,
     LinearMap.coe_toContinuousLinearMap, LinearMap.coe_toContinuousLinearMap]
 
-/-- **The curl is formally self-adjoint**: the cross product `ξ × ·` is skew-adjoint, so
-`σ(curl)† = σ(curl)`. -/
+/-- *The curl is formally self-adjoint*: the cross product $`\xi \times \cdot` is skew-adjoint, so
+$`\sigma(\operatorname{curl})^\dagger = \sigma(\operatorname{curl})`. -/
 @[simp]
 theorem adjoint_curl : (curl X E o).adjoint = curl X E o := by
   ext1
@@ -131,7 +146,8 @@ theorem adjoint_curl : (curl X E o).adjoint = curl X E o := by
   rw [(neg_one_smul ℝ C : (-1 : ℝ) • C = -C)]
   exact neg_smul_neg _ _
 
-/-- **`curl ∘ grad = 0`** on symbols, since `⋆(ξ ∧ ξ ∧ ·) = 0`. -/
+/-- *$`\operatorname{curl} \circ \operatorname{grad} = 0`* on symbols, since
+$`\star(\xi \wedge \xi \wedge \cdot) = 0`. -/
 @[simp]
 theorem curl_comp_extDeriv_zero : (curl X E o).comp (extDeriv X E 0) = 0 := by
   ext1
@@ -141,8 +157,10 @@ theorem curl_comp_extDeriv_zero : (curl X E o).comp (extDeriv X E 0) = 0 := by
   rw [coefficient_comp, coefficient_curl_eq_comp_extDeriv, ContinuousLinearMap.comp_assoc, h,
     ContinuousLinearMap.comp_zero, coefficient_zero, Pi.zero_apply]
 
-/-- **`div ∘ curl = 0`** on symbols: `σ(d*) σ(curl) = 0`, where `σ(d*) = σ(grad)†` is the symbol
-of the codifferential `d* = -div` on one-forms. -/
+/-- *$`\operatorname{div} \circ \operatorname{curl} = 0`* on symbols:
+$`\sigma(d^*) \sigma(\operatorname{curl}) = 0`, where
+$`\sigma(d^*) = \sigma(\operatorname{grad})^\dagger` is the symbol of the codifferential
+$`d^* = -\operatorname{div}` on one-forms. -/
 @[simp]
 theorem adjoint_extDeriv_zero_comp_curl : (extDeriv X E 0).adjoint.comp (curl X E o) = 0 := by
   ext1
@@ -154,9 +172,12 @@ theorem adjoint_extDeriv_zero_comp_curl : (extDeriv X E 0).adjoint.comp (curl X 
   rw [ContinuousLinearMap.adjoint_comp, map_zero, hc] at h
   rw [coefficient_comp, coefficient_adjoint, h, coefficient_zero, Pi.zero_apply]
 
-/-- **The symbol of `curl curl + grad d* = curl curl - grad div = -Δ`**:
-`σ(curl)² + σ(grad) σ(d*) = ‖ξ‖² Id` on complex one-forms, where `σ(d*) = σ(grad)†` is the symbol of
-the codifferential `d* = -div`. -/
+/-- *The symbol of
+$`\operatorname{curl} \operatorname{curl} + \operatorname{grad} d^*`
+$`= \operatorname{curl} \operatorname{curl} - \operatorname{grad} \operatorname{div} = -\Delta`*:
+$`\sigma(\operatorname{curl})^2 + \sigma(\operatorname{grad}) \sigma(d^*) = \|\xi\|^2 \operatorname{Id}`
+on complex one-forms, where $`\sigma(d^*) = \sigma(\operatorname{grad})^\dagger` is the symbol of
+the codifferential $`d^* = -\operatorname{div}`. -/
 theorem coefficient_curl_comp_curl_add_extDeriv_zero_comp_adjoint (p : X × E) :
     ((curl X E o).comp (curl X E o)).coefficient p +
         ((extDeriv X E 0).comp (extDeriv X E 0).adjoint).coefficient p =
@@ -180,8 +201,11 @@ theorem coefficient_curl_comp_curl_add_extDeriv_zero_comp_adjoint (p : X × E) :
     coefficient_adjoint]
   exact h
 
-/-- **The symbol of `curl curl + grad d* = curl curl - grad div = -Δ`**:
-`σ(curl)² + σ(grad) σ(d*)` is the symbol `‖ξ‖² Id` of degree `2`. -/
+/-- *The symbol of
+$`\operatorname{curl} \operatorname{curl} + \operatorname{grad} d^*`
+$`= \operatorname{curl} \operatorname{curl} - \operatorname{grad} \operatorname{div} = -\Delta`*:
+$`\sigma(\operatorname{curl})^2 + \sigma(\operatorname{grad}) \sigma(d^*)` is the symbol
+$`\|\xi\|^2 \operatorname{Id}` of degree $`2`. -/
 theorem curl_comp_curl_add_extDeriv_zero_comp_adjoint :
     (curl X E o).comp (curl X E o) + (extDeriv X E 0).comp (extDeriv X E 0).adjoint =
       normRpow X E _ (1 + 1) :=
@@ -190,8 +214,10 @@ theorem curl_comp_curl_add_extDeriv_zero_comp_adjoint :
       coefficient_curl_comp_curl_add_extDeriv_zero_comp_adjoint,
       coefficient_normRpow_of_ne_zero _ _ _ hξ, one_add_one_eq_two, Real.rpow_two]
 
-/-- The Laplacian `σ(curl) σ(curl)† + σ(d*)† σ(d*)` of the symbol sequence `σ(curl)`, `σ(d*)` is
-the symbol `‖ξ‖² Id` of degree `2`. -/
+/-- The Laplacian
+$`\sigma(\operatorname{curl}) \sigma(\operatorname{curl})^\dagger + \sigma(d^*)^\dagger \sigma(d^*)`
+of the symbol sequence $`\sigma(\operatorname{curl})`, $`\sigma(d^*)` is the symbol
+$`\|\xi\|^2 \operatorname{Id}` of degree $`2`. -/
 theorem hodgeLaplacian_curl_adjoint_extDeriv_zero :
     (curl X E o).hodgeLaplacian (extDeriv X E 0).adjoint = normRpow X E _ (2 * 1) :=
   ext_of_ne_zero fun x ξ hξ ↦ by
@@ -200,31 +226,35 @@ theorem hodgeLaplacian_curl_adjoint_extDeriv_zero :
       coefficient_curl_comp_curl_add_extDeriv_zero_comp_adjoint,
       coefficient_normRpow_of_ne_zero _ _ _ hξ, mul_one, Real.rpow_two]
 
-/-- The Laplacian `σ(grad) σ(grad)† + σ(curl)† σ(curl)` of the symbol sequence `σ(grad)`,
-`σ(curl)` is the symbol `‖ξ‖² Id` of degree `2`. -/
+/-- The Laplacian
+$`\sigma(\operatorname{grad}) \sigma(\operatorname{grad})^\dagger + \sigma(\operatorname{curl})^\dagger \sigma(\operatorname{curl})`
+of the symbol sequence $`\sigma(\operatorname{grad})`, $`\sigma(\operatorname{curl})` is the symbol
+$`\|\xi\|^2 \operatorname{Id}` of degree $`2`. -/
 theorem hodgeLaplacian_extDeriv_zero_curl :
     (extDeriv X E 0).hodgeLaplacian (curl X E o) = normRpow X E _ (2 * 1) := by
   have h := hodgeLaplacian_adjoint_adjoint (curl X E o) (extDeriv X E 0).adjoint
   rw [adjoint_curl, adjoint_adjoint] at h
   rw [h, hodgeLaplacian_curl_adjoint_extDeriv_zero]
 
-/-- **Exactness at the first one-forms**: at a nonzero covector `ξ`, the kernel of `σ(curl)` is the
-image `ℂ ξ` of `σ(grad)`. -/
+/-- *Exactness at the first one-forms*: at a nonzero covector {lean}`ξ`, the kernel of
+$`\sigma(\operatorname{curl})` is the image $`\mathbb{C} \xi` of $`\sigma(\operatorname{grad})`. -/
 theorem exact_extDeriv_zero_curl {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     Function.Exact ((extDeriv X E 0).coefficient (x, ξ)) ((curl X E o).coefficient (x, ξ)) :=
   exact_of_isElliptic_hodgeLaplacian _ _ (curl_comp_extDeriv_zero o)
     (by rw [hodgeLaplacian_extDeriv_zero_curl]; exact isElliptic_normRpow X E _ _) hξ
 
-/-- **Exactness at the second one-forms**: at a nonzero covector `ξ`, the kernel of
-`σ(d*) = σ(grad)†` is the image of `σ(curl)`. -/
+/-- *Exactness at the second one-forms*: at a nonzero covector {lean}`ξ`, the kernel of
+$`\sigma(d^*) = \sigma(\operatorname{grad})^\dagger` is the image of $`\sigma(\operatorname{curl})`.
+-/
 theorem exact_curl_adjoint_extDeriv_zero {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     Function.Exact ((curl X E o).coefficient (x, ξ))
       ((extDeriv X E 0).adjoint.coefficient (x, ξ)) :=
   exact_of_isElliptic_hodgeLaplacian _ _ (adjoint_extDeriv_zero_comp_curl o)
     (by rw [hodgeLaplacian_curl_adjoint_extDeriv_zero]; exact isElliptic_normRpow X E _ _) hξ
 
-/-- **The curl is not elliptic**: at every nonzero covector `ξ`, `σ(curl)(ξ)` kills the gradient
-symbol `σ(grad)(ξ) w = i ξ w`, which is nonzero for `w ≠ 0`. -/
+/-- *The curl is not elliptic*: at every nonzero covector $`\xi`,
+$`\sigma(\operatorname{curl})(\xi)` kills the gradient symbol
+$`\sigma(\operatorname{grad})(\xi) w = i \xi w`, which is nonzero for $`w \ne 0`. -/
 theorem not_isElliptic_curl [Nonempty X] : ¬ (curl X E o).IsElliptic := by
   intro h
   have h3 : finrank ℝ E = 3 := Fact.out

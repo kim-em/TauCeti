@@ -8,14 +8,17 @@ module
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial pullbacks of semigroup-group positive-definite functions
 
 This file records the spatial-coordinate pullback API for Berg--Christensen--Ressel
-positive-definite functions on `ℝ≥0 × V`. If `F` is semigroup-group positive definite and
-`φ : W →+ V` is an additive homomorphism, then `(t, w) ↦ F (t, φ w)` is again
-semigroup-group positive definite.
+positive-definite functions on $`\mathbb{R}\ge0 \times V`. If $`F` is semigroup-group positive
+definite and $`\varphi : W \to V` is an additive homomorphism, then
+$`(t, w) \mapsto F(t, \varphi(w))` is again semigroup-group positive definite.
 
 The Bochner part is stated on an arbitrary finite-dimensional real inner-product space, so
 downstream arguments need to transport the spatial variable along additive equivalences and
@@ -23,27 +26,27 @@ continuous linear maps without unfolding the private BCR wrapper.
 
 ## Main declarations
 
-* `TauCeti.IsSemigroupGroupPD.comp_spatial`: spatial pullback along an additive homomorphism,
-  stated using Mathlib's homomorphism classes.
-* `TauCeti.IsSemigroupGroupPD.comp_spatial_comp`: composition of spatial pullbacks, stated
+* {forward}`TauCeti.IsSemigroupGroupPD.comp_spatial`: spatial pullback along an additive
+  homomorphism, stated using Mathlib's homomorphism classes.
+* {forward}`TauCeti.IsSemigroupGroupPD.comp_spatial_comp`: composition of spatial pullbacks, stated
   using Mathlib's homomorphism classes.
-* `TauCeti.IsSemigroupGroupPD.of_comp_spatial_surjective` and
-  `TauCeti.IsSemigroupGroupPD.comp_spatial_iff_of_surjective`: descent and equivalence for
+* {forward}`TauCeti.IsSemigroupGroupPD.of_comp_spatial_surjective` and
+  {forward}`TauCeti.IsSemigroupGroupPD.comp_spatial_iff_of_surjective`: descent and equivalence for
   surjective additive homomorphisms.
-* `TauCeti.IsSemigroupGroupPD.comp_spatial_addEquiv_iff`: invariance under a spatial additive
-  equivalence.
-* `TauCeti.IsSemigroupGroupPD.comp_spatial_continuousLinearMap`: the continuous-linear-map form
-  used for real vector spaces.
-* `TauCeti.IsSemigroupGroupPD.continuous_comp_spatial`: spatial pullback preserves continuity
-  along continuous maps.
-* `TauCeti.IsSemigroupGroupPD.comp_spatial_and_continuous`,
-  `TauCeti.IsSemigroupGroupPD.comp_spatial_continuousLinearMap_and_continuous`: packaged
+* {forward}`TauCeti.IsSemigroupGroupPD.comp_spatial_addEquiv_iff`: invariance under a spatial
+  additive equivalence.
+* {forward}`TauCeti.IsSemigroupGroupPD.comp_spatial_continuousLinearMap`: the continuous-linear-map
+  form used for real vector spaces.
+* {forward}`TauCeti.IsSemigroupGroupPD.continuous_comp_spatial`: spatial pullback preserves
+  continuity along continuous maps.
+* {forward}`TauCeti.IsSemigroupGroupPD.comp_spatial_and_continuous`,
+  {forward}`TauCeti.IsSemigroupGroupPD.comp_spatial_continuousLinearMap_and_continuous`: packaged
   homomorphism-class and continuous-linear forms preserving both positive-definiteness and
   continuity.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 4.
 -/
 
@@ -90,7 +93,7 @@ theorem comp_spatial {Φ : Type*} [FunLike Φ W V] [AddHomClass Φ W V]
     rw [map_sub_of_addHomClass]
   exact heq ▸ h
 
-/-- The explicit `AddMonoidHom` form of spatial pullback. -/
+/-- The explicit {name}`AddMonoidHom` form of spatial pullback. -/
 theorem comp_spatial_addMonoidHom (hF : IsSemigroupGroupPD F) (φ : W →+ V) :
     IsSemigroupGroupPD fun p : ℝ≥0 × W => F (p.1, φ p.2) :=
   hF.comp_spatial φ
@@ -129,7 +132,8 @@ theorem comp_spatial_iff_of_surjective {Φ : Type*} [FunLike Φ W V] [AddHomClas
     IsSemigroupGroupPD (fun p : ℝ≥0 × W => F (p.1, φ p.2)) ↔ IsSemigroupGroupPD F :=
   ⟨of_comp_spatial_surjective φ hsurj, fun hF => hF.comp_spatial φ⟩
 
-/-- The explicit `AddMonoidHom` form of the spatial pullback equivalence for surjective maps. -/
+/-- The explicit {name}`AddMonoidHom` form of the spatial pullback equivalence for surjective maps.
+-/
 theorem comp_spatial_addMonoidHom_iff_of_surjective (φ : W →+ V) (hsurj : Function.Surjective φ) :
     IsSemigroupGroupPD (fun p : ℝ≥0 × W => F (p.1, φ p.2)) ↔ IsSemigroupGroupPD F :=
   comp_spatial_iff_of_surjective φ hsurj

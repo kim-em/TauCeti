@@ -16,80 +16,96 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein
 import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Data.Nat.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudodifferential operators on Besov spaces
 
-Let `a` be a scalar symbol of order `m` on `ℝⁿ` whose estimates
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{αβ} ⟨ξ⟩^(m - |β|)` hold uniformly in the position
-(`TauCeti.Symbol.IsUniform`). This file proves that its quantization `Op(a)`, acting on tempered
-distributions (`TauCeti.Symbol.quantizeTempered`), maps the inhomogeneous Besov space `B^s_{p,q}` to
-`B^{s-m}_{p,q}` for every real `s` and all `1 ≤ p, q ≤ ∞`
-(`TauCeti.Symbol.IsUniform.exists_toDistr_eq_quantizeTempered_and_norm_le`,
-`TemperedDistribution.MemBesov.quantizeTempered`, `TauCeti.Symbol.quantizeBesov`). For
-`p = q = ∞` this is the mapping `𝒞^s → 𝒞^{s-m}` of the Hölder–Zygmund scale, which at positive
-non-integer orders `k + α` is the scale of the bounded Hölder spaces
-(`TauCeti.BesovSpace.ckHolderSpaceEquiv`). Unlike the `Lᵖ` and `Hˢ` theories, no Calderón–Zygmund
-or `L²` argument is involved, and the endpoints `p = 1, ∞` are included.
+Let $`a` be a scalar symbol of order $`m` on $`\mathbb{R}^n` whose estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{\alpha\beta} \langle\xi\rangle^{m - |\beta|}`
+hold uniformly in the position ({name}`TauCeti.Symbol.IsUniform`). This file proves that its
+quantization $`\operatorname{Op}(a)`, acting on tempered distributions
+({name}`TauCeti.Symbol.quantizeTempered`), maps the inhomogeneous Besov space $`B^s_{p,q}` to
+$`B^{s-m}_{p,q}` for every real $`s` and all $`1 \le p, q \le \infty`
+({forward}`TauCeti.Symbol.IsUniform.exists_toDistr_eq_quantizeTempered_and_norm_le`,
+{forward}`TemperedDistribution.MemBesov.quantizeTempered`, {forward}`TauCeti.Symbol.quantizeBesov`).
+For $`p = q = \infty` this is the mapping $`\mathcal{C}^s \to \mathcal{C}^{s-m}` of the
+Hölder–Zygmund scale, which at positive non-integer orders $`k + \alpha` is the scale of the bounded
+Hölder spaces
+({name (scope := "TauCeti.Analysis.Holder.Zygmund.Basic")}`TauCeti.BesovSpace.ckHolderSpaceEquiv`).
+Unlike the $`L^p` and $`H^s` theories, no Calderón–Zygmund or $`L^2` argument is involved, and the
+endpoints $`p = 1, \infty` are included.
 
 ## The argument
 
-The Bessel potential reduces the order to `0`: `Op(a) = Op(a ⟨ξ / 2π⟩ ^ (-m)) ∘ J^m`
-(`TauCeti.Symbol.IsUniform.quantizeTempered_eq_comp_besselPotential`), and `J^m` is an
-isomorphism `B^s_{p,q} ≃ B^{s-m}_{p,q}`. For a symbol of order `0`, `Op(a)` is almost diagonal
-with respect to the Littlewood–Paley blocks `Δⱼ`: for every `N` there is `K` with
+The Bessel potential reduces the order to $`0`:
+$`\operatorname{Op}(a) = \operatorname{Op}(a \langle\xi / 2\pi\rangle^{-m}) \circ J^m`
+({name}`TauCeti.Symbol.IsUniform.quantizeTempered_eq_comp_besselPotential`), and $`J^m` is an
+isomorphism $`B^s_{p,q} \simeq B^{s-m}_{p,q}`. For a symbol of order $`0`, $`\operatorname{Op}(a)`
+is almost diagonal with respect to the Littlewood–Paley blocks $`\Delta_j`: for every $`N` there is
+$`K` with
 
-`‖Δⱼ Op(a) Δₖ u‖_p ≤ K 2^{-N |j - k|} ‖Δₖ u‖_p`,
+$`\|\Delta_j \operatorname{Op}(a) \Delta_k u\|_p \le K 2^{-N |j - k|} \|\Delta_k u\|_p`,
 
-and for `N > |s|` such an operator is bounded on `B^s_{p,q}`
-(`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_le`). The three ranges
-of `j` are handled as follows.
+and for $`N > |s|` such an operator is bounded on $`B^s_{p,q}`
+({name}`TauCeti.BesovSpace.exists_toDistr_eq_and_norm_le_of_littlewoodPaleyBlock_le`). The three
+ranges of $`j` are handled as follows.
 
-* **`Op(a)` on a block.** A tempered distribution whose spectrum lies in the `k`-th dyadic annulus
-  is fixed by the Fourier multiplier of a cutoff equal to `1` near that annulus, so
-  `Op(a) Δₖ u = Op(b) Δₖ u` for the symbol `b(x, ξ)` cut off in the frequency to a fixed number of
-  Littlewood–Paley pieces (`TauCeti.Symbol.IsUniform.quantizeTempered_fourierMultiplierCLM`). A
-  piece at frequency `2^i` has an integrable kernel with row and column integrals bounded
-  independently of `i`, by the integrated dyadic estimates
-  `TauCeti.Symbol.IsUniform.exists_integral_norm_mixedDeriv_littlewoodPaleyPiece_le`; so on the
-  tempered distribution of an `Lᵖ` function the quantization of such a piece is an `Lᵖ` function,
-  bounded by the row and column integrals of its kernel
-  (`TauCeti.Symbol.IsUniform.exists_quantizeTempered_littlewoodPaleyPieceOfOrder_eq_and_norm_le`).
-  So `‖Op(a) Δₖ u‖_p ≤ C ‖Δₖ u‖_p`, and `j = k` follows.
-* **High output frequencies, `j > k`.** A derivative falls either on the input or on the position
-  variable of the symbol, `∂_v Op(a) = Op(a) ∂_v + Op(∂_{x, v} a)`
-  (`TauCeti.Symbol.lineDerivOp_quantizeTempered_eq_add`), and Bernstein's inequality bounds the
-  derivatives of the block `Δₖ u` by `2^k`. So the derivatives of order `N` of `Op(a) Δₖ u` are
-  `O(2^{kN} ‖Δₖ u‖_p)`, and the reverse Bernstein inequality on the `j`-th annulus gives
-  `‖Δⱼ Op(a) Δₖ u‖_p = O(2^{(k - j) N} ‖Δₖ u‖_p)`.
-* **Low output frequencies, `j < k`.** On the `k`-th annulus `Δₖ u = ∑ᵢ ∂ᵢ gᵢ` with
-  `‖gᵢ‖_p = O(2^{-k} ‖Δₖ u‖_p)`, and the commutator `Op(a) ∂ᵢ = ∂ᵢ Op(a) - Op(∂_{x_i} a)` moves the
-  derivative onto `Δⱼ`, where it costs `2^j`. Each repetition gains a factor `2^{j - k}`.
+* *$`\operatorname{Op}(a)` on a block.* A tempered distribution whose spectrum lies in the $`k`-th
+  dyadic annulus is fixed by the Fourier multiplier of a cutoff equal to $`1` near that annulus, so
+  $`\operatorname{Op}(a) \Delta_k u = \operatorname{Op}(b) \Delta_k u` for the symbol $`b(x, \xi)`
+  cut off in the frequency to a fixed number of Littlewood–Paley pieces
+  ({name}`TauCeti.Symbol.IsUniform.quantizeTempered_fourierMultiplierCLM`). A piece at frequency
+  $`2^i` has an integrable kernel with row and column integrals bounded independently of $`i`, by
+  the integrated dyadic estimates
+  {name}`TauCeti.Symbol.IsUniform.exists_integral_norm_mixedDeriv_littlewoodPaleyPiece_le`; so on
+  the tempered distribution of an $`L^p` function the quantization of such a piece is an $`L^p`
+  function, bounded by the row and column integrals of its kernel
+  ({name}`TauCeti.Symbol.IsUniform.exists_quantizeTempered_littlewoodPaleyPieceOfOrder_eq_and_norm_le`).
+  So $`\|\operatorname{Op}(a) \Delta_k u\|_p \le C \|\Delta_k u\|_p`, and $`j = k` follows.
+* *High output frequencies, $`j > k`.* A derivative falls either on the input or on the position
+  variable of the symbol,
+  $`\partial_v \operatorname{Op}(a) = \operatorname{Op}(a) \partial_v + \operatorname{Op}(\partial_{x, v} a)`
+  ({name}`TauCeti.Symbol.lineDerivOp_quantizeTempered_eq_add`), and Bernstein's inequality bounds
+  the derivatives of the block $`\Delta_k u` by $`2^k`. So the derivatives of order $`N` of
+  $`\operatorname{Op}(a) \Delta_k u` are $`O(2^{kN} \|\Delta_k u\|_p)`, and the reverse Bernstein
+  inequality on the $`j`-th annulus gives
+  $`\|\Delta_j \operatorname{Op}(a) \Delta_k u\|_p = O(2^{(k - j) N} \|\Delta_k u\|_p)`.
+* *Low output frequencies, $`j < k`.* On the $`k`-th annulus $`\Delta_k u = \sum_i \partial_i g_i`
+  with $`\|g_i\|_p = O(2^{-k} \|\Delta_k u\|_p)`, and the commutator
+  $`\operatorname{Op}(a) \partial_i = \partial_i \operatorname{Op}(a) - \operatorname{Op}(\partial_{x_i} a)`
+  moves the derivative onto $`\Delta_j`, where it costs $`2^j`. Each repetition gains a factor
+  $`2^{j - k}`.
 
 ## Main declarations
 
-* `TauCeti.Symbol.IsUniform.exists_toDistr_eq_quantizeTempered_and_norm_le`: the bound
-  `‖Op(a) u‖_{B^{s-m}_{p,q}} ≤ C ‖u‖_{B^s_{p,q}}`.
-* `TemperedDistribution.MemBesov.quantizeTempered`: `Op(a)` maps `B^s_{p,q}` into
-  `B^{s-m}_{p,q}`.
-* `TauCeti.Symbol.quantizeBesov`: `Op(a)` as a bounded operator `B^s_{p,q} → B^{s-m}_{p,q}`.
-* `TemperedDistribution.MemLittleBesov.quantizeTempered`: `Op(a)` maps the little Besov space
-  `b^s_{p,∞}`, the closure of the Schwartz functions in `B^s_{p,∞}`, into `b^{s-m}_{p,∞}`; for
-  `p = ∞` this is the mapping `c^s → c^{s-m}` of the little Hölder–Zygmund spaces. `Op(a)` sends
-  every Schwartz function `f` into every `B^r_{t,1}`, hence into every little Besov space: for
-  `p < ∞`, `B^s_{p,1} ⊆ b^s_{p,∞}`, and for `p = ∞`, `B^{s+n}_{1,1} ⊆ b^{s+n}_{1,∞}` followed by
-  the Bernstein embedding into `b^s_{∞,∞}` (`TemperedDistribution.MemBesov.memLittleBesov_top`).
-  So the bounded operator `TauCeti.Symbol.quantizeBesov` maps the closure of the Schwartz
-  functions into the closure.
+* {forward}`TauCeti.Symbol.IsUniform.exists_toDistr_eq_quantizeTempered_and_norm_le`: the bound
+  $`\|\operatorname{Op}(a) u\|_{B^{s-m}_{p,q}} \le C \|u\|_{B^s_{p,q}}`.
+* {forward}`TemperedDistribution.MemBesov.quantizeTempered`: $`\operatorname{Op}(a)` maps
+  $`B^s_{p,q}` into $`B^{s-m}_{p,q}`.
+* {forward}`TauCeti.Symbol.quantizeBesov`: $`\operatorname{Op}(a)` as a bounded operator
+  $`B^s_{p,q} \to B^{s-m}_{p,q}`.
+* {forward}`TemperedDistribution.MemLittleBesov.quantizeTempered`: $`\operatorname{Op}(a)` maps the
+  little Besov space $`b^s_{p,\infty}`, the closure of the Schwartz functions in $`B^s_{p,\infty}`,
+  into $`b^{s-m}_{p,\infty}`; for $`p = \infty` this is the mapping $`c^s \to c^{s-m}` of the little
+  Hölder–Zygmund spaces. $`\operatorname{Op}(a)` sends every Schwartz function $`f` into every
+  $`B^r_{t,1}`, hence into every little Besov space: for $`p < \infty`,
+  $`B^s_{p,1} \subseteq b^s_{p,\infty}`, and for $`p = \infty`,
+  $`B^{s+n}_{1,1} \subseteq b^{s+n}_{1,\infty}` followed by the Bernstein embedding into
+  $`b^s_{\infty,\infty}` ({name}`TemperedDistribution.MemBesov.memLittleBesov_top`). So the bounded
+  operator {forward}`TauCeti.Symbol.quantizeBesov` maps the closure of the Schwartz functions into
+  the closure.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3,
   (3.32)–(3.34) (the Hölder–Zygmund mapping of pseudodifferential operators).
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §2.8 (almost diagonal operators on
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §2.8 (almost diagonal operators on
   Besov spaces).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
-  Equations*, Springer, 2011, §2.7 (the closure of the Schwartz functions in `B^s_{p,∞}`).
+  Equations*, Springer, 2011, §2.7 (the closure of the Schwartz functions in $`B^s_{p,\infty}`).
 -/
 
 public section
@@ -115,15 +131,16 @@ open Distribution TemperedDistribution Metric
 
 variable (φ : ContDiffBump (0 : CoordinateSpace n))
 
-/-- The frequencies off the support of the `k`-th piece of the Littlewood–Paley partition of `φ`:
-the complement of the closed ball of radius `φ.rOut` for `k = 0`, and for `k ≥ 1` the complement of
-the annulus `2^{k-1} φ.rIn ≤ ‖ζ‖ ≤ 2^k φ.rOut`. -/
+/-- The frequencies off the support of the {lean}`k`-th piece of the Littlewood–Paley partition of
+{lean}`φ`: the complement of the closed ball of radius {lean}`φ.rOut` for $`k = 0`, and for
+$`k \ge 1` the complement of the annulus
+{lean}`{ζ : CoordinateSpace n | 2 ^ (k - 1) * φ.rIn ≤ ‖ζ‖ ∧ ‖ζ‖ ≤ 2 ^ k * φ.rOut}`. -/
 private def offSpectrum (k : ℕ) : Set (CoordinateSpace n) :=
   if k = 0 then (closedBall 0 φ.rOut)ᶜ
   else ball 0 (2 ^ k * φ.rIn / 2) ∪ (closedBall 0 (2 ^ k * φ.rOut))ᶜ
 
 omit [CompleteSpace F] in
-/-- The Fourier transform of `Δₖ u` vanishes off the spectrum of the `k`-th piece. -/
+/-- The Fourier transform of $`\Delta_k u` vanishes off the spectrum of the {lean}`k`-th piece. -/
 private theorem isVanishingOn_offSpectrum (k : ℕ) (u : 𝓢'(CoordinateSpace n, F)) :
     IsVanishingOn (𝓕 (littlewoodPaleyBlock F φ k u) : 𝓢'(CoordinateSpace n, F))
       (offSpectrum φ k) := by
@@ -133,8 +150,8 @@ private theorem isVanishingOn_offSpectrum (k : ℕ) (u : 𝓢'(CoordinateSpace n
     rw [Set.compl_sdiff] at h
     simpa [offSpectrum, show 2 ^ (k + 1) * φ.rIn / 2 = 2 ^ k * φ.rIn by ring] using h
 
-/-- **The enlarged cutoff is `1` near the spectrum of the `k`-th piece**, for a width depending
-only on `φ`. -/
+/-- *The enlarged cutoff is $`1` near the spectrum of the $`k`-th piece*, for a width depending
+only on {lean}`φ`. -/
 private theorem exists_tsupport_enlargedLittlewoodPaley_sub_one_subset :
     ∃ L : ℕ, ∀ k, tsupport (fun ζ ↦ ((φ.enlargedLittlewoodPaley L k ζ : ℝ) : ℂ) - 1) ⊆
       offSpectrum φ k := by
@@ -154,10 +171,10 @@ private theorem exists_tsupport_enlargedLittlewoodPaley_sub_one_subset :
   · simp only [offSpectrum, ite_eq_right hk]
     exact Or.inl (mem_ball_zero_iff.2 hζ)
 
-/-- **Quantization of a block.** For a uniform symbol `a` of order `0` there is `C`, depending
-only on `a` and `φ`, with the following property. For `1 ≤ p ≤ ∞`, if the Fourier transform of
-`f ∈ Lᵖ` vanishes off the spectrum of the `k`-th Littlewood–Paley piece, then `Op(a) f` is an `Lᵖ`
-function of norm at most `C ‖f‖_p`. -/
+/-- *Quantization of a block.* For a uniform symbol {lean}`a` of order $`0` there is $`C`, depending
+only on {lean}`a` and {lean}`φ`, with the following property. For $`1 \le p \le \infty`, if the
+Fourier transform of $`f \in L^p` vanishes off the spectrum of the $`k`-th Littlewood–Paley piece,
+then $`\operatorname{Op}(a) f` is an $`L^p` function of norm at most $`C \|f\|_p`. -/
 private theorem IsUniform.exists_quantizeTempered_eq_and_norm_le_of_isVanishingOn
     {a : Symbol n ℂ ℂ 0} (ha : a.IsUniform) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -202,10 +219,10 @@ private theorem IsUniform.exists_quantizeTempered_eq_and_norm_le_of_isVanishingO
             (Nat.sub_le_sub_right (Nat.le_add_right k 1) L)
       _ = 2 * L * C * ‖f‖ := by push_cast; ring
 
-/-- **Blocks of the quantization of a block.** For a uniform symbol `a` of order `0` there is `C`
-such that for `1 ≤ p ≤ ∞`, if the Fourier transform of `f ∈ Lᵖ` vanishes off the spectrum of the
-`k`-th Littlewood–Paley piece, then every block `Δⱼ Op(a) f` is an `Lᵖ` function of norm at most
-`C ‖f‖_p`. -/
+/-- *Blocks of the quantization of a block.* For a uniform symbol {lean}`a` of order $`0` there is
+$`C` such that for $`1 \le p \le \infty`, if the Fourier transform of $`f \in L^p` vanishes off the
+spectrum of the $`k`-th Littlewood–Paley piece, then every block $`\Delta_j \operatorname{Op}(a) f`
+is an $`L^p` function of norm at most $`C \|f\|_p`. -/
 private theorem
     IsUniform.exists_littlewoodPaleyBlock_quantizeTempered_eq_and_norm_le_of_isVanishingOn
     {a : Symbol n ℂ ℂ 0} (ha : a.IsUniform) :
@@ -232,10 +249,11 @@ private theorem compl_closedBall_subset_offSpectrum (k : ℕ) :
   · simp only [offSpectrum, ite_eq_right hk]
     exact Set.subset_union_right
 
-/-- **Derivatives of the quantization of a block.** For a uniform symbol `a` of order `0` and
-directions `w₁, …, w_M`, there is `C` such that for `1 ≤ p ≤ ∞`, if the Fourier transform of
-`f ∈ Lᵖ` vanishes off the spectrum of the `k`-th Littlewood–Paley piece, then
-`∂_{w₁} ⋯ ∂_{w_M} Op(a) f` is an `Lᵖ` function of norm at most `C 2^{kM} ‖f‖_p`. -/
+/-- *Derivatives of the quantization of a block.* For a uniform symbol {lean}`a` of order $`0` and
+directions $`w_1, \ldots, w_M`, there is $`C` such that for $`1 \le p \le \infty`, if the Fourier
+transform of $`f \in L^p` vanishes off the spectrum of the $`k`-th Littlewood–Paley piece, then
+$`\partial_{w_1} \cdots \partial_{w_M} \operatorname{Op}(a) f` is an $`L^p` function of norm at most
+$`C 2^{kM} \|f\|_p`. -/
 private theorem IsUniform.exists_iteratedLineDerivOp_quantizeTempered_eq_and_norm_le (M : ℕ) :
     ∀ {a : Symbol n ℂ ℂ 0} (ha : a.IsUniform) (w : Fin M → CoordinateSpace n),
       ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -279,9 +297,10 @@ private theorem IsUniform.exists_iteratedLineDerivOp_quantizeTempered_eq_and_nor
           rw [pow_succ]
           nlinarith
 
-/-- **High output frequencies.** For a uniform symbol `a` of order `0` and `M : ℕ` there is `C`
-such that for `1 ≤ p ≤ ∞` and `k < j`, if the Fourier transform of `f ∈ Lᵖ` vanishes off the
-spectrum of the `k`-th Littlewood–Paley piece, then `‖Δⱼ Op(a) f‖_p ≤ C (2^k / 2^j)^M ‖f‖_p`. -/
+/-- *High output frequencies.* For a uniform symbol {lean}`a` of order $`0` and $`M : \mathbb{N}`
+there is $`C` such that for $`1 \le p \le \infty` and $`k < j`, if the Fourier transform of
+$`f \in L^p` vanishes off the spectrum of the $`k`-th Littlewood–Paley piece, then
+$`\|\Delta_j \operatorname{Op}(a) f\|_p \le C (2^k / 2^j)^M \|f\|_p`. -/
 private theorem IsUniform.exists_littlewoodPaleyBlock_quantizeTempered_eq_and_norm_le_of_lt
     {a : Symbol n ℂ ℂ 0} (ha : a.IsUniform) (M : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] {j k : ℕ}, k < j →
@@ -323,9 +342,9 @@ private theorem offSpectrum_succ (k : ℕ) :
     show 2 ^ (k + 1) * φ.rIn / 2 = 2 ^ k * φ.rIn by ring]
 
 variable (F) in
-/-- The bound `‖Δⱼ Op(a) f‖_p ≤ C (2^j / 2^k)^N ‖f‖_p` for every `1 ≤ p ≤ ∞`, every `j` and every
-`f ∈ Lᵖ` whose Fourier transform vanishes off the spectrum of the `(k + 1)`-st Littlewood–Paley
-piece. -/
+/-- The bound $`\|\Delta_j \operatorname{Op}(a) f\|_p \le C (2^j / 2^k)^N \|f\|_p` for every
+$`1 \le p \le \infty`, every $`j` and every $`f \in L^p` whose Fourier transform vanishes off the
+spectrum of the $`(k + 1)`-st Littlewood–Paley piece. -/
 private def LowFrequencyBound (a : Symbol n ℂ ℂ 0) (ha : a.IsUniform) (N : ℕ) (C : ℝ) : Prop :=
   ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j k : ℕ) (f : Lp F p (volume : Measure (CoordinateSpace n))),
     IsVanishingOn (𝓕 (f : 𝓢'(CoordinateSpace n, F)) : 𝓢'(CoordinateSpace n, F))
@@ -335,8 +354,9 @@ private def LowFrequencyBound (a : Symbol n ℂ ℂ 0) (ha : a.IsUniform) (N : �
         ‖v‖ ≤ C * ((2 : ℝ) ^ j / 2 ^ k) ^ N * ‖f‖
 
 omit [CompleteSpace F] in
-/-- The commutator `Op(a) ∂ᵢ = ∂ᵢ Op(a) - Op(∂_{x_i} a)` applied to a sum of derivatives, and
-moved through the block `Δⱼ`. -/
+/-- The commutator
+$`\operatorname{Op}(a) \partial_i = \partial_i \operatorname{Op}(a) - \operatorname{Op}(\partial_{x_i} a)`
+applied to a sum of derivatives, and moved through the block $`\Delta_j`. -/
 private theorem littlewoodPaleyBlock_quantizeTempered_sum_lineDerivOp {a : Symbol n ℂ ℂ m}
     (ha : a.IsUniform) (j : ℕ) (g : Fin n → 𝓢'(CoordinateSpace n, F)) :
     littlewoodPaleyBlock F φ j
@@ -351,10 +371,11 @@ private theorem littlewoodPaleyBlock_quantizeTempered_sum_lineDerivOp {a : Symbo
     eq_sub_of_add_eq (lineDerivOp_quantizeTempered a ha i (g i)).symm, map_sub,
     littlewoodPaleyBlock_lineDerivOp]
 
-/-- **The inductive step for low output frequencies.** Writing `f = ∑ᵢ ∂ᵢ gᵢ` with
-`‖gᵢ‖_p = O(2^{-k} ‖f‖_p)`, the commutator `Op(a) ∂ᵢ = ∂ᵢ Op(a) - Op(∂_{x_i} a)` moves the
-derivative onto the block `Δⱼ`, where it costs `2^j`: bounds of order `N` for `a` and its spatial
-derivatives give a bound of order `N + 1` for `a`. -/
+/-- *The inductive step for low output frequencies.* Writing $`f = \sum_i \partial_i g_i` with
+$`\|g_i\|_p = O(2^{-k} \|f\|_p)`, the commutator
+$`\operatorname{Op}(a) \partial_i = \partial_i \operatorname{Op}(a) - \operatorname{Op}(\partial_{x_i} a)`
+moves the derivative onto the block $`\Delta_j`, where it costs $`2^j`: bounds of order {lean}`N`
+for {lean}`a` and its spatial derivatives give a bound of order $`N + 1` for {lean}`a`. -/
 private theorem IsUniform.exists_lowFrequencyBound_succ {a : Symbol n ℂ ℂ 0} (ha : a.IsUniform)
     {N : ℕ} {C : ℝ} (hC : 0 ≤ C) (h : LowFrequencyBound F φ a ha N C) {C' : Fin n → ℝ}
     (hC' : ∀ i, 0 ≤ C' i)
@@ -399,9 +420,10 @@ private theorem IsUniform.exists_lowFrequencyBound_succ {a : Symbol n ℂ ℂ 0}
         Finset.sum_le_sum fun i _ ↦ hterm i
     _ = _ := by rw [← Finset.sum_mul, ← Finset.sum_mul]
 
-/-- **Low output frequencies.** For a uniform symbol `a` of order `0` and `N : ℕ` there is `C`
-such that for `1 ≤ p ≤ ∞`, if the Fourier transform of `f ∈ Lᵖ` vanishes off the spectrum of the
-`(k + 1)`-st Littlewood–Paley piece, then `‖Δⱼ Op(a) f‖_p ≤ C (2^j / 2^k)^N ‖f‖_p` for every `j`. -/
+/-- *Low output frequencies.* For a uniform symbol {lean}`a` of order $`0` and $`N : \mathbb{N}`
+there is $`C` such that for $`1 \le p \le \infty`, if the Fourier transform of $`f \in L^p` vanishes
+off the spectrum of the $`(k + 1)`-st Littlewood–Paley piece, then
+$`\|\Delta_j \operatorname{Op}(a) f\|_p \le C (2^j / 2^k)^N \|f\|_p` for every $`j`. -/
 private theorem IsUniform.exists_lowFrequencyBound (N : ℕ) :
     ∀ {a : Symbol n ℂ ℂ 0} (ha : a.IsUniform), ∃ C : ℝ, 0 ≤ C ∧ LowFrequencyBound F φ a ha N C := by
   induction N with
@@ -421,9 +443,10 @@ private theorem IsUniform.exists_lowFrequencyBound (N : ℕ) :
     obtain ⟨v, hv, hvn⟩ := h'' j k f hf
     exact ⟨v, hv, hvn.trans (by gcongr; exact le_max_left _ _)⟩
 
-/-- **Almost diagonality.** For a uniform symbol `a` of order `0` and `N : ℕ` there is `K` such
-that for `1 ≤ p ≤ ∞` and every block `Δₖ u = f ∈ Lᵖ` of a tempered distribution, every block
-`Δⱼ Op(a) f` is an `Lᵖ` function of norm at most `K 2^{-N |j - k|} ‖f‖_p`. -/
+/-- *Almost diagonality.* For a uniform symbol {lean}`a` of order $`0` and $`N : \mathbb{N}` there
+is $`K` such that for $`1 \le p \le \infty` and every block $`\Delta_k u = f \in L^p` of a tempered
+distribution, every block $`\Delta_j \operatorname{Op}(a) f` is an $`L^p` function of norm at most
+$`K 2^{-N |j - k|} \|f\|_p`. -/
 private theorem IsUniform.exists_littlewoodPaleyBlock_quantizeTempered_eq_and_norm_le
     {a : Symbol n ℂ ℂ 0} (ha : a.IsUniform) (N : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (j k : ℕ) (u : 𝓢'(CoordinateSpace n, F))
@@ -459,9 +482,9 @@ open Distribution TemperedDistribution
 variable [CompleteSpace F] {φ : ContDiffBump (0 : CoordinateSpace n)} {p q : ℝ≥0∞}
   [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- **Uniform symbols of order zero on Besov spaces.** A symbol `a` of order `0` whose estimates
-are uniform in the position quantizes to a bounded operator on every Besov space
-`B^s_{p,q}`. -/
+/-- *Uniform symbols of order zero on Besov spaces.* A symbol {lean}`a` of order $`0` whose
+estimates are uniform in the position quantizes to a bounded operator on every Besov space
+$`B^s_{p,q}`. -/
 private theorem IsUniform.exists_toDistr_eq_quantizeTempered_and_norm_le_of_zero
     {a : Symbol n ℂ ℂ 0} (ha : a.IsUniform) (s : ℝ) :
     ∃ C : ℝ, ∀ u : BesovSpace F φ s p q, ∃ v : BesovSpace F φ s p q,
@@ -476,10 +499,11 @@ private theorem IsUniform.exists_toDistr_eq_quantizeTempered_and_norm_le_of_zero
     (quantizeTempered F a ha) hN hK u fun j k ↦ hT j k u.toDistr (u.block k)
       (BesovSpace.coe_block u k).symm
 
-/-- **Pseudodifferential operators on Besov spaces.** A symbol `a` of order `m` whose estimates
-are uniform in the position quantizes to a bounded operator `B^s_{p,q} → B^{s-m}_{p,q}`, for every
-real `s` and all `1 ≤ p, q ≤ ∞`. For `p = q = ∞` this is the mapping `𝒞^s → 𝒞^{s-m}` of the
-Hölder–Zygmund scale. -/
+/-- *Pseudodifferential operators on Besov spaces.* A symbol {lean}`a` of order {lean}`m` whose
+estimates are uniform in the position quantizes to a bounded operator
+$`B^s_{p,q} \to B^{s-m}_{p,q}`, for every real {lean}`s` and all $`1 \le p, q \le \infty`. For
+$`p = q = \infty` this is the mapping $`\mathcal{C}^s \to \mathcal{C}^{s-m}` of the Hölder–Zygmund
+scale. -/
 theorem IsUniform.exists_toDistr_eq_quantizeTempered_and_norm_le {a : Symbol n ℂ ℂ m}
     (ha : a.IsUniform) (s : ℝ) :
     ∃ C : ℝ, ∀ u : BesovSpace F φ s p q, ∃ v : BesovSpace F φ (s - m) p q,
@@ -500,9 +524,9 @@ theorem IsUniform.exists_toDistr_eq_quantizeTempered_and_norm_le {a : Symbol n �
           exact (J : BesovSpace F φ s p q →L[ℂ] BesovSpace F φ (s - m) p q).le_opNorm u
       _ = _ := by ring
 
-/-- **Pseudodifferential operators preserve Besov regularity up to their order.** If `u` lies in
-the Besov space `B^s_{p,q}` and `a` is a symbol of order `m` whose estimates are uniform in the
-position, then `Op(a) u` lies in `B^{s-m}_{p,q}`. -/
+/-- *Pseudodifferential operators preserve Besov regularity up to their order.* If {lean}`u` lies in
+the Besov space $`B^s_{p,q}` and {lean}`a` is a symbol of order {lean}`m` whose estimates are
+uniform in the position, then $`\operatorname{Op}(a) u` lies in $`B^{s-m}_{p,q}`. -/
 theorem _root_.TemperedDistribution.MemBesov.quantizeTempered {s : ℝ}
     {u : 𝓢'(CoordinateSpace n, F)} (hu : u.MemBesov φ s p q)
     {a : Symbol n ℂ ℂ m} (ha : a.IsUniform) :
@@ -514,10 +538,11 @@ theorem _root_.TemperedDistribution.MemBesov.quantizeTempered {s : ℝ}
   exact hv ▸ v.memBesov_toDistr
 
 variable (F φ p q) in
-/-- **Pseudodifferential operators on Besov spaces.** For a symbol `a` of order `m` whose
-estimates are uniform in the position, the quantization `Op(a)` as a bounded operator
-`B^s_{p,q} → B^{s'}_{p,q}` for `s' = s - m`. It is the restriction of the action of `Op(a)` on
-tempered distributions (`TauCeti.Symbol.toDistr_quantizeBesov`). -/
+/-- *Pseudodifferential operators on Besov spaces.* For a symbol {lean}`a` of order {lean}`m` whose
+estimates are uniform in the position, the quantization $`\operatorname{Op}(a)` as a bounded
+operator $`B^s_{p,q} \to B^{s'}_{p,q}` for $`s' = s - m`. It is the restriction of the action of
+$`\operatorname{Op}(a)` on tempered distributions ({forward}`TauCeti.Symbol.toDistr_quantizeBesov`).
+-/
 def quantizeBesov (a : Symbol n ℂ ℂ m) (ha : a.IsUniform) {s s' : ℝ} (hs : s' = s - m) :
     BesovSpace F φ s p q →L[ℂ] BesovSpace F φ s' p q :=
   LinearMap.mkContinuousOfExistsBound
@@ -536,14 +561,16 @@ def quantizeBesov (a : Symbol n ℂ ℂ m) (ha : a.IsUniform) {s s' : ℝ} (hs :
     refine le_of_eq_of_le (congrArg norm (BesovSpace.ext ?_)) hvn
     simp only [LinearMap.coe_mk, AddHom.coe_mk, MemBesov.toDistr_toBesovSpace, hv]
 
-/-- On tempered distributions, `TauCeti.Symbol.quantizeBesov` acts as `Op(a)`. -/
+/-- On tempered distributions, {name}`TauCeti.Symbol.quantizeBesov` acts as $`\operatorname{Op}(a)`.
+-/
 @[simp]
 theorem toDistr_quantizeBesov (a : Symbol n ℂ ℂ m) (ha : a.IsUniform) {s s' : ℝ}
     (hs : s' = s - m) (u : BesovSpace F φ s p q) :
     (quantizeBesov F φ p q a ha hs u).toDistr = quantizeTempered F a ha u.toDistr :=
   MemBesov.toDistr_toBesovSpace _
 
-/-- `Op(a)` sends a Schwartz function into every little Besov space `b^s_{p,∞}`. -/
+/-- $`\operatorname{Op}(a)` sends a Schwartz function into every little Besov space
+$`b^s_{p,\infty}`. -/
 private theorem memLittleBesov_quantizeTempered_schwartzMap {a : Symbol n ℂ ℂ m} (ha : a.IsUniform)
     (f : 𝓢(CoordinateSpace n, F)) (s : ℝ) :
     (quantizeTempered F a ha (f : 𝓢'(CoordinateSpace n, F))).MemLittleBesov φ s p := by
@@ -555,10 +582,10 @@ private theorem memLittleBesov_quantizeTempered_schwartzMap {a : Symbol n ℂ �
   · simpa using (hB (s + n) 1).memLittleBesov_top ENNReal.one_ne_top ENNReal.one_ne_top
   · exact (hB s p).memLittleBesov_of_ne_top hp ENNReal.one_ne_top
 
-/-- **Pseudodifferential operators preserve little Besov regularity up to their order.** If `u`
-lies in the little Besov space `b^s_{p,∞}` and `a` is a symbol of order `m` whose estimates are
-uniform in the position, then `Op(a) u` lies in `b^{s-m}_{p,∞}`. For `p = ∞` this is the mapping
-`c^s → c^{s-m}` of the little Hölder–Zygmund spaces. -/
+/-- *Pseudodifferential operators preserve little Besov regularity up to their order.* If {lean}`u`
+lies in the little Besov space $`b^s_{p,\infty}` and {lean}`a` is a symbol of order {lean}`m` whose
+estimates are uniform in the position, then $`\operatorname{Op}(a) u` lies in $`b^{s-m}_{p,\infty}`.
+For $`p = \infty` this is the mapping $`c^s \to c^{s-m}` of the little Hölder–Zygmund spaces. -/
 theorem _root_.TemperedDistribution.MemLittleBesov.quantizeTempered {s : ℝ}
     {u : 𝓢'(CoordinateSpace n, F)} (hu : u.MemLittleBesov φ s p) {a : Symbol n ℂ ℂ m}
     (ha : a.IsUniform) : (quantizeTempered F a ha u).MemLittleBesov φ (s - m) p := by
@@ -574,12 +601,13 @@ theorem _root_.TemperedDistribution.MemLittleBesov.quantizeTempered {s : ℝ}
   exact memLittleBesov_quantizeTempered_schwartzMap ha f _
 
 omit [CompleteSpace F] in
-/-- **Matrix-valued symbols on Besov spaces.** Let `a` be a symbol of order `m` with values in
-`V →L[ℂ] W`, for finite-dimensional complex inner product spaces `V` and `W`, with compact spatial
-support. If `u ∈ H^t(ℝⁿ; V)` lies in `B^s_{p,q}`, then `Op(a) u ∈ B^{s - m}_{p,q}`, whatever the
-order `t` at which `Op(a)` is applied. In coordinates `Op(a)` is a matrix of scalar operators
-(`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`), each of which shifts the Besov order by `m`
-(`TemperedDistribution.MemBesov.quantizeTempered`). -/
+/-- *Matrix-valued symbols on Besov spaces.* Let {lean}`a` be a symbol of order {lean}`m` with
+values in {lean}`V →L[ℂ] W`, for finite-dimensional complex inner product spaces {lean}`V` and
+{lean}`W`, with compact spatial support. If $`u \in H^t(\mathbb{R}^n; V)` lies in $`B^s_{p,q}`, then
+$`\operatorname{Op}(a) u \in B^{s - m}_{p,q}`, whatever the order {lean}`t` at which
+$`\operatorname{Op}(a)` is applied. In coordinates $`\operatorname{Op}(a)` is a matrix of scalar
+operators ({name}`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`), each of which shifts the Besov
+order by {lean}`m` ({name}`TemperedDistribution.MemBesov.quantizeTempered`). -/
 theorem memBesov_toDistr_quantizeSobolev {V W : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [CompleteSpace V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [CompleteSpace W] [FiniteDimensional ℂ W] {a : Symbol n V W m}
@@ -591,12 +619,13 @@ theorem memBesov_toDistr_quantizeSobolev {V W : Type*} [NormedAddCommGroup V]
   exact MemBesov.sum fun j _ ↦ (hu.postcomp _).quantizeTempered _
 
 omit [CompleteSpace F] in
-/-- **Matrix-valued symbols on little Besov spaces.** Let `a` be a symbol of order `m` with values
-in `V →L[ℂ] W`, for finite-dimensional complex inner product spaces `V` and `W`, with compact
-spatial support. If `u ∈ H^t(ℝⁿ; V)` lies in `b^s_{p,∞}`, then `Op(a) u ∈ b^{s - m}_{p,∞}`,
-whatever the order `t` at which `Op(a)` is applied: each entry of the matrix of scalar operators
-(`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`) does so
-(`TemperedDistribution.MemLittleBesov.quantizeTempered`). -/
+/-- *Matrix-valued symbols on little Besov spaces.* Let {lean}`a` be a symbol of order {lean}`m`
+with values in {lean}`V →L[ℂ] W`, for finite-dimensional complex inner product spaces {lean}`V` and
+{lean}`W`, with compact spatial support. If $`u \in H^t(\mathbb{R}^n; V)` lies in $`b^s_{p,\infty}`,
+then $`\operatorname{Op}(a) u \in b^{s - m}_{p,\infty}`, whatever the order {lean}`t` at which
+$`\operatorname{Op}(a)` is applied: each entry of the matrix of scalar operators
+({name}`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`) does so
+({name}`TemperedDistribution.MemLittleBesov.quantizeTempered`). -/
 theorem memLittleBesov_toDistr_quantizeSobolev {V W : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [CompleteSpace V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [CompleteSpace W] [FiniteDimensional ℂ W] {a : Symbol n V W m}

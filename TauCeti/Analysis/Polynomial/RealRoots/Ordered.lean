@@ -11,6 +11,8 @@ public import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Data.Finset.Sort
 import TauCeti.Topology.MetricSpace.SeparatedBalls
 
+set_option doc.verso true
+
 /-!
 # Ordered real roots in continuous polynomial families
 
@@ -22,12 +24,12 @@ finite ordered list gives continuous root functions on the whole base.
 
 The local statements require a strictly increasing complete enumeration only near the parameter,
 without assuming its continuity. The connected existence theorem constructs it using Mathlib's
-`Finset.orderEmbOfFin`, and excludes zero fibers by its fixed-degree hypothesis. Constant
+{name}`Finset.orderEmbOfFin`, and excludes zero fibers by its fixed-degree hypothesis. Constant
 polynomials and empty root lists are included.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Springer, 2006, §5.1 (continuity of roots with respect to coefficients).
 -/
 
@@ -40,9 +42,9 @@ namespace Polynomial
 variable {B : Type*} [TopologicalSpace B] {F : B → ℝ[X]} {d n : ℕ}
 
 /-- An increasing complete enumeration of the distinct real roots moves arbitrarily little
-near `x₀` and preserves multiplicities, when the coefficients are continuous, the degree is
+near {lean}`x₀` and preserves multiplicities, when the coefficients are continuous, the degree is
 locally fixed, and the number of distinct complex roots is locally nonincreasing. The enumeration
-is required to be increasing and complete only near `x₀`; no continuity is assumed. -/
+is required to be increasing and complete only near {lean}`x₀`; no continuity is assumed. -/
 theorem eventually_ordered_roots_close_of_card_aroots_le {x₀ : B}
     (hF : ∀ i ≤ d, ContinuousAt (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).degree = d)

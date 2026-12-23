@@ -13,29 +13,36 @@ import TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder
 import TauCeti.Analysis.CompletelyMonotone.Bernstein.Power
 import TauCeti.Analysis.CompletelyMonotone.Laplace.Kernel
 import TauCeti.Analysis.PositiveDefinite.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely monotone functions of the squared norm are positive definite
 
-By Bernstein's theorem a continuous completely monotone function `f` on `[0, ∞)` is a mixture of
-the exponentials `t ↦ e^{−rt}`, so `x ↦ f(‖x‖²)` is a mixture of the Gaussians `e^{−r‖x‖²}` and
-hence positive definite on any real inner product space. Since `t ↦ e^{−c√t}` is completely
-monotone for `c ≥ 0`, the exponential covariance `x ↦ e^{−c‖x‖}` is positive definite as well.
+By Bernstein's theorem a continuous completely monotone function $`f` on $`[0, \infty)` is a mixture
+of the exponentials $`t \mapsto e^{-rt}`, so $`x \mapsto f(\|x\|^2)` is a mixture of the Gaussians
+$`e^{-r\|x\|^2}` and hence positive definite on any real inner product space. Since
+$`t \mapsto e^{-c\sqrt{t}}` is completely monotone for $`c \ge 0`, the exponential covariance
+$`x \mapsto e^{-c\|x\|}` is positive definite as well.
 
 ## Main results
 
-* `TauCeti.isPositiveDefiniteSub_sq_norm_of_isContinuousCompletelyMonotoneOnIoi`:
-  `x ↦ f(‖x‖²)` is positive definite for a continuous completely monotone `f`.
-* `TauCeti.isPositiveDefiniteSub_exp_neg_mul_norm`: `x ↦ e^{−c‖x‖}` is positive definite for
-  `c ≥ 0`.
+* {forward}`TauCeti.isPositiveDefiniteSub_sq_norm_of_isContinuousCompletelyMonotoneOnIoi`:
+  $`x \mapsto f(\|x\|^2)` is positive definite for a continuous completely monotone $`f`.
+* {forward}`TauCeti.isPositiveDefiniteSub_exp_neg_mul_norm`: $`x \mapsto e^{-c\|x\|}` is positive
+  definite for $`c \ge 0`.
 
-The first result and its proof follow `MSSS/RandomFields/Isotropic.lean`, the second
-`MSSS/RandomFields/SpaceTime.lean`, of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>).
+The first result and its proof follow
+[MSSS/RandomFields/Isotropic.lean](https://github.com/bjbraams/lean-MSSS/blob/HEAD/MSSS/RandomFields/Isotropic.lean),
+the second
+[MSSS/RandomFields/SpaceTime.lean](https://github.com/bjbraams/lean-MSSS/blob/HEAD/MSSS/RandomFields/SpaceTime.lean),
+of B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`).
 
 ## References
 
-* E. Spodarev (ed.), *Stochastic Geometry, Spatial Statistics and Random Fields*, Lecture Notes in
+* E. Spodarev (ed.), _Stochastic Geometry, Spatial Statistics and Random Fields_, Lecture Notes in
   Mathematics 2068, Springer, 2013, Theorem 9.14.
 -/
 
@@ -49,7 +56,7 @@ open scoped NNReal
 namespace TauCeti
 
 /-- A continuous completely monotone function of the squared norm is positive definite on a real
-inner product space: by Bernstein's theorem it is a mixture of the Gaussians `e^{−r‖x‖²}`. -/
+inner product space: by Bernstein's theorem it is a mixture of the Gaussians $`e^{-r\|x\|^2}`. -/
 theorem isPositiveDefiniteSub_sq_norm_of_isContinuousCompletelyMonotoneOnIoi {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] {f : ℝ → ℝ}
     (hf : IsContinuousCompletelyMonotoneOnIoi f) :
@@ -69,8 +76,8 @@ theorem isPositiveDefiniteSub_sq_norm_of_isContinuousCompletelyMonotoneOnIoi {E 
     (fun x ↦ (integrable_exp_neg_mul μ (sq_nonneg ‖x‖)).ofReal) using 2 with x
   rw [hμ.eq_laplaceTransform (sq_nonneg _), laplaceTransform_apply, integral_complex_ofReal]
 
-/-- The exponential covariance `x ↦ e^{−c‖x‖}`, `c ≥ 0`, is positive definite on a real inner
-product space: `t ↦ e^{−c√t}` is continuous completely monotone. -/
+/-- The exponential covariance $`x \mapsto e^{-c\|x\|}`, $`c \ge 0`, is positive definite on a real
+inner product space: $`t \mapsto e^{-c\sqrt{t}}` is continuous completely monotone. -/
 theorem isPositiveDefiniteSub_exp_neg_mul_norm {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {c : ℝ} (hc : 0 ≤ c) :
     IsPositiveDefiniteSub fun x : E ↦ (Real.exp (-c * ‖x‖) : ℂ) := by

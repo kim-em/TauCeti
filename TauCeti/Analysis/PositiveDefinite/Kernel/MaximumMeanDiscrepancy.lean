@@ -8,58 +8,71 @@ module
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import TauCeti.Analysis.PositiveDefinite.Kernel.MeanEmbedding
 import TauCeti.Analysis.InnerProductSpace.UnitVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum mean discrepancy
 
-Let `k : X → X → ℝ` be a positive-definite kernel with canonical feature map
-`Φ = hk.kolmogorovFeature` into its Kolmogorov space `H` and kernel mean embedding
-`m μ = ∫ Φ dμ`. The *maximum mean discrepancy* of two measures is the distance of their mean
-embeddings, `MMD(μ, ν) = ‖m μ - m ν‖`. It is a pseudometric on measures, and it vanishes exactly
-when the two mean embeddings agree. It need not separate probability measures: for the constant
-kernel `1` all their mean embeddings coincide.
+Let $`k : X \to X \to \mathbb{R}` be a positive-definite kernel with canonical feature map $`\Phi`,
+given by {name}`Matrix.PosSemidef.kolmogorovFeature` into its Kolmogorov space $`H` and kernel mean
+embedding $`m \mu = \int \Phi \, d\mu`. The _maximum mean discrepancy_ of two measures is the
+distance of their mean embeddings, $`\operatorname{MMD}(\mu, \nu) = \|m \mu - m \nu\|`. It is a
+pseudometric on measures, and it vanishes exactly when the two mean embeddings agree. It need not
+separate probability measures: for the constant kernel $`1` all their mean embeddings coincide.
 
-When `Φ` is integrable for `μ` and `ν`, every `f ∈ H` integrates against `μ` through the
-embedding, `⟪f, m μ⟫ = ∫ ⟪f, Φ x⟫ dμ`
-(`Matrix.PosSemidef.inner_kernelMeanEmbedding_eq_integral_inner`), so the MMD is the integral
-probability metric of the unit ball of `H`:
+When $`\Phi` is integrable for $`\mu` and $`\nu`, every $`f \in H` integrates against $`\mu` through
+the embedding, $`\langle f, m \mu \rangle = \int \langle f, \Phi(x) \rangle \, d\mu`
+({name}`Matrix.PosSemidef.inner_kernelMeanEmbedding_eq_integral_inner`), so the MMD is the integral
+probability metric of the unit ball of $`H`:
 
-`MMD(μ, ν) = ⨆ ‖f‖ ≤ 1, (∫ ⟪f, Φ x⟫ dμ - ∫ ⟪f, Φ x⟫ dν)`.
+$`\operatorname{MMD}(\mu, \nu) = \sup_{\|f\| \le 1} \left(\int \langle f, \Phi(x) \rangle \, d\mu - \int \langle f, \Phi(x) \rangle \, d\nu\right)`.
 
-The *witness function* `m μ - m ν` is the function `x ↦ ∫ k x y dμ - ∫ k x y dν`, in the sense
-that `⟪Φ x, m μ - m ν⟫ = ∫ k x y dμ - ∫ k x y dν`
-(`Matrix.PosSemidef.inner_kolmogorovFeature_kernelMeanEmbedding_sub`), and the supremum is
-attained at the normalized witness `MMD(μ, ν)⁻¹ • (m μ - m ν)`. Since `MMD(μ, ν) ^ 2` unfolds to
-`‖m μ - m ν‖ ^ 2`, its double integral form `∫∫ k dμ dμ - 2 ∫∫ k dμ dν + ∫∫ k dν dν` is
-`Matrix.PosSemidef.norm_kernelMeanEmbedding_sub_sq`.
+The _witness function_ $`m \mu - m \nu` is the function
+$`x \mapsto \int k(x, y) \, d\mu - \int k(x, y) \, d\nu`, in the sense that
+$`\langle \Phi(x), m \mu - m \nu \rangle = \int k(x, y) \, d\mu - \int k(x, y) \, d\nu`
+({name}`Matrix.PosSemidef.inner_kolmogorovFeature_kernelMeanEmbedding_sub`), and the supremum is
+attained at the normalized witness $`\operatorname{MMD}(\mu, \nu)^{-1} \cdot (m \mu - m \nu)`. Since
+$`\operatorname{MMD}(\mu, \nu)^2` unfolds to $`\|m \mu - m \nu\|^2`, its double integral form
+$`\iint k \, d\mu \, d\mu - 2 \iint k \, d\mu \, d\nu + \iint k \, d\nu \, d\nu` is
+{name}`Matrix.PosSemidef.norm_kernelMeanEmbedding_sub_sq`.
 
-Without integrability the Bochner integral defining `m μ` is the junk value `0`, so the statements
-that relate the MMD to integrals carry `Integrable hk.kolmogorovFeature μ`; the metric properties
-need no hypothesis.
+Without integrability the Bochner integral defining $`m \mu` is the junk value $`0`, so the
+statements that relate the MMD to integrals carry $`\operatorname{Integrable}(\Phi, \mu)`; the
+metric properties need no hypothesis.
 
 ## Main definitions
 
-* `Matrix.PosSemidef.mmd`: the maximum mean discrepancy `‖m μ - m ν‖`.
+* {forward}`Matrix.PosSemidef.mmd`: the maximum mean discrepancy $`\|m \mu - m \nu\|`.
 
 ## Main results
 
-* `Matrix.PosSemidef.mmd_eq_dist`: `MMD(μ, ν) = dist (m μ) (m ν)`; hence `mmd_nonneg`,
-  `mmd_self`, `mmd_comm`, `mmd_triangle` and `mmd_eq_zero_iff`.
-* `Matrix.PosSemidef.mmd_dirac_dirac`: `MMD(δ x, δ y) = ‖Φ x - Φ y‖`; with the simp set of the
-  Kolmogorov space, `simp` evaluates `MMD(δ x, δ y) ^ 2` to `k x x - 2 * k x y + k y y`.
-* `Matrix.PosSemidef.abs_integral_inner_sub_integral_inner_le`: the unit-ball bound
-  `|∫ ⟪f, Φ⟫ dμ - ∫ ⟪f, Φ⟫ dν| ≤ ‖f‖ * MMD(μ, ν)`.
-* `Matrix.PosSemidef.mmd_eq_iSup_integral_inner_sub`: the MMD is the supremum over the unit ball.
-* `Matrix.PosSemidef.integral_inner_normalize_sub_integral_inner_normalize_eq_mmd`: the
-  normalized witness `NormedSpace.normalize (m μ - m ν)` attains the supremum.
-* `Matrix.PosSemidef.mmd_eq_iSup`: the integral form of the mean embedding, the unit-ball
+* {forward}`Matrix.PosSemidef.mmd_eq_dist`:
+  $`\operatorname{MMD}(\mu, \nu) = \operatorname{dist}(m \mu, m \nu)`; hence
+  {forward (full := Matrix.PosSemidef.mmd_nonneg)}`mmd_nonneg`,
+  {forward (full := Matrix.PosSemidef.mmd_self)}`mmd_self`,
+  {forward (full := Matrix.PosSemidef.mmd_comm)}`mmd_comm`,
+  {forward (full := Matrix.PosSemidef.mmd_triangle)}`mmd_triangle` and
+  {forward (full := Matrix.PosSemidef.mmd_eq_zero_iff)}`mmd_eq_zero_iff`.
+* {forward}`Matrix.PosSemidef.mmd_dirac_dirac`:
+  $`\operatorname{MMD}(\delta_x, \delta_y) = \|\Phi(x) - \Phi(y)\|`; with the simp set of the
+  Kolmogorov space, {tactic}`simp` evaluates $`\operatorname{MMD}(\delta_x, \delta_y)^2` to
+  $`k(x, x) - 2 \cdot k(x, y) + k(y, y)`.
+* {forward}`Matrix.PosSemidef.abs_integral_inner_sub_integral_inner_le`: the unit-ball bound
+  $`\left|\int \langle f, \Phi \rangle \, d\mu - \int \langle f, \Phi \rangle \, d\nu\right| \le \|f\| \cdot \operatorname{MMD}(\mu, \nu)`.
+* {forward}`Matrix.PosSemidef.mmd_eq_iSup_integral_inner_sub`: the MMD is the supremum over the unit
+  ball.
+* {forward}`Matrix.PosSemidef.integral_inner_normalize_sub_integral_inner_normalize_eq_mmd`: the
+  normalized witness $`\operatorname{normalize}(m \mu - m \nu)` attains the supremum.
+* {forward}`Matrix.PosSemidef.mmd_eq_iSup`: the integral form of the mean embedding, the unit-ball
   supremum, the witness function and the normalized witness, bundled in one statement.
 
 ## References
 
 * A. Berlinet and C. Thomas-Agnan, *Reproducing Kernel Hilbert Spaces in Probability and
   Statistics*, Kluwer, 2004, §4.6, p. 210.
-* A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, *A kernel two-sample test*,
+* A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, _A kernel two-sample test_,
   J. Mach. Learn. Res. 13 (2012), 723--773, Lemmas 4 and 6.
 -/
 
@@ -74,9 +87,9 @@ namespace Matrix.PosSemidef
 
 variable {X : Type*} [MeasurableSpace X] {k : X → X → ℝ}
 
-/-- The *maximum mean discrepancy* `‖m μ - m ν‖` of two measures, the distance of their kernel
-mean embeddings. It is meaningful when the feature map is integrable for both measures (otherwise
-the embedding of that measure is the junk value `0`). -/
+/-- The _maximum mean discrepancy_ $`\|m \mu - m \nu\|` of two measures, the distance of their
+kernel mean embeddings. It is meaningful when the feature map is integrable for both measures
+(otherwise the embedding of that measure is the junk value $`0`). -/
 def mmd (hk : Matrix.PosSemidef k) (μ ν : Measure X) : ℝ :=
   ‖hk.kernelMeanEmbedding μ - hk.kernelMeanEmbedding ν‖
 
@@ -98,7 +111,7 @@ theorem mmd_nonneg (hk : Matrix.PosSemidef k) (μ ν : Measure X) : 0 ≤ hk.mmd
   rw [mmd_def]
   exact norm_nonneg _
 
-/-- The MMD of a measure with itself is `0`. -/
+/-- The MMD of a measure with itself is $`0`. -/
 @[simp]
 theorem mmd_self (hk : Matrix.PosSemidef k) (μ : Measure X) : hk.mmd μ μ = 0 := by
   simp [mmd]
@@ -130,7 +143,7 @@ theorem mmd_zero_left (hk : Matrix.PosSemidef k) (ν : Measure X) :
     hk.mmd 0 ν = ‖hk.kernelMeanEmbedding ν‖ := by
   simp [mmd]
 
-/-- Scaling both measures by `c` scales the MMD by `c.toReal`. -/
+/-- Scaling both measures by {lean}`c` scales the MMD by {lean}`c.toReal`. -/
 @[simp]
 theorem mmd_smul_measure (hk : Matrix.PosSemidef k) (c : ENNReal) (μ ν : Measure X) :
     hk.mmd (c • μ) (c • ν) = c.toReal * hk.mmd μ ν := by
@@ -147,8 +160,8 @@ theorem mmd_dirac_dirac [MeasurableSingletonClass X] (hk : Matrix.PosSemidef k) 
 
 /-! ### The unit-ball supremum and the witness function -/
 
-/-- **The unit-ball bound.** The integrals of `x ↦ ⟪f, Φ x⟫` against `μ` and `ν` differ by at
-most `‖f‖ * MMD(μ, ν)`. -/
+/-- *The unit-ball bound.* The integrals of $`x \mapsto \langle f, \Phi(x) \rangle` against
+{lean}`μ` and {lean}`ν` differ by at most $`\|f\| \cdot \operatorname{MMD}(\mu, \nu)`. -/
 theorem abs_integral_inner_sub_integral_inner_le (hk : Matrix.PosSemidef k) {μ ν : Measure X}
     (hμ : Integrable hk.kolmogorovFeature μ) (hν : Integrable hk.kolmogorovFeature ν)
     (f : hk.KolmogorovSpace) :
@@ -157,8 +170,9 @@ theorem abs_integral_inner_sub_integral_inner_le (hk : Matrix.PosSemidef k) {μ 
   rw [hk.integral_inner_sub_integral_inner hμ hν, mmd_def]
   exact abs_real_inner_le_norm _ _
 
-/-- **The MMD is an integral probability metric**: it is the supremum, over the closed unit ball
-of the Kolmogorov space, of the differences `∫ ⟪f, Φ x⟫ dμ - ∫ ⟪f, Φ x⟫ dν`. -/
+/-- *The MMD is an integral probability metric*: it is the supremum, over the closed unit ball of
+the Kolmogorov space, of the differences
+$`\int \langle f, \Phi(x) \rangle \, d\mu - \int \langle f, \Phi(x) \rangle \, d\nu`. -/
 theorem mmd_eq_iSup_integral_inner_sub (hk : Matrix.PosSemidef k) {μ ν : Measure X}
     (hμ : Integrable hk.kolmogorovFeature μ) (hν : Integrable hk.kolmogorovFeature ν) :
     hk.mmd μ ν = ⨆ f : {f : hk.KolmogorovSpace // ‖f‖ ≤ 1},
@@ -166,10 +180,11 @@ theorem mmd_eq_iSup_integral_inner_sub (hk : Matrix.PosSemidef k) {μ ν : Measu
   simp only [hk.integral_inner_sub_integral_inner hμ hν, mmd_def]
   exact TauCeti.norm_eq_iSup_real_inner _
 
-/-- **The normalized witness attains the supremum**: integrated against `μ` and `ν`, the
-normalized witness `w = NormedSpace.normalize (m μ - m ν) = MMD(μ, ν)⁻¹ • (m μ - m ν)` gives
-`∫ ⟪w, Φ⟫ dμ - ∫ ⟪w, Φ⟫ dν = MMD(μ, ν)`. When the MMD is `0` both sides vanish, since then
-`w = 0`. -/
+/-- *The normalized witness attains the supremum*: integrated against {lean}`μ` and {lean}`ν`, the
+normalized witness $`w`, the {name}`NormedSpace.normalize` of $`m \mu - m \nu`, that is
+$`w = \operatorname{MMD}(\mu, \nu)^{-1} \cdot (m \mu - m \nu)` gives
+$`\int \langle w, \Phi \rangle \, d\mu - \int \langle w, \Phi \rangle \, d\nu = \operatorname{MMD}(\mu, \nu)`.
+When the MMD is $`0` both sides vanish, since then $`w = 0`. -/
 theorem integral_inner_normalize_sub_integral_inner_normalize_eq_mmd (hk : Matrix.PosSemidef k)
     {μ ν : Measure X} (hμ : Integrable hk.kolmogorovFeature μ)
     (hν : Integrable hk.kolmogorovFeature ν) :
@@ -180,7 +195,7 @@ theorem integral_inner_normalize_sub_integral_inner_normalize_eq_mmd (hk : Matri
   rw [hk.integral_inner_sub_integral_inner hμ hν, mmd_def, NormedSpace.normalize]
   exact TauCeti.real_inner_inv_norm_smul_self _
 
-/-- **The MMD and its witness**: the integral form of the mean embedding, the unit-ball
+/-- *The MMD and its witness*: the integral form of the mean embedding, the unit-ball
 supremum form of the MMD, the witness function, and, when the MMD is nonzero, the normalized
 witness, a unit vector attaining the supremum. -/
 theorem mmd_eq_iSup (hk : Matrix.PosSemidef k) {μ ν : Measure X}

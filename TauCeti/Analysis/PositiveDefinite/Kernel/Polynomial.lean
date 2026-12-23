@@ -11,52 +11,59 @@ public import TauCeti.Analysis.PositiveDefinite.Kernel.MaximumMeanDiscrepancy
 
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial kernels and their maximum mean discrepancy
 
-The *polynomial kernel* of degree `p` and offset `c` on a real inner product space `E` is
-`k(x, y) = (c + ⟪x, y⟫) ^ p`. For `c ≥ 0` it is positive semidefinite: `c + ⟪x, y⟫` is the sum
-of a constant kernel and the Gram kernel of the identity, and positive semidefinite kernels are
-closed under entrywise products (the Schur product theorem).
+The _polynomial kernel_ of degree $`p` and offset $`c` on a real inner product space $`E` is
+$`k(x, y) = (c + \langle x, y \rangle)^p`. For $`c \ge 0` it is positive semidefinite:
+$`c + \langle x, y \rangle` is the sum of a constant kernel and the Gram kernel of the identity, and
+positive semidefinite kernels are closed under entrywise products (the Schur product theorem).
 
-The quadratic kernel `(c + ⟪x, y⟫) ^ 2` only sees moments up to order two. Its feature map is
-integrable for every finite measure with a finite second moment, since `‖Φ x‖ = c + ‖x‖ ^ 2`.
-Expanding `(c + ⟪x, y⟫) ^ 2 = c ^ 2 + 2 c ⟪x, y⟫ + ⟪x, y⟫ ^ 2` and writing
-`⟪x, y⟫ ^ 2 = ∑ᵢ ∑ⱼ ⟪bᵢ, x⟫ ⟪bⱼ, x⟫ ⟪bᵢ, y⟫ ⟪bⱼ, y⟫` in an orthonormal basis `b`, the squared
-maximum mean discrepancy of two finite measures is
+The quadratic kernel $`(c + \langle x, y \rangle)^2` only sees moments up to order two. Its feature
+map is integrable for every finite measure with a finite second moment, since
+$`\|\Phi x\| = c + \|x\|^2`. Expanding
+$`(c + \langle x, y \rangle)^2 = c^2 + 2 c \langle x, y \rangle + \langle x, y \rangle^2` and
+writing
+$`\langle x, y \rangle^2 = \sum_i \sum_j \langle b_i, x \rangle \langle b_j, x \rangle \langle b_i, y \rangle \langle b_j, y \rangle`
+in an orthonormal basis $`b`, the squared maximum mean discrepancy of two finite measures is
 
-`MMD(μ, ν) ^ 2 = c ^ 2 (μ(E) - ν(E)) ^ 2 + 2 c ‖m_μ - m_ν‖ ^ 2 + ‖S_μ - S_ν‖_F ^ 2`,
+$`\operatorname{MMD}(\mu, \nu)^2 = c^2 (\mu(E) - \nu(E))^2 + 2 c \|m_\mu - m_\nu\|^2 + \|S_\mu - S_\nu\|_F^2`,
 
-where `m_μ = ∫ x dμ` is the mean and `S_μ = (∫ ⟪bᵢ, x⟫ ⟪bⱼ, x⟫ dμ)ᵢⱼ` the second-moment matrix.
-Consequently two finite measures with the same mass, mean and second moments have the same mean
-embedding, and on a nonzero space the quadratic kernel is not characteristic:
-its mean embedding does not separate probability measures with integrable feature maps.
+where $`m_\mu = \int x \, d\mu` is the mean and
+$`S_\mu = \left(\int \langle b_i, x \rangle \langle b_j, x \rangle \, d\mu\right)_{ij}` the
+second-moment matrix. Consequently two finite measures with the same mass, mean and second moments
+have the same mean embedding, and on a nonzero space the quadratic kernel is not characteristic: its
+mean embedding does not separate probability measures with integrable feature maps.
 
 ## Main definitions
 
-* `TauCeti.polynomialKernel c p x y`: the polynomial kernel `(c + ⟪x, y⟫) ^ p`.
+* {forward}`TauCeti.polynomialKernel` applied to $`c`, $`p`, $`x`, $`y`: the polynomial kernel
+  $`(c + \langle x, y \rangle)^p`.
 
 ## Main results
 
-* `TauCeti.posSemidef_polynomialKernel`: for `c ≥ 0` the polynomial kernel is positive
+* {forward}`TauCeti.posSemidef_polynomialKernel`: for $`c \ge 0` the polynomial kernel is positive
   semidefinite.
-* `TauCeti.integrable_kolmogorovFeature_polynomialKernel_two`: the feature map of the quadratic
-  kernel is integrable for a finite measure with a finite second moment.
-* `TauCeti.integral_integral_polynomialKernel_two`: the double integral of the quadratic kernel
-  in terms of masses, means and second moments.
-* `TauCeti.polynomialKernel_mmd_sq`: the squared MMD of the quadratic kernel is
-  `c ^ 2 (μ(E) - ν(E)) ^ 2 + 2 c ‖m_μ - m_ν‖ ^ 2 + ‖S_μ - S_ν‖_F ^ 2`.
-* `TauCeti.kernelMeanEmbedding_polynomialKernel_two_eq`: measures with the same mass, mean and
-  second moments have the same mean embedding.
-* `TauCeti.not_injOn_kernelMeanEmbedding_polynomialKernel_two`: the quadratic kernel on a
+* {forward}`TauCeti.integrable_kolmogorovFeature_polynomialKernel_two`: the feature map of the
+  quadratic kernel is integrable for a finite measure with a finite second moment.
+* {forward}`TauCeti.integral_integral_polynomialKernel_two`: the double integral of the quadratic
+  kernel in terms of masses, means and second moments.
+* {forward}`TauCeti.polynomialKernel_mmd_sq`: the squared MMD of the quadratic kernel is
+  $`c^2 (\mu(E) - \nu(E))^2 + 2 c \|m_\mu - m_\nu\|^2 + \|S_\mu - S_\nu\|_F^2`.
+* {forward}`TauCeti.kernelMeanEmbedding_polynomialKernel_two_eq`: measures with the same mass, mean
+  and second moments have the same mean embedding.
+* {forward}`TauCeti.not_injOn_kernelMeanEmbedding_polynomialKernel_two`: the quadratic kernel on a
   nonzero space is not characteristic.
 
 ## References
 
-* B. Schölkopf and A. J. Smola, *Learning with Kernels*, MIT Press, 2002, Proposition 2.1, p. 27
+* B. Schölkopf and A. J. Smola, _Learning with Kernels_, MIT Press, 2002, Proposition 2.1, p. 27
   (the feature map of polynomial kernels).
-* A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, *A kernel two-sample test*,
+* A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola, _A kernel two-sample test_,
   J. Mach. Learn. Res. 13 (2012), 723--773 (the maximum mean discrepancy).
 -/
 
@@ -73,8 +80,9 @@ section Kernel
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **polynomial kernel** `(c + ⟪x, y⟫) ^ p` of degree `p` and offset `c` on a real inner
-product space. It is positive semidefinite for `c ≥ 0` (`TauCeti.posSemidef_polynomialKernel`). -/
+/-- The *polynomial kernel* $`(c + \langle x, y \rangle)^p` of degree {lean}`p` and offset {lean}`c`
+on a real inner product space. It is positive semidefinite for $`c \ge 0`
+({forward}`TauCeti.posSemidef_polynomialKernel`). -/
 def polynomialKernel (c : ℝ) (p : ℕ) (x y : E) : ℝ := (c + ⟪x, y⟫_ℝ) ^ p
 
 /-- The defining formula of the polynomial kernel. -/
@@ -86,7 +94,7 @@ theorem polynomialKernel_comm (c : ℝ) (p : ℕ) (x y : E) :
     polynomialKernel c p x y = polynomialKernel c p y x := by
   rw [polynomialKernel_def, polynomialKernel_def, real_inner_comm]
 
-/-- On the diagonal the polynomial kernel is `(c + ‖x‖ ^ 2) ^ p`. -/
+/-- On the diagonal the polynomial kernel is $`(c + \|x\|^2)^p`. -/
 @[simp]
 theorem polynomialKernel_self (c : ℝ) (p : ℕ) (x : E) :
     polynomialKernel c p x x = (c + ‖x‖ ^ 2) ^ p := by
@@ -98,9 +106,9 @@ theorem continuous_polynomialKernel (c : ℝ) (p : ℕ) :
   simp only [Function.uncurry_def, polynomialKernel_def]
   fun_prop
 
-/-- **The polynomial kernel is positive semidefinite** for a nonnegative offset `c`: the kernel
-`c + ⟪x, y⟫` is a constant kernel plus a Gram kernel, and its powers are positive semidefinite by
-the Schur product theorem. -/
+/-- *The polynomial kernel is positive semidefinite* for a nonnegative offset {lean}`c`: the kernel
+$`c + \langle x, y \rangle` is a constant kernel plus a Gram kernel, and its powers are positive
+semidefinite by the Schur product theorem. -/
 theorem posSemidef_polynomialKernel {c : ℝ} (hc : 0 ≤ c) (p : ℕ) :
     Matrix.PosSemidef (polynomialKernel c p : E → E → ℝ) := by
   have hlin : Matrix.PosSemidef (Matrix.of fun x y : E ↦ c + ⟪x, y⟫_ℝ) := by
@@ -117,9 +125,9 @@ section Moments
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   {μ ν : Measure E}
 
-/-- The canonical feature map `Φ` of the quadratic kernel `(c + ⟪x, y⟫) ^ 2`, `c ≥ 0`, is
-integrable for a finite measure with a finite second moment: `Φ` is continuous and
-`‖Φ x‖ = c + ‖x‖ ^ 2`. -/
+/-- The canonical feature map $`\Phi` of the quadratic kernel $`(c + \langle x, y \rangle)^2`,
+$`c \ge 0`, is integrable for a finite measure with a finite second moment: $`\Phi` is continuous
+and $`\|\Phi x\| = c + \|x\|^2`. -/
 theorem integrable_kolmogorovFeature_polynomialKernel_two {c : ℝ} (hc : 0 ≤ c)
     [IsFiniteMeasure μ] (hμ : MemLp id 2 μ) :
     Integrable (posSemidef_polynomialKernel (E := E) hc 2).kolmogorovFeature μ := by
@@ -131,8 +139,8 @@ theorem integrable_kolmogorovFeature_polynomialKernel_two {c : ℝ} (hc : 0 ≤ 
   exact (integrable_const c).add
     ((memLp_two_iff_integrable_sq_norm hμ.aestronglyMeasurable).1 hμ)
 
-/-- The integral of the quadratic kernel against `μ` in its first argument, in terms of the mass,
-the mean and the second moment `∫ ⟪y, x⟫ ^ 2` of `μ`. -/
+/-- The integral of the quadratic kernel against {lean}`μ` in its first argument, in terms of the
+mass, the mean and the second moment $`\int \langle y, x \rangle^2` of {lean}`μ`. -/
 private theorem integral_polynomialKernel_two_eq [CompleteSpace E] [IsFiniteMeasure μ] (c : ℝ)
     (hμ : MemLp id 2 μ) (y : E) :
     ∫ x, polynomialKernel c 2 x y ∂μ =
@@ -158,8 +166,8 @@ private theorem integral_polynomialKernel_two_eq [CompleteSpace E] [IsFiniteMeas
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The integral of the quadratic kernel against `μ` in its first argument, in terms of the mass,
-the mean and the second moments of `μ`. -/
+/-- The integral of the quadratic kernel against {lean}`μ` in its first argument, in terms of the
+mass, the mean and the second moments of {lean}`μ`. -/
 private theorem integral_polynomialKernel_two [IsFiniteMeasure μ] (c : ℝ)
     (b : OrthonormalBasis ι ℝ E) (hμ : MemLp id 2 μ) (y : E) :
     ∫ x, polynomialKernel c 2 x y ∂μ =
@@ -186,10 +194,10 @@ private theorem integral_polynomialKernel_two [IsFiniteMeasure μ] (c : ℝ)
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [integral_const_mul, mul_comm]
 
-/-- **The double integral of the quadratic kernel** `(c + ⟪x, y⟫) ^ 2` against finite measures
-`μ` and `ν` with finite second moments is
-`c ^ 2 μ(E) ν(E) + 2 c ⟪m_μ, m_ν⟫ + ∑ᵢ ∑ⱼ (S_μ)ᵢⱼ (S_ν)ᵢⱼ`, for the means `m` and the matrices
-`S` of second moments in an orthonormal basis `b`. -/
+/-- *The double integral of the quadratic kernel* $`(c + \langle x, y \rangle)^2` against finite
+measures {lean}`μ` and {lean}`ν` with finite second moments is
+$`c^2 \mu(E) \nu(E) + 2 c \langle m_\mu, m_\nu \rangle + \sum_i \sum_j (S_\mu)_{ij} (S_\nu)_{ij}`,
+for the means $`m` and the matrices $`S` of second moments in an orthonormal basis {lean}`b`. -/
 theorem integral_integral_polynomialKernel_two [IsFiniteMeasure μ] [IsFiniteMeasure ν] (c : ℝ)
     (b : OrthonormalBasis ι ℝ E) (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν) :
     ∫ y, ∫ x, polynomialKernel c 2 x y ∂μ ∂ν =
@@ -223,12 +231,12 @@ theorem integral_integral_polynomialKernel_two [IsFiniteMeasure μ] [IsFiniteMea
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     rw [integral_const_mul]
 
-/-- **The quadratic kernel sees only moments up to order two.** For finite measures `μ` and `ν`
-with finite second moments, the squared maximum mean discrepancy of the kernel
-`(c + ⟪x, y⟫) ^ 2`, `c ≥ 0`, is
-`c ^ 2 (μ(E) - ν(E)) ^ 2 + 2 c ‖m_μ - m_ν‖ ^ 2 + ‖S_μ - S_ν‖_F ^ 2`, for the means `m` and the
-matrices `S` of second moments in an orthonormal basis `b`. For probability measures and `c = 1`
-this is `2 ‖m_μ - m_ν‖ ^ 2 + ‖S_μ - S_ν‖_F ^ 2`. -/
+/-- *The quadratic kernel sees only moments up to order two.* For finite measures {lean}`μ` and
+{lean}`ν` with finite second moments, the squared maximum mean discrepancy of the kernel
+$`(c + \langle x, y \rangle)^2`, $`c \ge 0`, is
+$`c^2 (\mu(E) - \nu(E))^2 + 2 c \|m_\mu - m_\nu\|^2 + \|S_\mu - S_\nu\|_F^2`, for the means $`m` and
+the matrices $`S` of second moments in an orthonormal basis {lean}`b`. For probability measures and
+$`c = 1` this is $`2 \|m_\mu - m_\nu\|^2 + \|S_\mu - S_\nu\|_F^2`. -/
 theorem polynomialKernel_mmd_sq {c : ℝ} (hc : 0 ≤ c) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (b : OrthonormalBasis ι ℝ E) (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν) :
     (posSemidef_polynomialKernel (E := E) hc 2).mmd μ ν ^ 2 =
@@ -246,9 +254,10 @@ theorem polynomialKernel_mmd_sq {c : ℝ} (hc : 0 ≤ c) [IsFiniteMeasure μ] [I
   simp only [hsq, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
   ring
 
-/-- **Measures with the same moments up to order two have the same mean embedding** for the
-quadratic kernel `(c + ⟪x, y⟫) ^ 2`, `c ≥ 0`, on a real Hilbert space: finite measures with the
-same total mass, the same mean and the same second moments `∫ ⟪v, x⟫ ⟪w, x⟫`. -/
+/-- *Measures with the same moments up to order two have the same mean embedding* for the quadratic
+kernel $`(c + \langle x, y \rangle)^2`, $`c \ge 0`, on a real Hilbert space: finite measures with
+the same total mass, the same mean and the same second moments
+$`\int \langle v, x \rangle \langle w, x \rangle`. -/
 theorem kernelMeanEmbedding_polynomialKernel_two_eq [CompleteSpace E] {c : ℝ} (hc : 0 ≤ c)
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hμ : MemLp id 2 μ) (hν : MemLp id 2 ν)
     (hmass : μ Set.univ = ν Set.univ) (hmean : ∫ x, x ∂μ = ∫ x, x ∂ν)
@@ -269,11 +278,11 @@ theorem kernelMeanEmbedding_polynomialKernel_two_eq [CompleteSpace E] {c : ℝ} 
     ← hk.integral_inner_sub_integral_inner hμΦ hνΦ]
   simp [hw]
 
-/-- **The quadratic kernel is not characteristic.** On a nonzero real inner product space, the
-mean embedding of the kernel `(c + ⟪x, y⟫) ^ 2`, `c ≥ 0`, is not injective on the probability
-measures whose feature map is integrable: for `x ≠ 0`, the laws `(δ_x + δ_{-x}) / 2` and
-`(δ_{2x} + δ_{-2x}) / 8 + 3 δ_0 / 4` are distinct but share their mean `0` and their second
-moments. -/
+/-- *The quadratic kernel is not characteristic.* On a nonzero real inner product space, the mean
+embedding of the kernel $`(c + \langle x, y \rangle)^2`, $`c \ge 0`, is not injective on the
+probability measures whose feature map is integrable: for $`x \ne 0`, the laws
+$`(\delta_x + \delta_{-x}) / 2` and $`(\delta_{2x} + \delta_{-2x}) / 8 + 3 \delta_0 / 4` are
+distinct but share their mean $`0` and their second moments. -/
 theorem not_injOn_kernelMeanEmbedding_polynomialKernel_two [Nontrivial E]
     [MeasurableSingletonClass E] {c : ℝ} (hc : 0 ≤ c) :
     ¬ Set.InjOn (posSemidef_polynomialKernel (E := E) hc 2).kernelMeanEmbedding

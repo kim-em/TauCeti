@@ -8,37 +8,42 @@ module
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Polynomial.L1Norm
 import TauCeti.NumberTheory.MahlerMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Osada's irreducibility criterion
 
-Let `f = Xⁿ + aₙ₋₁Xⁿ⁻¹ + ⋯ + a₁X + a₀ ∈ ℤ[X]` be monic with `a₀ = ±p`. At a complex root `z` with
-`‖z‖ ≤ 1`, the identity `-a₀ = z (zⁿ⁻¹ + aₙ₋₁zⁿ⁻² + ⋯ + a₁)` gives
-`p ≤ ‖z‖ (1 + |a₁| + ⋯ + |aₙ₋₁|)`. Hence:
+Let $`f = X^n + a_{n-1}X^{n-1} + \cdots + a_1X + a_0 \in \mathbb{Z}[X]` be monic with
+$`a_0 = \pm p`. At a complex root $`z` with $`\|z\| \le 1`, the identity
+$`-a_0 = z (z^{n-1} + a_{n-1}z^{n-2} + \cdots + a_1)` gives
+$`p \le \|z\| (1 + |a_1| + \cdots + |a_{n-1}|)`. Hence:
 
-* if `1 + |a₁| + ⋯ + |aₙ₋₁| < p`, every complex root satisfies `1 < ‖z‖`;
-* if `1 + |a₁| + ⋯ + |aₙ₋₁| ≤ p`, every complex root satisfies `1 ≤ ‖z‖`.
+* if $`1 + |a_1| + \cdots + |a_{n-1}| < p`, every complex root satisfies $`1 < \|z\|`;
+* if $`1 + |a_1| + \cdots + |a_{n-1}| \le p`, every complex root satisfies $`1 \le \|z\|`.
 
-If moreover `p` is prime and `f = g h` with `g`, `h` monic of positive degree, then one factor,
-say `g`, has `|g(0)| = 1`. All complex roots of `g` are roots of `f`, so they have absolute value
-at least `1`, and by Kronecker's theorem they are roots of unity
-(`Polynomial.pow_eq_one_of_isUnit_coeff_zero_of_one_le_norm`). So `f` is irreducible as soon as
-no complex root of `f` is a root of unity, and in particular under the strict inequality.
+If moreover $`p` is prime and $`f = g h` with $`g`, $`h` monic of positive degree, then one factor,
+say $`g`, has $`|g(0)| = 1`. All complex roots of $`g` are roots of $`f`, so they have absolute
+value at least $`1`, and by Kronecker's theorem they are roots of unity
+({name}`Polynomial.pow_eq_one_of_isUnit_coeff_zero_of_one_le_norm`). So $`f` is irreducible as soon
+as no complex root of $`f` is a root of unity, and in particular under the strict inequality.
 
 ## Main statements
 
-* `Polynomial.Monic.one_lt_norm_of_osada`: under `1 + |a₁| + ⋯ + |aₙ₋₁| < p`, every complex
-  root of `f` has absolute value greater than `1`.
-* `Polynomial.Monic.one_le_norm_of_osada_of_le`: under `1 + |a₁| + ⋯ + |aₙ₋₁| ≤ p`, every
-  complex root of `f` has absolute value at least `1`.
-* `Polynomial.Monic.irreducible_of_osada_of_le`: the equality case of Osada's criterion, for `p`
-  prime and `f` without a complex root that is a root of unity.
-* `Polynomial.Monic.irreducible_of_osada`: Osada's criterion, for `p` prime and the strict
+* {forward}`Polynomial.Monic.one_lt_norm_of_osada`: under $`1 + |a_1| + \cdots + |a_{n-1}| < p`,
+  every complex root of $`f` has absolute value greater than $`1`.
+* {forward}`Polynomial.Monic.one_le_norm_of_osada_of_le`: under
+  $`1 + |a_1| + \cdots + |a_{n-1}| \le p`, every complex root of $`f` has absolute value at least
+  $`1`.
+* {forward}`Polynomial.Monic.irreducible_of_osada_of_le`: the equality case of Osada's criterion,
+  for $`p` prime and $`f` without a complex root that is a root of unity.
+* {forward}`Polynomial.Monic.irreducible_of_osada`: Osada's criterion, for $`p` prime and the strict
   inequality.
 
 ## References
 
-* V. V. Prasolov, *Polynomials*, Algorithms and Computation in Mathematics 11, Springer, 2004,
+* V. V. Prasolov, _Polynomials_, Algorithms and Computation in Mathematics 11, Springer, 2004,
   Theorem 2.2.7, p. 58.
 -/
 
@@ -46,8 +51,8 @@ public section
 
 namespace Polynomial
 
-/-- At a complex root `z` with `‖z‖ ≤ 1` of a monic integer polynomial `f` with `f(0) = ±p`, the
-bound `p ≤ ‖z‖ (1 + |a₁| + ⋯ + |aₙ₋₁|)` holds. -/
+/-- At a complex root {lean}`z` with $`\|z\| \le 1` of a monic integer polynomial {lean}`f` with
+$`f(0) = \pm p`, the bound $`p \le \|z\| (1 + |a_1| + \cdots + |a_{n-1}|)` holds. -/
 private theorem natCast_le_norm_mul_of_mem_roots {f : ℤ[X]} (hf : f.Monic) {p : ℕ}
     (h0 : f.coeff 0 = p ∨ f.coeff 0 = -p) {z : ℂ}
     (hz : z ∈ (f.map (Int.castRingHom ℂ)).roots) (hz1 : ‖z‖ ≤ 1) :
@@ -65,9 +70,9 @@ private theorem natCast_le_norm_mul_of_mem_roots {f : ℤ[X]} (hf : f.Monic) {p 
     rcases h0 with h0 | h0 <;> simp [h0]
   simpa [Complex.norm_intCast, habs] using key
 
-/-- **Osada's root location** (proof of Prasolov's Theorem 2.2.7, p. 58): if `|a₀| = p` exceeds
-`1 + |a₁| + ⋯ + |aₙ₋₁|` for a monic `f ∈ ℤ[X]`, every complex root lies outside the closed unit
-disc. -/
+/-- *Osada's root location* (proof of Prasolov's Theorem 2.2.7, p. 58): if $`|a_0| = p` exceeds
+$`1 + |a_1| + \cdots + |a_{n-1}|` for a monic $`f \in \mathbb{Z}[X]`, every complex root lies
+outside the closed unit disc. -/
 theorem Monic.one_lt_norm_of_osada {f : ℤ[X]} (hf : f.Monic) {p : ℕ}
     (h0 : f.coeff 0 = p ∨ f.coeff 0 = -p)
     (h : 1 + ∑ i ∈ Finset.Ioo 0 f.natDegree, |f.coeff i| < p) :
@@ -81,8 +86,8 @@ theorem Monic.one_lt_norm_of_osada {f : ℤ[X]} (hf : f.Monic) {p : ℕ}
     exact_mod_cast h
   linarith [mul_le_of_le_one_left hS hz1]
 
-/-- Under the weak inequality `1 + |a₁| + ⋯ + |aₙ₋₁| ≤ p = |a₀|`, every complex root of a monic
-`f ∈ ℤ[X]` lies outside the open unit disc. -/
+/-- Under the weak inequality $`1 + |a_1| + \cdots + |a_{n-1}| \le p = |a_0|`, every complex root of
+a monic $`f \in \mathbb{Z}[X]` lies outside the open unit disc. -/
 theorem Monic.one_le_norm_of_osada_of_le {f : ℤ[X]} (hf : f.Monic) {p : ℕ}
     (h0 : f.coeff 0 = p ∨ f.coeff 0 = -p)
     (h : 1 + ∑ i ∈ Finset.Ioo 0 f.natDegree, |f.coeff i| ≤ p) :
@@ -96,9 +101,10 @@ theorem Monic.one_le_norm_of_osada_of_le {f : ℤ[X]} (hf : f.Monic) {p : ℕ}
     exact_mod_cast h
   linarith [mul_lt_of_lt_one_left hS hz1]
 
-/-- **Osada's criterion with equality** (Prasolov, Theorem 2.2.7(b), p. 58): for a monic
-`f ∈ ℤ[X]` with `f(0) = ±p`, `p` prime and `1 + |a₁| + ⋯ + |aₙ₋₁| ≤ p`, `f` is irreducible if no
-complex root of `f` is a root of unity. -/
+/-- *Osada's criterion with equality* (Prasolov, Theorem 2.2.7(b), p. 58): for a monic
+$`f \in \mathbb{Z}[X]` with $`f(0) = \pm p`, {lean}`p` prime and
+$`1 + |a_1| + \cdots + |a_{n-1}| \le p`, {lean}`f` is irreducible if no complex root of {lean}`f` is
+a root of unity. -/
 theorem Monic.irreducible_of_osada_of_le {f : ℤ[X]} (hf : f.Monic) {p : ℕ} (hp : p.Prime)
     (h0 : f.coeff 0 = p ∨ f.coeff 0 = -p)
     (h : 1 + ∑ i ∈ Finset.Ioo 0 f.natDegree, |f.coeff i| ≤ p)
@@ -120,10 +126,10 @@ theorem Monic.irreducible_of_osada_of_le {f : ℤ[X]} (hf : f.Monic) {p : ℕ} (
     obtain ⟨z, hz, n, hn, hzn⟩ := exists_pow_eq_one_of_dvd hf.ne_zero hqf hqdeg hq1 hone
     exact hroot z hz n hn hzn
 
-/-- **Osada's criterion** (Prasolov, Theorem 2.2.7(a), p. 58): a monic `f ∈ ℤ[X]` with
-`f(0) = ±p`, `p` prime and `1 + |a₁| + ⋯ + |aₙ₋₁| < p` is irreducible. It follows from
-`Polynomial.Monic.irreducible_of_osada_of_le`, since a root of absolute value greater than `1` is
-not a root of unity. -/
+/-- *Osada's criterion* (Prasolov, Theorem 2.2.7(a), p. 58): a monic $`f \in \mathbb{Z}[X]` with
+$`f(0) = \pm p`, {lean}`p` prime and $`1 + |a_1| + \cdots + |a_{n-1}| < p` is irreducible. It
+follows from {name}`Polynomial.Monic.irreducible_of_osada_of_le`, since a root of absolute value
+greater than $`1` is not a root of unity. -/
 theorem Monic.irreducible_of_osada {f : ℤ[X]} (hf : f.Monic) {p : ℕ} (hp : p.Prime)
     (h0 : f.coeff 0 = p ∨ f.coeff 0 = -p)
     (h : 1 + ∑ i ∈ Finset.Ioo 0 f.natDegree, |f.coeff i| < p) : Irreducible f := by

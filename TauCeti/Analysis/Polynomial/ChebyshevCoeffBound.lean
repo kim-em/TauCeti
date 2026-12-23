@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Series
 public import TauCeti.Analysis.Polynomial.BestApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rivlin's lower bound for best approximation by one Chebyshev coefficient
 
-For `f` continuous on `[-1, 1]`, the error `Eₙ(f)` of best uniform approximation by polynomials
-of degree at most `n` is bounded below by the next Chebyshev coefficient:
-`(π/4) |a_{n+1}(f)| ≤ Eₙ(f)` (`TauCeti.pi_div_four_mul_abs_chebyshevCoeff_le_bestApproxError`).
+For $`f` continuous on $`[-1, 1]`, the error $`E_n(f)` of best uniform approximation by polynomials
+of degree at most $`n` is bounded below by the next Chebyshev coefficient:
+$`(\pi/4) |a_{n+1}(f)| \le E_n(f)`
+({forward}`TauCeti.pi_div_four_mul_abs_chebyshevCoeff_le_bestApproxError`).
 
-The coefficient `a_{n+1}` vanishes on polynomials of degree at most `n`
-(`TauCeti.chebyshevCoeff_eval_eq_zero_of_degree_lt`), so `a_{n+1}(f) = a_{n+1}(f - p)` for every
-such `p`, and `|a_{n+1}(g)| ≤ (4/π) M` whenever `|g| ≤ M` on `[-1, 1]`
-(`TauCeti.norm_chebyshevCoeff_le_four_div_pi_mul`).
+The coefficient $`a_{n+1}` vanishes on polynomials of degree at most $`n`
+({name}`TauCeti.chebyshevCoeff_eval_eq_zero_of_degree_lt`), so $`a_{n+1}(f) = a_{n+1}(f - p)` for
+every such $`p`, and $`|a_{n+1}(g)| \le (4/\pi) M` whenever $`|g| \le M` on $`[-1, 1]`
+({name}`TauCeti.norm_chebyshevCoeff_le_four_div_pi_mul`).
 
 ## References
 
-* T. J. Rivlin, *Chebyshev Polynomials*, 2nd ed., Wiley, 1990, §3.4, Theorem 3.6, (3.35).
+* T. J. Rivlin, _Chebyshev Polynomials_, 2nd ed., Wiley, 1990, §3.4, Theorem 3.6, (3.35).
 -/
 
 public section
@@ -31,8 +35,8 @@ open Polynomial Real MeasureTheory Set
 
 namespace TauCeti
 
-/-- **Rivlin's coefficient bound**: for `f` continuous on `[-1, 1]`,
-`(π/4) |a_{n+1}(f)| ≤ Eₙ(f)`. -/
+/-- *Rivlin's coefficient bound*: for {lean}`f` continuous on $`[-1, 1]`,
+$`(\pi/4) |a_{n+1}(f)| \le E_n(f)`. -/
 theorem pi_div_four_mul_abs_chebyshevCoeff_le_bestApproxError {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc (-1) 1)) (n : ℕ) :
     π / 4 * |chebyshevCoeff f (n + 1)| ≤

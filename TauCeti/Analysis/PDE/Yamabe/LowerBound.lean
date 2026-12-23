@@ -9,26 +9,32 @@ public import TauCeti.Analysis.PDE.Yamabe.Quotient
 import TauCeti.MeasureTheory.Integral.AbsRpow
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the Yamabe quotient
 
-On a compact Riemannian manifold of dimension `n > 2`, the Yamabe quotient satisfies
+On a compact Riemannian manifold of dimension $`n > 2`, the Yamabe quotient satisfies
 
-`Q_g(u) ≥ -(∫ (Scal_g⁻) ^ (n / 2) dV_g) ^ (2 / n)`
+$`Q_g(u) \ge -\left(\int (\operatorname{Scal}_g^-)^{n/2} \, dV_g\right)^{2/n}`
 
-for every `C¹` function `u`. Here `Scal_g⁻ = max (-Scal_g) 0` is the negative part of the
-scalar curvature. Hölder's inequality with conjugate exponents `n / 2` and `n / (n - 2)`
-controls the negative potential energy by the critical norm of `u`; the Dirichlet term is
-nonnegative. In particular, the quotients of nonzero smooth functions are bounded below. The bound
-is sharp when `Scal_g` is a constant `c ≤ 0`: then it is `c Vol(g) ^ (2 / n)`, which is the Yamabe
-quotient of the constant functions (`yamabeQuotient_one_of_scalarCurvature_eq`,
-`isLeast_image_yamabeQuotient_of_scalarCurvature_eq`). This covers flat and hyperbolic metrics.
+for every $`C^1` function $`u`. Here $`\operatorname{Scal}_g^- = \max(-\operatorname{Scal}_g, 0)` is
+the negative part of the scalar curvature. Hölder's inequality with conjugate exponents $`n / 2` and
+$`n / (n - 2)` controls the negative potential energy by the critical norm of $`u`; the Dirichlet
+term is nonnegative. In particular, the quotients of nonzero smooth functions are bounded below. The
+bound is sharp when $`\operatorname{Scal}_g` is a constant $`c \le 0`: then it is
+$`c \operatorname{Vol}(g)^{2/n}`, which is the Yamabe quotient of the constant functions
+({forward (full := TauCeti.Yamabe.yamabeQuotient_one_of_scalarCurvature_eq)}`yamabeQuotient_one_of_scalarCurvature_eq`,
+{forward (full := TauCeti.Yamabe.isLeast_image_yamabeQuotient_of_scalarCurvature_eq)}`isLeast_image_yamabeQuotient_of_scalarCurvature_eq`).
+This covers flat and hyperbolic metrics.
 
-If moreover `M` has no boundary and `Scal_g > 0` everywhere, then `Scal_g` is bounded below by a
-positive constant, and the Sobolev inequality `‖u‖_{pₙ} ≤ K (‖grad u‖₂ + ‖u‖₂)` for the critical
-exponent `pₙ = 2 n / (n - 2)` bounds `Q_g` on nonzero `C¹` functions below by a positive constant
-(`exists_pos_le_yamabeQuotient_of_scalarCurvature_pos`).
+If moreover $`M` has no boundary and $`\operatorname{Scal}_g > 0` everywhere, then
+$`\operatorname{Scal}_g` is bounded below by a positive constant, and the Sobolev inequality
+$`\|u\|_{p_n} \le K (\|\operatorname{grad} u\|_2 + \|u\|_2)` for the critical exponent
+$`p_n = 2 n / (n - 2)` bounds $`Q_g` on nonzero $`C^1` functions below by a positive constant
+({forward (full := TauCeti.Yamabe.exists_pos_le_yamabeQuotient_of_scalarCurvature_pos)}`exists_pos_le_yamabeQuotient_of_scalarCurvature_pos`).
 
 These are bounds for the differentiable-function quotient, not a construction of its weak
 domain or a claim that its infimum is attained. Neither orientation nor absence of boundary
@@ -36,7 +42,7 @@ is needed for the general estimate: it uses no integration by parts.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2
   (boundedness below of the Yamabe functional).
 -/
 
@@ -89,9 +95,9 @@ private theorem integral_scalarCurvature_negPart_mul_sq_le (hn : 2 < finrank ℝ
     ring
   simpa only [hpow, one_div_div] using h
 
-/-- **Lower bound for the Yamabe quotient.** In dimension `n > 2`, every `C¹` function on a
-compact Riemannian manifold satisfies `Q_g(u) ≥ -‖Scal_g⁻‖_{L^{n/2}}`. The zero function is
-included, using the total definition of the quotient. -/
+/-- *Lower bound for the Yamabe quotient.* In dimension $`n > 2`, every $`C^1` function on a compact
+Riemannian manifold satisfies $`Q_g(u) \ge -\|\operatorname{Scal}_g^-\|_{L^{n/2}}`. The zero
+function is included, using the total definition of the quotient. -/
 theorem neg_integral_scalarCurvature_negPart_rpow_le_yamabeQuotient
     (hn : 2 < finrank ℝ E) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 1 u) :
     -(∫ x, ((CovariantDerivative.leviCivitaConnection I M).scalarCurvature x)⁻ ^
@@ -140,7 +146,7 @@ theorem neg_integral_scalarCurvature_negPart_rpow_le_yamabeQuotient
           (le_add_of_nonneg_left hgrad)
 
 /-- On a compact Riemannian manifold of dimension greater than two, the Yamabe quotients of
-nonzero `C¹` functions form a set bounded below. In particular this bounds the smooth test
+nonzero $`C^1` functions form a set bounded below. In particular this bounds the smooth test
 domain. -/
 theorem bddBelow_image_yamabeQuotient (hn : 2 < finrank ℝ E) :
     BddBelow (yamabeQuotient I '' {u : M → ℝ | ContMDiff I 𝓘(ℝ) 1 u ∧ u ≠ 0}) := by
@@ -149,9 +155,9 @@ theorem bddBelow_image_yamabeQuotient (hn : 2 < finrank ℝ E) :
   rintro _ ⟨u, hu, rfl⟩
   exact neg_integral_scalarCurvature_negPart_rpow_le_yamabeQuotient hn hu.1
 
-/-- **The Yamabe quotient of a constant under constant scalar curvature.** If the scalar curvature
-of a compact Riemannian manifold of dimension `n ≠ 0` is a constant `c`, then the constant function
-`1` has Yamabe quotient `c Vol(g) ^ (2 / n)`. -/
+/-- *The Yamabe quotient of a constant under constant scalar curvature.* If the scalar curvature of
+a compact Riemannian manifold of dimension $`n \ne 0` is a constant {lean}`c`, then the constant
+function $`1` has Yamabe quotient $`c \operatorname{Vol}(g)^{2/n}`. -/
 theorem yamabeQuotient_one_of_scalarCurvature_eq (hn : finrank ℝ E ≠ 0) {c : ℝ}
     (hS : ∀ x, (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x = c) :
     yamabeQuotient I (fun _ : M ↦ (1 : ℝ)) =
@@ -164,11 +170,11 @@ theorem yamabeQuotient_one_of_scalarCurvature_eq (hn : finrank ℝ E ≠ 0) {c :
   simp only [hS, integral_const, smul_eq_mul, ← riemannianTotalVolume_def]
   ring
 
-/-- **Constant nonpositive scalar curvature.** If the scalar curvature of a nonempty compact
-Riemannian manifold of dimension `n > 2` is a constant `c ≤ 0`, then the least Yamabe quotient of
-a nonzero `C¹` function is `c Vol(g) ^ (2 / n)`, attained by the constant functions. So a flat
-metric has least quotient `0`, and a hyperbolic metric, of scalar curvature `-n (n - 1)`, has
-least quotient `-n (n - 1) Vol(g) ^ (2 / n)`. -/
+/-- *Constant nonpositive scalar curvature.* If the scalar curvature of a nonempty compact
+Riemannian manifold of dimension $`n > 2` is a constant $`c \le 0`, then the least Yamabe quotient
+of a nonzero $`C^1` function is $`c \operatorname{Vol}(g)^{2/n}`, attained by the constant
+functions. So a flat metric has least quotient $`0`, and a hyperbolic metric, of scalar curvature
+$`-n(n - 1)`, has least quotient $`-n (n - 1) \operatorname{Vol}(g)^{2/n}`. -/
 theorem isLeast_image_yamabeQuotient_of_scalarCurvature_eq [Nonempty M] (hn : 2 < finrank ℝ E)
     {c : ℝ} (hc : c ≤ 0)
     (hS : ∀ x, (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x = c) :
@@ -189,9 +195,9 @@ theorem isLeast_image_yamabeQuotient_of_scalarCurvature_eq [Nonempty M] (hn : 2 
     h1, Real.rpow_one]
   ring
 
-/-- **Positive scalar curvature bounds the Yamabe quotient away from zero.** On a closed manifold
-of dimension `n > 2` with positive scalar curvature, there is a constant `C > 0` such that
-`C ≤ Q_g(u)` for every nonzero `C¹` function `u`. -/
+/-- *Positive scalar curvature bounds the Yamabe quotient away from zero.* On a closed manifold
+of dimension $`n > 2` with positive scalar curvature, there is a constant $`C > 0` such that
+$`C \le Q_g(u)` for every nonzero $`C^1` function $`u`. -/
 theorem exists_pos_le_yamabeQuotient_of_scalarCurvature_pos [I.Boundaryless]
     (hn : 2 < finrank ℝ E)
     (hS : ∀ x, 0 < (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x) :

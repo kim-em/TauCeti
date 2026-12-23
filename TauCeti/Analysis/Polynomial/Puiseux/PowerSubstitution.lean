@@ -13,37 +13,40 @@ import TauCeti.Algebra.Polynomial.BigOperators
 import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Basic
 import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous roots after a power substitution
 
-A continuous monic family of degree `d` over a simply connected, locally path connected parameter
-space and a punctured disc, separable at every point, splits into `d` pointwise distinct continuous
-linear factors after the substitution `(w, t) ↦ (w, t ^ n)`, provided `d ! ∣ n` and the
-substituted disc fits inside the original disc. For a family over a punctured disc in `ℂ` about
-`c`, this is the splitting of `F (c + ζ ^ n)` over the punctured disc in `ζ`
-(`TauCeti.Polynomial.exists_continuousOn_prod_X_sub_C_add_pow_of_ne`).
+A continuous monic family of degree $`d` over a simply connected, locally path connected parameter
+space and a punctured disc, separable at every point, splits into $`d` pointwise distinct continuous
+linear factors after the substitution $`(w, t) \mapsto (w, t^n)`, provided $`d! \mid n` and the
+substituted disc fits inside the original disc. For a family over a punctured disc in $`\mathbb{C}`
+about $`c`, this is the splitting of $`F (c + \zeta^n)` over the punctured disc in $`\zeta`
+({forward}`TauCeti.Polynomial.exists_continuousOn_prod_X_sub_C_add_pow_of_ne`).
 
 Over a disc rather than a punctured disc, with roots allowed to collide at the centre, the
 continuous roots extend across the centre
-(`TauCeti.Polynomial.exists_continuousOn_roots_add_pow_eq_sum_nsmul`). The family need not be
-separable off the centre: it suffices that it has the same number `e` of distinct roots at every
-other point, as for a family `Qᵏ` with `Q` separable off the centre. After the substitution
-`y = c + ζ ^ n`, `e ! ∣ n`, the roots of the family are `∑ᵢ lᵢ • {u_i(ζ)}`, with `e` roots `u_i`
-continuous on the whole disc and distinct off the centre, and constant multiplicities `lᵢ`. The
-distinct roots are the roots of `∏_{w} (X - w)` over the distinct roots `w`, a separable family
-whose coefficients are continuous off the centre
-(`Polynomial.continuousAt_coeff_prod_X_sub_C_roots_toFinset`); a continuous root keeps its
-multiplicity there (`Polynomial.eventually_count_roots_eq`), which is therefore constant on the
-connected punctured disc. Each root function converges at the centre to a root of the central
+({forward}`TauCeti.Polynomial.exists_continuousOn_roots_add_pow_eq_sum_nsmul`). The family need not
+be separable off the centre: it suffices that it has the same number $`e` of distinct roots at every
+other point, as for a family $`Q^k` with $`Q` separable off the centre. After the substitution
+$`y = c + \zeta^n`, $`e! \mid n`, the roots of the family are $`\sum_i l_i \bullet \{u_i(\zeta)\}`,
+with $`e` roots $`u_i` continuous on the whole disc and distinct off the centre, and constant
+multiplicities $`l_i`. The distinct roots are the roots of $`\prod_w (X - w)` over the distinct
+roots $`w`, a separable family whose coefficients are continuous off the centre
+({name}`Polynomial.continuousAt_coeff_prod_X_sub_C_roots_toFinset`); a continuous root keeps its
+multiplicity there ({name}`Polynomial.eventually_count_roots_eq`), which is therefore constant on
+the connected punctured disc. Each root function converges at the centre to a root of the central
 member, which extends it continuously
-(`TauCeti.Polynomial.exists_continuousOn_isRoot_of_continuousOn`), and the factorization passes to
-the limit (`TauCeti.Polynomial.eq_prod_X_sub_C_pow_of_continuousAt`, in
-`TauCeti.Topology.Algebra.Polynomial.Basic`).
+({name}`TauCeti.Polynomial.exists_continuousOn_isRoot_of_continuousOn`), and the factorization
+passes to the limit ({name}`TauCeti.Polynomial.eq_prod_X_sub_C_pow_of_continuousAt`, in
+{module}`TauCeti.Topology.Algebra.Polynomial.Basic`).
 
 The analytic version, with ambient root functions on an open simply connected domain, is
-`TauCeti.Polynomial.exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution` in
-`TauCeti.Analysis.Polynomial.Puiseux.Branches`.
+{name (scope := "TauCeti.Analysis.Polynomial.Puiseux.Branches")}`TauCeti.Polynomial.exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution`
+in {module -checked}`TauCeti.Analysis.Polynomial.Puiseux.Branches`.
 
 ## References
 
@@ -59,9 +62,10 @@ open Function Filter Metric Polynomial Set Topology
 
 namespace TauCeti.Polynomial
 
-/-- A continuous family of degree `d`, separable over a punctured disc, has `d` pointwise
-distinct continuous root functions after a power substitution of exponent divisible by `d !`.
-The parameter space can be any simply connected, locally path connected space. -/
+/-- A continuous family of degree {lean}`d`, separable over a punctured disc, has {lean}`d`
+pointwise distinct continuous root functions after a power substitution of exponent divisible by
+{lean}`d.factorial`. The parameter space can be any simply connected, locally path connected space.
+-/
 theorem exists_continuousMap_isRoot_powerSubstitution
     {U : Type*} [TopologicalSpace U] [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
     {d n : ℕ} {R R' : ℝ} {F : U × ↥(ball (0 : ℂ) R \ {0}) → ℂ[X]}
@@ -98,9 +102,11 @@ theorem exists_continuousMap_isRoot_powerSubstitution
   apply hinj b
   exact Subtype.ext (Prod.ext ((hbase i b).trans (hbase j b).symm) hij)
 
-/-- A continuous monic family of degree `d`, separable over a punctured disc, splits into `d`
-pointwise distinct continuous linear factors after a power substitution of exponent divisible by
-`d !`. The parameter space can be any simply connected, locally path connected space. -/
+/-- A continuous monic family of degree {lean}`d`, separable over a punctured disc, splits into
+{lean}`d` pointwise distinct continuous linear factors after a power substitution of exponent
+divisible by {lean}`d.factorial`. The parameter space can be any simply connected, locally path
+connected space.
+-/
 theorem exists_continuousMap_prod_X_sub_C_powerSubstitution
     {U : Type*} [TopologicalSpace U] [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
     {d n : ℕ} {R R' : ℝ} {F : U × ↥(ball (0 : ℂ) R \ {0}) → ℂ[X]}
@@ -114,13 +120,13 @@ theorem exists_continuousMap_prod_X_sub_C_powerSubstitution
   exact ⟨r, fun b => ⟨(hr b).1, (Sym.toMonic_ofFn_eq_of_forall_isRoot (hmonic _) (hdeg _)
     (hr b).1 (hr b).2).symm.trans (Sym.toMonic_ofFn _)⟩⟩
 
-/-- **Continuous root branches over a punctured disc.** Let `F y` be monic separable polynomials
-of degree `d` for `y` in the punctured disc `ball c R \ {c}`, with coefficients continuous there.
-After the substitution `y = c + ζ ^ n`, with `d ! ∣ n` and the disc `ball 0 R'` mapped into
-`ball c R`, the family splits over the punctured disc `ball 0 R' \ {0}` into linear factors
-`X - v_i(ζ)` with continuous, pairwise distinct roots `v_i`. Nothing is assumed at the centre;
-`TauCeti.Polynomial.exists_continuousOn_roots_add_pow_eq_sum_nsmul` extends the roots across it
-when the family is continuous there. -/
+/-- *Continuous root branches over a punctured disc.* Let $`F(y)` be monic separable polynomials of
+degree {lean}`d` for $`y` in the punctured disc {lean}`ball c R \ {c}`, with coefficients continuous
+there. After the substitution $`y = c + \zeta^n`, with $`d! \mid n` and the disc {lean}`ball 0 R'`
+mapped into {lean}`ball c R`, the family splits over the punctured disc {lean}`ball 0 R' \ {0}` into
+linear factors $`X - v_i(\zeta)` with continuous, pairwise distinct roots $`v_i`. Nothing is assumed
+at the centre; {forward}`TauCeti.Polynomial.exists_continuousOn_roots_add_pow_eq_sum_nsmul` extends
+the roots across it when the family is continuous there. -/
 theorem exists_continuousOn_prod_X_sub_C_add_pow_of_ne {F : ℂ → ℂ[X]} {c : ℂ} {d n : ℕ}
     {R R' : ℝ} (hF : ∀ i ≤ d, ContinuousOn (fun y => (F y).coeff i) (ball c R \ {c}))
     (hmonic : ∀ y ∈ ball c R \ {c}, (F y).Monic)
@@ -156,17 +162,17 @@ theorem exists_continuousOn_prod_X_sub_C_add_pow_of_ne {F : ℂ → ℂ[X]} {c :
     simpa [hv_apply _ hζ] using (hr ((), ⟨ζ, hζ⟩)).1
   exact ⟨v, hvc, hvF, hvinj⟩
 
-/-- The coefficients of `F (c + ζ ^ n)` are continuous at `ζ = 0` when those of `F` are
-continuous on a disc about `c`. -/
+/-- The coefficients of $`F (c + \zeta^n)` are continuous at $`\zeta = 0` when those of {lean}`F`
+are continuous on a disc about {lean}`c`. -/
 private theorem continuousAt_coeff_add_pow {F : ℂ → ℂ[X]} {c : ℂ} {R : ℝ} {n k : ℕ}
     (hF : ContinuousOn (fun y => (F y).coeff k) (ball c R)) (h0 : c + 0 ^ n ∈ ball c R) :
     ContinuousAt (fun ζ : ℂ => (F (c + ζ ^ n)).coeff k) 0 :=
   (hF.continuousAt (isOpen_ball.mem_nhds h0)).comp_of_eq (f := fun ζ : ℂ => c + ζ ^ n)
     (by fun_prop) rfl
 
-/-- The roots at the centre, from those nearby: if off `ζ = 0` the roots of `F (c + ζ ^ n)` are
-`∑ᵢ lᵢ • {u_i(ζ)}`, with the `u_i` continuous on the disc, then so are those of `F c`, since the
-factorization passes to the limit. -/
+/-- The roots at the centre, from those nearby: if off $`\zeta = 0` the roots of $`F (c + \zeta^n)`
+are $`\sum_i l_i \bullet \{u_i(\zeta)\}`, with the $`u_i` continuous on the disc, then so are those
+of {lean}`F c`, since the factorization passes to the limit. -/
 private theorem roots_eq_sum_nsmul_singleton_of_continuousOn {F : ℂ → ℂ[X]} {c : ℂ} {d e n : ℕ}
     {R R' : ℝ} (hF : ∀ i ≤ d, ContinuousOn (fun y => (F y).coeff i) (ball c R))
     (hmonic : ∀ y ∈ ball c R, (F y).Monic) (hdeg : ∀ y ∈ ball c R, (F y).natDegree = d)
@@ -199,9 +205,10 @@ private theorem roots_eq_sum_nsmul_singleton_of_continuousOn {F : ℂ → ℂ[X]
   exact congrArg roots h0
 
 /-- The distinct roots of a family through a collision: for a continuous monic family of degree
-`d` on `ball c R` with `e` distinct roots at every point but the centre, after the substitution
-`y = c + ζ ^ n`, `e ! ∣ n`, there are `e` functions `u_i`, continuous on `ball 0 R'` and pairwise
-distinct off `ζ = 0`, which off the centre are the distinct roots of `F (c + ζ ^ n)`. -/
+{lean}`d` on {lean}`ball c R` with {lean}`e` distinct roots at every point but the centre, after the
+substitution $`y = c + \zeta^n`, $`e! \mid n`, there are {lean}`e` functions $`u_i`, continuous on
+{lean}`ball 0 R'` and pairwise distinct off $`\zeta = 0`, which off the centre are the distinct
+roots of $`F (c + \zeta^n)`. -/
 private theorem exists_continuousOn_roots_toFinset_add_pow {F : ℂ → ℂ[X]} {c : ℂ} {d e n : ℕ}
     {R R' : ℝ} (hF : ∀ i ≤ d, ContinuousOn (fun y => (F y).coeff i) (ball c R))
     (hmonic : ∀ y ∈ ball c R, (F y).Monic) (hdeg : ∀ y ∈ ball c R, (F y).natDegree = d)
@@ -249,9 +256,9 @@ private theorem exists_continuousOn_roots_toFinset_add_pow {F : ℂ → ℂ[X]} 
   exact ⟨u, huc, fun ζ hζ => by simpa only [hu _ _ hζ.2] using hvroots ζ hζ,
     fun ζ hζ hζ0 => by simpa only [hu _ _ hζ0] using hvinj ζ ⟨hζ, hζ0⟩⟩
 
-/-- Off the centre, a continuous root `u ζ` of `F (c + ζ ^ n)` keeps its multiplicity, which is
-locally constant by `Polynomial.eventually_count_roots_eq`, hence constant on the connected
-punctured disc. -/
+/-- Off the centre, a continuous root {lean}`u ζ` of {lean}`F (c + ζ ^ n)` keeps its multiplicity,
+which is locally constant by {name}`Polynomial.eventually_count_roots_eq`, hence constant on the
+connected punctured disc. -/
 private theorem count_roots_add_pow_eq {F : ℂ → ℂ[X]} {c : ℂ} {d e n : ℕ} {R R' : ℝ}
     (hF : ∀ i ≤ d, ContinuousOn (fun y => (F y).coeff i) (ball c R))
     (hmonic : ∀ y ∈ ball c R, (F y).Monic) (hdeg : ∀ y ∈ ball c R, (F y).natDegree = d)
@@ -277,14 +284,15 @@ private theorem count_roots_add_pow_eq {F : ℂ → ℂ[X]} {c : ℂ} {d e n : �
     (eventually_of_mem ((isOpen_ball.sdiff isClosed_singleton).mem_nhds hζ₁) hmem)).mono
     fun _ h => h.symm)
 
-/-- **Continuous root branches through a collision.** Let `F y` be monic polynomials of degree
-`d` for `y` in the disc `ball c R`, with coefficients continuous on the disc, and with the same
-number `e` of distinct roots at every point except possibly the centre `c`. After the
-substitution `y = c + ζ ^ n`, with `e ! ∣ n` and the disc `ball 0 R'` mapped into `ball c R`, the
-roots of the family on the whole disc `ball 0 R'` are `∑ᵢ lᵢ • {u_i(ζ)}`: `e` continuous functions
-`u_i`, pairwise distinct for `ζ ≠ 0`, with constant multiplicities `lᵢ ≥ 1`.
-At `ζ = 0` the `u_i(0)` list the roots of `F c`, with the multiplicities `lᵢ` added up over equal
-values. When every `F y`, `y ≠ c`, is separable, `e = d` and every `lᵢ` is one. -/
+/-- *Continuous root branches through a collision.* Let $`F(y)` be monic polynomials of degree
+{lean}`d` for $`y` in the disc {lean}`ball c R`, with coefficients continuous on the disc, and with
+the same number {lean}`e` of distinct roots at every point except possibly the centre {lean}`c`.
+After the substitution $`y = c + \zeta^n`, with $`e! \mid n` and the disc {lean}`ball 0 R'` mapped
+into {lean}`ball c R`, the roots of the family on the whole disc {lean}`ball 0 R'` are
+$`\sum_i l_i \bullet \{u_i(\zeta)\}`: {lean}`e` continuous functions $`u_i`, pairwise distinct for
+$`\zeta \ne 0`, with constant multiplicities $`l_i \ge 1`. At $`\zeta = 0` the $`u_i(0)` list the
+roots of {lean}`F c`, with the multiplicities $`l_i` added up over equal values. When every $`F(y)`,
+$`y \ne c`, is separable, $`e = d` and every $`l_i` is one. -/
 theorem exists_continuousOn_roots_add_pow_eq_sum_nsmul {F : ℂ → ℂ[X]} {c : ℂ} {d e n : ℕ}
     {R R' : ℝ} (hF : ∀ i ≤ d, ContinuousOn (fun y => (F y).coeff i) (ball c R))
     (hmonic : ∀ y ∈ ball c R, (F y).Monic) (hdeg : ∀ y ∈ ball c R, (F y).natDegree = d)

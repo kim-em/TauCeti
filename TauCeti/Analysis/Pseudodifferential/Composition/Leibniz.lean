@@ -6,33 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symbol estimates from the Leibniz rules
 
-This file proves two induction principles for functions of two symbols `a` (of order `m'`) and `b`
-(of order `m`) that satisfy the Leibniz rules `∂(F a b) = F (∂a) b + F a (∂b)` for position and
-frequency derivatives, where each frequency derivative lowers the order of one factor by one:
+This file proves two induction principles for functions of two symbols $`a` (of order $`m'`) and
+$`b` (of order $`m`) that satisfy the Leibniz rules
+$`\partial(F a b) = F (\partial a) b + F a (\partial b)` for position and frequency derivatives,
+where each frequency derivative lowers the order of one factor by one:
 
-* `TauCeti.Symbol.exists_norm_mixedDeriv_le_of_leibniz`: if `F a b` satisfies a zero-derivative
-  bound `C ⟨ξ⟩ ^ (m' + m - s)` for positions in a set `K` (uniformly over an index family of right
-  factors), then every mixed derivative `∂_x^α ∂_ξ^β (F a b)` satisfies the order-`m' + m - s`
-  symbol estimate on `K`.
-* `TauCeti.Symbol.exists_seminorm_le_of_leibniz`: the quantitative bilinear seminorm form: if the
-  seminorm without derivatives `p_{L,[],[]}(B a b)` is bounded by a constant times a finite sum of
-  seminorms of `a` on `L` times a finite sum of seminorms of `b` on `K` (for `b` vanishing outside
-  `K`), then so is every seminorm `p_{L,α,β}(B a b)`.
+* {forward}`TauCeti.Symbol.exists_norm_mixedDeriv_le_of_leibniz`: if $`F(a, b)` satisfies a
+  zero-derivative bound $`C \langle\xi\rangle^{m' + m - s}` for positions in a set $`K` (uniformly
+  over an index family of right factors), then every mixed derivative
+  $`\partial_x^\alpha \partial_\xi^\beta (F(a, b))` satisfies the order-$`m' + m - s` symbol
+  estimate on $`K`.
+* {forward}`TauCeti.Symbol.exists_seminorm_le_of_leibniz`: the quantitative bilinear seminorm form:
+  if the seminorm without derivatives $`p_{L,[],[]}(B a b)` is bounded by a constant times a finite
+  sum of seminorms of $`a` on $`L` times a finite sum of seminorms of $`b` on $`K` (for $`b`
+  vanishing outside $`K`), then so is every seminorm $`p_{L,\alpha,\beta}(B a b)`.
 
-These are used for the composition symbol `a # b`
-(`TauCeti.Analysis.Pseudodifferential.Composition.Basic`), the remainders of its asymptotic
-expansion (`TauCeti.Analysis.Pseudodifferential.Composition.Expansion`), the continuity of both
-(`TauCeti.Analysis.Pseudodifferential.Composition.Continuity`), and the uniform composition symbol
-(`TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Sharp`).
+These are used for the composition symbol $`a \# b`
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Composition.Basic`), the remainders of its
+asymptotic expansion ({module -checked}`TauCeti.Analysis.Pseudodifferential.Composition.Expansion`),
+the continuity of both
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Composition.Continuity`), and the uniform
+composition symbol
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Sharp`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.8.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (2.5)–(2.7).
 -/
 
@@ -50,19 +57,23 @@ namespace Symbol
 variable {n : ℕ} {m m' : ℝ} {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedAddCommGroup U] [NormedSpace ℂ U]
 
-/-- **Symbol estimates from the Leibniz rules.** Let `F a b hb i` be smooth functions of the
-position and the frequency, indexed by a symbol `a` of order `m'`, a family `b` of symbols of
-order `m` satisfying a predicate `Q` and a member `i` of the family, which satisfy the Leibniz
-rules `∂ (F a b) = F (∂a) b + F a (∂b)` for the position and the frequency derivatives. Let `P` be
-a predicate on the symbols `a`, and let `P` and `Q` be stable under the position and frequency
-derivatives. If for every `a` with `P a` and every `b` with `Q b` the members are bounded by
-`C ⟨ξ⟩ ^ (m' + m - s)` for positions in a set `K`, with `C` independent of `i`, then so is every
-mixed derivative `∂_x^α ∂_ξ^β (F a b)`, with the weight `⟨ξ⟩ ^ (m' + m - s - |β|)`: each frequency
-derivative falls on one of the two symbols and lowers its order by one.
+/-- *Symbol estimates from the Leibniz rules.* Let $`F(a, b, hb, i)` be smooth functions of the
+position and the frequency, indexed by a symbol {lean}`a` of order {lean}`m'`, a family {lean}`b` of
+symbols of order {lean}`m` satisfying a predicate {lean}`Q` and a member $`i` of the family, which
+satisfy the Leibniz rules $`\partial (F a b) = F (\partial a) b + F a (\partial b)` for the position
+and the frequency derivatives. Let {lean}`P` be a predicate on the symbols {lean}`a`, and let
+{lean}`P` and {lean}`Q` be stable under the position and frequency derivatives. If for every
+{lean}`a` with {lean}`P a` and every {lean}`b` with {lean}`Q b` the members are bounded by
+$`C \langle\xi\rangle^{m' + m - s}` for positions in a set {lean}`K`, with $`C` independent of $`i`,
+then so is every mixed derivative $`\partial_x^\alpha \partial_\xi^\beta (F(a, b))`, with the weight
+$`\langle\xi\rangle^{m' + m - s - |\beta|}`: each frequency derivative falls on one of the two
+symbols and lowers its order by one.
 
-For a single symbol `b` with compact spatial support, take for `ι` the unit type. Taking `P`
-trivial and `K` compact gives the local symbol estimates, and taking for `P` the estimates uniform
-in the position (`Symbol.IsUniform`) and `K = univ` gives uniform ones. -/
+For a single symbol {lean}`b` with compact spatial support, take for {lean}`ι` the unit type. Taking
+{lean}`P` trivial and {lean}`K` compact gives the local symbol estimates, and taking for {lean}`P`
+the estimates uniform in the position ({name}`Symbol.IsUniform`) and {lean}`K = Set.univ` gives
+uniform ones.
+-/
 theorem exists_norm_mixedDeriv_le_of_leibniz {ι : Type*} (s : ℝ)
     (P : ∀ {m' : ℝ}, Symbol n W U m' → Prop)
     (hPspatial : ∀ {m' : ℝ} {a : Symbol n W U m'}, P a → ∀ j, P (spatialDeriv j a))
@@ -135,8 +146,8 @@ theorem exists_norm_mixedDeriv_le_of_leibniz {ι : Type*} (s : ℝ)
       rw [← mixedDeriv_coordinateDeriv_snd, hfun]
       exact norm_mixedDeriv_add_le (hF _ hb i) (hF a _ i) h₁ h₂
 
-/-- Two bilinear bounds `x ≤ C₁ P₁ Q₁` and `y ≤ C₂ P₂ Q₂` combine to `x + y ≤ (C₁ + C₂) P Q` for
-`P ≥ P₁, P₂` and `Q ≥ Q₁, Q₂`. -/
+/-- Two bilinear bounds $`x \le C_1 P_1 Q_1` and $`y \le C_2 P_2 Q_2` combine to
+$`x + y \le (C_1 + C_2) P Q` for $`P \ge P_1, P_2` and $`Q \ge Q_1, Q_2`. -/
 private theorem add_le_add_mul_mul {x y C₁ C₂ P₁ P₂ Q₁ Q₂ P Q : ℝ}
     (hx : x ≤ C₁ * P₁ * Q₁) (hy : y ≤ C₂ * P₂ * Q₂) (h₁ : P₁ ≤ P) (h₂ : P₂ ≤ P) (h₃ : Q₁ ≤ Q)
     (h₄ : Q₂ ≤ Q) (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂) (hP₁ : 0 ≤ P₁) (hP₂ : 0 ≤ P₂) (hQ₁ : 0 ≤ Q₁)
@@ -147,10 +158,10 @@ private theorem add_le_add_mul_mul {x y C₁ C₂ P₁ P₂ Q₁ Q₂ P Q : ℝ}
     mul_le_mul (mul_le_mul_of_nonneg_left h₂ hC₂) h₄ hQ₂ (mul_nonneg hC₂ (hP₂.trans h₂))
   linarith
 
-/-- **The step of a position derivative** in `exists_seminorm_le_of_leibniz`: a bilinear seminorm
-bound for `p_{L,α,β}(B a b)` gives one for `p_{L,α ++ [j],β}(B a b)`, by the Leibniz rule
-`∂_{x_j} (B a b) = B (∂_{x_j} a) b + B a (∂_{x_j} b)` and
-`p_{L,α,β}(∂_{x_j} a) = p_{L,α ++ [j],β}(a)`. -/
+/-- *The step of a position derivative* in {forward}`exists_seminorm_le_of_leibniz`: a bilinear
+seminorm bound for $`p_{L,\alpha,\beta}(B a b)` gives one for $`p_{L,\alpha ++ [j],\beta}(B a b)`,
+by the Leibniz rule $`\partial_{x_j} (B(a, b)) = B(\partial_{x_j} a, b) + B(a, \partial_{x_j} b)`
+and $`p_{L,\alpha,\beta}(\partial_{x_j} a) = p_{L,\alpha ++ [j],\beta}(a)`. -/
 private theorem seminorm_append_le_of_leibniz [DecidableEq (List (Fin n))] {μ : ℝ}
     (B : Symbol n W U m' → (b : Symbol n V W m) → b.HasCompactSpatialSupport → Symbol n V U μ)
     {j : Fin n} (hspatial : ∀ (a : Symbol n W U m') (b : Symbol n V W m)
@@ -182,11 +193,12 @@ private theorem seminorm_append_le_of_leibniz [DecidableEq (List (Fin n))] {μ :
       (fun i _ ↦ (seminorm_spatialDeriv j K i.1 i.2 b).le) fun _ _ _ ↦ apply_nonneg _ _)
     hC0 hC0 (by positivity) (by positivity) (by positivity) (by positivity))
 
-/-- **The step of a frequency derivative** in `exists_seminorm_le_of_leibniz`: bilinear seminorm
-bounds for `p_{L,α,β}(B₁ a' b)` and `p_{L,α,β}(B₂ a b')`, at the orders of `a' = ∂_{ξ_j} a` and
-`b' = ∂_{ξ_j} b`, give one for `p_{L,α,β ++ [j]}(B a b)`, by the Leibniz rule
-`∂_{ξ_j} (B a b) = B₁ (∂_{ξ_j} a) b + B₂ a (∂_{ξ_j} b)` and
-`p_{L,α,β}(∂_{ξ_j} a) = p_{L,α,β ++ [j]}(a)`. -/
+/-- *The step of a frequency derivative* in {forward}`exists_seminorm_le_of_leibniz`: bilinear
+seminorm bounds for $`p_{L,\alpha,\beta}(B_1 a' b)` and $`p_{L,\alpha,\beta}(B_2 a b')`, at the
+orders of $`a' = \partial_{\xi_j} a` and $`b' = \partial_{\xi_j} b`, give one for
+$`p_{L,\alpha,\beta ++ [j]}(B a b)`, by the Leibniz rule
+$`\partial_{\xi_j} (B(a, b)) = B_1(\partial_{\xi_j} a, b) + B_2(a, \partial_{\xi_j} b)` and
+$`p_{L,\alpha,\beta}(\partial_{\xi_j} a) = p_{L,\alpha,\beta ++ [j]}(a)`. -/
 private theorem seminorm_frequency_append_le_of_leibniz [DecidableEq (List (Fin n))]
     {μ μ₁ μ₂ : ℝ}
     (B : Symbol n W U m' → (b : Symbol n V W m) → b.HasCompactSpatialSupport → Symbol n V U μ)
@@ -233,15 +245,16 @@ private theorem seminorm_frequency_append_le_of_leibniz [DecidableEq (List (Fin 
       (fun i _ ↦ (seminorm_frequencyDeriv j K i.1 i.2 b).le) fun _ _ _ ↦ apply_nonneg _ _)
     hC₁0 hC₂0 (by positivity) (by positivity) (by positivity) (by positivity))
 
-/-- **Bilinear seminorm estimates from the Leibniz rules.** Let `B a b` be symbols of order
-`o m' m`, defined for symbols `a` of order `m'` and symbols `b` of order `m` with compact spatial
-support, which satisfy the Leibniz rules `∂ (B a b) = B (∂a) b + B a (∂b)` for the position and
-the frequency derivatives, where a frequency derivative lowers the order `o` by at least one in
-either argument. Fix compact sets `K` and `L` of positions. If, at all orders, the seminorm
-`p_{L,[],[]}(B a b)` is at most `C` times a finite sum of seminorms of `a` on `L` times a finite
-sum of seminorms of `b` on `K`, for all `b` vanishing at positions outside `K`, then so is every
-seminorm `p_{L,α,β}(B a b)`: each derivative falls on one of the two symbols, and its seminorms
-are seminorms of that symbol with one more derivative. -/
+/-- *Bilinear seminorm estimates from the Leibniz rules.* Let $`B(a, b)` be symbols of order
+{lean}`o m' m`, defined for symbols $`a` of order {lean}`m'` and symbols $`b` of order {lean}`m`
+with compact spatial support, which satisfy the Leibniz rules
+$`\partial (B a b) = B (\partial a) b + B a (\partial b)` for the position and the frequency
+derivatives, where a frequency derivative lowers the order {lean}`o` by at least one in either
+argument. Fix compact sets {lean}`K` and {lean}`L` of positions. If, at all orders, the seminorm
+$`p_{L,[],[]}(B a b)` is at most $`C` times a finite sum of seminorms of $`a` on {lean}`L` times a
+finite sum of seminorms of $`b` on {lean}`K`, for all $`b` vanishing at positions outside {lean}`K`,
+then so is every seminorm $`p_{L,\alpha,\beta}(B a b)`: each derivative falls on one of the two
+symbols, and its seminorms are seminorms of that symbol with one more derivative. -/
 theorem exists_seminorm_le_of_leibniz (o : ℝ → ℝ → ℝ)
     (ho₁ : ∀ m' m, o (m' - 1) m ≤ o m' m - 1) (ho₂ : ∀ m' m, o m' (m - 1) ≤ o m' m - 1)
     (B : ∀ {m m' : ℝ}, Symbol n W U m' → (b : Symbol n V W m) → b.HasCompactSpatialSupport →

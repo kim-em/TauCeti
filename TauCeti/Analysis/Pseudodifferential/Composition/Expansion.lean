@@ -15,126 +15,140 @@ import Mathlib.Analysis.Fourier.Inversion
 import TauCeti.Analysis.Pseudodifferential.Composition.Leibniz
 import TauCeti.Analysis.Pseudodifferential.Sobolev
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic expansion of the composition symbol
 
-Let `a` be a symbol of order `m'` with values in `W →L[ℂ] U` and `b` a symbol of order `m` with
-values in `V →L[ℂ] W` that vanishes for positions outside a compact set. Their composition symbol
-`a # b` (`TauCeti.Symbol.sharp`), whose quantization is `Op(a) ∘ Op(b)`, has the asymptotic
-expansion
+Let $`a` be a symbol of order $`m'` with values in the continuous $`\mathbb{C}`-linear maps from
+$`W` to $`U` and $`b` a symbol of order $`m` with values in the continuous $`\mathbb{C}`-linear maps
+from $`V` to $`W` that vanishes for positions outside a compact set. Their composition symbol
+$`a \# b` ({name}`TauCeti.Symbol.sharp`), whose quantization is
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b)`, has the asymptotic expansion
 
-`a # b ∼ ∑_α (1 / α!) ∂_ξ^α a · D_x^α b`, with `D_x = -i ∂_x`,
+$`a \# b \sim \sum_\alpha \frac{1}{\alpha!} \partial_\xi^\alpha a \cdot D_x^\alpha b`, with
+$`D_x = -i \partial_x`,
 
-meaning that after removing the terms with `|α| < N` the remainder is a symbol of order
-`m' + m - N`. The terms are defined in
-`TauCeti.Analysis.Pseudodifferential.Composition.SharpTerm`. This file constructs the remainder
-and proves its order estimate.
+meaning that after removing the terms with $`|\alpha| < N` the remainder is a symbol of order
+$`m' + m - N`. The terms are defined in
+{module}`TauCeti.Analysis.Pseudodifferential.Composition.SharpTerm`. This file constructs the
+remainder and proves its order estimate.
 
 ## Main results
 
-* `TauCeti.Symbol.sharpRemainder a b hb N`: the remainder `a # b - ∑_{k < N} sharpTerm a b k`, a
-  symbol of order `m' + m - N`.
-* `TauCeti.Symbol.sharp_eq_sum_sharpTerm_add_sharpRemainder`: **the composition expansion**
-  `a # b = ∑_{k < N} sharpTerm a b k + sharpRemainder a b hb N`, for every `N`.
-* `TauCeti.Symbol.sharp_eq_comp_add_sharpRemainder_one`: in particular `a # b` agrees with the
-  pointwise composition `a ∘ b` up to a symbol of order `m' + m - 1`.
-* `TauCeti.Symbol.exists_seminorm_sharpRemainder_le`: **seminorm estimates for the remainder**.
-  Every seminorm of order `m' + m - N` of `sharpRemainder a b hb N` on a compact set `L` is at most
-  a constant times a finite sum of seminorms of `a` on `L` times a finite sum of seminorms of `b` on
-  `K`, for all `b` vanishing outside a compact set `K`. So the remainder depends continuously on
-  the two symbols in the class of order `m' + m - N`
-  (`TauCeti.Analysis.Pseudodifferential.Composition.Continuity`). It satisfies the Leibniz rules
-  (`TauCeti.Symbol.spatialDeriv_sharpRemainder`,
-  `TauCeti.Symbol.coefficient_frequencyDeriv_sharpRemainder`) and is bilinear
-  (`TauCeti.Symbol.add_sharpRemainder`, `TauCeti.Symbol.sharpRemainder_add` and their
-  companions). For a family of symbols `a i` with uniformly bounded seminorms the remainders are
-  bounded uniformly in `i` (`TauCeti.Symbol.bddAbove_seminorm_sharpRemainder`). Its coefficients
-  only depend on those of the two symbols (`TauCeti.Symbol.coefficient_sharpRemainder_congr`).
-* `TauCeti.Symbol.sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero`: **exact composition**. If
-  `a(x, ξ)` is a polynomial of degree less than `N` in `ξ`, in the sense that its frequency
-  derivatives of order `N` vanish, as for the symbol of a differential operator, then
-  `a # b = ∑_{k < N} sharpTerm a b k` with no remainder
-  (`TauCeti.Symbol.sharpRemainder_eq_zero_of_mixedDeriv_nil_eq_zero`). The coefficient identity is
-  `TauCeti.Symbol.coefficient_sharp_eq_sum_of_mixedDeriv_eq_zero`.
-* `TauCeti.Symbol.IsUniform.sharpRemainder`: if the estimates for `a` are uniform in the position
-  and `b` has compact spatial support, then the estimates for every remainder are uniform in the
-  position.
-  `TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_sharpRemainder_le` makes the remainder estimates
-  uniform over a family of right factors whose composition integrals are uniformly bounded; this
-  is what the composition of uniform symbols without compact spatial support uses
-  (`TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq`).
-* `TauCeti.Symbol.isSmoothing_sharp_sub_comp_of_eventuallyEq`: if at every large frequency `ξ`
-  and every position `x`, `a(x, ·)` is constant near `ξ` or `b(·, ξ)` is constant near `x`, then
-  `a # b` and `a ∘ b` differ by a smoothing symbol. In particular
-  (`TauCeti.Symbol.isSmoothing_sharp_sub_comp`) this holds if `a` vanishes outside `K` and `b`
-  does not depend on the position near `K`.
-* `TauCeti.Symbol.isAsymptoticSum_sharp`: `a # b ∼ ∑ₖ sharpTerm a b k` as an asymptotic sum
-  (`TauCeti.Symbol.IsAsymptoticSum`), so the terms determine `a # b` modulo smoothing symbols.
-* `TauCeti.Symbol.coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder`: if the smooth
-  functions `ψ` and `χ` have disjoint supports (and the multiplication symbol of `χ` has compact
-  spatial support), every term of the expansion of `(ψ a) # χ` vanishes, so `(ψ a) # χ` is the
-  remainder `R_N(ψ a, χ)` after `N` terms, for every `N`.
-* `TauCeti.Symbol.exists_coefficient_eq_sharp_sub_sharp`: if `a` and `b` both have compact
-  spatial support and their values commute pointwise, for instance for scalar symbols, the
-  commutator symbol `a # b - b # a` has order `m' + m - 1`.
-* `TauCeti.Symbol.exists_coefficient_eq_sharp_sub_sharp_sub_commutator`: **the commutator
-  expansion**. In general `a # b - b # a` is
-  `[a, b] - i ∑ⱼ (∂_{ξⱼ} a ∘ ∂_{xⱼ} b - ∂_{ξⱼ} b ∘ ∂_{xⱼ} a)` up to a symbol of order
-  `m' + m - 2`, where `[a, b]` is the pointwise commutator.
-* `TauCeti.Symbol.poissonBracket`: the Poisson bracket
-  `{a, b} = ∑ⱼ (∂_{ξⱼ} a ∘ ∂_{xⱼ} b - ∂_{xⱼ} a ∘ ∂_{ξⱼ} b)` of symbols of orders `m'` and `m` has
-  order `m' + m - 1`.
-* `TauCeti.Symbol.exists_coefficient_eq_sharp_sub_sharp_add_poissonBracket`: if every value of `a`
-  commutes with every value of `b`, for instance if one of them is scalar, then
-  `a # b - b # a = -i {a, b}` up to a symbol of order `m' + m - 2`, where
-  `{a, b} = ∑ⱼ (∂_{ξⱼ} a ∘ ∂_{xⱼ} b - ∂_{xⱼ} a ∘ ∂_{ξⱼ} b)` is the Poisson bracket.
-* `TauCeti.ClassicalSymbol.exists_sharp_sub_cutoffSymbol_principal_comp`: **the principal symbol
-  of a composition**. For classical `a` and `b`, the symbol `a # b` differs from the cut-off
-  composition `χ(ξ) (σ(a) ∘ σ(b))` of the principal symbols by a symbol of order `m' + m - 1`.
+* $`\operatorname{sharpRemainder}(a, b, \mathit{hb}, N)`: the remainder
+  $`a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)`, a symbol of order $`m' + m - N`.
+* {forward}`TauCeti.Symbol.sharp_eq_sum_sharpTerm_add_sharpRemainder`: *the composition expansion*
+  $`a \# b = \sum_{k < N} \operatorname{sharpTerm}(a, b, k) + \operatorname{sharpRemainder}(a, b, \mathit{hb}, N)`,
+  for every $`N`.
+* {forward}`TauCeti.Symbol.sharp_eq_comp_add_sharpRemainder_one`: in particular $`a \# b` agrees
+  with the pointwise composition $`a \circ b` up to a symbol of order $`m' + m - 1`.
+* {forward}`TauCeti.Symbol.exists_seminorm_sharpRemainder_le`: *seminorm estimates for the
+  remainder*. Every seminorm of order $`m' + m - N` of
+  $`\operatorname{sharpRemainder}(a, b, \mathit{hb}, N)` on a compact set $`L` is at most a constant
+  times a finite sum of seminorms of $`a` on $`L` times a finite sum of seminorms of $`b` on $`K`,
+  for all $`b` vanishing outside a compact set $`K`. So the remainder depends continuously on the
+  two symbols in the class of order $`m' + m - N`
+  ({module -checked}`TauCeti.Analysis.Pseudodifferential.Composition.Continuity`). It satisfies the
+  Leibniz rules ({forward}`TauCeti.Symbol.spatialDeriv_sharpRemainder`,
+  {forward}`TauCeti.Symbol.coefficient_frequencyDeriv_sharpRemainder`) and is bilinear
+  ({forward}`TauCeti.Symbol.add_sharpRemainder`, {forward}`TauCeti.Symbol.sharpRemainder_add` and
+  their companions). For a family of symbols $`a(i)` with uniformly bounded seminorms the remainders
+  are bounded uniformly in $`i` ({forward}`TauCeti.Symbol.bddAbove_seminorm_sharpRemainder`). Its
+  coefficients only depend on those of the two symbols
+  ({forward}`TauCeti.Symbol.coefficient_sharpRemainder_congr`).
+* {forward}`TauCeti.Symbol.sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero`: *exact composition*.
+  If $`a(x, \xi)` is a polynomial of degree less than $`N` in $`\xi`, in the sense that its
+  frequency derivatives of order $`N` vanish, as for the symbol of a differential operator, then
+  $`a \# b = \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` with no remainder
+  ({forward}`TauCeti.Symbol.sharpRemainder_eq_zero_of_mixedDeriv_nil_eq_zero`). The coefficient
+  identity is {forward}`TauCeti.Symbol.coefficient_sharp_eq_sum_of_mixedDeriv_eq_zero`.
+* {forward}`TauCeti.Symbol.IsUniform.sharpRemainder`: if the estimates for $`a` are uniform in the
+  position and $`b` has compact spatial support, then the estimates for every remainder are uniform
+  in the position. {forward}`TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_sharpRemainder_le`
+  makes the remainder estimates uniform over a family of right factors whose composition integrals
+  are uniformly bounded; this is what the composition of uniform symbols without compact spatial
+  support uses
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Basic")}`TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq`).
+* {forward}`TauCeti.Symbol.isSmoothing_sharp_sub_comp_of_eventuallyEq`: if at every large frequency
+  $`\xi` and every position $`x`, $`a(x, \cdot)` is constant near $`\xi` or $`b(\cdot, \xi)` is
+  constant near $`x`, then $`a \# b` and $`a \circ b` differ by a smoothing symbol. In particular
+  ({forward}`TauCeti.Symbol.isSmoothing_sharp_sub_comp`) this holds if $`a` vanishes outside $`K`
+  and $`b` does not depend on the position near $`K`.
+* {forward}`TauCeti.Symbol.isAsymptoticSum_sharp`:
+  $`a \# b \sim \sum_k \operatorname{sharpTerm}(a, b, k)` as an asymptotic sum
+  ({name}`TauCeti.Symbol.IsAsymptoticSum`), so the terms determine $`a \# b` modulo smoothing
+  symbols.
+* {forward}`TauCeti.Symbol.coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder`: if the smooth
+  functions $`\psi` and $`\chi` have disjoint supports (and the multiplication symbol of $`\chi` has
+  compact spatial support), every term of the expansion of $`(\psi a) \# \chi` vanishes, so
+  $`(\psi a) \# \chi` is the remainder $`R_N(\psi a, \chi)` after $`N` terms, for every $`N`.
+* {forward}`TauCeti.Symbol.exists_coefficient_eq_sharp_sub_sharp`: if $`a` and $`b` both have
+  compact spatial support and their values commute pointwise, for instance for scalar symbols, the
+  commutator symbol $`a \# b - b \# a` has order $`m' + m - 1`.
+* {forward}`TauCeti.Symbol.exists_coefficient_eq_sharp_sub_sharp_sub_commutator`: *the commutator
+  expansion*. In general $`a \# b - b \# a` is
+  $`[a, b] - i \sum_j (\partial_{\xi_j} a \circ \partial_{x_j} b - \partial_{\xi_j} b \circ \partial_{x_j} a)`
+  up to a symbol of order $`m' + m - 2`, where $`[a, b]` is the pointwise commutator.
+* {forward}`TauCeti.Symbol.poissonBracket`: the Poisson bracket
+  $`\{a, b\} = \sum_j (\partial_{\xi_j} a \circ \partial_{x_j} b - \partial_{x_j} a \circ \partial_{\xi_j} b)`
+  of symbols of orders $`m'` and $`m` has order $`m' + m - 1`.
+* {forward}`TauCeti.Symbol.exists_coefficient_eq_sharp_sub_sharp_add_poissonBracket`: if every value
+  of $`a` commutes with every value of $`b`, for instance if one of them is scalar, then
+  $`a \# b - b \# a = -i \{a, b\}` up to a symbol of order $`m' + m - 2`, where
+  $`\{a, b\} = \sum_j (\partial_{\xi_j} a \circ \partial_{x_j} b - \partial_{x_j} a \circ \partial_{\xi_j} b)`
+  is the Poisson bracket.
+* {forward}`TauCeti.ClassicalSymbol.exists_sharp_sub_cutoffSymbol_principal_comp`: *the principal
+  symbol of a composition*. For classical $`a` and $`b`, the symbol $`a \# b` differs from the
+  cut-off composition $`\chi(\xi) (\sigma(a) \circ \sigma(b))` of the principal symbols by a symbol
+  of order $`m' + m - 1`.
 
-The spaces `W` and `U` are complete: `U` for the Bochner integral defining `a # b`, which is zero
-by convention otherwise, and `W` for the Fourier inversion of `b̂` that identifies the `t = 0`
-member of the interpolating family below with `a ∘ b`.
+The spaces $`W` and $`U` are complete: $`U` for the Bochner integral defining $`a \# b`, which is
+zero by convention otherwise, and $`W` for the Fourier inversion of $`\hat{b}` that identifies the
+$`t = 0` member of the interpolating family below with $`a \circ b`.
 
 ## Proof outline
 
 Interpolate between the pointwise composition and the composition symbol by the family
 
-`(a #_t b)(x, ξ) = ∫ exp(2πi ⟪η, x⟫) a(x, ξ + 2π t η) ∘ b̂(η, ξ) dη`, `t ∈ [0, 1]`,
+$`(a \#_t b)(x, \xi) = \int \exp(2\pi i \langle \eta, x \rangle) a(x, \xi + 2\pi t \eta) \circ \hat{b}(\eta, \xi) \, d\eta`,
+$`t \in [0, 1]`,
 
-so that `a #_1 b = a # b`, and `a #_0 b = a ∘ b` by Fourier inversion. Differentiating under the
-integral sign, and using `2π ηⱼ b̂ = -i (∂_{xⱼ} b)^`,
-`d/dt (a #_t b) = -i ∑ⱼ (∂_{ξⱼ} a) #_t (∂_{xⱼ} b)`. The recursion defining `sharpTerm` is the
-matching identity for the polynomial `∑_{k < N} t^k sharpTerm a b k`. So the derivative of the
-remainder `a #_t b - ∑_{k < N + 1} t^k sharpTerm a b k` is `-i` times the sum over `j` of the
-remainders with `N` terms of `(∂_{ξⱼ} a, ∂_{xⱼ} b)`, and this remainder vanishes at `t = 0`.
-When the frequency derivatives of `a` of order `N` vanish, the same recursion shows that the
-remainder with `N` terms vanishes identically, so the expansion is then exact.
-By induction on `N` and the mean value inequality on `[0, 1]`, the remainder is bounded by
-`C ⟨ξ⟩ ^ (m' + m - N)`, locally uniformly in the position, and uniformly if the estimates of `a`
-are: each step lowers the order of `a` by one. The base case is the bound
-`‖a #_t b‖ ≤ C ⟨ξ⟩ ^ (m' + m)`, uniform for `|t| ≤ 2` by Peetre's inequality and the rapid decay
-of `b̂` (`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_integral_sharpIntegrand_le`, for the
-integrand `TauCeti.Symbol.sharpIntegrand a b (2πt)` of `a #_t b`). The induction only uses this
-base bound, so a base bound uniform over a family of right factors `b` gives remainder estimates
-uniform over the family.
+so that $`a \#_1 b = a \# b`, and $`a \#_0 b = a \circ b` by Fourier inversion. Differentiating
+under the integral sign, and using $`2\pi \eta_j \hat{b} = -i (\partial_{x_j} b)^{\wedge}`,
+$`\frac{d}{dt} (a \#_t b) = -i \sum_j (\partial_{\xi_j} a) \#_t (\partial_{x_j} b)`. The recursion
+defining {name}`TauCeti.Symbol.sharpTerm` is the matching identity for the polynomial
+$`\sum_{k < N} t^k \operatorname{sharpTerm}(a, b, k)`. So the derivative of the remainder
+$`a \#_t b - \sum_{k < N + 1} t^k \operatorname{sharpTerm}(a, b, k)` is $`-i` times the sum over
+$`j` of the remainders with $`N` terms of $`(\partial_{\xi_j} a, \partial_{x_j} b)`, and this
+remainder vanishes at $`t = 0`. When the frequency derivatives of $`a` of order $`N` vanish, the
+same recursion shows that the remainder with $`N` terms vanishes identically, so the expansion is
+then exact. By induction on $`N` and the mean value inequality on $`[0, 1]`, the remainder is
+bounded by $`C \langle\xi\rangle^{m' + m - N}`, locally uniformly in the position, and uniformly if
+the estimates of $`a` are: each step lowers the order of $`a` by one. The base case is the bound
+$`\|a \#_t b\| \le C \langle\xi\rangle^{m' + m}`, uniform for $`|t| \le 2` by Peetre's inequality
+and the rapid decay of $`\hat{b}`
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_integral_sharpIntegrand_le`, for the
+integrand $`\operatorname{sharpIntegrand}(a, b, 2\pi t)` of $`a \#_t b`). The induction only uses
+this base bound, so a base bound uniform over a family of right factors $`b` gives remainder
+estimates uniform over the family.
 
-The derivative estimates follow from the Leibniz rules, which hold for `a # b` and for each
-`sharpTerm`: a position or frequency derivative of the remainder is the sum of the remainders
-with the derivative on `a` or on `b`, and a frequency derivative lowers the order of one factor.
-An induction on the number of derivatives then gives every symbol estimate of order
-`m' + m - N` (`TauCeti.Symbol.exists_norm_mixedDeriv_le_of_leibniz`).
-Tracking the constants through the same induction, starting from the bound of the integrals of
-the shifted integrand by seminorms of `a` and `b`
-(`TauCeti.Symbol.exists_norm_integral_sharpIntegrand_le_seminorm`), makes the constant of the
-remainder estimate a product of finite sums of seminorms of `a` and of `b`, and
-`TauCeti.Symbol.exists_seminorm_le_of_leibniz` carries this through the derivatives.
+The derivative estimates follow from the Leibniz rules, which hold for $`a \# b` and for each
+{name}`TauCeti.Symbol.sharpTerm`: a position or frequency derivative of the remainder is the sum of
+the remainders with the derivative on $`a` or on $`b`, and a frequency derivative lowers the order
+of one factor. An induction on the number of derivatives then gives every symbol estimate of order
+$`m' + m - N` ({name}`TauCeti.Symbol.exists_norm_mixedDeriv_le_of_leibniz`). Tracking the constants
+through the same induction, starting from the bound of the integrals of the shifted integrand by
+seminorms of $`a` and $`b` ({name}`TauCeti.Symbol.exists_norm_integral_sharpIntegrand_le_seminorm`),
+makes the constant of the remainder estimate a product of finite sums of seminorms of $`a` and of
+$`b`, and {name}`TauCeti.Symbol.exists_seminorm_le_of_leibniz` carries this through the derivatives.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.8.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (2.5)–(2.7).
 -/
 
@@ -153,29 +167,31 @@ namespace Symbol
 variable {n : ℕ} {m m' : ℝ} {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedAddCommGroup U] [NormedSpace ℂ U]
 
-/-! ### The interpolating family `a #_t b` -/
+/-! ### The interpolating family $`a \#_t b` -/
 
 section Scaled
 
 variable {a : Symbol n W U m'} {b : Symbol n V W m}
 
 variable (a b) in
-/-- The family `(a #_t b)(x, ξ) = ∫ exp(2πi ⟪η, x⟫) a(x, ξ + 2π t η) ∘ b̂(η, ξ) dη` interpolating
-between the pointwise composition (`t = 0`) and the composition symbol (`t = 1`). -/
+/-- The family
+$`(a \#_t b)(x, \xi) = \int \exp(2\pi i \langle \eta, x \rangle) a(x, \xi + 2\pi t \eta) \circ \hat{b}(\eta, \xi) \, d\eta`
+interpolating between the pointwise composition ($`t = 0`) and the composition symbol ($`t = 1`). -/
 private def scaledSharp (t : ℝ) (x ξ : CoordinateSpace n) : V →L[ℂ] U :=
   ∫ η, sharpIntegrand a b (t * (2 * π)) (x, ξ) η
 
-/-- The frequency shifts `2π t η` of the family with `|t| ≤ 2` are at most `4π ‖η‖`. -/
+/-- The frequency shifts $`2\pi t \eta` of the family with $`|t| \le 2` are at most
+$`4\pi \|\eta\|`. -/
 private theorem abs_mul_two_pi_le {t : ℝ} (ht : |t| ≤ 2) : |t * (2 * π)| ≤ 4 * π := by
   rw [abs_mul, abs_of_pos Real.two_pi_pos]
   nlinarith [Real.pi_pos]
 
-/-- At `t = 1` the family is the composition symbol. -/
+/-- At $`t = 1` the family is the composition symbol. -/
 private theorem scaledSharp_one (hb : b.HasCompactSpatialSupport) (x ξ : CoordinateSpace n) :
     scaledSharp a b 1 x ξ = (a.sharp b hb).coefficient (x, ξ) := by
   simp only [scaledSharp, sharpIntegrand_apply, one_mul, coefficient_sharp]
 
-/-- At `t = 0` the family is the pointwise composition, by Fourier inversion. -/
+/-- At $`t = 0` the family is the pointwise composition, by Fourier inversion. -/
 private theorem scaledSharp_zero [CompleteSpace W] [CompleteSpace U]
     (hb : b.HasCompactSpatialSupport) (x ξ : CoordinateSpace n) :
     scaledSharp a b 0 x ξ = (a.coefficient (x, ξ)).comp (b.coefficient (x, ξ)) := by
@@ -201,8 +217,9 @@ private theorem scaledSharp_zero [CompleteSpace W] [CompleteSpace U]
         simp only [Circle.smul_def]
     _ = _ := by rw [hinv]
 
-/-- **Differentiation in the parameter** of the integrand: since `2π ηⱼ b̂ = -i (∂_{xⱼ} b)^`,
-`d/dt` of the integrand of `a #_t b` is `-i ∑ⱼ` the integrand of `(∂_{ξⱼ} a) #_t (∂_{xⱼ} b)`. -/
+/-- *Differentiation in the parameter* of the integrand: since
+$`2\pi \eta_j \hat{b} = -i (\partial_{x_j} b)^{\wedge}`, $`\frac{d}{dt}` of the integrand of
+$`a \#_t b` is $`-i \sum_j` the integrand of $`(\partial_{\xi_j} a) \#_t (\partial_{x_j} b)`. -/
 private theorem hasDerivAt_sharpIntegrand (hb : b.HasCompactSpatialSupport) (t : ℝ)
     (x ξ η : CoordinateSpace n) :
     HasDerivAt (fun t ↦ sharpIntegrand a b (t * (2 * π)) (x, ξ) η)
@@ -242,8 +259,8 @@ private theorem hasDerivAt_sharpIntegrand (hb : b.HasCompactSpatialSupport) (t :
   push_cast
   linear_combination (↑(𝐞 ⟪η, x⟫) * 2 * ↑π * ↑(η.ofLp j) : ℂ) * Complex.I_sq
 
-/-- **Differentiation in the parameter** under the integral sign:
-`d/dt (a #_t b) = -i ∑ⱼ (∂_{ξⱼ} a) #_t (∂_{xⱼ} b)`. -/
+/-- *Differentiation in the parameter* under the integral sign:
+$`\frac{d}{dt} (a \#_t b) = -i \sum_j (\partial_{\xi_j} a) \#_t (\partial_{x_j} b)`. -/
 private theorem hasDerivAt_scaledSharp (hb : b.HasCompactSpatialSupport) {t₀ : ℝ} (ht₀ : |t₀| ≤ 1)
     (x ξ : CoordinateSpace n) :
     HasDerivAt (fun t ↦ scaledSharp a b t x ξ)
@@ -301,8 +318,8 @@ section Remainder
 variable {a : Symbol n W U m'} {b : Symbol n V W m}
 
 variable (a b) in
-/-- The remainder `a #_t b - ∑_{k < N} t^k sharpTerm a b k` of the expansion along the
-interpolating family. -/
+/-- The remainder $`a \#_t b - \sum_{k < N} t^k \operatorname{sharpTerm}(a, b, k)` of the expansion
+along the interpolating family. -/
 private def remainderAt (N : ℕ) (t : ℝ) (x ξ : CoordinateSpace n) : V →L[ℂ] U :=
   scaledSharp a b t x ξ - ∑ k ∈ range N, t ^ k • (a.sharpTerm b k).coefficient (x, ξ)
 
@@ -311,8 +328,8 @@ private theorem remainderAt_zero_eq_integral (t : ℝ) (x ξ : CoordinateSpace n
     remainderAt a b 0 t x ξ = ∫ η, sharpIntegrand a b (t * (2 * π)) (x, ξ) η := by
   simp [remainderAt, scaledSharp]
 
-/-- The derivative of the polynomial part `∑_{k < N + 1} t^k sharpTerm a b k` is given by the
-recursion defining `sharpTerm`. -/
+/-- The derivative of the polynomial part $`\sum_{k < N + 1} t^k \operatorname{sharpTerm}(a, b, k)`
+is given by the recursion defining {name}`sharpTerm`. -/
 private theorem hasDerivAt_sum_pow_smul_sharpTerm (N : ℕ) (a : Symbol n W U m')
     (b : Symbol n V W m) (x ξ : CoordinateSpace n) (t : ℝ) :
     HasDerivAt (fun t : ℝ ↦ ∑ k ∈ range (N + 1), t ^ k • (a.sharpTerm b k).coefficient (x, ξ))
@@ -331,8 +348,8 @@ private theorem hasDerivAt_sum_pow_smul_sharpTerm (N : ℕ) (a : Symbol n W U m'
   push_cast
   field_simp
 
-/-- The derivative in `t` of the remainder with `N + 1` terms is `-i ∑ⱼ` the remainders with `N`
-terms of `(∂_{ξⱼ} a, ∂_{xⱼ} b)`. -/
+/-- The derivative in {lean}`t` of the remainder with $`N + 1` terms is $`-i \sum_j` the remainders
+with {lean}`N` terms of $`(\partial_{\xi_j} a, \partial_{x_j} b)`. -/
 private theorem hasDerivAt_remainderAt (hb : b.HasCompactSpatialSupport) (N : ℕ) {t : ℝ}
     (ht : |t| ≤ 1) (x ξ : CoordinateSpace n) :
     HasDerivAt (fun t ↦ remainderAt a b (N + 1) t x ξ)
@@ -342,16 +359,17 @@ private theorem hasDerivAt_remainderAt (hb : b.HasCompactSpatialSupport) (N : �
   simp only [remainderAt, smul_sub, Finset.smul_sum, Finset.sum_sub_distrib, smul_comm (t ^ _)]
   rw [Finset.sum_comm]
 
-/-- The remainder vanishes at `t = 0`. -/
+/-- The remainder vanishes at $`t = 0`. -/
 private theorem remainderAt_zero [CompleteSpace W] [CompleteSpace U]
     (hb : b.HasCompactSpatialSupport) (N : ℕ) (x ξ : CoordinateSpace n) :
     remainderAt a b (N + 1) 0 x ξ = 0 := by
   rw [remainderAt, scaledSharp_zero hb, Finset.sum_range_succ']
   simp
 
-/-- The inductive step of the remainder estimates: a bound `D j` for the remainders with `N` terms
-of `(∂_{ξⱼ} a, ∂_{xⱼ} b)` along `t ∈ [0, 1]` gives the bound `∑ⱼ D j` for the remainder with
-`N + 1` terms, by the mean value inequality, since it vanishes at `t = 0`. -/
+/-- The inductive step of the remainder estimates: a bound $`D(j)` for the remainders with {lean}`N`
+terms of $`(\partial_{\xi_j} a, \partial_{x_j} b)` along $`t \in [0, 1]` gives the bound
+$`\sum_j D(j)` for the remainder with $`N + 1` terms, by the mean value inequality, since it
+vanishes at $`t = 0`. -/
 private theorem norm_remainderAt_succ_le [CompleteSpace W] [CompleteSpace U]
     (hb : b.HasCompactSpatialSupport) {N : ℕ} {x ξ : CoordinateSpace n} {D : Fin n → ℝ}
     (hD : ∀ j, ∀ σ ∈ Set.Icc (0 : ℝ) 1,
@@ -373,12 +391,15 @@ private theorem norm_remainderAt_succ_le [CompleteSpace W] [CompleteSpace U]
     Finset.sum_nonneg fun j _ ↦ (norm_nonneg _).trans (hD j 0 ⟨le_rfl, zero_le_one⟩)
   exact hmv.trans (mul_le_of_le_one_right hD0 hτ.2)
 
-/-- **The remainder estimate.** `‖a #_t b - ∑_{k < N} t^k sharpTerm a b k‖ ≤ C ⟨ξ⟩ ^ (m' + m - N)`,
-uniformly for `t ∈ [0, 1]`, positions in a set `K` and the members `b i` of a family of symbols
-with compact spatial support, provided `‖∫ sharpIntegrand a (b i) s (x, ξ) η dη‖ ≤ C ⟨ξ⟩ ^ (m' + m)`
-for `|s| ≤ 4π`, uniformly in the same way, for every symbol `a` satisfying a predicate `P` and
-every family `b` satisfying a predicate `Q`. Here `P` is stable under frequency derivatives and
-`Q` under position derivatives: each step of the induction moves one derivative onto each factor.
+/-- *The remainder estimate.*
+$`\|a \#_t b - \sum_{k < N} t^k \operatorname{sharpTerm}(a, b, k)\| \le C \langle\xi\rangle^{m' + m - N}`,
+uniformly for $`t \in [0, 1]`, positions in a set {lean}`K` and the members $`b(i)` of a family of
+symbols with compact spatial support, provided
+$`\left\|\int \operatorname{sharpIntegrand}(a, b(i), s, (x, \xi), \eta) \, d\eta\right\| \le C \langle\xi\rangle^{m' + m}`
+for $`|s| \le 4\pi`, uniformly in the same way, for every symbol {lean}`a` satisfying a predicate
+{lean}`P` and every family {lean}`b` satisfying a predicate {lean}`Q`. Here {lean}`P` is stable
+under frequency derivatives and {lean}`Q` under position derivatives: each step of the induction
+moves one derivative onto each factor.
 -/
 private theorem exists_norm_remainderAt_le [CompleteSpace W] [CompleteSpace U] {ι : Type*}
     (P : ∀ {m' : ℝ}, Symbol n W U m' → Prop)
@@ -415,9 +436,10 @@ private theorem exists_norm_remainderAt_le [CompleteSpace W] [CompleteSpace U] {
     exact norm_remainderAt_succ_le (hQ hb i)
       (fun j σ hσ ↦ (hC j i σ hσ x hx ξ).trans_eq (congrArg _ hw)) ht
 
-/-- If every frequency derivative of `a` along a word of length `N` vanishes, the remainder after
-`N` terms vanishes along the whole family `a #_t b`, `t ∈ [0, 1]`: its derivative in `t` is a
-sum of remainders after `N - 1` terms of frequency derivatives of `a`, and it vanishes at `0`. -/
+/-- If every frequency derivative of {lean}`a` along a word of length {lean}`N` vanishes, the
+remainder after {lean}`N` terms vanishes along the whole family $`a \#_t b`, $`t \in [0, 1]`: its
+derivative in {lean}`t` is a sum of remainders after $`N - 1` terms of frequency derivatives of
+{lean}`a`, and it vanishes at $`0`. -/
 private theorem remainderAt_eq_zero [CompleteSpace W] [CompleteSpace U] (N : ℕ) :
     ∀ {m m' : ℝ} {a : Symbol n W U m'}, (∀ β : List (Fin n), β.length = N →
       ∀ x ξ, mixedDeriv [] β a.coefficient x ξ = 0) → ∀ {b : Symbol n V W m},
@@ -450,7 +472,8 @@ section Symbol
 variable {a : Symbol n W U m'} {b : Symbol n V W m}
 
 variable (a) in
-/-- The remainder `a # b - ∑_{k < N} sharpTerm a b k`, as a symbol of order `m' + m`. -/
+/-- The remainder $`a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)`, as a symbol of order
+$`m' + m`. -/
 private def remainderSymbol (hb : b.HasCompactSpatialSupport) (N : ℕ) : Symbol n V U (m' + m) :=
   a.sharp b hb - ∑ k ∈ range N, inclusion (sub_le_self _ (Nat.cast_nonneg k)) (a.sharpTerm b k)
 
@@ -495,8 +518,9 @@ variable {ι : Type*} (P : ∀ {m' : ℝ}, Symbol n W U m' → Prop)
       ‖∫ η, sharpIntegrand a (c i) s (x, ξ) η‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ ((m' + m) / 2))
 
 include hPfrequency hQspatial hPQ in
-/-- The remainders for the members of a family `c` are bounded by `C ⟨ξ⟩ ^ (m' + m - N)` for
-positions in `K`, uniformly in the family, under the hypotheses of `exists_norm_remainderAt_le`. -/
+/-- The remainders for the members of a family {lean}`c` are bounded by
+$`C \langle\xi\rangle^{m' + m - N}` for positions in {lean}`K`, uniformly in the family, under the
+hypotheses of {name}`exists_norm_remainderAt_le`. -/
 private theorem exists_norm_coefficient_remainderSymbol_le [CompleteSpace W] [CompleteSpace U]
     (ha : P a) {c : ι → Symbol n V W m} (hc : Q c) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ i, ∀ x ∈ K, ∀ ξ, ‖(remainderSymbol a (hQ hc i) N).coefficient (x, ξ)‖ ≤
@@ -506,7 +530,7 @@ private theorem exists_norm_coefficient_remainderSymbol_le [CompleteSpace W] [Co
   simpa [coefficient_remainderSymbol] using hC i 1 ⟨zero_le_one, le_rfl⟩ x hx ξ
 
 include hPspatial hPfrequency hQspatial hQfrequency hPQ in
-/-- The symbol estimates of order `m' + m - N` for the remainders, uniformly in the family, from
+/-- The symbol estimates of order $`m' + m - N` for the remainders, uniformly in the family, from
 the Leibniz rules: each derivative falls on one of the two symbols, and a frequency derivative
 lowers the order of that symbol by one. -/
 private theorem exists_bound_remainderSymbol [CompleteSpace W] [CompleteSpace U]
@@ -527,9 +551,9 @@ private theorem exists_bound_remainderSymbol [CompleteSpace W] [CompleteSpace U]
 
 end Bounds
 
-/-- For a single symbol `b` with compact spatial support, the integrals of the shifted
-composition integrand satisfy the bound required by `exists_bound_remainderSymbol`, for the unit
-family `fun _ ↦ b`. -/
+/-- For a single symbol $`b` with compact spatial support, the integrals of the shifted composition
+integrand satisfy the bound required by {name}`exists_bound_remainderSymbol`, for the unit family
+{forward_lean}`fun _ ↦ b`. -/
 private theorem exists_norm_integral_sharpIntegrand_le_unit {K : Set (CoordinateSpace n)}
     (ha : ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ‖a.coefficient (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m' / 2))
     {c : Unit → Symbol n V W m} (hc : (c ()).HasCompactSpatialSupport) :
@@ -541,8 +565,9 @@ private theorem exists_norm_integral_sharpIntegrand_le_unit {K : Set (Coordinate
 variable [CompleteSpace W] [CompleteSpace U]
 
 variable (a b) in
-/-- The remainder `a # b - ∑_{k < N} sharpTerm a b k` of the composition expansion after `N`
-terms, a symbol of order `m' + m - N` (`sharp_eq_sum_sharpTerm_add_sharpRemainder`). -/
+/-- The remainder $`a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` of the composition
+expansion after {lean}`N` terms, a symbol of order $`m' + m - N`
+({forward}`sharp_eq_sum_sharpTerm_add_sharpRemainder`). -/
 def sharpRemainder (hb : b.HasCompactSpatialSupport) (N : ℕ) : Symbol n V U (m' + m - N) where
   coefficient := (remainderSymbol a hb N).coefficient
   contDiff_coefficient := (remainderSymbol a hb N).contDiff_coefficient
@@ -571,14 +596,14 @@ theorem coefficient_sharpRemainder_congr {μ μ' : ℝ} {a' : Symbol n W U μ'} 
     coefficient_sharpTerm, haa', hbb']
 
 /-- The coefficient of the remainder symbol is that of the private auxiliary symbol
-`remainderSymbol`, of order `m' + m`, through which it is constructed. -/
+{name}`remainderSymbol`, of order $`m' + m`, through which it is constructed. -/
 private theorem coefficient_sharpRemainder_eq_remainderSymbol (hb : b.HasCompactSpatialSupport)
     (N : ℕ) : (a.sharpRemainder b hb N).coefficient = (remainderSymbol a hb N).coefficient :=
   (rfl)
 
-/-- **The Leibniz rule for the remainder in the position.**
-`∂_{xⱼ} R_N(a, b) = R_N(∂_{xⱼ} a, b) + R_N(a, ∂_{xⱼ} b)` for the remainder
-`R_N(a, b) = a # b - ∑_{k < N} sharpTerm a b k`. -/
+/-- *The Leibniz rule for the remainder in the position.*
+$`\partial_{x_j} R_N(a, b) = R_N(\partial_{x_j} a, b) + R_N(a, \partial_{x_j} b)` for the remainder
+$`R_N(a, b) = a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)`. -/
 theorem spatialDeriv_sharpRemainder (hb : b.HasCompactSpatialSupport) (N : ℕ) (j : Fin n) :
     spatialDeriv j (a.sharpRemainder b hb N) = (spatialDeriv j a).sharpRemainder b hb N +
       a.sharpRemainder (spatialDeriv j b) (hb.spatialDeriv j) N := by
@@ -589,10 +614,11 @@ theorem spatialDeriv_sharpRemainder (hb : b.HasCompactSpatialSupport) (N : ℕ) 
   simp only [coefficient_spatialDeriv, coefficient_add, Pi.add_apply] at h ⊢
   simpa only [coefficient_sharpRemainder_eq_remainderSymbol] using h
 
-/-- **The Leibniz rule for the remainder in the frequency.**
-`∂_{ξⱼ} R_N(a, b) = R_N(∂_{ξⱼ} a, b) + R_N(a, ∂_{ξⱼ} b)` on coefficients, for the remainder
-`R_N(a, b) = a # b - ∑_{k < N} sharpTerm a b k`; the three symbols have the same order
-`m' + m - N - 1`, written differently. -/
+/-- *The Leibniz rule for the remainder in the frequency.*
+$`\partial_{\xi_j} R_N(a, b) = R_N(\partial_{\xi_j} a, b) + R_N(a, \partial_{\xi_j} b)` on
+coefficients, for the remainder
+$`R_N(a, b) = a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)`; the three symbols have the
+same order $`m' + m - N - 1`, written differently. -/
 theorem coefficient_frequencyDeriv_sharpRemainder (hb : b.HasCompactSpatialSupport) (N : ℕ)
     (j : Fin n) :
     (frequencyDeriv j (a.sharpRemainder b hb N)).coefficient =
@@ -662,8 +688,8 @@ theorem sharpRemainder_sub (a : Symbol n W U m') {b₁ b₂ : Symbol n V W m}
         rw [sharpRemainder_add a hb₁ (hb₂.smul (-1)), sharpRemainder_smul, neg_one_smul,
           ← sub_eq_add_neg]
 
-/-- The composition `(1 - r p) # b` is `b - r (p # b)`: the constant symbol `1` composes exactly
-(`coefficient_const_id_sharp`). -/
+/-- The composition $`(1 - r p) \# b` is $`b - r (p \# b)`: the constant symbol $`1` composes
+exactly ({name}`coefficient_const_id_sharp`). -/
 theorem coefficient_sharp_of_coefficient_eq_one_sub_smul {r : ℂ} {μ d : ℝ} {p : Symbol n W W d}
     {a : Symbol n W W μ} (ha : a.coefficient = fun q ↦ 1 - r • p.coefficient q)
     (hb : b.HasCompactSpatialSupport) (q : CoordinateSpace n × CoordinateSpace n) :
@@ -683,8 +709,10 @@ theorem coefficient_sharp_of_coefficient_eq_one_sub_smul {r : ℂ} {μ d : ℝ} 
 /-! #### Seminorm estimates for the remainder -/
 
 omit [CompleteSpace W] [CompleteSpace U] in
-/-- The base case of `exists_norm_remainderAt_le_seminorm`: the bound of the shifted integrals
-`a #_t b = ∫ sharpIntegrand a b (2πt) (x, ξ) η dη` by seminorms. -/
+/-- The base case of {forward}`TauCeti.Symbol.exists_norm_remainderAt_le_seminorm`: the bound of the
+shifted integrals
+$`a \#_t b = \int \operatorname{sharpIntegrand}(a, b, 2\pi t, (x, \xi), \eta) \, d\eta` by
+seminorms. -/
 private theorem exists_norm_remainderAt_zero_le_seminorm (K L : Compacts (CoordinateSpace n)) :
     ∃ (s t : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ (a : Symbol n W U m') (b : Symbol n V W m),
@@ -699,10 +727,11 @@ private theorem exists_norm_remainderAt_zero_le_seminorm (K L : Compacts (Coordi
   exact hC a b hbK _ (abs_mul_two_pi_le (abs_le.2 ⟨by linarith [hτ.1], by linarith [hτ.2]⟩))
     x hx ξ
 
-/-- The inductive step of `exists_norm_remainderAt_le_seminorm`: the derivative in `t` of the
-remainder with `N + 1` terms is `-i ∑ⱼ` the remainders with `N` terms of `(∂_{ξⱼ} a, ∂_{xⱼ} b)`, so
-a bound for those, with the seminorms of the derivatives rewritten as seminorms of `a` and `b`,
-gives one for it by the mean value inequality (`norm_remainderAt_succ_le`). -/
+/-- The inductive step of {forward}`TauCeti.Symbol.exists_norm_remainderAt_le_seminorm`: the
+derivative in $`t` of the remainder with $`N + 1` terms is $`-i \sum_j` the remainders with
+{lean}`N` terms of $`(\partial_{\xi_j} a, \partial_{x_j} b)`, so a bound for those, with the
+seminorms of the derivatives rewritten as seminorms of $`a` and $`b`, gives one for it by the mean
+value inequality ({name}`norm_remainderAt_succ_le`). -/
 private theorem exists_norm_remainderAt_succ_le_seminorm {K L : Compacts (CoordinateSpace n)}
     {N : ℕ} (ih : ∃ (s t : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ (a : Symbol n W U (m' - 1)) (b : Symbol n V W m) (hb : b.HasCompactSpatialSupport),
@@ -754,14 +783,14 @@ private theorem exists_norm_remainderAt_succ_le_seminorm {K L : Compacts (Coordi
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   ring
 
-/-- **The remainder estimate, bounded by seminorms.** For compact sets `K` and `L` of positions
-and every `N` there are finitely many seminorms and a constant `C` such that
-`‖a #_t b - ∑_{k < N} t^k sharpTerm a b k‖ ≤ C P(a) Q(b) ⟨ξ⟩ ^ (m' + m - N)` for `t ∈ [0, 1]` and
-positions in `L`, where `P(a)` is a sum of seminorms of `a` on `L` and `Q(b)` a sum of seminorms
-of `b` on `K`, for every `a` and every `b` vanishing at positions outside `K`. This is
-`exists_norm_remainderAt_le` with the constant made bilinear in seminorms of the two factors:
-each step of the induction moves a frequency derivative onto `a` and a position derivative onto
-`b`. -/
+/-- *The remainder estimate, bounded by seminorms.* For compact sets {lean}`K` and {lean}`L` of
+positions and every {lean}`N` there are finitely many seminorms and a constant $`C` such that
+$`\|a \#_t b - \sum_{k < N} t^k \operatorname{sharpTerm}(a, b, k)\| \le C P(a) Q(b) \langle\xi\rangle^{m' + m - N}`
+for $`t \in [0, 1]` and positions in {lean}`L`, where $`P(a)` is a sum of seminorms of $`a` on
+{lean}`L` and $`Q(b)` a sum of seminorms of $`b` on {lean}`K`, for every $`a` and every $`b`
+vanishing at positions outside {lean}`K`. This is {name}`exists_norm_remainderAt_le` with the
+constant made bilinear in seminorms of the two factors: each step of the induction moves a frequency
+derivative onto $`a` and a position derivative onto $`b`. -/
 private theorem exists_norm_remainderAt_le_seminorm (K L : Compacts (CoordinateSpace n)) (N : ℕ) :
     ∀ {m m' : ℝ}, ∃ (s t : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ (a : Symbol n W U m') (b : Symbol n V W m) (hb : b.HasCompactSpatialSupport),
@@ -776,17 +805,20 @@ private theorem exists_norm_remainderAt_le_seminorm (K L : Compacts (CoordinateS
     exact ⟨s, t, C, hC0, fun a b _ hbK ↦ hC a b hbK⟩
   | succ N ih => exact exists_norm_remainderAt_succ_le_seminorm ih
 
-/-- **Seminorm estimates for the remainder of the composition expansion.** For compact sets `K`
-and `L` of positions, words `α`, `β` of coordinate indices and every `N`, there are finitely many
-pairs of words and a constant `C` such that
+/-- *Seminorm estimates for the remainder of the composition expansion.* For compact sets {lean}`K`
+and {lean}`L` of positions, words {lean}`α`, {lean}`β` of coordinate indices and every {lean}`N`,
+there are finitely many pairs of words and a constant $`C` such that
 
-`p_{L,α,β}(R_N(a, b)) ≤ C (∑ᵢ p_{L,αᵢ,βᵢ}(a)) (∑ⱼ p_{K,γⱼ,δⱼ}(b))`
+$`p_{L,\alpha,\beta}(R_N(a, b)) \le C \left(\sum_i p_{L,\alpha_i,\beta_i}(a)\right) \left(\sum_j p_{K,\gamma_j,\delta_j}(b)\right)`
 
-for every symbol `a` of order `m'` and every symbol `b` of order `m` vanishing at positions outside
-`K`, where `R_N(a, b) = a # b - ∑_{k < N} sharpTerm a b k` is the remainder of the composition
-expansion and `p_{L,α,β}` its seminorm as a symbol of order `m' + m - N`. So the remainder is not
-only of order `m' + m - N` but depends continuously on `a` and `b` in that symbol class
-(`Continuous.symbol_sharpRemainder`). -/
+for every symbol $`a` of order {lean}`m'` and every symbol $`b` of order {lean}`m` vanishing at
+positions outside {lean}`K`, where
+$`R_N(a, b) = a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` is the remainder of the
+composition expansion and $`p_{L,\alpha,\beta}` its seminorm as a symbol of order $`m' + m - N`. So
+the remainder is not only of order $`m' + m - N` but depends continuously on $`a` and $`b` in that
+symbol class
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Continuity")}`Continuous.symbol_sharpRemainder`).
+-/
 theorem exists_seminorm_sharpRemainder_le (K L : Compacts (CoordinateSpace n)) (N : ℕ)
     (α β : List (Fin n)) :
     ∃ (s t : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
@@ -809,10 +841,11 @@ theorem exists_seminorm_sharpRemainder_le (K L : Compacts (CoordinateSpace n)) (
       simpa using hC a b hb hbK 1 ⟨zero_le_one, le_rfl⟩ x hx ξ)
     α β
 
-/-- **Uniform bounds for the remainder over a family.** If a family of symbols `a i` of order `m'`
-has every seminorm bounded uniformly in `i`, then for a fixed symbol `b` with compact spatial
-support the remainders `R_N(a i, b) = a i # b - ∑_{k < N} sharpTerm (a i) b k`, symbols of order
-`m' + m - N`, also have every seminorm bounded uniformly in `i`. -/
+/-- *Uniform bounds for the remainder over a family.* If a family of symbols $`a(i)` of order
+{lean}`m'` has every seminorm bounded uniformly in $`i`, then for a fixed symbol {lean}`b` with
+compact spatial support the remainders
+$`R_N(a(i), b) = a(i) \# b - \sum_{k < N} \operatorname{sharpTerm}(a(i), b, k)`, symbols of order
+$`m' + m - N`, also have every seminorm bounded uniformly in $`i`. -/
 theorem bddAbove_seminorm_sharpRemainder {ι : Type*} {a : ι → Symbol n W U m'}
     (ha : ∀ K α β, BddAbove (Set.range fun i ↦ Symbol.seminorm K α β (a i)))
     (hb : b.HasCompactSpatialSupport) (N : ℕ) (K : Compacts (CoordinateSpace n))
@@ -828,20 +861,21 @@ theorem bddAbove_seminorm_sharpRemainder {ι : Type*} {a : ι → Symbol n W U m
   gcongr with j
   exact hM j ⟨i, rfl⟩
 
-/-- **The asymptotic expansion of the composition symbol.** For every `N`,
-`a # b = ∑_{k < N} sharpTerm a b k + sharpRemainder a b hb N`, where `sharpTerm a b k` is the
-term `((-i)^k / k!) ∑_{|w| = k} ∂_ξ^w a ∘ ∂_x^w b` of order `m' + m - k` and the remainder is a
-symbol of order `m' + m - N`. -/
+/-- *The asymptotic expansion of the composition symbol.* For every {lean}`N`,
+$`a \# b = \sum_{k < N} \operatorname{sharpTerm}(a, b, k) + \operatorname{sharpRemainder}(a, b, \mathit{hb}, N)`,
+where $`\operatorname{sharpTerm}(a, b, k)` is the term
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} \partial_\xi^w a \circ \partial_x^w b` of order $`m' + m - k` and
+the remainder is a symbol of order $`m' + m - N`. -/
 theorem sharp_eq_sum_sharpTerm_add_sharpRemainder (hb : b.HasCompactSpatialSupport) (N : ℕ) :
     a.sharp b hb = ∑ k ∈ range N, inclusion (sub_le_self _ (Nat.cast_nonneg k)) (a.sharpTerm b k) +
       inclusion (sub_le_self _ (Nat.cast_nonneg N)) (a.sharpRemainder b hb N) := by
   ext1
   simp
 
-/-- **The composition expansion is exact for symbols polynomial in the frequency.** If every
-frequency derivative of `a` along a word of length `N` vanishes, for instance if `a` is the symbol
-of a differential operator of order less than `N`, then `a # b = ∑_{k < N} sharpTerm a b k`, with no
-remainder. -/
+/-- *The composition expansion is exact for symbols polynomial in the frequency.* If every frequency
+derivative of {lean}`a` along a word of length {lean}`N` vanishes, for instance if {lean}`a` is the
+symbol of a differential operator of order less than {lean}`N`, then
+$`a \# b = \sum_{k < N} \operatorname{sharpTerm}(a, b, k)`, with no remainder. -/
 theorem coefficient_sharp_eq_sum_of_mixedDeriv_eq_zero (hb : b.HasCompactSpatialSupport) {N : ℕ}
     (ha : ∀ β : List (Fin n), β.length = N → ∀ x ξ, mixedDeriv [] β a.coefficient x ξ = 0) :
     (a.sharp b hb).coefficient = ∑ k ∈ range N, (a.sharpTerm b k).coefficient := by
@@ -850,13 +884,14 @@ theorem coefficient_sharp_eq_sum_of_mixedDeriv_eq_zero (hb : b.HasCompactSpatial
   rw [remainderAt, scaledSharp_one hb, sub_eq_zero] at h
   simpa using h
 
-/-- **Uniform remainders over a family.** Let `a` be a symbol whose estimates hold uniformly in
-the position, and `c` a family of symbols with compact spatial support satisfying a predicate `Q`
-stable under position and frequency derivatives. If the integrals of the shifted composition
-integrands `∫ sharpIntegrand a' (c' i) s (x, ξ) η dη`, `|s| ≤ 4π`, are bounded by
-`C ⟨ξ⟩ ^ (m' + m)` uniformly in `i` and the position, for every uniform `a'` and every family `c'`
-satisfying `Q`, then the remainders `a # c i - ∑_{k < N} sharpTerm a (c i) k` satisfy the symbol
-estimates of order `m' + m - N` uniformly in the position and in `i`. -/
+/-- *Uniform remainders over a family.* Let {lean}`a` be a symbol whose estimates hold uniformly in
+the position, and {lean}`c` a family of symbols with compact spatial support satisfying a predicate
+{lean}`Q` stable under position and frequency derivatives. If the integrals of the shifted
+composition integrands $`\int \operatorname{sharpIntegrand}(a', c'(i), s, (x, \xi), \eta) \, d\eta`,
+$`|s| \le 4\pi`, are bounded by $`C \langle\xi\rangle^{m' + m}` uniformly in $`i` and the position,
+for every uniform $`a'` and every family $`c'` satisfying {lean}`Q`, then the remainders
+$`a \# c(i) - \sum_{k < N} \operatorname{sharpTerm}(a, c(i), k)` satisfy the symbol estimates of
+order $`m' + m - N` uniformly in the position and in $`i`. -/
 theorem IsUniform.exists_norm_mixedDeriv_sharpRemainder_le {ι : Type*}
     (Q : ∀ {m : ℝ}, (ι → Symbol n V W m) → Prop)
     (hQ : ∀ {m : ℝ} {c : ι → Symbol n V W m}, Q c → ∀ i, (c i).HasCompactSpatialSupport)
@@ -876,9 +911,9 @@ theorem IsUniform.exists_norm_mixedDeriv_sharpRemainder_le {ι : Type*}
     hc N α β
   exact ⟨C, hC0, fun i x ξ ↦ hC i x (Set.mem_univ x) ξ⟩
 
-/-- If the frequency derivatives of `a` of order `N` vanish, so that `a(x, ξ)` is a polynomial of
-degree less than `N` in `ξ`, then the remainder of the composition expansion after `N` terms
-vanishes. -/
+/-- If the frequency derivatives of {lean}`a` of order {lean}`N` vanish, so that $`a(x, \xi)` is a
+polynomial of degree less than {lean}`N` in $`\xi`, then the remainder of the composition expansion
+after {lean}`N` terms vanishes. -/
 theorem sharpRemainder_eq_zero_of_mixedDeriv_nil_eq_zero {N : ℕ}
     (ha : ∀ β : List (Fin n), β.length = N → ∀ x ξ, mixedDeriv [] β a.coefficient x ξ = 0)
     (hb : b.HasCompactSpatialSupport) : a.sharpRemainder b hb N = 0 := by
@@ -887,10 +922,11 @@ theorem sharpRemainder_eq_zero_of_mixedDeriv_nil_eq_zero {N : ℕ}
   simpa [remainderAt, scaledSharp_one hb] using
     remainderAt_eq_zero N ha hb 1 ⟨zero_le_one, le_rfl⟩ x ξ
 
-/-- **Exact composition with a symbol polynomial in the frequency.** If the frequency derivatives
-of `a` of order `N` vanish, so that `a(x, ξ)` is a polynomial of degree less than `N` in `ξ`, as for
-the symbol of a differential operator of order less than `N`, then the composition expansion is
-exact after `N` terms: `a # b = ∑_{k < N} sharpTerm a b k`, with no remainder. -/
+/-- *Exact composition with a symbol polynomial in the frequency.* If the frequency derivatives of
+{lean}`a` of order {lean}`N` vanish, so that $`a(x, \xi)` is a polynomial of degree less than
+{lean}`N` in $`\xi`, as for the symbol of a differential operator of order less than {lean}`N`, then
+the composition expansion is exact after {lean}`N` terms:
+$`a \# b = \sum_{k < N} \operatorname{sharpTerm}(a, b, k)`, with no remainder. -/
 theorem sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero {N : ℕ}
     (ha : ∀ β : List (Fin n), β.length = N → ∀ x ξ, mixedDeriv [] β a.coefficient x ξ = 0)
     (hb : b.HasCompactSpatialSupport) :
@@ -898,8 +934,9 @@ theorem sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero {N : ℕ}
   by rw [sharp_eq_sum_sharpTerm_add_sharpRemainder hb N,
     sharpRemainder_eq_zero_of_mixedDeriv_nil_eq_zero ha hb, map_zero, add_zero]
 
-/-- **Uniform remainders.** If the estimates of `a` hold uniformly in the position, then so do
-those of every remainder `a # b - ∑_{k < N} sharpTerm a b k` of the composition expansion. -/
+/-- *Uniform remainders.* If the estimates of {lean}`a` hold uniformly in the position, then so do
+those of every remainder $`a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` of the
+composition expansion. -/
 theorem IsUniform.sharpRemainder (ha : a.IsUniform) (hb : b.HasCompactSpatialSupport) (N : ℕ) :
     (a.sharpRemainder b hb N).IsUniform := isUniform_iff.2 fun α β ↦ by
   obtain ⟨C, hC0, hC⟩ := ha.exists_norm_mixedDeriv_sharpRemainder_le (ι := Unit)
@@ -911,18 +948,19 @@ theorem IsUniform.sharpRemainder (ha : a.IsUniform) (hb : b.HasCompactSpatialSup
     (c := fun _ ↦ b) hb N α β
   exact ⟨C, hC0, hC ()⟩
 
-/-- The composition symbol `a # b` is the pointwise composition `a ∘ b` up to a symbol of order
-`m' + m - 1`. -/
+/-- The composition symbol $`a \# b` is the pointwise composition $`a \circ b` up to a symbol of
+order $`m' + m - 1`. -/
 theorem sharp_eq_comp_add_sharpRemainder_one (hb : b.HasCompactSpatialSupport) :
     a.sharp b hb = a.comp b + inclusion (by simp) (a.sharpRemainder b hb 1) := by
   ext1
   funext p
   simp
 
-/-- **Microlocality of the composition symbol.** Let `b` have compact spatial support. If at every
-`(x, ξ)` with `‖ξ‖ ≥ R` either `a(x, ·)` is constant near `ξ` or `b(·, ξ)` is constant near `x`,
-then `a # b` agrees with the pointwise composition `a ∘ b` up to a smoothing symbol: all the
-correction terms of the composition expansion vanish at large frequencies. -/
+/-- *Microlocality of the composition symbol.* Let {lean}`b` have compact spatial support. If at
+every $`(x, \xi)` with $`\|\xi\| \ge R` either $`a(x, \cdot)` is constant near $`\xi` or
+$`b(\cdot, \xi)` is constant near $`x`, then $`a \# b` agrees with the pointwise composition
+$`a \circ b` up to a smoothing symbol: all the correction terms of the composition expansion vanish
+at large frequencies. -/
 theorem isSmoothing_sharp_sub_comp_of_eventuallyEq (hb : b.HasCompactSpatialSupport) (R : ℝ)
     (h : ∀ x ξ, R ≤ ‖ξ‖ →
       (fun η ↦ a.coefficient (x, η)) =ᶠ[𝓝 ξ] (fun _ ↦ a.coefficient (x, ξ)) ∨
@@ -946,11 +984,11 @@ theorem isSmoothing_sharp_sub_comp_of_eventuallyEq (hb : b.HasCompactSpatialSupp
     Pi.add_apply, Finset.sum_apply, coefficient_comp]
   abel
 
-/-- **Locality of the composition symbol.** Let `b` have compact spatial support. If `a` vanishes
-at positions outside `K` and `b` does not depend on the position near each point of `K`, for
-instance if `b` is the symbol of multiplication by a compactly supported smooth function equal to
-`1` on a neighbourhood of `K`, then `a # b` agrees with the pointwise composition `a ∘ b` up to a
-smoothing symbol. -/
+/-- *Locality of the composition symbol.* Let {lean}`b` have compact spatial support. If {lean}`a`
+vanishes at positions outside {lean}`K` and {lean}`b` does not depend on the position near each
+point of {lean}`K`, for instance if {lean}`b` is the symbol of multiplication by a compactly
+supported smooth function equal to $`1` on a neighbourhood of {lean}`K`, then $`a \# b` agrees with
+the pointwise composition $`a \circ b` up to a smoothing symbol. -/
 theorem isSmoothing_sharp_sub_comp (hb : b.HasCompactSpatialSupport)
     {K : Set (CoordinateSpace n)} (haK : ∀ x ∉ K, ∀ ξ, a.coefficient (x, ξ) = 0)
     (hbK : ∀ x ∈ K, ∀ᶠ y in 𝓝 x, ∀ ξ, b.coefficient (y, ξ) = b.coefficient (x, ξ)) :
@@ -960,9 +998,10 @@ theorem isSmoothing_sharp_sub_comp (hb : b.HasCompactSpatialSupport)
     · exact Or.inr ((hbK x hx).mono fun y hy ↦ hy ξ)
     · exact Or.inl (Filter.Eventually.of_forall fun η ↦ by simp [haK x hx])
 
-/-- The composition symbol is an asymptotic sum `a # b ∼ ∑ₖ sharpTerm a b k` of the terms of the
-expansion, of orders `m' + m - k`. In particular it is determined by the terms modulo smoothing
-symbols (`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). -/
+/-- The composition symbol is an asymptotic sum
+$`a \# b \sim \sum_k \operatorname{sharpTerm}(a, b, k)` of the terms of the expansion, of orders
+$`m' + m - k`. In particular it is determined by the terms modulo smoothing symbols
+({name}`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). -/
 theorem isAsymptoticSum_sharp (hb : b.HasCompactSpatialSupport) :
     IsAsymptoticSum (m := fun k : ℕ ↦ m' + m - k) (inclusion (by simp) (a.sharp b hb))
       (a.sharpTerm b) :=
@@ -972,11 +1011,12 @@ section SeparatedSupports
 
 variable [CompleteSpace V] {ψ χ : CoordinateSpace n → ℂ}
 
-/-- **The composition `(ψ a) # χ` is its own remainder.** If the smooth functions `ψ` and `χ`
-have disjoint supports, every term of the composition expansion of `(ψ a) # χ`, for `ψ a` the
-symbol `ψ(x) a(x, ξ)` and `χ` the symbol of multiplication by `χ`, vanishes: at each position
-either `ψ a` or `χ` vanishes nearby. So `(ψ a) # χ` is the remainder `R_N(ψ a, χ)` of the
-expansion after `N` terms, for every `N`. -/
+/-- *The composition $`(\psi a) \# \chi` is its own remainder.* If the smooth functions {lean}`ψ`
+and {lean}`χ` have disjoint supports, every term of the composition expansion of
+$`(\psi a) \# \chi`, for $`\psi a` the symbol $`\psi(x) a(x, \xi)` and {lean}`χ` the symbol of
+multiplication by {lean}`χ`, vanishes: at each position either $`\psi a` or {lean}`χ` vanishes
+nearby. So $`(\psi a) \# \chi` is the remainder $`R_N(\psi a, \chi)` of the expansion after
+{lean}`N` terms, for every {lean}`N`. -/
 theorem coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder (a : Symbol n V W m)
     (hψ : ContDiff ℝ ∞ ψ) (hχ : ContDiff ℝ ∞ χ)
     (hb : (ofSpatial (fun x ↦ χ x • ContinuousLinearMap.id ℂ V)
@@ -1007,10 +1047,12 @@ section PoissonBracket
 
 variable (a : Symbol n W U m') (b : Symbol n V W m)
 
-/-- The **Poisson bracket** `{a, b} = ∑ⱼ (∂_{ξⱼ} a ∘ ∂_{xⱼ} b - ∂_{xⱼ} a ∘ ∂_{ξⱼ} b)` of a symbol
-`a` of order `m'` and a symbol `b` of order `m`, a symbol of order `m' + m - 1`. For symbols whose
-values commute with each other, `-i {a, b}` is the leading term of the composition symbol of the
-commutator `[Op(a), Op(b)]` (`exists_coefficient_eq_sharp_sub_sharp_add_poissonBracket`). -/
+/-- The *Poisson bracket*
+$`\{a, b\} = \sum_j (\partial_{\xi_j} a \circ \partial_{x_j} b - \partial_{x_j} a \circ \partial_{\xi_j} b)`
+of a symbol {lean}`a` of order {lean}`m'` and a symbol {lean}`b` of order {lean}`m`, a symbol of
+order $`m' + m - 1`. For symbols whose values commute with each other, $`-i \{a, b\}` is the leading
+term of the composition symbol of the commutator $`[\operatorname{Op}(a), \operatorname{Op}(b)]`
+({forward}`exists_coefficient_eq_sharp_sub_sharp_add_poissonBracket`). -/
 def poissonBracket : Symbol n V U (m' + m - 1) :=
   ∑ j, (inclusion (by linarith) ((frequencyDeriv j a).comp (spatialDeriv j b)) -
     inclusion (by linarith) ((spatialDeriv j a).comp (frequencyDeriv j b)))
@@ -1030,10 +1072,10 @@ section Commutator
 
 variable [CompleteSpace V]
 
-/-- **Commutators lower the order.** If two symbols `a` of order `m'` and `b` of order `m` with
-compact spatial support take commuting values `a(x, ξ)` and `b(x, ξ)` at every point, for instance
-scalar symbols, the composition symbol `a # b - b # a` of the commutator `[Op(a), Op(b)]` is a
-symbol of order `m' + m - 1`. -/
+/-- *Commutators lower the order.* If two symbols {lean}`a` of order {lean}`m'` and {lean}`b` of
+order {lean}`m` with compact spatial support take commuting values $`a(x, \xi)` and $`b(x, \xi)` at
+every point, for instance scalar symbols, the composition symbol $`a \# b - b \# a` of the
+commutator $`[\operatorname{Op}(a), \operatorname{Op}(b)]` is a symbol of order $`m' + m - 1`. -/
 theorem exists_coefficient_eq_sharp_sub_sharp {a : Symbol n V V m'} {b : Symbol n V V m}
     (ha : a.HasCompactSpatialSupport) (hb : b.HasCompactSpatialSupport)
     (hab : ∀ p, Commute (a.coefficient p) (b.coefficient p)) :
@@ -1048,13 +1090,13 @@ theorem exists_coefficient_eq_sharp_sub_sharp {a : Symbol n V V m'} {b : Symbol 
     Finset.sum_range_one, coefficient_sharpTerm_zero, h]
   abel
 
-/-- **The commutator expansion to second order.** For symbols `a` of order `m'` and `b` of order
-`m` with compact spatial support, the composition symbol `a # b - b # a` of the commutator
-`[Op(a), Op(b)]` is
+/-- *The commutator expansion to second order.* For symbols {lean}`a` of order {lean}`m'` and
+{lean}`b` of order {lean}`m` with compact spatial support, the composition symbol $`a \# b - b \# a`
+of the commutator $`[\operatorname{Op}(a), \operatorname{Op}(b)]` is
 
-`[a, b] - i ∑ⱼ (∂_{ξⱼ} a ∘ ∂_{xⱼ} b - ∂_{ξⱼ} b ∘ ∂_{xⱼ} a)`
+$`[a, b] - i \sum_j (\partial_{\xi_j} a \circ \partial_{x_j} b - \partial_{\xi_j} b \circ \partial_{x_j} a)`
 
-up to a symbol `r` of order `m' + m - 2`, where `[a, b] = a ∘ b - b ∘ a` is the pointwise
+up to a symbol $`r` of order $`m' + m - 2`, where $`[a, b] = a \circ b - b \circ a` is the pointwise
 commutator. -/
 theorem exists_coefficient_eq_sharp_sub_sharp_sub_commutator {a : Symbol n V V m'}
     {b : Symbol n V V m} (ha : a.HasCompactSpatialSupport) (hb : b.HasCompactSpatialSupport) :
@@ -1072,11 +1114,12 @@ theorem exists_coefficient_eq_sharp_sub_sharp_sub_commutator {a : Symbol n V V m
     neg_smul]
   abel
 
-/-- **The Poisson bracket formula for commutators.** If every value of `a` commutes with every
-value of `b`, for instance if one of them is a scalar symbol times the identity, the composition
-symbol `a # b - b # a` of `[Op(a), Op(b)]` is `-i {a, b}` up to a symbol `r` of order
-`m' + m - 2`, where `{a, b} = ∑ⱼ (∂_{ξⱼ} a ∘ ∂_{xⱼ} b - ∂_{xⱼ} a ∘ ∂_{ξⱼ} b)` is the Poisson
-bracket. -/
+/-- *The Poisson bracket formula for commutators.* If every value of {lean}`a` commutes with every
+value of {lean}`b`, for instance if one of them is a scalar symbol times the identity, the
+composition symbol $`a \# b - b \# a` of $`[\operatorname{Op}(a), \operatorname{Op}(b)]` is
+$`-i \{a, b\}` up to a symbol $`r` of order $`m' + m - 2`, where
+$`\{a, b\} = \sum_j (\partial_{\xi_j} a \circ \partial_{x_j} b - \partial_{x_j} a \circ \partial_{\xi_j} b)`
+is the Poisson bracket. -/
 theorem exists_coefficient_eq_sharp_sub_sharp_add_poissonBracket {a : Symbol n V V m'}
     {b : Symbol n V V m} (ha : a.HasCompactSpatialSupport) (hb : b.HasCompactSpatialSupport)
     (hab : ∀ p q, Commute (a.coefficient p) (b.coefficient q)) :
@@ -1110,10 +1153,10 @@ variable {n : ℕ} {m m' : ℝ} {V W U : Type*} [NormedAddCommGroup V] [NormedSp
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] [NormedAddCommGroup U]
   [NormedSpace ℂ U] [CompleteSpace U]
 
-/-- **The principal symbol of a composition.** For classical symbols `a` of order `m'` and `b` of
-order `m`, with `b` of compact spatial support, the composition symbol `a # b` differs by a symbol
-of order `m' + m - 1` from the cut-off term `χ(ξ) (σ(a) ∘ σ(b))(x, ξ)` of the composition of their
-principal symbols. -/
+/-- *The principal symbol of a composition.* For classical symbols {lean}`a` of order {lean}`m'` and
+{lean}`b` of order {lean}`m`, with {lean}`b` of compact spatial support, the composition symbol
+$`a \# b` differs by a symbol of order $`m' + m - 1` from the cut-off term
+$`\chi(\xi) (\sigma(a) \circ \sigma(b))(x, \xi)` of the composition of their principal symbols. -/
 theorem exists_sharp_sub_cutoffSymbol_principal_comp (a : ClassicalSymbol n W U m')
     (b : ClassicalSymbol n V W m) (hb : b.toSymbol.HasCompactSpatialSupport)
     (χ : FrequencyCutoff (CoordinateSpace n)) :

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.Puiseux.RootDifference.Basic
 public import TauCeti.Analysis.Analytic.ConstantOrder.Global
 import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Global power-times-unit forms of root differences
 
@@ -36,7 +38,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
 
 /-- Differences of distinct root labels have global power-times-unit forms when the
 discriminant does, on a connected open parameter domain. The exponent is independent of
-the parameter, and the unit is nonzero even where the roots collide on `y = c`. -/
+the parameter, and the unit is nonzero even where the roots collide on $`y = c`. -/
 theorem exists_analyticOnNhd_root_sub_eq_pow_mul_unit
     {n : ℕ} {r : Fin n → E × 𝕜 → 𝕜} {P : E × 𝕜 → Polynomial 𝕜}
     {U : Set E} {s : Set 𝕜} {c : 𝕜} (hU : IsOpen U) (hUc : IsConnected U)

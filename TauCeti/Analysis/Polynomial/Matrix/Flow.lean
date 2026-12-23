@@ -9,13 +9,15 @@ public import TauCeti.Analysis.Polynomial.Matrix.Basic
 public import TauCeti.Analysis.Polynomial.UnipotentFlow
 public import TauCeti.RingTheory.MvPolynomial.Matrix.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Matrix coordinates on real unipotent flows
 
-In a real representation of dimension `d`, the entries of a continuous unipotent
-flow have degree at most `d - 1`.
+In a real representation of dimension $`d`, the entries of a continuous unipotent
+flow have degree at most $`d - 1`.
 Left and right multiplication by fixed matrices preserve the bound.
-Conjugation uses two copies of the flow and has degree at most `2 * (d - 1)`.
+Conjugation uses two copies of the flow and has degree at most $`2 \cdot (d - 1)`.
 
 In the minimal algebraic support argument, the translation bound is uniform in
 both translating elements. One can therefore test all translates of a fixed
@@ -45,8 +47,8 @@ variable [MulOne G] {ρ : G →* Matrix.GeneralLinearGroup ι ℝ} {u : ℝ → 
 
 include hc hm hn
 
-/-- The matrix coordinates of a unipotent flow `u` in a representation `ρ` have degree
-at most `Fintype.card ι - 1` if `ρ ∘ u` is continuous. -/
+/-- The matrix coordinates of a unipotent flow {lean}`u` in a representation {lean}`ρ` have degree
+at most {lean}`Fintype.card ι - 1` if $`\rho \circ u` is continuous. -/
 theorem isPolynomialPath_matrixCoordinates_of_unipotent_flow :
     IsPolynomialPath (Fintype.card ι - 1) (fun t ↦ matrixCoordinates ρ (u t)) := by
   simp only [matrixCoordinates_def]

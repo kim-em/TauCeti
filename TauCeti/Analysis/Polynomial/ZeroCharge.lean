@@ -9,27 +9,31 @@ public import Mathlib.Algebra.Polynomial.Roots
 public import TauCeti.Geometry.Symplectic.Manifold.ZeroCharge
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Analysis.Polynomial.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero charges of discs along which a function is a polynomial
 
-The zero charge `ContinuousMap.zeroCharge` of a disc `σ` for a function `f` counts the zeros of
-`f ∘ σ` with their topological multiplicities. When `f ∘ σ` is a polynomial on the unit disc, this
-file identifies it with the number of roots of the polynomial in the disc, counted with
-multiplicity, by the orders of vanishing of holomorphic functions
-(`ContinuousMap.zeroCharge_eq_sum_analyticOrderNatAt`).
+The zero charge {name}`ContinuousMap.zeroCharge` of a disc $`\sigma` for a function $`f` counts the
+zeros of $`f \circ \sigma` with their topological multiplicities. When $`f \circ \sigma` is a
+polynomial on the unit disc, this file identifies it with the number of roots of the polynomial in
+the disc, counted with multiplicity, by the orders of vanishing of holomorphic functions
+({name}`ContinuousMap.zeroCharge_eq_sum_analyticOrderNatAt`).
 
 ## Main results
 
-* `ContinuousMap.zeroCharge_eq_card_filter_roots`: if `f ∘ σ` is the polynomial `q` on the unit
-  disc, the zero charge of `σ` is the number of roots of `q` in the unit disc.
-* `ContinuousMap.zeroCharge_eq_card_filter_roots_ball`: the same for a round disc
-  `z ↦ a + ρ z`, counting the roots in the ball `B(a, ρ)`.
+* {forward}`ContinuousMap.zeroCharge_eq_card_filter_roots`: if $`f \circ \sigma` is the polynomial
+  $`q` on the unit disc, the zero charge of $`\sigma` is the number of roots of $`q` in the unit
+  disc.
+* {forward}`ContinuousMap.zeroCharge_eq_card_filter_roots_ball`: the same for a round disc
+  $`z \mapsto a + \rho z`, counting the roots in the ball $`B(a, \rho)`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1, §1
-  (the local ring of `ℂⁿ` and the Weierstrass polynomial of a divisor).
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1, §1
+  (the local ring of $`\mathbb{C}^n` and the Weierstrass polynomial of a divisor).
 -/
 
 public section
@@ -41,9 +45,10 @@ namespace ContinuousMap
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-/-- **The zero charge of a polynomial disc.** If `f ∘ σ` is the polynomial `q` on the unit disc,
-the zero charge of `σ` is the number of roots of `q` in the unit disc, counted with multiplicity.
-For `q = 0` both sides vanish: the zeros of `f ∘ σ` fill the noncompact disc. -/
+/-- *The zero charge of a polynomial disc.* If $`f \circ \sigma` is the polynomial {lean}`q` on the
+unit disc, the zero charge of {lean}`σ` is the number of roots of {lean}`q` in the unit disc,
+counted with multiplicity. For $`q = 0` both sides vanish: the zeros of $`f \circ \sigma` fill the
+noncompact disc. -/
 theorem zeroCharge_eq_card_filter_roots {f : C(Y, ℂ)} {σ : C(𝔻, Y)} {q : ℂ[X]}
     (hfq : ∀ z : 𝔻, f (σ z) = q.eval (z : ℂ)) :
     f.zeroCharge σ = (q.roots.filter fun w ↦ ‖w‖ < 1).card := by
@@ -76,9 +81,9 @@ theorem zeroCharge_eq_card_filter_roots {f : C(Y, ℂ)} {σ : C(𝔻, Y)} {q : �
     fun w hw hw' ↦ (hw' (hrange w hw)).elim, ← Nat.cast_sum, Multiset.toFinset_sum_count_eq]
 
 open scoped Classical in
-/-- **The zero charge of a round polynomial disc.** If `f ∘ σ` is `z ↦ p (a + ρ z)` for a
-polynomial `p` and `ρ > 0`, the zero charge of `σ` is the number of roots of `p` in the disc
-`B(a, ρ)`, counted with multiplicity. -/
+/-- *The zero charge of a round polynomial disc.* If $`f \circ \sigma` is $`z \mapsto p(a + \rho z)`
+for a polynomial {lean}`p` and $`\rho > 0`, the zero charge of {lean}`σ` is the number of roots of
+{lean}`p` in the disc $`B(a, \rho)`, counted with multiplicity. -/
 theorem zeroCharge_eq_card_filter_roots_ball {f : C(Y, ℂ)} {σ : C(𝔻, Y)} {p : ℂ[X]} {a : ℂ}
     {ρ : ℝ} (hρ : 0 < ρ) (hfp : ∀ z : 𝔻, f (σ z) = p.eval (a + ρ * z)) :
     f.zeroCharge σ = (p.roots.filter (· ∈ ball a ρ)).card := by

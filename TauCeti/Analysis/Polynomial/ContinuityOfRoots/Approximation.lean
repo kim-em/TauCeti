@@ -12,6 +12,8 @@ import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.Analysis.Polynomial.RootLocation
 import TauCeti.Topology.Algebra.Polynomial.Root.Multiplicity
 
+set_option doc.verso true
+
 /-!
 # Approximation of finite roots across degree drops
 
@@ -22,13 +24,13 @@ roots escaping to infinity do not affect the approximation of finite roots.
 Translate to a nonroot of the central polynomial and reflect at a fixed degree bound.
 The reflected leading coefficient stays nonzero. A nearby reflected polynomial splits and is
 small at the reflected central root compared with its leading coefficient, so
-`Polynomial.Splits.exists_mem_roots_norm_sub_lt` gives one of its roots close to it.
+{name}`Polynomial.Splits.exists_mem_roots_norm_sub_lt` gives one of its roots close to it.
 Reciprocal coordinates then recover the finite roots. No local compactness of the field is
 needed. This is useful for polynomial deformations whose limiting leading coefficient vanishes.
 
 ## References
 
-S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Springer (2006), §5.1 (continuity of polynomial roots).
 -/
 

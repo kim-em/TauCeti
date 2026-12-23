@@ -13,29 +13,34 @@ import TauCeti.Analysis.Calculus.Deriv.Integrable
 import TauCeti.Analysis.PDE.Yamabe.Bubble.Moments
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp one-dimensional weighted radial Sobolev inequality
 
-For `n > 2`, let `wₙ(s) = s ^ (n - 1) (2 / (1 + s²)) ^ n` (`TauCeti.Yamabe.bubbleRadialWeight n s`)
-be the radial critical-mass density of the unit Aubin–Talenti bubble,
-`aₙ = 4 (n - 1) / (n - 2)` (`TauCeti.Yamabe.conformalCoefficient`), and `pₙ = 2 n / (n - 2)`
-(`TauCeti.Yamabe.criticalExponent`). This file establishes the sharp one-dimensional weighted
+For $`n > 2`, let $`w_n(s) = s^{n - 1} (2 / (1 + s^2))^n`
+({forward_lean}`TauCeti.Yamabe.bubbleRadialWeight n s`) be the radial critical-mass density of the
+unit Aubin–Talenti bubble, $`a_n = 4 (n - 1) / (n - 2)`
+({name}`TauCeti.Yamabe.conformalCoefficient`), and $`p_n = 2 n / (n - 2)`
+({name}`TauCeti.Yamabe.criticalExponent`). This file establishes the sharp one-dimensional weighted
 Sobolev inequality
 
-`n (n - 1) ∫_{s > 0} wₙ(s) ds ≤ aₙ ∫_{r > 0} r ^ (n - 1) f'(r)² dr`
+$`n (n - 1) \int_{s > 0} w_n(s) ds \le a_n \int_{r > 0} r^{n - 1} f'(r)^2 dr`
 
-(`TauCeti.Yamabe.mul_integral_bubbleRadialWeight_le_conformalCoefficient_mul_integral`) for every
-Lipschitz profile `f : ℝ → ℝ` that is nonnegative and antitone on `[0, ∞)`, vanishes on `[R, ∞)`
-for some `R > 0`, and satisfies the normalization
-`∫_{r > 0} r ^ (n - 1) f(r) ^ pₙ dr = ∫_{s > 0} wₙ(s) ds`. It supplies the one-dimensional radial
-input for the sharp Euclidean Sobolev inequality in `TauCeti.Analysis.PDE.Yamabe.SharpSobolev`.
+({forward}`TauCeti.Yamabe.mul_integral_bubbleRadialWeight_le_conformalCoefficient_mul_integral`) for
+every Lipschitz profile $`f : \mathbb{R} \to \mathbb{R}` that is nonnegative and antitone on
+$`[0, \infty)`, vanishes on $`[R, \infty)` for some $`R > 0`, and satisfies the normalization
+$`\int_{r > 0} r^{n - 1} f(r)^p_n dr = \int_{s > 0} w_n(s) ds`. It supplies the one-dimensional
+radial input for the sharp Euclidean Sobolev inequality in
+{module -checked}`TauCeti.Analysis.PDE.Yamabe.SharpSobolev`.
 
 ## References
 
 * D. Cordero-Erausquin, B. Nazaret, C. Villani, *A mass-transportation approach to sharp Sobolev and
   Gagliardo–Nirenberg inequalities*, Adv. Math. 182 (2004), 307–332.
-* G. Talenti, *Best constant in Sobolev inequality*, Ann. Mat. Pura Appl. 110 (1976), 353–372.
+* G. Talenti, _Best constant in Sobolev inequality_, Ann. Mat. Pura Appl. 110 (1976), 353–372.
 -/
 
 public section
@@ -551,8 +556,8 @@ private theorem exists_support_endpoint_of_antitoneOn {n : ℕ} (hn : 2 < n) {f 
     ⟨hF0 ▸ hF_strict (left_mem_Icc.2 hR₀_pos.le) (Ioo_subset_Icc_self hr) hr.1,
      hFR₀ ▸ hF_strict (Ioo_subset_Icc_self hr) (right_mem_Icc.2 hR₀_pos.le) hr.2⟩⟩
 
-/-- **Sharp one-dimensional weighted Sobolev inequality** for normalized Lipschitz profiles that are
-nonnegative and antitone on `[0, ∞)`. -/
+/-- *Sharp one-dimensional weighted Sobolev inequality* for normalized Lipschitz profiles that are
+nonnegative and antitone on $`[0, \infty)`. -/
 theorem mul_integral_bubbleRadialWeight_le_conformalCoefficient_mul_integral {n : ℕ} (hn : 2 < n)
     {K : ℝ≥0} {f : ℝ → ℝ} (hf_lip : LipschitzWith K f) (hf_nonneg : ∀ r ∈ Ici (0 : ℝ), 0 ≤ f r)
     (hf_anti : AntitoneOn f (Ici 0)) {R : ℝ} (hR : 0 < R) (hfR : ∀ r ≥ R, f r = 0)

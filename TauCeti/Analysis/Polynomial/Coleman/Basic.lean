@@ -11,96 +11,105 @@ import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.GroupTheory.Perm.GapCrossing
 import TauCeti.RingTheory.PowerSeries.TateAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient bounds for Coleman's transform
 
-Let `R` be an ultrametric seminormed commutative ring with `‖1‖ = 1`. Let `P = ∑ aⱼ Tʲ` and
-`B = ∑ bₗ Tˡ` be polynomials over `R` with `B(0) = 0`, let `ρ` be a nonnegative antitone sequence
-with `‖aⱼ‖ ≤ ∏ i < j, ρᵢ`, and let `β` satisfy `‖bₗ‖ ρₜˡ ≤ βₜ` for all `t` and all `l ≥ 1`. Then
-every bounded Coleman transform `D_(n,m)(B, P)` satisfies
+Let $`R` be an ultrametric seminormed commutative ring with $`\|1\| = 1`. Let $`P = \sum a_j T^j`
+and $`B = \sum b_l T^l` be polynomials over $`R` with $`B(0) = 0`, let $`\rho` be a nonnegative
+antitone sequence with $`\|a_j\| \le \prod_{i < j} \rho_i`, and let $`\beta` satisfy
+$`\|b_l\| \rho_t^l \le \beta_t` for all $`t` and all $`l \ge 1`. Then every bounded Coleman
+transform $`D_{n,m}(B, P)` satisfies
 
-`‖coeff k D_(n,m)(B, P)‖ ≤ ∏ t < k, βₜ` (`Polynomial.norm_coeff_colemanDBounded_le`).
+$`\|\operatorname{coeff}(k, D_{n,m}(B, P))\| \le \prod_{t < k} \beta_t`
+({forward}`Polynomial.norm_coeff_colemanDBounded_le`).
 
-If `P = ∏ (1 - αᵢ T)` with `‖αᵢ‖ ≤ ρᵢ`, then `D(B, P) = ∏ (1 - B(αᵢ) T)` and the bound is the
-ultrametric estimate for the elementary symmetric functions of the `B(αᵢ)`. The theorem asserts
-the same bound for every `P` obeying the coefficient bounds, over any coefficient ring, with no
-access to roots. It is uniform in the ranks `n` and `m`, so it applies to all truncations of an
-entire series `F` with Newton majorant `ρ` along an entire series `B` with `B(0) = 0`, with
-`βₜ = β_B(ρₜ)` the Coleman majorant (`PowerSeries.norm_coeff_colemanDBounded_trunc_le`). These
-products are the coefficient bounds of an entire series, so they control the limit of the finite
-transforms that defines Coleman's transform with entire functional input.
+If $`P = \prod (1 - \alpha_i T)` with $`\|\alpha_i\| \le \rho_i`, then
+$`D(B, P) = \prod (1 - B(\alpha_i) T)` and the bound is the ultrametric estimate for the elementary
+symmetric functions of the $`B(\alpha_i)`. The theorem asserts the same bound for every $`P` obeying
+the coefficient bounds, over any coefficient ring, with no access to roots. It is uniform in the
+ranks $`n` and $`m`, so it applies to all truncations of an entire series $`F` with Newton majorant
+$`\rho` along an entire series $`B` with $`B(0) = 0`, with $`\beta_t = \beta_B(\rho_t)` the Coleman
+majorant ({forward}`PowerSeries.norm_coeff_colemanDBounded_trunc_le`). These products are the
+coefficient bounds of an entire series, so they control the limit of the finite transforms that
+defines Coleman's transform with entire functional input.
 
-The common majorant alone does not show that the finite transforms converge. For that we compare
-two pairs `(B, P)` and `(B', P')` obeying the same bounds, with `bₗ = b'ₗ` for `l ≤ L` and
-`aⱼ = a'ⱼ` for `j ≤ k L`. If `γ` bounds the tails, `‖bₗ‖ ρₜˡ ≤ γₜ` and `‖b'ₗ‖ ρₜˡ ≤ γₜ` for `l > L`,
-then
+The common majorant alone does not show that the finite transforms converge. For that we compare two
+pairs $`(B, P)` and $`(B', P')` obeying the same bounds, with $`b_l = b'_l` for $`l \le L` and
+$`a_j = a'_j` for $`j \le k L`. If $`\gamma` bounds the tails, $`\|b_l\| \rho_t^l \le \gamma_t` and
+$`\|b'_l\| \rho_t^l \le \gamma_t` for $`l > L`, then
 
-`‖coeff k D_(n,m)(B, P) - coeff k D_(n,m)(B', P')‖ ≤ ∑ r < k, γᵣ ∏ t < k, t ≠ r, βₜ`
+$`\|\operatorname{coeff}(k, D_{n,m}(B, P)) - \operatorname{coeff}(k, D_{n,m}(B', P'))\| \le \sum_{r < k} \gamma_r \prod_{t < k,\, t \ne r} \beta_t`
 
-(`Polynomial.norm_coeff_colemanDBounded_sub_le`). For truncations of power series, `γₜ` is the
-Coleman majorant of the tail `B - trunc (L + 1) B` at `ρₜ`
-(`PowerSeries.norm_coeff_colemanDBounded_trunc_sub_le`), which tends to zero as `L → ∞`. Hence,
-for `F(0) = 1`, the `k`-th coefficients of the transforms
-`D_(N,M)(trunc (M + 1) B, trunc (N + 1) F)` form a Cauchy family as `N` and `M` tend to infinity
-independently (`PowerSeries.cauchySeq_coeff_colemanDBounded_trunc`).
+({forward}`Polynomial.norm_coeff_colemanDBounded_sub_le`). For truncations of power series,
+$`\gamma_t` is the Coleman majorant of the tail $`B - \operatorname{trunc}(L + 1, B)` at $`\rho_t`
+({forward}`PowerSeries.norm_coeff_colemanDBounded_trunc_sub_le`), which tends to zero as
+$`L \to \infty`. Hence, for $`F(0) = 1`, the $`k`-th coefficients of the transforms
+$`D_{N,M}(\operatorname{trunc}(M + 1, B), \operatorname{trunc}(N + 1, F))` form a Cauchy family as
+$`N` and $`M` tend to infinity independently
+({forward}`PowerSeries.cauchySeq_coeff_colemanDBounded_trunc`).
 
 The estimates are read off the Leibniz expansion of the Sylvester matrix defining the resultant,
-term by term. In a nonzero term, the permutation `σ` of the `n + m` columns moves each of the
-first `n` columns `x` (carrying coefficients of `1 - T B(X)`) down to a row `σ x ≥ x`, picking
-`b_(σ x - x) T` when `σ x > x`, and moves each of the last `m` columns up, picking
-`a_(x - σ x)`. Count both kinds of moves across each gap between consecutive rows: a column moved
-across `j` gaps is charged `ρ₀, …, ρⱼ₋₁` in order on the `a` side, while on the `b` side every gap
-it crosses is charged `ρ_r`, where `r` is its rank by decreasing target row. At each gap the two
-counts agree, and the `a` charges are never larger than the `b` charges after sorting, so
-`∏ ‖a‖ ≤ ∏ ρ_r ^ (σ x - x)` (`Equiv.Perm.prod_prod_range_le_prod_pow_upRank`). The ranks
-enumerate the moved columns, so each term is bounded by `∏ t < k, βₜ`. A term contributing to the
-`k`-th coefficient has exactly `k` forward moves, and their total length is the total length of the
-backward moves. So if all forward moves have length at most `L`, the term only involves `bₗ` with
-`l ≤ L` and `aⱼ` with `j ≤ k L`, and it is the same for both pairs; otherwise one of its factors
-is bounded by a tail bound `γᵣ` instead of `βᵣ`.
+term by term. In a nonzero term, the permutation $`\sigma` of the $`n + m` columns moves each of the
+first $`n` columns $`x` (carrying coefficients of $`1 - T B(X)`) down to a row $`\sigma x \ge x`,
+picking $`b_{\sigma x - x} T` when $`\sigma x > x`, and moves each of the last $`m` columns up,
+picking $`a_{x - \sigma x}`. Count both kinds of moves across each gap between consecutive rows: a
+column moved across $`j` gaps is charged $`\rho_0, \ldots, \rho_{j-1}` in order on the $`a` side,
+while on the $`b` side every gap it crosses is charged $`\rho_r`, where $`r` is its rank by
+decreasing target row. At each gap the two counts agree, and the $`a` charges are never larger than
+the $`b` charges after sorting, so $`\prod \|a\| \le \prod \rho_r^{\sigma x - x}`
+({name}`Equiv.Perm.prod_prod_range_le_prod_pow_upRank`). The ranks enumerate the moved columns, so
+each term is bounded by $`\prod_{t < k} \beta_t`. A term contributing to the $`k`-th coefficient has
+exactly $`k` forward moves, and their total length is the total length of the backward moves. So if
+all forward moves have length at most $`L`, the term only involves $`b_l` with $`l \le L` and $`a_j`
+with $`j \le k L`, and it is the same for both pairs; otherwise one of its factors is bounded by a
+tail bound $`\gamma_r` instead of $`\beta_r`.
 
-Over a normed ring the same bound controls differences. If `P₂ - P₁` and `B₂ - B₁` satisfy the
-hypotheses after multiplication by `r ≥ 1`, then the `k`-th coefficients of `D_(n,m)(B₂, P₂)` and
-`D_(n,m)(B₁, P₁)` differ by at most `r⁻¹ ∏ t < k, βₜ`
-(`Polynomial.dist_coeff_colemanDBounded_mul_le`). To see this, join the inputs by the segments
-`Bₛ = B₁ + s (B₂ - B₁)` and `Pₛ = P₁ + s (P₂ - P₁)` over the polynomial ring `R[s]`, and give
-`R[s]` the Gauss norm at radius `r`, in which `‖s‖ = r`. The coefficient bound over this ring says
-that the `i`-th coefficient in `s` of the `k`-th coefficient of `D_(n,m)(Bₛ, Pₛ)` has norm at most
-`r⁻ⁱ ∏ t < k, βₜ`, and the difference of the two transforms is the sum of these coefficients for
-`i ≥ 1`. No polynomial identity for the transform is needed beyond its compatibility with ring
-homomorphisms.
+Over a normed ring the same bound controls differences. If $`P_2 - P_1` and $`B_2 - B_1` satisfy the
+hypotheses after multiplication by $`r \ge 1`, then the $`k`-th coefficients of $`D_{n,m}(B_2, P_2)`
+and $`D_{n,m}(B_1, P_1)` differ by at most $`r^{-1} \prod_{t < k} \beta_t`
+({forward}`Polynomial.dist_coeff_colemanDBounded_mul_le`). To see this, join the inputs by the
+segments $`B_s = B_1 + s (B_2 - B_1)` and $`P_s = P_1 + s (P_2 - P_1)` over the polynomial ring
+$`R[s]`, and give $`R[s]` the Gauss norm at radius $`r`, in which $`\|s\| = r`. The coefficient
+bound over this ring says that the $`i`-th coefficient in $`s` of the $`k`-th coefficient of
+$`D_{n,m}(B_s, P_s)` has norm at most $`r^{-i} \prod_{t < k} \beta_t`, and the difference of the two
+transforms is the sum of these coefficients for $`i \ge 1`. No polynomial identity for the transform
+is needed beyond its compatibility with ring homomorphisms.
 
-For a power series `F` with Newton majorant `ρ` and `B` restricted at the radii `c² ρᵢ` for some
-`c ≥ 1`, the tails of the truncations from order `a` of `B` and `b` of `F` are small against the
-majorants at the radii `c ρᵢ`. So lengthening the truncations moves the `k`-th coefficients by at
-most `c ^ (-min a b) ∏ i < k, β_B(c² ρᵢ)` (`PowerSeries.dist_coeff_colemanDBounded_trunc_mul_le`).
-Unlike `PowerSeries.norm_coeff_colemanDBounded_trunc_sub_le`, whose truncation orders must grow
-with `k`, this rate is the same for every coefficient relative to its majorant.
+For a power series $`F` with Newton majorant $`\rho` and $`B` restricted at the radii $`c^2 \rho_i`
+for some $`c \ge 1`, the tails of the truncations from order $`a` of $`B` and $`b` of $`F` are small
+against the majorants at the radii $`c \rho_i`. So lengthening the truncations moves the $`k`-th
+coefficients by at most $`c^{-\min(a, b)} \prod_{i < k} \beta_B(c^2 \rho_i)`
+({forward}`PowerSeries.dist_coeff_colemanDBounded_trunc_mul_le`). Unlike
+{forward}`PowerSeries.norm_coeff_colemanDBounded_trunc_sub_le`, whose truncation orders must grow
+with $`k`, this rate is the same for every coefficient relative to its majorant.
 
 ## Main results
 
-* `Polynomial.norm_coeff_colemanDBounded_le`: the uniform coefficient bound for the bounded
+* {forward}`Polynomial.norm_coeff_colemanDBounded_le`: the uniform coefficient bound for the bounded
   Coleman transform of polynomials.
-* `Polynomial.norm_coeff_colemanDBounded_sub_le`: the continuity estimate under agreement of
-  the coefficients of low degree.
-* `PowerSeries.norm_coeff_colemanDBounded_trunc_le`: the bound `∏ i < k, β_B(ρᵢ)` for the
-  transforms of truncations of power series.
-* `Polynomial.dist_coeff_colemanDBounded_mul_le`: the perturbation bound for the bounded
+* {forward}`Polynomial.norm_coeff_colemanDBounded_sub_le`: the continuity estimate under agreement
+  of the coefficients of low degree.
+* {forward}`PowerSeries.norm_coeff_colemanDBounded_trunc_le`: the bound
+  $`\prod_{i < k} \beta_B(\rho_i)` for the transforms of truncations of power series.
+* {forward}`Polynomial.dist_coeff_colemanDBounded_mul_le`: the perturbation bound for the bounded
   Coleman transform of polynomials.
-* `PowerSeries.norm_coeff_colemanDBounded_trunc_sub_le`: the continuity estimate for truncations,
-  in terms of the Coleman majorants of the tails of `B`.
-* `PowerSeries.dist_coeff_colemanDBounded_trunc_mul_le`: the continuity estimate in the
-  truncation orders of `B` and `F`, with a geometric rate uniform in the ranks.
-* `PowerSeries.dist_coeff_colemanDBounded_trunc_mul_trunc_le`: the comparison of the transforms
-  of the truncation of `F * G` and of the product of the truncations of `F` and `G`, with a
-  geometric rate in the truncation order.
-* `PowerSeries.cauchySeq_coeff_colemanDBounded_trunc`: the coefficients of the finite transforms
-  of truncations are Cauchy in both truncation orders.
+* {forward}`PowerSeries.norm_coeff_colemanDBounded_trunc_sub_le`: the continuity estimate for
+  truncations, in terms of the Coleman majorants of the tails of $`B`.
+* {forward}`PowerSeries.dist_coeff_colemanDBounded_trunc_mul_le`: the continuity estimate in the
+  truncation orders of $`B` and $`F`, with a geometric rate uniform in the ranks.
+* {forward}`PowerSeries.dist_coeff_colemanDBounded_trunc_mul_trunc_le`: the comparison of the
+  transforms of the truncation of $`F \cdot G` and of the product of the truncations of $`F` and
+  $`G`, with a geometric rate in the truncation order.
+* {forward}`PowerSeries.cauchySeq_coeff_colemanDBounded_trunc`: the coefficients of the finite
+  transforms of truncations are Cauchy in both truncation orders.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A3.
 -/
 
@@ -112,14 +121,14 @@ namespace Polynomial
 
 variable {R : Type*} [SeminormedCommRing R] {B P : R[X]} {n m : ℕ}
 
-/-- A bound `b` on a weighted coefficient `‖coeff l B‖ * r ^ l` at a radius `r ≥ 0` is
-nonnegative. -/
+/-- A bound {lean}`b` on a weighted coefficient $`\|\operatorname{coeff}(l, B)\| \cdot r^l` at a
+radius $`r \ge 0` is nonnegative. -/
 private theorem nonneg_of_norm_coeff_mul_pow_le {r b : ℝ} {l : ℕ} (hr : 0 ≤ r)
     (h : ‖B.coeff l‖ * r ^ l ≤ b) : 0 ≤ b :=
   (mul_nonneg (norm_nonneg _) (pow_nonneg hr _)).trans h
 
-/-- A bound `β t` on the weighted coefficients of positive degree of `B` bounds the weighted
-coefficient picked by a forward move from `i` to `k > i`. -/
+/-- A bound {lean}`β t` on the weighted coefficients of positive degree of {lean}`B` bounds the
+weighted coefficient picked by a forward move from {lean}`i` to $`k > i`. -/
 private theorem norm_coeff_sub_mul_pow_le {ρ β : ℕ → ℝ}
     (hβ : ∀ t j, ‖B.coeff (j + 1)‖ * ρ t ^ (j + 1) ≤ β t) {i k : ℕ} (h : i < k) (t : ℕ) :
     ‖B.coeff (k - i)‖ * ρ t ^ (k - i) ≤ β t := by
@@ -130,8 +139,8 @@ private theorem norm_coeff_sub_mul_pow_le {ρ β : ℕ → ℝ}
 variable [NormOneClass R]
 
 /-- The norm of a band term of the Leibniz expansion of Coleman's transform. By the crossing
-estimate, the coefficients `aⱼ` it picks are absorbed into powers of `ρ` at the ranks of its
-forward moves, each of which picks a coefficient of `B`. -/
+estimate, the coefficients $`a_j` it picks are absorbed into powers of {lean}`ρ` at the ranks of its
+forward moves, each of which picks a coefficient of {lean}`B`. -/
 private theorem norm_prod_colemanDBounded_term_le {ρ : ℕ → ℝ} (hρ₀ : ∀ i, 0 ≤ ρ i)
     (hρ : Antitone ρ) (hP : ∀ j ≤ n, ‖P.coeff j‖ ≤ ∏ i ∈ range j, ρ i) {σ : Perm (Fin (n + m))}
     (hband : ∀ x : Fin (n + m), ((x : ℕ) < n → (x : ℕ) ≤ σ x ∧ (σ x : ℕ) ≤ x + m) ∧
@@ -174,8 +183,9 @@ private theorem norm_prod_colemanDBounded_term_le {ρ : ℕ → ℝ} (hρ₀ : �
         · simp only [w, hx, ↓reduceIte, Nat.sub_eq_zero_of_le (not_lt.1 hx), pow_zero, mul_one]
 
 /-- A band term of the Leibniz expansion of Coleman's transform with a forward move longer than
-`L` is bounded as in `Polynomial.norm_coeff_colemanDBounded_le`, except that the factor at the
-rank `r` of that move is a bound `γ r` for the coefficients of `B` of degree greater than `L`. -/
+{lean}`L` is bounded as in {forward}`Polynomial.norm_coeff_colemanDBounded_le`, except that the
+factor at the rank $`r` of that move is a bound $`\gamma r` for the coefficients of {lean}`B` of
+degree greater than {lean}`L`. -/
 private theorem norm_prod_colemanDBounded_term_le_sum {ρ β γ : ℕ → ℝ} {L : ℕ}
     (hρ₀ : ∀ i, 0 ≤ ρ i) (hρ : Antitone ρ) (hP : ∀ j ≤ n, ‖P.coeff j‖ ≤ ∏ i ∈ range j, ρ i)
     (hβ : ∀ t j, ‖B.coeff (j + 1)‖ * ρ t ^ (j + 1) ≤ β t)
@@ -212,11 +222,12 @@ private theorem norm_prod_colemanDBounded_term_le_sum {ρ β γ : ℕ → ℝ} {
 
 variable [IsUltrametricDist R]
 
-/-- **Coleman's coefficient bound.** Let `P` and `B` be polynomials over an ultrametric seminormed
-ring with `‖1‖ = 1` and `B(0) = 0`. If `ρ` is a nonnegative antitone sequence with
-`‖coeff j P‖ ≤ ∏ i < j, ρ i` for `j ≤ n`, and `‖coeff l B‖ * ρ t ^ l ≤ β t` for every `t` and every
-`l ≥ 1`, then the `k`-th coefficient of Coleman's transform `D_(n,m)(B, P)` has norm at most
-`∏ t < k, β t`, for all ranks `n` and degree bounds `m`. -/
+/-- *Coleman's coefficient bound.* Let {lean}`P` and {lean}`B` be polynomials over an ultrametric
+seminormed ring with $`\|1\| = 1` and $`B(0) = 0`. If {lean}`ρ` is a nonnegative antitone sequence
+with $`\|\operatorname{coeff}(j, P)\| \le \prod_{i < j} \rho_i` for $`j \le n`, and
+$`\|\operatorname{coeff}(l, B)\| \cdot \rho_t^l \le \beta_t` for every $`t` and every $`l \ge 1`,
+then the {lean}`k`-th coefficient of Coleman's transform $`D_{n,m}(B, P)` has norm at most
+{lean}`∏ t < k, β t`, for all ranks {lean}`n` and degree bounds {lean}`m`. -/
 theorem norm_coeff_colemanDBounded_le {ρ β : ℕ → ℝ}
     (hB₀ : B.coeff 0 = 0) (hρ₀ : ∀ i, 0 ≤ ρ i) (hρ : Antitone ρ)
     (hP : ∀ j ≤ n, ‖P.coeff j‖ ≤ ∏ i ∈ range j, ρ i)
@@ -238,13 +249,15 @@ theorem norm_coeff_colemanDBounded_le {ρ β : ℕ → ℝ}
     fun x hx ↦ ?_
   exact norm_coeff_sub_mul_pow_le hβ (mem_filter.1 hx).2 _
 
-/-- **Continuity of Coleman's transform.** Let `(B, P)` and `(B', P')` be two pairs of polynomials
-over an ultrametric seminormed ring with `‖1‖ = 1`, both obeying the hypotheses of
-`Polynomial.norm_coeff_colemanDBounded_le` for the same `ρ` and `β`, with `B(0) = 0`. Suppose that
-`coeff l B = coeff l B'` for `l ≤ L` and `coeff j P = coeff j P'` for `j ≤ k L`, and that `γ` bounds
-the tails: `‖coeff l B‖ * ρ t ^ l ≤ γ t` and `‖coeff l B'‖ * ρ t ^ l ≤ γ t` for `l > L`. Then the
-`k`-th coefficients of the two Coleman transforms of rank `n` and degree bound `m` differ by at
-most `∑ r < k, γ r * ∏ t < k, t ≠ r, β t`. -/
+/-- *Continuity of Coleman's transform.* Let $`(B, P)` and $`(B', P')` be two pairs of polynomials
+over an ultrametric seminormed ring with $`\|1\| = 1`, both obeying the hypotheses of
+{name}`Polynomial.norm_coeff_colemanDBounded_le` for the same {lean}`ρ` and {lean}`β`, with
+$`B(0) = 0`. Suppose that $`\operatorname{coeff}(l, B) = \operatorname{coeff}(l, B')` for $`l \le L`
+and $`\operatorname{coeff}(j, P) = \operatorname{coeff}(j, P')` for $`j \le k L`, and that {lean}`γ`
+bounds the tails: $`\|\operatorname{coeff}(l, B)\| \cdot \rho_t^l \le \gamma_t` and
+$`\|\operatorname{coeff}(l, B')\| \cdot \rho_t^l \le \gamma_t` for $`l > L`. Then the {lean}`k`-th
+coefficients of the two Coleman transforms of rank {lean}`n` and degree bound {lean}`m` differ by at
+most $`\sum_{r < k} \gamma_r \prod_{t < k,\, t \ne r} \beta_t`. -/
 theorem norm_coeff_colemanDBounded_sub_le {B' P' : R[X]} {L k : ℕ} {ρ β γ : ℕ → ℝ}
     (hB₀ : B.coeff 0 = 0) (hρ₀ : ∀ i, 0 ≤ ρ i) (hρ : Antitone ρ)
     (hP : ∀ j ≤ n, ‖P.coeff j‖ ≤ ∏ i ∈ range j, ρ i)
@@ -310,16 +323,17 @@ open TauCeti.PowerSeries
 
 variable {R : Type*} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
 
-/-- **Coleman's perturbation bound.** Let `ρ` be a nonnegative antitone sequence and `r ≥ 1`. If
-`P₁` has Newton majorant `ρ` up to degree `n`, the perturbation `P₂ - P₁` satisfies the same
-bound after multiplication by `r`, and the coefficients of positive degree of `B₁` and of
-`r (B₂ - B₁)` are bounded by `β` at every radius `ρ t`, where `B₁(0) = B₂(0) = 0`, then the
-coefficients of the bounded Coleman transforms satisfy
-`dist (coeff k D_(n,m)(B₂, P₂)) (coeff k D_(n,m)(B₁, P₁)) * r ≤ ∏ t < k, β t`.
+/-- *Coleman's perturbation bound.* Let {lean}`ρ` be a nonnegative antitone sequence and $`r \ge 1`.
+If {lean}`P₁` has Newton majorant {lean}`ρ` up to degree {lean}`n`, the perturbation $`P_2 - P_1`
+satisfies the same bound after multiplication by {lean}`r`, and the coefficients of positive degree
+of {lean}`B₁` and of $`r (B_2 - B_1)` are bounded by {lean}`β` at every radius $`\rho t`, where
+$`B_1(0) = B_2(0) = 0`, then the coefficients of the bounded Coleman transforms satisfy
+$`\operatorname{dist}(\operatorname{coeff}(k, D_{n,m}(B_2, P_2)), \operatorname{coeff}(k, D_{n,m}(B_1, P_1))) \cdot r \le \prod_{t < k} \beta_t`.
 
-Thus perturbing the inputs by a factor `r⁻¹` relative to their majorants moves every coefficient
-of the transform by at most `r⁻¹` times its coefficient bound
-`Polynomial.norm_coeff_colemanDBounded_le`, uniformly in the ranks `n` and degree bounds `m`. -/
+Thus perturbing the inputs by a factor $`r^{-1}` relative to their majorants moves every coefficient
+of the transform by at most $`r^{-1}` times its coefficient bound
+{name}`Polynomial.norm_coeff_colemanDBounded_le`, uniformly in the ranks {lean}`n` and degree bounds
+{lean}`m`. -/
 theorem dist_coeff_colemanDBounded_mul_le {B₁ B₂ P₁ P₂ : R[X]} {n m : ℕ} {ρ β : ℕ → ℝ} {r : ℝ}
     (hB₁ : B₁.coeff 0 = 0) (hB₂ : B₂.coeff 0 = 0) (hρ₀ : ∀ i, 0 ≤ ρ i) (hρ : Antitone ρ)
     (hr : 1 ≤ r) (hP₁ : ∀ j ≤ n, ‖P₁.coeff j‖ ≤ ∏ i ∈ range j, ρ i)
@@ -389,12 +403,13 @@ variable {R : Type*} [NormedCommRing R]
 
 variable [NormOneClass R] [IsUltrametricDist R]
 
-/-- **Coleman's bound for truncations.** Let `ρ` be a nonnegative antitone Newton majorant of a
-power series `F`, `‖coeff j F‖ ≤ ∏ i < j, ρ i`, and let `B` be restricted at every radius `ρ i`
-with `B(0) = 0`. Then the Coleman transforms of the truncations of `F` along the truncations of
-`B` satisfy `‖coeff k D_(n,m)(trunc a B, trunc b F)‖ ≤ ∏ i < k, β_B(ρ i)`, uniformly in the ranks,
-degree bounds and truncation orders. In particular this bounds
-`D_(N,M)(trunc (M + 1) B, trunc (N + 1) F)`. -/
+/-- *Coleman's bound for truncations.* Let {lean}`ρ` be a nonnegative antitone Newton majorant of a
+power series {lean}`F`, $`\|\operatorname{coeff}(j, F)\| \le \prod_{i < j} \rho_i`, and let
+{lean}`B` be restricted at every radius $`\rho i` with $`B(0) = 0`. Then the Coleman transforms of
+the truncations of {lean}`F` along the truncations of {lean}`B` satisfy
+$`\|\operatorname{coeff}(k, D_{n,m}(\operatorname{trunc}(a, B), \operatorname{trunc}(b, F)))\| \le \prod_{i < k} \beta_B(\rho_i)`,
+uniformly in the ranks, degree bounds and truncation orders. In particular this bounds
+$`D_{N,M}(\operatorname{trunc}(M + 1, B), \operatorname{trunc}(N + 1, F))`. -/
 theorem norm_coeff_colemanDBounded_trunc_le {F B : R⟦X⟧} {ρ : ℕ → ℝ} (hρ₀ : ∀ i, 0 ≤ ρ i)
     (hρ : Antitone ρ) (hF : ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, ρ i)
     (hB : ∀ i, B.IsRestricted (ρ i)) (hB₀ : coeff 0 B = 0) (n m a b k : ℕ) :
@@ -404,13 +419,14 @@ theorem norm_coeff_colemanDBounded_trunc_le {F B : R⟦X⟧} {ρ : ℕ → ℝ} 
     (fun j _ ↦ norm_coeff_trunc_le_prod hρ₀ hF b j)
     (fun t j ↦ norm_coeff_trunc_succ_mul_pow_le_colemanMajorant (hB t) (hρ₀ t) a j) k
 
-/-- **Continuity of Coleman's transform in the truncations.** Let `ρ` be a nonnegative antitone
-Newton majorant of a power series `F`, and let `B` be restricted at every radius `ρ i` with
-`B(0) = 0`. If the truncation orders satisfy `L < a, a'` and `k L < b, b'`, then the `k`-th
-coefficients of the Coleman transforms `D_(n,m)(trunc a B, trunc b F)` and
-`D_(n,m)(trunc a' B, trunc b' F)` differ by at most
-`∑ r < k, β_(B - trunc (L + 1) B)(ρ r) * ∏ t < k, t ≠ r, β_B(ρ t)`, a bound involving the
-Coleman majorants of the tail of `B` beyond degree `L`. -/
+/-- *Continuity of Coleman's transform in the truncations.* Let {lean}`ρ` be a nonnegative antitone
+Newton majorant of a power series {lean}`F`, and let {lean}`B` be restricted at every radius
+$`\rho i` with $`B(0) = 0`. If the truncation orders satisfy $`L < a, a'` and $`k L < b, b'`, then
+the {lean}`k`-th coefficients of the Coleman transforms
+$`D_{n,m}(\operatorname{trunc}(a, B), \operatorname{trunc}(b, F))` and
+$`D_{n,m}(\operatorname{trunc}(a', B), \operatorname{trunc}(b', F))` differ by at most
+$`\sum_{r < k} \beta_{B - \operatorname{trunc}(L + 1, B)}(\rho_r) \prod_{t < k,\, t \ne r} \beta_B(\rho_t)`,
+a bound involving the Coleman majorants of the tail of {lean}`B` beyond degree {lean}`L`. -/
 theorem norm_coeff_colemanDBounded_trunc_sub_le {F B : R⟦X⟧} {ρ : ℕ → ℝ} (hρ₀ : ∀ i, 0 ≤ ρ i)
     (hρ : Antitone ρ) (hF : ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, ρ i)
     (hB : ∀ i, B.IsRestricted (ρ i)) (hB₀ : coeff 0 B = 0) (n m : ℕ) {L k a a' b b' : ℕ}
@@ -437,11 +453,11 @@ theorem norm_coeff_colemanDBounded_trunc_sub_le {F B : R⟦X⟧} {ρ : ℕ → �
     (fun l hl ↦ by simp [coeff_trunc, show l < a by omega, show l < a' by omega])
     (fun j hj ↦ by simp [coeff_trunc, show j < b by omega, show j < b' by omega])
 
-/-- **The finite Coleman transforms are Cauchy.** Let `F` be a power series with `F(0) = 1` and a
-nonnegative antitone Newton majorant `ρ`, and let `B` be restricted at every radius `ρ i` with
-`B(0) = 0`. Then, for each `k`, the `k`-th coefficients of the Coleman transforms
-`D_(N,M)(trunc (M + 1) B, trunc (N + 1) F)` form a Cauchy family as the rank `N` and the degree
-bound `M` tend to infinity independently. -/
+/-- *The finite Coleman transforms are Cauchy.* Let {lean}`F` be a power series with $`F(0) = 1` and
+a nonnegative antitone Newton majorant {lean}`ρ`, and let {lean}`B` be restricted at every radius
+$`\rho i` with $`B(0) = 0`. Then, for each {lean}`k`, the {lean}`k`-th coefficients of the Coleman
+transforms $`D_{N,M}(\operatorname{trunc}(M + 1, B), \operatorname{trunc}(N + 1, F))` form a Cauchy
+family as the rank $`N` and the degree bound $`M` tend to infinity independently. -/
 theorem cauchySeq_coeff_colemanDBounded_trunc {F B : R⟦X⟧} {ρ : ℕ → ℝ} (hρ₀ : ∀ i, 0 ≤ ρ i)
     (hρ : Antitone ρ) (hF : ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, ρ i) (hF₀ : coeff 0 F = 1)
     (hB : ∀ i, B.IsRestricted (ρ i)) (hB₀ : coeff 0 B = 0) (k : ℕ) :
@@ -473,12 +489,13 @@ theorem cauchySeq_coeff_colemanDBounded_trunc {F B : R⟦X⟧} {ρ : ℕ → ℝ
   exact (norm_coeff_colemanDBounded_trunc_sub_le hρ₀ hρ hF hB hB₀ p.1 p.2 (by omega) (by omega)
     (by omega) (by omega)).trans_lt hL
 
-/-- **Continuity of Coleman's transform in the truncation orders.** Let `ρ` be a nonnegative
-antitone Newton majorant of `F`, let `c ≥ 1`, and let `B` be restricted at every radius
-`c² ρ i` with `B(0) = 0`. Lengthening the truncations of `F` and `B` from orders `b` and `a` to
-`b' ≥ b` and `a' ≥ a` moves the `k`-th coefficient of every bounded Coleman transform by at most
-`c ^ (-min a b) ∏ i < k, β_B(c² ρ i)`: the tails of `F` and `B` from these orders on are smaller
-than their majorants at the radii scaled by `c`. -/
+/-- *Continuity of Coleman's transform in the truncation orders.* Let {lean}`ρ` be a nonnegative
+antitone Newton majorant of {lean}`F`, let $`c \ge 1`, and let {lean}`B` be restricted at every
+radius $`c^2 \rho i` with $`B(0) = 0`. Lengthening the truncations of {lean}`F` and {lean}`B` from
+orders {lean}`b` and {lean}`a` to $`b' \ge b` and $`a' \ge a` moves the {lean}`k`-th coefficient of
+every bounded Coleman transform by at most $`c^{-\min(a, b)} \prod_{i < k} \beta_B(c^2 \rho_i)`: the
+tails of {lean}`F` and {lean}`B` from these orders on are smaller than their majorants at the radii
+scaled by {lean}`c`. -/
 theorem dist_coeff_colemanDBounded_trunc_mul_le {F B : R⟦X⟧} {ρ : ℕ → ℝ} (hρ₀ : ∀ i, 0 ≤ ρ i)
     (hρ : Antitone ρ) (hF : ∀ j, ‖coeff j F‖ ≤ ∏ i ∈ range j, ρ i) {c : ℝ} (hc : 1 ≤ c)
     (hB : ∀ i, B.IsRestricted (c ^ 2 * ρ i)) (hB₀ : coeff 0 B = 0) {a a' b b' : ℕ}
@@ -531,11 +548,12 @@ theorem dist_coeff_colemanDBounded_trunc_mul_le {F B : R⟦X⟧} {ρ : ℕ → �
     · omega
     · simpa using hβ₀ t
 
-/-- Let `ρ` be a nonnegative antitone sequence dominating the convolution of the coefficient norms
-of `F` and `G`, let `c ≥ 1`, and let `B` be restricted at every radius `c ρ i` with `B(0) = 0`.
-Replacing the product of the truncations of `F` and `G` at order `b` by the truncation of `F * G`
-moves the `k`-th coefficient of every bounded Coleman transform by at most
-`c ^ (-b) ∏ i < k, β_B(c ρ i)`: the two polynomials agree below degree `b`. -/
+/-- Let {lean}`ρ` be a nonnegative antitone sequence dominating the convolution of the coefficient
+norms of {lean}`F` and {lean}`G`, let $`c \ge 1`, and let {lean}`B` be restricted at every radius
+$`c \rho i` with $`B(0) = 0`. Replacing the product of the truncations of {lean}`F` and {lean}`G` at
+order {lean}`b` by the truncation of $`F \cdot G` moves the {lean}`k`-th coefficient of every
+bounded Coleman transform by at most $`c^{-b} \prod_{i < k} \beta_B(c \rho_i)`: the two polynomials
+agree below degree {lean}`b`. -/
 theorem dist_coeff_colemanDBounded_trunc_mul_trunc_le {F G B : R⟦X⟧} {ρ : ℕ → ℝ}
     (hρ₀ : ∀ i, 0 ≤ ρ i) (hρ : Antitone ρ)
     (hFG : ∀ j, ∑ x ∈ antidiagonal j, ‖coeff x.1 F‖ * ‖coeff x.2 G‖ ≤ ∏ i ∈ range j, ρ i)

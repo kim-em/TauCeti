@@ -10,60 +10,80 @@ public import TauCeti.Analysis.PositiveDefinite.Function.Closure
 public import TauCeti.Analysis.PositiveDefinite.Function.Kernel
 public import TauCeti.Analysis.PositiveDefinite.Limits
 public import TauCeti.Analysis.PositiveDefinite.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-definite functions on an additive commutative group
 
-On an additive commutative group `G` the classical positive-definiteness condition for
-`F : G → ℂ` reads `∑_{i,j} cᵢ · conj(cⱼ) · F(aᵢ - aⱼ) ≥ 0`: the involution is negation, so the
-kernel is the translation-invariant `K(a, b) = F(a - b)`. Mathlib's `star` on a real vector space
-is the identity, not negation, so the generic involutive predicate
-`TauCeti.IsPositiveDefinite` does *not* express this condition for the canonical instances on
-`ℝ` or on a Euclidean space. This file supplies the subtraction-form predicate
-`TauCeti.IsPositiveDefiniteSub` that does, and connects it to the generic theory.
+On an additive commutative group $`G` the classical positive-definiteness condition for
+$`F : G \to \mathbb{C}` reads
+$`\sum_{i,j} c_i \cdot \operatorname{conj}(c_j) \cdot F(a_i - a_j) \ge 0`: the involution is
+negation, so the kernel is the translation-invariant $`K(a, b) = F(a - b)`. Mathlib's {name}`star`
+on a real vector space is the identity, not negation, so the generic involutive predicate
+{name}`TauCeti.IsPositiveDefinite` does _not_ express this condition for the canonical instances on
+$`\mathbb{R}` or on a Euclidean space. This file supplies the subtraction-form predicate
+{forward}`TauCeti.IsPositiveDefiniteSub` that does, and connects it to the generic theory.
 
-The connection runs through the type synonym `TauCeti.WithNegStar G`, a copy of `G` carrying the
-negation involution `star a = -a` as a genuine `StarAddMonoid` instance. Installing that
-involution on `G` itself would clash with Mathlib's star conventions, so it is installed on the
-synonym instead, and `TauCeti.isPositiveDefiniteSub_iff_isPositiveDefinite` transports statements
-across. The synonym is public: a generic lemma with no transfer lemma here can still be applied to
-`fun a : WithNegStar G => F (WithNegStar.ofNegStar a)`.
+The connection runs through the type synonym {forward_lean}`TauCeti.WithNegStar G`, a copy of $`G`
+carrying the negation involution {forward_lean}`star a = -a` as a genuine {name}`StarAddMonoid`
+instance. Installing that involution on $`G` itself would clash with Mathlib's star conventions, so
+it is installed on the synonym instead, and
+{forward}`TauCeti.isPositiveDefiniteSub_iff_isPositiveDefinite` transports statements across. The
+synonym is public: a generic lemma with no transfer lemma here can still be applied to
+{forward_lean (ns := TauCeti)}`fun a : WithNegStar G => F (WithNegStar.ofNegStar a)`.
 
 This instantiation is the predicate in which Bochner's theorem is stated, in
-`TauCeti/Analysis/Bochner/BochnerTheorem.lean`.
+{module -checked}`TauCeti.Analysis.Bochner.BochnerTheorem`.
 
 ## Main declarations
 
-* `TauCeti.WithNegStar`: the type synonym carrying the negation involution.
-* `TauCeti.IsPositiveDefiniteSub`: the subtraction-form positive-definiteness predicate.
-* `TauCeti.isPositiveDefiniteSub_iff_forall_sum_nonneg`: the defining finite-family condition.
-* `TauCeti.isPositiveDefiniteSub_iff_isPositiveDefinite`: the transfer to the generic predicate.
-* `TauCeti.isPositiveDefiniteSub_iff_posSemidef`: the PD-function ↔ PD-kernel equivalence.
-* `TauCeti.isPositiveDefinite_iff_isPositiveDefiniteSub`: agreement with the generic predicate on
-  a group whose own involution is negation.
-* `TauCeti.IsPositiveDefiniteSub.map_zero_nonneg`, `map_zero_re_nonneg`, `map_zero_eq_ofReal_re`,
-  `map_neg`, `conj_symm`, `normSq_le`, `norm_apply_le_map_zero_re`: values at and around the
-  origin.
-* `TauCeti.IsPositiveDefiniteSub.add`, `const_mul`, `real_smul`, `mul`, `sum`, `prod`,
-  `TauCeti.isPositiveDefiniteSub_const`: closure properties.
-* `TauCeti.IsPositiveDefiniteSub.comp_addMonoidHom`, `comp_smul`, `comp_neg`: pullbacks.
-* `TauCeti.IsPositiveDefiniteSub.comp_addEquiv_iff`: invariance under additive equivalences.
-* `TauCeti.IsPositiveDefiniteSub.mul_comp_fst_snd`: products of functions on the two factors.
-* `TauCeti.IsPositiveDefiniteSub.of_tendsto`: pointwise limits.
-* `TauCeti.IsPositiveDefiniteSub.normalize`: normalization to value `1` at the origin.
-* `TauCeti.IsPositiveDefiniteSub.norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub`: the continuity
-  estimate.
-* `TauCeti.IsPositiveDefiniteSub.uniformContinuous_of_continuousAt_zero`: continuity at `0`
-  implies uniform continuity.
-* `TauCeti.abs_sub_le_sqrt_of_isPositiveDefiniteSub`,
-  `TauCeti.uniformContinuous_of_isPositiveDefiniteSub`: the continuity estimate and uniform
+* {forward}`TauCeti.WithNegStar`: the type synonym carrying the negation involution.
+* {forward}`TauCeti.IsPositiveDefiniteSub`: the subtraction-form positive-definiteness predicate.
+* {forward}`TauCeti.isPositiveDefiniteSub_iff_forall_sum_nonneg`: the defining finite-family
+  condition.
+* {forward}`TauCeti.isPositiveDefiniteSub_iff_isPositiveDefinite`: the transfer to the generic
+  predicate.
+* {forward}`TauCeti.isPositiveDefiniteSub_iff_posSemidef`: the PD-function ↔ PD-kernel equivalence.
+* {forward}`TauCeti.isPositiveDefinite_iff_isPositiveDefiniteSub`: agreement with the generic
+  predicate on a group whose own involution is negation.
+* {forward}`TauCeti.IsPositiveDefiniteSub.map_zero_nonneg`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.map_zero_re_nonneg)}`map_zero_re_nonneg`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.map_zero_eq_ofReal_re)}`map_zero_eq_ofReal_re`,
+  {name}`map_neg`, {forward (full := TauCeti.IsPositiveDefiniteSub.conj_symm)}`conj_symm`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.normSq_le)}`normSq_le`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.norm_apply_le_map_zero_re)}`norm_apply_le_map_zero_re`:
+  values at and around the origin.
+* {forward}`TauCeti.IsPositiveDefiniteSub.add`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.const_mul)}`const_mul`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.real_smul)}`real_smul`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.mul)}`mul`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.sum)}`sum`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.prod)}`prod`,
+  {forward}`TauCeti.isPositiveDefiniteSub_const`: closure properties.
+* {forward}`TauCeti.IsPositiveDefiniteSub.comp_addMonoidHom`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.comp_smul)}`comp_smul`,
+  {forward (full := TauCeti.IsPositiveDefiniteSub.comp_neg)}`comp_neg`: pullbacks.
+* {forward}`TauCeti.IsPositiveDefiniteSub.comp_addEquiv_iff`: invariance under additive
+  equivalences.
+* {forward}`TauCeti.IsPositiveDefiniteSub.mul_comp_fst_snd`: products of functions on the two
+  factors.
+* {forward}`TauCeti.IsPositiveDefiniteSub.of_tendsto`: pointwise limits.
+* {forward}`TauCeti.IsPositiveDefiniteSub.normalize`: normalization to value $`1` at the origin.
+* {forward}`TauCeti.IsPositiveDefiniteSub.norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub`: the
+  continuity estimate.
+* {forward}`TauCeti.IsPositiveDefiniteSub.uniformContinuous_of_continuousAt_zero`: continuity at
+  $`0` implies uniform continuity.
+* {forward}`TauCeti.abs_sub_le_sqrt_of_isPositiveDefiniteSub`,
+  {forward}`TauCeti.uniformContinuous_of_isPositiveDefiniteSub`: the continuity estimate and uniform
   continuity for real-valued functions.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
-* W. Rudin, *Fourier Analysis on Groups* (1962), §1.4.
+* W. Rudin, _Fourier Analysis on Groups_ (1962), §1.4.
 -/
 
 public section
@@ -75,12 +95,12 @@ namespace TauCeti
 
 /-! ### The negation involution -/
 
-/-- `WithNegStar G` is a type synonym for an additive commutative group `G`, carrying the negation
-involution `star a = -a`.
+/-- {lean}`WithNegStar G` is a type synonym for an additive commutative group {lean}`G`, carrying
+the negation involution {forward_lean}`star a = -a`.
 
-Mathlib pins no negation `StarAddMonoid` instance on an additive group — on a real vector space
-`star` is the identity — so the involution used by classical positive definiteness is installed on
-this synonym rather than on `G` itself. -/
+Mathlib pins no negation {name}`StarAddMonoid` instance on an additive group — on a real vector
+space {name}`star` is the identity — so the involution used by classical positive definiteness is
+installed on this synonym rather than on {lean}`G` itself. -/
 @[expose] def WithNegStar (G : Type*) : Type _ := G
 
 namespace WithNegStar
@@ -100,10 +120,11 @@ instance : StarAddMonoid (WithNegStar G) where
   star_involutive a := neg_neg a
   star_add a b := neg_add a b
 
-/-- The identity additive equivalence from `G` to its negation-involution copy. -/
+/-- The identity additive equivalence from {lean}`G` to its negation-involution copy. -/
 def toNegStar : G ≃+ WithNegStar G := AddEquiv.refl G
 
-/-- The identity additive equivalence from the negation-involution copy of `G` back to `G`. -/
+/-- The identity additive equivalence from the negation-involution copy of {lean}`G` back to
+{lean}`G`. -/
 def ofNegStar : WithNegStar G ≃+ G := toNegStar.symm
 
 @[simp]
@@ -131,14 +152,15 @@ end WithNegStar
 
 variable {G : Type*} [AddCommGroup G] {F H : G → ℂ}
 
-/-- A function `F : G → ℂ` on an additive commutative group is **positive definite** when, for
-every finite family of scalars `c : Fin n → ℂ` and points `v : Fin n → G`, the Hermitian form
-`∑_{i,j} c i · conj (c j) * F (v i - v j)` is a nonnegative real number (using the order on `ℂ`
-for which `0 ≤ z` means `z` is real and nonnegative).
+/-- A function $`F : G \to \mathbb{C}` on an additive commutative group is *positive definite* when,
+for every finite family of scalars $`c : \operatorname{Fin}(n) \to \mathbb{C}` and points
+$`v : \operatorname{Fin}(n) \to G`, the Hermitian form
+$`\sum_{i,j} c(i) \cdot \operatorname{conj}(c(j)) \cdot F(v(i) - v(j))` is a nonnegative real number
+(using the order on $`\mathbb{C}` for which $`0 \le z` means $`z` is real and nonnegative).
 
 This is the classical translation-invariant condition, the one Bochner's theorem is stated in. It
-is `TauCeti.IsPositiveDefinite` for the negation involution; see
-`TauCeti.isPositiveDefiniteSub_iff_isPositiveDefinite`. -/
+is {name}`TauCeti.IsPositiveDefinite` for the negation involution; see
+{forward}`TauCeti.isPositiveDefiniteSub_iff_isPositiveDefinite`. -/
 def IsPositiveDefiniteSub (F : G → ℂ) : Prop :=
   ∀ (n : ℕ) (c : Fin n → ℂ) (v : Fin n → G),
     0 ≤ ∑ i, ∑ j, c i * conj (c j) * F (v i - v j)
@@ -151,7 +173,7 @@ theorem isPositiveDefiniteSub_iff_forall_sum_nonneg :
   Iff.rfl
 
 /-- Subtraction-form positive definiteness is the generic involutive predicate for the negation
-involution, read on the type synonym `TauCeti.WithNegStar`. -/
+involution, read on the type synonym {name}`TauCeti.WithNegStar`. -/
 theorem isPositiveDefiniteSub_iff_isPositiveDefinite :
     IsPositiveDefiniteSub F ↔
       IsPositiveDefinite fun a : WithNegStar G => F (WithNegStar.ofNegStar a) := by
@@ -169,14 +191,15 @@ theorem isPositiveDefinite (hF : IsPositiveDefiniteSub F) :
     IsPositiveDefinite fun a : WithNegStar G => F (WithNegStar.ofNegStar a) :=
   isPositiveDefiniteSub_iff_isPositiveDefinite.mp hF
 
-/-- Positive-definiteness holds for an arbitrary finite index type, not just `Fin n`. -/
+/-- Positive-definiteness holds for an arbitrary finite index type, not just {forward_lean}`Fin n`.
+-/
 theorem sum_nonneg (hF : IsPositiveDefiniteSub F) {ι : Type*} [Fintype ι] (c : ι → ℂ) (v : ι → G) :
     0 ≤ ∑ i, ∑ j, c i * conj (c j) * F (v i - v j) := by
   simpa [sub_eq_add_neg] using
     hF.isPositiveDefinite.sum_nonneg c fun i => WithNegStar.toNegStar (v i)
 
 /-- A subtraction-form positive-definite function gives the translation-invariant
-positive-definite kernel `K(a, b) = F (a - b)`. -/
+positive-definite kernel $`K(a, b) = F(a - b)`. -/
 theorem posSemidef (hF : IsPositiveDefiniteSub F) :
     Matrix.PosSemidef fun a b : G => F (a - b) := by
   have h := hF.isPositiveDefinite.posSemidef.submatrix fun a : G => WithNegStar.toNegStar a
@@ -189,7 +212,7 @@ theorem posSemidef (hF : IsPositiveDefiniteSub F) :
     simp [sub_eq_add_neg]
   exact heq ▸ h
 
-/-- A function whose translation-invariant kernel `K(a, b) = F (a - b)` is positive definite is
+/-- A function whose translation-invariant kernel $`K(a, b) = F(a - b)` is positive definite is
 positive definite. -/
 theorem of_posSemidef (hK : Matrix.PosSemidef fun a b : G => F (a - b)) :
     IsPositiveDefiniteSub F := by
@@ -206,8 +229,8 @@ theorem of_posSemidef (hK : Matrix.PosSemidef fun a b : G => F (a - b)) :
 
 end IsPositiveDefiniteSub
 
-/-- The PD-function ↔ PD-kernel equivalence in its classical translation-invariant form: `F` is
-positive definite if and only if the kernel `K(a, b) = F (a - b)` is positive definite. -/
+/-- The PD-function ↔ PD-kernel equivalence in its classical translation-invariant form: {lean}`F`
+is positive definite if and only if the kernel $`K(a, b) = F(a - b)` is positive definite. -/
 theorem isPositiveDefiniteSub_iff_posSemidef :
     IsPositiveDefiniteSub F ↔ Matrix.PosSemidef fun a b : G => F (a - b) :=
   ⟨IsPositiveDefiniteSub.posSemidef, IsPositiveDefiniteSub.of_posSemidef⟩
@@ -222,21 +245,21 @@ theorem isPositiveDefinite_iff_isPositiveDefiniteSub [StarAddMonoid G]
 
 namespace IsPositiveDefiniteSub
 
-/-- The value of a positive-definite function at `0` is real and nonnegative. -/
+/-- The value of a positive-definite function at $`0` is real and nonnegative. -/
 theorem map_zero_nonneg (hF : IsPositiveDefiniteSub F) : 0 ≤ F 0 := by
   simpa using hF.isPositiveDefinite.map_zero_nonneg
 
-/-- The value of a positive-definite function at `0` has zero imaginary part. -/
+/-- The value of a positive-definite function at $`0` has zero imaginary part. -/
 @[simp]
 theorem map_zero_im (hF : IsPositiveDefiniteSub F) : (F 0).im = 0 :=
   ((Complex.nonneg_iff.mp hF.map_zero_nonneg).2).symm
 
-/-- The real part of the value of a positive-definite function at `0` is nonnegative. -/
+/-- The real part of the value of a positive-definite function at $`0` is nonnegative. -/
 theorem map_zero_re_nonneg (hF : IsPositiveDefiniteSub F) : 0 ≤ (F 0).re :=
   (Complex.nonneg_iff.mp hF.map_zero_nonneg).1
 
-/-- The value at the origin of a positive-definite function is the real number `(F 0).re`, viewed
-as a complex number. -/
+/-- The value at the origin of a positive-definite function is the real number {lean}`(F 0).re`,
+viewed as a complex number. -/
 theorem map_zero_eq_ofReal_re (hF : IsPositiveDefiniteSub F) : F 0 = ((F 0).re : ℂ) := by
   simpa using hF.isPositiveDefinite.map_zero_eq_ofReal_re
 
@@ -247,13 +270,13 @@ theorem map_zero_re_pos_of_ne_zero (hF : IsPositiveDefiniteSub F) (h0 : F 0 ≠ 
   refine hF.isPositiveDefinite.map_zero_re_pos_of_ne_zero ?_
   simpa using h0
 
-/-- A positive-definite function is conjugate symmetric: `conj (F (b - a)) = F (a - b)`. -/
+/-- A positive-definite function is conjugate symmetric: {lean}`conj (F (b - a)) = F (a - b)`. -/
 @[simp]
 theorem conj_symm (hF : IsPositiveDefiniteSub F) (a b : G) : conj (F (b - a)) = F (a - b) := by
   simpa [sub_eq_add_neg] using
     hF.isPositiveDefinite.conj_symm (WithNegStar.toNegStar a) (WithNegStar.toNegStar b)
 
-/-- A positive-definite function satisfies `F (-a) = conj (F a)`. -/
+/-- A positive-definite function satisfies {lean}`F (-a) = conj (F a)`. -/
 theorem map_neg (hF : IsPositiveDefiniteSub F) (a : G) : F (-a) = conj (F a) := by
   simpa using (hF.conj_symm 0 a).symm
 
@@ -270,14 +293,15 @@ theorem norm_apply_le_map_zero_re (hF : IsPositiveDefiniteSub F) (a : G) : ‖F 
     (WithNegStar.toNegStar a) rfl
 
 -- Not a `simp` lemma: the conclusion `F a = 0` has a variable head symbol, which Lean rejects.
-/-- **A positive-definite function with `(F 0).re = 0` vanishes identically.** -/
+/-- *A positive-definite function with {lean}`(F 0).re = 0` vanishes identically.* -/
 theorem apply_eq_zero_of_map_zero_re_eq_zero (hF : IsPositiveDefiniteSub F) (h0 : (F 0).re = 0)
     (a : G) : F a = 0 := by
   simpa using hF.isPositiveDefinite.apply_eq_zero_of_map_zero_re_eq_zero (by simpa using h0)
     (WithNegStar.toNegStar a)
 
-/-- **The continuity estimate** for a positive-definite function on an additive commutative
-group: `‖F x - F y‖ ^ 2 ≤ 2 Re F(0) (Re F(0) - Re F(x - y))`. -/
+/-- *The continuity estimate* for a positive-definite function on an additive commutative group:
+$`\|F x - F y\|^2 \le 2 \operatorname{Re} F(0) (\operatorname{Re} F(0) - \operatorname{Re} F(x - y))`.
+-/
 theorem norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub (hF : IsPositiveDefiniteSub F) (x y : G) :
     ‖F x - F y‖ ^ 2 ≤ 2 * (F 0).re * ((F 0).re - (F (x - y)).re) := by
   simpa [sub_eq_add_neg] using
@@ -381,7 +405,7 @@ theorem normalize (hF : IsPositiveDefiniteSub F) :
   isPositiveDefiniteSub_iff_isPositiveDefinite.mpr (by
     simpa using hF.isPositiveDefinite.normalize)
 
-/-- The normalized function has value `1` at the origin. -/
+/-- The normalized function has value $`1` at the origin. -/
 @[simp]
 theorem normalize_apply_zero (hF : IsPositiveDefiniteSub F) (h0 : F 0 ≠ 0) :
     (((F 0).re)⁻¹ : ℂ) * F 0 = 1 := by
@@ -390,7 +414,7 @@ theorem normalize_apply_zero (hF : IsPositiveDefiniteSub F) (h0 : F 0 ≠ 0) :
   norm_cast
   exact inv_mul_cancel₀ hpos.ne'
 
-/-- A normalized positive-definite function is bounded by `1`. -/
+/-- A normalized positive-definite function is bounded by $`1`. -/
 theorem norm_normalize_apply_le_one (hF : IsPositiveDefiniteSub F) (a : G) :
     ‖(((F 0).re)⁻¹ : ℂ) * F a‖ ≤ 1 := by
   simpa using hF.isPositiveDefinite.norm_normalize_apply_le_one_of_star_eq_neg
@@ -430,9 +454,9 @@ theorem isPositiveDefiniteSub_zero : IsPositiveDefiniteSub (fun _ : G => (0 : �
 
 /-! ### Real-valued positive-definite functions -/
 
-/-- **The continuity estimate** for a real positive-definite function `C` on an additive
-commutative group: `|C(s + h) - C(s)| ≤ √(2 C(0) (C(0) - C(h)))`. See C. Gaetan and X. Guyon,
-*Spatial Statistics and Modeling*, Springer, 2010, proof of Proposition 1.1, p. 4. -/
+/-- *The continuity estimate* for a real positive-definite function {lean}`C` on an additive
+commutative group: $`|C(s + h) - C(s)| \le \sqrt{2 C(0) (C(0) - C(h))}`. See C. Gaetan and X. Guyon,
+_Spatial Statistics and Modeling_, Springer, 2010, proof of Proposition 1.1, p. 4. -/
 theorem abs_sub_le_sqrt_of_isPositiveDefiniteSub {C : G → ℝ}
     (hC : IsPositiveDefiniteSub fun h => (C h : ℂ)) (s h : G) :
     |C (s + h) - C s| ≤ √(2 * C 0 * (C 0 - C h)) :=
@@ -441,7 +465,7 @@ theorem abs_sub_le_sqrt_of_isPositiveDefiniteSub {C : G → ℝ}
       hC.norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub (s + h) s
 
 /-- A real positive-definite function on a seminormed additive commutative group that is
-continuous at `0` is uniformly continuous. -/
+continuous at $`0` is uniformly continuous. -/
 theorem uniformContinuous_of_isPositiveDefiniteSub {E : Type*} [SeminormedAddCommGroup E]
     {C : E → ℝ} (hC : IsPositiveDefiniteSub fun h => (C h : ℂ)) (h0 : ContinuousAt C 0) :
     UniformContinuous C :=

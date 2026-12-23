@@ -13,81 +13,94 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.SmulLeft
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of coordinates between open sets
 
-Let `κ` be a diffeomorphism from an open set of `ℝⁿ` onto another, for instance the transition map
-between two charts of a manifold, and `a` a classical symbol of order `m`. For cutoffs `φ`, `ψ`
-with compact supports in the source of `κ`, the operator
+Let $`\kappa` be a diffeomorphism from an open set of $`\mathbb{R}^n` onto another, for instance the
+transition map between two charts of a manifold, and $`a` a classical symbol of order $`m`. For
+cutoffs $`\varphi`, $`\psi` with compact supports in the source of $`\kappa`, the operator
 
-`u ↦ φ · Op(a) ((ψ u) ∘ κ⁻¹) ∘ κ`,
+$`u \mapsto \varphi \cdot \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa`,
 
-with `(ψ u) ∘ κ⁻¹` extended by `0` off the target of `κ`, is `Op(b)` for a classical symbol `b` of
-order `m` whose principal symbol is `φ(x) ψ(x) σ(a)(κ x, (Dκ(x)*)⁻¹ ξ)`
-(`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq`). This is the comparison
-needed between the compressions of an operator on a manifold to two overlapping charts, and it
-shows that the principal symbol transforms as a function on the cotangent bundle.
+with $`(\psi u) \circ \kappa^{-1}` extended by $`0` off the target of $`\kappa`, is
+$`\operatorname{Op}(b)` for a classical symbol $`b` of order $`m` whose principal symbol is
+$`\varphi(x) \psi(x) \sigma(a)(\kappa(x), (D\kappa(x)^*)^{-1} \xi)`
+({forward}`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq`). This is the
+comparison needed between the compressions of an operator on a manifold to two overlapping charts,
+and it shows that the principal symbol transforms as a function on the cotangent bundle.
 
-`TauCeti.ClassicalSymbol.exists_quantizeSchwartzValue_comp_eq` in
-`TauCeti.Analysis.Pseudodifferential.CoordinateChange.Basic` proves this for a diffeomorphism of the
-whole space whose averaged derivatives `∫₀¹ Dκ(y + t (x - y)) dt` (`hadamardFactor`) are
-invertible on the relevant sets. The theorem here applies to every diffeomorphism between open
-sets, with no condition on its averaged derivatives.
+{name}`TauCeti.ClassicalSymbol.exists_quantizeSchwartzValue_comp_eq` in
+{module}`TauCeti.Analysis.Pseudodifferential.CoordinateChange.Basic` proves this for a
+diffeomorphism of the whole space whose averaged derivatives
+$`\int_0^1 D\kappa(y + t (x - y)) \, dt` ({name}`hadamardFactor`) are invertible on the relevant
+sets. The theorem here applies to every diffeomorphism between open sets, with no condition on its
+averaged derivatives.
 
 The full symbol transforms by the complete expansion of Hörmander's Theorem 18.1.17: for every
-symbol `a` of order `m`, the same operator is `Op(b)` for a symbol `b` of order `m` with
+symbol $`a` of order $`m`, the same operator is $`\operatorname{Op}(b)` for a symbol $`b` of order
+$`m` with
 
-`b ∼ ∑ₖ φ Tₖ(a)`, `Tₖ(a) = TauCeti.kuranishiTerm κ ψ a.coefficient k`,
+$`b \sim \sum_k \varphi T_k(a)`, $`T_k(a) =` {name}`TauCeti.kuranishiTerm` applied to $`\kappa`,
+$`\psi`, the coefficient of $`a` and $`k`,
 
-the terms of order `m - k` computed from the Kuranishi amplitude of `a`, `κ` and `ψ` alone
-(`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_smul_quantizeSchwartzValue_comp_eq`).
+the terms of order $`m - k` computed from the Kuranishi amplitude of $`a`, $`\kappa` and $`\psi`
+alone
+({forward}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_smul_quantizeSchwartzValue_comp_eq`).
 This is what relates the full symbols of one operator in two overlapping charts, modulo smoothing
-symbols. The proof follows the same localization: near each point `Tₖ(a)` only sees `κ` near that
-point (`Filter.EventuallyEq.kuranishiTerm_eq`), where it is the term of the global diffeomorphism
-(`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_quantizeSchwartzValue_comp_eq`); the
-terms vanish off the support of `ψ` (`TauCeti.kuranishiTerm_eq_zero_of_notMem_tsupport`) and are
-additive in `ψ` (`TauCeti.kuranishiTerm_sum`), so they add up over the partition of unity.
+symbols. The proof follows the same localization: near each point $`T_k(a)` only sees $`\kappa` near
+that point ({name}`Filter.EventuallyEq.kuranishiTerm_eq`), where it is the term of the global
+diffeomorphism
+({name}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_quantizeSchwartzValue_comp_eq`); the
+terms vanish off the support of $`\psi` ({name}`TauCeti.kuranishiTerm_eq_zero_of_notMem_tsupport`)
+and are additive in $`\psi` ({name}`TauCeti.kuranishiTerm_sum`), so they add up over the partition
+of unity.
 
 ## The argument
 
-* Near every point of its source, `κ` agrees with a diffeomorphism of the whole space whose
-  derivative stays within `‖Dκ(x₀)⁻¹‖⁻¹ / 2` of `Dκ(x₀)`
-  (`ContDiffOn.exists_homeomorph_eventuallyEq_nnNorm_fderiv_sub_le`), so all its derivatives and
-  averaged derivatives are invertible
-  (`OpenPartialHomeomorph.exists_eqOn_homeomorph_isUnit_hadamardFactor`).
-* A partition of unity splits `ψ` into pieces `ψ ρᵢ` supported in such neighbourhoods `Nᵢ`, and
-  `v = (ψ u) ∘ κ⁻¹` accordingly.
-* For one piece, a cutoff `χ` equal to `1` near the support of `ψ ρᵢ` and supported in `Nᵢ` splits
-  the output cutoff as `φ = φ χ + φ (1 - χ)`. On the support of `φ χ` the map `κ` is the global
-  diffeomorphism, so the theorem for diffeomorphisms of the whole space applies, after cutting the
-  symbol off in space (`TauCeti.ClassicalSymbol.smulLeft`). On the support of `φ (1 - χ)`, `κ x`
-  stays away from the support of the input, where `Op(a)` is the integral operator with its
-  off-diagonal kernel (`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`),
-  which is smooth there.
-* Such an integral operator, read through `κ`, has the smooth compactly supported kernel
-  `φ(x) ψ(y) |det Dκ(y)| K(κ x, κ y)`, so it is the quantization of a smoothing symbol
-  (`TauCeti.exists_isSmoothing_smul_integral_comp_eq`).
+* Near every point of its source, $`\kappa` agrees with a diffeomorphism of the whole space whose
+  derivative stays within $`\|D\kappa(x_0)^{-1}\|^{-1} / 2` of $`D\kappa(x_0)`
+  ({name}`ContDiffOn.exists_homeomorph_eventuallyEq_nnNorm_fderiv_sub_le`), so all its derivatives
+  and averaged derivatives are invertible
+  ({name}`OpenPartialHomeomorph.exists_eqOn_homeomorph_isUnit_hadamardFactor`).
+* A partition of unity splits $`\psi` into pieces $`\psi \rho_i` supported in such neighbourhoods
+  $`N_i`, and $`v = (\psi u) \circ \kappa^{-1}` accordingly.
+* For one piece, a cutoff $`\chi` equal to $`1` near the support of $`\psi \rho_i` and supported in
+  $`N_i` splits the output cutoff as $`\varphi = \varphi \chi + \varphi (1 - \chi)`. On the support
+  of $`\varphi \chi` the map $`\kappa` is the global diffeomorphism, so the theorem for
+  diffeomorphisms of the whole space applies, after cutting the symbol off in space
+  ({name}`TauCeti.ClassicalSymbol.smulLeft`). On the support of $`\varphi (1 - \chi)`, $`\kappa x`
+  stays away from the support of the input, where $`\operatorname{Op}(a)` is the integral operator
+  with its off-diagonal kernel
+  ({name}`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`), which is smooth
+  there.
+* Such an integral operator, read through $`\kappa`, has the smooth compactly supported kernel
+  $`\varphi(x) \psi(y) |\det D\kappa(y)| K(\kappa(x), \kappa(y))`, so it is the quantization of a
+  smoothing symbol ({forward}`TauCeti.exists_isSmoothing_smul_integral_comp_eq`).
 
 ## Main results
 
-* `TauCeti.exists_isSmoothing_smul_integral_comp_eq`: an integral operator whose kernel is smooth
-  where it is used is, after a change of variables and cutoffs, the quantization of a smoothing
-  symbol.
-* `TauCeti.Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq`: with cutoffs of
-  disjoint supports, the transported operator `u ↦ φ · Op(a) ((ψ u) ∘ κ⁻¹) ∘ κ` is the
+* {forward}`TauCeti.exists_isSmoothing_smul_integral_comp_eq`: an integral operator whose kernel is
+  smooth where it is used is, after a change of variables and cutoffs, the quantization of a
+  smoothing symbol.
+* {forward}`TauCeti.Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq`: with cutoffs of
+  disjoint supports, the transported operator
+  $`u \mapsto \varphi \cdot \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa` is the
   quantization of a smoothing symbol.
-* `TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq`: changes of coordinates by
-  diffeomorphisms between open sets preserve classical symbols, and the principal symbol
-  transforms by the cotangent map.
-* `TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_smul_quantizeSchwartzValue_comp_eq`:
+* {forward}`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq`: changes of
+  coordinates by diffeomorphisms between open sets preserve classical symbols, and the principal
+  symbol transforms by the cotangent map.
+* {forward}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_smul_quantizeSchwartzValue_comp_eq`:
   the complete expansion of a symbol under a diffeomorphism between open sets.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1,
   Theorem 18.1.17 and Definition 18.1.20.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -102,8 +115,8 @@ namespace TauCeti
 variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- A function `v` equal to `(ψ u) ∘ κ⁻¹` on the target of `κ` and to `0` off it is supported in
-the image of the support of `ψ`. -/
+/-- A function {lean}`v` equal to $`(\psi u) \circ \kappa^{-1}` on the target of {lean}`κ` and to
+$`0` off it is supported in the image of the support of {lean}`ψ`. -/
 private theorem support_subset_image_support
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     {ψ : CoordinateSpace n → ℝ} {M : Type*} [Zero M] [SMulWithZero ℝ M]
@@ -114,8 +127,8 @@ private theorem support_subset_image_support
   refine ⟨κ.symm z, fun h ↦ hz ?_, κ.right_inv hzt⟩
   rw [← κ.right_inv hzt, hv _ (κ.map_target hzt), h, zero_smul]
 
-/-- If moreover `ψ` has compact support in the source of `κ`, then `v` has compact support, in the
-image of the support of `ψ`. -/
+/-- If moreover {lean}`ψ` has compact support in the source of {lean}`κ`, then {lean}`v` has compact
+support, in the image of the support of {lean}`ψ`. -/
 private theorem hasCompactSupport_and_tsupport_subset_image
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     {ψ : CoordinateSpace n → ℝ} (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ κ.source)
@@ -129,8 +142,8 @@ private theorem hasCompactSupport_and_tsupport_subset_image
   exact ⟨.intro' hK hK.isClosed fun z hz ↦ Function.notMem_support.1 fun h ↦ hz (hvK h),
     hK.isClosed.closure_subset_iff.2 hvK⟩
 
-/-- If `κ` agrees with an injective map `κ'` on a set `N` containing the support of `ψ`, then
-`v ∘ κ' = ψ u` everywhere. -/
+/-- If {lean}`κ` agrees with an injective map {lean}`κ'` on a set {lean}`N` containing the support
+of {lean}`ψ`, then $`v \circ \kappa' = \psi u` everywhere. -/
 private theorem apply_eq_smul_of_eqOn
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     {κ' : CoordinateSpace n → CoordinateSpace n} (hκ' : Function.Injective κ')
@@ -148,9 +161,10 @@ private theorem apply_eq_smul_of_eqOn
   rw [← hNκ hy'N] at hyy'
   exact hy (hκ' hyy' ▸ hy'N)
 
-/-- **Splitting the input.** If `∑ i ∈ t, ρ i = 1` on the support of `ψ`, a function `v` equal to
-`(ψ u) ∘ κ⁻¹` on the target of `κ` and to `0` off it is the sum of Schwartz functions `w i` equal to
-`(ψ ρ i u) ∘ κ⁻¹` on the target and to `0` off it. -/
+/-- *Splitting the input.* If {lean}`∑ i ∈ t, ρ i = 1` on the support of {lean}`ψ`, a function
+{lean}`v` equal to $`(\psi u) \circ \kappa^{-1}` on the target of {lean}`κ` and to $`0` off it is
+the sum of Schwartz functions $`w_i` equal to $`(\psi \rho i u) \circ \kappa^{-1}` on the target and
+to $`0` off it. -/
 private theorem exists_sum_eq
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target) {ψ : CoordinateSpace n → ℝ}
@@ -192,10 +206,10 @@ private theorem exists_sum_eq
     ring_nf
   · simp [hw, hv0 z hz]
 
-/-- **Transporting a cut-off Schwartz function.** For a cutoff `ψ` with compact support in the
-source of a partial diffeomorphism `κ` and a Schwartz function `u`, the function equal to
-`(ψ u) ∘ κ⁻¹` on the target of `κ` and to `0` off it is a Schwartz function. These are the inputs
-`v` of the changes of coordinates below. -/
+/-- *Transporting a cut-off Schwartz function.* For a cutoff {lean}`ψ` with compact support in the
+source of a partial diffeomorphism {lean}`κ` and a Schwartz function {lean}`u`, the function equal
+to $`(\psi u) \circ \kappa^{-1}` on the target of {lean}`κ` and to $`0` off it is a Schwartz
+function. These are the inputs $`v` of the changes of coordinates below. -/
 theorem exists_schwartzMap_apply_eq_smul
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target) {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ)
@@ -222,12 +236,14 @@ theorem exists_schwartzMap_apply_eq_smul
 
 variable [CompleteSpace V] [CompleteSpace W]
 
-/-- **Integral operators under a change of variables.** Let `κ` be a diffeomorphism from an open
-set of `ℝⁿ` onto another, and let `K(z, w)` be smooth on an open set `O`. If `φ` and `ψ` are cutoffs
-with compact supports in the source of `κ` such that `(κ x, κ y) ∈ O` for `x` in the support of `φ`
-and `y` in that of `ψ`, then the operator `u ↦ φ(x) ∫ K(κ x, w) ((ψ u) ∘ κ⁻¹)(w) dw` is the
-quantization of a smoothing symbol: its kernel `φ(x) ψ(y) |det Dκ(y)| K(κ x, κ y)` is smooth and
-compactly supported. -/
+/-- *Integral operators under a change of variables.* Let {lean}`κ` be a diffeomorphism from an open
+set of $`\mathbb{R}^n` onto another, and let $`K(z, w)` be smooth on an open set {lean}`O`. If
+{lean}`φ` and {lean}`ψ` are cutoffs with compact supports in the source of {lean}`κ` such that
+$`(\kappa x, \kappa y) \in O` for $`x` in the support of {lean}`φ` and $`y` in that of {lean}`ψ`,
+then the operator $`u \mapsto \varphi(x) \int K(\kappa(x), w) ((\psi u) \circ \kappa^{-1})(w) \, dw`
+is the quantization of a smoothing symbol: its kernel
+$`\varphi(x) \psi(y) |\det D\kappa(y)| K(\kappa(x), \kappa(y))` is smooth and compactly supported.
+-/
 theorem exists_isSmoothing_smul_integral_comp_eq
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ : ContDiffOn ℝ ∞ κ κ.source) (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target)
@@ -284,10 +300,12 @@ theorem exists_isSmoothing_smul_integral_comp_eq
   · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hy (hψs h)]
     simp
 
-/-- **Changes of coordinates with disjoint cutoffs.** Let `κ` be a diffeomorphism from an open set
-of `ℝⁿ` onto another and `φ`, `ψ` cutoffs with compact supports in its source, whose supports are
-disjoint. Then for every symbol `a`, the operator `u ↦ φ · Op(a) ((ψ u) ∘ κ⁻¹) ∘ κ` is the
-quantization of a smoothing symbol: away from the diagonal the kernel of `Op(a)` is smooth. -/
+/-- *Changes of coordinates with disjoint cutoffs.* Let {lean}`κ` be a diffeomorphism from an open
+set of $`\mathbb{R}^n` onto another and {lean}`φ`, {lean}`ψ` cutoffs with compact supports in its
+source, whose supports are disjoint. Then for every symbol {lean}`a`, the operator
+$`u \mapsto \varphi \cdot \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa` is the
+quantization of a smoothing symbol: away from the diagonal the kernel of $`\operatorname{Op}(a)` is
+smooth. -/
 theorem Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq (a : Symbol n V W m)
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ : ContDiffOn ℝ ∞ κ κ.source) (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target)
@@ -314,10 +332,11 @@ theorem Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq (a : Symbol
 
 /-! ### Localization -/
 
-/-- **Localizing a change of coordinates.** The support of a cutoff `ψ` with compact support in the
-source of a diffeomorphism `κ` between open sets is covered by finitely many open sets `N i` on
-which `κ` agrees with a global diffeomorphism `κ' i` whose derivatives and Hadamard factors are all
-invertible, and `ψ` splits into the pieces `ψ ρ i` by a subordinate partition of unity `ρ`. -/
+/-- *Localizing a change of coordinates.* The support of a cutoff {lean}`ψ` with compact support in
+the source of a diffeomorphism {lean}`κ` between open sets is covered by finitely many open sets
+$`N_i` on which {lean}`κ` agrees with a global diffeomorphism $`\kappa' i` whose derivatives and
+Hadamard factors are all invertible, and {lean}`ψ` splits into the pieces $`\psi \rho i` by a
+subordinate partition of unity $`\rho`. -/
 private theorem exists_finset_sum_eq_one_eqOn_homeomorph
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ : ContDiffOn ℝ ∞ κ κ.source) (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target)
@@ -341,10 +360,12 @@ private theorem exists_finset_sum_eq_one_eqOn_homeomorph
   rw [← Finset.mul_sum, hρ1 x (subset_tsupport _ hx), mul_one]
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **Changes of coordinates of a cut-off symbol near a point.** Let `κ` agree with an injective map
-`κ'` on a set `N` containing the supports of `φ` and `ψ`, and let `θ ∘ κ' = 1` where `φ ≠ 0`. If the
-operator `Op(θ a)` transported by `κ'` is `Op(b)`, then `u ↦ φ · Op(a) ((ψ u) ∘ κ⁻¹) ∘ κ` is
-`Op(φ b)`. -/
+/-- *Changes of coordinates of a cut-off symbol near a point.* Let {lean}`κ` agree with an injective
+map {lean}`κ'` on a set {lean}`N` containing the supports of {lean}`φ` and {lean}`ψ`, and let
+$`\theta \circ \kappa' = 1` where $`\varphi \ne 0`. If the operator $`\operatorname{Op}(\theta a)`
+transported by {lean}`κ'` is $`\operatorname{Op}(b)`, then
+$`u \mapsto \varphi \cdot \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa` is
+$`\operatorname{Op}(\varphi b)`. -/
 private theorem Symbol.smul_quantizeSchwartzValue_comp_eq_smulLeft (a : Symbol n V W m)
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     {κ' : CoordinateSpace n → CoordinateSpace n} (hκ' : Function.Injective κ')
@@ -367,10 +388,11 @@ private theorem Symbol.smul_quantizeSchwartzValue_comp_eq_smulLeft (a : Symbol n
   rw [hθφ x hx, hNκ (hφN (subset_tsupport _ hx))]
   simp
 
-/-- **Splitting the output cutoff.** Let `ψ` have compact support in an open subset `N` of the
-source of `κ`. Then `φ = φ χ + φ (1 - χ)` for a cutoff `χ` supported in `N` and equal to `1` near
-the support of `ψ`, and the part cut off by `φ (1 - χ)`, whose support is disjoint from that of `ψ`,
-is smoothing (`TauCeti.Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq`). -/
+/-- *Splitting the output cutoff.* Let {lean}`ψ` have compact support in an open subset {lean}`N` of
+the source of {lean}`κ`. Then $`\varphi = \varphi \chi + \varphi (1 - \chi)` for a cutoff $`\chi`
+supported in {lean}`N` and equal to $`1` near the support of {lean}`ψ`, and the part cut off by
+$`\varphi (1 - \chi)`, whose support is disjoint from that of {lean}`ψ`, is smoothing
+({name}`TauCeti.Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq`). -/
 private theorem Symbol.exists_cutoff_isSmoothing_smul_quantizeSchwartzValue_comp_eq
     (a : Symbol n V W m) {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ : ContDiffOn ℝ ∞ κ κ.source) (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target)
@@ -400,9 +422,12 @@ private theorem Symbol.exists_cutoff_isSmoothing_smul_quantizeSchwartzValue_comp
   ring
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **Assembling the pieces of the input.** If `∑ i ∈ s, ρ i = 1` on the support of `ψ` and, for
-every piece `ψ ρ i` of `ψ`, the operator `u ↦ φ · Op(a) ((ψ ρ i u) ∘ κ⁻¹) ∘ κ` is `Op(b i)`, then
-the operator `u ↦ φ · Op(a) ((ψ u) ∘ κ⁻¹) ∘ κ` is `Op(∑ i ∈ s, b i)`. -/
+/-- *Assembling the pieces of the input.* If {lean}`∑ i ∈ s, ρ i = 1` on the support of {lean}`ψ`
+and, for every piece $`\psi \rho i` of {lean}`ψ`, the operator
+$`u \mapsto \varphi \cdot \operatorname{Op}(a) ((\psi \rho i u) \circ \kappa^{-1}) \circ \kappa` is
+$`\operatorname{Op}(b_i)`, then the operator
+$`u \mapsto \varphi \cdot \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa` is
+$`\operatorname{Op}(\sum_{i \in s} b_i)`. -/
 private theorem Symbol.smul_quantizeSchwartzValue_comp_eq_sum (a : Symbol n V W m)
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target) {φ ψ : CoordinateSpace n → ℝ}
@@ -425,9 +450,10 @@ private theorem Symbol.smul_quantizeSchwartzValue_comp_eq_sum (a : Symbol n V W 
 /-! ### The principal symbol -/
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **Changes of coordinates near a point.** The change of coordinates theorem for an open partial
-homeomorphism `κ`, when the cutoffs `φ` and `ψ` are supported in an open set `N` on which `κ` agrees
-with a global diffeomorphism `κ'` whose derivatives and Hadamard factors are all invertible. -/
+/-- *Changes of coordinates near a point.* The change of coordinates theorem for an open partial
+homeomorphism {lean}`κ`, when the cutoffs {lean}`φ` and {lean}`ψ` are supported in an open set
+{lean}`N` on which {lean}`κ` agrees with a global diffeomorphism {lean}`κ'` whose derivatives and
+Hadamard factors are all invertible. -/
 private theorem ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq_of_eqOn
     (a : ClassicalSymbol n V W m)
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
@@ -467,14 +493,15 @@ private theorem ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq_of_eqO
       hθ' (fun x hx ↦ (hθφ x (subset_tsupport _ hx)).self_of_nhds)
       (fun u v hv x ↦ by simpa only [toSymbol_smulLeft] using hop u v hv x) u v hv hv0 x
 
-/-- **Changes of coordinates for an input cutoff near a point.** The change of coordinates theorem
-for an open partial homeomorphism `κ`, when the cutoff `ψ` is supported in an open set `N` on which
-`κ` agrees with a global diffeomorphism `κ'` whose derivatives and Hadamard factors are all
-invertible. The output cutoff splits as `φ = φ χ + φ (1 - χ)`, with `χ = 1` near the support of `ψ`
-and supported in `N`
-(`TauCeti.Symbol.exists_cutoff_isSmoothing_smul_quantizeSchwartzValue_comp_eq`): the first part is
-`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq_of_eqOn`, the second part is
-smoothing. -/
+/-- *Changes of coordinates for an input cutoff near a point.* The change of coordinates theorem for
+an open partial homeomorphism {lean}`κ`, when the cutoff {lean}`ψ` is supported in an open set
+{lean}`N` on which {lean}`κ` agrees with a global diffeomorphism {lean}`κ'` whose derivatives and
+Hadamard factors are all invertible. The output cutoff splits as
+$`\varphi = \varphi \chi + \varphi (1 - \chi)`, with $`\chi = 1` near the support of {lean}`ψ` and
+supported in {lean}`N`
+({name}`TauCeti.Symbol.exists_cutoff_isSmoothing_smul_quantizeSchwartzValue_comp_eq`): the first
+part is {name}`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq_of_eqOn`, the
+second part is smoothing. -/
 private theorem ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq_of_tsupport_subset
     (a : ClassicalSymbol n V W m)
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
@@ -507,14 +534,16 @@ private theorem ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq_of_tsu
       toSymbol_ofIsSmoothing]
     rw [hop₂ u v hv hv0 x, hop₁ u v hv hv0 x]
 
-/-- **Changes of coordinates for classical symbols.** Let `κ` be a diffeomorphism from an open set
-of `ℝⁿ` onto another, such as a transition map between two charts of a manifold, `a` a classical
-symbol of order `m` and `φ`, `ψ` cutoffs with compact supports in the source of `κ`. Then the
-operator `u ↦ φ · Op(a) ((ψ u) ∘ κ⁻¹) ∘ κ`, where `(ψ u) ∘ κ⁻¹` is extended by `0` off the target of
-`κ`, is `Op(b)` for a classical symbol `b` of order `m`, and **the principal symbol transforms by
-the cotangent map**:
+/-- *Changes of coordinates for classical symbols.* Let {lean}`κ` be a diffeomorphism from an open
+set of $`\mathbb{R}^n` onto another, such as a transition map between two charts of a manifold,
+{lean}`a` a classical symbol of order {lean}`m` and {lean}`φ`, {lean}`ψ` cutoffs with compact
+supports in the source of {lean}`κ`. Then the operator
+$`u \mapsto \varphi \cdot \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa`, where
+$`(\psi u) \circ \kappa^{-1}` is extended by $`0` off the target of {lean}`κ`, is
+$`\operatorname{Op}(b)` for a classical symbol $`b` of order {lean}`m`, and *the principal symbol
+transforms by the cotangent map*:
 
-`σ(b)(x, ξ) = φ(x) ψ(x) σ(a)(κ x, (Dκ(x)*)⁻¹ ξ)`. -/
+$`\sigma(b)(x, \xi) = \varphi(x) \psi(x) \sigma(a)(\kappa(x), (D\kappa(x)^*)^{-1} \xi)`. -/
 theorem ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq (a : ClassicalSymbol n V W m)
     (κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n))
     (hκ : ContDiffOn ℝ ∞ κ κ.source) (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target)
@@ -544,8 +573,8 @@ theorem ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq (a : Classical
 section Expansion
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- `TauCeti.kuranishiTerm_sum` at every point of the source of a diffeomorphism `κ` between open
-sets. -/
+/-- {name}`TauCeti.kuranishiTerm_sum` at every point of the source of a diffeomorphism {lean}`κ`
+between open sets. -/
 private theorem kuranishiTerm_sum_apply_of_mem_source
     {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ : ContDiffOn ℝ ∞ κ κ.source) (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target) {ι : Type*}
@@ -566,9 +595,10 @@ private theorem kuranishiTerm_sum_apply_of_mem_source
   exact Finset.sum_congr rfl fun i _ ↦ (hterm _).symm
 
 omit [CompleteSpace V] in
-/-- **The expansion near a point.** The expansion of a change of coordinates by an open partial
-homeomorphism `κ`, when the cutoffs `φ` and `ψ` are supported in an open set `N` on which `κ` agrees
-with a global diffeomorphism `κ'` whose derivatives and Hadamard factors are all invertible. -/
+/-- *The expansion near a point.* The expansion of a change of coordinates by an open partial
+homeomorphism {lean}`κ`, when the cutoffs {lean}`φ` and {lean}`ψ` are supported in an open set
+{lean}`N` on which {lean}`κ` agrees with a global diffeomorphism {lean}`κ'` whose derivatives and
+Hadamard factors are all invertible. -/
 private theorem Symbol.exists_kuranishiExpansion_of_eqOn
     (a : Symbol n V W m) {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (κ' : CoordinateSpace n ≃ₜ CoordinateSpace n) (hκ'c : ContDiff ℝ ∞ κ')
@@ -611,11 +641,12 @@ private theorem Symbol.exists_kuranishiExpansion_of_eqOn
   · rw [← smulLeft_inclusion]
     exact hbt.smulLeft hφ'
 
-/-- **The expansion for an input cutoff near a point.** The output cutoff splits as
-`φ = φ χ + φ (1 - χ)`, with `χ = 1` near the support of `ψ` and supported in `N`
-(`TauCeti.Symbol.exists_cutoff_isSmoothing_smul_quantizeSchwartzValue_comp_eq`): the first part is
-`TauCeti.Symbol.exists_kuranishiExpansion_of_eqOn`, the second part is smoothing, and the terms of
-the expansion vanish off the support of `ψ`. -/
+/-- *The expansion for an input cutoff near a point.* The output cutoff splits as
+$`\varphi = \varphi \chi + \varphi (1 - \chi)`, with $`\chi = 1` near the support of {lean}`ψ` and
+supported in {lean}`N`
+({name}`TauCeti.Symbol.exists_cutoff_isSmoothing_smul_quantizeSchwartzValue_comp_eq`): the first
+part is {name}`TauCeti.Symbol.exists_kuranishiExpansion_of_eqOn`, the second part is smoothing, and
+the terms of the expansion vanish off the support of {lean}`ψ`. -/
 private theorem Symbol.exists_kuranishiExpansion_of_tsupport_subset
     (a : Symbol n V W m) {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)}
     (hκ : ContDiffOn ℝ ∞ κ κ.source) (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target)
@@ -653,21 +684,24 @@ private theorem Symbol.exists_kuranishiExpansion_of_tsupport_subset
   · rw [coefficient_add, quantizeSchwartzValue_coefficient_add, hop₂ u v hv hv0 x,
       hop₁ u v hv hv0 x]
 
-/-- **The complete expansion of a symbol under a change of coordinates between open sets.** Let `κ`
-be a diffeomorphism from an open set of `ℝⁿ` onto another, such as a transition map between two
-charts of a manifold, `a` a symbol of order `m` and `φ`, `ψ` cutoffs with compact supports in the
-source of `κ`. Then the operator `u ↦ φ · Op(a) ((ψ u) ∘ κ⁻¹) ∘ κ`, where `(ψ u) ∘ κ⁻¹` is extended
-by `0` off the target of `κ`, is `Op(b)` for a symbol `b` of order `m` with
+/-- *The complete expansion of a symbol under a change of coordinates between open sets.* Let
+{lean}`κ` be a diffeomorphism from an open set of $`\mathbb{R}^n` onto another, such as a transition
+map between two charts of a manifold, {lean}`a` a symbol of order {lean}`m` and {lean}`φ`, {lean}`ψ`
+cutoffs with compact supports in the source of {lean}`κ`. Then the operator
+$`u \mapsto \varphi \cdot \operatorname{Op}(a) ((\psi u) \circ \kappa^{-1}) \circ \kappa`, where
+$`(\psi u) \circ \kappa^{-1}` is extended by $`0` off the target of {lean}`κ`, is
+$`\operatorname{Op}(b)` for a symbol $`b` of order {lean}`m` with
 
-`b ∼ ∑ₖ φ Tₖ(a)` (`TauCeti.Symbol.IsAsymptoticSum`),
+$`b \sim \sum_k \varphi T_k(a)` ({name}`TauCeti.Symbol.IsAsymptoticSum`),
 
-where `Tₖ(a) = TauCeti.kuranishiTerm κ ψ a.coefficient k`, the term of order `m - k` computed from
-the Kuranishi amplitude of `a`, depends only on `a`, `κ` and `ψ`. Its leading term is
-`T₀(a)(x, ξ) = ψ(x) a(κ x, (Dκ(x)*)⁻¹ ξ)` on the source of `κ` (`TauCeti.kuranishiTerm_zero`). In
-particular `b` is determined by `a`, `κ`, `φ` and `ψ` modulo smoothing symbols
-(`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). This is the form of
-`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_quantizeSchwartzValue_comp_eq` for
-diffeomorphisms between open sets, with no condition on the averaged derivatives of `κ`. -/
+where $`T_k(a)` is {lean}`TauCeti.kuranishiTerm κ ψ a.coefficient k`, the term of order $`m - k`
+computed from the Kuranishi amplitude of {lean}`a`, depends only on {lean}`a`, {lean}`κ` and {lean}`ψ`. Its
+leading term is $`T_0(a)(x, \xi) = \psi(x) a(\kappa(x), (D\kappa(x)^*)^{-1} \xi)` on the source of
+{lean}`κ` ({name}`TauCeti.kuranishiTerm_zero`). In particular $`b` is determined by {lean}`a`,
+{lean}`κ`, {lean}`φ` and {lean}`ψ` modulo smoothing symbols
+({name}`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). This is the form of
+{name}`TauCeti.Symbol.exists_isAsymptoticSum_kuranishiTerm_and_quantizeSchwartzValue_comp_eq` for
+diffeomorphisms between open sets, with no condition on the averaged derivatives of {lean}`κ`. -/
 theorem Symbol.exists_isAsymptoticSum_kuranishiTerm_and_smul_quantizeSchwartzValue_comp_eq
     (a : Symbol n V W m) (κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n))
     (hκ : ContDiffOn ℝ ∞ κ κ.source) (hκ' : ContDiffOn ℝ ∞ κ.symm κ.target)

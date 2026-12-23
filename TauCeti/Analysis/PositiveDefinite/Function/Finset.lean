@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Combinatorics.Additive.Convolution
 import Mathlib.MeasureTheory.Function.L2Space
 
+set_option doc.verso true
+
 /-!
 # Positive-definite finite-set convolutions
 
@@ -18,7 +20,7 @@ indicator in the counting-measure regular representation. Normalizing these func
 finitely supported approximations to the constant function one from Følner sets.
 
 The argument is the finite-set version of the regular-representation coefficient construction;
-see Bekka–de la Harpe–Valette, *Kazhdan's Property (T)*, Appendix G.5.
+see Bekka–de la Harpe–Valette, _Kazhdan's Property (T)_, Appendix G.5.
 -/
 
 public section
@@ -30,8 +32,8 @@ namespace Finset
 
 variable {G 𝕜 : Type*} [Group G] [DecidableEq G] [RCLike 𝕜]
 
-/-- The convolution of a finite set with its inverse is positive definite, over either `ℝ`
-or `ℂ`. -/
+/-- The convolution of a finite set with its inverse is positive definite, over either $`\mathbb{R}`
+or $`\mathbb{C}`. -/
 theorem posSemidef_convolution_inv (F : Finset G) :
     (Matrix.of fun g h : G ↦ (F.convolution F⁻¹ (g⁻¹ * h) : 𝕜)).PosSemidef := by
   let : MeasurableSpace G := ⊤

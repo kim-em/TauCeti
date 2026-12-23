@@ -10,32 +10,36 @@ public import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Calculus.ParametricFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yang–Mills fields in the temporal gauge: propagation of the constraint
 
 The coordinate curvature and covariant derivative are defined in
-`TauCeti.Analysis.PDE.YangMills.Coordinates`. For the structure group `U(r)`, potentials take
-values in the matrix algebra `Matrix (Fin r) (Fin r) ℂ`, with skew-Hermitian values imposed
-separately.
+{module}`TauCeti.Analysis.PDE.YangMills.Coordinates`. For the structure group $`U(r)`, potentials
+take values in the matrix algebra {forward_lean}`Matrix (Fin r) (Fin r) ℂ`, with skew-Hermitian
+values imposed separately.
 
-In the temporal gauge `A_0 = 0` the Yang–Mills equation is the evolution system
-`∂_t²A_k = ∑_j D_jF_{jk}` together with the constraint `𝒞 = ∑_j D_j∂_tA_j = 0`. The constraint is
-propagated: for a potential that is `C³` on `I × ℝ^d` and satisfies the evolution system,
-`∂_t𝒞 = ∑_j D_j∂_t²A_j = ∑_{j,k} D_jD_kF_{kj} = 0`, the last identity by the Ricci identity and
-the antisymmetry of `F`. So if `I` is an open interval (open and preconnected), the constraint holds
-on `I` as soon as it holds at one time, pointwise in space.
+In the temporal gauge $`A_0 = 0` the Yang–Mills equation is the evolution system
+$`\partial_t^2 A_k = \sum_j D_j F_{jk}` together with the constraint
+$`\mathcal{C} = \sum_j D_j \partial_t A_j = 0`. The constraint is propagated: for a potential that
+is $`C^3` on $`I \times \mathbb{R}^d` and satisfies the evolution system,
+$`\partial_t \mathcal{C} = \sum_j D_j \partial_t^2 A_j = \sum_{j,k} D_j D_k F_{kj} = 0`, the last
+identity by the Ricci identity and the antisymmetry of $`F`. So if $`I` is an open interval (open
+and preconnected), the constraint holds on $`I` as soon as it holds at one time, pointwise in space.
 
 ## Main results
 
-* `TauCeti.GeometricWaveEquations.hasDerivAt_sum_covDeriv_deriv`: for a `C³` potential,
-  `∂_t(∑_j D_j∂_tA_j) = ∑_j D_j∂_t²A_j`.
-* `TauCeti.GeometricWaveEquations.sum_covDeriv_deriv_eq_zero_of_evolution`: propagation of the
-  constraint for solutions of the evolution system.
-* `TauCeti.GeometricWaveEquations.IsTemporalYangMills`: a smooth `U(r)` Yang–Mills field on
-  `I × ℝ³` in the temporal gauge, with matrices carrying the Frobenius norm, and
-  `TauCeti.GeometricWaveEquations.isTemporalYangMills_iff_of_isPreconnected`: on an open
-  preconnected `I`, it is a smooth skew-Hermitian solution of the evolution system that satisfies
+* {forward}`TauCeti.GeometricWaveEquations.hasDerivAt_sum_covDeriv_deriv`: for a $`C^3` potential,
+  $`\partial_t\left(\sum_j D_j \partial_t A_j\right) = \sum_j D_j \partial_t^2 A_j`.
+* {forward}`TauCeti.GeometricWaveEquations.sum_covDeriv_deriv_eq_zero_of_evolution`: propagation of
+  the constraint for solutions of the evolution system.
+* {forward}`TauCeti.GeometricWaveEquations.IsTemporalYangMills`: a smooth $`U(r)` Yang–Mills field
+  on $`I \times \mathbb{R}^3` in the temporal gauge, with matrices carrying the Frobenius norm, and
+  {forward}`TauCeti.GeometricWaveEquations.isTemporalYangMills_iff_of_isPreconnected`: on an open
+  preconnected $`I`, it is a smooth skew-Hermitian solution of the evolution system that satisfies
   the constraint at one time.
 
 ## References
@@ -63,8 +67,8 @@ section Propagation
 
 variable {n : WithTop ℕ∞} {I : Set ℝ} {A : ℝ → EuclideanSpace ℝ ι → ι → 𝔸}
 
-/-- For a potential that is `C³` on `I × ℝ^d`, `I` open, the time derivative of the constraint
-term `D_j∂_tA_j` is `D_j∂_t²A_j`. -/
+/-- For a potential that is $`C^3` on $`I \times \mathbb{R}^d`, {lean}`I` open, the time derivative
+of the constraint term $`D_j \partial_t A_j` is $`D_j \partial_t^2 A_j`. -/
 theorem hasDerivAt_covDeriv_deriv (hI : IsOpen I)
     (hA : ContDiffOn ℝ n (Function.uncurry A) (I ×ˢ univ)) (hn : 3 ≤ n) {t : ℝ} (ht : t ∈ I)
     (x : EuclideanSpace ℝ ι) (j : ι) :
@@ -105,8 +109,8 @@ theorem hasDerivAt_covDeriv_deriv (hI : IsOpen I)
   rw [covDeriv_def, partialDeriv_def]
   noncomm_ring
 
-/-- For a potential that is `C³` on `I × ℝ^d`, `I` open, the constraint
-`𝒞 = ∑_j D_j∂_tA_j` has time derivative `∑_j D_j∂_t²A_j`. -/
+/-- For a potential that is $`C^3` on $`I \times \mathbb{R}^d`, {lean}`I` open, the constraint
+$`\mathcal{C} = \sum_j D_j \partial_t A_j` has time derivative $`\sum_j D_j \partial_t^2 A_j`. -/
 theorem hasDerivAt_sum_covDeriv_deriv (hI : IsOpen I)
     (hA : ContDiffOn ℝ n (Function.uncurry A) (I ×ˢ univ)) (hn : 3 ≤ n) {t : ℝ} (ht : t ∈ I)
     (x : EuclideanSpace ℝ ι) :
@@ -114,10 +118,11 @@ theorem hasDerivAt_sum_covDeriv_deriv (hI : IsOpen I)
       (∑ j, covDeriv (A t) j (fun y ↦ deriv (deriv fun σ ↦ A σ y j) t) x) t :=
   HasDerivAt.fun_sum fun j _ ↦ hasDerivAt_covDeriv_deriv hI hA hn ht x j
 
-/-- **Propagation of the constraint.** Let `I` be open and preconnected and let the potential
-`A` be `C³` on `I × ℝ^d` and satisfy the evolution system `∂_t²A_k = ∑_j D_jF_{jk}` of the
-Yang–Mills equation in the temporal gauge. If the constraint `∑_j D_j∂_tA_j = 0` holds at a point
-`x` at one time `t₀ ∈ I`, it holds at `x` at every time of `I`. -/
+/-- *Propagation of the constraint.* Let {lean}`I` be open and preconnected and let the potential
+{lean}`A` be $`C^3` on $`I \times \mathbb{R}^d` and satisfy the evolution system
+$`\partial_t^2 A_k = \sum_j D_j F_{jk}` of the Yang–Mills equation in the temporal gauge. If the
+constraint $`\sum_j D_j \partial_t A_j = 0` holds at a point {lean}`x` at one time $`t_0 \in I`, it
+holds at {lean}`x` at every time of {lean}`I`. -/
 theorem sum_covDeriv_deriv_eq_zero_of_evolution (hI : IsOpen I) (hI' : IsPreconnected I)
     (hA : ContDiffOn ℝ n (Function.uncurry A) (I ×ˢ univ)) (hn : 3 ≤ n)
     (hev : ∀ t ∈ I, ∀ x k, deriv (deriv fun s ↦ A s x k) t =
@@ -138,17 +143,17 @@ theorem sum_covDeriv_deriv_eq_zero_of_evolution (hI : IsOpen I) (hI' : IsPreconn
 
 end Propagation
 
-/-! ### Yang–Mills fields with structure group `U(r)` -/
+/-! ### Yang–Mills fields with structure group $`U(r)` -/
 
 section UnitaryGroup
 
 attribute [local instance] Matrix.frobeniusNormedRing Matrix.frobeniusNormedAlgebra
 
 variable (r : ℕ) in
-/-- A smooth solution on `I × ℝ³` of the Yang–Mills equation with structure group `U(r)` in the
-temporal gauge `A₀ = 0`: the potential is skew-Hermitian, `∂_t²A_k = Σ_j D_jF_{jk}`, and the
-constraint `Σ_j D_j∂_tA_j = 0` holds. Matrices carry the Frobenius norm. Time derivatives are
-two-sided, so `I` should be open. -/
+/-- A smooth solution on $`I \times \mathbb{R}^3` of the Yang–Mills equation with structure group
+$`U(r)` in the temporal gauge $`A_0 = 0`: the potential is skew-Hermitian,
+$`\partial_t^2 A_k = \sum_j D_j F_{jk}`, and the constraint $`\sum_j D_j \partial_t A_j = 0` holds.
+Matrices carry the Frobenius norm. Time derivatives are two-sided, so {lean}`I` should be open. -/
 def IsTemporalYangMills (I : Set ℝ) (A : ℝ → E3 → Fin 3 → Matrix (Fin r) (Fin r) ℂ) : Prop :=
   ContDiffOn ℝ ∞ (Function.uncurry A) (I ×ˢ univ) ∧ ∀ t ∈ I, ∀ x,
     (∀ j, (A t x j)ᴴ = -A t x j) ∧
@@ -166,9 +171,9 @@ theorem isTemporalYangMills_def (I : Set ℝ) (A : ℝ → E3 → Fin 3 → Matr
       ∑ j, covDeriv (A t) j (fun y ↦ deriv (fun s ↦ A s y j) t) x = 0 :=
   Iff.rfl
 
-/-- On an open preconnected set of times `I`, a smooth skew-Hermitian solution of the evolution
-system `∂_t²A_k = Σ_j D_jF_{jk}` is a Yang–Mills field in the temporal gauge as soon as the
-constraint `Σ_j D_j∂_tA_j = 0` holds at one time `t₀ ∈ I`. -/
+/-- On an open preconnected set of times {lean}`I`, a smooth skew-Hermitian solution of the
+evolution system $`\partial_t^2 A_k = \sum_j D_j F_{jk}` is a Yang–Mills field in the temporal gauge
+as soon as the constraint $`\sum_j D_j \partial_t A_j = 0` holds at one time $`t_0 \in I`. -/
 theorem isTemporalYangMills_iff_of_isPreconnected {I : Set ℝ} (hI : IsOpen I)
     (hI' : IsPreconnected I) {t₀ : ℝ} (ht₀ : t₀ ∈ I)
     {A : ℝ → E3 → Fin 3 → Matrix (Fin r) (Fin r) ℂ} :

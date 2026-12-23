@@ -13,64 +13,72 @@ import TauCeti.Topology.MetricSpace.SeparatedBalls
 import TauCeti.Topology.Algebra.Polynomial.Basic
 import TauCeti.Topology.Connected.FiniteFamily
 import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the roots of a polynomial, with multiplicities
 
-Mathlib's `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` shows that each root of a monic
-polynomial `f` has a root of every nearby monic polynomial `g` close to it. That does not control
-multiplicities: a double root of `f` could be approximated by a single root of `g`, the second
-root of `g` going elsewhere. This file proves the multiplicity-sensitive statement over a proper
-algebraically closed normed field, `ℂ` being the case of interest: the roots of `g`, counted with
-multiplicity, can be **matched bijectively** with those of `f` so that matched roots are close.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Field.Approximation")}`Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt`
+shows that each root of a monic polynomial $`f` has a root of every nearby monic polynomial $`g`
+close to it. That does not control multiplicities: a double root of $`f` could be approximated by a
+single root of $`g`, the second root of $`g` going elsewhere. This file proves the
+multiplicity-sensitive statement over a proper algebraically closed normed field, $`\mathbb{C}`
+being the case of interest: the roots of $`g`, counted with multiplicity, can be *matched
+bijectively* with those of $`f` so that matched roots are close.
 
-The input is `Sym.eventually_exists_ofFn_eq_coeffEquiv_symm`, the continuity of the inverse
-of the elementary symmetric chart `Sym.coeffHomeomorph`, which comes from Cauchy's bound
-`Polynomial.cauchyBound` through properness of the coefficient map. The matching is made
+The input is {name}`Sym.eventually_exists_ofFn_eq_coeffEquiv_symm`, the continuity of the inverse
+of the elementary symmetric chart {name}`Sym.coeffHomeomorph`, which comes from Cauchy's bound
+{name}`Polynomial.cauchyBound` through properness of the coefficient map. The matching is made
 separately for each nearby polynomial. Only where no nearby polynomial of the family has more
 distinct roots than the central one does it give a labelling of the roots continuous at the centre,
 by branches through the central roots.
 
 ## Main results
 
-* `Polynomial.Monic.exists_prod_X_sub_C_norm_sub_lt`: **continuity of roots.** For monic `f` and
-  `ε > 0` there is `δ > 0` such that every monic `g` of the same degree whose coefficients are
-  `δ`-close to those of `f` below their degree admits enumerations `a`, `b` of their roots, with
-  multiplicity, satisfying `‖a i - b i‖ < ε`.
-* `Polynomial.Monic.exists_prod_X_sub_C_norm_sub_lt_iff`: for split monic `f` and `g` over a
-  seminormed domain, when the `ε`-discs around the distinct roots of `f` are disjoint, a matching
-  exists exactly when every disc contains as many roots of `g` as the multiplicity of its centre,
-  and no root of `g` lies outside the discs.
-* `Polynomial.Monic.exists_countP_roots_mem_ball_eq_rootMultiplicity`: the resulting disc form of
-  continuity of roots.
-* `Polynomial.Monic.exists_rel_roots_norm_sub_lt`: the multiset form of continuity of roots, the
-  root multisets of `f` and `g` being related by `Multiset.Rel` for `‖z - w‖ < ε`.
-* `Polynomial.Monic.eventually_rel_roots_norm_sub_lt`: the same along a filter, for monic
+* {forward}`Polynomial.Monic.exists_prod_X_sub_C_norm_sub_lt`: *continuity of roots.* For monic $`f`
+  and $`\varepsilon > 0` there is $`\delta > 0` such that every monic $`g` of the same degree whose
+  coefficients are $`\delta`-close to those of $`f` below their degree admits enumerations $`a`,
+  $`b` of their roots, with multiplicity, satisfying $`\|a i - b i\| < \varepsilon`.
+* {forward}`Polynomial.Monic.exists_prod_X_sub_C_norm_sub_lt_iff`: for split monic $`f` and $`g`
+  over a seminormed domain, when the $`\varepsilon`-discs around the distinct roots of $`f` are
+  disjoint, a matching exists exactly when every disc contains as many roots of $`g` as the
+  multiplicity of its centre, and no root of $`g` lies outside the discs.
+* {forward}`Polynomial.Monic.exists_countP_roots_mem_ball_eq_rootMultiplicity`: the resulting disc
+  form of continuity of roots.
+* {forward}`Polynomial.Monic.exists_rel_roots_norm_sub_lt`: the multiset form of continuity of
+  roots, the root multisets of $`f` and $`g` being related by {name}`Multiset.Rel` for
+  $`\|z - w\| < \varepsilon`.
+* {forward}`Polynomial.Monic.eventually_rel_roots_norm_sub_lt`: the same along a filter, for monic
   polynomials of eventually equal degree whose coefficients converge.
-* `Polynomial.rel_roots_iff_countP_roots_mem_ball`: when the `ε`-discs around the distinct roots of
-  `f` are disjoint, the multiset form and the disc form are equivalent.
-* `Polynomial.eventually_exists_C_mul_prod_X_sub_C_norm_sub_lt`: the matching for a family of
-  polynomials of fixed degree with continuous coefficients, normalized by its nonvanishing leading
-  coefficient.
-* `Polynomial.eventually_rel_roots_norm_sub_lt`: the multiset form of the same matching.
-* `Polynomial.eventually_exists_bijOn_roots_toFinset`: if moreover no nearby member of the family
-  has more distinct roots than the central one, the distinct roots of nearby members correspond
-  bijectively to those of the central one, with matched roots close and of equal multiplicity.
-* `Polynomial.continuousAt_sum_map_roots`: the sum of a function over the roots, with multiplicity,
-  is continuous in the family, at a point where the function is continuous at the roots, except
-  possibly at one point whose multiplicity as a root stays constant nearby.
-* `Polynomial.exists_continuousAt_roots_eq_map_of_card_toFinset_le`: if no nearby member of the
-  family has more distinct roots than the central one (as in
-  `Polynomial.eventually_exists_bijOn_roots_toFinset`), the roots of nearby members are listed,
-  with multiplicity, by branches through the roots of the central one, continuous at the centre.
-* `Polynomial.continuousAt_coeff_prod_X_sub_C_roots_toFinset`: under the same hypothesis, the
-  product of `X - w` over the distinct roots `w` has coefficients continuous at the centre.
-* `Polynomial.eventually_count_roots_eq`: under the same hypothesis, a continuous root keeps its
-  multiplicity near the centre.
+* {forward}`Polynomial.rel_roots_iff_countP_roots_mem_ball`: when the $`\varepsilon`-discs around
+  the distinct roots of $`f` are disjoint, the multiset form and the disc form are equivalent.
+* {forward}`Polynomial.eventually_exists_C_mul_prod_X_sub_C_norm_sub_lt`: the matching for a family
+  of polynomials of fixed degree with continuous coefficients, normalized by its nonvanishing
+  leading coefficient.
+* {forward}`Polynomial.eventually_rel_roots_norm_sub_lt`: the multiset form of the same matching.
+* {forward}`Polynomial.eventually_exists_bijOn_roots_toFinset`: if moreover no nearby member of the
+  family has more distinct roots than the central one, the distinct roots of nearby members
+  correspond bijectively to those of the central one, with matched roots close and of equal
+  multiplicity.
+* {forward}`Polynomial.continuousAt_sum_map_roots`: the sum of a function over the roots, with
+  multiplicity, is continuous in the family, at a point where the function is continuous at the
+  roots, except possibly at one point whose multiplicity as a root stays constant nearby.
+* {forward}`Polynomial.exists_continuousAt_roots_eq_map_of_card_toFinset_le`: if no nearby member of
+  the family has more distinct roots than the central one (as in
+  {forward}`Polynomial.eventually_exists_bijOn_roots_toFinset`), the roots of nearby members are
+  listed, with multiplicity, by branches through the roots of the central one, continuous at the
+  centre.
+* {forward}`Polynomial.continuousAt_coeff_prod_X_sub_C_roots_toFinset`: under the same hypothesis,
+  the product of $`X - w` over the distinct roots $`w` has coefficients continuous at the centre.
+* {forward}`Polynomial.eventually_count_roots_eq`: under the same hypothesis, a continuous root
+  keeps its multiplicity near the centre.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Springer, 2006, §5.1 (continuity of the roots of a polynomial with respect to its coefficients).
 -/
 
@@ -84,7 +92,7 @@ section Chart
 
 variable {K : Type*} [Field K] [IsAlgClosed K]
 
-/-- A monic polynomial of degree `n` is the product of the linear factors of the ordered tuple
+/-- A monic polynomial of degree {lean}`n` is the product of the linear factors of the ordered tuple
 presenting its roots in the elementary symmetric chart. -/
 private theorem prod_X_sub_C_eq_of_ofFn_eq {n : ℕ} {p : K[X]} (hp : p.Monic)
     (hdeg : p.natDegree = n) {a : Fin n → K}
@@ -93,8 +101,8 @@ private theorem prod_X_sub_C_eq_of_ofFn_eq {n : ℕ} {p : K[X]} (hp : p.Monic)
   rw [← Sym.toMonic_ofFn, ha, Sym.toMonic_coeffEquiv_symm,
     TauCeti.Polynomial.monicOfCoeff_coeff hp hdeg]
 
-/-- A polynomial of degree `d` is its leading coefficient times the product of the linear factors of
-the ordered tuple presenting, in the elementary symmetric chart, its normalized lower
+/-- A polynomial of degree {lean}`d` is its leading coefficient times the product of the linear
+factors of the ordered tuple presenting, in the elementary symmetric chart, its normalized lower
 coefficients. -/
 private theorem C_mul_prod_X_sub_C_eq_of_ofFn_eq {d : ℕ} {p : K[X]} (hp : p.degree = d)
     {a : Fin d → K}
@@ -117,11 +125,12 @@ section Matching
 variable {K : Type*} [SeminormedCommRing K] [IsDomain K]
 
 open scoped Classical in
-/-- **The multiset and disc forms of a matching agree.** Suppose the `ε`-discs around the distinct
-roots of `f` are pairwise disjoint. Then the root multisets of `f` and `g` are related by
-`Multiset.Rel` for the relation `‖z - w‖ < ε` exactly when each disc around a root `z` of `f`
-contains `rootMultiplicity z f` roots of `g`, counted with multiplicity, and every root of `g` lies
-in one of these discs. -/
+/-- *The multiset and disc forms of a matching agree.* Suppose the {lean}`ε`-discs around the
+distinct roots of {lean}`f` are pairwise disjoint. Then the root multisets of {lean}`f` and
+{lean}`g` are related by {name}`Multiset.Rel` for the relation $`\|z - w\| < \varepsilon` exactly
+when each disc around a root $`z` of {lean}`f` contains $`\operatorname{rootMultiplicity}(z, f)`
+roots of {lean}`g`, counted with multiplicity, and every root of {lean}`g` lies in one of these
+discs. -/
 theorem rel_roots_iff_countP_roots_mem_ball {f g : K[X]} {ε : ℝ}
     (hsep : ∀ z ∈ f.roots, ∀ w ∈ f.roots, z ≠ w → 2 * ε ≤ ‖z - w‖) :
     f.roots.Rel (fun z w => ‖z - w‖ < ε) g.roots ↔
@@ -140,11 +149,12 @@ theorem rel_roots_iff_countP_roots_mem_ball {f g : K[X]} {ε : ℝ}
   simp only [mem_ball, dist_eq_norm, norm_sub_rev _ (_ : K), count_roots]
 
 open scoped Classical in
-/-- **Matching roots versus counting them in discs.** Let `f` and `g` be split monic polynomials,
-and suppose the `ε`-discs around the distinct roots of `f` are pairwise disjoint. Then the roots of
-`f` and `g`, with multiplicity, can be enumerated so that matched roots are at distance less than
-`ε` exactly when each disc around a root `z` of `f` contains `rootMultiplicity z f` roots of `g`,
-counted with multiplicity, and every root of `g` lies in one of these discs. -/
+/-- *Matching roots versus counting them in discs.* Let {lean}`f` and {lean}`g` be split monic
+polynomials, and suppose the {lean}`ε`-discs around the distinct roots of {lean}`f` are pairwise
+disjoint. Then the roots of {lean}`f` and {lean}`g`, with multiplicity, can be enumerated so that
+matched roots are at distance less than {lean}`ε` exactly when each disc around a root $`z` of
+{lean}`f` contains $`\operatorname{rootMultiplicity}(z, f)` roots of {lean}`g`, counted with
+multiplicity, and every root of {lean}`g` lies in one of these discs. -/
 theorem Monic.exists_prod_X_sub_C_norm_sub_lt_iff {f g : K[X]} (hf : f.Monic) (hg : g.Monic)
     (hfs : f.Splits) (hgs : g.Splits) {ε : ℝ}
     (hsep : ∀ z ∈ f.roots, ∀ w ∈ f.roots, z ≠ w → 2 * ε ≤ ‖z - w‖) :
@@ -155,10 +165,11 @@ theorem Monic.exists_prod_X_sub_C_norm_sub_lt_iff {f g : K[X]} (hf : f.Monic) (h
   exact (hf.rel_roots_iff_exists_prod_X_sub_C hg hfs hgs).symm.trans
     (rel_roots_iff_countP_roots_mem_ball hsep)
 
-/-- **Distinct roots under a matching of roots.** Let `a` and `b` enumerate the roots of `f` and
-`g` with multiplicity, with `‖a i - b i‖ < ρ`, where the distinct roots of `f` are more than `2 * ρ`
-apart. If `g` has at most as many distinct roots as `f`, then `a i ↦ b i` is a well-defined
-bijection between the distinct roots, and it preserves multiplicities. -/
+/-- *Distinct roots under a matching of roots.* Let {lean}`a` and {lean}`b` enumerate the roots of
+{lean}`f` and {lean}`g` with multiplicity, with $`\|a i - b i\| < \rho`, where the distinct roots of
+{lean}`f` are more than $`2 \cdot \rho` apart. If {lean}`g` has at most as many distinct roots as
+{lean}`f`, then $`a i \mapsto b i` is a well-defined bijection between the distinct roots, and it
+preserves multiplicities. -/
 private theorem exists_bijOn_roots_toFinset_of_norm_sub_lt [DecidableEq K] {f g : K[X]} {d : ℕ}
     {a b : Fin d → K} {ρ : ℝ} (hf : f.roots = Finset.univ.val.map a)
     (hg : g.roots = Finset.univ.val.map b) (hab : ∀ i, ‖a i - b i‖ < ρ)
@@ -205,10 +216,11 @@ section Continuity
 
 variable {K : Type*} [NormedField K] [IsAlgClosed K] [ProperSpace K]
 
-/-- **Continuity of roots, with multiplicities.** For a monic polynomial `f` and `ε > 0`, every
-monic polynomial `g` of the same degree with lower coefficients close enough to those of `f` has
-its roots matched bijectively with those of `f`, counted with multiplicity: there are enumerations
-`a` and `b` of their roots with `‖a i - b i‖ < ε` for every `i`. This includes degree zero. -/
+/-- *Continuity of roots, with multiplicities.* For a monic polynomial {lean}`f` and
+$`\varepsilon > 0`, every monic polynomial $`g` of the same degree with lower coefficients close
+enough to those of {lean}`f` has its roots matched bijectively with those of {lean}`f`, counted with
+multiplicity: there are enumerations $`a` and $`b` of their roots with
+$`\|a i - b i\| < \varepsilon` for every $`i`. This includes degree zero. -/
 theorem Monic.exists_prod_X_sub_C_norm_sub_lt {f : K[X]} (hf : f.Monic) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ g : K[X], g.Monic → g.natDegree = f.natDegree →
       (∀ i < f.natDegree, ‖g.coeff i - f.coeff i‖ < δ) →
@@ -227,11 +239,11 @@ theorem Monic.exists_prod_X_sub_C_norm_sub_lt {f : K[X]} (hf : f.Monic) {ε : �
     (prod_X_sub_C_eq_of_ofFn_eq hg hdeg hb).symm, hab⟩
 
 open scoped Classical in
-/-- **Continuity of roots in discs.** If the `ε`-discs around the distinct roots of a monic
-polynomial `f` are pairwise disjoint, then every monic polynomial `g` of the same degree with
-lower coefficients close enough to those of `f` has, counted with multiplicity, exactly
-`rootMultiplicity z f` roots in the disc around each root `z` of `f`, and no roots outside these
-discs. -/
+/-- *Continuity of roots in discs.* If the {lean}`ε`-discs around the distinct roots of a monic
+polynomial {lean}`f` are pairwise disjoint, then every monic polynomial $`g` of the same degree with
+lower coefficients close enough to those of {lean}`f` has, counted with multiplicity, exactly
+$`\operatorname{rootMultiplicity}(z, f)` roots in the disc around each root $`z` of {lean}`f`, and
+no roots outside these discs. -/
 theorem Monic.exists_countP_roots_mem_ball_eq_rootMultiplicity {f : K[X]} (hf : f.Monic) {ε : ℝ}
     (hε : 0 < ε) (hsep : ∀ z ∈ f.roots, ∀ w ∈ f.roots, z ≠ w → 2 * ε ≤ ‖z - w‖) :
     ∃ δ > 0, ∀ g : K[X], g.Monic → g.natDegree = f.natDegree →
@@ -243,10 +255,11 @@ theorem Monic.exists_countP_roots_mem_ball_eq_rootMultiplicity {f : K[X]} (hf : 
     (hf.exists_prod_X_sub_C_norm_sub_lt_iff hg (IsAlgClosed.splits f) (IsAlgClosed.splits g)
       hsep).1 (h g hg hdeg hcoeff)⟩
 
-/-- **Continuity of roots as multisets.** For a monic polynomial `f` and `ε > 0`, every monic
-polynomial `g` of the same degree with lower coefficients close enough to those of `f` has its root
-multiset related to that of `f` by `Multiset.Rel` for the relation `‖z - w‖ < ε`: the roots, with
-multiplicity, pair off one-to-one with paired roots at distance less than `ε`. -/
+/-- *Continuity of roots as multisets.* For a monic polynomial {lean}`f` and $`\varepsilon > 0`,
+every monic polynomial $`g` of the same degree with lower coefficients close enough to those of
+{lean}`f` has its root multiset related to that of {lean}`f` by {name}`Multiset.Rel` for the
+relation $`\|z - w\| < \varepsilon`: the roots, with multiplicity, pair off one-to-one with paired
+roots at distance less than {lean}`ε`. -/
 theorem Monic.exists_rel_roots_norm_sub_lt {f : K[X]} (hf : f.Monic) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ g : K[X], g.Monic → g.natDegree = f.natDegree →
       (∀ i < f.natDegree, ‖g.coeff i - f.coeff i‖ < δ) →
@@ -256,10 +269,11 @@ theorem Monic.exists_rel_roots_norm_sub_lt {f : K[X]} (hf : f.Monic) {ε : ℝ} 
     (hf.rel_roots_iff_exists_prod_X_sub_C hg (IsAlgClosed.splits f) (IsAlgClosed.splits g)).2
       (h g hg hdeg hcoeff)⟩
 
-/-- **Continuity of roots along a filter, as multisets.** Let `f` be a monic polynomial and `F x`
-monic polynomials that eventually along a filter `l` have the degree of `f`, with coefficients below
-that degree tending to those of `f` along `l`. Then eventually along `l` the root multisets of `f`
-and `F x` are related by `Multiset.Rel` for the relation `‖z - w‖ < ε`. -/
+/-- *Continuity of roots along a filter, as multisets.* Let {lean}`f` be a monic polynomial and
+$`F(x)` monic polynomials that eventually along a filter {lean}`l` have the degree of {lean}`f`,
+with coefficients below that degree tending to those of {lean}`f` along {lean}`l`. Then eventually
+along {lean}`l` the root multisets of {lean}`f` and $`F(x)` are related by {name}`Multiset.Rel` for
+the relation $`\|z - w\| < \varepsilon`. -/
 theorem Monic.eventually_rel_roots_norm_sub_lt {B : Type*} {l : Filter B} {f : K[X]}
     {F : B → K[X]} (hf : f.Monic) (hF : ∀ᶠ x in l, (F x).Monic)
     (hdeg : ∀ᶠ x in l, (F x).natDegree = f.natDegree)
@@ -274,10 +288,11 @@ theorem Monic.eventually_rel_roots_norm_sub_lt {B : Type*} {l : Filter B} {f : K
   filter_upwards [hF, hdeg, hclose] with x hx hxd hxc
   exact h _ hx hxd fun i hi => hxc i (Finset.mem_range.2 hi)
 
-/-- **Continuity of roots in a family.** Let `F x` be polynomials of degree `d`, near `x₀`, whose
-coefficients of index at most `d` are continuous at `x₀`. Then for `x` near `x₀` the roots of
-`F x` are matched bijectively, with multiplicity, with those of `F x₀`: there are enumerations `a`
-and `b` of the roots of `F x₀` and `F x` with `‖a i - b i‖ < ε` for every `i`. -/
+/-- *Continuity of roots in a family.* Let $`F(x)` be polynomials of degree {lean}`d`, near
+{lean}`x₀`, whose coefficients of index at most {lean}`d` are continuous at {lean}`x₀`. Then for
+$`x` near {lean}`x₀` the roots of $`F(x)` are matched bijectively, with multiplicity, with those of
+{lean}`F x₀`: there are enumerations $`a` and $`b` of the roots of {lean}`F x₀` and $`F(x)` with
+$`\|a i - b i\| < \varepsilon` for every $`i`. -/
 theorem eventually_exists_C_mul_prod_X_sub_C_norm_sub_lt {B : Type*} [TopologicalSpace B]
     {F : B → K[X]} {x₀ : B} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).degree = d) {ε : ℝ} (hε : 0 < ε) :
@@ -298,10 +313,10 @@ theorem eventually_exists_C_mul_prod_X_sub_C_norm_sub_lt {B : Type*} [Topologica
   exact ⟨a, b, (C_mul_prod_X_sub_C_eq_of_ofFn_eq hdeg₀ ha).symm,
     (C_mul_prod_X_sub_C_eq_of_ofFn_eq hx hb).symm, hab⟩
 
-/-- **Continuity of roots in a family, as multisets.** Let `F x` be polynomials of degree `d`, near
-`x₀`, whose coefficients of index at most `d` are continuous at `x₀`. Then for `x` near `x₀` the
-root multisets of `F x₀` and `F x` are related by `Multiset.Rel` for the relation
-`‖z - w‖ < ε`. -/
+/-- *Continuity of roots in a family, as multisets.* Let $`F(x)` be polynomials of degree {lean}`d`,
+near {lean}`x₀`, whose coefficients of index at most {lean}`d` are continuous at {lean}`x₀`. Then
+for $`x` near {lean}`x₀` the root multisets of {lean}`F x₀` and $`F(x)` are related by
+{name}`Multiset.Rel` for the relation $`\|z - w\| < \varepsilon`. -/
 theorem eventually_rel_roots_norm_sub_lt {B : Type*} [TopologicalSpace B]
     {F : B → K[X]} {x₀ : B} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).degree = d) {ε : ℝ} (hε : 0 < ε) :
@@ -313,11 +328,11 @@ theorem eventually_rel_roots_norm_sub_lt {B : Type*} [TopologicalSpace B]
     roots_eq_map_of_eq_C_mul_prod_X_sub_C (ne_zero_of_coe_le_degree hx.ge) hgb, hab⟩
 
 open scoped Classical in
-/-- **Distinct roots in a family.** Let `F x` be polynomials of degree `d`, near `x₀`, whose
-coefficients of index at most `d` are continuous at `x₀`, and suppose that near `x₀` the polynomial
-`F x` has at most as many distinct roots as `F x₀`. Then for `x` near `x₀` there is a bijection `e`
-from the distinct roots of `F x₀` onto those of `F x` that moves each root by less than `ε` and
-preserves its multiplicity. -/
+/-- *Distinct roots in a family.* Let $`F(x)` be polynomials of degree {lean}`d`, near {lean}`x₀`,
+whose coefficients of index at most {lean}`d` are continuous at {lean}`x₀`, and suppose that near
+{lean}`x₀` the polynomial $`F(x)` has at most as many distinct roots as {lean}`F x₀`. Then for $`x`
+near {lean}`x₀` there is a bijection $`e` from the distinct roots of {lean}`F x₀` onto those of
+$`F(x)` that moves each root by less than {lean}`ε` and preserves its multiplicity. -/
 theorem eventually_exists_bijOn_roots_toFinset {B : Type*} [TopologicalSpace B]
     {F : B → K[X]} {x₀ : B} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).degree = d)
@@ -338,8 +353,8 @@ theorem eventually_exists_bijOn_roots_toFinset {B : Type*} [TopologicalSpace B]
     (fun z hz w hw hzw => by linarith [hsep z hz w hw hzw, min_le_right ε r]) hxcard
   exact ⟨e, he, fun z hz => ⟨(hed z hz).1.trans_le (min_le_left ε r), (hed z hz).2⟩⟩
 
-/-- If two enumerations `a` and `b` take the value `c` equally often, and `b i ≠ c` whenever
-`a i ≠ c`, then `b i = c` whenever `a i = c`. -/
+/-- If two enumerations {lean}`a` and {lean}`b` take the value {lean}`c` equally often, and
+{lean}`b i ≠ c` whenever {lean}`a i ≠ c`, then {lean}`b i = c` whenever {lean}`a i = c`. -/
 private theorem forall_eq_of_count_map_eq {ι α : Type*} [Fintype ι] [DecidableEq α]
     {a b : ι → α} {c : α} (hab : ∀ i, a i ≠ c → b i ≠ c)
     (hcount : (Finset.univ.val.map a).count c = (Finset.univ.val.map b).count c) (i : ι)
@@ -356,11 +371,12 @@ private theorem forall_eq_of_count_map_eq {ι α : Type*} [Fintype ι] [Decidabl
     omega
   simpa [hi] using (Finset.ext_iff.1 (Finset.eq_of_subset_of_card_le hsub hcard) i).2
 
-/-- **Continuity of sums over the roots in a family.** Let `F x` be polynomials of degree `d`, near
-`x₀`, whose coefficients of index at most `d` are continuous at `x₀`, and let `g` be continuous at
-every root of `F x₀` other than `c`. If, near `x₀`, the multiplicity of `c` as a root of `F x` is
-its multiplicity as a root of `F x₀`, then the sum of `g` over the roots of `F x`, counted with
-multiplicity, is continuous at `x₀`. In particular `g` may be discontinuous at `c`. -/
+/-- *Continuity of sums over the roots in a family.* Let $`F(x)` be polynomials of degree {lean}`d`,
+near {lean}`x₀`, whose coefficients of index at most {lean}`d` are continuous at {lean}`x₀`, and let
+{lean}`g` be continuous at every root of {lean}`F x₀` other than {lean}`c`. If, near {lean}`x₀`, the
+multiplicity of {lean}`c` as a root of $`F(x)` is its multiplicity as a root of {lean}`F x₀`, then
+the sum of {lean}`g` over the roots of $`F(x)`, counted with multiplicity, is continuous at
+{lean}`x₀`. In particular {lean}`g` may be discontinuous at {lean}`c`. -/
 theorem continuousAt_sum_map_roots {B E : Type*} [TopologicalSpace B] [SeminormedAddCommGroup E]
     {F : B → K[X]} {x₀ : B} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).degree = d) {g : K → E} {c : K}
@@ -407,13 +423,15 @@ theorem continuousAt_sum_map_roots {B E : Type*} [TopologicalSpace B] [Seminorme
       nlinarith
 
 open scoped Classical in
-/-- **Root branches where the number of distinct roots is locally maximal.** Let `F x` be
-polynomials of degree `d`, near `x₀`, whose coefficients of index at most `d` are continuous at
-`x₀`, and suppose that near `x₀` the polynomial `F x` has at most as many distinct roots as `F x₀`.
-Then near `x₀` the roots of `F x` are listed, with multiplicity, by branches through the roots of
-`F x₀`: there are functions `v z`, continuous at `x₀` with `v z x₀ = z`, such that `(F x).roots` is
-the multiset of the values `v z x`, `z ∈ (F x₀).roots`. A root of `F x₀` of multiplicity `k` thus
-stays a root of multiplicity `k` of the nearby `F x`, along a branch continuous at `x₀`. -/
+/-- *Root branches where the number of distinct roots is locally maximal.* Let $`F(x)` be
+polynomials of degree {lean}`d`, near {lean}`x₀`, whose coefficients of index at most {lean}`d` are
+continuous at {lean}`x₀`, and suppose that near {lean}`x₀` the polynomial $`F(x)` has at most as
+many distinct roots as {lean}`F x₀`. Then near {lean}`x₀` the roots of $`F(x)` are listed, with
+multiplicity, by branches through the roots of {lean}`F x₀`: there are functions $`v(z)`, continuous
+at {lean}`x₀` with $`v z x_0 = z`, such that $`\operatorname{roots}(F(x))` is the multiset of the
+values $`v(z, x)`, $`z \in \operatorname{roots}(F(x_0))`. A root of {lean}`F x₀` of multiplicity
+$`k` thus stays a root of multiplicity $`k` of the nearby $`F(x)`, along a branch continuous at
+{lean}`x₀`. -/
 theorem exists_continuousAt_roots_eq_map_of_card_toFinset_le {B : Type*} [TopologicalSpace B]
     {F : B → K[X]} {x₀ : B} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun x => (F x).coeff i) x₀)
     (hdeg : ∀ᶠ x in 𝓝 x₀, (F x).degree = d)
@@ -465,10 +483,10 @@ theorem exists_continuousAt_roots_eq_map_of_card_toFinset_le {B : Type*} [Topolo
 
 
 open scoped Classical in
-/-- **The distinct roots of a family vary continuously** where their number does not increase: near
-a point `y₀` such that no nearby member of a continuous family of degree `d` has more distinct roots
-than `F y₀`, the product of `X - w` over the distinct roots `w` has coefficients continuous at
-`y₀`. -/
+/-- *The distinct roots of a family vary continuously* where their number does not increase: near a
+point {lean}`y₀` such that no nearby member of a continuous family of degree {lean}`d` has more
+distinct roots than {lean}`F y₀`, the product of $`X - w` over the distinct roots $`w` has
+coefficients continuous at {lean}`y₀`. -/
 theorem continuousAt_coeff_prod_X_sub_C_roots_toFinset {B : Type*} [TopologicalSpace B]
     {F : B → K[X]} {y₀ : B} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun y => (F y).coeff i) y₀)
     (hdeg : ∀ᶠ y in 𝓝 y₀, (F y).degree = d)
@@ -489,11 +507,12 @@ theorem continuousAt_coeff_prod_X_sub_C_roots_toFinset {B : Type*} [TopologicalS
     (continuousAt_pi.2 fun w => (hv w (Multiset.mem_toFinset.1 w.property)).2)).congr heq.symm
 
 open scoped Classical in
-/-- **A continuous root keeps its multiplicity** where the number of distinct roots does not
-increase. Let `F` be a continuous family of degree `d` near `y₁` none of whose nearby members has
-more distinct roots than `F y₁`, let `h` be continuous at `ζ₁` with `h ζ₁ = y₁`, and let `u ζ`
-be a root of `F (h ζ)` for `ζ` near `ζ₁`, with `u` continuous at `ζ₁`. Then near `ζ₁` the
-multiplicity of the root `u ζ` of `F (h ζ)` is that of `u ζ₁` as a root of `F y₁`. -/
+/-- *A continuous root keeps its multiplicity* where the number of distinct roots does not increase.
+Let {lean}`F` be a continuous family of degree {lean}`d` near {lean}`y₁` none of whose nearby
+members has more distinct roots than {lean}`F y₁`, let {lean}`h` be continuous at {lean}`ζ₁` with
+{lean}`h ζ₁ = y₁`, and let $`u \zeta` be a root of $`F(h(\zeta))` for $`\zeta` near {lean}`ζ₁`, with
+{lean}`u` continuous at {lean}`ζ₁`. Then near {lean}`ζ₁` the multiplicity of the root $`u \zeta` of
+$`F(h(\zeta))` is that of {lean}`u ζ₁` as a root of {lean}`F y₁`. -/
 theorem eventually_count_roots_eq {B Z : Type*} [TopologicalSpace B] [TopologicalSpace Z]
     {F : B → K[X]} {y₁ : B} {d : ℕ} (hF : ∀ i ≤ d, ContinuousAt (fun y => (F y).coeff i) y₁)
     (hdeg : ∀ᶠ y in 𝓝 y₁, (F y).degree = d)

@@ -13,93 +13,121 @@ import Mathlib.LinearAlgebra.Projection
 import TauCeti.Geometry.Lie.Adjoint.OperatorExponential
 import TauCeti.Geometry.Lie.MaurerCartan.Unitary.ClosedSubgroup
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal-bundle comparison for smooth matrix gauge fields
 
-On an open subset `X` of a real normed space `E`, the pointwise gauge calculus of
-`TauCeti.Analysis.PDE.YangMills.GaugeIdentities` represents a gauge field for a closed subgroup
-`G ≤ U(n)` by a smooth `𝔤`-valued one-form `A : E → E →L[ℝ] Matrix n n 𝕜` (where
-`𝔤 = G.matrixLieAlgebra`), its curvature by
-`F[A]_{vw} = ∂ᵥA_w - ∂_wA_v + [A_v, A_w]` (`TauCeti.connectionCurvature`), and the action of a
-smooth `G`-valued gauge transformation `O : E → Matrix n n 𝕜` by
-`O·A = Ad(O) A - (∂O) O⁻¹` (`TauCeti.gaugeAction`).
+On an open subset $`X` of a real normed space $`E`, the pointwise gauge calculus of
+{module}`TauCeti.Analysis.PDE.YangMills.GaugeIdentities` represents a gauge field for a closed
+subgroup $`G \le U(n)` by a smooth $`\mathfrak{g}`-valued one-form
+$`A \colon E \to (\text{continuous } \mathbb{R}\text{-linear maps } E \to \operatorname{Matrix}(n, n, \Bbbk))`
+(where $`\mathfrak{g}` =
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.Matrix")}`ClosedSubgroup.matrixLieAlgebra` of
+$`G`), its curvature by $`F[A]_{vw} = \partial_v A_w - \partial_w A_v + [A_v, A_w]`
+({name}`TauCeti.connectionCurvature`), and the action of a smooth $`G`-valued gauge transformation
+{forward_lean (ns := ClosedSubgroup)}`(O : E → Matrix n n 𝕜)` by
+$`O\cdot A = \operatorname{Ad}(O) A - (\partial O) O^{-1}` ({name}`TauCeti.gaugeAction`).
 
 This file specializes the trivial principal-bundle connection and gauge APIs of
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Trivial` and
-`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Trivial`
-(`TauCeti.PrincipalBundle.unitSectionConnectionForm`, `TauCeti.PrincipalBundle.trivialGauge`,
-`TauCeti.PrincipalBundle.mpullback_unitSection_gaugeCurvature_unitSectionConnectionForm`,
-`mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`, and
-`mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`) via
-`ClosedSubgroup.groupLieAlgebraEquivMatrixLieAlgebra`, identifying the coordinate gauge calculus
-with the intrinsic geometry of principal connections on `Bundle.Trivial X G`:
+{module}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Trivial` and
+{module}`TauCeti.Geometry.Manifold.FiberBundle.Principal.Gauge.Trivial`
+({name}`TauCeti.PrincipalBundle.unitSectionConnectionForm`,
+{name}`TauCeti.PrincipalBundle.trivialGauge`,
+{name}`TauCeti.PrincipalBundle.mpullback_unitSection_gaugeCurvature_unitSectionConnectionForm`,
+{name (full := TauCeti.PrincipalBundle.mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply)}`mpullback_unitSection_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`,
+and
+{name (full := TauCeti.PrincipalBundle.mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply)}`mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_unitSectionConnectionForm_apply`)
+via {name}`ClosedSubgroup.groupLieAlgebraEquivMatrixLieAlgebra`, identifying the coordinate gauge
+calculus with the intrinsic geometry of principal connections on {forward_lean}`Bundle.Trivial X G`:
 
-* `A` determines a smooth `GroupLieAlgebra IG G`-valued one-form
-  `ClosedSubgroup.smoothPotentialForm` on `X` (whose pushforward along the differential of the
-  matrix inclusion at `1` is `smoothOneFormOfContDiffOn hA`,
-  `ClosedSubgroup.mapCoeff_matrixInclusionDeriv_smoothPotentialForm`), and hence a connection
-  `ClosedSubgroup.principalConnectionForm` on `Bundle.Trivial X G`
-  (`ClosedSubgroup.isConnectionForm_principalConnectionForm`), defined as
-  `PrincipalBundle.unitSectionConnectionForm _ G (G.smoothPotentialForm hA hAmem)`.
-* Pulling `principalConnectionForm` back along the canonical unit section `x ↦ (x, 1)` recovers `A`
-  under `ClosedSubgroup.groupLieAlgebraEquivMatrixLieAlgebra`, and this uniquely characterizes
-  `principalConnectionForm` among principal connections on `Bundle.Trivial X G`
-  (`IsConnectionForm.eq_principalConnectionForm_of_mpullback_unitSection_eq`).
-* By naturality of `gaugeCurvature` under coefficient maps (`TauCeti.mapCoeff_gaugeCurvature`),
-  pulling the principal curvature of `principalConnectionForm`, computed with
-  `GroupLieAlgebra.bracketCLM`, back along the unit section recovers `connectionCurvature ℝ A`
-  (`ClosedSubgroup.mpullback_unitSection_gaugeCurvature_principalConnectionForm_apply`).
-* A smooth `G`-valued map `O` on `X` lifts via `ClosedSubgroup.liftOfMemOn` to a gauge
-  transformation `u` in `PrincipalBundle.gaugeGroup G (Bundle.Trivial X G)`
-  (`ClosedSubgroup.principalGaugeOfContDiffOn`, defined as `PrincipalBundle.trivialGauge` of the
-  lift) whose left action `(Φ_{u⁻¹})^*` sends the principal connection of `A` to that of `O·A`
-  (`ClosedSubgroup.mpullback_gaugeMap_inv_principalConnectionForm`), acts on the unit-section
-  potential by `A ↦ O·A`
-  (`ClosedSubgroup.mpullback_unitSection_mpullback_gaugeMap_inv_principalConnectionForm_apply`), and
-  conjugates the unit-section curvature by `Ad(O)`
-  (`mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_principalConnectionForm_apply`).
+* $`A` determines a smooth {name}`GroupLieAlgebra`$`(IG, G)`-valued one-form
+  {forward}`ClosedSubgroup.smoothPotentialForm` on $`X` (whose pushforward along the differential of
+  the matrix inclusion at $`1` is {name}`TauCeti.smoothOneFormOfContDiffOn` applied to $`hA`,
+  {forward}`ClosedSubgroup.mapCoeff_matrixInclusionDeriv_smoothPotentialForm`), and hence a
+  connection {forward}`ClosedSubgroup.principalConnectionForm` on {forward_lean}`Bundle.Trivial X G`
+  ({forward}`ClosedSubgroup.isConnectionForm_principalConnectionForm`), defined as
+  {name (full := TauCeti.PrincipalBundle.unitSectionConnectionForm)}`PrincipalBundle.unitSectionConnectionForm`
+  of {forward (full := ClosedSubgroup.smoothPotentialForm)}`smoothPotentialForm` applied to $`hA`
+  and $`hAmem`.
+* Pulling {forward (full := ClosedSubgroup.principalConnectionForm)}`principalConnectionForm` back
+  along the canonical unit section $`x \mapsto (x, 1)` recovers $`A` under
+  {name}`ClosedSubgroup.groupLieAlgebraEquivMatrixLieAlgebra`, and this uniquely characterizes
+  {forward (full := ClosedSubgroup.principalConnectionForm)}`principalConnectionForm` among
+  principal connections on {forward_lean}`Bundle.Trivial X G`
+  ({forward (full := TauCeti.PrincipalBundle.IsConnectionForm.eq_principalConnectionForm_of_mpullback_unitSection_eq)}`IsConnectionForm.eq_principalConnectionForm_of_mpullback_unitSection_eq`).
+* By naturality of {name (full := TauCeti.gaugeCurvature)}`gaugeCurvature` under coefficient maps
+  ({name}`TauCeti.mapCoeff_gaugeCurvature`), pulling the principal curvature of
+  {forward (full := ClosedSubgroup.principalConnectionForm)}`principalConnectionForm`, computed with
+  {name}`GroupLieAlgebra.bracketCLM`, back along the unit section recovers
+  $`\operatorname{connectionCurvature}(\mathbb{R}, A)`
+  ({forward}`ClosedSubgroup.mpullback_unitSection_gaugeCurvature_principalConnectionForm_apply`).
+* A smooth $`G`-valued map $`O` on $`X` lifts via {name}`ClosedSubgroup.liftOfMemOn` to a gauge
+  transformation $`u` in the gauge group
+  {name (full := TauCeti.PrincipalBundle.gaugeGroup)}`PrincipalBundle.gaugeGroup` of $`G` on
+  {forward_lean}`Bundle.Trivial X G` ({forward}`ClosedSubgroup.principalGaugeOfContDiffOn`, defined
+  as {name (full := TauCeti.PrincipalBundle.trivialGauge)}`PrincipalBundle.trivialGauge` of the
+  lift) whose left action $`(\Phi_{u^{-1}})^*` sends the principal connection of $`A` to that of
+  $`O\cdot A` ({forward}`ClosedSubgroup.mpullback_gaugeMap_inv_principalConnectionForm`), acts on
+  the unit-section potential by $`A \mapsto O\cdot A`
+  ({forward}`ClosedSubgroup.mpullback_unitSection_mpullback_gaugeMap_inv_principalConnectionForm_apply`),
+  and conjugates the unit-section curvature by $`\operatorname{Ad}(O)`
+  ({forward (full := ClosedSubgroup.mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_principalConnectionForm_apply)}`mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_principalConnectionForm_apply`).
 
-Derivatives of matrix-valued maps use the `L∞` operator norm `Matrix.Norms.Operator`, whose
-topology is `Matrix.linftyOpTopologicalSpace`, matching the canonical Lie-group structure on `G`.
+Derivatives of matrix-valued maps use the $`L^\infty` operator norm (the scoped instances of the
+namespace Matrix.Norms.Operator), whose topology is {name}`Matrix.linftyOpTopologicalSpace`,
+matching the canonical Lie-group structure on $`G`.
 
 ## Main definitions
 
-* `ClosedSubgroup.smoothPotentialForm`: the smooth `GroupLieAlgebra IG G`-valued one-form on `X`
-  corresponding to a smooth `G.matrixLieAlgebra`-valued potential `A`.
-* `ClosedSubgroup.principalConnectionForm`: the principal connection form on `Bundle.Trivial X G`
-  determined by `A`.
-* `ClosedSubgroup.principalGaugeOfContDiffOn`: lifts a smooth `G`-valued matrix map `O` on `X` to
-  an element of `PrincipalBundle.gaugeGroup G (Bundle.Trivial X G)`.
+* {forward}`ClosedSubgroup.smoothPotentialForm`: the smooth {name}`GroupLieAlgebra`$`(IG, G)`-valued
+  one-form on $`X` corresponding to a smooth
+  {name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.Matrix")}`ClosedSubgroup.matrixLieAlgebra`
+  of $`G`-valued potential $`A`.
+* {forward}`ClosedSubgroup.principalConnectionForm`: the principal connection form on
+  {forward_lean}`Bundle.Trivial X G` determined by $`A`.
+* {forward}`ClosedSubgroup.principalGaugeOfContDiffOn`: lifts a smooth $`G`-valued matrix map $`O`
+  on $`X` to an element of the gauge group
+  {name (full := TauCeti.PrincipalBundle.gaugeGroup)}`PrincipalBundle.gaugeGroup` of $`G` on
+  {forward_lean}`Bundle.Trivial X G`.
 
 ## Main results
 
-* `ClosedSubgroup.mapCoeff_matrixInclusionDeriv_smoothPotentialForm`: mapping `smoothPotentialForm`
-  along the differential of the matrix inclusion at `1` recovers `smoothOneFormOfContDiffOn hA`.
-* `ClosedSubgroup.isConnectionForm_principalConnectionForm`: `principalConnectionForm` is a
-  principal connection form on `Bundle.Trivial X G`.
-* `coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_unitSection_principalConnectionForm`:
-  its local potential in the section `x ↦ (x, 1)` is `A`.
-* `IsConnectionForm.eq_principalConnectionForm_of_mpullback_unitSection_eq`:
-  a principal connection on `Bundle.Trivial X G` whose unit-section potential reads as `A` equals
-  `principalConnectionForm`.
-* `ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_mextDeriv_smoothPotentialForm`: the
-  exterior derivative of `smoothPotentialForm` reads as `∂ᵥA_w - ∂_wA_v`.
-* `ClosedSubgroup.mpullback_unitSection_gaugeCurvature_principalConnectionForm_apply`:
-  the curvature of `principalConnectionForm` in the unit section is `connectionCurvature ℝ A`.
-* `ClosedSubgroup.mpullback_unitSection_mpullback_gaugeMap_inv_principalConnectionForm_apply`:
-  the gauge transformation `u = principalGaugeOfContDiffOn` acts on the unit-section potential by
-  `A ↦ O·A`.
-* `ClosedSubgroup.mpullback_gaugeMap_inv_principalConnectionForm`: `(Φ_{u⁻¹})^*` maps the
-  principal connection of `A` to the principal connection of `O·A`.
-* `mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_principalConnectionForm_apply`:
-  `(Φ_{u⁻¹})^*` conjugates the unit-section curvature by `Ad(O)`.
+* {forward}`ClosedSubgroup.mapCoeff_matrixInclusionDeriv_smoothPotentialForm`: mapping
+  {forward (full := ClosedSubgroup.smoothPotentialForm)}`smoothPotentialForm` along the differential
+  of the matrix inclusion at $`1` recovers {name}`TauCeti.smoothOneFormOfContDiffOn` applied to
+  $`hA`.
+* {forward}`ClosedSubgroup.isConnectionForm_principalConnectionForm`:
+  {forward (full := ClosedSubgroup.principalConnectionForm)}`principalConnectionForm` is a principal
+  connection form on {forward_lean}`Bundle.Trivial X G`.
+* {forward (full := ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_unitSection_principalConnectionForm)}`coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_unitSection_principalConnectionForm`:
+  its local potential in the section $`x \mapsto (x, 1)` is $`A`.
+* {forward (full := TauCeti.PrincipalBundle.IsConnectionForm.eq_principalConnectionForm_of_mpullback_unitSection_eq)}`IsConnectionForm.eq_principalConnectionForm_of_mpullback_unitSection_eq`:
+  a principal connection on {forward_lean}`Bundle.Trivial X G` whose unit-section potential reads as
+  $`A` equals {forward (full := ClosedSubgroup.principalConnectionForm)}`principalConnectionForm`.
+* {forward}`ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_mextDeriv_smoothPotentialForm`:
+  the exterior derivative of
+  {forward (full := ClosedSubgroup.smoothPotentialForm)}`smoothPotentialForm` reads as
+  $`\partial_v A_w - \partial_w A_v`.
+* {forward}`ClosedSubgroup.mpullback_unitSection_gaugeCurvature_principalConnectionForm_apply`: the
+  curvature of {forward (full := ClosedSubgroup.principalConnectionForm)}`principalConnectionForm`
+  in the unit section is $`\operatorname{connectionCurvature}(\mathbb{R}, A)`.
+* {forward}`ClosedSubgroup.mpullback_unitSection_mpullback_gaugeMap_inv_principalConnectionForm_apply`:
+  the gauge transformation $`u` =
+  {forward (full := ClosedSubgroup.principalGaugeOfContDiffOn)}`principalGaugeOfContDiffOn` acts on
+  the unit-section potential by $`A \mapsto O\cdot A`.
+* {forward}`ClosedSubgroup.mpullback_gaugeMap_inv_principalConnectionForm`: $`(\Phi_{u^{-1}})^*`
+  maps the principal connection of $`A` to the principal connection of $`O\cdot A`.
+* {forward (full := ClosedSubgroup.mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_principalConnectionForm_apply)}`mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_principalConnectionForm_apply`:
+  $`(\Phi_{u^{-1}})^*` conjugates the unit-section curvature by $`\operatorname{Ad}(O)`.
 
 ## References
 
-* S.-J. Oh and D. Tataru, *The Yang–Mills heat flow and the caloric gauge*, Astérisque 436
+* S.-J. Oh and D. Tataru, _The Yang–Mills heat flow and the caloric gauge_, Astérisque 436
   (2022), arXiv:1709.08599, Section 1.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter II, Sections 1 and 5.
 -/
 
@@ -127,8 +155,8 @@ namespace ClosedSubgroup
 variable {n 𝕜 E : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜] [NormedAddCommGroup E]
   [NormedSpace ℝ E] (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
 
-/-- The normed group structure of the model space, fixed to the `Submodule` instance that
-`ClosedSubgroup.instLieGroup` and the other upstream declarations use. -/
+/-- The normed group structure of the model space, fixed to the {name}`Submodule` instance that
+{name}`ClosedSubgroup.instLieGroup` and the other upstream declarations use. -/
 local instance instNormedAddCommGroupModelSpace : NormedAddCommGroup ModelSpace(G, n, 𝕜) :=
   Submodule.normedAddCommGroup _
 
@@ -139,8 +167,9 @@ local instance instNormedSpaceModelSpace : NormedSpace ℝ ModelSpace(G, n, 𝕜
 
 /-! ### Smooth local potential and principal connection form -/
 
-/-- A chosen continuous real-linear retraction from `Matrix n n 𝕜` onto `GroupLieAlgebra IG G`,
-used privately to transport smoothness of `G.matrixLieAlgebra`-valued one-forms. -/
+/-- A chosen continuous real-linear retraction from {lean}`Matrix n n 𝕜` onto
+{name}`GroupLieAlgebra`$`(IG, G)`, used privately to transport smoothness of
+{lean}`G.matrixLieAlgebra`-valued one-forms. -/
 private def matrixLieAlgebraRetraction :
     Matrix n n 𝕜 →L[ℝ]
       ModelSpace(G, n, 𝕜) :=
@@ -160,10 +189,10 @@ private theorem matrixLieAlgebraRetraction_apply_of_mem {M : Matrix n n 𝕜}
   rw [Submodule.projectionOnto_apply_of_mem_left
     (Submodule.exists_isCompl G.matrixLieAlgebra.toSubmodule).choose_spec hM]
 
-/-- **The smooth `GroupLieAlgebra IG G`-valued one-form** on an open subset `X ⊆ E` determined by a
-smooth `G.matrixLieAlgebra`-valued potential `A : E → E →L[ℝ] Matrix n n 𝕜`. At each `(x, v)` its
-value is the canonical preimage of `A x v ∈ G.matrixLieAlgebra` under
-`G.groupLieAlgebraEquivMatrixLieAlgebra`. -/
+/-- *The smooth {name}`GroupLieAlgebra`$`(IG, G)`-valued one-form* on an open subset
+$`X \subseteq E` determined by a smooth {lean}`G.matrixLieAlgebra`-valued potential
+{lean}`A : E → E →L[ℝ] Matrix n n 𝕜`. At each $`(x, v)` its value is the canonical preimage of
+{lean}`∀ x v, A x v ∈ G.matrixLieAlgebra` under {lean}`G.groupLieAlgebraEquivMatrixLieAlgebra`. -/
 def smoothPotentialForm {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜}
     (hA : ContDiffOn ℝ ∞ A X) (_hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) :
     SmoothForm 𝓘(ℝ, E) X
@@ -172,8 +201,8 @@ def smoothPotentialForm {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜}
     (G := ModelSpace(G, n, 𝕜))
     G.matrixLieAlgebraRetraction (smoothOneFormOfContDiffOn hA)
 
-/-- Pointwise evaluation of `smoothPotentialForm`: at `(x, v)` it is the canonical preimage of
-`A x v ∈ G.matrixLieAlgebra` under `G.groupLieAlgebraEquivMatrixLieAlgebra`. -/
+/-- Pointwise evaluation of {name}`smoothPotentialForm`: at $`(x, v)` it is the canonical preimage
+of {lean}`A x v ∈ G.matrixLieAlgebra` under {lean}`G.groupLieAlgebraEquivMatrixLieAlgebra`. -/
 theorem smoothPotentialForm_apply {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜}
     (hA : ContDiffOn ℝ ∞ A X) (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra)
     (x : X) (v : E) :
@@ -183,7 +212,8 @@ theorem smoothPotentialForm_apply {X : Opens E} {A : E → E →L[ℝ] Matrix n 
     smoothOneFormOfContDiffOn_apply, G.matrixLieAlgebraRetraction_apply_of_mem]
 
 -- At a smooth potential, simp can evaluate the coefficient before expanding the equivalence.
-/-- Under `groupLieAlgebraEquivMatrixLieAlgebra`, `smoothPotentialForm` evaluates to `A x v`. -/
+/-- Under {name}`groupLieAlgebraEquivMatrixLieAlgebra`, {name}`smoothPotentialForm` evaluates to
+{lean}`A x v`. -/
 @[simp high]
 theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_smoothPotentialForm {X : Opens E}
     {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
@@ -193,8 +223,8 @@ theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_smoothPotentialForm {X : Opens 
       A x v := by
   rw [G.smoothPotentialForm_apply, LieEquiv.apply_symm_apply]
 
-/-- Pushing `G.smoothPotentialForm hA hAmem` forward along the differential of the matrix inclusion
-at `1` recovers `smoothOneFormOfContDiffOn hA`. -/
+/-- Pushing {lean}`G.smoothPotentialForm hA hAmem` forward along the differential of the matrix
+inclusion at $`1` recovers {lean}`smoothOneFormOfContDiffOn hA`. -/
 theorem mapCoeff_matrixInclusionDeriv_smoothPotentialForm {X : Opens E}
     {A : E → E →L[ℝ] Matrix n n 𝕜}
     (hA : ContDiffOn ℝ ∞ A X) (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) :
@@ -207,7 +237,7 @@ theorem mapCoeff_matrixInclusionDeriv_smoothPotentialForm {X : Opens E}
   exact (G.coe_groupLieAlgebraEquivMatrixLieAlgebra_smoothPotentialForm hA hAmem y u).trans
     (smoothOneFormOfContDiffOn_apply hA y u).symm
 
-/-- `smoothPotentialForm` depends only on the values of `A` on `X`. -/
+/-- {name}`smoothPotentialForm` depends only on the values of {lean}`A` on {lean}`X`. -/
 theorem smoothPotentialForm_congr {X : Opens E} {A A' : E → E →L[ℝ] Matrix n n 𝕜}
     (hA : ContDiffOn ℝ ∞ A X) (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra)
     (hA' : ContDiffOn ℝ ∞ A' X) (hAmem' : ∀ x ∈ X, ∀ v, A' x v ∈ G.matrixLieAlgebra)
@@ -219,8 +249,8 @@ theorem smoothPotentialForm_congr {X : Opens E} {A A' : E → E →L[ℝ] Matrix
     (congrArg (fun f : E →L[ℝ] Matrix n n 𝕜 ↦ f v) (heq x x.property)).trans <|
       (G.coe_groupLieAlgebraEquivMatrixLieAlgebra_smoothPotentialForm hA' hAmem' x v).symm
 
-/-- **The principal connection form on `Bundle.Trivial X G`** associated with a smooth
-`G.matrixLieAlgebra`-valued potential `A` on an open subset `X ⊆ E`. -/
+/-- *The principal connection form on {lean}`Bundle.Trivial X G`* associated with a smooth
+{lean}`G.matrixLieAlgebra`-valued potential {lean}`A` on an open subset $`X \subseteq E`. -/
 def principalConnectionForm {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜}
     (hA : ContDiffOn ℝ ∞ A X) (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) :
     SmoothForm
@@ -232,8 +262,8 @@ def principalConnectionForm {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜
     𝓘(ℝ, ModelSpace(G, n, 𝕜))
     G (G.smoothPotentialForm hA hAmem)
 
-/-- `principalConnectionForm` is `PrincipalBundle.unitSectionConnectionForm` of
-`G.smoothPotentialForm hA hAmem`. -/
+/-- {name}`principalConnectionForm` is {name}`PrincipalBundle.unitSectionConnectionForm` of
+{lean}`G.smoothPotentialForm hA hAmem`. -/
 theorem principalConnectionForm_eq_unitSectionConnectionForm {X : Opens E}
     {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
     (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) :
@@ -243,7 +273,8 @@ theorem principalConnectionForm_eq_unitSectionConnectionForm {X : Opens E}
         G (G.smoothPotentialForm hA hAmem) :=
   (rfl)
 
-/-- `G.principalConnectionForm hA hAmem` is a principal connection form on `Bundle.Trivial X G`. -/
+/-- {lean}`G.principalConnectionForm hA hAmem` is a principal connection form on
+{lean}`Bundle.Trivial X G`. -/
 theorem isConnectionForm_principalConnectionForm {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜}
     (hA : ContDiffOn ℝ ∞ A X) (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) :
     PrincipalBundle.IsConnectionForm (G.principalConnectionForm hA hAmem) := by
@@ -251,8 +282,8 @@ theorem isConnectionForm_principalConnectionForm {X : Opens E} {A : E → E →L
   exact PrincipalBundle.isConnectionForm_unitSectionConnectionForm _ G
     (G.smoothPotentialForm hA hAmem)
 
-/-- Pulling `principalConnectionForm` back along the unit section `x ↦ (x, 1)` yields
-`smoothPotentialForm`. -/
+/-- Pulling {name}`principalConnectionForm` back along the unit section $`x \mapsto (x, 1)` yields
+{name}`smoothPotentialForm`. -/
 @[simp]
 theorem mpullback_unitSection_principalConnectionForm {X : Opens E}
     {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
@@ -264,7 +295,8 @@ theorem mpullback_unitSection_principalConnectionForm {X : Opens E}
   exact PrincipalBundle.mpullback_unitSection_unitSectionConnectionForm
     (G.smoothPotentialForm hA hAmem)
 
-/-- **The local potential of `principalConnectionForm` in the section `x ↦ (x, 1)` is `A`.** -/
+/-- *The local potential of {name}`principalConnectionForm` in the section $`x \mapsto (x, 1)` is
+{lean}`A`.* -/
 theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_unitSection_principalConnectionForm
     {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
     (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) (x : X) (v : E) :
@@ -277,8 +309,8 @@ theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_unitSection_principal
 
 /-! ### Curvature comparison -/
 
-/-- Under `groupLieAlgebraEquivMatrixLieAlgebra`, the exterior derivative of `smoothPotentialForm`
-equals `∂ᵥA_w - ∂_wA_v`. -/
+/-- Under {name}`groupLieAlgebraEquivMatrixLieAlgebra`, the exterior derivative of
+{name}`smoothPotentialForm` equals $`\partial_v A_w - \partial_w A_v`. -/
 theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_mextDeriv_smoothPotentialForm {X : Opens E}
     {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
     (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) (x : X) (v w : E) :
@@ -299,9 +331,10 @@ theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_mextDeriv_smoothPotentialForm {
     hderiv]
   exact mextDeriv_smoothOneFormOfContDiffOn_apply hA x v w
 
-/-- **Curvature of the local potential**: under `groupLieAlgebraEquivMatrixLieAlgebra`, the
-principal-bundle curvature formula `da + ½ [a ∧ a]` of `G.smoothPotentialForm hA hAmem` (using the
-canonical Lie bracket `GroupLieAlgebra.bracketCLM`) equals `connectionCurvature ℝ A`. -/
+/-- *Curvature of the local potential*: under {name}`groupLieAlgebraEquivMatrixLieAlgebra`, the
+principal-bundle curvature formula $`da + \tfrac{1}{2} [a \wedge a]` of
+{lean}`G.smoothPotentialForm hA hAmem` (using the canonical Lie bracket
+{name}`GroupLieAlgebra.bracketCLM`) equals {lean}`connectionCurvature ℝ A`. -/
 theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_gaugeCurvature_smoothPotentialForm {X : Opens E}
     {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
     (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) (x : X) (v w : E) :
@@ -339,7 +372,8 @@ theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_gaugeCurvature_smoothPotentialF
     smoothOneFormOfContDiffOn_apply, continuousCommutator_apply, ← Ring.lie_def,
     connectionCurvature_apply]
 
-/-- **The curvature of `principalConnectionForm` in the section `x ↦ (x, 1)` is `F[A]`.** -/
+/-- *The curvature of {name}`principalConnectionForm` in the section $`x \mapsto (x, 1)` is
+$`F[A]`.* -/
 theorem mpullback_unitSection_gaugeCurvature_principalConnectionForm_apply
     {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
     (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra) (x : X) (v w : E) :
@@ -360,9 +394,10 @@ theorem mpullback_unitSection_gaugeCurvature_principalConnectionForm_apply
 
 /-! ### Gauge transformation comparison -/
 
-/-- **The principal-bundle gauge transformation** in
-`PrincipalBundle.gaugeGroup G (Bundle.Trivial X G)` lifted from a smooth `G`-valued matrix map
-`O : E → Matrix n n 𝕜` on `X`. -/
+/-- *The principal-bundle gauge transformation* in the gauge group
+{name (full := TauCeti.PrincipalBundle.gaugeGroup)}`PrincipalBundle.gaugeGroup` of $`G` on
+{forward_lean}`Bundle.Trivial X G` lifted from a smooth {lean}`G`-valued matrix map
+{lean}`O : E → Matrix n n 𝕜` on {lean}`X`. -/
 def principalGaugeOfContDiffOn {X : Opens E} {O : E → Matrix n n 𝕜}
     (hO : ContDiffOn ℝ ∞ O X)
     (hOmem : ∀ x ∈ X, O x ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
@@ -370,7 +405,8 @@ def principalGaugeOfContDiffOn {X : Opens E} {O : E → Matrix n n 𝕜}
       𝓘(ℝ, ModelSpace(G, n, 𝕜)) :=
   PrincipalBundle.trivialGauge (G.contMDiff_liftOfMemOn le_rfl hO hOmem)
 
-/-- `principalGaugeOfContDiffOn` is `PrincipalBundle.trivialGauge` of `G.liftOfMemOn hOmem`. -/
+/-- {name}`principalGaugeOfContDiffOn` is {name}`PrincipalBundle.trivialGauge` of
+{lean}`G.liftOfMemOn hOmem`. -/
 theorem principalGaugeOfContDiffOn_eq_trivialGauge {X : Opens E} {O : E → Matrix n n 𝕜}
     (hO : ContDiffOn ℝ ∞ O X)
     (hOmem : ∀ x ∈ X, O x ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
@@ -378,8 +414,8 @@ theorem principalGaugeOfContDiffOn_eq_trivialGauge {X : Opens E} {O : E → Matr
       PrincipalBundle.trivialGauge (G.contMDiff_liftOfMemOn le_rfl hO hOmem) :=
   (rfl)
 
-/-- Along the unit section `x ↦ (x, 1)`, `G.principalGaugeOfContDiffOn hO hOmem` evaluates to
-`O x`. -/
+/-- Along the unit section $`x \mapsto (x, 1)`, {lean}`G.principalGaugeOfContDiffOn hO hOmem`
+evaluates to {lean}`O x`. -/
 @[simp]
 theorem coe_principalGaugeOfContDiffOn_unitSection {X : Opens E} {O : E → Matrix n n 𝕜}
     (hO : ContDiffOn ℝ ∞ O X)
@@ -391,10 +427,10 @@ theorem coe_principalGaugeOfContDiffOn_unitSection {X : Opens E} {O : E → Matr
     (PrincipalBundle.trivialGauge_apply_unitSection
       (G.contMDiff_liftOfMemOn le_rfl hO hOmem) x)).trans (G.coe_liftOfMemOn hOmem x)
 
-/-- **The gauge transformation `u = O` acts on the unit-section potential by `A ↦ O·A`.** Pulling
-`principalConnectionForm` back along the inverse gauge automorphism `Φ_{u⁻¹}` and restricting to
-the unit section `x ↦ (x, 1)` gives `gaugeAction ℝ O A` under
-`groupLieAlgebraEquivMatrixLieAlgebra`. -/
+/-- *The gauge transformation $`u = O` acts on the unit-section potential by $`A \mapsto O\cdot A`.*
+Pulling {name}`principalConnectionForm` back along the inverse gauge automorphism $`\Phi_{u^{-1}}`
+and restricting to the unit section $`x \mapsto (x, 1)` gives {lean}`gaugeAction ℝ O A` under
+{name}`groupLieAlgebraEquivMatrixLieAlgebra`. -/
 theorem mpullback_unitSection_mpullback_gaugeMap_inv_principalConnectionForm_apply
     {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
     (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra)
@@ -448,9 +484,9 @@ theorem mpullback_unitSection_mpullback_gaugeMap_inv_principalConnectionForm_app
     rw [gaugeAction_apply, rightMaurerCartan_apply, sub_eq_add_neg]
 
 open PrincipalBundle in
-/-- **Curvature transforms by `Ad(O)` under the principal-bundle gauge action**: pulling back the
-curvature of `(Φ_{u⁻¹})^* (G.principalConnectionForm hA hAmem)` along `x ↦ (x, 1)` yields
-`O x * connectionCurvature ℝ A x v w * (O x)⁻¹ʳ`. -/
+/-- *Curvature transforms by $`\operatorname{Ad}(O)` under the principal-bundle gauge action*:
+pulling back the curvature of $`(\Phi_{u^{-1}})^*` {lean}`G.principalConnectionForm hA hAmem` along
+$`x \mapsto (x, 1)` yields {lean}`O x * connectionCurvature ℝ A x v w * (O x)⁻¹ʳ`. -/
 theorem mpullback_unitSection_gaugeCurvature_mpullback_gaugeMap_inv_principalConnectionForm_apply
     {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
     (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra)
@@ -497,9 +533,10 @@ namespace TauCeti.PrincipalBundle.IsConnectionForm
 variable {n 𝕜 E : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜] [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- **Uniqueness**: any principal connection form on `Bundle.Trivial X G` whose local potential in
-the section `x ↦ (x, 1)` reads as `A` through `groupLieAlgebraEquivMatrixLieAlgebra` equals
-`G.principalConnectionForm hA hAmem`. -/
+/-- *Uniqueness*: any principal connection form on {lean}`Bundle.Trivial X G` whose local potential
+in the section $`x \mapsto (x, 1)` reads as {lean}`A` through
+{name (full := ClosedSubgroup.groupLieAlgebraEquivMatrixLieAlgebra)}`groupLieAlgebraEquivMatrixLieAlgebra`
+equals {lean}`G.principalConnectionForm hA hAmem`. -/
 theorem eq_principalConnectionForm_of_mpullback_unitSection_eq
     {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
     {X : Opens E} {A : E → E →L[ℝ] Matrix n n 𝕜}
@@ -529,9 +566,10 @@ namespace ClosedSubgroup
 variable {n 𝕜 E : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜] [NormedAddCommGroup E]
   [NormedSpace ℝ E] (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
 
-/-- **Equality of principal connections under gauge transformation**: pulling back
-`G.principalConnectionForm hA hAmem` along `Φ_{u⁻¹}` (for `u = G.principalGaugeOfContDiffOn hO
-hOmem`) gives the principal connection form of `gaugeAction ℝ O A`. -/
+/-- *Equality of principal connections under gauge transformation*: pulling back
+{lean}`G.principalConnectionForm hA hAmem` along $`\Phi_{u^{-1}}` (for
+$`u` = {lean}`G.principalGaugeOfContDiffOn hO hOmem`) gives the principal connection form of
+{lean}`gaugeAction ℝ O A`. -/
 theorem mpullback_gaugeMap_inv_principalConnectionForm {X : Opens E}
     {A : E → E →L[ℝ] Matrix n n 𝕜} (hA : ContDiffOn ℝ ∞ A X)
     (hAmem : ∀ x ∈ X, ∀ v, A x v ∈ G.matrixLieAlgebra)

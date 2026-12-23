@@ -13,39 +13,52 @@ import Mathlib.Analysis.Polynomial.Norm
 import TauCeti.Analysis.Polynomial.SupNorm.Basic
 import TauCeti.Analysis.Polynomial.SupNorm.Ultrametric
 import TauCeti.Analysis.Polynomial.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric coefficient bounds for monic polynomial factors
 
-Over an ultrametric normed ring `R` with multiplicative norm, monic-factor monotonicity of
-`Polynomial.supNorm` (`Polynomial.supNorm_le_supNorm_mul_of_monic`) shows that multiplying a
-polynomial `p` by a monic polynomial `q` cannot decrease its coefficient sup norm, so any
-coefficient bound `≤ η` or `< η` on `p * q` transfers back to `p`
-(`Polynomial.Monic.norm_coeff_le_of_mul`, `Polynomial.Monic.norm_coeff_lt_of_mul`).
+Over an ultrametric normed ring $`R` with multiplicative norm, monic-factor monotonicity of
+{name}`Polynomial.supNorm` ({name}`Polynomial.supNorm_le_supNorm_mul_of_monic`) shows that
+multiplying a polynomial $`p` by a monic polynomial $`q` cannot decrease its coefficient sup norm,
+so any coefficient bound $`\le \eta` or $`< \eta` on $`p \cdot q` transfers back to $`p`
+({forward}`Polynomial.Monic.norm_coeff_le_of_mul`,
+{forward}`Polynomial.Monic.norm_coeff_lt_of_mul`).
 
-Over an ultrametric normed field `K`, combining this with the strict ultrametric evaluation bound
-on the closed unit ball (`Polynomial.norm_eval_lt_of_forall_norm_coeff_lt`) yields an
-integral-multiple criterion: if `q` is monic, `r` has coefficients of norm at most `1`, `p * q`
-and `p' * q` are both congruent to `r` coefficientwise modulo `{a : K | ‖a‖ < 1}`, and
-`1 ≤ ‖p'.eval x‖` at a point `x` with `‖x‖ ≤ 1`, then `p` divides a polynomial `e` with
-coefficients of norm at most `1` and `e.eval x = 1` (`Polynomial.Monic.exists_dvd_eval_eq_one`).
+Over an ultrametric normed field $`K`, combining this with the strict ultrametric evaluation bound
+on the closed unit ball ({name}`Polynomial.norm_eval_lt_of_forall_norm_coeff_lt`) yields an
+integral-multiple criterion: if $`q` is monic, $`r` has coefficients of norm at most $`1`,
+$`p \cdot q` and $`p' \cdot q` are both congruent to $`r` coefficientwise modulo
+$`\{a \in K \mid \|a\| < 1\}`, and $`1 \le \|p'(x)\|` at a point $`x` with $`\|x\| \le 1`, then $`p`
+divides a polynomial $`e` with coefficients of norm at most $`1` and $`e(x) = 1`
+({forward}`Polynomial.Monic.exists_dvd_eval_eq_one`).
 
 ## Main results
 
-* `Polynomial.Monic.norm_coeff_le_of_mul` and `Polynomial.Monic.norm_coeff_lt_of_mul`: cancelling a
-  monic factor in ultrametric coefficient bounds.
-* `Polynomial.Monic.exists_dvd_eval_eq_one`: integral multiple of `p` taking value `1` at `x`
-  from a coefficientwise congruence `p * q ≡ r ≡ p' * q`.
+* {forward}`Polynomial.Monic.norm_coeff_le_of_mul` and
+  {forward}`Polynomial.Monic.norm_coeff_lt_of_mul`: cancelling a monic factor in ultrametric
+  coefficient bounds.
+* {forward}`Polynomial.Monic.exists_dvd_eval_eq_one`: integral multiple of $`p` taking value $`1` at
+  $`x` from a coefficientwise congruence $`p \cdot q \equiv r \equiv p' \cdot q`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean`
-(`norm_coeff_le_of_mul_monic`) and `grh/src/New/Congruences/FirstOrder/HeckeStrings.lean`
-(`norm_coeff_lt_one_of_mul_monic`, `exists_integral_multiple_eval_one`), generalized from
-`PadicAlgCl ℓ` and `eval 1` to ultrametric normed rings with multiplicative norm (for monic factor
-cancellation), arbitrary ultrametric normed fields `K`, arbitrary thresholds `η`, and arbitrary
-points `‖x‖ ≤ 1`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean][AttachedRepresentations] (the source's
+lemma bounding the coefficient norms of a factor of a product with a monic polynomial) and
+[grh/src/New/Congruences/FirstOrder/HeckeStrings.lean][HeckeStrings] (the source's strict version of
+that coefficient bound, the source's lemma producing an integral multiple that evaluates to one),
+generalized from {name (scope := "Mathlib.NumberTheory.Padics.Complex")}`PadicAlgCl` ℓ and
+{forward_lean (ns := Polynomial.Monic)}`eval 1` to ultrametric normed rings with multiplicative norm
+(for monic factor cancellation), arbitrary ultrametric normed fields $`K`, arbitrary thresholds
+$`\eta`, and arbitrary points $`\|x\| \le 1`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[AttachedRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/AttachedRepresentations.lean
+[HeckeStrings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/HeckeStrings.lean
 -/
 
 public section
@@ -58,16 +71,16 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] [NormMulClass R] [IsUltrametricDist R]
 
-/-- Over an ultrametric normed ring with multiplicative norm, if `q` is monic and every
-coefficient of `p * q` has norm at most `η`, then every coefficient of `p` has norm at most
-`η`. -/
+/-- Over an ultrametric normed ring with multiplicative norm, if {lean}`q` is monic and every
+coefficient of $`p \cdot q` has norm at most {lean}`η`, then every coefficient of {lean}`p` has norm
+at most {lean}`η`. -/
 theorem norm_coeff_le_of_mul {p q : R[X]} {η : ℝ} (hq : q.Monic)
     (h : ∀ i, ‖(p * q).coeff i‖ ≤ η) (i : ℕ) : ‖p.coeff i‖ ≤ η :=
   (p.le_supNorm i).trans ((supNorm_le_supNorm_mul_of_monic hq).trans (supNorm_le_iff.mpr h))
 
-/-- Over an ultrametric normed ring with multiplicative norm, if `q` is monic and every
-coefficient of `p * q` has norm strictly less than `η`, then every coefficient of `p` has norm
-strictly less than `η`. -/
+/-- Over an ultrametric normed ring with multiplicative norm, if {lean}`q` is monic and every
+coefficient of $`p \cdot q` has norm strictly less than {lean}`η`, then every coefficient of
+{lean}`p` has norm strictly less than {lean}`η`. -/
 theorem norm_coeff_lt_of_mul {p q : R[X]} {η : ℝ} (hq : q.Monic)
     (h : ∀ i, ‖(p * q).coeff i‖ < η) (i : ℕ) : ‖p.coeff i‖ < η := by
   obtain ⟨j, hj⟩ := (p * q).exists_eq_supNorm
@@ -75,10 +88,10 @@ theorem norm_coeff_lt_of_mul {p q : R[X]} {η : ℝ} (hq : q.Monic)
 
 end NormedRing
 
-/-- Over an ultrametric normed field, if `q` is monic, `r` has coefficients of norm at most `1`,
-`p * q` and `p' * q` are both coefficientwise within `< 1` of `r`, and `1 ≤ ‖p'.eval x‖` at a point
-`x` with `‖x‖ ≤ 1`, then `p` divides a polynomial `e` with coefficients of norm at most `1` and
-`e.eval x = 1`. -/
+/-- Over an ultrametric normed field, if {lean}`q` is monic, {lean}`r` has coefficients of norm at
+most $`1`, $`p \cdot q` and $`p' \cdot q` are both coefficientwise within $`< 1` of {lean}`r`, and
+{lean}`1 ≤ ‖p'.eval x‖` at a point {lean}`x` with $`\|x\| \le 1`, then {lean}`p` divides a
+polynomial $`e` with coefficients of norm at most $`1` and $`e(x) = 1`. -/
 theorem exists_dvd_eval_eq_one {K : Type*} [NormedField K] [IsUltrametricDist K]
     {p p' q r : K[X]} (hq : q.Monic) (hr : ∀ i, ‖r.coeff i‖ ≤ 1)
     (hpq : ∀ i, ‖(p * q - r).coeff i‖ < 1) (hp'q : ∀ i, ‖(p' * q - r).coeff i‖ < 1)

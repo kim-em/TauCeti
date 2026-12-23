@@ -9,6 +9,8 @@ public import TauCeti.Analysis.MvPolynomial.Lazard.Complexification
 public import TauCeti.Analysis.Polynomial.Puiseux.Laurent.Factorization
 import Mathlib.Analysis.Analytic.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Puiseux Laurent branches along Lazard monomial deformations
 
@@ -27,8 +29,8 @@ complex valuation constancy is assumed. Discriminants are compared with the form
 coefficient polynomial only away from the exceptional hyperplane, where the leading
 coefficient guarantees preservation of degree.
 
-The construction uses `TauCeti.exists_complexification_isLazardEvaluator_analytic_units`
-and `TauCeti.Polynomial.exists_analyticOnNhd_nonmonic_laurent`.
+The construction uses {name}`TauCeti.exists_complexification_isLazardEvaluator_analytic_units`
+and {name}`TauCeti.Polynomial.exists_analyticOnNhd_nonmonic_laurent`.
 
 ## References
 
@@ -48,7 +50,7 @@ variable {σ ι : Type*} [LinearOrder σ] [Fintype σ] [Fintype ι]
 /-- Locally constant finite Lazard valuations of the formal leading coefficient, constant
 coefficient, and discriminant along real analytic centers construct Puiseux Laurent branches
 of the monomial deformation. The centers have one conjugation-compatible complex extension,
-and the evaluator also separates the prescribed finite set `V`. After the factorial power
+and the evaluator also separates the prescribed finite set {lean}`V`. After the factorial power
 substitution, the same distinct root labels have analytic pole-removed extensions and
 Laurent-power forms whose exponents are constant on the parameter ball and bounded below by the
 negative substituted leading-coefficient weight. Their analytic units are nowhere zero on the

@@ -9,29 +9,35 @@ public import TauCeti.Algebra.Polynomial.Sturm.CauchyIndex.Basic
 public import TauCeti.Data.SignType.Basic
 public import TauCeti.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The Cauchy jump as the jump of a rational function
 
-`Polynomial.cauchyJump p q a` is defined algebraically, from root multiplicities and the
-one-sided sign `Polynomial.derivSignRight`. Over an ordered field with its order topology, this
-file identifies it with the jump of the function `x ↦ q(x) / p(x)` at `a`.
+{forward}`Polynomial.cauchyJump` applied to $`p`, $`q` and $`a` is defined algebraically, from root
+multiplicities and the one-sided sign {name}`Polynomial.derivSignRight`. Over an ordered field with
+its order topology, this file identifies it with the jump of the function $`x \mapsto q(x) / p(x)`
+at $`a`.
 
-Away from a pole, that is when `p.rootMultiplicity a ≤ q.rootMultiplicity a`, the function has a
-finite limit at `a`. At a pole, and for nonzero `q`, it tends to `+∞` or `-∞` on each side, as
-given by the one-sided signs of `p * q`. Hence the jump is `1` exactly when `q / p` tends to `-∞`
-from the left of `a` and to `+∞` from the right, and `-1` exactly when it tends to `+∞` from the
-left and to `-∞` from the right. This is the sign convention under which the index of `p' / p`
-counts distinct roots.
+Away from a pole, that is when
+$`\operatorname{rootMultiplicity}(p, a) \le \operatorname{rootMultiplicity}(q, a)`, the function has
+a finite limit at $`a`. At a pole, and for nonzero $`q`, it tends to $`+\infty` or $`-\infty` on
+each side, as given by the one-sided signs of $`p \cdot q`. Hence the jump is $`1` exactly when
+$`q / p` tends to $`-\infty` from the left of $`a` and to $`+\infty` from the right, and $`-1`
+exactly when it tends to $`+\infty` from the left and to $`-\infty` from the right. This is the sign
+convention under which the index of $`p' / p` counts distinct roots.
 
 ## Main results
 
-* `Polynomial.exists_tendsto_div_nhdsNE_of_rootMultiplicity_le`: away from a pole, `q / p` has a
-  finite limit at `a`.
-* `Polynomial.tendsto_div_nhdsGT_atTop`, `Polynomial.tendsto_div_nhdsGT_atBot`,
-  `Polynomial.tendsto_div_nhdsLT_atTop`, `Polynomial.tendsto_div_nhdsLT_atBot`: at a pole, the
-  one-sided limits of `q / p` are infinite with the one-sided signs of `p * q`.
-* `Polynomial.cauchyJump_eq_one_iff_tendsto`, `Polynomial.cauchyJump_eq_neg_one_iff_tendsto`: the
-  jump is `1` for a jump of `q / p` from `-∞` to `+∞`, and `-1` for a jump from `+∞` to `-∞`.
+* {forward}`Polynomial.exists_tendsto_div_nhdsNE_of_rootMultiplicity_le`: away from a pole, $`q / p`
+  has a finite limit at $`a`.
+* {forward}`Polynomial.tendsto_div_nhdsGT_atTop`, {forward}`Polynomial.tendsto_div_nhdsGT_atBot`,
+  {forward}`Polynomial.tendsto_div_nhdsLT_atTop`, {forward}`Polynomial.tendsto_div_nhdsLT_atBot`: at
+  a pole, the one-sided limits of $`q / p` are infinite with the one-sided signs of $`p \cdot q`.
+* {forward}`Polynomial.cauchyJump_eq_one_iff_tendsto`,
+  {forward}`Polynomial.cauchyJump_eq_neg_one_iff_tendsto`: the jump is $`1` for a jump of $`q / p`
+  from $`-\infty` to $`+\infty`, and $`-1` for a jump from $`+\infty` to $`-\infty`.
 
 ## References
 
@@ -50,13 +56,13 @@ section Algebra
 
 variable {R : Type*} [Field R] {p q : R[X]} {a : R}
 
-/-- The quotient of the cofactors of `q` and `p` at `a`: writing `p = (X - a) ^ m * p₀` and
-`q = (X - a) ^ n * q₀` with `p₀(a) ≠ 0` and `q₀(a) ≠ 0` (for nonzero `p` and `q`), this is
-`x ↦ q₀(x) / p₀(x)`. -/
+/-- The quotient of the cofactors of {lean}`q` and {lean}`p` at {lean}`a`: writing
+$`p = (X - a)^m \cdot p_0` and $`q = (X - a)^n \cdot q_0` with $`p_0(a) \ne 0` and $`q_0(a) \ne 0`
+(for nonzero {lean}`p` and {lean}`q`), this is $`x \mapsto q_0(x) / p_0(x)`. -/
 private noncomputable def cofactorDiv (p q : R[X]) (a x : R) : R :=
   (q /ₘ (X - C a) ^ q.rootMultiplicity a).eval x / (p /ₘ (X - C a) ^ p.rootMultiplicity a).eval x
 
-/-- The quotient `q / p` is `(x - a) ^ n / (x - a) ^ m` times the quotient of the cofactors. -/
+/-- The quotient $`q / p` is $`(x - a)^n / (x - a)^m` times the quotient of the cofactors. -/
 private theorem eval_div_eval_eq (p q : R[X]) (a x : R) :
     q.eval x / p.eval x =
       (x - a) ^ q.rootMultiplicity a / (x - a) ^ p.rootMultiplicity a * cofactorDiv p q a x := by
@@ -64,14 +70,14 @@ private theorem eval_div_eval_eq (p q : R[X]) (a x : R) :
     ← pow_mul_divByMonic_rootMultiplicity_eq q a]
   simp only [cofactorDiv, eval_mul, eval_pow, eval_sub, eval_X, eval_C, mul_div_mul_comm]
 
-/-- Away from a pole, `q / p` is `(x - a) ^ (n - m)` times the quotient of the cofactors. -/
+/-- Away from a pole, $`q / p` is $`(x - a)^{n - m}` times the quotient of the cofactors. -/
 private theorem eval_div_eval_eq_pow_mul (h : p.rootMultiplicity a ≤ q.rootMultiplicity a)
     {x : R} (hx : x ≠ a) :
     q.eval x / p.eval x =
       (x - a) ^ (q.rootMultiplicity a - p.rootMultiplicity a) * cofactorDiv p q a x := by
   rw [eval_div_eval_eq p q a, pow_sub₀ _ (sub_ne_zero.2 hx) h, div_eq_mul_inv]
 
-/-- To the right of a pole, `q / p` is the reciprocal of `(x - a) ^ (m - n)` times the quotient
+/-- To the right of a pole, $`q / p` is the reciprocal of $`(x - a)^{m - n}` times the quotient
 of the cofactors. -/
 private theorem eval_div_eval_eq_inv_mul (hpole : q.rootMultiplicity a < p.rootMultiplicity a)
     {x : R} (hx : x ≠ a) :
@@ -79,7 +85,7 @@ private theorem eval_div_eval_eq_inv_mul (hpole : q.rootMultiplicity a < p.rootM
       ((x - a) ^ (p.rootMultiplicity a - q.rootMultiplicity a))⁻¹ * cofactorDiv p q a x := by
   rw [eval_div_eval_eq p q a, pow_sub₀ _ (sub_ne_zero.2 hx) hpole.le, ← div_eq_mul_inv, inv_div]
 
-/-- To the left of a pole, `q / p` is the reciprocal of `(a - x) ^ (m - n)` times `(-1) ^ (m - n)`
+/-- To the left of a pole, $`q / p` is the reciprocal of $`(a - x)^{m - n}` times $`(-1)^{m - n}`
 times the quotient of the cofactors. -/
 private theorem eval_div_eval_eq_inv_mul' (hpole : q.rootMultiplicity a < p.rootMultiplicity a)
     {x : R} (hx : x ≠ a) :
@@ -94,7 +100,8 @@ section Order
 
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] {p q : R[X]} {a : R}
 
-/-- The sign of the quotient of the cofactors at `a` is the right-hand sign of `p * q`. -/
+/-- The sign of the quotient of the cofactors at {lean}`a` is the right-hand sign of $`p \cdot q`.
+-/
 private theorem sign_cofactorDiv (p q : R[X]) (a : R) :
     sign (cofactorDiv p q a a) = (p * q).derivSignRight a := by
   have hmul : (p * q).derivSignRight a = p.derivSignRight a * q.derivSignRight a := by
@@ -102,7 +109,7 @@ private theorem sign_cofactorDiv (p q : R[X]) (a : R) :
   rw [cofactorDiv, TauCeti.sign_div, hmul, derivSignRight_eq_sign_eval_divByMonic,
     derivSignRight_eq_sign_eval_divByMonic, mul_comm]
 
-/-- At a pole, the left-hand sign of `p * q` is `(-1) ^ (m - n)` times its right-hand sign. -/
+/-- At a pole, the left-hand sign of $`p \cdot q` is $`(-1)^{m - n}` times its right-hand sign. -/
 private theorem derivSignLeft_mul_eq (hpole : q.rootMultiplicity a < p.rootMultiplicity a)
     (hq : q ≠ 0) :
     (p * q).derivSignLeft a =
@@ -119,14 +126,14 @@ end Order
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [TopologicalSpace R]
   [OrderTopology R] {p q : R[X]} {a : R}
 
-/-- The quotient of the cofactors tends to its value at `a`. -/
+/-- The quotient of the cofactors tends to its value at {lean}`a`. -/
 private theorem tendsto_cofactorDiv (hp : p ≠ 0) (q : R[X]) (a : R) :
     Tendsto (cofactorDiv p q a) (𝓝 a) (𝓝 (cofactorDiv p q a a)) :=
   ((q /ₘ _).continuousAt.div (p /ₘ _).continuousAt
     (eval_divByMonic_pow_rootMultiplicity_ne_zero a hp)).tendsto
 
-/-- **No pole, finite limit.** If `p.rootMultiplicity a ≤ q.rootMultiplicity a`, then `q / p`
-has a finite limit at `a`, approached from both sides. -/
+/-- *No pole, finite limit.* If {lean}`p.rootMultiplicity a ≤ q.rootMultiplicity a`, then $`q / p`
+has a finite limit at {lean}`a`, approached from both sides. -/
 theorem exists_tendsto_div_nhdsNE_of_rootMultiplicity_le
     (h : p.rootMultiplicity a ≤ q.rootMultiplicity a) :
     ∃ c, Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[≠] a) (𝓝 c) := by
@@ -139,7 +146,8 @@ theorem exists_tendsto_div_nhdsNE_of_rootMultiplicity_le
   filter_upwards [self_mem_nhdsWithin] with x hx
   exact (eval_div_eval_eq_pow_mul h hx).symm
 
-/-- To the right of a pole, `q / p` tends to the infinity of the right-hand sign of `p * q`. -/
+/-- To the right of a pole, $`q / p` tends to the infinity of the right-hand sign of $`p \cdot q`.
+-/
 private theorem tendsto_div_nhdsGT (hpole : q.rootMultiplicity a < p.rootMultiplicity a) :
     ((p * q).derivSignRight a = 1 → Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[>] a) atTop) ∧
       ((p * q).derivSignRight a = -1 →
@@ -154,7 +162,7 @@ private theorem tendsto_div_nhdsGT (hpole : q.rootMultiplicity a < p.rootMultipl
   rw [← sign_cofactorDiv, sign_eq_one_iff, sign_eq_neg_one_iff]
   exact ⟨fun hc ↦ (hh.atTop_mul_pos hc hg).congr' hf, fun hc ↦ (hh.atTop_mul_neg hc hg).congr' hf⟩
 
-/-- To the left of a pole, `q / p` tends to the infinity of the left-hand sign of `p * q`. -/
+/-- To the left of a pole, $`q / p` tends to the infinity of the left-hand sign of $`p \cdot q`. -/
 private theorem tendsto_div_nhdsLT (hpole : q.rootMultiplicity a < p.rootMultiplicity a) :
     ((p * q).derivSignLeft a = 1 → Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[<] a) atTop) ∧
       ((p * q).derivSignLeft a = -1 →
@@ -177,36 +185,36 @@ private theorem tendsto_div_nhdsLT (hpole : q.rootMultiplicity a < p.rootMultipl
   rw [← hs, sign_eq_one_iff, sign_eq_neg_one_iff]
   exact ⟨fun hc ↦ (hh.atTop_mul_pos hc hg).congr' hf, fun hc ↦ (hh.atTop_mul_neg hc hg).congr' hf⟩
 
-/-- At a pole of `q / p` where `p * q` is positive to the right, `q / p` tends to `+∞` from the
-right. -/
+/-- At a pole of $`q / p` where $`p \cdot q` is positive to the right, $`q / p` tends to $`+\infty`
+from the right. -/
 theorem tendsto_div_nhdsGT_atTop (hpole : q.rootMultiplicity a < p.rootMultiplicity a)
     (hs : (p * q).derivSignRight a = 1) :
     Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[>] a) atTop :=
   (tendsto_div_nhdsGT hpole).1 hs
 
-/-- At a pole of `q / p` where `p * q` is negative to the right, `q / p` tends to `-∞` from the
-right. -/
+/-- At a pole of $`q / p` where $`p \cdot q` is negative to the right, $`q / p` tends to $`-\infty`
+from the right. -/
 theorem tendsto_div_nhdsGT_atBot (hpole : q.rootMultiplicity a < p.rootMultiplicity a)
     (hs : (p * q).derivSignRight a = -1) :
     Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[>] a) atBot :=
   (tendsto_div_nhdsGT hpole).2 hs
 
-/-- At a pole of `q / p` where `p * q` is positive to the left, `q / p` tends to `+∞` from the
-left. -/
+/-- At a pole of $`q / p` where $`p \cdot q` is positive to the left, $`q / p` tends to $`+\infty`
+from the left. -/
 theorem tendsto_div_nhdsLT_atTop (hpole : q.rootMultiplicity a < p.rootMultiplicity a)
     (hs : (p * q).derivSignLeft a = 1) :
     Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[<] a) atTop :=
   (tendsto_div_nhdsLT hpole).1 hs
 
-/-- At a pole of `q / p` where `p * q` is negative to the left, `q / p` tends to `-∞` from the
-left. -/
+/-- At a pole of $`q / p` where $`p \cdot q` is negative to the left, $`q / p` tends to $`-\infty`
+from the left. -/
 theorem tendsto_div_nhdsLT_atBot (hpole : q.rootMultiplicity a < p.rootMultiplicity a)
     (hs : (p * q).derivSignLeft a = -1) :
     Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[<] a) atBot :=
   (tendsto_div_nhdsLT hpole).2 hs
 
-/-- If `q / p` tends to an infinity on one side of `a`, then `a` is a pole of `q / p` and `q` is
-nonzero. -/
+/-- If $`q / p` tends to an infinity on one side of {lean}`a`, then {lean}`a` is a pole of $`q / p`
+and {lean}`q` is nonzero. -/
 private theorem rootMultiplicity_lt_of_tendsto {l L : Filter R} [l.NeBot] (hl : l ≤ 𝓝[≠] a)
     (hL : ∀ c : R, Disjoint L (𝓝 c)) (h : Tendsto (fun x ↦ q.eval x / p.eval x) l L) :
     q.rootMultiplicity a < p.rootMultiplicity a ∧ q ≠ 0 := by
@@ -215,9 +223,9 @@ private theorem rootMultiplicity_lt_of_tendsto {l L : Filter R} [l.NeBot] (hl : 
     exact h.not_tendsto (hL c) (hc.mono_left hl)
   · exact h.not_tendsto (hL 0) (by simp [hq])
 
-/-- **The Cauchy jump is a jump from `-∞` to `+∞`.** The jump of `q / p` at `a` is `1` exactly
-when `q(x) / p(x)` tends to `-∞` as `x` tends to `a` from the left and to `+∞` as `x` tends to `a`
-from the right. -/
+/-- *The Cauchy jump is a jump from $`-\infty` to $`+\infty`.* The jump of $`q / p` at {lean}`a` is
+$`1` exactly when $`q(x) / p(x)` tends to $`-\infty` as $`x` tends to {lean}`a` from the left and to
+$`+\infty` as $`x` tends to {lean}`a` from the right. -/
 theorem cauchyJump_eq_one_iff_tendsto :
     cauchyJump p q a = 1 ↔ Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[<] a) atBot ∧
       Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[>] a) atTop := by
@@ -238,9 +246,9 @@ theorem cauchyJump_eq_one_iff_tendsto :
     · exact absurd hr ((tendsto_div_nhdsGT_atBot hpole hs).not_tendsto disjoint_atBot_atTop)
     · rfl
 
-/-- **The Cauchy jump is `-1` at a jump from `+∞` to `-∞`.** The jump of `q / p` at `a` is `-1`
-exactly when `q(x) / p(x)` tends to `+∞` as `x` tends to `a` from the left and to `-∞` as `x`
-tends to `a` from the right. -/
+/-- *The Cauchy jump is $`-1` at a jump from $`+\infty` to $`-\infty`.* The jump of $`q / p` at
+{lean}`a` is $`-1` exactly when $`q(x) / p(x)` tends to $`+\infty` as $`x` tends to {lean}`a` from
+the left and to $`-\infty` as $`x` tends to {lean}`a` from the right. -/
 theorem cauchyJump_eq_neg_one_iff_tendsto :
     cauchyJump p q a = -1 ↔ Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[<] a) atTop ∧
       Tendsto (fun x ↦ q.eval x / p.eval x) (𝓝[>] a) atBot := by

@@ -8,24 +8,27 @@ module
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Polynomial.RealRoots.Quadratic
 import Mathlib.Analysis.RCLike.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of a real polynomial over the complex roots of another
 
-Let `p` and `f` be real polynomials. The nonreal complex roots of `p` come in conjugate pairs
-`z, conj z` of equal multiplicity, and such a pair contributes
-`f(z) f(conj z) = |f(z)|² ≥ 0` to the product of `f` over the complex roots of `p`. Hence that
-product is a nonnegative real multiple of the product of `f` over the real roots of `p`, all roots
-counted with multiplicity. In particular the two products have the same sign whenever the first is
-nonzero.
+Let $`p` and $`f` be real polynomials. The nonreal complex roots of $`p` come in conjugate pairs
+$`z, \operatorname{conj}(z)` of equal multiplicity, and such a pair contributes
+$`f(z) f(\operatorname{conj}(z)) = |f(z)|^2 \ge 0` to the product of $`f` over the complex roots of
+$`p`. Hence that product is a nonnegative real multiple of the product of $`f` over the real roots
+of $`p`, all roots counted with multiplicity. In particular the two products have the same sign
+whenever the first is nonzero.
 
-This is the polynomial input for reading off the sign of `det (f(A))` for a real square matrix `A`
-from its real eigenvalues alone.
+This is the polynomial input for reading off the sign of $`\det (f(A))` for a real square matrix
+$`A` from its real eigenvalues alone.
 
 ## Main results
 
-* `Polynomial.exists_prod_aroots_eq_mul_prod_roots`: for some real `c ≥ 0`,
-  `∏_{z ∈ p.aroots ℂ} f(z) = c ∏_{x ∈ p.roots} f(x)`.
+* {forward}`Polynomial.exists_prod_aroots_eq_mul_prod_roots`: for some real $`c \ge 0`,
+  $`\prod_{z \in \operatorname{aroots}_{\mathbb{C}}(p)} f(z) = c \prod_{x \in \operatorname{roots}(p)} f(x)`.
 -/
 
 public section
@@ -34,9 +37,9 @@ open ComplexConjugate
 
 namespace Polynomial
 
-/-- The product of a real polynomial `f` over the complex roots of a real polynomial `p` is a
-nonnegative real multiple of its product over the real roots of `p`, all roots counted with
-multiplicity. The nonnegative factor is the contribution `|f(z)|²` of the conjugate pairs of
+/-- The product of a real polynomial {lean}`f` over the complex roots of a real polynomial {lean}`p`
+is a nonnegative real multiple of its product over the real roots of {lean}`p`, all roots counted
+with multiplicity. The nonnegative factor is the contribution $`|f(z)|^2` of the conjugate pairs of
 nonreal roots. -/
 theorem exists_prod_aroots_eq_mul_prod_roots (p f : ℝ[X]) :
     ∃ c : ℝ, 0 ≤ c ∧

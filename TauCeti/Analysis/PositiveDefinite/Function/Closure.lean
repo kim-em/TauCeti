@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PositiveDefinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted closure for positive-definite functions
 
 This file adds the weighted finite-mixture and Schur-power API for
-`TauCeti.IsPositiveDefinite`, the positive-definite-function predicate on an involutive additive
-monoid. The basic file already proves binary sums, nonnegative complex scalar multiples, pointwise
-products, and unweighted finite sums/products. Here we package the forms used by examples and
-finite approximations: finite nonnegative weighted sums, real-weighted variants, and powers. The
-weighted sum API is available in scalar (`•`) notation.
+{name}`TauCeti.IsPositiveDefinite`, the positive-definite-function predicate on an involutive
+additive monoid. The basic file already proves binary sums, nonnegative complex scalar multiples,
+pointwise products, and unweighted finite sums/products. Here we package the forms used by examples
+and finite approximations: finite nonnegative weighted sums, real-weighted variants, and powers. The
+weighted sum API is available in scalar ({lean}`(· • · : ℝ → ℂ → ℂ)`) notation.
 
 No external formalization is vendored.
 
 ## Main declarations
 
-* `TauCeti.IsPositiveDefinite.real_smul`: nonnegative real scalar multiplication.
-* `TauCeti.IsPositiveDefinite.sum_smul`: finite nonnegative weighted sums.
-* `TauCeti.IsPositiveDefinite.sum_real_smul`: finite nonnegative real-weighted sums.
-* `TauCeti.IsPositiveDefinite.pow`: Schur powers of a positive-definite function.
-* `TauCeti.IsPositiveDefinite.sum_smul_apply_of_apply_eq_one`: normalized finite mixtures evaluate
-  at the normalization point as the sum of their weights.
+* {forward}`TauCeti.IsPositiveDefinite.real_smul`: nonnegative real scalar multiplication.
+* {forward}`TauCeti.IsPositiveDefinite.sum_smul`: finite nonnegative weighted sums.
+* {forward}`TauCeti.IsPositiveDefinite.sum_real_smul`: finite nonnegative real-weighted sums.
+* {forward}`TauCeti.IsPositiveDefinite.pow`: Schur powers of a positive-definite function.
+* {forward}`TauCeti.IsPositiveDefinite.sum_smul_apply_of_apply_eq_one`: normalized finite mixtures
+  evaluate at the normalization point as the sum of their weights.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
 -/
 
@@ -71,7 +74,7 @@ theorem sum_real_smul {ι : Type*} {s : Finset ι} {w : ι → ℝ} {F : ι → 
     IsPositiveDefinite (fun x => ∑ i ∈ s, w i • F i x) :=
   sum fun i hi => (hF i hi).real_smul (hw i hi)
 
-/-- Finite nonnegative real-weighted sums, written with the real weight coerced to `ℂ` and
+/-- Finite nonnegative real-weighted sums, written with the real weight coerced to $`\mathbb{C}` and
 multiplied in the codomain. -/
 theorem sum_real_const_mul {ι : Type*} {s : Finset ι} {w : ι → ℝ} {F : ι → M → ℂ}
     (hw : ∀ i ∈ s, 0 ≤ w i) (hF : ∀ i ∈ s, IsPositiveDefinite (F i)) :
@@ -96,7 +99,7 @@ theorem sum_smul_apply_of_apply_eq_one {ι : Type*} {s : Finset ι} {w : ι → 
   simp
 
 /-- A finite complex-weighted sum of functions normalized at a point is normalized at that point
-when the weights sum to `1`. -/
+when the weights sum to $`1`. -/
 theorem sum_smul_apply_eq_one {ι : Type*} {s : Finset ι} {w : ι → ℂ}
     {F : ι → N → ℂ} {x : N} (hFx : ∀ i ∈ s, F i x = 1) (hw_sum : ∑ i ∈ s, w i = 1) :
     (fun y => ∑ i ∈ s, w i • F i y) x = 1 := by
@@ -111,7 +114,7 @@ theorem sum_const_mul_apply_of_apply_eq_one {ι : Type*} {s : Finset ι} {w : ι
     sum_smul_apply_of_apply_eq_one (s := s) (w := w) (F := F) hFx
 
 /-- A finite complex-weighted sum, in multiplication form, of functions normalized at a point is
-normalized at that point when the weights sum to `1`. -/
+normalized at that point when the weights sum to $`1`. -/
 theorem sum_const_mul_apply_eq_one {ι : Type*} {s : Finset ι} {w : ι → ℂ}
     {F : ι → N → ℂ} {x : N} (hFx : ∀ i ∈ s, F i x = 1) (hw_sum : ∑ i ∈ s, w i = 1) :
     (fun y => ∑ i ∈ s, w i * F i y) x = 1 := by
@@ -127,7 +130,7 @@ theorem sum_real_smul_apply_of_apply_eq_one {ι : Type*} {s : Finset ι} {w : ι
     sum_smul_apply_of_apply_eq_one (s := s) (w := fun i => (w i : ℂ)) (F := F) hFx
 
 /-- A finite real-weighted sum of functions normalized at a point is normalized at that point when
-the weights sum to `1`. -/
+the weights sum to $`1`. -/
 theorem sum_real_smul_apply_eq_one {ι : Type*} {s : Finset ι} {w : ι → ℝ}
     {F : ι → N → ℂ} {x : N} (hFx : ∀ i ∈ s, F i x = 1) (hw_sum : ∑ i ∈ s, w i = 1) :
     (fun y => ∑ i ∈ s, w i • F i y) x = 1 := by
@@ -143,7 +146,7 @@ theorem sum_real_const_mul_apply_of_apply_eq_one {ι : Type*} {s : Finset ι}
     sum_real_smul_apply_of_apply_eq_one (s := s) (w := w) (F := F) hFx
 
 /-- A finite real-weighted sum, in multiplication form, of functions normalized at a point is
-normalized at that point when the weights sum to `1`. -/
+normalized at that point when the weights sum to $`1`. -/
 theorem sum_real_const_mul_apply_eq_one {ι : Type*} {s : Finset ι} {w : ι → ℝ}
     {F : ι → N → ℂ} {x : N} (hFx : ∀ i ∈ s, F i x = 1) (hw_sum : ∑ i ∈ s, w i = 1) :
     (fun y => ∑ i ∈ s, (w i : ℂ) * F i y) x = 1 := by

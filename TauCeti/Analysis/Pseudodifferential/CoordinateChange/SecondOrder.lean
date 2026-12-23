@@ -7,44 +7,53 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.DifferentialSymbol
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of coordinates of second-order operators on the line
 
-Under a change of coordinates `y = κ(x)` a pseudodifferential operator of order `m` stays one of
-order `m`, and its principal symbol transforms as a function on the cotangent bundle,
-`σ(x, ξ) = σ(κ x, ξ / κ'(x))` (`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq`
-in `TauCeti.Analysis.Pseudodifferential.CoordinateChange.Chart`). The lower-order terms of the
-full symbol do not transform in this way. This file computes the full symbol after a change of
-coordinates for the second-order operators `a(y) D_y²` on `ℝ`, `D_y = -i ∂_y`, of left symbol
-`a(y) η²`. By the chain rule, `u = g ∘ κ` has `u'' = κ'² (g'' ∘ κ) + κ'' (g' ∘ κ)`, so
+Under a change of coordinates $`y = \kappa(x)` a pseudodifferential operator of order $`m` stays one
+of order $`m`, and its principal symbol transforms as a function on the cotangent bundle,
+$`\sigma(x, \xi) = \sigma(\kappa x, \xi / \kappa'(x))`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.CoordinateChange.Chart")}`TauCeti.ClassicalSymbol.exists_smul_quantizeSchwartzValue_comp_eq`
+in {module -checked}`TauCeti.Analysis.Pseudodifferential.CoordinateChange.Chart`). The lower-order
+terms of the full symbol do not transform in this way. This file computes the full symbol after a
+change of coordinates for the second-order operators $`a(y) D_y^2` on $`\mathbb{R}`,
+$`D_y = -i \partial_y`, of left symbol $`a(y) \eta^2`. By the chain rule, $`u = g \circ \kappa` has
+$`u'' = \kappa'^2 (g'' \circ \kappa) + \kappa'' (g' \circ \kappa)`, so
 
-`Op(a(y) η²) g (κ x) = Op(c₂(x) ξ² + c₁(x) i ξ) u (x)`,
+$`\operatorname{Op}(a(y) \eta^2)\, g(\kappa(x)) = \operatorname{Op}(c_2(x) \xi^2 + c_1(x) i \xi)\, u(x)`,
 
-with `c₂ = (a ∘ κ) / κ'²` and `c₁ = (a ∘ κ) κ'' / κ'³`
-(`TauCeti.quantizeSchwartzValue_mul_sq_comp_eq`). The term `c₂ ξ²` is the transformed principal
-symbol; the first-order term `c₁ i ξ` vanishes only where `κ'' = 0` or `a ∘ κ = 0`.
+with $`c_2 = (a \circ \kappa) / \kappa'^2` and $`c_1 = (a \circ \kappa) \kappa'' / \kappa'^3`
+({forward}`TauCeti.quantizeSchwartzValue_mul_sq_comp_eq`). The term $`c_2 \xi^2` is the transformed
+principal symbol; the first-order term $`c_1 i \xi` vanishes only where $`\kappa'' = 0` or
+$`a \circ \kappa = 0`.
 
-For `y = eˣ` and `a(y) = y²`, the principal symbol `y² η²` becomes `e^{2x} (ξ / eˣ)² = ξ²`, the
-symbol of `D_x²`. Quantizing `y² η²` in the coordinate `y` and reading the result in `x`
-nevertheless gives `Op(ξ² + i ξ) = -∂ₓ² + ∂ₓ` (`TauCeti.quantizeSchwartzValue_sq_mul_sq_comp_exp`).
-This is the quantized form of the acceptance check
-`TauCeti.GlobalQuantizationExample.neg_exp_sq_mul_deriv_deriv_eq` in
-`TauCeti.Examples.Analysis.Pseudodifferential.GlobalQuantization`, which also evaluates both
-operators on `f(x) = x` and shows that the first-order difference `i ξ` is not smoothing.
+For $`y = e^x` and $`a(y) = y^2`, the principal symbol $`y^2 \eta^2` becomes
+$`e^{2x} (\xi / e^x)^2 = \xi^2`, the symbol of $`D_x^2`. Quantizing $`y^2 \eta^2` in the coordinate
+$`y` and reading the result in $`x` nevertheless gives
+$`\operatorname{Op}(\xi^2 + i \xi) = -\partial_x^2 + \partial_x`
+({forward}`TauCeti.quantizeSchwartzValue_sq_mul_sq_comp_exp`). This is the quantized form of the
+acceptance check
+{name (scope := "TauCeti.Examples.Analysis.Pseudodifferential.GlobalQuantization")}`TauCeti.GlobalQuantizationExample.neg_exp_sq_mul_deriv_deriv_eq`
+in {module -checked}`TauCeti.Examples.Analysis.Pseudodifferential.GlobalQuantization`, which also
+evaluates both operators on $`f(x) = x` and shows that the first-order difference $`i \xi` is not
+smoothing.
 
 ## Main results
 
-* `TauCeti.quantizeSchwartzValue_mul_sq_comp_eq`: the full symbol of `a(y) D_y²` in the
-  coordinate `x`, for `y = κ(x)` with `κ'(x) ≠ 0`.
-* `TauCeti.quantizeSchwartzValue_sq_mul_sq_comp_exp`: for `y = eˣ`, `y² D_y²` becomes
-  `Op(ξ² + i ξ) = -∂ₓ² + ∂ₓ`.
+* {forward}`TauCeti.quantizeSchwartzValue_mul_sq_comp_eq`: the full symbol of $`a(y) D_y^2` in the
+  coordinate $`x`, for $`y = \kappa(x)` with $`\kappa'(x) \ne 0`.
+* {forward}`TauCeti.quantizeSchwartzValue_sq_mul_sq_comp_exp`: for $`y = e^x`, $`y^2 D_y^2` becomes
+  $`\operatorname{Op}(\xi^2 + i \xi) = -\partial_x^2 + \partial_x`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8,
   (8.1)–(8.3) (the transformation of symbols under changes of coordinates).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Theorem 18.1.17 (invariance of pseudodifferential operators under changes of coordinates).
 -/
 
@@ -57,12 +66,14 @@ open scoped SchwartzMap Topology
 
 namespace TauCeti
 
-/-- **The full symbol of a second-order operator after a change of coordinates.** Let `κ` be a
-function on `ℝ`, `C²` near `x` with `κ'(x) ≠ 0`, and let `u = g ∘ κ` near `x` for Schwartz
-functions `u` and `g`. Then the operator `a(y) D_y²`, of left symbol `a(y) η²`, applied to `g` at
-`κ x`, is the operator of left symbol `c₂ ξ² + c₁ i ξ` applied to `u` at `x`, with
-`c₂ = a(κ x) / κ'(x)²` and `c₁ = a(κ x) κ''(x) / κ'(x)³`. The first term is the transformed
-principal symbol `a(κ x) (ξ / κ'(x))²`; the second is a first-order correction. -/
+/-- *The full symbol of a second-order operator after a change of coordinates.* Let {lean}`κ` be a
+function on $`\mathbb{R}`, $`C^2` near {lean}`x` with $`\kappa'(x) \ne 0`, and let
+$`u = g \circ \kappa` near {lean}`x` for Schwartz functions {lean}`u` and {lean}`g`. Then the
+operator $`a(y) D_y^2`, of left symbol $`a(y) \eta^2`, applied to {lean}`g` at {lean}`κ x`, is the
+operator of left symbol $`c_2 \xi^2 + c_1 i \xi` applied to {lean}`u` at {lean}`x`, with
+$`c_2 = a(\kappa x) / \kappa'(x)^2` and $`c_1 = a(\kappa x) \kappa''(x) / \kappa'(x)^3`. The first
+term is the transformed principal symbol $`a(\kappa x) (\xi / \kappa'(x))^2`; the second is a
+first-order correction. -/
 theorem quantizeSchwartzValue_mul_sq_comp_eq (a : ℝ → ℂ) {κ : ℝ → ℝ} {g u : 𝓢(ℝ, ℂ)} {x : ℝ}
     (hu : (u : ℝ → ℂ) =ᶠ[𝓝 x] g ∘ κ) (hκ : ContDiffAt ℝ 2 κ x) (hx : deriv κ x ≠ 0) :
     quantizeSchwartzValue (fun p : ℝ × ℝ ↦ (a p.1 * (p.2 : ℂ) ^ 2) • (1 : ℂ →L[ℂ] ℂ)) g (κ x) =
@@ -86,10 +97,11 @@ theorem quantizeSchwartzValue_mul_sq_comp_eq (a : ℝ → ℂ) {κ : ℝ → ℝ
   field_simp
   ring
 
-/-- **The coordinate change `y = eˣ`.** The operator `y² D_y² = -y² ∂_y²`, of left symbol `y² η²`,
-read in the coordinate `x` with `y = eˣ`, is the operator `-∂ₓ² + ∂ₓ` of left symbol `ξ² + i ξ`,
-although its principal symbol `e^{2x} (ξ / eˣ)² = ξ²` is that of `-∂ₓ²`. Here `u = g ∘ exp`
-near `x`. -/
+/-- *The coordinate change $`y = e^x`.* The operator $`y^2 D_y^2 = -y^2 \partial_y^2`, of left
+symbol $`y^2 \eta^2`, read in the coordinate {lean}`x` with $`y = e^x`, is the operator
+$`-\partial_x^2 + \partial_x` of left symbol $`\xi^2 + i \xi`, although its principal symbol
+$`e^{2x} (\xi / e^x)^2 = \xi^2` is that of $`-\partial_x^2`. Here $`u = g \circ \exp` near
+{lean}`x`. -/
 theorem quantizeSchwartzValue_sq_mul_sq_comp_exp {g u : 𝓢(ℝ, ℂ)} {x : ℝ}
     (hu : (u : ℝ → ℂ) =ᶠ[𝓝 x] g ∘ Real.exp) :
     quantizeSchwartzValue (fun p : ℝ × ℝ ↦ ((p.1 : ℂ) ^ 2 * (p.2 : ℂ) ^ 2) • (1 : ℂ →L[ℂ] ℂ)) g

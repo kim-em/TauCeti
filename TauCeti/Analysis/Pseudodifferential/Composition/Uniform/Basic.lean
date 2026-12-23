@@ -18,83 +18,95 @@ import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of symbols with uniform estimates
 
-Let `p` and `a` be symbols of orders `m'` and `m` on `ℝⁿ` whose estimates
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{α,β} ⟨ξ⟩^(m - |β|)` hold uniformly in the position
-(`TauCeti.Symbol.IsUniform`). Their quantizations act on Schwartz space
-(`TauCeti.Symbol.quantizeUniformCLM`), and this file shows that `Op(p) ∘ Op(a)` is again the
-quantization of a symbol of order `m' + m` with estimates uniform in the position
-(`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`, realized explicitly by
-`TauCeti.Symbol.uniformSharp` in `TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Sharp`).
-The composition symbol `p # a` of `TauCeti.Symbol.sharp` is only defined when `a` has compact
-spatial support, since it is built from the Fourier transforms of the position slices of `a`; a
-uniform symbol such as `a = 1` has no such Fourier transforms. With this theorem the uniform symbols
-form an algebra under composition; for instance `J^t ∘ Op(a)` is the quantization of a uniform
-symbol for every Bessel multiplier `J^t`, which gives the Sobolev mapping of uniform symbols at
-every order (`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM`).
+Let $`p` and $`a` be symbols of orders $`m'` and $`m` on $`\mathbb{R}^n` whose estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{\alpha,\beta} \langle\xi\rangle^{m - |\beta|}`
+hold uniformly in the position ({name}`TauCeti.Symbol.IsUniform`). Their quantizations act on
+Schwartz space ({name}`TauCeti.Symbol.quantizeUniformCLM`), and this file shows that
+$`\operatorname{Op}(p) \circ \operatorname{Op}(a)` is again the quantization of a symbol of order
+$`m' + m` with estimates uniform in the position
+({forward}`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`, realized explicitly by
+{name}`TauCeti.Symbol.uniformSharp` in
+{module}`TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Sharp`). The composition symbol
+$`p \# a` of {name}`TauCeti.Symbol.sharp` is only defined when $`a` has compact spatial support,
+since it is built from the Fourier transforms of the position slices of $`a`; a uniform symbol such
+as $`a = 1` has no such Fourier transforms. With this theorem the uniform symbols form an algebra
+under composition; for instance $`J^t \circ \operatorname{Op}(a)` is the quantization of a uniform
+symbol for every Bessel multiplier $`J^t`, which gives the Sobolev mapping of uniform symbols at
+every order
+({name (scope := "TauCeti.Analysis.Pseudodifferential.UniformSobolev")}`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM`).
 
 ## The construction
 
-Cut `a` into the pieces `aⱼ(x, ξ) = χ(x - j) a(x, ξ)`, `j ∈ ℤⁿ`, by the integer translates of
-the bump `χ = TauCeti.latticeBump n`, a smooth partition of unity. The pieces have compact
-spatial support in balls of radius `√n` about the lattice points, with symbol estimates
-independent of `j`, so `p # aⱼ` is defined. Its estimates are uniform in `j`, because the Fourier
-transforms of the slices of `aⱼ` are bounded by the `L¹` norms of the slices and their
-derivatives, which do not depend on where the piece sits. Away from `j`, `p # aⱼ` decays faster
-than every power of the distance: the commutator identity
+Cut $`a` into the pieces $`a_j(x, \xi) = \chi(x - j) a(x, \xi)`, $`j \in \mathbb{Z}^n`, by the
+integer translates of the bump $`\chi = \operatorname{latticeBump}(n)`, a smooth partition of unity.
+The pieces have compact spatial support in balls of radius $`\sqrt{n}` about the lattice points,
+with symbol estimates independent of $`j`, so $`p \# a_j` is defined. Its estimates are uniform in
+$`j`, because the Fourier transforms of the slices of $`a_j` are bounded by the $`L^1` norms of the
+slices and their derivatives, which do not depend on where the piece sits. Away from $`j`,
+$`p \# a_j` decays faster than every power of the distance: the commutator identity
 
-`(x - z)ⱼ (p # b) = p # ((y - z)ⱼ b) + i (∂_{ξⱼ} p) # b`,
+$`(x - z)_j (p \# b) = p \# ((y - z)_j b) + i (\partial_{\xi_j} p) \# b`,
 
-which comes from the commutator of `Op(p)` with a coordinate function
-(`TauCeti.Symbol.coordSub_smul_coefficient_sharp`), trades a factor `(x - j)ₖ`
-for a frequency derivative of `p` or a factor bounded on the support of `aⱼ`. So every mixed
-derivative of `p # aⱼ` is bounded by `C ⟨x - j⟩^(-2n) ⟨ξ⟩^(m' + m - |β|)`, and these bounds are
-summable over the lattice uniformly in `x`. The series `c = ∑ⱼ p # aⱼ` therefore converges, with
-all its derivatives, to a symbol of order `m' + m` with uniform estimates; the derivatives of the
-sum are the sums of the derivatives because the bounds are summable near each point
-(`TauCeti.Symbol.exists_isUniform_hasSum_coefficient`). The pieces `aⱼ`, the uniform decay of the
-Fourier transforms of their slices and the summation of the series are the lattice decomposition
-of `TauCeti.Analysis.Pseudodifferential.LatticeDecomposition`.
+which comes from the commutator of $`\operatorname{Op}(p)` with a coordinate function
+({name}`TauCeti.Symbol.coordSub_smul_coefficient_sharp`), trades a factor $`(x - j)_k` for a
+frequency derivative of $`p` or a factor bounded on the support of $`a_j`. So every mixed derivative
+of $`p \# a_j` is bounded by $`C \langle x - j\rangle^{-2n} \langle\xi\rangle^{m' + m - |\beta|}`,
+and these bounds are summable over the lattice uniformly in $`x`. The series $`c = \sum_j p \# a_j`
+therefore converges, with all its derivatives, to a symbol of order $`m' + m` with uniform
+estimates; the derivatives of the sum are the sums of the derivatives because the bounds are
+summable near each point ({name}`TauCeti.Symbol.exists_isUniform_hasSum_coefficient`). The pieces
+$`a_j`, the uniform decay of the Fourier transforms of their slices and the summation of the series
+are the lattice decomposition of {module}`TauCeti.Analysis.Pseudodifferential.LatticeDecomposition`.
 
-Finally `Op(c) = Op(p) ∘ Op(a)`. On a Schwartz function `u`, `Op(p # aⱼ) u = Op(p) (χ(· - j) w)`
-with `w = Op(a) u`, and the series `∑ⱼ χ(· - j) w` converges to `w` in Schwartz space
-(`SchwartzMap.hasSum_smulLeftCLM_latticeBump_sub`), on which `Op(p)` is continuous. On the other
-side `∑ⱼ Op(p # aⱼ) u (x) = Op(c) u (x)` by dominated convergence in the frequency.
+Finally $`\operatorname{Op}(c) = \operatorname{Op}(p) \circ \operatorname{Op}(a)`. On a Schwartz
+function $`u`, $`\operatorname{Op}(p \# a_j) u = \operatorname{Op}(p) (\chi(\cdot - j) w)` with
+$`w = \operatorname{Op}(a) u`, and the series $`\sum_j \chi(\cdot - j) w` converges to $`w` in
+Schwartz space ({name}`SchwartzMap.hasSum_smulLeftCLM_latticeBump_sub`), on which
+$`\operatorname{Op}(p)` is continuous. On the other side
+$`\sum_j \operatorname{Op}(p \# a_j) u (x) = \operatorname{Op}(c) u (x)` by dominated convergence in
+the frequency.
 
 ## Main results
 
-* `TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`: **composition of uniform symbols**.
-  The composition of the quantizations of two uniform symbols of orders `m'` and `m` is the
-  quantization of a uniform symbol of order `m' + m`. The symbol is unique
-  (`TauCeti.Symbol.quantizeSchwartzValue_injective`); when `a` has compact spatial support it is
-  `p # a` (`TauCeti.Symbol.coefficient_eq_sharp_of_forall_quantizeSchwartzValue_eq`).
-* `TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq` and
-  `TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_uniformSharp`: **the asymptotic expansion of
-  the composition**. The symbol `c = p.uniformSharp a ha` of `Op(p) ∘ Op(a)` satisfies
-  `c ∼ ∑ₖ sharpTerm p a k` with remainders `c - ∑_{k < N} sharpTerm p a k` of order `m' + m - N`
-  whose estimates are uniform in the position.
+* {forward}`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`: *composition of uniform
+  symbols*. The composition of the quantizations of two uniform symbols of orders $`m'` and $`m` is
+  the quantization of a uniform symbol of order $`m' + m`. The symbol is unique
+  ({name}`TauCeti.Symbol.quantizeSchwartzValue_injective`); when $`a` has compact spatial support it
+  is $`p \# a` ({name}`TauCeti.Symbol.coefficient_eq_sharp_of_forall_quantizeSchwartzValue_eq`).
+* {forward}`TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq` and
+  {forward}`TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_uniformSharp`: *the asymptotic expansion
+  of the composition*. The symbol $`c`, given by {name}`TauCeti.Symbol.uniformSharp` applied to
+  $`p`, $`a` and the uniformity proof $`ha`, of $`\operatorname{Op}(p) \circ \operatorname{Op}(a)`
+  satisfies $`c \sim \sum_k \operatorname{sharpTerm}(p, a, k)` with remainders
+  $`c - \sum_{k < N} \operatorname{sharpTerm}(p, a, k)` of order $`m' + m - N` whose estimates are
+  uniform in the position.
 
 ## The expansion
 
-The remainder of `c` after `N` terms is the series `∑ⱼ rⱼ` of the remainders
-`rⱼ = p # aⱼ - ∑_{k < N} sharpTerm p aⱼ k` of the pieces, because near each position only finitely
-many pieces are nonzero and they sum to `a`. The remainder estimates of the composition expansion
-hold uniformly over the pieces
-(`TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_sharpRemainder_le`), since its proof only uses
-bounds on the Fourier transforms of the slices of `aⱼ`. Away from `j`
-the terms `sharpTerm p aⱼ k` vanish, so `rⱼ = p # aⱼ` there for every `N`: it is bounded both by
-`C ‖x - j‖ ^ (-4n) ⟨ξ⟩ ^ (m' + m)` and by `C ⟨ξ⟩ ^ (m' + m - 2N)`, and the geometric mean of these
-bounds gives `C ‖x - j‖ ^ (-2n) ⟨ξ⟩ ^ (m' + m - N)`. The same holds for all derivatives, so the
-series `∑ⱼ rⱼ` converges to a uniform symbol of order `m' + m - N`.
+The remainder of $`c` after $`N` terms is the series $`\sum_j r_j` of the remainders
+$`r_j = p \# a_j - \sum_{k < N} \operatorname{sharpTerm}(p, a_j, k)` of the pieces, because near
+each position only finitely many pieces are nonzero and they sum to $`a`. The remainder estimates of
+the composition expansion hold uniformly over the pieces
+({name}`TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_sharpRemainder_le`), since its proof only
+uses bounds on the Fourier transforms of the slices of $`a_j`. Away from $`j` the terms
+$`\operatorname{sharpTerm}(p, a_j, k)` vanish, so $`r_j = p \# a_j` there for every $`N`: it is
+bounded both by $`C \|x - j\|^{-4n} \langle\xi\rangle^{m' + m}` and by
+$`C \langle\xi\rangle^{m' + m - 2N}`, and the geometric mean of these bounds gives
+$`C \|x - j\|^{-2n} \langle\xi\rangle^{m' + m - N}`. The same holds for all derivatives, so the
+series $`\sum_j r_j` converges to a uniform symbol of order $`m' + m - N`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1,
-  Theorem 18.1.8 (composition in the symbol classes with estimates uniform on `ℝⁿ`).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1,
+  Theorem 18.1.8 (composition in the symbol classes with estimates uniform on $`\mathbb{R}^n`).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (2.5)–(2.7).
 -/
 
@@ -118,10 +130,11 @@ section Sharp
 
 variable {ι : Type*} {z : ι → CoordinateSpace n} {r : ℝ}
 
-/-- **The shifted composition integrals are bounded uniformly in the family.** If `p` is a symbol
-of order `m'` with estimates uniform in the position and `c` is a ball family of order `m`, then
-`‖∫ sharpIntegrand p cᵢ s (x, ξ) η dη‖ ≤ C ⟨ξ⟩ ^ (m' + m)` with `C` independent of `i`, of `x` and
-of the frequency scaling `|s| ≤ R`. -/
+/-- *The shifted composition integrals are bounded uniformly in the family.* If {lean}`p` is a
+symbol of order {lean}`m'` with estimates uniform in the position and {lean}`c` is a ball family of
+order {lean}`m`, then
+$`\left\|\int \operatorname{sharpIntegrand}(p, c_i, s, (x, \xi), \eta)\, d\eta\right\| \le C \langle\xi\rangle^{m' + m}`
+with $`C` independent of $`i`, of $`x` and of the frequency scaling $`|s| \le R`. -/
 private theorem IsBallFamily.exists_norm_integral_sharpIntegrand_le {p : Symbol n W U m'}
     (hp : p.IsUniform) {c : ι → Symbol n V W m} (hc : IsBallFamily z r c) {R : ℝ} (hR : 1 ≤ R) :
     ∃ C, 0 ≤ C ∧ ∀ i, ∀ s : ℝ, |s| ≤ R → ∀ x ξ,
@@ -174,9 +187,10 @@ private theorem IsBallFamily.exists_norm_integral_sharpIntegrand_le {p : Symbol 
   rw [integral_const_mul]
   ring
 
-/-- **The composition symbol is bounded uniformly in the family.** If `p` is a symbol of order `m'`
-with estimates uniform in the position and `c` is a ball family of order `m`, then
-`‖(p # cᵢ)(x, ξ)‖ ≤ C ⟨ξ⟩ ^ (m' + m)` with `C` independent of `i` and `x`. -/
+/-- *The composition symbol is bounded uniformly in the family.* If {lean}`p` is a symbol of order
+{lean}`m'` with estimates uniform in the position and {lean}`c` is a ball family of order {lean}`m`,
+then $`\|(p \# c_i)(x, \xi)\| \le C \langle\xi\rangle^{m' + m}` with $`C` independent of $`i` and
+$`x`. -/
 private theorem IsBallFamily.exists_norm_sharp_le {p : Symbol n W U m'} (hp : p.IsUniform)
     {c : ι → Symbol n V W m} (hc : IsBallFamily z r c) :
     ∃ C, ∀ i x ξ, ‖(p.sharp (c i) (hc.hasCompactSpatialSupport i)).coefficient (x, ξ)‖ ≤
@@ -190,8 +204,8 @@ private theorem IsBallFamily.exists_norm_sharp_le {p : Symbol n W U m'} (hp : p.
 variable [CompleteSpace V] [CompleteSpace W] [CompleteSpace U]
 
 /-- Applying the commutator with a coordinate function twice:
-`(x - z)ⱼ² (p # b) = p # ((y - z)ⱼ² b) + 2i (∂_{ξⱼ} p) # ((y - z)ⱼ b) - (∂_{ξⱼ}² p) # b`, which
-bounds `(x - z)ⱼ² ‖(p # b)(x, ξ)‖` by the norms of the three terms. -/
+$`(x - z)_j^2 (p \# b) = p \# ((y - z)_j^2 b) + 2i (\partial_{\xi_j} p) \# ((y - z)_j b) - (\partial_{\xi_j}^2 p) \# b`,
+which bounds $`(x - z)_j^2 \|(p \# b)(x, \xi)\|` by the norms of the three terms. -/
 private theorem sq_coordSub_mul_norm_coefficient_sharp_le (p : Symbol n W U m')
     {b : Symbol n V W m} (hb : b.HasCompactSpatialSupport) (z : CoordinateSpace n) (j : Fin n)
     (x ξ : CoordinateSpace n) :
@@ -222,10 +236,10 @@ private theorem sq_coordSub_mul_norm_coefficient_sharp_le (p : Symbol n W U m')
   refine (norm_sub_le _ _).trans (add_le_add ((norm_add_le _ _).trans_eq ?_) le_rfl)
   rw [norm_smul, h2I]
 
-/-- **Decay away from the centres.** If `p` is a symbol of order `m'` with estimates uniform in
-the position and `c` is a ball family of order `m`, then `(p # cᵢ)(x, ξ)` decays in the distance
-from `x` to the centre `zᵢ` faster than every power, uniformly in `i`:
-`‖x - zᵢ‖ ^ (2N) ‖(p # cᵢ)(x, ξ)‖ ≤ C ⟨ξ⟩ ^ (m' + m)`. -/
+/-- *Decay away from the centres.* If {lean}`p` is a symbol of order {lean}`m'` with estimates
+uniform in the position and {lean}`c` is a ball family of order {lean}`m`, then
+$`(p \# c_i)(x, \xi)` decays in the distance from $`x` to the centre $`z_i` faster than every power,
+uniformly in $`i`: $`\|x - z_i\|^{2N} \|(p \# c_i)(x, \xi)\| \le C \langle\xi\rangle^{m' + m}`. -/
 private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_sharp_le (N : ℕ) :
     ∀ {m' : ℝ} {p : Symbol n W U m'}, p.IsUniform → ∀ {m : ℝ} {c : ι → Symbol n V W m}
       (hc : IsBallFamily z r c), ∃ C, 0 ≤ C ∧ ∀ i x ξ, ‖x - z i‖ ^ (2 * N) *
@@ -275,9 +289,11 @@ private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_sharp_le (N : ℕ) :
             exact (mul_left_comm _ _ _).trans_le (hj j)
       _ = _ := by rw [Finset.sum_mul]
 
-/-- **Decay of the derivatives away from the centres.** Every mixed derivative
-`∂ₓ^α ∂_ξ^β (p # cᵢ)` satisfies `‖x - zᵢ‖ ^ (2N) ‖∂ₓ^α ∂_ξ^β (p # cᵢ)(x, ξ)‖ ≤
-C ⟨ξ⟩ ^ (m' + m - |β|)`, uniformly in `i`. -/
+/-- *Decay of the derivatives away from the centres.* Every mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta (p \# c_i)` satisfies
+$`\|x - z_i\|^{2N} \|\partial_x^\alpha \partial_\xi^\beta (p \# c_i)(x, \xi)\| \le C \langle\xi\rangle^{m' + m - |\beta|}`,
+uniformly in $`i`.
+-/
 private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_mixedDeriv_sharp_le (N : ℕ)
     (α β : List (Fin n)) :
     ∀ {m' : ℝ} {p : Symbol n W U m'}, p.IsUniform → ∀ {m : ℝ} {c : ι → Symbol n V W m}
@@ -330,7 +346,7 @@ private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_mixedDeriv_sharp_le (N
       rw [mul_add, add_mul]
       exact add_le_add h₁ h₂
 
-/-- The derivative estimates of `p # cᵢ` with the weight `(1 + ‖x - zᵢ‖²) ^ (-n)` in the
+/-- The derivative estimates of $`p \# c_i` with the weight $`(1 + \|x - z_i\|^2)^{-n}` in the
 position. -/
 private theorem IsBallFamily.exists_norm_mixedDeriv_sharp_le {p : Symbol n W U m'}
     (hp : p.IsUniform) {c : ι → Symbol n V W m} (hc : IsBallFamily z r c)
@@ -367,8 +383,8 @@ private theorem IsBallFamily.mixedDeriv_sharpRemainder_eq {p : Symbol n W U m'}
 
 omit [CompleteSpace V] in
 /-- The remainder estimates of the composition expansion hold uniformly over a ball family: every
-mixed derivative of `p # cᵢ - ∑_{k < N} sharpTerm p cᵢ k` is bounded by
-`C ⟨ξ⟩ ^ (m' + m - N - |β|)`, with `C` independent of `i` and the position. -/
+mixed derivative of $`p \# c_i - \sum_{k < N} \operatorname{sharpTerm}(p, c_i, k)` is bounded by
+$`C \langle\xi\rangle^{m' + m - N - |\beta|}`, with $`C` independent of $`i` and the position. -/
 private theorem IsBallFamily.exists_norm_mixedDeriv_sharpRemainder_le_rpow {p : Symbol n W U m'}
     (hp : p.IsUniform) {c : ι → Symbol n V W m} (hc : IsBallFamily z r c) (N : ℕ)
     (α β : List (Fin n)) :
@@ -381,12 +397,13 @@ private theorem IsBallFamily.exists_norm_mixedDeriv_sharpRemainder_le_rpow {p : 
     (fun ha hc ↦ hc.exists_norm_integral_sharpIntegrand_le ha (by linarith [Real.two_le_pi]))
     hc N α β
 
-/-- **Decay of the composition away from the centres, at every order.** Outside the closed ball
-of radius `r` about `zᵢ`, the mixed derivatives of `p # cᵢ` satisfy
-`‖x - zᵢ‖ ^ (2n) ‖∂ₓ^α ∂_ξ^β (p # cᵢ)(x, ξ)‖ ≤ C ⟨ξ⟩ ^ (m' + m - N - |β|)` for every `N`,
-uniformly in `i`. There `p # cᵢ` agrees with the remainder after `2N` terms, of order
-`m' + m - 2N`, and it decays like `‖x - zᵢ‖ ^ (-4n) ⟨ξ⟩ ^ (m' + m - |β|)`; the bound is the
-geometric mean of these two. -/
+/-- *Decay of the composition away from the centres, at every order.* Outside the closed ball of
+radius {lean}`r` about $`z_i`, the mixed derivatives of $`p \# c_i` satisfy
+$`\|x - z_i\|^{2n} \|\partial_x^\alpha \partial_\xi^\beta (p \# c_i)(x, \xi)\| \le C \langle\xi\rangle^{m' + m - N - |\beta|}`
+for every {lean}`N`, uniformly in $`i`. There $`p \# c_i` agrees with the remainder after $`2N`
+terms, of order $`m' + m - 2N`, and it decays like
+$`\|x - z_i\|^{-4n} \langle\xi\rangle^{m' + m - |\beta|}`; the bound is the geometric mean of these
+two. -/
 private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_mixedDeriv_sharp_le_of_lt
     {p : Symbol n W U m'} (hp : p.IsUniform) {c : ι → Symbol n V W m} (hc : IsBallFamily z r c)
     (N : ℕ) (α β : List (Fin n)) :
@@ -417,12 +434,13 @@ private theorem IsBallFamily.exists_norm_sub_pow_mul_norm_mixedDeriv_sharp_le_of
         ring
   exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).1 hsq
 
-/-- **The remainders decay away from the centres.** If `p` is a symbol of order `m'` with estimates
-uniform in the position and `c` is a ball family of order `m`, every mixed derivative
-`∂ₓ^α ∂_ξ^β` of the remainder `p # cᵢ - ∑_{k < N} sharpTerm p cᵢ k` is bounded by
-`C (1 + ‖x - zᵢ‖²) ^ (-n) ⟨ξ⟩ ^ (m' + m - N - |β|)`, with `C` independent of `i`: near the centre
-by the uniform remainder estimate, and away from it, where the remainder is `p # cᵢ`, by
-`IsBallFamily.exists_norm_sub_pow_mul_norm_mixedDeriv_sharp_le_of_lt`. -/
+/-- *The remainders decay away from the centres.* If {lean}`p` is a symbol of order {lean}`m'` with
+estimates uniform in the position and {lean}`c` is a ball family of order {lean}`m`, every mixed
+derivative $`\partial_x^\alpha \partial_\xi^\beta` of the remainder
+$`p \# c_i - \sum_{k < N} \operatorname{sharpTerm}(p, c_i, k)` is bounded by
+$`C (1 + \|x - z_i\|^2)^{-n} \langle\xi\rangle^{m' + m - N - |\beta|}`, with $`C` independent of
+$`i`: near the centre by the uniform remainder estimate, and away from it, where the remainder is
+$`p \# c_i`, by {name}`IsBallFamily.exists_norm_sub_pow_mul_norm_mixedDeriv_sharp_le_of_lt`. -/
 private theorem IsBallFamily.exists_norm_mixedDeriv_sharpRemainder_le {p : Symbol n W U m'}
     (hp : p.IsUniform) {c : ι → Symbol n V W m} (hc : IsBallFamily z r c) (N : ℕ)
     (α β : List (Fin n)) :
@@ -459,8 +477,9 @@ section Composition
 
 variable [CompleteSpace V] [CompleteSpace W] [CompleteSpace U]
 
-/-- The lattice piece `χ(x - j) a(x, ξ)` of a symbol `a`, cut off by the integer translate of the
-bump `χ = TauCeti.latticeBump n` centred at the lattice point `j ∈ ℤⁿ`. -/
+/-- The lattice piece $`\chi(x - j) a(x, \xi)` of a symbol {lean}`a`, cut off by the integer
+translate of the bump $`\chi = \operatorname{latticeBump}(n)` centred at the lattice point
+$`j \in \mathbb{Z}^n`. -/
 private def latticePiece (a : Symbol n V W m) (j : Fin n → ℤ) : Symbol n V W m :=
   smulLeft (Complex.ofRealCLM.contDiff.comp (contDiff_latticeBump_sub j)) a
 
@@ -472,14 +491,15 @@ private theorem coefficient_latticePiece (a : Symbol n V W m) (j : Fin n → ℤ
   rw [latticePiece, coefficient_smulLeft_ofReal]
 
 omit [CompleteSpace V] [CompleteSpace W] [CompleteSpace U] in
-/-- The lattice pieces of a uniform symbol `a` form a ball family centred at the lattice points,
-with radius `√n`. -/
+/-- The lattice pieces of a uniform symbol {lean}`a` form a ball family centred at the lattice
+points, with radius $`\sqrt{n}`. -/
 private theorem isBallFamily_latticePiece {a : Symbol n V W m} (ha : a.IsUniform) :
     IsBallFamily (fun j : Fin n → ℤ ↦ latticePoint j) √n (latticePiece a) :=
   isBallFamily_smulLeft_latticeBump ha
 
 omit [CompleteSpace V] in
-/-- The quantization of `p # (χ(· - j) a)` is `Op(p)` applied to `χ(· - j) Op(a) u`. -/
+/-- The quantization of $`p \# (\chi(\cdot - j) a)` is $`\operatorname{Op}(p)` applied to
+$`\chi(\cdot - j) \operatorname{Op}(a) u`. -/
 private theorem quantizeSchwartzValue_sharp_latticePiece (p : Symbol n W U m')
     {a : Symbol n V W m} (ha : a.IsUniform) (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) (j : Fin n → ℤ) :
@@ -494,8 +514,9 @@ private theorem quantizeSchwartzValue_sharp_latticePiece (p : Symbol n W U m')
     SchwartzMap.smulLeftCLM_apply_apply (hasTemperateGrowth_latticeBump_sub j),
     quantizeUniformCLM_apply]
 
-/-- The series `∑ⱼ p # χⱼ a` over the lattice pieces of `a` converges to a symbol of order
-`m' + m` with estimates uniform in the position, whose quantization is `Op(p) ∘ Op(a)`. -/
+/-- The series $`\sum_j p \# \chi_j a` over the lattice pieces of {lean}`a` converges to a symbol of
+order $`m' + m` with estimates uniform in the position, whose quantization is
+$`\operatorname{Op}(p) \circ \operatorname{Op}(a)`. -/
 private theorem IsUniform.exists_hasSum_sharp_latticePiece {p : Symbol n W U m'}
     (hp : p.IsUniform) {a : Symbol n V W m} (ha : a.IsUniform) :
     ∃ (c : Symbol n V U (m' + m)) (hc : c.IsUniform),
@@ -528,11 +549,12 @@ private theorem IsUniform.exists_hasSum_sharp_latticePiece {p : Symbol n W U m'}
     SchwartzMap.toBoundedContinuousFunctionCLM_apply, quantizeUniformCLM_apply] at h
   exact h
 
-/-- **Composition of uniform symbols.** If `p` and `a` are symbols of orders `m'` and `m` whose
-estimates hold uniformly in the position, then `Op(p) ∘ Op(a)` is the quantization of a symbol of
-order `m' + m` whose estimates hold uniformly in the position. No compact spatial support is
-assumed for either symbol. The symbol has the asymptotic expansion `∑ₖ sharpTerm p a k`
-(`TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq`). -/
+/-- *Composition of uniform symbols.* If {lean}`p` and {lean}`a` are symbols of orders {lean}`m'`
+and {lean}`m` whose estimates hold uniformly in the position, then
+$`\operatorname{Op}(p) \circ \operatorname{Op}(a)` is the quantization of a symbol of order
+$`m' + m` whose estimates hold uniformly in the position. No compact spatial support is assumed for
+either symbol. The symbol has the asymptotic expansion $`\sum_k \operatorname{sharpTerm}(p, a, k)`
+({forward}`TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq`). -/
 theorem IsUniform.exists_quantizeUniformCLM_comp {p : Symbol n W U m'} (hp : p.IsUniform)
     {a : Symbol n V W m} (ha : a.IsUniform) :
     ∃ (c : Symbol n V U (m' + m)) (hc : c.IsUniform),
@@ -541,8 +563,9 @@ theorem IsUniform.exists_quantizeUniformCLM_comp {p : Symbol n W U m'} (hp : p.I
   ⟨c, hc, h⟩
 
 omit [CompleteSpace V] [CompleteSpace W] [CompleteSpace U] in
-/-- The terms of the composition expansion with the lattice pieces of `b` sum to the terms with
-`b`: near each position only finitely many pieces are nonzero, and they sum to `b` there. -/
+/-- The terms of the composition expansion with the lattice pieces of {lean}`b` sum to the terms
+with {lean}`b`: near each position only finitely many pieces are nonzero, and they sum to {lean}`b`
+there. -/
 private theorem hasSum_coefficient_sharpTerm_latticePiece (p : Symbol n W U m')
     (b : Symbol n V W m) (k : ℕ) (q : CoordinateSpace n × CoordinateSpace n) :
     HasSum (fun j ↦ (p.sharpTerm (latticePiece b j) k).coefficient q)
@@ -573,15 +596,16 @@ private theorem hasSum_coefficient_sharpTerm_latticePiece (p : Symbol n W U m')
   rw [Pi.zero_apply, coefficient_latticePiece,
     latticeBump_sub_eq_zero_of_notMem (s := (hfin.toFinset : Set (Fin n → ℤ))) hs hy hj, zero_smul]
 
-/-- **The asymptotic expansion of the composition of uniform symbols.** Let `p` and `a` be symbols
-of orders `m'` and `m` whose estimates hold uniformly in the position, and let `c` be the symbol of
-order `m' + m` with `Op(p) ∘ Op(a) = Op(c)`
-(`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`). Then `c ∼ ∑ₖ sharpTerm p a k` in the
-uniform symbol classes: for every `N`, the remainder
-`c - ∑_{k < N} sharpTerm p a k` is a symbol of order `m' + m - N` whose estimates hold uniformly in
-the position. No compact spatial support is assumed for either symbol; with compact spatial
-support of `a`, `c` is the composition symbol `p # a` and this is
-`TauCeti.Symbol.IsUniform.sharpRemainder`. -/
+/-- *The asymptotic expansion of the composition of uniform symbols.* Let {lean}`p` and {lean}`a` be
+symbols of orders {lean}`m'` and {lean}`m` whose estimates hold uniformly in the position, and let
+{lean}`c` be the symbol of order $`m' + m` with
+$`\operatorname{Op}(p) \circ \operatorname{Op}(a) = \operatorname{Op}(c)`
+({name}`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`). Then
+$`c \sim \sum_k \operatorname{sharpTerm}(p, a, k)` in the uniform symbol classes: for every
+{lean}`N`, the remainder $`c - \sum_{k < N} \operatorname{sharpTerm}(p, a, k)` is a symbol of order
+$`m' + m - N` whose estimates hold uniformly in the position. No compact spatial support is assumed
+for either symbol; with compact spatial support of {lean}`a`, {lean}`c` is the composition symbol
+$`p \# a` and this is {name}`TauCeti.Symbol.IsUniform.sharpRemainder`. -/
 theorem IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq {p : Symbol n W U m'}
     (hp : p.IsUniform) {a : Symbol n V W m} (ha : a.IsUniform) {c : Symbol n V U (m' + m)}
     (hc : c.IsUniform)
@@ -609,8 +633,9 @@ theorem IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq {p : Symbol n W U 
   exact ((hbsum q).sub (hasSum_sum fun k _ ↦
     hasSum_coefficient_sharpTerm_latticePiece p a k q)).unique hq
 
-/-- **Asymptotic expansion of `uniformSharp`.** For uniform symbols `p` and `a`, their explicit
-composition `p.uniformSharp a ha` has the uniform asymptotic expansion `∑ₖ p.sharpTerm a k`. -/
+/-- *Asymptotic expansion of {name}`uniformSharp`.* For uniform symbols {lean}`p` and {lean}`a`,
+their explicit composition {lean}`p.uniformSharp a ha` has the uniform asymptotic expansion
+$`\sum_k \operatorname{sharpTerm}(p, a, k)`. -/
 theorem IsUniform.isUniformAsymptoticSum_uniformSharp {p : Symbol n W U m'} (hp : p.IsUniform)
     {a : Symbol n V W m} (ha : a.IsUniform) :
     IsUniformAsymptoticSum (m := fun k : ℕ ↦ m' + m - k)

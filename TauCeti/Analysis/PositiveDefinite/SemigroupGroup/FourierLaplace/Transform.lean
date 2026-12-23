@@ -7,36 +7,39 @@ module
 
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplace--Fourier transform of a measure on `ℝ≥0 × V`
+# The Laplace--Fourier transform of a measure on $`\mathbb{R}\ge0 \times V`
 
-For a *finite-dimensional* real inner product space `V`, the Berg--Christensen--Ressel
+For a _finite-dimensional_ real inner product space $`V`, the Berg--Christensen--Ressel
 representation writes a bounded continuous positive-definite function on the involutive
-semigroup `ℝ≥0 × V` as the Laplace--Fourier transform
+semigroup $`\mathbb{R}\ge0 \times V` as the Laplace--Fourier transform
 
-`F (t, a) = ∫ (p, q), exp (-t p) * exp (-2πi⟪a, q⟫) ∂μ`
+$`F(t, a) = \int e^{-t p} e^{-2\pi i \langle a, q\rangle} \, d\mu(p, q)`
 
-of a finite measure `μ` on `ℝ≥0 × V`. This file defines that transform for an arbitrary `V`
-— no finite-dimensionality is needed to write it down — through the atoms of
-`TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Basic`, and packages the
-predicate that a finite measure represents a given function this way. It is the material both
-halves of the representation theorem share: the uniqueness half
-(`TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Uniqueness`) and the existence
-half, which consumes Bochner's theorem on `V`.
+of a finite measure $`\mu` on $`\mathbb{R}\ge0 \times V`. This file defines that transform for an
+arbitrary $`V` — no finite-dimensionality is needed to write it down — through the atoms of
+{module}`TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Basic`, and packages the
+predicate that a finite measure represents a given function this way. It is the material both halves
+of the representation theorem share: the uniqueness half
+({module -checked}`TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.Uniqueness`) and
+the existence half, which consumes Bochner's theorem on $`V`.
 
 ## Main declarations
 
-* `TauCeti.laplaceFourierTransform`: the Laplace--Fourier transform of a measure on `ℝ≥0 × V`,
-  in Mathlib's `2π` Fourier convention.
-* `TauCeti.laplaceFourierTransform_apply_exp`: the transform in the exponential form used by the
-  Berg--Christensen--Ressel statement.
-* `TauCeti.RepresentsLaplaceFourier`: the predicate that a finite measure represents a function
-  on `ℝ≥0 × V` by its Laplace--Fourier transform.
+* {forward}`TauCeti.laplaceFourierTransform`: the Laplace--Fourier transform of a measure on
+  $`\mathbb{R}\ge0 \times V`, in Mathlib's $`2\pi` Fourier convention.
+* {forward}`TauCeti.laplaceFourierTransform_apply_exp`: the transform in the exponential form used
+  by the Berg--Christensen--Ressel statement.
+* {forward}`TauCeti.RepresentsLaplaceFourier`: the predicate that a finite measure represents a
+  function on $`\mathbb{R}\ge0 \times V` by its Laplace--Fourier transform.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Theorem 4.1.13.
 -/
 
@@ -53,7 +56,7 @@ section Atoms
 
 variable {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The Laplace--Fourier atoms are bounded by `1` in norm: the Laplace factor is at most `1`
+/-- The Laplace--Fourier atoms are bounded by $`1` in norm: the Laplace factor is at most $`1`
 because both parameters are nonnegative, and the Fourier factor is unimodular. -/
 theorem norm_laplaceAtom_mul_fourierAtom_le_one (t p : ℝ≥0) (a q : V) :
     ‖laplaceAtom t p * fourierAtom a q‖ ≤ 1 := by
@@ -70,29 +73,29 @@ section Defs
 
 variable {V : Type*} [SeminormedAddCommGroup V] [InnerProductSpace ℝ V] [MeasurableSpace V]
 
-/-- The **Laplace--Fourier transform** of a measure on `ℝ≥0 × V`, evaluated at a point
-`x = (t, a)` of the involutive semigroup `ℝ≥0 × V`:
+/-- The *Laplace--Fourier transform* of a measure on $`\mathbb{R}\ge0 \times V`, evaluated at a
+point $`x = (t, a)` of the involutive semigroup $`\mathbb{R}\ge0 \times V`:
 
-`(t, a) ↦ ∫ (p, q), exp (-t p) * exp (-2πi⟪a, q⟫) ∂μ`.
+$`(t, a) \mapsto \int e^{-t p} e^{-2\pi i \langle a, q\rangle} \, d\mu(p, q)`.
 
 The integrand is the separated Laplace--Fourier atom of
-`TauCeti.isSemigroupGroupPD_laplaceFourierAtom`. Nothing here relates the measurable structure
-on `V` to its topology, so the integral need not converge; integrability of the atoms against a
-finite measure is `TauCeti.integrable_laplaceAtom_mul_fourierAtom`, which additionally assumes
-`OpensMeasurableSpace V`. For a finite-dimensional `V`, the Berg--Christensen--Ressel theorem
-asserts that every bounded continuous semigroup-group positive-definite function on `ℝ≥0 × V`
-is the transform of a finite measure. -/
+{name}`TauCeti.isSemigroupGroupPD_laplaceFourierAtom`. Nothing here relates the measurable structure
+on {lean}`V` to its topology, so the integral need not converge; integrability of the atoms against
+a finite measure is {forward}`TauCeti.integrable_laplaceAtom_mul_fourierAtom`, which additionally
+assumes {lean}`OpensMeasurableSpace V`. For a finite-dimensional {lean}`V`, the
+Berg--Christensen--Ressel theorem asserts that every bounded continuous semigroup-group
+positive-definite function on $`\mathbb{R}\ge0 \times V` is the transform of a finite measure. -/
 noncomputable def laplaceFourierTransform (μ : Measure (ℝ≥0 × V)) (x : ℝ≥0 × V) : ℂ :=
   ∫ y, laplaceAtom x.1 y.1 * fourierAtom x.2 y.2 ∂μ
 
-/-- The defining formula for `laplaceFourierTransform`. Not `@[simp]`: simp should not unfold
-the abstraction into a raw integral. -/
+/-- The defining formula for {name}`laplaceFourierTransform`. Not {attr}`@[simp]`: simp should not
+unfold the abstraction into a raw integral. -/
 theorem laplaceFourierTransform_apply (μ : Measure (ℝ≥0 × V)) (x : ℝ≥0 × V) :
     laplaceFourierTransform μ x = ∫ y, laplaceAtom x.1 y.1 * fourierAtom x.2 y.2 ∂μ := by
   rw [laplaceFourierTransform]
 
 /-- The Laplace--Fourier transform in the exponential form used by the Berg--Christensen--Ressel
-statement: the transform at `(t, a)` integrates `exp (-t p) * exp (-2πi⟪a, q⟫)`. -/
+statement: the transform at $`(t, a)` integrates $`e^{-t p} e^{-2\pi i \langle a, q\rangle}`. -/
 theorem laplaceFourierTransform_apply_exp (μ : Measure (ℝ≥0 × V)) (t : ℝ≥0) (a : V) :
     laplaceFourierTransform μ (t, a) =
       ∫ y, (Real.exp (-(t : ℝ) * (y.1 : ℝ)) : ℂ) *
@@ -114,8 +117,8 @@ theorem integrable_laplaceAtom_mul_fourierAtom [OpensMeasurableSpace V]
 
 /-! ## Values and elementary measure operations -/
 
-/-- The Laplace--Fourier transform at the identity `0` of `ℝ≥0 × V` is the total mass: both
-atoms are `1` there. -/
+/-- The Laplace--Fourier transform at the identity $`0` of $`\mathbb{R}\ge0 \times V` is the total
+mass: both atoms are $`1` there. -/
 @[simp]
 theorem laplaceFourierTransform_zero (μ : Measure (ℝ≥0 × V)) :
     laplaceFourierTransform μ 0 = (μ.real univ : ℂ) := by
@@ -156,13 +159,13 @@ theorem laplaceFourierTransform_smul_measure (μ : Measure (ℝ≥0 × V)) (c : 
 
 /-! ## The representation predicate -/
 
-/-- A finite measure represents a function on `ℝ≥0 × V` by its Laplace--Fourier transform. This
-is the representation asserted by the Berg--Christensen--Ressel theorem. -/
+/-- A finite measure represents a function on $`\mathbb{R}\ge0 \times V` by its Laplace--Fourier
+transform. This is the representation asserted by the Berg--Christensen--Ressel theorem. -/
 def RepresentsLaplaceFourier (μ : Measure (ℝ≥0 × V)) (F : ℝ≥0 × V → ℂ) : Prop :=
   IsFiniteMeasure μ ∧ ∀ x, F x = laplaceFourierTransform μ x
 
-/-- `RepresentsLaplaceFourier μ F` unfolds to finiteness of `μ` together with the
-Laplace--Fourier representation of `F`. -/
+/-- {lean}`RepresentsLaplaceFourier μ F` unfolds to finiteness of {lean}`μ` together with the
+Laplace--Fourier representation of {lean}`F`. -/
 theorem representsLaplaceFourier_iff {μ : Measure (ℝ≥0 × V)} {F : ℝ≥0 × V → ℂ} :
     RepresentsLaplaceFourier μ F ↔
       IsFiniteMeasure μ ∧ ∀ x, F x = laplaceFourierTransform μ x :=
@@ -182,8 +185,9 @@ theorem eq_laplaceFourierTransform (h : RepresentsLaplaceFourier μ F) (x : ℝ�
     F x = laplaceFourierTransform μ x :=
   h.2 x
 
-/-- The value of a represented function at the identity of `ℝ≥0 × V` is the total mass of the
-representing measure. (Not `@[simp]`: the left-hand side has a variable head symbol.) -/
+/-- The value of a represented function at the identity of $`\mathbb{R}\ge0 \times V` is the total
+mass of the representing measure. (Not {attr}`@[simp]`: the left-hand side has a variable head
+symbol.) -/
 theorem apply_zero (h : RepresentsLaplaceFourier μ F) : F 0 = (μ.real univ : ℂ) := by
   rw [h.eq_laplaceFourierTransform 0, laplaceFourierTransform_zero]
 
@@ -197,7 +201,7 @@ protected theorem add [OpensMeasurableSpace V] {G : ℝ≥0 × V → ℂ} {ν : 
   rw [Pi.add_apply, hF.eq_laplaceFourierTransform x, hG.eq_laplaceFourierTransform x,
     laplaceFourierTransform_add_measure]
 
-/-- Scaling a representing measure by `c : ℝ≥0` represents the scaled function. -/
+/-- Scaling a representing measure by $`c : \mathbb{R}\ge0` represents the scaled function. -/
 protected theorem smul (c : ℝ≥0) (hF : RepresentsLaplaceFourier μ F) :
     RepresentsLaplaceFourier ((c : ℝ≥0∞) • μ) (fun x => (c : ℝ) • F x) := by
   have := hF.isFiniteMeasure
@@ -214,7 +218,7 @@ theorem representsLaplaceFourier_zero :
     RepresentsLaplaceFourier (0 : Measure (ℝ≥0 × V)) 0 :=
   ⟨inferInstance, fun x => by simp⟩
 
-/-- The Dirac mass at `y` represents the Laplace--Fourier atom of `y`. -/
+/-- The Dirac mass at {lean}`y` represents the Laplace--Fourier atom of {lean}`y`. -/
 theorem representsLaplaceFourier_dirac [OpensMeasurableSpace V] (y : ℝ≥0 × V) :
     RepresentsLaplaceFourier (Measure.dirac y)
       (fun x => laplaceAtom x.1 y.1 * fourierAtom x.2 y.2) :=

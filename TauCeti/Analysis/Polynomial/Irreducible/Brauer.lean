@@ -10,46 +10,53 @@ import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.Analysis.Complex.ContinuousLog.Rouche
 import TauCeti.Analysis.Polynomial.Irreducible.Complex
 import TauCeti.Order.Interval.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer's irreducibility criterion
 
-Let `n ≥ 1` and let `c₁ ≥ c₂ ≥ ⋯ ≥ cₙ ≥ 1` be integers. Then the polynomial
-`f = xⁿ - c₁xⁿ⁻¹ - c₂xⁿ⁻² - ⋯ - cₙ` has exactly one complex root, counted with multiplicity, in
-`|z| ≥ 1`, and `f` is irreducible in `ℤ[X]`.
+Let $`n \ge 1` and let $`c_1 \ge c_2 \ge \cdots \ge c_n \ge 1` be integers. Then the polynomial
+$`f = x^n - c_1x^{n-1} - c_2x^{n-2} - \cdots - c_n` has exactly one complex root, counted with
+multiplicity, in $`|z| \ge 1`, and $`f` is irreducible in $`\mathbb{Z}[X]`.
 
 The root location holds for real coefficients under the weaker hypotheses
-`c₁ ≥ c₂ ≥ ⋯ ≥ cₙ ≥ 0` and `c₁ ≥ 1`. If `cₙ = 0` then `f` is `x` times the polynomial for
-`c₁, …, cₙ₋₁`, and the root `0` it gains does not count; so assume `cₙ > 0`.
+$`c_1 \ge c_2 \ge \cdots \ge c_n \ge 0` and $`c_1 \ge 1`. If $`c_n = 0` then $`f` is $`x` times the
+polynomial for $`c_1, \ldots, c_{n-1}`, and the root $`0` it gains does not count; so assume
+$`c_n > 0`.
 
-For `n = 1` the polynomial is `x - c₁`. For `n = m + 1 ≥ 2`, write
-`(x - 1) f = x^{m+2} - (1 + c₁) x^{m+1} + ∑ (cᵢ - c_{i+1}) x^{m+1-i} + c_{m+1}`. On a circle
-`|z| = R` with `1 < R` and `R(R - 1) < c_{m+1}` the term `-(1 + c₁) x^{m+1}` dominates the
-others, since `R^{m+2} + (c₁ - c_{m+1}) Rᵐ + c_{m+1} < (1 + c₁) R^{m+1}`; by Rouché's theorem
-`(x - 1) f` has `m + 1` roots in `|z| < R`, so `f` has `m` of them. Choosing `R` below the norms
-of all roots of `f` outside the closed unit disc, `f` has `m` roots in `|z| ≤ 1`. Finally `f` has
-no root on the unit circle. At such a root `w`, let `T` be the sum of the coefficient-difference
-terms and the constant. Then `‖T‖ ≤ c₁` by telescoping, and `w + T / w^{m+1} = 1 + c₁`. Taking
-real parts gives `Re w ≥ 1` and hence `w = 1`, while `f(1) = 1 - c₁ - ⋯ - c_{m+1} < 0`. So
-exactly one root lies in `|z| ≥ 1`, and for integer coefficients irreducibility follows from
-`Polynomial.Monic.irreducible_of_card_filter_complex_roots_one_le_norm_eq_one`, since
-`f(0) = -cₙ ≠ 0`.
+For $`n = 1` the polynomial is $`x - c_1`. For $`n = m + 1 \ge 2`, write
+$`(x - 1) f = x^{m+2} - (1 + c_1) x^{m+1} + \sum (c_i - c_{i+1}) x^{m+1-i} + c_{m+1}`. On a circle
+$`|z| = R` with $`1 < R` and $`R(R - 1) < c_{m+1}` the term $`-(1 + c_1) x^{m+1}` dominates the
+others, since $`R^{m+2} + (c_1 - c_{m+1}) R^m + c_{m+1} < (1 + c_1) R^{m+1}`; by Rouché's theorem
+$`(x - 1) f` has $`m + 1` roots in $`|z| < R`, so $`f` has $`m` of them. Choosing $`R` below the
+norms of all roots of $`f` outside the closed unit disc, $`f` has $`m` roots in $`|z| \le 1`.
+Finally $`f` has no root on the unit circle. At such a root $`w`, let $`T` be the sum of the
+coefficient-difference terms and the constant. Then $`\|T\| \le c_1` by telescoping, and
+$`w + T / w^{m+1} = 1 + c_1`. Taking real parts gives $`\operatorname{Re} w \ge 1` and hence
+$`w = 1`, while $`f(1) = 1 - c_1 - \cdots - c_{m+1} < 0`. So exactly one root lies in $`|z| \ge 1`,
+and for integer coefficients irreducibility follows from
+{name}`Polynomial.Monic.irreducible_of_card_filter_complex_roots_one_le_norm_eq_one`, since
+$`f(0) = -c_n \ne 0`.
 
 ## Main results
 
-* `TauCeti.card_outer_roots_brauer`: for real `c₁ ≥ ⋯ ≥ cₙ ≥ 0` with `c₁ ≥ 1`, exactly one
-  complex root of `f` lies in `|z| ≥ 1`.
-* `TauCeti.irreducible_of_brauer`: Brauer's criterion.
+* {forward}`TauCeti.card_outer_roots_brauer`: for real $`c_1 \ge \cdots \ge c_n \ge 0` with
+  $`c_1 \ge 1`, exactly one complex root of $`f` lies in $`|z| \ge 1`.
+* {forward}`TauCeti.irreducible_of_brauer`: Brauer's criterion.
 
 ## References
 
-* A. Brauer, *On algebraic equations with all but one root in the interior of the unit circle*,
+* A. Brauer, _On algebraic equations with all but one root in the interior of the unit circle_,
   Math. Nachr. 4 (1951), 250–257.
 * Adapted from B. Braams, [lean-POLY](https://github.com/bjbraams/lean-POLY),
-  `POLY/Irreducibility/DominantCoefficient.lean`.
-* V. V. Prasolov, *Polynomials*, Springer (2004), §2.2.2, Theorem 2.2.6, p. 57 (there for
-  `n ≥ 2`, with the root count obtained from an expansion in `R - 1` and without the argument on
+  [POLY/Irreducibility/DominantCoefficient.lean][DominantCoefficient].
+* V. V. Prasolov, _Polynomials_, Springer (2004), §2.2.2, Theorem 2.2.6, p. 57 (there for
+  $`n \ge 2`, with the root count obtained from an expansion in $`R - 1` and without the argument on
   the unit circle).
+
+[DominantCoefficient]: https://github.com/bjbraams/lean-POLY/blob/2c5d90cd8eca9fb1b02bc9cc373aa86d3b737e97/POLY/Irreducibility/DominantCoefficient.lean
 -/
 
 public section
@@ -58,16 +65,17 @@ open Finset Polynomial
 
 namespace TauCeti
 
-/-- The value of `x^{m+1} - c₁x^m - ⋯ - c_{m+1}` at `w`, with the sum indexed by `j = i - 1`. -/
+/-- The value of $`x^{m+1} - c_1x^m - \cdots - c_{m+1}` at {lean}`w`, with the sum indexed by
+$`j = i - 1`. -/
 private theorem eval_brauer_range (m : ℕ) (c : ℕ → ℝ) (w : ℂ) :
     (X ^ (m + 1) - ∑ i ∈ Icc 1 (m + 1), C (c i : ℂ) * X ^ (m + 1 - i)).eval w =
       w ^ (m + 1) - ∑ j ∈ range (m + 1), (c (j + 1) : ℂ) * w ^ (m - j) := by
   rw [← Ico_add_one_right_eq_Icc, sum_Ico_eq_sum_range, Nat.add_sub_cancel]
   simp [eval_finsetSum, add_comm 1]
 
-/-- **Brauer's identity**: for `n = m + 1`,
-`(w - 1)(wⁿ - c₁wⁿ⁻¹ - ⋯ - cₙ) = wⁿ⁺¹ - (1 + c₁)wⁿ + ∑_{i=1}^{n-1} (cᵢ - c_{i+1}) wⁿ⁻ⁱ + cₙ`,
-with the sums indexed by `j = i - 1`. -/
+/-- *Brauer's identity*: for $`n = m + 1`,
+$`(w - 1)(w^n - c_1w^{n-1} - \cdots - c_n) = w^{n+1} - (1 + c_1)w^n + \sum_{i=1}^{n-1} (c_i - c_{i+1}) w^{n-i} + c_n`,
+with the sums indexed by $`j = i - 1`. -/
 private theorem sub_one_mul_brauer_range (c : ℕ → ℝ) (w : ℂ) (m : ℕ) :
     (w - 1) * (w ^ (m + 1) - ∑ j ∈ range (m + 1), (c (j + 1) : ℂ) * w ^ (m - j)) =
       w ^ (m + 2) - (1 + c 1) * w ^ (m + 1) +
@@ -85,8 +93,9 @@ private theorem sub_one_mul_brauer_range (c : ℕ → ℝ) (w : ℂ) (m : ℕ) :
   rw [sum_range_succ, Nat.sub_self, pow_zero, mul_one]
   linear_combination -hsum
 
-/-- For `c₁ ≥ ⋯ ≥ c_{m+1} ≥ 0` and `‖w‖ ≥ 1`,
-`‖∑_{i=1}^{m} (cᵢ - c_{i+1}) w^{m+1-i} + c_{m+1}‖ ≤ (c₁ - c_{m+1}) ‖w‖ᵐ + c_{m+1}`. -/
+/-- For $`c_1 \ge \cdots \ge c_{m+1} \ge 0` and $`\|w\| \ge 1`,
+$`\left\|\sum_{i=1}^{m} (c_i - c_{i+1}) w^{m+1-i} + c_{m+1}\right\| \le (c_1 - c_{m+1}) \|w\|^m + c_{m+1}`.
+-/
 private theorem norm_brauerTail_le {m : ℕ} {c : ℕ → ℝ} (hc : AntitoneOn c (Set.Icc 1 (m + 1)))
     (hcn : 0 ≤ c (m + 1)) {w : ℂ} (hw : 1 ≤ ‖w‖) :
     ‖∑ j ∈ range m, ((c (j + 1) - c (j + 2) : ℝ) : ℂ) * w ^ (m - j) + c (m + 1)‖ ≤
@@ -102,9 +111,10 @@ private theorem norm_brauerTail_le {m : ℕ} {c : ℕ → ℝ} (hc : AntitoneOn 
   rw [norm_mul, norm_pow, Complex.norm_of_nonneg (hnn j hj)]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hw (by omega)) (hnn j hj)
 
-/-- Under Brauer's hypothesis with `n = m + 1 ≥ 2`, `c₁ ≥ 1` and `cₙ > 0`,
-`xⁿ - c₁xⁿ⁻¹ - ⋯ - cₙ` has no root on the unit circle: at such a root `w`, Brauer's identity
-gives `Re w ≥ 1`, so `w = 1`, while the value at `1` is `1 - c₁ - ⋯ - cₙ < 0`. -/
+/-- Under Brauer's hypothesis with $`n = m + 1 \ge 2`, $`c_1 \ge 1` and $`c_n > 0`,
+$`x^n - c_1x^{n-1} - \cdots - c_n` has no root on the unit circle: at such a root {lean}`w`,
+Brauer's identity gives $`\operatorname{Re} w \ge 1`, so $`w = 1`, while the value at $`1` is
+$`1 - c_1 - \cdots - c_n < 0`. -/
 private theorem brauer_ne_zero_of_norm_eq_one {m : ℕ} (hm : 1 ≤ m) {c : ℕ → ℝ}
     (hc : AntitoneOn c (Set.Icc 1 (m + 1))) (hc1 : 1 ≤ c 1) (hcn : 0 < c (m + 1)) {w : ℂ}
     (hw : ‖w‖ = 1) :
@@ -146,8 +156,8 @@ private theorem brauer_ne_zero_of_norm_eq_one {m : ℕ} (hm : 1 ≤ m) {c : ℕ 
   have h1' : ∑ j ∈ range (m + 1), c (j + 1) = 1 := by exact_mod_cast h1
   linarith
 
-/-- The estimate behind Brauer's criterion on the circle of radius `R`: for `a ≥ 1`, `m ≥ 1`,
-`1 < R` and `R(R - 1) < b`, `R^{m+2} + (a - b) Rᵐ + b < (1 + a) R^{m+1}`. -/
+/-- The estimate behind Brauer's criterion on the circle of radius {lean}`R`: for $`a \ge 1`,
+$`m \ge 1`, $`1 < R` and $`R(R - 1) < b`, $`R^{m+2} + (a - b) R^m + b < (1 + a) R^{m+1}`. -/
 private theorem brauer_ineq {m : ℕ} (hm : 1 ≤ m) {a b R : ℝ} (ha : 1 ≤ a) (hR : 1 < R)
     (hRb : R * (R - 1) < b) :
     R ^ (m + 2) + (a - b) * R ^ m + b < (1 + a) * R ^ (m + 1) := by
@@ -161,7 +171,7 @@ private theorem brauer_ineq {m : ℕ} (hm : 1 ≤ m) {a b R : ℝ} (ha : 1 ≤ a
       R ^ k * ((R - 1) * (a * R + b - R ^ 2)) + b * (R ^ k - 1) := by ring
   nlinarith [mul_pos (by linarith : (0 : ℝ) < R ^ k) hpos, mul_nonneg hb (sub_nonneg.mpr hQ)]
 
-/-- The Brauer polynomial is monic of degree `n`. -/
+/-- The Brauer polynomial is monic of degree {lean}`n`. -/
 private theorem isMonicOfDegree_brauer {R : Type*} [Ring R] [Nontrivial R] (n : ℕ)
     (c : ℕ → R) :
     (X ^ n - ∑ i ∈ Icc 1 n, C (c i) * X ^ (n - i)).IsMonicOfDegree n := by
@@ -173,10 +183,10 @@ private theorem isMonicOfDegree_brauer {R : Type*} [Ring R] [Nontrivial R] (n : 
   rw [mem_Icc] at hi
   omega
 
-/-- **Brauer's root count on a circle**: for `m ≥ 1`, real `c₁ ≥ ⋯ ≥ c_{m+1}` with `c₁ ≥ 1`,
-and `1 < R` with `R(R - 1) < c_{m+1}`, the polynomial `x^{m+1} - c₁xᵐ - ⋯ - c_{m+1}` has exactly
-`m` roots in `‖z‖ < R`. By Rouché's theorem, `(x - 1)` times it has as many roots there as
-`-(1 + c₁) x^{m+1}`. -/
+/-- *Brauer's root count on a circle*: for $`m \ge 1`, real $`c_1 \ge \cdots \ge c_{m+1}` with
+$`c_1 \ge 1`, and $`1 < R` with $`R(R - 1) < c_{m+1}`, the polynomial
+$`x^{m+1} - c_1x^m - \cdots - c_{m+1}` has exactly {lean}`m` roots in $`\|z\| < R`. By Rouché's
+theorem, $`(x - 1)` times it has as many roots there as $`-(1 + c_1) x^{m+1}`. -/
 private theorem countP_brauer_roots {m : ℕ} (hm : 1 ≤ m) {c : ℕ → ℝ}
     (hc : AntitoneOn c (Set.Icc 1 (m + 1))) (hc1 : 1 ≤ c 1) {R : ℝ} (hR : 1 < R)
     (hRc : R * (R - 1) < c (m + 1)) :
@@ -217,7 +227,7 @@ private theorem countP_brauer_roots {m : ℕ} (hm : 1 ≤ m) {c : ℕ → ℝ}
     zero_lt_one.trans hR] at hcount ⊢
   omega
 
-/-- The case `n = m + 1 ≥ 2`, `cₙ > 0` of `TauCeti.card_outer_roots_brauer`. -/
+/-- The case $`n = m + 1 \ge 2`, $`c_n > 0` of {forward}`TauCeti.card_outer_roots_brauer`. -/
 private theorem card_outer_roots_brauer_succ {m : ℕ} (hm : 1 ≤ m) {c : ℕ → ℝ}
     (hc : AntitoneOn c (Set.Icc 1 (m + 1))) (hc1 : 1 ≤ c 1) (hcn : 0 < c (m + 1)) :
     ((X ^ (m + 1) - ∑ i ∈ Icc 1 (m + 1), C (c i : ℂ) * X ^ (m + 1 - i)).roots.filter
@@ -257,10 +267,10 @@ private theorem card_outer_roots_brauer_succ {m : ℕ} (hm : 1 ≤ m) {c : ℕ �
   simp only [not_lt] at this
   omega
 
-/-- **Brauer's root location** (Brauer, 1951; Prasolov, Theorem 2.2.6, p. 57): for `n ≥ 1` and
-real numbers `c₁ ≥ c₂ ≥ ⋯ ≥ cₙ ≥ 0` with `c₁ ≥ 1`, the polynomial `xⁿ - c₁xⁿ⁻¹ - ⋯ - cₙ` has
-exactly one complex root, counted with multiplicity, in `|z| ≥ 1`. The other `n - 1` roots lie
-in the open unit disc. -/
+/-- *Brauer's root location* (Brauer, 1951; Prasolov, Theorem 2.2.6, p. 57): for $`n \ge 1` and real
+numbers $`c_1 \ge c_2 \ge \cdots \ge c_n \ge 0` with $`c_1 \ge 1`, the polynomial
+$`x^n - c_1x^{n-1} - \cdots - c_n` has exactly one complex root, counted with multiplicity, in
+$`|z| \ge 1`. The other $`n - 1` roots lie in the open unit disc. -/
 theorem card_outer_roots_brauer {n : ℕ} (hn : 0 < n) {c : ℕ → ℝ}
     (hc : AntitoneOn c (Set.Icc 1 n)) (hc1 : 1 ≤ c 1) (hcn : 0 ≤ c n) :
     ((X ^ n - ∑ i ∈ Finset.Icc 1 n, C (c i : ℂ) * X ^ (n - i)).roots.filter
@@ -296,8 +306,8 @@ theorem card_outer_roots_brauer {n : ℕ} (hn : 0 < n) {c : ℕ → ℝ}
       exact ih hm (hc.mono (Set.Icc_subset_Icc_right (by omega)))
         (hcn.le.trans (hc ⟨hm, by omega⟩ ⟨by omega, le_rfl⟩ (by omega)))
 
-/-- **Brauer's criterion**: for `n ≥ 1` and integers `c₁ ≥ c₂ ≥ ⋯ ≥ cₙ ≥ 1`, the polynomial
-`xⁿ - c₁xⁿ⁻¹ - c₂xⁿ⁻² - ⋯ - cₙ` is irreducible. -/
+/-- *Brauer's criterion*: for $`n \ge 1` and integers $`c_1 \ge c_2 \ge \cdots \ge c_n \ge 1`, the
+polynomial $`x^n - c_1x^{n-1} - c_2x^{n-2} - \cdots - c_n` is irreducible. -/
 theorem irreducible_of_brauer {n : ℕ} (hn : 0 < n) {c : ℕ → ℤ}
     (hc : AntitoneOn c (Set.Icc 1 n)) (hcn : 1 ≤ c n) :
     Irreducible (X ^ n - ∑ i ∈ Finset.Icc 1 n, C (c i) * X ^ (n - i) : ℤ[X]) := by

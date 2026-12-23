@@ -17,45 +17,54 @@ import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.Support
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment sequences on the circle and their Toeplitz sections
 
-The moment sequence of a measure `μ` on the unit circle is `μ.circleMoment k = ∫ zᵏ dμ(z)` for
-`k : ℤ`. For a finite measure, the quadratic form of the Toeplitz section of size `n` of the
-moments is the integral of a squared modulus,
-`∑ⱼ ∑ₖ conj(xⱼ) xₖ μ.circleMoment (j - k) = ∫ |∑ⱼ conj(xⱼ) zʲ|² dμ(z)`,
-because `z⁻¹ = conj z` on the circle. Hence every such section is positive semidefinite, and its
-null vectors are the conjugates of the coefficient vectors of the polynomials of degree less than
-`n` that vanish `μ`-almost everywhere. Since a nonzero polynomial has finitely many roots, the
-section is positive definite exactly when no set of fewer than `n` points carries `μ`.
+The moment sequence of a measure $`\mu` on the unit circle is
+$`\operatorname{circleMoment}(\mu, k) = \int z^k \, d\mu(z)` for $`k : \mathbb{Z}`. For a finite
+measure, the quadratic form of the Toeplitz section of size $`n` of the moments is the integral of a
+squared modulus,
+$`\sum_j \sum_k \operatorname{conj}(x_j) x_k \operatorname{circleMoment}(\mu, j - k) = \int \left|\sum_j \operatorname{conj}(x_j) z^j\right|^2 \, d\mu(z)`,
+because $`z^{-1} = \operatorname{conj}(z)` on the circle. Hence every such section is positive
+semidefinite, and its null vectors are the conjugates of the coefficient vectors of the polynomials
+of degree less than $`n` that vanish $`\mu`-almost everywhere. Since a nonzero polynomial has
+finitely many roots, the section is positive definite exactly when no set of fewer than $`n` points
+carries $`\mu`.
 
-A vector lies in the kernel of the section exactly when that polynomial vanishes on the support
-of `μ`, so the kernel is that of the rectangular Vandermonde matrix of the conjugated support
-points, and the section of size `n` has rank `min n |supp μ|`. For the atomic measure
-`∑_{z ∈ s} w z δ_z` with weights positive on `s`, whose moments are `k ↦ ∑_{z ∈ s} w z zᵏ`, the
-section of size `n` therefore has rank `min n |s|`.
+A vector lies in the kernel of the section exactly when that polynomial vanishes on the support of
+$`\mu`, so the kernel is that of the rectangular Vandermonde matrix of the conjugated support
+points, and the section of size $`n` has rank $`\min(n, |\operatorname{supp} \mu|)`. For the atomic
+measure $`\sum_{z \in s} w z \delta_z` with weights positive on $`s`, whose moments are
+$`k \mapsto \sum_{z \in s} w z z^k`, the section of size $`n` therefore has rank $`\min(n, |s|)`.
 
 The kernel, support-rank and atomic-rank results follow the formal organization of their Hankel
-analogues `TauCeti.RepresentsUpTo.hankelMatrix_mulVec_eq_zero_iff`,
-`TauCeti.RepresentsUpTo.rank_hankelMatrix_eq_min` and `TauCeti.rank_hankelMatrix_sum_mul_pow`
+analogues
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Hankel.RepresentingMeasure")}`TauCeti.RepresentsUpTo.hankelMatrix_mulVec_eq_zero_iff`,
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Hankel.RepresentingMeasure")}`TauCeti.RepresentsUpTo.rank_hankelMatrix_eq_min`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Hankel.RepresentingMeasure")}`TauCeti.rank_hankelMatrix_sum_mul_pow`
 for moment sequences on the real line.
 
 ## Main results
 
-* `MeasureTheory.Measure.star_dotProduct_toeplitzSection_circleMoment_mulVec`: the quadratic form
-  of a Toeplitz section of the moments as the integral of a squared modulus.
-* `MeasureTheory.Measure.posSemidef_toeplitzSection_circleMoment`: every Toeplitz section of the
-  moments of a finite measure is positive semidefinite.
-* `MeasureTheory.Measure.posDef_toeplitzSection_circleMoment_iff`: the section of size `n` is
-  positive definite exactly when every finite set carrying `μ` has at least `n` points.
-* `MeasureTheory.Measure.toeplitzSection_circleMoment_mulVec_eq_zero_iff`: the kernel of a section
-  consists of the vectors whose polynomial vanishes on the support.
-* `MeasureTheory.Measure.rank_toeplitzSection_circleMoment`: the section of size `n` has rank
-  `min n |supp μ|`.
-* `MeasureTheory.Measure.circleMoment_finsetSum_smul_dirac`: the moments of `∑_{z ∈ s} w z δ_z`.
-* `TauCeti.rank_toeplitzSection_sum_mul_zpow`: the section of size `n` of
-  `k ↦ ∑_{z ∈ s} w z zᵏ`, with weights positive on `s`, has rank `min n |s|`.
+* {forward}`MeasureTheory.Measure.star_dotProduct_toeplitzSection_circleMoment_mulVec`: the
+  quadratic form of a Toeplitz section of the moments as the integral of a squared modulus.
+* {forward}`MeasureTheory.Measure.posSemidef_toeplitzSection_circleMoment`: every Toeplitz section
+  of the moments of a finite measure is positive semidefinite.
+* {forward}`MeasureTheory.Measure.posDef_toeplitzSection_circleMoment_iff`: the section of size $`n`
+  is positive definite exactly when every finite set carrying $`\mu` has at least $`n` points.
+* {forward}`MeasureTheory.Measure.toeplitzSection_circleMoment_mulVec_eq_zero_iff`: the kernel of a
+  section consists of the vectors whose polynomial vanishes on the support.
+* {forward}`MeasureTheory.Measure.rank_toeplitzSection_circleMoment`: the section of size $`n` has
+  rank $`\min(n, |\operatorname{supp} \mu|)`.
+* {forward}`MeasureTheory.Measure.circleMoment_finsetSum_smul_dirac`: the moments of
+  $`\sum_{z \in s} w z \delta_z`.
+* {forward}`TauCeti.rank_toeplitzSection_sum_mul_zpow`: the section of size $`n` of
+  $`k \mapsto \sum_{z \in s} w z z^k`, with weights positive on $`s`, has rank $`\min(n, |s|)`.
 -/
 
 public section
@@ -67,22 +76,23 @@ open scoped ComplexOrder Matrix
 
 namespace MeasureTheory.Measure
 
-/-- The moment sequence `k ↦ ∫ zᵏ dμ(z)`, `k : ℤ`, of a measure `μ` on the unit circle. -/
+/-- The moment sequence $`k \mapsto \int z^k \, d\mu(z)`, $`k : \mathbb{Z}`, of a measure {lean}`μ`
+on the unit circle. -/
 def circleMoment (μ : Measure Circle) (k : ℤ) : ℂ :=
   ∫ z : Circle, (z : ℂ) ^ k ∂μ
 
-/-- The defining formula of `MeasureTheory.Measure.circleMoment`. -/
+/-- The defining formula of {name}`MeasureTheory.Measure.circleMoment`. -/
 theorem circleMoment_def (μ : Measure Circle) (k : ℤ) :
     circleMoment μ k = ∫ z : Circle, (z : ℂ) ^ k ∂μ := (rfl)
 
-/-- The moment of order `0` is the real-valued total mass `μ.real Set.univ`: the total mass for a
-finite measure, and `0` for an infinite one. -/
+/-- The moment of order $`0` is the real-valued total mass {lean}`μ.real Set.univ`: the total mass
+for a finite measure, and $`0` for an infinite one. -/
 @[simp]
 theorem circleMoment_zero (μ : Measure Circle) : circleMoment μ 0 = μ.real Set.univ := by
   simp [circleMoment_def]
 
-/-- The moments of a measure that is not finite vanish: no power of `z` is integrable for it,
-and the Bochner integral of a nonintegrable function is `0`. -/
+/-- The moments of a measure that is not finite vanish: no power of $`z` is integrable for it,
+and the Bochner integral of a nonintegrable function is $`0`. -/
 theorem circleMoment_eq_zero_of_not_isFiniteMeasure {μ : Measure Circle}
     (hμ : ¬IsFiniteMeasure μ) (k : ℤ) : circleMoment μ k = 0 := by
   refine integral_undef fun hint ↦ hμ ?_
@@ -90,7 +100,8 @@ theorem circleMoment_eq_zero_of_not_isFiniteMeasure {μ : Measure Circle}
   simp only [norm_zpow, Circle.norm_coe, one_zpow, integrable_const_iff] at h
   exact h.resolve_left one_ne_zero
 
-/-- Moments of opposite orders are complex conjugate, since `z⁻¹ = conj z` on the circle. -/
+/-- Moments of opposite orders are complex conjugate, since $`z^{-1} = \operatorname{conj}(z)` on
+the circle. -/
 @[simp]
 theorem circleMoment_neg (μ : Measure Circle) (k : ℤ) :
     circleMoment μ (-k) = conj (circleMoment μ k) := by
@@ -103,8 +114,8 @@ theorem isHermitian_toeplitzSection_circleMoment (μ : Measure Circle) (n : ℕ)
     (toeplitzSection (circleMoment μ) n).IsHermitian :=
   isHermitian_toeplitzSection fun k _ ↦ circleMoment_neg μ k
 
-/-- The quadratic form of the Toeplitz section of size `n` of the moments of a finite measure `μ`
-on the circle is `∫ |∑ⱼ conj(xⱼ) zʲ|² dμ(z)`. -/
+/-- The quadratic form of the Toeplitz section of size {lean}`n` of the moments of a finite measure
+{lean}`μ` on the circle is $`\int \left|\sum_j \operatorname{conj}(x_j) z^j\right|^2 \, d\mu(z)`. -/
 theorem star_dotProduct_toeplitzSection_circleMoment_mulVec (μ : Measure Circle)
     [IsFiniteMeasure μ] {n : ℕ} (x : Fin n → ℂ) :
     star x ⬝ᵥ toeplitzSection (circleMoment μ) n *ᵥ x =
@@ -130,9 +141,9 @@ theorem star_dotProduct_toeplitzSection_circleMoment_mulVec (μ : Measure Circle
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [integral_const_mul, integral_mul_const]
 
-/-- A vector is null for the quadratic form of the Toeplitz section of size `n` of the moments of
-a finite measure `μ` exactly when the polynomial `∑ⱼ conj(xⱼ) zʲ` vanishes `μ`-almost
-everywhere. -/
+/-- A vector is null for the quadratic form of the Toeplitz section of size {lean}`n` of the moments
+of a finite measure {lean}`μ` exactly when the polynomial $`\sum_j \operatorname{conj}(x_j) z^j`
+vanishes {lean}`μ`-almost everywhere. -/
 theorem star_dotProduct_toeplitzSection_circleMoment_mulVec_eq_zero_iff (μ : Measure Circle)
     [IsFiniteMeasure μ] {n : ℕ} (x : Fin n → ℂ) :
     star x ⬝ᵥ toeplitzSection (circleMoment μ) n *ᵥ x = 0 ↔
@@ -145,7 +156,7 @@ theorem star_dotProduct_toeplitzSection_circleMoment_mulVec_eq_zero_iff (μ : Me
   simp [Filter.EventuallyEq]
 
 /-- Every Toeplitz section of the moments of a measure on the circle is positive semidefinite.
-For a measure that is not finite every moment is `0`, and so is every section. -/
+For a measure that is not finite every moment is $`0`, and so is every section. -/
 theorem posSemidef_toeplitzSection_circleMoment (μ : Measure Circle) (n : ℕ) :
     (toeplitzSection (circleMoment μ) n).PosSemidef := by
   by_cases hμ : IsFiniteMeasure μ
@@ -158,9 +169,10 @@ theorem posSemidef_toeplitzSection_circleMoment (μ : Measure Circle) (n : ℕ) 
     rw [h0]
     exact Matrix.PosSemidef.zero
 
-/-- The Toeplitz section of size `n` of the moments of a finite measure `μ` on the circle is
-positive definite if and only if every finite set `s` of points with `μ sᶜ = 0` has at least `n`
-points. In particular every section is positive definite when no finite set carries `μ`. -/
+/-- The Toeplitz section of size {lean}`n` of the moments of a finite measure {lean}`μ` on the
+circle is positive definite if and only if every finite set $`s` of points with $`\mu s^c = 0` has
+at least {lean}`n` points. In particular every section is positive definite when no finite set
+carries {lean}`μ`. -/
 theorem posDef_toeplitzSection_circleMoment_iff (μ : Measure Circle) [IsFiniteMeasure μ]
     (n : ℕ) :
     (toeplitzSection (circleMoment μ) n).PosDef ↔
@@ -213,9 +225,9 @@ theorem posDef_toeplitzSection_circleMoment_iff (μ : Measure Circle) [IsFiniteM
         _ < n := ofFn_natDegree_lt hn _
     exact (h s hs).not_gt hcard
 
-/-- A vector `x` lies in the kernel of the Toeplitz section of size `n` of the moments of a finite
-measure `μ` on the circle exactly when the polynomial `∑ⱼ conj(xⱼ) zʲ` vanishes on the support
-of `μ`. -/
+/-- A vector {lean}`x` lies in the kernel of the Toeplitz section of size {lean}`n` of the moments
+of a finite measure {lean}`μ` on the circle exactly when the polynomial
+$`\sum_j \operatorname{conj}(x_j) z^j` vanishes on the support of {lean}`μ`. -/
 theorem toeplitzSection_circleMoment_mulVec_eq_zero_iff (μ : Measure Circle) [IsFiniteMeasure μ]
     {n : ℕ} (x : Fin n → ℂ) :
     toeplitzSection (circleMoment μ) n *ᵥ x = 0 ↔
@@ -224,10 +236,10 @@ theorem toeplitzSection_circleMoment_mulVec_eq_zero_iff (μ : Measure Circle) [I
     star_dotProduct_toeplitzSection_circleMoment_mulVec_eq_zero_iff]
   exact ae_eq_iff_eqOn_support (g := fun _ ↦ 0) μ (by fun_prop) continuous_const
 
-/-- **The rank of a Toeplitz section of a moment sequence.** The Toeplitz section of size `n` of
-the moments of a finite measure `μ` on the circle has rank `min n |supp μ|`, where `|supp μ|` is
-the cardinality of the support in `ℕ∞`. In particular every section has full rank when the
-support is infinite. -/
+/-- *The rank of a Toeplitz section of a moment sequence.* The Toeplitz section of size {lean}`n` of
+the moments of a finite measure {lean}`μ` on the circle has rank
+$`\min(n, |\operatorname{supp} \mu|)`, where $`|\operatorname{supp} \mu|` is the cardinality of the
+support in {lean}`ℕ∞`. In particular every section has full rank when the support is infinite. -/
 theorem rank_toeplitzSection_circleMoment (μ : Measure Circle) [IsFiniteMeasure μ] (n : ℕ) :
     ((toeplitzSection (circleMoment μ) n).rank : ℕ∞) = min (n : ℕ∞) μ.support.encard := by
   -- the section has the kernel of the Vandermonde matrix of the conjugated support points
@@ -246,13 +258,13 @@ theorem rank_toeplitzSection_circleMoment (μ : Measure Circle) [IsFiniteMeasure
     ((starRingEnd ℂ).injective.comp (Circle.coe_injective.comp Subtype.val_injective)),
     ENat.card_coe_set_eq]
 
-/-- The moments of a Dirac mass at `z` are the powers of `z`. -/
+/-- The moments of a Dirac mass at {lean}`z` are the powers of {lean}`z`. -/
 @[simp]
 theorem circleMoment_dirac (z : Circle) (k : ℤ) : circleMoment (dirac z) k = (z : ℂ) ^ k := by
   simp [circleMoment_def]
 
-/-- The moments of the atomic measure `∑_{z ∈ s} w z δ_z`, with weights nonnegative on `s`, are
-`k ↦ ∑_{z ∈ s} w z zᵏ`. -/
+/-- The moments of the atomic measure $`\sum_{z \in s} w z \delta_z`, with weights nonnegative on
+{lean}`s`, are $`k \mapsto \sum_{z \in s} w z z^k`. -/
 theorem circleMoment_finsetSum_smul_dirac (s : Finset Circle) {w : Circle → ℝ}
     (hw : ∀ z ∈ s, 0 ≤ w z) (k : ℤ) :
     circleMoment (∑ z ∈ s, ENNReal.ofReal (w z) • dirac z) k =
@@ -268,9 +280,9 @@ end MeasureTheory.Measure
 namespace TauCeti
 
 open MeasureTheory.Measure in
-/-- **The ranks of an atomic moment sequence.** If the weights `w` are positive on the finite set
-`s` of points of the circle, the Toeplitz section of size `n` of the moment sequence
-`k ↦ ∑_{z ∈ s} w z zᵏ` of `∑_{z ∈ s} w z δ_z` has rank `min n |s|`. -/
+/-- *The ranks of an atomic moment sequence.* If the weights {lean}`w` are positive on the finite
+set {lean}`s` of points of the circle, the Toeplitz section of size {lean}`n` of the moment sequence
+$`k \mapsto \sum_{z \in s} w z z^k` of $`\sum_{z \in s} w z \delta_z` has rank $`\min(n, |s|)`. -/
 theorem rank_toeplitzSection_sum_mul_zpow {s : Finset Circle} {w : Circle → ℝ}
     (hw : ∀ z ∈ s, 0 < w z) (n : ℕ) :
     (toeplitzSection (fun k ↦ ∑ z ∈ s, (w z : ℂ) * (z : ℂ) ^ k) n).rank = min n s.card := by

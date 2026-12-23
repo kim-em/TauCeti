@@ -18,159 +18,186 @@ import TauCeti.Analysis.Pseudodifferential.Composition.Parametrix
 import TauCeti.Analysis.Pseudodifferential.Microlocal
 import TauCeti.Analysis.Pseudodifferential.MicrolocalCutoff
 import TauCeti.Analysis.Pseudodifferential.Symbol.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic set and microlocal elliptic regularity
 
-A point `(x₀, ξ₀)` with `ξ₀ ≠ 0` is *noncharacteristic* for a symbol `a` of order `m` if `a` is
-elliptic in a conic neighbourhood of it at large frequencies: for a neighbourhood `U` of `x₀`, an
-open cone `Γ` containing `ξ₀` and a radius `R`, the value `a(x, ξ)` is invertible with
-`‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` whenever `x ∈ U`, `ξ ∈ Γ` and `‖ξ‖ ≥ R`, with `C` uniform for `x` in
-compact sets (`TauCeti.Symbol.IsEllipticOn`). The other points `(x₀, ξ₀)` with `ξ₀ ≠ 0` form the
-**characteristic set** `Char(a)` (`TauCeti.Symbol.characteristicSet`). It is conic, and empty for a
-symbol elliptic above some radius. Terms of lower order do not change it
-(`TauCeti.Symbol.characteristicSet_add_inclusion`): at large frequencies they are small relative
-to the inverse bound, so a Neumann series keeps the perturbed symbol invertible. In particular
-symbols differing by a smoothing symbol have the same characteristic set
-(`TauCeti.Symbol.characteristicSet_eq_of_isSmoothing_sub`).
+A point $`(x_0, \xi_0)` with $`\xi_0 \ne 0` is _noncharacteristic_ for a symbol $`a` of order $`m`
+if $`a` is elliptic in a conic neighbourhood of it at large frequencies: for a neighbourhood $`U` of
+$`x_0`, an open cone $`\Gamma` containing $`\xi_0` and a radius $`R`, the value $`a(x, \xi)` is
+invertible with $`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` whenever $`x \in U`,
+$`\xi \in \Gamma` and $`\|\xi\| \ge R`, with $`C` uniform for $`x` in compact sets
+({name}`TauCeti.Symbol.IsEllipticOn`). The other points $`(x_0, \xi_0)` with $`\xi_0 \ne 0` form the
+*characteristic set* $`\operatorname{Char}(a)` ({forward}`TauCeti.Symbol.characteristicSet`). It is
+conic, and empty for a symbol elliptic above some radius. Terms of lower order do not change it
+({forward}`TauCeti.Symbol.characteristicSet_add_inclusion`): at large frequencies they are small
+relative to the inverse bound, so a Neumann series keeps the perturbed symbol invertible. In
+particular symbols differing by a smoothing symbol have the same characteristic set
+({forward}`TauCeti.Symbol.characteristicSet_eq_of_isSmoothing_sub`).
 
-For a classical symbol `a` the characteristic set is read off the principal symbol: it consists of
-the points `(x, ξ)`, `ξ ≠ 0`, at which `a_m(x, ξ)` is not invertible
-(`TauCeti.ClassicalSymbol.mem_characteristicSet_toSymbol_iff`). If `a_m(x₀, ξ₀)` is invertible,
-then `a` is elliptic on the cone over a neighbourhood of `ξ₀` at large frequencies
-(`TauCeti.ClassicalSymbol.exists_isEllipticOn_of_isInvertible_coefficient_principal`). Conversely,
-if `a` is elliptic along the ray of `ξ`, then `a_m(x, ξ)` is invertible
-(`TauCeti.ClassicalSymbol.isInvertible_coefficient_principal_of_isEllipticOn`). In particular a
-classical symbol has empty characteristic set exactly when it is elliptic
-(`TauCeti.ClassicalSymbol.characteristicSet_toSymbol_eq_empty_iff`).
+For a classical symbol $`a` the characteristic set is read off the principal symbol: it consists of
+the points $`(x, \xi)`, $`\xi \ne 0`, at which $`a_m(x, \xi)` is not invertible
+({forward}`TauCeti.ClassicalSymbol.mem_characteristicSet_toSymbol_iff`). If $`a_m(x_0, \xi_0)` is
+invertible, then $`a` is elliptic on the cone over a neighbourhood of $`\xi_0` at large frequencies
+({name}`TauCeti.ClassicalSymbol.exists_isEllipticOn_of_isInvertible_coefficient_principal`).
+Conversely, if $`a` is elliptic along the ray of $`\xi`, then $`a_m(x, \xi)` is invertible
+({name}`TauCeti.ClassicalSymbol.isInvertible_coefficient_principal_of_isEllipticOn`). In particular
+a classical symbol has empty characteristic set exactly when it is elliptic
+({forward}`TauCeti.ClassicalSymbol.characteristicSet_toSymbol_eq_empty_iff`).
 
-This file proves **microlocal elliptic regularity** for a symbol `a` with compact spatial support
-acting on a Bessel-potential space `H^t`: the operator `Op(a)` recovers every singularity of
-`v ∈ H^t` away from its characteristic set,
+This file proves *microlocal elliptic regularity* for a symbol $`a` with compact spatial support
+acting on a Bessel-potential space $`H^t`: the operator $`\operatorname{Op}(a)` recovers every
+singularity of $`v \in H^t` away from its characteristic set,
 
-`WF(v) ⊆ WF(Op(a) v) ∪ Char(a)`.
+$`\operatorname{WF}(v) \subseteq \operatorname{WF}(\operatorname{Op}(a) v) \cup \operatorname{Char}(a)`.
 
-It holds for **systems**, symbols with values in `V →L[ℂ] W` for finite-dimensional `W`, acting on
-`v ∈ H^t(ℝⁿ; V)`, with the wave front set of vector-valued distributions, the union of the wave
-front sets of the components (`Distribution.vectorWaveFrontSet`)
-(`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`).
+It holds for *systems*, symbols with values in the continuous $`\mathbb{C}`-linear maps from $`V` to
+$`W` for finite-dimensional $`W`, acting on $`v \in H^t(\mathbb{R}^n; V)`, with the wave front set
+of vector-valued distributions, the union of the wave front sets of the components
+({name}`Distribution.vectorWaveFrontSet`)
+({forward}`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`).
 In a local frame an operator between vector bundles has such a symbol, and ellipticity of a system
-is invertibility of the matrix `a(x, ξ)`, not of its entries. For a scalar symbol the wave front set
-of a scalar distribution as a vector-valued one is its wave front set, and this is
-`TauCeti.Symbol.waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`.
-Together with the microlocality `WF(Op(a) v) ⊆ WF(v)`
-(`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_quantizeSobolev_subset`), the two wave front sets
-agree off `Char(a)`, and the singular supports agree over the points above which `a` has no
-characteristic covector.
+is invertibility of the matrix $`a(x, \xi)`, not of its entries. For a scalar symbol the wave front
+set of a scalar distribution as a vector-valued one is its wave front set, and this is
+{forward}`TauCeti.Symbol.waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`.
+Together with the microlocality
+$`\operatorname{WF}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}(v)`
+({name}`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_quantizeSobolev_subset`), the two wave
+front sets agree off $`\operatorname{Char}(a)`, and the singular supports agree over the points
+above which $`a` has no characteristic covector.
 
-These are consequences of their `H^s` refinements, which measure the Sobolev regularity of a
-vector-valued distribution in a direction by its `H^s` wave front set, the union of the `H^s` wave
-front sets of its components (`Distribution.vectorSobolevWaveFrontSet`). A system of order `m` loses
-at most `m` orders of microlocal Sobolev regularity, `WF_{s - m}(Op(a) v) ⊆ WF_s(v)`
-(`TauCeti.Symbol.vectorSobolevWaveFrontSet_toDistribution_quantizeSobolev_subset`), and off its
-characteristic set gains them back, `WF_{s + m}(v) ⊆ WF_s(Op(a) v) ∪ Char(a)`
-(`Symbol.vectorSobolevWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`).
-The wave front set is the closure of the union of the `H^s` wave front sets away from the zero
-section, so the conic `C^∞` statement follows from the conic `H^s` one
-(`Distribution.vectorWaveFrontSet_inter_subset_of_forall_vectorSobolevWaveFrontSet`).
+These are consequences of their $`H^s` refinements, which measure the Sobolev regularity of a
+vector-valued distribution in a direction by its $`H^s` wave front set, the union of the $`H^s` wave
+front sets of its components ({name}`Distribution.vectorSobolevWaveFrontSet`). A system of order
+$`m` loses at most $`m` orders of microlocal Sobolev regularity,
+$`\operatorname{WF}_{s - m}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}_s(v)`
+({forward}`TauCeti.Symbol.vectorSobolevWaveFrontSet_toDistribution_quantizeSobolev_subset`), and off
+its characteristic set gains them back,
+$`\operatorname{WF}_{s + m}(v) \subseteq \operatorname{WF}_s(\operatorname{Op}(a) v) \cup \operatorname{Char}(a)`
+({forward (full := TauCeti.Symbol.vectorSobolevWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet)}`Symbol.vectorSobolevWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`).
+The wave front set is the closure of the union of the $`H^s` wave front sets away from the zero
+section, so the conic $`C^{\infty}` statement follows from the conic $`H^s` one
+({name}`Distribution.vectorWaveFrontSet_inter_subset_of_forall_vectorSobolevWaveFrontSet`).
 
-Conversely, elliptic operators of order `0` detect the covectors at which `v` is smooth. If
-`(x₀, ξ₀) ∉ WF(v)`, a microlocal cutoff `c` living in a small conic neighbourhood of `(x₀, ξ₀)` on
-which `v` is microlocally smooth is the identity near `(x₀, ξ₀)`, so not characteristic there, and
-`Op(c) v` has empty wave front set
-(`Symbol.exists_notMem_characteristicSet_and_waveFrontSet_toDistribution_quantizeSobolev_eq_empty`).
-An empty wave front set means that `Op(c) v` is a smooth function
-(`Distribution.singularSupport_eq_empty_iff_waveFrontSet_eq_empty`,
-`Distribution.singularSupport_eq_empty_iff`). With microlocal elliptic regularity this identifies
-the Fourier-decay definition of the wave front set with the definition by elliptic test operators:
+Conversely, elliptic operators of order $`0` detect the covectors at which $`v` is smooth. If
+$`(x_0, \xi_0) \notin \operatorname{WF}(v)`, a microlocal cutoff $`c` living in a small conic
+neighbourhood of $`(x_0, \xi_0)` on which $`v` is microlocally smooth is the identity near
+$`(x_0, \xi_0)`, so not characteristic there, and $`\operatorname{Op}(c) v` has empty wave front set
+({forward (full := TauCeti.Symbol.exists_notMem_characteristicSet_and_waveFrontSet_toDistribution_quantizeSobolev_eq_empty)}`Symbol.exists_notMem_characteristicSet_and_waveFrontSet_toDistribution_quantizeSobolev_eq_empty`).
+An empty wave front set means that $`\operatorname{Op}(c) v` is a smooth function
+({name}`Distribution.singularSupport_eq_empty_iff_waveFrontSet_eq_empty`,
+{name}`Distribution.singularSupport_eq_empty_iff`). With microlocal elliptic regularity this
+identifies the Fourier-decay definition of the wave front set with the definition by elliptic test
+operators:
 
-`WF(v) = ⋂ {Char(c) | c of order 0, Op(c) v smooth}`
+$`\operatorname{WF}(v) = \bigcap \{\operatorname{Char}(c) \mid c \text{ of order } 0,\ \operatorname{Op}(c) v \text{ smooth}\}`
 
-(`TauCeti.Symbol.waveFrontSet_toDistribution_eq_iInter_characteristicSet`), the intersection being
-over symbols `c` with compact spatial support.
+({forward}`TauCeti.Symbol.waveFrontSet_toDistribution_eq_iInter_characteristicSet`), the
+intersection being over symbols $`c` with compact spatial support.
 
 ## Proof
 
-Let `a` be elliptic on the points `(x, ξ)` with `x ∈ U`, `ξ ∈ Γ` and `‖ξ‖ ≥ R`, and let
-`(x₀, ξ₀) ∈ U × Γ`. A microlocal cutoff, multiplied by the dilated frequency cutoff `χ(ξ / t)`,
-gives a symbol `c` of order `0` with compact spatial support which vanishes outside that set and is
-the identity at large frequencies over a neighbourhood `U'` of `x₀` and an open cone `Γ'` containing
-`ξ₀` (`TauCeti.Symbol.exists_microlocalCutoff_of_mem`). A microlocal left parametrix symbol `b` of
-order `-m` has `c ∼ ∑ₖ sharpTerm b a k`
-(`TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left`). Since `b # a` is an
-asymptotic sum of the same terms, `b # a - c` is smoothing; multiplying `b` by a cutoff `ψ(x)` equal
-to `1` where `c` lives gives a symbol `q` with compact spatial support and
+Let $`a` be elliptic on the points $`(x, \xi)` with $`x \in U`, $`\xi \in \Gamma` and
+$`\|\xi\| \ge R`, and let $`(x_0, \xi_0) \in U \times \Gamma`. A microlocal cutoff, multiplied by
+the dilated frequency cutoff $`\chi(\xi / t)`, gives a symbol $`c` of order $`0` with compact
+spatial support which vanishes outside that set and is the identity at large frequencies over a
+neighbourhood $`U'` of $`x_0` and an open cone $`\Gamma'` containing $`\xi_0`
+({name}`TauCeti.Symbol.exists_microlocalCutoff_of_mem`). A microlocal left parametrix symbol $`b` of
+order $`-m` has $`c \sim \sum_k \operatorname{sharpTerm}(b, a, k)`
+({name}`TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left`). Since $`b \# a` is an
+asymptotic sum of the same terms, $`b \# a - c` is smoothing; multiplying $`b` by a cutoff
+$`\psi(x)` equal to $`1` where $`c` lives gives a symbol $`q` with compact spatial support and
 
-`Op(c) v = Op(q) (Op(a) v) - Op(e) v`, `e` smoothing
-(`TauCeti.Symbol.exists_toDistr_quantizeSobolev_eq_sub`).
+$`\operatorname{Op}(c) v = \operatorname{Op}(q) (\operatorname{Op}(a) v) - \operatorname{Op}(e) v`,
+$`e` smoothing ({forward}`TauCeti.Symbol.exists_toDistr_quantizeSobolev_eq_sub`).
 
-If `Op(a) v` is microlocally `H^s` at `(x₀, ξ₀)`, then `Op(q) (Op(a) v)` is microlocally
-`H^{s + m}` there by the order shift, and `Op(e) v` lies in every `H^r`. So `Op(c) v` is
-microlocally `H^{s + m}` at `(x₀, ξ₀)`, and since `c` is elliptic of order `0` near `(x₀, ξ₀)`, so
-is `v` (`HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`).
+If $`\operatorname{Op}(a) v` is microlocally $`H^s` at $`(x_0, \xi_0)`, then
+$`\operatorname{Op}(q) (\operatorname{Op}(a) v)` is microlocally $`H^{s + m}` there by the order
+shift, and $`\operatorname{Op}(e) v` lies in every $`H^r`. So $`\operatorname{Op}(c) v` is
+microlocally $`H^{s + m}` at $`(x_0, \xi_0)`, and since $`c` is elliptic of order $`0` near
+$`(x_0, \xi_0)`, so is $`v`
+({name (full := TauCeti.Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev)}`HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`).
 
-For a system the parametrix `b` has values in `W →L[ℂ] V`, but the cutoff `c` can be taken scalar,
-`c = c₁ Id_V` for a scalar microlocal cutoff `c₁`. Then `Op(c)` acts on each component separately,
-`ℓ (Op(c) v) = Op(c₁) (ℓ v)` for every functional `ℓ` on `V`
-(`TauCeti.Symbol.postcomp_comp_quantizeSobolev_map_smulRight_id`), so it is microlocally the
-identity on every component, and the argument above runs on the component `ℓ v` that is not
-microlocally `H^{s + m}` at `(x₀, ξ₀)`. The order shift for systems is entrywise: the component of
-`Op(a) v` along `ℓ` is a sum of scalar quantizations of the coordinates of `v`
-(`TauCeti.Symbol.mapCLM_toDistribution_quantizeSobolev_eq_sum`).
+For a system the parametrix $`b` has values in the continuous $`\mathbb{C}`-linear maps from $`W` to
+$`V`, but the cutoff $`c` can be taken scalar, $`c = c_1 \operatorname{Id}_V` for a scalar
+microlocal cutoff $`c_1`. Then $`\operatorname{Op}(c)` acts on each component separately,
+$`\mathcal{l} (\operatorname{Op}(c) v) = \operatorname{Op}(c_1) (\mathcal{l} v)` for every
+functional $`\mathcal{l}` on $`V`
+({name}`TauCeti.Symbol.postcomp_comp_quantizeSobolev_map_smulRight_id`), so it is microlocally the
+identity on every component, and the argument above runs on the component $`\mathcal{l} v` that is
+not microlocally $`H^{s + m}` at $`(x_0, \xi_0)`. The order shift for systems is entrywise: the
+component of $`\operatorname{Op}(a) v` along $`\mathcal{l}` is a sum of scalar quantizations of the
+coordinates of $`v` ({name}`TauCeti.Symbol.mapCLM_toDistribution_quantizeSobolev_eq_sum`).
 
 ## Main results
 
-* `TauCeti.Symbol.characteristicSet`: the characteristic set of a symbol.
-* `TauCeti.Symbol.mem_characteristicSet_congr`: it only depends on the symbol near each position.
-* `TauCeti.Symbol.characteristicSet_add_inclusion`,
-  `TauCeti.Symbol.characteristicSet_eq_of_isSmoothing_sub`: adding a symbol of lower order, or a
-  smoothing symbol, does not change the characteristic set.
-* `TauCeti.Symbol.subset_union_characteristicSet`,
-  `TauCeti.Symbol.sdiff_characteristicSet_eq_of_subset`: from inclusions `S ∩ (U × Γ) ⊆ S'` on the
-  conic regions where `a` is elliptic to `S ⊆ S' ∪ Char(a)`, and to `S' \ Char(a) = S \ Char(a)`
-  when also `S' ⊆ S`.
-* `TauCeti.Symbol.exists_toDistr_quantizeSobolev_eq_sub`: the microlocal parametrix identity
-  `Op(c) v = Op(q) (Op(a) v) - Op(e) v` on `H^t`, with `e` smoothing.
-* `TauCeti.Symbol.vectorSobolevWaveFrontSet_toDistribution_quantizeSobolev_subset`: the order
-  shift `WF_{s - m}(Op(a) v) ⊆ WF_s(v)` for systems.
-* `Symbol.vectorSobolevWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn`,
-  `Symbol.vectorSobolevWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`:
-  **microlocal Sobolev elliptic regularity for systems**: `WF_{s + m}(v) ∩ (U × Γ) ⊆ WF_s(Op(a) v)`
-  if `a` is elliptic on `U × Γ` at large frequencies, and so
-  `WF_{s + m}(v) ⊆ WF_s(Op(a) v) ∪ Char(a)`.
-* `TauCeti.Symbol.vectorWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn`:
-  if the system `a` is elliptic on `U × Γ` at large frequencies, then
-  `WF(v) ∩ (U × Γ) ⊆ WF(Op(a) v)`.
-* `TauCeti.Symbol.vectorWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`:
-  **microlocal elliptic regularity for systems**, `WF(v) ⊆ WF(Op(a) v) ∪ Char(a)`.
-* `TauCeti.Symbol.vectorWaveFrontSet_toDistribution_quantizeSobolev_sdiff_characteristicSet_eq`:
-  `WF(Op(a) v) \ Char(a) = WF(v) \ Char(a)`.
-* `TauCeti.Symbol.singularSupport_toDistribution_subset_singularSupport_quantizeSobolev_union`:
-  the singular support of `v` lies in that of `Op(a) v` together with the positions of `Char(a)`.
-* `TauCeti.Symbol.waveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn`,
-  `TauCeti.Symbol.waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`,
-  `TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_sdiff_characteristicSet_eq`: the
-  same for scalar symbols, with the wave front set of scalar distributions.
-* `TauCeti.Symbol.notMem_waveFrontSet_toDistribution_iff_exists`: `(x₀, ξ₀) ∉ WF(v)` if and only if
-  some `c` of order `0`, not characteristic at `(x₀, ξ₀)`, gives `WF(Op(c) v) = ∅`.
-* `TauCeti.Symbol.waveFrontSet_toDistribution_eq_iInter_characteristicSet`: the wave front set is
-  the intersection of the characteristic sets of the test operators `c` with `WF(Op(c) v) = ∅`.
-* `TauCeti.ClassicalSymbol.mem_characteristicSet_toSymbol_iff`,
-  `TauCeti.ClassicalSymbol.characteristicSet_toSymbol`: the characteristic set of a classical
-  symbol is the set of points at which its principal symbol is not invertible, and
-  `TauCeti.ClassicalSymbol.characteristicSet_toSymbol_eq_empty_iff`: it is empty exactly when the
-  symbol is elliptic.
+* {forward}`TauCeti.Symbol.characteristicSet`: the characteristic set of a symbol.
+* {forward}`TauCeti.Symbol.mem_characteristicSet_congr`: it only depends on the symbol near each
+  position.
+* {forward}`TauCeti.Symbol.characteristicSet_add_inclusion`,
+  {forward}`TauCeti.Symbol.characteristicSet_eq_of_isSmoothing_sub`: adding a symbol of lower order,
+  or a smoothing symbol, does not change the characteristic set.
+* {forward}`TauCeti.Symbol.subset_union_characteristicSet`,
+  {forward}`TauCeti.Symbol.sdiff_characteristicSet_eq_of_subset`: from inclusions
+  $`S \cap (U \times \Gamma) \subseteq S'` on the conic regions where $`a` is elliptic to
+  $`S \subseteq S' \cup \operatorname{Char}(a)`, and to
+  $`S' \setminus \operatorname{Char}(a) = S \setminus \operatorname{Char}(a)` when also
+  $`S' \subseteq S`.
+* {forward}`TauCeti.Symbol.exists_toDistr_quantizeSobolev_eq_sub`: the microlocal parametrix
+  identity
+  $`\operatorname{Op}(c) v = \operatorname{Op}(q) (\operatorname{Op}(a) v) - \operatorname{Op}(e) v`
+  on $`H^t`, with $`e` smoothing.
+* {forward}`TauCeti.Symbol.vectorSobolevWaveFrontSet_toDistribution_quantizeSobolev_subset`: the
+  order shift $`\operatorname{WF}_{s - m}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}_s(v)`
+  for systems.
+* {forward (full := TauCeti.Symbol.vectorSobolevWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn)}`Symbol.vectorSobolevWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn`,
+  {forward (full := TauCeti.Symbol.vectorSobolevWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet)}`Symbol.vectorSobolevWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`:
+  *microlocal Sobolev elliptic regularity for systems*:
+  $`\operatorname{WF}_{s + m}(v) \cap (U \times \Gamma) \subseteq \operatorname{WF}_s(\operatorname{Op}(a) v)`
+  if $`a` is elliptic on $`U \times \Gamma` at large frequencies, and so
+  $`\operatorname{WF}_{s + m}(v) \subseteq \operatorname{WF}_s(\operatorname{Op}(a) v) \cup \operatorname{Char}(a)`.
+* {forward}`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn`:
+  if the system $`a` is elliptic on $`U \times \Gamma` at large frequencies, then
+  $`\operatorname{WF}(v) \cap (U \times \Gamma) \subseteq \operatorname{WF}(\operatorname{Op}(a) v)`.
+* {forward}`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`:
+  *microlocal elliptic regularity for systems*,
+  $`\operatorname{WF}(v) \subseteq \operatorname{WF}(\operatorname{Op}(a) v) \cup \operatorname{Char}(a)`.
+* {forward}`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_quantizeSobolev_sdiff_characteristicSet_eq`:
+  $`\operatorname{WF}(\operatorname{Op}(a) v) \setminus \operatorname{Char}(a) = \operatorname{WF}(v) \setminus \operatorname{Char}(a)`.
+* {forward}`TauCeti.Symbol.singularSupport_toDistribution_subset_singularSupport_quantizeSobolev_union`:
+  the singular support of $`v` lies in that of $`\operatorname{Op}(a) v` together with the positions
+  of $`\operatorname{Char}(a)`.
+* {forward}`TauCeti.Symbol.waveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn`,
+  {forward}`TauCeti.Symbol.waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet`,
+  {forward}`TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_sdiff_characteristicSet_eq`:
+  the same for scalar symbols, with the wave front set of scalar distributions.
+* {forward}`TauCeti.Symbol.notMem_waveFrontSet_toDistribution_iff_exists`:
+  $`(x_0, \xi_0) \notin \operatorname{WF}(v)` if and only if some $`c` of order $`0`, not
+  characteristic at $`(x_0, \xi_0)`, gives $`\operatorname{WF}(\operatorname{Op}(c) v) = \emptyset`.
+* {forward}`TauCeti.Symbol.waveFrontSet_toDistribution_eq_iInter_characteristicSet`: the wave front
+  set is the intersection of the characteristic sets of the test operators $`c` with
+  $`\operatorname{WF}(\operatorname{Op}(c) v) = \emptyset`.
+* {forward}`TauCeti.ClassicalSymbol.mem_characteristicSet_toSymbol_iff`,
+  {forward}`TauCeti.ClassicalSymbol.characteristicSet_toSymbol`: the characteristic set of a
+  classical symbol is the set of points at which its principal symbol is not invertible, and
+  {forward}`TauCeti.ClassicalSymbol.characteristicSet_toSymbol_eq_empty_iff`: it is empty exactly
+  when the symbol is elliptic.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §7
-  (microlocal parametrices, `WF(u) ⊆ WF(Pu) ∪ Char(P)`, and the wave front set as the
-  intersection of the characteristic sets of the operators of order `0` smoothing `u`).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
-  §18.1, Theorem 18.1.28 (elliptic regularity) and the description of `WF(u)` by the operators of
-  order `0` mapping `u` to a smooth function, in the same section.
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set and its behaviour under pseudodifferential operators).
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §7
+  (microlocal parametrices,
+  $`\operatorname{WF}(u) \subseteq \operatorname{WF}(Pu) \cup \operatorname{Char}(P)`, and the wave
+  front set as the intersection of the characteristic sets of the operators of order $`0` smoothing
+  $`u`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985, §18.1,
+  Theorem 18.1.28 (elliptic regularity) and the description of $`\operatorname{WF}(u)` by the
+  operators of order $`0` mapping $`u` to a smooth function, in the same section.
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set and its behaviour under pseudodifferential operators).
 -/
 
 public section
@@ -193,10 +220,11 @@ section CharacteristicSet
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W]
 
-/-- The **characteristic set** `Char(a)` of a symbol `a` of order `m`: the points `(x, ξ)` with
-`ξ ≠ 0` such that `a` is not elliptic (`TauCeti.Symbol.IsEllipticOn`) on the points `(y, η)` with
-`y ∈ U`, `η ∈ Γ` and `‖η‖ ≥ R` for any neighbourhood `U` of `x`, open cone `Γ` containing `ξ` and
-radius `R`. -/
+/-- The *characteristic set* $`\operatorname{Char}(a)` of a symbol {lean}`a` of order {lean}`m`: the
+points $`(x, \xi)` with $`\xi \ne 0` such that {lean}`a` is not elliptic
+({name}`TauCeti.Symbol.IsEllipticOn`) on the points $`(y, \eta)` with $`y \in U`, $`\eta \in \Gamma`
+and $`\|\eta\| \ge R` for any neighbourhood $`U` of $`x`, open cone $`\Gamma` containing $`\xi` and
+radius $`R`. -/
 def characteristicSet (a : Symbol n V W m) : Set (CoordinateSpace n × CoordinateSpace n) :=
   {p | p.2 ≠ 0 ∧ ¬ ∃ U ∈ 𝓝 p.1, ∃ Γ : Set (CoordinateSpace n), IsOpen Γ ∧ p.2 ∈ Γ ∧
     (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
@@ -219,9 +247,9 @@ theorem smul_mem_characteristicSet_iff {a : Symbol n V W m} {x ξ : CoordinateSp
   exact ⟨fun ⟨h₁, h₂, h₃, h₄⟩ ↦ ⟨h₁, (key h₃).1 h₂, h₃, h₄⟩,
     fun ⟨h₁, h₂, h₃, h₄⟩ ↦ ⟨h₁, (key h₃).2 h₂, h₃, h₄⟩⟩
 
-/-- **The characteristic set is local.** If the coefficients of two symbols of order `m` agree at
-all positions near `x`, then `(x, ξ)` is a characteristic point of one exactly when it is one of the
-other. -/
+/-- *The characteristic set is local.* If the coefficients of two symbols of order {lean}`m` agree
+at all positions near {lean}`x`, then $`(x, \xi)` is a characteristic point of one exactly when it
+is one of the other. -/
 theorem mem_characteristicSet_congr {a b : Symbol n V W m} {x ξ : CoordinateSpace n}
     (h : ∀ᶠ y in 𝓝 x, ∀ η, a.coefficient (y, η) = b.coefficient (y, η)) :
     (x, ξ) ∈ a.characteristicSet ↔ (x, ξ) ∈ b.characteristicSet := by
@@ -244,9 +272,9 @@ theorem IsEllipticAbove.characteristicSet_eq_empty {a : Symbol n V W m} {R : ℝ
   eq_empty_iff_forall_notMem.2 fun _ hp ↦ hp.2 ⟨univ, univ_mem, univ, isOpen_univ, mem_univ _,
     fun _ _ _ _ ↦ mem_univ _, R, (isEllipticAbove_iff_isEllipticOn.1 ha).mono fun _ hq ↦ hq.2.2⟩
 
-/-- A symbol of order `m` that agrees with a symbol `a` elliptic above some radius at large
-frequencies over a neighbourhood of `x₀` and an open cone containing `ξ₀` is not characteristic
-at `(x₀, ξ₀)`. -/
+/-- A symbol of order {lean}`m` that agrees with a symbol {lean}`a` elliptic above some radius at
+large frequencies over a neighbourhood of {lean}`x₀` and an open cone containing {lean}`ξ₀` is not
+characteristic at $`(x_0, \xi_0)`. -/
 theorem notMem_characteristicSet_of_coefficient_eq {a c : Symbol n V W m} {R₀ : ℝ}
     (ha : a.IsEllipticAbove R₀) {x₀ ξ₀ : CoordinateSpace n} {U Γ : Set (CoordinateSpace n)}
     (hU : U ∈ 𝓝 x₀) (hΓ : IsOpen Γ) (hξ₀ : ξ₀ ∈ Γ) (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ)
@@ -257,8 +285,8 @@ theorem notMem_characteristicSet_of_coefficient_eq {a c : Symbol n V W m} {R₀ 
       (S' := {q | q.1 ∈ U ∧ q.2 ∈ Γ ∧ max R R₀ ≤ ‖q.2‖}) fun _ hp ↦ le_of_max_le_right hp.2.2).congr
       rfl fun p hp ↦ hcΓ p.1 hp.1 p.2 hp.2.1 (le_of_max_le_left hp.2.2)⟩
 
-/-- A symbol of order `0` that is the identity at large frequencies over a neighbourhood of `x₀`
-and an open cone containing `ξ₀` is not characteristic at `(x₀, ξ₀)`. -/
+/-- A symbol of order $`0` that is the identity at large frequencies over a neighbourhood of
+{lean}`x₀` and an open cone containing {lean}`ξ₀` is not characteristic at $`(x_0, \xi_0)`. -/
 theorem notMem_characteristicSet_of_eq_id {c : Symbol n V V 0} {x₀ ξ₀ : CoordinateSpace n}
     {U Γ : Set (CoordinateSpace n)} (hU : U ∈ 𝓝 x₀) (hΓ : IsOpen Γ) (hξ₀ : ξ₀ ∈ Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) {R : ℝ}
@@ -269,9 +297,9 @@ theorem notMem_characteristicSet_of_eq_id {c : Symbol n V V 0} {x₀ ξ₀ : Coo
       ⟨ContinuousLinearEquiv.refl ℂ V, rfl⟩ 0).isEllipticAbove hU hΓ hξ₀ hcone
     fun x hx ξ hξ hR ↦ by rw [hcΓ x hx ξ hξ hR, coefficient_const]
 
-/-- A symbol elliptic in a conic neighbourhood of `(x₀, ξ₀)` stays elliptic there, at larger
-frequencies, after adding a symbol of lower order: over a compact ball of positions the
-perturbation is `O(⟨ξ⟩^(m' - m))` relative to the inverse bound, so it is small at large
+/-- A symbol elliptic in a conic neighbourhood of $`(x_0, \xi_0)` stays elliptic there, at larger
+frequencies, after adding a symbol of lower order: over a compact ball of positions the perturbation
+is $`O(\langle\xi\rangle^{m' - m})` relative to the inverse bound, so it is small at large
 frequencies and the Neumann series applies. -/
 private theorem notMem_characteristicSet_add_inclusion [CompleteSpace V] {m' : ℝ} (h : m' < m)
     {a : Symbol n V W m} (d : Symbol n V W m') {x₀ ξ₀ : CoordinateSpace n}
@@ -321,8 +349,8 @@ private theorem notMem_characteristicSet_add_inclusion [CompleteSpace V] {m' : �
   rw [div_le_iff₀ (sub_pos.2 hlt)]
   nlinarith [mul_nonneg (le_max_right C₀ 0) hw.le]
 
-/-- **Lower-order terms do not change the characteristic set.** Adding a symbol of order
-`m' < m` to a symbol of order `m` leaves its characteristic set unchanged. -/
+/-- *Lower-order terms do not change the characteristic set.* Adding a symbol of order
+$`m' < m` to a symbol of order {lean}`m` leaves its characteristic set unchanged. -/
 theorem characteristicSet_add_inclusion [CompleteSpace V] {m' : ℝ} (h : m' < m)
     (a : Symbol n V W m) (d : Symbol n V W m') :
     (a + inclusion h.le d).characteristicSet = a.characteristicSet := by
@@ -337,7 +365,7 @@ theorem characteristicSet_add_inclusion [CompleteSpace V] {m' : ℝ} (h : m' < m
   ext
   simp
 
-/-- **Smoothing perturbations do not change the characteristic set.** Two symbols differing by a
+/-- *Smoothing perturbations do not change the characteristic set.* Two symbols differing by a
 smoothing symbol have the same characteristic set. -/
 theorem characteristicSet_eq_of_isSmoothing_sub [CompleteSpace V] {a b : Symbol n V W m}
     (h : (a - b).IsSmoothing) : a.characteristicSet = b.characteristicSet := by
@@ -347,10 +375,11 @@ theorem characteristicSet_eq_of_isSmoothing_sub [CompleteSpace V] {a b : Symbol 
     simp [hd]
   rw [hab, characteristicSet_add_inclusion (sub_one_lt m)]
 
-/-- **Elliptic regularity from its conic form.** Let `S` be a set of points `(x, ξ)` with `ξ ≠ 0`,
-such as a wave front set, with `S ∩ (U × Γ) ⊆ S'` whenever `a` is elliptic on the points `(x, ξ)`
-with `x ∈ U`, `ξ ∈ Γ` and `‖ξ‖ ≥ R`, for an open set `U` and an open cone `Γ`. Then
-`S ⊆ S' ∪ Char(a)`. -/
+/-- *Elliptic regularity from its conic form.* Let {lean}`S` be a set of points $`(x, \xi)` with
+$`\xi \ne 0`, such as a wave front set, with $`S \cap (U \times \Gamma) \subseteq S'` whenever
+{lean}`a` is elliptic on the points $`(x, \xi)` with $`x \in U`, $`\xi \in \Gamma` and
+$`\|\xi\| \ge R`, for an open set $`U` and an open cone $`\Gamma`. Then
+$`S \subseteq S' \cup \operatorname{Char}(a)`. -/
 theorem subset_union_characteristicSet {a : Symbol n V W m}
     {S S' : Set (CoordinateSpace n × CoordinateSpace n)} (hS : ∀ p ∈ S, p.2 ≠ 0)
     (h : ∀ {U Γ : Set (CoordinateSpace n)}, IsOpen U → IsOpen Γ →
@@ -364,8 +393,9 @@ theorem subset_union_characteristicSet {a : Symbol n V W m}
   exact h'.1 (h isOpen_interior hΓ hcone (hell.mono fun _ hq ↦ ⟨interior_subset hq.1, hq.2⟩)
     ⟨hp, mem_interior_iff_mem_nhds.2 hU, hξ⟩)
 
-/-- If `S' ⊆ S ⊆ S' ∪ Char(a)`, as for the wave front sets of `Op(a) v` and `v`, then `S` and `S'`
-agree off the characteristic set: `S' \ Char(a) = S \ Char(a)`. -/
+/-- If $`S' \subseteq S \subseteq S' \cup \operatorname{Char}(a)`, as for the wave front sets of
+$`\operatorname{Op}(a) v` and $`v`, then {lean}`S` and {lean}`S'` agree off the characteristic set:
+$`S' \setminus \operatorname{Char}(a) = S \setminus \operatorname{Char}(a)`. -/
 theorem sdiff_characteristicSet_eq_of_subset {a : Symbol n V W m}
     {S S' : Set (CoordinateSpace n × CoordinateSpace n)} (h₁ : S' ⊆ S)
     (h₂ : S ⊆ S' ∪ a.characteristicSet) :
@@ -381,10 +411,12 @@ section ParametrixIdentity
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- **The microlocal parametrix identity on Sobolev spaces.** Let `a` have compact spatial support
-and be elliptic on a set `S`, and let `c` of order `0` have compact spatial support and vanish
-outside `S`. Then there are a symbol `q` of order `-m` and a smoothing symbol `e`, both with compact
-spatial support, such that `Op(c) v = Op(q) (Op(a) v) - Op(e) v` for every `v ∈ H^t`. -/
+/-- *The microlocal parametrix identity on Sobolev spaces.* Let {lean}`a` have compact spatial
+support and be elliptic on a set {lean}`S`, and let {lean}`c` of order $`0` have compact spatial
+support and vanish outside {lean}`S`. Then there are a symbol $`q` of order $`-m` and a smoothing
+symbol $`e`, both with compact spatial support, such that
+$`\operatorname{Op}(c) v = \operatorname{Op}(q) (\operatorname{Op}(a) v) - \operatorname{Op}(e) v`
+for every $`v \in H^t`. -/
 theorem exists_toDistr_quantizeSobolev_eq_sub {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) {S : Set (CoordinateSpace n × CoordinateSpace n)}
     (hell : a.IsEllipticOn S) {c : Symbol n V V 0} (hc : c.HasCompactSpatialSupport)
@@ -429,24 +461,27 @@ end ParametrixIdentity
 
 /-! ### Microlocal Sobolev regularity of systems
 
-A symbol with values in `V →L[ℂ] W` is a system of pseudodifferential operators, the form in which
-an operator between vector bundles appears in local frames. The `H^s` regularity of a `V`-valued
-distribution in a direction is measured by its `H^s` wave front set, the union of the `H^s` wave
-front sets of its components (`Distribution.vectorSobolevWaveFrontSet`). Ellipticity of the system
-is invertibility of the matrix `a(x, ξ)`, not of its entries, so microlocal elliptic regularity
-does not follow entry by entry from the scalar statement
-`HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`; the
-parametrix is built for the system, with a scalar microlocal cutoff `c = c₁ Id_V`. -/
+A symbol with values in the continuous $`\mathbb{C}`-linear maps from $`V` to $`W` is a system of
+pseudodifferential operators, the form in which an operator between vector bundles appears in local
+frames. The $`H^s` regularity of a $`V`-valued distribution in a direction is measured by its $`H^s`
+wave front set, the union of the $`H^s` wave front sets of its components
+({name}`Distribution.vectorSobolevWaveFrontSet`). Ellipticity of the system is invertibility of the
+matrix $`a(x, \xi)`, not of its entries, so microlocal elliptic regularity does not follow entry by
+entry from the scalar statement
+{name}`HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`; the
+parametrix is built for the system, with a scalar microlocal cutoff $`c = c_1 \operatorname{Id}_V`.
+-/
 
 section SobolevOrderShift
 
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- **Systems lose their order microlocally.** For a symbol `a` of order `m` with values in
-`V →L[ℂ] W` and compact spatial support, where `V` is finite-dimensional, and every
-`v ∈ H^t(ℝⁿ; V)`, `WF_{s - m}(Op(a) v) ⊆ WF_s(v)`, for the `H^s` wave front sets of
-vector-valued distributions. -/
+/-- *Systems lose their order microlocally.* For a symbol {lean}`a` of order {lean}`m` with values
+in {lean}`V →L[ℂ] W` and compact spatial support, where {lean}`V` is finite-dimensional, and every
+$`v \in H^t(\mathbb{R}^n; V)`,
+$`\operatorname{WF}_{s - m}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}_s(v)`, for the
+$`H^s` wave front sets of vector-valued distributions. -/
 theorem vectorSobolevWaveFrontSet_toDistribution_quantizeSobolev_subset {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) (s t : ℝ) :
     haveI : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
@@ -472,11 +507,12 @@ section SobolevEllipticRegularity
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
 
-/-- **Microlocal Sobolev elliptic regularity for systems on a conic region.** Let the symbol `a` of
-order `m` with values in `V →L[ℂ] W` and compact spatial support be elliptic on the points `(x, ξ)`
-with `x ∈ U`, `ξ ∈ Γ` and `‖ξ‖ ≥ R`, for an open set `U` and an open cone `Γ`. Then for every
-`v ∈ H^t(ℝⁿ; V)`, `WF_{s + m}(v) ∩ (U × Γ) ⊆ WF_s(Op(a) v)`, for the `H^s` wave front sets of
-vector-valued distributions. -/
+/-- *Microlocal Sobolev elliptic regularity for systems on a conic region.* Let the symbol {lean}`a`
+of order {lean}`m` with values in {lean}`V →L[ℂ] W` and compact spatial support be elliptic on the
+points $`(x, \xi)` with $`x \in U`, $`\xi \in \Gamma` and $`\|\xi\| \ge R`, for an open set
+{lean}`U` and an open cone {lean}`Γ`. Then for every $`v \in H^t(\mathbb{R}^n; V)`,
+$`\operatorname{WF}_{s + m}(v) \cap (U \times \Gamma) \subseteq \operatorname{WF}_s(\operatorname{Op}(a) v)`,
+for the $`H^s` wave front sets of vector-valued distributions. -/
 theorem vectorSobolevWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn
     {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (s t : ℝ) :
     haveI : CompleteSpace W := FiniteDimensional.completeSpace ℂ W
@@ -522,10 +558,12 @@ theorem vectorSobolevWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of
         exact (hes.memSobolev_toDistr_quantizeSobolev he t (s + m) v).postcomp ℓ)] at h
     exact h.elim
 
-/-- **Microlocal Sobolev elliptic regularity for systems.** For a symbol `a` of order `m` with
-values in `V →L[ℂ] W` and compact spatial support, and every `v ∈ H^t(ℝⁿ; V)`, every direction in
-which `v` is not `H^{s + m}` is one in which `Op(a) v` is not `H^s`, or a characteristic point of
-`a`: `WF_{s + m}(v) ⊆ WF_s(Op(a) v) ∪ Char(a)`. -/
+/-- *Microlocal Sobolev elliptic regularity for systems.* For a symbol {lean}`a` of order {lean}`m`
+with values in {lean}`V →L[ℂ] W` and compact spatial support, and every
+$`v \in H^t(\mathbb{R}^n; V)`, every direction in which {lean}`v` is not $`H^{s + m}` is one in
+which $`\operatorname{Op}(a) v` is not $`H^s`, or a characteristic point of {lean}`a`:
+$`\operatorname{WF}_{s + m}(v) \subseteq \operatorname{WF}_s(\operatorname{Op}(a) v) \cup \operatorname{Char}(a)`.
+-/
 theorem vectorSobolevWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet
     {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (s t : ℝ) :
     haveI : CompleteSpace W := FiniteDimensional.completeSpace ℂ W
@@ -542,24 +580,26 @@ end SobolevEllipticRegularity
 
 /-! ### Microlocal elliptic regularity for systems
 
-The singularities of a `V`-valued distribution are measured by the wave front set of vector-valued
+The singularities of a $`V`-valued distribution are measured by the wave front set of vector-valued
 distributions, the union of the wave front sets of the components
-(`Distribution.vectorWaveFrontSet`). Away from the zero section, the wave front set of each
-component is the closure of the union of its `H^s` wave front sets. Since the set of covectors in
-`U × Γ` at which `Op(a) v` is microlocally smooth is open, microlocal elliptic regularity for
-systems follows from its `H^s` form above
-(`Distribution.vectorWaveFrontSet_inter_subset_of_forall_vectorSobolevWaveFrontSet`). -/
+({name}`Distribution.vectorWaveFrontSet`). Away from the zero section, the wave front set of each
+component is the closure of the union of its $`H^s` wave front sets. Since the set of covectors in
+$`U \times \Gamma` at which $`\operatorname{Op}(a) v` is microlocally smooth is open, microlocal
+elliptic regularity for systems follows from its $`H^s` form above
+({name}`Distribution.vectorWaveFrontSet_inter_subset_of_forall_vectorSobolevWaveFrontSet`). -/
 
 section EllipticRegularity
 
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
 
-/-- **Microlocal elliptic regularity for systems on a conic region.** Let the symbol `a` with values
-in `V →L[ℂ] W` and compact spatial support be elliptic on the points `(x, ξ)` with `x ∈ U`, `ξ ∈ Γ`
-and `‖ξ‖ ≥ R`, for an open set `U` and an open cone `Γ`. Then `Op(a)` keeps every singularity of
-`v ∈ H^t(ℝⁿ; V)` in `U × Γ`: `WF(v) ∩ (U × Γ) ⊆ WF(Op(a) v)`, for the wave front sets of
-vector-valued distributions. -/
+/-- *Microlocal elliptic regularity for systems on a conic region.* Let the symbol {lean}`a` with
+values in {lean}`V →L[ℂ] W` and compact spatial support be elliptic on the points $`(x, \xi)` with
+$`x \in U`, $`\xi \in \Gamma` and $`\|\xi\| \ge R`, for an open set {lean}`U` and an open cone
+{lean}`Γ`. Then $`\operatorname{Op}(a)` keeps every singularity of $`v \in H^t(\mathbb{R}^n; V)` in
+$`U \times \Gamma`:
+$`\operatorname{WF}(v) \cap (U \times \Gamma) \subseteq \operatorname{WF}(\operatorname{Op}(a) v)`,
+for the wave front sets of vector-valued distributions. -/
 theorem vectorWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn
     {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (t : ℝ) :
     haveI : CompleteSpace W := FiniteDimensional.completeSpace ℂ W
@@ -573,10 +613,12 @@ theorem vectorWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isElli
     fun s ↦ vectorSobolevWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn ha
       s t v hU hΓ hcone hell
 
-/-- **Microlocal elliptic regularity for systems.** For a symbol `a` with values in `V →L[ℂ] W`
-and compact spatial support, and every `v ∈ H^t(ℝⁿ; V)`, every singularity of `v` is a singularity
-of `Op(a) v` or a characteristic point of `a`: `WF(v) ⊆ WF(Op(a) v) ∪ Char(a)`, for the wave front
-sets of vector-valued distributions. -/
+/-- *Microlocal elliptic regularity for systems.* For a symbol {lean}`a` with values in
+{lean}`V →L[ℂ] W` and compact spatial support, and every $`v \in H^t(\mathbb{R}^n; V)`, every
+singularity of {lean}`v` is a singularity of $`\operatorname{Op}(a) v` or a characteristic point of
+{lean}`a`:
+$`\operatorname{WF}(v) \subseteq \operatorname{WF}(\operatorname{Op}(a) v) \cup \operatorname{Char}(a)`,
+for the wave front sets of vector-valued distributions. -/
 theorem vectorWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet
     {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (t : ℝ) :
     haveI : CompleteSpace W := FiniteDimensional.completeSpace ℂ W
@@ -595,10 +637,10 @@ section FiniteDimensionalValues
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
 
-/-- Off the characteristic set of a symbol `a` with values in `V →L[ℂ] W` and compact spatial
-support, `Op(a)` neither creates nor removes singularities: `WF(Op(a) v) \ Char(a) =
-WF(v) \ Char(a)` for every `v ∈ H^t(ℝⁿ; V)`, for the wave front sets of vector-valued
-distributions. -/
+/-- Off the characteristic set of a symbol {lean}`a` with values in {lean}`V →L[ℂ] W` and compact
+spatial support, $`\operatorname{Op}(a)` neither creates nor removes singularities:
+$`\operatorname{WF}(\operatorname{Op}(a) v) \setminus \operatorname{Char}(a) = \operatorname{WF}(v) \setminus \operatorname{Char}(a)`
+for every $`v \in H^t(\mathbb{R}^n; V)`, for the wave front sets of vector-valued distributions. -/
 theorem vectorWaveFrontSet_toDistribution_quantizeSobolev_sdiff_characteristicSet_eq
     {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (t : ℝ) :
     haveI : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
@@ -614,9 +656,10 @@ theorem vectorWaveFrontSet_toDistribution_quantizeSobolev_sdiff_characteristicSe
     (vectorWaveFrontSet_toDistribution_quantizeSobolev_subset ha t v)
     (vectorWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet ha t v)
 
-/-- **Elliptic regularity for singular supports.** For a symbol `a` with values in `V →L[ℂ] W` and
-compact spatial support, and every `v ∈ H^t(ℝⁿ; V)`, the singular support of `v` lies in that of
-`Op(a) v` together with the positions of the characteristic points of `a`. -/
+/-- *Elliptic regularity for singular supports.* For a symbol {lean}`a` with values in
+{lean}`V →L[ℂ] W` and compact spatial support, and every $`v \in H^t(\mathbb{R}^n; V)`, the singular
+support of {lean}`v` lies in that of $`\operatorname{Op}(a) v` together with the positions of the
+characteristic points of {lean}`a`. -/
 theorem singularSupport_toDistribution_subset_singularSupport_quantizeSobolev_union
     {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (t : ℝ) :
     haveI : CompleteSpace V := FiniteDimensional.completeSpace ℂ V
@@ -635,16 +678,18 @@ end FiniteDimensionalValues
 
 /-! ### Scalar symbols
 
-For a scalar symbol the wave front set of the vector-valued distribution `Op(a) v` is its wave
-front set (`Distribution.vectorWaveFrontSet_eq_waveFrontSet`), so the statements above specialize
-to the following. -/
+For a scalar symbol the wave front set of the vector-valued distribution $`\operatorname{Op}(a) v`
+is its wave front set ({name}`Distribution.vectorWaveFrontSet_eq_waveFrontSet`), so the statements
+above specialize to the following. -/
 
 section Scalar
 
-/-- **Microlocal elliptic regularity on a conic region.** Let the scalar symbol `a` with compact
-spatial support be elliptic on the points `(x, ξ)` with `x ∈ U`, `ξ ∈ Γ` and `‖ξ‖ ≥ R`, for an open
-set `U` and an open cone `Γ`. Then `Op(a)` keeps every singularity of `v ∈ H^t` in `U × Γ`:
-`WF(v) ∩ (U × Γ) ⊆ WF(Op(a) v)`. -/
+/-- *Microlocal elliptic regularity on a conic region.* Let the scalar symbol {lean}`a` with compact
+spatial support be elliptic on the points $`(x, \xi)` with $`x \in U`, $`\xi \in \Gamma` and
+$`\|\xi\| \ge R`, for an open set {lean}`U` and an open cone {lean}`Γ`. Then $`\operatorname{Op}(a)`
+keeps every singularity of $`v \in H^t` in $`U \times \Gamma`:
+$`\operatorname{WF}(v) \cap (U \times \Gamma) \subseteq \operatorname{WF}(\operatorname{Op}(a) v)`.
+-/
 theorem waveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn
     {a : Symbol n ℂ ℂ m} (ha : a.HasCompactSpatialSupport) (t : ℝ)
     (v : H^{t}(CoordinateSpace n, ℂ)) {U Γ : Set (CoordinateSpace n)} (hU : IsOpen U)
@@ -656,9 +701,11 @@ theorem waveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn
     vectorWaveFrontSet_toDistribution_inter_subset_quantizeSobolev_of_isEllipticOn ha t v hU hΓ
       hcone hell
 
-/-- **Microlocal elliptic regularity.** For a scalar symbol `a` with compact spatial support and
-every `v ∈ H^t`, every singularity of `v` is a singularity of `Op(a) v` or a characteristic point
-of `a`: `WF(v) ⊆ WF(Op(a) v) ∪ Char(a)`. -/
+/-- *Microlocal elliptic regularity.* For a scalar symbol {lean}`a` with compact spatial support and
+every $`v \in H^t`, every singularity of {lean}`v` is a singularity of $`\operatorname{Op}(a) v` or
+a characteristic point of {lean}`a`:
+$`\operatorname{WF}(v) \subseteq \operatorname{WF}(\operatorname{Op}(a) v) \cup \operatorname{Char}(a)`.
+-/
 theorem waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet
     {a : Symbol n ℂ ℂ m} (ha : a.HasCompactSpatialSupport) (t : ℝ)
     (v : H^{t}(CoordinateSpace n, ℂ)) :
@@ -668,9 +715,10 @@ theorem waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicS
   simpa only [vectorWaveFrontSet_eq_waveFrontSet] using
     vectorWaveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet ha t v
 
-/-- Off the characteristic set of a scalar symbol `a` with compact spatial support, `Op(a)` neither
-creates nor removes singularities: `WF(Op(a) v) \ Char(a) = WF(v) \ Char(a)` for every
-`v ∈ H^t`. -/
+/-- Off the characteristic set of a scalar symbol {lean}`a` with compact spatial support,
+$`\operatorname{Op}(a)` neither creates nor removes singularities:
+$`\operatorname{WF}(\operatorname{Op}(a) v) \setminus \operatorname{Char}(a) = \operatorname{WF}(v) \setminus \operatorname{Char}(a)`
+for every $`v \in H^t`. -/
 theorem waveFrontSet_toDistribution_quantizeSobolev_sdiff_characteristicSet_eq
     {a : Symbol n ℂ ℂ m} (ha : a.HasCompactSpatialSupport) (t : ℝ)
     (v : H^{t}(CoordinateSpace n, ℂ)) :
@@ -683,14 +731,14 @@ end Scalar
 
 /-! ### Elliptic test operators
 
-A covector `(x₀, ξ₀)` lies outside the wave front set of `v` exactly when some operator of
-order `0`, elliptic at `(x₀, ξ₀)`, maps `v` to a smooth function. -/
+A covector $`(x_0, \xi_0)` lies outside the wave front set of $`v` exactly when some operator of
+order $`0`, elliptic at $`(x_0, \xi_0)`, maps $`v` to a smooth function. -/
 
 section TestOperators
 
-/-- **Elliptic test operators detect regular covectors.** If `v ∈ H^t` is microlocally smooth at
-`(x₀, ξ₀)`, there is a symbol `c` of order `0` with compact spatial support, not characteristic at
-`(x₀, ξ₀)`, such that `Op(c) v` has empty wave front set. -/
+/-- *Elliptic test operators detect regular covectors.* If $`v \in H^t` is microlocally smooth at
+$`(x_0, \xi_0)`, there is a symbol $`c` of order $`0` with compact spatial support, not
+characteristic at $`(x_0, \xi_0)`, such that $`\operatorname{Op}(c) v` has empty wave front set. -/
 theorem exists_notMem_characteristicSet_and_waveFrontSet_toDistribution_quantizeSobolev_eq_empty
     (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ)) {x₀ ξ₀ : CoordinateSpace n}
     (hv : (x₀, ξ₀) ∉ (toDistribution ⊤ v.toDistr).waveFrontSet) :
@@ -732,9 +780,10 @@ theorem exists_notMem_characteristicSet_and_waveFrontSet_toDistribution_quantize
       (fun _ _ _ _ ↦ mem_univ _) (R := 0)
       (fun _ hx' _ _ _ ↦ hc0 _ fun hq ↦ hx' (ball_subset_closedBall hq.1)) hp
 
-/-- **The wave front set by elliptic test operators.** For `v ∈ H^t`, the covector `(x₀, ξ₀)` lies
-outside `WF(v)` if and only if some symbol `c` of order `0` with compact spatial support, not
-characteristic at `(x₀, ξ₀)`, gives `Op(c) v` empty wave front set. -/
+/-- *The wave front set by elliptic test operators.* For $`v \in H^t`, the covector $`(x_0, \xi_0)`
+lies outside $`\operatorname{WF}(v)` if and only if some symbol $`c` of order $`0` with compact
+spatial support, not characteristic at $`(x_0, \xi_0)`, gives $`\operatorname{Op}(c) v` empty wave
+front set. -/
 theorem notMem_waveFrontSet_toDistribution_iff_exists (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ))
     {x₀ ξ₀ : CoordinateSpace n} :
     (x₀, ξ₀) ∉ (toDistribution ⊤ v.toDistr).waveFrontSet ↔
@@ -746,9 +795,9 @@ theorem notMem_waveFrontSet_toDistribution_iff_exists (t : ℝ) (v : H^{t}(Coord
   simpa [hWF] using waveFrontSet_toDistribution_subset_quantizeSobolev_union_characteristicSet hc t
     v hp
 
-/-- **The wave front set as an intersection of characteristic sets.** For `v ∈ H^t`, `WF(v)` is the
-intersection of the characteristic sets of the symbols `c` of order `0` with compact spatial
-support for which `Op(c) v` has empty wave front set. -/
+/-- *The wave front set as an intersection of characteristic sets.* For $`v \in H^t`,
+$`\operatorname{WF}(v)` is the intersection of the characteristic sets of the symbols $`c` of order
+$`0` with compact spatial support for which $`\operatorname{Op}(c) v` has empty wave front set. -/
 theorem waveFrontSet_toDistribution_eq_iInter_characteristicSet (t : ℝ)
     (v : H^{t}(CoordinateSpace n, ℂ)) :
     (toDistribution ⊤ v.toDistr).waveFrontSet =
@@ -777,8 +826,8 @@ namespace ClassicalSymbol
 variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] {a : ClassicalSymbol n V W m}
 
-/-- **The characteristic set of a classical symbol** consists of the points `(x, ξ)`, `ξ ≠ 0`, at
-which its principal symbol `a_m(x, ξ)` is not invertible. -/
+/-- *The characteristic set of a classical symbol* consists of the points $`(x, \xi)`, $`\xi \ne 0`,
+at which its principal symbol $`a_m(x, \xi)` is not invertible. -/
 @[simp]
 theorem mem_characteristicSet_toSymbol_iff {p : CoordinateSpace n × CoordinateSpace n} :
     p ∈ a.toSymbol.characteristicSet ↔
@@ -789,8 +838,8 @@ theorem mem_characteristicSet_toSymbol_iff {p : CoordinateSpace n × CoordinateS
       (fun t ht ↦ hcone t ht ξ hξΓ) hR,
     exists_isEllipticOn_of_isInvertible_coefficient_principal hξ⟩
 
-/-- The characteristic set of a classical symbol is the set of points `(x, ξ)`, `ξ ≠ 0`, at which
-its principal symbol is not invertible. -/
+/-- The characteristic set of a classical symbol is the set of points $`(x, \xi)`, $`\xi \ne 0`, at
+which its principal symbol is not invertible. -/
 theorem characteristicSet_toSymbol :
     a.toSymbol.characteristicSet = {p | p.2 ≠ 0 ∧ ¬ (a.principal.coefficient p).IsInvertible} :=
   Set.ext fun _ ↦ mem_characteristicSet_toSymbol_iff

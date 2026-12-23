@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Algebra.Polynomial.Degree.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial paths with bounded degree
@@ -14,10 +17,10 @@ import TauCeti.Algebra.Polynomial.Degree.Operations
 Each coordinate has degree at most the same natural number. Rescaling the
 time parameter preserves this bound.
 
-`HasPolynomialTranslates` asks for one degree bound on all two-sided translates
-of a path in given coordinates. The proof of minimal algebraic support uses
-this bound to test each fixed polynomial equation with the same number of
-return times for every translate.
+{forward (full := TauCeti.HasPolynomialTranslates)}`HasPolynomialTranslates` asks for one degree
+bound on all two-sided translates of a path in given coordinates. The proof of minimal algebraic
+support uses this bound to test each fixed polynomial equation with the same number of return times
+for every translate.
 -/
 
 public section
@@ -28,9 +31,9 @@ namespace TauCeti.Polynomial
 
 variable {ι : Type*} {d : ℕ} {P : ℝ → ι → ℝ}
 
-/-- A path with polynomial coordinates, each of degree at most `d`. -/
+/-- A path with polynomial coordinates, each of degree at most {lean}`d`. -/
 structure IsPolynomialPath (d : ℕ) (Q : ℝ → ι → ℝ) : Prop where
-  /-- Each coordinate agrees with a polynomial of degree at most `d`. -/
+  /-- Each coordinate agrees with a polynomial of degree at most {lean}`d`. -/
   exists_polynomial (i : ι) : ∃ p : ℝ[X], p.natDegree ≤ d ∧ ∀ t, p.eval t = Q t i
 
 /-- Constant coordinates have degree zero. -/

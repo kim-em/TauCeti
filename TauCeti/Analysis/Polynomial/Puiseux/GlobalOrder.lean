@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Puiseux.AmbientOrder
 public import TauCeti.Topology.LocallyConstant.Preconnected
 
+set_option doc.verso true
+
 /-!
 # Ambient order on root sections over connected open bases
 
@@ -25,7 +27,7 @@ namespace Polynomial
 
 variable {n : ℕ} {ι : Type*} [Fintype ι]
 
-/-- **Ambient order is constant on a root section.** Let a polynomial family have nonzero
+/-- *Ambient order is constant on a root section.* Let a polynomial family have nonzero
 fibers and discriminant of constant finite ambient order along a real analytic map on an open
 preconnected set. Every continuous section consisting of roots then has constant ambient order
 there. The formal leading coefficient may vanish, so the fiber degree may drop. -/

@@ -8,61 +8,73 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Adjoint.Expansion
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Elliptic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.FormalAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint of a classical symbol
 
-Let `a` be a classical symbol of order `m` with values in operators between complex Hilbert
-spaces, `a ∼ ∑ⱼ a_{m-j}` with homogeneous terms `a_{m-j}`, and suppose that `a` vanishes for
-positions outside a compact set. Its adjoint symbol `a*` (`TauCeti.Symbol.adjoint`), whose
-quantization is the formal adjoint of the quantization of `a`, has the asymptotic expansion
-`a* ∼ ∑ₖ ((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†`
-(`TauCeti.Symbol.adjoint_eq_sum_adjointTerm_add_adjointRemainder`). This file shows that `a*` is
-again a classical symbol of order `m`, and computes its homogeneous terms. Expanding each term of
-the adjoint expansion into the homogeneous terms of `a`, the term of degree `m - j` of `a*` is
+Let $`a` be a classical symbol of order $`m` with values in operators between complex Hilbert
+spaces, $`a \sim \sum_j a_{m-j}` with homogeneous terms $`a_{m-j}`, and suppose that $`a` vanishes
+for positions outside a compact set. Its adjoint symbol $`a^*` ({name}`TauCeti.Symbol.adjoint`),
+whose quantization is the formal adjoint of the quantization of $`a`, has the asymptotic expansion
+$`a^* \sim \sum_k \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger`
+({name}`TauCeti.Symbol.adjoint_eq_sum_adjointTerm_add_adjointRemainder`). This file shows that
+$`a^*` is again a classical symbol of order $`m`, and computes its homogeneous terms. Expanding each
+term of the adjoint expansion into the homogeneous terms of $`a`, the term of degree $`m - j` of
+$`a^*` is
 
-`(a*)_{m-j} = ∑_{k ≤ j} ((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a_{m-j+k})†`.
+$`(a^*)_{m-j} = \sum_{k \le j} \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a_{m-j+k})^\dagger`.
 
-In particular the principal symbol of `a*` is the pointwise adjoint `a_m†` of the principal symbol
-of `a`, so `a*` is elliptic exactly when `a` is, and its next term is
+In particular the principal symbol of $`a^*` is the pointwise adjoint $`a_m^\dagger` of the
+principal symbol of $`a`, so $`a^*` is elliptic exactly when $`a` is, and its next term is
 
-`(a*)_{m-1} = a_{m-1}† - i ∑ⱼ (∂_{xⱼ} ∂_{ξⱼ} a_m)†`.
+$`(a^*)_{m-1} = a_{m-1}^\dagger - i \sum_j (\partial_{x_j} \partial_{\xi_j} a_m)^\dagger`.
 
-The second summand cannot be dropped: in one dimension, for `a(x, ξ) = φ(x) ξ` with `φ` compactly
-supported and `ψ = conj ∘ φ`, `a* = ψ(x) ξ - i ψ'(x)`, which is the symbol of `u ↦ D(ψ u)` for
-`D = -i ∂`.
+The second summand cannot be dropped: in one dimension, for $`a(x, \xi) = \varphi(x) \xi` with
+$`\varphi` compactly supported and $`\psi = \operatorname{conj} \circ \varphi`,
+$`a^* = \psi(x) \xi - i \psi'(x)`, which is the symbol of $`u \mapsto D(\psi u)` for
+$`D = -i \partial`.
 
 ## Main declarations
 
-The homogeneous symbols `TauCeti.HomogeneousSymbol.adjointTerm k a` and the formal adjoint
-`TauCeti.ClassicalSymbol.adjointTerms` of an expansion are set up in
-`TauCeti.Analysis.Pseudodifferential.Symbol.FormalAdjoint`.
+The homogeneous symbols $`\operatorname{adjointTerm}(k, a)` and the formal adjoint
+{name}`TauCeti.ClassicalSymbol.adjointTerms` of an expansion are set up in
+{module}`TauCeti.Analysis.Pseudodifferential.Symbol.FormalAdjoint`.
 
-* `TauCeti.ClassicalSymbol.adjointTerm a k`: the term of order `m - k` of the adjoint expansion of
-  a classical symbol `a`, again classical, with full symbol `TauCeti.Symbol.adjointTerm`
-  (`TauCeti.ClassicalSymbol.toSymbol_adjointTerm`).
-* `TauCeti.ClassicalSymbol.exists_remainder_adjointTerms_of_isAsymptoticSum`: a symbol that is an
-  asymptotic sum of the terms `adjointTerm a k` has remainders of order `m - N` after the first `N`
-  homogeneous terms `adjointTerms a.term`.
-* `TauCeti.ClassicalSymbol.adjoint`: **the adjoint of a classical symbol is classical**, with full
-  symbol the adjoint symbol (`TauCeti.ClassicalSymbol.toSymbol_adjoint`) and homogeneous terms
-  `adjointTerms a.term` (`TauCeti.ClassicalSymbol.term_adjoint`).
-* `TauCeti.ClassicalSymbol.principal_adjoint`: the principal symbol of `a*` is `a_m†`.
-* `TauCeti.ClassicalSymbol.coefficient_term_one_adjoint`: the term of degree `m - 1` of `a*`.
-* `TauCeti.ClassicalSymbol.isElliptic_adjoint_iff`: `a*` is elliptic exactly when `a` is.
-* `TauCeti.ClassicalSymbol.exists_inclusion_eq_adjoint_sub_pointwiseAdjoint`: `a* - a†` is a
-  classical symbol of order `m - 1` with principal symbol `-i ∑ⱼ (∂_{xⱼ} ∂_{ξⱼ} a_m)†`, where `a†`
-  is the pointwise adjoint `TauCeti.ClassicalSymbol.pointwiseAdjoint`.
-* `TauCeti.ClassicalSymbol.eq_adjoint_of_forall_integral_inner_eq`: if the quantization of `b` is
-  the formal adjoint of that of `a` on compactly supported Schwartz functions, then `b = a*`, and
-  `TauCeti.ClassicalSymbol.adjoint_principal_eq_of_forall_integral_inner_eq`: the principal symbol
-  of `b` is `a_m†`. For `b = a`, a formally self-adjoint quantization has `a* = a` and a pointwise
-  self-adjoint principal symbol.
+* {forward}`TauCeti.ClassicalSymbol.adjointTerm` of $`a` and $`k`: the term of order $`m - k` of the
+  adjoint expansion of a classical symbol $`a`, again classical, with full symbol
+  {name}`TauCeti.Symbol.adjointTerm` ({forward}`TauCeti.ClassicalSymbol.toSymbol_adjointTerm`).
+* {forward}`TauCeti.ClassicalSymbol.exists_remainder_adjointTerms_of_isAsymptoticSum`: a symbol that
+  is an asymptotic sum of the terms $`\operatorname{adjointTerm}(a, k)` has remainders of order
+  $`m - N` after the first $`N` homogeneous terms
+  $`\operatorname{adjointTerms}(\operatorname{term}(a))`.
+* {forward}`TauCeti.ClassicalSymbol.adjoint`: *the adjoint of a classical symbol is classical*, with
+  full symbol the adjoint symbol ({forward}`TauCeti.ClassicalSymbol.toSymbol_adjoint`) and
+  homogeneous terms $`\operatorname{adjointTerms}(\operatorname{term}(a))`
+  ({forward}`TauCeti.ClassicalSymbol.term_adjoint`).
+* {forward}`TauCeti.ClassicalSymbol.principal_adjoint`: the principal symbol of $`a^*` is
+  $`a_m^\dagger`.
+* {forward}`TauCeti.ClassicalSymbol.coefficient_term_one_adjoint`: the term of degree $`m - 1` of
+  $`a^*`.
+* {forward}`TauCeti.ClassicalSymbol.isElliptic_adjoint_iff`: $`a^*` is elliptic exactly when $`a`
+  is.
+* {forward}`TauCeti.ClassicalSymbol.exists_inclusion_eq_adjoint_sub_pointwiseAdjoint`:
+  $`a^* - a^\dagger` is a classical symbol of order $`m - 1` with principal symbol
+  $`-i \sum_j (\partial_{x_j} \partial_{\xi_j} a_m)^\dagger`, where $`a^\dagger` is the pointwise
+  adjoint {name}`TauCeti.ClassicalSymbol.pointwiseAdjoint`.
+* {forward}`TauCeti.ClassicalSymbol.eq_adjoint_of_forall_integral_inner_eq`: if the quantization of
+  $`b` is the formal adjoint of that of $`a` on compactly supported Schwartz functions, then
+  $`b = a^*`, and
+  {forward}`TauCeti.ClassicalSymbol.adjoint_principal_eq_of_forall_integral_inner_eq`: the principal
+  symbol of $`b` is $`a_m^\dagger`. For $`b = a`, a formally self-adjoint quantization has
+  $`a^* = a` and a pointwise self-adjoint principal symbol.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7 and
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7 and
   Definition 18.1.5.
 -/
 
@@ -88,8 +100,8 @@ open HomogeneousSymbol
 
 section AdjointTerm
 
-/-- The remainder of the term `adjointTerm a k` of the adjoint expansion of a classical symbol
-after `N` homogeneous terms has order `m - k - N`. -/
+/-- The remainder of the term {lean}`adjointTerm a k` of the adjoint expansion of a classical symbol
+after {lean}`N` homogeneous terms has order $`m - k - N`. -/
 private theorem exists_remainder_adjointTerm (χ : FrequencyCutoff (CoordinateSpace n)) (k : ℕ) :
     ∀ {m : ℝ} (a : ClassicalSymbol n V W m) (N : ℕ), ∃ r : Symbol n W V (m - k - N), ∀ p,
       r.coefficient p = (a.toSymbol.adjointTerm k).coefficient p -
@@ -120,11 +132,12 @@ private theorem exists_remainder_adjointTerm (χ : FrequencyCutoff (CoordinateSp
 
 variable {m : ℝ}
 
-/-- The term `((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†` of order `m - k` of the adjoint
-expansion of a classical symbol `a` of order `m`, as a classical symbol: its full symbol is
-`TauCeti.Symbol.adjointTerm` (`TauCeti.ClassicalSymbol.toSymbol_adjointTerm`) and its homogeneous
-terms are the terms `adjointTerm k a_{m-j}` of the homogeneous terms of `a`
-(`TauCeti.ClassicalSymbol.term_adjointTerm`). -/
+/-- The term $`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger` of order
+$`m - k` of the adjoint expansion of a classical symbol {lean}`a` of order {lean}`m`, as a classical
+symbol: its full symbol is {name}`TauCeti.Symbol.adjointTerm`
+({forward}`TauCeti.ClassicalSymbol.toSymbol_adjointTerm`) and its homogeneous terms are the terms
+$`\operatorname{adjointTerm}(k, a_{m-j})` of the homogeneous terms of {lean}`a`
+({forward}`TauCeti.ClassicalSymbol.term_adjointTerm`). -/
 def adjointTerm (a : ClassicalSymbol n V W m) (k : ℕ) : ClassicalSymbol n W V (m - k) where
   toSymbol := a.toSymbol.adjointTerm k
   term j := (HomogeneousSymbol.adjointTerm k (a.term j)).castDegree (by ring)
@@ -150,11 +163,12 @@ section Adjoint
 
 variable {m : ℝ}
 
-/-- **Classical remainders of the adjoint expansion.** If a symbol `c` of order `m` is an
-asymptotic sum `c ∼ ∑ₖ adjointTerm a k` of the terms of the adjoint expansion of a classical symbol
-`a`, then its remainder after the first `N` homogeneous terms `adjointTerms a.term` has order
-`m - N`: it is the remainder of the asymptotic sum after `N` terms, plus the remainder after
-`N - k` homogeneous terms of each term `adjointTerm a k`, `k < N`. -/
+/-- *Classical remainders of the adjoint expansion.* If a symbol {lean}`c` of order {lean}`m` is an
+asymptotic sum $`c \sim \sum_k \operatorname{adjointTerm}(a, k)` of the terms of the adjoint
+expansion of a classical symbol {lean}`a`, then its remainder after the first {lean}`N` homogeneous
+terms {lean}`adjointTerms a.term` has order $`m - N`: it is the remainder of the asymptotic sum
+after {lean}`N` terms, plus the remainder after $`N - k` homogeneous terms of each term
+$`\operatorname{adjointTerm}(a, k)`, $`k < N`. -/
 theorem exists_remainder_adjointTerms_of_isAsymptoticSum (a : ClassicalSymbol n V W m)
     {c : Symbol n W V m}
     (hc : (Symbol.inclusion (by simp) c : Symbol n W V (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum
@@ -165,11 +179,13 @@ theorem exists_remainder_adjointTerms_of_isAsymptoticSum (a : ClassicalSymbol n 
   obtain ⟨r, hr⟩ := exists_remainder_of_isAsymptoticSum (fun k ↦ a.adjointTerm k) hc χ N
   exact ⟨r, fun p ↦ by simp [hr p, coefficient_adjointTerms]⟩
 
-/-- **The adjoint of a classical symbol is classical.** For a classical symbol `a` of order `m`
-between complex Hilbert spaces, with compact spatial support, the adjoint symbol `a*`, whose
-quantization is the formal adjoint of the quantization of `a`, is a classical symbol of order `m`.
-Its homogeneous terms are the formal adjoint `adjointTerms a.term` of the expansion of `a`: the
-term of degree `m - j` is `∑_{k ≤ j} ((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a_{m-j+k})†`. -/
+/-- *The adjoint of a classical symbol is classical.* For a classical symbol {lean}`a` of order
+{lean}`m` between complex Hilbert spaces, with compact spatial support, the adjoint symbol $`a^*`,
+whose quantization is the formal adjoint of the quantization of {lean}`a`, is a classical symbol of
+order {lean}`m`. Its homogeneous terms are the formal adjoint {lean}`adjointTerms a.term` of the
+expansion of {lean}`a`: the term of degree $`m - j` is
+$`\sum_{k \le j} \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a_{m-j+k})^\dagger`.
+-/
 def adjoint (a : ClassicalSymbol n V W m) (ha : a.toSymbol.HasCompactSpatialSupport) :
     ClassicalSymbol n W V m where
   toSymbol := a.toSymbol.adjoint ha
@@ -187,7 +203,7 @@ theorem toSymbol_adjoint : (a.adjoint ha).toSymbol = a.toSymbol.adjoint ha :=
 theorem term_adjoint (j : ℕ) : (a.adjoint ha).term j = adjointTerms a.term j :=
   (rfl)
 
-/-- **The principal symbol of the adjoint** is the pointwise adjoint `a_m†` of the principal
+/-- *The principal symbol of the adjoint* is the pointwise adjoint $`a_m^\dagger` of the principal
 symbol. -/
 @[simp]
 theorem principal_adjoint : (a.adjoint ha).principal = a.principal.adjoint := by
@@ -195,7 +211,8 @@ theorem principal_adjoint : (a.adjoint ha).principal = a.principal.adjoint := by
   funext z
   simp
 
-/-- The term of degree `m - 1` of the adjoint symbol is `a_{m-1}† - i ∑ⱼ (∂_{xⱼ} ∂_{ξⱼ} a_m)†`. -/
+/-- The term of degree $`m - 1` of the adjoint symbol is
+$`a_{m-1}^\dagger - i \sum_j (\partial_{x_j} \partial_{\xi_j} a_m)^\dagger`. -/
 theorem coefficient_term_one_adjoint (z : CoordinateSpace n × CoordinateSpace n) :
     ((a.adjoint ha).term 1).coefficient z =
       ContinuousLinearMap.adjoint ((a.term 1).coefficient z) -
@@ -205,15 +222,15 @@ theorem coefficient_term_one_adjoint (z : CoordinateSpace n × CoordinateSpace n
   rw [term_adjoint, coefficient_adjointTerms_one, principal_def]
   simp
 
-/-- **The adjoint of an elliptic symbol is elliptic**, and conversely: the principal symbol of
-`a*` is invertible exactly where that of `a` is. -/
+/-- *The adjoint of an elliptic symbol is elliptic*, and conversely: the principal symbol of
+$`a^*` is invertible exactly where that of {lean}`a` is. -/
 @[simp]
 theorem isElliptic_adjoint_iff : (a.adjoint ha).IsElliptic ↔ a.IsElliptic := by
   rw [isElliptic_def, isElliptic_def, principal_adjoint, HomogeneousSymbol.isElliptic_adjoint_iff]
 
-/-- **The adjoint up to order `m - 1`.** The adjoint symbol `a*` differs from the pointwise adjoint
-`a†` by a classical symbol of order `m - 1`, whose principal symbol is
-`-i ∑ⱼ (∂_{xⱼ} ∂_{ξⱼ} a_m)†`. -/
+/-- *The adjoint up to order $`m - 1`.* The adjoint symbol $`a^*` differs from the pointwise adjoint
+$`a^\dagger` by a classical symbol of order $`m - 1`, whose principal symbol is
+$`-i \sum_j (\partial_{x_j} \partial_{\xi_j} a_m)^\dagger`. -/
 theorem exists_inclusion_eq_adjoint_sub_pointwiseAdjoint :
     ∃ c : ClassicalSymbol n W V (m - 1),
       inclusion 1 (by simp) c = a.adjoint ha - a.pointwiseAdjoint ∧
@@ -238,10 +255,12 @@ section FormalAdjoint
 
 variable {m : ℝ} (a : ClassicalSymbol n V W m) (ha : a.toSymbol.HasCompactSpatialSupport)
 
-/-- **Uniqueness of the adjoint.** Let `a` be a classical symbol with compact spatial support. If
-the quantization of a classical symbol `b` is the formal adjoint of that of `a` on compactly
-supported Schwartz functions, `∫ ⟪Op(a) u, v⟫ = ∫ ⟪u, Op(b) v⟫`, then `b` is the adjoint symbol
-`a*`. For `b = a` this says that a formally self-adjoint quantization has `a* = a`. -/
+/-- *Uniqueness of the adjoint.* Let {lean}`a` be a classical symbol with compact spatial support.
+If the quantization of a classical symbol {lean}`b` is the formal adjoint of that of {lean}`a` on
+compactly supported Schwartz functions,
+$`\int \langle \operatorname{Op}(a) u, v \rangle = \int \langle u, \operatorname{Op}(b) v \rangle`,
+then {lean}`b` is the adjoint symbol $`a^*`. For $`b = a` this says that a formally self-adjoint
+quantization has $`a^* = a`. -/
 theorem eq_adjoint_of_forall_integral_inner_eq {b : ClassicalSymbol n W V m}
     (h : ∀ (u : 𝓢(CoordinateSpace n, V)) (v : 𝓢(CoordinateSpace n, W)), HasCompactSupport u →
       HasCompactSupport v →
@@ -253,11 +272,12 @@ theorem eq_adjoint_of_forall_integral_inner_eq {b : ClassicalSymbol n W V m}
   exact Symbol.ext (Symbol.coefficient_eq_adjoint_of_forall_integral_inner_eq ha h)
 
 include ha in
-/-- **The principal symbol of a formal adjoint.** Let `a` be a classical symbol with compact
-spatial support. If the quantization of a classical symbol `b` is the formal adjoint of that of
-`a` on compactly supported Schwartz functions, then the principal symbol of `b` is the pointwise
-adjoint `a_m(x, ξ)†` of that of `a`. For `b = a`: the principal symbol of a formally self-adjoint
-quantization is a self-adjoint operator at every position and frequency. -/
+/-- *The principal symbol of a formal adjoint.* Let {lean}`a` be a classical symbol with compact
+spatial support. If the quantization of a classical symbol {lean}`b` is the formal adjoint of that
+of {lean}`a` on compactly supported Schwartz functions, then the principal symbol of {lean}`b` is
+the pointwise adjoint $`a_m(x, \xi)^\dagger` of that of {lean}`a`. For $`b = a`: the principal
+symbol of a formally self-adjoint quantization is a self-adjoint operator at every position and
+frequency. -/
 theorem adjoint_principal_eq_of_forall_integral_inner_eq {b : ClassicalSymbol n W V m}
     (h : ∀ (u : 𝓢(CoordinateSpace n, V)) (v : 𝓢(CoordinateSpace n, W)), HasCompactSupport u →
       HasCompactSupport v →

@@ -8,41 +8,47 @@ module
 public import Mathlib.Analysis.Polynomial.MahlerMeasure
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import TauCeti.Algebra.Polynomial.Homogenize.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The binary form of a complex polynomial near one of its roots
 
-Let `f ∈ ℂ[X]` have degree `d` and let `F(x, y) = y ^ d f(x / y)` be its homogenization of
-degree `d`. If `α` is a root of `f`, then `F` is small at points `(x, y)` close to the line
-`x = α y`: writing `f = a ∏ (X - αᵢ)` with `α₁ = α`, every other factor of
-`F(x, y) = a ∏ (x - αᵢ y)` is at most `2 max(1, |αᵢ|) max(|x|, |y|)`, which gives
-`|F(x, y)| ≤ 2 ^ (d - 1) M(f) max(|x|, |y|) ^ (d - 1) |x - α y|`, where `M(f)` is the Mahler
-measure. Dividing by `y` turns this into a bound by the distance `|x / y - α|`.
+Let $`f \in \mathbb{C}[X]` have degree $`d` and let $`F(x, y) = y^d f(x / y)` be its homogenization
+of degree $`d`. If $`\alpha` is a root of $`f`, then $`F` is small at points $`(x, y)` close to the
+line $`x = \alpha y`: writing $`f = a \prod_i (X - \alpha_i)` with $`\alpha_1 = \alpha`, every other
+factor of $`F(x, y) = a \prod_i (x - \alpha_i y)` is at most
+$`2 \max(1, |\alpha_i|) \max(|x|, |y|)`, which gives
+$`|F(x, y)| \le 2^{d - 1} M(f) \max(|x|, |y|)^{d - 1} |x - \alpha y|`, where $`M(f)` is the Mahler
+measure. Dividing by $`y` turns this into a bound by the distance $`|x / y - \alpha|`.
 
-Applied to a polynomial with integer coefficients at an integer point where `F` does not vanish,
-the left-hand side is at least `1`; this is Liouville's inequality.
+Applied to a polynomial with integer coefficients at an integer point where $`F` does not vanish,
+the left-hand side is at least $`1`; this is Liouville's inequality.
 
-The file starts with two basic evaluations of the Mahler measure, of a power and of `X`, and
+The file starts with two basic evaluations of the Mahler measure, of a power and of $`X`, and
 with the lower bound of the logarithmic Mahler measure by the leading coefficient.
 
 ## Main results
 
-* `Polynomial.mahlerMeasure_pow`: `M(p ^ n) = M(p) ^ n`.
-* `Polynomial.mahlerMeasure_X`: `M(X) = 1`.
-* `Polynomial.log_norm_leadingCoeff_le_logMahlerMeasure`: `log ‖a‖ ≤ m(p)`, with `a` the leading
-  coefficient of `p` and `m(p)` the logarithmic Mahler measure.
-* `Polynomial.norm_eval_homogenize_le_mahlerMeasure_mul`:
-  `‖F(x)‖ ≤ 2 ^ (d - 1) M(f) ‖x‖ ^ (d - 1) ‖x 0 - α x 1‖` for every `x : Fin 2 → ℂ`.
-* `Polynomial.norm_eval_homogenize_le_mahlerMeasure_mul_norm_div_sub`:
-  `‖F(x)‖ ≤ 2 ^ (d - 1) M(f) ‖x‖ ^ d ‖x 0 / x 1 - α‖` when `x 1 ≠ 0`.
-* `Polynomial.mahlerMeasure_eq_norm_coeff_zero_of_one_le_norm`: if every complex root of `p`
-  has absolute value at least `1`, the Mahler measure of `p` is `‖p.coeff 0‖`.
+* {forward}`Polynomial.mahlerMeasure_pow`: $`M(p^n) = M(p)^n`.
+* {forward}`Polynomial.mahlerMeasure_X`: $`M(X) = 1`.
+* {forward}`Polynomial.log_norm_leadingCoeff_le_logMahlerMeasure`: $`\log \|a\| \le m(p)`, with $`a`
+  the leading coefficient of $`p` and $`m(p)` the logarithmic Mahler measure.
+* {forward}`Polynomial.norm_eval_homogenize_le_mahlerMeasure_mul`:
+  $`\|F(x)\| \le 2^{d - 1} M(f) \|x\|^{d - 1} \|x 0 - \alpha x 1\|` for every
+  $`x : \operatorname{Fin}(2) \to \mathbb{C}`.
+* {forward}`Polynomial.norm_eval_homogenize_le_mahlerMeasure_mul_norm_div_sub`:
+  $`\|F(x)\| \le 2^{d - 1} M(f) \|x\|^d \|x 0 / x 1 - \alpha\|` when $`x 1 \ne 0`.
+* {forward}`Polynomial.mahlerMeasure_eq_norm_coeff_zero_of_one_le_norm`: if every complex root of
+  $`p` has absolute value at least $`1`, the Mahler measure of $`p` is
+  $`\|\operatorname{coeff}(p, 0)\|`.
 
-Here `‖x‖ = max ‖x 0‖ ‖x 1‖` is the sup norm on `Fin 2 → ℂ`.
+Here $`\|x\| = \max \|x 0\| \|x 1\|` is the sup norm on {lean}`Fin 2 → ℂ`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, proof of Theorem 6.1.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, proof of Theorem 6.1.
 -/
 
 public section
@@ -54,14 +60,14 @@ namespace Polynomial
 theorem mahlerMeasure_pow (p : ℂ[X]) (n : ℕ) : (p ^ n).mahlerMeasure = p.mahlerMeasure ^ n := by
   simpa using prod_mahlerMeasure_eq_mahlerMeasure_prod (Multiset.replicate n p)
 
-/-- The Mahler measure of `X` is `1`. -/
+/-- The Mahler measure of {name}`X` is $`1`. -/
 @[simp]
 theorem mahlerMeasure_X : (X : ℂ[X]).mahlerMeasure = 1 := by
   simpa using mahlerMeasure_X_sub_C 0
 
-/-- The logarithm of the norm of the leading coefficient is at most the logarithmic Mahler
-measure, by Jensen's formula; this is the logarithmic form of `leadingCoeff_le_mahlerMeasure`, and
-it also holds for `p = 0`, where both sides are `0`. -/
+/-- The logarithm of the norm of the leading coefficient is at most the logarithmic Mahler measure,
+by Jensen's formula; this is the logarithmic form of {name}`leadingCoeff_le_mahlerMeasure`, and it
+also holds for $`p = 0`, where both sides are $`0`. -/
 theorem log_norm_leadingCoeff_le_logMahlerMeasure (p : ℂ[X]) :
     Real.log ‖p.leadingCoeff‖ ≤ p.logMahlerMeasure := by
   rw [logMahlerMeasure_eq_log_leadingCoeff_add_sum_log_roots]
@@ -69,9 +75,10 @@ theorem log_norm_leadingCoeff_le_logMahlerMeasure (p : ℂ[X]) :
   obtain ⟨a, -, rfl⟩ := Multiset.mem_map.mp hx
   exact Real.posLog_nonneg
 
-/-- If `α` is a root of `f ∈ ℂ[X]` of degree `d`, the homogenization `F` of `f` in degree `d`
-satisfies `‖F(x)‖ ≤ 2 ^ (d - 1) M(f) ‖x‖ ^ (d - 1) ‖x 0 - α x 1‖` at every point
-`x : Fin 2 → ℂ`, where `M(f)` is the Mahler measure and `‖x‖` the sup norm. -/
+/-- If {lean}`α` is a root of $`f \in \mathbb{C}[X]` of degree $`d`, the homogenization $`F` of
+{lean}`f` in degree $`d` satisfies $`\|F(x)\| \le 2^{d - 1} M(f) \|x\|^{d - 1} \|x 0 - \alpha x 1\|`
+at every point {lean}`x : Fin 2 → ℂ`, where $`M(f)` is the Mahler measure and $`\|x\|` the sup norm.
+-/
 theorem norm_eval_homogenize_le_mahlerMeasure_mul (f : ℂ[X]) {α : ℂ} (hα : f.IsRoot α)
     (x : Fin 2 → ℂ) :
     ‖MvPolynomial.eval x (f.homogenize f.natDegree)‖ ≤
@@ -116,9 +123,10 @@ theorem norm_eval_homogenize_le_mahlerMeasure_mul (f : ℂ[X]) {α : ℂ} (hα :
         exact (hprod s).trans (by gcongr; exact le_mul_of_one_le_left hP (le_max_left _ _))
     _ = _ := by ring
 
-/-- If `α` is a root of `f ∈ ℂ[X]` of degree `d`, the homogenization `F` of `f` in degree `d`
-satisfies `‖F(x)‖ ≤ 2 ^ (d - 1) M(f) ‖x‖ ^ d ‖x 0 / x 1 - α‖` at every point `x : Fin 2 → ℂ`
-with `x 1 ≠ 0`, where `M(f)` is the Mahler measure and `‖x‖` the sup norm. -/
+/-- If {lean}`α` is a root of $`f \in \mathbb{C}[X]` of degree $`d`, the homogenization $`F` of
+{lean}`f` in degree $`d` satisfies $`\|F(x)\| \le 2^{d - 1} M(f) \|x\|^d \|x 0 / x 1 - \alpha\|` at
+every point {lean}`x : Fin 2 → ℂ` with {lean}`x 1 ≠ 0`, where $`M(f)` is the Mahler measure and
+$`\|x\|` the sup norm. -/
 theorem norm_eval_homogenize_le_mahlerMeasure_mul_norm_div_sub (f : ℂ[X]) {α : ℂ}
     (hα : f.IsRoot α) {x : Fin 2 → ℂ} (hx : x 1 ≠ 0) :
     ‖MvPolynomial.eval x (f.homogenize f.natDegree)‖ ≤
@@ -136,8 +144,8 @@ theorem norm_eval_homogenize_le_mahlerMeasure_mul_norm_div_sub (f : ℂ[X]) {α 
         gcongr; exact norm_le_pi_norm x 1
     _ = _ := by rw [hn, Nat.add_sub_cancel, pow_succ]; ring
 
-/-- If every complex root of `p` has absolute value at least `1`, the Mahler measure of `p` is
-the absolute value of its constant coefficient. -/
+/-- If every complex root of {lean}`p` has absolute value at least $`1`, the Mahler measure of
+{lean}`p` is the absolute value of its constant coefficient. -/
 theorem mahlerMeasure_eq_norm_coeff_zero_of_one_le_norm {p : ℂ[X]}
     (hp : ∀ z ∈ p.roots, 1 ≤ ‖z‖) : p.mahlerMeasure = ‖p.coeff 0‖ := by
   have hprod : (p.roots.map fun a ↦ max 1 ‖a‖) = p.roots.map fun a ↦ ‖a‖ :=

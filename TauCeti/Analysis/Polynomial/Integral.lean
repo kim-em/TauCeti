@@ -14,40 +14,50 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.LinearAlgebra.Lagrange
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of real polynomials
 
-The integral of a real polynomial `p` over an interval `[a, b]` is computed termwise from its
-coefficients: `∫ x in a..b, p.eval x = ∑ᵢ pᵢ (b ^ (i + 1) - a ^ (i + 1)) / (i + 1)`.
+The integral of a real polynomial $`p` over an interval $`[a, b]` is computed termwise from its
+coefficients: $`\int_a^b p(x)\,dx = \sum_i p_i (b^{i+1} - a^{i+1}) / (i + 1)`.
 
-It is also computed from the values of `p` at nodes `v i`, `i ∈ s`, distinct on `s`, when
-`deg p < #s`: since `p` is its own Lagrange interpolant, its integral is
-`∑ i ∈ s, p (v i) ∫ x in a..b, ℓᵢ x`, with `ℓᵢ` the Lagrange basis polynomials. This is the
-exactness of interpolatory quadrature rules on polynomials of degree `< #s`.
+It is also computed from the values of $`p` at nodes $`v(i)`, $`i \in s`, distinct on $`s`, when
+$`\deg p < \#s`: since $`p` is its own Lagrange interpolant, its integral is
+$`\sum_{i \in s} p(v(i)) \int_a^b \ell_i(x)\,dx`, with $`\mathcal{l}_i` the Lagrange basis
+polynomials. This is the exactness of interpolatory quadrature rules on polynomials of degree
+$`< \#s`.
 
 ## Main results
 
-* `Polynomial.integral_eval_eq_sum`: the integral of `p.eval` in terms of the coefficients of `p`.
-* `Polynomial.intervalIntegralMulEval`: the linear pairing of a polynomial with an
+* {forward}`Polynomial.integral_eval_eq_sum`: the integral of $`x \mapsto p(x)` in terms of the
+  coefficients of $`p`.
+* {forward}`Polynomial.intervalIntegralMulEval`: the linear pairing of a polynomial with an
   interval-integrable function.
-* `Polynomial.integral_mul_eval_eq_zero_of_moments`: vanishing monomial moments imply
+* {forward}`Polynomial.integral_mul_eval_eq_zero_of_moments`: vanishing monomial moments imply
   vanishing pairings with degree-bounded polynomials.
-* `Polynomial.sum_mul_eval_eq_integral_eval`: a quadrature rule for a locally finite measure that
-  is exact on the monomials of degree `< n` is exact on every polynomial of degree `< n`.
-* `Polynomial.integral_eval_mul_eval_derivative`: the integral of a polynomial times its derivative.
-* `Polynomial.integral_eval_pos`: a nonzero polynomial that is nonnegative on `[a, b]`, `a < b`,
-  has positive integral over `[a, b]`.
-* `Lagrange.integral_eval_eq_sum_mul_integral_basis`: the integral of `p.eval` in terms of the
-  values of `p` at the nodes and the integrals of the Lagrange basis polynomials.
-* `Lagrange.sum_eval_derivative_mul_integral_basis`: if `deg p' < #s`, the rule applied to `p'`
-  gives `p b - p a`.
-* `Lagrange.sum_pow_card_mul_integral_basis`: the rule applied to `x ^ #s` gives
-  `∫ x in a..b, x ^ #s - ∫ x in a..b, ω x`, where `ω = Lagrange.nodal s v` is the node polynomial.
+* {forward}`Polynomial.sum_mul_eval_eq_integral_eval`: a quadrature rule for a locally finite
+  measure that is exact on the monomials of degree $`< n` is exact on every polynomial of degree
+  $`< n`.
+* {forward}`Polynomial.integral_eval_mul_eval_derivative`: the integral of a polynomial times its
+  derivative.
+* {forward}`Polynomial.integral_eval_pos`: a nonzero polynomial that is nonnegative on $`[a, b]`,
+  $`a < b`, has positive integral over $`[a, b]`.
+* {forward}`Lagrange.integral_eval_eq_sum_mul_integral_basis`: the integral of $`x \mapsto p(x)` in
+  terms of the values of $`p` at the nodes and the integrals of the Lagrange basis polynomials.
+* {forward}`Lagrange.sum_eval_derivative_mul_integral_basis`: if $`\deg p' < \#s`, the rule applied
+  to $`p'` gives $`p(b) - p(a)`.
+* {forward}`Lagrange.sum_pow_card_mul_integral_basis`: the rule applied to $`x^{\#s}` gives
+  $`\int_a^b x^{\#s}\,dx - \int_a^b \omega(x)\,dx`, where $`\omega`, given by {name}`Lagrange.nodal`
+  applied to $`s` and $`v`, is the node polynomial.
 
-The identity `Polynomial.integral_eval_mul_eval_derivative` is adapted from
-`integral_eval_mul_derivative` in `NASC/TimeDependentGalerkin/DiscontinuousTime.lean` of
-`https://github.com/bjbraams/lean-NASC`.
+The identity {forward}`Polynomial.integral_eval_mul_eval_derivative` is adapted from the
+corresponding lemma of the source in the file NASC/TimeDependentGalerkin/DiscontinuousTime.lean of
+[https://github.com/bjbraams/lean-NASC][leanNASC].
+
+[leanNASC]: https://github.com/bjbraams/lean-NASC
 -/
 
 public section
@@ -56,7 +66,7 @@ open Finset
 
 namespace Polynomial
 
-/-- The integral of a real polynomial over `[a, b]`, in terms of its coefficients. -/
+/-- The integral of a real polynomial over $`[a, b]`, in terms of its coefficients. -/
 theorem integral_eval_eq_sum (p : ℝ[X]) (a b : ℝ) :
     ∫ x in a..b, p.eval x =
       ∑ i ∈ range (p.natDegree + 1), p.coeff i * ((b ^ (i + 1) - a ^ (i + 1)) / (i + 1)) := by
@@ -66,7 +76,7 @@ theorem integral_eval_eq_sum (p : ℝ[X]) (a b : ℝ) :
   exact sum_congr rfl fun i _ ↦ by rw [intervalIntegral.integral_const_mul, integral_pow]
 
 open MeasureTheory in
-/-- Pairing a real polynomial with an interval-integrable function on `[a,b]` by integration. -/
+/-- Pairing a real polynomial with an interval-integrable function on $`[a,b]` by integration. -/
 noncomputable def intervalIntegralMulEval {a b : ℝ} {μ : Measure ℝ} {u : ℝ → ℝ}
     (hu : IntervalIntegrable u μ a b) : ℝ[X] →ₗ[ℝ] ℝ where
   toFun p := ∫ t in a..b, u t * p.eval t ∂μ
@@ -98,9 +108,9 @@ theorem integral_mul_eval_eq_zero_of_moments {m : ℕ} {a b : ℝ} {μ : Measure
   simpa using hzero p hp
 
 open MeasureTheory in
-/-- A quadrature rule with nodes `v i` and weights `w i`, `i ∈ s`, that integrates the monomials
-`x ^ q`, `q < n`, exactly over `[a, b]` for a locally finite measure `μ` integrates every real
-polynomial of degree less than `n` exactly. The nodes may coincide. -/
+/-- A quadrature rule with nodes $`v(i)` and weights $`w(i)`, $`i \in s`, that integrates the
+monomials $`x^q`, $`q < n`, exactly over $`[a, b]` for a locally finite measure {lean}`μ` integrates
+every real polynomial of degree less than {lean}`n` exactly. The nodes may coincide. -/
 theorem sum_mul_eval_eq_integral_eval {ι : Type*} {s : Finset ι} {w v : ι → ℝ} {a b : ℝ} {n : ℕ}
     {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]
     (h : ∀ q < n, ∑ i ∈ s, w i * v i ^ q = ∫ x in a..b, x ^ q ∂μ) {p : ℝ[X]}
@@ -111,7 +121,7 @@ theorem sum_mul_eval_eq_integral_eval {ι : Type*} {s : Finset ι} {w v : ι →
     (fun q hq ↦ by simp [h q hq]) p (mem_degreeLT.2 hp)
   simpa [sub_eq_zero] using hzero
 
-/-- `∫ₐᵇ W W' = (W(b)² - W(a)²) / 2` for a real polynomial `W`. -/
+/-- $`\int_a^b W W' = (W(b)^2 - W(a)^2) / 2` for a real polynomial {lean}`W`. -/
 theorem integral_eval_mul_eval_derivative (W : ℝ[X]) (a b : ℝ) :
     ∫ t in a..b, W.eval t * W.derivative.eval t = (W.eval b ^ 2 - W.eval a ^ 2) / 2 := by
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t ↦ W.eval t ^ 2 / 2)
@@ -120,8 +130,8 @@ theorem integral_eval_mul_eval_derivative (W : ℝ[X]) (a b : ℝ) :
   ring
 
 open MeasureTheory in
-/-- A nonzero real polynomial that is nonnegative on `[a, b]`, with `a < b`, has positive integral
-over `[a, b]`, since it vanishes at only finitely many points. -/
+/-- A nonzero real polynomial that is nonnegative on $`[a, b]`, with $`a < b`, has positive integral
+over $`[a, b]`, since it vanishes at only finitely many points. -/
 theorem integral_eval_pos {p : ℝ[X]} (hp : p ≠ 0) {a b : ℝ} (hab : a < b)
     (hnn : ∀ x ∈ Set.Icc a b, 0 ≤ p.eval x) : 0 < ∫ x in a..b, p.eval x := by
   rw [intervalIntegral.integral_pos_iff_support_of_nonneg_ae' ?_
@@ -141,9 +151,10 @@ open Polynomial
 
 variable {ι : Type*} [DecidableEq ι] {s : Finset ι} {v : ι → ℝ}
 
-/-- Interpolatory quadrature is exact on polynomials of degree `< #s`: for nodes `v` distinct on
-`s`, the integral of such a real polynomial `p` over `[a, b]` is the sum over the nodes of
-`p (v i)` times the integral of the Lagrange basis polynomial `ℓᵢ` over `[a, b]`. -/
+/-- Interpolatory quadrature is exact on polynomials of degree $`< \#s`: for nodes {lean}`v`
+distinct on {lean}`s`, the integral of such a real polynomial {lean}`p` over $`[a, b]` is the sum
+over the nodes of $`p(v(i))` times the integral of the Lagrange basis polynomial $`\mathcal{l}_i`
+over $`[a, b]`. -/
 theorem integral_eval_eq_sum_mul_integral_basis (hvs : Set.InjOn v s) {p : ℝ[X]}
     (hp : p.degree < #s) (a b : ℝ) :
     ∫ x in a..b, p.eval x = ∑ i ∈ s, p.eval (v i) * ∫ x in a..b, (Lagrange.basis s v i).eval x := by
@@ -154,9 +165,9 @@ theorem integral_eval_eq_sum_mul_integral_basis (hvs : Set.InjOn v s) {p : ℝ[X
   simp_rw [intervalIntegral.integral_const_mul]
 
 
-/-- If the derivative of a real polynomial `p` has degree `< #s`, the interpolatory quadrature
-rule of the nodes `v i`, `i ∈ s`, distinct on `s`, applied to `p'` over `[a, b]` gives
-`p b - p a`. -/
+/-- If the derivative of a real polynomial {lean}`p` has degree $`< \#s`, the interpolatory
+quadrature rule of the nodes $`v(i)`, $`i \in s`, distinct on {lean}`s`, applied to $`p'` over
+$`[a, b]` gives $`p(b) - p(a)`. -/
 theorem sum_eval_derivative_mul_integral_basis (hvs : Set.InjOn v s) {p : ℝ[X]}
     (hp : (derivative p).degree < #s) (a b : ℝ) :
     ∑ i ∈ s, (derivative p).eval (v i) * ∫ x in a..b, (Lagrange.basis s v i).eval x =
@@ -165,9 +176,9 @@ theorem sum_eval_derivative_mul_integral_basis (hvs : Set.InjOn v s) {p : ℝ[X]
     intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ ↦ Polynomial.hasDerivAt p x)
       ((Polynomial.continuous _).intervalIntegrable _ _)]
 
-/-- The interpolatory quadrature rule of the nodes `v i`, `i ∈ s`, distinct on `s`, applied to
-`x ^ #s` over `[a, b]`, gives the integral of `x ^ #s` minus the integral of the node polynomial
-`Lagrange.nodal s v`. -/
+/-- The interpolatory quadrature rule of the nodes $`v(i)`, $`i \in s`, distinct on {lean}`s`,
+applied to $`x^{\#s}` over $`[a, b]`, gives the integral of $`x^{\#s}` minus the integral of the
+node polynomial {lean}`Lagrange.nodal s v`. -/
 theorem sum_pow_card_mul_integral_basis (hvs : Set.InjOn v s) (a b : ℝ) :
     ∑ i ∈ s, v i ^ #s * ∫ x in a..b, (Lagrange.basis s v i).eval x =
       (∫ x in a..b, x ^ #s) - ∫ x in a..b, (nodal s v).eval x := by

@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Polynomial.Puiseux.RealRoots
 import Mathlib.Analysis.Convex.Contractible
 import TauCeti.Analysis.Polynomial.RealRoots.Reciprocal
 import TauCeti.RingTheory.Polynomial.Resultant.RootCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramified splittings and real roots from constant discriminant order
@@ -26,30 +29,30 @@ give complex roots, even when the central fiber has multiple roots. Selecting th
 gives a local strictly ordered analytic enumeration of the real roots of the fibers, with constant
 positive multiplicities.
 
-The real root enumeration does not need monicity: it holds whenever the central fiber is
-nonzero and the fibers have constant degree, even if the formal leading coefficient vanishes.
-Translate the root coordinate to a nonroot `τ` of the central fiber and reverse at the formal
-degree. The leading coefficient becomes the value at `τ`, which is nonzero near the center.
-The integral normalization is then a monic polynomial over the same coefficient ring, and its
-discriminant differs from the original one by a power of that value
-(`Polynomial.discr_integralNormalization_reverse_comp_X_add_C`), so it has the same ambient order.
-The monic case applies to it, and undoing normalization, reversal and translation recovers the
-roots of the original fibers. None of these results assert constancy of the ambient order of the
+The real root enumeration does not need monicity: it holds whenever the central fiber is nonzero and
+the fibers have constant degree, even if the formal leading coefficient vanishes. Translate the root
+coordinate to a nonroot $`\tau` of the central fiber and reverse at the formal degree. The leading
+coefficient becomes the value at $`\tau`, which is nonzero near the center. The integral
+normalization is then a monic polynomial over the same coefficient ring, and its discriminant
+differs from the original one by a power of that value
+({name}`Polynomial.discr_integralNormalization_reverse_comp_X_add_C`), so it has the same ambient
+order. The monic case applies to it, and undoing normalization, reversal and translation recovers
+the roots of the original fibers. None of these results assert constancy of the ambient order of the
 original polynomial on the root sections.
 
 ## Main results
 
-* `Polynomial.exists_analyticAt_prod_X_sub_C_of_orderAt_discr_eq`: a monic family splits into
-  analytic factors after a ramified transverse substitution, in every direction of an open dense
-  set.
-* `Polynomial.exists_analyticOnNhd_ordered_roots_of_orderAt_discr_eq`: the real roots of a
+* {forward}`Polynomial.exists_analyticAt_prod_X_sub_C_of_orderAt_discr_eq`: a monic family splits
+  into analytic factors after a ramified transverse substitution, in every direction of an open
+  dense set.
+* {forward}`Polynomial.exists_analyticOnNhd_ordered_roots_of_orderAt_discr_eq`: the real roots of a
   family with nonzero central fiber and constant fiber degree have a local ordered analytic
   enumeration with constant multiplicities.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998).
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998).
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), Section 4.
 -/
@@ -177,14 +180,15 @@ private theorem exists_analyticOnNhd_ordered_roots_of_monic_of_orderAt_discr_eq
   exact exists_analyticOnNhd_ordered_real_roots_on_hyperplane hr
     (hsplit.mono fun _ hz ↦ hz.1) hu hu0 (hsplit.mono fun _ hz ↦ hz.2) hψ hP
 
-/-- **Local analytic roots from constant discriminant order.** Let `p` be a polynomial whose
-coefficients are real polynomials, specialized along a real analytic parametrization `φ`. If the
-fiber at `a` is nonzero, the fibers near `a` have constant degree, and the formal discriminant of
-`p` has constant finite ambient order near `a`, then the real roots of the fibers near `a` have a
-strictly ordered analytic enumeration with constant positive multiplicities.
+/-- *Local analytic roots from constant discriminant order.* Let {lean}`p` be a polynomial whose
+coefficients are real polynomials, specialized along a real analytic parametrization {lean}`φ`. If
+the fiber at {lean}`a` is nonzero, the fibers near {lean}`a` have constant degree, and the formal
+discriminant of {lean}`p` has constant finite ambient order near {lean}`a`, then the real roots of
+the fibers near {lean}`a` have a strictly ordered analytic enumeration with constant positive
+multiplicities.
 
-The formal leading coefficient of `p` may vanish at `a`, so the degree of the fibers can be
-smaller than the formal degree at which the discriminant is taken. -/
+The formal leading coefficient of {lean}`p` may vanish at {lean}`a`, so the degree of the fibers can
+be smaller than the formal degree at which the discriminant is taken. -/
 theorem _root_.Polynomial.exists_analyticOnNhd_ordered_roots_of_orderAt_discr_eq
     (p : Polynomial (MvPolynomial σ ℝ)) {φ : (ι → ℝ) → σ → ℝ} {a : ι → ℝ} {d m : ℕ}
     (hφ : AnalyticAt ℝ φ a) (hp : p.map (MvPolynomial.eval₂Hom (RingHom.id ℝ) (φ a)) ≠ 0)

@@ -7,39 +7,43 @@ module
 
 public import TauCeti.Analysis.Polynomial.Coleman.Entire
 public import TauCeti.RingTheory.PowerSeries.Entire.Resultant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coleman's transform detects coprime polynomial factors of entire series
 
-Let `R` be a complete ultrametric normed commutative ring with `‖1‖ = 1`, let `Q` be a polynomial
-whose leading coefficient has an inverse `c`, and let `Q* = Q.reverse` be its reversal. The
-polynomial `B = 1 - c Q*` vanishes at `0` and sends every inverse root of `Q` to `1`. For an entire
-series `F` with `F(0) = 1`, the value at `T = 1` of Coleman's transform `D(B, F)` is the entire
-resultant of the monic polynomial `c Q` and `F`
-(`Polynomial.evalAt_one_colemanDSeries_one_sub_C_mul_reverse`). If `c Q = ∏ (T - rᵢ)` and
-`F = ∏ (1 - βⱼ T)`, both sides are `∏ᵢ ∏ⱼ (1 - rᵢ βⱼ)`. Consequently that value is a unit exactly
-when `Q` and `F` are coprime in the ring of entire series
-(`Polynomial.isUnit_evalAt_one_colemanDSeries_one_sub_C_mul_reverse_iff`).
+Let $`R` be a complete ultrametric normed commutative ring with $`\|1\| = 1`, let $`Q` be a
+polynomial whose leading coefficient has an inverse $`c`, and let $`Q^* = \operatorname{reverse}(Q)`
+be its reversal. The polynomial $`B = 1 - c Q^*` vanishes at $`0` and sends every inverse root of
+$`Q` to $`1`. For an entire series $`F` with $`F(0) = 1`, the value at $`T = 1` of Coleman's
+transform $`D(B, F)` is the entire resultant of the monic polynomial $`c Q` and $`F`
+({forward}`Polynomial.evalAt_one_colemanDSeries_one_sub_C_mul_reverse`). If $`c Q = \prod (T - r_i)`
+and $`F = \prod (1 - \beta_j T)`, both sides are $`\prod_i \prod_j (1 - r_i \beta_j)`. Consequently
+that value is a unit exactly when $`Q` and $`F` are coprime in the ring of entire series
+({forward}`Polynomial.isUnit_evalAt_one_colemanDSeries_one_sub_C_mul_reverse_iff`).
 
-For a polynomial `F` this is `Polynomial.eval_one_colemanDBounded_one_sub_C_mul_reflect`. The
-entire case follows by passing to the limit along the truncations of `F`. On the one side, the
-finite transforms of the truncations converge to `D(B, F)` in the Gauss norm at radius one, which
-controls evaluation at `1`. On the other, the remainders of the truncations modulo `c Q` converge
-coefficientwise to that of `F` (`Polynomial.tendsto_entireResultant_trunc`).
+For a polynomial $`F` this is {name}`Polynomial.eval_one_colemanDBounded_one_sub_C_mul_reflect`. The
+entire case follows by passing to the limit along the truncations of $`F`. On the one side, the
+finite transforms of the truncations converge to $`D(B, F)` in the Gauss norm at radius one, which
+controls evaluation at $`1`. On the other, the remainders of the truncations modulo $`c Q` converge
+coefficientwise to that of $`F` ({name}`Polynomial.tendsto_entireResultant_trunc`).
 
-Applied to the Fredholm determinant `F = det (1 - T u)` of a compact operator, `D(B, F)` is the
-Fredholm determinant of `B(u)`. This turns coprimality of a polynomial factor of `F` into
-invertibility of `Q*(u)`.
+Applied to the Fredholm determinant $`F = \det(1 - T(u))` of a compact operator, $`D(B, F)` is the
+Fredholm determinant of $`B(u)`. This turns coprimality of a polynomial factor of $`F` into
+invertibility of $`Q\cdot(u)`.
 
 ## Main results
 
-* `Polynomial.evalAt_one_colemanDSeries_one_sub_C_mul_reverse`: `D(1 - c Q*, F)(1) = Res(c Q, F)`.
-* `Polynomial.isUnit_evalAt_one_colemanDSeries_one_sub_C_mul_reverse_iff`: that value is a unit
-  exactly when `Q` and `F` are coprime entire series.
+* {forward}`Polynomial.evalAt_one_colemanDSeries_one_sub_C_mul_reverse`:
+  $`D(1 - c Q^*, F)(1) = \operatorname{Res}(c Q, F)`.
+* {forward}`Polynomial.isUnit_evalAt_one_colemanDSeries_one_sub_C_mul_reverse_iff`: that value is a
+  unit exactly when $`Q` and $`F` are coprime entire series.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A4.
 -/
 
@@ -55,9 +59,9 @@ namespace Polynomial
 variable {R : Type*} [NormedCommRing R] [CompleteSpace R] [NormOneClass R] [IsUltrametricDist R]
   {Q : R[X]} {c : R} {F : R⟦X⟧}
 
-/-- Let `c` invert the leading coefficient of `Q` and let `F` be an entire series with
-`F(0) = 1`. Along `B = 1 - c Q*`, the value at `T = 1` of Coleman's transform of `F` is the entire
-resultant of the monic polynomial `c Q` and `F`. -/
+/-- Let {lean}`c` invert the leading coefficient of {lean}`Q` and let {lean}`F` be an entire series
+with $`F(0) = 1`. Along $`B = 1 - c Q^*`, the value at $`T = 1` of Coleman's transform of {lean}`F`
+is the entire resultant of the monic polynomial $`c Q` and {lean}`F`. -/
 theorem evalAt_one_colemanDSeries_one_sub_C_mul_reverse (hc : c * Q.leadingCoeff = 1)
     (hF : F.IsEntire) (hF₀ : PowerSeries.constantCoeff F = 1) :
     ((1 - C c * Q.reverse).colemanDSeries F).evalAt (1 : R) = entireResultant (C c * Q) F := by
@@ -103,10 +107,10 @@ theorem evalAt_one_colemanDSeries_one_sub_C_mul_reverse (hc : c * Q.leadingCoeff
   exact tendsto_nhds_unique hL (((tendsto_entireResultant_trunc hq hF).comp
     (tendsto_add_atTop_nat 1)).congr fun N ↦ (hD N).symm)
 
-/-- **Coleman's transform detects coprime factors.** Let `c` invert the leading coefficient of `Q`
-and let `F` be an entire series with `F(0) = 1`. Along `B = 1 - c Q*`, the value at `T = 1` of
-Coleman's transform of `F` is a unit exactly when `Q` and `F` are coprime in the ring of entire
-series. -/
+/-- *Coleman's transform detects coprime factors.* Let {lean}`c` invert the leading coefficient of
+{lean}`Q` and let {lean}`F` be an entire series with $`F(0) = 1`. Along $`B = 1 - c Q^*`, the value
+at $`T = 1` of Coleman's transform of {lean}`F` is a unit exactly when {lean}`Q` and {lean}`F` are
+coprime in the ring of entire series. -/
 theorem isUnit_evalAt_one_colemanDSeries_one_sub_C_mul_reverse_iff (hc : c * Q.leadingCoeff = 1)
     (hF : F.IsEntire) (hF₀ : PowerSeries.constantCoeff F = 1) :
     IsUnit (((1 - C c * Q.reverse).colemanDSeries F).evalAt (1 : R)) ↔

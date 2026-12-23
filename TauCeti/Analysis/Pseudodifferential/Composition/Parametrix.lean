@@ -9,115 +9,128 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.Associativity
 public import TauCeti.Analysis.Pseudodifferential.Composition.Uniform.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Elliptic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Elliptic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametrix symbols of elliptic symbols
 
-Let `a` be a symbol of order `m` with values in `V →L[ℂ] W`. A *left parametrix symbol* of `a` is
-a symbol `b` of order `-m` whose formal composition with `a` is the identity,
+Let $`a` be a symbol of order $`m` with values in continuous $`\mathbb{C}`-linear maps from $`V` to
+$`W`. A _left parametrix symbol_ of $`a` is a symbol $`b` of order $`-m` whose formal composition
+with $`a` is the identity,
 
-`1 ∼ ∑ₖ sharpTerm b a k`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`,
 
-and a *right parametrix symbol* is one with `1 ∼ ∑ₖ sharpTerm a b k`, both in the sense of
-asymptotic sums (`TauCeti.Symbol.IsAsymptoticSum`). These are the symbols from which parametrices
-of `Op(a)` are built: the composition expansion
-(`TauCeti.Symbol.sharp_eq_sum_sharpTerm_add_sharpRemainder`) identifies `sharpTerm` with the terms
-of the symbol of a composition of quantizations.
+and a _right parametrix symbol_ is one with $`1 \sim \sum_k \operatorname{sharpTerm}(a, b, k)`, both
+in the sense of asymptotic sums ({name}`TauCeti.Symbol.IsAsymptoticSum`). These are the symbols from
+which parametrices of $`\operatorname{Op}(a)` are built: the composition expansion
+({name}`TauCeti.Symbol.sharp_eq_sum_sharpTerm_add_sharpRemainder`) identifies
+{name}`TauCeti.Symbol.sharpTerm` with the terms of the symbol of a composition of quantizations.
 
-This file constructs them. If `b₀` is a pointwise left inverse of `a` modulo a symbol of order `-1`,
-for instance the cut-off inverse `χ(ξ / R) a(x, ξ)⁻¹` of an elliptic symbol
-(`TauCeti.Symbol.cutoffInverse`), then `a` has a left parametrix symbol, and it agrees with `b₀`
-up to a symbol of order `-m - 1` as soon as `b₀` is also a pointwise right inverse. In particular
-every symbol elliptic above some radius has a **two-sided parametrix symbol**, unique modulo
-smoothing symbols. Unlike `TauCeti.ClassicalSymbol.exists_sharpTerms_eq_left`, which solves the
-same equations for the homogeneous terms of a classical symbol, nothing here assumes `a` classical.
+This file constructs them. If $`b_0` is a pointwise left inverse of $`a` modulo a symbol of order
+$`-1`, for instance the cut-off inverse $`\chi(\xi / R) a(x, \xi)^{-1}` of an elliptic symbol
+({name}`TauCeti.Symbol.cutoffInverse`), then $`a` has a left parametrix symbol, and it agrees with
+$`b_0` up to a symbol of order $`-m - 1` as soon as $`b_0` is also a pointwise right inverse. In
+particular every symbol elliptic above some radius has a *two-sided parametrix symbol*, unique
+modulo smoothing symbols. Unlike
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parametrix")}`TauCeti.ClassicalSymbol.exists_sharpTerms_eq_left`,
+which solves the same equations for the homogeneous terms of a classical symbol, nothing here
+assumes $`a` classical.
 
-For a symbol `a` whose estimates are uniform in the position (`TauCeti.Symbol.IsUniform`) and that
-is uniformly elliptic, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` for `‖ξ‖ ≥ R` and `C`, `R` independent of
-`x` (`TauCeti.Symbol.IsUniformlyEllipticAbove`), the parametrix symbols can be chosen uniform as
-well, and the remainders `1 - ∑_{k < N} sharpTerm b a k` then have order `-N` uniformly in the
-position. These are the parametrix symbols of the calculus of symbols with estimates uniform on all
-of `ℝⁿ`, where no compact localization in the position is available.
+For a symbol $`a` whose estimates are uniform in the position ({name}`TauCeti.Symbol.IsUniform`) and
+that is uniformly elliptic, with $`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` for
+$`\|\xi\| \ge R` and $`C`, $`R` independent of $`x`
+({name}`TauCeti.Symbol.IsUniformlyEllipticAbove`), the parametrix symbols can be chosen uniform as
+well, and the remainders $`1 - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` then have order $`-N`
+uniformly in the position. These are the parametrix symbols of the calculus of symbols with
+estimates uniform on all of $`\mathbb{R}^n`, where no compact localization in the position is
+available.
 
-A symbol which is only elliptic on a set `S` of points `(x, ξ)` (`TauCeti.Symbol.IsEllipticOn`)
-has **microlocal parametrix symbols**: for every symbol `c` of order `0` vanishing outside `S`,
-there are symbols `b` of order `-m` with `c ∼ ∑ₖ sharpTerm b a k`, and others with
-`c ∼ ∑ₖ sharpTerm a b k`. For a conic cutoff `c` near a covector, these invert `Op(a)`
-microlocally there.
+A symbol which is only elliptic on a set $`S` of points $`(x, \xi)`
+({name}`TauCeti.Symbol.IsEllipticOn`) has *microlocal parametrix symbols*: for every symbol $`c` of
+order $`0` vanishing outside $`S`, there are symbols $`b` of order $`-m` with
+$`c \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, and others with
+$`c \sim \sum_k \operatorname{sharpTerm}(a, b, k)`. For a conic cutoff $`c` near a covector, these
+invert $`\operatorname{Op}(a)` microlocally there.
 
 ## Main results
 
-* `TauCeti.Symbol.exists_isAsymptoticSum_sharpTerm_left`,
-  `TauCeti.Symbol.exists_isAsymptoticSum_sharpTerm_right`: a pointwise left (right) inverse modulo
-  symbols of order `-1` gives a left (right) parametrix symbol.
-* `TauCeti.Symbol.exists_coefficient_sub_eq_of_isAsymptoticSum_sharpTerm_left`,
-  `TauCeti.Symbol.exists_coefficient_sub_eq_of_isAsymptoticSum_sharpTerm_right`: a left (right)
-  parametrix symbol agrees with a pointwise right (left) inverse up to order `-m - 1`.
-* `TauCeti.Symbol.IsEllipticAbove.exists_isAsymptoticSum_sharpTerm`: **an elliptic symbol has a
-  two-sided parametrix symbol**.
-* `TauCeti.Symbol.isAsymptoticSum_sharpTerm_left_iff`,
-  `TauCeti.Symbol.isAsymptoticSum_sharpTerm_right_iff`: the left and the right parametrix symbols
-  are exactly the symbols differing from a two-sided one by a smoothing symbol.
-* `TauCeti.Symbol.exists_isUniformAsymptoticSum_sharpTerm_left`,
-  `TauCeti.Symbol.exists_isUniformAsymptoticSum_sharpTerm_right`: for symbols whose estimates are
-  uniform in the position, the same construction stays in the uniform class, with remainders
-  `1 - ∑_{k < N} sharpTerm b a k` uniform in the position
-  (`TauCeti.Symbol.IsUniformAsymptoticSum`).
-* `TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_left`,
-  `TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_right`:
-  **a uniformly elliptic uniform symbol has uniform left and right parametrix symbols**.
-* `TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm`: **a uniformly
-  elliptic uniform symbol has a two-sided uniform parametrix symbol**.
-* `TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_left_iff`,
-  `TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_right_iff`: the uniform left and right
+* {forward}`TauCeti.Symbol.exists_isAsymptoticSum_sharpTerm_left`,
+  {forward}`TauCeti.Symbol.exists_isAsymptoticSum_sharpTerm_right`: a pointwise left (right) inverse
+  modulo symbols of order $`-1` gives a left (right) parametrix symbol.
+* {forward}`TauCeti.Symbol.exists_coefficient_sub_eq_of_isAsymptoticSum_sharpTerm_left`,
+  {forward}`TauCeti.Symbol.exists_coefficient_sub_eq_of_isAsymptoticSum_sharpTerm_right`: a left
+  (right) parametrix symbol agrees with a pointwise right (left) inverse up to order $`-m - 1`.
+* {forward}`TauCeti.Symbol.IsEllipticAbove.exists_isAsymptoticSum_sharpTerm`: *an elliptic symbol
+  has a two-sided parametrix symbol*.
+* {forward}`TauCeti.Symbol.isAsymptoticSum_sharpTerm_left_iff`,
+  {forward}`TauCeti.Symbol.isAsymptoticSum_sharpTerm_right_iff`: the left and the right parametrix
+  symbols are exactly the symbols differing from a two-sided one by a smoothing symbol.
+* {forward}`TauCeti.Symbol.exists_isUniformAsymptoticSum_sharpTerm_left`,
+  {forward}`TauCeti.Symbol.exists_isUniformAsymptoticSum_sharpTerm_right`: for symbols whose
+  estimates are uniform in the position, the same construction stays in the uniform class, with
+  remainders $`1 - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` uniform in the position
+  ({name}`TauCeti.Symbol.IsUniformAsymptoticSum`).
+* {forward}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_left`,
+  {forward}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_right`:
+  *a uniformly elliptic uniform symbol has uniform left and right parametrix symbols*.
+* {forward}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm`: *a
+  uniformly elliptic uniform symbol has a two-sided uniform parametrix symbol*.
+* {forward}`TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_left_iff`,
+  {forward}`TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_right_iff`: the uniform left and right
   parametrix symbols are exactly the uniform symbols differing from a two-sided one by a uniformly
   smoothing symbol.
-* `TauCeti.Symbol.IsUniformlyEllipticAbove.exists_quantizeUniformCLM_comp_eq_id_add`: **the
-  uniform parametrix as an operator.** For a uniformly elliptic uniform symbol `a` there is a
-  uniform symbol `b` of order `-m` with `Op(b) ∘ Op(a) = 1 + Op(r)` and `Op(a) ∘ Op(b) = 1 + Op(r')`
-  on Schwartz space, `r` and `r'` uniformly smoothing, with no compact spatial support assumed.
-* `TauCeti.ClassicalSymbol.IsElliptic.exists_isAsymptoticSum_sharpTerm_left`: **an elliptic
-  classical symbol has a left parametrix symbol**, with no radius of invertibility uniform in the
+* {forward}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_quantizeUniformCLM_comp_eq_id_add`: *the
+  uniform parametrix as an operator.* For a uniformly elliptic uniform symbol $`a` there is a
+  uniform symbol $`b` of order $`-m` with
+  $`\operatorname{Op}(b) \circ \operatorname{Op}(a) = 1 + \operatorname{Op}(r)` and
+  $`\operatorname{Op}(a) \circ \operatorname{Op}(b) = 1 + \operatorname{Op}(r')` on Schwartz space,
+  $`r` and $`r'` uniformly smoothing, with no compact spatial support assumed.
+* {forward}`TauCeti.ClassicalSymbol.IsElliptic.exists_isAsymptoticSum_sharpTerm_left`: *an elliptic
+  classical symbol has a left parametrix symbol*, with no radius of invertibility uniform in the
   position.
-* `TauCeti.Symbol.isSmoothing_sharp_sub_ofSpatial`: **the local parametrix modulo smoothing
-  symbols.** For a smooth function `ψ` of the position, `q(x, ξ) = ψ(x) b(x, ξ)` with `b` a left
-  parametrix symbol of `a`, and a symbol `p` with compact spatial support which agrees with `a`
-  near the support of `ψ`, the composition symbol `q # p` is `ψ(x)` up to a smoothing symbol.
-  `TauCeti.Symbol.isSmoothing_sharp_sub_of_isAsymptoticSum` is the same for a symbol `b` whose
-  formal composition with `a` is a symbol `c` of any order at most the sum of the orders of `b`
-  and `a`: then `q # p` is `ψ(x) c(x, ξ)` up to a smoothing symbol.
-  `TauCeti.Symbol.isSmoothing_smulLeft_sharp_sub_of_isAsymptoticSum` localizes a cutoff `χ` in the
-  right factor instead: if `c ∼ ∑ₖ sharpTerm a b k` and `χ = 1` near the support of `θ`, then
-  `θ (a # (χ b) - c)` is a smoothing symbol.
-* `TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left`,
-  `TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_right`: **microlocal left and
-  right parametrix symbols** of a symbol elliptic on a set `S`, for a target symbol of order `0`
-  vanishing outside `S`.
+* {forward}`TauCeti.Symbol.isSmoothing_sharp_sub_ofSpatial`: *the local parametrix modulo smoothing
+  symbols.* For a smooth function $`\psi` of the position, $`q(x, \xi) = \psi(x) b(x, \xi)` with
+  $`b` a left parametrix symbol of $`a`, and a symbol $`p` with compact spatial support which agrees
+  with $`a` near the support of $`\psi`, the composition symbol $`q \# p` is $`\psi(x)` up to a
+  smoothing symbol. {forward}`TauCeti.Symbol.isSmoothing_sharp_sub_of_isAsymptoticSum` is the same
+  for a symbol $`b` whose formal composition with $`a` is a symbol $`c` of any order at most the sum
+  of the orders of $`b` and $`a`: then $`q \# p` is $`\psi(x) c(x, \xi)` up to a smoothing symbol.
+  {forward}`TauCeti.Symbol.isSmoothing_smulLeft_sharp_sub_of_isAsymptoticSum` localizes a cutoff
+  $`\chi` in the right factor instead: if $`c \sim \sum_k \operatorname{sharpTerm}(a, b, k)` and
+  $`\chi = 1` near the support of $`\theta`, then $`\theta (a \# (\chi b) - c)` is a smoothing
+  symbol.
+* {forward}`TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left`,
+  {forward}`TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_right`: *microlocal left
+  and right parametrix symbols* of a symbol elliptic on a set $`S`, for a target symbol of order
+  $`0` vanishing outside $`S`.
 
 ## Proof outline
 
-Suppose `1 - ∑_{k < N} sharpTerm b a k` has order `-N`, which holds for `b = b₀` and `N = 0`. Then
-`R = 1 - ∑_{k ≤ N} sharpTerm b a k` has order `-N` as well, and the correction `d = R b₀` of order
-`-m - N` satisfies `d a = R` up to the term `R (b₀ a - 1)` of order `-N - 1`. Since the later
-terms `sharpTerm d a k`, `k ≥ 1`, have order at most `-N - 1`, the symbol `b + d` inverts `a` up to
-order `-N - 1`. Iterating gives corrections `d_N` of orders `-m - N`, and an asymptotic sum
-`b ∼ b₀ + ∑_N d_N` inverts `a` up to every order, because changing `b` by a symbol of order
-`-m - N` does not affect the first `N` terms modulo order `-N`. This is the construction of Taylor,
-Lecture I, (4.1)–(4.6). A left and a right parametrix symbol differ by a smoothing symbol
-(`TauCeti.Symbol.isSmoothing_sub_of_isAsymptoticSum_sharpTerm`), so each of them is two-sided. In
-the uniform class they differ by a uniformly smoothing symbol
-(`TauCeti.Symbol.isUniformlySmoothing_sub_of_isUniformAsymptoticSum_sharpTerm`).
+Suppose $`1 - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` has order $`-N`, which holds for
+$`b = b_0` and $`N = 0`. Then $`R = 1 - \sum_{k \le N} \operatorname{sharpTerm}(b, a, k)` has order
+$`-N` as well, and the correction $`d = R b_0` of order $`-m - N` satisfies $`d a = R` up to the
+term $`R (b_0 a - 1)` of order $`-N - 1`. Since the later terms
+$`\operatorname{sharpTerm}(d, a, k)`, $`k \ge 1`, have order at most $`-N - 1`, the symbol $`b + d`
+inverts $`a` up to order $`-N - 1`. Iterating gives corrections $`d_N` of orders $`-m - N`, and an
+asymptotic sum $`b \sim b_0 + \sum_N d_N` inverts $`a` up to every order, because changing $`b` by a
+symbol of order $`-m - N` does not affect the first $`N` terms modulo order $`-N`. This is the
+construction of Taylor, Lecture I, (4.1)–(4.6). A left and a right parametrix symbol differ by a
+smoothing symbol ({name}`TauCeti.Symbol.isSmoothing_sub_of_isAsymptoticSum_sharpTerm`), so each of
+them is two-sided. In the uniform class they differ by a uniformly smoothing symbol
+({name}`TauCeti.Symbol.isUniformlySmoothing_sub_of_isUniformAsymptoticSum_sharpTerm`).
 
-If `a` and `b₀` are uniform and `b₀ a - 1` is uniform of order `-1`, every correction `d_N` and
-every remainder is uniform, and the corrections have an asymptotic sum with uniform remainders
-(`TauCeti.Symbol.exists_isUniform_forall_of_exists_add`); for a uniformly elliptic `a` the uniform
-cut-off inverse provides `b₀`.
+If $`a` and $`b_0` are uniform and $`b_0 a - 1` is uniform of order $`-1`, every correction $`d_N`
+and every remainder is uniform, and the corrections have an asymptotic sum with uniform remainders
+({name}`TauCeti.Symbol.exists_isUniform_forall_of_exists_add`); for a uniformly elliptic $`a` the
+uniform cut-off inverse provides $`b_0`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.1)–(4.11), and §7 for microlocal parametrices.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -138,11 +151,12 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
 
 section Left
 
-/-- The correction step for left parametrix symbols with target `e`: if
-`r = e - ∑_{k < N} sharpTerm b a k` has order `-N` and the correction `d` of order `-m - N`
-satisfies `d a = (r - sharpTerm b a N) + t` pointwise, then the new remainder
-`e - ∑_{k ≤ N} sharpTerm (b + d) a k` is `-t - ∑_{k < N} sharpTerm d a (k + 1)`, which has order
-`-N - 1` when `t` has. -/
+/-- The correction step for left parametrix symbols with target {lean}`e`: if
+$`r = e - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` has order $`-N` and the correction
+{lean}`d` of order $`-m - N` satisfies $`d(a) = (r - \operatorname{sharpTerm}(b, a, N)) + t`
+pointwise, then the new remainder $`e - \sum_{k \le N} \operatorname{sharpTerm}(b + d, a, k)` is
+$`-t - \sum_{k < N} \operatorname{sharpTerm}(d, a, k + 1)`, which has order $`-N - 1` when {lean}`t`
+has. -/
 private theorem coefficient_sub_sum_sharpTerm_left_succ {μ : ℝ} {e : Symbol n V V μ}
     {a : Symbol n V W m} {N : ℕ} {b : Symbol n W V (-m)} {r : Symbol n V V (-m + m - N)}
     (hr : e.coefficient - ∑ k ∈ range N, (b.sharpTerm a k).coefficient = r.coefficient)
@@ -173,11 +187,12 @@ private theorem coefficient_sub_sum_sharpTerm_left_succ {μ : ℝ} {e : Symbol n
     e.coefficient - R.coefficient by rw [hRc]; abel]
   abel
 
-/-- The correction step for left parametrix symbols: if `r = 1 - ∑_{k < N} sharpTerm b a k` has
-order `-N` and `t` is `(r - sharpTerm b a N) (b₀ a - 1)` at order `-N - 1`, then changing `b` by
-the symbol `d = (r - sharpTerm b a N) b₀` of order `-m - N` makes the new remainder
-`1 - ∑_{k ≤ N} sharpTerm (b + d) a k` equal to `-t - ∑_{k < N} sharpTerm d a (k + 1)`, which has
-order `-N - 1`. -/
+/-- The correction step for left parametrix symbols: if
+$`r = 1 - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` has order $`-N` and {lean}`t` is
+$`(r - \operatorname{sharpTerm}(b, a, N))(b_0(a) - 1)` at order $`-N - 1`, then changing {lean}`b`
+by the symbol $`d = (r - \operatorname{sharpTerm}(b, a, N))(b_0)` of order $`-m - N` makes the new
+remainder $`1 - \sum_{k \le N} \operatorname{sharpTerm}(b + d, a, k)` equal to
+$`-t - \sum_{k < N} \operatorname{sharpTerm}(d, a, k + 1)`, which has order $`-N - 1`. -/
 private theorem exists_coefficient_sub_sum_sharpTerm_left_succ {a : Symbol n V W m}
     {b₀ : Symbol n W V (-m)} {N : ℕ} {b : Symbol n W V (-m)} {r : Symbol n V V (-m + m - N)}
     (hr : (const (.id ℂ V) : Symbol n V V 0).coefficient -
@@ -197,10 +212,11 @@ private theorem exists_coefficient_sub_sum_sharpTerm_left_succ {a : Symbol n V W
   funext p
   simp [ContinuousLinearMap.comp_sub, ContinuousLinearMap.comp_assoc]
 
-/-- **Left parametrix symbols.** If a symbol `b₀` of order `-m` is a pointwise left inverse of the
-symbol `a` of order `m` modulo symbols of order `-1`, that is `b₀(x, ξ) a(x, ξ) - 1` is a symbol of
-order `-1`, then `a` has a left parametrix symbol: a symbol `b` of order `-m` whose formal
-composition with `a` is the identity, `1 ∼ ∑ₖ sharpTerm b a k`. -/
+/-- *Left parametrix symbols.* If a symbol {lean}`b₀` of order $`-m` is a pointwise left inverse of
+the symbol {lean}`a` of order {lean}`m` modulo symbols of order $`-1`, that is
+$`b_0(x, \xi) a(x, \xi) - 1` is a symbol of order $`-1`, then {lean}`a` has a left parametrix
+symbol: a symbol $`b` of order $`-m` whose formal composition with {lean}`a` is the identity,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. -/
 theorem exists_isAsymptoticSum_sharpTerm_left {a : Symbol n V W m} {b₀ : Symbol n W V (-m)}
     (hb₀a : ∃ s : Symbol n V V (-1),
       s.coefficient = (b₀.comp a - inclusion (neg_add_cancel m).ge (const (.id ℂ V))).coefficient) :
@@ -221,10 +237,11 @@ theorem exists_isAsymptoticSum_sharpTerm_left {a : Symbol n V W m} {b₀ : Symbo
       exact ⟨d, _, hd⟩)
   exact ⟨b, isAsymptoticSum_iff.2 fun N ↦ by simpa using hb N⟩
 
-/-- **Uniform left parametrix symbols.** If a uniform symbol `b₀` of order `-m` is a pointwise left
-inverse of the uniform symbol `a` of order `m` modulo a uniform symbol of order `-1`, then `a`
-has a uniform left parametrix symbol `b`: `1 ∼ ∑ₖ sharpTerm b a k` with remainders of order `-N`
-whose estimates are uniform in the position. -/
+/-- *Uniform left parametrix symbols.* If a uniform symbol {lean}`b₀` of order $`-m` is a pointwise
+left inverse of the uniform symbol {lean}`a` of order {lean}`m` modulo a uniform symbol of order
+$`-1`, then {lean}`a` has a uniform left parametrix symbol $`b`:
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)` with remainders of order $`-N` whose estimates
+are uniform in the position. -/
 theorem exists_isUniformAsymptoticSum_sharpTerm_left {a : Symbol n V W m} (ha : a.IsUniform)
     {b₀ : Symbol n W V (-m)} (hb₀ : b₀.IsUniform)
     (hb₀a : ∃ s : Symbol n V V (-1), s.IsUniform ∧
@@ -251,10 +268,11 @@ theorem exists_isUniformAsymptoticSum_sharpTerm_left {a : Symbol n V W m} (ha : 
         fun k _ ↦ (((hR.comp hb₀).inclusion _).sharpTerm ha (k + 1)).inclusion _))
   exact ⟨b, hbu, isUniformAsymptoticSum_iff.2 fun N ↦ by simpa using hb N⟩
 
-/-- **A uniformly elliptic symbol has a uniform left parametrix symbol.** A symbol `a` of order `m`
-with estimates uniform in the position that is uniformly elliptic above some radius has a uniform
-left parametrix symbol `b` of order `-m`: `1 ∼ ∑ₖ sharpTerm b a k` with remainders whose estimates
-are uniform in the position. -/
+/-- *A uniformly elliptic symbol has a uniform left parametrix symbol.* A symbol {lean}`a` of order
+{lean}`m` with estimates uniform in the position that is uniformly elliptic above some radius has a
+uniform left parametrix symbol $`b` of order $`-m`:
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)` with remainders whose estimates are uniform in
+the position. -/
 theorem IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_left [CompleteSpace V]
     {a : Symbol n V W m} {R : ℝ} (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) :
     ∃ b : Symbol n W V (-m), b.IsUniform ∧
@@ -266,9 +284,9 @@ theorem IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_left [C
     ((hb₀.comp hau).sub ((isUniform_const _).inclusion _)) R'
     fun x ξ hξ ↦ by simp [(hb₀R x ξ hξ).1]) (-1)
 
-/-- **The leading term of a left parametrix symbol.** A left parametrix symbol `b` of `a` agrees
-with every pointwise right inverse `b₀` of `a` modulo smoothing symbols up to a symbol of order
-`-m - 1`. -/
+/-- *The leading term of a left parametrix symbol.* A left parametrix symbol {lean}`b` of {lean}`a`
+agrees with every pointwise right inverse {lean}`b₀` of {lean}`a` modulo smoothing symbols up to a
+symbol of order $`-m - 1`. -/
 theorem exists_coefficient_sub_eq_of_isAsymptoticSum_sharpTerm_left {a : Symbol n V W m}
     {b b₀ : Symbol n W V (-m)}
     (hb : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k) (inclusion (by simp) (const (.id ℂ V)))
@@ -294,11 +312,12 @@ end Left
 
 section Right
 
-/-- The correction step for right parametrix symbols with target `e`: if
-`r = e - ∑_{k < N} sharpTerm a b k` has order `-N` and the correction `d` of order `-m - N`
-satisfies `a d = (r - sharpTerm a b N) + t` pointwise, then the new remainder
-`e - ∑_{k ≤ N} sharpTerm a (b + d) k` is `-t - ∑_{k < N} sharpTerm a d (k + 1)`, which has order
-`-N - 1` when `t` has. -/
+/-- The correction step for right parametrix symbols with target {lean}`e`: if
+$`r = e - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` has order $`-N` and the correction
+{lean}`d` of order $`-m - N` satisfies $`a(d) = (r - \operatorname{sharpTerm}(a, b, N)) + t`
+pointwise, then the new remainder $`e - \sum_{k \le N} \operatorname{sharpTerm}(a, b + d, k)` is
+$`-t - \sum_{k < N} \operatorname{sharpTerm}(a, d, k + 1)`, which has order $`-N - 1` when {lean}`t`
+has. -/
 private theorem coefficient_sub_sum_sharpTerm_right_succ {μ : ℝ} {e : Symbol n W W μ}
     {a : Symbol n V W m} {N : ℕ} {b : Symbol n W V (-m)} {r : Symbol n W W (m + -m - N)}
     (hr : e.coefficient - ∑ k ∈ range N, (a.sharpTerm b k).coefficient = r.coefficient)
@@ -329,11 +348,12 @@ private theorem coefficient_sub_sum_sharpTerm_right_succ {μ : ℝ} {e : Symbol 
     e.coefficient - R.coefficient by rw [hRc]; abel]
   abel
 
-/-- The correction step for right parametrix symbols: if `r = 1 - ∑_{k < N} sharpTerm a b k` has
-order `-N` and `t` is `(a b₀ - 1) (r - sharpTerm a b N)` at order `-N - 1`, then changing `b` by
-the symbol `d = b₀ (r - sharpTerm a b N)` of order `-m - N` makes the new remainder
-`1 - ∑_{k ≤ N} sharpTerm a (b + d) k` equal to `-t - ∑_{k < N} sharpTerm a d (k + 1)`, which has
-order `-N - 1`. -/
+/-- The correction step for right parametrix symbols: if
+$`r = 1 - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` has order $`-N` and {lean}`t` is
+$`(a(b_0) - 1)(r - \operatorname{sharpTerm}(a, b, N))` at order $`-N - 1`, then changing {lean}`b`
+by the symbol $`d = b_0(r - \operatorname{sharpTerm}(a, b, N))` of order $`-m - N` makes the new
+remainder $`1 - \sum_{k \le N} \operatorname{sharpTerm}(a, b + d, k)` equal to
+$`-t - \sum_{k < N} \operatorname{sharpTerm}(a, d, k + 1)`, which has order $`-N - 1`. -/
 private theorem exists_coefficient_sub_sum_sharpTerm_right_succ {a : Symbol n V W m}
     {b₀ : Symbol n W V (-m)} {N : ℕ} {b : Symbol n W V (-m)} {r : Symbol n W W (m + -m - N)}
     (hr : (const (.id ℂ W) : Symbol n W W 0).coefficient -
@@ -354,10 +374,11 @@ private theorem exists_coefficient_sub_sum_sharpTerm_right_succ {a : Symbol n V 
   simp [ContinuousLinearMap.sub_comp, ContinuousLinearMap.comp_assoc]
   abel
 
-/-- **Right parametrix symbols.** If a symbol `b₀` of order `-m` is a pointwise right inverse of
-the symbol `a` of order `m` modulo symbols of order `-1`, that is `a(x, ξ) b₀(x, ξ) - 1` is a symbol
-of order `-1`, then `a` has a right parametrix symbol: a symbol `b` of order `-m` such that the
-formal composition of `a` with `b` is the identity, `1 ∼ ∑ₖ sharpTerm a b k`. -/
+/-- *Right parametrix symbols.* If a symbol {lean}`b₀` of order $`-m` is a pointwise right inverse
+of the symbol {lean}`a` of order {lean}`m` modulo symbols of order $`-1`, that is
+$`a(x, \xi) b_0(x, \xi) - 1` is a symbol of order $`-1`, then {lean}`a` has a right parametrix
+symbol: a symbol $`b` of order $`-m` such that the formal composition of {lean}`a` with $`b` is the
+identity, $`1 \sim \sum_k \operatorname{sharpTerm}(a, b, k)`. -/
 theorem exists_isAsymptoticSum_sharpTerm_right {a : Symbol n V W m} {b₀ : Symbol n W V (-m)}
     (hab₀ : ∃ s : Symbol n W W (-1),
       s.coefficient = (a.comp b₀ - inclusion (add_neg_cancel m).ge (const (.id ℂ W))).coefficient) :
@@ -378,10 +399,11 @@ theorem exists_isAsymptoticSum_sharpTerm_right {a : Symbol n V W m} {b₀ : Symb
       exact ⟨d, _, hd⟩)
   exact ⟨b, isAsymptoticSum_iff.2 fun N ↦ by simpa using hb N⟩
 
-/-- **Uniform right parametrix symbols.** If a uniform symbol `b₀` of order `-m` is a pointwise
-right inverse of the uniform symbol `a` of order `m` modulo a uniform symbol of order `-1`, then
-`a` has a uniform right parametrix symbol `b`: `1 ∼ ∑ₖ sharpTerm a b k` with remainders of order
-`-N` whose estimates are uniform in the position. -/
+/-- *Uniform right parametrix symbols.* If a uniform symbol {lean}`b₀` of order $`-m` is a pointwise
+right inverse of the uniform symbol {lean}`a` of order {lean}`m` modulo a uniform symbol of order
+$`-1`, then {lean}`a` has a uniform right parametrix symbol $`b`:
+$`1 \sim \sum_k \operatorname{sharpTerm}(a, b, k)` with remainders of order $`-N` whose estimates
+are uniform in the position. -/
 theorem exists_isUniformAsymptoticSum_sharpTerm_right {a : Symbol n V W m} (ha : a.IsUniform)
     {b₀ : Symbol n W V (-m)} (hb₀ : b₀.IsUniform)
     (hab₀ : ∃ s : Symbol n W W (-1), s.IsUniform ∧
@@ -408,10 +430,11 @@ theorem exists_isUniformAsymptoticSum_sharpTerm_right {a : Symbol n V W m} (ha :
         fun k _ ↦ (ha.sharpTerm ((hb₀.comp hR).inclusion _) (k + 1)).inclusion _))
   exact ⟨b, hbu, isUniformAsymptoticSum_iff.2 fun N ↦ by simpa using hb N⟩
 
-/-- **A uniformly elliptic symbol has a uniform right parametrix symbol.** A symbol `a` of order
-`m` with estimates uniform in the position that is uniformly elliptic above some radius has a
-uniform right parametrix symbol `b` of order `-m`: `1 ∼ ∑ₖ sharpTerm a b k` with remainders whose
-estimates are uniform in the position. -/
+/-- *A uniformly elliptic symbol has a uniform right parametrix symbol.* A symbol {lean}`a` of order
+{lean}`m` with estimates uniform in the position that is uniformly elliptic above some radius has a
+uniform right parametrix symbol $`b` of order $`-m`:
+$`1 \sim \sum_k \operatorname{sharpTerm}(a, b, k)` with remainders whose estimates are uniform in
+the position. -/
 theorem IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_right [CompleteSpace V]
     {a : Symbol n V W m} {R : ℝ} (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) :
     ∃ b : Symbol n W V (-m), b.IsUniform ∧
@@ -423,9 +446,9 @@ theorem IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm_right [
     ((hau.comp hb₀).sub ((isUniform_const _).inclusion _)) R'
     fun x ξ hξ ↦ by simp [(hb₀R x ξ hξ).2]) (-1)
 
-/-- **The leading term of a right parametrix symbol.** A right parametrix symbol `b` of `a` agrees
-with every pointwise left inverse `b₀` of `a` modulo smoothing symbols up to a symbol of order
-`-m - 1`. -/
+/-- *The leading term of a right parametrix symbol.* A right parametrix symbol {lean}`b` of
+{lean}`a` agrees with every pointwise left inverse {lean}`b₀` of {lean}`a` modulo smoothing symbols
+up to a symbol of order $`-m - 1`. -/
 theorem exists_coefficient_sub_eq_of_isAsymptoticSum_sharpTerm_right {a : Symbol n V W m}
     {b b₀ : Symbol n W V (-m)}
     (hb : IsAsymptoticSum (m := fun k : ℕ ↦ m + -m - k) (inclusion (by simp) (const (.id ℂ W)))
@@ -449,13 +472,14 @@ end Right
 
 /-! ### Two-sided parametrix symbols -/
 
-/-- **An elliptic symbol has a two-sided parametrix symbol.** A symbol `a` of order `m` that is
-elliptic above some radius has a parametrix symbol `b` of order `-m`: the formal compositions of
-`b` with `a` in both orders are the identity, `1 ∼ ∑ₖ sharpTerm b a k` and
-`1 ∼ ∑ₖ sharpTerm a b k`. It is unique modulo smoothing symbols
-(`TauCeti.Symbol.isAsymptoticSum_sharpTerm_left_iff`), and agrees with the cut-off inverse
-`χ(ξ / t) a(x, ξ)⁻¹` (`TauCeti.Symbol.cutoffInverse`) up to a symbol of order `-m - 1`
-(`TauCeti.Symbol.exists_coefficient_sub_eq_of_isAsymptoticSum_sharpTerm_left`). -/
+/-- *An elliptic symbol has a two-sided parametrix symbol.* A symbol {lean}`a` of order {lean}`m`
+that is elliptic above some radius has a parametrix symbol $`b` of order $`-m`: the formal
+compositions of $`b` with {lean}`a` in both orders are the identity,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)` and
+$`1 \sim \sum_k \operatorname{sharpTerm}(a, b, k)`. It is unique modulo smoothing symbols
+({forward}`TauCeti.Symbol.isAsymptoticSum_sharpTerm_left_iff`), and agrees with the cut-off inverse
+$`\chi(\xi / t) a(x, \xi)^{-1}` ({name}`TauCeti.Symbol.cutoffInverse`) up to a symbol of order
+$`-m - 1` ({name}`TauCeti.Symbol.exists_coefficient_sub_eq_of_isAsymptoticSum_sharpTerm_left`). -/
 theorem IsEllipticAbove.exists_isAsymptoticSum_sharpTerm [CompleteSpace V] {a : Symbol n V W m}
     {R : ℝ} (ha : a.IsEllipticAbove R) :
     ∃ b : Symbol n W V (-m),
@@ -473,8 +497,9 @@ theorem IsEllipticAbove.exists_isAsymptoticSum_sharpTerm [CompleteSpace V] {a : 
   exact ⟨bL, hbL, isAsymptoticSum_sharpTerm_of_isSmoothing_sub_right hbR
     (isSmoothing_sub_of_isAsymptoticSum_sharpTerm hbL hbR)⟩
 
-/-- **Uniqueness of left parametrix symbols.** If `b` is a two-sided parametrix symbol of `a`, then
-the left parametrix symbols of `a` are exactly the symbols `b'` with `b' - b` smoothing. -/
+/-- *Uniqueness of left parametrix symbols.* If {lean}`b` is a two-sided parametrix symbol of
+{lean}`a`, then the left parametrix symbols of {lean}`a` are exactly the symbols {lean}`b'` with
+$`b' - b` smoothing. -/
 theorem isAsymptoticSum_sharpTerm_left_iff {a : Symbol n V W m} {b b' : Symbol n W V (-m)}
     (hL : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k) (inclusion (by simp) (const (.id ℂ V)))
       (b.sharpTerm a))
@@ -485,8 +510,9 @@ theorem isAsymptoticSum_sharpTerm_left_iff {a : Symbol n V W m} {b b' : Symbol n
   ⟨fun h ↦ isSmoothing_sub_of_isAsymptoticSum_sharpTerm h hR,
     isAsymptoticSum_sharpTerm_of_isSmoothing_sub_left hL⟩
 
-/-- **Uniqueness of right parametrix symbols.** If `b` is a two-sided parametrix symbol of `a`,
-then the right parametrix symbols of `a` are exactly the symbols `b'` with `b' - b` smoothing. -/
+/-- *Uniqueness of right parametrix symbols.* If {lean}`b` is a two-sided parametrix symbol of
+{lean}`a`, then the right parametrix symbols of {lean}`a` are exactly the symbols {lean}`b'` with
+$`b' - b` smoothing. -/
 theorem isAsymptoticSum_sharpTerm_right_iff {a : Symbol n V W m} {b b' : Symbol n W V (-m)}
     (hL : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k) (inclusion (by simp) (const (.id ℂ V)))
       (b.sharpTerm a))
@@ -497,12 +523,14 @@ theorem isAsymptoticSum_sharpTerm_right_iff {a : Symbol n V W m} {b b' : Symbol 
   refine ⟨fun h ↦ ?_, isAsymptoticSum_sharpTerm_of_isSmoothing_sub_right hR⟩
   simpa using (isSmoothing_sub_of_isAsymptoticSum_sharpTerm hL h).neg
 
-/-- **A uniformly elliptic uniform symbol has a two-sided uniform parametrix symbol.** A symbol `a`
-of order `m` whose estimates are uniform in the position and which is uniformly elliptic above some
-radius has a uniform parametrix symbol `b` of order `-m`: the formal compositions of `b` with `a`
-in both orders are the identity with uniform remainders, so `1 - ∑_{k < N} sharpTerm b a k` and
-`1 - ∑_{k < N} sharpTerm a b k` are uniform symbols of order `-N` for every `N`. It is unique
-modulo uniformly smoothing symbols (`TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_left_iff`). -/
+/-- *A uniformly elliptic uniform symbol has a two-sided uniform parametrix symbol.* A symbol
+{lean}`a` of order {lean}`m` whose estimates are uniform in the position and which is uniformly
+elliptic above some radius has a uniform parametrix symbol $`b` of order $`-m`: the formal
+compositions of $`b` with {lean}`a` in both orders are the identity with uniform remainders, so
+$`1 - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` and
+$`1 - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` are uniform symbols of order $`-N` for every
+$`N`. It is unique modulo uniformly smoothing symbols
+({forward}`TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_left_iff`). -/
 theorem IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm [CompleteSpace V]
     {a : Symbol n V W m} {R : ℝ} (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) :
     ∃ b : Symbol n W V (-m), b.IsUniform ∧
@@ -515,9 +543,9 @@ theorem IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm [Comple
   exact ⟨bL, hbLu, hbL, isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_right hau hbR
     (isUniformlySmoothing_sub_of_isUniformAsymptoticSum_sharpTerm hbLu hbRu hbL hbR)⟩
 
-/-- **Uniqueness of uniform left parametrix symbols.** If the uniform symbol `b` is a two-sided
-uniform parametrix symbol of the uniform symbol `a`, then the uniform left parametrix symbols of
-`a` are exactly the uniform symbols `b'` with `b' - b` uniformly smoothing. -/
+/-- *Uniqueness of uniform left parametrix symbols.* If the uniform symbol {lean}`b` is a two-sided
+uniform parametrix symbol of the uniform symbol {lean}`a`, then the uniform left parametrix symbols
+of {lean}`a` are exactly the uniform symbols {lean}`b'` with $`b' - b` uniformly smoothing. -/
 theorem isUniformAsymptoticSum_sharpTerm_left_iff {a : Symbol n V W m} (ha : a.IsUniform)
     {b b' : Symbol n W V (-m)} (hb : b.IsUniform) (hb' : b'.IsUniform)
     (hL : IsUniformAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -529,9 +557,9 @@ theorem isUniformAsymptoticSum_sharpTerm_left_iff {a : Symbol n V W m} (ha : a.I
   ⟨fun h ↦ isUniformlySmoothing_sub_of_isUniformAsymptoticSum_sharpTerm hb' hb h hR,
     isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_left ha hL⟩
 
-/-- **Uniqueness of uniform right parametrix symbols.** If the uniform symbol `b` is a two-sided
-uniform parametrix symbol of the uniform symbol `a`, then the uniform right parametrix symbols of
-`a` are exactly the uniform symbols `b'` with `b' - b` uniformly smoothing. -/
+/-- *Uniqueness of uniform right parametrix symbols.* If the uniform symbol {lean}`b` is a two-sided
+uniform parametrix symbol of the uniform symbol {lean}`a`, then the uniform right parametrix symbols
+of {lean}`a` are exactly the uniform symbols {lean}`b'` with $`b' - b` uniformly smoothing. -/
 theorem isUniformAsymptoticSum_sharpTerm_right_iff {a : Symbol n V W m} (ha : a.IsUniform)
     {b b' : Symbol n W V (-m)} (hb : b.IsUniform) (hb' : b'.IsUniform)
     (hL : IsUniformAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -550,12 +578,14 @@ section Parametrix
 variable [CompleteSpace V] [CompleteSpace W]
 
 omit [CompleteSpace V] in
-/-- **The local parametrix modulo smoothing symbols, for a target symbol.** Let `b` be a symbol of
-order `m'` whose formal composition with the symbol `a` of order `m` is a symbol `c` of order
-`m'' ≤ m' + m`, `c ∼ ∑ₖ sharpTerm b a k`. Let `ψ` be a smooth function of the position,
-`q(x, ξ) = ψ(x) b(x, ξ)`, `e(x, ξ) = ψ(x) c(x, ξ)`, and `p` a symbol with compact spatial support
-which agrees with `a` at all positions near the support of `ψ`. Then the composition symbol `q # p`
-is `e` up to a smoothing symbol. -/
+/-- *The local parametrix modulo smoothing symbols, for a target symbol.* Let {lean}`b` be a symbol
+of order {lean}`m'` whose formal composition with the symbol {lean}`a` of order {lean}`m` is a
+symbol {lean}`c` of order $`m'' \le m' + m`, $`c \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let
+{lean}`ψ` be a smooth function of the position, $`q(x, \xi) = \psi(x) b(x, \xi)`,
+$`e(x, \xi) = \psi(x) c(x, \xi)`, and {lean}`p` a symbol with compact spatial support which agrees
+with {lean}`a` at all positions near the support of {lean}`ψ`. Then the composition symbol $`q \# p`
+is {lean}`e` up to a smoothing symbol.
+-/
 theorem isSmoothing_sharp_sub_of_isAsymptoticSum {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℂ U] [CompleteSpace U] {m' m'' : ℝ} {a : Symbol n V W m} {b : Symbol n W U m'}
     {c : Symbol n V U m''} (hm : m'' ≤ m' + m)
@@ -581,11 +611,11 @@ theorem isSmoothing_sharp_sub_of_isAsymptoticSum {U : Type*} [NormedAddCommGroup
     coefficient_sharpTerm_of_eq_smul_of_eventuallyEq hq hpa, ← hr', smul_sub, Finset.smul_sum]
   abel
 
-/-- **The local parametrix modulo smoothing symbols.** Let `b` be a left parametrix symbol of the
-symbol `a` of order `m`, `1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ` be a smooth function of the position,
-`q(x, ξ) = ψ(x) b(x, ξ)`, and `p` a symbol with compact spatial support which agrees with `a` at
-all positions near the support of `ψ`. Then the composition symbol `q # p` is `ψ(x)` up to a
-smoothing symbol. -/
+/-- *The local parametrix modulo smoothing symbols.* Let {lean}`b` be a left parametrix symbol of
+the symbol {lean}`a` of order {lean}`m`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let
+{lean}`ψ` be a smooth function of the position, $`q(x, \xi) = \psi(x) b(x, \xi)`, and {lean}`p` a
+symbol with compact spatial support which agrees with {lean}`a` at all positions near the support of
+{lean}`ψ`. Then the composition symbol $`q \# p` is $`\psi(x)` up to a smoothing symbol. -/
 theorem isSmoothing_sharp_sub_ofSpatial {a : Symbol n V W m} {b : Symbol n W V (-m)}
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
       (inclusion (by simp) (const (.id ℂ V))) (b.sharpTerm a))
@@ -599,11 +629,12 @@ theorem isSmoothing_sharp_sub_ofSpatial {a : Symbol n V W m} {b : Symbol n W V (
   isSmoothing_sharp_sub_of_isAsymptoticSum (neg_add_cancel m).ge hab hψ hq hp hpa fun x ξ ↦ by simp
 
 omit [CompleteSpace V] in
-/-- **A cutoff in the right factor of a composition symbol, localized.** Let
-`c ∼ ∑ₖ sharpTerm a b k`, let `θ` be a smooth function of the position and `χ` a function equal
-to `1` near the support of `θ`, and let `p` be a symbol with compact spatial support and
-`p(x, ξ) = χ(x) b(x, ξ)`. Then `θ (a # p - c)` is a smoothing symbol: near the support of `θ`, the
-factor `χ` is invisible to the terms of the composition expansion. -/
+/-- *A cutoff in the right factor of a composition symbol, localized.* Let
+$`c \sim \sum_k \operatorname{sharpTerm}(a, b, k)`, let {lean}`θ` be a smooth function of the
+position and {lean}`χ` a function equal to $`1` near the support of {lean}`θ`, and let {lean}`p` be
+a symbol with compact spatial support and $`p(x, \xi) = \chi(x) b(x, \xi)`. Then
+$`\theta (a \# p - c)` is a smoothing symbol: near the support of {lean}`θ`, the factor {lean}`χ` is
+invisible to the terms of the composition expansion. -/
 theorem isSmoothing_smulLeft_sharp_sub_of_isAsymptoticSum {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℂ U] [CompleteSpace U] {m' : ℝ} {a : Symbol n W U m'} {b : Symbol n V W m}
     {c : Symbol n V U (m' + m)}
@@ -630,9 +661,9 @@ section UniformOperator
 
 variable [CompleteSpace V] [CompleteSpace W]
 
-/-- If the terms `sharpTerm p q k` of a composition of uniform symbols are a uniform asymptotic sum
-for `1`, then `Op(p) ∘ Op(q)` is the identity plus the quantization of a uniformly smoothing
-symbol. -/
+/-- If the terms $`\operatorname{sharpTerm}(p, q, k)` of a composition of uniform symbols are a
+uniform asymptotic sum for $`1`, then $`\operatorname{Op}(p) \circ \operatorname{Op}(q)` is the
+identity plus the quantization of a uniformly smoothing symbol. -/
 private theorem exists_quantizeUniformCLM_comp_eq_id_add_of_isUniformAsymptoticSum {μ μ' : ℝ}
     (hμ : μ' + μ = 0)
     {p : Symbol n W V μ'} (hp : p.IsUniform) {q : Symbol n V W μ} (hq : q.IsUniform)
@@ -659,18 +690,19 @@ private theorem exists_quantizeUniformCLM_comp_eq_id_add_of_isUniformAsymptoticS
   ext u x
   simp
 
-/-- **The uniform parametrix as an operator.** Let `a` be a symbol of order `m` whose estimates hold
-uniformly in the position and which is uniformly elliptic above some radius. Then there is a symbol
-`b` of order `-m` whose estimates hold uniformly in the position with
+/-- *The uniform parametrix as an operator.* Let {lean}`a` be a symbol of order {lean}`m` whose
+estimates hold uniformly in the position and which is uniformly elliptic above some radius. Then
+there is a symbol $`b` of order $`-m` whose estimates hold uniformly in the position with
 
-`Op(b) ∘ Op(a) = 1 + Op(r)` and `Op(a) ∘ Op(b) = 1 + Op(r')`
+$`\operatorname{Op}(b) \circ \operatorname{Op}(a) = 1 + \operatorname{Op}(r)` and
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b) = 1 + \operatorname{Op}(r')`
 
-on Schwartz space, for uniformly smoothing symbols `r` and `r'`. No compact spatial support is
+on Schwartz space, for uniformly smoothing symbols $`r` and $`r'`. No compact spatial support is
 assumed: the composition is that of the uniform calculus
-(`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`), whose symbol has the expansion
-`TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq`, and `b` is the two-sided
-uniform parametrix symbol
-`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm`. -/
+({name}`TauCeti.Symbol.IsUniform.exists_quantizeUniformCLM_comp`), whose symbol has the expansion
+{name}`TauCeti.Symbol.IsUniform.isUniformAsymptoticSum_sharpTerm_of_comp_eq`, and $`b` is the
+two-sided uniform parametrix symbol
+{name}`TauCeti.Symbol.IsUniformlyEllipticAbove.exists_isUniformAsymptoticSum_sharpTerm`. -/
 theorem IsUniformlyEllipticAbove.exists_quantizeUniformCLM_comp_eq_id_add {a : Symbol n V W m}
     {R : ℝ} (ha : a.IsUniformlyEllipticAbove R) (hau : a.IsUniform) :
     ∃ (b : Symbol n W V (-m)) (hb : b.IsUniform),
@@ -690,29 +722,30 @@ end UniformOperator
 
 /-! ### Microlocal parametrix symbols
 
-A symbol `a` that is only elliptic on a set `S` of points `(x, ξ)`, typically a conic set of large
-frequencies over a compact set of positions, still has parametrix symbols there: for every symbol
-`c` of order `0` vanishing outside `S`, the formal composition can be made equal to `c`. When `c` is
-a conic cutoff equal to `1` near a covector `(x₀, ξ₀)`, this inverts `Op(a)` microlocally near
-`(x₀, ξ₀)` modulo smoothing operators, which is how a microlocal parametrix detects elliptic
-regular covectors.
+A symbol $`a` that is only elliptic on a set $`S` of points $`(x, \xi)`, typically a conic set of
+large frequencies over a compact set of positions, still has parametrix symbols there: for every
+symbol $`c` of order $`0` vanishing outside $`S`, the formal composition can be made equal to $`c`.
+When $`c` is a conic cutoff equal to $`1` near a covector $`(x_0, \xi_0)`, this inverts
+$`\operatorname{Op}(a)` microlocally near $`(x_0, \xi_0)` modulo smoothing operators, which is how a
+microlocal parametrix detects elliptic regular covectors.
 
-The construction is the one for elliptic symbols, with the pointwise inverse of `a` used only on the
-closure of `S`, where `a` is still elliptic (`TauCeti.Symbol.IsEllipticOn.closure`). Every
-successive approximation `b` vanishes outside the closure, hence so do the terms `sharpTerm b a k`
-and the remainder `R = c - ∑_{k ≤ N} sharpTerm b a k`, and the correction `d = R a⁻¹`
-(`TauCeti.Symbol.compInverse`) is a symbol with `d a = R` exactly. The asymptotic sum of the
-corrections need not vanish outside `S`, but the remainders only depend on it modulo symbols of the
+The construction is the one for elliptic symbols, with the pointwise inverse of $`a` used only on
+the closure of $`S`, where $`a` is still elliptic ({name}`TauCeti.Symbol.IsEllipticOn.closure`).
+Every successive approximation $`b` vanishes outside the closure, hence so do the terms
+$`\operatorname{sharpTerm}(b, a, k)` and the remainder
+$`R = c - \sum_{k \le N} \operatorname{sharpTerm}(b, a, k)`, and the correction $`d = R a^{-1}`
+({name}`TauCeti.Symbol.compInverse`) is a symbol with $`d a = R` exactly. The asymptotic sum of the
+corrections need not vanish outside $`S`, but the remainders only depend on it modulo symbols of the
 order of the remainder. -/
 
 section Microlocal
 
 variable [CompleteSpace V] {S : Set (CoordinateSpace n × CoordinateSpace n)}
 
-/-- **Microlocal left parametrix symbols.** Let the symbol `a` of order `m` be elliptic on a set
-`S` of points `(x, ξ)`, and let `c` be a symbol of order `0` vanishing outside `S`. Then there
-is a symbol `b` of order `-m` whose formal composition with `a` is `c`:
-`c ∼ ∑ₖ sharpTerm b a k`. -/
+/-- *Microlocal left parametrix symbols.* Let the symbol {lean}`a` of order {lean}`m` be elliptic on
+a set {lean}`S` of points $`(x, \xi)`, and let {lean}`c` be a symbol of order $`0` vanishing outside
+{lean}`S`. Then there is a symbol $`b` of order $`-m` whose formal composition with {lean}`a` is
+{lean}`c`: $`c \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. -/
 theorem IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left {a : Symbol n V W m}
     (ha : a.IsEllipticOn S) {c : Symbol n V V 0} (hc : ∀ p ∉ S, c.coefficient p = 0) :
     ∃ b : Symbol n W V (-m),
@@ -747,10 +780,10 @@ theorem IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left {a : Symbol n V W m}
       exact coefficient_compInverse_of_notMem _ _ _ _ hp)
   exact ⟨b, isAsymptoticSum_iff.2 fun N ↦ by simpa using hb N⟩
 
-/-- **Microlocal right parametrix symbols.** Let the symbol `a` of order `m` be elliptic on a set
-`S` of points `(x, ξ)`, and let `c` be a symbol of order `0` vanishing outside `S`. Then there
-is a symbol `b` of order `-m` such that the formal composition of `a` with `b` is `c`:
-`c ∼ ∑ₖ sharpTerm a b k`. -/
+/-- *Microlocal right parametrix symbols.* Let the symbol {lean}`a` of order {lean}`m` be elliptic
+on a set {lean}`S` of points $`(x, \xi)`, and let {lean}`c` be a symbol of order $`0` vanishing
+outside {lean}`S`. Then there is a symbol $`b` of order $`-m` such that the formal composition of
+{lean}`a` with $`b` is {lean}`c`: $`c \sim \sum_k \operatorname{sharpTerm}(a, b, k)`. -/
 theorem IsEllipticOn.exists_isAsymptoticSum_sharpTerm_right {a : Symbol n V W m}
     (ha : a.IsEllipticOn S) {c : Symbol n W W 0}
     (hc : ∀ p ∉ S, c.coefficient p = 0) :
@@ -797,12 +830,13 @@ open HomogeneousSymbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- **An elliptic classical symbol has a left parametrix symbol.** If the principal symbol of a
-classical symbol `a` of order `m` is invertible at every nonzero frequency, its full symbol has a
-left parametrix symbol `b` of order `-m`, `1 ∼ ∑ₖ sharpTerm b a k`. Unlike
-`TauCeti.Symbol.IsEllipticAbove.exists_isAsymptoticSum_sharpTerm`, this asks for no radius beyond
-which `a(x, ξ)` is invertible at all positions; such a radius need not exist when the base is
-noncompact. -/
+/-- *An elliptic classical symbol has a left parametrix symbol.* If the principal symbol of a
+classical symbol {lean}`a` of order {lean}`m` is invertible at every nonzero frequency, its full
+symbol has a left parametrix symbol $`b` of order $`-m`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Unlike
+{name}`TauCeti.Symbol.IsEllipticAbove.exists_isAsymptoticSum_sharpTerm`, this asks for no radius
+beyond which $`a(x, \xi)` is invertible at all positions; such a radius need not exist when the base
+is noncompact. -/
 theorem IsElliptic.exists_isAsymptoticSum_sharpTerm_left {a : ClassicalSymbol n V W m}
     (ha : a.IsElliptic) :
     ∃ b : Symbol n W V (-m), Symbol.IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)

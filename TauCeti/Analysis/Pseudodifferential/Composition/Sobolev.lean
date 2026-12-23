@@ -9,44 +9,55 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.Expansion
 public import TauCeti.Analysis.Pseudodifferential.Sobolev
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
 import TauCeti.Analysis.Pseudodifferential.Symbol.Elliptic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of quantizations on Sobolev spaces
 
-For symbols `a` and `b` of orders `m'` and `m` with compact spatial support, the composition
-symbol `a # b` (`TauCeti.Symbol.sharp`) quantizes on Schwartz functions to `Op(a) ∘ Op(b)`
-(`TauCeti.Symbol.quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue`). This file transfers this
-to the bounded extensions `H^s → H^{s - m}` of `TauCeti.Symbol.quantizeSobolev`: the operator
-`Op(a # b) : H^s → H^{s - (m' + m)}` is `Op(a) ∘ Op(b)`, as maps of tempered distributions
-(`TauCeti.Symbol.toDistr_quantizeSobolev_sharp`). In particular, multiplying `Op(a) v` by a
-compactly supported Schwartz function `ψ` gives `Op(ψ # a) v`
-(`TauCeti.Symbol.smulLeftCLM_toDistr_quantizeSobolev`), so `ψ Op(a) = Op(ψ a)` as operators
-`H^t → H^{t - m}` (`TauCeti.Symbol.smulLeftCLM_comp_quantizeSobolev_eq_quantizeSobolev_smulLeft`).
+For symbols $`a` and $`b` of orders $`m'` and $`m` with compact spatial support, the composition
+symbol $`a \# b` ({name}`TauCeti.Symbol.sharp`) quantizes on Schwartz functions to
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b)`
+({name}`TauCeti.Symbol.quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue`). This file transfers
+this to the bounded extensions $`H^s \to H^{s - m}` of {name}`TauCeti.Symbol.quantizeSobolev`: the
+operator $`\operatorname{Op}(a \# b) : H^s \to H^{s - (m' + m)}` is
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b)`, as maps of tempered distributions
+({forward}`TauCeti.Symbol.toDistr_quantizeSobolev_sharp`). In particular, multiplying
+$`\operatorname{Op}(a) v` by a compactly supported Schwartz function $`\psi` gives
+$`\operatorname{Op}(\psi \# a) v` ({forward}`TauCeti.Symbol.smulLeftCLM_toDistr_quantizeSobolev`),
+so $`\psi \operatorname{Op}(a) = \operatorname{Op}(\psi a)` as operators $`H^t \to H^{t - m}`
+({forward}`TauCeti.Symbol.smulLeftCLM_comp_quantizeSobolev_eq_quantizeSobolev_smulLeft`).
 
 Combined with the locality of the composition symbol
-(`TauCeti.Symbol.isSmoothing_sharp_sub_comp`), this shows that `Op(c) v` only depends on `v` near
-the positions where the symbol `c` does not vanish, up to a smoothing operator: if `c` has compact
-spatial support and vanishes outside `K`, and `χ` is a compactly supported Schwartz function equal
-to `1` on a neighbourhood of `K`, then `Op(c) v = Op(c) (χ v) + Op(e) v` for a smoothing symbol `e`
-(`TauCeti.Symbol.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLeftCLM_add`)
-and hence `‖Op(c) v‖_{H^{t - m}} ≤ C (‖χ v‖_{H^t} + ‖v‖_{H^r})` for every `r ≤ t`
-(`TauCeti.Symbol.exists_norm_quantizeSobolev_le_smulLeftCLM`). Estimates of this form localize the
-lower order terms in elliptic estimates. In the same situation `Op(c) v - Op(c) (χ v)` lies in every
-`H^r` (`TauCeti.Symbol.memSobolev_toDistr_quantizeSobolev_sub_quantizeSobolev_smulLeftCLM`), so
-`Op(c) v` is as regular as `χ v` allows.
+({name}`TauCeti.Symbol.isSmoothing_sharp_sub_comp`), this shows that $`\operatorname{Op}(c) v` only
+depends on $`v` near the positions where the symbol $`c` does not vanish, up to a smoothing
+operator: if $`c` has compact spatial support and vanishes outside $`K`, and $`\chi` is a compactly
+supported Schwartz function equal to $`1` on a neighbourhood of $`K`, then
+$`\operatorname{Op}(c) v = \operatorname{Op}(c) (\chi v) + \operatorname{Op}(e) v` for a smoothing
+symbol $`e`
+({forward}`TauCeti.Symbol.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLeftCLM_add`)
+and hence $`\|\operatorname{Op}(c) v\|_{H^{t - m}} \le C (\|\chi v\|_{H^t} + \|v\|_{H^r})` for every
+$`r \le t` ({forward}`TauCeti.Symbol.exists_norm_quantizeSobolev_le_smulLeftCLM`). Estimates of this
+form localize the lower order terms in elliptic estimates. In the same situation
+$`\operatorname{Op}(c) v - \operatorname{Op}(c) (\chi v)` lies in every $`H^r`
+({forward}`TauCeti.Symbol.memSobolev_toDistr_quantizeSobolev_sub_quantizeSobolev_smulLeftCLM`), so
+$`\operatorname{Op}(c) v` is as regular as $`\chi v` allows.
 
-If a symbol `e` of order `-m` is a left inverse of `a(x, ξ)` at all large frequencies and all
-positions `x` near the support of a Schwartz function `φ`, then the symbol `q = φ e` is a local
-parametrix of `a`: `φ u = Op(q) (Op(a) u) - Op(sm) u - Op(rem) u` on every `H^s`, with `sm`
-smoothing and `rem` of order `-1`, both `q` and `rem` vanishing outside `tsupport φ`
-(`TauCeti.Symbol.exists_isSmoothing_toDistr_smulLeftCLM_eq_quantizeSobolev_sub_sub`).
-This identity underlies the interior estimates and interior regularity of elliptic operators.
+If a symbol $`e` of order $`-m` is a left inverse of $`a(x, \xi)` at all large frequencies and all
+positions $`x` near the support of a Schwartz function $`\varphi`, then the symbol $`q = \varphi e`
+is a local parametrix of $`a`:
+$`\varphi u = \operatorname{Op}(q) (\operatorname{Op}(a) u) - \operatorname{Op}(\mathrm{sm}) u - \operatorname{Op}(\mathrm{rem}) u`
+on every $`H^s`, with $`\mathrm{sm}` smoothing and $`\mathrm{rem}` of order $`-1`, both $`q` and
+$`\mathrm{rem}` vanishing outside $`\operatorname{tsupport}(\varphi)`
+({forward}`TauCeti.Symbol.exists_isSmoothing_toDistr_smulLeftCLM_eq_quantizeSobolev_sub_sub`). This
+identity underlies the interior estimates and interior regularity of elliptic operators.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (2.5)–(2.7) and (3.31).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -63,9 +74,10 @@ variable {n : ℕ} {m m' : ℝ} {V W U : Type*} [NormedAddCommGroup V] [InnerPro
   [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
   [NormedAddCommGroup U] [InnerProductSpace ℂ U] [CompleteSpace U]
 
-/-- **Composition of quantizations on Sobolev spaces.** For symbols `a` and `b` with compact
-spatial support, the operator `Op(a # b) : H^s → H^{s - (m' + m)}` is the composition of
-`Op(b) : H^s → H^{s - m}` and `Op(a) : H^{s - m} → H^{s - m - m'}`. -/
+/-- *Composition of quantizations on Sobolev spaces.* For symbols {lean}`a` and {lean}`b` with
+compact spatial support, the operator $`\operatorname{Op}(a \# b) : H^s \to H^{s - (m' + m)}` is the
+composition of $`\operatorname{Op}(b) : H^s \to H^{s - m}` and
+$`\operatorname{Op}(a) : H^{s - m} \to H^{s - m - m'}`. -/
 theorem toDistr_quantizeSobolev_sharp {a : Symbol n W U m'} {b : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) (hb : b.HasCompactSpatialSupport) (s : ℝ)
     (u : H^{s}(CoordinateSpace n, V)) :
@@ -82,10 +94,11 @@ theorem toDistr_quantizeSobolev_sharp {a : Symbol n W U m'} {b : Symbol n V W m}
       quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue hb]
   simpa using congrArg (fun T ↦ (T u).toDistr) key
 
-/-- **Multiplication after quantization.** For a Schwartz function `ψ` whose multiplication symbol
-`ψ(x) id` has compact spatial support (for instance `ψ` compactly supported,
-`TauCeti.Symbol.hasCompactSpatialSupport_ofSpatial_smul_id`) and a symbol `a` with compact spatial
-support, multiplying `Op(a) v` by `ψ` gives `Op(ψ # a) v` for every `v ∈ H^t`. -/
+/-- *Multiplication after quantization.* For a Schwartz function {lean}`ψ` whose multiplication
+symbol $`\psi(x) id` has compact spatial support (for instance {lean}`ψ` compactly supported,
+{name}`TauCeti.Symbol.hasCompactSpatialSupport_ofSpatial_smul_id`) and a symbol {lean}`a` with
+compact spatial support, multiplying $`\operatorname{Op}(a) v` by {lean}`ψ` gives
+$`\operatorname{Op}(\psi \# a) v` for every $`v \in H^t`. -/
 theorem smulLeftCLM_toDistr_quantizeSobolev {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) {ψ : 𝓢(CoordinateSpace n, ℂ)}
     (hψ : (ofSpatial (fun y ↦ ψ y • ContinuousLinearMap.id ℂ W)
@@ -97,10 +110,11 @@ theorem smulLeftCLM_toDistr_quantizeSobolev {a : Symbol n V W m}
   rw [toDistr_quantizeSobolev_sharp hψ ha, toDistr_quantizeSobolev_ofSpatial_smul_id ψ hψ,
     BesselPotentialSpace.toDistr_smulLeftCLM]
 
-/-- **Multiplication after quantization, as operators on Sobolev spaces.** For a compactly
-supported Schwartz function `ψ` and a symbol `a` with compact spatial support, multiplying by `ψ`
-after `Op(a) : H^t → H^{t - m}` is the quantization `Op(ψ a)` of the symbol `ψ(x) a(x, ξ)`
-(`TauCeti.Symbol.smulLeft`). -/
+/-- *Multiplication after quantization, as operators on Sobolev spaces.* For a compactly supported
+Schwartz function {lean}`ψ` and a symbol {lean}`a` with compact spatial support, multiplying by
+{lean}`ψ` after $`\operatorname{Op}(a) : H^t \to H^{t - m}` is the quantization
+$`\operatorname{Op}(\psi a)` of the symbol $`\psi(x) a(x, \xi)` ({name}`TauCeti.Symbol.smulLeft`).
+-/
 theorem smulLeftCLM_comp_quantizeSobolev_eq_quantizeSobolev_smulLeft {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) {ψ : 𝓢(CoordinateSpace n, ℂ)} (hψ : HasCompactSupport ψ)
     (t : ℝ) :
@@ -115,11 +129,12 @@ theorem smulLeftCLM_comp_quantizeSobolev_eq_quantizeSobolev_smulLeft {a : Symbol
     (funext fun p ↦ (coefficient_ofSpatial_smul_id_sharp ha ψ p.1 p.2).trans
       (coefficient_smulLeft _ a p).symm) _ _ rfl
 
-/-- **Locality modulo smoothing operators.** Let the symbol `c` with compact spatial support vanish
-at positions outside `K`, and let the Schwartz function `χ` have compact support and equal `1` on a
-neighbourhood of `K`. Then there is a smoothing symbol `e` with compact spatial support such that
-`Op(c) v = Op(c) (χ v) + Op(e) v` for every `v ∈ H^t` and every real `t`: the symbol `e` is
-`c ∘ χ - c # χ`. -/
+/-- *Locality modulo smoothing operators.* Let the symbol {lean}`c` with compact spatial support
+vanish at positions outside {lean}`K`, and let the Schwartz function {lean}`χ` have compact support
+and equal $`1` on a neighbourhood of {lean}`K`. Then there is a smoothing symbol $`e` with compact
+spatial support such that
+$`\operatorname{Op}(c) v = \operatorname{Op}(c) (\chi v) + \operatorname{Op}(e) v` for every
+$`v \in H^t` and every real $`t`: the symbol $`e` is $`c \circ \chi - c \# \chi`. -/
 theorem exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLeftCLM_add
     {c : Symbol n V W m} (hc : c.HasCompactSpatialSupport) {K : Set (CoordinateSpace n)}
     (hcK : ∀ x ∉ K, ∀ ξ, c.coefficient (x, ξ) = 0) {χ : 𝓢(CoordinateSpace n, ℂ)}
@@ -161,11 +176,11 @@ theorem exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLe
       (toDistr_quantizeSobolev_ofSpatial_smul_id χ hF t v)
   rw [h₁, h₂, toDistr_quantizeSobolev_congr (coefficient_inclusion _ _).symm hsmK hsmK' rfl]
 
-/-- **Locality modulo smoothing operators, as an estimate.** Let the symbol `c` with compact
-spatial support vanish at positions outside `K`, and let the Schwartz function `χ` have compact
-support and equal `1` on a neighbourhood of `K`. Then `Op(c) v` is controlled by `χ v` in `H^t`
-and by `v` in any weaker norm `H^r`, `r ≤ t`:
-`‖Op(c) v‖_{H^{t - m}} ≤ C (‖χ v‖_{H^t} + ‖v‖_{H^r})`. -/
+/-- *Locality modulo smoothing operators, as an estimate.* Let the symbol {lean}`c` with compact
+spatial support vanish at positions outside {lean}`K`, and let the Schwartz function {lean}`χ` have
+compact support and equal $`1` on a neighbourhood of {lean}`K`. Then $`\operatorname{Op}(c) v` is
+controlled by $`\chi v` in $`H^t` and by $`v` in any weaker norm $`H^r`, $`r \le t`:
+$`\|\operatorname{Op}(c) v\|_{H^{t - m}} \le C (\|\chi v\|_{H^t} + \|v\|_{H^r})`. -/
 theorem exists_norm_quantizeSobolev_le_smulLeftCLM {c : Symbol n V W m}
     (hc : c.HasCompactSpatialSupport) {K : Set (CoordinateSpace n)}
     (hcK : ∀ x ∉ K, ∀ ξ, c.coefficient (x, ξ) = 0) {χ : 𝓢(CoordinateSpace n, ℂ)}
@@ -197,10 +212,12 @@ theorem exists_norm_quantizeSobolev_le_smulLeftCLM {c : Symbol n V W m}
           norm_nonneg (BesselPotentialSpace.smulLeftCLM t χ v),
           norm_nonneg (BesselPotentialSpace.inclusion hrt v)]
 
-/-- **Pseudolocality on Sobolev spaces.** `Op(c) v` only depends on `v` near the positions where
-the symbol `c` does not vanish, up to a smoothing operator: if `c` has compact spatial support and
-vanishes at positions outside `K`, and the Schwartz function `χ` has compact support and equals `1`
-on a neighbourhood of `K`, then `Op(c) v - Op(c) (χ v)` lies in every `H^r`, for every `v ∈ H^t`.
+/-- *Pseudolocality on Sobolev spaces.* $`\operatorname{Op}(c) v` only depends on {lean}`v` near the
+positions where the symbol {lean}`c` does not vanish, up to a smoothing operator: if {lean}`c` has
+compact spatial support and vanishes at positions outside {lean}`K`, and the Schwartz function
+{lean}`χ` has compact support and equals $`1` on a neighbourhood of {lean}`K`, then
+$`\operatorname{Op}(c) v - \operatorname{Op}(c) (\chi v)` lies in every $`H^r`, for every
+$`v \in H^t`.
 -/
 theorem memSobolev_toDistr_quantizeSobolev_sub_quantizeSobolev_smulLeftCLM
     {c : Symbol n V W m} (hc : c.HasCompactSpatialSupport) {K : Set (CoordinateSpace n)}
@@ -215,8 +232,9 @@ theorem memSobolev_toDistr_quantizeSobolev_sub_quantizeSobolev_smulLeftCLM
   rw [hdec t v, add_sub_cancel_left]
   exact hsm.memSobolev_toDistr_quantizeSobolev he t r v
 
-/-- The decomposition `F = q # a - (q ∘ a - F) - (q # a - q ∘ a)` behind the local parametrix
-identity, on `H^s`, with `Op(q # a) = Op(q) ∘ Op(a)`. -/
+/-- The decomposition $`F = q \# a - (q \circ a - F) - (q \# a - q \circ a)` behind the local
+parametrix identity, on $`H^s`, with
+$`\operatorname{Op}(q \# a) = \operatorname{Op}(q) \circ \operatorname{Op}(a)`. -/
 private theorem toDistr_quantizeSobolev_eq_sub_sub {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) {q : Symbol n W V (-m)} (hq : q.HasCompactSpatialSupport)
     {F : Symbol n V V 0} (hF : F.HasCompactSpatialSupport)
@@ -235,12 +253,13 @@ private theorem toDistr_quantizeSobolev_eq_sub_sub {a : Symbol n V W m}
   funext p
   simp
 
-/-- **The local parametrix identity.** Let `e` be a left inverse of `a(x, ξ)` at all frequencies
-`‖ξ‖ ≥ R` and all positions `x ∈ U`, and let `φ` be a Schwartz function with `tsupport φ ⊆ U`.
-For the parametrix symbol `q = φ e` of order `-m`,
-`φ u = Op(q) (Op(a) u) - Op(sm) u - Op(rem) u` on every `H^s`, where `sm` is smoothing and `rem`
-has order `-1`, all with compact spatial support; both `q` and `rem` vanish at positions outside
-`tsupport φ`. -/
+/-- *The local parametrix identity.* Let {lean}`e` be a left inverse of $`a(x, \xi)` at all
+frequencies $`\|\xi\| \ge R` and all positions $`x \in U`, and let {lean}`φ` be a Schwartz function
+with {lean}`tsupport φ ⊆ U`. For the parametrix symbol $`q = \varphi e` of order $`-m`,
+$`\varphi u = \operatorname{Op}(q) (\operatorname{Op}(a) u) - \operatorname{Op}(\mathrm{sm}) u - \operatorname{Op}(\mathrm{rem}) u`
+on every $`H^s`, where $`\mathrm{sm}` is smoothing and $`\mathrm{rem}` has order $`-1`, all with
+compact spatial support; both $`q` and $`\mathrm{rem}` vanish at positions outside
+{lean}`tsupport φ`. -/
 theorem exists_isSmoothing_toDistr_smulLeftCLM_eq_quantizeSobolev_sub_sub
     {a : Symbol n V W m} {e : Symbol n W V (-m)} {R : ℝ} (ha : a.HasCompactSpatialSupport)
     {U : Set (CoordinateSpace n)}

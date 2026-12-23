@@ -12,76 +12,83 @@ import Mathlib.Analysis.Analytic.Linear
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.FieldTheory.Separable
 import TauCeti.Analysis.Analytic.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple roots depend analytically on the coefficients
 
-`Sym.coeffEquiv` presents the `n`-th symmetric power of an algebraically closed field as
-the affine space `Fin n → K` of coefficient tuples, and
-`TauCeti/Analysis/Polynomial/SymmetricPower.lean` proves that presentation a *homeomorphism*: the
+{name}`Sym.coeffEquiv` presents the $`n`-th symmetric power of an algebraically closed field as
+the affine space {forward_lean}`Fin n → K` of coefficient tuples, and
+{module}`TauCeti.Analysis.Polynomial.SymmetricPower` proves that presentation a _homeomorphism_: the
 roots of a monic polynomial depend continuously on its coefficients. This file upgrades continuity
-to **analyticity** wherever the roots are simple, which is the analytic input that the elementary
-symmetric charts of `Sym^g(Σ)` need in order to be holomorphic.
+to *analyticity* wherever the roots are simple, which is the analytic input that the elementary
+symmetric charts of $`\operatorname{Sym}^g(\Sigma)` need in order to be holomorphic.
 
 ## The argument
 
 The roots are not a polynomial function of the coefficients, so nothing here is formal. The whole
-file rests on one application of the implicit function theorem to the *free monic polynomial*
+file rests on one application of the implicit function theorem to the _free monic polynomial_
 
-`f (c, z) = z ^ n + ∑ i, c i * z ^ i`,
+$`f(c, z) = z^n + \sum_i c(i) z^i`,
 
-that is, to `TauCeti.Polynomial.monicOfCoeff`, the specialization of Mathlib's
-`Polynomial.freeMonic` at a concrete coefficient tuple. It is a polynomial in the coefficient tuple
-`c` and the argument `z` jointly, hence analytic. Its partial derivative in `z` at a point
-`(c₀, z₀)` is the scalar `P'(z₀)`, where `P` is the monic polynomial with lower coefficients `c₀`;
-multiplication by that scalar is an invertible operator exactly when `z₀` is a **simple** root of
-`P`. The implicit function theorem then produces a function `ψ` of the coefficients, analytic at
-`c₀`, with `ψ c₀ = z₀`, whose value stays a root of the nearby polynomials:
-`TauCeti.Polynomial.exists_analyticAt_isRoot_monicOfCoeff`.
+that is, to {name}`TauCeti.Polynomial.monicOfCoeff`, the specialization of Mathlib's
+{name (scope := "Mathlib.RingTheory.Polynomial.UniversalFactorizationRing")}`Polynomial.freeMonic`
+at a concrete coefficient tuple. It is a polynomial in the coefficient tuple $`c` and the argument
+$`z` jointly, hence analytic. Its partial derivative in $`z` at a point $`(c_0, z_0)` is the scalar
+$`P'(z_0)`, where $`P` is the monic polynomial with lower coefficients $`c_0`; multiplication by
+that scalar is an invertible operator exactly when $`z_0` is a *simple* root of $`P`. The implicit
+function theorem then produces a function $`\psi` of the coefficients, analytic at $`c_0`, with
+$`\psi c_0 = z_0`, whose value stays a root of the nearby polynomials:
+{forward}`TauCeti.Polynomial.exists_analyticAt_isRoot_monicOfCoeff`.
 
-Applying this at each of the `n` roots of a polynomial whose roots are pairwise distinct, and
-noting that pairwise distinctness persists in a neighbourhood, gives an analytic *ordered*
-parametrization `Ψ` of the whole unordered root tuple:
-`TauCeti.Polynomial.exists_analyticAt_monicOfCoeff_eq_prod_X_sub_C`. This is the
-multiplicity-free part of the inverse-chart statement. The colliding-point case over `ℂ` is proved
-separately by the contour-integral argument in `TauCeti/Analysis/Polynomial/RootSum.lean`.
+Applying this at each of the $`n` roots of a polynomial whose roots are pairwise distinct, and
+noting that pairwise distinctness persists in a neighbourhood, gives an analytic _ordered_
+parametrization $`\Psi` of the whole unordered root tuple:
+{forward}`TauCeti.Polynomial.exists_analyticAt_monicOfCoeff_eq_prod_X_sub_C`. This is the
+multiplicity-free part of the inverse-chart statement. The colliding-point case over $`\mathbb{C}`
+is proved separately by the contour-integral argument in
+{module -checked}`TauCeti.Analysis.Polynomial.RootSum`.
 
 Note that no ordering of the roots is canonical: the conclusion is the existence of an analytic
 ordered lift of the (unordered) inverse chart, not analyticity of a preferred root function.
 
 ## Main declarations
 
-* `TauCeti.Polynomial.analyticAt_eval_monicOfCoeff`: the free monic polynomial is analytic in its
-  coefficients and its argument jointly.
-* `TauCeti.Polynomial.exists_analyticAt_isRoot_monicOfCoeff`: **a simple root moves analytically**
-  with the coefficients.
-* `TauCeti.Polynomial.exists_analyticAt_monicOfCoeff_eq_prod_X_sub_C`: a monic polynomial with `n`
-  distinct roots has an analytic ordered parametrization of its roots on a neighbourhood of its
-  coefficient tuple.
-* `Sym.exists_analyticAt_coeffEquiv_symm_eq_ofFn`: the same statement read through the
+* {forward}`TauCeti.Polynomial.analyticAt_eval_monicOfCoeff`: the free monic polynomial is analytic
+  in its coefficients and its argument jointly.
+* {forward}`TauCeti.Polynomial.exists_analyticAt_isRoot_monicOfCoeff`: *a simple root moves
+  analytically* with the coefficients.
+* {forward}`TauCeti.Polynomial.exists_analyticAt_monicOfCoeff_eq_prod_X_sub_C`: a monic polynomial
+  with $`n` distinct roots has an analytic ordered parametrization of its roots on a neighbourhood
+  of its coefficient tuple.
+* {forward}`Sym.exists_analyticAt_coeffEquiv_symm_eq_ofFn`: the same statement read through the
   elementary symmetric chart, as an analytic ordered lift of the inverse chart.
-* `Sym.exists_analyticAt_coeffEquiv_ofFn_localInverse`: **the coefficient map of an
-  ordered tuple is a local analytic isomorphism** at every tuple of pairwise distinct points, the
+* {forward}`Sym.exists_analyticAt_coeffEquiv_ofFn_localInverse`: *the coefficient map of an
+  ordered tuple is a local analytic isomorphism* at every tuple of pairwise distinct points, the
   ordered lift being a two-sided local inverse there.
-* `Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm`: **a coordinate change acts analytically
-  on the elementary symmetric coordinates at multiplicity-free points**. A map `φ` of the
+* {forward}`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm`: *a coordinate change acts analytically
+  on the elementary symmetric coordinates at multiplicity-free points*. A map $`\varphi` of the
   underlying field induces a map of coefficient tuples, sending the coefficients of a polynomial to
-  those of the polynomial whose roots are the `φ`-images of its roots; it is analytic at every
-  coefficient tuple whose roots are distinct and at which `φ` is analytic.
+  those of the polynomial whose roots are the $`\varphi`-images of its roots; it is analytic at
+  every coefficient tuple whose roots are distinct and at which $`\varphi` is analytic.
 
-Following Ozsváth--Szabó
-([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1), a holomorphic coordinate on the
-surface identifies a neighbourhood in `Sym^g(Σ)` with an open subset of `Sym^g(ℂ)`
-(`Sym.isOpenEmbedding_coeffEquiv_comp_map`), and
-`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm` says that changing that coordinate acts
-analytically on the elementary symmetric coordinates of one such patch, at multiplicity-free
-tuples. That is the analytic ingredient for the transition maps of the atlas of
-`TauCeti/Geometry/Manifold/SymmetricPower.lean`. A chart there splits a tuple into the factors
-lying in `k` disjoint patches, of degrees `m 1, …, m k`, and regroups the resulting blocks of
-coefficients along a bijection `(Σ i, Fin (m i)) ≃ Fin n`; the general blockwise assembly is in
-`TauCeti/Analysis/Polynomial/RootSum/Family.lean`. The diagonal, where points collide, is covered
-over `ℂ` by `Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm_of_analyticAt` in
-`TauCeti/Analysis/Polynomial/RootSum.lean`.
+Following Ozsváth--Szabó ([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1), a
+holomorphic coordinate on the surface identifies a neighbourhood in $`\operatorname{Sym}^g(\Sigma)`
+with an open subset of $`\operatorname{Sym}^g(\mathbb{C})`
+({name}`Sym.isOpenEmbedding_coeffEquiv_comp_map`), and
+{forward}`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm` says that changing that coordinate acts
+analytically on the elementary symmetric coordinates of one such patch, at multiplicity-free tuples.
+That is the analytic ingredient for the transition maps of the atlas of
+{module -checked}`TauCeti.Geometry.Manifold.SymmetricPower`. A chart there splits a tuple into the
+factors lying in $`k` disjoint patches, of degrees $`m 1, \ldots, m k`, and regroups the resulting
+blocks of coefficients along a bijection
+$`\left(\Sigma_i \operatorname{Fin}(m(i))\right) \simeq \operatorname{Fin}(n)`; the general
+blockwise assembly is in {module -checked}`TauCeti.Analysis.Polynomial.RootSum.Family`. The
+diagonal, where points collide, is covered over $`\mathbb{C}` by
+{name (scope := "TauCeti.Analysis.Polynomial.RootSum")}`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm_of_analyticAt`
+in {module -checked}`TauCeti.Analysis.Polynomial.RootSum`.
 
 Everything is stated over a complete nontrivially normed field, so it covers the real as well as
 the complex case, except for the elementary polynomial calculus, which needs no completeness; only
@@ -102,8 +109,8 @@ section Elementary
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ}
 
-/-- The free monic polynomial of degree `n`, evaluated at a coefficient tuple and an argument, is
-analytic in the two jointly: it is `z ^ n + ∑ i, c i * z ^ i`. -/
+/-- The free monic polynomial of degree {lean}`n`, evaluated at a coefficient tuple and an argument,
+is analytic in the two jointly: it is $`z^n + \sum_i c(i) z^i`. -/
 theorem analyticAt_eval_monicOfCoeff (q : (Fin n → 𝕜) × 𝕜) :
     AnalyticAt 𝕜 (fun p : (Fin n → 𝕜) × 𝕜 => (monicOfCoeff p.1).eval p.2) q := by
   have hsnd : AnalyticAt 𝕜 (fun p : (Fin n → 𝕜) × 𝕜 => p.2) q := analyticAt_snd
@@ -121,14 +128,14 @@ section SimpleRoot
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {n : ℕ}
 
-/-- **A simple root moves analytically.** If `z₀` is a root of the monic polynomial with lower
-coefficients `c₀` at which the derivative does not vanish, then there is a function `ψ` of the
-coefficients, analytic at `c₀`, with `ψ c₀ = z₀`, whose value at every nearby coefficient tuple is
-a root of the corresponding monic polynomial.
+/-- *A simple root moves analytically.* If {lean}`z₀` is a root of the monic polynomial with lower
+coefficients {lean}`c₀` at which the derivative does not vanish, then there is a function $`\psi` of
+the coefficients, analytic at {lean}`c₀`, with $`\psi c_0 = z_0`, whose value at every nearby
+coefficient tuple is a root of the corresponding monic polynomial.
 
-This is the analytic implicit root theorem `AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`
-applied to the free monic polynomial, whose partial derivative in the argument at `(c₀, z₀)` is
-`P'(z₀)`. -/
+This is the analytic implicit root theorem
+{name}`AnalyticAt.exists_analyticAt_eventually_eq_zero_iff` applied to the free monic polynomial,
+whose partial derivative in the argument at $`(c_0, z_0)` is $`P'(z_0)`. -/
 theorem exists_analyticAt_isRoot_monicOfCoeff {c₀ : Fin n → 𝕜} {z₀ : 𝕜}
     (hroot : (monicOfCoeff c₀).IsRoot z₀)
     (hsimple : (derivative (monicOfCoeff c₀)).eval z₀ ≠ 0) :
@@ -141,12 +148,13 @@ theorem exists_analyticAt_isRoot_monicOfCoeff {c₀ : Fin n → 𝕜} {z₀ : �
 
 /-! ### An analytic ordered parametrization of a multiplicity-free root tuple -/
 
-/-- **The roots of a monic polynomial with distinct roots move analytically.** If the monic
-polynomial with lower coefficients `c₀` is `∏ i, (X - z i)` for a tuple `z` of pairwise distinct
-points, then there is a tuple-valued function `Ψ`, analytic at `c₀`, with `Ψ c₀ = z`, which orders
-the roots of every nearby monic polynomial and remains injective there.
+/-- *The roots of a monic polynomial with distinct roots move analytically.* If the monic polynomial
+with lower coefficients {lean}`c₀` is {lean}`∏ i, (X - C (z i))` for a tuple {lean}`z` of pairwise
+distinct points, then there is a tuple-valued function $`\Psi`, analytic at {lean}`c₀`, with
+$`\Psi c_0 = z`, which orders the roots of every nearby monic polynomial and remains injective
+there.
 
-The initial tuple `z` fixes the labels locally; no ordering of an unordered root tuple is
+The initial tuple {lean}`z` fixes the labels locally; no ordering of an unordered root tuple is
 canonical. -/
 theorem exists_analyticAt_monicOfCoeff_eq_prod_X_sub_C {c₀ z : Fin n → 𝕜}
     (hz : Function.Injective z) (hc₀ : monicOfCoeff c₀ = ∏ i, (X - C (z i))) :
@@ -184,8 +192,8 @@ section AlgClosed
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [IsAlgClosed 𝕜] {n : ℕ}
 
 /-- The inverse elementary symmetric chart admits an analytic ordered lift at every
-multiplicity-free coefficient tuple: near such a tuple the unordered root tuple is `Sym.ofFn` of an
-analytic ordered tuple. -/
+multiplicity-free coefficient tuple: near such a tuple the unordered root tuple is {name}`Sym.ofFn`
+of an analytic ordered tuple. -/
 theorem exists_analyticAt_coeffEquiv_symm_eq_ofFn {c₀ z : Fin n → 𝕜} (hz : Function.Injective z)
     (hc₀ : (coeffEquiv 𝕜 n).symm c₀ = Sym.ofFn z) :
     ∃ Ψ : (Fin n → 𝕜) → (Fin n → 𝕜), Ψ c₀ = z ∧ AnalyticAt 𝕜 Ψ c₀ ∧
@@ -198,13 +206,13 @@ theorem exists_analyticAt_coeffEquiv_symm_eq_ofFn {c₀ z : Fin n → 𝕜} (hz 
   exact toMonic_injective
     (Subtype.ext (((toMonic_coeffEquiv_symm c).trans hc.1).trans (toMonic_ofFn _).symm))
 
-/-- **The coefficient map is a local analytic isomorphism away from the diagonal.** At an ordered
-tuple `z` of pairwise distinct points there is an analytic `Ψ` inverting, on both sides and near
-`z`, the map that reads off the elementary symmetric coordinates of an ordered tuple.
+/-- *The coefficient map is a local analytic isomorphism away from the diagonal.* At an ordered
+tuple {lean}`z` of pairwise distinct points there is an analytic $`\Psi` inverting, on both sides
+and near {lean}`z`, the map that reads off the elementary symmetric coordinates of an ordered tuple.
 
-The left inverse property is what pins the *ordering* down: a nearby polynomial has the same roots
+The left inverse property is what pins the _ordering_ down: a nearby polynomial has the same roots
 as its ordered lift up to a permutation, and the permutation is forced to be the identity because
-each `Ψ i` stays near `z i` while the `z i` are distinct. -/
+each $`\Psi i` stays near $`z(i)` while the $`z(i)` are distinct. -/
 theorem exists_analyticAt_coeffEquiv_ofFn_localInverse {z : Fin n → 𝕜}
     (hz : Function.Injective z) :
     ∃ Ψ : (Fin n → 𝕜) → (Fin n → 𝕜), Ψ (coeffEquiv 𝕜 n (Sym.ofFn z)) = z ∧
@@ -244,17 +252,18 @@ theorem exists_analyticAt_coeffEquiv_ofFn_localInverse {z : Fin n → 𝕜}
   · filter_upwards [hΨ] with c hc
     rw [← hc, Equiv.apply_symm_apply]
 
-/-- **A coordinate change acts analytically on the elementary symmetric coordinates away from the
-diagonal.** A map `φ` of the field induces a map of coefficient tuples, taking the coefficients of
-a monic polynomial to those of the monic polynomial whose roots are the `φ`-images of its roots.
-That induced map is analytic at every coefficient tuple whose roots are pairwise distinct and at
-each of which `φ` is analytic.
+/-- *A coordinate change acts analytically on the elementary symmetric coordinates away from the
+diagonal.* A map {lean}`φ` of the field induces a map of coefficient tuples, taking the coefficients
+of a monic polynomial to those of the monic polynomial whose roots are the {lean}`φ`-images of its
+roots. That induced map is analytic at every coefficient tuple whose roots are pairwise distinct and
+at each of which {lean}`φ` is analytic.
 
-Read on `Sym^g(Σ)`, `φ` is a change of holomorphic coordinate on the surface, so this is the
-analytic ingredient, at multiplicity-free tuples, for the holomorphy of the transition maps of the
-elementary symmetric atlas of `TauCeti/Geometry/Manifold/SymmetricPower.lean`: it treats one
-coordinate patch (`Sym.isOpenEmbedding_coeffEquiv_comp_map`), and assembling the patches a
-chart there decomposes a tuple into is not done. -/
+Read on $`\operatorname{Sym}^g(\Sigma)`, {lean}`φ` is a change of holomorphic coordinate on the
+surface, so this is the analytic ingredient, at multiplicity-free tuples, for the holomorphy of the
+transition maps of the elementary symmetric atlas of
+{module -checked}`TauCeti.Geometry.Manifold.SymmetricPower`: it treats one coordinate patch
+({name}`Sym.isOpenEmbedding_coeffEquiv_comp_map`), and assembling the patches a chart there
+decomposes a tuple into is not done. -/
 theorem analyticAt_coeffEquiv_map_coeffEquiv_symm {φ : 𝕜 → 𝕜} {c₀ z : Fin n → 𝕜}
     (hz : Function.Injective z) (hc₀ : (coeffEquiv 𝕜 n).symm c₀ = Sym.ofFn z)
     (hφ : ∀ i, AnalyticAt 𝕜 φ (z i)) :

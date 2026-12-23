@@ -8,79 +8,90 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Amplitude.LeftSymbol
 public import TauCeti.Analysis.Pseudodifferential.AsymptoticSum
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The asymptotic expansion of the left symbol of an amplitude
 
-Let `a(x, y, ξ)` be an amplitude of order `m` with proper input support: it vanishes for input
-positions `y` outside a compact set as long as the output position `x` stays in a compact set. Its
-left symbol `c = a.leftSymbol ha`, the symbol of order `m` with the same quantization
-(`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol`), has the asymptotic expansion obtained by
-Taylor expanding `a` in `y` at the diagonal `y = x`:
+Let $`a(x, y, \xi)` be an amplitude of order $`m` with proper input support: it vanishes for input
+positions $`y` outside a compact set as long as the output position $`x` stays in a compact set. Its
+left symbol $`c`, given by {name}`TauCeti.Amplitude.leftSymbol` for $`a` and ha,, the symbol of
+order $`m` with the same quantization ({name}`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol`),
+has the asymptotic expansion obtained by Taylor expanding $`a` in $`y` at the diagonal $`y = x`:
 
-`c(x, ξ) ∼ ∑_γ (1 / γ!) ∂_ξ^γ D_y^γ a(x, y, ξ)|_{y = x}`, with `D_y = -i ∂_y`,
+$`c(x, \xi) \sim \sum_\gamma \frac{1}{\gamma!} \partial_\xi^\gamma D_y^\gamma a(x, y, \xi)|_{y = x}`,
+with $`D_y = -i \partial_y`,
 
-meaning that after removing the terms with `|γ| < N` the remainder is a symbol of order `m - N`.
-This file proves this, with an actual remainder symbol. In particular `c` agrees with the
-restriction `a(x, x, ξ)` of `a` to the diagonal up to a symbol of order `m - 1`.
+meaning that after removing the terms with $`|\gamma| < N` the remainder is a symbol of order
+$`m - N`. This file proves this, with an actual remainder symbol. In particular $`c` agrees with the
+restriction $`a(x, x, \xi)` of $`a` to the diagonal up to a symbol of order $`m - 1`.
 
-Summing over words `w = [j₁, …, j_k]` of coordinate indices instead of multi-indices absorbs the
-multinomial coefficients, so the term of order `m - k` is
+Summing over words $`w = [j_1, \ldots, j_k]` of coordinate indices instead of multi-indices absorbs
+the multinomial coefficients, so the term of order $`m - k` is
 
-`TauCeti.Amplitude.leftTerm a k = ((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w a)(x, x, ξ)`
+$`\operatorname{leftTerm}(a, k) = \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w a)(x, x, \xi)`
 
-(`TauCeti.Amplitude.coefficient_leftTerm`). It is defined by the recursion
-`leftTerm a (k + 1) = (-i / (k + 1)) ∑ⱼ leftTerm (∂_{y_j} ∂_{ξ_j} a) k`, starting from the
-restriction `leftTerm a 0 = a.diagonal` of `a` to the diagonal (`TauCeti.Amplitude.diagonal`).
+({forward}`TauCeti.Amplitude.coefficient_leftTerm`). It is defined by the recursion
+$`\operatorname{leftTerm}(a, k + 1) = \frac{-i}{k + 1} \sum_j \operatorname{leftTerm}(\partial_{y_j} \partial_{\xi_j} a, k)`,
+starting from the restriction $`\operatorname{leftTerm}(a, 0) = \operatorname{diagonal}(a)` of $`a`
+to the diagonal ({name}`TauCeti.Amplitude.diagonal`).
 
 ## Main results
 
-* `TauCeti.Amplitude.leftTerm`: the terms of the expansion, with their closed form
-  `TauCeti.Amplitude.coefficient_leftTerm` and the Leibniz rules
-  `TauCeti.Amplitude.spatialDeriv_leftTerm` and
-  `TauCeti.Amplitude.coefficient_frequencyDeriv_leftTerm`. They only depend on the amplitude near
-  the diagonal (`TauCeti.Amplitude.leftTerm_smulPositions`), and for the amplitude `b(y, ξ)` of a
-  right quantization they are `((-i)^k / k!) ∑_{|w| = k} ∂_x^w ∂_ξ^w b`
-  (`TauCeti.Amplitude.coefficient_leftTerm_ofRight`).
-* `TauCeti.Amplitude.leftRemainder a ha N`: the remainder `c - ∑_{k < N} leftTerm a k`, a symbol of
-  order `m - N`.
-* `TauCeti.Amplitude.leftSymbol_eq_sum_leftTerm_add_leftRemainder`: **the expansion**
-  `c = ∑_{k < N} leftTerm a k + leftRemainder a ha N`, for every `N`; in the vocabulary of
-  asymptotic sums, `TauCeti.Amplitude.isAsymptoticSum_leftSymbol`.
-* `TauCeti.Amplitude.leftSymbol_eq_diagonal_add_leftRemainder_one`: `c` is `a(x, x, ξ)` up to a
-  symbol of order `m - 1`.
+* {forward}`TauCeti.Amplitude.leftTerm`: the terms of the expansion, with their closed form
+  {forward}`TauCeti.Amplitude.coefficient_leftTerm` and the Leibniz rules
+  {forward}`TauCeti.Amplitude.spatialDeriv_leftTerm` and
+  {forward}`TauCeti.Amplitude.coefficient_frequencyDeriv_leftTerm`. They only depend on the
+  amplitude near the diagonal ({forward}`TauCeti.Amplitude.leftTerm_smulPositions`), and for the
+  amplitude $`b(y, \xi)` of a right quantization they are
+  $`\frac{(-i)^k}{k!} \sum_{|w| = k} \partial_x^w \partial_\xi^w b`
+  ({forward}`TauCeti.Amplitude.coefficient_leftTerm_ofRight`).
+* {forward}`TauCeti.Amplitude.leftRemainder` of $`a`, ha and $`N`: the remainder
+  $`c - \sum_{k < N} \operatorname{leftTerm}(a, k)`, a symbol of order $`m - N`.
+* {forward}`TauCeti.Amplitude.leftSymbol_eq_sum_leftTerm_add_leftRemainder`: *the expansion*
+  $`c = \sum_{k < N} \operatorname{leftTerm}(a, k) + \operatorname{leftRemainder}(a, ha, N)`, for
+  every $`N`; in the vocabulary of asymptotic sums,
+  {forward}`TauCeti.Amplitude.isAsymptoticSum_leftSymbol`.
+* {forward}`TauCeti.Amplitude.leftSymbol_eq_diagonal_add_leftRemainder_one`: $`c` is $`a(x, x, \xi)`
+  up to a symbol of order $`m - 1`.
 
 ## Proof outline
 
 Interpolate between the restriction to the diagonal and the left symbol by the family
 
-`c_t(x, ξ) = ∫ exp(2πi ⟪θ, x⟫) â(x, θ, ξ + 2π t θ) dθ`, `t ∈ [0, 1]`,
+$`c_t(x, \xi) = \int \exp(2\pi i \langle\theta, x\rangle) \hat{a}(x, \theta, \xi + 2\pi t \theta) \, d\theta`,
+$`t \in [0, 1]`,
 
-whose integrand is `TauCeti.Amplitude.leftIntegrand a (2πt)`, so that `c_1 = c`, and
-`c_0(x, ξ) = a(x, x, ξ)` by Fourier inversion in `y`. Differentiating under the integral sign, and
-using `2π θⱼ ∂_{ξ_j} â = -i (∂_{y_j} ∂_{ξ_j} a)^`, `d/dt c_t(a) = -i ∑ⱼ c_t(∂_{y_j} ∂_{ξ_j} a)`.
-The recursion defining `leftTerm` is the matching identity for the polynomial
-`∑_{k < N} t^k leftTerm a k`. So the derivative of the remainder
-`c_t(a) - ∑_{k < N + 1} t^k leftTerm a k` is `-i` times the sum over `j` of the remainders with `N`
-terms of `∂_{y_j} ∂_{ξ_j} a`, and this remainder vanishes at `t = 0`. By induction on `N` and the
-mean value inequality on `[0, 1]`, the remainder is bounded by `C ⟨ξ⟩ ^ (m - N)`, locally
-uniformly in the position: each step lowers the order of the amplitude by one. The base case is
-the bound `‖c_t(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m`, from
-`TauCeti.Amplitude.HasProperInputSupport.exists_norm_leftIntegrand_le`.
+whose integrand is $`\operatorname{leftIntegrand}(a, 2\pi t)`, so that $`c_1 = c`, and
+$`c_0(x, \xi) = a(x, x, \xi)` by Fourier inversion in $`y`. Differentiating under the integral sign,
+and using $`2\pi \theta_j \partial_{\xi_j} \hat{a} = -i (\partial_{y_j} \partial_{\xi_j} a)^\wedge`,
+$`\frac{d}{dt} c_t(a) = -i \sum_j c_t(\partial_{y_j} \partial_{\xi_j} a)`. The recursion defining
+{forward (full := TauCeti.Amplitude.leftTerm)}`leftTerm` is the matching identity for the polynomial
+$`\sum_{k < N} t^k \operatorname{leftTerm}(a, k)`. So the derivative of the remainder
+$`c_t(a) - \sum_{k < N + 1} t^k \operatorname{leftTerm}(a, k)` is $`-i` times the sum over $`j` of
+the remainders with $`N` terms of $`\partial_{y_j} \partial_{\xi_j} a`, and this remainder vanishes
+at $`t = 0`. By induction on $`N` and the mean value inequality on $`[0, 1]`, the remainder is
+bounded by $`C \langle\xi\rangle^{m - N}`, locally uniformly in the position: each step lowers the
+order of the amplitude by one. The base case is the bound
+$`\|c_t(x, \xi)\| \le C \langle\xi\rangle^m`, from
+{name}`TauCeti.Amplitude.HasProperInputSupport.exists_norm_leftIntegrand_le`.
 
-The derivative estimates follow from the Leibniz rules, which hold for the left symbol and for
-each `leftTerm`: a position derivative `∂_{x_j}` of the remainder of `a` is the sum of the
-remainders of `∂_{x_j} a` and `∂_{y_j} a`, and a frequency derivative `∂_{ξ_j}` is the remainder
-of `∂_{ξ_j} a`, an amplitude of order `m - 1`. An induction on the number of derivatives then
-gives every symbol estimate of order `m - N`
-(`TauCeti.Amplitude.exists_norm_mixedDeriv_le_of_leibniz`). The argument parallels the composition
-expansion of `TauCeti.Analysis.Pseudodifferential.Composition.Expansion`.
+The derivative estimates follow from the Leibniz rules, which hold for the left symbol and for each
+{forward (full := TauCeti.Amplitude.leftTerm)}`leftTerm`: a position derivative $`\partial_{x_j}` of
+the remainder of $`a` is the sum of the remainders of $`\partial_{x_j} a` and $`\partial_{y_j} a`,
+and a frequency derivative $`\partial_{\xi_j}` is the remainder of $`\partial_{\xi_j} a`, an
+amplitude of order $`m - 1`. An induction on the number of derivatives then gives every symbol
+estimate of order $`m - N` ({name}`TauCeti.Amplitude.exists_norm_mixedDeriv_le_of_leibniz`). The
+argument parallels the composition expansion of
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Composition.Expansion`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.21)–(1.28).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7.
 -/
 
 public section
@@ -101,11 +112,13 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
 
 section Term
 
-/-- The term of order `m - k` in the asymptotic expansion of the left symbol of an amplitude `a`:
-`((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w a)(x, x, ξ)`, the sum running over the words `w` of
-coordinate indices of length `k` (`coefficient_leftTerm`). It is defined by the recursion
-`leftTerm a (k + 1) = (-i / (k + 1)) ∑ⱼ leftTerm (∂_{y_j} ∂_{ξ_j} a) k`, starting from the
-restriction `leftTerm a 0 = a.diagonal` to the diagonal. -/
+/-- The term of order $`m - k` in the asymptotic expansion of the left symbol of an amplitude $`a`:
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w a)(x, x, \xi)`, the sum running over
+the words $`w` of coordinate indices of length {lean}`k` ({forward}`coefficient_leftTerm`). It is
+defined by the recursion
+$`\operatorname{leftTerm}(a, k + 1) = \frac{-i}{k + 1} \sum_j \operatorname{leftTerm}(\partial_{y_j} \partial_{\xi_j} a, k)`,
+starting from the restriction $`\operatorname{leftTerm}(a, 0) = \operatorname{diagonal}(a)` to the
+diagonal. -/
 def leftTerm : {m : ℝ} → Amplitude n V W m → (k : ℕ) → Symbol n V W (m - k)
   | _, a, 0 => Symbol.inclusion (by simp) a.diagonal
   | _, a, k + 1 => Symbol.inclusion (by push_cast; linarith)
@@ -131,7 +144,7 @@ theorem coefficient_leftTerm_succ (a : Amplitude n V W m) (k : ℕ)
       ∑ j, ((spatialDerivSnd j (frequencyDeriv j a)).leftTerm k).coefficient p := by
   simp [leftTerm_succ]
 
-/-- The coefficient of `∂_{y_j} ∂_{ξ_j} a`. -/
+/-- The coefficient of $`\partial_{y_j} \partial_{\xi_j} a`. -/
 private theorem coefficient_spatialDerivSnd_frequencyDeriv (j : Fin n) (a : Amplitude n V W m) :
     (spatialDerivSnd j (frequencyDeriv j a)).coefficient =
       iteratedFDerivAlong ℝ [(0, EuclideanSpace.single j 1, 0), (0, 0, EuclideanSpace.single j 1)]
@@ -140,10 +153,12 @@ private theorem coefficient_spatialDerivSnd_frequencyDeriv (j : Fin n) (a : Ampl
     coefficient_frequencyDeriv_eq_iteratedFDerivAlong, ← iteratedFDerivAlong_append,
     List.singleton_append]
 
-/-- **The terms of the expansion** are `((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w a)(x, x, ξ)`, the
-sum running over the words `w` of coordinate indices of length `k`. Grouping the words by the
-multi-index they determine gives the familiar form `∑_{|γ| = k} (1 / γ!) ∂_ξ^γ D_y^γ a` with
-`D_y = -i ∂_y`. -/
+/-- *The terms of the expansion* are
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w a)(x, x, \xi)`, the sum running over
+the words $`w` of coordinate indices of length {lean}`k`. Grouping the words by the multi-index they
+determine gives the familiar form
+$`\sum_{|\gamma| = k} \frac{1}{\gamma!} \partial_\xi^\gamma D_y^\gamma a` with
+$`D_y = -i \partial_y`. -/
 theorem coefficient_leftTerm (a : Amplitude n V W m) (k : ℕ) (x ξ : CoordinateSpace n) :
     (a.leftTerm k).coefficient (x, ξ) = ((-Complex.I) ^ k / k.factorial) •
       ∑ w : Fin k → Fin n, iteratedFDerivAlong ℝ
@@ -170,8 +185,8 @@ theorem coefficient_leftTerm (a : Amplitude n V W m) (k : ℕ) (x ξ : Coordinat
       exact List.Perm.cons _ List.perm_middle.symm
 
 /-- The terms of the expansion only depend on the amplitude near the diagonal: multiplying by a
-smooth function `φ(x, y)` equal to `1` near every point `(x, x)` of the diagonal does not change
-them. -/
+smooth function $`\varphi(x, y)` equal to $`1` near every point $`(x, x)` of the diagonal does not
+change them. -/
 theorem leftTerm_smulPositions {φ : CoordinateSpace n × CoordinateSpace n → ℂ}
     (hφ : ContDiff ℝ ∞ φ) (hφ₁ : ∀ x, φ =ᶠ[𝓝 (x, x)] 1) (a : Amplitude n V W m) (k : ℕ) :
     (a.smulPositions φ hφ).leftTerm k = a.leftTerm k := by
@@ -187,15 +202,16 @@ theorem leftTerm_smulPositions {φ : CoordinateSpace n × CoordinateSpace n → 
     rw [coefficient_smulPositions, hp, Pi.one_apply, one_smul]
   exact (h.iteratedFDerivAlong _).eq_of_nhds
 
-/-- **The terms of the expansion of a right quantization.** For the amplitude `b(y, ξ)` of the
-right quantization of a symbol `b`, the term of order `m - k` is
-`((-i)^k / k!) ∑_{|w| = k} ∂_x^w ∂_ξ^w b(x, ξ)`, that is `∑_{|γ| = k} (1 / γ!) ∂_ξ^γ D_x^γ b`. -/
+/-- *The terms of the expansion of a right quantization.* For the amplitude $`b(y, \xi)` of the
+right quantization of a symbol {lean}`b`, the term of order $`m - k` is
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} \partial_x^w \partial_\xi^w b(x, \xi)`, that is
+$`\sum_{|\gamma| = k} \frac{1}{\gamma!} \partial_\xi^\gamma D_x^\gamma b`. -/
 theorem coefficient_leftTerm_ofRight (b : Symbol n V W m) (k : ℕ) (x ξ : CoordinateSpace n) :
     ((ofRight b).leftTerm k).coefficient (x, ξ) = ((-Complex.I) ^ k / k.factorial) •
       ∑ w : Fin k → Fin n, mixedDeriv (List.ofFn w) (List.ofFn w) b.coefficient x ξ := by
   simp only [coefficient_leftTerm, iteratedFDerivAlong_amplitudeDirections_nil_ofRight]
 
-/-- **Leibniz rule in the position** for the terms of the expansion. -/
+/-- *Leibniz rule in the position* for the terms of the expansion. -/
 theorem spatialDeriv_leftTerm (l : Fin n) (a : Amplitude n V W m) (k : ℕ) :
     Symbol.spatialDeriv l (a.leftTerm k) =
       (spatialDerivFst l a).leftTerm k + (spatialDerivSnd l a).leftTerm k := by
@@ -209,7 +225,7 @@ theorem spatialDeriv_leftTerm (l : Fin n) (a : Amplitude n V W m) (k : ℕ) :
     rw [ih, spatialDerivFst_spatialDerivSnd_comm, spatialDerivFst_frequencyDeriv_comm,
       spatialDerivSnd_comm l j, spatialDerivSnd_frequencyDeriv_comm l j]
 
-/-- **Leibniz rule in the frequency** for the terms of the expansion. The orders of the two sides
+/-- *Leibniz rule in the frequency* for the terms of the expansion. The orders of the two sides
 differ by their presentation, so the rule is stated for their coefficients. -/
 theorem coefficient_frequencyDeriv_leftTerm (l : Fin n) (a : Amplitude n V W m) (k : ℕ)
     (p : CoordinateSpace n × CoordinateSpace n) :
@@ -228,24 +244,28 @@ theorem coefficient_frequencyDeriv_leftTerm (l : Fin n) (a : Amplitude n V W m) 
 
 end Term
 
-/-! ### The interpolating family `c_t` -/
+/-! ### The interpolating family $`c_t` -/
 
 section Scaled
 
 variable {a : Amplitude n V W m}
 
 variable (a) in
-/-- The family `c_t(x, ξ) = ∫ exp(2πi ⟪θ, x⟫) â(x, θ, ξ + 2π t θ) dθ` interpolating between the
-restriction of `a` to the diagonal (`t = 0`) and its left symbol (`t = 1`). -/
+/-- The family
+$`c_t(x, \xi) = \int \exp(2\pi i \langle\theta, x\rangle) \hat{a}(x, \theta, \xi + 2\pi t \theta) \, d\theta`
+interpolating between the restriction of {lean}`a` to the diagonal ($`t = 0`) and its left symbol
+($`t = 1`). -/
 private def scaledLeft (t : ℝ) (x ξ : CoordinateSpace n) : V →L[ℂ] W :=
   ∫ θ, leftIntegrand a (t * (2 * π)) (x, ξ) θ
 
-/-- The frequency shifts `2π t θ` of the family with `|t| ≤ 2` are at most `4π ‖θ‖`. -/
+/-- The frequency shifts $`2\pi t \theta` of the family with $`|t| \le 2` are at most
+$`4\pi \|\theta\|`. -/
 private theorem abs_mul_two_pi_le {t : ℝ} (ht : |t| ≤ 2) : |t * (2 * π)| ≤ 4 * π := by
   rw [abs_mul, abs_of_pos Real.two_pi_pos]
   nlinarith [Real.pi_pos]
 
-/-- `‖c_t(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m`, uniformly for `|t| ≤ 2` and positions in a compact set. -/
+/-- $`\|c_t(x, \xi)\| \le C \langle\xi\rangle^m`, uniformly for $`|t| \le 2` and positions in a
+compact set. -/
 private theorem exists_norm_scaledLeft_le (ha : a.HasProperInputSupport)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ x ∈ K, ∀ ξ,
@@ -261,13 +281,13 @@ private theorem exists_norm_scaledLeft_le (ha : a.HasProperInputSupport)
   rw [integral_const_mul]
   ring
 
-/-- At `t = 1` the family is the left symbol. -/
+/-- At $`t = 1` the family is the left symbol. -/
 private theorem scaledLeft_one (ha : a.HasProperInputSupport) (x ξ : CoordinateSpace n) :
     scaledLeft a 1 x ξ = (a.leftSymbol ha).coefficient (x, ξ) := by
   simp only [scaledLeft, leftIntegrand_apply, one_mul, coefficient_leftSymbol]
 
-/-- At `t = 0` the family is the restriction of `a` to the diagonal, by Fourier inversion in the
-input position. -/
+/-- At $`t = 0` the family is the restriction of {lean}`a` to the diagonal, by Fourier inversion in
+the input position. -/
 private theorem scaledLeft_zero [CompleteSpace W] (ha : a.HasProperInputSupport)
     (x ξ : CoordinateSpace n) :
     scaledLeft a 0 x ξ = a.coefficient (x, x, ξ) := by
@@ -280,9 +300,10 @@ private theorem scaledLeft_zero [CompleteSpace W] (ha : a.HasProperInputSupport)
   rw [h, ← hg, ← SchwartzMap.fourier_coe, ← Real.fourierInv_eq, ← SchwartzMap.fourierInv_coe,
     fourierInv_fourier_eq, hg]
 
-/-- **Differentiation in the parameter** of the integrand: since
-`2π θⱼ ∂_{ξ_j} â = -i (∂_{y_j} ∂_{ξ_j} a)^`, `d/dt` of the integrand of `c_t(a)` is `-i ∑ⱼ` the
-integrand of `c_t(∂_{y_j} ∂_{ξ_j} a)`. -/
+/-- *Differentiation in the parameter* of the integrand: since
+$`2\pi \theta_j \partial_{\xi_j} \hat{a} = -i (\partial_{y_j} \partial_{\xi_j} a)^\wedge`,
+$`\frac{d}{dt}` of the integrand of $`c_t(a)` is $`-i \sum_j` the integrand of
+$`c_t(\partial_{y_j} \partial_{\xi_j} a)`. -/
 private theorem hasDerivAt_leftIntegrand (ha : a.HasProperInputSupport) (t : ℝ)
     (x ξ θ : CoordinateSpace n) :
     HasDerivAt (fun t ↦ leftIntegrand a (t * (2 * π)) (x, ξ) θ)
@@ -311,8 +332,8 @@ private theorem hasDerivAt_leftIntegrand (ha : a.HasProperInputSupport) (t : ℝ
   push_cast
   linear_combination (↑(𝐞 ⟪θ, x⟫) * 2 * ↑π * ↑(θ.ofLp j) : ℂ) * Complex.I_sq
 
-/-- **Differentiation in the parameter** under the integral sign:
-`d/dt c_t(a) = -i ∑ⱼ c_t(∂_{y_j} ∂_{ξ_j} a)`. -/
+/-- *Differentiation in the parameter* under the integral sign:
+$`\frac{d}{dt} c_t(a) = -i \sum_j c_t(\partial_{y_j} \partial_{\xi_j} a)`. -/
 private theorem hasDerivAt_scaledLeft (ha : a.HasProperInputSupport) {t₀ : ℝ} (ht₀ : |t₀| ≤ 1)
     (x ξ : CoordinateSpace n) :
     HasDerivAt (fun t ↦ scaledLeft a t x ξ)
@@ -365,13 +386,13 @@ section Remainder
 variable {a : Amplitude n V W m}
 
 variable (a) in
-/-- The remainder `c_t(a) - ∑_{k < N} t^k leftTerm a k` of the expansion along the interpolating
-family. -/
+/-- The remainder $`c_t(a) - \sum_{k < N} t^k \operatorname{leftTerm}(a, k)` of the expansion along
+the interpolating family. -/
 private def remainderAt (N : ℕ) (t : ℝ) (x ξ : CoordinateSpace n) : V →L[ℂ] W :=
   scaledLeft a t x ξ - ∑ k ∈ range N, t ^ k • (a.leftTerm k).coefficient (x, ξ)
 
-/-- The derivative of the polynomial part `∑_{k < N + 1} t^k leftTerm a k` is given by the
-recursion defining `leftTerm`. -/
+/-- The derivative of the polynomial part $`\sum_{k < N + 1} t^k \operatorname{leftTerm}(a, k)` is
+given by the recursion defining {name}`leftTerm`. -/
 private theorem hasDerivAt_sum_pow_smul_leftTerm (N : ℕ) (a : Amplitude n V W m)
     (x ξ : CoordinateSpace n) (t : ℝ) :
     HasDerivAt (fun t : ℝ ↦ ∑ k ∈ range (N + 1), t ^ k • (a.leftTerm k).coefficient (x, ξ))
@@ -390,8 +411,8 @@ private theorem hasDerivAt_sum_pow_smul_leftTerm (N : ℕ) (a : Amplitude n V W 
   push_cast
   field_simp
 
-/-- The derivative in `t` of the remainder with `N + 1` terms is `-i ∑ⱼ` the remainders with `N`
-terms of `∂_{y_j} ∂_{ξ_j} a`. -/
+/-- The derivative in {lean}`t` of the remainder with $`N + 1` terms is $`-i \sum_j` the remainders
+with {lean}`N` terms of $`\partial_{y_j} \partial_{\xi_j} a`. -/
 private theorem hasDerivAt_remainderAt (ha : a.HasProperInputSupport) (N : ℕ) {t : ℝ}
     (ht : |t| ≤ 1) (x ξ : CoordinateSpace n) :
     HasDerivAt (fun t ↦ remainderAt a (N + 1) t x ξ)
@@ -401,15 +422,16 @@ private theorem hasDerivAt_remainderAt (ha : a.HasProperInputSupport) (N : ℕ) 
   simp only [remainderAt, smul_sub, Finset.smul_sum, Finset.sum_sub_distrib, smul_comm (t ^ _)]
   rw [Finset.sum_comm]
 
-/-- The remainder vanishes at `t = 0`. -/
+/-- The remainder vanishes at $`t = 0`. -/
 private theorem remainderAt_zero [CompleteSpace W] (ha : a.HasProperInputSupport) (N : ℕ)
     (x ξ : CoordinateSpace n) :
     remainderAt a (N + 1) 0 x ξ = 0 := by
   rw [remainderAt, scaledLeft_zero ha, Finset.sum_range_succ']
   simp
 
-/-- **The remainder estimate.** `‖c_t(a) - ∑_{k < N} t^k leftTerm a k‖ ≤ C ⟨ξ⟩ ^ (m - N)`,
-uniformly for `t ∈ [0, 1]` and positions in a compact set. -/
+/-- *The remainder estimate.*
+$`\|c_t(a) - \sum_{k < N} t^k \operatorname{leftTerm}(a, k)\| \le C \langle\xi\rangle^{m - N}`,
+uniformly for $`t \in [0, 1]` and positions in a compact set. -/
 private theorem exists_norm_remainderAt_le [CompleteSpace W] (N : ℕ) :
     ∀ {m : ℝ} {a : Amplitude n V W m}, a.HasProperInputSupport →
       ∀ {K : Set (CoordinateSpace n)}, IsCompact K → ∃ C, 0 ≤ C ∧ ∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -454,7 +476,8 @@ section Symbol
 
 variable {a : Amplitude n V W m}
 
-/-- The remainder `c - ∑_{k < N} leftTerm a k`, as a symbol of order `m`. -/
+/-- The remainder $`c - \sum_{k < N} \operatorname{leftTerm}(a, k)`, as a symbol of order {lean}`m`.
+-/
 private def remainderSymbol (ha : a.HasProperInputSupport) (N : ℕ) : Symbol n V W m :=
   a.leftSymbol ha -
     ∑ k ∈ range N, Symbol.inclusion (sub_le_self _ (Nat.cast_nonneg k)) (a.leftTerm k)
@@ -481,7 +504,7 @@ private theorem coefficient_frequencyDeriv_remainderSymbol (ha : a.HasProperInpu
     Symbol.frequencyDeriv_inclusion, Symbol.coefficient_inclusion, Pi.sub_apply, Finset.sum_apply,
     frequencyDeriv_leftSymbol, coefficient_frequencyDeriv_leftTerm]
 
-/-- The symbol estimates of order `m - N` for the remainder, from the Leibniz rules. -/
+/-- The symbol estimates of order $`m - N` for the remainder, from the Leibniz rules. -/
 private theorem exists_bound_remainderSymbol [CompleteSpace W] (ha : a.HasProperInputSupport)
     (N : ℕ) (α β : List (Fin n)) {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ‖mixedDeriv α β (remainderSymbol ha N).coefficient x ξ‖ ≤
@@ -504,8 +527,9 @@ private theorem exists_bound_remainderSymbol [CompleteSpace W] (ha : a.HasProper
 variable [CompleteSpace W]
 
 variable (a) in
-/-- The remainder `c - ∑_{k < N} leftTerm a k` of the expansion of the left symbol `c` of `a`
-after `N` terms, a symbol of order `m - N` (`leftSymbol_eq_sum_leftTerm_add_leftRemainder`). -/
+/-- The remainder $`c - \sum_{k < N} \operatorname{leftTerm}(a, k)` of the expansion of the left
+symbol $`c` of {lean}`a` after {lean}`N` terms, a symbol of order $`m - N`
+({forward}`leftSymbol_eq_sum_leftTerm_add_leftRemainder`). -/
 def leftRemainder (ha : a.HasProperInputSupport) (N : ℕ) : Symbol n V W (m - N) where
   coefficient := (remainderSymbol ha N).coefficient
   contDiff_coefficient := (remainderSymbol ha N).contDiff_coefficient
@@ -517,11 +541,12 @@ theorem coefficient_leftRemainder (ha : a.HasProperInputSupport) (N : ℕ) :
       (a.leftSymbol ha).coefficient - ∑ k ∈ range N, (a.leftTerm k).coefficient := by
   simp [leftRemainder, remainderSymbol]
 
-/-- **The asymptotic expansion of the left symbol of an amplitude.** For an amplitude `a` of order
-`m` with proper input support and every `N`,
-`a.leftSymbol ha = ∑_{k < N} leftTerm a k + leftRemainder a ha N`, where `leftTerm a k` is the
-term `((-i)^k / k!) ∑_{|w| = k} (∂_y^w ∂_ξ^w a)(x, x, ξ)` of order `m - k` and the remainder is a
-symbol of order `m - N`. -/
+/-- *The asymptotic expansion of the left symbol of an amplitude.* For an amplitude {lean}`a` of
+order {lean}`m` with proper input support and every {lean}`N`,
+$`\operatorname{leftSymbol}(a, ha) = \sum_{k < N} \operatorname{leftTerm}(a, k) + \operatorname{leftRemainder}(a, ha, N)`,
+where {name}`leftTerm` applied to {lean}`a` and $`k` is the term
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_y^w \partial_\xi^w a)(x, x, \xi)` of order $`m - k` and
+the remainder is a symbol of order $`m - N`. -/
 theorem leftSymbol_eq_sum_leftTerm_add_leftRemainder (ha : a.HasProperInputSupport) (N : ℕ) :
     a.leftSymbol ha =
       ∑ k ∈ range N, Symbol.inclusion (sub_le_self _ (Nat.cast_nonneg k)) (a.leftTerm k) +
@@ -529,16 +554,16 @@ theorem leftSymbol_eq_sum_leftTerm_add_leftRemainder (ha : a.HasProperInputSuppo
   ext1
   simp
 
-/-- The left symbol of an amplitude `a` agrees with its restriction `a(x, x, ξ)` to the diagonal
-up to a symbol of order `m - 1`. -/
+/-- The left symbol of an amplitude {lean}`a` agrees with its restriction $`a(x, x, \xi)` to the
+diagonal up to a symbol of order $`m - 1`. -/
 theorem leftSymbol_eq_diagonal_add_leftRemainder_one (ha : a.HasProperInputSupport) :
     a.leftSymbol ha = a.diagonal + Symbol.inclusion (by simp) (a.leftRemainder ha 1) := by
   ext1
   funext p
   simp [leftTerm_zero]
 
-/-- The left symbol of an amplitude `a` is an asymptotic sum of the terms `leftTerm a k` of order
-`m - k`. -/
+/-- The left symbol of an amplitude {lean}`a` is an asymptotic sum of the terms {name}`leftTerm`
+applied to {lean}`a` and $`k` of order $`m - k`. -/
 theorem isAsymptoticSum_leftSymbol (ha : a.HasProperInputSupport) :
     (Symbol.inclusion (by simp) (a.leftSymbol ha) :
       Symbol n V W (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum a.leftTerm :=

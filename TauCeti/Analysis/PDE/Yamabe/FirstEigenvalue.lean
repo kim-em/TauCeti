@@ -12,67 +12,84 @@ import TauCeti.Geometry.Manifold.Riemannian.Schrodinger.GroundState
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.Order.Filter.Extr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bottom of the spectrum of the conformal Laplacian
 
-Let `(M, g)` be a closed smooth Riemannian manifold of dimension `n`, with conformal Laplacian
-`L_g = aₙ Δ⁺_g + Scal_g` and weak energy form `E_g(w, w) = aₙ ∫ |∇w|² dV + ∫ Scal_g w² dV` on
-`H¹(M)` (`TauCeti.Yamabe.energyForm`). At the exponent `q = 2` the subcritical Yamabe quotient is
-the **Rayleigh quotient** of `L_g`,
+Let $`(M, g)` be a closed smooth Riemannian manifold of dimension $`n`, with conformal Laplacian
+$`L_g = a_n \Delta^+_g + \operatorname{Scal}_g` and weak energy form
+$`E_g(w, w) = a_n \int |\nabla w|^2 \, dV + \int \operatorname{Scal}_g w^2 \, dV` on $`H^1(M)`
+({name}`TauCeti.Yamabe.energyForm`). At the exponent $`q = 2` the subcritical Yamabe quotient is the
+*Rayleigh quotient* of $`L_g`,
 
-`Q²(w) = E_g(w, w) / ‖w‖²_{L²}` (`TauCeti.Yamabe.subcriticalYamabeQuotient_two`),
+$`Q^2(w) = E_g(w, w) / \|w\|^2_{L^2}` ({forward}`TauCeti.Yamabe.subcriticalYamabeQuotient_two`),
 
-and its infimum over nonzero `w ∈ H¹(M)` is the variational form of the first eigenvalue
-`λ₁(L_g)` of `L_g` (`TauCeti.Yamabe.firstEigenvalue`), equal to the subcritical Yamabe constant at
-`q = 2` (`firstEigenvalue_eq_sInf_subcriticalYamabeQuotient_two`). This file develops the
-properties of `λ₁(L_g)`:
+and its infimum over nonzero $`w \in H^1(M)` is the variational form of the first eigenvalue
+$`\lambda_1(L_g)` of $`L_g` ({forward}`TauCeti.Yamabe.firstEigenvalue`), equal to the subcritical
+Yamabe constant at $`q = 2`
+({forward (full := TauCeti.Yamabe.firstEigenvalue_eq_sInf_subcriticalYamabeQuotient_two)}`firstEigenvalue_eq_sInf_subcriticalYamabeQuotient_two`).
+This file develops the properties of $`\lambda_1(L_g)`:
 
-* **The Rayleigh inequality** `λ₁ ‖w‖²_{L²} ≤ E_g(w, w)` for every `w ∈ H¹(M)`
-  (`firstEigenvalue_mul_le_energyForm`), and `λ₁` is the largest such constant on a nonempty `M`
-  (`le_firstEigenvalue_iff`).
-* **Minimizers are exactly the weak eigenfunctions.** `E_g(w, w) = λ₁ ‖w‖²_{L²}` if and only if
-  `E_g(w, v) = λ₁ ⟪w, v⟫_{L²}` for every `v ∈ H¹(M)`
-  (`energyForm_self_eq_firstEigenvalue_mul_iff`): for a minimizer, the quadratic
-  `t ↦ E_g(w + t v, w + t v) - λ₁ ‖w + t v‖²_{L²}` is nonnegative and vanishes at `t = 0`.
-* **Positive eigenfunctions.** If a smooth positive `u` solves `L_g u = c u`, then `c = λ₁`
-  (`firstEigenvalue_eq_of_conformalLaplacian_eq_mul`). Writing a smooth `φ` as
-  `u v`, the pointwise identity `|∇(u v)|² = ⟪∇(u v²), ∇u⟫ + u² |∇v|²` gives
-  `E_g(φ, φ) ≥ E_g(u v², u) = c ‖φ‖²_{L²}`, and density of smooth functions extends this to
-  `H¹(M)`.
-* **The mean scalar curvature bounds `λ₁`.** On a nonempty `M`, testing with the constant function
-  gives `λ₁ ≤ ∫ Scal_g dV / Vol(M, g)`
-  (`firstEigenvalue_le_integral_scalarCurvature_div`), with equality exactly when
-  `Scal_g` is constant (`firstEigenvalue_eq_integral_scalarCurvature_div_iff`).
-  If `Scal_g` is constant, then the constant function is a positive eigenfunction. Conversely, in
-  the equality case the constant function is a minimizer, hence a weak eigenfunction, and
-  `L_g 1 = Scal_g`.
-* **The sign of the Yamabe invariant.** In dimension `n > 2`, the Yamabe invariant
-  `Y = inf {Q_g(w) | w ≠ 0}` has the sign of `λ₁(L_g)` (`sign_sInf_weakYamabeQuotient_eq`), by
-  `TauCeti.Yamabe.sign_sInf_subcriticalYamabeQuotient_eq` at the exponents `pₙ` and `2`.
-* **The infimum is attained.** In dimension `n > 2` on a nonempty `M`, `λ₁` is the least Rayleigh
-  quotient (`isLeast_firstEigenvalue`), by the subcritical direct method at the exponent `2`.
-* **The first eigenfunction.** On a connected `M` of dimension `n > 2`, `λ₁` has a smooth
-  eigenfunction `φ` that is positive everywhere, and `λ₁` is simple: the smooth solutions of
-  `L_g u = λ₁ u` and the weak eigenfunctions in `H¹(M)` are exactly the multiples of `φ`
-  (`exists_pos_conformalLaplacian_eq_firstEigenvalue_mul`). Since
-  `L_g = aₙ (Δ⁺ + Scal_g / aₙ)`, this is the principal eigenfunction of the Schrödinger operator
-  `Δ⁺ + Scal_g / aₙ` (`TauCeti.Manifold.exists_pos_eigenfunction_neg_laplaceBeltrami_add`), and
-  `λ₁ = aₙ μ₁(Δ⁺ + Scal_g / aₙ)`. Elliptic regularity makes every weak eigenfunction of `L_g`
-  smooth (`exists_eq_ofSmooth_and_conformalLaplacian_eq_mul`).
-* **The maximum principle when `λ₁ > 0`.** On a connected `M` of dimension `n > 2` with `λ₁ > 0`,
-  a `C²` function `u` with `L_g u ≥ 0` is nonnegative
-  (`nonneg_of_conformalLaplacian_nonneg`), and positive everywhere unless it vanishes
-  identically (`pos_of_conformalLaplacian_nonneg`). If `t` is the least value of `u / φ` and
-  `t < 0`, then `u - t φ ≥ 0` vanishes somewhere while `L_g (u - t φ) > 0`, which the strong
-  maximum principle `TauCeti.Manifold.pos_of_laplaceBeltrami_le_mul` excludes.
+* *The Rayleigh inequality* $`\lambda_1 \|w\|^2_{L^2} \le E_g(w, w)` for every $`w \in H^1(M)`
+  ({forward (full := TauCeti.Yamabe.firstEigenvalue_mul_le_energyForm)}`firstEigenvalue_mul_le_energyForm`),
+  and $`\lambda_1` is the largest such constant on a nonempty $`M`
+  ({forward (full := TauCeti.Yamabe.le_firstEigenvalue_iff)}`le_firstEigenvalue_iff`).
+* *Minimizers are exactly the weak eigenfunctions.* $`E_g(w, w) = \lambda_1 \|w\|^2_{L^2}` if and
+  only if $`E_g(w, v) = \lambda_1 \langle w, v \rangle_{L^2}` for every $`v \in H^1(M)`
+  ({forward (full := TauCeti.Yamabe.energyForm_self_eq_firstEigenvalue_mul_iff)}`energyForm_self_eq_firstEigenvalue_mul_iff`):
+  for a minimizer, the quadratic $`t \mapsto E_g(w + t v, w + t v) - \lambda_1 \|w + t v\|^2_{L^2}`
+  is nonnegative and vanishes at $`t = 0`.
+* *Positive eigenfunctions.* If a smooth positive $`u` solves $`L_g u = c u`, then $`c = \lambda_1`
+  ({forward (full := TauCeti.Yamabe.firstEigenvalue_eq_of_conformalLaplacian_eq_mul)}`firstEigenvalue_eq_of_conformalLaplacian_eq_mul`).
+  Writing a smooth $`\varphi` as $`u v`, the pointwise identity
+  $`|\nabla(u v)|^2 = \langle \nabla(u v^2), \nabla u \rangle + u^2 |\nabla v|^2` gives
+  $`E_g(\varphi, \varphi) \ge E_g(u v^2, u) = c \|\varphi\|^2_{L^2}`, and density of smooth
+  functions extends this to $`H^1(M)`.
+* *The mean scalar curvature bounds $`\lambda_1`.* On a nonempty $`M`, testing with the constant
+  function gives $`\lambda_1 \le \int \operatorname{Scal}_g \, dV / \operatorname{Vol}(M, g)`
+  ({forward (full := TauCeti.Yamabe.firstEigenvalue_le_integral_scalarCurvature_div)}`firstEigenvalue_le_integral_scalarCurvature_div`),
+  with equality exactly when $`\operatorname{Scal}_g` is constant
+  ({forward (full := TauCeti.Yamabe.firstEigenvalue_eq_integral_scalarCurvature_div_iff)}`firstEigenvalue_eq_integral_scalarCurvature_div_iff`).
+  If $`\operatorname{Scal}_g` is constant, then the constant function is a positive eigenfunction.
+  Conversely, in the equality case the constant function is a minimizer, hence a weak eigenfunction,
+  and $`L_g 1 = \operatorname{Scal}_g`.
+* *The sign of the Yamabe invariant.* In dimension $`n > 2`, the Yamabe invariant
+  $`Y = \inf \{Q_g(w) \mid w \ne 0\}` has the sign of $`\lambda_1(L_g)`
+  ({forward (full := TauCeti.Yamabe.sign_sInf_weakYamabeQuotient_eq)}`sign_sInf_weakYamabeQuotient_eq`),
+  by {name}`TauCeti.Yamabe.sign_sInf_subcriticalYamabeQuotient_eq` at the exponents $`p_n` and $`2`.
+* *The infimum is attained.* In dimension $`n > 2` on a nonempty $`M`, $`\lambda_1` is the least
+  Rayleigh quotient
+  ({forward (full := TauCeti.Yamabe.isLeast_firstEigenvalue)}`isLeast_firstEigenvalue`), by the
+  subcritical direct method at the exponent $`2`.
+* *The first eigenfunction.* On a connected $`M` of dimension $`n > 2`, $`\lambda_1` has a smooth
+  eigenfunction $`\varphi` that is positive everywhere, and $`\lambda_1` is simple: the smooth
+  solutions of $`L_g u = \lambda_1 u` and the weak eigenfunctions in $`H^1(M)` are exactly the
+  multiples of $`\varphi`
+  ({forward (full := TauCeti.Yamabe.exists_pos_conformalLaplacian_eq_firstEigenvalue_mul)}`exists_pos_conformalLaplacian_eq_firstEigenvalue_mul`).
+  Since $`L_g = a_n (\Delta^+ + \operatorname{Scal}_g / a_n)`, this is the principal eigenfunction
+  of the Schrödinger operator $`\Delta^+ + \operatorname{Scal}_g / a_n`
+  ({name}`TauCeti.Manifold.exists_pos_eigenfunction_neg_laplaceBeltrami_add`), and
+  $`\lambda_1 = a_n \mu_1(\Delta^+ + \operatorname{Scal}_g / a_n)`. Elliptic regularity makes every
+  weak eigenfunction of $`L_g` smooth
+  ({forward (full := TauCeti.Yamabe.exists_eq_ofSmooth_and_conformalLaplacian_eq_mul)}`exists_eq_ofSmooth_and_conformalLaplacian_eq_mul`).
+* *The maximum principle when $`\lambda_1 > 0`.* On a connected $`M` of dimension $`n > 2` with
+  $`\lambda_1 > 0`, a $`C^2` function $`u` with $`L_g u \ge 0` is nonnegative
+  ({forward (full := TauCeti.Yamabe.nonneg_of_conformalLaplacian_nonneg)}`nonneg_of_conformalLaplacian_nonneg`),
+  and positive everywhere unless it vanishes identically
+  ({forward (full := TauCeti.Yamabe.pos_of_conformalLaplacian_nonneg)}`pos_of_conformalLaplacian_nonneg`).
+  If $`t` is the least value of $`u / \varphi` and $`t < 0`, then $`u - t \varphi \ge 0` vanishes
+  somewhere while $`L_g (u - t \varphi) > 0`, which the strong maximum principle
+  {name}`TauCeti.Manifold.pos_of_laplaceBeltrami_le_mul` excludes.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91.
-* L. C. Evans, *Partial Differential Equations*, Section 6.5.1 (the variational principle for the
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91.
+* L. C. Evans, _Partial Differential Equations_, Section 6.5.1 (the variational principle for the
   principal eigenvalue).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 3.5 (the strong maximum principle).
 -/
 
@@ -94,22 +111,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 omit [I.Boundaryless] in
-/-- **The Rayleigh quotient of the conformal Laplacian.** At the exponent `2`, the subcritical
-Yamabe quotient of `w ∈ H¹(M)` is `E_g(w, w) / ‖w‖²_{L²}`. -/
+/-- *The Rayleigh quotient of the conformal Laplacian.* At the exponent $`2`, the subcritical
+Yamabe quotient of $`w \in H^1(M)` is $`E_g(w, w) / \|w\|^2_{L^2}`. -/
 theorem subcriticalYamabeQuotient_two (w : SobolevH1 I M) :
     subcriticalYamabeQuotient I 2 w = energyForm I w w / ‖SobolevH1.toLp w‖ ^ 2 := by
   rw [subcriticalYamabeQuotient_def, div_self two_ne_zero, Real.rpow_one]
   simp only [Real.rpow_two, sq_abs, SobolevH1.integral_toLp_sq_eq_norm_sq]
 
 variable (I M) in
-/-- The **first eigenvalue** `λ₁(L_g)` of the conformal Laplacian `L_g = aₙ Δ⁺_g + Scal_g`: the
-infimum of its Rayleigh quotient `E_g(w, w) / ‖w‖²_{L²}` over nonzero `w ∈ H¹(M)`. -/
+/-- The *first eigenvalue* $`\lambda_1(L_g)` of the conformal Laplacian
+$`L_g = a_n \Delta^+_g + \operatorname{Scal}_g`: the infimum of its Rayleigh quotient
+$`E_g(w, w) / \|w\|^2_{L^2}` over nonzero $`w \in H^1(M)`. -/
 def firstEigenvalue : ℝ :=
   sInf ((fun w : SobolevH1 I M ↦ energyForm I w w / ‖SobolevH1.toLp w‖ ^ 2) '' {w | w ≠ 0})
 
 omit [I.Boundaryless] in
 variable (I M) in
-/-- Unfolding lemma for `TauCeti.Yamabe.firstEigenvalue`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.firstEigenvalue`. -/
 theorem firstEigenvalue_def :
     firstEigenvalue I M =
       sInf ((fun w : SobolevH1 I M ↦ energyForm I w w / ‖SobolevH1.toLp w‖ ^ 2) '' {w | w ≠ 0}) :=
@@ -118,14 +136,14 @@ theorem firstEigenvalue_def :
 omit [I.Boundaryless] in
 variable (I M) in
 /-- The first eigenvalue of the conformal Laplacian is the subcritical Yamabe constant at the
-exponent `2`. -/
+exponent $`2`. -/
 theorem firstEigenvalue_eq_sInf_subcriticalYamabeQuotient_two :
     firstEigenvalue I M = sInf (subcriticalYamabeQuotient I 2 '' {w : SobolevH1 I M | w ≠ 0}) := by
   rw [firstEigenvalue_def]
   simp only [subcriticalYamabeQuotient_two]
 
-/-- **The Rayleigh inequality.** On a closed manifold, the first eigenvalue `λ₁` of the conformal
-Laplacian satisfies `λ₁ ‖w‖²_{L²} ≤ E_g(w, w)` for every `w ∈ H¹(M)`. -/
+/-- *The Rayleigh inequality.* On a closed manifold, the first eigenvalue $`\lambda_1` of the
+conformal Laplacian satisfies $`\lambda_1 \|w\|^2_{L^2} \le E_g(w, w)` for every $`w \in H^1(M)`. -/
 theorem firstEigenvalue_mul_le_energyForm (w : SobolevH1 I M) :
     firstEigenvalue I M * ‖SobolevH1.toLp w‖ ^ 2 ≤ energyForm I w w := by
   rcases eq_or_ne w 0 with rfl | hw
@@ -139,9 +157,9 @@ theorem firstEigenvalue_mul_le_energyForm (w : SobolevH1 I M) :
   exact (le_div_iff₀ (pow_pos (SobolevH1.norm_toLp_pos_iff.2 hv) 2)).2
     (neg_mul_norm_toLp_sq_le_energyForm hS v)
 
-/-- **The variational characterization of the first eigenvalue.** On a nonempty closed manifold, a
-real number `c` is at most the first eigenvalue `λ₁` of the conformal Laplacian if and only if
-`c ‖w‖²_{L²} ≤ E_g(w, w)` for every `w ∈ H¹(M)`. -/
+/-- *The variational characterization of the first eigenvalue.* On a nonempty closed manifold, a
+real number {lean}`c` is at most the first eigenvalue $`\lambda_1` of the conformal Laplacian if and
+only if $`c \|w\|^2_{L^2} \le E_g(w, w)` for every $`w \in H^1(M)`. -/
 theorem le_firstEigenvalue_iff [Nonempty M] {c : ℝ} :
     c ≤ firstEigenvalue I M ↔
       ∀ w : SobolevH1 I M, c * ‖SobolevH1.toLp w‖ ^ 2 ≤ energyForm I w w := by
@@ -151,10 +169,10 @@ theorem le_firstEigenvalue_iff [Nonempty M] {c : ℝ} :
   exact le_csInf ⟨_, _, SobolevH1.ofSmooth_one_ne_zero, rfl⟩ fun _ ⟨w, hw, hw'⟩ ↦ hw' ▸
     (le_div_iff₀ (pow_pos (SobolevH1.norm_toLp_pos_iff.2 hw) 2)).2 (h w)
 
-/-- **Rayleigh minimizers are exactly the weak eigenfunctions.** On a closed manifold,
-`w ∈ H¹(M)` attains the first eigenvalue `λ₁` of the conformal Laplacian,
-`E_g(w, w) = λ₁ ‖w‖²_{L²}`, if and only if it weakly solves `L_g w = λ₁ w`, that is
-`E_g(w, v) = λ₁ ⟪w, v⟫_{L²}` for every `v ∈ H¹(M)`. -/
+/-- *Rayleigh minimizers are exactly the weak eigenfunctions.* On a closed manifold, $`w \in H^1(M)`
+attains the first eigenvalue $`\lambda_1` of the conformal Laplacian,
+$`E_g(w, w) = \lambda_1 \|w\|^2_{L^2}`, if and only if it weakly solves $`L_g w = \lambda_1 w`, that
+is $`E_g(w, v) = \lambda_1 \langle w, v \rangle_{L^2}` for every $`v \in H^1(M)`. -/
 theorem energyForm_self_eq_firstEigenvalue_mul_iff {w : SobolevH1 I M} :
     energyForm I w w = firstEigenvalue I M * ‖SobolevH1.toLp w‖ ^ 2 ↔
       ∀ v : SobolevH1 I M,
@@ -181,7 +199,8 @@ theorem energyForm_self_eq_firstEigenvalue_mul_iff {w : SobolevH1 I M} :
 
 /-! ### Positive eigenfunctions -/
 
-/-- If `L_g u = c u`, then `E_g(v, u) = c ⟪v, u⟫_{L²}` for every `v ∈ H¹(M)`. -/
+/-- If $`L_g u = c u`, then $`E_g(v, u) = c \langle v, u \rangle_{L^2}` for every $`v \in H^1(M)`.
+-/
 private theorem energyForm_ofSmooth_eq_mul_inner {u : C^∞⟮I, M; ℝ⟯} {c : ℝ}
     (hc : ∀ x, conformalLaplacian I u x = c * u x) (v : SobolevH1 I M) :
     energyForm I v (SobolevH1.ofSmooth u) =
@@ -192,8 +211,9 @@ private theorem energyForm_ofSmooth_eq_mul_inner {u : C^∞⟮I, M; ℝ⟯} {c :
   rw [hc]
   ring
 
-/-- **Positive eigenfunctions bound the energy below.** If `u` is smooth and positive with
-`L_g u = c u`, then `c ‖φ‖²_{L²} ≤ E_g(φ, φ)` for every smooth `φ`. -/
+/-- *Positive eigenfunctions bound the energy below.* If {lean}`u` is smooth and positive with
+$`L_g u = c u`, then $`c \|\varphi\|^2_{L^2} \le E_g(\varphi, \varphi)` for every smooth {lean}`φ`.
+-/
 private theorem mul_norm_toLp_sq_le_energyForm_ofSmooth {u : C^∞⟮I, M; ℝ⟯} (hu : ∀ x, 0 < u x)
     {c : ℝ} (hc : ∀ x, conformalLaplacian I u x = c * u x) (φ : C^∞⟮I, M; ℝ⟯) :
     c * ‖SobolevH1.toLp (SobolevH1.ofSmooth φ)‖ ^ 2 ≤
@@ -234,9 +254,9 @@ private theorem mul_norm_toLp_sq_le_energyForm_ofSmooth {u : C^∞⟮I, M; ℝ�
         nlinarith [mul_nonneg (conformalCoefficient_nonneg (finrank ℝ E))
           (mul_nonneg (sq_nonneg (u x)) (sq_nonneg ‖mgradient I v x‖))]
 
-/-- **The eigenvalue of a positive eigenfunction is the first eigenvalue.** On a nonempty closed
-manifold, if a smooth positive function `u` satisfies `L_g u = c u`, then `c` is the first
-eigenvalue `λ₁` of the conformal Laplacian. -/
+/-- *The eigenvalue of a positive eigenfunction is the first eigenvalue.* On a nonempty closed
+manifold, if a smooth positive function {lean}`u` satisfies $`L_g u = c u`, then {lean}`c` is the
+first eigenvalue $`\lambda_1` of the conformal Laplacian. -/
 theorem firstEigenvalue_eq_of_conformalLaplacian_eq_mul [Nonempty M] {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) ∞ u) (hu_pos : ∀ x, 0 < u x)
     {c : ℝ} (hc : ∀ x, conformalLaplacian I u x = c * u x) :
@@ -259,7 +279,7 @@ theorem firstEigenvalue_eq_of_conformalLaplacian_eq_mul [Nonempty M] {u : M → 
 /-! ### The mean scalar curvature -/
 
 omit [I.Boundaryless] in
-/-- The weak energy of the constant function `1` is the total scalar curvature. -/
+/-- The weak energy of the constant function $`1` is the total scalar curvature. -/
 private theorem energyForm_ofSmooth_one_self :
     energyForm I (SobolevH1.ofSmooth (1 : C^∞⟮I, M; ℝ⟯)) (SobolevH1.ofSmooth 1) =
       ∫ x, (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x
@@ -267,9 +287,9 @@ private theorem energyForm_ofSmooth_one_self :
   rw [energyForm_ofSmooth_self]
   simp [ContMDiffMap.coe_one, Pi.one_def, mgradient_const]
 
-/-- **The mean scalar curvature bounds the bottom of the spectrum.** On a nonempty closed manifold,
-the first eigenvalue `λ₁` of the conformal Laplacian is at most the mean scalar curvature
-`∫ Scal_g dV / Vol(M, g)`. -/
+/-- *The mean scalar curvature bounds the bottom of the spectrum.* On a nonempty closed manifold,
+the first eigenvalue $`\lambda_1` of the conformal Laplacian is at most the mean scalar curvature
+$`\int \operatorname{Scal}_g \, dV / \operatorname{Vol}(M, g)`. -/
 theorem firstEigenvalue_le_integral_scalarCurvature_div [Nonempty M] :
     firstEigenvalue I M ≤
       (∫ x, (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x
@@ -278,9 +298,10 @@ theorem firstEigenvalue_le_integral_scalarCurvature_div [Nonempty M] :
     ← energyForm_ofSmooth_one_self]
   exact firstEigenvalue_mul_le_energyForm _
 
-/-- **Equality case of the mean scalar curvature bound.** On a nonempty closed manifold, the first
-eigenvalue `λ₁` of the conformal Laplacian equals the mean scalar curvature
-`∫ Scal_g dV / Vol(M, g)` if and only if `Scal_g` is constant. -/
+/-- *Equality case of the mean scalar curvature bound.* On a nonempty closed manifold, the first
+eigenvalue $`\lambda_1` of the conformal Laplacian equals the mean scalar curvature
+$`\int \operatorname{Scal}_g \, dV / \operatorname{Vol}(M, g)` if and only if
+$`\operatorname{Scal}_g` is constant. -/
 theorem firstEigenvalue_eq_integral_scalarCurvature_div_iff [Nonempty M] :
     firstEigenvalue I M =
         (∫ x, (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x
@@ -322,9 +343,9 @@ theorem firstEigenvalue_eq_integral_scalarCurvature_div_iff [Nonempty M] :
     exact firstEigenvalue_eq_of_conformalLaplacian_eq_mul contMDiff_const
       (fun _ ↦ one_pos) fun x ↦ by rw [conformalLaplacian_const, mul_one, mul_one]; exact hc x
 
-/-- **The sign of the Yamabe invariant is the sign of the first eigenvalue.** On a closed manifold
-of dimension `n > 2`, the Yamabe invariant `Y = inf {Q_g(w) | w ≠ 0}` has the same sign as the
-first eigenvalue `λ₁` of the conformal Laplacian. -/
+/-- *The sign of the Yamabe invariant is the sign of the first eigenvalue.* On a closed manifold of
+dimension $`n > 2`, the Yamabe invariant $`Y = \inf \{Q_g(w) \mid w \ne 0\}` has the same sign as
+the first eigenvalue $`\lambda_1` of the conformal Laplacian. -/
 theorem sign_sInf_weakYamabeQuotient_eq (hn : 2 < finrank ℝ E) :
     SignType.sign (sInf (weakYamabeQuotient I '' {w : SobolevH1 I M | w ≠ 0})) =
       SignType.sign (firstEigenvalue I M) := by
@@ -335,9 +356,9 @@ theorem sign_sInf_weakYamabeQuotient_eq (hn : 2 < finrank ℝ E) :
 
 /-! ### The first eigenfunction -/
 
-/-- **The first eigenvalue is the least Rayleigh quotient.** On a nonempty closed manifold of
-dimension `n > 2`, the infimum `λ₁` of the Rayleigh quotient `E_g(w, w) / ‖w‖²_{L²}` of the
-conformal Laplacian over nonzero `w ∈ H¹(M)` is attained. -/
+/-- *The first eigenvalue is the least Rayleigh quotient.* On a nonempty closed manifold of
+dimension $`n > 2`, the infimum $`\lambda_1` of the Rayleigh quotient $`E_g(w, w) / \|w\|^2_{L^2}`
+of the conformal Laplacian over nonzero $`w \in H^1(M)` is attained. -/
 theorem isLeast_firstEigenvalue [Nonempty M] (hn : 2 < finrank ℝ E) :
     IsLeast ((fun w : SobolevH1 I M ↦ energyForm I w w / ‖SobolevH1.toLp w‖ ^ 2) '' {w | w ≠ 0})
       (firstEigenvalue I M) := by
@@ -357,10 +378,10 @@ theorem isLeast_firstEigenvalue [Nonempty M] (hn : 2 < finrank ℝ E) :
   exact (le_div_iff₀ (pow_pos (SobolevH1.norm_toLp_pos_iff.2 hv) 2)).2
     (firstEigenvalue_mul_le_energyForm v)
 
-/-- **Elliptic regularity for eigenfunctions of the conformal Laplacian.** On a closed manifold of
-dimension `n > 2`, if `w ∈ H¹(M)` weakly solves `L_g w = c w` against smooth test functions, that
-is `E_g(w, ψ) = c ⟪w, ψ⟫_{L²}` for every smooth `ψ`, then `w` is a smooth function `u` with
-`L_g u = c u` everywhere. -/
+/-- *Elliptic regularity for eigenfunctions of the conformal Laplacian.* On a closed manifold of
+dimension $`n > 2`, if $`w \in H^1(M)` weakly solves $`L_g w = c w` against smooth test functions,
+that is $`E_g(w, \psi) = c \langle w, \psi \rangle_{L^2}` for every smooth $`\psi`, then {lean}`w`
+is a smooth function $`u` with $`L_g u = c u` everywhere. -/
 theorem exists_eq_ofSmooth_and_conformalLaplacian_eq_mul (hn : 2 < finrank ℝ E) {c : ℝ}
     {w : SobolevH1 I M}
     (hw : ∀ ψ : C^∞⟮I, M; ℝ⟯, energyForm I w (SobolevH1.ofSmooth ψ) =
@@ -396,11 +417,12 @@ theorem exists_eq_ofSmooth_and_conformalLaplacian_eq_mul (hn : 2 < finrank ℝ E
   field_simp at h
   linear_combination h
 
-/-- **The first eigenfunction of the conformal Laplacian.** On a closed connected manifold of
-dimension `n > 2`, the first eigenvalue `λ₁` of the conformal Laplacian `L_g` has a smooth
-eigenfunction `φ` which is positive everywhere, and `λ₁` is simple: the smooth solutions of
-`L_g u = λ₁ u` are the constant multiples of `φ`, and so are the weak solutions `w ∈ H¹(M)`,
-those with `E_g(w, v) = λ₁ ⟪w, v⟫_{L²}` for every `v ∈ H¹(M)`. -/
+/-- *The first eigenfunction of the conformal Laplacian.* On a closed connected manifold of
+dimension $`n > 2`, the first eigenvalue $`\lambda_1` of the conformal Laplacian $`L_g` has a smooth
+eigenfunction $`\varphi` which is positive everywhere, and $`\lambda_1` is simple: the smooth
+solutions of $`L_g u = \lambda_1 u` are the constant multiples of $`\varphi`, and so are the weak
+solutions $`w \in H^1(M)`, those with $`E_g(w, v) = \lambda_1 \langle w, v \rangle_{L^2}` for every
+$`v \in H^1(M)`. -/
 theorem exists_pos_conformalLaplacian_eq_firstEigenvalue_mul [ConnectedSpace M]
     (hn : 2 < finrank ℝ E) :
     ∃ φ : C^∞⟮I, M; ℝ⟯, (∀ x, 0 < φ x) ∧
@@ -441,9 +463,9 @@ theorem exists_pos_conformalLaplacian_eq_firstEigenvalue_mul [ConnectedSpace M]
       real_inner_comm]
     ring
 
-/-- **The maximum principle for the conformal Laplacian.** On a closed connected manifold of
-dimension `n > 2` whose first eigenvalue `λ₁` is positive, a `C²` function `u` with `L_g u ≥ 0`
-is nonnegative. -/
+/-- *The maximum principle for the conformal Laplacian.* On a closed connected manifold of dimension
+$`n > 2` whose first eigenvalue $`\lambda_1` is positive, a $`C^2` function {lean}`u` with
+$`L_g u \ge 0` is nonnegative. -/
 theorem nonneg_of_conformalLaplacian_nonneg [ConnectedSpace M] (hn : 2 < finrank ℝ E)
     (hlam : 0 < firstEigenvalue I M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u)
     (hLu : ∀ x, 0 ≤ conformalLaplacian I u x) (x : M) : 0 ≤ u x := by
@@ -487,9 +509,9 @@ theorem nonneg_of_conformalLaplacian_nonneg [ConnectedSpace M] (hn : 2 < finrank
   rw [hwz, conformalLaplacian_zero] at h
   exact lt_irrefl 0 h
 
-/-- **The strong maximum principle for the conformal Laplacian.** On a closed connected manifold
-of dimension `n > 2` whose first eigenvalue `λ₁` is positive, a `C²` function `u` with
-`L_g u ≥ 0` that does not vanish identically is positive everywhere. -/
+/-- *The strong maximum principle for the conformal Laplacian.* On a closed connected manifold of
+dimension $`n > 2` whose first eigenvalue $`\lambda_1` is positive, a $`C^2` function {lean}`u` with
+$`L_g u \ge 0` that does not vanish identically is positive everywhere. -/
 theorem pos_of_conformalLaplacian_nonneg [ConnectedSpace M] (hn : 2 < finrank ℝ E)
     (hlam : 0 < firstEigenvalue I M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u)
     (hLu : ∀ x, 0 ≤ conformalLaplacian I u x) {p : M} (hp : u p ≠ 0) (x : M) : 0 < u x := by

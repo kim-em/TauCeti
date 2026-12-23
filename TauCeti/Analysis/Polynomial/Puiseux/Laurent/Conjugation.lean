@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Puiseux.Laurent.Basic
 public import TauCeti.Analysis.Analytic.Laurent.Conjugation
 
+set_option doc.verso true
+
 /-!
 # Conjugation-compatible Laurent forms of nonmonic roots
 
@@ -37,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- Laurent forms of nonmonic roots can be chosen compatibly with conjugation.
 The parameter map is continuous at and fixes the central parameter; the
-distinguished coordinate is conjugated. Labels related by `σ` have the same
+distinguished coordinate is conjugated. Labels related by {lean}`σ` have the same
 Laurent exponent, and their unit germs satisfy the corresponding conjugation
 identity on the full neighborhood. The root equations themselves are required
 only off the hyperplane, where poles are allowed. -/

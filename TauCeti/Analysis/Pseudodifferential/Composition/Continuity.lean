@@ -9,72 +9,81 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.Classical
 public import TauCeti.Analysis.Pseudodifferential.Composition.Expansion
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Continuity
 import TauCeti.Analysis.Pseudodifferential.Composition.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the composition symbol and of its remainders
 
-Let `a` be a symbol of order `m'` and `b` a symbol of order `m` that vanishes at positions outside
-a fixed compact set `K`. This file proves that the composition symbol `a # b`
-(`TauCeti.Symbol.sharp`), whose quantization is `Op(a) ∘ Op(b)`, depends continuously on `a` and
-`b` in the seminorm topologies of the symbol classes (`TauCeti.Symbol.instTopologicalSpace`), and
-that so does every remainder
+Let $`a` be a symbol of order $`m'` and $`b` a symbol of order $`m` that vanishes at positions
+outside a fixed compact set $`K`. This file proves that the composition symbol $`a \# b`
+({name}`TauCeti.Symbol.sharp`), whose quantization is
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b)`, depends continuously on $`a` and $`b` in the
+seminorm topologies of the symbol classes ({name}`TauCeti.Symbol.instTopologicalSpace`), and that so
+does every remainder
 
-`R_N(a, b) = a # b - ∑_{k < N} sharpTerm a b k`
+$`R_N(a, b) = a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)`
 
-of its asymptotic expansion (`TauCeti.Symbol.sharpRemainder`), in the class of order `m' + m - N`.
-The continuity of `a # b` in the class of order `m' + m` says nothing about `R_N(a, b)` in the
-smaller class of order `m' + m - N`: it needs the remainder estimates themselves.
+of its asymptotic expansion ({name}`TauCeti.Symbol.sharpRemainder`), in the class of order
+$`m' + m - N`. The continuity of $`a \# b` in the class of order $`m' + m` says nothing about
+$`R_N(a, b)` in the smaller class of order $`m' + m - N`: it needs the remainder estimates
+themselves.
 
-The quantitative form is a bilinear seminorm estimate: for compact sets `K` and `L` of positions
-and words `α`, `β` of coordinate indices, there are finitely many seminorms of `a` on `L` and of
-`b` on `K`, and a constant `C`, with
+The quantitative form is a bilinear seminorm estimate: for compact sets $`K` and $`L` of positions
+and words $`\alpha`, $`\beta` of coordinate indices, there are finitely many seminorms of $`a` on
+$`L` and of $`b` on $`K`, and a constant $`C`, with
 
-`p_{L,α,β}(a # b) ≤ C (∑ᵢ p_{L,αᵢ,βᵢ}(a)) (∑ⱼ p_{K,γⱼ,δⱼ}(b))`
+$`p_{L,\alpha,\beta}(a \# b) \le C \left(\sum_i p_{L,\alpha_i,\beta_i}(a)\right) \left(\sum_j p_{K,\gamma_j,\delta_j}(b)\right)`
 
-for all `a` and all `b` vanishing outside `K` (`TauCeti.Symbol.exists_seminorm_sharp_le`), and
-likewise for `R_N(a, b)` with its seminorms of order `m' + m - N`
-(`TauCeti.Symbol.exists_seminorm_sharpRemainder_le`).
+for all $`a` and all $`b` vanishing outside $`K`
+({forward}`TauCeti.Symbol.exists_seminorm_sharp_le`), and likewise for $`R_N(a, b)` with its
+seminorms of order $`m' + m - N` ({name}`TauCeti.Symbol.exists_seminorm_sharpRemainder_le`).
 Consequently the composition of two continuous families of symbols, the right factors vanishing
-outside one compact set, is a continuous family (`Continuous.symbol_sharp`), and so are the
-remainders of the expansion (`Continuous.symbol_sharpRemainder`). For a fixed right factor,
-`a ↦ a # b` and `a ↦ R_N(a, b)` are continuous linear maps (`TauCeti.Symbol.sharpRightCLM`,
-`TauCeti.Symbol.sharpRemainderRightCLM`). Continuous families of symbols arise as homotopies of
-symbols and as parameter-dependent symbols; this file lets them pass through the composition of
-pseudodifferential operators together with its expansion: every truncation of the expansion has
-a remainder of the claimed order depending continuously on the two factors.
+outside one compact set, is a continuous family ({forward}`Continuous.symbol_sharp`), and so are the
+remainders of the expansion ({forward}`Continuous.symbol_sharpRemainder`). For a fixed right factor,
+$`a \mapsto a \# b` and $`a \mapsto R_N(a, b)` are continuous linear maps
+({forward}`TauCeti.Symbol.sharpRightCLM`, {forward}`TauCeti.Symbol.sharpRemainderRightCLM`).
+Continuous families of symbols arise as homotopies of symbols and as parameter-dependent symbols;
+this file lets them pass through the composition of pseudodifferential operators together with its
+expansion: every truncation of the expansion has a remainder of the claimed order depending
+continuously on the two factors.
 
 For classical symbols the same holds in the topology of the classical symbols
-(`TauCeti.ClassicalSymbol.instTopologicalSpace`), which also controls the homogeneous terms and the
-remainders of their classical expansions: the composition of two continuous families of classical
-symbols, the right factors vanishing outside one compact set, is a continuous family of classical
-symbols (`Continuous.classicalSymbol_sharp`), and for a fixed right factor `a ↦ a # b` is a
-continuous linear map (`TauCeti.ClassicalSymbol.sharpRightCLM`). Each term
-`((-i)^k / k!) ∑_{|w| = k} ∂_ξ^w a ∘ ∂_x^w b` of the expansion is built from pointwise compositions
-and derivatives, which are continuous on the classical symbols
-(`Continuous.classicalSymbol_sharpTerm`), and `a # b` is their asymptotic sum with the remainders
-`R_N(a, b)` above, so it is continuous by
-`TauCeti.ClassicalSymbol.continuous_of_continuous_sub_sum`.
+({name}`TauCeti.ClassicalSymbol.instTopologicalSpace`), which also controls the homogeneous terms
+and the remainders of their classical expansions: the composition of two continuous families of
+classical symbols, the right factors vanishing outside one compact set, is a continuous family of
+classical symbols ({forward}`Continuous.classicalSymbol_sharp`), and for a fixed right factor
+$`a \mapsto a \# b` is a continuous linear map ({forward}`TauCeti.ClassicalSymbol.sharpRightCLM`).
+Each term $`\frac{(-i)^k}{k!} \sum_{|w| = k} \partial_\xi^w a \circ \partial_x^w b` of the expansion
+is built from pointwise compositions and derivatives, which are continuous on the classical symbols
+({forward}`Continuous.classicalSymbol_sharpTerm`), and $`a \# b` is their asymptotic sum with the
+remainders $`R_N(a, b)` above, so it is continuous by
+{name}`TauCeti.ClassicalSymbol.continuous_of_continuous_sub_sum`.
 
 ## Proof outline
 
-Without derivatives, `(a # b)(x, ξ) = ∫ exp(2πi ⟪η, x⟫) a(x, ξ + 2πη) ∘ b̂(η, ξ) dη` is bounded
-by `p_{L,[],[]}(a)` times the decay constant of the Fourier transform `b̂` of the position slices
-of `b`, which is itself a finite sum of seminorms of `b` on `K`
-(`TauCeti.Symbol.exists_norm_integral_sharpIntegrand_le_seminorm`). The Leibniz rules
-`∂(a # b) = (∂a) # b + a # (∂b)` for position and frequency derivatives
-(`TauCeti.Symbol.spatialDeriv_sharp`, `TauCeti.Symbol.coefficient_frequencyDeriv_sharp`) and the
-identities `p_{L,α,β}(∂_{x_j} a) = p_{L,α ++ [j],β}(a)` and
-`p_{L,α,β}(∂_{ξ_j} a) = p_{L,α,β ++ [j]}(a)` then give the estimate for every mixed derivative by
-induction on the number of derivatives (`TauCeti.Symbol.exists_seminorm_le_of_leibniz`). The
-remainders satisfy the same Leibniz rules, and their estimate without derivatives is proved with
-the expansion in `TauCeti.Analysis.Pseudodifferential.Composition.Expansion`. Continuity follows
-from the bilinear estimates by writing
-`B(a, b) - B(a₀, b₀) = B(a - a₀, b - b₀) + B(a - a₀, b₀) + B(a₀, b - b₀)`.
+Without derivatives,
+$`(a \# b)(x, \xi) = \int \exp(2\pi i \langle \eta, x \rangle)\, a(x, \xi + 2\pi\eta) \circ \hat{b}(\eta, \xi)\, d\eta`
+is bounded by $`p_{L,[],[]}(a)` times the decay constant of the Fourier transform $`\hat{b}` of the
+position slices of $`b`, which is itself a finite sum of seminorms of $`b` on $`K`
+({name}`TauCeti.Symbol.exists_norm_integral_sharpIntegrand_le_seminorm`). The Leibniz rules
+$`\partial(a \# b) = (\partial a) \# b + a \# (\partial b)` for position and frequency derivatives
+({name}`TauCeti.Symbol.spatialDeriv_sharp`, {name}`TauCeti.Symbol.coefficient_frequencyDeriv_sharp`)
+and the identities
+$`p_{L,\alpha,\beta}(\partial_{x_j} a) = p_{L,\alpha \mathbin{+\!\!+} [j],\beta}(a)` and
+$`p_{L,\alpha,\beta}(\partial_{\xi_j} a) = p_{L,\alpha,\beta \mathbin{+\!\!+} [j]}(a)` then give the
+estimate for every mixed derivative by induction on the number of derivatives
+({name}`TauCeti.Symbol.exists_seminorm_le_of_leibniz`). The remainders satisfy the same Leibniz
+rules, and their estimate without derivatives is proved with the expansion in
+{module}`TauCeti.Analysis.Pseudodifferential.Composition.Expansion`. Continuity follows from the
+bilinear estimates by writing
+$`B(a, b) - B(a_0, b_0) = B(a - a_0, b - b_0) + B(a - a_0, b_0) + B(a_0, b - b_0)`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.8.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (2.5)–(2.7).
 -/
 
@@ -97,8 +106,8 @@ variable {n : ℕ} {m m' : ℝ} {V W U : Type*} [NormedAddCommGroup V] [NormedSp
 
 section Seminorm
 
-/-- The estimate without derivatives: `p_{L,[],[]}(a # b)` is at most `C p_{L,[],[]}(a)` times a
-finite sum of seminorms `p_{K,γ,[]}(b)`, for all `b` vanishing outside `K`. -/
+/-- The estimate without derivatives: $`p_{L,[],[]}(a \# b)` is at most $`C p_{L,[],[]}(a)` times a
+finite sum of seminorms $`p_{K,\gamma,[]}(b)`, for all $`b` vanishing outside {lean}`K`. -/
 private theorem exists_seminorm_nil_nil_sharp_le (K L : Compacts (CoordinateSpace n)) :
     ∃ (t : Finset (List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ (a : Symbol n W U m') (b : Symbol n V W m) (hb : b.HasCompactSpatialSupport),
@@ -113,14 +122,14 @@ private theorem exists_seminorm_nil_nil_sharp_le (K L : Compacts (CoordinateSpac
   rw [mixedDeriv_nil_nil, List.length_nil, Nat.cast_zero, sub_zero, coefficient_sharp]
   simpa only [sharpIntegrand_apply] using hC a b hbK (2 * π) (abs_of_pos Real.two_pi_pos).le x hx ξ
 
-/-- **Seminorm estimate for the composition symbol.** For compact sets `K` and `L` of positions
-and words `α`, `β` of coordinate indices, there are finitely many pairs of words and a constant `C`
-such that
+/-- *Seminorm estimate for the composition symbol.* For compact sets {lean}`K` and {lean}`L` of
+positions and words {lean}`α`, {lean}`β` of coordinate indices, there are finitely many pairs of
+words and a constant $`C` such that
 
-`p_{L,α,β}(a # b) ≤ C (∑ᵢ p_{L,αᵢ,βᵢ}(a)) (∑ⱼ p_{K,γⱼ,δⱼ}(b))`
+$`p_{L,\alpha,\beta}(a \# b) \le C \left(\sum_i p_{L,\alpha_i,\beta_i}(a)\right) \left(\sum_j p_{K,\gamma_j,\delta_j}(b)\right)`
 
-for every symbol `a` of order `m'` and every symbol `b` of order `m` vanishing at positions outside
-`K`. -/
+for every symbol $`a` of order {lean}`m'` and every symbol $`b` of order {lean}`m` vanishing at
+positions outside {lean}`K`. -/
 theorem exists_seminorm_sharp_le (K L : Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     ∃ (s t : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ (a : Symbol n W U m') (b : Symbol n V W m) (hb : b.HasCompactSpatialSupport),
@@ -158,10 +167,11 @@ variable {μ : ℝ}
           C * (∑ i ∈ s, Symbol.seminorm L i.1 i.2 a) * ∑ i ∈ t, Symbol.seminorm K i.1 i.2 b)
 
 include hsub_left hsub_right hB in
-/-- Let `B a b` be a symbol depending on a symbol `a` and a symbol `b` with compact spatial
-support, subtractive in each argument, with a bilinear seminorm estimate as in
-`exists_seminorm_sharp_le`. If the seminorms of `a i - a₀` on `L` and those of `b i - b₀` on `K`
-tend to zero, then so does `p_{L,α,β}(B (a i) (b i) - B a₀ b₀)`. -/
+/-- Let $`B(a, b)` be a symbol depending on a symbol {lean}`a` and a symbol {lean}`b` with compact
+spatial support, subtractive in each argument, with a bilinear seminorm estimate as in
+{name}`exists_seminorm_sharp_le`. If the seminorms of $`a i - a_0` on {lean}`L` and those of
+$`b i - b_0` on {lean}`K` tend to zero, then so does
+$`p_{L,\alpha,\beta}(B(a(i), b(i)) - B(a_0, b_0))`. -/
 private theorem tendsto_seminorm_sub {ι : Type*} {l : Filter ι}
     {K L : Compacts (CoordinateSpace n)} (α β : List (Fin n)) {a : ι → Symbol n W U m'}
     {a₀ : Symbol n W U m'} {b : ι → Symbol n V W m} {b₀ : Symbol n V W m}
@@ -198,9 +208,10 @@ private theorem tendsto_seminorm_sub {ι : Type*} {l : Filter ι}
     (add_le_add (hC _ _ _ (hsub i)) (hC _ _ _ hb₀K))) (hC _ _ _ (hsub i)))
 
 include hsub_left hsub_right hB in
-/-- **Continuity from a bilinear seminorm estimate.** For `B` as in `tendsto_seminorm_sub`, if
-`t ↦ a t` and `t ↦ b t` are continuous families of symbols, and all `b t` vanish at positions
-outside one compact set `K`, then `t ↦ B (a t) (b t)` is a continuous family of symbols. -/
+/-- *Continuity from a bilinear seminorm estimate.* For {lean}`B` as in
+{name}`tendsto_seminorm_sub`, if $`t \mapsto a t` and $`t \mapsto b t` are continuous families of
+symbols, and all $`b(t)` vanish at positions outside one compact set {lean}`K`, then
+$`t \mapsto B(a(t), b(t))` is a continuous family of symbols. -/
 private theorem continuous_of_exists_seminorm_le {X : Type*} [TopologicalSpace X]
     {a : X → Symbol n W U m'} {b : X → Symbol n V W m} (ha : Continuous a) (hb : Continuous b)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
@@ -225,9 +236,10 @@ private theorem continuous_of_exists_seminorm_le {X : Type*} [TopologicalSpace X
           (by simp))
   simpa only [seminormFamily_apply] using (tendsto_order.1 key).2 ε hε
 
-/-- **Continuity of the composition symbol.** If `t ↦ a t` and `t ↦ b t` are continuous families
-of symbols of orders `m'` and `m`, and all `b t` vanish at positions outside one compact set `K`,
-then `t ↦ a t # b t` is a continuous family of symbols of order `m' + m`. -/
+/-- *Continuity of the composition symbol.* If $`t \mapsto a t` and $`t \mapsto b t` are continuous
+families of symbols of orders {lean}`m'` and {lean}`m`, and all $`b(t)` vanish at positions outside
+one compact set {lean}`K`, then $`t \mapsto a(t) \# b(t)` is a continuous family of symbols of order
+$`m' + m`. -/
 theorem _root_.Continuous.symbol_sharp {X : Type*} [TopologicalSpace X] {a : X → Symbol n W U m'}
     {b : X → Symbol n V W m} (ha : Continuous a) (hb : Continuous b)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
@@ -237,8 +249,9 @@ theorem _root_.Continuous.symbol_sharp {X : Type*} [TopologicalSpace X] {a : X �
     (fun a₁ a₂ _ hb ↦ sub_sharp a₁ a₂ hb) (fun a _ _ hb₁ hb₂ ↦ sharp_sub a hb₁ hb₂)
     exists_seminorm_sharp_le ha hb hK hbK
 
-/-- Composition with a fixed right factor `b` with compact spatial support, `a ↦ a # b`, as a
-continuous linear map from the symbols of order `m'` to those of order `m' + m`. -/
+/-- Composition with a fixed right factor {lean}`b` with compact spatial support,
+$`a \mapsto a \# b`, as a continuous linear map from the symbols of order {lean}`m'` to those of
+order $`m' + m`. -/
 def sharpRightCLM (b : Symbol n V W m) (hb : b.HasCompactSpatialSupport) :
     Symbol n W U m' →L[ℂ] Symbol n V U (m' + m) where
   toFun a := a.sharp b hb
@@ -254,10 +267,11 @@ theorem sharpRightCLM_apply (b : Symbol n V W m) (hb : b.HasCompactSpatialSuppor
 
 variable [CompleteSpace W] [CompleteSpace U]
 
-/-- **Continuity of the remainders of the composition expansion.** If `t ↦ a t` and `t ↦ b t` are
-continuous families of symbols of orders `m'` and `m`, and all `b t` vanish at positions outside one
-compact set `K`, then for every `N` the remainders `a t # b t - ∑_{k < N} sharpTerm (a t) (b t) k`
-form a continuous family of symbols of order `m' + m - N`. -/
+/-- *Continuity of the remainders of the composition expansion.* If $`t \mapsto a t` and
+$`t \mapsto b t` are continuous families of symbols of orders {lean}`m'` and {lean}`m`, and all
+$`b(t)` vanish at positions outside one compact set {lean}`K`, then for every {lean}`N` the
+remainders $`a(t) \# b(t) - \sum_{k < N} \operatorname{sharpTerm}(a(t), b(t), k)` form a continuous
+family of symbols of order $`m' + m - N`. -/
 theorem _root_.Continuous.symbol_sharpRemainder {X : Type*} [TopologicalSpace X]
     {a : X → Symbol n W U m'} {b : X → Symbol n V W m} (ha : Continuous a) (hb : Continuous b)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
@@ -269,9 +283,10 @@ theorem _root_.Continuous.symbol_sharpRemainder {X : Type*} [TopologicalSpace X]
     (fun a _ _ hb₁ hb₂ ↦ sharpRemainder_sub a hb₁ hb₂ N)
     (fun K L α β ↦ exists_seminorm_sharpRemainder_le K L N α β) ha hb hK hbK
 
-/-- The remainder of the composition expansion after `N` terms with a fixed right factor `b` with
-compact spatial support, `a ↦ a # b - ∑_{k < N} sharpTerm a b k`, as a continuous linear map from
-the symbols of order `m'` to those of order `m' + m - N`. -/
+/-- The remainder of the composition expansion after {lean}`N` terms with a fixed right factor
+{lean}`b` with compact spatial support,
+$`a \mapsto a \# b - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)`, as a continuous linear map
+from the symbols of order {lean}`m'` to those of order $`m' + m - N`. -/
 def sharpRemainderRightCLM (b : Symbol n V W m) (hb : b.HasCompactSpatialSupport) (N : ℕ) :
     Symbol n W U m' →L[ℂ] Symbol n V U (m' + m - N) where
   toFun a := a.sharpRemainder b hb N
@@ -298,10 +313,10 @@ variable {n : ℕ} {m m' : ℝ} {V W U : Type*} [NormedAddCommGroup V] [NormedSp
   [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedAddCommGroup U] [NormedSpace ℂ U]
   {X : Type*} [TopologicalSpace X]
 
-/-- **Continuity of the terms of the composition expansion of classical symbols.** If `t ↦ a t` and
-`t ↦ b t` are continuous families of classical symbols, then so is each term
-`((-i)^k / k!) ∑_{|w| = k} ∂_ξ^w (a t) ∘ ∂_x^w (b t)` of their composition expansion, a classical
-symbol of order `m' + m - k`. -/
+/-- *Continuity of the terms of the composition expansion of classical symbols.* If $`t \mapsto a t`
+and $`t \mapsto b t` are continuous families of classical symbols, then so is each term
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} \partial_\xi^w a(t) \circ \partial_x^w b(t)` of their composition
+expansion, a classical symbol of order $`m' + m - k`. -/
 @[continuity, fun_prop]
 theorem _root_.Continuous.classicalSymbol_sharpTerm {a : X → ClassicalSymbol n W U m'}
     {b : X → ClassicalSymbol n V W m} (ha : Continuous a) (hb : Continuous b) (k : ℕ) :
@@ -322,11 +337,11 @@ theorem _root_.Continuous.classicalSymbol_sharpTerm {a : X → ClassicalSymbol n
 
 variable [CompleteSpace W] [CompleteSpace U]
 
-/-- **Continuity of the composition of classical symbols.** If `t ↦ a t` and `t ↦ b t` are
-continuous families of classical symbols of orders `m'` and `m`, and all `b t` vanish at positions
-outside one compact set `K`, then `t ↦ a t # b t` is a continuous family of classical symbols of
-order `m' + m`: its homogeneous terms and its remainders after any number of terms depend
-continuously on `t`. -/
+/-- *Continuity of the composition of classical symbols.* If $`t \mapsto a t` and $`t \mapsto b t`
+are continuous families of classical symbols of orders {lean}`m'` and {lean}`m`, and all $`b(t)`
+vanish at positions outside one compact set {lean}`K`, then $`t \mapsto a(t) \# b(t)` is a
+continuous family of classical symbols of order $`m' + m`: its homogeneous terms and its remainders
+after any number of terms depend continuously on $`t`. -/
 theorem _root_.Continuous.classicalSymbol_sharp {a : X → ClassicalSymbol n W U m'}
     {b : X → ClassicalSymbol n V W m} (ha : Continuous a) (hb : Continuous b)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
@@ -341,8 +356,9 @@ theorem _root_.Continuous.classicalSymbol_sharp {a : X → ClassicalSymbol n W U
       hK hbK N)
     fun N t p ↦ by simp [Symbol.coefficient_sharpRemainder]
 
-/-- Composition with a fixed right factor `b` with compact spatial support, `a ↦ a # b`, as a
-continuous linear map from the classical symbols of order `m'` to those of order `m' + m`. -/
+/-- Composition with a fixed right factor {lean}`b` with compact spatial support,
+$`a \mapsto a \# b`, as a continuous linear map from the classical symbols of order {lean}`m'` to
+those of order $`m' + m`. -/
 def sharpRightCLM (b : ClassicalSymbol n V W m) (hb : b.toSymbol.HasCompactSpatialSupport) :
     ClassicalSymbol n W U m' →L[ℂ] ClassicalSymbol n V U (m' + m) where
   toFun a := a.sharp b hb

@@ -11,70 +11,74 @@ import TauCeti.Analysis.Polynomial.Monic.RootBound
 import TauCeti.Data.Multiset.Rel
 import TauCeti.Topology.Algebra.Polynomial.Basic
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root graphs of families of monic polynomials
 
-Let `q x` be monic polynomials of a fixed degree `n` over a proper algebraically closed normed
-field `K`, `ℂ` being the case of interest, depending on a parameter `x` in a set `s`. Their
-**root graph** is the set `{(x, z) | x ∈ s, q x (z) = 0}` in `X × K`
-(`Polynomial.rootGraph`). Over each `x ∈ s` it has at most `n` points, the roots of `q x`, which
-carry the multiplicities `rootMultiplicity z (q x)`. If the coefficients of `q` are continuous on
-`s`, the root graph is closed when `s` is (`Polynomial.isClosed_rootGraph`) and compact when `s`
-is (`Polynomial.isCompact_rootGraph`): a finite closed multigraph over `s`.
+Let $`q(x)` be monic polynomials of a fixed degree $`n` over a proper algebraically closed normed
+field $`K`, $`\mathbb{C}` being the case of interest, depending on a parameter $`x` in a set $`s`.
+Their *root graph* is the set $`\{(x, z) \mid x \in s,\ q(x)(z) = 0\}` in $`X \times K`
+({forward}`Polynomial.rootGraph`). Over each $`x \in s` it has at most $`n` points, the roots of
+$`q(x)`, which carry the multiplicities $`\operatorname{rootMultiplicity}(z, q(x))`. If the
+coefficients of $`q` are continuous on $`s`, the root graph is closed when $`s` is
+({forward}`Polynomial.isClosed_rootGraph`) and compact when $`s` is
+({forward}`Polynomial.isCompact_rootGraph`): a finite closed multigraph over $`s`.
 
 The main result is that root graphs depend continuously on the coefficients, uniformly over a
-compact parameter set. If the coefficients of monic polynomials `p i x` of degree `n` converge
-to those of `q x` uniformly on a compact set `s` and those of `q` are continuous on `s`, then
-eventually, for **every** `x ∈ s` at once, the roots of `p i x` and of `q x` are matched
-bijectively, with multiplicity, by pairs at distance less than `ε`
-(`Polynomial.eventually_forall_rel_roots_norm_sub_lt`). This is the uniform form of the
-continuity of roots of `Polynomial.Monic.exists_rel_roots_norm_sub_lt`, obtained from it by
-compactness. Matched roots lie over the same parameter, so the root graphs converge in the
-Hausdorff extended distance of `X × K` (`Polynomial.tendsto_hausdorffEDist_rootGraph`).
+compact parameter set. If the coefficients of monic polynomials $`p(i, x)` of degree $`n` converge
+to those of $`q(x)` uniformly on a compact set $`s` and those of $`q` are continuous on $`s`, then
+eventually, for *every* $`x \in s` at once, the roots of $`p(i, x)` and of $`q(x)` are matched
+bijectively, with multiplicity, by pairs at distance less than $`\varepsilon`
+({forward}`Polynomial.eventually_forall_rel_roots_norm_sub_lt`). This is the uniform form of the
+continuity of roots of {name}`Polynomial.Monic.exists_rel_roots_norm_sub_lt`, obtained from it by
+compactness. Matched roots lie over the same parameter, so the root graphs converge in the Hausdorff
+extended distance of $`X \times K` ({forward}`Polynomial.tendsto_hausdorffEDist_rootGraph`).
 
-Consequently, sets `A i` that are Hausdorff-close to the root graphs of `p i` converge to the root
-graph of `q` (`Polynomial.tendsto_hausdorffEDist_rootGraph_of_tendsto`), and every limit of points
-of the `A i` lies on that root graph (`Polynomial.mem_rootGraph_of_tendsto`). Such sets could be
-the zero sets of fields whose Newton polynomials are `p i`, once a support estimate shows that they
-are Hausdorff-close to the root graphs of `p i`; that estimate is not proved here but assumed. In
-Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, `p i x` are the
-Newton polynomials of the normal moments of the curvature currents over the base point `x` of the
-curve. Given such a support estimate, these statements give the convergence of the rescaled zero
-sets to the root multigraph of the limiting coefficients, with every marked zero retained in the
-limit.
+Consequently, sets $`A(i)` that are Hausdorff-close to the root graphs of $`p(i)` converge to the
+root graph of $`q` ({forward}`Polynomial.tendsto_hausdorffEDist_rootGraph_of_tendsto`), and every
+limit of points of the $`A(i)` lies on that root graph
+({forward}`Polynomial.mem_rootGraph_of_tendsto`). Such sets could be the zero sets of fields whose
+Newton polynomials are $`p(i)`, once a support estimate shows that they are Hausdorff-close to the
+root graphs of $`p(i)`; that estimate is not proved here but assumed. In Taubes's analysis of
+Seiberg–Witten solutions near a pseudoholomorphic curve, $`p(i, x)` are the Newton polynomials of
+the normal moments of the curvature currents over the base point $`x` of the curve. Given such a
+support estimate, these statements give the convergence of the rescaled zero sets to the root
+multigraph of the limiting coefficients, with every marked zero retained in the limit.
 
-The limit also keeps the extent of such sets in the fibre coordinate. If sets `Z i` converge to
-the root graph of `q` and eventually every point of `Z i` has second coordinate of norm at most
-`a`, so does every point of the root graph
-(`Polynomial.norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist`). If eventually some point of
-`Z i` has second coordinate of norm exactly `a`, so does some point of the root graph
-(`Polynomial.exists_mem_rootGraph_norm_snd_eq_of_tendsto_hausdorffEDist`). For `a ≠ 0` that point
-is a nonzero root of some `q x`, so the root graph is not the zero section: some `q x ≠ Xⁿ`
-(`Polynomial.exists_ne_X_pow_of_tendsto_hausdorffEDist`).
+The limit also keeps the extent of such sets in the fibre coordinate. If sets $`Z(i)` converge to
+the root graph of $`q` and eventually every point of $`Z(i)` has second coordinate of norm at most
+$`a`, so does every point of the root graph
+({forward}`Polynomial.norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist`). If eventually some
+point of $`Z(i)` has second coordinate of norm exactly $`a`, so does some point of the root graph
+({forward}`Polynomial.exists_mem_rootGraph_norm_snd_eq_of_tendsto_hausdorffEDist`). For $`a \ne 0`
+that point is a nonzero root of some $`q(x)`, so the root graph is not the zero section: some
+$`q x \ne X^n` ({forward}`Polynomial.exists_ne_X_pow_of_tendsto_hausdorffEDist`).
 
 ## Main results
 
-* `Polynomial.eventually_forall_rel_roots_norm_sub_lt`: uniform continuity of roots, with
+* {forward}`Polynomial.eventually_forall_rel_roots_norm_sub_lt`: uniform continuity of roots, with
   multiplicity, on a compact parameter set.
-* `Polynomial.isClosed_rootGraph`, `Polynomial.isCompact_rootGraph`,
-  `Polynomial.mk_mem_rootGraph_iff`, `Polynomial.ncard_mk_preimage_rootGraph_le`: the root
-  graph is a closed (compact) multigraph with at most `n` points over each parameter.
-* `Polynomial.tendsto_hausdorffEDist_rootGraph`: convergence of root graphs.
-* `Polynomial.tendsto_hausdorffEDist_rootGraph_of_tendsto`, `Polynomial.mem_rootGraph_of_tendsto`:
-  sets approaching the root graphs of `p i` converge to the root graph of `q` and retain their
-  limit points.
-* `Polynomial.norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist`,
-  `Polynomial.exists_mem_rootGraph_norm_snd_eq_of_tendsto_hausdorffEDist`,
-  `Polynomial.exists_ne_X_pow_of_tendsto_hausdorffEDist`: the Hausdorff limit of sets keeps an
-  eventual bound on, and an eventually attained value of, their norm in the fibre coordinate; for
+* {forward}`Polynomial.isClosed_rootGraph`, {forward}`Polynomial.isCompact_rootGraph`,
+  {forward}`Polynomial.mk_mem_rootGraph_iff`, {forward}`Polynomial.ncard_mk_preimage_rootGraph_le`:
+  the root graph is a closed (compact) multigraph with at most $`n` points over each parameter.
+* {forward}`Polynomial.tendsto_hausdorffEDist_rootGraph`: convergence of root graphs.
+* {forward}`Polynomial.tendsto_hausdorffEDist_rootGraph_of_tendsto`,
+  {forward}`Polynomial.mem_rootGraph_of_tendsto`: sets approaching the root graphs of $`p(i)`
+  converge to the root graph of $`q` and retain their limit points.
+* {forward}`Polynomial.norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist`,
+  {forward}`Polynomial.exists_mem_rootGraph_norm_snd_eq_of_tendsto_hausdorffEDist`,
+  {forward}`Polynomial.exists_ne_X_pow_of_tendsto_hausdorffEDist`: the Hausdorff limit of sets keeps
+  an eventual bound on, and an eventually attained value of, their norm in the fibre coordinate; for
   a nonzero attained value it is not the zero section.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Springer, 2006, §5.1 (continuity of the roots of a polynomial with respect to its coefficients).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -91,8 +95,8 @@ section Graph
 variable {R : Type*} [Semiring R] {p : X → R[X]} {s : Set X}
 
 variable (p s) in
-/-- The **root graph** of a family of polynomials `p x` over a set `s` of parameters: the pairs
-`(x, z)` with `x ∈ s` and `z` a root of `p x`. -/
+/-- The *root graph* of a family of polynomials $`p(x)` over a set {lean}`s` of parameters: the
+pairs $`(x, z)` with $`x \in s` and $`z` a root of $`p(x)`. -/
 def rootGraph : Set (X × R) :=
   {y | y.1 ∈ s ∧ (p y.1).IsRoot y.2}
 
@@ -100,9 +104,9 @@ def rootGraph : Set (X × R) :=
 theorem mem_rootGraph {y : X × R} : y ∈ rootGraph p s ↔ y.1 ∈ s ∧ (p y.1).IsRoot y.2 :=
   Iff.rfl
 
-/-- **The root graph is closed.** If `s` is closed, the polynomials `p x` have degree at most `n`
-and their coefficients of index at most `n` are continuous on `s`, then the root graph of `p`
-over `s` is closed. -/
+/-- *The root graph is closed.* If {lean}`s` is closed, the polynomials $`p(x)` have degree at most
+{lean}`n` and their coefficients of index at most {lean}`n` are continuous on {lean}`s`, then the
+root graph of {lean}`p` over {lean}`s` is closed. -/
 theorem isClosed_rootGraph [TopologicalSpace X] [TopologicalSpace R] [IsTopologicalSemiring R]
     [T1Space R] {n : ℕ} (hs : IsClosed s) (hdeg : ∀ x ∈ s, (p x).natDegree ≤ n)
     (hc : ∀ k ≤ n, ContinuousOn (fun x ↦ (p x).coeff k) s) : IsClosed (rootGraph p s) := by
@@ -130,7 +134,8 @@ theorem mk_mem_rootGraph_iff {x : X} (hx : p x ≠ 0) {z : R} :
     (x, z) ∈ rootGraph p s ↔ x ∈ s ∧ z ∈ (p x).roots := by
   rw [mem_rootGraph, mem_roots hx]
 
-/-- The root graph has at most `natDegree (p x)` points over each parameter `x` with `p x ≠ 0`. -/
+/-- The root graph has at most {lean}`natDegree (p x)` points over each parameter {lean}`x` with
+{lean}`p x ≠ 0`. -/
 theorem ncard_mk_preimage_rootGraph_le {x : X} (hx : p x ≠ 0) :
     (Prod.mk x ⁻¹' rootGraph p s).ncard ≤ (p x).natDegree := by
   classical
@@ -147,9 +152,9 @@ variable {K : Type*} [NormedField K] [IsAlgClosed K] [ProperSpace K] {ι : Type*
   {p : ι → X → K[X]} {q : X → K[X]} {s : Set X} {n : ℕ}
 
 omit [IsAlgClosed K] in
-/-- **The root graph is compact.** If `s` is compact, the polynomials `q x` are monic of degree
-`n` and their lower coefficients are continuous on `s`, then the root graph of `q` over `s` is
-compact. -/
+/-- *The root graph is compact.* If {lean}`s` is compact, the polynomials $`q(x)` are monic of
+degree {lean}`n` and their lower coefficients are continuous on {lean}`s`, then the root graph of
+{lean}`q` over {lean}`s` is compact. -/
 theorem isCompact_rootGraph [TopologicalSpace X] [T2Space X] (hs : IsCompact s)
     (hq : ∀ x ∈ s, (q x).Monic ∧ (q x).natDegree = n)
     (hqc : ∀ k < n, ContinuousOn (fun x ↦ (q x).coeff k) s) : IsCompact (rootGraph q s) := by
@@ -174,9 +179,9 @@ theorem isCompact_rootGraph [TopologicalSpace X] [T2Space X] (hs : IsCompact s)
       fun _ ↦ continuousOn_coeff_of_monic (fun x hx ↦ (hq x hx).1) (fun x hx ↦ (hq x hx).2) hqc)
     hsub
 
-/-- Locally near each parameter `x₀ ∈ s`, there is a single `δ > 0` such that every monic
-polynomial of degree `n` whose lower coefficients are `δ`-close to those of `q x` has its roots
-`ε`-matched with those of `q x`. -/
+/-- Locally near each parameter $`x_0 \in s`, there is a single $`\delta > 0` such that every monic
+polynomial of degree {lean}`n` whose lower coefficients are $`\delta`-close to those of $`q(x)` has
+its roots {lean}`ε`-matched with those of $`q(x)`. -/
 private theorem exists_nhdsWithin_rel_roots_norm_sub_lt [TopologicalSpace X]
     (hq : ∀ x ∈ s, (q x).Monic ∧ (q x).natDegree = n)
     (hqc : ∀ k < n, ContinuousOn (fun x ↦ (q x).coeff k) s) {ε : ℝ} (hε : 0 < ε) {x₀ : X}
@@ -205,11 +210,12 @@ private theorem exists_nhdsWithin_rel_roots_norm_sub_lt [TopologicalSpace X]
     _ < ε / 2 + ε / 2 := add_lt_add (by rwa [norm_sub_rev]) hvw
     _ = ε := add_halves ε
 
-/-- **Uniform continuity of roots on a compact parameter set.** Let `q x` be monic polynomials of
-degree `n` whose lower coefficients are continuous on a compact set `s`, and let `p i x` be monic
-polynomials of degree `n` whose lower coefficients converge to those of `q x` uniformly on `s`.
-Then for every `ε > 0`, eventually, for every `x ∈ s`, the roots of `q x` and of `p i x` are
-matched bijectively, counted with multiplicity, by pairs at distance less than `ε`. -/
+/-- *Uniform continuity of roots on a compact parameter set.* Let $`q(x)` be monic polynomials of
+degree {lean}`n` whose lower coefficients are continuous on a compact set {lean}`s`, and let
+$`p(i, x)` be monic polynomials of degree {lean}`n` whose lower coefficients converge to those of
+$`q(x)` uniformly on {lean}`s`. Then for every $`\varepsilon > 0`, eventually, for every $`x \in s`,
+the roots of $`q(x)` and of $`p(i, x)` are matched bijectively, counted with multiplicity, by pairs
+at distance less than {lean}`ε`. -/
 theorem eventually_forall_rel_roots_norm_sub_lt [TopologicalSpace X] (hs : IsCompact s)
     (hq : ∀ x ∈ s, (q x).Monic ∧ (q x).natDegree = n)
     (hp : ∀ᶠ i in l, ∀ x ∈ s, (p i x).Monic ∧ (p i x).natDegree = n)
@@ -233,9 +239,10 @@ theorem eventually_forall_rel_roots_norm_sub_lt [TopologicalSpace X] (hs : IsCom
   exact hmatch x₀ (hts x₀ hx₀t) x ⟨hxU, hx⟩ (p i x) (hpi x hx).1 (hpi x hx).2
     (hi x₀ hx₀t x hx)
 
-/-- **Convergence of root graphs.** Under the hypotheses of
-`Polynomial.eventually_forall_rel_roots_norm_sub_lt`, the root graphs of `p i` over `s` converge
-to the root graph of `q` over `s` in the Hausdorff extended distance of `X × K`. -/
+/-- *Convergence of root graphs.* Under the hypotheses of
+{name}`Polynomial.eventually_forall_rel_roots_norm_sub_lt`, the root graphs of $`p(i)` over
+{lean}`s` converge to the root graph of {lean}`q` over {lean}`s` in the Hausdorff extended distance
+of $`X \times K`. -/
 theorem tendsto_hausdorffEDist_rootGraph [PseudoEMetricSpace X] (hs : IsCompact s)
     (hq : ∀ x ∈ s, (q x).Monic ∧ (q x).natDegree = n)
     (hp : ∀ᶠ i in l, ∀ x ∈ s, (p i x).Monic ∧ (p i x).natDegree = n)
@@ -264,10 +271,10 @@ theorem tendsto_hausdorffEDist_rootGraph [PseudoEMetricSpace X] (hs : IsCompact 
     exact ⟨(x, w), (mk_mem_rootGraph_iff (hpi x hy.1).1.ne_zero).2 ⟨hy.1, hw⟩,
       hedist x z w hzw⟩
 
-/-- **Sets near the root graphs converge to the limit root graph.** Under the hypotheses of
-`Polynomial.eventually_forall_rel_roots_norm_sub_lt`, if sets `A i ⊆ X × K` approach the root
-graphs of `p i` over `s` in the Hausdorff extended distance, then they converge to the root graph
-of `q` over `s`. -/
+/-- *Sets near the root graphs converge to the limit root graph.* Under the hypotheses of
+{name}`Polynomial.eventually_forall_rel_roots_norm_sub_lt`, if sets $`A i \subseteq X \times K`
+approach the root graphs of $`p(i)` over {lean}`s` in the Hausdorff extended distance, then they
+converge to the root graph of {lean}`q` over {lean}`s`. -/
 theorem tendsto_hausdorffEDist_rootGraph_of_tendsto [PseudoEMetricSpace X] (hs : IsCompact s)
     (hq : ∀ x ∈ s, (q x).Monic ∧ (q x).natDegree = n)
     (hp : ∀ᶠ i in l, ∀ x ∈ s, (p i x).Monic ∧ (p i x).natDegree = n)
@@ -279,10 +286,11 @@ theorem tendsto_hausdorffEDist_rootGraph_of_tendsto [PseudoEMetricSpace X] (hs :
   tendsto_hausdorffEDist_of_tendsto_of_tendsto hA
     (tendsto_hausdorffEDist_rootGraph hs hq hp hqc hpq)
 
-/-- **Retention of limit points.** Under the hypotheses of
-`Polynomial.eventually_forall_rel_roots_norm_sub_lt` with `s` closed, if sets `A i ⊆ X × K`
-approach the root graphs of `p i` over `s` in the Hausdorff extended distance, then every limit
-of points `y i ∈ A i` lies on the root graph of `q` over `s`. -/
+/-- *Retention of limit points.* Under the hypotheses of
+{name}`Polynomial.eventually_forall_rel_roots_norm_sub_lt` with {lean}`s` closed, if sets
+$`A i \subseteq X \times K` approach the root graphs of $`p(i)` over {lean}`s` in the Hausdorff
+extended distance, then every limit of points $`y i \in A i` lies on the root graph of {lean}`q`
+over {lean}`s`. -/
 theorem mem_rootGraph_of_tendsto [PseudoEMetricSpace X] [l.NeBot] (hs : IsCompact s)
     (hs' : IsClosed s) (hq : ∀ x ∈ s, (q x).Monic ∧ (q x).natDegree = n)
     (hp : ∀ᶠ i in l, ∀ x ∈ s, (p i x).Monic ∧ (p i x).natDegree = n)
@@ -297,9 +305,10 @@ theorem mem_rootGraph_of_tendsto [PseudoEMetricSpace X] [l.NeBot] (hs : IsCompac
     (tendsto_hausdorffEDist_rootGraph_of_tendsto hs hq hp hqc hpq hA) hy hy₀
 
 omit [IsAlgClosed K] [ProperSpace K] in
-/-- **The limit root graph stays within the fibre radius of the sets.** If sets `Z i` converge to
-the root graph of `q` over `s` in the Hausdorff extended distance and eventually every point of
-`Z i` has second coordinate of norm at most `a`, then so does every point of the root graph. -/
+/-- *The limit root graph stays within the fibre radius of the sets.* If sets $`Z(i)` converge to
+the root graph of {lean}`q` over {lean}`s` in the Hausdorff extended distance and eventually every
+point of $`Z(i)` has second coordinate of norm at most {lean}`a`, then so does every point of the
+root graph. -/
 theorem norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist [PseudoEMetricSpace X] [l.NeBot]
     {Z : ι → Set (X × K)} (hZq : Tendsto (fun i ↦ hausdorffEDist (Z i) (rootGraph q s)) l (𝓝 0))
     {a : ℝ} (ha : ∀ᶠ i in l, ∀ z ∈ Z i, ‖z.2‖ ≤ a) {y : X × K} (hy : y ∈ rootGraph q s) :
@@ -308,13 +317,14 @@ theorem norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist [PseudoEMetricSpa
     (isClosed_le (continuous_norm.comp continuous_snd) continuous_const) hZq ha hy
 
 omit [IsAlgClosed K] in
-/-- **Retention of a point of given fibre norm.** If sets `Z i` converge to the root graph of `q`
-over a compact set `s` in the Hausdorff extended distance and eventually some point of `Z i` has
-second coordinate of norm `a`, then some point of the root graph has second coordinate of norm
-`a`. For the zero sets of fields near a curve, with the normal coordinate dilated so that the
-zeros of largest normal modulus have modulus `a = 1`, this says that a maximal zero keeps normal
-modulus one in the limit; with `Polynomial.norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist`,
-it is a point of largest normal modulus of the limiting multigraph. -/
+/-- *Retention of a point of given fibre norm.* If sets $`Z(i)` converge to the root graph of
+{lean}`q` over a compact set {lean}`s` in the Hausdorff extended distance and eventually some point
+of $`Z(i)` has second coordinate of norm {lean}`a`, then some point of the root graph has second
+coordinate of norm {lean}`a`. For the zero sets of fields near a curve, with the normal coordinate
+dilated so that the zeros of largest normal modulus have modulus $`a = 1`, this says that a maximal
+zero keeps normal modulus one in the limit; with
+{name}`Polynomial.norm_snd_le_of_mem_rootGraph_of_tendsto_hausdorffEDist`, it is a point of largest
+normal modulus of the limiting multigraph. -/
 theorem exists_mem_rootGraph_norm_snd_eq_of_tendsto_hausdorffEDist [PseudoEMetricSpace X]
     [T2Space X] [l.NeBot] {Z : ι → Set (X × K)} (hs : IsCompact s)
     (hq : ∀ x ∈ s, (q x).Monic ∧ (q x).natDegree = n)
@@ -331,10 +341,10 @@ theorem exists_mem_rootGraph_norm_snd_eq_of_tendsto_hausdorffEDist [PseudoEMetri
     |>.mem_of_mapClusterPt hyz (hzZ.mono fun _ hi ↦ hi.2)⟩
 
 omit [IsAlgClosed K] in
-/-- **The limit root graph is not the zero section.** If sets `Z i` converge to the root graph of
-`q` over a compact set `s` in the Hausdorff extended distance and eventually some point of `Z i`
-has second coordinate of a fixed nonzero norm, then over some parameter `x ∈ s` the polynomial
-`q x` is not `Xⁿ`. -/
+/-- *The limit root graph is not the zero section.* If sets $`Z(i)` converge to the root graph of
+{lean}`q` over a compact set {lean}`s` in the Hausdorff extended distance and eventually some point
+of $`Z(i)` has second coordinate of a fixed nonzero norm, then over some parameter $`x \in s` the
+polynomial $`q(x)` is not $`X^n`. -/
 theorem exists_ne_X_pow_of_tendsto_hausdorffEDist [PseudoEMetricSpace X] [T2Space X] [l.NeBot]
     {Z : ι → Set (X × K)} (hs : IsCompact s) (hq : ∀ x ∈ s, (q x).Monic ∧ (q x).natDegree = n)
     (hqc : ∀ k < n, ContinuousOn (fun x ↦ (q x).coeff k) s)

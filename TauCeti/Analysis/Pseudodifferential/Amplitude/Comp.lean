@@ -14,84 +14,95 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amplitudes from symbols in moving frequency coordinates
 
-Let `b(z, η)` be a symbol of order `m` on `ℝⁿ`, let `κ : ℝⁿ → ℝⁿ` be smooth, let
-`M(x, y)` be a smooth family of linear maps of `ℝⁿ`, and let `g(x, y)` be a smooth compactly
-supported weight such that `M(x, y)` is invertible on the support of `g`. Then
+Let $`b(z, \eta)` be a symbol of order $`m` on $`\mathbb{R}^n`, let
+$`\kappa : \mathbb{R}^n \to \mathbb{R}^n` be smooth, let $`M(x, y)` be a smooth family of linear
+maps of $`\mathbb{R}^n`, and let $`g(x, y)` be a smooth compactly supported weight such that
+$`M(x, y)` is invertible on the support of $`g`. Then
 
-`c(x, y, ξ) = g(x, y) • b(κ x, M(x, y) ξ)`
+$`c(x, y, \xi) = g(x, y) \cdot b(\kappa x, M(x, y) \xi)`
 
-is an amplitude of order `m` (`TauCeti.Symbol.compAmplitude`) with proper input support.
+is an amplitude of order $`m` ({forward}`TauCeti.Symbol.compAmplitude`) with proper input support.
 
-Amplitudes of this form arise from changes of coordinates: if `κ` is a diffeomorphism, then
-`κ x - κ y = Φ(x, y) (x - y)` for the averaged derivative `Φ(x, y)` of `κ` along the segment
-from `y` to `x`, so the phase `⟪κ x - κ y, η⟫` becomes `⟪x - y, ξ⟫` after the frequency
-substitution `η = M(x, y) ξ` with `M = (Φ*)⁻¹`. This is Kuranishi's trick; the operator in the new
-coordinates is the quantization of an amplitude of the form above.
+Amplitudes of this form arise from changes of coordinates: if $`\kappa` is a diffeomorphism, then
+$`\kappa x - \kappa y = \Phi(x, y) (x - y)` for the averaged derivative $`\Phi(x, y)` of $`\kappa`
+along the segment from $`y` to $`x`, so the phase $`\langle \kappa x - \kappa y, \eta \rangle`
+becomes $`\langle x - y, \xi \rangle` after the frequency substitution $`\eta = M(x, y) \xi` with
+$`M = (\Phi^*)^{-1}`. This is Kuranishi's trick; the operator in the new coordinates is the
+quantization of an amplitude of the form above.
 
 ## The estimates
 
-A derivative of `c` in a frequency direction `v` is `g(x, y) • ∂_η b(κ x, M ξ)[M v]`, a sum of
-terms of the same form with `b` replaced by its frequency derivatives `∂_{η_k} b`, of order
-`m - 1`. A derivative in a position direction differentiates `g`, the position argument `κ x` of
-`b`, and the frequency argument `M(x, y) ξ`. In the last term the derivative `(∂M) ξ` is linear in
-`ξ`, and on the support of `g` it equals `(∂M) M⁻¹ η` with `η = M ξ`; so it is a sum of terms of
-the same form with `b` replaced by `η_r ∂_{η_k} b`, again of order `m`. By induction on the number
-of derivatives, every mixed derivative `∂_x^α ∂_y^γ ∂_ξ^β c` is a finite sum of terms of the same
-form of order `m - |β|`, and each such term is bounded by `C ⟨ξ⟩ ^ (m - |β|)`, since `⟨M ξ⟩` and
-`⟨ξ⟩` are comparable on the compact support of the weight.
+A derivative of $`c` in a frequency direction $`v` is
+$`g(x, y) \cdot \partial_\eta b(\kappa x, M \xi)[M v]`, a sum of terms of the same form with $`b`
+replaced by its frequency derivatives $`\partial_{\eta_k} b`, of order $`m - 1`. A derivative in a
+position direction differentiates $`g`, the position argument $`\kappa x` of $`b`, and the frequency
+argument $`M(x, y) \xi`. In the last term the derivative $`(\partial M) \xi` is linear in $`\xi`,
+and on the support of $`g` it equals $`(\partial M) M^{-1} \eta` with $`\eta = M \xi`; so it is a
+sum of terms of the same form with $`b` replaced by $`\eta_r \partial_{\eta_k} b`, again of order
+$`m`. By induction on the number of derivatives, every mixed derivative
+$`\partial_x^\alpha \partial_y^\gamma \partial_\xi^\beta c` is a finite sum of terms of the same
+form of order $`m - |\beta|`, and each such term is bounded by $`C \langle\xi\rangle^{m - |\beta|}`,
+since $`\langle M \xi\rangle` and $`\langle\xi\rangle` are comparable on the compact support of the
+weight.
 
 ## Families depending on a parameter
 
-Averaging an operator over a compact group acting by diffeomorphisms, or along any family of
-changes of coordinates, produces a family of such amplitudes. Let `κ(x, p)`, `M(x, y, p)` and
-`g(x, y, p)` depend smoothly on a parameter `p` in a normed space `P`, with `g` compactly supported
-in `(x, y, p)` and `M` invertible on the support of `g`. Then the amplitudes
-`c_p(x, y, ξ) = g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` (`TauCeti.Symbol.compAmplitudeFamily`)
+Averaging an operator over a compact group acting by diffeomorphisms, or along any family of changes
+of coordinates, produces a family of such amplitudes. Let $`\kappa(x, p)`, $`M(x, y, p)` and
+$`g(x, y, p)` depend smoothly on a parameter $`p` in a normed space $`P`, with $`g` compactly
+supported in $`(x, y, p)` and $`M` invertible on the support of $`g`. Then the amplitudes
+$`c_p(x, y, \xi) = g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)`
+({forward}`TauCeti.Symbol.compAmplitudeFamily`)
 
-* satisfy the amplitude estimates of order `m` with constants independent of `p`
-  (`TauCeti.Symbol.exists_bound_compAmplitudeFamily`);
-* have all their jets jointly continuous in `p` and `(x, y, ξ)`
-  (`TauCeti.Symbol.continuous_iteratedFDeriv_coefficient_compAmplitudeFamily`), since `c_p(x, y, ξ)`
-  is a smooth function of `(x, y, ξ, p)`;
-* vanish for positions `(x, y)` outside one compact set, independent of `p`
-  (`TauCeti.Symbol.coefficient_compAmplitudeFamily_eq_zero_of_notMem`).
+* satisfy the amplitude estimates of order $`m` with constants independent of $`p`
+  ({forward}`TauCeti.Symbol.exists_bound_compAmplitudeFamily`);
+* have all their jets jointly continuous in $`p` and $`(x, y, \xi)`
+  ({forward}`TauCeti.Symbol.continuous_iteratedFDeriv_coefficient_compAmplitudeFamily`), since
+  $`c_p(x, y, \xi)` is a smooth function of $`(x, y, \xi, p)`;
+* vanish for positions $`(x, y)` outside one compact set, independent of $`p`
+  ({forward}`TauCeti.Symbol.coefficient_compAmplitudeFamily_eq_zero_of_notMem`).
 
 These are the hypotheses under which a family of amplitudes can be integrated over a compact
 parameter space, with the integral again an amplitude whose quantization is the integral of the
-quantizations. The uniform estimates come from the same induction as for a single amplitude, run
-for weights that depend smoothly on `p`: every derivative of `h(x, y, p) • b(κ(x, p), M(x, y, p) ξ)`
-in `(x, y, ξ)` is a finite sum of terms of the same form, with weights built from `h`, `κ`, `M`
-and `M⁻¹` and their derivatives, which are again smooth in `(x, y, p)` and supported in the support
-of `h`. The constants come from bounds on compact sets of `(x, y, p)`. A single amplitude is the
-family over a one-point parameter space.
+quantizations. The uniform estimates come from the same induction as for a single amplitude, run for
+weights that depend smoothly on $`p`: every derivative of
+$`h(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` in $`(x, y, \xi)` is a finite sum of terms of
+the same form, with weights built from $`h`, $`\kappa`, $`M` and $`M^{-1}` and their derivatives,
+which are again smooth in $`(x, y, p)` and supported in the support of $`h`. The constants come from
+bounds on compact sets of $`(x, y, p)`. A single amplitude is the family over a one-point parameter
+space.
 
 ## Main declarations
 
-* `TauCeti.Symbol.compAmplitude`: the amplitude `g(x, y) • b(κ x, M(x, y) ξ)`.
-* `TauCeti.Symbol.coefficient_compAmplitude`: its coefficient.
-* `TauCeti.Symbol.hasProperInputSupport_compAmplitude`: it has proper input support, since it
-  vanishes for input positions outside a compact set.
-* `TauCeti.Symbol.compAmplitudeFamily`: the amplitudes `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` of
-  a family depending smoothly on a parameter `p`.
-* `TauCeti.Symbol.compAmplitudeFamily_eq_compAmplitude`,
-  `TauCeti.Symbol.hasProperInputSupport_compAmplitudeFamily`: each member is the amplitude
-  `TauCeti.Symbol.compAmplitude` of the data at `p`, so it has proper input support.
-* `TauCeti.Symbol.exists_bound_compAmplitudeFamily`,
-  `TauCeti.Symbol.contDiff_coefficient_compAmplitudeFamily_uncurry`,
-  `TauCeti.Symbol.continuous_iteratedFDeriv_coefficient_compAmplitudeFamily`,
-  `TauCeti.Symbol.coefficient_compAmplitudeFamily_eq_zero_of_notMem`: their estimates are uniform
-  in `p`, they are jointly smooth in `p` and `(x, y, ξ)`, their jets are jointly continuous, and
-  they vanish outside a fixed compact set of positions.
+* {forward}`TauCeti.Symbol.compAmplitude`: the amplitude $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)`.
+* {forward}`TauCeti.Symbol.coefficient_compAmplitude`: its coefficient.
+* {forward}`TauCeti.Symbol.hasProperInputSupport_compAmplitude`: it has proper input support, since
+  it vanishes for input positions outside a compact set.
+* {forward}`TauCeti.Symbol.compAmplitudeFamily`: the amplitudes
+  $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` of a family depending smoothly on a parameter
+  $`p`.
+* {forward}`TauCeti.Symbol.compAmplitudeFamily_eq_compAmplitude`,
+  {forward}`TauCeti.Symbol.hasProperInputSupport_compAmplitudeFamily`: each member is the amplitude
+  {forward}`TauCeti.Symbol.compAmplitude` of the data at $`p`, so it has proper input support.
+* {forward}`TauCeti.Symbol.exists_bound_compAmplitudeFamily`,
+  {forward}`TauCeti.Symbol.contDiff_coefficient_compAmplitudeFamily_uncurry`,
+  {forward}`TauCeti.Symbol.continuous_iteratedFDeriv_coefficient_compAmplitudeFamily`,
+  {forward}`TauCeti.Symbol.coefficient_compAmplitudeFamily_eq_zero_of_notMem`: their estimates are
+  uniform in $`p`, they are jointly smooth in $`p` and $`(x, y, \xi)`, their jets are jointly
+  continuous, and they vanish outside a fixed compact set of positions.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, proof of
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, proof of
   Theorem 18.1.17.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -111,8 +122,8 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
 
 /-! ### The terms of the expansion -/
 
-/-- The function `(x, y, ξ) ↦ h(x, y) • b(κ x, M(x, y) ξ)`. Every derivative of such a function is
-a finite sum of functions of the same form. -/
+/-- The function $`(x, y, \xi) \mapsto h(x, y) \cdot b(\kappa x, M(x, y) \xi)`. Every derivative of
+such a function is a finite sum of functions of the same form. -/
 private def term (κ : CoordinateSpace n → CoordinateSpace n)
     (M : CoordinateSpace n × CoordinateSpace n → CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (h : CoordinateSpace n × CoordinateSpace n → ℝ) {m : ℝ} (b : Symbol n V W m) :
@@ -164,8 +175,8 @@ private theorem fderiv_term_frequency (hκ : ContDiff ℝ ∞ κ) (hM : ContDiff
   rw [fderiv_term hκ hM hh, Finset.sum_apply]
   simp [term, fderiv_coefficient_apply, Finset.smul_sum, smul_smul, mul_comm, Prod.mk_zero_zero]
 
-/-- The coefficient `h(w) ⟪(∂_u M)(w) M(w)⁻¹ e_r, e_k⟫` of the term `η_r ∂_{η_k} b` in a position
-derivative. -/
+/-- The coefficient $`h(w) \langle (\partial_u M)(w) M(w)^{-1} e_r, e_k \rangle` of the term
+$`\eta_r \partial_{\eta_k} b` in a position derivative. -/
 private def coeffInv {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (M : X → CoordinateSpace n →L[ℝ] CoordinateSpace n) (h : X → ℝ) (u : X) (k r : Fin n) :
     X → ℝ :=
@@ -221,8 +232,8 @@ private theorem contDiff_apply_coord {X : Type*} [NormedAddCommGroup X] [NormedS
     ContDiff ℝ ∞ fun x ↦ f x k :=
   (EuclideanSpace.proj k : CoordinateSpace n →L[ℝ] ℝ).contDiff.comp hf
 
-/-- The coefficient of a term in a position derivative involving `M⁻¹` is smooth, since `M` is
-invertible near the support of `h`. -/
+/-- The coefficient of a term in a position derivative involving $`M^{-1}` is smooth, since
+{lean}`M` is invertible near the support of {lean}`h`. -/
 private theorem contDiff_coeffInv {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {M : X → CoordinateSpace n →L[ℝ] CoordinateSpace n} (hM : ContDiff ℝ ∞ M) {h : X → ℝ}
     (hh : ContDiff ℝ ∞ h) (hhM : tsupport h ⊆ {w | IsUnit (M w)}) (u : X) (k r : Fin n) :
@@ -242,9 +253,9 @@ private theorem contDiff_coeffInv {X : Type*} [NormedAddCommGroup X] [NormedSpac
 
 /-! ### The estimates
 
-The estimates are proved for families of terms whose data `κ(x, p)`, `M(x, y, p)` and weight
-`h(x, y, p)` depend smoothly on a parameter `p ∈ P`, with constants independent of `p`. A single
-term is the family over a one-point parameter space. -/
+The estimates are proved for families of terms whose data $`\kappa(x, p)`, $`M(x, y, p)` and weight
+$`h(x, y, p)` depend smoothly on a parameter $`p \in P`, with constants independent of $`p`. A
+single term is the family over a one-point parameter space. -/
 
 section Family
 
@@ -286,7 +297,7 @@ private theorem fderiv_term_position_slice {κ : CoordinateSpace n × P → Coor
   simp only [eh, eκ, eM, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
 
 omit [NormedSpace ℝ P] in
-/-- A term is bounded by `C ⟨ξ⟩ ^ m`, uniformly in the parameter. -/
+/-- A term is bounded by $`C \langle\xi\rangle^m`, uniformly in the parameter. -/
 private theorem exists_norm_term_le {κ : CoordinateSpace n × P → CoordinateSpace n}
     (hκ : Continuous κ)
     {M : (CoordinateSpace n × CoordinateSpace n) × P → CoordinateSpace n →L[ℝ] CoordinateSpace n}
@@ -323,10 +334,11 @@ private theorem norm_sum_le_sum_mul {ι : Type*} (s : Finset ι) {A : Type*} [No
   rw [Finset.sum_mul]
   exact (norm_sum_le _ _).trans (Finset.sum_le_sum h)
 
-/-- The position step of the estimates: if every weight supported in `S` gives terms whose
-derivatives along `l` are bounded by `C ⟨ξ⟩ ^ (m' - d)`, uniformly in the parameter, then so does
-one more derivative in a position direction `u`. A position derivative of a term is a sum of terms
-of the same orders, with the weights `∂_u h`, `h ∂_u κ` and `coeffInv`. -/
+/-- The position step of the estimates: if every weight supported in {lean}`S` gives terms whose
+derivatives along {lean}`l` are bounded by $`C \langle\xi\rangle^{m' - d}`, uniformly in the
+parameter, then so does one more derivative in a position direction {lean}`u`. A position derivative
+of a term is a sum of terms of the same orders, with the weights $`\partial_u h`,
+$`h \partial_u \kappa` and {name}`coeffInv`. -/
 private theorem exists_norm_iteratedFDerivAlong_append_position_le
     {κ : CoordinateSpace n × P → CoordinateSpace n} (hκ : ContDiff ℝ ∞ κ)
     {M : (CoordinateSpace n × CoordinateSpace n) × P → CoordinateSpace n →L[ℝ] CoordinateSpace n}
@@ -394,9 +406,10 @@ private theorem exists_norm_iteratedFDerivAlong_append_position_le
     have := hCD k r p q
     rwa [show (1 + (m - 1) - (d : ℝ)) / 2 = (m - d) / 2 by ring] at this
 
-/-- **Estimates for the terms.** Every mixed derivative `∂_x^α ∂_y^γ ∂_ξ^β` of a term
-`h(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` with `b` of order `m` is bounded by
-`C ⟨ξ⟩ ^ (m - |β|)`, with `C` independent of the parameter `p`. -/
+/-- *Estimates for the terms.* Every mixed derivative
+$`\partial_x^\alpha \partial_y^\gamma \partial_\xi^\beta` of a term
+$`h(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` with {lean}`b` of order {lean}`m` is bounded by
+$`C \langle\xi\rangle^{m - |\beta|}`, with $`C` independent of the parameter $`p`. -/
 private theorem exists_norm_iteratedFDerivAlong_term_le
     {κ : CoordinateSpace n × P → CoordinateSpace n} (hκ : ContDiff ℝ ∞ κ)
     {M : (CoordinateSpace n × CoordinateSpace n) × P → CoordinateSpace n →L[ℝ] CoordinateSpace n}
@@ -452,10 +465,11 @@ end Family
 
 /-! ### The amplitude -/
 
-/-- The **amplitude `g(x, y) • b(κ x, M(x, y) ξ)`** of a symbol `b` of order `m`, for a smooth map
-`κ`, a smooth family `M(x, y)` of linear maps of `ℝⁿ`, and a smooth compactly supported weight `g`
-such that `M(x, y)` is invertible on the support of `g`. It is an amplitude of order `m` with
-proper input support (`TauCeti.Symbol.hasProperInputSupport_compAmplitude`). -/
+/-- The *amplitude $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)`* of a symbol {lean}`b` of order
+{lean}`m`, for a smooth map {lean}`κ`, a smooth family $`M(x, y)` of linear maps of $`\mathbb{R}^n`,
+and a smooth compactly supported weight {lean}`g` such that $`M(x, y)` is invertible on the support
+of {lean}`g`. It is an amplitude of order {lean}`m` with proper input support
+({forward}`TauCeti.Symbol.hasProperInputSupport_compAmplitude`). -/
 def compAmplitude {m : ℝ} (b : Symbol n V W m) (hκ : ContDiff ℝ ∞ κ) (hM : ContDiff ℝ ∞ M)
     {g : CoordinateSpace n × CoordinateSpace n → ℝ} (hg : ContDiff ℝ ∞ g)
     (hgc : HasCompactSupport g) (hgM : ∀ w ∈ tsupport g, IsUnit (M w)) : Amplitude n V W m where
@@ -481,8 +495,8 @@ theorem coefficient_compAmplitude {m : ℝ} (b : Symbol n V W m) (hκ : ContDiff
     (b.compAmplitude hκ hM hg hgc hgM).coefficient p =
       g (p.1, p.2.1) • b.coefficient (κ p.1, M (p.1, p.2.1) p.2.2) := (rfl)
 
-/-- The amplitude `g(x, y) • b(κ x, M(x, y) ξ)` vanishes for input positions `y` outside the
-projection of the compact support of `g`, so it has proper input support. -/
+/-- The amplitude $`g(x, y) \cdot b(\kappa x, M(x, y) \xi)` vanishes for input positions $`y`
+outside the projection of the compact support of {lean}`g`, so it has proper input support. -/
 theorem hasProperInputSupport_compAmplitude {m : ℝ} (b : Symbol n V W m)
     (hκ : ContDiff ℝ ∞ κ) (hM : ContDiff ℝ ∞ M) {g : CoordinateSpace n × CoordinateSpace n → ℝ}
     (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) (hgM : ∀ w ∈ tsupport g, IsUnit (M w)) :
@@ -501,14 +515,15 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {M : (CoordinateSpace n × CoordinateSpace n) × P → CoordinateSpace n →L[ℝ] CoordinateSpace n}
   {g : (CoordinateSpace n × CoordinateSpace n) × P → ℝ}
 
-/-- The **amplitudes `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)`** of a symbol `b` of order `m`, for
-data depending smoothly on a parameter `p` in a normed space `P`: a smooth map `κ`, a smooth family
-`M` of linear maps of `ℝⁿ`, and a smooth weight `g` with compact support in `(x, y, p)` such that
-`M(x, y, p)` is invertible on the support of `g`. For each `p` this is the amplitude
-`TauCeti.Symbol.compAmplitude` of the data at `p`. Its estimates are uniform in `p`
-(`TauCeti.Symbol.exists_bound_compAmplitudeFamily`) and its jets are jointly continuous in `p`
-and the variables
-(`TauCeti.Symbol.continuous_iteratedFDeriv_coefficient_compAmplitudeFamily`). -/
+/-- The *amplitudes $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)`* of a symbol {lean}`b` of
+order {lean}`m`, for data depending smoothly on a parameter {lean}`p` in a normed space {lean}`P`: a
+smooth map {lean}`κ`, a smooth family {lean}`M` of linear maps of $`\mathbb{R}^n`, and a smooth
+weight {lean}`g` with compact support in $`(x, y, p)` such that $`M(x, y, p)` is invertible on the
+support of {lean}`g`. For each {lean}`p` this is the amplitude {name}`TauCeti.Symbol.compAmplitude`
+of the data at {lean}`p`. Its estimates are uniform in {lean}`p`
+({forward}`TauCeti.Symbol.exists_bound_compAmplitudeFamily`) and its jets are jointly continuous in
+{lean}`p` and the variables
+({forward}`TauCeti.Symbol.continuous_iteratedFDeriv_coefficient_compAmplitudeFamily`). -/
 def compAmplitudeFamily {m : ℝ} (b : Symbol n V W m) (hκ : ContDiff ℝ ∞ κ)
     (hM : ContDiff ℝ ∞ M) (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g)
     (hgM : ∀ w ∈ tsupport g, IsUnit (M w)) (p : P) : Amplitude n V W m :=
@@ -528,8 +543,9 @@ theorem coefficient_compAmplitudeFamily (p : P)
       g ((q.1, q.2.1), p) • b.coefficient (κ (q.1, p), M ((q.1, q.2.1), p) q.2.2) :=
   (rfl)
 
-/-- For each parameter `p`, the family member is the amplitude
-`TauCeti.Symbol.compAmplitude` of the data `κ(·, p)`, `M(·, p)` and `g(·, p)`. -/
+/-- For each parameter {lean}`p`, the family member is the amplitude
+{name}`TauCeti.Symbol.compAmplitude` of the data $`\kappa(\cdot, p)`, $`M(\cdot, p)` and
+$`g(\cdot, p)`. -/
 theorem compAmplitudeFamily_eq_compAmplitude (p : P) :
     b.compAmplitudeFamily hκ hM hg hgc hgM p =
       b.compAmplitude (κ := fun x ↦ κ (x, p)) (M := fun w ↦ M (w, p))
@@ -539,16 +555,16 @@ theorem compAmplitudeFamily_eq_compAmplitude (p : P) :
           hgM _ (tsupport_comp_subset_preimage (f := fun w ↦ (w, p)) g (by fun_prop) hw) :=
   (rfl)
 
-/-- Each amplitude `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` of the family has proper input
-support. -/
+/-- Each amplitude $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` of the family has proper
+input support. -/
 theorem hasProperInputSupport_compAmplitudeFamily (p : P) :
     (b.compAmplitudeFamily hκ hM hg hgc hgM p).HasProperInputSupport := by
   rw [compAmplitudeFamily_eq_compAmplitude]
   exact b.hasProperInputSupport_compAmplitude _ _ _ _ _
 
-/-- **Uniform estimates.** The amplitudes `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` satisfy the
-amplitude estimates of order `m` with constants independent of the parameter `p`, and of the
-positions. -/
+/-- *Uniform estimates.* The amplitudes $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` satisfy
+the amplitude estimates of order {lean}`m` with constants independent of the parameter $`p`, and of
+the positions. -/
 theorem exists_bound_compAmplitudeFamily (α γ β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ p x y ξ, ‖iteratedFDerivAlong ℝ (amplitudeDirections α γ β)
         (b.compAmplitudeFamily hκ hM hg hgc hgM p).coefficient (x, y, ξ)‖ ≤
@@ -558,8 +574,8 @@ theorem exists_bound_compAmplitudeFamily (α γ β : List (Fin n)) :
   exact ⟨max C 0, le_max_right _ _, fun p x y ξ ↦ (hC p (x, y, ξ)).trans
     (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))⟩
 
-/-- **Joint smoothness.** The amplitudes `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` are smooth in
-`(x, y, ξ)` and the parameter `p` together. -/
+/-- *Joint smoothness.* The amplitudes $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` are
+smooth in $`(x, y, \xi)` and the parameter $`p` together. -/
 theorem contDiff_coefficient_compAmplitudeFamily_uncurry :
     ContDiff ℝ ∞ fun s : (CoordinateSpace n × CoordinateSpace n × CoordinateSpace n) × P ↦
       (b.compAmplitudeFamily hκ hM hg hgc hgM s.2).coefficient s.1 := by
@@ -567,9 +583,9 @@ theorem contDiff_coefficient_compAmplitudeFamily_uncurry :
   exact (hg.comp (by fun_prop)).smul (b.contDiff_coefficient.comp ((hκ.comp (by fun_prop)).prodMk
     ((hM.comp (by fun_prop)).clm_apply (by fun_prop))))
 
-/-- **Joint continuity of the jets.** Every iterated derivative in `(x, y, ξ)` of the amplitudes
-`g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` is jointly continuous in the parameter `p` and in
-`(x, y, ξ)`. -/
+/-- *Joint continuity of the jets.* Every iterated derivative in $`(x, y, \xi)` of the amplitudes
+$`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` is jointly continuous in the parameter $`p` and
+in $`(x, y, \xi)`. -/
 theorem continuous_iteratedFDeriv_coefficient_compAmplitudeFamily (k : ℕ) :
     Continuous fun q : P × (CoordinateSpace n × CoordinateSpace n × CoordinateSpace n) ↦
       iteratedFDeriv ℝ k (b.compAmplitudeFamily hκ hM hg hgc hgM q.1).coefficient q.2 := by
@@ -578,9 +594,9 @@ theorem continuous_iteratedFDeriv_coefficient_compAmplitudeFamily (k : ℕ) :
     (by exact_mod_cast le_top)
   exact (continuousOn_univ.1 h).comp continuous_swap
 
-/-- The amplitudes `g(x, y, p) • b(κ(x, p), M(x, y, p) ξ)` vanish for all `p` at positions
-`(x, y)` outside the compact projection of the support of `g`; in particular they have proper
-input support uniformly in `p`. -/
+/-- The amplitudes $`g(x, y, p) \cdot b(\kappa(x, p), M(x, y, p) \xi)` vanish for all {lean}`p` at
+positions $`(x, y)` outside the compact projection of the support of {lean}`g`; in particular they
+have proper input support uniformly in {lean}`p`. -/
 theorem coefficient_compAmplitudeFamily_eq_zero_of_notMem (p : P)
     {x y ξ : CoordinateSpace n} (hxy : (x, y) ∉ Prod.fst '' tsupport g) :
     (b.compAmplitudeFamily hκ hM hg hgc hgM p).coefficient (x, y, ξ) = 0 := by

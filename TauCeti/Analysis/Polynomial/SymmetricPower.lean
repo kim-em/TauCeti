@@ -21,80 +21,86 @@ import TauCeti.Analysis.Polynomial.Monic.RootBound
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elementary symmetric chart is a homeomorphism
 
-`Sym.coeffEquiv` presents the `n`-th symmetric power of an algebraically closed field `K`
-as the affine space `Fin n → K`, by sending an unordered `n`-tuple to the lower coefficients of the
-monic polynomial having it as its root multiset. That equivalence is pure algebra. This file proves
-that, when `K` is a proper normed field — `ℂ` being the case of interest — it is a
-**homeomorphism** for the quotient topology of `Sym.instTopologicalSpace`.
+{name}`Sym.coeffEquiv` presents the $`n`-th symmetric power of an algebraically closed field $`K` as
+the affine space {forward_lean}`Fin n → K`, by sending an unordered $`n`-tuple to the lower
+coefficients of the monic polynomial having it as its root multiset. That equivalence is pure
+algebra. This file proves that, when $`K` is a proper normed field — $`\mathbb{C}` being the case of
+interest — it is a *homeomorphism* for the quotient topology of {name}`Sym.instTopologicalSpace`.
 
 Both halves are elementary, but neither is formal:
 
 * the coefficients are polynomial in the roots, so the chart is continuous;
-* the roots are *not* a polynomial function of the coefficients, and continuity of the inverse is
+* the roots are _not_ a polynomial function of the coefficients, and continuity of the inverse is
   the classical statement that the roots of a monic polynomial depend continuously on its
-  coefficients. It is obtained here from **Cauchy's bound** `Polynomial.cauchyBound`: a root of a
-  monic polynomial is bounded by its coefficients, so the coefficient map is proper, hence closed,
+  coefficients. It is obtained here from *Cauchy's bound* {name}`Polynomial.cauchyBound`: a root of
+  a monic polynomial is bounded by its coefficients, so the coefficient map is proper, hence closed,
   and a closed continuous bijection is a homeomorphism.
 
 ## Main declarations
 
-* `Sym.continuous_coeffEquiv_comp_ofFn`: the coefficients depend continuously on an
+* {forward}`Sym.continuous_coeffEquiv_comp_ofFn`: the coefficients depend continuously on an
   ordered tuple of roots.
-* `TauCeti.Polynomial.analyticAt_coeff_prod_X_sub_C` and
-  `Sym.analyticAt_coeffEquiv_ofFn`: the same forward coefficient map is analytic over any
+* {forward}`TauCeti.Polynomial.analyticAt_coeff_prod_X_sub_C` and
+  {forward}`Sym.analyticAt_coeffEquiv_ofFn`: the same forward coefficient map is analytic over any
   nontrivially normed field.
-* `Sym.continuous_esymm`: the elementary symmetric functions of an unordered tuple depend
+* {forward}`Sym.continuous_esymm`: the elementary symmetric functions of an unordered tuple depend
   continuously on it, over any topological semiring.
-* `Sym.continuous_sum_map_mul_esymm_erase`: so does the weighted sum
-  `∑_{w ∈ s} f(w) e_k(s ∖ w)`, for a continuous weight `f`, over any topological ring.
-* `Sym.continuous_eval_toMonic`, `Sym.continuous_eval_toMonic_const`: the monic polynomial
-  `∏_{a ∈ s} (X - a)` of a tuple, evaluated at a point, is jointly continuous in the point and the
-  tuple, over any topological ring.
-* `Sym.tendstoLocallyUniformlyOn_eval_toMonic`: along a continuous family of tuples, these values
-  converge locally uniformly as the point converges.
-* `Sym.norm_le_norm_coeffEquiv_ofFn_add_one`: Cauchy's bound on the symmetric power, that
+* {forward}`Sym.continuous_sum_map_mul_esymm_erase`: so does the weighted sum
+  $`\sum_{w \in s} f(w) e_k(s \setminus w)`, for a continuous weight $`f`, over any topological
+  ring.
+* {forward}`Sym.continuous_eval_toMonic`, {forward}`Sym.continuous_eval_toMonic_const`: the monic
+  polynomial $`\prod_{a \in s} (X - a)` of a tuple, evaluated at a point, is jointly continuous in
+  the point and the tuple, over any topological ring.
+* {forward}`Sym.tendstoLocallyUniformlyOn_eval_toMonic`: along a continuous family of tuples, these
+  values converge locally uniformly as the point converges.
+* {forward}`Sym.norm_le_norm_coeffEquiv_ofFn_add_one`: Cauchy's bound on the symmetric power, that
   an ordered tuple is bounded by one more than the norm of its coefficient tuple.
-* `Sym.isProperMap_coeffEquiv_comp_ofFn`: consequently the coefficient map
-  `(Fin n → K) → (Fin n → K)` is proper.
-* `Sym.coeffHomeomorph`: the **elementary symmetric chart** `Sym K n ≃ₜ (Fin n → K)`.
-* `Sym.continuous_ofEsymm`: the unordered tuple with prescribed elementary symmetric functions
-  depends continuously on them.
-* `Sym.continuousOn_comp_of_esymm`, `Sym.tendstoLocallyUniformlyOn_comp_of_esymm`: so a
-  continuous function on `Sym K n` of `n` roots is continuous in, and converges locally uniformly
-  with, their elementary symmetric functions.
-* `Sym.eventually_exists_ofFn_eq_coeffEquiv_symm`: the inverse of `Sym.coeffHomeomorph` read on
-  ordered tuples, that nearby coefficient tuples come from ordered tuples close coordinate by
-  coordinate; this is continuity of roots with multiplicity, stated for polynomials in
-  `TauCeti/Analysis/Polynomial/ContinuityOfRoots/Basic.lean`.
-* `Sym.isOpenEmbedding_coeffEquiv_comp_map`: the chart induced by an open coordinate
+* {forward}`Sym.isProperMap_coeffEquiv_comp_ofFn`: consequently the coefficient map
+  {forward_lean}`(Fin n → K) → (Fin n → K)` is proper.
+* {forward}`Sym.coeffHomeomorph`: the *elementary symmetric chart* a homeomorphism
+  $`\operatorname{Sym}(K, n) \to (\operatorname{Fin}(n) \to K)`.
+* {forward}`Sym.continuous_ofEsymm`: the unordered tuple with prescribed elementary symmetric
+  functions depends continuously on them.
+* {forward}`Sym.continuousOn_comp_of_esymm`, {forward}`Sym.tendstoLocallyUniformlyOn_comp_of_esymm`:
+  so a continuous function on {forward_lean}`Sym K n` of $`n` roots is continuous in, and converges
+  locally uniformly with, their elementary symmetric functions.
+* {forward}`Sym.eventually_exists_ofFn_eq_coeffEquiv_symm`: the inverse of
+  {forward}`Sym.coeffHomeomorph` read on ordered tuples, that nearby coefficient tuples come from
+  ordered tuples close coordinate by coordinate; this is continuity of roots with multiplicity,
+  stated for polynomials in {module -checked}`TauCeti.Analysis.Polynomial.ContinuityOfRoots.Basic`.
+* {forward}`Sym.isOpenEmbedding_coeffEquiv_comp_map`: the chart induced by an open coordinate
   embedding, whose symmetric power is an open subspace of affine space.
-* `Sym.isOpenEmbedding_coeffEquiv_comp_ofFn_map`: the chart on a product mapped into
+* {forward}`Sym.isOpenEmbedding_coeffEquiv_comp_ofFn_map`: the chart on a product mapped into
   pairwise disjoint open coordinate ranges, one point in each.
-* `Polynomial.analyticOnNhd_coeffEquiv_map_eval_coeffEquiv_symm`: applying a univariate
+* {forward}`Polynomial.analyticOnNhd_coeffEquiv_map_eval_coeffEquiv_symm`: applying a univariate
   polynomial to every point induces an analytic map in coefficient coordinates, including at
   tuples where points collide.
 
-In Heegaard Floer theory the symmetric product `Sym^g(Σ)` of a surface carries the complex
-structure given by elementary symmetric functions, after Ozsváth--Szabó
+In Heegaard Floer theory the symmetric product $`\operatorname{Sym}^g(\Sigma)` of a surface carries
+the complex structure given by elementary symmetric functions, after Ozsváth--Szabó
 ([arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1): a holomorphic coordinate on the
-surface identifies a neighbourhood in `Sym^g(Σ)` with an open subset of `Sym^g(ℂ)`, and the chart
-below is what makes that a chart on a topological manifold; the charted structure is assembled
-from it in `TauCeti/Geometry/Manifold/SymmetricPower.lean`. Away from the diagonal the continuity
+surface identifies a neighbourhood in $`\operatorname{Sym}^g(\Sigma)` with an open subset of
+$`\operatorname{Sym}^g(\mathbb{C})`, and the chart below is what makes that a chart on a topological
+manifold; the charted structure is assembled from it in
+{module -checked}`TauCeti.Geometry.Manifold.SymmetricPower`. Away from the diagonal the continuity
 proved here is upgraded to analyticity in
-`TauCeti/Analysis/Polynomial/SimpleRoots/Basic.lean`, and its assembly across the blocks of an
-elementary-symmetric chart, including colliding points over `ℂ`, is in
-`TauCeti/Analysis/Polynomial/RootSum/Family.lean`. The complex atlas is
-`TauCeti.isManifold_symChartedSpace`; the tangent-space criterion for products of locally
-parametrized immersed curves is `TauCeti.isMaximalTotallyReal_range_fderiv_symChartAt_ofFn`.
-For transition maps at colliding
-tuples, this file also handles the case induced by a univariate polynomial; the general
-holomorphic case over `ℂ` is
-`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm_of_analyticAt` in
-`TauCeti/Analysis/Polynomial/RootSum.lean`.
+{module -checked}`TauCeti.Analysis.Polynomial.SimpleRoots.Basic`, and its assembly across the blocks
+of an elementary-symmetric chart, including colliding points over $`\mathbb{C}`, is in
+{module -checked}`TauCeti.Analysis.Polynomial.RootSum.Family`. The complex atlas is
+{name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.Manifold")}`TauCeti.isManifold_symChartedSpace`;
+the tangent-space criterion for products of locally parametrized immersed curves is
+{name (scope := "TauCeti.Geometry.Manifold.SymmetricPower.TotallyReal")}`TauCeti.isMaximalTotallyReal_range_fderiv_symChartAt_ofFn`.
+For transition maps at colliding tuples, this file also handles the case induced by a univariate
+polynomial; the general holomorphic case over $`\mathbb{C}` is
+{name (scope := "TauCeti.Analysis.Polynomial.RootSum")}`Sym.analyticAt_coeffEquiv_map_coeffEquiv_symm_of_analyticAt`
+in {module -checked}`TauCeti.Analysis.Polynomial.RootSum`.
 -/
 
 public section
@@ -113,8 +119,8 @@ section Analyticity
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- The image of the monic polynomial with lower coefficients `c` under a linear map depends
-analytically on `c`: it is affine in `c`. -/
+/-- The image of the monic polynomial with lower coefficients $`c` under a linear map depends
+analytically on $`c`: it is affine in $`c`. -/
 theorem analyticAt_linearMap_monicOfCoeff {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {n : ℕ} (Λ : 𝕜[X] →ₗ[𝕜] F) (c₀ : Fin n → 𝕜) :
     AnalyticAt 𝕜 (fun c => Λ (monicOfCoeff c)) c₀ := by
@@ -130,11 +136,13 @@ theorem analyticAt_linearMap_monicOfCoeff {F : Type*} [NormedAddCommGroup F] [No
     ((ContinuousLinearMap.proj (R := 𝕜) (φ := fun _ : Fin n => 𝕜) i).analyticAt c₀).smul
       analyticAt_const)
 
-/-- The coefficients of `∏ i ∈ s, (X - C (v i))` depend analytically on the tuple `v` of roots.
+/-- The coefficients of $`\prod_{i \in s} (X - C(v(i)))` depend analytically on the tuple $`v` of
+roots.
 
 This is the elementary half of the chart, and the analytic counterpart of
-`TauCeti.Polynomial.continuous_coeff_prod_X_sub_C`: each coefficient is, up to sign, an elementary
-symmetric function of the roots, so the analyticity of the ring operations is all that is used. -/
+{name}`TauCeti.Polynomial.continuous_coeff_prod_X_sub_C`: each coefficient is, up to sign, an
+elementary symmetric function of the roots, so the analyticity of the ring operations is all that is
+used. -/
 theorem analyticAt_coeff_prod_X_sub_C {ι : Type*} [Fintype ι] (s : Finset ι) (k : ℕ)
     (v₀ : ι → 𝕜) : AnalyticAt 𝕜 (fun v : ι → 𝕜 => (∏ i ∈ s, (X - C (v i))).coeff k) v₀ := by
   classical
@@ -189,8 +197,8 @@ theorem analyticAt_coeffEquiv_ofFn (v₀ : Fin n → 𝕜) :
 end Analyticity
 
 /-- The elementary symmetric functions of an unordered tuple depend continuously on it: read on an
-ordered tuple `f`, the `k`-th one is the value at `f` of the elementary symmetric polynomial
-`MvPolynomial.esymm (Fin n) R k`. -/
+ordered tuple $`f`, the {lean}`k`-th one is the value at $`f` of the elementary symmetric polynomial
+{lean}`MvPolynomial.esymm (Fin n) R k`. -/
 @[continuity, fun_prop]
 theorem continuous_esymm {R : Type*} [CommSemiring R] [TopologicalSpace R]
     [IsTopologicalSemiring R] {n : ℕ} (k : ℕ) :
@@ -204,8 +212,8 @@ theorem continuous_esymm {R : Type*} [CommSemiring R] [TopologicalSpace R]
   rw [h]
   exact MvPolynomial.continuous_eval _
 
-/-- For a continuous weight `f`, the sum `∑_{w ∈ s} f(w) e_k(s ∖ w)` over the points of an
-unordered tuple `s` depends continuously on `s`. -/
+/-- For a continuous weight {lean}`f`, the sum $`\sum_{w \in s} f(w) e_k(s \setminus w)` over the
+points of an unordered tuple $`s` depends continuously on $`s`. -/
 @[continuity, fun_prop]
 theorem continuous_sum_map_mul_esymm_erase {R : Type*} [CommRing R] [DecidableEq R]
     [TopologicalSpace R] [IsTopologicalRing R] {n : ℕ} {f : R → R} (hf : Continuous f) (k : ℕ) :
@@ -215,9 +223,9 @@ theorem continuous_sum_map_mul_esymm_erase {R : Type*} [CommRing R] [DecidableEq
   exact continuous_finsetSum _ fun i _ => (continuous_const.mul (continuous_esymm _)).mul
     (continuous_sum_map ((continuous_pow i).mul hf))
 
-/-- The monic polynomial `∏_{a ∈ s} (X - a)` of an unordered tuple `s`, evaluated at `q`, depends
-jointly continuously on `q` and `s`: by Vieta's formulas it is
-`∑ i ≤ n, (-1) ^ (n - i) e_{n - i}(s) q ^ i`. -/
+/-- The monic polynomial $`\prod_{a \in s} (X - a)` of an unordered tuple $`s`, evaluated at $`q`,
+depends jointly continuously on $`q` and $`s`: by Vieta's formulas it is
+$`\sum_{i \le n} (-1)^{n - i} e_{n - i}(s) q^i`. -/
 theorem continuous_eval_toMonic {R : Type*} [CommRing R] [Nontrivial R] [TopologicalSpace R]
     [IsTopologicalRing R] {n : ℕ} :
     Continuous fun p : R × Sym R n => (toMonic p.2 : R[X]).eval p.1 := by
@@ -230,16 +238,17 @@ theorem continuous_eval_toMonic {R : Type*} [CommRing R] [Nontrivial R] [Topolog
   exact continuous_finsetSum _ fun i _ =>
     (continuous_const.mul ((continuous_esymm _).comp continuous_snd)).mul (continuous_fst.pow i)
 
-/-- For a fixed point `q`, the value `∏_{a ∈ s} (q - a)` of the monic polynomial of an unordered
-tuple `s` depends continuously on `s`. -/
+/-- For a fixed point {lean}`q`, the value $`\prod_{a \in s} (q - a)` of the monic polynomial of an
+unordered tuple $`s` depends continuously on $`s`. -/
 theorem continuous_eval_toMonic_const {R : Type*} [CommRing R] [Nontrivial R] [TopologicalSpace R]
     [IsTopologicalRing R] {n : ℕ} (q : R) :
     Continuous fun s : Sym R n => (toMonic s : R[X]).eval q :=
   continuous_eval_toMonic.comp (Continuous.prodMk_right q)
 
-/-- Along a continuous family `v` of unordered tuples on an open subset `T` of a locally compact
-space, the functions `z ↦ ∏_{a ∈ v z} (q - a)` converge locally uniformly on `T` to
-`z ↦ ∏_{a ∈ v z} (p₀ - a)` as `q` tends to `p₀`, along any filter finer than `𝓝 p₀`. -/
+/-- Along a continuous family {lean}`v` of unordered tuples on an open subset {lean}`T` of a locally
+compact space, the functions $`z \mapsto \prod_{a \in v z} (q - a)` converge locally uniformly on
+{lean}`T` to $`z \mapsto \prod_{a \in v z} (p_0 - a)` as $`q` tends to {lean}`p₀`, along any filter
+finer than {lean}`𝓝 p₀`. -/
 theorem tendstoLocallyUniformlyOn_eval_toMonic {R X : Type*} [CommRing R] [Nontrivial R]
     [UniformSpace R] [IsTopologicalRing R] [TopologicalSpace X] [LocallyCompactSpace X] {n : ℕ}
     {v : X → Sym R n} {T : Set X} (hT : IsOpen T) (hv : ContinuousOn v T) {p₀ : R}
@@ -261,8 +270,8 @@ section Chart
 
 variable {K : Type*} [NormedField K] [IsAlgClosed K] {n : ℕ}
 
-/-- The coefficient map `(Fin n → K) → (Fin n → K)`, the elementary symmetric chart read on ordered
-tuples, is continuous. -/
+/-- The coefficient map {lean}`(Fin n → K) → (Fin n → K)`, the elementary symmetric chart read on
+ordered tuples, is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_coeffEquiv_comp_ofFn :
     Continuous fun f : Fin n → K => coeffEquiv K n (Sym.ofFn f) := by
@@ -270,7 +279,7 @@ theorem continuous_coeffEquiv_comp_ofFn :
   simp only [coeffEquiv_ofFn_apply]
   exact TauCeti.Polynomial.continuous_coeff_prod_X_sub_C Finset.univ i
 
-/-- **Cauchy's bound** on the symmetric power: the points of an unordered tuple are bounded by one
+/-- *Cauchy's bound* on the symmetric power: the points of an unordered tuple are bounded by one
 more than the sup-norm of its elementary symmetric chart, because each of them is a root of the
 monic polynomial those coordinates present. -/
 theorem norm_le_norm_coeffEquiv_ofFn_add_one (f : Fin n → K) :
@@ -310,12 +319,13 @@ theorem isClosedMap_coeffEquiv : IsClosedMap (coeffEquiv K n) := by
 
 variable (K n)
 
-/-- The **elementary symmetric chart** on the `n`-th symmetric power of a proper algebraically
-closed normed field is a homeomorphism onto affine `n`-space: an unordered `n`-tuple is determined,
-continuously and with continuous inverse, by the lower coefficients of its monic polynomial.
+/-- The *elementary symmetric chart* on the {lean}`n`-th symmetric power of a proper algebraically
+closed normed field is a homeomorphism onto affine {lean}`n`-space: an unordered {lean}`n`-tuple is
+determined, continuously and with continuous inverse, by the lower coefficients of its monic
+polynomial.
 
 Continuity of the inverse is the classical continuity of the roots of a monic polynomial in its
-coefficients; it comes from `Sym.isProperMap_coeffEquiv_comp_ofFn`, and hence from Cauchy's
+coefficients; it comes from {name}`Sym.isProperMap_coeffEquiv_comp_ofFn`, and hence from Cauchy's
 bound. -/
 noncomputable def coeffHomeomorph : Sym K n ≃ₜ (Fin n → K) :=
   (coeffEquiv K n).toHomeomorphOfContinuousClosed
@@ -347,11 +357,12 @@ theorem continuous_ofEsymm : Continuous fun d : Fin n → K => ofEsymm d := by
   exact (coeffHomeomorph K n).symm.continuous.comp <|
     continuous_pi fun i => continuous_const.mul (continuous_apply i.rev)
 
-/-- **Continuity of roots on ordered tuples.** Every coefficient tuple close enough to that of the
-ordered tuple `a` is the coefficient tuple of an ordered tuple `b` with each `b i` close to `a i`.
+/-- *Continuity of roots on ordered tuples.* Every coefficient tuple close enough to that of the
+ordered tuple {lean}`a` is the coefficient tuple of an ordered tuple $`b` with each $`b(i)` close to
+$`a(i)`.
 
-This is the continuity of `(coeffHomeomorph K n).symm`, read through the open quotient map
-`Sym.ofFn`: it matches the roots with multiplicity, not merely each root to a nearby one. -/
+This is the continuity of {lean}`(coeffHomeomorph K n).symm`, read through the open quotient map
+{name}`Sym.ofFn`: it matches the roots with multiplicity, not merely each root to a nearby one. -/
 theorem eventually_exists_ofFn_eq_coeffEquiv_symm (a : Fin n → K) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ c in 𝓝 (coeffEquiv K n (Sym.ofFn a)),
       ∃ b : Fin n → K, Sym.ofFn b = (coeffEquiv K n).symm c ∧ ∀ i, ‖a i - b i‖ < ε := by
@@ -366,13 +377,13 @@ theorem eventually_exists_ofFn_eq_coeffEquiv_symm (a : Fin n → K) {ε : ℝ} (
   rw [norm_sub_rev, ← dist_eq_norm]
   exact (dist_pi_lt_iff hε).1 hb i
 
-/-- **The elementary symmetric chart on a coordinate patch.** An open coordinate embedding into
-`K` induces an open embedding of its `n`-th symmetric power into affine `n`-space, charted by the
-elementary symmetric functions of its points.
+/-- *The elementary symmetric chart on a coordinate patch.* An open coordinate embedding into
+{lean}`K` induces an open embedding of its {lean}`n`-th symmetric power into affine {lean}`n`-space,
+charted by the elementary symmetric functions of its points.
 
 This is the local model of the symmetric power of a Riemann surface at a tuple all of whose points
 lie in one coordinate patch; a general tuple is split into such groups by
-`Sym.isOpenEmbedding_sumSubtype`. -/
+{name (scope := "TauCeti.Topology.Sym.Family")}`Sym.isOpenEmbedding_sumSubtype`. -/
 theorem isOpenEmbedding_coeffEquiv_comp_map {X : Type*} [TopologicalSpace X] {f : X → K}
     (hf : IsOpenEmbedding f) :
     IsOpenEmbedding fun s : Sym X n => coeffEquiv K n (Sym.map f s) := by
@@ -380,12 +391,12 @@ theorem isOpenEmbedding_coeffEquiv_comp_map {X : Type*} [TopologicalSpace X] {f 
     (Sym.isOpenEmbedding_map (n := n) hf)
   simpa [Function.comp_def] using hemb
 
-/-- **The elementary symmetric chart away from the diagonal.** For open coordinate embeddings with
+/-- *The elementary symmetric chart away from the diagonal.* For open coordinate embeddings with
 pairwise disjoint ranges, one point in each, the elementary symmetric functions chart the tuple of
-points: their product is an open subspace of affine `n`-space.
+points: their product is an open subspace of affine {lean}`n`-space.
 
-For `Sym^g` of a Riemann surface this is the chart in which the totally real torus of a Heegaard
-diagram, a product of `g` curves lying in disjoint pieces, is read. -/
+For $`\operatorname{Sym}^g` of a Riemann surface this is the chart in which the totally real torus
+of a Heegaard diagram, a product of $`g` curves lying in disjoint pieces, is read. -/
 theorem isOpenEmbedding_coeffEquiv_comp_ofFn_map {X : Fin n → Type*}
     [∀ i, TopologicalSpace (X i)] (f : ∀ i, X i → K)
     (hf : ∀ i, IsOpenEmbedding (f i))
@@ -396,10 +407,10 @@ theorem isOpenEmbedding_coeffEquiv_comp_ofFn_map {X : Fin n → Type*}
 
 /-! ### Continuous functions of the roots -/
 
-/-- **A continuous function of the roots depends continuously on the coefficients.** Let `Φ` be a
-function of multisets in `K` that is continuous on `Sym K n`. If `R₀ z` has `n` elements for
-`z ∈ U` and its elementary symmetric functions `e_j(R₀ z)`, `1 ≤ j ≤ n`, are continuous on `U`,
-then so is `z ↦ Φ (R₀ z)`. -/
+/-- *A continuous function of the roots depends continuously on the coefficients.* Let {lean}`Φ` be
+a function of multisets in {lean}`K` that is continuous on {lean}`Sym K n`. If $`R_0 z` has
+{lean}`n` elements for $`z \in U` and its elementary symmetric functions $`e_j(R_0 z)`,
+$`1 \le j \le n`, are continuous on {lean}`U`, then so is {lean}`fun z ↦ Φ (R₀ z)`. -/
 theorem continuousOn_comp_of_esymm {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
     {Φ : Multiset K → E} (hΦ : Continuous fun s : Sym K n => Φ s) {U : Set X}
     {R₀ : X → Multiset K} (hcard : ∀ z ∈ U, Multiset.card (R₀ z) = n)
@@ -409,11 +420,12 @@ theorem continuousOn_comp_of_esymm {X E : Type*} [TopologicalSpace X] [Topologic
     (continuousOn_pi.2 fun i => hR₀ _ (Finset.mem_Icc.2 ⟨by omega, by omega⟩))).congr
     fun z hz => congrArg Φ (congrArg Subtype.val (ofEsymm_esymm ⟨R₀ z, hcard z hz⟩)).symm
 
-/-- **A continuous function of the roots converges with the coefficients.** Let `Φ` be a function
-of multisets in `K` that is continuous on `Sym K n`, and let `R i z` and `R₀ z` have `n` elements
-for `z ∈ U`, an open subset of a locally compact space. If the elementary symmetric functions
-`e_j(R i z)` converge locally uniformly on `U` to `e_j(R₀ z)`, `1 ≤ j ≤ n`, and these limits are
-continuous on `U`, then `Φ (R i z)` converges locally uniformly on `U` to `Φ (R₀ z)`. -/
+/-- *A continuous function of the roots converges with the coefficients.* Let {lean}`Φ` be a
+function of multisets in {lean}`K` that is continuous on {lean}`Sym K n`, and let $`R(i, z)` and
+$`R_0 z` have {lean}`n` elements for $`z \in U`, an open subset of a locally compact space. If the
+elementary symmetric functions $`e_j(R i z)` converge locally uniformly on {lean}`U` to
+$`e_j(R_0 z)`, $`1 \le j \le n`, and these limits are continuous on {lean}`U`, then $`\Phi(R(i, z))`
+converges locally uniformly on {lean}`U` to $`\Phi(R_0(z))`. -/
 theorem tendstoLocallyUniformlyOn_comp_of_esymm {X E ι : Type*} [TopologicalSpace X]
     [LocallyCompactSpace X] [UniformSpace E] {l : Filter ι} {Φ : Multiset K → E}
     (hΦ : Continuous fun s : Sym K n => Φ s) {U : Set X} (hU : IsOpen U)
@@ -448,7 +460,7 @@ namespace Polynomial
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsAlgClosed 𝕜] {n : ℕ}
 
-/-- **Applying a polynomial to a tuple is analytic in elementary symmetric coefficients.**
+/-- *Applying a polynomial to a tuple is analytic in elementary symmetric coefficients.*
 The coordinate representation is analytic everywhere, including at coefficient tuples whose
 corresponding points collide. -/
 theorem analyticOnNhd_coeffEquiv_map_eval_coeffEquiv_symm (q : 𝕜[X]) :

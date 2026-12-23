@@ -11,52 +11,66 @@ public import TauCeti.Analysis.Pseudodifferential.Sobolev
 import Mathlib.Analysis.Convolution
 import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of quantizations
 
-For a symbol `a` of order `m'` and a symbol `b` of order `m` with compact spatial support, this file
-shows that the quantization `Op(a # b)` of the composition symbol `a # b` (`TauCeti.Symbol.sharp`,
-constructed in `TauCeti.Analysis.Pseudodifferential.Composition.Basic`) equals the composition
-`Op(a) ∘ Op(b)` of the quantizations, and derives the main operator-level and symbol-level
-consequences of this identity.
+For a symbol $`a` of order $`m'` and a symbol $`b` of order $`m` with compact spatial support, this
+file shows that the quantization $`\operatorname{Op}(a \# b)` of the composition symbol $`a \# b`
+({name}`TauCeti.Symbol.sharp`, constructed in
+{module}`TauCeti.Analysis.Pseudodifferential.Composition.Basic`) equals the composition
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b)` of the quantizations, and derives the main
+operator-level and symbol-level consequences of this identity.
 
 ## Main results
 
-* `TauCeti.Symbol.quantizeSchwartzValue_sharp`: **composition of quantizations**. For a Schwartz
-  function `u`, `Op(a # b) u (x) = ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (𝓕 (Op(b) u) ζ) dζ`, the Fourier
-  integral defining `Op(a)` applied to the function `Op(b) u`.
-* `TauCeti.Symbol.quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue`: `Op(a # b) u = Op(a) w`
-  for the test function `w = Op(b) u`, and
-  `TauCeti.Symbol.coefficient_eq_sharp_of_forall_quantizeSchwartzValue_eq`: `a # b` is the only
-  symbol, of any order, whose quantization is `Op(a) ∘ Op(b)`.
-* `TauCeti.Symbol.smul_quantizeSchwartzValue_sharp_eq_add`: a symbol identity
-  `ψ(x) (c # b) = ψ(x) (1 + R)` gives the operator identity
-  `ψ · Op(c) (Op(b) u) = ψ · u + Op(ψ R) u`, the form of a local right parametrix.
-* `TauCeti.Symbol.quantizeUniformCLM_sharp`: for `a` uniform in the position,
-  `Op(a # b) = Op(a) ∘ Op(b)` as continuous operators on Schwartz space.
-* `TauCeti.Symbol.coordSub_smul_coefficient_sharp`: **commutator with a coordinate function**,
-  `(x - z)ⱼ (a # b) = a # ((y - z)ⱼ b) + i (∂_{ξⱼ} a) # b`, where `(y - z)ⱼ b` is the composition
-  with the symbol `TauCeti.Symbol.coordSubSymbol z j` of multiplication by `(y - z)ⱼ`.
-* `TauCeti.Symbol.sharp_assoc`: **associativity**, `(a # b) # c = a # (b # c)` for `b` and `c` with
-  compact spatial support, since both are the symbol of `Op(a) ∘ Op(b) ∘ Op(c)`.
-* `TauCeti.Symbol.quantizeSobolev_sharp`: if `a` also has compact spatial support, then
-  `Op(a # b) = Op(a) ∘ Op(b)` as operators between Bessel-potential spaces.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_sharp`: *composition of quantizations*. For a
+  Schwartz function $`u`,
+  $`\operatorname{Op}(a \# b) u (x) = \int \exp(2\pi i \langle \zeta, x \rangle) a(x, 2\pi\zeta) (\mathcal{F} (\operatorname{Op}(b) u) \zeta) \, d\zeta`,
+  the Fourier integral defining $`\operatorname{Op}(a)` applied to the function
+  $`\operatorname{Op}(b) u`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue`:
+  $`\operatorname{Op}(a \# b) u = \operatorname{Op}(a) w` for the test function
+  $`w = \operatorname{Op}(b) u`, and
+  {forward}`TauCeti.Symbol.coefficient_eq_sharp_of_forall_quantizeSchwartzValue_eq`: $`a \# b` is
+  the only symbol, of any order, whose quantization is
+  $`\operatorname{Op}(a) \circ \operatorname{Op}(b)`.
+* {forward}`TauCeti.Symbol.smul_quantizeSchwartzValue_sharp_eq_add`: a symbol identity
+  $`\psi(x) (c \# b) = \psi(x) (1 + R)` gives the operator identity
+  $`\psi \cdot \operatorname{Op}(c) (\operatorname{Op}(b) u) = \psi \cdot u + \operatorname{Op}(\psi R) u`,
+  the form of a local right parametrix.
+* {forward}`TauCeti.Symbol.quantizeUniformCLM_sharp`: for $`a` uniform in the position,
+  $`\operatorname{Op}(a \# b) = \operatorname{Op}(a) \circ \operatorname{Op}(b)` as continuous
+  operators on Schwartz space.
+* {forward}`TauCeti.Symbol.coordSub_smul_coefficient_sharp`: *commutator with a coordinate
+  function*, $`(x - z)_j (a \# b) = a \# ((y - z)_j b) + i (\partial_{\xi_j} a) \# b`, where
+  $`(y - z)_j b` is the composition with the symbol {name}`TauCeti.Symbol.coordSubSymbol` $`z` $`j`
+  of multiplication by $`(y - z)_j`.
+* {forward}`TauCeti.Symbol.sharp_assoc`: *associativity*, $`(a \# b) \# c = a \# (b \# c)` for $`b`
+  and $`c` with compact spatial support, since both are the symbol of
+  $`\operatorname{Op}(a) \circ \operatorname{Op}(b) \circ \operatorname{Op}(c)`.
+* {forward}`TauCeti.Symbol.quantizeSobolev_sharp`: if $`a` also has compact spatial support, then
+  $`\operatorname{Op}(a \# b) = \operatorname{Op}(a) \circ \operatorname{Op}(b)` as operators
+  between Bessel-potential spaces.
 
 ## Proof outline
 
 The composition of quantizations follows from the formula
-`𝓕 (Op(b) u) ζ' = ∫ b̂(ζ' - ζ, 2πζ) (𝓕 u ζ) dζ`
-(`HasCompactSpatialSupport.fourier_quantizeSchwartzValue`), Fubini's theorem for an integrand
-dominated by a convolution of integrable functions, and the change of frequency `ζ' = ζ + η`.
-Uniqueness of the composition symbol then gives the commutator with a coordinate function and
-associativity `(a # b) # c = a # (b # c)`, while density of Schwartz functions in Bessel-potential
-spaces transfers the identity to `quantizeSobolev`.
+$`\mathcal{F} (\operatorname{Op}(b) u) \zeta' = \int \hat{b}(\zeta' - \zeta, 2\pi\zeta) (\mathcal{F} u \zeta) \, d\zeta`
+({name (full := TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue)}`HasCompactSpatialSupport.fourier_quantizeSchwartzValue`),
+Fubini's theorem for an integrand dominated by a convolution of integrable functions, and the change
+of frequency $`\zeta' = \zeta + \eta`. Uniqueness of the composition symbol then gives the
+commutator with a coordinate function and associativity $`(a \# b) \# c = a \# (b \# c)`, while
+density of Schwartz functions in Bessel-potential spaces transfers the identity to
+{name (full := TauCeti.Symbol.quantizeSobolev)}`quantizeSobolev`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.8.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (2.5)–(2.7).
 -/
 
@@ -80,10 +94,12 @@ section Operator
 
 variable {a : Symbol n W U m'} {b : Symbol n V W m}
 
-/-- The double integrand of `Op(a) (Op(b) u)`, after inserting the Fourier transform of `Op(b) u`
-from `HasCompactSpatialSupport.fourier_quantizeSchwartzValue`, is integrable in both frequencies:
-up to a phase it is `sharpIntegrand a b (2 * π) (x, 2πζ) (ζ' - ζ)` applied to `𝓕 u ζ`, so it is
-dominated by a convolution-type product `h(ζ) k(ζ' - ζ)` of integrable functions. -/
+/-- The double integrand of $`\operatorname{Op}(a) (\operatorname{Op}(b) u)`, after inserting the
+Fourier transform of $`\operatorname{Op}(b) u` from
+{name}`HasCompactSpatialSupport.fourier_quantizeSchwartzValue`, is integrable in both frequencies:
+up to a phase it is $`\operatorname{sharpIntegrand}(a, b, 2 \pi, (x, 2\pi\zeta), \zeta' - \zeta)`
+applied to $`\mathcal{F} u \zeta`, so it is dominated by a convolution-type product
+$`h(\zeta) k(\zeta' - \zeta)` of integrable functions. -/
 private theorem integrable_composeIntegrand (hb : b.HasCompactSpatialSupport)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     Integrable (fun q : CoordinateSpace n × CoordinateSpace n ↦ 𝐞 ⟪q.1, x⟫ •
@@ -125,8 +141,9 @@ private theorem integrable_composeIntegrand (hb : b.HasCompactSpatialSupport)
           (1 + ‖q.1 - q.2‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) * ‖𝓕 u q.2‖ := by gcongr
     _ = _ := by ring
 
-/-- For fixed `ζ'`, the inner integrand `ζ ↦ b̂(ζ' - ζ, 2πζ) (𝓕 u ζ)` of `𝓕 (Op(b) u) ζ'` is
-integrable. -/
+/-- For fixed {lean}`ζ'`, the inner integrand
+$`\zeta \mapsto \hat{b}(\zeta' - \zeta, 2\pi\zeta) (\mathcal{F} u \zeta)` of
+$`\mathcal{F} (\operatorname{Op}(b) u) \zeta'` is integrable. -/
 private theorem integrable_fourier_slice_apply (hb : b.HasCompactSpatialSupport)
     (u : 𝓢(CoordinateSpace n, V)) (ζ' : CoordinateSpace n) :
     Integrable fun ζ ↦ 𝓕 (fun y ↦ b.coefficient (y, (2 * π) • ζ)) (ζ' - ζ) (𝓕 u ζ) := by
@@ -144,11 +161,11 @@ private theorem integrable_fourier_slice_apply (hb : b.HasCompactSpatialSupport)
   calc _ ≤ Cb * (1 + ‖(2 * π) • ζ‖ ^ 2) ^ (m / 2) * ‖𝓕 u ζ‖ := by gcongr
     _ = _ := by ring
 
-/-- **Composition of quantizations.** For a symbol `b` with compact spatial support, the
-quantization of the composition symbol `a # b` is
-`Op(a # b) u (x) = ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (𝓕 (Op(b) u) ζ) dζ`: the defining Fourier
-integral of `quantizeSchwartzValue a.coefficient`, evaluated on the function `Op(b) u` in place of
-a Schwartz function. -/
+/-- *Composition of quantizations.* For a symbol {lean}`b` with compact spatial support, the
+quantization of the composition symbol $`a \# b` is
+$`\operatorname{Op}(a \# b) u (x) = \int \exp(2\pi i \langle \zeta, x \rangle) a(x, 2\pi\zeta) (\mathcal{F} (\operatorname{Op}(b) u) \zeta) \, d\zeta`:
+the defining Fourier integral of {lean}`quantizeSchwartzValue a.coefficient`, evaluated on the
+function $`\operatorname{Op}(b) u` in place of a Schwartz function. -/
 theorem quantizeSchwartzValue_sharp [CompleteSpace W] [CompleteSpace U]
     (hb : b.HasCompactSpatialSupport)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
@@ -184,8 +201,9 @@ theorem quantizeSchwartzValue_sharp [CompleteSpace W] [CompleteSpace U]
     AddChar.map_add_eq_mul, Circle.coe_mul]
   rw [add_comm ((2 * π) • η), mul_comm]
 
-/-- **Composition of quantizations**, as operators: for a symbol `b` with compact spatial support,
-`Op(b) u` is a test function `w` for every Schwartz function `u`, and `Op(a # b) u = Op(a) w`. -/
+/-- *Composition of quantizations*, as operators: for a symbol {lean}`b` with compact spatial
+support, $`\operatorname{Op}(b) u` is a test function $`w` for every Schwartz function {lean}`u`,
+and $`\operatorname{Op}(a \# b) u = \operatorname{Op}(a) w`. -/
 theorem quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue [CompleteSpace W] [CompleteSpace U]
     (hb : b.HasCompactSpatialSupport) (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (a.sharp b hb).coefficient u x =
@@ -197,9 +215,11 @@ theorem quantizeSchwartzValue_sharp_eq_quantizeSchwartzValue [CompleteSpace W] [
     funext (HasCompactSupport.toSchwartzMap_toFun _ _)
   rw [quantizeSchwartzValue_sharp hb, quantizeSchwartzValue_def, SchwartzMap.fourier_coe, hw]
 
-/-- **A right parametrix identity from a symbol identity.** If at the position `x` the
-composition `c # b` with a compactly supported `b` is the identity plus `R` after multiplication
-by `ψ(x)`, then `ψ · Op(c) (Op(b) u) = ψ · u + Op(ψ R) u` at `x`. -/
+/-- *A right parametrix identity from a symbol identity.* If at the position {lean}`x` the
+composition $`c \# b` with a compactly supported {lean}`b` is the identity plus {lean}`R` after
+multiplication by $`\psi(x)`, then
+$`\psi \cdot \operatorname{Op}(c) (\operatorname{Op}(b) u) = \psi \cdot u + \operatorname{Op}(\psi R) u`
+at {lean}`x`. -/
 theorem smul_quantizeSchwartzValue_sharp_eq_add [CompleteSpace V] [CompleteSpace W]
     {c : Symbol n W V m'} (hb : b.HasCompactSpatialSupport) {m'' : ℝ} (R : Symbol n V V m'')
     {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (u : 𝓢(CoordinateSpace n, V))
@@ -227,8 +247,8 @@ theorem smul_quantizeSchwartzValue_sharp_eq_add [CompleteSpace V] [CompleteSpace
         exact congrArg _ (quantizeSchwartzValue_congr_left (fun ξ ↦ by
           simp [coefficient_comp, ← Complex.coe_smul]) u)
 
-/-- **Composition of uniform quantizations.** For a symbol `b` with compact spatial support,
-`Op(a # b) = Op(a) ∘ Op(b)` on Schwartz space. -/
+/-- *Composition of uniform quantizations.* For a symbol {lean}`b` with compact spatial support,
+$`\operatorname{Op}(a \# b) = \operatorname{Op}(a) \circ \operatorname{Op}(b)` on Schwartz space. -/
 theorem quantizeUniformCLM_sharp [CompleteSpace W] [CompleteSpace U] (ha : a.IsUniform)
     (hb : b.HasCompactSpatialSupport) :
     quantizeUniformCLM (a.sharp b hb) (ha.sharp hb) =
@@ -240,8 +260,9 @@ theorem quantizeUniformCLM_sharp [CompleteSpace W] [CompleteSpace U] (ha : a.IsU
   ext y
   simp
 
-/-- **Uniqueness of the composition symbol.** A symbol `c`, of any order, whose quantization is
-`Op(a) ∘ Op(b)` on compactly supported Schwartz functions has the coefficient of `a # b`. -/
+/-- *Uniqueness of the composition symbol.* A symbol {lean}`c`, of any order, whose quantization is
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b)` on compactly supported Schwartz functions has the
+coefficient of $`a \# b`. -/
 theorem coefficient_eq_sharp_of_forall_quantizeSchwartzValue_eq [CompleteSpace V] [CompleteSpace W]
     [CompleteSpace U] (hb : b.HasCompactSpatialSupport) {m'' : ℝ} {c : Symbol n V U m''}
     (h : ∀ u : 𝓢(CoordinateSpace n, V), HasCompactSupport u → ∀ x,
@@ -258,8 +279,8 @@ end Operator
 
 section Commutator
 
-/-- The symbol of order `0` of multiplication by the `j`-th coordinate `(y - z)ⱼ` of the
-displacement of the position `y` from a point `z`. -/
+/-- The symbol of order $`0` of multiplication by the {lean}`j`-th coordinate $`(y - z)_j` of the
+displacement of the position $`y` from a point {lean}`z`. -/
 def coordSubSymbol (z : CoordinateSpace n) (j : Fin n) : Symbol n W W 0 :=
   ofSpatial (fun y ↦ (y - z) j • ContinuousLinearMap.id ℂ W)
     (((EuclideanSpace.proj j : CoordinateSpace n →L[ℝ] ℝ).contDiff.comp
@@ -271,8 +292,8 @@ theorem coefficient_coordSubSymbol (z : CoordinateSpace n) (j : Fin n)
     (coordSubSymbol (W := W) z j).coefficient q = (q.1 - z) j • ContinuousLinearMap.id ℂ W :=
   coefficient_ofSpatial _ _ q
 
-/-- Multiplying a symbol by `(y - z)ⱼ` before quantizing multiplies the quantization by
-`(x - z)ⱼ`. -/
+/-- Multiplying a symbol by $`(y - z)_j` before quantizing multiplies the quantization by
+$`(x - z)_j`. -/
 theorem quantizeSchwartzValue_coordSubSymbol_comp (b : Symbol n V W m) (z : CoordinateSpace n)
     (j : Fin n) (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue ((coordSubSymbol z j).comp b).coefficient u x =
@@ -280,9 +301,10 @@ theorem quantizeSchwartzValue_coordSubSymbol_comp (b : Symbol n V W m) (z : Coor
   rw [quantizeSchwartzValue_congr_left (b := ((x - z) j : ℂ) • b.coefficient) (fun ξ ↦ by
       simp [coefficient_comp, ← Complex.coe_smul]), quantizeSchwartzValue_smul_left]
 
-/-- **Commutator with a coordinate function.** For a symbol `b` with compact spatial support,
-`(x - z)ⱼ (a # b) = a # ((y - z)ⱼ b) + i (∂_{ξⱼ} a) # b`: multiplying `Op(a) (Op(b) u)` by
-`(x - z)ⱼ` either falls on `Op(b) u` or differentiates `a` in the frequency. -/
+/-- *Commutator with a coordinate function.* For a symbol {lean}`b` with compact spatial support,
+$`(x - z)_j (a \# b) = a \# ((y - z)_j b) + i (\partial_{\xi_j} a) \# b`: multiplying
+$`\operatorname{Op}(a) (\operatorname{Op}(b) u)` by $`(x - z)_j` either falls on
+$`\operatorname{Op}(b) u` or differentiates {lean}`a` in the frequency. -/
 theorem coordSub_smul_coefficient_sharp [CompleteSpace V] [CompleteSpace W] [CompleteSpace U]
     (a : Symbol n W U m') {b : Symbol n V W m} (hb : b.HasCompactSpatialSupport)
     (z : CoordinateSpace n) (j : Fin n) (x ξ : CoordinateSpace n) :
@@ -349,9 +371,10 @@ section Assoc
 variable {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℂ U'] [CompleteSpace V]
   [CompleteSpace W] [CompleteSpace U] [CompleteSpace U'] {m'' : ℝ}
 
-/-- **Associativity of the composition symbol.** For symbols `b` and `c` with compact spatial
-support, `(a # b) # c = a # (b # c)`, up to the identification of the orders
-`(m'' + m') + m = m'' + (m' + m)`: both are the symbol of `Op(a) ∘ Op(b) ∘ Op(c)`. -/
+/-- *Associativity of the composition symbol.* For symbols {lean}`b` and {lean}`c` with compact
+spatial support, $`(a \# b) \# c = a \# (b \# c)`, up to the identification of the orders
+$`(m'' + m') + m = m'' + (m' + m)`: both are the symbol of
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b) \circ \operatorname{Op}(c)`. -/
 theorem sharp_assoc (a : Symbol n U U' m'') {b : Symbol n W U m'} {c : Symbol n V W m}
     (hb : b.HasCompactSpatialSupport) (hc : c.HasCompactSpatialSupport) :
     (a.sharp b hb).sharp c hc =
@@ -377,9 +400,10 @@ variable {V W U : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Compl
   [NormedAddCommGroup U] [InnerProductSpace ℂ U] [CompleteSpace U]
   {a : Symbol n W U m'} {b : Symbol n V W m}
 
-/-- **Composition of quantizations on Bessel-potential spaces.** For symbols `a` and `b` with
-compact spatial support, the operator `Op(a # b) : H^s → H^{s - (m' + m)}` is the composition of
-`Op(b) : H^s → H^{s - m}` and `Op(a) : H^{s - m} → H^{s - m - m'}`. -/
+/-- *Composition of quantizations on Bessel-potential spaces.* For symbols {lean}`a` and {lean}`b`
+with compact spatial support, the operator $`\operatorname{Op}(a \# b) : H^s \to H^{s - (m' + m)}`
+is the composition of $`\operatorname{Op}(b) : H^s \to H^{s - m}` and
+$`\operatorname{Op}(a) : H^{s - m} \to H^{s - m - m'}`. -/
 theorem quantizeSobolev_sharp (ha : a.HasCompactSpatialSupport)
     (hb : b.HasCompactSpatialSupport) (hab : (a.sharp b hb).HasCompactSpatialSupport) (s : ℝ) :
     (a.sharp b hb).quantizeSobolev hab s =

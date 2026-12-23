@@ -8,37 +8,41 @@ module
 public import Mathlib.Data.Fintype.Pi
 public import TauCeti.Analysis.Polynomial.Interlacing.Basic
 import TauCeti.Algebra.Polynomial.Colex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interlacing families of polynomials
 
-Let `S 0, …, S (m - 1)` be finite types and `f : (∀ k, S k) → ℝ[X]` a family of real polynomials
-indexed by the assignments `σ` of a value in `S k` to every coordinate `k`. For a number `k` and
-an assignment `τ`, the partial sum `TauCeti.partialSum f k τ` is the sum of the `f σ` over the
-assignments `σ` that agree with `τ` at every coordinate below `k`. Fixing the coordinates below
-`k` as in `τ` and letting the value at `k` vary splits this sum into the partial sums at level
-`k + 1`; the family is an *interlacing family* (`TauCeti.IsInterlacingFamily`) when these are
-commonly interlaced, for every `k` and every `τ`.
+Let $`S 0, \ldots, S (m - 1)` be finite types and $`f : (\forall k, S(k)) \to \mathbb{R}[X]` a
+family of real polynomials indexed by the assignments $`\sigma` of a value in $`S(k)` to every
+coordinate $`k`. For a number $`k` and an assignment $`\tau`, the partial sum
+$`\operatorname{partialSum}(f, k, \tau)` is the sum of the $`f \sigma` over the assignments
+$`\sigma` that agree with $`\tau` at every coordinate below $`k`. Fixing the coordinates below $`k`
+as in $`\tau` and letting the value at $`k` vary splits this sum into the partial sums at level
+$`k + 1`; the family is an _interlacing family_ ({forward}`TauCeti.IsInterlacingFamily`) when these
+are commonly interlaced, for every $`k` and every $`\tau`.
 
-The main theorem is that of Marcus, Spielman and Srivastava: if the members of an interlacing
-family have positive leading coefficients and every `S k` is nonempty, then some member has every
-root at most some root of the sum of all the members. Starting from the full sum, the one-level
-lemma `TauCeti.exists_isRoot_le_of_commonlyInterlaced` fixes one coordinate at a time; after `m`
+The main theorem is that of Marcus, Spielman and Srivastava: if the members of an interlacing family
+have positive leading coefficients and every $`S(k)` is nonempty, then some member has every root at
+most some root of the sum of all the members. Starting from the full sum, the one-level lemma
+{name}`TauCeti.exists_isRoot_le_of_commonlyInterlaced` fixes one coordinate at a time; after $`m`
 steps the partial sum is a single member. Marcus, Spielman and Srivastava apply this to the
-characteristic polynomials of the signed adjacency matrices of a graph, whose sum is a multiple
-of its matching polynomial, to find a signing with every eigenvalue at most the largest root of
-the matching polynomial.
+characteristic polynomials of the signed adjacency matrices of a graph, whose sum is a multiple of
+its matching polynomial, to find a signing with every eigenvalue at most the largest root of the
+matching polynomial.
 
 ## Main definitions
 
-* `TauCeti.partialSum`: the sum over the assignments that agree with `τ` below `k`.
-* `TauCeti.IsInterlacingFamily`: the children of every partial sum are commonly interlaced.
+* {forward}`TauCeti.partialSum`: the sum over the assignments that agree with $`\tau` below $`k`.
+* {forward}`TauCeti.IsInterlacingFamily`: the children of every partial sum are commonly interlaced.
 
 ## Main results
 
-* `TauCeti.sum_partialSum_update`: a partial sum is the sum of its children.
-* `TauCeti.exists_isRoot_le_of_isInterlacingFamily`: some member of an interlacing family with
-  positive leading coefficients has every root at most some root of the sum of all members.
+* {forward}`TauCeti.sum_partialSum_update`: a partial sum is the sum of its children.
+* {forward}`TauCeti.exists_isRoot_le_of_isInterlacingFamily`: some member of an interlacing family
+  with positive leading coefficients has every root at most some root of the sum of all members.
 
 ## References
 
@@ -59,8 +63,9 @@ section PartialSum
 
 variable {M : Type*} [AddCommMonoid M]
 
-/-- The partial sum of a family `f` indexed by assignments `σ : ∀ k, S k`: the sum of `f σ` over
-the assignments `σ` that agree with `τ` at every coordinate below `k`. -/
+/-- The partial sum of a family {lean}`f` indexed by assignments $`\sigma` of type {lean}`∀ k, S k`:
+the sum of $`f \sigma` over the assignments $`\sigma` that agree with {lean}`τ` at every coordinate
+below {lean}`k`. -/
 def partialSum (f : (∀ k, S k) → M) (k : ℕ) (τ : ∀ k, S k) : M :=
   ∑ σ with ∀ i : Fin m, (i : ℕ) < k → σ i = τ i, f σ
 
@@ -75,7 +80,7 @@ theorem partialSum_zero (f : (∀ k, S k) → M) (τ : ∀ k, S k) :
     partialSum f 0 τ = ∑ σ, f σ := by
   simp [partialSum]
 
-/-- With every coordinate fixed, the partial sum is the single member `f τ`. -/
+/-- With every coordinate fixed, the partial sum is the single member {lean}`f τ`. -/
 theorem partialSum_of_le (f : (∀ k, S k) → M) {k : ℕ} (hk : m ≤ k) (τ : ∀ k, S k) :
     partialSum f k τ = f τ := by
   rw [partialSum, Finset.sum_eq_single_of_mem τ (by simp)]
@@ -83,8 +88,8 @@ theorem partialSum_of_le (f : (∀ k, S k) → M) {k : ℕ} (hk : m ≤ k) (τ :
   refine absurd (funext fun i ↦ ?_) hne
   exact (mem_filter.1 hσ).2 i (i.isLt.trans_le hk)
 
-/-- A partial sum is the sum of its children: fixing the coordinates below `k` as in `τ` and
-summing over every value of the coordinate `k`. -/
+/-- A partial sum is the sum of its children: fixing the coordinates below {lean}`k` as in {lean}`τ`
+and summing over every value of the coordinate {lean}`k`. -/
 theorem sum_partialSum_update (f : (∀ k, S k) → M) (k : Fin m) (τ : ∀ k, S k) :
     ∑ t : S k, partialSum f ((k : ℕ) + 1) (Function.update τ k t) = partialSum f k τ := by
   rw [partialSum, ← sum_fiberwise _ (fun σ : ∀ k, S k ↦ σ k)]
@@ -101,9 +106,9 @@ theorem sum_partialSum_update (f : (∀ k, S k) → M) (k : Fin m) (τ : ∀ k, 
 
 end PartialSum
 
-/-- An *interlacing family* of real polynomials: for every coordinate `k` and every assignment
-`τ`, the partial sums obtained by fixing the coordinates below `k` as in `τ` and letting the value
-at `k` vary are commonly interlaced. -/
+/-- An _interlacing family_ of real polynomials: for every coordinate $`k` and every assignment
+$`\tau`, the partial sums obtained by fixing the coordinates below $`k` as in $`\tau` and letting
+the value at $`k` vary are commonly interlaced. -/
 def IsInterlacingFamily (f : (∀ k, S k) → ℝ[X]) : Prop :=
   ∀ (k : Fin m) (τ : ∀ k, S k),
     CommonlyInterlaced fun t : S k ↦ partialSum f ((k : ℕ) + 1) (Function.update τ k t)
@@ -121,7 +126,7 @@ theorem leadingCoeff_partialSum_pos {f : (∀ k, S k) → ℝ[X]}
     0 < (partialSum f k τ).leadingCoeff :=
   leadingCoeff_sum_pos ⟨τ, by simp⟩ fun σ _ ↦ hlc σ
 
-/-- **Interlacing families** (Marcus–Spielman–Srivastava, Theorem 4.4). If the members of an
+/-- *Interlacing families* (Marcus–Spielman–Srivastava, Theorem 4.4). If the members of an
 interlacing family of real polynomials have positive leading coefficients, then some member has
 every root at most some root of the sum of all the members. -/
 theorem exists_isRoot_le_of_isInterlacingFamily [∀ k, Nonempty (S k)]

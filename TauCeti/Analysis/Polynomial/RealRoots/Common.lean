@@ -10,17 +10,20 @@ public import TauCeti.Analysis.Polynomial.RealRoots.Ordered
 
 import TauCeti.RingTheory.Polynomial.Roots
 import TauCeti.Topology.Algebra.Polynomial.Root.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common ordered real roots of a finite family of real polynomials
 
-Let `F k x`, for `k` in a finite index type, be real polynomials of fixed degrees whose
-coefficients depend continuously on a parameter `x`. Suppose that the number of distinct complex
+Let $`F(k, x)`, for $`k` in a finite index type, be real polynomials of fixed degrees whose
+coefficients depend continuously on a parameter $`x`. Suppose that the number of distinct complex
 roots of each member is locally nonincreasing and that the degree of the gcd of every pair of
 distinct members is locally constant. The family matching lemma
-`Polynomial.eventually_exists_bijOn_biUnion_roots_toFinset` then shows that the product of the
+{name}`Polynomial.eventually_exists_bijOn_biUnion_roots_toFinset` then shows that the product of the
 members has a locally constant number of distinct complex roots, so the results of
-`TauCeti/Analysis/Polynomial/RealRoots/Ordered.lean` apply to the product.
+{module}`TauCeti.Analysis.Polynomial.RealRoots.Ordered` apply to the product.
 
 On a preconnected base this gives a single finite list of continuous, strictly increasing
 functions enumerating, at every parameter, the real roots of all the members together, such that
@@ -40,21 +43,21 @@ coefficient hypotheses used to construct such enumerations.
 
 ## Main results
 
-* `TauCeti.exists_roots_of_locally`: glue local ordered real-root enumerations over a
+* {forward}`TauCeti.exists_roots_of_locally`: glue local ordered real-root enumerations over a
   preconnected base.
-* `Polynomial.eventually_card_aroots_prod_eq`: the product of the members has locally constant
-  number of distinct complex roots.
-* `Polynomial.exists_continuous_ordered_common_roots_of_preconnectedSpace`: the common ordered list
-  of real roots with constant multiplicities in every member.
-* `Polynomial.eventually_exists_bijOn_biUnion_aroots_toFinset_of_natDegree_gcd_derivative`: the
-  family matching lemma with locally constant degrees of the gcds of the members with their
+* {forward}`Polynomial.eventually_card_aroots_prod_eq`: the product of the members has locally
+  constant number of distinct complex roots.
+* {forward}`Polynomial.exists_continuous_ordered_common_roots_of_preconnectedSpace`: the common
+  ordered list of real roots with constant multiplicities in every member.
+* {forward}`Polynomial.eventually_exists_bijOn_biUnion_aroots_toFinset_of_natDegree_gcd_derivative`:
+  the family matching lemma with locally constant degrees of the gcds of the members with their
   derivatives in place of the hypothesis on distinct complex roots.
-* `Polynomial.exists_continuous_ordered_common_roots_of_natDegree_gcd_derivative`: the common
-  ordered list of real roots under the same gcd hypotheses.
+* {forward}`Polynomial.exists_continuous_ordered_common_roots_of_natDegree_gcd_derivative`: the
+  common ordered list of real roots under the same gcd hypotheses.
 
 ## References
 
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
   Springer, 2006, §5.1 (continuity of roots and delineability).
 -/
 
@@ -66,11 +69,11 @@ namespace TauCeti
 
 variable {X ι : Type*} [TopologicalSpace X] {P : ι → X → ℝ[X]}
 
-/-- Local continuous strictly increasing enumerations `θ a` of an intrinsic set `Z y ⊆ ℝ` on
-open neighborhoods `U a` glue over a preconnected base. The local counts are globally
-constant, the glued root functions are continuous, strictly increasing and enumerate `Z`, and
-they agree with every local enumeration. If every local enumeration has constant root
-multiplicities in a family `P`, so do the glued roots. -/
+/-- Local continuous strictly increasing enumerations $`\theta a` of an intrinsic set
+$`Z y \subseteq \mathbb{R}` on open neighborhoods $`U(a)` glue over a preconnected base. The local
+counts are globally constant, the glued root functions are continuous, strictly increasing and
+enumerate {lean}`Z`, and they agree with every local enumeration. If every local enumeration has
+constant root multiplicities in a family {lean}`P`, so do the glued roots. -/
 theorem exists_roots_of_locally [PreconnectedSpace X] {Z : X → Set ℝ}
     {U : X → Set X} (hU : ∀ x, IsOpen (U x)) (hxU : ∀ x, x ∈ U x) {c : X → ℕ}
     {θ : ∀ a, Fin (c a) → U a → ℝ} {μ : ∀ a, ι → Fin (c a) → ℕ}
@@ -134,13 +137,13 @@ namespace Polynomial
 variable {B : Type*} [TopologicalSpace B] {ι : Type*} [Fintype ι] {F : ι → B → ℝ[X]}
   {d : ι → ℕ}
 
-/-- **Family matching lemma for real polynomials.** Let `F k x` be real polynomials of degree
-`d k` near `x₀`, for `k` in a finite index type, whose coefficients of index at most `d k` are
-continuous at `x₀`. Suppose that near `x₀` no member has more distinct complex roots than at `x₀`,
-and that the degree of the gcd of every pair of distinct members is the same as at `x₀`. Then for
-`x` near `x₀` there is a single bijection `e` from the distinct complex roots of all the `F k x₀`
-onto those of all the `F k x` that moves each root by less than `ε` and preserves its multiplicity
-in every member. -/
+/-- *Family matching lemma for real polynomials.* Let $`F(k, x)` be real polynomials of degree
+$`d(k)` near {lean}`x₀`, for $`k` in a finite index type, whose coefficients of index at most
+$`d(k)` are continuous at {lean}`x₀`. Suppose that near {lean}`x₀` no member has more distinct
+complex roots than at {lean}`x₀`, and that the degree of the gcd of every pair of distinct members
+is the same as at {lean}`x₀`. Then for $`x` near {lean}`x₀` there is a single bijection $`e` from
+the distinct complex roots of all the $`F k x_0` onto those of all the $`F(k, x)` that moves each
+root by less than {lean}`ε` and preserves its multiplicity in every member. -/
 theorem eventually_exists_bijOn_biUnion_aroots_toFinset {x₀ : B}
     (hF : ∀ k, ∀ i ≤ d k, ContinuousAt (fun x => (F k x).coeff i) x₀)
     (hdeg : ∀ k, ∀ᶠ x in 𝓝 x₀, (F k x).degree = d k)
@@ -163,9 +166,9 @@ theorem eventually_exists_bijOn_biUnion_aroots_toFinset {x₀ : B}
   simpa only [coeff_map, Complex.coe_algebraMap, Function.comp_def] using
     Complex.continuous_ofReal.continuousAt.comp (hF k i hi)
 
-/-- **Distinct complex roots of the product of a family.** Under the hypotheses of the family
-matching lemma for real polynomials, the product of the members has, near `x₀`, as many distinct
-complex roots as at `x₀`. -/
+/-- *Distinct complex roots of the product of a family.* Under the hypotheses of the family matching
+lemma for real polynomials, the product of the members has, near {lean}`x₀`, as many distinct
+complex roots as at {lean}`x₀`. -/
 theorem eventually_card_aroots_prod_eq {x₀ : B}
     (hF : ∀ k, ∀ i ≤ d k, ContinuousAt (fun x => (F k x).coeff i) x₀)
     (hdeg : ∀ k, ∀ᶠ x in 𝓝 x₀, (F k x).degree = d k)
@@ -186,13 +189,13 @@ theorem eventually_card_aroots_prod_eq {x₀ : B}
     aroots_prod_toFinset _ _ (hne fun k => (hdeg k).self_of_nhds)]
   exact (Finset.card_nbij e he.mapsTo he.injOn he.surjOn).symm
 
-/-- **Family matching lemma for real polynomials, gcd form.** Let `F k x` be real polynomials of
-degree `d k` near `x₀`, for `k` in a finite index type, whose coefficients of index at most `d k`
-are continuous at `x₀`. Suppose that near `x₀` the degree of the gcd of each member with its
-derivative, and the degree of the gcd of every pair of distinct members, are the same as at
-`x₀`. Then for `x` near `x₀` there is a single bijection `e` from the distinct complex roots of
-all the `F k x₀` onto those of all the `F k x` that moves each root by less than `ε` and preserves
-its multiplicity in every member. -/
+/-- *Family matching lemma for real polynomials, gcd form.* Let $`F(k, x)` be real polynomials of
+degree $`d(k)` near {lean}`x₀`, for $`k` in a finite index type, whose coefficients of index at most
+$`d(k)` are continuous at {lean}`x₀`. Suppose that near {lean}`x₀` the degree of the gcd of each
+member with its derivative, and the degree of the gcd of every pair of distinct members, are the
+same as at {lean}`x₀`. Then for $`x` near {lean}`x₀` there is a single bijection $`e` from the
+distinct complex roots of all the $`F k x_0` onto those of all the $`F(k, x)` that moves each root
+by less than {lean}`ε` and preserves its multiplicity in every member. -/
 theorem eventually_exists_bijOn_biUnion_aroots_toFinset_of_natDegree_gcd_derivative {x₀ : B}
     (hF : ∀ k, ∀ i ≤ d k, ContinuousAt (fun x => (F k x).coeff i) x₀)
     (hdeg : ∀ k, ∀ᶠ x in 𝓝 x₀, (F k x).degree = d k)
@@ -213,13 +216,13 @@ theorem eventually_exists_bijOn_biUnion_aroots_toFinset_of_natDegree_gcd_derivat
       (hder k)).mono fun _ hx => hx.le) hgcd hε
 
 omit [Fintype ι] in
-/-- **Common ordered real roots.** Let `F k x` be real polynomials of degree `d k`, for `k` in a
-finite index type, whose coefficients depend continuously on a parameter in a
-preconnected space. Suppose that the number of distinct complex roots of each member is locally
-nonincreasing, and the degree of the gcd of every pair of distinct members is locally constant.
-Then there are finitely many continuous functions `r x 0 < ⋯ < r x (n - 1)` whose values at each
-`x` are exactly the real roots of the members `F k x` together, and the multiplicity of `r x i` as
-a root of each member `F k x` does not depend on `x`. -/
+/-- *Common ordered real roots.* Let $`F(k, x)` be real polynomials of degree $`d(k)`, for $`k` in a
+finite index type, whose coefficients depend continuously on a parameter in a preconnected space.
+Suppose that the number of distinct complex roots of each member is locally nonincreasing, and the
+degree of the gcd of every pair of distinct members is locally constant. Then there are finitely
+many continuous functions $`r x 0 < \cdots < r x (n - 1)` whose values at each $`x` are exactly the
+real roots of the members $`F(k, x)` together, and the multiplicity of $`r(x, i)` as a root of each
+member $`F(k, x)` does not depend on $`x`. -/
 theorem exists_continuous_ordered_common_roots_of_preconnectedSpace [Finite ι]
     [PreconnectedSpace B] (hF : ∀ k, ∀ i ≤ d k, Continuous (fun x => (F k x).coeff i))
     (hdeg : ∀ k x, (F k x).degree = d k)
@@ -266,13 +269,13 @@ theorem exists_continuous_ordered_common_roots_of_preconnectedSpace [Finite ι]
       (hrc i) (fun k _ => hne k) (hmult i) k (Finset.mem_univ k)⟩
 
 omit [Fintype ι] in
-/-- **Common ordered real roots, gcd form.** Let `F k x` be real polynomials of degree `d k`, for
-`k` in a finite index type, whose coefficients depend continuously on a parameter in a
-preconnected space. Suppose that the degree of the gcd of each member with its derivative, and
-the degree of the gcd of every pair of distinct members, are locally constant. Then there are
-finitely many continuous functions `r x 0 < ⋯ < r x (n - 1)` whose values at each `x` are exactly
-the real roots of the members `F k x` together, and the multiplicity of `r x i` as a root of each
-member `F k x` does not depend on `x`. -/
+/-- *Common ordered real roots, gcd form.* Let $`F(k, x)` be real polynomials of degree $`d(k)`, for
+$`k` in a finite index type, whose coefficients depend continuously on a parameter in a preconnected
+space. Suppose that the degree of the gcd of each member with its derivative, and the degree of the
+gcd of every pair of distinct members, are locally constant. Then there are finitely many continuous
+functions $`r x 0 < \cdots < r x (n - 1)` whose values at each $`x` are exactly the real roots of
+the members $`F(k, x)` together, and the multiplicity of $`r(x, i)` as a root of each member
+$`F(k, x)` does not depend on $`x`. -/
 theorem exists_continuous_ordered_common_roots_of_natDegree_gcd_derivative
     [Finite ι] [PreconnectedSpace B]
     (hF : ∀ k, ∀ i ≤ d k, Continuous (fun x => (F k x).coeff i))

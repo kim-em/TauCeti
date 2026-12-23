@@ -14,17 +14,19 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.Analysis.Polynomial.TaylorApproximation
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.CauchySchwarz
 
+set_option doc.verso true
+
 /-!
 # Right Radau polynomial projection
 
-On the unit interval, the right Radau projection of order `m + 1` matches the value
-at the right endpoint and the first `m` integral moments. These conditions determine
-a polynomial of degree at most `m` uniquely. Its uniform error is bounded, up to a
-constant depending only on `m`, by the uniform error of any polynomial of that degree.
+On the unit interval, the right Radau projection of order $`m + 1` matches the value
+at the right endpoint and the first $`m` integral moments. These conditions determine
+a polynomial of degree at most $`m` uniquely. Its uniform error is bounded, up to a
+constant depending only on $`m`, by the uniform error of any polynomial of that degree.
 
 ## References
 
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer,
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer,
   2006, (12.9), p. 207, and the proof of Theorem 12.1.
 -/
 
@@ -36,7 +38,7 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- Right endpoint and the first `m` moments on the unit interval, with the endpoint
+/-- Right endpoint and the first {lean}`m` moments on the unit interval, with the endpoint
 in coordinate zero. -/
 def rightRadauMoments (m : ℕ) (u : ℝ → ℝ) : Fin (m + 1) → ℝ :=
   Fin.cases (u 1) (fun i : Fin m ↦ ∫ t in (0 : ℝ)..1, u t * t ^ (i : ℕ))
@@ -94,7 +96,7 @@ private theorem rightRadauMomentMap_apply (m : ℕ) (p : degreeLT ℝ (m + 1)) :
   refine Fin.cases (by simp [rightRadauMomentMap]) (fun j ↦ ?_) i
   simp [rightRadauMomentMap, mul_comm]
 
-/-- A polynomial of degree at most `m` with zero right endpoint and zero first `m`
+/-- A polynomial of degree at most {lean}`m` with zero right endpoint and zero first {lean}`m`
 moments is zero. -/
 private theorem rightRadauMomentMap_injective (m : ℕ) :
     Function.Injective (rightRadauMomentMap m) := by
@@ -133,8 +135,8 @@ private theorem rightRadauMomentMap_injective (m : ℕ) :
     ring
   linarith
 
-/-- The endpoint and first `m` moments form a linear coordinate system on polynomials of
-degree at most `m`. -/
+/-- The endpoint and first {lean}`m` moments form a linear coordinate system on polynomials of
+degree at most {lean}`m`. -/
 def rightRadauMomentEquiv (m : ℕ) : degreeLT ℝ (m + 1) ≃ₗ[ℝ] (Fin (m + 1) → ℝ) :=
   letI : FiniteDimensional ℝ (degreeLT ℝ (m + 1)) :=
     LinearEquiv.finiteDimensional (degreeLTEquiv ℝ (m + 1)).symm
@@ -153,8 +155,8 @@ theorem rightRadauMoments_eval_rightRadauMomentEquiv_symm (m : ℕ) (v : Fin (m 
     rightRadauMoments m ((rightRadauMomentEquiv m).symm v : ℝ[X]).eval = v := by
   rw [← rightRadauMomentEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- The polynomial of degree at most `m` matching the right endpoint and the first
-`m` moments of a function on the unit interval. -/
+/-- The polynomial of degree at most {lean}`m` matching the right endpoint and the first
+{lean}`m` moments of a function on the unit interval. -/
 def rightRadauProjection (m : ℕ) (u : ℝ → ℝ) : degreeLT ℝ (m + 1) :=
   (rightRadauMomentEquiv m).symm (rightRadauMoments m u)
 
@@ -164,13 +166,13 @@ theorem rightRadauMoments_eval_rightRadauProjection (m : ℕ) (u : ℝ → ℝ) 
     rightRadauMoments m (rightRadauProjection m u : ℝ[X]).eval = rightRadauMoments m u := by
   simp [rightRadauProjection]
 
-/-- The right Radau projection fixes every polynomial of degree at most `m`. -/
+/-- The right Radau projection fixes every polynomial of degree at most {lean}`m`. -/
 @[simp]
 theorem rightRadauProjection_eval (m : ℕ) (p : degreeLT ℝ (m + 1)) :
     rightRadauProjection m (p : ℝ[X]).eval = p := by
   rw [rightRadauProjection, ← rightRadauMomentEquiv_apply, LinearEquiv.symm_apply_apply]
 
-/-- A polynomial with the endpoint and moment data of `u` is its right Radau projection. -/
+/-- A polynomial with the endpoint and moment data of {lean}`u` is its right Radau projection. -/
 theorem rightRadauProjection_eq_iff (m : ℕ) (u : ℝ → ℝ) (p : degreeLT ℝ (m + 1)) :
     rightRadauProjection m u = p ↔ rightRadauMoments m u =
       rightRadauMoments m (p : ℝ[X]).eval := by
@@ -183,7 +185,7 @@ theorem eval_one_rightRadauProjection (m : ℕ) (u : ℝ → ℝ) :
   simpa using congrFun (rightRadauMoments_eval_rightRadauProjection m u) 0
 
 /-- The defect of the right Radau projection is orthogonal to every polynomial of
-degree less than `m`, for interval-integrable input. -/
+degree less than {lean}`m`, for interval-integrable input. -/
 theorem integral_sub_rightRadauProjection_mul_eval_eq_zero (m : ℕ) {u : ℝ → ℝ}
     (hu : IntervalIntegrable u volume 0 1)
     {p : ℝ[X]} (hp : p ∈ degreeLT ℝ m) :
@@ -197,7 +199,7 @@ theorem integral_sub_rightRadauProjection_mul_eval_eq_zero (m : ℕ) {u : ℝ �
     Fin.val_mk, Pi.zero_apply, Pi.sub_apply] using h
 
 /-- The uniform norm of the right Radau projection is bounded by a constant depending only on
-`m` times any nonnegative uniform bound for its input on the unit interval. -/
+{lean}`m` times any nonnegative uniform bound for its input on the unit interval. -/
 theorem exists_norm_eval_rightRadauProjection_le (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : ℝ → ℝ) (B : ℝ),
       (∀ t ∈ Icc (0 : ℝ) 1, ‖u t‖ ≤ B) →
@@ -220,7 +222,7 @@ theorem exists_norm_eval_rightRadauProjection_le (m : ℕ) :
       exact (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ ht.1 ht.2)).trans hi
     _ = _ := by simp [mul_assoc]
 
-/-- Subtracting a polynomial of degree at most `m` commutes with the right Radau projection
+/-- Subtracting a polynomial of degree at most {lean}`m` commutes with the right Radau projection
 of an interval-integrable function. -/
 theorem rightRadauProjection_sub_eval (m : ℕ) {u : ℝ → ℝ}
     (hu : IntervalIntegrable u volume 0 1)
@@ -232,7 +234,7 @@ theorem rightRadauProjection_sub_eval (m : ℕ) {u : ℝ → ℝ}
   simp only [rightRadauMomentEquiv_apply, rightRadauMoments_eval_rightRadauProjection]
 
 /-- The uniform error of the right Radau projection of an interval-integrable function is bounded
-by a constant depending only on `m` times the error of any degree-at-most-`m` polynomial
+by a constant depending only on {lean}`m` times the error of any degree-at-most-{lean}`m` polynomial
 approximation, on the unit interval. -/
 theorem exists_norm_sub_eval_rightRadauProjection_le (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (u : ℝ → ℝ), IntervalIntegrable u volume 0 1 →
@@ -253,7 +255,7 @@ theorem exists_norm_sub_eval_rightRadauProjection_le (m : ℕ) :
     _ = _ := by ring
 
 /-- The defect of the right Radau projection of a continuously differentiable function
-has zero upwind derivative pairing against every polynomial of degree at most `m`. -/
+has zero upwind derivative pairing against every polynomial of degree at most {lean}`m`. -/
 theorem integral_deriv_sub_rightRadauProjection_mul_eval_add_eq_zero (m : ℕ) {u : ℝ → ℝ}
     (hu : ContDiff ℝ 1 u) {p : ℝ[X]} (hp : p ∈ degreeLT ℝ (m + 1)) :
     (∫ t in (0 : ℝ)..1, (deriv u t - (rightRadauProjection m u : ℝ[X]).derivative.eval t) *
@@ -281,8 +283,8 @@ theorem integral_deriv_sub_rightRadauProjection_mul_eval_add_eq_zero (m : ℕ) {
   linarith
 
 /-- The squared integral norm of the right Radau projection defect of a function of
-class `C^(m+1)` is bounded on the unit interval by a constant depending only on `m`
-times the squared integral norm of its `(m+1)`st derivative. -/
+class $`C^{m+1}` is bounded on the unit interval by a constant depending only on {lean}`m`
+times the squared integral norm of its $`(m+1)`st derivative. -/
 theorem exists_integral_sq_sub_rightRadauProjection_le (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u : ℝ → ℝ, ContDiff ℝ (m + 1 : ℕ) u →
       (∫ t in (0 : ℝ)..1, (u t - (rightRadauProjection m u : ℝ[X]).eval t) ^ 2) ≤

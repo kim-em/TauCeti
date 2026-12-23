@@ -8,33 +8,41 @@ module
 public import Mathlib.Topology.MetricSpace.Thickening
 public import TauCeti.Analysis.PDE.YangMills.SobolevGauge.Basic
 import TauCeti.Analysis.Sobolev.Local.MeanOscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Averages of critical gauge transformations over small balls lie near `G`
+# Averages of critical gauge transformations over small balls lie near $`G`
 
-Let `G` be a closed subgroup of `U(n)` and let `O ∈ G^{1,d}_loc(Ω)` on an open subset `Ω` of a
-`d`-dimensional real inner product space. Such an `O` need not be continuous, and its
-mollifications need not take values in `G`. They do lie close to `G`: for a compact `S ⊆ Ω` and
-`ε > 0`, every weighted average `∫ ρ O` over a small enough ball `B` centred in `S`, with a weight
-`ρ` of integral one vanishing off `B` and bounded by a fixed multiple of `1 / μ(B)`, lies within
-`ε` of `G` (`ClosedSubgroup.MemWkpLoc.exists_pos_forall_integral_smul_mem_thickening`). The
-mollification `O_δ(x) = ∫ ζ(y) O(x - δ h(x) y) dy` at a point `x` with `δ h(x) > 0` is such an
-average over `B(x, δ h(x))` when the mollifier `ζ` vanishes off the unit ball.
+Let $`G` be a closed subgroup of $`U(n)` and let $`O \in G^{1,d}_{\mathrm{loc}}(\Omega)` on an open
+subset $`\Omega` of a $`d`-dimensional real inner product space. Such an $`O` need not be
+continuous, and its mollifications need not take values in $`G`. They do lie close to $`G`: for a
+compact $`S \subseteq \Omega` and $`\varepsilon > 0`, every weighted average $`\int \rho O` over a
+small enough ball $`B` centred in $`S`, with a weight $`\rho` of integral one vanishing off $`B` and
+bounded by a fixed multiple of $`1 / \mu(B)`, lies within $`\varepsilon` of $`G`
+({forward}`ClosedSubgroup.MemWkpLoc.exists_pos_forall_integral_smul_mem_thickening`). The
+mollification $`O_\delta(x) = \int \zeta(y) O(x - \delta h(x) y) \, dy` at a point $`x` with
+$`\delta h(x) > 0` is such an average over $`B(x, \delta h(x))` when the mollifier $`\zeta` vanishes
+off the unit ball.
 
 The bound behind this is the scale-invariant mean oscillation estimate
-`TauCeti.exists_infEDist_integral_smul_le`, `dist(∫ ρ O, G) ≲ ‖∂O‖_{Lᵈ(B)}`, together with the
-uniform smallness of `‖∂O‖_{Lᵈ(B)}` on small balls. Taking `ε` such that the nearest-point
-retraction `ClosedSubgroup.matrixNearestPoint` is smooth on the `ε`-neighbourhood of `G`
-(`ClosedSubgroup.exists_pos_contDiffOn_matrixNearestPoint`), mollifications of `O` at small
-enough scales take values in that neighbourhood, so composing them with the retraction gives
-`G`-valued maps, the candidate smooth approximations of `O`. Their smoothness and convergence to
-`O` are not proved here.
+{name}`TauCeti.exists_infEDist_integral_smul_le`,
+$`\operatorname{dist}(\int \rho O, G) \lesssim \|\partial O\|_{L^d(B)}`, together with the uniform
+smallness of $`\|\partial O\|_{L^d(B)}` on small balls. Taking $`\varepsilon` such that the
+nearest-point retraction
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.NearestPoint")}`TauCeti.ClosedSubgroup.matrixNearestPoint`
+is smooth on the $`\varepsilon`-neighbourhood of $`G`
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.NearestPoint")}`TauCeti.ClosedSubgroup.exists_pos_contDiffOn_matrixNearestPoint`),
+mollifications of $`O` at small enough scales take values in that neighbourhood, so composing them
+with the retraction gives $`G`-valued maps, the candidate smooth approximations of $`O`. Their
+smoothness and convergence to $`O` are not proved here.
 
 ## References
 
 * S.-J. Oh and D. Tataru, *The hyperbolic Yang–Mills equation for connections in an arbitrary
   topological class*, Comm. Math. Phys. 365 (2019), arXiv:1709.08604, Lemma 3.2.
-* R. Schoen and K. Uhlenbeck, *Boundary regularity and the Dirichlet problem for harmonic maps*,
+* R. Schoen and K. Uhlenbeck, _Boundary regularity and the Dirichlet problem for harmonic maps_,
   J. Differential Geom. 18 (1983), 253–268, §4.
 -/
 
@@ -52,11 +60,12 @@ variable {n 𝕜 E : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜] [NormedAdd
   [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
   {Ω : Opens E} {O : E → Matrix n n 𝕜}
 
-/-- **Averages of a critical gauge transformation over small balls lie near `G`.** Let
-`O ∈ G^{1,d}_loc(Ω)`, where `d` is the dimension, and let `S ⊆ Ω` be compact. For every `c ≥ 0`
-and `ε > 0` there is `r₀ > 0` such that, for every ball `B = B(x, r)` with centre `x ∈ S` and
-radius `r ≤ r₀`, every average `∫ ρ O` with a weight `ρ` of integral `1` that vanishes off `B`
-and satisfies `|ρ| ≤ c / μ(B)` on `B` lies in the `ε`-neighbourhood of `G` in the matrices. -/
+/-- *Averages of a critical gauge transformation over small balls lie near {lean}`G`.* Let
+$`O \in G^{1,d}_{\mathrm{loc}}(\Omega)`, where $`d` is the dimension, and let $`S \subseteq \Omega`
+be compact. For every $`c \ge 0` and $`\varepsilon > 0` there is $`r_0 > 0` such that, for every
+ball $`B = B(x, r)` with centre $`x \in S` and radius $`r \le r_0`, every average $`\int \rho O`
+with a weight $`\rho` of integral $`1` that vanishes off $`B` and satisfies $`|\rho| \le c / \mu(B)`
+on $`B` lies in the {lean}`ε`-neighbourhood of {lean}`G` in the matrices. -/
 theorem MemWkpLoc.exists_pos_forall_integral_smul_mem_thickening
     (h : G.MemWkpLoc 1 (finrank ℝ E) Ω O μ) {S : Set E} (hS : IsCompact S) (hSΩ : S ⊆ Ω)
     (c : ℝ≥0) {ε : ℝ} (hε : 0 < ε) :

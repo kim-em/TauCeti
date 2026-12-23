@@ -20,11 +20,11 @@ set_option doc.verso true
 Let $`n \ne 2` and let $`U_{t,b}` be the Yamabe bubble of scale $`t > 0` centred at $`b` on
 $`\mathbb{R}^n` ({name}`TauCeti.Yamabe.bubble`). This file proves that its Yamabe conformal factor
 $`U_{t,b}^{4 / (n - 2)}` is the round metric of the unit sphere $`S^n` read in rescaled
-stereographic coordinates: if `σ = stereographic' n v` is Mathlib's stereographic chart from a unit
-vector $`v` and $`\Phi(x) = \sigma^{-1}((2 / t) (x - b))`, then for all tangent vectors $`a`, $`c`
-at $`x`,
+stereographic coordinates: if $`\sigma = \operatorname{stereographic'}(n, v)` is Mathlib's
+stereographic chart from a unit vector $`v` and $`\Phi(x) = \sigma^{-1}((2 / t) (x - b))`, then for
+all tangent vectors $`a`, $`c` at $`x`,
 
-`⟪dΦ_x a, dΦ_x c⟫_{Sⁿ} = U_{t,b}(x) ^ (4 / (n - 2)) ⟪a, c⟫`.
+$`\langle d\Phi_x a, d\Phi_x c\rangle_{S^n} = U_{t,b}(x)^{4 / (n - 2)} \langle a, c\rangle`.
 
 In other words, $`\Phi` is an isometry from $`(\mathbb{R}^n, U_{t,b}^{4 / (n - 2)} \delta)` onto the
 round sphere minus the point $`v`. Classically, this identification explains why the metric
@@ -36,12 +36,12 @@ scale $`2 / t` reflects Mathlib's normalization of $`\sigma`, whose inverse char
 round metric back to $`U_{2,0}^{4 / (n - 2)} \delta`.
 
 Taking the square root of the Gram determinant, the Riemannian volume density of $`\Phi` is
-`(U_{t,b} ^ (4 / (n - 2))) ^ (n / 2) = U_{t,b} ^ pₙ`, with $`p_n = 2 n / (n - 2)`. Since $`\Phi` is
+$`(U_{t,b}^{4 / (n - 2)})^{n / 2} = U_{t,b}^{p_n}`, with $`p_n = 2 n / (n - 2)`. Since $`\Phi` is
 a bijection of $`\mathbb{R}^n` onto the sphere minus a point of volume zero, this gives the
 stereographic change of variables on the round sphere: for every function $`f` on $`S^n`, with
 $`n \ne 0, 2`,
 
-`∫_{Sⁿ} f dV = ∫_{ℝⁿ} f(Φ(x)) U_{t,b}(x) ^ pₙ dx`.
+$`\int_{S^n} f \, dV = \int_{\mathbb{R}^n} f(\Phi(x)) \, U_{t,b}(x)^{p_n} \, dx`.
 
 This is how integrals over the round sphere, such as the Yamabe quotient of a conformal factor
 on $`S^n`, become integrals over $`\mathbb{R}^n` weighted by bubbles.
@@ -52,7 +52,7 @@ on $`S^n`, become integrals over $`\mathbb{R}^n` weighted by bubbles.
   metric along $`x \mapsto \sigma^{-1}((2 / t) (x - b))` is $`U_{t,b}^{4 / (n - 2)}` times the
   Euclidean metric.
 * {forward}`TauCeti.Yamabe.riemannianJacobian_stereographic'_symm_smul_sub`: the Riemannian Jacobian
-  of $`x \mapsto \sigma^{-1}((2 / t) (x - b))` is `U_{t,b} ^ pₙ`.
+  of $`x \mapsto \sigma^{-1}((2 / t) (x - b))` is $`U_{t,b}^{p_n}`.
 * {forward}`TauCeti.Yamabe.lintegral_riemannianVolume_sphere_eq_lintegral_bubble_rpow_mul` and
   {forward}`TauCeti.Yamabe.integral_riemannianVolume_sphere_eq_integral_bubble_rpow_smul`: the
   stereographic change of variables on the round sphere, for nonnegative and for vector-valued
@@ -97,9 +97,10 @@ private theorem hasMFDerivAt_stereographic'_symm_smul_sub (v : sphere (0 : E) 1)
   exact hsymm.hasMFDerivAt.comp x hA
 
 /-- *The bubbles are stereographic pullbacks of the round metric.* In dimension $`n \ne 2`, let
-`σ = stereographic' n v` be a stereographic chart of the unit sphere $`S^n`. The round metric pulled
-back along $`x \mapsto \sigma^{-1}((2 / t) (x - b))` is $`U_{t,b}^{4 / (n - 2)}` times the Euclidean
-metric of $`\mathbb{R}^n`, where $`U_{t,b}` is the bubble of scale $`t > 0` centred at {lean}`b`. -/
+$`\sigma = \operatorname{stereographic'}(n, v)` be a stereographic chart of the unit sphere $`S^n`.
+The round metric pulled back along $`x \mapsto \sigma^{-1}((2 / t) (x - b))` is
+$`U_{t,b}^{4 / (n - 2)}` times the Euclidean metric of $`\mathbb{R}^n`, where $`U_{t,b}` is the
+bubble of scale $`t > 0` centred at {lean}`b`. -/
 theorem inner_mfderiv_stereographic'_symm_smul_sub (hn : n ≠ 2) (v : sphere (0 : E) 1) {t : ℝ}
     (ht : 0 < t) (b x a c : EuclideanSpace ℝ (Fin n)) :
     inner ℝ (mfderiv (𝓡 n) (𝓡 n) ((stereographic' n v).symm ∘ fun y ↦ (2 / t) • (y - b)) x a)
@@ -153,7 +154,7 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 /-- *Stereographic change of variables on the round sphere.* In dimension $`n \ne 0, 2`, integrating
 a nonnegative function over the round sphere $`S^n` is integrating its pullback along
-$`x \mapsto \sigma^{-1}((2 / t) (x - b))` over $`\mathbb{R}^n` against the density `U_{t,b} ^ pₙ`,
+$`x \mapsto \sigma^{-1}((2 / t) (x - b))` over $`\mathbb{R}^n` against the density $`U_{t,b}^{p_n}`,
 where $`\sigma` is a stereographic chart, $`t > 0` and $`U_{t,b}` is the bubble of scale {lean}`t`
 centred at {lean}`b`. The function need not be measurable. -/
 theorem lintegral_riemannianVolume_sphere_eq_lintegral_bubble_rpow_mul (hn₀ : n ≠ 0)
@@ -173,7 +174,7 @@ theorem lintegral_riemannianVolume_sphere_eq_lintegral_bubble_rpow_mul (hn₀ : 
 
 /-- *Stereographic change of variables on the round sphere.* In dimension $`n \ne 0, 2`, the
 integral of a function over the round sphere $`S^n` is the integral of its pullback along
-$`x \mapsto \sigma^{-1}((2 / t) (x - b))` over $`\mathbb{R}^n` against the density `U_{t,b} ^ pₙ`,
+$`x \mapsto \sigma^{-1}((2 / t) (x - b))` over $`\mathbb{R}^n` against the density $`U_{t,b}^{p_n}`,
 where $`\sigma` is a stereographic chart, $`t > 0` and $`U_{t,b}` is the bubble of scale {lean}`t`
 centred at {lean}`b`. The function need not be measurable or integrable. -/
 theorem integral_riemannianVolume_sphere_eq_integral_bubble_rpow_smul {G : Type*}

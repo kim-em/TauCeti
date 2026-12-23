@@ -8,64 +8,69 @@ module
 public import TauCeti.Analysis.Pseudodifferential.AsymptoticSum
 public import TauCeti.Analysis.Pseudodifferential.Composition.SharpTerm
 import TauCeti.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the formal composition and uniqueness of parametrix symbols
 
-The terms `TauCeti.Symbol.sharpTerm a b k` of the asymptotic expansion
-`a # b ∼ ∑ₖ sharpTerm a b k` of the composition symbol define a formal composition of symbols,
-graded by the decrease `k` of the order. This file proves that the formal composition is
-associative: for symbols `c`, `b`, `a`, the terms of total degree `k` of `(c # b) # a` and of
-`c # (b # a)` agree,
+The terms {name}`TauCeti.Symbol.sharpTerm` $`a` $`b` $`k` of the asymptotic expansion
+$`a \# b \sim \sum_k \operatorname{sharpTerm}(a, b, k)` of the composition symbol define a formal
+composition of symbols, graded by the decrease $`k` of the order. This file proves that the formal
+composition is associative: for symbols $`c`, $`b`, $`a`, the terms of total degree $`k` of
+$`(c \# b) \# a` and of $`c \# (b \# a)` agree,
 
-`∑_{i + j = k} sharpTerm (sharpTerm c b i) a j = ∑_{i + j = k} sharpTerm c (sharpTerm b a j) i`.
+$`\sum_{i + j = k} \operatorname{sharpTerm}(\operatorname{sharpTerm}(c, b, i), a, j) = \sum_{i + j = k} \operatorname{sharpTerm}(c, \operatorname{sharpTerm}(b, a, j), i)`.
 
-As a consequence, left and right parametrix symbols agree modulo smoothing symbols: if `a` has
-order `m` and `b_L`, `b_R` have order `-m` with `1 ∼ ∑ₖ sharpTerm b_L a k` and
-`1 ∼ ∑ₖ sharpTerm a b_R k`, then `b_L - b_R` is smoothing. Since the formal composition only
-changes by smoothing terms when one factor does, `b_L` is then also a right parametrix symbol and
-`b_R` a left one: each is a two-sided parametrix symbol. The same holds for symbols with estimates
-uniform in the position, with uniform remainders, modulo uniformly smoothing symbols.
+As a consequence, left and right parametrix symbols agree modulo smoothing symbols: if $`a` has
+order $`m` and $`b_L`, $`b_R` have order $`-m` with
+$`1 \sim \sum_k \operatorname{sharpTerm}(b_L, a, k)` and
+$`1 \sim \sum_k \operatorname{sharpTerm}(a, b_R, k)`, then $`b_L - b_R` is smoothing. Since the
+formal composition only changes by smoothing terms when one factor does, $`b_L` is then also a right
+parametrix symbol and $`b_R` a left one: each is a two-sided parametrix symbol. The same holds for
+symbols with estimates uniform in the position, with uniform remainders, modulo uniformly smoothing
+symbols.
 
 ## Main results
 
-* `TauCeti.Symbol.sum_antidiagonal_coefficient_sharpTerm_assoc`: **associativity of the formal
-  composition**, degree by degree.
-* `TauCeti.Symbol.isSmoothing_sub_of_isAsymptoticSum_sharpTerm`: a left and a right parametrix
-  symbol differ by a smoothing symbol.
-* `TauCeti.Symbol.isAsymptoticSum_sharpTerm_of_isSmoothing_sub_right` and
-  `TauCeti.Symbol.isAsymptoticSum_sharpTerm_of_isSmoothing_sub_left`: changing one factor by a
-  smoothing symbol does not change an asymptotic sum of the formal composition.
-* `TauCeti.Symbol.isUniformlySmoothing_sub_of_isUniformAsymptoticSum_sharpTerm`,
-  `TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_right` and
-  `TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_left`: the same
-  statements for uniform symbols, asymptotic sums with uniform remainders
-  (`TauCeti.Symbol.IsUniformAsymptoticSum`) and uniformly smoothing symbols.
+* {forward}`TauCeti.Symbol.sum_antidiagonal_coefficient_sharpTerm_assoc`: *associativity of the
+  formal composition*, degree by degree.
+* {forward}`TauCeti.Symbol.isSmoothing_sub_of_isAsymptoticSum_sharpTerm`: a left and a right
+  parametrix symbol differ by a smoothing symbol.
+* {forward}`TauCeti.Symbol.isAsymptoticSum_sharpTerm_of_isSmoothing_sub_right` and
+  {forward}`TauCeti.Symbol.isAsymptoticSum_sharpTerm_of_isSmoothing_sub_left`: changing one factor
+  by a smoothing symbol does not change an asymptotic sum of the formal composition.
+* {forward}`TauCeti.Symbol.isUniformlySmoothing_sub_of_isUniformAsymptoticSum_sharpTerm`,
+  {forward}`TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_right` and
+  {forward}`TauCeti.Symbol.isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_left`: the
+  same statements for uniform symbols, asymptotic sums with uniform remainders
+  ({name}`TauCeti.Symbol.IsUniformAsymptoticSum`) and uniformly smoothing symbols.
 
 ## Proof outline
 
 Both sides of the associativity identity are determined by the same recursion. Write
-`L(c, b, a, k)` for the left side. Multiplying by `k + 1 = i + j` and using the recursion
-`(k + 1) sharpTerm c b (k + 1) = -i ∑ₗ sharpTerm (∂_{ξₗ} c) (∂_{xₗ} b) k` of the terms, once for the
-inner and once for the outer composition, together with the Leibniz rule for the frequency
-derivative of the inner composition, gives
+$`L(c, b, a, k)` for the left side. Multiplying by $`k + 1 = i + j` and using the recursion
+$`(k + 1) \operatorname{sharpTerm}(c, b, k + 1) = -i \sum_l \operatorname{sharpTerm}(\partial_{\xi_l} c, \partial_{x_l} b, k)`
+of the terms, once for the inner and once for the outer composition, together with the Leibniz rule
+for the frequency derivative of the inner composition, gives
 
-`(k + 1) L(c, b, a, k + 1) = -i ∑ₗ (L(∂_{ξₗ} c, ∂_{xₗ} b, a, k) + L(∂_{ξₗ} c, b, ∂_{xₗ} a, k)`
-`  + L(c, ∂_{ξₗ} b, ∂_{xₗ} a, k))`.
+$`(k + 1) L(c, b, a, k + 1) = -i \sum_l \big(L(\partial_{\xi_l} c, \partial_{x_l} b, a, k) + L(\partial_{\xi_l} c, b, \partial_{x_l} a, k)`
+$`\quad + L(c, \partial_{\xi_l} b, \partial_{x_l} a, k)\big)`.
 
 The right side satisfies the same recursion, now through the Leibniz rule for the position
 derivative of the inner composition, and both sides start from the associativity of the pointwise
-composition at `k = 0`. Induction on `k` concludes.
+composition at $`k = 0`. Induction on $`k` concludes.
 
-For the parametrix symbols, sum the terms of degree less than `N + 1` of `(b_L # a) # b_R`. Grouped
-by the degree of the outer factor `b_R` this is `b_R` up to a symbol of order `-m - (N + 1)`, since
-`b_L # a ∼ 1`; grouped by the degree of the outer factor `b_L` and by associativity it is `b_L` up
-to a symbol of the same order, since `a # b_R ∼ 1`.
+For the parametrix symbols, sum the terms of degree less than $`N + 1` of $`(b_L \# a) \# b_R`.
+Grouped by the degree of the outer factor $`b_R` this is $`b_R` up to a symbol of order
+$`-m - (N + 1)`, since $`b_L \# a \sim 1`; grouped by the degree of the outer factor $`b_L` and by
+associativity it is $`b_L` up to a symbol of the same order, since $`a \# b_R \sim 1`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (2.5)–(2.7) and (4.1)–(4.6).
 -/
 
@@ -89,7 +94,8 @@ section Assoc
 
 variable {m₁ m₂ m₃ : ℝ}
 
-/-- The recursion satisfied by the terms of degree `k` of the formal composition `(c # b) # a`. -/
+/-- The recursion satisfied by the terms of degree {lean}`k` of the formal composition
+$`(c \# b) \# a`. -/
 private theorem succ_smul_sum_antidiagonal_sharpTerm_sharpTerm_left (c : Symbol n U U' m₃)
     (b : Symbol n W U m₂) (a : Symbol n V W m₁) (k : ℕ) :
     ((k : ℂ) + 1) •
@@ -127,7 +133,8 @@ private theorem succ_smul_sum_antidiagonal_sharpTerm_sharpTerm_left (c : Symbol 
   simp only [h₁, h₂, ← smul_sum, ← smul_add, sum_add_distrib]
   rw [sum_comm, sum_comm (s := antidiagonal k), sum_comm (s := antidiagonal k), add_assoc]
 
-/-- The recursion satisfied by the terms of degree `k` of the formal composition `c # (b # a)`. -/
+/-- The recursion satisfied by the terms of degree {lean}`k` of the formal composition
+$`c \# (b \# a)`. -/
 private theorem succ_smul_sum_antidiagonal_sharpTerm_sharpTerm_right (c : Symbol n U U' m₃)
     (b : Symbol n W U m₂) (a : Symbol n V W m₁) (k : ℕ) :
     ((k : ℂ) + 1) •
@@ -164,10 +171,10 @@ private theorem succ_smul_sum_antidiagonal_sharpTerm_sharpTerm_right (c : Symbol
   simp only [h₁, h₂, ← smul_sum, ← smul_add, sum_add_distrib]
   rw [sum_comm, sum_comm (s := antidiagonal k), sum_comm (s := antidiagonal k)]
 
-/-- **Associativity of the formal composition.** For symbols `c`, `b` and `a`, the terms of degree
-`k` of the formal compositions `(c # b) # a` and `c # (b # a)` agree:
-`∑_{i + j = k} sharpTerm (sharpTerm c b i) a j = ∑_{i + j = k} sharpTerm c (sharpTerm b a j) i`.
-Both sides are symbols of order `m₃ + m₂ + m₁ - k`, so the identity is stated for their
+/-- *Associativity of the formal composition.* For symbols {lean}`c`, {lean}`b` and {lean}`a`, the
+terms of degree {lean}`k` of the formal compositions $`(c \# b) \# a` and $`c \# (b \# a)` agree:
+$`\sum_{i + j = k} \operatorname{sharpTerm}(\operatorname{sharpTerm}(c, b, i), a, j) = \sum_{i + j = k} \operatorname{sharpTerm}(c, \operatorname{sharpTerm}(b, a, j), i)`.
+Both sides are symbols of order $`m_3 + m_2 + m_1 - k`, so the identity is stated for their
 coefficients. -/
 theorem sum_antidiagonal_coefficient_sharpTerm_assoc (c : Symbol n U U' m₃)
     (b : Symbol n W U m₂) (a : Symbol n V W m₁) (k : ℕ) :
@@ -191,8 +198,8 @@ section Parametrix
 
 variable {m : ℝ}
 
-/-- Inside the left factor of the formal composition, the first `M` terms of an asymptotic sum
-`e ∼ ∑ᵢ Aᵢ` add up to `e` minus the remainder. -/
+/-- Inside the left factor of the formal composition, the first {lean}`M` terms of an asymptotic sum
+$`e \sim \sum_i A_i` add up to {lean}`e` minus the remainder. -/
 private theorem sum_range_coefficient_sharpTerm_left {μ : ℕ → ℝ} {ν : ℝ} (hμ : ∀ M, μ M ≤ μ 0)
     {e : Symbol n W U (μ 0)} {A : ∀ i, Symbol n W U (μ i)} {r : ∀ M, Symbol n W U (μ M)}
     (hr : ∀ M, e.coefficient - ∑ i ∈ range M, (A i).coefficient = (r M).coefficient)
@@ -209,8 +216,8 @@ private theorem sum_range_coefficient_sharpTerm_left {μ : ℕ → ℝ} {ν : �
     add_sub_cancel_right]
   simp
 
-/-- Inside the right factor of the formal composition, the first `M` terms of an asymptotic sum
-`e ∼ ∑ⱼ Aⱼ` add up to `e` minus the remainder. -/
+/-- Inside the right factor of the formal composition, the first {lean}`M` terms of an asymptotic
+sum $`e \sim \sum_j A_j` add up to {lean}`e` minus the remainder. -/
 private theorem sum_range_coefficient_sharpTerm_right {μ : ℕ → ℝ} {ν : ℝ} (hμ : ∀ M, μ M ≤ μ 0)
     {e : Symbol n V W (μ 0)} {A : ∀ j, Symbol n V W (μ j)} {r : ∀ M, Symbol n V W (μ M)}
     (hr : ∀ M, e.coefficient - ∑ j ∈ range M, (A j).coefficient = (r M).coefficient)
@@ -227,11 +234,12 @@ private theorem sum_range_coefficient_sharpTerm_right {μ : ℕ → ℝ} {ν : �
     add_sub_cancel_right]
   simp
 
-/-- Grouping the terms of degree at most `N` of the formal composition `(b_L # a) # b_R` in two
-ways. If `r M` and `s M` are the remainders `1 - ∑_{k < M} sharpTerm b_L a k` and
-`1 - ∑_{k < M} sharpTerm a b_R k`, then `b_L - b_R` is the symbol
-`∑_{i ≤ N} sharpTerm b_L (s (N + 1 - i)) i - ∑_{j ≤ N} sharpTerm (r (N + 1 - j)) b_R j` of order
-`-m - (N + 1)`. -/
+/-- Grouping the terms of degree at most {lean}`N` of the formal composition $`(b_L \# a) \# b_R` in
+two ways. If $`r(M)` and $`s(M)` are the remainders
+$`1 - \sum_{k < M} \operatorname{sharpTerm}(b_L, a, k)` and
+$`1 - \sum_{k < M} \operatorname{sharpTerm}(a, b_R, k)`, then $`b_L - b_R` is the symbol
+$`\sum_{i \le N} \operatorname{sharpTerm}(b_L, s(N + 1 - i), i) - \sum_{j \le N} \operatorname{sharpTerm}(r(N + 1 - j), b_R, j)`
+of order $`-m - (N + 1)`. -/
 private theorem coefficient_sub_eq_sum_sharpTerm_sub_sum_sharpTerm {a : Symbol n V W m}
     {bL bR : Symbol n W V (-m)} {r : ∀ M : ℕ, Symbol n V V (-m + m - M)}
     {s : ∀ M : ℕ, Symbol n W W (m + -m - M)}
@@ -284,10 +292,10 @@ private theorem coefficient_sub_eq_sum_sharpTerm_sub_sum_sharpTerm {a : Symbol n
     ← sub_eq_sub_iff_sub_eq_sub]
   exact hL'.symm.trans hR'
 
-/-- **Left and right parametrix symbols agree modulo smoothing symbols.** Let `a` be a symbol of
-order `m`, and `b_L`, `b_R` symbols of order `-m` such that the formal compositions `b_L # a` and
-`a # b_R` are the identity: `1 ∼ ∑ₖ sharpTerm b_L a k` and `1 ∼ ∑ₖ sharpTerm a b_R k`. Then
-`b_L - b_R` is smoothing. -/
+/-- *Left and right parametrix symbols agree modulo smoothing symbols.* Let {lean}`a` be a symbol of
+order {lean}`m`, and $`b_L`, $`b_R` symbols of order $`-m` such that the formal compositions
+$`b_L \# a` and $`a \# b_R` are the identity: $`1 \sim \sum_k \operatorname{sharpTerm}(b_L, a, k)`
+and $`1 \sim \sum_k \operatorname{sharpTerm}(a, b_R, k)`. Then $`b_L - b_R` is smoothing. -/
 theorem isSmoothing_sub_of_isAsymptoticSum_sharpTerm {a : Symbol n V W m}
     {bL bR : Symbol n W V (-m)}
     (hL : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k) (inclusion (by simp) (const (.id ℂ V)))
@@ -302,11 +310,12 @@ theorem isSmoothing_sub_of_isAsymptoticSum_sharpTerm {a : Symbol n V W m}
   exact ⟨inclusion (by push_cast; linarith) _, (coefficient_inclusion _ _).trans
     (coefficient_sub_eq_sum_sharpTerm_sub_sum_sharpTerm hr hs N).symm⟩
 
-/-- **Left and right uniform parametrix symbols agree modulo uniformly smoothing symbols.** Let
-`a` be a symbol of order `m`, and `b_L`, `b_R` symbols of order `-m` with estimates uniform in the
-position such that the formal compositions `b_L # a` and `a # b_R` are the identity with uniform
-remainders: `1 - ∑_{k < N} sharpTerm b_L a k` and `1 - ∑_{k < N} sharpTerm a b_R k` are uniform
-symbols of order `-N` for every `N`. Then `b_L - b_R` is uniformly smoothing. -/
+/-- *Left and right uniform parametrix symbols agree modulo uniformly smoothing symbols.* Let
+{lean}`a` be a symbol of order {lean}`m`, and $`b_L`, $`b_R` symbols of order $`-m` with estimates
+uniform in the position such that the formal compositions $`b_L \# a` and $`a \# b_R` are the
+identity with uniform remainders: $`1 - \sum_{k < N} \operatorname{sharpTerm}(b_L, a, k)` and
+$`1 - \sum_{k < N} \operatorname{sharpTerm}(a, b_R, k)` are uniform symbols of order $`-N` for every
+$`N`. Then $`b_L - b_R` is uniformly smoothing. -/
 theorem isUniformlySmoothing_sub_of_isUniformAsymptoticSum_sharpTerm {a : Symbol n V W m}
     {bL bR : Symbol n W V (-m)} (hbL : bL.IsUniform) (hbR : bR.IsUniform)
     (hL : IsUniformAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -323,9 +332,10 @@ theorem isUniformlySmoothing_sub_of_isUniformAsymptoticSum_sharpTerm {a : Symbol
   · exact (hbL.sharpTerm (hsu _) _).inclusion _
   · exact ((hru _).sharpTerm hbR _).inclusion _
 
-/-- Changing the right factor `b` of the formal composition by a symbol `d` of order `m - N` changes
-the remainder `r = e - ∑_{k < N} sharpTerm a b k` by `-∑_{k < N} sharpTerm a d k`, which has the
-order `m' + m - N` of `r`. -/
+/-- Changing the right factor {lean}`b` of the formal composition by a symbol {lean}`d` of order
+$`m - N` changes the remainder $`r = e - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` by
+$`-\sum_{k < N} \operatorname{sharpTerm}(a, d, k)`, which has the order $`m' + m - N` of {lean}`r`.
+-/
 theorem coefficient_sub_sum_sharpTerm_right_congr {μ m m' : ℝ} {a : Symbol n W U m'} {N : ℕ}
     {b b' : Symbol n V W m} (d : Symbol n V W (m - N)) {e : Symbol n V U μ}
     {r : Symbol n V U (m' + m - N)}
@@ -339,9 +349,10 @@ theorem coefficient_sub_sum_sharpTerm_right_congr {μ m m' : ℝ} {a : Symbol n 
   rw [Fin.sum_univ_eq_sum_range fun k ↦ (a.sharpTerm d k).coefficient]
   abel
 
-/-- Changing the left factor `b` of the formal composition by a symbol `d` of order `m - N` changes
-the remainder `r = e - ∑_{k < N} sharpTerm b a k` by `-∑_{k < N} sharpTerm d a k`, which has the
-order `m + m' - N` of `r`. -/
+/-- Changing the left factor {lean}`b` of the formal composition by a symbol {lean}`d` of order
+$`m - N` changes the remainder $`r = e - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` by
+$`-\sum_{k < N} \operatorname{sharpTerm}(d, a, k)`, which has the order $`m + m' - N` of {lean}`r`.
+-/
 theorem coefficient_sub_sum_sharpTerm_left_congr {μ m m' : ℝ} {a : Symbol n V W m'} {N : ℕ}
     {b b' : Symbol n W U m} (d : Symbol n W U (m - N)) {e : Symbol n V U μ}
     {r : Symbol n V U (m + m' - N)}
@@ -356,8 +367,8 @@ theorem coefficient_sub_sum_sharpTerm_left_congr {μ m m' : ℝ} {a : Symbol n V
   abel
 
 /-- Changing the right factor by a smoothing symbol does not change an asymptotic sum of the formal
-composition: if `e ∼ ∑ₖ sharpTerm a b k` and `b' - b` is smoothing, then
-`e ∼ ∑ₖ sharpTerm a b' k`. -/
+composition: if $`e \sim \sum_k \operatorname{sharpTerm}(a, b, k)` and $`b' - b` is smoothing, then
+$`e \sim \sum_k \operatorname{sharpTerm}(a, b', k)`. -/
 theorem isAsymptoticSum_sharpTerm_of_isSmoothing_sub_right {m' : ℝ} {a : Symbol n W U m'}
     {b b' : Symbol n V W m} {e : Symbol n V U (m' + m - (0 : ℕ))}
     (h : IsAsymptoticSum (m := fun k : ℕ ↦ m' + m - k) e (a.sharpTerm b))
@@ -370,8 +381,8 @@ theorem isAsymptoticSum_sharpTerm_of_isSmoothing_sub_right {m' : ℝ} {a : Symbo
     (by rw [hd, coefficient_sub, add_sub_cancel])⟩
 
 /-- Changing the left factor by a smoothing symbol does not change an asymptotic sum of the formal
-composition: if `e ∼ ∑ₖ sharpTerm b a k` and `b' - b` is smoothing, then
-`e ∼ ∑ₖ sharpTerm b' a k`. -/
+composition: if $`e \sim \sum_k \operatorname{sharpTerm}(b, a, k)` and $`b' - b` is smoothing, then
+$`e \sim \sum_k \operatorname{sharpTerm}(b', a, k)`. -/
 theorem isAsymptoticSum_sharpTerm_of_isSmoothing_sub_left {m' : ℝ} {a : Symbol n V W m'}
     {b b' : Symbol n W U m} {e : Symbol n V U (m + m' - (0 : ℕ))}
     (h : IsAsymptoticSum (m := fun k : ℕ ↦ m + m' - k) e (b.sharpTerm a))
@@ -383,10 +394,10 @@ theorem isAsymptoticSum_sharpTerm_of_isSmoothing_sub_left {m' : ℝ} {a : Symbol
   exact ⟨_, coefficient_sub_sum_sharpTerm_left_congr d hr
     (by rw [hd, coefficient_sub, add_sub_cancel])⟩
 
-/-- Changing the right factor by a uniformly smoothing symbol does not change an asymptotic sum
-with uniform remainders of the formal composition with a uniform symbol `a`: if the remainders
-`e - ∑_{k < N} sharpTerm a b k` are uniform and `b' - b` is uniformly smoothing, then so are the
-remainders `e - ∑_{k < N} sharpTerm a b' k`. -/
+/-- Changing the right factor by a uniformly smoothing symbol does not change an asymptotic sum with
+uniform remainders of the formal composition with a uniform symbol {lean}`a`: if the remainders
+$`e - \sum_{k < N} \operatorname{sharpTerm}(a, b, k)` are uniform and $`b' - b` is uniformly
+smoothing, then so are the remainders $`e - \sum_{k < N} \operatorname{sharpTerm}(a, b', k)`. -/
 theorem isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_right {m' : ℝ}
     {a : Symbol n W U m'} (ha : a.IsUniform) {b b' : Symbol n V W m}
     {e : Symbol n V U (m' + m - (0 : ℕ))}
@@ -400,10 +411,10 @@ theorem isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_right {m' :
     coefficient_sub_sum_sharpTerm_right_congr d hr (by rw [hd, coefficient_sub, add_sub_cancel])⟩
   exact hru.sub (IsUniform.sum fun k _ ↦ (ha.sharpTerm hdu k).inclusion _)
 
-/-- Changing the left factor by a uniformly smoothing symbol does not change an asymptotic sum
-with uniform remainders of the formal composition with a uniform symbol `a`: if the remainders
-`e - ∑_{k < N} sharpTerm b a k` are uniform and `b' - b` is uniformly smoothing, then so are the
-remainders `e - ∑_{k < N} sharpTerm b' a k`. -/
+/-- Changing the left factor by a uniformly smoothing symbol does not change an asymptotic sum with
+uniform remainders of the formal composition with a uniform symbol {lean}`a`: if the remainders
+$`e - \sum_{k < N} \operatorname{sharpTerm}(b, a, k)` are uniform and $`b' - b` is uniformly
+smoothing, then so are the remainders $`e - \sum_{k < N} \operatorname{sharpTerm}(b', a, k)`. -/
 theorem isUniformAsymptoticSum_sharpTerm_of_isUniformlySmoothing_sub_left {m' : ℝ}
     {a : Symbol n V W m'} (ha : a.IsUniform) {b b' : Symbol n W U m}
     {e : Symbol n V U (m + m' - (0 : ℕ))}

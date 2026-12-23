@@ -11,11 +11,13 @@ public import TauCeti.Topology.Algebra.Module.InnerLimitOfSelections
 import TauCeti.LinearAlgebra.LinearIndependent.Fin
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Matrix
 
+set_option doc.verso true
+
 /-!
 # Limits of subspaces along polynomial curves
 
 A family of subspaces can change direction without admitting enough convergent selections.
-A polynomial frame of size `d` gives at least `d` independent limit vectors. For conjugate
+A polynomial frame of size $`d` gives at least $`d` independent limit vectors. For conjugate
 Lie algebras this bounds the dimension of the limiting subgroup from below.
 -/
 

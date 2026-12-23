@@ -13,66 +13,76 @@ import TauCeti.Geometry.Manifold.ContMDiff.Log
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.ChainRule
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Conformal
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Conformal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conformal Laplacian
 
-On a Riemannian manifold `(M, g)` of dimension `n`, the *conformal Laplacian* is the second-order
+On a Riemannian manifold $`(M, g)` of dimension $`n`, the _conformal Laplacian_ is the second-order
 operator
 
-`L_g u = aₙ Δ⁺_g u + Scal_g u`,
+$`L_g u = a_n \Delta^+_g u + \operatorname{Scal}_g u`,
 
-where `aₙ = 4 (n - 1) / (n - 2)` (`TauCeti.Yamabe.conformalCoefficient`), `Δ⁺_g = -Δ_g` is the
-nonnegative Laplacian (`TauCeti.Manifold.laplaceBeltrami` is `Δ_g = div ∘ grad`) and `Scal_g` is
-the scalar curvature of the Levi-Civita connection. It is the operator of the Yamabe problem: for
-`n > 2` and `u > 0`, the metric `u ^ (4 / (n - 2)) g` has scalar curvature
-`u ^ (-(n + 2) / (n - 2)) L_g u`, so `u` gives a metric of constant scalar curvature `λ` exactly
-when `L_g u = λ u ^ (pₙ - 1)`.
+where $`a_n = 4 (n - 1) / (n - 2)` ({name}`TauCeti.Yamabe.conformalCoefficient`),
+$`\Delta^+_g = -\Delta_g` is the nonnegative Laplacian ({name}`TauCeti.Manifold.laplaceBeltrami` is
+$`\Delta_g = \operatorname{div} \circ \operatorname{grad}`) and $`\operatorname{Scal}_g` is the
+scalar curvature of the Levi-Civita connection. It is the operator of the Yamabe problem: for
+$`n > 2` and $`u > 0`, the metric $`u^{4 / (n - 2)} g` has scalar curvature
+$`u^{-(n + 2) / (n - 2)} L_g u`, so $`u` gives a metric of constant scalar curvature $`\lambda`
+exactly when $`L_g u = \lambda u^{p_n - 1}`.
 
-The definition is total in the dimension; at `n = 2` the coefficient `aₙ` is `0` by the
-convention for division by zero, and the operator has its classical meaning only for `n > 2`.
-The metric is the `RiemannianBundle` instance of the tangent bundle, as for
-`TauCeti.Manifold.laplaceBeltrami`. This file develops the operator itself, its two basic
-examples, and the transformation law of scalar curvature:
+The definition is total in the dimension; at $`n = 2` the coefficient $`a_n` is $`0` by the
+convention for division by zero, and the operator has its classical meaning only for $`n > 2`. The
+metric is the {forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance of
+the tangent bundle, as for {name}`TauCeti.Manifold.laplaceBeltrami`. This file develops the operator
+itself, its two basic examples, and the transformation law of scalar curvature:
 
-* on Euclidean space, which is flat, `L u = aₙ (-Δ u)` for Mathlib's Laplacian `Δ`, so the
-  bubble equation `aₙ (-Δ U) = n (n - 1) U ^ (pₙ - 1)` says that every bubble `U` solves the
-  Yamabe equation `L U = n (n - 1) U ^ (pₙ - 1)` of the unit round sphere;
-* under multiplication of the metric by a positive constant `c`, both `Δ` and `Scal` are
-  multiplied by `c⁻¹`, so `L_{c g} = c⁻¹ L_g`;
-* for `n ≠ 2` and `u > 0`, writing `u ^ (4 / (n - 2)) = e^(2φ)` with `φ = (2 / (n - 2)) log u`,
-  the conformal change formula `Scal_ĝ = e^(-2φ) (Scal_g - 2 (n - 1) Δφ - (n - 1) (n - 2) |dφ|²)`
-  and the chain rule for `Δ log u` combine into `Scal_ĝ = u ^ (-(n + 2) / (n - 2)) L_g u`: the
-  first-order terms `|du|² / u²` cancel exactly for the coefficient `aₙ`.
+* on Euclidean space, which is flat, $`L u = a_n (-\Delta u)` for Mathlib's Laplacian $`\Delta`, so
+  the bubble equation $`a_n (-\Delta U) = n (n - 1) U^{p_n - 1}` says that every bubble $`U` solves
+  the Yamabe equation $`L U = n (n - 1) U^{p_n - 1}` of the unit round sphere;
+* under multiplication of the metric by a positive constant $`c`, both $`\Delta` and
+  $`\operatorname{Scal}` are multiplied by $`c^{-1}`, so $`L_{c g} = c^{-1} L_g`;
+* for $`n \ne 2` and $`u > 0`, writing $`u^{4 / (n - 2)} = e^{2\varphi}` with
+  $`\varphi = (2 / (n - 2)) \log u`, the conformal change formula
+  $`\operatorname{Scal}_{\hat g} = e^{-2\varphi} (\operatorname{Scal}_g - 2 (n - 1) \Delta\varphi - (n - 1) (n - 2) |d\varphi|^2)`
+  and the chain rule for $`\Delta \log u` combine into
+  $`\operatorname{Scal}_{\hat g} = u^{-(n + 2) / (n - 2)} L_g u`: the first-order terms
+  $`|du|^2 / u^2` cancel exactly for the coefficient $`a_n`.
 
 ## Main declarations
 
-* `TauCeti.Yamabe.conformalLaplacian`: the conformal Laplacian `L_g`.
-* `TauCeti.Yamabe.conformalLaplacian_add`, `TauCeti.Yamabe.conformalLaplacian_smul`: linearity
-  on `C²` functions; `TauCeti.Yamabe.conformalLaplacian_const`: `L_g c = c Scal_g`.
-* `TauCeti.Yamabe.conformalLaplacian_eq_mul_neg_laplaceBeltrami_add`: for `n > 2`,
-  `L_g = aₙ (Δ⁺_g + Scal_g / aₙ)`, so `L_g u ≥ 0` gives `Δ_g u ≤ (Scal_g / aₙ) u`
-  (`TauCeti.Yamabe.laplaceBeltrami_le_of_conformalLaplacian_nonneg`).
-* `TauCeti.Yamabe.contMDiff_conformalLaplacian`: `L_g` maps `C^(k + 2)` functions to `C^k`
-  functions.
-* `TauCeti.Yamabe.conformalLaplacian_eq_conformalCoefficient_mul_neg_laplacian`: on Euclidean
-  space, `L u = aₙ (-Δ u)`.
-* `TauCeti.Yamabe.conformalLaplacian_bubble`: the bubbles solve `L U = n (n - 1) U ^ (pₙ - 1)`.
-* `TauCeti.Yamabe.conformalLaplacian_rescale_const`: `L_{c g} = c⁻¹ L_g` for a constant `c > 0`.
-* `TauCeti.Yamabe.scalarCurvature_rescale_eq_rpow_mul_conformalLaplacian`: the scalar curvature
-  of `ĝ = u ^ (4 / (n - 2)) g` is `u ^ (-(n + 2) / (n - 2)) L_g u`.
-* `TauCeti.Yamabe.scalarCurvature_rescale_eq_iff_conformalLaplacian_eq`: `ĝ` has scalar
-  curvature `c` exactly where `L_g u = c u ^ (pₙ - 1)`.
-* `TauCeti.Yamabe.conformalLaplacian_rescale`: the conformal covariance
-  `L_ĝ v = u ^ (-(n + 2) / (n - 2)) L_g (u v)`.
-* `Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_of_conformalLaplacian_eq_mul`: if
-  `L_g u = λ u`, then `Scal_ĝ = λ u ^ (-4 / (n - 2))`, and
-  `Bundle.ContMDiffRiemannianMetric.sign_scalarCurvature_rescale_of_conformalLaplacian_eq_mul`: its
-  sign is that of `λ`.
+* {forward}`TauCeti.Yamabe.conformalLaplacian`: the conformal Laplacian $`L_g`.
+* {forward}`TauCeti.Yamabe.conformalLaplacian_add`,
+  {forward}`TauCeti.Yamabe.conformalLaplacian_smul`: linearity on $`C^2` functions;
+  {forward}`TauCeti.Yamabe.conformalLaplacian_const`: $`L_g c = c \operatorname{Scal}_g`.
+* {forward}`TauCeti.Yamabe.conformalLaplacian_eq_mul_neg_laplaceBeltrami_add`: for $`n > 2`,
+  $`L_g = a_n (\Delta^+_g + \operatorname{Scal}_g / a_n)`, so $`L_g u \ge 0` gives
+  $`\Delta_g u \le (\operatorname{Scal}_g / a_n) u`
+  ({forward}`TauCeti.Yamabe.laplaceBeltrami_le_of_conformalLaplacian_nonneg`).
+* {forward}`TauCeti.Yamabe.contMDiff_conformalLaplacian`: $`L_g` maps $`C^{k + 2}` functions to
+  $`C^k` functions.
+* {forward}`TauCeti.Yamabe.conformalLaplacian_eq_conformalCoefficient_mul_neg_laplacian`: on
+  Euclidean space, $`L u = a_n (-\Delta u)`.
+* {forward}`TauCeti.Yamabe.conformalLaplacian_bubble`: the bubbles solve
+  $`L U = n (n - 1) U^{p_n - 1}`.
+* {forward}`TauCeti.Yamabe.conformalLaplacian_rescale_const`: $`L_{c g} = c^{-1} L_g` for a constant
+  $`c > 0`.
+* {forward}`TauCeti.Yamabe.scalarCurvature_rescale_eq_rpow_mul_conformalLaplacian`: the scalar
+  curvature of $`\hat g = u^{4 / (n - 2)} g` is $`u^{-(n + 2) / (n - 2)} L_g u`.
+* {forward}`TauCeti.Yamabe.scalarCurvature_rescale_eq_iff_conformalLaplacian_eq`: {forward_lean}`ĝ`
+  has scalar curvature $`c` exactly where $`L_g u = c u^{p_n - 1}`.
+* {forward}`TauCeti.Yamabe.conformalLaplacian_rescale`: the conformal covariance
+  $`L_{\hat g} v = u^{-(n + 2) / (n - 2)} L_g (u v)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.scalarCurvature_rescale_of_conformalLaplacian_eq_mul`:
+  if $`L_g u = \lambda u`, then $`\operatorname{Scal}_{\hat g} = \lambda u^{-4 / (n - 2)}`, and
+  {forward}`Bundle.ContMDiffRiemannianMetric.sign_scalarCurvature_rescale_of_conformalLaplacian_eq_mul`:
+  its sign is that of $`\lambda`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2 (the
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2 (the
   conformal Laplacian and its conventions) and §3 (the Euclidean bubbles).
 -/
 
@@ -93,22 +103,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The **conformal Laplacian** `L_g u = aₙ Δ⁺_g u + Scal_g u` of a function `u` on a smooth
-Riemannian manifold of dimension `n`, where `aₙ = 4 (n - 1) / (n - 2)`, `Δ⁺_g = -Δ_g` is the
-nonnegative Laplacian and `Scal_g` is the scalar curvature. -/
+/-- The *conformal Laplacian* $`L_g u = a_n \Delta^+_g u + \operatorname{Scal}_g u` of a function
+{lean}`u` on a smooth Riemannian manifold of dimension $`n`, where $`a_n = 4 (n - 1) / (n - 2)`,
+$`\Delta^+_g = -\Delta_g` is the nonnegative Laplacian and $`\operatorname{Scal}_g` is the scalar
+curvature. -/
 def conformalLaplacian (u : M → ℝ) (x : M) : ℝ :=
   conformalCoefficient (finrank ℝ E) * -laplaceBeltrami I u x +
     (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x * u x
 
-/-- Unfolding lemma for `TauCeti.Yamabe.conformalLaplacian`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.conformalLaplacian`. -/
 theorem conformalLaplacian_def (u : M → ℝ) (x : M) :
     conformalLaplacian I u x =
       conformalCoefficient (finrank ℝ E) * -laplaceBeltrami I u x +
         (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x * u x :=
   (rfl)
 
-/-- In dimension `n > 2` the conformal Laplacian is `aₙ` times the Schrödinger operator
-`Δ⁺ + Scal_g / aₙ`. -/
+/-- In dimension $`n > 2` the conformal Laplacian is $`a_n` times the Schrödinger operator
+$`\Delta^+ + \operatorname{Scal}_g / a_n`. -/
 theorem conformalLaplacian_eq_mul_neg_laplaceBeltrami_add (hn : 2 < finrank ℝ E)
     (u : M → ℝ) (x : M) :
     conformalLaplacian I u x = conformalCoefficient (finrank ℝ E) * (-laplaceBeltrami I u x +
@@ -119,8 +130,8 @@ theorem conformalLaplacian_eq_mul_neg_laplaceBeltrami_add (hn : 2 < finrank ℝ 
   field_simp
 
 variable {I} in
-/-- In dimension `n > 2`, at a point where `L_g u ≥ 0`, the Laplace–Beltrami operator satisfies
-`Δ u ≤ (Scal_g / aₙ) u`. -/
+/-- In dimension $`n > 2`, at a point where $`L_g u \ge 0`, the Laplace–Beltrami operator satisfies
+$`\Delta u \le (\operatorname{Scal}_g / a_n) u`. -/
 theorem laplaceBeltrami_le_of_conformalLaplacian_nonneg (hn : 2 < finrank ℝ E)
     {u : M → ℝ} {x : M} (h : 0 ≤ conformalLaplacian I u x) :
     laplaceBeltrami I u x ≤ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x /
@@ -128,7 +139,7 @@ theorem laplaceBeltrami_le_of_conformalLaplacian_nonneg (hn : 2 < finrank ℝ E)
   rw [conformalLaplacian_eq_mul_neg_laplaceBeltrami_add I hn] at h
   linarith [nonneg_of_mul_nonneg_right h (conformalCoefficient_pos hn)]
 
-/-- The conformal Laplacian of a constant `c` is `c` times the scalar curvature. -/
+/-- The conformal Laplacian of a constant {lean}`c` is {lean}`c` times the scalar curvature. -/
 @[simp]
 theorem conformalLaplacian_const (c : ℝ) (x : M) :
     conformalLaplacian I (fun _ ↦ c) x =
@@ -140,21 +151,21 @@ theorem conformalLaplacian_const (c : ℝ) (x : M) :
 theorem conformalLaplacian_zero (x : M) : conformalLaplacian I (0 : M → ℝ) x = 0 := by
   simp [conformalLaplacian_def]
 
-/-- The conformal Laplacian is additive on `C²` functions. -/
+/-- The conformal Laplacian is additive on $`C^2` functions. -/
 theorem conformalLaplacian_add {u v : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u)
     (hv : ContMDiff I 𝓘(ℝ) 2 v) (x : M) :
     conformalLaplacian I (u + v) x = conformalLaplacian I u x + conformalLaplacian I v x := by
   simp only [conformalLaplacian_def, laplaceBeltrami_add I hu hv x, Pi.add_apply]
   ring
 
-/-- The conformal Laplacian commutes with multiplication by a real constant on `C²` functions. -/
+/-- The conformal Laplacian commutes with multiplication by a real constant on $`C^2` functions. -/
 theorem conformalLaplacian_smul (c : ℝ) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u) (x : M) :
     conformalLaplacian I (c • u) x = c * conformalLaplacian I u x := by
   simp only [conformalLaplacian_def, laplaceBeltrami_smul I c hu x, Pi.smul_apply, smul_eq_mul]
   ring
 
 variable {I} in
-/-- The conformal Laplacian of a `C^(k + 2)` function is `C^k`. -/
+/-- The conformal Laplacian of a $`C^{k + 2}` function is $`C^k`. -/
 theorem contMDiff_conformalLaplacian {k : ℕ∞ω} (hk : k ≤ ∞) {u : M → ℝ}
     (hu : ContMDiff I 𝓘(ℝ) (k + 2) u) :
     ContMDiff I 𝓘(ℝ) k (conformalLaplacian I u) := by
@@ -173,9 +184,9 @@ section Euclidean
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **The conformal Laplacian of Euclidean space.** Euclidean space is flat, so its conformal
-Laplacian is `L u = aₙ (-Δ u)`, for Mathlib's Laplacian `Δ`, at every point where the gradient
-of `u` is differentiable. -/
+/-- *The conformal Laplacian of Euclidean space.* Euclidean space is flat, so its conformal
+Laplacian is $`L u = a_n (-\Delta u)`, for Mathlib's Laplacian $`\Delta`, at every point where the
+gradient of {lean}`u` is differentiable. -/
 theorem conformalLaplacian_eq_conformalCoefficient_mul_neg_laplacian {u : F → ℝ} {x : F}
     (hu : DifferentiableAt ℝ (∇ u) x) :
     conformalLaplacian (modelWithCornersSelf ℝ F) u x =
@@ -183,9 +194,9 @@ theorem conformalLaplacian_eq_conformalCoefficient_mul_neg_laplacian {u : F → 
   rw [conformalLaplacian_def, laplaceBeltrami_eq_laplacian_of_differentiableAt_gradient hu,
     scalarCurvature_leviCivitaConnection_model_space, zero_mul, add_zero]
 
-/-- **The bubbles solve the Yamabe equation of the sphere.** In dimension `n ≠ 2`, every bubble
-`U = U_{t,b}` of positive scale satisfies `L U = n (n - 1) U ^ (pₙ - 1)` for the conformal
-Laplacian `L` of Euclidean space. -/
+/-- *The bubbles solve the Yamabe equation of the sphere.* In dimension $`n \ne 2`, every bubble
+$`U = U_{t,b}` of positive scale satisfies $`L U = n (n - 1) U^{p_n - 1}` for the conformal
+Laplacian $`L` of Euclidean space. -/
 theorem conformalLaplacian_bubble (hn : finrank ℝ F ≠ 2) {t : ℝ} (ht : 0 < t) (b x : F) :
     conformalLaplacian (modelWithCornersSelf ℝ F) (bubble t b) x =
       (finrank ℝ F : ℝ) * (finrank ℝ F - 1) *
@@ -204,9 +215,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
 
-/-- **Scaling of the conformal Laplacian.** Multiplying a smooth metric `g` by a positive
-constant `c` multiplies its conformal Laplacian by `c⁻¹` on `C²` functions:
-`L_{c g} u = c⁻¹ L_g u`. -/
+/-- *Scaling of the conformal Laplacian.* Multiplying a smooth metric {lean}`g` by a positive
+constant {lean}`c` multiplies its conformal Laplacian by $`c^{-1}` on $`C^2` functions:
+$`L_{c g} u = c^{-1} L_g u`. -/
 theorem conformalLaplacian_rescale_const
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {c : ℝ} (hc : 0 < c)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u) (x : M) :
@@ -221,10 +232,10 @@ theorem conformalLaplacian_rescale_const
     ← g.scalarCurvature_def x, g.scalarCurvature_rescale_const hc x]
   ring
 
-/-- **Scalar curvature of a conformal metric.** In dimension `n ≠ 2`, let `u` be a positive
-function such that `ĝ = u ^ (4 / (n - 2)) g` is a smooth metric. Then the scalar curvature of `ĝ`
-is `Scal_ĝ = u ^ (-(n + 2) / (n - 2)) L_g u`, where `L_g` is the conformal Laplacian of `g`.
-Such a `u` is automatically smooth. -/
+/-- *Scalar curvature of a conformal metric.* In dimension $`n \ne 2`, let {lean}`u` be a positive
+function such that $`\hat g = u^{4 / (n - 2)} g` is a smooth metric. Then the scalar curvature of
+{forward_lean}`ĝ` is $`\operatorname{Scal}_{\hat g} = u^{-(n + 2) / (n - 2)} L_g u`, where $`L_g` is
+the conformal Laplacian of {lean}`g`. Such a {lean}`u` is automatically smooth. -/
 theorem scalarCurvature_rescale_eq_rpow_mul_conformalLaplacian
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)
@@ -262,9 +273,10 @@ theorem scalarCurvature_rescale_eq_rpow_mul_conformalLaplacian
   field_simp
   ring
 
-/-- **The Yamabe equation.** In dimension `n ≠ 2`, let `u` be a positive function such that
-`ĝ = u ^ (4 / (n - 2)) g` is a smooth metric. Then `ĝ` has scalar curvature `c` at a point exactly
-when `u` solves the Yamabe equation `L_g u = c u ^ (pₙ - 1)` there, where `pₙ = 2 n / (n - 2)`. -/
+/-- *The Yamabe equation.* In dimension $`n \ne 2`, let {lean}`u` be a positive function such that
+$`\hat g = u^{4 / (n - 2)} g` is a smooth metric. Then {forward_lean}`ĝ` has scalar curvature
+{lean}`c` at a point exactly when {lean}`u` solves the Yamabe equation $`L_g u = c u^{p_n - 1}`
+there, where $`p_n = 2 n / (n - 2)`. -/
 theorem scalarCurvature_rescale_eq_iff_conformalLaplacian_eq
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)
@@ -283,11 +295,11 @@ theorem scalarCurvature_rescale_eq_iff_conformalLaplacian_eq
     Real.rpow_neg (hu_pos x).le, eq_mul_inv_iff_mul_eq₀ (Real.rpow_pos_of_pos (hu_pos x) _).ne',
     mul_comm]
 
-/-- **The conformal Laplacian of a conformal metric.** In dimension `n ≠ 2`, let `u` be a
-positive function such that `ĝ = u ^ (4 / (n - 2)) g` is a smooth metric. Then the conformal
-Laplacians of `ĝ` and `g` are related by `L_ĝ v = u ^ (-(n + 2) / (n - 2)) L_g (u v)` for every
-`C²` function `v`. For `v = 1` this is the scalar curvature law
-`scalarCurvature_rescale_eq_rpow_mul_conformalLaplacian`. -/
+/-- *The conformal Laplacian of a conformal metric.* In dimension $`n \ne 2`, let {lean}`u` be a
+positive function such that $`\hat g = u^{4 / (n - 2)} g` is a smooth metric. Then the conformal
+Laplacians of {forward_lean}`ĝ` and {lean}`g` are related by
+$`L_{\hat g} v = u^{-(n + 2) / (n - 2)} L_g (u v)` for every $`C^2` function {lean}`v`. For $`v = 1`
+this is the scalar curvature law {name}`scalarCurvature_rescale_eq_rpow_mul_conformalLaplacian`. -/
 theorem conformalLaplacian_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)
@@ -344,10 +356,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
   (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
 
-/-- **Scalar curvature from an eigenfunction of the conformal Laplacian.** Let `u` be a positive
-function such that `ĝ = u ^ (4 / (n - 2)) g` is a smooth metric. At a point where `L_g u = λ u`,
-the scalar curvature of `ĝ` is `Scal_ĝ = λ u ^ (-4 / (n - 2))`. In dimension `n = 2` the exponent
-is the junk value `0` and `L_g u = Scal_g u`, so both sides equal `λ`. -/
+/-- *Scalar curvature from an eigenfunction of the conformal Laplacian.* Let {lean}`u` be a positive
+function such that $`\hat g = u^{4 / (n - 2)} g` is a smooth metric. At a point where
+$`L_g u = \lambda u`, the scalar curvature of {forward_lean}`ĝ` is
+$`\operatorname{Scal}_{\hat g} = \lambda u^{-4 / (n - 2)}`. In dimension $`n = 2` the exponent is
+the junk value $`0` and $`L_g u = \operatorname{Scal}_g u`, so both sides equal $`\lambda`. -/
 theorem scalarCurvature_rescale_of_conformalLaplacian_eq_mul
     {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)
     {hf : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ u x ^ (4 / ((finrank ℝ E : ℝ) - 2))}
@@ -375,9 +388,9 @@ theorem scalarCurvature_rescale_of_conformalLaplacian_eq_mul
   field_simp
   ring
 
-/-- **The sign of the scalar curvature from an eigenfunction.** Let `u` be a positive function
-such that `ĝ = u ^ (4 / (n - 2)) g` is a smooth metric. At a point where `L_g u = λ u`, the scalar
-curvature of `ĝ` has the sign of `λ`. -/
+/-- *The sign of the scalar curvature from an eigenfunction.* Let {lean}`u` be a positive function
+such that $`\hat g = u^{4 / (n - 2)} g` is a smooth metric. At a point where $`L_g u = \lambda u`,
+the scalar curvature of {forward_lean}`ĝ` has the sign of $`\lambda`. -/
 theorem sign_scalarCurvature_rescale_of_conformalLaplacian_eq_mul
     {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)
     {hf : ContMDiff I 𝓘(ℝ) ∞ fun x ↦ u x ^ (4 / ((finrank ℝ E : ℝ) - 2))}

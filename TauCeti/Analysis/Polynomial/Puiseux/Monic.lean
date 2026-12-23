@@ -10,31 +10,36 @@ public import TauCeti.Analysis.Polynomial.Puiseux.Extension
 public import TauCeti.Analysis.Polynomial.Puiseux.RootDifference.Global
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monic Puiseux factorization with parameters
 
-A monic polynomial family with analytic coefficients on `U × ball 0 R`, whose discriminant
-is `y ^ a * u` with `u` nowhere zero, splits into analytic linear factors after `y = t ^ d!`.
-The factorization holds on the full substituted disc, including `t = 0`, where roots may
-collide. The parameter domain `U` can be any open simply connected subset of a finite
+A monic polynomial family with analytic coefficients on $`U \times \operatorname{ball}(0, R)`, whose
+discriminant is $`y^a \cdot u` with $`u` nowhere zero, splits into analytic linear factors after
+$`y = t^d!`. The factorization holds on the full substituted disc, including $`t = 0`, where roots
+may collide. The parameter domain $`U` can be any open simply connected subset of a finite
 dimensional complex normed space, in particular a polydisc.
 
-`exists_analyticOnNhd_prod_X_sub_C_powerSubstitution_ball` gives the full-disc splitting
-under the weaker assumption of separability off the hyperplane, for any nonzero multiple
-of `d!` and any substituted radius that fits. Its version without parameters,
-`exists_analyticOnNhd_prod_X_sub_C_add_pow`, splits a monic family on a disc around a point `c`
-after the substitution `y = c + ζ ^ n`. The
-discriminant form of the result is `exists_analyticOnNhd_prod_X_sub_C_of_discr_eq_pow_mul`;
-it chooses a positive substituted radius and also gives a global power-times-unit form of
-every difference of distinct root labels. Each difference has one parameter-independent
-natural exponent and one analytic unit nowhere zero on the full product, including the
-hyperplane. The degree-zero case is included.
+{forward (full := TauCeti.Polynomial.exists_analyticOnNhd_prod_X_sub_C_powerSubstitution_ball)}`exists_analyticOnNhd_prod_X_sub_C_powerSubstitution_ball`
+gives the full-disc splitting under the weaker assumption of separability off the hyperplane, for
+any nonzero multiple of $`d!` and any substituted radius that fits. Its version without parameters,
+{forward (full := TauCeti.Polynomial.exists_analyticOnNhd_prod_X_sub_C_add_pow)}`exists_analyticOnNhd_prod_X_sub_C_add_pow`,
+splits a monic family on a disc around a point $`c` after the substitution $`y = c + \zeta^n`. The
+discriminant form of the result is
+{forward (full := TauCeti.Polynomial.exists_analyticOnNhd_prod_X_sub_C_of_discr_eq_pow_mul)}`exists_analyticOnNhd_prod_X_sub_C_of_discr_eq_pow_mul`;
+it chooses a positive substituted radius and also gives a global power-times-unit form of every
+difference of distinct root labels. Each difference has one parameter-independent natural exponent
+and one analytic unit nowhere zero on the full product, including the hyperplane. The degree-zero
+case is included.
 
 The splitting uses the punctured root covering and monodromy theorem
-`exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution`, followed by the joint analytic
-extension `exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C`. The root-difference conclusion
-uses `TauCeti.exists_analyticOnNhd_root_sub_eq_pow_mul_unit`.
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution)}`exists_analyticOnNhd_eq_prod_X_sub_C_powerSubstitution`,
+followed by the joint analytic extension
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C)}`exists_analyticOnNhd_monicOfCoeff_eq_prod_X_sub_C`.
+The root-difference conclusion uses {name}`TauCeti.exists_analyticOnNhd_root_sub_eq_pow_mul_unit`.
 
 ## References
 
@@ -51,11 +56,11 @@ namespace TauCeti.Polynomial
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   {U : Set E} [SimplyConnectedSpace U] {F : E × ℂ → ℂ[X]} {d n : ℕ} {R R' : ℝ}
 
-/-- A monic family with continuous coefficients, analytic and separable off `y = 0`,
+/-- A monic family with continuous coefficients, analytic and separable off $`y = 0`,
 splits after a power substitution into analytic linear factors on the full disc.
-The factors retain their multiplicities at `t = 0` and are pointwise distinct off that
+The factors retain their multiplicities at $`t = 0` and are pointwise distinct off that
 hyperplane. The exponent can be any
-nonzero multiple of `d!`. -/
+nonzero multiple of $`d!`. -/
 theorem exists_analyticOnNhd_prod_X_sub_C_powerSubstitution_ball
     (hU : IsOpen U)
     (hF : ∀ i < d, AnalyticOnNhd ℂ (fun b ↦ (F b).coeff i) (U ×ˢ (ball 0 R \ {0})))
@@ -90,11 +95,11 @@ theorem exists_analyticOnNhd_prod_X_sub_C_powerSubstitution_ball
   exact ⟨r, fun i ↦ (hr i).1, fun b hb ↦ (hcF b hb).symm.trans (hrfac b hb),
     fun b hb ↦ by simpa only [(hr _).2 hb] using (hfac b hb).1⟩
 
-/-- **Monic Puiseux with parameters.** If the discriminant is `y ^ a * u`, with analytic
-nowhere-zero `u`, substitution by `t ^ d!` gives an analytic splitting on a full disc of
-positive radius. Every difference of distinct root labels is a fixed natural power of `t`
+/-- *Monic Puiseux with parameters.* If the discriminant is $`y^a \cdot u`, with analytic
+nowhere-zero {lean}`u`, substitution by $`t^d!` gives an analytic splitting on a full disc of
+positive radius. Every difference of distinct root labels is a fixed natural power of $`t`
 times an analytic unit nowhere zero on the full product. The exponents are independent of
-the base parameter. The branches may collide at `t = 0`, but are pointwise distinct elsewhere. -/
+the base parameter. The branches may collide at $`t = 0`, but are pointwise distinct elsewhere. -/
 theorem exists_analyticOnNhd_prod_X_sub_C_of_discr_eq_pow_mul
     (hU : IsOpen U) (hR : 0 < R)
     (hF : ∀ i < d, AnalyticOnNhd ℂ (fun b ↦ (F b).coeff i) (U ×ˢ ball 0 R))
@@ -146,14 +151,15 @@ theorem exists_analyticOnNhd_prod_X_sub_C_of_discr_eq_pow_mul
       simpa only [Q, Function.comp_apply, sub_zero, ← pow_mul] using hdiscr _ (hQmem hb)) hij
   exact ⟨m, v, hv, hv0, by simpa only [sub_zero] using heq⟩
 
-/-- **Analytic root branches through a collision.** Let `F y` be monic polynomials of degree `d`
-for `y` in the disc `ball c R`, with lower coefficients analytic on the disc and separable except
-possibly at the centre `c`. After the substitution `y = c + ζ ^ n`, with `d ! ∣ n` and the disc
-`ball 0 R'` mapped into `ball c R`, the family splits on the whole disc `ball 0 R'` into `d`
-linear factors `X - u_i(ζ)` with analytic roots `u_i`, pairwise distinct for `ζ ≠ 0`. For families
-with a constant number of distinct roots off the centre, continuous root functions with
-multiplicities are given by
-`TauCeti.Polynomial.exists_continuousOn_roots_add_pow_eq_sum_nsmul`. -/
+/-- *Analytic root branches through a collision.* Let $`F(y)` be monic polynomials of degree
+{lean}`d` for $`y` in the disc {lean}`ball c R`, with lower coefficients analytic on the disc and
+separable except possibly at the centre {lean}`c`. After the substitution $`y = c + \zeta^n`, with
+{lean}`d.factorial ∣ n` and the disc {lean}`ball 0 R'` mapped into {lean}`ball c R`, the family
+splits on the whole disc {lean}`ball 0 R'` into {lean}`d` linear factors $`X - u_i(\zeta)` with
+analytic roots $`u_i`, pairwise distinct for $`\zeta \ne 0`. For families with a constant number of
+distinct roots off the centre, continuous root functions with multiplicities are given by
+{name (scope := "TauCeti.Analysis.Polynomial.Puiseux.PowerSubstitution")}`TauCeti.Polynomial.exists_continuousOn_roots_add_pow_eq_sum_nsmul`.
+-/
 theorem exists_analyticOnNhd_prod_X_sub_C_add_pow {F : ℂ → ℂ[X]} {c : ℂ}
     (hF : ∀ i < d, AnalyticOnNhd ℂ (fun y ↦ (F y).coeff i) (ball c R))
     (hmonic : ∀ y ∈ ball c R, (F y).Monic) (hdeg : ∀ y ∈ ball c R, (F y).natDegree = d)

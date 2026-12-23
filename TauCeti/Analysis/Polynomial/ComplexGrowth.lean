@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # Real-part growth of a complex polynomial on large circles
 
@@ -15,8 +17,10 @@ A nonconstant complex polynomial attains a real part at least half the modulus o
 monomial on every sufficiently large circle. The radius is prescribed. This quantitative
 obstruction is used in finite-order Hadamard factorization.
 
-The proof is adapted from Matteo Cipollina's `ExpPoly/Growth.lean` in
+The proof is adapted from Matteo Cipollina's [ExpPoly/Growth.lean][Growth] in
 [PrimeNumberTheoremAnd](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e1ed50ef52b80922d0cf26293cdc74b84039b5d6/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.lean).
+
+[Growth]: https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e1ed50ef52b80922d0cf26293cdc74b84039b5d6/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.lean
 -/
 
 public section

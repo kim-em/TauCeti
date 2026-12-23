@@ -8,15 +8,17 @@ module
 public import TauCeti.Analysis.PositiveDefinite.AddGroup
 import Mathlib.Topology.Connected.Clopen
 
+set_option doc.verso true
+
 /-!
 # Constant limits of positive-definite functions
 
 On a connected group, pointwise convergence to a constant near the origin propagates to the
 whole group. In particular, to prove that characteristic functions of increments tend to
-`1`, it suffices to work near zero, where a limiting characteristic function cannot vanish.
+$`1`, it suffices to work near zero, where a limiting characteristic function cannot vanish.
 
 The estimate behind the argument is
-`TauCeti.IsPositiveDefiniteSub.norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub`.
+{name}`TauCeti.IsPositiveDefiniteSub.norm_sub_sq_le_two_mul_map_zero_re_mul_re_sub`.
 For its use with characteristic functions see K. Itô and M. Nisio, *On the convergence of
 sums of independent Banach space valued random variables*, Osaka J. Math. 5 (1968), p. 37.
 -/

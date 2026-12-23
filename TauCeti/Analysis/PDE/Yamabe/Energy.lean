@@ -8,56 +8,60 @@ module
 public import TauCeti.Analysis.PDE.Yamabe.TotalScalarCurvature
 public import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.WithMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of the conformal Laplacian
 
-On a Riemannian manifold `(M, g)` without boundary of dimension `n`, Green's first identity
-`∫ f Δu dV = -∫ ⟪grad f, grad u⟫ dV` turns the conformal Laplacian
-`L_g u = aₙ Δ⁺_g u + Scal_g u`, with `aₙ = 4 (n - 1) / (n - 2)` and `Δ⁺ = -Δ`, into its energy
-form:
+On a Riemannian manifold $`(M, g)` without boundary of dimension $`n`, Green's first identity
+$`\int f \Delta u \, dV = -\int \langle \operatorname{grad} f, \operatorname{grad} u \rangle \, dV`
+turns the conformal Laplacian $`L_g u = a_n \Delta^+_g u + \operatorname{Scal}_g u`, with
+$`a_n = 4 (n - 1) / (n - 2)` and $`\Delta^+ = -\Delta`, into its energy form:
 
-`∫ f L_g u dV_g = ∫ (aₙ ⟪grad f, grad u⟫ + Scal_g f u) dV_g`
+$`\int f L_g u \, dV_g = \int (a_n \langle \operatorname{grad} f, \operatorname{grad} u \rangle + \operatorname{Scal}_g f u) \, dV_g`
 
-for a compactly supported `C¹` function `f` and a `C²` function `u`. The right-hand side is
-symmetric in `f` and `u`, so `L_g` is formally self-adjoint, and for `f = u` it is the energy
+for a compactly supported $`C^1` function $`f` and a $`C^2` function $`u`. The right-hand side is
+symmetric in $`f` and $`u`, so $`L_g` is formally self-adjoint, and for $`f = u` it is the energy
 
-`∫ u L_g u dV_g = ∫ (aₙ |grad u|² + Scal_g u²) dV_g`,
+$`\int u L_g u \, dV_g = \int (a_n |\operatorname{grad} u|^2 + \operatorname{Scal}_g u^2) \, dV_g`,
 
-the numerator of the Yamabe quotient `Q_g(u)`. On a closed manifold every function has compact
-support, so these identities hold for all `C²` functions.
+the numerator of the Yamabe quotient $`Q_g(u)`. On a closed manifold every function has compact
+support, so these identities hold for all $`C^2` functions.
 
-Combined with the conformal covariance `L_ĝ v = u ^ (-(n + 2) / (n - 2)) L_g (u v)` of the
+Combined with the conformal covariance $`L_{\hat g} v = u^{-(n + 2) / (n - 2)} L_g (u v)` of the
 conformal Laplacian, whose integrated form is
-`TauCeti.Yamabe.integral_mul_conformalLaplacian_rescale`, the energy identity shows that the
-energy is conformally invariant: for `ĝ = u ^ (4 / (n - 2)) g` with `u` positive and every
-compactly supported `C²` function `v`,
+{name}`TauCeti.Yamabe.integral_mul_conformalLaplacian_rescale`, the energy identity shows that the
+energy is conformally invariant: for $`\hat g = u^{4 / (n - 2)} g` with $`u` positive and every
+compactly supported $`C^2` function $`v`,
 
-`∫ (aₙ |grad_ĝ v|² + Scal_ĝ v²) dV_ĝ = ∫ (aₙ |grad_g (u v)|² + Scal_g (u v)²) dV_g`.
+$`\int (a_n |\operatorname{grad}_{\hat g} v|^2 + \operatorname{Scal}_{\hat g} v^2) \, dV_{\hat g} = \int (a_n |\operatorname{grad}_g (u v)|^2 + \operatorname{Scal}_g (u v)^2) \, dV_g`.
 
-Together with the invariance `∫ |v| ^ pₙ dV_ĝ = ∫ |u v| ^ pₙ dV_g` of the denominator
-(`TauCeti.WithMetric.integral_abs_rpow_rescale_rpow`), this is the invariance
-`Q_ĝ(v) = Q_g(u v)` of the Yamabe quotient on compactly supported `C²` functions.
+Together with the invariance $`\int |v|^{p_n} \, dV_{\hat g} = \int |u v|^{p_n} \, dV_g` of the
+denominator ({name}`TauCeti.WithMetric.integral_abs_rpow_rescale_rpow`), this is the invariance
+$`Q_{\hat g}(v) = Q_g(u v)` of the Yamabe quotient on compactly supported $`C^2` functions.
 
-As in `TauCeti.Yamabe.integral_mul_conformalLaplacian_rescale`, the conformal invariance compares
-the volumes of the metric-indexed copies `TauCeti.WithMetric g` and `TauCeti.WithMetric ĝ` of `M`,
-while the gradient and scalar curvature of each metric are taken with that metric installed as the
-`RiemannianBundle` instance of `M`. The volume of a copy is transported to `M` by
-`TauCeti.WithMetric.integral_comp_ofWithMetric`.
+As in {name}`TauCeti.Yamabe.integral_mul_conformalLaplacian_rescale`, the conformal invariance
+compares the volumes of the metric-indexed copies {name}`TauCeti.WithMetric` applied to $`g` and
+{name}`TauCeti.WithMetric` applied to ĝ of $`M`, while the gradient and scalar curvature of each
+metric are taken with that metric installed as the
+{name (full := Bundle.RiemannianBundle)}`RiemannianBundle` instance of $`M`. The volume of a copy is
+transported to $`M` by {name}`TauCeti.WithMetric.integral_comp_ofWithMetric`.
 
 ## Main results
 
-* `TauCeti.Yamabe.integral_mul_conformalLaplacian`:
-  `∫ f L_g u dV = ∫ (aₙ ⟪grad f, grad u⟫ + Scal_g f u) dV`.
-* `TauCeti.Yamabe.integral_mul_conformalLaplacian_right_eq_left`: the formal self-adjointness
-  `∫ f L_g u dV = ∫ (L_g f) u dV`.
-* `TauCeti.Yamabe.integral_mul_conformalLaplacian_self`: the energy identity
-  `∫ u L_g u dV = ∫ (aₙ |grad u|² + Scal_g u²) dV`.
-* `TauCeti.Yamabe.integral_energy_rescale`: the conformal invariance of the energy.
+* {forward}`TauCeti.Yamabe.integral_mul_conformalLaplacian`:
+  $`\int f L_g u \, dV = \int (a_n \langle \operatorname{grad} f, \operatorname{grad} u \rangle + \operatorname{Scal}_g f u) \, dV`.
+* {forward}`TauCeti.Yamabe.integral_mul_conformalLaplacian_right_eq_left`: the formal
+  self-adjointness $`\int f L_g u \, dV = \int (L_g f) u \, dV`.
+* {forward}`TauCeti.Yamabe.integral_mul_conformalLaplacian_self`: the energy identity
+  $`\int u L_g u \, dV = \int (a_n |\operatorname{grad} u|^2 + \operatorname{Scal}_g u^2) \, dV`.
+* {forward}`TauCeti.Yamabe.integral_energy_rescale`: the conformal invariance of the energy.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2 (the
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2 (the
   energy form of the Yamabe functional and its conformal invariance).
 -/
 
@@ -80,7 +84,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- `Scal_g f u` is integrable for a compactly supported continuous `f` and a continuous `u`. -/
+/-- $`\operatorname{Scal}_g f u` is integrable for a compactly supported continuous {lean}`f` and a
+continuous {lean}`u`. -/
 private theorem integrable_scalarCurvature_mul {f u : M → ℝ} (hf : Continuous f)
     (hfc : HasCompactSupport f) (hu : Continuous u) :
     Integrable (fun x ↦ (CovariantDerivative.leviCivitaConnection I M).scalarCurvature x *
@@ -88,8 +93,8 @@ private theorem integrable_scalarCurvature_mul {f u : M → ℝ} (hf : Continuou
   ((CovariantDerivative.leviCivitaConnection I M).continuous_scalarCurvature.mul
     (hf.mul hu)).integrable_of_hasCompactSupport hfc.mul_right.mul_left
 
-/-- Splitting `∫ f L_g u dV` into its zeroth-order and Laplacian parts:
-`∫ f L_g u dV = ∫ Scal_g f u dV - aₙ ∫ f Δu dV`. -/
+/-- Splitting $`\int f L_g u \, dV` into its zeroth-order and Laplacian parts:
+$`\int f L_g u \, dV = \int \operatorname{Scal}_g f u \, dV - a_n \int f \Delta u \, dV`. -/
 private theorem integral_mul_conformalLaplacian_eq_sub {f u : M → ℝ} (hf : Continuous f)
     (hfc : HasCompactSupport f) (hu : ContMDiff I 𝓘(ℝ) 2 u) :
     ∫ x, f x * conformalLaplacian I u x ∂riemannianVolume I M =
@@ -108,10 +113,10 @@ private theorem integral_mul_conformalLaplacian_eq_sub {f u : M → ℝ} (hf : C
 
 variable [I.Boundaryless]
 
-/-- **Integration by parts for the conformal Laplacian** on a manifold without boundary: for a
-compactly supported `C¹` function `f` and a `C²` function `u`,
-`∫ f L_g u dV = ∫ (aₙ ⟪grad f, grad u⟫ + Scal_g f u) dV`, where `L_g` is the conformal Laplacian
-and `aₙ = 4 (n - 1) / (n - 2)`. -/
+/-- *Integration by parts for the conformal Laplacian* on a manifold without boundary: for a
+compactly supported $`C^1` function {lean}`f` and a $`C^2` function {lean}`u`,
+$`\int f L_g u \, dV = \int (a_n \langle \operatorname{grad} f, \operatorname{grad} u \rangle + \operatorname{Scal}_g f u) \, dV`,
+where $`L_g` is the conformal Laplacian and $`a_n = 4 (n - 1) / (n - 2)`. -/
 theorem integral_mul_conformalLaplacian {f u : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 1 f)
     (hfc : HasCompactSupport f) (hu : ContMDiff I 𝓘(ℝ) 2 u) :
     ∫ x, f x * conformalLaplacian I u x ∂riemannianVolume I M =
@@ -136,8 +141,9 @@ theorem integral_mul_conformalLaplacian {f u : M → ℝ} (hf : ContMDiff I 𝓘
       hu.continuous), integral_const_mul, integral_mul_laplaceBeltrami hf hfc hu]
   ring
 
-/-- **The conformal Laplacian is formally self-adjoint** on a manifold without boundary: for a
-compactly supported `C²` function `f` and a `C²` function `u`, `∫ f L_g u dV = ∫ (L_g f) u dV`. -/
+/-- *The conformal Laplacian is formally self-adjoint* on a manifold without boundary: for a
+compactly supported $`C^2` function {lean}`f` and a $`C^2` function {lean}`u`,
+$`\int f L_g u \, dV = \int (L_g f) u \, dV`. -/
 theorem integral_mul_conformalLaplacian_right_eq_left {f u : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hfc : HasCompactSupport f) (hu : ContMDiff I 𝓘(ℝ) 2 u) :
     ∫ x, f x * conformalLaplacian I u x ∂riemannianVolume I M =
@@ -156,8 +162,9 @@ theorem integral_mul_conformalLaplacian_right_eq_left {f u : M → ℝ} (hf : Co
     integral_sub (integrable_scalarCurvature_mul hf.continuous hfc hu.continuous)
       (hΔf.const_mul _), integral_const_mul, integral_mul_laplaceBeltrami_right_eq_left hf hfc hu]
 
-/-- **The energy identity for the conformal Laplacian** on a manifold without boundary: for a
-compactly supported `C²` function `u`, `∫ u L_g u dV = ∫ (aₙ |grad u|² + Scal_g u²) dV`. -/
+/-- *The energy identity for the conformal Laplacian* on a manifold without boundary: for a
+compactly supported $`C^2` function {lean}`u`,
+$`\int u L_g u \, dV = \int (a_n |\operatorname{grad} u|^2 + \operatorname{Scal}_g u^2) \, dV`. -/
 theorem integral_mul_conformalLaplacian_self {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 2 u)
     (huc : HasCompactSupport u) :
     ∫ x, u x * conformalLaplacian I u x ∂riemannianVolume I M =
@@ -176,8 +183,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M]
   [IsManifold I ∞ M]
 
-/-- The energy identity for a smooth metric `g`, integrated against the volume of the
-metric-indexed copy `WithMetric g`. -/
+/-- The energy identity for a smooth metric {lean}`g`, integrated against the volume of the
+metric-indexed copy {lean}`WithMetric g`. -/
 private theorem integral_energy_withMetric
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {w : M → ℝ}
     (hw : ContMDiff I 𝓘(ℝ) 2 w) (hwc : HasCompactSupport w) :
@@ -202,11 +209,11 @@ private theorem integral_energy_withMetric
   rw [integral_mul_conformalLaplacian_self hw hwc]
   simp only [g.scalarCurvature_def]
 
-/-- **Conformal invariance of the Yamabe energy.** In dimension `n ≠ 2`, let `u` be a positive
-function such that `ĝ = u ^ (4 / (n - 2)) g` is a smooth metric on a manifold without boundary.
-Then for every compactly supported `C²` function `v`,
-`∫ (aₙ |grad_ĝ v|² + Scal_ĝ v²) dV_ĝ = ∫ (aₙ |grad_g (u v)|² + Scal_g (u v)²) dV_g`,
-where `aₙ = 4 (n - 1) / (n - 2)`. -/
+/-- *Conformal invariance of the Yamabe energy.* In dimension $`n \ne 2`, let {lean}`u` be a
+positive function such that $`\hat g = u^{4 / (n - 2)} g` is a smooth metric on a manifold without
+boundary. Then for every compactly supported $`C^2` function {lean}`v`,
+$`\int (a_n |\operatorname{grad}_{\hat g} v|^2 + \operatorname{Scal}_{\hat g} v^2) \, dV_{\hat g} = \int (a_n |\operatorname{grad}_g (u v)|^2 + \operatorname{Scal}_g (u v)^2) \, dV_g`,
+where $`a_n = 4 (n - 1) / (n - 2)`. -/
 theorem integral_energy_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)

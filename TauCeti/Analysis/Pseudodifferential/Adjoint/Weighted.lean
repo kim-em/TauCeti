@@ -9,100 +9,108 @@ public import TauCeti.Analysis.Pseudodifferential.Adjoint.Classical
 public import TauCeti.Analysis.Pseudodifferential.Adjoint.Continuity
 public import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints for weighted inner products
 
-On sections of a vector bundle over a chart, written in a local frame, the `L²` inner product is
-not the flat one: a fibre metric `h(x)` and a density `ρ(x) dx` give the pairing
-`∫ ⟪u(x), ρ(x) h(x) v(x)⟫ dx`. This file computes formal adjoints of quantizations for such
-pairings. A *weight* on `V`-valued functions is a smooth family `g(x)` of operators on `V`, and
-the weighted pairing is `∫ ⟪u(x), g(x) v(x)⟫ dx`; for a metric and a density, `g = ρ h`.
+On sections of a vector bundle over a chart, written in a local frame, the $`L^2` inner product is
+not the flat one: a fibre metric $`h(x)` and a density $`\rho(x) dx` give the pairing
+$`\int \langle u(x), \rho(x) h(x) v(x) \rangle \, dx`. This file computes formal adjoints of
+quantizations for such pairings. A _weight_ on $`V`-valued functions is a smooth family $`g(x)` of
+operators on $`V`, and the weighted pairing is $`\int \langle u(x), g(x) v(x) \rangle \, dx`; for a
+metric and a density, $`g = \rho h`.
 
-Let `a` be a symbol of order `m` with compact spatial support, with values in operators between
-complex Hilbert spaces `V` and `W`, and let `g` and `k` be smooth weights on `V` and `W`, with
-`g(x)` invertible for every `x`. The **weighted adjoint symbol**
+Let $`a` be a symbol of order $`m` with compact spatial support, with values in operators between
+complex Hilbert spaces $`V` and $`W`, and let $`g` and $`k` be smooth weights on $`V` and $`W`, with
+$`g(x)` invertible for every $`x`. The *weighted adjoint symbol*
 
-`a^♯ = g⁻¹ (k† a)*`  (`TauCeti.Symbol.weightedAdjoint`),
+$`a^\sharp = g^{-1} (k^\dagger a)^*`  ({forward}`TauCeti.Symbol.weightedAdjoint`),
 
-where `(k† a)(x, ξ) = k(x)† a(x, ξ)` and `*` is the adjoint symbol `TauCeti.Symbol.adjoint`, is a
-symbol of order `m`, and its quantization is the formal adjoint of the quantization of `a` for the
-two weighted pairings:
+where $`(k^\dagger a)(x, \xi) = k(x)^\dagger a(x, \xi)` and $`{}^*` is the adjoint symbol
+{name}`TauCeti.Symbol.adjoint`, is a symbol of order $`m`, and its quantization is the formal
+adjoint of the quantization of $`a` for the two weighted pairings:
 
-`∫ ⟪Op(a) u, k v⟫ = ∫ ⟪u, g Op(a^♯) v⟫`
+$`\int \langle \operatorname{Op}(a) u, k v \rangle = \int \langle u, g \operatorname{Op}(a^\sharp) v \rangle`
 
-(`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_weightedAdjoint`). For the trivial weights it
-is the adjoint symbol (`TauCeti.Symbol.weightedAdjoint_id`).
+({forward}`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_weightedAdjoint`). For the trivial
+weights it is the adjoint symbol ({forward}`TauCeti.Symbol.weightedAdjoint_id`).
 
-The adjoint expansion of `k† a` gives the **weighted adjoint expansion** with actual remainders:
-for every `N`,
+The adjoint expansion of $`k^\dagger a` gives the *weighted adjoint expansion* with actual
+remainders: for every $`N`,
 
-`a^♯ = ∑_{j < N} g⁻¹ ((-i)^j / j!) ∑_{|w| = j} (∂_x^w ∂_ξ^w (k† a))† + g⁻¹ R_N`
+$`a^\sharp = \sum_{j < N} g^{-1} \frac{(-i)^j}{j!} \sum_{|w| = j} (\partial_x^w \partial_\xi^w (k^\dagger a))^\dagger + g^{-1} R_N`
 
-with `R_N` of order `m - N`
-(`TauCeti.Symbol.weightedAdjoint_eq_sum_weightedAdjointTerm_add_weightedAdjointRemainder`). The
-leading term is the pointwise adjoint of `a(x, ξ)` for the two weights, `g(x)⁻¹ a(x, ξ)† k(x)`
-(`TauCeti.Symbol.coefficient_weightedAdjointTerm_zero`). The next term contains the derivatives of
-the weight `k`:
+with $`R_N` of order $`m - N`
+({forward}`TauCeti.Symbol.weightedAdjoint_eq_sum_weightedAdjointTerm_add_weightedAdjointRemainder`).
+The leading term is the pointwise adjoint of $`a(x, \xi)` for the two weights,
+$`g(x)^{-1} a(x, \xi)^\dagger k(x)`
+({forward}`TauCeti.Symbol.coefficient_weightedAdjointTerm_zero`). The next term contains the
+derivatives of the weight $`k`:
 
-`-i ∑ⱼ g(x)⁻¹ ((∂_{xⱼ} ∂_{ξⱼ} a)(x, ξ)† k(x) + (∂_{ξⱼ} a)(x, ξ)† ∂ⱼ k(x))`
+$`-i \sum_j g(x)^{-1} \left((\partial_{x_j} \partial_{\xi_j} a)(x, \xi)^\dagger k(x) + (\partial_{\xi_j} a)(x, \xi)^\dagger \partial_j k(x)\right)`
 
-(`TauCeti.Symbol.coefficient_weightedAdjointTerm_one`), so with a density `ρ` that is not constant
-the weighted adjoint can differ from the flat one already at order `m - 1`, through the term
-`(∂_{ξⱼ} a)† ∂ⱼ k`.
+({forward}`TauCeti.Symbol.coefficient_weightedAdjointTerm_one`), so with a density $`\rho` that is
+not constant the weighted adjoint can differ from the flat one already at order $`m - 1`, through
+the term $`(\partial_{\xi_j} a)^\dagger \partial_j k`.
 
-The terms of the expansion are local in the position: at `x` they only depend on `a` near `x`
-(`TauCeti.Symbol.coefficient_weightedAdjointTerm_congr_of_eventually`). So the terms make sense
-for a symbol `a` without compact spatial support, and an asymptotic sum
-`c ∼ ∑ⱼ weightedAdjointTerm a j` describes the weighted adjoint of `a` locally: if `p` has compact
-spatial support and agrees with `a` near the support of a smooth function `θ`, then
-`θ (p^♯ - c)` is smoothing
-(`TauCeti.Symbol.isSmoothing_smulLeft_weightedAdjoint_sub_of_isAsymptoticSum`). This is how full
-symbols of formal adjoints are computed in charts.
+The terms of the expansion are local in the position: at $`x` they only depend on $`a` near $`x`
+({forward}`TauCeti.Symbol.coefficient_weightedAdjointTerm_congr_of_eventually`). So the terms make
+sense for a symbol $`a` without compact spatial support, and an asymptotic sum
+$`c \sim \sum_j \operatorname{weightedAdjointTerm}(a, j)` describes the weighted adjoint of $`a`
+locally: if $`p` has compact spatial support and agrees with $`a` near the support of a smooth
+function $`\theta`, then $`\theta (p^\sharp - c)` is smoothing
+({forward}`TauCeti.Symbol.isSmoothing_smulLeft_weightedAdjoint_sub_of_isAsymptoticSum`). This is how
+full symbols of formal adjoints are computed in charts.
 
 For fixed weights, the weighted adjoint symbol, the terms and the remainders of its expansion are
-additive and conjugate-linear in `a`. The remainders satisfy the continuity estimates of the
-unweighted expansion: for compact sets `K` and `L`, each seminorm `p_{L,α,β}` of the remainder
-`R_N^♯(a)` after `N` terms, in the class of order `m - N`, is at most a constant times finitely
-many seminorms of `a` on `K`, for all `a` vanishing at positions outside `K`
-(`TauCeti.Symbol.exists_seminorm_weightedAdjointRemainder_le`). The constant depends on the
-weights. So a continuous family of symbols vanishing outside one compact set has continuous
-families of weighted adjoint symbols and of remainders, the latter in the class of order `m - N`
-(`Continuous.symbol_weightedAdjoint`, `Continuous.symbol_weightedAdjointRemainder`).
+additive and conjugate-linear in $`a`. The remainders satisfy the continuity estimates of the
+unweighted expansion: for compact sets $`K` and $`L`, each seminorm $`p_{L,\alpha,\beta}` of the
+remainder $`R_N^\sharp(a)` after $`N` terms, in the class of order $`m - N`, is at most a constant
+times finitely many seminorms of $`a` on $`K`, for all $`a` vanishing at positions outside $`K`
+({forward}`TauCeti.Symbol.exists_seminorm_weightedAdjointRemainder_le`). The constant depends on the
+weights. So a continuous family of symbols vanishing outside one compact set has continuous families
+of weighted adjoint symbols and of remainders, the latter in the class of order $`m - N`
+({forward}`Continuous.symbol_weightedAdjoint`,
+{forward}`Continuous.symbol_weightedAdjointRemainder`).
 
-For a classical symbol `a` the weighted adjoint symbol is classical, with principal symbol
-`g(x)⁻¹ a_m(x, ξ)† k(x)`, and it is elliptic exactly when `a` is, if `k(x)` is invertible.
+For a classical symbol $`a` the weighted adjoint symbol is classical, with principal symbol
+$`g(x)^{-1} a_m(x, \xi)^\dagger k(x)`, and it is elliptic exactly when $`a` is, if $`k(x)` is
+invertible.
 
 ## Main declarations
 
-* `TauCeti.Symbol.weightedAdjoint`: the weighted adjoint symbol `a^♯`.
-* `TauCeti.Symbol.integral_inner_quantizeSchwartzValue_weightedAdjoint`: its quantization is the
-  formal adjoint of `Op(a)` for the weighted pairings.
-* `TauCeti.Symbol.weightedAdjoint_id`: for the trivial weights it is the adjoint symbol.
-* `TauCeti.Symbol.weightedAdjointTerm` and `TauCeti.Symbol.weightedAdjointRemainder`: the terms of
-  order `m - j` and the remainders of order `m - N` of its expansion, with
-  `TauCeti.Symbol.weightedAdjoint_eq_sum_weightedAdjointTerm_add_weightedAdjointRemainder` and
-  `TauCeti.Symbol.isAsymptoticSum_weightedAdjoint`.
-* `TauCeti.Symbol.coefficient_weightedAdjointTerm_zero`,
-  `TauCeti.Symbol.coefficient_weightedAdjointTerm_one`: the first two terms.
-* `TauCeti.Symbol.coefficient_weightedAdjointTerm_congr_of_eventually`,
-  `TauCeti.Symbol.isSmoothing_smulLeft_weightedAdjoint_sub_of_isAsymptoticSum`: locality of the
-  expansion.
-* `TauCeti.Symbol.weightedAdjoint_add`, `TauCeti.Symbol.weightedAdjoint_smul` and their analogues
-  for the terms and remainders: additivity and conjugate-linearity in the symbol.
-* `TauCeti.Symbol.exists_seminorm_weightedAdjointRemainder_le`,
-  `TauCeti.Symbol.exists_seminorm_weightedAdjoint_le`: the seminorm estimates of the remainders and
-  of the weighted adjoint symbol.
-* `Continuous.symbol_weightedAdjoint`, `Continuous.symbol_weightedAdjointRemainder`: continuity in
-  the symbol.
-* `TauCeti.ClassicalSymbol.weightedAdjoint`: the weighted adjoint of a classical symbol, with
-  `TauCeti.ClassicalSymbol.coefficient_principal_weightedAdjoint` and
-  `TauCeti.ClassicalSymbol.isElliptic_weightedAdjoint_iff`.
+* {forward}`TauCeti.Symbol.weightedAdjoint`: the weighted adjoint symbol $`a^\sharp`.
+* {forward}`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_weightedAdjoint`: its quantization
+  is the formal adjoint of $`\operatorname{Op}(a)` for the weighted pairings.
+* {forward}`TauCeti.Symbol.weightedAdjoint_id`: for the trivial weights it is the adjoint symbol.
+* {forward}`TauCeti.Symbol.weightedAdjointTerm` and
+  {forward}`TauCeti.Symbol.weightedAdjointRemainder`: the terms of order $`m - j` and the remainders
+  of order $`m - N` of its expansion, with
+  {forward}`TauCeti.Symbol.weightedAdjoint_eq_sum_weightedAdjointTerm_add_weightedAdjointRemainder`
+  and {forward}`TauCeti.Symbol.isAsymptoticSum_weightedAdjoint`.
+* {forward}`TauCeti.Symbol.coefficient_weightedAdjointTerm_zero`,
+  {forward}`TauCeti.Symbol.coefficient_weightedAdjointTerm_one`: the first two terms.
+* {forward}`TauCeti.Symbol.coefficient_weightedAdjointTerm_congr_of_eventually`,
+  {forward}`TauCeti.Symbol.isSmoothing_smulLeft_weightedAdjoint_sub_of_isAsymptoticSum`: locality of
+  the expansion.
+* {forward}`TauCeti.Symbol.weightedAdjoint_add`, {forward}`TauCeti.Symbol.weightedAdjoint_smul` and
+  their analogues for the terms and remainders: additivity and conjugate-linearity in the symbol.
+* {forward}`TauCeti.Symbol.exists_seminorm_weightedAdjointRemainder_le`,
+  {forward}`TauCeti.Symbol.exists_seminorm_weightedAdjoint_le`: the seminorm estimates of the
+  remainders and of the weighted adjoint symbol.
+* {forward}`Continuous.symbol_weightedAdjoint`,
+  {forward}`Continuous.symbol_weightedAdjointRemainder`: continuity in the symbol.
+* {forward}`TauCeti.ClassicalSymbol.weightedAdjoint`: the weighted adjoint of a classical symbol,
+  with {forward}`TauCeti.ClassicalSymbol.coefficient_principal_weightedAdjoint` and
+  {forward}`TauCeti.ClassicalSymbol.isElliptic_weightedAdjoint_iff`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7.
 -/
 
 public section
@@ -124,8 +132,8 @@ variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [InnerProductS
 open ContinuousLinearMap (adjointRealCLM adjointRealCLM_apply)
 
 omit [CompleteSpace V] in
-/-- The symbol `(x, ξ) ↦ k(x)† a(x, ξ)`, the composition of `a` with the pointwise adjoint of the
-weight `k`, of order `m`. -/
+/-- The symbol $`(x, \xi) \mapsto k(x)^\dagger a(x, \xi)`, the composition of {lean}`a` with the
+pointwise adjoint of the weight {lean}`k`, of order {lean}`m`. -/
 private def weightComp (hk : ContDiff ℝ ∞ k) (a : Symbol n V W m) : Symbol n V W (0 + m) :=
   (ofSpatial _ hk.clm_adjoint).comp a
 
@@ -141,7 +149,7 @@ private theorem HasCompactSpatialSupport.weightComp {a : Symbol n V W m}
     (weightComp hk a).HasCompactSpatialSupport :=
   ha.comp_left _
 
-/-- The symbol of multiplication by the pointwise inverse `g(x)⁻¹` of an invertible weight. -/
+/-- The symbol of multiplication by the pointwise inverse $`g(x)^{-1}` of an invertible weight. -/
 private def inverseWeight (hg : ContDiff ℝ ∞ g) (hgi : ∀ x, (g x).IsInvertible) :
     Symbol n V V 0 :=
   ofSpatial (fun x ↦ (g x).inverse) (hg.clm_inverse hgi)
@@ -153,27 +161,30 @@ section WeightedAdjoint
 variable (a : Symbol n V W m) (ha : a.HasCompactSpatialSupport) (hg : ContDiff ℝ ∞ g)
   (hgi : ∀ x, (g x).IsInvertible) (hk : ContDiff ℝ ∞ k)
 
-/-- **The weighted adjoint symbol.** For a symbol `a` of order `m` with compact spatial support and
-smooth weights `g` on `V` and `k` on `W`, with `g(x)` invertible, the symbol
-`a^♯ = g⁻¹ (k† a)*` of order `m`, where `(k† a)(x, ξ) = k(x)† a(x, ξ)` and `*` is the adjoint
-symbol. Its quantization is the formal adjoint of the quantization of `a` for the pairings
-`∫ ⟪u, g v⟫` and `∫ ⟪w, k z⟫`
-(`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_weightedAdjoint`). -/
+/-- *The weighted adjoint symbol.* For a symbol {lean}`a` of order {lean}`m` with compact spatial
+support and smooth weights {lean}`g` on {lean}`V` and {lean}`k` on {lean}`W`, with $`g(x)`
+invertible, the symbol $`a^\sharp = g^{-1} (k^\dagger a)^*` of order {lean}`m`, where
+$`(k^\dagger a)(x, \xi) = k(x)^\dagger a(x, \xi)` and $`{}^*` is the adjoint symbol. Its
+quantization is the formal adjoint of the quantization of {lean}`a` for the pairings
+$`\int \langle u, g v \rangle` and $`\int \langle w, k z \rangle`
+({forward}`TauCeti.Symbol.integral_inner_quantizeSchwartzValue_weightedAdjoint`). -/
 def weightedAdjoint : Symbol n W V m :=
   inclusion (by simp) ((inverseWeight hg hgi).comp (adjoint (weightComp hk a) (ha.weightComp hk)))
 
-/-- The weighted adjoint symbol is `g(y)⁻¹` times the adjoint symbol of `k† a`:
-`a^♯(y, ξ) = g(y)⁻¹ (∫ exp(2πi ⟪θ, y⟫) (k† a)^(θ, ξ - 2πθ) dθ)†`, where `(k† a)^(θ, ξ)` is the
-Fourier transform of the position slice `x ↦ k(x)† a(x, ξ)` at `θ`. -/
+/-- The weighted adjoint symbol is $`g(y)^{-1}` times the adjoint symbol of $`k^\dagger a`:
+$`a^\sharp(y, \xi) = g(y)^{-1} \left(\int \exp(2\pi i \langle \theta, y \rangle) \widehat{(k^\dagger a)}(\theta, \xi - 2\pi\theta) \, d\theta\right)^\dagger`,
+where $`\widehat{(k^\dagger a)}(\theta, \xi)` is the Fourier transform of the position slice
+$`x \mapsto k(x)^\dagger a(x, \xi)` at $`\theta`. -/
 theorem coefficient_weightedAdjoint (y ξ : CoordinateSpace n) :
     (weightedAdjoint a ha hg hgi hk).coefficient (y, ξ) = (g y).inverse ∘L
       ContinuousLinearMap.adjoint (∫ θ, (𝐞 ⟪θ, y⟫ : ℂ) • 𝓕 (fun x ↦
         ContinuousLinearMap.adjoint (k x) ∘L a.coefficient (x, ξ - (2 * π) • θ)) θ) := by
   simp [weightedAdjoint, inverseWeight, coefficient_adjoint, weightComp]
 
-/-- **The weighted adjoint identity.** The quantization of the weighted adjoint symbol `a^♯` is
-the formal adjoint of the quantization of `a` for the weighted pairings:
-`∫ ⟪Op(a) u, k v⟫ = ∫ ⟪u, g Op(a^♯) v⟫` for all Schwartz functions `u` and `v`. -/
+/-- *The weighted adjoint identity.* The quantization of the weighted adjoint symbol $`a^\sharp` is
+the formal adjoint of the quantization of {lean}`a` for the weighted pairings:
+$`\int \langle \operatorname{Op}(a) u, k v \rangle = \int \langle u, g \operatorname{Op}(a^\sharp) v \rangle`
+for all Schwartz functions {lean}`u` and {lean}`v`. -/
 theorem integral_inner_quantizeSchwartzValue_weightedAdjoint (u : 𝓢(CoordinateSpace n, V))
     (v : 𝓢(CoordinateSpace n, W)) :
     ∫ x, inner ℂ (quantizeSchwartzValue a.coefficient u x) (k x (v x)) =
@@ -190,7 +201,7 @@ theorem integral_inner_quantizeSchwartzValue_weightedAdjoint (u : 𝓢(Coordinat
   simp_rw [hl, hr]
   exact integral_inner_quantizeSchwartzValue_adjoint _ _ u v
 
-/-- For the trivial weights `g = 1` and `k = 1` the weighted adjoint symbol is the adjoint
+/-- For the trivial weights $`g = 1` and $`k = 1` the weighted adjoint symbol is the adjoint
 symbol. -/
 theorem weightedAdjoint_id :
     weightedAdjoint (g := fun _ ↦ ContinuousLinearMap.id ℂ V)
@@ -212,15 +223,16 @@ section Expansion
 variable (a : Symbol n V W m) (hg : ContDiff ℝ ∞ g) (hgi : ∀ x, (g x).IsInvertible)
   (hk : ContDiff ℝ ∞ k)
 
-/-- The term of order `m - j` of the weighted adjoint expansion:
-`g⁻¹ ((-i)^j / j!) ∑_{|w| = j} (∂_x^w ∂_ξ^w (k† a))†`, the term `TauCeti.Symbol.adjointTerm` of
-the adjoint expansion of `k† a`, multiplied on the left by `g⁻¹`. -/
+/-- The term of order $`m - j` of the weighted adjoint expansion:
+$`g^{-1} \frac{(-i)^j}{j!} \sum_{|w| = j} (\partial_x^w \partial_\xi^w (k^\dagger a))^\dagger`, the
+term {name}`TauCeti.Symbol.adjointTerm` of the adjoint expansion of $`k^\dagger a`, multiplied on
+the left by $`g^{-1}`. -/
 def weightedAdjointTerm (j : ℕ) : Symbol n W V (m - j) :=
   inclusion (by simp) ((inverseWeight hg hgi).comp ((weightComp hk a).adjointTerm j))
 
-/-- **The terms of the weighted adjoint expansion** are
-`g(x)⁻¹ ((-i)^j / j!) ∑_{|w| = j} (∂_x^w ∂_ξ^w (k† a))(x, ξ)†`, the sum running over the words `w`
-of coordinate indices of length `j`. -/
+/-- *The terms of the weighted adjoint expansion* are
+$`g(x)^{-1} \frac{(-i)^j}{j!} \sum_{|w| = j} (\partial_x^w \partial_\xi^w (k^\dagger a))(x, \xi)^\dagger`,
+the sum running over the words $`w` of coordinate indices of length {lean}`j`. -/
 theorem coefficient_weightedAdjointTerm (j : ℕ) (x ξ : CoordinateSpace n) :
     (weightedAdjointTerm a hg hgi hk j).coefficient (x, ξ) = (g x).inverse ∘L
       (((-Complex.I) ^ j / j.factorial) • ∑ w : Fin j → Fin n, ContinuousLinearMap.adjoint
@@ -229,17 +241,17 @@ theorem coefficient_weightedAdjointTerm (j : ℕ) (x ξ : CoordinateSpace n) :
   rw [weightedAdjointTerm, coefficient_inclusion, coefficient_comp, coefficient_adjointTerm,
     coefficient_weightComp, inverseWeight, coefficient_ofSpatial]
 
-/-- **The leading term of the weighted adjoint expansion** is the adjoint of `a(x, ξ)` for the
-two weights, `g(x)⁻¹ a(x, ξ)† k(x)`. -/
+/-- *The leading term of the weighted adjoint expansion* is the adjoint of $`a(x, \xi)` for the
+two weights, $`g(x)^{-1} a(x, \xi)^\dagger k(x)`. -/
 @[simp]
 theorem coefficient_weightedAdjointTerm_zero (p : CoordinateSpace n × CoordinateSpace n) :
     (weightedAdjointTerm a hg hgi hk 0).coefficient p =
       (g p.1).inverse ∘L ContinuousLinearMap.adjoint (a.coefficient p) ∘L k p.1 := by
   simp [weightedAdjointTerm, inverseWeight, weightComp, ContinuousLinearMap.adjoint_comp]
 
-/-- **The second term of the weighted adjoint expansion**, of order `m - 1`, is
-`-i ∑ⱼ g(x)⁻¹ ((∂_{xⱼ} ∂_{ξⱼ} a)(x, ξ)† k(x) + (∂_{ξⱼ} a)(x, ξ)† ∂ⱼ k(x))`. The derivatives of
-the weight `k` enter through the second summand. -/
+/-- *The second term of the weighted adjoint expansion*, of order $`m - 1`, is
+$`-i \sum_j g(x)^{-1} \left((\partial_{x_j} \partial_{\xi_j} a)(x, \xi)^\dagger k(x) + (\partial_{\xi_j} a)(x, \xi)^\dagger \partial_j k(x)\right)`.
+The derivatives of the weight {lean}`k` enter through the second summand. -/
 theorem coefficient_weightedAdjointTerm_one (x ξ : CoordinateSpace n) :
     (weightedAdjointTerm a hg hgi hk 1).coefficient (x, ξ) = -Complex.I • ∑ j,
       (g x).inverse ∘L
@@ -279,9 +291,10 @@ section Remainder
 variable (a : Symbol n V W m) (ha : a.HasCompactSpatialSupport) (hg : ContDiff ℝ ∞ g)
   (hgi : ∀ x, (g x).IsInvertible) (hk : ContDiff ℝ ∞ k)
 
-/-- The remainder `a^♯ - ∑_{j < N} weightedAdjointTerm a j` of the weighted adjoint expansion after
-`N` terms, a symbol of order `m - N`: the remainder `TauCeti.Symbol.adjointRemainder` of the adjoint
-expansion of `k† a`, multiplied on the left by `g⁻¹`. -/
+/-- The remainder $`a^\sharp - \sum_{j < N} \operatorname{weightedAdjointTerm}(a, j)` of the
+weighted adjoint expansion after {lean}`N` terms, a symbol of order $`m - N`: the remainder
+{name}`TauCeti.Symbol.adjointRemainder` of the adjoint expansion of $`k^\dagger a`, multiplied on
+the left by $`g^{-1}`. -/
 def weightedAdjointRemainder (N : ℕ) : Symbol n W V (m - N) :=
   inclusion (by simp)
     ((inverseWeight hg hgi).comp ((weightComp hk a).adjointRemainder (ha.weightComp hk) N))
@@ -295,9 +308,9 @@ theorem coefficient_weightedAdjointRemainder (N : ℕ) :
   simp [weightedAdjointRemainder, weightedAdjoint, weightedAdjointTerm,
     ContinuousLinearMap.comp_sub, ContinuousLinearMap.comp_finsetSum]
 
-/-- **The weighted adjoint expansion.** For every `N`,
-`a^♯ = ∑_{j < N} weightedAdjointTerm a j + weightedAdjointRemainder a N`, where the term of index
-`j` has order `m - j` and the remainder has order `m - N`. -/
+/-- *The weighted adjoint expansion.* For every {lean}`N`,
+$`a^\sharp = \sum_{j < N} \operatorname{weightedAdjointTerm}(a, j) + \operatorname{weightedAdjointRemainder}(a, N)`,
+where the term of index $`j` has order $`m - j` and the remainder has order $`m - N`. -/
 theorem weightedAdjoint_eq_sum_weightedAdjointTerm_add_weightedAdjointRemainder (N : ℕ) :
     weightedAdjoint a ha hg hgi hk =
       ∑ j ∈ range N, inclusion (sub_le_self _ (Nat.cast_nonneg j))
@@ -314,9 +327,10 @@ theorem weightedAdjoint_eq_sum_weightedAdjointTerm_add_weightedAdjointRemainder 
     coefficient_sum, coefficient_inclusion, coefficient_comp, Pi.add_apply, Finset.sum_apply, h,
     ContinuousLinearMap.comp_add, ContinuousLinearMap.comp_finsetSum]
 
-/-- The weighted adjoint symbol is an asymptotic sum `a^♯ ∼ ∑ⱼ weightedAdjointTerm a j` of the
-terms of its expansion, of orders `m - j`. In particular it is determined by the terms modulo
-smoothing symbols (`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). -/
+/-- The weighted adjoint symbol is an asymptotic sum
+$`a^\sharp \sim \sum_j \operatorname{weightedAdjointTerm}(a, j)` of the terms of its expansion, of
+orders $`m - j`. In particular it is determined by the terms modulo smoothing symbols
+({name}`TauCeti.Symbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`). -/
 theorem isAsymptoticSum_weightedAdjoint :
     IsAsymptoticSum (m := fun j : ℕ ↦ m - j) (inclusion (by simp) (weightedAdjoint a ha hg hgi hk))
       (weightedAdjointTerm a hg hgi hk) := by
@@ -333,8 +347,8 @@ section Locality
 
 variable (hg : ContDiff ℝ ∞ g) (hgi : ∀ x, (g x).IsInvertible) (hk : ContDiff ℝ ∞ k)
 
-/-- **The terms of the weighted adjoint expansion are local in the position:** at a position `x`,
-they only depend on the symbol at positions near `x`. -/
+/-- *The terms of the weighted adjoint expansion are local in the position:* at a position
+{lean}`x`, they only depend on the symbol at positions near {lean}`x`. -/
 theorem coefficient_weightedAdjointTerm_congr_of_eventually {a b : Symbol n V W m}
     {x : CoordinateSpace n}
     (h : ∀ᶠ y in nhds x, ∀ ξ, a.coefficient (y, ξ) = b.coefficient (y, ξ)) (j : ℕ)
@@ -347,12 +361,13 @@ theorem coefficient_weightedAdjointTerm_congr_of_eventually {a b : Symbol n V W 
       (b := fun q ↦ ContinuousLinearMap.adjoint (k q.1) ∘L b.coefficient q)
       (h.mono fun y hy η ↦ by simp only [hy η]) (List.ofFn w) (List.ofFn w) ξ)]
 
-/-- **The weighted adjoint expansion determines the weighted adjoint locally.** Let `a` be a symbol
-of order `m`, and `c ∼ ∑ⱼ weightedAdjointTerm a j` an asymptotic sum of the terms of its weighted
-adjoint expansion, which need not be the weighted adjoint of `a` since `a` need not have compact
-spatial support. If `p` has compact spatial support and agrees with `a` at all positions near the
-support of a smooth function `θ`, then `θ (p^♯ - c)` is smoothing: near the support of `θ`, the
-weighted adjoint of `p` is `c` up to a smoothing symbol. -/
+/-- *The weighted adjoint expansion determines the weighted adjoint locally.* Let {lean}`a` be a
+symbol of order {lean}`m`, and $`c \sim \sum_j \operatorname{weightedAdjointTerm}(a, j)` an
+asymptotic sum of the terms of its weighted adjoint expansion, which need not be the weighted
+adjoint of {lean}`a` since {lean}`a` need not have compact spatial support. If {lean}`p` has compact
+spatial support and agrees with {lean}`a` at all positions near the support of a smooth function
+{lean}`θ`, then $`\theta (p^\sharp - c)` is smoothing: near the support of {lean}`θ`, the weighted
+adjoint of {lean}`p` is {lean}`c` up to a smoothing symbol. -/
 theorem isSmoothing_smulLeft_weightedAdjoint_sub_of_isAsymptoticSum {a : Symbol n V W m}
     {c : Symbol n W V m}
     (hc : IsAsymptoticSum (m := fun j : ℕ ↦ m - j) (inclusion (by simp) c)
@@ -398,7 +413,7 @@ omit [CompleteSpace V] in
 private theorem weightComp_smul : weightComp hk (c • a) = c • weightComp hk a :=
   comp_smul c _ a
 
-/-- The weighted adjoint symbol is additive: `(a + b)^♯ = a^♯ + b^♯`. -/
+/-- The weighted adjoint symbol is additive: $`(a + b)^\sharp = a^\sharp + b^\sharp`. -/
 @[simp]
 theorem weightedAdjoint_add :
     weightedAdjoint (a + b) (ha.add hb) hg hgi hk =
@@ -411,7 +426,8 @@ theorem weightedAdjoint_add :
     exact weightComp_add a b hk
   rw [weightedAdjoint, h, comp_add, map_add, weightedAdjoint, weightedAdjoint]
 
-/-- The weighted adjoint symbol is conjugate-linear: `(c • a)^♯ = conj c • a^♯`. -/
+/-- The weighted adjoint symbol is conjugate-linear:
+$`(c \cdot a)^\sharp = \overline{c} \cdot a^\sharp`. -/
 @[simp]
 theorem weightedAdjoint_smul :
     weightedAdjoint (c • a) (ha.smul c) hg hgi hk =
@@ -501,9 +517,10 @@ section Continuity
 
 variable (hg : ContDiff ℝ ∞ g) (hgi : ∀ x, (g x).IsInvertible) (hk : ContDiff ℝ ∞ k)
 
-/-- Seminorm estimates pass from an operation `F` on symbols of order `0 + m` to
-`a ↦ g⁻¹ F(k† a)`: if each seminorm on `L` of `F(b)` is at most a constant times finitely many
-seminorms of `b` on `K`, for `b` vanishing outside `K`, then the same holds for `g⁻¹ F(k† a)`. -/
+/-- Seminorm estimates pass from an operation {lean}`F` on symbols of order $`0 + m` to
+$`a \mapsto g^{-1} F(k^\dagger a)`: if each seminorm on {lean}`L` of $`F(b)` is at most a constant
+times finitely many seminorms of $`b` on {lean}`K`, for $`b` vanishing outside {lean}`K`, then the
+same holds for $`g^{-1} F(k^\dagger a)`. -/
 private theorem exists_seminorm_inverseWeight_comp_le {m₁ : ℝ} (K : Compacts (CoordinateSpace n))
     (F : (b : Symbol n V W (0 + m)) → b.HasCompactSpatialSupport → Symbol n W V m₁)
     (hF : ∀ (L : Compacts (CoordinateSpace n)) (γ δ : List (Fin n)),
@@ -544,16 +561,18 @@ private theorem exists_seminorm_inverseWeight_comp_le {m₁ : ℝ} (K : Compacts
       F (weightComp hk a.val) ((hsupp a).weightComp hk)) Subtype.val hFw α β
   exact ⟨s, C, hC0, fun a _ haK ↦ hC ⟨a, haK⟩⟩
 
-/-- **Seminorm estimate for the remainder of the weighted adjoint expansion.** For smooth weights
-`g` and `k`, with `g(x)` invertible, compact sets `K` and `L` of positions, every `N` and words
-`α`, `β`, there are finitely many pairs of words and a constant `C` such that the remainder
-`R_N^♯(a) = a^♯ - ∑_{j < N} weightedAdjointTerm a j`, a symbol of order `m - N`, satisfies
+/-- *Seminorm estimate for the remainder of the weighted adjoint expansion.* For smooth weights
+{lean}`g` and {lean}`k`, with $`g(x)` invertible, compact sets {lean}`K` and {lean}`L` of positions,
+every {lean}`N` and words {lean}`α`, {lean}`β`, there are finitely many pairs of words and a
+constant $`C` such that the remainder
+$`R_N^\sharp(a) = a^\sharp - \sum_{j < N} \operatorname{weightedAdjointTerm}(a, j)`, a symbol of
+order $`m - N`, satisfies
 
-`p_{L,α,β}(R_N^♯(a)) ≤ C ∑ᵢ p_{K,αᵢ,βᵢ}(a)`
+$`p_{L,\alpha,\beta}(R_N^\sharp(a)) \le C \sum_i p_{K,\alpha_i,\beta_i}(a)`
 
-for every symbol `a` of order `m` vanishing at positions outside `K`. With
-`TauCeti.Symbol.weightedAdjointRemainder_sub` this bounds `R_N^♯(a) - R_N^♯(b)` by the seminorms
-of `a - b`. -/
+for every symbol $`a` of order {lean}`m` vanishing at positions outside {lean}`K`. With
+{name}`TauCeti.Symbol.weightedAdjointRemainder_sub` this bounds $`R_N^\sharp(a) - R_N^\sharp(b)` by
+the seminorms of $`a - b`. -/
 theorem exists_seminorm_weightedAdjointRemainder_le (K L : Compacts (CoordinateSpace n)) (N : ℕ)
     (α β : List (Fin n)) :
     ∃ (s : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
@@ -566,13 +585,13 @@ theorem exists_seminorm_weightedAdjointRemainder_le (K L : Compacts (CoordinateS
     (fun L γ δ ↦ exists_seminorm_adjointRemainder_le K L N γ δ) L α β
   exact ⟨s, C, hC0, fun a ha haK ↦ (seminorm_inclusion_le _ L α β _).trans (hC a ha haK)⟩
 
-/-- **Seminorm estimate for the weighted adjoint symbol.** For smooth weights `g` and `k`, with
-`g(x)` invertible, compact sets `K` and `L` of positions and words `α`, `β`, there are finitely
-many pairs of words and a constant `C` such that
+/-- *Seminorm estimate for the weighted adjoint symbol.* For smooth weights {lean}`g` and {lean}`k`,
+with $`g(x)` invertible, compact sets {lean}`K` and {lean}`L` of positions and words {lean}`α`,
+{lean}`β`, there are finitely many pairs of words and a constant $`C` such that
 
-`p_{L,α,β}(a^♯) ≤ C ∑ᵢ p_{K,αᵢ,βᵢ}(a)`
+$`p_{L,\alpha,\beta}(a^\sharp) \le C \sum_i p_{K,\alpha_i,\beta_i}(a)`
 
-for every symbol `a` of order `m` vanishing at positions outside `K`. -/
+for every symbol $`a` of order {lean}`m` vanishing at positions outside {lean}`K`. -/
 theorem exists_seminorm_weightedAdjoint_le (K L : Compacts (CoordinateSpace n))
     (α β : List (Fin n)) :
     ∃ (s : Finset (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
@@ -584,10 +603,10 @@ theorem exists_seminorm_weightedAdjoint_le (K L : Compacts (CoordinateSpace n))
     (fun L γ δ ↦ exists_seminorm_adjoint_le K L γ δ) L α β
   exact ⟨s, C, hC0, fun a ha haK ↦ (seminorm_inclusion_le _ L α β _).trans (hC a ha haK)⟩
 
-/-- **Continuity of the weighted adjoint symbol.** If `t ↦ a t` is a continuous family of symbols
-of order `m`, all vanishing at positions outside one compact set `K`, then `t ↦ (a t)^♯` is a
-continuous family of symbols of order `m`, for fixed smooth weights `g` and `k` with `g(x)`
-invertible. -/
+/-- *Continuity of the weighted adjoint symbol.* If $`t \mapsto a t` is a continuous family of
+symbols of order {lean}`m`, all vanishing at positions outside one compact set {lean}`K`, then
+$`t \mapsto (a\ t)^\sharp` is a continuous family of symbols of order {lean}`m`, for fixed smooth
+weights {lean}`g` and {lean}`k` with $`g(x)` invertible. -/
 theorem _root_.Continuous.symbol_weightedAdjoint {X : Type*} [TopologicalSpace X]
     {a : X → Symbol n V W m} (ha : Continuous a) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (haK : ∀ t, ∀ x ∉ K, ∀ ξ, (a t).coefficient (x, ξ) = 0) :
@@ -597,11 +616,12 @@ theorem _root_.Continuous.symbol_weightedAdjoint {X : Type*} [TopologicalSpace X
   exact (continuous_inclusion _).comp (continuous_const.symbol_comp
     (hw.symbol_adjoint hK fun t x hx ξ ↦ by simp [coefficient_weightComp, haK t x hx ξ]))
 
-/-- **Continuity of the remainders of the weighted adjoint expansion.** If `t ↦ a t` is a
-continuous family of symbols of order `m`, all vanishing at positions outside one compact set `K`,
-then for every `N` the remainders `t ↦ (a t)^♯ - ∑_{j < N} weightedAdjointTerm (a t) j` form a
-continuous family of symbols of order `m - N`, for fixed smooth weights `g` and `k` with `g(x)`
-invertible. -/
+/-- *Continuity of the remainders of the weighted adjoint expansion.* If $`t \mapsto a t` is a
+continuous family of symbols of order {lean}`m`, all vanishing at positions outside one compact set
+{lean}`K`, then for every {lean}`N` the remainders
+$`t \mapsto a(t)^\sharp - \sum_{j < N} \operatorname{weightedAdjointTerm}(a(t), j)` form a
+continuous family of symbols of order $`m - N`, for fixed smooth weights {lean}`g` and {lean}`k`
+with $`g(x)` invertible. -/
 theorem _root_.Continuous.symbol_weightedAdjointRemainder {X : Type*} [TopologicalSpace X]
     {a : X → Symbol n V W m} (ha : Continuous a) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (haK : ∀ t, ∀ x ∉ K, ∀ ξ, (a t).coefficient (x, ξ) = 0) (N : ℕ) :
@@ -626,11 +646,14 @@ variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [InnerProductS
   (a : ClassicalSymbol n V W m) (ha : a.toSymbol.HasCompactSpatialSupport) (hg : ContDiff ℝ ∞ g)
   (hgi : ∀ x, (g x).IsInvertible) (hk : ContDiff ℝ ∞ k)
 
-/-- **The weighted adjoint of a classical symbol is classical.** For a classical symbol `a` of
-order `m` with compact spatial support and smooth weights `g` and `k`, with `g(x)` invertible, the
-weighted adjoint symbol `a^♯ = g⁻¹ (k† a)*` (`TauCeti.Symbol.weightedAdjoint`) is a classical symbol
-of order `m` (`TauCeti.ClassicalSymbol.toSymbol_weightedAdjoint`), with principal symbol
-`g(x)⁻¹ a_m(x, ξ)† k(x)` (`TauCeti.ClassicalSymbol.coefficient_principal_weightedAdjoint`). -/
+/-- *The weighted adjoint of a classical symbol is classical.* For a classical symbol {lean}`a` of
+order {lean}`m` with compact spatial support and smooth weights {lean}`g` and {lean}`k`, with
+$`g(x)` invertible, the weighted adjoint symbol $`a^\sharp = g^{-1} (k^\dagger a)^*`
+({name}`TauCeti.Symbol.weightedAdjoint`) is a classical symbol of order {lean}`m`
+({forward}`TauCeti.ClassicalSymbol.toSymbol_weightedAdjoint`), with principal symbol
+$`g(x)^{-1} a_m(x, \xi)^\dagger k(x)`
+({forward}`TauCeti.ClassicalSymbol.coefficient_principal_weightedAdjoint`).
+-/
 def weightedAdjoint : ClassicalSymbol n W V m :=
   inclusion 0 (by simp) ((ofSpatial _ (hg.clm_inverse hgi)).comp
     (adjoint ((ofSpatial _ hk.clm_adjoint).comp a)
@@ -643,8 +666,8 @@ theorem toSymbol_weightedAdjoint :
   funext ⟨y, ξ⟩
   simp [weightedAdjoint, Symbol.coefficient_weightedAdjoint, Symbol.coefficient_adjoint]
 
-/-- **The principal symbol of the weighted adjoint** is the adjoint of the principal symbol for
-the two weights: `σ(a^♯)(x, ξ) = g(x)⁻¹ σ(a)(x, ξ)† k(x)`. -/
+/-- *The principal symbol of the weighted adjoint* is the adjoint of the principal symbol for
+the two weights: $`\sigma(a^\sharp)(x, \xi) = g(x)^{-1} \sigma(a)(x, \xi)^\dagger k(x)`. -/
 @[simp]
 theorem coefficient_principal_weightedAdjoint (p : CoordinateSpace n × CoordinateSpace n) :
     (a.weightedAdjoint ha hg hgi hk).principal.coefficient p =
@@ -656,8 +679,8 @@ theorem coefficient_principal_weightedAdjoint (p : CoordinateSpace n × Coordina
   simp [← coefficient_principal, coefficient_principal_ofSpatial _ _ hξ,
     ContinuousLinearMap.adjoint_comp]
 
-/-- **The weighted adjoint of an elliptic symbol is elliptic**, and conversely, when the weight
-`k(x)` is invertible for every `x`. -/
+/-- *The weighted adjoint of an elliptic symbol is elliptic*, and conversely, when the weight
+$`k(x)` is invertible for every $`x`. -/
 theorem isElliptic_weightedAdjoint_iff (hki : ∀ x, (k x).IsInvertible) :
     (a.weightedAdjoint ha hg hgi hk).IsElliptic ↔ a.IsElliptic := by
   simp only [isElliptic_def, HomogeneousSymbol.isElliptic_iff,

@@ -20,77 +20,89 @@ import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.Analysis.Normed.Unbundled.RootBound
 import TauCeti.RingTheory.PowerSeries.GaussNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial bounds over ultrametric rings
 
-Weighted coefficient bounds `‖p.coeff n‖ * c ^ n ≤ B` at a nonnegative radius `c` behave
-predictably under polynomial operations:
-* Over any seminormed ring, multiplication by a scalar `a` acting boundedly on the coefficients
-  scales a single-degree bound by `‖a‖` (`Polynomial.norm_coeff_smul_mul_pow_le`), rescaling
-  from `0 < ϱ ≤ B` on a polynomial of natural degree at most `d` multiplies a bound `C` by
-  `(B / ϱ) ^ d` (`Polynomial.norm_coeff_mul_pow_le_of_natDegree_le`), and when `‖1‖ = 1` a
-  linear factor `X - C a` with `‖a‖ ≤ c` has `c`-weighted coefficients bounded by `c`
-  (`Polynomial.norm_coeff_X_sub_C_mul_pow_le`).
-* Over an ultrametric seminormed ring, a common bound `B` is preserved under finite sums
-  (`Polynomial.norm_coeff_sum_mul_pow_le`) and Taylor shifts `p(X + r)` by points `r` with
-  `‖r‖ ≤ c` (`Polynomial.norm_coeff_taylor_mul_pow_le`), while bounds `Bp` and `Bq` multiply to
-  `Bp * Bq` on `p * q` (`Polynomial.norm_coeff_mul_mul_pow_le`), give `B ^ m` on `p ^ m` when
-  `‖1‖ = 1` (`Polynomial.norm_coeff_pow_mul_pow_le`,
-  `Polynomial.norm_coeff_X_sub_C_pow_mul_pow_le`), and give `∏ i ∈ s, B i` on finite products when
-  `R` is commutative with `‖1‖ = 1` (`Polynomial.norm_coeff_prod_mul_pow_le`).
+Weighted coefficient bounds $`\|\operatorname{coeff}(p, n)\| \cdot c^n \le B` at a nonnegative
+radius $`c` behave predictably under polynomial operations:
+* Over any seminormed ring, multiplication by a scalar $`a` acting boundedly on the coefficients
+  scales a single-degree bound by $`\|a\|` ({forward}`Polynomial.norm_coeff_smul_mul_pow_le`),
+  rescaling from $`0 < \varrho \le B` on a polynomial of natural degree at most $`d` multiplies a
+  bound $`C` by $`(B / \varrho)^d` ({forward}`Polynomial.norm_coeff_mul_pow_le_of_natDegree_le`),
+  and when $`\|1\| = 1` a linear factor $`X - C(a)` with $`\|a\| \le c` has $`c`-weighted
+  coefficients bounded by $`c` ({forward}`Polynomial.norm_coeff_X_sub_C_mul_pow_le`).
+* Over an ultrametric seminormed ring, a common bound $`B` is preserved under finite sums
+  ({forward}`Polynomial.norm_coeff_sum_mul_pow_le`) and Taylor shifts $`p(X + r)` by points $`r`
+  with $`\|r\| \le c` ({forward}`Polynomial.norm_coeff_taylor_mul_pow_le`), while bounds
+  $`\mathit{Bp}` and $`\mathit{Bq}` multiply to $`\mathit{Bp} \cdot \mathit{Bq}` on $`p \cdot q`
+  ({forward}`Polynomial.norm_coeff_mul_mul_pow_le`), give $`B^m` on $`p^m` when $`\|1\| = 1`
+  ({forward}`Polynomial.norm_coeff_pow_mul_pow_le`,
+  {forward}`Polynomial.norm_coeff_X_sub_C_pow_mul_pow_le`), and give $`\prod_{i \in s} B(i)` on
+  finite products when $`R` is commutative with $`\|1\| = 1`
+  ({forward}`Polynomial.norm_coeff_prod_mul_pow_le`).
 
-Over an ultrametric seminormed commutative ring with `‖1‖ = 1`, let `p a` be polynomials of
-degree at most one whose constant coefficients have norm at most one and whose linear
-coefficients have norm at most `r a`. The `m`-th coefficient of `∏ a ∈ s, p a` is a sum of
-products of `m` linear and `#s - m` constant coefficients, so the ultrametric inequality bounds
-it by every common bound for the products `∏ a ∈ t, r a` over the `m`-element subsets `t` of `s`
-(`TauCeti.norm_coeff_prod_le_of_natDegree_le_one`). Applied to the Leibniz expansion, this
-bounds the coefficients of determinants such as `det (1 - X A)` and of the adjugate of
-`1 - X A`.
+Over an ultrametric seminormed commutative ring with $`\|1\| = 1`, let $`p(a)` be polynomials of
+degree at most one whose constant coefficients have norm at most one and whose linear coefficients
+have norm at most $`r(a)`. The $`m`-th coefficient of $`\prod_{a \in s} p(a)` is a sum of products
+of $`m` linear and $`\#s - m` constant coefficients, so the ultrametric inequality bounds it by
+every common bound for the products $`\prod_{a \in t} r(a)` over the $`m`-element subsets $`t` of
+$`s` ({forward}`TauCeti.norm_coeff_prod_le_of_natDegree_le_one`). Applied to the Leibniz expansion,
+this bounds the coefficients of determinants such as $`\det(1 - X(A))` and of the adjugate of
+$`1 - X A`.
 
-On the closed unit ball of an ultrametric seminormed ring, a common bound for the coefficients
-of a polynomial also bounds its value (`Polynomial.norm_eval_le_of_forall_norm_coeff_le`), and a
-strict common bound gives a strict bound (`Polynomial.norm_eval_lt_of_forall_norm_coeff_lt`). An
-integer polynomial has norm at most one on that ball when `‖1‖ = 1`
-(`Polynomial.norm_aeval_le_one`).
+On the closed unit ball of an ultrametric seminormed ring, a common bound for the coefficients of a
+polynomial also bounds its value ({forward}`Polynomial.norm_eval_le_of_forall_norm_coeff_le`), and a
+strict common bound gives a strict bound
+({forward}`Polynomial.norm_eval_lt_of_forall_norm_coeff_lt`). An integer polynomial has norm at most
+one on that ball when $`\|1\| = 1` ({forward}`Polynomial.norm_aeval_le_one`).
 
-For a distance-dependent estimate, let `P` be a polynomial over a seminormed commutative ring
-whose coefficients satisfy `‖cₖ‖ Rᵏ ≤ R`, that is, whose Gauss norm at radius `R` is at most `R`.
-If `P` vanishes below degree `m` and at `0`, then in an ultrametric seminormed algebra on which
-the coefficients act boundedly it takes at `x` with `‖x‖ ≤ R` a value of norm at most
-`R (‖x‖ / R) ^ m`
-(`Polynomial.norm_aeval_le_mul_div_pow`): every term `cₖ xᵏ` has norm at most `R (‖x‖ / R) ^ k`
-(`TauCeti.norm_smul_pow_le_mul_div_pow`). For a vanishing constant coefficient, the bound
-`‖cₖ‖ Rᵏ ≤ R` is `‖cₖ‖ R ^ (k - 1) ≤ 1` (`TauCeti.norm_mul_pow_le_of_norm_mul_pow_sub_one_le`).
+For a distance-dependent estimate, let $`P` be a polynomial over a seminormed commutative ring whose
+coefficients satisfy $`\|c_k\| R^k \le R`, that is, whose Gauss norm at radius $`R` is at most $`R`.
+If $`P` vanishes below degree $`m` and at $`0`, then in an ultrametric seminormed algebra on which
+the coefficients act boundedly it takes at $`x` with $`\|x\| \le R` a value of norm at most
+$`R (\|x\| / R)^m` ({forward}`Polynomial.norm_aeval_le_mul_div_pow`): every term $`c_k x^k` has norm
+at most $`R (\|x\| / R)^k` ({forward}`TauCeti.norm_smul_pow_le_mul_div_pow`). For a vanishing
+constant coefficient, the bound $`\|c_k\| R^k \le R` is $`\|c_k\| R^{k - 1} \le 1`
+({forward}`TauCeti.norm_mul_pow_le_of_norm_mul_pow_sub_one_le`).
 
-Over an ultrametric seminormed integral domain with `‖1‖ = 1`, let `P` be a split monic
-polynomial of degree `n` all of whose roots lie within `r` of a point `α`. The value at `α` of the
-`d`-th Hasse derivative of `P` is the coefficient of `Y ^ d` in `P(α + Y) = ∏ (Y - (αᵢ - α))`, so
-it has norm at most `r ^ (n - d)` (`Polynomial.Monic.norm_eval_hasseDeriv_le`). If moreover the
-norm is multiplicative, that Hasse derivative splits and its leading coefficient `n.choose d` is
-nonzero, the product of the distances from `α` to its roots shows that one of them, `β`,
-satisfies `‖n.choose d‖ * ‖α - β‖ ^ (n - d) ≤ r ^ (n - d)`
-(`Polynomial.Monic.exists_isRoot_hasseDeriv_norm_sub_le`). These are the estimates in Ax's proof
-of the Ax–Sen lemma.
+Over an ultrametric seminormed integral domain with $`\|1\| = 1`, let $`P` be a split monic
+polynomial of degree $`n` all of whose roots lie within $`r` of a point $`\alpha`. The value at
+$`\alpha` of the $`d`-th Hasse derivative of $`P` is the coefficient of $`Y^d` in
+$`P(\alpha + Y) = \prod (Y - (\alpha_i - \alpha))`, so it has norm at most $`r^{n - d}`
+({forward}`Polynomial.Monic.norm_eval_hasseDeriv_le`). If moreover the norm is multiplicative, that
+Hasse derivative splits and its leading coefficient $`\binom{n}{d}` is nonzero, the product of the
+distances from $`\alpha` to its roots shows that one of them, $`\beta`, satisfies
+$`\left\|\binom{n}{d}\right\| \cdot \|\alpha - \beta\|^{n - d} \le r^{n - d}`
+({forward}`Polynomial.Monic.exists_isRoot_hasseDeriv_norm_sub_le`). These are the estimates in Ax's
+proof of the Ax–Sen lemma.
 
-Over an ultrametric seminormed integral domain, if `y` satisfies `1 ≤ ‖y ^ j - 1‖` for all
-`1 ≤ j ≤ p.natDegree`, then pigeonhole over the roots of `p` produces `i ≤ p.natDegree` such that
-`1 ≤ ‖1 - y ^ i * μ‖` for every `μ ∈ p.roots`
-(`Polynomial.exists_le_natDegree_forall_mem_roots_one_le_norm_one_sub_pow_mul`); when `p ≠ 0`,
-this covers every root of `p`.
+Over an ultrametric seminormed integral domain, if $`y` satisfies $`1 \le \|y^j - 1\|` for all
+$`1 \le j \le \operatorname{natDegree}(p)`, then pigeonhole over the roots of $`p` produces
+$`i \le \operatorname{natDegree}(p)` such that $`1 \le \|1 - y^i \cdot \mu\|` for every
+$`\mu \in \operatorname{roots}(p)`
+({forward}`Polynomial.exists_le_natDegree_forall_mem_roots_one_le_norm_one_sub_pow_mul`); when
+$`p \ne 0`, this covers every root of $`p`.
 
 ## References
 
-* J. Ax, *Zeros of polynomials over local fields — the Galois action*, J. Algebra 15 (1970),
+* J. Ax, _Zeros of polynomials over local fields — the Galois action_, J. Algebra 15 (1970),
   417–428.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
-* `Polynomial.norm_eval_lt_of_forall_norm_coeff_lt` and
-  `Polynomial.exists_le_natDegree_forall_mem_roots_one_le_norm_one_sub_pow_mul` are adapted from
-  `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-  Anthropic, PBC), `grh/src/New/Congruences/FirstOrder/HeckeStrings.lean`
-  (`norm_eval_one_lt_one`, `exists_one_le_nnnorm_one_sub_pow_mul_root`).
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
+* {forward}`Polynomial.norm_eval_lt_of_forall_norm_coeff_lt` and
+  {forward}`Polynomial.exists_le_natDegree_forall_mem_roots_one_le_norm_one_sub_pow_mul` are adapted
+  from [grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache
+  2.0, Copyright 2026 Anthropic, PBC),
+  [grh/src/New/Congruences/FirstOrder/HeckeStrings.lean][HeckeStrings] (the source's evaluation
+  bound for $`\operatorname{eval}(1)`, the source's lemma producing a power $`y^i` with
+  $`1 \le \|1 - y^i \cdot \mu\|` at every root).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[HeckeStrings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/HeckeStrings.lean
 -/
 
 public section
@@ -122,7 +134,7 @@ theorem norm_eval_lt_of_forall_norm_coeff_lt {R : Type*} [SeminormedRing R]
   exact hj.trans_lt <| (TauCeti.norm_mul_pow_le_of_norm_le_one _ hx j).trans_lt (hp j)
 
 /-- An integral polynomial evaluated at a point of the closed unit ball of a non-archimedean
-seminormed ring with `‖1‖ = 1` has norm at most one. -/
+seminormed ring with $`\|1\| = 1` has norm at most one. -/
 theorem norm_aeval_le_one {K : Type*} [SeminormedRing K] [NormOneClass K] [IsUltrametricDist K]
     (p : ℤ[X]) {x : K} (hx : ‖x‖ ≤ 1) : ‖aeval x p‖ ≤ 1 := by
   rw [aeval_eq_sum_range]
@@ -136,7 +148,7 @@ variable {R : Type*} [SeminormedRing R]
 
 /-- Multiplying a polynomial by a scalar that acts boundedly on its coefficients, such as an
 element of the coefficient ring acting on the left, multiplies a weighted coefficient bound at a
-nonnegative radius `c` by the norm of the scalar. -/
+nonnegative radius {lean}`c` by the norm of the scalar. -/
 theorem norm_coeff_smul_mul_pow_le {S : Type*} [SeminormedAddGroup S] [SMulZeroClass S R]
     [IsBoundedSMul S R] (a : S) {p : R[X]} {c B : ℝ} (hc : 0 ≤ c) {n : ℕ}
     (hp : ‖p.coeff n‖ * c ^ n ≤ B) :
@@ -147,7 +159,8 @@ theorem norm_coeff_smul_mul_pow_le {S : Type*} [SeminormedAddGroup S] [SMulZeroC
     _ = ‖a‖ * (‖p.coeff n‖ * c ^ n) := mul_assoc _ _ _
     _ ≤ ‖a‖ * B := mul_le_mul_of_nonneg_left hp (norm_nonneg a)
 
-/-- The `c`-weighted coefficients of `X - C a` are bounded by `c` whenever `‖a‖ ≤ c`. -/
+/-- The {lean}`c`-weighted coefficients of {lean}`X - C a` are bounded by {lean}`c` whenever
+$`\|a\| \le c`. -/
 theorem norm_coeff_X_sub_C_mul_pow_le [NormOneClass R] {a : R} {c : ℝ} (ha : ‖a‖ ≤ c) (n : ℕ) :
     ‖(X - C a).coeff n‖ * c ^ n ≤ c := by
   have hc : 0 ≤ c := (norm_nonneg a).trans ha
@@ -156,8 +169,9 @@ theorem norm_coeff_X_sub_C_mul_pow_le [NormOneClass R] {a : R} {c : ℝ} (ha : �
   · simp [coeff_X]
   · simp [coeff_X, hc]
 
-/-- For a polynomial `p` of natural degree at most `d`, a `ϱ`-weighted bound `C` on `p.coeff n`
-(`0 < ϱ ≤ B`) rescales to the `B`-weighted bound `C * (B / ϱ) ^ d`. -/
+/-- For a polynomial {lean}`p` of natural degree at most {lean}`d`, a {lean}`ϱ`-weighted bound
+{name}`C` on {lean}`p.coeff n` ($`0 < \varrho \le B`) rescales to the {lean}`B`-weighted bound
+$`C \cdot (B / \varrho)^d`. -/
 theorem norm_coeff_mul_pow_le_of_natDegree_le {p : R[X]} {ϱ B C : ℝ} (hϱ0 : 0 < ϱ)
     (hϱB : ϱ ≤ B) {d : ℕ} (hd : p.natDegree ≤ d) {n : ℕ} (hp : ‖p.coeff n‖ * ϱ ^ n ≤ C) :
     ‖p.coeff n‖ * B ^ n ≤ C * (B / ϱ) ^ d := by
@@ -172,17 +186,18 @@ theorem norm_coeff_mul_pow_le_of_natDegree_le {p : R[X]} {ϱ B C : ℝ} (hϱ0 : 
 
 variable [IsUltrametricDist R]
 
-/-- Over an ultrametric seminormed ring, a common nonnegative bound on the `n`-th `c`-weighted
-coefficients of a finite family of polynomials bounds the `n`-th `c`-weighted coefficient of their
-sum. -/
+/-- Over an ultrametric seminormed ring, a common nonnegative bound on the {lean}`n`-th
+{lean}`c`-weighted coefficients of a finite family of polynomials bounds the {lean}`n`-th
+{lean}`c`-weighted coefficient of their sum. -/
 theorem norm_coeff_sum_mul_pow_le {ι : Type*} (s : Finset ι) (f : ι → R[X]) {c B : ℝ}
     (hc : 0 ≤ c) (hB : 0 ≤ B) {n : ℕ} (hf : ∀ i ∈ s, ‖(f i).coeff n‖ * c ^ n ≤ B) :
     ‖(∑ i ∈ s, f i).coeff n‖ * c ^ n ≤ B := by
   rw [finsetSum_coeff]
   exact IsUltrametricDist.norm_sum_mul_le_of_forall_le (pow_nonneg hc n) hB hf
 
-/-- Over an ultrametric seminormed ring, bounds `Bp` and `Bq` on the `c`-weighted coefficients of
-`p` and `q` at `c ≥ 0` multiply to bound the `c`-weighted coefficients of `p * q`. -/
+/-- Over an ultrametric seminormed ring, bounds {lean}`Bp` and {lean}`Bq` on the {lean}`c`-weighted
+coefficients of {lean}`p` and {lean}`q` at $`c \ge 0` multiply to bound the {lean}`c`-weighted
+coefficients of $`p \cdot q`. -/
 theorem norm_coeff_mul_mul_pow_le {p q : R[X]} {c Bp Bq : ℝ} (hc : 0 ≤ c)
     (hp : ∀ n, ‖p.coeff n‖ * c ^ n ≤ Bp) (hq : ∀ n, ‖q.coeff n‖ * c ^ n ≤ Bq) (n : ℕ) :
     ‖(p * q).coeff n‖ * c ^ n ≤ Bp * Bq := by
@@ -201,8 +216,9 @@ theorem norm_coeff_mul_mul_pow_le {p q : R[X]} {c Bp Bq : ℝ} (hc : 0 ≤ c)
     ((TauCeti.PowerSeries.gaussNorm_mul_le hc hpf hqf).trans
       (mul_le_mul hp_le hq_le (PowerSeries.gaussNorm_nonneg norm c _ norm_nonneg) hBp))
 
-/-- Over an ultrametric seminormed ring with `‖1‖ = 1`, a bound `B` on the `c`-weighted
-coefficients of `p` at `c ≥ 0` gives the bound `B ^ m` on those of `p ^ m`. -/
+/-- Over an ultrametric seminormed ring with $`\|1\| = 1`, a bound {lean}`B` on the
+{lean}`c`-weighted coefficients of {lean}`p` at $`c \ge 0` gives the bound $`B^m` on those of
+$`p^m`. -/
 theorem norm_coeff_pow_mul_pow_le [NormOneClass R] {p : R[X]} {c B : ℝ} (hc : 0 ≤ c)
     (hp : ∀ n, ‖p.coeff n‖ * c ^ n ≤ B) (m n : ℕ) :
     ‖(p ^ m).coeff n‖ * c ^ n ≤ B ^ m := by
@@ -212,15 +228,16 @@ theorem norm_coeff_pow_mul_pow_le [NormOneClass R] {p : R[X]} {c B : ℝ} (hc : 
     rw [pow_succ, pow_succ]
     exact norm_coeff_mul_mul_pow_le hc ih hp n
 
-/-- The `c`-weighted coefficients of `(X - C a) ^ m` are bounded by `c ^ m` whenever `‖a‖ ≤ c`. -/
+/-- The {lean}`c`-weighted coefficients of {lean}`(X - C a) ^ m` are bounded by $`c^m` whenever
+$`\|a\| \le c`. -/
 theorem norm_coeff_X_sub_C_pow_mul_pow_le [NormOneClass R] {a : R} {c : ℝ} (ha : ‖a‖ ≤ c)
     (m n : ℕ) : ‖((X - C a) ^ m).coeff n‖ * c ^ n ≤ c ^ m :=
   norm_coeff_pow_mul_pow_le ((norm_nonneg a).trans ha) (norm_coeff_X_sub_C_mul_pow_le ha) m n
 
-/-- **Taylor invariance of ultrametric Gauss bounds.** Over an ultrametric seminormed ring,
-shifting `p` to `taylor r p = p(X + r)` by a point `r` with `‖r‖ ≤ c` preserves any bound on its
-`c`-weighted coefficients: natural-number multiples do not increase the norm in an ultrametric
-seminormed ring. -/
+/-- *Taylor invariance of ultrametric Gauss bounds.* Over an ultrametric seminormed ring, shifting
+{lean}`p` to $`\operatorname{taylor}(r, p) = p(X + r)` by a point {lean}`r` with $`\|r\| \le c`
+preserves any bound on its {lean}`c`-weighted coefficients: natural-number multiples do not increase
+the norm in an ultrametric seminormed ring. -/
 theorem norm_coeff_taylor_mul_pow_le {p : R[X]} {r : R} {c B : ℝ} (hr : ‖r‖ ≤ c)
     (hp : ∀ n, ‖p.coeff n‖ * c ^ n ≤ B) (n : ℕ) :
     ‖(taylor r p).coeff n‖ * c ^ n ≤ B := by
@@ -240,9 +257,9 @@ theorem norm_coeff_taylor_mul_pow_le {p : R[X]} {r : R} {c B : ℝ} (hr : ‖r�
 
 end WeightedCoeff
 
-/-- Over an ultrametric seminormed commutative ring with `‖1‖ = 1`, bounds `B i` on the
-`c`-weighted coefficients of a finite family `f i` at `c ≥ 0` multiply to bound the `c`-weighted
-coefficients of `∏ i ∈ s, f i`. -/
+/-- Over an ultrametric seminormed commutative ring with $`\|1\| = 1`, bounds $`B(i)` on the
+{lean}`c`-weighted coefficients of a finite family $`f(i)` at $`c \ge 0` multiply to bound the
+{lean}`c`-weighted coefficients of {lean}`∏ i ∈ s, f i`. -/
 theorem norm_coeff_prod_mul_pow_le {ι R : Type*} [SeminormedCommRing R] [NormOneClass R]
     [IsUltrametricDist R] (s : Finset ι) (f : ι → R[X]) {c : ℝ} {B : ι → ℝ} (hc : 0 ≤ c)
     (hf : ∀ i ∈ s, ∀ n, ‖(f i).coeff n‖ * c ^ n ≤ B i) (n : ℕ) :
@@ -259,8 +276,8 @@ end Polynomial
 
 namespace TauCeti
 
-/-- The coefficient bound `‖c‖ R ^ (n - 1) ≤ 1` is the weighted bound `‖c‖ Rⁿ ≤ R` when `c`
-vanishes in degree `n = 0`. -/
+/-- The coefficient bound $`\|c\| R^{n - 1} \le 1` is the weighted bound $`\|c\| R^n \le R` when
+{lean}`c` vanishes in degree $`n = 0`. -/
 theorem norm_mul_pow_le_of_norm_mul_pow_sub_one_le {E : Type*} [SeminormedAddGroup E] {c : E}
     {n : ℕ} {R : ℝ} (hR : 0 ≤ R) (hc0 : n = 0 → c = 0) (hc : ‖c‖ * R ^ (n - 1) ≤ 1) :
     ‖c‖ * R ^ n ≤ R := by
@@ -270,8 +287,9 @@ theorem norm_mul_pow_le_of_norm_mul_pow_sub_one_le {E : Type*} [SeminormedAddGro
   rw [pow_succ, ← mul_assoc]
   exact mul_le_of_le_one_left hR hc
 
-/-- **A weighted monomial bound.** If `‖c‖ Rᵏ ≤ R` with `R > 0` and `k ≠ 0`, then
-`‖c • xᵏ‖ ≤ R (‖x‖ / R) ^ k` for every scalar `c` acting boundedly on a seminormed ring. -/
+/-- *A weighted monomial bound.* If $`\|c\| R^k \le R` with $`R > 0` and $`k \ne 0`, then
+$`\|c \cdot x^k\| \le R (\|x\| / R)^k` for every scalar {lean}`c` acting boundedly on a seminormed
+ring. -/
 theorem norm_smul_pow_le_mul_div_pow {K A : Type*} [SeminormedAddGroup K] [SeminormedRing A]
     [SMulZeroClass K A] [IsBoundedSMul K A] {c : K} {k : ℕ} {R : ℝ} (hR : 0 < R) (hk : k ≠ 0)
     (hc : ‖c‖ * R ^ k ≤ R) (x : A) : ‖c • x ^ k‖ ≤ R * (‖x‖ / R) ^ k :=
@@ -281,10 +299,11 @@ theorem norm_smul_pow_le_mul_div_pow {K A : Type*} [SeminormedAddGroup K] [Semin
         rw [div_pow, mul_assoc, mul_div_cancel₀ _ (pow_pos hR k).ne']
     _ ≤ R * (‖x‖ / R) ^ k := by gcongr
 
-/-- **Coefficients of a product of linear polynomials.** Over an ultrametric seminormed
-commutative ring with `‖1‖ = 1`, let `p a` be polynomials of degree at most one with
-`‖(p a).coeff 0‖ ≤ 1` and `‖(p a).coeff 1‖ ≤ r a`. If `c ≥ 0` bounds `∏ a ∈ t, r a` for every
-`m`-element subset `t` of `s`, then `c` bounds the `m`-th coefficient of `∏ a ∈ s, p a`. -/
+/-- *Coefficients of a product of linear polynomials.* Over an ultrametric seminormed commutative
+ring with $`\|1\| = 1`, let $`p(a)` be polynomials of degree at most one with
+$`\|\operatorname{coeff}(p(a), 0)\| \le 1` and $`\|\operatorname{coeff}(p(a), 1)\| \le r(a)`. If
+$`c \ge 0` bounds $`\prod_{a \in t} r(a)` for every {lean}`m`-element subset $`t` of {lean}`s`, then
+{lean}`c` bounds the {lean}`m`-th coefficient of {lean}`∏ a ∈ s, p a`. -/
 theorem norm_coeff_prod_le_of_natDegree_le_one {α R : Type*}
     [SeminormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
     {s : Finset α} {p : α → R[X]} {r : α → ℝ}
@@ -328,10 +347,11 @@ end TauCeti
 
 namespace Polynomial
 
-/-- **Evaluating a polynomial with small coefficients.** In an ultrametric seminormed algebra over
-a seminormed commutative ring acting boundedly on it, a polynomial with vanishing constant
-coefficient, vanishing coefficients below degree `m` and coefficients bounded by `‖cₖ‖ Rᵏ ≤ R`
-takes at `x` with `‖x‖ ≤ R` a value of norm at most `R (‖x‖ / R) ^ m`. -/
+/-- *Evaluating a polynomial with small coefficients.* In an ultrametric seminormed algebra over a
+seminormed commutative ring acting boundedly on it, a polynomial with vanishing constant
+coefficient, vanishing coefficients below degree {lean}`m` and coefficients bounded by
+$`\|c_k\| R^k \le R` takes at {lean}`x` with $`\|x\| \le R` a value of norm at most
+$`R (\|x\| / R)^m`. -/
 theorem norm_aeval_le_mul_div_pow {K A : Type*} [SeminormedCommRing K] [SeminormedRing A]
     [Algebra K A] [IsBoundedSMul K A] [IsUltrametricDist A] {P : K[X]} {R : ℝ} (hR : 0 < R)
     (hP0 : P.coeff 0 = 0) {m : ℕ} (hPm : ∀ k < m, P.coeff k = 0)
@@ -354,10 +374,11 @@ namespace Polynomial.Monic
 
 variable {E : Type*} [SeminormedCommRing E] [IsDomain E] [NormOneClass E] [IsUltrametricDist E]
 
-/-- **Hasse derivatives near the roots.** If a monic polynomial `P` over an ultrametric seminormed
-integral domain with `‖1‖ = 1` splits, and all its roots lie within `r` of a point `α`, then the
-`d`-th Hasse derivative of `P` at `α` has norm at most `r ^ (natDegree P - d)`. It is the
-coefficient of `Y ^ d` in `P(α + Y) = ∏ (Y - (αᵢ - α))`. -/
+/-- *Hasse derivatives near the roots.* If a monic polynomial {lean}`P` over an ultrametric
+seminormed integral domain with $`\|1\| = 1` splits, and all its roots lie within {lean}`r` of a
+point {lean}`α`, then the {lean}`d`-th Hasse derivative of {lean}`P` at {lean}`α` has norm at most
+{lean}`r ^ (natDegree P - d)`. It is the coefficient of $`Y^d` in
+$`P(\alpha + Y) = \prod (Y - (\alpha_i - \alpha))`. -/
 theorem norm_eval_hasseDeriv_le {P : E[X]} (hP : P.Monic) (hsplit : P.Splits) {α : E} {r : ℝ}
     (hr : ∀ β ∈ P.roots, ‖β - α‖ ≤ r) (d : ℕ) :
     ‖(hasseDeriv d P).eval α‖ ≤ r ^ (P.natDegree - d) := by
@@ -378,11 +399,12 @@ theorem norm_eval_hasseDeriv_le {P : E[X]} (hP : P.Monic) (hsplit : P.Splits) {�
 
 variable [NormMulClass E]
 
-/-- **A root of a Hasse derivative near a point.** Let `P` be a split monic polynomial over an
-ultrametric seminormed integral domain with a multiplicative norm and `‖1‖ = 1`, all of whose
-roots lie within `r` of a point `α`, and let `d < n = natDegree P`. If the `d`-th Hasse
-derivative of `P` splits and its leading coefficient `n.choose d` is nonzero, then it has a root
-`β` with `‖n.choose d‖ * ‖α - β‖ ^ (n - d) ≤ r ^ (n - d)`. -/
+/-- *A root of a Hasse derivative near a point.* Let {lean}`P` be a split monic polynomial over an
+ultrametric seminormed integral domain with a multiplicative norm and $`\|1\| = 1`, all of whose
+roots lie within {lean}`r` of a point {lean}`α`, and let $`d < n = \operatorname{natDegree}(P)`. If
+the {lean}`d`-th Hasse derivative of {lean}`P` splits and its leading coefficient $`\binom{n}{d}` is
+nonzero, then it has a root $`\beta` with
+$`\left\|\binom{n}{d}\right\| \cdot \|\alpha - \beta\|^{n - d} \le r^{n - d}`. -/
 theorem exists_isRoot_hasseDeriv_norm_sub_le {P : E[X]} (hP : P.Monic) (hsplit : P.Splits)
     {α : E} {r : ℝ} (hr : ∀ β ∈ P.roots, ‖β - α‖ ≤ r) {d : ℕ} (hd : d < P.natDegree)
     (hdsplit : (hasseDeriv d P).Splits) (hchoose : (P.natDegree.choose d : E) ≠ 0) :
@@ -420,9 +442,10 @@ end Polynomial.Monic
 
 namespace Polynomial
 
-/-- Over an ultrametric seminormed integral domain, if `y : E` satisfies `1 ≤ ‖y ^ j - 1‖` for all
-`1 ≤ j ≤ p.natDegree`, then there exists `i ≤ p.natDegree` such that `1 ≤ ‖1 - y ^ i * μ‖` for
-every `μ ∈ p.roots`; when `p ≠ 0`, this covers every root of `p`. -/
+/-- Over an ultrametric seminormed integral domain, if $`y : E` satisfies $`1 \le \|y^j - 1\|` for
+all $`1 \le j \le \operatorname{natDegree}(p)`, then there exists
+$`i \le \operatorname{natDegree}(p)` such that $`1 \le \|1 - y^i \cdot \mu\|` for every
+$`\mu \in \operatorname{roots}(p)`; when $`p \ne 0`, this covers every root of {lean}`p`. -/
 theorem exists_le_natDegree_forall_mem_roots_one_le_norm_one_sub_pow_mul {E : Type*}
     [SeminormedCommRing E] [IsDomain E] [IsUltrametricDist E]
     (p : E[X]) {y : E} (hy : ∀ j, 1 ≤ j → j ≤ p.natDegree → 1 ≤ ‖y ^ j - 1‖) :

@@ -17,46 +17,52 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.HalfAngle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Sign
 import TauCeti.NumberTheory.Harmonic.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Lebesgue function of the Chebyshev points at the endpoint `1`, and a lower bound
+# The Lebesgue function of the Chebyshev points at the endpoint $`1`, and a lower bound
 
-Let `ℓᵢ`, `i < n`, be the Lagrange basis polynomials of the `n` Chebyshev points
-`chebyshevRoot n i = cos θᵢ`, `θᵢ = (2 i + 1) π / (2 n)`. At the endpoint `1`,
-`ℓᵢ(1) = (-1) ^ i cot (θᵢ / 2) / n` (`TauCeti.eval_basis_range_chebyshevRoot_one`). So the Lebesgue
-function of these points takes at `1` the value `(1 / n) ∑_{i < n} cot ((2 i + 1) π / (4 n))`
-(`TauCeti.lebesgueFunction_chebyshevRoot_one`).
+Let $`\mathcal{l}_i`, $`i < n`, be the Lagrange basis polynomials of the $`n` Chebyshev points
+$`\operatorname{chebyshevRoot}(n, i) = \cos \theta_i`, $`\theta_i = (2 i + 1) \pi / (2 n)`. At the
+endpoint $`1`, $`\mathcal{l}_i(1) = (-1)^i \operatorname{cot}(\theta_i / 2) / n`
+({forward}`TauCeti.eval_basis_range_chebyshevRoot_one`). So the Lebesgue function of these points
+takes at $`1` the value $`(1 / n) \sum_{i < n} \operatorname{cot}((2 i + 1) \pi / (4 n))`
+({forward}`TauCeti.lebesgueFunction_chebyshevRoot_one`).
 
-The point `1` is not a node, so the formula for the Lagrange basis of the Chebyshev points away
-from the nodes (`TauCeti.eval_basis_range_chebyshevRoot`) and `T n (1) = 1` give
-`ℓᵢ(1) = (-1) ^ i sin θᵢ / (n (1 - cos θᵢ))`; here `1` is not a node since `T n` vanishes at the
-nodes. The half-angle formula
-`cot (θ / 2) = sin θ / (1 - cos θ)` (`Real.cot_half`) completes the computation, and
-`0 < θᵢ / 2 < π / 2` makes the cotangent positive.
+The point $`1` is not a node, so the formula for the Lagrange basis of the Chebyshev points away
+from the nodes ({name}`TauCeti.eval_basis_range_chebyshevRoot`) and $`T_n(1) = 1` give
+$`\mathcal{l}_i(1) = (-1)^i \sin \theta_i / (n (1 - \cos \theta_i))`; here $`1` is not a node since
+$`T_n` vanishes at the nodes. The half-angle formula
+$`\operatorname{cot}(\theta / 2) = \sin \theta / (1 - \cos \theta)` ({name}`Real.cot_half`)
+completes the computation, and $`0 < \theta_i / 2 < \pi / 2` makes the cotangent positive.
 
-This value is at least `(2/π) log n`, so the Lebesgue constant of the Chebyshev points on
-`[-1, 1]` is at least `(2/π) log n`
-(`TauCeti.two_div_pi_mul_log_le_lebesgueConstant_chebyshevRoot`).
-With `uᵢ = (2 i + 1) π / (4 n) ∈ (0, π/2)`, the bound `cot u ≥ 1/u - u/2`
-(`Real.inv_sub_div_two_le_cot`) gives `λ(1) ≥ (4/π) ∑_{i < n} 1/(2 i + 1) - π/8`, and
-`log (2 n + 1) ≤ 2 ∑_{i < n} 1/(2 i + 1)` (`TauCeti.log_add_mul_sub_log_le_mul_sum_range_inv`)
-turns this into `λ(1) ≥ (2/π) log n + (2/π) log 2 - π/8`, where `(2/π) log 2 > π/8` because
-`π² < 16 log 2`.
+This value is at least $`(2/\pi) \log n`, so the Lebesgue constant of the Chebyshev points on
+$`[-1, 1]` is at least $`(2/\pi) \log n`
+({forward}`TauCeti.two_div_pi_mul_log_le_lebesgueConstant_chebyshevRoot`). With
+$`u_i = (2 i + 1) \pi / (4 n) \in (0, \pi/2)`, the bound $`\operatorname{cot}(u) \ge 1/u - u/2`
+({name}`Real.inv_sub_div_two_le_cot`) gives
+$`\lambda(1) \ge (4/\pi) \sum_{i < n} 1/(2 i + 1) - \pi/8`, and
+$`\log (2 n + 1) \le 2 \sum_{i < n} 1/(2 i + 1)`
+({name}`TauCeti.log_add_mul_sub_log_le_mul_sum_range_inv`) turns this into
+$`\lambda(1) \ge (2/\pi) \log n + (2/\pi) \log 2 - \pi/8`, where $`(2/\pi) \log 2 > \pi/8` because
+$`\pi^2 < 16 \log 2`.
 
 ## Main statements
 
-* `TauCeti.eval_basis_range_chebyshevRoot_one`: for `i < n`,
-  `ℓᵢ(1) = (-1) ^ i cot ((2 i + 1) π / (4 n)) / n`.
-* `TauCeti.lebesgueFunction_chebyshevRoot_one`: the Lebesgue function of the `n` Chebyshev points
-  at `1` is `(∑_{i < n} cot ((2 i + 1) π / (4 n))) / n`.
-* `TauCeti.two_div_pi_mul_log_le_lebesgueFunction_chebyshevRoot_one`: that value is at least
-  `(2/π) log n`.
-* `TauCeti.two_div_pi_mul_log_le_lebesgueConstant_chebyshevRoot`: the Lebesgue constant of the `n`
-  Chebyshev points on `[-1, 1]` is at least `(2/π) log n`.
+* {forward}`TauCeti.eval_basis_range_chebyshevRoot_one`: for $`i < n`,
+  $`\mathcal{l}_i(1) = (-1)^i \operatorname{cot}((2 i + 1) \pi / (4 n)) / n`.
+* {forward}`TauCeti.lebesgueFunction_chebyshevRoot_one`: the Lebesgue function of the $`n` Chebyshev
+  points at $`1` is $`\left(\sum_{i < n} \operatorname{cot}((2 i + 1) \pi / (4 n))\right) / n`.
+* {forward}`TauCeti.two_div_pi_mul_log_le_lebesgueFunction_chebyshevRoot_one`: that value is at
+  least $`(2/\pi) \log n`.
+* {forward}`TauCeti.two_div_pi_mul_log_le_lebesgueConstant_chebyshevRoot`: the Lebesgue constant of
+  the $`n` Chebyshev points on $`[-1, 1]` is at least $`(2/\pi) \log n`.
 
 ## References
 
-* Qiyu Sun, *Elementary Approximation Theory*, lecture notes, version of August 17, 2011,
+* Qiyu Sun, _Elementary Approximation Theory_, lecture notes, version of August 17, 2011,
   available from the author's page at the University of Central Florida; page numbers are the
   printed ones. The statement is on p. 47, where the nodes are listed in the opposite order
   (eq. (3.7.8), p. 46).
@@ -68,8 +74,9 @@ namespace TauCeti
 
 open Finset Polynomial Polynomial.Chebyshev Real
 
-/-- At the endpoint `1`, the Lagrange basis polynomial `ℓᵢ` of the `n` Chebyshev points
-`chebyshevRoot n j`, `j < n`, takes the value `(-1) ^ i cot ((2 i + 1) π / (4 n)) / n`. -/
+/-- At the endpoint $`1`, the Lagrange basis polynomial $`\mathcal{l}_i` of the {lean}`n` Chebyshev
+points {forward_lean}`chebyshevRoot n j`, $`j < n`, takes the value
+{lean}`(-1) ^ i * cot ((2 * i + 1) * π / (4 * n)) / n`. -/
 theorem eval_basis_range_chebyshevRoot_one {n i : ℕ} (hi : i < n) :
     (Lagrange.basis (range n) (chebyshevRoot n) i).eval 1 =
       (-1) ^ i * cot ((2 * i + 1) * π / (4 * n)) / n := by
@@ -82,9 +89,10 @@ theorem eval_basis_range_chebyshevRoot_one {n i : ℕ} (hi : i < n) :
   rw [eval_basis_range_chebyshevRoot hi hne, T_eval_one, hhalf, cot_half, ← chebyshevRoot_def,
     mul_one, div_mul_eq_div_div_swap, mul_div_assoc]
 
-/-- **The Lebesgue function of the Chebyshev points at `1`.** The Lebesgue function of the `n`
-Chebyshev points `chebyshevRoot n i`, `i < n`, takes at `1` the value
-`(∑_{i < n} cot ((2 i + 1) π / (4 n))) / n`. For `n = 0` both sides are `0`. -/
+/-- *The Lebesgue function of the Chebyshev points at $`1`.* The Lebesgue function of the {lean}`n`
+Chebyshev points {forward_lean}`chebyshevRoot n i`, $`i < n`, takes at $`1` the value
+$`\left(\sum_{i < n} \operatorname{cot}((2 i + 1) \pi / (4 n))\right) / n`. For $`n = 0` both sides
+are $`0`. -/
 theorem lebesgueFunction_chebyshevRoot_one (n : ℕ) :
     lebesgueFunction (range n) (chebyshevRoot n) 1 =
       (∑ i ∈ range n, cot ((2 * i + 1) * π / (4 * n))) / n := by
@@ -96,8 +104,8 @@ theorem lebesgueFunction_chebyshevRoot_one (n : ℕ) :
   rw [eval_basis_range_chebyshevRoot_one hi, abs_div, abs_mul, abs_neg_one_pow, one_mul,
     Nat.abs_cast, abs_of_pos hcot]
 
-/-- The Lebesgue function of the `n` Chebyshev points `chebyshevRoot n i`, `i < n`, is at least
-`(2/π) log n` at `1`. For `n = 0` both sides are `0`. -/
+/-- The Lebesgue function of the {lean}`n` Chebyshev points {forward_lean}`chebyshevRoot n i`,
+$`i < n`, is at least $`(2/\pi) \log n` at $`1`. For $`n = 0` both sides are $`0`. -/
 theorem two_div_pi_mul_log_le_lebesgueFunction_chebyshevRoot_one (n : ℕ) :
     2 / π * log n ≤ lebesgueFunction (range n) (chebyshevRoot n) 1 := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -137,9 +145,9 @@ theorem two_div_pi_mul_log_le_lebesgueFunction_chebyshevRoot_one (n : ℕ) :
     _ = 4 * n / π * S - π * n / 8 := by field_simp
     _ ≤ ∑ i ∈ range n, cot ((2 * i + 1) * π / (4 * n)) := hsum ▸ sum_le_sum hcot
 
-/-- **The Lebesgue constant of the Chebyshev points grows at least logarithmically.** On
-`[-1, 1]`, the Lebesgue constant of the `n` Chebyshev points `chebyshevRoot n i`, `i < n`, is at
-least `(2/π) log n`. -/
+/-- *The Lebesgue constant of the Chebyshev points grows at least logarithmically.* On $`[-1, 1]`,
+the Lebesgue constant of the {lean}`n` Chebyshev points {forward_lean}`chebyshevRoot n i`, $`i < n`,
+is at least $`(2/\pi) \log n`. -/
 theorem two_div_pi_mul_log_le_lebesgueConstant_chebyshevRoot (n : ℕ) :
     2 / π * log n ≤ lebesgueConstant (-1) 1 (range n) (chebyshevRoot n) :=
   (two_div_pi_mul_log_le_lebesgueFunction_chebyshevRoot_one n).trans

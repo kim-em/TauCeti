@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.FactorOrder
 public import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 
+set_option doc.verso true
+
 /-!
 # Differences of analytic polynomial roots
 
@@ -17,7 +19,7 @@ distinctly labelled roots is then a power of that variable times an analytic uni
 Roots may coincide on the distinguished hyperplane; their differences have constant finite
 order along it.
 
-The discriminant identity used here is `Polynomial.discr_prod_X_sub_C`. Each root difference
+The discriminant identity used here is {name}`Polynomial.discr_prod_X_sub_C`. Each root difference
 occurs twice in that product. The analytic factor-order theorem extracts its power-times-unit
 form without assuming that its slice order is already constant.
 

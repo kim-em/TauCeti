@@ -11,46 +11,52 @@ public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Algebra.Ring.GeomSum
 import TauCeti.Analysis.Polynomial.L1Norm
 import TauCeti.Analysis.Polynomial.Monic.RootBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on Newton coefficients and on the roots of the Newton polynomial
 
-Let `M : ℕ → K` be a sequence in `ℝ` or `ℂ` with `‖M k‖ ≤ V Rᵏ` for `k ≥ 1`, as for the
-moments `M k = ∫ wᵏ dσ` of a signed measure `σ` of total variation at most `V` carried by the
-closed disc of radius `R`. This file bounds the Newton coefficients `b_j` of `M`
-(`TauCeti.newtonCoeff`) and the roots of the Newton polynomial
-`P = Xᵐ - b₁ Xᵐ⁻¹ + ⋯ + (-1)ᵐ bₘ` (`TauCeti.newtonPolynomial`) in terms of `V` and `R` alone:
+Let $`M : \mathbb{N} \to K` be a sequence in $`\mathbb{R}` or $`\mathbb{C}` with
+$`\|M k\| \le V R^k` for $`k \ge 1`, as for the moments $`M(k) = \int w^k \, d\sigma` of a signed
+measure $`\sigma` of total variation at most $`V` carried by the closed disc of radius $`R`. This
+file bounds the Newton coefficients $`b_j` of $`M` ({name}`TauCeti.newtonCoeff`) and the roots of
+the Newton polynomial $`P = X^m - b_1 X^{m-1} + \cdots + (-1)^m b_m`
+({name}`TauCeti.newtonPolynomial`) in terms of $`V` and $`R` alone:
 
-* `‖b_j‖ ≤ ((V + 1) R)ʲ` (`TauCeti.norm_newtonCoeff_le`);
-* every root `z` of `P` satisfies `‖z‖ ≤ 2 (V + 1) R`
-  (`TauCeti.norm_le_of_mem_roots_newtonPolynomial`).
+* $`\|b_j\| \le ((V + 1) R)^j` ({forward}`TauCeti.norm_newtonCoeff_le`);
+* every root $`z` of $`P` satisfies $`\|z\| \le 2 (V + 1) R`
+  ({forward}`TauCeti.norm_le_of_mem_roots_newtonPolynomial`).
 
-Only finitely many moments enter: the bound on `b_j` uses `1 ≤ k ≤ j`, the bound on the roots
-uses `1 ≤ k ≤ m`.
+Only finitely many moments enter: the bound on $`b_j` uses $`1 \le k \le j`, the bound on the roots
+uses $`1 \le k \le m`.
 
 The Newton coefficients are polynomials in the moments, so they depend smoothly on moments that
-depend smoothly on a parameter (`TauCeti.contDiffAt_newtonCoeff`).
+depend smoothly on a parameter ({forward}`TauCeti.contDiffAt_newtonCoeff`).
 
-Both bounds are homogeneous in `R`, as they must be: rescaling the points by `t` multiplies `M k`
-by `tᵏ` and `b_j` by `tʲ`. They hold whatever the sequence is, before `P` is known to
+Both bounds are homogeneous in $`R`, as they must be: rescaling the points by $`t` multiplies
+$`M(k)` by $`t^k` and $`b_j` by $`t^j`. They hold whatever the sequence is, before $`P` is known to
 approximate any point configuration, and they depend on no lower bound on the masses. The first
-follows from Newton's recursion `j b_j = ∑_{k=1}^{j} (-1)^(k-1) b_{j-k} M_k` by induction and the
-geometric sum `V ∑_{i<j} (V + 1)ⁱ = (V + 1)ʲ - 1`; the second from the first and Fujiwara's root
-bound `Polynomial.IsRoot.norm_le_two_mul`.
+follows from Newton's recursion $`j b_j = \sum_{k=1}^j (-1)^{k-1} b_{j-k} M_k` by induction and the
+geometric sum $`V \sum_{i<j} (V + 1)^i = (V + 1)^j - 1`; the second from the first and Fujiwara's
+root bound {name}`Polynomial.IsRoot.norm_le_two_mul`.
 
 On bounded sequences the Newton coefficients are Lipschitz, with a bound of the same homogeneous
-shape: if `‖M k‖ ≤ V Rᵏ` and `‖M' k - M k‖ ≤ δ Rᵏ` with `δ ≤ 1` for `1 ≤ k ≤ j`, then
-`‖b_j(M') - b_j(M)‖ ≤ δ ((2V + 3) R)ʲ` (`TauCeti.norm_newtonCoeff_sub_le`), so the coefficients
-of `Xⁱ` in the Newton polynomials of degree `m` differ by at most `δ ((2V + 3) R)^(m - i)`
-(`TauCeti.norm_coeff_newtonPolynomial_sub_coeff_newtonPolynomial_le`). This controls how far the
-Newton polynomial moves when the moments move a little. On the closed disc of radius `R` the
-Newton polynomial itself is at most `(m + 1) ((V + 1) R)ᵐ`
-(`TauCeti.norm_eval_newtonPolynomial_le`), and the two Newton polynomials differ by at most
-`(m + 1) δ ((2V + 3) R)ᵐ` (`TauCeti.norm_eval_newtonPolynomial_sub_eval_newtonPolynomial_le`).
+shape: if $`\|M k\| \le V R^k` and $`\|M' k - M k\| \le \delta R^k` with $`\delta \le 1` for
+$`1 \le k \le j`, then $`\|b_j(M') - b_j(M)\| \le \delta ((2V + 3) R)^j`
+({forward}`TauCeti.norm_newtonCoeff_sub_le`), so the coefficients of $`X^i` in the Newton
+polynomials of degree $`m` differ by at most $`\delta ((2V + 3) R)^{m - i}`
+({forward}`TauCeti.norm_coeff_newtonPolynomial_sub_coeff_newtonPolynomial_le`). This controls how
+far the Newton polynomial moves when the moments move a little. On the closed disc of radius $`R`
+the Newton polynomial itself is at most $`(m + 1) ((V + 1) R)^m`
+({forward}`TauCeti.norm_eval_newtonPolynomial_le`), and the two Newton polynomials differ by at most
+$`(m + 1) \delta ((2V + 3) R)^m`
+({forward}`TauCeti.norm_eval_newtonPolynomial_sub_eval_newtonPolynomial_le`).
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford (1995), Ch. I,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford (1995), Ch. I,
   §2.
 -/
 
@@ -62,8 +68,9 @@ namespace TauCeti
 
 variable {K : Type*} [RCLike K]
 
-/-- **Newton coefficients of a bounded sequence.** If `‖M k‖ ≤ V Rᵏ` for every `1 ≤ k ≤ j`, with
-`V, R ≥ 0`, then the `j`-th Newton coefficient of `M` satisfies `‖b_j‖ ≤ ((V + 1) R)ʲ`. -/
+/-- *Newton coefficients of a bounded sequence.* If $`\|M k\| \le V R^k` for every $`1 \le k \le j`,
+with $`V, R \ge 0`, then the {lean}`j`-th Newton coefficient of {lean}`M` satisfies
+$`\|b_j\| \le ((V + 1) R)^j`. -/
 theorem norm_newtonCoeff_le {M : ℕ → K} {V R : ℝ} (hV : 0 ≤ V) (hR : 0 ≤ R) {j : ℕ}
     (hM : ∀ k ≠ 0, k ≤ j → ‖M k‖ ≤ V * R ^ k) : ‖newtonCoeff M j‖ ≤ ((V + 1) * R) ^ j := by
   induction j using Nat.strong_induction_on with
@@ -97,9 +104,9 @@ theorem norm_newtonCoeff_le {M : ℕ → K} {V R : ℝ} (hV : 0 ≤ V) (hR : 0 �
       gcongr
       linarith
 
-/-- **Roots of the Newton polynomial of a bounded sequence.** If `‖M k‖ ≤ V Rᵏ` for every
-`1 ≤ k ≤ m`, with `V, R ≥ 0`, then every root `z` of the Newton polynomial
-`Xᵐ - b₁ Xᵐ⁻¹ + ⋯ + (-1)ᵐ bₘ` of `M` satisfies `‖z‖ ≤ 2 (V + 1) R`. -/
+/-- *Roots of the Newton polynomial of a bounded sequence.* If $`\|M k\| \le V R^k` for every
+$`1 \le k \le m`, with $`V, R \ge 0`, then every root {lean}`z` of the Newton polynomial
+$`X^m - b_1 X^{m-1} + \cdots + (-1)^m b_m` of {lean}`M` satisfies $`\|z\| \le 2 (V + 1) R`. -/
 theorem norm_le_of_mem_roots_newtonPolynomial {M : ℕ → K} {V R : ℝ} (hV : 0 ≤ V) (hR : 0 ≤ R)
     {m : ℕ} (hM : ∀ k ≠ 0, k ≤ m → ‖M k‖ ≤ V * R ^ k) {z : K}
     (hz : z ∈ (newtonPolynomial M m).roots) :
@@ -111,9 +118,10 @@ theorem norm_le_of_mem_roots_newtonPolynomial {M : ℕ → K} {V R : ℝ} (hV : 
   rw [Nat.sub_sub_self hi.le] at h
   simpa [h] using norm_newtonCoeff_le hV hR fun k hk hki => hM k hk (hki.trans (Nat.sub_le m i))
 
-/-- **Newton coefficients are Lipschitz on bounded sequences.** If `‖M k‖ ≤ V Rᵏ` and
-`‖M' k - M k‖ ≤ δ Rᵏ` for every `1 ≤ k ≤ j`, with `V, R ≥ 0` and `0 ≤ δ ≤ 1`, then the `j`-th
-Newton coefficients of `M` and `M'` satisfy `‖b_j(M') - b_j(M)‖ ≤ δ ((2V + 3) R)ʲ`. -/
+/-- *Newton coefficients are Lipschitz on bounded sequences.* If $`\|M k\| \le V R^k` and
+$`\|M' k - M k\| \le \delta R^k` for every $`1 \le k \le j`, with $`V, R \ge 0` and
+$`0 \le \delta \le 1`, then the {lean}`j`-th Newton coefficients of {lean}`M` and {lean}`M'` satisfy
+$`\|b_j(M') - b_j(M)\| \le \delta ((2V + 3) R)^j`. -/
 theorem norm_newtonCoeff_sub_le {M M' : ℕ → K} {V R δ : ℝ} (hV : 0 ≤ V) (hR : 0 ≤ R)
     (hδ₀ : 0 ≤ δ) (hδ : δ ≤ 1) {j : ℕ} (hM : ∀ k ≠ 0, k ≤ j → ‖M k‖ ≤ V * R ^ k)
     (hM' : ∀ k ≠ 0, k ≤ j → ‖M' k - M k‖ ≤ δ * R ^ k) :
@@ -169,10 +177,10 @@ theorem norm_newtonCoeff_sub_le {M M' : ℕ → K} {V R δ : ℝ} (hV : 0 ≤ V)
     _ ≤ δ * (2 * V + 3) * (2 * V + 3) ^ (j - 1) * R ^ j := by gcongr <;> linarith
     _ = _ := by rw [mul_assoc δ, ← pow_succ', Nat.sub_add_cancel (by omega), mul_pow, mul_assoc]
 
-/-- **The Newton polynomial is Lipschitz on bounded sequences.** If `‖M k‖ ≤ V Rᵏ` and
-`‖M' k - M k‖ ≤ δ Rᵏ` for every `1 ≤ k ≤ m`, with `V, R ≥ 0` and `0 ≤ δ ≤ 1`, then the
-coefficients of `Xⁱ` in the Newton polynomials of degree `m` of `M` and `M'` differ by at most
-`δ ((2V + 3) R)^(m - i)`. -/
+/-- *The Newton polynomial is Lipschitz on bounded sequences.* If $`\|M k\| \le V R^k` and
+$`\|M' k - M k\| \le \delta R^k` for every $`1 \le k \le m`, with $`V, R \ge 0` and
+$`0 \le \delta \le 1`, then the coefficients of $`X^i` in the Newton polynomials of degree {lean}`m`
+of {lean}`M` and {lean}`M'` differ by at most $`\delta ((2V + 3) R)^{m - i}`. -/
 theorem norm_coeff_newtonPolynomial_sub_coeff_newtonPolynomial_le {M M' : ℕ → K} {V R δ : ℝ}
     (hV : 0 ≤ V) (hR : 0 ≤ R) (hδ₀ : 0 ≤ δ) (hδ : δ ≤ 1) {m : ℕ}
     (hM : ∀ k ≠ 0, k ≤ m → ‖M k‖ ≤ V * R ^ k) (hM' : ∀ k ≠ 0, k ≤ m → ‖M' k - M k‖ ≤ δ * R ^ k)
@@ -198,9 +206,9 @@ theorem norm_coeff_newtonPolynomial_sub_coeff_newtonPolynomial_le {M M' : ℕ �
       norm_zero]
     positivity
 
-/-- **Values of the Newton polynomial on a disc.** If `‖M k‖ ≤ V Rᵏ` for every `1 ≤ k ≤ m`, with
-`V ≥ 0`, then the Newton polynomial of degree `m` of `M` is bounded by `(m + 1) ((V + 1) R)ᵐ`
-on the closed disc of radius `R`. -/
+/-- *Values of the Newton polynomial on a disc.* If $`\|M k\| \le V R^k` for every $`1 \le k \le m`,
+with $`V \ge 0`, then the Newton polynomial of degree {lean}`m` of {lean}`M` is bounded by
+$`(m + 1) ((V + 1) R)^m` on the closed disc of radius {lean}`R`. -/
 theorem norm_eval_newtonPolynomial_le {M : ℕ → K} {V R : ℝ} (hV : 0 ≤ V) {m : ℕ}
     (hM : ∀ k ≠ 0, k ≤ m → ‖M k‖ ≤ V * R ^ k) {w : K} (hw : ‖w‖ ≤ R) :
     ‖(newtonPolynomial M m).eval w‖ ≤ (m + 1) * ((V + 1) * R) ^ m := by
@@ -220,10 +228,11 @@ theorem norm_eval_newtonPolynomial_le {M : ℕ → K} {V R : ℝ} (hV : 0 ≤ V)
     hw).trans_eq ?_
   rw [mul_pow, mul_assoc]
 
-/-- **Values of the Newton polynomial are Lipschitz on bounded sequences, uniformly on a disc.**
-If `‖M k‖ ≤ V Rᵏ` and `‖M' k - M k‖ ≤ δ Rᵏ` for every `1 ≤ k ≤ m`, with `V ≥ 0` and `0 ≤ δ ≤ 1`,
-then at every point `w` of the closed disc of radius `R` the values of the Newton polynomials of
-degree `m` of `M` and `M'` differ by at most `(m + 1) δ ((2V + 3) R)ᵐ`. -/
+/-- *Values of the Newton polynomial are Lipschitz on bounded sequences, uniformly on a disc.* If
+$`\|M k\| \le V R^k` and $`\|M' k - M k\| \le \delta R^k` for every $`1 \le k \le m`, with
+$`V \ge 0` and $`0 \le \delta \le 1`, then at every point {lean}`w` of the closed disc of radius
+{lean}`R` the values of the Newton polynomials of degree {lean}`m` of {lean}`M` and {lean}`M'`
+differ by at most $`(m + 1) \delta ((2V + 3) R)^m`. -/
 theorem norm_eval_newtonPolynomial_sub_eval_newtonPolynomial_le {M M' : ℕ → K} {V R δ : ℝ}
     (hV : 0 ≤ V) (hδ₀ : 0 ≤ δ) (hδ : δ ≤ 1) {m : ℕ}
     (hM : ∀ k ≠ 0, k ≤ m → ‖M k‖ ≤ V * R ^ k) (hM' : ∀ k ≠ 0, k ≤ m → ‖M' k - M k‖ ≤ δ * R ^ k)
@@ -248,10 +257,10 @@ theorem norm_eval_newtonPolynomial_sub_eval_newtonPolynomial_le {M M' : ℕ → 
   rw [mul_pow]
   ring
 
-/-- **Uniform convergence of Newton polynomials.** Let `M i x` be sequences depending on a
-parameter `x` and converging, along a filter and uniformly in `x ∈ s`, to sequences `M₀ x` with
-`‖M₀ x k‖ ≤ V Rᵏ` for `1 ≤ k ≤ m`. Then every coefficient of the Newton polynomial of degree `m`
-of `M i x` converges uniformly on `s` to that of `M₀ x`. -/
+/-- *Uniform convergence of Newton polynomials.* Let $`M(i, x)` be sequences depending on a
+parameter $`x` and converging, along a filter and uniformly in $`x \in s`, to sequences $`M_0 x`
+with $`\|M_0 x k\| \le V R^k` for $`1 \le k \le m`. Then every coefficient of the Newton polynomial
+of degree {lean}`m` of $`M(i, x)` converges uniformly on {lean}`s` to that of $`M_0 x`. -/
 theorem tendstoUniformlyOn_coeff_newtonPolynomial {ι X : Type*} {l : Filter ι} {s : Set X}
     {M : ι → X → ℕ → K} {M₀ : X → ℕ → K} {V R : ℝ} {m : ℕ} (hV : 0 ≤ V) (hR : 0 ≤ R)
     (hM₀ : ∀ x ∈ s, ∀ k ≠ 0, k ≤ m → ‖M₀ x k‖ ≤ V * R ^ k)
@@ -290,8 +299,8 @@ section Smooth
 variable {𝕜 E L : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedField L] [NormedAlgebra 𝕜 L]
 
-/-- **Newton coefficients of smooth families.** If every term `M u j` of a family of sequences is
-`Cⁿ` in `u` at `u₀`, then so is every Newton coefficient of `M u`. -/
+/-- *Newton coefficients of smooth families.* If every term $`M(u, j)` of a family of sequences is
+$`C^n` in $`u` at {lean}`u₀`, then so is every Newton coefficient of $`M(u)`. -/
 theorem contDiffAt_newtonCoeff {M : E → ℕ → L} {u₀ : E} {n : WithTop ℕ∞}
     (hM : ∀ j, ContDiffAt 𝕜 n (fun u ↦ M u j) u₀) (k : ℕ) :
     ContDiffAt 𝕜 n (fun u ↦ newtonCoeff (M u) k) u₀ := by

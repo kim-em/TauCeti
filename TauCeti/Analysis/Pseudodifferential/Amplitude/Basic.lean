@@ -11,68 +11,82 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.Fourier.Parametric.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amplitudes
 
-An *amplitude* of order `m` on `ℝⁿ` (`TauCeti.Amplitude n V W m`) is a smooth map
-`a : ℝⁿ × ℝⁿ × ℝⁿ → (V →L[ℂ] W)` of an output position `x`, an input position `y` and a
-frequency `ξ` such that, on every compact set of pairs of positions,
+An _amplitude_ of order $`m` on $`\mathbb{R}^n` ({forward}`TauCeti.Amplitude` with $`n`, $`V`, $`W`
+and $`m`) is a smooth map $`a` from $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}^n` to the
+continuous $`\mathbb{C}`-linear maps from $`V` to $`W` of an output position $`x`, an input position
+$`y` and a frequency $`\xi` such that, on every compact set of pairs of positions,
 
-`‖∂_x^α ∂_y^γ ∂_ξ^β a(x, y, ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)`.
+$`\|\partial_x^\alpha \partial_y^\gamma \partial_\xi^\beta a(x, y, \xi)\| \le C \langle\xi\rangle^{m - |\beta|}`.
 
 Its quantization is the oscillatory integral
-`Op(a) u (x) = (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(x, y, ξ) u(y) dy dξ`. A symbol `b(x, ξ)` is an
-amplitude independent of `y`, and `b(y, ξ)` is the amplitude of its right quantization; the
-composition, adjoint and coordinate change formulas of the pseudodifferential calculus produce
-amplitudes depending on both positions. Amplitudes with proper input support, vanishing for input
-positions outside a compact set as long as the output position stays in a compact set, reduce to
-left symbols (`TauCeti.Amplitude.leftSymbol`, in
-`TauCeti.Analysis.Pseudodifferential.Amplitude.LeftSymbol`); these include the amplitudes supported
-near the diagonal of properly supported operators.
+$`\operatorname{Op}(a) u (x) = (2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) a(x, y, \xi) u(y) \, dy \, d\xi`.
+A symbol $`b(x, \xi)` is an amplitude independent of $`y`, and $`b(y, \xi)` is the amplitude of its
+right quantization; the composition, adjoint and coordinate change formulas of the
+pseudodifferential calculus produce amplitudes depending on both positions. Amplitudes with proper
+input support, vanishing for input positions outside a compact set as long as the output position
+stays in a compact set, reduce to left symbols
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Amplitude.LeftSymbol")}`TauCeti.Amplitude.leftSymbol`,
+in {module -checked}`TauCeti.Analysis.Pseudodifferential.Amplitude.LeftSymbol`); these include the
+amplitudes supported near the diagonal of properly supported operators.
 
 ## Main declarations
 
-* `TauCeti.Amplitude`: amplitudes, with the derivatives `TauCeti.Amplitude.spatialDerivFst`
-  (`∂_{x_j}`), `TauCeti.Amplitude.spatialDerivSnd` (`∂_{y_j}`) and
-  `TauCeti.Amplitude.frequencyDeriv` (`∂_{ξ_j}`, lowering the order by one), which commute with
-  each other (`TauCeti.Amplitude.spatialDerivFst_spatialDerivSnd_comm` and its companions).
-* `TauCeti.Amplitude.exists_norm_mixedDeriv_le_of_leibniz`: symbol estimates for a family of
-  functions of `(x, ξ)` built from amplitudes, from its Leibniz rules and a bound on the family.
-* `TauCeti.Amplitude.diagonal`: the restriction `(x, ξ) ↦ a(x, x, ξ)` of an amplitude to the
-  diagonal, a symbol of order `m`, with the Leibniz rules `TauCeti.Amplitude.spatialDeriv_diagonal`
-  and `TauCeti.Amplitude.frequencyDeriv_diagonal`.
-* `TauCeti.Amplitude.ofRight`: the amplitude `b(y, ξ)` of the right quantization of a symbol `b`.
-* `TauCeti.Amplitude.ofBoundedFrequencySupport`: a smooth coefficient vanishing at all large
-  frequencies, an amplitude of every order; so a smooth coefficient agreeing with an amplitude at
-  all large frequencies is an amplitude of the same order
-  (`TauCeti.Amplitude.exists_coefficient_eq_of_forall_le_norm`).
-* `TauCeti.Amplitude.smulPositions`: the product `φ(x, y) a(x, y, ξ)` with a smooth function of the
-  positions, an amplitude of the same order; cutoffs `φ(x, y) = χ(x - y)` localize the kernel near
-  the diagonal.
-* `TauCeti.Amplitude.norm_iteratedFDeriv_slice_le` and
-  `TauCeti.Amplitude.exists_norm_iteratedFDeriv_slice_apply_le`: bounds `C ⟨ξ⟩^m` on the
-  derivatives of the input slices `y ↦ a(x, y, ξ)` from the mixed derivatives `∂_y^γ a`, and on
-  those of `y ↦ a(x, y, ξ) (u y)` for a Schwartz function `u` by the Leibniz rule.
-* `TauCeti.Amplitude.HasProperInputSupport`: for output positions in a compact set, the amplitude
-  vanishes for input positions outside a compact set; then its estimates hold uniformly in `y`
-  for `x` in a compact set (`TauCeti.Amplitude.HasProperInputSupport.exists_bound`). Amplitudes
-  supported near the diagonal have it (`TauCeti.Amplitude.hasProperInputSupport_of_lt_dist`).
-* `TauCeti.Amplitude.HasProperInputSupport.exists_norm_fourier_slice_le`: rapid decay
-  `‖â(x, θ, ξ)‖ ≤ C ⟨ξ⟩^m ⟨θ⟩^(-r)` of the Fourier transform `â(x, θ, ξ)` of the input slice
-  `y ↦ a(x, y, ξ)`, uniformly for `x` in a compact set, and
-  `TauCeti.Amplitude.HasProperInputSupport.fourier_spatialDerivSnd_slice`, the Fourier transform
-  of `∂_{y_j} a`.
-* `TauCeti.quantizeAmplitudeValue`: the quantization of an amplitude on a Schwartz function, with
-  `TauCeti.quantizeAmplitudeValue_eq_smul_oscillatoryIntegral` identifying it with the oscillatory
-  integral above, and `TauCeti.quantizeAmplitudeValue_eq_quantizeSchwartzValue` with the
-  quantization of a symbol when `a` does not depend on `y`.
+* {forward}`TauCeti.Amplitude`: amplitudes, with the derivatives
+  {forward}`TauCeti.Amplitude.spatialDerivFst` ($`\partial_{x_j}`),
+  {forward}`TauCeti.Amplitude.spatialDerivSnd` ($`\partial_{y_j}`) and
+  {forward}`TauCeti.Amplitude.frequencyDeriv` ($`\partial_{\xi_j}`, lowering the order by one),
+  which commute with each other ({forward}`TauCeti.Amplitude.spatialDerivFst_spatialDerivSnd_comm`
+  and its companions).
+* {forward}`TauCeti.Amplitude.exists_norm_mixedDeriv_le_of_leibniz`: symbol estimates for a family
+  of functions of $`(x, \xi)` built from amplitudes, from its Leibniz rules and a bound on the
+  family.
+* {forward}`TauCeti.Amplitude.diagonal`: the restriction $`(x, \xi) \mapsto a(x, x, \xi)` of an
+  amplitude to the diagonal, a symbol of order $`m`, with the Leibniz rules
+  {forward}`TauCeti.Amplitude.spatialDeriv_diagonal` and
+  {forward}`TauCeti.Amplitude.frequencyDeriv_diagonal`.
+* {forward}`TauCeti.Amplitude.ofRight`: the amplitude $`b(y, \xi)` of the right quantization of a
+  symbol $`b`.
+* {forward}`TauCeti.Amplitude.ofBoundedFrequencySupport`: a smooth coefficient vanishing at all
+  large frequencies, an amplitude of every order; so a smooth coefficient agreeing with an amplitude
+  at all large frequencies is an amplitude of the same order
+  ({forward}`TauCeti.Amplitude.exists_coefficient_eq_of_forall_le_norm`).
+* {forward}`TauCeti.Amplitude.smulPositions`: the product $`\varphi(x, y) a(x, y, \xi)` with a
+  smooth function of the positions, an amplitude of the same order; cutoffs
+  $`\varphi(x, y) = \chi(x - y)` localize the kernel near the diagonal.
+* {forward}`TauCeti.Amplitude.norm_iteratedFDeriv_slice_le` and
+  {forward}`TauCeti.Amplitude.exists_norm_iteratedFDeriv_slice_apply_le`: bounds
+  $`C \langle\xi\rangle^m` on the derivatives of the input slices $`y \mapsto a(x, y, \xi)` from the
+  mixed derivatives $`\partial_y^\gamma a`, and on those of $`y \mapsto a(x, y, \xi) (u y)` for a
+  Schwartz function $`u` by the Leibniz rule.
+* {forward}`TauCeti.Amplitude.HasProperInputSupport`: for output positions in a compact set, the
+  amplitude vanishes for input positions outside a compact set; then its estimates hold uniformly in
+  $`y` for $`x` in a compact set ({forward}`TauCeti.Amplitude.HasProperInputSupport.exists_bound`).
+  Amplitudes supported near the diagonal have it
+  ({forward}`TauCeti.Amplitude.hasProperInputSupport_of_lt_dist`).
+* {forward}`TauCeti.Amplitude.HasProperInputSupport.exists_norm_fourier_slice_le`: rapid decay
+  $`\|\hat a(x, \theta, \xi)\| \le C \langle\xi\rangle^m \langle\theta\rangle^{-r}` of the Fourier
+  transform $`\hat a(x, \theta, \xi)` of the input slice $`y \mapsto a(x, y, \xi)`, uniformly for
+  $`x` in a compact set, and
+  {forward}`TauCeti.Amplitude.HasProperInputSupport.fourier_spatialDerivSnd_slice`, the Fourier
+  transform of $`\partial_{y_j} a`.
+* {forward}`TauCeti.quantizeAmplitudeValue`: the quantization of an amplitude on a Schwartz
+  function, with {forward}`TauCeti.quantizeAmplitudeValue_eq_smul_oscillatoryIntegral` identifying
+  it with the oscillatory integral above, and
+  {forward}`TauCeti.quantizeAmplitudeValue_eq_quantizeSchwartzValue` with the quantization of a
+  symbol when $`a` does not depend on $`y`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.21)–(1.28).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §7.8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §7.8.
 -/
 
 public section
@@ -86,9 +100,10 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The directions of the mixed derivative `∂_x^α ∂_y^γ ∂_ξ^β` in `ℝⁿ × ℝⁿ × ℝⁿ`: the standard
-basis vectors of the output position space named by `α`, followed by those of the input position
-space named by `γ` and those of the frequency space named by `β`. -/
+/-- The directions of the mixed derivative $`\partial_x^\alpha \partial_y^\gamma \partial_\xi^\beta`
+in $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}^n`: the standard basis vectors of the output
+position space named by {lean}`α`, followed by those of the input position space named by {lean}`γ`
+and those of the frequency space named by {lean}`β`. -/
 def amplitudeDirections (α γ β : List (Fin n)) :
     List (CoordinateSpace n × CoordinateSpace n × CoordinateSpace n) :=
   α.map (fun j ↦ (EuclideanSpace.single j 1, 0)) ++ (mixedDirections γ β).map fun v ↦ (0, v)
@@ -122,19 +137,24 @@ theorem length_amplitudeDirections (α γ β : List (Fin n)) :
     (amplitudeDirections α γ β).length = α.length + γ.length + β.length := by
   simp [amplitudeDirections_def, Nat.add_assoc]
 
-/-- An **amplitude** of order `m` on `ℝⁿ`: a smooth map `a : ℝⁿ × ℝⁿ × ℝⁿ → (V →L[ℂ] W)`,
-`(x, y, ξ) ↦ a(x, y, ξ)`, of an output position `x`, an input position `y` and a frequency `ξ`,
-such that on every compact set `K` of pairs of positions every mixed derivative satisfies
+/-- An *amplitude* of order {lean}`m` on $`\mathbb{R}^n`: a smooth map $`a` from
+$`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}^n` to the continuous $`\mathbb{C}`-linear maps
+from $`V` to $`W`, $`(x, y, \xi) \mapsto a(x, y, \xi)`, of an output position $`x`, an input
+position $`y` and a frequency $`\xi`, such that on every compact set $`K` of pairs of positions
+every mixed derivative satisfies
 
-`‖∂_x^α ∂_y^γ ∂_ξ^β a(x, y, ξ)‖ ≤ C_{K,α,γ,β} ⟨ξ⟩^(m - |β|)` for `(x, y) ∈ K` and all `ξ`.
+$`\|\partial_x^\alpha \partial_y^\gamma \partial_\xi^\beta a(x, y, \xi)\| \le C_{K,\alpha,\gamma,\beta} \langle\xi\rangle^{m - |\beta|}`
+for $`(x, y) \in K` and all $`\xi`.
 
-The quantization of `a` is `u ↦ (2π)^(-n) ∫∫ e^{i(x-y)·ξ} a(x, y, ξ) u(y) dy dξ`
-(`TauCeti.quantizeAmplitudeValue`). A symbol `b(x, ξ)` is the amplitude independent of `y`. -/
+The quantization of $`a` is
+$`u \mapsto (2\pi)^{-n} \iint e^{i(x-y)\cdot\xi} a(x, y, \xi) u(y) \, dy \, d\xi`
+({forward}`TauCeti.quantizeAmplitudeValue`). A symbol $`b(x, \xi)` is the amplitude independent of
+$`y`. -/
 @[ext]
 structure Amplitude (n : ℕ) (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℂ V]
     [NormedAddCommGroup W] [NormedSpace ℂ W] (m : ℝ) where
-  /-- The coefficient `a(x, y, ξ)` of the amplitude at the output position `x`, the input position
-  `y` and the frequency `ξ`. -/
+  /-- The coefficient $`a(x, y, \xi)` of the amplitude at the output position $`x`, the input
+  position $`y` and the frequency $`\xi`. -/
   coefficient : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W
   contDiff_coefficient : ContDiff ℝ ∞ coefficient
   exists_bound : ∀ K : Set (CoordinateSpace n × CoordinateSpace n), IsCompact K →
@@ -150,16 +170,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- The **quantization of an amplitude** `a(x, y, ξ)` on a Schwartz function `u`, evaluated at the
-output position `x`:
+/-- The *quantization of an amplitude* $`a(x, y, \xi)` on a Schwartz function {lean}`u`, evaluated
+at the output position {lean}`x`:
 
-`Op(a) u (x) = ∫ exp(2πi ⟪ζ, x⟫) 𝓕(y ↦ a(x, y, 2πζ) u(y))(ζ) dζ`,
+$`\operatorname{Op}(a) u (x) = \int \exp(2\pi i \langle\zeta, x\rangle) \mathcal{F}(y \mapsto a(x, y, 2\pi\zeta) u(y))(\zeta) \, d\zeta`,
 
-the iterated form, with Mathlib's Fourier transform `𝓕`, of the oscillatory integral
-`(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(x, y, ξ) u(y) dy dξ`
-(`TauCeti.quantizeAmplitudeValue_eq_smul_oscillatoryIntegral`). For an amplitude independent of
-`y` it is the quantization `TauCeti.quantizeSchwartzValue` of the symbol
-(`TauCeti.quantizeAmplitudeValue_eq_quantizeSchwartzValue`). -/
+the iterated form, with Mathlib's Fourier transform $`\mathcal{F}`, of the oscillatory integral
+$`(2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) a(x, y, \xi) u(y) \, dy \, d\xi`
+({forward}`TauCeti.quantizeAmplitudeValue_eq_smul_oscillatoryIntegral`). For an amplitude
+independent of $`y` it is the quantization {name}`TauCeti.quantizeSchwartzValue` of the symbol
+({forward}`TauCeti.quantizeAmplitudeValue_eq_quantizeSchwartzValue`). -/
 def quantizeAmplitudeValue (a : E × E × E → V →L[ℂ] W) (u : 𝓢(E, V)) (x : E) : W :=
   ∫ ζ, 𝐞 ⟪ζ, x⟫ • 𝓕 (fun y ↦ a (x, y, (2 * π) • ζ) (u y)) ζ
 
@@ -167,16 +187,16 @@ theorem quantizeAmplitudeValue_def (a : E × E × E → V →L[ℂ] W) (u : 𝓢
     quantizeAmplitudeValue a u x = ∫ ζ, 𝐞 ⟪ζ, x⟫ • 𝓕 (fun y ↦ a (x, y, (2 * π) • ζ) (u y)) ζ :=
   (rfl)
 
-/-- Into a space which is not complete, `quantizeAmplitudeValue` vanishes because the Bochner
-integral defining it is `0`. -/
+/-- Into a space which is not complete, {name}`quantizeAmplitudeValue` vanishes because the Bochner
+integral defining it is $`0`. -/
 theorem quantizeAmplitudeValue_of_not_completeSpace (hW : ¬CompleteSpace W)
     (a : E × E × E → V →L[ℂ] W) (u : 𝓢(E, V)) :
     quantizeAmplitudeValue a u = 0 :=
   funext fun x ↦ by simp [quantizeAmplitudeValue_def, integral_of_not_completeSpace hW]
 
-/-- An amplitude `a(x, y, ξ) = b(x, ξ)` independent of the input position quantizes to the
-quantization of the symbol `b` (for complete `V`, with both sides vanishing when `W` is
-incomplete). -/
+/-- An amplitude $`a(x, y, \xi) = b(x, \xi)` independent of the input position quantizes to the
+quantization of the symbol {lean}`b` (for complete {lean}`V`, with both sides vanishing when
+{lean}`W` is incomplete). -/
 theorem quantizeAmplitudeValue_eq_quantizeSchwartzValue [CompleteSpace V]
     (b : E × E → V →L[ℂ] W) (u : 𝓢(E, V)) (x : E) :
     quantizeAmplitudeValue (fun p ↦ b (p.1, p.2.2)) u x = quantizeSchwartzValue b u x := by
@@ -193,9 +213,10 @@ theorem quantizeAmplitudeValue_eq_quantizeSchwartzValue [CompleteSpace V]
     Real.fourier_eq]
   simp only [Circle.smul_def]
 
-/-- **Comparison of quantizations by their integrands.** If two amplitudes satisfy
-`c'(x, y, ξ) (u y) = r • c(x, y, ξ) (w y)` at the output position `x` for all `y` and `ξ`, then
-their quantizations satisfy `Op(c') u (x) = r • Op(c) w (x)`. -/
+/-- *Comparison of quantizations by their integrands.* If two amplitudes satisfy
+$`c'(x, y, \xi) (u y) = r \cdot c(x, y, \xi) (w y)` at the output position {lean}`x` for all $`y`
+and $`\xi`, then their quantizations satisfy
+$`\operatorname{Op}(c') u (x) = r \cdot \operatorname{Op}(c) w (x)`. -/
 theorem quantizeAmplitudeValue_eq_smul_of_forall_apply_eq {V' : Type*} [NormedAddCommGroup V']
     [NormedSpace ℂ V'] {c : E × E × E → V →L[ℂ] W} {c' : E × E × E → V' →L[ℂ] W} {u : 𝓢(E, V')}
     {w : 𝓢(E, V)} {x : E} (r : ℝ) (h : ∀ y ξ, c' (x, y, ξ) (u y) = r • c (x, y, ξ) (w y)) :
@@ -203,10 +224,12 @@ theorem quantizeAmplitudeValue_eq_smul_of_forall_apply_eq {V' : Type*} [NormedAd
   simp only [quantizeAmplitudeValue_def, h, Real.fourier_eq, Circle.smul_def, smul_comm _ r,
     integral_smul]
 
-/-- **The quantization of an amplitude as an oscillatory integral.** The quantization of an
-amplitude `a` on a Schwartz function `u` at `x` is `(2π)⁻ⁿ` times the oscillatory integral of
-`b(y, ξ) = exp(i ⟪x, ξ⟫) a(x, y, ξ) u(y)`, with `n = finrank ℝ E`: the textbook formula
-`(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(x, y, ξ) u(y) dy dξ`, with the position integral inside. -/
+/-- *The quantization of an amplitude as an oscillatory integral.* The quantization of an amplitude
+{lean}`a` on a Schwartz function {lean}`u` at {lean}`x` is $`(2\pi)^{-n}` times the oscillatory
+integral of $`b(y, \xi) = \exp(i \langle x, \xi\rangle) a(x, y, \xi) u(y)`, with
+$`n = \operatorname{finrank}(\mathbb{R}, E)`: the textbook formula
+$`(2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) a(x, y, \xi) u(y) \, dy \, d\xi`, with the
+position integral inside. -/
 theorem quantizeAmplitudeValue_eq_smul_oscillatoryIntegral (a : E × E × E → V →L[ℂ] W)
     (u : 𝓢(E, V)) (x : E) :
     quantizeAmplitudeValue a u x = ((2 * π) ^ finrank ℝ E)⁻¹ •
@@ -237,7 +260,7 @@ private theorem contDiff_iteratedFDerivAlong_singleton (a : Amplitude n V W m)
     ContDiff ℝ ∞ (iteratedFDerivAlong ℝ [d] a.coefficient) :=
   a.contDiff_coefficient.iteratedFDerivAlong [d] (by simp)
 
-/-- The derivative `∂_{x_j} a` in the output position, an amplitude of the same order. -/
+/-- The derivative $`\partial_{x_j} a` in the output position, an amplitude of the same order. -/
 def spatialDerivFst (j : Fin n) (a : Amplitude n V W m) : Amplitude n V W m where
   coefficient := iteratedFDerivAlong ℝ [(EuclideanSpace.single j 1, 0)] a.coefficient
   contDiff_coefficient := a.contDiff_iteratedFDerivAlong_singleton _
@@ -251,7 +274,7 @@ def spatialDerivFst (j : Fin n) (a : Amplitude n V W m) : Amplitude n V W m wher
         List.append_assoc]
       exact List.Perm.append_left _ (by rw [← List.append_assoc]; exact List.perm_append_comm)
 
-/-- The derivative `∂_{y_j} a` in the input position, an amplitude of the same order. -/
+/-- The derivative $`\partial_{y_j} a` in the input position, an amplitude of the same order. -/
 def spatialDerivSnd (j : Fin n) (a : Amplitude n V W m) : Amplitude n V W m where
   coefficient := iteratedFDerivAlong ℝ [(0, EuclideanSpace.single j 1, 0)] a.coefficient
   contDiff_coefficient := a.contDiff_iteratedFDerivAlong_singleton _
@@ -265,7 +288,7 @@ def spatialDerivSnd (j : Fin n) (a : Amplitude n V W m) : Amplitude n V W m wher
         List.append_assoc]
       exact List.Perm.append_left _ (List.Perm.append_left _ (List.perm_append_comm))
 
-/-- The derivative `∂_{ξ_j} a` in the frequency, an amplitude of order `m - 1`. -/
+/-- The derivative $`\partial_{\xi_j} a` in the frequency, an amplitude of order $`m - 1`. -/
 def frequencyDeriv (j : Fin n) (a : Amplitude n V W m) : Amplitude n V W (m - 1) where
   coefficient := iteratedFDerivAlong ℝ [(0, 0, EuclideanSpace.single j 1)] a.coefficient
   contDiff_coefficient := a.contDiff_iteratedFDerivAlong_singleton _
@@ -306,19 +329,22 @@ theorem coefficient_frequencyDeriv (j : Fin n) (a : Amplitude n V W m)
 
 section Comm
 
-/-- The coefficient of `∂_{x_j} a` as a directional derivative of the coefficient of `a`. -/
+/-- The coefficient of $`\partial_{x_j} a` as a directional derivative of the coefficient of
+{lean}`a`. -/
 theorem coefficient_spatialDerivFst_eq_iteratedFDerivAlong (j : Fin n) (a : Amplitude n V W m) :
     (spatialDerivFst j a).coefficient =
       iteratedFDerivAlong ℝ [(EuclideanSpace.single j 1, 0)] a.coefficient :=
   (rfl)
 
-/-- The coefficient of `∂_{y_j} a` as a directional derivative of the coefficient of `a`. -/
+/-- The coefficient of $`\partial_{y_j} a` as a directional derivative of the coefficient of
+{lean}`a`. -/
 theorem coefficient_spatialDerivSnd_eq_iteratedFDerivAlong (j : Fin n) (a : Amplitude n V W m) :
     (spatialDerivSnd j a).coefficient =
       iteratedFDerivAlong ℝ [(0, EuclideanSpace.single j 1, 0)] a.coefficient :=
   (rfl)
 
-/-- The coefficient of `∂_{ξ_j} a` as a directional derivative of the coefficient of `a`. -/
+/-- The coefficient of $`\partial_{\xi_j} a` as a directional derivative of the coefficient of
+{lean}`a`. -/
 theorem coefficient_frequencyDeriv_eq_iteratedFDerivAlong (j : Fin n) (a : Amplitude n V W m) :
     (frequencyDeriv j a).coefficient =
       iteratedFDerivAlong ℝ [(0, 0, EuclideanSpace.single j 1)] a.coefficient :=
@@ -372,8 +398,9 @@ private theorem map_snd_amplitudeDirections_nil (γ β : List (Fin n)) :
       mixedDirections γ β := by
   simp [amplitudeDirections, Function.comp_def]
 
-/-- The amplitude `a(x, y, ξ) = b(y, ξ)` of the **right quantization**
-`u ↦ (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) b(y, ξ) u(y) dy dξ` of a symbol `b`. -/
+/-- The amplitude $`a(x, y, \xi) = b(y, \xi)` of the *right quantization*
+$`u \mapsto (2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) b(y, \xi) u(y) \, dy \, d\xi` of a
+symbol {lean}`b`. -/
 def ofRight (b : Symbol n V W m) : Amplitude n V W m where
   coefficient p := b.coefficient p.2
   contDiff_coefficient := b.contDiff_coefficient.comp contDiff_snd
@@ -398,8 +425,8 @@ theorem coefficient_ofRight (b : Symbol n V W m)
     (ofRight b).coefficient p = b.coefficient p.2 :=
   (rfl)
 
-/-- The derivatives of the amplitude `b(y, ξ)` of a right quantization in the input position and
-the frequency are those of `b`. -/
+/-- The derivatives of the amplitude $`b(y, \xi)` of a right quantization in the input position and
+the frequency are those of {lean}`b`. -/
 theorem iteratedFDerivAlong_amplitudeDirections_nil_ofRight (b : Symbol n V W m)
     (γ β : List (Fin n)) (x y ξ : CoordinateSpace n) :
     iteratedFDerivAlong ℝ (amplitudeDirections [] γ β) (ofRight b).coefficient (x, y, ξ) =
@@ -416,9 +443,9 @@ section BoundedFrequencySupport
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- A family of coefficients `f p`, smooth in `(x, y, ξ)` and `p` together and vanishing at every
-frequency of norm at least `R`, satisfies the amplitude estimates of every order on a compact set
-`S` of positions and parameters, with constants independent of `p`. -/
+/-- A family of coefficients $`f(p)`, smooth in $`(x, y, \xi)` and $`p` together and vanishing at
+every frequency of norm at least {lean}`R`, satisfies the amplitude estimates of every order on a
+compact set {lean}`S` of positions and parameters, with constants independent of $`p`. -/
 private theorem exists_bound_of_forall_le_norm_eq_zero
     {f : P → CoordinateSpace n × CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
     (hf : ContDiff ℝ ∞
@@ -465,9 +492,10 @@ private theorem exists_bound_of_forall_le_norm_eq_zero
     rw [iteratedFDerivAlong_eq_zero_of_eventuallyEq_zero hzero, norm_zero]
     exact mul_nonneg (le_max_right _ _) (rpow_weight_pos ξ _).le
 
-/-- A family of coefficients `f p`, smooth in `(x, y, ξ)` and `p` together, that vanishes at
-`(x, y, ξ)` whenever `((x, y), p)` lies outside a compact set `S` or `‖ξ‖ ≥ R`, satisfies the
-amplitude estimates of every order `s`, with constants independent of `p` and of the positions. -/
+/-- A family of coefficients $`f(p)`, smooth in $`(x, y, \xi)` and $`p` together, that vanishes at
+$`(x, y, \xi)` whenever $`((x, y), p)` lies outside a compact set {lean}`S` or $`\|\xi\| \ge R`,
+satisfies the amplitude estimates of every order {lean}`s`, with constants independent of $`p` and
+of the positions. -/
 theorem exists_bound_of_forall_notMem_or_le_norm_eq_zero
     {f : P → CoordinateSpace n × CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
     (hf : ContDiff ℝ ∞
@@ -492,9 +520,9 @@ theorem exists_bound_of_forall_notMem_or_le_norm_eq_zero
     rw [iteratedFDerivAlong_eq_zero_of_eventuallyEq_zero hzero, norm_zero]
     exact mul_nonneg hC (rpow_weight_pos ξ _).le
 
-/-- A smooth coefficient vanishing at every frequency of norm at least `R`, such as the difference
-of a coefficient and an amplitude agreeing at large frequencies, is an amplitude of every order
-`m`. -/
+/-- A smooth coefficient vanishing at every frequency of norm at least {lean}`R`, such as the
+difference of a coefficient and an amplitude agreeing at large frequencies, is an amplitude of every
+order {lean}`m`. -/
 def ofBoundedFrequencySupport
     (f : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (hf : ContDiff ℝ ∞ f) (R : ℝ) (hR : ∀ x y ξ, R ≤ ‖ξ‖ → f (x, y, ξ) = 0) :
@@ -514,8 +542,9 @@ theorem coefficient_ofBoundedFrequencySupport
     (ofBoundedFrequencySupport f hf R hR : Amplitude n V W m).coefficient = f :=
   (rfl)
 
-/-- A smooth coefficient that agrees with an amplitude `b` of order `m' ≤ m` at all frequencies of
-norm at least `R` is an amplitude of order `m`: the difference vanishes at large frequencies. -/
+/-- A smooth coefficient that agrees with an amplitude {lean}`b` of order $`m' \le m` at all
+frequencies of norm at least {lean}`R` is an amplitude of order {lean}`m`: the difference vanishes
+at large frequencies. -/
 theorem exists_coefficient_eq_of_forall_le_norm
     {f : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
     (hf : ContDiff ℝ ∞ f) {m' : ℝ} (b : Amplitude n V W m') (hm : m' ≤ m) (R : ℝ)
@@ -542,7 +571,7 @@ end BoundedFrequencySupport
 
 section SMulPositions
 
-/-- The pair of positions `(x, y)` of a point `(x, y, ξ)`, as a continuous linear map. -/
+/-- The pair of positions $`(x, y)` of a point $`(x, y, \xi)`, as a continuous linear map. -/
 private def positions :
     CoordinateSpace n × CoordinateSpace n × CoordinateSpace n →L[ℝ]
       CoordinateSpace n × CoordinateSpace n :=
@@ -553,8 +582,8 @@ private theorem positions_apply (p : CoordinateSpace n × CoordinateSpace n × C
     positions p = (p.1, p.2.1) :=
   (rfl)
 
-/-- The derivative of `p ↦ φ(x, y) • f(p)` along `v`: the product rule, where the derivative of `φ`
-only sees the position components of `v`. -/
+/-- The derivative of $`p \mapsto \varphi(x, y) \cdot f(p)` along {lean}`v`: the product rule, where
+the derivative of {lean}`φ` only sees the position components of {lean}`v`. -/
 private theorem iteratedFDerivAlong_singleton_smul_positions
     {φ : CoordinateSpace n × CoordinateSpace n → ℂ} (hφ : ContDiff ℝ ∞ φ)
     {f : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
@@ -577,8 +606,8 @@ private theorem smul_positions_contDiff {φ : CoordinateSpace n × CoordinateSpa
     (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ fun p ↦ φ (positions p) • f p :=
   (hφ.comp positions.contDiff).smul hf
 
-/-- The product rule for the derivative along `v` applied first, followed by the derivatives
-along `ds`. -/
+/-- The product rule for the derivative along {lean}`v` applied first, followed by the derivatives
+along {lean}`ds`. -/
 private theorem iteratedFDerivAlong_append_singleton_smul_positions
     {φ : CoordinateSpace n × CoordinateSpace n → ℂ} (hφ : ContDiff ℝ ∞ φ)
     {f : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
@@ -592,9 +621,9 @@ private theorem iteratedFDerivAlong_append_singleton_smul_positions
       (smul_positions_contDiff ((hφ.fderiv_right le_rfl).clm_apply contDiff_const) hf)
       (smul_positions_contDiff hφ (hf.iteratedFDerivAlong [v] (by simp))) _ (by simp)]
 
-/-- The induction step of `exists_bound_smul_positions` for a derivative along `v` that falls on
-`φ` or on `a`: bounds for the two terms of the product rule bound their sum. Here `b` is the
-amplitude `∂_v a`. -/
+/-- The induction step of {forward}`TauCeti.Amplitude.exists_bound_smul_positions` for a derivative
+along {lean}`v` that falls on {lean}`φ` or on {lean}`a`: bounds for the two terms of the product
+rule bound their sum. Here {lean}`b` is the amplitude $`\partial_v a`. -/
 private theorem exists_bound_append_singleton_smul_positions {m : ℝ} {a : Amplitude n V W m}
     {v : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n} (b : Amplitude n V W m)
     (hb : b.coefficient = iteratedFDerivAlong ℝ [v] a.coefficient)
@@ -615,8 +644,9 @@ private theorem exists_bound_append_singleton_smul_positions {m : ℝ} {a : Ampl
     Pi.add_apply, add_mul]
   exact (norm_add_le _ _).trans (add_le_add (hC₁ x y hxy ξ) (hC₂ x y hxy ξ))
 
-/-- The induction step of `exists_bound_smul_positions` for a frequency derivative `∂_{ξ_j}`: it
-does not see `φ`, and falls on `a` as the amplitude `∂_{ξ_j} a` of order `m - 1`. -/
+/-- The induction step of {forward}`TauCeti.Amplitude.exists_bound_smul_positions` for a frequency
+derivative $`\partial_{\xi_j}`: it does not see {lean}`φ`, and falls on {lean}`a` as the amplitude
+$`\partial_{\xi_j} a` of order $`m - 1`. -/
 private theorem exists_bound_append_frequency_smul_positions {m : ℝ} {a : Amplitude n V W m}
     (j : Fin n) {φ : CoordinateSpace n × CoordinateSpace n → ℂ} (hφ : ContDiff ℝ ∞ φ)
     {α γ β : List (Fin n)} {K : Set (CoordinateSpace n × CoordinateSpace n)}
@@ -643,8 +673,8 @@ private theorem exists_bound_append_frequency_smul_positions {m : ℝ} {a : Ampl
   push_cast
   ring_nf
 
-/-- The estimates of an amplitude multiplied by a smooth function `φ(x, y)` of the positions, by
-induction on the number of derivatives, peeling off the derivative applied first with the product
+/-- The estimates of an amplitude multiplied by a smooth function $`\varphi(x, y)` of the positions,
+by induction on the number of derivatives, peeling off the derivative applied first with the product
 rule. -/
 private theorem exists_bound_smul_positions :
     ∀ (k : ℕ) (α γ β : List (Fin n)), α.length + γ.length + β.length = k →
@@ -700,9 +730,9 @@ private theorem exists_bound_smul_positions :
       omega
     exact exists_bound_append_frequency_smul_positions j hφ (ih α γ β' hk' _ hφ K hK)
 
-/-- The product `φ(x, y) a(x, y, ξ)` of an amplitude with a smooth function of the positions, an
-amplitude of the same order. With a cutoff `φ(x, y) = χ(x - y)` it localizes the kernel of the
-quantization near the diagonal. -/
+/-- The product $`\varphi(x, y) a(x, y, \xi)` of an amplitude with a smooth function of the
+positions, an amplitude of the same order. With a cutoff $`\varphi(x, y) = \chi(x - y)` it localizes
+the kernel of the quantization near the diagonal. -/
 def smulPositions (φ : CoordinateSpace n × CoordinateSpace n → ℂ) (hφ : ContDiff ℝ ∞ φ)
     (a : Amplitude n V W m) : Amplitude n V W m where
   coefficient p := φ (p.1, p.2.1) • a.coefficient p
@@ -722,7 +752,7 @@ end SMulPositions
 
 /-! ### Slices -/
 
-/-- The derivative of the input-position slice `y ↦ a(x, y, ξ)`. -/
+/-- The derivative of the input-position slice $`y \mapsto a(x, y, \xi)`. -/
 private theorem fderiv_slice_snd_apply (a : Amplitude n V W m) (x y ξ v : CoordinateSpace n) :
     fderiv ℝ (fun y ↦ a.coefficient (x, y, ξ)) y v =
       fderiv ℝ a.coefficient (x, y, ξ) (0, v, 0) := by
@@ -731,8 +761,8 @@ private theorem fderiv_slice_snd_apply (a : Amplitude n V W m) (x y ξ v : Coord
   simp only [Function.comp_def] at h
   simp [h.fderiv]
 
-/-- The coordinate derivatives of the input-position slice `y ↦ a(x, y, ξ)` are the mixed
-derivatives `∂_y^γ a`. -/
+/-- The coordinate derivatives of the input-position slice $`y \mapsto a(x, y, \xi)` are the mixed
+derivatives $`\partial_y^\gamma a`. -/
 theorem coordinateDeriv_slice_snd (a : Amplitude n V W m) (γ : List (Fin n))
     (x y ξ : CoordinateSpace n) :
     coordinateDeriv γ (fun y ↦ a.coefficient (x, y, ξ)) y =
@@ -745,7 +775,7 @@ theorem coordinateDeriv_slice_snd (a : Amplitude n V W m) (γ : List (Fin n))
     iteratedFDerivAlong_comp_of_hasFDerivAt hφ a.contDiff_coefficient _ (by simp)]
   simp [amplitudeDirections_def, Function.comp_def]
 
-/-- The input-position slices `y ↦ a(x, y, ξ) (u y)` of an amplitude, applied to a Schwartz
+/-- The input-position slices $`y \mapsto a(x, y, \xi) (u y)` of an amplitude, applied to a Schwartz
 function, are smooth. -/
 theorem contDiff_coefficient_slice_apply (a : Amplitude n V W m) (x ξ : CoordinateSpace n)
     (u : 𝓢(CoordinateSpace n, V)) : ContDiff ℝ ∞ fun y ↦ a.coefficient (x, y, ξ) (u y) := by
@@ -756,9 +786,9 @@ theorem contDiff_coefficient_slice_apply (a : Amplitude n V W m) (x ξ : Coordin
   simpa only [Function.comp_def, ContinuousLinearMap.bilinearRestrictScalars_apply,
       ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.id_apply] using h
 
-/-- The `k`-th derivative of an input-position slice `y ↦ a(x, y, ξ)` at `y` is bounded by
-`(∑_r C_r) ⟨ξ⟩ ^ m` if each mixed derivative `∂_y^r a(x, y, ξ)` of order `k` is bounded by
-`C_r ⟨ξ⟩ ^ m`. -/
+/-- The {lean}`k`-th derivative of an input-position slice $`y \mapsto a(x, y, \xi)` at {lean}`y` is
+bounded by $`(\sum_r C_r) \langle\xi\rangle^m` if each mixed derivative $`\partial_y^r a(x, y, \xi)`
+of order {lean}`k` is bounded by $`C_r \langle\xi\rangle^m`. -/
 theorem norm_iteratedFDeriv_slice_le (a : Amplitude n V W m) {k : ℕ}
     {C : (Fin k → Fin n) → ℝ} {x y ξ : CoordinateSpace n}
     (hC : ∀ r, ‖iteratedFDerivAlong ℝ (amplitudeDirections [] (List.ofFn r) []) a.coefficient
@@ -773,11 +803,11 @@ theorem norm_iteratedFDeriv_slice_le (a : Amplitude n V W m) {k : ℕ}
   rw [coordinateDeriv_slice_snd]
   exact hC r
 
-/-- **Leibniz bound for the slices applied to a Schwartz function.** Given bounds `D l ≥ 0`, there
-is a constant `G`, depending only on `u`, `k` and the `D l`, such that for every amplitude `a`:
-if the derivatives of order `l ≤ k` of the slice `y ↦ a(x, y, ξ)` at `y` are bounded by
-`D l ⟨ξ⟩ ^ m`, then the `k`-th derivative of `y ↦ a(x, y, ξ) (u y)` at `y` is bounded by
-`G ⟨ξ⟩ ^ m`. -/
+/-- *Leibniz bound for the slices applied to a Schwartz function.* Given bounds $`D l \ge 0`, there
+is a constant $`G`, depending only on {lean}`u`, {lean}`k` and the $`D(l)`, such that for every
+amplitude $`a`: if the derivatives of order $`l \le k` of the slice $`y \mapsto a(x, y, \xi)` at
+$`y` are bounded by $`D l \langle\xi\rangle^m`, then the {lean}`k`-th derivative of
+$`y \mapsto a(x, y, \xi) (u y)` at $`y` is bounded by $`G \langle\xi\rangle^m`. -/
 theorem exists_norm_iteratedFDeriv_slice_apply_le (u : 𝓢(CoordinateSpace n, V)) (k : ℕ)
     {D : ℕ → ℝ} (hD : ∀ l, 0 ≤ D l) :
     ∃ G, 0 ≤ G ∧ ∀ (a : Amplitude n V W m) (x y ξ : CoordinateSpace n),
@@ -822,13 +852,15 @@ theorem exists_norm_iteratedFDeriv_slice_apply_le (u : 𝓢(CoordinateSpace n, V
 
 /-! ### Proper input support -/
 
-/-- An amplitude has **proper input support** if, for output positions in any compact set, it
-vanishes at all input positions outside some compact set: the projection of its support to the
-output position is proper. This holds for the amplitude of the right quantization of a symbol with
-compact spatial support, and for every amplitude supported near the diagonal, such as those of
-properly supported operators (`TauCeti.Amplitude.hasProperInputSupport_of_lt_dist`). For each
-output position the quantization is then an absolutely convergent iterated integral, and the
-amplitude reduces to a left symbol (`TauCeti.Amplitude.leftSymbol`). -/
+/-- An amplitude has *proper input support* if, for output positions in any compact set, it vanishes
+at all input positions outside some compact set: the projection of its support to the output
+position is proper. This holds for the amplitude of the right quantization of a symbol with compact
+spatial support, and for every amplitude supported near the diagonal, such as those of properly
+supported operators ({forward}`TauCeti.Amplitude.hasProperInputSupport_of_lt_dist`). For each output
+position the quantization is then an absolutely convergent iterated integral, and the amplitude
+reduces to a left symbol
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Amplitude.LeftSymbol")}`TauCeti.Amplitude.leftSymbol`).
+-/
 def HasProperInputSupport (a : Amplitude n V W m) : Prop :=
   ∀ K : Set (CoordinateSpace n), IsCompact K → ∃ L : Set (CoordinateSpace n), IsCompact L ∧
     ∀ x ∈ K, ∀ y ∉ L, ∀ ξ, a.coefficient (x, y, ξ) = 0
@@ -839,8 +871,8 @@ theorem hasProperInputSupport_iff {a : Amplitude n V W m} :
         ∀ x ∈ K, ∀ y ∉ L, ∀ ξ, a.coefficient (x, y, ξ) = 0 :=
   Iff.rfl
 
-/-- An amplitude vanishing at all pairs of positions at distance more than `R` has proper input
-support. -/
+/-- An amplitude vanishing at all pairs of positions at distance more than {lean}`R` has proper
+input support. -/
 theorem hasProperInputSupport_of_lt_dist {a : Amplitude n V W m} {R : ℝ}
     (ha : ∀ x y ξ, R < dist x y → a.coefficient (x, y, ξ) = 0) : a.HasProperInputSupport :=
   fun K hK ↦ ⟨Metric.cthickening R K, hK.cthickening, fun x hx y hy ξ ↦
@@ -923,8 +955,8 @@ theorem HasProperInputSupport.smulPositions {a : Amplitude n V W m}
   fun K hK ↦ (ha K hK).imp fun _ hL ↦ ⟨hL.1, fun x hx y hy ξ ↦ by
     rw [coefficient_smulPositions, hL.2 x hx y hy ξ, smul_zero]⟩
 
-/-- Multiplying by a smooth function `φ(x, y)` of the positions vanishing at distance more than `R`
-from the diagonal gives proper input support. -/
+/-- Multiplying by a smooth function $`\varphi(x, y)` of the positions vanishing at distance more
+than {lean}`R` from the diagonal gives proper input support. -/
 theorem hasProperInputSupport_smulPositions_of_lt_dist
     {φ : CoordinateSpace n × CoordinateSpace n → ℂ} (hφ : ContDiff ℝ ∞ φ) {R : ℝ}
     (hR : ∀ x y, R < dist x y → φ (x, y) = 0) (a : Amplitude n V W m) :
@@ -950,8 +982,9 @@ theorem HasProperInputSupport.exists_bound {a : Amplitude n V W m}
 
 /-! ### The Fourier transform in the input position -/
 
-/-- The derivatives of the input-position slices of an amplitude with proper input support grow
-at most like `⟨ξ⟩ ^ m`, uniformly for output positions in a compact set and all input positions. -/
+/-- The derivatives of the input-position slices of an amplitude with proper input support grow at
+most like $`\langle\xi\rangle^m`, uniformly for output positions in a compact set and all input
+positions. -/
 theorem HasProperInputSupport.exists_norm_iteratedFDeriv_slice_le {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) {K : Set (CoordinateSpace n)} (hK : IsCompact K) (k : ℕ) :
     ∃ D, 0 ≤ D ∧ ∀ x ∈ K, ∀ y ξ,
@@ -961,8 +994,9 @@ theorem HasProperInputSupport.exists_norm_iteratedFDeriv_slice_le {a : Amplitude
   exact ⟨∑ r, C r, Finset.sum_nonneg fun r _ ↦ hC0 r, fun x hx y ξ ↦
     a.norm_iteratedFDeriv_slice_le fun r ↦ by simpa using hC r x hx y ξ⟩
 
-/-- The `L¹` norms of the derivatives of the input-position slices of an amplitude with proper
-input support grow at most like `⟨ξ⟩ ^ m`, uniformly for output positions in a compact set. -/
+/-- The $`L^1` norms of the derivatives of the input-position slices of an amplitude with proper
+input support grow at most like $`\langle\xi\rangle^m`, uniformly for output positions in a compact
+set. -/
 private theorem HasProperInputSupport.exists_integral_norm_iteratedFDeriv_slice_le
     {a : Amplitude n V W m} (ha : a.HasProperInputSupport) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (k : ℕ) :
@@ -994,10 +1028,11 @@ private theorem HasProperInputSupport.exists_integral_norm_iteratedFDeriv_slice_
         rw [integral_indicator_const _ hL.measurableSet, smul_eq_mul, measureReal_def]
         ring
 
-/-- **Rapid decay of the Fourier transform in the input position.** For an amplitude `a` of order
-`m` with proper input support and every `r`, the Fourier transform `â(x, θ, ξ)` of the input
-slice `y ↦ a(x, y, ξ)` satisfies `‖â(x, θ, ξ)‖ ≤ C ⟨ξ⟩ ^ m ⟨θ⟩ ^ (-r)`, uniformly for output
-positions `x` in a compact set. -/
+/-- *Rapid decay of the Fourier transform in the input position.* For an amplitude {lean}`a` of
+order {lean}`m` with proper input support and every {lean}`r`, the Fourier transform
+$`\hat a(x, \theta, \xi)` of the input slice $`y \mapsto a(x, y, \xi)` satisfies
+$`\|\hat a(x, \theta, \xi)\| \le C \langle\xi\rangle^m \langle\theta\rangle^{-r}`, uniformly for
+output positions $`x` in a compact set. -/
 theorem HasProperInputSupport.exists_norm_fourier_slice_le {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) {K : Set (CoordinateSpace n)} (hK : IsCompact K) (r : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ θ ξ,
@@ -1041,9 +1076,9 @@ theorem HasProperInputSupport.exists_norm_fourier_slice_le {a : Amplitude n V W 
     _ = _ := by ring
 
 
-/-- The Fourier transform `â(x, θ, ξ)` of the input slices of an amplitude with proper input
-support is jointly continuous in the dual variable `θ`, the output position `x` and the
-frequency `ξ`. -/
+/-- The Fourier transform $`\hat a(x, \theta, \xi)` of the input slices of an amplitude with proper
+input support is jointly continuous in the dual variable $`\theta`, the output position $`x` and the
+frequency $`\xi`. -/
 theorem HasProperInputSupport.continuous_fourier_slice {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) :
     Continuous fun q : CoordinateSpace n × CoordinateSpace n × CoordinateSpace n ↦
@@ -1055,7 +1090,8 @@ theorem HasProperInputSupport.continuous_fourier_slice {a : Amplitude n V W m}
       a.coefficient (r.2.1, r.1, r.2.2))
     (a.contDiff_coefficient.continuous.comp (by fun_prop)) hL hLa
 
-/-- The Fourier transform of the input slices of `∂_{y_j} a` is `2πi θⱼ â(x, θ, ξ)`. -/
+/-- The Fourier transform of the input slices of $`\partial_{y_j} a` is
+$`2\pi i \theta_j \hat a(x, \theta, \xi)`. -/
 theorem HasProperInputSupport.fourier_spatialDerivSnd_slice {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) (j : Fin n) (θ x ξ : CoordinateSpace n) :
     𝓕 (fun y ↦ (Amplitude.spatialDerivSnd j a).coefficient (x, y, ξ)) θ =
@@ -1075,13 +1111,15 @@ theorem HasProperInputSupport.fourier_spatialDerivSnd_slice {a : Amplitude n V W
 
 section Leibniz
 
-/-- **Symbol estimates from the Leibniz rules for amplitudes.** Let `F a ha` be a family of smooth
-functions of the position and the frequency, indexed by the amplitudes `a` of order `m` satisfying
-a predicate `P` that is stable under the derivatives `∂_{x_j}`, `∂_{y_j}` and `∂_{ξ_j}`, which
-satisfies the Leibniz rules `∂_{x_j} (F a) = F (∂_{x_j} a) + F (∂_{y_j} a)` and
-`∂_{ξ_j} (F a) = F (∂_{ξ_j} a)`. If every member is bounded by `C ⟨ξ⟩ ^ (m - s)` for positions in a
-compact set, then so is every mixed derivative `∂_x^α ∂_ξ^β (F a)`, with the weight
-`⟨ξ⟩ ^ (m - s - |β|)`. -/
+/-- *Symbol estimates from the Leibniz rules for amplitudes.* Let {lean}`F a ha` be a family of
+smooth functions of the position and the frequency, indexed by the amplitudes {lean}`a` of order
+{lean}`m` satisfying a predicate {lean}`P` that is stable under the derivatives $`\partial_{x_j}`,
+$`\partial_{y_j}` and $`\partial_{\xi_j}`, which satisfies the Leibniz rules
+$`\partial_{x_j} (F(a)) = F(\partial_{x_j} a) + F(\partial_{y_j} a)` and
+$`\partial_{\xi_j} (F(a)) = F(\partial_{\xi_j} a)`. If every member is bounded by
+$`C \langle\xi\rangle^{m - s}` for positions in a compact set, then so is every mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta (F(a))`, with the weight
+$`\langle\xi\rangle^{m - s - |\beta|}`. -/
 theorem exists_norm_mixedDeriv_le_of_leibniz (s : ℝ) (P : ∀ {m : ℝ}, Amplitude n V W m → Prop)
     (hPfst : ∀ {m : ℝ} {a : Amplitude n V W m}, P a → ∀ j, P (spatialDerivFst j a))
     (hPsnd : ∀ {m : ℝ} {a : Amplitude n V W m}, P a → ∀ j, P (spatialDerivSnd j a))
@@ -1145,8 +1183,8 @@ end Leibniz
 
 section Diagonal
 
-/-- The derivative of `x ↦ a(x, x, ξ)` in the direction `e_j` is `∂_{x_j} a + ∂_{y_j} a` at
-`(x, x, ξ)`. -/
+/-- The derivative of $`x \mapsto a(x, x, \xi)` in the direction $`e_j` is
+$`\partial_{x_j} a + \partial_{y_j} a` at $`(x, x, \xi)`. -/
 private theorem coordinateDeriv_diagonal_fst (a : Amplitude n V W m) (j : Fin n)
     (x ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun y ↦ a.coefficient (y, y, ξ)) x =
@@ -1163,7 +1201,8 @@ private theorem coordinateDeriv_diagonal_fst (a : Amplitude n V W m) (j : Fin n)
   rw [h.fderiv]
   simp
 
-/-- The derivative of `ξ ↦ a(x, x, ξ)` in the direction `e_j` is `∂_{ξ_j} a` at `(x, x, ξ)`. -/
+/-- The derivative of $`\xi \mapsto a(x, x, \xi)` in the direction $`e_j` is $`\partial_{\xi_j} a`
+at $`(x, x, \xi)`. -/
 private theorem coordinateDeriv_diagonal_snd (a : Amplitude n V W m) (j : Fin n)
     (x ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun η ↦ a.coefficient (x, x, η)) ξ =
@@ -1179,9 +1218,10 @@ private theorem coordinateDeriv_diagonal_snd (a : Amplitude n V W m) (j : Fin n)
   rw [h.fderiv]
   simp
 
-/-- The restriction `(x, ξ) ↦ a(x, x, ξ)` of an amplitude of order `m` to the diagonal, a symbol of
-order `m`. It is the leading term of the left symbol
-(`TauCeti.Amplitude.leftSymbol_eq_diagonal_add_leftRemainder_one`). -/
+/-- The restriction $`(x, \xi) \mapsto a(x, x, \xi)` of an amplitude of order {lean}`m` to the
+diagonal, a symbol of order {lean}`m`. It is the leading term of the left symbol
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Amplitude.Expansion")}`TauCeti.Amplitude.leftSymbol_eq_diagonal_add_leftRemainder_one`).
+-/
 def diagonal (a : Amplitude n V W m) : Symbol n V W m where
   coefficient p := a.coefficient (p.1, p.1, p.2)
   contDiff_coefficient := a.contDiff_coefficient.comp (by fun_prop)
@@ -1203,7 +1243,7 @@ theorem coefficient_diagonal (a : Amplitude n V W m) (x ξ : CoordinateSpace n) 
     a.diagonal.coefficient (x, ξ) = a.coefficient (x, x, ξ) :=
   (rfl)
 
-/-- **Leibniz rule in the position** for the restriction to the diagonal. -/
+/-- *Leibniz rule in the position* for the restriction to the diagonal. -/
 theorem spatialDeriv_diagonal (j : Fin n) (a : Amplitude n V W m) :
     Symbol.spatialDeriv j a.diagonal =
       (spatialDerivFst j a).diagonal + (spatialDerivSnd j a).diagonal := by
@@ -1213,7 +1253,7 @@ theorem spatialDeriv_diagonal (j : Fin n) (a : Amplitude n V W m) :
     coefficient_diagonal]
   exact coordinateDeriv_diagonal_fst a j x ξ
 
-/-- **Leibniz rule in the frequency** for the restriction to the diagonal. -/
+/-- *Leibniz rule in the frequency* for the restriction to the diagonal. -/
 theorem frequencyDeriv_diagonal (j : Fin n) (a : Amplitude n V W m) :
     Symbol.frequencyDeriv j a.diagonal = (frequencyDeriv j a).diagonal := by
   ext1
@@ -1221,8 +1261,8 @@ theorem frequencyDeriv_diagonal (j : Fin n) (a : Amplitude n V W m) :
   simp only [Symbol.coefficient_frequencyDeriv, coefficient_diagonal]
   exact coordinateDeriv_diagonal_snd a j x ξ
 
-/-- The amplitude `b(y, ξ)` of the right quantization of a symbol `b` restricts on the diagonal
-to `b`. -/
+/-- The amplitude $`b(y, \xi)` of the right quantization of a symbol {lean}`b` restricts on the
+diagonal to {lean}`b`. -/
 @[simp]
 theorem diagonal_ofRight (b : Symbol n V W m) : (ofRight b).diagonal = b := by
   ext1

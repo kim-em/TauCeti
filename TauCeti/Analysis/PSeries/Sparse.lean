@@ -10,17 +10,20 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Set.Card
 import TauCeti.Analysis.PSeries
 import Mathlib.Order.Interval.Set.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summability of reciprocals on sparse sets
 
 A power saving in the counting function of a set of natural numbers suffices for convergence
-of the series with weight `log n / n`. This lets one discard sparse exceptional sets from
+of the series with weight $`\log n / n`. This lets one discard sparse exceptional sets from
 families whose series with that weight diverges.
 
-A saving of a power `(log x) ^ a` with `a > 1` suffices for convergence of the series with
-weight `1 / n`. This is how an upper bound `O(x / (log x) ^ 2)` for the number of twin primes up
-to `x` gives Brun's theorem that the reciprocals of the twin primes have a finite sum.
+A saving of a power $`(\log x)^a` with $`a > 1` suffices for convergence of the series with
+weight $`1 / n`. This is how an upper bound $`O(x / (\log x)^2)` for the number of twin primes up
+to $`x` gives Brun's theorem that the reciprocals of the twin primes have a finite sum.
 -/
 
 public section
@@ -29,8 +32,8 @@ open Filter Asymptotics
 
 namespace Set
 
-/-- If the number of members of `S` up to `x` is `O(x ^ B)` for `B < 1`, then
-`∑ n ∈ S, log n / n` converges. The term at zero is zero. -/
+/-- If the number of members of {lean}`S` up to $`x` is $`O(x^B)` for $`B < 1`, then
+$`\sum_{n \in S} \frac{\log n}{n}` converges. The term at zero is zero. -/
 theorem summable_log_div_of_ncard_isBigO (S : Set ℕ) {B : ℝ} (hB : B < 1)
     (hcount : (fun x : ℝ ↦ ({n ∈ S | (n : ℝ) ≤ x}.ncard : ℝ)) =O[atTop] (· ^ B)) :
     Summable (fun n : S ↦ Real.log (n : ℝ) / (n : ℝ)) := by
@@ -69,8 +72,8 @@ theorem summable_log_div_of_ncard_isBigO (S : Set ℕ) {B : ℝ} (hB : B < 1)
         rw [max_eq_right hn₁, one_mul, div_right_comm, ← Real.rpow_sub_one (by positivity),
           sub_sub_cancel_left, div_eq_inv_mul]
 
-/-- The reciprocals of the members of `S` in the dyadic block `[2 ^ k, 2 ^ (k + 1))` sum to at
-most the number of members of `S` up to `2 ^ (k + 1)`, divided by `2 ^ k`. -/
+/-- The reciprocals of the members of {lean}`S` in the dyadic block $`[2^k, 2^{k + 1})` sum to at
+most the number of members of {lean}`S` up to $`2^{k + 1}`, divided by $`2^k`. -/
 private theorem sum_Ico_two_pow_indicator_one_div_le (S : Set ℕ) (k : ℕ) :
     ∑ n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)), S.indicator (fun n ↦ 1 / (n : ℝ)) n ≤
       ({n ∈ S | (n : ℝ) ≤ 2 ^ (k + 1)}.ncard : ℝ) / 2 ^ k := by
@@ -97,8 +100,8 @@ private theorem sum_Ico_two_pow_indicator_one_div_le (S : Set ℕ) (k : ℕ) :
         rw [Finset.sum_const, nsmul_eq_mul, mul_one_div]
         gcongr
 
-/-- If the number of members of `S` up to `x` is `O(x / (log x) ^ a)` for some `a > 1`, then
-`∑ n ∈ S, 1 / n` converges. The term at zero is zero. -/
+/-- If the number of members of {lean}`S` up to $`x` is $`O(x / (\log x)^a)` for some $`a > 1`, then
+{forward_lean}`∑ n ∈ S, 1 / n` converges. The term at zero is zero. -/
 theorem summable_one_div_of_ncard_isBigO (S : Set ℕ) {a : ℝ} (ha : 1 < a)
     (hcount : (fun x : ℝ ↦ ({n ∈ S | (n : ℝ) ≤ x}.ncard : ℝ)) =O[atTop]
       fun x ↦ x / Real.log x ^ a) :

@@ -10,17 +10,20 @@ import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.InnerProductSpace.LinearCombination
 import TauCeti.Analysis.InnerProductSpace.OrthonormalSplitting
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov decomposition of a positive-definite kernel
 
-This file constructs the canonical Hilbert-space realization of a scalar-valued
-positive-definite kernel.  A kernel `K : α → α → 𝕜` is first regarded as the operator-valued
-kernel whose `(a, b)` entry is multiplication by `K a b` on the one-dimensional Hilbert space
-`𝕜`.  Mathlib's `RKHS.OfKernel` construction then gives a Hilbert space and kernel vectors
-`Φ a` satisfying
+This file constructs the canonical Hilbert-space realization of a scalar-valued positive-definite
+kernel. A kernel $`K : \alpha \to \alpha \to \mathbb{k}` is first regarded as the operator-valued
+kernel whose $`(a, b)` entry is multiplication by $`K(a, b)` on the one-dimensional Hilbert space
+$`\mathbb{k}`. Mathlib's {name}`RKHS.OfKernel` construction then gives a Hilbert space and kernel
+vectors $`\Phi a` satisfying
 
-`⟪Φ a, Φ b⟫_𝕜 = K a b`.
+$`\langle \Phi(a), \Phi(b) \rangle_{\mathbb{k}} = K(a, b)`.
 
 The span of the kernel vectors is dense, so this is the minimal Kolmogorov decomposition rather
 than an arbitrary realization.  Its universal property gives a unique linear isometry into any
@@ -28,32 +31,33 @@ other realization, and a linear isometric equivalence when that realization is a
 Projection onto the closed span of kernel sections preserves the values at their centres and
 is the unique element of least norm among those with the same centre values.
 
-The completion and reproducing-kernel construction are Mathlib's `RKHS.OfKernel`; this file
+The completion and reproducing-kernel construction are Mathlib's {name}`RKHS.OfKernel`; this file
 supplies the scalar-kernel bridge and its characteristic API.
 
 ## Main declarations
 
-* `TauCeti.positiveDefiniteKernelOperator`: regard a scalar kernel as an operator-valued kernel.
-* `TauCeti.posSemidef_positiveDefiniteKernelOperator`: positivity of that
+* {forward}`TauCeti.positiveDefiniteKernelOperator`: regard a scalar kernel as an operator-valued
+  kernel.
+* {forward}`TauCeti.posSemidef_positiveDefiniteKernelOperator`: positivity of that
   operator kernel.
-* `Matrix.PosSemidef.KolmogorovSpace`: the canonical Hilbert space.
-* `Matrix.PosSemidef.kolmogorovFeature`: its canonical feature map.
-* `Matrix.PosSemidef.inner_kolmogorovFeature`: the Kolmogorov identity.
-* `Matrix.PosSemidef.inner_kolmogorovFeature_left`: the reproducing property.
-* `Matrix.PosSemidef.continuous_kolmogorovFeature`: the feature map of a jointly continuous
+* {forward}`Matrix.PosSemidef.KolmogorovSpace`: the canonical Hilbert space.
+* {forward}`Matrix.PosSemidef.kolmogorovFeature`: its canonical feature map.
+* {forward}`Matrix.PosSemidef.inner_kolmogorovFeature`: the Kolmogorov identity.
+* {forward}`Matrix.PosSemidef.inner_kolmogorovFeature_left`: the reproducing property.
+* {forward}`Matrix.PosSemidef.continuous_kolmogorovFeature`: the feature map of a jointly continuous
   kernel is continuous.
-* `Matrix.PosSemidef.kolmogorovFeature_dense`: minimality of the decomposition.
-* `Matrix.PosSemidef.kolmogorovIsometry`: the universal comparison isometry.
-* `Matrix.PosSemidef.kolmogorovEquiv`: equivalence with any other minimal
+* {forward}`Matrix.PosSemidef.kolmogorovFeature_dense`: minimality of the decomposition.
+* {forward}`Matrix.PosSemidef.kolmogorovIsometry`: the universal comparison isometry.
+* {forward}`Matrix.PosSemidef.kolmogorovEquiv`: equivalence with any other minimal
   realization.
-* `Matrix.PosSemidef.starProjection_apply_center`: projection preserves centre values.
-* `Matrix.PosSemidef.norm_starProjection_le_of_forall_apply_eq` and
-  `Matrix.PosSemidef.eq_starProjection_of_forall_apply_eq_of_norm_le`: the unique minimum-norm
-  property of projection onto the kernel sections.
+* {forward}`Matrix.PosSemidef.starProjection_apply_center`: projection preserves centre values.
+* {forward}`Matrix.PosSemidef.norm_starProjection_le_of_forall_apply_eq` and
+  {forward}`Matrix.PosSemidef.eq_starProjection_of_forall_apply_eq_of_norm_le`: the unique
+  minimum-norm property of projection onto the kernel sections.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups*,
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_,
   Springer GTM 100 (1984), Chapter 3.
 -/
 
@@ -70,7 +74,7 @@ variable {𝕜 : Type u} [RCLike 𝕜]
 variable {α : Type v}
 
 /-- A scalar kernel regarded as an operator-valued kernel on the one-dimensional Hilbert space
-`𝕜`: the entry at `(a, b)` is left multiplication by `K a b`. -/
+{lean}`𝕜`: the entry at $`(a, b)` is left multiplication by $`K(a, b)`. -/
 noncomputable def positiveDefiniteKernelOperator (K : α → α → 𝕜) :
     Matrix α α (𝕜 →L[𝕜] 𝕜) :=
   Matrix.of fun a b => ContinuousLinearMap.mul 𝕜 𝕜 (K a b)
@@ -85,7 +89,7 @@ variable {α : Type v}
 variable {K : α → α → 𝕜}
 
 /-- The operator-valued kernel obtained from a scalar positive-definite kernel is positive
-semidefinite.  This is the bridge needed by Mathlib's `RKHS.OfKernel` construction. -/
+semidefinite.  This is the bridge needed by Mathlib's {name}`RKHS.OfKernel` construction. -/
 theorem posSemidef_positiveDefiniteKernelOperator (hK : Matrix.PosSemidef K) :
     (positiveDefiniteKernelOperator K).PosSemidef := by
   have hsymm (a b : α) : conj (K a b) = K b a := by
@@ -129,24 +133,24 @@ variable {𝕜 : Type u} [RCLike 𝕜]
 variable {α : Type v}
 variable {K : α → α → 𝕜}
 
-/-- The canonical Hilbert space in the Kolmogorov decomposition of `K`.
+/-- The canonical Hilbert space in the Kolmogorov decomposition of {lean}`K`.
 
-This is an abbreviation because Mathlib's `RKHS.OfKernel` currently has to be an abbreviation in
-order for its normed-group and inner-product instances to reduce. -/
+This is an abbreviation because Mathlib's {name}`RKHS.OfKernel` currently has to be an abbreviation
+in order for its normed-group and inner-product instances to reduce. -/
 noncomputable abbrev KolmogorovSpace (hK : Matrix.PosSemidef K) :=
   letI : Fact (positiveDefiniteKernelOperator K).PosSemidef :=
     ⟨posSemidef_positiveDefiniteKernelOperator hK⟩
   RKHS.OfKernel (positiveDefiniteKernelOperator K)
 
-/-- The canonical feature map into the Kolmogorov space.  It sends `a` to the reproducing-kernel
-vector at `a`, evaluated on the scalar `1`. -/
+/-- The canonical feature map into the Kolmogorov space. It sends {lean}`a` to the
+reproducing-kernel vector at {lean}`a`, evaluated on the scalar $`1`. -/
 noncomputable def kolmogorovFeature (hK : Matrix.PosSemidef K) (a : α) :
     KolmogorovSpace hK := by
   letI : Fact (positiveDefiniteKernelOperator K).PosSemidef :=
     ⟨posSemidef_positiveDefiniteKernelOperator hK⟩
   exact RKHS.kerFun (KolmogorovSpace hK) a 1
 
-/-- **Kolmogorov identity.** Inner products of the canonical feature vectors recover the
+/-- *Kolmogorov identity.* Inner products of the canonical feature vectors recover the
 original kernel. -/
 theorem inner_kolmogorovFeature (hK : Matrix.PosSemidef K) (a b : α) :
     ⟪kolmogorovFeature hK a, kolmogorovFeature hK b⟫_𝕜 = K a b := by
@@ -159,8 +163,8 @@ theorem inner_kolmogorovFeature (hK : Matrix.PosSemidef K) (a b : α) :
     RKHS.OfKernel.kernel_ofKernel]
   simp [hsymm]
 
-/-- **Reproducing property.** Pairing a canonical feature vector with a vector `f` of the
-Kolmogorov space evaluates `f`, regarded as a function, at the corresponding point. -/
+/-- *Reproducing property.* Pairing a canonical feature vector with a vector {lean}`f` of the
+Kolmogorov space evaluates {lean}`f`, regarded as a function, at the corresponding point. -/
 @[simp]
 theorem inner_kolmogorovFeature_left (hK : Matrix.PosSemidef K) (a : α)
     (f : KolmogorovSpace hK) : ⟪kolmogorovFeature hK a, f⟫_𝕜 = f a := by
@@ -169,7 +173,8 @@ theorem inner_kolmogorovFeature_left (hK : Matrix.PosSemidef K) (a : α)
   rw [kolmogorovFeature, RKHS.kerFun_inner]
   simp
 
-/-- As a function, the canonical feature vector at `a` is the kernel section `b ↦ K b a`. -/
+/-- As a function, the canonical feature vector at {lean}`a` is the kernel section
+$`b \mapsto K b a`. -/
 @[simp]
 theorem kolmogorovFeature_apply (hK : Matrix.PosSemidef K) (a b : α) :
     kolmogorovFeature hK a b = K b a := by
@@ -254,7 +259,7 @@ private theorem denseRange_featureCombination (hK : Matrix.PosSemidef K) :
   exact hdense
 
 /-- The unique linear isometry from the canonical Kolmogorov space into any Hilbert-space
-realization of `K`.  It sends each canonical feature vector to the corresponding vector in the
+realization of {lean}`K`.  It sends each canonical feature vector to the corresponding vector in the
 given realization. -/
 noncomputable def kolmogorovIsometry {E : Type w} [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] (hK : Matrix.PosSemidef K) (φ : α → E)
@@ -308,7 +313,7 @@ theorem kolmogorovIsometry_unique {E : Type w} [NormedAddCommGroup E]
   rintro _ ⟨a, rfl⟩
   simp [hT a]
 
-/-- If the vectors in a realization of `K` have dense linear span, the universal comparison
+/-- If the vectors in a realization of {lean}`K` have dense linear span, the universal comparison
 isometry is surjective. -/
 theorem kolmogorovIsometry_surjective {E : Type w} [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] [CompleteSpace E] (hK : Matrix.PosSemidef K) (φ : α → E)
@@ -383,8 +388,8 @@ theorem starProjection_eq_of_forall_apply_eq
   rw [inner_sub_right, hK.inner_kolmogorovFeature_left, hK.inner_kolmogorovFeature_left, h j,
     sub_self]
 
-/-- **The projection has the least norm.** Among the elements `g` of the native space that
-agree with `f` at the centres, the orthogonal projection of `f` onto the closed span of the
+/-- *The projection has the least norm.* Among the elements {lean}`g` of the native space that agree
+with {lean}`f` at the centres, the orthogonal projection of {lean}`f` onto the closed span of the
 kernel sections at the centres has the least norm. -/
 theorem norm_starProjection_le_of_forall_apply_eq
     (hK : Matrix.PosSemidef K) (x : ι → α)
@@ -394,9 +399,9 @@ theorem norm_starProjection_le_of_forall_apply_eq
   rw [← hK.starProjection_eq_of_forall_apply_eq x h]
   exact Submodule.norm_starProjection_apply_le _ g
 
-/-- **The minimum-norm projection is unique.** An element `g` of the native space that agrees
-with `f` at the centres and whose norm is at most that of the orthogonal projection of `f` onto
-the closed span of the kernel sections at the centres is that projection. -/
+/-- *The minimum-norm projection is unique.* An element {lean}`g` of the native space that agrees
+with {lean}`f` at the centres and whose norm is at most that of the orthogonal projection of
+{lean}`f` onto the closed span of the kernel sections at the centres is that projection. -/
 theorem eq_starProjection_of_forall_apply_eq_of_norm_le
     (hK : Matrix.PosSemidef K) (x : ι → α)
     {f g : hK.KolmogorovSpace} (h : ∀ j, g (x j) = f (x j))

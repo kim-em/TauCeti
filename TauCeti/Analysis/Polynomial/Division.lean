@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
 
+set_option doc.verso true
+
 /-!
 # Analytic dependence of polynomial division on coefficients
 
@@ -25,7 +27,7 @@ No completeness or finite-dimensionality assumption on the parameter space is ne
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_, second edition,
 Chapter 4 (polynomial division and squarefree reduction).
 -/
 

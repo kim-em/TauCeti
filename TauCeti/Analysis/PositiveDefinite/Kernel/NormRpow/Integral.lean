@@ -12,51 +12,59 @@ import TauCeti.Analysis.MeanInequalities.Pow
 import TauCeti.Analysis.PositiveDefinite.Kernel.GaussianEnergy
 import TauCeti.Analysis.SpecialFunctions.Integrals.ExpPower
 import TauCeti.Probability.Distributions.Gaussian.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of distances are conditionally strictly negative definite on measures
 
-Let `E` be a finite-dimensional real inner product space and `0 < α < 2`. For finite measures
-`μ` and `ν` on `E` of equal total mass with finite moments of order `α`, the energies
-`I(μ, ν) = ∫∫ ‖x - y‖ ^ α dμ dν` satisfy
-`I(μ, μ) + I(ν, ν) ≤ 2 I(μ, ν)`,
-with equality only when `μ = ν`. Equivalently, `-‖x - y‖ ^ α` is strictly positive definite on
-the signed measures `μ - ν` of total mass zero whose parts have moments of order `α`. This is the
-measure form of `Matrix.condNegSemidef_norm_sub_rpow`; it is the positive definiteness behind the
-uniqueness of equilibrium measures for the Riesz kernels `‖x‖ ^ (-s) / s` with `-2 < s < 0`.
+Let $`E` be a finite-dimensional real inner product space and $`0 < \alpha < 2`. For finite measures
+$`\mu` and $`\nu` on $`E` of equal total mass with finite moments of order $`\alpha`, the energies
+$`I(\mu, \nu) = \iint \|x - y\|^{\alpha} \, d\mu \, d\nu` satisfy
+$`I(\mu, \mu) + I(\nu, \nu) \le 2 I(\mu, \nu)`, with equality only when $`\mu = \nu`. Equivalently,
+$`-\|x - y\|^{\alpha}` is strictly positive definite on the signed measures $`\mu - \nu` of total
+mass zero whose parts have moments of order $`\alpha`. This is the measure form of
+{name (scope := "TauCeti.Analysis.PositiveDefinite.Kernel.NormRpow.Basic")}`Matrix.condNegSemidef_norm_sub_rpow`;
+it is the positive definiteness behind the uniqueness of equilibrium measures for the Riesz kernels
+$`\|x\|^{-s} / s` with $`-2 < s < 0`.
 
-The proof writes the kernel as a superposition of Gaussian kernels. For `t ≥ 0`,
-`∫₀^∞ u ^ (-(α + 1)) (1 - exp (-u² t²)) du = C_α t ^ α` with `C_α = Γ(1 - α/2) / α > 0`
-(`TauCeti.integral_Ioi_rpow_neg_mul_one_sub_exp_neg_mul_rpow`). The Gaussian kernel
-`exp (-c ‖x - y‖²)` is the characteristic function of the standard Gaussian measure at
-`√(2c) • (x - y)`, so its double integral against `(μ - ν) ⊗ (μ - ν)` is
-`∫ ‖φ_μ(√(2c) • ξ) - φ_ν(√(2c) • ξ)‖² dγ(ξ) ≥ 0` for the characteristic functions `φ_μ`, `φ_ν`
-and the standard Gaussian `γ` (`TauCeti.integral_norm_charFun_sub_sq_stdGaussian`). The constant
-terms cancel because the masses agree, and Fubini's theorem applies to each of the three energies
-separately, since `‖x - y‖ ^ α` is dominated by `2 ^ (max α 1 - 1) (‖x‖ ^ α + ‖y‖ ^ α)`. The
-resulting identity expresses the energy defect `2 I(μ, ν) - I(μ, μ) - I(ν, ν)` as `C_α⁻¹` times a
+The proof writes the kernel as a superposition of Gaussian kernels. For $`t \ge 0`,
+$`\int_0^\infty u^{-(\alpha + 1)} (1 - \exp(-u^2 t^2)) \, du = C_{\alpha} t^{\alpha}` with
+$`C_{\alpha} = \Gamma(1 - \alpha/2) / \alpha > 0`
+({name}`TauCeti.integral_Ioi_rpow_neg_mul_one_sub_exp_neg_mul_rpow`). The Gaussian kernel
+$`\exp(-c \|x - y\|^2)` is the characteristic function of the standard Gaussian measure at
+$`\sqrt{2c} \cdot (x - y)`, so its double integral against $`(\mu - \nu) \otimes (\mu - \nu)` is
+$`\int \|\varphi_{\mu}(\sqrt{2c} \cdot \xi) - \varphi_{\nu}(\sqrt{2c} \cdot \xi)\|^2 \, d\gamma(\xi) \ge 0`
+for the characteristic functions $`\varphi_{\mu}`, $`\varphi_{\nu}` and the standard Gaussian
+$`\gamma` ({name}`TauCeti.integral_norm_charFun_sub_sq_stdGaussian`). The constant terms cancel
+because the masses agree, and Fubini's theorem applies to each of the three energies separately,
+since $`\|x - y\|^{\alpha}` is dominated by
+$`2^{\max \alpha 1 - 1} (\|x\|^{\alpha} + \|y\|^{\alpha})`. The resulting identity expresses the
+energy defect $`2 I(\mu, \nu) - I(\mu, \mu) - I(\nu, \nu)` as $`C_{\alpha}^{-1}` times a
 superposition, with positive weights, of these Gaussian energies. It vanishes only if the
-characteristic functions agree, which forces `μ = ν`.
+characteristic functions agree, which forces $`\mu = \nu`.
 
 ## Main results
 
-* `TauCeti.integrable_norm_sub_rpow_prod`: `‖x - y‖ ^ α` is integrable against `μ ⊗ ν` when `μ`
-  and `ν` have moments of order `α`.
-* `TauCeti.two_mul_integral_norm_sub_rpow_sub_sub`: the energy defect as a superposition of
+* {forward}`TauCeti.integrable_norm_sub_rpow_prod`: $`\|x - y\|^{\alpha}` is integrable against
+  $`\mu \otimes \nu` when $`\mu` and $`\nu` have moments of order $`\alpha`.
+* {forward}`TauCeti.two_mul_integral_norm_sub_rpow_sub_sub`: the energy defect as a superposition of
   Gaussian kernel energies.
-* `TauCeti.integral_norm_sub_rpow_add_le` and `TauCeti.integral_norm_sub_rpow_add_eq_iff`:
-  conditional strict negative definiteness of `‖x - y‖ ^ α`.
+* {forward}`TauCeti.integral_norm_sub_rpow_add_le` and
+  {forward}`TauCeti.integral_norm_sub_rpow_add_eq_iff`: conditional strict negative definiteness of
+  $`\|x - y\|^{\alpha}`.
 
 ## References
 
-* I. J. Schoenberg, *Metric spaces and positive definite functions*, Trans. Amer. Math. Soc. 44
+* I. J. Schoenberg, _Metric spaces and positive definite functions_, Trans. Amer. Math. Soc. 44
   (1938), 522–536.
-* S. V. Borodachov, D. P. Hardin and E. B. Saff, *Discrete Energy on Rectifiable Sets*, Springer,
-  2019, Theorem 4.4.7 (the kernels `-‖x‖ ^ α`, `0 < α < 2`, through the complete monotonicity of
-  the derivative of `r ↦ r ^ (α / 2)`) and Theorem 4.4.8, p. 158.
+* S. V. Borodachov, D. P. Hardin and E. B. Saff, _Discrete Energy on Rectifiable Sets_, Springer,
+  2019, Theorem 4.4.7 (the kernels $`-\|x\|^{\alpha}`, $`0 < \alpha < 2`, through the complete
+  monotonicity of the derivative of $`r \mapsto r^{\alpha / 2}`) and Theorem 4.4.8, p. 158.
 * The Gaussian superposition argument and its organisation follow
-  `TauCeti.Analysis.PositiveDefinite.Kernel.Logarithmic`, which treats the logarithmic kernel on
-  `ℝ`.
+  {module -checked}`TauCeti.Analysis.PositiveDefinite.Kernel.Logarithmic`, which treats the
+  logarithmic kernel on $`\mathbb{R}`.
 -/
 
 public section
@@ -74,8 +82,8 @@ variable {E : Type*} [NormedAddCommGroup E] {α : ℝ}
 
 variable [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {μ ν : Measure E}
 
-/-- For `0 ≤ α` and finite measures `μ` and `ν` with moments of order `α`, the kernel
-`‖x - y‖ ^ α` is integrable against `μ ⊗ ν`. -/
+/-- For $`0 \le \alpha` and finite measures {lean}`μ` and {lean}`ν` with moments of order {lean}`α`,
+the kernel $`\|x - y\|^{\alpha}` is integrable against $`\mu \otimes \nu`. -/
 theorem integrable_norm_sub_rpow_prod [IsFiniteMeasure μ] [IsFiniteMeasure ν] (hα : 0 ≤ α)
     (hμ : Integrable (fun x ↦ ‖x‖ ^ α) μ) (hν : Integrable (fun x ↦ ‖x‖ ^ α) ν) :
     Integrable (fun z : E × E ↦ ‖z.1 - z.2‖ ^ α) (μ.prod ν) := by
@@ -93,8 +101,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Gaussian superposition of the power kernel -/
 
-/-- The Gaussian superposition of the power energy of a finite measure `ρ` on `E × E`, with its
-integrability. -/
+/-- The Gaussian superposition of the power energy of a finite measure {lean}`ρ` on $`E \times E`,
+with its integrability. -/
 private theorem integrableOn_and_integral_rpow_mul_sub_integral_exp (hα0 : 0 < α) (hα2 : α < 2)
     {ρ : Measure (E × E)} [IsFiniteMeasure ρ]
     (hρ : Integrable (fun z : E × E ↦ ‖z.1 - z.2‖ ^ α) ρ) :
@@ -138,12 +146,13 @@ private theorem integrableOn_and_integral_rpow_mul_sub_integral_exp (hα0 : 0 < 
     exact integral_congr_ae (Eventually.of_forall fun z ↦ by
       simp only [F]; rw [(hsec z).2, mul_comm])
 
-/-- The Gaussian kernel energy of `μ - ν` at width `u²`, as a function of `u`. -/
+/-- The Gaussian kernel energy of $`\mu - \nu` at width $`u^2`, as a function of {lean}`u`. -/
 private abbrev gaussianEnergy (μ ν : Measure E) (u : ℝ) : ℝ :=
   ∫ ξ, ‖charFun μ (√(2 * u ^ 2) • ξ) - charFun ν (√(2 * u ^ 2) • ξ)‖ ^ 2 ∂stdGaussian E
 
-/-- The Gaussian superposition of the power energy defect: the weighted Gaussian kernel energies
-of `μ - ν` are nonnegative and integrable on `(0, ∞)` and integrate to `C_α` times the defect. -/
+/-- The Gaussian superposition of the power energy defect: the weighted Gaussian kernel energies of
+$`\mu - \nu` are nonnegative and integrable on $`(0, \infty)` and integrate to $`C_{\alpha}` times
+the defect. -/
 private theorem integrableOn_and_integral_rpow_mul_gaussianEnergy [IsFiniteMeasure μ]
     (hmass : μ univ = ν univ) (hα0 : 0 < α) (hα2 : α < 2)
     (hμ : Integrable (fun x ↦ ‖x‖ ^ α) μ) (hν : Integrable (fun x ↦ ‖x‖ ^ α) ν) :
@@ -186,11 +195,14 @@ private theorem integrableOn_and_integral_rpow_mul_gaussianEnergy [IsFiniteMeasu
 
 /-! ### Conditional strict negative definiteness -/
 
-/-- **The power energy defect as a superposition of Gaussian kernel energies.** For `0 < α < 2`
-and finite measures `μ` and `ν` on `E` of equal mass with moments of order `α`,
-`2 ∫∫ ‖x - y‖ ^ α dμ dν - ∫∫ ‖x - y‖ ^ α dμ dμ - ∫∫ ‖x - y‖ ^ α dν dν` equals
-`C_α⁻¹ ∫₀^∞ u ^ (-(α + 1)) ∫ ‖φ_μ(√(2u²) • ξ) - φ_ν(√(2u²) • ξ)‖² dγ(ξ) du`, where
-`C_α = Γ(1 - α/2) / α` and `γ` is the standard Gaussian measure. -/
+/-- *The power energy defect as a superposition of Gaussian kernel energies.* For $`0 < \alpha < 2`
+and finite measures {lean}`μ` and {lean}`ν` on {lean}`E` of equal mass with moments of order
+{lean}`α`,
+$`2 \iint \|x - y\|^{\alpha} \, d\mu \, d\nu - \iint \|x - y\|^{\alpha} \, d\mu \, d\mu - \iint \|x - y\|^{\alpha} \, d\nu \, d\nu`
+equals
+$`C_{\alpha}^{-1} \int_0^\infty u^{-(\alpha + 1)} \int \|\varphi_{\mu}(\sqrt{2u^2} \cdot \xi) - \varphi_{\nu}(\sqrt{2u^2} \cdot \xi)\|^2 \, d\gamma(\xi) \, du`,
+where $`C_{\alpha} = \Gamma(1 - \alpha/2) / \alpha` and $`\gamma` is the standard Gaussian measure.
+-/
 theorem two_mul_integral_norm_sub_rpow_sub_sub [IsFiniteMeasure μ] (hmass : μ univ = ν univ)
     (hα0 : 0 < α) (hα2 : α < 2)
     (hμ : Integrable (fun x ↦ ‖x‖ ^ α) μ) (hν : Integrable (fun x ↦ ‖x‖ ^ α) ν) :
@@ -202,9 +214,10 @@ theorem two_mul_integral_norm_sub_rpow_sub_sub [IsFiniteMeasure μ] (hmass : μ 
   rw [(integrableOn_and_integral_rpow_mul_gaussianEnergy hmass hα0 hα2 hμ hν).2.2,
     inv_mul_cancel_left₀ (gamma_one_sub_div_div_pos hα0 hα2).ne']
 
-/-- **Conditional negative definiteness of `‖x - y‖ ^ α`.** For `0 < α < 2` and finite measures
-`μ` and `ν` on `E` of equal mass with moments of order `α`,
-`∫∫ ‖x - y‖ ^ α dμ dμ + ∫∫ ‖x - y‖ ^ α dν dν ≤ 2 ∫∫ ‖x - y‖ ^ α dμ dν`. -/
+/-- *Conditional negative definiteness of $`\|x - y\|^{\alpha}`.* For $`0 < \alpha < 2` and finite
+measures {lean}`μ` and {lean}`ν` on {lean}`E` of equal mass with moments of order {lean}`α`,
+$`\iint \|x - y\|^{\alpha} \, d\mu \, d\mu + \iint \|x - y\|^{\alpha} \, d\nu \, d\nu \le 2 \iint \|x - y\|^{\alpha} \, d\mu \, d\nu`.
+-/
 theorem integral_norm_sub_rpow_add_le [IsFiniteMeasure μ] (hmass : μ univ = ν univ)
     (hα0 : 0 < α) (hα2 : α < 2)
     (hμ : Integrable (fun x ↦ ‖x‖ ^ α) μ) (hν : Integrable (fun x ↦ ‖x‖ ^ α) ν) :
@@ -215,9 +228,10 @@ theorem integral_norm_sub_rpow_add_le [IsFiniteMeasure μ] (hmass : μ univ = ν
   rw [h, mul_nonneg_iff_of_pos_left (gamma_one_sub_div_div_pos hα0 hα2)] at hnonneg
   linarith
 
-/-- **Conditional strict negative definiteness of `‖x - y‖ ^ α`.** For `0 < α < 2` and finite
-measures `μ` and `ν` on `E` of equal mass with moments of order `α`,
-`∫∫ ‖x - y‖ ^ α dμ dμ + ∫∫ ‖x - y‖ ^ α dν dν = 2 ∫∫ ‖x - y‖ ^ α dμ dν` only when `μ = ν`. -/
+/-- *Conditional strict negative definiteness of $`\|x - y\|^{\alpha}`.* For $`0 < \alpha < 2` and
+finite measures {lean}`μ` and {lean}`ν` on {lean}`E` of equal mass with moments of order {lean}`α`,
+$`\iint \|x - y\|^{\alpha} \, d\mu \, d\mu + \iint \|x - y\|^{\alpha} \, d\nu \, d\nu = 2 \iint \|x - y\|^{\alpha} \, d\mu \, d\nu`
+only when $`\mu = \nu`. -/
 theorem integral_norm_sub_rpow_add_eq_iff [IsFiniteMeasure μ] (hmass : μ univ = ν univ)
     (hα0 : 0 < α) (hα2 : α < 2)
     (hμ : Integrable (fun x ↦ ‖x‖ ^ α) μ) (hν : Integrable (fun x ↦ ‖x‖ ^ α) ν) :

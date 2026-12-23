@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Polynomial.Puiseux.RootDifference.Nonmonic
 public import TauCeti.Analysis.Analytic.Laurent.Conjugation
 
+set_option doc.verso true
+
 /-!
 # Conjugation-compatible Laurent forms of root differences
 

@@ -12,58 +12,73 @@ import Mathlib.Analysis.Convolution
 import TauCeti.Analysis.Calculus.CoordinateDeriv.ParametricIntegral
 import TauCeti.Analysis.Fourier.Parametric.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduction of an amplitude to its left symbol
 
-An amplitude `a(x, y, ξ)` with proper input support (`TauCeti.Amplitude.HasProperInputSupport`),
-which vanishes for input positions `y` outside a compact set as long as the output position `x`
-stays in a compact set, is a left quantization. Its *left symbol*
+An amplitude $`a(x, y, \xi)` with proper input support
+({name}`TauCeti.Amplitude.HasProperInputSupport`), which vanishes for input positions $`y` outside a
+compact set as long as the output position $`x` stays in a compact set, is a left quantization. Its
+_left symbol_
 
-`c(x, ξ) = ∫ exp(2πi ⟪θ, x⟫) â(x, θ, ξ + 2πθ) dθ`,
+$`c(x, \xi) = \int \exp(2\pi i \langle \theta, x \rangle) \hat{a}(x, \theta, \xi + 2\pi\theta) \, d\theta`,
 
-where `â(x, θ, ξ)` is the Fourier transform (with Mathlib's phase `exp(-2πi ⟪y, θ⟫)`) of the
-compactly supported input slice `y ↦ a(x, y, ξ)`, is a symbol of order `m` unconditionally on `V`
-and `W`; when `V` is complete, its quantization agrees with the quantization of `a` on Schwartz
-functions (`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol`, with both quantizations vanishing
-when `W` is incomplete). In angular frequency,
-`c(x, ξ) = (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, η - ξ⟫) a(x, y, η) dy dη`.
+where $`\hat{a}(x, \theta, \xi)` is the Fourier transform (with Mathlib's phase
+$`\exp(-2\pi i \langle y, \theta \rangle)`) of the compactly supported input slice
+$`y \mapsto a(x, y, \xi)`, is a symbol of order $`m` unconditionally on $`V` and $`W`; when $`V` is
+complete, its quantization agrees with the quantization of $`a` on Schwartz functions
+({forward}`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol`, with both quantizations vanishing
+when $`W` is incomplete). In angular frequency,
+$`c(x, \xi) = (2\pi)^{-n} \iint \exp(i \langle x - y, \eta - \xi \rangle) a(x, y, \eta) \, dy \, d\eta`.
 
 ## Main declarations
 
-* `TauCeti.Amplitude.leftIntegrand`: the integrand `exp(2πi ⟪θ, x⟫) â(x, θ, ξ + sθ)` of the left
-  symbol, with the frequency shift scaled by a parameter `s`, and its bound
-  `TauCeti.Amplitude.HasProperInputSupport.exists_norm_leftIntegrand_le`, uniform for bounded `s`.
-* `TauCeti.Amplitude.leftSymbol`: the left symbol, with its formula
-  `TauCeti.Amplitude.coefficient_leftSymbol` and its derivatives
-  `TauCeti.Amplitude.spatialDeriv_leftSymbol` (`∂_{x_j} c` is the left symbol of
-  `∂_{x_j} a + ∂_{y_j} a`) and `TauCeti.Amplitude.frequencyDeriv_leftSymbol`.
-* `TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol`: the reduction `Op(c) = Op(a)` (for
-  complete `V`, with both quantizations vanishing when `W` is incomplete), and
-  `TauCeti.Amplitude.coefficient_eq_coefficient_leftSymbol_of_forall_quantizeSchwartzValue_eq`:
-  `c` is the only symbol with this property (for complete `V` and `W`).
-* `TauCeti.Amplitude.leftSymbol_ofRight_ofSpatial`: the right quantization of multiplication by a
-  compactly supported `f(y)` has left symbol `f(x)` (for complete `W`).
+* {forward}`TauCeti.Amplitude.leftIntegrand`: the integrand
+  $`\exp(2\pi i \langle \theta, x \rangle) \hat{a}(x, \theta, \xi + s\theta)` of the left symbol,
+  with the frequency shift scaled by a parameter $`s`, and its bound
+  {forward}`TauCeti.Amplitude.HasProperInputSupport.exists_norm_leftIntegrand_le`, uniform for
+  bounded $`s`.
+* {forward}`TauCeti.Amplitude.leftSymbol`: the left symbol, with its formula
+  {forward}`TauCeti.Amplitude.coefficient_leftSymbol` and its derivatives
+  {forward}`TauCeti.Amplitude.spatialDeriv_leftSymbol` ($`\partial_{x_j} c` is the left symbol of
+  $`\partial_{x_j} a + \partial_{y_j} a`) and
+  {forward}`TauCeti.Amplitude.frequencyDeriv_leftSymbol`.
+* {forward}`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol`: the reduction
+  $`\operatorname{Op}(c) = \operatorname{Op}(a)` (for complete $`V`, with both quantizations
+  vanishing when $`W` is incomplete), and
+  {forward}`TauCeti.Amplitude.coefficient_eq_coefficient_leftSymbol_of_forall_quantizeSchwartzValue_eq`:
+  $`c` is the only symbol with this property (for complete $`V` and $`W`).
+* {forward}`TauCeti.Amplitude.leftSymbol_ofRight_ofSpatial`: the right quantization of
+  multiplication by a compactly supported $`f(y)` has left symbol $`f(x)` (for complete $`W`).
 
 ## Proof outline
 
-Proper input support gives the rapid decay of `â` in `θ`, and Peetre's inequality
-`⟨ξ + 2πθ⟩^m ≤ C ⟨ξ⟩^m ⟨θ⟩^|m|` then bounds the integrand of `c` by `C ⟨ξ⟩^m ⟨θ⟩^(-(n + 1))`,
-locally uniformly in `x`. Differentiating under the integral sign, `∂_{ξ_j} c` is the left symbol
-of `∂_{ξ_j} a`; the derivative of the phase `exp(2πi ⟪θ, x⟫)` in `x_j` multiplies `â` by
-`2πi θⱼ`, which gives the Fourier transform of `∂_{y_j} a`, so `∂_{x_j} c` is the left symbol of
-`∂_{x_j} a + ∂_{y_j} a`. Smoothness and the symbol estimates follow by induction on the number of
-derivatives. The identity `Op(c) = Op(a)` follows from the convolution formula
-`𝓕(a(x, ·, η) u)(ζ) = ∫ â(x, ζ - ζ', η) û(ζ') dζ'`, Fubini's theorem for an integrand dominated by
-a convolution of integrable functions, and the change of frequency `ζ = ζ' + θ`. The construction
-parallels that of the adjoint symbol `TauCeti.Symbol.adjoint`: the formal adjoint of the
-quantization of a symbol `b(x, ξ)` is the right quantization of the pointwise adjoint `b(y, ξ)†`.
+Proper input support gives the rapid decay of {forward_lean}`â` in $`\theta`, and Peetre's
+inequality
+$`\langle \xi + 2\pi\theta \rangle^m \le C \langle \xi \rangle^m \langle \theta \rangle^{|m|}` then
+bounds the integrand of $`c` by $`C \langle\xi\rangle^m \langle\theta\rangle^{-(n + 1)}`, locally
+uniformly in $`x`. Differentiating under the integral sign, $`\partial_{\xi_j} c` is the left symbol
+of $`\partial_{\xi_j} a`; the derivative of the phase $`\exp(2\pi i \langle \theta, x \rangle)` in
+$`x_j` multiplies {forward_lean}`â` by $`2\pi i \theta_j`, which gives the Fourier transform of
+$`\partial_{y_j} a`, so $`\partial_{x_j} c` is the left symbol of
+$`\partial_{x_j} a + \partial_{y_j} a`. Smoothness and the symbol estimates follow by induction on
+the number of derivatives. The identity $`\operatorname{Op}(c) = \operatorname{Op}(a)` follows from
+the convolution formula
+$`\mathcal{F}(a(x, \cdot, \eta) u)(\zeta) = \int \hat{a}(x, \zeta - \zeta', \eta) \hat{u}(\zeta') \, d\zeta'`,
+Fubini's theorem for an integrand dominated by a convolution of integrable functions, and the change
+of frequency $`\zeta = \zeta' + \theta`. The construction parallels that of the adjoint symbol
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Adjoint.Basic")}`TauCeti.Symbol.adjoint`: the
+formal adjoint of the quantization of a symbol $`b(x, \xi)` is the right quantization of the
+pointwise adjoint $`b(y, \xi)^\dagger`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.21)–(1.28).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -82,8 +97,8 @@ namespace Amplitude
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m : ℝ}
 
-/-- Differentiation of `â(x, θ, ξ)` in the output position and the frequency under the integral
-sign. -/
+/-- Differentiation of $`\hat{a}(x, \theta, \xi)` in the output position and the frequency under the
+integral sign. -/
 theorem HasProperInputSupport.hasFDerivAt_fourier_slice {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) (θ : CoordinateSpace n)
     (q : CoordinateSpace n × CoordinateSpace n) :
@@ -97,8 +112,9 @@ theorem HasProperInputSupport.hasFDerivAt_fourier_slice {a : Amplitude n V W m}
       a.coefficient (r.2.1, r.1, r.2.2))
     ((a.contDiff_coefficient.comp (by fun_prop)).of_le (by simp)) hL hLa θ
 
-/-- The derivative of `â(x, θ, ξ)` in the direction `v` of output positions and frequencies is the
-Fourier transform of the directional derivative of `a` in the direction `(v.1, 0, v.2)`. -/
+/-- The derivative of $`\hat{a}(x, \theta, \xi)` in the direction {lean}`v` of output positions and
+frequencies is the Fourier transform of the directional derivative of {lean}`a` in the direction
+{lean}`(v.1, 0, v.2)`. -/
 theorem HasProperInputSupport.fderiv_fourier_slice_apply {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) (θ : CoordinateSpace n)
     (q v : CoordinateSpace n × CoordinateSpace n) :
@@ -127,11 +143,14 @@ theorem HasProperInputSupport.fderiv_fourier_slice_apply {a : Amplitude n V W m}
 
 /-! ### The left symbol -/
 
-/-- The integrand `exp(2πi ⟪θ, x⟫) â(x, θ, ξ + sθ)` of the left symbol of an amplitude, with the
-frequency shift `2πθ` scaled to `sθ`, where `â(x, θ, ξ)` is the Fourier transform of the input
-slice `y ↦ a(x, y, ξ)` at `θ`. The integrand of the left symbol is the case `s = 2π`, and the
-cases `s = 2πt` with `t ∈ [0, 1]` interpolate between the restriction `a(x, x, ξ)` of `a` to the
-diagonal and the left symbol (`TauCeti.Amplitude.leftSymbol_eq_sum_leftTerm_add_leftRemainder`). -/
+/-- The integrand $`\exp(2\pi i \langle \theta, x \rangle) \hat{a}(x, \theta, \xi + s\theta)` of the
+left symbol of an amplitude, with the frequency shift $`2\pi\theta` scaled to $`s\theta`, where
+$`\hat{a}(x, \theta, \xi)` is the Fourier transform of the input slice $`y \mapsto a(x, y, \xi)` at
+{lean}`θ`. The integrand of the left symbol is the case $`s = 2\pi`, and the cases $`s = 2\pi t`
+with $`t \in [0, 1]` interpolate between the restriction $`a(x, x, \xi)` of {lean}`a` to the
+diagonal and the left symbol
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Amplitude.Expansion")}`TauCeti.Amplitude.leftSymbol_eq_sum_leftTerm_add_leftRemainder`).
+-/
 def leftIntegrand (a : Amplitude n V W m) (s : ℝ) (p : CoordinateSpace n × CoordinateSpace n)
     (θ : CoordinateSpace n) : V →L[ℂ] W :=
   (𝐞 ⟪θ, p.1⟫ : ℂ) • 𝓕 (fun y ↦ a.coefficient (p.1, y, p.2 + s • θ)) θ
@@ -153,9 +172,9 @@ theorem HasProperInputSupport.continuous_leftIntegrand {a : Amplitude n V W m}
   unfold leftIntegrand
   exact h₁.smul h₂
 
-/-- Peetre's inequality and the rapid decay of `â` bound the integrand of the left symbol by
-`C ⟨ξ⟩ ^ m ⟨θ⟩ ^ (-(n + 1))`, uniformly for scales `|s| ≤ R` and output positions in a compact
-set. -/
+/-- Peetre's inequality and the rapid decay of {forward_lean}`â` bound the integrand of the left
+symbol by $`C \langle\xi\rangle^m \langle\theta\rangle^{-(n + 1)}`, uniformly for scales
+$`|s| \le R` and output positions in a compact set. -/
 theorem HasProperInputSupport.exists_norm_leftIntegrand_le {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) {K : Set (CoordinateSpace n)} (hK : IsCompact K) {R : ℝ}
     (hR : 1 ≤ R) :
@@ -188,7 +207,9 @@ theorem HasProperInputSupport.exists_norm_leftIntegrand_le {a : Amplitude n V W 
           ((1 + ‖θ‖ ^ 2) ^ (|m| / 2) * (1 + ‖θ‖ ^ 2) ^ (-(|m| + (n + 1)) / 2)) := by ring
     _ = _ := by rw [hθ]
 
-/-- The bound `exists_norm_leftIntegrand_le` at the scale `s = 2π` of the left symbol. -/
+/-- The bound
+{name (full := TauCeti.Amplitude.HasProperInputSupport.exists_norm_leftIntegrand_le)}`exists_norm_leftIntegrand_le`
+at the scale $`s = 2\pi` of the left symbol. -/
 private theorem HasProperInputSupport.exists_norm_leftIntegrand_two_pi_le
     {a : Amplitude n V W m} (ha : a.HasProperInputSupport) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) :
@@ -224,9 +245,10 @@ private theorem HasProperInputSupport.differentiableAt_leftIntegrand {a : Amplit
       (by fun_prop)
   exact hc.smul hF
 
-/-- The derivative of the integrand in the output position `x_j` is the sum of the integrands of
-`∂_{x_j} a` and `∂_{y_j} a`: the derivative of the phase `exp(2πi ⟪θ, x⟫)` is
-`2πi θⱼ`, and `2πi θⱼ â` is the Fourier transform of `∂_{y_j} a`. -/
+/-- The derivative of the integrand in the output position $`x_j` is the sum of the integrands of
+$`\partial_{x_j} a` and $`\partial_{y_j} a`: the derivative of the phase
+$`\exp(2\pi i \langle \theta, x \rangle)` is $`2\pi i \theta_j`, and $`2\pi i \theta_j \hat{a}` is
+the Fourier transform of $`\partial_{y_j} a`. -/
 private theorem HasProperInputSupport.coordinateDeriv_leftIntegrand_fst
     {a : Amplitude n V W m} (ha : a.HasProperInputSupport) (j : Fin n)
     (θ x ξ : CoordinateSpace n) :
@@ -254,7 +276,8 @@ private theorem HasProperInputSupport.coordinateDeriv_leftIntegrand_fst
   simp only [Complex.real_smul]
   ring
 
-/-- The derivative of the integrand in the frequency `ξ_j` is the integrand of `∂_{ξ_j} a`. -/
+/-- The derivative of the integrand in the frequency $`\xi_j` is the integrand of
+$`\partial_{\xi_j} a`. -/
 private theorem HasProperInputSupport.coordinateDeriv_leftIntegrand_snd
     {a : Amplitude n V W m} (ha : a.HasProperInputSupport) (j : Fin n)
     (θ x ξ : CoordinateSpace n) :
@@ -273,7 +296,7 @@ private theorem HasProperInputSupport.coordinateDeriv_leftIntegrand_snd
     ← coefficient_frequencyDeriv]
 
 
-/-- The derivative of the integrand of the left symbol in the direction `v`. -/
+/-- The derivative of the integrand of the left symbol in the direction {lean}`v`. -/
 private theorem HasProperInputSupport.fderiv_leftIntegrand_apply {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) (θ : CoordinateSpace n)
     (p v : CoordinateSpace n × CoordinateSpace n) :
@@ -284,8 +307,8 @@ private theorem HasProperInputSupport.fderiv_leftIntegrand_apply {a : Amplitude 
   rw [fderiv_apply_eq_sum_coordinateDeriv (ha.differentiableAt_leftIntegrand θ p)]
   simp only [ha.coordinateDeriv_leftIntegrand_fst, ha.coordinateDeriv_leftIntegrand_snd]
 
-/-- Near `p₀`, the integrand of the left symbol of an amplitude is dominated by one integrable
-function of `θ`. -/
+/-- Near {lean}`p₀`, the integrand of the left symbol of an amplitude is dominated by one integrable
+function of $`\theta`. -/
 private theorem HasProperInputSupport.exists_norm_leftIntegrand_le_of_mem_ball {s : ℝ}
     {b : Amplitude n V W s} (hb : b.HasProperInputSupport)
     (p₀ : CoordinateSpace n × CoordinateSpace n) :
@@ -302,8 +325,9 @@ private theorem HasProperInputSupport.exists_norm_leftIntegrand_le_of_mem_ball {
         hC p.1 (Metric.mem_closedBall.2 hp'.1.le) p.2 θ
     _ ≤ _ := by gcongr
 
-/-- The coefficient `c(x, ξ) = ∫ exp(2πi ⟪θ, x⟫) â(x, θ, ξ + 2πθ) dθ` of the left symbol of an
-amplitude. -/
+/-- The coefficient
+$`c(x, \xi) = \int \exp(2\pi i \langle \theta, x \rangle) \hat{a}(x, \theta, \xi + 2\pi\theta) \, d\theta`
+of the left symbol of an amplitude. -/
 private def leftCoeff (a : Amplitude n V W m) (p : CoordinateSpace n × CoordinateSpace n) :
     V →L[ℂ] W :=
   ∫ θ, leftIntegrand a (2 * π) p θ
@@ -345,8 +369,8 @@ private theorem HasProperInputSupport.differentiableAt_leftCoeff_and_fderiv_appl
       rw [add_mul]; exact add_le_add (hCx j θ p hp) (hCy j θ p hp)))
     (Finset.sum_le_sum fun j _ ↦ hCξ j θ p hp)
 
-/-- The derivative `∂_{x_j} c` of the coefficient of the left symbol is the coefficient of the
-left symbol of `∂_{x_j} a + ∂_{y_j} a`. -/
+/-- The derivative $`\partial_{x_j} c` of the coefficient of the left symbol is the coefficient of
+the left symbol of $`\partial_{x_j} a + \partial_{y_j} a`. -/
 private theorem HasProperInputSupport.coordinateDeriv_leftCoeff_fst {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) (j : Fin n) (x ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun x ↦ leftCoeff a (x, ξ)) x =
@@ -360,8 +384,8 @@ private theorem HasProperInputSupport.coordinateDeriv_leftCoeff_fst {a : Amplitu
   exact integral_add ((ha.spatialDerivFst j).integrable_leftIntegrand (2 * π) _)
     ((ha.spatialDerivSnd j).integrable_leftIntegrand (2 * π) _)
 
-/-- The derivative `∂_{ξ_j} c` of the coefficient of the left symbol is the coefficient of the
-left symbol of `∂_{ξ_j} a`. -/
+/-- The derivative $`\partial_{\xi_j} c` of the coefficient of the left symbol is the coefficient of
+the left symbol of $`\partial_{\xi_j} a`. -/
 private theorem HasProperInputSupport.coordinateDeriv_leftCoeff_snd {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) (j : Fin n) (x ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun ξ ↦ leftCoeff a (x, ξ)) ξ =
@@ -394,8 +418,8 @@ private theorem HasProperInputSupport.contDiff_leftCoeff :
       ((ha.spatialDerivSnd j).contDiff_leftCoeff k)).const_smul (v.1 j)).add
       (ContDiff.sum fun j _ ↦ ((ha.frequencyDeriv j).contDiff_leftCoeff k).const_smul (v.2 j))
 
-/-- The coefficient of the left symbol grows at most like `⟨ξ⟩ ^ m`, uniformly for positions in
-a compact set. -/
+/-- The coefficient of the left symbol grows at most like $`\langle\xi\rangle^m`, uniformly for
+positions in a compact set. -/
 private theorem HasProperInputSupport.exists_norm_leftCoeff_le {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ‖leftCoeff a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
@@ -408,8 +432,8 @@ private theorem HasProperInputSupport.exists_norm_leftCoeff_le {a : Amplitude n 
   rw [integral_const_mul]
   ring
 
-/-- Frequency derivatives of the coefficient of the left symbol along a word `β` are the
-coefficient of the left symbol of an amplitude of order `m - |β|` with proper input support. -/
+/-- Frequency derivatives of the coefficient of the left symbol along a word {lean}`β` are the
+coefficient of the left symbol of an amplitude of order $`m - |\beta|` with proper input support. -/
 private theorem HasProperInputSupport.exists_coordinateDeriv_leftCoeff_snd :
     ∀ (β : List (Fin n)) {m : ℝ} {a : Amplitude n V W m}, a.HasProperInputSupport →
       ∃ (m' : ℝ) (b : Amplitude n V W m'), m' = m - β.length ∧ b.HasProperInputSupport ∧
@@ -424,8 +448,8 @@ private theorem HasProperInputSupport.exists_coordinateDeriv_leftCoeff_snd :
     funext ξ
     exact hb.coordinateDeriv_leftCoeff_snd j x ξ
 
-/-- Position derivatives of the coefficient of the left symbol grow at most like `⟨ξ⟩ ^ m`,
-uniformly for positions in a compact set. -/
+/-- Position derivatives of the coefficient of the left symbol grow at most like
+$`\langle\xi\rangle^m`, uniformly for positions in a compact set. -/
 private theorem HasProperInputSupport.exists_norm_coordinateDeriv_leftCoeff_le
     (α : List (Fin n)) : ∀ {m : ℝ} {a : Amplitude n V W m}, a.HasProperInputSupport →
       ∀ {K : Set (CoordinateSpace n)}, IsCompact K → ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ,
@@ -449,14 +473,15 @@ private theorem HasProperInputSupport.exists_norm_coordinateDeriv_leftCoeff_le
       Pi.add_apply, add_mul]
     exact (norm_add_le _ _).trans (add_le_add (hC₁ x hx ξ) (hC₂ x hx ξ))
 
-/-- **The left symbol of an amplitude.** For an amplitude `a` of order `m` with proper input
-support, the symbol of order `m`
+/-- *The left symbol of an amplitude.* For an amplitude {lean}`a` of order {lean}`m` with proper
+input support, the symbol of order {lean}`m`
 
-`c(x, ξ) = ∫ exp(2πi ⟪θ, x⟫) â(x, θ, ξ + 2πθ) dθ`,
+$`c(x, \xi) = \int \exp(2\pi i \langle \theta, x \rangle) \hat{a}(x, \theta, \xi + 2\pi\theta) \, d\theta`,
 
-where `â(x, θ, ξ)` is the Fourier transform of the input slice `y ↦ a(x, y, ξ)` at `θ`. Its
-quantization is the quantization of the amplitude when `V` is complete (with both quantizations
-vanishing when `W` is incomplete; `TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol`). -/
+where $`\hat{a}(x, \theta, \xi)` is the Fourier transform of the input slice
+$`y \mapsto a(x, y, \xi)` at $`\theta`. Its quantization is the quantization of the amplitude when
+{lean}`V` is complete (with both quantizations vanishing when {lean}`W` is incomplete;
+{forward}`TauCeti.Amplitude.quantizeSchwartzValue_leftSymbol`). -/
 def leftSymbol (a : Amplitude n V W m) (ha : a.HasProperInputSupport) : Symbol n V W m where
   coefficient := leftCoeff a
   contDiff_coefficient := contDiff_infty.2 fun k ↦ ha.contDiff_leftCoeff k
@@ -476,8 +501,8 @@ theorem coefficient_leftSymbol (a : Amplitude n V W m) (ha : a.HasProperInputSup
       ∫ θ, (𝐞 ⟪θ, x⟫ : ℂ) • 𝓕 (fun y ↦ a.coefficient (x, y, ξ + (2 * π) • θ)) θ :=
   (rfl)
 
-/-- Position derivatives of the left symbol: `∂_{x_j} c` is the left symbol of
-`∂_{x_j} a + ∂_{y_j} a`. -/
+/-- Position derivatives of the left symbol: $`\partial_{x_j} c` is the left symbol of
+$`\partial_{x_j} a + \partial_{y_j} a`. -/
 theorem spatialDeriv_leftSymbol {a : Amplitude n V W m} (ha : a.HasProperInputSupport)
     (j : Fin n) :
     Symbol.spatialDeriv j (a.leftSymbol ha) =
@@ -488,7 +513,8 @@ theorem spatialDeriv_leftSymbol {a : Amplitude n V W m} (ha : a.HasProperInputSu
   rw [Symbol.coefficient_spatialDeriv, Symbol.coefficient_add, Pi.add_apply]
   exact ha.coordinateDeriv_leftCoeff_fst j x ξ
 
-/-- Frequency derivatives of the left symbol: `∂_{ξ_j} c` is the left symbol of `∂_{ξ_j} a`. -/
+/-- Frequency derivatives of the left symbol: $`\partial_{\xi_j} c` is the left symbol of
+$`\partial_{\xi_j} a`. -/
 theorem frequencyDeriv_leftSymbol {a : Amplitude n V W m} (ha : a.HasProperInputSupport)
     (j : Fin n) :
     Symbol.frequencyDeriv j (a.leftSymbol ha) =
@@ -500,8 +526,8 @@ theorem frequencyDeriv_leftSymbol {a : Amplitude n V W m} (ha : a.HasProperInput
 
 /-! ### The quantization of the left symbol -/
 
-/-- The Fourier transform of the product `y ↦ a(x, y, η) u(y)` is the convolution
-`∫ â(x, ζ - ζ', η) û(ζ') dζ'` of the Fourier transforms. -/
+/-- The Fourier transform of the product $`y \mapsto a(x, y, \eta) u(y)` is the convolution
+$`\int \hat{a}(x, \zeta - \zeta', \eta) \hat{u}(\zeta') \, d\zeta'` of the Fourier transforms. -/
 private theorem HasProperInputSupport.fourier_slice_apply [CompleteSpace V] [CompleteSpace W]
     {a : Amplitude n V W m} (ha : a.HasProperInputSupport) (u : 𝓢(CoordinateSpace n, V))
     (x η ζ : CoordinateSpace n) :
@@ -520,8 +546,10 @@ private theorem HasProperInputSupport.fourier_slice_apply [CompleteSpace V] [Com
   exact h
 
 /-- The double integrand of the quantization of an amplitude, after inserting the convolution
-formula for the Fourier transform of `y ↦ a(x, y, 2πζ) u(y)`, is integrable in both frequencies:
-it is dominated by a convolution-type product `h(ζ') k(ζ - ζ')` of integrable functions. -/
+formula for the Fourier transform of $`y \mapsto a(x, y, 2\pi\zeta) u(y)`, is integrable in both
+frequencies: it is dominated by a convolution-type product $`h(\zeta') k(\zeta - \zeta')` of
+integrable functions.
+-/
 private theorem HasProperInputSupport.integrable_quantizeIntegrand {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     Integrable (fun q : CoordinateSpace n × CoordinateSpace n ↦ 𝐞 ⟪q.1, x⟫ •
@@ -553,12 +581,13 @@ private theorem HasProperInputSupport.integrable_quantizeIntegrand {a : Amplitud
           (1 + ‖q.1 - q.2‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) * ‖𝓕 u q.2‖ := by gcongr
     _ = _ := by ring
 
-/-- **Reduction of an amplitude to its left symbol.** Requires `V` to be complete (when `W` is
-incomplete, both sides vanish by the Bochner integral convention); for an amplitude `a` with proper
-input support, the quantization of the left symbol is the quantization of the amplitude: for every
-Schwartz function `u`,
+/-- *Reduction of an amplitude to its left symbol.* Requires {lean}`V` to be complete (when
+{lean}`W` is incomplete, both sides vanish by the Bochner integral convention); for an amplitude
+{lean}`a` with proper input support, the quantization of the left symbol is the quantization of the
+amplitude: for every Schwartz function {lean}`u`,
 
-`Op(c) u (x) = (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(x, y, ξ) u(y) dy dξ`, with `c = a.leftSymbol ha`. -/
+$`\operatorname{Op}(c) u(x) = (2\pi)^{-n} \iint \exp(i \langle x - y, \xi \rangle) a(x, y, \xi) u(y) \, dy \, d\xi`,
+with $`c` the symbol {lean}`a.leftSymbol ha`. -/
 theorem quantizeSchwartzValue_leftSymbol [CompleteSpace V] {a : Amplitude n V W m}
     (ha : a.HasProperInputSupport) (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (a.leftSymbol ha).coefficient u x =
@@ -588,7 +617,7 @@ theorem quantizeSchwartzValue_leftSymbol [CompleteSpace V] {a : Amplitude n V W 
     smul_smul, inner_add_left, AddChar.map_add_eq_mul, Circle.coe_mul]
   rw [add_comm ((2 * π) • θ), mul_comm]
 
-/-- **Uniqueness of the left symbol.** A symbol, of any order, whose quantization agrees with that
+/-- *Uniqueness of the left symbol.* A symbol, of any order, whose quantization agrees with that
 of an amplitude with proper input support on compactly supported Schwartz functions has the
 coefficient of the left symbol of the amplitude. -/
 theorem coefficient_eq_coefficient_leftSymbol_of_forall_quantizeSchwartzValue_eq [CompleteSpace V]
@@ -600,9 +629,9 @@ theorem coefficient_eq_coefficient_leftSymbol_of_forall_quantizeSchwartzValue_eq
   Symbol.coefficient_eq_of_forall_quantizeSchwartzValue_eq fun u hu ↦
     (h u hu).trans (funext fun x ↦ (quantizeSchwartzValue_leftSymbol ha u x).symm)
 
-/-- The right quantization of multiplication by a compactly supported smooth `f` is
-multiplication by `f`, so when `W` is complete the left symbol of its amplitude `f(y)` is
-`f(x)`. -/
+/-- The right quantization of multiplication by a compactly supported smooth {lean}`f` is
+multiplication by {lean}`f`, so when {lean}`W` is complete the left symbol of its amplitude $`f(y)`
+is $`f(x)`. -/
 @[simp]
 theorem leftSymbol_ofRight_ofSpatial [CompleteSpace W]
     {f : CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff ℝ ∞ f) (hfs : HasCompactSupport f) :

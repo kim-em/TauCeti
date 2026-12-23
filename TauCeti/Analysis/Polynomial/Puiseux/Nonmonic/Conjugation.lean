@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Polynomial.Conjugation
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Polynomial.Puiseux.RootPermutation
 
+set_option doc.verso true
+
 /-!
 # Conjugation-compatible nonmonic Puiseux branches
 
@@ -26,9 +28,12 @@ substitution can be any positive multiple of the factorial of the punctured-fibe
 The parameter involution may conjugate several base coordinates; continuity suffices for it.
 The leading-coefficient unit need not itself be assumed conjugation-compatible.
 
-The construction uses `exists_analyticOnNhd_nonmonic_powerSubstitution` and
-`existsUnique_root_conj_perm_of_powerSubstitution`, the unique conjugation permutation of
-continuous punctured root labels of a power-substituted family.
+The construction uses
+{name (full := TauCeti.Polynomial.exists_analyticOnNhd_nonmonic_powerSubstitution)}`exists_analyticOnNhd_nonmonic_powerSubstitution`
+and
+{name (full := TauCeti.Polynomial.existsUnique_root_conj_perm_of_powerSubstitution)}`existsUnique_root_conj_perm_of_powerSubstitution`,
+the unique conjugation permutation of continuous punctured root labels of a power-substituted
+family.
 
 ## References
 

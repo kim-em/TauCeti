@@ -8,30 +8,36 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Topology.ContinuousMap.Weierstrass
 import TauCeti.Analysis.SpecialFunctions.Ramp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided polynomial approximation
 
 Shifting a uniform Weierstrass approximation by a constant gives one-sided approximations: a
-function continuous on `[a, b]` lies below a polynomial within `ε` of it, and above another one.
+function continuous on $`[a, b]` lies below a polynomial within $`\varepsilon` of it, and above
+another one.
 
-Applied to the continuous ramp `TauCeti.ramp`, this squeezes the indicator of `[a, 1]` on
-`[0, 1]` between two polynomials whose integrals are both within `η` of the length `1 - a`. This
-is the approximation step of Karamata's proof of the Hardy–Littlewood Tauberian theorem.
+Applied to the continuous ramp {name}`TauCeti.ramp`, this squeezes the indicator of $`[a, 1]` on
+$`[0, 1]` between two polynomials whose integrals are both within $`\eta` of the length $`1 - a`.
+This is the approximation step of Karamata's proof of the Hardy–Littlewood Tauberian theorem.
 
 ## Main results
 
-* `TauCeti.exists_polynomial_ge_of_continuousOn`: a polynomial above `f` and within `ε` of it.
-* `TauCeti.exists_polynomial_le_of_continuousOn`: a polynomial below `f` and within `ε` of it.
-* `TauCeti.exists_polynomial_ge_indicator`: a polynomial above the indicator of `[a, 1]` on
-  `[0, 1]`, with integral at most `1 - a + η`.
-* `TauCeti.exists_polynomial_le_indicator`: a polynomial below the indicator of `[a, 1]` on
-  `[0, 1]`, with integral at least `1 - a - η`.
+* {forward}`TauCeti.exists_polynomial_ge_of_continuousOn`: a polynomial above $`f` and within
+  $`\varepsilon` of it.
+* {forward}`TauCeti.exists_polynomial_le_of_continuousOn`: a polynomial below $`f` and within
+  $`\varepsilon` of it.
+* {forward}`TauCeti.exists_polynomial_ge_indicator`: a polynomial above the indicator of $`[a, 1]`
+  on $`[0, 1]`, with integral at most $`1 - a + \eta`.
+* {forward}`TauCeti.exists_polynomial_le_indicator`: a polynomial below the indicator of $`[a, 1]`
+  on $`[0, 1]`, with integral at least $`1 - a - \eta`.
 
 ## References
 
-* J. Karamata, *Über die Hardy–Littlewoodschen Umkehrungen des Abelschen Stetigkeitssatzes*,
-  Math. Z. **32** (1930), 319–320.
+* J. Karamata, _Über die Hardy–Littlewoodschen Umkehrungen des Abelschen Stetigkeitssatzes_,
+  Math. Z. *32* (1930), 319–320.
 -/
 
 public section
@@ -40,8 +46,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- **One-sided Weierstrass approximation from above.** A function continuous on `[a, b]` is
-bounded above on `[a, b]` by a polynomial exceeding it by at most `ε`. -/
+/-- *One-sided Weierstrass approximation from above.* A function continuous on $`[a, b]` is
+bounded above on $`[a, b]` by a polynomial exceeding it by at most {lean}`ε`. -/
 theorem exists_polynomial_ge_of_continuousOn {a b : ℝ} {f : ℝ → ℝ}
     (hf : ContinuousOn f (Set.Icc a b)) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : ℝ[X], ∀ x ∈ Set.Icc a b, f x ≤ p.eval x ∧ p.eval x ≤ f x + ε := by
@@ -51,8 +57,8 @@ theorem exists_polynomial_ge_of_continuousOn {a b : ℝ} {f : ℝ → ℝ}
   simp only [eval_add, eval_C]
   constructor <;> linarith [this.1, this.2]
 
-/-- **One-sided Weierstrass approximation from below.** A function continuous on `[a, b]` is
-bounded below on `[a, b]` by a polynomial falling short of it by at most `ε`. -/
+/-- *One-sided Weierstrass approximation from below.* A function continuous on $`[a, b]` is
+bounded below on $`[a, b]` by a polynomial falling short of it by at most {lean}`ε`. -/
 theorem exists_polynomial_le_of_continuousOn {a b : ℝ} {f : ℝ → ℝ}
     (hf : ContinuousOn f (Set.Icc a b)) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : ℝ[X], ∀ x ∈ Set.Icc a b, f x - ε ≤ p.eval x ∧ p.eval x ≤ f x := by
@@ -90,8 +96,8 @@ private lemma le_integral_ramp {b w : ℝ} (hw : 0 < w) (hb0 : 0 ≤ b) (hbw : b
   simp only [intervalIntegral.integral_const, smul_eq_mul, mul_one] at h2
   linarith
 
-/-- A polynomial above the indicator of `[a, 1]` on `[0, 1]`, with integral at most
-`1 - a + η`. -/
+/-- A polynomial above the indicator of $`[a, 1]` on $`[0, 1]`, with integral at most
+$`1 - a + \eta`. -/
 theorem exists_polynomial_ge_indicator {a η : ℝ} (ha1 : a ≤ 1) (hη : 0 < η) :
     ∃ Q : ℝ[X], (∀ u ∈ Set.Icc (0 : ℝ) 1, (if a ≤ u then (1 : ℝ) else 0) ≤ Q.eval u) ∧
       ∫ u in (0 : ℝ)..1, Q.eval u ≤ 1 - a + η := by
@@ -121,8 +127,8 @@ theorem exists_polynomial_ge_indicator {a η : ℝ} (ha1 : a ≤ 1) (hη : 0 < �
     simp only [sub_zero, smul_eq_mul, one_mul] at hint
     linarith
 
-/-- A polynomial below the indicator of `[a, 1]` on `[0, 1]`, with integral at least
-`1 - a - η`. -/
+/-- A polynomial below the indicator of $`[a, 1]` on $`[0, 1]`, with integral at least
+$`1 - a - \eta`. -/
 theorem exists_polynomial_le_indicator {a η : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hη : 0 < η) :
     ∃ Q : ℝ[X], (∀ u ∈ Set.Icc (0 : ℝ) 1, Q.eval u ≤ if a ≤ u then (1 : ℝ) else 0) ∧
       1 - a - η ≤ ∫ u in (0 : ℝ)..1, Q.eval u := by

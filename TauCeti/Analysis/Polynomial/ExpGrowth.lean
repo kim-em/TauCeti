@@ -9,18 +9,25 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Order.Filter.AtTopBot.Defs
 import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Algebra.Polynomial.Eval.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials with natural coefficients grow slower than exponentials
 
-A polynomial `p` with natural coefficients is eventually smaller than `b ^ n` for every base
-`b > 1`. Bounds `p.eval n` by such a polynomial, as for polynomial-time or polynomial-size
-computations, are therefore exceeded by exponential growth. As an affine corollary,
-`Nat.exists_mul_add_lt_pow_sub_one` produces a positive exponent `k` with `a * k + b < p ^ k - 1`
-for any `1 < p` and `a b : ℕ` (adapted from `New.Selmer.exists_mul_add_one_lt_pow_sub_one` in
-`grh/src/Lib/General/NumberTheory/LargeResidueField.lean` of `lsernau/grh-lean`,
-https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+A polynomial $`p` with natural coefficients is eventually smaller than $`b^n` for every base
+$`b > 1`. Bounds {name}`Polynomial.eval` of $`p` at $`n` by such a polynomial, as for
+polynomial-time or polynomial-size computations, are therefore exceeded by exponential growth. As an
+affine corollary, {forward}`Nat.exists_mul_add_lt_pow_sub_one` produces a positive exponent $`k`
+with $`a \cdot k + b < p^k - 1` for any $`1 < p` and $`a b : \mathbb{N}` (adapted from the source's
+auxiliary lemma in [grh/src/Lib/General/NumberTheory/LargeResidueField.lean][LargeResidueField] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[LargeResidueField]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/LargeResidueField.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,7 +36,7 @@ open Filter Topology
 
 namespace Polynomial
 
-/-- A polynomial with natural coefficients is eventually smaller than `b ^ n` for any `b > 1`. -/
+/-- A polynomial with natural coefficients is eventually smaller than $`b^n` for any $`b > 1`. -/
 theorem eventually_eval_lt_pow (p : ℕ[X]) {b : ℕ} (hb : 1 < b) :
     ∀ᶠ n in atTop, p.eval n < b ^ n := by
   -- For `n ≥ 1`, `p.eval n ≤ p.eval 1 * n ^ p.natDegree`, and `n ^ d / b ^ n` tends to `0`.
@@ -48,13 +55,18 @@ end Polynomial
 
 namespace Nat
 
-/-- For `1 < p` and any `a b : ℕ`, some positive exponent `k` makes `p ^ k - 1` exceed the affine
-function `a * k + b`: exponential growth beats linear growth.
+/-- For $`1 < p` and any $`a b : \mathbb{N}`, some positive exponent $`k` makes $`p^k - 1` exceed
+the affine function $`a \cdot k + b`: exponential growth beats linear growth.
 
-Adapted from `New.Selmer.exists_mul_add_one_lt_pow_sub_one` in
-`grh/src/Lib/General/NumberTheory/LargeResidueField.lean` of `lsernau/grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to arbitrary offsets `b`. -/
+Adapted from the source's auxiliary lemma in
+[grh/src/Lib/General/NumberTheory/LargeResidueField.lean][LargeResidueField] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized to arbitrary offsets {lean}`b`.
+
+[LargeResidueField]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/LargeResidueField.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+-/
 theorem exists_mul_add_lt_pow_sub_one {p : ℕ} (hp : 1 < p) (a b : ℕ) :
     ∃ k : ℕ, 0 < k ∧ a * k + b < p ^ k - 1 := by
   obtain ⟨k, hk, h⟩ := ((Filter.eventually_gt_atTop 0).and

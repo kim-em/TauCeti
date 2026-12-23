@@ -8,64 +8,71 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Averaging.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Integral
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging classical symbols over a compact group
 
-Let a compact group `G` act linearly on `ℝⁿ` by `ρ`, and on the coefficient spaces `V` and `W` by
-`σ` and `τ`, continuously in the operator norm. A symbol is transported along `g ∈ G` by
+Let a compact group $`G` act linearly on $`\mathbb{R}^n` by $`\rho`, and on the coefficient spaces
+$`V` and $`W` by $`\sigma` and $`\tau`, continuously in the operator norm. A symbol is transported
+along $`g \in G` by
 
-`(g • a)(x, ξ) = τ(g) ∘ a(ρ(g)⁻¹ x, ρ(g)ᵀ ξ) ∘ σ(g)⁻¹`
+$`(g \cdot a)(x, \xi) = \tau(g) \circ a(\rho(g)^{-1} x, \rho(g)^T \xi) \circ \sigma(g)^{-1}`
 
-(`TauCeti.Symbol.transport`), and averaged by `∫ g • a dμ(g)` (`TauCeti.Symbol.average`). This
-file shows that averaging preserves the classical symbols, termwise.
+({name}`TauCeti.Symbol.transport`), and averaged by $`\int g \cdot a \, d\mu(g)`
+({name}`TauCeti.Symbol.average`). This file shows that averaging preserves the classical symbols,
+termwise.
 
-* `TauCeti.HomogeneousSymbol.transport` transports a homogeneous symbol of degree `m` on a real
-  Hilbert space in the same way; the result is homogeneous of degree `m`, since `ρ(g)ᵀ` is
-  linear. `TauCeti.ClassicalSymbol.transport` transports a classical symbol of order `m`: its
-  full symbol is `TauCeti.Symbol.transport` of the full symbol and its homogeneous terms are the
-  transported terms, so its principal symbol is the transported principal symbol
-  (`TauCeti.ClassicalSymbol.principal_transport`).
-* `TauCeti.HomogeneousSymbol.average` averages a homogeneous symbol. Its jets are jointly
-  continuous in `g` away from the zero frequency
-  (`TauCeti.HomogeneousSymbol.continuousOn_iteratedFDeriv_transport`), so it is an instance of
-  the compact parameter integral `TauCeti.HomogeneousSymbol.integral`. For a left-invariant
-  measure it is invariant (`TauCeti.HomogeneousSymbol.transport_average`), and for a probability
-  measure it fixes invariant homogeneous symbols (`TauCeti.HomogeneousSymbol.average_eq_self`);
-  for a left-invariant probability measure its fixed points are exactly the invariant
-  homogeneous symbols (`TauCeti.HomogeneousSymbol.average_eq_self_iff`).
-* `TauCeti.ClassicalSymbol.average`: **the average of a classical symbol of order `m` is
-  classical of order `m`**. Its full symbol is the average of the full symbol
-  (`TauCeti.ClassicalSymbol.toSymbol_average`), so its quantization is the average of the
-  conjugated operators (`TauCeti.Symbol.quantizeSchwartzValue_average`), and for a
+* {forward}`TauCeti.HomogeneousSymbol.transport` transports a homogeneous symbol of degree $`m` on a
+  real Hilbert space in the same way; the result is homogeneous of degree $`m`, since $`\rho(g)^T`
+  is linear. {forward}`TauCeti.ClassicalSymbol.transport` transports a classical symbol of order
+  $`m`: its full symbol is {name}`TauCeti.Symbol.transport` of the full symbol and its homogeneous
+  terms are the transported terms, so its principal symbol is the transported principal symbol
+  ({forward}`TauCeti.ClassicalSymbol.principal_transport`).
+* {forward}`TauCeti.HomogeneousSymbol.average` averages a homogeneous symbol. Its jets are jointly
+  continuous in $`g` away from the zero frequency
+  ({forward}`TauCeti.HomogeneousSymbol.continuousOn_iteratedFDeriv_transport`), so it is an instance
+  of the compact parameter integral {name}`TauCeti.HomogeneousSymbol.integral`. For a left-invariant
+  measure it is invariant ({forward}`TauCeti.HomogeneousSymbol.transport_average`), and for a
+  probability measure it fixes invariant homogeneous symbols
+  ({forward}`TauCeti.HomogeneousSymbol.average_eq_self`); for a left-invariant probability measure
+  its fixed points are exactly the invariant homogeneous symbols
+  ({forward}`TauCeti.HomogeneousSymbol.average_eq_self_iff`).
+* {forward}`TauCeti.ClassicalSymbol.average`: *the average of a classical symbol of order $`m` is
+  classical of order $`m`*. Its full symbol is the average of the full symbol
+  ({forward}`TauCeti.ClassicalSymbol.toSymbol_average`), so its quantization is the average of the
+  conjugated operators ({name}`TauCeti.Symbol.quantizeSchwartzValue_average`), and for a
   left-invariant measure it is equivariant
-  (`TauCeti.Symbol.quantizeSchwartzValue_average_transport`); its homogeneous terms are the
-  averages of the homogeneous terms (`TauCeti.ClassicalSymbol.term_average`), and its principal
-  symbol is the average of the principal symbol (`TauCeti.ClassicalSymbol.principal_average`).
-  In particular, for a probability measure, **averaging keeps an invariant principal symbol**
-  (`TauCeti.ClassicalSymbol.principal_average_of_forall_transport_eq`), while the lower-order
-  terms may change. The average is invariant for a left-invariant measure
-  (`TauCeti.ClassicalSymbol.transport_average`) and fixes invariant classical symbols for a
-  probability measure (`TauCeti.ClassicalSymbol.average_eq_self`); for a left-invariant
+  ({name}`TauCeti.Symbol.quantizeSchwartzValue_average_transport`); its homogeneous terms are the
+  averages of the homogeneous terms ({forward}`TauCeti.ClassicalSymbol.term_average`), and its
+  principal symbol is the average of the principal symbol
+  ({forward}`TauCeti.ClassicalSymbol.principal_average`). In particular, for a probability measure,
+  *averaging keeps an invariant principal symbol*
+  ({forward}`TauCeti.ClassicalSymbol.principal_average_of_forall_transport_eq`), while the
+  lower-order terms may change. The average is invariant for a left-invariant measure
+  ({forward}`TauCeti.ClassicalSymbol.transport_average`) and fixes invariant classical symbols for a
+  probability measure ({forward}`TauCeti.ClassicalSymbol.average_eq_self`); for a left-invariant
   probability measure its fixed points are exactly the invariant classical symbols
-  (`TauCeti.ClassicalSymbol.average_eq_self_iff`).
+  ({forward}`TauCeti.ClassicalSymbol.average_eq_self_iff`).
 
-The point is the uniform control of the remainders. For a cutoff `χ`, the remainder of `g • a`
-after `N` terms is the transport of the remainder of `a`, which satisfies the estimates of order
-`m - N` uniformly in `g` (`TauCeti.Symbol.exists_bound_transport`), plus the terms
-`(χ(ρ(g)ᵀ ξ) - χ(ξ)) (g • a_{m-j})(x, ξ)` for `j < N`, which come from transporting the cutoff.
-On the compact group these vanish for `‖ξ‖` larger than a fixed radius, and their jets are
-jointly continuous, so they satisfy the estimates of every order uniformly in `g`
-(`TauCeti.Symbol.exists_bound_of_continuous_iteratedFDeriv_of_eq_zero`). Thus the family of
-transported classical symbols satisfies the hypotheses of the compact parameter integral
-`TauCeti.ClassicalSymbol.integral`.
+The point is the uniform control of the remainders. For a cutoff $`\chi`, the remainder of
+$`g \cdot a` after $`N` terms is the transport of the remainder of $`a`, which satisfies the
+estimates of order $`m - N` uniformly in $`g` ({name}`TauCeti.Symbol.exists_bound_transport`), plus
+the terms $`(\chi(\rho(g)^T \xi) - \chi(\xi)) (g \cdot a_{m-j})(x, \xi)` for $`j < N`, which come
+from transporting the cutoff. On the compact group these vanish for $`\|\xi\|` larger than a fixed
+radius, and their jets are jointly continuous, so they satisfy the estimates of every order
+uniformly in $`g` ({name}`TauCeti.Symbol.exists_bound_of_continuous_iteratedFDeriv_of_eq_zero`).
+Thus the family of transported classical symbols satisfies the hypotheses of the compact parameter
+integral {name}`TauCeti.ClassicalSymbol.integral`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   (5.5)–(5.6), pp. 516–517: averaging pseudodifferential operators over a compact group, which
   preserves the principal symbol of an invariant operator.
-* H. B. Lawson, Jr. and M.-L. Michelsohn, *Spin Geometry*, Chapter III, proof of Theorem 9.7,
+* H. B. Lawson, Jr. and M.-L. Michelsohn, _Spin Geometry_, Chapter III, proof of Theorem 9.7,
   p. 214: compact-group averaging of operators.
 -/
 
@@ -88,9 +95,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
 
 section Transport
 
-/-- **Transport of a homogeneous symbol along a linear symmetry.** For a linear automorphism `A`
-of `E` and automorphisms `e` of `V` and `f` of `W`, the homogeneous symbol
-`(x, ξ) ↦ f ∘ a(A⁻¹ x, Aᵀ ξ) ∘ e⁻¹` of degree `m`. -/
+/-- *Transport of a homogeneous symbol along a linear symmetry.* For a linear automorphism {lean}`A`
+of {lean}`E` and automorphisms {lean}`e` of {lean}`V` and {lean}`f` of {lean}`W`, the homogeneous
+symbol $`(x, \xi) \mapsto f \circ a(A^{-1} x, A^T \xi) \circ e^{-1}` of degree {lean}`m`. -/
 def transport (A : E ≃L[ℝ] E) (e : V ≃L[ℂ] V) (f : W ≃L[ℂ] W)
     (a : HomogeneousSymbol E E V W m) : HomogeneousSymbol E E V W m :=
   (a.compProdMap (A.symm : E →L[ℝ] E) A.adjointEquiv).map
@@ -128,7 +135,7 @@ theorem transport_one (a : HomogeneousSymbol E E V W m) : transport 1 1 1 a = a 
     ContinuousLinearMap.adjoint_id]
 
 /-- Transport is compatible with composition of the symmetries: transporting along
-`(B, e', f')` and then along `(A, e, f)` is transporting along `(A B, e e', f f')`. -/
+$`(B, e', f')` and then along $`(A, e, f)` is transporting along $`(A B, e e', f f')`. -/
 theorem transport_transport (A B : E ≃L[ℝ] E) (e e' : V ≃L[ℂ] V) (f f' : W ≃L[ℂ] W)
     (a : HomogeneousSymbol E E V W m) :
     transport A e f (transport B e' f' a) = transport (A * B) (e * e') (f * f') a := by
@@ -148,8 +155,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Comp
 
 omit [CompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hρ hσ hτ in
-/-- The jets of the transported homogeneous symbols `g • a` are jointly continuous in `g` and the
-position-frequency variables away from the zero frequency. -/
+/-- The jets of the transported homogeneous symbols $`g \cdot a` are jointly continuous in $`g` and
+the position-frequency variables away from the zero frequency. -/
 theorem continuousOn_iteratedFDeriv_transport (a : HomogeneousSymbol E E V W m) (k : ℕ) :
     ContinuousOn (fun q : G × (E × E) ↦
         iteratedFDeriv ℝ k (transport (ρ q.1) (σ q.1) (τ q.1) a).coefficient q.2)
@@ -191,10 +198,12 @@ theorem continuousOn_iteratedFDeriv_transport (a : HomogeneousSymbol E E V W m) 
     funext fun y ↦ (coefficient_transport _ _ _ _ y).symm
   simp only [Function.comp_apply, hfun, iteratedFDerivWithin_of_isOpen k ht hq.2]
 
-/-- **The average of a homogeneous symbol over a compact group.** For a compact group `G` acting
-continuously by `ρ` on `E` and by `σ`, `τ` on `V`, `W`, and a finite measure `μ` on `G`, the
-homogeneous symbol `∫ g • a dμ(g)` of degree `m`, where
-`(g • a)(x, ξ) = τ(g) ∘ a(ρ(g)⁻¹ x, ρ(g)ᵀ ξ) ∘ σ(g)⁻¹` (`TauCeti.HomogeneousSymbol.transport`). -/
+/-- *The average of a homogeneous symbol over a compact group.* For a compact group {lean}`G` acting
+continuously by {lean}`ρ` on {lean}`E` and by {lean}`σ`, {lean}`τ` on {lean}`V`, {lean}`W`, and a
+finite measure {lean}`μ` on {lean}`G`, the homogeneous symbol $`\int g \cdot a \, d\mu(g)` of degree
+{lean}`m`, where
+$`(g \cdot a)(x, \xi) = \tau(g) \circ a(\rho(g)^{-1} x, \rho(g)^T \xi) \circ \sigma(g)^{-1}`
+({name}`TauCeti.HomogeneousSymbol.transport`). -/
 def average (a : HomogeneousSymbol E E V W m) : HomogeneousSymbol E E V W m :=
   integral μ (fun g ↦ transport (ρ g) (σ g) (τ g) a)
     (continuousOn_iteratedFDeriv_transport hρ hσ hτ a)
@@ -224,8 +233,8 @@ theorem average_smul (c : ℂ) (a : HomogeneousSymbol E E V W m) :
   simp only [average, transport_smul]
   exact HomogeneousSymbol.integral_smul μ _ (continuousOn_iteratedFDeriv_transport hρ hσ hτ a) c
 
-/-- **The average is invariant.** For a left-invariant measure, transporting the average of a
-homogeneous symbol along the action of any `h ∈ G` gives the average back. -/
+/-- *The average is invariant.* For a left-invariant measure, transporting the average of a
+homogeneous symbol along the action of any $`h \in G` gives the average back. -/
 theorem transport_average [MeasurableMul G] [μ.IsMulLeftInvariant]
     (a : HomogeneousSymbol E E V W m) (h : G) :
     transport (ρ h) (σ h) (τ h) (average μ hρ hσ hτ a) = average μ hρ hσ hτ a :=
@@ -233,15 +242,15 @@ theorem transport_average [MeasurableMul G] [μ.IsMulLeftInvariant]
     simpa only [coefficient_transport, coefficient_average] using
       comp_integral_transport_comp μ a.coefficient h p)
 
-/-- **Averaging fixes invariant homogeneous symbols.** For a probability measure, a homogeneous
-symbol invariant under the action of every `g ∈ G` is its own average. -/
+/-- *Averaging fixes invariant homogeneous symbols.* For a probability measure, a homogeneous
+symbol invariant under the action of every $`g \in G` is its own average. -/
 theorem average_eq_self [CompleteSpace (V →L[ℂ] W)] [IsProbabilityMeasure μ]
     {a : HomogeneousSymbol E E V W m} (ha : ∀ g, transport (ρ g) (σ g) (τ g) a = a) :
     average μ hρ hσ hτ a = a := by
   simp only [average, ha]
   exact integral_const_of_probability μ a
 
-/-- **Averaging is idempotent** for a left-invariant probability measure. -/
+/-- *Averaging is idempotent* for a left-invariant probability measure. -/
 @[simp]
 theorem average_average [MeasurableMul G] [μ.IsMulLeftInvariant] [CompleteSpace (V →L[ℂ] W)]
     [IsProbabilityMeasure μ] (a : HomogeneousSymbol E E V W m) :
@@ -249,7 +258,7 @@ theorem average_average [MeasurableMul G] [μ.IsMulLeftInvariant] [CompleteSpace
   average_eq_self μ hρ hσ hτ (transport_average μ hρ hσ hτ a)
 
 /-- For a left-invariant probability measure, a homogeneous symbol is its own average exactly
-when it is invariant under the action of every `g ∈ G`. -/
+when it is invariant under the action of every $`g \in G`. -/
 theorem average_eq_self_iff [MeasurableMul G] [μ.IsMulLeftInvariant] [CompleteSpace (V →L[ℂ] W)]
     [IsProbabilityMeasure μ] {a : HomogeneousSymbol E E V W m} :
     average μ hρ hσ hτ a = a ↔ ∀ g, transport (ρ g) (σ g) (τ g) a = a :=
@@ -268,11 +277,12 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
 
 section Transport
 
-/-- **Transport of a classical symbol along a linear symmetry.** For a linear automorphism `A` of
-`ℝⁿ` and automorphisms `e` of `V` and `f` of `W`, the classical symbol
-`(x, ξ) ↦ f ∘ a(A⁻¹ x, Aᵀ ξ) ∘ e⁻¹` of order `m`, whose homogeneous terms are the transported
-terms of `a`. Its quantization is `Op(a)` conjugated by the actions of `(A, e, f)`
-(`TauCeti.Symbol.quantizeSchwartzValue_transport`). -/
+/-- *Transport of a classical symbol along a linear symmetry.* For a linear automorphism {lean}`A`
+of $`\mathbb{R}^n` and automorphisms {lean}`e` of {lean}`V` and {lean}`f` of {lean}`W`, the
+classical symbol $`(x, \xi) \mapsto f \circ a(A^{-1} x, A^T \xi) \circ e^{-1}` of order {lean}`m`,
+whose homogeneous terms are the transported terms of {lean}`a`. Its quantization is
+$`\operatorname{Op}(a)` conjugated by the actions of $`(A, e, f)`
+({name}`TauCeti.Symbol.quantizeSchwartzValue_transport`). -/
 def transport (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (e : V ≃L[ℂ] V) (f : W ≃L[ℂ] W)
     (a : ClassicalSymbol n V W m) : ClassicalSymbol n V W m where
   toSymbol := Symbol.transport A e f a.toSymbol
@@ -304,7 +314,7 @@ theorem term_transport (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (e : 
     (transport A e f a).term j = (a.term j).transport A e f :=
   (rfl)
 
-/-- **The principal symbol commutes with transport.** -/
+/-- *The principal symbol commutes with transport.* -/
 @[simp]
 theorem principal_transport (A : CoordinateSpace n ≃L[ℝ] CoordinateSpace n) (e : V ≃L[ℂ] V)
     (f : W ≃L[ℂ] W) (a : ClassicalSymbol n V W m) :
@@ -352,10 +362,11 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Comp
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hρ hσ hτ in
-/-- **Transporting the cutoff.** The transported cut-off term `χ(ρ(g)ᵀ ξ) (g • h)(x, ξ)` and the
-cut-off transported term `χ(ξ) (g • h)(x, ξ)` of a homogeneous symbol `h` differ by symbols that
-satisfy the estimates of every order `m'` on each compact set of positions, with constants
-independent of `g`. -/
+/-- *Transporting the cutoff.* The transported cut-off term
+$`\chi(\rho(g)^T \xi) (g \cdot h)(x, \xi)` and the cut-off transported term
+$`\chi(\xi) (g \cdot h)(x, \xi)` of a homogeneous symbol {lean}`h` differ by symbols that satisfy
+the estimates of every order {lean}`m'` on each compact set of positions, with constants independent
+of $`g`. -/
 private theorem exists_bound_transport_cutoffSymbol_sub {m' : ℝ}
     (h : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
     (χ : FrequencyCutoff (CoordinateSpace n)) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
@@ -395,9 +406,9 @@ private theorem exists_bound_transport_cutoffSymbol_sub {m' : ℝ}
 
 omit [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hρ hσ hτ in
-/-- The remainders after `N` terms of the transported classical symbols `g • a`, for one cutoff,
-satisfy the estimates of order `m - N` on each compact set of positions with constants independent
-of `g`. -/
+/-- The remainders after {lean}`N` terms of the transported classical symbols $`g \cdot a`, for one
+cutoff, satisfy the estimates of order $`m - N` on each compact set of positions with constants
+independent of $`g`. -/
 private theorem exists_bound_remainder_transport (a : ClassicalSymbol n V W m)
     (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (α β : List (Fin n)) :
@@ -427,12 +438,13 @@ private theorem exists_bound_remainder_transport (a : ClassicalSymbol n V W m)
   exact (norm_add_le _ _).trans (add_le_add (hB g x hx ξ)
     ((norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ ↦ hC j g x hx ξ)))
 
-/-- **The average of a classical symbol over a compact group.** For a compact group `G` acting
-continuously by `ρ` on `ℝⁿ` and by `σ`, `τ` on `V`, `W`, and a finite measure `μ` on `G`, the
-average `∫ g • a dμ(g)` of a classical symbol `a` of order `m` is classical of order `m`, with
-full symbol the average `TauCeti.Symbol.average` of the full symbol
-(`TauCeti.ClassicalSymbol.toSymbol_average`) and homogeneous terms the averages of the homogeneous
-terms (`TauCeti.ClassicalSymbol.term_average`). -/
+/-- *The average of a classical symbol over a compact group.* For a compact group {lean}`G` acting
+continuously by {lean}`ρ` on $`\mathbb{R}^n` and by {lean}`σ`, {lean}`τ` on {lean}`V`, {lean}`W`,
+and a finite measure {lean}`μ` on {lean}`G`, the average $`\int g \cdot a \, d\mu(g)` of a classical
+symbol {lean}`a` of order {lean}`m` is classical of order {lean}`m`, with full symbol the average
+{name}`TauCeti.Symbol.average` of the full symbol
+({forward}`TauCeti.ClassicalSymbol.toSymbol_average`) and homogeneous terms the averages of the
+homogeneous terms ({forward}`TauCeti.ClassicalSymbol.term_average`). -/
 def average (a : ClassicalSymbol n V W m) : ClassicalSymbol n V W m :=
   integral μ (fun g ↦ transport (ρ g) (σ g) (τ g) a)
     (fun k ↦ by
@@ -465,7 +477,7 @@ theorem term_average (a : ClassicalSymbol n V W m) (j : ℕ) :
       HomogeneousSymbol.coefficient_average]
     simp)
 
-/-- **The principal symbol of the average is the average of the principal symbol.** -/
+/-- *The principal symbol of the average is the average of the principal symbol.* -/
 @[simp]
 theorem principal_average (a : ClassicalSymbol n V W m) :
     (average μ hρ hσ hτ a).principal = HomogeneousSymbol.average μ hρ hσ hτ a.principal :=
@@ -485,14 +497,14 @@ theorem average_smul (c : ℂ) (a : ClassicalSymbol n V W m) :
     average μ hρ hσ hτ (c • a) = c • average μ hρ hσ hτ a :=
   ext (by simp [Symbol.average_smul])
 
-/-- **The average is invariant.** For a left-invariant measure, transporting the average along
-the action of any `h ∈ G` gives the average back. -/
+/-- *The average is invariant.* For a left-invariant measure, transporting the average along
+the action of any $`h \in G` gives the average back. -/
 theorem transport_average [MeasurableMul G] [μ.IsMulLeftInvariant] (a : ClassicalSymbol n V W m)
     (h : G) : transport (ρ h) (σ h) (τ h) (average μ hρ hσ hτ a) = average μ hρ hσ hτ a :=
   ext (by simp [Symbol.transport_average])
 
-/-- **Averaging fixes invariant classical symbols.** For a probability measure, a classical symbol
-invariant under the action of every `g ∈ G` is its own average. -/
+/-- *Averaging fixes invariant classical symbols.* For a probability measure, a classical symbol
+invariant under the action of every $`g \in G` is its own average. -/
 theorem average_eq_self [CompleteSpace (V →L[ℂ] W)] [IsProbabilityMeasure μ]
     {a : ClassicalSymbol n V W m} (ha : ∀ g, transport (ρ g) (σ g) (τ g) a = a) :
     average μ hρ hσ hτ a = a :=
@@ -500,7 +512,7 @@ theorem average_eq_self [CompleteSpace (V →L[ℂ] W)] [IsProbabilityMeasure μ
     rw [toSymbol_average]
     exact Symbol.average_eq_self μ hρ hσ hτ fun g ↦ by rw [← toSymbol_transport, ha g])
 
-/-- **Averaging is idempotent** for a left-invariant probability measure. -/
+/-- *Averaging is idempotent* for a left-invariant probability measure. -/
 @[simp]
 theorem average_average [MeasurableMul G] [μ.IsMulLeftInvariant] [CompleteSpace (V →L[ℂ] W)]
     [IsProbabilityMeasure μ] (a : ClassicalSymbol n V W m) :
@@ -508,14 +520,14 @@ theorem average_average [MeasurableMul G] [μ.IsMulLeftInvariant] [CompleteSpace
   average_eq_self μ hρ hσ hτ (transport_average μ hρ hσ hτ a)
 
 /-- For a left-invariant probability measure, a classical symbol is its own average exactly when
-it is invariant under the action of every `g ∈ G`. -/
+it is invariant under the action of every $`g \in G`. -/
 theorem average_eq_self_iff [MeasurableMul G] [μ.IsMulLeftInvariant] [CompleteSpace (V →L[ℂ] W)]
     [IsProbabilityMeasure μ] {a : ClassicalSymbol n V W m} :
     average μ hρ hσ hτ a = a ↔ ∀ g, transport (ρ g) (σ g) (τ g) a = a :=
   ⟨fun h g ↦ by rw [← h]; exact transport_average μ hρ hσ hτ a g, average_eq_self μ hρ hσ hτ⟩
 
-/-- **Averaging keeps an invariant principal symbol.** For a probability measure, if the
-principal symbol of `a` is invariant under the action of every `g ∈ G`, the average of `a` has
+/-- *Averaging keeps an invariant principal symbol.* For a probability measure, if the principal
+symbol of {lean}`a` is invariant under the action of every $`g \in G`, the average of {lean}`a` has
 the same principal symbol; only the lower-order terms may change. -/
 theorem principal_average_of_forall_transport_eq [CompleteSpace (V →L[ℂ] W)]
     [IsProbabilityMeasure μ] {a : ClassicalSymbol n V W m}

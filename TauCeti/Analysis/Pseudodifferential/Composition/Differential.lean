@@ -8,37 +8,42 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Composition.Expansion
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Differential
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition with a differential operator
 
-Let `P u = ∑ i ∈ s, bᵢ(x) (∂^{vᵢ} u)(x)` be a differential operator of order `m` on `ℝⁿ` with
-smooth coefficients, with classical symbol `p = TauCeti.ClassicalSymbol.ofDifferentialSymbol`.
-Its symbol is a polynomial of degree at most `m` in the frequency
-(`TauCeti.ClassicalSymbol.mixedDeriv_nil_coefficient_toSymbol_ofDifferentialSymbol_eq_zero`), so the
-composition expansion of `p # q` terminates: for every symbol `q` with compact spatial support,
-`p # q = ∑_{j ≤ m} sharpTerm p q j` exactly
-(`TauCeti.Symbol.sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero`). This file states the
-consequence for the operators: applying `P` to `Op(q) u` is quantizing the finite sum
-`∑_{j ≤ m} sharpTerm p q j`, with no smoothing remainder
-(`TauCeti.ClassicalSymbol.quantizeSchwartzValue_sum_sharpTerm_ofDifferentialSymbol`). In the
-familiar notation, `P ∘ Op(q) = Op(∑_{|α| ≤ m} (1 / α!) ∂_ξ^α p · D_x^α q)`.
-Each term of the expansion is made of position derivatives of `q`, so if `q` vanishes at the
-positions outside a closed set, then so does `p # q`
-(`TauCeti.ClassicalSymbol.coefficient_ofDifferentialSymbol_sharp_eq_zero_of_notMem`), and it has
-compact spatial support when `q` vanishes outside a compact set
-(`TauCeti.ClassicalSymbol.hasCompactSpatialSupport_ofDifferentialSymbol_sharp`).
+Let $`P u = \sum_{i \in s} b_i(x) (\partial^{v_i} u)(x)` be a differential operator of order $`m` on
+$`\mathbb{R}^n` with smooth coefficients, with classical symbol $`p` =
+{name}`TauCeti.ClassicalSymbol.ofDifferentialSymbol`. Its symbol is a polynomial of degree at most
+$`m` in the frequency
+({name}`TauCeti.ClassicalSymbol.mixedDeriv_nil_coefficient_toSymbol_ofDifferentialSymbol_eq_zero`),
+so the composition expansion of $`p \# q` terminates: for every symbol $`q` with compact spatial
+support, $`p \# q = \sum_{j \le m} \operatorname{sharpTerm}(p, q, j)` exactly
+({name}`TauCeti.Symbol.sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero`). This file states the
+consequence for the operators: applying $`P` to $`\operatorname{Op}(q) u` is quantizing the finite
+sum $`\sum_{j \le m} \operatorname{sharpTerm}(p, q, j)`, with no smoothing remainder
+({forward}`TauCeti.ClassicalSymbol.quantizeSchwartzValue_sum_sharpTerm_ofDifferentialSymbol`). In
+the familiar notation,
+$`P \circ \operatorname{Op}(q) = \operatorname{Op}\left(\sum_{|\alpha| \le m} \frac{1}{\alpha!} \partial_\xi^\alpha p \cdot D_x^\alpha q\right)`.
+Each term of the expansion is made of position derivatives of $`q`, so if $`q` vanishes at the
+positions outside a closed set, then so does $`p \# q`
+({forward}`TauCeti.ClassicalSymbol.coefficient_ofDifferentialSymbol_sharp_eq_zero_of_notMem`), and
+it has compact spatial support when $`q` vanishes outside a compact set
+({forward}`TauCeti.ClassicalSymbol.hasCompactSpatialSupport_ofDifferentialSymbol_sharp`).
 
 Exactness is what makes the composition with a differential operator uniform in auxiliary
-parameters, such as the spectral parameter of the resolvent symbol of `P - z`: no remainder of
+parameters, such as the spectral parameter of the resolvent symbol of $`P - z`: no remainder of
 the asymptotic expansion has to be estimated.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.8 (the
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.8 (the
   composition formula, which is exact when one factor is a differential operator).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
-  (2001), Chapter II, §9 (the parametrix of `A - λ` for a differential operator `A`).
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
+  (2001), Chapter II, §9 (the parametrix of $`A - \lambda` for a differential operator $`A`).
 -/
 
 public section
@@ -58,11 +63,11 @@ variable {n : ℕ} {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [N
   (b : ι → CoordinateSpace n → V →L[ℂ] W) (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i))
   (hk : ∀ i ∈ s, k i ≤ m)
 
-/-- **Exact composition with a differential operator.** For a differential operator
-`P u = ∑ i ∈ s, bᵢ(x) (∂^{vᵢ} u)(x)` of order `m` with symbol `p`, and a symbol `q` with compact
-spatial support, `P (Op(q) u)` is the quantization of the finite sum
-`∑_{j ≤ m} sharpTerm p q j` of the terms of the composition expansion, for every Schwartz
-function `u`. -/
+/-- *Exact composition with a differential operator.* For a differential operator
+$`P u = \sum_{i \in s} b_i(x) (\partial^{v_i} u)(x)` of order {lean}`m` with symbol $`p`, and a
+symbol {lean}`q` with compact spatial support, $`P(\operatorname{Op}(q) u)` is the quantization of
+the finite sum $`\sum_{j \le m} \operatorname{sharpTerm}(p, q, j)` of the terms of the composition
+expansion, for every Schwartz function {lean}`u`. -/
 theorem quantizeSchwartzValue_sum_sharpTerm_ofDifferentialSymbol [CompleteSpace V]
     [CompleteSpace W] {μ : ℝ} {q : Symbol n U V μ}
     (hq : q.HasCompactSpatialSupport) (u : 𝓢(CoordinateSpace n, U)) (x : CoordinateSpace n) :
@@ -90,10 +95,11 @@ variable {n : ℕ} {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [N
   (hk : ∀ i ∈ s, k i ≤ m) {K : Set (CoordinateSpace n)} {μ : ℝ} {q : Symbol n V W μ}
   (hq : q.HasCompactSpatialSupport)
 
-/-- **A differential operator preserves position supports of symbols.** Let `p` be the symbol of
-a differential operator of order at most `m` on `ℝⁿ`. If the symbol `q` vanishes at the positions
-outside a closed set `K`, then so does the composition `p # q`: it is the finite sum of the terms
-of the composition expansion, each made of position derivatives of `q`. -/
+/-- *A differential operator preserves position supports of symbols.* Let $`p` be the symbol of a
+differential operator of order at most {lean}`m` on $`\mathbb{R}^n`. If the symbol {lean}`q`
+vanishes at the positions outside a closed set {lean}`K`, then so does the composition $`p \# q`: it
+is the finite sum of the terms of the composition expansion, each made of position derivatives of
+{lean}`q`. -/
 theorem coefficient_ofDifferentialSymbol_sharp_eq_zero_of_notMem (hK : IsClosed K)
     (hqK : ∀ x ∉ K, ∀ ξ, q.coefficient (x, ξ) = 0) {x : CoordinateSpace n} (hx : x ∉ K)
     (ξ : CoordinateSpace n) :
@@ -108,8 +114,8 @@ theorem coefficient_ofDifferentialSymbol_sharp_eq_zero_of_notMem (hK : IsClosed 
   exact sum_eq_zero fun j _ ↦
     Symbol.coefficient_sharpTerm_eq_zero_of_eventuallyEq_zero_right hqx _ j
 
-/-- If the symbol `q` vanishes at the positions outside a compact set, then the composition
-`p # q` with the symbol `p` of a differential operator has compact spatial support. -/
+/-- If the symbol {lean}`q` vanishes at the positions outside a compact set, then the composition
+$`p \# q` with the symbol $`p` of a differential operator has compact spatial support. -/
 theorem hasCompactSpatialSupport_ofDifferentialSymbol_sharp (hK : IsCompact K)
     (hqK : ∀ x ∉ K, ∀ ξ, q.coefficient (x, ξ) = 0) :
     ((ofDifferentialSymbol m s v b hb hk).toSymbol.sharp q hq).HasCompactSpatialSupport :=

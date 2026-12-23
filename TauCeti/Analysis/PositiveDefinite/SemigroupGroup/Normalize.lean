@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Analysis.PositiveDefinite.SemigroupGroup.Basic
 public import Mathlib.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing semigroup-group positive-definite functions
 
-This file records the standard normalization step for Berg--Christensen--Ressel
-semigroup-group positive-definite functions on `ℝ≥0 × V`: if `F (0, 0) ≠ 0`, then multiplying
-`F` by the reciprocal of the nonnegative real number `(F (0, 0)).re` gives a
-semigroup-group positive-definite function with value `1` at the origin.
+This file records the standard normalization step for Berg--Christensen--Ressel semigroup-group
+positive-definite functions on $`\mathbb{R}\ge0 \times V`: if $`F (0, 0) \ne 0`, then multiplying
+$`F` by the reciprocal of the nonnegative real number $`\operatorname{Re}(F(0, 0))` gives a
+semigroup-group positive-definite function with value $`1` at the origin.
 
 The generic positive-definite-function normalization API applies to the internal involutive monoid
-used to define `TauCeti.IsSemigroupGroupPD`, but that wrapper is intentionally private. This file
-exposes the corresponding public API directly on functions `ℝ≥0 × V → ℂ`. The API keeps
-normalization separate from the independent boundedness and continuity hypotheses.
+used to define {name}`TauCeti.IsSemigroupGroupPD`, but that wrapper is intentionally private. This
+file exposes the corresponding public API directly on functions
+$`\mathbb{R}\ge0 \times V \to \mathbb{C}`. The API keeps normalization separate from the independent
+boundedness and continuity hypotheses.
 
 ## Main declarations
 
-* `TauCeti.IsSemigroupGroupPD.normalize`: the normalized function remains
+* {forward}`TauCeti.IsSemigroupGroupPD.normalize`: the normalized function remains
   semigroup-group positive definite.
-* `TauCeti.IsSemigroupGroupPD.normalize_apply_zero`: the normalized function has value `1`
-  at `(0, 0)`.
-* `TauCeti.IsSemigroupGroupPD.normalize_continuous`: normalization preserves continuity.
-* `TauCeti.IsSemigroupGroupPD.norm_normalize_apply_le_one_of_norm_le_map_zero_re`: a bounded
-  BCR function becomes bounded by `1` after normalization.
+* {forward}`TauCeti.IsSemigroupGroupPD.normalize_apply_zero`: the normalized function has value $`1`
+  at $`(0, 0)`.
+* {forward}`TauCeti.IsSemigroupGroupPD.normalize_continuous`: normalization preserves continuity.
+* {forward}`TauCeti.IsSemigroupGroupPD.norm_normalize_apply_le_one_of_norm_le_map_zero_re`: a
+  bounded BCR function becomes bounded by $`1` after normalization.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 4.
 -/
 
@@ -50,19 +54,19 @@ section PositiveDefinite
 
 variable {V : Type*} [AddCommGroup V] {F : ℝ≥0 × V → ℂ}
 
-/-- The normalizing scalar `((F (0, 0)).re)⁻¹`, viewed as a complex number, is nonnegative. -/
+/-- The normalizing scalar {lean}`((F (0, 0)).re)⁻¹`, viewed as a complex number, is nonnegative. -/
 private theorem normalizeScalar_nonneg (hF : IsSemigroupGroupPD F) :
     0 ≤ (((F (0, 0)).re)⁻¹ : ℂ) := by
   exact inv_nonneg.mpr ((RCLike.ofReal_nonneg (K := ℂ)).mpr hF.map_zero_re_nonneg)
 
 /-- Multiplying a semigroup-group positive-definite function by the reciprocal of its real value
-at the origin preserves semigroup-group positive-definiteness. If `F (0, 0) = 0`, this is the
-zero scaling; the separate `normalize_apply_zero` lemma records the useful nonzero case. -/
+at the origin preserves semigroup-group positive-definiteness. If {lean}`F (0, 0) = 0`, this is the
+zero scaling; the separate {forward}`normalize_apply_zero` lemma records the useful nonzero case. -/
 theorem normalize (hF : IsSemigroupGroupPD F) :
     IsSemigroupGroupPD fun p => (((F (0, 0)).re)⁻¹ : ℂ) * F p :=
   hF.const_mul hF.normalizeScalar_nonneg
 
-/-- The normalized semigroup-group positive-definite function has value `1` at the origin. -/
+/-- The normalized semigroup-group positive-definite function has value $`1` at the origin. -/
 @[simp]
 theorem normalize_apply_zero (hF : IsSemigroupGroupPD F) (h0 : F (0, 0) ≠ 0) :
     (((F (0, 0)).re)⁻¹ : ℂ) * F (0, 0) = 1 := by
@@ -106,7 +110,7 @@ section Pointwise
 
 variable {V : Type*} [Zero V] {F : ℝ≥0 × V → ℂ}
 
-/-- A function bounded by its origin value becomes bounded by `1` after normalization. This keeps
+/-- A function bounded by its origin value becomes bounded by $`1` after normalization. This keeps
 the boundedness hypothesis separate, as in the BCR representation theorem. -/
 theorem norm_normalize_apply_le_one_of_norm_le_map_zero_re
     (hbound : ∀ p : ℝ≥0 × V, ‖F p‖ ≤ (F (0, 0)).re) (p : ℝ≥0 × V) :
@@ -122,7 +126,7 @@ theorem norm_normalize_apply_le_one_of_norm_le_map_zero_re
   · rw [← hre]
     simp
 
-/-- If a semigroup-group positive-definite function is already bounded by `1` and normalized at
+/-- If a semigroup-group positive-definite function is already bounded by $`1` and normalized at
 the origin, then applying the explicit normalization preserves the same bound. -/
 theorem norm_normalize_apply_le_one_of_norm_le_one_of_map_zero_eq_one
     (hF0 : F (0, 0) = 1) (hbound : ∀ p : ℝ≥0 × V, ‖F p‖ ≤ 1) (p : ℝ≥0 × V) :

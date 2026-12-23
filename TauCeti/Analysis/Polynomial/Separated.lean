@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.LebesgueConstant
 public import TauCeti.Analysis.Polynomial.Path
 public import Mathlib.Analysis.Normed.Group.Constructions
 
+set_option doc.verso true
+
 /-!
 # Interpolation for real polynomial paths
 
@@ -24,8 +26,8 @@ namespace TauCeti.Polynomial
 
 variable {ι : Type*} {d : ℕ} {a b η M : ℝ} {s : Finset ℝ}
 
-/-- If a path of degree at most `d` has norm at most `M` at `d + 1` points of `[a,b]`
-separated by `η (b - a)`, then its norm is at most `(d + 1) M η⁻¹ ^ d` on `[a,b]`.
+/-- If a path of degree at most {lean}`d` has norm at most {lean}`M` at $`d + 1` points of $`[a,b]`
+separated by $`\eta (b - a)`, then its norm is at most $`(d + 1) M {\eta^{-1}}^d` on $`[a,b]`.
 The bound is independent of the number of coordinates. -/
 theorem IsPolynomialPath.norm_le_of_separated [Fintype ι] {Q : ℝ → ι → ℝ}
     (hQ : IsPolynomialPath d Q) (hη : 0 < η)

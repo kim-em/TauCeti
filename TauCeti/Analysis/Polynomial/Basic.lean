@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.Polynomial.Basic
 public import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree bounds from growth at the integers
 
-Over an archimedean ordered normed field, a polynomial whose values at all large natural numbers
-are bounded in norm by those of another polynomial has at most its degree
-(`Polynomial.degree_le_of_eventually_norm_eval_natCast_le`). This is the converse direction of
-Mathlib's `Polynomial.isBigO_atTop_of_degree_le`, read off along the natural numbers: it bounds
-the degree of a polynomial that is only known through its values at large integers, such as a
+Over an archimedean ordered normed field, a polynomial whose values at all large natural numbers are
+bounded in norm by those of another polynomial has at most its degree
+({forward}`Polynomial.degree_le_of_eventually_norm_eval_natCast_le`). This is the converse direction
+of Mathlib's {name}`Polynomial.isBigO_atTop_of_degree_le`, read off along the natural numbers: it
+bounds the degree of a polynomial that is only known through its values at large integers, such as a
 Hilbert polynomial bounded by a count of monomials.
 -/
 
@@ -29,7 +32,7 @@ namespace Polynomial
 variable {𝕜 : Type*} [NormedField 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [OrderTopology 𝕜]
   [Archimedean 𝕜]
 
-/-- If `‖P(n)‖ ≤ ‖Q(n)‖` for all large natural numbers `n`, then `deg P ≤ deg Q`. -/
+/-- If $`\|P(n)\| \le \|Q(n)\|` for all large natural numbers $`n`, then $`\deg P \le \deg Q`. -/
 theorem degree_le_of_eventually_norm_eval_natCast_le {P Q : 𝕜[X]}
     (h : ∀ᶠ n : ℕ in atTop, ‖P.eval (n : 𝕜)‖ ≤ ‖Q.eval (n : 𝕜)‖) : P.degree ≤ Q.degree := by
   by_contra! hlt

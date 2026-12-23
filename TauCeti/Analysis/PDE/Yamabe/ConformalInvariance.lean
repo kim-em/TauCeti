@@ -7,59 +7,67 @@ module
 
 public import TauCeti.Analysis.PDE.Yamabe.Quotient
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.WithMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal invariance of the Yamabe quotient
 
-Let `g` be a smooth Riemannian metric on a manifold `M` without boundary of dimension `n ≠ 2`, and
-let `ĝ = u ^ (4 / (n - 2)) g` for a positive function `u`. The Yamabe quotient
-`Q_g(v) = (∫ (aₙ |grad v|² + Scal_g v²) dV_g) / (∫ |v| ^ pₙ dV_g) ^ (2 / pₙ)`
-(`TauCeti.Yamabe.yamabeQuotient`) is conformally invariant:
+Let $`g` be a smooth Riemannian metric on a manifold $`M` without boundary of dimension $`n \ne 2`,
+and let $`\hat{g} = u^{4/(n-2)} g` for a positive function $`u`. The Yamabe quotient
+$`Q_g(v) = \left(\int (a_n |\operatorname{grad} v|^2 + \operatorname{Scal}_g v^2)\, dV_g\right) / \left(\int |v|^{p_n}\, dV_g\right)^{2/p_n}`
+({name}`TauCeti.Yamabe.yamabeQuotient`) is conformally invariant:
 
-`Q_ĝ(v) = Q_g(u v)`
+$`Q_{\hat{g}}(v) = Q_g(u v)`
 
-for every compactly supported `C²` function `v`
-(`Bundle.ContMDiffRiemannianMetric.yamabeQuotient_rescale`). The numerator is the conformally
-invariant energy `TauCeti.Yamabe.integral_energy_rescale`, and the denominator is invariant by
-`TauCeti.WithMetric.integral_abs_rpow_rescale_rpow`.
+for every compactly supported $`C^2` function $`v`
+({forward}`Bundle.ContMDiffRiemannianMetric.yamabeQuotient_rescale`). The numerator is the
+conformally invariant energy {name}`TauCeti.Yamabe.integral_energy_rescale`, and the denominator is
+invariant by {name}`TauCeti.WithMetric.integral_abs_rpow_rescale_rpow`.
 
 Two consequences on a closed manifold are recorded here.
 
-* The quotient of the constant function `1` is the volume-normalized total scalar curvature
-  `(∫ Scal_g dV_g) / Vol(g) ^ (2 / pₙ)` (`TauCeti.Yamabe.yamabeQuotient_one`, proved with the
-  definition of the quotient). Applied to `ĝ`,
-  conformal invariance gives `Q_g(u) = (∫ Scal_ĝ dV_ĝ) / Vol(ĝ) ^ (2 / pₙ)`. This is the
-  integrated-by-parts form of
-  `TauCeti.Yamabe.integral_scalarCurvature_rescale_div_riemannianTotalVolume_rpow`.
-* Multiplication by `u` is a bijection of the positive smooth functions, so two conformal metrics
-  have the same set of Yamabe quotients of positive smooth functions. Hence the infimum of `Q`
+* The quotient of the constant function $`1` is the volume-normalized total scalar curvature
+  $`\left(\int \operatorname{Scal}_g\, dV_g\right) / \operatorname{Vol}(g)^{2/p_n}`
+  ({name}`TauCeti.Yamabe.yamabeQuotient_one`, proved with the definition of the quotient). Applied
+  to {forward_lean}`ĝ`, conformal invariance gives
+  $`Q_g(u) = \left(\int \operatorname{Scal}_{\hat{g}}\, dV_{\hat{g}}\right) / \operatorname{Vol}(\hat{g})^{2/p_n}`.
+  This is the integrated-by-parts form of
+  {name}`TauCeti.Yamabe.integral_scalarCurvature_rescale_div_riemannianTotalVolume_rpow`.
+* Multiplication by $`u` is a bijection of the positive smooth functions, so two conformal metrics
+  have the same set of Yamabe quotients of positive smooth functions. Hence the infimum of $`Q`
   over positive smooth functions depends only on the conformal class.
 
-These are identities for differentiable functions. The extension of `v ↦ u v` to the Sobolev
-space `H¹` and the invariance of the quotient on that weak domain are not treated here.
+These are identities for differentiable functions. The extension of $`v \mapsto u v` to the Sobolev
+space $`H^1` and the invariance of the quotient on that weak domain are not treated here.
 
-Each metric is installed as the `RiemannianBundle` instance of the tangent bundle of `M` when its
-quotient is evaluated, as for `TauCeti.Yamabe.yamabeQuotient`. In the proofs the integrals are
-compared on the metric-indexed copies `TauCeti.WithMetric g` and `TauCeti.WithMetric ĝ`, so no
-two metric instances are ever installed on one carrier at once.
+Each metric is installed as the
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance of the tangent
+bundle of $`M` when its quotient is evaluated, as for {name}`TauCeti.Yamabe.yamabeQuotient`. In the
+proofs the integrals are compared on the metric-indexed copies {name}`TauCeti.WithMetric` of $`g`
+and $`\operatorname{WithMetric}(\hat{g})`, so no two metric instances are ever installed on one
+carrier at once.
 
 ## Main results
 
-In the namespace `Bundle.ContMDiffRiemannianMetric`, for dot notation on the metric `g`:
+In the namespace {name}`Bundle.ContMDiffRiemannianMetric`, for dot notation on the metric $`g`:
 
-* `yamabeQuotient_rescale`: `Q_ĝ(v) = Q_g(u v)`.
-* `yamabeQuotient_eq_rescale_inv_mul`: for a positive smooth `u`, `Q_g(w) = Q_ĝ(w / u)`.
-* `yamabeQuotient_eq_integral_scalarCurvature_rescale_div_riemannianTotalVolume_rpow`:
-  `Q_g(u) = (∫ Scal_ĝ dV_ĝ) / Vol(ĝ) ^ (2 / pₙ)`.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.yamabeQuotient_rescale)}`yamabeQuotient_rescale`:
+  $`Q_{\hat{g}}(v) = Q_g(u v)`.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.yamabeQuotient_eq_rescale_inv_mul)}`yamabeQuotient_eq_rescale_inv_mul`:
+  for a positive smooth $`u`, $`Q_g(w) = Q_{\hat{g}}(w / u)`.
+* {forward (full := Bundle.ContMDiffRiemannianMetric.yamabeQuotient_eq_integral_scalarCurvature_rescale_div_riemannianTotalVolume_rpow)}`yamabeQuotient_eq_integral_scalarCurvature_rescale_div_riemannianTotalVolume_rpow`:
+  $`Q_g(u) = \left(\int \operatorname{Scal}_{\hat{g}}\, dV_{\hat{g}}\right) / \operatorname{Vol}(\hat{g})^{2/p_n}`.
 
-In the namespace `TauCeti.Yamabe`:
+In the namespace TauCeti.Yamabe:
 
-* `image_yamabeQuotient_eq_of_mem_conformalClass`: conformal metrics have the same Yamabe
-  quotients of positive smooth functions.
+* {forward (full := TauCeti.Yamabe.image_yamabeQuotient_eq_of_mem_conformalClass)}`image_yamabeQuotient_eq_of_mem_conformalClass`:
+  conformal metrics have the same Yamabe quotients of positive smooth functions.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2 (the
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2 (the
   conformal invariance of the Yamabe functional and its interpretation as normalized total scalar
   curvature).
 -/
@@ -83,8 +91,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsManifold I ∞ M] [MeasurableSpace M] [BorelSpace M]
 
 omit [I.Boundaryless] in
-/-- The Yamabe quotient of `g`, written with integrals over the metric-indexed copy
-`WithMetric g`. -/
+/-- The Yamabe quotient of {lean}`g`, written with integrals over the metric-indexed copy
+{lean}`WithMetric g`. -/
 private theorem yamabeQuotient_eq_withMetric
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (u : M → ℝ) :
     (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩;
@@ -108,9 +116,10 @@ private theorem yamabeQuotient_eq_withMetric
   simp only [g.scalarCurvature_def]
   exact yamabeQuotient_def I u
 
-/-- **Conformal invariance of the Yamabe quotient.** In dimension `n ≠ 2`, let `u` be a positive
-function such that `ĝ = u ^ (4 / (n - 2)) g` is a smooth metric on a manifold without boundary.
-Then `Q_ĝ(v) = Q_g(u v)` for every compactly supported `C²` function `v`. -/
+/-- *Conformal invariance of the Yamabe quotient.* In dimension $`n \ne 2`, let {lean}`u` be a
+positive function such that $`\hat{g} = u^{4/(n-2)} g` is a smooth metric on a manifold without
+boundary. Then $`Q_{\hat{g}}(v) = Q_g(u v)` for every compactly supported $`C^2` function {lean}`v`.
+-/
 theorem yamabeQuotient_rescale
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)
@@ -131,10 +140,10 @@ theorem yamabeQuotient_rescale
     WithMetric.integral_abs_rpow_rescale_rpow (fun x ↦ (hu_pos x).le)]
   simp only [Pi.mul_apply]
 
-/-- **The Yamabe quotient after dividing by a positive function.** In dimension `n ≠ 2`, let `u`
-be a positive smooth function on a manifold without boundary. Writing `w = u (w / u)`, the Yamabe
-quotient of `g` at a compactly supported `C²` function `w` is the Yamabe quotient of
-`ĝ = u ^ (4 / (n - 2)) g` at `w / u`. -/
+/-- *The Yamabe quotient after dividing by a positive function.* In dimension $`n \ne 2`, let
+{lean}`u` be a positive smooth function on a manifold without boundary. Writing $`w = u(w / u)`, the
+Yamabe quotient of {lean}`g` at a compactly supported $`C^2` function {lean}`w` is the Yamabe
+quotient of $`\hat{g} = u^{4/(n-2)} g` at $`w / u`. -/
 theorem yamabeQuotient_eq_rescale_inv_mul
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ}
@@ -167,9 +176,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M]
   [IsManifold I ∞ M] [MeasurableSpace M] [BorelSpace M]
 
-/-- **The Yamabe quotient is a normalized total scalar curvature.** On a closed manifold of
-dimension `n ≠ 2`, let `u` be a positive function such that `ĝ = u ^ (4 / (n - 2)) g` is a smooth
-metric. Then `Q_g(u) = (∫ Scal_ĝ dV_ĝ) / Vol(ĝ) ^ (2 / pₙ)`. -/
+/-- *The Yamabe quotient is a normalized total scalar curvature.* On a closed manifold of dimension
+$`n \ne 2`, let {lean}`u` be a positive function such that $`\hat{g} = u^{4/(n-2)} g` is a smooth
+metric. Then
+$`Q_g(u) = \left(\int \operatorname{Scal}_{\hat{g}}\, dV_{\hat{g}}\right) / \operatorname{Vol}(\hat{g})^{2/p_n}`.
+-/
 theorem yamabeQuotient_eq_integral_scalarCurvature_rescale_div_riemannianTotalVolume_rpow
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (hn : finrank ℝ E ≠ 2) {u : M → ℝ} (hu_pos : ∀ x, 0 < u x)
@@ -218,10 +229,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M]
   [IsManifold I ∞ M] [MeasurableSpace M] [BorelSpace M]
 
-/-- **The Yamabe quotients of positive smooth functions are a conformal invariant.** On a closed
-manifold of dimension `n ≠ 2`, two conformal smooth metrics `g` and `g'` have the same set of
-Yamabe quotients `Q(w)` of positive smooth functions `w`, so the infimum of these quotients
-depends only on the conformal class. -/
+/-- *The Yamabe quotients of positive smooth functions are a conformal invariant.* On a closed
+manifold of dimension $`n \ne 2`, two conformal smooth metrics {lean}`g` and {lean}`g'` have the
+same set of Yamabe quotients $`Q(w)` of positive smooth functions $`w`, so the infimum of these
+quotients depends only on the conformal class. -/
 theorem image_yamabeQuotient_eq_of_mem_conformalClass (hn : finrank ℝ E ≠ 2)
     {g g' : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     (hg' : g' ∈ g.conformalClass) :

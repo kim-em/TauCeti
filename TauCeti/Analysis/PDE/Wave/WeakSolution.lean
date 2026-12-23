@@ -14,150 +14,165 @@ import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak solutions of the forced wave equation on `L²`
+# Weak solutions of the forced wave equation on $`L^2`
 
-On a finite-dimensional real inner product space `E`, let `D = √(-Δ)` be the Fourier multiplier
-with symbol `TauCeti.sqrtNegLaplacianSymbol`, `ξ ↦ 2π ‖ξ‖`. The Cauchy problem for the wave
-equation
+On a finite-dimensional real inner product space $`E`, let $`D = \sqrt{-\Delta}` be the Fourier
+multiplier with symbol {name}`TauCeti.sqrtNegLaplacianSymbol`, $`\xi \mapsto 2\pi \|\xi\|`. The
+Cauchy problem for the wave equation
 
-`∂ₜ²u - Δu = G`, `u(0) = f`, `∂ₜu(0) = g`
+$`\partial_t^2 u - \Delta u = G`, $`u(0) = f`, $`\partial_t u(0) = g`
 
 is solved by Duhamel's formula
 
-`u(t) = cos (tD) f + D⁻¹ sin (tD) g + ∫₀ᵗ D⁻¹ sin ((t - s)D) G(s) ds`
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) \, ds`
 
-in terms of the propagators `cos (tD)` (`TauCeti.waveCosPropagator`) and `D⁻¹ sin (tD)`
-(`TauCeti.waveSinPropagator`). The formula and the representation of strong solutions are in
-`TauCeti.Analysis.PDE.Wave.Duhamel.Basic`, together with continuity and norm estimates.
+in terms of the propagators $`\cos(tD)` ({name}`TauCeti.waveCosPropagator`) and $`D^{-1} \sin(tD)`
+({name}`TauCeti.waveSinPropagator`). The formula and the representation of strong solutions are in
+{module}`TauCeti.Analysis.PDE.Wave.Duhamel.Basic`, together with continuity and norm estimates.
 
-This file shows that `TauCeti.waveDuhamelSolution f g G` is a weak solution of the forced
-Cauchy problem for all data `f, g ∈ L²` and every continuous forcing `G : ℝ → L²`.
-For continuous forcing and every `φ ∈ L²` whose distributional Laplacian `ψ = Δφ` lies in `L²`, the
-scalar function `t ↦ ⟪φ, u(t)⟫` is twice differentiable, with
+This file shows that {name}`TauCeti.waveDuhamelSolution` applied to $`f`, $`g` and $`G` is a weak
+solution of the forced Cauchy problem for all data $`f, g \in L^2` and every continuous forcing
+$`G : \mathbb{R} \to L^2`. For continuous forcing and every $`\varphi \in L^2` whose distributional
+Laplacian $`\psi = \Delta\varphi` lies in $`L^2`, the scalar function
+$`t \mapsto \langle \varphi, u(t) \rangle` is twice differentiable, with
 
-`d/dt ⟪φ, u(t)⟫ = ⟪ψ, D⁻¹ sin (tD) f⟫ + ⟪φ, cos (tD) g + ∫₀ᵗ cos ((t - s)D) G(s) ds⟫`,
-`d²/dt² ⟪φ, u(t)⟫ = ⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫`
+$`\frac{d}{dt} \langle \varphi, u(t) \rangle = \langle \psi, D^{-1} \sin(tD) f \rangle + \langle \varphi, \cos(tD) g + \int_0^t \cos((t - s)D) G(s) \, ds \rangle`,
+$`\frac{d^2}{dt^2} \langle \varphi, u(t) \rangle = \langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle`
 
-(`TauCeti.hasDerivAt_inner_waveDuhamelSolution`,
-`TauCeti.hasDerivAt_deriv_inner_waveDuhamelSolution`). At `t = 0` the first derivative is
-`⟪φ, g⟫`, so `u` takes the initial velocity `g` weakly
-(`TauCeti.hasDerivAt_inner_waveDuhamelSolution_zero`). Every Schwartz function `φ` is admissible,
-with `ψ = Δφ`, so `u` solves the wave equation in the sense of distributions in space
-(`TauCeti.hasDerivAt_deriv_inner_toLp_waveDuhamelSolution`). Integrating by parts twice in time,
-`∫ θ''(t) ⟪φ, u(t)⟫ dt = ∫ θ(t) (⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫) dt` for every compactly supported `C²`
-function `θ` (`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution`), which is the equation
-tested against `θ(t) φ(x)`.
+({forward}`TauCeti.hasDerivAt_inner_waveDuhamelSolution`,
+{forward}`TauCeti.hasDerivAt_deriv_inner_waveDuhamelSolution`). At $`t = 0` the first derivative is
+$`\langle \varphi, g \rangle`, so $`u` takes the initial velocity $`g` weakly
+({forward}`TauCeti.hasDerivAt_inner_waveDuhamelSolution_zero`). Every Schwartz function $`\varphi`
+is admissible, with $`\psi = \Delta\varphi`, so $`u` solves the wave equation in the sense of
+distributions in space ({forward}`TauCeti.hasDerivAt_deriv_inner_toLp_waveDuhamelSolution`).
+Integrating by parts twice in time,
+$`\int \theta''(t) \langle \varphi, u(t) \rangle \, dt = \int \theta(t) (\langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle) \, dt`
+for every compactly supported $`C^2` function $`\theta`
+({forward}`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution`), which is the equation
+tested against $`\theta(t) \varphi(x)`.
 
-The tested form holds for forcing that is only integrable: if `a ≤ 0 ≤ b`, `G` is integrable on
-`[a, b]` and `θ` vanishes outside `[a, b]`, then
-`∫ θ''(t) ⟪φ, u(t)⟫ dt = ∫ θ(t) ⟪ψ, u(t)⟫ dt + ∫ θ(t) ⟪φ, G(t)⟫ dt`
-(`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn`). Continuous
-forcings `Gₙ` approximate `G` in `L¹`, and on `[a, b]` the solutions depend on the forcing through
-the a priori bound `‖u(t)‖ ≤ ‖f‖ + |t| ‖g‖ + |t| ∫_{Ι 0 t} ‖G‖`
-(`TauCeti.norm_waveDuhamelSolution_le_mul_setIntegral`), so each term of the identity passes to the
-limit.
+The tested form holds for forcing that is only integrable: if $`a \le 0 \le b`, $`G` is integrable
+on $`[a, b]` and $`\theta` vanishes outside $`[a, b]`, then
+$`\int \theta''(t) \langle \varphi, u(t) \rangle \, dt = \int \theta(t) \langle \psi, u(t) \rangle \, dt + \int \theta(t) \langle \varphi, G(t) \rangle \, dt`
+({forward}`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn`). Continuous
+forcings $`G_n` approximate $`G` in $`L^1`, and on $`[a, b]` the solutions depend on the forcing
+through the a priori bound $`\|u(t)\| \le \|f\| + |t| \|g\| + |t| \int_{\mathrm{I}(0, t)} \|G\|`
+({name}`TauCeti.norm_waveDuhamelSolution_le_mul_setIntegral`), so each term of the identity passes
+to the limit.
 
-This tested form passes to limits that need not lie in `L²`. Let `a ≤ 0 ≤ b`. If solutions `uᵢ`
-with data in `L²` and forcings `Gᵢ` integrable on `[a, b]` converge to `U : ℝ → L^r` in `L^r` at
-almost every time of `[a, b]` and in the mixed norm `L^q([a, b]; L^r_x)`, `1 ≤ q`, then for every
-Schwartz `φ` and every `θ` vanishing outside `[a, b]` the tested forcings `∫ θ(t) ⟪φ, Gᵢ(t)⟫ dt`
-converge to `∫ θ''(t) ∫ ⟪φ, U(t)⟫ dx dt - ∫ θ(t) ∫ ⟪Δφ, U(t)⟫ dx dt`
-(`TauCeti.tendsto_integral_mul_inner_of_tendsto_waveDuhamelSolution`), by Hölder's inequality in
-space and in time (`TauCeti.tendsto_integral_mul_integral_inner_of_tendsto_eLpNorm_eLpNorm_sub`):
-`∂ₜ²U - ΔU` is the limit of the forcings on `(a, b)` in the sense of distributions. For limits of
-free waves, `∫ θ''(t) ∫ ⟪φ, U(t)⟫ dx dt = ∫ θ(t) ∫ ⟪Δφ, U(t)⟫ dx dt` for every compactly supported
-`θ` (`TauCeti.integral_deriv_deriv_mul_integral_inner_eq_of_tendsto_waveDuhamelSolution`). This
+This tested form passes to limits that need not lie in $`L^2`. Let $`a \le 0 \le b`. If solutions
+$`u_i` with data in $`L^2` and forcings $`G_i` integrable on $`[a, b]` converge to
+$`U : \mathbb{R} \to L^r` in $`L^r` at almost every time of $`[a, b]` and in the mixed norm
+$`L^q([a, b]; L^r_x)`, $`1 \le q`, then for every Schwartz $`\varphi` and every $`\theta` vanishing
+outside $`[a, b]` the tested forcings $`\int \theta(t) \langle \varphi, G_i(t) \rangle \, dt`
+converge to
+$`\int \theta''(t) \int \langle \varphi, U(t) \rangle \, dx \, dt - \int \theta(t) \int \langle \Delta\varphi, U(t) \rangle \, dx \, dt`
+({forward}`TauCeti.tendsto_integral_mul_inner_of_tendsto_waveDuhamelSolution`), by Hölder's
+inequality in space and in time
+({name}`TauCeti.tendsto_integral_mul_integral_inner_of_tendsto_eLpNorm_eLpNorm_sub`):
+$`\partial_t^2 U - \Delta U` is the limit of the forcings on $`(a, b)` in the sense of
+distributions. For limits of free waves,
+$`\int \theta''(t) \int \langle \varphi, U(t) \rangle \, dx \, dt = \int \theta(t) \int \langle \Delta\varphi, U(t) \rangle \, dx \, dt`
+for every compactly supported $`\theta`
+({forward}`TauCeti.integral_deriv_deriv_mul_integral_inner_eq_of_tendsto_waveDuhamelSolution`). This
 identifies the evolutions of data in homogeneous Besov spaces, defined as such limits, as solutions
 of the wave equation.
 
-On `[0, T]`, `T ≥ 0`, the data enter through boundary terms at `t = 0`. For forcing integrable on
-`[0, T]` and a `C²` function `θ` vanishing with its derivative at `T`, but not necessarily at `0`,
-the solution satisfies the **weak formulation of the Cauchy problem**
+On $`[0, T]`, $`T \ge 0`, the data enter through boundary terms at $`t = 0`. For forcing integrable
+on $`[0, T]` and a $`C^2` function $`\theta` vanishing with its derivative at $`T`, but not
+necessarily at $`0`, the solution satisfies the *weak formulation of the Cauchy problem*
 
-`∫₀ᵀ θ''(t) ⟪φ, u(t)⟫ dt = θ(0) ⟪φ, g⟫ - θ'(0) ⟪φ, f⟫ + ∫₀ᵀ θ(t) (⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫) dt`
+$`\int_0^T \theta''(t) \langle \varphi, u(t) \rangle \, dt = \theta(0) \langle \varphi, g \rangle - \theta'(0) \langle \varphi, f \rangle + \int_0^T \theta(t) (\langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle) \, dt`
 
-(`TauCeti.setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution`): integrate by parts twice on
-`[0, T]` for continuous forcing, and approximate in `L¹(0, T; L²)`. It passes to limits `U` in
-`L^q(0, T; L^r_x)`: for Schwartz `φ`, the data and forcing terms converge to
-`∫₀ᵀ θ''(t) ∫ ⟪φ, U(t)⟫ dx dt - ∫₀ᵀ θ(t) ∫ ⟪Δφ, U(t)⟫ dx dt`
-(`TauCeti.tendsto_add_setIntegral_mul_inner_of_tendsto_waveDuhamelSolution`), and for sums of series
-of solutions, such as the dyadic Duhamel series, the series of these terms has this sum
-(`TauCeti.hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution`); there convergence
-of the partial sums in mixed norm suffices, since along every sequence of finite sets tending to
-`atTop` a subsequence of the partial sums converges to `U` at almost every time. For
-`1 < r ≤ ∞` such a sum is the only weak solution of its Cauchy problem in `L¹(0, T; L^r_x)`
-(`TauCeti.ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution`), by the
-uniqueness theorem of `TauCeti.Analysis.PDE.Wave.DistributionalUniqueness`.
+({forward}`TauCeti.setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution`): integrate by parts twice
+on $`[0, T]` for continuous forcing, and approximate in $`L^1(0, T; L^2)`. It passes to limits $`U`
+in $`L^q(0, T; L^r_x)`: for Schwartz $`\varphi`, the data and forcing terms converge to
+$`\int_0^T \theta''(t) \int \langle \varphi, U(t) \rangle \, dx \, dt - \int_0^T \theta(t) \int \langle \Delta\varphi, U(t) \rangle \, dx \, dt`
+({forward}`TauCeti.tendsto_add_setIntegral_mul_inner_of_tendsto_waveDuhamelSolution`), and for sums
+of series of solutions, such as the dyadic Duhamel series, the series of these terms has this sum
+({forward}`TauCeti.hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution`); there
+convergence of the partial sums in mixed norm suffices, since along every sequence of finite sets
+tending to {name}`Filter.atTop` a subsequence of the partial sums converges to $`U` at almost every
+time. For $`1 < r \le \infty` such a sum is the only weak solution of its Cauchy problem in
+$`L^1(0, T; L^r_x)`
+({forward}`TauCeti.ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution`),
+by the uniqueness theorem of {module}`TauCeti.Analysis.PDE.Wave.DistributionalUniqueness`.
 
-Integrating twice in time, Taylor's formula of order one gives the **weak formulation**: for all
-such `φ, ψ` and every time `t`,
+Integrating twice in time, Taylor's formula of order one gives the *weak formulation*: for all
+such $`\varphi, \psi` and every time $`t`,
 
-`⟪φ, u(t)⟫ = ⟪φ, f⟫ + t ⟪φ, g⟫ + ∫₀ᵗ (t - s) (⟪ψ, u(s)⟫ + ⟪φ, G(s)⟫) ds`
+$`\langle \varphi, u(t) \rangle = \langle \varphi, f \rangle + t \langle \varphi, g \rangle + \int_0^t (t - s) (\langle \psi, u(s) \rangle + \langle \varphi, G(s) \rangle) \, ds`
 
-(`TauCeti.inner_waveDuhamelSolution`, and `TauCeti.inner_toLp_waveDuhamelSolution` for Schwartz
-`φ`), which makes sense for every `u` continuous in time with values in `L²`.
+({forward}`TauCeti.inner_waveDuhamelSolution`, and {forward}`TauCeti.inner_toLp_waveDuhamelSolution`
+for Schwartz $`\varphi`), which makes sense for every $`u` continuous in time with values in $`L^2`.
 
-By the subtraction formula `TauCeti.waveSinPropagator_sub`, for continuous forcing `G` the
+By the subtraction formula {name}`TauCeti.waveSinPropagator_sub`, for continuous forcing $`G` the
 retarded term is
 
-`∫₀ᵗ D⁻¹ sin ((t - s)D) G(s) ds =`
-`D⁻¹ sin (tD) ∫₀ᵗ cos (sD) G(s) ds - cos (tD) ∫₀ᵗ D⁻¹ sin (sD) G(s) ds`.
+$`\int_0^t D^{-1} \sin((t - s)D) G(s) \, ds =`
+$`D^{-1} \sin(tD) \int_0^t \cos(sD) G(s) \, ds - \cos(tD) \int_0^t D^{-1} \sin(sD) G(s) \, ds`.
 
-The propagators are self-adjoint (`TauCeti.isSelfAdjoint_waveCosPropagator`,
-`TauCeti.isSelfAdjoint_waveSinPropagator`), so they can be moved onto the test function `φ`. There
-they are differentiated by `TauCeti.hasDerivAt_waveSinPropagator_apply`,
-`∂ₜ (D⁻¹ sin (tD) φ) = cos (tD) φ` for every `φ ∈ L²`, and by
-`TauCeti.hasDerivAt_waveCosPropagator_apply`, `∂ₜ (cos (tD) φ) = D⁻¹ sin (tD) ψ` when
-`Δφ = ψ ∈ L²`.
+The propagators are self-adjoint ({name}`TauCeti.isSelfAdjoint_waveCosPropagator`,
+{name}`TauCeti.isSelfAdjoint_waveSinPropagator`), so they can be moved onto the test function
+$`\varphi`. There they are differentiated by {name}`TauCeti.hasDerivAt_waveSinPropagator_apply`,
+$`\partial_t (D^{-1} \sin(tD) \varphi) = \cos(tD) \varphi` for every $`\varphi \in L^2`, and by
+{name}`TauCeti.hasDerivAt_waveCosPropagator_apply`,
+$`\partial_t (\cos(tD) \varphi) = D^{-1} \sin(tD) \psi` when $`\Delta\varphi = \psi \in L^2`.
 
-The retarded Duhamel integral `u(t) = ∫_{s < t} D⁻¹ sin ((t - s)D) G(s) ds`, the solution with zero
-data at `t = -∞`, solves the forced equation for forcing `G` that is only integrable, not
-continuous, provided `s ↦ D⁻¹ sin (sD) G(s)` is integrable too:
-`∫ θ''(t) ⟪φ, u(t)⟫ dt = ∫ θ(t) (⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫) dt`
-(`TauCeti.integral_deriv_deriv_mul_inner_setIntegral_Iio_waveSinPropagator_sub`). Here Fubini's
-theorem reduces the claim to integrations by parts against the free waves
-`t ↦ D⁻¹ sin ((t - s)D) G(s)` started at each time `s`, which vanish at `t = s` with velocity
-`G(s)`.
-The second hypothesis is needed because `‖D⁻¹ sin (sD)‖` grows like `|s|`; it holds for forcing
-terms frequency-localized away from the origin. Both sides of this identity pass to limits in a
-mixed norm `L^q_t L^r_x` (`TauCeti.tendsto_integral_mul_inner_of_tendsto_eLpNorm_eLpNorm_sub`),
-so a limit of sums `∑ⱼ uⱼ` of retarded integrals solves `∂ₜ²U - ΔU = ∑ⱼ Gⱼ` in the sense of
+The retarded Duhamel integral $`u(t) = \int_{s < t} D^{-1} \sin ((t - s)D) G(s) ds`, the solution
+with zero data at $`t = -\infty`, solves the forced equation for forcing $`G` that is only
+integrable, not continuous, provided $`s \mapsto D^{-1} \sin(sD) G(s)` is integrable too:
+$`\int \theta''(t) \langle \varphi, u(t) \rangle \, dt = \int \theta(t) (\langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle) \, dt`
+({forward}`TauCeti.integral_deriv_deriv_mul_inner_setIntegral_Iio_waveSinPropagator_sub`). Here
+Fubini's theorem reduces the claim to integrations by parts against the free waves
+$`t \mapsto D^{-1} \sin ((t - s)D) G(s)` started at each time $`s`, which vanish at $`t = s` with
+velocity $`G(s)`. The second hypothesis is needed because $`\|D^{-1} \sin(sD)\|` grows like $`|s|`;
+it holds for forcing terms frequency-localized away from the origin. Both sides of this identity
+pass to limits in a mixed norm $`L^q_t L^r_x`
+({name}`TauCeti.tendsto_integral_mul_inner_of_tendsto_eLpNorm_eLpNorm_sub`), so a limit of sums
+$`\sum_j u_j` of retarded integrals solves $`\partial_t^2 U - \Delta U = \sum_j G_j` in the sense of
 distributions
-(`TauCeti.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`).
+({forward}`TauCeti.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`).
 
 ## Main declarations
 
-* `TauCeti.hasDerivAt_inner_waveDuhamelSolution`,
-  `TauCeti.hasDerivAt_deriv_inner_waveDuhamelSolution`: the weak wave equation;
-* `TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution`: the wave equation tested against
-  `θ(t) φ(x)`, and `TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn` for
+* {forward}`TauCeti.hasDerivAt_inner_waveDuhamelSolution`,
+  {forward}`TauCeti.hasDerivAt_deriv_inner_waveDuhamelSolution`: the weak wave equation;
+* {forward}`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution`: the wave equation tested
+  against $`\theta(t) \varphi(x)`, and
+  {forward}`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn` for
   integrable forcing;
-* `TauCeti.integral_deriv_deriv_mul_integral_inner_eq_of_tendsto_waveDuhamelSolution`: limits of
-  free waves in a mixed norm `L^q_t L^r_x` solve the wave equation in the sense of distributions;
-* `TauCeti.tendsto_integral_mul_inner_of_tendsto_waveDuhamelSolution`: limits of forced waves in
-  a mixed norm `L^q([a, b]; L^r_x)` solve the forced wave equation on `(a, b)`;
-* `TauCeti.setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution`: the weak formulation of the
-  Cauchy problem on `[0, T]` for forcing integrable on `[0, T]`;
-* `TauCeti.tendsto_add_setIntegral_mul_inner_of_tendsto_waveDuhamelSolution`,
-  `TauCeti.hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution`: limits and sums of
-  series of such solutions in a mixed norm `L^q(0, T; L^r_x)` are weak solutions of the Cauchy
-  problem;
-* `TauCeti.ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution`: such a
-  sum of a series is the only weak solution of its Cauchy problem in `L¹(0, T; L^r_x)`, `r ≠ 1`;
-* `TauCeti.inner_waveDuhamelSolution`, `TauCeti.inner_toLp_waveDuhamelSolution`: Duhamel's formula
-  satisfies the weak formulation, integrated twice in time.
-* `TauCeti.integral_deriv_deriv_mul_inner_setIntegral_Iio_waveSinPropagator_sub`: the retarded
-  integral of an integrable forcing term solves the forced wave equation, tested against
-  `θ(t) φ(x)`;
-* `TauCeti.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`:
-  limits in a mixed norm of sums of retarded integrals solve the wave equation forced by the sum
-  of the forcing terms, in the sense of distributions.
+* {forward}`TauCeti.integral_deriv_deriv_mul_integral_inner_eq_of_tendsto_waveDuhamelSolution`:
+  limits of free waves in a mixed norm $`L^q_t L^r_x` solve the wave equation in the sense of
+  distributions;
+* {forward}`TauCeti.tendsto_integral_mul_inner_of_tendsto_waveDuhamelSolution`: limits of forced
+  waves in a mixed norm $`L^q([a, b]; L^r_x)` solve the forced wave equation on $`(a, b)`;
+* {forward}`TauCeti.setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution`: the weak formulation of
+  the Cauchy problem on $`[0, T]` for forcing integrable on $`[0, T]`;
+* {forward}`TauCeti.tendsto_add_setIntegral_mul_inner_of_tendsto_waveDuhamelSolution`,
+  {forward}`TauCeti.hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution`: limits and
+  sums of series of such solutions in a mixed norm $`L^q(0, T; L^r_x)` are weak solutions of the
+  Cauchy problem;
+* {forward}`TauCeti.ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution`:
+  such a sum of a series is the only weak solution of its Cauchy problem in $`L^1(0, T; L^r_x)`,
+  $`r \ne 1`;
+* {forward}`TauCeti.inner_waveDuhamelSolution`, {forward}`TauCeti.inner_toLp_waveDuhamelSolution`:
+  Duhamel's formula satisfies the weak formulation, integrated twice in time.
+* {forward}`TauCeti.integral_deriv_deriv_mul_inner_setIntegral_Iio_waveSinPropagator_sub`: the
+  retarded integral of an integrable forcing term solves the forced wave equation, tested against
+  $`\theta(t) \varphi(x)`;
+* {forward}`TauCeti.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`:
+  limits in a mixed norm of sums of retarded integrals solve the wave equation forced by the sum of
+  the forcing terms, in the sense of distributions.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Chapter 2 (the Fourier solution of the wave equation and
   Duhamel's formula).
 * W. Arendt, C. J. K. Batty, M. Hieber and F. Neubrander, *Vector-valued Laplace Transforms and
@@ -182,12 +197,12 @@ section Duhamel
 
 variable {G : ℝ → Lp F 2 (volume : Measure E)}
 
-/-- The integral `∫₀ᵗ cos (sD) G(s) ds` of the Duhamel splitting. -/
+/-- The integral $`\int_0^t \cos(sD) G(s) \, ds` of the Duhamel splitting. -/
 private def duhamelCos (G : ℝ → Lp F 2 (volume : Measure E)) (t : ℝ) :
     Lp F 2 (volume : Measure E) :=
   ∫ s in (0 : ℝ)..t, waveCosPropagator F s (G s)
 
-/-- The integral `∫₀ᵗ D⁻¹ sin (sD) G(s) ds` of the Duhamel splitting. -/
+/-- The integral $`\int_0^t D^{-1} \sin(sD) G(s) \, ds` of the Duhamel splitting. -/
 private def duhamelSin (G : ℝ → Lp F 2 (volume : Measure E)) (t : ℝ) :
     Lp F 2 (volume : Measure E) :=
   ∫ s in (0 : ℝ)..t, waveSinPropagator F s (G s)
@@ -200,8 +215,8 @@ private theorem hasDerivAt_duhamelSin (hG : Continuous G) (t : ℝ) :
     HasDerivAt (duhamelSin G) (waveSinPropagator F t (G t)) t :=
   (hG.waveSinPropagator_apply.integral_hasStrictDerivAt 0 t).hasDerivAt
 
-/-- For continuous forcing `G`, the Duhamel term splits as
-`D⁻¹ sin (tD) ∫₀ᵗ cos (sD) G - cos (tD) ∫₀ᵗ D⁻¹ sin (sD) G`. -/
+/-- For continuous forcing {lean}`G`, the Duhamel term splits as
+$`D^{-1} \sin(tD) \int_0^t \cos(sD) G - \cos(tD) \int_0^t D^{-1} \sin(sD) G`. -/
 private theorem integral_waveSinPropagator_sub_apply (hG : Continuous G) (t : ℝ) :
     ∫ s in (0 : ℝ)..t, waveSinPropagator F (t - s) (G s) =
       waveSinPropagator F t (duhamelCos G t) - waveCosPropagator F t (duhamelSin G t) := by
@@ -219,9 +234,10 @@ private theorem integral_waveSinPropagator_sub_apply (hG : Continuous G) (t : �
 
 variable {φ ψ : Lp F 2 (volume : Measure E)}
 
-/-- Against a test function `φ` with `Δφ = ψ`, for continuous forcing `G`, the integral
-`∫₀ᵗ cos ((t - s)D) G(s) ds` splits as
-`⟪cos (tD) φ, ∫₀ᵗ cos (sD) G⟫ - ⟪D⁻¹ sin (tD) ψ, ∫₀ᵗ D⁻¹ sin (sD) G⟫`. -/
+/-- Against a test function {lean}`φ` with $`\Delta\varphi = \psi`, for continuous forcing
+{lean}`G`, the integral $`\int_0^t \cos((t - s)D) G(s) \, ds` splits as
+$`\langle \cos(tD) \varphi, \int_0^t \cos(sD) G \rangle - \langle D^{-1} \sin(tD) \psi, \int_0^t D^{-1} \sin(sD) G \rangle`.
+-/
 private theorem inner_integral_waveCosPropagator_sub_apply
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (hG : Continuous G) (t : ℝ) :
     ⟪φ, ∫ s in (0 : ℝ)..t, waveCosPropagator F (t - s) (G s)⟫ =
@@ -242,13 +258,17 @@ private theorem inner_integral_waveCosPropagator_sub_apply
   rw [← inner_waveCosPropagator_apply, waveCosPropagator_sub_apply hφψ, inner_sub_left,
     inner_waveCosPropagator_apply, inner_waveSinPropagator_apply]
 
-/-- **The weak velocity of the solution of the wave equation.** For a test function `φ ∈ L²` with
-`Δφ = ψ ∈ L²` and continuous forcing `G`, the pairing `t ↦ ⟪φ, u(t)⟫` of the solution
-`u(t) = cos (tD) f + D⁻¹ sin (tD) g + ∫₀ᵗ D⁻¹ sin ((t - s)D) G(s) ds` is differentiable, with
-derivative `⟪ψ, D⁻¹ sin (tD) f⟫ + ⟪φ, cos (tD) g + ∫₀ᵗ cos ((t - s)D) G(s) ds⟫`. Formally this
-pairs `φ` with the velocity `D⁻¹ sin (tD) Δf + cos (tD) g + ∫₀ᵗ cos ((t - s)D) G(s) ds`; as `Δf`
-need not lie in `L²`, its first term is not an application of the `L²` operator
-`TauCeti.waveSinPropagator`, and is interpreted by moving the Laplacian onto the test function. -/
+/-- *The weak velocity of the solution of the wave equation.* For a test function $`\varphi \in L^2`
+with $`\Delta\varphi = \psi \in L^2` and continuous forcing {lean}`G`, the pairing
+$`t \mapsto \langle \varphi, u(t) \rangle` of the solution
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) \, ds` is
+differentiable, with derivative
+$`\langle \psi, D^{-1} \sin(tD) f \rangle + \langle \varphi, \cos(tD) g + \int_0^t \cos((t - s)D) G(s) \, ds \rangle`.
+Formally this pairs {lean}`φ` with the velocity
+$`D^{-1} \sin(tD) \Delta f + \cos(tD) g + \int_0^t \cos((t - s)D) G(s) \, ds`; as $`\Delta f` need
+not lie in $`L^2`, its first term is not an application of the $`L^2` operator
+{name}`TauCeti.waveSinPropagator`, and is interpreted by moving the Laplacian onto the test
+function. -/
 theorem hasDerivAt_inner_waveDuhamelSolution (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F)))
     (f g : Lp F 2 (volume : Measure E)) (hG : Continuous G) (t : ℝ) :
     HasDerivAt (fun t ↦ ⟪φ, waveDuhamelSolution F f g G t⟫)
@@ -279,8 +299,9 @@ theorem hasDerivAt_inner_waveDuhamelSolution (hφψ : Δ (φ : 𝓢'(E, F)) = (�
     inner_waveCosPropagator_apply, hcomm]
   ring
 
-/-- For continuous forcing `G`, the weak velocity of `hasDerivAt_inner_waveDuhamelSolution` has
-derivative `⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫`. -/
+/-- For continuous forcing {lean}`G`, the weak velocity of
+{name}`hasDerivAt_inner_waveDuhamelSolution` has derivative
+$`\langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle`. -/
 private theorem hasDerivAt_inner_waveDuhamelVelocity
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (f g : Lp F 2 (volume : Measure E))
     (hG : Continuous G) (t : ℝ) :
@@ -311,9 +332,11 @@ private theorem hasDerivAt_inner_waveDuhamelVelocity
     inner_waveSinPropagator_apply, inner_waveCosPropagator_apply]
   linear_combination hφ
 
-/-- **The weak wave equation.** For a test function `φ ∈ L²` with `Δφ = ψ ∈ L²` and continuous
-forcing `G`, the derivative of `t ↦ ⟪φ, u(t)⟫` is itself differentiable, with derivative
-`⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫`: the solution satisfies `∂ₜ²u = Δu + G` against `φ`. -/
+/-- *The weak wave equation.* For a test function $`\varphi \in L^2` with
+$`\Delta\varphi = \psi \in L^2` and continuous forcing {lean}`G`, the derivative of
+$`t \mapsto \langle \varphi, u(t) \rangle` is itself differentiable, with derivative
+$`\langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle`: the solution satisfies
+$`\partial_t^2 u = \Delta u + G` against {lean}`φ`. -/
 theorem hasDerivAt_deriv_inner_waveDuhamelSolution (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F)))
     (f g : Lp F 2 (volume : Measure E)) (hG : Continuous G) (t : ℝ) :
     HasDerivAt (deriv fun t ↦ ⟪φ, waveDuhamelSolution F f g G t⟫)
@@ -321,26 +344,30 @@ theorem hasDerivAt_deriv_inner_waveDuhamelSolution (hφψ : Δ (φ : 𝓢'(E, F)
   rw [funext fun t ↦ (hasDerivAt_inner_waveDuhamelSolution hφψ f g hG t).deriv]
   exact hasDerivAt_inner_waveDuhamelVelocity hφψ f g hG t
 
-/-- **The weak initial velocity.** For a test function `φ ∈ L²` with `Δφ = ψ ∈ L²` and continuous
-forcing `G`, the pairing `t ↦ ⟪φ, u(t)⟫` has derivative `⟪φ, g⟫` at `t = 0`. -/
+/-- *The weak initial velocity.* For a test function $`\varphi \in L^2` with
+$`\Delta\varphi = \psi \in L^2` and continuous forcing {lean}`G`, the pairing
+$`t \mapsto \langle \varphi, u(t) \rangle` has derivative {lean}`⟪φ, g⟫` at $`t = 0`.
+-/
 theorem hasDerivAt_inner_waveDuhamelSolution_zero (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F)))
     (f g : Lp F 2 (volume : Measure E)) (hG : Continuous G) :
     HasDerivAt (fun t ↦ ⟪φ, waveDuhamelSolution F f g G t⟫) ⟪φ, g⟫ 0 := by
   simpa using hasDerivAt_inner_waveDuhamelSolution hφψ f g hG 0
 
-/-- **The wave equation in the sense of distributions.** For every Schwartz function `φ` and
-continuous forcing `G`, the derivative of `t ↦ ⟪φ, u(t)⟫` has derivative
-`⟪Δφ, u(t)⟫ + ⟪φ, G(t)⟫`. -/
+/-- *The wave equation in the sense of distributions.* For every Schwartz function {lean}`φ` and
+continuous forcing {lean}`G`, the derivative of $`t \mapsto \langle \varphi, u(t) \rangle` has
+derivative $`\langle \Delta\varphi, u(t) \rangle + \langle \varphi, G(t) \rangle`. -/
 theorem hasDerivAt_deriv_inner_toLp_waveDuhamelSolution (φ : 𝓢(E, F))
     (f g : Lp F 2 (volume : Measure E)) (hG : Continuous G) (t : ℝ) :
     HasDerivAt (deriv fun t ↦ ⟪φ.toLp 2, waveDuhamelSolution F f g G t⟫)
       (⟪(Δ φ).toLp 2, waveDuhamelSolution F f g G t⟫ + ⟪φ.toLp 2, G t⟫) t :=
   hasDerivAt_deriv_inner_waveDuhamelSolution (by simp) f g hG t
 
-/-- **Duhamel's formula is a weak solution** of the wave equation `∂ₜ²u - Δu = G`, `u(0) = f`,
-`∂ₜu(0) = g`, for continuous forcing `G`: for all `φ, ψ ∈ L²` with `Δφ = ψ` and every time `t`,
+/-- *Duhamel's formula is a weak solution* of the wave equation $`\partial_t^2 u - \Delta u = G`,
+$`u(0) = f`, $`\partial_t u(0) = g`, for continuous forcing {lean}`G`: for all
+$`\varphi, \psi \in L^2` with $`\Delta\varphi = \psi` and every time {lean}`t`,
 
-`⟪φ, u t⟫ = ⟪φ, f⟫ + t ⟪φ, g⟫ + ∫₀ᵗ (t - r) (⟪ψ, u r⟫ + ⟪φ, G r⟫) dr`. -/
+$`\langle \varphi, u(t) \rangle = \langle \varphi, f \rangle + t \langle \varphi, g \rangle + \int_0^t (t - r) (\langle \psi, u(r) \rangle + \langle \varphi, G(r) \rangle) \, dr`.
+-/
 theorem inner_waveDuhamelSolution (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F)))
     (f g : Lp F 2 (volume : Measure E)) (hG : Continuous G) (t : ℝ) :
     ⟪φ, waveDuhamelSolution F f g G t⟫ = ⟪φ, f⟫ + t • ⟪φ, g⟫ +
@@ -354,9 +381,10 @@ theorem inner_waveDuhamelSolution (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E
     (hasDerivAt_inner_waveDuhamelSolution_zero hφψ f g hG).deriv, waveDuhamelSolution_zero,
     sub_zero]
 
-/-- **The wave equation in the sense of distributions, integrated in time.** Duhamel's formula
-satisfies the weak formulation against every Schwartz function `φ`:
-`⟪φ, u t⟫ = ⟪φ, f⟫ + t ⟪φ, g⟫ + ∫₀ᵗ (t - r) (⟪Δφ, u r⟫ + ⟪φ, G r⟫) dr`. -/
+/-- *The wave equation in the sense of distributions, integrated in time.* Duhamel's formula
+satisfies the weak formulation against every Schwartz function {lean}`φ`:
+$`\langle \varphi, u(t) \rangle = \langle \varphi, f \rangle + t \langle \varphi, g \rangle + \int_0^t (t - r) (\langle \Delta\varphi, u(r) \rangle + \langle \varphi, G(r) \rangle) \, dr`.
+-/
 theorem inner_toLp_waveDuhamelSolution (φ : 𝓢(E, F)) (f g : Lp F 2 (volume : Measure E))
     (hG : Continuous G) (t : ℝ) :
     ⟪φ.toLp 2, waveDuhamelSolution F f g G t⟫ = ⟪φ.toLp 2, f⟫ + t • ⟪φ.toLp 2, g⟫ +
@@ -364,13 +392,14 @@ theorem inner_toLp_waveDuhamelSolution (φ : 𝓢(E, F)) (f g : Lp F 2 (volume :
         (t - r) • (⟪(Δ φ).toLp 2, waveDuhamelSolution F f g G r⟫ + ⟪φ.toLp 2, G r⟫) :=
   inner_waveDuhamelSolution (by simp) f g hG t
 
-/-- **The wave equation tested in space and time.** For a test function `φ ∈ L²` with
-`Δφ = ψ ∈ L²`, continuous forcing `G` and a compactly supported `C²` function `θ` of time, the
-solution `u(t) = cos (tD) f + D⁻¹ sin (tD) g + ∫₀ᵗ D⁻¹ sin ((t - s)D) G(s) ds` satisfies
+/-- *The wave equation tested in space and time.* For a test function $`\varphi \in L^2` with
+$`\Delta\varphi = \psi \in L^2`, continuous forcing {lean}`G` and a compactly supported $`C^2`
+function {lean}`θ` of time, the solution
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) \, ds` satisfies
 
-`∫ θ''(t) ⟪φ, u(t)⟫ dt = ∫ θ(t) (⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫) dt`,
+$`\int \theta''(t) \langle \varphi, u(t) \rangle \, dt = \int \theta(t) (\langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle) \, dt`,
 
-that is `∂ₜ²u - Δu = G` tested against `θ(t) φ(x)`. -/
+that is $`\partial_t^2 u - \Delta u = G` tested against $`\theta(t) \varphi(x)`. -/
 theorem integral_deriv_deriv_mul_inner_waveDuhamelSolution
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (f g : Lp F 2 (volume : Measure E))
     (hG : Continuous G) {θ : ℝ → ℂ} (hθ : ContDiff ℝ 2 θ) (hθc : HasCompactSupport θ) :
@@ -400,8 +429,9 @@ theorem integral_deriv_deriv_mul_inner_waveDuhamelSolution
     (hint hθ.continuous hca' hθc)
   rw [h₂, h₁, neg_neg]
 
-/-- If continuous forcings `Kₙ` converge to an integrable forcing `G` in `L¹`, the solutions
-tested against `w(t) χ` converge, for every continuous compactly supported `w`. -/
+/-- If continuous forcings $`K_n` converge to an integrable forcing {lean}`G` in $`L^1`, the
+solutions tested against $`w(t) \chi` converge, for every continuous compactly supported {lean}`w`.
+-/
 private theorem tendsto_integral_mul_inner_waveDuhamelSolution_of_tendsto
     (f g χ : Lp F 2 (volume : Measure E)) {K : ℕ → ℝ → Lp F 2 (volume : Measure E)}
     (hKc : ∀ n, Continuous (K n)) (hK : ∀ n, Integrable (K n)) (hG : Integrable G)
@@ -442,7 +472,8 @@ private theorem tendsto_integral_mul_inner_waveDuhamelSolution_of_tendsto
       (squeeze_zero (fun _ ↦ norm_nonneg _) (hdist · t) ?_))).const_mul (w t)
     simpa using hKG.const_mul |t|
 
-/-- `TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution` for forcing integrable on `ℝ`. -/
+/-- {name}`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution` for forcing integrable on
+$`\mathbb{R}`. -/
 private theorem integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrable
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (f g : Lp F 2 (volume : Measure E))
     (hG : Integrable G) {θ : ℝ → ℂ} (hθ : ContDiff ℝ 2 θ) (hθc : HasCompactSupport θ) :
@@ -489,7 +520,7 @@ private theorem integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrable
     ((tendsto_integral_mul_inner_waveDuhamelSolution_of_tendsto f g ψ hKc hK hG hKG'
       hθ.continuous hθc).add hforce)
 
-/-- A function of time with support in `s` vanishes outside `s`, and so does its second
+/-- A function of time with support in {lean}`s` vanishes outside {lean}`s`, and so does its second
 derivative. -/
 private theorem eq_zero_and_deriv_deriv_eq_zero_of_tsupport_subset {θ : ℝ → ℂ} {s : Set ℝ}
     (hθs : tsupport θ ⊆ s) : (∀ t ∉ s, θ t = 0) ∧ ∀ t ∉ s, deriv (deriv θ) t = 0 :=
@@ -497,15 +528,17 @@ private theorem eq_zero_and_deriv_deriv_eq_zero_of_tsupport_subset {θ : ℝ →
     fun _ ht ↦ image_eq_zero_of_notMem_tsupport fun h ↦
       ht (hθs (tsupport_deriv_subset (tsupport_deriv_subset h)))⟩
 
-/-- **The wave equation tested in space and time, for integrable forcing.** Let `a ≤ 0 ≤ b`, let
-the forcing `G` be integrable on `[a, b]`, and let `θ` be a `C²` function of time vanishing
-outside `[a, b]`. For a test function `φ ∈ L²` with `Δφ = ψ ∈ L²`, the solution
-`u(t) = cos (tD) f + D⁻¹ sin (tD) g + ∫₀ᵗ D⁻¹ sin ((t - s)D) G(s) ds` satisfies
+/-- *The wave equation tested in space and time, for integrable forcing.* Let $`a \le 0 \le b`, let
+the forcing {lean}`G` be integrable on $`[a, b]`, and let {lean}`θ` be a $`C^2` function of time
+vanishing outside $`[a, b]`. For a test function $`\varphi \in L^2` with
+$`\Delta\varphi = \psi \in L^2`, the solution
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) \, ds` satisfies
 
-`∫ θ''(t) ⟪φ, u(t)⟫ dt = ∫ θ(t) ⟪ψ, u(t)⟫ dt + ∫ θ(t) ⟪φ, G(t)⟫ dt`,
+$`\int \theta''(t) \langle \varphi, u(t) \rangle \, dt = \int \theta(t) \langle \psi, u(t) \rangle \, dt + \int \theta(t) \langle \varphi, G(t) \rangle \, dt`,
 
-that is `∂ₜ²u - Δu = G` tested against `θ(t) φ(x)`. For continuous forcing and every compactly
-supported `θ` this is `TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution`. -/
+that is $`\partial_t^2 u - \Delta u = G` tested against $`\theta(t) \varphi(x)`. For continuous
+forcing and every compactly supported {lean}`θ` this is
+{name}`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution`. -/
 theorem integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (f g : Lp F 2 (volume : Measure E)) {a b : ℝ}
     (ha : a ≤ 0) (hb : 0 ≤ b) (hG : IntegrableOn G (Set.Icc a b)) {θ : ℝ → ℂ}
@@ -536,8 +569,8 @@ theorem integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn
         · exact key hθ0 fun t ht ↦ by rw [huH ht]
         · exact key hθ0 fun t ht ↦ by rw [show H t = G t from Set.indicator_of_mem ht G]
 
-/-- On `[0, T]`, for forcings `G` and `K` integrable on `[0, T]`, the solutions with the same data
-differ by at most `T ∫₀ᵀ ‖G(s) - K(s)‖ ds`. -/
+/-- On $`[0, T]`, for forcings {lean}`G` and {lean}`K` integrable on $`[0, T]`, the solutions with
+the same data differ by at most $`T \int_0^T \|G(s) - K(s)\| \, ds`. -/
 private theorem norm_waveDuhamelSolution_sub_waveDuhamelSolution_le_of_integrableOn
     (f g : Lp F 2 (volume : Measure E)) {K : ℝ → Lp F 2 (volume : Measure E)} {T t : ℝ}
     (hG : IntegrableOn G (Set.Icc 0 T)) (hK : IntegrableOn K (Set.Icc 0 T))
@@ -553,8 +586,8 @@ private theorem norm_waveDuhamelSolution_sub_waveDuhamelSolution_le_of_integrabl
     (Eventually.of_forall fun x hx ↦ (Set.uIoc_subset_uIcc.trans hsub) hx))
     (integral_nonneg fun _ ↦ norm_nonneg _) (ht.1.trans ht.2)
 
-/-- On `[a, b] ∋ 0`, for forcing `K` integrable on `[a, b]` and `w` continuous on `[a, b]`, the
-function `t ↦ w(t) ⟪χ, u(t)⟫` is integrable on `[a, b]`. -/
+/-- On $`[a, b] \ni 0`, for forcing {lean}`K` integrable on $`[a, b]` and {lean}`w` continuous on
+$`[a, b]`, the function $`t \mapsto w(t) \langle \chi, u(t) \rangle` is integrable on $`[a, b]`. -/
 private theorem integrableOn_mul_inner_waveDuhamelSolution (f g : Lp F 2 (volume : Measure E))
     {K : ℝ → Lp F 2 (volume : Measure E)} {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b)
     (hK : IntegrableOn K (Set.Icc a b)) {w : ℝ → ℂ} (hw : ContinuousOn w (Set.Icc a b))
@@ -563,8 +596,10 @@ private theorem integrableOn_mul_inner_waveDuhamelSolution (f g : Lp F 2 (volume
   (hw.mul (continuousOn_const.inner
     (continuousOn_waveDuhamelSolution_of_integrableOn f g ha hb hK))).integrableOn_Icc
 
-/-- For forcing `K` integrable on `[0, T]` and `w` continuous on `[0, T]`, the right-hand side of
-the weak formulation splits as `∫₀ᵀ w (⟪ξ, u⟫ + ⟪χ, K⟫) = ∫₀ᵀ w ⟪ξ, u⟫ + ∫₀ᵀ w ⟪χ, K⟫`. -/
+/-- For forcing {lean}`K` integrable on $`[0, T]` and {lean}`w` continuous on $`[0, T]`, the
+right-hand side of the weak formulation splits as
+$`\int_0^T w (\langle \xi, u \rangle + \langle \chi, K \rangle) = \int_0^T w \langle \xi, u \rangle + \int_0^T w \langle \chi, K \rangle`.
+-/
 private theorem setIntegral_mul_inner_waveDuhamelSolution_add_inner
     (f g : Lp F 2 (volume : Measure E)) {K : ℝ → Lp F 2 (volume : Measure E)} {T : ℝ}
     (hT : 0 ≤ T) (hK : IntegrableOn K (Set.Icc 0 T)) {w : ℝ → ℂ}
@@ -576,8 +611,9 @@ private theorem setIntegral_mul_inner_waveDuhamelSolution_add_inner
   exact integral_add (integrableOn_mul_inner_waveDuhamelSolution f g le_rfl hT hK hw ξ)
     (IntegrableOn.continuousOn_mul hw (hK.const_inner χ) isCompact_Icc)
 
-/-- The wave equation for continuous forcing, tested against `θ(t) φ(x)` on `[0, T]` for a `C²`
-function `θ` vanishing with its derivative at `T`, by integrating by parts twice on `[0, T]`. -/
+/-- The wave equation for continuous forcing, tested against $`\theta(t) \varphi(x)` on $`[0, T]`
+for a $`C^2` function {lean}`θ` vanishing with its derivative at {lean}`T`, by integrating by parts
+twice on $`[0, T]`. -/
 private theorem setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution_of_continuous
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (f g : Lp F 2 (volume : Measure E))
     (hG : Continuous G) {θ : ℝ → ℂ} (hθ : ContDiff ℝ 2 θ) {T : ℝ} (hT : 0 ≤ T) (hθT : θ T = 0)
@@ -612,9 +648,10 @@ private theorem setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution_of_continu
   rw [hθT, zero_mul, zero_sub, ha₀] at h₂
   linear_combination h₁ - h₂
 
-/-- For forcings `G` and `K` integrable on `[0, T]` and a continuous function `w` bounded by `M` on
-`[0, T]`, the pairings `∫₀ᵀ w(t) ⟪χ, u(t)⟫ dt` of the two solutions with the same data differ by at
-most `M ‖χ‖ T² ∫₀ᵀ ‖G(s) - K(s)‖ ds`. -/
+/-- For forcings {lean}`G` and {lean}`K` integrable on $`[0, T]` and a continuous function {lean}`w`
+bounded by {lean}`M` on $`[0, T]`, the pairings $`\int_0^T w(t) \langle \chi, u(t) \rangle \, dt` of
+the two solutions with the same data differ by at most
+$`M \|\chi\| T^2 \int_0^T \|G(s) - K(s)\| \, ds`. -/
 private theorem norm_setIntegral_mul_inner_waveDuhamelSolution_sub_le
     (f g : Lp F 2 (volume : Measure E)) {K : ℝ → Lp F 2 (volume : Measure E)} {T : ℝ}
     (hT : 0 ≤ T) (hG : IntegrableOn G (Set.Icc 0 T)) (hK : IntegrableOn K (Set.Icc 0 T))
@@ -636,10 +673,11 @@ private theorem norm_setIntegral_mul_inner_waveDuhamelSolution_sub_le
     (norm_nonneg _)))
     (norm_nonneg _) ((norm_nonneg _).trans (hM t ht))
 
-/-- For forcings `G` and `K` integrable on `[0, T]` and a continuous function `w` bounded by `M ≥ 0`
-on `[0, T]`, the right-hand sides `∫₀ᵀ w(t) (⟪χ, u(t)⟫ + ⟪φ, G(t)⟫) dt` of the weak formulation for
-the two solutions with the same data differ by at most
-`(M ‖χ‖ T² + M ‖φ‖) ∫₀ᵀ ‖G(s) - K(s)‖ ds`. -/
+/-- For forcings {lean}`G` and {lean}`K` integrable on $`[0, T]` and a continuous function {lean}`w`
+bounded by $`M \ge 0` on $`[0, T]`, the right-hand sides
+$`\int_0^T w(t) (\langle \chi, u(t) \rangle + \langle \varphi, G(t) \rangle) \, dt` of the weak
+formulation for the two solutions with the same data differ by at most
+$`(M \|\chi\| T^2 + M \|\varphi\|) \int_0^T \|G(s) - K(s)\| \, ds`. -/
 private theorem norm_setIntegral_mul_inner_add_setIntegral_mul_inner_sub_le
     (f g : Lp F 2 (volume : Measure E)) {K : ℝ → Lp F 2 (volume : Measure E)} {T : ℝ}
     (hT : 0 ≤ T) (hG : IntegrableOn G (Set.Icc 0 T)) (hK : IntegrableOn K (Set.Icc 0 T))
@@ -667,15 +705,16 @@ private theorem norm_setIntegral_mul_inner_add_setIntegral_mul_inner_sub_le
     (norm_setIntegral_mul_inner_waveDuhamelSolution_sub_le f g hT hG hK hw hM χ) hf)).trans
       (le_of_eq (by ring))
 
-/-- **The weak formulation of the Cauchy problem on `[0, T]`.** Let `T ≥ 0`, let `G` be integrable
-on `[0, T]`, let `φ ∈ L²` have `Δφ = ψ ∈ L²`, and let `θ` be a `C²` function of time vanishing with
-its derivative at `T`. Then the solution
-`u(t) = cos (tD) f + D⁻¹ sin (tD) g + ∫₀ᵗ D⁻¹ sin ((t - s)D) G(s) ds` satisfies
+/-- *The weak formulation of the Cauchy problem on $`[0, T]`.* Let $`T \ge 0`, let {lean}`G` be
+integrable on $`[0, T]`, let $`\varphi \in L^2` have $`\Delta\varphi = \psi \in L^2`, and let
+{lean}`θ` be a $`C^2` function of time vanishing with its derivative at {lean}`T`. Then the solution
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) \, ds` satisfies
 
-`∫₀ᵀ θ''(t) ⟪φ, u(t)⟫ dt = θ(0) ⟪φ, g⟫ - θ'(0) ⟪φ, f⟫ + ∫₀ᵀ θ(t) (⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫) dt`.
+$`\int_0^T \theta''(t) \langle \varphi, u(t) \rangle \, dt = \theta(0) \langle \varphi, g \rangle - \theta'(0) \langle \varphi, f \rangle + \int_0^T \theta(t) (\langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle) \, dt`.
 
-This is `∂ₜ²u - Δu = G` on `(0, T)` tested against `θ(t) φ(x)`, together with the initial
-conditions `u(0) = f` and `∂ₜu(0) = g`, which give the boundary terms at `t = 0`. -/
+This is $`\partial_t^2 u - \Delta u = G` on $`(0, T)` tested against $`\theta(t) \varphi(x)`,
+together with the initial conditions $`u(0) = f` and $`\partial_t u(0) = g`, which give the boundary
+terms at $`t = 0`. -/
 theorem setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (f g : Lp F 2 (volume : Measure E)) {T : ℝ}
     (hT : 0 ≤ T) (hG : IntegrableOn G (Set.Icc 0 T)) {θ : ℝ → ℂ} (hθ : ContDiff ℝ 2 θ)
@@ -721,15 +760,15 @@ theorem setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution
         rw [mul_div_assoc', div_le_iff₀ (by positivity)]
         nlinarith
 
-/-- The distributional Laplacian of a Schwartz function in `L²` is the Laplacian in `L²`. -/
+/-- The distributional Laplacian of a Schwartz function in $`L^2` is the Laplacian in $`L^2`. -/
 private theorem laplacian_toLp_eq_toLp_laplacian (χ : 𝓢(E, F)) :
     Δ ((χ.toLp 2 : Lp F 2 (volume : Measure E)) : 𝓢'(E, F)) =
       (((Δ χ).toLp 2 : Lp F 2 (volume : Measure E)) : 𝓢'(E, F)) := by
   simp
 
-/-- On `[a, b] ∋ 0`, against `ϑ(t) χ(x)` with `ϑ` continuous, the pairings of solutions with
-forcings integrable on `[a, b]` converge to those of their limit `U` in `L^q([a, b]; L^r_x)`,
-`1 ≤ q`. -/
+/-- On $`[a, b] \ni 0`, against $`\vartheta(t) \chi(x)` with {lean}`ϑ` continuous, the pairings of
+solutions with forcings integrable on $`[a, b]` converge to those of their limit {lean}`U` in
+$`L^q([a, b]; L^r_x)`, $`1 \le q`. -/
 private theorem tendsto_setIntegral_mul_inner_toLp_waveDuhamelSolution {ι : Type*}
     {l : Filter ι} [l.IsCountablyGenerated] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q) {a b : ℝ}
     (ha : a ≤ 0) (hb : 0 ≤ b) {f g : ι → Lp F 2 (volume : Measure E)}
@@ -754,9 +793,9 @@ private theorem tendsto_setIntegral_mul_inner_toLp_waveDuhamelSolution {ι : Typ
       (hG i)).aestronglyMeasurable measurableSet_Icc)
     fun i ↦ integrableOn_mul_inner_waveDuhamelSolution _ _ ha hb (hG i) hϑ.continuousOn _
 
-/-- On `[a, b] ∋ 0`, the pairings of solutions with forcings integrable on `[a, b]` against
-`ϑ(t) χ(x)`, for continuous `ϑ` vanishing outside `[a, b]`, converge to those of their limit `U` in
-`L^q([a, b]; L^r_x)`. -/
+/-- On $`[a, b] \ni 0`, the pairings of solutions with forcings integrable on $`[a, b]` against
+$`\vartheta(t) \chi(x)`, for continuous {lean}`ϑ` vanishing outside $`[a, b]`, converge to those of
+their limit {lean}`U` in $`L^q([a, b]; L^r_x)`. -/
 private theorem tendsto_integral_mul_inner_waveDuhamelSolution_of_tendsto_eLpNorm {ι : Type*}
     {l : Filter ι} [l.IsCountablyGenerated] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q) {a b : ℝ}
     (ha : a ≤ 0) (hb : 0 ≤ b) {f g : ι → Lp F 2 (volume : Measure E)}
@@ -778,18 +817,20 @@ private theorem tendsto_integral_mul_inner_waveDuhamelSolution_of_tendsto_eLpNor
     fun i ↦ hset _
 
 open Topology in
-/-- **Limits of forced waves in mixed norm solve the forced wave equation.** Let `a ≤ 0 ≤ b` and
-let `uᵢ(t) = cos (tD) fᵢ + D⁻¹ sin (tD) gᵢ + ∫₀ᵗ D⁻¹ sin ((t - s)D) Gᵢ(s) ds` be the solutions with
-data `fᵢ, gᵢ ∈ L²` and forcings `Gᵢ` integrable on `[a, b]`, indexed along a countably generated
-filter, and let `U : ℝ → L^r` with `uᵢ(t) → U(t)` in `L^r` for almost every `t ∈ [a, b]` and
-`uᵢ → U` in the mixed norm `L^q([a, b]; L^r_x)`, for some `1 ≤ q, r ≤ ∞`. Then for every Schwartz
-function `φ` and every `C²` function `θ` of time vanishing outside `[a, b]`, the forcings tested
-against `θ(t) φ(x)` converge to `U` tested against `θ''(t) φ(x) - θ(t) Δφ(x)`:
+/-- *Limits of forced waves in mixed norm solve the forced wave equation.* Let $`a \le 0 \le b` and
+let $`u_i(t) = \cos(tD) f_i + D^{-1} \sin(tD) g_i + \int_0^t D^{-1} \sin((t - s)D) G_i(s) \, ds` be
+the solutions with data $`f_i, g_i \in L^2` and forcings $`G_i` integrable on $`[a, b]`, indexed
+along a countably generated filter, and let $`U : \mathbb{R} \to L^r` with $`u_i(t) \to U(t)` in
+$`L^r` for almost every $`t \in [a, b]` and $`u_i \to U` in the mixed norm $`L^q([a, b]; L^r_x)`,
+for some $`1 \le q, r \le \infty`. Then for every Schwartz function {lean}`φ` and every $`C^2`
+function {lean}`θ` of time vanishing outside $`[a, b]`, the forcings tested against
+$`\theta(t) \varphi(x)` converge to {lean}`U` tested against
+$`\theta''(t) \varphi(x) - \theta(t) \Delta\varphi(x)`:
 
-`∫ θ(t) ⟪φ, Gᵢ(t)⟫ dt → ∫ θ''(t) ∫ ⟪φ(x), U(t)(x)⟫ dx dt - ∫ θ(t) ∫ ⟪Δφ(x), U(t)(x)⟫ dx dt`.
+$`\int \theta(t) \langle \varphi, G_i(t) \rangle \, dt \to \int \theta''(t) \int \langle \varphi(x), U(t)(x) \rangle \, dx \, dt - \int \theta(t) \int \langle \Delta\varphi(x), U(t)(x) \rangle \, dx \, dt`.
 
-That is, `∂ₜ²U - ΔU` is the limit of the forcings on `(a, b)` in the sense of distributions.
-Neither `U(t)` nor any limit of the data or the forcings needs to lie in `L²`. -/
+That is, $`\partial_t^2 U - \Delta U` is the limit of the forcings on $`(a, b)` in the sense of
+distributions. Neither $`U(t)` nor any limit of the data or the forcings needs to lie in $`L^2`. -/
 theorem tendsto_integral_mul_inner_of_tendsto_waveDuhamelSolution {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q) {a b : ℝ} (ha : a ≤ 0)
     (hb : 0 ≤ b) {f g : ι → Lp F 2 (volume : Measure E)}
@@ -814,19 +855,20 @@ theorem tendsto_integral_mul_inner_of_tendsto_waveDuhamelSolution {ι : Type*} {
     (tendsto_integral_mul_inner_waveDuhamelSolution_of_tendsto_eLpNorm hq ha hb hG hae hlim (Δ φ)
       hθ.continuous hθ0)).congr fun i ↦ by rw [heq i, add_sub_cancel_left]
 
-/-- **Limits of solutions in mixed norm are weak solutions of the Cauchy problem.** Let `T ≥ 0`,
-let `uᵢ(t) = cos (tD) fᵢ + D⁻¹ sin (tD) gᵢ + ∫₀ᵗ D⁻¹ sin ((t - s)D) Gᵢ(s) ds` be solutions with
-data `fᵢ, gᵢ ∈ L²` and forcings `Gᵢ` integrable on `[0, T]`, indexed along a countably generated
-filter, and let `U : ℝ → L^r` with `uᵢ(t) → U(t)` in `L^r` for almost every `t ∈ [0, T]` and
-`uᵢ → U` in `L^q(0, T; L^r_x)`, `1 ≤ q`. Then for every Schwartz function `φ` and every `C²`
-function `θ` of time vanishing with its derivative at `T`, the terms
+/-- *Limits of solutions in mixed norm are weak solutions of the Cauchy problem.* Let $`T \ge 0`,
+let $`u_i(t) = \cos(tD) f_i + D^{-1} \sin(tD) g_i + \int_0^t D^{-1} \sin((t - s)D) G_i(s) \, ds` be
+solutions with data $`f_i, g_i \in L^2` and forcings $`G_i` integrable on $`[0, T]`, indexed along a
+countably generated filter, and let $`U : \mathbb{R} \to L^r` with $`u_i(t) \to U(t)` in $`L^r` for
+almost every $`t \in [0, T]` and $`u_i \to U` in $`L^q(0, T; L^r_x)`, $`1 \le q`. Then for every
+Schwartz function {lean}`φ` and every $`C^2` function {lean}`θ` of time vanishing with its
+derivative at {lean}`T`, the terms
 
-`θ(0) ⟪φ, gᵢ⟫ - θ'(0) ⟪φ, fᵢ⟫ + ∫₀ᵀ θ(t) ⟪φ, Gᵢ(t)⟫ dt`
+$`\theta(0) \langle \varphi, g_i \rangle - \theta'(0) \langle \varphi, f_i \rangle + \int_0^T \theta(t) \langle \varphi, G_i(t) \rangle \, dt`
 
-of the weak formulation (`TauCeti.setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution`) that
+of the weak formulation ({name}`TauCeti.setIntegral_deriv_deriv_mul_inner_waveDuhamelSolution`) that
 involve the data and the forcing converge, to
-`∫₀ᵀ θ''(t) ∫ ⟪φ(x), U(t)(x)⟫ dx dt - ∫₀ᵀ θ(t) ∫ ⟪Δφ(x), U(t)(x)⟫ dx dt`. Neither `U(t)` nor any
-limit of the data or of the forcings needs to lie in `L²`. -/
+$`\int_0^T \theta''(t) \int \langle \varphi(x), U(t)(x) \rangle \, dx \, dt - \int_0^T \theta(t) \int \langle \Delta\varphi(x), U(t)(x) \rangle \, dx \, dt`.
+Neither $`U(t)` nor any limit of the data or of the forcings needs to lie in $`L^2`. -/
 theorem tendsto_add_setIntegral_mul_inner_of_tendsto_waveDuhamelSolution {ι : Type*}
     {l : Filter ι} [l.IsCountablyGenerated] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q) {T : ℝ}
     (hT : 0 ≤ T) {f g : ι → Lp F 2 (volume : Measure E)}
@@ -860,27 +902,28 @@ theorem tendsto_add_setIntegral_mul_inner_of_tendsto_waveDuhamelSolution {ι : T
     hθ'').sub (tendsto_setIntegral_mul_inner_toLp_waveDuhamelSolution hq le_rfl hT hG hae hlim
       (Δ φ) hθ.continuous)
 
-/-- **Sums of series of solutions in mixed norm are weak solutions of the Cauchy problem.** Let
-`T ≥ 0` and let `uᵢ(t) = cos (tD) fᵢ + D⁻¹ sin (tD) gᵢ + ∫₀ᵗ D⁻¹ sin ((t - s)D) Gᵢ(s) ds`, `i` in a
-countable type, be solutions with data `fᵢ, gᵢ ∈ L²` and forcings `Gᵢ` integrable on `[0, T]`, whose
-series converges to `U : ℝ → L^r` in `L^q(0, T; L^r_x)`, `1 ≤ q`, as for the dyadic Duhamel series
-with Besov data and dyadic forcing
-(`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block`) and with
-`\dot H^γ` data and square-summable forcing
-(`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block_sq`). Then for every
-Schwartz function `φ` and every `C²` function `θ` of time vanishing with its derivative at `T`, the
-series of the data and forcing terms converges:
+/-- *Sums of series of solutions in mixed norm are weak solutions of the Cauchy problem.* Let
+$`T \ge 0` and let
+$`u_i(t) = \cos(tD) f_i + D^{-1} \sin(tD) g_i + \int_0^t D^{-1} \sin((t - s)D) G_i(s) \, ds`, $`i`
+in a countable type, be solutions with data $`f_i, g_i \in L^2` and forcings $`G_i` integrable on
+$`[0, T]`, whose series converges to $`U : \mathbb{R} \to L^r` in $`L^q(0, T; L^r_x)`, $`1 \le q`,
+as for the dyadic Duhamel series with Besov data and dyadic forcing
+({name (scope := "TauCeti.Analysis.PDE.Wave.CauchyProblem")}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block`)
+and with $`\dot H^{\gamma}` data and square-summable forcing
+({name (scope := "TauCeti.Analysis.PDE.Wave.Sobolev.CauchyProblem")}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block_sq`).
+Then for every Schwartz function {lean}`φ` and every $`C^2` function {lean}`θ` of time vanishing
+with its derivative at {lean}`T`, the series of the data and forcing terms converges:
 
-`∑ᵢ (θ(0) ⟪φ, gᵢ⟫ - θ'(0) ⟪φ, fᵢ⟫ + ∫₀ᵀ θ(t) ⟪φ, Gᵢ(t)⟫ dt)`
-`  = ∫₀ᵀ θ''(t) ∫ ⟪φ(x), U(t)(x)⟫ dx dt - ∫₀ᵀ θ(t) ∫ ⟪Δφ(x), U(t)(x)⟫ dx dt`.
+$`\sum_i (\theta(0) \langle \varphi, g_i \rangle - \theta'(0) \langle \varphi, f_i \rangle + \int_0^T \theta(t) \langle \varphi, G_i(t) \rangle \, dt)`
+$`= \int_0^T \theta''(t) \int \langle \varphi(x), U(t)(x) \rangle \, dx \, dt - \int_0^T \theta(t) \int \langle \Delta\varphi(x), U(t)(x) \rangle \, dx \, dt`.
 
-That is, `U` satisfies the weak formulation on `[0, T)` tested against `θ(t) φ(x)`, with the data
-and forcing terms summed jointly over `i`; the series of the `fᵢ`, `gᵢ` and `Gᵢ` themselves need not
-converge. Convergence in `L^r` at almost every `t` is not needed: along every sequence of finite
-sets tending to `atTop`, the partial sums have a subsequence converging to `U` in `L^r` at almost
-every `t`
-(`MeasureTheory.exists_seq_tendsto_ae_zero_of_tendsto_eLpNorm`), along which
-`TauCeti.tendsto_add_setIntegral_mul_inner_of_tendsto_waveDuhamelSolution` applies. -/
+That is, {lean}`U` satisfies the weak formulation on $`[0, T)` tested against
+$`\theta(t) \varphi(x)`, with the data and forcing terms summed jointly over $`i`; the series of the
+$`f_i`, $`g_i` and $`G_i` themselves need not converge. Convergence in $`L^r` at almost every $`t`
+is not needed: along every sequence of finite sets tending to {name}`atTop`, the partial sums have a
+subsequence converging to {lean}`U` in $`L^r` at almost every $`t`
+({name}`MeasureTheory.exists_seq_tendsto_ae_zero_of_tendsto_eLpNorm`), along which
+{name}`TauCeti.tendsto_add_setIntegral_mul_inner_of_tendsto_waveDuhamelSolution` applies. -/
 theorem hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution {ι : Type*}
     [Countable ι] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q) {T : ℝ} (hT : 0 ≤ T)
     {f g : ι → Lp F 2 (volume : Measure E)}
@@ -929,11 +972,11 @@ theorem hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution {ι 
         isCompact_Icc,
     ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
 
-/-- The pairings `t ↦ ∫ ⟪ψ(x), U(t)(x)⟫ dx` with Schwartz functions of a limit `U` in
-`L^q(0, T; L^r_x)` of a series of solutions are almost everywhere strongly measurable on `[0, T]`:
-along a sequence of finite sets the partial sums converge in `L^r` at almost every `t`
-(`MeasureTheory.exists_seq_tendsto_ae_zero_of_tendsto_eLpNorm`), and they are continuous on
-`[0, T]` with values in `L²`. -/
+/-- The pairings $`t \mapsto \int \langle \psi(x), U(t)(x) \rangle \, dx` with Schwartz functions of
+a limit {lean}`U` in $`L^q(0, T; L^r_x)` of a series of solutions are almost everywhere strongly
+measurable on $`[0, T]`: along a sequence of finite sets the partial sums converge in $`L^r` at
+almost every $`t` ({name}`MeasureTheory.exists_seq_tendsto_ae_zero_of_tendsto_eLpNorm`), and they
+are continuous on $`[0, T]` with values in $`L^2`. -/
 private theorem aestronglyMeasurable_integral_inner_of_tendsto_sum_waveDuhamelSolution
     {ι : Type*} [Countable ι] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q) {T : ℝ} (hT : 0 ≤ T)
     {f g : ι → Lp F 2 (volume : Measure E)}
@@ -967,24 +1010,25 @@ private theorem aestronglyMeasurable_integral_inner_of_tendsto_sum_waveDuhamelSo
   exact hm.congr (ae_of_all _ fun t ↦ (ψ.integral_inner_eq_inner_toLp _).symm)
 
 open scoped ContDiff in
-/-- **Sums of series of solutions in mixed norm are the unique weak solutions of the Cauchy
-problem.** Let `1 < r ≤ ∞`, `1 ≤ q` and `T ≥ 0`, and let `U : ℝ → L^r` be the limit in
-`L^q(0, T; L^r_x)`, with `‖U‖_{L^q(0, T; L^r_x)}` finite, of the series of the solutions
-`uᵢ(t) = cos (tD) fᵢ + D⁻¹ sin (tD) gᵢ + ∫₀ᵗ D⁻¹ sin ((t - s)D) Gᵢ(s) ds`, `i` in a countable type,
-with data `fᵢ, gᵢ ∈ L²` and forcings `Gᵢ` integrable on `[0, T]`. Let `V : ℝ → L^r` have
-`t ↦ ‖V(t)‖_r` integrable on `[0, T]`, with each pairing `t ↦ ∫ ⟪ψ(x), V(t)(x)⟫ dx` with a Schwartz
-function `ψ` almost everywhere strongly measurable there, and let `V` be a weak solution of the same
-Cauchy problem on `[0, T)`, in the sense in which `U` is one
-(`TauCeti.hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution`): for every Schwartz
-function `ψ` and every smooth real `θ` with `θ(T) = θ'(T) = 0`,
+/-- *Sums of series of solutions in mixed norm are the unique weak solutions of the Cauchy problem.*
+Let $`1 < r \le \infty`, $`1 \le q` and $`T \ge 0`, and let $`U : \mathbb{R} \to L^r` be the limit
+in $`L^q(0, T; L^r_x)`, with $`\|U\|_{L^q(0, T; L^r_x)}` finite, of the series of the solutions
+$`u_i(t) = \cos(tD) f_i + D^{-1} \sin(tD) g_i + \int_0^t D^{-1} \sin((t - s)D) G_i(s) \, ds`, $`i`
+in a countable type, with data $`f_i, g_i \in L^2` and forcings $`G_i` integrable on $`[0, T]`. Let
+$`V : \mathbb{R} \to L^r` have $`t \mapsto \|V(t)\|_r` integrable on $`[0, T]`, with each pairing
+$`t \mapsto \int \langle \psi(x), V(t)(x) \rangle \, dx` with a Schwartz function $`\psi` almost
+everywhere strongly measurable there, and let {lean}`V` be a weak solution of the same Cauchy
+problem on $`[0, T)`, in the sense in which {lean}`U` is one
+({name}`TauCeti.hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution`): for every
+Schwartz function $`\psi` and every smooth real $`\theta` with $`\theta(T) = \theta'(T) = 0`,
 
-`∑ᵢ (θ(0) ⟪ψ, gᵢ⟫ - θ'(0) ⟪ψ, fᵢ⟫ + ∫₀ᵀ θ(t) ⟪ψ, Gᵢ(t)⟫ dt)`
-`  = ∫₀ᵀ θ''(t) ∫ ⟪ψ(x), V(t)(x)⟫ dx dt - ∫₀ᵀ θ(t) ∫ ⟪Δψ(x), V(t)(x)⟫ dx dt`.
+$`\sum_i (\theta(0) \langle \psi, g_i \rangle - \theta'(0) \langle \psi, f_i \rangle + \int_0^T \theta(t) \langle \psi, G_i(t) \rangle \, dt)`
+$`= \int_0^T \theta''(t) \int \langle \psi(x), V(t)(x) \rangle \, dx \, dt - \int_0^T \theta(t) \int \langle \Delta\psi(x), V(t)(x) \rangle \, dx \, dt`.
 
-Then `V(t) = U(t)` for almost every `t ∈ [0, T]`. This is the uniqueness theorem for the wave
-equation in `L¹_t L^r_x`
-(`TauCeti.ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq`), applied to `V` and
-`U`; the data and forcing of the problem enter only through the series. -/
+Then $`V(t) = U(t)` for almost every $`t \in [0, T]`. This is the uniqueness theorem for the wave
+equation in $`L^1_t L^r_x`
+({name}`TauCeti.ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq`), applied to
+{lean}`V` and {lean}`U`; the data and forcing of the problem enter only through the series. -/
 theorem ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution
     {ι : Type*} [Countable ι] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : r ≠ 1) (hq : 1 ≤ q) {T : ℝ}
     (hT : 0 ≤ T) {f g : ι → Lp ℂ 2 (volume : Measure E)}
@@ -1035,16 +1079,18 @@ theorem ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSol
   exact (hVsol ψ θ hθ hθT hθ'T).unique hUsol
 
 open Topology in
-/-- **Limits of free waves in mixed norm solve the wave equation.** Let
-`uᵢ(t) = cos (tD) fᵢ + D⁻¹ sin (tD) gᵢ` be the free waves with data `fᵢ, gᵢ ∈ L²`, indexed along
-a countably generated filter, and let `U : ℝ → L^r` with `uᵢ(t) → U(t)` in `L^r` for almost every
-`t` and `uᵢ → U` in the mixed norm `L^q_t L^r_x`, for some `1 ≤ q, r ≤ ∞`. Then `U` solves
-`∂ₜ²U = ΔU` in the sense of distributions, tested against `θ(t) φ(x)`: for every Schwartz function
-`φ` and every compactly supported `C²` function `θ` of time,
+/-- *Limits of free waves in mixed norm solve the wave equation.* Let
+$`u_i(t) = \cos(tD) f_i + D^{-1} \sin(tD) g_i` be the free waves with data $`f_i, g_i \in L^2`,
+indexed along a countably generated filter, and let $`U : \mathbb{R} \to L^r` with
+$`u_i(t) \to U(t)` in $`L^r` for almost every $`t` and $`u_i \to U` in the mixed norm
+$`L^q_t L^r_x`, for some $`1 \le q, r \le \infty`. Then {lean}`U` solves
+$`\partial_t^2 U = \Delta U` in the sense of distributions, tested against $`\theta(t) \varphi(x)`:
+for every Schwartz function {lean}`φ` and every compactly supported $`C^2` function {lean}`θ` of
+time,
 
-`∫ θ''(t) ∫ ⟪φ(x), U(t)(x)⟫ dx dt = ∫ θ(t) ∫ ⟪Δφ(x), U(t)(x)⟫ dx dt`.
+$`\int \theta''(t) \int \langle \varphi(x), U(t)(x) \rangle \, dx \, dt = \int \theta(t) \int \langle \Delta\varphi(x), U(t)(x) \rangle \, dx \, dt`.
 
-Neither `U(t)` nor any limit of the data needs to lie in `L²`. -/
+Neither $`U(t)` nor any limit of the data needs to lie in $`L^2`. -/
 theorem integral_deriv_deriv_mul_integral_inner_eq_of_tendsto_waveDuhamelSolution {ι : Type*}
     {l : Filter ι} [l.NeBot] [l.IsCountablyGenerated] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q)
     {f g : ι → Lp F 2 (volume : Measure E)} {U : ℝ → Lp F r (volume : Measure E)}
@@ -1068,17 +1114,19 @@ theorem integral_deriv_deriv_mul_integral_inner_eq_of_tendsto_waveDuhamelSolutio
 
 /-! ### The retarded integral
 
-The retarded Duhamel integral `u(t) = ∫_{s < t} D⁻¹ sin ((t - s)D) G(s) ds` solves the forced
-wave equation with zero data at `t = -∞`. For integrable `G` it need not exist, since
-`‖D⁻¹ sin (sD)‖` grows like `|s|`; it does when `s ↦ D⁻¹ sin (sD) G(s)` is integrable too, as for
-forcing terms frequency-localized away from the origin. Tested against `θ(t) φ(x)`, the equation
-follows by Fubini's theorem from the integration by parts against the free wave started at each
-time `s`. -/
+The retarded Duhamel integral $`u(t) = \int_{s < t} D^{-1} \sin ((t - s)D) G(s) ds` solves the
+forced wave equation with zero data at $`t = -\infty`. For integrable $`G` it need not exist, since
+$`\|D^{-1} \sin(sD)\|` grows like $`|s|`; it does when $`s \mapsto D^{-1} \sin(sD) G(s)` is
+integrable too, as for forcing terms frequency-localized away from the origin. Tested against
+$`\theta(t) \varphi(x)`, the equation follows by Fubini's theorem from the integration by parts
+against the free wave started at each time $`s`. -/
 
-/-- **Fubini for the retarded pairing.** For `ϑ` continuous with compact support and `χ ∈ L²`, the
-pairing `∫ ϑ(t) ⟪χ, u(t)⟫ dt` of the retarded integral `u(t) = ∫_{s < t} D⁻¹ sin ((t - s)D) G(s) ds`
-is integrable in `t` and equals `∫ ∫_{t > s} ϑ(t) ⟪χ, D⁻¹ sin ((t - s)D) G(s)⟫ dt ds`, whose inner
-integral is integrable in `s`. -/
+/-- *Fubini for the retarded pairing.* For {lean}`ϑ` continuous with compact support and
+$`\chi \in L^2`, the pairing $`\int \vartheta(t) \langle \chi, u(t) \rangle \, dt` of the retarded
+integral $`u(t) = \int_{s < t} D^{-1} \sin ((t - s)D) G(s) ds` is integrable in $`t` and equals
+$`\int \int_{t > s} \vartheta(t) \langle \chi, D^{-1} \sin((t - s)D) G(s) \rangle \, dt \, ds`,
+whose inner integral is integrable in $`s`.
+-/
 private theorem integral_mul_inner_setIntegral_Iio_waveSinPropagator_sub (hG : Integrable G)
     (hSG : Integrable fun s ↦ waveSinPropagator F s (G s)) {ϑ : ℝ → ℂ} (hϑ : Continuous ϑ)
     (hϑc : HasCompactSupport ϑ) (χ : Lp F 2 (volume : Measure E)) :
@@ -1135,20 +1183,23 @@ private theorem integral_mul_inner_setIntegral_Iio_waveSinPropagator_sub (hG : I
   · simp_rw [← hleft, ← hright]
     exact integral_integral_swap hf
 
-/-- For `ϑ` continuous with compact support and `χ ∈ L²`, the pairing `t ↦ ϑ(t) ⟪χ, u(t)⟫` with the
-retarded integral `u(t) = ∫_{s < t} D⁻¹ sin ((t - s)D) G(s) ds` is integrable, provided `G` and
-`s ↦ D⁻¹ sin (sD) G(s)` are. -/
+/-- For {lean}`ϑ` continuous with compact support and $`\chi \in L^2`, the pairing
+$`t \mapsto \vartheta(t) \langle \chi, u(t) \rangle` with the retarded integral
+$`u(t) = \int_{s < t} D^{-1} \sin ((t - s)D) G(s) ds` is integrable, provided {lean}`G` and
+$`s \mapsto D^{-1} \sin(sD) G(s)` are. -/
 theorem integrable_mul_inner_setIntegral_Iio_waveSinPropagator_sub (hG : Integrable G)
     (hSG : Integrable fun s ↦ waveSinPropagator F s (G s)) {ϑ : ℝ → ℂ} (hϑ : Continuous ϑ)
     (hϑc : HasCompactSupport ϑ) (χ : Lp F 2 (volume : Measure E)) :
     Integrable fun t ↦ ϑ t * ⟪χ, ∫ s in Set.Iio t, waveSinPropagator F (t - s) (G s)⟫ :=
   (integral_mul_inner_setIntegral_Iio_waveSinPropagator_sub hG hSG hϑ hϑc χ).1
 
-/-- **Integration by parts against a wave started at time `s`.** For `φ ∈ L²` with
-`Δφ = ψ ∈ L²`, `g ∈ L²` and a compactly supported `C²` function `θ`, the function
-`k(t) = ⟪φ, D⁻¹ sin ((t - s)D) g⟫` vanishes at `t = s` with derivative `⟪φ, g⟫` there and
-satisfies `k'' = ⟪ψ, D⁻¹ sin ((t - s)D) g⟫`, so
-`∫_{t > s} θ''(t) k(t) dt = θ(s) ⟪φ, g⟫ + ∫_{t > s} θ(t) ⟪ψ, D⁻¹ sin ((t - s)D) g⟫ dt`. -/
+/-- *Integration by parts against a wave started at time {lean}`s`.* For $`\varphi \in L^2` with
+$`\Delta\varphi = \psi \in L^2`, $`g \in L^2` and a compactly supported $`C^2` function {lean}`θ`,
+the function $`k(t) = \langle \varphi, D^{-1} \sin((t - s)D) g \rangle` vanishes at $`t = s` with
+derivative {lean}`⟪φ, g⟫` there and satisfies
+$`k'' = \langle \psi, D^{-1} \sin((t - s)D) g \rangle`, so
+$`\int_{t > s} \theta''(t) k(t) \, dt = \theta(s) \langle \varphi, g \rangle + \int_{t > s} \theta(t) \langle \psi, D^{-1} \sin((t - s)D) g \rangle \, dt`.
+-/
 private theorem setIntegral_Ioi_deriv_deriv_mul_inner_waveSinPropagator_sub
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (g : Lp F 2 (volume : Measure E)) {θ : ℝ → ℂ}
     (hθ : ContDiff ℝ 2 θ) (hθc : HasCompactSupport θ) (s : ℝ) :
@@ -1198,17 +1249,18 @@ private theorem setIntegral_Ioi_deriv_deriv_mul_inner_waveSinPropagator_sub
   change ∫ t in Set.Ioi s, deriv (deriv θ) t * k t = θ s * ⟪φ, g⟫ + ∫ t in Set.Ioi s, θ t * k'' t
   linear_combination h₁ - h₂
 
-/-- **The retarded integral solves the forced wave equation, tested in space and time.** Let
-`G : ℝ → L²` be integrable with `s ↦ D⁻¹ sin (sD) G(s)` integrable, and let
-`u(t) = ∫_{s < t} D⁻¹ sin ((t - s)D) G(s) ds` be its retarded Duhamel integral, the solution of
-`∂ₜ²u - Δu = G` with zero data at `t = -∞`. For a test function `φ ∈ L²` with `Δφ = ψ ∈ L²` and a
-compactly supported `C²` function `θ` of time,
+/-- *The retarded integral solves the forced wave equation, tested in space and time.* Let
+$`G : \mathbb{R} \to L^2` be integrable with $`s \mapsto D^{-1} \sin(sD) G(s)` integrable, and let
+$`u(t) = \int_{s < t} D^{-1} \sin ((t - s)D) G(s) ds` be its retarded Duhamel integral, the solution
+of $`\partial_t^2 u - \Delta u = G` with zero data at $`t = -\infty`. For a test function
+$`\varphi \in L^2` with $`\Delta\varphi = \psi \in L^2` and a compactly supported $`C^2` function
+{lean}`θ` of time,
 
-`∫ θ''(t) ⟪φ, u(t)⟫ dt = ∫ θ(t) (⟪ψ, u(t)⟫ + ⟪φ, G(t)⟫) dt`.
+$`\int \theta''(t) \langle \varphi, u(t) \rangle \, dt = \int \theta(t) (\langle \psi, u(t) \rangle + \langle \varphi, G(t) \rangle) \, dt`.
 
-The second hypothesis holds when the values of `G` are frequency-localized away from the origin,
-where the operators `D⁻¹ sin (sD)` are bounded uniformly in `s`; without it the retarded integral
-need not exist, since `‖D⁻¹ sin (sD)‖` grows like `|s|`. -/
+The second hypothesis holds when the values of {lean}`G` are frequency-localized away from the
+origin, where the operators $`D^{-1} \sin(sD)` are bounded uniformly in $`s`; without it the
+retarded integral need not exist, since $`\|D^{-1} \sin(sD)\|` grows like $`|s|`. -/
 theorem integral_deriv_deriv_mul_inner_setIntegral_Iio_waveSinPropagator_sub
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (hG : Integrable G)
     (hSG : Integrable fun s ↦ waveSinPropagator F s (G s)) {θ : ℝ → ℂ} (hθ : ContDiff ℝ 2 θ)
@@ -1228,8 +1280,9 @@ theorem integral_deriv_deriv_mul_inner_setIntegral_Iio_waveSinPropagator_sub
     (setIntegral_Ioi_deriv_deriv_mul_inner_waveSinPropagator_sub hφψ (G s) hθ hθc s).trans
       (add_comm _ _))
 
-/-- The forced wave equation for the retarded integral of `G`, tested against `θ(t) ψ(x)` for a
-Schwartz function `ψ`, with the pairing with `G` written as an integral over space. -/
+/-- The forced wave equation for the retarded integral of {lean}`G`, tested against
+$`\theta(t) \psi(x)` for a Schwartz function {lean}`ψ`, with the pairing with {lean}`G` written as
+an integral over space. -/
 private theorem integral_deriv_deriv_mul_inner_setIntegral_Iio_sub_eq (hG : Integrable G)
     (hSG : Integrable fun s ↦ waveSinPropagator F s (G s)) (ψ : 𝓢(E, F)) {θ : ℝ → ℂ}
     (hθ : ContDiff ℝ 2 θ) (hθc : HasCompactSupport θ) :
@@ -1248,15 +1301,19 @@ private theorem integral_deriv_deriv_mul_inner_setIntegral_Iio_sub_eq (hG : Inte
     hθ.continuous hθc _) hθG]
   ring
 
-/-- **Limits of sums of retarded integrals solve the forced wave equation.** Let `Gⱼ : ℝ → L²`,
-`j ∈ ι`, be integrable forcing terms with each `s ↦ D⁻¹ sin (sD) Gⱼ(s)` integrable, and let
-`U : ℝ → L^r` be a limit of the finite sums of their retarded integrals
-`uⱼ(t) = ∫_{τ < t} D⁻¹ sin ((t - τ)D) Gⱼ(τ) dτ`, in `L^r` for almost every `t` and in the mixed
-norm `L^q_t L^r_x` for some `1 ≤ q`. Then `∂ₜ²U - ΔU = ∑ⱼ Gⱼ` in the sense of distributions,
-tested against `θ(t) ψ(x)`: for every Schwartz function `ψ` and every compactly supported `C²`
-function `θ` of time, the series `∑ⱼ ∫ θ(t) ∫ ⟪ψ(x), Gⱼ(t)(x)⟫ dx dt` converges, with sum
+/-- *Limits of sums of retarded integrals solve the forced wave equation.* Let
+$`G_j : \mathbb{R} \to L^2`, $`j \in \iota`, be integrable forcing terms with each
+$`s \mapsto D^{-1} \sin(sD) G_j(s)` integrable, and let $`U : \mathbb{R} \to L^r` be a limit of the
+finite sums of their retarded integrals
+$`u_j(t) = \int_{\tau < t} D^{-1} \sin((t - \tau)D) G_j(\tau) \, d\tau`, in $`L^r` for almost every
+$`t` and in the mixed norm $`L^q_t L^r_x` for some $`1 \le q`. Then
+$`\partial_t^2 U - \Delta U = \sum_j G_j` in the sense of distributions, tested against
+$`\theta(t) \psi(x)`: for every Schwartz function {lean}`ψ` and every compactly supported $`C^2`
+function {lean}`θ` of time, the series
+$`\sum_j \int \theta(t) \int \langle \psi(x), G_j(t)(x) \rangle \, dx \, dt` converges, with sum
 
-`∫ θ''(t) ∫ ⟪ψ(x), U(t)(x)⟫ dx dt - ∫ θ(t) ∫ ⟪Δψ(x), U(t)(x)⟫ dx dt`. -/
+$`\int \theta''(t) \int \langle \psi(x), U(t)(x) \rangle \, dx \, dt - \int \theta(t) \int \langle \Delta\psi(x), U(t)(x) \rangle \, dx \, dt`.
+-/
 theorem hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub
     {ι : Type*} [Countable ι] {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q)
     {G : ι → ℝ → Lp F 2 (volume : Measure E)} (hint : ∀ j, Integrable (G j))

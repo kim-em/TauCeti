@@ -9,49 +9,54 @@ public import TauCeti.Analysis.Pseudodifferential.Lp.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Dyadic
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Adjoint
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Littlewood–Paley pieces of a quantization on `L²`
+# Littlewood–Paley pieces of a quantization on $`L^2`
 
-Let `a` be a symbol of order `m` whose estimates are uniform in the position, and let
-`aⱼ(x, ξ) = ψⱼ(ξ) a(x, ξ)` be its Littlewood–Paley pieces
-(`TauCeti.Symbol.littlewoodPaleyPiece`), cut off to frequencies of size `2^j`. Each piece has
-bounded frequency support, so its quantization `Tⱼ = Op(aⱼ)` is an integral operator with an
-integrable kernel, bounded on every `Lᵖ`. This file proves two of the estimates on the operators
-`Tⱼ` that enter the Cotlar–Stein almost-orthogonality lemma
-(`TauCeti.norm_sum_le_of_almost_orthogonal`), the route to the `L²` boundedness of `Op(a)` for
-`m = 0` (Calderón–Vaillancourt):
+Let $`a` be a symbol of order $`m` whose estimates are uniform in the position, and let
+$`a_j(x, \xi) = \psi_j(\xi) a(x, \xi)` be its Littlewood–Paley pieces
+({name}`TauCeti.Symbol.littlewoodPaleyPiece`), cut off to frequencies of size $`2^j`. Each piece has
+bounded frequency support, so its quantization $`T_j = \operatorname{Op}(a_j)` is an integral
+operator with an integrable kernel, bounded on every $`L^p`. This file proves two of the estimates
+on the operators $`T_j` that enter the Cotlar–Stein almost-orthogonality lemma
+({name (scope := "TauCeti.Analysis.InnerProductSpace.CotlarStein")}`TauCeti.norm_sum_le_of_almost_orthogonal`),
+the route to the $`L^2` boundedness of $`\operatorname{Op}(a)` for $`m = 0` (Calderón–Vaillancourt):
 
-* the diagonal estimates `‖Tⱼ‖ ≤ C (2^j)^m`, uniformly bounded for `m = 0`;
-* exact orthogonality `Tⱼ Tₖ† = 0` once the frequency supports of `aⱼ` and `aₖ` are disjoint,
-  which happens as soon as `|j - k|` exceeds a constant depending only on the partition.
+* the diagonal estimates $`\|T_j\| \le C (2^j)^m`, uniformly bounded for $`m = 0`;
+* exact orthogonality $`T_j T_k^\dagger = 0` once the frequency supports of $`a_j` and $`a_k` are
+  disjoint, which happens as soon as $`|j - k|` exceeds a constant depending only on the partition.
 
-The second estimate rests on a formula for the kernel of `Op(a) Op(b)†` for symbols with
-integrable frequency slices: by Plancherel's theorem in the middle variable,
+The second estimate rests on a formula for the kernel of
+$`\operatorname{Op}(a) \operatorname{Op}(b)^\dagger` for symbols with integrable frequency slices:
+by Plancherel's theorem in the middle variable,
 
-`∫ K_a(x, y) K_b(z, y)† dy = ∫ exp(2πi ⟪ζ, x - z⟫) a(x, 2πζ) b(z, 2πζ)† dζ`
+$`\int K_a(x, y) K_b(z, y)^\dagger \, dy = \int \exp(2\pi i \langle \zeta, x - z\rangle) a(x, 2\pi\zeta) b(z, 2\pi\zeta)^\dagger \, d\zeta`
 
-(`TauCeti.integral_quantizationKernel_comp_adjoint`). So the composition only sees the products
-`a(x, ξ) b(z, ξ)†` at equal frequencies, and vanishes when these do. The products
-`Tⱼ† Tₖ` in the other order are not zero; their decay in `|j - k|` comes from the regularity of `a`
-in the position and is not treated here.
+({name}`TauCeti.integral_quantizationKernel_comp_adjoint`). So the composition only sees the
+products $`a(x, \xi) b(z, \xi)^\dagger` at equal frequencies, and vanishes when these do. The
+products $`T_j^\dagger T_k` in the other order are not zero; their decay in $`|j - k|` comes from
+the regularity of $`a` in the position and is not treated here.
 
 ## Main results
 
-* `TauCeti.Symbol.quantizeLp_comp_adjoint_eq_zero`: `Op(a) Op(b)† = 0` on `L²` when
-  `a(x, ξ) b(z, ξ)† = 0` for all `x`, `z` and `ξ`.
-* `TauCeti.Symbol.quantizeLittlewoodPaleyPiece`: the quantization of the `j`-th piece of a
-  uniform symbol, as an operator on `Lᵖ`.
-* `TauCeti.Symbol.IsUniform.exists_norm_quantizeLittlewoodPaleyPiece_le`: the diagonal estimates
-  `‖Tⱼ‖ ≤ C (2^j)^m`.
-* `TauCeti.Symbol.quantizeLittlewoodPaleyPiece_comp_adjoint_succ_eq_zero` and
-  `TauCeti.Symbol.exists_quantizeLittlewoodPaleyPiece_comp_adjoint_eq_zero`: frequency
+* {forward}`TauCeti.Symbol.quantizeLp_comp_adjoint_eq_zero`:
+  $`\operatorname{Op}(a) \operatorname{Op}(b)^\dagger = 0` on $`L^2` when
+  $`a(x, \xi) b(z, \xi)^\dagger = 0` for all $`x`, $`z` and $`\xi`.
+* {forward}`TauCeti.Symbol.quantizeLittlewoodPaleyPiece`: the quantization of the $`j`-th piece of a
+  uniform symbol, as an operator on $`L^p`.
+* {forward}`TauCeti.Symbol.IsUniform.exists_norm_quantizeLittlewoodPaleyPiece_le`: the diagonal
+  estimates $`\|T_j\| \le C (2^j)^m`.
+* {forward}`TauCeti.Symbol.quantizeLittlewoodPaleyPiece_comp_adjoint_succ_eq_zero` and
+  {forward}`TauCeti.Symbol.exists_quantizeLittlewoodPaleyPiece_comp_adjoint_eq_zero`: frequency
   orthogonality of the pieces.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3.
-* E. M. Stein, *Harmonic Analysis*, Princeton University Press, 1993, Chapter VII, §2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3.
+* E. M. Stein, _Harmonic Analysis_, Princeton University Press, 1993, Chapter VII, §2.
 -/
 
 public section
@@ -73,9 +78,10 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
   {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [CompleteSpace U] {m₁ m₂ : ℝ}
 
-/-- **Orthogonality of quantizations.** Let `a` and `b` be uniform symbols of orders below `-n`.
-If `a(x, ξ) b(z, ξ)† = 0` for all positions `x`, `z` and every frequency `ξ`, for instance if the
-frequency supports of `a` and `b` are disjoint, then `Op(a) Op(b)† = 0` on `L²`. -/
+/-- *Orthogonality of quantizations.* Let {lean}`a` and {lean}`b` be uniform symbols of orders below
+$`-n`. If $`a(x, \xi) b(z, \xi)^\dagger = 0` for all positions $`x`, $`z` and every frequency
+$`\xi`, for instance if the frequency supports of {lean}`a` and {lean}`b` are disjoint, then
+$`\operatorname{Op}(a) \operatorname{Op}(b)^\dagger = 0` on $`L^2`. -/
 theorem quantizeLp_comp_adjoint_eq_zero (a : Symbol n V W m₁) (b : Symbol n V U m₂)
     (hm₁ : m₁ < -n) (hm₂ : m₂ < -n) (ha : a.IsUniform) (hb : b.IsUniform)
     (h : ∀ x z ξ, a.coefficient (x, ξ) ∘L adjoint (b.coefficient (z, ξ)) = 0) :
@@ -106,7 +112,7 @@ theorem quantizeLp_comp_adjoint_eq_zero (a : Symbol n V W m₁) (b : Symbol n V 
 
 end Orthogonality
 
-/-! ### The Littlewood–Paley pieces on `Lᵖ` -/
+/-! ### The Littlewood–Paley pieces on $`L^p` -/
 
 section Pieces
 
@@ -115,13 +121,14 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   (φ : ContDiffBump (0 : CoordinateSpace n))
 
 variable (p) in
-/-- The quantization of the `j`-th Littlewood–Paley piece `ψⱼ(ξ) a(x, ξ)` of a uniform symbol
-`a`, as a bounded operator `Lᵖ(ℝⁿ; V) → Lᵖ(ℝⁿ; W)` for `1 ≤ p ≤ ∞`: the piece has bounded
-frequency support, so its kernel is integrable. It acts by the kernel of the piece
-(`TauCeti.Symbol.coeFn_quantizeLittlewoodPaleyPiece`), on Schwartz functions as the quantization
-of the piece (`TauCeti.Symbol.coeFn_quantizeLittlewoodPaleyPiece_toLp`), and for `a` of order `m`
-its norm is at most `C (2^j)^m`
-(`TauCeti.Symbol.IsUniform.exists_norm_quantizeLittlewoodPaleyPiece_le`). -/
+/-- The quantization of the {lean}`j`-th Littlewood–Paley piece $`\psi_j(\xi) a(x, \xi)` of a
+uniform symbol {lean}`a`, as a bounded operator $`L^p(\mathbb{R}^n; V) \to L^p(\mathbb{R}^n; W)` for
+$`1 \le p \le \infty`: the piece has bounded frequency support, so its kernel is integrable. It acts
+by the kernel of the piece ({forward}`TauCeti.Symbol.coeFn_quantizeLittlewoodPaleyPiece`), on
+Schwartz functions as the quantization of the piece
+({forward}`TauCeti.Symbol.coeFn_quantizeLittlewoodPaleyPiece_toLp`), and for {lean}`a` of order
+{lean}`m` its norm is at most $`C (2^j)^m`
+({forward}`TauCeti.Symbol.IsUniform.exists_norm_quantizeLittlewoodPaleyPiece_le`). -/
 def quantizeLittlewoodPaleyPiece (a : Symbol n V W m) (ha : a.IsUniform) (j : ℕ) :
     Lp V p (volume : Measure (CoordinateSpace n)) →L[ℂ]
       Lp W p (volume : Measure (CoordinateSpace n)) :=
@@ -139,7 +146,7 @@ theorem coeFn_quantizeLittlewoodPaleyPiece (j : ℕ)
   exact coeFn_quantizeLp u
 
 /-- On Schwartz functions, the quantization of a Littlewood–Paley piece is the quantization
-`Op(ψⱼ a)` of the piece. -/
+$`\operatorname{Op}(\psi_j a)` of the piece. -/
 theorem coeFn_quantizeLittlewoodPaleyPiece_toLp [CompleteSpace V] [CompleteSpace W] (j : ℕ)
     (u : 𝓢(CoordinateSpace n, V)) :
     quantizeLittlewoodPaleyPiece p φ a ha j (u.toLp p) =ᵐ[volume]
@@ -147,10 +154,11 @@ theorem coeFn_quantizeLittlewoodPaleyPiece_toLp [CompleteSpace V] [CompleteSpace
   rw [← coefficient_littlewoodPaleyPieceOfOrder]
   exact coeFn_quantizeLp_toLp u
 
-/-- **Uniform bounds for the Littlewood–Paley pieces.** For a uniform symbol `a` of order `m`, the
-quantization of the `j`-th piece has norm at most `C (2^j)^m` on every `Lᵖ`, `1 ≤ p ≤ ∞`, with
-`C` independent of `j` and `p`. For `m = 0` the pieces are uniformly bounded: these are the
-diagonal estimates of the almost-orthogonality argument for the `L²` boundedness of `Op(a)`. -/
+/-- *Uniform bounds for the Littlewood–Paley pieces.* For a uniform symbol {lean}`a` of order
+{lean}`m`, the quantization of the $`j`-th piece has norm at most $`C (2^j)^m` on every $`L^p`,
+$`1 \le p \le \infty`, with $`C` independent of $`j` and $`p`. For $`m = 0` the pieces are uniformly
+bounded: these are the diagonal estimates of the almost-orthogonality argument for the $`L^2`
+boundedness of $`\operatorname{Op}(a)`. -/
 theorem IsUniform.exists_norm_quantizeLittlewoodPaleyPiece_le (ha : a.IsUniform) :
     ∃ C, 0 ≤ C ∧ ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (j : ℕ),
       ‖quantizeLittlewoodPaleyPiece p φ a ha j‖ ≤ C * ((2 : ℝ) ^ j) ^ m := by
@@ -202,9 +210,10 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
   {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [CompleteSpace U] {m m' : ℝ}
   (φ : ContDiffBump (0 : CoordinateSpace n))
 
-/-- **Frequency orthogonality of the Littlewood–Paley pieces.** If `2^j φ.rOut ≤ 2^k φ.rIn`, the
-`j`-th piece of `a` and the `(k + 1)`-st piece of `b` have disjoint frequency supports, so
-`Op(ψⱼ a) Op(ψₖ₊₁ b)† = 0` on `L²`. -/
+/-- *Frequency orthogonality of the Littlewood–Paley pieces.* If
+{lean}`2 ^ j * φ.rOut ≤ 2 ^ k * φ.rIn`, the {lean}`j`-th piece of {lean}`a` and the $`(k + 1)`-st
+piece of {lean}`b` have disjoint frequency supports, so
+$`\operatorname{Op}(\psi_j a) \operatorname{Op}(\psi_{k+1} b)^\dagger = 0` on $`L^2`. -/
 theorem quantizeLittlewoodPaleyPiece_comp_adjoint_succ_eq_zero (a : Symbol n V W m)
     (b : Symbol n V U m') (ha : a.IsUniform) (hb : b.IsUniform) {j k : ℕ}
     (hjk : 2 ^ j * φ.rOut ≤ 2 ^ k * φ.rIn) :
@@ -218,8 +227,9 @@ theorem quantizeLittlewoodPaleyPiece_comp_adjoint_succ_eq_zero (a : Symbol n V W
   · rw [b.coefficient_littlewoodPaleyPiece_succ_eq_zero_of_norm_le φ z (h.le.trans hjk),
       map_zero, ContinuousLinearMap.comp_zero]
 
-/-- **Frequency orthogonality of the Littlewood–Paley pieces**, in the other order: if
-`2^j φ.rOut ≤ 2^k φ.rIn`, then `Op(ψₖ₊₁ a) Op(ψⱼ b)† = 0` on `L²`. -/
+/-- *Frequency orthogonality of the Littlewood–Paley pieces*, in the other order: if
+{lean}`2 ^ j * φ.rOut ≤ 2 ^ k * φ.rIn`, then
+$`\operatorname{Op}(\psi_{k+1} a) \operatorname{Op}(\psi_j b)^\dagger = 0` on $`L^2`. -/
 theorem quantizeLittlewoodPaleyPiece_succ_comp_adjoint_eq_zero (a : Symbol n V W m)
     (b : Symbol n V U m') (ha : a.IsUniform) (hb : b.IsUniform) {j k : ℕ}
     (hjk : 2 ^ j * φ.rOut ≤ 2 ^ k * φ.rIn) :
@@ -233,10 +243,12 @@ theorem quantizeLittlewoodPaleyPiece_succ_comp_adjoint_eq_zero (a : Symbol n V W
   · rw [a.coefficient_littlewoodPaleyPiece_succ_eq_zero_of_norm_le φ x (h.le.trans hjk),
       ContinuousLinearMap.zero_comp]
 
-/-- **Almost orthogonality of the Littlewood–Paley pieces in frequency.** There is an `N`,
-depending only on the bump function `φ`, such that `Op(ψⱼ a) Op(ψₖ b)† = 0` and
-`Op(ψₖ a) Op(ψⱼ b)† = 0` on `L²` whenever `j + N ≤ k`. In the Cotlar–Stein lemma only the
-finitely many terms with `|j - k| < N` remain in the sums of `√‖Tⱼ Tₖ†‖`. -/
+/-- *Almost orthogonality of the Littlewood–Paley pieces in frequency.* There is an $`N`, depending
+only on the bump function {lean}`φ`, such that
+$`\operatorname{Op}(\psi_j a) \operatorname{Op}(\psi_k b)^\dagger = 0` and
+$`\operatorname{Op}(\psi_k a) \operatorname{Op}(\psi_j b)^\dagger = 0` on $`L^2` whenever
+$`j + N \le k`. In the Cotlar–Stein lemma only the finitely many terms with $`|j - k| < N` remain in
+the sums of $`\sqrt{\|T_j T_k^\dagger\|}`. -/
 theorem exists_quantizeLittlewoodPaleyPiece_comp_adjoint_eq_zero :
     ∃ N : ℕ, ∀ {m m' : ℝ} (a : Symbol n V W m) (b : Symbol n V U m') (ha : a.IsUniform)
       (hb : b.IsUniform) (j k : ℕ), j + N ≤ k →

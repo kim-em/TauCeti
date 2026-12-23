@@ -8,25 +8,28 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import TauCeti.Analysis.Polynomial.SymmetricPower
 import Mathlib.Analysis.Analytic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining a fixed root in elementary-symmetric coordinates
 
-Adjoining `a` to an unordered root tuple multiplies its monic polynomial by `X - C a`.
-In lower-coefficient coordinates, this is an affine map from `n`-space to `(n + 1)`-space.
+Adjoining $`a` to an unordered root tuple multiplies its monic polynomial by $`X - C(a)`.
+In lower-coefficient coordinates, this is an affine map from $`n`-space to $`(n + 1)`-space.
 It is analytic and its derivative is injective everywhere, including at tuples already
-containing `a`. These are the model-space calculations for the basepoint divisor in the
+containing $`a`. These are the model-space calculations for the basepoint divisor in the
 symmetric power of a complex curve.
 
 The analytic left inverse is synthetic division by the fixed monic factor, followed by reading
-the lower coefficients. It uses Mathlib's `Polynomial.divByMonicHom`; both multiplication and
+the lower coefficients. It uses Mathlib's {name}`Polynomial.divByMonicHom`; both multiplication and
 division are linear in the polynomial, so their action on monic lower coefficients is analytic
-by `TauCeti.Polynomial.analyticAt_linearMap_monicOfCoeff`.
+by {name}`TauCeti.Polynomial.analyticAt_linearMap_monicOfCoeff`.
 
 ## Main declarations
 
-* `Sym.analyticAt_coeffEquiv_cons_coeffEquiv_symm`: insertion is analytic in coefficients.
-* `Sym.fderiv_coeffEquiv_cons_coeffEquiv_symm_injective`: its differential is injective.
+* {forward}`Sym.analyticAt_coeffEquiv_cons_coeffEquiv_symm`: insertion is analytic in coefficients.
+* {forward}`Sym.fderiv_coeffEquiv_cons_coeffEquiv_symm_injective`: its differential is injective.
 -/
 
 public section
@@ -38,8 +41,8 @@ namespace Sym
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsAlgClosed 𝕜] {n : ℕ}
 
 /-- Adjoining a fixed root is analytic in elementary-symmetric coordinates, including at tuples
-where the added point is already present: on monic polynomials it is multiplication by `X - C a`,
-which is linear in the polynomial and affine in its lower coefficients. -/
+where the added point is already present: on monic polynomials it is multiplication by
+{lean}`X - C a`, which is linear in the polynomial and affine in its lower coefficients. -/
 theorem analyticAt_coeffEquiv_cons_coeffEquiv_symm (a : 𝕜) (c₀ : Fin n → 𝕜) :
     AnalyticAt 𝕜 (fun c => coeffEquiv 𝕜 (n + 1) (Sym.cons a ((coeffEquiv 𝕜 n).symm c))) c₀ := by
   refine AnalyticAt.pi fun i => ?_
@@ -49,7 +52,7 @@ theorem analyticAt_coeffEquiv_cons_coeffEquiv_symm (a : 𝕜) (c₀ : Fin n → 
       ((Polynomial.lcoeff 𝕜 i).comp (LinearMap.mulLeft 𝕜 (X - C a))) c₀
 
 /-- The derivative of fixed-root insertion in coefficient coordinates is injective everywhere,
-even at repeated roots. Polynomial division by the monic factor `X - C a` provides an analytic
+even at repeated roots. Polynomial division by the monic factor {lean}`X - C a` provides an analytic
 left inverse on the whole coefficient space. -/
 theorem fderiv_coeffEquiv_cons_coeffEquiv_symm_injective (a : 𝕜) (c₀ : Fin n → 𝕜) :
     Function.Injective (fderiv 𝕜

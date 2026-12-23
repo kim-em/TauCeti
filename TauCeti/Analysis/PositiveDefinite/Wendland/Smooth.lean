@@ -11,45 +11,54 @@ public import TauCeti.Analysis.PositiveDefinite.Wendland.Basic
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.Analysis.Calculus.Deriv.PositivePart
 import TauCeti.Analysis.InnerProductSpace.NormPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of Wendland's functions
 
-Wendland's function `φ_{d,k}` (`TauCeti.wendland`) is `C^{2k}` as an even function on `ℝ`,
-`r ↦ φ_{d,k}(|r|)`, and as a radial function `x ↦ φ_{d,k}(‖x‖)` on every real inner product space.
+Wendland's function $`\varphi_{d,k}` ({name}`TauCeti.wendland`) is $`C^{2k}` as an even function on
+$`\mathbb{R}`, $`r \mapsto \varphi_{d,k}(|r|)`, and as a radial function
+$`x \mapsto \varphi_{d,k}(\|x\|)` on every real inner product space.
 
-Two facts combine. First, Wendland's operator `(I φ)(r) = ∫_r^∞ t φ(t) dt` raises the smoothness
-of a profile by one (`ContDiff.radialIntegral`), and the truncated power `(1 - r)₊^{n+1}` is
-`Cⁿ`, so `φ_{d,k} = I^k (1 - r)₊^{⌊d/2⌋ + k + 1}` is `C^{⌊d/2⌋ + 2k}` on all of `ℝ`; away from the
-origin the norm is smooth, so this settles the radial function off the origin. Second, on
-`[0, 1]` the function `φ_{d,k}` is a polynomial whose coefficients of odd degree below `2k`
-vanish, since `I` turns a polynomial `p` into `Q(1) - Q(r)` with `Q' = X p`
-(`TauCeti.exists_eqOn_wendland_coeff_odd`); a polynomial in `‖x‖` with this property is `C^{2k}`
-(`Polynomial.contDiff_eval_norm`), which settles the radial function near the origin. The even
-function on `ℝ` is the radial function on the one-dimensional space `ℝ`.
+Two facts combine. First, Wendland's operator $`(I \varphi)(r) = \int_r^{\infty} t \varphi(t) dt`
+raises the smoothness of a profile by one ({forward}`ContDiff.radialIntegral`), and the truncated
+power $`(1 - r)_+^{n+1}` is $`C^n`, so $`\varphi_{d,k} = I^k (1 - r)_+^{\lfloor d/2\rfloor + k + 1}`
+is $`C^{\lfloor d/2\rfloor + 2k}` on all of $`\mathbb{R}`; away from the origin the norm is smooth,
+so this settles the radial function off the origin. Second, on $`[0, 1]` the function
+$`\varphi_{d,k}` is a polynomial whose coefficients of odd degree below $`2k` vanish, since $`I`
+turns a polynomial $`p` into $`Q(1) - Q(r)` with $`Q' = X p`
+({forward}`TauCeti.exists_eqOn_wendland_coeff_odd`); a polynomial in $`\|x\|` with this property is
+$`C^{2k}` ({name}`Polynomial.contDiff_eval_norm`), which settles the radial function near the
+origin. The even function on $`\mathbb{R}` is the radial function on the one-dimensional space
+$`\mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_wendlandTruncatedPower`, `TauCeti.contDiff_wendlandTruncatedPower`: the
-  derivative of `(1 - r)₊^ℓ` for `ℓ ≠ 1` is `-ℓ (1 - r)₊^{ℓ-1}`, and `(1 - r)₊^{n+1}` is `Cⁿ`.
-* `TauCeti.hasDerivAt_radialIntegral`: for continuous `φ` with `t φ(t)` integrable on `(0, ∞)`,
-  `I φ` has derivative `-r φ(r)` at every `r`.
-* `ContDiff.radialIntegral`: if `φ` is `Cⁿ`, then `I φ` is `C^{n+1}`.
-* `TauCeti.contDiff_iterate_radialIntegral_wendlandTruncatedPower`: `I^k (1 - r)₊^{n+1}` is
-  `C^{n+k}`.
-* `TauCeti.exists_eqOn_wendland_coeff_odd`: on `[0, 1]` the function `φ_{d,k}` is a polynomial
-  whose coefficients of odd degree below `2k` vanish (Wendland, Theorem 9.12).
-* `TauCeti.contDiff_wendland_norm`: `x ↦ φ_{d,k}(‖x‖)` is `C^{2k}` on every real inner product
-  space.
-* `TauCeti.contDiff_wendland`: `r ↦ φ_{d,k}(|r|)` is `C^{2k}` on `ℝ`, and `x ↦ φ_{d,k}(‖x‖)` is
-  `C^{2k}` on every `ℝᵐ` (Wendland, Theorem 9.13 and Lemma 9.8).
+* {forward}`TauCeti.hasDerivAt_wendlandTruncatedPower`,
+  {forward}`TauCeti.contDiff_wendlandTruncatedPower`: the derivative of $`(1 - r)_+^{\mathcal{l}}`
+  for $`\mathcal{l} \ne 1` is $`-\mathcal{l} (1 - r)_+^{\mathcal{l}-1}`, and $`(1 - r)_+^{n+1}` is
+  $`C^n`.
+* {forward}`TauCeti.hasDerivAt_radialIntegral`: for continuous $`\varphi` with $`t \varphi(t)`
+  integrable on $`(0, \infty)`, $`I \varphi` has derivative $`-r \varphi(r)` at every $`r`.
+* {forward}`ContDiff.radialIntegral`: if $`\varphi` is $`C^n`, then $`I \varphi` is $`C^{n+1}`.
+* {forward}`TauCeti.contDiff_iterate_radialIntegral_wendlandTruncatedPower`: $`I^k (1 - r)_+^{n+1}`
+  is $`C^{n+k}`.
+* {forward}`TauCeti.exists_eqOn_wendland_coeff_odd`: on $`[0, 1]` the function $`\varphi_{d,k}` is a
+  polynomial whose coefficients of odd degree below $`2k` vanish (Wendland, Theorem 9.12).
+* {forward}`TauCeti.contDiff_wendland_norm`: $`x \mapsto \varphi_{d,k}(\|x\|)` is $`C^{2k}` on every
+  real inner product space.
+* {forward}`TauCeti.contDiff_wendland`: $`r \mapsto \varphi_{d,k}(|r|)` is $`C^{2k}` on
+  $`\mathbb{R}`, and $`x \mapsto \varphi_{d,k}(\|x\|)` is $`C^{2k}` on every $`\mathbb{R}^m`
+  (Wendland, Theorem 9.13 and Lemma 9.8).
 
-The order `2k` cannot be raised in general: `φ_{1,0}(|r|) = (1 - |r|)₊` is not differentiable at
-`0`.
+The order $`2k` cannot be raised in general: $`\varphi_{1,0}(|r|) = (1 - |r|)_+` is not
+differentiable at $`0`.
 
 ## References
 
-* H. Wendland, *Scattered Data Approximation*, Cambridge University Press, 2005, Lemma 9.8, p. 124,
+* H. Wendland, _Scattered Data Approximation_, Cambridge University Press, 2005, Lemma 9.8, p. 124,
   and Theorems 9.12-9.13, p. 128.
 -/
 
@@ -61,14 +70,15 @@ namespace TauCeti
 
 /-! ### The truncated power -/
 
-/-- The derivative of the truncated power: for `ℓ ≠ 1`, `(1 - r)₊^ℓ` has derivative
-`-ℓ (1 - r)₊^{ℓ-1}` at every real `r`. For `ℓ = 1` it is not differentiable at `1`. -/
+/-- The derivative of the truncated power: for $`\mathcal{l} \ne 1`, $`(1 - r)_+^{\mathcal{l}}` has
+derivative $`-\mathcal{l} (1 - r)_+^{\mathcal{l}-1}` at every real {lean}`r`. For $`\mathcal{l} = 1`
+it is not differentiable at $`1`. -/
 theorem hasDerivAt_wendlandTruncatedPower {ℓ : ℕ} (hℓ : ℓ ≠ 1) (r : ℝ) :
     HasDerivAt (wendlandTruncatedPower ℓ) (-(ℓ * wendlandTruncatedPower (ℓ - 1) r)) r := by
   rw [funext (wendlandTruncatedPower_def ℓ), wendlandTruncatedPower_def]
   simpa only [id_eq, mul_neg_one] using ((hasDerivAt_id r).const_sub 1).max_zero_pow hℓ
 
-/-- The truncated power `(1 - r)₊^{n+1}` is `Cⁿ` on `ℝ`. -/
+/-- The truncated power $`(1 - r)_+^{n+1}` is $`C^n` on $`\mathbb{R}`. -/
 theorem contDiff_wendlandTruncatedPower (n : ℕ) :
     ContDiff ℝ n (wendlandTruncatedPower (n + 1)) := by
   induction n with
@@ -84,9 +94,10 @@ theorem contDiff_wendlandTruncatedPower (n : ℕ) :
 
 /-! ### Wendland's operator on smooth profiles -/
 
-/-- **The derivative of Wendland's operator.** For continuous `φ` with `t ↦ t φ(t)` integrable on
-`(0, ∞)`, `TauCeti.radialIntegral φ`, `r ↦ ∫_r^∞ t φ(t) dt`, has derivative `-r φ(r)` at every
-real `r`. -/
+/-- *The derivative of Wendland's operator.* For continuous {lean}`φ` with $`t \mapsto t \varphi(t)`
+integrable on $`(0, \infty)`, {lean}`TauCeti.radialIntegral φ`,
+$`r \mapsto \int_r^{\infty} t \varphi(t) dt`, has derivative $`-r \varphi(r)` at every real
+{lean}`r`. -/
 theorem hasDerivAt_radialIntegral {φ : ℝ → ℝ} (hφ : Continuous φ)
     (hint : IntegrableOn (fun t ↦ t * φ t) (Ioi 0)) (r : ℝ) :
     HasDerivAt (radialIntegral φ) (-(r * φ r)) r := by
@@ -102,9 +113,10 @@ theorem hasDerivAt_radialIntegral {φ : ℝ → ℝ} (hφ : Continuous φ)
 
 end TauCeti
 
-/-- **Wendland's operator raises smoothness by one.** If `φ` is `Cⁿ` on `ℝ`, then
-`TauCeti.radialIntegral φ`, `r ↦ ∫_r^∞ t φ(t) dt`, is `C^{n+1}`: its derivative is `-r φ(r)`
-when `t ↦ t φ(t)` is integrable on `(0, ∞)`, and otherwise it is the junk value `0` everywhere. -/
+/-- *Wendland's operator raises smoothness by one.* If {lean}`φ` is $`C^n` on $`\mathbb{R}`, then
+{lean}`TauCeti.radialIntegral φ`, $`r \mapsto \int_r^{\infty} t \varphi(t) dt`, is $`C^{n+1}`: its
+derivative is $`-r \varphi(r)` when $`t \mapsto t \varphi(t)` is integrable on $`(0, \infty)`, and
+otherwise it is the junk value $`0` everywhere. -/
 theorem ContDiff.radialIntegral {φ : ℝ → ℝ} {n : ℕ∞} (hφ : ContDiff ℝ n φ) :
     ContDiff ℝ (n + 1) (TauCeti.radialIntegral φ) := by
   have hg : Continuous fun t ↦ t * φ t := continuous_id.mul hφ.continuous
@@ -128,8 +140,8 @@ namespace TauCeti
 
 /-! ### Wendland's functions -/
 
-/-- The iterates of Wendland's operator on a truncated power: `I^k (1 - r)₊^{n+1}` is `C^{n+k}`
-on `ℝ`. -/
+/-- The iterates of Wendland's operator on a truncated power: $`I^k (1 - r)_+^{n+1}` is $`C^{n+k}`
+on $`\mathbb{R}`. -/
 theorem contDiff_iterate_radialIntegral_wendlandTruncatedPower (n k : ℕ) :
     ContDiff ℝ (n + k : ℕ) (radialIntegral^[k] (wendlandTruncatedPower (n + 1))) := by
   induction k with
@@ -138,9 +150,9 @@ theorem contDiff_iterate_radialIntegral_wendlandTruncatedPower (n k : ℕ) :
     rw [Function.iterate_succ_apply', ← add_assoc]
     exact_mod_cast ih.radialIntegral
 
-/-- **The odd coefficients of `φ_{d,k}` vanish below `2k`** (Wendland, Theorem 9.12). On `[0, 1]`
-the function `φ_{d,k}` agrees with a polynomial whose coefficients of odd degree below `2k`
-vanish. -/
+/-- *The odd coefficients of $`\varphi_{d,k}` vanish below $`2k`* (Wendland, Theorem 9.12). On
+$`[0, 1]` the function $`\varphi_{d,k}` agrees with a polynomial whose coefficients of odd degree
+below $`2k` vanish. -/
 theorem exists_eqOn_wendland_coeff_odd (d k : ℕ) :
     ∃ q : ℝ[X], EqOn (wendland d k) q.eval (Icc 0 1) ∧ ∀ j, Odd j → j < 2 * k → q.coeff j = 0 := by
   suffices ∀ i, ∃ q : ℝ[X], EqOn (radialIntegral^[i] (wendlandTruncatedPower (d / 2 + k + 1)))
@@ -173,8 +185,8 @@ theorem exists_eqOn_wendland_coeff_odd (d k : ℕ) :
         rw [coeff_X_mul, hodd m hm (by omega)] at h
         exact (mul_eq_zero.1 h).resolve_right (by positivity)
 
-/-- **Wendland's functions are `C^{2k}` as radial functions.** On every real inner product space
-`E`, the radial function `x ↦ φ_{d,k}(‖x‖)` is `C^{2k}`. -/
+/-- *Wendland's functions are $`C^{2k}` as radial functions.* On every real inner product space
+{lean}`E`, the radial function $`x \mapsto \varphi_{d,k}(\|x\|)` is $`C^{2k}`. -/
 theorem contDiff_wendland_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (d k : ℕ) : ContDiff ℝ (2 * k) fun x : E ↦ wendland d k ‖x‖ := by
   obtain ⟨q, hq, hodd⟩ := exists_eqOn_wendland_coeff_odd d k
@@ -192,9 +204,9 @@ theorem contDiff_wendland_norm {E : Type*} [NormedAddCommGroup E] [InnerProductS
     exact hq ⟨norm_nonneg y, (mem_ball_zero_iff.1 hy).le⟩
   · exact hφ.contDiffAt.comp x (contDiffAt_norm ℝ hx)
 
-/-- **Smoothness of Wendland's functions** (Wendland, Theorem 9.13 and Lemma 9.8). The even
-extension `r ↦ φ_{d,k}(|r|)` is `C^{2k}` on `ℝ`, and the radial function `x ↦ φ_{d,k}(‖x‖)` is
-`C^{2k}` on every `ℝᵐ`. -/
+/-- *Smoothness of Wendland's functions* (Wendland, Theorem 9.13 and Lemma 9.8). The even extension
+$`r \mapsto \varphi_{d,k}(|r|)` is $`C^{2k}` on $`\mathbb{R}`, and the radial function
+$`x \mapsto \varphi_{d,k}(\|x\|)` is $`C^{2k}` on every $`\mathbb{R}^m`. -/
 theorem contDiff_wendland (d k : ℕ) :
     ContDiff ℝ (2 * k) (fun r : ℝ ↦ wendland d k |r|) ∧
       ∀ m : ℕ, ContDiff ℝ (2 * k) (fun x : EuclideanSpace ℝ (Fin m) ↦ wendland d k ‖x‖) := by

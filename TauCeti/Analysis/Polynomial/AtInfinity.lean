@@ -15,58 +15,66 @@ import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Polynomial.L1Norm
 import TauCeti.MeasureTheory.Integral.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex polynomials at infinity
 
-A monic complex polynomial `P` of degree `m` satisfies `P z / z ^ m → 1` as `z → ∞` in the
-cocompact filter of `ℂ`, which is uniform in the argument of `z`. For every complex polynomial,
-`‖P'‖² / (1 + ‖P‖²)²` is integrable and square integrable on the plane, and when `P` is
-nonconstant `(1 + ‖P‖²)⁻¹` is square integrable: the first function and the square of the second
-decay like `‖z‖ ^ (-4)` or faster at infinity, while `(1 + ‖P‖²)⁻¹` itself decays only like
-`‖z‖ ^ (-2)` when `P` has degree one. These functions are the density of the pullback of the
-Fubini–Study area form by `P` and the defect of the squared modulus `‖P‖² / (1 + ‖P‖²)` from `1`.
+A monic complex polynomial $`P` of degree $`m` satisfies $`P z / z^m \to 1` as $`z \to \infty` in
+the cocompact filter of $`\mathbb{C}`, which is uniform in the argument of $`z`. For every complex
+polynomial, $`\|P'\|^2 / (1 + \|P\|^2)^2` is integrable and square integrable on the plane, and when
+$`P` is nonconstant $`(1 + \|P\|^2)^{-1}` is square integrable: the first function and the square of
+the second decay like $`\|z\|^{-4}` or faster at infinity, while $`(1 + \|P\|^2)^{-1}` itself decays
+only like $`\|z\|^{-2}` when $`P` has degree one. These functions are the density of the pullback of
+the Fubini–Study area form by $`P` and the defect of the squared modulus $`\|P\|^2 / (1 + \|P\|^2)`
+from $`1`.
 
-The polynomial input is Mathlib's `Polynomial.isEquivalent_cobounded_leading_monomial`.
+The polynomial input is Mathlib's {name}`Polynomial.isEquivalent_cobounded_leading_monomial`.
 
 ## Main results
 
-* `Polynomial.Monic.tendsto_eval_div_pow_natDegree_cocompact`: `P z / z ^ m → 1`.
-* `Polynomial.integrable_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq`:
-  `‖P'‖² / (1 + ‖P‖²)²` is integrable.
-* `Polynomial.memLp_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq`: it is also square
+* {forward}`Polynomial.Monic.tendsto_eval_div_pow_natDegree_cocompact`: $`P z / z^m \to 1`.
+* {forward}`Polynomial.integrable_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq`:
+  $`\|P'\|^2 / (1 + \|P\|^2)^2` is integrable.
+* {forward}`Polynomial.memLp_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq`: it is also square
   integrable.
-* `Polynomial.tendsto_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_cocompact`: it tends to
-  zero at infinity.
-* `Polynomial.exists_forall_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_le`: it is bounded.
-* `Polynomial.memLp_inv_one_add_norm_eval_sq`: `(1 + ‖P‖²)⁻¹` is square integrable when `P` is
-  nonconstant.
-* `Polynomial.exists_forall_le_norm_eval`: a nonconstant polynomial has modulus at least `c`
-  outside a closed ball, for every `c`.
-* `Polynomial.isBigO_cobounded_eval_norm_pow_of_natDegree_le`: a polynomial of degree at most `n`
-  is `O(‖z‖ ^ n)` at infinity.
-* `Polynomial.exists_norm_eval_le_mul_one_add_norm_eval`: a polynomial of degree at most that of
-  `Q` is bounded by a multiple of `1 + ‖Q‖` everywhere.
-* `Polynomial.exists_tendsto_eventually_forall_norm_eval_le`: polynomials of degree at most
-  `n ≤ deg Q` whose coefficients tend to zero are bounded by `δ (1 + ‖Q‖)` everywhere, with
-  `δ → 0`.
-* `Polynomial.exists_tendsto_eventually_abs_norm_eval_sub_le`: if the coefficients of `P i`
-  converge to those of `Q`, with eventual degree bounds for both values and derivatives, then
-  `|‖P i‖ - ‖Q‖| ≤ δ (1 + ‖Q‖)` and `|‖P i'‖ - ‖Q'‖| ≤ δ (1 + ‖Q'‖)` everywhere, with `δ → 0`.
-* `Polynomial.exists_tendsto_eventually_norm_eval_sub_le`: if the coefficients of `P i` converge
-  to those of `Q`, with eventually `deg P i ≤ deg Q`, then `‖P i - Q‖ ≤ δ (1 + ‖Q‖)` and
-  `‖P i' - Q'‖ ≤ δ (1 + ‖Q‖)` everywhere, with `δ → 0`.
+* {forward}`Polynomial.tendsto_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_cocompact`: it
+  tends to zero at infinity.
+* {forward}`Polynomial.exists_forall_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_le`: it is
+  bounded.
+* {forward}`Polynomial.memLp_inv_one_add_norm_eval_sq`: $`(1 + \|P\|^2)^{-1}` is square integrable
+  when $`P` is nonconstant.
+* {forward}`Polynomial.exists_forall_le_norm_eval`: a nonconstant polynomial has modulus at least
+  $`c` outside a closed ball, for every $`c`.
+* {forward}`Polynomial.isBigO_cobounded_eval_norm_pow_of_natDegree_le`: a polynomial of degree at
+  most $`n` is $`O(\|z\|^n)` at infinity.
+* {forward}`Polynomial.exists_norm_eval_le_mul_one_add_norm_eval`: a polynomial of degree at most
+  that of $`Q` is bounded by a multiple of $`1 + \|Q\|` everywhere.
+* {forward}`Polynomial.exists_tendsto_eventually_forall_norm_eval_le`: polynomials of degree at most
+  $`n \le \deg Q` whose coefficients tend to zero are bounded by $`\delta (1 + \|Q\|)` everywhere,
+  with $`\delta \to 0`.
+* {forward}`Polynomial.exists_tendsto_eventually_abs_norm_eval_sub_le`: if the coefficients of
+  $`P i` converge to those of $`Q`, with eventual degree bounds for both values and derivatives,
+  then $`|\|P i\| - \|Q\|| \le \delta (1 + \|Q\|)` and
+  $`|\|P i'\| - \|Q'\|| \le \delta (1 + \|Q'\|)` everywhere, with $`\delta \to 0`.
+* {forward}`Polynomial.exists_tendsto_eventually_norm_eval_sub_le`: if the coefficients of $`P i`
+  converge to those of $`Q`, with eventually $`\deg P i \le \deg Q`, then
+  $`\|P i - Q\| \le \delta (1 + \|Q\|)` and $`\|P i' - Q'\| \le \delta (1 + \|Q\|)` everywhere, with
+  $`\delta \to 0`.
 
-These six hold over normed rings `R` with multiplicative norm, including the zero ring.
+These six hold over normed rings $`R` with multiplicative norm, including the zero ring.
 The absolute norm comparison uses an explicit degree bound on the derivatives; over
 characteristic zero this follows from the degree bound on the original polynomials.
 None of these six requires properness.
 
-For complex polynomials, `Polynomial.exists_norm_eval_le_mul_three_add_abs_im_rpow` bounds `P` on
-a vertical strip `|Re s| ≤ B` by `K (3 + |Im s|) ^ (deg P)`, and
-`Polynomial.exists_pos_le_norm_eval_of_le_abs_im` bounds a nonzero `P` below by a positive
-constant at every height `|Im s| ≥ T₀` above all its roots; such heights exist by
-`Polynomial.exists_abs_im_lt_of_mem_roots`.
+For complex polynomials, {forward}`Polynomial.exists_norm_eval_le_mul_three_add_abs_im_rpow` bounds
+$`P` on a vertical strip $`|\operatorname{Re} s| \le B` by
+$`K (3 + |\operatorname{Im} s|)^{\deg P}`, and
+{forward}`Polynomial.exists_pos_le_norm_eval_of_le_abs_im` bounds a nonzero $`P` below by a positive
+constant at every height $`|\operatorname{Im} s| \ge T_0` above all its roots; such heights exist by
+{forward}`Polynomial.exists_abs_im_lt_of_mem_roots`.
 -/
 
 public section
@@ -77,8 +85,8 @@ open Asymptotics Filter MeasureTheory Topology
 
 variable {P : Polynomial ℂ}
 
-/-- A monic complex polynomial of degree `m` is asymptotic to `z ^ m` at infinity:
-`P z / z ^ m → 1` in the cocompact filter. -/
+/-- A monic complex polynomial of degree $`m` is asymptotic to $`z^m` at infinity:
+$`P z / z^m \to 1` in the cocompact filter. -/
 theorem Monic.tendsto_eval_div_pow_natDegree_cocompact (hP : P.Monic) :
     Tendsto (fun z ↦ P.eval z / z ^ P.natDegree) (cocompact ℂ) (𝓝 1) := by
   have hz : ∀ᶠ z : ℂ in cocompact ℂ, z ≠ 0 :=
@@ -178,10 +186,10 @@ private theorem integrable_of_eventually_mul_one_add_norm_pow_four_le {f : ℂ �
     le_div_iff₀ (by positivity)]
   exact hz
 
-/-- **Rational functions of `1 + ‖P‖²` are square integrable.** Let `P`, `A`, `B` be complex
-polynomials and `n : ℕ` with `deg A + deg B + 2 ≤ 2 (deg P) n`. Then
-`‖A z‖ ‖B z‖ / (1 + ‖P z‖²) ^ n` is square integrable on the plane: it decays like
-`‖z‖ ^ (-2)` or faster at infinity. -/
+/-- *Rational functions of $`1 + \|P\|^2` are square integrable.* Let {lean}`P`, {lean}`A`,
+{lean}`B` be complex polynomials and $`n : \mathbb{N}` with $`\deg A + \deg B + 2 \le 2 (\deg P) n`.
+Then $`\|A z\| \|B z\| / (1 + \|P z\|^2)^n` is square integrable on the plane: it decays like
+$`\|z\|^{-2}` or faster at infinity. -/
 theorem memLp_norm_eval_mul_norm_eval_div_one_add_norm_eval_sq_pow {n : ℕ} {A B : Polynomial ℂ}
     (h : A.natDegree + B.natDegree + 2 ≤ 2 * P.natDegree * n) :
     MemLp (fun z ↦ ‖A.eval z‖ * ‖B.eval z‖ / (1 + ‖P.eval z‖ ^ 2) ^ n) 2 := by
@@ -212,16 +220,17 @@ private theorem continuous_norm_derivative_eval_sq_div (P : Polynomial ℂ) :
   (P.derivative.continuous.norm.pow 2).div
     ((continuous_const.add (P.continuous.norm.pow 2)).pow 2) fun z ↦ by positivity
 
-/-- For every complex polynomial `P`, the function `‖P'‖² / (1 + ‖P‖²)²`, the density of the
-pullback by `P` of the Fubini–Study area form up to a constant, is integrable on the plane. -/
+/-- For every complex polynomial {lean}`P`, the function $`\|P'\|^2 / (1 + \|P\|^2)^2`, the density
+of the pullback by {lean}`P` of the Fubini–Study area form up to a constant, is integrable on the
+plane. -/
 theorem integrable_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq (P : Polynomial ℂ) :
     Integrable fun z ↦ ‖P.derivative.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2 := by
   obtain ⟨K, hb⟩ := exists_eventually_norm_derivative_sq_div_le P
   exact integrable_of_eventually_mul_one_add_norm_pow_four_le
     (continuous_norm_derivative_eval_sq_div P) (fun z ↦ by positivity) hb
 
-/-- For every complex polynomial `P`, the function `‖P'‖² / (1 + ‖P‖²)²` tends to zero at
-infinity. -/
+/-- For every complex polynomial {lean}`P`, the function $`\|P'\|^2 / (1 + \|P\|^2)^2` tends to zero
+at infinity. -/
 theorem tendsto_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_cocompact (P : Polynomial ℂ) :
     Tendsto (fun z ↦ ‖P.derivative.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2) (cocompact ℂ)
       (𝓝 0) := by
@@ -235,8 +244,8 @@ theorem tendsto_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_cocompact (P
   filter_upwards [hb] with z hz
   rwa [le_div_iff₀ (by positivity)]
 
-/-- For every complex polynomial `P`, the function `‖P'‖² / (1 + ‖P‖²)²` is bounded on the
-plane. -/
+/-- For every complex polynomial {lean}`P`, the function $`\|P'\|^2 / (1 + \|P\|^2)^2` is bounded on
+the plane. -/
 theorem exists_forall_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_le (P : Polynomial ℂ) :
     ∃ C : ℝ, ∀ z, ‖P.derivative.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2 ≤ C := by
   obtain ⟨K, hK, hKc⟩ := mem_cocompact.1
@@ -249,8 +258,8 @@ theorem exists_forall_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_le (P 
   · exact (le_abs_self _).trans ((Real.norm_eq_abs _ ▸ hC z hz).trans (le_max_left _ _))
   · exact (hKc hz).trans (le_max_right _ _)
 
-/-- For every complex polynomial `P`, the function `‖P'‖² / (1 + ‖P‖²)²` is square integrable on
-the plane. -/
+/-- For every complex polynomial {lean}`P`, the function $`\|P'\|^2 / (1 + \|P\|^2)^2` is square
+integrable on the plane. -/
 theorem memLp_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq (P : Polynomial ℂ) :
     MemLp (fun z ↦ ‖P.derivative.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2) 2 := by
   rcases Nat.eq_zero_or_pos P.natDegree with h0 | hm
@@ -259,8 +268,8 @@ theorem memLp_norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq (P : Polynomia
   simpa only [← sq] using memLp_norm_eval_mul_norm_eval_div_one_add_norm_eval_sq_pow (P := P)
     (n := 2) (A := P.derivative) (B := P.derivative) (by omega)
 
-/-- For a complex polynomial `P` of degree `m ≥ 1`, the function `(1 + ‖P‖²)⁻¹` is square
-integrable on the plane. -/
+/-- For a complex polynomial {lean}`P` of degree $`m \ge 1`, the function $`(1 + \|P\|^2)^{-1}` is
+square integrable on the plane. -/
 theorem memLp_inv_one_add_norm_eval_sq (hm : 0 < P.natDegree) :
     MemLp (fun z ↦ (1 + ‖P.eval z‖ ^ 2)⁻¹) 2 := by
   simpa using memLp_norm_eval_mul_norm_eval_div_one_add_norm_eval_sq_pow (P := P) (n := 1)
@@ -270,7 +279,7 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] [NormMulClass R]
 
-/-- A nonconstant polynomial has modulus at least `c` outside a closed ball. -/
+/-- A nonconstant polynomial has modulus at least {lean}`c` outside a closed ball. -/
 theorem exists_forall_le_norm_eval {P : Polynomial R} (hP : 0 < P.natDegree) (c : ℝ) :
     ∃ r : ℝ, ∀ z ∉ Metric.closedBall (0 : R) r, c ≤ ‖P.eval z‖ := by
   obtain ⟨r, -, hr⟩ := (Metric.hasBasis_cobounded_compl_closedBall (0 : R)).eventually_iff.mp
@@ -278,7 +287,7 @@ theorem exists_forall_le_norm_eval {P : Polynomial R} (hP : 0 < P.natDegree) (c 
       tendsto_norm_cobounded_atTop).eventually_ge_atTop c)
   exact ⟨r, hr⟩
 
-/-- A polynomial of degree at most `n` is `O(‖z‖ ^ n)` at infinity. -/
+/-- A polynomial of degree at most {lean}`n` is $`O(\|z\|^n)` at infinity. -/
 theorem isBigO_cobounded_eval_norm_pow_of_natDegree_le {Q : Polynomial R} {n : ℕ}
     (hQ : Q.natDegree ≤ n) : Q.eval =O[Bornology.cobounded R] fun z ↦ ‖z‖ ^ n := by
   rcases subsingleton_or_nontrivial R with _ | _
@@ -287,8 +296,8 @@ theorem isBigO_cobounded_eval_norm_pow_of_natDegree_le {Q : Polynomial R} {n : �
   simpa only [norm_pow] using
     ((isBigO_cobounded_pow_natDegree Q).trans (isBigO_pow_pow_cobounded_of_le hQ)).norm_right
 
-/-- A polynomial `A` of degree at most that of `Q` is bounded by a multiple of `1 + ‖Q‖`
-everywhere. -/
+/-- A polynomial {lean}`A` of degree at most that of {lean}`Q` is bounded by a multiple of
+$`1 + \|Q\|` everywhere. -/
 theorem exists_norm_eval_le_mul_one_add_norm_eval {A Q : Polynomial R}
     (h : A.degree ≤ Q.degree) : ∃ C : ℝ, 0 ≤ C ∧ ∀ z, ‖A.eval z‖ ≤ C * (1 + ‖Q.eval z‖) := by
   rcases subsingleton_or_nontrivial R with _ | _
@@ -317,9 +326,9 @@ theorem exists_norm_eval_le_mul_one_add_norm_eval {A Q : Polynomial R}
       _ ≤ max c B * (1 + ‖Q.eval z‖) :=
         mul_le_mul (le_max_left _ _) (by linarith) hQ (by positivity)
 
-/-- If the polynomials `A i` eventually have degree at most `n`, where `n` is at most the degree
-of `Q`, and their coefficients tend to zero, then `‖A i‖ ≤ δ i (1 + ‖Q‖)` everywhere for some
-nonnegative `δ i → 0`. -/
+/-- If the polynomials $`A i` eventually have degree at most {lean}`n`, where {lean}`n` is at most
+the degree of {lean}`Q`, and their coefficients tend to zero, then
+$`\|A i\| \le \delta i (1 + \|Q\|)` everywhere for some nonnegative $`\delta i \to 0`. -/
 theorem exists_tendsto_eventually_forall_norm_eval_le {ι : Type*} {l : Filter ι}
     {A : ι → Polynomial R} {Q : Polynomial R} {n : ℕ} (hn : (n : WithBot ℕ) ≤ Q.degree)
     (hA : ∀ᶠ i in l, (A i).natDegree ≤ n) (hc : ∀ k, Tendsto (fun i ↦ (A i).coeff k) l (𝓝 0)) :
@@ -348,9 +357,9 @@ theorem exists_tendsto_eventually_forall_norm_eval_le {ι : Type*} {l : Filter �
     refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
     simpa [mul_comm, eval_X_pow] using hC k z
 
-/-- If the coefficients of the polynomials `P i` converge to those of `Q`, and eventually
-`deg P i ≤ deg Q`, then for some nonnegative `δ i → 0`, eventually `‖P i - Q‖ ≤ δ i (1 + ‖Q‖)`
-and `‖P i' - Q'‖ ≤ δ i (1 + ‖Q‖)` everywhere. -/
+/-- If the coefficients of the polynomials $`P i` converge to those of {lean}`Q`, and eventually
+$`\deg P i \le \deg Q`, then for some nonnegative $`\delta i \to 0`, eventually
+$`\|P i - Q\| \le \delta i (1 + \|Q\|)` and $`\|P i' - Q'\| \le \delta i (1 + \|Q\|)` everywhere. -/
 theorem exists_tendsto_eventually_norm_eval_sub_le {ι : Type*} {l : Filter ι}
     {P : ι → Polynomial R} {Q : Polynomial R} (hdeg : ∀ᶠ i in l, (P i).natDegree ≤ Q.natDegree)
     (hcoeff : ∀ k, Tendsto (fun i ↦ (P i).coeff k) l (𝓝 (Q.coeff k))) :
@@ -399,10 +408,10 @@ theorem exists_tendsto_eventually_norm_eval_sub_le {ι : Type*} {l : Filter ι}
   rw [derivative_sub, eval_sub] at e₂
   constructor <;> linarith
 
-/-- If the coefficients of `P i` converge to those of `Q`, and both the polynomials and their
-derivatives eventually have natural degree at most those of `Q` and its derivative respectively,
-then for some nonnegative `δ i → 0`, their absolute norm differences are bounded everywhere by
-`δ i (1 + ‖Q‖)` and `δ i (1 + ‖Q'‖)` respectively. -/
+/-- If the coefficients of $`P i` converge to those of {lean}`Q`, and both the polynomials and their
+derivatives eventually have natural degree at most those of {lean}`Q` and its derivative
+respectively, then for some nonnegative $`\delta i \to 0`, their absolute norm differences are
+bounded everywhere by $`\delta i (1 + \|Q\|)` and $`\delta i (1 + \|Q'\|)` respectively. -/
 theorem exists_tendsto_eventually_abs_norm_eval_sub_le {ι : Type*} {l : Filter ι}
     {P : ι → Polynomial R} {Q : Polynomial R}
     (hdeg : ∀ᶠ i in l, (P i).natDegree ≤ Q.natDegree)
@@ -426,8 +435,8 @@ theorem exists_tendsto_eventually_abs_norm_eval_sub_le {ι : Type*} {l : Filter 
 
 end NormedRing
 
-/-- On a vertical strip `|Re s| ≤ B`, a complex polynomial of degree `m` is at most
-`K (3 + |Im s|) ^ m` for some `K > 0`. -/
+/-- On a vertical strip $`|\operatorname{Re} s| \le B`, a complex polynomial of degree $`m` is at
+most $`K (3 + |\operatorname{Im} s|)^m` for some $`K > 0`. -/
 theorem exists_norm_eval_le_mul_three_add_abs_im_rpow (P : Polynomial ℂ) (B : ℝ) :
     ∃ K, 0 < K ∧ ∀ s : ℂ, |s.re| ≤ B →
       ‖P.eval s‖ ≤ K * (3 + |s.im|) ^ (P.natDegree : ℝ) := by
@@ -446,7 +455,7 @@ theorem exists_norm_eval_le_mul_three_add_abs_im_rpow (P : Polynomial ℂ) (B : 
     _ = (K + 1) * (1 + (|B| + 1) ^ P.natDegree) * (3 + |s.im|) ^ P.natDegree := by
         rw [mul_pow]; ring
 
-/-- The roots of a complex polynomial have bounded imaginary parts: some height `T₀ ≥ 0` lies
+/-- The roots of a complex polynomial have bounded imaginary parts: some height $`T_0 \ge 0` lies
 strictly above all of them. -/
 theorem exists_abs_im_lt_of_mem_roots (P : Polynomial ℂ) :
     ∃ T₀ ≥ 0, ∀ r ∈ P.roots, |r.im| < T₀ := by
@@ -459,8 +468,9 @@ theorem exists_abs_im_lt_of_mem_roots (P : Polynomial ℂ) :
   linarith
 
 /-- A nonzero complex polynomial is bounded below by a positive constant at every height
-`|Im s| ≥ T₀` above all its roots: `‖P(s)‖ = ‖lc P‖ ∏ ‖s - r‖` over the roots `r`, and each factor
-is at least `T₀ - |Im r| > 0`. -/
+$`|\operatorname{Im} s| \ge T_0` above all its roots:
+$`\|P(s)\| = \|\operatorname{lc} P\| \prod \|s - r\|` over the roots $`r`, and each factor is at
+least $`T_0 - |\operatorname{Im} r| > 0`. -/
 theorem exists_pos_le_norm_eval_of_le_abs_im {P : Polynomial ℂ} (hP : P ≠ 0) {T₀ : ℝ}
     (hT₀ : ∀ r ∈ P.roots, |r.im| < T₀) :
     ∃ κ > 0, ∀ s : ℂ, T₀ ≤ |s.im| → κ ≤ ‖P.eval s‖ := by
