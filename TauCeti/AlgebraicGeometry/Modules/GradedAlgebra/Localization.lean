@@ -12,39 +12,48 @@ public import TauCeti.AlgebraicGeometry.Modules.Localization
 public import TauCeti.RingTheory.GradedAlgebra.Coarsen
 public import TauCeti.RingTheory.GradedAlgebra.Localization.Away
 import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded rings of sections over basic opens
 
-Let `A = ⨁ₙ Aₙ` be a graded algebra on a scheme `X` whose homogeneous components are
-quasicoherent, let `U` be an affine open of `X` and `f ∈ Γ(X, U)`. Restriction of sections
-identifies the graded ring `⨁ n, Γ(Aₙ, X.basicOpen f)` with the localization of the graded ring
-`⨁ n, Γ(Aₙ, U)` away from `f`, placed in degree zero. In each degree this is the localization of
-the sections of a quasicoherent module (`Scheme.Modules.isLocalizedModule_basicOpenRestrict`), and
-localization of modules commutes with direct sums.
+Let $`A = \bigoplus_n A_n` be a graded algebra on a scheme $`X` whose homogeneous components are
+quasicoherent, let $`U` be an affine open of $`X` and $`f \in \Gamma(X, U)`. Restriction of sections
+identifies the graded ring $`\bigoplus n, \Gamma(A_n, \operatorname{basicOpen}_X(f))` with the
+localization of the graded ring $`\bigoplus n, \Gamma(A_n, U)` away from $`f`, placed in degree
+zero. In each degree this is the localization of the sections of a quasicoherent module
+({name (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict)}`Scheme.Modules.isLocalizedModule_basicOpenRestrict`),
+and localization of modules commutes with direct sums.
 
-This is the compatibility of the affine graded charts of `A` with passage to basic opens: it is
-what identifies the spectrum, or the `Proj`, of the graded ring over `X.basicOpen f` with the
-corresponding open subscheme of the construction over `U`, as needed to glue affine-local
-constructions with graded algebras. It is the graded counterpart of
-`CategoryTheory.CommMon.isLocalization_basicOpen` for commutative `𝒪_X`-algebras.
+This is the compatibility of the affine graded charts of $`A` with passage to basic opens: it is
+what identifies the spectrum, or the $`\operatorname{Proj}`, of the graded ring over
+$`\operatorname{basicOpen}_X(f)` with the corresponding open subscheme of the construction over
+$`U`, as needed to glue affine-local constructions with graded algebras. It is the graded
+counterpart of
+{name (scope := "TauCeti.AlgebraicGeometry.RelativeSpec.Basic")}`CategoryTheory.CommMon.isLocalization_basicOpen`
+for commutative $`\mathcal{O}_X`-algebras.
 
 ## Main statements
 
-* `CategoryTheory.CommMon.isLocalization_gradedSections_basicOpen`: the restriction
-  `⨁ n, Γ(Aₙ, U) → ⨁ n, Γ(Aₙ, X.basicOpen f)` is a localization away from `f`.
-* `CategoryTheory.CommMon.isBaseChange_restrictGradedSections`: the same restriction exhibits
-  `⨁ n, Γ(Aₙ, X.basicOpen f)` as the base change of `⨁ n, Γ(Aₙ, U)` along
-  `Γ(X, U) → Γ(X, X.basicOpen f)`, for the algebra structure
-  `CategoryTheory.CommMon.algebraGradedSectionsBasicOpen`.
-* `CategoryTheory.CommMon.coequifibered_toGradedSectionsPresheaf`: on the affine opens of `X`, the
-  presheaf of graded rings of sections is coequifibered over the structure presheaf.
-* `CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv`: the resulting ring isomorphism from
-  `Localization.Away f` of `⨁ n, Γ(Aₙ, U)` onto `⨁ n, Γ(Aₙ, X.basicOpen f)`, and
-  `CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv_mem_iff`: it carries the grading
-  `TauCeti.GradedAlgebra.awayGrading` of the localization, in each degree `n`, onto the summand
-  `Γ(Aₙ, X.basicOpen f)`. So the graded rings of sections over basic opens are the localizations
-  of graded rings with their localization gradings, in all degrees and not only in degree zero.
+* {forward}`CategoryTheory.CommMon.isLocalization_gradedSections_basicOpen`: the restriction
+  $`\bigoplus n, \Gamma(A_n, U) \to \bigoplus n, \Gamma(A_n, \operatorname{basicOpen}_X(f))` is a
+  localization away from $`f`.
+* {forward}`CategoryTheory.CommMon.isBaseChange_restrictGradedSections`: the same restriction
+  exhibits $`\bigoplus n, \Gamma(A_n, \operatorname{basicOpen}_X(f))` as the base change of
+  $`\bigoplus n, \Gamma(A_n, U)` along $`\Gamma(X, U) \to \Gamma(X, \operatorname{basicOpen}_X(f))`,
+  for the algebra structure {forward}`CategoryTheory.CommMon.algebraGradedSectionsBasicOpen`.
+* {forward}`CategoryTheory.CommMon.coequifibered_toGradedSectionsPresheaf`: on the affine opens of
+  $`X`, the presheaf of graded rings of sections is coequifibered over the structure presheaf.
+* {forward}`CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv`: the resulting ring isomorphism
+  from {name}`Localization.Away` $`f` of $`\bigoplus n, \Gamma(A_n, U)` onto
+  $`\bigoplus n, \Gamma(A_n, \operatorname{basicOpen}_X(f))`, and
+  {forward}`CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv_mem_iff`: it carries the grading
+  {name}`TauCeti.GradedAlgebra.awayGrading` of the localization, in each degree $`n`, onto the
+  summand $`\Gamma(A_n, \operatorname{basicOpen}_X(f))`. So the graded rings of sections over basic
+  opens are the localizations of graded rings with their localization gradings, in all degrees and
+  not only in degree zero.
 -/
 
 public section
@@ -59,9 +68,10 @@ noncomputable section
 
 variable {X : Scheme.{u}} (A : CommMon (GradedObject ℕ X.Modules))
 
-/-- The `Γ(X, U)`-module structure on the graded sections over `X.basicOpen f`, assembled from the
-module structures `Scheme.Modules.moduleBasicOpen` of the homogeneous components, is
-multiplication by the restriction of the structure map `Γ(X, U) → ⨁ n, Γ(Aₙ, U)`. -/
+/-- The $`\Gamma(X, U)`-module structure on the graded sections over {lean}`X.basicOpen f`,
+assembled from the module structures {name}`Scheme.Modules.moduleBasicOpen` of the homogeneous
+components, is multiplication by the restriction of the structure map
+$`\Gamma(X, U) \to \bigoplus n, \Gamma(A_n, U)`. -/
 private lemma smul_gradedSections_basicOpen {U : X.Opens} (f r : Γ(X, U))
     (z : ⨁ n, Γ(A.X n, X.basicOpen f)) :
     r • z = A.restrictGradedSections (homOfLE (X.basicOpen_le f))
@@ -74,9 +84,10 @@ private lemma smul_gradedSections_basicOpen {U : X.Opens} (f r : Γ(X, U))
   -- restriction appearing on the right.
   exact (algebraMap_smul Γ(X, X.basicOpen f) r (z n)).symm
 
-/-- For a graded algebra `A` with quasicoherent homogeneous components, an affine open `U` and
-`f ∈ Γ(X, U)`, restriction exhibits the graded ring of sections `⨁ n, Γ(Aₙ, X.basicOpen f)` as the
-localization of `⨁ n, Γ(Aₙ, U)` away from the image of `f` in degree zero. -/
+/-- For a graded algebra {lean}`A` with quasicoherent homogeneous components, an affine open
+{lean}`U` and $`f \in \Gamma(X, U)`, restriction exhibits the graded ring of sections
+$`\bigoplus n, \Gamma(A_n, \operatorname{basicOpen}_X(f))` as the localization of
+$`\bigoplus n, \Gamma(A_n, U)` away from the image of {lean}`f` in degree zero. -/
 theorem _root_.CategoryTheory.CommMon.isLocalization_gradedSections_basicOpen
     [∀ n, (A.X n).IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) (f : Γ(X, U)) :
     letI := (A.restrictGradedSections (homOfLE (X.basicOpen_le f))).toAlgebra
@@ -112,8 +123,9 @@ section BaseChange
 
 variable {U : X.Opens} (f : Γ(X, U))
 
-/-- The `Γ(X, U)`-algebra structure on `⨁ n, Γ(Aₙ, D(f))` whose underlying module structure is the
-one by restriction of scalars along `Γ(X, U) → Γ(X, D(f))` (`Scheme.Modules.moduleBasicOpen`). -/
+/-- The $`\Gamma(X, U)`-algebra structure on $`\bigoplus n, \Gamma(A_n, D(f))` whose underlying
+module structure is the one by restriction of scalars along $`\Gamma(X, U) \to \Gamma(X, D(f))`
+({name}`Scheme.Modules.moduleBasicOpen`). -/
 abbrev _root_.CategoryTheory.CommMon.algebraGradedSectionsBasicOpen :
     Algebra Γ(X, U) (⨁ n, Γ(A.X n, X.basicOpen f)) :=
   Algebra.ofModule
@@ -122,7 +134,8 @@ abbrev _root_.CategoryTheory.CommMon.algebraGradedSectionsBasicOpen :
     (fun r x y ↦ by rw [← algebraMap_smul Γ(X, X.basicOpen f) r, ← algebraMap_smul
       Γ(X, X.basicOpen f) r, mul_smul_comm])
 
-/-- Restriction of sections from `U` to `D(f)` is a homomorphism of `Γ(X, U)`-algebras. -/
+/-- Restriction of sections from {lean}`U` to $`D(f)` is a homomorphism of $`\Gamma(X, U)`-algebras.
+-/
 theorem _root_.CategoryTheory.CommMon.restrictGradedSections_algebraMap_basicOpen (r : Γ(X, U)) :
     let := A.algebraGradedSectionsBasicOpen f
     A.restrictGradedSectionsGradedHom (homOfLE (X.basicOpen_le f))
@@ -133,8 +146,9 @@ theorem _root_.CategoryTheory.CommMon.restrictGradedSections_algebraMap_basicOpe
     Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]
   exact algebraMap_smul Γ(X, X.basicOpen f) r (1 : ⨁ n, Γ(A.X n, X.basicOpen f))
 
-/-- Over an affine open `U` and `f ∈ Γ(X, U)`, restriction of sections exhibits
-`⨁ n, Γ(Aₙ, D(f))` as the base change of `⨁ n, Γ(Aₙ, U)` along `Γ(X, U) → Γ(X, D(f))`. -/
+/-- Over an affine open {lean}`U` and $`f \in \Gamma(X, U)`, restriction of sections exhibits
+$`\bigoplus n, \Gamma(A_n, D(f))` as the base change of $`\bigoplus n, \Gamma(A_n, U)` along
+$`\Gamma(X, U) \to \Gamma(X, D(f))`. -/
 theorem _root_.CategoryTheory.CommMon.isBaseChange_restrictGradedSections
     [∀ n, (A.X n).IsQuasicoherent] (hU : IsAffineOpen U) :
     let := A.algebraGradedSectionsBasicOpen f
@@ -166,10 +180,10 @@ section AwayGrading
 
 variable [∀ n, (A.X n).IsQuasicoherent] {U : X.Opens}
 
-/-- The ring of sections `⨁ n, Γ(Aₙ, X.basicOpen f)` over a basic open of an affine open `U` is the
-localization of `⨁ n, Γ(Aₙ, U)` away from `f`, placed in degree zero, through the lift of the
-restriction of sections. Its gradings are compared in
-`CommMon.awayGradedSectionsBasicOpenEquiv_mem_iff`. -/
+/-- The ring of sections $`\bigoplus n, \Gamma(A_n, \operatorname{basicOpen}_X(f))` over a basic
+open of an affine open {lean}`U` is the localization of $`\bigoplus n, \Gamma(A_n, U)` away from
+{lean}`f`, placed in degree zero, through the lift of the restriction of sections. Its gradings are
+compared in {forward}`CommMon.awayGradedSectionsBasicOpenEquiv_mem_iff`. -/
 def _root_.CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv (hU : IsAffineOpen U)
     (f : Γ(X, U)) : Localization.Away (algebraMap Γ(X, U) (⨁ n, Γ(A.X n, U)) f) ≃+*
       ⨁ n, Γ(A.X n, X.basicOpen f) :=
@@ -186,7 +200,7 @@ def _root_.CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv (hU : IsAffin
       rw [GradedRingHom.toRingHom_coarsenGrading, CommMon.restrictGradedSectionsGradedHom_toRingHom]
       exact hloc))
 
-/-- `CommMon.awayGradedSectionsBasicOpenEquiv` extends the restriction of sections. -/
+/-- {name}`CommMon.awayGradedSectionsBasicOpenEquiv` extends the restriction of sections. -/
 @[simp]
 theorem _root_.CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv_algebraMap
     (hU : IsAffineOpen U) (f : Γ(X, U)) (x : ⨁ n, Γ(A.X n, U)) :
@@ -196,11 +210,12 @@ theorem _root_.CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv_algebraMa
     GradedAlgebra.awayLift_algebraMap, GradedRingHom.coe_coarsenGrading,
     CommMon.restrictGradedSectionsGradedHom_apply]
 
-/-- **The grading of `Localization.Away` agrees with the affine graded charts.** Grade
-`⨁ n, Γ(Aₙ, U)` by `ℤ` through `ℕ → ℤ`, so that `TauCeti.GradedAlgebra.awayGrading` grades its
-localization away from the degree-zero element `f`. Then
-`CommMon.awayGradedSectionsBasicOpenEquiv` carries this grading onto the grading of
-`⨁ n, Γ(Aₙ, X.basicOpen f)` by its summands, coarsened in the same way. -/
+/-- *The grading of {name}`Localization.Away` agrees with the affine graded charts.* Grade
+$`\bigoplus n, \Gamma(A_n, U)` by $`\mathbb{Z}` through $`\mathbb{N} \to \mathbb{Z}`, so that
+{name}`TauCeti.GradedAlgebra.awayGrading` grades its localization away from the degree-zero element
+{lean}`f`. Then {name}`CommMon.awayGradedSectionsBasicOpenEquiv` carries this grading onto the
+grading of $`\bigoplus n, \Gamma(A_n, \operatorname{basicOpen}_X(f))` by its summands, coarsened in
+the same way. -/
 theorem _root_.CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv_mem_coarsenGrading_iff
     (hU : IsAffineOpen U) (f : Γ(X, U)) {d : ℤ}
     {x : Localization.Away (algebraMap Γ(X, U) (⨁ n, Γ(A.X n, U)) f)} :
@@ -213,9 +228,10 @@ theorem _root_.CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv_mem_coars
   rw [CommMon.awayGradedSectionsBasicOpenEquiv, RingEquiv.coe_ofBijective] at h ⊢
   exact Graded.map_mem_iff_of_injective _ h
 
-/-- In degree `n`, `CommMon.awayGradedSectionsBasicOpenEquiv` identifies the degree-`n` part of
-the localization `Localization.Away f` of `⨁ n, Γ(Aₙ, U)`, graded by
-`TauCeti.GradedAlgebra.awayGrading`, with the summand `Γ(Aₙ, X.basicOpen f)`. -/
+/-- In degree {lean}`n`, {name}`CommMon.awayGradedSectionsBasicOpenEquiv` identifies the
+degree-{lean}`n` part of the localization {lean}`Localization.Away f` of
+$`\bigoplus n, \Gamma(A_n, U)`, graded by {name}`TauCeti.GradedAlgebra.awayGrading`, with the
+summand $`\Gamma(A_n, \operatorname{basicOpen}_X(f))`. -/
 theorem _root_.CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv_mem_iff
     (hU : IsAffineOpen U) (f : Γ(X, U)) {n : ℕ}
     {x : Localization.Away (algebraMap Γ(X, U) (⨁ n, Γ(A.X n, U)) f)} :
@@ -230,10 +246,11 @@ theorem _root_.CategoryTheory.CommMon.awayGradedSectionsBasicOpenEquiv_mem_iff
 
 end AwayGrading
 
-/-- On the affine opens of `X`, the presheaf of graded rings of sections of a graded algebra with
-quasicoherent homogeneous components is coequifibered over the structure presheaf: its graded rings
-of sections over basic opens are localizations. This is the condition under which Mathlib glues the
-spectra of its sections (`AlgebraicGeometry.Scheme.AffineZariskiSite.relativeGluingData`). -/
+/-- On the affine opens of {lean}`X`, the presheaf of graded rings of sections of a graded algebra
+with quasicoherent homogeneous components is coequifibered over the structure presheaf: its graded
+rings of sections over basic opens are localizations. This is the condition under which Mathlib
+glues the spectra of its sections
+({name}`AlgebraicGeometry.Scheme.AffineZariskiSite.relativeGluingData`). -/
 theorem _root_.CategoryTheory.CommMon.coequifibered_toGradedSectionsPresheaf
     [∀ n, (A.X n).IsQuasicoherent] :
     ((toOpensFunctor X).op.whiskerLeft A.toGradedSectionsPresheaf).Coequifibered := by

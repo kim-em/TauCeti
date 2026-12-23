@@ -7,14 +7,16 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
+set_option doc.verso true
+
 /-!
 # Presheaves of modules on a spectrum with scalars restricted to the base ring
 
-Restricting section scalars along `R ≅ Γ(Spec R, ⊤)` turns a presheaf of modules on
-`Spec R` into a presheaf of `R`-modules. This is the presheaf counterpart of
-`AlgebraicGeometry.modulesSpecToSheaf`, used in affine comparisons before sheafification.
-The maps from a module to the sections of its associated sheaf form a natural transformation
-from the constant presheaf.
+Restricting section scalars along $`R \cong \Gamma(\operatorname{Spec} R, \top)` turns a presheaf of
+modules on $`\operatorname{Spec} R` into a presheaf of $`R`-modules. This is the presheaf
+counterpart of {name}`AlgebraicGeometry.modulesSpecToSheaf`, used in affine comparisons before
+sheafification. The maps from a module to the sections of its associated sheaf form a natural
+transformation from the constant presheaf.
 -/
 
 public section
@@ -29,8 +31,8 @@ universe u
 
 variable {R : CommRingCat.{u}}
 
-/-- Restrict the scalars of a presheaf of modules on `Spec R` to `R`, retaining its section
-carriers and restriction maps. The abbreviation exposes these carriers so that sectionwise
+/-- Restrict the scalars of a presheaf of modules on {lean}`Spec R` to {lean}`R`, retaining its
+section carriers and restriction maps. The abbreviation exposes these carriers so that sectionwise
 constructions use the original module instances. -/
 abbrev specPresheafFunctor :
     PresheafOfModules.{u} (Spec R).ringCatSheaf.obj ⥤

@@ -10,22 +10,25 @@ public import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Pullback
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Image.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of Fitting ideal sheaves under twisting by a line bundle
 
-Tensoring a finite-type quasi-coherent `𝒪_X`-module `N` by an invertible sheaf `K` does not change
-any of its Fitting ideal sheaves: on an open cover trivializing `K`, the pullback of `N ⊗ K` is
-isomorphic to the pullback of `N`, and Fitting ideal sheaves commute with arbitrary pullback and
-depend only on the isomorphism class of the module.
+Tensoring a finite-type quasi-coherent $`\mathcal{O}_X`-module $`N` by an invertible sheaf $`K` does
+not change any of its Fitting ideal sheaves: on an open cover trivializing $`K`, the pullback of
+$`N \otimes K` is isomorphic to the pullback of $`N`, and Fitting ideal sheaves commute with
+arbitrary pullback and depend only on the isomorphism class of the module.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.fittingIdeal_tensor_of_isInvertible`:
-  `Fitt_k(N ⊗ K) = Fitt_k(N)` for every `k : ℕ`, finite-type quasi-coherent `N`, and invertible
-  sheaf `K`.
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.imageIdealSheaf_twistedToUnit`: the image ideal
-  sheaf of a map of line bundles twisted into the structure sheaf is the zeroth Fitting ideal
+* {forward}`AlgebraicGeometry.Scheme.Modules.fittingIdeal_tensor_of_isInvertible`:
+  $`\operatorname{Fitt}_k(N \otimes K) = \operatorname{Fitt}_k(N)` for every $`k : \mathbb{N}`,
+  finite-type quasi-coherent $`N`, and invertible sheaf $`K`.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.imageIdealSheaf_twistedToUnit`: the image
+  ideal sheaf of a map of line bundles twisted into the structure sheaf is the zeroth Fitting ideal
   sheaf of its cokernel.
 
 ## References
@@ -44,8 +47,8 @@ universe u
 
 noncomputable section
 
-/-- Tensoring a finite-type quasi-coherent `𝒪_X`-module `N` by an invertible `𝒪_X`-module `K`
-leaves all of its Fitting ideal sheaves unchanged. -/
+/-- Tensoring a finite-type quasi-coherent $`\mathcal{O}_X`-module {lean}`N` by an invertible
+$`\mathcal{O}_X`-module {lean}`K` leaves all of its Fitting ideal sheaves unchanged. -/
 theorem fittingIdeal_tensor_of_isInvertible {X : Scheme.{u}} (N : X.Modules) [N.IsQuasicoherent]
     [N.IsFiniteType] (K : X.Modules) [hK : SheafOfModules.isInvertible X K] (k : ℕ) :
     (N ⊗ K).fittingIdeal
@@ -77,8 +80,9 @@ namespace TauCeti.AlgebraicGeometry.InvertibleSheaf
 
 open Limits
 
-/-- Twisting a map `φ : L₁ ⟶ L₂` of line bundles by the dual of `L₂` gives a map into the
-structure sheaf whose image ideal sheaf is the zeroth Fitting ideal sheaf of `cokernel φ`. -/
+/-- Twisting a map $`\varphi : L_1 \longrightarrow L_2` of line bundles by the dual of {lean}`L₂`
+gives a map into the structure sheaf whose image ideal sheaf is the zeroth Fitting ideal sheaf of
+{lean}`cokernel φ`. -/
 theorem imageIdealSheaf_twistedToUnit {X : Scheme.{u}} (L₁ L₂ : InvertibleSheaf X)
     (φ : L₁.obj ⟶ L₂.obj) :
     (twistedToUnit L₁ L₂ φ).imageIdealSheaf =

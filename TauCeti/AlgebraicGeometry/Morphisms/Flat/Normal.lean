@@ -13,6 +13,8 @@ import TauCeti.RingTheory.RegularLocalRing.Normal
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import TauCeti.Topology.KrullDimension.Basic
 
+set_option doc.verso true
+
 /-!
 # Flatness of quasi-finite morphisms from normal surfaces
 
@@ -36,8 +38,9 @@ morphisms by intersection numbers.
 * The Stacks Project, Lemma 10.128.1 (00R4), miracle flatness.
 * The Stacks Project, Lemma 58.21.3 (0BMA), the flatness step in dimension two.
 
-The closed-fibre identification `Ideal.Fiber.algEquivQuotientMap` follows the one in Mathlib's
-private `Algebra.QuasiFinite.finite_of_isArtinianRing_of_isLocalRing`.
+The closed-fibre identification {name}`Ideal.Fiber.algEquivQuotientMap` follows the one in Mathlib's
+private
+{name (scope := "Mathlib.RingTheory.QuasiFinite.Basic")}`Algebra.QuasiFinite.finite_of_isArtinianRing_of_isLocalRing`.
 -/
 
 public section

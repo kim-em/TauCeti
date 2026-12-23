@@ -9,30 +9,34 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.MorphismProperty.Retract
 public import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 public import TauCeti.RingTheory.Smooth.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth morphisms are stable under retracts
 
-If a morphism of schemes `f : X ⟶ S` is a retract of a smooth morphism `g : Y ⟶ T` in the arrow
-category, then `f` is smooth (`AlgebraicGeometry.Smooth.of_retract`, packaged as the instance
-`MorphismProperty.IsStableUnderRetracts @Smooth`).
+If a morphism of schemes $`f : X \longrightarrow S` is a retract of a smooth morphism
+$`g : Y \longrightarrow T` in the arrow category, then $`f` is smooth
+({forward}`AlgebraicGeometry.Smooth.of_retract`, packaged as the instance
+{lean}`CategoryTheory.MorphismProperty.IsStableUnderRetracts @AlgebraicGeometry.Smooth`).
 
-The main case is a retract over a fixed base: morphisms `i : X ⟶ Y` and `r : Y ⟶ X` with
-`i ≫ r = 𝟙 X` and `r ≫ f = g`. Then `f = i ≫ g` is locally of finite presentation by
-cancellation, and at each point `x` the stalk of `X` at `r (i x) = x` is a retract of the stalk
-of `Y` at `i x` as an algebra over the stalk of `S`, so it is formally smooth over it. The
-general case reduces to this one after base change of `g` to `S`.
+The main case is a retract over a fixed base: morphisms $`i : X \longrightarrow Y` and
+$`r : Y \longrightarrow X` with $`i \gg r = 𝟙 X` and $`r \gg f = g`. Then $`f = i \gg g` is locally
+of finite presentation by cancellation, and at each point $`x` the stalk of $`X` at $`r(i(x)) = x`
+is a retract of the stalk of $`Y` at $`i(x)` as an algebra over the stalk of $`S`, so it is formally
+smooth over it. The general case reduces to this one after base change of $`g` to $`S`.
 
-A typical use: a scheme over `S` which admits a section into a smooth `S`-scheme, retracted by a
-morphism over `S`, is smooth over `S`. This is how a fine moduli scheme is shown to be smooth when
+A typical use: a scheme over $`S` which admits a section into a smooth $`S`-scheme, retracted by a
+morphism over $`S`, is smooth over $`S`. This is how a fine moduli scheme is shown to be smooth when
 it is a retract of a finite étale cover of a smooth parameter space.
 
 ## Main results
 
-* `AlgebraicGeometry.Smooth.of_retract_of_comp_eq`: a retract of a smooth morphism over the same
-  base is smooth.
-* `AlgebraicGeometry.Smooth.of_retract`: a retract of a smooth morphism in the arrow category is
-  smooth.
+* {forward}`AlgebraicGeometry.Smooth.of_retract_of_comp_eq`: a retract of a smooth morphism over the
+  same base is smooth.
+* {forward}`AlgebraicGeometry.Smooth.of_retract`: a retract of a smooth morphism in the arrow
+  category is smooth.
 -/
 
 public section
@@ -45,9 +49,9 @@ namespace AlgebraicGeometry
 
 variable {X Y S : Scheme.{u}}
 
-/-- **A retract of a smooth morphism over the same base is smooth.** Let `g : Y ⟶ S` be smooth
-and let `i : X ⟶ Y` and `r : Y ⟶ X` satisfy `i ≫ r = 𝟙 X`. Then `r ≫ f = g` forces `f` to be
-smooth. -/
+/-- *A retract of a smooth morphism over the same base is smooth.* Let $`g : Y \longrightarrow S` be
+smooth and let $`i : X \longrightarrow Y` and $`r : Y \longrightarrow X` satisfy $`i \gg r = 𝟙 X`.
+Then $`r \gg f = g` forces {lean}`f` to be smooth. -/
 theorem Smooth.of_retract_of_comp_eq (f : X ⟶ S) (g : Y ⟶ S) (i : X ⟶ Y) (r : Y ⟶ X)
     (hir : i ≫ r = 𝟙 X) (hrf : r ≫ f = g) [Smooth g] : Smooth f := by
   subst hrf
@@ -75,8 +79,8 @@ theorem Smooth.of_retract_of_comp_eq (f : X ⟶ S) (g : Y ⟶ S) (i : X ⟶ Y) (
       exact Scheme.Hom.mem_smoothLocus.mp ((r ≫ f).smoothLocus_eq_top ▸ trivial)
   exact Scheme.Hom.mem_smoothLocus.mpr (hx ▸ key)
 
-/-- **Smooth morphisms are stable under retracts.** If `f` is a retract of a smooth morphism `g`
-in the arrow category, then `f` is smooth. -/
+/-- *Smooth morphisms are stable under retracts.* If {lean}`f` is a retract of a smooth morphism
+{lean}`g` in the arrow category, then {lean}`f` is smooth. -/
 theorem Smooth.of_retract {X S Y T : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ T} (h : RetractArrow f g)
     [Smooth g] : Smooth f := by
   have hw : h.i.left ≫ g = f ≫ h.i.right := h.i_w

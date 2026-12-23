@@ -7,18 +7,24 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Pullback.Identity
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identity coherence for tensor products under scheme-module pullback
 
-Mathlib's `Scheme.Modules.pullbackId` identifies pullback along the identity scheme morphism
-with the identity functor. The tensor comparison commutes with this identification on both
-factors. Together with `Scheme.Modules.pullbackObjUnitIso_id` for the unit and
-`Scheme.Modules.pullback_comp_δ` for composition, this gives the identity and composition
-normalizations of the canonical oplax monoidal pullback structure.
+Mathlib's {name (full := AlgebraicGeometry.Scheme.Modules.pullbackId)}`Scheme.Modules.pullbackId`
+identifies pullback along the identity scheme morphism with the identity functor. The tensor
+comparison commutes with this identification on both factors. Together with
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackObjUnitIso_id)}`Scheme.Modules.pullbackObjUnitIso_id`
+for the unit and
+{name (full := AlgebraicGeometry.Scheme.Modules.pullback_comp_δ)}`Scheme.Modules.pullback_comp_δ`
+for composition, this gives the identity and composition normalizations of the canonical oplax
+monoidal pullback structure.
 
 The canonical identity isomorphism is monoidal for the strong monoidal pullback structure
-(`Scheme.Modules.isMonoidal_pullbackId_hom`).
+({forward (full := AlgebraicGeometry.Scheme.Modules.isMonoidal_pullbackId_hom)}`Scheme.Modules.isMonoidal_pullbackId_hom`).
 
 The result specializes the identity coherence for sheaves of modules on a ringed site, with
 no finiteness or quasi-coherence assumptions on the modules.

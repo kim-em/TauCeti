@@ -12,13 +12,16 @@ public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.CodimensionOnePoint
 public import TauCeti.FieldTheory.FunctionField.Differential.Kaehler
 import all TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular differentials inside rational differentials
 
-On an integral scheme over `Spec R`, a differential section has a rational value in
-`Ω[k(X)⁄R]`: take its generic germ and use the stalk comparison for relative differentials.
-The value of `d a` is `d` of the rational function represented by `a`, and rational values
+On an integral scheme over $`\operatorname{Spec} R`, a differential section has a rational value in
+$`\Omega_{k(X)/R}`: take its generic germ and use the stalk comparison for relative differentials.
+The value of $`d(a)` is $`d` of the rational function represented by $`a`, and rational values
 commute with restriction to nonempty open subsets.
 
 If the differential sheaf is invertible, these maps are injective. Moreover, a rational
@@ -30,17 +33,19 @@ ring. This realizes the differential line
 bundle as local lattices in its rational differential space, the input to comparing it with a
 divisor sheaf and with the canonical bundle defined using Weil differentials.
 
-Over a field `k`, the generic stalk of an invertible differential sheaf makes `Ω[k(X)⁄k]`
-one-dimensional, so a function field `k(X)` has a separating element
-(`exists_transcendental_and_isSeparable_adjoin_of_isInvertible`).
+Over a field $`k`, the generic stalk of an invertible differential sheaf makes $`\Omega_{k(X)/k}`
+one-dimensional, so a function field $`k(X)` has a separating element
+({forward (full := TauCeti.AlgebraicGeometry.exists_transcendental_and_isSeparable_adjoin_of_isInvertible)}`exists_transcendental_and_isSeparable_adjoin_of_isInvertible`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II, Sections 6 and 8.
+* R. Hartshorne, _Algebraic Geometry_, II, Sections 6 and 8.
 * The Stacks Project, Tag 08TE (stalks of differentials).
 
-The generic-stalk identification uses `Scheme.relativeDifferentialsStalkEquiv`; the regularity
-criterion uses `InvertibleSheaf.mem_range_genericPoint_germ_iff`.
+The generic-stalk identification uses
+{name (full := AlgebraicGeometry.Scheme.relativeDifferentialsStalkEquiv)}`Scheme.relativeDifferentialsStalkEquiv`;
+the regularity criterion uses
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.mem_range_genericPoint_germ_iff)}`InvertibleSheaf.mem_range_genericPoint_germ_iff`.
 -/
 
 public section
@@ -78,8 +83,8 @@ def rationalDifferential (U : X.Opens) [Nonempty U] :
     simp only [Scheme.Modules.germ_smul, map_smul]
     rfl
 
-/-- The rational value is the differential's generic germ under the stalk comparison.
-This is not a simp lemma: computation rules preserve `rationalDifferential` as the normal form.
+/-- The rational value is the differential's generic germ under the stalk comparison. This is not a
+simp lemma: computation rules preserve {name}`rationalDifferential` as the normal form.
 -/
 lemma rationalDifferential_apply (U : X.Opens) [Nonempty U]
     (s : Γ(X.relativeDifferentials R, U)) :
@@ -88,7 +93,8 @@ lemma rationalDifferential_apply (U : X.Opens) [Nonempty U]
         (Scheme.genericPoint_mem U) s) :=
   (rfl)
 
-/-- The rational value of `d a` is the differential of the rational function represented by `a`.
+/-- The rational value of $`d(a)` is the differential of the rational function represented by
+{lean}`a`.
 -/
 @[simp]
 lemma rationalDifferential_d (U : X.Opens) [Nonempty U] (a : Γ(X, U)) :
@@ -136,8 +142,9 @@ def rationalDifferentialStalk (x : X) :
         (X.presheaf.germ V x hxV (X.presheaf.map (homOfLE hVU).op a)),
       X.algebraMap_germ_eq_germToFunctionField]
 
-/-- The local rational value is specialization to the generic stalk under the stalk comparison.
-This is not a simp lemma: computation rules preserve `rationalDifferentialStalk` as the normal form.
+/-- The local rational value is specialization to the generic stalk under the stalk comparison. This
+is not a simp lemma: computation rules preserve {name}`rationalDifferentialStalk` as the normal
+form.
 -/
 lemma rationalDifferentialStalk_apply (x : X)
     (s : (X.relativeDifferentials R).presheaf.stalk x) :
@@ -156,7 +163,7 @@ lemma rationalDifferentialStalk_germ {U : X.Opens} [Nonempty U] (x : X) (hx : x 
     (ConcreteCategory.congr_hom ((X.relativeDifferentials R).presheaf.germ_stalkSpecializes
       hx ((genericPoint_spec X).specializes (Set.mem_univ x))) s)
 
-/-- The local rational-differential map sends the local differential of `a` to the
+/-- The local rational-differential map sends the local differential of {lean}`a` to the
 differential of its image in the function field. -/
 @[simp]
 lemma rationalDifferentialStalk_symm_D (x : X) (a : X.presheaf.stalk x) :
@@ -262,10 +269,10 @@ end Invertible
 end
 
 open scoped IntermediateField in
-/-- **A separating element of the function field.** If the differential sheaf of an integral
-scheme `X` over a field `k` is invertible, as for a curve smooth over `k`, and `k(X)` is an
-algebraic function field over `k`, then some `t ∈ k(X)` transcendental over `k` makes `k(X)`
-separable over `k(t)`. -/
+/-- *A separating element of the function field.* If the differential sheaf of an integral scheme
+{lean}`X` over a field {lean}`k` is invertible, as for a curve smooth over {lean}`k`, and $`k(X)` is
+an algebraic function field over {lean}`k`, then some $`t \in k(X)` transcendental over {lean}`k`
+makes $`k(X)` separable over $`k(t)`. -/
 theorem exists_transcendental_and_isSeparable_adjoin_of_isInvertible {k : Type u} [Field k]
     {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsIntegral X]
     [SheafOfModules.isInvertible X (X.relativeDifferentials k)]

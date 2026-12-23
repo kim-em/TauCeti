@@ -13,30 +13,35 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.Quasicoherent
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of Fitting ideal sheaves
 
-Fitting ideal sheaves of quasicoherent modules of finite type commute with pullback.
-Their affine computation is the algebraic identity `Fitt_k(S ⊗_R M) = Fitt_k(M) S`.
-For a cartesian square over affine schemes, the Fitting ideals of relative Kähler differentials
-on corresponding affine charts are related by the same extension-of-scalars identity.
+Fitting ideal sheaves of quasicoherent modules of finite type commute with pullback. Their affine
+computation is the algebraic identity
+$`\operatorname{Fitt}_k(S \otimes_R M) = \operatorname{Fitt}_k(M) S`. For a cartesian square over
+affine schemes, the Fitting ideals of relative Kähler differentials on corresponding affine charts
+are related by the same extension-of-scalars identity.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.fittingIdeal_kaehlerDifferential_preimage_eq_map`: on an affine chart
-  of a cartesian square over affine bases, `Fitt_k` of the relative differentials is the extension
-  of the corresponding Fitting ideal on the original chart.
-* `AlgebraicGeometry.Scheme.Modules.fittingIdeal_pullback`: Fitting ideal sheaves commute with
-  arbitrary pullback.
-* `AlgebraicGeometry.Scheme.Modules.fittingIdeal_cokernel_pullback`: the same for the cokernel of
-  a map of quasicoherent modules.
+* {forward}`AlgebraicGeometry.Scheme.fittingIdeal_kaehlerDifferential_preimage_eq_map`: on an affine
+  chart of a cartesian square over affine bases, $`\operatorname{Fitt}_k` of the relative
+  differentials is the extension of the corresponding Fitting ideal on the original chart.
+* {forward}`AlgebraicGeometry.Scheme.Modules.fittingIdeal_pullback`: Fitting ideal sheaves commute
+  with arbitrary pullback.
+* {forward}`AlgebraicGeometry.Scheme.Modules.fittingIdeal_cokernel_pullback`: the same for the
+  cokernel of a map of quasicoherent modules.
 
 ## References
 
 * The Stacks Project, Tag 0C3C (Fitting ideals of quasicoherent modules).
 * The Stacks Project, Tag 07ZA (base change of Fitting ideals).
-* `fittingIdeal_cokernel_pullback` is adapted from [QPainleve (Apache-2.0)][QPainleve].
+* {forward (full := AlgebraicGeometry.Scheme.Modules.fittingIdeal_cokernel_pullback)}`fittingIdeal_cokernel_pullback`
+  is adapted from [QPainleve (Apache-2.0)][QPainleve].
 
 [QPainleve]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Modules/FittingIdeal.lean
 
@@ -59,9 +64,10 @@ section Differentials
 variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R']
   {X X' : Scheme.{u}} [X.Over (Spec (.of R))] [X'.Over (Spec (.of R'))] {g : X' ⟶ X}
 
-/-- Let `X'` be the base change of `X` along `Spec R' → Spec R`, with projection `g : X' ⟶ X`.
-Over an affine open `U` of `X`, the `k`-th Fitting ideal of
-`Ω[Γ(X', g⁻¹ U)⁄R']` is the extension of that of `Ω[Γ(X, U)⁄R]`. -/
+/-- Let {lean}`X'` be the base change of {lean}`X` along
+$`\operatorname{Spec} R' \to \operatorname{Spec} R`, with projection $`g : X' \longrightarrow X`.
+Over an affine open {lean}`U` of {lean}`X`, the {lean}`k`-th Fitting ideal of
+$`\Omega_{\Gamma(X', g^{-1} U)/R'}` is the extension of that of $`\Omega_{\Gamma(X, U)/R}`. -/
 theorem _root_.AlgebraicGeometry.Scheme.fittingIdeal_kaehlerDifferential_preimage_eq_map
     (H : IsPullback g (X' ↘ Spec (.of R')) (X ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R R')))) {U : X.Opens} (hU : IsAffineOpen U)

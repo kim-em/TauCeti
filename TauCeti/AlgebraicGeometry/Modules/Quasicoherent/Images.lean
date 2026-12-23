@@ -10,18 +10,20 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Cokernels
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.CategoryTheory.Abelian.Images
 
+set_option doc.verso true
+
 /-!
 # Images of quasicoherent sheaves
 
 The image, in the abelian category of all sheaves of modules on a scheme, of a morphism between
-quasicoherent sheaves is quasicoherent. In an abelian category the image of `f` is the kernel of
-the projection onto the cokernel of `f`, and both kernels and cokernels of morphisms between
+quasicoherent sheaves is quasicoherent. In an abelian category the image of $`f` is the kernel of
+the projection onto the cokernel of $`f`, and both kernels and cokernels of morphisms between
 quasicoherent sheaves are quasicoherent. No finiteness, separation, or Noetherian hypothesis is
 needed.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.7.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.7.
 * The Stacks Project, Section 26.24 (Tag 01LA).
 -/
 

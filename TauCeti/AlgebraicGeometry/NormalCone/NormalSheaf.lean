@@ -9,65 +9,78 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.Symm
 public import TauCeti.AlgebraicGeometry.NormalCone.Basic
 public import TauCeti.AlgebraicGeometry.RelativeSpec.ClosedImmersion
 public import TauCeti.AlgebraicGeometry.VectorBundle.LinearScheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal sheaf and the closed embedding of the normal cone
 
-Let `i : X ⟶ Y` be an immersion, with ideal sheaf `I` of the closed immersion
-`j = i.liftCoborder` of `X` into the open `i.coborderRange` of `Y`. The *normal sheaf* of `i` is the
-relative spectrum
+Let $`i : X \longrightarrow Y` be an immersion, with ideal sheaf $`I` of the closed immersion
+$`j` ({name (full := AlgebraicGeometry.Scheme.Hom.liftCoborder)}`liftCoborder`) of $`X` into the
+open {name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`coborderRange` of $`Y` determined
+by $`i`. The _normal sheaf_ of $`i` is the relative spectrum
 
-`N_X Y = Spec_X (Sym (I/I²))`
+$`N_X Y = \operatorname{Spec}_X (\operatorname{Sym} (I/I^2))`
 
-of the symmetric algebra of the conormal sheaf `I/I²`, the linear scheme `𝕍(I/I²)` of the conormal
-sheaf (`normalSheafOver_eq_linearSpec`). It is the abelian cone `C(I/I²)` of Behrend and Fantechi
-and, for a regular immersion, Fulton's normal bundle.
+of the symmetric algebra of the conormal sheaf $`I/I^2`, the linear scheme $`\mathbb{V}(I/I^2)` of
+the conormal sheaf
+({forward (full := AlgebraicGeometry.Scheme.Hom.normalSheafOver_eq_linearSpec)}`normalSheafOver_eq_linearSpec`).
+It is the abelian cone $`C(I/I^2)` of Behrend and Fantechi and, for a regular immersion, Fulton's
+normal bundle.
 
-The identity of `I/I²`, which is the degree-one component of the normal cone algebra
-`⨁ₙ Iⁿ/Iⁿ⁺¹`, extends to a morphism of graded algebras
+The identity of $`I/I^2`, which is the degree-one component of the normal cone algebra
+$`\bigoplus_n I^n/I^{n+1}`, extends to a morphism of graded algebras
 
-`Sym (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹`
+$`\operatorname{Sym}(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}`
 
-(`symmetricAlgebraToNormalConeAlgebra`), and this morphism is surjective: the Rees algebra
-`⨁ₙ Iⁿ` is generated in degree one (`IdealSheafData.isGeneratedInDegreeOne_reesAlgebra`), so
-`Sym I ⟶ ⨁ₙ Iⁿ` is surjective, and the normal cone algebra is its pullback along `j`, as is
-`Sym (I/I²) = Sym (j^* I)`. Taking relative spectra, the normal cone is a closed subscheme of the
-normal sheaf:
+({forward (full := AlgebraicGeometry.Scheme.Hom.symmetricAlgebraToNormalConeAlgebra)}`symmetricAlgebraToNormalConeAlgebra`),
+and this morphism is surjective: the Rees algebra $`\bigoplus_n I^n` is generated in degree one
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.isGeneratedInDegreeOne_reesAlgebra)}`IdealSheafData.isGeneratedInDegreeOne_reesAlgebra`),
+so $`\operatorname{Sym} I \longrightarrow \bigoplus_n I^n` is surjective, and the normal cone
+algebra is its pullback along $`j`, as is $`\operatorname{Sym}(I/I^2) = \operatorname{Sym}(j^* I)`.
+Taking relative spectra, the normal cone is a closed subscheme of the normal sheaf:
 
-`C_X Y ↪ N_X Y`
+$`C_X Y \hookrightarrow N_X Y`
 
-over `X` (`isClosedImmersion_normalConeToNormalSheaf`), the relative spectrum of the morphism of
-direct sums underlying `symmetricAlgebraToNormalConeAlgebra`.
+over $`X`
+({forward (full := AlgebraicGeometry.Scheme.Hom.isClosedImmersion_normalConeToNormalSheaf)}`isClosedImmersion_normalConeToNormalSheaf`),
+the relative spectrum of the morphism of direct sums underlying
+{forward (full := AlgebraicGeometry.Scheme.Hom.symmetricAlgebraToNormalConeAlgebra)}`symmetricAlgebraToNormalConeAlgebra`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.symmetricAlgebraToNormalConeAlgebra i`: the surjection of graded
-  algebras `Sym (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹`.
-* `AlgebraicGeometry.Scheme.Hom.normalSheafOver i`: the normal sheaf `Spec_X (Sym (I/I²))`, as an
-  affine scheme over `X`, and `AlgebraicGeometry.Scheme.Hom.normalSheaf i` with its projection
-  `AlgebraicGeometry.Scheme.Hom.normalSheafToBase i`.
-* `AlgebraicGeometry.Scheme.Hom.normalConeToNormalSheafOver i` and
-  `AlgebraicGeometry.Scheme.Hom.normalConeToNormalSheaf i`: the embedding `C_X Y ⟶ N_X Y` of the
-  normal cone into the normal sheaf, over `X`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.symmetricAlgebraToNormalConeAlgebra` $`i`: the surjection
+  of graded algebras $`\operatorname{Sym}(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.normalSheafOver` $`i`: the normal sheaf
+  $`\operatorname{Spec}_X (\operatorname{Sym} (I/I^2))`, as an affine scheme over $`X`, and
+  {forward}`AlgebraicGeometry.Scheme.Hom.normalSheaf` $`i` with its projection
+  {forward}`AlgebraicGeometry.Scheme.Hom.normalSheafToBase` $`i`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.normalConeToNormalSheafOver` $`i` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.normalConeToNormalSheaf` $`i`: the embedding
+  $`C_X Y \longrightarrow N_X Y` of the normal cone into the normal sheaf, over $`X`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.epi_toQuasicoherentAlgebra_map_symmetricAlgebraToNormalConeAlgebra`:
-  the morphism of direct sums `⨁ₙ Symⁿ (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹` is an epimorphism.
-* `AlgebraicGeometry.Scheme.Hom.epi_symmetricAlgebraToNormalConeAlgebra_hom`: so is each
-  homogeneous component `Symⁿ (I/I²) ⟶ Iⁿ/Iⁿ⁺¹`.
-* `AlgebraicGeometry.Scheme.Hom.isClosedImmersion_normalConeToNormalSheaf`: the normal cone is a
-  closed subscheme of the normal sheaf.
-* `AlgebraicGeometry.Scheme.Hom.normalConeToNormalSheaf_normalSheafToBase`: the embedding is a
-  morphism over `X`.
-* `AlgebraicGeometry.Scheme.Hom.isEmpty_normalSheaf`: an immersion with empty source has empty
-  normal sheaf.
+* {forward}`AlgebraicGeometry.Scheme.Hom.epi_toQuasicoherentAlgebra_map_symmetricAlgebraToNormalConeAlgebra`:
+  the morphism of direct sums
+  $`\bigoplus_n \operatorname{Sym}^n(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}` is an
+  epimorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.epi_symmetricAlgebraToNormalConeAlgebra_hom`: so is each
+  homogeneous component $`\operatorname{Sym}^n (I/I^2) \longrightarrow I^n/I^{n+1}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isClosedImmersion_normalConeToNormalSheaf`: the normal cone
+  is a closed subscheme of the normal sheaf.
+* {forward}`AlgebraicGeometry.Scheme.Hom.normalConeToNormalSheaf_normalSheafToBase`: the embedding
+  is a morphism over $`X`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isEmpty_normalSheaf`: an immersion with empty source has
+  empty normal sheaf.
 
 ## References
 
-* K. Behrend and B. Fantechi, *The intrinsic normal cone*, Invent. Math. 128 (1997), §1, where
-  the normal sheaf `N_{X/Y} = C(I/I²)` and the closed embedding `C_{X/Y} ↪ N_{X/Y}` appear.
-* W. Fulton, *Intersection Theory*, 2nd ed., §4.1 and Appendix B.6.
+* K. Behrend and B. Fantechi, _The intrinsic normal cone_, Invent. Math. 128 (1997), §1, where the
+  normal sheaf $`N_{X/Y} = C(I/I^2)` and the closed embedding $`C_{X/Y} \hookrightarrow N_{X/Y}`
+  appear.
+* W. Fulton, _Intersection Theory_, 2nd ed., §4.1 and Appendix B.6.
 -/
 
 public section
@@ -84,23 +97,26 @@ noncomputable section
 
 variable {X Y : Scheme.{u}} (i : X ⟶ Y) [IsImmersion i]
 
-/-- The morphism of graded algebras `Sym (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹` extending the identification of the
-conormal sheaf `I/I²` with the degree-one component of the normal cone algebra
-(`conormal_eq_degreeOne`). It is surjective
-(`epi_toQuasicoherentAlgebra_map_symmetricAlgebraToNormalConeAlgebra`). -/
+/-- The morphism of graded algebras
+$`\operatorname{Sym}(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}` extending the identification of
+the conormal sheaf $`I/I^2` with the degree-one component of the normal cone algebra
+({name}`conormal_eq_degreeOne`). It is surjective
+({forward}`epi_toQuasicoherentAlgebra_map_symmetricAlgebraToNormalConeAlgebra`). -/
 def symmetricAlgebraToNormalConeAlgebra :
     (gradedSymmetricAlgebra X).obj i.conormal ⟶ i.normalConeAlgebra :=
   gradedSymmetricAlgebraLift (eqToHom i.conormal_eq_degreeOne)
 
-/-- `Sym (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹` is the extension to the symmetric algebra of the identification of
-`I/I²` with the degree-one component of the normal cone algebra. -/
+/-- $`\operatorname{Sym}(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}` is the extension to the
+symmetric algebra of the identification of $`I/I^2` with the degree-one component of the normal cone
+algebra. -/
 theorem symmetricAlgebraToNormalConeAlgebra_def :
     i.symmetricAlgebraToNormalConeAlgebra =
       gradedSymmetricAlgebraLift (eqToHom i.conormal_eq_degreeOne) :=
   (rfl)
 
-/-- In degree one, `Sym (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹` is the identification `Sym¹ (I/I²) ≅ I/I²` followed by
-the identification of `I/I²` with the degree-one component of the normal cone algebra. -/
+/-- In degree one, $`\operatorname{Sym}(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}` is the
+identification $`\operatorname{Sym}^1 (I/I^2) \cong I/I^2` followed by the identification of
+$`I/I^2` with the degree-one component of the normal cone algebra. -/
 @[simp]
 theorem degreeOne_map_symmetricAlgebraToNormalConeAlgebra :
     degreeOne.map i.symmetricAlgebraToNormalConeAlgebra =
@@ -109,10 +125,12 @@ theorem degreeOne_map_symmetricAlgebraToNormalConeAlgebra :
   ((gradedSymmetricAlgebraDegreeOneIso X).app i.conormal).inv_comp_eq.mp
     (gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift _)
 
-/-- **`Sym (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹` is surjective.** The morphism of direct sums
-`⨁ₙ Symⁿ (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹` is an epimorphism of module sheaves: it is the pullback along
-`j = i.liftCoborder` of `⨁ₙ Symⁿ I ⟶ ⨁ₙ Iⁿ`, which is surjective because the Rees algebra is
-generated in degree one. -/
+/-- *$`\operatorname{Sym}(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}` is surjective.* The
+morphism of direct sums
+$`\bigoplus_n \operatorname{Sym}^n(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}` is an epimorphism
+of module sheaves: it is the pullback along $`j` ({lean}`i.liftCoborder`) of
+$`\bigoplus_n \operatorname{Sym}^n I \longrightarrow \bigoplus_n I^n`, which is surjective because
+the Rees algebra is generated in degree one. -/
 instance epi_toQuasicoherentAlgebra_map_symmetricAlgebraToNormalConeAlgebra :
     Epi (toQuasicoherentAlgebra.map i.symmetricAlgebraToNormalConeAlgebra).hom.hom.hom := by
   have h : Epi (toQuasicoherentAlgebra.map
@@ -128,9 +146,9 @@ instance epi_toQuasicoherentAlgebra_map_symmetricAlgebraToNormalConeAlgebra :
     exact h
   exact key _
 
-/-- Every homogeneous component `Symⁿ (I/I²) ⟶ Iⁿ/Iⁿ⁺¹` of
-`symmetricAlgebraToNormalConeAlgebra` is an epimorphism: it is a retract of the epimorphism of
-direct sums `⨁ₙ Symⁿ (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹`. -/
+/-- Every homogeneous component $`\operatorname{Sym}^n (I/I^2) \longrightarrow I^n/I^{n+1}` of
+{name}`symmetricAlgebraToNormalConeAlgebra` is an epimorphism: it is a retract of the epimorphism of
+direct sums $`\bigoplus_n \operatorname{Sym}^n(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}`. -/
 theorem epi_symmetricAlgebraToNormalConeAlgebra_hom (n : ℕ) :
     Epi (i.symmetricAlgebraToNormalConeAlgebra.hom.hom.hom n) := by
   -- `πTotal` is typed in `X.Modules` and the components in `SheafOfModules X.ringCatSheaf`, so
@@ -143,31 +161,33 @@ theorem epi_symmetricAlgebraToNormalConeAlgebra_hom (n : ℕ) :
   rw [toQuasicoherentAlgebra_map_πTotal] at hc
   exact @epi_of_epi _ _ _ _ _ _ _ hc
 
-/-- The normal sheaf `N_X Y = Spec_X (Sym (I/I²))` of an immersion `i : X ⟶ Y`, as an affine
-scheme over `X`: the relative spectrum of the symmetric algebra of the conormal sheaf. -/
+/-- The normal sheaf $`N_X Y = \operatorname{Spec}_X (\operatorname{Sym} (I/I^2))` of an immersion
+$`i : X \longrightarrow Y`, as an affine scheme over {lean}`X`: the relative spectrum of the
+symmetric algebra of the conormal sheaf. -/
 @[expose]
 def normalSheafOver : AffineSchemeOver X :=
   (relativeSpec X).obj (op ((symmetricAlgebra X).obj i.conormal))
 
-/-- The normal sheaf over `X` is the relative spectrum of the symmetric algebra of the conormal
-sheaf. -/
+/-- The normal sheaf over {lean}`X` is the relative spectrum of the symmetric algebra of the
+conormal sheaf. -/
 theorem normalSheafOver_def :
     i.normalSheafOver = (relativeSpec X).obj (op ((symmetricAlgebra X).obj i.conormal)) :=
   (rfl)
 
-/-- The normal sheaf over `X` is the linear scheme `𝕍(I/I²)` of the conormal sheaf, with its
-grading forgotten. -/
+/-- The normal sheaf over {lean}`X` is the linear scheme $`\mathbb{V}(I/I^2)` of the conormal sheaf,
+with its grading forgotten. -/
 theorem normalSheafOver_eq_linearSpec :
     i.normalSheafOver =
       (QuasicoherentLinearScheme.forget X).obj ((linearSpec X).obj (op i.conormal)) :=
   (rfl)
 
-/-- The normal sheaf `N_X Y = Spec_X (Sym (I/I²))` of an immersion `i : X ⟶ Y`. -/
+/-- The normal sheaf $`N_X Y = \operatorname{Spec}_X (\operatorname{Sym} (I/I^2))` of an immersion
+$`i : X \longrightarrow Y`. -/
 @[expose]
 def normalSheaf : Scheme.{u} :=
   i.normalSheafOver.left
 
-/-- The projection `N_X Y ⟶ X` of the normal sheaf. -/
+/-- The projection $`N_X Y \longrightarrow X` of the normal sheaf. -/
 @[expose]
 def normalSheafToBase : i.normalSheaf ⟶ X :=
   i.normalSheafOver.hom
@@ -190,44 +210,50 @@ instance isAffineHom_normalSheafToBase : IsAffineHom i.normalSheafToBase :=
 instance isEmpty_normalSheaf [IsEmpty X] : IsEmpty i.normalSheaf :=
   ⟨fun x ↦ isEmptyElim (i.normalSheafToBase x)⟩
 
-/-- The embedding `C_X Y ⟶ N_X Y` of the normal cone into the normal sheaf, as a morphism of affine
-schemes over `X`: the relative spectrum of `Sym (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹`. -/
+/-- The embedding $`C_X Y \longrightarrow N_X Y` of the normal cone into the normal sheaf, as a
+morphism of affine schemes over {lean}`X`: the relative spectrum of
+$`\operatorname{Sym}(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}`. -/
 def normalConeToNormalSheafOver : i.normalConeOver ⟶ i.normalSheafOver :=
   (relativeSpec X).map (toQuasicoherentAlgebra.map i.symmetricAlgebraToNormalConeAlgebra).op
 
-/-- The embedding of the normal cone into the normal sheaf, over `X`, is the relative spectrum of
-the morphism of direct sums `⨁ₙ Symⁿ (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹`. -/
+/-- The embedding of the normal cone into the normal sheaf, over {lean}`X`, is the relative spectrum
+of the morphism of direct sums
+$`\bigoplus_n \operatorname{Sym}^n(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}`. -/
 theorem normalConeToNormalSheafOver_def :
     i.normalConeToNormalSheafOver =
       (relativeSpec X).map (toQuasicoherentAlgebra.map i.symmetricAlgebraToNormalConeAlgebra).op :=
   (rfl)
 
-/-- The embedding `C_X Y ⟶ N_X Y` of the normal cone into the normal sheaf. -/
+/-- The embedding $`C_X Y \longrightarrow N_X Y` of the normal cone into the normal sheaf. -/
 def normalConeToNormalSheaf : i.normalCone ⟶ i.normalSheaf :=
   i.normalConeToNormalSheafOver.left
 
-/-- The underlying scheme morphism of the embedding over `X` is `normalConeToNormalSheaf`. -/
+/-- The underlying scheme morphism of the embedding over {lean}`X` is
+{name}`normalConeToNormalSheaf`. -/
 @[simp]
 theorem normalConeToNormalSheafOver_left :
     i.normalConeToNormalSheafOver.left = i.normalConeToNormalSheaf :=
   (rfl)
 
-/-- The embedding of the normal cone into the normal sheaf is the relative spectrum of the
-morphism of direct sums `⨁ₙ Symⁿ (I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹`. -/
+/-- The embedding of the normal cone into the normal sheaf is the relative spectrum of the morphism
+of direct sums $`\bigoplus_n \operatorname{Sym}^n(I/I^2) \longrightarrow \bigoplus_n I^n/I^{n+1}`.
+-/
 theorem normalConeToNormalSheaf_eq_relativeSpecMap :
     i.normalConeToNormalSheaf =
       CommMon.relativeSpecMap
         (toQuasicoherentAlgebra.map i.symmetricAlgebraToNormalConeAlgebra).hom :=
   (rfl)
 
-/-- The embedding of the normal cone into the normal sheaf is a morphism over `X`. -/
+/-- The embedding of the normal cone into the normal sheaf is a morphism over {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem normalConeToNormalSheaf_normalSheafToBase :
     i.normalConeToNormalSheaf ≫ i.normalSheafToBase = i.normalConeToBase :=
   CommMon.relativeSpecMap_relativeSpecToBase _
 
-/-- **The normal cone is a closed subscheme of the normal sheaf.** For an immersion `i : X ⟶ Y`,
-the embedding `C_X Y = Spec_X (⨁ₙ Iⁿ/Iⁿ⁺¹) ⟶ Spec_X (Sym (I/I²)) = N_X Y` is a closed immersion. -/
+/-- *The normal cone is a closed subscheme of the normal sheaf.* For an immersion
+$`i : X \longrightarrow Y`, the embedding
+$`C_X Y = \operatorname{Spec}_X\left(\bigoplus_n I^n/I^{n+1}\right) \longrightarrow \operatorname{Spec}_X(\operatorname{Sym}(I/I^2)) = N_X Y`
+is a closed immersion. -/
 instance isClosedImmersion_normalConeToNormalSheaf :
     IsClosedImmersion i.normalConeToNormalSheaf := by
   rw [normalConeToNormalSheaf_eq_relativeSpecMap]

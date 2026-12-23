@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Colimit
 public import TauCeti.AlgebraicGeometry.Limits.Affine.Basic
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 
+set_option doc.verso true
+
 /-!
 # Finitely presented sheaves on affine inverse limits
 
@@ -17,8 +19,8 @@ a finitely presented module at a stage. A finite family over the same filtered
 index category admits models at one common stage, so chart coefficients can be
 approximated together.
 
-`CategoryTheory.Functor.exists_finitePresentation_model_of_ring_colimit` gives
-the model over a stage ring. `CategoryTheory.Functor.exists_isoSpec_colimit_of_isLimit`
+{name}`CategoryTheory.Functor.exists_finitePresentation_model_of_ring_colimit` gives
+the model over a stage ring. {name}`CategoryTheory.Functor.exists_isoSpec_colimit_of_isLimit`
 transports its descent isomorphism to the given affine limit and its projections.
 -/
 

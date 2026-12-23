@@ -9,57 +9,74 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.LogCanonical
 public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pluriforms with poles along an effective Cartier divisor
 
-Let `X` be a smooth scheme over `Spec R` and `E` an effective Cartier divisor on `X`, with twisted
-canonical line `ω_{X/R}(E) = det Ω_{X/R} ⊗ 𝒪_X(E)` (`TauCeti.AlgebraicGeometry.logCanonical`).
-The *`m`-pluriforms* of the pair `(X, E)` are the global sections of the tensor power
-`ω_{X/R}(E)^{⊗m}`. Locally, where `E` is cut out by a nonzerodivisor `t`, their local sections
-correspond to `m`-fold tensors of top-degree forms that become regular after multiplication by
-`tᵐ`; for a reduced strict normal-crossing divisor these are classically the logarithmic
-`m`-pluriforms (Esnault–Viehweg, Definition 2.1 and Properties 2.2). Neither identification is
-made in this file.
+Let $`X` be a smooth scheme over $`\operatorname{Spec} R` and $`E` an effective Cartier divisor on
+$`X`, with twisted canonical line $`\omega_{X/R}(E) = \det \Omega_{X/R} \otimes \mathcal{O}_X(E)`
+({name}`TauCeti.AlgebraicGeometry.logCanonical`). The _$`m`-pluriforms_ of the pair $`(X, E)` are
+the global sections of the tensor power $`\omega_{X/R}(E)^{\otimes m}`. Locally, where $`E` is cut
+out by a nonzerodivisor $`t`, their local sections correspond to $`m`-fold tensors of top-degree
+forms that become regular after multiplication by $`t^m`; for a reduced strict normal-crossing
+divisor these are classically the logarithmic $`m`-pluriforms (Esnault–Viehweg, Definition 2.1 and
+Properties 2.2). Neither identification is made in this file.
 
 These modules carry the operations needed to compare the plurigenera of different pairs:
 
-* in degree zero they are the regular functions on `X` (`pluriformSectionsZeroEquiv`), and in
-  degree one the global sections of `ω_{X/R}(E)` (`pluriformSectionsOneEquiv`);
-* pluriforms of degrees `m` and `n` multiply to a pluriform of degree `n + m`
-  (`pluriformMul`), the product vanishes nowhere exactly where both factors vanish nowhere
-  (`nonvanishingLocus_pluriformMul`), and on a reduced irreducible scheme a product of nonzero
-  pluriforms is nonzero (`pluriformMul_ne_zero`);
-* pluriforms pull back along every morphism `f : X ⟶ Y` over `Spec R` whose cotangent map is an
-  isomorphism, such as an open immersion or an isomorphism, once `f⁻¹ E` is effective Cartier
-  (`pluriformPullback`). The nonvanishing locus of a pulled-back pluriform is the preimage
-  (`nonvanishingLocus_pluriformPullback`), so pullback is injective when `f` is dominant and
-  `Y` is reduced (`injective_pluriformPullback`), and bijective when `f` is an isomorphism
-  (`pluriformPullbackEquivOfIsIso`).
+* in degree zero they are the regular functions on $`X`
+  ({forward (full := TauCeti.AlgebraicGeometry.pluriformSectionsZeroEquiv)}`pluriformSectionsZeroEquiv`),
+  and in degree one the global sections of $`\omega_{X/R}(E)`
+  ({forward (full := TauCeti.AlgebraicGeometry.pluriformSectionsOneEquiv)}`pluriformSectionsOneEquiv`);
+* pluriforms of degrees $`m` and $`n` multiply to a pluriform of degree $`n + m`
+  ({forward (full := TauCeti.AlgebraicGeometry.pluriformMul)}`pluriformMul`), the product vanishes
+  nowhere exactly where both factors vanish nowhere
+  ({forward (full := TauCeti.AlgebraicGeometry.nonvanishingLocus_pluriformMul)}`nonvanishingLocus_pluriformMul`),
+  and on a reduced irreducible scheme a product of nonzero pluriforms is nonzero
+  ({forward (full := TauCeti.AlgebraicGeometry.pluriformMul_ne_zero)}`pluriformMul_ne_zero`);
+* pluriforms pull back along every morphism $`f : X \longrightarrow Y` over $`\operatorname{Spec} R`
+  whose cotangent map is an isomorphism, such as an open immersion or an isomorphism, once
+  $`f^{-1} E` is effective Cartier
+  ({forward (full := TauCeti.AlgebraicGeometry.pluriformPullback)}`pluriformPullback`). The
+  nonvanishing locus of a pulled-back pluriform is the preimage
+  ({forward (full := TauCeti.AlgebraicGeometry.nonvanishingLocus_pluriformPullback)}`nonvanishingLocus_pluriformPullback`),
+  so pullback is injective when $`f` is dominant and $`Y` is reduced
+  ({forward (full := TauCeti.AlgebraicGeometry.injective_pluriformPullback)}`injective_pluriformPullback`),
+  and bijective when $`f` is an isomorphism
+  ({forward (full := TauCeti.AlgebraicGeometry.pluriformPullbackEquivOfIsIso)}`pluriformPullbackEquivOfIsIso`).
 
-The pair `(X, E)` satisfies `NegLogKodaira` when it has no nonzero `m`-pluriform for any `m > 0`.
-For a reduced strict normal-crossing divisor on a smooth proper variety this is classically the
-condition that the logarithmic Kodaira dimension of `X ∖ E` is `-∞`; for an arbitrary effective
-Cartier divisor it is just this vanishing condition on the twisted plurigenera. Degree zero is
-excluded: the constant function `1` is a nonzero `0`-pluriform on every nonempty scheme
-(`nontrivial_pluriformSections_zero`). The condition is invariant under isomorphisms of pairs
-(`negLogKodaira_iff_of_isIso`), passes from a dense open to the whole of a reduced scheme
-(`NegLogKodaira.of_isDominant`), and fails on a nonempty scheme whose twisted canonical line is
-trivial (`not_negLogKodaira_of_mk_logCanonical_eq_one`); classically this is the case for an
-elliptic curve with empty boundary and for the projective line with boundary `{0, ∞}`.
+The pair $`(X, E)` satisfies
+{forward (full := TauCeti.AlgebraicGeometry.NegLogKodaira)}`NegLogKodaira` when it has no nonzero
+$`m`-pluriform for any $`m > 0`. For a reduced strict normal-crossing divisor on a smooth proper
+variety this is classically the condition that the logarithmic Kodaira dimension of $`X \setminus E`
+is $`-\infty`; for an arbitrary effective Cartier divisor it is just this vanishing condition on the
+twisted plurigenera. Degree zero is excluded: the constant function $`1` is a nonzero $`0`-pluriform
+on every nonempty scheme
+({forward (full := TauCeti.AlgebraicGeometry.nontrivial_pluriformSections_zero)}`nontrivial_pluriformSections_zero`).
+The condition is invariant under isomorphisms of pairs
+({forward (full := TauCeti.AlgebraicGeometry.negLogKodaira_iff_of_isIso)}`negLogKodaira_iff_of_isIso`),
+passes from a dense open to the whole of a reduced scheme
+({forward (full := TauCeti.AlgebraicGeometry.NegLogKodaira.of_isDominant)}`NegLogKodaira.of_isDominant`),
+and fails on a nonempty scheme whose twisted canonical line is trivial
+({forward (full := TauCeti.AlgebraicGeometry.not_negLogKodaira_of_mk_logCanonical_eq_one)}`not_negLogKodaira_of_mk_logCanonical_eq_one`);
+classically this is the case for an elliptic curve with empty boundary and for the projective line
+with boundary $`\{0, \infty\}`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.pluriformSections R X hE m`: the global sections of
-  `ω_{X/R}(E)^{⊗m}`.
-* `TauCeti.AlgebraicGeometry.pluriformMul`: multiplication of pluriforms.
-* `TauCeti.AlgebraicGeometry.pluriformPullback`: pullback of pluriforms along a morphism with
-  invertible cotangent map.
-* `TauCeti.AlgebraicGeometry.NegLogKodaira`: vanishing of all positive twisted plurigenera.
+* {forward}`TauCeti.AlgebraicGeometry.pluriformSections`: the global sections of
+  $`\omega_{X/R}(E)^{\otimes m}`.
+* {forward}`TauCeti.AlgebraicGeometry.pluriformMul`: multiplication of pluriforms.
+* {forward}`TauCeti.AlgebraicGeometry.pluriformPullback`: pullback of pluriforms along a morphism
+  with invertible cotangent map.
+* {forward}`TauCeti.AlgebraicGeometry.NegLogKodaira`: vanishing of all positive twisted plurigenera.
 
 ## References
 
-* H. Esnault and E. Viehweg, *Lectures on Vanishing Theorems*, DMV Seminar 20, Birkhäuser, 1992,
+* H. Esnault and E. Viehweg, _Lectures on Vanishing Theorems_, DMV Seminar 20, Birkhäuser, 1992,
   §2, Definition 2.1 and Properties 2.2 (b), (c).
 -/
 
@@ -81,47 +98,48 @@ section Sections
 variable (X : Scheme.{u}) [X.Over (Spec (.of R))] [Smooth (X ↘ Spec (.of R))]
   {E : X.IdealSheafData} (hE : E.IsEffectiveCartier)
 
-/-- The **`m`-pluriforms** of a smooth scheme `X` over `Spec R` with poles along an effective
-Cartier divisor `E`: the global sections of the `m`-th tensor power `ω_{X/R}(E)^{⊗m}` of the
-twisted canonical line. They form a module over the regular functions on `X`, and hence over
-`R`. -/
+/-- The *{lean}`m`-pluriforms* of a smooth scheme {lean}`X` over $`\operatorname{Spec} R` with poles
+along an effective Cartier divisor {lean}`E`: the global sections of the {lean}`m`-th tensor power
+$`\omega_{X/R}(E)^{\otimes m}` of the twisted canonical line. They form a module over the regular
+functions on {lean}`X`, and hence over {lean}`R`. -/
 abbrev pluriformSections (m : ℕ) : Type u :=
   Γ(TauCeti.tensorPow (logCanonical R X hE).obj m, ⊤)
 
-/-- **Pluriforms of degree zero** are the regular functions on `X`: the zeroth tensor power is
+/-- *Pluriforms of degree zero* are the regular functions on {lean}`X`: the zeroth tensor power is
 the structure sheaf. -/
 def pluriformSectionsZeroEquiv : pluriformSections R X hE 0 ≃ₗ[Γ(X, ⊤)] Γ(X, ⊤) :=
   -- The monoidal unit of `X.Modules` is the structure sheaf `SheafOfModules.unit`, whose module
   -- of sections over `⊤` is `Γ(X, ⊤)` acting on itself.
   LinearEquiv.refl _ _
 
-/-- `pluriformSectionsZeroEquiv` is the identity on underlying sections. -/
+/-- {name}`pluriformSectionsZeroEquiv` is the identity on underlying sections. -/
 lemma pluriformSectionsZeroEquiv_apply (s : pluriformSections R X hE 0) :
     pluriformSectionsZeroEquiv R X hE s = s :=
   (rfl)
 
-/-- The inverse of `pluriformSectionsZeroEquiv` is the identity on underlying sections. -/
+/-- The inverse of {name}`pluriformSectionsZeroEquiv` is the identity on underlying sections. -/
 lemma pluriformSectionsZeroEquiv_symm_apply (r : Γ(X, ⊤)) :
     (pluriformSectionsZeroEquiv R X hE).symm r = r :=
   (rfl)
 
-/-- A nonempty scheme has a nonzero pluriform of degree zero, the constant function `1`. -/
+/-- A nonempty scheme has a nonzero pluriform of degree zero, the constant function $`1`. -/
 instance nontrivial_pluriformSections_zero [Nonempty X] :
     Nontrivial (pluriformSections R X hE 0) :=
   (pluriformSectionsZeroEquiv R X hE).symm.injective.nontrivial
 
-/-- **Pluriforms of degree one** are the global sections of the twisted canonical line, through
-the right unitor `ω_{X/R}(E) ⊗ 𝒪_X ≅ ω_{X/R}(E)`. -/
+/-- *Pluriforms of degree one* are the global sections of the twisted canonical line, through
+the right unitor $`\omega_{X/R}(E) \otimes \mathcal{O}_X \cong \omega_{X/R}(E)`. -/
 def pluriformSectionsOneEquiv :
     pluriformSections R X hE 1 ≃ₗ[Γ(X, ⊤)] Γ((logCanonical R X hE).obj, ⊤) :=
   sectionsLinearEquiv (ρ_ _) ⊤
 
-/-- `pluriformSectionsOneEquiv` is the component of the right unitor. -/
+/-- {name}`pluriformSectionsOneEquiv` is the component of the right unitor. -/
 lemma pluriformSectionsOneEquiv_apply (s : pluriformSections R X hE 1) :
     pluriformSectionsOneEquiv R X hE s = (ρ_ (logCanonical R X hE).obj).hom.app ⊤ s :=
   sectionsLinearEquiv_apply _ _ _
 
-/-- The inverse of `pluriformSectionsOneEquiv` tensors a section with the constant function `1`. -/
+/-- The inverse of {name}`pluriformSectionsOneEquiv` tensors a section with the constant function
+$`1`. -/
 lemma pluriformSectionsOneEquiv_symm_apply (s : Γ((logCanonical R X hE).obj, ⊤)) :
     (pluriformSectionsOneEquiv R X hE).symm s =
       tmulRight (logCanonical R X hE).obj (L := 𝟙_ X.Modules) (1 : Γ(X, ⊤)) s :=
@@ -136,10 +154,10 @@ lemma nonvanishingLocus_pluriformSectionsOneEquiv (s : pluriformSections R X hE 
 
 /-! ### Multiplication -/
 
-/-- **Multiplication of pluriforms.** The product of an `m`-pluriform `s` and an `n`-pluriform
-`t` is the `(n + m)`-pluriform `s ⊗ t`, through the block decomposition
-`ω^{⊗m} ⊗ ω^{⊗n} ≅ ω^{⊗(n + m)}` (`TauCeti.tensorPowAddIso`). It is bilinear over the regular
-functions on `X`. -/
+/-- *Multiplication of pluriforms.* The product of an {lean}`m`-pluriform $`s` and an
+{lean}`n`-pluriform $`t` is the $`(n + m)`-pluriform $`s \otimes t`, through the block decomposition
+$`\omega^{\otimes m} \otimes \omega^{\otimes n} \cong \omega^{\otimes(n + m)}`
+({name}`TauCeti.tensorPowAddIso`). It is bilinear over the regular functions on {lean}`X`. -/
 def pluriformMul (m n : ℕ) :
     pluriformSections R X hE m →ₗ[Γ(X, ⊤)] pluriformSections R X hE n →ₗ[Γ(X, ⊤)]
       pluriformSections R X hE (n + m) :=
@@ -149,7 +167,7 @@ def pluriformMul (m n : ℕ) :
 
 variable {R X hE}
 
-/-- The product of pluriforms is the image of `s ⊗ t` under the block decomposition. -/
+/-- The product of pluriforms is the image of $`s \otimes t` under the block decomposition. -/
 lemma pluriformMul_apply {m n : ℕ} (s : pluriformSections R X hE m)
     (t : pluriformSections R X hE n) :
     pluriformMul R X hE m n s t =
@@ -168,7 +186,7 @@ lemma pluriformMul_pluriformSectionsZeroEquiv_symm {n : ℕ} (r : Γ(X, ⊤))
   -- is a section of `𝟙_ X.Modules` and the left unitor applies.
   exact leftUnitor_hom_app_tmulRight r t
 
-/-- **The product vanishes nowhere exactly where both factors vanish nowhere.** -/
+/-- *The product vanishes nowhere exactly where both factors vanish nowhere.* -/
 @[simp]
 theorem nonvanishingLocus_pluriformMul {m n : ℕ} (s : pluriformSections R X hE m)
     (t : pluriformSections R X hE n) :
@@ -178,8 +196,8 @@ theorem nonvanishingLocus_pluriformMul {m n : ℕ} (s : pluriformSections R X hE
         (TauCeti.tensorPow (logCanonical R X hE).obj n).nonvanishingLocus t := by
   rw [pluriformMul_apply, nonvanishingLocus_hom_app, nonvanishingLocus_tmulRight]
 
-/-- **Pluriforms on a reduced irreducible scheme have no zero divisors**: the product of two
-nonzero pluriforms is nonzero, as for sections of any invertible sheaves (`tmulRight_ne_zero`). -/
+/-- *Pluriforms on a reduced irreducible scheme have no zero divisors*: the product of two nonzero
+pluriforms is nonzero, as for sections of any invertible sheaves ({name}`tmulRight_ne_zero`). -/
 theorem pluriformMul_ne_zero [IsReduced X] [IrreducibleSpace X] {m n : ℕ}
     {s : pluriformSections R X hE m} {t : pluriformSections R X hE n} (hs : s ≠ 0) (ht : t ≠ 0) :
     pluriformMul R X hE m n s t ≠ 0 := by
@@ -198,10 +216,10 @@ variable {X Y : Scheme.{u}} [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
   (f : X ⟶ Y) [f.IsOver (Spec (.of R))] [IsIso (cotangentMap R f)]
   {E : Y.IdealSheafData} (hE : E.IsEffectiveCartier) (hE' : (E.comap f).IsEffectiveCartier)
 
-/-- The comparison `f^* (ω_{Y/R}(E)^{⊗m}) ≅ ω_{X/R}(f⁻¹ E)^{⊗m}` for a morphism with invertible
-cotangent map: pullback of line bundles commutes with tensor powers
-(`CategoryTheory.Functor.mapTensorPowIso`), and carries the twisted canonical line of `Y` to that
-of `X` (`pullbackLogCanonicalIso`). -/
+/-- The comparison $`f^*(\omega_{Y/R}(E)^{\otimes m}) \cong \omega_{X/R}(f^{-1} E)^{\otimes m}` for
+a morphism with invertible cotangent map: pullback of line bundles commutes with tensor powers
+({name}`CategoryTheory.Functor.mapTensorPowIso`), and carries the twisted canonical line of
+{lean}`Y` to that of {lean}`X` ({name}`pullbackLogCanonicalIso`). -/
 def pullbackTensorPowLogCanonicalIso (m : ℕ) :
     (Scheme.Modules.pullback f).obj (TauCeti.tensorPow (logCanonical R Y hE).obj m) ≅
       TauCeti.tensorPow (logCanonical R X hE').obj m :=
@@ -211,10 +229,11 @@ def pullbackTensorPowLogCanonicalIso (m : ℕ) :
       TauCeti.tensorPowMapIso (pullbackLogCanonicalIso R f hE hE') m ≪≫
       (InvertibleSheaf.objTensorPowIso _ m).symm)
 
-/-- **Pullback of pluriforms** along a morphism `f : X ⟶ Y` over `Spec R` whose cotangent map is an
-isomorphism, such as an open immersion or an isomorphism, when `f⁻¹ E` is effective Cartier: the
-pullback of sections of `ω_{Y/R}(E)^{⊗m}`, followed by `pullbackTensorPowLogCanonicalIso`. For
-an open immersion this is restriction of pluriforms to an open subscheme. -/
+/-- *Pullback of pluriforms* along a morphism $`f : X \longrightarrow Y` over
+$`\operatorname{Spec} R` whose cotangent map is an isomorphism, such as an open immersion or an
+isomorphism, when $`f^{-1} E` is effective Cartier: the pullback of sections of
+$`\omega_{Y/R}(E)^{\otimes m}`, followed by {name}`pullbackTensorPowLogCanonicalIso`. For an open
+immersion this is restriction of pluriforms to an open subscheme. -/
 def pluriformPullback (m : ℕ) :
     pluriformSections R Y hE m →ₗ[R] pluriformSections R X hE' m where
   toFun s := (pullbackTensorPowLogCanonicalIso R f hE hE' m).hom.app ⊤
@@ -231,7 +250,7 @@ def pluriformPullback (m : ℕ) :
     rw [h, f.appTop_baseRingToGlobalSections]
 
 /-- The pullback of a pluriform is its pullback as a section, transported by
-`pullbackTensorPowLogCanonicalIso`. -/
+{name}`pullbackTensorPowLogCanonicalIso`. -/
 lemma pluriformPullback_apply {m : ℕ} (s : pluriformSections R Y hE m) :
     pluriformPullback R f hE hE' m s =
       (pullbackTensorPowLogCanonicalIso R f hE hE' m).hom.app ⊤
@@ -239,7 +258,7 @@ lemma pluriformPullback_apply {m : ℕ} (s : pluriformSections R Y hE m) :
           f.preimage_top.ge s) :=
   (rfl)
 
-/-- **The nonvanishing locus of a pulled-back pluriform is the preimage** of the nonvanishing
+/-- *The nonvanishing locus of a pulled-back pluriform is the preimage* of the nonvanishing
 locus of the pluriform. -/
 @[simp]
 theorem nonvanishingLocus_pluriformPullback {m : ℕ} (s : pluriformSections R Y hE m) :
@@ -249,10 +268,11 @@ theorem nonvanishingLocus_pluriformPullback {m : ℕ} (s : pluriformSections R Y
   rw [pluriformPullback_apply, nonvanishingLocus_hom_app,
     Scheme.Hom.nonvanishingLocus_pullbackSectionsLE, top_inf_eq]
 
-/-- **Pullback to a dense open is injective.** If `f` is dominant and `Y` is reduced, a nonzero
-pluriform on `Y` pulls back to a nonzero pluriform on `X`, as for sections of any invertible sheaf
-(`Scheme.Hom.pullbackSections_injective_of_isDominant`). In particular, on a reduced irreducible
-scheme, restriction of pluriforms to a nonempty open subscheme is injective. -/
+/-- *Pullback to a dense open is injective.* If {lean}`f` is dominant and {lean}`Y` is reduced, a
+nonzero pluriform on {lean}`Y` pulls back to a nonzero pluriform on {lean}`X`, as for sections of
+any invertible sheaf ({name}`Scheme.Hom.pullbackSections_injective_of_isDominant`). In particular,
+on a reduced irreducible scheme, restriction of pluriforms to a nonempty open subscheme is
+injective. -/
 theorem injective_pluriformPullback [IsReduced Y] [IsDominant f] (m : ℕ) :
     Function.Injective (pluriformPullback R f hE hE' m) := by
   refine (ConcreteCategory.bijective_of_isIso
@@ -260,7 +280,7 @@ theorem injective_pluriformPullback [IsReduced Y] [IsDominant f] (m : ℕ) :
   rw [funext (f.pullbackSectionsLE_top _)]
   exact f.pullbackSections_injective_of_isDominant ⊤
 
-/-- **Pullback along an isomorphism is bijective.** An isomorphism is an open immersion onto the
+/-- *Pullback along an isomorphism is bijective.* An isomorphism is an open immersion onto the
 whole target, over which pulling back sections is bijective. -/
 theorem bijective_pluriformPullback [IsIso f] (m : ℕ) :
     Function.Bijective (pluriformPullback R f hE hE' m) := by
@@ -289,45 +309,46 @@ section NegLogKodaira
 variable (X : Scheme.{u}) [X.Over (Spec (.of R))] [Smooth (X ↘ Spec (.of R))]
   {E : X.IdealSheafData} (hE : E.IsEffectiveCartier)
 
-/-- **Vanishing of all positive twisted plurigenera**: the pair `(X, E)` has no nonzero
-`m`-pluriform with poles along `E` for any `m > 0`. For a reduced strict normal-crossing divisor
-on a smooth proper variety this is the condition that the logarithmic Kodaira dimension of
-`X ∖ E` is `-∞`. Degree zero is excluded, since `1` is a nonzero `0`-pluriform on every nonempty
-scheme. -/
+/-- *Vanishing of all positive twisted plurigenera*: the pair $`(X, E)` has no nonzero
+$`m`-pluriform with poles along {lean}`E` for any $`m > 0`. For a reduced strict normal-crossing
+divisor on a smooth proper variety this is the condition that the logarithmic Kodaira dimension of
+$`X \setminus E` is $`-\infty`. Degree zero is excluded, since $`1` is a nonzero $`0`-pluriform on
+every nonempty scheme. -/
 def NegLogKodaira : Prop :=
   ∀ m : ℕ, 0 < m → ∀ s : pluriformSections R X hE m, s = 0
 
 variable {R X hE}
 
-/-- `NegLogKodaira` is the vanishing of every positive-degree pluriform. -/
+/-- {name}`NegLogKodaira` is the vanishing of every positive-degree pluriform. -/
 lemma negLogKodaira_iff :
     NegLogKodaira R X hE ↔ ∀ m : ℕ, 0 < m → ∀ s : pluriformSections R X hE m, s = 0 :=
   Iff.rfl
 
-/-- `NegLogKodaira` says that each positive-degree module of pluriforms is zero. -/
+/-- {name}`NegLogKodaira` says that each positive-degree module of pluriforms is zero. -/
 lemma negLogKodaira_iff_subsingleton :
     NegLogKodaira R X hE ↔ ∀ m : ℕ, 0 < m → Subsingleton (pluriformSections R X hE m) := by
   exact forall₂_congr fun m _ ↦ (subsingleton_iff_forall_eq 0).symm
 
-/-- Under `NegLogKodaira`, every pluriform of positive degree vanishes. -/
+/-- Under {name}`NegLogKodaira`, every pluriform of positive degree vanishes. -/
 lemma NegLogKodaira.eq_zero (h : NegLogKodaira R X hE) {m : ℕ} (hm : 0 < m)
     (s : pluriformSections R X hE m) : s = 0 :=
   h m hm s
 
-/-- `NegLogKodaira` fails exactly when some positive degree has a nonzero pluriform. -/
+/-- {name}`NegLogKodaira` fails exactly when some positive degree has a nonzero pluriform. -/
 lemma not_negLogKodaira_iff :
     ¬NegLogKodaira R X hE ↔ ∃ m : ℕ, 0 < m ∧ ∃ s : pluriformSections R X hE m, s ≠ 0 := by
   simp only [negLogKodaira_iff, not_forall, exists_prop]
 
-/-- **One nonzero positive pluriform rules out `NegLogKodaira`.** -/
+/-- *One nonzero positive pluriform rules out {name}`NegLogKodaira`.* -/
 lemma not_negLogKodaira_of_ne_zero {m : ℕ} (hm : 0 < m) {s : pluriformSections R X hE m}
     (hs : s ≠ 0) : ¬NegLogKodaira R X hE :=
   fun h ↦ hs (h.eq_zero hm s)
 
-/-- **A trivial twisted canonical line rules out `NegLogKodaira`.** If `ω_{X/R}(E)` has trivial
-class in the Picard group and `X` is nonempty, then `ω_{X/R}(E)` has a nowhere-vanishing global
-section, which is a nonzero `1`-pluriform. Classically the twisted canonical line is trivial for
-an elliptic curve with empty boundary and for the projective line with boundary `{0, ∞}`. -/
+/-- *A trivial twisted canonical line rules out {name}`NegLogKodaira`.* If $`\omega_{X/R}(E)` has
+trivial class in the Picard group and {lean}`X` is nonempty, then $`\omega_{X/R}(E)` has a
+nowhere-vanishing global section, which is a nonzero $`1`-pluriform. Classically the twisted
+canonical line is trivial for an elliptic curve with empty boundary and for the projective line with
+boundary $`\{0, \infty\}`. -/
 theorem not_negLogKodaira_of_mk_logCanonical_eq_one [Nonempty X]
     (h : LineBundleClass.mk (logCanonical R X hE) = 1) : ¬NegLogKodaira R X hE := by
   -- The basic open set of the function `1` is a nonvanishing locus of a global section.
@@ -348,15 +369,15 @@ variable {Y : Scheme.{u}} [Y.Over (Spec (.of R))] [Smooth (Y ↘ Spec (.of R))]
   (f : X ⟶ Y) [f.IsOver (Spec (.of R))] [IsIso (cotangentMap R f)]
   {D : Y.IdealSheafData} (hD : D.IsEffectiveCartier) (hD' : (D.comap f).IsEffectiveCartier)
 
-/-- **`NegLogKodaira` passes from a dense open.** If `f : X ⟶ Y` has invertible cotangent map and
-is dominant, `Y` is reduced, and `(X, f⁻¹ D)` satisfies `NegLogKodaira`, then so does `(Y, D)`:
-pullback of pluriforms is injective. -/
+/-- *{name}`NegLogKodaira` passes from a dense open.* If $`f : X \longrightarrow Y` has invertible
+cotangent map and is dominant, {lean}`Y` is reduced, and $`(X, f^{-1} D)` satisfies
+{name}`NegLogKodaira`, then so does $`(Y, D)`: pullback of pluriforms is injective. -/
 theorem NegLogKodaira.of_isDominant [IsReduced Y] [IsDominant f]
     (h : NegLogKodaira R X hD') : NegLogKodaira R Y hD :=
   fun m hm s ↦ injective_pluriformPullback R f hD hD' m <| by
     rw [h.eq_zero hm (pluriformPullback R f hD hD' m s), map_zero]
 
-/-- **`NegLogKodaira` is invariant under isomorphisms of pairs.** -/
+/-- *{name}`NegLogKodaira` is invariant under isomorphisms of pairs.* -/
 theorem negLogKodaira_iff_of_isIso [IsIso f] :
     NegLogKodaira R X hD' ↔ NegLogKodaira R Y hD := by
   simp only [negLogKodaira_iff_subsingleton]

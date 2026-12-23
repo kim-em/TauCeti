@@ -6,45 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Theta.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta structures pulled back along homomorphisms
 
-Let `X` on a line bundle `L` over a group scheme `G` and `X'` on `L'` over `G'` be theta structures
-over a ring `R` for the same finite group `H` and the same subgroup `Lg`, with points `z` and `z'`.
-This file proves their rigidity along homomorphisms: if `H` has odd order, the coordinates `X t`
-span the global sections of `L`, every global function on `G` comes from `R`, and a homomorphism
-`f : G ⟶ G'` carries `z s` to `z' s` and pulls the class of `L'` back to the class of `L`, then `f`
-matches the coordinates up to a unit.
+Let $`X` on a line bundle $`L` over a group scheme $`G` and $`X'` on $`L'` over $`G'` be theta
+structures over a ring $`R` for the same finite group $`H` and the same subgroup $`Lg`, with points
+$`z` and $`z'`. This file proves their rigidity along homomorphisms: if $`H` has odd order, the
+coordinates $`X(t)` span the global sections of $`L`, every global function on $`G` comes from $`R`,
+and a homomorphism $`f : G \longrightarrow G'` carries $`z(s)` to $`z'(s)` and pulls the class of
+$`L'` back to the class of $`L`, then $`f` matches the coordinates up to a unit.
 
-The proof reduces to `IsThetaStructure.exists_pullback_iso_of_intertwines`. Take an `R`-linear
-lift `T` of `f` from `L'` to `L` and the lifts `U m s`, `U' m s` of `y ↦ z s · y ^ m` and
-`y ↦ z' s · y ^ m` given by the theta laws. As `f` is a homomorphism carrying `z` to `z'`, the
-composites `T ∘ U' m s` and `U m s ∘ T` lift the same morphism, so they are proportional by some
-`b m s : R`. These scalars cancel in the relation
-`U 1 (s + s) ∘ U (-1) 0 ∘ U 1 s = U 1 s ∘ U (-1) 0`, which holds on the coordinates and hence
-everywhere. Evaluated at `X' (-s)` it gives
-`T (X' (s + s)) = U 1 (s + s) (T (X' 0))`, and every element of `H` is some `s + s` as the order of
-`H` is odd.
+The proof reduces to
+{name (full := TauCeti.AlgebraicGeometry.IsThetaStructure.exists_pullback_iso_of_intertwines)}`IsThetaStructure.exists_pullback_iso_of_intertwines`.
+Take an $`R`-linear lift $`T` of $`f` from $`L'` to $`L` and the lifts $`U(m, s)`, $`U'(m, s)` of
+$`y \mapsto z s \cdot y^m` and $`y \mapsto z' s \cdot y^m` given by the theta laws. As $`f` is a
+homomorphism carrying $`z` to $`z'`, the composites $`T \circ U' m s` and $`U m s \circ T` lift the
+same morphism, so they are proportional by some $`b(m, s) \in R`. These scalars cancel in the
+relation $`U 1 (s + s) \circ U (-1) 0 \circ U 1 s = U 1 s \circ U (-1) 0`, which holds on the
+coordinates and hence everywhere. Evaluated at $`X'(-s)` it gives
+$`T(X'(s + s)) = U(1, s + s)(T(X'(0)))`, and every element of $`H` is some $`s + s` as the order of
+$`H` is odd.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsThetaStructure.exists_pullback_iso_of_mk_eq_pullback`: a
-  homomorphism carrying `z` to `z'` along which the class of `L` is the pull-back of the class of
-  `L'` matches the coordinates up to a unit: some isomorphism `f^* L' ≅ L` carries the pull-back
-  of every `X' s` to `a • X s`.
-* `TauCeti.AlgebraicGeometry.IsThetaStructure.add_self_mul_inv_mul_eq_mul_inv`: the relation
-  `U 1 (s + s) ∘ U (-1) 0 ∘ U 1 s = U 1 s ∘ U (-1) 0` between the lifts of a theta structure.
+* {forward}`TauCeti.AlgebraicGeometry.IsThetaStructure.exists_pullback_iso_of_mk_eq_pullback`: a
+  homomorphism carrying $`z` to $`z'` along which the class of $`L` is the pull-back of the class of
+  $`L'` matches the coordinates up to a unit: some isomorphism $`f^* L' \cong L` carries the
+  pull-back of every $`X'(s)` to $`a \cdot X s`.
+* {forward}`TauCeti.AlgebraicGeometry.IsThetaStructure.add_self_mul_inv_mul_eq_mul_inv`: the
+  relation $`U 1 (s + s) \circ U (-1) 0 \circ U 1 s = U 1 s \circ U (-1) 0` between the lifts of a
+  theta structure.
 
 ## References
 
-* D. Mumford, *On the equations defining abelian varieties I*, Invent. Math. 1 (1966),
+* D. Mumford, _On the equations defining abelian varieties I_, Invent. Math. 1 (1966),
   287–354, §§1–2.
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/Shimura/ThetaGroup.lean`, declaration
-  `New.Variety.IsThetaStructure.pull_eq_of_picClass_eq`, restated for sheaves of modules and the
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [grh/src/Lib/Shimura/ThetaGroup.lean][ThetaGroup], declaration of the source on the
+  pull-back of theta structures with equal Picard classes, restated for sheaves of modules and the
   lifts on Tau Ceti.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ThetaGroup]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaGroup.lean
 -/
 
 public section
@@ -68,10 +76,10 @@ variable {R : Type u} [CommRing R] {G G' : Over (Spec (.of R))} [GrpObj G] [GrpO
 
 namespace IsThetaStructure
 
-/-- Let the coordinates of a theta structure span the global sections, and let `U m s` move
-`X t` to `c s t • X (m • (s + t))`, as the lift of `y ↦ z s · y ^ m` does. Then the lift
-`U (-1) 0` of the inversion conjugates the shifts: `U 1 (s + s) ∘ U (-1) 0 ∘ U 1 s` equals
-`U 1 s ∘ U (-1) 0`. -/
+/-- Let the coordinates of a theta structure span the global sections, and let $`U(m, s)` move
+$`X(t)` to $`c s t \cdot X (m \cdot (s + t))`, as the lift of $`y \mapsto z s \cdot y^m` does. Then
+the lift {lean}`U (-1) 0` of the inversion conjugates the shifts:
+{lean}`U 1 (s + s) ∘ U (-1) 0 ∘ U 1 s` equals {lean}`U 1 s ∘ U (-1) 0`. -/
 theorem add_self_mul_inv_mul_eq_mul_inv (h : IsThetaStructure Lg z L X c)
     (h_span : span R (Set.range X) = ⊤)
     {U : ℤˣ → H → Module.End R Γ(L.obj, ⊤)}
@@ -93,13 +101,14 @@ theorem add_self_mul_inv_mul_eq_mul_inv (h : IsThetaStructure Lg z L X c)
   congr 2
   abel
 
-/-- **Rigidity of theta structures along homomorphisms.** Let `X` on `L` over `G` and `X'` on `L'`
-over `G'` be theta structures for the same group `H` of odd order and the same subgroup `Lg`, let
-the coordinates `X t` span the global sections of `L`, and let every global function on `G` come
-from `R`. If a homomorphism `f : G ⟶ G'` carries the points `z s` to `z' s` and the class of `L` is
-the pull-back of the class of `L'`, then `f` matches the coordinates up to a unit: some isomorphism
-`f^* L' ≅ L` carries the pull-back of every `X' s` to `a • X s`, for a single `a : R` whose image
-in the global functions on `G` is a unit. -/
+/-- *Rigidity of theta structures along homomorphisms.* Let {lean}`X` on {lean}`L` over {lean}`G`
+and {lean}`X'` on {lean}`L'` over {lean}`G'` be theta structures for the same group {lean}`H` of odd
+order and the same subgroup {lean}`Lg`, let the coordinates $`X(t)` span the global sections of
+{lean}`L`, and let every global function on {lean}`G` come from {lean}`R`. If a homomorphism
+$`f : G \longrightarrow G'` carries the points $`z(s)` to $`z'(s)` and the class of {lean}`L` is the
+pull-back of the class of {lean}`L'`, then {lean}`f` matches the coordinates up to a unit: some
+isomorphism $`f^* L' \cong L` carries the pull-back of every $`X'(s)` to $`a \cdot X s`, for a
+single $`a : R` whose image in the global functions on {lean}`G` is a unit. -/
 theorem exists_pullback_iso_of_mk_eq_pullback (h : IsThetaStructure Lg z L X c)
     (h' : IsThetaStructure Lg z' L' X' c') (h_span : span R (Set.range X) = ⊤)
     (hR : Function.Surjective (Scheme.Modules.baseRingToGlobalSections R G.left))

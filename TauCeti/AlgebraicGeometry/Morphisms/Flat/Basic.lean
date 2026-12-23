@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import TauCeti.RingTheory.Flat.Localization
 import TauCeti.RingTheory.Flat.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat morphisms: restrictions, stalkwise descent and generic points
@@ -18,8 +21,8 @@ maps at all points lying over that open subset. On affine opens, flatness of a s
 flatness over the base of the localization at the corresponding prime.
 
 Flatness of stalk maps descends along morphisms with flat stalk maps, since a flat local
-homomorphism of local rings is faithfully flat. Hence if `g` is flat and surjective and `g ≫ f` is
-flat, then `f` is flat.
+homomorphism of local rings is faithfully flat. Hence if $`g` is flat and surjective and $`g \gg f`
+is flat, then $`f` is flat.
 
 A flat morphism of schemes is generalizing: every generization of the image of a point lifts to
 a generization of that point. Between irreducible schemes this forces the generic point of the
@@ -31,22 +34,26 @@ the generic fibre.
 
 ## Main results
 
-* `TauCeti.flat_respectsIso`: flat morphisms of schemes respect isomorphisms.
-* `TauCeti.flat_specAlgebraMap`, `TauCeti.surjective_specAlgebraMap`: if `S` is flat, resp.
-  faithfully flat, over `R`, then `Spec S ⟶ Spec R` is flat, resp. surjective.
-* `AlgebraicGeometry.Scheme.Hom.flat_restrict_iff`: the stalk criterion for flatness of a
+* {forward}`TauCeti.flat_respectsIso`: flat morphisms of schemes respect isomorphisms.
+* {forward}`TauCeti.flat_specAlgebraMap`, {forward}`TauCeti.surjective_specAlgebraMap`: if $`S` is
+  flat, resp. faithfully flat, over $`R`, then
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is flat, resp. surjective.
+* {forward}`AlgebraicGeometry.Scheme.Hom.flat_restrict_iff`: the stalk criterion for flatness of a
   restriction.
-* `AlgebraicGeometry.flat_stalkMap_iff`: on affine opens `x ∈ V ⊆ f⁻¹ U`, the stalk map at `x` is
-  flat iff the localization of `Γ(X, V)` at the prime of `x` is flat over `Γ(Y, U)`.
-* `AlgebraicGeometry.flat_stalkMap_specMap_iff`: the stalk map of `Spec S ⟶ Spec R` at `q` is flat
-  iff `S_q` is flat over `R`.
-* `AlgebraicGeometry.Scheme.Hom.faithfullyFlat_stalkMap`: a flat stalk map is faithfully flat.
-* `AlgebraicGeometry.Scheme.Hom.flat_stalkMap_of_comp`: flatness of stalk maps descends along
-  morphisms with flat stalk maps.
-* `AlgebraicGeometry.Flat.of_comp_surjective`: if `g` is flat and surjective and `g ≫ f` is flat,
-  then `f` is flat.
-* `AlgebraicGeometry.Scheme.Hom.genericPoint_eq_of_flat`: a flat morphism between irreducible
-  schemes sends the generic point to the generic point.
+* {forward}`AlgebraicGeometry.flat_stalkMap_iff`: on affine opens $`x \in V \subseteq f^{-1} U`, the
+  stalk map at $`x` is flat iff the localization of $`\Gamma(X, V)` at the prime of $`x` is flat
+  over $`\Gamma(Y, U)`.
+* {forward}`AlgebraicGeometry.flat_stalkMap_specMap_iff`: the stalk map of
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` at $`q` is flat iff $`S_q` is flat
+  over $`R`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.faithfullyFlat_stalkMap`: a flat stalk map is faithfully
+  flat.
+* {forward}`AlgebraicGeometry.Scheme.Hom.flat_stalkMap_of_comp`: flatness of stalk maps descends
+  along morphisms with flat stalk maps.
+* {forward}`AlgebraicGeometry.Flat.of_comp_surjective`: if $`g` is flat and surjective and
+  $`g \gg f` is flat, then $`f` is flat.
+* {forward}`AlgebraicGeometry.Scheme.Hom.genericPoint_eq_of_flat`: a flat morphism between
+  irreducible schemes sends the generic point to the generic point.
 
 ## References
 
@@ -69,12 +76,14 @@ instance flat_respectsIso :
   MorphismProperty.respectsIso_of_isStableUnderComposition
     (fun _ _ f (_ : IsIso f) ↦ inferInstance)
 
-/-- If `S` is flat over `R`, then `Spec S ⟶ Spec R` is flat. -/
+/-- If {lean}`S` is flat over {lean}`R`, then
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is flat. -/
 instance flat_specAlgebraMap (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Module.Flat R S] : Flat (Spec.algebraMap R S) :=
   HasRingHomProperty.Spec_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
 
-/-- If `S` is faithfully flat over `R`, then `Spec S ⟶ Spec R` is surjective. -/
+/-- If {lean}`S` is faithfully flat over {lean}`R`, then
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is surjective. -/
 instance surjective_specAlgebraMap (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S] : Surjective (Spec.algebraMap R S) :=
   ((flat_and_surjective_SpecMap_iff _).mpr
@@ -107,7 +116,7 @@ theorem flat_restrict_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) :
     exact (CommRingCat.flat.arrow_mk_iso_iff
       (morphismRestrictStalkMap f U x)).mpr (h x.val x.property)
 
-/-- **A flat stalk map is faithfully flat**, being a local homomorphism of local rings. -/
+/-- *A flat stalk map is faithfully flat*, being a local homomorphism of local rings. -/
 theorem faithfullyFlat_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
     (hf : (f.stalkMap x).hom.Flat) : (f.stalkMap x).hom.FaithfullyFlat := by
   algebraize [(f.stalkMap x).hom]
@@ -116,8 +125,9 @@ theorem faithfullyFlat_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
     inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
   exact .of_flat_of_isLocalHom
 
-/-- Flatness of stalk maps descends along flat morphisms: if `g` has flat stalk map at `x'` and
-`g ≫ f` has flat stalk map at `x'`, then `f` has flat stalk map at `g x'`. -/
+/-- Flatness of stalk maps descends along flat morphisms: if {lean}`g` has flat stalk map at
+{lean}`x'` and $`g \gg f` has flat stalk map at {lean}`x'`, then {lean}`f` has flat stalk map at
+{lean}`g x'`. -/
 theorem flat_stalkMap_of_comp {X X' Y : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) (x' : X')
     (hg : (g.stalkMap x').hom.Flat) (h : ((g ≫ f).stalkMap x').hom.Flat) :
     (f.stalkMap (g x')).hom.Flat := by
@@ -139,8 +149,8 @@ open CategoryTheory
 
 variable {X Y : Scheme.{u}}
 
-/-- On affine opens `x ∈ V ⊆ f⁻¹ U`, the stalk map of `f` at `x` is flat iff the localization of
-`Γ(X, V)` at the prime of `x` is flat over `Γ(Y, U)`. -/
+/-- On affine opens $`x \in V \subseteq f^{-1} U`, the stalk map of {lean}`f` at {lean}`x` is flat
+iff the localization of $`\Gamma(X, V)` at the prime of {lean}`x` is flat over $`\Gamma(Y, U)`. -/
 theorem flat_stalkMap_iff {f : X ⟶ Y} {x : X} (U : Y.Opens) (hU : IsAffineOpen U) (V : X.Opens)
     (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (hx : x ∈ V) :
     letI := (f.appLE U V hVU).hom.toAlgebra
@@ -152,7 +162,8 @@ theorem flat_stalkMap_iff {f : X ⟶ Y} {x : X} (U : Y.Opens) (hU : IsAffineOpen
   exact Localization.flat_localRingHom_iff _ _
     congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm
 
-/-- The stalk map of `Spec S ⟶ Spec R` at `q` is flat iff `S_q` is flat over `R`. -/
+/-- The stalk map of $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` at {lean}`q` is
+flat iff $`S_q` is flat over {lean}`R`. -/
 theorem flat_stalkMap_specMap_iff {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (q : PrimeSpectrum S) :
     ((Spec.map (CommRingCat.ofHom (algebraMap R S))).stalkMap q).hom.Flat ↔
@@ -162,8 +173,8 @@ theorem flat_stalkMap_specMap_iff {R S : Type u} [CommRing R] [CommRing S] [Alge
   simp only [CommRingCat.hom_ofHom] at h
   exact h.trans (Localization.flat_localRingHom_iff _ _ _)
 
-/-- **Flatness descends along flat surjections.** If `g` is flat and surjective and `g ≫ f` is
-flat, then `f` is flat. -/
+/-- *Flatness descends along flat surjections.* If {lean}`g` is flat and surjective and $`g \gg f`
+is flat, then {lean}`f` is flat. -/
 theorem Flat.of_comp_surjective {X' : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) [Flat g]
     [Surjective g] [Flat (g ≫ f)] : Flat f :=
   Flat.of_stalkMap f fun x ↦ by

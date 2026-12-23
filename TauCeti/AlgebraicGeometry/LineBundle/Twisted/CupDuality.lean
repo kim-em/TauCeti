@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Cohomology.CupProduct
 public import TauCeti.AlgebraicGeometry.Cohomology.Pairing
 public import TauCeti.AlgebraicGeometry.LineBundle.Twisted.DualCohomology
 
+set_option doc.verso true
+
 /-!
 # Line-bundle cup pairings with a cohomology functional
 

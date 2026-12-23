@@ -13,57 +13,81 @@ import TauCeti.AlgebraicGeometry.Modules.Differentials.BaseTower
 import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 import TauCeti.RingTheory.Kaehler.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback, cotangent map, and base change of relative differentials
 
-Let `f : X ⟶ Y` be a morphism of schemes fitting into a commutative square over affine bases
-`Spec S ⟶ Spec R` for a ring homomorphism `R → S`. Differentiating pulled-back local functions on
-`X` defines an `R`-derivation from `𝒪_Y` into `f_* Ω_{X/S}`; by the universal property of `Ω_{Y/R}`
-and the pullback–pushforward adjunction, this corresponds to a canonical morphism of `𝒪_X`-modules
-`relativeDifferentialsPullbackHom : f^* Ω_{Y/R} ⟶ Ω_{X/S}` sending the pulled-back differential of
-a local function `b` on `Y` to `d (f^♯ b)`.
+Let $`f : X \longrightarrow Y` be a morphism of schemes fitting into a commutative square over
+affine bases $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` for a ring homomorphism
+$`R \to S`. Differentiating pulled-back local functions on $`X` defines an $`R`-derivation from
+$`\mathcal{O}_Y` into $`f_* \Omega_{X/S}`; by the universal property of $`\Omega_{Y/R}` and the
+pullback–pushforward adjunction, this corresponds to a canonical morphism of
+$`\mathcal{O}_X`-modules
+{forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsPullbackHom)}`relativeDifferentialsPullbackHom`
+$`: f^* \Omega_{Y/R} \longrightarrow \Omega_{X/S}` sending the pulled-back differential of a local
+function $`b` on $`Y` to $`d(f^\sharp(b))`.
 
 Two special cases play central roles:
 
-1. **The cotangent map over a fixed base `R`** (`cotangentMap R f : f^* Ω_{Y/R} ⟶ Ω_{X/R}`), for
-   any morphism `f : X ⟶ Y` over `Spec R`. Over compatible affine opens `V ⊆ Y` and `U ⊆ f⁻¹ V`,
-   its map on sections is `KaehlerDifferential.mapBaseChange` on
-   `Γ(X, U) ⊗[Γ(Y, V)] Ω[Γ(Y, V)⁄R] → Ω[Γ(X, U)⁄R]`. Along an open immersion, `cotangentMap`
-   recovers the restriction isomorphism `relativeDifferentialsRestrictIso`.
+1. *The cotangent map over a fixed base $`R`*
+   ({forward (full := TauCeti.AlgebraicGeometry.cotangentMap)}`cotangentMap` $`R\ f`
+   $`: f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}`), for any morphism
+   $`f : X \longrightarrow Y` over $`\operatorname{Spec} R`. Over compatible affine opens
+   $`V \subseteq Y` and $`U \subseteq f^{-1} V`, its map on sections is
+   {name}`KaehlerDifferential.mapBaseChange` on
+   $`\Gamma(X, U) \otimes_{\Gamma(Y, V)} \Omega_{\Gamma(Y, V)/R} \to \Omega_{\Gamma(X, U)/R}`. Along
+   an open immersion, {forward (full := TauCeti.AlgebraicGeometry.cotangentMap)}`cotangentMap`
+   recovers the restriction isomorphism
+   {forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeDifferentialsRestrictIso`.
 
-2. **Arbitrary base change of relative differentials** (`relativeDifferentialsBaseChangeIso`), when
-   `X' = X ×_{Spec R} Spec S` is a cartesian base change along any ring map `R → S` (with no
-   flatness or finiteness assumption). On the affine open cover `{g⁻¹ U}` induced by the affine
-   opens of `X`, the section map identifies with `KaehlerDifferential.tensorKaehlerEquiv`, so
-   `relativeDifferentialsPullbackHom` is an isomorphism `g^* Ω_{X/R} ≅ Ω_{X'/S}`.
+2. *Arbitrary base change of relative differentials*
+   ({forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsBaseChangeIso)}`relativeDifferentialsBaseChangeIso`),
+   when $`X' = X \times_{\operatorname{Spec} R} \operatorname{Spec} S` is a cartesian base change
+   along any ring map $`R \to S` (with no flatness or finiteness assumption). On the affine open
+   cover $`\{g^{-1} U\}` induced by the affine opens of $`X`, the section map identifies with
+   {name}`KaehlerDifferential.tensorKaehlerEquiv`, so
+   {forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsPullbackHom)}`relativeDifferentialsPullbackHom`
+   is an isomorphism $`g^* \Omega_{X/R} \cong \Omega_{X'/S}`.
 
-Functoriality of `relativeDifferentialsPullbackHom` along composite squares implies that
-`cotangentMap` commutes with arbitrary base change `R → S`
-(`cotangentSourceBaseChangeIso_hom_comp_cotangentMap`).
+Functoriality of
+{forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsPullbackHom)}`relativeDifferentialsPullbackHom`
+along composite squares implies that
+{forward (full := TauCeti.AlgebraicGeometry.cotangentMap)}`cotangentMap` commutes with arbitrary
+base change $`R \to S`
+({forward (full := TauCeti.AlgebraicGeometry.cotangentSourceBaseChangeIso_hom_comp_cotangentMap)}`cotangentSourceBaseChangeIso_hom_comp_cotangentMap`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.pushforwardDerivationOfCommSq`: pushforward of an `S`-derivation along
-  a morphism `f : X ⟶ Y` compatible with `Spec S ⟶ Spec R`, viewed as an `R`-derivation on `Y`;
-* `TauCeti.AlgebraicGeometry.relativeDifferentialsPullbackHom`: the canonical morphism
-  `f^* Ω_{Y/R} ⟶ Ω_{X/S}` for a commutative square over `Spec S ⟶ Spec R`;
-* `TauCeti.AlgebraicGeometry.cotangentMap`: the cotangent map `f^* Ω_{Y/R} ⟶ Ω_{X/R}` for a
-  morphism over `Spec R`;
-* `TauCeti.AlgebraicGeometry.pullbackRelativeDifferentialsSectionsEquiv`: affine identification
-  `Γ(X, U) ⊗[Γ(Y, V)] Ω[Γ(Y, V)⁄R] ≃ₗ[Γ(X, U)] Γ(f^* Ω_{Y/R}, U)` for `U ≤ f⁻¹ V`;
-* `TauCeti.AlgebraicGeometry.isIso_relativeDifferentialsPullbackHom` and
-  `TauCeti.AlgebraicGeometry.relativeDifferentialsBaseChangeIso`: arbitrary base change
-  `g^* Ω_{X/R} ≅ Ω_{X'/S}` for a cartesian square over `Spec S ⟶ Spec R`;
-* `TauCeti.AlgebraicGeometry.cotangentSourceBaseChangeIso_hom_comp_cotangentMap`: compatibility of
-  `cotangentMap` with arbitrary base change `R → S`.
+* {forward}`TauCeti.AlgebraicGeometry.pushforwardDerivationOfCommSq`: pushforward of an
+  $`S`-derivation along a morphism $`f : X \longrightarrow Y` compatible with
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, viewed as an $`R`-derivation on
+  $`Y`;
+* {forward}`TauCeti.AlgebraicGeometry.relativeDifferentialsPullbackHom`: the canonical morphism
+  $`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/S}` for a commutative square over
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`;
+* {forward}`TauCeti.AlgebraicGeometry.cotangentMap`: the cotangent map
+  $`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}` for a morphism over $`\operatorname{Spec} R`;
+* {forward}`TauCeti.AlgebraicGeometry.pullbackRelativeDifferentialsSectionsEquiv`: affine
+  identification
+  $`\Gamma(X, U) \otimes_{\Gamma(Y, V)} \Omega_{\Gamma(Y, V)/R} \simeq \Gamma(f^* \Omega_{Y/R}, U)`
+  as a $`\Gamma(X, U)`-linear equivalence for $`U \le f^{-1} V`;
+* {forward}`TauCeti.AlgebraicGeometry.isIso_relativeDifferentialsPullbackHom` and
+  {forward}`TauCeti.AlgebraicGeometry.relativeDifferentialsBaseChangeIso`: arbitrary base change
+  $`g^* \Omega_{X/R} \cong \Omega_{X'/S}` for a cartesian square over
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`;
+* {forward}`TauCeti.AlgebraicGeometry.cotangentSourceBaseChangeIso_hom_comp_cotangentMap`:
+  compatibility of {forward (full := TauCeti.AlgebraicGeometry.cotangentMap)}`cotangentMap` with
+  arbitrary base change $`R \to S`.
 
 ## References
 
 * [The Stacks Project, Tag 01UM](https://stacks.math.columbia.edu/tag/01UM), especially Lemma
   29.33.4 (Tag 01UP, base change of differentials) and Lemma 29.33.8 (Tag 01UV, first exact
   sequence of differentials).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.8.10 and Proposition II.8.11.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.8.10 and Proposition II.8.11.
 -/
 
 public section
@@ -82,9 +106,10 @@ section CommSq
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {X Y : Scheme.{u}} [X.Over (Spec (.of S))] [Y.Over (Spec (.of R))] {f : X ⟶ Y}
 
-/-- Given a morphism `f : X ⟶ Y` fitting into a commutative square over `Spec S ⟶ Spec R`, an
-`S`-derivation of `𝒪_X` into `M` induces an `R`-derivation of `𝒪_Y` into `f_* M` by differentiating
-pulled-back local functions. -/
+/-- Given a morphism $`f : X \longrightarrow Y` fitting into a commutative square over
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, an {lean}`S`-derivation of
+$`\mathcal{O}_X` into {lean}`M` induces an {lean}`R`-derivation of $`\mathcal{O}_Y` into $`f_* M` by
+differentiating pulled-back local functions. -/
 def pushforwardDerivationOfCommSq
     (C : CommSq f (X ↘ Spec (.of S)) (Y ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S))))
@@ -95,7 +120,8 @@ def pushforwardDerivationOfCommSq
   haveI : f.IsOver (Spec (.of R)) := ⟨C.w⟩
   pushforwardDerivation R f (Scheme.Modules.Derivation.restrictScalars rfl d)
 
-/-- Evaluating `pushforwardDerivationOfCommSq` on a local function `a` differentiates `f.app U a`.
+/-- Evaluating {name}`pushforwardDerivationOfCommSq` on a local function {lean}`a` differentiates
+{lean}`f.app U a`.
 -/
 @[simp]
 lemma pushforwardDerivationOfCommSq_d
@@ -110,9 +136,10 @@ lemma pushforwardDerivationOfCommSq_d
     (DFunLike.congr_fun (Scheme.Modules.Derivation.restrictScalars_d rfl d (op (f ⁻¹ᵁ U)))
       (f.app U a))
 
-/-- The canonical morphism `f^* Ω_{Y/R} ⟶ Ω_{X/S}` associated to a commutative square over
-`Spec S ⟶ Spec R`, obtained by transposing the universal `S`-derivation of `X` across the universal
-property of `Ω_{Y/R}` and the pullback–pushforward adjunction. -/
+/-- The canonical morphism $`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/S}` associated to a
+commutative square over $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, obtained by
+transposing the universal {lean}`S`-derivation of {lean}`X` across the universal property of
+$`\Omega_{Y/R}` and the pullback–pushforward adjunction. -/
 def relativeDifferentialsPullbackHom
     (C : CommSq f (X ↘ Spec (.of S)) (Y ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S)))) :
@@ -121,8 +148,8 @@ def relativeDifferentialsPullbackHom
     ((Y.relativeDifferentialsHomEquiv R _).symm
       (pushforwardDerivationOfCommSq C (X.universalDerivation S)))
 
-/-- The pullback–pushforward adjunction transpose of `relativeDifferentialsPullbackHom C` is the
-morphism induced by `pushforwardDerivationOfCommSq C (X.universalDerivation S)`. -/
+/-- The pullback–pushforward adjunction transpose of {lean}`relativeDifferentialsPullbackHom C` is
+the morphism induced by {lean}`pushforwardDerivationOfCommSq C (X.universalDerivation S)`. -/
 @[simp]
 theorem pullbackPushforwardAdjunction_homEquiv_relativeDifferentialsPullbackHom
     (C : CommSq f (X ↘ Spec (.of S)) (Y ↘ Spec (.of R))
@@ -133,8 +160,8 @@ theorem pullbackPushforwardAdjunction_homEquiv_relativeDifferentialsPullbackHom
         (pushforwardDerivationOfCommSq C (X.universalDerivation S)) :=
   Equiv.apply_symm_apply _ _
 
-/-- On sections over `f⁻¹ V`, `relativeDifferentialsPullbackHom` sends the pulled-back differential
-of `b ∈ Γ(Y, V)` to `d (f.app V b)`. -/
+/-- On sections over $`f^{-1} V`, {name}`relativeDifferentialsPullbackHom` sends the pulled-back
+differential of $`b \in \Gamma(Y, V)` to $`d(f^\sharp(b))`. -/
 @[simp]
 theorem relativeDifferentialsPullbackHom_app_pullbackSections_d
     (C : CommSq f (X ↘ Spec (.of S)) (Y ↘ Spec (.of R))
@@ -153,8 +180,8 @@ theorem relativeDifferentialsPullbackHom_app_pullbackSections_d
       (pushforwardDerivationOfCommSq C (X.universalDerivation S)))).trans
     (pushforwardDerivationOfCommSq_d C (X.universalDerivation S) V b)
 
-/-- On sections over any open `U ≤ f⁻¹ V`, `relativeDifferentialsPullbackHom` sends the pulled-back
-differential of `b ∈ Γ(Y, V)` to `d (f.appLE V U hUV b)`. -/
+/-- On sections over any open $`U \le f^{-1} V`, {name}`relativeDifferentialsPullbackHom` sends the
+pulled-back differential of $`b \in \Gamma(Y, V)` to $`d(f^\sharp(b))` on $`U`. -/
 @[simp]
 theorem relativeDifferentialsPullbackHom_app_pullbackSectionsLE_d
     (C : CommSq f (X ↘ Spec (.of S)) (Y ↘ Spec (.of R))
@@ -175,8 +202,8 @@ theorem relativeDifferentialsPullbackHom_app_pullbackSectionsLE_d
     (relativeDifferentialsPullbackHom_app_pullbackSections_d C V b)).trans ?_
   exact ((X.universalDerivation S).d_map (homOfLE hUV).op (f.app V b)).symm
 
-/-- Two morphisms out of `f^* Ω_{Y/R}` agree as soon as they agree on the pulled-back differentials
-`f.pullbackSections _ V (d b)` of all local functions `b` on `Y`. -/
+/-- Two morphisms out of $`f^* \Omega_{Y/R}` agree as soon as they agree on the pulled-back
+differentials $`f^*(d b)` over $`f^{-1} V` of all local functions $`b` on {lean}`Y`. -/
 theorem pullback_relativeDifferentials_hom_ext {R : Type u} [CommRing R]
     {X Y : Scheme.{u}} [Y.Over (Spec (.of R))] {f : X ⟶ Y} {M : X.Modules}
     {φ ψ : (Scheme.Modules.pullback f).obj (Y.relativeDifferentials R) ⟶ M}
@@ -193,8 +220,8 @@ theorem pullback_relativeDifferentials_hom_ext {R : Type u} [CommRing R]
     ((h V.unop b).trans
       (Scheme.Modules.pullbackPushforwardAdjunction_homEquiv_app_apply f ψ V.unop _).symm)
 
-/-- Along the identity morphism and identity ring map, `relativeDifferentialsPullbackHom` is the
-canonical unitor `(𝟙 X)^* Ω_{X/R} ⟶ Ω_{X/R}`. -/
+/-- Along the identity morphism and identity ring map, {name}`relativeDifferentialsPullbackHom` is
+the canonical unitor $`(\mathbb{1}_X)^* \Omega_{X/R} \longrightarrow \Omega_{X/R}`. -/
 @[simp]
 theorem relativeDifferentialsPullbackHom_id (R : Type u) [CommRing R]
     (X : Scheme.{u}) [X.Over (Spec (.of R))]
@@ -228,8 +255,8 @@ theorem relativeDifferentialsPullbackHom_id (R : Type u) [CommRing R]
       (Scheme.Modules.Hom.id_app (M := X.relativeDifferentials R))).trans
       (ConcreteCategory.id_apply _)).symm
 
-/-- `relativeDifferentialsPullbackHom` is compatible with composition of commutative squares, up to
-`Scheme.Modules.pullbackComp`. -/
+/-- {name}`relativeDifferentialsPullbackHom` is compatible with composition of commutative squares,
+up to {name}`Scheme.Modules.pullbackComp`. -/
 @[reassoc]
 theorem relativeDifferentialsPullbackHom_comp
     {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
@@ -262,7 +289,8 @@ theorem relativeDifferentialsPullbackHom_comp
   exact (congrArg (X.universalDerivation T).d happ).trans
     (relativeDifferentialsPullbackHom_app_pullbackSections_d C_f (g ⁻¹ᵁ W) (g.app W c)).symm
 
-/-- `relativeDifferentialsPullbackHom` respects equality of morphisms via `pullbackCongr`. -/
+/-- {name}`relativeDifferentialsPullbackHom` respects equality of morphisms via
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackCongr)}`pullbackCongr`. -/
 @[reassoc]
 theorem relativeDifferentialsPullbackHom_congr
     {f' : X ⟶ Y} (h : f = f')
@@ -285,23 +313,25 @@ section CotangentMap
 variable (R : Type u) [CommRing R] {X Y Z : Scheme.{u}}
   [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] [Z.Over (Spec (.of R))]
 
-/-- The **cotangent map** `f^* Ω_{Y/R} ⟶ Ω_{X/R}` associated to a morphism `f : X ⟶ Y` over
-`Spec R`: the first morphism in the relative cotangent exact sequence
-`f^* Ω_{Y/R} ⟶ Ω_{X/R} ⟶ Ω_{X/Y} ⟶ 0`. -/
+/-- The *cotangent map* $`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}` associated to a morphism
+$`f : X \longrightarrow Y` over $`\operatorname{Spec} R`: the first morphism in the relative
+cotangent exact sequence
+$`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R} \longrightarrow \Omega_{X/Y} \longrightarrow 0`. -/
 def cotangentMap (f : X ⟶ Y) [f.IsOver (Spec (.of R))] :
     (Scheme.Modules.pullback f).obj (Y.relativeDifferentials R) ⟶ X.relativeDifferentials R :=
   relativeDifferentialsPullbackHom (f.commSq_specMap_algebraMap_self R)
 
-/-- For any morphism `f : X ⟶ Y` over `Spec R` and its commuting square over `Spec R ⟶ Spec R`,
-`cotangentMap R f` agrees with `relativeDifferentialsPullbackHom`. -/
+/-- For any morphism $`f : X \longrightarrow Y` over $`\operatorname{Spec} R` and its commuting
+square over $`\operatorname{Spec} R \longrightarrow \operatorname{Spec} R`, {lean}`cotangentMap R f`
+agrees with {name}`relativeDifferentialsPullbackHom`. -/
 theorem cotangentMap_eq_relativeDifferentialsPullbackHom (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     (C : CommSq f (X ↘ Spec (.of R)) (Y ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R R)))) :
     cotangentMap R f = relativeDifferentialsPullbackHom C := by
   rw [cotangentMap, Subsingleton.elim (f.commSq_specMap_algebraMap_self R) C]
 
-/-- The pullback–pushforward adjunction transpose of `cotangentMap R f` is the morphism induced by
-`pushforwardDerivation R f (X.universalDerivation R)`. -/
+/-- The pullback–pushforward adjunction transpose of {lean}`cotangentMap R f` is the morphism
+induced by {lean}`pushforwardDerivation R f (X.universalDerivation R)`. -/
 @[simp]
 theorem pullbackPushforwardAdjunction_homEquiv_cotangentMap
     (f : X ⟶ Y) [f.IsOver (Spec (.of R))] :
@@ -314,8 +344,8 @@ theorem pullbackPushforwardAdjunction_homEquiv_cotangentMap
   exact (pushforwardDerivationOfCommSq_d _ _ U.unop a).trans
     (pushforwardDerivation_d R f _ U.unop a).symm
 
-/-- On `f⁻¹ V`, `cotangentMap R f` sends the pulled-back differential of `b ∈ Γ(Y, V)` to
-`d (f.app V b)`. -/
+/-- On $`f^{-1} V`, {lean}`cotangentMap R f` sends the pulled-back differential of
+$`b \in \Gamma(Y, V)` to $`d(f^\sharp(b))`. -/
 @[simp]
 theorem cotangentMap_app_pullbackSections_d (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     (V : Y.Opens) (b : Γ(Y, V)) :
@@ -325,8 +355,8 @@ theorem cotangentMap_app_pullbackSections_d (f : X ⟶ Y) [f.IsOver (Spec (.of R
       (X.universalDerivation R).d (X := op (f ⁻¹ᵁ V)) (f.app V b) :=
   relativeDifferentialsPullbackHom_app_pullbackSections_d _ V b
 
-/-- On `U ≤ f⁻¹ V`, `cotangentMap R f` sends the pulled-back differential of `b ∈ Γ(Y, V)` to
-`d (f.appLE V U hUV b)`. -/
+/-- On $`U \le f^{-1} V`, {lean}`cotangentMap R f` sends the pulled-back differential of
+$`b \in \Gamma(Y, V)` to $`d(f^\sharp(b))` on $`U`. -/
 @[simp]
 theorem cotangentMap_app_pullbackSectionsLE_d (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     (V : Y.Opens) (U : X.Opens) (hUV : U ≤ f ⁻¹ᵁ V) (b : Γ(Y, V)) :
@@ -337,14 +367,14 @@ theorem cotangentMap_app_pullbackSectionsLE_d (f : X ⟶ Y) [f.IsOver (Spec (.of
   relativeDifferentialsPullbackHom_app_pullbackSectionsLE_d _ V U hUV b
 
 /-- The cotangent map of the identity morphism is the canonical unitor
-`(𝟙 X)^* Ω_{X/R} ⟶ Ω_{X/R}`. -/
+$`(\mathbb{1}_X)^* \Omega_{X/R} \longrightarrow \Omega_{X/R}`. -/
 @[simp]
 theorem cotangentMap_id :
     cotangentMap R (𝟙 X) = (Scheme.Modules.pullbackId X).hom.app (X.relativeDifferentials R) :=
   relativeDifferentialsPullbackHom_id R X _
 
-/-- The cotangent map of a composite `f ≫ g` over `Spec R` factors into the pullback of
-`cotangentMap R g` followed by `cotangentMap R f`. -/
+/-- The cotangent map of a composite $`f \gg g` over $`\operatorname{Spec} R` factors into the
+pullback of {lean}`cotangentMap R g` followed by {lean}`cotangentMap R f`. -/
 @[reassoc]
 theorem cotangentMap_comp (f : X ⟶ Y) (g : Y ⟶ Z)
     [f.IsOver (Spec (.of R))] [g.IsOver (Spec (.of R))] :
@@ -356,7 +386,7 @@ theorem cotangentMap_comp (f : X ⟶ Y) (g : Y ⟶ Z)
     (f.commSq_specMap_algebraMap_self R) (g.commSq_specMap_algebraMap_self R)
     ((f ≫ g).commSq_specMap_algebraMap_self R)
 
-/-- Equal morphisms over `Spec R` induce compatible cotangent maps. -/
+/-- Equal morphisms over $`\operatorname{Spec} R` induce compatible cotangent maps. -/
 @[reassoc]
 theorem cotangentMap_congr {f f' : X ⟶ Y} (h : f = f')
     [f.IsOver (Spec (.of R))] [f'.IsOver (Spec (.of R))] :
@@ -364,8 +394,10 @@ theorem cotangentMap_congr {f f' : X ⟶ Y} (h : f = f')
       cotangentMap R f :=
   relativeDifferentialsPullbackHom_congr h _ _
 
-/-- Along an open immersion over `Spec R`, `cotangentMap R f` agrees with the restriction
-isomorphism `relativeDifferentialsRestrictIso R f` through `restrictFunctorIsoPullback`. -/
+/-- Along an open immersion over $`\operatorname{Spec} R`, {lean}`cotangentMap R f` agrees with the
+restriction isomorphism {lean}`relativeDifferentialsRestrictIso R f` through
+{name (full := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback)}`restrictFunctorIsoPullback`.
+-/
 theorem cotangentMap_of_isOpenImmersion (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     [IsOpenImmersion f] :
     cotangentMap R f =
@@ -402,7 +434,8 @@ theorem cotangentMap_of_isOpenImmersion (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
   exact (congrArg (fun φ : Γ(Y, V.unop) ⟶ Γ(X, f ⁻¹ᵁ V.unop) ↦ φ b)
     ((Iso.comp_inv_eq _).mp (f.app_appIso_inv V.unop))).trans (CommRingCat.comp_apply _ _ b)
 
-/-- Along an open immersion over `Spec R`, `cotangentMap R f` is an isomorphism. -/
+/-- Along an open immersion over $`\operatorname{Spec} R`, {lean}`cotangentMap R f` is an
+isomorphism. -/
 instance isIso_cotangentMap_of_isOpenImmersion (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     [IsOpenImmersion f] : IsIso (cotangentMap R f) := by
   rw [cotangentMap_of_isOpenImmersion]
@@ -412,8 +445,9 @@ end CotangentMap
 
 section AffineCharts
 
-/-- Over affine opens `V` of `Y` and `U ≤ f⁻¹ V` of `X`, the sections of `f^* Ω_{Y/R}` over `U`
-identify with the tensor product `Γ(X, U) ⊗[Γ(Y, V)] Ω[Γ(Y, V)⁄R]`. -/
+/-- Over affine opens {lean}`V` of {lean}`Y` and $`U \le f^{-1} V` of {lean}`X`, the sections of
+$`f^* \Omega_{Y/R}` over {lean}`U` identify with the tensor product
+$`\Gamma(X, U) \otimes_{\Gamma(Y, V)} \Omega_{\Gamma(Y, V)/R}`. -/
 def pullbackRelativeDifferentialsSectionsEquiv (R : Type u) [CommRing R]
     {X Y : Scheme.{u}} [Y.Over (Spec (.of R))] (f : X ⟶ Y)
     (V : Y.affineOpens) (U : X.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val) :
@@ -438,8 +472,8 @@ def pullbackRelativeDifferentialsSectionsEquiv (R : Type u) [CommRing R]
       (fun _ ↦ rfl) φ (fun _ ↦ rfl)
   exact ((relativeDifferentialsSectionsEquiv R Y V).baseChange Γ(Y, V) Γ(X, U)).trans hBC.equiv
 
-/-- `pullbackRelativeDifferentialsSectionsEquiv` sends `a ⊗ₜ D b` to `a` times the pulled-back
-differential `d b`. -/
+/-- {name}`pullbackRelativeDifferentialsSectionsEquiv` sends $`a \otimes D(b)` to {lean}`a` times
+the pulled-back differential $`d b`. -/
 @[simp]
 theorem pullbackRelativeDifferentialsSectionsEquiv_tmul_D (R : Type u) [CommRing R]
     {X Y : Scheme.{u}} [Y.Over (Spec (.of R))] (f : X ⟶ Y)
@@ -457,8 +491,8 @@ theorem pullbackRelativeDifferentialsSectionsEquiv_tmul_D (R : Type u) [CommRing
   exact congrArg (fun x ↦ a • f.pullbackSectionsLE (Y.relativeDifferentials R) V.val U.val hUV x)
     (relativeDifferentialsSectionsEquiv_D R Y V b)
 
-/-- The inverse of `pullbackRelativeDifferentialsSectionsEquiv` sends the pulled-back differential
-of `b ∈ Γ(Y, V)` to `1 ⊗ₜ D b`. -/
+/-- The inverse of {name}`pullbackRelativeDifferentialsSectionsEquiv` sends the pulled-back
+differential of $`b \in \Gamma(Y, V)` to $`1 \otimes D(b)`. -/
 @[simp]
 theorem pullbackRelativeDifferentialsSectionsEquiv_symm_pullbackSectionsLE_d
     (R : Type u) [CommRing R] {X Y : Scheme.{u}} [Y.Over (Spec (.of R))] (f : X ⟶ Y)
@@ -474,9 +508,10 @@ theorem pullbackRelativeDifferentialsSectionsEquiv_symm_pullbackSectionsLE_d
   exact (LinearEquiv.symm_apply_eq _).mpr
     ((pullbackRelativeDifferentialsSectionsEquiv_tmul_D R f V U hUV 1 b).trans (one_smul _ _)).symm
 
-/-- On compatible affine opens `V` of `Y` and `U ≤ f⁻¹ V` of `X`, `(cotangentMap R f).app U`
-agrees under `pullbackRelativeDifferentialsSectionsEquiv` and `relativeDifferentialsSectionsEquiv`
-with `KaehlerDifferential.mapBaseChange R Γ(Y, V) Γ(X, U)`. -/
+/-- On compatible affine opens {lean}`V` of {lean}`Y` and $`U \le f^{-1} V` of {lean}`X`,
+{lean}`(cotangentMap R f).app U` agrees under {name}`pullbackRelativeDifferentialsSectionsEquiv` and
+{name}`relativeDifferentialsSectionsEquiv` with
+{name}`KaehlerDifferential.mapBaseChange` for {lean}`R`, {lean}`Γ(Y, V)` and {lean}`Γ(X, U)`. -/
 theorem cotangentMap_app_pullbackRelativeDifferentialsSectionsEquiv
     (R : Type u) [CommRing R] {X Y : Scheme.{u}}
     [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
@@ -524,10 +559,12 @@ variable {X X' : Scheme.{u}} [X.Over (Spec (.of R))] [X'.Over (Spec (.of S))] {g
     (Spec.map (CommRingCat.ofHom (algebraMap R S))))
 
 include H in
-/-- **Relative differentials commute with arbitrary base change of the affine base ring.**
-For any cartesian square `X' = X ×_{Spec R} Spec S` along a ring homomorphism `R → S` (with no
-flatness or finiteness assumption), `relativeDifferentialsPullbackHom : g^* Ω_{X/R} ⟶ Ω_{X'/S}` is
-an isomorphism of `𝒪_{X'}`-modules. -/
+/-- *Relative differentials commute with arbitrary base change of the affine base ring.* For any
+cartesian square $`X' = X \times_{\operatorname{Spec} R} \operatorname{Spec} S` along a ring
+homomorphism $`R \to S` (with no flatness or finiteness assumption),
+{name}`relativeDifferentialsPullbackHom` $`: g^* \Omega_{X/R} \longrightarrow \Omega_{X'/S}` is
+an isomorphism of
+$`\mathcal{O}_{X'}`-modules. -/
 theorem isIso_relativeDifferentialsPullbackHom :
     IsIso (relativeDifferentialsPullbackHom H.toCommSq) := by
   have : IsAffineHom g := MorphismProperty.of_isPullback H.flip inferInstance
@@ -582,23 +619,23 @@ theorem isIso_relativeDifferentialsPullbackHom :
   rw [hfun]
   exact (e₁.symm.trans (e₃.trans e₂)).bijective
 
-/-- **Base-change isomorphism for relative differentials**: for a cartesian square
-`X' = X ×_{Spec R} Spec S` along any ring homomorphism `R → S`, the canonical comparison
-`g^* Ω_{X/R} ≅ Ω_{X'/S}`. -/
+/-- *Base-change isomorphism for relative differentials*: for a cartesian square
+$`X' = X \times_{\operatorname{Spec} R} \operatorname{Spec} S` along any ring homomorphism
+$`R \to S`, the canonical comparison $`g^* \Omega_{X/R} \cong \Omega_{X'/S}`. -/
 def relativeDifferentialsBaseChangeIso :
     (Scheme.Modules.pullback g).obj (X.relativeDifferentials R) ≅ X'.relativeDifferentials S :=
   @asIso _ _ _ _ (relativeDifferentialsPullbackHom H.toCommSq)
     (isIso_relativeDifferentialsPullbackHom H)
 
-/-- The forward map of `relativeDifferentialsBaseChangeIso` is
-`relativeDifferentialsPullbackHom`. -/
+/-- The forward map of {name}`relativeDifferentialsBaseChangeIso` is
+{name}`relativeDifferentialsPullbackHom`. -/
 @[simp]
 lemma relativeDifferentialsBaseChangeIso_hom :
     (relativeDifferentialsBaseChangeIso H).hom = relativeDifferentialsPullbackHom H.toCommSq :=
   (rfl)
 
-/-- On sections over `g⁻¹ U`, `(relativeDifferentialsBaseChangeIso H).inv` sends `d (g.app U a)`
-to the pulled-back differential of `a ∈ Γ(X, U)`. -/
+/-- On sections over $`g^{-1} U`, {lean}`(relativeDifferentialsBaseChangeIso H).inv` sends
+$`d(g^\sharp(a))` to the pulled-back differential of $`a \in \Gamma(X, U)`. -/
 @[simp]
 theorem relativeDifferentialsBaseChangeIso_inv_app_d (U : X.Opens) (a : Γ(X, U)) :
     (relativeDifferentialsBaseChangeIso H).inv.app (g ⁻¹ᵁ U)
@@ -610,8 +647,8 @@ theorem relativeDifferentialsBaseChangeIso_inv_app_d (U : X.Opens) (a : Γ(X, U)
     ← Scheme.Modules.Hom.comp_app, Iso.hom_inv_id, Scheme.Modules.Hom.id_app,
     ConcreteCategory.id_apply]
 
-/-- On sections over `V ≤ g⁻¹ U`, `(relativeDifferentialsBaseChangeIso H).inv` sends
-`d (g.appLE U V hUV a)` to the pulled-back differential of `a ∈ Γ(X, U)`. -/
+/-- On sections over $`V \le g^{-1} U`, {lean}`(relativeDifferentialsBaseChangeIso H).inv` sends
+$`d(g^\sharp(a))` on $`V` to the pulled-back differential of $`a \in \Gamma(X, U)`. -/
 @[simp]
 theorem relativeDifferentialsBaseChangeIso_inv_app_d_appLE
     (U : X.Opens) (V : X'.Opens) (hUV : V ≤ g ⁻¹ᵁ U) (a : Γ(X, U)) :
@@ -634,8 +671,8 @@ variable {X Y X' Y' : Scheme.{u}}
   {f : X ⟶ Y} {f' : X' ⟶ Y'} [f.IsOver (Spec (.of R))] [f'.IsOver (Spec (.of S))]
   {g_X : X' ⟶ X} {g_Y : Y' ⟶ Y}
 
-/-- Naturality of `cotangentMap` with respect to any commutative square of morphisms over a ring
-homomorphism `R → S`. -/
+/-- Naturality of {name}`cotangentMap` with respect to any commutative square of morphisms over a
+ring homomorphism $`R \to S`. -/
 @[reassoc]
 theorem pullback_cotangentMap_comp_relativeDifferentialsPullbackHom
     (w : g_X ≫ f = f' ≫ g_Y)
@@ -667,8 +704,9 @@ theorem pullback_cotangentMap_comp_relativeDifferentialsPullbackHom
 
 omit [X.Over (Spec (.of R))] [X'.Over (Spec (.of S))]
   [f.IsOver (Spec (.of R))] [f'.IsOver (Spec (.of S))] in
-/-- When `Y' = Y ×_{Spec R} Spec S` is a base change and `g_X ≫ f = f' ≫ g_Y`, the canonical
-isomorphism identifying `g_X^* (f^* Ω_{Y/R})` with `f'^* Ω_{Y'/S}`. -/
+/-- When $`Y' = Y \times_{\operatorname{Spec} R} \operatorname{Spec} S` is a base change and
+$`g_X \gg f = f' \gg g_Y`, the canonical isomorphism identifying $`g_X^* (f^* \Omega_{Y/R})` with
+$`f'^* \Omega_{Y'/S}`. -/
 def cotangentSourceBaseChangeIso
     (H_Y : IsPullback g_Y (Y' ↘ Spec (.of S)) (Y ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S))))
@@ -683,8 +721,10 @@ def cotangentSourceBaseChangeIso
 
 omit [X.Over (Spec (.of R))] [X'.Over (Spec (.of S))]
   [f.IsOver (Spec (.of R))] [f'.IsOver (Spec (.of S))] in
-/-- The forward morphism of `cotangentSourceBaseChangeIso` factors through `pullbackComp`,
-`pullbackCongr`, and `relativeDifferentialsPullbackHom`. -/
+/-- The forward morphism of {name}`cotangentSourceBaseChangeIso` factors through
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`pullbackComp`,
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackCongr)}`pullbackCongr`, and
+{name}`relativeDifferentialsPullbackHom`. -/
 lemma cotangentSourceBaseChangeIso_hom
     (H_Y : IsPullback g_Y (Y' ↘ Spec (.of S)) (Y ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S))))
@@ -698,8 +738,10 @@ lemma cotangentSourceBaseChangeIso_hom
 
 omit [X.Over (Spec (.of R))] [X'.Over (Spec (.of S))]
   [f.IsOver (Spec (.of R))] [f'.IsOver (Spec (.of S))] in
-/-- The inverse morphism of `cotangentSourceBaseChangeIso` factors through
-`(relativeDifferentialsBaseChangeIso H_Y).inv`, `pullbackComp`, and `pullbackCongr`. -/
+/-- The inverse morphism of {name}`cotangentSourceBaseChangeIso` factors through
+{lean}`(relativeDifferentialsBaseChangeIso H_Y).inv`,
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`pullbackComp`, and
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackCongr)}`pullbackCongr`. -/
 lemma cotangentSourceBaseChangeIso_inv
     (H_Y : IsPullback g_Y (Y' ↘ Spec (.of S)) (Y ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S))))
@@ -711,10 +753,11 @@ lemma cotangentSourceBaseChangeIso_inv
         (Scheme.Modules.pullbackComp g_X f).inv.app (Y.relativeDifferentials R) := by
   simp [cotangentSourceBaseChangeIso]
 
-/-- **Base-change compatibility of the cotangent map**: for a morphism `f : X ⟶ Y` over `Spec R`
-and its base change `f' : X' ⟶ Y'` along any ring homomorphism `R → S`, the cotangent map of `f'`
-agrees with the pullback of `cotangentMap R f` under `cotangentSourceBaseChangeIso` and
-`relativeDifferentialsBaseChangeIso`. No flatness or finiteness assumption is required. -/
+/-- *Base-change compatibility of the cotangent map*: for a morphism $`f : X \longrightarrow Y` over
+$`\operatorname{Spec} R` and its base change $`f' : X' \longrightarrow Y'` along any ring
+homomorphism $`R \to S`, the cotangent map of {lean}`f'` agrees with the pullback of
+{lean}`cotangentMap R f` under {name}`cotangentSourceBaseChangeIso` and
+{name}`relativeDifferentialsBaseChangeIso`. No flatness or finiteness assumption is required. -/
 @[reassoc]
 theorem cotangentSourceBaseChangeIso_hom_comp_cotangentMap
     (H_X : IsPullback g_X (X' ↘ Spec (.of S)) (X ↘ Spec (.of R))

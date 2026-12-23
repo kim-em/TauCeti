@@ -9,76 +9,96 @@ public import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 public import TauCeti.AlgebraicGeometry.ModularCurve.NaiveLevel
 public import TauCeti.CategoryTheory.Aut.Representable
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free actions on simultaneous moduli schemes
 
-Let `𝒫` and `𝒬` be moduli problems over `Ell/B`, and let a group `G` act on `𝒬`. If an object
-`V = (E_V/𝕄)` of `Ell/B` represents the simultaneous problem `(𝒫, 𝒬)`, then `G` acts on `V`
-through its action on the second factor (`ModuliProblem.simultaneousAction`): by the Yoneda lemma
-(`CategoryTheory.Functor.RepresentableBy.autMulEquiv`), `g` acts as the automorphism `σ_g` of `V`
-such that pulling back the universal pair `(α, β)` along `σ_g` gives `(α, g • β)`.
+Let $`\mathcal{P}` and $`\mathcal{Q}` be moduli problems over $`\operatorname{Ell}/B`, and let a
+group $`G` act on $`\mathcal{Q}`. If an object $`V = (E_V/\mathbb{M})` of $`\operatorname{Ell}/B`
+represents the simultaneous problem $`(\mathcal{P}, \mathcal{Q})`, then $`G` acts on $`V` through
+its action on the second factor
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.simultaneousAction)}`ModuliProblem.simultaneousAction`):
+by the Yoneda lemma ({name}`CategoryTheory.Functor.RepresentableBy.autMulEquiv`), $`g` acts as the
+automorphism $`\sigma_g` of $`V` such that pulling back the universal pair $`(\alpha, \beta)` along
+$`\sigma_g` gives $`(\alpha, g \cdot \beta)`.
 
-In Katz and Mazur's proof that a relatively representable, affine, rigid moduli problem `𝒫` is
-representable (KM 4.7.0), `𝒬` is a rigidifying problem, for instance the naive full level-three
-problem `[Γ(3)]` with its action of `GL₂(𝔽₃)`, and `𝒫` is recovered as the quotient of the moduli
-scheme `𝕄(𝒫, 𝒬) = V.base` by `G`. The key input is that this action is **free**: if `𝒫` is rigid
-and `G` acts freely on `𝒬` over nonempty bases, then for `g ≠ 1` the automorphism of `𝕄(𝒫, 𝒬)`
-induced by `σ_g` fixes no point with values in a nonempty scheme
-(`ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_base_eq`). Indeed, a point
-`x : T ⟶ 𝕄(𝒫, 𝒬)` fixed by `g` gives an automorphism `τ` of the pulled-back curve `E_T` over `T`
-which carries the pulled-back structure `(α_T, β_T)` to `(α_T, g • β_T)`. Rigidity of `𝒫` forces
-`τ = 1`, so `g • β_T = β_T`, and freeness of the action on `𝒬` gives `g = 1`.
+In Katz and Mazur's proof that a relatively representable, affine, rigid moduli problem
+$`\mathcal{P}` is representable (KM 4.7.0), $`\mathcal{Q}` is a rigidifying problem, for instance
+the naive full level-three problem $`[\Gamma(3)]` with its action of
+$`\operatorname{GL}_2(\mathbb{F}_3)`, and $`\mathcal{P}` is recovered as the quotient of the moduli
+scheme $`\mathbb{M}(\mathcal{P}, \mathcal{Q})`, the base of $`V`, by $`G`. The key input is that
+this action is *free*: if $`\mathcal{P}` is rigid and $`G` acts freely on $`\mathcal{Q}` over
+nonempty bases, then for $`g \ne 1` the automorphism of $`\mathbb{M}(\mathcal{P}, \mathcal{Q})`
+induced by $`\sigma_g` fixes no point with values in a nonempty scheme
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_base_eq)}`ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_base_eq`).
+Indeed, a point $`x : T \longrightarrow \mathbb{M}(\mathcal{P}, \mathcal{Q})` fixed by $`g` gives an
+automorphism $`\tau` of the pulled-back curve $`E_T` over $`T` which carries the pulled-back
+structure $`(\alpha_T, \beta_T)` to $`(\alpha_T, g \cdot \beta_T)`. Rigidity of $`\mathcal{P}`
+forces $`\tau = 1`, so $`g \cdot \beta_T = \beta_T`, and freeness of the action on $`\mathcal{Q}`
+gives $`g = 1`.
 
-Rigidity of `𝒫` cannot be dropped. For the trivial problem `𝒫 = [Γ(1)]` and `𝒬 = [Γ(3)]`, the
-automorphism `[-1]` of every elliptic curve carries a level-three basis `(P, Q)` to `(-P, -Q)`,
-so the matrix `-1` of `GL₂(𝔽₃)` acts trivially on `𝕄([Γ(3)])`, although it acts freely on
-level-three bases.
+Rigidity of $`\mathcal{P}` cannot be dropped. For the trivial problem $`\mathcal{P} = [\Gamma(1)]`
+and $`\mathcal{Q} = [\Gamma(3)]`, the automorphism $`[-1]` of every elliptic curve carries a
+level-three basis $`(P, Q)` to $`(-P, -Q)`, so the matrix $`-1` of
+$`\operatorname{GL}_2(\mathbb{F}_3)` acts trivially on $`\mathbb{M}([\Gamma(3)])`, although it acts
+freely on level-three bases.
 
-When `𝕄(𝒫, 𝒬)` is affine, freeness says equivalently that for `g ≠ 1` the elements `σ_g^*(a) - a`
-generate the unit ideal of its ring of functions
-(`ModuliProblem.IsRigid.span_range_appTop_simultaneousAction_sub_eq_top`, through
-`AlgebraicGeometry.Scheme.Hom.span_range_appTop_sub_eq_top_iff`). Pullback reverses composition,
-so a group `G` acts on this ring by `g • a = σ_{g⁻¹}^*(a)`
-(`ModuliProblem.simultaneousSectionsAction`), and for `g ≠ 1` the elements `g • a - a` generate
-the unit ideal (`ModuliProblem.IsRigid.span_range_smul_sub_eq_top`). For a finite group this is
-the hypothesis under which the projection to the invariant quotient is a finite étale torsor
-(`TauCeti.AffineInvariantQuotient.etale_projection`,
-`TauCeti.AffineInvariantQuotient.isPullback_of_free`).
+When $`\mathbb{M}(\mathcal{P}, \mathcal{Q})` is affine, freeness says equivalently that for
+$`g \ne 1` the elements $`\sigma_g^*(a) - a` generate the unit ideal of its ring of functions
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.span_range_appTop_simultaneousAction_sub_eq_top)}`ModuliProblem.IsRigid.span_range_appTop_simultaneousAction_sub_eq_top`,
+through {name}`AlgebraicGeometry.Scheme.Hom.span_range_appTop_sub_eq_top_iff`). Pullback reverses
+composition, so a group $`G` acts on this ring by $`g \cdot a = \sigma_{g^{-1}}^*(a)`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.simultaneousSectionsAction)}`ModuliProblem.simultaneousSectionsAction`),
+and for $`g \ne 1` the elements $`g \cdot a - a` generate the unit ideal
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.span_range_smul_sub_eq_top)}`ModuliProblem.IsRigid.span_range_smul_sub_eq_top`).
+For a finite group this is the hypothesis under which the projection to the invariant quotient is a
+finite étale torsor
+({name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Free")}`TauCeti.AffineInvariantQuotient.etale_projection`,
+{name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Torsor")}`TauCeti.AffineInvariantQuotient.isPullback_of_free`).
 
-For the naive full level-`N` problem `[Γ(N)]`, on which `GL₂(ℤ/Nℤ)` acts freely over nonempty
-bases (`ModuliProblem.eq_one_of_gammaNaiveAction_hom_app_eq_self`), this gives the freeness of the
-action of `GL₂(ℤ/Nℤ)` on `𝕄(𝒫, [Γ(N)])` for every rigid `𝒫`
-(`ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_gammaNaiveAction_base_eq`), and its
-form for functions on an affine `𝕄(𝒫, [Γ(N)])`
-(`ModuliProblem.IsRigid.span_range_gammaNaiveAction_smul_sub_eq_top`).
+For the naive full level-$`N` problem $`[\Gamma(N)]`, on which
+$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` acts freely over nonempty bases
+({name (full := TauCeti.AlgebraicGeometry.ModuliProblem.eq_one_of_gammaNaiveAction_hom_app_eq_self)}`ModuliProblem.eq_one_of_gammaNaiveAction_hom_app_eq_self`),
+this gives the freeness of the action of $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` on
+$`\mathbb{M}(\mathcal{P}, [\Gamma(N)])` for every rigid $`\mathcal{P}`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_gammaNaiveAction_base_eq)}`ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_gammaNaiveAction_base_eq`),
+and its form for functions on an affine $`\mathbb{M}(\mathcal{P}, [\Gamma(N)])`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.span_range_gammaNaiveAction_smul_sub_eq_top)}`ModuliProblem.IsRigid.span_range_gammaNaiveAction_smul_sub_eq_top`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.simultaneousAction`: the action of `G` on an object
-  representing `(𝒫, 𝒬)`, induced by an action of `G` on `𝒬`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.simultaneousSectionsAction`: for a group `G`, the
-  induced action on the ring of functions `Γ(𝕄(𝒫, 𝒬), ⊤)`, by pullback along inverses.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.simultaneousAction`: the action of $`G` on an
+  object representing $`(\mathcal{P}, \mathcal{Q})`, induced by an action of $`G` on $`\mathcal{Q}`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.simultaneousSectionsAction`: for a group $`G`,
+  the induced action on the ring of functions $`\Gamma(\mathbb{M}(\mathcal{P}, \mathcal{Q}), \top)`,
+  by pullback along inverses.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.homEquiv_comp_simultaneousAction_hom`: `σ_g` pulls the
-  universal pair `(α, β)` back to `(α, g • β)`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_base_eq`:
-  for rigid `𝒫` and a free action on `𝒬`, the action on `𝕄(𝒫, 𝒬)` has no fixed points with values
-  in nonempty schemes.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.span_range_appTop_simultaneousAction_sub_eq_top`:
-  when `𝕄(𝒫, 𝒬)` is affine, the same freeness in terms of its ring of functions.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.span_range_smul_sub_eq_top`: for a group, the
-  same freeness for the action `simultaneousSectionsAction`, in the form taken by
-  `TauCeti.AffineInvariantQuotient.etale_projection`.
-* `ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_gammaNaiveAction_base_eq`,
-  `ModuliProblem.IsRigid.span_range_gammaNaiveAction_smul_sub_eq_top`:
-  the case of `GL₂(ℤ/Nℤ)` acting on naive full level-`N` structures.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.homEquiv_comp_simultaneousAction_hom`:
+  $`\sigma_g` pulls the universal pair $`(\alpha, \beta)` back to $`(\alpha, g \cdot \beta)`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_base_eq`:
+  for rigid $`\mathcal{P}` and a free action on $`\mathcal{Q}`, the action on
+  $`\mathbb{M}(\mathcal{P}, \mathcal{Q})` has no fixed points with values in nonempty schemes.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.span_range_appTop_simultaneousAction_sub_eq_top`:
+  when $`\mathbb{M}(\mathcal{P}, \mathcal{Q})` is affine, the same freeness in terms of its ring of
+  functions.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.span_range_smul_sub_eq_top`: for a
+  group, the same freeness for the action
+  {forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.simultaneousSectionsAction)}`simultaneousSectionsAction`,
+  in the form taken by
+  {name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Free")}`TauCeti.AffineInvariantQuotient.etale_projection`.
+* {forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_gammaNaiveAction_base_eq)}`ModuliProblem.IsRigid.eq_one_of_comp_simultaneousAction_gammaNaiveAction_base_eq`,
+  {forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.span_range_gammaNaiveAction_smul_sub_eq_top)}`ModuliProblem.IsRigid.span_range_gammaNaiveAction_smul_sub_eq_top`:
+  the case of $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` acting on naive full level-$`N`
+  structures.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.7.2 and Chapter 4, proof of Theorem 4.7.0.
 -/
 
@@ -98,15 +118,17 @@ section Monoid
 
 variable {G : Type*} [Monoid G] (ρ : G →* Aut Q)
 
-/-- **The action on the object representing a simultaneous problem.** If `G` acts on `𝒬` and `V`
-represents the simultaneous problem `(𝒫, 𝒬)`, then `G` acts on `V` through its action on the
-second factor: `g` acts as the automorphism `σ_g` of `V` along which the universal pair `(α, β)`
-pulls back to `(α, g • β)` (`homEquiv_comp_simultaneousAction_hom`). -/
+/-- *The action on the object representing a simultaneous problem.* If {lean}`G` acts on
+$`\mathcal{Q}` and {lean}`V` represents the simultaneous problem $`(\mathcal{P}, \mathcal{Q})`, then
+{lean}`G` acts on {lean}`V` through its action on the second factor: $`g` acts as the automorphism
+$`\sigma_g` of {lean}`V` along which the universal pair $`(\alpha, \beta)` pulls back to
+$`(\alpha, g \cdot \beta)` ({forward}`homEquiv_comp_simultaneousAction_hom`). -/
 noncomputable def simultaneousAction : G →* Aut V :=
   R.autMulEquiv.toMonoidHom.comp (((tensorLeft P).mapAut Q).comp ρ)
 
-/-- The automorphism `σ_g` of the object `V` representing `(𝒫, 𝒬)` acts on the pair of level
-structures classified by an arrow `f : X ⟶ V` through the action of `g` on the second factor. -/
+/-- The automorphism $`\sigma_g` of the object {lean}`V` representing $`(\mathcal{P}, \mathcal{Q})`
+acts on the pair of level structures classified by an arrow $`f : X \longrightarrow V` through the
+action of {lean}`g` on the second factor. -/
 theorem homEquiv_comp_simultaneousAction_hom (g : G) {X : EllObj B} (f : X ⟶ V) :
     R.homEquiv (f ≫ (simultaneousAction R ρ g).asIso.hom) =
       ((R.homEquiv f).1, (ρ g).asIso.hom.app (op X) (R.homEquiv f).2) := by
@@ -116,9 +138,9 @@ theorem homEquiv_comp_simultaneousAction_hom (g : G) {X : EllObj B} (f : X ⟶ V
   exact Prod.ext (Functor.Monoidal.whiskerLeft_app_apply_fst _ _)
     (Functor.Monoidal.whiskerLeft_app_apply_snd _ _)
 
-/-- The inverse of the automorphism `σ_g` of the object `V` representing `(𝒫, 𝒬)` acts on the pair
-of level structures classified by an arrow `f : X ⟶ V` through the inverse of the action of `g` on
-the second factor. -/
+/-- The inverse of the automorphism $`\sigma_g` of the object {lean}`V` representing
+$`(\mathcal{P}, \mathcal{Q})` acts on the pair of level structures classified by an arrow
+$`f : X \longrightarrow V` through the inverse of the action of {lean}`g` on the second factor. -/
 theorem homEquiv_comp_simultaneousAction_inv (g : G) {X : EllObj B} (f : X ⟶ V) :
     R.homEquiv (f ≫ (simultaneousAction R ρ g).asIso.inv) =
       ((R.homEquiv f).1, (ρ g).asIso.inv.app (op X) (R.homEquiv f).2) := by
@@ -128,11 +150,12 @@ theorem homEquiv_comp_simultaneousAction_inv (g : G) {X : EllObj B} (f : X ⟶ V
   exact Prod.ext (Functor.Monoidal.whiskerLeft_app_apply_fst _ _)
     (Functor.Monoidal.whiskerLeft_app_apply_snd _ _)
 
-/-- **A rigid problem makes a free action on a rigidifier free on the simultaneous moduli scheme**
-(the freeness step in Katz and Mazur's proof of Theorem 4.7.0). Let `𝒫` be rigid, let `G` act on
-`𝒬` freely over nonempty bases, and let `V` represent `(𝒫, 𝒬)`. If a point `x : T ⟶ V.base` with
-values in a nonempty scheme `T` is fixed by the automorphism of `𝕄(𝒫, 𝒬) = V.base` induced by
-`g`, then `g = 1`. -/
+/-- *A rigid problem makes a free action on a rigidifier free on the simultaneous moduli scheme*
+(the freeness step in Katz and Mazur's proof of Theorem 4.7.0). Let $`\mathcal{P}` be rigid, let
+{lean}`G` act on $`\mathcal{Q}` freely over nonempty bases, and let {lean}`V` represent
+$`(\mathcal{P}, \mathcal{Q})`. If a point {lean}`x : T ⟶ V.base` with values in a nonempty scheme
+{lean}`T` is fixed by the automorphism of $`\mathbb{M}(\mathcal{P}, \mathcal{Q})`, that is of
+{lean}`V.base`, induced by {lean}`g`, then $`g = 1`. -/
 theorem IsRigid.eq_one_of_comp_simultaneousAction_base_eq (hP : P.IsRigid)
     (hρ : ∀ (X : EllObj B), Nonempty X.base → ∀ (g : G) (β : Q.obj (op X)),
       (ρ g).asIso.hom.app (op X) β = β → g = 1)
@@ -157,12 +180,15 @@ theorem IsRigid.eq_one_of_comp_simultaneousAction_base_eq (hP : P.IsRigid)
   rw [hτ, op_id, Functor.map_id_apply] at hβ
   exact hρ (V.baseChangeFunctor.obj (Over.mk x)) ‹Nonempty T› g _ hβ
 
-/-- **Freeness on an affine simultaneous moduli scheme, in terms of functions.** Let `𝒫` be rigid,
-let `G` act on `𝒬` freely over nonempty bases, and let `V` represent `(𝒫, 𝒬)` with `𝕄(𝒫, 𝒬) =
-V.base` affine. For `g ≠ 1`, the elements `σ_g^*(a) - a` of `Γ(𝕄(𝒫, 𝒬), ⊤)` generate the unit
-ideal. For a group, `IsRigid.span_range_smul_sub_eq_top` restates this for the action
-`g • a = σ_{g⁻¹}^*(a)`, in the form taken by the invariant quotient by a finite group
-(`TauCeti.AffineInvariantQuotient.etale_projection`). -/
+/-- *Freeness on an affine simultaneous moduli scheme, in terms of functions.* Let $`\mathcal{P}` be
+rigid, let {lean}`G` act on $`\mathcal{Q}` freely over nonempty bases, and let {lean}`V` represent
+$`(\mathcal{P}, \mathcal{Q})` with $`\mathbb{M}(\mathcal{P}, \mathcal{Q})`, the base of $`V`,
+affine. For $`g \ne 1`, the elements $`\sigma_g^*(a) - a` of
+$`\Gamma(\mathbb{M}(\mathcal{P}, \mathcal{Q}), \top)` generate the unit ideal. For a group,
+{forward}`IsRigid.span_range_smul_sub_eq_top` restates this for the action
+$`g \cdot a = \sigma_{g^{-1}}^*(a)`, in the form taken by the invariant quotient by a finite group
+({name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Free")}`TauCeti.AffineInvariantQuotient.etale_projection`).
+-/
 theorem IsRigid.span_range_appTop_simultaneousAction_sub_eq_top (hP : P.IsRigid)
     (hρ : ∀ (X : EllObj B), Nonempty X.base → ∀ (g : G) (β : Q.obj (op X)),
       (ρ g).asIso.hom.app (op X) β = β → g = 1)
@@ -172,11 +198,13 @@ theorem IsRigid.span_range_appTop_simultaneousAction_sub_eq_top (hP : P.IsRigid)
   (Scheme.Hom.span_range_appTop_sub_eq_top_iff _).2 fun _ _ hx ↦
     not_nonempty_iff.1 fun _ ↦ hg (hP.eq_one_of_comp_simultaneousAction_base_eq R ρ hρ hx)
 
-/-- **`GL₂(ℤ/Nℤ)` acts freely on `𝕄(𝒫, [Γ(N)])`** for every rigid `𝒫`. Let `V` represent the
-simultaneous problem `(𝒫, [Γ(N)])` with the naive full level-`N` problem, on which `GL₂(ℤ/Nℤ)` acts
-by change of basis. If a point of `V.base` with values in a nonempty scheme is fixed by a matrix
-`g`, then `g = 1`. For `N = 3` this is the freeness of the action of `GL₂(𝔽₃)` on the moduli scheme
-of `𝒫` rigidified by naive level-three structures. -/
+/-- *$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` acts freely on
+$`\mathbb{M}(\mathcal{P}, [\Gamma(N)])`* for every rigid $`\mathcal{P}`. Let {lean}`V` represent the
+simultaneous problem $`(\mathcal{P}, [\Gamma(N)])` with the naive full level-{lean}`N` problem, on
+which $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` acts by change of basis. If a point of
+{lean}`V.base` with values in a nonempty scheme is fixed by a matrix {lean}`g`, then $`g = 1`. For
+$`N = 3` this is the freeness of the action of $`\operatorname{GL}_2(\mathbb{F}_3)` on the moduli
+scheme of $`\mathcal{P}` rigidified by naive level-three structures. -/
 theorem IsRigid.eq_one_of_comp_simultaneousAction_gammaNaiveAction_base_eq {N : ℕ}
     (hP : P.IsRigid) (R : (P ⊗ gammaNaive B N).RepresentableBy V) {T : Scheme.{u}} [Nonempty T]
     {x : T ⟶ V.base} {g : (GL (Fin 2) (ZMod N))ᵐᵒᵖ}
@@ -190,29 +218,37 @@ section Group
 
 variable {G : Type*} [Group G] (ρ : G →* Aut Q)
 
-/-- **The action on the functions of the simultaneous moduli scheme.** If a group `G` acts on `𝒬`
-and `V` represents `(𝒫, 𝒬)`, then `G` acts on the ring of functions `Γ(𝕄(𝒫, 𝒬), ⊤)` by pullback
-along inverses, `g • a = σ_{g⁻¹}^*(a)` (`simultaneousSectionsAction_smul_def`). For finite `G`
-and affine `𝕄(𝒫, 𝒬)`, `TauCeti.AffineInvariantQuotient` forms the quotient by this action. -/
+/-- *The action on the functions of the simultaneous moduli scheme.* If a group {lean}`G` acts on
+$`\mathcal{Q}` and {lean}`V` represents $`(\mathcal{P}, \mathcal{Q})`, then {lean}`G` acts on the
+ring of functions $`\Gamma(\mathbb{M}(\mathcal{P}, \mathcal{Q}), \top)` by pullback along inverses,
+$`g \cdot a = \sigma_{g^{-1}}^*(a)` ({forward}`simultaneousSectionsAction_smul_def`). For finite
+{lean}`G` and affine $`\mathbb{M}(\mathcal{P}, \mathcal{Q})`,
+{name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Free")}`TauCeti.AffineInvariantQuotient`
+forms the quotient by this action. -/
 @[instance_reducible]
 noncomputable def simultaneousSectionsAction : MulSemiringAction G Γ(V.base, ⊤) :=
   Scheme.globalSectionsMulSemiringAction
     (((EllObj.forget B ⋙ Over.forget B).mapAut V).comp (simultaneousAction R ρ))
 
-/-- Under `simultaneousSectionsAction R ρ`, `g` acts on a function on `𝕄(𝒫, 𝒬)` by pullback along
-the automorphism of `𝕄(𝒫, 𝒬)` induced by `σ_{g⁻¹}`. -/
+/-- Under {lean}`simultaneousSectionsAction R ρ`, {lean}`g` acts on a function on
+$`\mathbb{M}(\mathcal{P}, \mathcal{Q})` by pullback along the automorphism of
+$`\mathbb{M}(\mathcal{P}, \mathcal{Q})` induced by $`\sigma_{g^{-1}}`. -/
 @[simp]
 theorem simultaneousSectionsAction_smul_def (g : G) (a : Γ(V.base, ⊤)) :
     letI := simultaneousSectionsAction R ρ
     g • a = (simultaneousAction R ρ g⁻¹).asIso.hom.base.appTop a :=
   Scheme.globalSectionsMulSemiringAction_smul_def _ g a
 
-/-- **Freeness on an affine simultaneous moduli scheme, for the action on functions.** Let `𝒫` be
-rigid, let a group `G` act on `𝒬` freely over nonempty bases, and let `V` represent `(𝒫, 𝒬)` with
-`𝕄(𝒫, 𝒬) = V.base` affine. For `g ≠ 1`, the elements `g • a - a` of `Γ(𝕄(𝒫, 𝒬), ⊤)` generate the
-unit ideal, for the action `simultaneousSectionsAction`. For finite `G` this is the freeness
-hypothesis of `TauCeti.AffineInvariantQuotient.etale_projection` and
-`TauCeti.AffineInvariantQuotient.isPullback_of_free`. -/
+/-- *Freeness on an affine simultaneous moduli scheme, for the action on functions.* Let
+$`\mathcal{P}` be rigid, let a group {lean}`G` act on $`\mathcal{Q}` freely over nonempty bases, and
+let {lean}`V` represent $`(\mathcal{P}, \mathcal{Q})` with $`\mathbb{M}(\mathcal{P}, \mathcal{Q})`,
+the base of $`V`, affine. For $`g \ne 1`, the elements $`g \cdot a - a` of
+$`\Gamma(\mathbb{M}(\mathcal{P}, \mathcal{Q}), \top)` generate the unit ideal, for the action
+{name}`simultaneousSectionsAction`. For finite {lean}`G` this is the freeness hypothesis of
+{name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Free")}`TauCeti.AffineInvariantQuotient.etale_projection`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Torsor")}`TauCeti.AffineInvariantQuotient.isPullback_of_free`.
+-/
 theorem IsRigid.span_range_smul_sub_eq_top (hP : P.IsRigid)
     (hρ : ∀ (X : EllObj B), Nonempty X.base → ∀ (g : G) (β : Q.obj (op X)),
       (ρ g).asIso.hom.app (op X) β = β → g = 1)
@@ -222,11 +258,13 @@ theorem IsRigid.span_range_smul_sub_eq_top (hP : P.IsRigid)
   simpa only [simultaneousSectionsAction_smul_def] using
     hP.span_range_appTop_simultaneousAction_sub_eq_top R ρ hρ (inv_ne_one.2 hg)
 
-/-- **`GL₂(ℤ/Nℤ)` acts freely on the functions of an affine `𝕄(𝒫, [Γ(N)])`** for every rigid `𝒫`.
-Let `V` represent the simultaneous problem `(𝒫, [Γ(N)])` with `V.base` affine. For a matrix
-`g ≠ 1`, the elements `g • a - a` of `Γ(V.base, ⊤)` generate the unit ideal, for the action
-`simultaneousSectionsAction`. For `N = 3` this is the freeness hypothesis of the invariant quotient
-of the moduli scheme of `𝒫` rigidified by naive level-three structures by `GL₂(𝔽₃)`. -/
+/-- *$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` acts freely on the functions of an affine
+$`\mathbb{M}(\mathcal{P}, [\Gamma(N)])`* for every rigid $`\mathcal{P}`. Let {lean}`V` represent the
+simultaneous problem $`(\mathcal{P}, [\Gamma(N)])` with {lean}`V.base` affine. For a matrix
+$`g \ne 1`, the elements $`g \cdot a - a` of {lean}`Γ(V.base, ⊤)` generate the unit ideal, for the
+action {name}`simultaneousSectionsAction`. For $`N = 3` this is the freeness hypothesis of the
+invariant quotient of the moduli scheme of $`\mathcal{P}` rigidified by naive level-three structures
+by $`\operatorname{GL}_2(\mathbb{F}_3)`. -/
 theorem IsRigid.span_range_gammaNaiveAction_smul_sub_eq_top {N : ℕ} (hP : P.IsRigid)
     (R : (P ⊗ gammaNaive B N).RepresentableBy V) [IsAffine V.base]
     {g : (GL (Fin 2) (ZMod N))ᵐᵒᵖ} (hg : g ≠ 1) :

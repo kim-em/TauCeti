@@ -6,15 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of relative differentials
 
-The sheaf of relative differentials commutes with restriction along an open immersion over
-an affine base. The canonical isomorphism sends the differential of a local function to the
-differential of its restriction. This permits affine computations of differentials to be used
-on arbitrary schemes. The isomorphism is `relativeDifferentialsRestrictIso`, characterized by
-`relativeDifferentialsRestrictIso_hom_app_d` and `relativeDifferentialsRestrictIso_inv_app_d`.
+The sheaf of relative differentials commutes with restriction along an open immersion over an affine
+base. The canonical isomorphism sends the differential of a local function to the differential of
+its restriction. This permits affine computations of differentials to be used on arbitrary schemes.
+The isomorphism is
+{forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsRestrictIso)}`relativeDifferentialsRestrictIso`,
+characterized by
+{forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsRestrictIso_hom_app_d)}`relativeDifferentialsRestrictIso_hom_app_d`
+and
+{forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsRestrictIso_inv_app_d)}`relativeDifferentialsRestrictIso_inv_app_d`.
 
 ## References
 
@@ -35,8 +42,8 @@ variable (R : Type u) [CommRing R] {X Y : Scheme.{u}}
   [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
   (f : X ⟶ Y) [hf : f.IsOver (Spec (.of R))]
 
-/-- A derivation of the structure sheaf of `X` induces a derivation into its pushforward on
-`Y`, by differentiating the pullbacks of local functions. -/
+/-- A derivation of the structure sheaf of {lean}`X` induces a derivation into its pushforward on
+{lean}`Y`, by differentiating the pullbacks of local functions. -/
 def pushforwardDerivation {M : X.Modules} (d : M.Derivation R) :
     ((Scheme.Modules.pushforward f).obj M).Derivation R where
   d {U} := d.d.comp (f.app U.unop).hom.toAddMonoidHom
@@ -150,8 +157,9 @@ private lemma restrictionHom_app_d (U : X.Opens) (a : Γ(Y, f ''ᵁ U)) :
       (congrArg (X.universalDerivation R).d
         (ConcreteCategory.congr_hom (f.appIso_hom U) a).symm)
 
-/-- Relative differentials commute with restriction along an open immersion over `Spec R`.
-The inverse sends `d a` on `X` to the differential of the corresponding function on `Y`.
+/-- Relative differentials commute with restriction along an open immersion over
+$`\operatorname{Spec} R`. The inverse sends $`d a` on {lean}`X` to the differential of the
+corresponding function on {lean}`Y`.
 -/
 def relativeDifferentialsRestrictIso : (Y.relativeDifferentials R).restrict f ≅
     X.relativeDifferentials R where
@@ -184,14 +192,14 @@ def relativeDifferentialsRestrictIso : (Y.relativeDifferentials R).restrict f �
       (X.universalDerivation R).d a
     rw [restrictionInv_app_d, restrictionHom_app_d, Iso.inv_hom_id_apply]
 
-/-- The restriction comparison carries the differential of a function on `Y` to the
-differential of that function on `X`. -/
+/-- The restriction comparison carries the differential of a function on {lean}`Y` to the
+differential of that function on {lean}`X`. -/
 lemma relativeDifferentialsRestrictIso_hom_app_d (U : X.Opens) (a : Γ(Y, f ''ᵁ U)) :
     (relativeDifferentialsRestrictIso R f).hom.app U ((Y.universalDerivation R).d a) =
       (X.universalDerivation R).d ((f.appIso U).hom a) :=
   restrictionHom_app_d R f U a
 
-/-- The inverse restriction comparison sends `d a` to the differential of the corresponding
+/-- The inverse restriction comparison sends $`d a` to the differential of the corresponding
 function on the image open. -/
 @[simp]
 lemma relativeDifferentialsRestrictIso_inv_app_d (U : X.Opens) (a : Γ(X, U)) :

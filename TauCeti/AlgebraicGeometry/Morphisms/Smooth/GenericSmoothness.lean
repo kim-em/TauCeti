@@ -13,6 +13,9 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Restrict
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic smoothness over a field of characteristic zero
@@ -25,16 +28,16 @@ schemes, the smooth relative dimension is the difference of the absolute dimensi
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_dense_smooth_restrict_of_smooth_comp` gives a smooth
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_dense_smooth_restrict_of_smooth_comp` gives a smooth
   restriction over a dense base open for a smooth Noetherian source.
-* `AlgebraicGeometry.Scheme.Hom.exists_dense_smoothOfRelativeDimension_restrict_of_smooth_comp`
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_dense_smoothOfRelativeDimension_restrict_of_smooth_comp`
   computes the relative dimension of the restriction and of every original fibre there.
-* `AlgebraicGeometry.Scheme.Hom.exists_dense_smoothOfRelativeDimension_ι_comp` gives a dense
-  smooth source open of the expected relative dimension for an integral source.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_dense_smoothOfRelativeDimension_ι_comp` gives a
+  dense smooth source open of the expected relative dimension for an integral source.
 
 ## References
 
-* R. Lazarsfeld, *Positivity in Algebraic Geometry I*, §3.3.
+* R. Lazarsfeld, _Positivity in Algebraic Geometry I_, §3.3.
 * The generic-fibre and dense-open argument adapts
   [AxiomMath/MMP][mmp-generic-smoothness] (Apache-2.0). The dimension argument below uses
   composition of smooth relative dimensions.
@@ -52,9 +55,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 open TauCeti TauCeti.AlgebraicGeometry
 
-/-- **Generic smoothness over a dense base open.** For a morphism `f : X ⟶ Y` over a field of
-characteristic zero, with `X` smooth and Noetherian, and `Y` integral and locally of finite type,
-there is a dense open in the smooth locus of `Y` over which `f` is smooth. -/
+/-- *Generic smoothness over a dense base open.* For a morphism $`f : X \longrightarrow Y` over a
+field of characteristic zero, with {lean}`X` smooth and Noetherian, and {lean}`Y` integral and
+locally of finite type, there is a dense open in the smooth locus of {lean}`Y` over which {lean}`f`
+is smooth. -/
 theorem exists_dense_smooth_restrict_of_smooth_comp {k : Type u} [Field k] [CharZero k]
     {X Y : Scheme.{u}} [IsIntegral Y] [NoetherianSpace X] (f : X ⟶ Y)
     (q : Y ⟶ Spec (.of k)) [LocallyOfFiniteType q] [Smooth (f ≫ q)] :
@@ -82,11 +86,11 @@ theorem exists_dense_smooth_restrict_of_smooth_comp {k : Type u} [Field k] [Char
     by_contra hx
     exact x.property.1 (subset_closure ⟨x.val, hx, rfl⟩)
 
-/-- **Generic smoothness with expected-dimensional fibres.** A dominant map over a field of
+/-- *Generic smoothness with expected-dimensional fibres.* A dominant map over a field of
 characteristic zero from an irreducible smooth Noetherian scheme to an integral scheme locally
 of finite type is smooth over a dense base open. The restricted map and each original fibre over
-that open are smooth of relative dimension `d`, where `d + dim Y = dim X`. The original fibres
-are nonempty and every irreducible component has dimension `d`. -/
+that open are smooth of relative dimension $`d`, where $`d + \dim Y = \dim X`. The original fibres
+are nonempty and every irreducible component has dimension $`d`. -/
 theorem exists_dense_smoothOfRelativeDimension_restrict_of_smooth_comp {k : Type u}
     [Field k] [CharZero k] {X Y : Scheme.{u}} [IrreducibleSpace X] [NoetherianSpace X]
     [IsIntegral Y] (f : X ⟶ Y) (q : Y ⟶ Spec (.of k)) [LocallyOfFiniteType q]
@@ -137,7 +141,7 @@ theorem exists_dense_smoothOfRelativeDimension_restrict_of_smooth_comp {k : Type
       ((pureRelativeDimension_iff_of_field (f.fiberToSpecResidueField (g x))).mp
         ((smoothOfRelativeDimension_iff_smooth_and_pureRelativeDimension _).mp hF).2).2⟩
 
-/-- **Generic smoothness on the source.** A dominant map between integral schemes locally of
+/-- *Generic smoothness on the source.* A dominant map between integral schemes locally of
 finite type over a characteristic-zero field is smooth of the expected relative dimension on a
 dense source open. The open maps into the smooth locus of the target over the field, so it is
 also smooth over the field. -/

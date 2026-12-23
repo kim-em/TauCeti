@@ -17,161 +17,193 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Retract
 public import TauCeti.AlgebraicGeometry.ModularCurve.TatePoint
 import TauCeti.AlgebraicGeometry.ModularCurve.Simultaneous.Projections
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.PureRelativeDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fine moduli scheme `Y₁(N)` for `N ≥ 4`
+# The fine moduli scheme $`Y_1(N)` for $`N \ge 4`
 
-Let `B` be a scheme. The **universal Tate normal form over `B`** (`EllObj.universalTate B`) is the
-object of `Ell/B` given by the projective model of `Y² + AXY + BY = X³ + BX²` over
-`B × Spec ℤ[A, B][Δ⁻¹]`, with its point `(0, 0)` (`EllObj.universalTatePoint B`). It classifies
-elliptic curves with a section `P` such that none of `P`, `2P` and `3P` meets the zero section:
-for such a pair `(E/S, P)` there is exactly one arrow `(E/S) ⟶ EllObj.universalTate B` of `Ell/B`
-pulling the point `(0, 0)` back to `P` (`EllObj.existsUnique_hom_universalTate`). This is the
-universal property `EllipticCurveGeom.existsUnique_tateNormalForm`, read in `Ell/B`.
+Let $`B` be a scheme. The *universal Tate normal form over $`B`*
+({forward_lean (ns := TauCeti.AlgebraicGeometry.ModuliProblem)}`EllObj.universalTate B`) is the
+object of $`\operatorname{Ell}/B` given by the projective model of $`Y^2 + AXY + BY = X^3 + BX^2`
+over $`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`, with its point $`(0, 0)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry.ModuliProblem)}`EllObj.universalTatePoint B`). It
+classifies elliptic curves with a section $`P` such that none of $`P`, $`2P` and $`3P` meets the
+zero section: for such a pair $`(E/S, P)` there is exactly one arrow $`(E/S) \longrightarrow`
+{forward_lean (ns := TauCeti.AlgebraicGeometry.ModuliProblem)}`EllObj.universalTate B` of
+$`\operatorname{Ell}/B` pulling the point $`(0, 0)` back to $`P`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.existsUnique_hom_universalTate)}`EllObj.existsUnique_hom_universalTate`).
+This is the universal property
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_tateNormalForm)}`EllipticCurveGeom.existsUnique_tateNormalForm`,
+read in $`\operatorname{Ell}/B`.
 
-Now let `N ≥ 4`. A naive `[Γ₁(N)]`-structure on `E/S` is a point `P` of exact order `N` in every
-fibre, so `P`, `2P` and `3P` miss the zero section, and `(E, P)` is classified by an arrow to the
-universal Tate normal form. That arrow is a naive `[Γ₁(N)]`-structure exactly when its morphism of
-bases factors through the locus where `(0, 0)` has naive exact order `N`, the subscheme `Y₁(N)` of
-`B × Spec ℤ[A, B][Δ⁻¹]` on which `N(0, 0) = 0` and `k(0, 0)` misses the zero section for
-`0 < k < N` (`EllipticCurveGeom.naiveExactOrderPreimage`). Hence the naive moduli problem
-`[Γ₁(N)]` is represented by the restriction `EllObj.yOne B N` of the universal Tate normal form to
-`Y₁(N)` (`ModuliProblem.gammaOneNaiveRepresentableBy`): `Y₁(N)` is a fine moduli scheme. When `N`
-is invertible on `B`, it is a closed subscheme of `B × Spec ℤ[A, B][Δ⁻¹]`
-(`EllObj.isClosedImmersion_yOneι_base`), so it is affine over `B`
-(`EllObj.isAffineHom_yOne_structureMap`), and affine when `B` is, for example for
-`B = Spec ℤ[1/N]`. It is then also smooth over `B` (`EllObj.smooth_yOne_structureMap`): the point
-`(0, 0)` embeds `Y₁(N)` as a retract, over `B`, of the scheme of points of naive exact order `N`
-on the universal Tate normal form, the representing scheme of the naive problem `[Γ₁(N)]`
-(`ModuliProblem.gammaOneNaiveRelRepData`), which is finite étale over the smooth `B`-scheme
-`B × Spec ℤ[A, B][Δ⁻¹]`; the retraction classifies the tautological point.
+Now let $`N \ge 4`. A naive $`[\Gamma_1(N)]`-structure on $`E/S` is a point $`P` of exact order $`N`
+in every fibre, so $`P`, $`2P` and $`3P` miss the zero section, and $`(E, P)` is classified by an
+arrow to the universal Tate normal form. That arrow is a naive $`[\Gamma_1(N)]`-structure exactly
+when its morphism of bases factors through the locus where $`(0, 0)` has naive exact order $`N`, the
+subscheme $`Y_1(N)` of $`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` on which
+$`N(0, 0) = 0` and $`k(0, 0)` misses the zero section for $`0 < k < N`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.naiveExactOrderPreimage)}`EllipticCurveGeom.naiveExactOrderPreimage`).
+Hence the naive moduli problem $`[\Gamma_1(N)]` is represented by the restriction
+$`\operatorname{yOne}(B, N)` of the universal Tate normal form to $`Y_1(N)`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneNaiveRepresentableBy)}`ModuliProblem.gammaOneNaiveRepresentableBy`):
+$`Y_1(N)` is a fine moduli scheme. When $`N` is invertible on $`B`, it is a closed subscheme of
+$`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.isClosedImmersion_yOneι_base)}`EllObj.isClosedImmersion_yOneι_base`),
+so it is affine over $`B`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.isAffineHom_yOne_structureMap)}`EllObj.isAffineHom_yOne_structureMap`),
+and affine when $`B` is, for example for $`B = \operatorname{Spec} \mathbb{Z}[1/N]`. It is then also
+smooth over $`B`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.smooth_yOne_structureMap)}`EllObj.smooth_yOne_structureMap`):
+the point $`(0, 0)` embeds $`Y_1(N)` as a retract, over $`B`, of the scheme of points of naive exact
+order $`N` on the universal Tate normal form, the representing scheme of the naive problem
+$`[\Gamma_1(N)]`
+({name (full := TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneNaiveRelRepData)}`ModuliProblem.gammaOneNaiveRelRepData`),
+which is finite étale over the smooth $`B`-scheme
+$`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`; the retraction classifies the
+tautological point.
 
-Smoothness does not fix the dimension of the fibres, and `Y₁(N)` is moreover a relative curve over
-`B` (`EllObj.smoothOfRelativeDimension_one_yOne_structureMap`). The universal Tate normal form
-also represents the moduli problem of Tate points, the sections `P` with `P`, `2P` and `3P`
-nowhere zero (`ModuliProblem.tatePointRepresentableBy`). The scheme `V` of pairs of a Tate point
-and a naive `[Γ₁(N)]`-structure then has two descriptions. Forgetting the `[Γ₁(N)]`-structure,
-`V` is étale over `B × Spec ℤ[A, B][Δ⁻¹]`, which has relative dimension two over `B`. Forgetting
-the Tate point, `V` is the Tate locus of the universal curve over `Y₁(N)`, an open subscheme of an
-elliptic curve, so smooth of relative dimension one and surjective over `Y₁(N)`, as `(0, 0)` is a
-Tate point. Hence `Y₁(N)` has relative dimension one
-(`SmoothOfRelativeDimension.of_comp_surjective`).
+Smoothness does not fix the dimension of the fibres, and $`Y_1(N)` is moreover a relative curve over
+$`B`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.smoothOfRelativeDimension_one_yOne_structureMap)}`EllObj.smoothOfRelativeDimension_one_yOne_structureMap`).
+The universal Tate normal form also represents the moduli problem of Tate points, the sections $`P`
+with $`P`, $`2P` and $`3P` nowhere zero
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.tatePointRepresentableBy)}`ModuliProblem.tatePointRepresentableBy`).
+The scheme $`V` of pairs of a Tate point and a naive $`[\Gamma_1(N)]`-structure then has two
+descriptions. Forgetting the $`[\Gamma_1(N)]`-structure, $`V` is étale over
+$`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`, which has relative dimension two over
+$`B`. Forgetting the Tate point, $`V` is the Tate locus of the universal curve over $`Y_1(N)`, an
+open subscheme of an elliptic curve, so smooth of relative dimension one and surjective over
+$`Y_1(N)`, as $`(0, 0)` is a Tate point. Hence $`Y_1(N)` has relative dimension one
+({name (full := AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_surjective)}`SmoothOfRelativeDimension.of_comp_surjective`).
 
-The hypothesis `N ≥ 4` is what makes the Tate normal form apply: for `N ≤ 3`, a point `P` with
-`NP = 0` has one of `P`, `2P` and `3P` equal to the zero section. For `N ≤ 2` the automorphism
-`[-1]` fixes every naive `[Γ₁(N)]`-structure, so `[Γ₁(N)]` is not rigid.
+The hypothesis $`N \ge 4` is what makes the Tate normal form apply: for $`N \le 3`, a point $`P`
+with $`NP = 0` has one of $`P`, $`2P` and $`3P` equal to the zero section. For $`N \le 2` the
+automorphism $`[-1]` fixes every naive $`[\Gamma_1(N)]`-structure, so $`[\Gamma_1(N)]` is not rigid.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllObj.universalTate B`: the universal Tate normal form over `B`, as
-  an object of `Ell/B`.
-* `TauCeti.AlgebraicGeometry.EllObj.universalTatePoint B`: its point `(0, 0)`.
-* `TauCeti.AlgebraicGeometry.EllObj.yOne B N`: the restriction of the universal Tate normal form
-  to the locus `Y₁(N)` where `(0, 0)` has naive exact order `N`.
-* `TauCeti.AlgebraicGeometry.EllObj.yOnePoint`: the point `(0, 0)` of the universal elliptic curve
-  over `Y₁(N)`, which has naive exact order `N` (`EllObj.isOfNaiveExactOrder_yOnePoint`).
-* `TauCeti.AlgebraicGeometry.EllObj.naiveExactOrderPoint N X`: the tautological point of `E_Z`,
-  for the scheme `Z` of points of naive exact order `N` of an object `X = (E/S)` of `Ell/B`, the
-  naive locus of the universal point of `E[N]`; it has naive exact order `N`
-  (`EllObj.isOfNaiveExactOrder_naiveExactOrderPoint`).
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.universalTate B`: the universal Tate normal form
+  over $`B`, as an object of $`\operatorname{Ell}/B`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.universalTatePoint B`: its point $`(0, 0)`.
+* $`\operatorname{yOne}(B, N)`: the restriction of the universal Tate normal form
+  to the locus $`Y_1(N)` where $`(0, 0)` has naive exact order $`N`.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.yOnePoint`: the point $`(0, 0)` of the universal
+  elliptic curve over $`Y_1(N)`, which has naive exact order $`N`
+  ({forward (full := TauCeti.AlgebraicGeometry.EllObj.isOfNaiveExactOrder_yOnePoint)}`EllObj.isOfNaiveExactOrder_yOnePoint`).
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.naiveExactOrderPoint` applied to $`N` and $`X`: the
+  tautological point of $`E_Z`, for the scheme $`Z` of points of naive exact order $`N` of an object
+  $`X = (E/S)` of $`\operatorname{Ell}/B`, the naive locus of the universal point of $`E[N]`; it has
+  naive exact order $`N`
+  ({forward (full := TauCeti.AlgebraicGeometry.EllObj.isOfNaiveExactOrder_naiveExactOrderPoint)}`EllObj.isOfNaiveExactOrder_naiveExactOrderPoint`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllObj.existsUnique_hom_universalTate`: the universal property of the
-  universal Tate normal form in `Ell/B`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneNaiveRepresentableBy`: for `N ≥ 4`, the naive
-  moduli problem `[Γ₁(N)]` over `Ell/B` is represented by `EllObj.yOne B N`.
-* `TauCeti.AlgebraicGeometry.EllObj.isAffineHom_yOne_structureMap`: `Y₁(N)` is affine over `B`
-  when `N` is invertible on `B`.
-* `TauCeti.AlgebraicGeometry.EllObj.existsUnique_hom_yOne`: for `N ≥ 4`, a point of naive exact
-  order `N` on an object of `Ell/B` is the pullback of `(0, 0)` along exactly one arrow to
-  `EllObj.yOne B N`.
-* `TauCeti.AlgebraicGeometry.EllObj.smooth_yOne_structureMap`: for `N ≥ 4` invertible on `B`,
-  `Y₁(N)` is smooth over `B`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.tatePointRepresentableBy`: the moduli problem of Tate
-  points is represented by the universal Tate normal form.
-* `TauCeti.AlgebraicGeometry.EllObj.smoothOfRelativeDimension_one_yOne_structureMap`: for `N ≥ 4`
-  invertible on `B`, `Y₁(N)` is smooth of relative dimension one over `B`.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.existsUnique_hom_universalTate`: the universal property
+  of the universal Tate normal form in $`\operatorname{Ell}/B`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneNaiveRepresentableBy`: for $`N \ge 4`,
+  the naive moduli problem $`[\Gamma_1(N)]` over $`\operatorname{Ell}/B` is represented by
+  $`\operatorname{yOne}(B, N)`.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.isAffineHom_yOne_structureMap`: $`Y_1(N)` is affine
+  over $`B` when $`N` is invertible on $`B`.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.existsUnique_hom_yOne`: for $`N \ge 4`, a point of
+  naive exact order $`N` on an object of $`\operatorname{Ell}/B` is the pullback of $`(0, 0)` along
+  exactly one arrow to $`\operatorname{yOne}(B, N)`.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.smooth_yOne_structureMap`: for $`N \ge 4` invertible on
+  $`B`, $`Y_1(N)` is smooth over $`B`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.tatePointRepresentableBy`: the moduli problem of
+  Tate points is represented by the universal Tate normal form.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.smoothOfRelativeDimension_one_yOne_structureMap`: for
+  $`N \ge 4` invertible on $`B`, $`Y_1(N)` is smooth of relative dimension one over $`B`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.2.3 (Tate normal form) and Chapter 4.
-* D. Loeffler, *Modular Curves*, lecture notes, 3.3.4 and §3.8.
-* D. S. Kubert, *Universal bounds on the torsion of elliptic curves*, Proc. London Math. Soc. (3)
+* D. Loeffler, _Modular Curves_, lecture notes, 3.3.4 and §3.8.
+* D. S. Kubert, _Universal bounds on the torsion of elliptic curves_, Proc. London Math. Soc. (3)
   33 (1976), 193–237.
 -/
 
 /-!
-## The modular curve `Y₁(N)` from the universal Tate normal form
+## The modular curve $`Y_1(N)` from the universal Tate normal form
 
-Let `T = Spec ℤ[A, B][Δ⁻¹]` be the base of the universal Tate normal form
-`Y² + AXY + BY = X³ + BX²`, with its point `(0, 0)`. An elliptic curve `E` over a scheme `S` with
-an `S`-point `P` such that none of `P`, `2P`, `3P` meets the zero section is the pullback of the
-universal Tate normal form with its point `(0, 0)` along a unique morphism `S ⟶ T`
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_tateNormalForm`). This file cuts the
-modular curve `Y₁(N)` out of `T`:
+Let $`T = \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` be the base of the universal Tate
+normal form $`Y^2 + AXY + BY = X^3 + BX^2`, with its point $`(0, 0)`. An elliptic curve $`E` over a
+scheme $`S` with an $`S`-point $`P` such that none of $`P`, $`2P`, $`3P` meets the zero section is
+the pullback of the universal Tate normal form with its point $`(0, 0)` along a unique morphism
+$`S \longrightarrow T`
+({name}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_tateNormalForm`). This file cuts
+the modular curve $`Y_1(N)` out of $`T`:
 
-* the **`N`-torsion locus** `TauCeti.AlgebraicGeometry.UniversalTate.torsionLocus N` is the
-  closed subscheme of `T` on which `N • (0, 0) = 0`, the equalizer of `N • (0, 0)` and the zero
-  section. A morphism `t : S ⟶ T` factors through it exactly when the pullback of `N • (0, 0)`
-  along `t` is the pullback of the zero section, an equality of morphisms rather than a condition
-  at points (`TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_torsionLocusι_eq_iff`);
-* `TauCeti.AlgebraicGeometry.UniversalTate.yOne N` is the open subscheme of the `N`-torsion locus
-  at whose points none of `(0, 0), 2 • (0, 0), …, (N - 1) • (0, 0)` meets the zero section
-  (`TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_yOneι_eq_iff`).
+* the *$`N`-torsion locus* {forward_lean}`TauCeti.AlgebraicGeometry.UniversalTate.torsionLocus N` is
+  the closed subscheme of $`T` on which $`N \cdot (0, 0) = 0`, the equalizer of $`N \cdot (0, 0)`
+  and the zero section. A morphism $`t : S \longrightarrow T` factors through it exactly when the
+  pullback of $`N \cdot (0, 0)` along $`t` is the pullback of the zero section, an equality of
+  morphisms rather than a condition at points
+  ({forward}`TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_torsionLocusι_eq_iff`);
+* {forward_lean}`TauCeti.AlgebraicGeometry.UniversalTate.yOne N` is the open subscheme of the
+  $`N`-torsion locus at whose points none of $`(0, 0), 2 \cdot (0, 0), \ldots, (N - 1) \cdot (0, 0)`
+  meets the zero section
+  ({forward}`TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_yOneι_eq_iff`).
 
-The main result is that, for `N ≥ 4`, `Y₁(N)` is the fine moduli scheme of elliptic curves with an
-`S`-point `P` of exact order `N` in every fibre: `N • P = 0` and none of `P, 2P, …, (N - 1)P`
-meets the zero section. Such a pair `(E, P)` is the pullback of the universal Tate normal form with
-its point `(0, 0)` along a unique morphism `S ⟶ Y₁(N)`, by a unique cartesian morphism carrying
-the zero section to the zero section and `P` to `(0, 0)`
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne`); conversely, every such pullback
-along a morphism `S ⟶ Y₁(N)` has a point of exact order `N` in every fibre
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_yOne_iff`). The bound `N ≥ 4` makes `P`,
-`2P` and `3P` miss the zero section, so that the Tate normal form applies. A point of exact order
-`N` in every fibre is the same as a homomorphism `ℤ/Nℤ →* E(S)` injective on every fibre, a naive
-`[Γ₁(N)]`-structure in the sense of Katz and Mazur
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne_of_isFiberwiseInjective`).
+The main result is that, for $`N \ge 4`, $`Y_1(N)` is the fine moduli scheme of elliptic curves with
+an $`S`-point $`P` of exact order $`N` in every fibre: $`N \cdot P = 0` and none of
+$`P, 2P, \ldots, (N - 1)P` meets the zero section. Such a pair $`(E, P)` is the pullback of the
+universal Tate normal form with its point $`(0, 0)` along a unique morphism
+$`S \longrightarrow Y_1(N)`, by a unique cartesian morphism carrying the zero section to the zero
+section and $`P` to $`(0, 0)`
+({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne`); conversely, every such
+pullback along a morphism $`S \longrightarrow Y_1(N)` has a point of exact order $`N` in every fibre
+({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_yOne_iff`). The bound $`N \ge 4` makes
+$`P`, $`2P` and $`3P` miss the zero section, so that the Tate normal form applies. A point of exact
+order $`N` in every fibre is the same as a homomorphism from $`\mathbb{Z}/N\mathbb{Z}` to $`E(S)`
+injective on every fibre, a naive $`[\Gamma_1(N)]`-structure in the sense of Katz and Mazur
+({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne_of_isFiberwiseInjective`).
 
-No hypothesis on `S` or on `N` beyond `N ≥ 4` is needed: `S` may be nonreduced, and `N` need not
-be invertible on `S`. The condition `N • P = 0` is scheme-theoretic, while the exact-order
-condition is a condition at the points of `S`.
+No hypothesis on $`S` or on $`N` beyond $`N \ge 4` is needed: $`S` may be nonreduced, and $`N` need
+not be invertible on $`S`. The condition $`N \cdot P = 0` is scheme-theoretic, while the exact-order
+condition is a condition at the points of $`S`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.UniversalTate.torsionLocus n`,
-  `TauCeti.AlgebraicGeometry.UniversalTate.torsionLocusι n`: the closed subscheme of
-  `Spec ℤ[A, B][Δ⁻¹]` on which `n • (0, 0) = 0`, with its inclusion.
-* `TauCeti.AlgebraicGeometry.UniversalTate.exactOrderOpens N`: the open subset of
-  `Spec ℤ[A, B][Δ⁻¹]` at whose points none of the multiples `k • (0, 0)`, `0 < k < N`, meets the
-  zero section.
-* `TauCeti.AlgebraicGeometry.UniversalTate.yOne N`,
-  `TauCeti.AlgebraicGeometry.UniversalTate.yOneι N`: the modular curve `Y₁(N)`, the open subscheme
-  `yOneOpens N` of the `N`-torsion locus lying over `exactOrderOpens N`, with its immersion into
-  `Spec ℤ[A, B][Δ⁻¹]`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.UniversalTate.torsionLocus n`,
+  {forward_lean}`TauCeti.AlgebraicGeometry.UniversalTate.torsionLocusι n`: the closed subscheme of
+  $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` on which $`n \cdot (0, 0) = 0`, with its
+  inclusion.
+* {forward_lean}`TauCeti.AlgebraicGeometry.UniversalTate.exactOrderOpens N`: the open subset of
+  $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` at whose points none of the multiples
+  $`k \cdot (0, 0)`, $`0 < k < N`, meets the zero section.
+* {forward_lean}`TauCeti.AlgebraicGeometry.UniversalTate.yOne N`,
+  {forward_lean}`TauCeti.AlgebraicGeometry.UniversalTate.yOneι N`: the modular curve $`Y_1(N)`, the
+  open subscheme {forward_lean (ns := TauCeti.AlgebraicGeometry.UniversalTate)}`yOneOpens N` of the
+  $`N`-torsion locus lying over
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.UniversalTate)}`exactOrderOpens N`, with its
+  immersion into $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_torsionLocusι_eq_iff`: the morphisms to
-  the base factoring through the `n`-torsion locus are those along which `n • (0, 0)` vanishes.
-* `TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_yOneι_eq_iff`: the morphisms to the base
-  factoring through `Y₁(N)` are those along which `N • (0, 0)` vanishes and no `k • (0, 0)`,
-  `0 < k < N`, meets the zero section.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne`: for `N ≥ 4`, `Y₁(N)` is a fine
-  moduli scheme for points of exact order `N` in every fibre.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_yOne_iff`: the pullback of `(0, 0)` along a
-  morphism to `Y₁(N)` has exact order `N` in every fibre, and these are all such points.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne_of_isFiberwiseInjective`: the
-  same for naive `[Γ₁(N)]`-structures.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_torsionLocusι_eq_iff`: the morphisms
+  to the base factoring through the $`n`-torsion locus are those along which $`n \cdot (0, 0)`
+  vanishes.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_yOneι_eq_iff`: the morphisms to the
+  base factoring through $`Y_1(N)` are those along which $`N \cdot (0, 0)` vanishes and no
+  $`k \cdot (0, 0)`, $`0 < k < N`, meets the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne`: for $`N \ge 4`,
+  $`Y_1(N)` is a fine moduli scheme for points of exact order $`N` in every fibre.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_yOne_iff`: the pullback of $`(0, 0)`
+  along a morphism to $`Y_1(N)` has exact order $`N` in every fibre, and these are all such points.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne_of_isFiberwiseInjective`:
+  the same for naive $`[\Gamma_1(N)]`-structures.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, §2.2 and Chapter 4.
-* D. S. Kubert, *Universal bounds on the torsion of elliptic curves*, Proc. London Math. Soc. (3)
+* D. S. Kubert, _Universal bounds on the torsion of elliptic curves_, Proc. London Math. Soc. (3)
   33 (1976), 193–237.
-* D. Loeffler, *Modular curves*, lecture notes, §3.3.
+* D. Loeffler, _Modular curves_, lecture notes, §3.3.
 -/
 
 public section
@@ -190,26 +222,27 @@ open WeierstrassCurve
 
 /-! ### The torsion locus -/
 
-/-- The **`n`-torsion locus** of the universal Tate normal form: the closed subscheme of
-`Spec ℤ[A, B][Δ⁻¹]` on which `n • (0, 0)` is the zero section, the equalizer of `n • (0, 0)` and
-the zero section. -/
+/-- The *{lean}`n`-torsion locus* of the universal Tate normal form: the closed subscheme of
+$`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` on which $`n \cdot (0, 0)` is the zero section,
+the equalizer of $`n \cdot (0, 0)` and the zero section. -/
 noncomputable def torsionLocus (n : ℕ) : Scheme.{u} :=
   (equalizer (pointHom.{u} ^ n) 1).left
 
-/-- The inclusion of the `n`-torsion locus into `Spec ℤ[A, B][Δ⁻¹]`. -/
+/-- The inclusion of the {lean}`n`-torsion locus into
+$`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`. -/
 noncomputable def torsionLocusι (n : ℕ) :
     torsionLocus.{u} n ⟶ Spec (.of (ULift.{u} UniversalTate.Ring)) :=
   (equalizer.ι (pointHom.{u} ^ n) 1).left
 
-/-- The `n`-torsion locus is a closed subscheme, since the universal Tate normal form is separated
-over its base. -/
+/-- The {lean}`n`-torsion locus is a closed subscheme, since the universal Tate normal form is
+separated over its base. -/
 instance isClosedImmersion_torsionLocusι (n : ℕ) : IsClosedImmersion (torsionLocusι.{u} n) := by
   -- instance search does not unfold `(Over.mk E.structureMap).hom` to `E.structureMap`
   have : IsSeparated (Over.mk curveGeom.{u}.structureMap).hom :=
     inferInstanceAs (IsSeparated curveGeom.{u}.structureMap)
   exact isClosedImmersion_equalizer_ι_left _ _
 
-/-- On the `n`-torsion locus, `n • (0, 0)` is the zero section. -/
+/-- On the {lean}`n`-torsion locus, $`n \cdot (0, 0)` is the zero section. -/
 @[reassoc]
 theorem torsionLocusι_comp_pointHom_pow_left (n : ℕ) :
     torsionLocusι.{u} n ≫ (pointHom ^ n).left = torsionLocusι n ≫ curveGeom.zero := by
@@ -217,9 +250,10 @@ theorem torsionLocusι_comp_pointHom_pow_left (n : ℕ) :
   simp only [Over.comp_left, EllipticCurveGeom.hom_one_left, Over.tensorUnit_hom] at this
   exact this
 
-/-- **The universal property of the `n`-torsion locus.** A morphism `t : S ⟶ Spec ℤ[A, B][Δ⁻¹]`
-factors through the `n`-torsion locus exactly when the pullback of `n • (0, 0)` along `t` is the
-pullback of the zero section. The factorization is unique, as `torsionLocusι n` is a closed
+/-- *The universal property of the {lean}`n`-torsion locus.* A morphism
+$`t : S \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` factors through the
+{lean}`n`-torsion locus exactly when the pullback of $`n \cdot (0, 0)` along {lean}`t` is the
+pullback of the zero section. The factorization is unique, as {lean}`torsionLocusι n` is a closed
 immersion. -/
 theorem exists_comp_torsionLocusι_eq_iff {S : Scheme.{u}}
     (t : S ⟶ Spec (.of (ULift.{u} UniversalTate.Ring))) (n : ℕ) :
@@ -232,10 +266,11 @@ theorem exists_comp_torsionLocusι_eq_iff {S : Scheme.{u}}
   ext1
   simpa [t', EllipticCurveGeom.hom_one_left] using ht
 
-/-! ### `Y₁(N)` -/
+/-! ### $`Y_1(N)` -/
 
-/-- The open subset of `Spec ℤ[A, B][Δ⁻¹]` at whose points none of the multiples
-`(0, 0), 2 • (0, 0), …, (N - 1) • (0, 0)` of the universal point meets the zero section. -/
+/-- The open subset of $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` at whose points none of
+the multiples $`(0, 0), 2 \cdot (0, 0), \ldots, (N - 1) \cdot (0, 0)` of the universal point meets
+the zero section. -/
 noncomputable def exactOrderOpens (N : ℕ) :
     (Spec (.of (ULift.{u} UniversalTate.Ring))).Opens where
   carrier := {t | ∀ k : ℕ, 0 < k → k < N → (pointHom ^ k).left t ≠ curveGeom.zero t}
@@ -249,49 +284,53 @@ noncomputable def exactOrderOpens (N : ℕ) :
     exact isOpen_biInter_finset fun k _ ↦
       (curveGeom.isClosed_setOf_left_apply_eq_zero (pointHom ^ k)).isOpen_compl
 
-/-- The defining property of `exactOrderOpens N`. -/
+/-- The defining property of {lean}`exactOrderOpens N`. -/
 @[simp]
 theorem mem_exactOrderOpens_iff {N : ℕ} {t : Spec (.of (ULift.{u} UniversalTate.Ring))} :
     t ∈ exactOrderOpens N ↔ ∀ k : ℕ, 0 < k → k < N → (pointHom ^ k).left t ≠ curveGeom.zero t :=
   Iff.rfl
 
-/-- The open subset of the `N`-torsion locus lying over `exactOrderOpens N`. -/
+/-- The open subset of the {lean}`N`-torsion locus lying over {lean}`exactOrderOpens N`. -/
 noncomputable def yOneOpens (N : ℕ) : (torsionLocus.{u} N).Opens :=
   torsionLocusι N ⁻¹ᵁ exactOrderOpens N
 
-/-- The defining property of `yOneOpens N`. -/
+/-- The defining property of {lean}`yOneOpens N`. -/
 @[simp]
 theorem mem_yOneOpens_iff {N : ℕ} {z : torsionLocus.{u} N} :
     z ∈ yOneOpens N ↔ torsionLocusι N z ∈ exactOrderOpens N :=
   Iff.rfl
 
-/-- **The modular curve `Y₁(N)`**: the open subscheme of the `N`-torsion locus of the universal
-Tate normal form lying over `exactOrderOpens N`, on which `N • (0, 0) = 0` and none of
-`(0, 0), 2 • (0, 0), …, (N - 1) • (0, 0)` meets the zero section. For `N ≥ 4` it is the fine moduli
-scheme of elliptic curves with a point of exact order `N` in every fibre
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne`). -/
+/-- *The modular curve $`Y_1(N)`*: the open subscheme of the {lean}`N`-torsion locus of the
+universal Tate normal form lying over {lean}`exactOrderOpens N`, on which $`N \cdot (0, 0) = 0` and
+none of $`(0, 0), 2 \cdot (0, 0), \ldots, (N - 1) \cdot (0, 0)` meets the zero section. For
+$`N \ge 4` it is the fine moduli scheme of elliptic curves with a point of exact order {lean}`N` in
+every fibre ({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_yOne`). -/
 noncomputable abbrev yOne (N : ℕ) : Scheme.{u} :=
   (yOneOpens.{u} N).toScheme
 
-/-- The morphism `Y₁(N) ⟶ Spec ℤ[A, B][Δ⁻¹]`: the inclusion of an open subscheme of the
-`N`-torsion locus followed by the inclusion of that closed subscheme. -/
+/-- The morphism $`Y_1(N) \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`: the
+inclusion of an open subscheme of the {lean}`N`-torsion locus followed by the inclusion of that
+closed subscheme. -/
 noncomputable def yOneι (N : ℕ) : yOne.{u} N ⟶ Spec (.of (ULift.{u} UniversalTate.Ring)) :=
   (yOneOpens.{u} N).ι ≫ torsionLocusι N
 
-/-- `yOneι N` is the inclusion of `yOneOpens N` followed by that of the `N`-torsion locus. -/
+/-- {lean}`yOneι N` is the inclusion of {lean}`yOneOpens N` followed by that of the
+{lean}`N`-torsion locus. -/
 theorem yOneι_def (N : ℕ) : yOneι.{u} N = (yOneOpens.{u} N).ι ≫ torsionLocusι N :=
   (rfl)
 
-/-- `Y₁(N)` is a locally closed subscheme of `Spec ℤ[A, B][Δ⁻¹]`. -/
+/-- $`Y_1(N)` is a locally closed subscheme of $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`.
+-/
 instance isImmersion_yOneι (N : ℕ) : IsImmersion (yOneι.{u} N) := by
   rw [yOneι_def]
   infer_instance
 
-/-- **The universal property of `Y₁(N)`.** A morphism `t : S ⟶ Spec ℤ[A, B][Δ⁻¹]` factors
-through `Y₁(N)` exactly when the pullback of `N • (0, 0)` along `t` is the pullback of the zero
-section and `t` lands in `exactOrderOpens N`, that is, none of the multiples `k • (0, 0)`,
-`0 < k < N`, meets the zero section at a point of the image of `t`. The factorization is unique,
-as `yOneι N` is an immersion. -/
+/-- *The universal property of $`Y_1(N)`.* A morphism
+$`t : S \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` factors through $`Y_1(N)`
+exactly when the pullback of $`N \cdot (0, 0)` along {lean}`t` is the pullback of the zero section
+and {lean}`t` lands in {lean}`exactOrderOpens N`, that is, none of the multiples $`k \cdot (0, 0)`,
+$`0 < k < N`, meets the zero section at a point of the image of {lean}`t`. The factorization is
+unique, as {lean}`yOneι N` is an immersion. -/
 theorem exists_comp_yOneι_eq_iff {S : Scheme.{u}}
     (t : S ⟶ Spec (.of (ULift.{u} UniversalTate.Ring))) (N : ℕ) :
     (∃ h : S ⟶ yOne.{u} N, h ≫ yOneι N = t) ↔
@@ -320,13 +359,14 @@ variable {S : Scheme.{u}} {E : EllipticCurveGeom S} {P : 𝟙_ (Over S) ⟶ Over
 
 /-! ### Classifying pairs -/
 
-/-! ### The moduli property of `Y₁(N)` -/
+/-! ### The moduli property of $`Y_1(N)` -/
 
-/-- **The pullbacks classified by `Y₁(N)`.** Let `g` exhibit an elliptic curve `E` over `S` as the
-pullback of the universal Tate normal form along `t : S ⟶ Spec ℤ[A, B][Δ⁻¹]`, carrying the zero
-section to the zero section and the `S`-point `P` to the point `(0, 0)`. Then `t` factors through
-`Y₁(N)` exactly when `N • P = 0` and none of `P, 2P, …, (N - 1)P` meets the zero section at any
-point of `S`. -/
+/-- *The pullbacks classified by $`Y_1(N)`.* Let {lean}`g` exhibit an elliptic curve {lean}`E` over
+{lean}`S` as the pullback of the universal Tate normal form along
+$`t : S \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`, carrying the zero
+section to the zero section and the {lean}`S`-point {lean}`P` to the point $`(0, 0)`. Then {lean}`t`
+factors through $`Y_1(N)` exactly when $`N \cdot P = 0` and none of $`P, 2P, \ldots, (N - 1)P` meets
+the zero section at any point of {lean}`S`. -/
 theorem exists_comp_yOneι_eq_iff_of_isPullback
     {t : S ⟶ Spec (.of (ULift.{u} UniversalTate.Ring))} {g : E.carrier ⟶ curveGeom.{u}.carrier}
     (hg : IsPullback g E.structureMap curveGeom.structureMap t)
@@ -338,12 +378,12 @@ theorem exists_comp_yOneι_eq_iff_of_isPullback
   · exact ht s k hk hkN ((pow_left_apply_eq_zero_iff_of_isPullback hg h₀ hP k s).mp hs)
   · exact hk k hk' hkN s ((pow_left_apply_eq_zero_iff_of_isPullback hg h₀ hP k s).mpr hs)
 
-/-- **`Y₁(N)` is a fine moduli scheme for points of exact order `N`.** Let `N ≥ 4` and let `P` be
-an `S`-point of an elliptic curve `E` over `S` with `N • P = 0` such that none of
-`P, 2P, …, (N - 1)P` meets the zero section at any point of `S`. Then there are a unique morphism
-`f : S ⟶ Y₁(N)` and a unique morphism `g` from `E` to the universal Tate normal form exhibiting
-`E` as its pullback along `f`, carrying the zero section to the zero section and `P` to the point
-`(0, 0)`. -/
+/-- *$`Y_1(N)` is a fine moduli scheme for points of exact order {lean}`N`.* Let $`N \ge 4` and let
+{lean}`P` be an {lean}`S`-point of an elliptic curve {lean}`E` over {lean}`S` with $`N \cdot P = 0`
+such that none of $`P, 2P, \ldots, (N - 1)P` meets the zero section at any point of {lean}`S`. Then
+there are a unique morphism $`f : S \longrightarrow Y_1(N)` and a unique morphism $`g` from
+{lean}`E` to the universal Tate normal form exhibiting {lean}`E` as its pullback along $`f`,
+carrying the zero section to the zero section and {lean}`P` to the point $`(0, 0)`. -/
 theorem existsUnique_yOne {N : ℕ} (hN : 4 ≤ N) (hPN : P ^ N = 1)
     (hPk : ∀ k : ℕ, 0 < k → k < N → ∀ s, (P ^ k).left s ≠ E.zero s) :
     ∃! fg : (S ⟶ yOne.{u} N) × (E.carrier ⟶ curveGeom.{u}.carrier),
@@ -369,11 +409,11 @@ theorem existsUnique_yOne {N : ℕ} (hN : 4 ≤ N) (hPN : P ^ N = 1)
   simp only [Prod.mk.injEq] at this
   exact Prod.ext ((cancel_mono (yOneι N)).mp this.1) this.2
 
-/-- **The points classified by `Y₁(N)`.** For `N ≥ 4`, an `S`-point `P` of an elliptic curve `E`
-over `S` is the pullback of the point `(0, 0)` of the universal Tate normal form along some
-morphism `S ⟶ Y₁(N)`, by a cartesian morphism carrying the zero section to the zero section,
-exactly when `N • P = 0` and none of `P, 2P, …, (N - 1)P` meets the zero section at any point
-of `S`. -/
+/-- *The points classified by $`Y_1(N)`.* For $`N \ge 4`, an {lean}`S`-point {lean}`P` of an
+elliptic curve {lean}`E` over {lean}`S` is the pullback of the point $`(0, 0)` of the universal Tate
+normal form along some morphism $`S \longrightarrow Y_1(N)`, by a cartesian morphism carrying the
+zero section to the zero section, exactly when $`N \cdot P = 0` and none of
+$`P, 2P, \ldots, (N - 1)P` meets the zero section at any point of {lean}`S`. -/
 theorem exists_yOne_iff {N : ℕ} (hN : 4 ≤ N) :
     (∃ (f : S ⟶ yOne.{u} N) (g : E.carrier ⟶ curveGeom.{u}.carrier),
       IsPullback g E.structureMap curveGeom.structureMap (f ≫ yOneι N) ∧
@@ -383,11 +423,11 @@ theorem exists_yOne_iff {N : ℕ} (hN : 4 ≤ N) :
   exact ⟨fun ⟨f, g, hg, h₀, hgP⟩ ↦ (exists_comp_yOneι_eq_iff_of_isPullback hg h₀ hgP N).mp
     ⟨f, rfl⟩, fun ⟨hPN, hPk⟩ ↦ let ⟨⟨f, g⟩, h, _⟩ := existsUnique_yOne hN hPN hPk; ⟨f, g, h⟩⟩
 
-/-- **`Y₁(N)` classifies naive `[Γ₁(N)]`-structures.** For `N ≥ 4`, let `φ : ℤ/Nℤ →* E(S)` be a
-homomorphism injective on every fibre of `E` over `S`. Then there are a unique morphism
-`f : S ⟶ Y₁(N)` and a unique morphism `g` from `E` to the universal Tate normal form exhibiting
-`E` as its pullback along `f`, carrying the zero section to the zero section and `φ 1` to the point
-`(0, 0)`. -/
+/-- *$`Y_1(N)` classifies naive $`[\Gamma_1(N)]`-structures.* For $`N \ge 4`, let $`\varphi` (from
+$`\mathbb{Z}/N\mathbb{Z}` to $`E(S)`) be a homomorphism injective on every fibre of {lean}`E` over
+{lean}`S`. Then there are a unique morphism $`f : S \longrightarrow Y_1(N)` and a unique morphism
+$`g` from {lean}`E` to the universal Tate normal form exhibiting {lean}`E` as its pullback along
+$`f`, carrying the zero section to the zero section and {lean}`φ 1` to the point $`(0, 0)`. -/
 theorem existsUnique_yOne_of_isFiberwiseInjective {N : ℕ} (hN : 4 ≤ N)
     {φ : Multiplicative (ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)}
     (hφ : E.IsFiberwiseInjective φ) :
@@ -414,23 +454,26 @@ namespace TauCeti.AlgebraicGeometry
 
 namespace EllObj
 
-/-! ### The universal Tate normal form in `Ell/B` -/
+/-! ### The universal Tate normal form in $`\operatorname{Ell}/B` -/
 
 variable (B : Scheme.{u})
 
-/-- **The universal Tate normal form over `B`**: the projective model of the universal Tate normal
-form `Y² + AXY + BY = X³ + BX²`, pulled back to `B × Spec ℤ[A, B][Δ⁻¹]` along the second
-projection, as an object of `Ell/B` through the first projection. -/
+/-- *The universal Tate normal form over {lean}`B`*: the projective model of the universal Tate
+normal form $`Y^2 + AXY + BY = X^3 + BX^2`, pulled back to
+$`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` along the second projection, as an
+object of $`\operatorname{Ell}/B` through the first projection. -/
 noncomputable abbrev universalTate : EllObj B :=
   prodCurve B UniversalTate.curveGeom.{u}
 
-/-- **The point `(0, 0)` of the universal Tate normal form over `B`**: the base change of the point
-`(0, 0)` of the universal Tate normal form over `Spec ℤ[A, B][Δ⁻¹]`. -/
+/-- *The point $`(0, 0)` of the universal Tate normal form over {lean}`B`*: the base change of the
+point $`(0, 0)` of the universal Tate normal form over
+$`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`. -/
 noncomputable def universalTatePoint :
     𝟙_ (Over (universalTate B).base) ⟶ Over.mk (universalTate B).curve.structureMap :=
   prodCurvePoint B UniversalTate.pointHom
 
-/-- `universalTatePoint B` is the base change of the point `(0, 0)` along the second projection. -/
+/-- {lean}`universalTatePoint B` is the base change of the point $`(0, 0)` along the second
+projection. -/
 theorem universalTatePoint_def : universalTatePoint B = prodCurvePoint B UniversalTate.pointHom :=
   (rfl)
 
@@ -438,10 +481,11 @@ section Classifying
 
 variable {B} {X : EllObj B}
 
-/-- **The universal property of the universal Tate normal form in `Ell/B`.** Let `X = (E/S)` be an
-object of `Ell/B` and `P` a Tate point of `E`: none of `P`, `2P` and `3P` meets the zero section
-over any point of `S`. Then there is exactly one arrow `k : X ⟶ universalTate B` of `Ell/B` along
-which the point `(0, 0)` pulls back to `P`. -/
+/-- *The universal property of the universal Tate normal form in $`\operatorname{Ell}/B`.* Let
+$`X = (E/S)` be an object of $`\operatorname{Ell}/B` and {lean}`P` a Tate point of $`E`: none of
+{lean}`P`, $`2P` and $`3P` meets the zero section over any point of $`S`. Then there is exactly one
+arrow $`k : X \longrightarrow \operatorname{universalTate}(B)` of $`\operatorname{Ell}/B` along
+which the point $`(0, 0)` pulls back to {lean}`P`. -/
 theorem existsUnique_hom_universalTate (P : 𝟙_ (Over X.base) ⟶ Over.mk X.curve.structureMap)
     (hP : X.curve.IsTatePoint P) :
     ∃! k : X ⟶ universalTate B,
@@ -460,23 +504,24 @@ theorem existsUnique_hom_universalTate (P : 𝟙_ (Over X.base) ⟶ Over.mk X.cu
 
 end Classifying
 
-/-! ### The locus `Y₁(N)` -/
+/-! ### The locus $`Y_1(N)` -/
 
 variable (N : ℕ)
 
-/-- If `N` is invertible on `B`, then it is invertible on the base of the universal Tate normal
-form over `B`. -/
+/-- If {lean}`N` is invertible on {lean}`B`, then it is invertible on the base of the universal Tate
+normal form over {lean}`B`. -/
 theorem natCast_residueField_universalTate_ne_zero (hN : ∀ b : B, (N : B.residueField b) ≠ 0)
     (s : (universalTate B).base) : (N : (universalTate B).base.residueField s) ≠ 0 :=
   (Scheme.Hom.natCast_residueField_ne_zero_iff prod.fst).mpr (hN _)
 
 variable [NeZero N]
 
-/-- **The fine moduli scheme `Y₁(N)`**, with its universal elliptic curve: for `N ≠ 0`, the
-restriction of the universal Tate normal form over `B` to the subscheme of `B × Spec ℤ[A, B][Δ⁻¹]`
-on which the point `(0, 0)` has naive exact order `N`, which is closed when `N` is invertible on
-`B` (`isClosedImmersion_yOneι_base`). For `N ≥ 4` it represents the naive moduli problem `[Γ₁(N)]`
-(`ModuliProblem.gammaOneNaiveRepresentableBy`). -/
+/-- *The fine moduli scheme $`Y_1(N)`*, with its universal elliptic curve: for $`N \ne 0`, the
+restriction of the universal Tate normal form over {lean}`B` to the subscheme of
+$`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` on which the point $`(0, 0)` has naive
+exact order {lean}`N`, which is closed when {lean}`N` is invertible on {lean}`B`
+({forward}`isClosedImmersion_yOneι_base`). For $`N \ge 4` it represents the naive moduli problem
+$`[\Gamma_1(N)]` ({forward}`ModuliProblem.gammaOneNaiveRepresentableBy`). -/
 -- Exposed, so that the base of `yOne B N` is publicly the locus `naiveExactOrderPreimage`: the
 -- statements of `yOneι_base` and `yOne_curve` compare morphisms and curves over the two schemes.
 @[expose]
@@ -484,39 +529,40 @@ noncomputable def yOne : EllObj B :=
   (universalTate B).baseChangeFunctor.obj
     (Over.mk (EllipticCurveGeom.naiveExactOrderPreimageι N (universalTatePoint B)))
 
-/-- The base of `yOne B N` is the locus where `(0, 0)` has naive exact order `N`. -/
+/-- The base of {lean}`yOne B N` is the locus where $`(0, 0)` has naive exact order {lean}`N`. -/
 @[simp]
 theorem yOne_base :
     (yOne B N).base = EllipticCurveGeom.naiveExactOrderPreimage N (universalTatePoint B) :=
   (rfl)
 
-/-- The arrow of `Ell/B` exhibiting the universal elliptic curve over `Y₁(N)` as the restriction
-of the universal Tate normal form. -/
+/-- The arrow of $`\operatorname{Ell}/B` exhibiting the universal elliptic curve over $`Y_1(N)` as
+the restriction of the universal Tate normal form. -/
 noncomputable def yOneι : yOne B N ⟶ universalTate B :=
   (universalTate B).baseChangeFunctorHom _
 
-/-- The morphism of bases of `yOneι` is the inclusion of the locus where `(0, 0)` has naive exact
-order `N`. -/
+/-- The morphism of bases of {name}`yOneι` is the inclusion of the locus where $`(0, 0)` has naive
+exact order {lean}`N`. -/
 @[simp]
 theorem yOneι_base :
     (yOneι B N).base = EllipticCurveGeom.naiveExactOrderPreimageι N (universalTatePoint B) :=
   (baseChangeFunctorHom_base _).trans (Over.mk_hom _)
 
-/-- The inclusion of `Y₁(N)` into `B × Spec ℤ[A, B][Δ⁻¹]` is a monomorphism. -/
+/-- The inclusion of $`Y_1(N)` into $`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` is
+a monomorphism. -/
 instance mono_yOneι_base : Mono (yOneι B N).base := by
   rw [yOneι_base]
   exact EllipticCurveGeom.mono_naiveExactOrderPreimageι _ _
 
-/-- The structure morphism of `Y₁(N)` is its inclusion in `B × Spec ℤ[A, B][Δ⁻¹]` followed by the
-first projection. -/
+/-- The structure morphism of $`Y_1(N)` is its inclusion in
+$`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` followed by the first projection. -/
 @[simp]
 theorem yOne_structureMap : (yOne B N).structureMap = (yOneι B N).base ≫ prod.fst := by
   rw [yOneι_base]
   exact (baseChangeFunctor_obj_structureMap (universalTate B) _).trans
     (congrArg (· ≫ prod.fst) (Over.mk_hom _))
 
-/-- The universal elliptic curve over `Y₁(N)` is the base change of the universal Tate normal form
-along the inclusion of `Y₁(N)`. -/
+/-- The universal elliptic curve over $`Y_1(N)` is the base change of the universal Tate normal form
+along the inclusion of $`Y_1(N)`. -/
 theorem yOne_curve : (yOne B N).curve = (universalTate B).curve.baseChange
     (EllipticCurveGeom.naiveExactOrderPreimageι N (universalTatePoint B)) :=
   (rfl)
@@ -525,14 +571,16 @@ variable (hN : ∀ b : B, (N : B.residueField b) ≠ 0)
 
 include hN
 
-/-- **`Y₁(N)` is a closed subscheme of `B × Spec ℤ[A, B][Δ⁻¹]`** when `N` is invertible on `B`. -/
+/-- *$`Y_1(N)` is a closed subscheme of
+$`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`* when {lean}`N` is invertible on
+{lean}`B`. -/
 theorem isClosedImmersion_yOneι_base : IsClosedImmersion (yOneι B N).base := by
   rw [yOneι_base]
   exact EllipticCurveGeom.isClosedImmersion_naiveExactOrderPreimageι _ _
     (natCast_residueField_universalTate_ne_zero B N hN)
 
-/-- **`Y₁(N)` is affine over `B`** when `N` is invertible on `B`: it is a closed subscheme of
-`B × Spec ℤ[A, B][Δ⁻¹]`. -/
+/-- *$`Y_1(N)` is affine over {lean}`B`* when {lean}`N` is invertible on {lean}`B`: it is a closed
+subscheme of $`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`. -/
 theorem isAffineHom_yOne_structureMap : IsAffineHom (yOne B N).structureMap := by
   have : IsAffineHom (prod.fst : B ⨯ Spec (.of (ULift.{u} UniversalTate.Ring)) ⟶ B) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasBinaryProduct' _ _).flip inferInstance
@@ -540,8 +588,8 @@ theorem isAffineHom_yOne_structureMap : IsAffineHom (yOne B N).structureMap := b
   rw [yOne_structureMap]
   infer_instance
 
-/-- `Y₁(N)` is affine when `B` is and `N` is invertible on `B`, for example for
-`B = Spec ℤ[1/N]`. -/
+/-- $`Y_1(N)` is affine when {lean}`B` is and {lean}`N` is invertible on {lean}`B`, for example for
+$`B = \operatorname{Spec} \mathbb{Z}[1/N]`. -/
 theorem isAffine_yOne_base [IsAffine B] : IsAffine (yOne B N).base :=
   have := isAffineHom_yOne_structureMap B N hN
   isAffine_of_isAffineHom (yOne B N).structureMap
@@ -550,14 +598,15 @@ omit hN
 
 variable {B N}
 
-/-- **The point `(0, 0)` of the universal elliptic curve over `Y₁(N)`**: the base change of the
-point `(0, 0)` of the universal Tate normal form along `yOneι`. -/
+/-- *The point $`(0, 0)` of the universal elliptic curve over $`Y_1(N)`*: the base change of the
+point $`(0, 0)` of the universal Tate normal form along {name}`yOneι`. -/
 noncomputable def yOnePoint :
     𝟙_ (Over (yOne B N).base) ⟶ Over.mk (yOne B N).curve.structureMap :=
   EllipticCurveGeom.pointsPullback (yOneι B N).isPullback (yOneι B N).zero_total
     (universalTatePoint B)
 
-/-- The point `(0, 0)` of the universal elliptic curve over `Y₁(N)` has naive exact order `N`. -/
+/-- The point $`(0, 0)` of the universal elliptic curve over $`Y_1(N)` has naive exact order
+{lean}`N`. -/
 theorem isOfNaiveExactOrder_yOnePoint :
     (yOne B N).curve.IsOfNaiveExactOrder yOnePoint N := by
   rw [← EllipticCurveGeom.isOfNaiveExactOrder_pointsBaseChangeEquiv_iff (yOneι B N).isPullback
@@ -651,11 +700,12 @@ namespace ModuliProblem
 
 variable {B : Scheme.{u}} {N : ℕ} [NeZero N] (h4 : 4 ≤ N)
 
-/-- **`Y₁(N)` is a fine moduli scheme for `N ≥ 4`.** For `N ≥ 4`, the naive moduli problem
-`[Γ₁(N)]` over `Ell/B` is represented by the universal elliptic curve over `Y₁(N)`
-(`EllObj.yOne B N`): the naive `[Γ₁(N)]`-structures on an object `X` of `Ell/B` correspond to
-the arrows `X ⟶ EllObj.yOne B N`, by pulling back the point `(0, 0)`
-(`naiveLevelEquiv_gammaOneNaiveRepresentableBy_homEquiv`). -/
+/-- *$`Y_1(N)` is a fine moduli scheme for $`N \ge 4`.* For $`N \ge 4`, the naive moduli problem
+$`[\Gamma_1(N)]` over $`\operatorname{Ell}/B` is represented by the universal elliptic curve over
+$`Y_1(N)` ({lean}`EllObj.yOne B N`): the naive $`[\Gamma_1(N)]`-structures on an object $`X` of
+$`\operatorname{Ell}/B` correspond to the arrows $`X \longrightarrow` {lean}`EllObj.yOne B N`, by
+pulling back the point $`(0, 0)` ({forward}`naiveLevelEquiv_gammaOneNaiveRepresentableBy_homEquiv`).
+-/
 noncomputable def gammaOneNaiveRepresentableBy :
     (gammaOneNaive B N).RepresentableBy (EllObj.yOne B N) :=
   { homEquiv := Equiv.ofBijective (fun k ↦ (gammaOneNaive B N).map k.op EllObj.yOneStructure)
@@ -663,8 +713,9 @@ noncomputable def gammaOneNaiveRepresentableBy :
     homEquiv_comp f k := by
       rw [Equiv.ofBijective_apply, Equiv.ofBijective_apply, op_comp, Functor.map_comp_apply] }
 
-/-- The naive `[Γ₁(N)]`-structure corresponding to an arrow `k : X ⟶ EllObj.yOne B N` sends `1`
-to the base change of the point `(0, 0)` of the universal Tate normal form along `k`. -/
+/-- The naive $`[\Gamma_1(N)]`-structure corresponding to an arrow {lean}`k : X ⟶ EllObj.yOne B N`
+sends $`1` to the base change of the point $`(0, 0)` of the universal Tate normal form along
+{lean}`k`. -/
 theorem naiveLevelEquiv_gammaOneNaiveRepresentableBy_homEquiv {X : EllObj B}
     (k : X ⟶ EllObj.yOne B N) :
     (naiveLevelEquiv X ((gammaOneNaiveRepresentableBy h4).homEquiv k)).val (.ofAdd 1) =
@@ -672,8 +723,8 @@ theorem naiveLevelEquiv_gammaOneNaiveRepresentableBy_homEquiv {X : EllObj B}
         (k ≫ EllObj.yOneι B N).zero_total (EllObj.universalTatePoint B) :=
   EllObj.naiveLevelEquiv_map_yOneStructure k
 
-/-- The universal naive `[Γ₁(N)]`-structure on `EllObj.yOne B N`, attached to its identity
-arrow, sends `1` to the point `(0, 0)` of the universal elliptic curve over `Y₁(N)`. -/
+/-- The universal naive $`[\Gamma_1(N)]`-structure on {lean}`EllObj.yOne B N`, attached to its
+identity arrow, sends $`1` to the point $`(0, 0)` of the universal elliptic curve over $`Y_1(N)`. -/
 theorem naiveLevelEquiv_gammaOneNaiveRepresentableBy_homEquiv_id :
     (naiveLevelEquiv _ ((gammaOneNaiveRepresentableBy (B := B) h4).homEquiv (𝟙 _))).val
       (.ofAdd 1) = EllObj.yOnePoint := by
@@ -714,18 +765,20 @@ private theorem bijective_map_universalTateStructure (X : EllObj B) :
     rw [tatePointEquiv_map_universalTateStructure, hk]
 
 variable (B) in
-/-- **The universal Tate normal form represents Tate points.** The moduli problem of Tate points
-over `Ell/B` is represented by the universal Tate normal form over `B × Spec ℤ[A, B][Δ⁻¹]`: the
-Tate points of an object `X` of `Ell/B` correspond to the arrows `X ⟶ EllObj.universalTate B`, by
-pulling back the point `(0, 0)` (`tatePointEquiv_tatePointRepresentableBy_homEquiv`). -/
+/-- *The universal Tate normal form represents Tate points.* The moduli problem of Tate points over
+$`\operatorname{Ell}/B` is represented by the universal Tate normal form over
+$`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`: the Tate points of an object $`X` of
+$`\operatorname{Ell}/B` correspond to the arrows $`X \longrightarrow`
+{lean}`EllObj.universalTate B`, by pulling back the point $`(0, 0)`
+({forward}`tatePointEquiv_tatePointRepresentableBy_homEquiv`). -/
 noncomputable def tatePointRepresentableBy :
     (tatePoint B).RepresentableBy (EllObj.universalTate B) where
   homEquiv := Equiv.ofBijective _ (bijective_map_universalTateStructure _)
   homEquiv_comp f k := by
     rw [Equiv.ofBijective_apply, Equiv.ofBijective_apply, op_comp, Functor.map_comp_apply]
 
-/-- The Tate point corresponding to an arrow `k : X ⟶ EllObj.universalTate B` is the base change of
-the point `(0, 0)` along `k`. -/
+/-- The Tate point corresponding to an arrow {lean}`k : X ⟶ EllObj.universalTate B` is the base
+change of the point $`(0, 0)` along {lean}`k`. -/
 theorem tatePointEquiv_tatePointRepresentableBy_homEquiv {X : EllObj B}
     (k : X ⟶ EllObj.universalTate B) :
     (tatePointEquiv X ((tatePointRepresentableBy B).homEquiv k)).val =
@@ -738,16 +791,17 @@ end ModuliProblem
 
 namespace EllObj
 
-/-! ### Smoothness of `Y₁(N)` -/
+/-! ### Smoothness of $`Y_1(N)` -/
 
 open EllipticCurveGeom
 
 variable {B : Scheme.{u}} {N : ℕ} [NeZero N]
 
-/-- **The universal property of `Y₁(N)` in terms of points.** Let `N ≥ 4`, let `X = (E/S)` be an
-object of `Ell/B`, and let `P` be an `S`-point of `E` of naive exact order `N`. Then there is
-exactly one arrow `k : X ⟶ EllObj.yOne B N` of `Ell/B` along which the point `(0, 0)` of the
-universal Tate normal form pulls back to `P`. -/
+/-- *The universal property of $`Y_1(N)` in terms of points.* Let $`N \ge 4`, let $`X = (E/S)` be an
+object of $`\operatorname{Ell}/B`, and let {lean}`P` be an $`S`-point of $`E` of naive exact order
+{lean}`N`. Then there is exactly one arrow $`k` from {lean}`X` to {lean}`EllObj.yOne B N` of
+$`\operatorname{Ell}/B` along which the point $`(0, 0)` of the universal Tate normal form pulls back
+to {lean}`P`. -/
 theorem existsUnique_hom_yOne (h4 : 4 ≤ N) {X : EllObj B}
     {P : 𝟙_ (Over X.base) ⟶ Over.mk X.curve.structureMap} (hP : X.curve.IsOfNaiveExactOrder P N) :
     ∃! k : X ⟶ yOne B N, EllipticCurveGeom.pointsPullback (k ≫ yOneι B N).isPullback
@@ -766,12 +820,13 @@ theorem existsUnique_hom_yOne (h4 : 4 ≤ N) {X : EllObj B}
       ModuliProblem.naiveLevelEquiv_gammaOneNaiveRepresentableBy_homEquiv, hk, hα]
 
 variable (N) in
-/-- **The tautological point of the scheme of points of naive exact order `N`.** Let `Z` be the
-scheme of points of naive exact order `N` of an object `X = (E/S)` of `Ell/B`: the naive locus of
-the universal point of `E[N]`, an open subscheme of `E[N]` representing the naive problem
-`[Γ₁(N)]` (`ModuliProblem.gammaOneNaiveRelRepData`). The tautological point is the `Z`-point of
-the base change `E_Z` given by the inclusion `Z ⟶ E[N] ⟶ E`; it has naive exact order `N`
-(`isOfNaiveExactOrder_naiveExactOrderPoint`). -/
+/-- *The tautological point of the scheme of points of naive exact order {lean}`N`.* Let $`Z` be the
+scheme of points of naive exact order {lean}`N` of an object $`X = (E/S)` of
+$`\operatorname{Ell}/B`: the naive locus of the universal point of $`E[N]`, an open subscheme of
+$`E[N]` representing the naive problem $`[\Gamma_1(N)]`
+({name}`ModuliProblem.gammaOneNaiveRelRepData`). The tautological point is the $`Z`-point of the
+base change $`E_Z` given by the inclusion $`Z \longrightarrow E[N] \longrightarrow E`; it has naive
+exact order {lean}`N` ({forward}`isOfNaiveExactOrder_naiveExactOrderPoint`). -/
 noncomputable def naiveExactOrderPoint (X : EllObj B) :
     𝟙_ (Over (X.baseChangeFunctor.obj (naiveLocusOver (X.curve.torsionPointHom N))).base) ⟶
       Over.mk
@@ -779,8 +834,9 @@ noncomputable def naiveExactOrderPoint (X : EllObj B) :
   ModuliProblem.naiveLocusHom (X.curve.torsionPointHom N) (𝟙 _) (.ofAdd 1)
 
 variable (N) in
-/-- The tautological point of the scheme `Z` of points of naive exact order `N`, followed by the
-projection `E_Z ⟶ E`, is the inclusion `Z ⟶ E[N] ⟶ E`. -/
+/-- The tautological point of the scheme $`Z` of points of naive exact order {lean}`N`, followed by
+the projection $`E_Z \longrightarrow E`, is the inclusion
+$`Z \longrightarrow E[N] \longrightarrow E`. -/
 theorem naiveExactOrderPoint_left_comp_total (X : EllObj B) :
     (X.naiveExactOrderPoint N).left ≫
         (X.baseChangeFunctorHom (naiveLocusOver (X.curve.torsionPointHom N))).total =
@@ -790,8 +846,8 @@ theorem naiveExactOrderPoint_left_comp_total (X : EllObj B) :
   rw [Over.comp_left, naiveLocusι_left]
 
 variable (N) in
-/-- The tautological point of the scheme of points of naive exact order `N` has naive exact
-order `N`. -/
+/-- The tautological point of the scheme of points of naive exact order {lean}`N` has naive exact
+order {lean}`N`. -/
 theorem isOfNaiveExactOrder_naiveExactOrderPoint (X : EllObj B) :
     (X.baseChangeFunctor.obj (naiveLocusOver (X.curve.torsionPointHom N))).curve.IsOfNaiveExactOrder
       (X.naiveExactOrderPoint N) N :=
@@ -799,21 +855,22 @@ theorem isOfNaiveExactOrder_naiveExactOrderPoint (X : EllObj B) :
     (ModuliProblem.isFiberwiseInjective_naiveLocusHom (X.curve.torsionPointHom N) (𝟙 _))
 
 variable (B) in
-/-- The base `B × Spec ℤ[A, B][Δ⁻¹]` of the universal Tate normal form over `B` is smooth of
-relative dimension two over `B`. -/
+/-- The base $`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` of the universal Tate
+normal form over {lean}`B` is smooth of relative dimension two over {lean}`B`. -/
 instance smoothOfRelativeDimension_universalTate_structureMap :
     SmoothOfRelativeDimension 2 (universalTate B).structureMap :=
   MorphismProperty.of_isPullback (IsPullback.of_hasBinaryProduct' _ _).flip inferInstance
 
 variable (B) in
-/-- The base `B × Spec ℤ[A, B][Δ⁻¹]` of the universal Tate normal form over `B` is smooth over
-`B`. -/
+/-- The base $`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` of the universal Tate
+normal form over {lean}`B` is smooth over {lean}`B`. -/
 instance smooth_universalTate_structureMap : Smooth (universalTate B).structureMap :=
   SmoothOfRelativeDimension.smooth 2 _
 
 variable (B N) in
-/-- **`Y₁(N)` is smooth over `B`.** For `N ≥ 4` invertible on `B`, the structure morphism of the
-fine moduli scheme `Y₁(N)` to `B` is smooth; for example `Y₁(N)` is smooth over `ℤ[1/N]`. -/
+/-- *$`Y_1(N)` is smooth over {lean}`B`.* For $`N \ge 4` invertible on {lean}`B`, the structure
+morphism of the fine moduli scheme $`Y_1(N)` to {lean}`B` is smooth; for example $`Y_1(N)` is smooth
+over $`\mathbb{Z}[1/N]`. -/
 theorem smooth_yOne_structureMap (hN : ∀ b : B, (N : B.residueField b) ≠ 0) (h4 : 4 ≤ N) :
     Smooth (yOne B N).structureMap := by
   -- `Y₁(N)` is a retract over `B` of the scheme `Z` of points of naive exact order `N` on the
@@ -871,14 +928,15 @@ theorem smooth_yOne_structureMap (hN : ∀ b : B, (N : B.residueField b) ≠ 0) 
   · exact k.base_structureMap.trans (baseChangeFunctor_obj_structureMap _ _)
 
 variable (B N) in
-/-- **`Y₁(N)` is a relative curve.** For `N ≥ 4` invertible on `B`, the structure morphism of the
-fine moduli scheme `Y₁(N)` to `B` is smooth of relative dimension one: every fibre of `Y₁(N)` over
-`B` is a smooth scheme of pure dimension one. For example `Y₁(N)` is a smooth affine curve over
-`ℤ[1/N]`.
+/-- *$`Y_1(N)` is a relative curve.* For $`N \ge 4` invertible on {lean}`B`, the structure morphism
+of the fine moduli scheme $`Y_1(N)` to {lean}`B` is smooth of relative dimension one: every fibre of
+$`Y_1(N)` over {lean}`B` is a smooth scheme of pure dimension one. For example $`Y_1(N)` is a smooth
+affine curve over $`\mathbb{Z}[1/N]`.
 
-This is more than `smooth_yOne_structureMap`, since smoothness alone does not fix the dimension of
-the fibres: the base `B × Spec ℤ[A, B][Δ⁻¹]` of the universal Tate normal form, in which `Y₁(N)`
-lies, is smooth of relative dimension two over `B`. -/
+This is more than {name}`smooth_yOne_structureMap`, since smoothness alone does not fix the
+dimension of the fibres: the base $`B \times \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` of
+the universal Tate normal form, in which $`Y_1(N)` lies, is smooth of relative dimension two over
+{lean}`B`. -/
 theorem smoothOfRelativeDimension_one_yOne_structureMap
     (hN : ∀ b : B, (N : B.residueField b) ≠ 0) (h4 : 4 ≤ N) :
     SmoothOfRelativeDimension 1 (yOne B N).structureMap := by

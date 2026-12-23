@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.Morphisms.ElementaryEtale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
 import TauCeti.AlgebraicGeometry.Pullback.OpenImmersion
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Persistence of elementary étale localization
@@ -18,10 +21,10 @@ residue field over the original source, remains such a neighbourhood after a fur
 which preserves the residue field at the base point. In particular, the neighbourhoods in
 elementary étale localization can be refined by further elementary étale neighbourhoods.
 
-`Scheme.Hom.exists_finite_open_baseChange` gives the open in the new fibre product, its unique
-point over the distinguished base point, and the unchanged residue field over the original source.
-The base change need not be étale: only its residue field map at the distinguished point must be
-an isomorphism.
+{forward (full := AlgebraicGeometry.Scheme.Hom.exists_finite_open_baseChange)}`Scheme.Hom.exists_finite_open_baseChange`
+gives the open in the new fibre product, its unique point over the distinguished base point, and the
+unchanged residue field over the original source. The base change need not be étale: only its
+residue field map at the distinguished point must be an isomorphism.
 
 ## References
 
@@ -37,11 +40,11 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- Given an open finite neighbourhood `V` whose unique point `v` over `u` has unchanged residue
-field over `X`, any base change preserving the residue field at `u` yields such a neighbourhood
-with a unique distinguished point and unchanged residue field over `X`. This is the persistence
-assertion in Stacks, Lemma 37.41.1; neither the original nor the further base change needs to be
-étale. -/
+/-- Given an open finite neighbourhood {lean}`V` whose unique point {lean}`v` over {lean}`u` has
+unchanged residue field over {lean}`X`, any base change preserving the residue field at {lean}`u`
+yields such a neighbourhood with a unique distinguished point and unchanged residue field over
+{lean}`X`. This is the persistence assertion in Stacks, Lemma 37.41.1; neither the original nor the
+further base change needs to be étale. -/
 @[stacks 02LK "persistence under further elementary étale neighbourhoods"]
 theorem Scheme.Hom.exists_finite_open_baseChange {X S U U' : Scheme.{u}}
     (f : X ⟶ S) (φ : U ⟶ S) (V : (pullback f φ).Opens) (v : V.toScheme) (u : U)

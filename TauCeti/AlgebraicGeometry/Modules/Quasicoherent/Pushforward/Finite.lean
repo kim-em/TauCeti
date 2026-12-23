@@ -14,6 +14,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Finite pushforward of module sheaves
 
@@ -31,7 +33,7 @@ over a finite and finitely presented algebra is finitely presented over the base
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.5.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.5.
 * The Stacks Project, Tag 01Y6 (coherent pushforward along finite morphisms).
 * [The Stacks Project, Lemma 29.21.4](https://stacks.math.columbia.edu/tag/0562)
 -/
@@ -140,7 +142,7 @@ instance isFinitePresentation_pushforward_of_isFinite [IsLocallyNoetherian Y]
     exact Module.finitePresentation_of_finite _ _
 
 /-- Direct image along a finite, locally finitely presented morphism preserves finite presentation
-of `𝒪_X`-modules (Stacks, Lemma 29.21.4 (0562)). -/
+of $`\mathcal{O}_X`-modules (Stacks, Lemma 29.21.4 (0562)). -/
 @[stacks 0562]
 instance isFinitePresentation_pushforward_of_isFinite_of_locallyOfFinitePresentation
     (f : X ⟶ Y) [IsFinite f] [LocallyOfFinitePresentation f]

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Localization
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Presheaf
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine comparison for symmetric powers
 
@@ -19,7 +21,7 @@ their associated global sections.
 ## References
 
 * [The Stacks Project, Lemma 10.13.6](https://stacks.math.columbia.edu/tag/0C6F).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2.
 -/
 
 public section

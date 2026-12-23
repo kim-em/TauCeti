@@ -8,32 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Basic
 public import Mathlib.AlgebraicGeometry.Fiber
 import TauCeti.RingTheory.Syntomic.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Syntomic morphisms are detected on fibres
 
-A morphism `f : X ⟶ Y` is syntomic of relative dimension `n` exactly when it is flat and locally
-of finite presentation and each of its fibres `f.fiber y ⟶ Spec κ(y)` over a residue field is
-syntomic of relative dimension `n`
-(`TauCeti.AlgebraicGeometry.syntomicOfRelativeDimension_iff_flat_and_fiberToSpecResidueField`).
+A morphism $`f : X \longrightarrow Y` is syntomic of relative dimension $`n` exactly when it is flat
+and locally of finite presentation and each of its fibres
+$`\operatorname{fiber}_f(y) \longrightarrow \operatorname{Spec} \kappa(y)` (see
+{name}`AlgebraicGeometry.Scheme.Hom.fiber`) over a residue field is syntomic of relative dimension
+$`n`
+({forward}`TauCeti.AlgebraicGeometry.syntomicOfRelativeDimension_iff_flat_and_fiberToSpecResidueField`).
 
 Both sides are local on the source and the target, so the converse direction reduces to a morphism
-`Spec A ⟶ Spec R`, where it is the fibrewise criterion for standard syntomic ring maps
-(`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_fiber`): the fibre of
-`Spec A ⟶ Spec R` over a prime `p` is `Spec (κ(p) ⊗[R] A) ⟶ Spec κ(p)`
-(`AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso`).
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`, where it is the fibrewise criterion
+for standard syntomic ring maps
+({name}`TauCeti.locally_isStandardSyntomicOfRelativeDimension_of_fiber`): the fibre of
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R` over a prime $`p` is
+$`\operatorname{Spec} (\kappa(p) \otimes_{R} A) \longrightarrow \operatorname{Spec} \kappa(p)`
+({name}`AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_fiberToSpecResidueField`: a flat
-  morphism locally of finite presentation whose fibres are syntomic of relative dimension `n` is
-  syntomic of relative dimension `n`.
-* `TauCeti.AlgebraicGeometry.syntomicOfRelativeDimension_iff_flat_and_fiberToSpecResidueField`:
-  the fibrewise characterization of syntomic morphisms of relative dimension `n`.
+* {forward}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_fiberToSpecResidueField`: a
+  flat morphism locally of finite presentation whose fibres are syntomic of relative dimension $`n`
+  is syntomic of relative dimension $`n`.
+* {forward}`TauCeti.AlgebraicGeometry.syntomicOfRelativeDimension_iff_flat_and_fiberToSpecResidueField`:
+  the fibrewise characterization of syntomic morphisms of relative dimension $`n`.
 
 ## References
 
-* The Stacks Project, Morphisms of Schemes, Section *Syntomic morphisms*: a flat morphism locally of
+* The Stacks Project, Morphisms of Schemes, Section _Syntomic morphisms_: a flat morphism locally of
   finite presentation is syntomic if and only if its fibres are local complete intersections.
 -/
 
@@ -47,9 +54,10 @@ universe u
 
 variable {n : ℕ}
 
-/-- The affine case of the fibrewise criterion: a flat finitely presented `R`-algebra `A` whose
-fibres over the points of `Spec R` are syntomic of relative dimension `n` gives a syntomic morphism
-`Spec A ⟶ Spec R` of relative dimension `n`. -/
+/-- The affine case of the fibrewise criterion: a flat finitely presented {lean}`R`-algebra
+{lean}`A` whose fibres over the points of $`\operatorname{Spec} R` are syntomic of relative
+dimension {lean}`n` gives a syntomic morphism
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R` of relative dimension {lean}`n`. -/
 private theorem syntomicOfRelativeDimension_SpecMap_of_fiberToSpecResidueField {R A : Type u}
     [CommRing R] [CommRing A] [Algebra R A]
     [hfl : Flat (Spec.map (CommRingCat.ofHom (algebraMap R A)))]
@@ -70,9 +78,11 @@ private theorem syntomicOfRelativeDimension_SpecMap_of_fiberToSpecResidueField {
     syntomicOfRelativeDimension_SpecMap_iff, CommRingCat.hom_ofHom] at hp
   exact hp
 
-/-- **The fibrewise criterion for syntomic morphisms.** A flat morphism locally of finite
-presentation, each of whose fibres `f.fiber y ⟶ Spec κ(y)` over a residue field is syntomic of
-relative dimension `n`, is syntomic of relative dimension `n`. -/
+/-- *The fibrewise criterion for syntomic morphisms.* A flat morphism locally of finite
+presentation, each of whose fibres
+$`\operatorname{fiber}_f(y) \longrightarrow \operatorname{Spec} \kappa(y)` (see
+{name}`AlgebraicGeometry.Scheme.Hom.fiber`) over a residue field is syntomic of relative dimension
+{lean}`n`, is syntomic of relative dimension {lean}`n`. -/
 theorem SyntomicOfRelativeDimension.of_fiberToSpecResidueField {X Y : Scheme.{u}} (f : X ⟶ Y)
     [Flat f] [LocallyOfFinitePresentation f]
     (h : ∀ y, SyntomicOfRelativeDimension n (f.fiberToSpecResidueField y)) :
@@ -108,9 +118,11 @@ theorem SyntomicOfRelativeDimension.of_fiberToSpecResidueField {X Y : Scheme.{u}
   rw [hφ] at h ‹Flat _› ‹LocallyOfFinitePresentation _› ⊢
   exact syntomicOfRelativeDimension_SpecMap_of_fiberToSpecResidueField h
 
-/-- A morphism is syntomic of relative dimension `n` exactly when it is flat and locally of finite
-presentation and each of its fibres `f.fiber y ⟶ Spec κ(y)` over a residue field is syntomic of
-relative dimension `n`. -/
+/-- A morphism is syntomic of relative dimension {lean}`n` exactly when it is flat and locally of
+finite presentation and each of its fibres
+$`\operatorname{fiber}_f(y) \longrightarrow \operatorname{Spec} \kappa(y)` (see
+{name}`AlgebraicGeometry.Scheme.Hom.fiber`) over a residue field is syntomic of relative dimension
+{lean}`n`. -/
 theorem syntomicOfRelativeDimension_iff_flat_and_fiberToSpecResidueField {X Y : Scheme.{u}}
     (f : X ⟶ Y) :
     SyntomicOfRelativeDimension n f ↔ Flat f ∧ LocallyOfFinitePresentation f ∧

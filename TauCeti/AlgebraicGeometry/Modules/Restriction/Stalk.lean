@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Modules.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of the restriction of a module along an open immersion
 
-Let `f : X ⟶ Y` be an open immersion and `M` a sheaf of modules on `Y`. The stalk of the
-restriction `M|_X` at a point `x` is the stalk of `M` at `f x`, through Mathlib's
-`AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso`. This file records that this additive
-isomorphism is semilinear along the stalk map `f.stalkMap x : 𝒪_{Y, f x} ⟶ 𝒪_{X, x}`, which is an
-isomorphism of local rings.
+Let $`f : X \longrightarrow Y` be an open immersion and $`M` a sheaf of modules on $`Y`. The stalk
+of the restriction $`M|_X` at a point $`x` is the stalk of $`M` at $`f(x)`, through Mathlib's
+{name}`AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso`. This file records that this additive
+isomorphism is semilinear along the stalk map
+$`\operatorname{stalkMap}(f, x) : \mathcal{O}_{Y, f(x)} \longrightarrow \mathcal{O}_{X, x}`, which
+is an isomorphism of local rings.
 
 This is what transports a flatness hypothesis on a sheaf to its restrictions over the members of
 an affine open cover, where the affine cohomology and base change theorems apply.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.restrictStalkAddEquiv`: the stalk of `M|_X` at `x` is the
-  stalk of `M` at `f x`;
-* `AlgebraicGeometry.Scheme.Modules.restrictStalkAddEquiv_stalkMap_smul`: this identification is
-  semilinear along `f.stalkMap x`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.restrictStalkAddEquiv`: the stalk of $`M|_X` at $`x` is
+  the stalk of $`M` at $`f(x)`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.restrictStalkAddEquiv_stalkMap_smul`: this
+  identification is semilinear along {name}`AlgebraicGeometry.Scheme.Hom.stalkMap` of $`f` at $`x`.
 -/
 
 public section
@@ -39,23 +43,23 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (M : Y.Modules) (x : X)
 
-/-- The stalk at `x` of the restriction of `M` along an open immersion `f` is the stalk of `M` at
-`f x`, as an additive group. -/
+/-- The stalk at {lean}`x` of the restriction of {lean}`M` along an open immersion {lean}`f` is the
+stalk of {lean}`M` at {lean}`f x`, as an additive group. -/
 def restrictStalkAddEquiv :
     (M.restrict f).presheaf.stalk x ≃+ M.presheaf.stalk (f x) :=
   ((restrictStalkNatIso f x).app M).addCommGroupIsoToAddEquiv
 
-/-- The identification of the stalks of the restriction sends the germ of a section over `U` to
-the germ of the same section over `f ''ᵁ U`. -/
+/-- The identification of the stalks of the restriction sends the germ of a section over {lean}`U`
+to the germ of the same section over {lean}`f ''ᵁ U`. -/
 @[simp]
 lemma restrictStalkAddEquiv_germ (U : X.Opens) (hx : x ∈ U) (m : Γ(M.restrict f, U)) :
     restrictStalkAddEquiv f M x ((M.restrict f).presheaf.germ U x hx m) =
       M.presheaf.germ (f ''ᵁ U) (f x) (by simpa using hx) ((M.restrictAppIso f U).hom m) :=
   ConcreteCategory.congr_hom (germ_restrictStalkNatIso_hom_app f x M hx) m
 
-/-- **The identification of stalks is semilinear.** For `r` in the local ring of `Y` at `f x`,
-the stalk identification of the restriction of `M` along an open immersion `f` sends the action
-of `f.stalkMap x r` to the action of `r`. -/
+/-- *The identification of stalks is semilinear.* For {lean}`r` in the local ring of {lean}`Y` at
+{lean}`f x`, the stalk identification of the restriction of {lean}`M` along an open immersion
+{lean}`f` sends the action of {lean}`f.stalkMap x r` to the action of {lean}`r`. -/
 theorem restrictStalkAddEquiv_stalkMap_smul (r : Y.presheaf.stalk (f x))
     (m : (M.restrict f).presheaf.stalk x) :
     restrictStalkAddEquiv f M x (f.stalkMap x r • m) = r • restrictStalkAddEquiv f M x m := by

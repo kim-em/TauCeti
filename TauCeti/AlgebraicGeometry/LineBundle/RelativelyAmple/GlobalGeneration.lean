@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.RelativelyAmple
 public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Ample
 public import TauCeti.AlgebraicGeometry.LineBundle.Semiample.Relative
 
+set_option doc.verso true
+
 /-!
 # Generation by high relatively ample twists
 
@@ -24,13 +26,13 @@ semiample. Quasi-compactness of the base is used only to obtain a uniform expone
 separate bounds on its affine opens.
 
 The proofs use the absolute Serre generation theorem
-`InvertibleSheaf.eventually_exists_generatingSections_tensor_tensorPow_of_isAmple` and the locality
-of relative global generation.
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.eventually_exists_generatingSections_tensor_tensorPow_of_isAmple)}`InvertibleSheaf.eventually_exists_generatingSections_tensor_tensorPow_of_isAmple`
+and the locality of relative global generation.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Theorem 5.17.
-* The Stacks Project, Section 29.37, *Relatively ample sheaves*.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Theorem 5.17.
+* The Stacks Project, Section 29.37, _Relatively ample sheaves_.
 -/
 
 public section

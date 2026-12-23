@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Exactness
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Pullback of complexes of associated sheaves
 
@@ -62,7 +64,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 open TauCeti.AlgebraicGeometry
 
-/-- A scalar-extension-stable quasi-isomorphism of complexes on `Spec R` remains a
+/-- A scalar-extension-stable quasi-isomorphism of complexes on {lean}`Spec R` remains a
 quasi-isomorphism after pullback to any scheme. -/
 theorem quasiIso_pullback_tilde_of_quasiIso_extendScalars
     {R : CommRingCat.{u}} {ι : Type*} {c : ComplexShape ι}

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 import TauCeti.RingTheory.Flat.Locus
 
+set_option doc.verso true
+
 /-!
 # The flat locus of a morphism to a locally Noetherian scheme
 

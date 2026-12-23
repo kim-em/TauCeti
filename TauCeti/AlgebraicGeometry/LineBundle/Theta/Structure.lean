@@ -7,65 +7,76 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.SectionLift
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta structures on line bundles over a group scheme
 
-Let `G` be a group scheme over a ring `R`, `L` a line bundle on `G` and `X t`, `t ∈ H`, global
-sections of `L` without common zero, indexed by a finite abelian group `H` whose order is
-invertible in `R`.
-A *theta structure* here, following grh-lean, is a coordinate form of the action of Mumford's
-theta group on sections: the data of `R`-points `z s` of `G`, a subgroup `Lg` of `H` and
-characters `c s` of `H` such that each map `y ↦ z s · y ^ (±1)` of `G` has an `R`-linear lift to
-`L` sending the coordinate `X t` to `c s t • X (±(s + t))`, the coordinates indexed by `Lg` are
-all equal to `X 0`, and the sum of `c s l ^ 2` over `l ∈ Lg` vanishes for `s ∉ Lg`.
+Let $`G` be a group scheme over a ring $`R`, $`L` a line bundle on $`G` and $`X(t)`, $`t \in H`,
+global sections of $`L` without common zero, indexed by a finite abelian group $`H` whose order is
+invertible in $`R`. A _theta structure_ here, following grh-lean, is a coordinate form of the action
+of Mumford's theta group on sections: the data of $`R`-points $`z(s)` of $`G`, a subgroup
+$`\mathit{Lg}` of $`H` and characters $`c(s)` of $`H` such that each map
+$`y \mapsto z s \cdot y^{\pm1}` of $`G` has an $`R`-linear lift to $`L` sending the coordinate
+$`X(t)` to $`c s t \cdot X (\pm(s + t))`, the coordinates indexed by $`\mathit{Lg}` are all equal to
+$`X(0)`, and the sum of $`c s l^2` over $`l \in \mathit{Lg}` vanishes for $`s \notin \mathit{Lg}`.
 
 The rigidity argument says that the coordinates are determined up to a common scalar by their
-transformation law: if `T` sends some family `X' s`, constant on `Lg`, into the sections of `L`
-so that `T (X' s) = U s (T (X' 0))`, where `U s` moves `X t` to `c s t • X (s + t)`, and the `X t`
-span the sections of `L`, then `T (X' s) = a • X s` for one `a : R`. The proof applies the sum
-of the `U (-l)`, `l ∈ Lg`, which projects every section onto the line through `X 0` and multiplies
-`T (X' 0)` by the order of `Lg`. For a lift `T` of a morphism `f` from a line bundle `L'` this
-says that `f` matches the coordinates: some isomorphism `f^* L' ≅ L` carries `f^* X' s` to
-`a • X s`. When the `X' s` have no common zero, neither do their pull-backs, so `a`
-is a unit on `G`. The rigidity results use the theta law only through the shift identity
-`apply_add_eq_smul_of_mem` (the case `m = 1`), and use neither the points `z` directly nor any
-property of `T`.
+transformation law: if $`T` sends some family $`X'(s)`, constant on $`\mathit{Lg}`, into the
+sections of $`L` so that $`T(X'(s)) = U(s)(T(X'(0)))`, where $`U(s)` moves $`X(t)` to
+$`c s t \cdot X (s + t)`, and the $`X(t)` span the sections of $`L`, then $`T (X' s) = a \cdot X s`
+for one $`a : R`. The proof applies the sum of the $`U(-l)`, $`l \in \mathit{Lg}`, which projects
+every section onto the line through $`X(0)` and multiplies $`T(X'(0))` by the order of
+$`\mathit{Lg}`. For a lift $`T` of a morphism $`f` from a line bundle $`L'` this says that $`f`
+matches the coordinates: some isomorphism $`f^* L' \cong L` carries $`f^* X'(s)` to $`a \cdot X s`.
+When the $`X'(s)` have no common zero, neither do their pull-backs, so $`a` is a unit on $`G`. The
+rigidity results use the theta law only through the shift identity
+{forward (full := TauCeti.AlgebraicGeometry.IsThetaStructure.apply_add_eq_smul_of_mem)}`apply_add_eq_smul_of_mem`
+(the case $`m = 1`), and use neither the points $`z` directly nor any property of $`T`.
 
-The trivial theta structure, the section `1` of the structure sheaf indexed by `Unit`, shows that
-the conditions can be met.
+The trivial theta structure, the section $`1` of the structure sheaf indexed by {name}`Unit`, shows
+that the conditions can be met.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.IsThetaStructure`: the coordinates `X : H → Γ(L.obj, ⊤)` form a theta
-  structure for the points `z`, the subgroup `Lg` and the characters `c`.
+* {forward}`TauCeti.AlgebraicGeometry.IsThetaStructure`: the coordinates
+  $`X : H \to \Gamma(L, \top)` form a theta structure for the points $`z`, the subgroup
+  $`\mathit{Lg}` and the characters $`c`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsThetaStructure.unit`: the section `1` of the structure sheaf is a
-  theta structure for the trivial index group, so the predicate is satisfiable.
-* `TauCeti.AlgebraicGeometry.IsThetaStructure.apply_add_left_eq_mul` and
-  `TauCeti.AlgebraicGeometry.IsThetaStructure.apply_zero_left_eq_one`: the characters of a theta
-  structure form a bicharacter.
-* `TauCeti.AlgebraicGeometry.IsThetaStructure.exists_eq_smul_of_intertwines`: a map that
-  intertwines the shifts `U s` of the coordinates sends `X' s` to `a • X s` for one `a : R`.
-* `TauCeti.AlgebraicGeometry.IsThetaStructure.exists_pullback_iso_of_intertwines`: for a lift `T`
-  of a morphism `f` with this property, some isomorphism `f^* L' ≅ L` carries the pull-back of
-  every `X' s` to `a • X s`, where `a` is a unit on `G` if the `X' s` have no common zero.
+* {forward}`TauCeti.AlgebraicGeometry.IsThetaStructure.unit`: the section $`1` of the structure
+  sheaf is a theta structure for the trivial index group, so the predicate is satisfiable.
+* {forward}`TauCeti.AlgebraicGeometry.IsThetaStructure.apply_add_left_eq_mul` and
+  {forward}`TauCeti.AlgebraicGeometry.IsThetaStructure.apply_zero_left_eq_one`: the characters of a
+  theta structure form a bicharacter.
+* {forward}`TauCeti.AlgebraicGeometry.IsThetaStructure.exists_eq_smul_of_intertwines`: a map that
+  intertwines the shifts $`U(s)` of the coordinates sends $`X'(s)` to $`a \cdot X s` for one
+  $`a : R`.
+* {forward}`TauCeti.AlgebraicGeometry.IsThetaStructure.exists_pullback_iso_of_intertwines`: for a
+  lift $`T` of a morphism $`f` with this property, some isomorphism $`f^* L' \cong L` carries the
+  pull-back of every $`X'(s)` to $`a \cdot X s`, where $`a` is a unit on $`G` if the $`X'(s)` have
+  no common zero.
 
 ## References
 
-* D. Mumford, *On the equations defining abelian varieties I*, Invent. Math. 1 (1966),
+* D. Mumford, _On the equations defining abelian varieties I_, Invent. Math. 1 (1966),
   287–354, §1, for the theta group of a line bundle and its action on sections.
-* Compare `New.Variety.IsThetaStructure` and
-  `New.Variety.IsThetaStructure.pull_eq_of_intertwines` (`Lib/Shimura/ThetaGroup`, in the folder
-  `grh` of https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  permalink
+* Compare the source's predicate New.Variety.IsThetaStructure and the source's rigidity lemma for
+  intertwining maps
+  ([Lib/Shimura/ThetaGroup](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaGroup.lean),
+  in the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, permalink
   https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaGroup.lean,
   Apache 2.0, Copyright 2026 Anthropic, PBC), cited for theta structures and their rigidity.
-  `IsThetaStructure.apply_add_left_eq_mul` and `IsThetaStructure.apply_zero_left_eq_one` are
-  adapted from the same file, as part of the port of
-  `New.Variety.IsThetaStructure.pull_eq_of_picClass_eq`.
+  {forward (full := TauCeti.AlgebraicGeometry.IsThetaStructure.apply_add_left_eq_mul)}`IsThetaStructure.apply_add_left_eq_mul`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.IsThetaStructure.apply_zero_left_eq_one)}`IsThetaStructure.apply_zero_left_eq_one`
+  are adapted from the same file, as part of the port of the source's lemma comparing theta
+  structures for line bundles with equal Picard classes.
 -/
 
 public section
@@ -83,40 +94,43 @@ open _root_.AlgebraicGeometry
 variable {R : Type u} [CommRing R] {G : Over (Spec (.of R))} [GrpObj G] {H : Type*}
   [AddCommGroup H]
 
-/-- **Theta structures.** The global sections `X t`, `t ∈ H`, of a line bundle `L` on a group
-scheme `G` over `R`, indexed by a finite abelian group `H`, form a theta structure for the
-`R`-points `z s` of `G`, the subgroup `Lg` of `H` and the characters `c s` of `H` when:
-`c s (-t) = c t s`; for `m = ±1` the map `y ↦ z s · y ^ m` has an `R`-linear lift to `L` sending
-`X t` to `c s t • X (m • (s + t))`; the coordinates indexed by `Lg` equal `X 0`; the coordinates
-have no common zero; the order of `H` is a unit of `R`; and for `s ∉ Lg` the sum of `c s l ^ 2`
-over `l ∈ Lg` vanishes. -/
+/-- *Theta structures.* The global sections $`X(t)`, $`t \in H`, of a line bundle {lean}`L` on a
+group scheme {lean}`G` over {lean}`R`, indexed by a finite abelian group {lean}`H`, form a theta
+structure for the {lean}`R`-points $`z(s)` of {lean}`G`, the subgroup {lean}`Lg` of {lean}`H` and
+the characters $`c(s)` of {lean}`H` when: {lean}`∀ s t : H, c s (-t) = c t s`; for $`m = \pm1` the
+map $`y \mapsto z s \cdot y^m` has an {lean}`R`-linear lift to {lean}`L` sending $`X(t)` to
+$`c s t \cdot X (m \cdot (s + t))`; the coordinates indexed by {lean}`Lg` equal {lean}`X 0`; the
+coordinates have no common zero; the order of {lean}`H` is a unit of {lean}`R`; and for
+$`s \notin \mathit{Lg}` the sum of $`c s l^2` over $`l \in \mathit{Lg}` vanishes.
+-/
 structure IsThetaStructure [Finite H] (Lg : AddSubgroup H)
     (z : Multiplicative H →* (𝟙_ (Over (Spec (.of R))) ⟶ G)) (L : InvertibleSheaf G.left)
     (X : H → Γ(L.obj, ⊤)) (c : H → AddChar H R) : Prop where
-  /-- The symmetry `c s (-t) = c t s` of the characters. -/
+  /-- The symmetry {lean}`c s (-t) = c t s` of the characters. -/
   apply_neg_eq_swap (s t : H) : c s (-t) = c t s
-  /-- The theta law: for `m = ±1` the map `y ↦ z s · y ^ m` has an `R`-linear lift to `L` that
-  sends the coordinate `X t` to `c s t • X (m • (s + t))`. -/
+  /-- The theta law: for $`m = \pm1` the map $`y \mapsto z s \cdot y^m` has an {lean}`R`-linear lift
+  to {lean}`L` that sends the coordinate $`X(t)` to $`c s t \cdot X (m \cdot (s + t))`. -/
   theta_law (m : ℤˣ) (s : H) : ∃ Φ : Γ(L.obj, ⊤) →ₗ[R] Γ(L.obj, ⊤),
     (((𝟙 G) ^ (m : ℤ)) ≫ (leftTranslation (z (.ofAdd s))).hom).left.IsSectionLift
       L.obj L.obj Φ ∧
       ∀ t : H, Φ (X t) = c s t • X ((m : ℤ) • (s + t))
-  /-- The coordinates indexed by `Lg` all equal `X 0`. -/
+  /-- The coordinates indexed by {lean}`Lg` all equal {lean}`X 0`. -/
   apply_eq_apply_zero (s : H) (hs : s ∈ Lg) : X s = X 0
-  /-- The coordinates have no common zero: their nonvanishing loci cover `G`. -/
+  /-- The coordinates have no common zero: their nonvanishing loci cover {lean}`G`. -/
   iSup_nonvanishingLocus_eq_top : (⨆ t, L.obj.nonvanishingLocus (X t)) = ⊤
-  /-- The order of `H` is a unit of `R`. -/
+  /-- The order of {lean}`H` is a unit of {lean}`R`. -/
   isUnit_card : IsUnit (Nat.card H : R)
-  /-- For `s ∉ Lg` the sum of `c s l ^ 2` over `l ∈ Lg` vanishes. -/
+  /-- For {lean}`s ∉ Lg` the sum of $`c s l^2` over $`l \in \mathit{Lg}` vanishes. -/
   finsum_sq_eq_zero (s : H) (hs : s ∉ Lg) : ∑ᶠ l : Lg, c s l ^ 2 = 0
 
 namespace IsThetaStructure
 
-/-- **The trivial theta structure.** The constant function `1`, a global section of the structure
-sheaf of `G` regarded as a line bundle, is a theta structure for the trivial index group `Unit`,
-the trivial points, `Lg = ⊤` and the trivial characters: pull-back of global functions is an
-`R`-linear lift of every morphism of `G` over `Spec R`, and `1` vanishes nowhere. In particular
-the predicate `IsThetaStructure` is satisfiable. -/
+/-- *The trivial theta structure.* The constant function $`1`, a global section of the structure
+sheaf of {lean}`G` regarded as a line bundle, is a theta structure for the trivial index group
+{name}`Unit`, the trivial points, $`\mathit{Lg} = \top` and the trivial characters: pull-back of
+global functions is an {lean}`R`-linear lift of every morphism of {lean}`G` over
+$`\operatorname{Spec} R`, and $`1` vanishes nowhere. In particular the predicate
+{name}`IsThetaStructure` is satisfiable. -/
 theorem unit : IsThetaStructure (H := Unit) ⊤ 1
     ⟨𝟙_ G.left.Modules, inferInstance⟩
     (fun _ ↦ (1 : Γ(G.left, ⊤))) (fun _ ↦ 1) where
@@ -141,7 +155,8 @@ variable [Finite H] {Lg : AddSubgroup H} {z : Multiplicative H →* (𝟙_ (Over
   {L : InvertibleSheaf G.left} {X : H → Γ(L.obj, ⊤)} {c : H → AddChar H R}
   {U : H → Module.End R Γ(L.obj, ⊤)}
 
-/-- Shifting a coordinate of a theta structure by `l ∈ Lg` multiplies it by `c t (-l)`. -/
+/-- Shifting a coordinate of a theta structure by {lean}`l ∈ Lg` multiplies it by {lean}`c t (-l)`.
+-/
 theorem apply_add_eq_smul_of_mem (h : IsThetaStructure Lg z L X c) {l : H} (hl : l ∈ Lg)
     (t : H) : X (t + l) = c t (-l) • X t := by
   -- the theta lift `Φ` for `t` sends `X l = X 0` to `c t l • X (t + l)` and to
@@ -154,17 +169,18 @@ theorem apply_add_eq_smul_of_mem (h : IsThetaStructure Lg z L X c) {l : H} (hl :
   exact h_Φ
 
 /-- The characters of a theta structure are multiplicative in the index as well:
-`c (s + t) = c s * c t`. -/
+{lean}`c (s + t) = c s * c t`. -/
 theorem apply_add_left_eq_mul (h : IsThetaStructure Lg z L X c) (s t u : H) :
     c (s + t) u = c s u * c t u := by
   rw [← h.apply_neg_eq_swap u, neg_add, AddChar.map_add_eq_mul, h.apply_neg_eq_swap,
     h.apply_neg_eq_swap]
 
-/-- The character of a theta structure indexed by `0` is trivial. -/
+/-- The character of a theta structure indexed by $`0` is trivial. -/
 theorem apply_zero_left_eq_one (h : IsThetaStructure Lg z L X c) (t : H) : c 0 t = 1 := by
   rw [← neg_neg t, h.apply_neg_eq_swap, AddChar.map_zero_eq_one]
 
-/-- The sum of the `U (-l)`, `l ∈ Lg`, sends every coordinate into the line through `X 0`. -/
+/-- The sum of the $`U(-l)`, $`l \in \mathit{Lg}`, sends every coordinate into the line through
+{lean}`X 0`. -/
 theorem sum_neg_apply_mem_span_singleton (h : IsThetaStructure Lg z L X c)
     (hU : ∀ s t : H, U s (X t) = c s t • X (s + t)) [Fintype Lg] (t : H) :
     (∑ l : Lg, U (-l)) (X t) ∈ R ∙ X 0 := by
@@ -183,10 +199,11 @@ theorem sum_neg_apply_mem_span_singleton (h : IsThetaStructure Lg z L X c)
     rw [Finset.sum_congr rfl fun l _ ↦ h_term l, ← Finset.sum_smul, h_sum, zero_smul]
     exact zero_mem _
 
-/-- **Rigidity of theta structures.** Let the coordinates `X t` of a theta structure span the
-global sections of `L`, and let `U s` send `X t` to `c s t • X (s + t)`. If `X' : H → V` is
-constant on `Lg` and `T : V → Γ(L.obj, ⊤)` intertwines, `T (X' s) = U s (T (X' 0))` for all
-`s`, then `T (X' s) = a • X s` for a single `a : R`. Here `T` is an arbitrary function. -/
+/-- *Rigidity of theta structures.* Let the coordinates $`X(t)` of a theta structure span the global
+sections of {lean}`L`, and let $`U(s)` send $`X(t)` to $`c s t \cdot X (s + t)`. If $`X' : H \to V`
+is constant on {lean}`Lg` and {lean}`T : V → Γ(L.obj, ⊤)` intertwines, $`T(X'(s)) = U(s)(T(X'(0)))`
+for all $`s`, then $`T (X' s) = a \cdot X s` for a single $`a : R`. Here {lean}`T` is an arbitrary
+function. -/
 theorem exists_eq_smul_of_intertwines (h : IsThetaStructure Lg z L X c)
     (h_span : span R (Set.range X) = ⊤) {V : Type*} {X' : H → V}
     (hX' : ∀ s ∈ Lg, X' s = X' 0) {T : V → Γ(L.obj, ⊤)}
@@ -216,14 +233,14 @@ theorem exists_eq_smul_of_intertwines (h : IsThetaStructure Lg z L X c)
   rw [map_smul, hU]
   simp
 
-/-- **Rigidity of theta structures, for lifts.** Let the coordinates `X t` of a theta structure
-on `L` span the global sections of `L`, and let `U s` send `X t` to `c s t • X (s + t)`. Let
-`T` be a lift of a morphism `f : G ⟶ Y` from a line bundle `L'` on `Y` to `L`, and let
-`X' : H → Γ(L', ⊤)` be sections without common zero, constant on `Lg`, with
-`T (X' s) = U s (T (X' 0))`. Then `f` matches the coordinates up to a unit: some isomorphism
-`f^* L' ≅ L` carries the pull-back of every `X' s` to `a • X s`, for a single `a : R` whose image
-in the global functions on `G` is a unit, since the pull-backs of the `X' s` have no common zero
-on `G`. -/
+/-- *Rigidity of theta structures, for lifts.* Let the coordinates $`X(t)` of a theta structure on
+{lean}`L` span the global sections of {lean}`L`, and let $`U(s)` send $`X(t)` to
+$`c s t \cdot X (s + t)`. Let {lean}`T` be a lift of a morphism $`f : G \longrightarrow Y` from a
+line bundle {lean}`L'` on {lean}`Y` to {lean}`L`, and let $`X' : H \to \Gamma(L', \top)` be sections
+without common zero, constant on {lean}`Lg`, with $`T(X'(s)) = U(s)(T(X'(0)))`. Then {lean}`f`
+matches the coordinates up to a unit: some isomorphism $`f^* L' \cong L` carries the pull-back of
+every $`X'(s)` to $`a \cdot X s`, for a single $`a : R` whose image in the global functions on
+{lean}`G` is a unit, since the pull-backs of the $`X'(s)` have no common zero on {lean}`G`. -/
 theorem exists_pullback_iso_of_intertwines (h : IsThetaStructure Lg z L X c)
     (h_span : span R (Set.range X) = ⊤) {Y : Scheme.{u}} {L' : InvertibleSheaf Y}
     {X' : H → Γ(L'.obj, ⊤)} (hX' : ∀ s ∈ Lg, X' s = X' 0)

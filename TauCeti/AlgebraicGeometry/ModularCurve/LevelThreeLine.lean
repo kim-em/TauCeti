@@ -14,96 +14,110 @@ import TauCeti.Algebra.Polynomial.AlgHom
 import TauCeti.RingTheory.PowerBasis
 import Mathlib.RingTheory.IsAdjoinRoot
 import Mathlib.Tactic.ComputeDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The level-three line over the `j`-line
+# The level-three line over the $`j`-line
 
-The **level-three line** over a commutative ring `R` is `Spec R[μ, (μ³ - 1)⁻¹]`, the base of the
-level-three normal form
+The *level-three line* over a commutative ring $`R` is
+$`\operatorname{Spec} R[\mu, (\mu^3 - 1)^{-1}]`, the base of the level-three normal form
 
-  `Y² + 3 μ X Y + (μ³ - 1) Y = X³`,
+  $`Y^2 + 3 \mu X Y + (\mu^3 - 1) Y = X^3`,
 
-which, when `3` is invertible, carries the basis of its `3`-torsion with first point `(0, 0)` once
-a primitive cube root of unity is adjoined. This curve has `c₄ = 9 μ (μ³ + 8)` and
-`Δ = 27 (μ³ - 1)³`, so its `j`-invariant is
+which, when $`3` is invertible, carries the basis of its $`3`-torsion with first point $`(0, 0)`
+once a primitive cube root of unity is adjoined. This curve has $`c_4 = 9 \mu (\mu^3 + 8)` and
+$`\Delta = 27 (\mu^3 - 1)^3`, so its $`j`-invariant is
 
-  `j = c₄³ / Δ = 27 μ³ (μ³ + 8)³ / (μ³ - 1)³ = 27 u`,  `u = μ³ (μ³ + 8)³ / (μ³ - 1)³`.
+  $`j = c_4^3 / \Delta = 27 \mu^3 (\mu^3 + 8)^3 / (\mu^3 - 1)^3 = 27 u`,
+  $`u = \mu^3 (\mu^3 + 8)^3 / (\mu^3 - 1)^3`.
 
-This file shows that, when `3` is invertible in `R`, the ring `R[μ, (μ³ - 1)⁻¹]` is a free module
-of rank twelve over the polynomial ring `R[u]`. Since `R[u]` is then the polynomial ring `R[j]` of
-the `j`-line, the level-three line is a finite free cover of degree twelve of the `j`-line. If
-moreover `R` contains a root `ζ` of `T² + T + 1`, the substitutions `μ ↦ ζ μ` and
-`μ ↦ (μ + 2) / (μ - 1)` generate a finite group of automorphisms over `R[u]`, the tetrahedral
-group, whose ring of invariants is exactly `R[u]`. This is the ring-theoretic input for
-identifying the coarse `j`-line away from `3` through the universal curve with a basis of its
-`3`-torsion (Katz–Mazur 2.2.11 and 8.2.1).
+This file shows that, when $`3` is invertible in $`R`, the ring $`R[\mu, (\mu^3 - 1)^{-1}]` is a
+free module of rank twelve over the polynomial ring $`R[u]`. Since $`R[u]` is then the polynomial
+ring $`R[j]` of the $`j`-line, the level-three line is a finite free cover of degree twelve of the
+$`j`-line. If moreover $`R` contains a root $`\zeta` of $`T^2 + T + 1`, the substitutions
+$`\mu \mapsto \zeta \mu` and $`\mu \mapsto (\mu + 2) / (\mu - 1)` generate a finite group of
+automorphisms over $`R[u]`, the tetrahedral group, whose ring of invariants is exactly $`R[u]`. This
+is the ring-theoretic input for identifying the coarse $`j`-line away from $`3` through the
+universal curve with a basis of its $`3`-torsion (Katz–Mazur 2.2.11 and 8.2.1).
 
-## The presentation over `R[u]`
+## The presentation over $`R[u]`
 
-Put `d = μ³ - 1`, so that `μ³ = d + 1` and `μ³ + 8 = d + 9`. The defining identity
-`μ³ (μ³ + 8)³ = u (μ³ - 1)³` says that `μ` is a root of the polynomial
-`T³ (T³ + 8)³ - u (T³ - 1)³` over `R[u]`, which is monic of degree twelve
-(`TauCeti.levelThreeRelation`). This is the relation `c₄³ = j Δ` divided by `3⁶`. Conversely, in
-`R[u][T] / (T³ (T³ + 8)³ - u (T³ - 1)³)` the identity `(d + 1) (d + 9)³ = u d³` rearranges to
+Put $`d = \mu^3 - 1`, so that $`\mu^3 = d + 1` and $`\mu^3 + 8 = d + 9`. The defining identity
+$`\mu^3 (\mu^3 + 8)^3 = u (\mu^3 - 1)^3` says that $`\mu` is a root of the polynomial
+$`T^3 (T^3 + 8)^3 - u (T^3 - 1)^3` over $`R[u]`, which is monic of degree twelve
+({forward}`TauCeti.levelThreeRelation`). This is the relation $`c_4^3 = j \Delta` divided by $`3^6`.
+Conversely, in $`R[u][T] / (T^3 (T^3 + 8)^3 - u (T^3 - 1)^3)` the identity
+$`(d + 1) (d + 9)^3 = u d^3` rearranges to
 
-  `d (d³ + (28 - u) d² + 270 d + 972) = -3⁶`,
+  $`d (d^3 + (28 - u) d^2 + 270 d + 972) = -3^6`,
 
-so `d` is a unit as soon as `3` is (`TauCeti.LevelThreeRing.isUnit_mu_pow_three_sub_one`). The ring
-is therefore *defined* as this quotient (`TauCeti.LevelThreeRing`), which makes it free with basis
-`1, μ, …, μ¹¹` over `R[u]` for every `R`, and, when `3` is invertible in `R`, it is identified with
-the localization `R[μ][(μ³ - 1)⁻¹]` by its universal property (`TauCeti.LevelThreeRing.lift`,
-`TauCeti.LevelThreeRing.equivLocalization`).
+so $`d` is a unit as soon as $`3` is
+({forward}`TauCeti.LevelThreeRing.isUnit_mu_pow_three_sub_one`). The ring is therefore _defined_ as
+this quotient ({forward}`TauCeti.LevelThreeRing`), which makes it free with basis
+$`1, \mu, \ldots, \mu^{11}` over $`R[u]` for every $`R`, and, when $`3` is invertible in $`R`, it is
+identified with the localization $`R[\mu][(\mu^3 - 1)^{-1}]` by its universal property
+({forward}`TauCeti.LevelThreeRing.lift`, {forward}`TauCeti.LevelThreeRing.equivLocalization`).
 
-Without the hypothesis on `3` the quotient is still free of rank twelve, but it is no longer the
-localization: modulo `3` the relation becomes `(T - 1)⁹ (T³ - u)`, and the quotient has points with
-`μ = 1` and arbitrary `u`.
+Without the hypothesis on $`3` the quotient is still free of rank twelve, but it is no longer the
+localization: modulo $`3` the relation becomes $`(T - 1)^9 (T^3 - u)`, and the quotient has points
+with $`\mu = 1` and arbitrary $`u`.
 
 ## The tetrahedral group
 
-Let `ζ² + ζ + 1 = 0` in `R`, with `3` invertible. The rotation `τ : μ ↦ ζ μ` fixes `μ³`, hence `u`.
-The involution `σ : μ ↦ (μ + 2) / (μ - 1)` also fixes `u`: with `x = σ(μ)`,
+Let $`\zeta^2 + \zeta + 1 = 0` in $`R`, with $`3` invertible. The rotation
+$`\tau : \mu \mapsto \zeta \mu` fixes $`\mu^3`, hence $`u`. The involution
+$`\sigma : \mu \mapsto (\mu + 2) / (\mu - 1)` also fixes $`u`: with $`x = \sigma(\mu)`,
 
-  `x³ - 1 = 9 (μ² + μ + 1) / (μ - 1)³`,  `x³ + 8 = 9 μ (μ² - 2 μ + 4) / (μ - 1)³`.
+  $`x^3 - 1 = 9 (\mu^2 + \mu + 1) / (\mu - 1)^3`,
+  $`x^3 + 8 = 9 \mu (\mu^2 - 2 \mu + 4) / (\mu - 1)^3`.
 
-In `PGL₂` these are the classes of `[[ζ, 0], [0, 1]]` and `[[1, 2], [1, -1]]`, and they satisfy
-`τ³ = σ² = 1` and `σ τ σ = τ² σ τ²`, so the group they generate consists of the twelve elements
-`τ^a` and `τ^a σ τ^b` with `a, b < 3` (`TauCeti.LevelThreeRing.mem_tetrahedralGroup_iff`), which
-coincide when `R` is the zero ring. Classically, this is the tetrahedral group `PSL₂(𝔽₃) ≅ A₄`
+In $`\operatorname{PGL}_2` these are the classes of $`[[\zeta, 0], [0, 1]]` and
+$`[[1, 2], [1, -1]]`, and they satisfy $`\tau^3 = \sigma^2 = 1` and
+$`\sigma \tau \sigma = \tau^2 \sigma \tau^2`, so the group they generate consists of the twelve
+elements $`\tau^a` and $`\tau^a \sigma \tau^b` with $`a, b < 3`
+({forward}`TauCeti.LevelThreeRing.mem_tetrahedralGroup_iff`), which coincide when $`R` is the zero
+ring. Classically, this is the tetrahedral group $`\operatorname{PSL}_2(\mathbb{F}_3) \cong A_4`
 acting on the level-three line; that identification is not formalized here.
 
 The invariants are computed as for the Legendre line, by an orbit sum. Summing over the rotations
-kills `μ^k` unless `3 ∣ k`, and keeps `3 μ^{3j}`. The conjugates of `μ³` are `μ³` and the three
-rotations of `w = σ(μ)³`; they are the roots of `V (V + 8)³ - u (V - 1)³`, so their power sums lie
-in `R[u]`. To compute these, `w (μ³ - 1)³ = (μ + 2)³ (μ² + μ + 1)³` is split as `A + μ B + μ² C`
-with `A`, `B`, `C` polynomials in `μ³`. The orbit sum of a point `a` of the level-three ring
-therefore lies in `R[u]`. If `a` is invariant, the orbit sum of `μ³ a` is `a` times the orbit sum
-`3 (u - 24)` of `μ³`, and since `3 (u - 24)` is a unit times a monic polynomial, comparing
-coefficients in the basis `1, μ, …, μ¹¹` shows that `a ∈ R[u]`. (Using the orbit sum `12 a` of
-`a` itself instead would need `2` to be a nonzerodivisor.)
+kills $`\mu^k` unless $`3 \mid k`, and keeps $`3 \mu^{3j}`. The conjugates of $`\mu^3` are $`\mu^3`
+and the three rotations of $`w = \sigma(\mu)^3`; they are the roots of $`V (V + 8)^3 - u (V - 1)^3`,
+so their power sums lie in $`R[u]`. To compute these,
+$`w (\mu^3 - 1)^3 = (\mu + 2)^3 (\mu^2 + \mu + 1)^3` is split as $`A + \mu B + \mu^2 C` with $`A`,
+$`B`, $`C` polynomials in $`\mu^3`. The orbit sum of a point $`a` of the level-three ring therefore
+lies in $`R[u]`. If $`a` is invariant, the orbit sum of $`\mu^3 a` is $`a` times the orbit sum
+$`3 (u - 24)` of $`\mu^3`, and since $`3 (u - 24)` is a unit times a monic polynomial, comparing
+coefficients in the basis $`1, \mu, \ldots, \mu^{11}` shows that $`a \in R[u]`. (Using the orbit sum
+$`12 a` of $`a` itself instead would need $`2` to be a nonzerodivisor.)
 
 ## Main definitions and results
 
-* `TauCeti.levelThreeRelation`: the monic polynomial `T³ (T³ + 8)³ - u (T³ - 1)³` of degree twelve
-  over `R[u]`.
-* `TauCeti.LevelThreeRing`: the quotient `R[u][μ] / (μ³ (μ³ + 8)³ - u (μ³ - 1)³)`, which is the
-  coordinate ring of the level-three line when `3` is invertible in `R`.
-* `TauCeti.finrank_levelThreeRing`: it is free of rank twelve over `R[u]`.
-* `TauCeti.LevelThreeRing.isUnit_mu_pow_three_sub_one`: `μ³ - 1`, hence the discriminant, is a unit
-  when `3` is invertible.
-* `TauCeti.LevelThreeRing.lift`, `TauCeti.LevelThreeRing.algHom_ext`: its universal property; when
-  `3` is invertible in `R`, `R`-algebra maps to `S` are elements `x` of `S` with `x³ - 1` a unit.
-* `TauCeti.LevelThreeRing.equivLocalization`: when `3` is invertible in `R`, it is the localization
-  `R[μ][(μ³ - 1)⁻¹]`.
-* `TauCeti.LevelThreeRing.rotationAut`, `TauCeti.LevelThreeRing.addTwoDivSubOneAut`: the
-  substitutions `μ ↦ ζ μ` and `μ ↦ (μ + 2) / (μ - 1)` over `R[u]`.
-* `TauCeti.LevelThreeRing.tetrahedralGroup`: the group they generate.
-* `TauCeti.LevelThreeRing.mem_tetrahedralGroup_iff`: its elements are the twelve substitutions
-  `τ^a` and `τ^a σ τ^b`.
-* `TauCeti.LevelThreeRing.isInvariant_tetrahedralGroup`: its invariants are `R[u]`.
+* {forward}`TauCeti.levelThreeRelation`: the monic polynomial $`T^3 (T^3 + 8)^3 - u (T^3 - 1)^3` of
+  degree twelve over $`R[u]`.
+* {forward}`TauCeti.LevelThreeRing`: the quotient
+  $`R[u][\mu] / (\mu^3 (\mu^3 + 8)^3 - u (\mu^3 - 1)^3)`, which is the coordinate ring of the
+  level-three line when $`3` is invertible in $`R`.
+* {forward}`TauCeti.finrank_levelThreeRing`: it is free of rank twelve over $`R[u]`.
+* {forward}`TauCeti.LevelThreeRing.isUnit_mu_pow_three_sub_one`: $`\mu^3 - 1`, hence the
+  discriminant, is a unit when $`3` is invertible.
+* {forward}`TauCeti.LevelThreeRing.lift`, {forward}`TauCeti.LevelThreeRing.algHom_ext`: its
+  universal property; when $`3` is invertible in $`R`, $`R`-algebra maps to $`S` are elements $`x`
+  of $`S` with $`x^3 - 1` a unit.
+* {forward}`TauCeti.LevelThreeRing.equivLocalization`: when $`3` is invertible in $`R`, it is the
+  localization $`R[\mu][(\mu^3 - 1)^{-1}]`.
+* {forward}`TauCeti.LevelThreeRing.rotationAut`,
+  {forward}`TauCeti.LevelThreeRing.addTwoDivSubOneAut`: the substitutions $`\mu \mapsto \zeta \mu`
+  and $`\mu \mapsto (\mu + 2) / (\mu - 1)` over $`R[u]`.
+* {forward}`TauCeti.LevelThreeRing.tetrahedralGroup`: the group they generate.
+* {forward}`TauCeti.LevelThreeRing.mem_tetrahedralGroup_iff`: its elements are the twelve
+  substitutions $`\tau^a` and $`\tau^a \sigma \tau^b`.
+* {forward}`TauCeti.LevelThreeRing.isInvariant_tetrahedralGroup`: its invariants are $`R[u]`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.2.11 and 8.2.1.
 -/
 
@@ -115,26 +129,28 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The **level-three relation** `T³ (T³ + 8)³ - u (T³ - 1)³` over the polynomial ring `R[u]`. Its
-root `T = μ` and the coordinate `u = μ³ (μ³ + 8)³ / (μ³ - 1)³ = j / 27` present, when `3` is
-invertible in `R`, the coordinate ring of the level-three line over the `u`-line. -/
+/-- The *level-three relation* $`T^3 (T^3 + 8)^3 - u (T^3 - 1)^3` over the polynomial ring $`R[u]`.
+Its root $`T = \mu` and the coordinate $`u = \mu^3 (\mu^3 + 8)^3 / (\mu^3 - 1)^3 = j / 27` present,
+when $`3` is invertible in {lean}`R`, the coordinate ring of the level-three line over the
+$`u`-line. -/
 noncomputable def levelThreeRelation : R[X][X] :=
   X ^ 3 * (X ^ 3 + 8) ^ 3 - C X * (X ^ 3 - 1) ^ 3
 
-/-- The level-three relation is monic in `T`: the term `u (T³ - 1)³` has degree nine. -/
+/-- The level-three relation is monic in $`T`: the term $`u (T^3 - 1)^3` has degree nine. -/
 theorem monic_levelThreeRelation : (levelThreeRelation R).Monic := by
   unfold levelThreeRelation
   monicity!
 
-/-- The level-three relation has degree twelve in `T`. -/
+/-- The level-three relation has degree twelve in $`T`. -/
 theorem natDegree_levelThreeRelation [Nontrivial R] : (levelThreeRelation R).natDegree = 12 := by
   unfold levelThreeRelation
   compute_degree!
 
-/-- The **level-three ring** over `R`: the `R[u]`-algebra `R[u][μ] / (μ³ (μ³ + 8)³ - u (μ³ - 1)³)`,
-where `u = j / 27`. When `3` is invertible in `R`, it is the coordinate ring `R[μ, (μ³ - 1)⁻¹]` of
-the level-three line, that is, the localization of `R[μ]` away from `μ³ - 1`
-(`TauCeti.LevelThreeRing.equivLocalization`). -/
+/-- The *level-three ring* over {lean}`R`: the $`R[u]`-algebra
+$`R[u][\mu] / (\mu^3 (\mu^3 + 8)^3 - u (\mu^3 - 1)^3)`, where $`u = j / 27`. When $`3` is invertible
+in {lean}`R`, it is the coordinate ring $`R[\mu, (\mu^3 - 1)^{-1}]` of the level-three line, that
+is, the localization of $`R[\mu]` away from $`\mu^3 - 1`
+({forward}`TauCeti.LevelThreeRing.equivLocalization`). -/
 def LevelThreeRing : Type _ :=
   AdjoinRoot (levelThreeRelation R)
 
@@ -150,27 +166,27 @@ noncomputable instance : Algebra R (LevelThreeRing R) :=
 instance : IsScalarTower R R[X] (LevelThreeRing R) :=
   inferInstanceAs (IsScalarTower R R[X] (AdjoinRoot (levelThreeRelation R)))
 
-/-- The level-three ring is free over `R[u]`, with basis `1, μ, …, μ¹¹`. -/
+/-- The level-three ring is free over $`R[u]`, with basis $`1, \mu, \ldots, \mu^{11}`. -/
 instance : Module.Free R[X] (LevelThreeRing R) :=
   (monic_levelThreeRelation R).free_adjoinRoot
 
 instance : Module.Finite R[X] (LevelThreeRing R) :=
   (monic_levelThreeRelation R).finite_adjoinRoot
 
-/-- The level-three ring is free of rank twelve over `R[u]`; when `3` is invertible in `R`, the
-level-three line is a cover of degree twelve of the `u`-line. -/
+/-- The level-three ring is free of rank twelve over $`R[u]`; when $`3` is invertible in {lean}`R`,
+the level-three line is a cover of degree twelve of the $`u`-line. -/
 theorem finrank_levelThreeRing [Nontrivial R] : Module.finrank R[X] (LevelThreeRing R) = 12 := by
   rw [← natDegree_levelThreeRelation R]
   exact (AdjoinRoot.isAdjoinRootMonic _ (monic_levelThreeRelation R)).finrank
 
 namespace LevelThreeRing
 
-/-- The coordinate `μ` of the level-three line. -/
+/-- The coordinate $`\mu` of the level-three line. -/
 noncomputable def mu : LevelThreeRing R :=
   AdjoinRoot.root _
 
-/-- The defining identity `μ³ (μ³ + 8)³ = u (μ³ - 1)³` of the coordinate `u` of the `u`-line,
-pulled back to the level-three line. -/
+/-- The defining identity $`\mu^3 (\mu^3 + 8)^3 = u (\mu^3 - 1)^3` of the coordinate $`u` of the
+$`u`-line, pulled back to the level-three line. -/
 @[simp]
 theorem mu_pow_three_mul_mu_pow_three_add_eight_pow_three :
     mu R ^ 3 * (mu R ^ 3 + 8) ^ 3 =
@@ -180,9 +196,9 @@ theorem mu_pow_three_mul_mu_pow_three_add_eight_pow_three :
     map_ofNat] at h
   exact sub_eq_zero.mp h
 
-/-- **The discriminant is a unit on the level-three line.** When `3` is invertible in `R`, the
-element `μ³ - 1`, whose cube is `Δ / 27`, is a unit: with `d = μ³ - 1`, the defining identity reads
-`d (d³ + (28 - u) d² + 270 d + 972) = -3⁶`. -/
+/-- *The discriminant is a unit on the level-three line.* When $`3` is invertible in {lean}`R`, the
+element $`\mu^3 - 1`, whose cube is $`\Delta / 27`, is a unit: with $`d = \mu^3 - 1`, the defining
+identity reads $`d (d^3 + (28 - u) d^2 + 270 d + 972) = -3^6`. -/
 theorem isUnit_mu_pow_three_sub_one (h3 : IsUnit (3 : R)) : IsUnit (mu R ^ 3 - 1) := by
   set d := mu R ^ 3 - 1
   set u := algebraMap R[X] (LevelThreeRing R) X
@@ -197,7 +213,7 @@ section lift
 variable {R} {S : Type*}
 
 /-- A ring map out of the level-three ring preserves the relation between the coordinates
-`u` and `μ`. The target ring need not be commutative. -/
+$`u` and $`\mu`. The target ring need not be commutative. -/
 theorem map_algebraMap_X_mul [Ring S] (φ : LevelThreeRing R →+* S) :
     φ (algebraMap R[X] (LevelThreeRing R) X) * (φ (mu R) ^ 3 - 1) ^ 3 =
       φ (mu R) ^ 3 * (φ (mu R) ^ 3 + 8) ^ 3 := by
@@ -205,9 +221,10 @@ theorem map_algebraMap_X_mul [Ring S] (φ : LevelThreeRing R →+* S) :
   simp only [map_pow, map_add, map_sub, map_mul, map_one, map_ofNat] at h
   exact h.symm
 
-/-- Two `R`-algebra maps out of the level-three ring agree once they agree on `μ`, provided
-the common image `x` has `x³ - 1` a unit. This does not require `3` to be invertible in `R`.
-The unit condition is necessary: modulo `3`, maps sending `μ` to `1` may send `u` anywhere. -/
+/-- Two {lean}`R`-algebra maps out of the level-three ring agree once they agree on $`\mu`, provided
+the common image $`x` has $`x^3 - 1` a unit. This does not require $`3` to be invertible in
+{lean}`R`. The unit condition is necessary: modulo $`3`, maps sending $`\mu` to $`1` may send $`u`
+anywhere. -/
 theorem algHom_ext [Ring S] [Algebra R S] {φ ψ : LevelThreeRing R →ₐ[R] S}
     (hx : IsUnit (φ (mu R) ^ 3 - 1)) (h : φ (mu R) = ψ (mu R)) : φ = ψ := by
   have hu :
@@ -219,7 +236,7 @@ theorem algHom_ext [Ring S] [Algebra R S] {φ ψ : LevelThreeRing R →ₐ[R] S}
     rw [hφ, h, ← hψ]
   exact AdjoinRoot.algHom_ext' (Polynomial.algHom_ext hu) h
 
-/-- Two `R[u]`-algebra maps out of the level-three ring agree once they agree on `μ`. -/
+/-- Two $`R[u]`-algebra maps out of the level-three ring agree once they agree on $`\mu`. -/
 @[ext]
 theorem algHom_ext' [Semiring S] [Algebra R[X] S] {φ ψ : LevelThreeRing R →ₐ[R[X]] S}
     (h : φ (mu R) = ψ (mu R)) : φ = ψ :=
@@ -227,9 +244,9 @@ theorem algHom_ext' [Semiring S] [Algebra R[X] S] {φ ψ : LevelThreeRing R →�
 
 variable [CommRing S] [Algebra R S]
 
-/-- The **universal property** of the level-three ring: an element `x` of an `R`-algebra `S` such
-that `x³ - 1` is a unit determines a unique `R`-algebra map sending `μ` to `x`
-(`TauCeti.LevelThreeRing.algHom_ext`). -/
+/-- The *universal property* of the level-three ring: an element {lean}`x` of an {lean}`R`-algebra
+{lean}`S` such that $`x^3 - 1` is a unit determines a unique {lean}`R`-algebra map sending $`\mu` to
+{lean}`x` ({name}`TauCeti.LevelThreeRing.algHom_ext`). -/
 noncomputable def lift (x : S) (hx : IsUnit (x ^ 3 - 1)) : LevelThreeRing R →ₐ[R] S :=
   AdjoinRoot.liftAlgHom (levelThreeRelation R)
     (aeval (x ^ 3 * (x ^ 3 + 8) ^ 3 * ↑hx.unit⁻¹ ^ 3)) x (by
@@ -242,8 +259,8 @@ noncomputable def lift (x : S) (hx : IsUnit (x ^ 3 - 1)) : LevelThreeRing R →�
 theorem lift_mu (x : S) (hx : IsUnit (x ^ 3 - 1)) : lift (R := R) x hx (mu R) = x :=
   AdjoinRoot.liftAlgHom_root _ _ _ _
 
-/-- The map `TauCeti.LevelThreeRing.lift` sends the coordinate `u` to
-`x³ (x³ + 8)³ / (x³ - 1)³`. -/
+/-- The map {name}`TauCeti.LevelThreeRing.lift` sends the coordinate $`u` to
+$`x^3 (x^3 + 8)^3 / (x^3 - 1)^3`. -/
 @[simp]
 theorem lift_algebraMap_X (x : S) (hx : IsUnit (x ^ 3 - 1)) :
     lift (R := R) x hx (algebraMap R[X] (LevelThreeRing R) X) =
@@ -256,8 +273,8 @@ section equivLocalization
 
 variable {R}
 
-/-- When `3` is invertible in `R`, the level-three ring is the localization `R[μ][(μ³ - 1)⁻¹]` of
-the polynomial ring in `μ`. -/
+/-- When $`3` is invertible in {lean}`R`, the level-three ring is the localization
+$`R[\mu][(\mu^3 - 1)^{-1}]` of the polynomial ring in $`\mu`. -/
 noncomputable def equivLocalization (h3 : IsUnit (3 : R)) :
     LevelThreeRing R ≃ₐ[R] Localization.Away (X ^ 3 - 1 : R[X]) :=
   have hX : IsUnit (algebraMap R[X] (Localization.Away (X ^ 3 - 1 : R[X])) X ^ 3 - 1) := by
@@ -285,8 +302,8 @@ theorem equivLocalization_symm_algebraMap_X (h3 : IsUnit (3 : R)) :
       mu R :=
   (equivLocalization h3).symm_apply_eq.mpr (equivLocalization_mu h3).symm
 
-/-- The identification `TauCeti.LevelThreeRing.equivLocalization` sends the coordinate `u` to
-`μ³ (μ³ + 8)³ / (μ³ - 1)³`. -/
+/-- The identification {name}`TauCeti.LevelThreeRing.equivLocalization` sends the coordinate $`u` to
+$`\mu^3 (\mu^3 + 8)^3 / (\mu^3 - 1)^3`. -/
 theorem equivLocalization_algebraMap_X (h3 : IsUnit (3 : R)) :
     equivLocalization h3 (algebraMap R[X] (LevelThreeRing R) X) =
       IsLocalization.mk' (Localization.Away (X ^ 3 - 1 : R[X])) (X ^ 3 * (X ^ 3 + 8) ^ 3 : R[X])
@@ -300,15 +317,15 @@ section tetrahedral
 
 variable {R}
 
-/-- When `3` is invertible in `R`, `μ - 1` is a unit of the level-three ring: it divides the unit
-`μ³ - 1`. -/
+/-- When $`3` is invertible in {lean}`R`, $`\mu - 1` is a unit of the level-three ring: it divides
+the unit $`\mu^3 - 1`. -/
 theorem isUnit_mu_sub_one (h3 : IsUnit (3 : R)) : IsUnit (mu R - 1) :=
   isUnit_of_mul_isUnit_left (y := mu R ^ 2 + mu R + 1) <| by
     convert isUnit_mu_pow_three_sub_one R h3 using 1
     ring
 
-/-- The substitution `μ ↦ ω μ` for `ω³ = 1`, as an endomorphism of the level-three ring over the
-`u`-line. It fixes `u`, which is a function of `μ³`. -/
+/-- The substitution $`\mu \mapsto \omega \mu` for $`\omega^3 = 1`, as an endomorphism of the
+level-three ring over the $`u`-line. It fixes $`u`, which is a function of $`\mu^3`. -/
 private noncomputable def rotationAlgHom (ω : R) (hω : ω ^ 3 = 1) :
     LevelThreeRing R →ₐ[R[X]] LevelThreeRing R :=
   AdjoinRoot.liftAlgHom (levelThreeRelation R) (Algebra.ofId R[X] (LevelThreeRing R))
@@ -332,8 +349,8 @@ private theorem rotationAlgHom_comp_rotationAlgHom {ω ω' : R} (hω : ω ^ 3 = 
   simp only [AlgHom.comp_apply, rotationAlgHom_mu, map_mul, AlgHom.map_algebraMap, AlgHom.id_apply]
   linear_combination mu R * h'
 
-/-- The **rotation** `μ ↦ ζ μ` of the level-three line by an element `ζ` with `ζ³ = 1`, an
-automorphism of the level-three ring over the `u`-line. -/
+/-- The *rotation* $`\mu \mapsto \zeta \mu` of the level-three line by an element {lean}`ζ` with
+$`\zeta^3 = 1`, an automorphism of the level-three ring over the $`u`-line. -/
 noncomputable def rotationAut (ζ : R) (hζ : ζ ^ 3 = 1) :
     LevelThreeRing R ≃ₐ[R[X]] LevelThreeRing R :=
   have hζ2 : (ζ ^ 2) ^ 3 = 1 := by rw [← pow_mul, mul_comm, pow_mul, hζ, one_pow]
@@ -346,7 +363,7 @@ theorem rotationAut_mu (ζ : R) (hζ : ζ ^ 3 = 1) :
     rotationAut ζ hζ (mu R) = algebraMap R (LevelThreeRing R) ζ * mu R :=
   rotationAlgHom_mu ζ hζ
 
-/-- The element `(μ + 2) / (μ - 1)` of the level-three ring, when `3` is invertible. -/
+/-- The element $`(\mu + 2) / (\mu - 1)` of the level-three ring, when $`3` is invertible. -/
 private noncomputable def addTwoDivSubOne (h3 : IsUnit (3 : R)) : LevelThreeRing R :=
   (mu R + 2) * ↑(isUnit_mu_sub_one h3).unit⁻¹
 
@@ -354,7 +371,8 @@ private theorem addTwoDivSubOne_mul (h3 : IsUnit (3 : R)) :
     addTwoDivSubOne h3 * (mu R - 1) = mu R + 2 := by
   rw [addTwoDivSubOne, mul_assoc, (isUnit_mu_sub_one h3).val_inv_mul, mul_one]
 
-/-- With `x = (μ + 2) / (μ - 1)`, the element `x³ - 1 = 9 (μ² + μ + 1) / (μ - 1)³` is a unit. -/
+/-- With $`x = (\mu + 2) / (\mu - 1)`, the element $`x^3 - 1 = 9 (\mu^2 + \mu + 1) / (\mu - 1)^3` is
+a unit. -/
 private theorem isUnit_addTwoDivSubOne_pow_three_sub_one (h3 : IsUnit (3 : R)) :
     IsUnit (addTwoDivSubOne h3 ^ 3 - 1) := by
   set i : LevelThreeRing R := ↑(isUnit_mu_sub_one h3).unit⁻¹
@@ -370,7 +388,7 @@ private theorem isUnit_addTwoDivSubOne_pow_three_sub_one (h3 : IsUnit (3 : R)) :
   rw [e]
   exact (((h3.map _).pow 2).mul hq).mul ((Units.isUnit _).pow 3)
 
-/-- The substitution `μ ↦ (μ + 2) / (μ - 1)`, as an `R`-algebra endomorphism. -/
+/-- The substitution $`\mu \mapsto (\mu + 2) / (\mu - 1)`, as an {lean}`R`-algebra endomorphism. -/
 private noncomputable def addTwoDivSubOneAlgHom (h3 : IsUnit (3 : R)) :
     LevelThreeRing R →ₐ[R] LevelThreeRing R :=
   lift (addTwoDivSubOne h3) (isUnit_addTwoDivSubOne_pow_three_sub_one h3)
@@ -379,9 +397,10 @@ private theorem addTwoDivSubOneAlgHom_mu (h3 : IsUnit (3 : R)) :
     addTwoDivSubOneAlgHom h3 (mu R) = addTwoDivSubOne h3 :=
   lift_mu _ _
 
-/-- The substitution `μ ↦ (μ + 2) / (μ - 1)` fixes `u`. With `x = (μ + 2) / (μ - 1)`, one has
-`x³ - 1 = 9 (μ² + μ + 1) / (μ - 1)³` and `x³ + 8 = 9 μ (μ² - 2 μ + 4) / (μ - 1)³`, so that
-`x³ (x³ + 8)³ / (x³ - 1)³ = μ³ (μ³ + 8)³ / (μ³ - 1)³`. -/
+/-- The substitution $`\mu \mapsto (\mu + 2) / (\mu - 1)` fixes $`u`. With
+$`x = (\mu + 2) / (\mu - 1)`, one has $`x^3 - 1 = 9 (\mu^2 + \mu + 1) / (\mu - 1)^3` and
+$`x^3 + 8 = 9 \mu (\mu^2 - 2 \mu + 4) / (\mu - 1)^3`, so that
+$`x^3 (x^3 + 8)^3 / (x^3 - 1)^3 = \mu^3 (\mu^3 + 8)^3 / (\mu^3 - 1)^3`. -/
 private theorem addTwoDivSubOneAlgHom_algebraMap_X (h3 : IsUnit (3 : R)) :
     addTwoDivSubOneAlgHom h3 (algebraMap R[X] (LevelThreeRing R) X) =
       algebraMap R[X] (LevelThreeRing R) X := by
@@ -404,7 +423,7 @@ private theorem addTwoDivSubOneAlgHom_algebraMap_X (h3 : IsUnit (3 : R)) :
     _ = u * (m - 1) ^ 3 * (x ^ 3 * (m - 1) ^ 3 - (m - 1) ^ 3) ^ 3 := by rw [e]
     _ = u * (x ^ 3 - 1) ^ 3 * (m - 1) ^ 12 := by ring
 
-/-- The substitution `μ ↦ (μ + 2) / (μ - 1)` is an involution. -/
+/-- The substitution $`\mu \mapsto (\mu + 2) / (\mu - 1)` is an involution. -/
 private theorem addTwoDivSubOneAlgHom_comp_addTwoDivSubOneAlgHom (h3 : IsUnit (3 : R)) :
     ((addTwoDivSubOneAlgHom h3).toPolynomialAlgHom (addTwoDivSubOneAlgHom_algebraMap_X h3)).comp
       ((addTwoDivSubOneAlgHom h3).toPolynomialAlgHom (addTwoDivSubOneAlgHom_algebraMap_X h3)) =
@@ -430,8 +449,8 @@ private theorem addTwoDivSubOneAlgHom_comp_addTwoDivSubOneAlgHom (h3 : IsUnit (3
   refine (isUnit_mu_sub_one h3).mul_right_cancel ?_
   linear_combination (1 - m) * hx
 
-/-- The **involution** `μ ↦ (μ + 2) / (μ - 1)` of the level-three line, an automorphism of the
-level-three ring over the `u`-line when `3` is invertible. -/
+/-- The *involution* $`\mu \mapsto (\mu + 2) / (\mu - 1)` of the level-three line, an automorphism
+of the level-three ring over the $`u`-line when $`3` is invertible. -/
 noncomputable def addTwoDivSubOneAut (h3 : IsUnit (3 : R)) :
     LevelThreeRing R ≃ₐ[R[X]] LevelThreeRing R :=
   AlgEquiv.ofAlgHom _ _ (addTwoDivSubOneAlgHom_comp_addTwoDivSubOneAlgHom h3)
@@ -451,11 +470,12 @@ theorem addTwoDivSubOneAut_addTwoDivSubOneAut (h3 : IsUnit (3 : R)) (a : LevelTh
     addTwoDivSubOneAut h3 (addTwoDivSubOneAut h3 a) = a :=
   congr($(addTwoDivSubOneAlgHom_comp_addTwoDivSubOneAlgHom h3) a)
 
-/-- The **tetrahedral group** of the level-three line: for a root `ζ` of `T² + T + 1`, the group of
-automorphisms of the level-three ring over the `u`-line generated by the rotation `μ ↦ ζ μ` and the
-involution `μ ↦ (μ + 2) / (μ - 1)`. Its elements are the twelve substitutions `τ^a` and
-`τ^a σ τ^b`, `a, b < 3` (`TauCeti.LevelThreeRing.mem_tetrahedralGroup_iff`), and its ring of
-invariants is `R[u]` (`TauCeti.LevelThreeRing.isInvariant_tetrahedralGroup`). -/
+/-- The *tetrahedral group* of the level-three line: for a root {lean}`ζ` of $`T^2 + T + 1`, the
+group of automorphisms of the level-three ring over the $`u`-line generated by the rotation
+$`\mu \mapsto \zeta \mu` and the involution $`\mu \mapsto (\mu + 2) / (\mu - 1)`. Its elements are
+the twelve substitutions $`\tau^a` and $`\tau^a \sigma \tau^b`, $`a, b < 3`
+({forward}`TauCeti.LevelThreeRing.mem_tetrahedralGroup_iff`), and its ring of invariants is $`R[u]`
+({forward}`TauCeti.LevelThreeRing.isInvariant_tetrahedralGroup`). -/
 noncomputable def tetrahedralGroup (ζ : R) (hζ : ζ ^ 2 + ζ + 1 = 0) (h3 : IsUnit (3 : R)) :
     Subgroup (LevelThreeRing R ≃ₐ[R[X]] LevelThreeRing R) :=
   Subgroup.closure
@@ -469,7 +489,7 @@ theorem addTwoDivSubOneAut_mem_tetrahedralGroup {ζ : R} (hζ : ζ ^ 2 + ζ + 1 
     (h3 : IsUnit (3 : R)) : addTwoDivSubOneAut h3 ∈ tetrahedralGroup ζ hζ h3 :=
   Subgroup.subset_closure (Set.mem_insert_of_mem _ rfl)
 
-/-- The rotation `μ ↦ ζ μ` has order dividing three. -/
+/-- The rotation $`\mu \mapsto \zeta \mu` has order dividing three. -/
 theorem rotationAut_pow_three (ζ : R) (hζ : ζ ^ 3 = 1) : rotationAut ζ hζ ^ 3 = 1 := by
   refine AlgEquiv.coe_toAlgHom_injective (algHom_ext' ?_)
   have hω : algebraMap R (LevelThreeRing R) ζ ^ 3 = 1 := by rw [← map_pow, hζ, map_one]
@@ -479,8 +499,10 @@ theorem rotationAut_pow_three (ζ : R) (hζ : ζ ^ 3 = 1) : rotationAut ζ hζ ^
     rotationAut_mu, map_mul, hτω, AlgEquiv.one_apply]
   linear_combination mu R * hω
 
-/-- The rotation `τ : μ ↦ ζ μ` and the involution `σ : μ ↦ (μ + 2) / (μ - 1)` satisfy
-`σ τ σ = τ² σ τ²` when `ζ² + ζ + 1 = 0`: both send `μ` to `ζ² (ζ² μ + 2) / (ζ² μ - 1)`. -/
+/-- The rotation $`\tau : \mu \mapsto \zeta \mu` and the involution
+$`\sigma : \mu \mapsto (\mu + 2) / (\mu - 1)` satisfy $`\sigma \tau \sigma = \tau^2 \sigma \tau^2`
+when $`\zeta^2 + \zeta + 1 = 0`: both send $`\mu` to
+$`\zeta^2 (\zeta^2 \mu + 2) / (\zeta^2 \mu - 1)`. -/
 theorem addTwoDivSubOneAut_mul_rotationAut_mul_addTwoDivSubOneAut {ζ : R}
     (hζ : ζ ^ 2 + ζ + 1 = 0) (h3 : IsUnit (3 : R)) :
     addTwoDivSubOneAut h3 * rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) *
@@ -530,9 +552,11 @@ theorem addTwoDivSubOneAut_mul_rotationAut_mul_addTwoDivSubOneAut {ζ : R}
     (-ω ^ 3 * m ^ 2 - 2 * ω ^ 3 * m + 2 * ω ^ 2 * m ^ 2 + ω ^ 2 * m - 4 * ω + ω * m + 2 -
       2 * m) * hω
 
-/-- The tetrahedral group consists of the twelve substitutions `τ^a` and `τ^a σ τ^b`, for
-`a, b < 3`, where `τ : μ ↦ ζ μ` and `σ : μ ↦ (μ + 2) / (μ - 1)`. This follows from the relations
-`τ³ = σ² = 1` and `σ τ σ = τ² σ τ²` alone (`Subgroup.mem_closure_pair_iff_of_tetrahedral`). -/
+/-- The tetrahedral group consists of the twelve substitutions $`\tau^a` and
+$`\tau^a \sigma \tau^b`, for $`a, b < 3`, where $`\tau : \mu \mapsto \zeta \mu` and
+$`\sigma : \mu \mapsto (\mu + 2) / (\mu - 1)`. This follows from the relations
+$`\tau^3 = \sigma^2 = 1` and $`\sigma \tau \sigma = \tau^2 \sigma \tau^2` alone
+({name}`Subgroup.mem_closure_pair_iff_of_tetrahedral`). -/
 theorem mem_tetrahedralGroup_iff {ζ : R} (hζ : ζ ^ 2 + ζ + 1 = 0) (h3 : IsUnit (3 : R))
     {g : LevelThreeRing R ≃ₐ[R[X]] LevelThreeRing R} :
     g ∈ tetrahedralGroup ζ hζ h3 ↔ ∃ a < 3, ∃ b < 3,
@@ -559,7 +583,7 @@ section invariants
 
 variable {ζ : R} (hζ : ζ ^ 2 + ζ + 1 = 0)
 
-/-- The sum `y + τ y + τ² y` over the rotations `τ : μ ↦ ζ μ`. -/
+/-- The sum $`y + \tau y + \tau^2 y` over the rotations $`\tau : \mu \mapsto \zeta \mu`. -/
 private noncomputable def rotationSum : LevelThreeRing R →ₗ[R[X]] LevelThreeRing R :=
   let τ := (rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ)).toLinearMap
   LinearMap.id + τ + τ ∘ₗ τ
@@ -570,14 +594,14 @@ private theorem rotationSum_apply (y : LevelThreeRing R) :
         (rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) y) :=
   rfl
 
-/-- The rotation fixes `μ³`. -/
+/-- The rotation fixes $`\mu^3`. -/
 private theorem rotationAut_mu_pow_three :
     rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) (mu R ^ 3) = mu R ^ 3 := by
   rw [map_pow, rotationAut_mu, mul_pow, ← map_pow, pow_three_eq_one_of_sq_add_add_one_eq_zero hζ,
     map_one, one_mul]
 
-/-- Writing a point of the level-three ring as `A + μ B + μ² C` with `A`, `B`, `C` fixed by the
-rotation, the rotation sum keeps `3 A`. -/
+/-- Writing a point of the level-three ring as $`A + \mu B + \mu^2 C` with {lean}`A`, {lean}`B`,
+{name}`C` fixed by the rotation, the rotation sum keeps {lean}`3 * A`. -/
 private theorem rotationSum_add_mu_mul_add_mu_sq_mul {A B C : LevelThreeRing R}
     (hA : rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) A = A)
     (hB : rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) B = B)
@@ -599,7 +623,8 @@ private theorem rotationSum_mul {y c : LevelThreeRing R}
   simp only [rotationSum_apply, map_mul, hc]
   ring
 
-/-- The rotation sum of a square, `(A + μ B + μ² C)² = (A² + 2 μ³ B C) + μ (⋯) + μ² (⋯)`. -/
+/-- The rotation sum of a square,
+$`(A + \mu B + \mu^2 C)^2 = (A^2 + 2 \mu^3 B C) + \mu (\cdots) + \mu^2 (\cdots)`. -/
 private theorem rotationSum_add_mu_mul_add_mu_sq_mul_pow_two {A B C ν : LevelThreeRing R}
     (hA : rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) A = A)
     (hB : rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) B = B)
@@ -614,7 +639,8 @@ private theorem rotationSum_add_mu_mul_add_mu_sq_mul_pow_two {A B C ν : LevelTh
   exact rotationSum_add_mu_mul_add_mu_sq_mul hζ (by simp [hA, hB, hC, hν, map_ofNat])
     (by simp [hA, hB, hC, hν, map_ofNat]) (by simp [hA, hB, hC, map_ofNat])
 
-/-- The rotation sum of a cube, whose `μ³`-part is `A³ + μ³ B³ + μ⁶ C³ + 6 μ³ A B C`. -/
+/-- The rotation sum of a cube, whose $`\mu^3`-part is
+$`A^3 + \mu^3 B^3 + \mu^6 C^3 + 6 \mu^3 A B C`. -/
 private theorem rotationSum_add_mu_mul_add_mu_sq_mul_pow_three {A B C ν : LevelThreeRing R}
     (hA : rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) A = A)
     (hB : rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ) B = B)
@@ -634,10 +660,11 @@ private theorem rotationSum_add_mu_mul_add_mu_sq_mul_pow_three {A B C ν : Level
 
 variable (h3 : IsUnit (3 : R))
 
-/-- Let `w = σ(μ)³ = ((μ + 2) / (μ - 1))³`. Since `w (μ³ - 1)³ = (μ + 2)³ (μ² + μ + 1)³` is
-`A + μ B + μ² C` with `A`, `B`, `C` polynomials in `μ³`, and the rotation fixes `μ³ - 1`, the
-rotation sums of `w`, `w²` and `w³`, multiplied by powers of `μ³ - 1`, are three times the
-`μ³`-parts of `A + μ B + μ² C` and of its square and cube. -/
+/-- Let $`w = \sigma(\mu)^3 = ((\mu + 2) / (\mu - 1))^3`. Since
+$`w (\mu^3 - 1)^3 = (\mu + 2)^3 (\mu^2 + \mu + 1)^3` is $`A + \mu B + \mu^2 C` with $`A`, $`B`,
+{name}`C` polynomials in $`\mu^3`, and the rotation fixes $`\mu^3 - 1`, the rotation sums of $`w`,
+$`w^2` and $`w^3`, multiplied by powers of $`\mu^3 - 1`, are three times the $`\mu^3`-parts of
+$`A + \mu B + \mu^2 C` and of its square and cube. -/
 private theorem rotationSum_addTwoDivSubOneAut_mu_pow_three_pow_mul :
     let m := mu R
     let A := (m ^ 3) ^ 3 + 87 * (m ^ 3) ^ 2 + 147 * m ^ 3 + 8
@@ -671,11 +698,11 @@ private theorem rotationSum_addTwoDivSubOneAut_mu_pow_three_pow_mul :
   · rw [← rotationSum_mul hζ (hDk 9), hw3, hwD,
       rotationSum_add_mu_mul_add_mu_sq_mul_pow_three hζ hA hB hC hν rfl]
 
-/-- **The power sums of the orbit of `μ³`.** With `w = σ(μ)³ = ((μ + 2) / (μ - 1))³`, the four
-points `μ³`, `w`, `τ w`, `τ² w` are the conjugates of `μ³`, the roots of
-`V (V + 8)³ - u (V - 1)³`, whose elementary symmetric functions are `u - 24`, `3 u + 192`,
-`3 u - 512` and `u`. Their first three power sums are `u - 24`, `u² - 54 u + 192` and
-`u³ - 81 u² + 1377 u - 1536`. -/
+/-- *The power sums of the orbit of $`\mu^3`.* With
+$`w = \sigma(\mu)^3 = ((\mu + 2) / (\mu - 1))^3`, the four points $`\mu^3`, $`w`, $`\tau w`,
+$`\tau^2 w` are the conjugates of $`\mu^3`, the roots of $`V (V + 8)^3 - u (V - 1)^3`, whose
+elementary symmetric functions are $`u - 24`, $`3 u + 192`, $`3 u - 512` and $`u`. Their first three
+power sums are $`u - 24`, $`u^2 - 54 u + 192` and $`u^3 - 81 u^2 + 1377 u - 1536`. -/
 private theorem rotationSum_addTwoDivSubOneAut_mu_pow_three_pow :
     rotationSum hζ (addTwoDivSubOneAut h3 (mu R) ^ 3) + mu R ^ 3 =
         algebraMap R[X] (LevelThreeRing R) (X - 24) ∧
@@ -699,9 +726,9 @@ private theorem rotationSum_addTwoDivSubOneAut_mu_pow_three_pow :
       (1377 * D ^ 6 - 81 * D ^ 3 * (R₀ + u * D ^ 3) + R₀ ^ 2 + R₀ * u * D ^ 3 + u ^ 2 * D ^ 6) *
         rel
 
-/-- The sum of a point of the level-three ring over the twelve substitutions `τ^a` and
-`τ^a σ τ^b` (`a, b ∈ {0, 1, 2}`) of the tetrahedral group, where `τ : μ ↦ ζ μ` and
-`σ : μ ↦ (μ + 2) / (μ - 1)`. -/
+/-- The sum of a point of the level-three ring over the twelve substitutions $`\tau^a` and
+$`\tau^a \sigma \tau^b` ($`a, b \in \{0, 1, 2\}`) of the tetrahedral group, where
+$`\tau : \mu \mapsto \zeta \mu` and $`\sigma : \mu \mapsto (\mu + 2) / (\mu - 1)`. -/
 private noncomputable def orbitSum : LevelThreeRing R →ₗ[R[X]] LevelThreeRing R :=
   rotationSum hζ + rotationSum hζ ∘ₗ (addTwoDivSubOneAut h3).toLinearMap ∘ₗ rotationSum hζ
 
@@ -710,8 +737,8 @@ private theorem orbitSum_apply (y : LevelThreeRing R) :
       rotationSum hζ y + rotationSum hζ (addTwoDivSubOneAut h3 (rotationSum hζ y)) :=
   rfl
 
-/-- The orbit sum of `μ^{3j}` is `3 (μ^{3j} + Σ (τ^b w)^j)` with `w = σ(μ)³`, three times the
-`j`-th power sum of the orbit of `μ³`. -/
+/-- The orbit sum of $`\mu^{3j}` is $`3 (\mu^{3j} + \Sigma (\tau^b w)^j)` with $`w = \sigma(\mu)^3`,
+three times the {lean}`j`-th power sum of the orbit of $`\mu^3`. -/
 private theorem orbitSum_mu_pow_three_pow (j : ℕ) :
     orbitSum hζ h3 ((mu R ^ 3) ^ j) =
       3 * (rotationSum hζ ((addTwoDivSubOneAut h3 (mu R) ^ 3) ^ j) + (mu R ^ 3) ^ j) := by
@@ -724,8 +751,8 @@ private theorem orbitSum_mu_pow_three_pow (j : ℕ) :
   simp only [orbitSum_apply, hT, map_mul, map_ofNat, map_pow, h3mul]
   ring
 
-/-- The orbit sum of every basis vector `μ ^ k`, `k < 12`, lies in `R[u]`: it vanishes unless
-`3 ∣ k`, and for `k = 3 j` it is three times the `j`-th power sum of the orbit of `μ³`. -/
+/-- The orbit sum of every basis vector $`\mu^k`, $`k < 12`, lies in $`R[u]`: it vanishes unless
+$`3 \mid k`, and for $`k = 3 j` it is three times the $`j`-th power sum of the orbit of $`\mu^3`. -/
 private theorem orbitSum_mu_pow_mem {k : ℕ} (hk : k < 12) :
     orbitSum hζ h3 (mu R ^ k) ∈ (1 : Submodule R[X] (LevelThreeRing R)) := by
   set τ := rotationAut ζ (pow_three_eq_one_of_sq_add_add_one_eq_zero hζ)
@@ -761,11 +788,11 @@ private theorem orbitSum_mu_pow_mem {k : ℕ} (hk : k < 12) :
 
 end invariants
 
-/-- **The invariants of the tetrahedral group.** Let `ζ` be a root of `T² + T + 1` in `R`, and
-suppose that `3` is invertible in `R`. A point of the level-three ring fixed by the rotation
-`μ ↦ ζ μ` and the involution `μ ↦ (μ + 2) / (μ - 1)` lies in `R[u]`. Thus the `u`-line, which is
-the `j`-line since `j = 27 u`, is the quotient of the level-three line by the tetrahedral group.
-No hypothesis on `2` is needed. -/
+/-- *The invariants of the tetrahedral group.* Let {lean}`ζ` be a root of $`T^2 + T + 1` in
+{lean}`R`, and suppose that $`3` is invertible in {lean}`R`. A point of the level-three ring fixed
+by the rotation $`\mu \mapsto \zeta \mu` and the involution $`\mu \mapsto (\mu + 2) / (\mu - 1)`
+lies in $`R[u]`. Thus the $`u`-line, which is the $`j`-line since $`j = 27 u`, is the quotient of
+the level-three line by the tetrahedral group. No hypothesis on $`2` is needed. -/
 theorem isInvariant_tetrahedralGroup {ζ : R} (hζ : ζ ^ 2 + ζ + 1 = 0) (h3 : IsUnit (3 : R)) :
     Algebra.IsInvariant R[X] (LevelThreeRing R) (tetrahedralGroup ζ hζ h3) := by
   refine ⟨fun a ha => ?_⟩

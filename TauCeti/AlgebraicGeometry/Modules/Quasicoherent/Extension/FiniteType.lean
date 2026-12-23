@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Extension.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Extension of finite-type quasi-coherent modules
 
@@ -19,9 +21,10 @@ original inclusion.
 These extensions provide the finite-type input to extension of coherent modules.
 
 The construction uses affine finite-type approximation on compact overlaps and the kernel
-construction of `Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent`. Shrinking the module
-one affine open at a time preserves its restriction on the region already treated; a finite
-affine cover then gives finite type everywhere.
+construction of
+{name (full := AlgebraicGeometry.Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent)}`Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent`.
+Shrinking the module one affine open at a time preserves its restriction on the region already
+treated; a finite affine cover then gives finite type everywhere.
 
 ## References
 

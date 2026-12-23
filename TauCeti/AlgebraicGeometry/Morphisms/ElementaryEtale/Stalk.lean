@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.ElementaryEtale.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Finite.Stalk
 public import TauCeti.AlgebraicGeometry.Morphisms.StalkMap
 
+set_option doc.verso true
+
 /-!
 # Finite local models of quasi-finite points
 
@@ -18,10 +20,10 @@ chosen stalks are both finite. Étaleness at the original point is equivalent to
 étaleness at the new point. Thus the new stalk map is a finite local homomorphism
 to which local algebra can be applied, without changing the étaleness problem.
 
-Finiteness of the morphism alone would not suffice: localization of a finite
-algebra at a prime need not remain finite over the local base. The elementary
-étale construction gives a singleton fibre, which is precisely the extra input
-to `Scheme.Hom.finite_stalkMap_of_unique_preimage`.
+Finiteness of the morphism alone would not suffice: localization of a finite algebra at a prime need
+not remain finite over the local base. The elementary étale construction gives a singleton fibre,
+which is precisely the extra input to
+{name (full := AlgebraicGeometry.Scheme.Hom.finite_stalkMap_of_unique_preimage)}`Scheme.Hom.finite_stalkMap_of_unique_preimage`.
 
 Normality, regularity, dimension, and codimension-one unramifiedness can be
 transported separately using the étale stalk and étale square APIs. None is

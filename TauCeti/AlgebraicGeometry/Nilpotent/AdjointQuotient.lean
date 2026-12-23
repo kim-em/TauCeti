@@ -9,15 +9,18 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.NilpotentCone
 public import TauCeti.Algebra.AlgebraicGroup.Tangent.Scheme
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint quotient and its scheme-theoretic zero fibre
 
 The invariant polynomial ring defines the adjoint quotient of the Lie algebra scheme from
-`TauCeti.Algebra.AlgebraicGroup.Tangent.Scheme`. Its fibre over the origin is the spectrum of the
-quotient by `nilpotentConeIdeal`, with its full, possibly nonreduced, scheme structure. The pullback
-theorem identifies this presentation with the scheme-theoretic zero fibre, without characteristic
-or reductivity assumptions.
+{module}`TauCeti.Algebra.AlgebraicGroup.Tangent.Scheme`. Its fibre over the origin is the spectrum
+of the quotient by {forward_lean (ns := TauCeti)}`nilpotentConeIdeal`, with its full, possibly
+nonreduced, scheme structure. The pullback theorem identifies this presentation with the
+scheme-theoretic zero fibre, without characteristic or reductivity assumptions.
 -/
 
 public section

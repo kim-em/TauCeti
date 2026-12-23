@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.NormalCrossings.Strict
 import TauCeti.Topology.KrullDimension.Basic
 
+set_option doc.verso true
+
 /-!
 # Strata of maximal codimension in a strict normal crossings divisor
 

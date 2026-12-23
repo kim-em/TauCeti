@@ -9,42 +9,54 @@ public import TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.SymmetricAlgebra.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.GradedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the graded symmetric algebra
 
-For a quasicoherent sheaf `F` on a scheme `X` and a graded quasicoherent algebra `A = ⨁ₙ Aₙ`,
-a morphism of quasicoherent sheaves `φ : F ⟶ A₁` extends uniquely to a morphism of graded
-quasicoherent algebras `Sym F ⟶ A`. In other words, the graded symmetric algebra functor is left
-adjoint to the degree-one functor:
+For a quasicoherent sheaf $`F` on a scheme $`X` and a graded quasicoherent algebra
+$`A = \bigoplus_n A_n`, a morphism of quasicoherent sheaves $`\varphi : F \longrightarrow A_1`
+extends uniquely to a morphism of graded quasicoherent algebras
+$`\operatorname{Sym} F \longrightarrow A`. In other words, the graded symmetric algebra functor is
+left adjoint to the degree-one functor:
 
-`gradedSymmetricAlgebraAdjunction X : gradedSymmetricAlgebra X ⊣ degreeOne`.
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`(gradedSymmetricAlgebraAdjunction X : gradedSymmetricAlgebra X ⊣ GradedQuasicoherentAlgebra.degreeOne)`.
 
-Its counit `Sym A₁ ⟶ A` extends the identity of `A₁`
-(`gradedSymmetricAlgebraAdjunction_counit_app`). Its unit is the identification `F ≅ Sym¹ F`
-(`gradedSymmetricAlgebraAdjunction_unit`), an isomorphism, matching the fact that
-`gradedSymmetricAlgebra X` is fully faithful: it identifies quasicoherent sheaves with its
-essential image, the graded quasicoherent algebras freely generated in degree one. Under graded
-relative `Spec` these are the coordinate algebras of the linear schemes `Spec_X Sym F` over `X`.
+Its counit $`\operatorname{Sym} A_1 \longrightarrow A` extends the identity of $`A_1`
+({forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraAdjunction_counit_app)}`gradedSymmetricAlgebraAdjunction_counit_app`).
+Its unit is the identification $`F \cong \operatorname{Sym}^1 F`
+({forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraAdjunction_unit)}`gradedSymmetricAlgebraAdjunction_unit`),
+an isomorphism, matching the fact that
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`gradedSymmetricAlgebra X` is fully faithful: it
+identifies quasicoherent sheaves with its essential image, the graded quasicoherent algebras freely
+generated in degree one. Under graded relative $`\operatorname{Spec}` these are the coordinate
+algebras of the linear schemes $`\operatorname{Spec}_X \operatorname{Sym} F` over $`X`.
 
-The extension `Symⁿ F ⟶ Aₙ` is built over each open `U` from the universal property of the
-symmetric algebra of the `Γ(X, U)`-module `Γ(F, U)`, with values in the graded ring
-`⨁ n, Γ(Aₙ, U)` of sections of `A`, and then sheafified
-(`TauCeti.SheafOfModules.symmetricPowerLift`); its compatibility with the unit and
-the multiplication is checked on sections and transported along the monoidal sheafification
-adjunction. Uniqueness holds because `Sym F` is generated in degree one
-(`gradedSymmetricAlgebra_hom_ext`).
+The extension $`\operatorname{Sym}^n F \longrightarrow A_n` is built over each open $`U` from the
+universal property of the symmetric algebra of the $`\Gamma(X, U)`-module $`\Gamma(F, U)`, with
+values in the graded ring $`\bigoplus n, \Gamma(A_n, U)` of sections of $`A`, and then sheafified
+({name}`TauCeti.SheafOfModules.symmetricPowerLift`); its compatibility with the unit and the
+multiplication is checked on sections and transported along the monoidal sheafification adjunction.
+Uniqueness holds because $`\operatorname{Sym} F` is generated in degree one
+({name (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_hom_ext)}`gradedSymmetricAlgebra_hom_ext`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraLift`: the morphism `Sym F ⟶ A` of graded
-  quasicoherent algebras extending `φ : F ⟶ A₁`, characterized by
-  `gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift`, and natural on both
-  sides (`gradedSymmetricAlgebraLift_comp`, `gradedSymmetricAlgebra_map_comp_lift`);
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraAdjunction`: the adjunction
-  `gradedSymmetricAlgebra X ⊣ degreeOne`, whose unit is the identification `F ≅ Sym¹ F`
-  (`gradedSymmetricAlgebraAdjunction_unit`) and whose counit `Sym A₁ ⟶ A` extends the identity
-  of `A₁` (`gradedSymmetricAlgebraAdjunction_counit_app`).
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraLift`: the morphism
+  $`\operatorname{Sym} F \longrightarrow A` of graded quasicoherent algebras extending
+  $`\varphi : F \longrightarrow A_1`, characterized by
+  {forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift)}`gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift`,
+  and natural on both sides
+  ({forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraLift_comp)}`gradedSymmetricAlgebraLift_comp`,
+  {forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_map_comp_lift)}`gradedSymmetricAlgebra_map_comp_lift`);
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraAdjunction`: the adjunction
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`gradedSymmetricAlgebra X ⊣ GradedQuasicoherentAlgebra.degreeOne`,
+  whose unit is the identification $`F \cong \operatorname{Sym}^1 F`
+  ({forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraAdjunction_unit)}`gradedSymmetricAlgebraAdjunction_unit`)
+  and whose counit $`\operatorname{Sym} A_1 \longrightarrow A` extends the identity of $`A_1`
+  ({forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraAdjunction_counit_app)}`gradedSymmetricAlgebraAdjunction_counit_app`).
 
 ## References
 
@@ -69,8 +81,9 @@ section Sections
 
 variable {X : Scheme.{u}} {F : X.Modules} {A : CommMon (GradedObject ℕ X.Modules)}
 
-/-- Over an open `U`, the algebra map `Sym Γ(F, U) → ⨁ n, Γ(Aₙ, U)` extending the sections
-`Γ(F, U) → Γ(A₁, U)` of `φ` into degree one. -/
+/-- Over an open {lean}`U`, the algebra map
+$`\operatorname{Sym} \Gamma(F, U) \to \bigoplus n, \Gamma(A_n, U)` extending the sections
+$`\Gamma(F, U) \to \Gamma(A_1, U)` of {lean}`φ` into degree one. -/
 private def sectionsLift (φ : F ⟶ A.X 1) (U : X.Opens) :
     SymmetricAlgebra Γ(X, U) (PresheafOfModulesOfCommRing.obj (R := X.presheaf) F.val (op U))
       →ₐ[Γ(X, U)] ⨁ n, Γ(A.X n, U) :=
@@ -83,7 +96,8 @@ private lemma sectionsLift_ι (φ : F ⟶ A.X 1) (U : X.Opens)
       DirectSum.of (fun n ↦ Γ(A.X n, U)) 1 (φ.app U m) :=
   SymmetricAlgebra.lift_ι_apply _ m
 
-/-- The degree-`n` part `Symⁿ Γ(F, U) → Γ(Aₙ, U)` of the extension on sections. -/
+/-- The degree-{lean}`n` part $`\operatorname{Sym}^n \Gamma(F, U) \to \Gamma(A_n, U)` of the
+extension on sections. -/
 private def presheafLiftApp (φ : F ⟶ A.X 1) (n : ℕ) (U : X.Opens) :
     (PresheafOfModulesOfCommRing.obj (R := X.presheaf) F.val (op U)).symmetricPower n ⟶
       (Scheme.Modules.sectionsFunctor U).obj (A.X n) :=
@@ -115,8 +129,9 @@ private lemma sectionsLift_restrict (φ : F ⟶ A.X 1) {U V : X.Opens} (f : V �
     erw [sectionsLift_ι, sectionsLift_ι, restrictGradedSections_of]
     exact congrArg _ (PresheafOfModules.naturality_apply φ.val f.op m)
 
-/-- The degree-`n` part of the extension, as a morphism of presheaves of modules
-`Symⁿ F.val ⟶ Aₙ.val` out of the presheaf symmetric power. -/
+/-- The degree-{lean}`n` part of the extension, as a morphism of presheaves of modules
+$`\operatorname{Sym}^n F \longrightarrow A_n` of underlying presheaves out of the presheaf symmetric
+power. -/
 private def presheafLift (φ : F ⟶ A.X 1) (n : ℕ) :
     (PresheafOfModulesOfCommRing.symmetricPower (R := X.presheaf) n).obj F.val ⟶ (A.X n).val :=
   PresheafOfModulesOfCommRing.homMk (fun U ↦ presheafLiftApp φ n U.unop)
@@ -136,18 +151,19 @@ private lemma presheafLift_app_apply (φ : F ⟶ A.X 1) (n : ℕ) (U : X.Opens�
   (rfl)
 
 variable (X) in
-/-- The inclusion of `𝒪_X`-modules into presheaves of modules over the commutative structure
-presheaf, the form in which its lax monoidal structure is used here. -/
+/-- The inclusion of $`\mathcal{O}_X`-modules into presheaves of modules over the commutative
+structure presheaf, the form in which its lax monoidal structure is used here. -/
 private abbrev forgetPresheaf : X.Modules ⥤ PresheafOfModulesOfCommRing.{u} X.presheaf :=
   SheafOfModules.forget _
 
 private instance : (forgetPresheaf X).LaxMonoidal :=
   TauCeti.SheafOfModules.forgetLaxMonoidal X.sheaf
 
-/-- On a pure tensor `x ⊗ₜ y` of sections over `U`, the tensor product of the degree-`i` and
-degree-`j` parts of the extension, followed by the multiplication of `A`, is the multiplication of
-`A` applied to the tensor product of the homogeneous components of the images of `x` and `y`
-(their product in the graded ring of sections, by `sections_gMul_def`). -/
+/-- On a pure tensor $`x \otimes y` of sections over {lean}`U`, the tensor product of the
+degree-{lean}`i` and degree-{lean}`j` parts of the extension, followed by the multiplication of
+{lean}`A`, is the multiplication of {lean}`A` applied to the tensor product of the homogeneous
+components of the images of {lean}`x` and {lean}`y` (their product in the graded ring of sections,
+by {name}`sections_gMul_def`). -/
 private lemma presheafLift_tensorHom_comp_mul_app_tmul (φ : F ⟶ A.X 1) (i j : ℕ)
     (U : X.Opensᵒᵖ)
     (x : (PresheafOfModulesOfCommRing.obj (R := X.presheaf) F.val U).symmetricPower i)
@@ -199,7 +215,8 @@ private lemma presheafLift_one (φ : F ⟶ A.X 1) :
     Scheme.Modules.sectionsFunctor_ε]
   exact Scheme.Modules.Hom.app_apply A.toMon.one U.unop _
 
-/-- In degree one, the extension restricts to `φ` along `Sym¹ F.val ≅ F.val`. -/
+/-- In degree one, the extension restricts to {lean}`φ` along the identification
+$`\operatorname{Sym}^1 F \cong F` of underlying presheaves. -/
 private lemma presheafLift_degreeOne (φ : F ⟶ A.X 1) :
     (PresheafOfModulesOfCommRing.symmetricPowerOneIso X.presheaf).inv.app F.val ≫
         presheafLift φ 1 = φ.val := by
@@ -216,17 +233,20 @@ private lemma presheafLift_degreeOne (φ : F ⟶ A.X 1) :
   exact Scheme.Modules.Hom.app_apply φ U.unop m
 
 variable (F) in
-/-- The symmetric power `Symⁿ F`, typed as an `𝒪_X`-module so that the monoidal structure of
-`X.Modules` applies to it. -/
+/-- The symmetric power $`\operatorname{Sym}^n F`, typed as an $`\mathcal{O}_X`-module so that the
+monoidal structure of {lean}`X.Modules` applies to it. -/
 private abbrev symPow (n : ℕ) : X.Modules :=
   (SheafOfModules.symmetricPower X.sheaf n).obj F
 
 variable (F) in
-/-- The multiplication `Symⁱ F ⊗ Symʲ F ⟶ Symⁱ⁺ʲ F`, typed in `X.Modules`. -/
+/-- The multiplication
+$`\operatorname{Sym}^i F \otimes \operatorname{Sym}^j F \longrightarrow \operatorname{Sym}^{i+j} F`,
+typed in {lean}`X.Modules`. -/
 private abbrev symPowMul (i j : ℕ) : symPow F i ⊗ symPow F j ⟶ symPow F (i + j) :=
   SheafOfModules.symmetricPowerMul F i j
 
-/-- The degree-`n` component `Symⁿ F ⟶ Aₙ` of the extension of `φ`. -/
+/-- The degree-{lean}`n` component $`\operatorname{Sym}^n F \longrightarrow A_n` of the extension of
+{lean}`φ`. -/
 private def liftDegree (φ : F ⟶ A.X 1) (n : ℕ) : symPow F n ⟶ A.X n :=
   TauCeti.SheafOfModules.symmetricPowerLift (R := X.sheaf) (presheafLift φ n)
 
@@ -242,9 +262,10 @@ private lemma liftDegree_one (φ : F ⟶ A.X 1) :
   TauCeti.SheafOfModules.symmetricPowerZeroIso_inv_app_comp_symmetricPowerLift (R := X.sheaf)
     (presheafLift_one φ)
 
-/-- In degree one, the extension of `φ` restricts to `φ` along `F ≅ Sym¹ F`. It is stated for `φ`
-followed by an identification `h` of its target with `A₁`, the form in which
-`gradedSymmetricAlgebraLift` uses it. -/
+/-- In degree one, the extension of {lean}`φ` restricts to {lean}`φ` along
+$`F \cong \operatorname{Sym}^1 F`. It is stated for {lean}`φ` followed by an identification
+{lean}`h` of its target with $`A_1`, the form in which {forward}`gradedSymmetricAlgebraLift` uses
+it. -/
 private lemma liftDegree_degreeOne {M : X.Modules} (φ : F ⟶ M) (h : M = A.X 1) :
     ((SheafOfModules.symmetricPowerOneIso X.sheaf).inv.app F : F ⟶ symPow F 1) ≫
       liftDegree (φ ≫ eqToHom h) 1 ≫ eqToHom h.symm = φ := by
@@ -261,9 +282,10 @@ end Sections
 
 variable {X : Scheme.{u}}
 
-/-- The morphism of graded quasicoherent algebras `Sym F ⟶ A` extending a morphism
-`φ : F ⟶ A₁` of quasicoherent sheaves into the degree-one component of `A`
-(`gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift`). -/
+/-- The morphism of graded quasicoherent algebras $`\operatorname{Sym} F \longrightarrow A`
+extending a morphism $`\varphi : F \longrightarrow A_1` of quasicoherent sheaves into the degree-one
+component of {lean}`A`
+({forward}`gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift`). -/
 def gradedSymmetricAlgebraLift {F : QuasicoherentSheaf X} {A : GradedQuasicoherentAlgebra X}
     (φ : F ⟶ degreeOne.obj A) : (gradedSymmetricAlgebra X).obj F ⟶ A :=
   homMkOfEq (funext (gradedSymmetricAlgebra_obj_obj_X F)) rfl (one_gradedSymmetricAlgebra F)
@@ -274,8 +296,8 @@ def gradedSymmetricAlgebraLift {F : QuasicoherentSheaf X} {A : GradedQuasicohere
     (liftDegree (A := A.obj) (φ.hom ≫ eqToHom (degree_obj_obj A 1)))
     (liftDegree_one _) (liftDegree_mul _)
 
-/-- The degree-`n` component of `gradedSymmetricAlgebraLift φ` is `liftDegree`, up to the
-identification `gradedSymmetricAlgebra_obj_obj_X`. -/
+/-- The degree-{lean}`n` component of {lean}`gradedSymmetricAlgebraLift φ` is {name}`liftDegree`, up
+to the identification {name}`gradedSymmetricAlgebra_obj_obj_X`. -/
 private lemma gradedSymmetricAlgebraLift_hom_hom_hom {F : QuasicoherentSheaf X}
     {A : GradedQuasicoherentAlgebra X} (φ : F ⟶ degreeOne.obj A) (n : ℕ) :
     (gradedSymmetricAlgebraLift φ).hom.hom.hom n =
@@ -283,9 +305,9 @@ private lemma gradedSymmetricAlgebraLift_hom_hom_hom {F : QuasicoherentSheaf X}
         liftDegree (A := A.obj) (φ.hom ≫ eqToHom (degree_obj_obj A 1)) n ≫ eqToHom rfl :=
   homMkOfEq_hom_hom_hom _ _ _ _ _ _ _ _ _ n
 
-/-- The degree-`n` component of `gradedSymmetricAlgebraLift φ`, as a morphism of quasicoherent
-sheaves, is `liftDegree`, up to the identifications `degree_obj_gradedSymmetricAlgebra_obj` and
-`degree_obj_obj`. -/
+/-- The degree-{lean}`n` component of {lean}`gradedSymmetricAlgebraLift φ`, as a morphism of
+quasicoherent sheaves, is {name}`liftDegree`, up to the identifications
+{name}`degree_obj_gradedSymmetricAlgebra_obj` and {name}`degree_obj_obj`. -/
 private lemma degree_map_gradedSymmetricAlgebraLift_hom {F : QuasicoherentSheaf X}
     {A : GradedQuasicoherentAlgebra X} (φ : F ⟶ degreeOne.obj A) (n : ℕ) :
     ((degree n).map (gradedSymmetricAlgebraLift φ)).hom =
@@ -300,8 +322,8 @@ private lemma degree_map_gradedSymmetricAlgebraLift_hom {F : QuasicoherentSheaf 
     ((eqToHom_comp_heq _ _).trans (comp_eqToHom_heq _ _)))).trans
       ((eqToHom_comp_heq _ _).trans (comp_eqToHom_heq _ _)).symm)
 
-/-- The degree-one component of `gradedSymmetricAlgebraLift φ` is `φ`, through the
-identification `F ≅ Sym¹ F`. -/
+/-- The degree-one component of {lean}`gradedSymmetricAlgebraLift φ` is {lean}`φ`, through the
+identification $`F \cong \operatorname{Sym}^1 F`. -/
 @[reassoc (attr := simp)]
 theorem gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift
     {F : QuasicoherentSheaf X} {A : GradedQuasicoherentAlgebra X} (φ : F ⟶ degreeOne.obj A) :
@@ -315,8 +337,9 @@ theorem gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift
 
 variable (X) in
 /-- The graded symmetric algebra functor is left adjoint to the degree-one functor: morphisms of
-graded quasicoherent algebras `Sym F ⟶ A` correspond to morphisms of quasicoherent sheaves
-`F ⟶ A₁`, by restriction to degree one along `F ≅ Sym¹ F` and by `gradedSymmetricAlgebraLift`. -/
+graded quasicoherent algebras $`\operatorname{Sym} F \longrightarrow A` correspond to morphisms of
+quasicoherent sheaves $`F \longrightarrow A_1`, by restriction to degree one along
+$`F \cong \operatorname{Sym}^1 F` and by {name}`gradedSymmetricAlgebraLift`. -/
 def gradedSymmetricAlgebraAdjunction :
     gradedSymmetricAlgebra X ⊣ (degreeOne : GradedQuasicoherentAlgebra X ⥤ QuasicoherentSheaf X) :=
   Adjunction.mkOfHomEquiv
@@ -337,8 +360,8 @@ def gradedSymmetricAlgebraAdjunction :
       homEquiv_naturality_right f g := by
         simp only [Equiv.coe_fn_mk, Functor.map_comp, Category.assoc] }
 
-/-- The bijection of `gradedSymmetricAlgebraAdjunction` restricts a morphism `Sym F ⟶ A` to
-degree one. -/
+/-- The bijection of {name}`gradedSymmetricAlgebraAdjunction` restricts a morphism
+$`\operatorname{Sym} F \longrightarrow A` to degree one. -/
 @[simp]
 theorem gradedSymmetricAlgebraAdjunction_homEquiv_apply {F : QuasicoherentSheaf X}
     {A : GradedQuasicoherentAlgebra X} (f : (gradedSymmetricAlgebra X).obj F ⟶ A) :
@@ -346,7 +369,8 @@ theorem gradedSymmetricAlgebraAdjunction_homEquiv_apply {F : QuasicoherentSheaf 
       (gradedSymmetricAlgebraDegreeOneIso X).inv.app F ≫ degreeOne.map f := by
   simp only [gradedSymmetricAlgebraAdjunction, Adjunction.mkOfHomEquiv_homEquiv, Equiv.coe_fn_mk]
 
-/-- The inverse bijection of `gradedSymmetricAlgebraAdjunction` is `gradedSymmetricAlgebraLift`. -/
+/-- The inverse bijection of {name}`gradedSymmetricAlgebraAdjunction` is
+{name}`gradedSymmetricAlgebraLift`. -/
 @[simp]
 theorem gradedSymmetricAlgebraAdjunction_homEquiv_symm_apply {F : QuasicoherentSheaf X}
     {A : GradedQuasicoherentAlgebra X} (φ : F ⟶ degreeOne.obj A) :
@@ -354,8 +378,8 @@ theorem gradedSymmetricAlgebraAdjunction_homEquiv_symm_apply {F : QuasicoherentS
   simp only [gradedSymmetricAlgebraAdjunction, Adjunction.mkOfHomEquiv_homEquiv,
     Equiv.coe_fn_symm_mk]
 
-/-- Postcomposing `gradedSymmetricAlgebraLift φ` with a morphism `f` of graded quasicoherent
-algebras extends `φ` followed by the degree-one component of `f`. -/
+/-- Postcomposing {lean}`gradedSymmetricAlgebraLift φ` with a morphism {lean}`f` of graded
+quasicoherent algebras extends {lean}`φ` followed by the degree-one component of {lean}`f`. -/
 @[simp, reassoc]
 theorem gradedSymmetricAlgebraLift_comp {F : QuasicoherentSheaf X}
     {A B : GradedQuasicoherentAlgebra X} (φ : F ⟶ degreeOne.obj A) (f : A ⟶ B) :
@@ -364,8 +388,9 @@ theorem gradedSymmetricAlgebraLift_comp {F : QuasicoherentSheaf X}
     ← gradedSymmetricAlgebraAdjunction_homEquiv_symm_apply,
     Adjunction.homEquiv_naturality_right_symm]
 
-/-- Precomposing `gradedSymmetricAlgebraLift φ` with the map `Sym F' ⟶ Sym F` induced by a
-morphism `g : F' ⟶ F` extends `g ≫ φ`. -/
+/-- Precomposing {lean}`gradedSymmetricAlgebraLift φ` with the map
+$`\operatorname{Sym} F' \longrightarrow \operatorname{Sym} F` induced by a morphism
+$`g : F' \longrightarrow F` extends $`g \gg \varphi`. -/
 @[simp, reassoc]
 theorem gradedSymmetricAlgebra_map_comp_lift {F' F : QuasicoherentSheaf X}
     {A : GradedQuasicoherentAlgebra X} (g : F' ⟶ F) (φ : F ⟶ degreeOne.obj A) :
@@ -376,7 +401,8 @@ theorem gradedSymmetricAlgebra_map_comp_lift {F' F : QuasicoherentSheaf X}
     Adjunction.homEquiv_naturality_left_symm]
 
 variable (X) in
-/-- The unit of `gradedSymmetricAlgebraAdjunction` is the identification `F ≅ Sym¹ F`. -/
+/-- The unit of {name}`gradedSymmetricAlgebraAdjunction` is the identification
+$`F \cong \operatorname{Sym}^1 F`. -/
 theorem gradedSymmetricAlgebraAdjunction_unit :
     (gradedSymmetricAlgebraAdjunction X).unit = (gradedSymmetricAlgebraDegreeOneIso X).inv := by
   ext F : 2
@@ -384,8 +410,9 @@ theorem gradedSymmetricAlgebraAdjunction_unit :
     CategoryTheory.Functor.map_id]
   exact Category.comp_id _
 
-/-- The counit of `gradedSymmetricAlgebraAdjunction` at `A` is the morphism `Sym A₁ ⟶ A`
-extending the identity of the degree-one component `A₁`. -/
+/-- The counit of {name}`gradedSymmetricAlgebraAdjunction` at {lean}`A` is the morphism
+$`\operatorname{Sym} A_1 \longrightarrow A` extending the identity of the degree-one component
+$`A_1`. -/
 @[simp]
 theorem gradedSymmetricAlgebraAdjunction_counit_app (A : GradedQuasicoherentAlgebra X) :
     (gradedSymmetricAlgebraAdjunction X).counit.app A =

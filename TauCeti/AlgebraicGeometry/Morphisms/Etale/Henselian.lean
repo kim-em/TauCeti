@@ -9,22 +9,26 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.RingTheory.Henselian
 import TauCeti.RingTheory.Henselian.Etale
 import TauCeti.RingTheory.Henselian.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting morphisms from henselian local rings along étale morphisms
 
-A morphism `Spec A ⟶ X` from the spectrum of a local ring `A` is a point `x` of `X` with a local
-homomorphism `𝒪_{X,x} → A`. When `A` is henselian, such a morphism lifts along every étale
-morphism `f : U ⟶ X` which has a point `u` over `x` with `κ(x) ≅ κ(u)`.
+A morphism $`\operatorname{Spec} A \longrightarrow X` from the spectrum of a local ring $`A` is a
+point $`x` of $`X` with a local homomorphism $`\mathcal{O}_{X,x} \to A`. When $`A` is henselian,
+such a morphism lifts along every étale morphism $`f : U \longrightarrow X` which has a point $`u`
+over $`x` with $`\kappa(x) \cong \kappa(u)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_lift_of_isIso_residueFieldMap`: morphisms from the
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_lift_of_isIso_residueFieldMap`: morphisms from the
   spectrum of a henselian local ring lift along étale morphisms through a point with unchanged
   residue field.
-* `CommRingCat.existsUnique_lift_localClosedPoint`: unique sections through a given
+* {forward}`CommRingCat.existsUnique_lift_localClosedPoint`: unique sections through a given
   residue-field point of an étale morphism over a henselian local ring.
-* `CommRingCat.existsUnique_lift_localClosedPoint_comp`: unique lifts of a morphism from a
+* {forward}`CommRingCat.existsUnique_lift_localClosedPoint_comp`: unique lifts of a morphism from a
   henselian local spectrum through an étale morphism at a given residue-field point.
 
 ## References
@@ -42,10 +46,11 @@ namespace AlgebraicGeometry
 
 variable {X U : Scheme.{u}}
 
-/-- Morphisms from the spectrum of a henselian local ring lift along étale morphisms through a
-point with unchanged residue field: if `f : U ⟶ X` is étale, `κ(f u) ≅ κ(u)`, and `A` is a
-henselian local ring with a local homomorphism `φ : 𝒪_{X, f u} → A`, then the morphism
-`Spec A ⟶ X` given by `φ` factors through `f`. -/
+/-- Morphisms from the spectrum of a henselian local ring lift along étale morphisms through a point
+with unchanged residue field: if $`f : U \longrightarrow X` is étale,
+$`\kappa(f u) \cong \kappa(u)`, and {lean}`A` is a henselian local ring with a local homomorphism
+$`\varphi : \mathcal{O}_{X, f u} \to A`, then the morphism
+$`\operatorname{Spec} A \longrightarrow X` given by {lean}`φ` factors through {lean}`f`. -/
 theorem Scheme.Hom.exists_lift_of_isIso_residueFieldMap (f : U ⟶ X) [Etale f] (u : U)
     [IsIso (f.residueFieldMap u)] {A : Type u} [CommRing A] [HenselianLocalRing A]
     (φ : X.presheaf.stalk (f u) ⟶ CommRingCat.of A) [IsLocalHom φ.hom] :
@@ -197,9 +202,10 @@ theorem existsUnique_lift_localClosedPoint (R : CommRingCat.{u}) [HenselianLocal
     rw [← cancel_mono j, Category.assoc, ht', hs', ht₂]
   rw [← ht', hg_unique t' ⟨ht'₁, ht'₂⟩]
 
-/-- A morphism `j : Spec R ⟶ Y` from a henselian local spectrum lifts uniquely through an étale
-`u : V ⟶ Y` along any point `t` of `V` over `localClosedPoint R ≫ j`: base change `u` along `j`
-and take the section through the induced residue-field point. -/
+/-- A morphism {lean}`j : Spec R ⟶ Y` from a henselian local spectrum lifts uniquely through an
+étale $`u : V \longrightarrow Y` along any point {lean}`t` of {lean}`V` over
+{lean}`localClosedPoint R ≫ j`: base change {lean}`u` along {lean}`j` and take the section through
+the induced residue-field point. -/
 theorem existsUnique_lift_localClosedPoint_comp (R : CommRingCat.{u}) [HenselianLocalRing R]
     {Y V : Scheme.{u}} (j : Spec R ⟶ Y) (u : V ⟶ Y) [Etale u]
     (t : Spec (.of (ResidueField R)) ⟶ V) (ht : t ≫ u = localClosedPoint R ≫ j) :

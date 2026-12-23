@@ -9,11 +9,13 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
 public import Mathlib.RingTheory.Unramified.Basic
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Relative differentials over a formally unramified base extension
 
-For a scheme over `S` regarded as a scheme over `R` through a formally unramified
-ring map `R → S`, the comparison `Ω_{X/R} ⟶ Ω_{X/S}` is an isomorphism.
+For a scheme over $`S` regarded as a scheme over $`R` through a formally unramified
+ring map $`R \to S`, the comparison $`\Omega_{X/R} \longrightarrow \Omega_{X/S}` is an isomorphism.
 -/
 
 public section
@@ -75,8 +77,8 @@ private lemma d_app_eq_zero_of_formallyUnramified {M : X.Modules} (D : M.Derivat
   have hcomp : D₁ s = (D.app U).d ((X.baseRingToStructurePresheaf S).app U s) := rfl
   rwa [hcomp, PresheafOfModulesOfCommRing.Derivation'.app_apply] at hz
 
-/-- Derivations over `R` on a scheme over `S` automatically vanish on `S`
-when `S` is formally unramified over `R`. -/
+/-- Derivations over {lean}`R` on a scheme over {lean}`S` automatically vanish on {lean}`S`
+when {lean}`S` is formally unramified over {lean}`R`. -/
 def extendScalarsOfFormallyUnramified {M : X.Modules} (D : M.Derivation R) : M.Derivation S where
   d := D.d
   d_mul := D.d_mul

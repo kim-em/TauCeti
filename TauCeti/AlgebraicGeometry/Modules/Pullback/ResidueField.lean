@@ -12,32 +12,45 @@ public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Stalk
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
 import TauCeti.CategoryTheory.Thin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre of a quasi-coherent module at a point
 
-For a point `x` of a scheme `X`, write `ι : Spec κ(x) ⟶ X` for the canonical morphism
-`Scheme.fromSpecResidueField`. For a quasi-coherent `𝒪_X`-module `M`, the global sections of the
-pullback `ι^* M` are the fibre `κ(x) ⊗_{𝒪_{X,x}} M_x` of `M` at `x`, as `κ(x)`-vector spaces
-(`Scheme.Modules.residueFieldPullbackSectionsEquiv`). Under this identification, the value
-`c ⊗ m_x` of the germ of a local section `m` of `M` near `x` is `c` times the pullback of `m`
-(`Scheme.Modules.residueFieldPullbackSectionsEquiv_tmul_germ`).
+For a point $`x` of a scheme $`X`, write $`\iota : \operatorname{Spec} \kappa(x) \longrightarrow X`
+for the canonical morphism
+{name (full := AlgebraicGeometry.Scheme.fromSpecResidueField)}`Scheme.fromSpecResidueField`. For a
+quasi-coherent $`\mathcal{O}_X`-module $`M`, the global sections of the pullback $`\iota^* M` are
+the fibre $`\kappa(x) \otimes_{\mathcal{O}_{X,x}} M_x` of $`M` at $`x`, as $`\kappa(x)`-vector
+spaces
+({forward (full := AlgebraicGeometry.Scheme.Modules.residueFieldPullbackSectionsEquiv)}`Scheme.Modules.residueFieldPullbackSectionsEquiv`).
+Under this identification, the value $`c \otimes m_x` of the germ of a local section $`m` of $`M`
+near $`x` is $`c` times the pullback of $`m`
+({forward (full := AlgebraicGeometry.Scheme.Modules.residueFieldPullbackSectionsEquiv_tmul_germ)}`Scheme.Modules.residueFieldPullbackSectionsEquiv_tmul_germ`).
 
-The map `κ(x) ⊗_{𝒪_{X,x}} M_x → Γ(Spec κ(x), ι^* M)` is defined without choices, from the
-pullback of local sections. It is bijective because on an affine open `U ∋ x` both sides are the
-base change `κ(x) ⊗_{Γ(X, U)} Γ(M, U)`: the target by the affine computation of sections of a
-pullback (`Scheme.Hom.pullbackSectionsEquiv`), the source because `M_x` is the base change
-`𝒪_{X,x} ⊗_{Γ(X, U)} Γ(M, U)` (`Scheme.Modules.isBaseChange_germₗ`). Both computations use that
-`ι` sends a function near `x` to its value at `x` (`Scheme.fromSpecResidueField_appLE`).
+The map
+$`\kappa(x) \otimes_{\mathcal{O}_{X,x}} M_x \to \Gamma(\operatorname{Spec} \kappa(x), \iota^* M)` is
+defined without choices, from the pullback of local sections. It is bijective because on an affine
+open $`U \ni x` both sides are the base change $`\kappa(x) \otimes_{\Gamma(X, U)} \Gamma(M, U)`: the
+target by the affine computation of sections of a pullback
+({name (full := AlgebraicGeometry.Scheme.Hom.pullbackSectionsEquiv)}`Scheme.Hom.pullbackSectionsEquiv`),
+the source because $`M_x` is the base change
+$`\mathcal{O}_{X,x} \otimes_{\Gamma(X, U)} \Gamma(M, U)`
+({name (full := AlgebraicGeometry.Scheme.Modules.isBaseChange_germₗ)}`Scheme.Modules.isBaseChange_germₗ`).
+Both computations use that $`\iota` sends a function near $`x` to its value at $`x`
+({name (full := AlgebraicGeometry.Scheme.fromSpecResidueField_appLE)}`Scheme.fromSpecResidueField_appLE`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.residueFieldPullbackSectionsEquiv`: the identification
-  `κ(x) ⊗_{𝒪_{X,x}} M_x ≃ Γ(Spec κ(x), ι^* M)` for quasi-coherent `M`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.residueFieldPullbackSectionsEquiv`: the identification
+  $`\kappa(x) \otimes_{\mathcal{O}_{X,x}} M_x \simeq \Gamma(\operatorname{Spec} \kappa(x), \iota^* M)`
+  for quasi-coherent $`M`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Propositions II.5.1(b) and II.5.2(e).
+* R. Hartshorne, _Algebraic Geometry_, Propositions II.5.1(b) and II.5.2(e).
 * The Stacks Project, [Tag 01I9](https://stacks.math.columbia.edu/tag/01I9).
 -/
 
@@ -58,8 +71,8 @@ private lemma top_le_preimage {V : X.Opens} (hx : x ∈ V) :
     (⊤ : (Spec (X.residueField x)).Opens) ≤ X.fromSpecResidueField x ⁻¹ᵁ V :=
   (fromSpecResidueField_preimage_eq_top x hx).ge
 
-/-- The global sections of `ι^* M` over `Spec κ(x)` as an `𝒪_{X,x}`-module, through
-`𝒪_{X,x} ⟶ κ(x)`. -/
+/-- The global sections of $`\iota^* M` over $`\operatorname{Spec} \kappa(x)` as an
+$`\mathcal{O}_{X,x}`-module, through $`\mathcal{O}_{X,x} \longrightarrow \kappa(x)`. -/
 private local instance stalkModuleFibre :
     Module (X.presheaf.stalk x) Γ((pullback (X.fromSpecResidueField x)).obj M, ⊤) :=
   Module.compHom _ (algebraMap (X.presheaf.stalk x) (X.residueField x))
@@ -68,14 +81,14 @@ private local instance isScalarTower_stalk_fibre : IsScalarTower (X.presheaf.sta
     (X.residueField x) Γ((pullback (X.fromSpecResidueField x)).obj M, ⊤) :=
   IsScalarTower.of_compHom _ _ _
 
-/-- An element of `κ(x)` acts on the global sections of `ι^* M` as the corresponding global
-function on `Spec κ(x)`. -/
+/-- An element of $`\kappa(x)` acts on the global sections of $`\iota^* M` as the corresponding
+global function on $`\operatorname{Spec} \kappa(x)`. -/
 private lemma residueField_smul_fibre (c : X.residueField x)
     (t : Γ((pullback (X.fromSpecResidueField x)).obj M, ⊤)) :
     c • t = (Scheme.ΓSpecIso (X.residueField x)).inv c • t := by
   rw [smul_Spec_def, Functor.map_apply_eq_self]
 
-/-- A function near `x` acts on pulled-back sections through its germ at `x`. -/
+/-- A function near {lean}`x` acts on pulled-back sections through its germ at {lean}`x`. -/
 private lemma pullbackSectionsLE_smul {V : X.Opens} (hx : x ∈ V) (r : Γ(X, V)) (m : Γ(M, V)) :
     Scheme.Hom.pullbackSectionsLE (X.fromSpecResidueField x) M V ⊤ (top_le_preimage x hx)
         (r • m) =
@@ -87,8 +100,8 @@ private lemma pullbackSectionsLE_smul {V : X.Opens} (hx : x ∈ V) (r : Γ(X, V)
   rw [map_smulₛₗ, hr]
   exact (residueField_smul_fibre x M _ _).symm
 
-/-- The value at `x` of local sections near `x`: a germ `m_x` goes to the pullback of `m` along
-`ι : Spec κ(x) ⟶ X`. -/
+/-- The value at {lean}`x` of local sections near {lean}`x`: a germ $`m_x` goes to the pullback of
+$`m` along $`\iota : \operatorname{Spec} \kappa(x) \longrightarrow X`. -/
 private def fibreStalkMap :
     M.presheaf.stalk x →ₗ[X.presheaf.stalk x] Γ((pullback (X.fromSpecResidueField x)).obj M, ⊤) :=
   M.val.stalkLiftCommRing (S := X.presheaf) x
@@ -103,7 +116,9 @@ private lemma fibreStalkMap_germ {V : X.Opens} (hx : x ∈ V) (m : Γ(M, V)) :
   M.val.stalkLiftCommRing_germ (S := X.presheaf) x _
     (fun i hx m ↦ Scheme.Hom.pullbackSectionsLE_map _ M _ ⊤ _ i (top_le_preimage x hx) m) _ V hx m
 
-/-- The fibre map `κ(x) ⊗_{𝒪_{X,x}} M_x → Γ(Spec κ(x), ι^* M)`, `c ⊗ m_x ↦ c • ι^* m`. -/
+/-- The fibre map
+$`\kappa(x) \otimes_{\mathcal{O}_{X,x}} M_x \to \Gamma(\operatorname{Spec} \kappa(x), \iota^* M)`,
+$`c \otimes m_x \mapsto c \cdot \iota^* m`. -/
 private def fibreMap :
     X.residueField x ⊗[X.presheaf.stalk x] M.presheaf.stalk x →ₗ[X.residueField x]
       Γ((pullback (X.fromSpecResidueField x)).obj M, ⊤) :=
@@ -111,9 +126,10 @@ private def fibreMap :
 
 section AffineOpen
 
-/-! Fix an open `U` and a point `y ∈ U`, and write `ι : Spec κ(y) ⟶ X`. Through evaluation at `y`
-and through `ι`, the residue field `κ(y)`, the sections of `ι^* M` and the functions on `ι⁻¹ U`
-are `Γ(X, U)`-modules. -/
+/-! Fix an open $`U` and a point $`y \in U`, and write
+$`\iota : \operatorname{Spec} \kappa(y) \longrightarrow X`. Through evaluation at $`y` and through
+$`\iota`, the residue field $`\kappa(y)`, the sections of $`\iota^* M` and the functions on
+$`\iota^{-1} U` are $`\Gamma(X, U)`-modules. -/
 
 variable {U : X.Opens} (y : U)
 
@@ -136,13 +152,15 @@ private lemma isAffineOpen_preimage : IsAffineOpen (X.fromSpecResidueField y ⁻
   rw [fromSpecResidueField_preimage_eq_top (y : X) y.property]
   exact isAffineOpen_top _
 
-/-- Restriction from `⊤` to `ι⁻¹ U = ⊤` is an isomorphism. -/
+/-- Restriction from {lean}`(⊤ : (Spec (X.residueField y)).Opens)` to $`\iota^{-1} U = \top` is an
+isomorphism. -/
 private instance isIso_homOfLE_preimage :
     IsIso (homOfLE le_top : X.fromSpecResidueField y ⁻¹ᵁ U ⟶ ⊤) :=
   homOfLE_isIso_of_eq _ (fromSpecResidueField_preimage_eq_top (y : X) y.property)
 
-/-- `κ(y) ≅ Γ(Spec κ(y), ι⁻¹ U)` as `Γ(X, U)`-modules: the inverse of
-`Scheme.residueFieldSectionsIso`, which is restriction from `⊤` to `ι⁻¹ U = ⊤`. -/
+/-- $`\kappa(y) \cong \Gamma(\operatorname{Spec} \kappa(y), \iota^{-1} U)` as
+$`\Gamma(X, U)`-modules: the inverse of {name}`Scheme.residueFieldSectionsIso`, which is restriction
+from {lean}`(⊤ : (Spec (X.residueField y)).Opens)` to $`\iota^{-1} U = \top`. -/
 private def residueFieldEquivPreimage :
     X.residueField y ≃ₗ[Γ(X, U)] Γ(Spec (X.residueField y), X.fromSpecResidueField y ⁻¹ᵁ U) :=
   LinearEquiv.ofBijective
@@ -162,17 +180,19 @@ private lemma residueFieldEquivPreimage_apply (c : X.residueField y) :
   rw [residueFieldEquivPreimage, LinearEquiv.ofBijective_apply, LinearMap.coe_mk, AddHom.coe_mk,
     residueFieldSectionsIso_inv, CommRingCat.comp_apply]
 
-/-- Sections of `ι^* M` over `ι⁻¹ U` as the base change `Γ(Spec κ(y), ι⁻¹ U) ⊗_{Γ(X, U)} Γ(M, U)`,
-which is Mathlib's `Scheme.Hom.pullbackSectionsEquiv`. -/
+/-- Sections of $`\iota^* M` over $`\iota^{-1} U` as the base change
+$`\Gamma(\operatorname{Spec} \kappa(y), \iota^{-1} U) \otimes_{\Gamma(X, U)} \Gamma(M, U)`, which is
+Mathlib's {name}`Scheme.Hom.pullbackSectionsEquiv`. -/
 private def preimageSectionsEquiv [M.IsQuasicoherent] (hU : IsAffineOpen U) :
     Γ(Spec (X.residueField y), X.fromSpecResidueField y ⁻¹ᵁ U) ⊗[Γ(X, U)] Γ(M, U) ≃ₗ[Γ(Spec
       (X.residueField y), X.fromSpecResidueField y ⁻¹ᵁ U)]
       Γ((pullback (X.fromSpecResidueField y)).obj M, X.fromSpecResidueField y ⁻¹ᵁ U) :=
   (X.fromSpecResidueField y).pullbackSectionsEquiv M hU (isAffineOpen_preimage y)
 
-/-- Restriction from `⊤` to `ι⁻¹ U = ⊤` turns `c ⊗ m ↦ c • ι^* m` into the base change
-computation of `Scheme.Hom.pullbackSectionsEquiv`, after `κ(y) ≅ Γ(Spec κ(y), ι⁻¹ U)` on the left
-tensor factor. -/
+/-- Restriction from {lean}`(⊤ : (Spec (X.residueField y)).Opens)` to $`\iota^{-1} U = \top` turns
+$`c \otimes m \mapsto c \cdot \iota^* m` into the base change computation of
+{name}`Scheme.Hom.pullbackSectionsEquiv`, after
+$`\kappa(y) \cong \Gamma(\operatorname{Spec} \kappa(y), \iota^{-1} U)` on the left tensor factor. -/
 private lemma map_liftBaseChange_eq [M.IsQuasicoherent] (hU : IsAffineOpen U)
     (f : Γ(M, U) →ₗ[Γ(X, U)] Γ((pullback (X.fromSpecResidueField y)).obj M, ⊤))
     (hf : ∀ m, f m = Scheme.Hom.pullbackSectionsLE (X.fromSpecResidueField y) M U ⊤
@@ -196,9 +216,11 @@ private lemma map_liftBaseChange_eq [M.IsQuasicoherent] (hU : IsAffineOpen U)
       TensorProduct.tmul_eq_smul_one_tmul (residueFieldEquivPreimage y c)]
     simp [h1, h2, residueField_smul_fibre, residueFieldEquivPreimage_apply]
 
-/-- On an affine open `U ∋ y`, the base change `κ(y) ⊗_{Γ(X, U)} Γ(M, U)` maps bijectively onto
-the sections of `ι^* M` by `c ⊗ m ↦ c • ι^* m`; this is `Scheme.Hom.pullbackSectionsEquiv`,
-transported along `Γ(Spec κ(y), ι⁻¹ U) = Γ(Spec κ(y), ⊤) ≅ κ(y)`. -/
+/-- On an affine open $`U \ni y`, the base change $`\kappa(y) \otimes_{\Gamma(X, U)} \Gamma(M, U)`
+maps bijectively onto the sections of $`\iota^* M` by $`c \otimes m \mapsto c \cdot \iota^* m`; this
+is {name}`Scheme.Hom.pullbackSectionsEquiv`, transported along
+$`\Gamma(\operatorname{Spec} \kappa(y), \iota^{-1} U) = \Gamma(\operatorname{Spec} \kappa(y), \top) \cong \kappa(y)`.
+-/
 private lemma bijective_liftBaseChange_pullbackSectionsLE [M.IsQuasicoherent]
     (hU : IsAffineOpen U)
     (f : Γ(M, U) →ₗ[Γ(X, U)] Γ((pullback (X.fromSpecResidueField y)).obj M, ⊤))
@@ -214,7 +236,7 @@ private lemma bijective_liftBaseChange_pullbackSectionsLE [M.IsQuasicoherent]
   exact (preimageSectionsEquiv M y hU).bijective.comp
     ((residueFieldEquivPreimage y).rTensor Γ(M, U)).bijective
 
-/-- The fibre map is bijective, by the base change computations on an affine open `U ∋ y`. -/
+/-- The fibre map is bijective, by the base change computations on an affine open $`U \ni y`. -/
 private lemma bijective_fibreMap_of_isAffineOpen [M.IsQuasicoherent] (hU : IsAffineOpen U) :
     Function.Bijective (fibreMap (y : X) M) := by
   -- Evaluation `Γ(X, U) → κ(y)` is the germ `Γ(X, U) → 𝒪_{X,y}` followed by the residue map.
@@ -236,11 +258,12 @@ private lemma bijective_fibreMap_of_isAffineOpen [M.IsQuasicoherent] (hU : IsAff
 
 end AffineOpen
 
-/-- **The fibre of a quasi-coherent module at a point.** For a quasi-coherent `𝒪_X`-module `M`
-and a point `x` of `X`, the global sections of the pullback of `M` along
-`ι : Spec κ(x) ⟶ X` are the fibre `κ(x) ⊗_{𝒪_{X,x}} M_x`, as `κ(x)`-vector spaces. The value
-`c ⊗ m_x` of the germ of a section `m` near `x` is `c` times the pullback of `m`
-(`residueFieldPullbackSectionsEquiv_tmul_germ`). -/
+/-- *The fibre of a quasi-coherent module at a point.* For a quasi-coherent $`\mathcal{O}_X`-module
+{lean}`M` and a point {lean}`x` of {lean}`X`, the global sections of the pullback of {lean}`M` along
+$`\iota : \operatorname{Spec} \kappa(x) \longrightarrow X` are the fibre
+$`\kappa(x) \otimes_{\mathcal{O}_{X,x}} M_x`, as $`\kappa(x)`-vector spaces. The value
+$`c \otimes m_x` of the germ of a section $`m` near {lean}`x` is $`c` times the pullback of $`m`
+({forward}`residueFieldPullbackSectionsEquiv_tmul_germ`). -/
 def residueFieldPullbackSectionsEquiv [M.IsQuasicoherent] :
     X.residueField x ⊗[X.presheaf.stalk x] M.presheaf.stalk x ≃ₗ[X.residueField x]
       Γ((pullback (X.fromSpecResidueField x)).obj M, ⊤) :=
@@ -248,9 +271,10 @@ def residueFieldPullbackSectionsEquiv [M.IsQuasicoherent] :
     obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (x := x) (U := ⊤) trivial
     exact bijective_fibreMap_of_isAffineOpen M ⟨x, hxU⟩ hU)
 
-/-- The identification of the fibre `κ(x) ⊗_{𝒪_{X,x}} M_x` with the sections of the pullback of
-`M` to `Spec κ(x)` sends `c ⊗ m_x`, for a section `m` of `M` over an open `V ∋ x`, to `c` times
-the pullback of `m`. -/
+/-- The identification of the fibre $`\kappa(x) \otimes_{\mathcal{O}_{X,x}} M_x` with the sections
+of the pullback of {lean}`M` to $`\operatorname{Spec} \kappa(x)` sends $`c \otimes m_x`, for a
+section {lean}`m` of {lean}`M` over an open $`V \ni x`, to {lean}`c` times the pullback of
+{lean}`m`. -/
 @[simp]
 theorem residueFieldPullbackSectionsEquiv_tmul_germ [M.IsQuasicoherent] {V : X.Opens}
     (hx : x ∈ V) (c : X.residueField x) (m : Γ(M, V)) :

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Restriction
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 
+set_option doc.verso true
+
 /-!
 # Cokernels of quasicoherent sheaves
 
@@ -22,7 +24,7 @@ Consequently quasicoherent sheaves have cokernels and their inclusion preserves 
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.7.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.7.
 -/
 
 public section
@@ -99,7 +101,7 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_cokernel_counit
     (N := N) ((pullbackPushforwardAdjunction p).counit.app N)
 
 /-- Quasicoherence is closed under ambient cokernels, so the generic full-subcategory
-construction supplies cokernels in `QuasicoherentSheaf X`. -/
+construction supplies cokernels in {lean}`QuasicoherentSheaf X`. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_isClosedUnderCokernels
     (X : Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderCokernels where

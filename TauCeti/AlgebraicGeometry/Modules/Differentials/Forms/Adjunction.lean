@@ -15,24 +15,27 @@ import TauCeti.AlgebraicGeometry.Modules.Differentials.Conormal
 import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.Pullback
 import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.ShortExact.Basic
 
+set_option doc.verso true
+
 /-!
 # Adjunction for a regular immersion into a smooth scheme
 
-For a regular immersion `i : D ⟶ X` into a scheme smooth over an affine base, the adjunction
-line bundle is the restriction of the determinant of the ambient differentials tensored with
-the dual of the determinant of the conormal bundle. For an effective Cartier divisor this is
-the restriction of `det Ω_{X/R} ⊗ 𝒪_X(D)`. The formula also defines a line bundle when the
-divisor is singular. When the closed subscheme is smooth, the determinant of the conormal
-exact sequence identifies this line with its top relative differential forms.
+For a regular immersion $`i : D \longrightarrow X` into a scheme smooth over an affine base, the
+adjunction line bundle is the restriction of the determinant of the ambient differentials tensored
+with the dual of the determinant of the conormal bundle. For an effective Cartier divisor this is
+the restriction of $`\det \Omega_{X/R} \otimes \mathcal{O}_X(D)`. The formula also defines a line
+bundle when the divisor is singular. When the closed subscheme is smooth, the determinant of the
+conormal exact sequence identifies this line with its top relative differential forms.
 
 ## References
 
 * [The Stacks Project, Lemma 48.29.2](https://stacks.math.columbia.edu/tag/0E9Z).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.8.20.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.8.20.
 * This construction follows the conormal and determinant approach in
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0), in
-  `QPainleve/AlgebraicGeometry/Modules/Differentials/Conormal.lean` and
-  `QPainleve/AlgebraicGeometry/VectorBundle/Determinant.lean`.
+  [QPainleve/AlgebraicGeometry/Modules/Differentials/Conormal.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Modules/Differentials/Conormal.lean)
+  and
+  [QPainleve/AlgebraicGeometry/VectorBundle/Determinant.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/VectorBundle/Determinant.lean).
 -/
 
 public noncomputable section
@@ -49,7 +52,7 @@ variable {X D : Scheme.{u}} {i : D ⟶ X} [IsImmersion i] {c : ℕ}
   [X.Over (Spec (.of R))] [Smooth (X ↘ Spec (.of R))]
 
 /-- The adjunction line of a regular immersion into a smooth scheme is
-`i^*(det Ω_{X/R}) ⊗ (det (I/I²))∨`. -/
+$`i^*(\det \Omega_{X/R}) \otimes (\det(I/I^2))^\vee`. -/
 def adjunctionLineBundle : InvertibleSheaf D :=
   InvertibleSheaf.tensorProduct
     ((InvertibleSheaf.pullback i).obj (det (FiniteLocallyFreeSheaf.relativeDifferentials R X)))
@@ -73,7 +76,7 @@ variable {X : Scheme.{u}} {I : X.IdealSheafData}
 local notation "i" => I.subschemeι
 
 /-- On an effective Cartier divisor, the determinant of the conormal bundle identifies with the
-restriction of the ideal line bundle `𝒪_X(-D)`. -/
+restriction of the ideal line bundle $`\mathcal{O}_X(-D)`. -/
 def IsEffectiveCartier.conormalDeterminantIso (hI : I.IsEffectiveCartier) :
     (determinant I.subscheme 1).obj hI.isRegularImmersion_subschemeι.conormal ≅
       (InvertibleSheaf.pullback i).obj hI.toInvertibleSheaf :=

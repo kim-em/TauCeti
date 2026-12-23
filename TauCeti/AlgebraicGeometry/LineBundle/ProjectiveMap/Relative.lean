@@ -16,8 +16,8 @@ set_option doc.verso true
 # Relative projective maps from generated line bundles
 
 For a relatively globally generated invertible sheaf $`L` on $`X` over $`S`, evaluation
-`f^* f_* L ⟶ L` is an invertible quotient. When `f_* L` is quasi-coherent, its classifying map is
-the canonical morphism `X ⟶ P_S(f_* L)`. It lies over $`S`, pulls the twisting sheaf
+$`f^* f_* L \to L` is an invertible quotient. When $`f_* L` is quasi-coherent, its classifying map
+is the canonical morphism $`X \to P_S(f_* L)`. It lies over $`S`, pulls the twisting sheaf
 $`\mathcal{O}(1)` back to $`L`, and is characterized by recovering evaluation from the tautological
 quotient. Quasi-coherence of the pushforward holds, in particular, for quasi-compact quasi-separated
 $`f`.
@@ -97,7 +97,7 @@ theorem epi_relativeEvaluation
   exact epi_comp (C := X.Modules) _ _
 
 /-- The morphism over {lean}`S` defined by the complete relative linear system of {lean}`L`, using
-the invertible evaluation quotient `f^* f_* L ⟶ L`. -/
+the invertible evaluation quotient $`f^* f_* L \to L`. -/
 noncomputable def relativeProjectiveMap
     (hL : (LineBundleClass.mk L).IsRelativelyGloballyGenerated f) :
     X ⟶ projectiveBundle S ((pushforward f).obj L.obj) := by

@@ -14,6 +14,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Affine.BaseChange
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 
+set_option doc.verso true
+
 /-!
 # Basic opens defined by norms
 
@@ -262,7 +264,7 @@ theorem basicOpen_projectiveNormRestrict [IsFinite π] [Flat π]
   π.basicOpen_projectiveNorm_res_eq_inf_fiberSubsetOpen V.property (π.projective_app V) hV a
 
 /-- If the basic open upstairs is an overlap, only the second open contributes the fibre
-condition on `V`. -/
+condition on {lean}`V`. -/
 theorem basicOpen_projectiveNormRestrict_of_eq_inf [IsFinite π] [Flat π]
     [LocallyOfFinitePresentation π] (V : X.affineOpens) {U U' : Y.Opens}
     (hV : π ⁻¹ᵁ V.val ≤ U)

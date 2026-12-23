@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import TauCeti.RingTheory.Localization.FiniteFiber
 import Mathlib.Tactic.Algebraize
 
+set_option doc.verso true
+
 /-!
 # Finite stalk maps at singleton fibres
 

@@ -19,18 +19,27 @@ import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.CategoryTheory.Monoidal.Closed.Basic
 import TauCeti.RingTheory.IntegralClosure.Reflexive
 import TauCeti.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality and stalks of reflexive sheaves
 
-Reflexivity of an `𝒪_X`-module is Zariski-local (`isReflexive_iff_of_iSup_eq_top`,
-`isReflexive_iff_forall_affineOpens`) and on a locally Noetherian scheme `X` is detected on stalks
-(`isReflexive_iff_forall_stalk`, `isReflexive_iff_forall_closedPoint_stalk`;
+Reflexivity of an $`\mathcal{O}_X`-module is Zariski-local
+({forward (full := AlgebraicGeometry.Scheme.Modules.isReflexive_iff_of_iSup_eq_top)}`isReflexive_iff_of_iSup_eq_top`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.isReflexive_iff_forall_affineOpens)}`isReflexive_iff_forall_affineOpens`)
+and on a locally Noetherian scheme $`X` is detected on stalks
+({forward (full := AlgebraicGeometry.Scheme.Modules.isReflexive_iff_forall_stalk)}`isReflexive_iff_forall_stalk`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.isReflexive_iff_forall_closedPoint_stalk)}`isReflexive_iff_forall_closedPoint_stalk`;
 Stacks, Lemma 31.13.5 (0AY3)) and affine sections
-(`isReflexive_iff_forall_affineOpens_sections`; Stacks, Lemma 31.13.2 (0AY0)). Coherent reflexive
-modules have stalk depth at least two where `𝒪_{X,x}` does (`IsReflexive.two_le_stalkDepth`;
+({forward (full := AlgebraicGeometry.Scheme.Modules.isReflexive_iff_forall_affineOpens_sections)}`isReflexive_iff_forall_affineOpens_sections`;
+Stacks, Lemma 31.13.2 (0AY0)). Coherent reflexive modules have stalk depth at least two where
+$`\mathcal{O}_{X,x}` does
+({forward (full := AlgebraicGeometry.Scheme.Modules.IsReflexive.two_le_stalkDepth)}`IsReflexive.two_le_stalkDepth`;
 Stacks, Lemma 31.13.11 (0EBI)). On normal locally Noetherian schemes duals are reflexive
-(`isReflexive_dual_of_isNormalScheme`; the normal special case of Stacks, Lemma 31.13.8 (0AY4)).
+({forward (full := AlgebraicGeometry.Scheme.Modules.isReflexive_dual_of_isNormalScheme)}`isReflexive_dual_of_isNormalScheme`;
+the normal special case of Stacks, Lemma 31.13.8 (0AY4)).
 
 ## References
 
@@ -55,8 +64,8 @@ variable {X : Scheme.{u}}
 
 /-! ### Restriction and Zariski locality -/
 
-/-- Restricting the double-dual map of `M` along an open immersion `j` is an isomorphism if and
-only if `M.restrict j` is reflexive. -/
+/-- Restricting the double-dual map of {lean}`M` along an open immersion {lean}`j` is an isomorphism
+if and only if {lean}`M.restrict j` is reflexive. -/
 theorem isIso_restrictFunctor_map_doubleDualMap_iff {Y : Scheme.{u}} (j : Y ⟶ X)
     [IsOpenImmersion j] (M : X.Modules) :
     IsIso ((restrictFunctor j).map (doubleDualMap M)) ↔ (M.restrict j).IsReflexive := by
@@ -81,12 +90,12 @@ theorem isIso_restrictFunctor_map_doubleDualMap_iff {Y : Scheme.{u}} (j : Y ⟶ 
       fun h ↦ @IsReflexive.of_iso _ _ _ (e.app M).symm ⟨h⟩⟩
   exact hR.trans (hP.trans hIso.symm)
 
-/-- The restriction of a reflexive `𝒪_X`-module along an open immersion is reflexive. -/
+/-- The restriction of a reflexive $`\mathcal{O}_X`-module along an open immersion is reflexive. -/
 instance IsReflexive.restrict {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j] (M : X.Modules)
     [M.IsReflexive] : (M.restrict j).IsReflexive :=
   (isIso_restrictFunctor_map_doubleDualMap_iff j M).mp inferInstance
 
-/-- Reflexivity of an `𝒪_X`-module is local on any open cover. -/
+/-- Reflexivity of an $`\mathcal{O}_X`-module is local on any open cover. -/
 theorem isReflexive_iff_of_iSup_eq_top {ι : Sort*} (M : X.Modules) (U : ι → X.Opens)
     (hU : ⨆ i, U i = ⊤) : M.IsReflexive ↔ ∀ i, (M.restrict (U i).ι).IsReflexive := by
   refine ⟨fun _ _ ↦ inferInstance, fun h ↦ ⟨?_⟩⟩
@@ -97,7 +106,7 @@ theorem isReflexive_iff_of_iSup_eq_top {ι : Sort*} (M : X.Modules) (U : ι → 
     (NatIso.isIso_map_iff (restrictFunctorIsoPullback (U i.down).ι) _).mp
       ((isIso_restrictFunctor_map_doubleDualMap_iff _ M).mpr (h i.down))
 
-/-- An `𝒪_X`-module is reflexive if and only if its restriction to every affine open is
+/-- An $`\mathcal{O}_X`-module is reflexive if and only if its restriction to every affine open is
 reflexive. -/
 theorem isReflexive_iff_forall_affineOpens (M : X.Modules) :
     M.IsReflexive ↔ ∀ U : X.affineOpens, (M.restrict U.val.ι).IsReflexive :=
@@ -105,9 +114,10 @@ theorem isReflexive_iff_forall_affineOpens (M : X.Modules) :
 
 /-! ### Stalk and affine characterizations -/
 
-/-- For a module `M` such that `M` and `M^∨` are finitely presented, the stalk of the double dual
-`M^∨∨` at `x` is canonically linearly equivalent to
-`Module.Dual 𝒪_{X,x} (Module.Dual 𝒪_{X,x} M_x)`. -/
+/-- For a module {lean}`M` such that {lean}`M` and $`M^\vee` are finitely presented, the stalk of
+the double dual $`M^{\vee\vee}` at {lean}`x` is canonically linearly equivalent to
+$`\operatorname{Dual}_{\mathcal{O}_{X,x}}(\operatorname{Dual}_{\mathcal{O}_{X,x}}(M_x))` (computed
+with {name}`Module.Dual`). -/
 def doubleDualStalkLinearEquiv (M : X.Modules) [M.IsFinitePresentation]
     [((ihom M).obj (𝟙_ X.Modules)).IsFinitePresentation] (x : X) :
     ((ihom ((ihom M).obj (𝟙_ X.Modules))).obj (𝟙_ X.Modules)).presheaf.stalk x ≃ₗ[
@@ -129,8 +139,9 @@ theorem doubleDualStalkLinearEquiv_apply (M : X.Modules) [M.IsFinitePresentation
         ((dualStalkLinearEquiv M x).symm φ) :=
   (rfl)
 
-/-- Under `doubleDualStalkLinearEquiv`, the stalk map of `doubleDualMap M` at `x` corresponds
-to the algebraic evaluation map `Module.Dual.eval 𝒪_{X,x} M_x`. -/
+/-- Under {name}`doubleDualStalkLinearEquiv`, the stalk map of {lean}`doubleDualMap M` at {lean}`x`
+corresponds to the algebraic evaluation map
+{lean}`Module.Dual.eval (X.presheaf.stalk x) (M.presheaf.stalk x)`. -/
 theorem doubleDualStalkLinearEquiv_comp_stalkₗ_doubleDualMap (M : X.Modules)
     [M.IsFinitePresentation] [((ihom M).obj (𝟙_ X.Modules)).IsFinitePresentation] (x : X) :
     (doubleDualStalkLinearEquiv M x).toLinearMap ∘ₗ (doubleDualMap M).stalkₗ x =
@@ -145,8 +156,9 @@ theorem doubleDualStalkLinearEquiv_comp_stalkₗ_doubleDualMap (M : X.Modules)
     Module.Dual.eval_apply, doubleDualStalkLinearEquiv_apply, LinearEquiv.symm_apply_apply,
     dualStalkLinearEquiv_germ_apply, ihomObjEquiv_doubleDualMap_apply]
 
-/-- An `𝒪_X`-module `M` such that `M` and `M^∨` are finitely presented is reflexive if and only
-if every stalk `M_x` is reflexive over `𝒪_{X,x}` (Stacks, Lemma 31.13.5 (0AY3)). -/
+/-- An $`\mathcal{O}_X`-module {lean}`M` such that {lean}`M` and $`M^\vee` are finitely presented is
+reflexive if and only if every stalk $`M_x` is reflexive over $`\mathcal{O}_{X,x}` (Stacks, Lemma
+31.13.5 (0AY3)). -/
 @[stacks 0AY3]
 theorem isReflexive_iff_forall_stalk_of_isFinitePresentation (M : X.Modules)
     [M.IsFinitePresentation] [((ihom M).obj (𝟙_ X.Modules)).IsFinitePresentation] :
@@ -171,8 +183,8 @@ theorem isReflexive_iff_forall_stalk_of_isFinitePresentation (M : X.Modules)
     doubleDualStalkLinearEquiv_comp_stalkₗ_doubleDualMap]
   exact ⟨fun h ↦ ⟨h⟩, fun _ ↦ Module.bijective_dual_eval _ _⟩
 
-/-- On a locally Noetherian scheme, a coherent `𝒪_X`-module is reflexive if and only if every
-stalk `M_x` is reflexive over `𝒪_{X,x}` (Stacks, Lemma 31.13.5 (0AY3)). -/
+/-- On a locally Noetherian scheme, a coherent $`\mathcal{O}_X`-module is reflexive if and only if
+every stalk $`M_x` is reflexive over $`\mathcal{O}_{X,x}` (Stacks, Lemma 31.13.5 (0AY3)). -/
 @[stacks 0AY3]
 theorem isReflexive_iff_forall_stalk [IsLocallyNoetherian X] (M : X.Modules)
     [M.IsQuasicoherent] [M.IsFiniteType] :
@@ -204,8 +216,8 @@ private theorem finitePresentation_sections_and_dual [IsLocallyNoetherian X] (M 
   have := M.finite_sections_of_isAffineOpen U U.property
   exact ⟨Module.finitePresentation_of_finite _ _, Module.finitePresentation_of_finite _ _⟩
 
-/-- On a locally Noetherian scheme, a coherent `𝒪_X`-module is reflexive if and only if its
-stalk at each closed point is reflexive (Stacks, Lemma 31.13.5 (0AY3)). -/
+/-- On a locally Noetherian scheme, a coherent $`\mathcal{O}_X`-module is reflexive if and only if
+its stalk at each closed point is reflexive (Stacks, Lemma 31.13.5 (0AY3)). -/
 @[stacks 0AY3]
 theorem isReflexive_iff_forall_closedPoint_stalk [IsLocallyNoetherian X] (M : X.Modules)
     [M.IsQuasicoherent] [M.IsFiniteType] :
@@ -227,8 +239,9 @@ theorem isReflexive_iff_forall_closedPoint_stalk [IsLocallyNoetherian X] (M : X.
     (hpq.mem_open ev.isOpen_isoLocus
       ((M.mem_isoLocus_dual_eval_iff_isReflexive_stalk V ⟨y, hyU⟩).mpr (h y hy)))
 
-/-- On a locally Noetherian scheme, a coherent `𝒪_X`-module `M` is reflexive if and only if
-`Γ(M, U)` is a reflexive `Γ(X, U)`-module for affine opens `U` (Stacks 0AY0). -/
+/-- On a locally Noetherian scheme, a coherent $`\mathcal{O}_X`-module {lean}`M` is reflexive if and
+only if $`\Gamma(M, U)` is a reflexive $`\Gamma(X, U)`-module for affine opens $`U` (Stacks 0AY0).
+-/
 @[stacks 0AY0]
 theorem isReflexive_iff_forall_affineOpens_sections [IsLocallyNoetherian X] (M : X.Modules)
     [M.IsQuasicoherent] [M.IsFiniteType] :
@@ -252,8 +265,9 @@ theorem isReflexive_iff_forall_affineOpens_sections [IsLocallyNoetherian X] (M :
 
 /-! ### Stalk depth of coherent reflexive sheaves -/
 
-/-- A coherent reflexive `𝒪_X`-module on a locally Noetherian scheme has stalk depth at least two
-at every point where `𝒪_{X,x}` has depth at least two (Stacks, Lemma 31.13.11 (0EBI)). -/
+/-- A coherent reflexive $`\mathcal{O}_X`-module on a locally Noetherian scheme has stalk depth at
+least two at every point where $`\mathcal{O}_{X,x}` has depth at least two (Stacks, Lemma 31.13.11
+(0EBI)). -/
 @[stacks 0EBI]
 theorem IsReflexive.two_le_stalkDepth [IsLocallyNoetherian X] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] [F.IsReflexive] (x : X) (hdepth : 2 ≤
@@ -262,8 +276,8 @@ theorem IsReflexive.two_le_stalkDepth [IsLocallyNoetherian X] (F : X.Modules)
   rw [stalkDepth_congr (IsReflexive.doubleDualIso F) x]
   exact le_stalkDepth_dual ((ihom F).obj (𝟙_ X.Modules)) x le_rfl hdepth
 
-/-- On a normal locally Noetherian scheme, every coherent reflexive `𝒪_X`-module has stalk depth
-at least two at every point of coheight at least two. -/
+/-- On a normal locally Noetherian scheme, every coherent reflexive $`\mathcal{O}_X`-module has
+stalk depth at least two at every point of coheight at least two. -/
 theorem IsReflexive.two_le_stalkDepth_of_isNormalScheme [IsLocallyNoetherian X]
     [TauCeti.AlgebraicGeometry.IsNormalScheme X] (F : X.Modules) [F.IsQuasicoherent]
     [F.IsFiniteType] [F.IsReflexive] (x : X) (hx : 2 ≤ Order.coheight x) : 2 ≤ F.stalkDepth x :=
@@ -271,8 +285,8 @@ theorem IsReflexive.two_le_stalkDepth_of_isNormalScheme [IsLocallyNoetherian X]
 
 /-! ### Reflexive duals -/
 
-/-- On a normal locally Noetherian scheme, `𝓗om(F, 𝒪_X)` is reflexive for coherent `F` (the
-normal special case of Stacks, Lemma 31.13.8 (0AY4)). -/
+/-- On a normal locally Noetherian scheme, $`\mathcal{H}om(F, \mathcal{O}_X)` is reflexive for
+coherent {lean}`F` (the normal special case of Stacks, Lemma 31.13.8 (0AY4)). -/
 instance isReflexive_dual_of_isNormalScheme [IsLocallyNoetherian X]
     [TauCeti.AlgebraicGeometry.IsNormalScheme X] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] : ((ihom F).obj (𝟙_ X.Modules)).IsReflexive := by

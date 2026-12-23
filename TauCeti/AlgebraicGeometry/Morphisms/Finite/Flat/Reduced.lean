@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 import TauCeti.RingTheory.Flat.Reduced.Basic
 
+set_option doc.verso true
+
 /-!
 # Flatness of finite morphisms over reduced schemes
 

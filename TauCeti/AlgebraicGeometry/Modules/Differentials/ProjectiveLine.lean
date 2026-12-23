@@ -15,12 +15,14 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Hom
 import Mathlib.RingTheory.Etale.Kaehler
 import Mathlib.RingTheory.Kaehler.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Differentials of the projective line
 
-The relative differential sheaf of `ℙ¹_R` is `𝒪(-2)` for every commutative ring `R`.
-The comparison is normalized on the standard coordinates `t = X₁/X₀`, `s = X₀/X₁`:
-it sends `dt` to the first twisting generator and `ds` to the negative of the second.
+The relative differential sheaf of $`\mathbb{P}^1_R` is $`\mathcal{O}(-2)` for every commutative
+ring $`R`. The comparison is normalized on the standard coordinates $`t = X_1/X_0`, $`s = X_0/X_1`:
+it sends $`dt` to the first twisting generator and $`ds` to the negative of the second.
 -/
 
 public section
@@ -292,8 +294,8 @@ private instance fromTwist_isIso : IsIso (fromTwist R) := by
   · simpa only [hi, ite_false, neg_one_zsmul, Function.comp_def] using
       neg_bijective.comp e.bijective
 
-/-- Relative differentials on the projective line over a commutative ring are `𝒪(-2)`.
-The inverse sends the standard generators to `dt` and `-ds`. -/
+/-- Relative differentials on the projective line over a commutative ring are $`\mathcal{O}(-2)`.
+The inverse sends the standard generators to $`dt` and $`-ds`. -/
 def relativeDifferentialsIsoTwistingSheaf : (projectiveLine R).relativeDifferentials R ≅
     Proj.twistingSheaf (SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)) (-2) :=
   (asIso (fromTwist R)).symm
@@ -329,7 +331,7 @@ lemma relativeDifferentialsIsoTwistingSheaf_inv_chartGenerator (i : Fin 2)
   exact hformula.trans (congrArg (fun a ↦ (if i = 0 then (1 : ℤ) else -1) • a)
     (D.d_map (homOfLE hi).op (affineCoordinate R i)))
 
-/-- The comparison sends `dt` to the first standard twisting generator and `ds` to the
+/-- The comparison sends $`dt` to the first standard twisting generator and $`ds` to the
 negative of the second, on every subopen of the corresponding chart. -/
 @[simp]
 lemma relativeDifferentialsIsoTwistingSheaf_hom_d_affineCoordinate (i : Fin 2)

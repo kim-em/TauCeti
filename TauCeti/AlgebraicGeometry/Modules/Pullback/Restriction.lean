@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Restriction of sections along an open immersion
 

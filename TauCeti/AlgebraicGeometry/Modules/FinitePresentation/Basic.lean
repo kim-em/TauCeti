@@ -13,35 +13,38 @@ public import Mathlib.RingTheory.LocalProperties.FinitePresentation
 public import Mathlib.RingTheory.Finiteness.Finsupp
 public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import TauCeti.AlgebraicGeometry.Modules.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite presentation of modules and their associated sheaves
 
-An `R`-module is finitely presented if and only if its associated sheaf on `Spec R` is finitely
-presented. More generally, the sections of a finitely presented sheaf over any affine open are
-a finitely presented module over its ring of functions. On an affine scheme, the sheaf admits
-a global presentation with finitely many generators and relations. Likewise, an `R`-module is
-finite if and only if its associated sheaf is of finite type: the sheaf of a finite module is a
+An $`R`-module is finitely presented if and only if its associated sheaf on $`\operatorname{Spec} R`
+is finitely presented. More generally, the sections of a finitely presented sheaf over any affine
+open are a finitely presented module over its ring of functions. On an affine scheme, the sheaf
+admits a global presentation with finitely many generators and relations. Likewise, an $`R`-module
+is finite if and only if its associated sheaf is of finite type: the sheaf of a finite module is a
 quotient of the sheaf of a finite free module, and conversely the global sections are finite.
 
-The forward implication uses Mathlib's `presentationTilde`, whose generating and relation
-families are precisely those of the module presentation. For the converse, finite local sheaf
-presentations can be refined to basic opens. A finite global presentation on an affine scheme
+The forward implication uses Mathlib's
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`presentationTilde`, whose generating and
+relation families are precisely those of the module presentation. For the converse, finite local
+sheaf presentations can be refined to basic opens. A finite global presentation on an affine scheme
 gives a finite module presentation, and Mathlib's localization descent glues these finite
-presentations of modules. The analogous finite-type comparison supplies ambient cokernel
-closure for maps from quasicoherent sheaves of finite type to finitely presented sheaves.
-Over a Noetherian ring, ambient kernels of maps from quasicoherent sheaves of finite type
-to quasicoherent sheaves are also finitely presented.
-This supplies the affine algebraic description of coherent sheaves on locally Noetherian
-schemes without imposing a Noetherian hypothesis on the affine result.
+presentations of modules. The analogous finite-type comparison supplies ambient cokernel closure for
+maps from quasicoherent sheaves of finite type to finitely presented sheaves. Over a Noetherian
+ring, ambient kernels of maps from quasicoherent sheaves of finite type to quasicoherent sheaves are
+also finitely presented. This supplies the affine algebraic description of coherent sheaves on
+locally Noetherian schemes without imposing a Noetherian hypothesis on the affine result.
 
 The module-cokernel construction follows Mathlib's
-`AlgebraicGeometry.isIso_fromTildeΓ_of_presentation`, using the fully faithful tilde functor
+{name}`AlgebraicGeometry.isIso_fromTildeΓ_of_presentation`, using the fully faithful tilde functor
 and its preservation of cokernels.
 
 ## References
 
-* The Stacks Project, *Properties of Schemes*, Section 28.17 (Tag 01PA),
+* The Stacks Project, _Properties of Schemes_, Section 28.17 (Tag 01PA),
   Lemma 28.17.2 (Tag 01PC).
 -/
 
@@ -83,8 +86,8 @@ instance _root_.ModuleCat.isFiniteType_tilde [Module.Finite R M] : (tilde M).IsF
   have : (tilde F).IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation (tilde F)
   exact Scheme.Modules.isFiniteType_of_epi (tilde.map p)
 
-/-- A finite global presentation on `Spec R` gives a finitely presented module of global
-sections over `R`. -/
+/-- A finite global presentation on {lean}`Spec R` gives a finitely presented module of global
+sections over {lean}`R`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finitePresentation_moduleSpecΓ_of_presentation
     (M : (Spec R).Modules) (P : M.Presentation) [P.IsFinite] :
     Module.FinitePresentation R (moduleSpecΓFunctor.obj M) := by
@@ -203,8 +206,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.finitePresentation_globalSection
     Module.FinitePresentation Γ(X, ⊤) Γ(M, ⊤) :=
   M.finitePresentation_sections_of_isAffineOpen ⊤ (isAffineOpen_top X)
 
-/-- A finitely presented sheaf on `Spec R` has finitely presented global sections as an
-`R`-module. -/
+/-- A finitely presented sheaf on {lean}`Spec R` has finitely presented global sections as an
+{lean}`R`-module. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finitePresentation_moduleSpecΓ
     (M : (Spec R).Modules) [M.IsFinitePresentation] :
     Module.FinitePresentation R (moduleSpecΓFunctor.obj M) := by
@@ -258,7 +261,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_isFinite_presentation_of_
   exact ⟨M.presentationOfIsoSpec Q,
     Scheme.Modules.isFinite_presentationOfIsoSpec M Q⟩
 
-/-- Finite global generators of a quasicoherent sheaf on `Spec R` give finite global sections. -/
+/-- Finite global generators of a quasicoherent sheaf on {lean}`Spec R` give finite global sections.
+-/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finite_moduleSpecΓ_of_generatingSections
     (M : (Spec R).Modules) [M.IsQuasicoherent] (G : M.GeneratingSections) [G.IsFiniteType] :
     Module.Finite R (moduleSpecΓFunctor.obj M) := by
@@ -340,7 +344,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.finite_sections_of_isAffineOpen
   have : G.IsFiniteType := SheafOfModules.GeneratingSections.isFiniteType_mapIso _ _ _ _
   exact Scheme.Modules.finite_sections_of_generatingSections M D (hU.basicOpen f.val) G
 
-/-- A quasicoherent sheaf of finite type on `Spec R` has finite global sections as an `R`-module. -/
+/-- A quasicoherent sheaf of finite type on {lean}`Spec R` has finite global sections as an
+{lean}`R`-module. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.finite_moduleSpecΓ
     (M : (Spec R).Modules) [M.IsQuasicoherent] [M.IsFiniteType] :
     Module.Finite R (moduleSpecΓFunctor.obj M) := by

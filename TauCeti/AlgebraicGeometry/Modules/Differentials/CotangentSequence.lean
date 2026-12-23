@@ -12,57 +12,64 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.ShortExact.Basi
 import TauCeti.AlgebraicGeometry.Modules.Sections
 import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 import TauCeti.RingTheory.Kaehler.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent sequence of a smooth morphism and its determinant
 
-Let `f : X ⟶ Y` be a morphism of schemes over `Spec R`. Its cotangent map
-`cotangentMap R f : f^* Ω_{Y/R} ⟶ Ω_{X/R}` has cokernel `Ω_{X/Y}`, the sheaf of relative
-differentials of `f`, whose sections over compatible affine opens `U ⊆ f⁻¹ V` are the relative
-Kähler differentials `Ω[Γ(X, U)⁄Γ(Y, V)]` (`cotangentCokernelSectionsEquiv`). When `f` is smooth,
-the *cotangent sequence*
+Let $`f : X \longrightarrow Y` be a morphism of schemes over $`\operatorname{Spec} R`. Its cotangent
+map $`\operatorname{cotangentMap}(R, f) : f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}` has
+cokernel $`\Omega_{X/Y}`, the sheaf of relative differentials of $`f`, whose sections over
+compatible affine opens $`U \subseteq f^{-1} V` are the relative Kähler differentials
+$`\Omega[\Gamma(X, U) / \Gamma(Y, V)]`
+({forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank)}`cotangentCokernelSectionsEquiv`).
+When $`f` is smooth, the _cotangent sequence_
 
-`0 ⟶ f^* Ω_{Y/R} ⟶ Ω_{X/R} ⟶ Ω_{X/Y} ⟶ 0`
+$`0 \longrightarrow f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R} \longrightarrow \Omega_{X/Y} \longrightarrow 0`
 
-is short exact and `Ω_{X/Y}` is finite locally free (Stacks, Section 29.34). Injectivity
-on the left is affine-local: over compatible affine opens the cotangent map is the base-change map
-`Γ(X, U) ⊗[Γ(Y, V)] Ω[Γ(Y, V)⁄R] ⟶ Ω[Γ(X, U)⁄R]` of the Jacobi–Zariski sequence, whose kernel is
-the image of the first cotangent homology `H¹(L_{Γ(X, U)/Γ(Y, V)})`, and that homology vanishes for
-a smooth algebra (`Algebra.H1Cotangent.exact_δ_mapBaseChange`).
+is short exact and $`\Omega_{X/Y}` is finite locally free (Stacks, Section 29.34). Injectivity on
+the left is affine-local: over compatible affine opens the cotangent map is the base-change map
+$`\Gamma(X, U) \otimes_{\Gamma(Y, V)} \Omega[\Gamma(Y, V) / R] \longrightarrow \Omega[\Gamma(X, U) / R]`
+of the Jacobi–Zariski sequence, whose kernel is the image of the first cotangent homology
+$`H^1(L_{\Gamma(X, U)/\Gamma(Y, V)})`, and that homology vanishes for a smooth algebra
+({name}`Algebra.H1Cotangent.exact_δ_mapBaseChange`).
 
 Taking determinants of the cotangent sequence gives the canonical line comparison of a smooth
-morphism. If `Y` and `X` are smooth over `Spec R` of relative dimensions `n` and `n + r`, the
-rank of `Ω_{X/Y}` is `r`, and the determinant of an extension
-(`FiniteLocallyFreeSheaf.determinantShortExactIso`) gives
+morphism. If $`Y` and $`X` are smooth over $`\operatorname{Spec} R` of relative dimensions $`n` and
+$`n + r`, the rank of $`\Omega_{X/Y}` is $`r`, and the determinant of an extension
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.determinantShortExactIso)}`FiniteLocallyFreeSheaf.determinantShortExactIso`)
+gives
 
-`f^* (det Ω_{Y/R}) ⊗ det Ω_{X/Y} ≅ det Ω_{X/R}`,
+$`f^* (\det \Omega_{Y/R}) \otimes \det \Omega_{X/Y} \cong \det \Omega_{X/R}`,
 
 with the base factor first: after the pullback comparison for determinants, the determinant of an
 extension wedges the pulled-back base forms in front of lifts of the relative forms
-(`FiniteLocallyFreeSheaf.exteriorPowerShortExactIso_hom_app`). This is the comparison through
-which a canonical section of `X` restricts to a smooth fiber of `f`, tensored with the fiber of the
-base canonical line.
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.exteriorPowerShortExactIso_hom_app)}`FiniteLocallyFreeSheaf.exteriorPowerShortExactIso_hom_app`).
+This is the comparison through which a canonical section of $`X` restricts to a smooth fiber of
+$`f`, tensored with the fiber of the base canonical line.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.mono_cotangentMap_of_smooth`: for smooth `f`, the cotangent map is a
-  monomorphism;
-* `TauCeti.AlgebraicGeometry.shortExact_cotangentMap`: the cotangent sequence of a smooth morphism
-  is short exact;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.cotangentCokernel`: the relative differentials
-  `Ω_{X/Y}` of a smooth morphism, as a finite locally free sheaf, with
-  `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply_eq_add`
-  computing the rank of `Ω_{X/R}` as that of `Ω_{Y/R}` plus that of `Ω_{X/Y}`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel`: the same sheaf as
-  a finite locally free sheaf of constant rank `r`;
-* `TauCeti.AlgebraicGeometry.determinantCotangentIso`: the canonical line comparison
-  `f^* (det Ω_{Y/R}) ⊗ det Ω_{X/Y} ≅ det Ω_{X/R}`, and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.mk_determinant_relativeDifferentials`, its
+* {forward}`TauCeti.AlgebraicGeometry.mono_cotangentMap_of_smooth`: for smooth $`f`, the cotangent
+  map is a monomorphism;
+* {forward}`TauCeti.AlgebraicGeometry.shortExact_cotangentMap`: the cotangent sequence of a smooth
+  morphism is short exact;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.cotangentCokernel`: the relative
+  differentials $`\Omega_{X/Y}` of a smooth morphism, as a finite locally free sheaf, with
+  {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply_eq_add`
+  computing the rank of $`\Omega_{X/R}` as that of $`\Omega_{Y/R}` plus that of $`\Omega_{X/Y}`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel`: the same
+  sheaf as a finite locally free sheaf of constant rank $`r`;
+* {forward}`TauCeti.AlgebraicGeometry.determinantCotangentIso`: the canonical line comparison
+  $`f^* (\det \Omega_{Y/R}) \otimes \det \Omega_{X/Y} \cong \det \Omega_{X/R}`, and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mk_determinant_relativeDifferentials`, its
   consequence in the Picard group.
 
 ## References
 
-* The Stacks Project, *Morphisms of Schemes*, Section 29.34 (smooth morphisms), including
+* The Stacks Project, _Morphisms of Schemes_, Section 29.34 (smooth morphisms), including
   Lemma 29.34.12 (Tag 02G1): differentials of a smooth morphism are finite locally free.
 * The Stacks Project, Tag 0FJB: determinants of short exact sequences.
 -/
@@ -84,10 +91,11 @@ section Smooth
 
 variable [Smooth f]
 
-/-- For a smooth morphism `f`, the cotangent map is injective on the sections over every affine
-open `U` mapping into an affine open `V`: there it is the base-change map
-`Γ(X, U) ⊗[Γ(Y, V)] Ω[Γ(Y, V)⁄R] ⟶ Ω[Γ(X, U)⁄R]`, whose kernel is the image of the vanishing
-cotangent homology `H¹(L_{Γ(X, U)/Γ(Y, V)})`. -/
+/-- For a smooth morphism {lean}`f`, the cotangent map is injective on the sections over every
+affine open {lean}`U` mapping into an affine open {lean}`V`: there it is the base-change map
+$`\Gamma(X, U) \otimes_{\Gamma(Y, V)} \Omega[\Gamma(Y, V) / R] \longrightarrow \Omega[\Gamma(X, U) / R]`,
+whose kernel is the image of the vanishing cotangent homology $`H^1(L_{\Gamma(X, U)/\Gamma(Y, V)})`.
+-/
 theorem injective_cotangentMap_app_of_smooth (V : Y.affineOpens) {U : X.Opens}
     (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V.val) :
     Function.Injective ((cotangentMap R f).app U) := by
@@ -111,8 +119,9 @@ theorem injective_cotangentMap_app_of_smooth (V : Y.affineOpens) {U : X.Opens}
   rw [← hcomp] at hinj
   exact (Function.Injective.of_comp_iff' _ (LinearEquiv.bijective _)).mp hinj
 
-/-- **The cotangent map of a smooth morphism is a monomorphism**: for smooth `f`, the map
-`f^* Ω_{Y/R} ⟶ Ω_{X/R}` is injective on the sections over every open of `X`. -/
+/-- *The cotangent map of a smooth morphism is a monomorphism*: for smooth {lean}`f`, the map
+$`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}` is injective on the sections over every open of
+{lean}`X`. -/
 instance mono_cotangentMap_of_smooth : Mono (cotangentMap R f) := by
   refine (SheafOfModules.forget _).mono_of_mono_map
     (_root_.PresheafOfModules.mono_of_injective fun W ↦ ?_)
@@ -130,15 +139,16 @@ instance mono_cotangentMap_of_smooth : Mono (cotangentMap R f) := by
   refine injective_cotangentMap_app_of_smooth R f V hU hUV ?_
   rw [Scheme.Modules.Hom.naturality_apply, ha, map_zero, map_zero, map_zero]
 
-/-- **The cotangent sequence of a smooth morphism is short exact**:
-`0 ⟶ f^* Ω_{Y/R} ⟶ Ω_{X/R} ⟶ Ω_{X/Y} ⟶ 0`, where `Ω_{X/Y}` is the cokernel of the cotangent
-map. -/
+/-- *The cotangent sequence of a smooth morphism is short exact*:
+$`0 \longrightarrow f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R} \longrightarrow \Omega_{X/Y} \longrightarrow 0`,
+where $`\Omega_{X/Y}` is the cokernel of the cotangent map. -/
 theorem shortExact_cotangentMap :
     (ShortComplex.mk (cotangentMap R f) (cokernel.π _) (cokernel.condition _)).ShortExact :=
   .mk' (ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)) inferInstance inferInstance
 
 /-- The cotangent sequence of a smooth morphism remains short exact after replacing its terms by
-equal `𝒪_X`-modules, such as the underlying sheaves of bundled finite locally free sheaves. -/
+equal $`\mathcal{O}_X`-modules, such as the underlying sheaves of bundled finite locally free
+sheaves. -/
 private lemma shortExact_cotangentMap_of_eq {A B C : X.Modules}
     (hA : A = (Scheme.Modules.pullback f).obj (Y.relativeDifferentials R))
     (hB : B = X.relativeDifferentials R) (hC : C = cokernel (cotangentMap R f)) :
@@ -147,9 +157,10 @@ private lemma shortExact_cotangentMap_of_eq {A B C : X.Modules}
   subst hA hB hC
   simpa using shortExact_cotangentMap R f
 
-/-- For a smooth morphism `f`, the sheaf of relative differentials `Ω_{X/Y}`, the cokernel of the
-cotangent map, is finite locally free: over compatible affine opens `U ⊆ f⁻¹ V` its sections are
-the Kähler differentials `Ω[Γ(X, U)⁄Γ(Y, V)]` of a smooth algebra. -/
+/-- For a smooth morphism {lean}`f`, the sheaf of relative differentials $`\Omega_{X/Y}`, the
+cokernel of the cotangent map, is finite locally free: over compatible affine opens
+$`U \subseteq f^{-1} V` its sections are the Kähler differentials
+$`\Omega[\Gamma(X, U) / \Gamma(Y, V)]` of a smooth algebra. -/
 theorem isFiniteLocallyFree_cokernel_cotangentMap :
     Scheme.Modules.isFiniteLocallyFree X (cokernel (cotangentMap R f)) := by
   refine (cokernel (cotangentMap R f)).isFiniteLocallyFree_of_finite_projective_sections
@@ -163,21 +174,22 @@ theorem isFiniteLocallyFree_cokernel_cotangentMap :
     let e := cotangentCokernelSectionsEquiv R f V U hUV
     exact ⟨Module.Finite.equiv e, Module.Projective.of_equiv e⟩
 
-/-- The sheaf of relative differentials `Ω_{X/Y}` of a smooth morphism `f`, the cokernel of the
-cotangent map `f^* Ω_{Y/R} ⟶ Ω_{X/R}`, as a finite locally free sheaf. -/
+/-- The sheaf of relative differentials $`\Omega_{X/Y}` of a smooth morphism {lean}`f`, the cokernel
+of the cotangent map $`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}`, as a finite locally free
+sheaf. -/
 def FiniteLocallyFreeSheaf.cotangentCokernel : FiniteLocallyFreeSheaf X :=
   ⟨cokernel (cotangentMap R f), isFiniteLocallyFree_cokernel_cotangentMap R f⟩
 
-/-- The underlying sheaf of `FiniteLocallyFreeSheaf.cotangentCokernel R f` is the cokernel of the
-cotangent map. -/
+/-- The underlying sheaf of {lean}`FiniteLocallyFreeSheaf.cotangentCokernel R f` is the cokernel of
+the cotangent map. -/
 @[simp]
 lemma FiniteLocallyFreeSheaf.cotangentCokernel_obj :
     (FiniteLocallyFreeSheaf.cotangentCokernel R f).obj = cokernel (cotangentMap R f) :=
   (rfl)
 
-/-- **Additivity of the rank in the cotangent sequence.** For a smooth morphism `f` of schemes
-smooth over `Spec R`, the rank of `Ω_{X/R}` at `x` is the rank of `Ω_{Y/R}` at `f x` plus the
-rank of `Ω_{X/Y}` at `x`. -/
+/-- *Additivity of the rank in the cotangent sequence.* For a smooth morphism {lean}`f` of schemes
+smooth over $`\operatorname{Spec} R`, the rank of $`\Omega_{X/R}` at {lean}`x` is the rank of
+$`\Omega_{Y/R}` at {lean}`f x` plus the rank of $`\Omega_{X/Y}` at {lean}`x`. -/
 theorem FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply_eq_add
     [Smooth (X ↘ Spec (.of R))] [Smooth (Y ↘ Spec (.of R))] (x : X) :
     (FiniteLocallyFreeSheaf.relativeDifferentials R X).rank x =
@@ -195,9 +207,9 @@ section FixedRank
 variable (n r : ℕ) [SmoothOfRelativeDimension n (Y ↘ Spec (.of R))]
   [SmoothOfRelativeDimension (n + r) (X ↘ Spec (.of R))]
 
-/-- The sheaf of relative differentials `Ω_{X/Y}` of a smooth morphism `f`, when `Y` and `X` are
-smooth over `Spec R` of relative dimensions `n` and `n + r`, as a finite locally free sheaf of
-constant rank `r`. -/
+/-- The sheaf of relative differentials $`\Omega_{X/Y}` of a smooth morphism {lean}`f`, when
+{lean}`Y` and {lean}`X` are smooth over $`\operatorname{Spec} R` of relative dimensions {lean}`n`
+and $`n + r`, as a finite locally free sheaf of constant rank {lean}`r`. -/
 def FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel : FiniteLocallyFreeSheaf.FixedRank X r :=
   haveI := SmoothOfRelativeDimension.smooth n (Y ↘ Spec (.of R))
   haveI := SmoothOfRelativeDimension.smooth (n + r) (X ↘ Spec (.of R))
@@ -208,8 +220,8 @@ def FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel : FiniteLocallyFreeSheaf.
         FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply R n] at h
       omega⟩
 
-/-- The underlying sheaf of `FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel R f n r` is the
-cokernel of the cotangent map. -/
+/-- The underlying sheaf of {lean}`FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel R f n r` is
+the cokernel of the cotangent map. -/
 @[simp]
 lemma FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel_obj_obj :
     (FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel R f n r).obj.obj =
@@ -217,9 +229,9 @@ lemma FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel_obj_obj :
   (rfl)
 
 /-- The cotangent sequence of a smooth morphism, written between the bundled sheaves
-`f^* Ω_{Y/R}`, `Ω_{X/R}` and `Ω_{X/Y}` of constant ranks `n`, `n + r` and `r`, is short exact. The
-`eqToHom`s identify the underlying sheaves of the bundled sheaves with `f^* Ω_{Y/R}`, `Ω_{X/R}`
-and the cokernel of the cotangent map. -/
+$`f^* \Omega_{Y/R}`, $`\Omega_{X/R}` and $`\Omega_{X/Y}` of constant ranks {lean}`n`, $`n + r` and
+{lean}`r`, is short exact. The {name}`eqToHom`s identify the underlying sheaves of the bundled
+sheaves with $`f^* \Omega_{Y/R}`, $`\Omega_{X/R}` and the cokernel of the cotangent map. -/
 theorem shortExact_cotangentMap_fixedRank :
     (ShortComplex.mk
       (eqToHom (by simp) ≫ cotangentMap R f ≫ eqToHom (by simp) :
@@ -233,13 +245,16 @@ theorem shortExact_cotangentMap_fixedRank :
   shortExact_cotangentMap_of_eq R f _ _
     (FiniteLocallyFreeSheaf.FixedRank.cotangentCokernel_obj_obj R f n r)
 
-/-- **The canonical line comparison of a smooth morphism.** Let `f : X ⟶ Y` be a smooth morphism
-over `Spec R`, with `Y` and `X` smooth over `Spec R` of relative dimensions `n` and `n + r`. The
-determinant of the cotangent sequence `0 ⟶ f^* Ω_{Y/R} ⟶ Ω_{X/R} ⟶ Ω_{X/Y} ⟶ 0` gives
-`f^* (det Ω_{Y/R}) ⊗ det Ω_{X/Y} ≅ det Ω_{X/R}`, with the base factor first: the pullback of the
-determinant (`FiniteLocallyFreeSheaf.pullbackDeterminantIso`) followed by the determinant of an
-extension (`FiniteLocallyFreeSheaf.determinantShortExactIso`), which wedges the pulled-back base
-forms in front of lifts of the relative forms. -/
+/-- *The canonical line comparison of a smooth morphism.* Let $`f : X \longrightarrow Y` be a smooth
+morphism over $`\operatorname{Spec} R`, with {lean}`Y` and {lean}`X` smooth over
+$`\operatorname{Spec} R` of relative dimensions {lean}`n` and $`n + r`. The determinant of the
+cotangent sequence
+$`0 \longrightarrow f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R} \longrightarrow \Omega_{X/Y} \longrightarrow 0`
+gives $`f^* (\det \Omega_{Y/R}) \otimes \det \Omega_{X/Y} \cong \det \Omega_{X/R}`, with the base
+factor first: the pullback of the determinant
+({name}`FiniteLocallyFreeSheaf.pullbackDeterminantIso`) followed by the determinant of an extension
+({name}`FiniteLocallyFreeSheaf.determinantShortExactIso`), which wedges the pulled-back base forms
+in front of lifts of the relative forms. -/
 def determinantCotangentIso :
     InvertibleSheaf.tensorProduct
         ((InvertibleSheaf.pullback f).obj ((FiniteLocallyFreeSheaf.determinant Y n).obj
@@ -252,9 +267,9 @@ def determinantCotangentIso :
       ((FiniteLocallyFreeSheaf.pullbackDeterminantIso f n).app _) ≪≫
     FiniteLocallyFreeSheaf.determinantShortExactIso (shortExact_cotangentMap_fixedRank R f n r)
 
-/-- `determinantCotangentIso` is the pullback comparison for the determinant of `Ω_{Y/R}` on the
-first factor, followed by the determinant of the cotangent sequence, written between the bundled
-sheaves of constant rank. -/
+/-- {name}`determinantCotangentIso` is the pullback comparison for the determinant of
+$`\Omega_{Y/R}` on the first factor, followed by the determinant of the cotangent sequence, written
+between the bundled sheaves of constant rank. -/
 lemma determinantCotangentIso_def :
     determinantCotangentIso R f n r =
       InvertibleSheaf.tensorProductCongrLeft
@@ -263,10 +278,10 @@ lemma determinantCotangentIso_def :
           (shortExact_cotangentMap_fixedRank R f n r) :=
   (rfl)
 
-/-- **The canonical class of a smooth morphism.** For a smooth morphism `f : X ⟶ Y` over
-`Spec R`, with `Y` and `X` smooth over `Spec R` of relative dimensions `n` and `n + r`, the class
-of `det Ω_{X/R}` in the Picard group is the pullback of the class of `det Ω_{Y/R}` times the class
-of `det Ω_{X/Y}`. -/
+/-- *The canonical class of a smooth morphism.* For a smooth morphism $`f : X \longrightarrow Y`
+over $`\operatorname{Spec} R`, with {lean}`Y` and {lean}`X` smooth over $`\operatorname{Spec} R` of
+relative dimensions {lean}`n` and $`n + r`, the class of $`\det \Omega_{X/R}` in the Picard group is
+the pullback of the class of $`\det \Omega_{Y/R}` times the class of $`\det \Omega_{X/Y}`. -/
 theorem LineBundleClass.mk_determinant_relativeDifferentials :
     LineBundleClass.mk ((FiniteLocallyFreeSheaf.determinant X (n + r)).obj
         (FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials R X (n + r))) =

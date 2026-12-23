@@ -12,6 +12,9 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness along flat surjections on the source
@@ -26,9 +29,9 @@ finitely presented or quasi-compact.
 
 ## Main results
 
-* `AlgebraicGeometry.Smooth.of_comp_surjective`: smoothness descends along a flat surjection
-  on the source when the resulting morphism is locally of finite presentation.
-* `AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_locallyQuasiFinite_flat_surjective`:
+* {forward}`AlgebraicGeometry.Smooth.of_comp_surjective`: smoothness descends along a flat
+  surjection on the source when the resulting morphism is locally of finite presentation.
+* {forward}`AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_locallyQuasiFinite_flat_surjective`:
   smoothness of prescribed relative dimension descends along a locally quasi-finite flat
   surjection when the resulting morphism is locally of finite presentation.
 
@@ -88,8 +91,8 @@ theorem Smooth.of_comp_surjective {X' X S : Scheme.{u}} (u : X' ⟶ X) (f : X �
   exact Smooth.of_comp_surjective_of_field (K := S.residueField s)
     (pullback.snd u (pullback.fst f g)) (pullback.snd f g)
 
-/-- A locally finitely presented morphism is smooth of relative dimension `d` if its composite
-with a flat surjective locally quasi-finite morphism is smooth of relative dimension `d`. -/
+/-- A locally finitely presented morphism is smooth of relative dimension {lean}`d` if its composite
+with a flat surjective locally quasi-finite morphism is smooth of relative dimension {lean}`d`. -/
 theorem SmoothOfRelativeDimension.of_comp_locallyQuasiFinite_flat_surjective {d : ℕ}
     {Y X S : Scheme.{u}} (p : Y ⟶ X) (f : X ⟶ S)
     [LocallyQuasiFinite p] [Flat p] [Surjective p] [LocallyOfFinitePresentation f]

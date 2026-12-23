@@ -6,26 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine morphisms are local on the target, for instance search
 
 Mathlib proves that affine morphisms of schemes are local on the target through the instance
-`HasAffineProperty @IsAffineHom (fun X _ _ _ ↦ IsAffine X)`. Instance search cannot use it: the
-affine property is stored as a lambda whose type is a dependent function type, not
-`AffineTargetMorphismProperty`, so it cannot be assigned to the out-parameter of
-`HasAffineProperty`. Hence `IsZariskiLocalAtTarget @IsAffineHom` and
-`HasAffineProperty @IsAffineHom _` fail to synthesize.
+{forward_lean (ns := AlgebraicGeometry)}`HasAffineProperty @IsAffineHom (fun X _ _ _ ↦ IsAffine X)`.
+Instance search cannot use it: the affine property is stored as a lambda whose type is a dependent
+function type, not {forward_lean (ns := AlgebraicGeometry)}`AffineTargetMorphismProperty`, so it
+cannot be assigned to the out-parameter of
+{forward_lean (ns := AlgebraicGeometry)}`HasAffineProperty`. Hence
+{forward_lean (ns := AlgebraicGeometry)}`IsZariskiLocalAtTarget @IsAffineHom` and
+{forward_lean (ns := AlgebraicGeometry)}`HasAffineProperty @IsAffineHom _` fail to synthesize.
 
-This file restates the affine property as a constant of type `AffineTargetMorphismProperty`
-(`AlgebraicGeometry.isAffineAffineTarget`) and registers the instances through it, so instance
-search finds them. The same is done for quasi-compact and quasi-separated morphisms in
-`TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact`.
+This file restates the affine property as a constant of type
+{forward_lean (ns := AlgebraicGeometry)}`AffineTargetMorphismProperty`
+({forward}`AlgebraicGeometry.isAffineAffineTarget`) and registers the instances through it, so
+instance search finds them. The same is done for quasi-compact and quasi-separated morphisms in
+{module -checked}`TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact`.
 
 ## Main results
 
-* `AlgebraicGeometry.hasAffineProperty_isAffineHom`: the `HasAffineProperty` instance.
-* `AlgebraicGeometry.isZariskiLocalAtTarget_isAffineHom`: being affine is local on the target.
+* {forward}`AlgebraicGeometry.hasAffineProperty_isAffineHom`: the
+  {forward_lean (ns := AlgebraicGeometry)}`HasAffineProperty` instance.
+* {forward}`AlgebraicGeometry.isZariskiLocalAtTarget_isAffineHom`: being affine is local on the
+  target.
 -/
 
 public section
@@ -46,7 +54,7 @@ instance hasAffineProperty_isAffineHom :
     HasAffineProperty @IsAffineHom.{u} isAffineAffineTarget :=
   instHasAffinePropertyIsAffineHomIsAffine
 
-/-- **Being affine is local on the target.** -/
+/-- *Being affine is local on the target.* -/
 instance isZariskiLocalAtTarget_isAffineHom : IsZariskiLocalAtTarget @IsAffineHom.{u} :=
   HasAffineProperty.instIsZariskiLocalAtTarget (Q := isAffineAffineTarget)
 

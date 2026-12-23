@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Identity
 
 import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 
+set_option doc.verso true
+
 /-!
 # Monoidal identity coherence of quasicoherent pullback
 

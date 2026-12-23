@@ -10,57 +10,63 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Restriction
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 import Mathlib.Algebra.Category.ModuleCat.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits of quasicoherent sheaves
 
 The colimit, in the category of all sheaves of modules on a scheme, of a small diagram of
-quasicoherent sheaves is quasicoherent. On a spectrum it is the sheaf associated with the colimit
-of the modules of global sections, since the associated-sheaf functor `M ↦ M~` is a left adjoint
-and a quasicoherent sheaf is the sheaf associated with its global sections. Restriction to an
-open subscheme is also a left adjoint, so restriction to affine opens gives the result on
+quasicoherent sheaves is quasicoherent. On a spectrum it is the sheaf associated with the colimit of
+the modules of global sections, since the associated-sheaf functor $`M \mapsto \widetilde{M}` is a
+left adjoint and a quasicoherent sheaf is the sheaf associated with its global sections. Restriction
+to an open subscheme is also a left adjoint, so restriction to affine opens gives the result on
 arbitrary schemes, without Noetherian or separation assumptions.
 
 In particular direct sums of quasicoherent sheaves are quasicoherent, such as the direct sum of
 the homogeneous components of a graded quasicoherent algebra.
 
-Taking sections over an affine open preserves these colimits: on `Spec R`, global sections
-restrict to an equivalence between quasicoherent sheaves and `R`-modules (`tildeEquiv`), and an
-affine open is the image of the affine chart `Spec Γ(X, U) ⟶ X`. So the sections over an affine
-open of a direct sum of quasicoherent sheaves are the direct sum of their sections. This fails
-over non-quasicompact opens, where a section of a direct sum may have infinitely many nonzero
-components.
+Taking sections over an affine open preserves these colimits: on $`\operatorname{Spec} R`, global
+sections restrict to an equivalence between quasicoherent sheaves and $`R`-modules
+({forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`tildeEquiv`), and an affine open is the
+image of the affine chart $`\operatorname{Spec} \Gamma(X, U) \longrightarrow X`. So the sections
+over an affine open of a direct sum of quasicoherent sheaves are the direct sum of their sections.
+This fails over non-quasicompact opens, where a section of a direct sum may have infinitely many
+nonzero components.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.isQuasicoherent_of_isColimit`: a small colimit of quasicoherent
-  sheaves is quasicoherent;
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_isClosedUnderColimitsOfShape`: quasicoherence
-  is closed under small colimits;
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_containsZero`: the zero sheaf is
+* {forward}`TauCeti.AlgebraicGeometry.isQuasicoherent_of_isColimit`: a small colimit of
+  quasicoherent sheaves is quasicoherent;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_isClosedUnderColimitsOfShape`:
+  quasicoherence is closed under small colimits;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_containsZero`: the zero sheaf is
   quasicoherent;
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.hasBinaryBiproducts`: quasicoherent sheaves have
-  binary biproducts;
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_sigma`: a small coproduct of quasicoherent
-  sheaves is quasicoherent;
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_free_tensorObj`: the tensor product of a free
-  module with a quasicoherent module is quasicoherent;
-* `AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFunctorIso`: over an affine
-  open, sections are naturally global sections on the affine chart;
-* `TauCeti.AlgebraicGeometry.isColimitMapCoconeSectionsFunctor`,
-  `TauCeti.AlgebraicGeometry.preservesColimit_sectionsFunctor`, and
-  `TauCeti.AlgebraicGeometry.preservesColimit_parallelPair_zero_sectionsFunctor`: sections over an
-  affine open preserve small colimits, and in particular cokernels, of quasicoherent sheaves;
-* `TauCeti.AlgebraicGeometry.cokernelSectionsEquiv`: sections of `cokernel φ` over an affine open
-  are the quotient of the target sections by the range of `φ`;
-* `TauCeti.AlgebraicGeometry.toModule_sectionsFunctor_map_bijective`: the sections over an affine
-  open of a coproduct of quasicoherent sheaves are the direct sum of their sections.
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.hasBinaryBiproducts`: quasicoherent sheaves
+  have binary biproducts;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_sigma`: a small coproduct of
+  quasicoherent sheaves is quasicoherent;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_free_tensorObj`: the tensor product of
+  a free module with a quasicoherent module is quasicoherent;
+* {forward}`AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFunctorIso`: over an
+  affine open, sections are naturally global sections on the affine chart;
+* {forward}`TauCeti.AlgebraicGeometry.isColimitMapCoconeSectionsFunctor`,
+  {forward}`TauCeti.AlgebraicGeometry.preservesColimit_sectionsFunctor`, and
+  {forward}`TauCeti.AlgebraicGeometry.preservesColimit_parallelPair_zero_sectionsFunctor`: sections
+  over an affine open preserve small colimits, and in particular cokernels, of quasicoherent
+  sheaves;
+* {forward}`TauCeti.AlgebraicGeometry.cokernelSectionsEquiv`: sections of
+  $`\operatorname{cokernel}(\varphi)` over an affine open are the quotient of the target sections by
+  the range of $`\varphi`;
+* {forward}`TauCeti.AlgebraicGeometry.toModule_sectionsFunctor_map_bijective`: the sections over an
+  affine open of a coproduct of quasicoherent sheaves are the direct sum of their sections.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 (`M ↦ M~` commutes with direct sums)
-  and Proposition II.5.7; Corollary II.5.5 (global sections on `Spec R` give an equivalence of
-  quasicoherent sheaves with `R`-modules).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 ($`M \mapsto \widetilde{M}` commutes with
+  direct sums) and Proposition II.5.7; Corollary II.5.5 (global sections on $`\operatorname{Spec} R`
+  give an equivalence of quasicoherent sheaves with $`R`-modules).
 -/
 
 public section
@@ -118,8 +124,8 @@ theorem isQuasicoherent_of_isColimit {X : Scheme.{u}} {K : J ⥤ X.Modules}
     (isColimitOfPreserves (restrictFunctor U.val.ι) hc)
 
 variable (J) in
-/-- Quasicoherence is closed under small colimits in the category of all sheaves of modules, so
-the generic full-subcategory construction supplies these colimits in `QuasicoherentSheaf X`. -/
+/-- Quasicoherence is closed under small colimits in the category of all sheaves of modules, so the
+generic full-subcategory construction supplies these colimits in {lean}`QuasicoherentSheaf X`. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_isClosedUnderColimitsOfShape
     (X : Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderColimitsOfShape J where
@@ -133,8 +139,8 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_containsZero (X
     isQuasicoherent_of_isColimit (K := Functor.empty X.Modules) (c := asEmptyCocone _)
       (fun j ↦ j.as.elim) initialIsInitial⟩
 
-/-- Quasicoherent sheaves are closed under binary coproducts in `X.Modules`, so the preadditive
-category `QuasicoherentSheaf X` has binary biproducts. -/
+/-- Quasicoherent sheaves are closed under binary coproducts in {lean}`X.Modules`, so the
+preadditive category {lean}`QuasicoherentSheaf X` has binary biproducts. -/
 instance QuasicoherentSheaf.hasBinaryBiproducts (X : Scheme.{u}) :
     HasBinaryBiproducts (QuasicoherentSheaf X) :=
   have : HasBinaryCoproducts (QuasicoherentSheaf X) :=
@@ -149,7 +155,7 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_sigma {X : Sche
     (colimit.isColimit _)
 
 /-- The tensor product of a free module with a quasicoherent module is quasicoherent. This
-specializes `Scheme.Modules.isQuasicoherent_tensorObj`, whose scheme instance search cannot
+specializes {name}`Scheme.Modules.isQuasicoherent_tensorObj`, whose scheme instance search cannot
 recover from the free module of the underlying sheaf category. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_free_tensorObj {X : Scheme.{u}}
     {ι : Type u} (N : X.Modules) [N.IsQuasicoherent] :
@@ -177,8 +183,9 @@ private def isColimitMapCoconeModuleSpecΓFunctor {R : CommRingCat.{u}}
 
 variable {X : Scheme.{u}} {U : X.Opens}
 
-/-- Over an affine open `U`, the sections functor is global sections on the affine chart
-`Spec Γ(X, U) ⟶ X`, naturally in the module: the components are `fromSpecSectionsEquiv`. -/
+/-- Over an affine open {lean}`U`, the sections functor is global sections on the affine chart
+{lean}`Spec Γ(X, U) ⟶ X`, naturally in the module: the components are {name}`fromSpecSectionsEquiv`.
+-/
 def _root_.AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFunctorIso
     (hU : IsAffineOpen U) :
     restrictFunctor hU.fromSpec ⋙ moduleSpecΓFunctor ≅ sectionsFunctor U :=
@@ -191,8 +198,9 @@ def _root_.AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFuncto
     rw [LinearEquiv.symm_apply_eq, ← Scheme.Modules.Hom.fromSpecSectionsEquiv_naturality]
     exact congrArg _ ((M.fromSpecSectionsEquiv hU).apply_symm_apply x).symm
 
-/-- The components of `restrictFromSpecCompModuleSpecΓFunctorIso` are the inverses of
-`fromSpecSectionsEquiv`. -/
+/-- The components of
+{name (full := AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFunctorIso)}`restrictFromSpecCompModuleSpecΓFunctorIso`
+are the inverses of {name}`fromSpecSectionsEquiv`. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFunctorIso_hom_app
     (hU : IsAffineOpen U) (M : X.Modules) :
@@ -200,8 +208,9 @@ theorem _root_.AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFu
       ModuleCat.ofHom (M.fromSpecSectionsEquiv hU).symm.toLinearMap :=
   NatIso.ofComponents_hom_app _ _ M
 
-/-- The components of the inverse of `restrictFromSpecCompModuleSpecΓFunctorIso` are
-`fromSpecSectionsEquiv`. -/
+/-- The components of the inverse of
+{name (full := AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFunctorIso)}`restrictFromSpecCompModuleSpecΓFunctorIso`
+are {name}`fromSpecSectionsEquiv`. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFunctorIso_inv_app
     (hU : IsAffineOpen U) (M : X.Modules) :
@@ -210,7 +219,7 @@ theorem _root_.AlgebraicGeometry.IsAffineOpen.restrictFromSpecCompModuleSpecΓFu
   NatIso.ofComponents_inv_app _ _ M
 
 /-- Sections over an affine open send a colimit, in the category of all sheaves of modules, of a
-small diagram of quasicoherent sheaves to a colimit of `Γ(X, U)`-modules. -/
+small diagram of quasicoherent sheaves to a colimit of $`\Gamma(X, U)`-modules. -/
 def isColimitMapCoconeSectionsFunctor {K : J ⥤ X.Modules} (hK : ∀ j, (K.obj j).IsQuasicoherent)
     {c : Cocone K} (hc : IsColimit c) (hU : IsAffineOpen U) :
     IsColimit ((sectionsFunctor U).mapCocone c) :=
@@ -220,24 +229,24 @@ def isColimitMapCoconeSectionsFunctor {K : J ⥤ X.Modules} (hK : ∀ j, (K.obj 
       (fun j ↦ have := hK j; isQuasicoherent_restrictFunctor _ _)
       (isColimitOfPreserves (restrictFunctor hU.fromSpec) hc))
 
-/-- Sections over an affine open `U` preserve the colimit of any small diagram of quasicoherent
-`𝒪_X`-modules. -/
+/-- Sections over an affine open {lean}`U` preserve the colimit of any small diagram of
+quasicoherent $`\mathcal{O}_X`-modules. -/
 theorem preservesColimit_sectionsFunctor {K : J ⥤ X.Modules}
     (hK : ∀ j, (K.obj j).IsQuasicoherent) (hU : IsAffineOpen U) :
     PreservesColimit K (sectionsFunctor U) :=
   ⟨fun hc ↦ ⟨isColimitMapCoconeSectionsFunctor hK hc hU⟩⟩
 
-/-- Sections over an affine open `U` preserve the cokernel of a morphism of quasicoherent
-`𝒪_X`-modules. -/
+/-- Sections over an affine open {lean}`U` preserve the cokernel of a morphism of quasicoherent
+$`\mathcal{O}_X`-modules. -/
 theorem preservesColimit_parallelPair_zero_sectionsFunctor {M N : X.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) (hU : IsAffineOpen U) :
     PreservesColimit (parallelPair φ 0) (sectionsFunctor U) :=
   preservesColimit_sectionsFunctor (K := parallelPair φ 0)
     (by rintro (_ | _) <;> dsimp <;> infer_instance) hU
 
-/-- Over an affine open `U`, the sections of the cokernel of a morphism `φ : M ⟶ N` of
-quasicoherent `𝒪_X`-modules identify with
-`Γ(N, U) ⧸ LinearMap.range (ModuleCat.Hom.hom (R := Γ(X, U)) (φ.val.app (Opposite.op U)))`. -/
+/-- Over an affine open {lean}`U`, the sections of the cokernel of a morphism
+$`\varphi : M \longrightarrow N` of quasicoherent $`\mathcal{O}_X`-modules identify with
+{lean}`Γ(N, U) ⧸ LinearMap.range (ModuleCat.Hom.hom (R := Γ(X, U)) (φ.val.app (Opposite.op U)))`. -/
 def cokernelSectionsEquiv {M N : X.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent]
     (φ : M ⟶ N) (U : X.affineOpens) :
     (Γ(N, U.val) ⧸ LinearMap.range
@@ -247,8 +256,8 @@ def cokernelSectionsEquiv {M N : X.Modules} [M.IsQuasicoherent] [N.IsQuasicohere
   exact (PreservesCokernel.iso (sectionsFunctor U.val) φ ≪≫
     ModuleCat.cokernelIsoRangeQuotient ((sectionsFunctor U.val).map φ)).symm.toLinearEquiv
 
-/-- `cokernelSectionsEquiv` sends the quotient class of a section `s ∈ Γ(N, U)` to its image under
-the cokernel projection `(cokernel.π φ).app U`. -/
+/-- {name}`cokernelSectionsEquiv` sends the quotient class of a section $`s \in \Gamma(N, U)` to its
+image under the cokernel projection {lean}`(cokernel.π φ).app U`. -/
 @[simp]
 theorem cokernelSectionsEquiv_mk {M N : X.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent]
     (φ : M ⟶ N) (U : X.affineOpens) (s : Γ(N, U.val)) :
@@ -262,18 +271,18 @@ theorem cokernelSectionsEquiv_mk {M N : X.Modules} [M.IsQuasicoherent] [N.IsQuas
       (ModuleCat.cokernel_π_cokernelIsoRangeQuotient_hom (F.map φ))).symm
   exact congrArg (fun ψ : F.obj N ⟶ F.obj (cokernel φ) ↦ ψ s) hπ
 
-/-- The inverse of `cokernelSectionsEquiv` sends the image of `s ∈ Γ(N, U)` under `cokernel.π φ`
-to its quotient class modulo the range of `φ` on `U`. -/
+/-- The inverse of {name}`cokernelSectionsEquiv` sends the image of $`s \in \Gamma(N, U)` under
+{lean}`cokernel.π φ` to its quotient class modulo the range of {lean}`φ` on {lean}`U`. -/
 @[simp]
 theorem cokernelSectionsEquiv_symm_π {M N : X.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent]
     (φ : M ⟶ N) (U : X.affineOpens) (s : Γ(N, U.val)) :
     (cokernelSectionsEquiv φ U).symm ((cokernel.π φ).app U.val s) = Submodule.Quotient.mk s :=
   (LinearEquiv.symm_apply_eq _).mpr (cokernelSectionsEquiv_mk φ U s).symm
 
-/-- If `P` is the coproduct of a family of quasicoherent sheaves `Mᵢ`, with coprojections `gᵢ`,
-then over an affine open `U` the induced map `⨁ᵢ Γ(Mᵢ, U) → Γ(P, U)` is bijective. The scheme
-lives in a universe at least that of the index type, so that the direct sum is a module in the
-universe of the sections. -/
+/-- If {lean}`P` is the coproduct of a family of quasicoherent sheaves $`M_i`, with coprojections
+$`g_i`, then over an affine open {lean}`U` the induced map
+$`\bigoplus_i \Gamma(M_i, U) \to \Gamma(P, U)` is bijective. The scheme lives in a universe at least
+that of the index type, so that the direct sum is a module in the universe of the sections. -/
 theorem toModule_sectionsFunctor_map_bijective {ι : Type w} [DecidableEq ι]
     {X : Scheme.{max w u}} {U : X.Opens} {M : ι → X.Modules} [∀ i, (M i).IsQuasicoherent]
     {P : X.Modules} {g : ∀ i, M i ⟶ P} (hc : IsColimit (Cofan.mk P g)) (hU : IsAffineOpen U) :

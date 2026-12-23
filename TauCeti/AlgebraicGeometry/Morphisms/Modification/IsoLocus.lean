@@ -22,48 +22,51 @@ import TauCeti.AlgebraicGeometry.Normalization.Normal
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.Topology.NoetherianSpace.ClosedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Where a modification is an isomorphism
 
-Let `f : X ⟶ Y` be a modification, that is, a proper morphism which is an isomorphism over a dense
-open of `Y` with dense preimage, with `X` reduced and `Y` integral. This file locates its iso locus,
-the largest open of `Y` over which `f` is an isomorphism.
+Let $`f : X \longrightarrow Y` be a modification, that is, a proper morphism which is an isomorphism
+over a dense open of $`Y` with dense preimage, with $`X` reduced and $`Y` integral. This file
+locates its iso locus, the largest open of $`Y` over which $`f` is an isomorphism.
 
-Over the generic point of `Y`, the inverse of `f` gives a dominant section. By the valuative
-criterion this section extends over a neighbourhood of every point of `Y` whose local ring is a
-valuation ring, so `f` is an isomorphism near each such point. If `Y` is moreover normal, then `f`
-is an isomorphism near every point of `Y` over which it is quasi-finite at some point, for
-instance every point with finite fibre: since `Y` is its own normalization in its function field,
-the relative normalization of `Y` in `X` is `Y` itself, and Zariski's main theorem makes `f` an
+Over the generic point of $`Y`, the inverse of $`f` gives a dominant section. By the valuative
+criterion this section extends over a neighbourhood of every point of $`Y` whose local ring is a
+valuation ring, so $`f` is an isomorphism near each such point. If $`Y` is moreover normal, then
+$`f` is an isomorphism near every point of $`Y` over which it is quasi-finite at some point, for
+instance every point with finite fibre: since $`Y` is its own normalization in its function field,
+the relative normalization of $`Y` in $`X` is $`Y` itself, and Zariski's main theorem makes $`f` an
 open immersion on its quasi-finite locus.
 
-If `Y` is normal and locally Noetherian, its local rings at codimension-one points are discrete
-valuation rings, so the centre of `f`, the closed set of points over which `f` is not an
+If $`Y` is normal and locally Noetherian, its local rings at codimension-one points are discrete
+valuation rings, so the centre of $`f`, the closed set of points over which $`f` is not an
 isomorphism, has codimension at least two. On a surface it consists of closed points, finitely
-many when `Y` is Noetherian. This is the first step in factoring a proper birational morphism
+many when $`Y` is Noetherian. This is the first step in factoring a proper birational morphism
 of Noetherian regular surfaces into blowups of closed points: the morphism is an isomorphism
 away from finitely many closed points, at each of which one shows it factors through the blowup.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.mem_isoLocus_of_valuationRing`: a modification with reduced source
-  and integral target is an isomorphism near each point whose local ring is a valuation ring.
-* `AlgebraicGeometry.Scheme.Hom.isIso_fromNormalization_of_isModification`: the relative
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_isoLocus_of_valuationRing`: a modification with reduced
+  source and integral target is an isomorphism near each point whose local ring is a valuation ring.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_fromNormalization_of_isModification`: the relative
   normalization of a normal integral scheme in the source of a modification is trivial.
-* `AlgebraicGeometry.Scheme.Hom.mem_isoLocus_iff_exists_quasiFiniteAt`: over a normal integral
-  target, a modification with reduced source is an isomorphism near a point exactly when it is
-  quasi-finite at some point of its fibre.
-* `AlgebraicGeometry.Scheme.Hom.mem_isoLocus_of_finite_preimage_singleton`: such a modification is
-  an isomorphism near every point with finite fibre.
-* `AlgebraicGeometry.Scheme.Hom.mem_isoLocus_of_coheight_eq_one`: over a locally Noetherian
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_isoLocus_iff_exists_quasiFiniteAt`: over a normal
+  integral target, a modification with reduced source is an isomorphism near a point exactly when it
+  is quasi-finite at some point of its fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_isoLocus_of_finite_preimage_singleton`: such a
+  modification is an isomorphism near every point with finite fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_isoLocus_of_coheight_eq_one`: over a locally Noetherian
   normal integral target, it is an isomorphism near every point of codimension one.
-* `AlgebraicGeometry.Scheme.Hom.two_le_coheight_of_mem_centre`: under the same hypotheses, each
-  point of the centre has codimension at least two.
-* `AlgebraicGeometry.Scheme.Hom.centre_subset_closedPoints` and
-  `AlgebraicGeometry.Scheme.Hom.finite_centre`: over a normal, locally Noetherian, integral scheme
-  of dimension at most two, its centre consists of closed points; when the target is Noetherian,
-  it is finite.
+* {forward}`AlgebraicGeometry.Scheme.Hom.two_le_coheight_of_mem_centre`: under the same hypotheses,
+  each point of the centre has codimension at least two.
+* {forward}`AlgebraicGeometry.Scheme.Hom.centre_subset_closedPoints` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.finite_centre`: over a normal, locally Noetherian, integral
+  scheme of dimension at most two, its centre consists of closed points; when the target is
+  Noetherian, it is finite.
 
 ## References
 
@@ -71,8 +74,9 @@ away from finitely many closed points, at each of which one shows it factors thr
   a proper birational morphism with reduced source.
 * [The Stacks Project, Lemma 54.17.1](https://stacks.math.columbia.edu/tag/0C5R), whose proof
   starts from the codimension-one case on a regular surface.
-* This file adapts `QPainleve/AlgebraicGeometry/Morphisms/Modification/IsoLocus.lean` of
-  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+* This file adapts
+  [QPainleve/AlgebraicGeometry/Morphisms/Modification/IsoLocus.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Morphisms/Modification/IsoLocus.lean)
+  of [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public section
@@ -86,7 +90,7 @@ universe u
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- A modification with irreducible target has a dominant section over the generic point of its
-target: the inverse of `f` over a dense open, restricted to the generic point. -/
+target: the inverse of {lean}`f` over a dense open, restricted to the generic point. -/
 theorem exists_isDominant_section_genericPoint [IrreducibleSpace Y] [IsModification f] :
     ∃ s : Spec Y.functionField ⟶ X,
       s ≫ f = Y.fromSpecStalk (genericPoint Y) ∧ IsDominant s := by
@@ -104,7 +108,7 @@ theorem exists_isDominant_section_genericPoint [IrreducibleSpace Y] [IsModificat
     IsDominant.of_comp_of_isOpenImmersion _ U.ι
   exact ⟨s, hs, inferInstanceAs (IsDominant (_ ≫ inv (f ∣_ U) ≫ (f ⁻¹ᵁ U).ι))⟩
 
-/-- **A modification is an isomorphism at valuation rings.** A modification with reduced source and
+/-- *A modification is an isomorphism at valuation rings.* A modification with reduced source and
 integral target is an isomorphism over a neighbourhood of every point of the target whose local
 ring is a valuation ring. -/
 @[stacks 0BFP "(2), for valuation rings and an integral target"]
@@ -126,9 +130,9 @@ section Normal
 
 variable [IsReduced X] [IsIntegral Y] [IsNormalScheme Y] [IsModification f]
 
-/-- **The relative normalization along a modification of a normal scheme is trivial.** For a
-modification `f : X ⟶ Y` with reduced source and normal integral target, the normalization of `Y`
-in `X` is an isomorphism onto `Y`. -/
+/-- *The relative normalization along a modification of a normal scheme is trivial.* For a
+modification $`f : X \longrightarrow Y` with reduced source and normal integral target, the
+normalization of {lean}`Y` in {lean}`X` is an isomorphism onto {lean}`Y`. -/
 theorem isIso_fromNormalization_of_isModification : IsIso f.fromNormalization := by
   let g := Y.fromSpecStalk (genericPoint Y)
   obtain ⟨s, hs, hdom⟩ := f.exists_isDominant_section_genericPoint
@@ -162,7 +166,7 @@ theorem mem_isoLocus_of_quasiFiniteAt {x : X} (hx : f.QuasiFiniteAt x) : f x ∈
     simpa only [Category.assoc] using g.isoOpensRange_inv_comp
   exact f.le_isoLocus_of_isDominant_of_comp_eq_ι _ hs ⟨⟨x, f.mem_quasiFiniteLocus.mpr hx⟩, rfl⟩
 
-/-- **Zariski's main theorem for modifications.** A modification with reduced source and normal
+/-- *Zariski's main theorem for modifications.* A modification with reduced source and normal
 integral target is an isomorphism over a neighbourhood of a point exactly when it is quasi-finite
 at some point of the fibre. -/
 @[stacks 0BFP "(4), for a normal integral target"]
@@ -199,7 +203,7 @@ theorem two_le_coheight_of_mem_centre [IsLocallyNoetherian Y] {y : Y} (hy : y �
   exact Scheme.two_le_coheight_of_notMem (IsModification.dense_isoLocus f).nonempty
     (fun _ hz ↦ f.mem_isoLocus_of_coheight_eq_one hz) hnot
 
-/-- **The centre of a modification of a normal surface consists of closed points.** On a normal,
+/-- *The centre of a modification of a normal surface consists of closed points.* On a normal,
 locally Noetherian, integral scheme of dimension at most two, the points over which a modification
 with reduced source is not an isomorphism are closed. -/
 theorem centre_subset_closedPoints [IsLocallyNoetherian Y] (hY : topologicalKrullDim Y ≤ 2) :
@@ -208,7 +212,7 @@ theorem centre_subset_closedPoints [IsLocallyNoetherian Y] (hY : topologicalKrul
   exact isClosed_singleton_of_topologicalKrullDim_le_of_le_coheight hY
     (f.two_le_coheight_of_mem_centre hy)
 
-/-- **The centre of a modification of a normal surface is finite.** On a normal Noetherian integral
+/-- *The centre of a modification of a normal surface is finite.* On a normal Noetherian integral
 scheme of dimension at most two, a modification with reduced source is an isomorphism away from
 finitely many closed points. -/
 theorem finite_centre [IsNoetherian Y] (hY : topologicalKrullDim Y ≤ 2) : f.centre.Finite :=

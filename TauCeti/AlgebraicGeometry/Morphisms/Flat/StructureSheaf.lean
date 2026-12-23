@@ -10,35 +10,41 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import TauCeti.AlgebraicGeometry.RationalPoint.Basic
 public import TauCeti.AlgebraicGeometry.Geometrically.GlobalSections
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pushforward of the structure sheaf under flat base change
 
-A morphism of schemes `f : X ⟶ S` satisfies `f_* 𝒪_X = 𝒪_S` when every map
-`f.app V : Γ(S, V) ⟶ Γ(X, f⁻¹ V)` is an isomorphism; it suffices to ask this for affine `V`. This
-file shows that for a quasi-compact quasi-separated `f` this condition is stable under flat base
-change: for every flat `g : T ⟶ S`, the projection `p : T ×_S X ⟶ T` again satisfies
-`p_* 𝒪_{T ×_S X} = 𝒪_T`. On an
-affine open `U` of `T` lying over an affine open `V` of `S`, the sections of `T ×_S X` over
-`p⁻¹ U` are `Γ(X, f⁻¹ V) ⊗_{Γ(S, V)} Γ(T, U)` (Mathlib's
-`AlgebraicGeometry.isIso_pushoutSection_of_isQuasiSeparated_of_flat_right`), which is `Γ(T, U)`
-when `Γ(S, V) ⟶ Γ(X, f⁻¹ V)` is an isomorphism. Such opens form a basis of `T`, and a morphism of
-sheaves that is an isomorphism on a basis is an isomorphism.
+A morphism of schemes $`f : X \longrightarrow S` satisfies $`f_* \mathcal{O}_X = \mathcal{O}_S` when
+every map $`\operatorname{app}(f, V) : \Gamma(S, V) \longrightarrow \Gamma(X, f^{-1} V)` is an
+isomorphism; it suffices to ask this for affine $`V`. This file shows that for a quasi-compact
+quasi-separated $`f` this condition is stable under flat base change: for every flat
+$`g : T \longrightarrow S`, the projection $`p : T \times_S X \longrightarrow T` again satisfies
+$`p_* \mathcal{O}_{T \times_S X} = \mathcal{O}_T`. On an affine open $`U` of $`T` lying over an
+affine open $`V` of $`S`, the sections of $`T \times_S X` over $`p^{-1} U` are
+$`\Gamma(X, f^{-1} V) \otimes_{\Gamma(S, V)} \Gamma(T, U)` (Mathlib's
+{name}`AlgebraicGeometry.isIso_pushoutSection_of_isQuasiSeparated_of_flat_right`), which is
+$`\Gamma(T, U)` when $`\Gamma(S, V) \longrightarrow \Gamma(X, f^{-1} V)` is an isomorphism. Such
+opens form a basis of $`T`, and a morphism of sheaves that is an isomorphism on a basis is an
+isomorphism.
 
-Over an affine base `Y` only the global sections are needed: if `X` is quasi-compact and
-quasi-separated and `Γ(Y, 𝒪) ≅ Γ(X, 𝒪)`, then `f_* 𝒪_X = 𝒪_Y`, because over a basic open `D(r)`
-both rings of sections are localizations away from `r`. So every flat base change `T ×_Y X ⟶ T`
-induces an isomorphism on global sections. In particular, every flat base change of
-`X ⟶ Spec Γ(X, 𝒪)` induces an isomorphism on global sections. When its target is affine, this
-base change is the absolute affinization of its source.
+Over an affine base $`Y` only the global sections are needed: if $`X` is quasi-compact and
+quasi-separated and $`\Gamma(Y, \mathcal{O}) \cong \Gamma(X, \mathcal{O})`, then
+$`f_* \mathcal{O}_X = \mathcal{O}_Y`, because over a basic open $`D(r)` both rings of sections are
+localizations away from $`r`. So every flat base change $`T \times_Y X \longrightarrow T` induces an
+isomorphism on global sections. In particular, every flat base change of
+$`X \longrightarrow \operatorname{Spec} \Gamma(X, \mathcal{O})` induces an isomorphism on global
+sections. When its target is affine, this base change is the absolute affinization of its source.
 
-Over a field every base change is flat, so a quasi-compact quasi-separated scheme `X` over a field
-`K` with `Γ(X, 𝒪_X) = K` satisfies `p_* 𝒪_{X_T} = 𝒪_T` for *every* scheme `T` over `K`. This holds
-for a proper (more generally, universally closed and quasi-separated) integral scheme with a
-`K`-rational point, whose global functions are constant
-(`TauCeti.AlgebraicGeometry.appTop_bijective_of_section`). It is the hypothesis "`f_* 𝒪_X = 𝒪`
-universally" under which line bundles rigidified along a section of `X` have no automorphisms
-other than the identity, after every base change.
+Over a field every base change is flat, so a quasi-compact quasi-separated scheme $`X` over a field
+$`K` with $`\Gamma(X, \mathcal{O}_X) = K` satisfies $`p_* \mathcal{O}_{X_T} = \mathcal{O}_T` for
+_every_ scheme $`T` over $`K`. This holds for a proper (more generally, universally closed and
+quasi-separated) integral scheme with a $`K`-rational point, whose global functions are constant
+({name}`TauCeti.AlgebraicGeometry.appTop_bijective_of_section`). It is the hypothesis
+"$`f_* \mathcal{O}_X = \mathcal{O}` universally" under which line bundles rigidified along a section
+of $`X` have no automorphisms other than the identity, after every base change.
 
 The same universal equality holds for every universally closed quasi-separated geometrically
 reduced and geometrically connected scheme over a field, including reducible curves. No rational
@@ -46,38 +52,42 @@ point is needed in this version.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isIso_app_of_isBasis`: a morphism of schemes induces
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_app_of_isBasis`: a morphism of schemes induces
   isomorphisms on the sections over all opens once it does so over a basis of opens.
-* `TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_flat` and
-  `TauCeti.AlgebraicGeometry.isIso_app_pullback_snd_of_flat`: `f_* 𝒪_X = 𝒪_S` is stable under
-  flat base change for quasi-compact quasi-separated `f`, and
-  `TauCeti.AlgebraicGeometry.isIso_app_of_isPullback_of_flat` is the same for the projection of
-  any pullback square.
-* `AlgebraicGeometry.Scheme.Hom.isIso_app_of_isIso_appTop_of_isAffine`: over an affine target,
-  `f_* 𝒪_X = 𝒪_Y` for quasi-compact quasi-separated `X` as soon as `Γ(Y, 𝒪) ≅ Γ(X, 𝒪)`.
-* `TauCeti.AlgebraicGeometry.isIso_appTop_of_isPullback_of_flat`: over an affine base, an
-  isomorphism `Γ(Y, 𝒪) ≅ Γ(X, 𝒪)` for quasi-compact quasi-separated `X` survives flat base change.
-* `TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_isIso_appTop`: over a field, a
+* {forward}`TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_flat` and
+  {forward}`TauCeti.AlgebraicGeometry.isIso_app_pullback_snd_of_flat`:
+  $`f_* \mathcal{O}_X = \mathcal{O}_S` is stable under flat base change for quasi-compact
+  quasi-separated $`f`, and {forward}`TauCeti.AlgebraicGeometry.isIso_app_of_isPullback_of_flat` is
+  the same for the projection of any pullback square.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_app_of_isIso_appTop_of_isAffine`: over an affine
+  target, $`f_* \mathcal{O}_X = \mathcal{O}_Y` for quasi-compact quasi-separated $`X` as soon as
+  $`\Gamma(Y, \mathcal{O}) \cong \Gamma(X, \mathcal{O})`.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_appTop_of_isPullback_of_flat`: over an affine base, an
+  isomorphism $`\Gamma(Y, \mathcal{O}) \cong \Gamma(X, \mathcal{O})` for quasi-compact
+  quasi-separated $`X` survives flat base change.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_isIso_appTop`: over a field, a
   quasi-compact quasi-separated scheme with constant global functions satisfies
-  `p_* 𝒪_{X_T} = 𝒪_T` after every base change.
-* `TauCeti.AlgebraicGeometry.isIso_app_of_isPullback_of_isIso_appTop`: the same for the
-  projection `X ×_K T ⟶ T` of any pullback square.
-* `TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_section`: the same for a universally
+  $`p_* \mathcal{O}_{X_T} = \mathcal{O}_T` after every base change.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_app_of_isPullback_of_isIso_appTop`: the same for the
+  projection $`X \times_K T \longrightarrow T` of any pullback square.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_section`: the same for a universally
   closed quasi-separated integral scheme with a rational point, such as a proper one.
-* `TauCeti.AlgebraicGeometry.appTop_eq_of_comp_snd_eq`: for `X` quasi-compact and
-  quasi-separated over a field `K` with constant global functions, a regular function on
-  `X ×_K T` takes equal values at any two points with the same image in `T`.
-* `AlgebraicGeometry.Scheme.Hom.isIso_app_of_universallyClosed_of_geometricallyIntegral`: over a
-  field, a universally closed geometrically integral morphism satisfies `f_* 𝒪_X = 𝒪_{Spec K}`
-  without requiring quasi-separatedness or a rational point.
-* `isIso_app_pullback_fst_of_geometricallyReduced_of_geometricallyConnected`: the same universal
-  base-change equality for a universally closed quasi-separated geometrically reduced and
-  geometrically connected scheme over a field, without a rational point or irreducibility.
+* {forward}`TauCeti.AlgebraicGeometry.appTop_eq_of_comp_snd_eq`: for $`X` quasi-compact and
+  quasi-separated over a field $`K` with constant global functions, a regular function on
+  $`X \times_K T` takes equal values at any two points with the same image in $`T`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_app_of_universallyClosed_of_geometricallyIntegral`:
+  over a field, a universally closed geometrically integral morphism satisfies
+  $`f_* \mathcal{O}_X = \mathcal{O}_{\operatorname{Spec} K}` without requiring quasi-separatedness
+  or a rational point.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isIso_app_pullback_fst_of_geometricallyReduced_of_geometricallyConnected)}`isIso_app_pullback_fst_of_geometricallyReduced_of_geometricallyConnected`:
+  the same universal base-change equality for a universally closed quasi-separated geometrically
+  reduced and geometrically connected scheme over a field, without a rational point or
+  irreducibility.
 
 ## References
 
 * [The Stacks Project, Lemma 30.5.2](https://stacks.math.columbia.edu/tag/02KH), flat base change.
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
 -/
 
 public section
@@ -88,8 +98,9 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- A morphism of schemes `p : Y ⟶ X` induces isomorphisms `Γ(X, U) ≅ Γ(Y, p⁻¹ U)` for all opens
-`U` once it does so for the opens of a basis of `X`. -/
+/-- A morphism of schemes $`p : Y \longrightarrow X` induces isomorphisms
+$`\Gamma(X, U) \cong \Gamma(Y, p^{-1} U)` for all opens {lean}`U` once it does so for the opens of a
+basis of {lean}`X`. -/
 theorem Scheme.Hom.isIso_app_of_isBasis {X Y : Scheme.{u}} (p : Y ⟶ X) {ι : Type*}
     {B : ι → X.Opens} (hB : Opens.IsBasis (Set.range B)) (h : ∀ i, IsIso (p.app (B i)))
     (U : X.Opens) : IsIso (p.app U) := by
@@ -107,8 +118,8 @@ theorem Scheme.Hom.isIso_app_of_isIso_appTop {X Y : Scheme.{u}} [Subsingleton X]
   rwa [Subsingleton.elim y x]
 
 /-- A morphism from a quasi-compact quasi-separated scheme to an affine scheme which induces an
-isomorphism on global sections induces isomorphisms on the sections over all opens: `f_* 𝒪_X = 𝒪_Y`.
-For instance this applies to `X ⟶ Spec Γ(X, ⊤)`. -/
+isomorphism on global sections induces isomorphisms on the sections over all opens:
+$`f_* \mathcal{O}_X = \mathcal{O}_Y`. For instance this applies to {lean}`X ⟶ Spec Γ(X, ⊤)`. -/
 theorem Scheme.Hom.isIso_app_of_isIso_appTop_of_isAffine {X Y : Scheme.{u}} [IsAffine Y]
     [CompactSpace X] [QuasiSeparatedSpace X] (f : X ⟶ Y) [IsIso f.appTop] (U : Y.Opens) :
     IsIso (f.app U) := by
@@ -152,10 +163,11 @@ universe u
 
 variable {S X T : Scheme.{u}} (f : X ⟶ S) (g : T ⟶ S)
 
-/-- **Flat base change for `f_* 𝒪_X = 𝒪_S`.** If `f : X ⟶ S` is quasi-compact and
-quasi-separated and induces isomorphisms `Γ(S, V) ≅ Γ(X, f⁻¹ V)` for all affine opens `V`, then
-for every flat `g : T ⟶ S` the projection `T ×_S X ⟶ T` induces isomorphisms on the sections over
-all opens of `T`. -/
+/-- *Flat base change for $`f_* \mathcal{O}_X = \mathcal{O}_S`.* If $`f : X \longrightarrow S` is
+quasi-compact and quasi-separated and induces isomorphisms $`\Gamma(S, V) \cong \Gamma(X, f^{-1} V)`
+for all affine opens $`V`, then for every flat $`g : T \longrightarrow S` the projection
+$`T \times_S X \longrightarrow T` induces isomorphisms on the sections over all opens of {lean}`T`.
+-/
 theorem isIso_app_pullback_fst_of_flat [QuasiCompact f] [QuasiSeparated f] [Flat g]
     (hf : ∀ V : S.affineOpens, IsIso (f.app V)) (U : T.Opens) :
     IsIso ((pullback.fst g f).app U) := by
@@ -180,10 +192,11 @@ theorem isIso_app_pullback_fst_of_flat [QuasiCompact f] [QuasiSeparated f] [Flat
     have := hpush.isIso_inr_of_isIso
     rwa [Scheme.Hom.appLE_eq_app] at this
 
-/-- **Flat base change for `f_* 𝒪_X = 𝒪_S`, second projection.** If `f : X ⟶ S` is quasi-compact
-and quasi-separated and induces isomorphisms `Γ(S, V) ≅ Γ(X, f⁻¹ V)` on all affine opens `V` of
-`S`, then for every flat `g : T ⟶ S` the second projection `X ×_S T ⟶ T` induces isomorphisms on
-the sections over all opens of `T`. -/
+/-- *Flat base change for $`f_* \mathcal{O}_X = \mathcal{O}_S`, second projection.* If
+$`f : X \longrightarrow S` is quasi-compact and quasi-separated and induces isomorphisms
+$`\Gamma(S, V) \cong \Gamma(X, f^{-1} V)` on all affine opens $`V` of {lean}`S`, then for every flat
+$`g : T \longrightarrow S` the second projection $`X \times_S T \longrightarrow T` induces
+isomorphisms on the sections over all opens of {lean}`T`. -/
 theorem isIso_app_pullback_snd_of_flat [QuasiCompact f] [QuasiSeparated f] [Flat g]
     (hf : ∀ V : S.affineOpens, IsIso (f.app V)) (U : T.Opens) :
     IsIso ((pullback.snd f g).app U) := by
@@ -192,10 +205,11 @@ theorem isIso_app_pullback_snd_of_flat [QuasiCompact f] [QuasiSeparated f] [Flat
   exact (isIso_app_pullback_fst_of_flat f g hf U).comp_isIso'
     ((pullbackSymmetry f g).hom.isIso_app _ fun x _ ↦ ⟨(pullbackSymmetry f g).inv x, by simp⟩)
 
-/-- **Flat base change for `f_* 𝒪_X = 𝒪_S`, for a pullback square.** If `f : X ⟶ S` is
-quasi-compact and quasi-separated and induces isomorphisms `Γ(S, V) ≅ Γ(X, f⁻¹ V)` on all affine
-opens `V` of `S`, then for every flat `g : T ⟶ S` and every pullback square `P = X ×_S T` the
-projection `π : P ⟶ T` induces isomorphisms on the sections over all opens of `T`. -/
+/-- *Flat base change for $`f_* \mathcal{O}_X = \mathcal{O}_S`, for a pullback square.* If
+$`f : X \longrightarrow S` is quasi-compact and quasi-separated and induces isomorphisms
+$`\Gamma(S, V) \cong \Gamma(X, f^{-1} V)` on all affine opens $`V` of {lean}`S`, then for every flat
+$`g : T \longrightarrow S` and every pullback square $`P = X \times_S T` the projection
+$`\pi : P \longrightarrow T` induces isomorphisms on the sections over all opens of {lean}`T`. -/
 theorem isIso_app_of_isPullback_of_flat {P : Scheme.{u}} {f : X ⟶ S} {g : T ⟶ S} {pX : P ⟶ X}
     {π : P ⟶ T} (H : IsPullback pX π f g) [QuasiCompact f] [QuasiSeparated f] [Flat g]
     (hf : ∀ V : S.affineOpens, IsIso (f.app V)) (U : T.Opens) : IsIso (π.app U) := by
@@ -203,10 +217,11 @@ theorem isIso_app_of_isPullback_of_flat {P : Scheme.{u}} {f : X ⟶ S} {g : T �
   rw [← H.isoPullback_hom_snd, Scheme.Hom.comp_app]
   exact (isIso_app_pullback_snd_of_flat f g hf U).comp_isIso' h
 
-/-- **Flat base change for `Γ(Y, 𝒪) = Γ(X, 𝒪)`.** Let `f : X ⟶ Y` be a morphism from a
-quasi-compact quasi-separated scheme to an affine scheme which induces an isomorphism on global
-sections, for instance `X ⟶ Spec Γ(X, ⊤)`. Then every base change of `f` along a flat morphism
-`g : T ⟶ Y` again induces an isomorphism on global sections. -/
+/-- *Flat base change for $`\Gamma(Y, \mathcal{O}) = \Gamma(X, \mathcal{O})`.* Let
+$`f : X \longrightarrow Y` be a morphism from a quasi-compact quasi-separated scheme to an affine
+scheme which induces an isomorphism on global sections, for instance {lean}`X ⟶ Spec Γ(X, ⊤)`. Then
+every base change of {lean}`f` along a flat morphism $`g : T \longrightarrow Y` again induces an
+isomorphism on global sections. -/
 theorem isIso_appTop_of_isPullback_of_flat {P Y : Scheme.{u}} {f : X ⟶ Y} {g : T ⟶ Y}
     {f' : P ⟶ T} {g' : P ⟶ X} (H : IsPullback g' f' f g) [IsAffine Y] [CompactSpace X]
     [QuasiSeparatedSpace X] [Flat g] [IsIso f.appTop] : IsIso f'.appTop :=
@@ -214,27 +229,29 @@ theorem isIso_appTop_of_isPullback_of_flat {P Y : Scheme.{u}} {f : X ⟶ Y} {g :
 
 variable {K : Type u} [Field K]
 
-/-- **`f_* 𝒪_X = 𝒪` universally over a field.** If `X` is quasi-compact and quasi-separated over a
-field `K` and its global functions are the constants, then for every scheme `T` over `K` the
-projection `T ×_K X ⟶ T` induces isomorphisms on the sections over all opens of `T`. -/
+/-- *$`f_* \mathcal{O}_X = \mathcal{O}` universally over a field.* If {lean}`X` is quasi-compact and
+quasi-separated over a field {lean}`K` and its global functions are the constants, then for every
+scheme {lean}`T` over {lean}`K` the projection $`T \times_K X \longrightarrow T` induces
+isomorphisms on the sections over all opens of {lean}`T`. -/
 theorem isIso_app_pullback_fst_of_isIso_appTop (f : X ⟶ Spec (.of K)) [QuasiCompact f]
     [QuasiSeparated f] [IsIso f.appTop] (g : T ⟶ Spec (.of K)) (U : T.Opens) :
     IsIso ((pullback.fst g f).app U) :=
   isIso_app_pullback_fst_of_flat f g (fun V ↦ f.isIso_app_of_isIso_appTop V) U
 
-/-- **`f_* 𝒪_X = 𝒪` universally over a field, for a pullback square.** If `X` is quasi-compact
-and quasi-separated over a field `K` and its global functions are the constants, then for every
-pullback square `P = X ×_K T` the projection `π : P ⟶ T` induces isomorphisms on the sections over
-all opens of `T`. -/
+/-- *$`f_* \mathcal{O}_X = \mathcal{O}` universally over a field, for a pullback square.* If
+{lean}`X` is quasi-compact and quasi-separated over a field {lean}`K` and its global functions are
+the constants, then for every pullback square $`P = X \times_K T` the projection
+$`\pi : P \longrightarrow T` induces isomorphisms on the sections over all opens of {lean}`T`. -/
 theorem isIso_app_of_isPullback_of_isIso_appTop {P : Scheme.{u}} {f : X ⟶ Spec (.of K)}
     {g : T ⟶ Spec (.of K)} {pX : P ⟶ X} {π : P ⟶ T} (H : IsPullback pX π f g) [QuasiCompact f]
     [QuasiSeparated f] [IsIso f.appTop] (U : T.Opens) : IsIso (π.app U) :=
   isIso_app_of_isPullback_of_flat H (fun V ↦ f.isIso_app_of_isIso_appTop V) U
 
-/-- **`f_* 𝒪_X = 𝒪` universally for a proper integral scheme with a rational point.** If `X` is
-integral, universally closed and quasi-separated over a field `K` (for instance proper) and has a
-`K`-rational point, then for every scheme `T` over `K` the projection `T ×_K X ⟶ T` induces
-isomorphisms on the sections over all opens of `T`. -/
+/-- *$`f_* \mathcal{O}_X = \mathcal{O}` universally for a proper integral scheme with a rational
+point.* If {lean}`X` is integral, universally closed and quasi-separated over a field {lean}`K` (for
+instance proper) and has a {lean}`K`-rational point, then for every scheme {lean}`T` over {lean}`K`
+the projection $`T \times_K X \longrightarrow T` induces isomorphisms on the sections over all opens
+of {lean}`T`. -/
 theorem isIso_app_pullback_fst_of_section (f : X ⟶ Spec (.of K)) [IsIntegral X]
     [UniversallyClosed f] [QuasiSeparated f] {s : Spec (.of K) ⟶ X}
     (hs : s ≫ f = 𝟙 (Spec (.of K))) (g : T ⟶ Spec (.of K)) (U : T.Opens) :
@@ -243,10 +260,11 @@ theorem isIso_app_pullback_fst_of_section (f : X ⟶ Spec (.of K)) [IsIntegral X
     (ConcreteCategory.isIso_iff_bijective _).mpr (appTop_bijective_of_section hs)
   isIso_app_pullback_fst_of_isIso_appTop f g U
 
-/-- **Regular functions on a base change are constant along the fibres.** Let `X` be quasi-compact
-and quasi-separated over a field `K` with constant global functions, and `T` a scheme over `K`.
-A regular function `φ` on `X ×_K T` takes equal values at any two points `u`, `v` of `X ×_K T`
-with the same image in `T`: their pullbacks `u^*φ` and `v^*φ` agree. -/
+/-- *Regular functions on a base change are constant along the fibres.* Let {lean}`X` be
+quasi-compact and quasi-separated over a field {lean}`K` with constant global functions, and
+{lean}`T` a scheme over {lean}`K`. A regular function {lean}`φ` on $`X \times_K T` takes equal
+values at any two points {lean}`u`, {lean}`v` of $`X \times_K T` with the same image in {lean}`T`:
+their pullbacks $`u^*\varphi` and $`v^*\varphi` agree. -/
 theorem appTop_eq_of_comp_snd_eq {Y : Scheme.{u}} (f : X ⟶ Spec (.of K)) [QuasiCompact f]
     [QuasiSeparated f] [IsIso f.appTop] (g : T ⟶ Spec (.of K)) {u v : Y ⟶ pullback f g}
     (h : u ≫ pullback.snd f g = v ≫ pullback.snd f g) (φ : Γ(pullback f g, ⊤)) :
@@ -268,9 +286,11 @@ universe u
 
 variable {K : Type u} [Field K] {X T : Scheme.{u}}
 
-/-- A universally closed geometrically integral morphism `f : X ⟶ Spec K` over a field `K` induces
-isomorphisms `Γ(Spec K, V) ≅ Γ(X, f⁻¹ V)` on the sections over all opens `V` of `Spec K`, without
-requiring quasi-separatedness or a `K`-rational point of `X`. -/
+/-- A universally closed geometrically integral morphism
+$`f : X \longrightarrow \operatorname{Spec} K` over a field {lean}`K` induces isomorphisms
+$`\Gamma(\operatorname{Spec} K, V) \cong \Gamma(X, f^{-1} V)` on the sections over all opens
+{lean}`V` of $`\operatorname{Spec} K`, without requiring quasi-separatedness or a {lean}`K`-rational
+point of {lean}`X`. -/
 theorem isIso_app_of_universallyClosed_of_geometricallyIntegral
     (f : X ⟶ Spec (.of K)) [UniversallyClosed f] [GeometricallyIntegral f]
     (V : (Spec (.of K)).Opens) :
@@ -288,10 +308,10 @@ theorem isIso_app_of_universallyClosed_of_geometricallyIntegral
       (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of K)).inv)).mp h)
   exact f.isIso_app_of_isIso_appTop V
 
-/-- **Universal structure-sheaf equality for geometrically reduced connected schemes.** A
-universally closed quasi-separated geometrically reduced and geometrically connected scheme over
-a field satisfies `p_* 𝒪 = 𝒪` after base change by any scheme over that field. In particular the
-scheme is allowed to be reducible, and it need not have a rational point. -/
+/-- *Universal structure-sheaf equality for geometrically reduced connected schemes.* A universally
+closed quasi-separated geometrically reduced and geometrically connected scheme over a field
+satisfies $`p_* \mathcal{O} = \mathcal{O}` after base change by any scheme over that field. In
+particular the scheme is allowed to be reducible, and it need not have a rational point. -/
 theorem isIso_app_pullback_fst_of_geometricallyReduced_of_geometricallyConnected
     (f : X ⟶ Spec (.of K)) [UniversallyClosed f] [QuasiSeparated f]
     [GeometricallyReduced f] [GeometricallyConnected f]

@@ -17,71 +17,83 @@ public import TauCeti.RingTheory.KrullDimension.Fiber
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 import TauCeti.RingTheory.KrullDimension.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morphisms of relative dimension at most `d`
+# Morphisms of relative dimension at most $`d`
 
-A morphism of schemes `f : X ⟶ Y` has relative dimension at most `d` if every scheme-theoretic
-fibre `f.fiber y` has Krull dimension at most `d`. This is the fibrewise dimension bound in the
-definition of a family of curves: a proper, flat, finitely presented morphism of relative
-dimension at most one.
+A morphism of schemes $`f : X \longrightarrow Y` has relative dimension at most $`d` if every
+scheme-theoretic fibre {name}`AlgebraicGeometry.Scheme.Hom.fiber` of $`f` at $`y` has Krull
+dimension at most $`d`. This is the fibrewise dimension bound in the definition of a family of
+curves: a proper, flat, finitely presented morphism of relative dimension at most one.
 
-The fibre `f.fiber y` is homeomorphic to the set-theoretic fibre `f ⁻¹' {y}`, so the condition is
-topological. It is invariant under isomorphisms and local on both the source and the target in
-the Zariski topology. For a morphism locally of finite type it is stable under arbitrary base
-change: the fibre of a base change at `y'` is the base change of the fibre at the image of `y'`
-along the extension of residue fields, which does not change the Krull dimension of a scheme
-locally of finite type over a field. Without a finiteness hypothesis the bound is not stable
-under base change: `Spec K → Spec k` has relative dimension zero for every field extension
-`K / k`, while `Spec (K ⊗[k] K)` can have positive dimension when `K / k` is transcendental.
+The fibre {name}`AlgebraicGeometry.Scheme.Hom.fiber` of $`f` at $`y` is homeomorphic to the
+set-theoretic fibre {forward_lean}`f ⁻¹' {y}`, so the condition is topological. It is invariant
+under isomorphisms and local on both the source and the target in the Zariski topology. For a
+morphism locally of finite type it is stable under arbitrary base change: the fibre of a base change
+at $`y'` is the base change of the fibre at the image of $`y'` along the extension of residue
+fields, which does not change the Krull dimension of a scheme locally of finite type over a field.
+Without a finiteness hypothesis the bound is not stable under base change:
+$`\operatorname{Spec} K \to \operatorname{Spec} k` has relative dimension zero for every field
+extension $`K / k`, while $`\operatorname{Spec} (K \otimes_{k} K)` can have positive dimension when
+$`K / k` is transcendental.
 
-Over a valuation ring `R`, a flat morphism `X ⟶ Spec R` locally of finite type has no fibre of
-larger dimension than its generic fibre, so the generic fibre alone controls the relative
-dimension. On an affine open `Spec A` of `X` this is the ring-level inequality
-`dim (κ(p) ⊗[R] A) ≤ dim (Frac R ⊗[R] A)` (`Ideal.ringKrullDim_fiber_le_ringKrullDim_fiber_bot`).
+Over a valuation ring $`R`, a flat morphism $`X \longrightarrow \operatorname{Spec} R` locally of
+finite type has no fibre of larger dimension than its generic fibre, so the generic fibre alone
+controls the relative dimension. On an affine open $`\operatorname{Spec} A` of $`X` this is the
+ring-level inequality $`\dim(\kappa(p) \otimes_{R} A) \le \dim(\operatorname{Frac} R \otimes_{R} A)`
+({name}`Ideal.ringKrullDim_fiber_le_ringKrullDim_fiber_bot`).
 
-Relative dimensions add up under composition of morphisms locally of finite type. The input is
-the fibrewise dimension inequality: if `f : X ⟶ Y` is a morphism of relative dimension at most `d`
-with `X` locally Noetherian, then `dim X ≤ dim Y + d`. On affine charts this is the bound
-`dim S ≤ dim R + d` for a Noetherian algebra `S` over a ring `R` whose fibres `κ(p) ⊗[R] S` have
-dimension at most `d`
-(`ringKrullDim_le_ringKrullDim_add_of_ringKrullDim_fiber_le`). The fibre of `f ≫ g` over a point
-`z` is the base change of `f` along the fibre of `g` over `z`, a scheme locally of finite type
-over the field `κ(z)`, so the inequality bounds its dimension by `e + d`.
+Relative dimensions add up under composition of morphisms locally of finite type. The input is the
+fibrewise dimension inequality: if $`f : X \longrightarrow Y` is a morphism of relative dimension at
+most $`d` with $`X` locally Noetherian, then $`\dim X \le \dim Y + d`. On affine charts this is the
+bound $`\dim S \le \dim R + d` for a Noetherian algebra $`S` over a ring $`R` whose fibres
+$`\kappa(p) \otimes_{R} S` have dimension at most $`d`
+({name (full := TauCeti.ringKrullDim_le_ringKrullDim_add_of_ringKrullDim_fiber_le)}`ringKrullDim_le_ringKrullDim_add_of_ringKrullDim_fiber_le`).
+The fibre of $`f \gg g` over a point $`z` is the base change of $`f` along the fibre of $`g` over
+$`z`, a scheme locally of finite type over the field $`\kappa(z)`, so the inequality bounds its
+dimension by $`e + d`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.RelativeDimensionLE d f`: every fibre of `f` has Krull dimension at
-  most `d`.
-* `TauCeti.AlgebraicGeometry.relativeDimensionLE_iff_topologicalKrullDim_preimage_le`: the
+* {forward_lean}`TauCeti.AlgebraicGeometry.RelativeDimensionLE d f`: every fibre of $`f` has Krull
+  dimension at most $`d`.
+* {forward}`TauCeti.AlgebraicGeometry.relativeDimensionLE_iff_topologicalKrullDim_preimage_le`: the
   condition in terms of set-theoretic fibres.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_fiber_inter_eq`: in a fibre of a morphism locally
-  of finite type, a nonempty open part of an irreducible component has the dimension of the
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_fiber_inter_eq`: in a fibre of a morphism
+  locally of finite type, a nonempty open part of an irreducible component has the dimension of the
   component.
-* `TauCeti.AlgebraicGeometry.isOpenEmbedding_fiber`: the fibre of the restriction of a morphism
-  to an open subscheme is an open subspace of the fibre of the morphism.
-* `TauCeti.AlgebraicGeometry.RelativeDimensionLE.isZariskiLocalAtSource` and
-  `TauCeti.AlgebraicGeometry.RelativeDimensionLE.isZariskiLocalAtTarget`: locality.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_fiber_of_isPullback`: for `f` locally of finite
-  type, the fibres of a base change of `f` have the dimensions of the corresponding fibres of `f`.
-* `TauCeti.AlgebraicGeometry.RelativeDimensionLE.of_isPullback`: stability under base change of
-  morphisms locally of finite type.
-* `TauCeti.AlgebraicGeometry.relativeDimensionLE_iff_of_field`: over a field, the condition bounds
-  the Krull dimension of the source, hence the coheight of every point
-  (`TauCeti.AlgebraicGeometry.coheight_le_of_relativeDimensionLE_of_field`).
-* `TauCeti.AlgebraicGeometry.relativeDimensionLE_SpecMap_iff`: for `Spec S ⟶ Spec R`, the
-  condition bounds the Krull dimensions of the fibre rings `κ(p) ⊗[R] S`.
-* `TauCeti.AlgebraicGeometry.relativeDimensionLE_iff_topologicalKrullDim_preimage_genericPoint_le`:
-  a flat morphism locally of finite type to the spectrum of a valuation ring has relative
-  dimension at most `d` as soon as its generic fibre has dimension at most `d`.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_le_add_of_relativeDimensionLE`: for a morphism of
-  relative dimension at most `d` from a locally Noetherian scheme, `dim X ≤ dim Y + d`.
-* `TauCeti.AlgebraicGeometry.RelativeDimensionLE.comp`: relative dimensions at most `d` and `e`
-  compose to relative dimension at most `d + e` for morphisms locally of finite type.
-* `AlgebraicGeometry.Scheme.Hom.coheight_le_add_of_relativeDimensionLE`,
-  `AlgebraicGeometry.Scheme.Hom.coheight_le_add_of_krullDimLE`, and
-  `AlgebraicGeometry.Scheme.Hom.coheight_le_add_one_of_krullDimLE`: point codimension bounds
-  from `RelativeDimensionLE d` and a finite Krull-dimension bound on the base.
+* {forward}`TauCeti.AlgebraicGeometry.isOpenEmbedding_fiber`: the fibre of the restriction of a
+  morphism to an open subscheme is an open subspace of the fibre of the morphism.
+* {forward}`TauCeti.AlgebraicGeometry.RelativeDimensionLE.isZariskiLocalAtSource` and
+  {forward}`TauCeti.AlgebraicGeometry.RelativeDimensionLE.isZariskiLocalAtTarget`: locality.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_fiber_of_isPullback`: for $`f` locally of
+  finite type, the fibres of a base change of $`f` have the dimensions of the corresponding fibres
+  of $`f`.
+* {forward}`TauCeti.AlgebraicGeometry.RelativeDimensionLE.of_isPullback`: stability under base
+  change of morphisms locally of finite type.
+* {forward}`TauCeti.AlgebraicGeometry.relativeDimensionLE_iff_of_field`: over a field, the condition
+  bounds the Krull dimension of the source, hence the coheight of every point
+  ({forward}`TauCeti.AlgebraicGeometry.coheight_le_of_relativeDimensionLE_of_field`).
+* {forward}`TauCeti.AlgebraicGeometry.relativeDimensionLE_SpecMap_iff`: for
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, the condition bounds the Krull
+  dimensions of the fibre rings $`\kappa(p) \otimes_{R} S`.
+* {forward}`TauCeti.AlgebraicGeometry.relativeDimensionLE_iff_topologicalKrullDim_preimage_genericPoint_le`:
+  a flat morphism locally of finite type to the spectrum of a valuation ring has relative dimension
+  at most $`d` as soon as its generic fibre has dimension at most $`d`.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_le_add_of_relativeDimensionLE`: for a
+  morphism of relative dimension at most $`d` from a locally Noetherian scheme,
+  $`\dim X \le \dim Y + d`.
+* {forward}`TauCeti.AlgebraicGeometry.RelativeDimensionLE.comp`: relative dimensions at most $`d`
+  and $`e` compose to relative dimension at most $`d + e` for morphisms locally of finite type.
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_le_add_of_relativeDimensionLE`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.coheight_le_add_of_krullDimLE`, and
+  {forward}`AlgebraicGeometry.Scheme.Hom.coheight_le_add_one_of_krullDimLE`: point codimension
+  bounds from
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.RelativeDimensionLE)}`RelativeDimensionLE d` and a
+  finite Krull-dimension bound on the base.
 
 ## References
 
@@ -101,27 +113,29 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- A morphism of schemes `f : X ⟶ Y` has relative dimension at most `d` if every
-scheme-theoretic fibre `f.fiber y` has Krull dimension at most `d`. -/
+/-- A morphism of schemes $`f : X \longrightarrow Y` has relative dimension at most {lean}`d` if
+every scheme-theoretic fibre {name}`AlgebraicGeometry.Scheme.Hom.fiber` of $`f` at $`y` has Krull
+dimension at most {lean}`d`. -/
 class RelativeDimensionLE (d : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
   topologicalKrullDim_fiber_le (y : Y) : topologicalKrullDim (f.fiber y) ≤ d
 
 variable {d e : ℕ} {X Y Z : Scheme.{u}}
 
-/-- A morphism has relative dimension at most `d` if and only if every set-theoretic fibre has
-Krull dimension at most `d`. -/
+/-- A morphism has relative dimension at most {lean}`d` if and only if every set-theoretic fibre has
+Krull dimension at most {lean}`d`. -/
 theorem relativeDimensionLE_iff_topologicalKrullDim_preimage_le (f : X ⟶ Y) :
     RelativeDimensionLE d f ↔ ∀ y : Y, topologicalKrullDim (f ⁻¹' {y}) ≤ d := by
   simp_rw [← (f.fiberHomeo _).isHomeomorph.topologicalKrullDim_eq]
   exact ⟨fun h ↦ h.topologicalKrullDim_fiber_le, fun h ↦ ⟨h⟩⟩
 
-/-- Every set-theoretic fibre of a morphism of relative dimension at most `d` has Krull dimension
-at most `d`. -/
+/-- Every set-theoretic fibre of a morphism of relative dimension at most {lean}`d` has Krull
+dimension at most {lean}`d`. -/
 theorem RelativeDimensionLE.topologicalKrullDim_preimage_le (f : X ⟶ Y) [RelativeDimensionLE d f]
     (y : Y) : topologicalKrullDim (f ⁻¹' {y}) ≤ d :=
   (relativeDimensionLE_iff_topologicalKrullDim_preimage_le f).mp ‹_› y
 
-/-- A morphism of relative dimension at most `d` has relative dimension at most every `e ≥ d`. -/
+/-- A morphism of relative dimension at most {lean}`d` has relative dimension at most every
+$`e \ge d`. -/
 theorem RelativeDimensionLE.mono (f : X ⟶ Y) [RelativeDimensionLE d f] (hde : d ≤ e) :
     RelativeDimensionLE e f :=
   ⟨fun y ↦ (topologicalKrullDim_fiber_le y).trans (mod_cast hde)⟩
@@ -137,8 +151,8 @@ theorem topologicalKrullDim_fiber_inter_eq (f : X ⟶ Y) [LocallyOfFiniteType f]
   exact topologicalKrullDim_inter_eq_of_locallyOfFiniteType (K := Y.residueField y)
     (f.fiberToSpecResidueField y) hC.1 (isClosed_of_mem_irreducibleComponents C hC) hU hCU
 
-/-- The fibre over `y` of the restriction of `f` along an open immersion `i` is an open subspace
-of the scheme-theoretic fibre of `f` over `y`. -/
+/-- The fibre over {lean}`y` of the restriction of {lean}`f` along an open immersion {lean}`i` is an
+open subspace of the scheme-theoretic fibre of {lean}`f` over {lean}`y`. -/
 theorem isOpenEmbedding_fiber (i : Z ⟶ X) [IsOpenImmersion i] (f : X ⟶ Y) (y : Y) :
     IsOpenEmbedding ((f.fiberHomeo y).symm ∘ (f ⁻¹' {y}).restrictPreimage i) :=
   (f.fiberHomeo y).symm.isOpenEmbedding.comp (i.isOpenEmbedding.restrictPreimage _)
@@ -150,8 +164,8 @@ private theorem topologicalKrullDim_preimage_comp_le (i : Z ⟶ X) (hi : IsEmbed
   rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp]
   exact (hi.restrictPreimage (f ⁻¹' {y})).isInducing.topologicalKrullDim_le
 
-/-- Precomposing with an embedding whose range contains the fibre over `y` does not change that
-fibre. -/
+/-- Precomposing with an embedding whose range contains the fibre over {lean}`y` does not change
+that fibre. -/
 private theorem topologicalKrullDim_preimage_comp_eq (i : Z ⟶ X) (hi : IsEmbedding i)
     (f : X ⟶ Y) (y : Y) (hy : f ⁻¹' {y} ⊆ Set.range i) :
     topologicalKrullDim ((i ≫ f) ⁻¹' {y}) = topologicalKrullDim (f ⁻¹' {y}) := by
@@ -198,7 +212,7 @@ instance (priority := low) RelativeDimensionLE.of_locallyQuasiFinite (f : X ⟶ 
   have := isDiscrete_iff_discreteTopology.mp (f.isDiscrete_preimage_singleton y)
   exact_mod_cast topologicalKrullDim_zero_of_discreteTopology _
 
-/-- Having relative dimension at most `d` is invariant under isomorphisms of arrows. -/
+/-- Having relative dimension at most {lean}`d` is invariant under isomorphisms of arrows. -/
 instance RelativeDimensionLE.respectsIso (d : ℕ) :
     MorphismProperty.RespectsIso (@RelativeDimensionLE.{u} d) :=
   MorphismProperty.RespectsIso.mk _ (fun e f (_ : RelativeDimensionLE d f) ↦
@@ -206,7 +220,7 @@ instance RelativeDimensionLE.respectsIso (d : ℕ) :
     (fun e f (_ : RelativeDimensionLE d f) ↦
       RelativeDimensionLE.comp_isPreimmersion f e.hom)
 
-/-- Having relative dimension at most `d` is local on the source. -/
+/-- Having relative dimension at most {lean}`d` is local on the source. -/
 instance RelativeDimensionLE.isZariskiLocalAtSource (d : ℕ) :
     IsZariskiLocalAtSource (@RelativeDimensionLE.{u} d) := by
   refine .mk' (fun f U hf ↦ ?_) fun f ι U hU hf ↦ ?_
@@ -225,7 +239,7 @@ instance RelativeDimensionLE.isZariskiLocalAtSource (d : ℕ) :
   rw [← Set.preimage_comp, ← TopCat.coe_comp, ← Scheme.Hom.comp_base]
   exact topologicalKrullDim_preimage_le _ y
 
-/-- Having relative dimension at most `d` is local on the target. -/
+/-- Having relative dimension at most {lean}`d` is local on the target. -/
 instance RelativeDimensionLE.isZariskiLocalAtTarget (d : ℕ) :
     IsZariskiLocalAtTarget (@RelativeDimensionLE.{u} d) := by
   refine .mk' (fun f U (_ : RelativeDimensionLE d f) ↦ ?_) fun f ι U hU hf ↦ ?_
@@ -245,9 +259,9 @@ instance RelativeDimensionLE.isZariskiLocalAtTarget (d : ℕ) :
     fun x hx ↦ by simpa [Set.mem_singleton_iff.mp hx] using hi]
   exact topologicalKrullDim_preimage_le _ y
 
-/-- **Fibre dimension under base change.** For a cartesian square with `f` locally of finite
-type, the fibre of the base change `snd` over `y` has the Krull dimension of the fibre of `f`
-over `g y`. -/
+/-- *Fibre dimension under base change.* For a cartesian square with {lean}`f` locally of finite
+type, the fibre of the base change {lean}`snd` over {lean}`y` has the Krull dimension of the fibre
+of {lean}`f` over {lean}`g y`. -/
 theorem topologicalKrullDim_fiber_of_isPullback {P : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) [LocallyOfFiniteType f] (y : Y) :
     topologicalKrullDim (snd.fiber y) = topologicalKrullDim (f.fiber (g y)) := by
@@ -263,7 +277,7 @@ theorem topologicalKrullDim_fiber_of_isPullback {P : Scheme.{u}} {fst : P ⟶ X}
     topologicalKrullDim_pullback_Spec_map_of_field (K := Z.residueField (g y))
       (L := Y.residueField y) (f.fiberToSpecResidueField (g y))
 
-/-- Having relative dimension at most `d` is stable under base change of morphisms locally of
+/-- Having relative dimension at most {lean}`d` is stable under base change of morphisms locally of
 finite type. -/
 theorem RelativeDimensionLE.of_isPullback {P : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) [LocallyOfFiniteType f]
@@ -271,20 +285,21 @@ theorem RelativeDimensionLE.of_isPullback {P : Scheme.{u}} {fst : P ⟶ X} {snd 
   ⟨fun y ↦ (topologicalKrullDim_fiber_of_isPullback h y).trans_le
     (topologicalKrullDim_fiber_le (g y))⟩
 
-/-- The base change `pullback.snd f g` of a morphism `f` locally of finite type has relative
-dimension at most that of `f`. -/
+/-- The base change {lean}`pullback.snd f g` of a morphism {lean}`f` locally of finite type has
+relative dimension at most that of {lean}`f`. -/
 instance RelativeDimensionLE.pullback_snd (f : X ⟶ Z) (g : Y ⟶ Z) [LocallyOfFiniteType f]
     [RelativeDimensionLE d f] : RelativeDimensionLE d (pullback.snd f g) :=
   .of_isPullback (.of_hasPullback f g)
 
-/-- The base change `pullback.fst f g` of a morphism `g` locally of finite type has relative
-dimension at most that of `g`. -/
+/-- The base change {lean}`pullback.fst f g` of a morphism {lean}`g` locally of finite type has
+relative dimension at most that of {lean}`g`. -/
 instance RelativeDimensionLE.pullback_fst (f : X ⟶ Z) (g : Y ⟶ Z) [LocallyOfFiniteType g]
     [RelativeDimensionLE d g] : RelativeDimensionLE d (pullback.fst f g) :=
   .of_isPullback (IsPullback.of_hasPullback f g).flip
 
-/-- The morphism `Spec S ⟶ Spec R` induced by an `R`-algebra `S` has relative dimension at most `d`
-if and only if every fibre ring `κ(p) ⊗[R] S` has Krull dimension at most `d`. -/
+/-- The morphism $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` induced by an
+{lean}`R`-algebra {lean}`S` has relative dimension at most {lean}`d` if and only if every fibre ring
+$`\kappa(p) \otimes_{R} S` has Krull dimension at most {lean}`d`. -/
 theorem relativeDimensionLE_SpecMap_iff (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] :
     RelativeDimensionLE d (Spec.map (CommRingCat.ofHom (algebraMap R S))) ↔
       ∀ (p : Ideal R) [p.IsPrime], ringKrullDim (p.Fiber S) ≤ d := by
@@ -294,9 +309,10 @@ theorem relativeDimensionLE_SpecMap_iff (R S : Type u) [CommRing R] [CommRing S]
   have := p.isPrime
   exact (hdim p).trans_le (h p.asIdeal)
 
-/-- **Fibre dimensions over a valuation ring.** A flat morphism `f : X ⟶ Spec R` locally of finite
-type, for `R` a valuation ring, has relative dimension at most `d` if and only if its generic
-fibre has Krull dimension at most `d`: no fibre of `f` is larger than the generic fibre. -/
+/-- *Fibre dimensions over a valuation ring.* A flat morphism
+$`f : X \longrightarrow \operatorname{Spec} R` locally of finite type, for {lean}`R` a valuation
+ring, has relative dimension at most {lean}`d` if and only if its generic fibre has Krull dimension
+at most {lean}`d`: no fibre of {lean}`f` is larger than the generic fibre. -/
 theorem relativeDimensionLE_iff_topologicalKrullDim_preimage_genericPoint_le {R : Type u}
     [CommRing R] [IsDomain R] [ValuationRing R] (f : X ⟶ Spec (.of R)) [Flat f]
     [LocallyOfFiniteType f] :
@@ -328,8 +344,8 @@ theorem relativeDimensionLE_iff_topologicalKrullDim_preimage_genericPoint_le {R 
   exact (relativeDimensionLE_SpecMap_iff R Γ(X, U)).mpr fun p _ ↦
     (p.ringKrullDim_fiber_le_ringKrullDim_fiber_bot).trans hgen
 
-/-- A morphism `Spec S ⟶ Spec R` of relative dimension at most `d`, with `S` Noetherian, satisfies
-`dim S ≤ dim R + d`. -/
+/-- A morphism {lean}`Spec S ⟶ Spec R` of relative dimension at most {lean}`d`, with {lean}`S`
+Noetherian, satisfies $`\dim S \le \dim R + d`. -/
 private theorem ringKrullDim_le_add_of_relativeDimensionLE {R S : CommRingCat.{u}}
     [IsNoetherianRing S] (φ : R ⟶ S) [RelativeDimensionLE d (Spec.map φ)] :
     ringKrullDim S ≤ ringKrullDim R + d := by
@@ -338,8 +354,9 @@ private theorem ringKrullDim_le_add_of_relativeDimensionLE {R S : CommRingCat.{u
   exact ringKrullDim_le_ringKrullDim_add_of_ringKrullDim_fiber_le
     ((relativeDimensionLE_SpecMap_iff R S).mp ‹RelativeDimensionLE d (Spec.map φ)›)
 
-/-- If `f : X ⟶ Y` is a morphism of relative dimension at most `d` from a locally Noetherian
-scheme, then the Krull dimension of `X` is at most the Krull dimension of `Y` plus `d`. -/
+/-- If $`f : X \longrightarrow Y` is a morphism of relative dimension at most {lean}`d` from a
+locally Noetherian scheme, then the Krull dimension of {lean}`X` is at most the Krull dimension of
+{lean}`Y` plus {lean}`d`. -/
 theorem topologicalKrullDim_le_add_of_relativeDimensionLE [IsLocallyNoetherian X]
     (f : X ⟶ Y) [RelativeDimensionLE d f] :
     topologicalKrullDim X ≤ topologicalKrullDim Y + d := by
@@ -371,8 +388,9 @@ theorem topologicalKrullDim_le_add_of_relativeDimensionLE [IsLocallyNoetherian X
       gcongr
       exact (hU x).fromSpec.isEmbedding.isInducing.topologicalKrullDim_le
 
-/-- If `f : X ⟶ Y` and `g : Y ⟶ Z` are locally of finite type of relative dimensions at most `d`
-and `e`, then `f ≫ g` has relative dimension at most `d + e`. -/
+/-- If $`f : X \longrightarrow Y` and $`g : Y \longrightarrow Z` are locally of finite type of
+relative dimensions at most {lean}`d` and {lean}`e`, then $`f \gg g` has relative dimension at most
+$`d + e`. -/
 instance RelativeDimensionLE.comp (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyOfFiniteType f]
     [LocallyOfFiniteType g] [RelativeDimensionLE d f] [RelativeDimensionLE e g] :
     RelativeDimensionLE (d + e) (f ≫ g) := by
@@ -394,8 +412,8 @@ instance RelativeDimensionLE.comp (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyOfFiniteTy
   gcongr
   exact topologicalKrullDim_fiber_le z
 
-/-- A scheme over a field has relative dimension at most `d` over it if and only if its Krull
-dimension is at most `d`. -/
+/-- A scheme over a field has relative dimension at most {lean}`d` over it if and only if its Krull
+dimension is at most {lean}`d`. -/
 theorem relativeDimensionLE_iff_of_field {K : Type u} [Field K] (f : X ⟶ Spec (.of K)) :
     RelativeDimensionLE d f ↔ topologicalKrullDim X ≤ d := by
   have hpre (y : Spec (.of K)) : f ⁻¹' {y} = Set.univ :=
@@ -407,8 +425,8 @@ theorem relativeDimensionLE_iff_of_field {K : Type u} [Field K] (f : X ⟶ Spec 
   obtain ⟨y⟩ : Nonempty (PrimeSpectrum K) := inferInstance
   exact ⟨fun h ↦ h y, fun h _ ↦ h⟩
 
-/-- Every point of a scheme of relative dimension at most `d` over a field has coheight at most
-`d`. -/
+/-- Every point of a scheme of relative dimension at most {lean}`d` over a field has coheight at
+most {lean}`d`. -/
 theorem coheight_le_of_relativeDimensionLE_of_field {K : Type u} [Field K]
     (f : X ⟶ Spec (.of K)) [RelativeDimensionLE d f] (x : X) : Order.coheight x ≤ d := by
   exact_mod_cast (coheight_le_topologicalKrullDim x).trans
@@ -437,8 +455,8 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 universe u
 
-/-- Every point of a locally Noetherian scheme of relative dimension at most `d` over a scheme of
-Krull dimension at most `e` has codimension at most `d + e`. -/
+/-- Every point of a locally Noetherian scheme of relative dimension at most {lean}`d` over a scheme
+of Krull dimension at most {lean}`e` has codimension at most $`d + e`. -/
 theorem coheight_le_add_of_relativeDimensionLE {X Y : Scheme.{u}} [IsLocallyNoetherian X]
     (f : X ⟶ Y) {d : ℕ} [TauCeti.AlgebraicGeometry.RelativeDimensionLE d f]
     {e : ℕ} (hY : topologicalKrullDim Y ≤ e) (x : X) :
@@ -450,8 +468,8 @@ theorem coheight_le_add_of_relativeDimensionLE {X Y : Scheme.{u}} [IsLocallyNoet
         ((add_le_add_left hY _).trans_eq (by rw [Nat.cast_add, add_comm])))
   exact_mod_cast hx
 
-/-- Every point of a locally Noetherian scheme of relative dimension at most `d` over a ring of
-Krull dimension at most `e` has codimension at most `d + e`. -/
+/-- Every point of a locally Noetherian scheme of relative dimension at most {lean}`d` over a ring
+of Krull dimension at most {lean}`e` has codimension at most $`d + e`. -/
 theorem coheight_le_add_of_krullDimLE {R : Type u} [CommRing R] (e : ℕ)
     [Ring.KrullDimLE e R] {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) [IsLocallyNoetherian X]
     {d : ℕ} [TauCeti.AlgebraicGeometry.RelativeDimensionLE d toBase] (x : X) :
@@ -460,8 +478,8 @@ theorem coheight_le_add_of_krullDimLE {R : Type u} [CommRing R] (e : ℕ)
     ((PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim R).trans_le
       (Order.KrullDimLE.krullDim_le (n := e) (α := PrimeSpectrum R))) x
 
-/-- Every point of a locally Noetherian scheme of relative dimension at most `d` over a ring of
-Krull dimension at most one has codimension at most `d + 1`. -/
+/-- Every point of a locally Noetherian scheme of relative dimension at most {lean}`d` over a ring
+of Krull dimension at most one has codimension at most $`d + 1`. -/
 theorem coheight_le_add_one_of_krullDimLE {R : Type u} [CommRing R] [Ring.KrullDimLE 1 R]
     {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) [IsLocallyNoetherian X]
     {d : ℕ} [TauCeti.AlgebraicGeometry.RelativeDimensionLE d toBase] (x : X) :

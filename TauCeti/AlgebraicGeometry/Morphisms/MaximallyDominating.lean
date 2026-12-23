@@ -16,6 +16,9 @@ import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.Topology.Irreducible
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximally dominating morphisms
@@ -32,19 +35,20 @@ from maximal domination to density holds for every source. Dominance alone permi
 components of the source whose generic points do not map to component-generic points of the target.
 
 Maximal domination is stable under flat base change. More precisely, a component-generic point of
-`X ×_Z Y` lying over a component-generic point of `Z` maps to a component-generic point of `Y`,
-because over a point of `Z` the projection to `Y` is a base change of a scheme over a field, hence
-flat. No finiteness is needed for this.
+$`X \times_Z Y` lying over a component-generic point of $`Z` maps to a component-generic point of
+$`Y`, because over a point of $`Z` the projection to $`Y` is a base change of a scheme over a field,
+hence flat. No finiteness is needed for this.
 
 Maximal domination is local on the source and on the target, so it passes to the restriction
-`f ∣_ U` over an open `U` of the target by `IsZariskiLocalAtTarget.restrict`, and it descends
-along composition with an open immersion. For an
-irreducible source it says that the generic point maps to a component-generic point, so dominant
-morphisms from irreducible schemes are maximally dominating. The residue-field point
-`Spec κ(y) ⟶ Y` is maximally dominating exactly when `y` is a component-generic point.
+{forward_lean}`f ∣_ U` over an open $`U` of the target by
+{name (full := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict)}`IsZariskiLocalAtTarget.restrict`,
+and it descends along composition with an open immersion. For an irreducible source it says that the
+generic point maps to a component-generic point, so dominant morphisms from irreducible schemes are
+maximally dominating. The residue-field point $`\operatorname{Spec} \kappa(y) \longrightarrow Y` is
+maximally dominating exactly when $`y` is a component-generic point.
 
-This follows M. Temkin, *Tame distillation and desingularization by p-alterations* (2017),
-§4.1.1. The construction uses Mathlib's `genericPoints`, scheme coproducts, and canonical
+This follows M. Temkin, _Tame distillation and desingularization by p-alterations_ (2017),
+§4.1.1. The construction uses Mathlib's {name}`genericPoints`, scheme coproducts, and canonical
 morphisms from spectra of residue fields.
 -/
 
@@ -152,15 +156,17 @@ theorem isMaximallyDominating_of_isOpenImmersion (f : X ⟶ Y) [IsOpenImmersion 
   f.isMaximallyDominating_of_generalizingMap f.isOpenEmbedding.generalizingMap
 
 /-- Every universal homeomorphism is maximally dominating, since it is a homeomorphism. This
-covers thickenings, such as the inclusion `X_red ⟶ X` of the reduction. -/
+covers thickenings, such as the inclusion $`X_{\mathrm{red}} \longrightarrow X` of the reduction. -/
 @[simp]
 theorem isMaximallyDominating_of_isUniversalHomeomorphism (f : X ⟶ Y)
     [TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism f] : IsMaximallyDominating f :=
   have hf := TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.isHomeomorph f
   f.isMaximallyDominating_of_generalizingMap hf.isOpenEmbedding.generalizingMap
 
-/-- A component-generic point `ξ` of `X ×_Z Y` whose image in `Z` is a component-generic point
-maps to a component-generic point of `Y`. Nothing is assumed of `f` or `g`. -/
+/-- A component-generic point {lean}`ξ` of $`X \times_Z Y` whose image in {lean}`Z` is a
+component-generic point maps to a component-generic point of {lean}`Y`. Nothing is assumed of
+{lean}`f` or {lean}`g`.
+-/
 theorem _root_.AlgebraicGeometry.Scheme.pullback_snd_mem_genericPoints (f : X ⟶ Z) (g : Y ⟶ Z)
     {ξ : ↥(pullback f g)} (hξ : ξ ∈ genericPoints ↥(pullback f g))
     (hz : g (pullback.snd f g ξ) ∈ genericPoints Z) :
@@ -186,8 +192,10 @@ theorem _root_.AlgebraicGeometry.Scheme.pullback_snd_mem_genericPoints (f : X �
   have := hξ _ (hξ' ▸ hξ''.map (pullback.fst (pullback.snd f g) (g.fiberι z)).continuous)
   rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply, this]
 
-/-- **Flat base change.** The base change `X ×_Z Y ⟶ Y` of a maximally dominating morphism
-`f : X ⟶ Z` along a flat morphism `g : Y ⟶ Z` is maximally dominating. -/
+/-- *Flat base change.* The base change $`X \times_Z Y \longrightarrow Y` of a maximally dominating
+morphism $`f : X \longrightarrow Z` along a flat morphism $`g : Y \longrightarrow Z` is maximally
+dominating.
+-/
 theorem IsMaximallyDominating.pullback_snd {f : X ⟶ Z} (hf : f.IsMaximallyDominating)
     (g : Y ⟶ Z) [Flat g] : (pullback.snd f g).IsMaximallyDominating := by
   refine (isMaximallyDominating_iff _).mpr fun ξ hξ ↦
@@ -245,8 +253,9 @@ theorem
 theorem isMaximallyDominating_of_isEmpty (f : X ⟶ Y) [IsEmpty X] : f.IsMaximallyDominating :=
   fun x ↦ isEmptyElim x
 
-/-- If the composite of `f` with an open immersion is maximally dominating, then so is `f`: a
-point of `Y` is component-generic exactly when its image under the open immersion is. -/
+/-- If the composite of {lean}`f` with an open immersion is maximally dominating, then so is
+{lean}`f`: a point of {lean}`Y` is component-generic exactly when its image under the open immersion
+is. -/
 theorem IsMaximallyDominating.of_comp_of_isOpenImmersion {f : X ⟶ Y} {g : Y ⟶ Z}
     [IsOpenImmersion g] (h : (f ≫ g).IsMaximallyDominating) : f.IsMaximallyDominating :=
   fun x hx ↦ by
@@ -298,9 +307,10 @@ theorem isMaximallyDominating_of_isDominant [IrreducibleSpace X] (f : X ⟶ Y) [
   have := f.irreducibleSpace_of_isDominant
   (isMaximallyDominating_iff_isDominant f).mpr inferInstance
 
-/-- The canonical morphism `Spec κ(y) ⟶ Y` from the spectrum of the residue field at `y` is
-maximally dominating exactly when `y` is a component-generic point of `Y`. For instance the
-inclusion of the origin of the affine line over a field is not maximally dominating. -/
+/-- The canonical morphism $`\operatorname{Spec} \kappa(y) \longrightarrow Y` from the spectrum of
+the residue field at {lean}`y` is maximally dominating exactly when {lean}`y` is a component-generic
+point of {lean}`Y`. For instance the inclusion of the origin of the affine line over a field is not
+maximally dominating. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.Scheme.isMaximallyDominating_fromSpecResidueField_iff (y : Y) :
     (Y.fromSpecResidueField y).IsMaximallyDominating ↔ y ∈ genericPoints Y := by

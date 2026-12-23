@@ -9,16 +9,18 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.RationalSection
 public import TauCeti.AlgebraicGeometry.LineBundle.Class
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Basic
 
+set_option doc.verso true
+
 /-!
 # Top forms with anticanonical pole divisor
 
-On an integral scheme smooth of relative dimension `n` over an affine base, an effective
-anticanonical divisor `D` gives a nonzero rational top form with divisor `-D`. The top form
-is a generic germ of the sheaf of top differentials. If `a` is a local equation of `D`,
-the form is a regular frame divided by `a`, including when the divisor has multiplicities.
+On an integral scheme smooth of relative dimension $`n` over an affine base, an effective
+anticanonical divisor $`D` gives a nonzero rational top form with divisor $`-D`. The top form
+is a generic germ of the sheaf of top differentials. If $`a` is a local equation of $`D`,
+the form is a regular frame divided by $`a`, including when the divisor has multiplicities.
 
-This specializes the Cartier-denominator construction in
-[QPainleve, Modules/Differentials/Divisor.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Modules/Differentials/Divisor.lean)
+This specializes the Cartier-denominator construction in [QPainleve,
+Modules/Differentials/Divisor.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Modules/Differentials/Divisor.lean)
 (Apache-2.0).
 -/
 
@@ -35,13 +37,14 @@ universe u
 
 variable {X : Scheme.{u}} [IsIntegral X] {I : X.IdealSheafData}
 
-/-- An effective anticanonical divisor on a smooth integral scheme determines an isomorphism
-`e : I.sheaf ≅ Ωⁿ_{X/R}` and a nonzero rational top form `ω = hI.rationalSection e` with
-precisely that pole divisor. On an affine open where the divisor has equation `a`, multiplying
-`ω` by `a` yields the regular frame `e (sectionMk a)` of the top differential sheaf. Retaining
-`e` lets callers apply the pole-clearing (`mem_sections_iff_exists_germ_eq_smul_rationalSection`),
-regularity (`rationalSection_mem_range_germ_iff`), and complement normalization
-(`germ_hom_app_sectionMk_one`) lemmas directly to `ω`. -/
+/-- An effective anticanonical divisor on a smooth integral scheme determines an isomorphism $`e` :
+{lean}`I.sheaf` $`\cong \Omega^n_{X/R}` and a nonzero rational top form $`\omega` equal to
+{name}`rationalSection` applied to {lean}`hI` and $`e` with precisely that pole divisor. On an
+affine open where the divisor has equation $`a`, multiplying $`\omega` by $`a` yields the regular
+frame $`e(\operatorname{sectionMk}(a))` of the top differential sheaf. Retaining $`e` lets callers
+apply the pole-clearing ({name}`mem_sections_iff_exists_germ_eq_smul_rationalSection`), regularity
+({name}`rationalSection_mem_range_germ_iff`), and complement normalization
+({name}`germ_hom_app_sectionMk_one`) lemmas directly to $`\omega`. -/
 theorem exists_rationalTopForm (hI : I.IsEffectiveCartier) (R : Type u) [CommRing R]
     [X.Over (Spec (.of R))] (n : ℕ) [SmoothOfRelativeDimension n (X ↘ Spec (.of R))]
     (hK : LineBundleClass.mk hI.toInvertibleSheaf =

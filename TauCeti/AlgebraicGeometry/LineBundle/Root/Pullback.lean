@@ -9,34 +9,51 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Root.Basic
 public import TauCeti.CategoryTheory.Core
 public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import Mathlib.CategoryTheory.Category.Cat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of roots of a line bundle
 
-For a morphism of schemes `f : X ⟶ Y` and a line bundle `L` on `Y`, pullback carries an `n`-th root
-`(M, φ : M^{⊗n} ≅ L)` of `L` to the root of `f^*L` given by `f^*M` and the isomorphism
-`(f^*M)^{⊗n} ≅ f^*(M^{⊗n}) ≅ f^*L`, for every natural number `n`. The first comparison is the
-inverse of `(InvertibleSheaf.pullback f).mapTensorPowIso`. These functors are the restriction maps
-between the groupoids of `n`-th roots over varying schemes.
+For a morphism of schemes $`f : X \longrightarrow Y` and a line bundle $`L` on $`Y`, pullback
+carries an $`n`-th root $`(M, \varphi : M^{\otimes n} \cong L)` of $`L` to the root of $`f^*L` given
+by $`f^*M` and the isomorphism $`(f^*M)^{\otimes n} \cong f^*(M^{\otimes n}) \cong f^*L`, for every
+natural number $`n`. The first comparison is the inverse of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundle.Root)}`(InvertibleSheaf.pullback f).mapTensorPowIso`.
+These functors are the restriction maps between the groupoids of $`n`-th roots over varying schemes.
 
 All comparisons below are isomorphisms of roots whose underlying isomorphism of line bundles is the
 corresponding comparison for pullback of line bundles.
 
 ## Main declarations
 
-All names are in `TauCeti.AlgebraicGeometry.LineBundle.Root`.
+All names are in {name}`TauCeti.AlgebraicGeometry.LineBundle.Root`.
 
-* `pullback f L n : Root L n ⥤ Root (f^*L) n`: pullback of roots;
-* `pullbackId` and `pullbackComp`: its comparisons for the identity and for a composite;
-* `mapIsoCompPullback`: pullback commutes with the equivalences `mapIso e n` induced by an
-  isomorphism `e : L ≅ K`;
-* `pullbackTrivialIso`: pullback preserves the trivial root of the structure sheaf;
-* `restriction w L n : Root (g^*L) n ⥤ Root (h^*L) n`: restriction of roots along a commutative
-  triangle `w : f ≫ g = h`, with `restrictionId` and `restrictionComp`;
-* `restrictionComp_assoc`, `restrictionComp_comp_id` and `restrictionComp_id_comp`: the coherence of
-  these comparisons;
-* `pseudofunctor L n`: the groupoids of `n`-th roots of the pullbacks of `L : InvertibleSheaf X`, as
-  a pseudofunctor on the schemes over `X`.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.pullback)}`pullback` $`f, L, n`, a
+  functor $`\operatorname{Root}(L, n) \to \operatorname{Root}(f^*L, n)`: pullback of roots;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.pullbackId)}`pullbackId` and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.pullbackComp)}`pullbackComp`: its
+  comparisons for the identity and for a composite;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.mapIsoCompPullback)}`mapIsoCompPullback`:
+  pullback commutes with the equivalences
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundle.Root)}`mapIso e n` induced by an
+  isomorphism $`e : L \cong K`;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.pullbackTrivialIso)}`pullbackTrivialIso`:
+  pullback preserves the trivial root of the structure sheaf;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.restriction)}`restriction` $`w, L, n`,
+  a functor $`\operatorname{Root}(g^*L, n) \to \operatorname{Root}(h^*L, n)`: restriction of roots
+  along a commutative triangle $`w : f \gg g = h`, with
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.restrictionId)}`restrictionId` and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.restrictionComp)}`restrictionComp`;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.restrictionComp_assoc)}`restrictionComp_assoc`,
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.restrictionComp_comp_id)}`restrictionComp_comp_id`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundle.Root.restrictionComp_id_comp)}`restrictionComp_id_comp`:
+  the coherence of these comparisons;
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundle.Root)}`pseudofunctor L n`: the groupoids
+  of $`n`-th roots of the pullbacks of $`L`, an invertible sheaf on $`X`, as a pseudofunctor on the
+  schemes over $`X`.
 
 ## References
 
@@ -59,8 +76,10 @@ variable {V W X Y Z : Scheme.{u}}
 
 namespace Root
 
-/-- Pullback of `n`-th roots along `f : X ⟶ Y`: the root `(M, φ)` of `L` goes to `f^*M` with the
-isomorphism `(f^*M)^{⊗n} ≅ f^*(M^{⊗n}) ≅ f^*L`, and an arrow `ρ` goes to `f^*ρ`. -/
+/-- Pullback of {lean}`n`-th roots along $`f : X \longrightarrow Y`: the root $`(M, \varphi)` of
+{lean}`L` goes to $`f^*M` with the isomorphism
+$`(f^*M)^{\otimes n} \cong f^*(M^{\otimes n}) \cong f^*L`, and an arrow $`\rho` goes to $`f^*\rho`.
+-/
 -- The body is exposed since the line bundle of a pulled-back root occurs in the types of all later
 -- statements about its power isomorphism and its arrows.
 @[expose]
@@ -88,8 +107,8 @@ lemma pullback_map_left_iso (f : X ⟶ Y) {L : InvertibleSheaf Y} {n : ℕ} {R S
     (a : R ⟶ S) :
     ((pullback f L n).map a).left.iso = (InvertibleSheaf.pullback f).mapIso a.left.iso := (rfl)
 
-/-- The comparison `(𝟙 X)^*M ≅ M` carries the power isomorphism of a root to that of its pullback
-along the identity. -/
+/-- The comparison $`(\mathbb{1}_X)^*M \cong M` carries the power isomorphism of a root to that of
+its pullback along the identity. -/
 private lemma tensorPowMapIso_pullbackId {L : InvertibleSheaf X} {n : ℕ} (R : Root L n) :
     TauCeti.tensorPowMapIso ((InvertibleSheaf.pullbackId X).app R.lineBundle) n ≪≫ R.powerIso =
       ((pullback (𝟙 X) L n).obj R).powerIso ≪≫ (InvertibleSheaf.pullbackId X).app L := by
@@ -99,7 +118,7 @@ private lemma tensorPowMapIso_pullbackId {L : InvertibleSheaf X} {n : ℕ} (R : 
   simpa using congrArg Iso.hom h
 
 /-- Pullback of roots along the identity morphism is the identity functor, after identifying the
-target `(𝟙 X)^*L` with `L`. -/
+target $`(\mathbb{1}_X)^*L` with {lean}`L`. -/
 def pullbackId (L : InvertibleSheaf X) (n : ℕ) :
     pullback (𝟙 X) L n ⋙ (mapIso ((InvertibleSheaf.pullbackId X).app L) n).functor ≅
       𝟭 (Root L n) :=
@@ -119,8 +138,8 @@ lemma pullbackId_inv_app_left_iso (L : InvertibleSheaf X) (n : ℕ) (R : Root L 
       ((InvertibleSheaf.pullbackId X).app R.lineBundle).symm :=
   natIsoMk_inv_app_left_iso ..
 
-/-- The comparison `f^*g^*M ≅ (f ≫ g)^*M` identifies the power isomorphisms of the two-step
-pullback of a root and of its pullback along `f ≫ g`. -/
+/-- The comparison $`f^*g^*M \cong (f \gg g)^*M` identifies the power isomorphisms of the two-step
+pullback of a root and of its pullback along $`f \gg g`. -/
 private lemma tensorPowMapIso_pullbackComp (f : X ⟶ Y) (g : Y ⟶ Z) {L : InvertibleSheaf Z} {n : ℕ}
     (R : Root L n) :
     TauCeti.tensorPowMapIso ((InvertibleSheaf.pullbackComp f g).app R.lineBundle) n ≪≫
@@ -132,8 +151,8 @@ private lemma tensorPowMapIso_pullbackComp (f : X ⟶ Y) (g : Y ⟶ Z) {L : Inve
   ext1
   simp
 
-/-- Successive pullbacks of roots along `g` and `f` are the pullback along `f ≫ g`, after
-identifying the target `f^*g^*L` with `(f ≫ g)^*L`. -/
+/-- Successive pullbacks of roots along {lean}`g` and {lean}`f` are the pullback along $`f \gg g`,
+after identifying the target $`f^*g^*L` with $`(f \gg g)^*L`. -/
 def pullbackComp (f : X ⟶ Y) (g : Y ⟶ Z) (L : InvertibleSheaf Z) (n : ℕ) :
     pullback g L n ⋙ pullback f _ n ⋙
         (mapIso ((InvertibleSheaf.pullbackComp f g).app L) n).functor ≅
@@ -156,8 +175,8 @@ lemma pullbackComp_inv_app_left_iso (f : X ⟶ Y) (g : Y ⟶ Z) (L : InvertibleS
       ((InvertibleSheaf.pullbackComp f g).app R.lineBundle).symm :=
   natIsoMk_inv_app_left_iso ..
 
-/-- Changing the target of a root by `e` and pulling back changes the target of the pulled-back root
-by `f^*e`. -/
+/-- Changing the target of a root by {lean}`e` and pulling back changes the target of the
+pulled-back root by $`f^*e`. -/
 private lemma pullback_obj_mapIso_powerIso (f : X ⟶ Y) {L K : InvertibleSheaf Y} (e : L ≅ K) {n : ℕ}
     (R : Root L n) :
     ((pullback f K n).obj ((mapIso e n).functor.obj R)).powerIso =
@@ -167,7 +186,7 @@ private lemma pullback_obj_mapIso_powerIso (f : X ⟶ Y) {L K : InvertibleSheaf 
   simp
 
 /-- Pullback of roots commutes with the equivalences of root groupoids induced by an isomorphism
-`e : L ≅ K` and by its pullback `f^*e`. -/
+$`e : L \cong K` and by its pullback $`f^*e`. -/
 def mapIsoCompPullback (f : X ⟶ Y) {L K : InvertibleSheaf Y} (e : L ≅ K) (n : ℕ) :
     (mapIso e n).functor ⋙ pullback f K n ≅
       pullback f L n ⋙ (mapIso ((InvertibleSheaf.pullback f).mapIso e) n).functor :=
@@ -191,8 +210,8 @@ lemma mapIsoCompPullback_inv_app_left_iso (f : X ⟶ Y) {L K : InvertibleSheaf Y
       Iso.refl ((InvertibleSheaf.pullback f).obj R.lineBundle) :=
   natIsoMk_inv_app_left_iso ..
 
-/-- Pullback carries the trivial root of `𝒪_Y` to the trivial root of `𝒪_X`, after identifying the
-target `f^*𝒪_Y` with `𝒪_X`. -/
+/-- Pullback carries the trivial root of $`\mathcal{O}_Y` to the trivial root of $`\mathcal{O}_X`,
+after identifying the target $`f^*\mathcal{O}_Y` with $`\mathcal{O}_X`. -/
 def pullbackTrivialIso (f : X ⟶ Y) (n : ℕ) :
     (mapIso (InvertibleSheaf.pullbackTrivialIso f) n).functor.obj
       ((pullback f _ n).obj (trivial Y n)) ≅ trivial X n :=
@@ -212,15 +231,15 @@ lemma pullbackTrivialIso_inv_left_iso (f : X ⟶ Y) (n : ℕ) :
     (pullbackTrivialIso f n).inv.left.iso = (InvertibleSheaf.pullbackTrivialIso f).symm :=
   isoMk_inv_left_iso ..
 
-/-- Restriction of roots along a commutative triangle `f ≫ g = h`: pull a root of `g^*L` back along
-`f`, and identify `f^*g^*L` with `h^*L`. -/
+/-- Restriction of roots along a commutative triangle $`f \gg g = h`: pull a root of $`g^*L` back
+along {lean}`f`, and identify $`f^*g^*L` with $`h^*L`. -/
 abbrev restriction {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} (w : f ≫ g = h) (L : InvertibleSheaf Z)
     (n : ℕ) : Root ((InvertibleSheaf.pullback g).obj L) n ⥤
       Root ((InvertibleSheaf.pullback h).obj L) n :=
   pullback f _ n ⋙ (mapIso ((InvertibleSheaf.pullbackCompIsoOfEq w).app L) n).functor
 
 /-- Restriction of roots along an identity morphism is the identity, by the comparison
-`(𝟙 X)^*M ≅ M` of line bundles. -/
+$`(\mathbb{1}_X)^*M \cong M` of line bundles. -/
 def restrictionId (g : X ⟶ Y) (L : InvertibleSheaf Y) (n : ℕ) :
     restriction (Category.id_comp g) L n ≅ 𝟭 _ :=
   natIsoMk (fun R ↦ (InvertibleSheaf.pullbackId X).app R.lineBundle)
@@ -244,8 +263,8 @@ lemma restrictionId_inv_app_left_iso (g : X ⟶ Y) (L : InvertibleSheaf Y) (n : 
       ((InvertibleSheaf.pullbackId X).app R.lineBundle).symm :=
   natIsoMk_inv_app_left_iso ..
 
-/-- The comparison `f^*g^*M ≅ (f ≫ g)^*M` identifies the power isomorphisms of the two-step
-restriction of a root and of its restriction along `f ≫ g`. -/
+/-- The comparison $`f^*g^*M \cong (f \gg g)^*M` identifies the power isomorphisms of the two-step
+restriction of a root and of its restriction along $`f \gg g`. -/
 private lemma tensorPowMapIso_restrictionComp {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z} {k : X ⟶ Z}
     {l : W ⟶ Z} (w : g ≫ h = k) (w' : f ≫ k = l) {L : InvertibleSheaf Z} {n : ℕ}
     (R : Root ((InvertibleSheaf.pullback h).obj L) n) :
@@ -259,8 +278,8 @@ private lemma tensorPowMapIso_restrictionComp {f : W ⟶ X} {g : X ⟶ Y} {h : Y
   ext1
   simp
 
-/-- Successive restrictions of roots along `g` and `f` are the restriction along `f ≫ g`, by the
-comparison `f^*g^*M ≅ (f ≫ g)^*M` of line bundles. -/
+/-- Successive restrictions of roots along {lean}`g` and {lean}`f` are the restriction along
+$`f \gg g`, by the comparison $`f^*g^*M \cong (f \gg g)^*M` of line bundles. -/
 def restrictionComp {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z} {k : X ⟶ Z} {l : W ⟶ Z}
     (w : g ≫ h = k) (w' : f ≫ k = l) (L : InvertibleSheaf Z) (n : ℕ) :
     restriction w L n ⋙ restriction w' L n ≅
@@ -285,9 +304,9 @@ lemma restrictionComp_inv_app_left_iso {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z}
       ((InvertibleSheaf.pullbackComp f g).app R.lineBundle).symm :=
   natIsoMk_inv_app_left_iso ..
 
-/-- **Associativity** of restriction of roots: the two ways of comparing the restriction along a
-triple composite `a ≫ b ≫ c` with the successive restrictions agree, up to the equality
-`a ≫ b ≫ c = (a ≫ b) ≫ c`. -/
+/-- *Associativity* of restriction of roots: the two ways of comparing the restriction along a
+triple composite $`a \gg b \gg c` with the successive restrictions agree, up to the equality
+$`a \gg b \gg c = (a \gg b) \gg c`. -/
 theorem restrictionComp_assoc {a : V ⟶ W} {b : W ⟶ X} {c : X ⟶ Y} {h : Y ⟶ Z} {r : X ⟶ Z}
     {s : W ⟶ Z} {t : V ⟶ Z} (wc : c ≫ h = r) (wb : b ≫ r = s) (wa : a ≫ s = t)
     (L : InvertibleSheaf Z) (n : ℕ) (R : Root ((InvertibleSheaf.pullback h).obj L) n) :
@@ -304,8 +323,8 @@ theorem restrictionComp_assoc {a : V ⟶ W} {b : W ⟶ X} {c : X ⟶ Y} {h : Y �
   -- The line bundles of restricted roots are by definition the pulled-back line bundles.
   exact InvertibleSheaf.pullbackComp_assoc a b c R.lineBundle
 
-/-- **Right unitality** of restriction of roots: comparing the restriction along `f ≫ 𝟙 Y` with the
-restriction along `f` through the identity comparison is the equality `f ≫ 𝟙 Y = f`. -/
+/-- *Right unitality* of restriction of roots: comparing the restriction along $`f \gg 𝟙 Y` with the
+restriction along {lean}`f` through the identity comparison is the equality $`f \gg 𝟙 Y = f`. -/
 theorem restrictionComp_comp_id {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} (w : f ≫ g = h)
     (L : InvertibleSheaf Z) (n : ℕ) (R : Root ((InvertibleSheaf.pullback g).obj L) n) :
     (restrictionComp (Category.id_comp g) w L n).inv.app R ≫
@@ -319,8 +338,8 @@ theorem restrictionComp_comp_id {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} (w : f
   -- The line bundles of restricted roots are by definition the pulled-back line bundles.
   exact InvertibleSheaf.pullbackComp_comp_id f R.lineBundle
 
-/-- **Left unitality** of restriction of roots: comparing the restriction along `𝟙 X ≫ f` with the
-restriction along `f` through the identity comparison is the equality `𝟙 X ≫ f = f`. -/
+/-- *Left unitality* of restriction of roots: comparing the restriction along $`𝟙 X \gg f` with the
+restriction along {lean}`f` through the identity comparison is the equality $`𝟙 X \gg f = f`. -/
 theorem restrictionComp_id_comp {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} (w : f ≫ g = h)
     (L : InvertibleSheaf Z) (n : ℕ) (R : Root ((InvertibleSheaf.pullback g).obj L) n) :
     (restrictionComp w (Category.id_comp h) L n).inv.app R ≫
@@ -333,8 +352,8 @@ theorem restrictionComp_id_comp {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} (w : f
   -- The line bundles of restricted roots are by definition the pulled-back line bundles.
   exact InvertibleSheaf.pullbackComp_id_comp f R.lineBundle
 
-/-- The groupoids of `n`-th roots of the pullbacks of `L` to the schemes over `X`, with the
-restriction functors `Root.restriction`, as a pseudofunctor. -/
+/-- The groupoids of {lean}`n`-th roots of the pullbacks of {lean}`L` to the schemes over {lean}`X`,
+with the restriction functors {name}`Root.restriction`, as a pseudofunctor. -/
 -- The body is exposed since the statements of `pseudofunctor_map`, `pseudofunctor_mapId` and
 -- `pseudofunctor_mapComp` typecheck only when its values on objects and arrows unfold.
 @[expose]

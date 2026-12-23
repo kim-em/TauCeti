@@ -15,29 +15,32 @@ import TauCeti.AlgebraicGeometry.Scheme.Regular.Locus
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.StalkDifferentials
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
 
+set_option doc.verso true
+
 /-!
 # The differential smoothness criterion for normal schemes over perfect fields
 
-Let `X` be a normal scheme, locally of finite type and pure of dimension `d` over a perfect
-field `k` of prime characteristic. Then `X` is smooth over `k` if and only if `Ω_{X/k}` has a
-locally free quotient of rank `d`.
+Let $`X` be a normal scheme, locally of finite type and pure of dimension $`d` over a perfect field
+$`k` of prime characteristic. Then $`X` is smooth over $`k` if and only if $`\Omega_{X/k}` has a
+locally free quotient of rank $`d`.
 
-At any point `x`, such a quotient gives a surjection `Ω[𝒪_{X,x}⁄k] → 𝒪_{X,x}ᵈ`. Its generic
-rank is `d`: the generic point of the component through `x` belongs to the dense smooth locus,
-where the differentials are free of rank `d`. The local Frobenius criterion then makes the
-Frobenius of `𝒪_{X,x}` free, so Kunz's theorem makes that ring regular. Over a perfect field,
-regularity at closed points implies smoothness. The converse uses the identity quotient of
-the differentials of a smooth scheme.
+At any point $`x`, such a quotient gives a surjection
+$`\Omega_{\mathcal{O}_{X,x}/k} \to \mathcal{O}_{X,x}^d`. Its generic rank is $`d`: the generic point
+of the component through $`x` belongs to the dense smooth locus, where the differentials are free of
+rank $`d`. The local Frobenius criterion then makes the Frobenius of $`\mathcal{O}_{X,x}` free, so
+Kunz's theorem makes that ring regular. Over a perfect field, regularity at closed points implies
+smoothness. The converse uses the identity quotient of the differentials of a smooth scheme.
 
-Normality is essential. The cusp `y² = x³` in characteristic two has the free quotient
-`dx ↦ 0`, `dy ↦ 1`, yet is singular. Perfectness is essential too: over `𝔽_p(t)`, for `p > 2`,
-the regular curve `x^p + y² + t = 0` has the free quotient `dx ↦ 1`, `dy ↦ 0`, but is not smooth.
+Normality is essential. The cusp $`y^2 = x^3` in characteristic two has the free quotient
+$`dx \mapsto 0`, $`dy \mapsto 1`, yet is singular. Perfectness is essential too: over
+$`\mathbb{F}_p(t)`, for $`p > 2`, the regular curve $`x^p + y^2 + t = 0` has the free quotient
+$`dx \mapsto 1`, $`dy \mapsto 0`, but is not smooth.
 
 ## References
 
-* D. Duarte, L. Núñez-Betancourt, *Nash blowups in prime characteristic*, Rev. Mat. Iberoam.
+* D. Duarte, L. Núñez-Betancourt, _Nash blowups in prime characteristic_, Rev. Mat. Iberoam.
   38 (2022), Theorem 3.10 and its proof.
-* A. Nobile, *Notes on Nash modification*, arXiv:2404.09102, Section 5.
+* A. Nobile, _Notes on Nash modification_, arXiv:2404.09102, Section 5.
 -/
 
 public section
@@ -52,9 +55,10 @@ variable {k : Type u} [Field k] [PerfectField k] {p : ℕ} [Fact p.Prime] [CharP
   {X : Scheme.{u}} [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
   [IsNormalScheme X] {d : ℕ}
 
-/-- **The Frobenius of a normal local ring is free from a quotient of the differentials.**
-On a normal scheme locally of finite type and pure of dimension `d` over a perfect field of
-prime characteristic `p`, a surjection `Ω[𝒪_{X,x}⁄k] → 𝒪_{X,x}ᵈ` makes Frobenius free. -/
+/-- *The Frobenius of a normal local ring is free from a quotient of the differentials.* On a normal
+scheme locally of finite type and pure of dimension {lean}`d` over a perfect field of prime
+characteristic {lean}`p`, a surjection $`\Omega_{\mathcal{O}_{X,x}/k} \to \mathcal{O}_{X,x}^d` makes
+Frobenius free. -/
 theorem free_frobenius_stalk_of_kaehler_surjection (h : IsPureDimensional d X) {x : X}
     (q : Ω[X.presheaf.stalk x⁄k] →ₗ[X.presheaf.stalk x] (Fin d → X.presheaf.stalk x))
     (hq : Function.Surjective q) :
@@ -83,9 +87,9 @@ theorem free_frobenius_stalk_of_kaehler_surjection (h : IsPureDimensional d X) {
 variable (p)
 
 include p in
-/-- **A free quotient of the differentials forces smoothness for normal schemes.** A normal
-scheme locally of finite type and pure of dimension `d` over a perfect field of prime
-characteristic is smooth if its differentials admit a locally free quotient of rank `d`. -/
+/-- *A free quotient of the differentials forces smoothness for normal schemes.* A normal
+scheme locally of finite type and pure of dimension {lean}`d` over a perfect field of prime
+characteristic is smooth if its differentials admit a locally free quotient of rank {lean}`d`. -/
 theorem HasLocallyFreeQuotientOfDifferentials.smooth_of_isNormalScheme
     (h : IsPureDimensional d X) (hq : HasLocallyFreeQuotientOfDifferentials k X d) :
     Smooth (X ↘ Spec (.of k)) := by
@@ -99,9 +103,9 @@ theorem HasLocallyFreeQuotientOfDifferentials.smooth_of_isNormalScheme
     (free_frobenius_stalk_of_kaehler_surjection h q hsurj).flat
 
 include p in
-/-- **The differential smoothness criterion over a perfect field of prime characteristic.**
-A normal scheme locally of finite type and pure of dimension `d` over a perfect field is
-smooth if and only if its differentials admit a locally free quotient of rank `d`. -/
+/-- *The differential smoothness criterion over a perfect field of prime characteristic.*
+A normal scheme locally of finite type and pure of dimension {lean}`d` over a perfect field is
+smooth if and only if its differentials admit a locally free quotient of rank {lean}`d`. -/
 theorem smooth_iff_hasLocallyFreeQuotientOfDifferentials_of_isNormalScheme
     (h : IsPureDimensional d X) :
     Smooth (X ↘ Spec (.of k)) ↔ HasLocallyFreeQuotientOfDifferentials k X d :=

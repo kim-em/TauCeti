@@ -18,22 +18,24 @@ import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
 import TauCeti.AlgebraicGeometry.Scheme.GlobalFunctions
 
+set_option doc.verso true
+
 /-!
 # Relative normalization of a proper morphism
 
-For a proper morphism `f : X ⟶ Y`, the canonical map from `X` to the normalization of
-`Y` in `X` is a contraction. The second map is finite when `Y` is locally Noetherian,
-by finiteness of coherent cohomology. For normal integral `X`, the intermediate
-scheme is normal and integral. Zariski's main theorem makes the source map an
-isomorphism near the image of each quasi-finite point. When just one fibre is
-positive-dimensional and it is connected, the source map has a singleton centre.
+For a proper morphism $`f : X \longrightarrow Y`, the canonical map from $`X` to the normalization
+of $`Y` in $`X` is a contraction. The second map is finite when $`Y` is locally Noetherian, by
+finiteness of coherent cohomology. For normal integral $`X`, the intermediate scheme is normal and
+integral. Zariski's main theorem makes the source map an isomorphism near the image of each
+quasi-finite point. When just one fibre is positive-dimensional and it is connected, the source map
+has a singleton centre.
 
 ## References
 
 * [The Stacks Project, Theorem 37.53.4](https://stacks.math.columbia.edu/tag/03H0)
   for the proper–finite factorization.
 * The section isomorphisms, normality and centre arguments adapt
-  `QPainleve/AlgebraicGeometry/Normalization/Proper.lean` of
+  the file QPainleve/AlgebraicGeometry/Normalization/Proper.lean of
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 

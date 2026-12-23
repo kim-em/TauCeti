@@ -9,18 +9,22 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Finite presentation of closed immersions
 
-A closed immersion is locally of finite presentation exactly when its kernel ideal sheaf is
-locally finitely generated. We give both the affine-open and neighbourhood formulations,
-without a noetherian hypothesis. Applied to `I.subschemeι`, whose kernel is `I`, these criteria
-let local equations establish finite presentation of divisor inclusions over arbitrary bases.
+A closed immersion is locally of finite presentation exactly when its kernel ideal sheaf is locally
+finitely generated. We give both the affine-open and neighbourhood formulations, without a
+noetherian hypothesis. Applied to
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.subschemeι)}`subschemeι` of $`I`, whose
+kernel is $`I`, these criteria let local equations establish finite presentation of divisor
+inclusions over arbitrary bases.
 
 ## References
 
-* Stacks Project, *Morphisms of Schemes*, closed immersions of finite presentation, Tag 01TV.
-* Stacks Project, *Morphisms of Schemes*, affine-local criteria for finite presentation, Tag 01TQ.
+* Stacks Project, _Morphisms of Schemes_, closed immersions of finite presentation, Tag 01TV.
+* Stacks Project, _Morphisms of Schemes_, affine-local criteria for finite presentation, Tag 01TQ.
 -/
 
 public section

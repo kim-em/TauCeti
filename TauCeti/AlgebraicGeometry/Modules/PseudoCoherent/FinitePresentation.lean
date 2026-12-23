@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Basic
 public import TauCeti.Algebra.Homology.Single.Cokernel
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Presentation
 
+set_option doc.verso true
+
 /-!
 # Pseudo-coherent sheaves are finitely presented
 
@@ -17,8 +19,9 @@ locally shows that a pseudo-coherent module sheaf on an arbitrary scheme is fini
 presented, and in particular quasi-coherent. Thus the local resolution condition excludes
 non-quasi-coherent sheaves even if their modules of sections happen to be pseudo-coherent.
 
-We use Mathlib's `SheafOfModules.presentationOfIsCokernelFree` and transport the resulting
-presentations to the slice sites of the resolving opens, using `Scheme.Modules.overEquiv`.
+We use Mathlib's {name}`SheafOfModules.presentationOfIsCokernelFree` and transport the resulting
+presentations to the slice sites of the resolving opens, using
+{name (full := AlgebraicGeometry.Scheme.Modules.overEquiv)}`Scheme.Modules.overEquiv`.
 
 ## References
 

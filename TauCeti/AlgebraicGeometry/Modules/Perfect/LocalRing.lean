@@ -8,23 +8,27 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Perfect.Basic
 import TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine
 import TauCeti.Algebra.Homology.ModuleCat.Perfect.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect objects on the spectrum of a local ring
 
-On the spectrum of a local ring `A`, every open neighbourhood of the closed point is the whole
-space, so a perfect object of `D(𝒪_{Spec A})` has a global strictly perfect model, and it is the
-derived tilde of a perfect object of `D(A)`
-(`AlgebraicGeometry.Scheme.Modules.isPerfect_spec_iff_exists_isPerfect_of_isLocalRing`).
-As `M ↦ M~` is fully faithful on derived categories, the derived tilde `M~` of an object `M` of
-`D(A)` is perfect exactly when `M` is
-(`AlgebraicGeometry.Scheme.Modules.isPerfect_mapDerivedCategory_tilde_obj_iff`).
+On the spectrum of a local ring $`A`, every open neighbourhood of the closed point is the whole
+space, so a perfect object of $`D(\mathcal{O}_{\operatorname{Spec} A})` has a global strictly
+perfect model, and it is the derived tilde of a perfect object of $`D(A)`
+({forward}`AlgebraicGeometry.Scheme.Modules.isPerfect_spec_iff_exists_isPerfect_of_isLocalRing`). As
+$`M \mapsto M^{\sim}` is fully faithful on derived categories, the derived tilde $`M^{\sim}` of an
+object $`M` of $`D(A)` is perfect exactly when $`M` is
+({forward}`AlgebraicGeometry.Scheme.Modules.isPerfect_mapDerivedCategory_tilde_obj_iff`).
 
-Over a field `K`, the perfect objects of `D(K)` are those with finite-dimensional total cohomology
-(`TauCeti.DerivedDeRham.isPerfect_iff_of_isSemisimpleRing`). So the derived tilde of an object of
-`D(K)` is perfect exactly when its total cohomology is finite-dimensional
-(`AlgebraicGeometry.Scheme.Modules.isPerfect_mapDerivedCategory_tilde_obj_iff_of_isField`), and
-the perfect objects of `D(𝒪_{Spec K})` are the derived tildes of these.
+Over a field $`K`, the perfect objects of $`D(K)` are those with finite-dimensional total cohomology
+({name}`TauCeti.DerivedDeRham.isPerfect_iff_of_isSemisimpleRing`). So the derived tilde of an object
+of $`D(K)` is perfect exactly when its total cohomology is finite-dimensional
+({forward}`AlgebraicGeometry.Scheme.Modules.isPerfect_mapDerivedCategory_tilde_obj_iff_of_isField`),
+and the perfect objects of $`D(\mathcal{O}_{\operatorname{Spec} K})` are the derived tildes of
+these.
 
 ## References
 
@@ -44,10 +48,10 @@ universe w w' u
 variable {A : CommRingCat.{u}} [HasDerivedCategory.{w} (Spec A).Modules]
   [HasDerivedCategory.{w'} (ModuleCat.{u} A)]
 
-/-- **Perfect objects on the spectrum of a local ring.** On `Spec A` for a local ring `A`, an
-object of `D(𝒪_{Spec A})` is perfect exactly when it is the derived tilde of a perfect object of
-`D(A)`: every open neighbourhood of the closed point is all of `Spec A`, so a perfect object has
-a global strictly perfect model. -/
+/-- *Perfect objects on the spectrum of a local ring.* On {lean}`Spec A` for a local ring {lean}`A`,
+an object of $`D(\mathcal{O}_{\operatorname{Spec} A})` is perfect exactly when it is the derived
+tilde of a perfect object of $`D(A)`: every open neighbourhood of the closed point is all of
+{lean}`Spec A`, so a perfect object has a global strictly perfect model. -/
 theorem isPerfect_spec_iff_exists_isPerfect_of_isLocalRing [IsLocalRing A]
     (E : DerivedCategory (Spec A).Modules) :
     isPerfect (Spec A) E ↔ ∃ M : DerivedCategory (ModuleCat.{u} A),
@@ -59,8 +63,8 @@ theorem isPerfect_spec_iff_exists_isPerfect_of_isLocalRing [IsLocalRing A]
     (x := IsLocalRing.closedPoint A) (fun U ↦ (IsLocalRing.closedPoint_mem_iff U).1) E).1 h
   exact exists_isPerfect_mapDerivedCategory_tilde_obj_iso hP e
 
-/-- On `Spec A` for a local ring `A`, the derived tilde `M~` of an object `M` of `D(A)` is perfect
-exactly when `M` is perfect. -/
+/-- On {lean}`Spec A` for a local ring {lean}`A`, the derived tilde $`M^{\sim}` of an object
+{lean}`M` of $`D(A)` is perfect exactly when {lean}`M` is perfect. -/
 @[simp]
 theorem isPerfect_mapDerivedCategory_tilde_obj_iff [IsLocalRing A]
     (M : DerivedCategory (ModuleCat.{u} A)) :
@@ -70,9 +74,10 @@ theorem isPerfect_mapDerivedCategory_tilde_obj_iff [IsLocalRing A]
   obtain ⟨M', hM', ⟨e⟩⟩ := (isPerfect_spec_iff_exists_isPerfect_of_isLocalRing _).1 h
   exact hM'.of_iso ((fullyFaithfulMapDerivedCategoryTildeFunctor A).preimageIso e)
 
-/-- **Perfect objects on the spectrum of a field.** On `Spec K` for a field `K`, the derived tilde
-`M~` of an object `M` of `D(K)` is perfect exactly when `M` has finite-dimensional total
-cohomology: each cohomology space is finite-dimensional, and only finitely many are nonzero. -/
+/-- *Perfect objects on the spectrum of a field.* On $`\operatorname{Spec} K` for a field $`K`, the
+derived tilde $`M^{\sim}` of an object {lean}`M` of $`D(K)` is perfect exactly when {lean}`M` has
+finite-dimensional total cohomology: each cohomology space is finite-dimensional, and only finitely
+many are nonzero. -/
 theorem isPerfect_mapDerivedCategory_tilde_obj_iff_of_isField (hA : IsField A)
     (M : DerivedCategory (ModuleCat.{u} A)) :
     isPerfect (Spec A) ((tilde.functor A).mapDerivedCategory.obj M) ↔

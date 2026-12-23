@@ -7,24 +7,29 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.MonoidAlgebra
 public import TauCeti.AlgebraicGeometry.Pullback.SpecMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral models of affine semigroup schemes
 
-The spectrum of `AddMonoidAlgebra ℤ S` is an integral model for the affine semigroup
-scheme with exponent monoid `S`. Its base change to any commutative ring `R` is
-`Spec (AddMonoidAlgebra R S)`, including nonreduced coefficient rings.
+The spectrum of {forward_lean}`AddMonoidAlgebra ℤ S` is an integral model for the affine semigroup
+scheme with exponent monoid $`S`. Its base change to any commutative ring $`R` is
+{name}`AlgebraicGeometry.Spec` of {forward_lean}`AddMonoidAlgebra R S`, including nonreduced
+coefficient rings.
 
-The comparison uses Mathlib's `AddMonoidAlgebra.scalarTensorEquiv` and the affine
-pullback comparison `pullbackSpecIsoOfAlgEquiv`. It is an isomorphism over the new
-coefficient ring, and its other projection is the coefficient map on monoid algebras.
-No finite-generation, cancellation or saturation hypothesis is needed for this base change.
+The comparison uses Mathlib's {name}`AddMonoidAlgebra.scalarTensorEquiv` and the affine pullback
+comparison {forward_lean (ns := TauCeti.AlgebraicGeometry)}`pullbackSpecIsoOfAlgEquiv`. It is an
+isomorphism over the new coefficient ring, and its other projection is the coefficient map on monoid
+algebras. No finite-generation, cancellation or saturation hypothesis is needed for this base
+change.
 
 ## References
 
-W. Fulton, *Introduction to Toric Varieties*, §1.2, for affine schemes of semigroup
+W. Fulton, _Introduction to Toric Varieties_, §1.2, for affine schemes of semigroup
 algebras. The algebraic base-change construction is Mathlib's
-`AddMonoidAlgebra.scalarTensorEquiv`.
+{name}`AddMonoidAlgebra.scalarTensorEquiv`.
 -/
 
 public section
@@ -50,8 +55,8 @@ instance (S : Type u) [AddCommMonoid S] : IsAffine (addMonoidAlgebraIntegralMode
   infer_instance
 
 /-- Extending coefficients in an additive monoid algebra is the affine scheme base change,
-as an isomorphism over the new coefficient ring. Taking `K = ℤ` gives the base changes
-of `addMonoidAlgebraIntegralModel`. -/
+as an isomorphism over the new coefficient ring. Taking $`K = \mathbb{Z}` gives the base changes
+of {name}`addMonoidAlgebraIntegralModel`. -/
 noncomputable def addMonoidAlgebraSpecBaseChangeIso (K R S : Type u)
     [CommRing K] [CommRing R] [Algebra K R] [AddCommMonoid S] :
     Over.mk (pullback.snd (Spec.algebraMap K (AddMonoidAlgebra K S))
@@ -82,7 +87,7 @@ theorem addMonoidAlgebraSpecBaseChangeIso_hom_fst (K R S : Type u)
   simp
 
 /-- The native coefficient square is cartesian. This is the scheme form of
-`AddMonoidAlgebra.instIsPushout`, with no flatness assumption on the coefficient map. -/
+{name}`AddMonoidAlgebra.instIsPushout`, with no flatness assumption on the coefficient map. -/
 theorem isPullback_addMonoidAlgebraSpec (K R S : Type u)
     [CommRing K] [CommRing R] [Algebra K R] [AddCommMonoid S] :
     IsPullback

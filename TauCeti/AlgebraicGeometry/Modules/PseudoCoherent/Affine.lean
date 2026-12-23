@@ -9,40 +9,49 @@ public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.FinitePresentation
 
 import TauCeti.Algebra.Module.PseudoCoherent.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine characterization of pseudo-coherent module sheaves
 
-An `𝒪_X`-module `F` on a scheme `X` is pseudo-coherent
-(`AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent`) if and only if `F` is quasi-coherent and,
-for every affine open `U` of `X`, the `Γ(X, U)`-module `Γ(F, U)` is pseudo-coherent
-(`TauCeti.Huber.IsPseudoCoherentOver Γ(X, U) Γ(F, U) ⊤`). Equivalently, it suffices to check
-pseudo-coherence of `Γ(F, U i)` on any cover of `X` by affine opens `U i`. On an affine scheme `X`,
-`F` is pseudo-coherent if and only if `F` admits a global resolution by free `𝒪_X`-modules of
-finite rank (`AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution`).
+An $`\mathcal{O}_X`-module $`F` on a scheme $`X` is pseudo-coherent
+({name}`AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent`) if and only if $`F` is quasi-coherent
+and, for every affine open $`U` of $`X`, the $`\Gamma(X, U)`-module $`\Gamma(F, U)` is
+pseudo-coherent ($`\operatorname{IsPseudoCoherentOver}(\Gamma(X, U), \Gamma(F, U), \top)`).
+Equivalently, it suffices to check pseudo-coherence of $`\Gamma(F, U i)` on any cover of $`X` by
+affine opens $`U(i)`. On an affine scheme $`X`, $`F` is pseudo-coherent if and only if $`F` admits a
+global resolution by free $`\mathcal{O}_X`-modules of finite rank
+({name}`AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution`).
 
 These characterizations reduce sheaf-level pseudo-coherence to purely algebraic module
-pseudo-coherence on affine charts: once `F` is known to be quasi-coherent, checking
-`F.IsPseudoCoherent` requires testing `TauCeti.Huber.IsPseudoCoherentOver` only on the modules of
-sections over an affine open cover, and conversely every affine open of a pseudo-coherent sheaf
-carries pseudo-coherent sections. On an affine scheme, the local definition automatically upgrades
-to a global finite free resolution, matching the correspondence `M ↦ M~` between pseudo-coherent
-`R`-modules and pseudo-coherent `𝒪_{Spec R}`-modules. The quasi-coherence hypothesis is essential
-in the affine-open criteria (see `TauCeti/Examples/AlgebraicGeometry/Modules/PseudoCoherent.lean`).
+pseudo-coherence on affine charts: once $`F` is known to be quasi-coherent, checking
+{name}`AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent` of $`F` requires testing
+{name}`TauCeti.Huber.IsPseudoCoherentOver` only on the modules of sections over an affine open
+cover, and conversely every affine open of a pseudo-coherent sheaf carries pseudo-coherent sections.
+On an affine scheme, the local definition automatically upgrades to a global finite free resolution,
+matching the correspondence $`M \mapsto \widetilde{M}` between pseudo-coherent $`R`-modules and
+pseudo-coherent $`\mathcal{O}_{\operatorname{Spec} R}`-modules. The quasi-coherence hypothesis is
+essential in the affine-open criteria (see
+{module -checked}`TauCeti.Examples.AlgebraicGeometry.Modules.PseudoCoherent`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution.isPseudoCoherentOver_moduleSpecΓ`: a
-  finite free resolution on `Spec R` gives a pseudo-coherent module of global sections.
-* `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent.isPseudoCoherentOver_sections`: sections of a
-  pseudo-coherent sheaf over any affine open `U` are pseudo-coherent over `Γ(X, U)`.
-* `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_of_iSup_eq_top` and
-  `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_forall_affineOpens`: characterization of
-  pseudo-coherent module sheaves on affine open covers and on all affine opens.
-* `AlgebraicGeometry.Scheme.Modules.hasFiniteFreeResolution_iff_isPseudoCoherent`: on an affine
-  scheme, local finite free resolutions lift to a global finite free resolution.
-* `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_tilde_iff`: on `Spec R`, `M~` is
-  pseudo-coherent if and only if `M` is pseudo-coherent over `R`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution.isPseudoCoherentOver_moduleSpecΓ`:
+  a finite free resolution on $`\operatorname{Spec} R` gives a pseudo-coherent module of global
+  sections.
+* {forward}`AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent.isPseudoCoherentOver_sections`:
+  sections of a pseudo-coherent sheaf over any affine open $`U` are pseudo-coherent over
+  $`\Gamma(X, U)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_of_iSup_eq_top` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_forall_affineOpens`:
+  characterization of pseudo-coherent module sheaves on affine open covers and on all affine opens.
+* {forward}`AlgebraicGeometry.Scheme.Modules.hasFiniteFreeResolution_iff_isPseudoCoherent`: on an
+  affine scheme, local finite free resolutions lift to a global finite free resolution.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_tilde_iff`: on
+  $`\operatorname{Spec} R`, $`\widetilde{M}` ({name}`AlgebraicGeometry.tilde` of $`M`) is
+  pseudo-coherent if and only if $`M` is pseudo-coherent over $`R`.
 
 ## References
 
@@ -64,8 +73,8 @@ section Spec
 
 variable {R : CommRingCat.{u}}
 
-/-- A sheaf on `Spec R` with a global finite free resolution has pseudo-coherent global sections
-over `R` (Stacks, Lemma 36.10.1, Tag 08E5). -/
+/-- A sheaf on {lean}`Spec R` with a global finite free resolution has pseudo-coherent global
+sections over {lean}`R` (Stacks, Lemma 36.10.1, Tag 08E5). -/
 theorem HasFiniteFreeResolution.isPseudoCoherentOver_moduleSpecΓ {F : (Spec R).Modules}
     (h : F.HasFiniteFreeResolution) :
     TauCeti.Huber.IsPseudoCoherentOver R ((moduleSpecΓFunctor (R := R)).obj F) ⊤ := by
@@ -131,8 +140,9 @@ theorem HasFiniteFreeResolution.isPseudoCoherentOver_moduleSpecΓ {F : (Spec R).
     rwa [LinearEquiv.postcomp_exact_iff_exact, ← LinearMap.comp_assoc,
       LinearEquiv.precomp_exact_iff_exact, LinearEquiv.conj_symm_exact_iff_exact]
 
-/-- For an `R`-module `M`, the associated sheaf `M~` on `Spec R` has a finite free resolution if and
-only if `M` is pseudo-coherent over `R` (Stacks, Lemma 36.10.1, Tag 08E5). -/
+/-- For an {lean}`R`-module {lean}`M`, the associated sheaf $`\widetilde{M}`
+({name}`AlgebraicGeometry.tilde` of $`M`) on {lean}`Spec R` has a finite free resolution if and only
+if {lean}`M` is pseudo-coherent over {lean}`R` (Stacks, Lemma 36.10.1, Tag 08E5). -/
 theorem hasFiniteFreeResolution_tilde_iff (M : ModuleCat.{u} R) :
     (tilde M).HasFiniteFreeResolution ↔ TauCeti.Huber.IsPseudoCoherentOver R M ⊤ :=
   ⟨fun h ↦ h.isPseudoCoherentOver_moduleSpecΓ.of_equiv
@@ -144,8 +154,9 @@ section AffineOpens
 
 variable {X : Scheme.{u}} {F : X.Modules}
 
-/-- On an affine open `U` of `X`, if `F|_U` is quasi-coherent and the `Γ(X, U)`-module of sections
-`Γ(F, U)` is pseudo-coherent, then `F|_U` admits a finite free resolution. -/
+/-- On an affine open {lean}`U` of {name}`X`, if $`F|_U` is quasi-coherent and the
+$`\Gamma(X, U)`-module of sections $`\Gamma(F, U)` is pseudo-coherent, then $`F|_U` admits a finite
+free resolution. -/
 theorem hasFiniteFreeResolution_restrict_of_isAffineOpen_of_isPseudoCoherentOver {U : X.Opens}
     (hU : IsAffineOpen U) [(F.restrict U.ι).IsQuasicoherent]
     (h : TauCeti.Huber.IsPseudoCoherentOver Γ(X, U) Γ(F, U) ⊤) :
@@ -165,8 +176,8 @@ theorem hasFiniteFreeResolution_restrict_of_isAffineOpen_of_isPseudoCoherentOver
     (((restrictFunctorComp hU.isoSpec.hom hU.fromSpec).app F).symm ≪≫
       (restrictFunctorCongr (by rw [← hU.isoSpec_inv_ι, Iso.hom_inv_id_assoc])).app F)
 
-/-- Over any affine open `U` of a scheme `X`, a sheaf with a global finite free resolution has
-pseudo-coherent sections over `Γ(X, U)` (Stacks, Lemma 36.10.1, Tag 08E5). -/
+/-- Over any affine open {lean}`U` of a scheme {name}`X`, a sheaf with a global finite free
+resolution has pseudo-coherent sections over $`\Gamma(X, U)` (Stacks, Lemma 36.10.1, Tag 08E5). -/
 theorem HasFiniteFreeResolution.isPseudoCoherentOver_sections
     (h : F.HasFiniteFreeResolution) {U : X.Opens} (hU : IsAffineOpen U) :
     TauCeti.Huber.IsPseudoCoherentOver Γ(X, U) Γ(F, U) ⊤ := by
@@ -174,8 +185,9 @@ theorem HasFiniteFreeResolution.isPseudoCoherentOver_sections
   exact (h.restrict hU.fromSpec).isPseudoCoherentOver_moduleSpecΓ.of_equiv
     (F.fromSpecSectionsEquiv hU).symm
 
-/-- On an affine scheme `X`, a quasi-coherent module whose `Γ(X, ⊤)`-module of global sections is
-pseudo-coherent admits a global finite free resolution (Stacks, Lemma 36.10.1, Tag 08E5). -/
+/-- On an affine scheme {name}`X`, a quasi-coherent module whose $`\Gamma(X, \top)`-module of global
+sections is pseudo-coherent admits a global finite free resolution (Stacks, Lemma 36.10.1, Tag
+08E5). -/
 theorem hasFiniteFreeResolution_of_isPseudoCoherentOver_sections [IsAffine X] [F.IsQuasicoherent]
     (h : TauCeti.Huber.IsPseudoCoherentOver Γ(X, ⊤) Γ(F, ⊤) ⊤) :
     F.HasFiniteFreeResolution := by
@@ -186,8 +198,8 @@ theorem hasFiniteFreeResolution_of_isPseudoCoherentOver_sections [IsAffine X] [F
   exact hasFiniteFreeResolution_of_isPseudoCoherentOver_moduleSpecΓ F
     ((h.of_equiv (F.fromSpecSectionsEquiv (isAffineOpen_top X))).of_equiv e.toLinearEquiv)
 
-/-- On an affine scheme `X`, `F` has a global finite free resolution if and only if `F` is
-quasi-coherent and `Γ(F, ⊤)` is pseudo-coherent over `Γ(X, ⊤)`
+/-- On an affine scheme {name}`X`, {lean}`F` has a global finite free resolution if and only if
+{lean}`F` is quasi-coherent and $`\Gamma(F, \top)` is pseudo-coherent over $`\Gamma(X, \top)`
 (Stacks, Lemma 36.10.1, Tag 08E5). -/
 theorem hasFiniteFreeResolution_iff_isQuasicoherent_and_isPseudoCoherentOver [IsAffine X]
     (F : X.Modules) :
@@ -199,9 +211,9 @@ theorem hasFiniteFreeResolution_iff_isQuasicoherent_and_isPseudoCoherentOver [Is
       have := hqc
       exact hasFiniteFreeResolution_of_isPseudoCoherentOver_sections hΓ⟩
 
-/-- **Sections of a pseudo-coherent sheaf over an affine open are pseudo-coherent.** For any
-pseudo-coherent `𝒪_X`-module `F` and any affine open `U` of `X`, the `Γ(X, U)`-module `Γ(F, U)` is
-pseudo-coherent (Stacks, Lemma 36.10.2, Tag 08E7). -/
+/-- *Sections of a pseudo-coherent sheaf over an affine open are pseudo-coherent.* For any
+pseudo-coherent $`\mathcal{O}_X`-module {lean}`F` and any affine open {lean}`U` of {name}`X`, the
+$`\Gamma(X, U)`-module $`\Gamma(F, U)` is pseudo-coherent (Stacks, Lemma 36.10.2, Tag 08E7). -/
 theorem IsPseudoCoherent.isPseudoCoherentOver_sections (hF : F.IsPseudoCoherent) {U : X.Opens}
     (hU : IsAffineOpen U) :
     TauCeti.Huber.IsPseudoCoherentOver Γ(X, U) Γ(F, U) ⊤ := by
@@ -233,9 +245,10 @@ theorem IsPseudoCoherent.isPseudoCoherentOver_sections (hF : F.IsPseudoCoherent)
           (by rw [Category.assoc, X.homOfLE_ι, hD.isoSpec_inv_ι])).app F)
   exact hres.isPseudoCoherentOver_moduleSpecΓ.of_equiv (F.fromSpecSectionsEquiv hD).symm
 
-/-- **Affine open cover criterion for pseudo-coherence.** For any cover `⨆ i, U i = ⊤` of `X` by
-affine opens, `F` is pseudo-coherent if and only if `F` is quasi-coherent and each `Γ(F, U i)` is
-pseudo-coherent over `Γ(X, U i)` (Stacks, Lemma 36.10.2, Tag 08E7). -/
+/-- *Affine open cover criterion for pseudo-coherence.* For any cover {lean}`⨆ i, U i = ⊤` of
+{name}`X` by affine opens, {lean}`F` is pseudo-coherent if and only if {lean}`F` is quasi-coherent
+and each $`\Gamma(F, U i)` is pseudo-coherent over $`\Gamma(X, U i)` (Stacks, Lemma 36.10.2, Tag
+08E7). -/
 theorem isPseudoCoherent_iff_of_iSup_eq_top {ι : Sort*} {U : ι → X.Opens}
     (hU : ∀ i, IsAffineOpen (U i)) (hcov : ⨆ i, U i = ⊤) (F : X.Modules) :
     F.IsPseudoCoherent ↔
@@ -250,9 +263,10 @@ theorem isPseudoCoherent_iff_of_iSup_eq_top {ι : Sort*} {U : ι → X.Opens}
   exact ⟨U i, hxi,
     hasFiniteFreeResolution_restrict_of_isAffineOpen_of_isPseudoCoherentOver (hU i) (h i)⟩
 
-/-- **Affine-open characterization of pseudo-coherent module sheaves.** An `𝒪_X`-module `F` on a
-scheme `X` is pseudo-coherent if and only if `F` is quasi-coherent and, for every affine open `U`
-of `X`, the `Γ(X, U)`-module `Γ(F, U)` is pseudo-coherent (Stacks, Lemma 36.10.2, Tag 08E7). -/
+/-- *Affine-open characterization of pseudo-coherent module sheaves.* An $`\mathcal{O}_X`-module
+{lean}`F` on a scheme {name}`X` is pseudo-coherent if and only if {lean}`F` is quasi-coherent and,
+for every affine open $`U` of {name}`X`, the $`\Gamma(X, U)`-module $`\Gamma(F, U)` is
+pseudo-coherent (Stacks, Lemma 36.10.2, Tag 08E7). -/
 theorem isPseudoCoherent_iff_forall_affineOpens (F : X.Modules) :
     F.IsPseudoCoherent ↔
       F.IsQuasicoherent ∧
@@ -260,8 +274,8 @@ theorem isPseudoCoherent_iff_forall_affineOpens (F : X.Modules) :
   isPseudoCoherent_iff_of_iSup_eq_top (U := fun U : X.affineOpens ↦ U.val)
     (fun U ↦ U.property) (iSup_affineOpens_eq_top X) F
 
-/-- Unbundled form of `isPseudoCoherent_iff_forall_affineOpens` quantifying over `U : X.Opens` and
-`IsAffineOpen U`. -/
+/-- Unbundled form of {name}`isPseudoCoherent_iff_forall_affineOpens` quantifying over $`U` in
+{lean}`X.Opens` and {forward_lean}`IsAffineOpen U`. -/
 theorem isPseudoCoherent_iff_forall_isAffineOpen (F : X.Modules) :
     F.IsPseudoCoherent ↔
       F.IsQuasicoherent ∧
@@ -269,16 +283,17 @@ theorem isPseudoCoherent_iff_forall_isAffineOpen (F : X.Modules) :
   rw [isPseudoCoherent_iff_forall_affineOpens]
   exact and_congr_right' ⟨fun h U hU ↦ h ⟨U, hU⟩, fun h U ↦ h U.val U.property⟩
 
-/-- On an affine scheme `X`, `F` is pseudo-coherent if and only if `F` is quasi-coherent and
-`Γ(F, ⊤)` is pseudo-coherent over `Γ(X, ⊤)` (Stacks, Lemma 36.10.2, Tag 08E7). -/
+/-- On an affine scheme {name}`X`, {lean}`F` is pseudo-coherent if and only if {lean}`F` is
+quasi-coherent and $`\Gamma(F, \top)` is pseudo-coherent over $`\Gamma(X, \top)` (Stacks, Lemma
+36.10.2, Tag 08E7). -/
 theorem isPseudoCoherent_iff_of_isAffine [IsAffine X] (F : X.Modules) :
     F.IsPseudoCoherent ↔
       F.IsQuasicoherent ∧ TauCeti.Huber.IsPseudoCoherentOver Γ(X, ⊤) Γ(F, ⊤) ⊤ := by
   simpa using isPseudoCoherent_iff_of_iSup_eq_top (U := fun _ : Unit ↦ ⊤)
     (fun _ ↦ isAffineOpen_top X) (by simp) F
 
-/-- On an affine scheme `X`, local finite free resolutions lift to a global finite free resolution:
-`F` has a finite free resolution if and only if `F` is pseudo-coherent
+/-- On an affine scheme {name}`X`, local finite free resolutions lift to a global finite free
+resolution: {lean}`F` has a finite free resolution if and only if {lean}`F` is pseudo-coherent
 (Stacks, Lemma 36.10.2, Tag 08E7). -/
 @[simp]
 theorem hasFiniteFreeResolution_iff_isPseudoCoherent [IsAffine X] (F : X.Modules) :
@@ -286,8 +301,9 @@ theorem hasFiniteFreeResolution_iff_isPseudoCoherent [IsAffine X] (F : X.Modules
   (hasFiniteFreeResolution_iff_isQuasicoherent_and_isPseudoCoherentOver F).trans
     (isPseudoCoherent_iff_of_isAffine F).symm
 
-/-- For an `R`-module `M`, the associated sheaf `M~` on `Spec R` is pseudo-coherent if and only if
-`M` is pseudo-coherent over `R` (Stacks, Lemma 36.10.2, Tag 08E7). -/
+/-- For an {lean}`R`-module {lean}`M`, the associated sheaf $`\widetilde{M}`
+({name}`AlgebraicGeometry.tilde` of $`M`) on {lean}`Spec R` is pseudo-coherent if and only if
+{lean}`M` is pseudo-coherent over {lean}`R` (Stacks, Lemma 36.10.2, Tag 08E7). -/
 @[simp]
 theorem isPseudoCoherent_tilde_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
     (tilde M).IsPseudoCoherent ↔ TauCeti.Huber.IsPseudoCoherentOver R M ⊤ :=

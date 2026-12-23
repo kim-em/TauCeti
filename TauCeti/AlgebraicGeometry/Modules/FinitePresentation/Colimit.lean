@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 import TauCeti.Algebra.Category.ModuleCat.FinitePresentation.Colimit
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 
+set_option doc.verso true
+
 /-!
 # Finitely presented sheaves over filtered colimits of rings
 
@@ -27,10 +29,10 @@ universe u
 
 namespace CategoryTheory.Functor
 
-/-- A finitely presented sheaf on `Spec (colimit D)` is isomorphic to the pullback of a
-finitely presented sheaf on `Spec (D.obj i)` along the spectrum map of the colimit inclusion.
-This is the essential-surjectivity assertion of the Stacks Project,
-[Lemma 10.127.6, Tag 05N7](https://stacks.math.columbia.edu/tag/05N7), on spectra. -/
+/-- A finitely presented sheaf on {lean}`Spec (colimit D)` is isomorphic to the pullback of a
+finitely presented sheaf on $`\operatorname{Spec}(D(i))` for some $`i` along the spectrum map of the
+colimit inclusion. This is the essential-surjectivity assertion of the Stacks Project, [Lemma
+10.127.6, Tag 05N7](https://stacks.math.columbia.edu/tag/05N7), on spectra. -/
 theorem exists_finitePresentation_model_of_ring_colimit
     {I : Type u} [Category.{u} I] [IsFiltered I] (D : I ⥤ CommRingCat.{u})
     (M : (Spec (colimit D)).Modules) [M.IsFinitePresentation] :

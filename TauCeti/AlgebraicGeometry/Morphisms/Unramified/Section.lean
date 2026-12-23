@@ -11,22 +11,25 @@ import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of sections of unramified morphisms
 
 A section of an unramified morphism is an open immersion. For a separated unramified
 morphism, taking its image identifies sections with clopen subschemes mapping isomorphically
-to the base (`AlgebraicGeometry.Scheme.Hom.splitEpiEquivClopensWithIsoToBase`). The inverse
+to the base ({forward}`AlgebraicGeometry.Scheme.Hom.splitEpiEquivClopensWithIsoToBase`). The inverse
 sends such a subscheme to the inverse of its structure map followed by its inclusion.
 
-Let `f : X ⟶ Y` be an unramified morphism with preconnected fibres. Every section
-`s : Y ⟶ X` of `f` is an isomorphism
-(`AlgebraicGeometry.Scheme.Hom.isIso_of_comp_eq_id_of_unramified`), and hence so is `f`. Indeed `s`
-is an open immersion, since `s ≫ f = 𝟙 Y` is one and open immersions cancel against unramified
-morphisms on the right. The fibres of `f` are discrete, since `f` is locally quasi-finite, and
-preconnected, so each of them is the single point it shares with the image of `s`; thus `s` is
-surjective.
+Let $`f : X \longrightarrow Y` be an unramified morphism with preconnected fibres. Every section
+$`s : Y \longrightarrow X` of $`f` is an isomorphism
+({forward}`AlgebraicGeometry.Scheme.Hom.isIso_of_comp_eq_id_of_unramified`), and hence so is $`f`.
+Indeed $`s` is an open immersion, since $`s \gg f = 𝟙 Y` is one and open immersions cancel against
+unramified morphisms on the right. The fibres of $`f` are discrete, since $`f` is locally
+quasi-finite, and preconnected, so each of them is the single point it shares with the image of
+$`s`; thus $`s` is surjective.
 
 ## References
 

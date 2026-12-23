@@ -10,18 +10,21 @@ public import TauCeti.AlgebraicGeometry.Modules.Algebra.Functoriality
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.BaseChange
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Quasicoherent
 
+set_option doc.verso true
+
 /-!
 # Flat base change for algebras of regular functions
 
-For a quasi-compact quasi-separated morphism `f : X ⟶ S`, the actual direct image
-`f_* 𝒪_X` is a quasi-coherent algebra. A commutative square induces an algebra map
-`g^*(f_* 𝒪_X) ⟶ f'_* 𝒪_X'`. For a cartesian square with flat `g`, this map is an
-isomorphism of algebras, not just of modules.
+For a quasi-compact quasi-separated morphism $`f : X \longrightarrow S`, the actual direct image
+$`f_* \mathcal{O}_X` is a quasi-coherent algebra. A commutative square induces an algebra map
+$`g^*(f_* \mathcal{O}_X) \longrightarrow f'_* \mathcal{O}_{X'}`. For a cartesian square with flat
+$`g`, this map is an isomorphism of algebras, not just of modules.
 
-The comparison is constructed by transposing pullback of regular functions under the
-algebra pullback–pushforward adjunction. Its underlying module map is the existing
-`Scheme.Modules.pushforwardBaseChange`, followed by the identification `g'^*𝒪_X ≅ 𝒪_X'`.
-Thus the algebra statement uses the module flat-base-change theorem without rebuilding it.
+The comparison is constructed by transposing pullback of regular functions under the algebra
+pullback–pushforward adjunction. Its underlying module map is the existing
+{name (full := AlgebraicGeometry.Scheme.Modules.pushforwardBaseChange)}`Scheme.Modules.pushforwardBaseChange`,
+followed by the identification $`g'^*\mathcal{O}_X \cong \mathcal{O}_{X'}`. Thus the algebra
+statement uses the module flat-base-change theorem without rebuilding it.
 
 ## References
 
@@ -45,8 +48,8 @@ variable {X X' S S' : Scheme.{u}}
 variable {f : X ⟶ S} {f' : X' ⟶ S'} {g : S' ⟶ S} {g' : X' ⟶ X}
     [QuasiCompact f] [QuasiSeparated f]
 
-/-- The canonical algebra comparison `g^*(f_* 𝒪_X) ⟶ f'_* 𝒪_X'` of a commutative square.
-No flatness or cartesianness is needed to construct it. -/
+/-- The canonical algebra comparison $`g^*(f_* \mathcal{O}_X) \longrightarrow f'_* \mathcal{O}_{X'}`
+of a commutative square. No flatness or cartesianness is needed to construct it. -/
 def pushforwardStructureAlgebraBaseChange (w : CommSq g' f' f g) :
     ((QuasicoherentAlgebra.pullback g).obj f.pushforwardAlgebra).obj ⟶
       f'.pushforwardStructureAlgebra :=

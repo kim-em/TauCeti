@@ -6,24 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients by global functions
 
-For a sheaf of modules `M` and a global function `f`, `scalarQuotient` is the cokernel `M/fM`.
-Divisibility `f ∣ g` gives reduction maps `M/gM → M/fM`, which commute with the quotient
-projections and satisfy the identity and composition laws. A factorization `g = f * c`
-gives a morphism of cokernel sequences multiplying the left coefficient by `c`.
-A morphism of sheaves of modules induces maps of quotients by the same function, functorially
-and compatibly with reduction, and multiplication by `f` is zero on `M/fM`.
-The power quotients `M/fⁿM` and their reductions are specializations of these constructions.
-These constructions do not require regularity of the functions or sheaf cohomology.
+For a sheaf of modules $`M` and a global function $`f`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.scalarQuotient)}`scalarQuotient` is the cokernel
+$`M/fM`. Divisibility $`f \mid g` gives reduction maps $`M/gM \to M/fM`, which commute with the
+quotient projections and satisfy the identity and composition laws. A factorization $`g = f \cdot c`
+gives a morphism of cokernel sequences multiplying the left coefficient by $`c`. A morphism of
+sheaves of modules induces maps of quotients by the same function, functorially and compatibly with
+reduction, and multiplication by $`f` is zero on $`M/fM`. The power quotients $`M/f^nM` and their
+reductions are specializations of these constructions. These constructions do not require regularity
+of the functions or sheaf cohomology.
 
-For a nilpotent `f`, Nakayama's lemma holds in the form that a morphism `N ⟶ M` which is an
-epimorphism modulo `f` is an epimorphism (`epi_of_isNilpotent_of_epi_comp_cokernel_π`). Pullback
-along a morphism `g` of schemes commutes with these quotients, `g^*(M/fM) ≅ g^*M/(g^♯ f)`
-(`pullbackScalarQuotientIso`), which gives a morphism from the pullback of the kernel sequence
-of `M ⟶ M/fM` to that of `g^*M ⟶ g^*M/(g^♯ f)` (`pullbackScalarQuotientKernelSequenceHom`).
+For a nilpotent $`f`, Nakayama's lemma holds in the form that a morphism $`N \longrightarrow M`
+which is an epimorphism modulo $`f` is an epimorphism
+({forward (full := AlgebraicGeometry.Scheme.Modules.epi_of_isNilpotent_of_epi_comp_cokernel_π)}`epi_of_isNilpotent_of_epi_comp_cokernel_π`).
+Pullback along a morphism $`g` of schemes commutes with these quotients,
+$`g^*(M/fM) \cong g^*M/(g^\sharp f)`
+({forward (full := AlgebraicGeometry.Scheme.Modules.pullbackScalarQuotientIso)}`pullbackScalarQuotientIso`),
+which gives a morphism from the pullback of the kernel sequence of $`M \longrightarrow M/fM` to that
+of $`g^*M \longrightarrow g^*M/(g^\sharp f)`
+({forward (full := AlgebraicGeometry.Scheme.Modules.pullbackScalarQuotientKernelSequenceHom)}`pullbackScalarQuotientKernelSequenceHom`).
 -/
 
 public section
@@ -38,11 +46,11 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (M : X.Modules)
 
-/-- The sheaf quotient `M/fM`, computed as the cokernel of multiplication by `f`. -/
+/-- The sheaf quotient $`M/fM`, computed as the cokernel of multiplication by {lean}`f`. -/
 abbrev scalarQuotient (f : Γ(X, ⊤)) : X.Modules :=
   cokernel (M.globalSectionsSmul f)
 
-/-- The canonical reduction `M/gM → M/fM` when `f ∣ g`. -/
+/-- The canonical reduction $`M/gM \to M/fM` when $`f \mid g`. -/
 def scalarQuotientTransition {f g : Γ(X, ⊤)} (h : f ∣ g) :
     M.scalarQuotient g ⟶ M.scalarQuotient f :=
   cokernel.desc _ (cokernel.π (M.globalSectionsSmul f)) (by
@@ -76,7 +84,7 @@ lemma scalarQuotientTransition_comp {f g k : Γ(X, ⊤)} (hgk : g ∣ k) (hfg : 
   apply (cancel_epi (cokernel.π (M.globalSectionsSmul k))).mp
   simp
 
-/-- A scalar factorization induces a map of cokernel sequences, with multiplication by `c`
+/-- A scalar factorization induces a map of cokernel sequences, with multiplication by {lean}`c`
 on the left coefficient and the identity on the middle coefficient. -/
 def scalarQuotientSequenceMap {f g c : Γ(X, ⊤)} (h : g = f * c) :
     ShortComplex.cokernelSequence (M.globalSectionsSmul g) ⟶
@@ -109,7 +117,7 @@ lemma scalarQuotientSequenceMap_τ₃ {f g c : Γ(X, ⊤)} (h : g = f * c) :
     (M.scalarQuotientSequenceMap h).τ₃ = M.scalarQuotientTransition ⟨c, h⟩ := by
   rfl
 
-/-- Multiplication by `f` is zero on the quotient `M/fM`. -/
+/-- Multiplication by {lean}`f` is zero on the quotient $`M/fM`. -/
 @[simp]
 lemma globalSectionsSmul_scalarQuotient_self (f : Γ(X, ⊤)) :
     (M.scalarQuotient f).globalSectionsSmul f = 0 := by
@@ -118,7 +126,7 @@ lemma globalSectionsSmul_scalarQuotient_self (f : Γ(X, ⊤)) :
 
 variable {M} {N P : X.Modules}
 
-/-- A morphism `M ⟶ N` induces the morphism `M/fM → N/fN` of quotients. -/
+/-- A morphism $`M \longrightarrow N` induces the morphism $`M/fM \to N/fN` of quotients. -/
 def scalarQuotientMap (φ : M ⟶ N) (f : Γ(X, ⊤)) :
     M.scalarQuotient f ⟶ N.scalarQuotient f :=
   cokernel.desc _ (φ ≫ cokernel.π (N.globalSectionsSmul f)) (by
@@ -145,7 +153,7 @@ lemma scalarQuotientMap_comp (φ : M ⟶ N) (ψ : N ⟶ P) (f : Γ(X, ⊤)) :
   apply (cancel_epi (cokernel.π (M.globalSectionsSmul f))).mp
   simp
 
-/-- Induced maps of quotients commute with reduction `M/gM → M/fM`. -/
+/-- Induced maps of quotients commute with reduction $`M/gM \to M/fM`. -/
 @[reassoc (attr := simp)]
 lemma scalarQuotientMap_comp_scalarQuotientTransition (φ : M ⟶ N) {f g : Γ(X, ⊤)} (h : f ∣ g) :
     scalarQuotientMap φ g ≫ N.scalarQuotientTransition h =
@@ -155,18 +163,19 @@ lemma scalarQuotientMap_comp_scalarQuotientTransition (φ : M ⟶ N) {f g : Γ(X
 
 variable (M)
 
-/-- The sheaf quotient `M/fⁿM`. -/
+/-- The sheaf quotient $`M/f^nM`. -/
 abbrev scalarPowerQuotient (f : Γ(X, ⊤)) (n : ℕ) : X.Modules :=
   M.scalarQuotient (f ^ n)
 
-/-- The canonical reduction `M/fⁿM → M/fᵐM` for `m ≤ n`. -/
+/-- The canonical reduction $`M/f^nM \to M/f^mM` for $`m \le n`. -/
 abbrev scalarPowerQuotientTransition (f : Γ(X, ⊤)) {m n : ℕ} (h : m ≤ n) :
     M.scalarPowerQuotient f n ⟶ M.scalarPowerQuotient f m :=
   M.scalarQuotientTransition (pow_dvd_pow f h)
 
 variable {M} in
-/-- **Nakayama's lemma** for a nilpotent global function `f`: a morphism `φ : N ⟶ M` whose
-composite with the quotient map `M ⟶ M/fM` is an epimorphism is itself an epimorphism. -/
+/-- *Nakayama's lemma* for a nilpotent global function {lean}`f`: a morphism
+$`\varphi : N \longrightarrow M` whose composite with the quotient map $`M \longrightarrow M/fM` is
+an epimorphism is itself an epimorphism. -/
 theorem epi_of_isNilpotent_of_epi_comp_cokernel_π {N : X.Modules} (φ : N ⟶ M) {f : Γ(X, ⊤)}
     (hf : IsNilpotent f) (hφ : Epi (φ ≫ cokernel.π (M.globalSectionsSmul f))) : Epi φ := by
   -- Multiplication by `f` on the cokernel `C` of `φ` is an epimorphism: the quotient
@@ -201,14 +210,15 @@ section Pullback
 
 variable {Y : Scheme.{u}} (g : Y ⟶ X) (f : Γ(X, ⊤))
 
-/-- Pullback along `g` commutes with quotients by a global function:
-`g^*(M/fM) ≅ g^*M / (g^♯ f) g^*M`. -/
+/-- Pullback along {lean}`g` commutes with quotients by a global function:
+$`g^*(M/fM) \cong g^*M / (g^\sharp f) g^*M`. -/
 def pullbackScalarQuotientIso :
     (pullback g).obj (M.scalarQuotient f) ≅ ((pullback g).obj M).scalarQuotient (g.appTop f) :=
   PreservesCokernel.iso (pullback g) (M.globalSectionsSmul f) ≪≫
     cokernelIsoOfEq (pullback_map_globalSectionsSmul g M f)
 
-/-- The comparison `g^*(M/fM) ≅ g^*M / (g^♯ f) g^*M` is compatible with the quotient maps. -/
+/-- The comparison $`g^*(M/fM) \cong g^*M / (g^\sharp f) g^*M` is compatible with the quotient maps.
+-/
 @[reassoc (attr := simp)]
 lemma pullback_map_π_comp_pullbackScalarQuotientIso_hom :
     (pullback g).map (cokernel.π (M.globalSectionsSmul f)) ≫
@@ -216,16 +226,18 @@ lemma pullback_map_π_comp_pullbackScalarQuotientIso_hom :
       cokernel.π (((pullback g).obj M).globalSectionsSmul (g.appTop f)) := by
   simp [pullbackScalarQuotientIso]
 
-/-- The pullback of the kernel of `M ⟶ M/fM` is killed by `g^*M ⟶ g^*M / (g^♯ f) g^*M`. -/
+/-- The pullback of the kernel of $`M \longrightarrow M/fM` is killed by
+$`g^*M \longrightarrow g^*M / (g^\sharp f) g^*M`. -/
 private lemma pullback_map_kernel_ι_comp_cokernel_π :
     (pullback g).map (kernel.ι (cokernel.π (M.globalSectionsSmul f))) ≫
       cokernel.π (((pullback g).obj M).globalSectionsSmul (g.appTop f)) = 0 := by
   rw [← M.pullback_map_π_comp_pullbackScalarQuotientIso_hom g f, ← Category.assoc,
     ← Functor.map_comp, kernel.condition, Functor.map_zero, zero_comp]
 
-/-- The morphism from the pullback along `g` of the kernel sequence of `M ⟶ M/fM` to the kernel
-sequence of `g^*M ⟶ g^*M / (g^♯ f) g^*M`. It is the identity on `g^*M` and the comparison
-`pullbackScalarQuotientIso` on the quotients. -/
+/-- The morphism from the pullback along {lean}`g` of the kernel sequence of
+$`M \longrightarrow M/fM` to the kernel sequence of
+$`g^*M \longrightarrow g^*M / (g^\sharp f) g^*M`. It is the identity on $`g^*M` and the comparison
+{name}`pullbackScalarQuotientIso` on the quotients. -/
 def pullbackScalarQuotientKernelSequenceHom :
     (ShortComplex.kernelSequence (cokernel.π (M.globalSectionsSmul f))).map (pullback g) ⟶
       ShortComplex.kernelSequence

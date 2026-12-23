@@ -11,18 +11,25 @@ public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.Algebra.Category.ModuleCat.Descent
 public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 public import Mathlib.CategoryTheory.Abelian.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-coherent modules on an affine scheme
 
-The category of quasi-coherent modules on an affine scheme `X` is abelian and has enough
-injectives. Pullback along `X.isoSpec` and Mathlib's tilde equivalence identify it with
-`ModuleCat Γ(X, ⊤)`. These are the category theoretic inputs for deriving exact global sections.
+The category of quasi-coherent modules on an affine scheme $`X` is abelian and has enough
+injectives. Pullback along {name}`AlgebraicGeometry.Scheme.isoSpec` of $`X` and Mathlib's tilde
+equivalence identify it with $`\operatorname{ModuleCat}(\Gamma(X, \top))`. These are the category
+theoretic inputs for deriving exact global sections.
 
-Under the tilde equivalence, pullback along `Spec φ` for a ring map `φ : R ⟶ S` is extension of
-scalars along `φ` (`tildeEquivFunctorCompPullbackIso`). Hence pullback along `Spec φ` preserves
-finite limits when `φ` is flat (`preservesFiniteLimits_pullback_specMap`) and reflects
-isomorphisms when `φ` is faithfully flat (`reflectsIsomorphisms_pullback_specMap`).
+Under the tilde equivalence, pullback along $`\operatorname{Spec} \varphi` for a ring map
+$`\varphi : R \longrightarrow S` is extension of scalars along $`\varphi`
+({forward (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.tildeEquivFunctorCompPullbackIso)}`tildeEquivFunctorCompPullbackIso`).
+Hence pullback along $`\operatorname{Spec} \varphi` preserves finite limits when $`\varphi` is flat
+({forward (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.preservesFiniteLimits_pullback_specMap)}`preservesFiniteLimits_pullback_specMap`)
+and reflects isomorphisms when $`\varphi` is faithfully flat
+({forward (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.reflectsIsomorphisms_pullback_specMap)}`reflectsIsomorphisms_pullback_specMap`).
 -/
 
 public section
@@ -76,10 +83,11 @@ section Pullback
 
 variable {R S : CommRingCat.{u}} (φ : R ⟶ S)
 
-/-- Under Mathlib's equivalence `tildeEquiv` between modules and quasi-coherent modules on the
-spectrum, pullback along `Spec φ` is extension of scalars along `φ`: the pullback of `M~` is
-`(S ⊗[R] M)~`, naturally in the `R`-module `M`. This is
-`TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso` for quasi-coherent modules. -/
+/-- Under Mathlib's equivalence {name}`tildeEquiv` between modules and quasi-coherent modules on the
+spectrum, pullback along $`\operatorname{Spec} \varphi` is extension of scalars along {lean}`φ`: the
+pullback of $`\widetilde{M}` is $`\widetilde{S \otimes_R M}`, naturally in the {lean}`R`-module
+$`M`. This is {name}`TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso` for quasi-coherent
+modules. -/
 noncomputable def tildeEquivFunctorCompPullbackIso :
     (tildeEquiv (R := R)).functor ⋙ pullback (Spec.map φ) ≅
       ModuleCat.extendScalars φ.hom ⋙ (tildeEquiv (R := S)).functor :=
@@ -89,8 +97,8 @@ noncomputable def tildeEquivFunctorCompPullbackIso :
       Functor.isoWhiskerLeft (tildeEquiv (R := R)).functor (pullbackCompιIso (Spec.map φ)) ≪≫
         TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso φ)
 
-/-- The underlying morphism of `tildeEquivFunctorCompPullbackIso` is
-`TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso`. -/
+/-- The underlying morphism of {name}`tildeEquivFunctorCompPullbackIso` is
+{name}`TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso`. -/
 @[simp]
 theorem tildeEquivFunctorCompPullbackIso_hom_app_hom (M : ModuleCat.{u} R) :
     ((tildeEquivFunctorCompPullbackIso φ).hom.app M).hom =
@@ -126,8 +134,8 @@ theorem tildeEquivFunctorCompPullbackIso_inv_app_hom (M : ModuleCat.{u} R) :
   exact (congrArg (_ ≫ ·) ((Category.comp_id _).trans
     (pullbackCompιIso_inv_app (Spec.map φ) ((tildeEquiv (R := R)).functor.obj M))))
 
-/-- Pullback of quasi-coherent modules along `Spec φ` is extension of scalars along `φ`,
-conjugated by `tildeEquiv`. -/
+/-- Pullback of quasi-coherent modules along $`\operatorname{Spec} \varphi` is extension of scalars
+along {lean}`φ`, conjugated by {name}`tildeEquiv`. -/
 private noncomputable def extendScalarsConjIso :
     (tildeEquiv (R := R)).inverse ⋙ ModuleCat.extendScalars φ.hom ⋙
       (tildeEquiv (R := S)).functor ≅ pullback (Spec.map φ) :=
@@ -135,15 +143,17 @@ private noncomputable def extendScalarsConjIso :
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (tildeEquiv (R := R)).counitIso _ ≪≫ Functor.leftUnitor _
 
-/-- For a flat ring map `φ`, pullback of quasi-coherent modules along `Spec φ` preserves finite
-limits, as extension of scalars along `φ` does. -/
+/-- For a flat ring map {lean}`φ`, pullback of quasi-coherent modules along
+$`\operatorname{Spec} \varphi` preserves finite limits, as extension of scalars along {lean}`φ`
+does. -/
 theorem preservesFiniteLimits_pullback_specMap (hφ : φ.hom.Flat) :
     Limits.PreservesFiniteLimits (pullback (Spec.map φ)) := by
   have := ModuleCat.preservesFiniteLimits_extendScalars_of_flat hφ
   exact Limits.preservesFiniteLimits_of_natIso (extendScalarsConjIso φ)
 
-/-- For a faithfully flat ring map `φ`, pullback of quasi-coherent modules along `Spec φ` reflects
-isomorphisms, as extension of scalars along `φ` does. -/
+/-- For a faithfully flat ring map {lean}`φ`, pullback of quasi-coherent modules along
+$`\operatorname{Spec} \varphi` reflects isomorphisms, as extension of scalars along {lean}`φ` does.
+-/
 theorem reflectsIsomorphisms_pullback_specMap (hφ : φ.hom.FaithfullyFlat) :
     (pullback (Spec.map φ)).ReflectsIsomorphisms := by
   have := ModuleCat.reflectsIsomorphisms_extendScalars_of_faithfullyFlat hφ

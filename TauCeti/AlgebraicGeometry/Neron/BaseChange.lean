@@ -7,40 +7,45 @@ module
 
 public import TauCeti.AlgebraicGeometry.Neron.Model
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Mono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth base change of Néron models
 
-Let `j : η ⟶ S` be a morphism of schemes, `g : S' ⟶ S` a smooth morphism, and let
-`j' : η' ⟶ S'`, `g' : η' ⟶ η` exhibit `η'` as the pullback `η ×_S S'`. If an `S`-scheme `X` has
-the Néron mapping property relative to `j`, then its base change `X ×_S S'` has the Néron mapping
-property relative to `j'`. Consequently the base change of a Néron model of `A` is a Néron model
-of `A ×_η η'`.
+Let $`j : \eta \longrightarrow S` be a morphism of schemes, $`g : S' \longrightarrow S` a smooth
+morphism, and let $`j' : \eta' \longrightarrow S'`, $`g' : \eta' \longrightarrow \eta` exhibit
+$`\eta'` as the pullback $`\eta \times_S S'`. If an $`S`-scheme $`X` has the Néron mapping property
+relative to $`j`, then its base change $`X \times_S S'` has the Néron mapping property relative to
+$`j'`. Consequently the base change of a Néron model of $`A` is a Néron model of
+$`A \times_\eta \eta'`.
 
 The arithmetic instances are étale base change of Dedekind schemes, an unramified extension of
 discrete valuation rings, and the restriction of a Néron model to an open subscheme of the base:
-étale morphisms and open immersions are smooth. The proof uses only that a smooth `S'`-scheme is
-smooth over `S` when `g` is smooth. Arbitrary base change does not preserve Néron models: after
+étale morphisms and open immersions are smooth. The proof uses only that a smooth $`S'`-scheme is
+smooth over $`S` when $`g` is smooth. Arbitrary base change does not preserve Néron models: after
 a ramified extension of discrete valuation rings the component group of a Tate curve grows, so
-the smoothness of `g` cannot be dropped.
+the smoothness of $`g` cannot be dropped.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Neron.MappingProperty.pullback`: the mapping property is stable
-  under base change along `g` when `P`-schemes over the new base are `P`-schemes over the old one.
-* `TauCeti.AlgebraicGeometry.Neron.NeronMappingProperty.pullback`: the Néron mapping property
-  is stable under smooth base change.
-* `TauCeti.AlgebraicGeometry.Neron.NeronModel.baseChange`: the base change of a Néron model of
-  `A` along a smooth morphism, as a Néron model of the base change of `A`.
-* `TauCeti.AlgebraicGeometry.Neron.NeronModel.pullback_map_extendHom`: base change commutes with
-  the extension of morphisms to Néron models.
-* `TauCeti.AlgebraicGeometry.Neron.NeronModel.restrict`: the restriction of a Néron model of `A`
-  along a smooth monomorphism to the base through which `j` factors, such as an open subscheme,
-  as a Néron model of `A` itself.
+* {forward}`TauCeti.AlgebraicGeometry.Neron.MappingProperty.pullback`: the mapping property is
+  stable under base change along $`g` when $`P`-schemes over the new base are $`P`-schemes over the
+  old one.
+* {forward}`TauCeti.AlgebraicGeometry.Neron.NeronMappingProperty.pullback`: the Néron mapping
+  property is stable under smooth base change.
+* {forward}`TauCeti.AlgebraicGeometry.Neron.NeronModel.baseChange`: the base change of a Néron model
+  of $`A` along a smooth morphism, as a Néron model of the base change of $`A`.
+* {forward}`TauCeti.AlgebraicGeometry.Neron.NeronModel.pullback_map_extendHom`: base change commutes
+  with the extension of morphisms to Néron models.
+* {forward}`TauCeti.AlgebraicGeometry.Neron.NeronModel.restrict`: the restriction of a Néron model
+  of $`A` along a smooth monomorphism to the base through which $`j` factors, such as an open
+  subscheme, as a Néron model of $`A` itself.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Ergebnisse der Mathematik und ihrer
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 21, Springer, 1990, §1.2, Proposition 2(c).
 -/
 
@@ -56,19 +61,22 @@ universe u
 
 variable {η S η' S' : Scheme.{u}} {j : η ⟶ S} {g : S' ⟶ S} {j' : η' ⟶ S'} {g' : η' ⟶ η}
 
-/-- The mapping property for a class `P` of test morphisms is stable under base change along
-`g : S' ⟶ S` when every `P`-scheme over `S'` is a `P`-scheme over `S` through `g`: if `X` has the
-property relative to `j : η ⟶ S` and `j' : η' ⟶ S'`, `g' : η' ⟶ η` exhibit `η'` as the pullback
-of `j` along `g`, then `X ×_S S'` has the property relative to `j'`. -/
+/-- The mapping property for a class {lean}`P` of test morphisms is stable under base change along
+$`g : S' \longrightarrow S` when every {lean}`P`-scheme over {lean}`S'` is a {lean}`P`-scheme over
+{lean}`S` through {lean}`g`: if {lean}`X` has the property relative to $`j : \eta \longrightarrow S`
+and $`j' : \eta' \longrightarrow S'`, $`g' : \eta' \longrightarrow \eta` exhibit {lean}`η'` as the
+pullback of {lean}`j` along {lean}`g`, then $`X \times_S S'` has the property relative to
+{lean}`j'`. -/
 theorem MappingProperty.pullback {P : ∀ ⦃X Y : Scheme.{u}⦄, (X ⟶ Y) → Prop}
     (hP : ∀ Y : Over S', P Y.hom → P ((Over.map g).obj Y).hom) (sq : IsPullback j' g' g j)
     {X : Over S} (h : MappingProperty P j X) : MappingProperty P j' ((Over.pullback g).obj X) where
   bijective Y hY := (sq.bijective_over_pullback_map_iff X Y).2 (h.bijective _ (hP Y hY))
 
-/-- The Néron mapping property is stable under smooth base change: if `X` has the property
-relative to `j : η ⟶ S`, `g : S' ⟶ S` is smooth and `j' : η' ⟶ S'`, `g' : η' ⟶ η` exhibit `η'`
-as the pullback of `j` along `g`, then `X ×_S S'` has the property relative to `j'`
-(Bosch–Lütkebohmert–Raynaud, *Néron Models*, §1.2, Proposition 2(c), for étale `g`). -/
+/-- The Néron mapping property is stable under smooth base change: if {lean}`X` has the property
+relative to $`j : \eta \longrightarrow S`, $`g : S' \longrightarrow S` is smooth and
+$`j' : \eta' \longrightarrow S'`, $`g' : \eta' \longrightarrow \eta` exhibit {lean}`η'` as the
+pullback of {lean}`j` along {lean}`g`, then $`X \times_S S'` has the property relative to {lean}`j'`
+(Bosch–Lütkebohmert–Raynaud, _Néron Models_, §1.2, Proposition 2(c), for étale {lean}`g`). -/
 theorem NeronMappingProperty.pullback [Smooth g] (sq : IsPullback j' g' g j) {X : Over S}
     (h : NeronMappingProperty j X) : NeronMappingProperty j' ((Over.pullback g).obj X) :=
   MappingProperty.pullback (fun Y (_ : Smooth Y.hom) ↦ by dsimp; infer_instance) sq h
@@ -77,11 +85,13 @@ namespace NeronModel
 
 variable {A B : Over η}
 
-/-- The base change of a Néron model of `A` along a smooth morphism `g : S' ⟶ S`: its total space
-is `M.model ×_S S'`, and its marking identifies the base change of `M.model` along `j'` with the
-base change `A ×_η η'` of `A` along `g'`, through the marking of `M`. The body is exposed so
-that `(M.baseChange sq).model` is definitionally `(Over.pullback g).obj M.model`, and base changes
-of morphisms into `M.model` are morphisms into the base-changed model. -/
+/-- The base change of a Néron model of {lean}`A` along a smooth morphism
+$`g : S' \longrightarrow S`: its total space is $`M.\mathrm{model} \times_S S'`,
+and its marking identifies the
+base change of {lean}`M.model` along {lean}`j'` with the base change $`A \times_\eta \eta'` of
+{lean}`A` along {lean}`g'`, through the marking of {lean}`M`. The body is exposed so that
+{lean}`(M.baseChange sq).model` is definitionally {lean}`(Over.pullback g).obj M.model`, and base
+changes of morphisms into {lean}`M.model` are morphisms into the base-changed model. -/
 @[expose]
 def baseChange [Smooth g] (sq : IsPullback j' g' g j) (M : NeronModel j A) :
     NeronModel j' ((Over.pullback g').obj A) where
@@ -134,7 +144,7 @@ theorem baseChange_genericι_comp_fst_assoc [Smooth g] (sq : IsPullback j' g' g 
     (congrArg (· ≫ k) (baseChange_genericι_comp_fst sq M)).trans (Category.assoc _ _ _)
 
 /-- Base change commutes with extension of morphisms to Néron models: the base change of the
-extension of `φ : A ⟶ B` is the extension of the base change of `φ`. -/
+extension of $`\varphi : A \longrightarrow B` is the extension of the base change of {lean}`φ`. -/
 theorem pullback_map_extendHom [Smooth g] (sq : IsPullback j' g' g j) (M : NeronModel j A)
     (N : NeronModel j B) (φ : A ⟶ B) :
     (Over.pullback g).map (M.extendHom N φ) =
@@ -147,13 +157,15 @@ theorem pullback_map_extendHom [Smooth g] (sq : IsPullback j' g' g j) (M : Neron
     (M.extendHom N φ) _).trans ((Category.assoc _ _ _).trans ?_).symm
   simp [← Functor.map_comp]
 
-/-- The restriction of a Néron model of `A` along a smooth monomorphism `ι : U ⟶ S`, such as the
-inclusion of an open subscheme, through which `j` factors as `jU ≫ ι = j`. It is the base change
-`M.baseChange` along the cartesian square `jU ≫ ι = 𝟙 η ≫ j`, with its marking transported along
-the projection `A ×_η η ≅ A`, so its total space is `M.model ×_S U`. Over a connected Dedekind
-scheme, with `j` the inclusion of the generic point, this restricts the Néron model to any nonempty
-open subscheme. The body is exposed so that `(M.restrict ι jU h).model` is definitionally
-`(Over.pullback ι).obj M.model`. -/
+/-- The restriction of a Néron model of {lean}`A` along a smooth monomorphism
+$`\iota : U \longrightarrow S`, such as the inclusion of an open subscheme, through which {lean}`j`
+factors as {lean}`jU ≫ ι = j`. It is the base change {name}`NeronModel.baseChange` of $`M` along the
+cartesian square {lean}`jU ≫ ι = 𝟙 η ≫ j`, with its marking transported along the projection
+$`A \times_\eta \eta \cong A`, so its total space is $`M.\mathrm{model} \times_S U`.
+Over a connected Dedekind
+scheme, with {lean}`j` the inclusion of the generic point, this restricts the Néron model to any
+nonempty open subscheme. The body is exposed so that {lean}`(M.restrict ι jU h).model` is
+definitionally {lean}`(Over.pullback ι).obj M.model`. -/
 @[expose]
 def restrict (M : NeronModel j A) {U : Scheme.{u}} (ι : U ⟶ S) [Smooth ι] [Mono ι]
     (jU : η ⟶ U) (h : jU ≫ ι = j) : NeronModel jU A :=
@@ -166,7 +178,7 @@ theorem restrict_model (M : NeronModel j A) {U : Scheme.{u}} (ι : U ⟶ S) [Smo
   (rfl)
 
 /-- The marked fibre map of the restriction, followed by the inclusion of the restricted total
-space, is the marked fibre map of `M`. -/
+space, is the marked fibre map of {lean}`M`. -/
 @[simp]
 theorem restrict_genericι_comp_fst (M : NeronModel j A) {U : Scheme.{u}} (ι : U ⟶ S) [Smooth ι]
     [Mono ι] (jU : η ⟶ U) (h : jU ≫ ι = j) :

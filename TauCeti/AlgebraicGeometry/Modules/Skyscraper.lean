@@ -7,37 +7,45 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.RationalFunctions
 public import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skyscraper sheaf of a residue field
 
-For a point `x` of a scheme `X`, the skyscraper sheaf `κ(x)ₓ` has sections `κ(x)` over the open
-subsets containing `x` and `0` over the others, a regular function `r` acting through its value
-`r(x) ∈ κ(x)`. This file realizes it as the pushforward of the structure sheaf along the canonical
-morphism `Spec κ(x) ⟶ X`, which makes the sheaf condition and the `𝒪_X`-module structure
-automatic. Its restriction maps are surjective, so the sheaf is flasque.
-This is the residue-field analogue of `Scheme.rationalFunctions`, with `x` and `κ(x)` in place
-of the generic point and the function field.
+For a point $`x` of a scheme $`X`, the skyscraper sheaf $`\kappa(x)_x` has sections $`\kappa(x)`
+over the open subsets containing $`x` and $`0` over the others, a regular function $`r` acting
+through its value $`r(x) \in \kappa(x)`. This file realizes it as the pushforward of the structure
+sheaf along the canonical morphism $`\operatorname{Spec} \kappa(x) \longrightarrow X`, which makes
+the sheaf condition and the $`\mathcal{O}_X`-module structure automatic. Its restriction maps are
+surjective, so the sheaf is flasque. This is the residue-field analogue of
+{name (full := TauCeti.AlgebraicGeometry.Scheme.rationalFunctions)}`Scheme.rationalFunctions`, with
+$`x` and $`\kappa(x)` in place of the generic point and the function field.
 
-On a Noetherian integral scheme whose codimension-one local rings are discrete valuation rings,
-the skyscraper sheaf at a closed codimension-one point `x` is the cokernel of the inclusion
-`𝒪_X(D) ⟶ 𝒪_X(D + x)`. This describes how adding a point to a divisor changes its
-divisor sheaf.
+On a Noetherian integral scheme whose codimension-one local rings are discrete valuation rings, the
+skyscraper sheaf at a closed codimension-one point $`x` is the cokernel of the inclusion
+$`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(D + x)`. This describes how adding a point to a
+divisor changes its divisor sheaf.
 
 ## Main declarations
 
-* `Scheme.skyscraperResidueField x`, the skyscraper sheaf `κ(x)ₓ` as an `𝒪_X`-module;
-* `Scheme.skyscraperResidueFieldEquiv`, the identification of its sections over an open subset
-  containing `x` with `κ(x)`, under which a regular function acts by multiplication with its
-  value at `x` (`Scheme.skyscraperResidueFieldEquiv_smul`), and which commutes with restriction
-  (`Scheme.skyscraperResidueFieldEquiv_map`);
-* `Scheme.subsingleton_skyscraperResidueField`: the sections over an open subset not containing
-  `x` vanish;
-* `Scheme.isFlasque_skyscraperResidueField`: the skyscraper sheaf is flasque.
+* {forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.skyscraperResidueField x`, the skyscraper
+  sheaf $`\kappa(x)_x` as an $`\mathcal{O}_X`-module;
+* {forward (full := AlgebraicGeometry.Scheme.skyscraperResidueFieldEquiv)}`Scheme.skyscraperResidueFieldEquiv`,
+  the identification of its sections over an open subset containing $`x` with $`\kappa(x)`, under
+  which a regular function acts by multiplication with its value at $`x`
+  ({forward (full := AlgebraicGeometry.Scheme.skyscraperResidueFieldEquiv_smul)}`Scheme.skyscraperResidueFieldEquiv_smul`),
+  and which commutes with restriction
+  ({forward (full := AlgebraicGeometry.Scheme.skyscraperResidueFieldEquiv_map)}`Scheme.skyscraperResidueFieldEquiv_map`);
+* {forward (full := AlgebraicGeometry.Scheme.subsingleton_skyscraperResidueField)}`Scheme.subsingleton_skyscraperResidueField`:
+  the sections over an open subset not containing $`x` vanish;
+* {forward (full := AlgebraicGeometry.Scheme.isFlasque_skyscraperResidueField)}`Scheme.isFlasque_skyscraperResidueField`:
+  the skyscraper sheaf is flasque.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II, Exercise 1.17 (skyscraper sheaves) and IV,
+* R. Hartshorne, _Algebraic Geometry_, II, Exercise 1.17 (skyscraper sheaves) and IV,
   Theorem 1.3 (their role in the proof of Riemann–Roch).
 -/
 
@@ -57,20 +65,22 @@ open Scheme
 
 variable {X : Scheme.{u}}
 
-/-- The skyscraper sheaf `κ(x)ₓ` of the residue field at a point `x`, as an `𝒪_X`-module: the
-pushforward of the structure sheaf of `Spec κ(x)` along `Scheme.fromSpecResidueField`. Its
-sections are `κ(x)` over the open subsets containing `x` (`skyscraperResidueFieldEquiv`) and `0`
-over the others (`subsingleton_skyscraperResidueField`). -/
+/-- The skyscraper sheaf $`\kappa(x)_x` of the residue field at a point {lean}`x`, as an
+$`\mathcal{O}_X`-module: the pushforward of the structure sheaf of $`\operatorname{Spec} \kappa(x)`
+along {name}`Scheme.fromSpecResidueField`. Its sections are $`\kappa(x)` over the open subsets
+containing {lean}`x` ({forward}`skyscraperResidueFieldEquiv`) and $`0` over the others
+({forward}`subsingleton_skyscraperResidueField`). -/
 def _root_.AlgebraicGeometry.Scheme.skyscraperResidueField (x : X) : X.Modules :=
   (Scheme.Modules.pushforward (X.fromSpecResidueField x)).obj (SheafOfModules.unit _)
 
-/-- The sections of the skyscraper sheaf `κ(x)ₓ` over an open subset containing `x` are the
-residue field `κ(x)`. -/
+/-- The sections of the skyscraper sheaf $`\kappa(x)_x` over an open subset containing {lean}`x` are
+the residue field $`\kappa(x)`. -/
 def _root_.AlgebraicGeometry.Scheme.skyscraperResidueFieldEquiv (x : X) {U : X.Opens} (hx : x ∈ U) :
     Γ(skyscraperResidueField x, U) ≃+ X.residueField x :=
   (Scheme.residueFieldSectionsIso x hx).commRingCatIsoToRingEquiv.toAddEquiv
 
-/-- A regular function acts on the sections of `κ(x)ₓ` by multiplication with its value at `x`. -/
+/-- A regular function acts on the sections of $`\kappa(x)_x` by multiplication with its value at
+{lean}`x`. -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.skyscraperResidueFieldEquiv_smul
     (x : X) {U : X.Opens} (hx : x ∈ U) (r : Γ(X, U))
@@ -88,7 +98,8 @@ lemma _root_.AlgebraicGeometry.Scheme.skyscraperResidueFieldEquiv_smul
     Scheme.fromSpecResidueField_app_residueFieldSectionsIso_hom]
   rfl
 
-/-- The identifications of the sections of `κ(x)ₓ` with `κ(x)` commute with restriction. -/
+/-- The identifications of the sections of $`\kappa(x)_x` with $`\kappa(x)` commute with
+restriction. -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.skyscraperResidueFieldEquiv_map
     (x : X) {U V : X.Opens} (i : U ⟶ V) (hx : x ∈ U)
@@ -110,8 +121,8 @@ lemma _root_.AlgebraicGeometry.Scheme.skyscraperResidueFieldEquiv_map
     Scheme.residueFieldSectionsIso_map x hx (i.le hx)]
   rfl
 
-/-- The skyscraper sheaf `κ(x)ₓ` has no nonzero sections over an open subset not containing
-`x`. -/
+/-- The skyscraper sheaf $`\kappa(x)_x` has no nonzero sections over an open subset not containing
+{lean}`x`. -/
 lemma _root_.AlgebraicGeometry.Scheme.subsingleton_skyscraperResidueField
     (x : X) {U : X.Opens} (hx : x ∉ U) :
     Subsingleton Γ(skyscraperResidueField x, U) := by
@@ -125,7 +136,8 @@ lemma _root_.AlgebraicGeometry.Scheme.subsingleton_skyscraperResidueField
     infer_instance
   exact this
 
-/-- The restriction maps of `κ(x)ₓ` between open subsets containing `x` are bijective. -/
+/-- The restriction maps of $`\kappa(x)_x` between open subsets containing {lean}`x` are bijective.
+-/
 lemma _root_.AlgebraicGeometry.Scheme.skyscraperResidueField_map_bijective
     (x : X) {U V : X.Opens} (i : U ⟶ V) (hx : x ∈ U) :
     Function.Bijective ((skyscraperResidueField x).presheaf.map i.op) := by
@@ -138,8 +150,8 @@ lemma _root_.AlgebraicGeometry.Scheme.skyscraperResidueField_map_bijective
   exact (skyscraperResidueFieldEquiv x hx).symm.bijective.comp
     (skyscraperResidueFieldEquiv x (i.le hx)).bijective
 
-/-- The skyscraper sheaf `κ(x)ₓ` is flasque: its restriction maps are bijective between open
-subsets containing `x`, and land in the zero group otherwise. -/
+/-- The skyscraper sheaf $`\kappa(x)_x` is flasque: its restriction maps are bijective between open
+subsets containing {lean}`x`, and land in the zero group otherwise. -/
 instance _root_.AlgebraicGeometry.Scheme.isFlasque_skyscraperResidueField (x : X) :
     (skyscraperResidueField x).presheaf.IsFlasque where
   epi {U V} i := by

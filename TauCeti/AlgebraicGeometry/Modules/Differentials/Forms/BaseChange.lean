@@ -7,45 +7,50 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Pullback
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.FlatBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the pullback of differential forms
 
-Let `X'` and `Y'` be the base changes of schemes `X` and `Y` over `Spec R` along a ring map
-`R → S`, given as cartesian squares with projections `g_X : X' ⟶ X` and `g_Y : Y' ⟶ Y`. Let
-`f : X ⟶ Y` be a morphism over `Spec R` and `f' : X' ⟶ Y'` a morphism over `Spec S` with
-`g_X ≫ f = f' ≫ g_Y`, for instance the base change of `f`. Then pullback of differential
-`p`-forms along `f'` is the base change of pullback along `f`: read through the identifications
-`differentialFormsBaseChangeIso : g^* Ωᵖ_{X/R} ≅ Ωᵖ_{X'/S}`, the morphism
-`f'^* Ωᵖ_{Y'/S} ⟶ Ωᵖ_{X'/S}` is the pullback along `g_X` of `f^* Ωᵖ_{Y/R} ⟶ Ωᵖ_{X/R}`. This is
-the exterior-power version of the base-change compatibility of the cotangent map
-(`TauCeti.AlgebraicGeometry.pullback_cotangentMap_comp_relativeDifferentialsPullbackHom`). On
+Let $`X'` and $`Y'` be the base changes of schemes $`X` and $`Y` over $`\operatorname{Spec} R` along
+a ring map $`R \to S`, given as cartesian squares with projections $`g_X : X' \longrightarrow X` and
+$`g_Y : Y' \longrightarrow Y`. Let $`f : X \longrightarrow Y` be a morphism over
+$`\operatorname{Spec} R` and $`f' : X' \longrightarrow Y'` a morphism over $`\operatorname{Spec} S`
+with $`g_X \gg f = f' \gg g_Y`, for instance the base change of $`f`. Then pullback of differential
+$`p`-forms along $`f'` is the base change of pullback along $`f`: read through the identifications
+$`\operatorname{differentialFormsBaseChangeIso} : g^* \Omega^p_{X/R} \cong \Omega^p_{X'/S}`, the
+morphism $`f'^* \Omega^p_{Y'/S} \longrightarrow \Omega^p_{X'/S}` is the pullback along $`g_X` of
+$`f^* \Omega^p_{Y/R} \longrightarrow \Omega^p_{X/R}`. This is the exterior-power version of the
+base-change compatibility of the cotangent map
+({name}`TauCeti.AlgebraicGeometry.pullback_cotangentMap_comp_relativeDifferentialsPullbackHom`). On
 global sections, base change of a global form commutes with pullback of forms.
 
-For automorphisms this gives the base-change invariance of the kernel of the action on global
-forms. Suppose that `R → S` is faithfully flat, for instance a field extension, that `X` is
-quasi-compact and quasi-separated, and that `Ωᵖ_{X/R}` is quasi-coherent. Base change of global
-`p`-forms is then injective, and its image spans the global `p`-forms on `X'` over `S`
-(`AlgebraicGeometry.Scheme.Hom.span_range_pullbackSections_of_isPullback`). So an
-automorphism `a'` of `X'` over `Spec S` lying over an automorphism `a` of `X` fixes every global
-`p`-form exactly when `a` does. For `p = 2` on a surface this is the invariance of symplecticity
-under extension of the base field.
+For automorphisms this gives the base-change invariance of the kernel of the action on global forms.
+Suppose that $`R \to S` is faithfully flat, for instance a field extension, that $`X` is
+quasi-compact and quasi-separated, and that $`\Omega^p_{X/R}` is quasi-coherent. Base change of
+global $`p`-forms is then injective, and its image spans the global $`p`-forms on $`X'` over $`S`
+({name}`AlgebraicGeometry.Scheme.Hom.span_range_pullbackSections_of_isPullback`). So an automorphism
+$`a'` of $`X'` over $`\operatorname{Spec} S` lying over an automorphism $`a` of $`X` fixes every
+global $`p`-form exactly when $`a` does. For $`p = 2` on a surface this is the invariance of
+symplecticity under extension of the base field.
 
 ## Main declarations
 
-All in the namespace `TauCeti.AlgebraicGeometry`:
+All in the namespace TauCeti.AlgebraicGeometry:
 
-* `pullback_differentialFormsPullbackHom_comp_differentialFormsBaseChangeIso_hom`: pullback of
-  `p`-forms commutes with base change, as morphisms of sheaves;
-* `differentialFormsPullback_differentialFormsBaseChangeIso_hom_app`: the same on global
-  `p`-forms;
-* `mem_ker_differentialFormsRepresentation_iff_of_isPullback`: an
-  automorphism acts trivially on global `p`-forms exactly when its base change along a faithfully
-  flat ring map does.
+* {forward (full := TauCeti.AlgebraicGeometry.pullback_differentialFormsPullbackHom_comp_differentialFormsBaseChangeIso_hom)}`pullback_differentialFormsPullbackHom_comp_differentialFormsBaseChangeIso_hom`:
+  pullback of $`p`-forms commutes with base change, as morphisms of sheaves;
+* {forward (full := TauCeti.AlgebraicGeometry.differentialFormsPullback_differentialFormsBaseChangeIso_hom_app)}`differentialFormsPullback_differentialFormsBaseChangeIso_hom_app`:
+  the same on global $`p`-forms;
+* {forward (full := TauCeti.AlgebraicGeometry.mem_ker_differentialFormsRepresentation_iff_of_isPullback)}`mem_ker_differentialFormsRepresentation_iff_of_isPullback`:
+  an automorphism acts trivially on global $`p`-forms exactly when its base change along a
+  faithfully flat ring map does.
 
 ## References
 
-* D. Huybrechts, *Lectures on K3 Surfaces*, Chapter 15, Definition 1.1 and Remark 1.3.
+* D. Huybrechts, _Lectures on K3 Surfaces_, Chapter 15, Definition 1.1 and Remark 1.3.
 * [The Stacks Project, Lemma 30.5.2](https://stacks.math.columbia.edu/tag/02KH) (flat base change).
 -/
 
@@ -68,8 +73,8 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {g_X : X' ⟶ X} {g_Y : Y' ⟶ Y}
 
 open Scheme.Modules in
-/-- `pullback_differentialFormsPullbackHom_comp_differentialFormsBaseChangeIso_hom`, with the
-sheaves of differential forms replaced by arbitrary sheaves equal to the exterior powers. -/
+/-- {forward}`pullback_differentialFormsPullbackHom_comp_differentialFormsBaseChangeIso_hom`, with
+the sheaves of differential forms replaced by arbitrary sheaves equal to the exterior powers. -/
 private lemma pullback_exteriorPower_comp_aux (w : g_X ≫ f = f' ≫ g_Y)
     (C_X : CommSq g_X (X' ↘ Spec (.of S)) (X ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S))))
@@ -147,11 +152,13 @@ private lemma pullback_exteriorPower_comp_aux (w : g_X ≫ f = f' ≫ g_Y)
   simp only [Functor.map_comp, Category.assoc]
   rw [reassoc_of% hc, ← reassoc_of% N2]
 
-/-- **Pullback of differential forms commutes with base change.** For a morphism `f : X ⟶ Y`
-over `Spec R`, a morphism `f' : X' ⟶ Y'` over `Spec S` and base changes `g_X : X' ⟶ X`,
-`g_Y : Y' ⟶ Y` along `Spec S ⟶ Spec R` with `g_X ≫ f = f' ≫ g_Y`, the pullback of `p`-forms
-along `f'` is the base change of the pullback of `p`-forms along `f`, under the identifications
-`differentialFormsBaseChangeIso`. -/
+/-- *Pullback of differential forms commutes with base change.* For a morphism
+$`f : X \longrightarrow Y` over $`\operatorname{Spec} R`, a morphism $`f' : X' \longrightarrow Y'`
+over $`\operatorname{Spec} S` and base changes $`g_X : X' \longrightarrow X`,
+$`g_Y : Y' \longrightarrow Y` along $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+with $`g_X \gg f = f' \gg g_Y`, the pullback of {lean}`p`-forms along {lean}`f'` is the base change
+of the pullback of {lean}`p`-forms along {lean}`f`, under the identifications
+{name}`differentialFormsBaseChangeIso`. -/
 @[reassoc]
 theorem pullback_differentialFormsPullbackHom_comp_differentialFormsBaseChangeIso_hom
     (H_X : IsPullback g_X (X' ↘ Spec (.of S)) (X ↘ Spec (.of R))
@@ -184,10 +191,10 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {f : X ⟶ Y} {f' : X' ⟶ Y'} [f.IsOver (Spec (.of R))] [f'.IsOver (Spec (.of S))]
   {g_X : X' ⟶ X} {g_Y : Y' ⟶ Y}
 
-/-- **Pullback of global differential forms commutes with base change.** In the situation of
-`pullback_differentialFormsPullbackHom_comp_differentialFormsBaseChangeIso_hom`, base change of a
-global `p`-form on `Y` to `Y'` followed by pullback along `f'` is pullback along `f` followed by
-base change to `X'`. -/
+/-- *Pullback of global differential forms commutes with base change.* In the situation of
+{name}`pullback_differentialFormsPullbackHom_comp_differentialFormsBaseChangeIso_hom`, base change
+of a global {lean}`p`-form on {lean}`Y` to {lean}`Y'` followed by pullback along {lean}`f'` is
+pullback along {lean}`f` followed by base change to {lean}`X'`. -/
 theorem differentialFormsPullback_differentialFormsBaseChangeIso_hom_app
     (H_X : IsPullback g_X (X' ↘ Spec (.of S)) (X ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S))))
@@ -233,12 +240,14 @@ open Scheme.Modules
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] {X X' : Scheme.{u}}
   [X.Over (Spec (.of R))] [X'.Over (Spec (.of S))] {g : X' ⟶ X}
 
-/-- **Automorphisms acting trivially on global forms, under faithfully flat base change.** Let
-`X'` be the base change of a quasi-compact quasi-separated scheme `X` over `Spec R` along a
-faithfully flat ring map `R → S`, for instance a field extension, with projection `g : X' ⟶ X`,
-and suppose that `Ωᵖ_{X/R}` is quasi-coherent. If an automorphism `a'` of `X'` over `Spec S`
-lies over an automorphism `a` of `X` over `Spec R`, then the pullback along `a'` fixes every
-global `p`-form on `X'` exactly when the pullback along `a` fixes every global `p`-form on `X`. -/
+/-- *Automorphisms acting trivially on global forms, under faithfully flat base change.* Let
+{lean}`X'` be the base change of a quasi-compact quasi-separated scheme {lean}`X` over
+$`\operatorname{Spec} R` along a faithfully flat ring map $`R \to S`, for instance a field
+extension, with projection $`g : X' \longrightarrow X`, and suppose that $`\Omega^p_{X/R}` is
+quasi-coherent. If an automorphism {lean}`a'` of {lean}`X'` over $`\operatorname{Spec} S` lies over
+an automorphism {lean}`a` of {lean}`X` over $`\operatorname{Spec} R`, then the pullback along
+{lean}`a'` fixes every global {lean}`p`-form on {lean}`X'` exactly when the pullback along {lean}`a`
+fixes every global {lean}`p`-form on {lean}`X`. -/
 theorem mem_ker_differentialFormsRepresentation_iff_of_isPullback [Module.FaithfullyFlat R S]
     [CompactSpace X] [QuasiSeparatedSpace X] {p : ℕ}
     [(differentialForms R (X ↘ Spec (.of R)) p).IsQuasicoherent]

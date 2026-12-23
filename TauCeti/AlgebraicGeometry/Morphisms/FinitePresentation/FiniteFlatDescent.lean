@@ -13,12 +13,14 @@ import Mathlib.Tactic.Algebraize
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
 import TauCeti.RingTheory.Finiteness.FiniteProjectiveDescent
 
+set_option doc.verso true
+
 /-!
 # Local finite presentation along finite locally free surjections
 
-If a composite `Y ⟶ X ⟶ S` is locally of finite presentation and the first morphism is finite
-locally free and surjective, then `X ⟶ S` is locally of finite presentation. This is the finite
-cover case of the Stacks Project, Tag 02KL.
+If a composite $`Y \longrightarrow X \longrightarrow S` is locally of finite presentation and the
+first morphism is finite locally free and surjective, then $`X \longrightarrow S` is locally of
+finite presentation. This is the finite cover case of the Stacks Project, Tag 02KL.
 -/
 
 public section

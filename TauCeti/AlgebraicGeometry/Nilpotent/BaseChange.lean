@@ -8,13 +8,15 @@ module
 public import TauCeti.AlgebraicGeometry.Nilpotent.AdjointQuotient
 import Mathlib.RingTheory.TensorProduct.Quotient
 
+set_option doc.verso true
+
 /-!
 # Base change of the nilpotent cone
 
 After extending scalars to a commutative algebra, the base change of the cone is cut out in
 the base change of the Lie algebra by the extension of the original invariant ideal.
 The comparison and its projection equations come from
-`Algebra.TensorProduct.tensorQuotientEquiv`.
+{name}`Algebra.TensorProduct.tensorQuotientEquiv`.
 -/
 
 public section
@@ -40,14 +42,14 @@ local notation "e" => Algebra.TensorProduct.tensorQuotientEquiv (R := k) A P A I
 
 local notation "ιA" => Spec.algebraMap k A
 
-/-- The base change of the cone to `Spec A` is the spectrum of the quotient of the
+/-- The base change of the cone to $`\operatorname{Spec} A` is the spectrum of the quotient of the
 base-changed Lie algebra coordinate ring by the extended cone ideal. -/
 noncomputable def nilpotentConeBaseChangeIso :
     pullback ιA (nilpotentConeToSpec k H) ≅ Spec (.of ((A ⊗[k] P) ⧸ J)) :=
   (pullback.congrHom rfl (nilpotentConeToSpec_eq k H)) ≪≫
     pullbackSpecIso k A (P ⧸ I) ≪≫ Scheme.Spec.mapIso (e).toRingEquiv.toCommRingCatIso.symm.op
 
-/-- Under the base-change comparison the first projection is the structure map over `A`. -/
+/-- Under the base-change comparison the first projection is the structure map over {lean}`A`. -/
 @[reassoc]
 theorem nilpotentConeBaseChangeIso_inv_fst :
     (nilpotentConeBaseChangeIso k H A).inv ≫ pullback.fst ιA (nilpotentConeToSpec k H) =

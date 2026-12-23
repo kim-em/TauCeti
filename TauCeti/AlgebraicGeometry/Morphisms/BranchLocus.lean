@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.RamificationLocus
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting minimal branch points to minimal ramification points
@@ -22,7 +25,7 @@ Noetherianity, normality or purity assumption is needed for the lifting step its
 
 The argument chooses the generic point of an irreducible component of the closed
 ramification locus through the prescribed point
-(`AlgebraicGeometry.Scheme.Hom.exists_maximal_ramificationLocus_specializes`). Its image
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_maximal_ramificationLocus_specializes`). Its image
 generizes the original branch point, so minimality of that branch point forces equality of their
 images.
 -/

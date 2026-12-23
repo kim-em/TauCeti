@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting morphisms from reduced schemes along closed immersions
 
-A morphism `g : X ⟶ Z` from a reduced scheme factors through a closed immersion `i : Y ⟶ Z` as
-soon as it does so on points, and it is enough to know this on a dense set of points of `X`.
+A morphism $`g : X \longrightarrow Z` from a reduced scheme factors through a closed immersion
+$`i : Y \longrightarrow Z` as soon as it does so on points, and it is enough to know this on a dense
+set of points of $`X`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.ker_le_ker_of_range_subset`: if `X` is reduced and the image of
-  `g` lies in the image of `i`, the kernel of `i` is contained in the kernel of `g`.
-* `AlgebraicGeometry.IsClosedImmersion.exists_comp_eq_of_dense`: a morphism from a reduced scheme
-  that maps a dense set of points into the image of a closed immersion `i` factors through `i`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ker_le_ker_of_range_subset`: if $`X` is reduced and the
+  image of $`g` lies in the image of $`i`, the kernel of $`i` is contained in the kernel of $`g`.
+* {forward}`AlgebraicGeometry.IsClosedImmersion.exists_comp_eq_of_dense`: a morphism from a reduced
+  scheme that maps a dense set of points into the image of a closed immersion $`i` factors through
+  $`i`.
 
 ## References
 
@@ -36,8 +41,8 @@ namespace AlgebraicGeometry
 
 variable {X Y Z : Scheme.{u}} (i : Y ⟶ Z) (g : X ⟶ Z)
 
-/-- If `X` is reduced and the image of `g : X ⟶ Z` lies in the image of `i : Y ⟶ Z`, the kernel of
-`i` is contained in the kernel of `g`. -/
+/-- If {lean}`X` is reduced and the image of $`g : X \longrightarrow Z` lies in the image of
+$`i : Y \longrightarrow Z`, the kernel of {lean}`i` is contained in the kernel of {lean}`g`. -/
 theorem Scheme.Hom.ker_le_ker_of_range_subset [IsReduced X] (h : Set.range g ⊆ Set.range i) :
     i.ker ≤ g.ker := by
   rw [g.ker_eq_vanishingIdeal_closure_range,
@@ -47,7 +52,7 @@ theorem Scheme.Hom.ker_le_ker_of_range_subset [IsReduced X] (h : Set.range g ⊆
 namespace IsClosedImmersion
 
 /-- A morphism from a reduced scheme that maps a dense set of points into the image of a closed
-immersion `i` factors through `i`. -/
+immersion {lean}`i` factors through {lean}`i`. -/
 theorem exists_comp_eq_of_dense [IsClosedImmersion i] [IsReduced X] {S : Set X} (hS : Dense S)
     (h : g '' S ⊆ Set.range i) : ∃ ψ : X ⟶ Y, ψ ≫ i = g :=
   ⟨lift i g (i.ker_le_ker_of_range_subset g

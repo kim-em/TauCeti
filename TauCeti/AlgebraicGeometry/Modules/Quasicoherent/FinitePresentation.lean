@@ -7,27 +7,32 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteType
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented approximation on affine schemes
 
-On an affine scheme `X`, let `N` be a quasi-coherent `𝒪_X`-module that is finitely presented over
-a quasi-compact open `V ⊆ X`. Then some finitely presented `𝒪_X`-module maps to `N` by a morphism
-that is an isomorphism over `V`. Choose a finite-type quasi-coherent submodule `P ⊆ N` that is
-all of `N` over `V`, and a surjection `𝒪_X^I ⟶ P` from a free module of finite rank. Its kernel
-`K` is of finite type over `V`, because `P` is finitely presented there. A finite-type
-quasi-coherent submodule of `K` that is all of `K` over `V` is in turn a quotient of a free
-module `𝒪_X^J` of finite rank. The cokernel of the composite `𝒪_X^J ⟶ 𝒪_X^I` is finitely
-presented and maps to `P`, isomorphically over `V`.
+On an affine scheme $`X`, let $`N` be a quasi-coherent $`\mathcal{O}_X`-module that is finitely
+presented over a quasi-compact open $`V \subseteq X`. Then some finitely presented
+$`\mathcal{O}_X`-module maps to $`N` by a morphism that is an isomorphism over $`V`. Choose a
+finite-type quasi-coherent submodule $`P \subseteq N` that is all of $`N` over $`V`, and a
+surjection $`\mathcal{O}_X^I \longrightarrow P` from a free module of finite rank. Its kernel $`K`
+is of finite type over $`V`, because $`P` is finitely presented there. A finite-type quasi-coherent
+submodule of $`K` that is all of $`K` over $`V` is in turn a quotient of a free module
+$`\mathcal{O}_X^J` of finite rank. The cokernel of the composite
+$`\mathcal{O}_X^J \longrightarrow \mathcal{O}_X^I` is finitely presented and maps to $`P`,
+isomorphically over $`V`.
 
 This is the affine input of the extension of finitely presented modules along quasi-compact
 open immersions into quasi-compact quasi-separated schemes.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isFiniteType_kernel_of_epi`: the kernel of a surjection from
-  a quasi-coherent module of finite type onto a finitely presented module is of finite type.
-* `AlgebraicGeometry.Scheme.Modules.exists_isFinitePresentation_isIso_restrict`: the
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_kernel_of_epi`: the kernel of a surjection
+  from a quasi-coherent module of finite type onto a finitely presented module is of finite type.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_isFinitePresentation_isIso_restrict`: the
   finitely presented approximation over a quasi-compact open of an affine scheme.
 
 ## References
@@ -68,9 +73,10 @@ theorem isFiniteType_kernel_of_epi {M N : X.Modules} (π : M ⟶ N) [Epi π] [M.
   have : Module.Finite Γ(X, U) (LinearMap.ker f) := Module.Finite.iff_fg.mpr hker
   exact Module.Finite.equiv e.symm
 
-/-- **Finitely presented approximation on an affine scheme.** On an affine scheme `X`, let `N` be
-a quasi-coherent module that is finitely presented over a quasi-compact open `V`. Then there is a
-morphism `N' ⟶ N` from a finitely presented module that is an isomorphism over `V`. -/
+/-- *Finitely presented approximation on an affine scheme.* On an affine scheme {lean}`X`, let
+{lean}`N` be a quasi-coherent module that is finitely presented over a quasi-compact open {lean}`V`.
+Then there is a morphism $`N' \longrightarrow N` from a finitely presented module that is an
+isomorphism over {lean}`V`. -/
 theorem exists_isFinitePresentation_isIso_restrict [IsAffine X] {N : X.Modules}
     [N.IsQuasicoherent] (V : X.Opens) (hV : IsCompact (V : Set X))
     [(N.restrict V.ι).IsFinitePresentation] :

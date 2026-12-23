@@ -8,19 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Power
 public import TauCeti.CategoryTheory.Comma.StructuredArrow.Automorphisms
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of a line bundle
 
-An `n`-th root of a line bundle `L` is a line bundle `M` together with an isomorphism
-`M^{⊗n} ≅ L`. Its arrows are isomorphisms of `M` carrying one specified power isomorphism to
-the other. Keeping these arrows, rather than just isomorphism classes, retains the inertia
-needed for the gerbe of roots.
+An $`n`-th root of a line bundle $`L` is a line bundle $`M` together with an isomorphism
+$`M^{\otimes n} \cong L`. Its arrows are isomorphisms of $`M` carrying one specified power
+isomorphism to the other. Keeping these arrows, rather than just isomorphism classes, retains the
+inertia needed for the gerbe of roots.
 
-The construction is the category of costructured arrows for the tensor-power functor on the
-core of invertible sheaves. The power functor uses `Functor.tensorPow` on constant tuples.
-For a root `R`, `CostructuredArrow.autMulEquivKer R` identifies `Aut R` with the kernel of
-the homomorphism on automorphism groups induced by `powerFunctor X n`.
+The construction is the category of costructured arrows for the tensor-power functor on the core of
+invertible sheaves. The power functor uses
+{name (full := CategoryTheory.Functor.tensorPow)}`Functor.tensorPow` on constant tuples. For a root
+$`R`,
+{name (full := CategoryTheory.CostructuredArrow.autMulEquivKer)}`CostructuredArrow.autMulEquivKer`
+applied to $`R` identifies $`\operatorname{Aut} R` with the kernel of the homomorphism on
+automorphism groups induced by
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundle.Root)}`powerFunctor X n`.
 
 ## References
 
@@ -41,7 +48,7 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- The groupoid of `n`-th roots of `L`: objects retain a line bundle and its power
+/-- The groupoid of {lean}`n`-th roots of {lean}`L`: objects retain a line bundle and its power
 isomorphism, and arrows commute with the power isomorphisms. -/
 abbrev Root (L : InvertibleSheaf X) (n : ℕ) :=
   CostructuredArrow (powerFunctor X n) (Core.mk L)
@@ -61,10 +68,10 @@ abbrev projection (L : InvertibleSheaf X) (n : ℕ) :
 /-- The invertible sheaf underlying a root. -/
 abbrev lineBundle (R : Root L n) : InvertibleSheaf X := R.left.of
 
-/-- The specified isomorphism from the tensor power of a root to `L`. -/
+/-- The specified isomorphism from the tensor power of a root to {lean}`L`. -/
 abbrev powerIso (R : Root L n) : TauCeti.tensorPow R.lineBundle n ≅ L := R.hom.iso
 
-/-- Form a root from a line bundle and an isomorphism of its tensor power with `L`. -/
+/-- Form a root from a line bundle and an isomorphism of its tensor power with {lean}`L`. -/
 abbrev mk (M : InvertibleSheaf X) (φ : TauCeti.tensorPow M n ≅ L) : Root L n :=
   CostructuredArrow.mk (Y := Core.mk M) ⟨φ⟩
 
@@ -198,7 +205,7 @@ theorem nonempty_iff (L : InvertibleSheaf X) (n : ℕ) :
     obtain ⟨φ⟩ := ha
     exact ⟨mk M (ObjectProperty.isoMk _ φ)⟩
 
-/-- The canonical first root of `L`, with the right unitor as its power isomorphism. -/
+/-- The canonical first root of {lean}`L`, with the right unitor as its power isomorphism. -/
 abbrev one (L : InvertibleSheaf X) : Root L 1 := mk L (ρ_ L)
 
 /-- The canonical first root is terminal: every first root maps to it uniquely. -/
@@ -229,14 +236,14 @@ lemma zero_powerIso_eq {R S : Root L 0} (f : R ⟶ S) : R.powerIso = S.powerIso 
   simpa only [Iso.trans_hom, TauCeti.tensorPowMapIso_hom, TauCeti.tensorPowMap_zero,
     Category.id_comp] using h.symm
 
-/-- Zeroth roots remember an arbitrary line bundle and a trivialization `𝟙 ≅ L`.
+/-- Zeroth roots remember an arbitrary line bundle and a trivialization $`𝟙 \cong L`.
 There are arrows only between roots with the same trivialization. -/
 private def zeroFunctor (L : InvertibleSheaf X) :
     Root L 0 ⥤ Core (InvertibleSheaf X) × Discrete (𝟙_ (InvertibleSheaf X) ≅ L) where
   obj R := (R.left, Discrete.mk R.powerIso)
   map f := (f.left, eqToHom (congrArg Discrete.mk (zero_powerIso_eq f)))
 
-/-- A line bundle and a trivialization of `L` give a zeroth root of `L`. -/
+/-- A line bundle and a trivialization of {lean}`L` give a zeroth root of {lean}`L`. -/
 private def zeroInverse (L : InvertibleSheaf X) :
     Core (InvertibleSheaf X) × Discrete (𝟙_ (InvertibleSheaf X) ≅ L) ⥤ Root L 0 where
   obj p := mk p.1.of p.2.as
@@ -248,7 +255,7 @@ private def zeroInverse (L : InvertibleSheaf X) :
       TauCeti.tensorPow_zero] using congrArg Iso.hom h.symm)
 
 /-- The zeroth-root groupoid is the product of the core of invertible sheaves and the
-discrete category of trivializations of `L`. -/
+discrete category of trivializations of {lean}`L`. -/
 def zeroEquivalence (L : InvertibleSheaf X) :
     Root L 0 ≌ Core (InvertibleSheaf X) × Discrete (𝟙_ (InvertibleSheaf X) ≅ L) where
   functor := zeroFunctor L

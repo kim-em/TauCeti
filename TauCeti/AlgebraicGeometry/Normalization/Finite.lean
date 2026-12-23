@@ -11,42 +11,47 @@ public import Mathlib.AlgebraicGeometry.Normalization
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 public import TauCeti.RingTheory.UniversallyJapanese
 import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the relative normalization
 
-Let `f : X ⟶ Y` be quasi-compact and quasi-separated. Over an affine open `U` of `Y`, the
-normalization of `Y` in `X` is the spectrum of the integral closure of `Γ(Y, U)` in
-`Γ(X, f ⁻¹ᵁ U)`. Since the normalization is an affine morphism, it is finite over `Y` exactly when
-each of these integral closures is a finite `Γ(Y, U)`-module.
+Let $`f : X \longrightarrow Y` be quasi-compact and quasi-separated. Over an affine open $`U` of
+$`Y`, the normalization of $`Y` in $`X` is the spectrum of the integral closure of $`\Gamma(Y, U)`
+in $`\Gamma(X, f^{-1}(U))`. Since the normalization is an affine morphism, it is finite over $`Y`
+exactly when each of these integral closures is a finite $`\Gamma(Y, U)`-module.
 
-For an integral scheme `Y` and a finite extension `L` of its function field `k(Y)`, consider the
-normalization of `Y` in `Spec L`, along `Spec L ⟶ Spec k(Y) ⟶ Y`. Over a nonempty affine open `U`,
-the sections of `Spec L` are `L`, and `k(Y)` is the fraction field of `Γ(Y, U)`. So this
-normalization is finite when the rings `Γ(Y, U)` are Japanese; for instance when `Y` is locally of
-finite type over a universally Japanese ring `R` (such as a field), or when the rings `Γ(Y, U)` are
-Nagata. For `L = k(Y)` itself, the normalization of `Y` in its function field is finite exactly
-when the rings `Γ(Y, U)` are N-1. This supplies the finiteness hypothesis of resolution of curves
-by normalization (`TauCeti.AlgebraicGeometry.isRegular_normalization_of_field`) for integral
-schemes of dimension one locally of finite type over a field.
+For an integral scheme $`Y` and a finite extension $`L` of its function field $`k(Y)`, consider the
+normalization of $`Y` in $`\operatorname{Spec} L`, along
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} k(Y) \longrightarrow Y`. Over a nonempty
+affine open $`U`, the sections of $`\operatorname{Spec} L` are $`L`, and $`k(Y)` is the fraction
+field of $`\Gamma(Y, U)`. So this normalization is finite when the rings $`\Gamma(Y, U)` are
+Japanese; for instance when $`Y` is locally of finite type over a universally Japanese ring $`R`
+(such as a field), or when the rings $`\Gamma(Y, U)` are Nagata. For $`L = k(Y)` itself, the
+normalization of $`Y` in its function field is finite exactly when the rings $`\Gamma(Y, U)` are
+N-1. This supplies the finiteness hypothesis of resolution of curves by normalization
+({name (scope := "TauCeti.AlgebraicGeometry.Normalization.Regular")}`TauCeti.AlgebraicGeometry.isRegular_normalization_of_field`)
+for integral schemes of dimension one locally of finite type over a field.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isFinite_fromNormalization_iff`: the normalization of `Y` in `X` is
-  finite over `Y` if and only if, over every affine open `U` of `Y`, the integral closure of
-  `Γ(Y, U)` in `Γ(X, f ⁻¹ᵁ U)` is a finite `Γ(Y, U)`-module.
-* `TauCeti.AlgebraicGeometry.isFinite_fromNormalization_fromSpecStalk_genericPoint_iff`: the
-  normalization of an integral scheme in its function field is finite if and only if the ring of
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFinite_fromNormalization_iff`: the normalization of $`Y`
+  in $`X` is finite over $`Y` if and only if, over every affine open $`U` of $`Y`, the integral
+  closure of $`\Gamma(Y, U)` in $`\Gamma(X, f^{-1}(U))` is a finite $`\Gamma(Y, U)`-module.
+* {forward}`TauCeti.AlgebraicGeometry.isFinite_fromNormalization_fromSpecStalk_genericPoint_iff`:
+  the normalization of an integral scheme in its function field is finite if and only if the ring of
   sections of every nonempty affine open is N-1.
-* `TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_isJapanese`: if the ring of sections of
-  every nonempty affine open of an integral scheme `Y` is Japanese, the normalization of `Y` in a
-  finite extension of its function field is finite over `Y` (Stacks, Lemma 29.54.14 (0AVK), with
-  the hypothesis on every affine open).
-* `TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_locallyOfFiniteType` and
-  `isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType`:
-  if `Y` is an integral scheme locally of finite type over `Spec R` for a universally Japanese ring
-  `R` (such as a field), the normalization of `Y` in any finite extension of `k(Y)`, and in `k(Y)`
-  itself, is finite over `Y`.
+* {forward}`TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_isJapanese`: if the ring of
+  sections of every nonempty affine open of an integral scheme $`Y` is Japanese, the normalization
+  of $`Y` in a finite extension of its function field is finite over $`Y` (Stacks, Lemma 29.54.14
+  (0AVK), with the hypothesis on every affine open).
+* {forward}`TauCeti.AlgebraicGeometry.isFinite_fromNormalization_of_locallyOfFiniteType` and
+  {forward (full := TauCeti.AlgebraicGeometry.isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType)}`isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType`:
+  if $`Y` is an integral scheme locally of finite type over $`\operatorname{Spec} R` for a
+  universally Japanese ring $`R` (such as a field), the normalization of $`Y` in any finite
+  extension of $`k(Y)`, and in $`k(Y)` itself, is finite over $`Y`.
 
 ## References
 
@@ -66,9 +71,9 @@ universe u
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
 
-/-- The normalization of `Y` in `X`, along `f`, is finite over `Y` if and only if, over every affine
-open `U` of `Y`, the integral closure of `Γ(Y, U)` in `Γ(X, f ⁻¹ᵁ U)` is a finite
-`Γ(Y, U)`-module. -/
+/-- The normalization of {lean}`Y` in {lean}`X`, along {lean}`f`, is finite over {lean}`Y` if and
+only if, over every affine open $`U` of {lean}`Y`, the integral closure of $`\Gamma(Y, U)` in
+{forward_lean}`Γ(X, f ⁻¹ᵁ U)` is a finite $`\Gamma(Y, U)`-module. -/
 theorem isFinite_fromNormalization_iff :
     IsFinite f.fromNormalization ↔ ∀ U : Y.Opens, IsAffineOpen U →
       letI := (f.app U).hom.toAlgebra
@@ -95,10 +100,11 @@ universe u
 
 variable {Y : Scheme.{u}} [IsIntegral Y]
 
-/-- **Finite normalization and N-1 rings.** The normalization of an integral scheme `Y` in its
-function field, along `Spec k(Y) ⟶ Y`, is finite over `Y` if and only if the ring of sections of
-every nonempty affine open of `Y` is N-1: over such an open `U` the normalization is the spectrum
-of the integral closure of `Γ(Y, U)` in its fraction field `k(Y)`. -/
+/-- *Finite normalization and N-1 rings.* The normalization of an integral scheme {lean}`Y` in its
+function field, along $`\operatorname{Spec} k(Y) \longrightarrow Y`, is finite over {lean}`Y` if and
+only if the ring of sections of every nonempty affine open of {lean}`Y` is N-1: over such an open
+$`U` the normalization is the spectrum of the integral closure of $`\Gamma(Y, U)` in its fraction
+field $`k(Y)`. -/
 theorem isFinite_fromNormalization_fromSpecStalk_genericPoint_iff :
     IsFinite (Y.fromSpecStalk (genericPoint Y)).fromNormalization ↔
       ∀ U : Y.Opens, IsAffineOpen U → Nonempty U → Ring.IsN1 Γ(Y, U) := by
@@ -118,11 +124,13 @@ theorem isFinite_fromNormalization_fromSpecStalk_genericPoint_iff :
     exact (genericPoint_specializes y).mem_open U.isOpen hy
 
 variable (L : Type u) [Field L] [Algebra Y.functionField L] in
-/-- **Finite normalization in a finite extension of the function field.** Let `Y` be an integral
+/-- *Finite normalization in a finite extension of the function field.* Let {lean}`Y` be an integral
 scheme such that the ring of sections of every nonempty affine open is Japanese, for instance
-Nagata. Then for every finite extension `L` of the function field `k(Y)`, the normalization of `Y`
-in `Spec L`, along `Spec L ⟶ Spec k(Y) ⟶ Y`, is finite over `Y`. Stacks, Lemma 29.54.14 (0AVK),
-with the hypothesis imposed on every nonempty affine open. -/
+Nagata. Then for every finite extension {lean}`L` of the function field $`k(Y)`, the normalization
+of {lean}`Y` in $`\operatorname{Spec} L`, along
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} k(Y) \longrightarrow Y`, is finite over
+{lean}`Y`. Stacks, Lemma 29.54.14 (0AVK), with the hypothesis imposed on every nonempty affine open.
+-/
 @[stacks 0AVK "The Japanese hypothesis is imposed on every nonempty affine open."]
 theorem isFinite_fromNormalization_of_isJapanese
     (hY : ∀ U : Y.Opens, IsAffineOpen U → ∀ [Nonempty U], Ring.IsJapanese Γ(Y, U))
@@ -153,18 +161,18 @@ section UniversallyJapanese
 variable {R : Type u} [CommRing R] [Ring.IsUniversallyJapanese R]
 
 /-- The ring of sections of every nonempty affine open of an integral scheme locally of finite type
-over `Spec R`, for a universally Japanese ring `R` (such as a field), is Japanese: it is an
-integral domain of finite type over `R`. -/
+over $`\operatorname{Spec} R`, for a universally Japanese ring {lean}`R` (such as a field), is
+Japanese: it is an integral domain of finite type over {lean}`R`. -/
 theorem isJapanese_sections_of_locallyOfFiniteType (g : Y ⟶ Spec (.of R)) [LocallyOfFiniteType g]
     {U : Y.Opens} (hU : IsAffineOpen U) [Nonempty U] : Ring.IsJapanese Γ(Y, U) := by
   let : Algebra R Γ(Y, U) := ((Scheme.ΓSpecIso (.of R)).inv ≫ g.appLE ⊤ U le_top).hom.toAlgebra
   have : Algebra.FiniteType R Γ(Y, U) := g.finiteType_ΓSpecIso_inv_comp_appLE hU
   exact Ring.IsUniversallyJapanese.isJapanese R Γ(Y, U)
 
-/-- **Finite normalization in a finite extension over a universally Japanese base.** Let `Y` be an
-integral scheme locally of finite type over `Spec R`, where `R` is universally Japanese (for
-instance a field). Then for every finite extension `L` of `k(Y)`, the normalization of `Y` in
-`Spec L` is finite over `Y`. -/
+/-- *Finite normalization in a finite extension over a universally Japanese base.* Let {lean}`Y` be
+an integral scheme locally of finite type over $`\operatorname{Spec} R`, where {lean}`R` is
+universally Japanese (for instance a field). Then for every finite extension {lean}`L` of $`k(Y)`,
+the normalization of {lean}`Y` in $`\operatorname{Spec} L` is finite over {lean}`Y`. -/
 theorem isFinite_fromNormalization_of_locallyOfFiniteType (g : Y ⟶ Spec (.of R))
     [LocallyOfFiniteType g] (L : Type u) [Field L] [Algebra Y.functionField L]
     [FiniteDimensional Y.functionField L] :
@@ -173,8 +181,8 @@ theorem isFinite_fromNormalization_of_locallyOfFiniteType (g : Y ⟶ Spec (.of R
   isFinite_fromNormalization_of_isJapanese L fun _ hU _ ↦
     isJapanese_sections_of_locallyOfFiniteType g hU
 
-/-- **Finite normalization of an integral scheme locally of finite type over a universally Japanese
-ring.** In particular, the normalization of an integral scheme locally of finite type over a field
+/-- *Finite normalization of an integral scheme locally of finite type over a universally Japanese
+ring.* In particular, the normalization of an integral scheme locally of finite type over a field
 in its function field is finite over it. -/
 theorem isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType
     (g : Y ⟶ Spec (.of R)) [LocallyOfFiniteType g] :

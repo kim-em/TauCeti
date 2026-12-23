@@ -7,36 +7,47 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Functoriality
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Module maps from `M~` to a function algebra
+# Module maps from $`\widetilde{M}` to a function algebra
 
-For a commutative ring `R`, an `R`-module `M` and a scheme `q : T ⟶ Spec R`, module maps
-`M~ ⟶ q_* 𝒪_T` from the associated sheaf of `M` to the function algebra of `q` are the `R`-linear
-maps `M → Γ(T, ⊤)`, where `R` acts on `Γ(T, ⊤)` through `R ≅ Γ(Spec R, ⊤) ⟶ Γ(T, ⊤)`
-(`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv`). This is Mathlib's adjunction
-`AlgebraicGeometry.tilde.adjunction` between `~` and global sections, followed by the
-identification `Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv` of global sections of `q_* 𝒪_T`
-with global functions on `T`. The description is natural in `T`
-(`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_comp`) and in `M`
-(`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_tilde_map_comp`).
+For a commutative ring $`R`, an $`R`-module $`M` and a scheme
+$`q : T \longrightarrow \operatorname{Spec} R`, module maps
+$`\widetilde{M} \longrightarrow q_* \mathcal{O}_T` from the associated sheaf of $`M` to the function
+algebra of $`q` are the $`R`-linear maps $`M \to \Gamma(T, \top)`, where $`R` acts on
+$`\Gamma(T, \top)` through
+$`R \cong \Gamma(\operatorname{Spec} R, \top) \longrightarrow \Gamma(T, \top)`
+({forward}`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv`). This is Mathlib's adjunction
+{name}`AlgebraicGeometry.tilde.adjunction` between {name}`AlgebraicGeometry.tilde` and global
+sections, followed by the identification
+{name (full := AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv)}`Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv`
+of global sections of $`q_* \mathcal{O}_T` with global functions on $`T`. The description is natural
+in $`T` ({forward}`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_comp`) and in $`M`
+({forward}`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_tilde_map_comp`).
 
-It is the analogue for `M~` of `AlgebraicGeometry.Scheme.Hom.freeHomPushforwardEquiv`, which
-describes module maps out of a free sheaf, and it computes the points of relative spectra of
-symmetric algebras over an affine base.
+It is the analogue for $`\widetilde{M}` of
+{name}`AlgebraicGeometry.Scheme.Hom.freeHomPushforwardEquiv`, which describes module maps out of a
+free sheaf, and it computes the points of relative spectra of symmetric algebras over an affine
+base.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv_symm_smul`: the `R`-module
-  structure of `Γ(q_* 𝒪_T, ⊤)` is multiplication by the image of `R` in `Γ(T, ⊤)`;
-* `AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv`: module maps `M~ ⟶ q_* 𝒪_T` are the
-  `R`-linear maps `M → Γ(T, ⊤)`;
-* `AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_comp`: naturality in `T`;
-* `AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_tilde_map_comp`: naturality in `M`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv_symm_smul`: the
+  $`R`-module structure of $`\Gamma(q_* \mathcal{O}_T, \top)` is multiplication by the image of $`R`
+  in $`\Gamma(T, \top)`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv`: module maps
+  $`\widetilde{M} \longrightarrow q_* \mathcal{O}_T` are the $`R`-linear maps
+  $`M \to \Gamma(T, \top)`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_comp`: naturality in $`T`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_tilde_map_comp`: naturality in
+  $`M`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2.
 -/
 
 public section
@@ -51,8 +62,9 @@ noncomputable section
 
 variable {R : CommRingCat.{u}} {T : Scheme.{u}}
 
-/-- Under the identification of global sections of `q_* 𝒪_T` with global functions on `T`, the
-`R`-module structure of `Γ(q_* 𝒪_T, ⊤)` is multiplication through `R ≅ Γ(Spec R, ⊤) ⟶ Γ(T, ⊤)`. -/
+/-- Under the identification of global sections of $`q_* \mathcal{O}_T` with global functions on
+{lean}`T`, the {lean}`R`-module structure of $`\Gamma(q_* \mathcal{O}_T, \top)` is multiplication
+through $`R \cong \Gamma(\operatorname{Spec} R, \top) \longrightarrow \Gamma(T, \top)`. -/
 lemma pushforwardStructureAlgebraΓRingEquiv_symm_smul
     (q : T ⟶ Spec R) (r : R)
     (x : moduleSpecΓFunctor.obj ((Scheme.Modules.pushforward q).obj (𝟙_ T.Modules))) :
@@ -80,10 +92,12 @@ lemma pushforwardStructureAlgebraΓRingEquiv_symm_smul
   erw [T.presheaf.map_id]
   rfl
 
-/-- Module maps from the sheaf `M~` on `Spec R` to the function algebra `q_* 𝒪_T` of
-`q : T ⟶ Spec R` are the `R`-linear maps `M → Γ(T, ⊤)`, where `R` acts on `Γ(T, ⊤)` through
-`R ≅ Γ(Spec R, ⊤) ⟶ Γ(T, ⊤)`. It is the adjunction between `~` and global sections, followed by the
-identification of global sections of `q_* 𝒪_T` with global functions on `T`. -/
+/-- Module maps from the sheaf $`\widetilde{M}` on {lean}`Spec R` to the function algebra
+$`q_* \mathcal{O}_T` of {lean}`q : T ⟶ Spec R` are the {lean}`R`-linear maps
+$`M \to \Gamma(T, \top)`, where {lean}`R` acts on $`\Gamma(T, \top)` through
+$`R \cong \Gamma(\operatorname{Spec} R, \top) \longrightarrow \Gamma(T, \top)`. It is the adjunction
+between {name}`AlgebraicGeometry.tilde` and global sections, followed by the identification of
+global sections of $`q_* \mathcal{O}_T` with global functions on {lean}`T`. -/
 def tildeHomPushforwardEquiv (q : T ⟶ Spec R)
     (M : ModuleCat.{u} R) :
     (tilde M ⟶ (Scheme.Modules.pushforward q).obj (𝟙_ T.Modules)) ≃
@@ -114,8 +128,10 @@ def tildeHomPushforwardEquiv (q : T ⟶ Spec R)
           (show Γ(q.pushforwardStructureAlgebra.X, ⊤) from f m)
       right_inv g := by ext m; exact RingEquiv.symm_apply_apply _ _ }
 
-/-- The linear map of a module map `φ : M~ ⟶ q_* 𝒪_T` sends `m` to the global function on `T`
-given by the global section of `φ` at the section of `M~` associated with `m`. -/
+/-- The linear map of a module map $`\varphi : \widetilde{M} \longrightarrow q_* \mathcal{O}_T`
+sends {lean}`m` to the global function on {lean}`T` given by the global section of {lean}`φ` at the
+section of $`\widetilde{M}` associated with {lean}`m`.
+-/
 lemma tildeHomPushforwardEquiv_apply (q : T ⟶ Spec R)
     (M : ModuleCat.{u} R) (φ : tilde M ⟶ (Scheme.Modules.pushforward q).obj (𝟙_ T.Modules))
     (m : M) :
@@ -162,9 +178,10 @@ lemma tildeHomPushforwardEquiv_globalSectionsSmul
     rfl
   exact congrArg (fun z ↦ z * _) hr
 
-/-- The bijection `Scheme.Hom.tildeHomPushforwardEquiv` is natural in the scheme over `Spec R`:
-composing a module map with pullback of regular functions along `g : V ⟶ T` composes its linear
-map with pullback of global functions along `g`. -/
+/-- The bijection {name}`Scheme.Hom.tildeHomPushforwardEquiv` is natural in the scheme over
+{lean}`Spec R`: composing a module map with pullback of regular functions along
+$`g : V \longrightarrow T` composes its linear map with pullback of global functions along
+{lean}`g`. -/
 lemma tildeHomPushforwardEquiv_comp {V : Scheme.{u}}
     {p : V ⟶ Spec R} {q : T ⟶ Spec R} (g : V ⟶ T) (h : g ≫ q = p) (M : ModuleCat.{u} R)
     (φ : tilde M ⟶ (Scheme.Modules.pushforward q).obj (𝟙_ T.Modules)) (m : M) :
@@ -174,8 +191,9 @@ lemma tildeHomPushforwardEquiv_comp {V : Scheme.{u}}
       (CommMon.sectionsAlgHom_apply (Scheme.Hom.pushforwardStructureAlgebraMap g h) ⊤ _).symm).trans
     (Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv_symm_sectionsAlgHom g h _)
 
-/-- The bijection `Scheme.Hom.tildeHomPushforwardEquiv` is natural in the module: precomposing a
-module map with `f~ : N~ ⟶ M~` precomposes its linear map with `f : N ⟶ M`. -/
+/-- The bijection {name}`Scheme.Hom.tildeHomPushforwardEquiv` is natural in the module: precomposing
+a module map with $`\widetilde{f} : \widetilde{N} \longrightarrow \widetilde{M}` precomposes its
+linear map with $`f : N \longrightarrow M`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_tilde_map_comp
     (q : T ⟶ Spec R) {M N : ModuleCat.{u} R} (f : N ⟶ M)
     (φ : tilde M ⟶ (Scheme.Modules.pushforward q).obj (𝟙_ T.Modules)) (n : N) :

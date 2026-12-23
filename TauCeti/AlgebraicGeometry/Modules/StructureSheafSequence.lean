@@ -17,33 +17,39 @@ public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 import TauCeti.AlgebraicGeometry.Modules.Biprod
 import TauCeti.AlgebraicGeometry.Modules.Pushforward.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure-sheaf sequence of a dominant morphism
 
 Morphisms into the structure sheaf are determined by pullback along a quasi-compact,
-scheme-theoretically dominant morphism. See `VectorBundle/DenseOpen.lean`.
+scheme-theoretically dominant morphism. See
+{module -checked}`TauCeti.AlgebraicGeometry.VectorBundle.DenseOpen`.
 
-For a quasi-compact, scheme-theoretically dominant morphism `f : X ⟶ Y`, the map
-`𝒪_Y → f_* 𝒪_X` is injective. Together with its cokernel it forms a short exact sequence
-of sheaves of modules. If `f` is affine, the cokernel is quasicoherent, and its sections over every
-affine open `U` of `Y` identify `Γ(Y, U)`-linearly with the quotient `Γ(X, f ⁻¹ᵁ U) ⧸ Γ(Y, U)`
-(`AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardSectionsEquiv`). When `f` is finite, the
-cokernel is of finite type without any Noetherian hypothesis
-(`AlgebraicGeometry.Scheme.Hom.isFiniteType_cokernel_unitToPushforwardObjUnit`).
+For a quasi-compact, scheme-theoretically dominant morphism $`f : X \longrightarrow Y`, the map
+$`\mathcal{O}_Y \to f_* \mathcal{O}_X` is injective. Together with its cokernel it forms a short
+exact sequence of sheaves of modules. If $`f` is affine, the cokernel is quasicoherent, and its
+sections over every affine open $`U` of $`Y` identify $`\Gamma(Y, U)`-linearly with the quotient
+$`\Gamma(X, f^{-1} U) / \Gamma(Y, U)`
+({forward}`AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardSectionsEquiv`). When $`f` is
+finite, the cokernel is of finite type without any Noetherian hypothesis
+({forward}`AlgebraicGeometry.Scheme.Hom.isFiniteType_cokernel_unitToPushforwardObjUnit`).
 
 For a normalization this cokernel measures the failure of regular functions on the
 normalization to descend. Its exact sequence is the input to the cohomological comparison
 between a curve and its normalization. Quasi-compactness suffices for injectivity, and no
 finiteness or Noetherian hypothesis is imposed on the affine cokernel results.
 
-The sequence is Mathlib's `ShortComplex.cokernelSequence`, and its first map is Mathlib's
-`SheafOfModules.unitToPushforwardObjUnit`. Its short exactness follows from the generic
-`TauCeti.cokernelSequence_shortExact` applied to that monomorphism.
+The sequence is Mathlib's
+{name (full := CategoryTheory.ShortComplex.cokernelSequence)}`ShortComplex.cokernelSequence`, and
+its first map is Mathlib's {name}`SheafOfModules.unitToPushforwardObjUnit`. Its short exactness
+follows from the generic {name}`TauCeti.cokernelSequence_shortExact` applied to that monomorphism.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise IV.1.8 (the normalization sequence).
+* R. Hartshorne, _Algebraic Geometry_, Exercise IV.1.8 (the normalization sequence).
 -/
 
 public section
@@ -100,8 +106,10 @@ private theorem map_range_sectionsUnitToPushforward {U : Y.Opens} :
     exact ⟨((Scheme.Modules.sectionsFunctor U).map φ).hom a, ⟨a, rfl⟩,
       (Scheme.Modules.pushforwardUnitSectionsLinearEquiv_apply f U _).trans hb⟩
 
-/-- Over an affine open `U` of `Y`, the sections of `coker(𝒪_Y ⟶ f_* 𝒪_X)` for an affine morphism
-`f : X ⟶ Y` identify `Γ(Y, U)`-linearly with the quotient `Γ(X, f ⁻¹ᵁ U) ⧸ Γ(Y, U)`. -/
+/-- Over an affine open {lean}`U` of {lean}`Y`, the sections of
+$`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` for an affine morphism
+$`f : X \longrightarrow Y` identify $`\Gamma(Y, U)`-linearly with the quotient
+$`\Gamma(X, f^{-1} U) / \Gamma(Y, U)`. -/
 def cokernelUnitToPushforwardSectionsEquiv [IsAffineHom f] {U : Y.Opens} (hU : IsAffineOpen U) :
     letI := (f.app U).hom.toAlgebra
     Γ(cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom), U) ≃ₗ[Γ(Y, U)]
@@ -119,8 +127,9 @@ def cokernelUnitToPushforwardSectionsEquiv [IsAffineHom f] {U : Y.Opens} (hU : I
     Submodule.Quotient.equiv _ _ (Scheme.Modules.pushforwardUnitSectionsLinearEquiv f U)
       (map_range_sectionsUnitToPushforward f)
 
-/-- Under `cokernelUnitToPushforwardSectionsEquiv`, the projection to the cokernel acts on sections
-over `U` as the quotient map `Γ(X, f ⁻¹ᵁ U) → Γ(X, f ⁻¹ᵁ U) ⧸ Γ(Y, U)`. -/
+/-- Under {name}`cokernelUnitToPushforwardSectionsEquiv`, the projection to the cokernel acts on
+sections over {lean}`U` as the quotient map
+$`\Gamma(X, f^{-1} U) \to \Gamma(X, f^{-1} U) / \Gamma(Y, U)`. -/
 @[simp]
 theorem cokernelUnitToPushforwardSectionsEquiv_π_app [IsAffineHom f] {U : Y.Opens}
     (hU : IsAffineOpen U) (s : Γ(X, f ⁻¹ᵁ U)) :
@@ -145,8 +154,9 @@ theorem cokernelUnitToPushforwardSectionsEquiv_π_app [IsAffineHom f] {U : Y.Ope
   exact (congrArg e (Scheme.Modules.sectionsCokernelEquiv_π_app φ hU s)).trans
     (congrArg Submodule.Quotient.mk (Scheme.Modules.pushforwardUnitSectionsLinearEquiv_apply f U s))
 
-/-- For a finite morphism `f : X ⟶ Y`, the cokernel `coker(𝒪_Y ⟶ f_* 𝒪_X)` is of finite type,
-with no Noetherian hypothesis on `X` or `Y`. -/
+/-- For a finite morphism $`f : X \longrightarrow Y`, the cokernel
+$`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` is of finite type, with no
+Noetherian hypothesis on {lean}`X` or {lean}`Y`. -/
 instance isFiniteType_cokernel_unitToPushforwardObjUnit [IsFinite f] :
     (cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) :
       Y.Modules).IsFiniteType := by
@@ -165,8 +175,8 @@ end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- Morphisms from an `𝒪_X`-module into the structure sheaf are uniquely determined by their
-pullback along a quasi-compact, scheme-theoretically dominant morphism. -/
+/-- Morphisms from an $`\mathcal{O}_X`-module into the structure sheaf are uniquely determined by
+their pullback along a quasi-compact, scheme-theoretically dominant morphism. -/
 theorem unit_hom_ext_of_pullback_map_eq {U X : Scheme.{u}} (j : U ⟶ X)
     [IsSchemeTheoreticallyDominant j] [QuasiCompact j]
     {M : X.Modules} {ψ₁ ψ₂ : M ⟶ unit X}
@@ -182,8 +192,8 @@ theorem unit_hom_ext_of_pullback_map_eq {U X : Scheme.{u}} (j : U ⟶ X)
   apply (cancel_mono m).mp
   simpa only [Adjunction.homEquiv_naturality_left, hunit] using htrans
 
-/-- Morphisms into a finite free `𝒪_X`-module are uniquely determined by their pullback along a
-quasi-compact, scheme-theoretically dominant morphism. -/
+/-- Morphisms into a finite free $`\mathcal{O}_X`-module are uniquely determined by their pullback
+along a quasi-compact, scheme-theoretically dominant morphism. -/
 theorem free_hom_ext_of_pullback_map_eq {U X : Scheme.{u}} (j : U ⟶ X)
     [IsSchemeTheoreticallyDominant j] [QuasiCompact j]
     {I : Type u} [Finite I] {M : X.Modules}

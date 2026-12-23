@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.Sites.Big.Sheafify
 import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Map
 import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Restrict
 
+set_option doc.verso true
+
 /-!
 # Line bundles and cohomology of the sheaf of units
 
@@ -53,8 +55,10 @@ def LineBundleClass.unitsH1MulEquiv : LineBundleClass X ≃* Multiplicative
     |>.trans (mapMulEquiv X.restrictGmGrpIso)
     |>.trans (mulEquivSheafH (X.regularUnitSheaf))
 
-/-- The image of a line bundle under `unitsH1MulEquiv` is the sheaf cohomology class of its
-restricted frame torsor, with coefficients changed along `Scheme.restrictGmGrpIso`. -/
+/-- The image of a line bundle under
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.unitsH1MulEquiv)}`unitsH1MulEquiv` is the
+sheaf cohomology class of its restricted frame torsor, with coefficients changed along
+{name}`Scheme.restrictGmGrpIso`. -/
 @[simp]
 theorem LineBundleClass.unitsH1MulEquiv_mk (L : InvertibleSheaf X) :
     unitsH1MulEquiv X (mk L) = Multiplicative.ofAdd

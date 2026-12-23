@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Morphisms locally of finite presentation
 

@@ -10,18 +10,24 @@ public import TauCeti.AlgebraicGeometry.Modules.Derived.ExtensionByZero.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.ExtensionByZero.MayerVietoris
 import Mathlib.Algebra.Homology.DerivedCategory.Fractions
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extension-by-zero Mayer–Vietoris triangle
 
-For two opens `U` and `V`, restricting a derived object and extending by zero gives a
-distinguished triangle with terms indexed by `U ⊓ V`, the sum of the two opens, and `U ⊔ V`.
-The first map uses the difference of the inclusion maps and the second uses their sum. This is
-the triangle of the termwise short exact sequence of a cochain representative; its connecting
-map `derivedRestrictExtendByZeroδ` is computed from any representative
-(`derivedRestrictExtendByZeroTriangle_mor₃`). For a pair
-of opens covering the scheme, the third term identifies with the original derived object through
-`derivedRestrictExtendByZeroTopIso`.
+For two opens $`U` and $`V`, restricting a derived object and extending by zero gives a
+distinguished triangle with terms indexed by $`U \sqcap V`, the sum of the two opens, and
+$`U \sqcup V`. The first map uses the difference of the inclusion maps and the second uses their
+sum. This is the triangle of the termwise short exact sequence of a cochain representative; its
+connecting map
+{forward (full := AlgebraicGeometry.Scheme.Modules.derivedRestrictExtendByZeroδ)}`derivedRestrictExtendByZeroδ`
+is computed from any representative
+({forward (full := AlgebraicGeometry.Scheme.Modules.derivedRestrictExtendByZeroTriangle_mor₃)}`derivedRestrictExtendByZeroTriangle_mor₃`).
+For a pair of opens covering the scheme, the third term identifies with the original derived object
+through
+{forward (full := AlgebraicGeometry.Scheme.Modules.derivedRestrictExtendByZeroTopIso)}`derivedRestrictExtendByZeroTopIso`.
 
 * [Stacks, Lemma 20.33.1](https://stacks.math.columbia.edu/tag/08BU).
 -/
@@ -130,8 +136,8 @@ private def derivedRestrictExtendByZeroShortComplexIso (U V : X.Opens)
   ((restrictExtendByZero_mapHomologicalComplex_commSq U V K).shortComplexMapIso (F := Q)).symm
 
 /-- The connecting map of the extension-by-zero Mayer–Vietoris triangle, computed from a cochain
-representative `K` of `E`. It does not depend on the representative
-(`derivedRestrictExtendByZeroTriangle_mor₃`). -/
+representative {lean}`K` of {lean}`E`. It does not depend on the representative
+({forward}`derivedRestrictExtendByZeroTriangle_mor₃`). -/
 def derivedRestrictExtendByZeroδ (U V : X.Opens) {K : CochainComplex X.Modules ℤ}
     {E : DerivedCategory X.Modules} (e : Q.obj K ≅ E) :
     (derivedRestrictExtendByZero (U ⊔ V)).obj E ⟶
@@ -141,7 +147,7 @@ def derivedRestrictExtendByZeroδ (U V : X.Opens) {K : CochainComplex X.Modules 
       (derivedRestrictExtendByZeroFactors (U ⊓ V) e).inv⟦(1 : ℤ)⟧'
 
 /-- The connecting map is the connecting map of the termwise short exact sequence of the
-representative `K`, conjugated by the identifications of the derived functors on `K`. -/
+representative {lean}`K`, conjugated by the identifications of the derived functors on {lean}`K`. -/
 lemma derivedRestrictExtendByZeroδ_eq (U V : X.Opens) {K : CochainComplex X.Modules ℤ}
     {E : DerivedCategory X.Modules} (e : Q.obj K ≅ E) :
     derivedRestrictExtendByZeroδ U V e =
@@ -172,9 +178,9 @@ private lemma derivedRestrictExtendByZeroδ_eq_of_comp (U V : X.Opens)
     Category.assoc, reassoc_of% hδ]
 
 /-- The extension-by-zero Mayer–Vietoris triangle for two opens of a scheme. Its objects are the
-extended restrictions to `U ⊓ V`, to `U` and `V` in direct sum, and to `U ⊔ V`. Its connecting
-map is computed from the chosen cochain representative of `E`; by
-`derivedRestrictExtendByZeroTriangle_mor₃` any representative gives the same map. -/
+extended restrictions to $`U \sqcap V`, to {lean}`U` and {lean}`V` in direct sum, and to
+$`U \sqcup V`. Its connecting map is computed from the chosen cochain representative of {lean}`E`;
+by {forward}`derivedRestrictExtendByZeroTriangle_mor₃` any representative gives the same map. -/
 @[expose]
 def derivedRestrictExtendByZeroTriangle (U V : X.Opens) (E : DerivedCategory X.Modules) :
     Triangle (DerivedCategory X.Modules) :=
@@ -213,7 +219,7 @@ lemma derivedRestrictExtendByZeroTriangle_mor₂ (U V : X.Opens) (E : DerivedCat
   (rfl)
 
 /-- The connecting map of the triangle is the connecting map computed from any cochain
-representative `K` of `E` (see `derivedRestrictExtendByZeroδ_eq`). -/
+representative {lean}`K` of {lean}`E` (see {name}`derivedRestrictExtendByZeroδ_eq`). -/
 lemma derivedRestrictExtendByZeroTriangle_mor₃ (U V : X.Opens)
     {K : CochainComplex X.Modules ℤ} {E : DerivedCategory X.Modules} (e : Q.obj K ≅ E) :
     (derivedRestrictExtendByZeroTriangle U V E).mor₃ = derivedRestrictExtendByZeroδ U V e := by

@@ -7,22 +7,33 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import TauCeti.Algebra.Regular.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonzerodivisors of the structure sheaf and flat morphisms
 
 A flat ring map sends nonzerodivisors to nonzerodivisors, so along a flat morphism of schemes
-`f : X ⟶ Y` the image under `f.appLE` of a nonzerodivisor on an affine open of `Y` is a
-nonzerodivisor on every affine open of `X` above it (`Scheme.Hom.isSMulRegular_appLE`).
+$`f : X \longrightarrow Y` the image under
+{name (full := AlgebraicGeometry.Scheme.Hom.appLE)}`Scheme.Hom.appLE` of a nonzerodivisor on an
+affine open of $`Y` is a nonzerodivisor on every affine open of $`X` above it
+({forward (full := AlgebraicGeometry.Scheme.Hom.isSMulRegular_appLE)}`Scheme.Hom.isSMulRegular_appLE`).
 
-A section that is a nonzerodivisor on every affine open inside `U` is one on every open subset of
-`U`, affine or not (`Scheme.isSMulRegular_map_of_forall_affineOpens`). Since restriction between
-affine opens is flat, a nonzerodivisor on an affine open `U` therefore remains a nonzerodivisor on
-every open subset of `U` (`IsAffineOpen.isSMulRegular_map`). Likewise, the pullback of a
-nonzerodivisor along a flat morphism to an affine scheme is a nonzerodivisor on every affine open
-of the source (`Scheme.Hom.isSMulRegular_map_appTop`); a nonzerodivisor of a ring `R` is one on
-`Spec R` by `Scheme.isSMulRegular_ΓSpecIso_inv`. Consequently the global sections of a scheme
-flat over `Spec R` form a torsion-free `R`-module (`Scheme.Hom.isTorsionFree_appTop`).
+A section that is a nonzerodivisor on every affine open inside $`U` is one on every open subset of
+$`U`, affine or not
+({forward (full := AlgebraicGeometry.Scheme.isSMulRegular_map_of_forall_affineOpens)}`Scheme.isSMulRegular_map_of_forall_affineOpens`).
+Since restriction between affine opens is flat, a nonzerodivisor on an affine open $`U` therefore
+remains a nonzerodivisor on every open subset of $`U`
+({forward (full := AlgebraicGeometry.IsAffineOpen.isSMulRegular_map)}`IsAffineOpen.isSMulRegular_map`).
+Likewise, the pullback of a nonzerodivisor along a flat morphism to an affine scheme is a
+nonzerodivisor on every affine open of the source
+({forward (full := AlgebraicGeometry.Scheme.Hom.isSMulRegular_map_appTop)}`Scheme.Hom.isSMulRegular_map_appTop`);
+a nonzerodivisor of a ring $`R` is one on $`\operatorname{Spec} R` by
+{forward (full := AlgebraicGeometry.Scheme.isSMulRegular_ΓSpecIso_inv)}`Scheme.isSMulRegular_ΓSpecIso_inv`.
+Consequently the global sections of a scheme flat over $`\operatorname{Spec} R` form a torsion-free
+$`R`-module
+({forward (full := AlgebraicGeometry.Scheme.Hom.isTorsionFree_appTop)}`Scheme.Hom.isTorsionFree_appTop`).
 -/
 
 public section
@@ -35,8 +46,9 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- A section over `U` whose restriction to every affine open inside `U` is a nonzerodivisor
-restricts to a nonzerodivisor on every open subset `V ⊆ U`, affine or not. -/
+/-- A section over {lean}`U` whose restriction to every affine open inside {lean}`U` is a
+nonzerodivisor restricts to a nonzerodivisor on every open subset $`V \subseteq U`, affine or not.
+-/
 theorem _root_.AlgebraicGeometry.Scheme.isSMulRegular_map_of_forall_affineOpens {U V : X.Opens}
     (hVU : V ≤ U) {a : Γ(X, U)} (ha : ∀ (W : X.affineOpens) (hWU : W.val ≤ U),
       IsSMulRegular Γ(X, W) (X.presheaf.map (homOfLE hWU).op a)) :
@@ -52,8 +64,9 @@ theorem _root_.AlgebraicGeometry.Scheme.isSMulRegular_map_of_forall_affineOpens 
   simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp] at hres
   simpa only [smul_eq_mul] using hres
 
-/-- Along a flat morphism `f`, the image under `f.appLE` of a nonzerodivisor on an affine open `U`
-of the target is a nonzerodivisor on every affine open `V ⊆ f ⁻¹ᵁ U` of the source. -/
+/-- Along a flat morphism {lean}`f`, the image under {lean}`f.appLE` of a nonzerodivisor on an
+affine open {lean}`U` of the target is a nonzerodivisor on every affine open {lean}`V ≤ f ⁻¹ᵁ U` of
+the source. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.isSMulRegular_appLE {Y : Scheme.{u}} (f : X ⟶ Y)
     [Flat f] {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
     (e : V ≤ f ⁻¹ᵁ U) {b : Γ(Y, U)} (hb : IsSMulRegular Γ(Y, U) b) :
@@ -62,8 +75,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.isSMulRegular_appLE {Y : Scheme.{u}}
   have : Module.Flat Γ(Y, U) Γ(X, V) := f.flat_appLE hU hV e
   simpa only [RingHom.algebraMap_toAlgebra] using hb.of_flat (S := Γ(X, V))
 
-/-- A nonzerodivisor on an affine open `U` restricts to a nonzerodivisor on every open subset
-`V ⊆ U`, affine or not. -/
+/-- A nonzerodivisor on an affine open {lean}`U` restricts to a nonzerodivisor on every open subset
+$`V \subseteq U`, affine or not. -/
 theorem _root_.AlgebraicGeometry.IsAffineOpen.isSMulRegular_map {U V : X.Opens}
     (hU : IsAffineOpen U) (hVU : V ≤ U) {a : Γ(X, U)} (ha : IsSMulRegular Γ(X, U) a) :
     IsSMulRegular Γ(X, V) (X.presheaf.map (homOfLE hVU).op a) :=
@@ -89,15 +102,15 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.isSMulRegular_map_appTop {Y : Scheme
     rfl
   simpa only [hres] using f.isSMulRegular_appLE (isAffineOpen_top Y) U.property le_top hb
 
-/-- A nonzerodivisor `π` of a ring `R` is a nonzerodivisor among the global functions on
-`Spec R`. -/
+/-- A nonzerodivisor {lean}`π` of a ring {lean}`R` is a nonzerodivisor among the global functions on
+$`\operatorname{Spec} R`. -/
 theorem _root_.AlgebraicGeometry.Scheme.isSMulRegular_ΓSpecIso_inv {R : Type u} [CommRing R]
     {π : R} (hπ : IsSMulRegular R π) :
     IsSMulRegular Γ(Spec (.of R), ⊤) ((Scheme.ΓSpecIso (.of R)).inv π) :=
   (TauCeti.isSMulRegular_map_iff (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv π).mpr hπ
 
-/-- Along a flat morphism `f : X ⟶ Spec R`, the global sections of `X` form a torsion-free
-`R`-module, for the algebra structure induced by `f`. -/
+/-- Along a flat morphism $`f : X \longrightarrow \operatorname{Spec} R`, the global sections of
+{lean}`X` form a torsion-free {lean}`R`-module, for the algebra structure induced by {lean}`f`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.isTorsionFree_appTop {R : Type u} [CommRing R]
     (f : X ⟶ Spec (.of R)) [Flat f] :
     letI := ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom.toAlgebra

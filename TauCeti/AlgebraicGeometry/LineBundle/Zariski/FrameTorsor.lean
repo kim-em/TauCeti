@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor
 public import TauCeti.AlgebraicGeometry.Sites.Big.Zariski.Comparison
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Restrict
 
+set_option doc.verso true
+
 /-!
 # Frame torsors on the small Zariski site
 

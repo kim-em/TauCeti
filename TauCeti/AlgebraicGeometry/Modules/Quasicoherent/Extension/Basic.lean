@@ -10,35 +10,40 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Cokernels
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Kernels
 public import TauCeti.AlgebraicGeometry.Modules.Biprod
 import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending quasi-coherent modules along quasi-compact open immersions
 
-Let `j : U ⟶ X` be a quasi-compact open immersion. Every quasi-coherent `𝒪_U`-module `F` is the
-restriction of a quasi-coherent `𝒪_X`-module, namely of `j_* F`: an open immersion is separated,
-hence quasi-separated, so `j_* F` is quasi-coherent, and the counit `j^* j_* F ⟶ F` of the
-restriction--pushforward adjunction is an isomorphism. Likewise every quasi-coherent submodule
-`F ⊆ j^* G` of the restriction of a quasi-coherent `G` is the restriction of a quasi-coherent
-submodule of `G`: the kernel of `G ⟶ j_* j^* G ⟶ j_* (j^* G / F)`. This extension changes
-nothing away from where `F` is a proper submodule: on an open `V ⊆ X` over whose preimage `F` is
-all of `j^* G`, the extension is all of `G`, because `j_* (j^* G / F)` vanishes on `V`.
+Let $`j : U \longrightarrow X` be a quasi-compact open immersion. Every quasi-coherent
+$`\mathcal{O}_U`-module $`F` is the restriction of a quasi-coherent $`\mathcal{O}_X`-module, namely
+of $`j_* F`: an open immersion is separated, hence quasi-separated, so $`j_* F` is quasi-coherent,
+and the counit $`j^* j_* F \longrightarrow F` of the restriction--pushforward adjunction is an
+isomorphism. Likewise every quasi-coherent submodule $`F \subseteq j^* G` of the restriction of a
+quasi-coherent $`G` is the restriction of a quasi-coherent submodule of $`G`: the kernel of
+$`G \longrightarrow j_* j^* G \longrightarrow j_* (j^* G / F)`. This extension changes nothing away
+from where $`F` is a proper submodule: on an open $`V \subseteq X` over whose preimage $`F` is all
+of $`j^* G`, the extension is all of $`G`, because $`j_* (j^* G / F)` vanishes on $`V`.
 
-More generally, every morphism `q : Q ⟶ j^* H` from a quasi-coherent `𝒪_U`-module to the
-restriction of a quasi-coherent `H` is the restriction of a morphism to `H` from a quasi-coherent
-`𝒪_X`-module, namely of the projection from the fibre product `H ×_{j_* j^* H} j_* Q`. Over an
-open `V ⊆ X` over whose preimage `q` is an isomorphism, so is this projection.
+More generally, every morphism $`q : Q \longrightarrow j^* H` from a quasi-coherent
+$`\mathcal{O}_U`-module to the restriction of a quasi-coherent $`H` is the restriction of a morphism
+to $`H` from a quasi-coherent $`\mathcal{O}_X`-module, namely of the projection from the fibre
+product $`H \times_{j_* j^* H} j_* Q`. Over an open $`V \subseteq X` over whose preimage $`q` is an
+isomorphism, so is this projection.
 
-Submodules are monomorphisms in the abelian category of `𝒪_X`-modules.
+Submodules are monomorphisms in the abelian category of $`\mathcal{O}_X`-modules.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso`: every quasi-coherent
-  module on `U` is the restriction of a quasi-coherent module on `X`.
-* `AlgebraicGeometry.Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent`: every
-  quasi-coherent submodule of `j^* G` is the restriction of a quasi-coherent submodule of `G`.
-* `AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrictFunctor_map_eq`: every
-  morphism from a quasi-coherent module on `U` to `j^* H` is the restriction of a morphism to `H`
-  from a quasi-coherent module on `X`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso`: every
+  quasi-coherent module on $`U` is the restriction of a quasi-coherent module on $`X`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent`: every
+  quasi-coherent submodule of $`j^* G` is the restriction of a quasi-coherent submodule of $`G`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrictFunctor_map_eq`: every
+  morphism from a quasi-coherent module on $`U` to $`j^* H` is the restriction of a morphism to $`H`
+  from a quasi-coherent module on $`X`.
 
 ## References
 
@@ -55,20 +60,23 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
 
-/-- **Extension of quasi-coherent modules.** Along a quasi-compact open immersion `j : U ⟶ X`,
-every quasi-coherent `𝒪_U`-module `F` is `j^* G` for a quasi-coherent `𝒪_X`-module `G`, namely
-`G = j_* F`. Stacks, Lemma 28.23.1 (01PE), part (1). -/
+/-- *Extension of quasi-coherent modules.* Along a quasi-compact open immersion
+$`j : U \longrightarrow X`, every quasi-coherent $`\mathcal{O}_U`-module {lean}`F` is $`j^* G` for a
+quasi-coherent $`\mathcal{O}_X`-module $`G`, namely $`G = j_* F`. Stacks, Lemma 28.23.1 (01PE), part
+(1). -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrict_iso
     [QuasiCompact j] (F : U.Modules) [F.IsQuasicoherent] :
     ∃ (G : X.Modules) (_ : G.IsQuasicoherent), Nonempty (G.restrict j ≅ F) :=
   ⟨_, inferInstance, ⟨(Scheme.Modules.restrictFunctorAdjCounitIso j).app F⟩⟩
 
-/-- **Extension of quasi-coherent submodules.** Along a quasi-compact open immersion
-`j : U ⟶ X`, let `G` be a quasi-coherent `𝒪_X`-module and `i : F ⟶ j^* G` a quasi-coherent
-submodule. Then `F` is the restriction of a quasi-coherent submodule `i' : G' ⟶ G`: there is an
-isomorphism `j^* G' ≅ F` carrying `j^* i'` to `i`. The module `G'` is the kernel of the
-composite `G ⟶ j_* j^* G ⟶ j_* (j^* G / F)`. Moreover `i'` is an isomorphism over every open
-`V ⊆ X` such that `i` is an isomorphism over `j⁻¹ V`. Stacks, Lemma 28.23.1 (01PE), part (2). -/
+/-- *Extension of quasi-coherent submodules.* Along a quasi-compact open immersion
+$`j : U \longrightarrow X`, let {lean}`G` be a quasi-coherent $`\mathcal{O}_X`-module and
+$`i : F \longrightarrow j^* G` a quasi-coherent submodule. Then {lean}`F` is the restriction of a
+quasi-coherent submodule $`i' : G' \longrightarrow G`: there is an isomorphism $`j^* G' \cong F`
+carrying $`j^* i'` to {lean}`i`. The module $`G'` is the kernel of the composite
+$`G \longrightarrow j_* j^* G \longrightarrow j_* (j^* G / F)`. Moreover $`i'` is an isomorphism
+over every open $`V \subseteq X` such that {lean}`i` is an isomorphism over $`j^{-1} V`. Stacks,
+Lemma 28.23.1 (01PE), part (2). -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_mono_restrict_iso_of_isQuasicoherent
     [QuasiCompact j] {G : X.Modules} [G.IsQuasicoherent] {F : U.Modules} [F.IsQuasicoherent]
     (i : F ⟶ G.restrict j) [Mono i] :
@@ -105,12 +113,13 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_mono_restrict_iso_of_isQu
   rw [← kernelComparison_comp_ι φ RV, ← PreservesKernel.iso_hom]
   infer_instance
 
-/-- **Extension of maps into a restriction.** Along a quasi-compact open immersion
-`j : U ⟶ X`, let `H` be a quasi-coherent `𝒪_X`-module and `q : Q ⟶ j^* H` a morphism from a
-quasi-coherent `𝒪_U`-module. Then `q` is the restriction of a morphism `p : P ⟶ H` from a
-quasi-coherent `𝒪_X`-module: there is an isomorphism `j^* P ≅ Q` carrying `j^* p` to `q`. The
-module `P` is the fibre product `H ×_{j_* j^* H} j_* Q`. Moreover `p` is an isomorphism over
-every open `V ⊆ X` such that `q` is an isomorphism over `j⁻¹ V`. -/
+/-- *Extension of maps into a restriction.* Along a quasi-compact open immersion
+$`j : U \longrightarrow X`, let {lean}`H` be a quasi-coherent $`\mathcal{O}_X`-module and
+$`q : Q \longrightarrow j^* H` a morphism from a quasi-coherent $`\mathcal{O}_U`-module. Then
+{lean}`q` is the restriction of a morphism $`p : P \longrightarrow H` from a quasi-coherent
+$`\mathcal{O}_X`-module: there is an isomorphism $`j^* P \cong Q` carrying $`j^* p` to {lean}`q`.
+The module $`P` is the fibre product $`H \times_{j_* j^* H} j_* Q`. Moreover $`p` is an isomorphism
+over every open $`V \subseteq X` such that {lean}`q` is an isomorphism over $`j^{-1} V`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrictFunctor_map_eq
     [QuasiCompact j] {H : X.Modules} [H.IsQuasicoherent] {Q : U.Modules} [Q.IsQuasicoherent]
     (q : Q ⟶ H.restrict j) :

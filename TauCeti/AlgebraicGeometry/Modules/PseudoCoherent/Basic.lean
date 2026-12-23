@@ -11,51 +11,60 @@ public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-coherent modules on a scheme
 
-An `𝒪_X`-module `F` on a scheme `X` is *pseudo-coherent* when every point of `X` has an open
-neighbourhood `U` on which `F` has a resolution
-`⋯ → 𝒪_U^{a₂} → 𝒪_U^{a₁} → 𝒪_U^{a₀} → F|_U → 0` by free modules of finite rank. Resolutions
-are chain complexes `P` in nonnegative degrees with a quasi-isomorphism `P ⟶ F[0]`, as in
-Mathlib's `ProjectiveResolution`. Pseudo-coherence is the sheaf version of the module notion
-`TauCeti.Huber.IsPseudoCoherentOver R M ⊤`, and is the finiteness condition for modules and
-complexes on schemes that are not Noetherian.
+An $`\mathcal{O}_X`-module $`F` on a scheme $`X` is _pseudo-coherent_ when every point of $`X` has
+an open neighbourhood $`U` on which $`F` has a resolution
+$`\cdots \to \mathcal{O}_U^{a_2} \to \mathcal{O}_U^{a_1} \to \mathcal{O}_U^{a_0} \to F|_U \to 0` by
+free modules of finite rank. Resolutions are chain complexes $`P` in nonnegative degrees with a
+quasi-isomorphism $`P \longrightarrow F[0]`, as in Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Preadditive.Projective.Resolution")}`CategoryTheory.ProjectiveResolution`.
+Pseudo-coherence is the sheaf version of the module notion
+{name}`TauCeti.Huber.IsPseudoCoherentOver` with bound {lean}`(⊤ : ℕ∞)`, and is the finiteness
+condition for modules and complexes on schemes that are not Noetherian.
 
-Exact functors into `X.Modules` that send the terms of a resolution to free modules of finite
-rank carry it to a finite free resolution. Restriction along an open immersion is exact, being
-both a left and a right adjoint, and sends free modules to free modules; hence finite free
-resolutions restrict to open subschemes, and pseudo-coherence is local on `X`. The functor
-`M ↦ M~` is exact as well, so pseudo-coherent modules over a ring `R` give pseudo-coherent
-sheaves on `Spec R`.
+Exact functors into {name}`AlgebraicGeometry.Scheme.Modules` of $`X` that send the terms of a
+resolution to free modules of finite rank carry it to a finite free resolution. Restriction along an
+open immersion is exact, being both a left and a right adjoint, and sends free modules to free
+modules; hence finite free resolutions restrict to open subschemes, and pseudo-coherence is local on
+$`X`. The functor $`M \mapsto M^{\sim}` is exact as well, so pseudo-coherent modules over a ring
+$`R` give pseudo-coherent sheaves on $`\operatorname{Spec} R`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution F`: `F` has a resolution by free
-  modules of finite rank.
-* `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent F`: `F` has such a resolution locally.
+* {forward_lean}`AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution F`: $`F` has a resolution
+  by free modules of finite rank.
+* {forward_lean}`AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent F`: $`F` has such a resolution
+  locally.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution.of_quasiIso_map`: exact functors
-  carry resolutions to finite free resolutions when they send the terms to finite free modules.
-* `AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution.restrict_of_comp`: finite free
+* {forward}`AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution.of_quasiIso_map`: exact
+  functors carry resolutions to finite free resolutions when they send the terms to finite free
+  modules.
+* {forward}`AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution.restrict_of_comp`: finite free
   resolutions along an open immersion restrict along open immersions factoring through it; in
-  particular (`restrict_of_le`) finite free resolutions on an open restrict to smaller opens.
-* `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_exists_isOpenImmersion`: the local
-  resolutions may be taken on arbitrary open immersions into `X`.
-* `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent.restrict`: pseudo-coherence is preserved by
-  restriction along open immersions.
-* `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_of_isOpenCover`: pseudo-coherence is
-  local on `X`.
-* `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_free`: free modules of finite rank are
+  particular
+  ({forward (full := AlgebraicGeometry.Scheme.Modules.HasFiniteFreeResolution.restrict_of_le)}`restrict_of_le`)
+  finite free resolutions on an open restrict to smaller opens.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_exists_isOpenImmersion`: the local
+  resolutions may be taken on arbitrary open immersions into $`X`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent.restrict`: pseudo-coherence is
+  preserved by restriction along open immersions.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_iff_of_isOpenCover`: pseudo-coherence
+  is local on $`X`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_free`: free modules of finite rank are
   pseudo-coherent.
-* `AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent.of_isFiniteLocallyFree`: locally free
+* {forward}`AlgebraicGeometry.Scheme.Modules.IsPseudoCoherent.of_isFiniteLocallyFree`: locally free
   modules of finite type are pseudo-coherent.
-* `AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_tilde`: the sheaf `M~` on `Spec R`
-  associated with a pseudo-coherent `R`-module `M` is pseudo-coherent.
-* `AlgebraicGeometry.Scheme.Modules.hasFiniteFreeResolution_of_isPseudoCoherentOver_moduleSpecΓ`:
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_tilde`: the sheaf $`M^{\sim}` on
+  $`\operatorname{Spec} R` associated with a pseudo-coherent $`R`-module $`M` is pseudo-coherent.
+* {forward}`AlgebraicGeometry.Scheme.Modules.hasFiniteFreeResolution_of_isPseudoCoherentOver_moduleSpecΓ`:
   a quasi-coherent module on an affine scheme has a global finite free resolution if its global
   sections are pseudo-coherent.
 
@@ -77,32 +86,34 @@ noncomputable section
 
 variable {X Y : Scheme.{u}}
 
-/-- `F` has a *finite free resolution* when there are a chain complex `P` in nonnegative degrees
-whose terms are free modules of finite rank and a quasi-isomorphism `P ⟶ F[0]`, that is, an exact
-sequence `⋯ → 𝒪_X^{a₁} → 𝒪_X^{a₀} → F → 0` with every `aᵢ` finite. -/
+/-- {lean}`F` has a _finite free resolution_ when there are a chain complex $`P` in nonnegative
+degrees whose terms are free modules of finite rank and a quasi-isomorphism
+$`P \longrightarrow F[0]`, that is, an exact sequence
+$`\cdots \to \mathcal{O}_X^{a_1} \to \mathcal{O}_X^{a_0} \to F \to 0` with every $`a_i` finite. -/
 def HasFiniteFreeResolution (F : X.Modules) : Prop :=
   ∃ (P : ChainComplex X.Modules ℕ) (π : P ⟶ (ChainComplex.single₀ X.Modules).obj F),
     (∀ n, ∃ ι : Type u, Finite ι ∧ Nonempty (P.X n ≅ SheafOfModules.free (R := X.ringCatSheaf) ι))
       ∧ QuasiIso π
 
-/-- An `𝒪_X`-module `F` is *pseudo-coherent* when every point of `X` has an open neighbourhood
-`U` on which `F` has a resolution `⋯ → 𝒪_U^{a₁} → 𝒪_U^{a₀} → F|_U → 0` by free modules of finite
+/-- An $`\mathcal{O}_X`-module {lean}`F` is _pseudo-coherent_ when every point of {lean}`X` has an
+open neighbourhood $`U` on which {lean}`F` has a resolution
+$`\cdots \to \mathcal{O}_U^{a_1} \to \mathcal{O}_U^{a_0} \to F|_U \to 0` by free modules of finite
 rank (Stacks, Section 36.10, Tag 08E4). -/
 def IsPseudoCoherent (F : X.Modules) : Prop :=
   ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ (F.restrict U.ι).HasFiniteFreeResolution
 
 variable {F G : X.Modules}
 
-/-- Unfolding of `HasFiniteFreeResolution`: a chain complex of free modules of finite rank with a
-quasi-isomorphism to `F[0]`. -/
+/-- Unfolding of {name}`HasFiniteFreeResolution`: a chain complex of free modules of finite rank
+with a quasi-isomorphism to $`F[0]`. -/
 theorem hasFiniteFreeResolution_iff : F.HasFiniteFreeResolution ↔
     ∃ (P : ChainComplex X.Modules ℕ) (π : P ⟶ (ChainComplex.single₀ X.Modules).obj F),
       (∀ n, ∃ ι : Type u, Finite ι ∧
         Nonempty (P.X n ≅ SheafOfModules.free (R := X.ringCatSheaf) ι)) ∧ QuasiIso π :=
   Iff.rfl
 
-/-- Unfolding of `IsPseudoCoherent`: every point has an open neighbourhood `U` on which `F` has a
-finite free resolution. -/
+/-- Unfolding of {name}`IsPseudoCoherent`: every point has an open neighbourhood $`U` on which
+{lean}`F` has a finite free resolution. -/
 theorem isPseudoCoherent_iff : F.IsPseudoCoherent ↔
     ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ (F.restrict U.ι).HasFiniteFreeResolution :=
   Iff.rfl
@@ -114,9 +125,10 @@ theorem of_iso (e : F ≅ G) (h : F.HasFiniteFreeResolution) : G.HasFiniteFreeRe
   obtain ⟨P, π, hP, hπ⟩ := h
   exact ⟨P, π ≫ (ChainComplex.single₀ X.Modules).map e.hom, hP, inferInstance⟩
 
-/-- An exact functor `T` into `X.Modules` carries a resolution `P ⟶ A[0]` whose terms `T` sends to
-free modules of finite rank to a finite free resolution of `T A`. The construction follows Mathlib's
-`CategoryTheory.Functor.mapProjectiveResolution`. -/
+/-- An exact functor {lean}`T` into {lean}`X.Modules` carries a resolution $`P \longrightarrow A[0]`
+whose terms {lean}`T` sends to free modules of finite rank to a finite free resolution of
+{lean}`T.obj A`. The construction follows Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Preadditive.Projective.Resolution")}`CategoryTheory.Functor.mapProjectiveResolution`. -/
 theorem of_quasiIso_map {C : Type*} [Category* C] [Abelian C] (T : C ⥤ X.Modules) [T.Additive]
     [T.PreservesHomology] {P : ChainComplex C ℕ} {A : C}
     (π : P ⟶ (ChainComplex.single₀ C).obj A) [QuasiIso π]
@@ -138,17 +150,17 @@ theorem restrict (h : F.HasFiniteFreeResolution) (f : Y ⟶ X) [IsOpenImmersion 
   obtain ⟨ι, hι, ⟨e⟩⟩ := hP n
   exact ⟨ι, hι, ⟨(restrictFunctor f).mapIso e ≪≫ restrictFreeIso f ι⟩⟩
 
-/-- A finite free resolution of the restriction of `F` along an open immersion `k` gives one of
-its restriction along every open immersion `k'` that factors as `f ≫ k` through an open
-immersion `f`. -/
+/-- A finite free resolution of the restriction of {lean}`F` along an open immersion {lean}`k` gives
+one of its restriction along every open immersion {lean}`k'` that factors as $`f \gg k` through an
+open immersion {lean}`f`. -/
 theorem restrict_of_comp {Z : Scheme.{u}} {k : Y ⟶ X} {k' : Z ⟶ X} [IsOpenImmersion k]
     [IsOpenImmersion k'] (h : (F.restrict k).HasFiniteFreeResolution) (f : Z ⟶ Y)
     [IsOpenImmersion f] (hfk : f ≫ k = k') : (F.restrict k').HasFiniteFreeResolution :=
   (h.restrict f).of_iso
     (((restrictFunctorComp f k).app F).symm ≪≫ (restrictFunctorCongr hfk).app F)
 
-/-- A finite free resolution on an open `V` restricts to a finite free resolution on every
-smaller open `W`. -/
+/-- A finite free resolution on an open {lean}`V` restricts to a finite free resolution on every
+smaller open {lean}`W`. -/
 theorem restrict_of_le {V W : X.Opens} (h : (F.restrict V.ι).HasFiniteFreeResolution)
     (hWV : W ≤ V) : (F.restrict W.ι).HasFiniteFreeResolution :=
   h.restrict_of_comp (X.homOfLE hWV) (X.homOfLE_ι hWV)
@@ -171,9 +183,9 @@ theorem HasFiniteFreeResolution.of_isZero (hF : IsZero F) : F.HasFiniteFreeResol
   (hasFiniteFreeResolution_free PEmpty).of_iso
     ((TauCeti.SheafOfModules.isZero_free PEmpty).iso hF)
 
-/-- The pseudo-coherence of `F` may be tested on open immersions into `X`: every point lies in
-the image of an open immersion `g` such that the restriction of `F` along `g` has a finite free
-resolution. -/
+/-- The pseudo-coherence of {lean}`F` may be tested on open immersions into {lean}`X`: every point
+lies in the image of an open immersion $`g` such that the restriction of {lean}`F` along $`g` has a
+finite free resolution. -/
 theorem isPseudoCoherent_iff_exists_isOpenImmersion :
     F.IsPseudoCoherent ↔ ∀ x : X, ∃ (V : Scheme.{u}) (g : V ⟶ X) (_ : IsOpenImmersion g),
       x ∈ g.opensRange ∧ (F.restrict g).HasFiniteFreeResolution := by
@@ -206,8 +218,8 @@ theorem HasFiniteFreeResolution.isPseudoCoherent (h : F.HasFiniteFreeResolution)
     F.IsPseudoCoherent :=
   fun _ ↦ ⟨⊤, trivial, h.restrict _⟩
 
-/-- Pseudo-coherence is local: for an open cover `U` of `X`, a module is pseudo-coherent exactly
-when its restriction to every `U i` is. -/
+/-- Pseudo-coherence is local: for an open cover {lean}`U` of {lean}`X`, a module is pseudo-coherent
+exactly when its restriction to every $`U(i)` is. -/
 theorem isPseudoCoherent_iff_of_isOpenCover {ι : Type*} {U : ι → X.Opens} (hU : IsOpenCover U) :
     F.IsPseudoCoherent ↔ ∀ i, (F.restrict (U i).ι).IsPseudoCoherent := by
   refine ⟨fun h i ↦ h.restrict _, fun h ↦ isPseudoCoherent_iff_exists_isOpenImmersion.mpr
@@ -227,7 +239,7 @@ theorem isPseudoCoherent_free (ι : Type u) [Finite ι] :
 theorem IsPseudoCoherent.of_isZero (hF : IsZero F) : F.IsPseudoCoherent :=
   (HasFiniteFreeResolution.of_isZero hF).isPseudoCoherent
 
-/-- Every locally free `𝒪_X`-module of finite type is pseudo-coherent. -/
+/-- Every locally free $`\mathcal{O}_X`-module of finite type is pseudo-coherent. -/
 theorem IsPseudoCoherent.of_isFiniteLocallyFree (F : X.Modules) [F.IsLocallyFree]
     [F.IsFiniteType] : F.IsPseudoCoherent := by
   obtain ⟨q, hq, hq'⟩ :=
@@ -246,9 +258,9 @@ section Tilde
 
 variable {R : CommRingCat.{u}} {M : ModuleCat.{u} R}
 
-/-- The sheaf `M~` associated with a pseudo-coherent `R`-module `M` has a finite free resolution
-on `Spec R`: the exact functor `M ↦ M~` carries a resolution of `M` by coordinate modules to a
-resolution of `M~` by free modules of finite rank. -/
+/-- The sheaf $`M^{\sim}` associated with a pseudo-coherent {lean}`R`-module {lean}`M` has a finite
+free resolution on {lean}`Spec R`: the exact functor $`M \mapsto M^{\sim}` carries a resolution of
+{lean}`M` by coordinate modules to a resolution of $`M^{\sim}` by free modules of finite rank. -/
 theorem hasFiniteFreeResolution_tilde (h : TauCeti.Huber.IsPseudoCoherentOver R M ⊤) :
     (tilde M).HasFiniteFreeResolution := by
   obtain ⟨P, π, hP, hπ⟩ := h.exists_quasiIso_single₀
@@ -261,7 +273,9 @@ theorem hasFiniteFreeResolution_tilde (h : TauCeti.Huber.IsPseudoCoherentOver R 
   exact ⟨ULift (Fin k), inferInstance,
     ⟨(tilde.functor R).mapIso (e ≪≫ e'.toModuleIso) ≪≫ tildeFinsupp (ULift (Fin k))⟩⟩
 
-/-- The sheaf `M~` associated with a pseudo-coherent `R`-module `M` is pseudo-coherent. -/
+/-- The sheaf $`M^{\sim}` associated with a pseudo-coherent {lean}`R`-module {lean}`M` is
+pseudo-coherent.
+-/
 theorem isPseudoCoherent_tilde (h : TauCeti.Huber.IsPseudoCoherentOver R M ⊤) :
     (tilde M).IsPseudoCoherent :=
   (hasFiniteFreeResolution_tilde h).isPseudoCoherent

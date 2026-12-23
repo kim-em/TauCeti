@@ -12,6 +12,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import TauCeti.RingTheory.NoetherNormalization
 import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite flat parameter spaces over fields
 

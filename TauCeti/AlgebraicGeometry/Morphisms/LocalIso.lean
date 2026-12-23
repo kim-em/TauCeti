@@ -7,23 +7,27 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalIso
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local isomorphisms out of irreducible separated schemes
 
-A local isomorphism `f : X ⟶ Y` (Mathlib's `AlgebraicGeometry.IsLocalIso`: every point of `X` has
-an open neighbourhood on which `f` is an open immersion) need not be injective, as the projection
-of two disjoint copies of a scheme onto it shows. It is injective, hence an open immersion, when `X`
-is irreducible and reduced and `f` is separated (`AlgebraicGeometry.IsOpenImmersion.of_isLocalIso`),
-for instance when `X` is separated over a base `S` over which `f` is a morphism. This is how a
-normal curve, which is locally an open subscheme of the projective model of its function field, is
-seen to be globally one.
+A local isomorphism $`f : X \longrightarrow Y` (Mathlib's {name}`AlgebraicGeometry.IsLocalIso`:
+every point of $`X` has an open neighbourhood on which $`f` is an open immersion) need not be
+injective, as the projection of two disjoint copies of a scheme onto it shows. It is injective,
+hence an open immersion, when $`X` is irreducible and reduced and $`f` is separated
+({forward}`AlgebraicGeometry.IsOpenImmersion.of_isLocalIso`), for instance when $`X` is separated
+over a base $`S` over which $`f` is a morphism. This is how a normal curve, which is locally an open
+subscheme of the projective model of its function field, is seen to be globally one.
 
-If `f x₁ = f x₂`, let `U₁ ∋ x₁` and `U₂ ∋ x₂` be opens on which `f` is an open immersion, and `W`
-the intersection of their images. The inverses `W ⟶ U₁ ⟶ X` and `W ⟶ U₂ ⟶ X` of `f` agree on the
-image of `U₁ ∩ U₂`, which is dense in `W` since `X` is irreducible. As `f` is separated and `W`
-is reduced, they agree on `W`, so they send the common image of `x₁` and `x₂` to the same
-point.
+If $`f x_1 = f x_2`, let $`U_1 \ni x_1` and $`U_2 \ni x_2` be opens on which $`f` is an open
+immersion, and $`W` the intersection of their images. The inverses
+$`W \longrightarrow U_1 \longrightarrow X` and $`W \longrightarrow U_2 \longrightarrow X` of $`f`
+agree on the image of $`U_1 \cap U_2`, which is dense in $`W` since $`X` is irreducible. As $`f` is
+separated and $`W` is reduced, they agree on $`W`, so they send the common image of $`x_1` and
+$`x_2` to the same point.
 -/
 
 public section
@@ -36,9 +40,10 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}} [IrreducibleSpace X] [IsReduced X]
 
-/-- If `f` restricts to open immersions on two opens `U₁` and `U₂` of `X` which meet, the inverses
-of `f` on the intersection `W` of their images, followed by the inclusions of `U₁` and `U₂`, agree:
-they agree on the image of `U₁ ∩ U₂`, which is dense in `W`. -/
+/-- If {lean}`f` restricts to open immersions on two opens {lean}`U₁` and {lean}`U₂` of {lean}`X`
+which meet, the inverses of {lean}`f` on the intersection $`W` of their images, followed by the
+inclusions of {lean}`U₁` and {lean}`U₂`, agree: they agree on the image of $`U_1 \cap U_2`, which is
+dense in $`W`. -/
 private theorem lift_comp_ι_eq (f : X ⟶ Y) [IsSeparated f] (U₁ U₂ : X.Opens)
     [IsOpenImmersion (U₁.ι ≫ f)] [IsOpenImmersion (U₂.ι ≫ f)]
     (hV : ((U₁ ⊓ U₂ : X.Opens) : Set X).Nonempty) :
@@ -81,8 +86,8 @@ private theorem lift_comp_ι_eq (f : X ⟶ Y) [IsSeparated f] (U₁ U₂ : X.Ope
   · rw [Category.assoc, Category.assoc, ha, hb]
   · rw [reassoc_of% hga, reassoc_of% hgb, X.homOfLE_ι, X.homOfLE_ι]
 
-/-- **A separated local isomorphism out of an irreducible reduced scheme is an open
-immersion.** -/
+/-- *A separated local isomorphism out of an irreducible reduced scheme is an open
+immersion.* -/
 theorem IsOpenImmersion.of_isLocalIso (f : X ⟶ Y) [IsSeparated f] [IsLocalIso f] :
     IsOpenImmersion f := by
   refine IsOpenImmersion.of_forall_source_exists f (fun x₁ x₂ h ↦ ?_) fun x ↦ ?_

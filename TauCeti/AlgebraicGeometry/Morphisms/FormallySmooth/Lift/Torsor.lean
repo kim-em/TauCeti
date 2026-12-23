@@ -11,52 +11,62 @@ public import TauCeti.AlgebraicGeometry.Morphisms.FormallySmooth
 public import TauCeti.AlgebraicGeometry.Scheme.HomExt
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifts along a first-order thickening form a torsor
 
-Let `f : X ⟶ S` be a morphism of schemes, `i : T ⟶ T'` a first-order thickening with ideal sheaf
-`I` (so `I ^ 2 = 0`), `h : T' ⟶ S`, and `a : T ⟶ X` with `a ≫ f = i ≫ h`. A *lift* of `a` is a
-morphism `b : T' ⟶ X` with `i ≫ b = a` and `b ≫ f = h`. Any two lifts have the same underlying
-map, and their maps on sections differ by a derivation of `𝒪_X` over `𝒪_S` into `I`, along `a`;
-conversely a lift plus such a derivation is again a lift. So when a lift exists, the lifts form a
-torsor under the group of these derivations, `Der_{f⁻¹𝒪_S}(a⁻¹𝒪_X, I)`, which is
-`Hom_{𝒪_T}(a^* Ω_{X/S}, I)` by the universal property of differentials (Stacks, Lemmas 37.9.1
-(04FG), 37.9.2 (02H5) and 37.9.5 (04FJ), and Remark 37.9.6 (04FK) for this case `Y' = Y`). No
-smoothness is needed for this, and `T'` is arbitrary.
+Let $`f : X \longrightarrow S` be a morphism of schemes, $`i : T \longrightarrow T'` a first-order
+thickening with ideal sheaf $`I` (so $`I^2 = 0`), $`h : T' \longrightarrow S`, and
+$`a : T \longrightarrow X` with $`a \gg f = i \gg h`. A _lift_ of $`a` is a morphism
+$`b : T' \longrightarrow X` with $`i \gg b = a` and $`b \gg f = h`. Any two lifts have the same
+underlying map, and their maps on sections differ by a derivation of $`\mathcal{O}_X` over
+$`\mathcal{O}_S` into $`I`, along $`a`; conversely a lift plus such a derivation is again a lift. So
+when a lift exists, the lifts form a torsor under the group of these derivations,
+$`\operatorname{Der}_{f^{-1}\mathcal{O}_S}(a^{-1}\mathcal{O}_X, I)`, which is
+$`\operatorname{Hom}_{\mathcal{O}_T}(a^* \Omega_{X/S}, I)` by the universal property of
+differentials (Stacks, Lemmas 37.9.1 (04FG), 37.9.2 (02H5) and 37.9.5 (04FJ), and Remark 37.9.6
+(04FK) for this case $`Y' = Y`). No smoothness is needed for this, and $`T'` is arbitrary.
 
 A derivation is recorded here concretely, as a compatible family of maps
-`Γ(X, V) → Γ(T', U)` for opens `V` of `X` and `U` of `T'` with `i ⁻¹ᵁ U ≤ a ⁻¹ᵁ V`.
+$`\Gamma(X, V) \to \Gamma(T', U)` for opens $`V` of $`X` and $`U` of $`T'` with
+$`i^{-1}(U) \le a^{-1}(V)`.
 
-Along a nilpotent closed immersion, lifts exist locally on `T'` if the induced ring maps on
-affine opens are formally smooth, in particular if `f` is smooth. For `f` formally unramified,
-lifts along a nilpotent closed immersion are unique on any `T'`.
+Along a nilpotent closed immersion, lifts exist locally on $`T'` if the induced ring maps on
+affine opens are formally smooth, in particular if $`f` is smooth. For $`f` formally unramified,
+lifts along a nilpotent closed immersion are unique on any $`T'`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ThickeningLift i a f h`: the lifts of `a` along `i` over `h`.
-* `TauCeti.AlgebraicGeometry.LiftDerivation i a f`: the additive group of derivations of `𝒪_X`
-  over `𝒪_S` into the ideal sheaf of `i`, along `a`.
-* `TauCeti.AlgebraicGeometry.addDerivation b hb D`: the morphism `b + D` for a lift `b` and a
-  derivation `D`, with `(b + D)^* x = b^* x + D x` on sections.
+* {forward_lean}`TauCeti.AlgebraicGeometry.ThickeningLift i a f h`: the lifts of $`a` along $`i`
+  over $`h`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.LiftDerivation i a f`: the additive group of derivations
+  of $`\mathcal{O}_X` over $`\mathcal{O}_S` into the ideal sheaf of $`i`, along $`a`.
+* {forward}`TauCeti.AlgebraicGeometry.addDerivation` applied to $`b`, $`hb` and $`D`: the morphism
+  $`b + D` for a lift $`b` and a derivation $`D`, with $`(b + D)^* x = b^* x + D(x)` on sections.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.ThickeningLift.equivOverHom`: lifts are points in the slice with
-  prescribed restriction.
-* `TauCeti.AlgebraicGeometry.ThickeningLift.instAddTorsor`: when a lift exists, the lifts form a
-  torsor under `LiftDerivation i a f`.
-* `TauCeti.AlgebraicGeometry.exists_thickeningLift_restrict`: for `f` smooth and `i` a nilpotent
-  closed immersion, every point of `T'` has an open neighbourhood over which `a` lifts.
-* `TauCeti.AlgebraicGeometry.exists_thickeningLift_restrict_of_formallySmooth_appLE`: local
+* {forward}`TauCeti.AlgebraicGeometry.ThickeningLift.equivOverHom`: lifts are points in the slice
+  with prescribed restriction.
+* {forward}`TauCeti.AlgebraicGeometry.ThickeningLift.instAddTorsor`: when a lift exists, the lifts
+  form a torsor under
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.IsLiftDerivation)}`LiftDerivation i a f`.
+* {forward}`TauCeti.AlgebraicGeometry.exists_thickeningLift_restrict`: for $`f` smooth and $`i` a
+  nilpotent closed immersion, every point of $`T'` has an open neighbourhood over which $`a` lifts.
+* {forward}`TauCeti.AlgebraicGeometry.exists_thickeningLift_restrict_of_formallySmooth_appLE`: local
   lifts along a nilpotent closed immersion exist if the ring maps on affine opens are formally
   smooth.
-* `TauCeti.AlgebraicGeometry.ThickeningLift.subsingleton_of_isNilpotent_ker`: for `f` formally
-  unramified, a lift along a nilpotent closed immersion is unique; `instSubsingleton` is the
-  first-order case.
+* {forward}`TauCeti.AlgebraicGeometry.ThickeningLift.subsingleton_of_isNilpotent_ker`: for $`f`
+  formally unramified, a lift along a nilpotent closed immersion is unique; {name}`instSubsingleton`
+  is the first-order case.
 
-The identification of `LiftDerivation i a f` with `Hom_{𝒪_T}(a^* Ω_{X/S}, I)` as a sheaf of
-modules, and the obstruction class in `H¹(T, Hom(a^* Ω_{X/S}, I))`, are not formalized here.
+The identification of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.IsLiftDerivation)}`LiftDerivation i a f` with
+$`\operatorname{Hom}_{\mathcal{O}_T}(a^* \Omega_{X/S}, I)` as a sheaf of modules, and the
+obstruction class in $`H^1(T, \operatorname{Hom}(a^* \Omega_{X/S}, I))`, are not formalized here.
 
 ## References
 
@@ -78,36 +88,38 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {T T' X S : Scheme.{u}} (i : T ⟶ T') (a : T ⟶ X) (f : X ⟶ S)
 
-/-- The families of maps on sections underlying a derivation of `𝒪_X` into the ideal of `i`,
-along `a`: to an open `V` of `X` and an open `U` of `T'` whose part in `T` maps into `V` they
-assign a map `Γ(X, V) → Γ(T', U)`. -/
+/-- The families of maps on sections underlying a derivation of $`\mathcal{O}_X` into the ideal of
+{lean}`i`, along {lean}`a`: to an open $`V` of {lean}`X` and an open $`U` of {lean}`T'` whose part
+in {lean}`T` maps into $`V` they assign a map $`\Gamma(X, V) \to \Gamma(T', U)`. -/
 abbrev LiftDerivationData : Type u :=
   ∀ (V : X.Opens) (U : {U : T'.Opens // i ⁻¹ᵁ U ≤ a ⁻¹ᵁ V}), Γ(X, V) → Γ(T', U.val)
 
-/-- A family of maps `D V U : Γ(X, V) → Γ(T', U)` is a derivation of `𝒪_X` over `𝒪_S` into the
-ideal sheaf of `i`, along `a`: each map is additive, takes values in the kernel of
-`Γ(T', U) → Γ(T, U)`, is compatible with restriction, kills the sections pulled back from `S`, and
-satisfies the Leibniz rule `D (x * y) = x' * D y + y' * D x` for any sections `x'`, `y'` of `T'`
-restricting to `a^* x`, `a^* y` on `T`. -/
+/-- A family of maps $`D V U : \Gamma(X, V) \to \Gamma(T', U)` is a derivation of $`\mathcal{O}_X`
+over $`\mathcal{O}_S` into the ideal sheaf of {lean}`i`, along {lean}`a`: each map is additive,
+takes values in the kernel of $`\Gamma(T', U) \to \Gamma(T, U)`, is compatible with restriction,
+kills the sections pulled back from {lean}`S`, and satisfies the Leibniz rule
+$`D(x \cdot y) = x' \cdot D(y) + y' \cdot D(x)` for any sections $`x'`, $`y'` of {lean}`T'`
+restricting to $`a^* x`, $`a^* y` on {lean}`T`. -/
 structure IsLiftDerivation (D : LiftDerivationData i a) : Prop where
-  /-- Each `D V U` is additive. -/
+  /-- Each {lean}`D V ⟨U, h⟩` is additive. -/
   map_add (V U h) (x y : Γ(X, V)) : D V ⟨U, h⟩ (x + y) = D V ⟨U, h⟩ x + D V ⟨U, h⟩ y
-  /-- `D` takes values in the ideal sheaf of `i`. -/
+  /-- {lean}`D` takes values in the ideal sheaf of {lean}`i`. -/
   app_apply_eq_zero (V U h) (x : Γ(X, V)) : i.app U (D V ⟨U, h⟩ x) = 0
-  /-- `D` is compatible with restriction. -/
+  /-- {lean}`D` is compatible with restriction. -/
   apply_map {V V' : X.Opens} {U U' : T'.Opens} (h h') (hV : V' ≤ V) (hU : U' ≤ U)
     (x : Γ(X, V)) : D V' ⟨U', h'⟩ (X.presheaf.map (homOfLE hV).op x) =
       T'.presheaf.map (homOfLE hU).op (D V ⟨U, h⟩ x)
-  /-- The Leibniz rule, with `𝒪_X` acting on the ideal sheaf of `i` through `a`. -/
+  /-- The Leibniz rule, with $`\mathcal{O}_X` acting on the ideal sheaf of {lean}`i` through
+  {lean}`a`. -/
   leibniz (V U h) (x y : Γ(X, V)) (x' y' : Γ(T', U)) (hx : i.app U x' = a.appLE V _ h x)
     (hy : i.app U y' = a.appLE V _ h y) :
     D V ⟨U, h⟩ (x * y) = x' * D V ⟨U, h⟩ y + y' * D V ⟨U, h⟩ x
-  /-- `D` kills the sections pulled back from `S`. -/
+  /-- {lean}`D` kills the sections pulled back from {lean}`S`. -/
   map_appLE (W : S.Opens) (V U h) (e : V ≤ f ⁻¹ᵁ W) (s : Γ(S, W)) :
     D V ⟨U, h⟩ (f.appLE W V e s) = 0
 
-/-- The additive group of derivations of `𝒪_X` over `𝒪_S` into the ideal sheaf of a thickening
-`i : T ⟶ T'`, along `a : T ⟶ X`. -/
+/-- The additive group of derivations of $`\mathcal{O}_X` over $`\mathcal{O}_S` into the ideal sheaf
+of a thickening $`i : T \longrightarrow T'`, along $`a : T \longrightarrow X`. -/
 def liftDerivations : AddSubgroup (LiftDerivationData i a) where
   carrier := {D | IsLiftDerivation i a f D}
   zero_mem' := ⟨by simp, by simp, by simp, by simp, by simp⟩
@@ -125,14 +137,15 @@ def liftDerivations : AddSubgroup (LiftDerivationData i a) where
       fun V U h x y x' y' hx hy ↦ by simp [hD.leibniz V U h x y x' y' hx hy]; ring,
       fun W V U h e s ↦ by simp [hD.map_appLE]⟩
 
-/-- Membership in `liftDerivations` is `IsLiftDerivation`. -/
+/-- Membership in {name}`liftDerivations` is {name}`IsLiftDerivation`. -/
 theorem mem_liftDerivations {D : LiftDerivationData i a} :
     D ∈ liftDerivations i a f ↔ IsLiftDerivation i a f D :=
   Iff.rfl
 
-/-- The derivations of `𝒪_X` over `𝒪_S` into the ideal sheaf `I` of a thickening `i : T ⟶ T'`,
-along `a : T ⟶ X`. Mathematically this is `Der_{f⁻¹𝒪_S}(a⁻¹𝒪_X, I)`, that is
-`Hom_{𝒪_T}(a^* Ω_{X/S}, I)`. -/
+/-- The derivations of $`\mathcal{O}_X` over $`\mathcal{O}_S` into the ideal sheaf $`I` of a
+thickening $`i : T \longrightarrow T'`, along $`a : T \longrightarrow X`. Mathematically this is
+$`\operatorname{Der}_{f^{-1}\mathcal{O}_S}(a^{-1}\mathcal{O}_X, I)`, that is
+$`\operatorname{Hom}_{\mathcal{O}_T}(a^* \Omega_{X/S}, I)`. -/
 abbrev LiftDerivation : Type u := liftDerivations i a f
 
 variable {i a f}
@@ -143,7 +156,7 @@ namespace LiftDerivation
 theorem isLiftDerivation (D : LiftDerivation i a f) : IsLiftDerivation i a f D.val :=
   D.property
 
-/-- A derivation vanishes on `1`. -/
+/-- A derivation vanishes on $`1`. -/
 @[simp]
 theorem map_one_eq_zero (D : LiftDerivation i a f) (V : X.Opens) (U) : D.val V U 1 = 0 := by
   simpa using D.isLiftDerivation.map_appLE ⊤ V U.val U.property le_top 1
@@ -155,13 +168,14 @@ section Lift
 variable {b : T' ⟶ X} (hb : i ≫ b = a)
 include hb
 
-/-- If `b` lifts `a` along `i`, the part in `T` of `b ⁻¹ᵁ V` lies over `V`. -/
+/-- If {lean}`b` lifts {lean}`a` along {lean}`i`, the part in {lean}`T` of {lean}`b ⁻¹ᵁ V` lies over
+{lean}`V`. -/
 theorem preimage_preimage_le_of_comp_eq (V : X.Opens) : i ⁻¹ᵁ (b ⁻¹ᵁ V) ≤ a ⁻¹ᵁ V := by
   subst hb
   exact le_rfl
 
-/-- If `b` lifts `a` along a surjective `i`, an open of `T'` whose part in `T` lies over `V` lies in
-`b ⁻¹ᵁ V`. -/
+/-- If {lean}`b` lifts {lean}`a` along a surjective {lean}`i`, an open of {lean}`T'` whose part in
+{lean}`T` lies over {lean}`V` lies in {lean}`b ⁻¹ᵁ V`. -/
 theorem le_preimage_of_preimage_le_of_comp_eq [Surjective i] {V : X.Opens} {U : T'.Opens}
     (h : i ⁻¹ᵁ U ≤ a ⁻¹ᵁ V) : U ≤ b ⁻¹ᵁ V := by
   intro x hx
@@ -169,7 +183,8 @@ theorem le_preimage_of_preimage_le_of_comp_eq [Surjective i] {V : X.Opens} {U : 
   subst hb
   exact h hx
 
-/-- If `b` lifts `a` along `i`, restricting the sections `b^* x` to `T` gives `a^* x`. -/
+/-- If {lean}`b` lifts {lean}`a` along {lean}`i`, restricting the sections $`b^* x` to {lean}`T`
+gives $`a^* x`. -/
 theorem app_appLE_of_comp_eq {V : X.Opens} {U : T'.Opens} (e : U ≤ b ⁻¹ᵁ V)
     (h : i ⁻¹ᵁ U ≤ a ⁻¹ᵁ V) (x : Γ(X, V)) :
     i.app U (b.appLE V U e x) = a.appLE V _ h x := by
@@ -182,8 +197,8 @@ section AddDerivation
 
 variable [IsFirstOrderThickening i] (b : T' ⟶ X) (hb : i ≫ b = a) (D : LiftDerivation i a f)
 
-/-- The map `x ↦ b^* x + D x` on sections over `V` is multiplicative: the cross term
-`D x * D y` lies in the square of the ideal of `i`, which vanishes. -/
+/-- The map $`x \mapsto b^* x + D(x)` on sections over {lean}`V` is multiplicative: the cross term
+$`D(x) \cdot D(y)` lies in the square of the ideal of {lean}`i`, which vanishes. -/
 private theorem app_add_map_mul (V : X.Opens) (x y : Γ(X, V)) :
     b.app V (x * y) + D.val V ⟨_, preimage_preimage_le_of_comp_eq hb V⟩ (x * y) =
       (b.app V x + D.val V ⟨_, preimage_preimage_le_of_comp_eq hb V⟩ x) *
@@ -198,7 +213,7 @@ private theorem app_add_map_mul (V : X.Opens) (x y : Γ(X, V)) :
     (D.isLiftDerivation.app_apply_eq_zero V _ hle y)
   linear_combination (-1 : Γ(T', b ⁻¹ᵁ V)) * this
 
-/-- The map on sections `x ↦ b^* x + D x` over `V`, a ring homomorphism. -/
+/-- The map on sections $`x \mapsto b^* x + D(x)` over {lean}`V`, a ring homomorphism. -/
 private noncomputable def addDerivationApp (V : X.Opens) : Γ(X, V) ⟶ Γ(T', b ⁻¹ᵁ V) :=
   CommRingCat.ofHom
     { toFun x := b.app V x + D.val V ⟨_, preimage_preimage_le_of_comp_eq hb V⟩ x
@@ -207,14 +222,14 @@ private noncomputable def addDerivationApp (V : X.Opens) : Γ(X, V) ⟶ Γ(T', b
       map_zero' := by simpa using D.isLiftDerivation.map_appLE ⊤ V _ _ le_top 0
       map_add' x y := by rw [map_add, D.isLiftDerivation.map_add]; abel }
 
-/-- The value of `addDerivationApp` on a section. -/
+/-- The value of {name}`addDerivationApp` on a section. -/
 @[simp]
 private theorem addDerivationApp_apply (V : X.Opens) (x : Γ(X, V)) :
     addDerivationApp b hb D V x =
       b.app V x + D.val V ⟨_, preimage_preimage_le_of_comp_eq hb V⟩ x := by
   simp [addDerivationApp]
 
-/-- The morphism of structure presheaves `x ↦ b^* x + D x`. -/
+/-- The morphism of structure presheaves $`x \mapsto b^* x + D(x)`. -/
 private noncomputable def addDerivationC : X.presheaf ⟶ b.base _* T'.presheaf where
   app V := addDerivationApp b hb D V.unop
   naturality V V' g := by
@@ -232,13 +247,13 @@ private noncomputable def addDerivationC : X.presheaf ⟶ b.base _* T'.presheaf 
     -- The two restriction maps agree, since there is at most one morphism between two opens.
     congr 4
 
-/-- The components of `addDerivationC`. -/
+/-- The components of {name}`addDerivationC`. -/
 @[simp]
 private theorem addDerivationC_app (V : X.Opens) :
     (addDerivationC b hb D).app (op V) = addDerivationApp b hb D V := by
   rw [addDerivationC]
 
-/-- After restricting to `T`, the stalk maps of `b + D` and `b` agree. -/
+/-- After restricting to {lean}`T`, the stalk maps of $`b + D` and {lean}`b` agree. -/
 private theorem addDerivationPsh_stalkMap_comp (t : T) :
     (PresheafedSpace.Hom.mk b.base (addDerivationC b hb D)).stalkMap (i t) ≫ i.stalkMap t =
       b.stalkMap (i t) ≫ i.stalkMap t := by
@@ -257,9 +272,10 @@ private theorem addDerivationPsh_stalkMap_comp (t : T) :
   rw [CommRingCat.comp_apply, CommRingCat.comp_apply, addDerivationC_app, addDerivationApp_apply,
     map_add, D.isLiftDerivation.app_apply_eq_zero, add_zero]
 
-/-- **Translating a lift by a derivation.** For `b : T' ⟶ X` lifting `a` along a first-order
-thickening `i` and a derivation `D` of `𝒪_X` into the ideal of `i`, the morphism `b + D` with the
-same underlying map as `b` and with `(b + D)^* x = b^* x + D x` on sections. -/
+/-- *Translating a lift by a derivation.* For $`b : T' \longrightarrow X` lifting {lean}`a` along a
+first-order thickening {lean}`i` and a derivation {lean}`D` of $`\mathcal{O}_X` into the ideal of
+{lean}`i`, the morphism $`b + D` with the same underlying map as {lean}`b` and with
+$`(b + D)^* x = b^* x + D(x)` on sections. -/
 noncomputable def addDerivation : T' ⟶ X where
   base := b.base
   c := addDerivationC b hb D
@@ -271,16 +287,16 @@ noncomputable def addDerivation : T' ⟶ X where
       infer_instance
     exact isLocalHom_of_comp _ (i.stalkMap t).hom
 
-/-- `b + D` has the same underlying map as `b`. -/
+/-- $`b + D` has the same underlying map as {lean}`b`. -/
 @[simp]
 theorem addDerivation_base : (addDerivation b hb D).base = b.base := by
   rw [addDerivation]
 
-/-- `b + D` has the same preimages of opens as `b`. -/
+/-- $`b + D` has the same preimages of opens as {lean}`b`. -/
 theorem preimage_addDerivation (V : X.Opens) : addDerivation b hb D ⁻¹ᵁ V = b ⁻¹ᵁ V := by
   rw [addDerivation_base]
 
-/-- On sections, `(b + D)^* x = b^* x + D x`. -/
+/-- On sections, $`(b + D)^* x = b^* x + D(x)`. -/
 theorem addDerivation_appLE {V : X.Opens} {U : T'.Opens} (e : U ≤ b ⁻¹ᵁ V)
     (e' : U ≤ addDerivation b hb D ⁻¹ᵁ V) (x : Γ(X, V)) :
     (addDerivation b hb D).appLE V U e' x =
@@ -297,7 +313,7 @@ theorem addDerivation_appLE {V : X.Opens} {U : T'.Opens} (e : U ≤ b ⁻¹ᵁ V
   rw [addDerivationApp_apply, map_add, ← h2, ← CommRingCat.comp_apply, ← Scheme.Hom.appLE]
   simp
 
-/-- `b + D` still lifts `a` along `i`. -/
+/-- $`b + D` still lifts {lean}`a` along {lean}`i`. -/
 theorem comp_addDerivation : i ≫ addDerivation b hb D = a := by
   subst hb
   refine Scheme.Hom.ext_of_appLE (by rw [Scheme.Hom.comp_base, Scheme.Hom.comp_base,
@@ -310,7 +326,7 @@ theorem comp_addDerivation : i ≫ addDerivation b hb D = a := by
     addDerivation_appLE b rfl D (preimage_addDerivation b rfl D V).le, map_add, hz, add_zero]
   exact Scheme.Hom.appLE_appLE_eq_app i b _ e x
 
-/-- `b + D` lies over the same morphism to `S` as `b`. -/
+/-- $`b + D` lies over the same morphism to {lean}`S` as {lean}`b`. -/
 theorem addDerivation_comp : addDerivation b hb D ≫ f = b ≫ f := by
   refine Scheme.Hom.ext_of_appLE (by rw [Scheme.Hom.comp_base, Scheme.Hom.comp_base,
     addDerivation_base]) fun W e x ↦ ?_
@@ -326,22 +342,23 @@ theorem addDerivation_comp : addDerivation b hb D ≫ f = b ≫ f := by
 end AddDerivation
 
 variable (i a f) in
-/-- The lifts of `a : T ⟶ X` along `i : T ⟶ T'` over `h : T' ⟶ S`: the morphisms `b : T' ⟶ X`
-with `i ≫ b = a` and `b ≫ f = h`. -/
+/-- The lifts of $`a : T \longrightarrow X` along $`i : T \longrightarrow T'` over
+$`h : T' \longrightarrow S`: the morphisms $`b : T' \longrightarrow X` with $`i \gg b = a` and
+$`b \gg f = h`. -/
 @[ext]
 structure ThickeningLift (h : T' ⟶ S) : Type u where
   /-- The lifted morphism. -/
   hom : T' ⟶ X
-  /-- The lift restricts to `a` along `i`. -/
+  /-- The lift restricts to {lean}`a` along {lean}`i`. -/
   comp_hom : i ≫ hom = a
-  /-- The lift lies over `h`. -/
+  /-- The lift lies over {lean}`h`. -/
   hom_comp : hom ≫ f = h
 
 namespace ThickeningLift
 
 variable {h : T' ⟶ S}
 
-/-- Any two lifts along a surjective `i` have the same underlying map. -/
+/-- Any two lifts along a surjective {lean}`i` have the same underlying map. -/
 theorem hom_base_eq [Surjective i] (b b' : ThickeningLift i a f h) :
     b.hom.base = b'.hom.base := by
   ext x
@@ -349,21 +366,21 @@ theorem hom_base_eq [Surjective i] (b b' : ThickeningLift i a f h) :
   have := congr(($(b.comp_hom.trans b'.comp_hom.symm)).base t)
   simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using this
 
-/-- Any two lifts along a surjective `i` have the same preimages of opens. -/
+/-- Any two lifts along a surjective {lean}`i` have the same preimages of opens. -/
 theorem le_preimage_hom [Surjective i] (c c' : ThickeningLift i a f h) {V : X.Opens}
     {U : T'.Opens} (e : U ≤ c.hom ⁻¹ᵁ V) : U ≤ c'.hom ⁻¹ᵁ V := fun x hx ↦ by
   rw [Scheme.Hom.mem_preimage, ← hom_base_eq c c']
   exact e hx
 
-/-- Restricting a lift to an open subset `U` of `T'`: a lift of `a` restricted to `i ⁻¹ᵁ U` along
-`i ∣_ U`, over `h` restricted to `U`. -/
+/-- Restricting a lift to an open subset {lean}`U` of {lean}`T'`: a lift of {lean}`a` restricted to
+{lean}`i ⁻¹ᵁ U` along {lean}`i ∣_ U`, over {lean}`h` restricted to {lean}`U`. -/
 def restrict (b : ThickeningLift i a f h) (U : T'.Opens) :
     ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h) where
   hom := U.ι ≫ b.hom
   comp_hom := by rw [morphismRestrict_ι_assoc, b.comp_hom]
   hom_comp := by rw [Category.assoc, b.hom_comp]
 
-/-- The restriction of a lift `b` to `U` is `U.ι ≫ b`. -/
+/-- The restriction of a lift {lean}`b` to {lean}`U` is {lean}`U.ι ≫ b.hom`. -/
 @[simp]
 theorem restrict_hom (b : ThickeningLift i a f h) (U : T'.Opens) :
     (b.restrict U).hom = U.ι ≫ b.hom := by
@@ -384,26 +401,26 @@ noncomputable instance instVAdd : VAdd (LiftDerivation i a f) (ThickeningLift i 
   vadd D b := ⟨addDerivation b.hom b.comp_hom D, comp_addDerivation b.hom b.comp_hom D,
     (addDerivation_comp b.hom b.comp_hom D).trans b.hom_comp⟩
 
-/-- The morphism underlying `D +ᵥ b` is `b + D`. -/
+/-- The morphism underlying {lean}`D +ᵥ b` is $`b + D`. -/
 @[simp]
 theorem hom_vadd (D : LiftDerivation i a f) (b : ThickeningLift i a f h) :
     (D +ᵥ b).hom = addDerivation b.hom b.comp_hom D :=
   rfl
 
-/-- The difference of two lifts on sections, `b^* x - b'^* x`. -/
+/-- The difference of two lifts on sections, $`b^* x - b'^* x`. -/
 private noncomputable def vsubData (b b' : ThickeningLift i a f h) : LiftDerivationData i a :=
   fun V U x ↦
     b.hom.appLE V U.val (le_preimage_of_preimage_le_of_comp_eq b.comp_hom U.property) x -
       b'.hom.appLE V U.val (le_preimage_of_preimage_le_of_comp_eq b'.comp_hom U.property) x
 
-/-- The value of `vsubData` on a section. -/
+/-- The value of {name}`vsubData` on a section. -/
 private theorem vsubData_apply (b b' : ThickeningLift i a f h) (V : X.Opens) (U) (x : Γ(X, V)) :
     vsubData b b' V U x =
       b.hom.appLE V U.val (le_preimage_of_preimage_le_of_comp_eq b.comp_hom U.property) x -
         b'.hom.appLE V U.val (le_preimage_of_preimage_le_of_comp_eq b'.comp_hom U.property) x := by
   rw [vsubData]
 
-/-- The difference of two lifts is a derivation into the ideal of `i`. -/
+/-- The difference of two lifts is a derivation into the ideal of {lean}`i`. -/
 private theorem isLiftDerivation_vsubData (b b' : ThickeningLift i a f h) :
     IsLiftDerivation i a f (vsubData b b') := by
   have hi : ∀ (c : ThickeningLift i a f h) {V U} (hU : i ⁻¹ᵁ U ≤ a ⁻¹ᵁ V) (x : Γ(X, V)),
@@ -442,12 +459,13 @@ private theorem isLiftDerivation_vsubData (b b' : ThickeningLift i a f h) :
       exact congr($(Scheme.Hom.congr_appLE _ c.hom_comp _ _ _ _) s)
     rw [vsubData_apply, hf, hf, sub_self]
 
-/-- The difference of two lifts is a derivation. Its body is not exposed: use `coe_vsub_apply`. -/
+/-- The difference of two lifts is a derivation. Its body is not exposed: use
+{forward}`coe_vsub_apply`. -/
 @[no_expose]
 noncomputable instance instVSub : VSub (LiftDerivation i a f) (ThickeningLift i a f h) where
   vsub b b' := ⟨vsubData b b', isLiftDerivation_vsubData b b'⟩
 
-/-- On sections, `(b -ᵥ b') x = b^* x - b'^* x`. -/
+/-- On sections, $`(b \mathbin{-_v} b')(x) = b^* x - b'^* x`. -/
 @[simp]
 theorem coe_vsub_apply (b b' : ThickeningLift i a f h) (V : X.Opens) (U) (x : Γ(X, V)) :
     (b -ᵥ b' : LiftDerivation i a f).val V U x =
@@ -455,15 +473,16 @@ theorem coe_vsub_apply (b b' : ThickeningLift i a f h) (V : X.Opens) (U) (x : Γ
         b'.hom.appLE V U.val (le_preimage_of_preimage_le_of_comp_eq b'.comp_hom U.property) x :=
   vsubData_apply b b' V U x
 
-/-- On sections, `(D +ᵥ b)^* x = b^* x + D x`. -/
+/-- On sections, $`(D \mathbin{+_v} b)^* x = b^* x + D(x)`. -/
 theorem hom_vadd_appLE (D : LiftDerivation i a f) (b : ThickeningLift i a f h) {V : X.Opens}
     {U : T'.Opens} (e : U ≤ b.hom ⁻¹ᵁ V) (e' : U ≤ (D +ᵥ b).hom ⁻¹ᵁ V) (x : Γ(X, V)) :
     (D +ᵥ b).hom.appLE V U e' x = b.hom.appLE V U e x +
       D.val V ⟨U, (i.preimage_mono e).trans (preimage_preimage_le_of_comp_eq b.comp_hom V)⟩ x :=
   addDerivation_appLE b.hom b.comp_hom D e e' x
 
-/-- **The lifts form a torsor.** When `a` has a lift along a first-order thickening `i` over
-`h`, the lifts form a torsor under the derivations of `𝒪_X` over `𝒪_S` into the ideal of `i`. -/
+/-- *The lifts form a torsor.* When {lean}`a` has a lift along a first-order thickening {lean}`i`
+over {lean}`h`, the lifts form a torsor under the derivations of $`\mathcal{O}_X` over
+$`\mathcal{O}_S` into the ideal of {lean}`i`. -/
 noncomputable instance instAddTorsor [Nonempty (ThickeningLift i a f h)] :
     AddTorsor (LiftDerivation i a f) (ThickeningLift i a f h) where
   zero_vadd b := ThickeningLift.ext <| Scheme.Hom.ext_of_appLE_eq_appLE (hom_base_eq _ _)
@@ -546,10 +565,11 @@ theorem exists_thickeningLift_restrict_of_formallySmooth_appLE [IsClosedImmersio
   · rw [Category.assoc, ← f.resLE_comp_ι hVW, ← Category.assoc, hl₂]
     exact IsOpenImmersion.lift_fac _ _ _
 
-/-- **Local existence of lifts.** For `f` smooth, `i : T ⟶ T'` a nilpotent closed immersion and
-`a : T ⟶ X` lying over `h : T' ⟶ S`, every point of `T'` has an open neighbourhood `U` over which
-`a` lifts: there is a lift of `a` restricted to `i ⁻¹ᵁ U` along `i ∣_ U`, over `h` restricted
-to `U`. -/
+/-- *Local existence of lifts.* For {lean}`f` smooth, $`i : T \longrightarrow T'` a nilpotent closed
+immersion and $`a : T \longrightarrow X` lying over $`h : T' \longrightarrow S`, every point of
+{lean}`T'` has an open neighbourhood $`U` over which {lean}`a` lifts: there is a lift of {lean}`a`
+restricted to {forward_lean}`i ⁻¹ᵁ U` along {forward_lean}`i ∣_ U`, over {lean}`h` restricted to
+$`U`. -/
 theorem exists_thickeningLift_restrict [Smooth f] [IsClosedImmersion i]
     (hi : IsNilpotent i.ker) (h : T' ⟶ S)
     (ha : a ≫ f = i ≫ h) (x : T') :
@@ -559,7 +579,7 @@ theorem exists_thickeningLift_restrict [Smooth f] [IsClosedImmersion i]
 
 namespace ThickeningLift
 
-/-- A lift over `S` is a point over the thickened test scheme with prescribed restriction. -/
+/-- A lift over {lean}`S` is a point over the thickened test scheme with prescribed restriction. -/
 def equivOverHom {T T' S : Scheme.{u}} (i : T ⟶ T') (h : T' ⟶ S) {X : Over S}
     (a : Over.mk (i ≫ h) ⟶ X) : ThickeningLift i a.left X.hom h ≃
       {x : Over.mk h ⟶ X // (Over.homMk i : Over.mk (i ≫ h) ⟶ Over.mk h) ≫ x = a} where

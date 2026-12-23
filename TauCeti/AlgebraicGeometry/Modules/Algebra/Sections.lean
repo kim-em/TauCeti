@@ -8,40 +8,46 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 public import TauCeti.CategoryTheory.Monoidal.Internal.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of algebras of modules on schemes
 
-A monoid object `A` in `X.Modules` (a not necessarily commutative `𝒪ₓ`-algebra) has a
-`Γ(X, U)`-algebra of sections on each open `U`. Restriction is a ring homomorphism, so the sections
-form a sheaf of rings `CategoryTheory.Mon.sectionsPresheaf`. A morphism of monoid objects is a
-`Γ(X, U)`-algebra homomorphism on sections over every open `U`, compatible with restriction, hence
-a morphism of these sheaves of rings; morphisms are determined by these algebra homomorphisms.
+A monoid object $`A` in {name}`AlgebraicGeometry.Scheme.Modules` of $`X` (a not necessarily
+commutative $`\mathcal{O}_x`-algebra) has a $`\Gamma(X, U)`-algebra of sections on each open $`U`.
+Restriction is a ring homomorphism, so the sections form a sheaf of rings
+{forward}`CategoryTheory.Mon.sectionsPresheaf`. A morphism of monoid objects is a
+$`\Gamma(X, U)`-algebra homomorphism on sections over every open $`U`, compatible with restriction,
+hence a morphism of these sheaves of rings; morphisms are determined by these algebra homomorphisms.
 
 For a commutative monoid object the sections form a commutative ring. Restriction then gives a
-presheaf of commutative rings under the structure presheaf of `X`, and this presheaf is a sheaf.
+presheaf of commutative rings under the structure presheaf of $`X`, and this presheaf is a sheaf.
 The commutative restriction maps, algebra homomorphisms and isomorphisms on sections
-(`CategoryTheory.CommMon.sectionsAlgHom`, `CategoryTheory.CommMon.sectionsAlgEquiv`) are those of
-the underlying monoid objects. A morphism of commutative algebras induces a morphism of section
-presheaves under the structure presheaf (`CategoryTheory.CommMon.sectionsPresheafMap`).
-`AlgebraicGeometry.Scheme.sectionsSheafFunctor` packages these maps in the category under the
-structure sheaf using `Functor.toUnder`. The affine extensionality lemmas use
-`TopCat.Sheaf.hom_ext` and the basis of affine opens.
+({forward}`CategoryTheory.CommMon.sectionsAlgHom`,
+{forward}`CategoryTheory.CommMon.sectionsAlgEquiv`) are those of the underlying monoid objects. A
+morphism of commutative algebras induces a morphism of section presheaves under the structure
+presheaf ({forward}`CategoryTheory.CommMon.sectionsPresheafMap`).
+{forward}`AlgebraicGeometry.Scheme.sectionsSheafFunctor` packages these maps in the category under
+the structure sheaf using {name (full := CategoryTheory.Functor.toUnder)}`Functor.toUnder`. The
+affine extensionality lemmas use {name}`TopCat.Sheaf.hom_ext` and the basis of affine opens.
 
 Conversely, a morphism of presheaves of section rings compatible with the structure maps is a
-morphism of commutative `𝒪ₓ`-algebras (`CategoryTheory.CommMon.homOfSectionsPresheaf`). This
-lets algebra morphisms and isomorphisms be constructed sectionwise, for instance by extending
-ring maps given on affine opens.
+morphism of commutative $`\mathcal{O}_x`-algebras
+({forward}`CategoryTheory.CommMon.homOfSectionsPresheaf`). This lets algebra morphisms and
+isomorphisms be constructed sectionwise, for instance by extending ring maps given on affine opens.
 
-The unit of a commutative `𝒪ₓ`-algebra sends a regular function to its image under the structure
-map (`CategoryTheory.CommMon.one_app_eq_algebraMap`), so when the unit is an isomorphism the
-structure maps on sections are bijective
-(`CategoryTheory.CommMon.bijective_algebraMap_of_isIso_one`).
+The unit of a commutative $`\mathcal{O}_x`-algebra sends a regular function to its image under the
+structure map ({forward}`CategoryTheory.CommMon.one_app_eq_algebraMap`), so when the unit is an
+isomorphism the structure maps on sections are bijective
+({forward}`CategoryTheory.CommMon.bijective_algebraMap_of_isIso_one`).
 
-These constructions use Mathlib's `Functor.mapMon` and `Functor.mapCommMon` and the equivalence
-between monoid objects in modules and algebras, applied to the lax braided sections functor. The
-restriction map `CategoryTheory.CommMon.restrictSections` of a commutative monoid object is that
-of its underlying monoid object.
+These constructions use Mathlib's {name (full := CategoryTheory.Functor.mapMon)}`Functor.mapMon` and
+{name (full := CategoryTheory.Functor.mapCommMon)}`Functor.mapCommMon` and the equivalence between
+monoid objects in modules and algebras, applied to the lax braided sections functor. The restriction
+map {forward}`CategoryTheory.CommMon.restrictSections` of a commutative monoid object is that of its
+underlying monoid object.
 -/
 
 public section
@@ -58,39 +64,40 @@ section Mon
 
 variable {X : Scheme.{u}} (A : Mon X.Modules)
 
-/-- The sections over `U` of an `𝒪ₓ`-algebra, as a monoid object in `Γ(X, U)`-modules: the image
-of `A` under the lax monoidal sections functor. -/
+/-- The sections over {lean}`U` of an $`\mathcal{O}_x`-algebra, as a monoid object in
+$`\Gamma(X, U)`-modules: the image of {lean}`A` under the lax monoidal sections functor. -/
 abbrev _root_.CategoryTheory.Mon.sectionsMon (U : X.Opens) : Mon (ModuleCat.{u} Γ(X, U)) :=
   (Scheme.Modules.sectionsFunctor U).mapMon.obj A
 
-/-- The sections of an `𝒪ₓ`-algebra over an open form a ring. Its multiplication is the monoid
-multiplication of `A` applied to the image of `x ⊗ₜ y` in the sections of the tensor product
-(`CategoryTheory.Mon.sections_mul_def`). -/
+/-- The sections of an $`\mathcal{O}_x`-algebra over an open form a ring. Its multiplication is the
+monoid multiplication of {lean}`A` applied to the image of $`x \otimes y` in the sections of the
+tensor product ({forward}`CategoryTheory.Mon.sections_mul_def`). -/
 instance _root_.CategoryTheory.Mon.ringSections (U : X.Opens) : Ring Γ(A.X, U) :=
   ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toRing (A.sectionsMon U).X
 
-/-- The sections of an `𝒪ₓ`-algebra over an open `U` form a `Γ(X, U)`-algebra, whose scalar
-multiplication is that of the sections of the underlying `𝒪ₓ`-module. -/
+/-- The sections of an $`\mathcal{O}_x`-algebra over an open {lean}`U` form a
+$`\Gamma(X, U)`-algebra, whose scalar multiplication is that of the sections of the underlying
+$`\mathcal{O}_x`-module. -/
 instance _root_.CategoryTheory.Mon.algebraSections (U : X.Opens) :
     Algebra Γ(X, U) Γ(A.X, U) :=
   ModuleCat.MonModuleEquivalenceAlgebra.Algebra_of_Mon_ (A.sectionsMon U).X
 
-/-- The product of two sections of an `𝒪ₓ`-algebra is the multiplication of `A` applied to the
-image of their tensor product under the tensor map of the sections functor. -/
+/-- The product of two sections of an $`\mathcal{O}_x`-algebra is the multiplication of {lean}`A`
+applied to the image of their tensor product under the tensor map of the sections functor. -/
 lemma _root_.CategoryTheory.Mon.sections_mul_def (U : X.Opens) (x y : Γ(A.X, U)) :
     x * y = (MonObj.mul (X := A.X)).app U
       (Functor.LaxMonoidal.μ (Scheme.Modules.sectionsFunctor U) A.X A.X (x ⊗ₜ y)) :=
   (rfl)
 
-/-- The structure map `Γ(X, U) → Γ(A.X, U)` of an `𝒪ₓ`-algebra is the unit of `A` on sections
-over `U`. -/
+/-- The structure map {lean}`Γ(X, U) → Γ(A.X, U)` of an $`\mathcal{O}_x`-algebra is the unit of
+{lean}`A` on sections over {lean}`U`. -/
 lemma _root_.CategoryTheory.Mon.sections_algebraMap_def (U : X.Opens) (r : Γ(X, U)) :
     algebraMap Γ(X, U) Γ(A.X, U) r = (MonObj.one (X := A.X)).app U
       (Functor.LaxMonoidal.ε (Scheme.Modules.sectionsFunctor U) r) :=
   (rfl)
 
-/-- Restricting the image of a regular function under the structure map of an `𝒪ₓ`-algebra is
-the image of its restriction. -/
+/-- Restricting the image of a regular function under the structure map of an
+$`\mathcal{O}_x`-algebra is the image of its restriction. -/
 @[simp]
 lemma _root_.CategoryTheory.Mon.presheaf_map_algebraMap {U V : X.Opens} (i : V ⟶ U)
     (r : Γ(X, U)) :
@@ -105,8 +112,8 @@ lemma _root_.CategoryTheory.Mon.presheaf_map_algebraMap {U V : X.Opens} (i : V �
   have h₂ := PresheafOfModules.naturality_apply (Functor.LaxMonoidal.ε F) i.op r
   exact h₁.symm.trans (congrArg _ h₂.symm)
 
-/-- Restriction of sections of an `𝒪ₓ`-algebra along an inclusion of opens `V ≤ U`, as a ring
-homomorphism. -/
+/-- Restriction of sections of an $`\mathcal{O}_x`-algebra along an inclusion of opens $`V \le U`,
+as a ring homomorphism. -/
 def _root_.CategoryTheory.Mon.restrictSections {U V : X.Opens} (i : V ⟶ U) :
     Γ(A.X, U) →+* Γ(A.X, V) where
   toFun := A.X.presheaf.map i.op
@@ -143,8 +150,8 @@ lemma _root_.CategoryTheory.Mon.restrictSections_algebraMap {U V : X.Opens} (i :
       algebraMap Γ(X, V) Γ(A.X, V) (X.presheaf.map i.op r) :=
   A.presheaf_map_algebraMap i r
 
-/-- The presheaf of rings of sections of an `𝒪ₓ`-algebra, with restriction maps
-`CategoryTheory.Mon.restrictSections`. -/
+/-- The presheaf of rings of sections of an $`\mathcal{O}_x`-algebra, with restriction maps
+{name}`CategoryTheory.Mon.restrictSections`. -/
 @[expose]
 def _root_.CategoryTheory.Mon.sectionsPresheaf : X.Opensᵒᵖ ⥤ RingCat.{u} where
   obj U := RingCat.of Γ(A.X, U.unop)
@@ -166,8 +173,8 @@ lemma _root_.CategoryTheory.Mon.sectionsPresheaf_map {U V : X.Opensᵒᵖ} (i : 
     A.sectionsPresheaf.map i = RingCat.ofHom (A.restrictSections i.unop) :=
   (rfl)
 
-/-- The presheaf of section rings of an `𝒪ₓ`-algebra is a sheaf: its underlying presheaf of sets
-is that of the sheaf of modules `A.X`. -/
+/-- The presheaf of section rings of an $`\mathcal{O}_x`-algebra is a sheaf: its underlying presheaf
+of sets is that of the sheaf of modules {lean}`A.X`. -/
 lemma _root_.CategoryTheory.Mon.isSheaf_sectionsPresheaf :
     TopCat.Presheaf.IsSheaf (X := X) A.sectionsPresheaf := by
   rw [TopCat.Presheaf.isSheaf_iff_isSheaf_comp (forget RingCat)]
@@ -183,8 +190,8 @@ lemma _root_.CategoryTheory.Mon.isSheaf_sectionsPresheaf :
 
 variable {A} {B C : Mon X.Modules}
 
-/-- The algebra map on sections induced by a morphism of `𝒪ₓ`-algebras. It sends each section to
-its image under the morphism and preserves the structure map from `Γ(X, U)`. -/
+/-- The algebra map on sections induced by a morphism of $`\mathcal{O}_x`-algebras. It sends each
+section to its image under the morphism and preserves the structure map from $`\Gamma(X, U)`. -/
 def _root_.CategoryTheory.Mon.sectionsAlgHom (f : A ⟶ B) (U : X.Opens) :
     Γ(A.X, U) →ₐ[Γ(X, U)] Γ(B.X, U) :=
   (ModuleCat.MonModuleEquivalenceAlgebra.functor.map
@@ -195,15 +202,16 @@ lemma _root_.CategoryTheory.Mon.sectionsAlgHom_apply (f : A ⟶ B) (U : X.Opens)
     Mon.sectionsAlgHom f U x = f.hom.app U x :=
   (rfl)
 
-/-- The algebra map on sections induced by a morphism of `𝒪ₓ`-algebras commutes with restriction
-of sections. -/
+/-- The algebra map on sections induced by a morphism of $`\mathcal{O}_x`-algebras commutes with
+restriction of sections. -/
 lemma _root_.CategoryTheory.Mon.sectionsAlgHom_restrictSections (f : A ⟶ B) {U V : X.Opens}
     (i : V ⟶ U) (x : Γ(A.X, U)) :
     Mon.sectionsAlgHom f V (A.restrictSections i x) =
       B.restrictSections i (Mon.sectionsAlgHom f U x) :=
   PresheafOfModules.naturality_apply f.hom.val i.op x
 
-/-- A morphism of `𝒪ₓ`-algebras is determined by the algebra maps it induces on sections. -/
+/-- A morphism of $`\mathcal{O}_x`-algebras is determined by the algebra maps it induces on
+sections. -/
 lemma _root_.CategoryTheory.Mon.hom_ext_of_sectionsAlgHom {f g : A ⟶ B}
     (h : ∀ U, Mon.sectionsAlgHom f U = Mon.sectionsAlgHom g U) : f = g :=
   Mon.Hom.ext (Scheme.Modules.hom_ext _ _ fun U ↦ ConcreteCategory.hom_ext _ _ fun x ↦
@@ -219,8 +227,8 @@ lemma _root_.CategoryTheory.Mon.sectionsAlgHom_comp (f : A ⟶ B) (g : B ⟶ C) 
     Mon.sectionsAlgHom (f ≫ g) U = (Mon.sectionsAlgHom g U).comp (Mon.sectionsAlgHom f U) :=
   (rfl)
 
-/-- A morphism of `𝒪ₓ`-algebras induces a morphism of their presheaves of section rings, given on
-each open by `CategoryTheory.Mon.sectionsAlgHom`. -/
+/-- A morphism of $`\mathcal{O}_x`-algebras induces a morphism of their presheaves of section rings,
+given on each open by {name}`CategoryTheory.Mon.sectionsAlgHom`. -/
 def _root_.CategoryTheory.Mon.sectionsPresheafMap (f : A ⟶ B) :
     A.sectionsPresheaf ⟶ B.sectionsPresheaf where
   app U := RingCat.ofHom (Mon.sectionsAlgHom f U.unop).toRingHom
@@ -243,8 +251,8 @@ lemma _root_.CategoryTheory.Mon.sectionsPresheafMap_comp (f : A ⟶ B) (g : B �
     Mon.sectionsPresheafMap (f ≫ g) = Mon.sectionsPresheafMap f ≫ Mon.sectionsPresheafMap g :=
   (rfl)
 
-/-- The `Γ(X, U)`-algebra isomorphism of sections over `U` induced by an isomorphism of
-`𝒪ₓ`-algebras. -/
+/-- The $`\Gamma(X, U)`-algebra isomorphism of sections over {lean}`U` induced by an isomorphism of
+$`\mathcal{O}_x`-algebras. -/
 def _root_.CategoryTheory.Mon.sectionsAlgEquiv (e : A ≅ B) (U : X.Opens) :
     Γ(A.X, U) ≃ₐ[Γ(X, U)] Γ(B.X, U) :=
   AlgEquiv.ofAlgHom (Mon.sectionsAlgHom e.hom U) (Mon.sectionsAlgHom e.inv U)
@@ -267,40 +275,41 @@ end Mon
 
 variable {X : Scheme.{u}} (A : CommMon X.Modules)
 
-/-- The sections over `U` of a commutative `𝒪ₓ`-algebra, as a commutative monoid object in
-`Γ(X, U)`-modules: the image of `A` under the lax braided sections functor. -/
+/-- The sections over {lean}`U` of a commutative $`\mathcal{O}_x`-algebra, as a commutative monoid
+object in $`\Gamma(X, U)`-modules: the image of {lean}`A` under the lax braided sections functor. -/
 abbrev _root_.CategoryTheory.CommMon.sectionsCommMon (U : X.Opens) :
     CommMon (ModuleCat.{u} Γ(X, U)) :=
   (Scheme.Modules.sectionsFunctor U).mapCommMon.obj A
 
-/-- The sections of a commutative `𝒪ₓ`-algebra over an open form a commutative ring. Its
-multiplication is the monoid multiplication of `A` applied to the image of `x ⊗ₜ y` in the sections
-of the tensor product (`CategoryTheory.CommMon.sections_mul_def`). -/
+/-- The sections of a commutative $`\mathcal{O}_x`-algebra over an open form a commutative ring. Its
+multiplication is the monoid multiplication of {lean}`A` applied to the image of $`x \otimes y` in
+the sections of the tensor product ({forward}`CategoryTheory.CommMon.sections_mul_def`). -/
 instance _root_.CategoryTheory.CommMon.commRingSections (U : X.Opens) : CommRing Γ(A.X, U) :=
   ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toCommRing (A.sectionsCommMon U).X
 
-/-- The sections of a commutative `𝒪ₓ`-algebra over an open `U` form a `Γ(X, U)`-algebra: that of
-the underlying monoid object. -/
+/-- The sections of a commutative $`\mathcal{O}_x`-algebra over an open {lean}`U` form a
+$`\Gamma(X, U)`-algebra: that of the underlying monoid object. -/
 instance _root_.CategoryTheory.CommMon.algebraSections (U : X.Opens) :
     Algebra Γ(X, U) Γ(A.X, U) :=
   A.toMon.algebraSections U
 
-/-- The product of two sections of a commutative `𝒪ₓ`-algebra is the multiplication of `A`
-applied to the image of their tensor product under the tensor map of the sections functor. -/
+/-- The product of two sections of a commutative $`\mathcal{O}_x`-algebra is the multiplication of
+{lean}`A` applied to the image of their tensor product under the tensor map of the sections functor.
+-/
 lemma _root_.CategoryTheory.CommMon.sections_mul_def (U : X.Opens) (x y : Γ(A.X, U)) :
     x * y = (MonObj.mul (X := A.X)).app U
       (Functor.LaxMonoidal.μ (Scheme.Modules.sectionsFunctor U) A.X A.X (x ⊗ₜ y)) :=
   A.toMon.sections_mul_def U x y
 
-/-- The structure map `Γ(X, U) → Γ(A.X, U)` of a commutative `𝒪ₓ`-algebra is the unit of `A` on
-sections over `U`. -/
+/-- The structure map {lean}`Γ(X, U) → Γ(A.X, U)` of a commutative $`\mathcal{O}_x`-algebra is the
+unit of {lean}`A` on sections over {lean}`U`. -/
 lemma _root_.CategoryTheory.CommMon.sections_algebraMap_def (U : X.Opens) (r : Γ(X, U)) :
     algebraMap Γ(X, U) Γ(A.X, U) r = (MonObj.one (X := A.X)).app U
       (Functor.LaxMonoidal.ε (Scheme.Modules.sectionsFunctor U) r) :=
   A.toMon.sections_algebraMap_def U r
 
-/-- Restriction of sections of a commutative `𝒪ₓ`-algebra along an inclusion of opens `V ≤ U`,
-as a ring homomorphism: that of the underlying monoid object. -/
+/-- Restriction of sections of a commutative $`\mathcal{O}_x`-algebra along an inclusion of opens
+$`V \le U`, as a ring homomorphism: that of the underlying monoid object. -/
 def _root_.CategoryTheory.CommMon.restrictSections {U V : X.Opens} (i : V ⟶ U) :
     Γ(A.X, U) →+* Γ(A.X, V) :=
   A.toMon.restrictSections i
@@ -311,7 +320,7 @@ lemma _root_.CategoryTheory.CommMon.restrictSections_apply {U V : X.Opens} (i : 
     A.restrictSections i x = A.X.presheaf.map i.op x :=
   (rfl)
 
-/-- The presheaf of commutative rings of sections of a commutative `𝒪ₓ`-algebra. -/
+/-- The presheaf of commutative rings of sections of a commutative $`\mathcal{O}_x`-algebra. -/
 @[expose]
 def _root_.CategoryTheory.CommMon.sectionsPresheaf : X.Opensᵒᵖ ⥤ CommRingCat.{u} where
   obj U := CommRingCat.of Γ(A.X, U.unop)
@@ -333,8 +342,8 @@ lemma _root_.CategoryTheory.CommMon.sectionsPresheaf_map {U V : X.Opensᵒᵖ} (
     A.sectionsPresheaf.map i = CommRingCat.ofHom (A.restrictSections i.unop) :=
   (rfl)
 
-/-- The structure morphism from the structure presheaf of `X` to the presheaf of sections of a
-commutative `𝒪ₓ`-algebra, given on each open by the algebra map. -/
+/-- The structure morphism from the structure presheaf of {lean}`X` to the presheaf of sections of a
+commutative $`\mathcal{O}_x`-algebra, given on each open by the algebra map. -/
 def _root_.CategoryTheory.CommMon.toSectionsPresheaf : X.presheaf ⟶ A.sectionsPresheaf where
   app U := CommRingCat.ofHom (algebraMap Γ(X, U.unop) Γ(A.X, U.unop))
   naturality {U V} i := by
@@ -355,8 +364,8 @@ lemma _root_.CategoryTheory.CommMon.restrictSections_algebraMap {U V : X.Opens} 
       algebraMap Γ(X, V) Γ(A.X, V) (X.presheaf.map i.op r) :=
   A.toMon.restrictSections_algebraMap i r
 
-/-- The algebra map on sections induced by a morphism of commutative `𝒪ₓ`-algebras: that of the
-underlying morphism of monoid objects. -/
+/-- The algebra map on sections induced by a morphism of commutative $`\mathcal{O}_x`-algebras: that
+of the underlying morphism of monoid objects. -/
 def _root_.CategoryTheory.CommMon.sectionsAlgHom {A B : CommMon X.Modules}
     (f : A ⟶ B) (U : X.Opens) : Γ(A.X, U) →ₐ[Γ(X, U)] Γ(B.X, U) :=
   Mon.sectionsAlgHom f.hom U
@@ -367,8 +376,8 @@ lemma _root_.CategoryTheory.CommMon.sectionsAlgHom_apply {A B : CommMon X.Module
     CommMon.sectionsAlgHom f U x = f.hom.hom.app U x :=
   Mon.sectionsAlgHom_apply f.hom U x
 
-/-- The algebra map on sections induced by a morphism of commutative `𝒪ₓ`-algebras commutes with
-restriction of sections. -/
+/-- The algebra map on sections induced by a morphism of commutative $`\mathcal{O}_x`-algebras
+commutes with restriction of sections. -/
 lemma _root_.CategoryTheory.CommMon.sectionsAlgHom_restrictSections {A B : CommMon X.Modules}
     (f : A ⟶ B) {U V : X.Opens} (i : V ⟶ U) (x : Γ(A.X, U)) :
     CommMon.sectionsAlgHom f V (A.restrictSections i x) =
@@ -377,8 +386,8 @@ lemma _root_.CategoryTheory.CommMon.sectionsAlgHom_restrictSections {A B : CommM
   exact (congrArg (Mon.sectionsAlgHom f.hom V) (A.toMon.restrictSections_apply i x)).symm.trans
     ((Mon.sectionsAlgHom_restrictSections f.hom i x).trans (B.toMon.restrictSections_apply i _))
 
-/-- A morphism of commutative `𝒪ₓ`-algebras is determined by the algebra maps it induces on
-sections. -/
+/-- A morphism of commutative $`\mathcal{O}_x`-algebras is determined by the algebra maps it induces
+on sections. -/
 lemma _root_.CategoryTheory.CommMon.hom_ext_of_sectionsAlgHom {A B : CommMon X.Modules}
     {f g : A ⟶ B} (h : ∀ U, CommMon.sectionsAlgHom f U = CommMon.sectionsAlgHom g U) : f = g :=
   InducedCategory.hom_ext (Mon.hom_ext_of_sectionsAlgHom h)
@@ -442,8 +451,8 @@ lemma _root_.CategoryTheory.CommMon.toSectionsPresheaf_comp_sectionsPresheafMap
   -- The bundled section rings have the same ring instances as the algebra homomorphism on Γ.
   exact (CommMon.sectionsAlgHom f U).commutes r
 
-/-- The `Γ(X, U)`-algebra isomorphism of sections over `U` induced by an isomorphism of
-commutative `𝒪ₓ`-algebras: that of the underlying isomorphism of monoid objects. -/
+/-- The $`\Gamma(X, U)`-algebra isomorphism of sections over {lean}`U` induced by an isomorphism of
+commutative $`\mathcal{O}_x`-algebras: that of the underlying isomorphism of monoid objects. -/
 def _root_.CategoryTheory.CommMon.sectionsAlgEquiv {A B : CommMon X.Modules} (e : A ≅ B)
     (U : X.Opens) : Γ(A.X, U) ≃ₐ[Γ(X, U)] Γ(B.X, U) :=
   Mon.sectionsAlgEquiv ((CommMon.forget₂Mon X.Modules).mapIso e) U
@@ -460,8 +469,8 @@ lemma _root_.CategoryTheory.CommMon.sectionsAlgEquiv_symm_apply {A B : CommMon X
     (CommMon.sectionsAlgEquiv e U).symm x = CommMon.sectionsAlgHom e.inv U x :=
   Mon.sectionsAlgEquiv_symm_apply ((CommMon.forget₂Mon X.Modules).mapIso e) U x
 
-/-- The presheaf of section rings of a commutative `𝒪ₓ`-algebra is a sheaf: its underlying
-presheaf of sets is that of the underlying monoid object. -/
+/-- The presheaf of section rings of a commutative $`\mathcal{O}_x`-algebra is a sheaf: its
+underlying presheaf of sets is that of the underlying monoid object. -/
 lemma _root_.CategoryTheory.CommMon.isSheaf_sectionsPresheaf :
     TopCat.Presheaf.IsSheaf (X := X) A.sectionsPresheaf := by
   rw [TopCat.Presheaf.isSheaf_iff_isSheaf_comp (forget CommRingCat)]
@@ -512,8 +521,8 @@ lemma _root_.CategoryTheory.CommMon.sectionsSheafFunctor_map_right_hom
     (congrArg (· ≫ g) hA).trans (Category.id_comp g)
   exact hRight.trans hLeft.symm
 
-/-- Two morphisms into the presheaf of section rings of a commutative `𝒪ₓ`-algebra agree as soon
-as they agree on affine opens. -/
+/-- Two morphisms into the presheaf of section rings of a commutative $`\mathcal{O}_x`-algebra agree
+as soon as they agree on affine opens. -/
 lemma _root_.CategoryTheory.CommMon.sectionsPresheaf_hom_ext {F : X.Opensᵒᵖ ⥤ CommRingCat.{u}}
     {f g : F ⟶ A.sectionsPresheaf}
     (h : ∀ U : X.Opens, IsAffineOpen U → f.app (op U) = g.app (op U)) : f = g := by
@@ -523,8 +532,8 @@ lemma _root_.CategoryTheory.CommMon.sectionsPresheaf_hom_ext {F : X.Opensᵒᵖ 
   exact TopCat.Sheaf.hom_ext F ⟨A.sectionsPresheaf, A.isSheaf_sectionsPresheaf⟩ hB
     fun U ↦ h U.val U.property
 
-/-- A morphism of commutative `𝒪ₓ`-algebras is determined by the algebra maps it induces on
-sections over affine opens. -/
+/-- A morphism of commutative $`\mathcal{O}_x`-algebras is determined by the algebra maps it induces
+on sections over affine opens. -/
 lemma _root_.CategoryTheory.CommMon.hom_ext_of_isAffineOpen {A B : CommMon X.Modules}
     {f g : A ⟶ B}
     (h : ∀ U : X.Opens, IsAffineOpen U → CommMon.sectionsAlgHom f U = CommMon.sectionsAlgHom g U) :
@@ -540,16 +549,17 @@ lemma _root_.CategoryTheory.CommMon.hom_ext_of_isAffineOpen {A B : CommMon X.Mod
 
 variable {A} {B : CommMon X.Modules}
 
-/-- The unit of a commutative `𝒪ₓ`-algebra sends a regular function to its image under the
-structure map. -/
+/-- The unit of a commutative $`\mathcal{O}_x`-algebra sends a regular function to its image under
+the structure map. -/
 lemma _root_.CategoryTheory.CommMon.one_app_eq_algebraMap (A : CommMon X.Modules) (U : X.Opens)
     (r : Γ(X, U)) :
     (MonObj.one (X := A.X)).app U r = algebraMap Γ(X, U) Γ(A.X, U) r := by
   rw [CommMon.sections_algebraMap_def, Scheme.Modules.sectionsFunctor_ε]
   rfl
 
-/-- If the unit `𝒪ₓ ⟶ A` is an isomorphism, the structure map `Γ(X, U) ⟶ Γ(A, U)` is bijective
-on every open `U`: it is the unit on sections over `U`. -/
+/-- If the unit $`\mathcal{O}_x \longrightarrow A` is an isomorphism, the structure map
+$`\Gamma(X, U) \longrightarrow \Gamma(A, U)` is bijective on every open {lean}`U`: it is the unit on
+sections over {lean}`U`. -/
 theorem _root_.CategoryTheory.CommMon.bijective_algebraMap_of_isIso_one (A : CommMon X.Modules)
     [IsIso (MonObj.one (X := A.X))] (U : X.Opens) :
     Function.Bijective (algebraMap Γ(X, U) Γ(A.X, U)) := by
@@ -557,14 +567,14 @@ theorem _root_.CategoryTheory.CommMon.bijective_algebraMap_of_isIso_one (A : Com
     from funext fun r ↦ (A.one_app_eq_algebraMap U r).symm]
   exact ConcreteCategory.bijective_of_isIso _
 
-/-- Scalar multiplication on sections of a commutative `𝒪ₓ`-algebra is multiplication by the
-image under the structure map. -/
+/-- Scalar multiplication on sections of a commutative $`\mathcal{O}_x`-algebra is multiplication by
+the image under the structure map. -/
 private lemma smul_eq_algebraMap_mul (A : CommMon X.Modules) (U : X.Opens) (r : Γ(X, U))
     (x : Γ(A.X, U)) : r • x = algebraMap Γ(X, U) Γ(A.X, U) r * x :=
   Algebra.smul_def r x
 
-/-- The module morphism underlying `CategoryTheory.CommMon.homOfSectionsPresheaf`: compatibility
-with the structure maps makes the ring maps on sections `Γ(X, U)`-linear. -/
+/-- The module morphism underlying {forward}`CategoryTheory.CommMon.homOfSectionsPresheaf`:
+compatibility with the structure maps makes the ring maps on sections $`\Gamma(X, U)`-linear. -/
 private def moduleHomOfSectionsPresheaf (φ : A.sectionsPresheaf ⟶ B.sectionsPresheaf)
     (h : A.toSectionsPresheaf ≫ φ = B.toSectionsPresheaf) : A.X ⟶ B.X :=
   ⟨PresheafOfModules.homMk
@@ -623,7 +633,7 @@ private lemma isMonHom_moduleHomOfSectionsPresheaf (φ : A.sectionsPresheaf ⟶ 
       (ModuleCat.MonoidalCategory.tensorHom_tmul (S.map m) (S.map m) x y)).symm.trans hnat)
 
 /-- A morphism of presheaves of section rings compatible with the structure maps from the
-structure presheaf is a morphism of commutative `𝒪ₓ`-algebras. -/
+structure presheaf is a morphism of commutative $`\mathcal{O}_x`-algebras. -/
 def _root_.CategoryTheory.CommMon.homOfSectionsPresheaf
     (φ : A.sectionsPresheaf ⟶ B.sectionsPresheaf)
     (h : A.toSectionsPresheaf ≫ φ = B.toSectionsPresheaf) : A ⟶ B :=
@@ -661,7 +671,7 @@ lemma _root_.CategoryTheory.CommMon.homOfSectionsPresheaf_sectionsPresheafMap
       (CommMon.homOfSectionsPresheaf_hom_hom_app_apply _ _ U x)
 
 /-- An isomorphism of presheaves of section rings compatible with the structure maps from the
-structure presheaf is an isomorphism of commutative `𝒪ₓ`-algebras. -/
+structure presheaf is an isomorphism of commutative $`\mathcal{O}_x`-algebras. -/
 def _root_.CategoryTheory.CommMon.isoOfSectionsPresheaf
     (e : A.sectionsPresheaf ≅ B.sectionsPresheaf)
     (h : A.toSectionsPresheaf ≫ e.hom = B.toSectionsPresheaf) : A ≅ B where

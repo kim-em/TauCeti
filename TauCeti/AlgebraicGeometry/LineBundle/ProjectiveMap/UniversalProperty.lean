@@ -28,15 +28,16 @@ back along $`f`
 ({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.comp_projectiveMap)}`comp_projectiveMap`).
 The projective map depends only on the line bundle with its sections up to isomorphism
 ({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.projectiveMap_eq_of_iso)}`projectiveMap_eq_of_iso`),
-so two points $`x` and $`y` have the same image if some isomorphism `x^* L ≅ y^* L` matches the
+so two points $`x` and $`y` have the same image if some isomorphism $`x^* L \cong y^* L` matches the
 pulled-back sections
 ({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.comp_projectiveMap_eq_of_iso)}`comp_projectiveMap_eq_of_iso`).
 
 The characterization of a morphism by such an isomorphism adapts
 [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean`. The uniqueness
-of the comparison generalizes `eq_pullbackTwistingSheafOneToProjectiveSpace_hom_iff` of
-`QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/TwistingSheaf.lean`.
+[QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean).
+The uniqueness of the comparison generalizes the source's lemma characterizing the comparison with
+the pulled-back twisting sheaf by its values on the pulled-back homogeneous coordinates, in
+[QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/TwistingSheaf.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/TwistingSheaf.lean).
 See [Stacks, Lemma 27.13.1](https://stacks.math.columbia.edu/tag/01NE).
 -/
 
@@ -118,8 +119,8 @@ theorem existsUnique_projectiveMap (c : R →+* Γ(X, ⊤))
   · rintro g' ⟨hg', e', hs', -⟩
     exact L.eq_projectiveMap_of_pullback s c g' hg' e' hs'
 
-/-- The projective map of the sections `s i` of {lean}`L` is the projective map of the sections
-`t i` of {lean}`N` if some isomorphism $`L \cong N` maps each `s i` to `t i`. -/
+/-- The projective map of the sections $`s(i)` of {lean}`L` is the projective map of the sections
+$`t(i)` of {lean}`N` if some isomorphism $`L \cong N` maps each $`s(i)` to $`t(i)`. -/
 theorem projectiveMap_eq_of_iso (c : R →+* Γ(X, ⊤))
     (hcover : ⨆ i, L.obj.nonvanishingLocus (s i) = ⊤) {N : InvertibleSheaf X}
     {t : I → Γ(N.obj, ⊤)} (hN : ⨆ i, N.obj.nonvanishingLocus (t i) = ⊤) (e : L.obj ≅ N.obj)
@@ -152,9 +153,9 @@ theorem comp_projectiveMap (c : R →+* Γ(X, ⊤))
     ← Spec.map_comp, ← CommRingCat.ofHom_hom f.appTop, ← CommRingCat.ofHom_comp]
 
 /-- Two points {lean}`x` and {lean}`y` of {lean}`X`, with the same composite with the coefficient
-map, have the same image under the projective map of the sections `s i` of {lean}`L` if some
-isomorphism `x^* L ≅ y^* L` maps the pull-back of each `s i` along {lean}`x` to its pull-back along
-{lean}`y`. -/
+map, have the same image under the projective map of the sections $`s(i)` of {lean}`L` if some
+isomorphism $`x^* L \cong y^* L` maps the pull-back of each $`s(i)` along {lean}`x` to its pull-back
+along {lean}`y`. -/
 theorem comp_projectiveMap_eq_of_iso (c : R →+* Γ(X, ⊤))
     (hcover : ⨆ i, L.obj.nonvanishingLocus (s i) = ⊤) {T : Scheme.{u}} {x y : T ⟶ X}
     (hxy : x.appTop.hom.comp c = y.appTop.hom.comp c)

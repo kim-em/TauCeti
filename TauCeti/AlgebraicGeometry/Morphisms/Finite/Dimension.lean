@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 
+set_option doc.verso true
+
 /-!
 # Finiteness of proper generalizing morphisms
 

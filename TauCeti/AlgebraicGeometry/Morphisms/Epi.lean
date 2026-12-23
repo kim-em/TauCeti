@@ -11,52 +11,59 @@ public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 import TauCeti.Geometry.RingedSpace.LocallyRingedSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms of schemes with injective stalk or section maps
 
-A surjective morphism of schemes `f : X ⟶ Y` whose stalk maps `𝒪_{Y, f x} → 𝒪_{X, x}` are all
-injective is an epimorphism in the category of schemes: two morphisms out of `Y` which agree after
-composing with `f` agree on points because `f` is surjective, and on stalks because the stalk maps
-of `f` are injective. This is the criterion behind Mathlib's
-`AlgebraicGeometry.Flat.epi_of_flat_of_surjective`, where faithful flatness of the stalk maps
-supplies their injectivity; here injectivity is assumed directly. It applies, for instance, to the
-quotient of an affine scheme by a finite group, whose stalk maps are injective but need not be flat.
+A surjective morphism of schemes $`f : X \longrightarrow Y` whose stalk maps
+$`\mathcal{O}_{Y, f x} \to \mathcal{O}_{X, x}` are all injective is an epimorphism in the category
+of schemes: two morphisms out of $`Y` which agree after composing with $`f` agree on points because
+$`f` is surjective, and on stalks because the stalk maps of $`f` are injective. This is the
+criterion behind Mathlib's {name}`AlgebraicGeometry.Flat.epi_of_flat_of_surjective`, where faithful
+flatness of the stalk maps supplies their injectivity; here injectivity is assumed directly. It
+applies, for instance, to the quotient of an affine scheme by a finite group, whose stalk maps are
+injective but need not be flat.
 
-The same argument works with the maps on sections `Γ(Y, U) → Γ(X, f⁻¹ U)` in place of the stalk
-maps. Their injectivity holds when `𝒪_Y → f_* 𝒪_X` is an isomorphism, a condition on sections
-rather than on stalks, which is how contraction morphisms of curves are controlled. This version
-uses nothing about schemes and is deduced from its locally-ringed-space form
-`AlgebraicGeometry.LocallyRingedSpace.epi_of_base_surjective_of_c_app_mono`.
+The same argument works with the maps on sections $`\Gamma(Y, U) \to \Gamma(X, f^{-1} U)` in place
+of the stalk maps. Their injectivity holds when $`\mathcal{O}_Y \to f_* \mathcal{O}_X` is an
+isomorphism, a condition on sections rather than on stalks, which is how contraction morphisms of
+curves are controlled. This version uses nothing about schemes and is deduced from its
+locally-ringed-space form
+{name}`AlgebraicGeometry.LocallyRingedSpace.epi_of_base_surjective_of_c_app_mono`.
 
-Both hypotheses survive base change along an open immersion `U ⟶ Y`: surjectivity is stable under
-base change, and the stalk maps of `X ×_Y U ⟶ U` are those of `f`, up to the stalk isomorphisms of
-the two open immersions `X ×_Y U ⟶ X` and `U ⟶ Y`. So such an `f` remains an epimorphism over
-every open subscheme of `Y`, which is what gluing arguments over an open cover of `Y` need: a
-morphism out of `X` which factors locally over an open cover of `Y` then factors through `f`.
-This gluing step follows the proof of Mathlib's
-`AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine`.
+Both hypotheses survive base change along an open immersion $`U \longrightarrow Y`: surjectivity is
+stable under base change, and the stalk maps of $`X \times_Y U \longrightarrow U` are those of $`f`,
+up to the stalk isomorphisms of the two open immersions $`X \times_Y U \longrightarrow X` and
+$`U \longrightarrow Y`. So such an $`f` remains an epimorphism over every open subscheme of $`Y`,
+which is what gluing arguments over an open cover of $`Y` need: a morphism out of $`X` which factors
+locally over an open cover of $`Y` then factors through $`f`. This gluing step follows the proof of
+Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.EffectiveEpi")}`AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine`.
 
 The flat criterion itself applies to every morphism from the spectrum of a nonzero ring to the
 spectrum of a field, which is flat and surjective, so it is an epimorphism of schemes
-(`AlgebraicGeometry.Scheme.Hom.epi_of_codomain_Spec_field`). In particular this covers the
+({forward}`AlgebraicGeometry.Scheme.Hom.epi_of_codomain_Spec_field`). In particular this covers the
 spectrum of a homomorphism of fields.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.epi_of_surjective_of_stalkMap_injective`: a surjective morphism
-  with injective stalk maps is an epimorphism.
-* `AlgebraicGeometry.Scheme.Hom.epi_of_surjective_of_app_injective`: a surjective morphism which
-  is injective on sections over every open is an epimorphism.
-* `AlgebraicGeometry.Scheme.Hom.stalkMap_pullback_snd_injective`: the stalk maps of a base change
-  along an open immersion are injective when those of `f` are.
-* `AlgebraicGeometry.Scheme.Hom.epi_pullback_snd_of_isOpenImmersion`: the base change of such an
-  `f` along an open immersion is again an epimorphism.
-* `AlgebraicGeometry.Scheme.Hom.exists_comp_eq_of_openCover`: if every base change of `π` along an
-  open immersion is an epimorphism, local factorizations through `π` over an open cover glue.
-* `AlgebraicGeometry.Scheme.Hom.epi_of_codomain_Spec_field`: every morphism from the spectrum of
-  a nonzero ring to the spectrum of a field, for instance the spectrum of a homomorphism of fields,
-  is an epimorphism of schemes.
+* {forward}`AlgebraicGeometry.Scheme.Hom.epi_of_surjective_of_stalkMap_injective`: a surjective
+  morphism with injective stalk maps is an epimorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.epi_of_surjective_of_app_injective`: a surjective morphism
+  which is injective on sections over every open is an epimorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.stalkMap_pullback_snd_injective`: the stalk maps of a base
+  change along an open immersion are injective when those of $`f` are.
+* {forward}`AlgebraicGeometry.Scheme.Hom.epi_pullback_snd_of_isOpenImmersion`: the base change of
+  such an $`f` along an open immersion is again an epimorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_of_openCover`: if every base change of
+  $`\pi` along an open immersion is an epimorphism, local factorizations through $`\pi` over an open
+  cover glue.
+* {forward}`AlgebraicGeometry.Scheme.Hom.epi_of_codomain_Spec_field`: every morphism from the
+  spectrum of a nonzero ring to the spectrum of a field, for instance the spectrum of a homomorphism
+  of fields, is an epimorphism of schemes.
 
 ## References
 
@@ -73,7 +80,7 @@ universe u
 
 variable {X Y Z : Scheme.{u}}
 
-/-- **A surjective morphism of schemes with injective stalk maps is an epimorphism.** -/
+/-- *A surjective morphism of schemes with injective stalk maps is an epimorphism.* -/
 theorem epi_of_surjective_of_stalkMap_injective (f : X ⟶ Y) [Surjective f]
     (h : ∀ x, Function.Injective (f.stalkMap x)) : Epi f := by
   apply Functor.epi_of_epi_map Scheme.forgetToLocallyRingedSpace
@@ -81,19 +88,21 @@ theorem epi_of_surjective_of_stalkMap_injective (f : X ⟶ Y) [Surjective f]
   refine SheafedSpace.epi_of_base_surjective_of_stalk_mono _ ‹Surjective f›.surj fun x ↦ ?_
   exact ConcreteCategory.mono_of_injective _ (h x)
 
-/-- **A surjective morphism of schemes injective on sections is an epimorphism.** If
-`f : X ⟶ Y` is surjective and every `Γ(Y, U) ⟶ Γ(X, f⁻¹ U)` is injective, as when
-`𝒪_Y ⟶ f_* 𝒪_X` is an isomorphism, then two morphisms out of `Y` which agree after composing
-with `f` agree on points because `f` is surjective, and on sections because `f` is injective on
-sections. -/
+/-- *A surjective morphism of schemes injective on sections is an epimorphism.* If
+$`f : X \longrightarrow Y` is surjective and every
+$`\Gamma(Y, U) \longrightarrow \Gamma(X, f^{-1} U)` is injective, as when
+$`\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X` is an isomorphism, then two morphisms out of
+{lean}`Y` which agree after composing with {lean}`f` agree on points because {lean}`f` is
+surjective, and on sections because {lean}`f` is injective on sections.
+-/
 theorem epi_of_surjective_of_app_injective (f : X ⟶ Y) [Surjective f]
     (h : ∀ U, Function.Injective (f.app U)) : Epi f := by
   apply Functor.epi_of_epi_map Scheme.forgetToLocallyRingedSpace
   exact LocallyRingedSpace.epi_of_base_surjective_of_c_app_mono _ f.surjective
     fun U ↦ ConcreteCategory.mono_of_injective _ (h U.unop)
 
-/-- The stalk maps of the base change of `f` along an open immersion are injective when those of
-`f` are. -/
+/-- The stalk maps of the base change of {lean}`f` along an open immersion are injective when those
+of {lean}`f` are. -/
 theorem stalkMap_pullback_snd_injective (f : X ⟶ Y) (g : Z ⟶ Y) [IsOpenImmersion g]
     (h : ∀ x, Function.Injective (f.stalkMap x)) (z : ↥(pullback f g)) :
     Function.Injective ((pullback.snd f g).stalkMap z) := by
@@ -115,11 +124,12 @@ theorem epi_pullback_snd_of_isOpenImmersion (f : X ⟶ Y) [Surjective f] (g : Z 
     Epi (pullback.snd f g) :=
   epi_of_surjective_of_stalkMap_injective _ (stalkMap_pullback_snd_injective f g h)
 
-/-- **Descent along a morphism which stays an epimorphism over open subschemes.** Let `π : X ⟶ Y`
-be a morphism whose base change along every open immersion is an epimorphism, and let `f : X ⟶ Z`.
-If over each member `U_i` of an open cover of `Y` the base change of `f` factors through
-`X ×_Y U_i ⟶ U_i`, then `f` factors through `π`. The local factorizations agree on overlaps
-because the base change of `π` to an overlap is an epimorphism, so they glue. -/
+/-- *Descent along a morphism which stays an epimorphism over open subschemes.* Let
+$`\pi : X \longrightarrow Y` be a morphism whose base change along every open immersion is an
+epimorphism, and let $`f : X \longrightarrow Z`. If over each member $`U_i` of an open cover of
+{lean}`Y` the base change of {lean}`f` factors through $`X \times_Y U_i \longrightarrow U_i`, then
+{lean}`f` factors through {lean}`π`. The local factorizations agree on overlaps because the base
+change of {lean}`π` to an overlap is an epimorphism, so they glue. -/
 theorem exists_comp_eq_of_openCover (π : X ⟶ Y)
     (hπ : ∀ ⦃U : Scheme.{u}⦄ (g : U ⟶ Y), IsOpenImmersion g → Epi (pullback.snd π g))
     (𝒰 : Y.OpenCover) (f : X ⟶ Z) (u : ∀ i, 𝒰.X i ⟶ Z)

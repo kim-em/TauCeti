@@ -18,42 +18,47 @@ import TauCeti.AlgebraicGeometry.Modules.Differentials.ClosedImmersion
 import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
 import TauCeti.RingTheory.Kaehler.Conormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conormal sequence of a closed subscheme
 
-Let `X` be a scheme over `Spec R`, let `I` be an ideal sheaf on `X`, and let `i : Z ⟶ X` be the
-closed subscheme `I.subscheme` it cuts out. The *conormal sequence* is the sequence of
-`𝒪_Z`-modules
+Let $`X` be a scheme over $`\operatorname{Spec} R`, let $`I` be an ideal sheaf on $`X`, and let
+$`i : Z \longrightarrow X` be the closed subscheme
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.subscheme` of $`I` it cuts out. The _conormal
+sequence_ is the sequence of $`\mathcal{O}_Z`-modules
 
-`i^* I ⟶ i^* Ω_{X/R} ⟶ Ω_{Z/R} ⟶ 0`.
+$`i^* I \longrightarrow i^* \Omega_{X/R} \longrightarrow \Omega_{Z/R} \longrightarrow 0`.
 
-Its first term `i^* I` is the conormal sheaf `I/I²`. The first map sends the class of a local
-section `f` of `I` to the restriction of its differential `df`; it is `𝒪_X`-linear by the Leibniz
-rule, because `f` vanishes on `Z`. The second map is the cotangent map of `i`, which is
-surjective. The sequence is exact at `i^* Ω_{X/R}` with no hypothesis
-([Stacks, Tag 01UZ](https://stacks.math.columbia.edu/tag/01UZ)), and when `Z` is smooth over `R`
-the first map is injective, so the sequence is short exact. For a smooth curve `C` on a
-smooth surface `S`, this short exact sequence is the input for the adjunction formula
-`ω_C ≅ ω_S ⊗ 𝒪_S(C)|_C`.
+Its first term $`i^* I` is the conormal sheaf $`I/I^2`. The first map sends the class of a local
+section $`f` of $`I` to the restriction of its differential $`df`; it is $`\mathcal{O}_X`-linear by
+the Leibniz rule, because $`f` vanishes on $`Z`. The second map is the cotangent map of $`i`, which
+is surjective. The sequence is exact at $`i^* \Omega_{X/R}` with no hypothesis ([Stacks, Tag
+01UZ](https://stacks.math.columbia.edu/tag/01UZ)), and when $`Z` is smooth over $`R` the first map
+is injective, so the sequence is short exact. For a smooth curve $`C` on a smooth surface $`S`, this
+short exact sequence is the input for the adjunction formula
+$`\omega_C \cong \omega_S \otimes \mathcal{O}_S(C)|_C`.
 
-On an affine open `U` of `X` with `A = Γ(X, U)` and `B = Γ(Z, i⁻¹ U) = A/J`, the sections of the
-sequence over `i⁻¹ U` are the algebraic conormal sequence `J/J² → B ⊗[A] Ω[A⁄R] → Ω[B⁄R] → 0`,
-which is exact by `KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange`, and whose first
-map is injective for `B` formally smooth over `R` by
-`KaehlerDifferential.kerCotangentToTensor_injective_of_formallySmooth`. The sheaf statements
-follow because the opens `i⁻¹ U` form a basis of `Z`.
+On an affine open $`U` of $`X` with $`A = \Gamma(X, U)` and $`B = \Gamma(Z, i^{-1} U) = A/J`, the
+sections of the sequence over $`i^{-1} U` are the algebraic conormal sequence
+$`J/J^2 \to B \otimes_A \Omega_{A/R} \to \Omega_{B/R} \to 0`, which is exact by
+{name}`KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange`, and whose first map is
+injective for $`B` formally smooth over $`R` by
+{name}`KaehlerDifferential.kerCotangentToTensor_injective_of_formallySmooth`. The sheaf statements
+follow because the opens $`i^{-1} U` form a basis of $`Z`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.conormalMap`: the conormal map
-  `i^* I ⟶ i^* Ω_{X/R}`, characterized on pulled-back sections by
-  `AlgebraicGeometry.Scheme.IdealSheafData.conormalMap_app_pullbackSections`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.conormalSequence`: the short complex
-  `i^* I ⟶ i^* Ω_{X/R} ⟶ Ω_{Z/R}`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.exact_conormalSequence`: it is exact.
-* `AlgebraicGeometry.Scheme.IdealSheafData.shortExact_conormalSequence`: it is short exact when
-  `Z` is smooth over `R`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.conormalMap`: the conormal map
+  $`i^* I \longrightarrow i^* \Omega_{X/R}`, characterized on pulled-back sections by
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.conormalMap_app_pullbackSections`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.conormalSequence`: the short complex
+  $`i^* I \longrightarrow i^* \Omega_{X/R} \longrightarrow \Omega_{Z/R}`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.exact_conormalSequence`: it is exact.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_conormalSequence`: it is short exact
+  when $`Z` is smooth over $`R`.
 
 ## References
 
@@ -61,7 +66,7 @@ follow because the opens `i⁻¹ U` form a basis of `Z`.
   of an immersion.
 * [Stacks Project, Tag 031I](https://stacks.math.columbia.edu/tag/031I), injectivity of the
   conormal map for a formally smooth quotient.
-* R. Hartshorne, *Algebraic Geometry*, II, Proposition 8.12 and Theorem 8.17.
+* R. Hartshorne, _Algebraic Geometry_, II, Proposition 8.12 and Theorem 8.17.
 * Adapted from the conormal sequence in
   [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Modules/Differentials/Conormal.lean)
   (Apache-2.0).

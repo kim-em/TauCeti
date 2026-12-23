@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Affine coordinates for finite type morphisms
 

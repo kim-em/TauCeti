@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import TauCeti.Topology.JacobsonSpace
 import TauCeti.RingTheory.FiniteType.ULift
 import Mathlib.RingTheory.Jacobson.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed points in the image of a finite-type morphism
@@ -18,23 +21,33 @@ points. Conversely, every closed point in its image lifts to a closed point of t
 the nonempty closed fiber contains a closed point in the Jacobson source. Thus its image
 on closed points is exactly the closed-point part of its full topological image.
 
-The file also records the affine charts of a morphism `X ⟶ Spec A` locally of finite type:
-every point lies in an affine open `Spec R ⟶ X` with `R` of finite type over `A`
-(`Scheme.Hom.exists_isOpenImmersion_finiteType`), and the sections over every affine open are of
-finite type over `A` (`Scheme.Hom.finiteType_ΓSpecIso_inv_comp_appLE`). For a quasi-compact
-source, `Scheme.Hom.exists_finite_affine_charts` gives a finite family of such charts. The structure
-morphism `Spec B ⟶ Spec k` of a `k`-algebra `B` is locally of finite type exactly when `B` is of
-finite type over `k` (`LocallyOfFiniteType.Spec_algebraMap_iff`, a case of
-`LocallyOfFiniteType.SpecMap_iff` for any ring map), and it is registered as an instance in the
-finite-type case (`LocallyOfFiniteType.Spec_algebraMap`), also after lifting both rings to a higher
-universe (`LocallyOfFiniteType.SpecMap_ulift_algebraMap`).
+The file also records the affine charts of a morphism $`X \longrightarrow \operatorname{Spec} A`
+locally of finite type: every point lies in an affine open
+$`\operatorname{Spec} R \longrightarrow X` with $`R` of finite type over $`A`
+({forward (full := AlgebraicGeometry.Scheme.Hom.exists_isOpenImmersion_finiteType)}`Scheme.Hom.exists_isOpenImmersion_finiteType`),
+and the sections over every affine open are of finite type over $`A`
+({forward (full := AlgebraicGeometry.Scheme.Hom.finiteType_ΓSpecIso_inv_comp_appLE)}`Scheme.Hom.finiteType_ΓSpecIso_inv_comp_appLE`).
+For a quasi-compact source,
+{forward (full := AlgebraicGeometry.Scheme.Hom.exists_finite_affine_charts)}`Scheme.Hom.exists_finite_affine_charts`
+gives a finite family of such charts. The structure morphism
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} k` of a $`k`-algebra $`B` is locally of
+finite type exactly when $`B` is of finite type over $`k`
+({forward (full := AlgebraicGeometry.LocallyOfFiniteType.Spec_algebraMap_iff)}`LocallyOfFiniteType.Spec_algebraMap_iff`,
+a case of
+{forward (full := AlgebraicGeometry.LocallyOfFiniteType.SpecMap_iff)}`LocallyOfFiniteType.SpecMap_iff`
+for any ring map), and it is registered as an instance in the finite-type case
+({forward (full := AlgebraicGeometry.LocallyOfFiniteType.Spec_algebraMap)}`LocallyOfFiniteType.Spec_algebraMap`),
+also after lifting both rings to a higher universe
+({forward (full := AlgebraicGeometry.LocallyOfFiniteType.SpecMap_ulift_algebraMap)}`LocallyOfFiniteType.SpecMap_ulift_algebraMap`).
 
-`Scheme.Hom.exists_finite_extension_point` gives a point over a finite extension of the base
-field for every nonempty scheme locally of finite type over that field. Such points are used
-to represent field-valued Picard sections by line bundles after a finite extension.
+{forward (full := AlgebraicGeometry.Scheme.Hom.exists_finite_extension_point)}`Scheme.Hom.exists_finite_extension_point`
+gives a point over a finite extension of the base field for every nonempty scheme locally of finite
+type over that field. Such points are used to represent field-valued Picard sections by line bundles
+after a finite extension.
 
-This complements Mathlib's `Scheme.Hom.closedPoints_subset_preimage_closedPoints` with the
-lifting direction, needed to compare rational and topological orbit images.
+This complements Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Hom.closedPoints_subset_preimage_closedPoints)}`Scheme.Hom.closedPoints_subset_preimage_closedPoints`
+with the lifting direction, needed to compare rational and topological orbit images.
 
 ## References
 
@@ -53,9 +66,9 @@ section Chart
 
 variable {X : Scheme.{u}} {A : CommRingCat.{u}} (f : X ⟶ Spec A) [LocallyOfFiniteType f]
 
-/-- Every point of the source of a morphism `f : X ⟶ Spec A` locally of finite type lies in the
-image of an affine open immersion `g : Spec R ⟶ X` such that `g ≫ f` is induced by a ring map
-`A ⟶ R` of finite type. -/
+/-- Every point of the source of a morphism {lean}`f : X ⟶ Spec A` locally of finite type lies in
+the image of an affine open immersion $`g : \operatorname{Spec} R \longrightarrow X` such that
+$`g \gg f` is induced by a ring map $`A \longrightarrow R` of finite type. -/
 theorem exists_isOpenImmersion_finiteType (x : X) :
     ∃ (R : CommRingCat.{u}) (g : Spec R ⟶ X) (_ : IsOpenImmersion g) (y : Spec R)
       (φ : A ⟶ R) (_ : Spec.map φ = g ≫ f), g y = x ∧ φ.hom.FiniteType := by
@@ -65,14 +78,14 @@ theorem exists_isOpenImmersion_finiteType (x : X) :
   exact ⟨R, g, inferInstance, y, φ, hφ, rfl,
     (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType) (φ := φ)).mp (hφ ▸ inferInstance)⟩
 
-/-- On an affine open `U` of the source of a morphism `f : X ⟶ Spec A` locally of finite type,
-the ring map `A ⟶ Γ(X, U)` induced by `f` is of finite type. -/
+/-- On an affine open {lean}`U` of the source of a morphism {lean}`f : X ⟶ Spec A` locally of finite
+type, the ring map $`A \longrightarrow \Gamma(X, U)` induced by {lean}`f` is of finite type. -/
 theorem finiteType_ΓSpecIso_inv_comp_appLE {U : X.Opens} (hU : IsAffineOpen U) :
     ((Scheme.ΓSpecIso A).inv ≫ f.appLE ⊤ U le_top).hom.FiniteType :=
   (f.finiteType_appLE (isAffineOpen_top _) hU le_top).comp
     (.of_surjective _ (Scheme.ΓSpecIso A).symm.commRingCatIsoToRingEquiv.surjective)
 
-/-- On an affine open of a scheme locally of finite type over `R`, finitely many regular
+/-- On an affine open of a scheme locally of finite type over {lean}`R`, finitely many regular
 functions generate the coordinate ring over the restricted coefficient map. -/
 theorem _root_.AlgebraicGeometry.IsAffineOpen.exists_polynomial_generators
     {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) {R : Type u} [CommRing R]
@@ -101,15 +114,16 @@ theorem _root_.AlgebraicGeometry.IsAffineOpen.exists_polynomial_generators
   rw [← heq]
   exact hg
 
-/-- The morphism `Spec S ⟶ Spec R` induced by a ring map `f : R ⟶ S` is locally of finite type
-if and only if `f` is of finite type. -/
+/-- The morphism {lean}`Spec S ⟶ Spec R` induced by a ring map $`f : R \longrightarrow S` is locally
+of finite type if and only if {lean}`f` is of finite type. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.LocallyOfFiniteType.SpecMap_iff {R S : CommRingCat.{u}}
     (f : R ⟶ S) : LocallyOfFiniteType (Spec.map f) ↔ f.hom.FiniteType :=
   HasRingHomProperty.Spec_iff
 
-/-- The structure morphism `Spec B ⟶ Spec k` of a `k`-algebra `B` is locally of finite type if
-and only if `B` is of finite type over `k`. -/
+/-- The structure morphism $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} k` of a
+{lean}`k`-algebra {lean}`B` is locally of finite type if and only if {lean}`B` is of finite type
+over {lean}`k`. -/
 -- `high` priority: `Spec.algebraMap` is reducible, so `SpecMap_iff` would otherwise fire first
 -- and leave `(algebraMap k B).FiniteType` rather than `Algebra.FiniteType k B`.
 @[simp high]
@@ -118,24 +132,26 @@ theorem _root_.AlgebraicGeometry.LocallyOfFiniteType.Spec_algebraMap_iff {k B : 
     LocallyOfFiniteType (Spec.algebraMap k B) ↔ Algebra.FiniteType k B :=
   (LocallyOfFiniteType.SpecMap_iff _).trans RingHom.finiteType_algebraMap
 
-/-- The structure morphism `Spec B ⟶ Spec k` of a `k`-algebra `B` of finite type is locally of
-finite type. -/
+/-- The structure morphism $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} k` of a
+{lean}`k`-algebra {lean}`B` of finite type is locally of finite type. -/
 instance _root_.AlgebraicGeometry.LocallyOfFiniteType.Spec_algebraMap {k B : Type u}
     [CommRing k] [CommRing B] [Algebra k B] [Algebra.FiniteType k B] :
     LocallyOfFiniteType (Spec.algebraMap k B) :=
   LocallyOfFiniteType.Spec_algebraMap_iff.mpr inferInstance
 
-/-- The morphism `Spec (ULift B) ⟶ Spec (ULift k)` induced by the structure map of a `k`-algebra
-`B` of finite type, lifted to a higher universe, is locally of finite type. -/
+/-- The morphism {lean}`Spec (CommRingCat.of (ULift B)) ⟶ Spec (CommRingCat.of (ULift k))` induced
+by the structure map of a {lean}`k`-algebra {lean}`B` of finite type, lifted to a higher universe,
+is locally of finite type.
+-/
 instance _root_.AlgebraicGeometry.LocallyOfFiniteType.SpecMap_ulift_algebraMap {k B : Type v}
     [CommRing k] [CommRing B] [Algebra k B] [Algebra.FiniteType k B] :
     LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k B).ulift.{u, u})) :=
   (LocallyOfFiniteType.SpecMap_iff _).mpr
     (RingHom.FiniteType.ulift (RingHom.finiteType_algebraMap.mpr inferInstance))
 
-/-- A quasi-compact scheme locally of finite type over `K` is covered by finitely many open
-charts `Spec (A i)`, each `A i` a finitely generated `K`-algebra compatibly with the structure
-morphism. -/
+/-- A quasi-compact scheme locally of finite type over {lean}`K` is covered by finitely many open
+charts $`\operatorname{Spec}(A(i))`, each $`A(i)` a finitely generated {lean}`K`-algebra compatibly
+with the structure morphism. -/
 theorem exists_finite_affine_charts {K : Type u} [CommRing K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [QuasiCompact f] [LocallyOfFiniteType f] :
     ∃ (ι : Type u) (_ : Finite ι) (A : ι → Type u) (_ : ∀ i, CommRing (A i))

@@ -9,28 +9,32 @@ public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Dualizable
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dualizable quasicoherent sheaves on an affine scheme
 
-A quasicoherent sheaf `E` on `Spec R` is dualizable in the symmetric monoidal category
-`QuasicoherentSheaf (Spec R)` if and only if its module of global sections is finitely generated
-and projective.
+A quasicoherent sheaf $`E` on $`\operatorname{Spec} R` is dualizable in the symmetric monoidal
+category $`\operatorname{QuasicoherentSheaf}(\operatorname{Spec} R)` if and only if its module of
+global sections is finitely generated and projective.
 
-Since `M ↦ M~` is a fully faithful monoidal functor whose essential image consists of the
-quasicoherent sheaves, exact pairings between quasicoherent sheaves on `Spec R` are the images of
-exact pairings between `R`-modules, and an `R`-module is dualizable exactly when it is finite
-projective (`ModuleCat.nonempty_hasLeftDual_iff_finite_projective`). The sheaf associated with a
-finite projective module is finite locally free
-(`TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde`), and finite locally free sheaves are
+Since $`M \mapsto \widetilde{M}` is a fully faithful monoidal functor whose essential image consists
+of the quasicoherent sheaves, exact pairings between quasicoherent sheaves on
+$`\operatorname{Spec} R` are the images of exact pairings between $`R`-modules, and an $`R`-module
+is dualizable exactly when it is finite projective
+({name}`ModuleCat.nonempty_hasLeftDual_iff_finite_projective`). The sheaf associated with a finite
+projective module is finite locally free
+({name}`TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde`), and finite locally free sheaves are
 dualizable
-(`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.nonempty_hasLeftDual_of_isFiniteLocallyFree`).
+({name (scope := "TauCeti.AlgebraicGeometry.VectorBundle.Dual.Basic")}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.nonempty_hasLeftDual_of_isFiniteLocallyFree`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.nonempty_hasLeftDual_iff_finite_projective`:
-  a quasicoherent sheaf on `Spec R` is dualizable if and only if its global sections form a
-  finite projective `R`-module.
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.nonempty_hasLeftDual_iff_finite_projective`:
+  a quasicoherent sheaf on $`\operatorname{Spec} R` is dualizable if and only if its global sections
+  form a finite projective $`R`-module.
 -/
 
 public section
@@ -51,8 +55,8 @@ namespace QuasicoherentSheaf
 
 variable {R : CommRingCat.{u}}
 
-/-- A quasicoherent sheaf on `Spec R` is dualizable in `QuasicoherentSheaf (Spec R)` if and only if
-its global sections form a finitely generated projective `R`-module. -/
+/-- A quasicoherent sheaf on {lean}`Spec R` is dualizable in {lean}`QuasicoherentSheaf (Spec R)` if
+and only if its global sections form a finitely generated projective {lean}`R`-module. -/
 theorem nonempty_hasLeftDual_iff_finite_projective (E : QuasicoherentSheaf (Spec R)) :
     Nonempty (HasLeftDual E) ↔ Module.Finite R (moduleSpecΓFunctor.obj E.obj) ∧
       Module.Projective R (moduleSpecΓFunctor.obj E.obj) := by

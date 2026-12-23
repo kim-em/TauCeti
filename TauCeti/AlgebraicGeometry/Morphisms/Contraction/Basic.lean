@@ -10,26 +10,31 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import TauCeti.AlgebraicGeometry.Morphisms.Epi
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions of schemes
 
-A contraction is a proper morphism `f : X ⟶ Y` whose canonical map
-`𝒪_Y ⟶ f_*𝒪_X` is an isomorphism. We express this on sections over every open of `Y`.
-In particular this is not a condition only on global functions or on the underlying fibres.
+A contraction is a proper morphism $`f : X \longrightarrow Y` whose canonical map
+$`\mathcal{O}_Y \longrightarrow f_*\mathcal{O}_X` is an isomorphism. We express this on sections
+over every open of $`Y`. In particular this is not a condition only on global functions or on the
+underlying fibres.
 
 Contractions are surjective epimorphisms, compose, and remain contractions after flat base change.
-An affine contraction is an isomorphism. No Noetherianity,
-reducedness or connectedness assumptions on either scheme are needed for these results.
-These elementary properties provide the cancellation and locality needed when descending maps
-along contractions. Descent of a map constant on fibres can use
-`AlgebraicGeometry.Scheme.Hom.existsUnique_comp_eq_of_universallyClosed` from
-`TauCeti.AlgebraicGeometry.Descent.Contraction`, with `IsContraction.isIso_app`.
+An affine contraction is an isomorphism. No Noetherianity, reducedness or connectedness assumptions
+on either scheme are needed for these results. These elementary properties provide the cancellation
+and locality needed when descending maps along contractions. Descent of a map constant on fibres can
+use
+{name (scope := "TauCeti.AlgebraicGeometry.Descent.Contraction")}`AlgebraicGeometry.Scheme.Hom.existsUnique_comp_eq_of_universallyClosed`
+from {module -checked}`TauCeti.AlgebraicGeometry.Descent.Contraction`, with
+{forward (full := TauCeti.AlgebraicGeometry.IsContraction.isIso_app)}`IsContraction.isIso_app`.
 
 ## References
 
-* S. Schröer, *There is no Enriques surface over the integers*, Annals of Mathematics 197
-  (2023), §1, for the convention that a contraction is proper with `f_*𝒪_X = 𝒪_Y`.
+* S. Schröer, _There is no Enriques surface over the integers_, Annals of Mathematics 197 (2023),
+  §1, for the convention that a contraction is proper with $`f_*\mathcal{O}_X = \mathcal{O}_Y`.
 -/
 
 public section
@@ -43,7 +48,7 @@ universe u
 
 variable {X Y Z : Scheme.{u}}
 
-/-- A **contraction** is a proper morphism whose canonical structure-sheaf map is an
+/-- A *contraction* is a proper morphism whose canonical structure-sheaf map is an
 isomorphism, expressed by its maps on sections over all opens of the target. -/
 @[mk_iff]
 class IsContraction (f : X ⟶ Y) : Prop extends IsProper f where
@@ -111,8 +116,8 @@ theorem isContraction_iff_isIso (f : X ⟶ Y) [IsAffineHom f] :
   · intro hf
     infer_instance
 
-/-- If `X` is proper and integral over a field and has a rational point, then the second
-projection `X × Y ⟶ Y` is a contraction for every `Y` over that field. -/
+/-- If {lean}`X` is proper and integral over a field and has a rational point, then the second
+projection $`X \times Y \longrightarrow Y` is a contraction for every {lean}`Y` over that field. -/
 theorem isContraction_snd_left_of_isIntegral {K : Type u} [Field K] {X Y : Over (Spec (.of K))}
     [IsProper X.hom] [IsIntegral X.left]
     (x₀ : 𝟙_ _ ⟶ X) : IsContraction (snd X Y).left := by

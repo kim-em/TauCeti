@@ -11,42 +11,66 @@ import TauCeti.CategoryTheory.Triangulated.TStructure.Induced
 public import TauCeti.AlgebraicGeometry.Modules.Derived.Affine.GlobalSections
 public import TauCeti.AlgebraicGeometry.Modules.Derived.Affine.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived category of an affine scheme
 
-For a commutative ring `A`, this file proves that `M ↦ M~` induces an equivalence
-`DQCoh.affineEquiv A : D(A) ≌ D_QCoh(𝒪_{Spec A})`
-([Stacks, Lemma 36.3.5](https://stacks.math.columbia.edu/tag/06Z0)), whose quasi-inverse is
-derived global sections `derivedModuleSpecΓFunctor A`, the right derived functor of global sections
-on unbounded complexes.
+For a commutative ring $`A`, this file proves that $`M \mapsto \widetilde{M}` induces an equivalence
+$`D(A) \simeq D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`, given by
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Coherent)}`DQCoh.affineEquiv A` ([Stacks, Lemma
+36.3.5](https://stacks.math.columbia.edu/tag/06Z0)), whose quasi-inverse is derived global sections
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Coherent.DQCoh)}`derivedModuleSpecΓFunctor A`, the
+right derived functor of global sections on unbounded complexes.
 
-* `isIso_tildeDerivedAdjunction_unit`: the unit of the derived adjunction
-  `tildeDerivedAdjunction A : (M ↦ M~) ⊣ RΓ(Spec A, -)` is an isomorphism, so that
-  `D(A) ⥤ D(𝒪_{Spec A})` is fully faithful (`fullyFaithfulMapDerivedCategoryTildeFunctor`).
-* `isIso_tildeDerivedAdjunction_counit_app`: its counit is an isomorphism on `D_QCoh(𝒪_{Spec A})`,
-  and the essential image of `D(A) ⥤ D(𝒪_{Spec A})` is `D_QCoh(𝒪_{Spec A})`
-  (`DQCoh.mem_essImage_mapDerivedCategory_tildeFunctor_iff`).
-* `DQCoh.affineEquiv`: the derived adjunction restricted to `D_QCoh(𝒪_{Spec A})` is an equivalence.
-  Its functor is induced by `M ↦ M~` (`DQCoh.affineEquivFunctorIso`), termwise on complexes
-  (`DQCoh.affineEquivFunctorFactors`), its quasi-inverse is `RΓ(Spec A, -)`
-  (`DQCoh.affineEquivInverseIso`), and its unit and counit are those of the derived adjunction
-  (`DQCoh.affineEquiv_unitIso_hom_app`, `DQCoh.affineEquiv_counitIso_hom_app_hom`).
-* The equivalence is compatible with the standard `t`-structures. Its functor `M ↦ M~` is exact, so
-  it commutes with cohomology and, being faithful, preserves and reflects complexes with cohomology
-  in degrees `≤ n` or `≥ n` (`Functor.isLE_mapDerivedCategory_obj_iff`,
-  `Functor.isGE_mapDerivedCategory_obj_iff`). Since the functor induced by an exact functor is
-  `t`-exact (`Functor.tExact_mapDerivedCategory`), so is its factorization through
-  `D_QCoh(𝒪_{Spec A})` (`ObjectProperty.tExact_lift`): the functor of `DQCoh.affineEquiv` is a
-  `t`-exact triangulated functor for the standard `t`-structure `DQCoh.tStructure (Spec A)` of
-  `D_QCoh(𝒪_{Spec A})` (`DQCoh.affineEquiv_functor_tExact`). Dually, on `D_QCoh(𝒪_{Spec A})`
-  derived global sections satisfy `Hⁿ(RΓ(Spec A, K)) ≅ Γ(Spec A, Hⁿ(K))`
-  (`DQCoh.homologyDerivedModuleSpecΓIso`) and are `t`-exact
-  (`DQCoh.isLE_derivedModuleSpecΓFunctor_obj_iff`, `DQCoh.isGE_derivedModuleSpecΓFunctor_obj_iff`).
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.isIso_tildeDerivedAdjunction_unit)}`isIso_tildeDerivedAdjunction_unit`:
+  the unit of the derived adjunction
+  $`(M \mapsto \widetilde{M}) \dashv R\Gamma(\operatorname{Spec} A, -)` is an isomorphism, so that
+  $`D(A) \to D(\mathcal{O}_{\operatorname{Spec} A})` is fully faithful
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.fullyFaithfulMapDerivedCategoryTildeFunctor)}`fullyFaithfulMapDerivedCategoryTildeFunctor`).
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.isIso_tildeDerivedAdjunction_counit_app)}`isIso_tildeDerivedAdjunction_counit_app`:
+  its counit is an isomorphism on $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`, and the
+  essential image of $`D(A) \to D(\mathcal{O}_{\operatorname{Spec} A})` is
+  $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.mem_essImage_mapDerivedCategory_tildeFunctor_iff)}`DQCoh.mem_essImage_mapDerivedCategory_tildeFunctor_iff`).
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv)}`DQCoh.affineEquiv`: the
+  derived adjunction restricted to $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})` is an
+  equivalence. Its functor is induced by $`M \mapsto \widetilde{M}`
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquivFunctorIso)}`DQCoh.affineEquivFunctorIso`),
+  termwise on complexes
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquivFunctorFactors)}`DQCoh.affineEquivFunctorFactors`),
+  its quasi-inverse is $`R\Gamma(\operatorname{Spec} A, -)`
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquivInverseIso)}`DQCoh.affineEquivInverseIso`),
+  and its unit and counit are those of the derived adjunction
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv_unitIso_hom_app)}`DQCoh.affineEquiv_unitIso_hom_app`,
+  {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv_counitIso_hom_app_hom)}`DQCoh.affineEquiv_counitIso_hom_app_hom`).
+* The equivalence is compatible with the standard $`t`-structures. Its functor
+  $`M \mapsto \widetilde{M}` is exact, so it commutes with cohomology and, being faithful, preserves
+  and reflects complexes with cohomology in degrees $`\le n` or $`\ge n`
+  ({name (full := CategoryTheory.Functor.isLE_mapDerivedCategory_obj_iff)}`Functor.isLE_mapDerivedCategory_obj_iff`,
+  {name (full := CategoryTheory.Functor.isGE_mapDerivedCategory_obj_iff)}`Functor.isGE_mapDerivedCategory_obj_iff`).
+  Since the functor induced by an exact functor is $`t`-exact
+  ({name (full := CategoryTheory.Functor.tExact_mapDerivedCategory)}`Functor.tExact_mapDerivedCategory`),
+  so is its factorization through $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`
+  ({name (full := CategoryTheory.ObjectProperty.tExact_lift)}`ObjectProperty.tExact_lift`): the
+  functor of
+  {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv)}`DQCoh.affineEquiv` is a
+  $`t`-exact triangulated functor for the standard $`t`-structure
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Coherent)}`DQCoh.tStructure (AlgebraicGeometry.Spec A)`
+  of $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv_functor_tExact)}`DQCoh.affineEquiv_functor_tExact`).
+  Dually, on $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})` derived global sections
+  satisfy $`H^n(R\Gamma(\operatorname{Spec} A, K)) \cong \Gamma(\operatorname{Spec} A, H^n(K))`
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.homologyDerivedModuleSpecΓIso)}`DQCoh.homologyDerivedModuleSpecΓIso`)
+  and are $`t`-exact
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.isLE_derivedModuleSpecΓFunctor_obj_iff)}`DQCoh.isLE_derivedModuleSpecΓFunctor_obj_iff`,
+  {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.isGE_derivedModuleSpecΓFunctor_obj_iff)}`DQCoh.isGE_derivedModuleSpecΓFunctor_obj_iff`).
 
 The input is the computation of global sections of K-injective complexes with quasi-coherent
-cohomology in `TauCeti.AlgebraicGeometry.Modules.Derived.Affine.Sections`, which rests on the
-vanishing of the cohomology of quasi-coherent sheaves on affine schemes.
+cohomology in {module}`TauCeti.AlgebraicGeometry.Modules.Derived.Affine.Sections`, which rests on
+the vanishing of the cohomology of quasi-coherent sheaves on affine schemes.
 
 ## References
 
@@ -72,8 +96,9 @@ variable {A : CommRingCat.{u}}
 
 variable [HasDerivedCategory.{w} (Spec A).Modules] [HasDerivedCategory.{w'} (ModuleCat.{u} A)]
 
-/-- **The unit of the derived adjunction is an isomorphism**: for every complex `M` of `A`-modules,
-`M ⟶ RΓ(Spec A, M~)` is an isomorphism in `D(A)`. -/
+/-- *The unit of the derived adjunction is an isomorphism*: for every complex {lean}`M` of
+{lean}`A`-modules, $`M \to R\Gamma(\operatorname{Spec} A, \widetilde{M})` is an isomorphism in
+$`D(A)`. -/
 instance isIso_tildeDerivedAdjunction_unit_app (M : DerivedCategory (ModuleCat.{u} A)) :
     IsIso ((tildeDerivedAdjunction A).unit.app M) := by
   suffices h : ∀ K : HomotopyCategory (ModuleCat.{u} A) (.up ℤ),
@@ -113,8 +138,10 @@ instance isIso_tildeDerivedAdjunction_unit_app (M : DerivedCategory (ModuleCat.{
   exact IsIso.of_isIso_comp_right _ ((derivedModuleSpecΓFunctor A).map
     ((tilde.functor A).mapDerivedCategoryFactorsh.hom.app K))
 
-/-- **Derived global sections are conservative on `D_QCoh(𝒪_{Spec A})`**: an object of
-`D_QCoh(𝒪_{Spec A})` whose derived global sections vanish is zero. -/
+/-- *Derived global sections are conservative on
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`*: an object of
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})` whose derived global sections vanish is
+zero. -/
 private lemma isZero_of_isZero_derivedModuleSpecΓFunctor_obj {K : DerivedCategory (Spec A).Modules}
     (hK : DQCoh (Spec A) K) (h : IsZero ((derivedModuleSpecΓFunctor A).obj K)) : IsZero K := by
   -- `K` is represented by its K-injective replacement `J`
@@ -139,13 +166,15 @@ private lemma isZero_of_isZero_derivedModuleSpecΓFunctor_obj {K : DerivedCatego
       (ExactAt.of_isZero ((HomologicalComplex.eval _ _ m).map_isZero (isZero_zero _)))).2 (hJ' m)
   exact (Q.map_isZero (isZero_zero _)).of_iso (asIso (Q.map (0 : J ⟶ 0))) |>.of_iso eK.symm
 
-/-- The unit `𝟭 ⟶ RΓ(Spec A, (-)~)` of the derived adjunction is an isomorphism. -/
+/-- The unit $`\mathbb{1} \to R\Gamma(\operatorname{Spec} A, \widetilde{(-)})` of the derived
+adjunction is an isomorphism. -/
 instance isIso_tildeDerivedAdjunction_unit : IsIso (tildeDerivedAdjunction A).unit :=
   NatIso.isIso_of_isIso_app _
 
 variable (A) in
-/-- **`D(A)` embeds into `D(𝒪_{Spec A})`**: the functor `D(A) ⥤ D(𝒪_{Spec A})` induced by
-`M ↦ M~` is fully faithful. -/
+/-- *$`D(A)` embeds into $`D(\mathcal{O}_{\operatorname{Spec} A})`*: the functor
+$`D(A) \to D(\mathcal{O}_{\operatorname{Spec} A})` induced by $`M \mapsto \widetilde{M}` is fully
+faithful. -/
 noncomputable def fullyFaithfulMapDerivedCategoryTildeFunctor :
     (tilde.functor A).mapDerivedCategory.FullyFaithful :=
   (tildeDerivedAdjunction A).fullyFaithfulLOfIsIsoUnit
@@ -156,8 +185,9 @@ instance : (tilde.functor A).mapDerivedCategory.Full :=
 instance : (tilde.functor A).mapDerivedCategory.Faithful :=
   (fullyFaithfulMapDerivedCategoryTildeFunctor A).faithful
 
-/-- **The counit of the derived adjunction is an isomorphism on `D_QCoh`**: for `K` in
-`D_QCoh(𝒪_{Spec A})`, the map `RΓ(Spec A, K)~ ⟶ K` is an isomorphism. -/
+/-- *The counit of the derived adjunction is an isomorphism on $`D_{\mathrm{QCoh}}`*: for {lean}`K`
+in $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`, the map
+$`\widetilde{R\Gamma(\operatorname{Spec} A, K)} \to K` is an isomorphism. -/
 theorem isIso_tildeDerivedAdjunction_counit_app {K : DerivedCategory (Spec A).Modules}
     (hK : DQCoh (Spec A) K) : IsIso ((tildeDerivedAdjunction A).counit.app K) := by
   -- derived global sections invert the counit, by the triangle identity
@@ -174,7 +204,8 @@ theorem isIso_tildeDerivedAdjunction_counit_app {K : DerivedCategory (Spec A).Mo
   exact (Pretriangulated.Triangle.isZero₃_iff_isIso₁ _ hT).1
     (isZero_of_isZero_derivedModuleSpecΓFunctor_obj hZ hRZ)
 
-/-- The essential image of `D(A) ⥤ D(𝒪_{Spec A})`, induced by `M ↦ M~`, is `D_QCoh(𝒪_{Spec A})`. -/
+/-- The essential image of $`D(A) \to D(\mathcal{O}_{\operatorname{Spec} A})`, induced by
+$`M \mapsto \widetilde{M}`, is $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`. -/
 theorem DQCoh.mem_essImage_mapDerivedCategory_tildeFunctor_iff
     (K : DerivedCategory (Spec A).Modules) :
     (tilde.functor A).mapDerivedCategory.essImage K ↔ DQCoh (Spec A) K :=
@@ -183,8 +214,9 @@ theorem DQCoh.mem_essImage_mapDerivedCategory_tildeFunctor_iff
       (isIso_tildeDerivedAdjunction_counit_app hK)⟩
 
 variable (A) in
-/-- The derived adjunction `M ↦ M~ ⊣ RΓ(Spec A, -)`, restricted to `D_QCoh(𝒪_{Spec A})`, into which
-`M ↦ M~` sends `D(A)`. -/
+/-- The derived adjunction $`M \mapsto \widetilde{M} \dashv R\Gamma(\operatorname{Spec} A, -)`,
+restricted to $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`, into which
+$`M \mapsto \widetilde{M}` sends $`D(A)`. -/
 private noncomputable def tildeDerivedAdjunctionDQCoh :
     (DQCoh (Spec A)).lift (tilde.functor A).mapDerivedCategory
         (DQCoh.mapDerivedCategory_tildeFunctor_obj A) ⊣
@@ -204,7 +236,7 @@ private instance (M : DerivedCategory (ModuleCat.{u} A)) :
   simpa only [Functor.id_map] using this
 
 /-- The counit of the restricted derived adjunction is that of the derived adjunction on
-`D_QCoh(𝒪_{Spec A})`, hence an isomorphism. -/
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`, hence an isomorphism. -/
 private instance (K : (DQCoh (Spec A)).FullSubcategory) :
     IsIso ((tildeDerivedAdjunctionDQCoh A).counit.app K) := by
   have : IsIso ((tildeDerivedAdjunction A).counit.app ((DQCoh (Spec A)).ι.obj K)) :=
@@ -216,31 +248,35 @@ private instance (K : (DQCoh (Spec A)).FullSubcategory) :
   exact (DQCoh (Spec A)).fullyFaithfulι.isIso_of_isIso_map _
 
 variable (A) in
-/-- **The derived category of an affine scheme**
-([Stacks, Lemma 36.3.5](https://stacks.math.columbia.edu/tag/06Z0)). For a commutative ring `A`,
-the functor induced by `M ↦ M~` is an equivalence `D(A) ≌ D_QCoh(𝒪_{Spec A})` between the
-unbounded derived category of `A`-modules and the complexes of `𝒪_{Spec A}`-modules with
-quasi-coherent cohomology. Its quasi-inverse is derived global sections `RΓ(Spec A, -)`; it is the
-derived adjunction `tildeDerivedAdjunction A`, restricted to `D_QCoh(𝒪_{Spec A})`. -/
+/-- *The derived category of an affine scheme* ([Stacks, Lemma
+36.3.5](https://stacks.math.columbia.edu/tag/06Z0)). For a commutative ring {lean}`A`, the functor
+induced by $`M \mapsto \widetilde{M}` is an equivalence
+$`D(A) \simeq D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})` between the unbounded derived
+category of {lean}`A`-modules and the complexes of $`\mathcal{O}_{\operatorname{Spec} A}`-modules
+with quasi-coherent cohomology. Its quasi-inverse is derived global sections
+$`R\Gamma(\operatorname{Spec} A, -)`; it is the derived adjunction {lean}`tildeDerivedAdjunction A`,
+restricted to $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`. -/
 noncomputable def DQCoh.affineEquiv :
     DerivedCategory (ModuleCat.{u} A) ≌ (DQCoh (Spec A)).FullSubcategory :=
   (tildeDerivedAdjunctionDQCoh A).toEquivalence
 
-/-- The functor of `DQCoh.affineEquiv` is `M ↦ M~` on derived categories. -/
+/-- The functor of {name}`DQCoh.affineEquiv` is $`M \mapsto \widetilde{M}` on derived categories. -/
 @[simp]
 lemma DQCoh.affineEquiv_functor_obj_obj (M : DerivedCategory (ModuleCat.{u} A)) :
     ((DQCoh.affineEquiv A).functor.obj M).obj = (tilde.functor A).mapDerivedCategory.obj M :=
   (rfl)
 
-/-- The quasi-inverse of `DQCoh.affineEquiv` is derived global sections. -/
+/-- The quasi-inverse of {name}`DQCoh.affineEquiv` is derived global sections. -/
 @[simp]
 lemma DQCoh.affineEquiv_inverse_obj (K : (DQCoh (Spec A)).FullSubcategory) :
     (DQCoh.affineEquiv A).inverse.obj K = (derivedModuleSpecΓFunctor A).obj K.obj :=
   (rfl)
 
 variable (A) in
-/-- The functor of the affine equivalence, followed by the inclusion of `D_QCoh(𝒪_{Spec A})` into
-`D(𝒪_{Spec A})`, is naturally the functor induced by `M ↦ M~` on derived categories. -/
+/-- The functor of the affine equivalence, followed by the inclusion of
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})` into
+$`D(\mathcal{O}_{\operatorname{Spec} A})`, is naturally the functor induced by
+$`M \mapsto \widetilde{M}` on derived categories. -/
 noncomputable def DQCoh.affineEquivFunctorIso :
     (DQCoh.affineEquiv A).functor ⋙ (DQCoh (Spec A)).ι ≅ (tilde.functor A).mapDerivedCategory :=
   (DQCoh (Spec A)).liftCompιIso _ _
@@ -252,24 +288,25 @@ noncomputable def DQCoh.affineEquivInverseIso :
     (DQCoh.affineEquiv A).inverse ≅ (DQCoh (Spec A)).ι ⋙ derivedModuleSpecΓFunctor A :=
   Iso.refl _
 
-/-- On morphisms, the functor of `DQCoh.affineEquiv` is the functor induced by `M ↦ M~`, under the
-identification `DQCoh.affineEquivFunctorIso`. -/
+/-- On morphisms, the functor of {name}`DQCoh.affineEquiv` is the functor induced by
+$`M \mapsto \widetilde{M}`, under the identification {name}`DQCoh.affineEquivFunctorIso`. -/
 lemma DQCoh.affineEquiv_functor_map_hom {M N : DerivedCategory (ModuleCat.{u} A)} (f : M ⟶ N) :
     ((DQCoh.affineEquiv A).functor.map f).hom =
       (DQCoh.affineEquivFunctorIso A).hom.app M ≫ (tilde.functor A).mapDerivedCategory.map f ≫
         (DQCoh.affineEquivFunctorIso A).inv.app N :=
   (NatIso.naturality_2 (DQCoh.affineEquivFunctorIso A) f).symm
 
-/-- On morphisms, the quasi-inverse of `DQCoh.affineEquiv` is derived global sections, under the
-identification `DQCoh.affineEquivInverseIso`. -/
+/-- On morphisms, the quasi-inverse of {name}`DQCoh.affineEquiv` is derived global sections, under
+the identification {name}`DQCoh.affineEquivInverseIso`. -/
 lemma DQCoh.affineEquiv_inverse_map {K L : (DQCoh (Spec A)).FullSubcategory} (f : K ⟶ L) :
     (DQCoh.affineEquiv A).inverse.map f =
       (DQCoh.affineEquivInverseIso A).hom.app K ≫ (derivedModuleSpecΓFunctor A).map f.hom ≫
         (DQCoh.affineEquivInverseIso A).inv.app L :=
   (NatIso.naturality_2 (DQCoh.affineEquivInverseIso A) f).symm
 
-/-- The unit of `DQCoh.affineEquiv` is the unit of the derived adjunction
-`tildeDerivedAdjunction A`, under the identifications of its functor and of its quasi-inverse. -/
+/-- The unit of {name}`DQCoh.affineEquiv` is the unit of the derived adjunction
+{lean}`tildeDerivedAdjunction A`, under the identifications of its functor and of its quasi-inverse.
+-/
 @[reassoc]
 lemma DQCoh.affineEquiv_unitIso_hom_app (M : DerivedCategory (ModuleCat.{u} A)) :
     (DQCoh.affineEquiv A).unitIso.hom.app M ≫
@@ -290,8 +327,9 @@ lemma DQCoh.affineEquiv_unitIso_hom_app (M : DerivedCategory (ModuleCat.{u} A)) 
     ← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   exact Category.comp_id _
 
-/-- The counit of `DQCoh.affineEquiv` is the counit of the derived adjunction
-`tildeDerivedAdjunction A`, under the identifications of its functor and of its quasi-inverse. -/
+/-- The counit of {name}`DQCoh.affineEquiv` is the counit of the derived adjunction
+{lean}`tildeDerivedAdjunction A`, under the identifications of its functor and of its quasi-inverse.
+-/
 @[reassoc]
 lemma DQCoh.affineEquiv_counitIso_hom_app_hom (K : (DQCoh (Spec A)).FullSubcategory) :
     ((DQCoh.affineEquiv A).counitIso.hom.app K).hom =
@@ -310,17 +348,19 @@ lemma DQCoh.affineEquiv_counitIso_hom_app_hom (K : (DQCoh (Spec A)).FullSubcateg
   rw [h, Category.comp_id]
 
 variable (A) in
-/-- On complexes, the equivalence `DQCoh.affineEquiv A` followed by the inclusion of
-`D_QCoh(𝒪_{Spec A})` into `D(𝒪_{Spec A})` is `M ↦ M~` applied termwise: the comparison
-`Functor.mapDerivedCategoryFactors` of the derived functor of `M ↦ M~`. -/
+/-- On complexes, the equivalence {lean}`DQCoh.affineEquiv A` followed by the inclusion of
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})` into
+$`D(\mathcal{O}_{\operatorname{Spec} A})` is $`M \mapsto \widetilde{M}` applied termwise: the
+comparison {name}`Functor.mapDerivedCategoryFactors` of the derived functor of
+$`M \mapsto \widetilde{M}`. -/
 noncomputable def DQCoh.affineEquivFunctorFactors :
     DerivedCategory.Q ⋙ (DQCoh.affineEquiv A).functor ⋙ (DQCoh (Spec A)).ι ≅
       (tilde.functor A).mapHomologicalComplex (.up ℤ) ⋙ DerivedCategory.Q :=
   Functor.isoWhiskerLeft DerivedCategory.Q (DQCoh.affineEquivFunctorIso A) ≪≫
     (tilde.functor A).mapDerivedCategoryFactors
 
-/-- `DQCoh.affineEquivFunctorFactors` is `DQCoh.affineEquivFunctorIso` on the class of a complex,
-followed by `Functor.mapDerivedCategoryFactors`. -/
+/-- {name}`DQCoh.affineEquivFunctorFactors` is {name}`DQCoh.affineEquivFunctorIso` on the class of a
+complex, followed by {name}`Functor.mapDerivedCategoryFactors`. -/
 @[simp]
 lemma DQCoh.affineEquivFunctorFactors_hom_app (K : CochainComplex (ModuleCat.{u} A) ℤ) :
     (DQCoh.affineEquivFunctorFactors A).hom.app K =
@@ -328,10 +368,13 @@ lemma DQCoh.affineEquivFunctorFactors_hom_app (K : CochainComplex (ModuleCat.{u}
         (tilde.functor A).mapDerivedCategoryFactors.hom.app K :=
   (rfl)
 
-/-- **Derived global sections commute with cohomology on `D_QCoh`.** For a complex `K` of
-`𝒪_{Spec A}`-modules with quasi-coherent cohomology, `Hⁿ(RΓ(Spec A, K)) ≅ Γ(Spec A, Hⁿ(K))`,
-naturally in `K`. It comes from the counit isomorphism `RΓ(Spec A, K)~ ≅ K`, the commutation
-`Hⁿ(M~) ≅ Hⁿ(M)~` of the exact functor `M ↦ M~` with cohomology, and `Γ(Spec A, N~) ≅ N`. -/
+/-- *Derived global sections commute with cohomology on $`D_{\mathrm{QCoh}}`.* For a complex $`K` of
+$`\mathcal{O}_{\operatorname{Spec} A}`-modules with quasi-coherent cohomology,
+$`H^n(R\Gamma(\operatorname{Spec} A, K)) \cong \Gamma(\operatorname{Spec} A, H^n(K))`, naturally in
+$`K`. It comes from the counit isomorphism $`\widetilde{R\Gamma(\operatorname{Spec} A, K)} \cong K`,
+the commutation $`H^n(\widetilde{M}) \cong \widetilde{H^n(M)}` of the exact functor
+$`M \mapsto \widetilde{M}` with cohomology, and
+$`\Gamma(\operatorname{Spec} A, \widetilde{N}) \cong N`. -/
 noncomputable def DQCoh.homologyDerivedModuleSpecΓIso (n : ℤ) :
     (DQCoh (Spec A)).ι ⋙ derivedModuleSpecΓFunctor A ⋙ homologyFunctor (ModuleCat.{u} A) n ≅
       (DQCoh (Spec A)).ι ⋙ homologyFunctor (Spec A).Modules n ⋙ moduleSpecΓFunctor :=
@@ -347,9 +390,10 @@ noncomputable def DQCoh.homologyDerivedModuleSpecΓIso (n : ℤ) :
         fun f ↦ (tildeDerivedAdjunction A).counit.naturality f.hom)
       (homologyFunctor (Spec A).Modules n ⋙ moduleSpecΓFunctor)
 
-/-- The component of `DQCoh.homologyDerivedModuleSpecΓIso` at `K`: the unit
-`Hⁿ(RΓ K) ⟶ Γ(Hⁿ(RΓ K)~)`, followed by global sections of `Hⁿ(RΓ K)~ ≅ Hⁿ(RΓ(K)~)` and of the
-map induced on `Hⁿ` by the counit `RΓ(K)~ ⟶ K`. -/
+/-- The component of {name}`DQCoh.homologyDerivedModuleSpecΓIso` at {lean}`K`: the unit
+$`H^n(R\Gamma(K)) \to \Gamma(\widetilde{H^n(R\Gamma(K))})`, followed by global sections of
+$`\widetilde{H^n(R\Gamma(K))} \cong H^n(\widetilde{R\Gamma(K)})` and of the map induced on $`H^n` by
+the counit $`\widetilde{R\Gamma(K)} \to K`. -/
 lemma DQCoh.homologyDerivedModuleSpecΓIso_hom_app (n : ℤ) (K : (DQCoh (Spec A)).FullSubcategory) :
     (DQCoh.homologyDerivedModuleSpecΓIso n).hom.app K =
       tilde.adjunction.unit.app _ ≫
@@ -360,9 +404,10 @@ lemma DQCoh.homologyDerivedModuleSpecΓIso_hom_app (n : ℤ) (K : (DQCoh (Spec A
           ((tildeDerivedAdjunction A).counit.app K.obj)) := by
   simp [DQCoh.homologyDerivedModuleSpecΓIso]
 
-/-- **Derived global sections on `D_QCoh` are `t`-exact**: for a complex `K` of
-`𝒪_{Spec A}`-modules with quasi-coherent cohomology, `RΓ(Spec A, K)` has cohomology concentrated
-in degrees `≤ n` if and only if `K` does. -/
+/-- *Derived global sections on $`D_{\mathrm{QCoh}}` are $`t`-exact*: for a complex {lean}`K` of
+$`\mathcal{O}_{\operatorname{Spec} A}`-modules with quasi-coherent cohomology,
+$`R\Gamma(\operatorname{Spec} A, K)` has cohomology concentrated in degrees $`\le n` if and only if
+{lean}`K` does. -/
 @[simp]
 lemma DQCoh.isLE_derivedModuleSpecΓFunctor_obj_iff {K : DerivedCategory (Spec A).Modules}
     (hK : DQCoh (Spec A) K) (n : ℤ) :
@@ -373,9 +418,10 @@ lemma DQCoh.isLE_derivedModuleSpecΓFunctor_obj_iff {K : DerivedCategory (Spec A
   rw [← (tilde.functor A).isLE_mapDerivedCategory_obj_iff]
   exact ⟨fun _ ↦ TStructure.t.isLE_of_iso e n, fun _ ↦ TStructure.t.isLE_of_iso e.symm n⟩
 
-/-- **Derived global sections on `D_QCoh` are `t`-exact**: for a complex `K` of
-`𝒪_{Spec A}`-modules with quasi-coherent cohomology, `RΓ(Spec A, K)` has cohomology concentrated
-in degrees `≥ n` if and only if `K` does. -/
+/-- *Derived global sections on $`D_{\mathrm{QCoh}}` are $`t`-exact*: for a complex {lean}`K` of
+$`\mathcal{O}_{\operatorname{Spec} A}`-modules with quasi-coherent cohomology,
+$`R\Gamma(\operatorname{Spec} A, K)` has cohomology concentrated in degrees $`\ge n` if and only if
+{lean}`K` does. -/
 @[simp]
 lemma DQCoh.isGE_derivedModuleSpecΓFunctor_obj_iff {K : DerivedCategory (Spec A).Modules}
     (hK : DQCoh (Spec A) K) (n : ℤ) :
@@ -387,30 +433,36 @@ lemma DQCoh.isGE_derivedModuleSpecΓFunctor_obj_iff {K : DerivedCategory (Spec A
   exact ⟨fun _ ↦ TStructure.t.isGE_of_iso e n, fun _ ↦ TStructure.t.isGE_of_iso e.symm n⟩
 
 variable (A) in
-/-- The functor of `DQCoh.affineEquiv`, induced by `M ↦ M~`, commutes with shifts: it is the
-functor `D(A) ⥤ D(𝒪_{Spec A})` induced by `M ↦ M~`, with values in `D_QCoh(𝒪_{Spec A})`. -/
+/-- The functor of {name}`DQCoh.affineEquiv`, induced by $`M \mapsto \widetilde{M}`, commutes with
+shifts: it is the functor $`D(A) \to D(\mathcal{O}_{\operatorname{Spec} A})` induced by
+$`M \mapsto \widetilde{M}`, with values in
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`. -/
 noncomputable instance DQCoh.commShiftAffineEquivFunctor :
     (DQCoh.affineEquiv A).functor.CommShift ℤ :=
   inferInstanceAs (((DQCoh (Spec A)).lift (tilde.functor A).mapDerivedCategory
     (DQCoh.mapDerivedCategory_tildeFunctor_obj A)).CommShift ℤ)
 
-/-- The identification `DQCoh.affineEquivFunctorIso` of the functor of `DQCoh.affineEquiv` with
-the functor `D(A) ⥤ D(𝒪_{Spec A})` induced by `M ↦ M~` is compatible with the shifts. -/
+/-- The identification {name}`DQCoh.affineEquivFunctorIso` of the functor of
+{name}`DQCoh.affineEquiv` with the functor $`D(A) \to D(\mathcal{O}_{\operatorname{Spec} A})`
+induced by $`M \mapsto \widetilde{M}` is compatible with the shifts. -/
 instance DQCoh.affineEquivFunctorIso_hom_commShift :
     NatTrans.CommShift (DQCoh.affineEquivFunctorIso A).hom ℤ :=
   inferInstanceAs (NatTrans.CommShift ((DQCoh (Spec A)).liftCompιIso
     (tilde.functor A).mapDerivedCategory (DQCoh.mapDerivedCategory_tildeFunctor_obj A)).hom ℤ)
 
 variable (A) in
-/-- The functor of `DQCoh.affineEquiv`, induced by `M ↦ M~`, is a triangulated functor. -/
+/-- The functor of {name}`DQCoh.affineEquiv`, induced by $`M \mapsto \widetilde{M}`, is a
+triangulated functor. -/
 instance DQCoh.affineEquiv_functor_isTriangulated : (DQCoh.affineEquiv A).functor.IsTriangulated :=
   inferInstanceAs ((DQCoh (Spec A)).lift (tilde.functor A).mapDerivedCategory
     (DQCoh.mapDerivedCategory_tildeFunctor_obj A)).IsTriangulated
 
 variable (A) in
-/-- **The affine equivalence is `t`-exact**: the functor of `DQCoh.affineEquiv A`, induced by
-`M ↦ M~`, is `t`-exact for the standard `t`-structure of `D(A)` and the standard `t`-structure
-`DQCoh.tStructure (Spec A)` of `D_QCoh(𝒪_{Spec A})`, because `M ↦ M~` is exact. -/
+/-- *The affine equivalence is $`t`-exact*: the functor of {lean}`DQCoh.affineEquiv A`, induced by
+$`M \mapsto \widetilde{M}`, is $`t`-exact for the standard $`t`-structure of $`D(A)` and the
+standard $`t`-structure {lean}`DQCoh.tStructure (Spec A)` of
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`, because $`M \mapsto \widetilde{M}` is
+exact. -/
 instance DQCoh.affineEquiv_functor_tExact :
     (DQCoh.affineEquiv A).functor.TExact TStructure.t (DQCoh.tStructure (Spec A)) :=
   inferInstanceAs (((DQCoh (Spec A)).lift (tilde.functor A).mapDerivedCategory

@@ -8,29 +8,34 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of quasicoherent sheaves along morphisms of spectra
 
-Let `φ : R ⟶ S` be a morphism of commutative rings. The induced morphism
-`Spec S ⟶ Spec R` is affine, hence quasi-compact and separated, so pushforward along it
-preserves quasicoherent modules by
-`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_pushforward`.
+Let $`\varphi : R \longrightarrow S` be a morphism of commutative rings. The induced morphism
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is affine, hence quasi-compact and
+separated, so pushforward along it preserves quasicoherent modules by
+{name}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_pushforward`.
 
-The resulting functor `QuasicoherentSheaf.pushforwardSpecMap` is the pushforward operation along
-a morphism of spectra. It is compatible with identities and composition of ring maps. This
-calculation is the affine-local input for constructing the
-quasicoherent coordinate algebra `p_* 𝒪_V` of an affine morphism `p : V ⟶ X`.
+The resulting functor
+{forward (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pushforwardSpecMap)}`QuasicoherentSheaf.pushforwardSpecMap`
+is the pushforward operation along a morphism of spectra. It is compatible with identities and
+composition of ring maps. This calculation is the affine-local input for constructing the
+quasicoherent coordinate algebra $`p_* \mathcal{O}_V` of an affine morphism
+$`p : V \longrightarrow X`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pushforwardSpecMap`: the induced functor on
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pushforwardSpecMap`: the induced functor on
   quasicoherent sheaves;
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pushforwardSpecMapId`,
-  `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pushforwardSpecMapComp`: its compatibility with
-  identities and composition.
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullbackPushforwardSpecMapAdjunction`: pullback
-  of quasicoherent sheaves along a morphism of spectra is left adjoint to this pushforward.
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pushforwardSpecMapId`,
+  {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pushforwardSpecMapComp`: its compatibility
+  with identities and composition.
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullbackPushforwardSpecMapAdjunction`:
+  pullback of quasicoherent sheaves along a morphism of spectra is left adjoint to this pushforward.
 
 ## References
 
@@ -142,7 +147,7 @@ theorem pushforwardSpecMapComp_inv_app_hom {T : CommRingCat.{u}} (f : R ⟶ S) (
 
 /-- Pullback of quasicoherent sheaves along the morphism of spectra induced by a ring
 homomorphism is left adjoint to pushforward. It is the restriction of Mathlib's
-`Scheme.Modules.pullbackPushforwardAdjunction` to quasicoherent sheaves. -/
+{name}`Scheme.Modules.pullbackPushforwardAdjunction` to quasicoherent sheaves. -/
 def pullbackPushforwardSpecMapAdjunction (f : R ⟶ S) :
     pullback (Spec.map f) ⊣ pushforwardSpecMap f :=
   (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map f)).restrictFullyFaithful

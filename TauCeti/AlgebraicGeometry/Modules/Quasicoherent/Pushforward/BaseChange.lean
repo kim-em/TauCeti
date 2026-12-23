@@ -15,43 +15,50 @@ import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparate
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change for the pushforward of quasi-coherent sheaves
 
-Consider a commutative square of schemes `g' ≫ f = f' ≫ g`, with `g' : X' ⟶ X`, `f : X ⟶ S`,
-`f' : X' ⟶ S'` and `g : S' ⟶ S`, and the base change morphism `g^* f_* M ⟶ f'_* g'^* M` of sheaves
-of modules (`Scheme.Modules.pushforwardBaseChange`).
+Consider a commutative square of schemes $`g' \gg f = f' \gg g`, with $`g' : X' \longrightarrow X`,
+$`f : X \longrightarrow S`, $`f' : X' \longrightarrow S'` and $`g : S' \longrightarrow S`, and the
+base change morphism $`g^* f_* M \longrightarrow f'_* g'^* M` of sheaves of modules
+({name (full := AlgebraicGeometry.Scheme.Modules.pushforwardBaseChange)}`Scheme.Modules.pushforwardBaseChange`).
 
-When the square is cartesian, `f` is quasi-compact and quasi-separated, `g` is flat and `M` is
+When the square is cartesian, $`f` is quasi-compact and quasi-separated, $`g` is flat and $`M` is
 quasi-coherent, the base change morphism is an isomorphism
-(`Scheme.Modules.isIso_pushforwardBaseChange_app`). This is flat base change for the direct image
-in degree zero. It suffices to check bijectivity on sections over the affine opens `W'` of `S'`
-lying over affine opens `W` of `S`, since these form a basis
-(`Scheme.Hom.isBasis_range_affineOpens_le_preimage`). There both sides are base changes of
-`Γ(f⁻¹ W, M)` from `Γ(S, W)` to `Γ(S', W')`: the source because `f_* M` is quasi-coherent and
-`W`, `W'` are affine (`Scheme.Hom.isBaseChange_pullbackSectionsLE`), and the target by flat
-base change of sections over the quasi-compact quasi-separated open `f⁻¹ W`
-(`Scheme.Hom.isBaseChange_pullbackSectionsLEBaseLinear_of_isQuasiSeparated`). The base change
-morphism is compatible with both identifications, so it is bijective
-(`IsBaseChange.bijective_iff_of_comp_eq`).
+({forward (full := AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app)}`Scheme.Modules.isIso_pushforwardBaseChange_app`).
+This is flat base change for the direct image in degree zero. It suffices to check bijectivity on
+sections over the affine opens $`W'` of $`S'` lying over affine opens $`W` of $`S`, since these form
+a basis
+({name (full := AlgebraicGeometry.Scheme.Hom.isBasis_range_affineOpens_le_preimage)}`Scheme.Hom.isBasis_range_affineOpens_le_preimage`).
+There both sides are base changes of $`\Gamma(f^{-1} W, M)` from $`\Gamma(S, W)` to
+$`\Gamma(S', W')`: the source because $`f_* M` is quasi-coherent and $`W`, $`W'` are affine
+({name (full := AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLE)}`Scheme.Hom.isBaseChange_pullbackSectionsLE`),
+and the target by flat base change of sections over the quasi-compact quasi-separated open
+$`f^{-1} W`
+({name (full := AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLEBaseLinear_of_isQuasiSeparated)}`Scheme.Hom.isBaseChange_pullbackSectionsLEBaseLinear_of_isQuasiSeparated`).
+The base change morphism is compatible with both identifications, so it is bijective
+({name}`IsBaseChange.bijective_iff_of_comp_eq`).
 
-If `f` is affine, the comparison is an isomorphism for arbitrary cartesian base change
-(`Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`).
+If $`f` is affine, the comparison is an isomorphism for arbitrary cartesian base change
+({forward (full := AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom)}`Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.bijective_pushforwardBaseChange_app_app`: flat base change on
-  the sections over an affine open lying over an affine open;
-* `AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app`: **flat base change**, the
-  base change morphism `g^* f_* M ⟶ f'_* g'^* M` is an isomorphism for quasi-compact
-  quasi-separated `f`, flat `g` and quasi-coherent `M`;
-* `AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`: arbitrary
-  cartesian base change for an affine morphism and a quasi-coherent module.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bijective_pushforwardBaseChange_app_app`: flat base
+  change on the sections over an affine open lying over an affine open;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app`: *flat base change*,
+  the base change morphism $`g^* f_* M \longrightarrow f'_* g'^* M` is an isomorphism for
+  quasi-compact quasi-separated $`f`, flat $`g` and quasi-coherent $`M`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isIso_pushforwardBaseChange_app_of_isAffineHom`:
+  arbitrary cartesian base change for an affine morphism and a quasi-coherent module.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.9.3.
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.9.3.
 * [The Stacks Project, Lemma 30.5.2](https://stacks.math.columbia.edu/tag/02KH).
 -/
 
@@ -121,10 +128,10 @@ private theorem bijective_pushforwardBaseChange_app_app_aux (H : IsPullback g' f
     ((pushforwardBaseChange_app_app_pullbackSectionsLE H.toCommSq M W W' h s).trans
       (Scheme.Hom.pullbackSectionsLEBaseLinear_apply g' M _ h _ _ _ s).symm)).mpr hβ
 
-/-- **Flat base change on sections over affine opens.** For a cartesian square
-`g' ≫ f = f' ≫ g` with `f` quasi-compact and quasi-separated and `g` flat, a quasi-coherent sheaf
-`M` on `X`, and affine opens `W` of `S` and `W' ⊆ g⁻¹ W` of `S'`, the base change morphism is
-bijective on the sections over `W'`. -/
+/-- *Flat base change on sections over affine opens.* For a cartesian square $`g' \gg f = f' \gg g`
+with {lean}`f` quasi-compact and quasi-separated and {lean}`g` flat, a quasi-coherent sheaf
+{lean}`M` on {lean}`X`, and affine opens {lean}`W` of {lean}`S` and $`W' \subseteq g^{-1} W` of
+{lean}`S'`, the base change morphism is bijective on the sections over {lean}`W'`. -/
 theorem bijective_pushforwardBaseChange_app_app (H : IsPullback g' f' f g) [QuasiCompact f]
     [QuasiSeparated f] [Flat g] (M : X.Modules) [M.IsQuasicoherent] {W : S.Opens}
     (hW : IsAffineOpen W) {W' : S'.Opens} (hW' : IsAffineOpen W') (h : W' ≤ g ⁻¹ᵁ W) :
@@ -132,10 +139,10 @@ theorem bijective_pushforwardBaseChange_app_app (H : IsPullback g' f' f g) [Quas
   bijective_pushforwardBaseChange_app_app_aux H M hW hW' h (.inr inferInstance)
 
 
-/-- **Flat base change for the direct image of a quasi-coherent sheaf.** For a cartesian square
-of schemes `g' ≫ f = f' ≫ g`, with `f : X ⟶ S` quasi-compact and quasi-separated and `g : S' ⟶ S`
-flat, and a quasi-coherent sheaf `M` on `X`, the base change morphism
-`g^* f_* M ⟶ f'_* g'^* M` is an isomorphism. -/
+/-- *Flat base change for the direct image of a quasi-coherent sheaf.* For a cartesian square of
+schemes $`g' \gg f = f' \gg g`, with $`f : X \longrightarrow S` quasi-compact and quasi-separated
+and $`g : S' \longrightarrow S` flat, and a quasi-coherent sheaf {lean}`M` on {lean}`X`, the base
+change morphism $`g^* f_* M \longrightarrow f'_* g'^* M` is an isomorphism. -/
 theorem isIso_pushforwardBaseChange_app (H : IsPullback g' f' f g) [QuasiCompact f]
     [QuasiSeparated f] [Flat g] (M : X.Modules) [M.IsQuasicoherent] :
     IsIso ((pushforwardBaseChange H.toCommSq).app M) :=

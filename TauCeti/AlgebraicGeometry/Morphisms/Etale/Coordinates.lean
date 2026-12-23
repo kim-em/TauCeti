@@ -9,50 +9,57 @@ public import TauCeti.AlgebraicGeometry.AffineSpace.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Etale.FormallyEtale
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.EtaleCoordinates
 public import TauCeti.AlgebraicGeometry.Scheme.SectionValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale coordinates on an open of a scheme
 
-Let `f : X ⟶ S` be a morphism of schemes, `U` an open of `X` and `z : n → Γ(X, U)` a family of
-regular functions on `U`. The functions `z` are *étale coordinates* on `U` if the morphism
-`U ⟶ 𝔸(n; S)` over `S` that they define is formally étale. In terms of points: along every
-surjective ring homomorphism `ψ : C ⟶ C'` whose kernel has square zero, a `C'`-valued point of `U`
-lifts to a `C`-valued point over a given `C`-valued point of `S`, and the lift is unique once lifts
-to `C` of the values of the `z i` are prescribed.
+Let $`f : X \longrightarrow S` be a morphism of schemes, $`U` an open of $`X` and
+$`z : n \to \Gamma(X, U)` a family of regular functions on $`U`. The functions $`z` are _étale
+coordinates_ on $`U` if the morphism {forward_lean (ns := AlgebraicGeometry)}`U ⟶ 𝔸(n; S)` over $`S`
+that they define is formally étale. In terms of points: along every surjective ring homomorphism
+$`\psi : C \longrightarrow C'` whose kernel has square zero, a $`C'`-valued point of $`U` lifts to a
+$`C`-valued point over a given $`C`-valued point of $`S`, and the lift is unique once lifts to $`C`
+of the values of the $`z(i)` are prescribed.
 
-The index type `n` lives in the universe of the schemes, as Mathlib's affine space `𝔸(n; S)`
-requires; for `d` coordinates use `ULift (Fin d)`.
+The index type $`n` lives in the universe of the schemes, as Mathlib's affine space
+{forward_lean (ns := AlgebraicGeometry)}`𝔸(n; S)` requires; for $`d` coordinates use
+{forward_lean}`ULift (Fin d)`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.IsEtaleCoordinates`: `f.IsEtaleCoordinates U z` says that the
-  morphism `U ⟶ 𝔸(n; S)` with coordinates `z` is formally étale.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsEtaleCoordinates`:
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`IsEtaleCoordinates f U z` says that the
+  morphism {forward_lean (ns := AlgebraicGeometry)}`U ⟶ 𝔸(n; S)` with coordinates $`z` is formally
+  étale.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isEtaleCoordinates_iff_existsUnique_lift`: the characterisation by
-  unique lifting of points with prescribed values of the coordinates, along surjective ring
-  homomorphisms with square-zero kernel.
-* `AlgebraicGeometry.Scheme.Hom.IsEtaleCoordinates.existsUnique_lift`: the lifting property of
+* {forward}`AlgebraicGeometry.Scheme.Hom.isEtaleCoordinates_iff_existsUnique_lift`: the
+  characterisation by unique lifting of points with prescribed values of the coordinates, along
+  surjective ring homomorphisms with square-zero kernel.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsEtaleCoordinates.existsUnique_lift`: the lifting property
+  of étale coordinates.
+* {forward}`AlgebraicGeometry.AffineSpace.isEtaleCoordinates_coord`: the standard coordinates of
+  affine space are étale coordinates.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsEtaleCoordinates.mono`: étale coordinates restrict to
+  étale coordinates on a smaller open.
+* {forward}`AlgebraicGeometry.SmoothOfRelativeDimension.exists_isEtaleCoordinates`: if $`f` is
+  smooth of relative dimension $`d`, every point of $`X` has an affine open neighbourhood with $`d`
   étale coordinates.
-* `AlgebraicGeometry.AffineSpace.isEtaleCoordinates_coord`: the standard coordinates of affine
-  space are étale coordinates.
-* `AlgebraicGeometry.Scheme.Hom.IsEtaleCoordinates.mono`: étale coordinates restrict to étale
-  coordinates on a smaller open.
-* `AlgebraicGeometry.SmoothOfRelativeDimension.exists_isEtaleCoordinates`: if `f` is smooth of
-  relative dimension `d`, every point of `X` has an affine open neighbourhood with `d` étale
-  coordinates.
 
 ## References
 
 * [Stacks Project, Definition 37.8.1](https://stacks.math.columbia.edu/tag/02HG), formally étale
   morphisms, and [Tag 054L](https://stacks.math.columbia.edu/tag/054L), étale coordinates on a
   smooth morphism.
-* Compare `New.IsSqZeroExt`, `New.IsEtaleChart` and `New.exists_isEtaleChart`
-  (`Lib/Shimura/AbelianScheme/TangentCoordinates`, in the folder `grh` of
-  https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), cited for étale coordinates defined by unique lifting of points
-  along square-zero extensions.
+* Compare the source's square-zero extension predicate, the source's étale chart predicate and the
+  source's existence theorem for étale charts (Lib/Shimura/AbelianScheme/TangentCoordinates, in the
+  folder grh of https://github.com/lsernau/grh-lean, commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), cited for
+  étale coordinates defined by unique lifting of points along square-zero extensions.
 -/
 
 public section
@@ -67,9 +74,10 @@ variable {X S : Scheme.{u}} {n : Type u}
 
 namespace AffineSpace
 
-/-- A ring-valued point `w` of an open `U` of `X` is mapped by the morphism `U ⟶ 𝔸(n; S)` with
-coordinates `z` to the point over `t` with coordinates `c` exactly when `w` lies over `t` and the
-functions `z i` take the values `c i` at `w`. -/
+/-- A ring-valued point {lean}`w` of an open {lean}`U` of {lean}`X` is mapped by the morphism
+{forward_lean}`U ⟶ 𝔸(n; S)` with coordinates {lean}`z` to the point over {lean}`t` with coordinates
+{lean}`c` exactly when {lean}`w` lies over {lean}`t` and the functions $`z(i)` take the values
+$`c(i)` at {lean}`w`. -/
 theorem comp_homOfVector_ι_eq_iff (f : X ⟶ S) (U : X.Opens) (z : n → Γ(X, U))
     {C : CommRingCat.{u}} (w : Spec C ⟶ U.toScheme) (t : Spec C ⟶ S) (c : n → C) :
     w ≫ homOfVector (U.ι ≫ f) (fun i ↦ U.topIso.inv (z i)) =
@@ -84,10 +92,11 @@ end AffineSpace
 
 namespace Scheme.Hom
 
-/-- Regular functions `z : n → Γ(X, U)` on an open `U` of a scheme `X` over `S` are *étale
-coordinates* on `U` if the morphism `U ⟶ 𝔸(n; S)` over `S` with coordinates `z` is formally étale.
-See `AlgebraicGeometry.Scheme.Hom.isEtaleCoordinates_iff_existsUnique_lift` for the description by
-unique lifting of points with prescribed values of the coordinates. -/
+/-- Regular functions $`z : n \to \Gamma(X, U)` on an open {lean}`U` of a scheme {lean}`X` over
+{lean}`S` are *étale coordinates* on {lean}`U` if the morphism {forward_lean}`U ⟶ 𝔸(n; S)` over
+{lean}`S` with coordinates {lean}`z` is formally étale. See
+{forward}`AlgebraicGeometry.Scheme.Hom.isEtaleCoordinates_iff_existsUnique_lift` for the description
+by unique lifting of points with prescribed values of the coordinates. -/
 def IsEtaleCoordinates (f : X ⟶ S) (U : X.Opens) (z : n → Γ(X, U)) : Prop :=
   TauCeti.AlgebraicGeometry.FormallyEtale
     (AffineSpace.homOfVector (U.ι ≫ f) fun i ↦ U.topIso.inv (z i))
@@ -99,7 +108,7 @@ theorem isEtaleCoordinates_iff (f : X ⟶ S) (U : X.Opens) (z : n → Γ(X, U)) 
       (AffineSpace.homOfVector (U.ι ≫ f) fun i ↦ U.topIso.inv (z i)) :=
   Iff.rfl
 
-/-- Étale coordinates on `U` restrict to étale coordinates on every smaller open. -/
+/-- Étale coordinates on {lean}`U` restrict to étale coordinates on every smaller open. -/
 theorem IsEtaleCoordinates.mono {f : X ⟶ S} {U V : X.Opens} {z : n → Γ(X, U)}
     (hz : f.IsEtaleCoordinates U z) (h : V ≤ U) :
     f.IsEtaleCoordinates V fun i ↦ X.presheaf.map (homOfLE h).op (z i) := by
@@ -114,11 +123,12 @@ theorem IsEtaleCoordinates.mono {f : X ⟶ S} {U V : X.Opens} {z : n → Γ(X, U
   rw [e]
   infer_instance
 
-/-- The lifting property of étale coordinates `z` on `U`: let `ψ : C ⟶ C'` be a surjective ring
-homomorphism whose kernel has square zero, `y'` a `C'`-valued point of `X` that factors through `U`
-and lies over a `C`-valued point `t` of `S`, and `c i` lifts to `C` of the values of the `z i` at
-`y'`. Then `y'` lifts to exactly one `C`-valued point of `X` over `t` at which the `z i` take the
-values `c i`. -/
+/-- The lifting property of étale coordinates {lean}`z` on {lean}`U`: let
+$`\psi : C \longrightarrow C'` be a surjective ring homomorphism whose kernel has square zero,
+{lean}`y'` a {lean}`C'`-valued point of {lean}`X` that factors through {lean}`U` and lies over a
+{lean}`C`-valued point {lean}`t` of {lean}`S`, and $`c(i)` lifts to {lean}`C` of the values of the
+$`z(i)` at {lean}`y'`. Then {lean}`y'` lifts to exactly one {lean}`C`-valued point of {lean}`X` over
+{lean}`t` at which the $`z(i)` take the values $`c(i)`. -/
 theorem IsEtaleCoordinates.existsUnique_lift {f : X ⟶ S} {U : X.Opens} {z : n → Γ(X, U)}
     (hz : f.IsEtaleCoordinates U z) {C C' : CommRingCat.{u}} (ψ : C ⟶ C')
     (hψ : Function.Surjective ψ) (hker : RingHom.ker ψ.hom ^ 2 = ⊥) (y' : Spec C' ⟶ X)
@@ -138,10 +148,11 @@ theorem IsEtaleCoordinates.existsUnique_lift {f : X ⟶ S} {U : X.Opens} {z : n 
   obtain ⟨w, rfl, hw⟩ := exists_comp_ι_eq_of_comp_eq_comp_ι (Spec.map ψ) y w' hy₁
   rw [hu w ⟨hw, (AffineSpace.comp_homOfVector_ι_eq_iff f U z w t c).2 ⟨hy₂, hy₃⟩⟩]
 
-/-- Regular functions `z` on an open `U` of `X` are étale coordinates exactly when, along every
-surjective ring homomorphism `ψ : C ⟶ C'` whose kernel has square zero, every `C'`-valued point of
-`U` over a `C`-valued point `t` of `S` lifts uniquely to a `C`-valued point over `t` with prescribed
-lifts `c i` of the values of the `z i`. -/
+/-- Regular functions {lean}`z` on an open {lean}`U` of {lean}`X` are étale coordinates exactly
+when, along every surjective ring homomorphism $`\psi : C \longrightarrow C'` whose kernel has
+square zero, every $`C'`-valued point of {lean}`U` over a $`C`-valued point $`t` of {lean}`S` lifts
+uniquely to a $`C`-valued point over $`t` with prescribed lifts $`c(i)` of the values of the
+$`z(i)`. -/
 theorem isEtaleCoordinates_iff_existsUnique_lift (f : X ⟶ S) (U : X.Opens) (z : n → Γ(X, U)) :
     f.IsEtaleCoordinates U z ↔
       ∀ ⦃C C' : CommRingCat.{u}⦄ (ψ : C ⟶ C'), Function.Surjective ψ →
@@ -173,7 +184,7 @@ theorem isEtaleCoordinates_iff_existsUnique_lift (f : X ⟶ S) (U : X.Opens) (z 
 
 end Scheme.Hom
 
-/-- The standard coordinates of the affine space `𝔸(n; S)` are étale coordinates on it. -/
+/-- The standard coordinates of the affine space {lean}`𝔸(n; S)` are étale coordinates on it. -/
 theorem AffineSpace.isEtaleCoordinates_coord (S : Scheme.{u}) (n : Type u) :
     (𝔸(n; S) ↘ S).IsEtaleCoordinates ⊤ (AffineSpace.coord S) := by
   have h : AffineSpace.homOfVector ((⊤ : 𝔸(n; S).Opens).ι ≫ 𝔸(n; S) ↘ S)
@@ -188,8 +199,9 @@ theorem AffineSpace.isEtaleCoordinates_coord (S : Scheme.{u}) (n : Type u) :
   rw [Scheme.Hom.isEtaleCoordinates_iff, h]
   infer_instance
 
-/-- If `f : X ⟶ S` is smooth of relative dimension `d`, every point of `X` has an affine open
-neighbourhood with `d` étale coordinates, indexed by `ULift (Fin d)`. -/
+/-- If $`f : X \longrightarrow S` is smooth of relative dimension {lean}`d`, every point of
+{lean}`X` has an affine open neighbourhood with {lean}`d` étale coordinates, indexed by
+{lean}`ULift (Fin d)`. -/
 theorem SmoothOfRelativeDimension.exists_isEtaleCoordinates (f : X ⟶ S) (d : ℕ)
     [SmoothOfRelativeDimension d f] (x : X) :
     ∃ (V : X.Opens) (z : ULift.{u} (Fin d) → Γ(X, V)),

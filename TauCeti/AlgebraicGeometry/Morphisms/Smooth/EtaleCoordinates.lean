@@ -7,31 +7,38 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale coordinates on smooth morphisms
 
-A morphism `f : X ⟶ S` that is smooth of relative dimension `n` is, locally on `X`, étale over
-the affine space `𝔸(Fin n; S)`: every point of `X` has an affine open neighbourhood `V` with an
-étale morphism `V ⟶ 𝔸(Fin n; S)` over `S`. Without a fixed relative dimension, a smooth morphism is
-étale over some affine space `𝔸(Fin n; S)` near each point, with `n` depending on the point.
+A morphism $`f : X \longrightarrow S` that is smooth of relative dimension $`n` is, locally on $`X`,
+étale over the affine space {forward_lean (ns := AlgebraicGeometry)}`𝔸(Fin n; S)`: every point of
+$`X` has an affine open neighbourhood $`V` with an étale morphism
+{forward_lean (ns := AlgebraicGeometry)}`V ⟶ 𝔸(Fin n; S)` over $`S`. Without a fixed relative
+dimension, a smooth morphism is étale over some affine space
+{forward_lean (ns := AlgebraicGeometry)}`𝔸(Fin n; S)` near each point, with $`n` depending on the
+point.
 
 This reduces local questions about smooth morphisms to affine space, for instance the computation
 of the rank of the relative Frobenius of a smooth morphism.
 
 ## Main declarations
 
-* `AlgebraicGeometry.SmoothOfRelativeDimension.exists_etale_affineSpace`: étale coordinates
-  for a morphism smooth of relative dimension `n`.
-* `AlgebraicGeometry.Smooth.exists_etale_affineSpace`: étale coordinates for a smooth morphism.
+* {forward}`AlgebraicGeometry.SmoothOfRelativeDimension.exists_etale_affineSpace`: étale coordinates
+  for a morphism smooth of relative dimension $`n`.
+* {forward}`AlgebraicGeometry.Smooth.exists_etale_affineSpace`: étale coordinates for a smooth
+  morphism.
 
 ## References
 
 * The Stacks Project, [Tag 054L](https://stacks.math.columbia.edu/tag/054L).
 
 The ring-theoretic input is Mathlib's
-`RingHom.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`: a standard smooth ring
-map of relative dimension `n` factors through an étale map out of the polynomial ring in `n`
+{name}`RingHom.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`: a standard smooth
+ring map of relative dimension $`n` factors through an étale map out of the polynomial ring in $`n`
 variables.
 -/
 
@@ -45,7 +52,7 @@ universe u
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 
-/-- A chart of `f` on which the ring map factors étale through a polynomial ring gives étale
+/-- A chart of {lean}`f` on which the ring map factors étale through a polynomial ring gives étale
 coordinates on the chart. -/
 private theorem exists_etale_affineSpace_of_appLE {f} {U : S.Opens} (hU : IsAffineOpen U)
     {V : X.Opens} (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U) {σ : Type u}
@@ -63,9 +70,9 @@ private theorem exists_etale_affineSpace_of_appLE {f} {U : S.Opens} (hU : IsAffi
       ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, hφC, CommRingCat.ofHom_hom,
       IsAffineOpen.SpecMap_appLE_fromSpec f hU hV e, IsAffineOpen.isoSpec_hom_fromSpec_assoc]
 
-/-- A chart of `f` on which the ring map factors étale through a polynomial ring in `n` variables
-gives étale coordinates on the chart, valued in `𝔸(ULift (Fin n); S)` as for
-`AffineSpace.smoothOfRelativeDimension_fin`. -/
+/-- A chart of {lean}`f` on which the ring map factors étale through a polynomial ring in {lean}`n`
+variables gives étale coordinates on the chart, valued in {lean}`𝔸(ULift (Fin n); S)` as for
+{name}`AffineSpace.smoothOfRelativeDimension_fin`. -/
 private theorem exists_etale_affineSpace_ulift_of_appLE {f} {U : S.Opens} (hU : IsAffineOpen U)
     {V : X.Opens} (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U) {n : ℕ}
     (φ : MvPolynomial (Fin n) Γ(S, U) →+* Γ(X, V))
@@ -79,9 +86,10 @@ private theorem exists_etale_affineSpace_ulift_of_appLE {f} {U : S.Opens} (hU : 
   ext a
   simp [r]
 
-/-- **Étale coordinates.** If `f : X ⟶ S` is smooth of relative dimension `n`, then every point
-of `X` has an affine open neighbourhood `V` with an étale morphism `V ⟶ 𝔸(Fin n; S)` over `S`
-(the variables are indexed by `ULift (Fin n)`, as in `AffineSpace.smoothOfRelativeDimension_fin`).
+/-- *Étale coordinates.* If $`f : X \longrightarrow S` is smooth of relative dimension {lean}`n`,
+then every point of {lean}`X` has an affine open neighbourhood $`V` with an étale morphism
+{forward_lean}`V ⟶ 𝔸(Fin n; S)` over {lean}`S` (the variables are indexed by {lean}`ULift (Fin n)`,
+as in {name}`AffineSpace.smoothOfRelativeDimension_fin`).
 -/
 theorem SmoothOfRelativeDimension.exists_etale_affineSpace (n : ℕ)
     [SmoothOfRelativeDimension n f] (x : X) :
@@ -92,9 +100,10 @@ theorem SmoothOfRelativeDimension.exists_etale_affineSpace (n : ℕ)
   obtain ⟨φ, hφC, hφ⟩ := hf.exists_etale_mvPolynomial
   exact ⟨V, hV, hx, exists_etale_affineSpace_ulift_of_appLE hU hV e φ hφC hφ⟩
 
-/-- **Étale coordinates.** If `f : X ⟶ S` is smooth, then every point of `X` has an affine open
-neighbourhood `V` with an étale morphism `V ⟶ 𝔸(Fin n; S)` over `S`, for some `n` (the variables
-are indexed by `ULift (Fin n)`, as in `AffineSpace.smoothOfRelativeDimension_fin`). -/
+/-- *Étale coordinates.* If $`f : X \longrightarrow S` is smooth, then every point of {lean}`X` has
+an affine open neighbourhood $`V` with an étale morphism {forward_lean}`V ⟶ 𝔸(Fin n; S)` over
+{lean}`S`, for some $`n` (the variables are indexed by {forward_lean}`ULift (Fin n)`, as in
+{name}`AffineSpace.smoothOfRelativeDimension_fin`). -/
 theorem Smooth.exists_etale_affineSpace [Smooth f] (x : X) :
     ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧ ∃ n : ℕ,
       ∃ g : V.toScheme ⟶ 𝔸(ULift.{u} (Fin n); S), Etale g ∧

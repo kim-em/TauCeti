@@ -14,51 +14,54 @@ public import Mathlib.CategoryTheory.MorphismProperty.Descent
 import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
 import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth morphisms of pure relative dimension
 
-A morphism of schemes is smooth of relative dimension `n` exactly when it is smooth and has pure
-relative dimension `n`, since near every point a smooth morphism is smooth of some relative
+A morphism of schemes is smooth of relative dimension $`n` exactly when it is smooth and has pure
+relative dimension $`n`, since near every point a smooth morphism is smooth of some relative
 dimension, and a nonempty open has only one pure relative dimension. This lets one establish a
 fixed smooth relative dimension from smoothness together with every fibre being pure of dimension
-`n`, without exhibiting standard smooth charts of that dimension.
+$`n`, without exhibiting standard smooth charts of that dimension.
 
-The same comparison shows that relative dimension descends along smooth surjections: if `g` is
-surjective and smooth of relative dimension `m`, `f` is locally of finite presentation, and `g ≫ f`
-is smooth of relative dimension `m + n`, then `f` is smooth of relative dimension `n`. This
-computes the relative dimension of a smooth scheme from a smooth cover of known relative dimension,
-as for the fine modular curve `Y₁(N)`.
+The same comparison shows that relative dimension descends along smooth surjections: if $`g` is
+surjective and smooth of relative dimension $`m`, $`f` is locally of finite presentation, and
+$`g \gg f` is smooth of relative dimension $`m + n`, then $`f` is smooth of relative dimension $`n`.
+This computes the relative dimension of a smooth scheme from a smooth cover of known relative
+dimension, as for the fine modular curve $`Y_1(N)`.
 
-Consequently, on the smooth locus of a morphism of pure relative dimension `n` the morphism is
-smooth of relative dimension `n`. For `n = 1`, such as the smooth locus of a nodal relative curve,
+Consequently, on the smooth locus of a morphism of pure relative dimension $`n` the morphism is
+smooth of relative dimension $`n`. For $`n = 1`, such as the smooth locus of a nodal relative curve,
 this is the hypothesis under which a section through the smooth locus is a relative effective
 Cartier divisor.
 
 For a smooth morphism whose fibres are irreducible, such as a smooth morphism with geometrically
 connected fibres, the fibre dimension is a locally constant function on the target. Near a point
-of the source the morphism is smooth of some relative dimension `n`, and an irreducible fibre
-meeting that open has a nonempty open part of pure dimension `n`, hence dimension `n`; smooth
+of the source the morphism is smooth of some relative dimension $`n`, and an irreducible fibre
+meeting that open has a nonempty open part of pure dimension $`n`, hence dimension $`n`; smooth
 morphisms are open, so the fibres over a neighbourhood of every point of the target have the same
-dimension. Such a morphism is smooth of relative dimension `n` exactly when every fibre has
-dimension `n`.
+dimension. Such a morphism is smooth of relative dimension $`n` exactly when every fibre has
+dimension $`n`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_iff_smooth_and_pureRelativeDimension`:
-  smooth of relative dimension `n` means smooth and of pure relative dimension `n`.
-* `AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_smoothLocus_ι_comp`: a morphism of
-  pure relative dimension `n` is smooth of relative dimension `n` on its smooth locus.
-* `AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_surjective`: if `g` is surjective and smooth
-  of relative dimension `m`, `f` is locally of finite presentation, and `g ≫ f` is smooth of
-  relative dimension `m + n`, then `f` is smooth of relative dimension `n`.
-* `AlgebraicGeometry.SmoothOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasiCompact`:
-  being smooth of relative dimension `n` descends along flat, surjective, quasi-compact morphisms.
-* `TauCeti.AlgebraicGeometry.isLocallyConstant_topologicalKrullDim_fiber`: for a smooth morphism
-  with irreducible fibres, the fibre dimension is locally constant on the target, and finite
-  (`TauCeti.AlgebraicGeometry.exists_topologicalKrullDim_fiber_eq_natCast`).
-* `TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_iff_forall_topologicalKrullDim_fiber_eq`:
-  such a morphism is smooth of relative dimension `n` exactly when all fibres have dimension `n`.
+* {forward}`TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_iff_smooth_and_pureRelativeDimension`:
+  smooth of relative dimension $`n` means smooth and of pure relative dimension $`n`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_smoothLocus_ι_comp`: a morphism
+  of pure relative dimension $`n` is smooth of relative dimension $`n` on its smooth locus.
+* {forward}`AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_surjective`: if $`g` is surjective
+  and smooth of relative dimension $`m`, $`f` is locally of finite presentation, and $`g \gg f` is
+  smooth of relative dimension $`m + n`, then $`f` is smooth of relative dimension $`n`.
+* {forward}`AlgebraicGeometry.SmoothOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasiCompact`:
+  being smooth of relative dimension $`n` descends along flat, surjective, quasi-compact morphisms.
+* {forward}`TauCeti.AlgebraicGeometry.isLocallyConstant_topologicalKrullDim_fiber`: for a smooth
+  morphism with irreducible fibres, the fibre dimension is locally constant on the target, and
+  finite ({forward}`TauCeti.AlgebraicGeometry.exists_topologicalKrullDim_fiber_eq_natCast`).
+* {forward}`TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_iff_forall_topologicalKrullDim_fiber_eq`:
+  such a morphism is smooth of relative dimension $`n` exactly when all fibres have dimension $`n`.
 -/
 
 public section
@@ -69,8 +72,8 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- A morphism is smooth of relative dimension `n` if and only if it is smooth and has pure
-relative dimension `n`. -/
+/-- A morphism is smooth of relative dimension {lean}`n` if and only if it is smooth and has pure
+relative dimension {lean}`n`. -/
 theorem smoothOfRelativeDimension_iff_smooth_and_pureRelativeDimension {n : ℕ}
     {X Y : Scheme.{u}} (f : X ⟶ Y) :
     SmoothOfRelativeDimension n f ↔ Smooth f ∧ PureRelativeDimension n f := by
@@ -88,8 +91,8 @@ section IrreducibleFibers
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] [∀ y, IrreducibleSpace (f.fiber y)]
 
-/-- A smooth morphism with irreducible fibres is smooth of relative dimension `n` if and only if
-every fibre has dimension `n`. -/
+/-- A smooth morphism with irreducible fibres is smooth of relative dimension {lean}`n` if and only
+if every fibre has dimension {lean}`n`. -/
 theorem smoothOfRelativeDimension_iff_forall_topologicalKrullDim_fiber_eq {n : ℕ} :
     SmoothOfRelativeDimension n f ↔ ∀ y, topologicalKrullDim (f.fiber y) = n := by
   simp only [smoothOfRelativeDimension_iff_smooth_and_pureRelativeDimension,
@@ -97,8 +100,8 @@ theorem smoothOfRelativeDimension_iff_forall_topologicalKrullDim_fiber_eq {n : �
     isPureDimensional_iff_topologicalKrullDim_eq, and_iff_right ‹Smooth f›]
   exact ⟨fun h ↦ h.2, fun h ↦ ⟨⟨fun y ↦ (h y).le⟩, h⟩⟩
 
-/-- For a smooth morphism with irreducible fibres, every point `x` of the source has an open
-neighbourhood `U` of `f x` over which all fibres have the same finite dimension. -/
+/-- For a smooth morphism with irreducible fibres, every point {lean}`x` of the source has an open
+neighbourhood $`U` of {lean}`f x` over which all fibres have the same finite dimension. -/
 theorem exists_isOpen_forall_topologicalKrullDim_fiber_eq (x : X) :
     ∃ (U : Set Y) (n : ℕ), IsOpen U ∧ f x ∈ U ∧
       ∀ y ∈ U, topologicalKrullDim (f.fiber y) = n := by
@@ -116,7 +119,7 @@ theorem exists_topologicalKrullDim_fiber_eq_natCast (y : Y) :
   obtain ⟨U, n, -, hU, h⟩ := exists_isOpen_forall_topologicalKrullDim_fiber_eq f (f.fiberHomeo y p)
   exact ⟨n, (f.fiberHomeo y p).property ▸ h _ hU⟩
 
-/-- **The fibre dimension of a smooth morphism with irreducible fibres is locally constant** on
+/-- *The fibre dimension of a smooth morphism with irreducible fibres is locally constant* on
 the target. -/
 theorem isLocallyConstant_topologicalKrullDim_fiber :
     IsLocallyConstant fun y ↦ topologicalKrullDim (f.fiber y) := by
@@ -135,8 +138,8 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 universe u
 
-/-- A morphism locally of finite presentation and of pure relative dimension `n` is smooth of
-relative dimension `n` on its smooth locus. -/
+/-- A morphism locally of finite presentation and of pure relative dimension {lean}`n` is smooth of
+relative dimension {lean}`n` on its smooth locus. -/
 instance smoothOfRelativeDimension_smoothLocus_ι_comp {n : ℕ} {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFinitePresentation f] [TauCeti.AlgebraicGeometry.PureRelativeDimension n f] :
     SmoothOfRelativeDimension n (f.smoothLocus.ι ≫ f) :=
@@ -167,9 +170,10 @@ open CategoryTheory TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- **Relative dimension descends along smooth surjections.** Let `g : X ⟶ Y` be surjective and
-smooth of relative dimension `m`, and let `f : Y ⟶ S` be locally of finite presentation. If
-`g ≫ f` is smooth of relative dimension `m + n`, then `f` is smooth of relative dimension `n`. -/
+/-- *Relative dimension descends along smooth surjections.* Let $`g : X \longrightarrow Y` be
+surjective and smooth of relative dimension {lean}`m`, and let $`f : Y \longrightarrow S` be locally
+of finite presentation. If $`g \gg f` is smooth of relative dimension $`m + n`, then {lean}`f` is
+smooth of relative dimension {lean}`n`. -/
 theorem of_comp_surjective {m n : ℕ} {X Y S : Scheme.{u}} (g : X ⟶ Y) (f : Y ⟶ S)
     [SmoothOfRelativeDimension m g] [Surjective g] [LocallyOfFinitePresentation f]
     [SmoothOfRelativeDimension (m + n) (g ≫ f)] : SmoothOfRelativeDimension n f := by
@@ -195,10 +199,10 @@ theorem of_comp_surjective {m n : ℕ} {X Y S : Scheme.{u}} (g : X ⟶ Y) (f : Y
   exact IsZariskiLocalAtSource.of_forall_exists_ι_comp key
 
 open MorphismProperty in
-/-- **Being smooth of relative dimension `n` descends along flat, surjective, quasi-compact
-morphisms.** Smoothness descends along such morphisms, and so does being syntomic of relative
-dimension `n`, which gives pure relative dimension `n`. In particular a scheme over a field `k` is
-smooth of relative dimension `n` if its base change to an extension field is. -/
+/-- *Being smooth of relative dimension {lean}`n` descends along flat, surjective, quasi-compact
+morphisms.* Smoothness descends along such morphisms, and so does being syntomic of relative
+dimension {lean}`n`, which gives pure relative dimension {lean}`n`. In particular a scheme over a
+field $`k` is smooth of relative dimension {lean}`n` if its base change to an extension field is. -/
 instance descendsAlong_surjective_inf_flat_inf_quasiCompact (n : ℕ) :
     DescendsAlong (@SmoothOfRelativeDimension n) (@Surjective.{u} ⊓ @Flat ⊓ @QuasiCompact) := by
   refine ⟨fun {A X Y Z fst snd f g} h hf hfst ↦ ?_⟩

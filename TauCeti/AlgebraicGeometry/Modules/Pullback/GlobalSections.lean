@@ -7,39 +7,49 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine base change of global sections
 
-For a ring map `φ : R ⟶ S`, the canonical map
-`S ⊗_R Γ(Spec R, M) ⟶ Γ(Spec S, (Spec φ)^* M)` is natural in the sheaf of modules `M`.
-It is an isomorphism when `M` is quasicoherent, with no flatness or finiteness hypothesis.
-The comparison sends `1 ⊗ m` to the pullback of the section `m`.
+For a ring map $`\varphi : R \longrightarrow S`, the canonical map
+$`S \otimes_R \Gamma(\operatorname{Spec} R, M) \longrightarrow \Gamma(\operatorname{Spec} S, (\operatorname{Spec} \varphi)^* M)`
+is natural in the sheaf of modules $`M`. It is an isomorphism when $`M` is quasicoherent, with no
+flatness or finiteness hypothesis. The comparison sends $`1 \otimes m` to the pullback of the
+section $`m`.
 
 This is the affine section calculation underlying cohomology and base change. The map is
 defined for arbitrary coefficient sheaves; quasicoherence is used only for its invertibility.
 It also supplies the section-module comparison used to transport invariants of modules,
 such as Fitting ideals, under scheme pullback.
 
-For a surjective ring map `φ : R ⟶ S` with kernel `I`, i.e. a closed immersion
-`Spec S ⟶ Spec R`, it follows that restricting global sections of a quasicoherent module `M` is
-surjective with kernel `I Γ(M)` (`moduleSpecΓFunctor_map_unit_surjective`,
-`ker_moduleSpecΓFunctor_map_unit`), as `S ⊗_R Γ(M) = Γ(M) ⧸ I Γ(M)`.
+For a surjective ring map $`\varphi : R \longrightarrow S` with kernel $`I`, i.e. a closed immersion
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, it follows that restricting global
+sections of a quasicoherent module $`M` is surjective with kernel $`I \Gamma(M)`
+({forward (full := CommRingCat.Hom.moduleSpecΓFunctor_map_unit_surjective)}`moduleSpecΓFunctor_map_unit_surjective`,
+{forward (full := CommRingCat.Hom.ker_moduleSpecΓFunctor_map_unit)}`ker_moduleSpecΓFunctor_map_unit`),
+as $`S \otimes_R \Gamma(M) = \Gamma(M) / I \Gamma(M)`.
 
-Through the extension/restriction-of-scalars adjunction, a morphism `φ^* N ⟶ N'` of modules on
-`Spec S` gives an `R`-linear map of global sections `Γ(N) ⟶ Γ(N')`
-(`moduleSpecΓPullbackAdjoint`); when `N` is quasicoherent, a square of such morphisms commutes
-exactly when the induced square of global sections does
-(`moduleSpecΓPullbackAdjoint_naturality_iff`), also after further restriction of scalars along a
-ring map into `R` (`restrictScalars_moduleSpecΓPullbackAdjoint_naturality_iff`).
+Through the extension/restriction-of-scalars adjunction, a morphism
+$`\varphi^* N \longrightarrow N'` of modules on $`\operatorname{Spec} S` gives an $`R`-linear map of
+global sections $`\Gamma(N) \longrightarrow \Gamma(N')`
+({forward (full := CommRingCat.Hom.moduleSpecΓPullbackAdjoint)}`moduleSpecΓPullbackAdjoint`); when
+$`N` is quasicoherent, a square of such morphisms commutes exactly when the induced square of global
+sections does
+({forward (full := CommRingCat.Hom.moduleSpecΓPullbackAdjoint_naturality_iff)}`moduleSpecΓPullbackAdjoint_naturality_iff`),
+also after further restriction of scalars along a ring map into $`R`
+({forward (full := CommRingCat.Hom.restrictScalars_moduleSpecΓPullbackAdjoint_naturality_iff)}`restrictScalars_moduleSpecΓPullbackAdjoint_naturality_iff`).
 
-The construction uses `tildeFunctorCompPullbackIso`, the tilde/global-sections adjunction,
-and the extension/restriction-of-scalars adjunction. The characteristic equation identifies
-it with the map adjoint to pulling back global sections.
+The construction uses
+{name (full := TauCeti.AlgebraicGeometry.tildeFunctorCompPullbackIso)}`tildeFunctorCompPullbackIso`,
+the tilde/global-sections adjunction, and the extension/restriction-of-scalars adjunction. The
+characteristic equation identifies it with the map adjoint to pulling back global sections.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2(e).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2(e).
 * The Stacks Project, [Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
   (pullback of quasicoherent sheaves on affine schemes).
 -/
@@ -120,7 +130,8 @@ private lemma moduleSpecΓPullback_app_aux (M : (Spec R).Modules) :
   simp only [Category.assoc] at h
   exact h
 
-/-- The affine comparison is adjoint to pulling back sections along `Spec φ`. -/
+/-- The affine comparison is adjoint to pulling back sections along $`\operatorname{Spec} \varphi`.
+-/
 @[reassoc]
 lemma unit_moduleSpecΓPullback_app (M : (Spec R).Modules) :
     (ModuleCat.extendRestrictScalarsAdj φ.hom).unit.app (moduleSpecΓFunctor.obj M) ≫
@@ -136,7 +147,8 @@ lemma unit_moduleSpecΓPullback_app (M : (Spec R).Modules) :
   erw [Category.id_comp] at h
   exact h.symm
 
-/-- The affine base-change map sends `1 ⊗ m` to the pullback of the global section `m`. -/
+/-- The affine base-change map sends $`1 \otimes m` to the pullback of the global section {lean}`m`.
+-/
 @[simp]
 lemma moduleSpecΓPullback_app_one_tmul (M : (Spec R).Modules)
     (m : moduleSpecΓFunctor.obj M) :
@@ -159,7 +171,7 @@ lemma isIso_moduleSpecΓPullback_app (M : (Spec R).Modules) [M.IsQuasicoherent] 
   infer_instance
 
 /-- Scalar extension of the global sections of a quasicoherent sheaf agrees with the global
-sections of its pullback. The forward map is `moduleSpecΓPullback`. -/
+sections of its pullback. The forward map is {name}`moduleSpecΓPullback`. -/
 def moduleSpecΓPullbackIso (M : (Spec R).Modules) [M.IsQuasicoherent] :
     (ModuleCat.extendScalars φ.hom).obj (moduleSpecΓFunctor.obj M) ≅
       moduleSpecΓFunctor.obj ((pullback (Spec.map φ)).obj M) :=
@@ -172,16 +184,19 @@ lemma moduleSpecΓPullbackIso_hom (M : (Spec R).Modules) [M.IsQuasicoherent] :
     (moduleSpecΓPullbackIso φ M).hom = (moduleSpecΓPullback φ).app M :=
   (rfl)
 
-/-- A morphism `e : φ^* N ⟶ N'` of modules on `Spec S`, read on global sections as an `R`-linear
-map `Γ(N) ⟶ Γ(N')`: the map adjoint to the base change `S ⊗_R Γ(N) ⟶ Γ(φ^* N)` followed by
-`Γ(e)`. It sends a section to its pullback followed by `e` (`moduleSpecΓPullbackAdjoint_apply`). -/
+/-- A morphism $`e : \varphi^* N \longrightarrow N'` of modules on {lean}`Spec S`, read on global
+sections as an {lean}`R`-linear map $`\Gamma(N) \longrightarrow \Gamma(N')`: the map adjoint to the
+base change $`S \otimes_R \Gamma(N) \longrightarrow \Gamma(\varphi^* N)` followed by $`\Gamma(e)`.
+It sends a section to its pullback followed by {lean}`e`
+({forward}`moduleSpecΓPullbackAdjoint_apply`). -/
 def moduleSpecΓPullbackAdjoint {N : (Spec R).Modules} {N' : (Spec S).Modules}
     (e : (pullback (Spec.map φ)).obj N ⟶ N') :
     moduleSpecΓFunctor.obj N ⟶ (ModuleCat.restrictScalars φ.hom).obj (moduleSpecΓFunctor.obj N') :=
   (ModuleCat.extendRestrictScalarsAdj φ.hom).homEquiv _ _
     ((moduleSpecΓPullback φ).app N ≫ moduleSpecΓFunctor.map e)
 
-/-- `moduleSpecΓPullbackAdjoint φ e` pulls a section back along `Spec φ` and then applies `e`. -/
+/-- {lean}`moduleSpecΓPullbackAdjoint φ e` pulls a section back along $`\operatorname{Spec} \varphi`
+and then applies {lean}`e`. -/
 lemma moduleSpecΓPullbackAdjoint_apply {N : (Spec R).Modules} {N' : (Spec S).Modules}
     (e : (pullback (Spec.map φ)).obj N ⟶ N') (m : moduleSpecΓFunctor.obj N) :
     moduleSpecΓPullbackAdjoint φ e m =
@@ -191,8 +206,8 @@ lemma moduleSpecΓPullbackAdjoint_apply {N : (Spec R).Modules} {N' : (Spec S).Mo
   -- The adjoint map evaluates the base change at `1 ⊗ m`, then applies `e`.
   exact congrArg (moduleSpecΓFunctor.map e).hom (moduleSpecΓPullback_app_one_tmul φ N m)
 
-/-- A square of module maps over `Spec φ` commutes exactly when the square of global sections it
-induces through `moduleSpecΓPullbackAdjoint` commutes. -/
+/-- A square of module maps over $`\operatorname{Spec} \varphi` commutes exactly when the square of
+global sections it induces through {name}`moduleSpecΓPullbackAdjoint` commutes. -/
 lemma moduleSpecΓPullbackAdjoint_naturality_iff {N₁ N₂ : (Spec R).Modules}
     {N₁' N₂' : (Spec S).Modules} [N₁.IsQuasicoherent]
     (e₁ : (pullback (Spec.map φ)).obj N₁ ⟶ N₁') (e₂ : (pullback (Spec.map φ)).obj N₂ ⟶ N₂')
@@ -216,9 +231,9 @@ lemma moduleSpecΓPullbackAdjoint_naturality_iff {N₁ N₂ : (Spec R).Modules}
         moduleSpecΓFunctor.map ((pullback (Spec.map φ)).map g ≫ e₂) := cancel_epi _
     _ ↔ _ := (moduleSpecΓFunctor_map_bijective _ _).1.eq_iff.trans eq_comm
 
-/-- `moduleSpecΓPullbackAdjoint_naturality_iff` after further restriction of scalars along
-`f : A →+* R` and `f' = φ ∘ f`: the restricted square of global sections still commutes exactly
-when the square of module maps does. -/
+/-- {name}`moduleSpecΓPullbackAdjoint_naturality_iff` after further restriction of scalars along
+{lean}`f : A →+* R` and $`f' = \varphi \circ f`: the restricted square of global sections still
+commutes exactly when the square of module maps does. -/
 lemma restrictScalars_moduleSpecΓPullbackAdjoint_naturality_iff {A : Type u} [CommRing A]
     (f : A →+* R) (f' : A →+* S) (hf : f' = φ.hom.comp f)
     {N₁ N₂ : (Spec R).Modules} {N₁' N₂' : (Spec S).Modules} [hN₁ : N₁.IsQuasicoherent]
@@ -237,9 +252,10 @@ lemma restrictScalars_moduleSpecΓPullbackAdjoint_naturality_iff {A : Type u} [C
 
 variable {φ}
 
-/-- **Restriction of sections to a closed subscheme of an affine scheme is surjective.** For a
-surjective ring map `φ : R ⟶ S`, every global section of the pullback of a quasicoherent module
-`M` along the closed immersion `Spec S ⟶ Spec R` is the pullback of a global section of `M`. -/
+/-- *Restriction of sections to a closed subscheme of an affine scheme is surjective.* For a
+surjective ring map $`\varphi : R \longrightarrow S`, every global section of the pullback of a
+quasicoherent module {lean}`M` along the closed immersion {lean}`Spec S ⟶ Spec R` is the pullback of
+a global section of {lean}`M`. -/
 lemma moduleSpecΓFunctor_map_unit_surjective (hφ : Function.Surjective φ.hom)
     (M : (Spec R).Modules) [M.IsQuasicoherent] :
     Function.Surjective
@@ -251,10 +267,10 @@ lemma moduleSpecΓFunctor_map_unit_surjective (hφ : Function.Surjective φ.hom)
   obtain ⟨m, rfl⟩ := TensorProduct.mk_surjective R (moduleSpecΓFunctor.obj M) S hφ z
   exact ⟨m, (moduleSpecΓPullback_app_one_tmul φ M m).symm.trans hz⟩
 
-/-- **The kernel of restricting sections to a closed subscheme of an affine scheme.** For a
-surjective ring map `φ : R ⟶ S` with kernel `I`, a global section of a quasicoherent module `M`
-pulls back to zero along the closed immersion `Spec S ⟶ Spec R` exactly when it lies in
-`I Γ(M)`. -/
+/-- *The kernel of restricting sections to a closed subscheme of an affine scheme.* For a surjective
+ring map $`\varphi : R \longrightarrow S` with kernel $`I`, a global section of a quasicoherent
+module {lean}`M` pulls back to zero along the closed immersion {lean}`Spec S ⟶ Spec R` exactly when
+it lies in $`I \Gamma(M)`. -/
 lemma ker_moduleSpecΓFunctor_map_unit (hφ : Function.Surjective φ.hom)
     (M : (Spec R).Modules) [M.IsQuasicoherent] :
     LinearMap.ker

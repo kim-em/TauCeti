@@ -25,10 +25,10 @@ bundles and provide the objects used in global generation and ample twisting. Th
 {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.objTensorPow` of $`L` and $`n` packages the
 power formed in {name}`AlgebraicGeometry.Scheme.Modules` of $`X`, so its sections are definitionally
 those of the module tensor power, as used in the projective embedding construction. An isomorphism
-$`e : L \cong K` induces the isomorphism `TauCeti.tensorPowMapIso e n` of tensor powers, functorial
-in $`e`, and the powers of the trivial line bundle are trivial by a specified isomorphism. These are
-the operations on tensor powers needed to compare $`n`-th roots $`M^{\otimes n} \cong L` of a line
-bundle.
+$`e : L \cong K` induces the isomorphism {name}`TauCeti.tensorPowMapIso` of $`e` and $`n` between
+the tensor powers, functorial in $`e`, and the powers of the trivial line bundle are trivial by a
+specified isomorphism. These are the operations on tensor powers needed to compare
+$`n`-th roots $`M^{\otimes n} \cong L` of a line bundle.
 
 For $`n : \mathbb{Z}`,
 {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundle)}`InvertibleSheaf.tensorZPow L n` extends

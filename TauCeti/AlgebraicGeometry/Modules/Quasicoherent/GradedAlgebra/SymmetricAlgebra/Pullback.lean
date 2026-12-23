@@ -7,39 +7,48 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.SymmetricAlgebra.DirectSum
 public import TauCeti.AlgebraicGeometry.RelativeSpec.PullbackAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of the symmetric algebra
 
-For a morphism of schemes `f : X ⟶ Y` and a quasicoherent sheaf `F` on `Y`, the pullback of the
-symmetric algebra of `F` is the symmetric algebra of the pullback of `F`:
+For a morphism of schemes $`f : X \longrightarrow Y` and a quasicoherent sheaf $`F` on $`Y`, the
+pullback of the symmetric algebra of $`F` is the symmetric algebra of the pullback of $`F`:
 
-`f^* (Sym F) ≅ Sym (f^* F)`
+$`f^*(\operatorname{Sym} F) \cong \operatorname{Sym}(f^* F)`
 
-as quasicoherent commutative `𝒪_X`-algebras, naturally in `F`.
+as quasicoherent commutative $`\mathcal{O}_X`-algebras, naturally in $`F`.
 
 Both sides are free constructions with the same universal property. Algebra maps
-`f^* (Sym F) ⟶ B` into a commutative `𝒪_X`-algebra `B` are algebra maps `Sym F ⟶ f_* B`
-(`QuasicoherentAlgebra.pullbackHomEquiv`), hence module maps `F ⟶ f_* B`
-(`symmetricAlgebraHomEquiv`). Algebra maps `Sym (f^* F) ⟶ B` are module maps `f^* F ⟶ B`, hence
-module maps `F ⟶ f_* B` by the pullback–pushforward adjunction. The two bijections are natural in
-`B`, and the isomorphism is the one they induce. On generators it is the pullback of the
-inclusion `F ⟶ Sym F` (`symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_inv`).
+$`f^*(\operatorname{Sym} F) \longrightarrow B` into a commutative $`\mathcal{O}_X`-algebra $`B` are
+algebra maps $`\operatorname{Sym} F \longrightarrow f_* B`
+({name (full := TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackHomEquiv)}`QuasicoherentAlgebra.pullbackHomEquiv`),
+hence module maps $`F \longrightarrow f_* B`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`symmetricAlgebraHomEquiv`). Algebra maps
+$`\operatorname{Sym}(f^* F) \longrightarrow B` are module maps $`f^* F \longrightarrow B`, hence
+module maps $`F \longrightarrow f_* B` by the pullback–pushforward adjunction. The two bijections
+are natural in $`B`, and the isomorphism is the one they induce. On generators it is the pullback of
+the inclusion $`F \longrightarrow \operatorname{Sym} F`
+({forward (full := TauCeti.AlgebraicGeometry.symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_inv)}`symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_inv`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.pullbackSymmetricAlgebraIso`: the isomorphism
-  `f^* (Sym F) ≅ Sym (f^* F)` of quasicoherent algebras;
-* `TauCeti.AlgebraicGeometry.symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_inv` and
-  `TauCeti.AlgebraicGeometry.pullback_map_symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_hom`:
-  on generators it identifies the pullback of the inclusion `F ⟶ Sym F` with the inclusion
-  `f^* F ⟶ Sym (f^* F)`;
-* `TauCeti.AlgebraicGeometry.pullbackSymmetricAlgebraNatIso`: the isomorphism is natural in `F`.
+* {forward}`TauCeti.AlgebraicGeometry.pullbackSymmetricAlgebraIso`: the isomorphism
+  $`f^*(\operatorname{Sym} F) \cong \operatorname{Sym}(f^* F)` of quasicoherent algebras;
+* {forward}`TauCeti.AlgebraicGeometry.symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_inv` and
+  {forward}`TauCeti.AlgebraicGeometry.pullback_map_symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_hom`:
+  on generators it identifies the pullback of the inclusion
+  $`F \longrightarrow \operatorname{Sym} F` with the inclusion
+  $`f^* F \longrightarrow \operatorname{Sym}(f^* F)`;
+* {forward}`TauCeti.AlgebraicGeometry.pullbackSymmetricAlgebraNatIso`: the isomorphism is natural in
+  $`F`.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section
@@ -56,13 +65,15 @@ noncomputable section
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (F : QuasicoherentSheaf Y)
 
-/-- Algebra maps `f^* (Sym F) ⟶ B` are module maps `F ⟶ f_* B`. -/
+/-- Algebra maps $`f^*(\operatorname{Sym} F) \longrightarrow B` are module maps
+$`F \longrightarrow f_* B`. -/
 private def pullbackSymmetricAlgebraHomEquiv (B : CommMon X.Modules) :
     (((QuasicoherentAlgebra.pullback f).obj ((symmetricAlgebra Y).obj F)).obj ⟶ B) ≃
       (F.obj ⟶ (Scheme.Modules.pushforward f).obj B.X) :=
   (QuasicoherentAlgebra.pullbackHomEquiv f _ B).trans (symmetricAlgebraHomEquiv F _)
 
-/-- Algebra maps `Sym (f^* F) ⟶ B` are module maps `F ⟶ f_* B`. -/
+/-- Algebra maps $`\operatorname{Sym}(f^* F) \longrightarrow B` are module maps
+$`F \longrightarrow f_* B`. -/
 private def symmetricAlgebraPullbackHomEquiv (B : CommMon X.Modules) :
     (((symmetricAlgebra X).obj ((QuasicoherentSheaf.pullback f).obj F)).obj ⟶ B) ≃
       (F.obj ⟶ (Scheme.Modules.pushforward f).obj B.X) :=
@@ -136,10 +147,11 @@ private lemma symmetricAlgebraPullbackHomEquiv_naturality {F' : QuasicoherentShe
         (Category.id_comp _).trans (Category.assoc _ _ _)
   exact (congrArg (A.homEquiv _ _) h₀).trans (A.homEquiv_naturality_left _ _)
 
-/-- **Pullback of the symmetric algebra.** For a morphism of schemes `f : X ⟶ Y` and a
-quasicoherent sheaf `F` on `Y`, the pullback `f^* (Sym F)` of the symmetric algebra of `F` is
-isomorphic, as a quasicoherent commutative `𝒪_X`-algebra, to the symmetric algebra
-`Sym (f^* F)` of the pullback of `F`. -/
+/-- *Pullback of the symmetric algebra.* For a morphism of schemes $`f : X \longrightarrow Y` and a
+quasicoherent sheaf {lean}`F` on {lean}`Y`, the pullback $`f^*(\operatorname{Sym} F)` of the
+symmetric algebra of {lean}`F` is isomorphic, as a quasicoherent commutative
+$`\mathcal{O}_X`-algebra, to the symmetric algebra $`\operatorname{Sym}(f^* F)` of the pullback of
+{lean}`F`. -/
 def pullbackSymmetricAlgebraIso :
     (QuasicoherentAlgebra.pullback f).obj ((symmetricAlgebra Y).obj F) ≅
       (symmetricAlgebra X).obj ((QuasicoherentSheaf.pullback f).obj F) where
@@ -162,8 +174,9 @@ def pullbackSymmetricAlgebraIso :
     -- The identity of an algebra in the full subcategory is the identity of the algebra.
     rfl
 
-/-- On generators, the inverse of `pullbackSymmetricAlgebraIso` is the pullback of the inclusion
-`F ⟶ Sym F`: it restricts on `f^* F` to `f^* F ⟶ f^* (Sym F)`. -/
+/-- On generators, the inverse of {name}`pullbackSymmetricAlgebraIso` is the pullback of the
+inclusion $`F \longrightarrow \operatorname{Sym} F`: it restricts on $`f^* F` to
+$`f^* F \longrightarrow f^*(\operatorname{Sym} F)`. -/
 theorem symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_inv :
     symmetricAlgebraι ((QuasicoherentSheaf.pullback f).obj F) ≫
         (pullbackSymmetricAlgebraIso f F).inv.hom.hom.hom =
@@ -195,8 +208,9 @@ theorem symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_inv :
   refine (symmetricAlgebraι_comp_lift _).trans ?_
   exact congrArg (_ ≫ ·) ((congrArg (A.homEquiv _ _).symm hy).trans hD)
 
-/-- On generators, `pullbackSymmetricAlgebraIso` sends the pullback of the inclusion
-`F ⟶ Sym F` to the inclusion `f^* F ⟶ Sym (f^* F)`. -/
+/-- On generators, {name}`pullbackSymmetricAlgebraIso` sends the pullback of the inclusion
+$`F \longrightarrow \operatorname{Sym} F` to the inclusion
+$`f^* F \longrightarrow \operatorname{Sym}(f^* F)`. -/
 theorem pullback_map_symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_hom :
     eqToHom (QuasicoherentSheaf.pullback_obj_obj f F) ≫
         (Scheme.Modules.pullback f).map (symmetricAlgebraι F) ≫
@@ -212,7 +226,7 @@ theorem pullback_map_symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_hom :
     h.symm.trans <| (Category.assoc _ _ _).trans <|
       (congrArg (_ ≫ ·) e).trans (Category.comp_id _)
 
-/-- The isomorphism `pullbackSymmetricAlgebraIso` is natural in the quasicoherent sheaf. -/
+/-- The isomorphism {name}`pullbackSymmetricAlgebraIso` is natural in the quasicoherent sheaf. -/
 @[reassoc]
 theorem pullbackSymmetricAlgebraIso_hom_naturality {F' : QuasicoherentSheaf Y} (g : F' ⟶ F) :
     (QuasicoherentAlgebra.pullback f).map ((symmetricAlgebra Y).map g) ≫
@@ -227,23 +241,24 @@ theorem pullbackSymmetricAlgebraIso_hom_naturality {F' : QuasicoherentSheaf Y} (
     ← Category.comp_id ((symmetricAlgebra X).map ((QuasicoherentSheaf.pullback f).map g)).hom,
     symmetricAlgebraPullbackHomEquiv_naturality]
 
-/-- **Pullback of the symmetric algebra, naturally.** For a morphism of schemes `f : X ⟶ Y`,
-pulling back the symmetric algebra of a quasicoherent sheaf on `Y` is naturally isomorphic to
-taking the symmetric algebra of its pullback. -/
+/-- *Pullback of the symmetric algebra, naturally.* For a morphism of schemes
+$`f : X \longrightarrow Y`, pulling back the symmetric algebra of a quasicoherent sheaf on {lean}`Y`
+is naturally isomorphic to taking the symmetric algebra of its pullback. -/
 def pullbackSymmetricAlgebraNatIso :
     symmetricAlgebra Y ⋙ QuasicoherentAlgebra.pullback f ≅
       QuasicoherentSheaf.pullback f ⋙ symmetricAlgebra X :=
   NatIso.ofComponents (pullbackSymmetricAlgebraIso f)
     fun g ↦ pullbackSymmetricAlgebraIso_hom_naturality f _ g
 
-/-- The components of `pullbackSymmetricAlgebraNatIso` are `pullbackSymmetricAlgebraIso`. -/
+/-- The components of {name}`pullbackSymmetricAlgebraNatIso` are
+{name}`pullbackSymmetricAlgebraIso`. -/
 @[simp]
 theorem pullbackSymmetricAlgebraNatIso_hom_app :
     (pullbackSymmetricAlgebraNatIso f).hom.app F = (pullbackSymmetricAlgebraIso f F).hom :=
   (rfl)
 
-/-- The inverse components of `pullbackSymmetricAlgebraNatIso` are the inverses of
-`pullbackSymmetricAlgebraIso`. -/
+/-- The inverse components of {name}`pullbackSymmetricAlgebraNatIso` are the inverses of
+{name}`pullbackSymmetricAlgebraIso`. -/
 @[simp]
 theorem pullbackSymmetricAlgebraNatIso_inv_app :
     (pullbackSymmetricAlgebraNatIso f).inv.app F = (pullbackSymmetricAlgebraIso f F).inv :=

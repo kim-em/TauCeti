@@ -12,31 +12,36 @@ public import Mathlib.RingTheory.Flat.TorsionFree
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 import TauCeti.RingTheory.Localization.PrincipalIdealRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of scheme-theoretic images over a base with valuation ring stalks
 
-Let `S` be an integral scheme whose stalks are valuation rings, for instance a Dedekind scheme
+Let $`S` be an integral scheme whose stalks are valuation rings, for instance a Dedekind scheme
 (whose stalks are fields and discrete valuation rings) or the spectrum of a Bezout domain, and let
-`X` be a scheme over `S`. If a quasi-compact morphism `g : Z ⟶ X` comes from a scheme `Z` over the
-generic point `Spec K(S)`, then the scheme-theoretic image of `g` is flat over `S`.
+$`X` be a scheme over $`S`. If a quasi-compact morphism $`g : Z \longrightarrow X` comes from a
+scheme $`Z` over the generic point $`\operatorname{Spec} K(S)`, then the scheme-theoretic image of
+$`g` is flat over $`S`.
 
-Over an affine open `Spec R` of `S`, the sections of the image embed into sections of `Z`, on
-which the nonzero elements of `R` act invertibly through the function field. So they are
-torsion-free over `R`, and torsion-free modules over a domain whose localizations at maximal
+Over an affine open $`\operatorname{Spec} R` of $`S`, the sections of the image embed into sections
+of $`Z`, on which the nonzero elements of $`R` act invertibly through the function field. So they
+are torsion-free over $`R`, and torsion-free modules over a domain whose localizations at maximal
 ideals are valuation rings are flat
-(`Module.Flat.flat_iff_torsion_eq_bot_of_valuationRing_localization_isMaximal`).
+({name}`Module.Flat.flat_iff_torsion_eq_bot_of_valuationRing_localization_isMaximal`).
 
 Over a discrete valuation ring this is the flatness of the scheme-theoretic closure of the
-generic fibre: closing up a subscheme of `X_K` inside `X` yields a flat model of it.
+generic fibre: closing up a subscheme of $`X_K` inside $`X` yields a flat model of it.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.flat_imageι_comp_of_valuationRing`: over an integral scheme `S`
-  whose stalks are valuation rings, the scheme-theoretic image of a quasi-compact morphism from a
-  scheme over `Spec K(S)` is flat over `S`.
-* `AlgebraicGeometry.Scheme.Hom.flat_imageι_comp`: the special case of an affine base `Spec R`
-  with `R` a Bezout domain and a scheme over any field `K` containing `R`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.flat_imageι_comp_of_valuationRing`: over an integral scheme
+  $`S` whose stalks are valuation rings, the scheme-theoretic image of a quasi-compact morphism from
+  a scheme over $`\operatorname{Spec} K(S)` is flat over $`S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.flat_imageι_comp`: the special case of an affine base
+  $`\operatorname{Spec} R` with $`R` a Bezout domain and a scheme over any field $`K` containing
+  $`R`.
 
 ## References
 
@@ -53,9 +58,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 universe u
 
-/-- Over an integral scheme `S` whose stalks are valuation rings, for instance a Dedekind scheme,
-the scheme-theoretic image of a quasi-compact morphism `g : Z ⟶ X` from a scheme over the generic
-point `Spec K(S)` is flat over `S`. -/
+/-- Over an integral scheme {lean}`S` whose stalks are valuation rings, for instance a Dedekind
+scheme, the scheme-theoretic image of a quasi-compact morphism $`g : Z \longrightarrow X` from a
+scheme over the generic point $`\operatorname{Spec} K(S)` is flat over {lean}`S`. -/
 theorem flat_imageι_comp_of_valuationRing {X S : Scheme.{u}} {p : X ⟶ S} [IsIntegral S]
     (hS : ∀ s : S, ValuationRing (S.presheaf.stalk s)) {Z : Scheme.{u}} (g : Z ⟶ X)
     [QuasiCompact g] (t : Z ⟶ Spec S.functionField)
@@ -92,11 +97,12 @@ theorem flat_imageι_comp_of_valuationRing {X S : Scheme.{u}} {p : X ⟶ S} [IsI
   rw [map_zero, ← hunit.mul_right_eq_zero, ← map_mul]
   exact (congrArg (g.toImage.app V) hrb).trans (map_zero _)
 
-/-- Let `R` be a Bezout domain with an injective map to a field `K`, let `g : X ⟶ Spec R`, and
-let `f : Y ⟶ X` be quasi-compact with `f ≫ g` factoring through `Spec K`. Then the
-scheme-theoretic image of `f` is flat over `R`. This is the case of
-`AlgebraicGeometry.Scheme.Hom.flat_imageι_comp_of_valuationRing` for the base `Spec R`, whose
-stalks are local Bezout domains and hence valuation rings. -/
+/-- Let {lean}`R` be a Bezout domain with an injective map to a field {lean}`K`, let
+$`g : X \longrightarrow \operatorname{Spec} R`, and let $`f : Y \longrightarrow X` be quasi-compact
+with $`f \gg g` factoring through $`\operatorname{Spec} K`. Then the scheme-theoretic image of
+{lean}`f` is flat over {lean}`R`. This is the case of
+{name}`AlgebraicGeometry.Scheme.Hom.flat_imageι_comp_of_valuationRing` for the base
+$`\operatorname{Spec} R`, whose stalks are local Bezout domains and hence valuation rings. -/
 theorem flat_imageι_comp {R K : Type u} [CommRing R]
     [IsDomain R] [IsBezout R] [Field K] [Algebra R K] [FaithfulSMul R K]
     {X Y : Scheme.{u}} (f : Y ⟶ X) [QuasiCompact f] (g : X ⟶ Spec (.of R))

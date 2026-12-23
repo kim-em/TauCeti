@@ -7,32 +7,40 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Biprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Direct sums of `𝒪ₓ`-modules
+# Direct sums of $`\mathcal{O}_x`-modules
 
 The site-level closure properties of direct sums of sheaves of modules
-(`TauCeti/Algebra/Category/ModuleCat/Sheaf/Quasicoherent/Biprod.lean`) specialize to a scheme `X`
-by taking the sheaf of rings to be the structure sheaf of `X`. Since `X.Modules` carries its own
-category and abelian structures, instance search does not find the site-level instances for
-`M ⊞ N`, and they are restated here. This file also specializes the zero and finite-product
-closure instances for finite presentation. These specializations pre-elaborate the ringed-site
-hypotheses to stay within the default typeclass search-size bound.
+({module}`TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.Biprod`) specialize to a scheme
+$`X` by taking the sheaf of rings to be the structure sheaf of $`X`. Since
+{name}`AlgebraicGeometry.Scheme.Modules` of $`X` carries its own category and abelian structures,
+instance search does not find the site-level instances for the biproduct
+{name}`CategoryTheory.Limits.biprod` $`M \boxplus N`, and they are restated here. This file also
+specializes the zero and finite-product closure instances for finite presentation. These
+specializations pre-elaborate the ringed-site hypotheses to stay within the default typeclass
+search-size bound.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biprod`,
-  `AlgebraicGeometry.Scheme.Modules.isFiniteType_biprod`,
-  `AlgebraicGeometry.Scheme.Modules.isFinitePresentation_biprod` and
-  `AlgebraicGeometry.Scheme.Modules.isLocallyFree_biprod`: the direct sum of two quasi-coherent
-  (respectively finite type, finitely presented, locally free) `𝒪ₓ`-modules is again so. In
-  particular, direct sums of finite locally free `𝒪ₓ`-modules are finite locally free.
-* `AlgebraicGeometry.Scheme.Modules.hasFiniteBiproducts`: `𝒪ₓ`-modules have finite biproducts.
-* `AlgebraicGeometry.Scheme.Modules.containsZero_isFinitePresentation`,
-  `AlgebraicGeometry.Scheme.Modules.isClosedUnderBinaryProducts_isFinitePresentation`,
-  `AlgebraicGeometry.Scheme.Modules.isClosedUnderFiniteProducts_isFinitePresentation` and
-  `AlgebraicGeometry.Scheme.Modules.isFinitePresentation_biproduct`: finitely presented sheaves
-  contain zero and are closed under binary products, finite products, and finite direct sums.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_biprod`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_biprod`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_biprod` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.isLocallyFree_biprod`: the direct sum of two
+  quasi-coherent (respectively finite type, finitely presented, locally free)
+  $`\mathcal{O}_x`-modules is again so. In particular, direct sums of finite locally free
+  $`\mathcal{O}_x`-modules are finite locally free.
+* {forward}`AlgebraicGeometry.Scheme.Modules.hasFiniteBiproducts`: $`\mathcal{O}_x`-modules have
+  finite biproducts.
+* {forward}`AlgebraicGeometry.Scheme.Modules.containsZero_isFinitePresentation`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.isClosedUnderBinaryProducts_isFinitePresentation`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.isClosedUnderFiniteProducts_isFinitePresentation` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_biproduct`: finitely presented
+  sheaves contain zero and are closed under binary products, finite products, and finite direct
+  sums.
 -/
 
 public section
@@ -45,26 +53,26 @@ universe u
 
 variable {X : Scheme.{u}} (M N : X.Modules)
 
-/-- `𝒪ₓ`-modules have finite biproducts, since they form an abelian category. -/
+/-- $`\mathcal{O}_x`-modules have finite biproducts, since they form an abelian category. -/
 instance hasFiniteBiproducts (X : Scheme.{u}) : HasFiniteBiproducts X.Modules :=
   inferInstanceAs (HasFiniteBiproducts (SheafOfModules X.ringCatSheaf))
 
-/-- The direct sum of two quasi-coherent `𝒪ₓ`-modules is quasi-coherent. -/
+/-- The direct sum of two quasi-coherent $`\mathcal{O}_x`-modules is quasi-coherent. -/
 instance isQuasicoherent_biprod [M.IsQuasicoherent]
     [N.IsQuasicoherent] : (M ⊞ N).IsQuasicoherent :=
   SheafOfModules.isQuasicoherent_biprod (M := M) (N := N)
 
-/-- The direct sum of two `𝒪ₓ`-modules of finite type is of finite type. -/
+/-- The direct sum of two $`\mathcal{O}_x`-modules of finite type is of finite type. -/
 instance isFiniteType_biprod [M.IsFiniteType]
     [N.IsFiniteType] : (M ⊞ N).IsFiniteType :=
   SheafOfModules.isFiniteType_biprod (M := M) (N := N)
 
-/-- The direct sum of two finitely presented `𝒪ₓ`-modules is finitely presented. -/
+/-- The direct sum of two finitely presented $`\mathcal{O}_x`-modules is finitely presented. -/
 instance isFinitePresentation_biprod
     [M.IsFinitePresentation] [N.IsFinitePresentation] : (M ⊞ N).IsFinitePresentation :=
   SheafOfModules.isFinitePresentation_biprod (M := M) (N := N)
 
-/-- The direct sum of two locally free `𝒪ₓ`-modules is locally free. -/
+/-- The direct sum of two locally free $`\mathcal{O}_x`-modules is locally free. -/
 instance isLocallyFree_biprod [M.IsLocallyFree]
     [N.IsLocallyFree] : (M ⊞ N).IsLocallyFree :=
   SheafOfModules.isLocallyFree_biprod (M := M) (N := N)
@@ -85,7 +93,7 @@ instance isClosedUnderBinaryProducts_isFinitePresentation (X : Scheme.{u}) :
 instance isClosedUnderFiniteProducts_isFinitePresentation (X : Scheme.{u}) :
     (SheafOfModules.isFinitePresentation X.ringCatSheaf).IsClosedUnderFiniteProducts := .mk'
 
-/-- A finite direct sum of finitely presented `𝒪ₓ`-modules is finitely presented. -/
+/-- A finite direct sum of finitely presented $`\mathcal{O}_x`-modules is finitely presented. -/
 instance isFinitePresentation_biproduct {J : Type*} [Finite J] (F : J → X.Modules)
     [HasBiproduct F] [∀ j, (F j).IsFinitePresentation] :
     (⨁ F).IsFinitePresentation :=

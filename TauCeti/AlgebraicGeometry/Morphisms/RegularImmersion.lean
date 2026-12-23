@@ -9,47 +9,55 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Regular
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Immersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular immersions
 
-An immersion `i : X ⟶ Y` is a *regular immersion of codimension `d`*
-(`Scheme.Hom.IsRegularImmersion`) if the ideal sheaf of the closed immersion `X ⟶ U` into the
-largest open `U = i.coborderRange` of `Y` in which `X` is closed is regular of codimension `d`
-(Stacks, Tag 063J; Fulton, Appendix B.7). For a closed immersion `U = Y`, and `i` is a regular
-immersion of codimension `d` exactly when its ideal sheaf `i.ker` is regular of codimension `d`
-(`isRegularImmersion_iff_of_isClosedImmersion`). The condition does not depend on the open: if
-`i = j ≫ o` with `j` a closed immersion and `o` an open immersion, `i` is a regular immersion of
-codimension `d` exactly when the ideal sheaf of `j` is regular of codimension `d`
-(`isRegularImmersion_iff_of_comp_eq`; Stacks, Tag 063J). So regular immersions are stable under
-composition with open immersions (`isRegularImmersion_comp_iff`), and an open immersion, which
-need not be closed, is a regular immersion of codimension zero
-(`isRegularImmersion_zero_of_isOpenImmersion`).
+An immersion $`i : X \longrightarrow Y` is a _regular immersion of codimension $`d`_
+({forward (full := AlgebraicGeometry.Scheme.Hom.IsRegularImmersion)}`Scheme.Hom.IsRegularImmersion`)
+if the ideal sheaf of the closed immersion $`X \longrightarrow U` into the largest open
+$`U = \operatorname{coborderRange}(i)` of $`Y` in which $`X` is closed is regular of codimension
+$`d` (Stacks, Tag 063J; Fulton, Appendix B.7). For a closed immersion $`U = Y`, and $`i` is a
+regular immersion of codimension $`d` exactly when its ideal sheaf
+{name}`AlgebraicGeometry.Scheme.Hom.ker` of $`i` is regular of codimension $`d`
+({forward (full := AlgebraicGeometry.Scheme.Hom.isRegularImmersion_iff_of_isClosedImmersion)}`isRegularImmersion_iff_of_isClosedImmersion`).
+The condition does not depend on the open: if $`i = j \gg o` with $`j` a closed immersion and $`o`
+an open immersion, $`i` is a regular immersion of codimension $`d` exactly when the ideal sheaf of
+$`j` is regular of codimension $`d`
+({forward (full := AlgebraicGeometry.Scheme.Hom.isRegularImmersion_iff_of_comp_eq)}`isRegularImmersion_iff_of_comp_eq`;
+Stacks, Tag 063J). So regular immersions are stable under composition with open immersions
+({forward (full := AlgebraicGeometry.Scheme.Hom.isRegularImmersion_comp_iff)}`isRegularImmersion_comp_iff`),
+and an open immersion, which need not be closed, is a regular immersion of codimension zero
+({forward (full := AlgebraicGeometry.Scheme.Hom.isRegularImmersion_zero_of_isOpenImmersion)}`isRegularImmersion_zero_of_isOpenImmersion`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.IsRegularImmersion i d`: the immersion `i` is a regular immersion
-  of codimension `d`, with its characterization `isRegularImmersion_iff`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsRegularImmersion` applied to $`i` and $`d`: the immersion
+  $`i` is a regular immersion of codimension $`d`, with its characterization
+  {forward (full := AlgebraicGeometry.Scheme.Hom.isRegularImmersion_iff)}`isRegularImmersion_iff`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isRegularImmersion_iff_of_comp_eq`: for `i = j ≫ o` with `j` a
-  closed immersion and `o` an open immersion, `i` is a regular immersion of codimension `d` exactly
-  when `ker j` is regular of codimension `d`.
-* `AlgebraicGeometry.Scheme.Hom.isRegularImmersion_comp_iff`: composing an immersion with an open
-  immersion does not change whether it is a regular immersion of codimension `d`.
-* `AlgebraicGeometry.Scheme.Hom.isRegularImmersion_zero_of_isOpenImmersion`: an open immersion is
-  a regular immersion of codimension zero.
-* `AlgebraicGeometry.Scheme.Hom.isRegularImmersion_iff_of_isClosedImmersion`: a closed immersion
-  is a regular immersion of codimension `d` exactly when its ideal sheaf is regular of
-  codimension `d`.
-* `AlgebraicGeometry.Scheme.Hom.isRegularImmersion_of_isEmpty`: an immersion with empty source is
-  a regular immersion of every codimension.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRegularImmersion_iff_of_comp_eq`: for $`i = j \gg o` with
+  $`j` a closed immersion and $`o` an open immersion, $`i` is a regular immersion of codimension
+  $`d` exactly when $`\ker j` is regular of codimension $`d`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRegularImmersion_comp_iff`: composing an immersion with
+  an open immersion does not change whether it is a regular immersion of codimension $`d`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRegularImmersion_zero_of_isOpenImmersion`: an open
+  immersion is a regular immersion of codimension zero.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRegularImmersion_iff_of_isClosedImmersion`: a closed
+  immersion is a regular immersion of codimension $`d` exactly when its ideal sheaf is regular of
+  codimension $`d`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRegularImmersion_of_isEmpty`: an immersion with empty
+  source is a regular immersion of every codimension.
 
 ## References
 
 * [The Stacks Project, Tag 063J](https://stacks.math.columbia.edu/tag/063J)
-* W. Fulton, *Intersection Theory*, 2nd ed., Appendix B.7.
+* W. Fulton, _Intersection Theory_, 2nd ed., Appendix B.7.
 -/
 
 public section
@@ -62,21 +70,21 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}}
 
-/-- An immersion `i : X ⟶ Y` is a *regular immersion of codimension `d`* if the ideal sheaf of
-the closed immersion `i.liftCoborder : X ⟶ i.coborderRange`, into the largest open of `Y` in which
-`X` is closed, is regular of codimension `d`: locally on `i.coborderRange` around `X` it is
-generated by a regular sequence of length `d` (Stacks, Tag 063J). For a closed immersion,
-`i.coborderRange` is all of `Y`. -/
+/-- An immersion $`i : X \longrightarrow Y` is a _regular immersion of codimension {lean}`d`_ if the
+ideal sheaf of the closed immersion {lean}`i.liftCoborder : X ⟶ i.coborderRange`, into the largest
+open of {lean}`Y` in which {lean}`X` is closed, is regular of codimension {lean}`d`: locally on
+{lean}`i.coborderRange` around {lean}`X` it is generated by a regular sequence of length {lean}`d`
+(Stacks, Tag 063J). For a closed immersion, {lean}`i.coborderRange` is all of {lean}`Y`. -/
 def IsRegularImmersion (i : X ⟶ Y) [IsImmersion i] (d : ℕ) : Prop :=
   i.liftCoborder.ker.IsLocallyRegular d
 
-/-- `i` is a regular immersion of codimension `d` exactly when the ideal sheaf of
-`i.liftCoborder` is regular of codimension `d`. -/
+/-- {lean}`i` is a regular immersion of codimension {lean}`d` exactly when the ideal sheaf of
+{lean}`i.liftCoborder` is regular of codimension {lean}`d`. -/
 theorem isRegularImmersion_iff {i : X ⟶ Y} [IsImmersion i] {d : ℕ} :
     i.IsRegularImmersion d ↔ i.liftCoborder.ker.IsLocallyRegular d :=
   Iff.rfl
 
-/-- **An immersion with empty source is a regular immersion of every codimension**: its ideal sheaf
+/-- *An immersion with empty source is a regular immersion of every codimension*: its ideal sheaf
 has empty support, so the condition is vacuous. -/
 theorem isRegularImmersion_of_isEmpty (i : X ⟶ Y) [IsImmersion i] [IsEmpty X] (d : ℕ) :
     i.IsRegularImmersion d := by
@@ -85,10 +93,10 @@ theorem isRegularImmersion_of_isEmpty (i : X ⟶ Y) [IsImmersion i] [IsEmpty X] 
   rw [← SetLike.coe_set_eq, Scheme.Hom.support_ker, Set.range_eq_empty, closure_empty,
     TopologicalSpace.Closeds.coe_bot]
 
-/-- **A regular immersion may be tested in any open in which the source is closed** (Stacks, Tag
-063J). If `i = j ≫ o` for a closed immersion `j : X ⟶ V` and an open immersion `o : V ⟶ Y`, then
-`i` is a regular immersion of codimension `d` exactly when the ideal sheaf of `j` is regular of
-codimension `d`. -/
+/-- *A regular immersion may be tested in any open in which the source is closed* (Stacks, Tag
+063J). If $`i = j \gg o` for a closed immersion $`j : X \longrightarrow V` and an open immersion
+$`o : V \longrightarrow Y`, then {lean}`i` is a regular immersion of codimension {lean}`d` exactly
+when the ideal sheaf of {lean}`j` is regular of codimension {lean}`d`. -/
 theorem isRegularImmersion_iff_of_comp_eq {V : Scheme.{u}} (i : X ⟶ Y) [IsImmersion i]
     (j : X ⟶ V) [IsClosedImmersion j] (o : V ⟶ Y) [IsOpenImmersion o] (h : j ≫ o = i) {d : ℕ} :
     i.IsRegularImmersion d ↔ j.ker.IsLocallyRegular d := by
@@ -114,22 +122,22 @@ theorem isRegularImmersion_iff_of_comp_eq {V : Scheme.{u}} (i : X ⟶ Y) [IsImme
   rw [Scheme.Hom.support_ker, (j ≫ o).liftCoborder.isClosedEmbedding.isClosed_range.closure_eq]
   exact H
 
-/-- A closed immersion `i` is a regular immersion of codimension `d` exactly when its ideal sheaf
-`i.ker` is regular of codimension `d`. -/
+/-- A closed immersion {lean}`i` is a regular immersion of codimension {lean}`d` exactly when its
+ideal sheaf {lean}`i.ker` is regular of codimension {lean}`d`. -/
 theorem isRegularImmersion_iff_of_isClosedImmersion {i : X ⟶ Y} [IsClosedImmersion i] {d : ℕ} :
     i.IsRegularImmersion d ↔ i.ker.IsLocallyRegular d :=
   isRegularImmersion_iff_of_comp_eq i i (𝟙 Y) (Category.comp_id i)
 
-/-- **Regular immersions are stable under composition with open immersions**: for an immersion
-`j : X ⟶ V` and an open immersion `o : V ⟶ Y`, `j ≫ o` is a regular immersion of codimension `d`
-exactly when `j` is. -/
+/-- *Regular immersions are stable under composition with open immersions*: for an immersion
+$`j : X \longrightarrow V` and an open immersion $`o : V \longrightarrow Y`, $`j \gg o` is a regular
+immersion of codimension {lean}`d` exactly when {lean}`j` is. -/
 @[simp]
 theorem isRegularImmersion_comp_iff {V : Scheme.{u}} (j : X ⟶ V) [IsImmersion j] (o : V ⟶ Y)
     [IsOpenImmersion o] {d : ℕ} : (j ≫ o).IsRegularImmersion d ↔ j.IsRegularImmersion d :=
   (isRegularImmersion_iff_of_comp_eq _ j.liftCoborder (j.coborderRange.ι ≫ o)
     (by rw [← Category.assoc, liftCoborder_ι])).trans isRegularImmersion_iff.symm
 
-/-- **An open immersion is a regular immersion of codimension zero**, although it need not be
+/-- *An open immersion is a regular immersion of codimension zero*, although it need not be
 closed. -/
 theorem isRegularImmersion_zero_of_isOpenImmersion (i : X ⟶ Y) [IsOpenImmersion i] :
     i.IsRegularImmersion 0 := by

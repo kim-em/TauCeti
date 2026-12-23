@@ -10,38 +10,47 @@ public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.RingTheory.Localization.Annihilator
 import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.RingTheory.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annihilator ideal sheaves of quasi-coherent modules
 
-Let `M` be a quasi-coherent `𝒪_X`-module on a scheme `X` whose sections over every affine open
-are finitely generated, that is, a quasi-coherent module of finite type. The annihilators
-`Ann(Γ(M, U)) ⊆ Γ(X, U)` of its modules of sections over the affine opens `U` glue to a
-quasi-coherent ideal sheaf `Ann(M) ⊆ 𝒪_X`: over a basic open `D(f) ⊆ U`, the sections of `M` are
-the localization of `Γ(M, U)` at `f`, and annihilators of finite modules commute with
-localization.
+Let $`M` be a quasi-coherent $`\mathcal{O}_X`-module on a scheme $`X` whose sections over every
+affine open are finitely generated, that is, a quasi-coherent module of finite type. The
+annihilators $`\operatorname{Ann}(\Gamma(M, U)) \subseteq \Gamma(X, U)` of its modules of sections
+over the affine opens $`U` glue to a quasi-coherent ideal sheaf
+$`\operatorname{Ann}(M) \subseteq \mathcal{O}_X`: over a basic open $`D(f) \subseteq U`, the
+sections of $`M` are the localization of $`\Gamma(M, U)` at $`f`, and annihilators of finite modules
+commute with localization.
 
-The closed subscheme cut out by `Ann(M)` is a scheme structure on the support of `M`: a point
-lies in it exactly when the fibre `M ⊗ κ(x)` is nonzero. It has the same support as the zeroth
-Fitting ideal sheaf `Fitt₀(M)`, but in general a different scheme structure. For the cokernel of
-`𝒪_X → ν_*𝒪_{X'}` along a finite morphism `ν : X' → X`, such as the normalization of a reduced
-curve, the annihilator ideal sheaf is the conductor of `ν`.
+The closed subscheme cut out by $`\operatorname{Ann}(M)` is a scheme structure on the support of
+$`M`: a point lies in it exactly when the fibre $`M \otimes \kappa(x)` is nonzero. It has the same
+support as the zeroth Fitting ideal sheaf $`\operatorname{Fitt}_0(M)`, but in general a different
+scheme structure. For the cokernel of $`\mathcal{O}_X \to \nu_*\mathcal{O}_{X'}` along a finite
+morphism $`\nu : X' \to X`, such as the normalization of a reduced curve, the annihilator ideal
+sheaf is the conductor of $`\nu`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Modules.annihilator M hM`: the annihilator ideal sheaf of a
-  quasi-coherent module `M` with finitely generated modules of sections `hM` over affine opens.
+* {forward}`AlgebraicGeometry.Scheme.Modules.annihilator` applied to $`M` and $`\mathit{hM}`: the
+  annihilator ideal sheaf of a quasi-coherent module $`M` with finitely generated modules of
+  sections $`\mathit{hM}` over affine opens.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.annihilator_ideal`: over an affine open `U`, it is the
-  annihilator of `Γ(M, U)`.
-* `AlgebraicGeometry.Scheme.Modules.annihilator_congr`: invariance under module isomorphisms.
-* `AlgebraicGeometry.Scheme.Modules.annihilator_Spec`: the affine global-sections description.
-* `AlgebraicGeometry.Scheme.Modules.support_annihilator`: `Ann(M)` and `Fitt₀(M)` have the same
-  support.
-* `AlgebraicGeometry.Scheme.Modules.mem_support_annihilator_iff`: a point `x` of an affine open
-  `U` lies in the support of `Ann(M)` exactly when the fibre `κ(x) ⊗ Γ(M, U)` is nonzero.
+* {forward}`AlgebraicGeometry.Scheme.Modules.annihilator_ideal`: over an affine open $`U`, it is the
+  annihilator of $`\Gamma(M, U)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.annihilator_congr`: invariance under module
+  isomorphisms.
+* {forward}`AlgebraicGeometry.Scheme.Modules.annihilator_Spec`: the affine global-sections
+  description.
+* {forward}`AlgebraicGeometry.Scheme.Modules.support_annihilator`: $`\operatorname{Ann}(M)` and
+  $`\operatorname{Fitt}_0(M)` have the same support.
+* {forward}`AlgebraicGeometry.Scheme.Modules.mem_support_annihilator_iff`: a point $`x` of an affine
+  open $`U` lies in the support of $`\operatorname{Ann}(M)` exactly when the fibre
+  $`\kappa(x) \otimes \Gamma(M, U)` is nonzero.
 
 ## References
 
@@ -66,10 +75,10 @@ noncomputable section
 variable {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent]
   (hM : ∀ U : X.affineOpens, Module.Finite Γ(X, U) Γ(M, U))
 
-/-- The **annihilator ideal sheaf** `Ann(M)` of a quasi-coherent module `M` whose sections over
-every affine open `U` form a finite `Γ(X, U)`-module: over `U` it is the annihilator of
-`Γ(M, U)`. Its support is the set of points at which the fibre of `M` is nonzero
-(`AlgebraicGeometry.Scheme.Modules.mem_support_annihilator_iff`). -/
+/-- The *annihilator ideal sheaf* $`\operatorname{Ann}(M)` of a quasi-coherent module {lean}`M`
+whose sections over every affine open $`U` form a finite $`\Gamma(X, U)`-module: over $`U` it is the
+annihilator of $`\Gamma(M, U)`. Its support is the set of points at which the fibre of {lean}`M` is
+nonzero ({forward}`AlgebraicGeometry.Scheme.Modules.mem_support_annihilator_iff`). -/
 def annihilator : X.IdealSheafData where
   ideal U := Module.annihilator Γ(X, U) Γ(M, U)
   map_ideal_basicOpen U f := by
@@ -80,14 +89,15 @@ def annihilator : X.IdealSheafData where
     exact (IsLocalizedModule.annihilator_eq_map (.powers f) Γ(X, X.basicOpen f)
       (M.basicOpenRestrict f)).symm
 
-/-- Over an affine open `U`, the annihilator ideal sheaf `Ann(M)` is the annihilator of the
-module of sections `Γ(M, U)`. -/
+/-- Over an affine open {lean}`U`, the annihilator ideal sheaf $`\operatorname{Ann}(M)` is the
+annihilator of the module of sections $`\Gamma(M, U)`. -/
 @[simp]
 theorem annihilator_ideal (U : X.affineOpens) :
     (M.annihilator hM).ideal U = Module.annihilator Γ(X, U) Γ(M, U) :=
   (rfl)
 
-/-- If the sections of `M` over every affine open vanish, then `Ann(M) = ⊤`. -/
+/-- If the sections of {lean}`M` over every affine open vanish, then
+$`\operatorname{Ann}(M) = \top`. -/
 theorem annihilator_eq_top_of_subsingleton_sections
     (hsub : ∀ U : X.affineOpens, Subsingleton Γ(M, U)) : M.annihilator hM = ⊤ := by
   apply Scheme.IdealSheafData.ext
@@ -98,7 +108,7 @@ theorem annihilator_eq_top_of_subsingleton_sections
   exact fun _ ↦ Subsingleton.elim _ _
 
 /-- The annihilator ideal sheaf and the zeroth Fitting ideal sheaf have the same support, the set
-of points at which the fibre of `M` is nonzero. -/
+of points at which the fibre of {lean}`M` is nonzero. -/
 theorem support_annihilator :
     (M.annihilator hM).support = (M.fittingIdeal hM 0).support := by
   ext x
@@ -119,8 +129,9 @@ theorem support_annihilator :
     Module.mem_support_iff_nontrivial_residueField_tensorProduct, fittingIdeal_le_iff_lt_finrank,
     Module.finrank_pos_iff]
 
-/-- **The support of an annihilator ideal sheaf.** A point `x` of an affine open `U` lies in the
-support of `Ann(M)` exactly when the fibre `κ(x) ⊗ Γ(M, U)` of `M` at `x` is nonzero. -/
+/-- *The support of an annihilator ideal sheaf.* A point {lean}`x` of an affine open {lean}`U` lies
+in the support of $`\operatorname{Ann}(M)` exactly when the fibre $`\kappa(x) \otimes \Gamma(M, U)`
+of {lean}`M` at {lean}`x` is nonzero. -/
 theorem mem_support_annihilator_iff {x : X}
     {U : X.affineOpens} (hx : x ∈ U.val) :
     x ∈ (M.annihilator hM).support ↔

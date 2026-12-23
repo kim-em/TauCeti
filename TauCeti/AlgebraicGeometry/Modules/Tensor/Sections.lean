@@ -12,58 +12,68 @@ public import TauCeti.AlgebraicGeometry.Modules.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 public import TauCeti.CategoryTheory.Monoidal.TensorPow.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensoring sections of `𝒪_X`-modules with a section
+# Tensoring sections of $`\mathcal{O}_X`-modules with a section
 
-Let `F` be an `𝒪_X`-module and `L` an `𝒪_X`-module with a section `e` over an open `U`. Tensoring
-with `e` is the `Γ(X, U)`-linear map `Γ(F, U) → Γ(F ⊗ L, U)`, `t ↦ t ⊗ e`
-(`Scheme.Modules.tmulRight`), and the tensor powers `eⁿ ∈ Γ(Lⁿ, U)` of `e`
-(`Scheme.Modules.tensorPowSection`, with `Lⁿ = TauCeti.tensorPow L n`) give the maps
-`t ↦ t ⊗ eⁿ` into `Γ(F ⊗ Lⁿ, U)`. If `e` is a basis of `L` over `U`, that is, on every open
-`W ≤ U` every section of `L` is a unique regular multiple of the restriction of `e`, then these
-maps are bijective: over `U`, tensoring with `L` does not change the sections.
+Let $`F` be an $`\mathcal{O}_X`-module and $`L` an $`\mathcal{O}_X`-module with a section $`e` over
+an open $`U`. Tensoring with $`e` is the $`\Gamma(X, U)`-linear map
+$`\Gamma(F, U) \to \Gamma(F \otimes L, U)`, $`t \mapsto t \otimes e`
+({forward (full := AlgebraicGeometry.Scheme.Modules.tmulRight)}`Scheme.Modules.tmulRight`), and the
+tensor powers $`e^n \in \Gamma(L^n, U)` of $`e`
+({forward (full := AlgebraicGeometry.Scheme.Modules.tensorPowSection)}`Scheme.Modules.tensorPowSection`,
+with $`L^n = \operatorname{tensorPow}(L, n)` ({name}`TauCeti.tensorPow`)) give the maps
+$`t \mapsto t \otimes e^n` into $`\Gamma(F \otimes L^n, U)`. If $`e` is a basis of $`L` over $`U`,
+that is, on every open $`W \le U` every section of $`L` is a unique regular multiple of the
+restriction of $`e`, then these maps are bijective: over $`U`, tensoring with $`L` does not change
+the sections.
 
 These maps describe the sections of twists of a module by powers of a line bundle; see
-`TauCeti/AlgebraicGeometry/LineBundle/Twisted/Sections.lean` for their use over the nonvanishing
-locus of a section of an invertible sheaf.
+{module -checked}`TauCeti.AlgebraicGeometry.LineBundle.Twisted.Sections` for their use over the
+nonvanishing locus of a section of an invertible sheaf.
 
-The monoidal tensor product `F ⊗ N` is the sheafification of the sectionwise tensor product, and
-`t ⊗ e` is the image of the pure tensor under the sheafification unit. Its stalk at `x` is the
-tensor product `F_x ⊗ N_x` over `𝒪_{X,x}` under `TauCeti.SheafOfModules.tensorStalkEquivMonoidal`.
-The germ of `s ⊗ t` corresponds to `s_x ⊗ t_x`, which computes nonvanishing loci of tensor products
-of sections.
+The monoidal tensor product $`F \otimes N` is the sheafification of the sectionwise tensor product,
+and $`t \otimes e` is the image of the pure tensor under the sheafification unit. Its stalk at $`x`
+is the tensor product $`F_x \otimes N_x` over $`\mathcal{O}_{X,x}` under
+{name}`TauCeti.SheafOfModules.tensorStalkEquivMonoidal`. The germ of $`s \otimes t` corresponds to
+$`s_x \otimes t_x`, which computes nonvanishing loci of tensor products of sections.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Modules.tmulRight`: the linear map `t ↦ t ⊗ e` on sections.
-* `AlgebraicGeometry.Scheme.Modules.tensorWithSection`: tensoring by a global section.
-* `AlgebraicGeometry.Scheme.Modules.tensorPowSection`: the tensor powers `eⁿ ∈ Γ(Lⁿ, U)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.tmulRight`: the linear map $`t \mapsto t \otimes e` on
+  sections.
+* {forward}`AlgebraicGeometry.Scheme.Modules.tensorWithSection`: tensoring by a global section.
+* {forward}`AlgebraicGeometry.Scheme.Modules.tensorPowSection`: the tensor powers
+  $`e^n \in \Gamma(L^n, U)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.surjective_sectionsFunctor_μ_iff_of_iso`: whether products of
-  sections generate the sections of a tensor product depends only on the isomorphism classes of
-  the factors.
-* `AlgebraicGeometry.Scheme.Modules.tensorUnderlyingIso_hom_app_tmulRight` and
-  `AlgebraicGeometry.Scheme.Modules.tensorUnderlyingIso_hom_comp_app_tmulRight`: under the
-  comparison with the sheafification of the sectionwise tensor product, `t ⊗ e` is the image of
-  the pure tensor under the sheafification unit.
-* `AlgebraicGeometry.Scheme.Modules.tensorStalkEquiv_germ_tmulRight`: the germ of `s ⊗ t`
-  corresponds to `s_x ⊗ t_x`.
-* `AlgebraicGeometry.Scheme.Modules.bijective_tmulRight` and
-  `AlgebraicGeometry.Scheme.Modules.bijective_tmulRight_tensorPowSection`: `t ↦ t ⊗ eⁿ` is bijective
-  when `e` is a basis of `L` over `U`.
-* `AlgebraicGeometry.Scheme.Modules.bijective_smul_tensorPowSection`: if `e` is a basis of `L`
-  over `U`, then `eⁿ` is a basis of `Lⁿ` over `U`.
-* `AlgebraicGeometry.Scheme.Modules.tmulRight_tensorPowSection_add`: tensoring `t ⊗ eᵐ` with `eⁿ`
-  gives `t ⊗ eⁿ⁺ᵐ` under the associator and the block decomposition `Lᵐ ⊗ Lⁿ ≅ Lⁿ⁺ᵐ`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.surjective_sectionsFunctor_μ_iff_of_iso`: whether
+  products of sections generate the sections of a tensor product depends only on the isomorphism
+  classes of the factors.
+* {forward}`AlgebraicGeometry.Scheme.Modules.tensorUnderlyingIso_hom_app_tmulRight` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.tensorUnderlyingIso_hom_comp_app_tmulRight`: under the
+  comparison with the sheafification of the sectionwise tensor product, $`t \otimes e` is the image
+  of the pure tensor under the sheafification unit.
+* {forward}`AlgebraicGeometry.Scheme.Modules.tensorStalkEquiv_germ_tmulRight`: the germ of
+  $`s \otimes t` corresponds to $`s_x \otimes t_x`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bijective_tmulRight` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.bijective_tmulRight_tensorPowSection`:
+  $`t \mapsto t \otimes e^n` is bijective when $`e` is a basis of $`L` over $`U`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bijective_smul_tensorPowSection`: if $`e` is a basis of
+  $`L` over $`U`, then $`e^n` is a basis of $`L^n` over $`U`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.tmulRight_tensorPowSection_add`: tensoring
+  $`t \otimes e^m` with $`e^n` gives $`t \otimes e^{n+m}` under the associator and the block
+  decomposition $`L^m \otimes L^n \cong L^{n+m}`.
 
 ## References
 
-* `AlgebraicGeometry.Scheme.Modules.surjective_sectionsFunctor_μ_iff_of_iso` is adapted from
-  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Modules/TensorProduct.lean`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.surjective_sectionsFunctor_μ_iff_of_iso` is adapted
+  from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
+  file QPainleve/AlgebraicGeometry/Modules/TensorProduct.lean.
 -/
 
 public section
@@ -79,23 +89,26 @@ noncomputable section
 
 variable {X : Scheme.{u}} (F : X.Modules) {L : X.Modules}
 
-/-! ### Tensoring sections with a section of `L` -/
+/-! ### Tensoring sections with a section of $`L` -/
 
-/-- Tensoring with a section `e` of `L` over `U`: the `Γ(X, U)`-linear map
-`Γ(F, U) → Γ(F ⊗ L, U)`, `t ↦ t ⊗ e`, through the tensor map of sections
-`Γ(F, U) ⊗ Γ(L, U) → Γ(F ⊗ L, U)` of `Scheme.Modules.sectionsFunctor`. -/
+/-- Tensoring with a section {lean}`e` of {lean}`L` over {lean}`U`: the $`\Gamma(X, U)`-linear map
+$`\Gamma(F, U) \to \Gamma(F \otimes L, U)`, $`t \mapsto t \otimes e`, through the tensor map of
+sections $`\Gamma(F, U) \otimes \Gamma(L, U) \to \Gamma(F \otimes L, U)` of
+{name}`Scheme.Modules.sectionsFunctor`. -/
 def tmulRight {U : X.Opens} (e : Γ(L, U)) : Γ(F, U) →ₗ[Γ(X, U)] Γ(F ⊗ L, U) :=
   (Functor.LaxMonoidal.μ (sectionsFunctor U) F L).hom ∘ₗ
     (TensorProduct.mk Γ(X, U) Γ(F, U) Γ(L, U)).flip e
 
-/-- `tmulRight F e t` is the image of `t ⊗ e` under the tensor map of sections. -/
+/-- {lean}`tmulRight F e t` is the image of $`t \otimes e` under the tensor map of sections. -/
 theorem tmulRight_apply {U : X.Opens} (e : Γ(L, U)) (t : Γ(F, U)) :
     tmulRight F e t = Functor.LaxMonoidal.μ (sectionsFunctor U) F L (t ⊗ₜ e) :=
   (rfl)
 
-/-- Whether products of sections over `U` generate the sections of a tensor product depends only on
-the isomorphism classes of the factors: the tensor map `Γ(M, U) ⊗ Γ(N, U) → Γ(M ⊗ N, U)` is
-surjective exactly when `Γ(M', U) ⊗ Γ(N', U) → Γ(M' ⊗ N', U)` is, for `M ≅ M'` and `N ≅ N'`. -/
+/-- Whether products of sections over {lean}`U` generate the sections of a tensor product depends
+only on the isomorphism classes of the factors: the tensor map
+$`\Gamma(M, U) \otimes \Gamma(N, U) \to \Gamma(M \otimes N, U)` is surjective exactly when
+$`\Gamma(M', U) \otimes \Gamma(N', U) \to \Gamma(M' \otimes N', U)` is, for $`M \cong M'` and
+$`N \cong N'`. -/
 theorem surjective_sectionsFunctor_μ_iff_of_iso {U : X.Opens} {M N M' N' : X.Modules}
     (a : M ≅ M') (b : N ≅ N') :
     Function.Surjective (Functor.LaxMonoidal.μ (sectionsFunctor U) M N) ↔
@@ -112,7 +125,7 @@ theorem surjective_sectionsFunctor_μ_iff_of_iso {U : X.Opens} {M N M' N' : X.Mo
       (ConcreteCategory.bijective_of_isIso (S.map a.hom ⊗ₘ S.map b.hom)).surjective]
 
 /-- Under the identification of the monoidal tensor product with the sheafification of the
-sectionwise tensor product, `s ⊗ t` is the image of the pure tensor under sheafification. -/
+sectionwise tensor product, $`s \otimes t` is the image of the pure tensor under sheafification. -/
 theorem tensorUnderlyingIso_hom_app_tmulRight {U : X.Opens} (e : Γ(L, U)) (t : Γ(F, U)) :
     Hom.app (X := X) (F.tensorUnderlyingIso L).hom U (tmulRight F e t) =
       (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app
@@ -150,14 +163,14 @@ theorem tensorStalkEquiv_germ_tmulRight {N : X.Modules} {U : X.Opens}
   rw [tmulRight_apply]
   exact TauCeti.SheafOfModules.tensorStalkEquivMonoidal_germ X.sheaf F N x U hx s t
 
-/-- Tensoring with `e` is linear in `e`. -/
+/-- Tensoring with {lean}`e` is linear in {lean}`e`. -/
 @[simp]
 theorem tmulRight_smul {U : X.Opens} (r : Γ(X, U)) (e : Γ(L, U)) (t : Γ(F, U)) :
     tmulRight F (r • e) t = r • tmulRight F e t := by
   rw [tmulRight, LinearMap.map_smul]
   exact (Functor.LaxMonoidal.μ (sectionsFunctor U) F L).hom.map_smul r _
 
-/-- Tensoring with `e` is additive in `e`. -/
+/-- Tensoring with $`e` is additive in $`e`. -/
 theorem tmulRight_add {U : X.Opens} (e₁ e₂ : Γ(L, U)) (t : Γ(F, U)) :
     tmulRight F (e₁ + e₂) t = tmulRight F e₁ t + tmulRight F e₂ t := by
   rw [tmulRight_apply, tmulRight_apply, tmulRight_apply]
@@ -170,7 +183,7 @@ theorem tmulRight_zero {U : X.Opens} (t : Γ(F, U)) :
   rw [tmulRight_apply]
   exact (congrArg _ (TensorProduct.tmul_zero _ t)).trans (map_zero _)
 
-/-- Tensoring with `e` commutes with restriction. -/
+/-- Tensoring with {lean}`e` commutes with restriction. -/
 theorem map_tmulRight {U W : X.Opens} (i : W ⟶ U) (e : Γ(L, U)) (t : Γ(F, U)) :
     (F ⊗ L).presheaf.map i.op (tmulRight F e t) =
       tmulRight F (L.presheaf.map i.op e) (F.presheaf.map i.op t) := by
@@ -181,7 +194,8 @@ theorem map_tmulRight {U W : X.Opens} (i : W ⟶ U) (e : Γ(L, U)) (t : Γ(F, U)
   exact (PresheafOfModulesOfCommRing.naturality_apply (Functor.LaxMonoidal.μ G F L) i.op
     (t ⊗ₜ e)).symm
 
-/-- A morphism `g : L ⟶ L'` acts on `t ⊗ e` through `e`: `(F ◁ g) (t ⊗ e) = t ⊗ g e`. -/
+/-- A morphism $`g : L \longrightarrow L'` acts on $`t \otimes e` through {lean}`e`:
+$`(F \triangleleft g)(t \otimes e) = t \otimes g(e)`. -/
 theorem whiskerLeft_app_tmulRight {L' : X.Modules} (g : L ⟶ L') {U : X.Opens} (e : Γ(L, U))
     (t : Γ(F, U)) : (F ◁ g).app U (tmulRight F e t) = tmulRight F (g.app U e) t := by
   have h := congrArg (fun φ ↦ φ.hom (t ⊗ₜ e))
@@ -191,7 +205,8 @@ theorem whiskerLeft_app_tmulRight {L' : X.Modules} (g : L ⟶ L') {U : X.Opens} 
   -- sections functor applies `Hom.app`, so `h` is the claim with `tmulRight` unfolded.
   exact h.symm
 
-/-- A morphism `g : F ⟶ F'` acts on `t ⊗ e` through `t`: `(g ▷ L) (t ⊗ e) = g t ⊗ e`. -/
+/-- A morphism $`g : F \longrightarrow F'` acts on $`t \otimes e` through {lean}`t`:
+$`(g \triangleright L)(t \otimes e) = g(t) \otimes e`. -/
 theorem whiskerRight_app_tmulRight {F' : X.Modules} (g : F ⟶ F') {U : X.Opens} (e : Γ(L, U))
     (t : Γ(F, U)) : (g ▷ L).app U (tmulRight F e t) = tmulRight F' e (g.app U t) := by
   have h := congrArg (fun φ ↦ φ.hom (t ⊗ₜ e))
@@ -200,7 +215,7 @@ theorem whiskerRight_app_tmulRight {F' : X.Modules} (g : F ⟶ F') {U : X.Opens}
   -- As in `whiskerLeft_app_tmulRight`, `h` is the claim with `tmulRight` unfolded.
   exact h.symm
 
-/-- The right unitor `F ⊗ 𝒪_X ≅ F` sends `t ⊗ r` to `r • t`. -/
+/-- The right unitor $`F \otimes \mathcal{O}_X \cong F` sends $`t \otimes r` to $`r \cdot t`. -/
 theorem rightUnitor_hom_app_tmulRight {U : X.Opens} (r : Γ(X, U)) (t : Γ(F, U)) :
     (ρ_ F).hom.app U (tmulRight F (L := 𝟙_ X.Modules) r t) = r • t := by
   have h := congrArg (fun φ ↦ φ.hom (t ⊗ₜ r))
@@ -210,7 +225,8 @@ theorem rightUnitor_hom_app_tmulRight {U : X.Opens} (r : Γ(X, U)) (t : Γ(F, U)
   -- the sections functor applies `Hom.app`.
   exact h.symm
 
-/-- The inverse right unitor `F ≅ F ⊗ 𝒪_X` sends `t` to `t ⊗ 1`. -/
+/-- The inverse right unitor $`F \cong F \otimes \mathcal{O}_X` sends {lean}`t` to $`t \otimes 1`.
+-/
 theorem rightUnitor_inv_app_eq_tmulRight {U : X.Opens} (t : Γ(F, U)) :
     (ρ_ F).inv.app U t = tmulRight F (L := 𝟙_ X.Modules) (1 : Γ(X, U)) t := by
   have h := rightUnitor_hom_app_tmulRight F (1 : Γ(X, U)) t
@@ -220,7 +236,7 @@ theorem rightUnitor_inv_app_eq_tmulRight {U : X.Opens} (t : Γ(F, U)) :
   -- The identity of `Γ(F, U)` in `AddCommGrpCat` acts as the identity function.
   rfl
 
-/-- The left unitor `𝒪_X ⊗ L ≅ L` sends `r ⊗ e` to `r • e`. -/
+/-- The left unitor $`\mathcal{O}_X \otimes L \cong L` sends $`r \otimes e` to $`r \cdot e`. -/
 @[simp]
 theorem leftUnitor_hom_app_tmulRight {U : X.Opens} (r : Γ(X, U)) (e : Γ(L, U)) :
     (λ_ L).hom.app U (tmulRight (𝟙_ X.Modules) e r) = r • e := by
@@ -231,7 +247,8 @@ theorem leftUnitor_hom_app_tmulRight {U : X.Opens} (r : Γ(X, U)) (e : Γ(L, U))
   -- the sections functor applies `Hom.app`.
   exact h.symm
 
-/-- The associator `(F ⊗ L) ⊗ G ≅ F ⊗ (L ⊗ G)` sends `(t ⊗ e) ⊗ e'` to `t ⊗ (e ⊗ e')`. -/
+/-- The associator $`(F \otimes L) \otimes G \cong F \otimes (L \otimes G)` sends
+$`(t \otimes e) \otimes e'` to $`t \otimes (e \otimes e')`. -/
 @[simp]
 theorem associator_hom_app_tmulRight {G : X.Modules} {U : X.Opens} (e' : Γ(G, U))
     (e : Γ(L, U)) (t : Γ(F, U)) :
@@ -245,8 +262,8 @@ theorem associator_hom_app_tmulRight {G : X.Modules} {U : X.Opens} (e' : Γ(G, U
   exact h
 
 /-- Restriction to an open subscheme commutes with tensoring sections: the tensor map
-`F|_Y ⊗ L|_Y ⟶ (F ⊗ L)|_Y` of the restriction along an open immersion `j : Y ⟶ X` sends `t ⊗ e`
-to `t ⊗ e`. -/
+$`F|_Y \otimes L|_Y \longrightarrow (F \otimes L)|_Y` of the restriction along an open immersion
+$`j : Y \longrightarrow X` sends $`t \otimes e` to $`t \otimes e`. -/
 theorem restrictFunctor_μ_app_tmulRight {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j]
     {W : Y.Opens} (e : Γ(L.restrict j, W)) (t : Γ(F.restrict j, W)) :
     (Functor.LaxMonoidal.μ (restrictFunctor j) F L).app W (tmulRight (F.restrict j) e t) =
@@ -330,8 +347,8 @@ theorem tensorWithSection_comp_whiskerRight {P : X.Modules} (s : Γ(L, ⊤)) (f 
 
 /-! ### Bijectivity over a basis section -/
 
-/-- If a global section `s` is a basis of `L` on every open, then tensoring with `s` is bijective
-on the sections over every open. -/
+/-- If a global section {lean}`s` is a basis of {lean}`L` on every open, then tensoring with
+{lean}`s` is bijective on the sections over every open. -/
 private theorem bijective_tmulRight_map_of_forall_bijective (s : Γ(L, ⊤))
     (hs : ∀ W : X.Opens, Function.Bijective fun r : Γ(X, W) ↦ r • L.presheaf.map W.leTop.op s)
     (W : X.Opens) : Function.Bijective (tmulRight F (L.presheaf.map W.leTop.op s)) := by
@@ -351,9 +368,10 @@ private theorem bijective_tmulRight_map_of_forall_bijective (s : Γ(L, ⊤))
   ext t
   exact (tensorWithSection_app_apply F s W t).symm
 
-/-- **Tensoring with a basis section is bijective.** If `e` is a basis of `L` over `U`, that is,
-on every open `W ≤ U` every section of `L` is a unique regular multiple of the restriction of
-`e`, then `t ↦ t ⊗ e` is a bijection `Γ(F, U) → Γ(F ⊗ L, U)`. -/
+/-- *Tensoring with a basis section is bijective.* If {lean}`e` is a basis of {lean}`L` over
+{lean}`U`, that is, on every open $`W \le U` every section of {lean}`L` is a unique regular multiple
+of the restriction of {lean}`e`, then $`t \mapsto t \otimes e` is a bijection
+$`\Gamma(F, U) \to \Gamma(F \otimes L, U)`. -/
 theorem bijective_tmulRight {U : X.Opens} (e : Γ(L, U))
     (he : ∀ (W : X.Opens) (i : W ⟶ U),
       Function.Bijective fun r : Γ(X, W) ↦ r • L.presheaf.map i.op e) :
@@ -399,24 +417,25 @@ theorem bijective_tmulRight {U : X.Opens} (e : Γ(L, U))
 
 /-! ### Tensor powers of a section -/
 
-/-- The tensor powers `eⁿ ∈ Γ(Lⁿ, U)` of a section `e` of `L` over `U`, for the tensor powers
-`Lⁿ = TauCeti.tensorPow L n` nested to the right: `e⁰ = 1` and `eⁿ⁺¹ = e ⊗ eⁿ`. -/
+/-- The tensor powers $`e^n \in \Gamma(L^n, U)` of a section {lean}`e` of {lean}`L` over {lean}`U`,
+for the tensor powers $`L^n = \operatorname{tensorPow}(L, n)` ({name}`TauCeti.tensorPow`) nested to
+the right: $`e^0 = 1` and $`e^{n+1} = e \otimes e^n`. -/
 def tensorPowSection {U : X.Opens} (e : Γ(L, U)) : (n : ℕ) → Γ(tensorPow L n, U)
   | 0 => (1 : Γ(X, U))
   | n + 1 => tmulRight L (tensorPowSection e n) e
 
-/-- The zeroth tensor power of a section is the unit section `1` of `𝒪_X`. -/
+/-- The zeroth tensor power of a section is the unit section $`1` of $`\mathcal{O}_X`. -/
 @[simp]
 theorem tensorPowSection_zero {U : X.Opens} (e : Γ(L, U)) :
     tensorPowSection e 0 = (1 : Γ(X, U)) :=
   (rfl)
 
-/-- The tensor power `eⁿ⁺¹` is `e ⊗ eⁿ`. -/
+/-- The tensor power $`e^{n+1}` is $`e \otimes e^n`. -/
 theorem tensorPowSection_succ {U : X.Opens} (e : Γ(L, U)) (n : ℕ) :
     tensorPowSection e (n + 1) = tmulRight L (tensorPowSection e n) e :=
   (rfl)
 
-/-- The tensor powers of `r • e` are `(r • e)ⁿ = rⁿ • eⁿ`. -/
+/-- The tensor powers of $`r \cdot e` are $`(r \cdot e)^n = r^n \cdot e^n`. -/
 theorem tensorPowSection_smul {U : X.Opens} (r : Γ(X, U)) (e : Γ(L, U)) (n : ℕ) :
     tensorPowSection (r • e) n = r ^ n • tensorPowSection e n := by
   induction n with
@@ -434,21 +453,22 @@ theorem map_tensorPowSection {U W : X.Opens} (i : W ⟶ U) (e : Γ(L, U)) (n : �
   | zero => exact map_one (X.presheaf.map i.op).hom
   | succ n ih => rw [tensorPowSection_succ, map_tmulRight, ih, tensorPowSection_succ]
 
-/-- Tensoring with `eⁿ` commutes with restriction. -/
+/-- Tensoring with $`e^n` commutes with restriction. -/
 theorem map_tmulRight_tensorPowSection {U W : X.Opens} (i : W ⟶ U) (e : Γ(L, U)) (n : ℕ)
     (t : Γ(F, U)) :
     (F ⊗ tensorPow L n).presheaf.map i.op (tmulRight F (tensorPowSection e n) t) =
       tmulRight F (tensorPowSection (L.presheaf.map i.op e) n) (F.presheaf.map i.op t) := by
   rw [map_tmulRight, map_tensorPowSection]
 
-/-- Tensoring with `(r • e)ⁿ` is tensoring with `eⁿ` after multiplication by `rⁿ`. -/
+/-- Tensoring with $`(r \cdot e)^n` is tensoring with $`e^n` after multiplication by $`r^n`. -/
 theorem tmulRight_tensorPowSection_smul {U : X.Opens} (r : Γ(X, U)) (e : Γ(L, U)) (n : ℕ)
     (t : Γ(F, U)) :
     tmulRight F (tensorPowSection (r • e) n) t =
       tmulRight F (tensorPowSection e n) (r ^ n • t) := by
   rw [tensorPowSection_smul, tmulRight_smul, LinearMap.map_smul]
 
-/-- The block decomposition `Lᵐ ⊗ Lⁿ ≅ Lⁿ⁺ᵐ` sends `eᵐ ⊗ eⁿ` to `eⁿ⁺ᵐ`. -/
+/-- The block decomposition $`L^m \otimes L^n \cong L^{n+m}` sends $`e^m \otimes e^n` to $`e^{n+m}`.
+-/
 @[simp]
 theorem tensorPowAddIso_hom_app_tmulRight_tensorPowSection {U : X.Opens} (e : Γ(L, U))
     (m n : ℕ) :
@@ -466,9 +486,10 @@ theorem tensorPowAddIso_hom_app_tmulRight_tensorPowSection {U : X.Opens} (e : Γ
     -- `n + (m + 1)` is definitionally `n + m + 1`, the index of the recursive step.
     rfl
 
-/-- **Tensoring with powers of a section is multiplicative.** Tensoring `t ⊗ eᵐ` further with
-`eⁿ` gives `t ⊗ eⁿ⁺ᵐ`, after the identification `(F ⊗ Lᵐ) ⊗ Lⁿ ≅ F ⊗ Lⁿ⁺ᵐ` given by the
-associator and the block decomposition of tensor powers. -/
+/-- *Tensoring with powers of a section is multiplicative.* Tensoring $`t \otimes e^m` further with
+$`e^n` gives $`t \otimes e^{n+m}`, after the identification
+$`(F \otimes L^m) \otimes L^n \cong F \otimes L^{n+m}` given by the associator and the block
+decomposition of tensor powers. -/
 theorem tmulRight_tensorPowSection_add {U : X.Opens} (e : Γ(L, U)) (m n : ℕ) (t : Γ(F, U)) :
     tmulRight F (tensorPowSection e (n + m)) t =
       ((α_ F (tensorPow L m) (tensorPow L n)).hom ≫ F ◁ (tensorPowAddIso L m n).hom).app U
@@ -477,7 +498,8 @@ theorem tmulRight_tensorPowSection_add {U : X.Opens} (e : Γ(L, U)) (m n : ℕ) 
   rw [Hom.comp_app, ConcreteCategory.comp_apply, associator_hom_app_tmulRight,
     whiskerLeft_app_tmulRight, tensorPowAddIso_hom_app_tmulRight_tensorPowSection]
 
-/-- If `e` is a basis of `L` over `U`, then `eⁿ` is a basis of `Lⁿ` over `U`. -/
+/-- If {lean}`e` is a basis of {lean}`L` over {lean}`U`, then $`e^n` is a basis of $`L^n` over
+{lean}`U`. -/
 theorem bijective_smul_tensorPowSection {U : X.Opens} (e : Γ(L, U))
     (he : ∀ (W : X.Opens) (i : W ⟶ U),
       Function.Bijective fun r : Γ(X, W) ↦ r • L.presheaf.map i.op e) (n : ℕ)
@@ -507,8 +529,9 @@ theorem bijective_smul_tensorPowSection {U : X.Opens} (e : Γ(L, U))
     rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
     exact ih W' (j ≫ i)
 
-/-- **Tensoring with a power of a basis section is bijective.** If `e` is a basis of `L` over
-`U`, then `t ↦ t ⊗ eⁿ` is a bijection `Γ(F, U) → Γ(F ⊗ Lⁿ, U)` for every `n`. -/
+/-- *Tensoring with a power of a basis section is bijective.* If {lean}`e` is a basis of {lean}`L`
+over {lean}`U`, then $`t \mapsto t \otimes e^n` is a bijection
+$`\Gamma(F, U) \to \Gamma(F \otimes L^n, U)` for every {lean}`n`. -/
 theorem bijective_tmulRight_tensorPowSection {U : X.Opens} (e : Γ(L, U))
     (he : ∀ (W : X.Opens) (i : W ⟶ U),
       Function.Bijective fun r : Γ(X, W) ↦ r • L.presheaf.map i.op e) (n : ℕ) :
@@ -521,8 +544,8 @@ section Coefficients
 
 variable {R : Type u} [CommRing R] {Z : Scheme.{u}} [Z.Over (Spec (.of R))]
 
-/-- If tensoring with a section `e` is injective, a linear combination of independent
-sections tensored with `e` is nonzero when its coefficients are not all zero. -/
+/-- If tensoring with a section {lean}`e` is injective, a linear combination of independent
+sections tensored with {lean}`e` is nonzero when its coefficients are not all zero. -/
 theorem sum_tmulRight_ne_zero_of_linearIndependent {ι : Type*} [Fintype ι]
     {F L : Z.Modules} {s : ι → Γ(F, ⊤)} (hs : LinearIndependent R s)
     (e : Γ(L, ⊤)) (he : Function.Injective (tmulRight F e))

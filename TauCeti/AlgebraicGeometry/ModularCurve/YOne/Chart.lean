@@ -14,49 +14,55 @@ import TauCeti.AlgebraicGeometry.ModularCurve.YOne.BaseChange
 import TauCeti.AlgebraicGeometry.Scheme.CoefficientInvertibility
 import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.Chart
 import TauCeti.Topology.Algebra.PointTopology.Scheme.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Riemann surface `Y₁(N)(ℂ)`
+# The Riemann surface $`Y_1(N)(\mathbb{C})`
 
-A complex point `z` of `Y₁(N)` is a Tate normal form `Y² + aXY + bY = X³ + bX²` over `ℂ` in which
-`(0, 0)` has exact order `N`: the coefficients `a` and `b` are the images of the coordinates `A`
-and `B` of `Spec ℤ[A, B][Δ⁻¹]` under the ring homomorphism of `z`
-(`TauCeti.AlgebraicGeometry.UniversalTate.coe_yOnePointsEquiv_apply`). Near every complex point,
-one of `a` and `b` is an analytic coordinate on the complex points of `Y₁(N)`: a chart in the point
-topology whose inverse is an analytic family of points
-(`TauCeti.AlgebraicGeometry.UniversalTate.exists_openPartialHomeomorph_tateCoordinate`).
+A complex point $`z` of $`Y_1(N)` is a Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2` over
+$`\mathbb{C}` in which $`(0, 0)` has exact order $`N`: the coefficients $`a` and $`b` are the images
+of the coordinates $`A` and $`B` of $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` under the
+ring homomorphism of $`z`
+({name (scope := "TauCeti.AlgebraicGeometry.ModularCurve.YOne.FieldPoints")}`TauCeti.AlgebraicGeometry.UniversalTate.coe_yOnePointsEquiv_apply`).
+Near every complex point, one of $`a` and $`b` is an analytic coordinate on the complex points of
+$`Y_1(N)`: a chart in the point topology whose inverse is an analytic family of points
+({forward}`TauCeti.AlgebraicGeometry.UniversalTate.exists_openPartialHomeomorph_tateCoordinate`).
 
-The complex points of `Y₁(N)` over `Spec ℤ` are those of its base change `Spec ℂ × Y₁(N)` over
-`Spec ℂ` (`TauCeti.SchemePointTopology.pointsBaseChangeHomeomorph`), which is smooth of relative
+The complex points of $`Y_1(N)` over $`\operatorname{Spec} \mathbb{Z}` are those of its base change
+$`\operatorname{Spec} \mathbb{C} \times Y_1(N)` over $`\operatorname{Spec} \mathbb{C}`
+({name}`TauCeti.SchemePointTopology.pointsBaseChangeHomeomorph`), which is smooth of relative
 dimension one
-(`TauCeti.AlgebraicGeometry.UniversalTate.smoothOfRelativeDimension_one_prod_fst_yOne`). There a
-regular function with nonzero differential at a point is an analytic coordinate
-(`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_sectionValue`), and smoothness gives a
-regular function with nonzero differential
-(`TauCeti.SchemePointTopology.exists_sectionValue_snd_ne_zero`). As `Y₁(N)` is a subscheme of
-`Spec ℤ[A, B][Δ⁻¹]`, a tangent vector on which `A` and `B` both vanish is zero, so `A` or `B` has
-nonzero differential.
+({name}`TauCeti.AlgebraicGeometry.UniversalTate.smoothOfRelativeDimension_one_prod_fst_yOne`). There
+a regular function with nonzero differential at a point is an analytic coordinate
+({name}`TauCeti.SchemePointTopology.exists_openPartialHomeomorph_sectionValue`), and smoothness
+gives a regular function with nonzero differential
+({name}`TauCeti.SchemePointTopology.exists_sectionValue_snd_ne_zero`). As $`Y_1(N)` is a subscheme
+of $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`, a tangent vector on which $`A` and $`B`
+both vanish is zero, so $`A` or $`B` has nonzero differential.
 
-These Tate charts make the complex points of `Y₁(N)` a Riemann surface. A Tate coordinate is a
-regular function, whose values along the analytic inverse of another chart are holomorphic, so
-the transition maps are holomorphic
-(`TauCeti.SchemePointTopology.isManifold_of_eq_sectionValue_of_isAnalyticFamilyAt`). For the same
-reason every analytic family of complex points of `Y₁(N)` is holomorphic for this structure
-(`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.mdifferentiableAt`).
+These Tate charts make the complex points of $`Y_1(N)` a Riemann surface. A Tate coordinate is a
+regular function, whose values along the analytic inverse of another chart are holomorphic, so the
+transition maps are holomorphic
+({name}`TauCeti.SchemePointTopology.isManifold_of_eq_sectionValue_of_isAnalyticFamilyAt`). For the
+same reason every analytic family of complex points of $`Y_1(N)` is holomorphic for this structure
+({name}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.mdifferentiableAt`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.UniversalTate.instChartedSpaceYOnePoints`: the atlas of Tate charts
-  on the complex points of `Y₁(N)`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.instChartedSpaceYOnePoints`: the atlas of Tate
+  charts on the complex points of $`Y_1(N)`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.UniversalTate.exists_openPartialHomeomorph_tateCoordinate`: near every
-  complex point of `Y₁(N)`, one of the Tate coordinates `a`, `b` is an analytic coordinate.
-* `TauCeti.AlgebraicGeometry.UniversalTate.instIsManifoldYOnePoints`: the Tate charts make the
-  complex points of `Y₁(N)` a Riemann surface.
-* `TauCeti.AlgebraicGeometry.UniversalTate.mdifferentiableAt_of_isAnalyticFamilyAt`: an analytic
-  family of complex points of `Y₁(N)` is holomorphic.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.exists_openPartialHomeomorph_tateCoordinate`:
+  near every complex point of $`Y_1(N)`, one of the Tate coordinates $`a`, $`b` is an analytic
+  coordinate.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.instIsManifoldYOnePoints`: the Tate charts make
+  the complex points of $`Y_1(N)` a Riemann surface.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.mdifferentiableAt_of_isAnalyticFamilyAt`: an
+  analytic family of complex points of $`Y_1(N)` is holomorphic.
 -/
 
 public section
@@ -114,12 +120,14 @@ private theorem exists_tateCoordinate_snd_ne_zero
   rw [hy, sectionValue_mapAlgHom _ _ hxU]
   simp
 
-/-- **Tate coordinates are analytic coordinates on `Y₁(N)(ℂ)`.** Every complex point `x` of
-`Y₁(N)` has an open neighbourhood on which one of the Tate coordinates, `z ↦ a(z)` or
-`z ↦ b(z)`, is a homeomorphism onto an open subset of `ℂ` whose inverse is an analytic family of
-points. Here `a(z)` and `b(z)` are the images of `A = a₁` and `B = a₃` under the ring homomorphism
-of `z`, the coefficients of the Tate normal form `Y² + aXY + bY = X³ + bX²` of `z`
-(`coe_yOnePointsEquiv_apply`). -/
+/-- *Tate coordinates are analytic coordinates on $`Y_1(N)(\mathbb{C})`.* Every complex point
+{lean}`x` of $`Y_1(N)` has an open neighbourhood on which one of the Tate coordinates,
+$`z \mapsto a(z)` or $`z \mapsto b(z)`, is a homeomorphism onto an open subset of $`\mathbb{C}`
+whose inverse is an analytic family of points. Here $`a(z)` and $`b(z)` are the images of $`A = a_1`
+and $`B = a_3` under the ring homomorphism of $`z`, the coefficients of the Tate normal form
+$`Y^2 + aXY + bY = X^3 + bX^2` of $`z`
+({name (scope := "TauCeti.AlgebraicGeometry.ModularCurve.YOne.FieldPoints")}`TauCeti.AlgebraicGeometry.UniversalTate.coe_yOnePointsEquiv_apply`).
+-/
 theorem exists_openPartialHomeomorph_tateCoordinate [NeZero N]
     (x : Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring))) :
     ∃ e : OpenPartialHomeomorph
@@ -156,9 +164,10 @@ theorem exists_openPartialHomeomorph_tateCoordinate [NeZero N]
 
 /-! ### The Riemann-surface structure -/
 
-/-- **The Tate charts of `Y₁(N)(ℂ)`.** The atlas of the complex points of `Y₁(N)` consists of the
-charts given by a Tate coordinate, `z ↦ a(z)` or `z ↦ b(z)`, whose inverse is an analytic family of
-points; the chart at a point is one chosen by `exists_openPartialHomeomorph_tateCoordinate`. -/
+/-- *The Tate charts of $`Y_1(N)(\mathbb{C})`.* The atlas of the complex points of $`Y_1(N)`
+consists of the charts given by a Tate coordinate, $`z \mapsto a(z)` or $`z \mapsto b(z)`, whose
+inverse is an analytic family of points; the chart at a point is one chosen by
+{name}`exists_openPartialHomeomorph_tateCoordinate`. -/
 noncomputable instance instChartedSpaceYOnePoints [NeZero N] :
     ChartedSpace ℂ (Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring))) where
   atlas := {e | ∃ c ∈ ({curveULift.a₁, curveULift.a₃} : Set (ULift.{0} Ring)),
@@ -168,8 +177,8 @@ noncomputable instance instChartedSpaceYOnePoints [NeZero N] :
   mem_chart_source x := (exists_openPartialHomeomorph_tateCoordinate x).choose_spec.left
   chart_mem_atlas x := (exists_openPartialHomeomorph_tateCoordinate x).choose_spec.right
 
-/-- A chart of `Y₁(N)(ℂ)` belongs to the atlas exactly when it is a Tate coordinate whose inverse
-is an analytic family of points. -/
+/-- A chart of $`Y_1(N)(\mathbb{C})` belongs to the atlas exactly when it is a Tate coordinate whose
+inverse is an analytic family of points. -/
 theorem mem_atlas_yOnePoints_iff [NeZero N] {e : OpenPartialHomeomorph
     (Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring))) ℂ} :
     e ∈ atlas ℂ (Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring))) ↔
@@ -188,7 +197,7 @@ private theorem exists_eq_sectionValue_of_mem_atlas [NeZero N] {e : OpenPartialH
   exact ⟨_, (yOneι N).app ⊤ ((Scheme.ΓSpecIso _).inv c), fun z hz ↦
     ⟨by simp, by rw [hc z hz, Scheme.Hom.sectionValue_app_ΓSpecIso_inv]⟩⟩
 
-/-- **`Y₁(N)(ℂ)` is a Riemann surface.** The transition maps between the Tate charts are
+/-- *$`Y_1(N)(\mathbb{C})` is a Riemann surface.* The transition maps between the Tate charts are
 holomorphic: a Tate coordinate is a regular function, whose values along the analytic inverse of a
 chart are holomorphic. -/
 instance instIsManifoldYOnePoints [NeZero N] :
@@ -198,9 +207,9 @@ instance instIsManifoldYOnePoints [NeZero N] :
       obtain ⟨-, -, -, han⟩ := mem_atlas_yOnePoints_iff.mp he
       exact han
 
-/-- **Analytic families of points of `Y₁(N)(ℂ)` are holomorphic.** A family of complex points of
-`Y₁(N)`, parametrised by a complex normed space and analytic at `w`, is holomorphic at `w` for the
-Tate charts. -/
+/-- *Analytic families of points of $`Y_1(N)(\mathbb{C})` are holomorphic.* A family of complex
+points of $`Y_1(N)`, parametrised by a complex normed space and analytic at {lean}`w`, is
+holomorphic at {lean}`w` for the Tate charts. -/
 theorem mdifferentiableAt_of_isAnalyticFamilyAt [NeZero N] {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℂ P] {φ : P → Points (R := ℂ) (yOneι.{0} N ≫ Spec.algebraMap ℤ (ULift.{0} Ring))}
     {w : P} (hφ : IsAnalyticFamilyAt φ w) : MDifferentiableAt 𝓘(ℂ, P) 𝓘(ℂ) φ w :=

@@ -17,32 +17,39 @@ import TauCeti.Topology.Irreducible
 import TauCeti.Topology.Sober
 
 import TauCeti.Topology.Spectral.Prespectral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherianity under finite-type morphisms and fibres
 
-A scheme of finite type over a Noetherian scheme is Noetherian (`isNoetherian_of_finiteType`); in
-particular, open subschemes (`isNoetherian_of_isOpenImmersion`) and proper schemes over a field are
-Noetherian, supplying the finiteness hypothesis in divisor and line-bundle arguments without
-requiring a separate instance from the caller.
+A scheme of finite type over a Noetherian scheme is Noetherian
+({forward (full := TauCeti.AlgebraicGeometry.isNoetherian_of_finiteType)}`isNoetherian_of_finiteType`);
+in particular, open subschemes
+({forward (full := TauCeti.AlgebraicGeometry.isNoetherian_of_isOpenImmersion)}`isNoetherian_of_isOpenImmersion`)
+and proper schemes over a field are Noetherian, supplying the finiteness hypothesis in divisor and
+line-bundle arguments without requiring a separate instance from the caller.
 
-The fibre `X ×_S Spec κ(s)` of any morphism `f : X ⟶ S` with `X` locally Noetherian is locally
-Noetherian (`AlgebraicGeometry.Scheme.Hom.isLocallyNoetherian_fiber`), with no finiteness
-hypothesis on `f`: over affine opens `Spec B ⟶ Spec R` it is `Spec (κ(p) ⊗[R] B)`, and
-`κ(p) ⊗[R] B` is a quotient of a localization of `B`.
+The fibre $`X \times_S \operatorname{Spec} \kappa(s)` of any morphism $`f : X \longrightarrow S`
+with $`X` locally Noetherian is locally Noetherian
+({forward}`AlgebraicGeometry.Scheme.Hom.isLocallyNoetherian_fiber`), with no finiteness hypothesis
+on $`f`: over affine opens $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} R` it is
+$`\operatorname{Spec} (\kappa(p) \otimes_{R} B)`, and $`\kappa(p) \otimes_{R} B` is a quotient of a
+localization of $`B`.
 
 The underlying space of a locally Noetherian scheme is locally connected, since it is covered by
 the Noetherian spaces of its affine opens. In particular its connected components are open. For
 the same reason every irreducible component of a locally Noetherian scheme has nonempty interior.
 Hence a dense open of a locally Noetherian scheme contains the generic point of every irreducible
-component (`AlgebraicGeometry.Scheme.Opens.genericPoints_subset_of_dense`) and meets every
+component ({forward}`AlgebraicGeometry.Scheme.Opens.genericPoints_subset_of_dense`) and meets every
 irreducible component in a dense subset
-(`AlgebraicGeometry.Scheme.Opens.closure_inter_eq_of_dense`).
+({forward}`AlgebraicGeometry.Scheme.Opens.closure_inter_eq_of_dense`).
 
 On a locally Noetherian scheme every proper specialization of a locally closed point is closed
-(`AlgebraicGeometry.Scheme.isClosed_specialization_of_isClosed_in_open`), and every point
+({forward}`AlgebraicGeometry.Scheme.isClosed_specialization_of_isClosed_in_open`), and every point
 specializes to a closed point
-(`AlgebraicGeometry.Scheme.exists_specializes_closedPoint`).
+({forward}`AlgebraicGeometry.Scheme.exists_specializes_closedPoint`).
 -/
 
 public section
@@ -194,8 +201,8 @@ theorem Opens.genericPoints_subset_of_dense {X : Scheme.{u}} [IsLocallyNoetheria
       (TauCeti.bijOn_closure_singleton_genericPoints.mapsTo hx))
     U.isOpen.stableUnderGeneralization
 
-/-- In a locally Noetherian scheme, a dense open `U` meets every irreducible component `C` in a
-dense subset of `C`. -/
+/-- In a locally Noetherian scheme, a dense open {lean}`U` meets every irreducible component
+{lean}`C` in a dense subset of {lean}`C`. -/
 theorem Opens.closure_inter_eq_of_dense {X : Scheme.{u}} [IsLocallyNoetherian X]
     (U : X.Opens) (hU : Dense (U : Set X)) {C : Set X} (hC : C ∈ irreducibleComponents X) :
     closure ((U : Set X) ∩ C) = C := by
@@ -213,8 +220,8 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 universe u
 
-/-- The fibre of a morphism `f : X ⟶ S` over the residue field of a point of `S` is locally
-Noetherian whenever `X` is. -/
+/-- The fibre of a morphism $`f : X \longrightarrow S` over the residue field of a point of
+{lean}`S` is locally Noetherian whenever {lean}`X` is. -/
 instance isLocallyNoetherian_fiber {X S : Scheme.{u}} [IsLocallyNoetherian X] (f : X ⟶ S)
     (s : S) : IsLocallyNoetherian (f.fiber s) := by
   change id (IsLocallyNoetherian (f.fiber s)) -- avoid wlog hypotheses confusing the synthesizer

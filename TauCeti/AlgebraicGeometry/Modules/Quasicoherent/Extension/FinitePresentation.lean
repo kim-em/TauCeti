@@ -9,23 +9,27 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Extension.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FinitePresentation
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Extension of finitely presented modules
 
-On a quasi-compact quasi-separated scheme, a quasi-coherent module that is finitely presented on
-a quasi-compact open receives a morphism from a finitely presented module that is an isomorphism
-there. Consequently, along a quasi-compact open immersion `j : U ⟶ X` into a quasi-compact
-quasi-separated scheme, a morphism `F ⟶ j^* H` from a finitely presented `𝒪_U`-module to the
-restriction of a quasi-coherent `𝒪_X`-module is the restriction of a morphism `G ⟶ H` from a
-finitely presented `𝒪_X`-module, two such morphisms out of the same `F` are restrictions of two
-morphisms out of the same `G`, and every finitely presented `𝒪_U`-module is the restriction of a
-finitely presented `𝒪_X`-module.
+On a quasi-compact quasi-separated scheme, a quasi-coherent module that is finitely presented on a
+quasi-compact open receives a morphism from a finitely presented module that is an isomorphism
+there. Consequently, along a quasi-compact open immersion $`j : U \longrightarrow X` into a
+quasi-compact quasi-separated scheme, a morphism $`F \longrightarrow j^* H` from a finitely
+presented $`\mathcal{O}_U`-module to the restriction of a quasi-coherent $`\mathcal{O}_X`-module is
+the restriction of a morphism $`G \longrightarrow H` from a finitely presented
+$`\mathcal{O}_X`-module, two such morphisms out of the same $`F` are restrictions of two morphisms
+out of the same $`G`, and every finitely presented $`\mathcal{O}_U`-module is the restriction of a
+finitely presented $`\mathcal{O}_X`-module.
 
-The construction covers `X` by finitely many affine opens and enlarges the open of finite
-presentation one affine `W` at a time. On `W` it applies the affine approximation
-`Scheme.Modules.exists_isFinitePresentation_isIso_restrict`, and it extends the result along
-`W ⟶ X` by `Scheme.Modules.exists_isQuasicoherent_restrictFunctor_map_eq`, which changes nothing
-over the region already treated.
+The construction covers $`X` by finitely many affine opens and enlarges the open of finite
+presentation one affine $`W` at a time. On $`W` it applies the affine approximation
+{name (full := AlgebraicGeometry.Scheme.Modules.exists_isFinitePresentation_isIso_restrict)}`Scheme.Modules.exists_isFinitePresentation_isIso_restrict`,
+and it extends the result along $`W \longrightarrow X` by
+{name (full := AlgebraicGeometry.Scheme.Modules.exists_isQuasicoherent_restrictFunctor_map_eq)}`Scheme.Modules.exists_isQuasicoherent_restrictFunctor_map_eq`,
+which changes nothing over the region already treated.
 
 ## References
 
@@ -77,9 +81,10 @@ private theorem exists_finitePresentation_restrict_sup [QuasiSeparatedSpace X]
   exact isFinitePresentation_restrict_iSup N' (fun b : Bool ↦ cond b V U.val)
     (by intro b; cases b <;> assumption)
 
-/-- On a quasi-compact quasi-separated scheme, a quasi-coherent module `N` that is finitely
-presented on a quasi-compact open `V` receives a morphism from a finitely presented module that
-is an isomorphism over `V`. No finiteness condition is imposed on `N` away from `V`. -/
+/-- On a quasi-compact quasi-separated scheme, a quasi-coherent module {lean}`N` that is finitely
+presented on a quasi-compact open {lean}`V` receives a morphism from a finitely presented module
+that is an isomorphism over {lean}`V`. No finiteness condition is imposed on {lean}`N` away from
+{lean}`V`. -/
 theorem exists_isFinitePresentation_isIso_restrict_of_quasiSeparatedSpace
     [CompactSpace X] [QuasiSeparatedSpace X] {N : X.Modules} [N.IsQuasicoherent]
     (V : X.Opens) (hV : IsCompact (V : Set X)) [(N.restrict V.ι).IsFinitePresentation] :
@@ -125,11 +130,12 @@ theorem exists_isFinitePresentation_isIso_restrict_of_quasiSeparatedSpace
       ((restrictFunctorInvCompHomIso X.topIso.symm).app N') this
   exact ⟨N', this, i, hi⟩
 
-/-- **Extension of morphisms from finitely presented modules.** Let `j : U ⟶ X` be a
-quasi-compact open immersion into a quasi-compact quasi-separated scheme, `H` a quasi-coherent
-`𝒪_X`-module and `φ : F ⟶ j^* H` a morphism from a finitely presented `𝒪_U`-module. Then `φ` is
-the restriction of a morphism `ψ : G ⟶ H` from a finitely presented `𝒪_X`-module: there is an
-isomorphism `j^* G ≅ F` carrying `j^* ψ` to `φ`. -/
+/-- *Extension of morphisms from finitely presented modules.* Let $`j : U \longrightarrow X` be a
+quasi-compact open immersion into a quasi-compact quasi-separated scheme, {lean}`H` a quasi-coherent
+$`\mathcal{O}_X`-module and $`\varphi : F \longrightarrow j^* H` a morphism from a finitely
+presented $`\mathcal{O}_U`-module. Then {lean}`φ` is the restriction of a morphism
+$`\psi : G \longrightarrow H` from a finitely presented $`\mathcal{O}_X`-module: there is an
+isomorphism $`j^* G \cong F` carrying $`j^* \psi` to {lean}`φ`. -/
 theorem exists_isFinitePresentation_restrictFunctor_map_eq [CompactSpace X]
     [QuasiSeparatedSpace X] {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [QuasiCompact j]
     {H : X.Modules} [H.IsQuasicoherent] {F : U.Modules} [F.IsFinitePresentation]
@@ -154,12 +160,13 @@ theorem exists_isFinitePresentation_restrictFunctor_map_eq [CompactSpace X]
   simp [CategoryTheory.Functor.map_comp, he]
 
 open Limits in
-/-- **Extension of pairs of morphisms from finitely presented modules.** Let `j : U ⟶ X` be a
-quasi-compact open immersion into a quasi-compact quasi-separated scheme and
-`φ₁ : F ⟶ j^* H₁`, `φ₂ : F ⟶ j^* H₂` two morphisms from a finitely presented `𝒪_U`-module to
-restrictions of quasi-coherent `𝒪_X`-modules. Then they are the restrictions of two morphisms
-`ψ₁ : G ⟶ H₁` and `ψ₂ : G ⟶ H₂` from one finitely presented `𝒪_X`-module, along a common
-isomorphism `j^* G ≅ F`. -/
+/-- *Extension of pairs of morphisms from finitely presented modules.* Let
+$`j : U \longrightarrow X` be a quasi-compact open immersion into a quasi-compact quasi-separated
+scheme and $`\varphi_1 : F \longrightarrow j^* H_1`, $`\varphi_2 : F \longrightarrow j^* H_2` two
+morphisms from a finitely presented $`\mathcal{O}_U`-module to restrictions of quasi-coherent
+$`\mathcal{O}_X`-modules. Then they are the restrictions of two morphisms
+$`\psi_1 : G \longrightarrow H_1` and $`\psi_2 : G \longrightarrow H_2` from one finitely presented
+$`\mathcal{O}_X`-module, along a common isomorphism $`j^* G \cong F`. -/
 theorem exists_isFinitePresentation_restrictFunctor_map_eq_pair [CompactSpace X]
     [QuasiSeparatedSpace X] {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] [QuasiCompact j]
     {H₁ H₂ : X.Modules} [H₁.IsQuasicoherent] [H₂.IsQuasicoherent] {F : U.Modules}

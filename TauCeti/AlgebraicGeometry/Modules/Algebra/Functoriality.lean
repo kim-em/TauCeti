@@ -8,55 +8,68 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.RegularFunctions
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the algebra of regular functions
 
-A scheme `p : V ⟶ X` over `X` has a commutative `𝒪ₓ`-algebra of regular functions, carried by
-the actual pushforward `p_* 𝒪_V` (`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebra`).
-This file makes that algebra contravariantly functorial in schemes over `X`: a morphism
-`g : V ⟶ W` over `X` pulls back regular functions, giving a morphism of `𝒪ₓ`-algebras
-`q_* 𝒪_W ⟶ p_* 𝒪_V`.
+A scheme $`p : V \longrightarrow X` over $`X` has a commutative $`\mathcal{O}_x`-algebra of regular
+functions, carried by the actual pushforward $`p_* \mathcal{O}_V`
+({name}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebra`). This file makes that algebra
+contravariantly functorial in schemes over $`X`: a morphism $`g : V \longrightarrow W` over $`X`
+pulls back regular functions, giving a morphism of $`\mathcal{O}_x`-algebras
+$`q_* \mathcal{O}_W \longrightarrow p_* \mathcal{O}_V`.
 
-The morphism of algebras is the pushforward along `q` of the unit `𝒪_W ⟶ g_* 𝒪_V` of the
-function algebra of `g`, transported along the identification `q_* g_* ≅ (g ≫ q)_* = p_*` of lax
-monoidal functors, using Mathlib's `Functor.mapCommMon` and `Functor.mapCommMonNatTrans`. The
-comparison `f_* (q_* 𝒪_T) ≅ (q ≫ f)_* 𝒪_T` of function algebras over two bases, through which
-relative spectra over `Y` and over `X` are related under base change, is natural in `T`.
+The morphism of algebras is the pushforward along $`q` of the unit
+$`\mathcal{O}_W \longrightarrow g_* \mathcal{O}_V` of the function algebra of $`g`, transported
+along the identification $`q_* g_* \cong (g \gg q)_* = p_*` of lax monoidal functors, using
+Mathlib's {name (full := CategoryTheory.Functor.mapCommMon)}`Functor.mapCommMon` and
+{name (full := CategoryTheory.Functor.mapCommMonNatTrans)}`Functor.mapCommMonNatTrans`. The
+comparison $`f_* (q_* \mathcal{O}_T) \cong (q \gg f)_* \mathcal{O}_T` of function algebras over two
+bases, through which relative spectra over $`Y` and over $`X` are related under base change, is
+natural in $`T`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap g h`: the morphism of function
-  algebras `q_* 𝒪_W ⟶ p_* 𝒪_V` induced by `g : V ⟶ W` with `h : g ≫ q = p`;
-* `AlgebraicGeometry.Scheme.Hom.sectionsAlgHom_pushforwardStructureAlgebraMap_apply`: on
-  sections over `U`, it is the map `Γ(W, q⁻¹ U) ⟶ Γ(V, p⁻¹ U)` induced by `g`;
-* `AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv_symm_sectionsAlgHom`:
-  on global sections, it is `g.appTop : Γ(W, ⊤) ⟶ Γ(V, ⊤)`;
-* `AlgebraicGeometry.Scheme.Hom.freeHomPushforwardEquiv_comp`: the description of module maps
-  from a free sheaf to `q_* 𝒪_W` as families of global functions on `W` is natural in `W`;
-* `AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_id` and
-  `AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_comp`: functoriality;
-* `AlgebraicGeometry.Scheme.Hom.pullbackPushforwardAdjunction_homEquiv_pullback_map`: under the
-  pullback-pushforward adjunction, pulling back a linear functional `q^* M ⟶ 𝒪_W` along `g`
-  corresponds to composing its transpose `M ⟶ q_* 𝒪_W` with pullback of regular functions;
-* `AlgebraicGeometry.Scheme.Hom.globalSectionsSmul_pushforwardStructureAlgebraMap`: it is linear
-  over global functions, multiplication by `c` on `q_* 𝒪_W` matching multiplication by `g^♯ c` on
-  `p_* 𝒪_V`;
-* `AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_tensorHom_mul`: the
-  multiplication of `q_* 𝒪_W` is bilinear over the global functions of `W`, and
-  `AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_of_eq_one` and
-  `AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_of_eq_zero` push forward
-  multiplication by `1` and by `0`;
-* `AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraCompIso_hom_naturality`: the
-  comparison `f_* (q_* 𝒪_T) ≅ (q ≫ f)_* 𝒪_T` of function algebras is natural in `T`;
-* `TauCeti.AlgebraicGeometry.overFunctions X`: the function-algebra functor `q ↦ q_* 𝒪_T` on all
-  schemes over `X`.
+* {forward_lean}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap g h`: the morphism of
+  function algebras $`q_* \mathcal{O}_W \longrightarrow p_* \mathcal{O}_V` induced by
+  $`g : V \longrightarrow W` with $`h : g \gg q = p`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.sectionsAlgHom_pushforwardStructureAlgebraMap_apply`: on
+  sections over $`U`, it is the map $`\Gamma(W, q^{-1} U) \longrightarrow \Gamma(V, p^{-1} U)`
+  induced by $`g`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv_symm_sectionsAlgHom`:
+  on global sections, it is {name (full := AlgebraicGeometry.Scheme.Hom.appTop)}`appTop` of $`g`,
+  the map $`\Gamma(W, \top) \longrightarrow \Gamma(V, \top)`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.freeHomPushforwardEquiv_comp`: the description of module
+  maps from a free sheaf to $`q_* \mathcal{O}_W` as families of global functions on $`W` is natural
+  in $`W`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_id` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_comp`: functoriality;
+* {forward}`AlgebraicGeometry.Scheme.Hom.pullbackPushforwardAdjunction_homEquiv_pullback_map`: under
+  the pullback-pushforward adjunction, pulling back a linear functional
+  $`q^* M \longrightarrow \mathcal{O}_W` along $`g` corresponds to composing its transpose
+  $`M \longrightarrow q_* \mathcal{O}_W` with pullback of regular functions;
+* {forward}`AlgebraicGeometry.Scheme.Hom.globalSectionsSmul_pushforwardStructureAlgebraMap`: it is
+  linear over global functions, multiplication by $`c` on $`q_* \mathcal{O}_W` matching
+  multiplication by $`g^\sharp(c)` on $`p_* \mathcal{O}_V`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_tensorHom_mul`: the
+  multiplication of $`q_* \mathcal{O}_W` is bilinear over the global functions of $`W`, and
+  {forward}`AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_of_eq_one` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_of_eq_zero` push forward
+  multiplication by $`1` and by $`0`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraCompIso_hom_naturality`: the
+  comparison $`f_* (q_* \mathcal{O}_T) \cong (q \gg f)_* \mathcal{O}_T` of function algebras is
+  natural in $`T`;
+* {forward_lean}`TauCeti.AlgebraicGeometry.overFunctions X`: the function-algebra functor
+  $`q \mapsto q_* \mathcal{O}_T` on all schemes over $`X`.
 
 ## References
 
 * The Stacks Project, [Tag 01LL](https://stacks.math.columbia.edu/tag/01LL) (relative
   spectrum).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.3.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.3.
 -/
 
 public section
@@ -71,10 +84,11 @@ noncomputable section
 
 variable {X V W : Scheme.{u}} {p : V ⟶ X} {q : W ⟶ X}
 
-/-- The morphism of function algebras `q_* 𝒪_W ⟶ p_* 𝒪_V` induced by a morphism `g : V ⟶ W` of
-schemes over `X`: pullback of regular functions along `g`. It is the pushforward along `q` of
-the unit `𝒪_W ⟶ g_* 𝒪_V` of the function algebra of `g`, followed by the identification
-`q_* g_* ≅ (g ≫ q)_* = p_*` of lax monoidal functors. -/
+/-- The morphism of function algebras $`q_* \mathcal{O}_W \longrightarrow p_* \mathcal{O}_V` induced
+by a morphism $`g : V \longrightarrow W` of schemes over {lean}`X`: pullback of regular functions
+along {lean}`g`. It is the pushforward along {lean}`q` of the unit
+$`\mathcal{O}_W \longrightarrow g_* \mathcal{O}_V` of the function algebra of {lean}`g`, followed by
+the identification $`q_* g_* \cong (g \gg q)_* = p_*` of lax monoidal functors. -/
 def _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap (g : V ⟶ W)
     (h : g ≫ q = p) : q.pushforwardStructureAlgebra ⟶ p.pushforwardStructureAlgebra :=
   (Scheme.Modules.pushforward q).mapCommMon.map
@@ -83,9 +97,9 @@ def _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap (g : V �
     (Functor.mapCommMonNatTrans (Scheme.Modules.pushforwardComp g q).hom).app _ ≫
     (Functor.mapCommMonNatTrans (Scheme.Modules.pushforwardCongr h).hom).app _
 
-/-- As a morphism of modules, the morphism of function algebras induced by `g` is the
-pushforward along `q` of the map `𝒪_W ⟶ g_* 𝒪_V` given by `g` on sections, followed by the
-identification `q_* g_* ≅ (g ≫ q)_* = p_*`. -/
+/-- As a morphism of modules, the morphism of function algebras induced by {lean}`g` is the
+pushforward along {lean}`q` of the map $`\mathcal{O}_W \longrightarrow g_* \mathcal{O}_V` given by
+{lean}`g` on sections, followed by the identification $`q_* g_* \cong (g \gg q)_* = p_*`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_hom (g : V ⟶ W)
     (h : g ≫ q = p) :
     (Scheme.Hom.pushforwardStructureAlgebraMap g h).hom.hom =
@@ -99,8 +113,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_hom (g 
   exact congrArg (· ≫ _)
     ((Scheme.Modules.pushforward q).congr_map (Scheme.Hom.pushforwardStructureAlgebra_one g))
 
-/-- On sections over an open `U` of the base, the morphism of function algebras induced by `g`
-is the pullback `Γ(W, q⁻¹ U) ⟶ Γ(V, p⁻¹ U)` of regular functions along `g`. -/
+/-- On sections over an open {lean}`U` of the base, the morphism of function algebras induced by
+{lean}`g` is the pullback $`\Gamma(W, q^{-1} U) \longrightarrow \Gamma(V, p^{-1} U)` of regular
+functions along {lean}`g`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.sectionsAlgHom_pushforwardStructureAlgebraMap_apply
     (g : V ⟶ W) (h : g ≫ q = p) (U : X.Opens) (x : Γ(q.pushforwardStructureAlgebra.X, U)) :
     CommMon.sectionsAlgHom (Scheme.Hom.pushforwardStructureAlgebraMap g h) U x =
@@ -115,8 +130,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.sectionsAlgHom_pushforwardStructureAlg
   -- `unitToPushforwardObjUnit` is `g.app (q⁻¹ U)`; their composite is `appLE` by definition.
   rfl
 
-/-- On global sections, the morphism of function algebras induced by `g : V ⟶ W` over `X` is the
-pullback `Γ(W, ⊤) ⟶ Γ(V, ⊤)` of global functions along `g`. -/
+/-- On global sections, the morphism of function algebras induced by $`g : V \longrightarrow W` over
+{lean}`X` is the pullback $`\Gamma(W, \top) \longrightarrow \Gamma(V, \top)` of global functions
+along {lean}`g`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv_symm_sectionsAlgHom
     (g : V ⟶ W) (h : g ≫ q = p) (x : Γ(q.pushforwardStructureAlgebra.X, ⊤)) :
     p.pushforwardStructureAlgebraΓRingEquiv.symm
@@ -130,9 +146,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv
   exact (ConcreteCategory.congr_hom
     (g.naturality (homOfLE (by simp : (⊤ : W.Opens) ≤ q ⁻¹ᵁ ⊤)).op) _).symm
 
-/-- The bijection `Scheme.Hom.freeHomPushforwardEquiv` is natural in the scheme over `X`:
-composing a module map with pullback of regular functions along `g : V ⟶ W` pulls back its family
-of global functions along `g`. -/
+/-- The bijection {name}`Scheme.Hom.freeHomPushforwardEquiv` is natural in the scheme over
+{lean}`X`: composing a module map with pullback of regular functions along
+$`g : V \longrightarrow W` pulls back its family of global functions along {lean}`g`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.freeHomPushforwardEquiv_comp (g : V ⟶ W)
     (h : g ≫ q = p) (I : Type u) (φ : SheafOfModules.free (R := X.ringCatSheaf) I ⟶
       (Scheme.Modules.pushforward q).obj (𝟙_ W.Modules)) :
@@ -147,7 +163,7 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.freeHomPushforwardEquiv_comp (g : V �
       (Scheme.Hom.pushforwardStructureAlgebraΓRingEquiv_symm_sectionsAlgHom g h _)).trans
     (congrArg g.appTop (q.freeHomPushforwardEquiv_apply I φ i).symm)
 
-/-- The identity of a scheme over `X` induces the identity of its function algebra. -/
+/-- The identity of a scheme over {lean}`X` induces the identity of its function algebra. -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_id :
     Scheme.Hom.pushforwardStructureAlgebraMap (𝟙 V) (Category.id_comp p) = 𝟙 _ := by
@@ -157,10 +173,13 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_id :
   simp only [Scheme.Hom.sectionsAlgHom_pushforwardStructureAlgebraMap_apply, hid,
     CommMon.sectionsAlgHom_id, AlgHom.id_apply, CommRingCat.id_apply, RingEquiv.symm_apply_apply]
 
-/-- **Pulling back a linear functional transposes to pulling back regular functions.** For a
-morphism `g : V ⟶ W` over `X` and a linear functional `φ : q^* M ⟶ 𝒪_W`, the transpose
-`M ⟶ p_* 𝒪_V` of its pullback `p^* M ≅ g^* q^* M ⟶ g^* 𝒪_W ≅ 𝒪_V` along `g` is the transpose
-`M ⟶ q_* 𝒪_W` of `φ` followed by pullback of regular functions along `g`. -/
+/-- *Pulling back a linear functional transposes to pulling back regular functions.* For a morphism
+$`g : V \longrightarrow W` over {lean}`X` and a linear functional
+$`\varphi : q^* M \longrightarrow \mathcal{O}_W`, the transpose
+$`M \longrightarrow p_* \mathcal{O}_V` of its pullback
+$`p^* M \cong g^* q^* M \longrightarrow g^* \mathcal{O}_W \cong \mathcal{O}_V` along {lean}`g` is
+the transpose $`M \longrightarrow q_* \mathcal{O}_W` of {lean}`φ` followed by pullback of regular
+functions along {lean}`g`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pullbackPushforwardAdjunction_homEquiv_pullback_map
     (g : V ⟶ W) (h : g ≫ q = p) (M : X.Modules)
     (φ : (Scheme.Modules.pullback q).obj M ⟶ 𝟙_ W.Modules) :
@@ -194,7 +213,7 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.pullbackPushforwardAdjunction_homEquiv
 
 variable {V' : Scheme.{u}} {p' : V' ⟶ X}
 
-/-- Pullback of regular functions is contravariantly functorial in morphisms over `X`. -/
+/-- Pullback of regular functions is contravariantly functorial in morphisms over {lean}`X`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_comp (g : V' ⟶ V)
     (g' : V ⟶ W) (h : g ≫ p = p') (h' : g' ≫ q = p) :
     Scheme.Hom.pushforwardStructureAlgebraMap (g ≫ g') (by rw [Category.assoc, h', h]) =
@@ -205,9 +224,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap_comp (g
     Scheme.Hom.sectionsAlgHom_pushforwardStructureAlgebraMap_apply, RingEquiv.apply_symm_apply]
   rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
 
-/-- Pullback of regular functions along `g : V ⟶ W` over `X` is linear over the global functions
-of `W`: multiplying a function on `W` by `c` and then pulling back is pulling back and then
-multiplying by `g^♯ c`. -/
+/-- Pullback of regular functions along $`g : V \longrightarrow W` over {lean}`X` is linear over the
+global functions of {lean}`W`: multiplying a function on {lean}`W` by {lean}`c` and then pulling
+back is pulling back and then multiplying by $`g^\sharp(c)`. -/
 @[reassoc]
 lemma _root_.AlgebraicGeometry.Scheme.Hom.globalSectionsSmul_pushforwardStructureAlgebraMap
     (g : V ⟶ W) (h : g ≫ q = p) (c : Γ(W, ⊤)) :
@@ -240,9 +259,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.globalSectionsSmul_pushforwardStructur
 
 open MonObj in
 variable (q) in
-/-- The multiplication of the function algebra `q_* 𝒪_W` is bilinear over the global functions
-of `W`: multiplying the two factors by `c` and `c'` and then multiplying them is multiplying them
-and then multiplying by `c * c'`. -/
+/-- The multiplication of the function algebra $`q_* \mathcal{O}_W` is bilinear over the global
+functions of {lean}`W`: multiplying the two factors by {lean}`c` and {lean}`c'` and then multiplying
+them is multiplying them and then multiplying by $`c \cdot c'`. -/
 @[reassoc]
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_tensorHom_mul
     (c c' : Γ(W, ⊤)) :
@@ -276,10 +295,11 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_ten
     ((congrArg (_ ≫ ·) h').trans (Category.assoc _ _ _).symm)
 
 variable (q) in
-/-- Pushing forward along `q` the multiplication by a global function equal to `1` gives the
-identity. Not a `simp` lemma: `simp` proves it from `globalSectionsSmul_one` and
-`Functor.map_id`; it is stated for a function `c = 1` so that it applies to powers such as
-`c ^ 0` without rewriting under the pushforward. -/
+/-- Pushing forward along {lean}`q` the multiplication by a global function equal to $`1` gives the
+identity. Not a {tactic}`simp` lemma: {tactic}`simp` proves it from
+{name (full := AlgebraicGeometry.Scheme.Modules.globalSectionsSmul_one)}`globalSectionsSmul_one` and
+{name}`Functor.map_id`; it is stated for a function $`c = 1` so that it applies to powers such as
+$`c^0` without rewriting under the pushforward. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_of_eq_one
     (M : W.Modules) {c : Γ(W, ⊤)} (hc : c = 1) :
     (Scheme.Modules.pushforward q).map (Scheme.Modules.globalSectionsSmul M c) = 𝟙 _ := by
@@ -287,9 +307,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_of_
   exact (Scheme.Modules.pushforward q).map_id _
 
 variable (q) in
-/-- Pushing forward along `q` the multiplication by a global function equal to `0` gives the zero
-morphism. Not a `simp` lemma, for the same reason as
-`Scheme.Hom.pushforward_map_globalSectionsSmul_of_eq_one`. -/
+/-- Pushing forward along {lean}`q` the multiplication by a global function equal to $`0` gives the
+zero morphism. Not a {tactic}`simp` lemma, for the same reason as
+{name}`Scheme.Hom.pushforward_map_globalSectionsSmul_of_eq_one`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_of_eq_zero
     (M : W.Modules) {c : Γ(W, ⊤)} (hc : c = 0) :
     (Scheme.Modules.pushforward q).map (Scheme.Modules.globalSectionsSmul M c) = 0 := by
@@ -297,9 +317,10 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforward_map_globalSectionsSmul_of_
 
 variable {Y T T' : Scheme.{u}}
 
-/-- The comparison `f_* (q_* 𝒪_T) ≅ (q ≫ f)_* 𝒪_T` is natural in the scheme `T` over `Y`: it
-intertwines the pushforward along `f` of pullback of regular functions along `g : T' ⟶ T` with
-pullback of regular functions along `g` over `X`. -/
+/-- The comparison $`f_* (q_* \mathcal{O}_T) \cong (q \gg f)_* \mathcal{O}_T` is natural in the
+scheme {lean}`T` over {lean}`Y`: it intertwines the pushforward along {lean}`f` of pullback of
+regular functions along $`g : T' \longrightarrow T` with pullback of regular functions along
+{lean}`g` over {lean}`X`. -/
 @[reassoc]
 lemma _root_.AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraCompIso_hom_naturality
     {q : T ⟶ Y} {q' : T' ⟶ Y} (f : Y ⟶ X) (g : T' ⟶ T) (hg : g ≫ q = q') :
@@ -330,9 +351,9 @@ universe u
 
 noncomputable section
 
-/-- The function-algebra functor on all schemes over `X`: `q : T ⟶ X` goes to its algebra of
-regular functions `q_* 𝒪_T`, and a morphism over `X` goes to pullback of regular functions along
-it. -/
+/-- The function-algebra functor on all schemes over {lean}`X`: $`q : T \longrightarrow X` goes to
+its algebra of regular functions $`q_* \mathcal{O}_T`, and a morphism over {lean}`X` goes to
+pullback of regular functions along it. -/
 @[expose]
 def overFunctions (X : Scheme.{u}) : (Over X)ᵒᵖ ⥤ CommMon X.Modules where
   obj T := T.unop.hom.pushforwardStructureAlgebra
@@ -341,13 +362,13 @@ def overFunctions (X : Scheme.{u}) : (Over X)ᵒᵖ ⥤ CommMon X.Modules where
   map_comp g g' := Scheme.Hom.pushforwardStructureAlgebraMap_comp g'.unop.left g.unop.left
     (Over.w g'.unop) (Over.w g.unop)
 
-/-- The function algebra of `q : T ⟶ X` is `q_* 𝒪_T`. -/
+/-- The function algebra of $`q : T \longrightarrow X` is $`q_* \mathcal{O}_T`. -/
 @[simp]
 lemma overFunctions_obj {X : Scheme.{u}} (T : (Over X)ᵒᵖ) :
     (overFunctions X).obj T = T.unop.hom.pushforwardStructureAlgebra :=
   (rfl)
 
-/-- A morphism over `X` acts on function algebras by pullback of regular functions. -/
+/-- A morphism over {lean}`X` acts on function algebras by pullback of regular functions. -/
 @[simp]
 lemma overFunctions_map {X : Scheme.{u}} {T T' : (Over X)ᵒᵖ} (g : T ⟶ T') :
     (overFunctions X).map g =

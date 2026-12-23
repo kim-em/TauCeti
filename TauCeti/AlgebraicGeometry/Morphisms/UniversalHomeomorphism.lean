@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 public import TauCeti.AlgebraicGeometry.Morphisms.UniversallyInjective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal homeomorphisms of schemes
@@ -16,21 +19,25 @@ underlying spaces. Such maps are surjective, universally injective and universal
 Conversely, these three properties suffice. Equivalently, a universal homeomorphism is an
 integral, universally injective, surjective morphism.
 
-This criterion applies to Frobenius without imposing finiteness or reducedness assumptions. It
-also shows that being a universal homeomorphism descends along surjections: if `f ≫ g` is a
-universal homeomorphism and `f` is surjective, so is `g`
-(`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.of_comp_surjective`). This, and the same
-descent for universal closedness, are also instances of `MorphismProperty.HasOfPrecompProperty`.
+This criterion applies to Frobenius without imposing finiteness or reducedness assumptions. It also
+shows that being a universal homeomorphism descends along surjections: if $`f \gg g` is a universal
+homeomorphism and $`f` is surjective, so is $`g`
+({forward}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.of_comp_surjective`). This, and the
+same descent for universal closedness, are also instances of
+{name (full := CategoryTheory.MorphismProperty.HasOfPrecompProperty)}`MorphismProperty.HasOfPrecompProperty`.
 
-For a ring map `B → R` with `Spec R → Spec B` a universal homeomorphism and any `B`-algebra `C`,
-contraction along `C → R ⊗[B] C` is a homeomorphism of prime spectra
-(`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.isHomeomorph_comap_includeRight`).
+For a ring map $`B \to R` with $`\operatorname{Spec} R \to \operatorname{Spec} B` a universal
+homeomorphism and any $`B`-algebra $`C`, contraction along $`C \to R \otimes_{B} C` is a
+homeomorphism of prime spectra
+({forward}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.isHomeomorph_comap_includeRight`).
 
 ## References
 
 * [TauCetiProject/TauCeti#18102](https://github.com/TauCetiProject/TauCeti/pull/18102) by
-  @sqrt-of-2, whose class construction via `mk_iff`, universally-closed criterion, and
-  integrality proof via `isAffineHom_of_isInducing` this module follows.
+  @sqrt-of-2, whose class construction via {attr}`mk_iff`, universally-closed criterion, and
+  integrality proof via
+  {name (full := AlgebraicGeometry.isAffineHom_of_isInducing)}`isAffineHom_of_isInducing` this
+  module follows.
 * The Stacks Project, [Tag 04DD](https://stacks.math.columbia.edu/tag/04DD), universal
   homeomorphisms.
 * The Stacks Project, [Tag 04DF](https://stacks.math.columbia.edu/tag/04DF), the integral
@@ -186,8 +193,9 @@ instance isUniversalHomeomorphism_isZariskiLocalAtTarget :
     @UniversallyClosed.{u} @UniversallyInjective.{u}
   exact MorphismProperty.IsLocalAtTarget.inf (K := Scheme.zariskiPrecoverage) _ _
 
-/-- `Spec.map φ` is a universal homeomorphism iff `φ` is integral, any two ring maps from `S`
-into a field that agree on `R` are equal, and `PrimeSpectrum.comap φ.hom` is surjective. -/
+/-- {lean}`Spec.map φ` is a universal homeomorphism iff {lean}`φ` is integral, any two ring maps
+from {lean}`S` into a field that agree on {lean}`R` are equal, and {lean}`PrimeSpectrum.comap φ.hom`
+is surjective. -/
 theorem IsUniversalHomeomorphism.SpecMap_iff {R S : CommRingCat.{u}} (φ : R ⟶ S) :
     IsUniversalHomeomorphism (Spec.map φ) ↔
       φ.hom.IsIntegral ∧
@@ -199,8 +207,9 @@ theorem IsUniversalHomeomorphism.SpecMap_iff {R S : CommRingCat.{u}} (φ : R ⟶
   exact Iff.rfl
 
 open scoped TensorProduct in
-/-- If `Spec R ⟶ Spec B` is a universal homeomorphism, then for every `B`-algebra `C`,
-contraction of prime ideals along `C → R ⊗[B] C` is a homeomorphism of prime spectra. -/
+/-- If $`\operatorname{Spec} R \longrightarrow \operatorname{Spec} B` is a universal homeomorphism,
+then for every {lean}`B`-algebra {lean}`C`, contraction of prime ideals along
+$`C \to R \otimes_{B} C` is a homeomorphism of prime spectra. -/
 theorem IsUniversalHomeomorphism.isHomeomorph_comap_includeRight {B R : Type u} [CommRing B]
     [CommRing R] [Algebra B R]
     [IsUniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap B R)))]
@@ -228,21 +237,21 @@ instance (f : X ⟶ Y) (g : Y ⟶ Z) [IsUniversalHomeomorphism f]
     [IsUniversalHomeomorphism g] : IsUniversalHomeomorphism (f ≫ g) :=
   MorphismProperty.comp_mem @IsUniversalHomeomorphism f g inferInstance inferInstance
 
-/-- **Being a universal homeomorphism descends along surjections**: if `f ≫ g` is a universal
-homeomorphism and `f` is surjective, then `g` is a universal homeomorphism, since universal
-closedness, universal injectivity and surjectivity each descend along `f`. -/
+/-- *Being a universal homeomorphism descends along surjections*: if $`f \gg g` is a universal
+homeomorphism and {lean}`f` is surjective, then {lean}`g` is a universal homeomorphism, since
+universal closedness, universal injectivity and surjectivity each descend along {lean}`f`. -/
 theorem IsUniversalHomeomorphism.of_comp_surjective (f : X ⟶ Y) (g : Y ⟶ Z)
     [IsUniversalHomeomorphism (f ≫ g)] [Surjective f] : IsUniversalHomeomorphism g :=
   (isUniversalHomeomorphism_iff_universallyClosed_universallyInjective_surjective g).mpr
     ⟨.of_comp_surjective f g, .of_comp_surjective f g, .of_comp f g⟩
 
 /-- Universal closedness descends along surjections (Mathlib's
-`UniversallyClosed.of_comp_surjective`). -/
+{name}`UniversallyClosed.of_comp_surjective`). -/
 instance : MorphismProperty.HasOfPrecompProperty @UniversallyClosed @Surjective.{u} where
   of_precomp f g _ (_ : UniversallyClosed (f ≫ g)) := .of_comp_surjective f g
 
 /-- Being a universal homeomorphism descends along surjections
-(`IsUniversalHomeomorphism.of_comp_surjective`). -/
+({name}`IsUniversalHomeomorphism.of_comp_surjective`). -/
 instance : MorphismProperty.HasOfPrecompProperty @IsUniversalHomeomorphism @Surjective.{u} where
   of_precomp f g _ (_ : IsUniversalHomeomorphism (f ≫ g)) := .of_comp_surjective f g
 

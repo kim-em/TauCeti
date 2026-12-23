@@ -7,23 +7,27 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import TauCeti.RingTheory.Smooth.SeparablePoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth schemes over a field have points over finite separable extensions
 
-Let `X` be a nonempty scheme smooth over a field `k`. Then `X` has a point with values in a
-finite separable extension `K` of `k`: a morphism `Spec K ⟶ X` over `k`. Equivalently, the base
-change of `X` to `K` has a `K`-rational point. No perfectness hypothesis on `k` is needed, so
-this applies for instance to smooth curves over the fraction field of a discrete valuation ring.
+Let $`X` be a nonempty scheme smooth over a field $`k`. Then $`X` has a point with values in a
+finite separable extension $`K` of $`k`: a morphism $`\operatorname{Spec} K \longrightarrow X` over
+$`k`. Equivalently, the base change of $`X` to $`K` has a $`K`-rational point. No perfectness
+hypothesis on $`k` is needed, so this applies for instance to smooth curves over the fraction field
+of a discrete valuation ring.
 
-The point is a closed point of a nonempty affine open `U` of `X`: the ring `Γ(X, U)` is a nonzero
-smooth `k`-algebra, so it has a maximal ideal with finite separable residue field
-(`TauCeti.Algebra.Smooth.exists_isMaximal_isSeparable`).
+The point is a closed point of a nonempty affine open $`U` of $`X`: the ring $`\Gamma(X, U)` is a
+nonzero smooth $`k`-algebra, so it has a maximal ideal with finite separable residue field
+({name}`TauCeti.Algebra.Smooth.exists_isMaximal_isSeparable`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_finite_isSeparable_comp_eq`: a nonempty scheme smooth
-  over a field `k` has a point with values in a finite separable extension of `k`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_finite_isSeparable_comp_eq`: a nonempty scheme
+  smooth over a field $`k` has a point with values in a finite separable extension of $`k`.
 
 ## References
 
@@ -38,8 +42,9 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- A nonempty scheme smooth over a field `k` has a point with values in a finite separable
-extension `K` of `k`, that is, a morphism `Spec K ⟶ X` over `Spec k`. -/
+/-- A nonempty scheme smooth over a field {lean}`k` has a point with values in a finite separable
+extension $`K` of {lean}`k`, that is, a morphism $`\operatorname{Spec} K \longrightarrow X` over
+$`\operatorname{Spec} k`. -/
 theorem Scheme.Hom.exists_finite_isSeparable_comp_eq {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [Smooth f] [Nonempty X] :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K), Module.Finite k K ∧

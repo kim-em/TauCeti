@@ -13,36 +13,44 @@ import Mathlib.Tactic.Algebraize
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.AffineChart
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary étale neighbourhoods of a quasi-finite point
 
-An *elementary étale neighbourhood* of a point `s` of a scheme `S` is an étale morphism
-`φ : U ⟶ S` together with a point `u` of `U` such that `φ u = s` and `φ` induces an isomorphism
-of residue fields `κ(s) ≅ κ(u)`.
+An _elementary étale neighbourhood_ of a point $`s` of a scheme $`S` is an étale morphism
+$`\varphi : U \longrightarrow S` together with a point $`u` of $`U` such that $`\varphi u = s` and
+$`\varphi` induces an isomorphism of residue fields $`\kappa(s) \cong \kappa(u)`.
 
-Let `f : X ⟶ S` be locally of finite type and quasi-finite at `x`, that is, `x` is isolated in its
-fibre. After base change to a suitable elementary étale neighbourhood `(U, u)` of `f x`, the point
-`x` splits off: there is an open `V` of `X ×[S] U`, finite over `U`, containing exactly one point
-`v` over `u`; this point lies over `x`, and `κ(x) ≅ κ(v)`
-(`AlgebraicGeometry.Scheme.Hom.exists_elementaryEtale_finite_of_isolated`, Stacks, Lemma 37.41.1
-(02LK)). This is the form of étale localization through which a statement about a quasi-finite
-morphism at a point is reduced to one about a finite morphism with a single point over the base
-point, as in the proof of purity of the branch locus (Stacks, Lemma 58.21.4 (0BMB)).
+Let $`f : X \longrightarrow S` be locally of finite type and quasi-finite at $`x`, that is, $`x` is
+isolated in its fibre. After base change to a suitable elementary étale neighbourhood $`(U, u)` of
+$`f(x)`, the point $`x` splits off: there is an open $`V` of $`X \times[S] U`, finite over $`U`,
+containing exactly one point $`v` over $`u`; this point lies over $`x`, and
+$`\kappa(x) \cong \kappa(v)`
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_elementaryEtale_finite_of_isolated`, Stacks, Lemma
+37.41.1 (02LK)). This is the form of étale localization through which a statement about a
+quasi-finite morphism at a point is reduced to one about a finite morphism with a single point over
+the base point, as in the proof of purity of the branch locus (Stacks, Lemma 58.21.4 (0BMB)).
 
 ## Implementation notes
 
-The construction is that of Mathlib's `AlgebraicGeometry.exists_etale_isCompl_of_quasiFiniteAt`
+The construction is that of Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.ZariskisMainTheorem")}`AlgebraicGeometry.exists_etale_isCompl_of_quasiFiniteAt`
 (Andrew Yang), which proves the finiteness statement on its way to Zariski's main theorem. There
-`f` is assumed separated so that the open is also closed; that conclusion is not needed here, and
+$`f` is assumed separated so that the open is also closed; that conclusion is not needed here, and
 neither is separatedness. The chart is
-`AlgebraicGeometry.Scheme.Hom.exists_isOpenImmersion_tensor_isFinite`, and the affine input is
-Mathlib's `Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq` (Stacks 00UJ), whose
-additional conclusions give the residue field isomorphism at `u`, the uniqueness of `v`, and,
-through `Ideal.ResidueField.bijective_map_includeRight`, the residue field isomorphism at `v`.
+{name}`AlgebraicGeometry.Scheme.Hom.exists_isOpenImmersion_tensor_isFinite`, and the affine input is
+Mathlib's {name}`Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq` (Stacks 00UJ), whose
+additional conclusions give the residue field isomorphism at $`u`, the uniqueness of $`v`, and,
+through
+{name (scope := "TauCeti.RingTheory.TensorProduct.ResidueField")}`Ideal.ResidueField.bijective_map_includeRight`,
+the residue field isomorphism at $`v`.
 
-The Stacks lemma adds that the conclusion persists under further elementary étale neighbourhoods
-of `(U, u)`; this is proved in `TauCeti.AlgebraicGeometry.Morphisms.ElementaryEtale.BaseChange`.
+The Stacks lemma adds that the conclusion persists under further elementary étale neighbourhoods of
+$`(U, u)`; this is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.Morphisms.ElementaryEtale.BaseChange`.
 
 ## References
 
@@ -58,14 +66,17 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- **Elementary étale localization of a quasi-finite point** (Stacks, Lemma 37.41.1 (02LK)).
-Let `f : X ⟶ S` be locally of finite type and quasi-finite at `x` (so `x` is isolated in its
-fibre). Then there are an étale `φ : U ⟶ S` and `u : U` with `φ u = f x` and `κ(f x) ≅ κ(u)`, and
-an open `V` of `X ×[S] U`, finite over `U`, containing a point `v` over `x` and `u` with
-`κ(x) ≅ κ(v)`, which is the only point of `V` over `u`.
+/-- *Elementary étale localization of a quasi-finite point* (Stacks, Lemma 37.41.1 (02LK)). Let
+$`f : X \longrightarrow S` be locally of finite type and quasi-finite at {lean}`x` (so {lean}`x` is
+isolated in its fibre). Then there are an étale $`\varphi : U \longrightarrow S` and $`u : U` with
+$`\varphi u = f x` and $`\kappa(f x) \cong \kappa(u)`, and an open $`V` of $`X \times[S] U`, finite
+over $`U`, containing a point $`v` over {lean}`x` and $`u` with $`\kappa(x) \cong \kappa(v)`, which
+is the only point of $`V` over $`u`.
 
-The persistence clause of 02LK, that the conclusion survives further elementary étale
-neighbourhoods of `(U, u)`, is supplied by `Scheme.Hom.exists_finite_open_baseChange`. -/
+The persistence clause of 02LK, that the conclusion survives further elementary étale neighbourhoods
+of $`(U, u)`, is supplied by
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.ElementaryEtale.BaseChange")}`AlgebraicGeometry.Scheme.Hom.exists_finite_open_baseChange`.
+-/
 @[stacks 02LK "without the persistence clause"]
 theorem Scheme.Hom.exists_elementaryEtale_finite_of_isolated {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] {x : X} (hx : f.QuasiFiniteAt x) :

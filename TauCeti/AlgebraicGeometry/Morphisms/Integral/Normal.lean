@@ -8,18 +8,21 @@ module
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 public import TauCeti.AlgebraicGeometry.Scheme.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral morphisms into normal integral schemes
 
-Let `f : X ⟶ Y` be an integral morphism of integral schemes with `Y` normal, and let `V` be an
-affine open of `Y`. If `f` is an isomorphism on sections over some nonempty open `W ⊆ V`, then
-`f` is bijective on sections over `V`
-(`AlgebraicGeometry.Scheme.Hom.bijective_app_of_isIntegralHom_of_isIso_app`). Indeed, restricting
-to `f ⁻¹ W ≅ W` and taking germs at the generic point embeds `Γ(X, f ⁻¹ V)` into the function
-field of `Y`, the fraction field of `Γ(Y, V)`, as an integral extension of the integrally closed
-domain `Γ(Y, V)`, and such an extension is trivial. In particular this applies to finite
-morphisms.
+Let $`f : X \longrightarrow Y` be an integral morphism of integral schemes with $`Y` normal, and let
+$`V` be an affine open of $`Y`. If $`f` is an isomorphism on sections over some nonempty open
+$`W \subseteq V`, then $`f` is bijective on sections over $`V`
+({forward}`AlgebraicGeometry.Scheme.Hom.bijective_app_of_isIntegralHom_of_isIso_app`). Indeed,
+restricting to $`f^{-1} W \cong W` and taking germs at the generic point embeds
+$`\Gamma(X, f^{-1} V)` into the function field of $`Y`, the fraction field of $`\Gamma(Y, V)`, as an
+integral extension of the integrally closed domain $`\Gamma(Y, V)`, and such an extension is
+trivial. In particular this applies to finite morphisms.
 
 This is the affine step in the proof that a finite modification of a normal integral scheme is an
 isomorphism (Stacks, Lemma 29.54.8 (0AB1)).
@@ -39,9 +42,9 @@ universe u
 
 variable {X Y : Scheme.{u}}
 
-/-- If `f` is integral between integral schemes with `Y` normal, and `f` is an isomorphism on
-sections over a nonempty open `W` of an affine open `V`, then `f` is bijective on sections over
-`V`. -/
+/-- If {lean}`f` is integral between integral schemes with {lean}`Y` normal, and {lean}`f` is an
+isomorphism on sections over a nonempty open {lean}`W` of an affine open {lean}`V`, then {lean}`f`
+is bijective on sections over {lean}`V`. -/
 theorem Scheme.Hom.bijective_app_of_isIntegralHom_of_isIso_app [IsIntegral X] [IsIntegral Y]
     [IsNormalScheme Y] (f : X ⟶ Y) [IsIntegralHom f] {V W : Y.Opens} (hV : IsAffineOpen V)
     (hWV : W ≤ V) [Nonempty W] [IsIso (f.app W)] :

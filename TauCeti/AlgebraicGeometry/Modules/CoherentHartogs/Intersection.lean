@@ -12,39 +12,43 @@ import TauCeti.AlgebraicGeometry.Scheme.Depth
 import TauCeti.RingTheory.Localization.Away.AdjoinInv
 import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.RingTheory.Localization.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hartogs intersection for Laurent chart families
 
-On an integral locally Noetherian scheme `X`, the sections of `𝒪_X` over a nonempty open subset `W`
-equal the intersection of the section rings over a cover of `W` by nonempty opens, inside the
-function field `K(X)`. When every point outside `W` has local ring of depth at least two,
-coherent Hartogs extension (`AlgebraicGeometry.Scheme.presheaf_map_leTop_bijective_of_two_le_depth`)
-identifies this intersection with the global functions `Γ(X, 𝒪_X)`.
+On an integral locally Noetherian scheme $`X`, the sections of $`\mathcal{O}_X` over a nonempty open
+subset $`W` equal the intersection of the section rings over a cover of $`W` by nonempty opens,
+inside the function field $`K(X)`. When every point outside $`W` has local ring of depth at least
+two, coherent Hartogs extension
+({name}`AlgebraicGeometry.Scheme.presheaf_map_leTop_bijective_of_two_le_depth`) identifies this
+intersection with the global functions $`\Gamma(X, \mathcal{O}_X)`.
 
 For a nonempty family of finite coordinate lists of nonzero global functions
-`x_{t,i} ∈ Γ(X, 𝒪_X)`, each Laurent subalgebra `C[x_{t,i}^{±1}]` lies in `Γ(X, D(∏_i x_{t,i}))`.
-Their intersection lies in `Γ(X, 𝒪_X)` whenever all points outside `⋃_t D(∏_i x_{t,i})` have depth
-at least two.
+$`x_{t,i} \in \Gamma(X, \mathcal{O}_X)`, each Laurent subalgebra $`C[x_{t,i}^{\pm1}]` lies in
+$`\Gamma(X, D(\prod_i x_{t,i}))`. Their intersection lies in $`\Gamma(X, \mathcal{O}_X)` whenever
+all points outside $`\bigcup_t D(\prod_i x_{t,i})` have depth at least two.
 
-For an affine integral Noetherian scheme `Spec R` with fraction field `F`, the section ring on a
-basic open `D(a)` identifies with `R[a⁻¹]` inside `F`. Moreover, if `R` satisfies Serre's
-condition `(S₂)`, any open containing the generic point and all height-one primes has depth
-at least two on its complement. In particular, `⋂_t R[a_t⁻¹] = R` for a nonempty family of
-nonzero elements whose basic opens cover every height-one prime.
+For an affine integral Noetherian scheme $`\operatorname{Spec} R` with fraction field $`F`, the
+section ring on a basic open $`D(a)` identifies with $`R[a^{-1}]` inside $`F`. Moreover, if $`R`
+satisfies Serre's condition $`(S_2)`, any open containing the generic point and all height-one
+primes has depth at least two on its complement. In particular, $`\bigcap_t R[a_t^{-1}] = R` for a
+nonempty family of nonzero elements whose basic opens cover every height-one prime.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.iInf_range_germToFunctionField_eq_range`: sections over a nonempty
-  open equal the intersection of sections over a cover by nonempty opens inside `K(X)`.
-* `AlgebraicGeometry.Scheme.iInf_range_germToFunctionField_eq_range_top_of_two_le_depth`: Hartogs
-  intersection over a cover whose complement has depth at least two.
-* `AlgebraicGeometry.Scheme.iInf_adjoin_range_union_range_inv_le_range_top_of_two_le_depth`:
+* {name}`AlgebraicGeometry.Scheme.iInf_range_germToFunctionField_eq_range`: sections over a nonempty
+  open equal the intersection of sections over a cover by nonempty opens inside $`K(X)`.
+* {forward}`AlgebraicGeometry.Scheme.iInf_range_germToFunctionField_eq_range_top_of_two_le_depth`:
+  Hartogs intersection over a cover whose complement has depth at least two.
+* {forward}`AlgebraicGeometry.Scheme.iInf_adjoin_range_union_range_inv_le_range_top_of_two_le_depth`:
   inclusion of the intersection of Laurent algebras into global functions under the depth-two
   hypothesis.
-* `TauCeti.iInf_adjoin_inv_eq_range_of_two_le_depth` and
-  `TauCeti.iInf_adjoin_inv_eq_range_of_satisfiesSerreS_two`: affine intersection `⋂_t R[a_t⁻¹] = R`
-  under the depth-two hypothesis and under Serre's `(S₂)` condition.
+* {forward}`TauCeti.iInf_adjoin_inv_eq_range_of_two_le_depth` and
+  {forward}`TauCeti.iInf_adjoin_inv_eq_range_of_satisfiesSerreS_two`: affine intersection
+  $`\bigcap_t R[a_t^{-1}] = R` under the depth-two hypothesis and under Serre's $`(S_2)` condition.
 
 ## References
 
@@ -62,9 +66,10 @@ universe u
 
 variable (X : Scheme.{u}) [IsIntegral X]
 
-/-- On an integral locally Noetherian scheme, if every point outside the union of a nonempty
-family of nonempty opens `U_t` has local ring of depth at least two, then the intersection of the
-section rings `Γ(X, U_t)` inside `K(X)` equals the ring of global functions `Γ(X, 𝒪_X)`. -/
+/-- On an integral locally Noetherian scheme, if every point outside the union of a nonempty family
+of nonempty opens $`U_t` has local ring of depth at least two, then the intersection of the section
+rings $`\Gamma(X, U_t)` inside $`K(X)` equals the ring of global functions
+$`\Gamma(X, \mathcal{O}_X)`. -/
 theorem iInf_range_germToFunctionField_eq_range_top_of_two_le_depth [IsLocallyNoetherian X]
     {ι : Type*} [Nonempty ι] (U : ι → X.Opens) [∀ t, Nonempty (U t)]
     (hdepth : ∀ x ∉ ⨆ t, U t,
@@ -97,10 +102,10 @@ theorem iInf_sectionsRangeSubalgebra_eq_range_top_of_two_le_depth [IsLocallyNoet
     (X.iInf_range_germToFunctionField_eq_range_top_of_two_le_depth U hdepth)
   simpa only [Algebra.mem_iInf, mem_sectionsRangeSubalgebra, Subring.mem_iInf] using hf.to_iff
 
-/-- **Finite Laurent families on a scheme.** Let `x_{t,i}` be a nonempty finite-coordinate family
-of nonzero global functions on an integral locally Noetherian scheme `X`. If every point outside
-`⋃_t D(∏_i x_{t,i})` has local ring of depth at least two, then the intersection of the Laurent
-algebras `C[x_{t,i}^{±1}]` inside `K(X)` is contained in `Γ(X, 𝒪_X)`. -/
+/-- *Finite Laurent families on a scheme.* Let $`x_{t,i}` be a nonempty finite-coordinate family of
+nonzero global functions on an integral locally Noetherian scheme {lean}`X`. If every point outside
+$`\bigcup_t D(\prod_i x_{t,i})` has local ring of depth at least two, then the intersection of the
+Laurent algebras $`C[x_{t,i}^{\pm1}]` inside $`K(X)` is contained in $`\Gamma(X, \mathcal{O}_X)`. -/
 theorem iInf_adjoin_range_union_range_inv_le_range_top_of_two_le_depth [IsLocallyNoetherian X]
     {C : Type*} [CommSemiring C] [Algebra C Γ(X, ⊤)] [Algebra C X.functionField]
     [IsScalarTower C Γ(X, ⊤) X.functionField]
@@ -124,8 +129,9 @@ theorem iInf_adjoin_range_union_range_inv_le_range_top_of_two_le_depth [IsLocall
     _ = (IsScalarTower.toAlgHom C Γ(X, ⊤) X.functionField).range :=
       X.iInf_sectionsRangeSubalgebra_eq_range_top_of_two_le_depth C _ hdepth
 
-/-- When each Laurent algebra `C[x_{t,i}^{±1}]` equals the section ring over `D(∏_i x_{t,i})`,
-their intersection under the depth-two hypothesis equals `Γ(X, 𝒪_X)`. -/
+/-- When each Laurent algebra $`C[x_{t,i}^{\pm1}]` equals the section ring over
+$`D(\prod_i x_{t,i})`, their intersection under the depth-two hypothesis equals
+$`\Gamma(X, \mathcal{O}_X)`. -/
 theorem iInf_adjoin_range_union_range_inv_eq_range_top_of_two_le_depth [IsLocallyNoetherian X]
     {C : Type*} [CommSemiring C] [Algebra C Γ(X, ⊤)] [Algebra C X.functionField]
     [IsScalarTower C Γ(X, ⊤) X.functionField]
@@ -165,9 +171,10 @@ open _root_.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R]
 
-/-- **Affine Hartogs intersection.** Let `R` be a Noetherian ring with fraction field `F` and let
-`a_t` be a nonempty family of nonzero elements of `R`. If every prime outside `⋃_t D(a_t)` has
-local ring of depth at least two, then `⋂_t R[a_t⁻¹] = R` inside `F`. -/
+/-- *Affine Hartogs intersection.* Let {lean}`R` be a Noetherian ring with fraction field {lean}`F`
+and let $`a_t` be a nonempty family of nonzero elements of {lean}`R`. If every prime outside
+$`\bigcup_t D(a_t)` has local ring of depth at least two, then $`\bigcap_t R[a_t^{-1}] = R` inside
+{lean}`F`. -/
 theorem iInf_adjoin_inv_eq_range_of_two_le_depth [IsNoetherianRing R]
     {F : Type*} [Field F] [Algebra R F] [IsFractionRing R F]
     {ι : Type*} [Nonempty ι] (a : ι → R) (ha : ∀ t, a t ≠ 0)
@@ -204,9 +211,10 @@ theorem iInf_adjoin_inv_eq_range_of_two_le_depth [IsNoetherianRing R]
   simpa only [Algebra.map_iInf e.toAlgHom e.injective, AlgHom.map_adjoin_singleton,
     AlgEquiv.coe_toAlgHom, map_inv₀, e.commutes, Algebra.range_ofId, Algebra.map_bot] using hmap
 
-/-- **Affine Hartogs intersection under `(S₂)`.** Let `R` be a Noetherian ring satisfying `(S₂)`
-with fraction field `F`, and let `a_t` be a nonempty family of nonzero elements of `R`. If every
-prime of height one avoids at least one `a_t`, then `⋂_t R[a_t⁻¹] = R` inside `F`. -/
+/-- *Affine Hartogs intersection under $`(S_2)`.* Let {lean}`R` be a Noetherian ring satisfying
+$`(S_2)` with fraction field {lean}`F`, and let $`a_t` be a nonempty family of nonzero elements of
+{lean}`R`. If every prime of height one avoids at least one $`a_t`, then
+$`\bigcap_t R[a_t^{-1}] = R` inside {lean}`F`. -/
 theorem iInf_adjoin_inv_eq_range_of_satisfiesSerreS_two [IsNoetherianRing R]
     (hS₂ : Module.SatisfiesSerreS 2 R R) {F : Type*} [Field F] [Algebra R F] [IsFractionRing R F]
     {ι : Type*} [Nonempty ι] (a : ι → R) (ha : ∀ t, a t ≠ 0)
@@ -221,7 +229,8 @@ theorem iInf_adjoin_inv_eq_range_of_satisfiesSerreS_two [IsNoetherianRing R]
   · obtain ⟨t, ht⟩ := hcover p ‹_› hp
     exact Opens.mem_iSup.mpr ⟨t, ht⟩
 
-/-- The affine Hartogs intersection `⋂_t R[a_t⁻¹] = R` as an equality of `C`-subalgebras. -/
+/-- The affine Hartogs intersection $`\bigcap_t R[a_t^{-1}] = R` as an equality of
+{lean}`C`-subalgebras. -/
 theorem iInf_adjoin_inv_restrictScalars_eq_range_of_two_le_depth [IsNoetherianRing R]
     (C : Type*) {F : Type*} [CommSemiring C] [Field F] [Algebra C R] [Algebra C F] [Algebra R F]
     [IsScalarTower C R F] [IsFractionRing R F]
@@ -236,10 +245,11 @@ theorem iInf_adjoin_inv_restrictScalars_eq_range_of_two_le_depth [IsNoetherianRi
   simpa only [Algebra.mem_iInf, Subalgebra.mem_restrictScalars, AlgHom.mem_range,
     IsScalarTower.coe_toAlgHom', Algebra.ofId_apply] using hf
 
-/-- **Finite Laurent families over a Noetherian ring.** Let `R` be a Noetherian ring with fraction
-field `F` and coefficient subsemiring `C`. For a nonempty finite-coordinate family `x_{t,i}` of
-nonzero elements of `R`, if every prime outside `⋃_t D(∏_i x_{t,i})` has depth at least two, then
-`⋂_t C[x_{t,i}^{±1}] ≤ R` inside `F`. -/
+/-- *Finite Laurent families over a Noetherian ring.* Let {lean}`R` be a Noetherian ring with
+fraction field {lean}`F` and coefficient subsemiring {lean}`C`. For a nonempty finite-coordinate
+family $`x_{t,i}` of nonzero elements of {lean}`R`, if every prime outside
+$`\bigcup_t D(\prod_i x_{t,i})` has depth at least two, then $`\bigcap_t C[x_{t,i}^{\pm1}] \le R`
+inside {lean}`F`. -/
 theorem iInf_adjoin_range_union_range_inv_le_range_of_two_le_depth [IsNoetherianRing R]
     {C F : Type*} [CommSemiring C] [Field F] [Algebra C R] [Algebra C F] [Algebra R F]
     [IsScalarTower C R F] [IsFractionRing R F]
@@ -265,8 +275,8 @@ theorem iInf_adjoin_range_union_range_inv_le_range_of_two_le_depth [IsNoetherian
     _ = (IsScalarTower.toAlgHom C R F).range :=
       iInf_adjoin_inv_restrictScalars_eq_range_of_two_le_depth C _ ha hdepth
 
-/-- When each Laurent algebra `C[x_{t,i}^{±1}]` equals `R[(∏_i x_{t,i})⁻¹]`, their intersection
-under the depth-two hypothesis equals `R` inside `F`. -/
+/-- When each Laurent algebra $`C[x_{t,i}^{\pm1}]` equals $`R[(\prod_i x_{t,i})^{-1}]`, their
+intersection under the depth-two hypothesis equals {lean}`R` inside {lean}`F`. -/
 theorem iInf_adjoin_range_union_range_inv_eq_range_of_two_le_depth [IsNoetherianRing R]
     {C F : Type*} [CommSemiring C] [Field F] [Algebra C R] [Algebra C F] [Algebra R F]
     [IsScalarTower C R F] [IsFractionRing R F]

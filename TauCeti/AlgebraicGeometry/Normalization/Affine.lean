@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Affine
 public import TauCeti.RingTheory.UniversallyJapanese
 import TauCeti.AlgebraicGeometry.Normalization.Basic
 import TauCeti.AlgebraicGeometry.Normalization.Modification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affineness and normalization in dimension at most one
@@ -17,15 +20,15 @@ import TauCeti.AlgebraicGeometry.Normalization.Modification
 An integral scheme of dimension at most one, separated and locally of finite type over an
 Artinian universally Japanese ring (in particular over a field), is affine if and only if its
 normalization in its function field is affine
-(`AlgebraicGeometry.Scheme.isAffine_iff_isAffine_normalization`). This reduces affineness
+({forward}`AlgebraicGeometry.Scheme.isAffine_iff_isAffine_normalization`). This reduces affineness
 questions for curves to the normal case, as in the proof of Stacks, Lemma 33.43.4 (0A26).
 
 The normalization morphism is finite by
-`isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType`
+{name (full := TauCeti.AlgebraicGeometry.isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType)}`isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType`
 and is a modification by
-`TauCeti.AlgebraicGeometry.isModification_fromNormalization_fromSpecStalk_genericPoint`.
-The equivalence therefore follows from
-`AlgebraicGeometry.Scheme.Hom.isAffine_iff_of_isModification`.
+{name}`TauCeti.AlgebraicGeometry.isModification_fromNormalization_fromSpecStalk_genericPoint`. The
+equivalence therefore follows from
+{name}`AlgebraicGeometry.Scheme.Hom.isAffine_iff_of_isModification`.
 
 ## References
 
@@ -44,8 +47,8 @@ variable (X : Scheme.{u}) [IsIntegral X] (R : Type u) [CommRing R] [IsArtinianRi
   [TauCeti.Ring.IsUniversallyJapanese R] [X.Over (Spec (.of R))]
 
 /-- An integral scheme of Krull dimension at most one which is separated and locally of finite type
-over an Artinian universally Japanese ring `R` (for instance a field) is affine exactly when its
-normalization is affine. -/
+over an Artinian universally Japanese ring {lean}`R` (for instance a field) is affine exactly when
+its normalization is affine. -/
 theorem isAffine_iff_isAffine_normalization [IsSeparated (X ↘ Spec (.of R))]
     [LocallyOfFiniteType (X ↘ Spec (.of R))]
     (hX : topologicalKrullDim X ≤ 1) :

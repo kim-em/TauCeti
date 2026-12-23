@@ -13,50 +13,58 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import Mathlib.Topology.Sheaves.Abelian
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The obstruction class of a lift along a first-order thickening
 
-Let `f : X ⟶ S` be a smooth morphism of schemes, `i : T ⟶ T'` a first-order thickening, and
-`a : T ⟶ X` lying over `h : T' ⟶ S`. The local derivations over an open `U` of `T'` act on the
-lifts over `U` (through `TauCeti.AlgebraicGeometry.LocalLiftDerivation.toLiftDerivation` and
-`TauCeti.AlgebraicGeometry.ThickeningLift.instAddTorsor`), compatibly with restriction. Since
-lifts exist locally on `T'` (`TauCeti.AlgebraicGeometry.exists_thickeningLift_restrict`), the
-sheaf of lifts `TauCeti.AlgebraicGeometry.liftSheaf i a f h` is a torsor under the sheaf of
-derivations `TauCeti.AlgebraicGeometry.liftDerivationSheaf i a f`
-(`TauCeti.AlgebraicGeometry.liftTorsor`). Its class is the **obstruction class**
-(`TauCeti.AlgebraicGeometry.liftObstruction`, and in sheaf cohomology `H¹(T', Der)`,
-`TauCeti.AlgebraicGeometry.liftObstructionClass`), which vanishes exactly when `a` lifts
-(`TauCeti.AlgebraicGeometry.liftObstructionClass_eq_zero_iff`). This is the obstruction of
-Stacks, Lemma 37.9.5 (04FJ) and Remark 37.9.6 (04FK), on the underlying space of `T'`, which is
-that of `T`; the identification of the sheaf of derivations with `Hom_{𝒪_T}(a^* Ω_{X/S}, I)` is
-not formalized here.
+Let $`f : X \longrightarrow S` be a smooth morphism of schemes, $`i : T \longrightarrow T'` a
+first-order thickening, and $`a : T \longrightarrow X` lying over $`h : T' \longrightarrow S`. The
+local derivations over an open $`U` of $`T'` act on the lifts over $`U` (through
+{name}`TauCeti.AlgebraicGeometry.LocalLiftDerivation.toLiftDerivation` and
+{name}`TauCeti.AlgebraicGeometry.ThickeningLift.instAddTorsor`), compatibly with restriction. Since
+lifts exist locally on $`T'` ({name}`TauCeti.AlgebraicGeometry.exists_thickeningLift_restrict`), the
+sheaf of lifts {forward_lean}`TauCeti.AlgebraicGeometry.liftSheaf i a f h` is a torsor under the
+sheaf of derivations {forward_lean}`TauCeti.AlgebraicGeometry.liftDerivationSheaf i a f`
+({forward}`TauCeti.AlgebraicGeometry.liftTorsor`). Its class is the *obstruction class*
+({forward}`TauCeti.AlgebraicGeometry.liftObstruction`, and in sheaf cohomology
+$`H^1(T', \operatorname{Der})`, {forward}`TauCeti.AlgebraicGeometry.liftObstructionClass`), which
+vanishes exactly when $`a` lifts
+({forward}`TauCeti.AlgebraicGeometry.liftObstructionClass_eq_zero_iff`). This is the obstruction of
+Stacks, Lemma 37.9.5 (04FJ) and Remark 37.9.6 (04FK), on the underlying space of $`T'`, which is
+that of $`T`; the identification of the sheaf of derivations with
+$`\operatorname{Hom}_{\mathcal{O}_T}(a^* \Omega_{X/S}, I)` is not formalized here.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.liftTorsor i a f h ha`: the sheaf of lifts, as a torsor under the
-  sheaf of derivations.
-* `TauCeti.AlgebraicGeometry.liftObstruction i a f h ha`: its class in `NonabelianH1`.
-* `TauCeti.AlgebraicGeometry.liftObstructionClass i a f h ha`: its class in `H¹(T', Der)`.
+* {forward}`TauCeti.AlgebraicGeometry.liftTorsor` applied to $`i`, $`a`, $`f`, $`h` and $`ha`: the
+  sheaf of lifts, as a torsor under the sheaf of derivations.
+* {forward}`TauCeti.AlgebraicGeometry.liftObstruction` applied to $`i`, $`a`, $`f`, $`h` and $`ha`:
+  its class in {name}`CategoryTheory.Sheaf.NonabelianH1`.
+* {forward}`TauCeti.AlgebraicGeometry.liftObstructionClass` applied to $`i`, $`a`, $`f`, $`h` and
+  $`ha`: its class in $`H^1(T', \operatorname{Der})`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.ThickeningLift.restrictLE_localVAdd`: the action of local
+* {forward}`TauCeti.AlgebraicGeometry.ThickeningLift.restrictLE_localVAdd`: the action of local
   derivations commutes with restriction.
-* `TauCeti.AlgebraicGeometry.ThickeningLift.bijective_localVAdd`: the action of local derivations
-  is simply transitive.
-* `TauCeti.AlgebraicGeometry.liftTorsor_sheaf` and `TauCeti.AlgebraicGeometry.liftTorsor_smul`:
-  the sections of `liftTorsor` and the action on them.
-* `TauCeti.AlgebraicGeometry.liftObstruction_eq_one_iff` and
-  `TauCeti.AlgebraicGeometry.liftObstructionClass_eq_zero_iff`: the obstruction vanishes if and
-  only if `a` lifts.
+* {forward}`TauCeti.AlgebraicGeometry.ThickeningLift.bijective_localVAdd`: the action of local
+  derivations is simply transitive.
+* {forward}`TauCeti.AlgebraicGeometry.liftTorsor_sheaf` and
+  {forward}`TauCeti.AlgebraicGeometry.liftTorsor_smul`: the sections of
+  {forward (full := TauCeti.AlgebraicGeometry.liftTorsor)}`liftTorsor` and the action on them.
+* {forward}`TauCeti.AlgebraicGeometry.liftObstruction_eq_one_iff` and
+  {forward}`TauCeti.AlgebraicGeometry.liftObstructionClass_eq_zero_iff`: the obstruction vanishes if
+  and only if $`a` lifts.
 
 ## References
 
 * [Stacks Project, Lemma 37.9.5](https://stacks.math.columbia.edu/tag/04FJ) and
   [Remark 37.9.6](https://stacks.math.columbia.edu/tag/04FK): the sheaf of lifts is a torsor.
 * [Stacks Project, Lemma 21.4.3](https://stacks.math.columbia.edu/tag/03AJ): torsors under an
-  abelian sheaf and `H¹`.
+  abelian sheaf and $`H^1`.
 -/
 
 public section
@@ -73,8 +81,9 @@ namespace ThickeningLift
 
 variable [IsFirstOrderThickening i]
 
-/-- **Local derivations act on local lifts.** A local derivation over an open `U` of `T'` acts on
-the lifts over `U` as the corresponding derivation of the data restricted to `U`. -/
+/-- *Local derivations act on local lifts.* A local derivation over an open {lean}`U` of {lean}`T'`
+acts on the lifts over {lean}`U` as the corresponding derivation of the data restricted to
+{lean}`U`. -/
 noncomputable instance instVAddLocal (U : T'.Opens) :
     VAdd (LocalLiftDerivation i a f U)
       (ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h)) where
@@ -86,7 +95,7 @@ theorem localVAdd_def {U : T'.Opens} (D : LocalLiftDerivation i a f U)
     D +ᵥ b = LocalLiftDerivation.toLiftDerivation D +ᵥ b :=
   rfl
 
-/-- On sections, `(D +ᵥ b)^* x = b^* x + D x` for a local derivation `D`. -/
+/-- On sections, $`(D +_{v} b)^*(x) = b^*(x) + D(x)` for a local derivation {lean}`D`. -/
 theorem hom_localVAdd_appLE {U : T'.Opens} (D : LocalLiftDerivation i a f U)
     (b : ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h)) {W : X.Opens}
     {U'' : U.toScheme.Opens} (e : U'' ≤ b.hom ⁻¹ᵁ W) (e' : U'' ≤ (D +ᵥ b).hom ⁻¹ᵁ W)
@@ -96,7 +105,7 @@ theorem hom_localVAdd_appLE {U : T'.Opens} (D : LocalLiftDerivation i a f U)
         ⟨U'', ((i ∣_ U).preimage_mono e).trans (preimage_preimage_le_of_comp_eq b.comp_hom W)⟩ x :=
   hom_vadd_appLE _ _ e e' x
 
-/-- **The action of local derivations commutes with restriction.** -/
+/-- *The action of local derivations commutes with restriction.* -/
 @[simp]
 theorem restrictLE_localVAdd {U V : T'.Opens} (hVU : V ≤ U) (D : LocalLiftDerivation i a f U)
     (b : ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h)) :
@@ -135,8 +144,8 @@ theorem localVAdd_right_cancel {U : T'.Opens} {D D' : LocalLiftDerivation i a f 
   rw [localVAdd_def, localVAdd_def] at hD
   exact LocalLiftDerivation.toLiftDerivation.injective (vadd_right_cancel b hD)
 
-/-- The action of local derivations is transitive: the local derivation corresponding to `c -ᵥ b`
-sends `b` to `c`. -/
+/-- The action of local derivations is transitive: the local derivation corresponding to
+{lean}`c -ᵥ b` sends {lean}`b` to {lean}`c`. -/
 theorem toLiftDerivation_symm_vsub_localVAdd {U : T'.Opens}
     (c b : ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h)) :
     LocalLiftDerivation.toLiftDerivation.symm (c -ᵥ b) +ᵥ b = c := by
@@ -150,7 +159,7 @@ noncomputable instance instAddActionLocal (U : T'.Opens) :
   zero_vadd := zero_localVAdd
   add_vadd := add_localVAdd
 
-/-- **The action of local derivations is simply transitive.** -/
+/-- *The action of local derivations is simply transitive.* -/
 theorem bijective_localVAdd (U : T'.Opens) :
     Function.Bijective fun x : LocalLiftDerivation i a f U ×
       ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h) ↦ (x.1 +ᵥ x.2, x.2) := by
@@ -167,11 +176,11 @@ section Torsor
 variable [IsFirstOrderThickening i] [Smooth f]
 
 variable (i a f h) in
-/-- **The sheaf of lifts is a torsor under the sheaf of derivations.** For `f` smooth, `i` a
-first-order thickening and `a` lying over `h`, local derivations act simply transitively on
-local lifts, compatibly with restriction, and lifts exist locally on `T'`. Its sections are,
-reducibly, the local lifts (`liftTorsor_sheaf`), on which sections of the sheaf of derivations act
-as local derivations (`liftTorsor_smul`). -/
+/-- *The sheaf of lifts is a torsor under the sheaf of derivations.* For {lean}`f` smooth, {lean}`i`
+a first-order thickening and {lean}`a` lying over {lean}`h`, local derivations act simply
+transitively on local lifts, compatibly with restriction, and lifts exist locally on {lean}`T'`. Its
+sections are, reducibly, the local lifts ({forward}`liftTorsor_sheaf`), on which sections of the
+sheaf of derivations act as local derivations ({forward}`liftTorsor_smul`). -/
 noncomputable abbrev liftTorsor (ha : a ≫ f = i ≫ h) :
     Sheaf.Torsor ((abelianSheafToGrpSheaf (Opens.grothendieckTopology T'.carrier)).obj
       (liftDerivationSheaf i a f)) where
@@ -201,13 +210,13 @@ noncomputable abbrev liftTorsor (ha : a ≫ f = i ≫ h) :
         (Equiv.refl _)).bijective
 
 variable (i a f h) in
-/-- The sheaf of the torsor `liftTorsor` is the sheaf of lifts. -/
+/-- The sheaf of the torsor {name}`liftTorsor` is the sheaf of lifts. -/
 theorem liftTorsor_sheaf (ha : a ≫ f = i ≫ h) :
     (liftTorsor i a f h ha).sheaf = liftSheaf i a f h :=
   rfl
 
-/-- A section `g` of the sheaf of derivations over `U` acts on the torsor `liftTorsor` as the
-corresponding local derivation. -/
+/-- A section {lean}`g` of the sheaf of derivations over {lean}`U` acts on the torsor
+{name}`liftTorsor` as the corresponding local derivation. -/
 theorem liftTorsor_smul (ha : a ≫ f = i ≫ h) {U : T'.Opensᵒᵖ}
     (g : ((abelianSheafToGrpSheaf (Opens.grothendieckTopology T'.carrier)).obj
       (liftDerivationSheaf i a f)).obj.obj U) (b : (liftTorsor i a f h ha).sheaf.obj.obj U) :
@@ -216,14 +225,14 @@ theorem liftTorsor_smul (ha : a ≫ f = i ≫ h) {U : T'.Opensᵒᵖ}
   rfl
 
 variable (i a f h) in
-/-- The **obstruction to lifting** `a` along `i`: the class of the torsor of lifts. -/
+/-- The *obstruction to lifting* {lean}`a` along {lean}`i`: the class of the torsor of lifts. -/
 noncomputable def liftObstruction (ha : a ≫ f = i ≫ h) :
     Sheaf.NonabelianH1 ((abelianSheafToGrpSheaf (Opens.grothendieckTopology T'.carrier)).obj
       (liftDerivationSheaf i a f)) :=
   Sheaf.NonabelianH1.mk (liftTorsor i a f h ha)
 
 variable (i a f h) in
-/-- **The obstruction vanishes if and only if `a` lifts.** -/
+/-- *The obstruction vanishes if and only if {lean}`a` lifts.* -/
 theorem liftObstruction_eq_one_iff (ha : a ≫ f = i ≫ h) :
     liftObstruction i a f h ha = 1 ↔ Nonempty (ThickeningLift i a f h) := by
   rw [liftObstruction, Sheaf.NonabelianH1.mk_eq_one_iff, liftTorsor_sheaf, liftSheaf_obj]
@@ -233,14 +242,15 @@ theorem liftObstruction_eq_one_iff (ha : a ≫ f = i ≫ h) :
   exact ThickeningLift.restrictLE_restrict g.unop.le b
 
 variable (i a f h) in
-/-- The **obstruction class** of `a` in `H¹(T', Der)`, the first sheaf cohomology of the sheaf of
-derivations: the image of `liftObstruction` under `Sheaf.NonabelianH1.equivSheafH`. -/
+/-- The *obstruction class* of {lean}`a` in $`H^1(T', \operatorname{Der})`, the first sheaf
+cohomology of the sheaf of derivations: the image of {name}`liftObstruction` under
+{name}`Sheaf.NonabelianH1.equivSheafH`. -/
 noncomputable def liftObstructionClass (ha : a ≫ f = i ≫ h) :
     Sheaf.H.{u} (liftDerivationSheaf i a f) 1 :=
   Sheaf.NonabelianH1.equivSheafH _ (liftObstruction i a f h ha)
 
 variable (i a f h) in
-/-- **The obstruction class vanishes if and only if `a` lifts.** -/
+/-- *The obstruction class vanishes if and only if {lean}`a` lifts.* -/
 theorem liftObstructionClass_eq_zero_iff (ha : a ≫ f = i ≫ h) :
     liftObstructionClass i a f h ha = 0 ↔ Nonempty (ThickeningLift i a f h) := by
   rw [liftObstructionClass, ← Sheaf.NonabelianH1.equivSheafH_one,

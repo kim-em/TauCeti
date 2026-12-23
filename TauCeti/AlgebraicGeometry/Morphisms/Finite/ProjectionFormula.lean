@@ -17,53 +17,58 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Finite
 import TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula for finite dominant morphisms
 
-Let `g : X ⟶ Y` be a finite dominant morphism of integral schemes, and `x` a point of `Y` whose
-local ring `𝒪_{Y,x}` is noetherian of dimension at most one, such as a closed point of a curve over
-a field. For a nonzero function `a` defined near `x`, the orders of vanishing of its pullback
-`g^* a` at the finitely many points `y` above `x`, weighted by their residue degrees, add up to
-the degree `[K(X) : g^* K(Y)]` times the order of `a` at `x`:
+Let $`g : X \longrightarrow Y` be a finite dominant morphism of integral schemes, and $`x` a point
+of $`Y` whose local ring $`\mathcal{O}_{Y,x}` is noetherian of dimension at most one, such as a
+closed point of a curve over a field. For a nonzero function $`a` defined near $`x`, the orders of
+vanishing of its pullback $`g^* a` at the finitely many points $`y` above $`x`, weighted by their
+residue degrees, add up to the degree $`[K(X) : g^* K(Y)]` times the order of $`a` at $`x`:
 
-`Σ_{g(y) = x} [κ(y) : κ(x)] · ord_y(g^* a) = [K(X) : g^* K(Y)] · ord_x(a)`
+$`\sum_{g(y) = x} [\kappa(y) : \kappa(x)] \cdot \operatorname{ord}_y(g^* a) = [K(X) : g^* K(Y)] \cdot \operatorname{ord}_x(a)`
 
-(`AlgebraicGeometry.Scheme.Hom.finsum_residueDegree_mul_toNat_ord_eq_finrank_mul_toNat_ord`).
-Neither scheme needs to be normal, and `g` need not be flat: this covers finite birational maps
-onto singular curves, where the fibre length of `g` jumps at the singular points.
+({forward}`AlgebraicGeometry.Scheme.Hom.finsum_residueDegree_mul_toNat_ord_eq_finrank_mul_toNat_ord`).
+Neither scheme needs to be normal, and $`g` need not be flat: this covers finite birational maps
+onto singular curves, where the fibre length of $`g` jumps at the singular points.
 
-Over an affine open `U` of `Y` around `x`, the stalks above `x` are the localizations of the
-semilocal ring `B = Γ(X, g⁻¹ U)_x` at its maximal ideals, which correspond to the points of the
-fibre (`AlgebraicGeometry.Scheme.Hom.exists_equiv_maximalSpectrum`). The ring `B` is finite over
-`𝒪_{Y,x}` of rank `[K(X) : g^* K(Y)]`, so the formula is the local projection formula for finite
-extensions of local rings of dimension one,
-`TauCeti.finsum_toNat_ord_algebraMap_mul_length_quotient_eq_finrank_mul_ord`.
+Over an affine open $`U` of $`Y` around $`x`, the stalks above $`x` are the localizations of the
+semilocal ring $`B = \Gamma(X, g^{-1} U)_x` at its maximal ideals, which correspond to the points of
+the fibre ({name}`AlgebraicGeometry.Scheme.Hom.exists_equiv_maximalSpectrum`). The ring $`B` is
+finite over $`\mathcal{O}_{Y,x}` of rank $`[K(X) : g^* K(Y)]`, so the formula is the local
+projection formula for finite extensions of local rings of dimension one,
+{name}`TauCeti.finsum_toNat_ord_algebraMap_mul_length_quotient_eq_finrank_mul_ord`.
 
-Summed over the points of an effective Cartier divisor `D` on `Y` finite over a field `K`, this
+Summed over the points of an effective Cartier divisor $`D` on $`Y` finite over a field $`K`, this
 gives the degree of its inverse image,
 
-`dim_K Γ(g⁻¹ D, 𝒪) = [K(X) : g^* K(Y)] · dim_K Γ(D, 𝒪)`
+$`\dim_K \Gamma(g^{-1} D, \mathcal{O}) = [K(X) : g^* K(Y)] \cdot \dim_K \Gamma(D, \mathcal{O})`
 
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.finrank_comap_subschemeι_comp`),
-the identity `g_* g^* D = [K(X) : g^* K(Y)] · D` of divisors measured by degrees. For flat `g`
-of constant rank this is `AlgebraicGeometry.Scheme.IdealSheafData.finrank_comap_subschemeι_comp`.
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.finrank_comap_subschemeι_comp`),
+the identity $`g_* g^* D = [K(X) : g^* K(Y)] \cdot D` of divisors measured by degrees. For flat $`g`
+of constant rank this is
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.finrank_comap_subschemeι_comp`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.finsum_residueDegree_mul_toNat_ord_eq_finrank_mul_toNat_ord`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.finsum_residueDegree_mul_toNat_ord_eq_finrank_mul_toNat_ord`:
   the local projection formula at a point of the target.
-* `Scheme.Hom.finsum_residueDegree_mul_ord_functionFieldMap`: the projection formula
-  for rational functions at codimension-one points (Fulton, Proposition 1.4(b)).
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.finrank_comap_subschemeι_comp`:
+* {forward (full := AlgebraicGeometry.Scheme.Hom.finsum_residueDegree_mul_ord_functionFieldMap)}`Scheme.Hom.finsum_residueDegree_mul_ord_functionFieldMap`:
+  the projection formula for rational functions at codimension-one points (Fulton, Proposition
+  1.4(b)).
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.finrank_comap_subschemeι_comp`:
   inverse images of effective Cartier divisors finite over a field multiply degrees by
-  `[K(X) : g^* K(Y)]`.
+  $`[K(X) : g^* K(Y)]`.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 7.3 (the degree of the pullback of a
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 7.3 (the degree of the pullback of a
   divisor along a finite morphism of curves) and Section 9.2 (the projection formula).
-* W. Fulton, *Intersection Theory*, Example 1.7.4 and Appendix A.3.
+* W. Fulton, _Intersection Theory_, Example 1.7.4 and Appendix A.3.
 -/
 
 public section
@@ -193,11 +198,12 @@ private lemma finsum_residueDegree_mul_toNat_ord_eq_of_isAffineOpen (x : Y)
     (S := Localization.AtPrime m.asIdeal)]
   exact g.residueDegree_eq_finrank_residueField y e'.toRingEquiv fun a ↦ congr($hcomp a)
 
-/-- **The local projection formula.** Let `g : X ⟶ Y` be a finite dominant morphism of integral
-schemes and `x` a point of `Y` whose local ring is noetherian of dimension at most one. For a
-nonzero section `a` of `𝒪_Y` near `x`, the orders of vanishing of `g^* a` at the points `y` above
-`x`, weighted by the residue degrees `[κ(y) : κ(x)]`, add up to `[K(X) : g^* K(Y)] · ord_x(a)`.
-The morphism `g` need not be flat and the schemes need not be normal. -/
+/-- *The local projection formula.* Let $`g : X \longrightarrow Y` be a finite dominant morphism of
+integral schemes and {lean}`x` a point of {lean}`Y` whose local ring is noetherian of dimension at
+most one. For a nonzero section {lean}`a` of $`\mathcal{O}_Y` near {lean}`x`, the orders of
+vanishing of $`g^* a` at the points $`y` above {lean}`x`, weighted by the residue degrees
+$`[\kappa(y) : \kappa(x)]`, add up to $`[K(X) : g^* K(Y)] \cdot \operatorname{ord}_x(a)`. The
+morphism {lean}`g` need not be flat and the schemes need not be normal. -/
 theorem finsum_residueDegree_mul_toNat_ord_eq_finrank_mul_toNat_ord (x : Y)
     [IsNoetherianRing (Y.presheaf.stalk x)] [Ring.KrullDimLE 1 (Y.presheaf.stalk x)]
     {U : Y.Opens} (hxU : x ∈ U) {a : Γ(Y, U)} (ha : a ≠ 0) :
@@ -276,9 +282,9 @@ lemma finsum_residueDegree_mul_ord_functionFieldMap {x : Y} (hx : coheight x = 1
   simp_rw [finsum_eq_sum_of_fintype, hm, X.ord_div _ hma hmb, mul_sub, Finset.sum_sub_distrib]
   rw [hab, Y.ord_div _ habne.1 habne.2, mul_sub, ← hgerm ha, ← hgerm hb]
 
-/-- The local projection formula for an effective Cartier divisor `D = V(I)` on `Y`: at a point
-`x`, the local multiplicities of `g⁻¹ D` above `x`, weighted by residue degrees, add up to
-`[K(X) : g^* K(Y)]` times the local multiplicity of `D` at `x`. -/
+/-- The local projection formula for an effective Cartier divisor $`D = V(I)` on {lean}`Y`: at a
+point {lean}`x`, the local multiplicities of $`g^{-1} D` above {lean}`x`, weighted by residue
+degrees, add up to $`[K(X) : g^* K(Y)]` times the local multiplicity of $`D` at {lean}`x`. -/
 private lemma finsum_residueDegree_mul_length_stalkIdeal_comap {I : Y.IdealSheafData}
     (hI : I.IsEffectiveCartier) (x : Y) [IsNoetherianRing (Y.presheaf.stalk x)]
     [Ring.KrullDimLE 1 (Y.presheaf.stalk x)] :
@@ -301,13 +307,14 @@ end Scheme.Hom
 
 namespace Scheme.IdealSheafData.IsEffectiveCartier
 
-/-- **Inverse images of divisors along a finite dominant morphism.** Let `g : X ⟶ Y` be a finite
-dominant morphism of integral schemes, `Y` locally noetherian, and `D = V(I)` an effective Cartier
-divisor on `Y` finite over a field `K`. Then
-`dim_K Γ(g⁻¹ D, 𝒪) = [K(X) : g^* K(Y)] · dim_K Γ(D, 𝒪)`, the dimensions being the ranks of the
-finite morphisms to `Spec K`. Unlike `Scheme.IdealSheafData.finrank_comap_subschemeι_comp`, no
-flatness is needed: `Y` may be a singular curve. No dimension bound on `Y` is needed either: by
-Krull's principal ideal theorem, the local rings of `Y` along `D` have dimension at most one. -/
+/-- *Inverse images of divisors along a finite dominant morphism.* Let $`g : X \longrightarrow Y` be
+a finite dominant morphism of integral schemes, {lean}`Y` locally noetherian, and $`D = V(I)` an
+effective Cartier divisor on {lean}`Y` finite over a field {lean}`K`. Then
+$`\dim_K \Gamma(g^{-1} D, \mathcal{O}) = [K(X) : g^* K(Y)] \cdot \dim_K \Gamma(D, \mathcal{O})`, the
+dimensions being the ranks of the finite morphisms to $`\operatorname{Spec} K`. Unlike
+{name}`Scheme.IdealSheafData.finrank_comap_subschemeι_comp`, no flatness is needed: {lean}`Y` may be
+a singular curve. No dimension bound on {lean}`Y` is needed either: by Krull's principal ideal
+theorem, the local rings of {lean}`Y` along $`D` have dimension at most one. -/
 theorem finrank_comap_subschemeι_comp {K : Type u} [Field K] {I : Y.IdealSheafData}
     (hI : I.IsEffectiveCartier) (g : X ⟶ Y) [IsFinite g] [IsIntegral X] [IsIntegral Y]
     [IsDominant g] [IsLocallyNoetherian Y] (f : Y ⟶ Spec (.of K)) [IsFinite (I.subschemeι ≫ f)]

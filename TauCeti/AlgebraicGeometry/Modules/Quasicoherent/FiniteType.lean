@@ -13,22 +13,25 @@ public import TauCeti.AlgebraicGeometry.Modules.Restriction.FiniteType
 public import TauCeti.AlgebraicGeometry.Modules.Sections
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-type quasi-coherent submodules
 
-Finitely many global sections of a quasi-coherent `𝒪_X`-module `N` lie in a quasi-coherent
-submodule of `N` of finite type, the image of the corresponding morphism `𝒪_X^n ⟶ N`, and any
-two finite-type quasi-coherent submodules of `N` lie in a third. On an affine scheme these
-submodules exhaust `N`: a quasi-coherent submodule through which every finite-type
-quasi-coherent submodule factors is everything.
+Finitely many global sections of a quasi-coherent $`\mathcal{O}_X`-module $`N` lie in a
+quasi-coherent submodule of $`N` of finite type, the image of the corresponding morphism
+$`\mathcal{O}_X^n \longrightarrow N`, and any two finite-type quasi-coherent submodules of $`N` lie
+in a third. On an affine scheme these submodules exhaust $`N`: a quasi-coherent submodule through
+which every finite-type quasi-coherent submodule factors is everything.
 
-More precisely, on an affine scheme `X`, let `V ⊆ X` be a quasi-compact open over which `N` is of
-finite type. Then some finite-type quasi-coherent submodule of `N` is all of `N` over `V`. Over a
-basic open `D(f)` this holds because each section over `D(f)` times a power of `f` is the
-restriction of a global section, and `f` is invertible on `D(f)`; a quasi-compact `V` is a finite
-union of basic opens, and the submodules found for each of them lie in a common one. This is the
-affine input of the extension of finite-type quasi-coherent submodules along quasi-compact open
+More precisely, on an affine scheme $`X`, let $`V \subseteq X` be a quasi-compact open over which
+$`N` is of finite type. Then some finite-type quasi-coherent submodule of $`N` is all of $`N` over
+$`V`. Over a basic open $`D(f)` this holds because each section over $`D(f)` times a power of $`f`
+is the restriction of a global section, and $`f` is invertible on $`D(f)`; a quasi-compact $`V` is a
+finite union of basic opens, and the submodules found for each of them lie in a common one. This is
+the affine input of the extension of finite-type quasi-coherent submodules along quasi-compact open
 immersions into quasi-compact quasi-separated schemes.
 
 On an affine scheme, generators of the global sections of a quasi-coherent module give a
@@ -38,25 +41,26 @@ suffices to check this on an affine open cover.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.exists_isFiniteType_mono_sections`: finitely many global
-  sections of a quasi-coherent module lie in a quasi-coherent submodule of finite type.
-* `AlgebraicGeometry.Scheme.Modules.exists_isFiniteType_mono_factors`: the finite-type
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_isFiniteType_mono_sections`: finitely many
+  global sections of a quasi-coherent module lie in a quasi-coherent submodule of finite type.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_isFiniteType_mono_factors`: the finite-type
   quasi-coherent submodules of a quasi-coherent module form a directed family.
-* `AlgebraicGeometry.Scheme.Modules.isIso_of_mono_of_forall_isFiniteType_factors`: on an affine
-  scheme, a quasi-coherent submodule containing every finite-type quasi-coherent submodule is
+* {forward}`AlgebraicGeometry.Scheme.Modules.isIso_of_mono_of_forall_isFiniteType_factors`: on an
+  affine scheme, a quasi-coherent submodule containing every finite-type quasi-coherent submodule is
   everything.
-* `AlgebraicGeometry.Scheme.Modules.exists_isFiniteType_mono_basicOpen`: on an affine scheme,
-  finitely many sections over a basic open lie in a finite-type quasi-coherent submodule.
-* `AlgebraicGeometry.Scheme.Modules.exists_isFiniteType_mono_isIso_restrict`: on an affine
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_isFiniteType_mono_basicOpen`: on an affine
+  scheme, finitely many sections over a basic open lie in a finite-type quasi-coherent submodule.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_isFiniteType_mono_isIso_restrict`: on an affine
   scheme, a quasi-coherent module of finite type over a quasi-compact open has a finite-type
   quasi-coherent submodule that is everything over that open.
-* `AlgebraicGeometry.Scheme.Modules.exists_epi_free_of_finite`: on an affine scheme, a
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_epi_free_of_finite`: on an affine scheme, a
   quasi-coherent module with finitely generated global sections is a quotient of a free module
   of finite rank.
-* `AlgebraicGeometry.Scheme.Modules.isFiniteType_iff_finite_sections`: a quasi-coherent module is
-  of finite type if and only if its sections over every affine open are finitely generated.
-* `AlgebraicGeometry.Scheme.Modules.isFiniteType_of_forall_exists_finite_sections`: it suffices
-  that every point has an affine open neighbourhood with finitely generated sections.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_iff_finite_sections`: a quasi-coherent
+  module is of finite type if and only if its sections over every affine open are finitely
+  generated.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_of_forall_exists_finite_sections`: it
+  suffices that every point has an affine open neighbourhood with finitely generated sections.
 
 ## References
 
@@ -74,8 +78,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- Every finite family of global sections of a quasi-coherent module `N` lies in a quasi-coherent
-submodule of `N` of finite type, namely the image of the corresponding morphism `𝒪_X^I ⟶ N`. -/
+/-- Every finite family of global sections of a quasi-coherent module {lean}`N` lies in a
+quasi-coherent submodule of {lean}`N` of finite type, namely the image of the corresponding morphism
+$`\mathcal{O}_X^I \longrightarrow N`. -/
 theorem exists_isFiniteType_mono_sections {I : Type u} [Finite I] {N : X.Modules}
     [N.IsQuasicoherent] (s : I → N.sections) :
     ∃ (N' : X.Modules) (_ : N'.IsQuasicoherent) (_ : N'.IsFiniteType) (i : N' ⟶ N) (_ : Mono i)
@@ -102,8 +107,8 @@ theorem exists_isFiniteType_mono_factors {N N₁ N₂ : X.Modules} [N.IsQuasicoh
     biprod.inl ≫ factorThruImage _, biprod.inr ≫ factorThruImage _, by simp, by simp⟩
 
 /-- On an affine scheme, a quasi-coherent module is the union of its finite-type quasi-coherent
-submodules: a quasi-coherent submodule `M` of a quasi-coherent `N` through which every finite-type
-quasi-coherent submodule of `N` factors is all of `N`. -/
+submodules: a quasi-coherent submodule {lean}`M` of a quasi-coherent {lean}`N` through which every
+finite-type quasi-coherent submodule of {lean}`N` factors is all of {lean}`N`. -/
 theorem isIso_of_mono_of_forall_isFiniteType_factors [IsAffine X] {M N : X.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (i : M ⟶ N) [Mono i]
     (h : ∀ (N' : X.Modules) (_ : N'.IsQuasicoherent) (_ : N'.IsFiniteType) (i' : N' ⟶ N),
@@ -119,8 +124,8 @@ theorem isIso_of_mono_of_forall_isFiniteType_factors [IsAffine X] {M N : X.Modul
   rw [sectionsEquivTop_sectionsMap] at this
   rwa [sectionsEquivTop_sectionsMap]
 
-/-- On an affine scheme `X`, finitely many sections of a quasi-coherent module `N` over a basic
-open `V = D(f)` lie in a finite-type quasi-coherent submodule of `N`. -/
+/-- On an affine scheme {lean}`X`, finitely many sections of a quasi-coherent module {lean}`N` over
+a basic open $`V = D(f)` lie in a finite-type quasi-coherent submodule of {lean}`N`. -/
 theorem exists_isFiniteType_mono_basicOpen [IsAffine X] {I : Type u} [Finite I] {N : X.Modules}
     [N.IsQuasicoherent] (f : Γ(X, ⊤)) {V : X.Opens} (hV : X.basicOpen f = V) (s : I → Γ(N, V)) :
     ∃ (N' : X.Modules) (_ : N'.IsQuasicoherent) (_ : N'.IsFiniteType) (i : N' ⟶ N) (_ : Mono i),
@@ -142,9 +147,10 @@ theorem exists_isFiniteType_mono_basicOpen [IsAffine X] {I : Type u} [Finite I] 
     rwa [sectionsEquivTop_symm_val] at this
   rw [Hom.app_smul, h, ← hy k, ← hg, smul_smul, Units.inv_mul, one_smul]
 
-/-- On an affine scheme `X`, a quasi-coherent module `N` of finite type over a basic open `D(f)`
-has a finite-type quasi-coherent submodule that is all of `N` over `D(f)`. Here `D(f)` is the
-image of an open immersion `j : U ⟶ X`, so the statement is about the restriction along `j`. -/
+/-- On an affine scheme {lean}`X`, a quasi-coherent module {lean}`N` of finite type over a basic
+open $`D(f)` has a finite-type quasi-coherent submodule that is all of {lean}`N` over $`D(f)`. Here
+$`D(f)` is the image of an open immersion $`j : U \longrightarrow X`, so the statement is about the
+restriction along {lean}`j`. -/
 theorem exists_isFiniteType_mono_isIso_restrict_basicOpen [IsAffine X] {U : Scheme.{u}}
     (j : U ⟶ X) [IsOpenImmersion j] (f : Γ(X, ⊤)) (hf : X.basicOpen f = j ''ᵁ ⊤)
     {N : X.Modules} [N.IsQuasicoherent] [(N.restrict j).IsFiniteType] :
@@ -171,10 +177,10 @@ theorem exists_isFiniteType_mono_isIso_restrict_basicOpen [IsAffine X] {U : Sche
     Submodule.span_le.mpr fun k hk ↦ hi ⟨k, hk⟩
   exact fun y ↦ h (hS ▸ Submodule.mem_top)
 
-/-- **Finite-type submodules over a quasi-compact open of an affine scheme.** Let `X` be affine,
-`N` a quasi-coherent `𝒪_X`-module and `V ⊆ X` a quasi-compact open such that `N|_V` is of finite
-type. Then there is a finite-type quasi-coherent submodule `i : N' ⟶ N` that is an isomorphism
-over `V`. -/
+/-- *Finite-type submodules over a quasi-compact open of an affine scheme.* Let {lean}`X` be affine,
+{lean}`N` a quasi-coherent $`\mathcal{O}_X`-module and $`V \subseteq X` a quasi-compact open such
+that $`N|_V` is of finite type. Then there is a finite-type quasi-coherent submodule
+$`i : N' \longrightarrow N` that is an isomorphism over {lean}`V`. -/
 theorem exists_isFiniteType_mono_isIso_restrict [IsAffine X] {N : X.Modules} [N.IsQuasicoherent]
     (V : X.Opens) (hV : IsCompact (V : Set X)) [(N.restrict V.ι).IsFiniteType] :
     ∃ (N' : X.Modules) (_ : N'.IsQuasicoherent) (_ : N'.IsFiniteType) (i : N' ⟶ N) (_ : Mono i),
@@ -258,8 +264,8 @@ theorem exists_epi_free_of_finite [IsAffine X] (N : X.Modules) [N.IsQuasicoheren
   have := epi_comp (factorThruImage φ) (image.ι φ)
   rwa [image.fac] at this
 
-/-- A quasi-coherent module whose sections over an affine open `U` are finitely generated is of
-finite type on `U`. -/
+/-- A quasi-coherent module whose sections over an affine open {lean}`U` are finitely generated is
+of finite type on {lean}`U`. -/
 theorem isFiniteType_restrict_of_finite_sections (K : X.Modules) [K.IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) [Module.Finite Γ(X, U) Γ(K, U)] :
     (K.restrict U.ι).IsFiniteType := by
@@ -289,7 +295,7 @@ theorem isFiniteType_of_forall_exists_finite_sections (K : X.Modules) [K.IsQuasi
     exact isFiniteType_restrict_of_finite_sections K U.property.1
 
 /-- A quasi-coherent module whose sections over every affine open are finitely generated is of
-finite type. This is the converse of `Scheme.Modules.finite_sections_of_isAffineOpen`. -/
+finite type. This is the converse of {name}`Scheme.Modules.finite_sections_of_isAffineOpen`. -/
 theorem isFiniteType_of_finite_sections (K : X.Modules) [K.IsQuasicoherent]
     (h : ∀ U : X.Opens, IsAffineOpen U → Module.Finite Γ(X, U) Γ(K, U)) : K.IsFiniteType := by
   refine TauCeti.AlgebraicGeometry.isFiniteType_of_isFiniteType_restrict_affineOpens K fun U ↦ ?_

@@ -7,27 +7,36 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat morphisms satisfy flat descent
 
 A morphism whose base change along a surjective flat morphism is flat is itself flat
-(`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat`). No quasi-compactness or finite
-presentation is needed: the base-changed cover is again flat and surjective, so this is
-`AlgebraicGeometry.Flat.of_comp_surjective`, which is checked on stalks. In particular flatness
-satisfies fpqc descent (`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_quasicompact`)
-and fppf descent
-(`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation`).
+({forward}`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat`). No quasi-compactness or
+finite presentation is needed: the base-changed cover is again flat and surjective, so this is
+{name}`AlgebraicGeometry.Flat.of_comp_surjective`, which is checked on stalks. In particular
+flatness satisfies fpqc descent
+({forward}`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_quasicompact`) and fppf
+descent
+({forward}`AlgebraicGeometry.Flat.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation`).
 
 We also provide
-`CategoryTheory.MorphismProperty.of_isPullback_of_surjective_of_flat_of_quasiCompact`, which
-applies fpqc descent (`DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact)`) along a cartesian
-square directly from the typeclass instances `[Surjective f] [Flat f] [QuasiCompact f]`.
+{forward}`CategoryTheory.MorphismProperty.of_isPullback_of_surjective_of_flat_of_quasiCompact`,
+which applies fpqc descent
+({lean}`CategoryTheory.MorphismProperty.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)`)
+along a cartesian square directly from the typeclass instances
+{name (full := AlgebraicGeometry.Surjective)}`Surjective` $`f`,
+{name (full := AlgebraicGeometry.Flat)}`Flat` $`f` and
+{name (full := AlgebraicGeometry.QuasiCompact)}`QuasiCompact` $`f`.
 
 Mathlib also passes from fpqc to fppf descent for properties local on the target, by an anonymous
-instance which instance search does not apply to concrete properties such as `@Flat`.
-`MorphismProperty.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation` names it,
-so that it can be invoked for a given property.
+instance which instance search does not apply to concrete properties such as
+{forward_lean (ns := AlgebraicGeometry.Flat)}`@Flat`.
+{forward (full := CategoryTheory.MorphismProperty.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation)}`MorphismProperty.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation`
+names it, so that it can be invoked for a given property.
 -/
 
 public section
@@ -38,9 +47,10 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- If a morphism property of schemes satisfies fpqc descent (`DescendsAlong` surjective, flat,
-quasi-compact morphisms), then it descends along any cartesian square whose base-change morphism
-is surjective, flat and quasi-compact. -/
+/-- If a morphism property of schemes satisfies fpqc descent
+({name (full := CategoryTheory.MorphismProperty.DescendsAlong)}`DescendsAlong` surjective, flat,
+quasi-compact morphisms), then it descends along any cartesian square whose base-change morphism is
+surjective, flat and quasi-compact. -/
 theorem _root_.CategoryTheory.MorphismProperty.of_isPullback_of_surjective_of_flat_of_quasiCompact
     {P : MorphismProperty Scheme.{u}}
     [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact)]
@@ -51,7 +61,7 @@ theorem _root_.CategoryTheory.MorphismProperty.of_isPullback_of_surjective_of_fl
     (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact) h
     ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩ hfst
 
-/-- **Flatness descends along flat surjective morphisms.** A morphism whose base change along a
+/-- *Flatness descends along flat surjective morphisms.* A morphism whose base change along a
 surjective flat morphism is flat is itself flat. -/
 instance Flat.descendsAlong_surjective_inf_flat :
     MorphismProperty.DescendsAlong @Flat.{u} (@Surjective ⊓ @Flat) where
@@ -61,14 +71,14 @@ instance Flat.descendsAlong_surjective_inf_flat :
     have : Flat (snd ≫ g) := h.w ▸ MorphismProperty.comp_mem _ fst f hfst hf.2
     exact Flat.of_comp_surjective snd g
 
-/-- **Flat morphisms satisfy fpqc descent.** Flatness descends along surjective, flat,
+/-- *Flat morphisms satisfy fpqc descent.* Flatness descends along surjective, flat,
 quasi-compact morphisms. -/
 @[stacks 02L2 "descent along a surjective, flat and quasi-compact morphism"]
 instance Flat.descendsAlong_surjective_inf_flat_inf_quasicompact :
     MorphismProperty.DescendsAlong @Flat.{u} (@Surjective ⊓ @Flat ⊓ @QuasiCompact) :=
   .of_le inf_le_left
 
-/-- **Flat morphisms satisfy fppf descent.** Flatness descends along surjective, flat morphisms
+/-- *Flat morphisms satisfy fppf descent.* Flatness descends along surjective, flat morphisms
 locally of finite presentation. -/
 instance Flat.descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation :
     MorphismProperty.DescendsAlong @Flat.{u} (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation) :=
@@ -80,10 +90,10 @@ namespace CategoryTheory.MorphismProperty
 
 open AlgebraicGeometry
 
-/-- **fpqc descent implies fppf descent.** A property of morphisms of schemes which is local on
+/-- *fpqc descent implies fppf descent.* A property of morphisms of schemes which is local on
 the target and descends along surjective, flat, quasi-compact morphisms descends along surjective,
 flat morphisms locally of finite presentation. This is Mathlib's instance, stated for a generic
-predicate: instance search does not unify it with concrete predicates such as `@Flat`. -/
+predicate: instance search does not unify it with concrete predicates such as {lean}`@Flat`. -/
 theorem descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation
     (P : MorphismProperty Scheme.{u}) [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @QuasiCompact)]
     [IsZariskiLocalAtTarget P] :

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Presentation
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.FiniteType
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Quasicoherent.FinitePresentationDescent
 
+set_option doc.verso true
+
 /-!
 # Restriction criteria for finitely presented modules on schemes
 
@@ -17,12 +19,12 @@ The restriction of a finitely presented module along an open immersion is finite
 Conversely, finite presentation can be checked on restrictions to any open cover: every affine
 open contained in a member of the cover carries a finite global presentation, and these
 presentations descend. This is the finite-presentation analogue of
-`TauCeti.AlgebraicGeometry.isFiniteType_of_isFiniteType_restrict`.
+{name}`TauCeti.AlgebraicGeometry.isFiniteType_of_isFiniteType_restrict`.
 
 As an application, the cokernel of a morphism from a quasi-coherent module of finite type to a
-finitely presented module is finitely presented on every scheme: restriction to an open
-subscheme preserves cokernels, and over the spectra of the affine opens this is
-`TauCeti.AlgebraicGeometry.Scheme.Modules.isFinitePresentation_cokernel_spec`.
+finitely presented module is finitely presented on every scheme: restriction to an open subscheme
+preserves cokernels, and over the spectra of the affine opens this is
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic")}`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_cokernel_spec`.
 -/
 
 public section

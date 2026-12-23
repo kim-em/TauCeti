@@ -10,44 +10,56 @@ public import TauCeti.AlgebraicGeometry.Modules.Derived.Restrict
 public import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Basic
 
 import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-coherent complexes on a scheme
 
-An object `K` of the derived category `D(𝒪_X)` of `𝒪_X`-modules on a scheme `X` is
-*pseudo-coherent* when every point of `X` has an open neighbourhood `U` such that the restriction
-`K|_U` is isomorphic in `D(𝒪_U)` to a bounded above complex
-`⋯ → 𝒪_U^{a_{n-1}} → 𝒪_U^{a_n} → 0` of free `𝒪_U`-modules of finite rank. There is no lower
-bound on the complex. This is a condition on the complex itself, not on its cohomology sheaves.
-It is the finiteness condition on complexes for non-Noetherian schemes: for instance, derived
-internal Homs `RHom(K, L)` out of a pseudo-coherent `K` into a bounded below complex `L` with
-quasi-coherent cohomology again have quasi-coherent cohomology (Stacks, Lemma 36.10.8).
+An object $`K` of the derived category $`D(\mathcal{O}_X)` of $`\mathcal{O}_X`-modules on a scheme
+$`X` is _pseudo-coherent_ when every point of $`X` has an open neighbourhood $`U` such that the
+restriction $`K|_U` is isomorphic in $`D(\mathcal{O}_U)` to a bounded above complex
+$`\cdots \to \mathcal{O}_U^{a_{n-1}} \to \mathcal{O}_U^{a_n} \to 0` of free $`\mathcal{O}_U`-modules
+of finite rank. There is no lower bound on the complex. This is a condition on the complex itself,
+not on its cohomology sheaves. It is the finiteness condition on complexes for non-Noetherian
+schemes: for instance, derived internal Homs $`\operatorname{RHom}(K, L)` out of a pseudo-coherent
+$`K` into a bounded below complex $`L` with quasi-coherent cohomology again have quasi-coherent
+cohomology (Stacks, Lemma 36.10.8).
 
-The local derived categories `D(𝒪_U)` are Mathlib's standard model
-`HasDerivedCategory.standard`; the derived category `D(𝒪_X)` of `X` is any model.
+The local derived categories $`D(\mathcal{O}_U)` are Mathlib's standard model
+{name}`HasDerivedCategory.standard`; the derived category $`D(\mathcal{O}_X)` of $`X` is any model.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PseudoCoherence.IsPseudoCoherentComplex K`: `K ∈ D(𝒪_X)` is
-  locally represented by bounded above complexes of free modules of finite rank.
+* {forward}`TauCeti.AlgebraicGeometry.PseudoCoherence.IsPseudoCoherentComplex` of $`K`:
+  $`K \in D(\mathcal{O}_X)` is locally represented by bounded above complexes of free modules of
+  finite rank.
 
 ## Main results
 
-* `IsPseudoCoherentComplex.of_iso`, `IsPseudoCoherentComplex.of_isZero`: invariance under
-  isomorphism, and zero objects are pseudo-coherent.
-* `IsPseudoCoherentComplex.restrict`: pseudo-coherence is preserved by derived restriction along
-  open immersions, and `isPseudoCoherentComplex_iff_of_isOpenCover`: it is local on `X`. It may
-  be tested on open immersions into `X` (`isPseudoCoherentComplex_iff_exists_isOpenImmersion`).
-* `IsPseudoCoherentComplex.exists_isAffineOpen`: the open neighbourhoods on which `K` is
-  represented by a bounded above complex of free modules of finite rank may be taken affine.
-* `IsPseudoCoherentComplex.shift`: pseudo-coherence is preserved by shifts.
-* `isPseudoCoherentComplex_singleFunctor_obj`: a pseudo-coherent module sheaf `F` placed in any
-  degree `n` is a pseudo-coherent complex: its local finite free resolutions represent `F[-n]`.
-  For instance `𝒪_X^m[-n]` is pseudo-coherent.
-  The converse, `isPseudoCoherentComplex_singleFunctor_obj_iff`, is in
-  `TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Single`.
-* `TauCeti.AlgebraicGeometry.Coherent.DQCoh.of_isPseudoCoherentComplex`: a pseudo-coherent
-  complex lies in `D_QCoh(𝒪_X)`, that is, all its cohomology sheaves are quasi-coherent.
+* {forward (full := TauCeti.AlgebraicGeometry.PseudoCoherence.IsPseudoCoherentComplex.of_iso)}`IsPseudoCoherentComplex.of_iso`,
+  {forward (full := TauCeti.AlgebraicGeometry.PseudoCoherence.IsPseudoCoherentComplex.of_isZero)}`IsPseudoCoherentComplex.of_isZero`:
+  invariance under isomorphism, and zero objects are pseudo-coherent.
+* {forward (full := TauCeti.AlgebraicGeometry.PseudoCoherence.IsPseudoCoherentComplex.restrict)}`IsPseudoCoherentComplex.restrict`:
+  pseudo-coherence is preserved by derived restriction along open immersions, and
+  {forward (full := TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_iff_of_isOpenCover)}`isPseudoCoherentComplex_iff_of_isOpenCover`:
+  it is local on $`X`. It may be tested on open immersions into $`X`
+  ({forward (full := TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_iff_exists_isOpenImmersion)}`isPseudoCoherentComplex_iff_exists_isOpenImmersion`).
+* {forward (full := TauCeti.AlgebraicGeometry.PseudoCoherence.IsPseudoCoherentComplex.exists_isAffineOpen)}`IsPseudoCoherentComplex.exists_isAffineOpen`:
+  the open neighbourhoods on which $`K` is represented by a bounded above complex of free modules of
+  finite rank may be taken affine.
+* {forward (full := TauCeti.AlgebraicGeometry.PseudoCoherence.IsPseudoCoherentComplex.shift)}`IsPseudoCoherentComplex.shift`:
+  pseudo-coherence is preserved by shifts.
+* {forward (full := TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj)}`isPseudoCoherentComplex_singleFunctor_obj`:
+  a pseudo-coherent module sheaf $`F` placed in any degree $`n` is a pseudo-coherent complex: its
+  local finite free resolutions represent $`F[-n]`. For instance $`\mathcal{O}_X^m[-n]` is
+  pseudo-coherent. The converse,
+  {name (scope := "TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Single")}`TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj_iff`,
+  is in {module -checked}`TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Single`.
+* {forward}`TauCeti.AlgebraicGeometry.Coherent.DQCoh.of_isPseudoCoherentComplex`: a pseudo-coherent
+  complex lies in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)`, that is, all its cohomology sheaves are
+  quasi-coherent.
 
 ## References
 
@@ -69,10 +81,11 @@ variable {X Y : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
 
 namespace PseudoCoherence
 
-/-- An object `K` of `D(𝒪_X)` is *pseudo-coherent* when every point of `X` has an open
-neighbourhood `U` such that `K|_U` is isomorphic in `D(𝒪_U)` to a bounded above complex of free
-`𝒪_U`-modules of finite rank (Stacks, Section 36.10, Tag 08E4). Here `D(𝒪_U)` is Mathlib's
-standard model `HasDerivedCategory.standard` of the derived category. -/
+/-- An object {lean}`K` of $`D(\mathcal{O}_X)` is _pseudo-coherent_ when every point of {lean}`X`
+has an open neighbourhood $`U` such that $`K|_U` is isomorphic in $`D(\mathcal{O}_U)` to a bounded
+above complex of free $`\mathcal{O}_U`-modules of finite rank (Stacks, Section 36.10, Tag 08E4).
+Here $`D(\mathcal{O}_U)` is Mathlib's standard model {name}`HasDerivedCategory.standard` of the
+derived category. -/
 def IsPseudoCoherentComplex (K : DerivedCategory X.Modules) : Prop :=
   ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∃ (P : CochainComplex U.toScheme.Modules ℤ),
     (∃ n : ℤ, P.IsStrictlyLE n) ∧
@@ -83,8 +96,8 @@ def IsPseudoCoherentComplex (K : DerivedCategory X.Modules) : Prop :=
 
 variable {K L : DerivedCategory X.Modules}
 
-/-- Unfolding of `IsPseudoCoherentComplex`: every point has an open neighbourhood `U` on which `K`
-is represented by a bounded above complex of free modules of finite rank. -/
+/-- Unfolding of {name}`IsPseudoCoherentComplex`: every point has an open neighbourhood $`U` on
+which {lean}`K` is represented by a bounded above complex of free modules of finite rank. -/
 theorem isPseudoCoherentComplex_iff : IsPseudoCoherentComplex K ↔
     ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∃ (P : CochainComplex U.toScheme.Modules ℤ),
       (∃ n : ℤ, P.IsStrictlyLE n) ∧
@@ -96,9 +109,10 @@ theorem isPseudoCoherentComplex_iff : IsPseudoCoherentComplex K ↔
 
 namespace IsPseudoCoherentComplex
 
-/-- A bounded above complex `P` of free modules of finite rank on `V` that represents the derived
-restriction of `K` along an open immersion `g : V ⟶ X` restricts, along an open immersion
-`φ : W ⟶ V`, to such a complex on `W` representing the restriction of `K` along `φ ≫ g`. -/
+/-- A bounded above complex {lean}`P` of free modules of finite rank on {lean}`V` that represents
+the derived restriction of {lean}`K` along an open immersion $`g : V \longrightarrow X` restricts,
+along an open immersion $`\varphi : W \longrightarrow V`, to such a complex on {lean}`W`
+representing the restriction of {lean}`K` along $`\varphi \gg g`. -/
 private theorem exists_iso_derivedRestrict_restrict {V W : Scheme.{u}}
     [HasDerivedCategory.{w'} V.Modules] [HasDerivedCategory.{w''} W.Modules] (g : V ⟶ X)
     [IsOpenImmersion g] (φ : W ⟶ V) [IsOpenImmersion φ] (k : W ⟶ X) [IsOpenImmersion k]
@@ -121,9 +135,10 @@ private theorem exists_iso_derivedRestrict_restrict {V W : Scheme.{u}}
 
 end IsPseudoCoherentComplex
 
-/-- The pseudo-coherence of `K` may be tested on open immersions into `X`: every point lies in the
-image of an open immersion `g : V ⟶ X` along which the derived restriction of `K` is represented
-by a bounded above complex of free modules of finite rank. -/
+/-- The pseudo-coherence of {lean}`K` may be tested on open immersions into {lean}`X`: every point
+lies in the image of an open immersion $`g : V \longrightarrow X` along which the derived
+restriction of {lean}`K` is represented by a bounded above complex of free modules of finite rank.
+-/
 theorem isPseudoCoherentComplex_iff_exists_isOpenImmersion : IsPseudoCoherentComplex K ↔
     ∀ x : X, ∃ (V : Scheme.{u}) (g : V ⟶ X) (_ : IsOpenImmersion g), x ∈ g.opensRange ∧
       ∃ (P : CochainComplex V.Modules ℤ), (∃ n : ℤ, P.IsStrictlyLE n) ∧
@@ -155,14 +170,15 @@ theorem _root_.CochainComplex.isPseudoCoherentComplex_Q_obj_of_finite_free
   refine ⟨X, 𝟙 X, inferInstance, ⟨x, rfl⟩, P, ⟨b, inferInstance⟩, hfree, ⟨?_⟩⟩
   exact X.derivedRestrictIdObjQObjIsoStandard P
 
-/-- Pseudo-coherence is invariant under isomorphism in `D(𝒪_X)`. -/
+/-- Pseudo-coherence is invariant under isomorphism in $`D(\mathcal{O}_X)`. -/
 theorem of_iso (e : K ≅ L) (h : IsPseudoCoherentComplex K) : IsPseudoCoherentComplex L := by
   intro x
   obtain ⟨U, hx, P, hP, hfree, ⟨e'⟩⟩ := h x
   let := HasDerivedCategory.standard U.toScheme.Modules
   exact ⟨U, hx, P, hP, hfree, ⟨U.ι.derivedRestrict.mapIso e.symm ≪≫ e'⟩⟩
 
-/-- A zero object of `D(𝒪_X)` is pseudo-coherent: it is represented by the zero complex. -/
+/-- A zero object of $`D(\mathcal{O}_X)` is pseudo-coherent: it is represented by the zero complex.
+-/
 theorem of_isZero (hK : IsZero K) : IsPseudoCoherentComplex K := by
   intro x
   let := HasDerivedCategory.standard (⊤ : X.Opens).toScheme.Modules
@@ -186,8 +202,8 @@ theorem restrict [HasDerivedCategory.{w'} Y.Modules] (h : IsPseudoCoherentComple
     ⟨(Scheme.Hom.derivedRestrictComp (f ⁻¹ᵁ U).ι f _ rfl).app K ≪≫ e'⟩⟩
 
 /-- The open neighbourhoods in the definition of pseudo-coherence may be taken affine: every point
-has an affine open neighbourhood `U` such that `K|_U` is isomorphic in `D(𝒪_U)` to a bounded above
-complex of free `𝒪_U`-modules of finite rank. -/
+has an affine open neighbourhood $`U` such that $`K|_U` is isomorphic in $`D(\mathcal{O}_U)` to a
+bounded above complex of free $`\mathcal{O}_U`-modules of finite rank. -/
 theorem exists_isAffineOpen (h : IsPseudoCoherentComplex K) (x : X) :
     ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∃ (P : CochainComplex U.toScheme.Modules ℤ),
       (∃ n : ℤ, P.IsStrictlyLE n) ∧
@@ -218,8 +234,8 @@ theorem shift (h : IsPseudoCoherentComplex K) (a : ℤ) : IsPseudoCoherentComple
 
 end IsPseudoCoherentComplex
 
-/-- Pseudo-coherence is local: for an open cover `U` of `X`, an object of `D(𝒪_X)` is
-pseudo-coherent exactly when its derived restriction to every `U i` is. -/
+/-- Pseudo-coherence is local: for an open cover {lean}`U` of {lean}`X`, an object of
+$`D(\mathcal{O}_X)` is pseudo-coherent exactly when its derived restriction to every $`U(i)` is. -/
 theorem isPseudoCoherentComplex_iff_of_isOpenCover {ι : Type*} {U : ι → X.Opens}
     (hU : TopologicalSpace.IsOpenCover U) [∀ i, HasDerivedCategory.{w'} (U i).toScheme.Modules] :
     IsPseudoCoherentComplex K ↔
@@ -232,10 +248,13 @@ theorem isPseudoCoherentComplex_iff_of_isOpenCover {ι : Type*} {U : ι → X.Op
   exact ⟨V, V.ι ≫ (U i).ι, inferInstance, ⟨⟨⟨x, hi⟩, hV⟩, rfl⟩, P, hP, hfree,
     ⟨((Scheme.Hom.derivedRestrictComp V.ι (U i).ι _ rfl).app K).symm ≪≫ e⟩⟩
 
-/-- A pseudo-coherent module sheaf placed in degree `0` is a pseudo-coherent complex: on an open
-where `F` has a finite free resolution `P ⟶ F`, the resolution, reindexed in nonpositive degrees,
-represents `F[0]`. The construction follows Mathlib's `ProjectiveResolution.cochainComplex` and
-`ProjectiveResolution.π'`. -/
+/-- A pseudo-coherent module sheaf placed in degree $`0` is a pseudo-coherent complex: on an open
+where {lean}`F` has a finite free resolution $`P \longrightarrow F`, the resolution, reindexed in
+nonpositive degrees, represents $`F[0]`. The construction follows Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Abelian.Projective.Extend")}`CategoryTheory.ProjectiveResolution.cochainComplex`
+and
+{name (scope := "Mathlib.CategoryTheory.Abelian.Projective.Extend")}`CategoryTheory.ProjectiveResolution.π'`.
+-/
 private theorem isPseudoCoherentComplex_singleFunctor_obj_zero {F : X.Modules}
     (hF : F.IsPseudoCoherent) : IsPseudoCoherentComplex ((singleFunctor X.Modules 0).obj F) := by
   intro x
@@ -257,8 +276,8 @@ private theorem isPseudoCoherentComplex_singleFunctor_obj_zero {F : X.Modules}
   · exact ((restrictFunctor U.ι).mapDerivedCategorySingleFunctor 0).app F ≪≫
       (singleFunctorIsoCompQ _ 0).app _ ≪≫ (asIso (Q.map π')).symm
 
-/-- A pseudo-coherent module sheaf placed in any degree `n` is a pseudo-coherent complex: locally,
-its finite free resolutions, shifted to end in degree `n`, represent `F[-n]`. -/
+/-- A pseudo-coherent module sheaf placed in any degree {lean}`n` is a pseudo-coherent complex:
+locally, its finite free resolutions, shifted to end in degree {lean}`n`, represent $`F[-n]`. -/
 theorem isPseudoCoherentComplex_singleFunctor_obj {F : X.Modules} (hF : F.IsPseudoCoherent)
     (n : ℤ) : IsPseudoCoherentComplex ((singleFunctor X.Modules n).obj F) :=
   ((isPseudoCoherentComplex_singleFunctor_obj_zero hF).shift (-n)).of_iso
@@ -270,8 +289,9 @@ namespace Coherent
 
 open PseudoCoherence
 
-/-- A pseudo-coherent object of `D(𝒪_X)` lies in `D_QCoh(𝒪_X)`: locally it is represented by a
-complex of free modules of finite rank, whose cohomology sheaves are quasi-coherent. -/
+/-- A pseudo-coherent object of $`D(\mathcal{O}_X)` lies in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)`:
+locally it is represented by a complex of free modules of finite rank, whose cohomology sheaves are
+quasi-coherent. -/
 theorem DQCoh.of_isPseudoCoherentComplex {K : DerivedCategory X.Modules}
     (h : IsPseudoCoherentComplex K) : DQCoh X K := by
   choose U hxU P _ hfree he using h

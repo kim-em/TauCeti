@@ -7,11 +7,14 @@ module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth morphisms are syntomic
 
-A smooth morphism of relative dimension `n` is syntomic of relative dimension `n` over an
+A smooth morphism of relative dimension $`n` is syntomic of relative dimension $`n` over an
 arbitrary scheme base. Its standard smooth affine charts are standard syntomic charts of the
 same dimension. In particular, smooth relative curves satisfy the complete-intersection
 condition in the singular-locus characterization of nodal families.
@@ -21,14 +24,14 @@ to smooth morphisms without separately choosing complete-intersection presentati
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_smoothOfRelativeDimension`:
+* {forward}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_smoothOfRelativeDimension`:
   smooth morphisms are syntomic with the same relative dimension.
 
 ## References
 
 * [Stacks Project, Lemma 10.137.9, Tag 00TA](https://stacks.math.columbia.edu/tag/00TA):
   smooth ring maps are syntomic. The algebraic comparison is provided by
-  `TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension.of_standardSmooth`.
+  {name}`TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension.of_standardSmooth`.
 -/
 
 public section
@@ -39,7 +42,8 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- A smooth morphism of relative dimension `n` is syntomic of relative dimension `n`. -/
+/-- A smooth morphism of relative dimension {lean}`n` is syntomic of relative dimension {lean}`n`.
+-/
 instance (priority := low) SyntomicOfRelativeDimension.of_smoothOfRelativeDimension
     {n : ℕ} {X Y : Scheme.{u}} (f : X ⟶ Y) [SmoothOfRelativeDimension n f] :
     SyntomicOfRelativeDimension n f where

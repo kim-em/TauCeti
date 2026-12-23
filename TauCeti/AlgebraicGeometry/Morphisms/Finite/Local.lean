@@ -10,15 +10,17 @@ public import TauCeti.AlgebraicGeometry.Scheme.Opens
 
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.TargetLocal
 
+set_option doc.verso true
+
 /-!
 # Zariski locality of finite morphisms
 
 Finite morphisms are local on the target. The cover restriction theorem is kept with the
-finite-morphism infrastructure so it can be used by geometric limit arguments and other
-consumers independently of any particular descent presentation. A morphism finite over an open
-`U` is finite over every smaller open, and over an affine open `V` over which it is finite, the
-map `Γ(Y, V) → Γ(X, f⁻¹ V)` is finite. This is the form in which finiteness over a neighbourhood
-of a point enters local computations on rings of sections.
+finite-morphism infrastructure so it can be used by geometric limit arguments and other consumers
+independently of any particular descent presentation. A morphism finite over an open $`U` is finite
+over every smaller open, and over an affine open $`V` over which it is finite, the map
+$`\Gamma(Y, V) \to \Gamma(X, f^{-1} V)` is finite. This is the form in which finiteness over a
+neighbourhood of a point enters local computations on rings of sections.
 -/
 
 public section
@@ -66,7 +68,8 @@ theorem isFinite_morphismRestrict_of_le {X Y : Scheme.{u}} (f : X ⟶ Y) {U V : 
   f.isFinite_morphismRestrict_of_cover V (fun _ : Unit ↦ U) (le_iSup_of_le () hVU)
     fun _ ↦ inferInstance
 
-/-- If `f` is finite over an affine open `V`, then `Γ(Y, V) → Γ(X, f⁻¹ V)` is finite. -/
+/-- If {lean}`f` is finite over an affine open {lean}`V`, then
+$`\Gamma(Y, V) \to \Gamma(X, f^{-1} V)` is finite. -/
 theorem finite_app_of_isFinite_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) {V : Y.Opens}
     (hV : IsAffineOpen V) [IsFinite (f ∣_ V)] : (f.app V).hom.Finite := by
   have : IsAffine V := hV

@@ -9,22 +9,25 @@ public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import TauCeti.AlgebraicGeometry.Fibers.BaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth morphisms on open subschemes
 
-Smoothness of relative dimension `n` restricts to every open subscheme of the source. In
-particular, an open subscheme of a scheme smooth of relative dimension `n` over a base is
+Smoothness of relative dimension $`n` restricts to every open subscheme of the source. In
+particular, an open subscheme of a scheme smooth of relative dimension $`n` over a base is
 smooth of the same relative dimension over that base, without a connectedness assumption.
 On the target, restriction to an open preserves the relative dimension of fibres over its points.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Opens.smoothOfRelativeDimension_ι_comp`: restricting the source of
-  a smooth morphism to an open subscheme preserves its relative dimension.
-* `AlgebraicGeometry.Scheme.Opens.smoothOfRelativeDimension_over`: an open subscheme of a
-  scheme smooth of relative dimension `n` over a base is smooth of that relative dimension.
-* `AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_fiberToSpecResidueField_of_restrict`:
+* {forward}`AlgebraicGeometry.Scheme.Opens.smoothOfRelativeDimension_ι_comp`: restricting the source
+  of a smooth morphism to an open subscheme preserves its relative dimension.
+* {forward}`AlgebraicGeometry.Scheme.Opens.smoothOfRelativeDimension_over`: an open subscheme of a
+  scheme smooth of relative dimension $`n` over a base is smooth of that relative dimension.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smoothOfRelativeDimension_fiberToSpecResidueField_of_restrict`:
   smoothness of a given relative dimension over an open implies the same for the original
   residue-field fibres at its points.
 -/
@@ -37,7 +40,8 @@ namespace AlgebraicGeometry.Scheme.Opens
 
 universe u
 
-/-- Restriction to an arbitrary open subscheme preserves smoothness of relative dimension `n`. -/
+/-- Restriction to an arbitrary open subscheme preserves smoothness of relative dimension {lean}`n`.
+-/
 instance smoothOfRelativeDimension_ι_comp {X S : Scheme.{u}} (U : X.Opens) (n : ℕ)
     (f : X ⟶ S) [SmoothOfRelativeDimension n f] :
     SmoothOfRelativeDimension n (U.ι ≫ f) :=
@@ -55,7 +59,7 @@ end AlgebraicGeometry.Scheme.Opens
 namespace AlgebraicGeometry.Scheme.Hom
 
 /-- The original residue-field fibre of a morphism over a point of an open where the morphism
-is smooth of relative dimension `d` is smooth of relative dimension `d`. -/
+is smooth of relative dimension {lean}`d` is smooth of relative dimension {lean}`d`. -/
 theorem smoothOfRelativeDimension_fiberToSpecResidueField_of_restrict {X Y : Scheme.{u}}
     (f : X ⟶ Y) (U : Y.Opens) {d : ℕ} [SmoothOfRelativeDimension d (f ∣_ U)]
     {y : Y} (hy : y ∈ U) : SmoothOfRelativeDimension d (f.fiberToSpecResidueField y) := by

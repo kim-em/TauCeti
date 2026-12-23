@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Kernels
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.InternalHom.Quasicoherent
 public import TauCeti.CategoryTheory.Monoidal.Closed.Kernels
 
+set_option doc.verso true
+
 /-!
 # Quasicoherence of internal Hom from a finitely presented sheaf
 

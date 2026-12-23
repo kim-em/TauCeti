@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 public import TauCeti.AlgebraicGeometry.RationalPoint.Image
 import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
+set_option doc.verso true
+
 /-!
 # Universal injectivity from rational points
 

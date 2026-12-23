@@ -13,36 +13,45 @@ import TauCeti.AlgebraicGeometry.Frobenius.Perfection
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.UniversalHomeomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dense smooth loci over a field
 
-For a reduced scheme `X` locally of finite presentation over a field `k`, the smooth locus `X_sm`
-of `X ⟶ Spec k` is dense exactly when `X` is geometrically reduced over `k`; the direction
-geometrically reduced ⇒ dense needs no reducedness. This is the setting of the Nash blowup: a
-reduced scheme locally of finite type over `k` whose smooth locus is dense.
+For a reduced scheme $`X` locally of finite presentation over a field $`k`, the smooth locus
+$`X_{\mathrm{sm}}` of $`X \longrightarrow \operatorname{Spec} k` is dense exactly when $`X` is
+geometrically reduced over $`k`; the direction geometrically reduced ⇒ dense needs no reducedness.
+This is the setting of the Nash blowup: a reduced scheme locally of finite type over $`k` whose
+smooth locus is dense.
 
-The forward direction uses no hypothesis on `k`. The inclusion `X_sm ⟶ X` is quasi-compact, since
-`X` is locally Noetherian, and dominant, so it is scheme-theoretically dominant on the reduced
-`X`. Its base change along `Spec K ⟶ Spec k` is again scheme-theoretically dominant, `Spec K` being
-flat over `Spec k`, and its source `X_sm ×_k K` is reduced since smooth morphisms are geometrically
-reduced. Hence `X ×_k K` is reduced.
+The forward direction uses no hypothesis on $`k`. The inclusion $`X_{\mathrm{sm}} \longrightarrow X`
+is quasi-compact, since $`X` is locally Noetherian, and dominant, so it is scheme-theoretically
+dominant on the reduced $`X`. Its base change along
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k` is again scheme-theoretically
+dominant, $`\operatorname{Spec} K` being flat over $`\operatorname{Spec} k`, and its source
+$`X_{\mathrm{sm}} \times_k K` is reduced since smooth morphisms are geometrically reduced. Hence
+$`X \times_k K` is reduced.
 
 For the converse, over a perfect field this is Mathlib's
-`Scheme.Hom.dense_smoothLocus_of_perfectField`. In characteristic `p`, let `k'` be the perfect
-closure of `k`. The projection `X ×_k k' ⟶ X` is a universal homeomorphism, the smooth locus `W'`
-of the reduced `X ×_k k'` is dense, and its image `W` is a dense open of `X` with preimage `W'`.
-So `W ×_k k' ≅ W'` is smooth over `k'`, and smoothness descends along `Spec k' ⟶ Spec k`.
+{name (full := AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_of_perfectField)}`Scheme.Hom.dense_smoothLocus_of_perfectField`.
+In characteristic $`p`, let $`k'` be the perfect closure of $`k`. The projection
+$`X \times_k k' \longrightarrow X` is a universal homeomorphism, the smooth locus $`W'` of the
+reduced $`X \times_k k'` is dense, and its image $`W` is a dense open of $`X` with preimage $`W'`.
+So $`W \times_k k' \cong W'` is smooth over $`k'`, and smoothness descends along
+$`\operatorname{Spec} k' \longrightarrow \operatorname{Spec} k`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.geometricallyReduced_of_dense_smoothLocus` and
-  `AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_of_geometricallyReduced`: the two directions,
-  combined in `AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_iff_geometricallyReduced`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.geometricallyReduced_of_dense_smoothLocus` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_of_geometricallyReduced`: the two
+  directions, combined in
+  {forward}`AlgebraicGeometry.Scheme.Hom.dense_smoothLocus_iff_geometricallyReduced`.
 
 ## References
 
-* The Stacks Project, *Varieties*, Lemma 33.25.7 (Tag 056V).
+* The Stacks Project, _Varieties_, Lemma 33.25.7 (Tag 056V).
 -/
 
 public section
@@ -59,7 +68,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 variable [LocallyOfFinitePresentation f]
 
-/-- **A reduced scheme over a field with dense smooth locus is geometrically reduced.** -/
+/-- *A reduced scheme over a field with dense smooth locus is geometrically reduced.* -/
 theorem geometricallyReduced_of_dense_smoothLocus [IsReduced X]
     (h : Dense (f.smoothLocus : Set X)) : GeometricallyReduced f := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -76,8 +85,9 @@ theorem geometricallyReduced_of_dense_smoothLocus [IsReduced X]
       (H'.paste_vert H)
   exact IsSchemeTheoreticallyDominant.isReduced (fst ⁻¹ᵁ f.smoothLocus).ι
 
-/-- If `X` is geometrically reduced over `k` and `Spec K ⟶ Spec k` is a universal homeomorphism
-with `K` perfect, the smooth locus of `X ⟶ Spec k` is dense. -/
+/-- If {lean}`X` is geometrically reduced over {lean}`k` and
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k` is a universal homeomorphism with
+{lean}`K` perfect, the smooth locus of $`X \longrightarrow \operatorname{Spec} k` is dense. -/
 private theorem dense_smoothLocus_of_isUniversalHomeomorphism [GeometricallyReduced f]
     {K : Type u} [Field K] [PerfectField K] (φ : CommRingCat.of k ⟶ CommRingCat.of K)
     [IsUniversalHomeomorphism (Spec.map φ)] : Dense (f.smoothLocus : Set X) := by
@@ -100,7 +110,7 @@ private theorem dense_smoothLocus_of_isUniversalHomeomorphism [GeometricallyRedu
     ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
     hsm
 
-/-- **A geometrically reduced scheme over a field has dense smooth locus.** -/
+/-- *A geometrically reduced scheme over a field has dense smooth locus.* -/
 theorem dense_smoothLocus_of_geometricallyReduced [GeometricallyReduced f] :
     Dense (f.smoothLocus : Set X) := by
   have := GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian f
@@ -112,8 +122,8 @@ theorem dense_smoothLocus_of_geometricallyReduced [GeometricallyReduced f] :
   · have : CharZero k := CharP.charP_to_charZero k
     exact f.dense_smoothLocus_of_perfectField
 
-/-- **Dense smooth locus.** A reduced scheme locally of finite presentation over a field `k` has
-dense smooth locus if and only if it is geometrically reduced over `k`. -/
+/-- *Dense smooth locus.* A reduced scheme locally of finite presentation over a field {lean}`k` has
+dense smooth locus if and only if it is geometrically reduced over {lean}`k`. -/
 theorem dense_smoothLocus_iff_geometricallyReduced [IsReduced X] :
     Dense (f.smoothLocus : Set X) ↔ GeometricallyReduced f :=
   ⟨f.geometricallyReduced_of_dense_smoothLocus, fun _ ↦ f.dense_smoothLocus_of_geometricallyReduced⟩

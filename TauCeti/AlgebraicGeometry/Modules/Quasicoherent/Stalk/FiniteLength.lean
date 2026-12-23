@@ -13,17 +13,20 @@ import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Stalk
 import TauCeti.RingTheory.Length.Localization
 import TauCeti.RingTheory.Length.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite length of stalks at maximal points of the support
 
-Let `F` be a quasi-coherent module of finite type on a locally Noetherian scheme `X`, and let `ξ`
-be a point with no proper generalization in the support `{y | F_y ≠ 0}` of `F`. Then the stalk
-`F_ξ` has finite length over the local ring `𝒪_{X,ξ}`
-(`AlgebraicGeometry.Scheme.Modules.isFiniteLength_stalk_of_forall_specializes`). On an affine
-chart `U ∋ ξ`, the stalk is the localization of the finite `Γ(X, U)`-module `Γ(F, U)` at the prime
-of `ξ`, which is minimal in its support, and a localization of a finite module over a Noetherian
-ring at a minimal prime of its support has finite length.
+Let $`F` be a quasi-coherent module of finite type on a locally Noetherian scheme $`X`, and let
+$`\xi` be a point with no proper generalization in the support $`\{y \mid F_y \neq 0\}` of $`F`.
+Then the stalk $`F_{\xi}` has finite length over the local ring $`\mathcal{O}_{X,\xi}`
+({forward}`AlgebraicGeometry.Scheme.Modules.isFiniteLength_stalk_of_forall_specializes`). On an
+affine chart $`U \ni \xi`, the stalk is the localization of the finite $`\Gamma(X, U)`-module
+$`\Gamma(F, U)` at the prime of $`\xi`, which is minimal in its support, and a localization of a
+finite module over a Noetherian ring at a minimal prime of its support has finite length.
 
 This is the finiteness that drives the length induction of coherent dévissage.
 -/
@@ -38,11 +41,11 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- On a locally Noetherian scheme, the stalk of a quasi-coherent module `F` of finite type at a
-point `ξ` has finite length over the local ring `𝒪_{X,ξ}` when no other point of the support of
-`F` specializes to `ξ`. If `F_ξ ≠ 0`, such a point is the generic point of an irreducible
-component of the support, and the stalk there is the localization of a finite module at a
-minimal prime of its support. -/
+/-- On a locally Noetherian scheme, the stalk of a quasi-coherent module {lean}`F` of finite type at
+a point {lean}`ξ` has finite length over the local ring $`\mathcal{O}_{X,\xi}` when no other point
+of the support of {lean}`F` specializes to {lean}`ξ`. If $`F_{\xi} \ne 0`, such a point is the
+generic point of an irreducible component of the support, and the stalk there is the localization of
+a finite module at a minimal prime of its support. -/
 theorem isFiniteLength_stalk_of_forall_specializes [IsLocallyNoetherian X] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] {ξ : X}
     (hξ : ∀ y, Nontrivial (F.presheaf.stalk y) → y ⤳ ξ → y = ξ) :

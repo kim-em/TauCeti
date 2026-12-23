@@ -9,34 +9,43 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.Pull
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.SymmetricAlgebra.Adjunction
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.SymmetricAlgebra.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of the graded symmetric algebra
 
-For a morphism of schemes `g : X ⟶ Y` and a quasicoherent sheaf `F` on `Y`, the pullback of the
-graded symmetric algebra of `F` is the graded symmetric algebra of the pullback of `F`:
+For a morphism of schemes $`g : X \longrightarrow Y` and a quasicoherent sheaf $`F` on $`Y`, the
+pullback of the graded symmetric algebra of $`F` is the graded symmetric algebra of the pullback of
+$`F`:
 
-`g^* (Sym F) ≅ Sym (g^* F)`
+$`g^*(\operatorname{Sym} F) \cong \operatorname{Sym}(g^* F)`
 
-as graded quasicoherent algebras on `X`. This refines the isomorphism
-`TauCeti.AlgebraicGeometry.pullbackSymmetricAlgebraIso` of the underlying (ungraded) quasicoherent
-algebras: the morphism `Sym (g^* F) ⟶ g^* (Sym F)` of graded algebras extends the pullback of
-`F ≅ Sym¹ F`, and its direct sum is the inverse of `pullbackSymmetricAlgebraIso`
-(`toQuasicoherentAlgebra_map_symmetricAlgebraPullbackToPullback`), so it is an isomorphism because
-a morphism of graded quasicoherent algebras whose direct sum is an isomorphism is one
-(`GradedQuasicoherentAlgebra.isIso_of_isIso_toQuasicoherentAlgebra_map`).
+as graded quasicoherent algebras on $`X`. This refines the isomorphism
+{name}`TauCeti.AlgebraicGeometry.pullbackSymmetricAlgebraIso` of the underlying (ungraded)
+quasicoherent algebras: the morphism
+$`\operatorname{Sym}(g^* F) \longrightarrow g^*(\operatorname{Sym} F)` of graded algebras extends
+the pullback of $`F \cong \operatorname{Sym}^1 F`, and its direct sum is the inverse of
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`pullbackSymmetricAlgebraIso`
+({forward (full := TauCeti.AlgebraicGeometry.toQuasicoherentAlgebra_map_symmetricAlgebraPullbackToPullback)}`toQuasicoherentAlgebra_map_symmetricAlgebraPullbackToPullback`),
+so it is an isomorphism because a morphism of graded quasicoherent algebras whose direct sum is an
+isomorphism is one
+({name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isIso_of_isIso_toQuasicoherentAlgebra_map)}`GradedQuasicoherentAlgebra.isIso_of_isIso_toQuasicoherentAlgebra_map`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.pullbackGradedSymmetricAlgebraIso`: the isomorphism
-  `g^* (Sym F) ≅ Sym (g^* F)` of graded quasicoherent algebras.
-* `TauCeti.AlgebraicGeometry.symmetricAlgebraPullbackToPullback_degreeOne`: in degree one, the
-  inverse `Sym (g^* F) ⟶ g^* (Sym F)` of this isomorphism is the pullback of `F ≅ Sym¹ F`; as
-  morphisms of module sheaves, this is
-  `gradedSymmetricAlgebraXOneIso_inv_comp_symmetricAlgebraPullbackToPullback`.
-* `TauCeti.AlgebraicGeometry.pullbackGradedSymmetricAlgebraIso_hom_app_pullbackSectionsLE`: on
-  sections, the isomorphism `g^* (Sym F) ≅ Sym (g^* F)` sends the pullback of the image of a
-  section `s` of `F` in `Sym¹ F` to the image of the pullback of `s` in `Sym¹ (g^* F)`.
+* {forward}`TauCeti.AlgebraicGeometry.pullbackGradedSymmetricAlgebraIso`: the isomorphism
+  $`g^*(\operatorname{Sym} F) \cong \operatorname{Sym}(g^* F)` of graded quasicoherent algebras.
+* {forward}`TauCeti.AlgebraicGeometry.symmetricAlgebraPullbackToPullback_degreeOne`: in degree one,
+  the inverse $`\operatorname{Sym}(g^* F) \longrightarrow g^*(\operatorname{Sym} F)` of this
+  isomorphism is the pullback of $`F \cong \operatorname{Sym}^1 F`; as morphisms of module sheaves,
+  this is
+  {forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraXOneIso_inv_comp_symmetricAlgebraPullbackToPullback)}`gradedSymmetricAlgebraXOneIso_inv_comp_symmetricAlgebraPullbackToPullback`.
+* {forward}`TauCeti.AlgebraicGeometry.pullbackGradedSymmetricAlgebraIso_hom_app_pullbackSectionsLE`:
+  on sections, the isomorphism $`g^*(\operatorname{Sym} F) \cong \operatorname{Sym}(g^* F)` sends
+  the pullback of the image of a section $`s` of $`F` in $`\operatorname{Sym}^1 F` to the image of
+  the pullback of $`s` in $`\operatorname{Sym}^1(g^* F)`.
 
 ## References
 
@@ -59,8 +68,8 @@ open GradedQuasicoherentAlgebra
 
 variable {X Y : Scheme.{u}} (g : X ⟶ Y) (F : QuasicoherentSheaf Y)
 
-/-- The pullback of the identification `F ≅ Sym¹ F`, as a morphism from `g^* F` to the degree-one
-component of `g^* (Sym F)`. -/
+/-- The pullback of the identification $`F \cong \operatorname{Sym}^1 F`, as a morphism from
+$`g^* F` to the degree-one component of $`g^*(\operatorname{Sym} F)`. -/
 abbrev pullbackDegreeOneSymmetricAlgebra :
     (QuasicoherentSheaf.pullback g).obj F ⟶
       degreeOne.obj
@@ -68,15 +77,18 @@ abbrev pullbackDegreeOneSymmetricAlgebra :
   (QuasicoherentSheaf.pullback g).map ((gradedSymmetricAlgebraDegreeOneIso Y).inv.app F) ≫
     (pullbackDegreeIso g 1).inv.app _
 
-/-- The morphism of graded quasicoherent algebras `Sym (g^* F) ⟶ g^* (Sym F)` extending the
-pullback of the identification `F ≅ Sym¹ F`. -/
+/-- The morphism of graded quasicoherent algebras
+$`\operatorname{Sym}(g^* F) \longrightarrow g^*(\operatorname{Sym} F)` extending the pullback of the
+identification $`F \cong \operatorname{Sym}^1 F`. -/
 def symmetricAlgebraPullbackToPullback :
     (gradedSymmetricAlgebra X).obj ((QuasicoherentSheaf.pullback g).obj F) ⟶
       (GradedQuasicoherentAlgebra.pullback g).obj ((gradedSymmetricAlgebra Y).obj F) :=
   gradedSymmetricAlgebraLift (pullbackDegreeOneSymmetricAlgebra g F)
 
-/-- On generators, the direct sum of `symmetricAlgebraPullbackToPullback`, followed by the
-comparison `⨁ₙ g^* Symⁿ F ≅ g^* (⨁ₙ Symⁿ F)`, is the pullback of the inclusion `F ⟶ Sym F`. -/
+/-- On generators, the direct sum of {name}`symmetricAlgebraPullbackToPullback`, followed by the
+comparison
+$`\bigoplus_n g^* \operatorname{Sym}^n F \cong g^*\left(\bigoplus_n \operatorname{Sym}^n F\right)`,
+is the pullback of the inclusion $`F \longrightarrow \operatorname{Sym} F`. -/
 theorem symmetricAlgebraι_comp_symmetricAlgebraPullbackToPullback :
     symmetricAlgebraι ((QuasicoherentSheaf.pullback g).obj F) ≫
         (toQuasicoherentAlgebra.map (symmetricAlgebraPullbackToPullback g F)).hom.hom.hom ≫
@@ -114,8 +126,9 @@ theorem symmetricAlgebraι_comp_symmetricAlgebraPullbackToPullback :
     rw [reassoc_of% h]
   exact key _ _ _ _ _ _ _ _ _ _ _ _ h
 
-/-- The direct sum of `symmetricAlgebraPullbackToPullback`, followed by the comparison
-`⨁ₙ g^* Symⁿ F ≅ g^* (⨁ₙ Symⁿ F)`, is the inverse of `pullbackSymmetricAlgebraIso`. -/
+/-- The direct sum of {name}`symmetricAlgebraPullbackToPullback`, followed by the comparison
+$`\bigoplus_n g^* \operatorname{Sym}^n F \cong g^*\left(\bigoplus_n \operatorname{Sym}^n F\right)`,
+is the inverse of {name}`pullbackSymmetricAlgebraIso`. -/
 theorem toQuasicoherentAlgebra_map_symmetricAlgebraPullbackToPullback :
     toQuasicoherentAlgebra.map (symmetricAlgebraPullbackToPullback g F) ≫
         (pullbackToQuasicoherentAlgebraIso g).inv.app ((gradedSymmetricAlgebra Y).obj F) =
@@ -124,7 +137,8 @@ theorem toQuasicoherentAlgebra_map_symmetricAlgebraPullbackToPullback :
   rw [symmetricAlgebraι_comp_pullbackSymmetricAlgebraIso_inv]
   exact symmetricAlgebraι_comp_symmetricAlgebraPullbackToPullback g F
 
-/-- The morphism `Sym (g^* F) ⟶ g^* (Sym F)` is an isomorphism, since its direct sum is. -/
+/-- The morphism $`\operatorname{Sym}(g^* F) \longrightarrow g^*(\operatorname{Sym} F)` is an
+isomorphism, since its direct sum is. -/
 instance isIso_symmetricAlgebraPullbackToPullback :
     IsIso (symmetricAlgebraPullbackToPullback g F) := by
   have : IsIso (toQuasicoherentAlgebra.map (symmetricAlgebraPullbackToPullback g F)) := by
@@ -138,25 +152,27 @@ instance isIso_symmetricAlgebraPullbackToPullback :
     infer_instance
   exact isIso_of_isIso_toQuasicoherentAlgebra_map _
 
-/-- **Pullback of the graded symmetric algebra.** For a morphism of schemes `g : X ⟶ Y` and a
-quasicoherent sheaf `F` on `Y`, the pullback `g^* (Sym F)` of the graded symmetric algebra of `F`
-is isomorphic, as a graded quasicoherent algebra on `X`, to the graded symmetric algebra
-`Sym (g^* F)` of the pullback of `F`. -/
+/-- *Pullback of the graded symmetric algebra.* For a morphism of schemes $`g : X \longrightarrow Y`
+and a quasicoherent sheaf {lean}`F` on {lean}`Y`, the pullback $`g^*(\operatorname{Sym} F)` of the
+graded symmetric algebra of {lean}`F` is isomorphic, as a graded quasicoherent algebra on {lean}`X`,
+to the graded symmetric algebra $`\operatorname{Sym}(g^* F)` of the pullback of {lean}`F`. -/
 def pullbackGradedSymmetricAlgebraIso :
     (GradedQuasicoherentAlgebra.pullback g).obj ((gradedSymmetricAlgebra Y).obj F) ≅
       (gradedSymmetricAlgebra X).obj ((QuasicoherentSheaf.pullback g).obj F) :=
   (asIso (symmetricAlgebraPullbackToPullback g F)).symm
 
-/-- The inverse of `pullbackGradedSymmetricAlgebraIso` is the comparison morphism
-`symmetricAlgebraPullbackToPullback : Sym (g^* F) ⟶ g^* (Sym F)`. -/
+/-- The inverse of {name}`pullbackGradedSymmetricAlgebraIso` is the comparison morphism
+{name}`symmetricAlgebraPullbackToPullback`
+$`: \operatorname{Sym}(g^* F) \longrightarrow g^*(\operatorname{Sym} F)`. -/
 @[simp]
 theorem pullbackGradedSymmetricAlgebraIso_inv :
     (pullbackGradedSymmetricAlgebraIso g F).inv = symmetricAlgebraPullbackToPullback g F :=
   (rfl)
 
-/-- In degree one, `symmetricAlgebraPullbackToPullback : Sym (g^* F) ⟶ g^* (Sym F)` (the inverse
-of `pullbackGradedSymmetricAlgebraIso`) is the pullback of the identification `F ≅ Sym¹ F`, through
-`g^* F ≅ Sym¹ (g^* F)`. -/
+/-- In degree one, {name}`symmetricAlgebraPullbackToPullback`
+$`: \operatorname{Sym}(g^* F) \longrightarrow g^*(\operatorname{Sym} F)` (the inverse of
+{name}`pullbackGradedSymmetricAlgebraIso`) is the pullback of the identification
+$`F \cong \operatorname{Sym}^1 F`, through $`g^* F \cong \operatorname{Sym}^1(g^* F)`. -/
 @[reassoc]
 theorem symmetricAlgebraPullbackToPullback_degreeOne :
     (gradedSymmetricAlgebraDegreeOneIso X).inv.app _ ≫
@@ -164,9 +180,10 @@ theorem symmetricAlgebraPullbackToPullback_degreeOne :
       pullbackDegreeOneSymmetricAlgebra g F :=
   gradedSymmetricAlgebraDegreeOneIso_inv_app_comp_degreeOne_map_lift _
 
-/-- In degree one, `symmetricAlgebraPullbackToPullback : Sym (g^* F) ⟶ g^* (Sym F)` carries the
-identification `g^* F ≅ Sym¹ (g^* F)` to the pullback of the identification `F ≅ Sym¹ F`, as
-morphisms of module sheaves. -/
+/-- In degree one, {name}`symmetricAlgebraPullbackToPullback`
+$`: \operatorname{Sym}(g^* F) \longrightarrow g^*(\operatorname{Sym} F)` carries the identification
+$`g^* F \cong \operatorname{Sym}^1(g^* F)` to the pullback of the identification
+$`F \cong \operatorname{Sym}^1 F`, as morphisms of module sheaves. -/
 @[reassoc]
 theorem gradedSymmetricAlgebraXOneIso_inv_comp_symmetricAlgebraPullbackToPullback :
     (gradedSymmetricAlgebraXOneIso ((QuasicoherentSheaf.pullback g).obj F)).inv ≫
@@ -196,8 +213,9 @@ theorem gradedSymmetricAlgebraXOneIso_inv_comp_symmetricAlgebraPullbackToPullbac
     exact h
   exact key _ _ _ _ _ _ _ _ _ _ _ _ _ h
 
-/-- In degree one, the isomorphism `g^* (Sym F) ≅ Sym (g^* F)` sends the pullback of the image of a
-section `s` of `F` in `Sym¹ F` to the image of the pullback of `s` in `Sym¹ (g^* F)`. -/
+/-- In degree one, the isomorphism $`g^*(\operatorname{Sym} F) \cong \operatorname{Sym}(g^* F)`
+sends the pullback of the image of a section {lean}`s` of {lean}`F` in $`\operatorname{Sym}^1 F` to
+the image of the pullback of {lean}`s` in $`\operatorname{Sym}^1(g^* F)`. -/
 theorem pullbackGradedSymmetricAlgebraIso_hom_app_pullbackSectionsLE {V : X.Opens}
     {U : Y.Opens} (hVU : V ≤ g ⁻¹ᵁ U) (s : Γ(F.obj, U)) :
     ((pullbackGradedSymmetricAlgebraIso g F).hom.hom.hom.hom 1).app V
@@ -225,9 +243,10 @@ theorem pullbackGradedSymmetricAlgebraIso_hom_app_pullbackSectionsLE {V : X.Open
   rw [pullbackGradedSymmetricAlgebraIso_inv] at hinv
   exact hinv
 
-/-- Taking the direct sum of `pullbackGradedSymmetricAlgebraIso` recovers the isomorphism
-`pullbackSymmetricAlgebraIso` of quasicoherent algebras, through the comparison
-`g^* (⨁ₙ Symⁿ F) ≅ ⨁ₙ g^* Symⁿ F`. -/
+/-- Taking the direct sum of {name}`pullbackGradedSymmetricAlgebraIso` recovers the isomorphism
+{name}`pullbackSymmetricAlgebraIso` of quasicoherent algebras, through the comparison
+$`g^*\left(\bigoplus_n \operatorname{Sym}^n F\right) \cong \bigoplus_n g^* \operatorname{Sym}^n F`.
+-/
 theorem pullbackToQuasicoherentAlgebraIso_hom_app_comp_map_pullbackGradedSymmetricAlgebraIso_hom :
     (pullbackToQuasicoherentAlgebraIso g).hom.app ((gradedSymmetricAlgebra Y).obj F) ≫
         toQuasicoherentAlgebra.map (pullbackGradedSymmetricAlgebraIso g F).hom =

@@ -10,25 +10,29 @@ public import TauCeti.AlgebraicGeometry.Morphisms.StandardSyntomic
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Syntomic morphisms of fixed relative dimension
 
-A syntomic morphism of relative dimension `n` is locally on affine charts standard syntomic
-of relative dimension `n`. These morphisms are flat and locally finitely presented, are local
+A syntomic morphism of relative dimension $`n` is locally on affine charts standard syntomic
+of relative dimension $`n`. These morphisms are flat and locally finitely presented, are local
 on both source and target, and are stable under arbitrary base change. Relative dimensions
-add under composition, and syntomic morphisms of relative dimension `n` have relative
-dimension at most `n`. The affine criterion connects the scheme property to the existing
+add under composition, and syntomic morphisms of relative dimension $`n` have relative
+dimension at most $`n`. The affine criterion connects the scheme property to the existing
 algebraic complete-intersection presentations.
 
-The consequences `SyntomicOfRelativeDimension.flat n f` and
-`SyntomicOfRelativeDimension.locallyOfFinitePresentation n f` take the dimension explicitly,
-since it is absent from their conclusions. For downstream typeclass-based APIs, install them
-locally with `have := SyntomicOfRelativeDimension.flat n f` and
-`have := SyntomicOfRelativeDimension.locallyOfFinitePresentation n f`.
+The consequences {forward}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.flat` and
+{forward}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.locallyOfFinitePresentation`
+take the dimension $`n` explicitly, before the morphism $`f`, since it is absent from their
+conclusions. For downstream typeclass-based APIs, install them
+locally with {tactic}`have := SyntomicOfRelativeDimension.flat n f` and
+{tactic}`have := SyntomicOfRelativeDimension.locallyOfFinitePresentation n f`.
 
-This construction follows the local-chart API of Mathlib's `SmoothOfRelativeDimension` in
-`Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean`, by Christian Merten. The mathematical
-reference is the Stacks Project, *Syntomic morphisms*. Syntomic relative curves provide the
+This construction follows the local-chart API of Mathlib's
+{name (full := AlgebraicGeometry.SmoothOfRelativeDimension)}`SmoothOfRelativeDimension` in
+{module}`Mathlib.AlgebraicGeometry.Morphisms.Smooth`, by Christian Merten. The mathematical
+reference is the Stacks Project, _Syntomic morphisms_. Syntomic relative curves provide the
 complete-intersection input to the singular-locus criterion for nodal families.
 -/
 
@@ -40,9 +44,9 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- A scheme morphism is syntomic of relative dimension `n` if each source point has affine
+/-- A scheme morphism is syntomic of relative dimension {lean}`n` if each source point has affine
 source and target neighborhoods on which the induced ring map is standard syntomic of
-relative dimension `n`. -/
+relative dimension {lean}`n`. -/
 @[mk_iff]
 class SyntomicOfRelativeDimension (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
   exists_isStandardSyntomicOfRelativeDimension (x : X) :
@@ -115,8 +119,8 @@ instance (priority := 900) [IsOpenImmersion f] : SyntomicOfRelativeDimension 0 f
     RingHom.locally_of (isStandardSyntomicOfRelativeDimension_respectsIso 0) _
       (IsStandardSyntomicOfRelativeDimension.id R)
 
-/-- If `f` is syntomic of relative dimension `n` and `g` is syntomic of relative dimension `m`,
-then `f ≫ g` is syntomic of relative dimension `n + m`. -/
+/-- If {lean}`f` is syntomic of relative dimension {lean}`n` and {lean}`g` is syntomic of relative
+dimension {lean}`m`, then $`f \gg g` is syntomic of relative dimension $`n + m`. -/
 instance syntomicOfRelativeDimension_comp {m : ℕ} {Z : Scheme.{u}} (g : Y ⟶ Z)
     [hf : SyntomicOfRelativeDimension n f] [hg : SyntomicOfRelativeDimension m g] :
     SyntomicOfRelativeDimension (n + m) (f ≫ g) where
@@ -198,7 +202,8 @@ instance {S : Scheme.{u}} (g : X ⟶ S) (h : Y ⟶ S) [SyntomicOfRelativeDimensi
     (@SyntomicOfRelativeDimension n) h
   MorphismProperty.pullback_snd (P := @SyntomicOfRelativeDimension n) g h inferInstance
 
-/-- A syntomic morphism of relative dimension `n` has all fibres of dimension at most `n`. -/
+/-- A syntomic morphism of relative dimension {lean}`n` has all fibres of dimension at most
+{lean}`n`. -/
 instance (priority := low) SyntomicOfRelativeDimension.relativeDimensionLE
     [SyntomicOfRelativeDimension n f] :
     RelativeDimensionLE n f := by

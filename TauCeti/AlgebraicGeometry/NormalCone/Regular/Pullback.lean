@@ -7,35 +7,43 @@ module
 
 public import TauCeti.AlgebraicGeometry.NormalCone.Pullback
 public import TauCeti.AlgebraicGeometry.NormalCone.Regular.NormalBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal cone of a base change inside the pulled-back normal bundle
 
-Let `i : X ⟶ Y` be a closed regular immersion of codimension `d`, with conormal sheaf `I/I²`, let
-`f : Y' ⟶ Y` be any morphism, and let `i' : X' ⟶ Y'` be the base change of `i` along `f`, with
-projection `g : X' ⟶ X`. The normal cone of `i` is the normal bundle `N = 𝕍((I/I²)^∨)`
-(`IsRegularImmersion.normalConeOverIsoTotalSpaceScheme`), and the normal cone of `i'` embeds in
-the base change of the normal cone of `i` (`Scheme.Hom.normalConeToPullback`). Since the total
-space of a vector bundle commutes with base change (`totalSpaceSchemeBaseChangeIso`), this gives
-the closed immersion
+Let $`i : X \longrightarrow Y` be a closed regular immersion of codimension $`d`, with conormal
+sheaf $`I/I^2`, let $`f : Y' \longrightarrow Y` be any morphism, and let
+$`i' : X' \longrightarrow Y'` be the base change of $`i` along $`f`, with projection
+$`g : X' \longrightarrow X`. The normal cone of $`i` is the normal bundle
+$`N = \mathbb{V}((I/I^2)^\vee)`
+({name (full := AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.normalConeOverIsoTotalSpaceScheme)}`IsRegularImmersion.normalConeOverIsoTotalSpaceScheme`),
+and the normal cone of $`i'` embeds in the base change of the normal cone of $`i`
+({name (full := AlgebraicGeometry.Scheme.Hom.normalConeToPullback)}`Scheme.Hom.normalConeToPullback`).
+Since the total space of a vector bundle commutes with base change
+({name (full := TauCeti.AlgebraicGeometry.totalSpaceSchemeBaseChangeIso)}`totalSpaceSchemeBaseChangeIso`),
+this gives the closed immersion
 
-`C_{X'} Y' ⟶ 𝕍(g^* (I/I²)^∨) = g^* N`
+$`C_{X'} Y' \longrightarrow \mathbb{V}(g^* (I/I^2)^\vee) = g^* N`
 
-over `X'`: the normal cone of the base change is a closed cone in the pulled-back normal bundle
-(Fulton, *Intersection Theory*, §6.1). This is the embedding along which the refined Gysin map
-of `i` specialises a class on `Y'`; no hypothesis on `f` is needed.
+over $`X'`: the normal cone of the base change is a closed cone in the pulled-back normal bundle
+(Fulton, _Intersection Theory_, §6.1). This is the embedding along which the refined Gysin map
+of $`i` specialises a class on $`Y'`; no hypothesis on $`f` is needed.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.normalConeToPullbackNormalBundle hi h`: for a
-  closed regular immersion `i` and a pullback square `h`, the morphism
-  `C_{X'} Y' ⟶ 𝕍(g^* (I/I²)^∨)`, a closed immersion
-  (`isClosedImmersion_normalConeToPullbackNormalBundle`) over `X'`
-  (`normalConeToPullbackNormalBundle_hom`).
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.normalConeToPullbackNormalBundle` $`hi`
+  $`h`: for a closed regular immersion $`i` and a pullback square $`h`, the morphism
+  $`C_{X'} Y' \longrightarrow \mathbb{V}(g^* (I/I^2)^\vee)`, a closed immersion
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.isClosedImmersion_normalConeToPullbackNormalBundle)}`isClosedImmersion_normalConeToPullbackNormalBundle`)
+  over $`X'`
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.normalConeToPullbackNormalBundle_hom)}`normalConeToPullbackNormalBundle_hom`).
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed., §6.1.
+* W. Fulton, _Intersection Theory_, 2nd ed., §6.1.
 -/
 
 public section
@@ -53,10 +61,11 @@ noncomputable section
 variable {X Y X' Y' : Scheme.{u}} {i : X ⟶ Y} {i' : X' ⟶ Y'} {g : X' ⟶ X} {f : Y' ⟶ Y}
   [IsClosedImmersion i] [IsClosedImmersion i'] {d : ℕ}
 
-/-- For a closed regular immersion `i`, the base change `X' ×_X C_X Y` of its normal cone along
-`g : X' ⟶ X` is the total space of the pulled-back dual conormal sheaf `g^* (I/I²)^∨`, as affine
-schemes over `X'`: the base change of `normalConeOverIsoTotalSpaceScheme`, followed by the
-compatibility of total spaces with base change. -/
+/-- For a closed regular immersion {lean}`i`, the base change $`X' \times_X C_X Y` of its normal
+cone along $`g : X' \longrightarrow X` is the total space of the pulled-back dual conormal sheaf
+$`g^* (I/I^2)^\vee`, as affine schemes over {lean}`X'`: the base change of
+{name}`normalConeOverIsoTotalSpaceScheme`, followed by the compatibility of total spaces with base
+change. -/
 def pullbackNormalConeOverIsoTotalSpaceScheme (hi : i.IsRegularImmersion d) (g : X' ⟶ X) :
     (baseChangeAffineSchemeOver g).obj i.normalConeOver ≅
       (totalSpaceScheme X').obj ((FiniteLocallyFreeSheaf.pullback g).obj hi.normalBundle.obj) :=
@@ -64,8 +73,8 @@ def pullbackNormalConeOverIsoTotalSpaceScheme (hi : i.IsRegularImmersion d) (g :
     ((totalSpaceSchemeBaseChangeIso g).app hi.normalBundle.obj).symm
 
 /-- The identification of the base-changed normal cone with the pulled-back normal bundle is the
-base change of `normalConeOverIsoTotalSpaceScheme`, followed by the inverse of
-`totalSpaceSchemeBaseChangeIso`. -/
+base change of {name}`normalConeOverIsoTotalSpaceScheme`, followed by the inverse of
+{name}`totalSpaceSchemeBaseChangeIso`. -/
 theorem pullbackNormalConeOverIsoTotalSpaceScheme_def (hi : i.IsRegularImmersion d)
     (g : X' ⟶ X) :
     hi.pullbackNormalConeOverIsoTotalSpaceScheme g =
@@ -74,9 +83,9 @@ theorem pullbackNormalConeOverIsoTotalSpaceScheme_def (hi : i.IsRegularImmersion
   (rfl)
 
 /-- The identification of the base-changed normal cone with the pulled-back normal bundle is
-compatible with the projections to `C_X Y` and to `𝕍((I/I²)^∨)`: followed by the projection
-`totalSpacePullbackFst`, it is the first projection of `X' ×_X C_X Y` followed by
-`normalConeOverIsoTotalSpaceScheme`. -/
+compatible with the projections to $`C_X Y` and to $`\mathbb{V}((I/I^2)^\vee)`: followed by the
+projection {name}`totalSpacePullbackFst`, it is the first projection of $`X' \times_X C_X Y`
+followed by {name}`normalConeOverIsoTotalSpaceScheme`. -/
 @[reassoc]
 theorem pullbackNormalConeOverIsoTotalSpaceScheme_hom_left_totalSpacePullbackFst
     (hi : i.IsRegularImmersion d) (g : X' ⟶ X) :
@@ -91,21 +100,23 @@ theorem pullbackNormalConeOverIsoTotalSpaceScheme_hom_left_totalSpacePullbackFst
     ((congrArg _ (totalSpaceSchemeBaseChangeIso_inv_app_left_totalSpacePullbackFst g _)).trans
       (baseChangeAffineSchemeOver_map_left_fst g _))
 
-/-- **The normal cone of a base change lies in the pulled-back normal bundle.** For a closed
-regular immersion `i : X ⟶ Y` and a pullback square `h` exhibiting the closed immersion
-`i' : X' ⟶ Y'` as the base change of `i` along `f : Y' ⟶ Y`, with projection `g : X' ⟶ X`, the
-morphism `C_{X'} Y' ⟶ 𝕍(g^* (I/I²)^∨)` from the normal cone of `i'` to the pullback of the normal
-bundle of `i`: the closed immersion `C_{X'} Y' ⟶ X' ×_X C_X Y` (`normalConeToPullback`) followed
-by `pullbackNormalConeOverIsoTotalSpaceScheme`. It is a closed immersion
-(`isClosedImmersion_normalConeToPullbackNormalBundle`) over `X'`
-(`normalConeToPullbackNormalBundle_hom`). -/
+/-- *The normal cone of a base change lies in the pulled-back normal bundle.* For a closed regular
+immersion $`i : X \longrightarrow Y` and a pullback square {lean}`h` exhibiting the closed immersion
+$`i' : X' \longrightarrow Y'` as the base change of {lean}`i` along $`f : Y' \longrightarrow Y`,
+with projection $`g : X' \longrightarrow X`, the morphism
+$`C_{X'} Y' \longrightarrow \mathbb{V}(g^* (I/I^2)^\vee)` from the normal cone of {lean}`i'` to the
+pullback of the normal bundle of {lean}`i`: the closed immersion
+$`C_{X'} Y' \longrightarrow X' \times_X C_X Y` ({name}`normalConeToPullback`) followed by
+{name}`pullbackNormalConeOverIsoTotalSpaceScheme`. It is a closed immersion
+({forward}`isClosedImmersion_normalConeToPullbackNormalBundle`) over {lean}`X'`
+({forward}`normalConeToPullbackNormalBundle_hom`). -/
 def normalConeToPullbackNormalBundle (hi : i.IsRegularImmersion d) (h : IsPullback i' g f i) :
     i'.normalCone ⟶ ((totalSpaceScheme X').obj
       ((FiniteLocallyFreeSheaf.pullback g).obj hi.normalBundle.obj)).left :=
   normalConeToPullback h ≫ (hi.pullbackNormalConeOverIsoTotalSpaceScheme g).hom.left
 
 /-- The morphism from the normal cone of the base change to the pulled-back normal bundle is
-`normalConeToPullback` followed by `pullbackNormalConeOverIsoTotalSpaceScheme`. -/
+{name}`normalConeToPullback` followed by {name}`pullbackNormalConeOverIsoTotalSpaceScheme`. -/
 theorem normalConeToPullbackNormalBundle_def (hi : i.IsRegularImmersion d)
     (h : IsPullback i' g f i) :
     hi.normalConeToPullbackNormalBundle h =
@@ -113,7 +124,7 @@ theorem normalConeToPullbackNormalBundle_def (hi : i.IsRegularImmersion d)
   (rfl)
 
 /-- The morphism from the normal cone of the base change to the pulled-back normal bundle lies
-over `X'`. -/
+over {lean}`X'`. -/
 @[reassoc (attr := simp)]
 theorem normalConeToPullbackNormalBundle_hom (hi : i.IsRegularImmersion d)
     (h : IsPullback i' g f i) :
@@ -128,9 +139,10 @@ theorem normalConeToPullbackNormalBundle_hom (hi : i.IsRegularImmersion d)
   -- after unfolding, so the goal is not type-correct at implicit transparency.
   exact (Category.assoc _ _ _).trans ((congrArg _ hw).trans (normalConeToPullback_snd h))
 
-/-- The morphism from the normal cone of the base change to the pulled-back normal bundle,
-followed by the projection `totalSpacePullbackFst` to `𝕍((I/I²)^∨)`, is `normalConeToPullback`
-followed by the projection to `C_X Y` and by `normalConeOverIsoTotalSpaceScheme`. -/
+/-- The morphism from the normal cone of the base change to the pulled-back normal bundle, followed
+by the projection {name}`totalSpacePullbackFst` to $`\mathbb{V}((I/I^2)^\vee)`, is
+{name}`normalConeToPullback` followed by the projection to $`C_X Y` and by
+{name}`normalConeOverIsoTotalSpaceScheme`. -/
 @[reassoc]
 theorem normalConeToPullbackNormalBundle_totalSpacePullbackFst (hi : i.IsRegularImmersion d)
     (h : IsPullback i' g f i) :
@@ -143,9 +155,10 @@ theorem normalConeToPullbackNormalBundle_totalSpacePullbackFst (hi : i.IsRegular
   exact (Category.assoc _ _ _).trans
     (congrArg _ (hi.pullbackNormalConeOverIsoTotalSpaceScheme_hom_left_totalSpacePullbackFst g))
 
-/-- **The normal cone of a base change is a closed cone in the pulled-back normal bundle**
-(Fulton, *Intersection Theory*, §6.1): for a closed regular immersion `i` and a pullback square of
-closed immersions, `C_{X'} Y' ⟶ 𝕍(g^* (I/I²)^∨)` is a closed immersion. -/
+/-- *The normal cone of a base change is a closed cone in the pulled-back normal bundle* (Fulton,
+_Intersection Theory_, §6.1): for a closed regular immersion {lean}`i` and a pullback square of
+closed immersions, $`C_{X'} Y' \longrightarrow \mathbb{V}(g^* (I/I^2)^\vee)` is a closed immersion.
+-/
 instance isClosedImmersion_normalConeToPullbackNormalBundle (hi : i.IsRegularImmersion d)
     (h : IsPullback i' g f i) :
     IsClosedImmersion (hi.normalConeToPullbackNormalBundle h) := by

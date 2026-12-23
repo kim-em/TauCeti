@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Zariski.FrameTorsor
 import TauCeti.AlgebraicGeometry.Sites.Big.Sheafify
 
+set_option doc.verso true
+
 /-!
 # Zariski descent of line bundles
 

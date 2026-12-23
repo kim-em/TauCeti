@@ -7,25 +7,28 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified morphisms
 
-A morphism of schemes is unramified when it is locally of finite type and formally
-unramified. This packages the two conditions as a morphism property, so geometric
-constructions such as the singular subscheme of a nodal family can state the usual
-unramifiedness condition directly. Since the diagonal of an unramified morphism is an open
-immersion, open immersions cancel against unramified morphisms on the right
-(`TauCeti.AlgebraicGeometry.Unramified.isOpenImmersion_hasOfPostcompProperty`). In particular, in
-a pullback square along an unramified morphism, the lift of an open immersion is an open immersion
-(`TauCeti.AlgebraicGeometry.isOpenImmersion_lift_of_isPullback`). Both conditions satisfy fpqc
-descent, hence so does unramifiedness
-(`TauCeti.AlgebraicGeometry.Unramified.descendsAlong_surjective_inf_flat_inf_quasicompact`).
+A morphism of schemes is unramified when it is locally of finite type and formally unramified. This
+packages the two conditions as a morphism property, so geometric constructions such as the singular
+subscheme of a nodal family can state the usual unramifiedness condition directly. Since the
+diagonal of an unramified morphism is an open immersion, open immersions cancel against unramified
+morphisms on the right
+({forward}`TauCeti.AlgebraicGeometry.Unramified.isOpenImmersion_hasOfPostcompProperty`). In
+particular, in a pullback square along an unramified morphism, the lift of an open immersion is an
+open immersion ({forward}`TauCeti.AlgebraicGeometry.isOpenImmersion_lift_of_isPullback`). Both
+conditions satisfy fpqc descent, hence so does unramifiedness
+({forward}`TauCeti.AlgebraicGeometry.Unramified.descendsAlong_surjective_inf_flat_inf_quasicompact`).
 
 ## Main definition
 
-* `TauCeti.AlgebraicGeometry.Unramified f`: `f` is locally of finite type and formally
-  unramified.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Unramified f`: $`f` is locally of finite type and
+  formally unramified.
 -/
 
 public section
@@ -106,7 +109,7 @@ instance (priority := 900) of_mono (f : X ⟶ Y) [Mono f] [LocallyOfFiniteType f
 instance (priority := 900) {X Y : Scheme} (f : X ⟶ Y) [Etale f] : Unramified f := by
   exact ⟨⟩
 
-/-- If `f ≫ g` is an open immersion and `g` is unramified, then `f` is an open immersion, since
+/-- If $`f \gg g` is an open immersion and $`g` is unramified, then $`f` is an open immersion, since
 the diagonal of an unramified morphism is an open immersion. In particular, a section of an
 unramified morphism is an open immersion. -/
 instance isOpenImmersion_hasOfPostcompProperty :
@@ -122,7 +125,7 @@ instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [Unramified f] :
   delta Scheme.Hom.resLE
   infer_instance
 
-/-- **Unramified morphisms satisfy fpqc descent**, since both being locally of finite type and
+/-- *Unramified morphisms satisfy fpqc descent*, since both being locally of finite type and
 being formally unramified do. -/
 instance descendsAlong_surjective_inf_flat_inf_quasicompact :
     MorphismProperty.DescendsAlong @Unramified.{u} (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
@@ -131,9 +134,10 @@ instance descendsAlong_surjective_inf_flat_inf_quasicompact :
 
 end Unramified
 
-/-- In a pullback square along an unramified morphism `f : Y ⟶ S`, the lift of an open immersion
-`ι : W ⟶ Z` together with a compatible `j : W ⟶ Y` is an open immersion: it is a section over `W`
-of the projection `p : Z' ⟶ Z`, which is unramified as a base change of `f`. -/
+/-- In a pullback square along an unramified morphism $`f : Y \longrightarrow S`, the lift of an
+open immersion $`\iota : W \longrightarrow Z` together with a compatible $`j : W \longrightarrow Y`
+is an open immersion: it is a section over {lean}`W` of the projection $`p : Z' \longrightarrow Z`,
+which is unramified as a base change of {lean}`f`. -/
 theorem isOpenImmersion_lift_of_isPullback {Z S Z' W : Scheme.{u}} {g : Z ⟶ S} {f : Y ⟶ S}
     [Unramified f] {p : Z' ⟶ Z} {g' : Z' ⟶ Y} (H : IsPullback p g' g f) {ι : W ⟶ Z}
     [IsOpenImmersion ι] {j : W ⟶ Y} (hcomm : ι ≫ g = j ≫ f) :

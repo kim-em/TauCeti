@@ -7,28 +7,32 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction maps of pushforwards of module sheaves
 
-For open immersions `i : W ⟶ U` and `j : U ⟶ X` with composite `k`, this file constructs the
-restriction map `j_* M ⟶ k_* (M|_W)` of module sheaves on `X`
-(`AlgebraicGeometry.Scheme.Modules.pushforwardRestriction`), which on sections restricts sections
-of `M` from `j⁻¹ T` to the image of `k⁻¹ T`.
+For open immersions $`i : W \longrightarrow U` and $`j : U \longrightarrow X` with composite $`k`,
+this file constructs the restriction map $`j_* M \longrightarrow k_* (M|_W)` of module sheaves on
+$`X` ({forward}`AlgebraicGeometry.Scheme.Modules.pushforwardRestriction`), which on sections
+restricts sections of $`M` from $`j^{-1} T` to the image of $`k^{-1} T`.
 
-* `Scheme.Modules.restrictFunctorComp_inv_app_comp_restrictFunctor_map_pushforwardRestriction_app`:
-  restricted to `W`, the restriction map followed by the counit of `k` is the restriction of the
-  counit of `j`.
-* `Scheme.Modules.isIso_restrictFunctor_map_pushforwardRestriction_app`: for
-  opens `W ≤ V` and `U` of `X` with `U ⊓ V ≤ W`, the restriction map
-  `(V.ι)_* M ⟶ (W.ι)_* (M|_W)` becomes an isomorphism after restriction to `U`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.restrictFunctorComp_inv_app_comp_restrictFunctor_map_pushforwardRestriction_app)}`Scheme.Modules.restrictFunctorComp_inv_app_comp_restrictFunctor_map_pushforwardRestriction_app`:
+  restricted to $`W`, the restriction map followed by the counit of $`k` is the restriction of the
+  counit of $`j`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_pushforwardRestriction_app)}`Scheme.Modules.isIso_restrictFunctor_map_pushforwardRestriction_app`:
+  for opens $`W \le V` and $`U` of $`X` with $`U \sqcap V \le W`, the restriction map
+  $`(\iota_V)_* M \longrightarrow (\iota_W)_* (M|_W)` (with $`\iota_V`, $`\iota_W` the inclusions of
+  the opens) becomes an isomorphism after restriction to $`U`.
 
 These are the termwise inputs of the restriction maps of total direct images in
-`TauCeti.AlgebraicGeometry.Modules.Derived.OpenImmersion`.
+{module -checked}`TauCeti.AlgebraicGeometry.Modules.Derived.OpenImmersion`.
 
-The presheaf of endofunctors `V ↦ (V.ι)_* (M|_V)` assigns restriction followed by
-direct image to each open. Evaluating it at a module supplies the coefficients of the
-sheaf-valued Čech complex.
+The presheaf of endofunctors $`V \mapsto (\iota_V)_* (M|_V)` (with $`\iota_V` the inclusion of $`V`)
+assigns restriction followed by direct image to each open. Evaluating it at a module supplies the
+coefficients of the sheaf-valued Čech complex.
 -/
 
 public section
@@ -56,11 +60,12 @@ section Restriction
 variable {W U X : Scheme.{u}} (i : W ⟶ U) (j : U ⟶ X) (k : W ⟶ X) (w : i ≫ j = k)
   [IsOpenImmersion i]
 
-/-- For open immersions `i : W ⟶ U` and `j : U ⟶ X` with composite `k`, the restriction map
-`j_* M ⟶ k_* (M|_W)` of module sheaves on `X`: the pushforward along `j` of the unit
-`M ⟶ i_* (M|_W)` of the adjunction between restriction and pushforward along `i`, followed by
-the identification `j_* i_* = k_*`. On sections over an open `T` of `X` it restricts sections of
-`M` over `j⁻¹ T` to the image under `i` of `k⁻¹ T`. -/
+/-- For open immersions $`i : W \longrightarrow U` and $`j : U \longrightarrow X` with composite
+{lean}`k`, the restriction map $`j_* M \longrightarrow k_* (M|_W)` of module sheaves on {lean}`X`:
+the pushforward along {lean}`j` of the unit $`M \longrightarrow i_* (M|_W)` of the adjunction
+between restriction and pushforward along {lean}`i`, followed by the identification
+$`j_* i_* = k_*`. On sections over an open $`T` of {lean}`X` it restricts sections of $`M` over
+$`j^{-1} T` to the image under {lean}`i` of $`k^{-1} T`. -/
 def pushforwardRestriction : pushforward j ⟶ restrictFunctor i ⋙ pushforward k :=
   whiskerRight (restrictAdjunction i).unit (pushforward j) ≫
     whiskerLeft (restrictFunctor i) ((pushforwardComp i j).hom ≫ (pushforwardCongr w).hom)
@@ -79,9 +84,10 @@ lemma pushforwardRestriction_app_app (M : U.Modules) (T : X.Opens) :
   erw [← Functor.map_comp]
   exact congrArg M.presheaf.map (Subsingleton.elim _ _)
 
-/-- Restricted to `W` along `k`, the restriction map `j_* M ⟶ k_* (M|_W)` followed by the counit of
-`k` is the restriction to `W` of the counit `(j_* M)|_U ⟶ M` of `j`, up to the comparison
-`((j_* M)|_U)|_W ≅ (j_* M)|_W`. -/
+/-- Restricted to {lean}`W` along {lean}`k`, the restriction map $`j_* M \longrightarrow k_* (M|_W)`
+followed by the counit of {lean}`k` is the restriction to {lean}`W` of the counit
+$`(j_* M)|_U \longrightarrow M` of {lean}`j`, up to the comparison
+$`((j_* M)|_U)|_W \cong (j_* M)|_W`. -/
 lemma restrictFunctorComp_inv_app_comp_restrictFunctor_map_pushforwardRestriction_app
     [IsOpenImmersion j] [IsOpenImmersion k] (M : U.Modules) :
     ((restrictFunctorComp i j).inv.app _ ≫ (restrictFunctorCongr w).hom.app _) ≫
@@ -144,9 +150,10 @@ theorem restrictAdjunction_homEquiv_symm_comp_pushforward_map
       i j k w M)]
   simp only [y', Adjunction.homEquiv_counit]
 
-/-- For opens `W ≤ V` and `U` of `X` with `U ⊓ V ≤ W`, the restriction map
-`(V.ι)_* M ⟶ (W.ι)_* (M|_W)` becomes an isomorphism after restriction to `U`: over an open
-contained in `U`, both sides are the sections of `M` over its intersection with `V`. -/
+/-- For opens $`W \le V` and {lean}`U` of {lean}`X` with $`U \sqcap V \le W`, the restriction map
+$`(\iota_V)_* M \longrightarrow (\iota_W)_* (M|_W)` (with $`\iota_V`, $`\iota_W` the inclusions of
+the opens) becomes an isomorphism after restriction to {lean}`U`: over an open contained in
+{lean}`U`, both sides are the sections of {lean}`M` over its intersection with {lean}`V`. -/
 lemma isIso_restrictFunctor_map_pushforwardRestriction_app {X : Scheme.{u}} {U V W : X.Opens}
     (hWV : W ≤ V) (hUVW : U ⊓ V ≤ W) (M : V.toScheme.Modules) :
     IsIso ((restrictFunctor U.ι).map

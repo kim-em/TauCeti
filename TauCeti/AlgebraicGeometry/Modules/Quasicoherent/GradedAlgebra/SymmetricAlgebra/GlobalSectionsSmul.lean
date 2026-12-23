@@ -7,22 +7,27 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Functoriality
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.SymmetricAlgebra.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling the extension of a module map to the symmetric algebra
 
-For a quasicoherent sheaf `F` on a scheme `X`, a scheme `q : T ⟶ X`, a module map
-`φ : F ⟶ q_* 𝒪_T` and a global function `c` on `T`, the algebra map `Sym F ⟶ q_* 𝒪_T`
-extending `c · φ` is, on the summand `Symⁿ F`, the algebra map extending `φ` followed by
-multiplication by `cⁿ` (`ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul`).
+For a quasicoherent sheaf $`F` on a scheme $`X`, a scheme $`q : T \longrightarrow X`, a module map
+$`\varphi : F \longrightarrow q_* \mathcal{O}_T` and a global function $`c` on $`T`, the algebra map
+$`\operatorname{Sym} F \longrightarrow q_* \mathcal{O}_T` extending $`c \cdot \varphi` is, on the
+summand $`\operatorname{Sym}^n F`, the algebra map extending $`\varphi` followed by multiplication
+by $`c^n`
+({forward (full := TauCeti.AlgebraicGeometry.ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul)}`ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul`).
 
 This is the algebraic input for the scalar multiplication and the zero section of the linear
-scheme `Spec_X (Sym F)` on homogeneous regular functions.
+scheme $`\operatorname{Spec}_X(\operatorname{Sym} F)` on homogeneous regular functions.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul`: scaling a
-  module map by `c` scales the extended algebra map by `cⁿ` in degree `n`.
+* {forward}`TauCeti.AlgebraicGeometry.ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul`: scaling
+  a module map by $`c` scales the extended algebra map by $`c^n` in degree $`n`.
 
 ## References
 
@@ -41,10 +46,12 @@ universe u
 
 variable {X : Scheme.{u}} {F : QuasicoherentSheaf X}
 
-/-- **Scaling a module map scales the symmetric algebra by powers.** For a scheme `q : T ⟶ X`, a
-module map `φ : F ⟶ q_* 𝒪_T` and a global function `c` on `T`, the algebra map
-`Sym F ⟶ q_* 𝒪_T` extending `φ` followed by multiplication by `c` is, on the summand `Symⁿ F`,
-the algebra map extending `φ` followed by multiplication by `cⁿ`. -/
+/-- *Scaling a module map scales the symmetric algebra by powers.* For a scheme
+$`q : T \longrightarrow X`, a module map $`\varphi : F \longrightarrow q_* \mathcal{O}_T` and a
+global function {lean}`c` on {lean}`T`, the algebra map
+$`\operatorname{Sym} F \longrightarrow q_* \mathcal{O}_T` extending {lean}`φ` followed by
+multiplication by {lean}`c` is, on the summand $`\operatorname{Sym}^n F`, the algebra map extending
+{lean}`φ` followed by multiplication by $`c^n`. -/
 theorem ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul {T : Scheme.{u}} (q : T ⟶ X)
     (φ : F.obj ⟶ (Scheme.Modules.pushforward q).obj (𝟙_ T.Modules)) (c : Γ(T, ⊤)) (n : ℕ) :
     ιTotal ((gradedSymmetricAlgebra X).obj F) n ≫

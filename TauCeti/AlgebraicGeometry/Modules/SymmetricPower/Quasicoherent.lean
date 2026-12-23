@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Restriction
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Restriction
 
+set_option doc.verso true
+
 /-!
 # Quasicoherence of symmetric powers
 
@@ -64,10 +66,10 @@ namespace QuasicoherentSheaf
 variable (X : Scheme.{u})
 
 variable {X} in
-/-- The symmetric powers of the underlying module sheaf of a quasicoherent sheaf are
-quasicoherent. This restates `Scheme.Modules.isQuasicoherent_symmetricPower` for the underlying
-object of a quasicoherent sheaf, whose type `SheafOfModules X.ringCatSheaf` instance search does
-not identify with `X.Modules`. -/
+/-- The symmetric powers of the underlying module sheaf of a quasicoherent sheaf are quasicoherent.
+This restates {name}`Scheme.Modules.isQuasicoherent_symmetricPower` for the underlying object of a
+quasicoherent sheaf, whose type {lean}`SheafOfModules X.ringCatSheaf` instance search does not
+identify with {lean}`X.Modules`. -/
 instance isQuasicoherent_symmetricPower_obj (n : ℕ) (M : QuasicoherentSheaf X) :
     ((SheafOfModules.symmetricPower X.sheaf n).obj M.obj).IsQuasicoherent :=
   Scheme.Modules.isQuasicoherent_symmetricPower n M.obj

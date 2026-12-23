@@ -19,18 +19,23 @@ import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Dual
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Stalk
 import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 import TauCeti.CategoryTheory.Monoidal.Closed.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence, stalks, and depth of internal Hom on locally Noetherian schemes
 
-On a locally Noetherian scheme `X`, the internal Hom `𝓗om(M, N)` between coherent `𝒪_X`-modules
-is finitely presented (`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_ihom`). For any
-finitely presented `M`, the stalk of the dual `𝓗om(M, 𝒪_X)` at `x` is canonically linearly
-equivalent to `Module.Dual 𝒪_{X,x} M_x` (`AlgebraicGeometry.Scheme.Modules.dualStalkLinearEquiv`).
+On a locally Noetherian scheme $`X`, the internal Hom $`\mathcal{H}om(M, N)` between coherent
+$`\mathcal{O}_X`-modules is finitely presented
+({forward}`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_ihom`). For any finitely presented
+$`M`, the stalk of the dual $`\mathcal{H}om(M, \mathcal{O}_X)` at $`x` is canonically linearly
+equivalent to $`\operatorname{Dual}_{\mathcal{O}_{X,x}}(M_x)`
+({forward}`AlgebraicGeometry.Scheme.Modules.dualStalkLinearEquiv`).
 
-Consequently, a depth bound `n ≤ 2` on `N_x` (or on `𝒪_{X,x}` for the dual) passes to
-`𝓗om(M, N)_x` (`AlgebraicGeometry.Scheme.Modules.le_stalkDepth_ihom` and
-`AlgebraicGeometry.Scheme.Modules.le_stalkDepth_dual`; Stacks, Lemma 15.24.10 (0AV5)).
+Consequently, a depth bound $`n \le 2` on $`N_x` (or on $`\mathcal{O}_{X,x}` for the dual) passes to
+$`\mathcal{H}om(M, N)_x` ({forward}`AlgebraicGeometry.Scheme.Modules.le_stalkDepth_ihom` and
+{forward}`AlgebraicGeometry.Scheme.Modules.le_stalkDepth_dual`; Stacks, Lemma 15.24.10 (0AV5)).
 
 ## References
 
@@ -86,8 +91,8 @@ private theorem isFinitePresentation_ihom_of_presentation [IsLocallyNoetherian X
   exact (SheafOfModules.isFinitePresentation X.ringCatSheaf).prop_of_iso e.symm
     (isFinitePresentation_kernel g)
 
-/-- On a locally Noetherian scheme, internal Hom between coherent `𝒪_X`-modules is finitely
-presented. -/
+/-- On a locally Noetherian scheme, internal Hom between coherent $`\mathcal{O}_X`-modules is
+finitely presented. -/
 instance isFinitePresentation_ihom [IsLocallyNoetherian X] (M N : X.Modules)
     [M.IsQuasicoherent] [M.IsFiniteType] [N.IsQuasicoherent] [N.IsFiniteType] :
     ((ihom M).obj N).IsFinitePresentation := by
@@ -102,8 +107,9 @@ instance isFinitePresentation_ihom [IsLocallyNoetherian X] (M N : X.Modules)
   exact (SheafOfModules.isFinitePresentation U.val.toScheme.ringCatSheaf).prop_of_iso
     (asIso (((restrictFunctor U.val.ι).ihomComparison M).app N)).symm hfp
 
-/-- For a finitely presented `𝒪_X`-module `M`, the stalk of its dual `𝓗om(M, 𝒪_X)` at `x` is
-canonically linearly equivalent to `Module.Dual 𝒪_{X,x} M_x`. -/
+/-- For a finitely presented $`\mathcal{O}_X`-module {lean}`M`, the stalk of its dual
+$`\mathcal{H}om(M, \mathcal{O}_X)` at {lean}`x` is canonically linearly equivalent to
+$`\operatorname{Dual}_{\mathcal{O}_{X,x}}(M_x)`. -/
 def dualStalkLinearEquiv (M : X.Modules) [M.IsFinitePresentation] (x : X) :
     ((ihom M).obj (𝟙_ X.Modules)).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
       Module.Dual (X.presheaf.stalk x) (M.presheaf.stalk x) :=
@@ -113,8 +119,9 @@ def dualStalkLinearEquiv (M : X.Modules) [M.IsFinitePresentation] (x : X) :
     SheafOfModules.ihomStalkEquiv (X := X.toTopCat) (R := X.sheaf) M (𝟙_ X.Modules) x
   e.trans (LinearEquiv.congrRight (unitStalkLinearEquiv x).symm)
 
-/-- Evaluating `dualStalkLinearEquiv` on a germ `s` of `𝓗om(M, 𝒪_X)` and a germ `m` of `M`
-over a common open `U` yields the germ of `s(m)` in `𝒪_{X,x}`. -/
+/-- Evaluating {name}`dualStalkLinearEquiv` on a germ {lean}`s` of
+$`\mathcal{H}om(M, \mathcal{O}_X)` and a germ {lean}`m` of {lean}`M` over a common open {lean}`U`
+yields the germ of $`s(m)` in $`\mathcal{O}_{X,x}`. -/
 @[simp]
 theorem dualStalkLinearEquiv_germ_apply (M : X.Modules) [M.IsFinitePresentation] (x : X)
     (U : X.Opens) (hx : x ∈ U) (s : Γ((ihom M).obj (𝟙_ X.Modules), U)) (m : Γ(M, U)) :
@@ -130,8 +137,8 @@ theorem dualStalkLinearEquiv_germ_apply (M : X.Modules) [M.IsFinitePresentation]
       M (𝟙_ X.Modules) x U hx s U (𝟙 U) hx m)
   exact (congrArg (unitStalkLinearEquiv x).symm h).trans (unitStalkLinearEquiv_symm_germ x U hx _)
 
-/-- On a locally Noetherian scheme, a depth bound `n ≤ 2` on the stalk `N_x` of a coherent module
-passes to `𝓗om(M, N)_x` for any coherent module `M`. -/
+/-- On a locally Noetherian scheme, a depth bound $`n \le 2` on the stalk $`N_x` of a coherent
+module passes to $`\mathcal{H}om(M, N)_x` for any coherent module {lean}`M`. -/
 theorem le_stalkDepth_ihom [IsLocallyNoetherian X] (M N : X.Modules)
     [M.IsQuasicoherent] [M.IsFiniteType] [N.IsQuasicoherent] [N.IsFiniteType]
     (x : X) {n : ℕ} (hn : n ≤ 2) (hdepth : (n : ℕ∞) ≤ N.stalkDepth x) :
@@ -144,8 +151,9 @@ theorem le_stalkDepth_ihom [IsLocallyNoetherian X] (M N : X.Modules)
   rw [stalkDepth_def] at hdepth
   exact IsLocalRing.depth_hom_ge hn hdepth
 
-/-- On a locally Noetherian scheme, a depth bound `n ≤ 2` on the local ring `𝒪_{X,x}` passes
-to the stalk `𝓗om(M, 𝒪_X)_x` of the dual of any coherent module `M`. -/
+/-- On a locally Noetherian scheme, a depth bound $`n \le 2` on the local ring $`\mathcal{O}_{X,x}`
+passes to the stalk $`\mathcal{H}om(M, \mathcal{O}_X)_x` of the dual of any coherent module
+{lean}`M`. -/
 theorem le_stalkDepth_dual [IsLocallyNoetherian X] (M : X.Modules)
     [M.IsQuasicoherent] [M.IsFiniteType] (x : X) {n : ℕ} (hn : n ≤ 2)
     (hdepth : (n : ℕ∞) ≤

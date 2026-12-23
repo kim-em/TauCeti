@@ -11,41 +11,47 @@ public import TauCeti.AlgebraicGeometry.Scheme.CodimensionOnePoint
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import Mathlib.RingTheory.QuasiFinite.Basic
 import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Codimension-one points under quasi-finite morphisms
 
-Let `f : X ⟶ Y` be a locally quasi-finite dominant morphism from an irreducible scheme, for
-instance a finite dominant morphism of integral schemes. A point of `X` lying over a point of
-codimension one of `Y` has codimension one: its codimension is at most that of its image
-(`AlgebraicGeometry.Scheme.Hom.coheight_le_coheight_apply`), and it is not the generic point of
-`X`, which `f` sends to the generic point of `Y`.
+Let $`f : X \longrightarrow Y` be a locally quasi-finite dominant morphism from an irreducible
+scheme, for instance a finite dominant morphism of integral schemes. A point of $`X` lying over a
+point of codimension one of $`Y` has codimension one: its codimension is at most that of its image
+({name}`AlgebraicGeometry.Scheme.Hom.coheight_le_coheight_apply`), and it is not the generic point
+of $`X`, which $`f` sends to the generic point of $`Y`.
 
-Whether, conversely, `f` sends points of codimension one to points of codimension one depends on
-the target; it holds when `Y` is normal (going down) or of finite type over a field, and fails in
-general (Stacks, Section 110.19 (02JE)). The map `codimensionOneMap f hf` on codimension-one points
-therefore takes this property as the argument `hf`. When `f` is moreover surjective (for instance
-finite and dominant) the map is surjective, and when `f` is quasi-compact its fibres are finite.
+Whether, conversely, $`f` sends points of codimension one to points of codimension one depends on
+the target; it holds when $`Y` is normal (going down) or of finite type over a field, and fails in
+general (Stacks, Section 110.19 (02JE)). The map
+{forward (full := AlgebraicGeometry.Scheme.Hom.codimensionOneMap)}`codimensionOneMap` applied to
+$`f` and $`\mathit{hf}` on codimension-one points therefore takes this property as the argument
+$`\mathit{hf}`. When $`f` is moreover surjective (for instance finite and dominant) the map is
+surjective, and when $`f` is quasi-compact its fibres are finite.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.codimensionOneMap`: the map on codimension-one points induced by
-  a morphism that preserves codimension one.
+* {forward}`AlgebraicGeometry.Scheme.Hom.codimensionOneMap`: the map on codimension-one points
+  induced by a morphism that preserves codimension one.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.coheight_eq_one_of_coheight_apply_eq_one`: a point over a point
-  of codimension one has codimension one.
-* `AlgebraicGeometry.Scheme.Hom.coheight_eq_one_of_isAffineOpen`: the same conclusion for a
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_eq_one_of_coheight_apply_eq_one`: a point over a
+  point of codimension one has codimension one.
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_eq_one_of_isAffineOpen`: the same conclusion for a
   dominant morphism from an irreducible scheme that is finite over an affine open neighbourhood
   of the image point with affine preimage.
-* `AlgebraicGeometry.Scheme.Hom.codimensionOneMap_surjective`: for a surjective, locally
+* {forward}`AlgebraicGeometry.Scheme.Hom.codimensionOneMap_surjective`: for a surjective, locally
   quasi-finite morphism from an irreducible scheme, every codimension-one point of the target is
   the image of a codimension-one point.
-* `AlgebraicGeometry.Scheme.Hom.codimensionOneMap_finite_preimage_singleton`: the fibres of
-  `codimensionOneMap` of a quasi-compact locally quasi-finite morphism are finite.
-* `AlgebraicGeometry.Scheme.Hom.codimensionOneMap_comp` and
-  `AlgebraicGeometry.Scheme.Hom.codimensionOneMap_id`: functoriality.
+* {forward}`AlgebraicGeometry.Scheme.Hom.codimensionOneMap_finite_preimage_singleton`: the fibres of
+  {forward (full := AlgebraicGeometry.Scheme.Hom.codimensionOneMap)}`codimensionOneMap` of a
+  quasi-compact locally quasi-finite morphism are finite.
+* {forward}`AlgebraicGeometry.Scheme.Hom.codimensionOneMap_comp` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.codimensionOneMap_id`: functoriality.
 
 ## References
 
@@ -54,14 +60,24 @@ finite and dominant) the map is surjective, and when `f` is quasi-compact its fi
   quasi-finite scheme analogue.
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0). `codimensionOneMap_surjective` is its
-  `Pcf.SchemeDivisorPoint.mapFiniteDominantNormal_surjective` (there for a normal target), in
-  `lean/Pcf/Bounding/SchemeDynamics.lean`; `coheight_eq_one_of_coheight_apply_eq_one` is the
-  scheme form of its `Pcf.height_eq_one_of_liesOver_heightOne`, in
-  `lean/Pcf/Bounding/Divisors.lean`; and `codimensionOneMap_finite_preimage_singleton` is its
-  `Pcf.schemeDivisorMap_finite_fiber`, in `lean/Pcf/Bounding/SchemeWiring.lean`.
-* `coheight_eq_one_of_isAffineOpen` is adapted from the
-  [lookahead formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0).
+  {forward (full := AlgebraicGeometry.Scheme.Hom.codimensionOneMap_surjective)}`codimensionOneMap_surjective`
+  is its surjectivity lemma for the divisor-point map of a finite dominant morphism (there for a
+  normal target), in [lean/Pcf/Bounding/SchemeDynamics.lean][SchemeDynamics];
+  {forward (full := AlgebraicGeometry.Scheme.Hom.coheight_eq_one_of_coheight_apply_eq_one)}`coheight_eq_one_of_coheight_apply_eq_one`
+  is the scheme form of its lemma that a prime lying over a height-one prime has height one, in
+  [lean/Pcf/Bounding/Divisors.lean][Divisors]; and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.codimensionOneMap_finite_preimage_singleton)}`codimensionOneMap_finite_preimage_singleton`
+  is its finite-fibre lemma for the scheme divisor map, in
+  [lean/Pcf/Bounding/SchemeWiring.lean][SchemeWiring].
+* {forward (full := AlgebraicGeometry.Scheme.Hom.coheight_eq_one_of_isAffineOpen)}`coheight_eq_one_of_isAffineOpen`
+  is adapted from the [lookahead
+  formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[SchemeDynamics]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/SchemeDynamics.lean
+[Divisors]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean
+[SchemeWiring]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/SchemeWiring.lean
 -/
 
 public section
@@ -121,7 +137,7 @@ theorem coheight_eq_one_of_isAffineOpen [IrreducibleSpace X] [IsDominant f] {V :
   exact (coheight_eq_of_isOpenImmersion
     (U := (f ⁻¹ᵁ V).toScheme) (x := ⟨x, hxU⟩) (f ⁻¹ᵁ V).ι).trans hx'
 
-/-- The map on codimension-one points induced by a morphism `f` that sends points of coheight
+/-- The map on codimension-one points induced by a morphism {lean}`f` that sends points of coheight
 one to points of coheight one. -/
 def codimensionOneMap (hf : ∀ x : X, coheight x = 1 → coheight (f x) = 1) :
     TauCeti.AlgebraicGeometry.CodimensionOnePoint X →

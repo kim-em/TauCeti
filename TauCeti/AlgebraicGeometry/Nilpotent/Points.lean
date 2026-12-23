@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Nilpotent.AdjointQuotient
 public import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 
+set_option doc.verso true
+
 /-!
 # Points of the nilpotent cone
 

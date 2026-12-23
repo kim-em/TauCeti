@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.Coher
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FilteredColimit
 import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Serre duality through the residue trace for quasi-coherent sheaves
 
@@ -20,7 +22,7 @@ coefficients. The proof uses preservation of filtered colimits by first cohomolo
 ## References
 
 * [The Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2).
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 7.
 -/
 
 public section
@@ -56,7 +58,7 @@ theorem bijective_residueTraceDualityHom_of_isQuasicoherent (F : X.Modules)
   rw [F.finiteTypeSubobjectCocone_pt] at hc
   exact hc
 
-/-- **Serre duality through the residue trace** on a proper integral curve with exact constants,
+/-- *Serre duality through the residue trace* on a proper integral curve with exact constants,
 codimension-one DVR stalks, and invertible relative differentials. -/
 def residueTraceDualityEquiv (F : X.Modules) [F.IsQuasicoherent] :
     (F ⟶ X.relativeDifferentials k) ≃+ Module.Dual k (Scheme.Modules.Cohomology F 1) :=

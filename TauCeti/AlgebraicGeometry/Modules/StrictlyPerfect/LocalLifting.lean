@@ -11,20 +11,22 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Basic
 import TauCeti.Algebra.Homology.DerivedCategory.Fractions
 import TauCeti.Algebra.Homology.HomotopyCategory.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Local lifting from strictly perfect complexes
 
 A bounded complex of finite locally free sheaves behaves locally like a complex of projectives.
-If the source vanishes below degree `a`, a chain map to a complex exact in degrees at least
-`a` is locally nullhomotopic. Applied to a mapping cone this allows us to lift a chain map
-up to homotopy across a cohomology isomorphism above `a` that is surjective at `a`.
+If the source vanishes below degree $`a`, a chain map to a complex exact in degrees at least
+$`a` is locally nullhomotopic. Applied to a mapping cone this allows us to lift a chain map
+up to homotopy across a cohomology isomorphism above $`a` that is surjective at $`a`.
 
 Consequently every derived morphism out of a strictly perfect complex has a chain representative
 near each point, and two representatives of the same morphism are locally homotopic. For both
 statements we split the denominator of a right fraction locally up to homotopy.
 
-The proof shortens the support of the *map*, leaving the source intact. At each step a local
-lift of its highest component determines a single cochain of degree `-1`. Subtracting its
+The proof shortens the support of the _map_, leaving the source intact. At each step a local
+lift of its highest component determines a single cochain of degree $`-1`. Subtracting its
 boundary lowers the upper bound by one. The lower bound on the source makes this a finite
 process, so the final neighbourhood is still open.
 
@@ -47,7 +49,7 @@ universe u v v'
 variable {X : Scheme.{u}} {P K M N : CochainComplex X.Modules ℤ}
 
 open HomComplex in
-/-- Kill the last possibly nonzero component of the map on a neighbourhood of `x`. -/
+/-- Kill the last possibly nonzero component of the map on a neighbourhood of {lean}`x`. -/
 private theorem exists_restrict_homotopy_step (f : P ⟶ K) (b : ℤ)
     (hf : ∀ i > b, f.f i = 0) (hP : isFiniteLocallyFree X (P.X b)) (hK : K.ExactAt b)
     (x : X) :
@@ -113,8 +115,8 @@ private theorem exists_restrict_homotopy_zero_aux (a : ℤ) (n : ℕ) [P.IsStric
     refine H''.compLeftRightOfEq (e.inv.app P) (e.hom.app K) ?_ (by simp)
     rw [← Functor.comp_map, e.hom.naturality, Iso.inv_hom_id_app_assoc]
 
-/-- Any map from a complex of finite locally free sheaves concentrated in `[a,b]` to a
-complex exact from degree `a` onwards is locally nullhomotopic. -/
+/-- Any map from a complex of finite locally free sheaves concentrated in $`[a,b]` to a
+complex exact from degree {lean}`a` onwards is locally nullhomotopic. -/
 theorem exists_restrict_homotopy_zero (a b : ℤ) [P.IsStrictlyGE a] [P.IsStrictlyLE b]
     (hP : ∀ i, isFiniteLocallyFree X (P.X i)) (hK : ∀ i ≥ a, K.ExactAt i)
     (f : P ⟶ K) (x : X) :
@@ -123,9 +125,9 @@ theorem exists_restrict_homotopy_zero (a b : ℤ) [P.IsStrictlyGE a] [P.IsStrict
   exists_restrict_homotopy_zero_aux a (b + 1 - a).toNat hP hK f
     (fun i hi ↦ (P.isZero_of_isStrictlyLE b i (by lia)).eq_of_src _ _) x
 
-/-- **Local lifting up to chain homotopy** (Stacks, Tag 08C8). If `φ` is an isomorphism on
-cohomology above `a` and an epimorphism at `a`, any map to its target from a complex of
-finite locally free sheaves concentrated in `[a,b]` lifts locally up to homotopy. -/
+/-- *Local lifting up to chain homotopy* (Stacks, Tag 08C8). If {lean}`φ` is an isomorphism on
+cohomology above {lean}`a` and an epimorphism at {lean}`a`, any map to its target from a complex of
+finite locally free sheaves concentrated in $`[a,b]` lifts locally up to homotopy. -/
 theorem exists_restrict_lift_homotopy (a b : ℤ) [P.IsStrictlyGE a] [P.IsStrictlyLE b]
     (hP : ∀ i, isFiniteLocallyFree X (P.X i)) (φ : M ⟶ N)
     (hepi : Epi (homologyMap φ a)) (hiso : ∀ i > a, IsIso (homologyMap φ i))
@@ -180,7 +182,7 @@ open DerivedCategory
 
 variable [HasDerivedCategory.{v} X.Modules]
 
-/-- **Local representatives** (Stacks, Tag 08C9 (1)). A derived morphism out of a bounded
+/-- *Local representatives* (Stacks, Tag 08C9 (1)). A derived morphism out of a bounded
 complex of finite locally free sheaves is represented near each point by a chain map.
 The same representative works for every model of the local derived category. -/
 theorem exists_restrict_mapDerivedCategory_eq (hb : bounded X.Modules P)
@@ -210,7 +212,7 @@ theorem exists_restrict_mapDerivedCategory_eq (hb : bounded X.Modules P)
   rw [Q.map_comp, ← hfac, ← Category.assoc (Q.map t), ht, Category.id_comp,
     Iso.hom_inv_id_app_assoc]
 
-/-- **Local homotopy uniqueness** (Stacks, Tag 08C9 (2)). Two maps from a bounded complex
+/-- *Local homotopy uniqueness* (Stacks, Tag 08C9 (2)). Two maps from a bounded complex
 of finite locally free sheaves that agree in the derived category are locally homotopic. -/
 theorem exists_restrict_homotopy_of_Q_map_eq (hb : bounded X.Modules P)
     (hP : ∀ i, isFiniteLocallyFree X (P.X i)) (f g : P ⟶ M) (h : Q.map f = Q.map g) (x : X) :

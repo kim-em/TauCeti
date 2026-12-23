@@ -15,73 +15,82 @@ public import TauCeti.Algebra.Category.ModuleCat.Kernels
 public import TauCeti.AlgebraicGeometry.Modules.Unit
 public import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections vanishing on an open subscheme
 
-Let `j : V ⟶ Y` be an open immersion and `N` an `𝒪_Y`-module. The **supported kernel** of `N`
-along `j` is the kernel of the unit `N ⟶ j_* (N|_V)` of the adjunction between restriction and
-pushforward: its sections over an open `W` are the sections of `N` over `W` that vanish on
-`W ∩ V`. The quotient of `N` by it is the image of `N` in `j_* (N|_V)`. When `N` is the pullback
-`pr_X^* M` of a module `M` to `X ×_S S'` and `j` is the inclusion of the preimage `X ×_S φ⁻¹(U)`
-of the witness open `U`, this quotient is the strict transform of `M`; this file does not make that
+Let $`j : V \longrightarrow Y` be an open immersion and $`N` an $`\mathcal{O}_Y`-module. The
+*supported kernel* of $`N` along $`j` is the kernel of the unit $`N \longrightarrow j_*(N|_V)` of
+the adjunction between restriction and pushforward: its sections over an open $`W` are the sections
+of $`N` over $`W` that vanish on $`W \cap V`. The quotient of $`N` by it is the image of $`N` in
+$`j_*(N|_V)`. When $`N` is the pullback $`\operatorname{pr}_X^* M` of a module $`M` to
+$`X \times_S S'` and $`j` is the inclusion of the preimage $`X \times_S \varphi^{-1}(U)` of the
+witness open $`U`, this quotient is the strict transform of $`M`; this file does not make that
 identification.
 
-When `j` is quasi-compact and `N` is quasi-coherent, both the supported kernel and the quotient
-are quasi-coherent, because `j_* (N|_V)` is. For quasi-coherent `N`, if `W` is quasi-compact and
-`W ∩ V` is the union of the basic opens of finitely many sections `a₁, …, aᵣ` of `𝒪_Y` over `W`,
-then the supported kernel over `W` consists of the sections killed by a power of the ideal
-`(a₁, …, aᵣ)`: vanishing on each `D(aᵢ)` means being killed by a power of `aᵢ`, and finite
-generation gives one power of the ideal.
+When $`j` is quasi-compact and $`N` is quasi-coherent, both the supported kernel and the quotient
+are quasi-coherent, because $`j_*(N|_V)` is. For quasi-coherent $`N`, if $`W` is quasi-compact and
+$`W \cap V` is the union of the basic opens of finitely many sections $`a_1, \ldots, a_r` of
+$`\mathcal{O}_Y` over $`W`, then the supported kernel over $`W` consists of the sections killed by a
+power of the ideal $`(a_1, \ldots, a_r)`: vanishing on each $`D(a_i)` means being killed by a power
+of $`a_i`, and finite generation gives one power of the ideal.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Modules.supportedKernel N j`: the kernel of `N ⟶ j_* (N|_V)`, with
-  inclusion `AlgebraicGeometry.Scheme.Modules.supportedKernelι N j` and factorization
-  `AlgebraicGeometry.Scheme.Modules.supportedKernelLift`.
-* `AlgebraicGeometry.Scheme.Modules.supportedQuotient N j`: the quotient of `N` by its supported
-  kernel, Mathlib's `CategoryTheory.Abelian.coimage` of `N ⟶ j_* (N|_V)`, with projection
-  `AlgebraicGeometry.Scheme.Modules.supportedQuotientπ N j` and factorization
-  `AlgebraicGeometry.Scheme.Modules.supportedQuotientDesc`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.supportedKernel` of $`N` and $`j`: the kernel of
+  $`N \longrightarrow j_*(N|_V)`, with inclusion
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`supportedKernelι N j` and factorization
+  {forward}`AlgebraicGeometry.Scheme.Modules.supportedKernelLift`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.supportedQuotient` of $`N` and $`j`: the quotient of
+  $`N` by its supported kernel, Mathlib's {name}`CategoryTheory.Abelian.coimage` of
+  $`N \longrightarrow j_*(N|_V)`, with projection
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`supportedQuotientπ N j` and factorization
+  {forward}`AlgebraicGeometry.Scheme.Modules.supportedQuotientDesc`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_supportedKernel` and
-  `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_supportedQuotient`: for quasi-compact `j` and
-  quasi-coherent `N`, both are quasi-coherent.
-* `AlgebraicGeometry.Scheme.Modules.supportedKernelι_app_injective` and
-  `AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff`: over any open `W`, the
-  supported kernel is the submodule of sections of `N` vanishing on `j ''ᵁ (j ⁻¹ᵁ W)`.
-* `AlgebraicGeometry.Scheme.Modules.supportedQuotientπ_app_eq_zero_iff`: over any open `W`, a
-  section of `N` maps to zero in the supported quotient exactly when it comes from the supported
-  kernel.
-* `AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_supportedQuotientπ` and
-  `AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_supportedQuotientπ`: the projection of `N`
-  onto its supported quotient is an isomorphism over `V`, and becomes one after pullback along any
-  morphism that lands in `V`.
-* `AlgebraicGeometry.Scheme.Modules.map_eq_zero_iff_mem_primaryComponent`: for quasi-coherent
-  `N`, a section over a quasi-compact open `W` vanishes on the union of the basic opens of a
-  finite set `G` of functions on `W` exactly when it is power torsion for the ideal of `G`.
-* `AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff_mem_primaryComponent`:
-  for quasi-coherent `N`, over a quasi-compact open whose intersection with `V` is the union of
-  the basic opens of finitely many sections, the supported kernel is the power torsion of the
-  ideal they generate; `mem_range_supportedKernelι_app_iff_mem_primaryComponent_of_inf_eq` is the
-  same statement with `W ⊓ j.opensRange` in place of `j ''ᵁ (j ⁻¹ᵁ W)`.
-* `AlgebraicGeometry.Scheme.Modules.supportedQuotientπ_app_eq_zero_iff_exists_pow_smul_eq_zero`:
-  for quasi-coherent `N`, over a quasi-compact open `W` with `W ∩ V = D(a)`, a section of `N` maps
-  to zero in the supported quotient exactly when a power of `a` kills it.
-* `AlgebraicGeometry.Scheme.Modules.isZero_supportedQuotient_of_isZero_restrict`: if `N|_V` is
-  zero, so is the supported quotient.
-* `AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff_mem_ker_ideal`: for
-  quasi-compact `j`, over an affine open `U` the supported kernel of `𝒪_Y` has the same sections
-  as the ideal of `j.ker`, which cuts out the scheme-theoretic image of `j`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_supportedKernel` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_supportedQuotient`: for quasi-compact
+  $`j` and quasi-coherent $`N`, both are quasi-coherent.
+* {forward}`AlgebraicGeometry.Scheme.Modules.supportedKernelι_app_injective` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff`: over any open
+  $`W`, the supported kernel is the submodule of sections of $`N` vanishing on $`j(j^{-1}(W))`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.supportedQuotientπ_app_eq_zero_iff`: over any open
+  $`W`, a section of $`N` maps to zero in the supported quotient exactly when it comes from the
+  supported kernel.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_supportedQuotientπ` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_supportedQuotientπ`: the projection
+  of $`N` onto its supported quotient is an isomorphism over $`V`, and becomes one after pullback
+  along any morphism that lands in $`V`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.map_eq_zero_iff_mem_primaryComponent`: for
+  quasi-coherent $`N`, a section over a quasi-compact open $`W` vanishes on the union of the basic
+  opens of a finite set $`G` of functions on $`W` exactly when it is power torsion for the ideal of
+  $`G`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff_mem_primaryComponent`:
+  for quasi-coherent $`N`, over a quasi-compact open whose intersection with $`V` is the union of
+  the basic opens of finitely many sections, the supported kernel is the power torsion of the ideal
+  they generate;
+  {forward (full := AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff_mem_primaryComponent_of_inf_eq)}`mem_range_supportedKernelι_app_iff_mem_primaryComponent_of_inf_eq`
+  is the same statement with $`W \cap j(V)` in place of $`j(j^{-1}(W))`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.supportedQuotientπ_app_eq_zero_iff_exists_pow_smul_eq_zero`:
+  for quasi-coherent $`N`, over a quasi-compact open $`W` with $`W \cap V = D(a)`, a section of $`N`
+  maps to zero in the supported quotient exactly when a power of $`a` kills it.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isZero_supportedQuotient_of_isZero_restrict`: if
+  $`N|_V` is zero, so is the supported quotient.
+* {forward}`AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff_mem_ker_ideal`: for
+  quasi-compact $`j`, over an affine open $`U` the supported kernel of $`\mathcal{O}_Y` has the same
+  sections as the ideal {name}`AlgebraicGeometry.Scheme.Hom.ker` of $`j`, which cuts out the
+  scheme-theoretic image of $`j`.
 
 ## References
 
 * [Stacks, Lemma 26.24.1 (01LC)](https://stacks.math.columbia.edu/tag/01LC) for the
-  quasi-coherence of `j_*`.
+  quasi-coherence of $`j_*`.
 * [Stacks, Section 29.6 (01R5)](https://stacks.math.columbia.edu/tag/01R5), *Scheme theoretic
-  image*, for the kernel of `𝒪_Y ⟶ j_* 𝒪_V`.
+  image*, for the kernel of $`\mathcal{O}_Y \longrightarrow j_* \mathcal{O}_V`.
 * [Stacks, Lemma 47.9.1 (0A6R)](https://stacks.math.columbia.edu/tag/0A6R) for the comparison
   with power torsion.
 -/
@@ -98,34 +107,37 @@ noncomputable section
 
 variable {Y V : Scheme.{u}} (N : Y.Modules) (j : V ⟶ Y) [IsOpenImmersion j]
 
-/-- The **supported kernel** of an `𝒪_Y`-module `N` along an open immersion `j : V ⟶ Y`: the
-kernel of the unit `N ⟶ j_* (N|_V)`, the subsheaf of sections of `N` vanishing on `V`
-(`AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff`). -/
+/-- The *supported kernel* of an $`\mathcal{O}_Y`-module {lean}`N` along an open immersion
+$`j : V \longrightarrow Y`: the kernel of the unit $`N \longrightarrow j_*(N|_V)`, the subsheaf of
+sections of {lean}`N` vanishing on {lean}`V`
+({forward}`AlgebraicGeometry.Scheme.Modules.mem_range_supportedKernelι_app_iff`). -/
 def supportedKernel : Y.Modules :=
   kernel ((restrictAdjunction j).unit.app N : N ⟶ (pushforward j).obj (N.restrict j))
 
-/-- The inclusion of the supported kernel of `N` along `j` into `N`. -/
+/-- The inclusion of the supported kernel of {lean}`N` along {lean}`j` into {lean}`N`. -/
 def supportedKernelι : N.supportedKernel j ⟶ N :=
   kernel.ι ((restrictAdjunction j).unit.app N : N ⟶ (pushforward j).obj (N.restrict j))
 
-/-- The quotient of an `𝒪_Y`-module `N` by its supported kernel along an open immersion `j`:
-Mathlib's `CategoryTheory.Abelian.coimage` of the unit `N ⟶ j_* (N|_V)`, the cokernel of
-`AlgebraicGeometry.Scheme.Modules.supportedKernelι`. Its projection from `N` is
-`AlgebraicGeometry.Scheme.Modules.supportedQuotientπ`, and
-`CategoryTheory.Abelian.factorThruCoimage` is a monomorphism into `j_* (N|_V)` through which the
-unit factors, so it is the image of `N` there.
-When `N` is the pullback `pr_X^* M` of a module `M` to `X ×_S S'` and `j` is the inclusion of the
-preimage `X ×_S φ⁻¹(U)` of the witness open `U`, it gives the strict transform of `M`. -/
+/-- The quotient of an $`\mathcal{O}_Y`-module {lean}`N` by its supported kernel along an open
+immersion {lean}`j`: Mathlib's {name}`CategoryTheory.Abelian.coimage` of the unit
+$`N \longrightarrow j_*(N|_V)`, the cokernel of
+{name}`AlgebraicGeometry.Scheme.Modules.supportedKernelι`. Its projection from {lean}`N` is
+{forward}`AlgebraicGeometry.Scheme.Modules.supportedQuotientπ`, and
+{name}`CategoryTheory.Abelian.factorThruCoimage` is a monomorphism into $`j_*(N|_V)` through which
+the unit factors, so it is the image of {lean}`N` there. When {lean}`N` is the pullback
+$`\operatorname{pr}_X^* M` of a module $`M` to $`X \times_S S'` and {lean}`j` is the inclusion of
+the preimage $`X \times_S \varphi^{-1}(U)` of the witness open $`U`, it gives the strict transform
+of $`M`. -/
 abbrev supportedQuotient : Y.Modules :=
   Abelian.coimage ((restrictAdjunction j).unit.app N : N ⟶ (pushforward j).obj (N.restrict j))
 
-/-- The supported kernel is the kernel of the unit `N ⟶ j_* (N|_V)`. -/
+/-- The supported kernel is the kernel of the unit $`N \longrightarrow j_*(N|_V)`. -/
 theorem supportedKernel_def :
     N.supportedKernel j =
       kernel ((restrictAdjunction j).unit.app N : N ⟶ (pushforward j).obj (N.restrict j)) :=
   (rfl)
 
-/-- The supported kernel is killed by the unit `N ⟶ j_* (N|_V)`. -/
+/-- The supported kernel is killed by the unit $`N \longrightarrow j_*(N|_V)`. -/
 @[reassoc (attr := simp)]
 theorem supportedKernelι_comp_unit :
     N.supportedKernelι j ≫ (restrictAdjunction j).unit.app N = 0 :=
@@ -135,8 +147,8 @@ instance mono_supportedKernelι :
     Mono (N.supportedKernelι j) :=
   inferInstanceAs (Mono (kernel.ι _))
 
-/-- A morphism into `N` killed by the unit `N ⟶ j_* (N|_V)` factors through the supported
-kernel. -/
+/-- A morphism into {lean}`N` killed by the unit $`N \longrightarrow j_*(N|_V)` factors through the
+supported kernel. -/
 def supportedKernelLift {M : Y.Modules} (f : M ⟶ N)
     (hf : f ≫ (restrictAdjunction j).unit.app N = 0) : M ⟶ N.supportedKernel j :=
   kernel.lift _ f hf
@@ -148,13 +160,13 @@ theorem supportedKernelLift_ι {M : Y.Modules} (f : M ⟶ N)
     N.supportedKernelLift j f hf ≫ N.supportedKernelι j = f :=
   kernel.lift_ι _ f hf
 
-/-- The projection of `N` onto its quotient by the supported kernel along `j`, Mathlib's
-`CategoryTheory.Abelian.coimage.π` of the unit `N ⟶ j_* (N|_V)`. -/
+/-- The projection of {lean}`N` onto its quotient by the supported kernel along {lean}`j`, Mathlib's
+{name}`CategoryTheory.Abelian.coimage.π` of the unit $`N \longrightarrow j_*(N|_V)`. -/
 def supportedQuotientπ : N ⟶ N.supportedQuotient j :=
   Abelian.coimage.π _
 
-/-- The projection onto the supported quotient is Mathlib's `CategoryTheory.Abelian.coimage.π`
-of the unit `N ⟶ j_* (N|_V)`. -/
+/-- The projection onto the supported quotient is Mathlib's {name}`CategoryTheory.Abelian.coimage.π`
+of the unit $`N \longrightarrow j_*(N|_V)`. -/
 theorem supportedQuotientπ_def :
     N.supportedQuotientπ j =
       Abelian.coimage.π ((restrictAdjunction j).unit.app N :
@@ -171,7 +183,8 @@ theorem supportedKernelι_comp_supportedQuotientπ :
     N.supportedKernelι j ≫ N.supportedQuotientπ j = 0 :=
   cokernel.condition _
 
-/-- A morphism out of `N` killing the supported kernel factors through the supported quotient. -/
+/-- A morphism out of {lean}`N` killing the supported kernel factors through the supported quotient.
+-/
 def supportedQuotientDesc {P : Y.Modules} (g : N ⟶ P) (hg : N.supportedKernelι j ≫ g = 0) :
     N.supportedQuotient j ⟶ P :=
   cokernel.desc _ g hg
@@ -184,7 +197,8 @@ theorem supportedQuotientπ_desc {P : Y.Modules} (g : N ⟶ P)
   cokernel.π_desc _ g hg
 
 /-- The projection onto the supported quotient, followed by the monomorphism
-`CategoryTheory.Abelian.factorThruCoimage` into `j_* (N|_V)`, is the unit `N ⟶ j_* (N|_V)`. -/
+{name}`CategoryTheory.Abelian.factorThruCoimage` into $`j_*(N|_V)`, is the unit
+$`N \longrightarrow j_*(N|_V)`. -/
 @[reassoc (attr := simp)]
 theorem supportedQuotientπ_comp_factorThruCoimage :
     N.supportedQuotientπ j ≫ Abelian.factorThruCoimage
@@ -192,8 +206,8 @@ theorem supportedQuotientπ_comp_factorThruCoimage :
       (restrictAdjunction j).unit.app N :=
   Abelian.coimage.fac _
 
-/-- **The supported quotient of `N` along `j : V ⟶ Y` agrees with `N` over `V`**: the projection
-onto it restricts to an isomorphism. -/
+/-- *The supported quotient of {lean}`N` along $`j : V \longrightarrow Y` agrees with {lean}`N` over
+{lean}`V`*: the projection onto it restricts to an isomorphism. -/
 instance isIso_restrictFunctor_map_supportedQuotientπ :
     IsIso ((restrictFunctor j).map (N.supportedQuotientπ j)) := by
   -- The restriction of the unit `N ⟶ j_* (N|_V)` is a split monomorphism.
@@ -206,8 +220,9 @@ instance isIso_restrictFunctor_map_supportedQuotientπ :
   have : IsSplitMono ((restrictFunctor j).map (N.supportedQuotientπ j)) := ⟨⟨⟨_, h⟩⟩⟩
   exact isIso_of_epi_of_isSplitMono _
 
-/-- The projection of `N` onto its supported quotient along `j : V ⟶ Y` becomes an isomorphism
-after pullback along any morphism into `Y` whose image lies in that of `V`. -/
+/-- The projection of {lean}`N` onto its supported quotient along $`j : V \longrightarrow Y` becomes
+an isomorphism after pullback along any morphism into {lean}`Y` whose image lies in that of
+{lean}`V`. -/
 theorem isIso_pullback_map_supportedQuotientπ {T : Scheme.{u}} (g : T ⟶ Y)
     (hg : Set.range g ⊆ Set.range j) : IsIso ((pullback g).map (N.supportedQuotientπ j)) := by
   have : IsIso ((pullback j).map (N.supportedQuotientπ j)) :=
@@ -216,7 +231,7 @@ theorem isIso_pullback_map_supportedQuotientπ {T : Scheme.{u}} (g : T ⟶ Y)
     Functor.comp_map]
   infer_instance
 
-/-- **The supported kernel is quasi-coherent** for a quasi-compact open immersion and a
+/-- *The supported kernel is quasi-coherent* for a quasi-compact open immersion and a
 quasi-coherent module. -/
 instance isQuasicoherent_supportedKernel
     [N.IsQuasicoherent] [QuasiCompact j] : (N.supportedKernel j).IsQuasicoherent :=
@@ -224,7 +239,7 @@ instance isQuasicoherent_supportedKernel
   isQuasicoherent_kernel (M := N) (N := (pushforward j).obj (N.restrict j))
     ((restrictAdjunction j).unit.app N : N ⟶ (pushforward j).obj (N.restrict j))
 
-/-- **The quotient by the supported kernel is quasi-coherent** for a quasi-compact open immersion
+/-- *The quotient by the supported kernel is quasi-coherent* for a quasi-compact open immersion
 and a quasi-coherent module. -/
 instance isQuasicoherent_supportedQuotient
     [N.IsQuasicoherent] [QuasiCompact j] : (N.supportedQuotient j).IsQuasicoherent :=
@@ -232,15 +247,15 @@ instance isQuasicoherent_supportedQuotient
 
 /-! ### Sections of the supported kernel -/
 
-/-- Over every open `W`, the inclusion of the supported kernel is injective on sections. -/
+/-- Over every open {lean}`W`, the inclusion of the supported kernel is injective on sections. -/
 theorem supportedKernelι_app_injective (W : Y.Opens) :
     Function.Injective ((N.supportedKernelι j).app W) := fun s t h ↦
   (ModuleCat.mono_iff_injective _).mp ((sectionsFunctor W).map_mono (N.supportedKernelι j))
     (by rwa [sectionsFunctor_map_hom_apply, sectionsFunctor_map_hom_apply])
 
-/-- **The sections of the supported kernel.** Over an open `W`, a section of `N` comes from the
-supported kernel exactly when it vanishes on `j ''ᵁ (j ⁻¹ᵁ W)`, the intersection of `W` with
-the image of `j`. -/
+/-- *The sections of the supported kernel.* Over an open {lean}`W`, a section of {lean}`N` comes
+from the supported kernel exactly when it vanishes on {lean}`j ''ᵁ (j ⁻¹ᵁ W)`, the intersection of
+{lean}`W` with the image of {lean}`j`. -/
 theorem mem_range_supportedKernelι_app_iff
     {W : Y.Opens} (s : Γ(N, W)) :
     s ∈ Set.range ((N.supportedKernelι j).app W) ↔
@@ -261,8 +276,8 @@ theorem mem_range_supportedKernelι_app_iff
       (by rwa [sectionsFunctor_map_hom_apply])
     exact ⟨t, (sectionsFunctor_map_hom_apply W (kernel.ι φ) t).symm.trans ht⟩
 
-/-- **The kernel of the projection onto the supported quotient.** Over an open `W`, a section of
-`N` maps to zero in the supported quotient exactly when it comes from the supported kernel. -/
+/-- *The kernel of the projection onto the supported quotient.* Over an open {lean}`W`, a section of
+{lean}`N` maps to zero in the supported quotient exactly when it comes from the supported kernel. -/
 theorem supportedQuotientπ_app_eq_zero_iff {W : Y.Opens} (s : Γ(N, W)) :
     (N.supportedQuotientπ j).app W s = 0 ↔ s ∈ Set.range ((N.supportedKernelι j).app W) := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -279,10 +294,11 @@ theorem supportedQuotientπ_app_eq_zero_iff {W : Y.Opens} (s : Γ(N, W)) :
     -- the zero morphism sends `t` to zero
     rfl
 
-/-- **Sections vanishing on a union of basic opens are power torsion.** Let `W` be a
-quasi-compact open of `Y` and `G` a finite set of sections of `𝒪_Y` over `W`. For quasi-coherent
-`N`, a section of `N` over `W` vanishes on the union of the basic opens of `G` exactly when it is
-killed by a power of the ideal generated by `G`. -/
+/-- *Sections vanishing on a union of basic opens are power torsion.* Let {lean}`W` be a
+quasi-compact open of {lean}`Y` and {lean}`G` a finite set of sections of $`\mathcal{O}_Y` over
+{lean}`W`. For quasi-coherent {lean}`N`, a section of {lean}`N` over {lean}`W` vanishes on the union
+of the basic opens of {lean}`G` exactly when it is killed by a power of the ideal generated by
+{lean}`G`. -/
 theorem map_eq_zero_iff_mem_primaryComponent [N.IsQuasicoherent] {W : Y.Opens}
     (hW : IsCompact (W : Set Y)) (G : Finset Γ(Y, W)) (s : Γ(N, W)) :
     N.presheaf.map (homOfLE (iSup_le fun g : G ↦ Y.basicOpen_le g.val)).op s = 0 ↔
@@ -309,11 +325,11 @@ theorem map_eq_zero_iff_mem_primaryComponent [N.IsQuasicoherent] {W : Y.Opens}
   rw [Scheme.Modules.map_smul, map_zero, map_pow] at h'
   exact (hu.pow n).smul_eq_zero.mp h'
 
-/-- **The supported kernel is power torsion.** Let `W` be a quasi-compact open of `Y` and `G` a
-finite set of sections of `𝒪_Y` over `W` whose basic opens have union equal to the intersection
-`j ''ᵁ (j ⁻¹ᵁ W)` of `W` with the image of `j`. For quasi-coherent `N`, a section of `N` over `W`
-comes from the supported kernel exactly when it is killed by a power of the ideal generated
-by `G`. -/
+/-- *The supported kernel is power torsion.* Let {lean}`W` be a quasi-compact open of {lean}`Y` and
+{lean}`G` a finite set of sections of $`\mathcal{O}_Y` over {lean}`W` whose basic opens have union
+equal to the intersection {lean}`j ''ᵁ (j ⁻¹ᵁ W)` of {lean}`W` with the image of {lean}`j`. For
+quasi-coherent {lean}`N`, a section of {lean}`N` over {lean}`W` comes from the supported kernel
+exactly when it is killed by a power of the ideal generated by {lean}`G`. -/
 theorem mem_range_supportedKernelι_app_iff_mem_primaryComponent
     [N.IsQuasicoherent] {W : Y.Opens} (hW : IsCompact (W : Set Y)) (G : Finset Γ(Y, W))
     (hG : j ''ᵁ (j ⁻¹ᵁ W) = ⨆ g : G, Y.basicOpen g.val) (s : Γ(N, W)) :
@@ -326,11 +342,12 @@ theorem mem_range_supportedKernelι_app_iff_mem_primaryComponent
   rw [hG]
   exact fun _ ↦ Iff.rfl
 
-/-- **The supported kernel is power torsion**, stated with the open `W ⊓ j.opensRange`. Let `W` be
-a quasi-compact open of `Y` and `G` a finite set of sections of `𝒪_Y` over `W` whose basic opens
-have union the intersection `W ⊓ j.opensRange` of `W` with the image of `j`. For quasi-coherent
-`N`, a section of `N` over `W` comes from the supported kernel exactly when it is killed by a power
-of the ideal generated by `G`. -/
+/-- *The supported kernel is power torsion*, stated with the open {lean}`W ⊓ j.opensRange`. Let
+{lean}`W` be a quasi-compact open of {lean}`Y` and {lean}`G` a finite set of sections of
+$`\mathcal{O}_Y` over {lean}`W` whose basic opens have union the intersection
+{lean}`W ⊓ j.opensRange` of {lean}`W` with the image of {lean}`j`. For quasi-coherent {lean}`N`, a
+section of {lean}`N` over {lean}`W` comes from the supported kernel exactly when it is killed by a
+power of the ideal generated by {lean}`G`. -/
 theorem mem_range_supportedKernelι_app_iff_mem_primaryComponent_of_inf_eq
     [N.IsQuasicoherent] {W : Y.Opens} (hW : IsCompact (W : Set Y))
     (G : Finset Γ(Y, W)) (hG : W ⊓ j.opensRange = ⨆ g : G, Y.basicOpen g.val) (s : Γ(N, W)) :
@@ -339,9 +356,10 @@ theorem mem_range_supportedKernelι_app_iff_mem_primaryComponent_of_inf_eq
   refine N.mem_range_supportedKernelι_app_iff_mem_primaryComponent _ hW G ?_ s
   rw [← hG, Scheme.Hom.image_preimage_eq_opensRange_inf, inf_comm]
 
-/-- Let `W` be a quasi-compact open of `Y` whose intersection with the image of `j` is the basic
-open of a section `a` of `𝒪_Y` over `W`. For quasi-coherent `N`, a section of `N` over `W` maps to
-zero in the supported quotient exactly when it is killed by a power of `a`. -/
+/-- Let {lean}`W` be a quasi-compact open of {lean}`Y` whose intersection with the image of
+{lean}`j` is the basic open of a section {lean}`a` of $`\mathcal{O}_Y` over {lean}`W`. For
+quasi-coherent {lean}`N`, a section of {lean}`N` over {lean}`W` maps to zero in the supported
+quotient exactly when it is killed by a power of {lean}`a`. -/
 theorem supportedQuotientπ_app_eq_zero_iff_exists_pow_smul_eq_zero [N.IsQuasicoherent]
     {W : Y.Opens} (hW : IsCompact (W : Set Y)) {a : Γ(Y, W)}
     (ha : W ⊓ j.opensRange = Y.basicOpen a) (s : Γ(N, W)) :
@@ -351,8 +369,8 @@ theorem supportedQuotientπ_app_eq_zero_iff_exists_pow_smul_eq_zero [N.IsQuasico
       (by simpa using ha)]
   simp
 
-/-- **A module vanishing on `V` has zero supported quotient**: if `N|_V` is zero, every section of
-`N` vanishes on `V`, so the supported kernel is all of `N`. -/
+/-- *A module vanishing on {lean}`V` has zero supported quotient*: if $`N|_V` is zero, every section
+of {lean}`N` vanishes on {lean}`V`, so the supported kernel is all of {lean}`N`. -/
 theorem isZero_supportedQuotient_of_isZero_restrict (h : IsZero (N.restrict j)) :
     IsZero (N.supportedQuotient j) := by
   have h₀ : ((restrictAdjunction j).unit.app N : N ⟶ (pushforward j).obj (N.restrict j)) = 0 :=
@@ -363,10 +381,10 @@ theorem isZero_supportedQuotient_of_isZero_restrict (h : IsZero (N.restrict j)) 
   exact isZero_cokernel_of_epi _
 
 omit N in
-/-- **The supported kernel of `𝒪_Y` is the ideal of the scheme-theoretic image.** For a
-quasi-compact open immersion `j`, over an affine open `U` the sections of the supported kernel of
-`𝒪_Y` along `j` are the elements of the ideal of `j.ker`, which cuts out the scheme-theoretic image
-of `j`, the scheme-theoretic closure of `V`. -/
+/-- *The supported kernel of $`\mathcal{O}_Y` is the ideal of the scheme-theoretic image.* For a
+quasi-compact open immersion {lean}`j`, over an affine open {lean}`U` the sections of the supported
+kernel of $`\mathcal{O}_Y` along {lean}`j` are the elements of the ideal of {lean}`j.ker`, which
+cuts out the scheme-theoretic image of {lean}`j`, the scheme-theoretic closure of {lean}`V`. -/
 theorem mem_range_supportedKernelι_app_iff_mem_ker_ideal
     [QuasiCompact j] (U : Y.affineOpens) (s : Γ(Y, U)) :
     s ∈ Set.range ((supportedKernelι (unit Y) j).app U) ↔ s ∈ j.ker.ideal U := by

@@ -15,6 +15,9 @@ public import TauCeti.RingTheory.QuasiFinite.Height
 
 import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.Topology.KrullDimension.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally quasi-finite morphisms
@@ -24,69 +27,75 @@ morphism is quasi-finite at every point lying over an affine open whose inverse 
 since its restriction there is proper and affine, hence finite.
 
 A locally quasi-finite morphism is strictly monotone for the specialization order on points
-(`x ≤ y` when `y` generizes `x`): it preserves specializations because it is continuous, and two
-distinct points of one fibre never specialize to each other because the fibres are discrete. This
-is incomparability for quasi-finite morphisms. Consequently the codimension of a point is at most
-the codimension of its image, and the dimension of the source is at most that of the target.
+($`x \le y` when $`y` generizes $`x`): it preserves specializations because it is continuous, and
+two distinct points of one fibre never specialize to each other because the fibres are discrete.
+This is incomparability for quasi-finite morphisms. Consequently the codimension of a point is at
+most the codimension of its image, and the dimension of the source is at most that of the target.
 
-A locally quasi-finite morphism `π : V ⟶ Spec R` from an integral affine scheme maps every proper
-closed subset of `V` into the zero locus of a single nonzero element of `R`. Étale morphisms are
-locally quasi-finite, so this applies to an étale chart `V ⟶ 𝔸ⁿ`: the boundary of a dense open
-of the chart is mapped into a hypersurface.
+A locally quasi-finite morphism $`\pi : V \longrightarrow \operatorname{Spec} R` from an integral
+affine scheme maps every proper closed subset of $`V` into the zero locus of a single nonzero
+element of $`R`. Étale morphisms are locally quasi-finite, so this applies to an étale chart
+$`V \longrightarrow \mathbb{A}^n`: the boundary of a dense open of the chart is mapped into a
+hypersurface.
 
 ## Main results
 
-* `AlgebraicGeometry.LocallyQuasiFinite.of_formallyUnramified`: a formally unramified morphism
-  locally of finite type is locally quasi-finite.
-* `AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_isAffineOpen_preimage`: a proper morphism is
-  quasi-finite at points lying over an affine open whose inverse image is affine.
-* `AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt.finite_residueField`: the residue field extension
-  at a point where a morphism is quasi-finite is finite;
-  `AlgebraicGeometry.Scheme.Hom.finite_residueField` is the instance for a locally
+* {forward}`AlgebraicGeometry.LocallyQuasiFinite.of_formallyUnramified`: a formally unramified
+  morphism locally of finite type is locally quasi-finite.
+* {forward}`AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_isAffineOpen_preimage`: a proper morphism
+  is quasi-finite at points lying over an affine open whose inverse image is affine.
+* {forward}`AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt.finite_residueField`: the residue field
+  extension at a point where a morphism is quasi-finite is finite;
+  {forward}`AlgebraicGeometry.Scheme.Hom.finite_residueField` is the instance for a locally
   quasi-finite morphism.
-* `AlgebraicGeometry.Scheme.Hom.strictMono`: a locally quasi-finite morphism
+* {forward}`AlgebraicGeometry.Scheme.Hom.strictMono`: a locally quasi-finite morphism
   is strictly monotone for the specialization order.
-* `AlgebraicGeometry.Scheme.Hom.not_subsingleton_range_comp_of_locallyQuasiFinite`: a nontrivial
-  irreducible scheme mapping injectively to the source of a locally quasi-finite morphism is not
-  mapped to a single point.
-* `AlgebraicGeometry.Scheme.Hom.coheight_le_coheight_apply`: under a locally quasi-finite morphism
-  the coheight of a point is at most the coheight of its image.
-* `AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_le`: the source of a locally quasi-finite
-  morphism has dimension at most that of its target.
-* `AlgebraicGeometry.Scheme.Hom.isDominant_of_locallyQuasiFinite_of_topologicalKrullDim_le`:
-  if the target is irreducible, its dimension is finite, and the source has dimension at
-  least that of the target, the morphism is dominant.
-* `AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_of_isClosedMap_of_surjective`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.not_subsingleton_range_comp_of_locallyQuasiFinite`: a
+  nontrivial irreducible scheme mapping injectively to the source of a locally quasi-finite morphism
+  is not mapped to a single point.
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_le_coheight_apply`: under a locally quasi-finite
+  morphism the coheight of a point is at most the coheight of its image.
+* {forward}`AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_le`: the source of a locally
+  quasi-finite morphism has dimension at most that of its target.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isDominant_of_locallyQuasiFinite_of_topologicalKrullDim_le`:
+  if the target is irreducible, its dimension is finite, and the source has dimension at least that
+  of the target, the morphism is dominant.
+* {forward}`AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_of_isClosedMap_of_surjective`:
   a closed, surjective, locally quasi-finite morphism preserves dimension.
-* `AlgebraicGeometry.Scheme.Hom.discreteTopology_fiber_of_topologicalKrullDim_le_zero`: a fibre
-  of dimension at most zero of a morphism locally of finite type is discrete.
-* `AlgebraicGeometry.Scheme.Hom.exists_ne_zero_image_subset_zeroLocus`: a locally quasi-finite
-  morphism from an integral affine scheme to `Spec R` maps a proper closed subset into the zero
-  locus of a nonzero element of `R`.
-* `AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_eq_of_quasiFiniteAt`: a dominant morphism of
-  integral schemes, locally of finite type, which is quasi-finite at `x` with integrally closed
-  local ring at `f x`, preserves the dimension of the local ring at `x`;
-  `AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_eq_of_locallyQuasiFinite` is the form for a
-  locally quasi-finite morphism onto a normal scheme. Over a normal base the inequality between
-  coheights becomes an equality; the ring-level input is
-  `Ideal.height_eq_height_of_quasiFiniteAt`.
-* `AlgebraicGeometry.Scheme.IsQuasiAffine.of_locallyQuasiFinite`: a quasi-compact scheme with a
-  separated, locally quasi-finite morphism locally of finite type to an affine scheme is
+* {forward}`AlgebraicGeometry.Scheme.Hom.discreteTopology_fiber_of_topologicalKrullDim_le_zero`: a
+  fibre of dimension at most zero of a morphism locally of finite type is discrete.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_ne_zero_image_subset_zeroLocus`: a locally
+  quasi-finite morphism from an integral affine scheme to $`\operatorname{Spec} R` maps a proper
+  closed subset into the zero locus of a nonzero element of $`R`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_eq_of_quasiFiniteAt`: a dominant
+  morphism of integral schemes, locally of finite type, which is quasi-finite at $`x` with
+  integrally closed local ring at $`f(x)`, preserves the dimension of the local ring at $`x`;
+  {forward}`AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_eq_of_locallyQuasiFinite` is the form
+  for a locally quasi-finite morphism onto a normal scheme. Over a normal base the inequality
+  between coheights becomes an equality; the ring-level input is
+  {name}`Ideal.height_eq_height_of_quasiFiniteAt`.
+* {forward}`AlgebraicGeometry.Scheme.IsQuasiAffine.of_locallyQuasiFinite`: a quasi-compact scheme
+  with a separated, locally quasi-finite morphism locally of finite type to an affine scheme is
   quasi-affine, by Zariski's main theorem.
 
 ## References
 
 * The Stacks Project, Tag 00PK (a quasi-finite ring map has finite residue field extensions).
-* `AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_isAffineOpen_preimage` is adapted from
+* {forward}`AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_isAffineOpen_preimage` is adapted from
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Morphisms/Finite.lean`.
-* The strict monotonicity is a scheme form of `Pcf.height_eq_one_of_liesOver_heightOne` in
-  T. Dupuy, T. Tucker and Z. Wang,
+  [QPainleve/AlgebraicGeometry/Morphisms/Finite.lean][Finite].
+* The strict monotonicity is a scheme form of the source's lemma that a prime lying over a
+  height-one prime has height one in T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0), `lean/Pcf/Bounding/Divisors.lean`,
-  whose incomparability step is proved there for integral extensions of rings.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Bounding/Divisors.lean][Divisors], whose incomparability step is proved there for
+  integral extensions of rings.
 * The dominance criterion generalizes the finite case from QPainleve (Apache-2.0),
-  [`Morphisms/Finite.lean`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Morphisms/Finite.lean).
+  [Morphisms/Finite.lean][Finite].
+
+[Finite]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Morphisms/Finite.lean
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[Divisors]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean
 -/
 
 public section
@@ -122,10 +131,10 @@ instance (priority := low) LocallyQuasiFinite.of_formallyUnramified {X Y : Schem
   algebraize [(f.appLE U V e).hom]
   exact RingHom.quasiFinite_algebraMap.mpr inferInstance
 
-/-- **Residue field extensions at a quasi-finite point are finite.** If `f` is quasi-finite at
-`x`, then `κ(x)` is a finite extension of `κ(f x)`. Stacks, Lemma 00PK. The proof is adapted from
-that of Mathlib's `Algebra.IsSeparable` instance for `f.residueFieldMap x` in
-`Mathlib/AlgebraicGeometry/Morphisms/FormallyUnramified.lean`. -/
+/-- *Residue field extensions at a quasi-finite point are finite.* If {lean}`f` is quasi-finite at
+{lean}`x`, then $`\kappa(x)` is a finite extension of $`\kappa(f x)`. Stacks, Lemma 00PK. The proof
+is adapted from that of Mathlib's {name}`Algebra.IsSeparable` instance for
+{lean}`f.residueFieldMap x` in {module}`Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified`. -/
 theorem Scheme.Hom.QuasiFiniteAt.finite_residueField {X Y : Scheme.{u}} {f : X ⟶ Y} {x : X}
     (hx : f.QuasiFiniteAt x) :
     letI := (f.residueFieldMap x).hom.toAlgebra
@@ -150,9 +159,9 @@ theorem Scheme.Hom.QuasiFiniteAt.finite_residueField {X Y : Scheme.{u}} {f : X �
     exact hx
   infer_instance
 
-/-- **Residue field extensions of a locally quasi-finite morphism are finite.** If `f` is locally
-quasi-finite, then `κ(x)` is a finite extension of `κ(f x)` at every point `x`. Stacks,
-Lemma 00PK. -/
+/-- *Residue field extensions of a locally quasi-finite morphism are finite.* If {lean}`f` is
+locally quasi-finite, then $`\kappa(x)` is a finite extension of $`\kappa(f x)` at every point
+{lean}`x`. Stacks, Lemma 00PK. -/
 instance Scheme.Hom.finite_residueField {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyQuasiFinite f] (x : X) :
     letI := (f.residueFieldMap x).hom.toAlgebra
@@ -262,10 +271,10 @@ theorem Scheme.Hom.discreteTopology_fiber_of_topologicalKrullDim_le_zero {X Y : 
   have : IsLocallyArtinian (f.fiber y) := .of_topologicalKrullDim_le_zero h
   infer_instance
 
-/-- **Quasi-finite morphisms over a normal base preserve the dimension of local rings.** Let
-`f : X ⟶ Y` be a dominant morphism of integral schemes, locally of finite type. If `f` is
-quasi-finite at `x` and the local ring of `Y` at `f x` is integrally closed, then the local rings
-at `x` and at `f x` have the same dimension. -/
+/-- *Quasi-finite morphisms over a normal base preserve the dimension of local rings.* Let
+$`f : X \longrightarrow Y` be a dominant morphism of integral schemes, locally of finite type. If
+{lean}`f` is quasi-finite at {lean}`x` and the local ring of {lean}`Y` at {lean}`f x` is integrally
+closed, then the local rings at {lean}`x` and at {lean}`f x` have the same dimension. -/
 theorem Scheme.Hom.ringKrullDim_stalk_eq_of_quasiFiniteAt {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsIntegral X] [IsIntegral Y] [IsDominant f] [LocallyOfFiniteType f] {x : X}
     (hx : f.QuasiFiniteAt x) [IsIntegrallyClosed (Y.presheaf.stalk (f x))] :
@@ -298,10 +307,11 @@ theorem Scheme.Hom.ringKrullDim_stalk_eq_of_quasiFiniteAt {X Y : Scheme.{u}} (f 
     IsLocalization.AtPrime.ringKrullDim_eq_height (hU.primeIdealOf ⟨f x, e hxV⟩).asIdeal,
     Ideal.height_eq_height_of_quasiFiniteAt (hU.primeIdealOf ⟨f x, e hxV⟩).asIdeal q]
 
-/-- A locally quasi-finite dominant morphism `f : X ⟶ Y`, locally of finite type, from an integral
-scheme onto a normal scheme preserves the dimension of every local ring:
-`dim 𝒪_{X,x} = dim 𝒪_{Y,f x}` for all `x`. Normality of `X` is not needed, and `Y` is integral
-for free, being reduced and the dominant image of an irreducible scheme. -/
+/-- A locally quasi-finite dominant morphism $`f : X \longrightarrow Y`, locally of finite type,
+from an integral scheme onto a normal scheme preserves the dimension of every local ring:
+$`\dim \mathcal{O}_{X,x} = \dim \mathcal{O}_{Y,f x}` for all {lean}`x`. Normality of {lean}`X` is
+not needed, and {lean}`Y` is integral for free, being reduced and the dominant image of an
+irreducible scheme. -/
 theorem Scheme.Hom.ringKrullDim_stalk_eq_of_locallyQuasiFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsIntegral X] [IsDominant f] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     [TauCeti.AlgebraicGeometry.IsNormalScheme Y] (x : X) :
@@ -311,11 +321,12 @@ theorem Scheme.Hom.ringKrullDim_stalk_eq_of_locallyQuasiFinite {X Y : Scheme.{u}
   have : IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
   exact f.ringKrullDim_stalk_eq_of_quasiFiniteAt (f.quasiFiniteAt x)
 
-/-- **Proper closed subsets map into the zero locus of a nonzero element.** Let `π : V ⟶ Spec R`
-be a locally quasi-finite morphism from an integral affine scheme, for instance an étale morphism
-to an affine space. Then every closed subset `Z ≠ V` is mapped into the zero locus `V(h)` of some
-nonzero `h : R`. When `R` is a domain, such as `MvPolynomial (Fin m) k`, `V(h)` is a hypersurface.
-The element `h` need not generate the ideal of the closure of `π '' Z`. -/
+/-- *Proper closed subsets map into the zero locus of a nonzero element.* Let
+$`\pi : V \longrightarrow \operatorname{Spec} R` be a locally quasi-finite morphism from an integral
+affine scheme, for instance an étale morphism to an affine space. Then every closed subset
+$`Z \ne V` is mapped into the zero locus $`V(h)` of some nonzero $`h : R`. When {lean}`R` is a
+domain, such as {name}`MvPolynomial` indexed by $`\operatorname{Fin}(m)` over $`k`, $`V(h)` is a
+hypersurface. The element $`h` need not generate the ideal of the closure of $`\pi '' Z`. -/
 theorem Scheme.Hom.exists_ne_zero_image_subset_zeroLocus {R : Type u} [CommRing R]
     {V : Scheme.{u}} [IsIntegral V] [IsAffine V] (π : V ⟶ Spec (.of R)) [LocallyQuasiFinite π]
     {Z : Set V} (hZ : IsClosed Z) (hZV : Z ≠ Set.univ) :

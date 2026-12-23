@@ -6,42 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Theta.Evaluation.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translates of sections with given theta evaluations vanish together only at base points
 
-Let `O` be a valuation ring with fraction field `ℂ`, `X` a scheme over `O`, and `φ : V → X(ℂ)` a
-family of complex points of `X` over `O` with dense image, analytic everywhere and periodic under
-a full lattice `L`. Let `θ` be theta coordinates of positive type `D` along `φ` for sections `s i`
-of a line bundle `M`, and suppose that for every `a` in the dual lattice `L^⊥` an endomorphism
-`g a` of `X` moves `φ z` to `φ (z + a)`, with a lift `Λ a` to the sections of `M`, as in
-`TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_forall_exists_mem_thetaEval_eq_iff`.
+Let $`O` be a valuation ring with fraction field $`\mathbb{C}`, $`X` a scheme over $`O`, and
+$`\varphi : V \to X(\mathbb{C})` a family of complex points of $`X` over $`O` with dense image,
+analytic everywhere and periodic under a full lattice $`L`. Let $`\theta` be theta coordinates of
+positive type $`D` along $`\varphi` for sections $`s(i)` of a line bundle $`M`, and suppose that for
+every $`a` in the dual lattice $`L^\perp` an endomorphism $`g(a)` of $`X` moves $`\varphi z` to
+$`\varphi (z + a)`, with a lift $`\Lambda a` to the sections of $`M`, as in
+{name}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_forall_exists_mem_thetaEval_eq_iff`.
 
-For a finite family `f` of theta functions of type `D`, not all zero, that theorem gives a scalar
-`γ ≠ 0` and sections `t k` with theta evaluations `γ • f k`. The sections `t k` may have common
-zeros on `X` where the `s i` have none: their theta evaluations only see the complex points. But
-the sections whose nonvanishing locus lies in a given open set `W` form an `O`-module, stable
-under the lifts `Λ a` when `W` contains its preimages under the `g a`; if `W` contains the
-nonvanishing loci of the `t k`, this module contains sections with theta evaluations `θ_i`, which
-have the nonvanishing loci of the `s i`
-(`TauCeti.AlgebraicGeometry.HasThetaCoordinates.nonvanishingLocus_eq_of_thetaEval_eq`), so `W`
-contains these. When the `g a` compose additively, this applies to the union of the nonvanishing
-loci of the translates `Λ a (t k)`: these vanish together only where the `s i` do, so nowhere if
-the `s i` have no common zero.
+For a finite family $`f` of theta functions of type $`D`, not all zero, that theorem gives a scalar
+$`\gamma \ne 0` and sections $`t(k)` with theta evaluations $`\gamma \cdot f k`. The sections
+$`t(k)` may have common zeros on $`X` where the $`s(i)` have none: their theta evaluations only see
+the complex points. But the sections whose nonvanishing locus lies in a given open set $`W` form an
+$`O`-module, stable under the lifts $`\Lambda a` when $`W` contains its preimages under the $`g(a)`;
+if $`W` contains the nonvanishing loci of the $`t(k)`, this module contains sections with theta
+evaluations $`\theta_i`, which have the nonvanishing loci of the $`s(i)`
+({name}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.nonvanishingLocus_eq_of_thetaEval_eq`), so
+$`W` contains these. When the $`g(a)` compose additively, this applies to the union of the
+nonvanishing loci of the translates $`\Lambda(a)(t(k))`: these vanish together only where the
+$`s(i)` do, so nowhere if the $`s(i)` have no common zero.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_forall_iSup_nonvanishingLocus_le`:
-  when the points `φ z` are dense in `X`, a scalar `γ ≠ 0` and sections with theta evaluations
-  `γ • f k`; for any such sections, an open set that contains their nonvanishing loci and its own
-  preimages under the `g a` contains the nonvanishing loci of the `s i`.
-* `exists_ne_zero_forall_iSup_nonvanishingLocus_le_iSup`, in the same namespace: if moreover
-  `g b ≫ g a = g (a + b)` on `L^⊥`, the translates `Λ a (t k)`, `a ∈ L^⊥`, vanish together only
-  at common zeros of the `s i`.
+* {forward}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_forall_iSup_nonvanishingLocus_le`:
+  when the points $`\varphi z` are dense in $`X`, a scalar $`\gamma \ne 0` and sections with theta
+  evaluations $`\gamma \cdot f k`; for any such sections, an open set that contains their
+  nonvanishing loci and its own preimages under the $`g(a)` contains the nonvanishing loci of the
+  $`s(i)`.
+* {forward (full := TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_forall_iSup_nonvanishingLocus_le_iSup)}`exists_ne_zero_forall_iSup_nonvanishingLocus_le_iSup`,
+  in the same namespace: if moreover $`g b \gg g a = g (a + b)` on $`L^\perp`, the translates
+  $`\Lambda(a)(t(k))`, $`a \in L^\perp`, vanish together only at common zeros of the $`s(i)`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §23, for the action of the lifts of translations on sections.
+* D. Mumford, _Abelian Varieties_, §23, for the action of the lifts of translations on sections.
 -/
 
 public section
@@ -60,13 +65,14 @@ variable {O : Type} [CommRing O] [IsDomain O] [ValuationRing O] [Algebra O ℂ] 
   {M : X.Modules} [SheafOfModules.isInvertible X M] {ι : Type*} [Finite ι]
   {s : ι → Γ(M, ⊤)} {D : AppellHumbertData L} {θ : V → ι → ℂ}
 
-/-- **Open sets stable under translation that contain the nonvanishing loci.** In the situation
-of `exists_ne_zero_forall_exists_mem_thetaEval_eq_iff`, let the points `φ z` be dense in `X`. For
-every finite family `f` of theta functions of type `D`, not all zero, there is `γ ≠ 0` such that
-sections with theta evaluations `γ • f k` exist, and such that for any such sections `t k`, an
-open set `W` of `X` that contains the nonvanishing loci of the `t k` and its own preimages under
-the `g a`, `a ∈ L^⊥`, contains the nonvanishing loci of the coordinate sections `s i`; so it is
-all of `X` when these have no common zero. -/
+/-- *Open sets stable under translation that contain the nonvanishing loci.* In the situation of
+{name}`exists_ne_zero_forall_exists_mem_thetaEval_eq_iff`, let the points $`\varphi z` be dense in
+{lean}`X`. For every finite family {lean}`f` of theta functions of type {lean}`D`, not all zero,
+there is $`\gamma \ne 0` such that sections with theta evaluations $`\gamma \cdot f k` exist, and
+such that for any such sections $`t(k)`, an open set $`W` of {lean}`X` that contains the
+nonvanishing loci of the $`t(k)` and its own preimages under the $`g(a)`, $`a \in L^\perp`, contains
+the nonvanishing loci of the coordinate sections $`s(i)`; so it is all of {lean}`X` when these have
+no common zero. -/
 theorem exists_ne_zero_forall_iSup_nonvanishingLocus_le
     (hφ : ∀ z, IsAnalyticFamilyAt φ z)
     (hL : ∀ (l : L) (z : V), φ (z + l) = φ z)
@@ -111,12 +117,13 @@ theorem exists_ne_zero_forall_iSup_nonvanishingLocus_le
   rw [h.nonvanishingLocus_eq_of_thetaEval_eq hd ((funext (h.thetaEval_section i)).trans hσe.symm)]
   exact (mem_Q σ).1 hσ
 
-/-- **The translates of sections with given theta evaluations vanish together only at common
-zeros of the coordinate sections.** In the situation of
-`exists_ne_zero_forall_iSup_nonvanishingLocus_le`, suppose moreover that `g b ≫ g a = g (a + b)`
-for `a`, `b` in `L^⊥`. Then for any sections `t k` with theta evaluations `γ • f k`, the
-nonvanishing loci of the translates `Λ a (t k)`, for `a ∈ L^⊥` and all `k`, cover the nonvanishing
-loci of the `s i`; so they cover `X` when the `s i` have no common zero. -/
+/-- *The translates of sections with given theta evaluations vanish together only at common zeros of
+the coordinate sections.* In the situation of
+{name}`exists_ne_zero_forall_iSup_nonvanishingLocus_le`, suppose moreover that
+$`g b \gg g a = g (a + b)` for $`a`, $`b` in $`L^\perp`. Then for any sections $`t(k)` with theta
+evaluations $`\gamma \cdot f k`, the nonvanishing loci of the translates $`\Lambda(a)(t(k))`, for
+$`a \in L^\perp` and all $`k`, cover the nonvanishing loci of the $`s(i)`; so they cover {lean}`X`
+when the $`s(i)` have no common zero. -/
 theorem exists_ne_zero_forall_iSup_nonvanishingLocus_le_iSup
     (hφ : ∀ z, IsAnalyticFamilyAt φ z)
     (hL : ∀ (l : L) (z : V), φ (z + l) = φ z)

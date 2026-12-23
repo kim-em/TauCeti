@@ -9,63 +9,69 @@ public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.HuberPair
 public import TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basis
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Pair.Basic
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tilting map on adic spectra
 
-Let `B` be a complete Hausdorff uniform Tate ring in which `p` is topologically nilpotent, and
-assume its tilt `B♭ = uniformTilt p B` is a Tate ring (which holds whenever `B` is a perfectoid
-Tate ring, or more generally receives a continuous homomorphism from a perfectoid Tate ring).
-Given a Huber pair `P = (B, B⁺)` with tilted pair `P♭ = (B♭, B♭⁺)`, a point `x ∈ Spa(B, B⁺)`
-represented by a continuous valuation `v_x` pulls back along the multiplicative sharp map
-`♯ : B♭ → B` (`x ↦ x⁽⁰⁾`) to a continuous valuation `v_x ∘ ♯` (`Valuation.uniformTilt`) on
-`B♭` taking values `≤ 1` on `B♭⁺`.
+Let $`B` be a complete Hausdorff uniform Tate ring in which $`p` is topologically nilpotent, and
+assume its tilt `B♭ = uniformTilt p B` is a Tate ring (which holds whenever $`B` is a perfectoid
+Tate ring, or more generally receives a continuous homomorphism from a perfectoid Tate ring). Given
+a Huber pair $`P = (B, B^+)` with tilted pair `P♭ = (B♭, B♭⁺)`, a point `x ∈ Spa(B, B⁺)` represented
+by a continuous valuation $`v_x` pulls back along the multiplicative sharp map `♯ : B♭ → B`
+($`x \mapsto x^{(0)}`) to a continuous valuation `v_x ∘ ♯` ({name}`Valuation.uniformTilt`) on `B♭`
+taking values $`\le 1` on `B♭⁺`.
 
-This defines the *tilting map* `spaTilt P : spa P.plus → spa (P.tilt (p := p)).plus`, which:
+This defines the _tilting map_ `spaTilt P : spa P.plus → spa (P.tilt (p := p)).plus`, which:
 
 * is characterized by `(spaTilt P x)(f) ≤ (spaTilt P x)(g) ↔ x(f♯) ≤ x(g♯)`;
 * gives the tilted point `x♭ = spaTilt P x` with support ideal `♯ ⁻¹' supp(x)`;
-* pulls back rational subsets `R(T / s)` of `Spa(B♭, B♭⁺)` to `R(T♯ / s♯)` on `Spa(B, B⁺)` and
+* pulls back rational subsets $`R(T / s)` of `Spa(B♭, B♭⁺)` to `R(T♯ / s♯)` on `Spa(B, B⁺)` and
   preserves the rational family `spaRationalFamily` and `spaRationalOpens`;
 * is continuous, and functorial in morphisms of Huber pairs;
-* for a perfect ring `B` of characteristic `p`, agrees with `(Pair.tiltPairHomOfCharP P).spaComap`
+* for a perfect ring $`B` of characteristic $`p`, agrees with `(Pair.tiltPairHomOfCharP P).spaComap`
   and has two-sided inverse `(Pair.tiltPairHomOfCharPSymm P).spaComap`.
 
 ## Main definitions
 
-* `TauCeti.PerfectoidSpace.spaTilt`: the continuous tilting map `spa P.plus → spa (P.tilt).plus`.
+* {forward}`TauCeti.PerfectoidSpace.spaTilt`: the continuous tilting map
+  `spa P.plus → spa (P.tilt).plus`.
 
 ## Main results
 
-* `TauCeti.PerfectoidSpace.spaTilt_val`: underlying valuation-spectrum point via
-  `Valuation.uniformTilt`.
-* `TauCeti.PerfectoidSpace.spaTilt_vle_iff`, `TauCeti.PerfectoidSpace.spaTilt_vlt_iff`:
-  valuative comparisons at `spaTilt P x` are comparisons at `x` after applying `♯`.
-* `TauCeti.PerfectoidSpace.mem_supp_spaTilt_iff`, `TauCeti.PerfectoidSpace.supp_spaTilt`:
-  support of the tilted point.
-* `TauCeti.PerfectoidSpace.spaTilt_eq_of_vle_iff`: uniqueness of `spaTilt P x` from its
+* {forward}`TauCeti.PerfectoidSpace.spaTilt_val`: underlying valuation-spectrum point via
+  {name}`Valuation.uniformTilt`.
+* {forward}`TauCeti.PerfectoidSpace.spaTilt_vle_iff`,
+  {forward}`TauCeti.PerfectoidSpace.spaTilt_vlt_iff`: valuative comparisons at `spaTilt P x` are
+  comparisons at $`x` after applying `♯`.
+* {forward}`TauCeti.PerfectoidSpace.mem_supp_spaTilt_iff`,
+  {forward}`TauCeti.PerfectoidSpace.supp_spaTilt`: support of the tilted point.
+* {forward}`TauCeti.PerfectoidSpace.spaTilt_eq_of_vle_iff`: uniqueness of `spaTilt P x` from its
   valuative relation on sharp images.
-* `TauCeti.PerfectoidSpace.continuous_spaTilt`: continuity of `spaTilt P`.
-* `TauCeti.PerfectoidSpace.spaTilt_preimage_rationalSubset`,
-  `TauCeti.PerfectoidSpace.comap_spaTilt_spaBasicOpen`,
-  `TauCeti.PerfectoidSpace.spaTilt_preimage_mem_spaRationalFamily`,
-  `TauCeti.PerfectoidSpace.comap_spaTilt_mem_spaRationalOpens`: preimages of rational subsets and
-  rational opens.
-* `TauCeti.PerfectoidSpace.spaTilt_spaComap`, `TauCeti.PerfectoidSpace.spaTilt_comp_spaComap`:
-  naturality for morphisms of Huber pairs.
-* `TauCeti.PerfectoidSpace.spaTilt_eq_spaComap_tiltPairHomOfCharP`,
-  `TauCeti.PerfectoidSpace.spaComap_tiltPairHomOfCharPSymm_spaTilt`,
-  `TauCeti.PerfectoidSpace.spaComap_tiltPairHomOfCharPSymm_comp_spaTilt`,
-  `TauCeti.PerfectoidSpace.spaTilt_spaComap_tiltPairHomOfCharPSymm`,
-  `TauCeti.PerfectoidSpace.spaTilt_comp_spaComap_tiltPairHomOfCharPSymm`: for a perfect ring `B`
-  of characteristic `p`, `spaTilt` agrees with `(Pair.tiltPairHomOfCharP P).spaComap` and is
-  mutually inverse to `(Pair.tiltPairHomOfCharPSymm P).spaComap`.
+* {forward}`TauCeti.PerfectoidSpace.continuous_spaTilt`: continuity of `spaTilt P`.
+* {forward}`TauCeti.PerfectoidSpace.spaTilt_preimage_rationalSubset`,
+  {forward}`TauCeti.PerfectoidSpace.comap_spaTilt_spaBasicOpen`,
+  {forward}`TauCeti.PerfectoidSpace.spaTilt_preimage_mem_spaRationalFamily`,
+  {forward}`TauCeti.PerfectoidSpace.comap_spaTilt_mem_spaRationalOpens`: preimages of rational
+  subsets and rational opens.
+* {forward}`TauCeti.PerfectoidSpace.spaTilt_spaComap`,
+  {forward}`TauCeti.PerfectoidSpace.spaTilt_comp_spaComap`: naturality for morphisms of Huber pairs.
+* {forward}`TauCeti.PerfectoidSpace.spaTilt_eq_spaComap_tiltPairHomOfCharP`,
+  {forward}`TauCeti.PerfectoidSpace.spaComap_tiltPairHomOfCharPSymm_spaTilt`,
+  {forward}`TauCeti.PerfectoidSpace.spaComap_tiltPairHomOfCharPSymm_comp_spaTilt`,
+  {forward}`TauCeti.PerfectoidSpace.spaTilt_spaComap_tiltPairHomOfCharPSymm`,
+  {forward}`TauCeti.PerfectoidSpace.spaTilt_comp_spaComap_tiltPairHomOfCharPSymm`: for a perfect
+  ring $`B` of characteristic $`p`, {forward (full := TauCeti.PerfectoidSpace.spaTilt)}`spaTilt`
+  agrees with `(Pair.tiltPairHomOfCharP P).spaComap` and is mutually inverse to
+  `(Pair.tiltPairHomOfCharPSymm P).spaComap`.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §6, Theorem 6.3 and proof.
-* P. Scholze, *Étale cohomology of diamonds*, §3, Theorem 3.12.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*, Arizona
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §6, Theorem 6.3 and proof.
+* P. Scholze, _Étale cohomology of diamonds_, §3, Theorem 3.12.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_, Arizona
   Winter School 2017, Lemma 2.6.12.
 -/
 
@@ -81,9 +87,9 @@ variable {p : ℕ} [hp : Fact p.Prime] {B : Type*} [CommRing B] [UniformSpace B]
   [IsUniformAddGroup B] [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
   [IsUniform B] [Fact (IsTopologicallyNilpotent (p : B))] [IsTateRing (uniformTilt p B)]
 
-/-- **The tilting map on adic spectra** `Spa(B, B⁺) → Spa(B♭, B♭⁺)`: sends a point `x` to the
-point `x♭` whose underlying valuation is `v_x ∘ ♯` (Scholze, *Perfectoid spaces*, Theorem 6.3;
-Kedlaya, *AWS 2017*, Lemma 2.6.12). -/
+/-- *The tilting map on adic spectra* `Spa(B, B⁺) → Spa(B♭, B♭⁺)`: sends a point {lean}`x` to the
+point `x♭` whose underlying valuation is `v_x ∘ ♯` (Scholze, _Perfectoid spaces_, Theorem 6.3;
+Kedlaya, _AWS 2017_, Lemma 2.6.12). -/
 noncomputable def spaTilt (P : Pair B) (x : spa P.plus) : spa (P.tilt (p := p)).plus :=
   ⟨ofValuation (x.val.valuation.uniformTilt
       ((isContinuous_def x.val).mp ((mem_spa_iff P.plus x.val).mp x.property).1)),
@@ -99,14 +105,15 @@ noncomputable def spaTilt (P : Pair B) (x : spa P.plus) : spa (P.tilt (p := p)).
             (uniformTilt.mem_plusSubring_iff_coeff_zero.mp ha)⟩⟩
 
 /-- The underlying valuation-spectrum point of `spaTilt P x` is represented by
-`Valuation.uniformTilt` applied to a representative valuation of `x`. -/
+{name}`Valuation.uniformTilt` applied to a representative valuation of {lean}`x`. -/
 theorem spaTilt_val (P : Pair B) (x : spa P.plus) :
     (spaTilt (p := p) P x).val =
       ofValuation (x.val.valuation.uniformTilt
         ((isContinuous_def x.val).mp ((mem_spa_iff P.plus x.val).mp x.property).1)) :=
   (rfl)
 
-/-- **Characterisation of `spaTilt`**: `(spaTilt P x)(f) ≤ (spaTilt P x)(g)` iff `x(f♯) ≤ x(g♯)`. -/
+/-- *Characterisation of {name}`spaTilt`*:
+$`(\operatorname{spaTilt}(P, x))(f) \le (\operatorname{spaTilt}(P, x))(g)` iff `x(f♯) ≤ x(g♯)`. -/
 @[simp]
 theorem spaTilt_vle_iff (P : Pair B) (x : spa P.plus) (f g : uniformTilt p B) :
     (spaTilt (p := p) P x).val.toValuativeRel.vle f g ↔
@@ -114,8 +121,8 @@ theorem spaTilt_vle_iff (P : Pair B) (x : spa P.plus) (f g : uniformTilt p B) :
   rw [spaTilt_val, vle_ofValuation, Valuation.uniformTilt_apply, Valuation.uniformTilt_apply]
   exact valuation_le_iff x.val _ _
 
-/-- **Strict comparison under `spaTilt`**: `(spaTilt P x)(f) < (spaTilt P x)(g)` iff
-`x(f♯) < x(g♯)`. -/
+/-- *Strict comparison under {name}`spaTilt`*:
+$`(\operatorname{spaTilt}(P, x))(f) < (\operatorname{spaTilt}(P, x))(g)` iff `x(f♯) < x(g♯)`. -/
 @[simp]
 theorem spaTilt_vlt_iff (P : Pair B) (x : spa P.plus) (f g : uniformTilt p B) :
     (spaTilt (p := p) P x).val.toValuativeRel.vlt f g ↔
@@ -127,7 +134,7 @@ theorem mem_supp_spaTilt_iff (P : Pair B) (x : spa P.plus) (f : uniformTilt p B)
     f ∈ (spaTilt (p := p) P x).val.supp ↔ uniformTilt.coeff p B 0 f ∈ x.val.supp := by
   simp only [mem_supp_iff, spaTilt_vle_iff, uniformTilt.coeff_zero]
 
-/-- The support ideal of `x♭` is the preimage under `♯` of the support ideal of `x`. -/
+/-- The support ideal of `x♭` is the preimage under `♯` of the support ideal of {lean}`x`. -/
 theorem supp_spaTilt (P : Pair B) (x : spa P.plus) :
     ((spaTilt (p := p) P x).val.supp : Set (uniformTilt p B)) =
       (uniformTilt.coeff p B 0) ⁻¹' (x.val.supp : Set B) := by
@@ -135,7 +142,7 @@ theorem supp_spaTilt (P : Pair B) (x : spa P.plus) :
   simp
 
 /-- Uniqueness of the tilted point: any point of `Spa(B♭, B♭⁺)` whose valuative relation agrees
-with `x` on sharp images equals `spaTilt P x`. -/
+with {lean}`x` on sharp images equals `spaTilt P x`. -/
 theorem spaTilt_eq_of_vle_iff (P : Pair B) {x : spa P.plus} {y : spa (P.tilt (p := p)).plus}
     (h : ∀ f g, y.val.toValuativeRel.vle f g ↔
       x.val.toValuativeRel.vle (uniformTilt.coeff p B 0 f) (uniformTilt.coeff p B 0 g)) :
@@ -143,7 +150,7 @@ theorem spaTilt_eq_of_vle_iff (P : Pair B) {x : spa P.plus} {y : spa (P.tilt (p 
   Subtype.ext (ValuationSpectrum.ext' fun f g ↦ (spaTilt_vle_iff P x f g).trans (h f g).symm)
 
 open scoped Classical in
-/-- Preimage of a rational subset under `spaTilt` (Scholze, *Perfectoid spaces*, proof of
+/-- Preimage of a rational subset under {name}`spaTilt` (Scholze, _Perfectoid spaces_, proof of
 Theorem 6.3): `spaTilt⁻¹(R(T / s)) = R(T♯ / s♯)`. -/
 theorem spaTilt_preimage_rationalSubset (P : Pair B) (T : Finset (uniformTilt p B))
     (s : uniformTilt p B) :
@@ -155,7 +162,7 @@ theorem spaTilt_preimage_rationalSubset (P : Pair B) (T : Finset (uniformTilt p 
     Finset.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, spaTilt_vle_iff,
     uniformTilt.coeff_zero]
 
-/-- **Continuity of the tilting map**: `spaTilt P : spa P.plus → spa (P.tilt).plus` is
+/-- *Continuity of the tilting map*: `spaTilt P : spa P.plus → spa (P.tilt).plus` is
 continuous. -/
 @[fun_prop, continuity]
 theorem continuous_spaTilt (P : Pair B) : Continuous (spaTilt (p := p) P) := by
@@ -167,8 +174,8 @@ theorem continuous_spaTilt (P : Pair B) : Continuous (spaTilt (p := p) P) := by
   exact isOpen_val_preimage_rationalSubset _ _ _
 
 open scoped Classical in
-/-- Preimage of a basic open `spaBasicOpen` under `spaTilt` as an equality in
-`TopologicalSpace.Opens`. -/
+/-- Preimage of a basic open {name}`spaBasicOpen` under {name}`spaTilt` as an equality in
+{name}`TopologicalSpace.Opens`. -/
 @[simp]
 theorem comap_spaTilt_spaBasicOpen (P : Pair B) (T : Finset (uniformTilt p B))
     (s : uniformTilt p B) :
@@ -215,7 +222,7 @@ variable {p : ℕ} [Fact p.Prime] {B C : Type*} [CommRing B] [UniformSpace B]
   [CompleteSpace C] [T2Space C] [IsUniform C] [Fact (IsTopologicallyNilpotent (p : C))]
   [IsTateRing (uniformTilt p C)]
 
-/-- **Naturality of `spaTilt`**, pointwise: for a morphism `φ : P → Q` of Huber pairs,
+/-- *Naturality of {name}`spaTilt`*, pointwise: for a morphism $`\varphi : P \to Q` of Huber pairs,
 `spaTilt P (φ.spaComap x) = φ♭.spaComap (spaTilt Q x)`. -/
 @[simp]
 theorem spaTilt_spaComap {P : Pair B} {Q : Pair C} (φ : Pair.Hom P Q) (x : spa Q.plus) :
@@ -224,7 +231,7 @@ theorem spaTilt_spaComap {P : Pair B} {Q : Pair C} (φ : Pair.Hom P Q) (x : spa 
   rw [Pair.Hom.spaComap_val, Pair.Hom.spaComap_val]
   simp
 
-/-- **Naturality of `spaTilt`**: `spaTilt P ∘ φ.spaComap = φ♭.spaComap ∘ spaTilt Q`. -/
+/-- *Naturality of {name}`spaTilt`*: `spaTilt P ∘ φ.spaComap = φ♭.spaComap ∘ spaTilt Q`. -/
 theorem spaTilt_comp_spaComap {P : Pair B} {Q : Pair C} (φ : Pair.Hom P Q) :
     spaTilt (p := p) P ∘ φ.spaComap = (φ.tilt (p := p)).spaComap ∘ spaTilt (p := p) Q :=
   funext (spaTilt_spaComap φ)
@@ -238,8 +245,9 @@ variable {p : ℕ} [Fact p.Prime] {B : Type*} [CommRing B] [UniformSpace B]
   [IsUniform B] [Fact (IsTopologicallyNilpotent (p : B))] [CharP B p] [PerfectRing B p]
   [IsTateRing (uniformTilt p B)]
 
-/-- **For a perfect ring `B` of characteristic `p`, `spaTilt` is the pullback along
-`uniformTilt.equivOfCharP`**: specifically `spaTilt P = (Pair.tiltPairHomOfCharP P).spaComap`. -/
+/-- *For a perfect ring {lean}`B` of characteristic {lean}`p`, {name}`spaTilt` is the pullback along
+{name}`uniformTilt.equivOfCharP`*: specifically
+{lean}`spaTilt P = (Pair.tiltPairHomOfCharP P).spaComap`. -/
 theorem spaTilt_eq_spaComap_tiltPairHomOfCharP (P : Pair B) :
     spaTilt (p := p) P = (Pair.tiltPairHomOfCharP (p := p) P).spaComap := by
   funext x
@@ -247,8 +255,8 @@ theorem spaTilt_eq_spaComap_tiltPairHomOfCharP (P : Pair B) :
   rw [Pair.Hom.spaComap_val]
   simp
 
-/-- For a perfect ring `B` of characteristic `p`, pullback along
-`Pair.tiltPairHomOfCharPSymm` is left inverse to `spaTilt`, pointwise. -/
+/-- For a perfect ring {lean}`B` of characteristic {lean}`p`, pullback along
+{name}`Pair.tiltPairHomOfCharPSymm` is left inverse to {name}`spaTilt`, pointwise. -/
 @[simp]
 theorem spaComap_tiltPairHomOfCharPSymm_spaTilt (P : Pair B) (x : spa P.plus) :
     (Pair.tiltPairHomOfCharPSymm (p := p) P).spaComap (spaTilt (p := p) P x) = x := by
@@ -258,15 +266,15 @@ theorem spaComap_tiltPairHomOfCharPSymm_spaTilt (P : Pair B) (x : spa P.plus) :
   rw [Pair.Hom.spaComap_val]
   simp
 
-/-- For a perfect ring `B` of characteristic `p`, pullback along
-`Pair.tiltPairHomOfCharPSymm` is left inverse to `spaTilt`. -/
+/-- For a perfect ring {lean}`B` of characteristic {lean}`p`, pullback along
+{name}`Pair.tiltPairHomOfCharPSymm` is left inverse to {name}`spaTilt`. -/
 @[simp]
 theorem spaComap_tiltPairHomOfCharPSymm_comp_spaTilt (P : Pair B) :
     (Pair.tiltPairHomOfCharPSymm (p := p) P).spaComap ∘ spaTilt (p := p) P = id :=
   funext (spaComap_tiltPairHomOfCharPSymm_spaTilt P)
 
-/-- For a perfect ring `B` of characteristic `p`, pullback along
-`Pair.tiltPairHomOfCharPSymm` is right inverse to `spaTilt`, pointwise. -/
+/-- For a perfect ring {lean}`B` of characteristic {lean}`p`, pullback along
+{name}`Pair.tiltPairHomOfCharPSymm` is right inverse to {name}`spaTilt`, pointwise. -/
 @[simp]
 theorem spaTilt_spaComap_tiltPairHomOfCharPSymm (P : Pair B) (y : spa (P.tilt (p := p)).plus) :
     spaTilt (p := p) P ((Pair.tiltPairHomOfCharPSymm (p := p) P).spaComap y) = y := by
@@ -274,8 +282,8 @@ theorem spaTilt_spaComap_tiltPairHomOfCharPSymm (P : Pair B) (y : spa (P.tilt (p
   rw [Pair.Hom.spaComap_val]
   simp
 
-/-- For a perfect ring `B` of characteristic `p`, pullback along
-`Pair.tiltPairHomOfCharPSymm` is right inverse to `spaTilt`. -/
+/-- For a perfect ring {lean}`B` of characteristic {lean}`p`, pullback along
+{name}`Pair.tiltPairHomOfCharPSymm` is right inverse to {name}`spaTilt`. -/
 @[simp]
 theorem spaTilt_comp_spaComap_tiltPairHomOfCharPSymm (P : Pair B) :
     spaTilt (p := p) P ∘ (Pair.tiltPairHomOfCharPSymm (p := p) P).spaComap = id :=

@@ -11,51 +11,58 @@ public import TauCeti.RingTheory.Regular.RegularSequence
 import Mathlib.RingTheory.Regular.Flat
 
 import TauCeti.RingTheory.Regular.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extending sections of `M~` across a closed subset of depth at least two
+# Extending sections of $`\widetilde{M}` across a closed subset of depth at least two
 
-Let `M` be a module over a commutative ring `R` and `U` an open subset of `Spec R`. If `a, b` is a
-weakly `M`-regular sequence whose basic opens `D(a)` and `D(b)` lie in `U`, then every section of
-`M~` over `U` comes from a unique element of `M`: the map `M → M~(U)` is bijective. This is the
-algebraic Hartogs principle for `M~` on the affine scheme `Spec R`.
+Let $`M` be a module over a commutative ring $`R` and $`U` an open subset of
+$`\operatorname{Spec} R`. If $`a, b` is a weakly $`M`-regular sequence whose basic opens $`D(a)` and
+$`D(b)` lie in $`U`, then every section of $`\widetilde{M}` over $`U` comes from a unique element of
+$`M`: the map $`M \to \widetilde{M}(U)` is bijective. This is the algebraic Hartogs principle for
+$`\widetilde{M}` on the affine scheme $`\operatorname{Spec} R`.
 
-For a finite module `M` over a Noetherian ring, the hypothesis is implied by a condition at the
-points outside `U`: if `depth M_p ≥ 2` for every prime `p ∉ U`, the vanishing ideal of the
-complement of `U` contains a weakly `M`-regular sequence of length two
-(`TauCeti.exists_isWeaklyRegular_of_le_depth_localizedModule`). So sections of `M~` extend
-uniquely across a closed subset all of whose points have depth at least two (Stacks, Lemma 31.5.11
-(0E9I), for the affine scheme `Spec R` and the quasi-coherent sheaf `M~`). For instance, for
-`M = R = k[x, y]` it gives `Γ(𝔸² ∖ {0}, 𝒪) = k[x, y]`, since `k[x, y]_{(x, y)}` has depth two.
+For a finite module $`M` over a Noetherian ring, the hypothesis is implied by a condition at the
+points outside $`U`: if $`\operatorname{depth}(M_p) \ge 2` for every prime $`p \notin U`, the
+vanishing ideal of the complement of $`U` contains a weakly $`M`-regular sequence of length two
+({name}`TauCeti.exists_isWeaklyRegular_of_le_depth_localizedModule`). So sections of
+$`\widetilde{M}` extend uniquely across a closed subset all of whose points have depth at least two
+(Stacks, Lemma 31.5.11 (0E9I), for the affine scheme $`\operatorname{Spec} R` and the quasi-coherent
+sheaf $`\widetilde{M}`). For instance, for $`M = R = k[x, y]` it gives
+$`\Gamma(\mathbb{A}^2 \setminus \{0\}, \mathcal{O}) = k[x, y]`, since $`k[x, y]_{(x, y)}` has depth
+two.
 
-The proof is elementary. A section `s` over `U` restricts to fractions `x / aⁿ` on `D(a)` and
-`y / bᵐ` on `D(b)`. Their agreement on `D(ab)` gives `bʲ x ∈ aⁿ M` for some `j`, so `x = aⁿ c`
-because `b` is regular modulo `a`. Then `s` and `c` agree on `D(a)`, and since `a` is `M`-regular, a
-section over `U` is determined by its restriction to `U ∩ D(a)`.
+The proof is elementary. A section $`s` over $`U` restricts to fractions $`x / a^n` on $`D(a)` and
+$`y / b^m` on $`D(b)`. Their agreement on $`D(ab)` gives $`b^j x \in a^n M` for some $`j`, so
+$`x = a^n c` because $`b` is regular modulo $`a`. Then $`s` and $`c` agree on $`D(a)`, and since
+$`a` is $`M`-regular, a section over $`U` is determined by its restriction to $`U \cap D(a)`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.StructureSheaf.res_injective_of_isSMulRegular`: for an `M`-regular
-  element `a`, a section of `M~` over `U` is determined by its restriction to any open `V ⊆ U`
-  containing `U ∩ D(a)`.
-* `TauCeti.AlgebraicGeometry.StructureSheaf.toOpenₗ_injective_of_isSMulRegular`: `M → M~(U)` is
-  injective when `D(a) ⊆ U` for an `M`-regular `a`.
-* `TauCeti.AlgebraicGeometry.StructureSheaf.toOpenₗ_bijective_of_isWeaklyRegular`: `M → M~(U)` is
-  bijective when `D(a), D(b) ⊆ U` for a weakly `M`-regular sequence `a, b`.
-* `TauCeti.AlgebraicGeometry.StructureSheaf.exists_isWeaklyRegular_basicOpen_le_of_two_le_depth`:
-  for a finite module over a Noetherian ring with `depth M_p ≥ 2` at every prime `p ∉ U`, there
-  is a weakly `M`-regular sequence `a, b` with `D(a), D(b) ⊆ U`.
-* `TauCeti.AlgebraicGeometry.StructureSheaf.toOpenₗ_bijective_of_two_le_depth`: for a finite
-  module over a Noetherian ring, `M → M~(U)` is bijective when `depth M_p ≥ 2` at every prime
-  `p ∉ U`.
-* `TauCeti.AlgebraicGeometry.tilde_toOpen_bijective_of_two_le_depth`: the same statement for the
-  sheaf of modules `M~` on the scheme `Spec R`.
-* `TauCeti.AlgebraicGeometry.Spec.presheaf_map_leTop_bijective_iff`: restriction of sections of
-  `Spec R` to `U` is bijective exactly when `R → 𝒪(U)` is, so the statements above for `M = R`
-  describe sections of the scheme `Spec R`.
-* `TauCeti.AlgebraicGeometry.isIso_appTop_pullback_fst_ι_of_isWeaklyRegular`: for a flat
-  `R`-algebra `C` and `D(a), D(b) ⊆ U` with `a, b` weakly regular on `R`, global sections of
-  `Spec C` do not change under restriction to the preimage of `U`.
+* {forward}`TauCeti.AlgebraicGeometry.StructureSheaf.res_injective_of_isSMulRegular`: for an
+  $`M`-regular element $`a`, a section of $`\widetilde{M}` over $`U` is determined by its
+  restriction to any open $`V \subseteq U` containing $`U \cap D(a)`.
+* {forward}`TauCeti.AlgebraicGeometry.StructureSheaf.toOpenₗ_injective_of_isSMulRegular`:
+  $`M \to \widetilde{M}(U)` is injective when $`D(a) \subseteq U` for an $`M`-regular $`a`.
+* {forward}`TauCeti.AlgebraicGeometry.StructureSheaf.toOpenₗ_bijective_of_isWeaklyRegular`:
+  $`M \to \widetilde{M}(U)` is bijective when $`D(a), D(b) \subseteq U` for a weakly $`M`-regular
+  sequence $`a, b`.
+* {forward}`TauCeti.AlgebraicGeometry.StructureSheaf.exists_isWeaklyRegular_basicOpen_le_of_two_le_depth`:
+  for a finite module over a Noetherian ring with $`\operatorname{depth}(M_p) \ge 2` at every prime
+  $`p \notin U`, there is a weakly $`M`-regular sequence $`a, b` with $`D(a), D(b) \subseteq U`.
+* {forward}`TauCeti.AlgebraicGeometry.StructureSheaf.toOpenₗ_bijective_of_two_le_depth`: for a
+  finite module over a Noetherian ring, $`M \to \widetilde{M}(U)` is bijective when
+  $`\operatorname{depth}(M_p) \ge 2` at every prime $`p \notin U`.
+* {forward}`TauCeti.AlgebraicGeometry.tilde_toOpen_bijective_of_two_le_depth`: the same statement
+  for the sheaf of modules $`\widetilde{M}` on the scheme $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.Spec.presheaf_map_leTop_bijective_iff`: restriction of
+  sections of $`\operatorname{Spec} R` to $`U` is bijective exactly when $`R \to \mathcal{O}(U)` is,
+  so the statements above for $`M = R` describe sections of the scheme $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_appTop_pullback_fst_ι_of_isWeaklyRegular`: for a flat
+  $`R`-algebra $`C` and $`D(a), D(b) \subseteq U` with $`a, b` weakly regular on $`R`, global
+  sections of $`\operatorname{Spec} C` do not change under restriction to the preimage of $`U`.
 
 ## References
 
@@ -76,8 +83,8 @@ namespace StructureSheaf
 
 variable {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Let `a` be `M`-regular. A section of `M~` over `U` vanishing at every point of `U ∩ D(a)`
-vanishes. -/
+/-- Let {lean}`a` be {lean}`M`-regular. A section of $`\widetilde{M}` over {lean}`U` vanishing at
+every point of $`U \cap D(a)` vanishes. -/
 private lemma eq_zero_of_isSMulRegular {U : Opens (PrimeSpectrum.Top R)} {a : R}
     (ha : IsSMulRegular M a) (s : (structureSheafInType R M).obj.obj (op U))
     (hs : ∀ x : U, x.val ∈ basicOpen a → s.val x = 0) : s = 0 := by
@@ -109,8 +116,9 @@ private lemma eq_zero_of_isSMulRegular {U : Opens (PrimeSpectrum.Top R)} {a : R}
     (LocalizedModule.zero_mk 1)
   simp [hgk]
 
-/-- Let `a` be `M`-regular and `V ⊆ U` opens of `Spec R` with `U ∩ D(a) ⊆ V`. A section of `M~`
-over `U` is determined by its restriction to `V`. -/
+/-- Let {lean}`a` be {lean}`M`-regular and $`V \subseteq U` opens of $`\operatorname{Spec} R` with
+$`U \cap D(a) \subseteq V`. A section of $`\widetilde{M}` over {lean}`U` is determined by its
+restriction to {lean}`V`. -/
 theorem res_injective_of_isSMulRegular {U V : Opens (PrimeSpectrum.Top R)} (hVU : V ≤ U) {a : R}
     (ha : IsSMulRegular M a) (haV : U ⊓ basicOpen a ≤ V) :
     Function.Injective ((structureSheafInType R M).obj.map (homOfLE hVU).op) := by
@@ -120,7 +128,8 @@ theorem res_injective_of_isSMulRegular {U V : Opens (PrimeSpectrum.Top R)} (hVU 
   have := congrArg (fun r ↦ r.val ⟨x.val, haV ⟨x.property, hx⟩⟩) hst
   exact sub_eq_zero.2 this
 
-/-- Let `a` be `M`-regular. If `D(a) ⊆ U`, then `M → M~(U)` is injective. -/
+/-- Let {lean}`a` be {lean}`M`-regular. If $`D(a) \subseteq U`, then $`M \to \widetilde{M}(U)` is
+injective. -/
 theorem toOpenₗ_injective_of_isSMulRegular {U : Opens (PrimeSpectrum.Top R)} {a : R}
     (ha : IsSMulRegular M a) (haU : basicOpen a ≤ U) : Function.Injective (toOpenₗ R M U) := by
   refine (injective_iff_map_eq_zero _).2 fun m hm ↦ ?_
@@ -130,9 +139,10 @@ theorem toOpenₗ_injective_of_isSMulRegular {U : Opens (PrimeSpectrum.Top R)} {
     (IsLocalizedModule.eq_zero_iff (.powers a) (toOpenₗ R M (basicOpen a))).1 hres
   exact (ha.pow k).right_eq_zero_of_smul hk
 
-/-- **Algebraic Hartogs principle.** Let `a, b` be a weakly `M`-regular sequence. If `D(a)` and
-`D(b)` lie in the open subset `U` of `Spec R`, then `M → M~(U)` is bijective: every section of `M~`
-over `U` comes from a unique element of `M`. -/
+/-- *Algebraic Hartogs principle.* Let $`a, b` be a weakly {lean}`M`-regular sequence. If $`D(a)`
+and $`D(b)` lie in the open subset {lean}`U` of $`\operatorname{Spec} R`, then
+$`M \to \widetilde{M}(U)` is bijective: every section of $`\widetilde{M}` over {lean}`U` comes from
+a unique element of {lean}`M`. -/
 theorem toOpenₗ_bijective_of_isWeaklyRegular {U : Opens (PrimeSpectrum.Top R)} {a b : R}
     (h : IsWeaklyRegular M [a, b]) (haU : basicOpen a ≤ U) (hbU : basicOpen b ≤ U) :
     Function.Bijective (toOpenₗ R M U) := by
@@ -182,9 +192,10 @@ theorem toOpenₗ_bijective_of_isWeaklyRegular {U : Opens (PrimeSpectrum.Top R)}
     (⟨a ^ n, n, rfl⟩ : Submonoid.powers a) ?_
   simp only [hc, hx, Submonoid.smul_def, map_smul]
 
-/-- Let `M` be a finite module over a Noetherian ring `R` and `U` an open subset of `Spec R` such
-that `depth M_p ≥ 2` for every prime `p ∉ U`. Then there is a weakly `M`-regular sequence `a, b`
-with `D(a), D(b) ⊆ U`, taken from the vanishing ideal of the complement of `U`. -/
+/-- Let {lean}`M` be a finite module over a Noetherian ring {lean}`R` and {lean}`U` an open subset
+of $`\operatorname{Spec} R` such that $`\operatorname{depth}(M_p) \ge 2` for every prime
+$`p \notin U`. Then there is a weakly {lean}`M`-regular sequence $`a, b` with
+$`D(a), D(b) \subseteq U`, taken from the vanishing ideal of the complement of {lean}`U`. -/
 theorem exists_isWeaklyRegular_basicOpen_le_of_two_le_depth [IsNoetherianRing R]
     [Module.Finite R M] (U : Opens (PrimeSpectrum.Top R))
     (h : ∀ p : PrimeSpectrum R, p ∉ U → 2 ≤ depth (ModuleCat.of (Localization.AtPrime p.asIdeal)
@@ -203,9 +214,10 @@ theorem exists_isWeaklyRegular_basicOpen_le_of_two_le_depth [IsNoetherianRing R]
     exact hq ((PrimeSpectrum.mem_vanishingIdeal _ _).1 (hmem r hr) q hqU)
   exact ⟨a, b, hreg, hD a (by simp), hD b (by simp)⟩
 
-/-- **Hartogs principle for the structure sheaf of a module.** Let `M` be a finite module over a
-Noetherian ring `R` and `U` an open subset of `Spec R` such that `depth M_p ≥ 2` for every prime
-`p ∉ U`. Then every section of `M~` over `U` comes from a unique element of `M`. -/
+/-- *Hartogs principle for the structure sheaf of a module.* Let {lean}`M` be a finite module over a
+Noetherian ring {lean}`R` and {lean}`U` an open subset of $`\operatorname{Spec} R` such that
+$`\operatorname{depth}(M_p) \ge 2` for every prime $`p \notin U`. Then every section of
+$`\widetilde{M}` over {lean}`U` comes from a unique element of {lean}`M`. -/
 theorem toOpenₗ_bijective_of_two_le_depth [IsNoetherianRing R] [Module.Finite R M]
     (U : Opens (PrimeSpectrum.Top R))
     (h : ∀ p : PrimeSpectrum R, p ∉ U → 2 ≤ depth (ModuleCat.of (Localization.AtPrime p.asIdeal)
@@ -216,8 +228,8 @@ theorem toOpenₗ_bijective_of_two_le_depth [IsNoetherianRing R] [Module.Finite 
 
 end StructureSheaf
 
-/-- Restriction of sections of `Spec R` from `Spec R` to an open `U` is bijective exactly when the
-map `R → 𝒪(U)` is. -/
+/-- Restriction of sections of $`\operatorname{Spec} R` from $`\operatorname{Spec} R` to an open
+{lean}`U` is bijective exactly when the map $`R \to \mathcal{O}(U)` is. -/
 theorem Spec.presheaf_map_leTop_bijective_iff {R : Type u} [CommRing R]
     (U : (Spec (.of R)).Opens) :
     Function.Bijective ((Spec (.of R)).presheaf.map U.leTop.op) ↔
@@ -230,11 +242,12 @@ theorem Spec.presheaf_map_leTop_bijective_iff {R : Type u} [CommRing R]
 
 variable {R : CommRingCat.{u}}
 
-/-- **Hartogs principle for `M~` on `Spec R`.** Let `M` be a finite module over a Noetherian ring
-`R` and `U` an open subset of `Spec R` such that `depth M_p ≥ 2` for every prime `p ∉ U`. Then
-`M → M~(U)` is bijective: every section of `M~` over `U` comes from a unique element of `M`.
-Stacks, Lemma 31.5.11 (0E9I), for the affine scheme `Spec R` and `M~`, with `M_p` the stalk
-of `M~` at `p`. -/
+/-- *Hartogs principle for $`\widetilde{M}` on {lean}`Spec R`.* Let {lean}`M` be a finite module
+over a Noetherian ring {lean}`R` and {lean}`U` an open subset of {lean}`Spec R` such that
+$`\operatorname{depth}(M_p) \ge 2` for every prime $`p \notin U`. Then $`M \to \widetilde{M}(U)` is
+bijective: every section of $`\widetilde{M}` over {lean}`U` comes from a unique element of
+{lean}`M`. Stacks, Lemma 31.5.11 (0E9I), for the affine scheme {lean}`Spec R` and $`\widetilde{M}`,
+with $`M_p` the stalk of $`\widetilde{M}` at $`p`. -/
 @[stacks 0E9I "affine case"]
 theorem tilde_toOpen_bijective_of_two_le_depth [IsNoetherianRing R] (M : ModuleCat.{u} R)
     [Module.Finite R M] (U : (Spec R).Opens)
@@ -246,9 +259,11 @@ theorem tilde_toOpen_bijective_of_two_le_depth [IsNoetherianRing R] (M : ModuleC
   ((tilde.modulesSpecToSheafIso M).app _).symm.toLinearEquiv.bijective.comp
     (StructureSheaf.toOpenₗ_bijective_of_two_le_depth U h)
 
-/-- Let `C` be a flat `R`-algebra and `W` an open subset of `Spec R` containing `D(a)` and `D(b)`
-for a weakly regular sequence `a, b` on `R`. Then restriction of global sections
-`Γ(Spec C, 𝒪) → Γ(Spec C ×_{Spec R} W, 𝒪)` is an isomorphism. -/
+/-- Let {lean}`C` be a flat {lean}`R`-algebra and {lean}`W` an open subset of {lean}`Spec R`
+containing $`D(a)` and $`D(b)` for a weakly regular sequence $`a, b` on {lean}`R`. Then restriction
+of global sections
+$`\Gamma(\operatorname{Spec} C, \mathcal{O}) \to \Gamma(\operatorname{Spec} C \times_{\operatorname{Spec} R} W, \mathcal{O})`
+is an isomorphism. -/
 theorem isIso_appTop_pullback_fst_ι_of_isWeaklyRegular (C : Type u) [CommRing C] [Algebra R C]
     [Module.Flat R C] (W : (Spec R).Opens) {a b : R} (hab : IsWeaklyRegular R [a, b])
     (ha : PrimeSpectrum.basicOpen a ≤ W) (hb : PrimeSpectrum.basicOpen b ≤ W) :

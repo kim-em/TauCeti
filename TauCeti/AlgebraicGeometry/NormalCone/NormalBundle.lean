@@ -7,33 +7,44 @@ module
 
 public import TauCeti.AlgebraicGeometry.NormalCone.NormalSheaf
 public import TauCeti.AlgebraicGeometry.VectorBundle.TotalSpace.FunctorOfPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal bundle as the total space of the dual of the conormal sheaf
 
-Let `i : X ⟶ Y` be an immersion with conormal sheaf `I/I²`. Its normal sheaf is the relative
-spectrum `N_X Y = Spec_X (Sym (I/I²))` (`AlgebraicGeometry.Scheme.Hom.normalSheafOver`). When
-`I/I²` is finite locally free, as it is for a regular immersion, `N_X Y` is the vector bundle whose
-sheaf of sections is the dual conormal sheaf `(I/I²)^∨`: it is the geometric total space
-`𝕍((I/I²)^∨) = Spec_X (Sym (I/I²)^∨∨)` of `(I/I²)^∨` (`totalSpaceScheme`), by finite locally free
-biduality `I/I² ≅ (I/I²)^∨∨` (`FiniteLocallyFreeSheaf.evalIso`). This is Fulton's normal bundle.
+Let $`i : X \longrightarrow Y` be an immersion with conormal sheaf $`I/I^2`. Its normal sheaf is the
+relative spectrum $`N_X Y = \operatorname{Spec}_X (\operatorname{Sym} (I/I^2))`
+({name}`AlgebraicGeometry.Scheme.Hom.normalSheafOver`). When $`I/I^2` is finite locally free, as it
+is for a regular immersion, $`N_X Y` is the vector bundle whose sheaf of sections is the dual
+conormal sheaf $`(I/I^2)^\vee`: it is the geometric total space
+$`\mathbb{V}((I/I^2)^\vee) = \operatorname{Spec}_X (\operatorname{Sym} (I/I^2)^{\vee\vee})` of
+$`(I/I^2)^\vee` ({name (full := TauCeti.AlgebraicGeometry.totalSpaceScheme)}`totalSpaceScheme`), by
+finite locally free biduality $`I/I^2 \cong (I/I^2)^{\vee\vee}`
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.evalIso)}`FiniteLocallyFreeSheaf.evalIso`).
+This is Fulton's normal bundle.
 
-Consequently, for a scheme `q : T ⟶ X` over `X`, morphisms `T ⟶ N_X Y` over `X` are the global
-sections of the pullback `q^* ((I/I²)^∨)` of the dual conormal sheaf (`normalSheafHomEquiv`),
-naturally in `T` (`normalSheafHomEquiv_comp`).
+Consequently, for a scheme $`q : T \longrightarrow X` over $`X`, morphisms
+$`T \longrightarrow N_X Y` over $`X` are the global sections of the pullback $`q^* ((I/I^2)^\vee)`
+of the dual conormal sheaf
+({forward (full := AlgebraicGeometry.Scheme.Hom.normalSheafHomEquiv)}`normalSheafHomEquiv`),
+naturally in $`T`
+({forward (full := AlgebraicGeometry.Scheme.Hom.normalSheafHomEquiv_comp)}`normalSheafHomEquiv_comp`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.normalSheafOverIsoTotalSpaceScheme`: if the conormal sheaf of `i`
-  is the finite locally free sheaf `E`, the normal sheaf `Spec_X (Sym (I/I²))` is the total space
-  of `E^∨`, as affine schemes over `X`.
-* `AlgebraicGeometry.Scheme.Hom.normalSheafHomEquiv`: points of the normal sheaf over `X` are
-  sections of the pullback of the dual conormal sheaf `E^∨`, naturally in the scheme over `X`
-  (`AlgebraicGeometry.Scheme.Hom.normalSheafHomEquiv_comp`).
+* {forward}`AlgebraicGeometry.Scheme.Hom.normalSheafOverIsoTotalSpaceScheme`: if the conormal sheaf
+  of $`i` is the finite locally free sheaf $`E`, the normal sheaf
+  $`\operatorname{Spec}_X (\operatorname{Sym} (I/I^2))` is the total space of $`E^\vee`, as affine
+  schemes over $`X`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.normalSheafHomEquiv`: points of the normal sheaf over $`X`
+  are sections of the pullback of the dual conormal sheaf $`E^\vee`, naturally in the scheme over
+  $`X` ({forward}`AlgebraicGeometry.Scheme.Hom.normalSheafHomEquiv_comp`).
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed., §4.1 and Appendix B.7.
+* W. Fulton, _Intersection Theory_, 2nd ed., §4.1 and Appendix B.7.
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
 -/
 
@@ -51,29 +62,30 @@ noncomputable section
 
 variable {X Y : Scheme.{u}} (i : X ⟶ Y) [IsImmersion i]
 
-/-- **The normal bundle is the total space of the dual of the conormal sheaf.** If the conormal
-sheaf `I/I²` of an immersion `i` is the finite locally free sheaf `E`, the normal sheaf
-`Spec_X (Sym (I/I²))` is the total space `𝕍(E^∨) = Spec_X (Sym E^∨∨)` of the dual `E^∨`, as affine
-schemes over `X`. It is the relative spectrum of the symmetric algebra of the biduality
-isomorphism `E^∨∨ ≅ E ≅ I/I²`. -/
+/-- *The normal bundle is the total space of the dual of the conormal sheaf.* If the conormal sheaf
+$`I/I^2` of an immersion {lean}`i` is the finite locally free sheaf {lean}`E`, the normal sheaf
+$`\operatorname{Spec}_X (\operatorname{Sym} (I/I^2))` is the total space
+$`\mathbb{V}(E^\vee) = \operatorname{Spec}_X (\operatorname{Sym} E^{\vee\vee})` of the dual
+$`E^\vee`, as affine schemes over {lean}`X`. It is the relative spectrum of the symmetric algebra of
+the biduality isomorphism $`E^{\vee\vee} \cong E \cong I/I^2`. -/
 def normalSheafOverIsoTotalSpaceScheme (E : FiniteLocallyFreeSheaf X)
     (e : (toQuasicoherent X).obj E ≅ i.conormal) :
     i.normalSheafOver ≅ (totalSpaceScheme X).obj (dual E) :=
   (relativeSpec X).mapIso
     ((symmetricAlgebra X).mapIso ((toQuasicoherent X).mapIso (evalIso E).symm ≪≫ e)).op
 
-/-- The isomorphism of the normal sheaf with the total space of `E^∨` is the relative spectrum of
-the symmetric algebra of `E^∨∨ ≅ E ≅ I/I²`. -/
+/-- The isomorphism of the normal sheaf with the total space of $`E^\vee` is the relative spectrum
+of the symmetric algebra of $`E^{\vee\vee} \cong E \cong I/I^2`. -/
 theorem normalSheafOverIsoTotalSpaceScheme_def (E : FiniteLocallyFreeSheaf X)
     (e : (toQuasicoherent X).obj E ≅ i.conormal) :
     i.normalSheafOverIsoTotalSpaceScheme E e = (relativeSpec X).mapIso
       ((symmetricAlgebra X).mapIso ((toQuasicoherent X).mapIso (evalIso E).symm ≪≫ e)).op :=
   (rfl)
 
-/-- **Points of the normal sheaf are sections of the dual conormal sheaf.** If the conormal sheaf
-of `i` is the finite locally free sheaf `E`, then for a scheme `q : T ⟶ X` over `X`, morphisms
-`T ⟶ N_X Y` over `X` are global sections `𝒪_T ⟶ q^* E^∨` of the pullback of the dual conormal
-sheaf `E^∨`. -/
+/-- *Points of the normal sheaf are sections of the dual conormal sheaf.* If the conormal sheaf of
+{lean}`i` is the finite locally free sheaf {lean}`E`, then for a scheme $`q : T \longrightarrow X`
+over {lean}`X`, morphisms $`T \longrightarrow N_X Y` over {lean}`X` are global sections
+$`\mathcal{O}_T \longrightarrow q^* E^\vee` of the pullback of the dual conormal sheaf $`E^\vee`. -/
 def normalSheafHomEquiv (E : FiniteLocallyFreeSheaf X)
     (e : (toQuasicoherent X).obj E ≅ i.conormal) (T : Over X) :
     (T ⟶ (MorphismProperty.Over.forget _ _ X).obj i.normalSheafOver) ≃
@@ -82,8 +94,8 @@ def normalSheafHomEquiv (E : FiniteLocallyFreeSheaf X)
     ((MorphismProperty.Over.forget _ _ X).mapIso (i.normalSheafOverIsoTotalSpaceScheme E e))).trans
     (totalSpaceHomEquiv (dual E) T)
 
-/-- The section of a `T`-point `t : T ⟶ N_X Y` over `X` is the section of its image in the total
-space of `E^∨`. -/
+/-- The section of a {lean}`T`-point $`t : T \longrightarrow N_X Y` over {lean}`X` is the section of
+its image in the total space of $`E^\vee`. -/
 theorem normalSheafHomEquiv_apply (E : FiniteLocallyFreeSheaf X)
     (e : (toQuasicoherent X).obj E ≅ i.conormal) (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj i.normalSheafOver) :
@@ -92,8 +104,9 @@ theorem normalSheafHomEquiv_apply (E : FiniteLocallyFreeSheaf X)
         (i.normalSheafOverIsoTotalSpaceScheme E e).hom) := by
   simp [normalSheafHomEquiv]
 
-/-- The `T`-point over `X` of a section `s` of `q^* E^∨` is the point of the total space of `E^∨`
-given by `s`, followed by the inverse of the comparison isomorphism. -/
+/-- The {lean}`T`-point over {lean}`X` of a section {lean}`s` of $`q^* E^\vee` is the point of the
+total space of $`E^\vee` given by {lean}`s`, followed by the inverse of the comparison isomorphism.
+-/
 theorem normalSheafHomEquiv_symm_apply (E : FiniteLocallyFreeSheaf X)
     (e : (toQuasicoherent X).obj E ≅ i.conormal) (T : Over X)
     (s : 𝟙_ T.left.Modules ⟶ (Scheme.Modules.pullback T.hom).obj (dual E).obj) :
@@ -101,10 +114,11 @@ theorem normalSheafHomEquiv_symm_apply (E : FiniteLocallyFreeSheaf X)
       (MorphismProperty.Over.forget _ _ X).map (i.normalSheafOverIsoTotalSpaceScheme E e).inv := by
   simp [normalSheafHomEquiv]
 
-/-- **Naturality of the section correspondence in the scheme over `X`.** For a morphism
-`g : T' ⟶ T` over `X`, the section of the `T'`-point `g ≫ t` of the normal sheaf is the pullback
-along `g` of the section of `t`: the section `𝒪_{T'} ≅ g^* 𝒪_T ⟶ g^* q^* E^∨ ≅ q'^* E^∨`, through
-the identification of the pulled-back structure sheaf and the composition isomorphism of
+/-- *Naturality of the section correspondence in the scheme over {lean}`X`.* For a morphism
+$`g : T' \longrightarrow T` over {lean}`X`, the section of the {lean}`T'`-point $`g \gg t` of the
+normal sheaf is the pullback along {lean}`g` of the section of {lean}`t`: the section
+$`\mathcal{O}_{T'} \cong g^* \mathcal{O}_T \longrightarrow g^* q^* E^\vee \cong q'^* E^\vee`,
+through the identification of the pulled-back structure sheaf and the composition isomorphism of
 pullback. -/
 theorem normalSheafHomEquiv_comp (E : FiniteLocallyFreeSheaf X)
     (e : (toQuasicoherent X).obj E ≅ i.conormal) {T' T : Over X} (g : T' ⟶ T)
@@ -117,9 +131,10 @@ theorem normalSheafHomEquiv_comp (E : FiniteLocallyFreeSheaf X)
   rw [normalSheafHomEquiv_apply, normalSheafHomEquiv_apply, Category.assoc,
     totalSpaceHomEquiv_comp]
 
-/-- The point of the pulled-back section: precomposing the `T`-point of a section `s` of
-`q^* E^∨` with `g : T' ⟶ T` over `X` gives the `T'`-point of the section
-`𝒪_{T'} ≅ g^* 𝒪_T ⟶ g^* q^* E^∨ ≅ q'^* E^∨`. -/
+/-- The point of the pulled-back section: precomposing the {lean}`T`-point of a section {lean}`s` of
+$`q^* E^\vee` with $`g : T' \longrightarrow T` over {lean}`X` gives the {lean}`T'`-point of the
+section
+$`\mathcal{O}_{T'} \cong g^* \mathcal{O}_T \longrightarrow g^* q^* E^\vee \cong q'^* E^\vee`. -/
 theorem comp_normalSheafHomEquiv_symm_apply (E : FiniteLocallyFreeSheaf X)
     (e : (toQuasicoherent X).obj E ≅ i.conormal) {T' T : Over X} (g : T' ⟶ T)
     (s : 𝟙_ T.left.Modules ⟶ (Scheme.Modules.pullback T.hom).obj (dual E).obj) :

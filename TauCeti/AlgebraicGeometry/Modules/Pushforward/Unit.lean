@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 public import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the direct image of the structure sheaf
@@ -15,7 +18,7 @@ public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 On an open of the target, the sections of the direct image of the structure sheaf are
 the regular functions on the inverse image. Scalars act through the section ring map. If all
 these ring maps are isomorphisms, the module-sheaf unit identifies the two structure sheaves
-(`AlgebraicGeometry.Scheme.Hom.isIso_unitToPushforwardObjUnit_of_isIso_app`).
+({forward}`AlgebraicGeometry.Scheme.Hom.isIso_unitToPushforwardObjUnit_of_isIso_app`).
 -/
 
 public section
@@ -72,9 +75,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- A morphism inducing isomorphisms on functions over every open of its target identifies the
-structure sheaf of the target with the direct image of the structure sheaf of the source.
-Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/Modules/Pullback/FiniteLocallyFree.lean`. -/
+structure sheaf of the target with the direct image of the structure sheaf of the source. Adapted
+from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
+[QPainleve/AlgebraicGeometry/Modules/Pullback/FiniteLocallyFree.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Modules/Pullback/FiniteLocallyFree.lean).
+-/
 theorem isIso_unitToPushforwardObjUnit_of_isIso_app (hf : ∀ U, IsIso (f.app U)) :
     IsIso (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) := by
   refine Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun U ↦ ?_

@@ -11,13 +11,16 @@ import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Closed
 import TauCeti.CategoryTheory.Monoidal.Closed.Equivalence
 import TauCeti.CategoryTheory.Monoidal.Closed.Naturality
 
+set_option doc.verso true
+
 /-!
 # Restriction of internal Hom to an open subscheme
 
-Restriction to an open subscheme commutes with internal Hom for arbitrary module sheaves.
-The slice-site restriction formula transports across Mathlib's `Scheme.Modules.overEquiv`,
-whose tensor comparison is invertible. Its compatibility with the ordinary restriction
-functor identifies the resulting isomorphism with the canonical internal-Hom comparison.
+Restriction to an open subscheme commutes with internal Hom for arbitrary module sheaves. The
+slice-site restriction formula transports across Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Modules.overEquiv)}`Scheme.Modules.overEquiv`, whose tensor
+comparison is invertible. Its compatibility with the ordinary restriction functor identifies the
+resulting isomorphism with the canonical internal-Hom comparison.
 
 No quasicoherence, finiteness, or local freeness is required.
 -/
@@ -35,12 +38,12 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (U : X.Opens)
 
-/-- The tensor product used by the internal-Hom category on the slice over `U`. -/
+/-- The tensor product used by the internal-Hom category on the slice over {lean}`U`. -/
 local instance monoidalCategoryRestrictionClosed :
     MonoidalCategory (SheafOfModules.{u} (X.ringCatSheaf.over U)) :=
   TauCeti.SheafOfModules.monoidalCategory (X.sheaf.over U)
 
-/-- The tensor--Hom adjunction for module sheaves on the slice over `U`. -/
+/-- The tensor--Hom adjunction for module sheaves on the slice over {lean}`U`. -/
 local instance monoidalClosedRestrictionClosed :
     MonoidalClosed (SheafOfModules.{u} (X.ringCatSheaf.over U)) :=
   TauCeti.SheafOfModules.monoidalClosed (X.sheaf.over U)

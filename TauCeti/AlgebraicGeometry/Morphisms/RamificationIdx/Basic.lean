@@ -9,53 +9,65 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
 public import TauCeti.RingTheory.RamificationInertia.QuasiFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification index of a morphism at a point
 
-The ramification index `ramificationIdxAt f x` of a morphism of schemes `f : X ⟶ Y` at a point
-`x` is Mathlib's ramification index `Ideal.ramificationIdx` of the maximal ideal of the local ring
-`𝒪_{X,x}` over `𝒪_{Y,f(x)}` along the stalk map, that is, the length of
-`𝒪_{X,x} ⧸ 𝔪_{f(x)} 𝒪_{X,x}` when this length is finite, and `0` when it is infinite. When the stalk
-map is a finite injective local homomorphism of discrete valuation rings, this is the usual
-ramification index of that extension (Stacks, Definition 15.113.1 (09E4)).
+The ramification index {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`ramificationIdxAt f x` of
+a morphism of schemes $`f : X \longrightarrow Y` at a point $`x` is Mathlib's ramification index
+{name}`Ideal.ramificationIdx` of the maximal ideal of the local ring $`\mathcal{O}_{X,x}` over
+$`\mathcal{O}_{Y,f(x)}` along the stalk map, that is, the length of
+$`\mathcal{O}_{X,x} / \mathfrak{m}_{f(x)} \mathcal{O}_{X,x}` when this length is finite, and $`0`
+when it is infinite. When the stalk map is a finite injective local homomorphism of discrete
+valuation rings, this is the usual ramification index of that extension (Stacks, Definition 15.113.1
+(09E4)).
 
-It is finite and positive at every point where `f` is quasi-finite, since the stalk map is then
-quasi-finite and `Ideal.ramificationIdx_pos_of_quasiFiniteAt` applies.
+It is finite and positive at every point where $`f` is quasi-finite, since the stalk map is then
+quasi-finite and {name}`Ideal.ramificationIdx_pos_of_quasiFiniteAt` applies.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.ramificationIdxAt`: the ramification index of a morphism at a point.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ramificationIdxAt`: the ramification index of a morphism at
+  a point.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_def`: the defining equation.
-* `AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_pos`: the ramification index is positive at every
-  point where the morphism is quasi-finite.
-* `AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_comp_of_flat_stalkMap`: ramification indices
-  multiply in a tower when the first stalk map is flat.
-* `AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_comp`: ramification indices multiply in a tower
-  whose first morphism is flat.
-* `AlgebraicGeometry.Scheme.Hom.map_maximalIdeal_eq_pow_ramificationIdxAt_of_map_ne_bot`: when the
-  source stalk is a DVR and the mapped maximal ideal is nonzero, it equals the power of the source
-  maximal ideal with exponent the ramification index.
-* `AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_eq_of_map_maximalIdeal_eq_pow`: when the source
-  stalk is a DVR, the index equals any exponent satisfying that maximal-ideal identity.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_def`: the defining equation.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_pos`: the ramification index is positive
+  at every point where the morphism is quasi-finite.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_comp_of_flat_stalkMap`: ramification
+  indices multiply in a tower when the first stalk map is flat.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_comp`: ramification indices multiply in a
+  tower whose first morphism is flat.
+* {forward}`AlgebraicGeometry.Scheme.Hom.map_maximalIdeal_eq_pow_ramificationIdxAt_of_map_ne_bot`:
+  when the source stalk is a DVR and the mapped maximal ideal is nonzero, it equals the power of the
+  source maximal ideal with exponent the ramification index.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_eq_of_map_maximalIdeal_eq_pow`: when the
+  source stalk is a DVR, the index equals any exponent satisfying that maximal-ideal identity.
 
 ## References
 
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Bounding/SchemeDynamics.lean`: `ramificationIdxAt` is its
-  `Pcf.schemeDivisorRamificationIdx` (there restricted to codimension-one points), and
-  `ramificationIdxAt_pos` generalizes its `Pcf.schemeDivisorRamificationIdx_pos` (there for a
-  locally quasi-finite morphism). The composition theorem generalizes its
-  `Pcf.schemeDivisorRamificationIdx_comp` (there for a finite dominant first morphism with integral
-  source and a codimension-one point on a locally Noetherian normal intermediate scheme).
-  The maximal-ideal comparison generalizes its `Pcf.heightOneRamificationIdx_eq_dvrExponent`
-  (`lean/Pcf/Bounding/Divisors.lean`).
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Bounding/SchemeDynamics.lean][SchemeDynamics]:
+  {forward (full := AlgebraicGeometry.Scheme.Hom.ramificationIdxAt)}`ramificationIdxAt` is its
+  scheme-divisor ramification index (there restricted to codimension-one points), and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.ramificationIdxAt_pos)}`ramificationIdxAt_pos`
+  generalizes its positivity lemma for the scheme-divisor ramification index (there for a locally
+  quasi-finite morphism). The composition theorem generalizes its composition lemma for the
+  scheme-divisor ramification index (there for a finite dominant first morphism with integral source
+  and a codimension-one point on a locally Noetherian normal intermediate scheme). The maximal-ideal
+  comparison generalizes its lemma identifying the height-one ramification index with the DVR
+  exponent ([lean/Pcf/Bounding/Divisors.lean][Divisors]).
 * [Stacks Project, Definition 15.113.1](https://stacks.math.columbia.edu/tag/09E4).
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[SchemeDynamics]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/SchemeDynamics.lean
+[Divisors]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean
 -/
 
 public section
@@ -68,22 +80,26 @@ universe u
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- The **ramification index of `f` at `x`**: the ramification index (Mathlib
-`Ideal.ramificationIdx`) of the maximal ideal of `𝒪_{X,x}` over `𝒪_{Y,f(x)}` along the stalk
-map: the length of `𝒪_{X,x} ⧸ 𝔪_{f(x)} 𝒪_{X,x}` when it is finite, and `0` otherwise. -/
+/-- The *ramification index of {lean}`f` at {lean}`x`*: the ramification index (Mathlib
+{name}`Ideal.ramificationIdx`) of the maximal ideal of $`\mathcal{O}_{X,x}` over
+$`\mathcal{O}_{Y,f(x)}` along the stalk map: the length of
+$`\mathcal{O}_{X,x} / \mathfrak{m}_{f(x)} \mathcal{O}_{X,x}` when it is finite, and $`0` otherwise.
+-/
 noncomputable def ramificationIdxAt (x : X) : ℕ :=
   letI := (f.stalkMap x).hom.toAlgebra
   (IsLocalRing.maximalIdeal (X.presheaf.stalk x)).ramificationIdx (Y.presheaf.stalk (f x))
 
-/-- The ramification index of `f` at `x` is the ramification index of the maximal ideal of
-`𝒪_{X,x}` over `𝒪_{Y,f(x)}`, for the algebra structure given by the stalk map. -/
+/-- The ramification index of {lean}`f` at {lean}`x` is the ramification index of the maximal ideal
+of $`\mathcal{O}_{X,x}` over $`\mathcal{O}_{Y,f(x)}`, for the algebra structure given by the stalk
+map. -/
 theorem ramificationIdxAt_def (x : X) :
     ramificationIdxAt f x =
       letI := (f.stalkMap x).hom.toAlgebra
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)).ramificationIdx (Y.presheaf.stalk (f x)) :=
   (rfl)
 
-/-- The ramification index of `f` is positive at every point where `f` is quasi-finite. -/
+/-- The ramification index of {lean}`f` is positive at every point where {lean}`f` is quasi-finite.
+-/
 theorem ramificationIdxAt_pos {x : X} (hx : f.QuasiFiniteAt x) : 0 < ramificationIdxAt f x := by
   let := (f.stalkMap x).hom.toAlgebra
   rw [Scheme.Hom.QuasiFiniteAt] at hx

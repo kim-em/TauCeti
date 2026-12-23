@@ -14,25 +14,31 @@ import Mathlib.Topology.Sheaves.Abelian
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Skyscraper
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 import TauCeti.AlgebraicGeometry.Modules.Stalk.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero from an open subscheme
 
-For an open subscheme `U` of `X`, `Scheme.Modules.extendByZero U` is the exact left
-adjoint of restriction. Its adjunction unit is invertible, so extending a module sheaf by
-zero and then restricting to `U` recovers that module sheaf.
-At a point outside `U`, the stalk of an extension by zero is trivial
-(`Scheme.Modules.subsingleton_stalk_extendByZero`), while at a point of `U` the counit is
-invertible on stalks; hence the counit is a monomorphism.
+For an open subscheme $`U` of $`X`,
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.extendByZero U` is the exact
+left adjoint of restriction. Its adjunction unit is invertible, so extending a module sheaf by zero
+and then restricting to $`U` recovers that module sheaf. At a point outside $`U`, the stalk of an
+extension by zero is trivial
+({forward (full := AlgebraicGeometry.Scheme.Modules.subsingleton_stalk_extendByZero)}`Scheme.Modules.subsingleton_stalk_extendByZero`),
+while at a point of $`U` the counit is invertible on stalks; hence the counit is a monomorphism.
 
-For nested opens `U ≤ V`, `Scheme.Modules.restrictExtendByZeroMap` compares the extensions by
-zero of the restrictions to `U` and to `V`. It is compatible with the counits and with
-composition. For the full open the counit is invertible.
+For nested opens $`U \le V`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.restrictExtendByZeroMap)}`Scheme.Modules.restrictExtendByZeroMap`
+compares the extensions by zero of the restrictions to $`U` and to $`V`. It is compatible with the
+counits and with composition. For the full open the counit is invertible.
 
-The construction transports Mathlib's module-sheaf pullback along `Over.forget U` through
-`Scheme.Modules.overEquiv U`. Exactness is supplied by
-`SheafOfModules.preservesFiniteLimits_pullback_over`; the unit isomorphism follows from the
-adjoint triple with restriction and ordinary pushforward.
+The construction transports Mathlib's module-sheaf pullback along
+{name (full := CategoryTheory.Over.forget)}`Over.forget` applied to $`U` through
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.overEquiv U`. Exactness is
+supplied by {name}`SheafOfModules.preservesFiniteLimits_pullback_over`; the unit isomorphism follows
+from the adjoint triple with restriction and ordinary pushforward.
 
 ## References
 
@@ -51,7 +57,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (U : X.Opens)
 
-/-- Extension by zero of module sheaves from the open subscheme `U` to `X`. -/
+/-- Extension by zero of module sheaves from the open subscheme {lean}`U` to {lean}`X`. -/
 def extendByZero : U.toScheme.Modules ⥤ X.Modules :=
   (overEquiv U).inverse ⋙
     SheafOfModules.pullback.{u} (F := Over.forget U) (𝟙 (X.ringCatSheaf.over U))
@@ -74,13 +80,13 @@ instance preservesFiniteLimits_extendByZero : PreservesFiniteLimits (extendByZer
 instance : (extendByZero U).Additive :=
   (extendByZero U).additive_of_preserves_binary_products
 
-/-- A module sheaf on `U` is recovered by restricting its extension by zero. -/
+/-- A module sheaf on {lean}`U` is recovered by restricting its extension by zero. -/
 instance isIso_extendByZeroAdjunction_unit : IsIso (extendByZeroAdjunction U).unit :=
   (Adjunction.Triple.isIso_unit_iff_isIso_counit
     (⟨extendByZeroAdjunction U, restrictAdjunction U.ι⟩)).mpr inferInstance
 
 /-- The inverse of the adjunction unit identifies restriction of extension by zero with
-the identity functor on module sheaves on `U`. -/
+the identity functor on module sheaves on {lean}`U`. -/
 def extendByZeroCompRestrictIso :
     extendByZero U ⋙ restrictFunctor U.ι ≅ 𝟭 U.toScheme.Modules :=
   (asIso (extendByZeroAdjunction U).unit).symm
@@ -97,9 +103,10 @@ lemma extendByZeroCompRestrictIso_inv_app (N : U.toScheme.Modules) :
       (extendByZeroAdjunction U).unit.app N :=
   (rfl)
 
-/-- The stalk of an extension by zero vanishes outside the extending open.
-This is the module-sheaf counterpart of
-`TopologicalSpace.Opens.isZero_stalk_extendByZero_obj`, using the module skyscraper adjunction. -/
+/-- The stalk of an extension by zero vanishes outside the extending open. This is the module-sheaf
+counterpart of
+{name (scope := "TauCeti.Topology.Sheaves.ExtensionByZero")}`TopologicalSpace.Opens.isZero_stalk_extendByZero_obj`,
+using the module skyscraper adjunction. -/
 theorem subsingleton_stalk_extendByZero (N : U.toScheme.Modules) {x : X} (hx : x ∉ U) :
     Subsingleton (((extendByZero U).obj N).presheaf.stalk x) := by
   let M := (extendByZero U).obj N

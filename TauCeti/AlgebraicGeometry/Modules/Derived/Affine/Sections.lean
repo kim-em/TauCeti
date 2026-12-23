@@ -12,47 +12,53 @@ public import TauCeti.AlgebraicGeometry.Cohomology.SectionsHomology
 public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Exactness
 import TauCeti.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections of unbounded complexes with quasi-coherent cohomology
 
-Let `X` be an affine scheme and `K` an unbounded complex of `𝒪_X`-modules all of whose cohomology
-sheaves are quasi-coherent. This file shows that global sections of a K-injective replacement of
-`K` compute the global sections of the cohomology sheaves of `K`: derived global sections
-`RΓ(X, -)` commute with cohomology on such complexes
-([Stacks, Section 36.3](https://stacks.math.columbia.edu/tag/06YZ)). The
-consequences are recorded in the form used for the equivalence `D(A) ≌ D_QCoh(𝒪_{Spec A})` of
+Let $`X` be an affine scheme and $`K` an unbounded complex of $`\mathcal{O}_X`-modules all of whose
+cohomology sheaves are quasi-coherent. This file shows that global sections of a K-injective
+replacement of $`K` compute the global sections of the cohomology sheaves of $`K`: derived global
+sections $`R\Gamma(X, -)` commute with cohomology on such complexes ([Stacks, Section
+36.3](https://stacks.math.columbia.edu/tag/06YZ)). The consequences are recorded in the form used
+for the equivalence $`D(A) \simeq D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})` of
 [Stacks, Lemma 36.3.5](https://stacks.math.columbia.edu/tag/06Z0):
 
-* `Scheme.Modules.quasiIso_map_sectionsFunctor_of_isKInjective`: if global sections already commute
-  with the cohomology of `K` (for instance if the cycles and boundaries of `K` are quasi-coherent),
-  then for every quasi-isomorphism `K ⟶ I` into a K-injective complex the induced map
-  `Γ(X, K) ⟶ Γ(X, I)` is a quasi-isomorphism.
-* `Scheme.Modules.quasiIso_map_moduleSpecΓFunctor_of_tilde`: in particular, for every complex `P` of
-  `A`-modules the global sections of `P~` compute `RΓ(Spec A, P~)`.
-* `Scheme.Modules.exactAt_of_exactAt_map_sectionsFunctor`: a K-injective complex with
-  quasi-coherent cohomology sheaves whose complex of global sections is exact in degree `m` is
-  exact in degree `m`.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.quasiIso_map_sectionsFunctor_of_isKInjective)}`Scheme.Modules.quasiIso_map_sectionsFunctor_of_isKInjective`:
+  if global sections already commute with the cohomology of $`K` (for instance if the cycles and
+  boundaries of $`K` are quasi-coherent), then for every quasi-isomorphism $`K \longrightarrow I`
+  into a K-injective complex the induced map $`\Gamma(X, K) \longrightarrow \Gamma(X, I)` is a
+  quasi-isomorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.quasiIso_map_moduleSpecΓFunctor_of_tilde)}`Scheme.Modules.quasiIso_map_moduleSpecΓFunctor_of_tilde`:
+  in particular, for every complex $`P` of $`A`-modules the global sections of $`\widetilde{P}`
+  compute $`R\Gamma(\operatorname{Spec} A, \widetilde{P})`.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.exactAt_of_exactAt_map_sectionsFunctor)}`Scheme.Modules.exactAt_of_exactAt_map_sectionsFunctor`:
+  a K-injective complex with quasi-coherent cohomology sheaves whose complex of global sections is
+  exact in degree $`m` is exact in degree $`m`.
 
-Nothing is assumed about the boundedness of `K`, and the cohomological dimension of `X` may be
+Nothing is assumed about the boundedness of $`K`, and the cohomological dimension of $`X` may be
 infinite, so the bounded below argument does not apply directly. The proof follows the Stacks
-project. The canonical truncations `τ^{≥ -n} K` are bounded below, and their injective resolutions
-`Iₙ` can be chosen to form a tower of degreewise split epimorphisms
-(`CochainComplex.truncGETower`); the limit `L` of this tower is K-injective. On every affine
-open `U`, global sections commute with the cohomology of the bounded below complexes `Iₙ`, since
-their terms and their cohomology sheaves have no higher cohomology on `U`
-(`Scheme.Modules.preservesLeftHomologyOf_sectionsFunctor_sc`). As the cohomology of the `Iₙ` in a
-fixed degree stabilizes, the Milnor sequence of the tower `Γ(U, Iₙ)` shows that `Γ(U, L) ⟶ Γ(U, Iₙ)`
-is an isomorphism on cohomology in a fixed degree once `n` is large. Since the affine opens form a
-basis of the topology, `L ⟶ Iₙ` is then an isomorphism on cohomology sheaves in that degree, so
-`K ⟶ L` is a quasi-isomorphism, and `L` is a K-injective replacement of `K` whose global sections
-are understood.
+project. The canonical truncations $`\tau^{\ge -n} K` are bounded below, and their injective
+resolutions $`I_n` can be chosen to form a tower of degreewise split epimorphisms
+({name}`CochainComplex.truncGETower`); the limit $`L` of this tower is K-injective. On every affine
+open $`U`, global sections commute with the cohomology of the bounded below complexes $`I_n`, since
+their terms and their cohomology sheaves have no higher cohomology on $`U`
+({name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.preservesLeftHomologyOf_sectionsFunctor_sc)}`Scheme.Modules.preservesLeftHomologyOf_sectionsFunctor_sc`).
+As the cohomology of the $`I_n` in a fixed degree stabilizes, the Milnor sequence of the tower
+$`\Gamma(U, I_n)` shows that $`\Gamma(U, L) \longrightarrow \Gamma(U, I_n)` is an isomorphism on
+cohomology in a fixed degree once $`n` is large. Since the affine opens form a basis of the
+topology, $`L \longrightarrow I_n` is then an isomorphism on cohomology sheaves in that degree, so
+$`K \longrightarrow L` is a quasi-isomorphism, and $`L` is a K-injective replacement of $`K` whose
+global sections are understood.
 
 ## References
 
 * [Stacks: Section 36.3](https://stacks.math.columbia.edu/tag/06YZ), whose proof of
   Lemma 36.3.5 (tag 06Z0) uses derived limits of canonical truncations in the same way.
-* N. Spaltenstein, *Resolutions of unbounded complexes*, Compositio Math. 65 (1988), 121–154.
+* N. Spaltenstein, _Resolutions of unbounded complexes_, Compositio Math. 65 (1988), 121–154.
 -/
 
 public section
@@ -67,9 +73,9 @@ namespace TauCeti.AlgebraicGeometry.Scheme.Modules
 
 section Tower
 
-/-- The hypotheses on a tower of complexes of `𝒪_X`-modules under which global sections behave well
-in the limit: each complex is bounded below with injective terms and quasi-coherent cohomology
-sheaves, and the transitions are degreewise split epimorphisms. -/
+/-- The hypotheses on a tower of complexes of $`\mathcal{O}_X`-modules under which global sections
+behave well in the limit: each complex is bounded below with injective terms and quasi-coherent
+cohomology sheaves, and the transitions are degreewise split epimorphisms. -/
 private structure GoodTower {X : Scheme.{u}} (D : ℕᵒᵖ ⥤ CochainComplex X.Modules ℤ) : Prop where
   isStrictlyGE (k : ℕ) : ∃ a : ℤ, (D.obj (op k)).IsStrictlyGE a
   injective (k : ℕ) (i : ℤ) : Injective ((D.obj (op k)).X i)
@@ -89,7 +95,8 @@ private lemma GoodTower.preservesLeftHomologyOf {X : Scheme.{u}} [IsAffine X]
     (fun i p ↦ have := hD.isQuasicoherent k i
       Scheme.Modules.subsingleton_cohomology_succ_of_isAffine _ p) j
 
-/-- The tower of complexes of global sections of a tower of complexes of `𝒪_X`-modules. -/
+/-- The tower of complexes of global sections of a tower of complexes of $`\mathcal{O}_X`-modules.
+-/
 private abbrev sectionsTower {X : Scheme.{u}} (D : ℕᵒᵖ ⥤ CochainComplex X.Modules ℤ) :
     ComplexTower Γ(X, ⊤) (ComplexShape.up ℤ) :=
   D ⋙ (Scheme.Modules.sectionsFunctor (⊤ : X.Opens)).mapHomologicalComplex _
@@ -137,10 +144,10 @@ private lemma GoodTower.surjective_π_app {X : Scheme.{u}} {D : ℕᵒᵖ ⥤ Co
   exact (ModuleTower.limπ_surjective _ (hD.surjective_transition i) n).comp
     ((ModuleCat.epi_iff_surjective (e.hom.f i)).1 inferInstance)
 
-/-- **Global sections of the limit of a good tower.** Over an affine scheme, if from the index `N`
-on the transitions of a good tower are isomorphisms on cohomology in degrees `j - 1` and `j`, then
-for `n ≥ N` the projection from a limit of the tower to its `n`-th term is an isomorphism on the
-degree-`j` cohomology of global sections. -/
+/-- *Global sections of the limit of a good tower.* Over an affine scheme, if from the index
+{lean}`N` on the transitions of a good tower are isomorphisms on cohomology in degrees $`j - 1` and
+{lean}`j`, then for $`n \ge N` the projection from a limit of the tower to its {lean}`n`-th term is
+an isomorphism on the degree-{lean}`j` cohomology of global sections. -/
 private lemma GoodTower.quasiIsoAt_map_π {X : Scheme.{u}} [IsAffine X]
     {D : ℕᵒᵖ ⥤ CochainComplex X.Modules ℤ} (hD : GoodTower D) {c : Cone D} (hc : IsLimit c)
     (j : ℤ) (N : ℕ) (h : ∀ k, N ≤ k → ∀ i, j - 1 ≤ i → i ≤ j →
@@ -193,8 +200,8 @@ section Truncation
 
 variable {X : Scheme.{u}} {K : CochainComplex X.Modules ℤ}
 
-/-- If the cohomology sheaves of `K` are quasi-coherent, then the tower of resolutions of the
-truncations of `K` is good. -/
+/-- If the cohomology sheaves of {lean}`K` are quasi-coherent, then the tower of resolutions of the
+truncations of {lean}`K` is good. -/
 private lemma goodTower_truncGETower (hK : ∀ i, (K.homology i).IsQuasicoherent) :
     GoodTower (truncGETower K) where
   isStrictlyGE k := ⟨-k - 1, inferInstance⟩
@@ -221,9 +228,9 @@ variable {X : Scheme.{u}} {K : CochainComplex X.Modules ℤ}
   (hK : ∀ i, (K.homology i).IsQuasicoherent)
 
 include hK in
-/-- For `n` large compared with `-j`, the projection from the limit of the tower of resolutions of
-the truncations of `K` is an isomorphism on degree-`j` cohomology of global sections over an
-affine scheme. -/
+/-- For {lean}`n` large compared with $`-j`, the projection from the limit of the tower of
+resolutions of the truncations of {lean}`K` is an isomorphism on degree-{lean}`j` cohomology of
+global sections over an affine scheme. -/
 private lemma quasiIsoAt_map_limitπ [IsAffine X] (j : ℤ) {n : ℕ} (hn : (1 - j).toNat ≤ n) :
     QuasiIsoAt (((Scheme.Modules.sectionsFunctor (⊤ : X.Opens)).mapHomologicalComplex _).map
       (limit.π (truncGETower K) (op n))) j :=
@@ -231,8 +238,9 @@ private lemma quasiIsoAt_map_limitπ [IsAffine X] (j : ℤ) {n : ℕ} (hn : (1 -
     (fun k hk i hi _ ↦ K.quasiIsoAt_truncGETower_map k i (by lia)) hn
 
 include hK in
-/-- For `n` large compared with `-j`, the projection from the limit of the tower of resolutions of
-the truncations of `K` to its `n`-th term is an isomorphism on degree-`j` cohomology sheaves. -/
+/-- For {lean}`n` large compared with $`-j`, the projection from the limit of the tower of
+resolutions of the truncations of {lean}`K` to its {lean}`n`-th term is an isomorphism on
+degree-{lean}`j` cohomology sheaves. -/
 private lemma quasiIsoAt_limitπ (j : ℤ) {n : ℕ} (hn : (2 - j).toNat ≤ n) :
     QuasiIsoAt (limit.π (truncGETower K) (op n)) j := by
   have hD := goodTower_truncGETower hK
@@ -286,7 +294,7 @@ section Main
 variable {X : Scheme.{u}} {K : CochainComplex X.Modules ℤ}
 
 variable (K) in
-/-- The map from `K` to the limit of the tower of resolutions of its truncations. -/
+/-- The map from {lean}`K` to the limit of the tower of resolutions of its truncations. -/
 private def toLimit : K ⟶ limit (truncGETower K) :=
   limit.lift _ K.truncGETowerCone
 
@@ -295,12 +303,12 @@ private lemma toLimit_π (n : ℕ) :
     toLimit K ≫ limit.π (truncGETower K) (op n) = K.truncGETowerι n :=
   (limit.lift_π K.truncGETowerCone (op n)).trans (K.truncGETowerCone_π_app n)
 
-/-- The limit of the tower of resolutions of the truncations of `K` is K-injective. -/
+/-- The limit of the tower of resolutions of the truncations of {lean}`K` is K-injective. -/
 private instance : (limit (truncGETower K)).IsKInjective :=
   (K.injective_X_and_isKInjective_of_isLimit_truncGETower (limit.isLimit _)).2
 
-/-- If the cohomology sheaves of `K` are quasi-coherent, then the limit of the tower of resolutions
-of its truncations is a K-injective replacement of `K`. -/
+/-- If the cohomology sheaves of {lean}`K` are quasi-coherent, then the limit of the tower of
+resolutions of its truncations is a K-injective replacement of {lean}`K`. -/
 private lemma quasiIso_toLimit (hK : ∀ i, (K.homology i).IsQuasicoherent) :
     QuasiIso (toLimit K) := by
   rw [quasiIso_iff]
@@ -310,11 +318,12 @@ private lemma quasiIso_toLimit (hK : ∀ i, (K.homology i).IsQuasicoherent) :
   exact quasiIsoAt_of_comp_right _ (limit.π (truncGETower K) (op (max (2 - j).toNat (-j).toNat))) j
     (hφφ' := by rw [toLimit_π]; infer_instance)
 
-/-- **Global sections of K-injective replacements.** Let `X` be an affine scheme and `K` a complex
-of `𝒪_X`-modules with quasi-coherent cohomology sheaves, such that global sections commute with
-the cohomology of `K` (for instance because the cycles and boundaries of `K` are quasi-coherent).
-Then for every quasi-isomorphism `f : K ⟶ I` into a K-injective complex, the map
-`Γ(X, K) ⟶ Γ(X, I)` is a quasi-isomorphism: global sections of `K` compute `RΓ(X, K)`. -/
+/-- *Global sections of K-injective replacements.* Let {name}`X` be an affine scheme and {lean}`K` a
+complex of $`\mathcal{O}_X`-modules with quasi-coherent cohomology sheaves, such that global
+sections commute with the cohomology of {lean}`K` (for instance because the cycles and boundaries of
+{lean}`K` are quasi-coherent). Then for every quasi-isomorphism $`f : K \longrightarrow I` into a
+K-injective complex, the map $`\Gamma(X, K) \longrightarrow \Gamma(X, I)` is a quasi-isomorphism:
+global sections of {lean}`K` compute $`R\Gamma(X, K)`. -/
 theorem quasiIso_map_sectionsFunctor_of_isKInjective [IsAffine X]
     (hK : ∀ i, (K.homology i).IsQuasicoherent)
     (hG : ∀ j, (Scheme.Modules.sectionsFunctor (⊤ : X.Opens)).PreservesLeftHomologyOf (K.sc j))
@@ -347,7 +356,7 @@ theorem quasiIso_map_sectionsFunctor_of_isKInjective [IsAffine X]
   rw [quasiIsoAt_iff_isIso_homologyMap, (G.mapHomotopy h).symm.homologyMap_eq]
   exact (quasiIsoAt_iff_isIso_homologyMap _ _).1 inferInstance
 
-/-- **Cohomology of global sections of a K-injective complex.** On an affine scheme, for a
+/-- *Cohomology of global sections of a K-injective complex.* On an affine scheme, for a
 K-injective complex with quasi-coherent cohomology, taking global sections commutes with
 cohomology in every degree. The comparison is obtained through a sufficiently high level of the
 resolved truncation tower. -/
@@ -376,10 +385,10 @@ private def sectionsHomologyIsoOfIsKInjective [IsAffine X] [K.IsKInjective]
     (((truncGETower K).obj (op n)).sc j).mapHomologyIso G ≪≫
     G.mapIso (asIso (homologyMap (K.truncGETowerι n) j)).symm
 
-/-- **Exactness is detected by global sections of K-injective complexes.** Let `X` be an affine
-scheme and `K` a K-injective complex of `𝒪_X`-modules with quasi-coherent cohomology sheaves. If
-the complex of global sections `Γ(X, K)`, which computes `RΓ(X, K)`, is exact in degree `m`, then
-so is `K`. -/
+/-- *Exactness is detected by global sections of K-injective complexes.* Let {name}`X` be an affine
+scheme and {lean}`K` a K-injective complex of $`\mathcal{O}_X`-modules with quasi-coherent
+cohomology sheaves. If the complex of global sections $`\Gamma(X, K)`, which computes
+$`R\Gamma(X, K)`, is exact in degree {lean}`m`, then so is {lean}`K`. -/
 theorem exactAt_of_exactAt_map_sectionsFunctor [IsAffine X] [K.IsKInjective]
     (hK : ∀ i, (K.homology i).IsQuasicoherent) (m : ℤ)
     (h : (((Scheme.Modules.sectionsFunctor (⊤ : X.Opens)).mapHomologicalComplex _).obj
@@ -397,9 +406,9 @@ section Tilde
 
 variable {A : CommRingCat.{u}}
 
-/-- **Global sections compute derived global sections on `M~`.** For a complex `P` of `A`-modules
-and a quasi-isomorphism `P~ ⟶ I` into a K-injective complex, the map `P = Γ(P~) ⟶ Γ(I)` is a
-quasi-isomorphism. -/
+/-- *Global sections compute derived global sections on $`\widetilde{M}`.* For a complex {lean}`P`
+of {lean}`A`-modules and a quasi-isomorphism $`\widetilde{P} \longrightarrow I` into a K-injective
+complex, the map $`P = \Gamma(\widetilde{P}) \longrightarrow \Gamma(I)` is a quasi-isomorphism. -/
 lemma quasiIso_map_moduleSpecΓFunctor_of_tilde (P : CochainComplex (ModuleCat.{u} A) ℤ)
     {I : CochainComplex (Spec A).Modules ℤ} [I.IsKInjective]
     (f : ((tilde.functor A).mapHomologicalComplex _).obj P ⟶ I) [QuasiIso f] :

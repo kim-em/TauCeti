@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.VectorBundle.OpenCover
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Local lifting out of a finite locally free sheaf
 
@@ -16,7 +18,7 @@ term whose composite is zero lifts locally to the first term. This lets one solv
 equation one degree at a time, even when the target sheaves are not quasi-coherent.
 
 The finite free argument uses the coproduct universal property of
-`SheafOfModules.isColimitFreeCofan` after restriction. Compare the section argument of
+{name}`SheafOfModules.isColimitFreeCofan` after restriction. Compare the section argument of
 Christian Merten in [Tau Ceti #43025](https://github.com/TauCetiProject/TauCeti/pull/43025).
 -/
 

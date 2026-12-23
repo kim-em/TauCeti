@@ -14,6 +14,9 @@ public import Mathlib.CategoryTheory.Abelian.Subcategory
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Noetherian
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Images
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite presentation and ambient closure properties
@@ -22,25 +25,29 @@ On a locally Noetherian scheme, the kernel of a morphism from a quasi-coherent s
 type to a quasi-coherent sheaf is finitely presented. No quasi-compactness or separation
 assumption is needed.
 
-This follows from `Scheme.Modules.isFinitePresentation_kernel_spec` by restriction to affine
-opens and descent of finite presentation. It applies to ambient scheme modules independently
-of the bundled category of finitely presented sheaves. This file proves
-`Scheme.Modules.isFinitePresentation_kernel` and
-`Scheme.Modules.isClosedUnderKernels_isFinitePresentation`. As a consequence, a property of
-finitely presented modules satisfying two-out-of-three in short exact sequences, and holding for
-the kernel and the cokernel of a morphism, holds for its source exactly when it holds for its
-target (`Scheme.Modules.Hom.iff_of_kernel_of_cokernel`).
+This follows from
+{name (full := AlgebraicGeometry.Scheme.Modules.isFinitePresentation_kernel_spec)}`Scheme.Modules.isFinitePresentation_kernel_spec`
+by restriction to affine opens and descent of finite presentation. It applies to ambient scheme
+modules independently of the bundled category of finitely presented sheaves. This file proves
+{forward (full := AlgebraicGeometry.Scheme.Modules.isFinitePresentation_kernel)}`Scheme.Modules.isFinitePresentation_kernel`
+and
+{forward (full := AlgebraicGeometry.Scheme.Modules.isClosedUnderKernels_isFinitePresentation)}`Scheme.Modules.isClosedUnderKernels_isFinitePresentation`.
+As a consequence, a property of finitely presented modules satisfying two-out-of-three in short
+exact sequences, and holding for the kernel and the cokernel of a morphism, holds for its source
+exactly when it holds for its target
+({forward (full := AlgebraicGeometry.Scheme.Modules.Hom.iff_of_kernel_of_cokernel)}`Scheme.Modules.Hom.iff_of_kernel_of_cokernel`).
 
-The public import `TauCeti.AlgebraicGeometry.Modules.Restriction.FinitePresentation` supplies
-cokernel closure and, transitively through `Modules.Biprod`, zero and finite-product closure
-on every scheme. Together with kernel closure on locally Noetherian schemes, the public imports
-`TauCeti.CategoryTheory.ObjectProperty.Kernels` and `Mathlib.CategoryTheory.Abelian.Subcategory`
-supply the generic instances for an abelian full subcategory whose inclusion preserves finite
-limits and finite colimits.
+The public import {module}`TauCeti.AlgebraicGeometry.Modules.Restriction.FinitePresentation`
+supplies cokernel closure and, transitively through
+{module}`TauCeti.AlgebraicGeometry.Modules.Biprod`, zero and finite-product closure on every scheme.
+Together with kernel closure on locally Noetherian schemes, the public imports
+{module}`TauCeti.CategoryTheory.ObjectProperty.Kernels` and
+{module}`Mathlib.CategoryTheory.Abelian.Subcategory` supply the generic instances for an abelian
+full subcategory whose inclusion preserves finite limits and finite colimits.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.7.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.7.
 * The Stacks Project, Section 30.9 (Tag 01XY), coherent sheaves on locally Noetherian schemes.
 -/
 
@@ -79,10 +86,11 @@ instance isClosedUnderKernels_isFinitePresentation (X : Scheme.{u}) [IsLocallyNo
     exact (SheafOfModules.isFinitePresentation X.ringCatSheaf).prop_of_iso
       (limit.isoLimitCone ⟨k, hk⟩) (isFinitePresentation_kernel f)
 
-/-- On a locally Noetherian scheme, let `P` be a property of `𝒪_X`-modules that passes from any
-two terms of a short exact sequence of finitely presented modules to the third. If `P` holds for
-the kernel and the cokernel of a morphism `φ : M ⟶ N` of finitely presented modules, then `P`
-holds for `M` exactly when it holds for `N`. -/
+/-- On a locally Noetherian scheme, let {lean}`P` be a property of $`\mathcal{O}_X`-modules that
+passes from any two terms of a short exact sequence of finitely presented modules to the third. If
+{lean}`P` holds for the kernel and the cokernel of a morphism $`\varphi : M \longrightarrow N` of
+finitely presented modules, then {lean}`P` holds for {lean}`M` exactly when it holds for {lean}`N`.
+-/
 theorem Hom.iff_of_kernel_of_cokernel [IsLocallyNoetherian X] (P : X.Modules → Prop)
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
       S.X₁.IsFinitePresentation → S.X₂.IsFinitePresentation → S.X₃.IsFinitePresentation →

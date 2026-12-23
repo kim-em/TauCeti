@@ -15,68 +15,81 @@ import Mathlib.RingTheory.Ideal.Quotient.PowTransition
 import TauCeti.AlgebraicGeometry.IdealSheaf.Reduced
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 import TauCeti.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Thickenings of schemes
 
-A *thickening* of schemes is a closed immersion `i : Z ⟶ X` that is surjective on underlying
-points, so that `Z` and `X` have the same underlying space and differ only in their structure
-sheaves; equivalently, the ideal sheaf of `i` consists of locally nilpotent sections. A thickening
-is *first order* if the square of its ideal sheaf vanishes (Stacks, Definition 37.2.1 (04EX)).
-The basic example is `Spec k ⟶ Spec k[ε]`, for the dual numbers `k[ε] = k[x] ⧸ (x²)`.
+A _thickening_ of schemes is a closed immersion $`i : Z \longrightarrow X` that is surjective on
+underlying points, so that $`Z` and $`X` have the same underlying space and differ only in their
+structure sheaves; equivalently, the ideal sheaf of $`i` consists of locally nilpotent sections. A
+thickening is _first order_ if the square of its ideal sheaf vanishes (Stacks, Definition 37.2.1
+(04EX)). The basic example is
+$`\operatorname{Spec} k \longrightarrow \operatorname{Spec} k[\varepsilon]`, for the dual numbers
+$`k[\varepsilon] = k[x] / (x^2)`.
 
 First-order thickenings are the test objects of infinitesimal deformation theory: formally smooth,
-formally unramified and formally étale morphisms are defined by lifting along them, and when a
-lift along a first-order thickening with ideal `I` exists, the set of such lifts is a torsor under a
-module of homomorphisms into `I`.
+formally unramified and formally étale morphisms are defined by lifting along them, and when a lift
+along a first-order thickening with ideal $`I` exists, the set of such lifts is a torsor under a
+module of homomorphisms into $`I`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.IsThickening i`: `i` is a closed immersion surjective on points.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening i`: `i` is a closed immersion whose ideal
-  sheaf has square zero.
+* {forward_lean}`TauCeti.AlgebraicGeometry.IsThickening i`: $`i` is a closed immersion surjective on
+  points.
+* {forward_lean}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening i`: $`i` is a closed immersion
+  whose ideal sheaf has square zero.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isThickening_iff_ker_le_nilradical`: a closed immersion is a
+* {forward}`TauCeti.AlgebraicGeometry.isThickening_iff_ker_le_nilradical`: a closed immersion is a
   thickening if and only if its ideal sheaf is contained in the nilradical of the target.
-* `TauCeti.AlgebraicGeometry.IsThickening.SpecMap_iff`: for a surjective ring map `φ : R ⟶ S`,
-  `Spec S ⟶ Spec R` is a thickening if and only if the kernel of `φ` is a nil ideal.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_iff`: for a surjective ring map
-  `φ : R ⟶ S`, `Spec S ⟶ Spec R` is a first-order thickening if and only if the kernel of `φ` has
-  square zero.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_of_ker_sq_eq_bot`: the same for a
-  kernel `I` with `I ^ 2 = ⊥`, so that `Spec S ⟶ Spec R` is then also surjective.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_quotient_mk` and
-  `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.exists_iso_quotient`: `Spec (B ⧸ I) ⟶ Spec B`
-  is a first-order thickening when `I ^ 2 = ⊥`, and every first-order thickening of an affine
-  scheme is of this form up to isomorphism.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_fstHom`: the closed immersion
-  `Spec R ⟶ Spec (TrivSqZeroExt R M)` given by the projection to `R` is a first-order thickening.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_quotient_factor_iff` and
-  `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_quotient_factor_pow_succ`: for ideals
-  `J ≤ I`, `Spec (R ⧸ I) ⟶ Spec (R ⧸ J)` is a first-order thickening if and only if `I ^ 2 ≤ J`,
-  which holds in particular for successive positive powers `I ^ (n + 2) ≤ I ^ (n + 1)`.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.inclusion_iff` and
-  `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.inclusion_pow_succ`: for ideal sheaves
-  `I ≤ J`, the inclusion `V(J) ⟶ V(I)` is a first-order thickening if and only if `J ^ 2 ≤ I`,
-  which holds in particular for successive positive powers `I ^ (n + 2) ≤ I ^ (n + 1)`.
-* `TauCeti.AlgebraicGeometry.IsThickening.factor_firstOrder`: a closed immersion whose ideal sheaf
-  `I` satisfies `I ^ (n + 2) = 0` factors, by Mathlib's `IsClosedImmersion.lift`, through
-  `V(I ^ (n + 1))` as a thickening with ideal of vanishing `(n + 1)`-st power followed by a
+* {forward}`TauCeti.AlgebraicGeometry.IsThickening.SpecMap_iff`: for a surjective ring map
+  $`\varphi : R \longrightarrow S`, $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+  is a thickening if and only if the kernel of $`\varphi` is a nil ideal.
+* {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_iff`: for a surjective ring map
+  $`\varphi : R \longrightarrow S`, $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+  is a first-order thickening if and only if the kernel of $`\varphi` has square zero.
+* {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_of_ker_sq_eq_bot`: the same for
+  a kernel $`I` with $`I^2 = \bot`, so that
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is then also surjective.
+* {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_quotient_mk` and
+  {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.exists_iso_quotient`:
+  $`\operatorname{Spec} (B / I) \longrightarrow \operatorname{Spec} B` is a first-order thickening
+  when $`I^2 = \bot`, and every first-order thickening of an affine scheme is of this form up to
+  isomorphism.
+* {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_fstHom`: the closed immersion
+  $`\operatorname{Spec} R \longrightarrow \operatorname{Spec} (\operatorname{TrivSqZeroExt}(R, M))`
+  given by the projection to $`R` is a first-order thickening.
+* {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_quotient_factor_iff` and
+  {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.SpecMap_quotient_factor_pow_succ`: for
+  ideals $`J \le I`, $`\operatorname{Spec} (R / I) \longrightarrow \operatorname{Spec} (R / J)` is a
+  first-order thickening if and only if $`I^2 \le J`, which holds in particular for successive
+  positive powers $`I^{n + 2} \le I^{n + 1}`.
+* {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.inclusion_iff` and
+  {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.inclusion_pow_succ`: for ideal sheaves
+  $`I \le J`, the inclusion $`V(J) \longrightarrow V(I)` is a first-order thickening if and only if
+  $`J^2 \le I`, which holds in particular for successive positive powers $`I^{n + 2} \le I^{n + 1}`.
+* {forward}`TauCeti.AlgebraicGeometry.IsThickening.factor_firstOrder`: a closed immersion whose
+  ideal sheaf $`I` satisfies $`I^{n + 2} = 0` factors, by Mathlib's
+  {name (full := AlgebraicGeometry.IsClosedImmersion.lift)}`IsClosedImmersion.lift`, through
+  $`V(I^{n + 1})` as a thickening with ideal of vanishing $`(n + 1)`-st power followed by a
   first-order thickening.
-* `TauCeti.AlgebraicGeometry.isThickening_of_isNilpotent_ker`: a closed immersion with nilpotent
-  ideal sheaf is a thickening.
-* `TauCeti.AlgebraicGeometry.IsThickening.ker_le_ker`: a morphism from a reduced scheme kills the
-  ideal sheaf of a thickening of its target, so it lifts along the thickening; the reduction
-  `X.nilradical.subscheme ⟶ X` is a thickening.
+* {forward}`TauCeti.AlgebraicGeometry.isThickening_of_isNilpotent_ker`: a closed immersion with
+  nilpotent ideal sheaf is a thickening.
+* {forward}`TauCeti.AlgebraicGeometry.IsThickening.ker_le_ker`: a morphism from a reduced scheme
+  kills the ideal sheaf of a thickening of its target, so it lifts along the thickening; the
+  reduction $`\operatorname{subscheme}(\operatorname{nilradical}(X)) \longrightarrow X` is a
+  thickening.
 * Thickenings contain the isomorphisms and are stable under composition and base change;
   first-order thickenings contain the isomorphisms, respect isomorphisms and are stable under base
   change.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.isThickening`: a first-order thickening is a
-  thickening, and `TauCeti.AlgebraicGeometry.IsThickening.isUniversalHomeomorphism`: a thickening
-  is a universal homeomorphism.
-* `TauCeti.AlgebraicGeometry.IsFirstOrderThickening.isNilpotent_ker`: the ideal sheaf of a
+* {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.isThickening`: a first-order thickening
+  is a thickening, and {forward}`TauCeti.AlgebraicGeometry.IsThickening.isUniversalHomeomorphism`: a
+  thickening is a universal homeomorphism.
+* {forward}`TauCeti.AlgebraicGeometry.IsFirstOrderThickening.isNilpotent_ker`: the ideal sheaf of a
   first-order thickening is nilpotent.
 * For any thickening into an affine scheme the map on global sections is surjective on units.
 
@@ -97,10 +110,10 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {X Y Z : Scheme.{u}}
 
-/-- A morphism of schemes `f : X ⟶ Y` is a *thickening* if it is a closed immersion that is
-surjective on underlying points. Then `X` and `Y` have the same underlying space, and the ideal
-sheaf of `f` consists of locally nilpotent sections (`isThickening_iff_ker_le_nilradical`).
-Stacks, Definition 37.2.1 (04EX). -/
+/-- A morphism of schemes $`f : X \longrightarrow Y` is a _thickening_ if it is a closed immersion
+that is surjective on underlying points. Then {lean}`X` and {lean}`Y` have the same underlying
+space, and the ideal sheaf of {lean}`f` consists of locally nilpotent sections
+({forward}`isThickening_iff_ker_le_nilradical`). Stacks, Definition 37.2.1 (04EX). -/
 @[stacks 04EX, mk_iff]
 class IsThickening (f : X ⟶ Y) : Prop extends IsClosedImmersion f, Surjective f
 
@@ -188,17 +201,17 @@ instance (priority := 100) isUniversalHomeomorphism (i : Z ⟶ X) [IsThickening 
   (isUniversalHomeomorphism_iff_isIntegralHom_universallyInjective_surjective i).2
     ⟨inferInstance, inferInstance, inferInstance⟩
 
-/-- The reduction `X.nilradical.subscheme ⟶ X` is a thickening. -/
+/-- The reduction {lean}`X.nilradical.subscheme ⟶ X` is a thickening. -/
 instance subschemeι_nilradical (X : Scheme.{u}) : IsThickening X.nilradical.subschemeι :=
   (isThickening_iff_ker_le_nilradical _).2 (Scheme.IdealSheafData.ker_subschemeι _).le
 
 /-- A morphism from a reduced scheme kills the ideal sheaf of every thickening of its target, so it
-lifts along the thickening (`IsClosedImmersion.lift`). -/
+lifts along the thickening ({name}`IsClosedImmersion.lift`). -/
 theorem ker_le_ker (i : Z ⟶ X) [IsThickening i] (f : Y ⟶ X) [IsReduced Y] : i.ker ≤ f.ker :=
   ((isThickening_iff_ker_le_nilradical i).1 ‹_›).trans f.nilradical_le_ker
 
-/-- For a surjective ring map `φ : R ⟶ S`, the closed immersion `Spec S ⟶ Spec R` is a thickening
-if and only if the kernel of `φ` is a nil ideal. -/
+/-- For a surjective ring map $`\varphi : R \longrightarrow S`, the closed immersion
+{lean}`Spec S ⟶ Spec R` is a thickening if and only if the kernel of {lean}`φ` is a nil ideal. -/
 theorem SpecMap_iff {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : Function.Surjective φ) :
     IsThickening (Spec.map φ) ↔ RingHom.ker φ.hom ≤ nilradical R := by
   have := IsClosedImmersion.spec_of_surjective φ hφ
@@ -212,8 +225,9 @@ theorem SpecMap_iff {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : Function.Surje
 
 end IsThickening
 
-/-- A morphism of schemes `f : X ⟶ Y` is a *first-order thickening* if it is a closed immersion
-whose ideal sheaf `𝓘` satisfies `𝓘 * 𝓘 = 0`. Stacks, Definition 37.2.1 (04EX). -/
+/-- A morphism of schemes $`f : X \longrightarrow Y` is a _first-order thickening_ if it is a closed
+immersion whose ideal sheaf $`\mathcal{I}` satisfies $`\mathcal{I} \cdot \mathcal{I} = 0`. Stacks,
+Definition 37.2.1 (04EX). -/
 @[stacks 04EX, mk_iff]
 class IsFirstOrderThickening (f : X ⟶ Y) : Prop extends IsClosedImmersion f where
   /-- The ideal sheaf of a first-order thickening has square zero. -/
@@ -275,8 +289,9 @@ instance morphismRestrict (i : Z ⟶ X) [IsFirstOrderThickening i] (U : X.Opens)
     IsFirstOrderThickening (i ∣_ U) :=
   of_isPullback (P := @IsFirstOrderThickening) (isPullback_morphismRestrict i U).flip ‹_›
 
-/-- For a surjective ring map `φ : R ⟶ S`, the closed immersion `Spec S ⟶ Spec R` is a first-order
-thickening if and only if the kernel of `φ` has square zero. -/
+/-- For a surjective ring map $`\varphi : R \longrightarrow S`, the closed immersion
+{lean}`Spec S ⟶ Spec R` is a first-order thickening if and only if the kernel of {lean}`φ` has
+square zero. -/
 theorem SpecMap_iff {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : Function.Surjective φ) :
     IsFirstOrderThickening (Spec.map φ) ↔ RingHom.ker φ.hom * RingHom.ker φ.hom = ⊥ := by
   have := IsClosedImmersion.spec_of_surjective φ hφ
@@ -288,24 +303,28 @@ theorem SpecMap_iff {R S : CommRingCat.{u}} (φ : R ⟶ S) (hφ : Function.Surje
         (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).inv).1]
   exact ⟨fun h ↦ hker.1 h.ker_mul_self, fun h ↦ ⟨hker.2 h⟩⟩
 
-/-- For a surjective ring map `φ : R ⟶ S` whose kernel `I` satisfies `I ^ 2 = ⊥`, the closed
-immersion `Spec S ⟶ Spec R` is a first-order thickening; in particular it is surjective. -/
+/-- For a surjective ring map $`\varphi : R \longrightarrow S` whose kernel $`I` satisfies
+$`I^2 = \bot`, the closed immersion {lean}`Spec S ⟶ Spec R` is a first-order thickening; in
+particular it is surjective. -/
 theorem SpecMap_of_ker_sq_eq_bot {R S : CommRingCat.{u}} {φ : R ⟶ S}
     (hφ : Function.Surjective φ) (hker : RingHom.ker φ.hom ^ 2 = ⊥) :
     IsFirstOrderThickening (Spec.map φ) :=
   (SpecMap_iff φ hφ).2 (by rwa [← pow_two])
 
-/-- The closed immersion `Spec (B ⧸ I) ⟶ Spec B` of a square-zero ideal `I` is a first-order
-thickening. -/
+/-- The closed immersion $`\operatorname{Spec} (B / I) \longrightarrow \operatorname{Spec} B` of a
+square-zero ideal {lean}`I` is a first-order thickening. -/
 theorem SpecMap_quotient_mk {B : CommRingCat.{u}} {I : Ideal B}
     (hI : I ^ 2 = ⊥) :
     IsFirstOrderThickening (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
   (SpecMap_iff _ Ideal.Quotient.mk_surjective).2 <| by
     rwa [CommRingCat.hom_ofHom, Ideal.mk_ker, ← pow_two]
 
-/-- The closed immersion `Spec R ⟶ Spec (TrivSqZeroExt R M)` given by the projection to `R` is a
-first-order thickening, since its kernel `M` squares to zero. For `M = R` this is the inclusion
-`Spec R ⟶ Spec R[ε]` over `ε ↦ 0`. -/
+/-- The closed immersion
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} (\operatorname{TrivSqZeroExt}(R, M))`
+given by the projection to {lean}`R` is a first-order thickening, since its kernel {lean}`M` squares
+to zero. For $`M = R` this is the inclusion
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} R[\varepsilon]` over
+$`\varepsilon \mapsto 0`. -/
 instance SpecMap_fstHom {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M]
     [Module Rᵐᵒᵖ M] [IsCentralScalar R M] :
     IsFirstOrderThickening
@@ -313,9 +332,10 @@ instance SpecMap_fstHom {R M : Type u} [CommRing R] [AddCommGroup M] [Module R M
   (SpecMap_iff _ TrivSqZeroExt.fst_surjective).2 <|
     (pow_two _).symm.trans (TrivSqZeroExt.kerIdeal_sq R M)
 
-/-- A first-order thickening `i : T ⟶ T'` with `T'` affine is, up to isomorphisms of source and
-target, the closed immersion `Spec (B ⧸ I) ⟶ Spec B` for `B = Γ(T', ⊤)` and an ideal `I` of `B`
-with `I ^ 2 = ⊥`. -/
+/-- A first-order thickening $`i : T \longrightarrow T'` with {lean}`T'` affine is, up to
+isomorphisms of source and target, the closed immersion
+$`\operatorname{Spec} (B / I) \longrightarrow \operatorname{Spec} B` for $`B = \Gamma(T', \top)` and
+an ideal $`I` of $`B` with $`I^2 = \bot`. -/
 theorem exists_iso_quotient {T T' : Scheme.{u}} [IsAffine T']
     (i : T ⟶ T') [IsFirstOrderThickening i] :
     ∃ (I : Ideal Γ(T', ⊤)) (e : T ≅ Spec (.of (Γ(T', ⊤) ⧸ I))), I ^ 2 = ⊥ ∧
@@ -328,9 +348,9 @@ theorem exists_iso_quotient {T T' : Scheme.{u}} [IsAffine T']
   have := (SpecMap_iff _ Ideal.Quotient.mk_surjective).1 this
   rwa [CommRingCat.hom_ofHom, Ideal.mk_ker, ← pow_two] at this
 
-/-- For ideals `J ≤ I` of a commutative ring `R`, the closed immersion
-`Spec (R ⧸ I) ⟶ Spec (R ⧸ J)` induced by `Ideal.Quotient.factor h` is a first-order thickening if
-and only if `I ^ 2 ≤ J`. -/
+/-- For ideals $`J \le I` of a commutative ring {lean}`R`, the closed immersion
+$`\operatorname{Spec} (R / I) \longrightarrow \operatorname{Spec} (R / J)` induced by
+{lean}`Ideal.Quotient.factor h` is a first-order thickening if and only if $`I^2 \le J`. -/
 theorem SpecMap_quotient_factor_iff {R : Type u} [CommRing R] {I J : Ideal R} (h : J ≤ I) :
     IsFirstOrderThickening (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ↔
       I ^ 2 ≤ J := by
@@ -338,9 +358,9 @@ theorem SpecMap_quotient_factor_iff {R : Type u} [CommRing R] {I J : Ideal R} (h
     Ideal.Quotient.factor_ker, ← Ideal.map_mul, ← pow_two, Ideal.map_eq_bot_iff_le_ker,
     Ideal.mk_ker]
 
-/-- For any ideal `I` of a commutative ring `R` and any `n : ℕ`, the closed immersion
-`Spec (R ⧸ I ^ (n + 1)) ⟶ Spec (R ⧸ I ^ (n + 2))` between successive positive ideal-power
-quotients is a first-order thickening. -/
+/-- For any ideal {lean}`I` of a commutative ring {lean}`R` and any $`n : \mathbb{N}`, the closed
+immersion $`\operatorname{Spec} (R / I^{n + 1}) \longrightarrow \operatorname{Spec} (R / I^{n + 2})`
+between successive positive ideal-power quotients is a first-order thickening. -/
 theorem SpecMap_quotient_factor_pow_succ {R : Type u} [CommRing R] {I : Ideal R} {n : ℕ}
     (h : I ^ (n + 2) ≤ I ^ (n + 1)) :
     IsFirstOrderThickening (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) :=
@@ -348,8 +368,8 @@ theorem SpecMap_quotient_factor_pow_succ {R : Type u} [CommRing R] {I : Ideal R}
     rw [← pow_mul]
     exact Ideal.pow_le_pow_right (by omega)
 
-/-- For ideal sheaves `I ≤ J` on a scheme, the inclusion `V(J) ⟶ V(I)` of closed subschemes is a
-first-order thickening if and only if `J ^ 2 ≤ I`. -/
+/-- For ideal sheaves $`I \le J` on a scheme, the inclusion $`V(J) \longrightarrow V(I)` of closed
+subschemes is a first-order thickening if and only if $`J^2 \le I`. -/
 theorem inclusion_iff {I J : X.IdealSheafData} (h : I ≤ J) :
     IsFirstOrderThickening (Scheme.IdealSheafData.inclusion h) ↔ J ^ 2 ≤ I := by
   -- The ideal sheaf of the inclusion is `J.comap I.subschemeι`, whose square is the inverse image
@@ -366,8 +386,9 @@ theorem inclusion_iff {I J : X.IdealSheafData} (h : I ≤ J) :
     refine le_bot_iff.mp ((Scheme.IdealSheafData.comap_mono _ hJ).trans_eq ?_)
     simpa using I.subschemeι.comap_ker_self
 
-/-- For any ideal sheaf `I` and any `n : ℕ`, the inclusion `V(I ^ (n + 1)) ⟶ V(I ^ (n + 2))`
-between successive positive infinitesimal neighbourhoods of `V(I)` is a first-order thickening. -/
+/-- For any ideal sheaf {lean}`I` and any $`n : \mathbb{N}`, the inclusion
+$`V(I^{n + 1}) \longrightarrow V(I^{n + 2})` between successive positive infinitesimal
+neighbourhoods of $`V(I)` is a first-order thickening. -/
 theorem inclusion_pow_succ {I : X.IdealSheafData} {n : ℕ} (h : I ^ (n + 2) ≤ I ^ (n + 1)) :
     IsFirstOrderThickening (Scheme.IdealSheafData.inclusion h) :=
   (inclusion_iff h).mpr <| by
@@ -397,11 +418,12 @@ end IsFirstOrderThickening
 
 namespace IsThickening
 
-/-- A closed immersion `i : Z ⟶ X` whose ideal sheaf `I` satisfies `I ^ (n + 2) = 0` factors as
-`Z ⟶ X' ⟶ X` through the closed subscheme `X' = V(I ^ (n + 1))`, where `X' ⟶ X` is a first-order
-thickening (as `(I ^ (n + 1)) ^ 2 ≤ I ^ (n + 2) = 0`) and `Z ⟶ X'` is a thickening whose ideal
-sheaf `I / I ^ (n + 1)` has vanishing `(n + 1)`-st power. Inductively, a thickening with nilpotent
-ideal sheaf is a composite of first-order thickenings. -/
+/-- A closed immersion $`i : Z \longrightarrow X` whose ideal sheaf $`I` satisfies $`I^{n + 2} = 0`
+factors as $`Z \longrightarrow X' \longrightarrow X` through the closed subscheme
+$`X' = V(I^{n + 1})`, where $`X' \longrightarrow X` is a first-order thickening (as
+$`(I^{n + 1})^2 \le I^{n + 2} = 0`) and $`Z \longrightarrow X'` is a thickening whose ideal sheaf
+$`I / I^{n + 1}` has vanishing $`(n + 1)`-st power. Inductively, a thickening with nilpotent ideal
+sheaf is a composite of first-order thickenings. -/
 theorem factor_firstOrder (i : Z ⟶ X) [IsClosedImmersion i] {n : ℕ} (h : i.ker ^ (n + 2) = ⊥) :
     IsFirstOrderThickening (i.ker ^ (n + 1)).subschemeι ∧
       IsThickening (IsClosedImmersion.lift (i.ker ^ (n + 1)).subschemeι i

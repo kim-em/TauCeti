@@ -11,20 +11,26 @@ public import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Cokernels
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteType
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeroth Fitting ideal of a cokernel in the structure sheaf
 
-For any morphism `φ : M ⟶ 𝒪_X` from a quasi-coherent `𝒪_X`-module into the structure sheaf, the
-cokernel `cokernel φ` is a quasi-coherent module of finite type whose sections over an affine open
-`U` identify with `Γ(X, U) ⧸ φ.imageIdeal U`. Since `Fitt₀(R ⧸ I) = I`, the image ideal sheaf
-`φ.imageIdealSheaf` agrees with the zeroth Fitting ideal sheaf `Fitt₀(cokernel φ)`.
+For any morphism $`\varphi : M \longrightarrow \mathcal{O}_X` from a quasi-coherent
+$`\mathcal{O}_X`-module into the structure sheaf, the cokernel $`\operatorname{cokernel}(\varphi)`
+is a quasi-coherent module of finite type whose sections over an affine open $`U` identify with
+$`\Gamma(X, U) / \operatorname{imageIdeal}(\varphi, U)`. Since $`\operatorname{Fitt}_0(R / I) = I`,
+the image ideal sheaf {forward}`AlgebraicGeometry.Scheme.Modules.Hom.imageIdealSheaf` of φ agrees
+with the zeroth Fitting ideal sheaf $`\operatorname{Fitt}_0(\operatorname{cokernel}(\varphi))`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.Hom.imageIdealSheaf_eq_fittingIdeal_cokernel`:
-  `φ.imageIdealSheaf = Fitt₀(cokernel φ)` for any morphism `φ : M ⟶ 𝟙_ X.Modules` from a
-  quasi-coherent `𝒪_X`-module.
+* {forward}`AlgebraicGeometry.Scheme.Modules.Hom.imageIdealSheaf_eq_fittingIdeal_cokernel`:
+  $`\operatorname{imageIdealSheaf}(\varphi) = \operatorname{Fitt}_0(\operatorname{cokernel}(\varphi))`
+  for any morphism $`\varphi : M \longrightarrow \mathbb{1}_{\operatorname{Modules}(X)}` from a
+  quasi-coherent $`\mathcal{O}_X`-module.
 
 ## References
 
@@ -42,8 +48,8 @@ universe u
 
 noncomputable section
 
-/-- The image ideal sheaf of a morphism `φ : M ⟶ 𝟙_ X.Modules` from a quasi-coherent `𝒪_X`-module
-equals the zeroth Fitting ideal sheaf of `cokernel φ`. -/
+/-- The image ideal sheaf of a morphism {lean}`φ : M ⟶ 𝟙_ X.Modules` from a quasi-coherent
+$`\mathcal{O}_X`-module equals the zeroth Fitting ideal sheaf of {lean}`cokernel φ`. -/
 theorem imageIdealSheaf_eq_fittingIdeal_cokernel {X : Scheme.{u}} {M : X.Modules}
     [M.IsQuasicoherent] (φ : M ⟶ 𝟙_ X.Modules) :
     φ.imageIdealSheaf =

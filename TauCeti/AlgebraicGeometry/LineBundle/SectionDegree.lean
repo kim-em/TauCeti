@@ -10,20 +10,22 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.EulerChar
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.Degree
 
+set_option doc.verso true
+
 /-!
 # Nonzero sections and degree on integral curves
 
 On a proper integral curve a line bundle with a nonzero global section has nonnegative
-Euler-characteristic degree. Its degree is zero exactly when its class is trivial. The
-curve may be singular and the ground field need not be algebraically closed. Only the
-finite-dimensionality of `H⁰(𝒪_X)` and `H¹(𝒪_X)` is needed as cohomological input.
+Euler-characteristic degree. Its degree is zero exactly when its class is trivial. The curve may be
+singular and the ground field need not be algebraically closed. Only the finite-dimensionality of
+$`H^0(\mathcal{O}_X)` and $`H^1(\mathcal{O}_X)` is needed as cohomological input.
 
 The zero divisor of a section gives these conclusions by its finite length. This is the
 section-theoretic input to positivity of ample line bundles on proper curves.
 
 ## References
 
-* The Stacks Project, Section 33.44, *Degrees on curves* (Tag 0AYQ).
+* The Stacks Project, Section 33.44, _Degrees on curves_ (Tag 0AYQ).
 -/
 
 public section

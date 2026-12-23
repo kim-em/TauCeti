@@ -11,62 +11,68 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Theta.Trivialization
 public import TauCeti.Analysis.Complex.AppellHumbert.Doubling
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.Uniformization
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.HomogeneousCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective embeddings of a uniformised group scheme are given by theta functions
 
-Let `k` be a commutative ring with an algebra structure on `ℂ`, for instance `ℂ`, `ℝ` or `ℚ`,
-let `A` be a group scheme over `k` with a uniformisation `e : V → A(ℂ)` of its complex points
-over `k` with kernel `L` (`TauCeti.SchemePointTopology.IsUniformization`), and let `N` be a
-globally generated line bundle on `A` whose class satisfies the parallelogram law
-(`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw`). This file proves that `N` has
-theta coordinates along `e`: there are Appell–Humbert data `D` for `L` and theta functions `θ_t`
-for `D`, one for each global section `t` of `N`, such that, for every `z`, the vector `θ z` is a
-vector of homogeneous coordinates of the point `e z` for the family of all global sections. If
-sections `s i` define a projective embedding, the Riemann form of `D` is positive. This is the
-existence half of the Appell–Humbert theorem for the line bundle of a projective embedding,
-without analytification: the hypothesis on the class of `N` replaces the theorem of the cube.
+Let $`k` be a commutative ring with an algebra structure on $`\mathbb{C}`, for instance
+$`\mathbb{C}`, $`\mathbb{R}` or $`\mathbb{Q}`, let $`A` be a group scheme over $`k` with a
+uniformisation $`e : V \to A(\mathbb{C})` of its complex points over $`k` with kernel $`L`
+({name}`TauCeti.SchemePointTopology.IsUniformization`), and let $`N` be a globally generated line
+bundle on $`A` whose class satisfies the parallelogram law
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw`). This file proves that $`N` has
+theta coordinates along $`e`: there are Appell–Humbert data $`D` for $`L` and theta functions
+$`\theta_t` for $`D`, one for each global section $`t` of $`N`, such that, for every $`z`, the
+vector $`\theta z` is a vector of homogeneous coordinates of the point $`e(z)` for the family of all
+global sections. If sections $`s(i)` define a projective embedding, the Riemann form of $`D` is
+positive. This is the existence half of the Appell–Humbert theorem for the line bundle of a
+projective embedding, without analytification: the hypothesis on the class of $`N` replaces the
+theorem of the cube.
 
 ## The proof
 
-Choose a vector `v g` of homogeneous coordinates of every complex point `g` of `A` for the family
-of all global sections, and a section `i g` with `v g (i g) ≠ 0`. The functions
-`Φ (g, h) = v h (i g)` are the coordinates read in the chart at `g`. Along an analytic family,
-a quotient of homogeneous coordinates is analytic at every parameter where its denominator does
-not vanish
-(`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.analyticAt_div_of_isHomogeneousCoordinates`).
-Since `v g (i g) ≠ 0`, the transition functions between the charts are analytic along `e` on the
-chart at `g`.
-
-The parallelogram law gives a function `C` without zeros on pairs of complex points such that
-`C (g, h) * (v (g h) k * v (g / h) l * v 1 m ^ 2) / (v g i * v h j) ^ 2` is analytic along every
-pair of analytic families, at every parameter where the denominator `v g i * v h j` does not
+Choose a vector $`v(g)` of homogeneous coordinates of every complex point $`g` of $`A` for the
+family of all global sections, and a section $`i(g)` with $`v(g, i(g)) \ne 0`. The functions
+$`\Phi(g, h) = v(h, i(g))` are the coordinates read in the chart at $`g`. Along an analytic family,
+a quotient of homogeneous coordinates is analytic at every parameter where its denominator does not
 vanish
-(`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.exists_ne_zero_analyticAt_mul_div`).
-With `i = i g` and `j = i h` the denominator does not vanish at `(g, h)`.
+({name}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.analyticAt_div_of_isHomogeneousCoordinates`).
+Since $`v(g, i(g)) \ne 0`, the transition functions between the charts are analytic along $`e` on
+the chart at $`g`.
 
-These are the hypotheses of `TauCeti.exists_appellHumbertData_of_analyticAt`, which solves the
-doubling equation for a function `σ` without zeros and finds the datum `D` with
-`σ (z + l) = D.factor l z * σ z`. The products `σ z * v (e z) i` are then theta coordinates
-(`TauCeti.AlgebraicGeometry.hasThetaCoordinates_of_analyticAt_mul`). For a projective embedding,
-two points with a common vector of homogeneous coordinates are equal
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.eq_of_isHomogeneousCoordinates_of_comp_eq`), so the
-theta coordinates separate the points of `V / L` and the Riemann form is positive
-(`TauCeti.AlgebraicGeometry.HasThetaCoordinates.isPositive`).
+The parallelogram law gives a function $`C` without zeros on pairs of complex points such that
+$`C(g, h) \cdot (v(gh, k) \cdot v(g / h, l) \cdot v(1, m)^2) / (v(g, i) \cdot v(h, j))^2` is
+analytic along every pair of analytic families, at every parameter where the denominator
+$`v(g, i) \cdot v(h, j)` does not vanish
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.exists_ne_zero_analyticAt_mul_div`).
+With $`i = i(g)` and $`j = i(h)` the denominator does not vanish at $`(g, h)`.
+
+These are the hypotheses of {name}`TauCeti.exists_appellHumbertData_of_analyticAt`, which solves the
+doubling equation for a function $`\sigma` without zeros and finds the datum $`D` with
+$`\sigma(z + l) = \operatorname{factor}_D(l, z) \cdot \sigma(z)`. The products
+$`\sigma(z) \cdot v(e(z), i)` are then theta coordinates
+({name}`TauCeti.AlgebraicGeometry.hasThetaCoordinates_of_analyticAt_mul`). For a projective
+embedding, two points with a common vector of homogeneous coordinates are equal
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.eq_of_isHomogeneousCoordinates_of_comp_eq`), so
+the theta coordinates separate the points of $`V / L` and the Riemann form is positive
+({name}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.isPositive`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.exists_hasThetaCoordinates_of_isUniformization`: a globally
+* {forward}`TauCeti.AlgebraicGeometry.exists_hasThetaCoordinates_of_isUniformization`: a globally
   generated line bundle with the parallelogram law has theta coordinates along a uniformisation,
   for the family of all its global sections.
-* `TauCeti.AlgebraicGeometry.exists_isPositive_hasThetaCoordinates_of_isUniformization`: for
-  sections without common zero whose morphism to projective space over `k` is a monomorphism, as
-  for a projective embedding, there are theta coordinates of a type with positive Riemann form.
+* {forward}`TauCeti.AlgebraicGeometry.exists_isPositive_hasThetaCoordinates_of_isUniformization`:
+  for sections without common zero whose morphism to projective space over $`k` is a monomorphism,
+  as for a projective embedding, there are theta coordinates of a type with positive Riemann form.
 
 ## References
 
-* D. Mumford, *Abelian varieties*, Sections 1–3.
-* L. Breen, *Fonctions thêta et théorème du cube*, Lecture Notes in Mathematics 980 (1983).
+* D. Mumford, _Abelian varieties_, Sections 1–3.
+* L. Breen, _Fonctions thêta et théorème du cube_, Lecture Notes in Mathematics 980 (1983).
 -/
 
 public section
@@ -82,14 +88,15 @@ variable {k : Type} [CommRing k] [Algebra k ℂ] {A : Over (Spec (.of k))} [GrpO
   [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   {e : V →+ Additive (Points (R := ℂ) A.hom)} {L : Submodule ℤ V}
 
-/-- **Line bundles with the parallelogram law have theta coordinates along a uniformisation.**
-Let `e : V → A(ℂ)` be a uniformisation of the complex points of a group scheme `A` over a ring
-`k` with an algebra structure on `ℂ`, with kernel `L`, and let `N` be a globally generated line
-bundle on `A` whose class satisfies the parallelogram law. Then there are Appell–Humbert data
-`D` for `L` and functions `θ` such that `N` has theta coordinates `θ` of type `D` along `e` for
-the family of all its global sections. By
-`TauCeti.AlgebraicGeometry.HasThetaCoordinates.comp_sections`, every family `s` of sections of
-`N` then has the theta coordinates `θ z (s i)`, of the same type `D`. -/
+/-- *Line bundles with the parallelogram law have theta coordinates along a uniformisation.* Let
+$`e : V \to A(\mathbb{C})` be a uniformisation of the complex points of a group scheme {lean}`A`
+over a ring {lean}`k` with an algebra structure on $`\mathbb{C}`, with kernel {lean}`L`, and let
+{lean}`N` be a globally generated line bundle on {lean}`A` whose class satisfies the parallelogram
+law. Then there are Appell–Humbert data $`D` for {lean}`L` and functions $`\theta` such that
+{lean}`N` has theta coordinates $`\theta` of type $`D` along {lean}`e` for the family of all its
+global sections. By {name}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.comp_sections`, every
+family $`s` of sections of {lean}`N` then has the theta coordinates $`\theta(z, s(i))`, of the same
+type $`D`. -/
 theorem exists_hasThetaCoordinates_of_isUniformization (he : IsUniformization e)
     (hL : e.ker = L.toAddSubgroup) (hN : (LineBundleClass.mk N).ParallelogramLaw)
     (hgen : N.IsGloballyGenerated) :
@@ -139,13 +146,14 @@ theorem exists_hasThetaCoordinates_of_isUniformization (he : IsUniformization e)
       (fun z ↦ ⟨idx (e z).toMul, hidx _, hσ z⟩) fun l z i ↦ ?_⟩
   rw [map_add, heL l l.property, add_zero, hσL, mul_assoc]
 
-/-- **Projective embeddings are given by theta functions.** Let `e : V → A(ℂ)` be a
-uniformisation of the complex points of a group scheme `A` over a ring `k` with an algebra
-structure on `ℂ`, with kernel `L`, and let `N` be a line bundle on `A` whose class satisfies the
-parallelogram law, with sections `s i` without common zero whose morphism to projective space
-over `k` is a monomorphism, as for a projective embedding. Then there are
-Appell–Humbert data `D` for `L` with positive Riemann form and functions `θ` such that `N` has
-theta coordinates `θ` of type `D` along `e` for the sections `s`. -/
+/-- *Projective embeddings are given by theta functions.* Let $`e : V \to A(\mathbb{C})` be a
+uniformisation of the complex points of a group scheme {lean}`A` over a ring {lean}`k` with an
+algebra structure on $`\mathbb{C}`, with kernel {lean}`L`, and let {lean}`N` be a line bundle on
+{lean}`A` whose class satisfies the parallelogram law, with sections $`s(i)` without common zero
+whose morphism to projective space over {lean}`k` is a monomorphism, as for a projective embedding.
+Then there are Appell–Humbert data $`D` for {lean}`L` with positive Riemann form and functions
+$`\theta` such that {lean}`N` has theta coordinates $`\theta` of type $`D` along {lean}`e` for the
+sections {lean}`s`. -/
 theorem exists_isPositive_hasThetaCoordinates_of_isUniformization {I : Type}
     {s : I → Γ(N.obj, ⊤)} (he : IsUniformization e) (hL : e.ker = L.toAddSubgroup)
     (hN : (LineBundleClass.mk N).ParallelogramLaw)

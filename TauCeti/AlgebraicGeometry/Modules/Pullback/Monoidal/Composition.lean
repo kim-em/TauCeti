@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Basic
 
 import TauCeti.CategoryTheory.Monoidal.NaturalTransformation
 
+set_option doc.verso true
+
 /-!
 # Monoidal composition coherence of quasicoherent pullback
 
@@ -17,12 +19,17 @@ along the composite scheme morphism respects the strong symmetric monoidal struc
 Consequently, composing changes of base is compatible with tensor products and structure sheaves,
 without flatness or finiteness assumptions.
 
-The unit and tensor coherence rules simplify before the generic `comp_η` and `comp_δ`
-equations expand the composite functor and erase the expression these rules match.
+The unit and tensor coherence rules simplify before the generic
+{name (full := CategoryTheory.Functor.OplaxMonoidal.comp_η)}`comp_η` and
+{name (full := CategoryTheory.Functor.OplaxMonoidal.comp_δ)}`comp_δ` equations expand the composite
+functor and erase the expression these rules match.
 
-The compatibility restricts `Scheme.Modules.pullback_comp_δ` and
-`Scheme.Modules.pullbackObjUnitIso_comp` to quasicoherent sheaves. Mathlib's
-`CategoryTheory.NatTrans.IsMonoidal` then supplies compatibility for the inverse comparison.
+The compatibility restricts
+{name (full := AlgebraicGeometry.Scheme.Modules.pullback_comp_δ)}`Scheme.Modules.pullback_comp_δ`
+and
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackObjUnitIso_comp)}`Scheme.Modules.pullbackObjUnitIso_comp`
+to quasicoherent sheaves. Mathlib's {name}`CategoryTheory.NatTrans.IsMonoidal` then supplies
+compatibility for the inverse comparison.
 -/
 
 public section

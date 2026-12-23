@@ -9,24 +9,28 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension under flat surjective morphisms
 
-A flat morphism of schemes is generalizing, so a flat, surjective morphism `f : X ⟶ Y` cannot
-increase dimension, and if it is moreover locally quasi-finite it preserves dimension. The
-pointwise dimension formula for generalizing morphisms, which in particular applies to flat ones,
-is `AlgebraicGeometry.Scheme.Hom.coheight_eq_coheight_add_coheight_preimage` in
-`TauCeti.AlgebraicGeometry.Morphisms.Generalizing.Dimension`.
+A flat morphism of schemes is generalizing, so a flat, surjective morphism
+$`f : X \longrightarrow Y` cannot increase dimension, and if it is moreover locally quasi-finite it
+preserves dimension. The pointwise dimension formula for generalizing morphisms, which in particular
+applies to flat ones, is
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Generalizing.Dimension")}`AlgebraicGeometry.Scheme.Hom.coheight_eq_coheight_add_coheight_preimage`
+in {module -checked}`TauCeti.AlgebraicGeometry.Morphisms.Generalizing.Dimension`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_le_of_flat_of_surjective`: a flat,
+* {forward}`AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_le_of_flat_of_surjective`: a flat,
   surjective morphism of schemes cannot increase dimension.
-* `Scheme.Hom.topologicalKrullDim_eq_of_flat_of_surjective_of_locallyQuasiFinite`: a flat,
-  surjective, locally quasi-finite morphism of schemes preserves dimension.
-* `Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective_of_locallyQuasiFinite`: the
-  condition that every nonempty open has a prescribed dimension descends along such a morphism.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_of_flat_of_surjective_of_locallyQuasiFinite)}`Scheme.Hom.topologicalKrullDim_eq_of_flat_of_surjective_of_locallyQuasiFinite`:
+  a flat, surjective, locally quasi-finite morphism of schemes preserves dimension.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective_of_locallyQuasiFinite)}`Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective_of_locallyQuasiFinite`:
+  the condition that every nonempty open has a prescribed dimension descends along such a morphism.
 -/
 
 public section
@@ -53,7 +57,7 @@ theorem Scheme.Hom.topologicalKrullDim_eq_of_flat_of_surjective_of_locallyQuasiF
   le_antisymm f.topologicalKrullDim_le f.topologicalKrullDim_le_of_flat_of_surjective
 
 /-- If every nonempty open of the source of a flat, surjective, locally quasi-finite morphism
-has dimension `d`, the same holds for every nonempty open of its target. This is the dimension
+has dimension {lean}`d`, the same holds for every nonempty open of its target. This is the dimension
 condition used together with descent of regularity along finite faithfully flat covers. -/
 theorem Scheme.Hom.topologicalKrullDim_opens_eq_of_flat_of_surjective_of_locallyQuasiFinite
     (f : X ⟶ Y) [Flat f] [Surjective f] [LocallyQuasiFinite f] {d : WithBot ℕ∞}

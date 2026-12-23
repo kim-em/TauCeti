@@ -9,32 +9,37 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import TauCeti.AlgebraicGeometry.AffineSpace.PolynomialGraph.MarkedComponent
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RationalPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves over the same field through smooth rational points
 
-Let `Y` be a scheme over a field `k` and `y : Spec k ⟶ Y` a `k`-rational point lying in an open
-neighbourhood `V ⊆ Y` smooth over `k`. For any open subset `U ⊆ Y` whose intersection with `V` is
-dense in `V`, there exist an affine curve `C` smooth of relative dimension one and geometrically
-integral over `k`, a `k`-rational point `c` of `C`, and a `k`-morphism `g : C ⟶ Y` sending `c` to
-`y` such that `g⁻¹(U)` is nonempty and dense in `C`. The point `y` need not lie in `U`, and
-nothing is assumed of `Y` away from `V`.
+Let $`Y` be a scheme over a field $`k` and $`y : \operatorname{Spec} k \longrightarrow Y` a
+$`k`-rational point lying in an open neighbourhood $`V \subseteq Y` smooth over $`k`. For any open
+subset $`U \subseteq Y` whose intersection with $`V` is dense in $`V`, there exist an affine curve
+$`C` smooth of relative dimension one and geometrically integral over $`k`, a $`k`-rational point
+$`c` of $`C`, and a $`k`-morphism $`g : C \longrightarrow Y` sending $`c` to $`y` such that
+$`g^{-1}(U)` is nonempty and dense in $`C`. The point $`y` need not lie in $`U`, and nothing is
+assumed of $`Y` away from $`V`.
 
-Unlike Bertini constructions over finite fields, the curve is produced over `k` itself with no
-extension of scalars. The proof reduces to an integral affine étale chart centred at `y` via
-`AlgebraicGeometry.Smooth.exists_etale_chart_of_section` and applies
-`AlgebraicGeometry.Scheme.Hom.exists_marked_etale_curve`.
+Unlike Bertini constructions over finite fields, the curve is produced over $`k` itself with no
+extension of scalars. The proof reduces to an integral affine étale chart centred at $`y` via
+{name}`AlgebraicGeometry.Smooth.exists_etale_chart_of_section` and applies
+{name}`AlgebraicGeometry.Scheme.Hom.exists_marked_etale_curve`.
 
-At the marks, `c` is a section of the structure morphism of `C`, which is `g` followed by that of
-`Y`, so `κ(c)` and `κ(y)` are both `k` and the map of residue fields induced by `g` is bijective
-(`TauCeti.AlgebraicGeometry.residueFieldMap_bijective_of_section_comp`). Over a finite field this
-is the input for comparing Frobenius at `c` with Frobenius at `y`, with no power of Frobenius
-arising.
+At the marks, $`c` is a section of the structure morphism of $`C`, which is $`g` followed by that of
+$`Y`, so $`\kappa(c)` and $`\kappa(y)` are both $`k` and the map of residue fields induced by $`g`
+is bijective
+({name (scope := "TauCeti.AlgebraicGeometry.RationalPoint.Basic")}`TauCeti.AlgebraicGeometry.residueFieldMap_bijective_of_section_comp`).
+Over a finite field this is the input for comparing Frobenius at $`c` with Frobenius at $`y`, with
+no power of Frobenius arising.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_same_field_curve`: a smooth, geometrically integral affine
-  curve over `k` through a smooth rational point meeting a prescribed dense open subset.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_same_field_curve`: a smooth, geometrically integral
+  affine curve over $`k` through a smooth rational point meeting a prescribed dense open subset.
 
 ## References
 
@@ -51,12 +56,13 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 universe u
 
-/-- **A curve over the same field through a smooth rational point.** Let `Y` be a scheme over a
-field `k` with a `k`-rational point `y`, let `V ⊆ Y` be an open neighbourhood of `y` smooth over
-`k`, and let `U ⊆ Y` be open with `U ∩ V` dense in `V`. Then there exist an affine curve `C` over
-`k`, smooth of relative dimension one and geometrically integral, a `k`-rational point `c` of `C`,
-and a `k`-morphism `g : C ⟶ Y` sending `c` to `y` such that `g⁻¹(U)` is nonempty and dense in
-`C`. -/
+/-- *A curve over the same field through a smooth rational point.* Let {lean}`Y` be a scheme over a
+field {lean}`k` with a {lean}`k`-rational point {lean}`y`, let $`V \subseteq Y` be an open
+neighbourhood of {lean}`y` smooth over {lean}`k`, and let $`U \subseteq Y` be open with $`U \cap V`
+dense in {lean}`V`. Then there exist an affine curve $`C` over {lean}`k`, smooth of relative
+dimension one and geometrically integral, a {lean}`k`-rational point $`c` of $`C`, and a
+{lean}`k`-morphism $`g : C \longrightarrow Y` sending $`c` to {lean}`y` such that $`g^{-1}(U)` is
+nonempty and dense in $`C`. -/
 theorem exists_same_field_curve {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
     (y : Spec (.of k) ⟶ Y) (hy : y ≫ f = 𝟙 _) (V : Y.Opens) (hyV : Set.range y ⊆ V)
     [Smooth (V.ι ≫ f)] (U : Y.Opens) (hU : Dense (V.ι ⁻¹ᵁ U : Set V.toScheme)) :

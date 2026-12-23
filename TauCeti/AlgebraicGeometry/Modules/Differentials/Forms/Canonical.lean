@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Pullback
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of canonical line bundles
@@ -17,11 +20,11 @@ identity it is the identity comparison of line-bundle pullback, and along a comp
 the composite of the maps, up to the composition comparison of line-bundle pullback.
 
 The class of the canonical line bundle in the group of line-bundle classes is the class of the
-determinant `det Ω_{X/R}` of the sheaf of relative differentials
-(`TauCeti.AlgebraicGeometry.LineBundleClass.mk_canonicalBundle_eq_mk_det`), and along a base
-change of the affine base ring the class of the canonical line bundle pulls back to the class of
-the canonical line bundle of the base change
-(`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_mk_canonicalBundle`).
+determinant $`\det \Omega_{X/R}` of the sheaf of relative differentials
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mk_canonicalBundle_eq_mk_det`), and along a
+base change of the affine base ring the class of the canonical line bundle pulls back to the class
+of the canonical line bundle of the base change
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_mk_canonicalBundle`).
 
 Adapted from [QPainleve (Apache-2.0)][QPainleve].
 
@@ -94,8 +97,9 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.canonicalBundleMap_comp (g : Y ⟶ Z)
   rw [← reassoc_of% nat]
   simp only [eqToHom_refl, Category.id_comp]
 
-/-- On a scheme smooth of relative dimension `n` over `Spec R`, the canonical line bundle and the
-determinant `det Ω_{X/R}` of the sheaf of relative differentials have the same class. -/
+/-- On a scheme smooth of relative dimension {lean}`n` over $`\operatorname{Spec} R`, the canonical
+line bundle and the determinant $`\det \Omega_{X/R}` of the sheaf of relative differentials have the
+same class. -/
 theorem LineBundleClass.mk_canonicalBundle_eq_mk_det :
     haveI := SmoothOfRelativeDimension.smooth n (X ↘ Spec (.of R))
     LineBundleClass.mk (X.canonicalBundle R n) = LineBundleClass.mk
@@ -105,10 +109,11 @@ theorem LineBundleClass.mk_canonicalBundle_eq_mk_det :
     ⟨eqToIso (Scheme.canonicalBundle_obj R X n) ≪≫ differentialFormsIsoDet R X n⟩
 
 variable {R n} in
-/-- **The canonical class commutes with base change.** For a cartesian square
-`X' = X ×_{Spec R} Spec S` along a ring homomorphism `R → S`, with projection `g : X' ⟶ X`, the
-pullback along `g` of the class of the canonical line bundle `Ωⁿ_{X/R}` is the class of the
-canonical line bundle `Ωⁿ_{X'/S}`. -/
+/-- *The canonical class commutes with base change.* For a cartesian square
+$`X' = X \times_{\operatorname{Spec} R} \operatorname{Spec} S` along a ring homomorphism $`R \to S`,
+with projection $`g : X' \longrightarrow X`, the pullback along {lean}`g` of the class of the
+canonical line bundle $`\Omega^n_{X/R}` is the class of the canonical line bundle
+$`\Omega^n_{X'/S}`. -/
 theorem LineBundleClass.pullback_mk_canonicalBundle {S : Type u} [CommRing S] [Algebra R S]
     {X' : Scheme.{u}} [X'.Over (Spec (.of S))] [SmoothOfRelativeDimension n (X' ↘ Spec (.of S))]
     {g : X' ⟶ X} (H : IsPullback g (X' ↘ Spec (.of S)) (X ↘ Spec (.of R))

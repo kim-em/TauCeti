@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.AlgebraicGeometry.Modules.DisjointGlue
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 import TauCeti.CategoryTheory.Discrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules on a disjoint open cover
@@ -58,7 +61,8 @@ private theorem TauCeti.AlgebraicGeometry.Scheme.Modules.isIso_unitToClopenCover
       (disjointGlue.π U (fun i ↦ (restrictFunctor (U i).ι).obj M) j))
   exact (NatIso.isIso_map_iff (restrictFunctorIsoPullback (U j).ι) _).mp hiso
 
-/-- Restriction to a disjoint open cover identifies a module with `disjointGlue` of its
+/-- Restriction to a disjoint open cover identifies a module with
+{name (full := TauCeti.AlgebraicGeometry.Scheme.Modules.disjointGlue)}`disjointGlue` of its
 restrictions, the product of the pushforwards of its restrictions. The cover may be infinite. -/
 def TauCeti.AlgebraicGeometry.Scheme.Modules.clopenCoverProductIso
     (hcover : ⨆ j, U j = ⊤) (hdisj : Pairwise (Disjoint on U)) (M : X.Modules) :
@@ -136,11 +140,13 @@ theorem TauCeti.AlgebraicGeometry.Scheme.Modules.clopenCoverCoefficientIso_hom_�
   exact (congrArg _ ((disjointGlue.isLimit U _).conePointUniqueUpToIso_hom_comp
     (biproduct.isLimit _) ⟨j⟩)).trans (clopenCoverProductIso_hom_π U hcover hdisj M j)
 
-/-- **Isomorphisms glue along a disjoint open cover.** For a cover of `X` by pairwise disjoint
-opens `U j`, isomorphisms between the restrictions of two modules `M` and `N` to each `U j` glue
-to an isomorphism `M ≅ N`. It restricts on each `U j` to the prescribed isomorphism
-(`restrictFunctor_map_isoOfClopenCover_hom`), and is determined by this, since morphisms of modules
-agreeing on the members of an open cover are equal. -/
+/-- *Isomorphisms glue along a disjoint open cover.* For a cover of {lean}`X` by pairwise disjoint
+opens $`U(j)`, isomorphisms between the restrictions of two modules {lean}`M` and {lean}`N` to each
+$`U(j)` glue to an isomorphism $`M \cong N`. It restricts on each $`U(j)` to the prescribed
+isomorphism
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.restrictFunctor_map_isoOfClopenCover_hom)}`restrictFunctor_map_isoOfClopenCover_hom`),
+and is determined by this, since morphisms of modules agreeing on the members of an open cover are
+equal. -/
 def TauCeti.AlgebraicGeometry.Scheme.Modules.isoOfClopenCover
     (hcover : ⨆ j, U j = ⊤) (hdisj : Pairwise (Disjoint on U)) {M N : X.Modules}
     (e : ∀ j, (restrictFunctor (U j).ι).obj M ≅ (restrictFunctor (U j).ι).obj N) : M ≅ N :=

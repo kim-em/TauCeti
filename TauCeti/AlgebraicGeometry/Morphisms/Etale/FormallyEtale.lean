@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.FormallySmooth
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.UniversalHomeomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale and formally étale morphisms of schemes
@@ -17,16 +20,18 @@ by unique infinitesimal lifting along affine first-order thickenings.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.FormallyEtale.of_etale`: an étale morphism, for instance an open
-  immersion, is formally étale: every commutative square against a first-order thickening with
+* {forward}`TauCeti.AlgebraicGeometry.FormallyEtale.of_etale`: an étale morphism, for instance an
+  open immersion, is formally étale: every commutative square against a first-order thickening with
   affine target has a unique lift.
 * For lifting against arbitrary universal homeomorphisms, with no affineness assumption on the
-  target, use `TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.hasLiftingProperty_of_etale`:
-  every commutative square from a universal homeomorphism to an étale morphism has a diagonal
-  filler. Since first-order thickenings are universal homeomorphisms, `FormallyEtale.of_etale`
-  takes its lifts from there.
-* `TauCeti.AlgebraicGeometry.etale_iff_formallyEtale`: a morphism locally of finite presentation
-  is étale if and only if it is formally étale.
+  target, use
+  {name}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.hasLiftingProperty_of_etale`: every
+  commutative square from a universal homeomorphism to an étale morphism has a diagonal filler.
+  Since first-order thickenings are universal homeomorphisms,
+  {forward (full := TauCeti.AlgebraicGeometry.FormallyEtale.of_etale)}`FormallyEtale.of_etale` takes
+  its lifts from there.
+* {forward}`TauCeti.AlgebraicGeometry.etale_iff_formallyEtale`: a morphism locally of finite
+  presentation is étale if and only if it is formally étale.
 
 ## References
 

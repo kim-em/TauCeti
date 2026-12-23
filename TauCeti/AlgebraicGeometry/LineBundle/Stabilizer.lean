@@ -7,44 +7,53 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.GroupTheory.GroupAction.Stabilizer.MulDistribMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms acting on line-bundle classes, and their stabilizers
 
-The automorphism group `Aut X` of a scheme `X` acts on the group `LineBundleClass X` of
-isomorphism classes of line bundles by inverse pullback, `g • [L] = [(g⁻¹)^* L]`. Automorphisms
-compose as maps, `g * h = g ∘ h`, and pullback reverses composition, `(g ∘ h)^* = h^* ∘ g^*`, so it
-is inverse pullback, not pullback, that is a left action. The action is by group automorphisms,
-since pullback is a homomorphism of Picard groups. An automorphism fixes a class under inverse
-pullback exactly when it fixes it under pullback, so both conventions have the same stabilizers.
+The automorphism group $`\operatorname{Aut} X` of a scheme $`X` acts on the group
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass)}`LineBundleClass X` of isomorphism
+classes of line bundles by inverse pullback, $`g \bullet [L] = [(g^{-1})^* L]`. Automorphisms
+compose as maps, $`g \cdot h = g \circ h`, and pullback reverses composition,
+$`(g \circ h)^* = h^* \circ g^*`, so it is inverse pullback, not pullback, that is a left action.
+The action is by group automorphisms, since pullback is a homomorphism of Picard groups. An
+automorphism fixes a class under inverse pullback exactly when it fixes it under pullback, so both
+conventions have the same stabilizers.
 
-For a morphism `f : X ⟶ S`, the automorphisms of `X` over `S` are the group `Aut (Over.mk f)`.
-The subgroup `f.autStabilizer a` of those whose pullback fixes the class `a` is the stabilizer of
-`a` for this action; its members are characterized by `g^* a = a`, and for the class of an actual
-line bundle `L` by the existence of an isomorphism `g^* L ≅ L`, with no isomorphism chosen. When
-`a` is ample, this is the group `Aut(X, [L])` of automorphisms of a polarized scheme over `S`. The
-stabilizer of the trivial class is the whole group, the stabilizer of `a⁻¹` is that
-of `a`, and in a torsion-free Picard group the stabilizer of `a ^ n` is that of `a` for every
-`n ≠ 0`. An isomorphism of schemes over `S` matching two classes identifies their stabilizers by
-conjugation.
+For a morphism $`f : X \longrightarrow S`, the automorphisms of $`X` over $`S` are the group
+{name}`CategoryTheory.Aut` of {name}`CategoryTheory.Over.mk` $`f`. The subgroup
+{forward_lean}`AlgebraicGeometry.Scheme.Hom.autStabilizer f a` of those whose pullback fixes the
+class $`a` is the stabilizer of $`a` for this action; its members are characterized by $`g^* a = a`,
+and for the class of an actual line bundle $`L` by the existence of an isomorphism $`g^* L \cong L`,
+with no isomorphism chosen. When $`a` is ample, this is the group $`\operatorname{Aut}(X, [L])` of
+automorphisms of a polarized scheme over $`S`. The stabilizer of the trivial class is the whole
+group, the stabilizer of $`a^{-1}` is that of $`a`, and in a torsion-free Picard group the
+stabilizer of $`a^n` is that of $`a` for every $`n \ne 0`. An isomorphism of schemes over $`S`
+matching two classes identifies their stabilizers by conjugation.
 
 ## Main declarations
 
-* the instance `MulDistribMulAction (Aut X) (LineBundleClass X)`, with
-  `TauCeti.AlgebraicGeometry.LineBundleClass.smul_def`: `g • a = (g⁻¹)^* a`;
-* `AlgebraicGeometry.Scheme.Hom.autStabilizer f a`: the automorphisms of `X` over `S` whose
-  pullback fixes `a`, with `Scheme.Hom.mem_autStabilizer_iff` and
-  `Scheme.Hom.mem_autStabilizer_mk_iff`;
-* `Scheme.Hom.autStabilizer_pow`: the stabilizer of `a ^ n` is that of `a` when the Picard group
-  is torsion-free and `n ≠ 0`;
-* `Scheme.Hom.autStabilizerEquivOfIso`: an isomorphism over `S` matching two classes induces an
-  isomorphism of their stabilizers.
+* the instance
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`MulDistribMulAction (CategoryTheory.Aut X) (LineBundleClass (X : AlgebraicGeometry.Scheme))`,
+  with {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.smul_def`: $`g \bullet a = (g^{-1})^* a`;
+* {forward_lean}`AlgebraicGeometry.Scheme.Hom.autStabilizer f a`: the automorphisms of $`X` over
+  $`S` whose pullback fixes $`a`, with
+  {forward (full := AlgebraicGeometry.Scheme.Hom.mem_autStabilizer_iff)}`Scheme.Hom.mem_autStabilizer_iff`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.mem_autStabilizer_mk_iff)}`Scheme.Hom.mem_autStabilizer_mk_iff`;
+* {forward (full := AlgebraicGeometry.Scheme.Hom.autStabilizer_pow)}`Scheme.Hom.autStabilizer_pow`:
+  the stabilizer of $`a^n` is that of $`a` when the Picard group is torsion-free and $`n \ne 0`;
+* {forward (full := AlgebraicGeometry.Scheme.Hom.autStabilizerEquivOfIso)}`Scheme.Hom.autStabilizerEquivOfIso`:
+  an isomorphism over $`S` matching two classes induces an isomorphism of their stabilizers.
 
 ## References
 
-* S. Rizov, *Moduli stacks of polarized K3 surfaces in mixed characteristic*, §3.3, the
+* S. Rizov, _Moduli stacks of polarized K3 surfaces in mixed characteristic_, §3.3, the
   definition following Remark 3.3.2.
-* D. Huybrechts, *Lectures on K3 Surfaces*, Chapter 5, §3.
+* D. Huybrechts, _Lectures on K3 Surfaces_, Chapter 5, §3.
 -/
 
 public section
@@ -66,7 +75,7 @@ namespace LineBundleClass
 variable {X : Scheme.{u}}
 
 /-- The automorphism group of a scheme acts on its line-bundle classes by inverse pullback,
-`g • [L] = [(g⁻¹)^* L]`. This is a left action because automorphisms compose as maps while
+$`g \bullet [L] = [(g^{-1})^* L]`. This is a left action because automorphisms compose as maps while
 pullback reverses composition. It acts by group automorphisms of the Picard group. -/
 instance : MulDistribMulAction (Aut X) (LineBundleClass X) where
   smul g a := pullback g.asIso.inv a
@@ -102,24 +111,26 @@ universe u
 
 variable {X X' S : Scheme.{u}} (f : X ⟶ S) {f' : X' ⟶ S}
 
-/-- The **stabilizer** of a line-bundle class `a` on `X` in the automorphism group of `X` over
-`S`, for a morphism `f : X ⟶ S`: the automorphisms `g` of `X` over `S` with `g^* a = a`. It is the
-stabilizer of `a` under the action of `Aut X` on line-bundle classes by inverse pullback, pulled
-back to `Aut (Over.mk f)`. For the class of a line bundle `L`, membership records the existence of
-an isomorphism `g^* L ≅ L`, but no chosen isomorphism (`mem_autStabilizer_mk_iff`). When `a` is
-ample, this is the automorphism group `Aut(X, [L])` of the polarized scheme over `S`. -/
+/-- The *stabilizer* of a line-bundle class {lean}`a` on {lean}`X` in the automorphism group of
+{lean}`X` over {lean}`S`, for a morphism $`f : X \longrightarrow S`: the automorphisms $`g` of
+{lean}`X` over {lean}`S` with $`g^* a = a`. It is the stabilizer of {lean}`a` under the action of
+{lean}`Aut X` on line-bundle classes by inverse pullback, pulled back to {lean}`Aut (Over.mk f)`.
+For the class of a line bundle $`L`, membership records the existence of an isomorphism
+$`g^* L \cong L`, but no chosen isomorphism ({forward}`mem_autStabilizer_mk_iff`). When {lean}`a` is
+ample, this is the automorphism group $`\operatorname{Aut}(X, [L])` of the polarized scheme over
+{lean}`S`. -/
 noncomputable def autStabilizer (a : LineBundleClass X) : Subgroup (Aut (Over.mk f)) :=
   (MulAction.stabilizer (Aut X) a).comap ((Over.forget S).mapAut (Over.mk f))
 
-/-- The stabilizer of `a` in `Aut (Over.mk f)` is the preimage of the stabilizer of `a` in `Aut X`
-under the forgetful homomorphism. -/
+/-- The stabilizer of {lean}`a` in {lean}`Aut (Over.mk f)` is the preimage of the stabilizer of
+{lean}`a` in {lean}`Aut X` under the forgetful homomorphism. -/
 lemma autStabilizer_eq_comap (a : LineBundleClass X) :
     f.autStabilizer a =
       (MulAction.stabilizer (Aut X) a).comap ((Over.forget S).mapAut (Over.mk f)) :=
   (rfl)
 
-/-- An automorphism of `X` over `S` stabilizes a line-bundle class `a` exactly when its pullback
-fixes `a`. -/
+/-- An automorphism of {lean}`X` over {lean}`S` stabilizes a line-bundle class {lean}`a` exactly
+when its pullback fixes {lean}`a`. -/
 @[simp]
 lemma mem_autStabilizer_iff {a : LineBundleClass X} {g : Aut (Over.mk f)} :
     g ∈ f.autStabilizer a ↔ LineBundleClass.pullback g.asIso.hom.left a = a := by
@@ -128,22 +139,22 @@ lemma mem_autStabilizer_iff {a : LineBundleClass X} {g : Aut (Over.mk f)} :
   rw [LineBundleClass.smul_eq_self_iff, Functor.mapAut_apply_asIso, Functor.mapIso_hom,
     Over.forget_map]
 
-/-- An automorphism of `X` over `S` stabilizes a line-bundle class `a` exactly when pullback
-along its inverse fixes `a`. -/
+/-- An automorphism of {lean}`X` over {lean}`S` stabilizes a line-bundle class {lean}`a` exactly
+when pullback along its inverse fixes {lean}`a`. -/
 lemma mem_autStabilizer_iff_pullback_inv {a : LineBundleClass X} {g : Aut (Over.mk f)} :
     g ∈ f.autStabilizer a ↔ LineBundleClass.pullback g.asIso.inv.left a = a := by
   rw [autStabilizer_eq_comap, Subgroup.mem_comap]
   refine (MulAction.mem_stabilizer_iff (G := Aut X)).trans ?_
   rw [LineBundleClass.smul_def, Functor.mapAut_apply_asIso, Functor.mapIso_inv, Over.forget_map]
 
-/-- An automorphism `g` of `X` over `S` stabilizes the class of a line bundle `L` exactly when
-`g^* L` is isomorphic to `L`. -/
+/-- An automorphism {lean}`g` of {lean}`X` over {lean}`S` stabilizes the class of a line bundle
+{lean}`L` exactly when $`g^* L` is isomorphic to {lean}`L`. -/
 lemma mem_autStabilizer_mk_iff {L : InvertibleSheaf X} {g : Aut (Over.mk f)} :
     g ∈ f.autStabilizer (LineBundleClass.mk L) ↔
       Nonempty (((InvertibleSheaf.pullback g.asIso.hom.left).obj L).obj ≅ L.obj) := by
   rw [mem_autStabilizer_iff, LineBundleClass.pullback_mk, LineBundleClass.mk_eq_mk_iff]
 
-/-- Every automorphism over `S` stabilizes the trivial line-bundle class. -/
+/-- Every automorphism over {lean}`S` stabilizes the trivial line-bundle class. -/
 @[simp]
 lemma autStabilizer_one : f.autStabilizer 1 = ⊤ := by
   rw [autStabilizer_eq_comap, MulAction.stabilizer_one, Subgroup.comap_top]
@@ -170,7 +181,7 @@ lemma le_autStabilizer_pow (a : LineBundleClass X) (n : ℕ) :
   Subgroup.comap_mono (MulAction.le_stabilizer_pow a n)
 
 /-- In a torsion-free Picard group, a line-bundle class and its nonzero integer powers have the
-same stabilizer: if `(g^* a) ^ n = a ^ n` then `g^* a = a`. -/
+same stabilizer: if $`(g^* a)^n = a^n` then $`g^* a = a`. -/
 lemma autStabilizer_zpow [IsMulTorsionFree (LineBundleClass X)] (a : LineBundleClass X) {n : ℤ}
     (hn : n ≠ 0) : f.autStabilizer (a ^ n) = f.autStabilizer a := by
   have := IsMulTorsionFree.hasUniqueRoots (M := LineBundleClass X)
@@ -184,8 +195,8 @@ lemma autStabilizer_pow [IsMulTorsionFree (LineBundleClass X)] (a : LineBundleCl
   have := IsMulTorsionFree.hasUniqueRoots (M := LineBundleClass X)
   rw [autStabilizer_eq_comap, autStabilizer_eq_comap, MulAction.stabilizer_pow a hn]
 
-/-- Conjugation by an isomorphism `e` of schemes over `S` carries the stabilizer of a class `a`
-onto the stabilizer of every class `a'` with `e^* a' = a`. -/
+/-- Conjugation by an isomorphism {lean}`e` of schemes over {lean}`S` carries the stabilizer of a
+class {lean}`a` onto the stabilizer of every class {lean}`a'` with $`e^* a' = a`. -/
 lemma map_autStabilizer_autMulEquivOfIso (e : Over.mk f ≅ Over.mk f') {a : LineBundleClass X}
     {a' : LineBundleClass X'} (ha : LineBundleClass.pullback e.hom.left a' = a) :
     (f.autStabilizer a).map (Aut.autMulEquivOfIso e).toMonoidHom = f'.autStabilizer a' := by
@@ -210,16 +221,16 @@ lemma map_autStabilizer_autMulEquivOfIso (e : Over.mk f ≅ Over.mk f') {a : Lin
   rw [← LineBundleClass.pullback_comp, ← LineBundleClass.pullback_comp, ha, ← hEs, ha',
     E.symm.apply_eq_iff_eq]
 
-/-- An isomorphism `e` of schemes over `S` with `e^* a' = a` induces, by conjugation, an
-isomorphism between the stabilizer of `a` and the stabilizer of `a'`: an isomorphism of polarized
-schemes gives an isomorphism of their polarized automorphism groups. -/
+/-- An isomorphism {lean}`e` of schemes over {lean}`S` with $`e^* a' = a` induces, by conjugation,
+an isomorphism between the stabilizer of {lean}`a` and the stabilizer of {lean}`a'`: an isomorphism
+of polarized schemes gives an isomorphism of their polarized automorphism groups. -/
 noncomputable def autStabilizerEquivOfIso (e : Over.mk f ≅ Over.mk f') {a : LineBundleClass X}
     {a' : LineBundleClass X'} (ha : LineBundleClass.pullback e.hom.left a' = a) :
     f.autStabilizer a ≃* f'.autStabilizer a' :=
   ((Aut.autMulEquivOfIso e).subgroupMap _).trans
     (MulEquiv.subgroupCongr (f.map_autStabilizer_autMulEquivOfIso e ha))
 
-/-- The isomorphism `autStabilizerEquivOfIso e ha` is conjugation by `e`. -/
+/-- The isomorphism {lean}`f.autStabilizerEquivOfIso e ha` is conjugation by {lean}`e`. -/
 @[simp]
 lemma coe_autStabilizerEquivOfIso_apply (e : Over.mk f ≅ Over.mk f') {a : LineBundleClass X}
     {a' : LineBundleClass X'} (ha : LineBundleClass.pullback e.hom.left a' = a)

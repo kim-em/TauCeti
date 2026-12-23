@@ -9,38 +9,57 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.TensorProduct.
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Associator
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 public import TauCeti.AlgebraicGeometry.LineBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of line bundles
 
-The sheafified tensor product of `𝒪_X`-modules sends two line bundles to a line bundle. This file
-packages that operation in the category `InvertibleSheaf X`, together with the unit computations
-for the trivial line bundle.
+The sheafified tensor product of $`\mathcal{O}_X`-modules sends two line bundles to a line bundle.
+This file packages that operation in the category
+{forward_lean (ns := TauCeti.AlgebraicGeometry.InvertibleSheaf)}`InvertibleSheaf X`, together with
+the unit computations for the trivial line bundle.
 
 ## Main declarations
 
-* `InvertibleSheaf.tensorProduct` packages the tensor product of two line bundles;
-* `InvertibleSheaf.trivialObjIsoUnit` identifies the trivial line bundle with the monoidal unit;
-* `InvertibleSheaf.tensorProduct_obj` identifies its underlying sheaf, and
-  `InvertibleSheaf.tensorProductObjIso` identifies it with the monoidal tensor product of the
-  underlying sheaves, through `SheafOfModules.tensorProductIso` and
-  `SheafOfModules.tensorUnderlyingIso` (`InvertibleSheaf.tensorProductObjIso_hom`);
-* `InvertibleSheaf.tensorProductCongrLeft` and `InvertibleSheaf.tensorProductCongrRight` transport
-  isomorphisms through either tensor factor, so `InvertibleSheaf.isIsomorphic_tensorProduct`
-  shows that tensor product respects isomorphism; through `tensorProductObjIso` these transports
-  are whiskerings of the monoidal tensor product
-  (`InvertibleSheaf.tensorProductCongrLeft_hom_hom_comp_tensorProductObjIso_hom` and
-  `InvertibleSheaf.tensorProductCongrRight_hom_hom_comp_tensorProductObjIso_hom`); both
-  transports respect identities and composition, and they commute with each other
-  (`InvertibleSheaf.tensorProductCongrLeft_trans_tensorProductCongrRight`);
-* `InvertibleSheaf.tensorProductComm` exchanges the two tensor factors;
-* `InvertibleSheaf.tensorProductAssoc` is the associativity isomorphism;
-* `InvertibleSheaf.tensorTrivialLeftIso` and `InvertibleSheaf.tensorTrivialRightIso` are the
-  unit isomorphisms in the full category of invertible sheaves.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct)}`InvertibleSheaf.tensorProduct`
+  packages the tensor product of two line bundles;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.trivialObjIsoUnit)}`InvertibleSheaf.trivialObjIsoUnit`
+  identifies the trivial line bundle with the monoidal unit;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct_obj)}`InvertibleSheaf.tensorProduct_obj`
+  identifies its underlying sheaf, and
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductObjIso)}`InvertibleSheaf.tensorProductObjIso`
+  identifies it with the monoidal tensor product of the underlying sheaves, through
+  {name (full := TauCeti.SheafOfModules.tensorProductIso)}`SheafOfModules.tensorProductIso` and
+  {name}`SheafOfModules.tensorUnderlyingIso`
+  ({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductObjIso_hom)}`InvertibleSheaf.tensorProductObjIso_hom`);
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrLeft)}`InvertibleSheaf.tensorProductCongrLeft`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrRight)}`InvertibleSheaf.tensorProductCongrRight`
+  transport isomorphisms through either tensor factor, so
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.isIsomorphic_tensorProduct)}`InvertibleSheaf.isIsomorphic_tensorProduct`
+  shows that tensor product respects isomorphism; through
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductObjIso)}`tensorProductObjIso`
+  these transports are whiskerings of the monoidal tensor product
+  ({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrLeft_hom_hom_comp_tensorProductObjIso_hom)}`InvertibleSheaf.tensorProductCongrLeft_hom_hom_comp_tensorProductObjIso_hom`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrRight_hom_hom_comp_tensorProductObjIso_hom)}`InvertibleSheaf.tensorProductCongrRight_hom_hom_comp_tensorProductObjIso_hom`);
+  both transports respect identities and composition, and they commute with each other
+  ({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrLeft_trans_tensorProductCongrRight)}`InvertibleSheaf.tensorProductCongrLeft_trans_tensorProductCongrRight`);
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductComm)}`InvertibleSheaf.tensorProductComm`
+  exchanges the two tensor factors;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductAssoc)}`InvertibleSheaf.tensorProductAssoc`
+  is the associativity isomorphism;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialLeftIso)}`InvertibleSheaf.tensorTrivialLeftIso`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialRightIso)}`InvertibleSheaf.tensorTrivialRightIso`
+  are the unit isomorphisms in the full category of invertible sheaves.
 
-The underlying sheaf is exposed by `tensorProduct_obj`, while the congruence, symmetry,
-associativity, and unit isomorphisms provide the categorical API for manipulating tensor products
-of line bundles.
+The underlying sheaf is exposed by
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct_obj)}`tensorProduct_obj`,
+while the congruence, symmetry, associativity, and unit isomorphisms provide the categorical API for
+manipulating tensor products of line bundles.
 -/
 
 public section
@@ -59,8 +78,8 @@ namespace InvertibleSheaf
 
 variable {X : Scheme.{u}}
 
-/-- The trivial line bundle is isomorphic to the monoidal unit of `X.Modules`.
-Here `𝟙_ X.Modules` unfolds to `SheafOfModules.unit X.ringCatSheaf`. -/
+/-- The trivial line bundle is isomorphic to the monoidal unit of {lean}`X.Modules`.
+Here {lean}`𝟙_ X.Modules` unfolds to {lean}`SheafOfModules.unit X.ringCatSheaf`. -/
 def trivialObjIsoUnit (X : Scheme.{u}) : (trivial X).obj ≅ 𝟙_ X.Modules :=
   (trivial_obj X) ▸ TauCeti.SheafOfModules.freePUnitIsoUnit X.ringCatSheaf
 
@@ -72,15 +91,15 @@ def tensorProduct (L K : InvertibleSheaf X) : InvertibleSheaf X :=
       let _ : SheafOfModules.IsInvertible (R := X.ringCatSheaf) K.obj := K.property
       exact SheafOfModules.IsInvertible.tensorProduct (R := X.sheaf) (M := L.obj) (N := K.obj)⟩
 
-/-- The underlying sheaf of `tensorProduct L K` is the sheafified tensor product of the
-underlying sheaves of `L` and `K`. -/
+/-- The underlying sheaf of {lean}`tensorProduct L K` is the sheafified tensor product of the
+underlying sheaves of {lean}`L` and {lean}`K`. -/
 @[simp]
 lemma tensorProduct_obj (L K : InvertibleSheaf X) :
     (tensorProduct L K).obj = SheafOfModules.tensorProduct X.sheaf L.obj K.obj :=
   (rfl)
 
 /-- The underlying sheaf of the tensor product of two line bundles is the tensor product of their
-underlying sheaves in the monoidal category of `𝒪_X`-modules. -/
+underlying sheaves in the monoidal category of $`\mathcal{O}_X`-modules. -/
 def tensorProductObjIso (L K : InvertibleSheaf X) :
     (tensorProduct L K).obj ≅ L.obj ⊗ K.obj :=
   eqToIso (tensorProduct_obj L K) ≪≫ SheafOfModules.tensorProductIso X.sheaf L.obj K.obj ≪≫
@@ -134,16 +153,17 @@ lemma tensorProductCongrRight_inv_hom {L K K' : InvertibleSheaf X} (e : K ≅ K'
       (tensorProductCongrRightIso e).inv :=
   (rfl)
 
-/-- `tensorProductObjIso` is the transport along `tensorProduct_obj`, followed by the defining
-identification `SheafOfModules.tensorProductIso` and the inverse of `tensorUnderlyingIso`. -/
+/-- {name}`tensorProductObjIso` is the transport along {name}`tensorProduct_obj`, followed by the
+defining identification {name}`SheafOfModules.tensorProductIso` and the inverse of
+{name (full := SheafOfModules.tensorUnderlyingIso)}`tensorUnderlyingIso`. -/
 lemma tensorProductObjIso_hom (L K : InvertibleSheaf X) :
     (tensorProductObjIso L K).hom = eqToHom (tensorProduct_obj L K) ≫
       (SheafOfModules.tensorProductIso X.sheaf L.obj K.obj).hom ≫
         (L.obj.tensorUnderlyingIso K.obj).inv :=
   (rfl)
 
-/-- Read through `tensorProductObjIso`, transport through the first tensor factor is whiskering
-of the monoidal tensor product of underlying sheaves. -/
+/-- Read through {name}`tensorProductObjIso`, transport through the first tensor factor is
+whiskering of the monoidal tensor product of underlying sheaves. -/
 @[reassoc]
 lemma tensorProductCongrLeft_hom_hom_comp_tensorProductObjIso_hom {L L' : InvertibleSheaf X}
     (e : L ≅ L') (K : InvertibleSheaf X) :
@@ -170,8 +190,8 @@ lemma tensorProductCongrLeft_hom_hom_comp_tensorProductObjIso_hom {L L' : Invert
   -- `h` is the goal, read in the category `X.Modules` of sheaves of `X.ringCatSheaf`-modules.
   exact h
 
-/-- Read through `tensorProductObjIso`, transport through the second tensor factor is whiskering
-of the monoidal tensor product of underlying sheaves. -/
+/-- Read through {name}`tensorProductObjIso`, transport through the second tensor factor is
+whiskering of the monoidal tensor product of underlying sheaves. -/
 @[reassoc]
 lemma tensorProductCongrRight_hom_hom_comp_tensorProductObjIso_hom (L : InvertibleSheaf X)
     {K K' : InvertibleSheaf X} (e : K ≅ K') :

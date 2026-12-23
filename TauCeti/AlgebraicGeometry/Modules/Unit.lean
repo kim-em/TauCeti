@@ -7,20 +7,28 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import TauCeti.AlgebraicGeometry.Modules.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The structure sheaf as an `𝒪_X`-module
+# The structure sheaf as an $`\mathcal{O}_X`-module
 
-Mathlib's structure sheaf of modules `SheafOfModules.unit X.ringCatSheaf` is an object of
-`SheafOfModules X.ringCatSheaf`, whose category structure is not reducibly that of the category
-`X.Modules` of `𝒪_X`-modules on a scheme `X`. This file names it as an object of `X.Modules`, so
-that morphisms of `X.Modules` out of or into `𝒪_X` compose, and are rewritten, in `X.Modules`.
+Mathlib's structure sheaf of modules
+{forward_lean}`SheafOfModules.unit (X : AlgebraicGeometry.Scheme).ringCatSheaf` is an object of
+{forward_lean}`SheafOfModules (X : AlgebraicGeometry.Scheme).ringCatSheaf`, whose category structure
+is not reducibly that of the category {forward_lean}`(X : AlgebraicGeometry.Scheme).Modules` of
+$`\mathcal{O}_X`-modules on a scheme $`X`. This file names it as an object of
+{forward_lean}`(X : AlgebraicGeometry.Scheme).Modules`, so that morphisms of
+{forward_lean}`(X : AlgebraicGeometry.Scheme).Modules` out of or into $`\mathcal{O}_X` compose, and
+are rewritten, in {forward_lean}`(X : AlgebraicGeometry.Scheme).Modules`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.unit X`: the structure sheaf `𝒪_X` as an object of
-  `X.Modules`.
-* `AlgebraicGeometry.Scheme.Modules.not_isZero_unit`: on a nonempty scheme, `unit X` is not zero.
+* {forward_lean}`AlgebraicGeometry.Scheme.Modules.unit X`: the structure sheaf $`\mathcal{O}_X` as
+  an object of {forward_lean}`(X : AlgebraicGeometry.Scheme).Modules`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.not_isZero_unit`: on a nonempty scheme,
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`unit X` is not zero.
 -/
 
 public section
@@ -29,23 +37,25 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
-/-- The structure sheaf `𝒪_X` as an object of `X.Modules`. Since `X.Modules` is not reducibly
-`SheafOfModules X.ringCatSheaf`, morphisms of `X.Modules` out of `𝒪_X`, such as the restriction
-`Scheme.IdealSheafData.toPushforwardSubscheme`, are stated with this object to stay well-typed at
-reducible transparency, where `rw` and `simp` work. -/
+/-- The structure sheaf $`\mathcal{O}_X` as an object of {lean}`X.Modules`. Since {lean}`X.Modules`
+is not reducibly {lean}`SheafOfModules X.ringCatSheaf`, morphisms of {lean}`X.Modules` out of
+$`\mathcal{O}_X`, such as the restriction
+{name (scope := "TauCeti.AlgebraicGeometry.IdealSheaf.Sequence")}`AlgebraicGeometry.Scheme.IdealSheafData.toPushforwardSubscheme`,
+are stated with this object to stay well-typed at reducible transparency, where {tactic}`rw` and
+{tactic}`simp` work. -/
 noncomputable abbrev unit (X : Scheme.{u}) : X.Modules :=
   SheafOfModules.unit X.ringCatSheaf
 
 open CategoryTheory Limits in
-/-- On a nonempty scheme, the structure sheaf `𝒪_X` (the monoidal unit of `X.Modules`) is not a
-zero object. -/
+/-- On a nonempty scheme, the structure sheaf $`\mathcal{O}_X` (the monoidal unit of
+{lean}`X.Modules`) is not a zero object. -/
 theorem not_isZero_unit (X : Scheme.{u}) [Nonempty X] : ¬ IsZero (unit X) := fun h0 ↦
   have : Nonempty (⊤ : X.Opens) := ⟨⟨Classical.arbitrary X, trivial⟩⟩
   have : Nontrivial Γ(X, ⊤) := Scheme.component_nontrivial X ⊤
   not_subsingleton Γ(X, ⊤) ((isZero_iff_subsingleton_sections (unit X)).mp h0 ⊤)
 
-/-- The restriction maps of `𝒪_X`, viewed as a module over itself, are those of the structure
-sheaf. -/
+/-- The restriction maps of $`\mathcal{O}_X`, viewed as a module over itself, are those of the
+structure sheaf. -/
 @[simp]
 lemma presheaf_unit_map_apply {X : Scheme.{u}} {U U' : X.Opens} (i : U ⟶ U') (s : Γ(X, U')) :
     (unit X).presheaf.map i.op s = X.presheaf.map i.op s :=

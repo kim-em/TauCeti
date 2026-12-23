@@ -11,21 +11,29 @@ public import TauCeti.AlgebraicGeometry.Modules.DepthAtPoint
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.FinitePresentation
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Modules.Tilde.Hartogs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hartogs extension for coherent modules on schemes
 
-If a coherent module on a locally Noetherian scheme has stalk depth at least two outside the
-image of an open immersion, it is canonically isomorphic to the direct image of its restriction.
-`Scheme.Modules.isIso_restrictAdjunction_unit_app_of_two_le_depth` and
-`Scheme.Modules.restrictAdjunctionUnitIsoOfTwoLeDepth` give this result through the restriction
-adjunction, providing the sheaf-level input for extension of reflexive modules.
-`Scheme.Modules.presheaf_map_leTop_bijective_of_two_le_depth` gives unique extension of global
-sections, and `Scheme.presheaf_map_leTop_bijective_of_two_le_depth` specializes this to global
-functions of the structure sheaf. On an affine chart,
-`Scheme.Modules.isIso_restrict_fromSpec_presheaf_map_leTop_of_two_le_depth` gives the restriction
-isomorphism using `tilde_toOpen_bijective_of_two_le_depth` and
-`Scheme.Modules.stalkDepth_eq_depth_localizedModule`.
+If a coherent module on a locally Noetherian scheme has stalk depth at least two outside the image
+of an open immersion, it is canonically isomorphic to the direct image of its restriction.
+{forward (full := AlgebraicGeometry.Scheme.Modules.isIso_restrictAdjunction_unit_app_of_two_le_depth)}`Scheme.Modules.isIso_restrictAdjunction_unit_app_of_two_le_depth`
+and
+{forward (full := AlgebraicGeometry.Scheme.Modules.restrictAdjunctionUnitIsoOfTwoLeDepth)}`Scheme.Modules.restrictAdjunctionUnitIsoOfTwoLeDepth`
+give this result through the restriction adjunction, providing the sheaf-level input for extension
+of reflexive modules.
+{forward (full := AlgebraicGeometry.Scheme.Modules.presheaf_map_leTop_bijective_of_two_le_depth)}`Scheme.Modules.presheaf_map_leTop_bijective_of_two_le_depth`
+gives unique extension of global sections, and
+{forward (full := AlgebraicGeometry.Scheme.presheaf_map_leTop_bijective_of_two_le_depth)}`Scheme.presheaf_map_leTop_bijective_of_two_le_depth`
+specializes this to global functions of the structure sheaf. On an affine chart,
+{forward (full := AlgebraicGeometry.Scheme.Modules.isIso_restrict_fromSpec_presheaf_map_leTop_of_two_le_depth)}`Scheme.Modules.isIso_restrict_fromSpec_presheaf_map_leTop_of_two_le_depth`
+gives the restriction isomorphism using
+{name (full := TauCeti.AlgebraicGeometry.tilde_toOpen_bijective_of_two_le_depth)}`tilde_toOpen_bijective_of_two_le_depth`
+and
+{name (full := AlgebraicGeometry.Scheme.Modules.stalkDepth_eq_depth_localizedModule)}`Scheme.Modules.stalkDepth_eq_depth_localizedModule`.
 
 ## References
 
@@ -44,7 +52,7 @@ universe u
 variable {X : Scheme.{u}}
 
 /-- In an affine chart with Noetherian coordinate ring and finite section module, the restriction
-to `W` is invertible if the stalks outside `W` have depth at least two. -/
+to {lean}`W` is invertible if the stalks outside {lean}`W` have depth at least two. -/
 theorem isIso_restrict_fromSpec_presheaf_map_leTop_of_two_le_depth (F : X.Modules)
     [F.IsQuasicoherent] {V : X.Opens}
     (hV : IsAffineOpen V) [IsNoetherianRing Γ(X, V)] [Module.Finite Γ(X, V) Γ(F, V)]
@@ -75,8 +83,10 @@ theorem isIso_restrict_fromSpec_presheaf_map_leTop_of_two_le_depth (F : X.Module
     ((ConcreteCategory.isIso_iff_bijective ((modulesSpecToSheaf.obj N).presheaf.map W.leTop.op)).1
       ((NatIso.isIso_map_iff e _).1 hr))
 
-/-- For a coherent module `F` on a locally Noetherian scheme, the unit `F ⟶ j_* (F|_Y)` of an open
-immersion `j : Y ⟶ X` is invertible if the stalk depth is at least two off `Y` (Stacks 0E9I). -/
+/-- For a coherent module {lean}`F` on a locally Noetherian scheme, the unit
+$`F \longrightarrow j_*(F|_Y)` (that is, {lean}`(restrictAdjunction j).unit.app F`) of an open
+immersion $`j : Y \longrightarrow X` is invertible if the stalk depth is at least two off {lean}`Y`
+(Stacks 0E9I). -/
 @[stacks 0E9I]
 theorem isIso_restrictAdjunction_unit_app_of_two_le_depth (F : X.Modules)
     [IsLocallyNoetherian X] [F.IsQuasicoherent] [F.IsFiniteType]
@@ -121,7 +131,7 @@ theorem restrictAdjunctionUnitIsoOfTwoLeDepth_hom (F : X.Modules)
     (j : Y ⟶ X) [IsOpenImmersion j] (h : ∀ x ∉ j.opensRange, 2 ≤ F.stalkDepth x) :
     (F.restrictAdjunctionUnitIsoOfTwoLeDepth j h).hom = (restrictAdjunction j).unit.app F := (rfl)
 
-/-- **Hartogs extension for global sections.** For a coherent module on a locally Noetherian
+/-- *Hartogs extension for global sections.* For a coherent module on a locally Noetherian
 scheme, restriction to an open is bijective if all stalks outside that open have depth at least
 two. -/
 theorem presheaf_map_leTop_bijective_of_two_le_depth (F : X.Modules)
@@ -145,9 +155,9 @@ namespace AlgebraicGeometry.Scheme
 
 open CategoryTheory IsLocalRing
 
-/-- **Hartogs extension for global functions.** On a locally Noetherian scheme, restriction of
-global sections of the structure sheaf to an open subset `U` is bijective whenever every point
-outside `U` has local ring of depth at least two (Stacks, Lemma 31.5.11 (0E9I)). -/
+/-- *Hartogs extension for global functions.* On a locally Noetherian scheme, restriction of
+global sections of the structure sheaf to an open subset {lean}`U` is bijective whenever every point
+outside {lean}`U` has local ring of depth at least two (Stacks, Lemma 31.5.11 (0E9I)). -/
 @[stacks 0E9I "structure sheaf"]
 theorem presheaf_map_leTop_bijective_of_two_le_depth (X : Scheme.{u})
     [IsLocallyNoetherian X] (U : X.Opens)

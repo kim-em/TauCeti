@@ -12,20 +12,25 @@ public import TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.Pullback
 public import TauCeti.RingTheory.IsTensorProduct.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded rings of sections under base change
 
-Let `f : Y ⟶ X` be a morphism of schemes and `A = ⨁ₙ Aₙ` a graded quasicoherent algebra on `X`,
-with pullback `f^* A = ⨁ₙ f^* Aₙ` (`GradedQuasicoherentAlgebra.pullback`). For an open `U` of `X`
-and an open `V ≤ f⁻¹ U` of `Y`, pulling back sections degree by degree and restricting them to `V`
-is a homomorphism of graded rings
+Let $`f : Y \longrightarrow X` be a morphism of schemes and $`A = \bigoplus_n A_n` a graded
+quasicoherent algebra on $`X`, with pullback $`f^* A = \bigoplus_n f^* A_n`
+({name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback)}`GradedQuasicoherentAlgebra.pullback`).
+For an open $`U` of $`X` and an open $`V \le f^{-1} U` of $`Y`, pulling back sections degree by
+degree and restricting them to $`V` is a homomorphism of graded rings
 
-`⨁ n, Γ(Aₙ, U) → ⨁ n, Γ(f^* Aₙ, V)`
+$`\bigoplus n, \Gamma(A_n, U) \to \bigoplus n, \Gamma(f^* A_n, V)`
 
-over `f.appLE U V : Γ(X, U) → Γ(Y, V)` (`GradedQuasicoherentAlgebra.pullbackGradedSections`),
-compatible with restriction on both sides. When `U` and `V` are affine, it exhibits the graded
-ring of sections of `f^* A` as the base change of that of `A`: the square of commutative rings
+over $`\operatorname{appLE}(f, U, V) : \Gamma(X, U) \to \Gamma(Y, V)`
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackGradedSections)}`GradedQuasicoherentAlgebra.pullbackGradedSections`),
+compatible with restriction on both sides. When $`U` and $`V` are affine, it exhibits the graded
+ring of sections of $`f^* A` as the base change of that of $`A`: the square of commutative rings
 
 ```
 Γ(X, U) ──→ ⨁ n, Γ(Aₙ, U)
@@ -34,43 +39,55 @@ ring of sections of `f^* A` as the base change of that of `A`: the square of com
 Γ(Y, V) ──→ ⨁ n, Γ(f^* Aₙ, V)
 ```
 
-is a pushout (`GradedQuasicoherentAlgebra.isPushout_pullbackGradedSections`), even when `f⁻¹ U`
-is not affine. In each degree this is base change of the sections of a quasicoherent module
-(`Scheme.Hom.isBaseChange_pullbackSectionsLE`), and base change commutes with direct sums.
-Multiplicativity comes from the compatibility of pullback of sections with the tensor comparison
-of pullback (`Scheme.Hom.δ_app_pullbackSections_μ`).
+is a pushout
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPushout_pullbackGradedSections)}`GradedQuasicoherentAlgebra.isPushout_pullbackGradedSections`),
+even when $`f^{-1} U` is not affine. In each degree this is base change of the sections of a
+quasicoherent module
+({name (full := AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLE)}`Scheme.Hom.isBaseChange_pullbackSectionsLE`),
+and base change commutes with direct sums. Multiplicativity comes from the compatibility of pullback
+of sections with the tensor comparison of pullback
+({name (full := AlgebraicGeometry.Scheme.Hom.δ_app_pullbackSections_μ)}`Scheme.Hom.δ_app_pullbackSections_μ`).
 
-So the affine graded charts of `A` are compatible with arbitrary base change, in the same way as
+So the affine graded charts of $`A` are compatible with arbitrary base change, in the same way as
 they are with restriction to smaller affine opens
-(`CategoryTheory.CommMon.isPushout_restrictGradedSections`). Since `f⁻¹ U` is covered by affine
-opens `V`, these squares are the charts of the base change of relative spectra and relative
-`Proj` of graded quasicoherent algebras. As consequences, base change preserves finite generation
-of the graded ring of sections over the ring of regular functions, and generation in degree one.
+({name (scope := "TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.AffineRestriction")}`CategoryTheory.CommMon.isPushout_restrictGradedSections`).
+Since $`f^{-1} U` is covered by affine opens $`V`, these squares are the charts of the base change
+of relative spectra and relative $`\operatorname{Proj}` of graded quasicoherent algebras. As
+consequences, base change preserves finite generation of the graded ring of sections over the ring
+of regular functions, and generation in degree one.
 
 ## Main statements
 
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackGradedSections`: pullback of
-  sections to an open `V ≤ f⁻¹ U`, as a ring homomorphism between graded rings of sections, with
-  `pullbackGradedSections_of`, `pullbackGradedSections_apply`,
-  `pullbackGradedSections_algebraMap` and compatibility with restriction
-  `restrictGradedSections_comp_pullbackGradedSections` and
-  `pullbackGradedSections_comp_restrictGradedSections`; its graded form is
-  `pullbackGradedSectionsGradedHom`.
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPushout_pullbackGradedSections`: for
-  affine `U` and `V`, the square above is a pushout of commutative rings.
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isBaseChange_pullbackGradedSections`:
-  the same statement as a base change of `Γ(X, U)`-modules, for the `Γ(X, U)`-algebra structure
-  `algebraPullbackGradedSections` on `⨁ n, Γ(f^* Aₙ, V)`.
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.finiteType_gradedSections_pullback` and
-  `adjoin_gradedSectionsGrading_zero_union_one_eq_top_pullback`: finite generation and
-  generation in degree one pass to `f^* A`.
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackGradedSections`: pullback
+  of sections to an open $`V \le f^{-1} U`, as a ring homomorphism between graded rings of sections,
+  with
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackGradedSections_of)}`pullbackGradedSections_of`,
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackGradedSections_apply)}`pullbackGradedSections_apply`,
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackGradedSections_algebraMap)}`pullbackGradedSections_algebraMap`
+  and compatibility with restriction
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.restrictGradedSections_comp_pullbackGradedSections)}`restrictGradedSections_comp_pullbackGradedSections`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackGradedSections_comp_restrictGradedSections)}`pullbackGradedSections_comp_restrictGradedSections`;
+  its graded form is
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackGradedSectionsGradedHom)}`pullbackGradedSectionsGradedHom`.
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPushout_pullbackGradedSections`:
+  for affine $`U` and $`V`, the square above is a pushout of commutative rings.
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isBaseChange_pullbackGradedSections`:
+  the same statement as a base change of $`\Gamma(X, U)`-modules, for the $`\Gamma(X, U)`-algebra
+  structure
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.algebraPullbackGradedSections)}`algebraPullbackGradedSections`
+  on $`\bigoplus n, \Gamma(f^* A_n, V)`.
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.finiteType_gradedSections_pullback`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.adjoin_gradedSectionsGrading_zero_union_one_eq_top_pullback)}`adjoin_gradedSectionsGrading_zero_union_one_eq_top_pullback`:
+  finite generation and generation in degree one pass to $`f^* A`.
 
 ## References
 
 * [The Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9) (pullback of
   quasicoherent sheaves on affine schemes) and
   [Section 27.15, Relative Proj](https://stacks.math.columbia.edu/tag/01NS).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2.
 -/
 
 public section
@@ -87,13 +104,13 @@ namespace GradedQuasicoherentAlgebra
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X) (A : GradedQuasicoherentAlgebra X)
 
-/-- The identification of the degree-`n` component of `f^* A` with the pullback of the
-degree-`n` component of `A`, as a morphism. -/
+/-- The identification of the degree-{lean}`n` component of $`f^* A` with the pullback of the
+degree-{lean}`n` component of {lean}`A`, as a morphism. -/
 private abbrev pullbackComponentHom (n : ℕ) :
     (Scheme.Modules.pullback f).obj (A.obj.X n) ⟶ ((pullback f).obj A).obj.X n :=
   eqToHom (pullback_obj_obj_X f A n).symm
 
-/-- The identifications of the components of `f^* A` cancel in pairs. -/
+/-- The identifications of the components of $`f^* A` cancel in pairs. -/
 private lemma pullbackComponentHom_tensorHom_eqToHom (i j : ℕ) :
     (pullbackComponentHom f A i ⊗ₘ pullbackComponentHom f A j) ≫
         (eqToHom (pullback_obj_obj_X f A i) ⊗ₘ eqToHom (pullback_obj_obj_X f A j)) = 𝟙 _ := by
@@ -102,8 +119,9 @@ private lemma pullbackComponentHom_tensorHom_eqToHom (i j : ℕ) :
 
 variable (U : X.Opens)
 
-/-- Pulling back sections of the degree-`n` component of `A` to sections of the degree-`n`
-component of `f^* A`, semilinearly over `f^♯ : Γ(X, U) → Γ(Y, f⁻¹ U)`. -/
+/-- Pulling back sections of the degree-{lean}`n` component of {lean}`A` to sections of the
+degree-{lean}`n` component of $`f^* A`, semilinearly over
+$`f^\sharp : \Gamma(X, U) \to \Gamma(Y, f^{-1} U)`. -/
 private def pullbackSectionsDegree (n : ℕ) :
     Γ(A.obj.X n, U) →ₛₗ[(f.app U).hom] Γ(((pullback f).obj A).obj.X n, f ⁻¹ᵁ U) :=
   ((Scheme.Modules.sectionsFunctor (f ⁻¹ᵁ U)).map (pullbackComponentHom f A n)).hom.comp
@@ -156,8 +174,8 @@ private lemma pullbackSectionsDegree_gMul {i j : ℕ} (x : Γ(A.obj.X i, U))
         congrArg (fun t ↦ e (mulPull t)) hδ
     _ = _ := congrArg e (f.pullbackSections_naturality _ U (A.obj.toMon.mul i j) z)
 
-/-- Pullback of sections commutes with the structure maps `Γ(X, U) → Γ(A₀, U)` and
-`Γ(Y, f⁻¹ U) → Γ(f^* A₀, f⁻¹ U)`. -/
+/-- Pullback of sections commutes with the structure maps $`\Gamma(X, U) \to \Gamma(A_0, U)` and
+$`\Gamma(Y, f^{-1} U) \to \Gamma(f^* A_0, f^{-1} U)`. -/
 private lemma pullbackSectionsDegree_toFun (r : Γ(X, U)) :
     pullbackSectionsDegree f A U 0
         (GAlgebra.toFun (R := Γ(X, U)) (A := fun n ↦ Γ(A.obj.X n, U)) r) =
@@ -196,7 +214,7 @@ private lemma pullbackSectionsDegree_gOne :
   rw [CommMon.sections_gOne_def, CommMon.sections_gOne_def]
   exact h
 
-/-- Pullback of sections to the full inverse image `f⁻¹ U`, as a ring homomorphism between the
+/-- Pullback of sections to the full inverse image $`f^{-1} U`, as a ring homomorphism between the
 graded rings of sections. -/
 private def pullbackGradedSectionsPreimage :
     (⨁ n, Γ(A.obj.X n, U)) →+* ⨁ n, Γ(((pullback f).obj A).obj.X n, f ⁻¹ᵁ U) :=
@@ -222,8 +240,8 @@ private lemma pullbackGradedSectionsPreimage_apply (x : ⨁ n, Γ(A.obj.X n, U))
 
 variable {U} {V : Y.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
 
-/-- Restricting a transported pullback of a section from `f⁻¹ U` to `V` is the transported pullback
-of the section to `V`. -/
+/-- Restricting a transported pullback of a section from $`f^{-1} U` to {lean}`V` is the transported
+pullback of the section to {lean}`V`. -/
 private lemma map_pullbackSectionsDegree (n : ℕ) (x : Γ(A.obj.X n, U)) :
     (((pullback f).obj A).obj.X n).presheaf.map (homOfLE hVU).op
         (pullbackSectionsDegree f A U n x) =
@@ -235,20 +253,21 @@ private lemma map_pullbackSectionsDegree (n : ℕ) (x : Γ(A.obj.X n, U)) :
   rw [Scheme.Hom.pullbackSectionsLE_apply]
   exact h.symm
 
-/-- **Pullback of graded sections.** For a morphism of schemes `f : Y ⟶ X`, a graded
-quasicoherent algebra `A` on `X`, an open `U` of `X` and an open `V ≤ f⁻¹ U` of `Y`, pulling back
-sections degree by degree and restricting them to `V` is a ring homomorphism from the graded ring
-of sections of `A` over `U` to that of `f^* A` over `V`. It sends each homogeneous section to its
-pullback, in the same degree (`pullbackGradedSections_of`), and lies over
-`f.appLE U V hVU : Γ(X, U) → Γ(Y, V)` (`pullbackGradedSections_algebraMap`). -/
+/-- *Pullback of graded sections.* For a morphism of schemes $`f : Y \longrightarrow X`, a graded
+quasicoherent algebra {lean}`A` on {lean}`X`, an open {lean}`U` of {lean}`X` and an open
+$`V \le f^{-1} U` of {lean}`Y`, pulling back sections degree by degree and restricting them to
+{lean}`V` is a ring homomorphism from the graded ring of sections of {lean}`A` over {lean}`U` to
+that of $`f^* A` over {lean}`V`. It sends each homogeneous section to its pullback, in the same
+degree ({forward}`pullbackGradedSections_of`), and lies over
+{lean}`f.appLE U V hVU : Γ(X, U) → Γ(Y, V)` ({forward}`pullbackGradedSections_algebraMap`). -/
 def pullbackGradedSections :
     (⨁ n, Γ(A.obj.X n, U)) →+* ⨁ n, Γ(((pullback f).obj A).obj.X n, V) :=
   (((pullback f).obj A).obj.restrictGradedSections (homOfLE hVU)).comp
     (pullbackGradedSectionsPreimage f A U)
 
-/-- Pullback of graded sections sends a homogeneous section to its pullback to `V`, in the same
-degree, transported along the identification of the components of `f^* A` with the pullbacks of
-the components of `A`. -/
+/-- Pullback of graded sections sends a homogeneous section to its pullback to {lean}`V`, in the
+same degree, transported along the identification of the components of $`f^* A` with the pullbacks
+of the components of {lean}`A`. -/
 @[simp]
 lemma pullbackGradedSections_of (n : ℕ) (x : Γ(A.obj.X n, U)) :
     pullbackGradedSections f A hVU (DirectSum.of _ n x) =
@@ -257,8 +276,9 @@ lemma pullbackGradedSections_of (n : ℕ) (x : Γ(A.obj.X n, U)) :
   rw [pullbackGradedSections, RingHom.comp_apply, pullbackGradedSectionsPreimage_of,
     CommMon.restrictGradedSections_of, map_pullbackSectionsDegree]
 
-/-- Pullback of graded sections pulls back each homogeneous component to `V`, transported along
-the identification of the components of `f^* A` with the pullbacks of the components of `A`. -/
+/-- Pullback of graded sections pulls back each homogeneous component to {lean}`V`, transported
+along the identification of the components of $`f^* A` with the pullbacks of the components of
+{lean}`A`. -/
 @[simp]
 lemma pullbackGradedSections_apply (x : ⨁ n, Γ(A.obj.X n, U)) (n : ℕ) :
     pullbackGradedSections f A hVU x n =
@@ -267,7 +287,7 @@ lemma pullbackGradedSections_apply (x : ⨁ n, Γ(A.obj.X n, U)) (n : ℕ) :
   rw [pullbackGradedSections, RingHom.comp_apply, CommMon.restrictGradedSections_apply,
     pullbackGradedSectionsPreimage_apply, map_pullbackSectionsDegree]
 
-/-- Pullback of graded sections lies over `f.appLE U V hVU : Γ(X, U) → Γ(Y, V)`. -/
+/-- Pullback of graded sections lies over {lean}`f.appLE U V hVU : Γ(X, U) → Γ(Y, V)`. -/
 @[simp]
 lemma pullbackGradedSections_algebraMap (r : Γ(X, U)) :
     pullbackGradedSections f A hVU (algebraMap Γ(X, U) (⨁ n, Γ(A.obj.X n, U)) r) =
@@ -276,8 +296,8 @@ lemma pullbackGradedSections_algebraMap (r : Γ(X, U)) :
     pullbackGradedSectionsPreimage_of, pullbackSectionsDegree_toFun, ← DirectSum.algebraMap_apply,
     CommMon.restrictGradedSections_algebraMap, Scheme.Hom.appLE, CommRingCat.comp_apply]
 
-/-- Pulling back sections of `A` over `U` to `V` and restricting them to `V' ≤ V` is pulling them
-back to `V'`. -/
+/-- Pulling back sections of {lean}`A` over {lean}`U` to {lean}`V` and restricting them to
+$`V' \le V` is pulling them back to {lean}`V'`. -/
 @[simp]
 theorem restrictGradedSections_comp_pullbackGradedSections {V' : Y.Opens} (i : V' ⟶ V) :
     (((pullback f).obj A).obj.restrictGradedSections i).comp (pullbackGradedSections f A hVU) =
@@ -287,8 +307,8 @@ theorem restrictGradedSections_comp_pullbackGradedSections {V' : Y.Opens} (i : V
   -- morphisms of opens are proofs of inclusions, so `i ≫ homOfLE hVU` is `homOfLE _`
   rfl
 
-/-- Pulling back a section of `A` over `U` to `V` and restricting it to `V' ≤ V` is pulling it
-back to `V'`. -/
+/-- Pulling back a section of {lean}`A` over {lean}`U` to {lean}`V` and restricting it to
+$`V' \le V` is pulling it back to {lean}`V'`. -/
 @[simp]
 theorem restrictGradedSections_pullbackGradedSections {V' : Y.Opens} (i : V' ⟶ V)
     (x : ⨁ n, Γ(A.obj.X n, U)) :
@@ -296,8 +316,8 @@ theorem restrictGradedSections_pullbackGradedSections {V' : Y.Opens} (i : V' ⟶
       pullbackGradedSections f A ((leOfHom i).trans hVU) x :=
   DFunLike.congr_fun (restrictGradedSections_comp_pullbackGradedSections f A hVU i) x
 
-/-- Restricting sections of `A` from `U` to `U' ≤ U` and pulling them back to `V ≤ f⁻¹ U'` is
-pulling them back from `U`. -/
+/-- Restricting sections of {lean}`A` from {lean}`U` to $`U' \le U` and pulling them back to
+$`V \le f^{-1} U'` is pulling them back from {lean}`U`. -/
 @[simp]
 theorem pullbackGradedSections_comp_restrictGradedSections {U' : X.Opens} (j : U' ⟶ U)
     (hVU' : V ≤ f ⁻¹ᵁ U') :
@@ -307,8 +327,8 @@ theorem pullbackGradedSections_comp_restrictGradedSections {U' : X.Opens} (j : U
     rw [RingHom.comp_apply, CommMon.restrictGradedSections_of, pullbackGradedSections_of,
       pullbackGradedSections_of, Scheme.Hom.pullbackSectionsLE_map]
 
-/-- Restricting a section of `A` from `U` to `U' ≤ U` and pulling it back to `V ≤ f⁻¹ U'` is
-pulling it back from `U`. -/
+/-- Restricting a section of {lean}`A` from {lean}`U` to $`U' \le U` and pulling it back to
+$`V \le f^{-1} U'` is pulling it back from {lean}`U`. -/
 @[simp]
 theorem pullbackGradedSections_restrictGradedSections {U' : X.Opens} (j : U' ⟶ U)
     (hVU' : V ≤ f ⁻¹ᵁ U') (x : ⨁ n, Γ(A.obj.X n, U)) :
@@ -317,8 +337,8 @@ theorem pullbackGradedSections_restrictGradedSections {U' : X.Opens} (j : U' ⟶
   DFunLike.congr_fun (pullbackGradedSections_comp_restrictGradedSections f A j hVU') x
 
 /-- Pullback of sections, as a graded ring homomorphism between the graded rings of sections.
-Its underlying ring homomorphism is `pullbackGradedSections`
-(`pullbackGradedSectionsGradedHom_toRingHom`). -/
+Its underlying ring homomorphism is {name}`pullbackGradedSections`
+({forward}`pullbackGradedSectionsGradedHom_toRingHom`). -/
 def pullbackGradedSectionsGradedHom :
     A.obj.gradedSectionsGrading U →+*ᵍ ((pullback f).obj A).obj.gradedSectionsGrading V where
   __ := pullbackGradedSections f A hVU
@@ -364,11 +384,12 @@ theorem pullbackGradedSectionsGradedHom_comp_restrictGradedSectionsGradedHom {U'
       pullbackGradedSectionsGradedHom_apply] using
       DFunLike.congr_fun (pullbackGradedSections_comp_restrictGradedSections f A j hVU') x
 
-/-- **Graded rings of sections under base change.** For a morphism of schemes `f : Y ⟶ X`, a
-graded quasicoherent algebra `A` on `X`, an affine open `U` of `X` and an affine open `V ≤ f⁻¹ U`
-of `Y`, pullback of sections exhibits `⨁ n, Γ(f^* Aₙ, V)` as the base change of
-`⨁ n, Γ(Aₙ, U)` along `f.appLE U V hVU : Γ(X, U) → Γ(Y, V)`. The inverse image `f⁻¹ U` need not be
-affine. -/
+/-- *Graded rings of sections under base change.* For a morphism of schemes
+$`f : Y \longrightarrow X`, a graded quasicoherent algebra {lean}`A` on {lean}`X`, an affine open
+{lean}`U` of {lean}`X` and an affine open $`V \le f^{-1} U` of {lean}`Y`, pullback of sections
+exhibits $`\bigoplus n, \Gamma(f^* A_n, V)` as the base change of $`\bigoplus n, \Gamma(A_n, U)`
+along {lean}`f.appLE U V hVU : Γ(X, U) → Γ(Y, V)`. The inverse image $`f^{-1} U` need not be affine.
+-/
 theorem isPushout_pullbackGradedSections (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
     IsPushout (f.appLE U V hVU) (CommRingCat.ofHom (algebraMap Γ(X, U) (⨁ n, Γ(A.obj.X n, U))))
       (CommRingCat.ofHom (algebraMap Γ(Y, V) (⨁ n, Γ(((pullback f).obj A).obj.X n, V))))
@@ -412,14 +433,15 @@ theorem isPushout_pullbackGradedSections (hU : IsAffineOpen U) (hV : IsAffineOpe
     exact (pullbackGradedSections_of f A hVU n x).trans (DirectSum.lmap_lof ρ n x).symm
   exact CommRingCat.isPushout_iff_isPushout.mpr this
 
-/-- The `Γ(X, U)`-algebra structure on the sections `⨁ n, Γ(f^* Aₙ, V)` of `f^* A` over an open
-`V ≤ f⁻¹ U`, through the map of functions `f.appLE U V hVU : Γ(X, U) → Γ(Y, V)`. -/
+/-- The $`\Gamma(X, U)`-algebra structure on the sections $`\bigoplus n, \Gamma(f^* A_n, V)` of
+$`f^* A` over an open $`V \le f^{-1} U`, through the map of functions
+{lean}`f.appLE U V hVU : Γ(X, U) → Γ(Y, V)`. -/
 abbrev algebraPullbackGradedSections :
     Algebra Γ(X, U) (⨁ n, Γ(((pullback f).obj A).obj.X n, V)) :=
   ((algebraMap Γ(Y, V) (⨁ n, Γ(((pullback f).obj A).obj.X n, V))).comp
     (f.appLE U V hVU).hom).toAlgebra
 
-/-- Pullback of sections is a homomorphism of `Γ(X, U)`-algebras. -/
+/-- Pullback of sections is a homomorphism of $`\Gamma(X, U)`-algebras. -/
 theorem pullbackGradedSectionsGradedHom_algebraMap (r : Γ(X, U)) :
     let := algebraPullbackGradedSections f A hVU
     pullbackGradedSectionsGradedHom f A hVU (algebraMap Γ(X, U) (⨁ n, Γ(A.obj.X n, U)) r) =
@@ -428,8 +450,8 @@ theorem pullbackGradedSectionsGradedHom_algebraMap (r : Γ(X, U)) :
   rw [pullbackGradedSectionsGradedHom_apply, pullbackGradedSections_algebraMap,
     RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
 
-/-- The algebra structures of `⨁ n, Γ(f^* Aₙ, V)` over `Γ(X, U)` and `Γ(Y, V)` form a scalar
-tower over `f.appLE U V hVU`. -/
+/-- The algebra structures of $`\bigoplus n, \Gamma(f^* A_n, V)` over $`\Gamma(X, U)` and
+$`\Gamma(Y, V)` form a scalar tower over {lean}`f.appLE U V hVU`. -/
 theorem isScalarTower_pullbackGradedSections :
     let := (f.appLE U V hVU).hom.toAlgebra
     let := algebraPullbackGradedSections f A hVU
@@ -438,10 +460,10 @@ theorem isScalarTower_pullbackGradedSections :
   -- `algebraPullbackGradedSections` is defined by this composite of algebra maps
   exact .of_algebraMap_eq' rfl
 
-/-- **Affine base change of graded sections.** For affine opens `U` of `X` and `V ≤ f⁻¹ U` of `Y`,
-pulling back sections exhibits `⨁ n, Γ(f^* Aₙ, V)` as the base change
-`Γ(Y, V) ⊗[Γ(X, U)] ⨁ n, Γ(Aₙ, U)` along `f.appLE U V hVU`. This is the linear-map form of
-`isPushout_pullbackGradedSections`. -/
+/-- *Affine base change of graded sections.* For affine opens {lean}`U` of {lean}`X` and
+$`V \le f^{-1} U` of {lean}`Y`, pulling back sections exhibits $`\bigoplus n, \Gamma(f^* A_n, V)` as
+the base change $`\Gamma(Y, V) \otimes_{\Gamma(X, U)} \bigoplus n, \Gamma(A_n, U)` along
+{lean}`f.appLE U V hVU`. This is the linear-map form of {name}`isPushout_pullbackGradedSections`. -/
 theorem isBaseChange_pullbackGradedSections (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
     let := (f.appLE U V hVU).hom.toAlgebra
     let := algebraPullbackGradedSections f A hVU
@@ -462,9 +484,10 @@ theorem isBaseChange_pullbackGradedSections (hU : IsAffineOpen U) (hV : IsAffine
   exact LinearMap.ext fun x ↦ pullbackGradedSectionsGradedHom_apply f A hVU x
 
 include hVU in
-/-- **Finite generation passes to the pullback.** If the graded ring of sections
-`⨁ n, Γ(Aₙ, U)` over an affine open `U` is of finite type over `Γ(X, U)`, and `V ≤ f⁻¹ U` is
-affine, then the graded ring of sections `⨁ n, Γ(f^* Aₙ, V)` is of finite type over `Γ(Y, V)`. -/
+/-- *Finite generation passes to the pullback.* If the graded ring of sections
+$`\bigoplus n, \Gamma(A_n, U)` over an affine open {lean}`U` is of finite type over $`\Gamma(X, U)`,
+and $`V \le f^{-1} U` is affine, then the graded ring of sections $`\bigoplus n, \Gamma(f^* A_n, V)`
+is of finite type over $`\Gamma(Y, V)`. -/
 theorem finiteType_gradedSections_pullback (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     [Algebra.FiniteType Γ(X, U) (⨁ n, Γ(A.obj.X n, U))] :
     Algebra.FiniteType Γ(Y, V) (⨁ n, Γ(((pullback f).obj A).obj.X n, V)) := by
@@ -475,10 +498,11 @@ theorem finiteType_gradedSections_pullback (hU : IsAffineOpen U) (hV : IsAffineO
       (RingHom.finiteType_algebraMap.mpr inferInstance)
 
 include hVU in
-/-- **Generation in degree one passes to the pullback.** If the graded ring of sections
-`⨁ n, Γ(Aₙ, U)` over an affine open `U` is generated by its homogeneous elements of degrees `0`
-and `1`, and `V ≤ f⁻¹ U` is affine, then the graded ring of sections `⨁ n, Γ(f^* Aₙ, V)` is
-generated by its homogeneous elements of degrees `0` and `1`. -/
+/-- *Generation in degree one passes to the pullback.* If the graded ring of sections
+$`\bigoplus n, \Gamma(A_n, U)` over an affine open {lean}`U` is generated by its homogeneous
+elements of degrees $`0` and $`1`, and $`V \le f^{-1} U` is affine, then the graded ring of sections
+$`\bigoplus n, \Gamma(f^* A_n, V)` is generated by its homogeneous elements of degrees $`0` and
+$`1`. -/
 theorem adjoin_gradedSectionsGrading_zero_union_one_eq_top_pullback (hU : IsAffineOpen U)
     (hV : IsAffineOpen V)
     (h : Algebra.adjoin Γ(X, U) ((A.obj.gradedSectionsGrading U 0 : Set (⨁ n, Γ(A.obj.X n, U))) ∪

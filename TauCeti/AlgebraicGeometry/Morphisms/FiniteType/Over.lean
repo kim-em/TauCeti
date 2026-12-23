@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of finite-type schemes over a base
@@ -15,9 +18,9 @@ A finite-type scheme over a base is a scheme with a quasi-compact morphism to th
 locally of finite type. The category inherits all morphisms over the base.
 
 A morphism over the base between schemes over it is locally of finite type when its source is
-(`AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_of_isOver`). Conversely, a locally finite-type
-morphism to a scheme locally of finite type over the base gives its source such a structure
-(`AlgebraicGeometry.Scheme.Hom.induced_over`).
+({forward}`AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_of_isOver`). Conversely, a locally
+finite-type morphism to a scheme locally of finite type over the base gives its source such a
+structure ({forward}`AlgebraicGeometry.Scheme.Hom.induced_over`).
 -/
 
 public section
@@ -61,8 +64,8 @@ abbrev FiniteType.mk {S X : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     [QuasiCompact f] : S.FiniteType :=
   MorphismProperty.Over.mk ⊤ f ⟨inferInstance, inferInstance⟩
 
-/-- A morphism `f : X ⟶ Y` over `S` is locally of finite type when `X` is locally of finite type
-over `S`. -/
+/-- A morphism $`f : X \longrightarrow Y` over {lean}`S` is locally of finite type when {lean}`X` is
+locally of finite type over {lean}`S`. -/
 lemma Hom.locallyOfFiniteType_of_isOver {X Y : Scheme.{u}} (S : Scheme.{u}) [X.Over S]
     [Y.Over S] (f : X ⟶ Y) [f.IsOver S] [LocallyOfFiniteType (X ↘ S)] :
     LocallyOfFiniteType f := by
@@ -71,9 +74,10 @@ lemma Hom.locallyOfFiniteType_of_isOver {X Y : Scheme.{u}} (S : Scheme.{u}) [X.O
     infer_instance
   exact locallyOfFiniteType_of_comp f (Y ↘ S)
 
-/-- To prove a statement independent of a structure of `X` over `S`, one may give `X` the
-structure induced by a locally finite-type morphism `f : X ⟶ Y`. If `Y` is locally of finite type
-over `S`, so is `X` with this structure, and `f` is a morphism over `S`. -/
+/-- To prove a statement independent of a structure of {lean}`X` over {lean}`S`, one may give
+{lean}`X` the structure induced by a locally finite-type morphism $`f : X \longrightarrow Y`. If
+{lean}`Y` is locally of finite type over {lean}`S`, so is {lean}`X` with this structure, and
+{lean}`f` is a morphism over {lean}`S`. -/
 lemma Hom.induced_over {X Y : Scheme.{u}} (S : Scheme.{u}) [Y.Over S]
     [LocallyOfFiniteType (Y ↘ S)] (f : X ⟶ Y) [LocallyOfFiniteType f] {P : Prop}
     (h : ∀ [X.Over S] [f.IsOver S] [LocallyOfFiniteType (X ↘ S)], P) : P :=

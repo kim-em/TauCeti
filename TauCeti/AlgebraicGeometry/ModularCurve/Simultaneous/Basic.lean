@@ -7,48 +7,66 @@ module
 
 public import TauCeti.AlgebraicGeometry.ModularCurve.ModuliProblem
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous moduli problems with a representable factor
 
-Let `𝒫` be a relatively representable moduli problem over `Ell/B`, with representing schemes
-`𝒫_{E/S}`, and let `𝒬` be a moduli problem represented by an object `U = (E_U/M)` of `Ell/B`.
-Then the simultaneous problem `(𝒫, 𝒬)`, the product presheaf `𝒫 ⊗ 𝒬`, is representable: it is
-represented by the base change of `E_U` to the representing scheme `𝒫_U = 𝒫_{E_U/M}`
-(`ModuliProblem.RelRepData.tensorRepresentableBy`). The universal object carries the universal
-`𝒫`-structure of `𝒫_U` (`ModuliProblem.RelRepData.universal`) and the pull-back of the universal
-`𝒬`-structure of `U`.
+Let $`\mathcal{P}` be a relatively representable moduli problem over $`\operatorname{Ell}/B`, with
+representing schemes $`\mathcal{P}_{E/S}`, and let $`\mathcal{Q}` be a moduli problem represented by
+an object $`U = (E_U/M)` of $`\operatorname{Ell}/B`. Then the simultaneous problem
+$`(\mathcal{P}, \mathcal{Q})`, the product presheaf $`\mathcal{P} \otimes \mathcal{Q}`, is
+representable: it is represented by the base change of $`E_U` to the representing scheme
+$`\mathcal{P}_U = \mathcal{P}_{E_U/M}`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.tensorRepresentableBy)}`ModuliProblem.RelRepData.tensorRepresentableBy`).
+The universal object carries the universal $`\mathcal{P}`-structure of $`\mathcal{P}_U`
+({name (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.universal)}`ModuliProblem.RelRepData.universal`)
+and the pull-back of the universal $`\mathcal{Q}`-structure of $`U`.
 
 These are the formal steps in Katz and Mazur's passage from relative representability to
-representability. For a rigidifying problem `δ` represented by an object over an affine base, the
-simultaneous problem `(𝒫, δ)` is represented over `𝒫_U`, which is affine when `𝒫` is affine over
-`Ell/B`. If moreover `𝒫` is rigid, then the scheme `𝕄(𝒫, δ, δ)` representing `(𝒫, δ, δ)` maps by a
-monomorphism to `𝕄(𝒫, δ) ×_B 𝕄(𝒫, δ)` through its two projections
-(`ModuliProblem.IsRigid.mono_pullback_lift`). Thus `𝕄(𝒫, δ, δ)` is a relation on `𝕄(𝒫, δ)`, and
-Katz and Mazur represent `𝒫` by the quotient of `𝕄(𝒫, δ)` by this relation.
+representability. For a rigidifying problem $`\delta` represented by an object over an affine base,
+the simultaneous problem $`(\mathcal{P}, \delta)` is represented over $`\mathcal{P}_U`, which is
+affine when $`\mathcal{P}` is affine over $`\operatorname{Ell}/B`. If moreover $`\mathcal{P}` is
+rigid, then the scheme $`\mathbb{M}(\mathcal{P}, \delta, \delta)` representing
+$`(\mathcal{P}, \delta, \delta)` maps by a monomorphism to
+$`\mathbb{M}(\mathcal{P}, \delta) \times_B \mathbb{M}(\mathcal{P}, \delta)` through its two
+projections
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.mono_pullback_lift)}`ModuliProblem.IsRigid.mono_pullback_lift`).
+Thus $`\mathbb{M}(\mathcal{P}, \delta, \delta)` is a relation on $`\mathbb{M}(\mathcal{P}, \delta)`,
+and Katz and Mazur represent $`\mathcal{P}` by the quotient of $`\mathbb{M}(\mathcal{P}, \delta)` by
+this relation.
 
-The proof uses that every arrow `g : X ⟶ U` of `Ell/B` exhibits `X` as the base change of `U` along
-`g.base` (`EllObj.isoBaseChange`). Under this identification a `𝒫`-structure on `X` is a morphism
-`X.base ⟶ 𝒫_U` over `g.base`, and an arrow `X ⟶ U_{𝒫_U}` lifting `g` is the same datum, since the
-projection `U_{𝒫_U} ⟶ U` is cartesian.
+The proof uses that every arrow $`g : X \longrightarrow U` of $`\operatorname{Ell}/B` exhibits $`X`
+as the base change of $`U` along the base morphism of $`g`
+({name (full := TauCeti.AlgebraicGeometry.EllObj.isoBaseChange)}`EllObj.isoBaseChange`). Under this
+identification a $`\mathcal{P}`-structure on $`X` is a morphism from the base of $`X` to
+$`\mathcal{P}_U` over the base morphism of $`g`, and an arrow $`X \longrightarrow U_{\mathcal{P}_U}`
+lifting $`g` is the same datum, since the projection $`U_{\mathcal{P}_U} \longrightarrow U` is
+cartesian.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.tensorRepresentableBy`: the simultaneous
-  problem `𝒫 ⊗ 𝒬` is represented by the base change of `U` to `𝒫_U`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.tensorRepresentableBy`: the
+  simultaneous problem $`\mathcal{P} \otimes \mathcal{Q}` is represented by the base change of $`U`
+  to $`\mathcal{P}_U`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.tensorRepresentableBy_homEquiv`: the
-  bijection of `tensorRepresentableBy` pulls back the two universal level structures.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.mono_pullback_lift`: for a rigid `𝒫`, the
-  projections forgetting `𝒬₂` and `𝒬₁` induce a monomorphism from the base of the object
-  representing `(𝒫, 𝒬₁, 𝒬₂)` to the fibre product over `B` of the bases of the objects
-  representing `(𝒫, 𝒬₁)` and `(𝒫, 𝒬₂)`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.tensorRepresentableBy_homEquiv`: the
+  bijection of
+  {forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.tensorRepresentableBy)}`tensorRepresentableBy`
+  pulls back the two universal level structures.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.IsRigid.mono_pullback_lift`: for a rigid
+  $`\mathcal{P}`, the projections forgetting $`\mathcal{Q}_2` and $`\mathcal{Q}_1` induce a
+  monomorphism from the base of the object representing
+  $`(\mathcal{P}, \mathcal{Q}_1, \mathcal{Q}_2)` to the fibre product over $`B` of the bases of the
+  objects representing $`(\mathcal{P}, \mathcal{Q}_1)` and $`(\mathcal{P}, \mathcal{Q}_2)`.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, Chapter 4, proof of Theorem 4.7.0.
 -/
 
@@ -70,9 +88,9 @@ variable (D : P.RelRepData)
 
 variable {U : EllObj B} (R : Q.RepresentableBy U)
 
-/-- The pair of level structures attached to an arrow `f : X ⟶ U_{𝒫_U}`: the pull-back of the
-universal `𝒫`-structure, and the `𝒬`-structure classifying the composite of `f` with the
-projection to `U`. -/
+/-- The pair of level structures attached to an arrow $`f : X \longrightarrow U_{\mathcal{P}_U}`:
+the pull-back of the universal $`\mathcal{P}`-structure, and the $`\mathcal{Q}`-structure
+classifying the composite of {lean}`f` with the projection to {lean}`U`. -/
 private noncomputable def tensorMap {X : EllObj B} (f : X ⟶ U.baseChangeFunctor.obj (D.rep U)) :
     (P ⊗ Q).obj (op X) :=
   (P.map f.op (D.universal U), R.homEquiv (f ≫ U.baseChangeFunctorHom (D.rep U)))
@@ -83,9 +101,9 @@ private theorem tensorMap_comp {X X' : EllObj B} (f : X ⟶ X')
   rw [Functor.Monoidal.tensorObj_map_apply, tensorMap, tensorMap, Category.assoc, R.homEquiv_comp,
     op_comp, Functor.map_comp_apply]
 
-/-- The morphism of bases of an arrow `f : X ⟶ U_{𝒫_U}`, as a morphism to `𝒫_U` of schemes over
-`U.base`, where `X.base` lies over `U.base` through the composite `g` of `f` with the projection
-to `U`. -/
+/-- The morphism of bases of an arrow $`f : X \longrightarrow U_{\mathcal{P}_U}`, as a morphism to
+$`\mathcal{P}_U` of schemes over {lean}`U.base`, where {lean}`X.base` lies over {lean}`U.base`
+through the composite {lean}`g` of {lean}`f` with the projection to {lean}`U`. -/
 private noncomputable def overHom {X : EllObj B} {g : X ⟶ U}
     (f : X ⟶ U.baseChangeFunctor.obj (D.rep U)) (hf : f ≫ U.baseChangeFunctorHom (D.rep U) = g) :
     Over.mk g.base ⟶ D.rep U :=
@@ -100,9 +118,9 @@ private theorem overHom_left {X : EllObj B} {g : X ⟶ U}
     (D.overHom f hf).left = f.base :=
   (rfl)
 
-/-- An arrow `f : X ⟶ U_{𝒫_U}` lifting `g : X ⟶ U` is the identification `EllObj.isoBaseChange g`
-of `X` with the base change of `U` along `g.base`, followed by the base change of its morphism of
-bases. -/
+/-- An arrow $`f : X \longrightarrow U_{\mathcal{P}_U}` lifting $`g : X \longrightarrow U` is the
+identification {lean}`EllObj.isoBaseChange g` of {lean}`X` with the base change of {lean}`U` along
+{lean}`g.base`, followed by the base change of its morphism of bases. -/
 private theorem eq_isoBaseChange_hom_comp {X : EllObj B} {g : X ⟶ U}
     (f : X ⟶ U.baseChangeFunctor.obj (D.rep U)) (hf : f ≫ U.baseChangeFunctorHom (D.rep U) = g) :
     f = (EllObj.isoBaseChange g).hom ≫ U.baseChangeFunctor.map (D.overHom f hf) :=
@@ -112,9 +130,9 @@ private theorem eq_isoBaseChange_hom_comp {X : EllObj B} {g : X ⟶ U}
         overHom_left]
       exact (Category.id_comp _).symm)
 
-/-- Along the identification `EllObj.isoBaseChange g`, the pull-back of the universal
-`𝒫`-structure along a lift `f` of `g` is the `𝒫`-structure classified by the morphism of bases
-of `f`. -/
+/-- Along the identification {lean}`EllObj.isoBaseChange g`, the pull-back of the universal
+$`\mathcal{P}`-structure along a lift {lean}`f` of {lean}`g` is the $`\mathcal{P}`-structure
+classified by the morphism of bases of {lean}`f`. -/
 private theorem map_universal_eq {X : EllObj B} {g : X ⟶ U}
     (f : X ⟶ U.baseChangeFunctor.obj (D.rep U)) (hf : f ≫ U.baseChangeFunctorHom (D.rep U) = g) :
     P.map f.op (D.universal U) =
@@ -156,20 +174,23 @@ private theorem tensorMap_surjective {X : EllObj B} :
   rw [tensorMap, D.map_universal_eq _ hg, hk', hk, ← Functor.map_comp_apply, ← op_comp,
     Iso.hom_inv_id, op_id, Functor.map_id_apply, hg]
 
-/-- **The simultaneous problem with a representable problem is representable.** If `𝒫` is
-relatively representable and `𝒬` is represented by an object `U = (E_U/M)` of `Ell/B`, then the
-simultaneous problem `(𝒫, 𝒬)`, the product presheaf `𝒫 ⊗ 𝒬`, is represented by the base change of
-`E_U` to the representing scheme `𝒫_U` over `M`. An arrow `f : X ⟶ U_{𝒫_U}` corresponds to the pair
-formed by the pull-back of the universal `𝒫`-structure along `f` and the `𝒬`-structure classifying
-the composite of `f` with the projection to `U` (`tensorRepresentableBy_homEquiv`). -/
+/-- *The simultaneous problem with a representable problem is representable.* If $`\mathcal{P}` is
+relatively representable and $`\mathcal{Q}` is represented by an object $`U = (E_U/M)` of
+$`\operatorname{Ell}/B`, then the simultaneous problem $`(\mathcal{P}, \mathcal{Q})`, the product
+presheaf $`\mathcal{P} \otimes \mathcal{Q}`, is represented by the base change of $`E_U` to the
+representing scheme $`\mathcal{P}_U` over $`M`. An arrow $`f : X \longrightarrow U_{\mathcal{P}_U}`
+corresponds to the pair formed by the pull-back of the universal $`\mathcal{P}`-structure along $`f`
+and the $`\mathcal{Q}`-structure classifying the composite of $`f` with the projection to {lean}`U`
+({forward}`tensorRepresentableBy_homEquiv`). -/
 noncomputable def tensorRepresentableBy :
     (P ⊗ Q).RepresentableBy (U.baseChangeFunctor.obj (D.rep U)) where
   homEquiv := Equiv.ofBijective (D.tensorMap R) ⟨D.tensorMap_injective R, D.tensorMap_surjective R⟩
   homEquiv_comp f g := D.tensorMap_comp R f g
 
-/-- The bijection of `tensorRepresentableBy` sends an arrow `f : X ⟶ U_{𝒫_U}` to the pull-back of
-the universal `𝒫`-structure along `f`, paired with the `𝒬`-structure classifying the composite of
-`f` with the projection to `U`. -/
+/-- The bijection of {name}`tensorRepresentableBy` sends an arrow
+$`f : X \longrightarrow U_{\mathcal{P}_U}` to the pull-back of the universal
+$`\mathcal{P}`-structure along {lean}`f`, paired with the $`\mathcal{Q}`-structure classifying the
+composite of {lean}`f` with the projection to {lean}`U`. -/
 theorem tensorRepresentableBy_homEquiv {X : EllObj B}
     (f : X ⟶ U.baseChangeFunctor.obj (D.rep U)) :
     (D.tensorRepresentableBy R).homEquiv f =
@@ -186,8 +207,9 @@ variable {Q₁ Q₂ : ModuliProblem B} {V V₁ V₂ : EllObj B}
   {R : (P ⊗ (Q₁ ⊗ Q₂)).RepresentableBy V} {R₁ : (P ⊗ Q₁).RepresentableBy V₁}
   {R₂ : (P ⊗ Q₂).RepresentableBy V₂} {a₁ : V ⟶ V₁} {a₂ : V ⟶ V₂}
 
-/-- The elementwise form of `IsRigid.mono_pullback_lift`: two morphisms `x y : T ⟶ V.base` with the
-same composites with the morphisms of bases of `a₁` and of `a₂` are equal. -/
+/-- The elementwise form of {forward}`IsRigid.mono_pullback_lift`: two morphisms {lean}`x` and
+{lean}`y` of type {lean}`T ⟶ V.base` with the same composites with the morphisms of bases of
+{lean}`a₁` and of {lean}`a₂` are equal. -/
 private theorem IsRigid.eq_of_comp_base_eq (hP : P.IsRigid)
     (ha₁ : R₁.homEquiv a₁ = (P ◁ fst Q₁ Q₂).app (op V) (R.homEquiv (𝟙 V)))
     (ha₂ : R₂.homEquiv a₂ = (P ◁ snd Q₁ Q₂).app (op V) (R.homEquiv (𝟙 V)))
@@ -236,13 +258,18 @@ private theorem IsRigid.eq_of_comp_base_eq (hP : P.IsRigid)
   simp only [ex, ey, EllObj.baseChangeFunctorHom_base, Over.mk_hom] at h
   exact ((Category.id_comp y).symm.trans h).symm
 
-/-- **Rigidity separates the two projections** (the monomorphism step in Katz and Mazur's proof
-of Theorem 4.7.0). Let `𝒫` be rigid, and let `V`, `V₁` and `V₂` represent the simultaneous
-problems `(𝒫, 𝒬₁, 𝒬₂)`, `(𝒫, 𝒬₁)` and `(𝒫, 𝒬₂)`. Let `a₁ : V ⟶ V₁` and `a₂ : V ⟶ V₂` be the arrows
-which forget `𝒬₂`, respectively `𝒬₁`, that is, which classify the corresponding parts of the
-universal level structure on `V`. Then the morphism of bases `V.base ⟶ V₁.base ×_B V₂.base` which
-they induce is a monomorphism. For a rigidifying problem `δ = 𝒬₁ = 𝒬₂`, this is the statement that
-`𝕄(𝒫, δ, δ) ⟶ 𝕄(𝒫, δ) ×_B 𝕄(𝒫, δ)` is a monomorphism. -/
+/-- *Rigidity separates the two projections* (the monomorphism step in Katz and Mazur's proof of
+Theorem 4.7.0). Let $`\mathcal{P}` be rigid, and let {lean}`V`, {lean}`V₁` and {lean}`V₂` represent
+the simultaneous problems $`(\mathcal{P}, \mathcal{Q}_1, \mathcal{Q}_2)`,
+$`(\mathcal{P}, \mathcal{Q}_1)` and $`(\mathcal{P}, \mathcal{Q}_2)`. Let
+$`a_1 : V \longrightarrow V_1` and $`a_2 : V \longrightarrow V_2` be the arrows which forget
+$`\mathcal{Q}_2`, respectively $`\mathcal{Q}_1`, that is, which classify the corresponding parts of
+the universal level structure on {lean}`V`. Then the morphism of bases
+{lean}`V.base ⟶ pullback V₁.structureMap V₂.structureMap`
+which they induce is a monomorphism. For a rigidifying problem
+$`\delta = \mathcal{Q}_1 = \mathcal{Q}_2`, this is the statement that
+$`\mathbb{M}(\mathcal{P}, \delta, \delta) \longrightarrow \mathbb{M}(\mathcal{P}, \delta) \times_B \mathbb{M}(\mathcal{P}, \delta)`
+is a monomorphism. -/
 theorem IsRigid.mono_pullback_lift (hP : P.IsRigid)
     (ha₁ : R₁.homEquiv a₁ = (P ◁ fst Q₁ Q₂).app (op V) (R.homEquiv (𝟙 V)))
     (ha₂ : R₂.homEquiv a₂ = (P ◁ snd Q₁ Q₂).app (op V) (R.homEquiv (𝟙 V))) :

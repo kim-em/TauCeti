@@ -13,12 +13,14 @@ import TauCeti.AlgebraicGeometry.Curves.Projectivity
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Abelian
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Ample
 
+set_option doc.verso true
+
 /-!
 # Serre duality through the residue trace for coherent sheaves
 
 On an integral proper curve with exact constants, discrete valuation rings at its codimension-one
 points, and invertible relative differentials, the residue trace induces a map from
-`Hom(F, Ω)` to the dual of `H¹(X, F)`. The map is bijective
+$`\operatorname{Hom}(F, \Omega)` to the dual of $`H^1(X, F)`. The map is bijective
 for finite direct sums of line bundles. An ample line bundle supplies a presentation of a
 coherent sheaf by two such sums. Right exactness of first cohomology shows that the functional
 descending through the presentation agrees with the one induced by the descended morphism.
@@ -26,7 +28,7 @@ descending through the presentation agrees with the one induced by the descended
 ## References
 
 * [The Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2).
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 7.
 -/
 
 public section

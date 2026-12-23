@@ -7,19 +7,23 @@ module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modifications induce isomorphisms of function fields
 
-A modification `f : X ⟶ Y` of irreducible schemes induces an isomorphism
-`f^* : K(Y) ⟶ K(X)` of generic stalks (`AlgebraicGeometry.Scheme.Hom.functionFieldMap`); these are
-the function fields when `X` and `Y` are integral. The ring isomorphism `K(Y) ≃+* K(X)` is then
-`AlgebraicGeometry.Scheme.Hom.functionFieldEquiv f`.
+A modification $`f : X \longrightarrow Y` of irreducible schemes induces an isomorphism
+$`f^* : K(Y) \longrightarrow K(X)` of generic stalks
+({name}`AlgebraicGeometry.Scheme.Hom.functionFieldMap`); these are the function fields when $`X` and
+$`Y` are integral. The ring isomorphism $`K(Y) \simeq_{+*} K(X)` is then
+{name}`AlgebraicGeometry.Scheme.Hom.functionFieldEquiv` applied to $`f`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsModification.isIso_functionFieldMap`: a modification of irreducible
-  schemes induces an isomorphism of generic stalks.
+* {forward}`TauCeti.AlgebraicGeometry.IsModification.isIso_functionFieldMap`: a modification of
+  irreducible schemes induces an isomorphism of generic stalks.
 
 ## References
 
@@ -37,9 +41,9 @@ namespace TauCeti.AlgebraicGeometry.IsModification
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsModification f] [IrreducibleSpace X]
   [IrreducibleSpace Y]
 
-/-- For a modification `f : X ⟶ Y` of irreducible schemes, the pullback
-`f.functionFieldMap : K(Y) ⟶ K(X)` of generic stalks (function fields when `X` and `Y` are
-integral) is an isomorphism. -/
+/-- For a modification $`f : X \longrightarrow Y` of irreducible schemes, the pullback
+{lean}`f.functionFieldMap` $`: K(Y) \longrightarrow K(X)` of generic stalks (function fields when
+{lean}`X` and {lean}`Y` are integral) is an isomorphism. -/
 instance isIso_functionFieldMap : IsIso f.functionFieldMap := by
   -- `f` is an isomorphism over a dense, hence nonempty, open of `Y`
   obtain ⟨U, hU, -, _⟩ := exists_isIso_morphismRestrict (f := f)

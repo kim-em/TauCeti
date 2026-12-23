@@ -6,44 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.ModularCurve.YOne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Explicit presentation and smoothness of naive `Y₁(4)`
+# Explicit presentation and smoothness of naive $`Y_1(4)`
 
-On an elliptic Tate normal form `Y² + AXY + BY = X³ + BX²` over an arbitrary commutative ring,
-`4 • (0, 0) = 0` holds if and only if `A = 1`
-(`WeierstrassCurve.tateNormalForm_projModelMulBy_four_eq_projModelZero_iff`), while `(0, 0)`,
-`2 • (0, 0)` and `3 • (0, 0)` miss the zero section everywhere, so that `Y₁(N)` is empty for
-`0 < N < 4` (`UniversalTate.isEmpty_yOne`). Consequently the naive `Y₁(4)`
-moduli scheme over `ℤ` (`UniversalTate.yOne 4`, representing the naive `[Γ₁(4)]` problem) is
-isomorphic to `Spec ℤ[B, (B(1 - 16B))⁻¹]` (`UniversalTate.yOneFourIso`) and smooth of relative
-dimension `1` over `Spec ℤ` (`UniversalTate.smoothOfRelativeDimension_one_terminal_from_yOne_four`).
-Where `4` (i.e. `2`) is invertible on `B`, naive `[Γ₁(4)]` agrees with the Drinfeld moduli problem
-`[Γ₁(4)]`.
+On an elliptic Tate normal form $`Y^2 + AXY + BY = X^3 + BX^2` over an arbitrary commutative ring,
+$`4 \cdot (0, 0) = 0` holds if and only if $`A = 1`
+({name}`WeierstrassCurve.tateNormalForm_projModelMulBy_four_eq_projModelZero_iff`), while $`(0, 0)`,
+$`2 \cdot (0, 0)` and $`3 \cdot (0, 0)` miss the zero section everywhere, so that $`Y_1(N)` is empty
+for $`0 < N < 4`
+({forward (full := TauCeti.AlgebraicGeometry.UniversalTate.isEmpty_yOne)}`UniversalTate.isEmpty_yOne`).
+Consequently the naive $`Y_1(4)` moduli scheme over $`\mathbb{Z}`
+({forward_lean (ns := TauCeti.AlgebraicGeometry.UniversalTate)}`UniversalTate.yOne 4`, representing
+the naive $`[\Gamma_1(4)]` problem) is isomorphic to
+$`\operatorname{Spec} \mathbb{Z}[B, (B(1 - 16B))^{-1}]`
+({forward (full := TauCeti.AlgebraicGeometry.UniversalTate.yOneFourIso)}`UniversalTate.yOneFourIso`)
+and smooth of relative dimension $`1` over $`\operatorname{Spec} \mathbb{Z}`
+({forward (full := TauCeti.AlgebraicGeometry.UniversalTate.smoothOfRelativeDimension_one_terminal_from_yOne_four)}`UniversalTate.smoothOfRelativeDimension_one_terminal_from_yOne_four`).
+Where $`4` (i.e. $`2`) is invertible on $`B`, naive $`[\Gamma_1(4)]` agrees with the Drinfeld moduli
+problem $`[\Gamma_1(4)]`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.UniversalTate.yOneFourIso`: the isomorphism
-  `UniversalTate.yOne 4 ≅ Spec ℤ[B, (B(1 - 16B))⁻¹]` identifying naive `Y₁(4)` over `ℤ`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.yOneFourIso`: the isomorphism
+  $`\operatorname{yOne}(4) \cong \operatorname{Spec} \mathbb{Z}[B, (B(1 - 16B))^{-1}]` identifying
+  naive $`Y_1(4)` over $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.UniversalTate.exactOrderOpens_four`: the open exact-order locus for
-  `N = 4` is the whole base, so naive `Y₁(4)` is a closed subscheme of `Spec ℤ[A, B][Δ⁻¹]`
-  (`UniversalTate.isClosedImmersion_yOneι_four`) and affine (`UniversalTate.isAffine_yOne_four`).
-* `TauCeti.AlgebraicGeometry.UniversalTate.isEmpty_yOne`: `Y₁(N)` over `ℤ` is empty for
-  `0 < N < 4`.
-* `TauCeti.AlgebraicGeometry.UniversalTate.yOneFourIso_hom_SpecMap` and
-  `TauCeti.AlgebraicGeometry.UniversalTate.yOneFourIso_inv_yOneι`: `yOneFourIso` identifies
-  `yOneι 4` with the spectrum of the specialization map `A = 1`.
-* `TauCeti.AlgebraicGeometry.UniversalTate.smoothOfRelativeDimension_one_terminal_from_yOne_four`:
-  naive `Y₁(4)` over `ℤ` is smooth of relative dimension `1` over `Spec ℤ`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.exactOrderOpens_four`: the open exact-order
+  locus for $`N = 4` is the whole base, so naive $`Y_1(4)` is a closed subscheme of
+  $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`
+  ({forward (full := TauCeti.AlgebraicGeometry.UniversalTate.isClosedImmersion_yOneι_four)}`UniversalTate.isClosedImmersion_yOneι_four`)
+  and affine
+  ({forward (full := TauCeti.AlgebraicGeometry.UniversalTate.isAffine_yOne_four)}`UniversalTate.isAffine_yOne_four`).
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.isEmpty_yOne`: $`Y_1(N)` over $`\mathbb{Z}` is
+  empty for $`0 < N < 4`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.yOneFourIso_hom_SpecMap` and
+  {forward}`TauCeti.AlgebraicGeometry.UniversalTate.yOneFourIso_inv_yOneι`:
+  {forward (full := TauCeti.AlgebraicGeometry.UniversalTate.yOneFourIso)}`yOneFourIso` identifies
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.UniversalTate)}`yOneι 4` with the spectrum of the
+  specialization map $`A = 1`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.smoothOfRelativeDimension_one_terminal_from_yOne_four`:
+  naive $`Y_1(4)` over $`\mathbb{Z}` is smooth of relative dimension $`1` over
+  $`\operatorname{Spec} \mathbb{Z}`.
 
 ## References
 
-* D. S. Kubert, *Universal bounds on the torsion of elliptic curves*, Proc. London Math. Soc. (3)
-  33 (1976), 193–237, Table 3 (`X₁(4)`).
-* D. Loeffler, *Modular Curves*, lecture notes, §3.3.
+* D. S. Kubert, _Universal bounds on the torsion of elliptic curves_, Proc. London Math. Soc. (3)
+  33 (1976), 193–237, Table 3 ($`X_1(4)`).
+* D. Loeffler, _Modular Curves_, lecture notes, §3.3.
 -/
 
 public section
@@ -56,8 +71,8 @@ namespace TauCeti.AlgebraicGeometry
 
 namespace UniversalTate
 
-/-- On the universal Tate normal form, `(0, 0)`, `2 • (0, 0)` and `3 • (0, 0)` miss the zero
-section at every point of the base, so `exactOrderOpens 4` is the whole base. -/
+/-- On the universal Tate normal form, $`(0, 0)`, $`2 \cdot (0, 0)` and $`3 \cdot (0, 0)` miss the
+zero section at every point of the base, so {lean}`exactOrderOpens 4` is the whole base. -/
 @[simp]
 theorem exactOrderOpens_four : exactOrderOpens.{u} 4 = ⊤ := by
   rw [eq_top_iff]
@@ -71,8 +86,8 @@ theorem exactOrderOpens_four : exactOrderOpens.{u} 4 = ⊤ := by
   · exact WeierstrassCurve.UniversalTate.point_projModelMulBy_two_ne_projModelZero t heq
   · exact WeierstrassCurve.UniversalTate.point_projModelMulBy_three_ne_projModelZero t heq
 
-/-- **`Y₁(N)` is empty for `0 < N < 4`**: on the universal Tate normal form, `(0, 0)`,
-`2 • (0, 0)` and `3 • (0, 0)` miss the zero section at every point of the base. -/
+/-- *$`Y_1(N)` is empty for $`0 < N < 4`*: on the universal Tate normal form, $`(0, 0)`,
+$`2 \cdot (0, 0)` and $`3 \cdot (0, 0)` miss the zero section at every point of the base. -/
 theorem isEmpty_yOne {N : ℕ} (hN : N ≠ 0) (h4 : N < 4) : IsEmpty (yOne.{u} N) := by
   refine ⟨fun z ↦ ?_⟩
   -- at the image of `z`, `N • (0, 0)` meets the zero section, against `exactOrderOpens_four`
@@ -81,9 +96,10 @@ theorem isEmpty_yOne {N : ℕ} (hN : N ≠ 0) (h4 : N < 4) : IsEmpty (yOne.{u} N
   exact mem_exactOrderOpens_iff.mp (by simp : yOneι N z ∈ exactOrderOpens 4) N
     (Nat.pos_of_ne_zero hN) h4 h
 
-/-- Over `ℤ`, the immersion from naive `Y₁(4)` into `Spec ℤ[A, B][Δ⁻¹]` is a closed
-immersion: since `(0, 0)`, `2 • (0, 0)`, and `3 • (0, 0)` miss the zero section everywhere,
-`yOne 4` is isomorphic over `Spec ℤ[A, B][Δ⁻¹]` to `torsionLocus 4`. -/
+/-- Over $`\mathbb{Z}`, the immersion from naive $`Y_1(4)` into
+$`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` is a closed immersion: since $`(0, 0)`,
+$`2 \cdot (0, 0)`, and $`3 \cdot (0, 0)` miss the zero section everywhere, {lean}`yOne 4` is
+isomorphic over $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` to {lean}`torsionLocus 4`. -/
 instance isClosedImmersion_yOneι_four : IsClosedImmersion (yOneι.{u} 4) := by
   obtain ⟨f, hf⟩ := (exists_comp_torsionLocusι_eq_iff _ 4).mpr
     ((exists_comp_yOneι_eq_iff (yOneι.{u} 4) 4).mp ⟨𝟙 _, Category.id_comp _⟩).1
@@ -94,7 +110,7 @@ instance isClosedImmersion_yOneι_four : IsClosedImmersion (yOneι.{u} 4) := by
   rw [← Subobject.ofMkLEMk_comp hmk.le, ← Subobject.isoOfMkEqMk_hom (h := hmk)]
   infer_instance
 
-/-- Naive `Y₁(4)` over `ℤ` is affine. -/
+/-- Naive $`Y_1(4)` over $`\mathbb{Z}` is affine. -/
 instance isAffine_yOne_four : IsAffine (yOne.{u} 4) :=
   isAffine_of_isAffineHom (yOneι.{u} 4)
 
@@ -130,8 +146,9 @@ private theorem exists_specToYOneFour :
         UniversalGammaOneFour.toUniversalTate_ulift_a₁,
       fun _ ↦ by simp⟩
 
-/-- The specialization map `A = 1` induces a closed immersion
-`Spec ℤ[B, (B(1 - 16B))⁻¹] ⟶ Spec ℤ[A, B][Δ⁻¹]`. -/
+/-- The specialization map $`A = 1` induces a closed immersion
+$`\operatorname{Spec} \mathbb{Z}[B, (B(1 - 16B))^{-1}] \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`.
+-/
 instance isClosedImmersion_specMap_toUniversalTate_ulift :
     IsClosedImmersion
       (Spec.map (CommRingCat.ofHom UniversalGammaOneFour.toUniversalTate.ulift.{u, u})) :=
@@ -145,14 +162,15 @@ private theorem subobject_mk_yOneι_four :
     (Subobject.mk_le_mk_of_comm exists_yOneFourToSpec.choose exists_yOneFourToSpec.choose_spec)
     (Subobject.mk_le_mk_of_comm exists_specToYOneFour.choose exists_specToYOneFour.choose_spec)
 
-/-- **Naive `Y₁(4)` over `ℤ` is `Spec ℤ[B, (B(1 - 16B))⁻¹]`** (agreeing with Drinfeld `Y₁(4)`
-where `4` is invertible). -/
+/-- *Naive $`Y_1(4)` over $`\mathbb{Z}` is $`\operatorname{Spec} \mathbb{Z}[B, (B(1 - 16B))^{-1}]`*
+(agreeing with Drinfeld $`Y_1(4)` where $`4` is invertible). -/
 noncomputable def yOneFourIso :
     yOne.{u} 4 ≅ Spec (.of (ULift.{u} UniversalGammaOneFour.Ring)) :=
   Subobject.isoOfMkEqMk _ _ subobject_mk_yOneι_four
 
-/-- Under `yOneFourIso.hom`, the specialization map `A = 1` recovers the closed immersion
-`yOneι 4 : yOne 4 ⟶ Spec ℤ[A, B][Δ⁻¹]` of naive `Y₁(4)`. -/
+/-- Under {lean}`yOneFourIso.hom`, the specialization map $`A = 1` recovers the closed immersion
+$`\operatorname{yOne\iota}(4) : \operatorname{yOne}(4) \to \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`
+of naive $`Y_1(4)`. -/
 @[reassoc (attr := simp)]
 theorem yOneFourIso_hom_SpecMap :
     yOneFourIso.{u}.hom ≫
@@ -160,15 +178,16 @@ theorem yOneFourIso_hom_SpecMap :
       yOneι.{u} 4 :=
   Subobject.ofMkLEMk_comp subobject_mk_yOneι_four.le
 
-/-- Under `yOneFourIso.inv`, the closed immersion `yOneι 4` is the spectrum of the specialization
-map `A = 1`. -/
+/-- Under {lean}`yOneFourIso.inv`, the closed immersion {lean}`yOneι 4` is the spectrum of the
+specialization map $`A = 1`. -/
 @[reassoc (attr := simp)]
 theorem yOneFourIso_inv_yOneι :
     yOneFourIso.{u}.inv ≫ yOneι.{u} 4 =
       Spec.map (CommRingCat.ofHom UniversalGammaOneFour.toUniversalTate.ulift) :=
   Subobject.ofMkLEMk_comp subobject_mk_yOneι_four.ge
 
-/-- Naive `Y₁(4)` over `ℤ` is smooth of relative dimension `1` over `Spec ℤ`. -/
+/-- Naive $`Y_1(4)` over $`\mathbb{Z}` is smooth of relative dimension $`1` over
+$`\operatorname{Spec} \mathbb{Z}`. -/
 instance smoothOfRelativeDimension_one_terminal_from_yOne_four :
     SmoothOfRelativeDimension 1 (terminal.from (yOne.{u} 4)) := by
   rw [terminal.hom_ext (terminal.from (yOne.{u} 4))

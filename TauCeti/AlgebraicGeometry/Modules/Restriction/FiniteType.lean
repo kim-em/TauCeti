@@ -11,14 +11,16 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.FiniteType
 public import TauCeti.AlgebraicGeometry.Modules.FiniteType
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Restriction criteria for modules of finite type on schemes
 
 The restriction of a module of finite type along an open immersion is of finite type, and the
 inverse of the equivalence between modules on an open subscheme and modules on its slice site
-preserves finite type. Consequently, finite type can be checked on restrictions to any open
-cover, or to all affine opens. This is the finite-type analogue of
-`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_of_iSup_eq_top`.
+preserves finite type. Consequently, finite type can be checked on restrictions to any open cover,
+or to all affine opens. This is the finite-type analogue of
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Restriction")}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_of_iSup_eq_top`.
 -/
 
 public section

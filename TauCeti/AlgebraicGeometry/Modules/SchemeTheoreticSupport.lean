@@ -21,59 +21,66 @@ import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Stalk
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scheme-theoretic support of a quasi-coherent module
 
-Let `M` be a quasi-coherent `𝒪_X`-module of finite type, so that its sections over every affine
-open are finitely generated, and let `Ann(M)` be its annihilator ideal sheaf
-(`AlgebraicGeometry.Scheme.Modules.annihilator`). This file shows that the closed subscheme
-`V(Ann M)` is the scheme-theoretic support of `M`.
+Let $`M` be a quasi-coherent $`\mathcal{O}_X`-module of finite type, so that its sections over every
+affine open are finitely generated, and let $`\operatorname{Ann}(M)` be its annihilator ideal sheaf
+({name}`AlgebraicGeometry.Scheme.Modules.annihilator`). This file shows that the closed subscheme
+$`V(\operatorname{Ann} M)` is the scheme-theoretic support of $`M`.
 
-* Its underlying closed set is the support `{x | M_x ≠ 0}` of `M`, which is therefore closed.
-* `M` is the pushforward of a module on `V(Ann M)`, and `V(Ann M)` is the smallest closed
-  subscheme with this property: for a closed immersion `i : Z ⟶ X`, the module `M` is the
-  pushforward of a module on `Z` exactly when the ideal sheaf of `i` is contained in `Ann(M)`,
-  that is, when `Z` contains `V(Ann M)`.
+* Its underlying closed set is the support $`\{x \mid M_x \neq 0\}` of $`M`, which is therefore
+  closed.
+* $`M` is the pushforward of a module on $`V(\operatorname{Ann} M)`, and $`V(\operatorname{Ann} M)`
+  is the smallest closed subscheme with this property: for a closed immersion
+  $`i : Z \longrightarrow X`, the module $`M` is the pushforward of a module on $`Z` exactly when
+  the ideal sheaf of $`i` is contained in $`\operatorname{Ann}(M)`, that is, when $`Z` contains
+  $`V(\operatorname{Ann} M)`.
 
-When the support of `M` is finite, `V(Ann M)` is a finite scheme. If `X` is locally of finite
-type over a locally Artinian scheme `S`, for instance over a field, then `V(Ann M)` is finite
-over `S`: it is locally quasi-finite over `S` and quasi-compact, and Mathlib's
-`AlgebraicGeometry.IsFinite.of_locallyQuasiFinite` applies. So a coherent sheaf with finite
-support on a scheme of finite type over a field `k` is the pushforward of a module on a closed
-subscheme finite over `k`. On a Noetherian irreducible scheme of dimension at most one, such as a
-curve, the support is finite as soon as it misses the generic point, that is, as soon as the stalk
-of `M` at the generic point vanishes.
+When the support of $`M` is finite, $`V(\operatorname{Ann} M)` is a finite scheme. If $`X` is
+locally of finite type over a locally Artinian scheme $`S`, for instance over a field, then
+$`V(\operatorname{Ann} M)` is finite over $`S`: it is locally quasi-finite over $`S` and
+quasi-compact, and Mathlib's {name}`AlgebraicGeometry.IsFinite.of_locallyQuasiFinite` applies. So a
+coherent sheaf with finite support on a scheme of finite type over a field $`k` is the pushforward
+of a module on a closed subscheme finite over $`k`. On a Noetherian irreducible scheme of dimension
+at most one, such as a curve, the support is finite as soon as it misses the generic point, that is,
+as soon as the stalk of $`M` at the generic point vanishes.
 
-For a closed immersion `i` whose ideal sheaf annihilates `M`, the module on `Z` is the pullback
-`i^* M`: over an affine open `U ⊆ X`, the sections of `i^* M` over `i⁻¹ U` are
-`Γ(Z, i⁻¹ U) ⊗ Γ(M, U)` with `Γ(Z, i⁻¹ U) = Γ(X, U) ⧸ I(U)`, and this is `Γ(M, U)` because
-`I(U)` kills `Γ(M, U)`. So the unit `M ⟶ i_* i^* M` of the pullback-pushforward adjunction is an
-isomorphism. Conversely, functions in the ideal sheaf of any morphism `f : Z ⟶ X` act by zero on
-every pushforward `f_* G`.
+For a closed immersion $`i` whose ideal sheaf annihilates $`M`, the module on $`Z` is the pullback
+$`i^* M`: over an affine open $`U \subseteq X`, the sections of $`i^* M` over $`i^{-1} U` are
+$`\Gamma(Z, i^{-1} U) \otimes \Gamma(M, U)` with $`\Gamma(Z, i^{-1} U) = \Gamma(X, U) / I(U)`, and
+this is $`\Gamma(M, U)` because $`I(U)` kills $`\Gamma(M, U)`. So the unit
+$`M \longrightarrow i_* i^* M` of the pullback-pushforward adjunction is an isomorphism. Conversely,
+functions in the ideal sheaf of any morphism $`f : Z \longrightarrow X` act by zero on every
+pushforward $`f_* G`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.mem_support_annihilator_iff_nontrivial_stalk`: a point lies
-  in the support of `Ann(M)` exactly when the stalk of `M` there is nonzero.
-* `AlgebraicGeometry.Scheme.Modules.isClosed_setOf_nontrivial_stalk`: the support of a
+* {forward}`AlgebraicGeometry.Scheme.Modules.mem_support_annihilator_iff_nontrivial_stalk`: a point
+  lies in the support of $`\operatorname{Ann}(M)` exactly when the stalk of $`M` there is nonzero.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isClosed_setOf_nontrivial_stalk`: the support of a
   quasi-coherent module of finite type is closed.
-* `Scheme.Modules.finite_setOf_nontrivial_stalk_of_subsingleton_stalk_genericPoint`:
+* {forward (full := AlgebraicGeometry.Scheme.Modules.finite_setOf_nontrivial_stalk_of_subsingleton_stalk_genericPoint)}`Scheme.Modules.finite_setOf_nontrivial_stalk_of_subsingleton_stalk_genericPoint`:
   on a Noetherian irreducible scheme of dimension at most one, a quasi-coherent module of finite
   type whose stalk at the generic point vanishes has finite support.
-* `AlgebraicGeometry.Scheme.Modules.isIso_unit_app_of_ker_ideal_le_annihilator`: if the ideal
-  sheaf of a closed immersion `i` annihilates the sections of a quasi-coherent `M`, then
-  `M ⟶ i_* i^* M` is an isomorphism.
-* `AlgebraicGeometry.Scheme.Modules.exists_iso_pushforward_iff_ker_le_annihilator`: `M` is the
-  pushforward of a module along a closed immersion `i` exactly when `i.ker ≤ Ann(M)`.
-* `AlgebraicGeometry.Scheme.Modules.exists_iso_pushforward_subschemeι_annihilator`: `M` is the
-  pushforward of a module on `V(Ann M)`.
-* `AlgebraicGeometry.Scheme.Modules.exists_iso_pushforward_of_finite_support`: a quasi-coherent
-  module of finite type with finite support is a pushforward from a closed subscheme finite
-  over a locally Artinian base.
-* `AlgebraicGeometry.Scheme.Modules.isFinite_subschemeι_annihilator_comp`: if the support of `M`
-  is finite and `f : X ⟶ S` is locally of finite type over a locally Artinian scheme, then
-  `V(Ann M) ⟶ X ⟶ S` is finite.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isIso_unit_app_of_ker_ideal_le_annihilator`: if the
+  ideal sheaf of a closed immersion $`i` annihilates the sections of a quasi-coherent $`M`, then
+  $`M \longrightarrow i_* i^* M` is an isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_iso_pushforward_iff_ker_le_annihilator`: $`M` is
+  the pushforward of a module along a closed immersion $`i` exactly when
+  $`\ker(i) \le \operatorname{Ann}(M)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_iso_pushforward_subschemeι_annihilator`: $`M` is
+  the pushforward of a module on $`V(\operatorname{Ann} M)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_iso_pushforward_of_finite_support`: a
+  quasi-coherent module of finite type with finite support is a pushforward from a closed subscheme
+  finite over a locally Artinian base.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFinite_subschemeι_annihilator_comp`: if the support
+  of $`M` is finite and $`f : X \longrightarrow S` is locally of finite type over a locally Artinian
+  scheme, then $`V(\operatorname{Ann} M) \longrightarrow X \longrightarrow S` is finite.
 
 ## References
 
@@ -118,8 +125,8 @@ section Support
 variable (M : X.Modules) [M.IsQuasicoherent]
   (hM : ∀ U : X.affineOpens, Module.Finite Γ(X, U) Γ(M, U))
 
-/-- **The support of a quasi-coherent module of finite type.** A point `x` lies in the support of
-the annihilator ideal sheaf `Ann(M)` exactly when the stalk `M_x` is nonzero. -/
+/-- *The support of a quasi-coherent module of finite type.* A point {lean}`x` lies in the support
+of the annihilator ideal sheaf $`\operatorname{Ann}(M)` exactly when the stalk $`M_x` is nonzero. -/
 theorem mem_support_annihilator_iff_nontrivial_stalk {x : X} :
     x ∈ (M.annihilator hM).support ↔ Nontrivial (M.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
@@ -135,7 +142,7 @@ theorem mem_support_annihilator_iff_nontrivial_stalk {x : X} :
   exact (IsLocalizedModule.iso p.asIdeal.primeCompl (M.germₗ ⟨x, hxU⟩)).toEquiv.nontrivial_congr
 
 include hM in
-/-- **The support of a quasi-coherent module of finite type is closed.** It is the support of the
+/-- *The support of a quasi-coherent module of finite type is closed.* It is the support of the
 annihilator ideal sheaf. -/
 theorem isClosed_setOf_nontrivial_stalk : IsClosed {x : X | Nontrivial (M.presheaf.stalk x)} := by
   convert (M.annihilator hM).support.isClosed using 1
@@ -143,7 +150,7 @@ theorem isClosed_setOf_nontrivial_stalk : IsClosed {x : X | Nontrivial (M.preshe
   exact (M.mem_support_annihilator_iff_nontrivial_stalk hM).symm
 
 include hM in
-/-- **Torsion sheaves on a curve have finite support.** On a Noetherian irreducible scheme of
+/-- *Torsion sheaves on a curve have finite support.* On a Noetherian irreducible scheme of
 dimension at most one, a quasi-coherent module of finite type whose stalk at the generic point
 vanishes is supported on finitely many points. -/
 theorem finite_setOf_nontrivial_stalk_of_subsingleton_stalk_genericPoint [IrreducibleSpace X]
@@ -153,9 +160,10 @@ theorem finite_setOf_nontrivial_stalk_of_subsingleton_stalk_genericPoint [Irredu
   TauCeti.AlgebraicGeometry.Scheme.finite_of_isClosed_of_genericPoint_notMem hX
     (M.isClosed_setOf_nontrivial_stalk hM) (not_nontrivial_iff_subsingleton.mpr h)
 
-/-- **Finitely supported modules live on a finite closed subscheme.** If the support of `M` is
-finite and `f : X ⟶ S` is locally of finite type over a locally Artinian scheme `S`, for instance
-the spectrum of a field, then the closed subscheme `V(Ann M)` is finite over `S`. -/
+/-- *Finitely supported modules live on a finite closed subscheme.* If the support of {lean}`M` is
+finite and $`f : X \longrightarrow S` is locally of finite type over a locally Artinian scheme
+{lean}`S`, for instance the spectrum of a field, then the closed subscheme
+$`V(\operatorname{Ann} M)` is finite over {lean}`S`. -/
 theorem isFinite_subschemeι_annihilator_comp {S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     [IsLocallyArtinian S] (hfin : {x : X | Nontrivial (M.presheaf.stalk x)}.Finite) :
     IsFinite ((M.annihilator hM).subschemeι ≫ f) := by
@@ -177,8 +185,8 @@ theorem isFinite_subschemeι_annihilator_comp {S : Scheme.{u}} (f : X ⟶ S) [Lo
 
 end Support
 
-/-- Functions in the ideal sheaf of a morphism `f : Z ⟶ X` act by zero on the sections of every
-pushforward `f_* G` over an affine open. -/
+/-- Functions in the ideal sheaf of a morphism $`f : Z \longrightarrow X` act by zero on the
+sections of every pushforward $`f_* G` over an affine open. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.ker_ideal_le_annihilator_pushforward (f : Z ⟶ X)
     (G : Z.Modules) (U : X.affineOpens) :
     f.ker.ideal U ≤ Module.annihilator Γ(X, U) Γ((pushforward f).obj G, U) := by
@@ -190,8 +198,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.ker_ideal_le_annihilator_pushforward
     -- The zero of `Γ(G, f⁻¹ U)` is the zero of `Γ(f_* G, U)`.
     rfl
 
-/-- If a quasi-coherent module `M` of finite type is the pushforward of a module along a
-morphism `f`, then the ideal sheaf of `f` is contained in `Ann(M)`. -/
+/-- If a quasi-coherent module {lean}`M` of finite type is the pushforward of a module along a
+morphism {lean}`f`, then the ideal sheaf of {lean}`f` is contained in $`\operatorname{Ann}(M)`. -/
 theorem ker_le_annihilator_of_iso_pushforward {M : X.Modules} [M.IsQuasicoherent]
     (hM : ∀ U : X.affineOpens, Module.Finite Γ(X, U) Γ(M, U)) (f : Z ⟶ X)
     {G : Z.Modules} (e : M ≅ (pushforward f).obj G) : f.ker ≤ M.annihilator hM :=
@@ -199,10 +207,11 @@ theorem ker_le_annihilator_of_iso_pushforward {M : X.Modules} [M.IsQuasicoherent
     rw [annihilator_ideal, (sectionsLinearEquiv e U).annihilator_eq]
     exact f.ker_ideal_le_annihilator_pushforward G U
 
-/-- **Modules annihilated by the ideal of a closed immersion.** If the ideal sheaf of a closed
-immersion `i : Z ⟶ X` annihilates the sections of a quasi-coherent `M` over every affine open,
-then the unit `M ⟶ i_* i^* M` of the pullback-pushforward adjunction is an isomorphism, so `M`
-is the pushforward of the module `i^* M` on `Z`. -/
+/-- *Modules annihilated by the ideal of a closed immersion.* If the ideal sheaf of a closed
+immersion $`i : Z \longrightarrow X` annihilates the sections of a quasi-coherent {lean}`M` over
+every affine open, then the unit $`M \longrightarrow i_* i^* M` of the pullback-pushforward
+adjunction is an isomorphism, so {lean}`M` is the pushforward of the module $`i^* M` on {lean}`Z`.
+-/
 theorem isIso_unit_app_of_ker_ideal_le_annihilator (i : Z ⟶ X) [IsClosedImmersion i]
     (M : X.Modules) [M.IsQuasicoherent]
     (h : ∀ U : X.affineOpens, i.ker.ideal U ≤ Module.annihilator Γ(X, U) Γ(M, U)) :
@@ -225,10 +234,10 @@ theorem isIso_unit_app_of_ker_ideal_le_annihilator (i : Z ⟶ X) [IsClosedImmers
   -- `Scheme.Hom.pullbackSections` is the unit on sections over `U`.
   rwa [show ⇑(i.pullbackSections M U) = _ from funext (i.pullbackSections_apply M U)] at hp
 
-/-- **Pushforwards along a closed immersion.** A quasi-coherent module `M` of finite type is the
-pushforward of a module along a closed immersion `i : Z ⟶ X` exactly when the ideal sheaf of `i`
-is contained in the annihilator ideal sheaf `Ann(M)`, that is, when the closed subscheme `Z`
-contains `V(Ann M)`. -/
+/-- *Pushforwards along a closed immersion.* A quasi-coherent module {lean}`M` of finite type is the
+pushforward of a module along a closed immersion $`i : Z \longrightarrow X` exactly when the ideal
+sheaf of {lean}`i` is contained in the annihilator ideal sheaf $`\operatorname{Ann}(M)`, that is,
+when the closed subscheme {lean}`Z` contains $`V(\operatorname{Ann} M)`. -/
 theorem exists_iso_pushforward_iff_ker_le_annihilator {M : X.Modules} [M.IsQuasicoherent]
     (hM : ∀ U : X.affineOpens, Module.Finite Γ(X, U) Γ(M, U)) (i : Z ⟶ X)
     [IsClosedImmersion i] :
@@ -238,10 +247,10 @@ theorem exists_iso_pushforward_iff_ker_le_annihilator {M : X.Modules} [M.IsQuasi
     (IdealSheafData.le_def.mp hle U).trans_eq (M.annihilator_ideal hM U)
   exact ⟨(pullback i).obj M, ⟨asIso ((pullbackPushforwardAdjunction i).unit.app M)⟩⟩
 
-/-- **The scheme-theoretic support.** A quasi-coherent module `M` of finite type is the pushforward
-of a module on the closed subscheme `V(Ann M)` cut out by its annihilator ideal sheaf. By
-`exists_iso_pushforward_iff_ker_le_annihilator`, every closed subscheme with this property
-contains `V(Ann M)`. -/
+/-- *The scheme-theoretic support.* A quasi-coherent module {lean}`M` of finite type is the
+pushforward of a module on the closed subscheme $`V(\operatorname{Ann} M)` cut out by its
+annihilator ideal sheaf. By {name}`exists_iso_pushforward_iff_ker_le_annihilator`, every closed
+subscheme with this property contains $`V(\operatorname{Ann} M)`. -/
 theorem exists_iso_pushforward_subschemeι_annihilator (M : X.Modules) [M.IsQuasicoherent]
     (hM : ∀ U : X.affineOpens, Module.Finite Γ(X, U) Γ(M, U)) :
     ∃ G : (M.annihilator hM).subscheme.Modules,
@@ -249,9 +258,11 @@ theorem exists_iso_pushforward_subschemeι_annihilator (M : X.Modules) [M.IsQuas
   (exists_iso_pushforward_iff_ker_le_annihilator hM _).mpr (IdealSheafData.ker_subschemeι _).le
 
 /-- A quasi-coherent sheaf of finite type with finite support, on a scheme locally of finite type
-over a locally Artinian scheme `S`, is the direct image of a quasi-coherent sheaf of finite type
-along a closed immersion `ι : Z ⟶ X` with `Z` finite over `S` and image the support: its
-scheme-theoretic support `V(Ann M)`, with the sheaf `ι^* M`. -/
+over a locally Artinian scheme {lean}`S`, is the direct image of a quasi-coherent sheaf of finite
+type along a closed immersion $`\iota : Z \longrightarrow X` with $`Z` finite over {lean}`S` and
+image the support: its scheme-theoretic support $`V(\operatorname{Ann} M)`, with the sheaf
+$`\iota^* M`.
+-/
 theorem exists_iso_pushforward_of_finite_support (M : X.Modules) [M.IsQuasicoherent]
     [M.IsFiniteType] {S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     [IsLocallyArtinian S] (hM : {x : X | Nontrivial (M.presheaf.stalk x)}.Finite) :

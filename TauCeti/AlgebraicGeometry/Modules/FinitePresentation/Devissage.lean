@@ -25,35 +25,40 @@ import TauCeti.AlgebraicGeometry.Modules.Stalk.Exact
 import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 import TauCeti.RingTheory.SimpleModule.LocalRing
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dévissage of coherent sheaves on a Noetherian scheme
 
-Let `X` be a Noetherian scheme and `P` a property of `𝒪_X`-modules. Suppose that `P` holds for
-the zero module, that in every short exact sequence of coherent (that is, finitely presented)
-modules `P` passes from any two terms to the third, and that for every irreducible closed subset
-`Z ⊆ X` with generic point `ξ` some coherent module `G` with `P` has support `Z` and stalk of
-length one at `ξ`, that is, `G_ξ ≅ κ(ξ)`. Then `P` holds for every coherent module
-(`AlgebraicGeometry.Scheme.Modules.induction_isFinitePresentation`). This is the standard way
-of reducing statements about all coherent sheaves to the sheaves `𝒪_Z` of integral closed
-subschemes, or to any other convenient family of generically rank-one sheaves on them; it drives,
-for instance, proofs of finiteness of cohomology and of GAGA-type comparisons.
+Let $`X` be a Noetherian scheme and $`P` a property of $`\mathcal{O}_X`-modules. Suppose that $`P`
+holds for the zero module, that in every short exact sequence of coherent (that is, finitely
+presented) modules $`P` passes from any two terms to the third, and that for every irreducible
+closed subset $`Z \subseteq X` with generic point $`\xi` some coherent module $`G` with $`P` has
+support $`Z` and stalk of length one at $`\xi`, that is, $`G_{\xi} \cong \kappa(\xi)`. Then $`P`
+holds for every coherent module
+({forward}`AlgebraicGeometry.Scheme.Modules.induction_isFinitePresentation`). This is the standard
+way of reducing statements about all coherent sheaves to the sheaves $`\mathcal{O}_Z` of integral
+closed subschemes, or to any other convenient family of generically rank-one sheaves on them; it
+drives, for instance, proofs of finiteness of cohomology and of GAGA-type comparisons.
 
-The proof is a Noetherian induction on the support `{x | F_x ≠ 0}`, which is closed. If `ξ` is a
-point of the support with no proper generalization in it, the stalk `F_ξ` has finite length
-(`AlgebraicGeometry.Scheme.Modules.isFiniteLength_stalk_of_forall_specializes`), and an inner
-induction on this length reduces it by one at each step: on an affine chart around `ξ` there is a
-morphism from `F` to the given module `G` that is surjective at `ξ`, and extending it from the
-chart produces a coherent `H` with morphisms `F ← H → G`, the first one an isomorphism at `ξ`. The
-kernels and cokernels of these morphisms are supported on proper closed subsets of the support,
-except for the kernel of `H → G`, whose stalk at `ξ` is shorter than `F_ξ`.
+The proof is a Noetherian induction on the support $`\{x \mid F_x \neq 0\}`, which is closed. If
+$`\xi` is a point of the support with no proper generalization in it, the stalk $`F_{\xi}` has
+finite length ({name}`AlgebraicGeometry.Scheme.Modules.isFiniteLength_stalk_of_forall_specializes`),
+and an inner induction on this length reduces it by one at each step: on an affine chart around
+$`\xi` there is a morphism from $`F` to the given module $`G` that is surjective at $`\xi`, and
+extending it from the chart produces a coherent $`H` with morphisms $`F \leftarrow H \to G`, the
+first one an isomorphism at $`\xi`. The kernels and cokernels of these morphisms are supported on
+proper closed subsets of the support, except for the kernel of $`H \to G`, whose stalk at $`\xi` is
+shorter than $`F_{\xi}`.
 
 ## References
 
 * The Stacks Project, Lemma 30.12.6 (Tag 01YI), coherent sheaves on Noetherian schemes.
 * The Stacks Project, Lemma 28.23.4 (Tag 01PI), extension of coherent sheaves and their
   morphisms from open subschemes.
-* A. Grothendieck, *EGA III*, Théorème 3.1.2.
+* A. Grothendieck, _EGA III_, Théorème 3.1.2.
 -/
 
 public section
@@ -66,9 +71,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- On the affine chart `Spec Γ(X, U) ⟶ X` of an affine open `U ∋ x`, a coherent module `F` with
-`F_x ≠ 0` has a morphism to a quasi-coherent module `G` with simple stalk `G_x` that is nonzero
-on the germ at `x` of some section of `F` over `U`. -/
+/-- On the affine chart {lean}`Spec Γ(X, U) ⟶ X` of an affine open $`U \ni x`, a coherent module
+{lean}`F` with $`F_x \ne 0` has a morphism to a quasi-coherent module {lean}`G` with simple stalk
+$`G_x` that is nonzero on the germ at {lean}`x` of some section of {lean}`F` over {lean}`U`. -/
 private theorem exists_hom_restrict_fromSpec_germ_ne_zero (F G : X.Modules)
     [F.IsFinitePresentation] [G.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) (x : U)
     [Nontrivial (F.presheaf.stalk x)]
@@ -121,9 +126,9 @@ private theorem exists_hom_restrict_fromSpec_germ_ne_zero (F G : X.Modules)
   rw [hφm, LinearEquiv.symm_apply_apply]
   rwa [germₗ_apply] at hhm
 
-/-- The inductive step of dévissage. If `F_ξ ≠ 0` and `G_ξ` is simple, there are a coherent module
-`H` supported in the union of the supports of `F` and `G` and morphisms `F ← H → G`, the first
-bijective and the second surjective on stalks at `ξ`. -/
+/-- The inductive step of dévissage. If $`F_{\xi} \ne 0` and $`G_{\xi}` is simple, there are a
+coherent module $`H` supported in the union of the supports of {lean}`F` and {lean}`G` and morphisms
+$`F \leftarrow H \to G`, the first bijective and the second surjective on stalks at {lean}`ξ`. -/
 private theorem exists_roof [IsNoetherian X] (F G : X.Modules) [F.IsFinitePresentation]
     [G.IsFinitePresentation] (ξ : X) [Nontrivial (F.presheaf.stalk ξ)]
     [IsSimpleModule (X.presheaf.stalk ξ) (G.presheaf.stalk ξ)] :
@@ -181,11 +186,12 @@ private theorem exists_roof [IsNoetherian X] (F G : X.Modules) [F.IsFinitePresen
     have := subsingleton_stalk_biprod (M := F) (N := G) (y := y)
     exact false_of_nontrivial_of_subsingleton ((F ⊞ G).presheaf.stalk y)
 
-/-- The inner induction of dévissage. Let `ξ ∈ T` and let `G` be a coherent module with `P`,
-supported in `T`, whose stalk at `ξ` has length one. Suppose that `P` holds for every coherent
-module supported in `T` whose stalk at `ξ` vanishes, and for every coherent module supported in `T`
-whose stalk at `ξ` has length less than `n`. Then `P` holds for every coherent module `M` supported
-in `T` with `M_ξ ≠ 0` of length `n`. -/
+/-- The inner induction of dévissage. Let $`\xi \in T` and let {lean}`G` be a coherent module with
+{lean}`P`, supported in {lean}`T`, whose stalk at {lean}`ξ` has length one. Suppose that {lean}`P`
+holds for every coherent module supported in {lean}`T` whose stalk at {lean}`ξ` vanishes, and for
+every coherent module supported in {lean}`T` whose stalk at {lean}`ξ` has length less than
+{lean}`n`. Then {lean}`P` holds for every coherent module {lean}`M` supported in {lean}`T` with
+$`M_{\xi} \ne 0` of length {lean}`n`. -/
 private theorem devissage_step [IsNoetherian X] (P : X.Modules → Prop)
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →
       S.X₁.IsFinitePresentation → S.X₂.IsFinitePresentation → S.X₃.IsFinitePresentation →
@@ -237,12 +243,13 @@ private theorem devissage_step [IsNoetherian X] (P : X.Modules → Prop)
   exact (a.iff_of_kernel_of_cokernel P hexact hKa hCa).1
     ((b.iff_of_kernel_of_cokernel P hexact hKb hCb).2 hPG)
 
-/-- **Coherent dévissage.** Let `X` be a Noetherian scheme and `P` a property of `𝒪_X`-modules
-such that `P` holds for the zero module, `P` passes from any two terms of a short exact sequence
-of finitely presented (coherent) modules to the third, and for every irreducible closed subset
-`Z ⊆ X` with generic point `ξ` there is a coherent module `G` with `P` whose support
-`{x | G_x ≠ 0}` is `Z` and whose stalk at `ξ` has length one, so that `G_ξ` is the residue field
-`κ(ξ)`. Then `P` holds for every coherent module on `X`. -/
+/-- *Coherent dévissage.* Let {lean}`X` be a Noetherian scheme and {lean}`P` a property of
+$`\mathcal{O}_X`-modules such that {lean}`P` holds for the zero module, {lean}`P` passes from any
+two terms of a short exact sequence of finitely presented (coherent) modules to the third, and for
+every irreducible closed subset $`Z \subseteq X` with generic point $`\xi` there is a coherent
+module $`G` with {lean}`P` whose support $`\{x \mid G_x \neq 0\}` is $`Z` and whose stalk at $`\xi`
+has length one, so that $`G_{\xi}` is the residue field $`\kappa(\xi)`. Then {lean}`P` holds for
+every coherent module on {lean}`X`. -/
 theorem induction_isFinitePresentation [IsNoetherian X] (P : X.Modules → Prop)
     (hzero : ∀ F : X.Modules, IsZero F → P F)
     (hexact : ∀ S : ShortComplex X.Modules, S.ShortExact →

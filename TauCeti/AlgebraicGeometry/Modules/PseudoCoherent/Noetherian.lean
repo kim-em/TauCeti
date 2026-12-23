@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 public import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.FinitePresentation
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Pseudo-coherent sheaves on locally Noetherian schemes
 
@@ -27,8 +29,8 @@ is assumed.
 * The Stacks Project, Lemma 15.66.17 (Tag 066E), pseudo-coherence over a Noetherian ring.
 * The Stacks Project, Section 36.10 (Tag 08E4), pseudo-coherent complexes on schemes.
 
-The construction uses `TauCeti.Huber.IsPseudoCoherentOver.of_isNoetherianRing` and
-`AlgebraicGeometry.Scheme.Modules.hasFiniteFreeResolution_tilde` to sheafify the algebraic
+The construction uses {name}`TauCeti.Huber.IsPseudoCoherentOver.of_isNoetherianRing` and
+{name}`AlgebraicGeometry.Scheme.Modules.hasFiniteFreeResolution_tilde` to sheafify the algebraic
 resolution.
 -/
 

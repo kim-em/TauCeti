@@ -9,29 +9,35 @@ public import Mathlib.CategoryTheory.LiftingProperties.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.UniversalHomeomorphism
 import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal homeomorphisms lift against étale morphisms
 
-Let `g : U' ⟶ U` be a universal homeomorphism and `p : W ⟶ V` an étale morphism. Every
-commutative square from `g` to `p` has a unique diagonal filler: universal homeomorphisms have the
-unique left lifting property with respect to étale morphisms. Uniqueness holds because `g` is
-surjective and `p` is unramified (`AlgebraicGeometry.ext_of_surjective_of_formallyUnramified`).
-For existence, a section `σ : U' ⟶ W` of `p` over `g` has open image: its graph is a section of
-the étale base change `W ×_U U' ⟶ U'`, hence an open immersion, and `W ×_U U' ⟶ W` is a
-homeomorphism. The open subscheme `O ⊆ W` cut out by this image is étale, surjective and
-universally injective over `U`, hence isomorphic to `U`, and its inverse is the lift.
+Let $`g : U' \longrightarrow U` be a universal homeomorphism and $`p : W \longrightarrow V` an étale
+morphism. Every commutative square from $`g` to $`p` has a unique diagonal filler: universal
+homeomorphisms have the unique left lifting property with respect to étale morphisms. Uniqueness
+holds because $`g` is surjective and $`p` is unramified
+({name}`AlgebraicGeometry.ext_of_surjective_of_formallyUnramified`). For existence, a section
+$`\sigma : U' \longrightarrow W` of $`p` over $`g` has open image: its graph is a section of the
+étale base change $`W \times_U U' \longrightarrow U'`, hence an open immersion, and
+$`W \times_U U' \longrightarrow W` is a homeomorphism. The open subscheme $`O \subseteq W` cut out
+by this image is étale, surjective and universally injective over $`U`, hence isomorphic to $`U`,
+and its inverse is the lift.
 
-Consequently, for a universal homeomorphism `f : X ⟶ Y`, base change along `f` is bijective on
-morphisms of `Y`-schemes into an étale `Y`-scheme. The resulting full faithfulness of base change
-on small étale sites is in `TauCeti.AlgebraicGeometry.Sites.Etale.TopologicalInvariance`.
+Consequently, for a universal homeomorphism $`f : X \longrightarrow Y`, base change along $`f` is
+bijective on morphisms of $`Y`-schemes into an étale $`Y`-scheme. The resulting full faithfulness of
+base change on small étale sites is in
+{module -checked}`TauCeti.AlgebraicGeometry.Sites.Etale.TopologicalInvariance`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.hasLiftingProperty_of_etale`:
+* {forward}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.hasLiftingProperty_of_etale`:
   universal homeomorphisms have the left lifting property with respect to étale morphisms.
-* `TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.overPullback_map_bijective`: base change
-  along a universal homeomorphism is bijective on morphisms into an étale scheme.
+* {forward}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.overPullback_map_bijective`: base
+  change along a universal homeomorphism is bijective on morphisms into an étale scheme.
 
 ## References
 
@@ -51,9 +57,10 @@ open _root_.AlgebraicGeometry
 
 variable {U U' V W : Scheme.{u}}
 
-/-- A morphism `σ : U' ⟶ W` over a universal homeomorphism `g : U' ⟶ U` into an étale `U`-scheme
-`W` extends to a section of `W ⟶ U`. This is the case `V = U` of
-`IsUniversalHomeomorphism.hasLiftingProperty_of_etale`. -/
+/-- A morphism $`\sigma : U' \longrightarrow W` over a universal homeomorphism
+$`g : U' \longrightarrow U` into an étale {lean}`U`-scheme {lean}`W` extends to a section of
+$`W \longrightarrow U`. This is the case $`V = U` of
+{forward}`IsUniversalHomeomorphism.hasLiftingProperty_of_etale`. -/
 private theorem exists_section_of_isUniversalHomeomorphism (p : W ⟶ U) [Etale p] (g : U' ⟶ U)
     [IsUniversalHomeomorphism g] (σ : U' ⟶ W) (hσ : σ ≫ p = g) :
     ∃ s : U ⟶ W, s ≫ p = 𝟙 U ∧ g ≫ s = σ := by
@@ -90,9 +97,9 @@ private theorem exists_section_of_isUniversalHomeomorphism (p : W ⟶ U) [Etale 
   rw [← hσO, ← hq]
   simp
 
-/-- **Universal homeomorphisms lift against étale morphisms.** Every commutative square from a
+/-- *Universal homeomorphisms lift against étale morphisms.* Every commutative square from a
 universal homeomorphism to an étale morphism has a diagonal filler. The filler is unique by
-`AlgebraicGeometry.ext_of_surjective_of_formallyUnramified`. -/
+{name}`AlgebraicGeometry.ext_of_surjective_of_formallyUnramified`. -/
 instance IsUniversalHomeomorphism.hasLiftingProperty_of_etale (g : U' ⟶ U)
     [IsUniversalHomeomorphism g] (p : W ⟶ V) [Etale p] : HasLiftingProperty g p where
   sq_hasLift {σ t} sq := by
@@ -104,8 +111,8 @@ instance IsUniversalHomeomorphism.hasLiftingProperty_of_etale (g : U' ⟶ U)
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsUniversalHomeomorphism f]
 
-/-- Base change along a universal homeomorphism `f : X ⟶ Y` is bijective on morphisms of schemes
-over `Y` whose target is étale over `Y`. -/
+/-- Base change along a universal homeomorphism $`f : X \longrightarrow Y` is bijective on morphisms
+of schemes over {lean}`Y` whose target is étale over {lean}`Y`. -/
 theorem IsUniversalHomeomorphism.overPullback_map_bijective {A B : Over Y} [Etale B.hom] :
     Function.Bijective ((Over.pullback f).map : (A ⟶ B) → _) := by
   refine ⟨fun a b h ↦ ?_, fun c ↦ ?_⟩

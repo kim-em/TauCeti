@@ -12,66 +12,77 @@ public import Mathlib.RingTheory.Etale.Basic
 public import Mathlib.RingTheory.RingHom.Smooth
 public import TauCeti.AlgebraicGeometry.Morphisms.Thickening
 public import TauCeti.AlgebraicGeometry.Scheme.SpecOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formally smooth and formally étale morphisms of schemes
 
-A morphism of schemes `f : X ⟶ S` is *formally smooth* if it has the infinitesimal lifting
-property: for every first-order thickening `i : T ⟶ T'` with `T'` affine, every morphism `T ⟶ X`
-compatible with a morphism `T' ⟶ S` extends along `i` to at least one morphism `T' ⟶ X` over `S`.
-It is *formally étale* if such an extension always exists and is unique (Stacks,
-Definitions 37.11.1 (02H0) and 37.8.1 (02HG)). The test thickenings are Tau Ceti's
-`IsFirstOrderThickening`: closed immersions whose ideal sheaf squares to zero.
+A morphism of schemes $`f : X \longrightarrow S` is _formally smooth_ if it has the infinitesimal
+lifting property: for every first-order thickening $`i : T \longrightarrow T'` with $`T'` affine,
+every morphism $`T \longrightarrow X` compatible with a morphism $`T' \longrightarrow S` extends
+along $`i` to at least one morphism $`T' \longrightarrow X` over $`S`. It is _formally étale_ if
+such an extension always exists and is unique (Stacks, Definitions 37.11.1 (02H0) and 37.8.1
+(02HG)). The test thickenings are Tau Ceti's
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FormallySmooth)}`IsFirstOrderThickening`: closed
+immersions whose ideal sheaf squares to zero.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.FormallySmooth f`: lifts exist along affine first-order
+* {forward_lean}`TauCeti.AlgebraicGeometry.FormallySmooth f`: lifts exist along affine first-order
   thickenings.
-* `TauCeti.AlgebraicGeometry.FormallyEtale f`: lifts exist and are unique along affine
+* {forward_lean}`TauCeti.AlgebraicGeometry.FormallyEtale f`: lifts exist and are unique along affine
   first-order thickenings.
 
 ## Main results
 
 * Isomorphisms are formally smooth and formally étale, and both classes are stable under
   composition and base change.
-* `TauCeti.AlgebraicGeometry.FormallySmooth.hasLiftingProperty`: a formally smooth morphism has
-  the right lifting property, in the sense of `CategoryTheory.HasLiftingProperty`, against affine
-  first-order thickenings; conversely `TauCeti.AlgebraicGeometry.formallySmooth_eq_rlp` identifies
-  formal smoothness with `CategoryTheory.MorphismProperty.rlp` of the affine first-order
-  thickenings.
-* `TauCeti.AlgebraicGeometry.FormallyEtale.formallySmooth`: a formally étale morphism is formally
-  smooth.
-* `TauCeti.AlgebraicGeometry.formallyEtale_iff`: formally étale means formally smooth and formally
-  unramified in the sense of Mathlib's `AlgebraicGeometry.FormallyUnramified`;
-  `TauCeti.AlgebraicGeometry.formallyEtale_eq_inf` is the same statement for morphism properties.
-* `TauCeti.AlgebraicGeometry.FormallySmooth.of_comp_of_formallyUnramified` and
-  `TauCeti.AlgebraicGeometry.FormallyEtale.of_comp_of_formallyUnramified`: if `g ≫ j` is formally
-  smooth (formally étale) and `j` is formally unramified, then `g` is formally smooth (formally
-  étale).
-* `TauCeti.AlgebraicGeometry.formallySmooth_iff_exists_lift_quotient` and
-  `TauCeti.AlgebraicGeometry.formallyEtale_iff_existsUnique_lift_quotient`: it suffices to test
-  the lifting property on `Spec (B ⧸ I) ⟶ Spec B` for rings `B` and ideals `I` with `I ^ 2 = ⊥`.
-* `TauCeti.AlgebraicGeometry.formallySmooth_Spec_algebraMap_iff` and
-  `TauCeti.AlgebraicGeometry.formallyEtale_Spec_algebraMap_iff`, with the ring-map forms
-  `formallySmooth_SpecMap_iff` and `formallyEtale_SpecMap_iff`: `Spec A ⟶ Spec R` is formally
-  smooth (formally étale) exactly when `A` is, in the sense of Mathlib's `Algebra.FormallySmooth`
-  (`Algebra.FormallyEtale`).
-* `TauCeti.AlgebraicGeometry.FormallySmooth.of_smooth_of_isAffine`: a smooth morphism between
-  affine schemes is formally smooth.
-* `TauCeti.AlgebraicGeometry.FormallyEtale.of_isOpenImmersion`: open immersions are formally
-  étale, hence formally smooth. The general statement for étale morphisms,
-  `FormallyEtale.of_etale`, needs the étale lifting theory and lives downstream.
-* `AlgebraicGeometry.Scheme.Hom.formallySmooth_appLE` and
-  `AlgebraicGeometry.Scheme.Hom.formallyEtale_appLE`: the ring maps of a formally smooth
+* {forward}`TauCeti.AlgebraicGeometry.FormallySmooth.hasLiftingProperty`: a formally smooth morphism
+  has the right lifting property, in the sense of {name}`CategoryTheory.HasLiftingProperty`, against
+  affine first-order thickenings; conversely
+  {forward}`TauCeti.AlgebraicGeometry.formallySmooth_eq_rlp` identifies formal smoothness with
+  {name}`CategoryTheory.MorphismProperty.rlp` of the affine first-order thickenings.
+* {forward}`TauCeti.AlgebraicGeometry.FormallyEtale.formallySmooth`: a formally étale morphism is
+  formally smooth.
+* {forward}`TauCeti.AlgebraicGeometry.formallyEtale_iff`: formally étale means formally smooth and
+  formally unramified in the sense of Mathlib's {name}`AlgebraicGeometry.FormallyUnramified`;
+  {forward}`TauCeti.AlgebraicGeometry.formallyEtale_eq_inf` is the same statement for morphism
+  properties.
+* {forward}`TauCeti.AlgebraicGeometry.FormallySmooth.of_comp_of_formallyUnramified` and
+  {forward}`TauCeti.AlgebraicGeometry.FormallyEtale.of_comp_of_formallyUnramified`: if $`g \gg j` is
+  formally smooth (formally étale) and $`j` is formally unramified, then $`g` is formally smooth
+  (formally étale).
+* {forward}`TauCeti.AlgebraicGeometry.formallySmooth_iff_exists_lift_quotient` and
+  {forward}`TauCeti.AlgebraicGeometry.formallyEtale_iff_existsUnique_lift_quotient`: it suffices to
+  test the lifting property on $`\operatorname{Spec} (B / I) \longrightarrow \operatorname{Spec} B`
+  for rings $`B` and ideals $`I` with $`I^2 = \bot`.
+* {forward}`TauCeti.AlgebraicGeometry.formallySmooth_Spec_algebraMap_iff` and
+  {forward}`TauCeti.AlgebraicGeometry.formallyEtale_Spec_algebraMap_iff`, with the ring-map forms
+  {forward (full := TauCeti.AlgebraicGeometry.formallySmooth_SpecMap_iff)}`formallySmooth_SpecMap_iff`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.formallyEtale_SpecMap_iff)}`formallyEtale_SpecMap_iff`:
+  $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R` is formally smooth (formally étale)
+  exactly when $`A` is, in the sense of Mathlib's {name}`Algebra.FormallySmooth`
+  ({name}`Algebra.FormallyEtale`).
+* {forward}`TauCeti.AlgebraicGeometry.FormallySmooth.of_smooth_of_isAffine`: a smooth morphism
+  between affine schemes is formally smooth.
+* {forward}`TauCeti.AlgebraicGeometry.FormallyEtale.of_isOpenImmersion`: open immersions are
+  formally étale, hence formally smooth. The general statement for étale morphisms,
+  that every étale morphism is formally étale, needs the étale lifting theory and lives downstream.
+* {forward}`AlgebraicGeometry.Scheme.Hom.formallySmooth_appLE` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.formallyEtale_appLE`: the ring maps of a formally smooth
   (formally étale) morphism on affine opens are formally smooth (formally étale), and
-  `formallySmooth_iff_of_isAffine`, `formallyEtale_iff_of_isAffine` characterise morphisms of
-  affine schemes by their ring maps on global sections.
-* `TauCeti.AlgebraicGeometry.exists_lift_of_formallySmooth_appTop`: formal smoothness on global
-  sections gives lifts along nilpotent closed immersions of affine schemes.
+  {forward (full := TauCeti.AlgebraicGeometry.formallySmooth_iff_of_isAffine)}`formallySmooth_iff_of_isAffine`,
+  {forward (full := TauCeti.AlgebraicGeometry.formallyEtale_iff_of_isAffine)}`formallyEtale_iff_of_isAffine`
+  characterise morphisms of affine schemes by their ring maps on global sections.
+* {forward}`TauCeti.AlgebraicGeometry.exists_lift_of_formallySmooth_appTop`: formal smoothness on
+  global sections gives lifts along nilpotent closed immersions of affine schemes.
 
 The comparison with smooth and étale morphisms is in
-`TauCeti.AlgebraicGeometry.Morphisms.Smooth.FormallySmooth` and
-`TauCeti.AlgebraicGeometry.Morphisms.Etale.FormallyEtale`.
+{module -checked}`TauCeti.AlgebraicGeometry.Morphisms.Smooth.FormallySmooth` and
+{module -checked}`TauCeti.AlgebraicGeometry.Morphisms.Etale.FormallyEtale`.
 
 ## References
 
@@ -91,17 +102,17 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {X Y S : Scheme.{u}}
 
-/-- A morphism of schemes `f : X ⟶ S` is *formally smooth* if for every first-order thickening
-`i : T ⟶ T'` with `T'` affine, every morphism `g : T ⟶ X` with `g ≫ f = i ≫ h` for some
-`h : T' ⟶ S` extends along `i` to a morphism `l : T' ⟶ X` over `S`. Stacks, Definition 37.11.1
-(02H0). -/
+/-- A morphism of schemes $`f : X \longrightarrow S` is _formally smooth_ if for every first-order
+thickening $`i : T \longrightarrow T'` with $`T'` affine, every morphism $`g : T \longrightarrow X`
+with $`g \gg f = i \gg h` for some $`h : T' \longrightarrow S` extends along $`i` to a morphism
+$`l : T' \longrightarrow X` over {lean}`S`. Stacks, Definition 37.11.1 (02H0). -/
 @[stacks 02H0]
 class FormallySmooth (f : X ⟶ S) : Prop where
   exists_lift : ∀ {T T' : Scheme.{u}} [IsAffine T'] (i : T ⟶ T') [IsFirstOrderThickening i]
     (g : T ⟶ X) (h : T' ⟶ S), g ≫ f = i ≫ h → ∃ l : T' ⟶ X, i ≫ l = g ∧ l ≫ f = h
 
-/-- A morphism of schemes `f : X ⟶ S` is *formally étale* if lifts as in `FormallySmooth` exist
-and are unique. Stacks, Definition 37.8.1 (02HG). -/
+/-- A morphism of schemes $`f : X \longrightarrow S` is _formally étale_ if lifts as in
+{name}`FormallySmooth` exist and are unique. Stacks, Definition 37.8.1 (02HG). -/
 @[stacks 02HG]
 class FormallyEtale (f : X ⟶ S) : Prop where
   existsUnique_lift : ∀ {T T' : Scheme.{u}} [IsAffine T'] (i : T ⟶ T')
@@ -121,7 +132,7 @@ instance hasLiftingProperty {T T' : Scheme.{u}} [IsAffine T'] (i : T ⟶ T')
 end FormallySmooth
 
 /-- Formal smoothness is the right lifting property, in the sense of
-`CategoryTheory.MorphismProperty.rlp`, against first-order thickenings with affine target. -/
+{name}`CategoryTheory.MorphismProperty.rlp`, against first-order thickenings with affine target. -/
 theorem formallySmooth_eq_rlp :
     @FormallySmooth.{u} = MorphismProperty.rlp fun (_ T' : Scheme.{u}) i ↦
       IsAffine T' ∧ IsFirstOrderThickening i := by
@@ -189,7 +200,7 @@ private theorem formallyEtale_iff_formallySmooth_and_lift_unique (f : X ⟶ S) :
   exact ⟨l, ⟨hl, hl'⟩, fun l' ⟨hl₁, hl₂⟩ ↦ hu i l' l (hl₁.trans hl.symm) (hl₂.trans hl'.symm)⟩
 
 /-- A morphism is formally étale exactly when it is formally smooth and formally unramified in the
-sense of Mathlib's `AlgebraicGeometry.FormallyUnramified`. -/
+sense of Mathlib's {name}`AlgebraicGeometry.FormallyUnramified`. -/
 theorem formallyEtale_iff (f : X ⟶ S) :
     FormallyEtale f ↔ FormallySmooth f ∧ FormallyUnramified f := by
   rw [formallyEtale_iff_formallySmooth_and_lift_unique]
@@ -248,8 +259,8 @@ instance pullback_fst (f : X ⟶ S) (g : Y ⟶ S) [FormallyEtale g] :
 
 end FormallyEtale
 
-/-- If `g ≫ j` is formally smooth and `j` is formally unramified, then `g` is formally smooth.
-This applies for instance when `j` is a monomorphism or an open immersion. -/
+/-- If $`g \gg j` is formally smooth and {lean}`j` is formally unramified, then {lean}`g` is
+formally smooth. This applies for instance when {lean}`j` is a monomorphism or an open immersion. -/
 theorem FormallySmooth.of_comp_of_formallyUnramified (g : X ⟶ Y) (j : Y ⟶ S)
     [FormallyUnramified j] [FormallySmooth (g ≫ j)] : FormallySmooth g where
   exists_lift i _ a h w := by
@@ -259,15 +270,15 @@ theorem FormallySmooth.of_comp_of_formallyUnramified (g : X ⟶ Y) (j : Y ⟶ S)
       (by simpa using hl')⟩
     rw [reassoc_of% hl, w]
 
-/-- If `g ≫ j` is formally étale and `j` is formally unramified, then `g` is formally étale.
-This applies for instance when `j` is a monomorphism or an open immersion. -/
+/-- If $`g \gg j` is formally étale and {lean}`j` is formally unramified, then {lean}`g` is formally
+étale. This applies for instance when {lean}`j` is a monomorphism or an open immersion. -/
 theorem FormallyEtale.of_comp_of_formallyUnramified (g : X ⟶ Y) (j : Y ⟶ S)
     [FormallyUnramified j] [FormallyEtale (g ≫ j)] : FormallyEtale g :=
   have := FormallyUnramified.of_comp g j
   (formallyEtale_iff g).2 ⟨FormallySmooth.of_comp_of_formallyUnramified g j, inferInstance⟩
 
-/-- Formal smoothness can be tested on the first-order thickenings `Spec (B ⧸ I) ⟶ Spec B` with
-`I ^ 2 = ⊥`. -/
+/-- Formal smoothness can be tested on the first-order thickenings
+$`\operatorname{Spec} (B / I) \longrightarrow \operatorname{Spec} B` with $`I^2 = \bot`. -/
 theorem formallySmooth_iff_exists_lift_quotient (f : X ⟶ S) :
     FormallySmooth f ↔ ∀ (B : CommRingCat.{u}) (I : Ideal B), I ^ 2 = ⊥ →
       ∀ (g : Spec (.of (B ⧸ I)) ⟶ X) (h : Spec B ⟶ S),
@@ -283,8 +294,8 @@ theorem formallySmooth_iff_exists_lift_quotient (f : X ⟶ S) :
     refine ⟨T'.isoSpec.hom ≫ l, ?_, by simp [hl']⟩
     rw [reassoc_of% he, hl, Iso.hom_inv_id_assoc]
 
-/-- Formal étaleness can be tested on the first-order thickenings `Spec (B ⧸ I) ⟶ Spec B` with
-`I ^ 2 = ⊥`. -/
+/-- Formal étaleness can be tested on the first-order thickenings
+$`\operatorname{Spec} (B / I) \longrightarrow \operatorname{Spec} B` with $`I^2 = \bot`. -/
 theorem formallyEtale_iff_existsUnique_lift_quotient (f : X ⟶ S) :
     FormallyEtale f ↔ ∀ (B : CommRingCat.{u}) (I : Ideal B), I ^ 2 = ⊥ →
       ∀ (g : Spec (.of (B ⧸ I)) ⟶ X) (h : Spec B ⟶ S),
@@ -305,8 +316,9 @@ section Algebra
 
 variable {R A B : Type u} [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
 
-/-- For an `R`-algebra `A`, the morphism `Spec A ⟶ Spec R` is formally smooth if and only if `A` is
-formally smooth over `R` (Stacks, 00TI, for the ring-theoretic notion). -/
+/-- For an {lean}`R`-algebra {lean}`A`, the morphism
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R` is formally smooth if and only if
+{lean}`A` is formally smooth over {lean}`R` (Stacks, 00TI, for the ring-theoretic notion). -/
 theorem formallySmooth_Spec_algebraMap_iff :
     FormallySmooth (Spec.algebraMap R A) ↔ Algebra.FormallySmooth R A := by
   rw [formallySmooth_iff_exists_lift_quotient, Algebra.FormallySmooth.iff_comp_surjective]
@@ -323,8 +335,9 @@ theorem formallySmooth_Spec_algebraMap_iff :
     refine ⟨_, SpecMap_quotient_mk_comp_SpecMap_algHom I f', ?_⟩
     exact (Spec.homEquivAlgHom.symm f').property.trans (Spec.map_preimage h)
 
-/-- For an `R`-algebra `A`, the morphism `Spec A ⟶ Spec R` is formally étale if and only if `A` is
-formally étale over `R` (Stacks, 00UQ, for the ring-theoretic notion). -/
+/-- For an {lean}`R`-algebra {lean}`A`, the morphism
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R` is formally étale if and only if
+{lean}`A` is formally étale over {lean}`R` (Stacks, 00UQ, for the ring-theoretic notion). -/
 theorem formallyEtale_Spec_algebraMap_iff :
     FormallyEtale (Spec.algebraMap R A) ↔ Algebra.FormallyEtale R A := by
   rw [Algebra.FormallyEtale.iff_comp_bijective]
@@ -354,8 +367,8 @@ theorem formallyEtale_Spec_algebraMap_iff :
 
 end Algebra
 
-/-- The morphism `Spec A ⟶ Spec R` induced by a ring map `φ : R ⟶ A` is formally smooth if and only
-if `φ` is formally smooth. -/
+/-- The morphism {lean}`Spec A ⟶ Spec R` induced by a ring map $`\varphi : R \longrightarrow A` is
+formally smooth if and only if {lean}`φ` is formally smooth. -/
 theorem formallySmooth_SpecMap_iff {R A : CommRingCat.{u}} (φ : R ⟶ A) :
     FormallySmooth (Spec.map φ) ↔ φ.hom.FormallySmooth :=
   let := φ.hom.toAlgebra
@@ -372,16 +385,17 @@ instance (priority := 100) FormallySmooth.of_smooth_of_isAffine [IsAffine X] [Is
   rw [e]
   infer_instance
 
-/-- The morphism `Spec A ⟶ Spec R` induced by a ring map `φ : R ⟶ A` is formally étale if and only
-if `φ` is formally étale. -/
+/-- The morphism {lean}`Spec A ⟶ Spec R` induced by a ring map $`\varphi : R \longrightarrow A` is
+formally étale if and only if {lean}`φ` is formally étale. -/
 theorem formallyEtale_SpecMap_iff {R A : CommRingCat.{u}} (φ : R ⟶ A) :
     FormallyEtale (Spec.map φ) ↔ φ.hom.FormallyEtale :=
   let := φ.hom.toAlgebra
   formallyEtale_Spec_algebraMap_iff (R := R) (A := A)
 
-/-- An open immersion `j : X ⟶ S` is formally étale. A thickening `i : T ⟶ T'` is surjective, so a
-morphism `h : T' ⟶ S` with `i ≫ h` factoring through `j` lands in the image of `j`, and then
-factors uniquely through `j`. -/
+/-- An open immersion $`j : X \longrightarrow S` is formally étale. A thickening
+$`i : T \longrightarrow T'` is surjective, so a morphism $`h : T' \longrightarrow S` with $`i \gg h`
+factoring through {lean}`j` lands in the image of {lean}`j`, and then factors uniquely through
+{lean}`j`. -/
 instance (priority := 100) FormallyEtale.of_isOpenImmersion (j : X ⟶ S) [IsOpenImmersion j] :
     FormallyEtale j where
   existsUnique_lift {T T'} _ i _ g h w := by
@@ -403,8 +417,9 @@ open TauCeti.AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- For affine opens `U ⊆ S` and `V ⊆ X` with `f(V) ⊆ U`, the ring map `Γ(S, U) ⟶ Γ(X, V)` induced
-by a formally smooth morphism `f : X ⟶ S` is formally smooth. -/
+/-- For affine opens $`U \subseteq S` and $`V \subseteq X` with $`f(V) \subseteq U`, the ring map
+$`\Gamma(S, U) \longrightarrow \Gamma(X, V)` induced by a formally smooth morphism
+$`f : X \longrightarrow S` is formally smooth. -/
 theorem formallySmooth_appLE (f : X ⟶ S) [FormallySmooth f] {U : S.Opens}
     (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U) :
     (f.appLE U V e).hom.FormallySmooth := by
@@ -414,8 +429,9 @@ theorem formallySmooth_appLE (f : X ⟶ S) [FormallySmooth f] {U : S.Opens}
   have := FormallySmooth.of_comp_of_formallyUnramified (Spec.map (f.appLE U V e)) hU.fromSpec
   exact (formallySmooth_SpecMap_iff _).1 this
 
-/-- For affine opens `U ⊆ S` and `V ⊆ X` with `f(V) ⊆ U`, the ring map `Γ(S, U) ⟶ Γ(X, V)` induced
-by a formally étale morphism `f : X ⟶ S` is formally étale. -/
+/-- For affine opens $`U \subseteq S` and $`V \subseteq X` with $`f(V) \subseteq U`, the ring map
+$`\Gamma(S, U) \longrightarrow \Gamma(X, V)` induced by a formally étale morphism
+$`f : X \longrightarrow S` is formally étale. -/
 theorem formallyEtale_appLE (f : X ⟶ S) [FormallyEtale f] {U : S.Opens}
     (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U) :
     (f.appLE U V e).hom.FormallyEtale := by
@@ -431,15 +447,16 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- A morphism `f : X ⟶ S` of affine schemes is formally smooth if and only if the ring map
-`Γ(S, ⊤) ⟶ Γ(X, ⊤)` is formally smooth. -/
+/-- A morphism $`f : X \longrightarrow S` of affine schemes is formally smooth if and only if the
+ring map $`\Gamma(S, \top) \longrightarrow \Gamma(X, \top)` is formally smooth. -/
 theorem formallySmooth_iff_of_isAffine [IsAffine X] [IsAffine S] (f : X ⟶ S) :
     FormallySmooth f ↔ f.appTop.hom.FormallySmooth :=
   (MorphismProperty.arrow_mk_iso_iff @FormallySmooth (arrowIsoSpecΓOfIsAffine f)).trans
     (formallySmooth_SpecMap_iff _)
 
-/-- If `X`, `S` and `T'` are affine and `f : X ⟶ S` is formally smooth on global sections,
-then every `a : T ⟶ X` over `S` lifts along a nilpotent closed immersion `i : T ⟶ T'`. -/
+/-- If {lean}`X`, {lean}`S` and {lean}`T'` are affine and $`f : X \longrightarrow S` is formally
+smooth on global sections, then every $`a : T \longrightarrow X` over {lean}`S` lifts along a
+nilpotent closed immersion $`i : T \longrightarrow T'`. -/
 theorem exists_lift_of_formallySmooth_appTop {T T' : Scheme.{u}} (i : T ⟶ T') (a : T ⟶ X)
     (f : X ⟶ S) [IsAffine T'] [IsAffine X] [IsAffine S]
     [IsClosedImmersion i] (hi : IsNilpotent (RingHom.ker i.appTop.hom))
@@ -471,8 +488,8 @@ theorem exists_lift_of_formallySmooth_appTop {T T' : Scheme.{u}} (i : T ⟶ T') 
       ← Spec.map_comp_assoc, h₂, Scheme.isoSpec_hom_naturality_assoc,
       Iso.hom_inv_id, Category.comp_id]
 
-/-- A morphism `f : X ⟶ S` of affine schemes is formally étale if and only if the ring map
-`Γ(S, ⊤) ⟶ Γ(X, ⊤)` is formally étale. -/
+/-- A morphism $`f : X \longrightarrow S` of affine schemes is formally étale if and only if the
+ring map $`\Gamma(S, \top) \longrightarrow \Gamma(X, \top)` is formally étale. -/
 theorem formallyEtale_iff_of_isAffine [IsAffine X] [IsAffine S] (f : X ⟶ S) :
     FormallyEtale f ↔ f.appTop.hom.FormallyEtale :=
   (MorphismProperty.arrow_mk_iso_iff @FormallyEtale (arrowIsoSpecΓOfIsAffine f)).trans

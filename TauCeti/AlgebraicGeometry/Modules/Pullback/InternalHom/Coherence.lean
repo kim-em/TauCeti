@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Dual
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Identity
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of internal Hom under pullback
@@ -17,22 +20,26 @@ of module pullback. These equations allow base change of internal Hom to be iter
 choosing new comparison maps. Both source and target are arbitrary module sheaves; these
 coherence equations assume neither flatness nor invertibility of the internal-Hom comparison.
 
-If the comparison along `f` is invertible, the composition criterion identifies invertibility
-along `f ≫ g` with invertibility of the pullback along `f` of the comparison along `g`. This
+If the comparison along $`f` is invertible, the composition criterion identifies invertibility
+along $`f \gg g` with invertibility of the pullback along $`f` of the comparison along $`g`. This
 allows invertibility to be checked on open covers.
 
-Composed with the identification `f^* 𝒪_Y ≅ 𝒪_X`, the comparison at the structure sheaf is the
-base-change map `f^* 𝓗om(M, 𝒪_Y) ⟶ 𝓗om(f^* M, 𝒪_X)` of linear functionals. It is compatible with
-composites and with replacing `f` by an equal morphism, and it carries the pullback of evaluation
-at a global section `s` of `M` to evaluation at the pulled-back section of `f^* M`. For finite
-locally free `M`, the compatibility with composites matches the identifications of functionals on
-duals with sections (`Scheme.Hom.dualHomUnitEquiv_inv_pullback_ihomComparison_app_unit_comp`).
+Composed with the identification $`f^* \mathcal{O}_Y \cong \mathcal{O}_X`, the comparison at the
+structure sheaf is the base-change map
+$`f^* \mathcal{H}om(M, \mathcal{O}_Y) \longrightarrow \mathcal{H}om(f^* M, \mathcal{O}_X)` of linear
+functionals. It is compatible with composites and with replacing $`f` by an equal morphism, and it
+carries the pullback of evaluation at a global section $`s` of $`M` to evaluation at the pulled-back
+section of $`f^* M`. For finite locally free $`M`, the compatibility with composites matches the
+identifications of functionals on duals with sections
+({forward (full := AlgebraicGeometry.Scheme.Hom.dualHomUnitEquiv_inv_pullback_ihomComparison_app_unit_comp)}`Scheme.Hom.dualHomUnitEquiv_inv_pullback_ihomComparison_app_unit_comp`).
 These are the inputs for the naturality, in the test scheme, of descriptions of points by sections
 or by linear functionals.
 
-The equations use Mathlib's `Scheme.Modules.pullbackId` and `pullbackComp`, and the canonical
-tensor comparison of module pullback. For finite locally free sources they also describe the
-coherence of the resulting internal-Hom base-change isomorphisms.
+The equations use Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackId)}`Scheme.Modules.pullbackId` and
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp`, and the
+canonical tensor comparison of module pullback. For finite locally free sources they also describe
+the coherence of the resulting internal-Hom base-change isomorphisms.
 
 ## References
 
@@ -121,9 +128,10 @@ theorem pullback_ihomComparison_comp (f : X ⟶ Y) (g : Y ⟶ Z)
   rw [Functor.Monoidal.δ_μ_assoc]
   exact (Scheme.Modules.pullbackComp f g).hom.naturality ((ihom.ev M).app N)
 
-/-- If the internal-Hom comparison along `f` is invertible on the pullbacks of `M` and `N`,
-then invertibility along `f ≫ g` is equivalent to invertibility of the pullback along `f`
-of the comparison along `g`. This allows invertibility to be checked on open covers. -/
+/-- If the internal-Hom comparison along {lean}`f` is invertible on the pullbacks of {lean}`M` and
+{lean}`N`, then invertibility along $`f \gg g` is equivalent to invertibility of the pullback along
+{lean}`f` of the comparison along {lean}`g`. This allows invertibility to be checked on open covers.
+-/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.isIso_pullback_ihomComparison_app_comp_iff
     (f : X ⟶ Y) (g : Y ⟶ Z) (M N : Z.Modules)
     [IsIso (((Scheme.Modules.pullback f).ihomComparison ((Scheme.Modules.pullback g).obj M)).app
@@ -136,10 +144,12 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.isIso_pullback_ihomComparison_app_co
 
 section Unit
 
-/-- The base-change map `f^* 𝓗om(M, 𝒪_Y) ⟶ 𝓗om(f^* M, 𝒪_X)` of linear functionals, the
-internal-Hom comparison at the structure sheaf followed by `f^* 𝒪_Y ≅ 𝒪_X`, is compatible with
-composites: along `f ≫ g` it is the pullback along `f` of the map along `g` followed by the map
-along `f`, through the composition isomorphism of pullback. -/
+/-- The base-change map
+$`f^* \mathcal{H}om(M, \mathcal{O}_Y) \longrightarrow \mathcal{H}om(f^* M, \mathcal{O}_X)` of linear
+functionals, the internal-Hom comparison at the structure sheaf followed by
+$`f^* \mathcal{O}_Y \cong \mathcal{O}_X`, is compatible with composites: along $`f \gg g` it is the
+pullback along {lean}`f` of the map along {lean}`g` followed by the map along {lean}`f`, through the
+composition isomorphism of pullback. -/
 @[reassoc]
 theorem _root_.AlgebraicGeometry.Scheme.Hom.pullback_ihomComparison_app_unit_comp
     (f : X ⟶ Y) (g : Y ⟶ Z) (M : Z.Modules) :
@@ -172,10 +182,11 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.pullback_ihomComparison_app_unit_com
   rw [pullback_ihomComparison_comp_assoc, Iso.inv_hom_id_app_assoc]
   exact congrArg (_ ≫ ·) ((pre _).naturality _).symm
 
-/-- For finite locally free `M`, base change of linear functionals along `f ≫ g` is compatible
-with the identifications `Scheme.Modules.dualHomUnitEquiv` of functionals on duals with sections:
-the functional on `(f ≫ g)^* M^∨` obtained from a functional `ψ` on `f^* (g^* M)^∨` corresponds to
-the section of `f^* g^* M` of `ψ`, through `f^* g^* M ≅ (f ≫ g)^* M`. -/
+/-- For finite locally free {lean}`M`, base change of linear functionals along $`f \gg g` is
+compatible with the identifications {name}`Scheme.Modules.dualHomUnitEquiv` of functionals on duals
+with sections: the functional on $`(f \gg g)^* M^\vee` obtained from a functional {lean}`ψ` on
+$`f^* (g^* M)^\vee` corresponds to the section of $`f^* g^* M` of {lean}`ψ`, through
+$`f^* g^* M \cong (f \gg g)^* M`. -/
 theorem
     _root_.AlgebraicGeometry.Scheme.Hom.dualHomUnitEquiv_inv_pullback_ihomComparison_app_unit_comp
     (f : X ⟶ Y) (g : Y ⟶ Z) (M : Z.Modules) [M.IsLocallyFree]
@@ -227,10 +238,13 @@ theorem pullback_ihomComparison_app_unit_congr {f f' : X ⟶ Y} (h : f = f') (M 
   subst h
   simp [Scheme.Modules.pullbackCongr]
 
-/-- **Evaluation at a section commutes with pullback.** For a global section `s : 𝒪_Y ⟶ M`, the
-pullback along `f` of evaluation `𝓗om(M, 𝒪_Y) ⟶ 𝒪_Y` at `s`, followed by `f^* 𝒪_Y ≅ 𝒪_X`, is the
-base-change map `f^* 𝓗om(M, 𝒪_Y) ⟶ 𝓗om(f^* M, 𝒪_X)` followed by evaluation at the pulled-back
-section `𝒪_X ≅ f^* 𝒪_Y ⟶ f^* M`. -/
+/-- *Evaluation at a section commutes with pullback.* For a global section
+$`s : \mathcal{O}_Y \longrightarrow M`, the pullback along {lean}`f` of evaluation
+$`\mathcal{H}om(M, \mathcal{O}_Y) \longrightarrow \mathcal{O}_Y` at {lean}`s`, followed by
+$`f^* \mathcal{O}_Y \cong \mathcal{O}_X`, is the base-change map
+$`f^* \mathcal{H}om(M, \mathcal{O}_Y) \longrightarrow \mathcal{H}om(f^* M, \mathcal{O}_X)` followed
+by evaluation at the pulled-back section
+$`\mathcal{O}_X \cong f^* \mathcal{O}_Y \longrightarrow f^* M`. -/
 @[reassoc]
 theorem _root_.AlgebraicGeometry.Scheme.Hom.pullback_map_evaluation_comp_pullbackObjUnitIso_hom
     (f : X ⟶ Y) (M : Y.Modules) (s : 𝟙_ Y.Modules ⟶ M) :

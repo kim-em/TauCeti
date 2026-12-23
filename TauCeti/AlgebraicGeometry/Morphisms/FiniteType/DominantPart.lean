@@ -10,18 +10,20 @@ public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Over
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Coreflection into reduced maximally dominating finite-type schemes
 
-Over a locally noetherian base `S`, taking the reduced closure of the generic fibre is
-right adjoint to the inclusion of reduced maximally dominating finite-type `S`-schemes.
+Over a locally noetherian base $`S`, taking the reduced closure of the generic fibre is
+right adjoint to the inclusion of reduced maximally dominating finite-type $`S`-schemes.
 The counit is the closed immersion into the original scheme. Generic finiteness is not
 required, so this coreflection separates removal of vertical components from finiteness.
 
 ## References
 
-* F. Orgogozo, *Topologies adaptées à l'uniformisation locale*, Exposé II,
-  Proposition 1.2.5, in *Travaux de Gabber*, Astérisque **363–364** (2014).
+* F. Orgogozo, _Topologies adaptées à l'uniformisation locale_, Exposé II,
+  Proposition 1.2.5, in _Travaux de Gabber_, Astérisque *363–364* (2014).
 -/
 
 public section
@@ -32,7 +34,7 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Reduced maximally dominating finite-type schemes over `S`. Generic finiteness is not
+/-- Reduced maximally dominating finite-type schemes over {lean}`S`. Generic finiteness is not
 part of this property. -/
 def reducedMaximallyDominatingProperty (S : Scheme.{u}) : ObjectProperty S.FiniteType :=
   fun X ↦ IsReduced X.left ∧ X.hom.IsMaximallyDominating

@@ -8,21 +8,24 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Restriction
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Comparison
 public import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of symmetric powers on schemes
 
-Symmetric powers of module sheaves commute with restriction along every open immersion.
-The comparison is the canonical pushforward comparison for the functor sending an open to
-its image; its coefficient map is the inverse of the structure-sheaf isomorphism on that open.
-No quasicoherence hypothesis is required. The unit of the restriction--pushforward adjunction
-is compatible with this comparison and with the pushforward comparison
-(`Scheme.Modules.restrictAdjunction_unit_app_symmetricPower`).
+Symmetric powers of module sheaves commute with restriction along every open immersion. The
+comparison is the canonical pushforward comparison for the functor sending an open to its image; its
+coefficient map is the inverse of the structure-sheaf isomorphism on that open. No quasicoherence
+hypothesis is required. The unit of the restriction--pushforward adjunction is compatible with this
+comparison and with the pushforward comparison
+({forward (full := AlgebraicGeometry.Scheme.Modules.restrictAdjunction_unit_app_symmetricPower)}`Scheme.Modules.restrictAdjunction_unit_app_symmetricPower`).
 
-Consequently, along an open immersion `j` the canonical pullback comparison
-`j^* (Symⁿ M) ⟶ Symⁿ (j^* M)` is the inverse of the restriction isomorphism, read through the
-identification of restriction with pullback
-(`TauCeti.AlgebraicGeometry.pullbackSymmetricPowerComparison_app_of_isOpenImmersion`).
+Consequently, along an open immersion $`j` the canonical pullback comparison
+$`j^*(\operatorname{Sym}^n M) \to \operatorname{Sym}^n(j^* M)` is the inverse of the restriction
+isomorphism, read through the identification of restriction with pullback
+({forward}`TauCeti.AlgebraicGeometry.pullbackSymmetricPowerComparison_app_of_isOpenImmersion`).
 -/
 
 public section
@@ -59,7 +62,7 @@ theorem restrictSymmetricPowerIso_hom_app (n : ℕ) (M : Y.Modules) :
         (restrictRingCatSheafHom f) n).app M :=
   (rfl)
 
-/-- The unit `M ⟶ f_* (M|_X)` of the restriction--pushforward adjunction along an open
+/-- The unit $`M \to f_*(M|_X)` of the restriction--pushforward adjunction along an open
 immersion is compatible with the symmetric-power comparisons of pushforward and restriction. -/
 theorem restrictAdjunction_unit_app_symmetricPower (n : ℕ) (M : Y.Modules) :
     (restrictAdjunction f).unit.app ((SheafOfModules.symmetricPower Y.sheaf n).obj M) =
@@ -86,9 +89,10 @@ universe u
 
 variable {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j]
 
-/-- Along an open immersion `j`, the canonical comparison `j^* (Symⁿ M) ⟶ Symⁿ (j^* M)` is the
-inverse of the restriction isomorphism `Symⁿ (M|_U) ≅ (Symⁿ M)|_U`, read through the
-identification `Scheme.Modules.restrictFunctorIsoPullback` of restriction with pullback. -/
+/-- Along an open immersion {lean}`j`, the canonical comparison
+$`j^*(\operatorname{Sym}^n M) \to \operatorname{Sym}^n(j^* M)` is the inverse of the restriction
+isomorphism $`\operatorname{Sym}^n (M|_U) \cong (\operatorname{Sym}^n M)|_U`, read through the
+identification {name}`Scheme.Modules.restrictFunctorIsoPullback` of restriction with pullback. -/
 theorem pullbackSymmetricPowerComparison_app_of_isOpenImmersion (n : ℕ) (M : Y.Modules) :
     (Scheme.Modules.pullbackSymmetricPowerComparison j n).app M =
       (Scheme.Modules.restrictFunctorIsoPullback j).inv.app

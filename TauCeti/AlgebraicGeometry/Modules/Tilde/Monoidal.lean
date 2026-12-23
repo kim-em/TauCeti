@@ -11,33 +11,42 @@ public import TauCeti.Algebra.Category.ModuleCat.Colimits
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Evaluation
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf associated with a tensor product of modules
 
-For a commutative ring `R`, the functor `M ↦ M~` from `R`-modules to `𝒪_{Spec R}`-modules is
-strong monoidal: `(M ⊗_R N)~ ≅ M~ ⊗ N~` naturally in `M` and `N`, and `R~ = 𝒪_{Spec R}`.
+For a commutative ring $`R`, the functor $`M \mapsto \widetilde{M}` from $`R`-modules to
+$`\mathcal{O}_{\operatorname{Spec} R}`-modules is strong monoidal:
+$`\widetilde{M \otimes_R N} \cong \widetilde{M} \otimes \widetilde{N}` naturally in $`M` and $`N`,
+and $`\widetilde{R} = \mathcal{O}_{\operatorname{Spec} R}`.
 
 The comparison maps come from adjunction. Taking global sections is lax monoidal: it is taking
-sections over `⊤` of the underlying presheaf of modules, whose tensor product is computed
-sectionwise, followed by restriction of scalars along `R ≅ Γ(Spec R, ⊤)`. Its left adjoint
-`M ↦ M~` is therefore oplax monoidal. Its unit comparison is the identification of `R~` with
-`𝒪_{Spec R}`. For a fixed `M`, the tensor comparison
-`(M ⊗_R N)~ ⟶ M~ ⊗ N~` is a natural transformation between functors of `N` which preserve
-colimits, since `M ↦ M~` and both tensor products are left adjoints. By unitality it is invertible
-at `N = R`, hence everywhere (`TauCeti.ModuleCat.isIso_of_isIso_app_self`).
+sections over $`\top` of the underlying presheaf of modules, whose tensor product is computed
+sectionwise, followed by restriction of scalars along
+$`R \cong \Gamma(\operatorname{Spec} R, \top)`. Its left adjoint $`M \mapsto \widetilde{M}` is
+therefore oplax monoidal. Its unit comparison is the identification of $`\widetilde{R}` with
+$`\mathcal{O}_{\operatorname{Spec} R}`. For a fixed $`M`, the tensor comparison
+$`\widetilde{M \otimes_R N} \to \widetilde{M} \otimes \widetilde{N}` is a natural transformation
+between functors of $`N` which preserve colimits, since $`M \mapsto \widetilde{M}` and both tensor
+products are left adjoints. By unitality it is invertible at $`N = R`, hence everywhere
+({name}`TauCeti.ModuleCat.isIso_of_isIso_app_self`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.tildeMonoidal`: the functor `M ↦ M~` is monoidal;
-* `TauCeti.AlgebraicGeometry.tilde_ε` and `TauCeti.AlgebraicGeometry.tilde_η`: its unit
-  comparisons are the identification `AlgebraicGeometry.tildeSelf` of `R~` with `𝒪_{Spec R}`;
-* `TauCeti.AlgebraicGeometry.tilde_μ_app_top_toOpen`: on global sections, the tensor comparison
-  sends the product of the sections `m` and `n` to the section `m ⊗ₜ n`.
+* {forward}`TauCeti.AlgebraicGeometry.tildeMonoidal`: the functor $`M \mapsto \widetilde{M}` is
+  monoidal;
+* {forward}`TauCeti.AlgebraicGeometry.tilde_ε` and {forward}`TauCeti.AlgebraicGeometry.tilde_η`: its
+  unit comparisons are the identification {name}`AlgebraicGeometry.tildeSelf` of $`\widetilde{R}`
+  with $`\mathcal{O}_{\operatorname{Spec} R}`;
+* {forward}`TauCeti.AlgebraicGeometry.tilde_μ_app_top_toOpen`: on global sections, the tensor
+  comparison sends the product of the sections $`m` and $`n` to the section $`m \otimes n`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 (b)
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 (b)
 -/
 
 public section
@@ -56,8 +65,9 @@ noncomputable section
 
 variable {R : CommRingCat.{u}}
 
-/-- The inclusion of `𝒪_{Spec R}`-modules into presheaves of modules, with its target written as
-presheaves of modules over the presheaf of commutative rings of `Spec R`. -/
+/-- The inclusion of $`\mathcal{O}_{\operatorname{Spec} R}`-modules into presheaves of modules, with
+its target written as presheaves of modules over the presheaf of commutative rings of
+{lean}`Spec R`. -/
 private def forgetSpec :
     (Spec R).Modules ⥤ PresheafOfModulesOfCommRing.{u} (Spec R).presheaf :=
   _root_.SheafOfModules.forget _
@@ -65,8 +75,9 @@ private def forgetSpec :
 private instance : (forgetSpec (R := R)).LaxMonoidal :=
   SheafOfModules.forgetLaxMonoidal (Spec R).sheaf
 
-/-- Global sections of `𝒪_{Spec R}`-modules, as a composite of lax monoidal functors: sections
-over `⊤` of the underlying presheaf of modules, with scalars restricted along `R ≅ Γ(Spec R, ⊤)`.
+/-- Global sections of $`\mathcal{O}_{\operatorname{Spec} R}`-modules, as a composite of lax
+monoidal functors: sections over $`\top` of the underlying presheaf of modules, with scalars
+restricted along {lean}`R ≅ Γ(Spec R, ⊤)`.
 -/
 private def globalSections : (Spec R).Modules ⥤ ModuleCat.{u} R :=
   forgetSpec ⋙ PresheafOfModulesOfCommRing.evaluation (R := (Spec R).presheaf) (.op ⊤) ⋙
@@ -101,14 +112,15 @@ private instance : IsIso (ε (globalSections (R := R))) := by
   exact ⟨fun a b hab ↦ h.1 (by rwa [globalSections_ε_apply, globalSections_ε_apply] at hab),
     fun y ↦ (h.2 y).imp fun a ha ↦ (globalSections_ε_apply a).trans ha⟩
 
-/-- Mathlib's global sections functor agrees with `globalSections`: both are the sections over
-`⊤`, with the same action of `R`. -/
+/-- Mathlib's global sections functor agrees with {name}`globalSections`: both are the sections over
+$`\top`, with the same action of {lean}`R`. -/
 private def moduleSpecΓFunctorIso : moduleSpecΓFunctor (R := R) ≅ globalSections :=
   NatIso.ofComponents
     (fun M ↦ (M.moduleSpecΓAddEquiv.toLinearEquiv M.moduleSpecΓAddEquiv_smul).toModuleIso)
     fun f ↦ ModuleCat.hom_ext <| LinearMap.ext f.moduleSpecΓAddEquiv_naturality
 
-/-- The tilde--global sections adjunction, with right adjoint the lax monoidal `globalSections`. -/
+/-- The tilde--global sections adjunction, with right adjoint the lax monoidal
+{name}`globalSections`. -/
 private def tildeAdjunction : tilde.functor R ⊣ globalSections :=
   tilde.adjunction.ofNatIsoRight moduleSpecΓFunctorIso
 
@@ -150,9 +162,11 @@ private lemma isIso_δ (M N : ModuleCat.{u} R) :
   have := ModuleCat.isIso_of_isIso_app_self α
   exact NatIso.isIso_app_of_isIso α N
 
-/-- The functor `M ↦ M~` from `R`-modules to `𝒪_{Spec R}`-modules is monoidal:
-`(M ⊗_R N)~ ≅ M~ ⊗ N~` and `R~ = 𝒪_{Spec R}`. Its inverse comparison maps are the mates, under
-the tilde--global sections adjunction, of the lax monoidal structure of global sections. -/
+/-- The functor $`M \mapsto \widetilde{M}` from {lean}`R`-modules to
+$`\mathcal{O}_{\operatorname{Spec} R}`-modules is monoidal:
+$`\widetilde{M \otimes_R N} \cong \widetilde{M} \otimes \widetilde{N}` and
+$`\widetilde{R} = \mathcal{O}_{\operatorname{Spec} R}`. Its inverse comparison maps are the mates,
+under the tilde--global sections adjunction, of the lax monoidal structure of global sections. -/
 -- A definition rather than an `instance`, whose body would be exported, so that its body may use
 -- the private adjunction `tildeAdjunction`.
 @[instance_reducible]
@@ -164,8 +178,9 @@ def tildeMonoidal : (tilde.functor R).Monoidal :=
 
 attribute [instance] tildeMonoidal
 
-/-- The inverse unit comparison `R~ ⟶ 𝒪_{Spec R}` of `M ↦ M~` is the identification
-`AlgebraicGeometry.tildeSelf` of `R~` with `𝒪_{Spec R}`. -/
+/-- The inverse unit comparison $`\widetilde{R} \to \mathcal{O}_{\operatorname{Spec} R}` of
+$`M \mapsto \widetilde{M}` is the identification {name}`AlgebraicGeometry.tildeSelf` of
+$`\widetilde{R}` with $`\mathcal{O}_{\operatorname{Spec} R}`. -/
 @[simp]
 theorem tilde_η : η (tilde.functor R) = (tildeSelf (R := R)).hom := by
   -- By construction, `η` is the mate of the unit map of `globalSections`.
@@ -183,8 +198,9 @@ theorem tilde_η : η (tilde.functor R) = (tildeSelf (R := R)).hom := by
   -- Both sides are the image of `1` in `Γ(Spec R, ⊤)`.
   rfl
 
-/-- The unit comparison `𝒪_{Spec R} ⟶ R~` of `M ↦ M~` is the identification
-`AlgebraicGeometry.tildeSelf` of `R~` with `𝒪_{Spec R}`. -/
+/-- The unit comparison $`\mathcal{O}_{\operatorname{Spec} R} \to \widetilde{R}` of
+$`M \mapsto \widetilde{M}` is the identification {name}`AlgebraicGeometry.tildeSelf` of
+$`\widetilde{R}` with $`\mathcal{O}_{\operatorname{Spec} R}`. -/
 @[simp]
 theorem tilde_ε : ε (tilde.functor R) = (tildeSelf (R := R)).inv := by
   refine Iso.inv_ext' ?_
@@ -201,10 +217,11 @@ private lemma globalSections_μ_apply (A B : (Spec R).Modules) (a : globalSectio
   exact congrArg (fun x ↦ (μ forgetSpec A B).app' (.op ⊤) x)
     (ModuleCat.restrictScalars_μ_tmul (Scheme.ΓSpecIso R).inv.hom _ _ a b)
 
-/-- On global sections, the tensor comparison `M~ ⊗ N~ ⟶ (M ⊗_R N)~` of `M ↦ M~` sends the
-product of the sections `m` and `n` to the section `m ⊗ₜ n`. Here the product of two sections is
-their image under the tensor map of the inclusion of sheaves of modules into presheaves of modules,
-whose tensor product is computed sectionwise. -/
+/-- On global sections, the tensor comparison
+$`\widetilde{M} \otimes \widetilde{N} \to \widetilde{M \otimes_R N}` of $`M \mapsto \widetilde{M}`
+sends the product of the sections {lean}`m` and {lean}`n` to the section $`m \otimes n`. Here the
+product of two sections is their image under the tensor map of the inclusion of sheaves of modules
+into presheaves of modules, whose tensor product is computed sectionwise. -/
 theorem tilde_μ_app_top_toOpen (M N : ModuleCat.{u} R) (m : M) (n : N) :
     letI F : (Spec R).Modules ⥤ PresheafOfModulesOfCommRing.{u} (Spec R).presheaf :=
       _root_.SheafOfModules.forget _

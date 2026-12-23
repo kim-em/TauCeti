@@ -12,41 +12,54 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Scheme.LocalSpectrum
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms from reduced schemes onto a point factor through its residue field
 
-Let `f : Y ⟶ X` be a morphism of schemes with `Y` reduced. If every point of `Y` maps to a single
-point `x`, then `f` factors through the canonical morphism `Spec κ(x) ⟶ X`, uniquely, since that
-morphism is a monomorphism (Stacks, Lemma 0H1M). More generally, if `X` is locally Noetherian and
-`f` maps every point into a set `E` of points with no nontrivial specializations between them, the
-fibres of `f` over the points of `E` are open, and `f` factors through
-`∐_{x ∈ E} Spec κ(x) ⟶ X` (Stacks, Lemma 0H1N). Thus `Spec κ(x)` is terminal among reduced
-schemes over `X` whose image is `{x}`; residual gerbes of points of algebraic stacks are
-a generalization of this factorization property to stacks.
+Let $`f : Y \longrightarrow X` be a morphism of schemes with $`Y` reduced. If every point of $`Y`
+maps to a single point $`x`, then $`f` factors through the canonical morphism
+$`\operatorname{Spec} \kappa(x) \longrightarrow X`, uniquely, since that morphism is a monomorphism
+(Stacks, Lemma 0H1M). More generally, if $`X` is locally Noetherian and $`f` maps every point into a
+set $`E` of points with no nontrivial specializations between them, the fibres of $`f` over the
+points of $`E` are open, and $`f` factors through
+$`\coprod_{x \in E} \operatorname{Spec} \kappa(x) \longrightarrow X` (Stacks, Lemma 0H1N). Thus
+$`\operatorname{Spec} \kappa(x)` is terminal among reduced schemes over $`X` whose image is
+$`\{x\}`; residual gerbes of points of algebraic stacks are a generalization of this factorization
+property to stacks.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.toSpecResidueField`: the factorization `Y ⟶ Spec κ(x)` of a
-  morphism from a reduced scheme all of whose points map to `x`, with
-  `Scheme.Hom.toSpecResidueField_fromSpecResidueField` and the uniqueness statement
-  `Scheme.Hom.eq_toSpecResidueField`.
-* `AlgebraicGeometry.Scheme.Hom.exists_comp_fromSpecResidueField_eq_iff`: a morphism from a
-  reduced scheme factors through `Spec κ(x) ⟶ X` if and only if all of its points map to `x`.
-* `AlgebraicGeometry.Scheme.Hom.isOpen_preimage_singleton`: over a locally Noetherian scheme, the
-  fibres of a morphism with image in a set of points without nontrivial specializations are open.
-* `AlgebraicGeometry.Scheme.Hom.exists_comp_sigmaDesc_fromSpecResidueField_eq`: such a morphism
-  from a reduced scheme factors through `∐_{x ∈ E} Spec κ(x) ⟶ X`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.toSpecResidueField`: the factorization
+  $`Y \longrightarrow \operatorname{Spec} \kappa(x)` of a morphism from a reduced scheme all of
+  whose points map to $`x`, with
+  {forward (full := AlgebraicGeometry.Scheme.Hom.toSpecResidueField_fromSpecResidueField)}`Scheme.Hom.toSpecResidueField_fromSpecResidueField`
+  and the uniqueness statement
+  {forward (full := AlgebraicGeometry.Scheme.Hom.eq_toSpecResidueField)}`Scheme.Hom.eq_toSpecResidueField`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_comp_fromSpecResidueField_eq_iff`: a morphism from a
+  reduced scheme factors through $`\operatorname{Spec} \kappa(x) \longrightarrow X` if and only if
+  all of its points map to $`x`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isOpen_preimage_singleton`: over a locally Noetherian
+  scheme, the fibres of a morphism with image in a set of points without nontrivial specializations
+  are open.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_comp_sigmaDesc_fromSpecResidueField_eq`: such a
+  morphism from a reduced scheme factors through
+  $`\coprod_{x \in E} \operatorname{Spec} \kappa(x) \longrightarrow X`.
 
 ## Implementation notes
 
-The ring map `κ(x) ⟶ Γ(Y, ⊤)` inducing `Scheme.Hom.toSpecResidueField` is obtained from the
-compatible maps `Γ(X, U) ⟶ Γ(Y, f ⁻¹ U) = Γ(Y, ⊤)` for the open neighbourhoods `U` of `x`, which
-descend to the stalk at `x` and kill its maximal ideal because `Y` is reduced. The openness of the
-fibres uses that the prime ideal of `x` in an affine Noetherian neighbourhood is finitely
-generated: near a point of the fibre the pullbacks of the generators have nilpotent germs, so a
-neighbourhood of the point maps into the closure of `x`, and hence to `x`. This differs from the
-proof in the Stacks project, which reduces to finitely many minimal primes of the image ring.
+The ring map $`\kappa(x) \longrightarrow \Gamma(Y, \top)` inducing
+{forward (full := AlgebraicGeometry.Scheme.Hom.toSpecResidueField)}`Scheme.Hom.toSpecResidueField`
+is obtained from the compatible maps
+$`\Gamma(X, U) \longrightarrow \Gamma(Y, f^{-1} U) = \Gamma(Y, \top)` for the open neighbourhoods
+$`U` of $`x`, which descend to the stalk at $`x` and kill its maximal ideal because $`Y` is reduced.
+The openness of the fibres uses that the prime ideal of $`x` in an affine Noetherian neighbourhood
+is finitely generated: near a point of the fibre the pullbacks of the generators have nilpotent
+germs, so a neighbourhood of the point maps into the closure of $`x`, and hence to $`x`. This
+differs from the proof in the Stacks project, which reduces to finitely many minimal primes of the
+image ring.
 
 ## References
 
@@ -99,14 +112,15 @@ private lemma residue_residueFieldToΓ [IsReduced Y] (hf : ∀ y, f y = x) :
   ext a
   exact RingHom.liftOfSurjective_comp_apply _ _ _ a
 
-/-- A morphism from a reduced scheme all of whose points map to `x` factors through
-`Spec κ(x) ⟶ X` (`Scheme.Hom.toSpecResidueField_fromSpecResidueField`). -/
+/-- A morphism from a reduced scheme all of whose points map to {lean}`x` factors through
+$`\operatorname{Spec} \kappa(x) \longrightarrow X`
+({forward}`Scheme.Hom.toSpecResidueField_fromSpecResidueField`). -/
 noncomputable def toSpecResidueField [IsReduced Y] (hf : ∀ y, f y = x) :
     Y ⟶ Spec (X.residueField x) :=
   Y.toSpecΓ ≫ Spec.map (residueFieldToΓ f hf)
 
-/-- A morphism from a reduced scheme all of whose points map to `x` factors through
-`Spec κ(x) ⟶ X`. -/
+/-- A morphism from a reduced scheme all of whose points map to {lean}`x` factors through
+$`\operatorname{Spec} \kappa(x) \longrightarrow X`. -/
 @[reassoc (attr := simp), stacks 0H1M]
 theorem toSpecResidueField_fromSpecResidueField [IsReduced Y] (hf : ∀ y, f y = x) :
     f.toSpecResidueField hf ≫ X.fromSpecResidueField x = f := by
@@ -119,23 +133,24 @@ theorem toSpecResidueField_fromSpecResidueField [IsReduced Y] (hf : ∀ y, f y =
     residue_residueFieldToΓ, germ_stalkToΓ]
   exact toSpecΓ_SpecMap_appLE_fromSpec f hU _
 
-/-- The factorization of `Scheme.Hom.toSpecResidueField` is unique, since `Spec κ(x) ⟶ X` is a
-monomorphism. -/
+/-- The factorization of {name}`Scheme.Hom.toSpecResidueField` is unique, since
+$`\operatorname{Spec} \kappa(x) \longrightarrow X` is a monomorphism. -/
 theorem eq_toSpecResidueField [IsReduced Y] (hf : ∀ y, f y = x) {g : Y ⟶ Spec (X.residueField x)}
     (hg : g ≫ X.fromSpecResidueField x = f) : g = f.toSpecResidueField hf := by
   rw [← cancel_mono (X.fromSpecResidueField x), hg, toSpecResidueField_fromSpecResidueField]
 
-/-- A morphism from a reduced scheme factors through `Spec κ(x) ⟶ X` if and only if all of its
-points map to `x`. -/
+/-- A morphism from a reduced scheme factors through
+$`\operatorname{Spec} \kappa(x) \longrightarrow X` if and only if all of its points map to
+{lean}`x`. -/
 theorem exists_comp_fromSpecResidueField_eq_iff [IsReduced Y] :
     (∃ g : Y ⟶ Spec (X.residueField x), g ≫ X.fromSpecResidueField x = f) ↔ ∀ y, f y = x := by
   refine ⟨?_, fun hf ↦ ⟨_, toSpecResidueField_fromSpecResidueField f hf⟩⟩
   rintro ⟨g, rfl⟩ y
   rw [Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
 
-/-- Let `E` be a set of points of a locally Noetherian scheme `X` with no nontrivial
-specializations between them. If a morphism maps every point into `E`, the preimage of each point
-is open. -/
+/-- Let {lean}`E` be a set of points of a locally Noetherian scheme {lean}`X` with no nontrivial
+specializations between them. If a morphism maps every point into {lean}`E`, the preimage of each
+point is open. -/
 theorem isOpen_preimage_singleton [IsLocallyNoetherian X] {E : Set X}
     (hE : ∀ x ∈ E, ∀ x' ∈ E, x ⤳ x' → x = x') (hf : ∀ y, f y ∈ E) (x : X) :
     IsOpen (f ⁻¹' {x}) := by
@@ -169,9 +184,10 @@ theorem isOpen_preimage_singleton [IsLocallyNoetherian X] {E : Set X}
         fun h ↦ (hU.mem_basicOpen_iff_notMem_primeIdealOf ⟨f y, hxU⟩ s).mp h
           (hS ▸ Submodule.subset_span hs)
 
-/-- Let `E` be a set of points of a locally Noetherian scheme `X` with no nontrivial
-specializations between them. A morphism from a reduced scheme mapping every point into `E`
-factors through the disjoint union `∐_{x ∈ E} Spec κ(x) ⟶ X` of the canonical morphisms. -/
+/-- Let {lean}`E` be a set of points of a locally Noetherian scheme {lean}`X` with no nontrivial
+specializations between them. A morphism from a reduced scheme mapping every point into {lean}`E`
+factors through the disjoint union
+$`\coprod_{x \in E} \operatorname{Spec} \kappa(x) \longrightarrow X` of the canonical morphisms. -/
 @[stacks 0H1N]
 theorem exists_comp_sigmaDesc_fromSpecResidueField_eq [IsLocallyNoetherian X] [IsReduced Y]
     {E : Set X} (hE : ∀ x ∈ E, ∀ x' ∈ E, x ⤳ x' → x = x') (hf : ∀ y, f y ∈ E) :

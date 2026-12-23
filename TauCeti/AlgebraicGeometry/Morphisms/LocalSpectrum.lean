@@ -8,14 +8,16 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.StalkMap
 public import TauCeti.AlgebraicGeometry.Scheme.LocalSpectrum
 
+set_option doc.verso true
+
 /-!
 # Unramifiedness on the spectrum of a stalk
 
-For `f : X ⟶ Y` and `x : X`, regard the source stalk as an algebra over the target stalk
-via `f.stalkMap x`. Unramifiedness of this algebra at a prime is equivalent to formal
-unramifiedness of the scheme's stalk map at the corresponding generization of `x`.
-In particular, the codimension-one generization condition is exactly unramifiedness at all
-height-one primes of the source stalk.
+For $`f : X \longrightarrow Y` and $`x : X`, regard the source stalk as an algebra over the target
+stalk via {name}`AlgebraicGeometry.Scheme.Hom.stalkMap` of $`f` at $`x`. Unramifiedness of this
+algebra at a prime is equivalent to formal unramifiedness of the scheme's stalk map at the
+corresponding generization of $`x`. In particular, the codimension-one generization condition is
+exactly unramifiedness at all height-one primes of the source stalk.
 
 These comparisons require no finiteness or Noetherian hypotheses. They allow a pointwise
 ramification hypothesis to be used in finite local algebra after isolating a fibre.
@@ -36,7 +38,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {X Y : Scheme.{u}}
 
 /-- Unramifiedness of the stalk algebra at a prime is equivalent to formal unramifiedness of
-`f` at the corresponding generization. -/
+{lean}`f` at the corresponding generization. -/
 theorem isUnramifiedAt_stalkMap_iff (f : X ⟶ Y) (x : X)
     (q : PrimeSpectrum (X.presheaf.stalk x)) :
     letI := (f.stalkMap x).hom.toAlgebra
@@ -58,7 +60,7 @@ theorem isUnramifiedAt_stalkMap_iff (f : X ⟶ Y) (x : X)
       (iff_of_eq hw).trans
         (RingHom.FormallyUnramified.respectsIso.cancel_right_isIso _ _)
 
-/-- Unramifiedness at all codimension-one generizations of `x` is equivalent to unramifiedness
+/-- Unramifiedness at all codimension-one generizations of {lean}`x` is equivalent to unramifiedness
 at all height-one primes of the source stalk, as an algebra over the target stalk. -/
 theorem formallyUnramified_stalk_codimOne_iff_isUnramifiedAt (f : X ⟶ Y) (x : X) :
     letI := (f.stalkMap x).hom.toAlgebra

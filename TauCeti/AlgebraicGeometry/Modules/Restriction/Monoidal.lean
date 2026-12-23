@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Pushforward
 import TauCeti.CategoryTheory.Monoidal.Functor
 
+set_option doc.verso true
+
 /-!
 # Tensor products under the slice equivalence for an open subscheme
 
@@ -18,10 +20,10 @@ The canonical pushforward tensor comparison of this equivalence is invertible, a
 comparison with ordinary restriction respects tensor products. These compatibilities allow
 restriction formulas expressed on slices to be used on open subschemes.
 
-The site equivalence and its coefficient maps are Mathlib's `Scheme.Modules.overEquiv` and
-`TopologicalSpace.Opens.sheafOfModulesEquivOver`. Tensor invertibility uses the adjunction of
-the two site-equivalence functors through
-`CategoryTheory.Adjunction.isIso_pushforward_μ`.
+The site equivalence and its coefficient maps are Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Modules.overEquiv)}`Scheme.Modules.overEquiv` and
+{name}`TopologicalSpace.Opens.sheafOfModulesEquivOver`. Tensor invertibility uses the adjunction of
+the two site-equivalence functors through {name}`CategoryTheory.Adjunction.isIso_pushforward_μ`.
 -/
 
 public section

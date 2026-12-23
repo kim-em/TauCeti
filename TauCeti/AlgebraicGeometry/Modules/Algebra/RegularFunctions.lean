@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebras of functions under pushforward
@@ -16,15 +19,18 @@ inverse image, with the same ring operations. In particular, pushing forward the
 algebra gives the algebra of regular functions of a scheme over its base, on the actual
 pushforward of its structure sheaf.
 
-The construction uses Mathlib's `Functor.mapCommMon` and `CommMon.trivial`, together with the
-canonical lax monoidal pushforward of sheaves of modules. The section calculation identifies
-its multiplication with multiplication of regular functions; it is needed to recover coordinate
-algebras from affine morphisms. For `f : X ⟶ Y`, module maps from the free sheaf on `I` to
-`f_* 𝒪_X` are `I`-indexed families of global functions on `X`
-(`AlgebraicGeometry.Scheme.Hom.freeHomPushforwardEquiv`). For `q : T ⟶ Y` and `f : Y ⟶ X`, the
-identification `f_* q_* ≅ (q ≫ f)_*` of lax monoidal functors gives the comparison
-`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraCompIso` of function algebras
-`f_* (q_* 𝒪_T) ≅ (q ≫ f)_* 𝒪_T`.
+The construction uses Mathlib's
+{name (full := CategoryTheory.Functor.mapCommMon)}`Functor.mapCommMon` and
+{name (full := CategoryTheory.CommMon.trivial)}`CommMon.trivial`, together with the canonical lax
+monoidal pushforward of sheaves of modules. The section calculation identifies its multiplication
+with multiplication of regular functions; it is needed to recover coordinate algebras from affine
+morphisms. For $`f : X \longrightarrow Y`, module maps from the free sheaf on $`I` to
+$`f_* \mathcal{O}_X` are $`I`-indexed families of global functions on $`X`
+({forward}`AlgebraicGeometry.Scheme.Hom.freeHomPushforwardEquiv`). For $`q : T \longrightarrow Y`
+and $`f : Y \longrightarrow X`, the identification $`f_* q_* \cong (q \gg f)_*` of lax monoidal
+functors gives the comparison
+{forward}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraCompIso` of function algebras
+$`f_*(q_* \mathcal{O}_T) \cong (q \gg f)_* \mathcal{O}_T`.
 
 ## References
 
@@ -47,8 +53,8 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 -- all ring operations and restriction comparisons are characterized by the public API.
 -- The `_one`, `_apply`, `_symm_apply`, and `_algebraMap` statements need this computation
 -- to type-check. The propositional `_X` equality cannot supply it during elaboration.
-/-- The algebra of regular functions of `X` over `Y`, carried by the actual pushforward
-`f_* 𝒪_X`. The algebra structure is induced by lax symmetric monoidal pushforward. -/
+/-- The algebra of regular functions of {lean}`X` over {lean}`Y`, carried by the actual pushforward
+$`f_* \mathcal{O}_X`. The algebra structure is induced by lax symmetric monoidal pushforward. -/
 @[expose]
 def pushforwardStructureAlgebra : CommMon Y.Modules :=
   (Scheme.Modules.pushforward f).mapCommMon.obj (CommMon.trivial X.Modules)
@@ -60,7 +66,7 @@ lemma pushforwardStructureAlgebra_X :
       (Scheme.Modules.pushforward f).obj (𝟙_ X.Modules) :=
   (rfl)
 
-/-- The unit of the function algebra is the map on regular functions induced by `f`. -/
+/-- The unit of the function algebra is the map on regular functions induced by {lean}`f`. -/
 @[simp]
 lemma pushforwardStructureAlgebra_one :
     MonObj.one (X := f.pushforwardStructureAlgebra.X) =
@@ -92,8 +98,9 @@ lemma pushforwardStructureAlgebraSectionsRingEquiv_symm_apply
     ((X.structureAlgebraSectionsRingEquiv (f ⁻¹ᵁ U)).symm x)).trans
       (X.structureAlgebraSectionsRingEquiv_symm_apply (f ⁻¹ᵁ U) x)
 
-/-- The global functions on `X` are the sections over `Y` of the function algebra: restriction
-to `f ⁻¹ᵁ ⊤ = ⊤`, followed by the inverse section-ring equivalence over `⊤`. -/
+/-- The global functions on {lean}`X` are the sections over {lean}`Y` of the function algebra:
+restriction to {lean}`f ⁻¹ᵁ ⊤ = ⊤`, followed by the inverse section-ring equivalence over $`\top`.
+-/
 def pushforwardStructureAlgebraΓRingEquiv :
     Γ(X, ⊤) ≃+* Γ(f.pushforwardStructureAlgebra.X, ⊤) :=
   (X.presheaf.mapIso (⟨homOfLE le_top, homOfLE (by simp), Subsingleton.elim _ _,
@@ -101,7 +108,7 @@ def pushforwardStructureAlgebraΓRingEquiv :
     (f.pushforwardStructureAlgebraSectionsRingEquiv ⊤).symm
 
 /-- The identification of global functions with global sections of the function algebra is
-restriction to `f ⁻¹ᵁ ⊤`. -/
+restriction to {lean}`f ⁻¹ᵁ ⊤`. -/
 @[simp]
 lemma pushforwardStructureAlgebraΓRingEquiv_apply
     (b : Γ(X, ⊤)) :
@@ -111,7 +118,7 @@ lemma pushforwardStructureAlgebraΓRingEquiv_apply
   (rfl)
 
 /-- The inverse identification of global sections of the function algebra with global functions
-is restriction from `f ⁻¹ᵁ ⊤` to `⊤`. -/
+is restriction from {lean}`f ⁻¹ᵁ ⊤` to $`\top`. -/
 @[simp]
 lemma pushforwardStructureAlgebraΓRingEquiv_symm_apply
     (x : Γ(f.pushforwardStructureAlgebra.X, ⊤)) :
@@ -120,9 +127,9 @@ lemma pushforwardStructureAlgebraΓRingEquiv_symm_apply
         (f.pushforwardStructureAlgebraSectionsRingEquiv ⊤ x) :=
   (rfl)
 
-/-- Module maps from the free sheaf on `I` to the function algebra `f_* 𝒪_X` of a morphism
-`f : X ⟶ Y` are `I`-indexed families of global functions on `X`: a module map goes to the global
-functions on `X` that are its values on the basis sections. -/
+/-- Module maps from the free sheaf on {lean}`I` to the function algebra $`f_* \mathcal{O}_X` of a
+morphism $`f : X \longrightarrow Y` are {lean}`I`-indexed families of global functions on {lean}`X`:
+a module map goes to the global functions on {lean}`X` that are its values on the basis sections. -/
 def freeHomPushforwardEquiv (I : Type u) :
     (SheafOfModules.free (R := Y.ringCatSheaf) I ⟶
         (Scheme.Modules.pushforward f).obj (𝟙_ X.Modules)) ≃ (I → Γ(X, ⊤)) :=
@@ -140,8 +147,9 @@ def freeHomPushforwardEquiv (I : Type u) :
         (ConcreteCategory.congr_hom (((Scheme.Modules.pushforward f).obj
           (𝟙_ X.Modules)).presheaf.map_id (op ⊤)) _)).trans (RingEquiv.symm_apply_apply _ b) }
 
-/-- The family of global functions of a module map `𝒪_Y^I ⟶ f_* 𝒪_X` consists of its values on
-the basis sections, viewed as global functions on `X`. -/
+/-- The family of global functions of a module map
+$`\mathcal{O}_Y^I \longrightarrow f_* \mathcal{O}_X` consists of its values on the basis sections,
+viewed as global functions on {lean}`X`. -/
 lemma freeHomPushforwardEquiv_apply (I : Type u)
     (φ : SheafOfModules.free (R := Y.ringCatSheaf) I ⟶
       (Scheme.Modules.pushforward f).obj (𝟙_ X.Modules)) (i : I) :
@@ -216,9 +224,10 @@ noncomputable section
 variable {X Y T : Scheme.{u}}
 
 /-- The function algebra of a composite is the pushforward of the function algebra:
-`f_* (q_* 𝒪_T) ≅ (q ≫ f)_* 𝒪_T` as `𝒪_X`-algebras, for `q : T ⟶ Y` and `f : Y ⟶ X`. It is
-the identification `f_* q_* ≅ (q ≫ f)_*` of lax monoidal functors, applied to the tensor-unit
-algebra of `T`. -/
+$`f_*(q_* \mathcal{O}_T) \cong (q \gg f)_* \mathcal{O}_T` as $`\mathcal{O}_X`-algebras, for
+$`q : T \longrightarrow Y` and $`f : Y \longrightarrow X`. It is the identification
+$`f_* q_* \cong (q \gg f)_*` of lax monoidal functors, applied to the tensor-unit algebra of
+{lean}`T`. -/
 def pushforwardStructureAlgebraCompIso (q : T ⟶ Y)
     (f : Y ⟶ X) :
     (Scheme.Modules.pushforward f).mapCommMon.obj q.pushforwardStructureAlgebra ≅
@@ -226,8 +235,9 @@ def pushforwardStructureAlgebraCompIso (q : T ⟶ Y)
   Functor.mapCommMonCompIso.symm.app (CommMon.trivial T.Modules) ≪≫
     (Functor.mapCommMonNatIso (Scheme.Modules.pushforwardComp q f)).app _
 
-/-- As a morphism of modules, the comparison `f_* (q_* 𝒪_T) ⟶ (q ≫ f)_* 𝒪_T` is the
-identification `f_* q_* ≅ (q ≫ f)_*` of pushforwards. -/
+/-- As a morphism of modules, the comparison
+$`f_*(q_* \mathcal{O}_T) \longrightarrow (q \gg f)_* \mathcal{O}_T` is the identification
+$`f_* q_* \cong (q \gg f)_*` of pushforwards. -/
 @[simp]
 lemma pushforwardStructureAlgebraCompIso_hom_hom_hom
     (q : T ⟶ Y) (f : Y ⟶ X) :
@@ -235,8 +245,9 @@ lemma pushforwardStructureAlgebraCompIso_hom_hom_hom
       (Scheme.Modules.pushforwardComp q f).hom.app _ :=
   (rfl)
 
-/-- As a morphism of modules, the comparison `(q ≫ f)_* 𝒪_T ⟶ f_* (q_* 𝒪_T)` is the inverse
-identification of pushforwards. -/
+/-- As a morphism of modules, the comparison
+$`(q \gg f)_* \mathcal{O}_T \longrightarrow f_*(q_* \mathcal{O}_T)` is the inverse identification of
+pushforwards. -/
 @[simp]
 lemma pushforwardStructureAlgebraCompIso_inv_hom_hom
     (q : T ⟶ Y) (f : Y ⟶ X) :

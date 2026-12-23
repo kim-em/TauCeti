@@ -8,42 +8,49 @@ module
 public import Mathlib.AlgebraicGeometry.Normalization
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing the relative normalization
 
-Let `f : X ⟶ Y` be quasi-compact and quasi-separated, and factor it as `f = f₁ ≫ f₂` with
-`f₂ : T ⟶ Y` integral. The universal property of the relative normalization gives a morphism
-`f.normalizationDesc f₁ f₂ H : f.normalization ⟶ T` over `Y`. This file characterizes when it is
-an isomorphism, that is, when `T` is the normalization of `Y` in `X`: exactly when, for every affine
-open `U ⊆ Y`, the restriction `Γ(T, f₂ ⁻¹ U) → Γ(X, f ⁻¹ U)` along `f₁` is injective with image the
-integral closure of `Γ(Y, U)` in `Γ(X, f ⁻¹ U)`.
+Let $`f : X \longrightarrow Y` be quasi-compact and quasi-separated, and factor it as
+$`f = f_1 \gg f_2` with $`f_2 : T \longrightarrow Y` integral. The universal property of the
+relative normalization gives a morphism
+$`\operatorname{normalizationDesc}(f, f_1, f_2, H) : \operatorname{normalization}(f) \longrightarrow T`
+over $`Y`. This file characterizes when it is an isomorphism, that is, when $`T` is the
+normalization of $`Y` in $`X`: exactly when, for every affine open $`U \subseteq Y`, the restriction
+$`\Gamma(T, f_2^{-1} U) \to \Gamma(X, f^{-1} U)` along $`f_1` is injective with image the integral
+closure of $`\Gamma(Y, U)` in $`\Gamma(X, f^{-1} U)`.
 
-The main application is to normal schemes. Let `T` be an integral scheme whose local rings are
-integrally closed, and `g : T ⟶ Y` an integral morphism. Then `T` is the normalization of `Y` in
-the function field of `T`, along the generic point `Spec k(T) ⟶ T ⟶ Y`. On a nonempty affine open
-`V` of `T`, the ring `Γ(T, V)` is an integrally closed domain with fraction field `k(T)`
-(`AlgebraicGeometry.IsAffineOpen.isIntegrallyClosed_iff_forall_stalk`), and it is integral over
-`Γ(Y, U)` when `V = g ⁻¹ U`, so it is the integral closure of `Γ(Y, U)` in `k(T)`.
+The main application is to normal schemes. Let $`T` be an integral scheme whose local rings are
+integrally closed, and $`g : T \longrightarrow Y` an integral morphism. Then $`T` is the
+normalization of $`Y` in the function field of $`T`, along the generic point
+$`\operatorname{Spec} k(T) \longrightarrow T \longrightarrow Y`. On a nonempty affine open $`V` of
+$`T`, the ring $`\Gamma(T, V)` is an integrally closed domain with fraction field $`k(T)`
+({name}`AlgebraicGeometry.IsAffineOpen.isIntegrallyClosed_iff_forall_stalk`), and it is integral
+over $`\Gamma(Y, U)` when $`V = g^{-1} U`, so it is the integral closure of $`\Gamma(Y, U)` in
+$`k(T)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isIso_normalizationDesc_iff`: `f.normalizationDesc f₁ f₂ H` is an
-  isomorphism if and only if, over every affine open of `Y`, the sections of `T` map injectively
-  onto the integral closure.
-* `AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_normalizationDesc_iff`: the same criterion
-  over a single affine open of `Y`.
-* `AlgebraicGeometry.Scheme.Hom.isIso_fromNormalization_iff`: the normalization of `Y` in `X` is
-  `Y` itself if and only if, over every affine open of `Y`, the sections of `Y` map injectively
-  onto the integral closure.
-* `AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_fromNormalization_iff`: the same criterion
-  over a single affine open of `Y`.
-* `TauCeti.AlgebraicGeometry.isIso_normalizationDesc_fromSpecStalk_genericPoint`: an integral
-  scheme with integrally closed local rings, integral over `Y`, is the normalization of `Y` in its
-  function field.
-* `TauCeti.AlgebraicGeometry.isIso_morphismRestrict_fromNormalization_of_isIntegrallyClosed`:
-  the normalization of an integral scheme in its function field is an isomorphism over every
-  affine open with integrally closed ring of sections.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_normalizationDesc_iff`:
+  $`\operatorname{normalizationDesc}(f, f_1, f_2, H)` is an isomorphism if and only if, over every
+  affine open of $`Y`, the sections of $`T` map injectively onto the integral closure.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_normalizationDesc_iff`: the same
+  criterion over a single affine open of $`Y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_fromNormalization_iff`: the normalization of $`Y` in
+  $`X` is $`Y` itself if and only if, over every affine open of $`Y`, the sections of $`Y` map
+  injectively onto the integral closure.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_fromNormalization_iff`: the same
+  criterion over a single affine open of $`Y`.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_normalizationDesc_fromSpecStalk_genericPoint`: an
+  integral scheme with integrally closed local rings, integral over $`Y`, is the normalization of
+  $`Y` in its function field.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_morphismRestrict_fromNormalization_of_isIntegrallyClosed`:
+  the normalization of an integral scheme in its function field is an isomorphism over every affine
+  open with integrally closed ring of sections.
 
 ## References
 
@@ -61,16 +68,16 @@ universe u
 variable {X Y T : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
   (f₁ : X ⟶ T) (f₂ : T ⟶ Y) [IsIntegralHom f₂]
 
-/-- The preimage under `f.normalizationDesc f₁ f₂ H` of the preimage of `U` under `f₂` is the
-preimage of `U` in the relative normalization. -/
+/-- The preimage under {lean}`f.normalizationDesc f₁ f₂ H` of the preimage of {lean}`U` under
+{lean}`f₂` is the preimage of {lean}`U` in the relative normalization. -/
 @[simp]
 theorem normalizationDesc_preimage_preimage (H : f = f₁ ≫ f₂) (U : Y.Opens) :
     f.normalizationDesc f₁ f₂ H ⁻¹ᵁ f₂ ⁻¹ᵁ U = f.fromNormalization ⁻¹ᵁ U := by
   rw [← Scheme.Hom.comp_preimage, normalizationDesc_comp]
 
-/-- Over an affine open `U ⊆ Y`, the sections of `f.normalizationDesc f₁ f₂ H`, read in the integral
-closure of `Γ(Y, U)` in `Γ(X, f ⁻¹ U)` through `normalizationObjIso`, are the restriction maps of
-`f₁`. -/
+/-- Over an affine open $`U \subseteq Y`, the sections of {lean}`f.normalizationDesc f₁ f₂ H`, read
+in the integral closure of $`\Gamma(Y, U)` in $`\Gamma(X, f^{-1} U)` through
+{name}`normalizationObjIso`, are the restriction maps of {lean}`f₁`. -/
 theorem normalizationDesc_app_normalizationObjIso (H : f = f₁ ≫ f₂) {U : Y.Opens}
     (hU : IsAffineOpen U) :
     letI := (f.app U).hom.toAlgebra
@@ -84,9 +91,9 @@ theorem normalizationDesc_app_normalizationObjIso (H : f = f₁ ≫ f₂) {U : Y
   simp only [toNormalization_normalizationDesc] at h
   rw [h, normalizationObjIso_hom_val, map_appLE]
 
-/-- Over an affine open `U ⊆ Y`, the map of sections of `f.normalizationDesc f₁ f₂ H` is an
-isomorphism if and only if the restriction `Γ(T, f₂ ⁻¹ U) → Γ(X, f ⁻¹ U)` along `f₁` is injective
-and its image contains every element integral over `Γ(Y, U)`. -/
+/-- Over an affine open $`U \subseteq Y`, the map of sections of {lean}`f.normalizationDesc f₁ f₂ H`
+is an isomorphism if and only if the restriction $`\Gamma(T, f_2^{-1} U) \to \Gamma(X, f^{-1} U)`
+along {lean}`f₁` is injective and its image contains every element integral over $`\Gamma(Y, U)`. -/
 theorem isIso_normalizationDesc_app_iff (H : f = f₁ ≫ f₂) {U : Y.Opens} (hU : IsAffineOpen U) :
     IsIso ((f.normalizationDesc f₁ f₂ H).app (f₂ ⁻¹ᵁ U)) ↔
       Function.Injective (f₁.appLE (f₂ ⁻¹ᵁ U) (f ⁻¹ᵁ U) (by simp [H])) ∧
@@ -113,9 +120,10 @@ theorem isIso_normalizationDesc_app_iff (H : f = f₁ ≫ f₂) {U : Y.Opens} (h
   · obtain ⟨b, hb⟩ := h.2 t.val t.property
     exact ⟨b, Subtype.ext ((hψ b).trans hb)⟩
 
-/-- Over an affine open `U ⊆ Y`, the morphism `f.normalizationDesc f₁ f₂ H` is an isomorphism over
-`f₂ ⁻¹ U` if and only if the restriction `Γ(T, f₂ ⁻¹ U) → Γ(X, f ⁻¹ U)` along `f₁` is injective and
-its image contains every element integral over `Γ(Y, U)`. -/
+/-- Over an affine open $`U \subseteq Y`, the morphism {lean}`f.normalizationDesc f₁ f₂ H` is an
+isomorphism over $`f_2^{-1} U` if and only if the restriction
+$`\Gamma(T, f_2^{-1} U) \to \Gamma(X, f^{-1} U)` along {lean}`f₁` is injective and its image
+contains every element integral over $`\Gamma(Y, U)`. -/
 theorem isIso_morphismRestrict_normalizationDesc_iff (H : f = f₁ ≫ f₂) {U : Y.Opens}
     (hU : IsAffineOpen U) :
     IsIso (f.normalizationDesc f₁ f₂ H ∣_ f₂ ⁻¹ᵁ U) ↔
@@ -125,11 +133,12 @@ theorem isIso_morphismRestrict_normalizationDesc_iff (H : f = f₁ ≫ f₂) {U 
   rw [isIso_morphismRestrict_iff_isIso_app _ (hU.preimage f₂)]
   exact f.isIso_normalizationDesc_app_iff f₁ f₂ H hU
 
-/-- **Recognizing the relative normalization.** For `f = f₁ ≫ f₂` with `f₂` integral, the morphism
-`f.normalizationDesc f₁ f₂ H : f.normalization ⟶ T` is an isomorphism if and only if, for every
-affine open `U ⊆ Y`, the restriction `Γ(T, f₂ ⁻¹ U) → Γ(X, f ⁻¹ U)` along `f₁` is injective and its
-image contains every element integral over `Γ(Y, U)`. Its image is always contained in the integral
-closure, since `f₂` is integral. -/
+/-- *Recognizing the relative normalization.* For $`f = f_1 \gg f_2` with {lean}`f₂` integral, the
+morphism {lean}`f.normalizationDesc f₁ f₂ H : f.normalization ⟶ T` is an isomorphism if and only if,
+for every affine open $`U \subseteq Y`, the restriction
+$`\Gamma(T, f_2^{-1} U) \to \Gamma(X, f^{-1} U)` along {lean}`f₁` is injective and its image
+contains every element integral over $`\Gamma(Y, U)`. Its image is always contained in the integral
+closure, since {lean}`f₂` is integral. -/
 theorem isIso_normalizationDesc_iff (H : f = f₁ ≫ f₂) :
     IsIso (f.normalizationDesc f₁ f₂ H) ↔ ∀ U : Y.Opens, IsAffineOpen U →
       Function.Injective (f₁.appLE (f₂ ⁻¹ᵁ U) (f ⁻¹ᵁ U) (by simp [H])) ∧
@@ -143,9 +152,10 @@ theorem isIso_normalizationDesc_iff (H : f = f₁ ≫ f₂) :
     fun h U ↦ (f.isIso_morphismRestrict_normalizationDesc_iff f₁ f₂ H U.property).2
       (h U U.property)⟩
 
-/-- The relative normalization `f.normalization ⟶ Y` is an isomorphism over an affine open
-`U ⊆ Y` if and only if the map `Γ(Y, U) → Γ(X, f ⁻¹ U)` is injective and its image contains every
-element integral over `Γ(Y, U)`: that is, `Γ(Y, U)` is integrally closed in `Γ(X, f ⁻¹ U)`. -/
+/-- The relative normalization {lean}`f.normalization ⟶ Y` is an isomorphism over an affine open
+$`U \subseteq Y` if and only if the map $`\Gamma(Y, U) \to \Gamma(X, f^{-1} U)` is injective and its
+image contains every element integral over $`\Gamma(Y, U)`: that is, $`\Gamma(Y, U)` is integrally
+closed in $`\Gamma(X, f^{-1} U)`. -/
 theorem isIso_morphismRestrict_fromNormalization_iff {U : Y.Opens} (hU : IsAffineOpen U) :
     IsIso (f.fromNormalization ∣_ U) ↔ Function.Injective (f.app U) ∧
       ∀ s, (f.app U).hom.IsIntegralElem s → s ∈ (f.app U).hom.range := by
@@ -159,9 +169,10 @@ theorem isIso_morphismRestrict_fromNormalization_iff {U : Y.Opens} (hU : IsAffin
   -- rewriting with `TopologicalSpace.Opens.map_id_obj` is not possible.
   rfl
 
-/-- The relative normalization `f.normalization ⟶ Y` is an isomorphism if and only if, for every
-affine open `U ⊆ Y`, the map `Γ(Y, U) → Γ(X, f ⁻¹ U)` is injective and its image contains every
-element integral over `Γ(Y, U)`: that is, `Y` is already the normalization of itself in `X`. -/
+/-- The relative normalization {lean}`f.normalization ⟶ Y` is an isomorphism if and only if, for
+every affine open $`U \subseteq Y`, the map $`\Gamma(Y, U) \to \Gamma(X, f^{-1} U)` is injective and
+its image contains every element integral over $`\Gamma(Y, U)`: that is, {lean}`Y` is already the
+normalization of itself in {lean}`X`. -/
 theorem isIso_fromNormalization_iff :
     IsIso f.fromNormalization ↔ ∀ U : Y.Opens, IsAffineOpen U →
       Function.Injective (f.app U) ∧
@@ -181,10 +192,11 @@ universe u
 
 variable {T Y : Scheme.{u}}
 
-/-- **A normal scheme integral over `Y` is the normalization of `Y` in its function field.** If `T`
-is an integral scheme whose local rings are integrally closed and `g : T ⟶ Y` is integral, then the
-morphism from the relative normalization of `Y` in `Spec k(T)`, along `Spec k(T) ⟶ T ⟶ Y`, to `T`
-is an isomorphism. -/
+/-- *A normal scheme integral over {lean}`Y` is the normalization of {lean}`Y` in its function
+field.* If {lean}`T` is an integral scheme whose local rings are integrally closed and
+$`g : T \longrightarrow Y` is integral, then the morphism from the relative normalization of
+{lean}`Y` in $`\operatorname{Spec} k(T)`, along
+$`\operatorname{Spec} k(T) \longrightarrow T \longrightarrow Y`, to {lean}`T` is an isomorphism. -/
 theorem isIso_normalizationDesc_fromSpecStalk_genericPoint [IsIntegral T]
     (hT : ∀ x : T, IsIntegrallyClosed (T.presheaf.stalk x)) (g : T ⟶ Y) [IsIntegralHom g] :
     IsIso ((T.fromSpecStalk (genericPoint T) ≫ g).normalizationDesc _ g rfl) := by
@@ -218,9 +230,10 @@ theorem isIso_normalizationDesc_fromSpecStalk_genericPoint [IsIntegral T]
       Scheme.subsingleton_preimage_of_genericPoint_notMem (T.fromSpecStalk (genericPoint T)) hη
     exact ⟨fun a b _ ↦ Subsingleton.elim a b, fun _ _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
-/-- The normalization of an integral scheme `Y` in its function field, along `Spec k(Y) ⟶ Y`, is an
-isomorphism over every affine open `U` whose ring of sections is integrally closed: the integral
-closure of `Γ(Y, U)` in its fraction field `k(Y)` is `Γ(Y, U)` itself. -/
+/-- The normalization of an integral scheme {lean}`Y` in its function field, along
+$`\operatorname{Spec} k(Y) \longrightarrow Y`, is an isomorphism over every affine open {lean}`U`
+whose ring of sections is integrally closed: the integral closure of $`\Gamma(Y, U)` in its fraction
+field $`k(Y)` is $`\Gamma(Y, U)` itself. -/
 theorem isIso_morphismRestrict_fromNormalization_of_isIntegrallyClosed [IsIntegral Y]
     {U : Y.Opens} (hU : IsAffineOpen U) [IsIntegrallyClosed Γ(Y, U)] :
     IsIso ((Y.fromSpecStalk (genericPoint Y)).fromNormalization ∣_ U) := by

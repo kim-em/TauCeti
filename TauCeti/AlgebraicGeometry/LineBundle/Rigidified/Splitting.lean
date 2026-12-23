@@ -8,18 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Automorphisms
 public import TauCeti.AlgebraicGeometry.LineBundle.Rigidified.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Splitting the Picard group along a section
 
-A section `s : T ⟶ Y` of `p : Y ⟶ T` decomposes a line-bundle class on `Y` into its
-restriction to `T` and a class rigidified along `s`. The rigidified factor is obtained
-by tensoring with the inverse of the pullback of the restriction. The splitting
-commutes with pullback in compatible squares, in particular with change of test scheme
-for the relative Picard functor.
+A section $`s : T \longrightarrow Y` of $`p : Y \longrightarrow T` decomposes a line-bundle class on
+$`Y` into its restriction to $`T` and a class rigidified along $`s`. The rigidified factor is
+obtained by tensoring with the inverse of the pullback of the restriction. The splitting commutes
+with pullback in compatible squares, in particular with change of test scheme for the relative
+Picard functor.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 * The Stacks Project, Tag 0B9N.
 -/
@@ -37,8 +39,8 @@ noncomputable section
 variable {T Y T' Y' : Scheme.{u}} {s : T ⟶ Y} {p : Y ⟶ T}
   {s' : T' ⟶ Y'} {p' : Y' ⟶ T'} {g : T' ⟶ T} {h : Y' ⟶ Y}
 
-/-- Normalize `L` along a section `s` of `p` by tensoring with `p^*(s^*L)^∨`. The
-rigidification is evaluation after identifying `s^*p^*(s^*L)^∨` with `(s^*L)^∨`. -/
+/-- Normalize {lean}`L` along a section {lean}`s` of {lean}`p` by tensoring with $`p^*(s^*L)^\vee`.
+The rigidification is evaluation after identifying $`s^*p^*(s^*L)^\vee` with $`(s^*L)^\vee`. -/
 def RigidifiedLineBundle.normalize (hs : s ≫ p = 𝟙 T) (L : InvertibleSheaf Y) :
     RigidifiedLineBundle s :=
   let K := (InvertibleSheaf.pullback s).obj L
@@ -102,8 +104,8 @@ private theorem splitInvHom_bijective (hs : s ≫ p = 𝟙 T) :
     refine ⟨(a, b), ?_⟩
     rw [splitInvHom_apply, hb, mul_comm, div_mul_cancel]
 
-/-- A section of `p` splits the Picard group of its source as the product of the Picard group of
-the base and the group of classes rigidified along the section. -/
+/-- A section of {lean}`p` splits the Picard group of its source as the product of the Picard group
+of the base and the group of classes rigidified along the section. -/
 def lineBundleClassMulEquivProd (hs : s ≫ p = 𝟙 T) :
     LineBundleClass Y ≃* LineBundleClass T × RigidifiedLineBundleClass s :=
   (MulEquiv.ofBijective (splitInvHom s p) (splitInvHom_bijective hs)).symm

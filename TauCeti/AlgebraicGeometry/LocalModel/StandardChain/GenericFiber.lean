@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Comparison.PointsFunctor
 public import TauCeti.AlgebraicGeometry.LocalModel.StandardChain.Basic
 import TauCeti.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # The generic diagonal of a standard lattice chain
 
@@ -28,7 +30,7 @@ only because it is a unit. Quotient ranks are used throughout.
 
 ## References
 
-* U. Görtz, *On the flatness of models of certain Shimura varieties of PEL-type*, §4.1.
+* U. Görtz, _On the flatness of models of certain Shimura varieties of PEL-type_, §4.1.
 -/
 
 public section
@@ -43,9 +45,9 @@ namespace TauCeti.AlgebraicGeometry
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
   {h r : ℕ} (π : R) (a : Fin (r + 1) → Fin h)
 
-/-- The common generic coordinates of a lattice in the standard chain: the lattice basis
-vector with index `k` is sent to `π e_k` for `k < a i`, and to `e_k` otherwise. The unit `u`
-is the image of the period parameter in the coefficient algebra. -/
+/-- The common generic coordinates of a lattice in the standard chain: the lattice basis vector with
+index $`k` is sent to $`\pi e_k` for $`k < a(i)`, and to $`e_k` otherwise. The unit {lean}`u` is the
+image of the period parameter in the coefficient algebra. -/
 noncomputable def standardChainCoordinates (u : Aˣ) (i : Fin (r + 1)) :
     A ⊗[R] (Fin h → R) ≃ₗ[A] (Fin h → A) :=
   (TensorProduct.piScalarRight R A A (Fin h)).trans

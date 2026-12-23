@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Sections of pushed-forward commutative algebras
 
@@ -16,8 +18,11 @@ commutative algebras. On each open, its sections are the sections of the origina
 the inverse image, with the same ring operations and compatible restrictions. The tensor-unit
 algebra has the structure presheaf as its presheaf of sections.
 
-The comparisons use Mathlib's `Functor.mapCommMon`, `CommMon.trivial`, `RingEquiv.ofBijective`
-and `NatIso.ofComponents`, together with the canonical lax monoidal pushforward of module sheaves.
+The comparisons use Mathlib's
+{name (full := CategoryTheory.Functor.mapCommMon)}`Functor.mapCommMon`,
+{name (full := CategoryTheory.CommMon.trivial)}`CommMon.trivial`, {name}`RingEquiv.ofBijective` and
+{name (full := CategoryTheory.NatIso.ofComponents)}`NatIso.ofComponents`, together with the
+canonical lax monoidal pushforward of module sheaves.
 -/
 
 public section
@@ -141,8 +146,9 @@ lemma structureAlgebraSectionsRingEquiv_symm_apply
     (X.structureAlgebraSectionsRingEquiv U).symm x = x :=
   X.structureAlgebraSections_algebraMap U x
 
-/-- The multiplication `𝒪_X ⊗ 𝒪_X ⟶ 𝒪_X` of the tensor-unit algebra multiplies regular functions:
-on sections over `U`, it sends the image of `a ⊗ b` in the sections of `𝒪_X ⊗ 𝒪_X` to `a * b`. -/
+/-- The multiplication $`\mathcal{O}_X \otimes \mathcal{O}_X \longrightarrow \mathcal{O}_X` of the
+tensor-unit algebra multiplies regular functions: on sections over {lean}`U`, it sends the image of
+$`a \otimes b` in the sections of $`\mathcal{O}_X \otimes \mathcal{O}_X` to $`a \cdot b`. -/
 lemma leftUnitor_hom_app_μ_tmul (U : X.Opens) (a b : Γ(X, U)) :
     (λ_ (𝟙_ X.Modules)).hom.app U
       (Functor.LaxMonoidal.μ (Scheme.Modules.sectionsFunctor U) (𝟙_ X.Modules) (𝟙_ X.Modules)
@@ -153,9 +159,9 @@ lemma leftUnitor_hom_app_μ_tmul (U : X.Opens) (a b : Γ(X, U)) :
     Scheme.structureAlgebraSectionsRingEquiv_symm_apply] at h
   exact (CommMon.sections_mul_def (CommMon.trivial X.Modules) U a b).symm.trans h.symm
 
-/-- A multiplication `M ⊗ N ⟶ P` compatible with maps of `M`, `N` and `P` to the structure sheaf
-sends the image of `s ⊗ t` in the sections of `M ⊗ N` to the product of the underlying regular
-functions of `s` and `t`. -/
+/-- A multiplication $`M \otimes N \longrightarrow P` compatible with maps of {lean}`M`, {lean}`N`
+and {lean}`P` to the structure sheaf sends the image of $`s \otimes t` in the sections of
+$`M \otimes N` to the product of the underlying regular functions of {lean}`s` and {lean}`t`. -/
 lemma app_μ_tmul_eq_mul_of_comp_eq {M N P : X.Modules} {μ : M ⊗ N ⟶ P}
     {f : M ⟶ 𝟙_ X.Modules} {g : N ⟶ 𝟙_ X.Modules} {k : P ⟶ 𝟙_ X.Modules}
     (h : μ ≫ k = (f ⊗ₘ g) ≫ (λ_ (𝟙_ X.Modules)).hom) (U : X.Opens)

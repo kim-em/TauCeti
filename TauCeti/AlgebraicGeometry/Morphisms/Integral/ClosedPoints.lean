@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed points under integral morphisms
 
-If every point of a scheme `Y` is closed, the same holds for any scheme integral over `Y`
-(`AlgebraicGeometry.Scheme.Hom.t1Space_of_isIntegralHom`). On each affine open of `Y`,
+If every point of a scheme $`Y` is closed, the same holds for any scheme integral over $`Y`
+({forward}`AlgebraicGeometry.Scheme.Hom.t1Space_of_isIntegralHom`). On each affine open of $`Y`,
 this follows because a prime lying over a maximal ideal in an integral extension is maximal.
 -/
 

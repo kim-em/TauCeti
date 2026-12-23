@@ -12,27 +12,33 @@ public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.AffineChart
 import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
 import TauCeti.AlgebraicGeometry.IdealSheaf.Tilde
 import TauCeti.RingTheory.Ideal.Cotangent.ExtendScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conormal sheaf of a closed immersion on its affine charts
 
-Let `j : X ⟶ Z` be a closed immersion with ideal sheaf `I`, and `U` an affine open of `Z`. On the
-affine chart `Spec (Γ(Z, U) ⧸ I(U))` of `X` (`Scheme.Hom.affineChart`), the pullback `j^* I` of
-`I` is the sheaf associated with the conormal module `I(U) ⧸ I(U)²`
-(`Scheme.Hom.pullbackConormalAffineChartIsoTilde`). In particular it is free when `I(U) ⧸ I(U)²`
-is (`Scheme.Hom.nonempty_pullback_conormal_affineChart_iso_free`). More generally, for any ideal
-sheaf `K` on `Z`, the pullback of `j^* K` to the chart is the sheaf associated with the extension of
-scalars of `K(U)` along `Γ(Z, U) → Γ(Z, U) ⧸ I(U)`
-(`Scheme.Hom.pullbackIdealSheafAffineChartIsoTilde`).
+Let $`j : X \longrightarrow Z` be a closed immersion with ideal sheaf $`I`, and $`U` an affine open
+of $`Z`. On the affine chart $`\operatorname{Spec} (\Gamma(Z, U) / I(U))` of $`X`
+({name (full := AlgebraicGeometry.Scheme.Hom.affineChart)}`Scheme.Hom.affineChart`), the pullback
+$`j^* I` of $`I` is the sheaf associated with the conormal module $`I(U) / I(U)^2`
+({forward (full := AlgebraicGeometry.Scheme.Hom.pullbackConormalAffineChartIsoTilde)}`Scheme.Hom.pullbackConormalAffineChartIsoTilde`).
+In particular it is free when $`I(U) / I(U)^2` is
+({forward (full := AlgebraicGeometry.Scheme.Hom.nonempty_pullback_conormal_affineChart_iso_free)}`Scheme.Hom.nonempty_pullback_conormal_affineChart_iso_free`).
+More generally, for any ideal sheaf $`K` on $`Z`, the pullback of $`j^* K` to the chart is the sheaf
+associated with the extension of scalars of $`K(U)` along $`\Gamma(Z, U) \to \Gamma(Z, U) / I(U)`
+({forward (full := AlgebraicGeometry.Scheme.Hom.pullbackIdealSheafAffineChartIsoTilde)}`Scheme.Hom.pullbackIdealSheafAffineChartIsoTilde`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.pullbackIdealSheafAffineChartIsoTilde j U K`: the pullback of
-  `j^* K` to the affine chart over `U` is `((Γ(Z, U) ⧸ I(U)) ⊗ K(U))~`.
-* `AlgebraicGeometry.Scheme.Hom.pullbackConormalAffineChartIsoTilde j U`: the pullback of `j^* I`
-  to the affine chart over `U` is `(I(U) ⧸ I(U)²)~`.
-* `AlgebraicGeometry.Scheme.Hom.nonempty_pullback_conormal_affineChart_iso_free`: if
-  `I(U) ⧸ I(U)²` is free, so is the pullback of `j^* I` to the affine chart over `U`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pullbackIdealSheafAffineChartIsoTilde` applied to $`j`,
+  $`U` and $`K`: the pullback of $`j^* K` to the affine chart over $`U` is
+  $`\widetilde{(\Gamma(Z, U) / I(U)) \otimes K(U)}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pullbackConormalAffineChartIsoTilde` applied to $`j` and
+  $`U`: the pullback of $`j^* I` to the affine chart over $`U` is $`\widetilde{I(U) / I(U)^2}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.nonempty_pullback_conormal_affineChart_iso_free`: if
+  $`I(U) / I(U)^2` is free, so is the pullback of $`j^* I` to the affine chart over $`U`.
 -/
 
 public section
@@ -47,9 +53,10 @@ open TauCeti.AlgebraicGeometry
 
 variable {X Z : Scheme.{u}} (j : X ⟶ Z) [IsClosedImmersion j] (U : Z.affineOpens)
 
-/-- For a closed immersion `j : X ⟶ Z`, an affine open `U` of `Z` and an ideal sheaf `K` on `Z`,
-the pullback of `j^* K` to the affine chart `Spec (Γ(Z, U) ⧸ (ker j)(U))` of `X` is the sheaf
-associated with the extension of scalars of the `Γ(Z, U)`-module `K(U)` along the quotient map. -/
+/-- For a closed immersion $`j : X \longrightarrow Z`, an affine open {lean}`U` of {lean}`Z` and an
+ideal sheaf {lean}`K` on {lean}`Z`, the pullback of $`j^* K` to the affine chart
+$`\operatorname{Spec} (\Gamma(Z, U) / (\ker j)(U))` of {lean}`X` is the sheaf associated with the
+extension of scalars of the $`\Gamma(Z, U)`-module $`K(U)` along the quotient map. -/
 noncomputable def pullbackIdealSheafAffineChartIsoTilde (K : Z.IdealSheafData) :
     (Scheme.Modules.pullback (j.affineChart U)).obj ((Scheme.Modules.pullback j).obj K.sheaf) ≅
       tilde ((ModuleCat.extendScalars (Ideal.Quotient.mk (j.ker.ideal U))).obj
@@ -67,20 +74,22 @@ noncomputable def pullbackIdealSheafAffineChartIsoTilde (K : Z.IdealSheafData) :
       IdealSheafData.ofIdealTopSheafIsoTilde (K.ideal U)) ≪≫
     (tildeFunctorCompPullbackIso _).app (ModuleCat.of _ _)
 
-/-- For a closed immersion `j : X ⟶ Z` with ideal sheaf `I` and an affine open `U` of `Z`, the
-pullback of `j^* I` to the affine chart `Spec (Γ(Z, U) ⧸ I(U))` of `X` is the sheaf associated with
-the conormal module `I(U) ⧸ I(U)²`: by `pullbackIdealSheafAffineChartIsoTilde` it is the sheaf of
-the extension of scalars `(Γ(Z, U) ⧸ I(U)) ⊗ I(U)`, which is `I(U) ⧸ I(U)²`
-(`Ideal.extendScalarsMkEquivCotangent`). -/
+/-- For a closed immersion $`j : X \longrightarrow Z` with ideal sheaf $`I` and an affine open
+{lean}`U` of {lean}`Z`, the pullback of $`j^* I` to the affine chart
+$`\operatorname{Spec} (\Gamma(Z, U) / I(U))` of {lean}`X` is the sheaf associated with the conormal
+module $`I(U) / I(U)^2`: by {name}`pullbackIdealSheafAffineChartIsoTilde` it is the sheaf of the
+extension of scalars $`(\Gamma(Z, U) / I(U)) \otimes I(U)`, which is $`I(U) / I(U)^2`
+({name}`Ideal.extendScalarsMkEquivCotangent`). -/
 noncomputable def pullbackConormalAffineChartIsoTilde :
     (Scheme.Modules.pullback (j.affineChart U)).obj ((Scheme.Modules.pullback j).obj j.ker.sheaf) ≅
       tilde (ModuleCat.of _ (Ideal.Cotangent (j.ker.ideal U))) :=
   j.pullbackIdealSheafAffineChartIsoTilde U j.ker ≪≫
     (tilde.functor _).mapIso (Ideal.extendScalarsMkEquivCotangent (j.ker.ideal U)).toModuleIso
 
-/-- For a closed immersion `j : X ⟶ Z` with ideal sheaf `I`, and an affine open `U` of `Z` on
-which the conormal module `I(U) ⧸ I(U)²` is free over `Γ(Z, U) ⧸ I(U)`, the pullback of
-`j^* I` to the affine chart `Spec (Γ(Z, U) ⧸ I(U))` of `X` is free on the same index type. -/
+/-- For a closed immersion $`j : X \longrightarrow Z` with ideal sheaf $`I`, and an affine open
+{lean}`U` of {lean}`Z` on which the conormal module $`I(U) / I(U)^2` is free over
+$`\Gamma(Z, U) / I(U)`, the pullback of $`j^* I` to the affine chart
+$`\operatorname{Spec} (\Gamma(Z, U) / I(U))` of {lean}`X` is free on the same index type. -/
 theorem nonempty_pullback_conormal_affineChart_iso_free {ι : Type u}
     (b : Module.Basis ι (Γ(Z, U) ⧸ j.ker.ideal U) (Ideal.Cotangent (j.ker.ideal U))) :
     Nonempty ((Scheme.Modules.pullback (j.affineChart U)).obj

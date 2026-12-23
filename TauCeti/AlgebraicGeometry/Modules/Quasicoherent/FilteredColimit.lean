@@ -10,6 +10,8 @@ public import Mathlib.Order.Shrink
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GeneratingSections
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Subobject
 
+set_option doc.verso true
+
 /-!
 # Quasi-coherent sheaves as filtered colimits of finite-type subsheaves
 
@@ -18,13 +20,14 @@ quasi-coherent module form a small filtered diagram whose colimit is the module 
 To see that it exhausts the module, a section on an affine open first lies in a finite-type
 submodule there, and this submodule extends to one on the scheme.
 
-Smallness of ambient subobjects uses Mathlib's `IsGrothendieckAbelian.wellPowered` and
-`small_subobject`.
+Smallness of ambient subobjects uses Mathlib's
+{name (full := CategoryTheory.IsGrothendieckAbelian.wellPowered)}`IsGrothendieckAbelian.wellPowered`
+and {name (full := CategoryTheory.small_subobject)}`small_subobject`.
 
 ## References
 
 * [Stacks Project, Lemma 01PG](https://stacks.math.columbia.edu/tag/01PG)
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.15.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.15.
 -/
 
 public section
@@ -68,7 +71,7 @@ instance instIsDirectedOrderFiniteTypeSubobject [M.IsQuasicoherent] :
     exact ⟨finiteTypeSubobjectMk M i,
       Subobject.le_mk_of_comm a ha, Subobject.le_mk_of_comm b hb⟩
 
-/-- The small index type of finite-type quasi-coherent subobjects of `M`. -/
+/-- The small index type of finite-type quasi-coherent subobjects of {lean}`M`. -/
 abbrev FiniteTypeSubobjectIndex := Shrink.{u} (FiniteTypeSubobject M)
 
 instance [M.IsQuasicoherent] : IsFiltered (FiniteTypeSubobjectIndex M) :=
@@ -80,7 +83,7 @@ private def finiteTypeSubobjectMonoDiagram : FiniteTypeSubobjectIndex M ⥤ Mono
       (S : X.Modules).IsQuasicoherent ∧ (S : X.Modules).IsFiniteType)).functor ⋙
     Subobject.representative
 
-/-- The filtered diagram of finite-type quasi-coherent subobjects of `M`. -/
+/-- The filtered diagram of finite-type quasi-coherent subobjects of {lean}`M`. -/
 def finiteTypeSubobjectDiagram : FiniteTypeSubobjectIndex M ⥤ X.Modules :=
   (finiteTypeSubobjectMonoDiagram M ⋙ MonoOver.forget M) ⋙ Over.forget M
 
@@ -113,7 +116,7 @@ private def finiteTypeSubobjectOverCocone :
         simp only [Functor.const_obj_map, Over.comp_left, Over.homMk_left, Over.id_left]
         exact MonoOver.w ((finiteTypeSubobjectMonoDiagram M).map f)) }
 
-/-- The cocone whose legs are the inclusions of the finite-type subobjects into `M`. -/
+/-- The cocone whose legs are the inclusions of the finite-type subobjects into {lean}`M`. -/
 def finiteTypeSubobjectCocone : Cocone (finiteTypeSubobjectDiagram M) :=
   (Over.forget M).mapCocone (finiteTypeSubobjectOverCocone M)
 

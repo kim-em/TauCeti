@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Generic
 
+set_option doc.verso true
+
 /-!
 # Flatness of homogeneous morphisms
 
@@ -23,12 +25,14 @@ This is the translation argument used for orbit morphisms and homogeneous spaces
 The automorphisms need not be supplied as a group action; only the commuting
 squares and transitivity are used.
 
-The proof uses `Scheme.Hom.flat_restrict_iff`, `Scheme.Hom.exists_dense_open_flat`,
+The proof uses
+{name (full := AlgebraicGeometry.Scheme.Hom.flat_restrict_iff)}`Scheme.Hom.flat_restrict_iff`,
+{name (full := AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat)}`Scheme.Hom.exists_dense_open_flat`,
 and Mathlib's invariance of ring-map flatness under isomorphisms.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.65(a), flatness of equivariant
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.65(a), flatness of equivariant
   morphisms; §§7.c–7.f, orbits and homogeneous spaces.
 -/
 

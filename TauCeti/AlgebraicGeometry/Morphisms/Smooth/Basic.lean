@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic instances for smooth morphisms
 
-Instance search does not derive `CategoryTheory.MorphismProperty.RespectsIso` for Mathlib's
-`AlgebraicGeometry.Smooth` from its stability under base change, so it is registered here, as
-`TauCeti.AlgebraicGeometry.etale_respectsIso` is for étale morphisms.
+Instance search does not derive {name}`CategoryTheory.MorphismProperty.RespectsIso` for Mathlib's
+{name}`AlgebraicGeometry.Smooth` from its stability under base change, so it is registered here, as
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic")}`TauCeti.AlgebraicGeometry.etale_respectsIso`
+is for étale morphisms.
 
 ## Main declarations
 
-* `TauCeti.smooth_respectsIso`: being smooth is invariant under isomorphisms
+* {forward}`TauCeti.smooth_respectsIso`: being smooth is invariant under isomorphisms
   of source and target.
 -/
 

@@ -11,33 +11,37 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
 public import Mathlib.RingTheory.Finiteness.Basic
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of quasi-coherent modules
 
-For a point `x` of an affine open `U` of a scheme `X`, the stalk `M_x` of a quasi-coherent
-`𝒪_X`-module `M` is the localization of the sections `Γ(M, U)` at the prime ideal of `Γ(X, U)`
-corresponding to `x`, through the germ map (Hartshorne, Proposition II.5.1(b)). Equivalently, the
-germ map exhibits `M_x` as the base change `𝒪_{X,x} ⊗_{Γ(X, U)} Γ(M, U)`, since the local ring
-`𝒪_{X,x}` is itself that localization of `Γ(X, U)` (Mathlib's
-`AlgebraicGeometry.IsAffineOpen.isLocalization_stalk`).
+For a point $`x` of an affine open $`U` of a scheme $`X`, the stalk $`M_x` of a quasi-coherent
+$`\mathcal{O}_X`-module $`M` is the localization of the sections $`\Gamma(M, U)` at the prime ideal
+of $`\Gamma(X, U)` corresponding to $`x`, through the germ map (Hartshorne, Proposition II.5.1(b)).
+Equivalently, the germ map exhibits $`M_x` as the base change
+$`\mathcal{O}_{X,x} \otimes_{\Gamma(X, U)} \Gamma(M, U)`, since the local ring $`\mathcal{O}_{X,x}`
+is itself that localization of $`\Gamma(X, U)` (Mathlib's
+{name}`AlgebraicGeometry.IsAffineOpen.isLocalization_stalk`).
 
 This is the affine computation of the stalks of a quasi-coherent module, and so of its fibres
-`M_x ⊗ κ(x)` at points.
+$`M_x \otimes \kappa(x)` at points.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isLocalizedModule_germₗ`: for quasi-coherent `M` and affine
-  `U`, the germ map `Γ(M, U) → M_x` (`AlgebraicGeometry.Scheme.Modules.germₗ`) is the
-  localization at the prime ideal of `x`;
-* `AlgebraicGeometry.Scheme.Modules.isBaseChange_germₗ`: equivalently, it is the base change along
-  `Γ(X, U) ⟶ 𝒪_{X,x}`.
-* `AlgebraicGeometry.Scheme.Modules.finite_stalk`: every stalk of a quasi-coherent finite-type
-  `𝒪_X`-module is finite over `𝒪_{X,x}`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_germₗ`: for quasi-coherent $`M` and
+  affine $`U`, the germ map $`\Gamma(M, U) \to M_x` ({name}`AlgebraicGeometry.Scheme.Modules.germₗ`)
+  is the localization at the prime ideal of $`x`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isBaseChange_germₗ`: equivalently, it is the base
+  change along $`\Gamma(X, U) \longrightarrow \mathcal{O}_{X,x}`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finite_stalk`: every stalk of a quasi-coherent
+  finite-type $`\mathcal{O}_X`-module is finite over $`\mathcal{O}_{X,x}`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.1(b) and Lemma II.5.3.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.1(b) and Lemma II.5.3.
 -/
 
 public section
@@ -54,9 +58,10 @@ section Affine
 
 variable {X : Scheme.{u}} (M : X.Modules) {U : X.Opens} (x : U)
 
-/-- **Stalks of quasi-coherent modules are localizations.** For a quasi-coherent `𝒪_X`-module `M`
-and a point `x` of an affine open `U`, the germ map `Γ(M, U) → M_x` is the localization at the
-prime ideal of `Γ(X, U)` corresponding to `x`. -/
+/-- *Stalks of quasi-coherent modules are localizations.* For a quasi-coherent
+$`\mathcal{O}_X`-module {lean}`M` and a point {lean}`x` of an affine open {lean}`U`, the germ map
+$`\Gamma(M, U) \to M_x` is the localization at the prime ideal of $`\Gamma(X, U)` corresponding to
+{lean}`x`. -/
 theorem isLocalizedModule_germₗ [M.IsQuasicoherent] (hU : IsAffineOpen U) :
     IsLocalizedModule (hU.primeIdealOf x).asIdeal.primeCompl (M.germₗ x) where
   map_units s := by
@@ -98,9 +103,9 @@ theorem isLocalizedModule_germₗ [M.IsQuasicoherent] (hU : IsAffineOpen U) :
       (f := M.basicOpenRestrict f) (x₁ := a) (x₂ := b) (by rw [hres iU, hres iU', hab])
     exact ⟨⟨c, hf c.property⟩, hc⟩
 
-/-- **Stalks of quasi-coherent modules by base change.** For a quasi-coherent `𝒪_X`-module `M`
-and a point `x` of an affine open `U`, the germ map `Γ(M, U) → M_x` exhibits `M_x` as the base
-change `𝒪_{X,x} ⊗_{Γ(X, U)} Γ(M, U)`. -/
+/-- *Stalks of quasi-coherent modules by base change.* For a quasi-coherent $`\mathcal{O}_X`-module
+{lean}`M` and a point {lean}`x` of an affine open {lean}`U`, the germ map $`\Gamma(M, U) \to M_x`
+exhibits $`M_x` as the base change $`\mathcal{O}_{X,x} \otimes_{\Gamma(X, U)} \Gamma(M, U)`. -/
 theorem isBaseChange_germₗ [M.IsQuasicoherent] (hU : IsAffineOpen U) :
     IsBaseChange (X.presheaf.stalk x) (M.germₗ x) :=
   have := hU.isLocalization_stalk x
@@ -109,7 +114,8 @@ theorem isBaseChange_germₗ [M.IsQuasicoherent] (hU : IsAffineOpen U) :
 
 end Affine
 
-/-- Every stalk of a quasi-coherent finite-type `𝒪_X`-module is finite over `𝒪_{X,x}`. -/
+/-- Every stalk of a quasi-coherent finite-type $`\mathcal{O}_X`-module is finite over
+$`\mathcal{O}_{X,x}`. -/
 instance finite_stalk {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent] [M.IsFiniteType]
     (x : X) : Module.Finite (X.presheaf.stalk x) (M.presheaf.stalk x) := by
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (x := x) (U := ⊤) trivial

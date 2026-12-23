@@ -10,71 +10,103 @@ public import TauCeti.AlgebraicGeometry.NormalCone.Basic
 public import TauCeti.AlgebraicGeometry.RelativeSpec.BaseChange
 public import TauCeti.AlgebraicGeometry.RelativeSpec.ClosedImmersion
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Mono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal cones under base change
 
-Let `i : X ⟶ Y` be an immersion, let `f : Y' ⟶ Y` be any morphism, and let `i' : X' ⟶ Y'` be
-the base change of `i` along `f`, with projection `g : X' ⟶ X`. We first describe the comparison
-when `i` is a closed immersion, with ideal sheaf `I`; the last paragraph below reduces the general
-case to this one. The ideal sheaf of `i'` is the inverse image `I.comap f`
-(`IdealSheafData.ker_eq_comap_of_isPullback`), so the comparison `f^* (⨁ₙ Iⁿ) ⟶ ⨁ₙ (I.comap f)ⁿ`
-of Rees algebras (`IdealSheafData.reesAlgebraPullbackHom`), pulled back along `i'`, is a morphism
+Let $`i : X \longrightarrow Y` be an immersion, let $`f : Y' \longrightarrow Y` be any morphism, and
+let $`i' : X' \longrightarrow Y'` be the base change of $`i` along $`f`, with projection
+$`g : X' \longrightarrow X`. We first describe the comparison when $`i` is a closed immersion, with
+ideal sheaf $`I`; the last paragraph below reduces the general case to this one. The ideal sheaf of
+$`i'` is the inverse image {name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap)}`comap` of
+$`I` along $`f`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.ker_eq_comap_of_isPullback)}`IdealSheafData.ker_eq_comap_of_isPullback`),
+so the comparison
+$`f^* \left(\bigoplus_n I^n\right) \longrightarrow \bigoplus_n \operatorname{comap}(I, f)^n` of Rees
+algebras
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.reesAlgebraPullbackHom)}`IdealSheafData.reesAlgebraPullbackHom`),
+pulled back along $`i'`, is a morphism
 
-`g^* (⨁ₙ Iⁿ/Iⁿ⁺¹) ⟶ ⨁ₙ I'ⁿ/I'ⁿ⁺¹`
+$`g^* \left(\bigoplus_n I^n/I^{n+1}\right) \longrightarrow \bigoplus_n I'^n/I'^{n+1}`
 
-from the pullback of the normal cone algebra of `i` to the normal cone algebra of `i'`, using
-`g^* i^* ≅ (g ≫ i)^* = (i' ≫ f)^* ≅ i'^* f^*`. It is an epimorphism in every degree, since the Rees
-comparison is. Taking relative spectra and using that relative spectra commute with base change
-(`isPullback_relativeSpecPullbackFst`) gives the closed immersion of normal cones
+from the pullback of the normal cone algebra of $`i` to the normal cone algebra of $`i'`, using
+$`g^* i^* \cong (g \gg i)^* = (i' \gg f)^* \cong i'^* f^*`. It is an epimorphism in every degree,
+since the Rees comparison is. Taking relative spectra and using that relative spectra commute with
+base change
+({name (full := TauCeti.AlgebraicGeometry.isPullback_relativeSpecPullbackFst)}`isPullback_relativeSpecPullbackFst`)
+gives the closed immersion of normal cones
 
-`C_{X'} Y' ⟶ X' ×_X C_X Y`
+$`C_{X'} Y' \longrightarrow X' \times_X C_X Y`
 
-over `X'` (Fulton, *Intersection Theory*, §6.1). For a regular immersion, `C_X Y` is the normal
+over $`X'` (Fulton, _Intersection Theory_, §6.1). For a regular immersion, $`C_X Y` is the normal
 bundle and this is the embedding of the normal cone into the pulled-back normal bundle used by
 refined Gysin maps.
 
-For flat `f`, pullback of modules along `f` preserves the inclusions `Iⁿ ⟶ 𝒪_Y`, so the Rees
-comparison is an isomorphism (`IdealSheafData.isIso_reesAlgebraPullbackHom`), and so are the
-comparison of normal cone algebras and `C_{X'} Y' ⟶ X' ×_X C_X Y`
-(`isIso_normalConeToPullback`): normal cones commute with flat base change.
+For flat $`f`, pullback of modules along $`f` preserves the inclusions
+$`I^n \longrightarrow \mathcal{O}_Y`, so the Rees comparison is an isomorphism
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.isIso_reesAlgebraPullbackHom)}`IdealSheafData.isIso_reesAlgebraPullbackHom`),
+and so are the comparison of normal cone algebras and $`C_{X'} Y' \longrightarrow X' \times_X C_X Y`
+({forward (full := AlgebraicGeometry.Scheme.Hom.isIso_normalConeToPullback)}`isIso_normalConeToPullback`):
+normal cones commute with flat base change.
 
-Normal cones in Tau Ceti are defined for immersions through the closed immersion `i.liftCoborder`
-into the open `U = i.coborderRange`, the largest open in which `X` is closed, and the comparison
-holds for every immersion `i`, with `I` the ideal sheaf of `i.liftCoborder` in `U`. The base
-change `i'` is closed in the open `f⁻¹(U)` (`liftPreimageCoborder`, the base change of
-`i.liftCoborder` along `f ∣_ U`, in `TauCeti.AlgebraicGeometry.Morphisms.Immersion`), which may be
-smaller than `i'.coborderRange` (`preimage_coborderRange_le`). The comparison along `f ∣_ U` lands
-in the algebra of `X'` computed in `f⁻¹(U)`, which is that computed in `i'.coborderRange`:
-comparison along the open immersion `f⁻¹(U) ⟶ i'.coborderRange` is an isomorphism, as open
-immersions are flat (`isPullback_liftPreimageCoborder_homOfLE`). For a closed immersion, `U` is all
-of `Y` (`coborderRange_eq_top`).
+Normal cones in Tau Ceti are defined for immersions through the closed immersion
+{name (full := AlgebraicGeometry.Scheme.Hom.liftCoborder)}`liftCoborder` of $`i` into the open $`U`
+= {name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`coborderRange` of $`i`, the largest
+open in which $`X` is closed, and the comparison holds for every immersion $`i`, with $`I` the ideal
+sheaf of {name (full := AlgebraicGeometry.Scheme.Hom.liftCoborder)}`liftCoborder` of $`i` in $`U`.
+The base change $`i'` is closed in the open $`f^{-1}(U)`
+({name (full := AlgebraicGeometry.Scheme.Hom.liftPreimageCoborder)}`liftPreimageCoborder`, the base
+change of {name (full := AlgebraicGeometry.Scheme.Hom.liftCoborder)}`liftCoborder` of $`i` along
+{forward_lean}`f ∣_ U`, in
+{module}`TauCeti.AlgebraicGeometry.Morphisms.Immersion`), which may be smaller than
+{name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`coborderRange` of $`i'`
+({name (full := AlgebraicGeometry.Scheme.Hom.preimage_coborderRange_le)}`preimage_coborderRange_le`).
+The comparison along {forward_lean}`f ∣_ U` lands in the algebra of $`X'` computed in $`f^{-1}(U)`,
+which is that computed in {name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`coborderRange`
+of $`i'`: comparison along the open immersion $`f^{-1}(U)` into the
+{name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`coborderRange` of $`i'` is an
+isomorphism, as open immersions are flat
+({name (full := AlgebraicGeometry.Scheme.Hom.isPullback_liftPreimageCoborder_homOfLE)}`isPullback_liftPreimageCoborder_homOfLE`).
+For a closed immersion, $`U` is all of $`Y`
+({name (full := AlgebraicGeometry.Scheme.Hom.coborderRange_eq_top)}`coborderRange_eq_top`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.reesAlgebraPullbackHomOfIsPullback h`: for a pullback square `h` of
-  a closed immersion `j : X ⟶ U` along `fU : U' ⟶ U`, with base change `j' : X' ⟶ U'` and
-  projection `g : X' ⟶ X`, the morphism of graded quasi-coherent algebras
-  `g^* j^* (⨁ₙ (ker j)ⁿ) ⟶ j'^* (⨁ₙ (ker j')ⁿ)`, an epimorphism in every degree
-  (`epi_reesAlgebraPullbackHomOfIsPullback_hom_hom_hom`).
-* `AlgebraicGeometry.Scheme.Hom.normalConeAlgebraPullbackHom h`: for a pullback square `h` of an
-  immersion `i` along `f`, the comparison `g^* (⨁ₙ Iⁿ/Iⁿ⁺¹) ⟶ ⨁ₙ I'ⁿ/I'ⁿ⁺¹` of normal cone
-  algebras, an epimorphism in every degree
-  (`epi_normalConeAlgebraPullbackHom_hom_hom_hom`) and an isomorphism when `f` is flat
-  (`isIso_normalConeAlgebraPullbackHom`).
-* `AlgebraicGeometry.Scheme.Hom.conormalPullbackHom i h`: the comparison of conormal sheaves in
-  degree one. It is an epimorphism and is an isomorphism for flat base change.
-* `AlgebraicGeometry.Scheme.Hom.normalConeToPullback h`: the morphism of normal cones
-  `C_{X'} Y' ⟶ X' ×_X C_X Y`, over `X'` (`normalConeToPullback_snd`), with
-  `isClosedImmersion_normalConeToPullback`: it is a closed immersion.
-* `AlgebraicGeometry.Scheme.Hom.isIso_normalConeToPullback`: for flat `f` it is an isomorphism,
-  so normal cones commute with flat base change.
-* `AlgebraicGeometry.Scheme.Hom.normalConeIsoOfIsOpenImmersion`: for an immersion `j : X ⟶ V` and
-  an open immersion `o : V ⟶ Y`, the normal cones of `j` and `j ≫ o` agree, over `X`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.reesAlgebraPullbackHomOfIsPullback` applied to $`h`: for a
+  pullback square $`h` of a closed immersion $`j : X \longrightarrow U` along
+  $`fU : U' \longrightarrow U`, with base change $`j' : X' \longrightarrow U'` and projection
+  $`g : X' \longrightarrow X`, the morphism of graded quasi-coherent algebras
+  $`g^* j^* \left(\bigoplus_n (\ker j)^n\right) \longrightarrow j'^* \left(\bigoplus_n (\ker j')^n\right)`,
+  an epimorphism in every degree
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.epi_reesAlgebraPullbackHomOfIsPullback_hom_hom_hom)}`epi_reesAlgebraPullbackHomOfIsPullback_hom_hom_hom`).
+* {forward}`AlgebraicGeometry.Scheme.Hom.normalConeAlgebraPullbackHom` applied to $`h`: for a
+  pullback square $`h` of an immersion $`i` along $`f`, the comparison
+  $`g^* \left(\bigoplus_n I^n/I^{n+1}\right) \longrightarrow \bigoplus_n I'^n/I'^{n+1}` of normal
+  cone algebras, an epimorphism in every degree
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.epi_normalConeAlgebraPullbackHom_hom_hom_hom)}`epi_normalConeAlgebraPullbackHom_hom_hom_hom`)
+  and an isomorphism when $`f` is flat
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.isIso_normalConeAlgebraPullbackHom)}`isIso_normalConeAlgebraPullbackHom`).
+* {forward}`AlgebraicGeometry.Scheme.Hom.conormalPullbackHom` applied to $`i` and $`h`: the
+  comparison of conormal sheaves in degree one. It is an epimorphism and is an isomorphism for flat
+  base change.
+* {forward}`AlgebraicGeometry.Scheme.Hom.normalConeToPullback` applied to $`h`: the morphism of
+  normal cones $`C_{X'} Y' \longrightarrow X' \times_X C_X Y`, over $`X'`
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.normalConeToPullback_snd)}`normalConeToPullback_snd`),
+  with
+  {forward (full := AlgebraicGeometry.Scheme.Hom.isClosedImmersion_normalConeToPullback)}`isClosedImmersion_normalConeToPullback`:
+  it is a closed immersion.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_normalConeToPullback`: for flat $`f` it is an
+  isomorphism, so normal cones commute with flat base change.
+* {forward}`AlgebraicGeometry.Scheme.Hom.normalConeIsoOfIsOpenImmersion`: for an immersion
+  $`j : X \longrightarrow V` and an open immersion $`o : V \longrightarrow Y`, the normal cones of
+  $`j` and $`j \gg o` agree, over $`X`.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed., §6.1.
+* W. Fulton, _Intersection Theory_, 2nd ed., §6.1.
 * [The Stacks Project, Lemma 29.32.4](https://stacks.math.columbia.edu/tag/0473).
 -/
 
@@ -95,12 +127,15 @@ section Rees
 variable {X X' U U' : Scheme.{u}} {j : X ⟶ U} {j' : X' ⟶ U'} {g : X' ⟶ X} {fU : U' ⟶ U}
   [IsClosedImmersion j]
 
-/-- For a pullback square `h` exhibiting `j' : X' ⟶ U'` as the base change of a closed immersion
-`j : X ⟶ U` along `fU : U' ⟶ U`, with projection `g : X' ⟶ X`, the morphism of graded
-quasi-coherent algebras `g^* j^* (⨁ₙ (ker j)ⁿ) ⟶ j'^* (⨁ₙ (ker j')ⁿ)`: the composite
-`g^* j^* ≅ (g ≫ j)^* = (j' ≫ fU)^* ≅ j'^* fU^*` followed by the pullback along `j'` of the Rees
-algebra comparison `fU^* (⨁ₙ (ker j)ⁿ) ⟶ ⨁ₙ ((ker j).comap fU)ⁿ`, and the identification
-`(ker j).comap fU = ker j'` (`IdealSheafData.ker_eq_comap_of_isPullback`). -/
+/-- For a pullback square {lean}`h` exhibiting $`j' : X' \longrightarrow U'` as the base change of a
+closed immersion $`j : X \longrightarrow U` along {lean}`fU : U' ⟶ U`, with projection
+$`g : X' \longrightarrow X`, the morphism of graded quasi-coherent algebras
+$`g^* j^* \left(\bigoplus_n (\ker j)^n\right) \longrightarrow j'^* \left(\bigoplus_n (\ker j')^n\right)`:
+the composite $`g^* j^* \cong (g \gg j)^* = (j' \gg fU)^* \cong j'^* fU^*` followed by the pullback
+along {lean}`j'` of the Rees algebra comparison
+$`fU^* \left(\bigoplus_n (\ker j)^n\right) \longrightarrow \bigoplus_n \operatorname{comap}(\ker j, fU)^n`,
+and the identification {lean}`(ker j).comap fU = ker j'`
+({name}`IdealSheafData.ker_eq_comap_of_isPullback`). -/
 def reesAlgebraPullbackHomOfIsPullback (h : IsPullback j' g fU j) :
     (GradedQuasicoherentAlgebra.pullback g).obj
         ((GradedQuasicoherentAlgebra.pullback j).obj j.ker.reesAlgebra) ⟶
@@ -110,8 +145,9 @@ def reesAlgebraPullbackHomOfIsPullback (h : IsPullback j' g fU j) :
       (GradedQuasicoherentAlgebra.pullback j').map (j.ker.reesAlgebraPullbackHom fU) ≫
         eqToHom (by rw [IdealSheafData.ker_eq_comap_of_isPullback j h])
 
-/-- The comparison `reesAlgebraPullbackHomOfIsPullback h` is the pullback along `j'` of the Rees
-algebra comparison, between the identifications of the pullbacks and of the ideal sheaves. -/
+/-- The comparison {lean}`reesAlgebraPullbackHomOfIsPullback h` is the pullback along {lean}`j'` of
+the Rees algebra comparison, between the identifications of the pullbacks and of the ideal sheaves.
+-/
 theorem reesAlgebraPullbackHomOfIsPullback_def (h : IsPullback j' g fU j) :
     reesAlgebraPullbackHomOfIsPullback h =
       (GradedQuasicoherentAlgebra.pullbackComp g j).hom.app _ ≫ eqToHom (by rw [h.w]) ≫
@@ -120,8 +156,8 @@ theorem reesAlgebraPullbackHomOfIsPullback_def (h : IsPullback j' g fU j) :
             eqToHom (by rw [IdealSheafData.ker_eq_comap_of_isPullback j h]) :=
   (rfl)
 
-/-- The comparison `reesAlgebraPullbackHomOfIsPullback h` is an epimorphism in every degree: the
-Rees algebra comparison is, pullback of modules preserves epimorphisms, and the other factors
+/-- The comparison {lean}`reesAlgebraPullbackHomOfIsPullback h` is an epimorphism in every degree:
+the Rees algebra comparison is, pullback of modules preserves epimorphisms, and the other factors
 are isomorphisms. -/
 instance epi_reesAlgebraPullbackHomOfIsPullback_hom_hom_hom (h : IsPullback j' g fU j) (n : ℕ) :
     Epi ((reesAlgebraPullbackHomOfIsPullback h).hom.hom.hom n) := by
@@ -140,9 +176,9 @@ instance epi_reesAlgebraPullbackHomOfIsPullback_hom_hom_hom (h : IsPullback j' g
     GradedObject.categoryOfGradedObjects_comp]
   infer_instance
 
-/-- For a flat `fU`, the comparison `reesAlgebraPullbackHomOfIsPullback h` is an isomorphism: the
-Rees algebra comparison is (`IdealSheafData.isIso_reesAlgebraPullbackHom`), and the other factors
-are isomorphisms. -/
+/-- For a flat {lean}`fU`, the comparison {lean}`reesAlgebraPullbackHomOfIsPullback h` is an
+isomorphism: the Rees algebra comparison is ({name}`IdealSheafData.isIso_reesAlgebraPullbackHom`),
+and the other factors are isomorphisms. -/
 instance isIso_reesAlgebraPullbackHomOfIsPullback (h : IsPullback j' g fU j) [Flat fU] :
     IsIso (reesAlgebraPullbackHomOfIsPullback h) := by
   rw [reesAlgebraPullbackHomOfIsPullback_def]
@@ -157,14 +193,19 @@ variable {X Y X' Y' : Scheme.{u}} {i : X ⟶ Y} {i' : X' ⟶ Y'} {g : X' ⟶ X} 
 
 variable [IsImmersion i']
 
-/-- **Normal cone algebras under base change.** For a pullback square `h` exhibiting the immersion
-`i' : X' ⟶ Y'` as the base change of the immersion `i : X ⟶ Y` along `f : Y' ⟶ Y`, with
-projection `g : X' ⟶ X`, the morphism `g^* (⨁ₙ Iⁿ/Iⁿ⁺¹) ⟶ ⨁ₙ I'ⁿ/I'ⁿ⁺¹` from the pullback of the
-normal cone algebra of `i` to that of `i'`. With `U = i.coborderRange`, it is the comparison of
-Rees algebras (`reesAlgebraPullbackHomOfIsPullback`) for the closed immersion `i.liftCoborder`
-along `f ∣_ U : f⁻¹(U) ⟶ U`, followed by the inverse of the comparison along the open immersion
-`f⁻¹(U) ⟶ i'.coborderRange`, an isomorphism since open immersions are flat: the normal cone
-algebra of `i'` may be computed in the smaller open `f⁻¹(U)`. -/
+/-- *Normal cone algebras under base change.* For a pullback square {lean}`h` exhibiting the
+immersion $`i' : X' \longrightarrow Y'` as the base change of the immersion
+$`i : X \longrightarrow Y` along $`f : Y' \longrightarrow Y`, with projection
+$`g : X' \longrightarrow X`, the morphism
+$`g^* \left(\bigoplus_n I^n/I^{n+1}\right) \longrightarrow \bigoplus_n I'^n/I'^{n+1}` from the
+pullback of the normal cone algebra of {lean}`i` to that of {lean}`i'`. With $`U` =
+{name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`coborderRange` of $`i`, it is the
+comparison of Rees algebras ({name}`reesAlgebraPullbackHomOfIsPullback`) for the closed immersion
+{lean}`i.liftCoborder` along $`f|_U : f^{-1}(U) \longrightarrow U`, followed by the inverse of the
+comparison along the open immersion $`f^{-1}(U)` into the
+{name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`coborderRange` of $`i'`, an isomorphism
+since open immersions are flat: the normal cone algebra of {lean}`i'` may be computed in the smaller
+open $`f^{-1}(U)`. -/
 def normalConeAlgebraPullbackHom (h : IsPullback i' g f i) :
     (GradedQuasicoherentAlgebra.pullback g).obj i.normalConeAlgebra ⟶ i'.normalConeAlgebra :=
   eqToHom (by rw [normalConeAlgebra_def]) ≫
@@ -173,8 +214,10 @@ def normalConeAlgebraPullbackHom (h : IsPullback i' g f i) :
         (GradedQuasicoherentAlgebra.pullbackId X').hom.app _ ≫
           eqToHom (by rw [Functor.id_obj, normalConeAlgebra_def])
 
-/-- The comparison of normal cone algebras is the comparison of Rees algebras along `f ∣_ U`,
-followed by the inverse of the comparison along the open immersion `f⁻¹(U) ⟶ i'.coborderRange`. -/
+/-- The comparison of normal cone algebras is the comparison of Rees algebras along
+{forward_lean}`f ∣_ U`, followed by the inverse of the comparison along the open immersion
+$`f^{-1}(U)` into the {name (full := AlgebraicGeometry.Scheme.Hom.coborderRange)}`coborderRange` of
+$`i'`. -/
 theorem normalConeAlgebraPullbackHom_def (h : IsPullback i' g f i) :
     normalConeAlgebraPullbackHom h =
       eqToHom (by rw [normalConeAlgebra_def]) ≫
@@ -212,10 +255,11 @@ def conormalPullbackHom (h : IsPullback i' g f i) :
     eqToHom (congrArg (fun M : QuasicoherentSheaf X' ↦ M.obj) i'.conormal_eq_degreeOne.symm)
 
 variable (i) in
-/-- The comparison of conormal sheaves is the degree-one component of the comparison of normal
-cone algebras `normalConeAlgebraPullbackHom h`, between the identifications of the conormal
-sheaves with the degree-one parts of the normal cone algebras (`conormal_eq_degreeOne`) and the
-identification `g^* (A₁) ≅ (g^* A)₁` (`GradedQuasicoherentAlgebra.pullbackDegreeIso`). -/
+/-- The comparison of conormal sheaves is the degree-one component of the comparison of normal cone
+algebras {lean}`normalConeAlgebraPullbackHom h`, between the identifications of the conormal sheaves
+with the degree-one parts of the normal cone algebras ({name}`conormal_eq_degreeOne`) and the
+identification $`g^* (A_1) \cong (g^* A)_1` ({name}`GradedQuasicoherentAlgebra.pullbackDegreeIso`).
+-/
 theorem conormalPullbackHom_def (h : IsPullback i' g f i) :
     i.conormalPullbackHom h =
       eqToHom (QuasicoherentSheaf.pullback_obj_obj g i.conormal).symm ≫
@@ -247,8 +291,8 @@ instance epi_conormalPullbackHom (h : IsPullback i' g f i) : Epi (i.conormalPull
     (epi_comp' hdegree (@IsIso.epi_of_iso _ _ _ _ e₂.hom e₂.isIso_hom))
 
 /-- The comparison of normal cone algebras on the underlying quasi-coherent algebras
-`g^* (⨁ₙ Iⁿ/Iⁿ⁺¹) ⟶ ⨁ₙ I'ⁿ/I'ⁿ⁺¹`, where the pullback of the direct sum is identified with the
-direct sum of the pullbacks. -/
+$`g^* \left(\bigoplus_n I^n/I^{n+1}\right) \longrightarrow \bigoplus_n I'^n/I'^{n+1}`, where the
+pullback of the direct sum is identified with the direct sum of the pullbacks. -/
 def normalConeQuasicoherentAlgebraPullbackHom (h : IsPullback i' g f i) :
     (QuasicoherentAlgebra.pullback g).obj
         (GradedQuasicoherentAlgebra.toQuasicoherentAlgebra.obj i.normalConeAlgebra) ⟶
@@ -257,7 +301,7 @@ def normalConeQuasicoherentAlgebraPullbackHom (h : IsPullback i' g f i) :
     GradedQuasicoherentAlgebra.toQuasicoherentAlgebra.map (normalConeAlgebraPullbackHom h)
 
 /-- The comparison on the underlying quasi-coherent algebras is the direct sum of the graded
-comparison, preceded by `g^* (⨁ₙ Aₙ) ≅ ⨁ₙ g^* Aₙ`. -/
+comparison, preceded by $`g^* \left(\bigoplus_n A_n\right) \cong \bigoplus_n g^* A_n`. -/
 theorem normalConeQuasicoherentAlgebraPullbackHom_def (h : IsPullback i' g f i) :
     normalConeQuasicoherentAlgebraPullbackHom h =
       (GradedQuasicoherentAlgebra.pullbackToQuasicoherentAlgebraIso g).hom.app
@@ -275,12 +319,14 @@ instance epi_normalConeQuasicoherentAlgebraPullbackHom (h : IsPullback i' g f i)
   simp only [ObjectProperty.FullSubcategory.comp_hom, CommMon.comp_hom]
   infer_instance
 
-/-- **Normal cones under base change.** For a pullback square `h` exhibiting the immersion
-`i' : X' ⟶ Y'` as the base change of the immersion `i : X ⟶ Y` along `f : Y' ⟶ Y`, with
-projection `g : X' ⟶ X`, the morphism `C_{X'} Y' ⟶ X' ×_X C_X Y` of normal cones: the relative
-spectrum of the comparison `g^* (⨁ₙ Iⁿ/Iⁿ⁺¹) ⟶ ⨁ₙ I'ⁿ/I'ⁿ⁺¹`, followed by the identification of
-the relative spectrum of the pullback with the fibre product. It is a closed immersion
-(`isClosedImmersion_normalConeToPullback`) over `X'` (`normalConeToPullback_snd`). -/
+/-- *Normal cones under base change.* For a pullback square {lean}`h` exhibiting the immersion
+$`i' : X' \longrightarrow Y'` as the base change of the immersion $`i : X \longrightarrow Y` along
+$`f : Y' \longrightarrow Y`, with projection $`g : X' \longrightarrow X`, the morphism
+$`C_{X'} Y' \longrightarrow X' \times_X C_X Y` of normal cones: the relative spectrum of the
+comparison $`g^* \left(\bigoplus_n I^n/I^{n+1}\right) \longrightarrow \bigoplus_n I'^n/I'^{n+1}`,
+followed by the identification of the relative spectrum of the pullback with the fibre product. It
+is a closed immersion ({forward}`isClosedImmersion_normalConeToPullback`) over {lean}`X'`
+({forward}`normalConeToPullback_snd`). -/
 def normalConeToPullback (h : IsPullback i' g f i) :
     i'.normalCone ⟶ pullback i.normalConeToBase g :=
   CommMon.relativeSpecMap (normalConeQuasicoherentAlgebraPullbackHom h).hom ≫
@@ -294,9 +340,10 @@ theorem normalConeToPullback_def (h : IsPullback i' g f i) :
         (isPullback_relativeSpecPullbackFst _ g).isoPullback.hom :=
   (rfl)
 
-/-- The morphism of normal cones, followed by the projection to `C_X Y`, is the relative
-spectrum of the comparison of algebras followed by the projection
-`Spec_{X'} (g^* (⨁ₙ Iⁿ/Iⁿ⁺¹)) ⟶ C_X Y`. -/
+/-- The morphism of normal cones, followed by the projection to $`C_X Y`, is the relative spectrum
+of the comparison of algebras followed by the projection
+$`\operatorname{Spec}_{X'} \left(g^* \left(\bigoplus_n I^n/I^{n+1}\right)\right) \longrightarrow C_X Y`.
+-/
 @[reassoc]
 theorem normalConeToPullback_fst (h : IsPullback i' g f i) :
     normalConeToPullback h ≫ pullback.fst _ _ =
@@ -304,17 +351,18 @@ theorem normalConeToPullback_fst (h : IsPullback i' g f i) :
         relativeSpecPullbackFst _ g := by
   exact (Category.assoc _ _ _).trans (congrArg _ (IsPullback.isoPullback_hom_fst _))
 
-/-- The morphism of normal cones lies over `X'`: followed by the projection to `X'` it is the
-projection `C_{X'} Y' ⟶ X'`. -/
+/-- The morphism of normal cones lies over {lean}`X'`: followed by the projection to {lean}`X'` it
+is the projection $`C_{X'} Y' \longrightarrow X'`. -/
 @[reassoc (attr := simp)]
 theorem normalConeToPullback_snd (h : IsPullback i' g f i) :
     normalConeToPullback h ≫ pullback.snd _ _ = i'.normalConeToBase := by
   exact (Category.assoc _ _ _).trans ((congrArg _ (IsPullback.isoPullback_hom_snd _)).trans
     (CommMon.relativeSpecMap_relativeSpecToBase _))
 
-/-- **The normal cone of a base change embeds in the base change of the normal cone.** For a
-pullback square of immersions, `C_{X'} Y' ⟶ X' ×_X C_X Y` is a closed immersion, since
-`g^* (⨁ₙ Iⁿ/Iⁿ⁺¹) ⟶ ⨁ₙ I'ⁿ/I'ⁿ⁺¹` is surjective. -/
+/-- *The normal cone of a base change embeds in the base change of the normal cone.* For a pullback
+square of immersions, $`C_{X'} Y' \longrightarrow X' \times_X C_X Y` is a closed immersion, since
+$`g^* \left(\bigoplus_n I^n/I^{n+1}\right) \longrightarrow \bigoplus_n I'^n/I'^{n+1}` is surjective.
+-/
 instance isClosedImmersion_normalConeToPullback (h : IsPullback i' g f i) :
     IsClosedImmersion (normalConeToPullback h) := by
   rw [normalConeToPullback_def]
@@ -358,9 +406,9 @@ instance isIso_conormalPullbackHom (h : IsPullback i' g f i) :
   exact IsIso.comp_isIso' (conormalPullbackSourceIso i g).isIso_hom
     (IsIso.comp_isIso' hdegree e.isIso_hom)
 
-/-- **Normal cones commute with flat base change.** For a pullback square of immersions
-along a flat morphism `f : Y' ⟶ Y`, the closed immersion `C_{X'} Y' ⟶ X' ×_X C_X Y` is an
-isomorphism. -/
+/-- *Normal cones commute with flat base change.* For a pullback square of immersions along a flat
+morphism $`f : Y' \longrightarrow Y`, the closed immersion
+$`C_{X'} Y' \longrightarrow X' \times_X C_X Y` is an isomorphism. -/
 instance isIso_normalConeToPullback (h : IsPullback i' g f i) :
     IsIso (normalConeToPullback h) := by
   rw [normalConeToPullback_def]
@@ -373,23 +421,25 @@ section OpenImmersion
 
 variable {X V Y : Scheme.{u}} (j : X ⟶ V) (o : V ⟶ Y) [IsOpenImmersion o] [IsImmersion j]
 
-/-- **The normal cone does not change under shrinking the ambient scheme to an open.** For an
-immersion `j : X ⟶ V` and an open immersion `o : V ⟶ Y`, the normal cone of `j` is that of
-`j ≫ o`: `j` is the base change of `j ≫ o` along the flat monomorphism `o`, with the identity of
-`X` as projection (`IsPullback.of_id_snd_comp_mono`), so `C_X V ⟶ X ×_X C_X Y` is an
-isomorphism (`isIso_normalConeToPullback`), followed by the projection `X ×_X C_X Y ⟶ C_X Y`. -/
+/-- *The normal cone does not change under shrinking the ambient scheme to an open.* For an
+immersion $`j : X \longrightarrow V` and an open immersion $`o : V \longrightarrow Y`, the normal
+cone of {lean}`j` is that of $`j \gg o`: {lean}`j` is the base change of $`j \gg o` along the flat
+monomorphism {lean}`o`, with the identity of {lean}`X` as projection
+({name}`IsPullback.of_id_snd_comp_mono`), so $`C_X V \longrightarrow X \times_X C_X Y` is an
+isomorphism ({name}`isIso_normalConeToPullback`), followed by the projection
+$`X \times_X C_X Y \longrightarrow C_X Y`. -/
 def normalConeIsoOfIsOpenImmersion : j.normalCone ≅ (j ≫ o).normalCone :=
   asIso (normalConeToPullback (.of_id_snd_comp_mono j o)) ≪≫
     asIso (pullback.fst (j ≫ o).normalConeToBase (𝟙 X))
 
-/-- The isomorphism `normalConeIsoOfIsOpenImmersion` is `normalConeToPullback` followed by the
-first projection. -/
+/-- The isomorphism {name}`normalConeIsoOfIsOpenImmersion` is {name}`normalConeToPullback` followed
+by the first projection. -/
 theorem normalConeIsoOfIsOpenImmersion_hom :
     (normalConeIsoOfIsOpenImmersion j o).hom =
       normalConeToPullback (.of_id_snd_comp_mono j o) ≫ pullback.fst _ _ :=
   (rfl)
 
-/-- The isomorphism `normalConeIsoOfIsOpenImmersion` lies over `X`. -/
+/-- The isomorphism {name}`normalConeIsoOfIsOpenImmersion` lies over {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem normalConeIsoOfIsOpenImmersion_hom_normalConeToBase :
     (normalConeIsoOfIsOpenImmersion j o).hom ≫ (j ≫ o).normalConeToBase = j.normalConeToBase := by

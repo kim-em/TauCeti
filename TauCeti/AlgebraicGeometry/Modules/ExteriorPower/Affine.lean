@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Localization
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Presheaf
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine comparison for exterior powers
 
@@ -19,12 +21,12 @@ their associated global sections.
 The affine computation uses the localization of exterior powers on basic opens and
 Mathlib's equivalence between morphisms into a sheaf and their restrictions to a basis.
 The local scalar-linearity argument adapts
-`AlgebraicGeometry.SpecModulesToSheafFullyFaithful` to a presheaf source.
+{name}`AlgebraicGeometry.SpecModulesToSheafFullyFaithful` to a presheaf source.
 
 ## References
 
 * [The Stacks Project, Lemma 10.13.6](https://stacks.math.columbia.edu/tag/0C6F).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2.
 -/
 
 public section
@@ -380,7 +382,7 @@ def tildeExteriorPowerIso (n : ℕ) (M : ModuleCat.{u} R) :
     (SheafOfModules.exteriorPowerIso n (tilde M)).symm
 
 /-- On sections over any open, the inverse affine comparison sends the sheafified wedge
-of the associated sections of `m₁, …, mₙ` to the associated section of their wedge.
+of the associated sections of $`m_1, \ldots, m_n` to the associated section of their wedge.
 The sheafification unit is necessary: exterior-power sections are sheafified sections,
 rather than exterior powers of sections on arbitrary opens. -/
 @[simp]

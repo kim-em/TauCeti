@@ -9,17 +9,20 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import TauCeti.AlgebraicGeometry.Scheme.CohenMacaulay
 public import TauCeti.RingTheory.CohenMacaulay.Smooth
 
+set_option doc.verso true
+
 /-!
 # Smooth schemes over Cohen–Macaulay schemes are Cohen–Macaulay
 
-If `f : X ⟶ Y` is a smooth morphism and `Y` is Cohen–Macaulay, then `X` is Cohen–Macaulay. On
-affine opens `U ⊆ f⁻¹ V` this is `TauCeti.Ring.IsCohenMacaulay.of_smooth`, since the ring of
-sections of a Cohen–Macaulay scheme over an affine open is a Cohen–Macaulay ring. The relative
-dimension of `f` may vary from point to point.
+If $`f : X \longrightarrow Y` is a smooth morphism and $`Y` is Cohen–Macaulay, then $`X` is
+Cohen–Macaulay. On affine opens $`U \subseteq f^{-1} V` this is
+{name}`TauCeti.Ring.IsCohenMacaulay.of_smooth`, since the ring of sections of a Cohen–Macaulay
+scheme over an affine open is a Cohen–Macaulay ring. The relative dimension of $`f` may vary from
+point to point.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Corollary of Theorem 23.3.
+* H. Matsumura, _Commutative Ring Theory_, Corollary of Theorem 23.3.
 -/
 
 public section

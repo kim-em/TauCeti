@@ -11,44 +11,51 @@ public import Mathlib.Topology.Sheaves.Flasque
 public import TauCeti.Algebra.Module.Injective.Noetherian
 public import TauCeti.Algebra.Module.LocalizedModule.Away.Basic
 import TauCeti.Topology.Sheaves.Flasque.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of an injective module over a Noetherian ring is flasque
 
-Let `R` be a Noetherian ring and `I` an injective `R`-module. This file proves that the
-quasi-coherent sheaf `I^~` on `Spec R` is flasque: every section of `I^~` over an open subset
-extends to a global section (Hartshorne, *Algebraic Geometry*, Proposition III.3.4).
+Let $`R` be a Noetherian ring and $`I` an injective $`R`-module. This file proves that the
+quasi-coherent sheaf $`I^{\sim}` on $`\operatorname{Spec} R` is flasque: every section of
+$`I^{\sim}` over an open subset extends to a global section (Hartshorne, _Algebraic Geometry_,
+Proposition III.3.4).
 
-Flasque sheaves have no higher cohomology, and every `R`-module embeds into an injective one, so
+Flasque sheaves have no higher cohomology, and every $`R`-module embeds into an injective one, so
 over a Noetherian ring this gives Hartshorne's route to Serre's vanishing theorem
-`Hⁱ(Spec R, M^~) = 0` for `i > 0`. The vanishing theorem itself is proved for every ring in
-`TauCeti.AlgebraicGeometry.Cohomology.Affine`, through Cartan's criterion, and does not use this
-file.
+$`H^i(\operatorname{Spec} R, M^{\sim}) = 0` for $`i > 0`. The vanishing theorem itself is proved for
+every ring in {module -checked}`TauCeti.AlgebraicGeometry.Cohomology.Affine`, through Cartan's
+criterion, and does not use this file.
 
 ## Implementation notes
 
-Every open subset of `Spec R` is a finite union of basic open subsets `D(g)`, and the proof
-inducts on the number of them. Suppose that every section over `W = D(g₁) ∪ ⋯ ∪ D(gₙ)` extends,
-and let `s` be a section over `D(f) ∪ W`. Subtracting an extension of `s|_W` reduces to the case
-that `s` vanishes on `W`. Then `σ = s|_{D(f)}` is an element of `I_f` that vanishes on each
-`D(f gᵢ)`, so it is killed by a power of every `gᵢ`: it lies in the `𝔞`-primary component
-`Γ_𝔞(I_f)` for `𝔞 = (g₁, …, gₙ)`. By `Ideal.primaryComponent_map_surjective` it is the
-image of some `u ∈ Γ_𝔞(I)`, which is Hartshorne's Lemma III.3.2 and Proposition III.3.3 combined.
-The global section `u` restricts to `σ` on `D(f)` and to zero on each `D(gᵢ)`, so it extends `s`.
+Every open subset of $`\operatorname{Spec} R` is a finite union of basic open subsets $`D(g)`, and
+the proof inducts on the number of them. Suppose that every section over
+$`W = D(g_1) \cup \cdots \cup D(g_n)` extends, and let $`s` be a section over $`D(f) \cup W`.
+Subtracting an extension of $`s|_W` reduces to the case that $`s` vanishes on $`W`. Then
+$`\sigma = s|_{D(f)}` is an element of $`I_f` that vanishes on each $`D(f g_i)`, so it is killed by
+a power of every $`g_i`: it lies in the $`\mathfrak{a}`-primary component
+$`\Gamma_{\mathfrak{a}}(I_f)` for $`\mathfrak{a} = (g_1, \ldots, g_n)`. By
+{name}`Ideal.primaryComponent_map_surjective` it is the image of some
+$`u \in \Gamma_{\mathfrak{a}}(I)`, which is Hartshorne's Lemma III.3.2 and Proposition III.3.3
+combined. The global section $`u` restricts to $`\sigma` on $`D(f)` and to zero on each $`D(g_i)`,
+so it extends $`s`.
 
-This induction on basic open subsets replaces the Noetherian induction on the support of `I^~` in
-Hartshorne's proof.
+This induction on basic open subsets replaces the Noetherian induction on the support of $`I^{\sim}`
+in Hartshorne's proof.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.isFlasque_tilde_of_injective`: `I^~` is flasque.
-* `TauCeti.AlgebraicGeometry.isFlasque_modulesSpecToSheaf`: forgetting a flasque
-  `𝒪_{Spec R}`-module to a sheaf of `R`-modules keeps it flasque, so `I^~` is also flasque as a
-  sheaf of `R`-modules.
+* {forward}`TauCeti.AlgebraicGeometry.isFlasque_tilde_of_injective`: $`I^{\sim}` is flasque.
+* {forward}`TauCeti.AlgebraicGeometry.isFlasque_modulesSpecToSheaf`: forgetting a flasque
+  $`\mathcal{O}_{\operatorname{Spec} R}`-module to a sheaf of $`R`-modules keeps it flasque, so
+  $`I^{\sim}` is also flasque as a sheaf of $`R`-modules.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Proposition 3.4.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Proposition 3.4.
 -/
 
 public section
@@ -77,8 +84,8 @@ local notation "Γₘ(" U ")" =>
 local notation "res[" h "]" =>
   Prefunctor.map (CategoryTheory.Functor.toPrefunctor 𝓕) (Quiver.Hom.op (homOfLE h))
 
-/-- A section of `M^~` over `D(f) ∪ D(g₁) ∪ ⋯ ∪ D(gₙ)` that vanishes on every `D(gᵢ)` is the
-restriction of a global section. -/
+/-- A section of {lean}`tilde M` over $`D(f) \cup D(g_1) \cup \cdots \cup D(g_n)` that vanishes on
+every $`D(g_i)` is the restriction of a global section. -/
 private theorem exists_restrict_eq_of_restrict_eq_zero (f : R) (G : Finset R)
     {U : (Spec R).Opens} (hU : U = basicOpen f ⊔ ⨆ g ∈ G, basicOpen g) (s : Γₘ(U))
     (hs : ∀ g ∈ G, ∀ h : (basicOpen g : (Spec R).Opens) ≤ U, res[h] s = 0) :
@@ -134,8 +141,8 @@ private theorem exists_restrict_eq_of_restrict_eq_zero (f : R) (G : Finset R)
     exact (IsLocalizedModule.eq_zero_iff (.powers g) (tilde.toOpen M (basicOpen g)).hom).mpr
       ⟨⟨_, N, rfl⟩, hN⟩
 
-/-- A section of `M^~` over a finite union of basic open subsets is the restriction of a global
-section. -/
+/-- A section of {lean}`tilde M` over a finite union of basic open subsets is the restriction of a
+global section. -/
 private theorem exists_restrict_eq_of_eq_iSup (G : Finset R) :
     ∀ {U : (Spec R).Opens}, U = ⨆ g ∈ G, basicOpen g → ∀ s : Γₘ(U),
       ∃ t : Γₘ(⊤), res[le_top] t = s := by
@@ -164,10 +171,10 @@ private theorem exists_restrict_eq_of_eq_iSup (G : Finset R) :
             (TopCat.Presheaf.restrict_restrict (F := 𝓕) h le_top t₁).symm
     exact ⟨t₁ + t₂, by rw [map_add, ht₂, add_sub_cancel]⟩
 
-/-- **The sheaf of an injective module over a Noetherian ring is flasque** (Hartshorne,
-*Algebraic Geometry*, Proposition III.3.4): if `R` is Noetherian and `M` is an injective
-`R`-module, then every section of `M^~` over an open subset of `Spec R` extends to a larger open
-subset. -/
+/-- *The sheaf of an injective module over a Noetherian ring is flasque* (Hartshorne, _Algebraic
+Geometry_, Proposition III.3.4): if {lean}`R` is Noetherian and {lean}`M` is an injective
+{lean}`R`-module, then every section of {lean}`tilde M` over an open subset of {lean}`Spec R`
+extends to a larger open subset. -/
 instance isFlasque_tilde_of_injective : (tilde M).presheaf.IsFlasque where
   epi {U V} i := by
     rw [AddCommGrpCat.epi_iff_surjective]
@@ -194,7 +201,8 @@ instance isFlasque_tilde_of_injective : (tilde M).presheaf.IsFlasque where
     exact ⟨res[le_top] t,
       TopCat.Presheaf.restrict_restrict (F := 𝓕) (leOfHom i.unop) le_top t⟩
 
-/-- Forgetting a flasque `𝒪_{Spec R}`-module to a sheaf of `R`-modules preserves flasqueness. -/
+/-- Forgetting a flasque $`\mathcal{O}_{\operatorname{Spec} R}`-module to a sheaf of
+{lean}`R`-modules preserves flasqueness. -/
 instance isFlasque_modulesSpecToSheaf {R : CommRingCat.{u}} {F : (Spec R).Modules}
     [F.presheaf.IsFlasque] : (modulesSpecToSheaf.obj F).presheaf.IsFlasque :=
   -- `modulesSpecToSheaf` only restricts scalars along `R → Γ(Spec R, U)`, so forgetting the

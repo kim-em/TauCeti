@@ -14,6 +14,8 @@ import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.AlgebraicGeometry.Sites.Fpqc
 import TauCeti.Topology.Sheaves.Presheaf
 
+set_option doc.verso true
+
 /-!
 # Invertible sheaves from transition functions
 
@@ -74,7 +76,8 @@ theorem IsCoordinateCocycle.apply_self_eq_one_of_basicOpen_eq {I : Type*} {U : I
       h.restrictOpen_mul_eq i i i (le_inf le_rfl le_rfl : U i ≤ U i ⊓ U i)
   exact (IsIdempotentElem.iff_eq_one_of_isUnit hUnit).mp hMul
 
-/-- The transition from chart `i` to chart `j` is the restriction of `a j i` to their overlap. -/
+/-- The transition from chart $`i` to chart $`j` is the restriction of $`a(j, i)` to their overlap.
+-/
 noncomputable def IsCoordinateCocycle.toUnitCocycle {I : Type*} {U : I → X.Opens}
     {a : ∀ i : I, I → Γ(X, U i)} (hmul : IsCoordinateCocycle U a) (hself : ∀ i, a i i = 1) :
     UnitCocycle fun i ↦ (U i).ι := by
@@ -166,8 +169,8 @@ noncomputable def ofCoordinateCoverSection (k : I) :
   (ofCoordinateCover U a hcover hself hmul).obj.unitHomEquivTop
     (coordinateSectionHom U a hcover hself hmul k).hom
 
-/-- In the descent trivialization over the whole chart `i`, the coordinate section indexed by `k`
-is represented by the coefficient `a i k`. -/
+/-- In the descent trivialization over the whole chart {lean}`i`, the coordinate section indexed by
+{lean}`k` is represented by the coefficient {lean}`a i k`. -/
 @[simp↓] -- Evaluate the chart before simplifying the pullback to the whole chart.
 theorem ofCoordinateCoverPullbackIso_hom_app_pullbackSectionsLE (i k : I) :
     let M := (ofCoordinateCover U a hcover hself hmul).obj
@@ -216,8 +219,9 @@ theorem ofCoordinateCoverPullbackIso_hom_app_pullbackSectionsLE (i k : I) :
   rw [hτ, ← Category.assoc ((Modules.pullback j).map φ), hchart,
     globalSectionsSmul_naturality, E.inv_hom_id_assoc]
 
-/-- On the overlap of charts `i` and `j`, the change from the chart `i` trivialization to the
-chart `j` trivialization is multiplication by the restriction of `a j i`. -/
+/-- On the overlap of charts {lean}`i` and {lean}`j`, the change from the chart {lean}`i`
+trivialization to the chart {lean}`j` trivialization is multiplication by the restriction of
+{lean}`a j i`. -/
 @[simp↓] -- Compute the transition before simplifying the pullback comparison maps.
 theorem ofCoordinateCoverPullbackIso_transition_eq_globalSectionsSmul (i j : I) :
     let M := (ofCoordinateCover U a hcover hself hmul).obj

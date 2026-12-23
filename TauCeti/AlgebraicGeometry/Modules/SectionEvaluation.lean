@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Modules.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of families of global sections
 
-A family `s : ι → Γ(M, ⊤)` of global sections of a scheme module `M` determines the morphism
-`Scheme.Modules.sectionEvaluation M s` from the free module with one generator for each index,
-sending the `i`-th generator to `s i`. Every morphism out of a free module is the evaluation of
-the global sections given by its generators.
+A family $`s : \iota \to \Gamma(M, \top)` of global sections of a scheme module $`M` determines the
+morphism
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.sectionEvaluation M s` from
+the free module with one generator for each index, sending the $`i`-th generator to $`s(i)`. Every
+morphism out of a free module is the evaluation of the global sections given by its generators.
 -/
 
 public noncomputable section
@@ -27,19 +31,19 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}} (M : X.Modules) {ι : Type u}
 
 /-- Evaluation of a family of global sections, as the morphism from the free module that sends
-the `i`-th generator to `s i`. -/
+the $`i`-th generator to $`s(i)`. -/
 @[expose] def sectionEvaluation (s : ι → Γ(M, ⊤)) :
     (SheafOfModules.free (R := X.ringCatSheaf) ι : X.Modules) ⟶ M :=
   M.freeHomEquiv.symm fun i ↦ M.sectionsEquivTop.symm (s i)
 
-/-- The family of compatible sections attached by `SheafOfModules.freeHomEquiv` to the evaluation
-of `s` is the family `s`, read through `sectionsEquivTop`. -/
+/-- The family of compatible sections attached by {name}`SheafOfModules.freeHomEquiv` to the
+evaluation of {lean}`s` is the family {lean}`s`, read through {name}`sectionsEquivTop`. -/
 @[simp]
 lemma freeHomEquiv_sectionEvaluation (s : ι → Γ(M, ⊤)) :
     M.freeHomEquiv (M.sectionEvaluation s) = fun i ↦ M.sectionsEquivTop.symm (s i) :=
   M.freeHomEquiv.apply_symm_apply _
 
-/-- The `i`-th generator of the free module evaluates to the section `s i`. -/
+/-- The {lean}`i`-th generator of the free module evaluates to the section {lean}`s i`. -/
 @[simp, reassoc]
 lemma ιFree_sectionEvaluation (s : ι → Γ(M, ⊤)) (i : ι) :
     SheafOfModules.ιFree i ≫ M.sectionEvaluation s = M.unitHomEquivTop.symm (s i) := by

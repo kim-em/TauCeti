@@ -11,27 +11,35 @@ public import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Affine
 public import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Pullback.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical symmetric-power comparison on affine spectra
 
-For an arbitrary ring map `φ : R ⟶ S` and an associated sheaf `tilde M` on `Spec R`, the
-canonical comparison `(Spec φ)^* (Symⁿ M) ⟶ Symⁿ ((Spec φ)^* M)` is, under the affine
-identifications `tildeSymmetricPowerIso` and `tildeFunctorCompPullbackIso`, the scalar-extension
-isomorphism `S ⊗_R Symⁿ M ≅ Symⁿ (S ⊗_R M)` of `RingHom.extendScalarsSymmetricPowerIso`
-(`pullback_tildeSymmetricPowerIso_hom`). The comparison is the mate of the pushforward map on
-sheafified symmetric tensors, not a separately chosen isomorphism, and the identification is
-checked on monomials, through the pullback and tilde adjunctions.
+For an arbitrary ring map $`\varphi : R \longrightarrow S` and an associated sheaf
+$`\operatorname{tilde}(M)` on $`\operatorname{Spec} R`, the canonical comparison
+$`(\operatorname{Spec} \varphi)^* (\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n ((\operatorname{Spec} \varphi)^* M)`
+is, under the affine identifications
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`tildeSymmetricPowerIso` and
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`tildeFunctorCompPullbackIso`, the scalar-extension
+isomorphism $`S \otimes_R \operatorname{Sym}^n M \cong \operatorname{Sym}^n (S \otimes_R M)` of
+{name}`RingHom.extendScalarsSymmetricPowerIso`
+({forward (full := TauCeti.AlgebraicGeometry.pullback_tildeSymmetricPowerIso_hom)}`pullback_tildeSymmetricPowerIso_hom`).
+The comparison is the mate of the pushforward map on sheafified symmetric tensors, not a separately
+chosen isomorphism, and the identification is checked on monomials, through the pullback and tilde
+adjunctions.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.pullback_tildeSymmetricPowerIso_hom`: the canonical comparison on
-  an associated sheaf is the scalar-extension isomorphism, and
-  `TauCeti.AlgebraicGeometry.pullbackSymmetricPowerComparison_tilde` solves for it.
+* {forward}`TauCeti.AlgebraicGeometry.pullback_tildeSymmetricPowerIso_hom`: the canonical comparison
+  on an associated sheaf is the scalar-extension isomorphism, and
+  {forward}`TauCeti.AlgebraicGeometry.pullbackSymmetricPowerComparison_tilde` solves for it.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -119,9 +127,11 @@ private lemma symmetricPower_map_pullbackSymmetricPowerComparison_app_val_app_un
   rw [TauCeti.SymmetricAlgebra.coe_homogeneousSubmoduleMapₛₗ_apply, ← RingHom.comp_apply,
     SymmetricAlgebra.mapₛₗ_comp_mapₛₗ] <;> intro <;> rfl
 
-/-- Under the affine identifications `tildeSymmetricPowerIso` and `tildeFunctorCompPullbackIso`,
-the canonical symmetric-power pullback comparison along `Spec φ` is the scalar-extension
-isomorphism `S ⊗_R Symⁿ M ≅ Symⁿ (S ⊗_R M)`. -/
+/-- Under the affine identifications {name}`tildeSymmetricPowerIso` and
+{name}`tildeFunctorCompPullbackIso`, the canonical symmetric-power pullback comparison along
+$`\operatorname{Spec} \varphi` is the scalar-extension isomorphism
+$`S \otimes_R \operatorname{Sym}^n M \cong \operatorname{Sym}^n (S \otimes_R M)`.
+-/
 @[reassoc]
 theorem pullback_tildeSymmetricPowerIso_hom (n : ℕ) (M : ModuleCat.{u} R) :
     (Scheme.Modules.pullback (Spec.map φ)).map (tildeSymmetricPowerIso n M).hom ≫

@@ -12,58 +12,73 @@ public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 public import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 public import TauCeti.AlgebraicGeometry.VectorBundle.Determinant.Pullback
 public import Mathlib.RepresentationTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of differential forms
 
-For a morphism `f : X ⟶ Y` of schemes over `Spec R`, the cotangent map
-`f^* Ω_{Y/R} ⟶ Ω_{X/R}` induces on `p`-th exterior powers the morphism of `𝒪_X`-modules
+For a morphism $`f : X \longrightarrow Y` of schemes over $`\operatorname{Spec} R`, the cotangent
+map $`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}` induces on $`p`-th exterior powers the morphism
+of $`\mathcal{O}_X`-modules
 
-`differentialFormsPullbackHom R f p : f^* Ωᵖ_{Y/R} ⟶ Ωᵖ_{X/R}`,
+$`\operatorname{differentialFormsPullbackHom}(R, f, p) : f^* \Omega^p_{Y/R} \longrightarrow \Omega^p_{X/R}`,
 
-the exterior-power comparison `f^* (⋀ᵖ Ω_{Y/R}) ⟶ ⋀ᵖ (f^* Ω_{Y/R})` followed by `⋀ᵖ` of the
-cotangent map. In degree one it is the cotangent map itself. It is the identity for `f = 𝟙 X`
-and is contravariantly functorial: the pullback along `f ≫ g` is the pullback along `g` followed
-by the pullback along `f`.
+the exterior-power comparison
+$`f^* (\bigwedge^p \Omega_{Y/R}) \longrightarrow \bigwedge^p (f^* \Omega_{Y/R})` followed by
+$`\bigwedge^p` of the cotangent map. In degree one it is the cotangent map itself. It is the
+identity for $`f = \mathbb{1}_X` and is contravariantly functorial: the pullback along $`f \gg g` is
+the pullback along $`g` followed by the pullback along $`f`.
 
-On global sections it gives the `R`-linear pullback of global differential forms
+On global sections it gives the $`R`-linear pullback of global differential forms
 
-`differentialFormsPullback R f p : Γ(Y, Ωᵖ_{Y/R}) →ₗ[R] Γ(X, Ωᵖ_{X/R})`,
+$`\operatorname{differentialFormsPullback}(R, f, p) : \Gamma(Y, \Omega^p_{Y/R}) \to_{R} \Gamma(X, \Omega^p_{X/R})`,
 
-again functorial, `(𝟙 X)^* = id` and `(f ≫ g)^* = f^* ∘ g^*`. Consequently the automorphism group
-of a scheme over `Spec R` acts on its global `p`-forms. As automorphisms compose as maps and
-pullback reverses composition, the left action is by inverse pullback,
-`differentialFormsRepresentation R X p g = (g⁻¹)^*`. Its kernel is the group of automorphisms whose
-pullback fixes every global `p`-form (`mem_ker_differentialFormsRepresentation_iff`). For the
-global two-forms on a surface this is the condition defining symplectic automorphisms. An
-isomorphism `e : X ≅ Y` over `Spec R` intertwines the two representations through the pullback
-equivalence along `e` (`differentialFormsPullbackEquiv`), so conjugation by `e` carries one kernel
-onto the other
-(`map_ker_differentialFormsRepresentation_autMulEquivOfIso`).
+again functorial, $`(\mathbb{1}_X)^* = \operatorname{id}` and $`(f \gg g)^* = f^* \circ g^*`.
+Consequently the automorphism group of a scheme over $`\operatorname{Spec} R` acts on its global
+$`p`-forms. As automorphisms compose as maps and pullback reverses composition, the left action is
+by inverse pullback, $`\operatorname{differentialFormsRepresentation}(R, X, p, g) = (g^{-1})^*`. Its
+kernel is the group of automorphisms whose pullback fixes every global $`p`-form
+({forward (full := TauCeti.AlgebraicGeometry.mem_ker_differentialFormsRepresentation_iff)}`mem_ker_differentialFormsRepresentation_iff`).
+For the global two-forms on a surface this is the condition defining symplectic automorphisms. An
+isomorphism $`e : X \cong Y` over $`\operatorname{Spec} R` intertwines the two representations
+through the pullback equivalence along $`e`
+({forward (full := TauCeti.AlgebraicGeometry.differentialFormsPullbackEquiv)}`differentialFormsPullbackEquiv`),
+so conjugation by $`e` carries one kernel onto the other
+({forward (full := TauCeti.AlgebraicGeometry.map_ker_differentialFormsRepresentation_autMulEquivOfIso)}`map_ker_differentialFormsRepresentation_autMulEquivOfIso`).
 
-On smooth schemes, the canonical line `det Ω_{X/R}` pulls back along any `f` whose cotangent map is
-an isomorphism, such as an open immersion: `f^* det Ω_{Y/R} ≅ det Ω_{X/R}`, the pullback comparison
-of determinants followed by the determinant of the cotangent map.
+On smooth schemes, the canonical line $`\det \Omega_{X/R}` pulls back along any $`f` whose cotangent
+map is an isomorphism, such as an open immersion: $`f^* \det \Omega_{Y/R} \cong \det \Omega_{X/R}`,
+the pullback comparison of determinants followed by the determinant of the cotangent map.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.differentialFormsPullbackHom`: the morphism `f^* Ωᵖ_{Y/R} ⟶ Ωᵖ_{X/R}`,
-  with `differentialFormsPullbackHom_id`, `differentialFormsPullbackHom_comp` and its degree-one
-  case `differentialFormsPullbackHom_one`;
-* `TauCeti.AlgebraicGeometry.differentialFormsPullback`: the `R`-linear pullback of global
-  `p`-forms, with `differentialFormsPullback_id` and `differentialFormsPullback_comp`;
-* `TauCeti.AlgebraicGeometry.differentialFormsPullbackEquiv`: pullback of global `p`-forms along
-  an isomorphism over `Spec R`, as a linear equivalence;
-* `TauCeti.AlgebraicGeometry.differentialFormsRepresentation`: the representation of the
-  automorphism group of `X` over `Spec R` on global `p`-forms by inverse pullback, with
-  `map_ker_differentialFormsRepresentation_autMulEquivOfIso` for its kernel under conjugation;
-* `TauCeti.AlgebraicGeometry.pullbackDetRelativeDifferentialsIso`: the isomorphism
-  `f^* det Ω_{Y/R} ≅ det Ω_{X/R}` along a morphism with invertible cotangent map.
+* {forward}`TauCeti.AlgebraicGeometry.differentialFormsPullbackHom`: the morphism
+  $`f^* \Omega^p_{Y/R} \longrightarrow \Omega^p_{X/R}`, with
+  {forward (full := TauCeti.AlgebraicGeometry.differentialFormsPullbackHom_id)}`differentialFormsPullbackHom_id`,
+  {forward (full := TauCeti.AlgebraicGeometry.differentialFormsPullbackHom_comp)}`differentialFormsPullbackHom_comp`
+  and its degree-one case
+  {forward (full := TauCeti.AlgebraicGeometry.differentialFormsPullbackHom_one)}`differentialFormsPullbackHom_one`;
+* {forward}`TauCeti.AlgebraicGeometry.differentialFormsPullback`: the $`R`-linear pullback of global
+  $`p`-forms, with
+  {forward (full := TauCeti.AlgebraicGeometry.differentialFormsPullback_id)}`differentialFormsPullback_id`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.differentialFormsPullback_comp)}`differentialFormsPullback_comp`;
+* {forward}`TauCeti.AlgebraicGeometry.differentialFormsPullbackEquiv`: pullback of global $`p`-forms
+  along an isomorphism over $`\operatorname{Spec} R`, as a linear equivalence;
+* {forward}`TauCeti.AlgebraicGeometry.differentialFormsRepresentation`: the representation of the
+  automorphism group of $`X` over $`\operatorname{Spec} R` on global $`p`-forms by inverse pullback,
+  with
+  {forward (full := TauCeti.AlgebraicGeometry.map_ker_differentialFormsRepresentation_autMulEquivOfIso)}`map_ker_differentialFormsRepresentation_autMulEquivOfIso`
+  for its kernel under conjugation;
+* {forward}`TauCeti.AlgebraicGeometry.pullbackDetRelativeDifferentialsIso`: the isomorphism
+  $`f^* \det \Omega_{Y/R} \cong \det \Omega_{X/R}` along a morphism with invertible cotangent map.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Section II.8.
-* D. Huybrechts, *Lectures on K3 Surfaces*, Chapter 15, Definition 1.1.
+* R. Hartshorne, _Algebraic Geometry_, Section II.8.
+* D. Huybrechts, _Lectures on K3 Surfaces_, Chapter 15, Definition 1.1.
 -/
 
 public section
@@ -81,10 +96,12 @@ section Sheaf
 variable (R : Type u) [CommRing R] {X Y Z : Scheme.{u}}
   [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] [Z.Over (Spec (.of R))]
 
-/-- The **pullback of differential `p`-forms** `f^* Ωᵖ_{Y/R} ⟶ Ωᵖ_{X/R}` along a morphism
-`f : X ⟶ Y` over `Spec R`: the exterior-power comparison `f^* (⋀ᵖ Ω_{Y/R}) ⟶ ⋀ᵖ (f^* Ω_{Y/R})`
-followed by the `p`-th exterior power of the cotangent map `f^* Ω_{Y/R} ⟶ Ω_{X/R}`, read through
-the identifications `differentialForms_def`. -/
+/-- The *pullback of differential {lean}`p`-forms*
+$`f^* \Omega^p_{Y/R} \longrightarrow \Omega^p_{X/R}` along a morphism $`f : X \longrightarrow Y`
+over $`\operatorname{Spec} R`: the exterior-power comparison
+$`f^* (\bigwedge^p \Omega_{Y/R}) \longrightarrow \bigwedge^p (f^* \Omega_{Y/R})` followed by the
+{lean}`p`-th exterior power of the cotangent map $`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}`,
+read through the identifications {name}`differentialForms_def`. -/
 def differentialFormsPullbackHom (f : X ⟶ Y) [f.IsOver (Spec (.of R))] (p : ℕ) :
     (Scheme.Modules.pullback f).obj (differentialForms R (Y ↘ Spec (.of R)) p) ⟶
       differentialForms R (X ↘ Spec (.of R)) p :=
@@ -104,7 +121,7 @@ lemma differentialFormsPullbackHom_def (f : X ⟶ Y) [f.IsOver (Spec (.of R))] (
   (rfl)
 
 /-- The pullback of differential forms along the identity is the canonical identification
-`(𝟙 X)^* Ωᵖ_{X/R} ≅ Ωᵖ_{X/R}`. -/
+$`(\mathbb{1}_X)^* \Omega^p_{X/R} \cong \Omega^p_{X/R}`. -/
 @[simp]
 theorem differentialFormsPullbackHom_id (p : ℕ) :
     differentialFormsPullbackHom R (𝟙 X) p =
@@ -122,9 +139,10 @@ theorem differentialFormsPullbackHom_id (p : ℕ) :
       ((eqToHom_trans (differentialForms_def R X p) (differentialForms_def R X p).symm).trans
         (eqToHom_refl _ _))).trans (Category.comp_id _)))))
 
-/-- The exterior power of the cotangent map of `f ≫ g`, after the exterior-power comparison,
-factors through the corresponding maps for `g` and `f`; this is
-`differentialFormsPullbackHom_comp` before the identifications `differentialForms_def`. -/
+/-- The exterior power of the cotangent map of $`f \gg g`, after the exterior-power comparison,
+factors through the corresponding maps for {lean}`g` and {lean}`f`; this is
+{forward}`differentialFormsPullbackHom_comp` before the identifications
+{name}`differentialForms_def`. -/
 private lemma pullbackExteriorPowerComparison_comp_map_cotangentMap (f : X ⟶ Y) (g : Y ⟶ Z)
     [f.IsOver (Spec (.of R))] [g.IsOver (Spec (.of R))] (p : ℕ) :
     (Scheme.Modules.pullbackExteriorPowerComparison (f ≫ g) p).app (Z.relativeDifferentials R) ≫
@@ -171,8 +189,8 @@ private lemma pullbackExteriorPowerComparison_comp_map_cotangentMap (f : X ⟶ Y
     ((Category.assoc _ _ _).symm.trans
       (congrArg (· ≫ _) ((Scheme.Modules.pullback f).map_comp _ _).symm)))
 
-/-- The pullback of differential forms is contravariantly functorial: along `f ≫ g` it is the
-pullback along `g`, pulled back along `f`, followed by the pullback along `f`. -/
+/-- The pullback of differential forms is contravariantly functorial: along $`f \gg g` it is the
+pullback along {lean}`g`, pulled back along {lean}`f`, followed by the pullback along {lean}`f`. -/
 @[reassoc]
 theorem differentialFormsPullbackHom_comp (f : X ⟶ Y) (g : Y ⟶ Z)
     [f.IsOver (Spec (.of R))] [g.IsOver (Spec (.of R))] (p : ℕ) :
@@ -212,7 +230,7 @@ theorem differentialFormsPullbackHom_comp (f : X ⟶ Y) (g : Y ⟶ Z)
     ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Category.assoc _ _ _)))))
 
 /-- In degree one, the pullback of differential forms is the cotangent map, read through the
-identifications `Ω¹ ≅ Ω`. -/
+identifications $`\Omega^1 \cong \Omega`. -/
 @[reassoc]
 theorem differentialFormsPullbackHom_one (f : X ⟶ Y) [f.IsOver (Spec (.of R))] :
     differentialFormsPullbackHom R f 1 ≫ (differentialFormsOneIso R X).hom =
@@ -245,11 +263,11 @@ variable {R : Type u} [CommRing R] {X Y : Scheme.{u}} [X.Over (Spec (.of R))]
   [Y.Over (Spec (.of R))] [Smooth (X ↘ Spec (.of R))] [Smooth (Y ↘ Spec (.of R))]
 
 variable (R) in
-/-- **Pullback of the canonical line.** Along a morphism `f : X ⟶ Y` over `Spec R` whose cotangent
-map `f^* Ω_{Y/R} ⟶ Ω_{X/R}` is an isomorphism, such as an open immersion, the canonical line
-pulls back to the canonical line: `f^* det Ω_{Y/R} ≅ det Ω_{X/R}`. It is the pullback comparison of
-determinants `FiniteLocallyFreeSheaf.pullbackDetIso` followed by the determinant of the cotangent
-map. -/
+/-- *Pullback of the canonical line.* Along a morphism $`f : X \longrightarrow Y` over
+$`\operatorname{Spec} R` whose cotangent map $`f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}` is an
+isomorphism, such as an open immersion, the canonical line pulls back to the canonical line:
+$`f^* \det \Omega_{Y/R} \cong \det \Omega_{X/R}`. It is the pullback comparison of determinants
+{name}`FiniteLocallyFreeSheaf.pullbackDetIso` followed by the determinant of the cotangent map. -/
 def pullbackDetRelativeDifferentialsIso (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     [IsIso (cotangentMap R f)] :
     (InvertibleSheaf.pullback f).obj (FiniteLocallyFreeSheaf.relativeDifferentials R Y).det ≅
@@ -269,8 +287,9 @@ def pullbackDetRelativeDifferentialsIso (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     eqToIso (FiniteLocallyFreeSheaf.determinantCore_obj _)
 
 variable (R) in
-/-- `pullbackDetRelativeDifferentialsIso` is the pullback comparison of determinants followed by
-the determinant of the cotangent map, regarded as an isomorphism of finite locally free sheaves. -/
+/-- {name}`pullbackDetRelativeDifferentialsIso` is the pullback comparison of determinants followed
+by the determinant of the cotangent map, regarded as an isomorphism of finite locally free sheaves.
+-/
 lemma pullbackDetRelativeDifferentialsIso_def (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     [IsIso (cotangentMap R f)] :
     pullbackDetRelativeDifferentialsIso R f =
@@ -298,9 +317,10 @@ open Scheme.Modules
 variable (R : Type u) [CommRing R] {X Y Z : Scheme.{u}}
   [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] [Z.Over (Spec (.of R))]
 
-/-- The **pullback of global differential `p`-forms** `Γ(Y, Ωᵖ_{Y/R}) →ₗ[R] Γ(X, Ωᵖ_{X/R})` along a
-morphism `f : X ⟶ Y` over `Spec R`: pull a global section back to `f^* Ωᵖ_{Y/R}` and apply
-`differentialFormsPullbackHom R f p`. -/
+/-- The *pullback of global differential {lean}`p`-forms* (an $`R`-linear map from
+$`\Gamma(Y, \Omega^p_{Y/R})` to $`\Gamma(X, \Omega^p_{X/R})`) along a morphism
+$`f : X \longrightarrow Y` over $`\operatorname{Spec} R`: pull a global section back to
+$`f^* \Omega^p_{Y/R}` and apply {lean}`differentialFormsPullbackHom R f p`. -/
 def differentialFormsPullback (f : X ⟶ Y) [f.IsOver (Spec (.of R))] (p : ℕ) :
     Γ(differentialForms R (Y ↘ Spec (.of R)) p, ⊤) →ₗ[R]
       Γ(differentialForms R (X ↘ Spec (.of R)) p, ⊤) where
@@ -330,7 +350,7 @@ theorem differentialFormsPullback_id (p : ℕ) :
   rw [differentialFormsPullback_apply, differentialFormsPullbackHom_id,
     Scheme.Hom.pullbackSections_id, LinearMap.id_apply]
 
-/-- The pullback of global forms is contravariantly functorial: `(f ≫ g)^* = f^* ∘ g^*`. -/
+/-- The pullback of global forms is contravariantly functorial: $`(f \gg g)^* = f^* \circ g^*`. -/
 theorem differentialFormsPullback_comp (f : X ⟶ Y) (g : Y ⟶ Z)
     [f.IsOver (Spec (.of R))] [g.IsOver (Spec (.of R))] (p : ℕ) :
     differentialFormsPullback R (f ≫ g) p =
@@ -340,7 +360,7 @@ theorem differentialFormsPullback_comp (f : X ⟶ Y) (g : Y ⟶ Z)
   -- `(f ≫ g) ⁻¹ᵁ ⊤` and `f ⁻¹ᵁ (g ⁻¹ᵁ ⊤)` are `⊤` by definition.
   exact pullbackComp_inv_comp_app_pullbackSections f g _ _ ⊤ s
 
-/-- Equal morphisms over `Spec R` induce the same pullback of global forms. -/
+/-- Equal morphisms over $`\operatorname{Spec} R` induce the same pullback of global forms. -/
 lemma differentialFormsPullback_congr {f f' : X ⟶ Y} [f.IsOver (Spec (.of R))]
     [f'.IsOver (Spec (.of R))] (h : f = f') (p : ℕ) :
     differentialFormsPullback R f p = differentialFormsPullback R f' p := by
@@ -356,8 +376,9 @@ lemma differentialFormsPullback_comp_apply (f : X ⟶ Y) (g : Y ⟶ Z)
       differentialFormsPullback R f p (differentialFormsPullback R g p s) := by
   rw [differentialFormsPullback_comp, LinearMap.comp_apply]
 
-/-- Pullback of global `p`-forms along an isomorphism `e : X ≅ Y` over `Spec R` is a linear
-equivalence `Γ(Y, Ωᵖ_{Y/R}) ≃ₗ[R] Γ(X, Ωᵖ_{X/R})`, with inverse the pullback along `e⁻¹`. -/
+/-- Pullback of global {lean}`p`-forms along an isomorphism $`e : X \cong Y` over
+$`\operatorname{Spec} R` is a linear equivalence over $`R` from $`\Gamma(Y, \Omega^p_{Y/R})` to
+$`\Gamma(X, \Omega^p_{X/R})`, with inverse the pullback along $`e^{-1}`. -/
 def differentialFormsPullbackEquiv
     (e : Over.mk (X ↘ Spec (.of R)) ≅ Over.mk (Y ↘ Spec (.of R))) (p : ℕ) :
     Γ(differentialForms R (Y ↘ Spec (.of R)) p, ⊤) ≃ₗ[R]
@@ -373,7 +394,8 @@ def differentialFormsPullbackEquiv
       exact (differentialFormsPullback_congr R (Over.inv_left_hom_left e) p).trans
         (differentialFormsPullback_id R p))
 
-/-- The linear equivalence `differentialFormsPullbackEquiv R e p` is pullback along `e`. -/
+/-- The linear equivalence {lean}`differentialFormsPullbackEquiv R e p` is pullback along {lean}`e`.
+-/
 @[simp]
 lemma toLinearMap_differentialFormsPullbackEquiv
     (e : Over.mk (X ↘ Spec (.of R)) ≅ Over.mk (Y ↘ Spec (.of R))) (p : ℕ) :
@@ -381,7 +403,7 @@ lemma toLinearMap_differentialFormsPullbackEquiv
       differentialFormsPullback R (X := X) (Y := Y) e.hom.left p :=
   (rfl)
 
-/-- The inverse of `differentialFormsPullbackEquiv R e p` is pullback along `e⁻¹`. -/
+/-- The inverse of {lean}`differentialFormsPullbackEquiv R e p` is pullback along $`e^{-1}`. -/
 @[simp]
 lemma toLinearMap_differentialFormsPullbackEquiv_symm
     (e : Over.mk (X ↘ Spec (.of R)) ≅ Over.mk (Y ↘ Spec (.of R))) (p : ℕ) :
@@ -389,7 +411,8 @@ lemma toLinearMap_differentialFormsPullbackEquiv_symm
       differentialFormsPullback R (X := Y) (Y := X) e.inv.left p :=
   (rfl)
 
-/-- Applying `differentialFormsPullbackEquiv R e p` to a form is pulling it back along `e`. -/
+/-- Applying {lean}`differentialFormsPullbackEquiv R e p` to a form is pulling it back along
+{lean}`e`. -/
 @[simp]
 lemma differentialFormsPullbackEquiv_apply
     (e : Over.mk (X ↘ Spec (.of R)) ≅ Over.mk (Y ↘ Spec (.of R))) (p : ℕ)
@@ -398,8 +421,8 @@ lemma differentialFormsPullbackEquiv_apply
       differentialFormsPullback R (X := X) (Y := Y) e.hom.left p s :=
   (rfl)
 
-/-- Applying the inverse of `differentialFormsPullbackEquiv R e p` to a form is pulling it back
-along `e⁻¹`. -/
+/-- Applying the inverse of {lean}`differentialFormsPullbackEquiv R e p` to a form is pulling it
+back along $`e^{-1}`. -/
 @[simp]
 lemma differentialFormsPullbackEquiv_symm_apply
     (e : Over.mk (X ↘ Spec (.of R)) ≅ Over.mk (Y ↘ Spec (.of R))) (p : ℕ)
@@ -414,9 +437,9 @@ section Automorphisms
 
 variable (R : Type u) [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
 
-/-- The **representation of the automorphism group** of `X` over `Spec R` on global differential
-`p`-forms, by inverse pullback `g ↦ (g⁻¹)^*`. Automorphisms compose as maps and pullback reverses
-composition, so inverse pullback is the left action. -/
+/-- The *representation of the automorphism group* of {lean}`X` over $`\operatorname{Spec} R` on
+global differential {lean}`p`-forms, by inverse pullback $`g \mapsto (g^{-1})^*`. Automorphisms
+compose as maps and pullback reverses composition, so inverse pullback is the left action. -/
 def differentialFormsRepresentation (p : ℕ) :
     Representation R (Aut (Over.mk (X ↘ Spec (.of R))))
       Γ(differentialForms R (X ↘ Spec (.of R)) p, ⊤) where
@@ -428,21 +451,21 @@ def differentialFormsRepresentation (p : ℕ) :
     (by rw [Aut.mul_asIso, Iso.trans_inv, Over.comp_left]) p).trans
       (differentialFormsPullback_comp R (X := X) (Y := X) (Z := X) _ _ p)
 
-/-- The automorphism `g` acts on global forms by pullback along its inverse. -/
+/-- The automorphism {lean}`g` acts on global forms by pullback along its inverse. -/
 @[simp]
 lemma differentialFormsRepresentation_apply (p : ℕ) (g : Aut (Over.mk (X ↘ Spec (.of R)))) :
     differentialFormsRepresentation R X p g =
       differentialFormsPullback R (X := X) (Y := X) g.asIso.inv.left p :=
   (rfl)
 
-/-- The inverse of `g` acts on global forms by pullback along `g`. -/
+/-- The inverse of {lean}`g` acts on global forms by pullback along {lean}`g`. -/
 lemma differentialFormsRepresentation_inv_apply (p : ℕ) (g : Aut (Over.mk (X ↘ Spec (.of R)))) :
     differentialFormsRepresentation R X p g⁻¹ =
       differentialFormsPullback R (X := X) (Y := X) g.asIso.hom.left p := by
   rw [differentialFormsRepresentation_apply, Aut.inv_asIso, Iso.symm_inv]
 
-/-- An automorphism acts trivially on global `p`-forms exactly when its pullback fixes every global
-`p`-form: pullback and inverse pullback have the same fixed forms. -/
+/-- An automorphism acts trivially on global {lean}`p`-forms exactly when its pullback fixes every
+global {lean}`p`-form: pullback and inverse pullback have the same fixed forms. -/
 theorem mem_ker_differentialFormsRepresentation_iff (p : ℕ)
     (g : Aut (Over.mk (X ↘ Spec (.of R)))) :
     g ∈ (differentialFormsRepresentation R X p).ker ↔
@@ -453,9 +476,10 @@ theorem mem_ker_differentialFormsRepresentation_iff (p : ℕ)
 
 variable {X} {Y : Scheme.{u}} [Y.Over (Spec (.of R))]
 
-/-- Conjugating an automorphism `g` of `X` by an isomorphism `e : X ≅ Y` over `Spec R` conjugates
-its action on global `p`-forms by the pullback equivalence along `e`: the automorphism
-`e ∘ g ∘ e⁻¹` of `Y` acts as `(e⁻¹)^* ∘ (g⁻¹)^* ∘ e^*`. -/
+/-- Conjugating an automorphism {lean}`g` of {lean}`X` by an isomorphism $`e : X \cong Y` over
+$`\operatorname{Spec} R` conjugates its action on global {lean}`p`-forms by the pullback equivalence
+along {lean}`e`: the automorphism $`e \circ g \circ e^{-1}` of {lean}`Y` acts as
+$`(e^{-1})^* \circ (g^{-1})^* \circ e^*`. -/
 theorem differentialFormsRepresentation_autMulEquivOfIso (p : ℕ)
     (e : Over.mk (X ↘ Spec (.of R)) ≅ Over.mk (Y ↘ Spec (.of R)))
     (g : Aut (Over.mk (X ↘ Spec (.of R)))) :
@@ -468,8 +492,8 @@ theorem differentialFormsRepresentation_autMulEquivOfIso (p : ℕ)
   rw [← differentialFormsPullback_comp, ← differentialFormsPullback_comp]
   exact differentialFormsPullback_congr R (by simp) p
 
-/-- Conjugation by an isomorphism `e : X ≅ Y` over `Spec R` carries the automorphisms of `X` acting
-trivially on global `p`-forms onto those of `Y`. -/
+/-- Conjugation by an isomorphism $`e : X \cong Y` over $`\operatorname{Spec} R` carries the
+automorphisms of {lean}`X` acting trivially on global {lean}`p`-forms onto those of {lean}`Y`. -/
 theorem map_ker_differentialFormsRepresentation_autMulEquivOfIso (p : ℕ)
     (e : Over.mk (X ↘ Spec (.of R)) ≅ Over.mk (Y ↘ Spec (.of R))) :
     (differentialFormsRepresentation R X p).ker.map (Aut.autMulEquivOfIso e).toMonoidHom =

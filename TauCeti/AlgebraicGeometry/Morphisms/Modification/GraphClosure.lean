@@ -12,69 +12,78 @@ public import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 import Mathlib.AlgebraicGeometry.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph closure in Chow's lemma
 
-Let `f : X ⟶ S` and `q : P ⟶ S` be morphisms of schemes, let `U ⊆ X` be an open subscheme with
-quasi-compact inclusion, and let `g : U ⟶ P` be a morphism over `S`. The graph of `g` is an
-immersion `U ⟶ X ×_S P`, and its scheme-theoretic image `X*` is the *graph closure* of `g`.
-This is the construction at the heart of the proof of Chow's lemma (Stacks, Lemma 30.18.1
-(0200)), where `P` is a fibre product of projective schemes over `S` into which the members of an
-affine open cover of `X` embed.
+Let $`f : X \longrightarrow S` and $`q : P \longrightarrow S` be morphisms of schemes, let
+$`U \subseteq X` be an open subscheme with quasi-compact inclusion, and let
+$`g : U \longrightarrow P` be a morphism over $`S`. The graph of $`g` is an immersion
+$`U \longrightarrow X \times_S P`, and its scheme-theoretic image $`X^*` is the _graph closure_ of
+$`g`. This is the construction at the heart of the proof of Chow's lemma (Stacks, Lemma 30.18.1
+(0200)), where $`P` is a fibre product of projective schemes over $`S` into which the members of an
+affine open cover of $`X` embed.
 
-When `q` is quasi-separated, the graph is quasi-compact, so `U` is scheme-theoretically dense in
-`X*`, and stays so in every open of `X*` containing it. Hence two morphisms from such an open to
-a separated scheme over a base, agreeing over the base, are equal once they agree on `U`. This
+When $`q` is quasi-separated, the graph is quasi-compact, so $`U` is scheme-theoretically dense in
+$`X^*`, and stays so in every open of $`X^*` containing it. Hence two morphisms from such an open to
+a separated scheme over a base, agreeing over the base, are equal once they agree on $`U`. This
 gives the two properties of the construction used in Chow's lemma:
 
-* for `q` separated, the projection `X* ⟶ X` is an isomorphism over `U`; it is proper when `q`
-  is, and then a modification when `U` is dense in `X`;
-* if `q` is quasi-separated, `X` is separated over `S` and covered by opens `V i` containing `U`,
-  and each `V i` is embedded by an open immersion `j i : V i ⟶ P' i` over `S` into a separated
-  `S`-scheme `P' i` receiving a morphism `h i : P ⟶ P' i` over `S` with `g ≫ h i` the
-  restriction of `j i` to `U`, then the projection `X* ⟶ P` is an immersion. On the open of `X*`
-  where `X* ⟶ P' i` lands in the image of `j i`, the first projection factors through the
-  second, so there `X*` is cut out of `P` as a graph.
+* for $`q` separated, the projection $`X^* \longrightarrow X` is an isomorphism over $`U`; it is
+  proper when $`q` is, and then a modification when $`U` is dense in $`X`;
+* if $`q` is quasi-separated, $`X` is separated over $`S` and covered by opens $`V i` containing
+  $`U`, and each $`V i` is embedded by an open immersion $`j i : V i \longrightarrow P' i` over $`S`
+  into a separated $`S`-scheme $`P' i` receiving a morphism $`h i : P \longrightarrow P' i` over
+  $`S` with $`g \gg h i` the restriction of $`j i` to $`U`, then the projection
+  $`X^* \longrightarrow P` is an immersion. On the open of $`X^*` where $`X^* \longrightarrow P' i`
+  lands in the image of $`j i`, the first projection factors through the second, so there $`X^*` is
+  cut out of $`P` as a graph.
 
-These two properties need no Noetherian, reducedness or irreducibility hypothesis:
-scheme-theoretic density replaces topological density, and the quasi-compactness of `U ⟶ X`
-(with `q` quasi-separated) keeps it under restriction to opens.
+These two properties need no Noetherian, reducedness or irreducibility hypothesis: scheme-theoretic
+density replaces topological density, and the quasi-compactness of $`U \longrightarrow X` (with $`q`
+quasi-separated) keeps it under restriction to opens.
 
-The graph restricted to an open `V ⊆ U` whose inclusion into `U` is scheme-theoretically dominant
-(for instance `U` reduced and `V` dense in `U`), which is the graph of the restriction of `g` to
-`V` (`homOfLE_comp_opensGraph`), has the same kernel, hence the same scheme-theoretic image
-(`ker_opensGraph_homOfLE_comp`).
+The graph restricted to an open $`V \subseteq U` whose inclusion into $`U` is scheme-theoretically
+dominant (for instance $`U` reduced and $`V` dense in $`U`), which is the graph of the restriction
+of $`g` to $`V`
+({forward (full := TauCeti.AlgebraicGeometry.homOfLE_comp_opensGraph)}`homOfLE_comp_opensGraph`),
+has the same kernel, hence the same scheme-theoretic image
+({forward (full := TauCeti.AlgebraicGeometry.ker_opensGraph_homOfLE_comp)}`ker_opensGraph_homOfLE_comp`).
 
-For `q` quasi-separated and `U ⟶ X` quasi-compact (which hold automatically when `f` and `q` are
-locally of finite type over a field), the inclusion of `U` into the graph closure is an open
-immersion. Adding an irreducibility hypothesis, this gives the dimension: over a field, for `X`
-irreducible, `U` nonempty and `f`, `q` locally of finite type, the graph closure has the dimension
-of `X`.
+For $`q` quasi-separated and $`U \longrightarrow X` quasi-compact (which hold automatically when
+$`f` and $`q` are locally of finite type over a field), the inclusion of $`U` into the graph closure
+is an open immersion. Adding an irreducibility hypothesis, this gives the dimension: over a field,
+for $`X` irreducible, $`U` nonempty and $`f`, $`q` locally of finite type, the graph closure has the
+dimension of $`X`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.graphClosure f q U g hg`: the scheme-theoretic image of the graph
-  `U ⟶ X ×_S P` of `g`.
-* `TauCeti.AlgebraicGeometry.graphClosureFst`, `TauCeti.AlgebraicGeometry.graphClosureSnd`: its
-  projections to `X` and to `P`.
-* `TauCeti.AlgebraicGeometry.toGraphClosure`: the inclusion of `U` into the graph closure, an
-  immersion through which the graph factors.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry)}`graphClosure f q U g h`: the scheme-theoretic
+  image of the graph $`U \longrightarrow X \times_S P` of $`g`.
+* {forward}`TauCeti.AlgebraicGeometry.graphClosureFst`,
+  {forward}`TauCeti.AlgebraicGeometry.graphClosureSnd`: its projections to $`X` and to $`P`.
+* {forward}`TauCeti.AlgebraicGeometry.toGraphClosure`: the inclusion of $`U` into the graph closure,
+  an immersion through which the graph factors.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isIso_graphClosureFst_restrict`: for `q` separated and `U ⟶ X`
-  quasi-compact, the projection to `X` is an isomorphism over `U`.
-* `TauCeti.AlgebraicGeometry.ker_opensGraph_homOfLE_comp`: for an open `V ⊆ U` whose inclusion
-  into `U` is scheme-theoretically dominant, the graph of the restriction of `g` to `V` has the
-  same kernel as the graph of `g`.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_graphClosure`: over a field, for `X` irreducible,
-  `U` nonempty, and `f`, `q` locally of finite type, the graph closure has the dimension of `X`.
-* `TauCeti.AlgebraicGeometry.isModification_graphClosureFst`: for `q` proper, `U ⟶ X`
-  quasi-compact and `U` dense, the projection to `X` is a modification.
-* `TauCeti.AlgebraicGeometry.isImmersion_graphClosureSnd`: for `f` separated, `q`
-  quasi-separated and `U ⟶ X` quasi-compact, given open immersions over `S` of a cover of `X` into
-  separated `S`-schemes, compatible with `g`, the projection to `P` is an immersion.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_graphClosureFst_restrict`: for $`q` separated and
+  $`U \longrightarrow X` quasi-compact, the projection to $`X` is an isomorphism over $`U`.
+* {forward}`TauCeti.AlgebraicGeometry.ker_opensGraph_homOfLE_comp`: for an open $`V \subseteq U`
+  whose inclusion into $`U` is scheme-theoretically dominant, the graph of the restriction of $`g`
+  to $`V` has the same kernel as the graph of $`g`.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_graphClosure`: over a field, for $`X`
+  irreducible, $`U` nonempty, and $`f`, $`q` locally of finite type, the graph closure has the
+  dimension of $`X`.
+* {forward}`TauCeti.AlgebraicGeometry.isModification_graphClosureFst`: for $`q` proper,
+  $`U \longrightarrow X` quasi-compact and $`U` dense, the projection to $`X` is a modification.
+* {forward}`TauCeti.AlgebraicGeometry.isImmersion_graphClosureSnd`: for $`f` separated, $`q`
+  quasi-separated and $`U \longrightarrow X` quasi-compact, given open immersions over $`S` of a
+  cover of $`X` into separated $`S`-schemes, compatible with $`g`, the projection to $`P` is an
+  immersion.
 
 ## References
 
@@ -96,7 +105,8 @@ universe u
 variable {X S P : Scheme.{u}} (f : X ⟶ S) (q : P ⟶ S) (U : X.Opens) (g : U.toScheme ⟶ P)
   (hg : g ≫ q = U.ι ≫ f)
 
-/-- The graph `U ⟶ X ×_S P` of a morphism `g : U ⟶ P` over `S` defined on an open `U ⊆ X`. -/
+/-- The graph $`U \longrightarrow X \times_S P` of a morphism $`g : U \longrightarrow P` over
+{lean}`S` defined on an open $`U \subseteq X`. -/
 def opensGraph : U.toScheme ⟶ pullback f q :=
   pullback.lift U.ι g hg.symm
 
@@ -115,7 +125,7 @@ instance : IsImmersion (opensGraph f q U g hg) := by
     infer_instance
   exact IsImmersion.of_comp _ (pullback.fst f q)
 
-/-- The graph of a morphism to a quasi-separated `S`-scheme, defined on an open with
+/-- The graph of a morphism to a quasi-separated {lean}`S`-scheme, defined on an open with
 quasi-compact inclusion, is quasi-compact. -/
 instance [QuasiCompact U.ι] [QuasiSeparated q] : QuasiCompact (opensGraph f q U g hg) := by
   have : QuasiCompact (opensGraph f q U g hg ≫ pullback.fst f q) := by
@@ -124,8 +134,8 @@ instance [QuasiCompact U.ι] [QuasiSeparated q] : QuasiCompact (opensGraph f q U
   exact QuasiCompact.of_comp _ (pullback.fst f q)
 
 variable {f q U g hg} in
-/-- Restricting the graph of `g` to an open `V ⊆ U` gives the graph of the restriction of `g` to
-`V`. -/
+/-- Restricting the graph of {lean}`g` to an open $`V \subseteq U` gives the graph of the
+restriction of {lean}`g` to {lean}`V`. -/
 @[reassoc]
 theorem homOfLE_comp_opensGraph {V : X.Opens} (hVU : V ≤ U) :
     X.homOfLE hVU ≫ opensGraph f q U g hg =
@@ -134,9 +144,10 @@ theorem homOfLE_comp_opensGraph {V : X.Opens} (hVU : V ≤ U) :
   apply pullback.hom_ext <;> simp
 
 variable {f q U g hg} in
-/-- For an open `V ⊆ U` whose inclusion into `U` is scheme-theoretically dominant (for instance
-`U` reduced and `V` dense in `U`, `AlgebraicGeometry.Opens.isSchemeTheoreticallyDominant_homOfLE`),
-the graph of the restriction of `g` to `V` has the same kernel as the graph of `g`, hence the same
+/-- For an open $`V \subseteq U` whose inclusion into {lean}`U` is scheme-theoretically dominant
+(for instance {lean}`U` reduced and {lean}`V` dense in {lean}`U`,
+{name}`AlgebraicGeometry.Opens.isSchemeTheoreticallyDominant_homOfLE`), the graph of the restriction
+of {lean}`g` to {lean}`V` has the same kernel as the graph of {lean}`g`, hence the same
 scheme-theoretic image. -/
 theorem ker_opensGraph_homOfLE_comp {V : X.Opens} (hVU : V ≤ U)
     [IsSchemeTheoreticallyDominant (X.homOfLE hVU)] :
@@ -145,30 +156,30 @@ theorem ker_opensGraph_homOfLE_comp {V : X.Opens} (hVU : V ≤ U)
       (opensGraph f q U g hg).ker := by
   rw [← homOfLE_comp_opensGraph, Scheme.Hom.ker_comp_of_isSchemeTheoreticallyDominant]
 
-/-- The *graph closure* of `g : U ⟶ P` over `S`: the scheme-theoretic image of the graph of `g`
-in `X ×_S P`. -/
+/-- The _graph closure_ of $`g : U \longrightarrow P` over {lean}`S`: the scheme-theoretic image of
+the graph of {lean}`g` in $`X \times_S P`. -/
 abbrev graphClosure : Scheme.{u} :=
   (opensGraph f q U g hg).image
 
-/-- The projection of the graph closure to `X`. -/
+/-- The projection of the graph closure to {lean}`X`. -/
 def graphClosureFst : graphClosure f q U g hg ⟶ X :=
   (opensGraph f q U g hg).imageι ≫ pullback.fst f q
 
-/-- The projection of the graph closure to `P`. -/
+/-- The projection of the graph closure to {lean}`P`. -/
 def graphClosureSnd : graphClosure f q U g hg ⟶ P :=
   (opensGraph f q U g hg).imageι ≫ pullback.snd f q
 
-/-- The projection of the graph closure to `X` is the closed immersion of the graph closure into
-`X ×_S P` followed by the first projection. -/
+/-- The projection of the graph closure to {lean}`X` is the closed immersion of the graph closure
+into $`X \times_S P` followed by the first projection. -/
 theorem graphClosureFst_def :
     graphClosureFst f q U g hg = (opensGraph f q U g hg).imageι ≫ pullback.fst f q := (rfl)
 
-/-- The projection of the graph closure to `P` is the closed immersion of the graph closure into
-`X ×_S P` followed by the second projection. -/
+/-- The projection of the graph closure to {lean}`P` is the closed immersion of the graph closure
+into $`X \times_S P` followed by the second projection. -/
 theorem graphClosureSnd_def :
     graphClosureSnd f q U g hg = (opensGraph f q U g hg).imageι ≫ pullback.snd f q := (rfl)
 
-/-- The inclusion of `U` into the graph closure of `g`. -/
+/-- The inclusion of {lean}`U` into the graph closure of {lean}`g`. -/
 abbrev toGraphClosure : U.toScheme ⟶ graphClosure f q U g hg :=
   (opensGraph f q U g hg).toImage
 
@@ -187,42 +198,42 @@ theorem graphClosureFst_comp :
     graphClosureFst f q U g hg ≫ f = graphClosureSnd f q U g hg ≫ q := by
   simp [graphClosureFst_def, graphClosureSnd_def, pullback.condition]
 
-/-- The projection of the graph closure to `X` is proper when `q` is. -/
+/-- The projection of the graph closure to {lean}`X` is proper when {lean}`q` is. -/
 instance [IsProper q] : IsProper (graphClosureFst f q U g hg) := by
   rw [graphClosureFst_def]
   infer_instance
 
-/-- The projection of the graph closure to `P` is proper when `f` is. -/
+/-- The projection of the graph closure to {lean}`P` is proper when {lean}`f` is. -/
 instance [IsProper f] : IsProper (graphClosureSnd f q U g hg) := by
   rw [graphClosureSnd_def]
   infer_instance
 
-/-- The projection of the graph closure to `X` is separated when `q` is. -/
+/-- The projection of the graph closure to {lean}`X` is separated when {lean}`q` is. -/
 instance [IsSeparated q] : IsSeparated (graphClosureFst f q U g hg) := by
   rw [graphClosureFst_def]
   infer_instance
 
-/-- The projection of the graph closure to `P` is separated when `f` is. -/
+/-- The projection of the graph closure to {lean}`P` is separated when {lean}`f` is. -/
 instance [IsSeparated f] : IsSeparated (graphClosureSnd f q U g hg) := by
   rw [graphClosureSnd_def]
   infer_instance
 
-/-- The projection of the graph closure to `X` is quasi-compact when `q` is. -/
+/-- The projection of the graph closure to {lean}`X` is quasi-compact when {lean}`q` is. -/
 instance [QuasiCompact q] : QuasiCompact (graphClosureFst f q U g hg) := by
   rw [graphClosureFst_def]
   infer_instance
 
-/-- The projection of the graph closure to `P` is quasi-compact when `f` is. -/
+/-- The projection of the graph closure to {lean}`P` is quasi-compact when {lean}`f` is. -/
 instance [QuasiCompact f] : QuasiCompact (graphClosureSnd f q U g hg) := by
   rw [graphClosureSnd_def]
   infer_instance
 
-/-- The projection of the graph closure to `X` is locally of finite type when `q` is. -/
+/-- The projection of the graph closure to {lean}`X` is locally of finite type when {lean}`q` is. -/
 instance [LocallyOfFiniteType q] : LocallyOfFiniteType (graphClosureFst f q U g hg) := by
   rw [graphClosureFst_def]
   infer_instance
 
-/-- The projection of the graph closure to `P` is locally of finite type when `f` is. -/
+/-- The projection of the graph closure to {lean}`P` is locally of finite type when {lean}`f` is. -/
 instance [LocallyOfFiniteType f] : LocallyOfFiniteType (graphClosureSnd f q U g hg) := by
   rw [graphClosureSnd_def]
   infer_instance
@@ -231,9 +242,10 @@ variable [QuasiCompact U.ι] [QuasiSeparated q]
 
 variable {f q U g hg}
 
-/-- For `U ⟶ X` quasi-compact and `q` quasi-separated, two morphisms `a` and `b` from an open of
-the graph closure containing `U` to a scheme `T` separated over a base `B` by `s : T ⟶ B` are
-equal if `a ≫ s = b ≫ s` and `a` and `b` agree on `U`. -/
+/-- For $`U \longrightarrow X` quasi-compact and {lean}`q` quasi-separated, two morphisms {lean}`a`
+and {lean}`b` from an open of the graph closure containing {lean}`U` to a scheme {lean}`T` separated
+over a base {lean}`B` by $`s : T \longrightarrow B` are equal if $`a \gg s = b \gg s` and {lean}`a`
+and {lean}`b` agree on {lean}`U`. -/
 theorem graphClosure_opens_hom_ext {T B : Scheme.{u}} (s : T ⟶ B) [IsSeparated s]
     (O : (graphClosure f q U g hg).Opens) (hO : Set.range (toGraphClosure f q U g hg) ⊆ O)
     {a b : O.toScheme ⟶ T} (hab : a ≫ s = b ≫ s)
@@ -243,7 +255,8 @@ theorem graphClosure_opens_hom_ext {T B : Scheme.{u}} (s : T ⟶ B) [IsSeparated
   ext_of_isSchemeTheoreticallyDominant _ s hab h
 
 omit [QuasiCompact U.ι] [QuasiSeparated q] in
-/-- The inclusion of `U` into the graph closure lands in the preimage of every open `V ⊇ U`. -/
+/-- The inclusion of {lean}`U` into the graph closure lands in the preimage of every open
+$`V \supseteq U`. -/
 theorem range_toGraphClosure_subset_preimage {V : X.Opens} (hUV : U ≤ V) :
     Set.range (toGraphClosure f q U g hg) ⊆ graphClosureFst f q U g hg ⁻¹ᵁ V := by
   rintro _ ⟨x, rfl⟩
@@ -255,8 +268,8 @@ theorem range_toGraphClosure_subset_preimage {V : X.Opens} (hUV : U ≤ V) :
   exact hUV hx
 
 omit [QuasiCompact U.ι] [QuasiSeparated q] in
-/-- On the preimage of an open `V ⊇ U`, the corestricted inclusion of `U` followed by the
-restricted first projection is the inclusion of `U` into `V`. -/
+/-- On the preimage of an open $`V \supseteq U`, the corestricted inclusion of {lean}`U` followed by
+the restricted first projection is the inclusion of {lean}`U` into {lean}`V`. -/
 @[reassoc]
 theorem lift_graphClosureFst_restrict {V : X.Opens} (hUV : U ≤ V) :
     IsOpenImmersion.lift (graphClosureFst f q U g hg ⁻¹ᵁ V).ι (toGraphClosure f q U g hg)
@@ -265,8 +278,8 @@ theorem lift_graphClosureFst_restrict {V : X.Opens} (hUV : U ≤ V) :
   simp [← cancel_mono V.ι]
 
 omit [QuasiSeparated q] in
-/-- For `q` separated and `U ⟶ X` quasi-compact, on the preimage of `U` the projection to `P` is
-the projection to `U` followed by `g`. -/
+/-- For {lean}`q` separated and $`U \longrightarrow X` quasi-compact, on the preimage of {lean}`U`
+the projection to {lean}`P` is the projection to {lean}`U` followed by {lean}`g`. -/
 theorem graphClosureFst_restrict_comp [IsSeparated q] :
     (graphClosureFst f q U g hg ∣_ U) ≫ g =
       (graphClosureFst f q U g hg ⁻¹ᵁ U).ι ≫ graphClosureSnd f q U g hg := by
@@ -276,8 +289,9 @@ theorem graphClosureFst_restrict_comp [IsSeparated q] :
     simp
 
 omit [QuasiSeparated q] in
-/-- **The graph closure is an isomorphism over `U`.** For `q` separated and `U ⟶ X`
-quasi-compact, the projection of the graph closure to `X` is an isomorphism over `U`. -/
+/-- *The graph closure is an isomorphism over {lean}`U`.* For {lean}`q` separated and
+$`U \longrightarrow X` quasi-compact, the projection of the graph closure to {lean}`X` is an
+isomorphism over {lean}`U`. -/
 instance isIso_graphClosureFst_restrict [IsSeparated q] :
     IsIso (graphClosureFst f q U g hg ∣_ U) := by
   have hO := range_toGraphClosure_subset_preimage (hg := hg) (le_refl U)
@@ -293,9 +307,9 @@ instance isIso_graphClosureFst_restrict [IsSeparated q] :
       graphClosureFst_restrict_comp, graphClosureSnd_def]
 
 omit [QuasiSeparated q] in
-/-- **The graph closure is a modification.** When `q` is proper, `U ⟶ X` is quasi-compact and
-`U` is dense in `X`, the projection of the graph closure to `X` is a modification, an isomorphism
-over `U`. -/
+/-- *The graph closure is a modification.* When {lean}`q` is proper, $`U \longrightarrow X` is
+quasi-compact and {lean}`U` is dense in {lean}`X`, the projection of the graph closure to {lean}`X`
+is a modification, an isomorphism over {lean}`U`. -/
 theorem isModification_graphClosureFst [IsProper q] (hU : Dense (U : Set X)) :
     IsModification (graphClosureFst f q U g hg) where
   exists_isIso_morphismRestrict :=
@@ -309,10 +323,11 @@ variable {V : X.Opens} (hUV : U ≤ V) {P' : Scheme.{u}} {q' : P' ⟶ S} {h : P 
   (hgj : g ≫ h = X.homOfLE hUV ≫ j)
 
 include hh hj hgj in
-/-- Let `U ⟶ X` be quasi-compact and `q` quasi-separated. If `V ⊇ U` embeds openly over `S` into a
-separated `S`-scheme `P'`, compatibly with `g` and a map `h : P ⟶ P'` over `S`, then the
-projection of the graph closure to `P` maps the preimage of `V` into the preimage under `h` of
-the image of `V`. -/
+/-- Let $`U \longrightarrow X` be quasi-compact and {lean}`q` quasi-separated. If $`V \supseteq U`
+embeds openly over {lean}`S` into a separated {lean}`S`-scheme {lean}`P'`, compatibly with {lean}`g`
+and a map $`h : P \longrightarrow P'` over {lean}`S`, then the projection of the graph closure to
+{lean}`P` maps the preimage of {lean}`V` into the preimage under {lean}`h` of the image of
+{lean}`V`. -/
 theorem graphClosureFst_preimage_le [IsSeparated q'] :
     graphClosureFst f q U g hg ⁻¹ᵁ V ≤ graphClosureSnd f q U g hg ⁻¹ᵁ h ⁻¹ᵁ j.opensRange := by
   have key : (graphClosureFst f q U g hg ∣_ V) ≫ j =
@@ -330,11 +345,12 @@ theorem graphClosureFst_preimage_le [IsSeparated q'] :
   exact ⟨_, this⟩
 
 include hh hj hgj in
-/-- Let `f` be separated, `U ⟶ X` quasi-compact and `q` quasi-separated, and let `V ⊇ U` embed
-openly over `S` into `P'`, compatibly with `g` and a map `h : P ⟶ P'` over `S`. Where the
-projection of the graph closure to `P'` lands in the image of `V`, the projection to `X` is
-determined by the projection to `P`: it is the composite of the projection to `P`, the map `h`
-and the inverse of `j`. -/
+/-- Let {lean}`f` be separated, $`U \longrightarrow X` quasi-compact and {lean}`q` quasi-separated,
+and let $`V \supseteq U` embed openly over {lean}`S` into {lean}`P'`, compatibly with {lean}`g` and
+a map $`h : P \longrightarrow P'` over {lean}`S`. Where the projection of the graph closure to
+{lean}`P'` lands in the image of {lean}`V`, the projection to {lean}`X` is determined by the
+projection to {lean}`P`: it is the composite of the projection to {lean}`P`, the map {lean}`h` and
+the inverse of {lean}`j`. -/
 theorem graphClosureSnd_restrict_comp [IsSeparated f] :
     (graphClosureSnd f q U g hg ∣_ h ⁻¹ᵁ j.opensRange) ≫ (h ∣_ j.opensRange) ≫
         j.isoOpensRange.inv ≫ V.ι =
@@ -359,9 +375,9 @@ theorem graphClosureSnd_restrict_comp [IsSeparated f] :
     simp
 
 include hh hj hgj in
-/-- In the setting of `graphClosureSnd_restrict_comp` (`f` separated, `U ⟶ X` quasi-compact, `q`
-quasi-separated), over the preimage under `h` of the image of `V`, the projection of the graph
-closure to `P` is an immersion. -/
+/-- In the setting of {name}`graphClosureSnd_restrict_comp` ({lean}`f` separated,
+$`U \longrightarrow X` quasi-compact, {lean}`q` quasi-separated), over the preimage under {lean}`h`
+of the image of {lean}`V`, the projection of the graph closure to {lean}`P` is an immersion. -/
 theorem isImmersion_graphClosureSnd_restrict [IsSeparated f] :
     IsImmersion (graphClosureSnd f q U g hg ∣_ h ⁻¹ᵁ j.opensRange) := by
   let σ : (h ⁻¹ᵁ j.opensRange).toScheme ⟶ pullback f q :=
@@ -381,11 +397,12 @@ theorem isImmersion_graphClosureSnd_restrict [IsSeparated f] :
 
 end Immersion
 
-/-- **The graph closure embeds into `P`.** Suppose that `f` is separated, `q` is quasi-separated
-and `U ⟶ X` is quasi-compact, that `X` is covered by opens `V i` containing `U`, each embedded by
-an open immersion `j i : V i ⟶ P' i` over `S` into a separated `S`-scheme `P' i`, and that
-`h i : P ⟶ P' i` are morphisms over `S` with `g ≫ h i` the restriction of `j i` to `U`. Then the
-projection of the graph closure to `P` is an immersion. -/
+/-- *The graph closure embeds into {lean}`P`.* Suppose that {lean}`f` is separated, {lean}`q` is
+quasi-separated and $`U \longrightarrow X` is quasi-compact, that {lean}`X` is covered by opens
+$`V i` containing {lean}`U`, each embedded by an open immersion $`j i : V i \longrightarrow P' i`
+over {lean}`S` into a separated {lean}`S`-scheme $`P' i`, and that $`h i : P \longrightarrow P' i`
+are morphisms over {lean}`S` with $`g \gg h i` the restriction of $`j i` to {lean}`U`. Then the
+projection of the graph closure to {lean}`P` is an immersion. -/
 theorem isImmersion_graphClosureSnd [IsSeparated f] {ι : Type*} {V : ι → X.Opens}
     (hV : iSup V = ⊤) (hUV : ∀ i, U ≤ V i) {P' : ι → Scheme.{u}} {q' : ∀ i, P' i ⟶ S}
     [∀ i, IsSeparated (q' i)] {h : ∀ i, P ⟶ P' i} (hh : ∀ i, h i ≫ q' i = q)
@@ -408,9 +425,9 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- **The dimension of the graph closure.** Over a field `K`, for `X` irreducible, `U` nonempty,
-and `f` and `q` locally of finite type, the graph closure has the topological Krull dimension of
-`X`. -/
+/-- *The dimension of the graph closure.* Over a field {lean}`K`, for {lean}`X` irreducible,
+{lean}`U` nonempty, and {lean}`f` and {lean}`q` locally of finite type, the graph closure has the
+topological Krull dimension of {lean}`X`. -/
 theorem topologicalKrullDim_graphClosure {K : Type u} [Field K] {X P : Scheme.{u}}
     {f : X ⟶ Spec (.of K)} {q : P ⟶ Spec (.of K)} {U : X.Opens} {g : U.toScheme ⟶ P}
     (hg : g ≫ q = U.ι ≫ f) [LocallyOfFiniteType f] [LocallyOfFiniteType q]

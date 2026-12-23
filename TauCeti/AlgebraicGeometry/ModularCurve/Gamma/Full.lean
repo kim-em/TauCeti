@@ -8,33 +8,40 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.DrinfeldBasis.Locus
 public import TauCeti.AlgebraicGeometry.ModularCurve.FullLevel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relative representability of `[Γ(N)]`
+# Relative representability of $`[\Gamma(N)]`
 
-Let `E/S` be an elliptic curve and `N` a positive integer. The product
-`E[N] ×_S E[N]` carries the universal homomorphism `(ℤ/Nℤ)² →* E`. After base changing `E` to
-this product, being a Drinfeld basis is a closed condition. Its closed locus is the scheme
-`EllObj.drinfeldBasisScheme X N`.
+Let $`E/S` be an elliptic curve and $`N` a positive integer. The product $`E[N] \times_S E[N]`
+carries the universal homomorphism from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E`. After base changing
+$`E` to this product, being a Drinfeld basis is a closed condition. Its closed locus is the scheme
+{forward}`TauCeti.AlgebraicGeometry.EllObj.drinfeldBasisScheme` of $`X` and $`N`.
 
-For every scheme `T` over `S`, morphisms from `T` to this closed locus are naturally equivalent to
-Drinfeld bases of the base change `E_T` (`ModuliProblem.gammaBaseChangeEquiv`). Consequently the
-integral moduli problem `[Γ(N)]` is relatively representable by a finite scheme over every object
-of `Ell/B` (`ModuliProblem.gammaRelRepData` and
-`ModuliProblem.hasProperty_isFinite_gammaRelRepData`). No invertibility hypothesis on `N` is used.
+For every scheme $`T` over $`S`, morphisms from $`T` to this closed locus are naturally equivalent
+to Drinfeld bases of the base change $`E_T`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.gammaBaseChangeEquiv)}`ModuliProblem.gammaBaseChangeEquiv`).
+Consequently the integral moduli problem $`[\Gamma(N)]` is relatively representable by a finite
+scheme over every object of $`\operatorname{Ell}/B`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.gammaRelRepData)}`ModuliProblem.gammaRelRepData`
+and
+{forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.hasProperty_isFinite_gammaRelRepData)}`ModuliProblem.hasProperty_isFinite_gammaRelRepData`).
+No invertibility hypothesis on $`N` is used.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllObj.drinfeldBasisScheme`: the closed subscheme of
-  `E[N] ×_S E[N]` parametrising Drinfeld bases.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaBaseChangeEquiv`: the natural equivalence between
-  points of that scheme and `[Γ(N)]`-structures on a base change.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaRelRepData`: relative-representability data for
-  `[Γ(N)]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.drinfeldBasisScheme`: the closed subscheme of
+  $`E[N] \times_S E[N]` parametrising Drinfeld bases.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaBaseChangeEquiv`: the natural equivalence
+  between points of that scheme and $`[\Gamma(N)]`-structures on a base change.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaRelRepData`: relative-representability data
+  for $`[\Gamma(N)]`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, §3.1 and Theorem 3.6.0.
 -/
 
@@ -51,12 +58,14 @@ namespace EllObj
 
 variable {B : Scheme.{u}} (X : EllObj B) (N : ℕ) [NeZero N]
 
-/-- The ambient scheme `E[N] ×_S E[N]` carrying the universal pair of `N`-torsion points. -/
+/-- The ambient scheme $`E[N] \times_S E[N]` carrying the universal pair of {lean}`N`-torsion
+points. -/
 noncomputable abbrev drinfeldBasisAmbient : Over X.base :=
   (X.curve.torsion N).X ⊗ (X.curve.torsion N).X
 
-/-- The universal homomorphism `(ℤ/Nℤ)² →* E_H(H)`, where
-`H = E[N] ×_S E[N]`, obtained from the universal pair of points after base changing `E` to `H`. -/
+/-- The universal homomorphism from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E_H(H)`, where
+$`H = E[N] \times_S E[N]`, obtained from the universal pair of points after base changing $`E` to
+$`H`. -/
 noncomputable def universalDrinfeldBasisHom : Multiplicative (ZMod N × ZMod N) →*
     (𝟙_ (Over (X.baseChangeFunctor.obj (X.drinfeldBasisAmbient N)).base) ⟶
       Over.mk (X.baseChangeFunctor.obj (X.drinfeldBasisAmbient N)).curve.structureMap) :=
@@ -72,8 +81,8 @@ theorem baseChangePointsEquiv_universalDrinfeldBasisHom
       X.curve.torsionPairHom N a :=
   MulEquiv.apply_symm_apply _ _
 
-/-- Pulling the universal Drinfeld-basis homomorphism back along a point `x` of
-`E[N] ×_S E[N]` gives the pair of torsion points classified by `x`. -/
+/-- Pulling the universal Drinfeld-basis homomorphism back along a point {lean}`x` of
+$`E[N] \times_S E[N]` gives the pair of torsion points classified by {lean}`x`. -/
 theorem baseChangePointsEquiv_pointsPullback_universalDrinfeldBasisHom {T : Over X.base}
     (x : T ⟶ X.drinfeldBasisAmbient N) (a : Multiplicative (ZMod N × ZMod N)) :
     X.baseChangePointsEquiv T (EllipticCurveGeom.pointsPullback
@@ -82,9 +91,9 @@ theorem baseChangePointsEquiv_pointsPullback_universalDrinfeldBasisHom {T : Over
       x ≫ X.curve.torsionPairHom N a := by
   rw [baseChangePointsEquiv_pointsPullback, baseChangePointsEquiv_universalDrinfeldBasisHom]
 
-/-- Pulling the universal Drinfeld-basis homomorphism back along a point `x` of
-`E[N] ×_S E[N]` gives `ψ` exactly when `x` classifies the pair of torsion points underlying
-`ψ`. -/
+/-- Pulling the universal Drinfeld-basis homomorphism back along a point {lean}`x` of
+$`E[N] \times_S E[N]` gives {lean}`ψ` exactly when {lean}`x` classifies the pair of torsion points
+underlying {lean}`ψ`. -/
 theorem pointsPullback_comp_universalDrinfeldBasisHom_eq_iff {T : Over X.base}
     (x : T ⟶ X.drinfeldBasisAmbient N)
     (ψ : Multiplicative (ZMod N × ZMod N) →*
@@ -97,7 +106,7 @@ theorem pointsPullback_comp_universalDrinfeldBasisHom_eq_iff {T : Over X.base}
     ← (X.baseChangePointsEquiv T).injective.eq_iff,
     baseChangePointsEquiv_pointsPullback_universalDrinfeldBasisHom]
 
-/-- The ideal sheaf on `E[N] ×_S E[N]` cutting out the locus where its universal pair is a
+/-- The ideal sheaf on $`E[N] \times_S E[N]` cutting out the locus where its universal pair is a
 Drinfeld basis. -/
 noncomputable def universalDrinfeldBasisLocus :
     (X.drinfeldBasisAmbient N).left.IdealSheafData :=
@@ -105,15 +114,15 @@ noncomputable def universalDrinfeldBasisLocus :
     (X.universalDrinfeldBasisHom N)
 
 /-- The universal Drinfeld-basis locus is the Drinfeld-basis locus of the universal
-homomorphism on the base change of `E` to `E[N] ×_S E[N]`. -/
+homomorphism on the base change of $`E` to $`E[N] \times_S E[N]`. -/
 theorem universalDrinfeldBasisLocus_eq :
     X.universalDrinfeldBasisLocus N =
       (X.baseChangeFunctor.obj (X.drinfeldBasisAmbient N)).curve.drinfeldBasisLocus N
         (X.universalDrinfeldBasisHom N) :=
   (rfl)
 
-/-- A point `x` of `E[N] ×_S E[N]` factors through the universal Drinfeld-basis locus exactly
-when the universal pair pulls back along `x` to a Drinfeld basis. -/
+/-- A point {lean}`x` of $`E[N] \times_S E[N]` factors through the universal Drinfeld-basis locus
+exactly when the universal pair pulls back along {lean}`x` to a Drinfeld basis. -/
 theorem universalDrinfeldBasisLocus_le_ker_iff {T : Over X.base}
     (x : T ⟶ X.drinfeldBasisAmbient N) :
     X.universalDrinfeldBasisLocus N ≤ x.left.ker ↔
@@ -122,18 +131,18 @@ theorem universalDrinfeldBasisLocus_le_ker_iff {T : Over X.base}
           (X.baseChangeFunctor.map x).zero_total).comp (X.universalDrinfeldBasisHom N)) :=
   (EllipticCurveGeom.isDrinfeldBasis_pointsPullback_iff _ _ _).symm
 
-/-- The finite `S`-scheme parametrising Drinfeld bases of `E[N]`: the closed subscheme of
-`E[N] ×_S E[N]` on which the universal pair is a Drinfeld basis. -/
+/-- The finite $`S`-scheme parametrising Drinfeld bases of $`E[N]`: the closed subscheme of
+$`E[N] \times_S E[N]` on which the universal pair is a Drinfeld basis. -/
 noncomputable abbrev drinfeldBasisScheme : Over X.base :=
   Over.mk ((X.universalDrinfeldBasisLocus N).subschemeι ≫ (X.drinfeldBasisAmbient N).hom)
 
-/-- The closed immersion from the Drinfeld-basis scheme to `E[N] ×_S E[N]`. -/
+/-- The closed immersion from the Drinfeld-basis scheme to $`E[N] \times_S E[N]`. -/
 noncomputable abbrev drinfeldBasisSchemeι : X.drinfeldBasisScheme N ⟶
     X.drinfeldBasisAmbient N :=
   Over.homMk (X.universalDrinfeldBasisLocus N).subschemeι
 
-/-- A point `x` of `E[N] ×_S E[N]` along which the universal pair pulls back to a Drinfeld basis
-lifts to the Drinfeld-basis scheme. -/
+/-- A point {lean}`x` of $`E[N] \times_S E[N]` along which the universal pair pulls back to a
+Drinfeld basis lifts to the Drinfeld-basis scheme. -/
 noncomputable def liftDrinfeldBasisScheme {T : Over X.base} (x : T ⟶ X.drinfeldBasisAmbient N)
     (hx : (X.baseChangeFunctor.obj T).curve.IsDrinfeldBasis N
       ((EllipticCurveGeom.pointsPullback (X.baseChangeFunctor.map x).isPullback
@@ -148,7 +157,8 @@ noncomputable def liftDrinfeldBasisScheme {T : Over X.base} (x : T ⟶ X.drinfel
       rw [← Category.assoc, IsClosedImmersion.lift_fac]
       exact x.w)
 
-/-- The lift of `x` to the Drinfeld-basis scheme factors `x` through the closed immersion. -/
+/-- The lift of {lean}`x` to the Drinfeld-basis scheme factors {lean}`x` through the closed
+immersion. -/
 @[reassoc (attr := simp)]
 theorem liftDrinfeldBasisScheme_drinfeldBasisSchemeι {T : Over X.base}
     (x : T ⟶ X.drinfeldBasisAmbient N)
@@ -178,7 +188,7 @@ section RelRep
 
 variable (X : EllObj B)
 
-/-- The homomorphism defining the `[Γ(N)]`-structure associated to a point of the
+/-- The homomorphism defining the $`[\Gamma(N)]`-structure associated to a point of the
 Drinfeld-basis scheme. -/
 noncomputable def gammaStructureOfSchemeHom {T : Over X.base}
     (y : T ⟶ X.drinfeldBasisScheme N) :
@@ -207,9 +217,9 @@ theorem isDrinfeldBasis_gammaStructureOfSchemeHom {T : Over X.base}
   rw [← heq, ← EllObj.universalDrinfeldBasisLocus_le_ker_iff]
   exact (Scheme.IdealSheafData.ker_subschemeι _).symm.le.trans (y.left.le_ker_comp _)
 
-/-- **`[Γ(N)]`-structures on base changes are points of the Drinfeld-basis scheme.** For an object
-`X = (E/S)` of `Ell/B` and a scheme `T` over `S`, Drinfeld bases of `E_T[N]` correspond naturally
-to morphisms `T ⟶ X.drinfeldBasisScheme N` over `S`. -/
+/-- *$`[\Gamma(N)]`-structures on base changes are points of the Drinfeld-basis scheme.* For an
+object $`X = (E/S)` of $`\operatorname{Ell}/B` and a scheme {lean}`T` over $`S`, Drinfeld bases of
+$`E_T[N]` correspond naturally to morphisms {lean}`T ⟶ X.drinfeldBasisScheme N` over $`S`. -/
 noncomputable def gammaBaseChangeEquiv (T : Over X.base) :
     (gamma B N).obj (op (X.baseChangeFunctor.obj T)) ≃
       (T ⟶ X.drinfeldBasisScheme N) := by
@@ -250,8 +260,8 @@ noncomputable def gammaBaseChangeEquiv (T : Over X.base) :
     apply (X.baseChangePointsEquiv T).injective
     simpa using hx a
 
-/-- The point of the Drinfeld-basis scheme attached to the structure defined by a point `y` is
-`y` itself. -/
+/-- The point of the Drinfeld-basis scheme attached to the structure defined by a point {lean}`y` is
+{lean}`y` itself. -/
 @[simp]
 theorem gammaBaseChangeEquiv_apply_symm_apply (T : Over X.base)
     (y : T ⟶ X.drinfeldBasisScheme N) :
@@ -259,8 +269,8 @@ theorem gammaBaseChangeEquiv_apply_symm_apply (T : Over X.base)
       ⟨gammaStructureOfSchemeHom X y, isDrinfeldBasis_gammaStructureOfSchemeHom X y⟩) = y :=
   Equiv.apply_symm_apply _ _
 
-/-- The inverse of `gammaBaseChangeEquiv` sends a point to its associated universal
-`[Γ(N)]`-structure. -/
+/-- The inverse of {name}`gammaBaseChangeEquiv` sends a point to its associated universal
+$`[\Gamma(N)]`-structure. -/
 theorem gammaBaseChangeEquiv_symm_apply (T : Over X.base)
     (y : T ⟶ X.drinfeldBasisScheme N) :
     (gammaBaseChangeEquiv X T).symm y = (gammaEquiv _).symm
@@ -268,7 +278,7 @@ theorem gammaBaseChangeEquiv_symm_apply (T : Over X.base)
   apply (gammaBaseChangeEquiv X T).injective
   rw [Equiv.apply_symm_apply, gammaBaseChangeEquiv_apply_symm_apply]
 
-/-- The `[Γ(N)]`-structure associated to a point commutes with base change. -/
+/-- The $`[\Gamma(N)]`-structure associated to a point commutes with base change. -/
 theorem pointsPullback_gammaStructureOfSchemeHom {T' T : Over X.base} (k : T' ⟶ T)
     (y : T ⟶ X.drinfeldBasisScheme N) :
     (EllipticCurveGeom.pointsPullback (X.baseChangeFunctor.map k).isPullback
@@ -281,8 +291,8 @@ theorem pointsPullback_gammaStructureOfSchemeHom {T' T : Over X.base} (k : T' �
   rw [EllObj.baseChangePointsEquiv_pointsPullback]
   simp [gammaStructureOfSchemeHom]
 
-/-- Naturality of `gammaBaseChangeEquiv`: pulling a `[Γ(N)]`-structure back along
-`k : T' ⟶ T` precomposes its point of the Drinfeld-basis scheme with `k`. -/
+/-- Naturality of {name}`gammaBaseChangeEquiv`: pulling a $`[\Gamma(N)]`-structure back along
+$`k : T' \longrightarrow T` precomposes its point of the Drinfeld-basis scheme with {lean}`k`. -/
 theorem gammaBaseChangeEquiv_map {T' T : Over X.base} (k : T' ⟶ T)
     (α : (gamma B N).obj (op (X.baseChangeFunctor.obj T))) :
     gammaBaseChangeEquiv X T'
@@ -302,7 +312,7 @@ theorem gammaBaseChangeEquiv_map {T' T : Over X.base} (k : T' ⟶ T)
   rw [hmap]
   simp only [gammaBaseChangeEquiv_apply_symm_apply]
 
-/-- Naturality of `gammaBaseChangeEquiv`, read backwards. -/
+/-- Naturality of {name}`gammaBaseChangeEquiv`, read backwards. -/
 theorem gammaBaseChangeEquiv_symm_comp {T' T : Over X.base} (k : T' ⟶ T)
     (y : T ⟶ X.drinfeldBasisScheme N) :
     (gammaBaseChangeEquiv X T').symm (k ≫ y) =
@@ -312,25 +322,25 @@ theorem gammaBaseChangeEquiv_symm_comp {T' T : Over X.base} (k : T' ⟶ T)
 end RelRep
 
 variable (B N) in
-/-- **The integral moduli problem `[Γ(N)]` is relatively representable** (Katz–Mazur, 3.6.0).
-For an elliptic curve `E/S`, it is represented by the closed Drinfeld-basis locus in
-`E[N] ×_S E[N]`. -/
+/-- *The integral moduli problem $`[\Gamma(N)]` is relatively representable* (Katz–Mazur, 3.6.0).
+For an elliptic curve $`E/S`, it is represented by the closed Drinfeld-basis locus in
+$`E[N] \times_S E[N]`. -/
 noncomputable def gammaRelRepData : (gamma B N).RelRepData where
   rep X := X.drinfeldBasisScheme N
   representableBy X :=
     { homEquiv := (gammaBaseChangeEquiv X _).symm
       homEquiv_comp k y := (gammaBaseChangeEquiv_symm_comp X k y).trans rfl }
 
-/-- The scheme representing `[Γ(N)]`-structures on base changes of `X = (E/S)` is the closed
-Drinfeld-basis locus in `E[N] ×_S E[N]`. -/
+/-- The scheme representing $`[\Gamma(N)]`-structures on base changes of $`X = (E/S)` is the closed
+Drinfeld-basis locus in $`E[N] \times_S E[N]`. -/
 @[simp]
 theorem gammaRelRepData_rep (X : EllObj B) :
     (gammaRelRepData B N).rep X = X.drinfeldBasisScheme N :=
   (rfl)
 
-/-- The `[Γ(N)]`-structure on `E_T` of a morphism from `T` to the representing scheme is the one
-given by `gammaBaseChangeEquiv`, after identifying the representing scheme with the
-Drinfeld-basis scheme through `gammaRelRepData_rep`. -/
+/-- The $`[\Gamma(N)]`-structure on $`E_T` of a morphism from {lean}`T` to the representing scheme
+is the one given by {name}`gammaBaseChangeEquiv`, after identifying the representing scheme with the
+Drinfeld-basis scheme through {name}`gammaRelRepData_rep`. -/
 @[simp]
 theorem gammaRelRepData_homEquiv (X : EllObj B) {T : Over X.base}
     (y : T ⟶ (gammaRelRepData B N).rep X) :
@@ -339,8 +349,8 @@ theorem gammaRelRepData_homEquiv (X : EllObj B) {T : Over X.base}
   congrArg (gammaBaseChangeEquiv X T).symm (Category.comp_id y).symm
 
 variable (B N) in
-/-- **The integral moduli problem `[Γ(N)]` is finite over `Ell/B`** (Katz–Mazur, 3.6.0): its
-representing scheme is a closed subscheme of `E[N] ×_S E[N]`. -/
+/-- *The integral moduli problem $`[\Gamma(N)]` is finite over $`\operatorname{Ell}/B`* (Katz–Mazur,
+3.6.0): its representing scheme is a closed subscheme of $`E[N] \times_S E[N]`. -/
 theorem hasProperty_isFinite_gammaRelRepData :
     (gammaRelRepData B N).HasProperty @IsFinite :=
   (RelRepData.hasProperty_iff _).mpr fun X ↦

@@ -12,67 +12,77 @@ public import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.AlgebraicGeometry.Modules.Sections
 import TauCeti.Algebra.Group.Action.Pow
 import TauCeti.Algebra.Module.LocalizedModule.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of quasi-coherent modules over basic opens
 
-Let `M` be a quasi-coherent `𝒪_X`-module on a scheme `X`, let `U` be an affine open of `X` and
-let `f ∈ Γ(X, U)`. Then the sections of `M` over the basic open `X.basicOpen f` are the
-localization of the sections over `U` at the powers of `f`: the restriction map
-`Γ(M, U) ⟶ Γ(M, X.basicOpen f)` is a localization of `Γ(X, U)`-modules. This is the module
-counterpart of `AlgebraicGeometry.IsAffineOpen.isLocalization_basicOpen` for the structure sheaf.
+Let $`M` be a quasi-coherent $`\mathcal{O}_X`-module on a scheme $`X`, let $`U` be an affine open of
+$`X` and let $`f \in \Gamma(X, U)`. Then the sections of $`M` over the basic open
+$`\operatorname{basicOpen}_X(f)` are the localization of the sections over $`U` at the powers of
+$`f`: the restriction map $`\Gamma(M, U) \to \Gamma(M, \operatorname{basicOpen}_X(f))` is a
+localization of $`\Gamma(X, U)`-modules. This is the module counterpart of
+{name}`AlgebraicGeometry.IsAffineOpen.isLocalization_basicOpen` for the structure sheaf.
 
-This is the affine-local description of quasi-coherent modules needed to build objects over `X`
+This is the affine-local description of quasi-coherent modules needed to build objects over $`X`
 from their sections over affine opens. For instance, it is the condition making a quasi-coherent
-sheaf of algebras coequifibered over the structure sheaf on the small affine Zariski site, which
-is the input of `AlgebraicGeometry.AffineZariskiSite.relativeGluingData`.
+sheaf of algebras coequifibered over the structure sheaf on the small affine Zariski site, which is
+the input of
+{name (scope := "Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski")}`AlgebraicGeometry.AffineZariskiSite.relativeGluingData`.
 
-Over `Spec R` the statement is Mathlib's `AlgebraicGeometry.isIso_fromTildeΓ_iff_isLocalizing`;
-this module extends that affine result to arbitrary schemes. Conversely, an `𝒪_X`-module whose
-sections over the basic opens of the members of an affine open cover are such localizations is
-quasi-coherent. This is how quasi-coherence is checked for modules built from explicit sections,
-such as the twisting sheaves on `Proj`.
+Over $`\operatorname{Spec} R` the statement is Mathlib's
+{name}`AlgebraicGeometry.isIso_fromTildeΓ_iff_isLocalizing`; this module extends that affine result
+to arbitrary schemes. Conversely, an $`\mathcal{O}_X`-module whose sections over the basic opens of
+the members of an affine open cover are such localizations is quasi-coherent. This is how
+quasi-coherence is checked for modules built from explicit sections, such as the twisting sheaves on
+$`\operatorname{Proj}`.
 
 More generally, the restriction is a localization over every quasi-compact quasi-separated open
-`U`. Sections over `U` are determined by their restrictions to a finite affine cover, and are
+$`U`. Sections over $`U` are determined by their restrictions to a finite affine cover, and are
 glued from sections that agree on the pairwise intersections, which are quasi-compact. On each
-affine member a section over `X.basicOpen f` extends after multiplication by a power of `f`, and
-on the quasi-compact intersections the extensions agree after multiplication by a further power.
-This is the input for the quasi-coherence of pushforwards along quasi-compact quasi-separated
-morphisms.
+affine member a section over $`\operatorname{basicOpen}_X(f)` extends after multiplication by a
+power of $`f`, and on the quasi-compact intersections the extensions agree after multiplication by a
+further power. This is the input for the quasi-coherence of pushforwards along quasi-compact
+quasi-separated morphisms.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.moduleBasicOpen`: for `f ∈ Γ(X, U)`, the sections
-  `Γ(M, X.basicOpen f)` form a `Γ(X, U)`-module by restriction of scalars;
-* `AlgebraicGeometry.Scheme.Modules.basicOpenRestrict`: the restriction map
-  `Γ(M, U) ⟶ Γ(M, X.basicOpen f)` as a `Γ(X, U)`-linear map;
-* `AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict`: for quasi-coherent
-  `M` and affine `U`, this restriction map is the localization at the powers of `f`.
-* `AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_map`: for quasi-coherent `M` and affine
-  `U`, a section over `X.basicOpen f` times a power of `f` extends to `U`.
-* `AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_zero_of_isCompact`: for quasi-coherent `M`
-  and quasi-compact `U`, a section over `U` vanishing on `X.basicOpen f` is killed by a power of
-  `f`.
-* `AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_map_of_finite` and
-  `AlgebraicGeometry.Scheme.Modules.exists_pow_smul_sub_eq_zero`: extensions of a section from
-  basic opens on finitely many affine opens, and their comparison on a quasi-compact overlap.
-* `AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs`: for
-  quasi-coherent `M` and quasi-compact quasi-separated `U`, the restriction map
-  `Γ(M, U) ⟶ Γ(M, X.basicOpen f)` is the localization at the powers of `f`.
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isLocalizedModule`: conversely, `M` is
-  quasi-coherent if these restriction maps are localizations on the members of an affine open
-  cover; `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_isLocalizedModule` is the
+* {forward}`AlgebraicGeometry.Scheme.Modules.moduleBasicOpen`: for $`f \in \Gamma(X, U)`, the
+  sections $`\Gamma(M, \operatorname{basicOpen}_X(f))` form a $`\Gamma(X, U)`-module by restriction
+  of scalars;
+* {forward}`AlgebraicGeometry.Scheme.Modules.basicOpenRestrict`: the restriction map
+  $`\Gamma(M, U) \to \Gamma(M, \operatorname{basicOpen}_X(f))` as a $`\Gamma(X, U)`-linear map;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict`: for
+  quasi-coherent $`M` and affine $`U`, this restriction map is the localization at the powers of
+  $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_map`: for quasi-coherent $`M` and
+  affine $`U`, a section over $`\operatorname{basicOpen}_X(f)` times a power of $`f` extends to
+  $`U`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_zero_of_isCompact`: for
+  quasi-coherent $`M` and quasi-compact $`U`, a section over $`U` vanishing on
+  $`\operatorname{basicOpen}_X(f)` is killed by a power of $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_map_of_finite` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.exists_pow_smul_sub_eq_zero`: extensions of a section
+  from basic opens on finitely many affine opens, and their comparison on a quasi-compact overlap.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs`: for
+  quasi-coherent $`M` and quasi-compact quasi-separated $`U`, the restriction map
+  $`\Gamma(M, U) \to \Gamma(M, \operatorname{basicOpen}_X(f))` is the localization at the powers of
+  $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isLocalizedModule`: conversely, $`M`
+  is quasi-coherent if these restriction maps are localizations on the members of an affine open
+  cover; {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_isLocalizedModule` is the
   resulting characterization.
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_discreteTopology`: every module on a
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_discreteTopology`: every module on a
   discrete scheme is quasi-coherent.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Lemma II.5.3.
-* R. Vakil, *The Rising Sea*, the qcqs lemma; Mathlib's
-  `AlgebraicGeometry.isLocalization_basicOpen_of_qcqs` is the structure-sheaf case.
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I* (1971),
+* R. Hartshorne, _Algebraic Geometry_, Lemma II.5.3.
+* R. Vakil, _The Rising Sea_, the qcqs lemma; Mathlib's
+  {name}`AlgebraicGeometry.isLocalization_basicOpen_of_qcqs` is the structure-sheaf case.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_ (1971),
   Théorème 1.4.1.
 -/
 
@@ -90,27 +100,28 @@ variable {X : Scheme.{u}} {U : X.Opens}
 
 variable (M : X.Modules)
 
-/-- For `f ∈ Γ(X, U)`, the sections of an `𝒪_X`-module over `X.basicOpen f` form a
-`Γ(X, U)`-module by restriction of scalars along `Γ(X, U) ⟶ Γ(X, X.basicOpen f)`. -/
+/-- For $`f \in \Gamma(X, U)`, the sections of an $`\mathcal{O}_X`-module over {lean}`X.basicOpen f`
+form a $`\Gamma(X, U)`-module by restriction of scalars along {lean}`Γ(X, U) ⟶ Γ(X, X.basicOpen f)`.
+-/
 instance _root_.AlgebraicGeometry.Scheme.Modules.moduleBasicOpen (f : Γ(X, U)) :
     Module Γ(X, U) Γ(M, X.basicOpen f) :=
   Module.compHom _ (algebraMap Γ(X, U) Γ(X, X.basicOpen f))
 
-/-- The `Γ(X, U)`-module structure on `Γ(M, X.basicOpen f)` factors through
-`Γ(X, X.basicOpen f)`. -/
+/-- The $`\Gamma(X, U)`-module structure on {lean}`Γ(M, X.basicOpen f)` factors through
+{lean}`Γ(X, X.basicOpen f)`. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isScalarTower_basicOpen (f : Γ(X, U)) :
     IsScalarTower Γ(X, U) Γ(X, X.basicOpen f) Γ(M, X.basicOpen f) :=
   IsScalarTower.of_compHom _ _ _
 
-/-- A function `r` on `U` acts on sections over `X.basicOpen f` through its restriction to
-`X.basicOpen f`. -/
+/-- A function {lean}`r` on {lean}`U` acts on sections over {lean}`X.basicOpen f` through its
+restriction to {lean}`X.basicOpen f`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.basicOpen_smul_def (f r : Γ(X, U))
     (y : Γ(M, X.basicOpen f)) :
     r • y = X.presheaf.map (homOfLE (X.basicOpen_le f)).op r • y :=
   rfl
 
-/-- The restriction of sections of an `𝒪_X`-module between basic opens of `U` is
-`Γ(X, U)`-linear. -/
+/-- The restriction of sections of an $`\mathcal{O}_X`-module between basic opens of {lean}`U` is
+$`\Gamma(X, U)`-linear. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.map_smul_of_basicOpen_le {f t : Γ(X, U)}
     (h : X.basicOpen t ≤ X.basicOpen f) (r : Γ(X, U)) (y : Γ(M, X.basicOpen f)) :
     M.presheaf.map (homOfLE h).op (r • y) = r • M.presheaf.map (homOfLE h).op y := by
@@ -118,8 +129,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.map_smul_of_basicOpen_le {f t : Γ
     ← Functor.map_comp]
   rfl
 
-/-- The restriction of sections of an `𝒪_X`-module from `U` to `X.basicOpen f`, as a
-`Γ(X, U)`-linear map. -/
+/-- The restriction of sections of an $`\mathcal{O}_X`-module from {lean}`U` to
+{lean}`X.basicOpen f`, as a $`\Gamma(X, U)`-linear map. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.basicOpenRestrict (f : Γ(X, U)) :
     Γ(M, U) →ₗ[Γ(X, U)] Γ(M, X.basicOpen f) where
   toFun := M.presheaf.map (homOfLE (X.basicOpen_le f)).op
@@ -132,8 +143,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.basicOpenRestrict_apply (f : Γ(X,
     M.basicOpenRestrict f x = M.presheaf.map (homOfLE (X.basicOpen_le f)).op x :=
   (rfl)
 
-/-- A section `f ∈ Γ(X, U)` acts invertibly on the sections of an `𝒪_X`-module over the basic
-open `X.basicOpen f`. -/
+/-- A section $`f \in \Gamma(X, U)` acts invertibly on the sections of an $`\mathcal{O}_X`-module
+over the basic open {lean}`X.basicOpen f`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isUnit_algebraMap_end_basicOpen (f : Γ(X, U)) :
     IsUnit (algebraMap Γ(X, U) (Module.End Γ(X, U) Γ(M, X.basicOpen f)) f) := by
   rw [Module.End.isUnit_iff]
@@ -145,10 +156,10 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isUnit_algebraMap_end_basicOpen 
   rw [this, ← Module.End.isUnit_iff]
   exact (X.toRingedSpace.isUnit_res_basicOpen f).map _
 
-/-- For an affine open `U`, the sections of an `𝒪_X`-module `M` over `U` are the global sections
-of its restriction to the affine chart `Spec Γ(X, U) ⟶ X`, as `Γ(X, U)`-modules. Here
-`Γ(X, U)` acts on the global sections of a module on `Spec Γ(X, U)` as their ring of
-global functions. -/
+/-- For an affine open {lean}`U`, the sections of an $`\mathcal{O}_X`-module {lean}`M` over
+{lean}`U` are the global sections of its restriction to the affine chart {lean}`Spec Γ(X, U) ⟶ X`,
+as $`\Gamma(X, U)`-modules. Here $`\Gamma(X, U)` acts on the global sections of a module on
+{lean}`Spec Γ(X, U)` as their ring of global functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.fromSpecSectionsEquiv (hU : IsAffineOpen U) :
     Γ(M, U) ≃ₗ[Γ(X, U)] Γ(M.restrict hU.fromSpec, ⊤) :=
   have h : hU.fromSpec ''ᵁ ⊤ = U := by
@@ -166,8 +177,8 @@ def _root_.AlgebraicGeometry.Scheme.Modules.fromSpecSectionsEquiv (hU : IsAffine
     (ConcreteCategory.bijective_of_isIso
       (M.presheaf.map (homOfLE h.le).op ≫ (M.restrictAppIso hU.fromSpec ⊤).inv))
 
-/-- The identification `Γ(M, U) ≃ Γ(M.restrict hU.fromSpec, ⊤)` is restriction of sections to
-the image of the affine chart, which is `U`. -/
+/-- The identification {lean}`Γ(M, U) ≃ Γ(M.restrict hU.fromSpec, ⊤)` is restriction of sections to
+the image of the affine chart, which is {lean}`U`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Modules.fromSpecSectionsEquiv_apply (hU : IsAffineOpen U)
     (x : Γ(M, U)) :
     M.fromSpecSectionsEquiv hU x = (M.restrictAppIso hU.fromSpec ⊤).inv
@@ -188,10 +199,10 @@ lemma _root_.AlgebraicGeometry.Scheme.Modules.Hom.fromSpecSectionsEquiv_naturali
   exact PresheafOfModules.naturality_apply f.val _ x
 
 open Scheme.Modules in
-/-- For an affine open `U`, the restriction of `M` to the affine chart `Spec Γ(X, U)` is
-localizing in the sense of Mathlib's `AlgebraicGeometry.IsLocalizing` iff, for every
-`f ∈ Γ(X, U)`, the restriction of sections of `M` from `U` to `X.basicOpen f` is a localization
-at `f`. -/
+/-- For an affine open {lean}`U`, the restriction of {lean}`M` to the affine chart
+{lean}`Spec Γ(X, U)` is localizing in the sense of Mathlib's {name}`AlgebraicGeometry.IsLocalizing`
+iff, for every $`f \in \Gamma(X, U)`, the restriction of sections of {lean}`M` from {lean}`U` to
+$`\operatorname{basicOpen}_X(f)` is a localization at $`f`. -/
 private theorem isLocalizing_restrict_fromSpec_iff (hU : IsAffineOpen U) :
     IsLocalizing (modulesSpecToSheaf.obj (M.restrict hU.fromSpec)) ↔
       ∀ f : Γ(X, U), IsLocalizedModule.Away f (M.basicOpenRestrict f) := by
@@ -253,28 +264,30 @@ private theorem isLocalizing_restrict_fromSpec_iff (hU : IsAffineOpen U) :
   exact key.symm
 
 open Scheme.Modules in
-/-- The sections of a quasi-coherent `𝒪_X`-module over the basic open `X.basicOpen f` of an
-affine open `U` are the localization of its sections over `U` at the powers of `f`. -/
+/-- The sections of a quasi-coherent $`\mathcal{O}_X`-module over the basic open
+{lean}`X.basicOpen f` of an affine open {lean}`U` are the localization of its sections over
+{lean}`U` at the powers of {lean}`f`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict
     [M.IsQuasicoherent] (hU : IsAffineOpen U) (f : Γ(X, U)) :
     IsLocalizedModule.Away f (M.basicOpenRestrict f) :=
   (isLocalizing_restrict_fromSpec_iff M hU).1
     ((isIso_fromTildeΓ_iff_isLocalizing (M.restrict hU.fromSpec)).1 inferInstance) f
 
-/-- **Quasi-coherence on an affine chart from localizations.** If, for an affine open `U`, the
-sections of `M` over every basic open `X.basicOpen f` are the localization at `f` of the sections
-over `U`, then the restriction of `M` to the affine chart `Spec Γ(X, U)` is quasi-coherent. This
-is the converse of `AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict`. -/
+/-- *Quasi-coherence on an affine chart from localizations.* If, for an affine open {lean}`U`, the
+sections of {lean}`M` over every basic open $`\operatorname{basicOpen}_X(f)` are the localization at
+$`f` of the sections over {lean}`U`, then the restriction of {lean}`M` to the affine chart
+{lean}`Spec Γ(X, U)` is quasi-coherent. This is the converse of
+{name}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrict_fromSpec
     (hU : IsAffineOpen U) (h : ∀ f : Γ(X, U), IsLocalizedModule.Away f (M.basicOpenRestrict f)) :
     (M.restrict hU.fromSpec).IsQuasicoherent :=
   (isQuasicoherent_iff_isIso_fromTildeΓ _).2
     ((isIso_fromTildeΓ_iff_isLocalizing _).2 ((isLocalizing_restrict_fromSpec_iff M hU).2 h))
 
-/-- **Quasi-coherence from localizations on an affine open cover.** An `𝒪_X`-module `M` is
-quasi-coherent as soon as `X` is covered by affine opens `U i` such that, for every
-`f ∈ Γ(X, U i)`, the sections of `M` over `X.basicOpen f` are the localization at `f` of the
-sections over `U i`. -/
+/-- *Quasi-coherence from localizations on an affine open cover.* An $`\mathcal{O}_X`-module
+{lean}`M` is quasi-coherent as soon as {lean}`X` is covered by affine opens $`U(i)` such that, for
+every $`f \in \Gamma(X, U i)`, the sections of {lean}`M` over $`\operatorname{basicOpen}_X(f)` are
+the localization at $`f` of the sections over $`U(i)`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isLocalizedModule
     {ι : Sort*} (U : ι → X.Opens) (hU : ∀ i, IsAffineOpen (U i)) (hcov : ⨆ i, U i = ⊤)
     (h : ∀ i (f : Γ(X, U i)), IsLocalizedModule.Away f (M.basicOpenRestrict f)) :
@@ -288,8 +301,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isLocalizedMo
     (((Scheme.Modules.restrictFunctorComp (hU i).isoSpec.hom (hU i).fromSpec).app M).symm ≪≫
       (Scheme.Modules.restrictFunctorCongr (hU i).isoSpec_hom_fromSpec).app M) this
 
-/-- An `𝒪_X`-module is quasi-coherent iff, for every affine open `U` and every `f ∈ Γ(X, U)`,
-its sections over `X.basicOpen f` are the localization at `f` of its sections over `U`. -/
+/-- An $`\mathcal{O}_X`-module is quasi-coherent iff, for every affine open $`U` and every
+$`f \in \Gamma(X, U)`, its sections over $`\operatorname{basicOpen}_X(f)` are the localization at
+$`f` of its sections over $`U`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_isLocalizedModule :
     M.IsQuasicoherent ↔ ∀ U : X.Opens, IsAffineOpen U →
       ∀ f : Γ(X, U), IsLocalizedModule.Away f (M.basicOpenRestrict f) :=
@@ -335,10 +349,11 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_discreteTopo
       (fun _ ↦ ⟨1, 0, Subsingleton.elim _ _⟩) fun _ _ ↦ ⟨n, by simp [hn]⟩
 
 open Scheme.Modules in
-/-- **Sections over a basic open extend after multiplication by a power of the function.** For a
-quasi-coherent `𝒪_X`-module `M`, an affine open `U` and `f ∈ Γ(X, U)`, every section `x` of `M`
-over the basic open `V = X.basicOpen f` has some `f ^ n • x` equal to the restriction of a
-section over `U`. The open `V` is arbitrary up to the equality `X.basicOpen f = V`. -/
+/-- *Sections over a basic open extend after multiplication by a power of the function.* For a
+quasi-coherent $`\mathcal{O}_X`-module {lean}`M`, an affine open {lean}`U` and
+$`f \in \Gamma(X, U)`, every section {lean}`x` of {lean}`M` over the basic open
+{lean}`V = X.basicOpen f` has some $`f^n \cdot x` equal to the restriction of a section over
+{lean}`U`. The open {lean}`V` is arbitrary up to the equality {lean}`X.basicOpen f = V`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_map [M.IsQuasicoherent]
     (hU : IsAffineOpen U) (f : Γ(X, U)) {V : X.Opens} (hV : X.basicOpen f = V) (hVU : V ≤ U)
     (x : Γ(M, V)) : ∃ (n : ℕ) (y : Γ(M, U)),
@@ -354,11 +369,11 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_map [M.IsQuas
   exact ⟨n, y, hy⟩
 
 open Scheme.Modules in
-/-- **Sections vanishing on a basic open are killed by a power of the function.** For a
-quasi-coherent `𝒪_X`-module `M`, a quasi-compact open `U` and `f ∈ Γ(X, U)`, a section of `M`
-over `U` whose restriction to `X.basicOpen f` vanishes is killed by a power of `f`. For the
-structure sheaf this is
-`AlgebraicGeometry.exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isCompact`. -/
+/-- *Sections vanishing on a basic open are killed by a power of the function.* For a quasi-coherent
+$`\mathcal{O}_X`-module {lean}`M`, a quasi-compact open {lean}`U` and $`f \in \Gamma(X, U)`, a
+section of {lean}`M` over {lean}`U` whose restriction to {lean}`X.basicOpen f` vanishes is killed by
+a power of {lean}`f`. For the structure sheaf this is
+{name}`AlgebraicGeometry.exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isCompact`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_zero_of_isCompact
     [M.IsQuasicoherent] (hU : IsCompact (U : Set X)) (f : Γ(X, U)) (x : Γ(M, U))
     (hx : M.basicOpenRestrict f x = 0) : ∃ n : ℕ, f ^ n • x = 0 := by
@@ -389,10 +404,11 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_zero_of_isCom
   exact pow_smul_eq_zero_of_le (Finset.le_sup (f := n) (Finset.mem_univ i)) (hn i)
 
 open Scheme.Modules in
-/-- **Extending a section from basic opens of finitely many affine opens.** For a quasi-coherent
-`𝒪_X`-module `M`, finitely many affine opens `V i` and functions `f i ∈ Γ(X, V i)` whose basic
-opens lie in an open `D`, every section `t` of `M` over `D` has a common power `N` such that each
-`f i ^ N • t` extends from `X.basicOpen (f i)` to a section `y i` over `V i`. -/
+/-- *Extending a section from basic opens of finitely many affine opens.* For a quasi-coherent
+$`\mathcal{O}_X`-module {lean}`M`, finitely many affine opens $`V(i)` and functions
+$`f i \in \Gamma(X, V i)` whose basic opens lie in an open {lean}`D`, every section {lean}`t` of
+{lean}`M` over {lean}`D` has a common power $`N` such that each $`f i^N \cdot t` extends from
+$`\operatorname{basicOpen}_X(f(i))` to a section $`y(i)` over $`V(i)`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_map_of_finite
     [M.IsQuasicoherent] {ι : Type*} [Finite ι] {V : ι → X.Opens} (hV : ∀ i, IsAffineOpen (V i))
     (f : ∀ i, Γ(X, V i)) {D : X.Opens} (hfD : ∀ i, X.basicOpen (f i) ≤ D) (t : Γ(M, D)) :
@@ -408,11 +424,12 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_eq_map_of_finite
   rw [← hy i, smul_smul, pow_sub_mul_pow _ (Finset.le_sup (f := n) (Finset.mem_univ i))]
 
 open Scheme.Modules in
-/-- **Comparing extensions on an overlap.** Let `M` be a quasi-coherent `𝒪_X`-module. Let `f₁`
-and `f₂` cut out the open `D` on the opens `V₁` and `V₂`, with `f₂ = u * f₁` on the quasi-compact
-overlap `V₁ ⊓ V₂`, and let the sections `y₁`, `y₂` restrict to `f₁ ^ N • t` and `f₂ ^ N • t` on
-the basic opens of `f₁` and `f₂`, for a section `t` over `D`. Then `u ^ N • y₁` and `y₂` agree on
-`V₁ ⊓ V₂` after multiplication by a power of `f₂`. -/
+/-- *Comparing extensions on an overlap.* Let {lean}`M` be a quasi-coherent $`\mathcal{O}_X`-module.
+Let {lean}`f₁` and {lean}`f₂` cut out the open {lean}`D` on the opens {lean}`V₁` and {lean}`V₂`,
+with $`f_2 = u \cdot f_1` on the quasi-compact overlap $`V_1 \sqcap V_2`, and let the sections
+{lean}`y₁`, {lean}`y₂` restrict to $`f_1^N \cdot t` and $`f_2^N \cdot t` on the basic opens of
+{lean}`f₁` and {lean}`f₂`, for a section {lean}`t` over {lean}`D`. Then $`u^N \cdot y_1` and
+{lean}`y₂` agree on $`V_1 \sqcap V_2` after multiplication by a power of {lean}`f₂`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_sub_eq_zero [M.IsQuasicoherent]
     {V₁ V₂ D : X.Opens} (hW : IsCompact ((V₁ ⊓ V₂ : X.Opens) : Set X)) {f₁ : Γ(X, V₁)}
     {f₂ : Γ(X, V₂)} (hf₁ : X.basicOpen f₁ = V₁ ⊓ D) (hf₂ : X.basicOpen f₂ = V₂ ⊓ D)
@@ -450,9 +467,10 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_pow_smul_sub_eq_zero [M.I
   rw [h₁, h₂, smul_smul, ← mul_pow, ← hu', sub_self]
 
 open Scheme.Modules in
-/-- Let the opens `V i ≤ U` cover `U`, with quasi-compact pairwise intersections. Sections `x i`
-over the `V i` whose restrictions to the opens `V i ⊓ V j ⊓ X.basicOpen f` agree glue to a
-section over `U` after multiplication by a power of `f`. -/
+/-- Let the opens $`V i \le U` cover {lean}`U`, with quasi-compact pairwise intersections. Sections
+$`x(i)` over the $`V(i)` whose restrictions to the opens
+$`V(i) \sqcap V(j) \sqcap \operatorname{basicOpen}_X(f)` agree glue to a section over {lean}`U`
+after multiplication by a power of {lean}`f`. -/
 private lemma exists_pow_smul_eq_of_isCompact_inf [M.IsQuasicoherent] {ι : Type*} [Finite ι]
     (V : ι → X.Opens) (hVU : ∀ i, V i ≤ U) (hUV : U ≤ ⨆ i, V i)
     (hV : ∀ i j, IsCompact ((V i ⊓ V j : X.Opens) : Set X)) (f : Γ(X, U))
@@ -493,9 +511,9 @@ private lemma exists_pow_smul_eq_of_isCompact_inf [M.IsQuasicoherent] {ι : Type
   exact ⟨K, g, hg⟩
 
 open Scheme.Modules in
-/-- For a quasi-coherent `𝒪_X`-module `M`, a quasi-compact quasi-separated open `U` and
-`f ∈ Γ(X, U)`, every section of `M` over `X.basicOpen f` has some `f ^ n • y` equal to the
-restriction of a section over `U`. -/
+/-- For a quasi-coherent $`\mathcal{O}_X`-module {lean}`M`, a quasi-compact quasi-separated open
+{lean}`U` and $`f \in \Gamma(X, U)`, every section of {lean}`M` over {lean}`X.basicOpen f` has some
+$`f^n \cdot y` equal to the restriction of a section over {lean}`U`. -/
 private theorem exists_pow_smul_eq_basicOpenRestrict [M.IsQuasicoherent]
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) (f : Γ(X, U))
     (y : Γ(M, X.basicOpen f)) :
@@ -547,11 +565,12 @@ private theorem exists_pow_smul_eq_basicOpenRestrict [M.IsQuasicoherent]
     RingHom.algebraMap_toAlgebra] using hg'.symm
 
 open Scheme.Modules in
-/-- **The qcqs lemma for quasi-coherent modules.** The sections of a quasi-coherent
-`𝒪_X`-module over the basic open `X.basicOpen f` of a quasi-compact quasi-separated open `U` are
-the localization of its sections over `U` at the powers of `f`. This is the module counterpart of
-`AlgebraicGeometry.isLocalization_basicOpen_of_qcqs`, and generalizes
-`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict` from affine opens. -/
+/-- *The qcqs lemma for quasi-coherent modules.* The sections of a quasi-coherent
+$`\mathcal{O}_X`-module over the basic open {lean}`X.basicOpen f` of a quasi-compact quasi-separated
+open {lean}`U` are the localization of its sections over {lean}`U` at the powers of {lean}`f`. This
+is the module counterpart of {name}`AlgebraicGeometry.isLocalization_basicOpen_of_qcqs`, and
+generalizes {name}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict` from affine
+opens. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs
     [M.IsQuasicoherent] (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X))
     (f : Γ(X, U)) : IsLocalizedModule.Away f (M.basicOpenRestrict f) where

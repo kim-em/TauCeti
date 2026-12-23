@@ -18,23 +18,25 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy.Finite
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion.Etale.Basic
 import TauCeti.AlgebraicGeometry.FiniteEtale.FieldPoints
 import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative level over a separably closed field
 
-For positive invertible level, a closed immersion of group schemes `μ_N ↪ E[N]` over
-a separably closed field is determined by the induced injection on rational points.
-For an elliptic Weierstrass equation, `WeierstrassCurve.multiplicativeLevelPointsEquiv`
-identifies the level structures with embeddings of the group of roots of unity into the
-point group.
+For positive invertible level, a closed immersion of group schemes $`\mu_N \hookrightarrow E[N]`
+over a separably closed field is determined by the induced injection on rational points. For an
+elliptic Weierstrass equation, {forward}`WeierstrassCurve.multiplicativeLevelPointsEquiv` identifies
+the level structures with embeddings of the group of roots of unity into the point group.
 
-For a unit `a` modulo `N`, the diamond operator precomposes the embedding with the power
-map `ζ ↦ ζ^a`. Pullback along a change of variables transports the marked points by the
+For a unit $`a` modulo $`N`, the diamond operator precomposes the embedding with the power map
+$`\zeta \mapsto \zeta^a`. Pullback along a change of variables transports the marked points by the
 inverse coordinate change. These comparisons include levels one through three.
 
 ## References
 
-* M. Fütterer, *Motivic p-adic L-functions for families of modular forms*, doctoral thesis,
+* M. Fütterer, _Motivic p-adic L-functions for families of modular forms_, doctoral thesis,
   Heidelberg, 2018, Chapter II §3.4, pp. 95–96, for multiplicative level structures.
 -/
 

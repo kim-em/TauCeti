@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Contraction.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
 import TauCeti.AlgebraicGeometry.Descent.Contraction
 
+set_option doc.verso true
+
 /-!
 # Contractions with singleton centre
 

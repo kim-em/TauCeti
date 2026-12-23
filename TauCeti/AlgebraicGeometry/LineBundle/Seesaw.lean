@@ -26,58 +26,62 @@ import TauCeti.AlgebraicGeometry.Modules.BaseStalk
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
 import TauCeti.RingTheory.LocalProperties.Fiber
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The seesaw principle
 
-Let `f : X ⟶ S` be universally closed with geometrically integral fibres, let `e` be a section of
-`f`, and let `L` be a line bundle on `X` that is trivial on every fibre of `f`. A global section
-of `L` that generates `L` along `e` generates `L` everywhere
-(`InvertibleSheaf.nonvanishingLocus_eq_top_of_section_of_fiberwise_trivial`).
-The input, imported from `TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus`, is that on an
-integral fibre universally closed over its residue field a section of a trivial line bundle is
+Let $`f : X \longrightarrow S` be universally closed with geometrically integral fibres, let $`e` be
+a section of $`f`, and let $`L` be a line bundle on $`X` that is trivial on every fibre of $`f`. A
+global section of $`L` that generates $`L` along $`e` generates $`L` everywhere
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.nonvanishingLocus_eq_top_of_section_of_fiberwise_trivial)}`InvertibleSheaf.nonvanishingLocus_eq_top_of_section_of_fiberwise_trivial`).
+The input, imported from {module}`TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus`, is that
+on an integral fibre universally closed over its residue field a section of a trivial line bundle is
 either zero or nowhere vanishing.
 
-Over an affine base `Spec R`, let `L` be trivial on every residue fibre. If the degree-zero base
-change maps of `L` to the residue fields are surjective, every section of `L` along `e` lifts to a
-global section
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackSections_surjective_of_fiberwise_trivial`).
-When `R` is reduced and Noetherian and `X ⟶ Spec R` is proper, flat and geometrically integral,
-fibrewise triviality makes the degree-zero cohomology of every residue fibre one-dimensional.
-Properness gives finite cohomology, so the canonical degree-zero Grauert comparison gives this
-surjectivity. Such a line bundle is therefore trivial once it is moreover trivial along `e`
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.mk_eq_one_of_fiberwise_trivial`). For a flat proper
-family with geometrically integral fibres this gives the seesaw equality
-(`TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_of_geometrically_fiberwise_trivial`): the
-class of a line bundle trivial on all geometric fibres is the pullback of its class along `e`.
+Over an affine base $`\operatorname{Spec} R`, let $`L` be trivial on every residue fibre. If the
+degree-zero base change maps of $`L` to the residue fields are surjective, every section of $`L`
+along $`e` lifts to a global section
+({forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackSections_surjective_of_fiberwise_trivial`).
+When $`R` is reduced and Noetherian and $`X \longrightarrow \operatorname{Spec} R` is proper, flat
+and geometrically integral, fibrewise triviality makes the degree-zero cohomology of every residue
+fibre one-dimensional. Properness gives finite cohomology, so the canonical degree-zero Grauert
+comparison gives this surjectivity. Such a line bundle is therefore trivial once it is moreover
+trivial along $`e`
+({forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.mk_eq_one_of_fiberwise_trivial`). For a flat
+proper family with geometrically integral fibres this gives the seesaw equality
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_of_geometrically_fiberwise_trivial`):
+the class of a line bundle trivial on all geometric fibres is the pullback of its class along $`e`.
 
 Over a possibly nonreduced Noetherian affine base, the same triviality conclusion holds for a
-proper, flat family with geometrically integral fibres if the first cohomology of `L` vanishes on
+proper, flat family with geometrically integral fibres if the first cohomology of $`L` vanishes on
 every closed fibre
-(`InvertibleSheaf.mk_eq_one_of_fiberwise_trivial_of_subsingleton_cohomology_one_fiber`).
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.mk_eq_one_of_fiberwise_trivial_of_subsingleton_cohomology_one_fiber)}`InvertibleSheaf.mk_eq_one_of_fiberwise_trivial_of_subsingleton_cohomology_one_fiber`).
 
-Over a non-affine base the affine statements are glued. Let `π : X ⟶ S` be proper, flat and
-geometrically integral over a reduced locally Noetherian base `S`, with a section `e`. Over every
-affine open `U` of `S`, the affine seesaw shows that a class trivial on the geometric fibres and
-along `e` is trivial over `π⁻¹ U`
-(`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_ι_eq_one_of_isAffineOpen`). When every
-`π.app V : Γ(S, V) ⟶ Γ(X, π⁻¹ V)` is surjective, such local trivializations glue
-(`TauCeti.AlgebraicGeometry.LineBundleClass.eq_one_of_pullback_ι_eq_one`, imported from
-`TauCeti.AlgebraicGeometry.LineBundle.AlongSection`).
+Over a non-affine base the affine statements are glued. Let $`\pi : X \longrightarrow S` be proper,
+flat and geometrically integral over a reduced locally Noetherian base $`S`, with a section $`e`.
+Over every affine open $`U` of $`S`, the affine seesaw shows that a class trivial on the geometric
+fibres and along $`e` is trivial over $`\pi^{-1} U`
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_ι_eq_one_of_isAffineOpen`). When every
+$`\pi_V : \Gamma(S, V) \longrightarrow \Gamma(X, \pi^{-1} V)` is surjective, such local
+trivializations glue ({name}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_one_of_pullback_ι_eq_one`,
+imported from {module}`TauCeti.AlgebraicGeometry.LineBundle.AlongSection`).
 
-Over a field `K`, `π_* 𝒪 = 𝒪` holds for the projection `π : S ×_K X ⟶ S` whenever `X` is proper
-and geometrically integral with a rational point
-(`TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_section`). Combining the gluing with the
-affine seesaw over the affine opens of `S`, the seesaw holds for this projection over every
-reduced locally Noetherian `K`-scheme `S`
-(`TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_fst_of_geometrically_fiberwise_trivial`).
+Over a field $`K`, $`\pi_* \mathcal{O} = \mathcal{O}` holds for the projection
+$`\pi : S \times_K X \longrightarrow S` whenever $`X` is proper and geometrically integral with a
+rational point ({name}`TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_section`). Combining the
+gluing with the affine seesaw over the affine opens of $`S`, the seesaw holds for this projection
+over every reduced locally Noetherian $`K`-scheme $`S`
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_fst_of_geometrically_fiberwise_trivial`).
 This is the seesaw principle used to prove the theorem of the cube over a field. For a general
-proper flat family the condition `π_* 𝒪_X = 𝒪_S` is not proved here.
+proper flat family the condition $`\pi_* \mathcal{O}_X = \mathcal{O}_S` is not proved here.
 
 ## References
 
-* B. Conrad, *Abelian Varieties* (notes by T. Feng), Theorem 3.1.1 and Exercise 3.1.4.
-* D. Mumford, *Abelian Varieties*, §5, Corollary 6 (the seesaw theorem).
+* B. Conrad, _Abelian Varieties_ (notes by T. Feng), Theorem 3.1.1 and Exercise 3.1.4.
+* D. Mumford, _Abelian Varieties_, §5, Corollary 6 (the seesaw theorem).
 -/
 
 public section
@@ -434,7 +438,7 @@ open TauCeti.AlgebraicGeometry.Scheme.Modules
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] [IsReduced R]
   {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
-/-- **Affine seesaw.** On a flat proper family with geometrically integral fibres over a reduced
+/-- *Affine seesaw.* On a flat proper family with geometrically integral fibres over a reduced
 Noetherian affine base, any line bundle trivial on all geometric fibres is pulled back from its
 restriction along a section. -/
 theorem eq_pullback_of_geometrically_fiberwise_trivial
@@ -464,10 +468,11 @@ section Global
 
 variable {S X : Scheme.{u}}
 
-/-- **The seesaw over an affine open of the base.** Let `π : X ⟶ S` be proper, flat and
-geometrically integral over a reduced locally Noetherian base, with a section `e`. Over every
-affine open `U` of `S`, a line-bundle class trivial on the geometric fibres of `π` and along `e` is
-trivial over `π⁻¹ U`: this is the affine seesaw for `π⁻¹ U ⟶ U`. -/
+/-- *The seesaw over an affine open of the base.* Let $`\pi : X \longrightarrow S` be proper, flat
+and geometrically integral over a reduced locally Noetherian base, with a section {lean}`e`. Over
+every affine open {lean}`U` of {lean}`S`, a line-bundle class trivial on the geometric fibres of
+{lean}`π` and along {lean}`e` is trivial over $`\pi^{-1} U`: this is the affine seesaw for
+$`\pi^{-1} U \longrightarrow U`. -/
 theorem pullback_ι_eq_one_of_isAffineOpen [IsReduced S] [IsLocallyNoetherian S]
     (π : X ⟶ S) [IsProper π] [Flat π] [GeometricallyIntegral π] {e : S ⟶ X} (he : e ≫ π = 𝟙 S)
     (c : LineBundleClass X)
@@ -518,10 +523,11 @@ theorem pullback_ι_eq_one_of_isAffineOpen [IsReduced S] [IsLocallyNoetherian S]
 
 variable {K : Type u} [Field K] [X.Over (Spec (.of K))] [S.Over (Spec (.of K))]
 
-/-- **The seesaw principle over a field.** Let `X` be a proper geometrically integral scheme over
-a field `K` with a rational point `x₀`, and `S` a reduced locally Noetherian scheme over `K`. A
-line-bundle class on `S ×_K X` trivial on all geometric fibres of the projection to `S` is pulled
-back from `S`, namely from its restriction along the section `s ↦ (s, x₀)`. -/
+/-- *The seesaw principle over a field.* Let {lean}`X` be a proper geometrically integral scheme
+over a field {lean}`K` with a rational point {lean}`x₀`, and {lean}`S` a reduced locally Noetherian
+scheme over {lean}`K`. A line-bundle class on $`S \times_K X` trivial on all geometric fibres of the
+projection to {lean}`S` is pulled back from {lean}`S`, namely from its restriction along the section
+$`s \mapsto (s, x_0)`. -/
 theorem eq_pullback_fst_of_geometrically_fiberwise_trivial [IsReduced S] [IsLocallyNoetherian S]
     [IsProper (X ↘ Spec (.of K))] [GeometricallyIntegral (X ↘ Spec (.of K))]
     {x₀ : Spec (.of K) ⟶ X} (hx₀ : x₀ ≫ (X ↘ Spec (.of K)) = 𝟙 _)

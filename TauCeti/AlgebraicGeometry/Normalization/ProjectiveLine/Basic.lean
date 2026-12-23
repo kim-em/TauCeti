@@ -11,70 +11,94 @@ public import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 public import TauCeti.AlgebraicGeometry.Gluing.Pushout
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 public import TauCeti.RingTheory.Localization.Away.AdjoinInv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalization of the projective line in an algebra, glued from two charts
 
-Let `R` be a commutative ring, `B` a commutative `R`-algebra and `u` a unit of `B`. The ring map
-`R[t] → B`, `t ↦ u`, gives a morphism `Spec B ⟶ ℙ¹_R`, and since `u` is a unit, the preimage of
-each of the two standard affine charts `Spec R[t]` and `Spec R[t⁻¹]` is all of `Spec B`. So over
-these charts the normalization of `ℙ¹_R` in `Spec B` is the spectrum of the integral closure in `B`
-of `R[u]`, respectively `R[u⁻¹]` (Stacks, Definition 29.54.3 and Lemma 29.54.4). This file builds
-that scheme directly from its charts. Write
+Let $`R` be a commutative ring, $`B` a commutative $`R`-algebra and $`u` a unit of $`B`. The ring
+map $`R[t] \to B`, $`t \mapsto u`, gives a morphism
+$`\operatorname{Spec} B \longrightarrow \mathbb{P}^1_R`, and since $`u` is a unit, the preimage of
+each of the two standard affine charts $`\operatorname{Spec} R[t]` and
+$`\operatorname{Spec} R[t^{-1}]` is all of $`\operatorname{Spec} B`. So over these charts the
+normalization of $`\mathbb{P}^1_R` in $`\operatorname{Spec} B` is the spectrum of the integral
+closure in $`B` of $`R[u]`, respectively $`R[u^{-1}]` (Stacks, Definition 29.54.3 and Lemma
+29.54.4). This file builds that scheme directly from its charts. Write
 
-* `A₀ = projectiveLineNormalization.finiteChart R u`, the integral closure of `R[u]` in `B`;
-* `A∞ = projectiveLineNormalization.infinityChart R u`, the integral closure of `R[u⁻¹]` in `B`;
-* `A₀∞ = projectiveLineNormalization.overlapChart R u`, the integral closure of `R[u, u⁻¹]`.
+* $`A_0` =
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`projectiveLineNormalization.finiteChart R u`, the
+  integral closure of $`R[u]` in $`B`;
+* $`A_\infty` =
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`projectiveLineNormalization.infinityChart R u`,
+  the integral closure of $`R[u^{-1}]` in $`B`;
+* $`A_0\infty` =
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`projectiveLineNormalization.overlapChart R u`,
+  the integral closure of $`R[u, u^{-1}]`.
 
-Both `A₀` and `A∞` lie in `A₀∞`, and `A₀∞` is the localization of `A₀` away from `u` and of `A∞`
-away from `u⁻¹` (`Units.isLocalization_away_integralClosure_adjoin_insert_inv`,
-`Units.isLocalization_away_inv_integralClosure_adjoin_insert_inv`). So `Spec A₀∞` is an open
-subscheme of `Spec A₀` and of `Spec A∞`, and `projectiveLineNormalization R u` is the pushout of
-these two open immersions. It is a quasi-compact scheme over `Spec R`, covered by its two affine
-charts, which meet exactly in `Spec A₀∞`. When `B` is a domain it is an integral scheme, and when
-moreover `B` is the fraction field of `A₀` its function field is `B`.
+Both $`A_0` and $`A_\infty` lie in $`A_0\infty`, and $`A_0\infty` is the localization of $`A_0` away
+from $`u` and of $`A_\infty` away from $`u^{-1}`
+({name}`Units.isLocalization_away_integralClosure_adjoin_insert_inv`,
+{name}`Units.isLocalization_away_inv_integralClosure_adjoin_insert_inv`). So
+$`\operatorname{Spec} A_0\infty` is an open subscheme of $`\operatorname{Spec} A_0` and of
+$`\operatorname{Spec} A_\infty`, and `projectiveLineNormalization R u` is the pushout of these two
+open immersions. It is a quasi-compact scheme over $`\operatorname{Spec} R`, covered by its two
+affine charts, which meet exactly in $`\operatorname{Spec} A_0\infty`. When $`B` is a domain it is
+an integral scheme, and when moreover $`B` is the fraction field of $`A_0` its function field is
+$`B`.
 
-For a one-variable function field `F` over the fraction field of a Dedekind domain `R` and a
-transcendental `t ∈ F`, this is the model `X_{F,t}` of `F` over `Spec R` obtained by normalizing
-`ℙ¹_R` in `F`. The comparison with Mathlib's relative normalization
-`AlgebraicGeometry.Scheme.Hom.normalization` and the morphism to `ℙ¹_R` are not part of this file.
-Over a field `k`, with `B = F` a function field and `u = x`, the charts are the affine models of
-`TauCeti.AlgebraicGeometry.twoChartModel`, which describes them through holomorphy rings of
-places; those are not available over a general base.
+For a one-variable function field $`F` over the fraction field of a Dedekind domain $`R` and a
+transcendental $`t \in F`, this is the model $`X_{F,t}` of $`F` over $`\operatorname{Spec} R`
+obtained by normalizing $`\mathbb{P}^1_R` in $`F`. The comparison with Mathlib's relative
+normalization
+{name (scope := "Mathlib.AlgebraicGeometry.Normalization")}`AlgebraicGeometry.Scheme.Hom.normalization`
+and the morphism to $`\mathbb{P}^1_R` are not part of this file. Over a field $`k`, with $`B = F` a
+function field and $`u = x`, the charts are the affine models of
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Basic")}`TauCeti.AlgebraicGeometry.twoChartModel`,
+which describes them through holomorphy rings of places; those are not available over a general
+base.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization`: the scheme glued from `Spec A₀` and
-  `Spec A∞` along `Spec A₀∞`.
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization.ιFinite` and
-  `TauCeti.AlgebraicGeometry.projectiveLineNormalization.ιInfinity`: the two chart open
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization`: the scheme glued from
+  $`\operatorname{Spec} A_0` and $`\operatorname{Spec} A_\infty` along
+  $`\operatorname{Spec} A_0\infty`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.ιFinite` and
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.ιInfinity`: the two chart open
   immersions.
-* the instance `(projectiveLineNormalization R u).Over (Spec R)`, given on each chart by the
-  structure map of the integral closure.
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization.finiteChartSectionsEquiv`,
-  `TauCeti.AlgebraicGeometry.projectiveLineNormalization.infinityChartSectionsEquiv` and
-  `TauCeti.AlgebraicGeometry.projectiveLineNormalization.overlapChartSectionsEquiv`: the functions
-  on the two charts and on their intersection are the elements of `A₀`, `A∞` and `A₀∞`, compatibly
-  with the inclusions of `A₀` and `A∞` into `A₀∞` and with the functions pulled back from
-  `Spec R`.
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv`: when `B` is a domain
-  and the fraction field of `A₀`, the `R`-algebra isomorphism of the function field with `B`.
+* the instance making {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization` of $`R` and
+  $`u` a scheme over $`\operatorname{Spec} R`, given on each chart by the structure map of the
+  integral closure.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.finiteChartSectionsEquiv`,
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.infinityChartSectionsEquiv` and
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.overlapChartSectionsEquiv`: the
+  functions on the two charts and on their intersection are the elements of $`A_0`, $`A_\infty` and
+  $`A_0\infty`, compatibly with the inclusions of $`A_0` and $`A_\infty` into $`A_0\infty` and with
+  the functions pulled back from $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv`: when $`B` is
+  a domain and the fraction field of $`A_0`, the $`R`-algebra isomorphism of the function field with
+  $`B`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization.isPushout`: the charts glue along
-  `Spec A₀∞`.
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization.isPullback`: the charts meet exactly in
-  `Spec A₀∞`.
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization.range_ιFinite_union_range_ιInfinity`:
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.isPushout`: the charts glue along
+  $`\operatorname{Spec} A_0\infty`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.isPullback`: the charts meet
+  exactly in $`\operatorname{Spec} A_0\infty`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.range_ιFinite_union_range_ιInfinity`:
   the charts cover the scheme.
-* the instances `CompactSpace (projectiveLineNormalization R u)` and, for a domain `B`,
-  `IsIntegral (projectiveLineNormalization R u)`.
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv_germToFunctionField`:
-  the function field isomorphism sends the germ of a function on the finite chart to that element
-  of `A₀ ⊆ B`; its variants `functionFieldEquiv_germToFunctionField_infinity` and
-  `functionFieldEquiv_germToFunctionField_overlap` do the same for the chart at infinity and `A∞`,
-  and for the intersection of the charts and `A₀∞`.
+* the instances `CompactSpace (projectiveLineNormalization R u)` and, for a domain $`B`,
+  {name}`AlgebraicGeometry.IsIntegral` for
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization` of $`R` and $`u`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv_germToFunctionField`:
+  the function field isomorphism sends the germ of a function on the finite chart to that element of
+  $`A_0 \subseteq B`; its variants
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv_germToFunctionField_infinity)}`functionFieldEquiv_germToFunctionField_infinity`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv_germToFunctionField_overlap)}`functionFieldEquiv_germToFunctionField_overlap`
+  do the same for the chart at infinity and $`A_\infty`, and for the intersection of the charts and
+  $`A_0\infty`.
 
 ## References
 
@@ -96,16 +120,17 @@ variable (R : Type u) {B : Type u} [CommRing R] [CommRing B] [Algebra R B] (u : 
 
 namespace projectiveLineNormalization
 
-/-- The finite chart ring `A₀`: the integral closure of `R[u]` in `B`. -/
+/-- The finite chart ring $`A_0`: the integral closure of $`R[u]` in {lean}`B`. -/
 abbrev finiteChart : Type u := integralClosure (adjoin R {(u : B)}) B
 
-/-- The chart ring at infinity `A∞`: the integral closure of `R[u⁻¹]` in `B`. -/
+/-- The chart ring at infinity $`A_\infty`: the integral closure of $`R[u^{-1}]` in {lean}`B`. -/
 abbrev infinityChart : Type u := integralClosure (adjoin R {((u⁻¹ : Bˣ) : B)}) B
 
-/-- The overlap ring `A₀∞`: the integral closure of `R[u, u⁻¹]` in `B`. -/
+/-- The overlap ring $`A_0\infty`: the integral closure of $`R[u, u^{-1}]` in {lean}`B`. -/
 abbrev overlapChart : Type u := integralClosure (adjoin R {(u : B), ((u⁻¹ : Bˣ) : B)}) B
 
-/-- The inclusion `A₀ ⊆ A₀∞`: an element integral over `R[u]` is integral over `R[u, u⁻¹]`. -/
+/-- The inclusion $`A_0 \subseteq A_0\infty`: an element integral over $`R[u]` is integral over
+$`R[u, u^{-1}]`. -/
 def finiteChartRestriction : finiteChart R u →ₐ[R] overlapChart R u where
   toFun x :=
     ⟨x, (u.isIntegral_adjoin_insert_inv_iff).2 ⟨0, by rw [pow_zero, one_mul]; exact x.property⟩⟩
@@ -115,7 +140,8 @@ def finiteChartRestriction : finiteChart R u →ₐ[R] overlapChart R u where
   map_add' _ _ := rfl
   commutes' _ := rfl
 
-/-- The inclusion `A∞ ⊆ A₀∞`: an element integral over `R[u⁻¹]` is integral over `R[u, u⁻¹]`. -/
+/-- The inclusion $`A_\infty \subseteq A_0\infty`: an element integral over $`R[u^{-1}]` is integral
+over $`R[u, u^{-1}]`. -/
 def infinityChartRestriction : infinityChart R u →ₐ[R] overlapChart R u where
   toFun x :=
     ⟨x, (u.isIntegral_adjoin_insert_inv_iff_inv).2 ⟨0, by rw [pow_zero, one_mul]; exact x.property⟩⟩
@@ -135,8 +161,8 @@ theorem coe_infinityChartRestriction (x : infinityChart R u) :
     (infinityChartRestriction R u x : B) = x :=
   (rfl)
 
-/-- `A₀∞` is the localization of `A₀` away from `u`, as an `A₀`-algebra through
-`finiteChartRestriction`. -/
+/-- $`A_0\infty` is the localization of $`A_0` away from {lean}`u`, as an $`A_0`-algebra through
+{name}`finiteChartRestriction`. -/
 theorem isLocalization_away_finiteChartRestriction :
     letI := (finiteChartRestriction R u).toRingHom.toAlgebra
     IsLocalization.Away (u.integralClosureAdjoinGen R) (overlapChart R u) := by
@@ -144,8 +170,8 @@ theorem isLocalization_away_finiteChartRestriction :
   have : IsScalarTower (finiteChart R u) (overlapChart R u) B := .of_algebraMap_eq fun _ ↦ rfl
   exact u.isLocalization_away_integralClosure_adjoin_insert_inv
 
-/-- `A₀∞` is the localization of `A∞` away from `u⁻¹`, as an `A∞`-algebra through
-`infinityChartRestriction`. -/
+/-- $`A_0\infty` is the localization of $`A_\infty` away from $`u^{-1}`, as an $`A_\infty`-algebra
+through {name}`infinityChartRestriction`. -/
 theorem isLocalization_away_infinityChartRestriction :
     letI := (infinityChartRestriction R u).toRingHom.toAlgebra
     IsLocalization.Away (u⁻¹.integralClosureAdjoinGen R) (overlapChart R u) := by
@@ -153,15 +179,16 @@ theorem isLocalization_away_infinityChartRestriction :
   have : IsScalarTower (infinityChart R u) (overlapChart R u) B := .of_algebraMap_eq fun _ ↦ rfl
   exact u.isLocalization_away_inv_integralClosure_adjoin_insert_inv
 
-/-- `Spec A₀∞ → Spec A₀` is an open immersion: `A₀∞` is the localization of `A₀` away from `u`. -/
+/-- $`\operatorname{Spec} A_0\infty \to \operatorname{Spec} A_0` is an open immersion: $`A_0\infty`
+is the localization of $`A_0` away from {lean}`u`. -/
 theorem isOpenImmersion_specMap_finiteChartRestriction :
     IsOpenImmersion (Spec.map (CommRingCat.ofHom (finiteChartRestriction R u).toRingHom)) := by
   let := (finiteChartRestriction R u).toRingHom.toAlgebra
   have := isLocalization_away_finiteChartRestriction R u
   exact IsOpenImmersion.of_isLocalization (S := overlapChart R u) (u.integralClosureAdjoinGen R)
 
-/-- `Spec A₀∞ → Spec A∞` is an open immersion: `A₀∞` is the localization of `A∞` away from
-`u⁻¹`. -/
+/-- $`\operatorname{Spec} A_0\infty \to \operatorname{Spec} A_\infty` is an open immersion:
+$`A_0\infty` is the localization of $`A_\infty` away from $`u^{-1}`. -/
 theorem isOpenImmersion_specMap_infinityChartRestriction :
     IsOpenImmersion (Spec.map (CommRingCat.ofHom (infinityChartRestriction R u).toRingHom)) := by
   let := (infinityChartRestriction R u).toRingHom.toAlgebra
@@ -173,9 +200,11 @@ end projectiveLineNormalization
 
 open projectiveLineNormalization
 
-/-- **The normalization of the projective line `ℙ¹_R` in `B` along the coordinate `u`**: the
-pushout of the open immersions `Spec A₀ ← Spec A₀∞ → Spec A∞`, where `A₀`, `A∞` and `A₀∞` are the
-integral closures in `B` of `R[u]`, `R[u⁻¹]` and `R[u, u⁻¹]`. -/
+/-- *The normalization of the projective line $`\mathbb{P}^1_R` in {lean}`B` along the coordinate
+{lean}`u`*: the pushout of the open immersions
+$`\operatorname{Spec} A_0 \leftarrow \operatorname{Spec} A_0\infty \to \operatorname{Spec} A_\infty`,
+where $`A_0`, $`A_\infty` and $`A_0\infty` are the integral closures in {lean}`B` of $`R[u]`,
+$`R[u^{-1}]` and $`R[u, u^{-1}]`. -/
 noncomputable def projectiveLineNormalization : Scheme.{u} :=
   haveI := isOpenImmersion_specMap_finiteChartRestriction R u
   haveI := isOpenImmersion_specMap_infinityChartRestriction R u
@@ -184,13 +213,15 @@ noncomputable def projectiveLineNormalization : Scheme.{u} :=
 
 namespace projectiveLineNormalization
 
-/-- The finite chart `Spec A₀` of `projectiveLineNormalization`, where `u` is regular. -/
+/-- The finite chart $`\operatorname{Spec} A_0` of {name}`projectiveLineNormalization`, where
+{lean}`u` is regular. -/
 noncomputable def ιFinite : Spec (.of (finiteChart R u)) ⟶ projectiveLineNormalization R u :=
   haveI := isOpenImmersion_specMap_finiteChartRestriction R u
   haveI := isOpenImmersion_specMap_infinityChartRestriction R u
   pushout.inl _ _
 
-/-- The chart at infinity `Spec A∞` of `projectiveLineNormalization`, where `u⁻¹` is regular. -/
+/-- The chart at infinity $`\operatorname{Spec} A_\infty` of {name}`projectiveLineNormalization`,
+where $`u^{-1}` is regular. -/
 noncomputable def ιInfinity : Spec (.of (infinityChart R u)) ⟶ projectiveLineNormalization R u :=
   haveI := isOpenImmersion_specMap_finiteChartRestriction R u
   haveI := isOpenImmersion_specMap_infinityChartRestriction R u
@@ -206,8 +237,9 @@ instance : IsOpenImmersion (ιInfinity R u) := by
   have := isOpenImmersion_specMap_infinityChartRestriction R u
   exact inferInstanceAs (IsOpenImmersion (pushout.inr _ _))
 
-/-- **The two charts glue along their overlap**: `projectiveLineNormalization` is the pushout of
-`Spec A₀ ← Spec A₀∞ → Spec A∞` along the two chart inclusions. -/
+/-- *The two charts glue along their overlap*: {name}`projectiveLineNormalization` is the pushout of
+$`\operatorname{Spec} A_0 \leftarrow \operatorname{Spec} A_0\infty \to \operatorname{Spec} A_\infty`
+along the two chart inclusions. -/
 theorem isPushout :
     IsPushout (Spec.map (CommRingCat.ofHom (finiteChartRestriction R u).toRingHom))
       (Spec.map (CommRingCat.ofHom (infinityChartRestriction R u).toRingHom))
@@ -223,21 +255,22 @@ theorem condition :
       Spec.map (CommRingCat.ofHom (infinityChartRestriction R u).toRingHom) ≫ ιInfinity R u :=
   (isPushout R u).w
 
-/-- **The two charts cover `projectiveLineNormalization`.** -/
+/-- *The two charts cover {name}`projectiveLineNormalization`.* -/
 theorem range_ιFinite_union_range_ιInfinity :
     Set.range (ιFinite R u) ∪ Set.range (ιInfinity R u) = Set.univ := by
   have := isOpenImmersion_specMap_finiteChartRestriction R u
   have := isOpenImmersion_specMap_infinityChartRestriction R u
   exact Scheme.range_pushout_inl_union_range_pushout_inr _ _
 
-/-- The two chart opens cover `projectiveLineNormalization`. -/
+/-- The two chart opens cover {name}`projectiveLineNormalization`. -/
 theorem image_ιFinite_top_sup_image_ιInfinity_top :
     ιFinite R u ''ᵁ ⊤ ⊔ ιInfinity R u ''ᵁ ⊤ = ⊤ := by
   ext1
   simpa [Scheme.Hom.image_top_eq_opensRange] using range_ιFinite_union_range_ιInfinity R u
 
-/-- **The two charts meet exactly in their overlap**: the square of the gluing is also a pullback,
-so `Spec A₀∞` is the intersection of `Spec A₀` and `Spec A∞` in `projectiveLineNormalization`. -/
+/-- *The two charts meet exactly in their overlap*: the square of the gluing is also a pullback, so
+$`\operatorname{Spec} A_0\infty` is the intersection of $`\operatorname{Spec} A_0` and
+$`\operatorname{Spec} A_\infty` in {name}`projectiveLineNormalization`. -/
 theorem isPullback :
     IsPullback (Spec.map (CommRingCat.ofHom (finiteChartRestriction R u).toRingHom))
       (Spec.map (CommRingCat.ofHom (infinityChartRestriction R u).toRingHom))
@@ -246,7 +279,8 @@ theorem isPullback :
   have := isOpenImmersion_specMap_infinityChartRestriction R u
   exact Scheme.isPullback_pushout_of_isOpenImmersion _ _
 
-/-- **`projectiveLineNormalization` is quasi-compact**, as the union of its two affine charts. -/
+/-- *{name}`projectiveLineNormalization` is quasi-compact*, as the union of its two affine charts.
+-/
 instance : CompactSpace (projectiveLineNormalization R u) := by
   have := isOpenImmersion_specMap_finiteChartRestriction R u
   have := isOpenImmersion_specMap_infinityChartRestriction R u
@@ -254,18 +288,18 @@ instance : CompactSpace (projectiveLineNormalization R u) := by
     (Spec.map (CommRingCat.ofHom (finiteChartRestriction R u).toRingHom))
     (Spec.map (CommRingCat.ofHom (infinityChartRestriction R u).toRingHom))))
 
-/-- **For a domain `B`, `projectiveLineNormalization` is an integral scheme**: its charts are
-spectra of subrings of `B`, glued along the nonempty spectrum of `A₀∞`. -/
+/-- *For a domain {lean}`B`, {name}`projectiveLineNormalization` is an integral scheme*: its charts
+are spectra of subrings of {lean}`B`, glued along the nonempty spectrum of $`A_0\infty`. -/
 instance [IsDomain B] : IsIntegral (projectiveLineNormalization R u) := by
   have := isOpenImmersion_specMap_finiteChartRestriction R u
   have := isOpenImmersion_specMap_infinityChartRestriction R u
   have : Nonempty (Spec (.of (overlapChart R u))) := inferInstance
   exact inferInstanceAs (IsIntegral (pushout _ _))
 
-/-! ### The structure morphism to `Spec R` -/
+/-! ### The structure morphism to $`\operatorname{Spec} R` -/
 
-/-- The structure morphism of `projectiveLineNormalization` to `Spec R`, given on each chart by
-`Spec` of the structure map of the chart ring. -/
+/-- The structure morphism of {name}`projectiveLineNormalization` to $`\operatorname{Spec} R`, given
+on each chart by {name}`Spec` of the structure map of the chart ring. -/
 noncomputable instance : (projectiveLineNormalization R u).Over (Spec (.of R)) where
   hom := (isPushout R u).desc
     (Spec.map (CommRingCat.ofHom (algebraMap R (finiteChart R u))))
@@ -274,13 +308,15 @@ noncomputable instance : (projectiveLineNormalization R u).Over (Spec (.of R)) w
       simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp, AlgHom.toRingHom_eq_coe,
         AlgHom.comp_algebraMap])
 
-/-- On the finite chart, the structure morphism is `Spec` of the structure map of `A₀`. -/
+/-- On the finite chart, the structure morphism is {name}`Spec` of the structure map of $`A_0`. -/
 @[reassoc (attr := simp)]
 theorem ιFinite_over : ιFinite R u ≫ (projectiveLineNormalization R u ↘ Spec (.of R)) =
     Spec.map (CommRingCat.ofHom (algebraMap R (finiteChart R u))) :=
   (isPushout R u).inl_desc _ _ _
 
-/-- On the chart at infinity, the structure morphism is `Spec` of the structure map of `A∞`. -/
+/-- On the chart at infinity, the structure morphism is {name}`Spec` of the structure map of
+$`A_\infty`.
+-/
 @[reassoc (attr := simp)]
 theorem ιInfinity_over : ιInfinity R u ≫ (projectiveLineNormalization R u ↘ Spec (.of R)) =
     Spec.map (CommRingCat.ofHom (algebraMap R (infinityChart R u))) :=
@@ -297,20 +333,20 @@ instance [Nontrivial B] : Nonempty (ιFinite R u ''ᵁ ⊤) := by
   obtain ⟨p⟩ : Nonempty (Spec (.of (finiteChart R u))) := inferInstance
   exact ⟨⟨ιFinite R u p, p, trivial, rfl⟩⟩
 
-/-- The functions on the finite chart are the elements of `A₀`. -/
+/-- The functions on the finite chart are the elements of $`A_0`. -/
 noncomputable def finiteChartSectionsEquiv :
     Γ(projectiveLineNormalization R u, ιFinite R u ''ᵁ ⊤) ≃+* finiteChart R u :=
   ((ιFinite R u).appIso ⊤ ≪≫ Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv
 
-/-- `TauCeti.AlgebraicGeometry.projectiveLineNormalization.finiteChartSectionsEquiv` restricts a
-function on the finite chart along the chart and reads it as an element of `A₀`. -/
+/-- {name}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.finiteChartSectionsEquiv` restricts
+a function on the finite chart along the chart and reads it as an element of $`A_0`. -/
 theorem finiteChartSectionsEquiv_apply
     (a : Γ(projectiveLineNormalization R u, ιFinite R u ''ᵁ ⊤)) :
     finiteChartSectionsEquiv R u a = (Scheme.ΓSpecIso _).hom (((ιFinite R u).appIso ⊤).hom a) :=
   (rfl)
 
-/-- On the finite chart, the functions on `Spec R` pulled back along the structure morphism are
-the elements of `R` in `A₀`. -/
+/-- On the finite chart, the functions on $`\operatorname{Spec} R` pulled back along the structure
+morphism are the elements of {lean}`R` in $`A_0`. -/
 @[simp]
 theorem finiteChartSectionsEquiv_appLE (a : Γ(Spec (.of R), ⊤)) :
     finiteChartSectionsEquiv R u
@@ -327,21 +363,22 @@ instance [Nontrivial B] : Nonempty (ιInfinity R u ''ᵁ ⊤) := by
   obtain ⟨p⟩ : Nonempty (Spec (.of (infinityChart R u))) := inferInstance
   exact ⟨⟨ιInfinity R u p, p, trivial, rfl⟩⟩
 
-/-- The functions on the chart at infinity are the elements of `A∞`. -/
+/-- The functions on the chart at infinity are the elements of $`A_\infty`. -/
 noncomputable def infinityChartSectionsEquiv :
     Γ(projectiveLineNormalization R u, ιInfinity R u ''ᵁ ⊤) ≃+* infinityChart R u :=
   ((ιInfinity R u).appIso ⊤ ≪≫ Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv
 
-/-- `TauCeti.AlgebraicGeometry.projectiveLineNormalization.infinityChartSectionsEquiv` restricts a
-function on the chart at infinity along the chart and reads it as an element of `A∞`. -/
+/-- {name}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.infinityChartSectionsEquiv`
+restricts a function on the chart at infinity along the chart and reads it as an element of
+$`A_\infty`. -/
 theorem infinityChartSectionsEquiv_apply
     (a : Γ(projectiveLineNormalization R u, ιInfinity R u ''ᵁ ⊤)) :
     infinityChartSectionsEquiv R u a =
       (Scheme.ΓSpecIso _).hom (((ιInfinity R u).appIso ⊤).hom a) :=
   (rfl)
 
-/-- On the chart at infinity, the functions on `Spec R` pulled back along the structure morphism
-are the elements of `R` in `A∞`. -/
+/-- On the chart at infinity, the functions on $`\operatorname{Spec} R` pulled back along the
+structure morphism are the elements of {lean}`R` in $`A_\infty`. -/
 @[simp]
 theorem infinityChartSectionsEquiv_appLE (a : Γ(Spec (.of R), ⊤)) :
     infinityChartSectionsEquiv R u
@@ -349,7 +386,7 @@ theorem infinityChartSectionsEquiv_appLE (a : Γ(Spec (.of R), ⊤)) :
       algebraMap R _ ((Scheme.ΓSpecIso (.of R)).hom a) :=
   Scheme.ΓSpecIso_appIso_hom_appLE _ _ _ (ιInfinity_over R u) a
 
-/-- The intersection of the two charts is the image of `Spec A₀∞`. -/
+/-- The intersection of the two charts is the image of $`\operatorname{Spec} A_0\infty`. -/
 theorem image_specMap_infinityChartRestriction_comp_ιInfinity_top :
     haveI := isOpenImmersion_specMap_infinityChartRestriction R u
     (Spec.map (CommRingCat.ofHom (infinityChartRestriction R u).toRingHom) ≫ ιInfinity R u) ''ᵁ
@@ -368,9 +405,10 @@ instance [Nontrivial B] : Nonempty (ιFinite R u ''ᵁ ⊤ ⊓ ιInfinity R u ''
   obtain ⟨p⟩ : Nonempty (Spec (.of (overlapChart R u))) := inferInstance
   exact ⟨⟨_, p, trivial, rfl⟩⟩
 
-/-- The functions on the intersection of the two charts are the elements of `A₀∞`. It is
-compatible with the chart restriction maps (`finiteChartRestriction_finiteChartSectionsEquiv` and
-`infinityChartRestriction_infinityChartSectionsEquiv`). -/
+/-- The functions on the intersection of the two charts are the elements of $`A_0\infty`. It is
+compatible with the chart restriction maps
+({forward}`finiteChartRestriction_finiteChartSectionsEquiv` and
+{forward}`infinityChartRestriction_infinityChartSectionsEquiv`). -/
 noncomputable def overlapChartSectionsEquiv :
     Γ(projectiveLineNormalization R u, ιFinite R u ''ᵁ ⊤ ⊓ ιInfinity R u ''ᵁ ⊤) ≃+*
       overlapChart R u :=
@@ -380,9 +418,9 @@ noncomputable def overlapChartSectionsEquiv :
     (Spec.map (CommRingCat.ofHom (infinityChartRestriction R u).toRingHom) ≫
       ιInfinity R u).appIso ⊤ ≪≫ Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv
 
-/-- `TauCeti.AlgebraicGeometry.projectiveLineNormalization.overlapChartSectionsEquiv` restricts a
-function on the intersection of the two charts along `Spec A₀∞` and reads it as an element of
-`A₀∞`. -/
+/-- {name}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.overlapChartSectionsEquiv`
+restricts a function on the intersection of the two charts along $`\operatorname{Spec} A_0\infty`
+and reads it as an element of $`A_0\infty`. -/
 theorem overlapChartSectionsEquiv_apply
     (a : Γ(projectiveLineNormalization R u, ιFinite R u ''ᵁ ⊤ ⊓ ιInfinity R u ''ᵁ ⊤)) :
     haveI := isOpenImmersion_specMap_infinityChartRestriction R u
@@ -393,7 +431,7 @@ theorem overlapChartSectionsEquiv_apply
   (rfl)
 
 /-- On the intersection of the two charts, restricting a function on the finite chart and reading
-it in `A₀∞` agrees with reading it in `A₀` and including `A₀` into `A₀∞`. -/
+it in $`A_0\infty` agrees with reading it in $`A_0` and including $`A_0` into $`A_0\infty`. -/
 theorem finiteChartRestriction_finiteChartSectionsEquiv
     (a : Γ(projectiveLineNormalization R u, ιFinite R u ''ᵁ ⊤)) :
     finiteChartRestriction R u (finiteChartSectionsEquiv R u a) =
@@ -405,7 +443,8 @@ theorem finiteChartRestriction_finiteChartSectionsEquiv
     (image_specMap_infinityChartRestriction_comp_ιInfinity_top R u) a
 
 /-- On the intersection of the two charts, restricting a function on the chart at infinity and
-reading it in `A₀∞` agrees with reading it in `A∞` and including `A∞` into `A₀∞`. -/
+reading it in $`A_0\infty` agrees with reading it in $`A_\infty` and including $`A_\infty` into
+$`A_0\infty`. -/
 theorem infinityChartRestriction_infinityChartSectionsEquiv
     (a : Γ(projectiveLineNormalization R u, ιInfinity R u ''ᵁ ⊤)) :
     infinityChartRestriction R u (infinityChartSectionsEquiv R u a) =
@@ -415,8 +454,8 @@ theorem infinityChartRestriction_infinityChartSectionsEquiv
   exact Scheme.ΓSpecIso_appIso_hom_map_eq_restrict _ (ιInfinity R u) _ rfl inf_le_right
     (image_specMap_infinityChartRestriction_comp_ιInfinity_top R u) a
 
-/-- On the intersection of the two charts, the functions on `Spec R` pulled back along the
-structure morphism are the elements of `R` in `A₀∞`. -/
+/-- On the intersection of the two charts, the functions on $`\operatorname{Spec} R` pulled back
+along the structure morphism are the elements of {lean}`R` in $`A_0\infty`. -/
 @[simp]
 theorem overlapChartSectionsEquiv_appLE (a : Γ(Spec (.of R), ⊤)) :
     overlapChartSectionsEquiv R u
@@ -430,18 +469,18 @@ theorem overlapChartSectionsEquiv_appLE (a : Γ(Spec (.of R), ⊤)) :
 
 variable [IsDomain B] [IsFractionRing (finiteChart R u) B]
 
-/-- **The function field of `projectiveLineNormalization` is `B`**, when `B` is a domain and the
-fraction field of `A₀`, as an `R`-algebra; for instance when `B` is a field algebraic over
-`R[u]`. It identifies the germ of a function on the finite chart with the corresponding element
-of `A₀ ⊆ B`
-(`TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv_germToFunctionField`).
+/-- *The function field of {name}`projectiveLineNormalization` is {lean}`B`*, when {lean}`B` is a
+domain and the fraction field of $`A_0`, as an {lean}`R`-algebra; for instance when {lean}`B` is a
+field algebraic over $`R[u]`. It identifies the germ of a function on the finite chart with the
+corresponding element of $`A_0 \subseteq B`
+({forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv_germToFunctionField`).
 -/
 noncomputable def functionFieldEquiv :
     (projectiveLineNormalization R u).functionField ≃ₐ[R] B :=
   (ιFinite R u).functionFieldAlgEquivOfIsOpenImmersion (ιFinite_over R u) B
 
-/-- `TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv` sends the germ of a
-function on the finite chart to the corresponding element of `A₀ ⊆ B`. -/
+/-- {name}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv` sends the germ
+of a function on the finite chart to the corresponding element of $`A_0 \subseteq B`. -/
 @[simp]
 theorem functionFieldEquiv_germToFunctionField
     (a : Γ(projectiveLineNormalization R u, ιFinite R u ''ᵁ ⊤)) :
@@ -449,8 +488,9 @@ theorem functionFieldEquiv_germToFunctionField
       finiteChartSectionsEquiv R u a :=
   Scheme.Hom.functionFieldAlgEquivOfIsOpenImmersion_germToFunctionField _ (ιFinite_over R u) B a
 
-/-- `TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv` sends the germ of a
-function on the intersection of the two charts to the corresponding element of `A₀∞ ⊆ B`. -/
+/-- {name}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv` sends the germ
+of a function on the intersection of the two charts to the corresponding element of
+$`A_0\infty \subseteq B`. -/
 @[simp]
 theorem functionFieldEquiv_germToFunctionField_overlap
     (a : Γ(projectiveLineNormalization R u, ιFinite R u ''ᵁ ⊤ ⊓ ιInfinity R u ''ᵁ ⊤)) :
@@ -474,8 +514,8 @@ theorem functionFieldEquiv_germToFunctionField_overlap
         TopCat.Presheaf.germ_res_apply, functionFieldEquiv_germToFunctionField])
   simpa using congr($key (overlapChartSectionsEquiv R u a))
 
-/-- `TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv` sends the germ of a
-function on the chart at infinity to the corresponding element of `A∞ ⊆ B`. -/
+/-- {name}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv` sends the germ
+of a function on the chart at infinity to the corresponding element of $`A_\infty \subseteq B`. -/
 @[simp]
 theorem functionFieldEquiv_germToFunctionField_infinity
     (a : Γ(projectiveLineNormalization R u, ιInfinity R u ''ᵁ ⊤)) :

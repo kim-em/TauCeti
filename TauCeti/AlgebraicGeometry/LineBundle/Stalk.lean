@@ -9,29 +9,33 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Basic
 public import TauCeti.AlgebraicGeometry.Modules.BaseStalk
 public import TauCeti.AlgebraicGeometry.Modules.Stalk
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of invertible sheaves
 
-The stalk of an invertible sheaf `M` on a scheme `X` at a point `x` is free of rank one over the
-local ring `𝒪_{X,x}`: the germ of the basis section of a rank-one trivialization near `x` is a
-basis. This is the pointwise form of local freeness used to read off local generators of a line
-bundle, for instance of the sheaf of differentials of a smooth curve.
+The stalk of an invertible sheaf $`M` on a scheme $`X` at a point $`x` is free of rank one over the
+local ring $`\mathcal{O}_{X,x}`: the germ of the basis section of a rank-one trivialization near
+$`x` is a basis. This is the pointwise form of local freeness used to read off local generators of a
+line bundle, for instance of the sheaf of differentials of a smooth curve.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.nonempty_linearEquiv_stalk_of_isInvertible`: the stalk of an
-  invertible sheaf is isomorphic to the local ring as a module over it;
-* `AlgebraicGeometry.Scheme.Modules.free_stalk_of_isInvertible` and
-  `AlgebraicGeometry.Scheme.Modules.finrank_stalk_of_isInvertible`: the stalk is free of rank one.
-* `AlgebraicGeometry.Scheme.Modules.span_germ_trivializationGenerator`: the germ of the basis
-  section of a rank-one trivialization generates the stalk.
-* `AlgebraicGeometry.Scheme.Modules.bijective_toSpanSingleton_of_span_eq_top`: every generator
-  of the stalk of an invertible sheaf is a basis of it, and
-  `AlgebraicGeometry.Scheme.Modules.span_smul_eq_top_iff`: a multiple `a • g` generates the stalk
-  exactly when `a` is a unit and `g` generates.
-* `AlgebraicGeometry.Scheme.Modules.flat_base_stalk_of_isInvertible_of_flat`: over a base ring,
-  flatness of the stalk of one invertible sheaf passes to every other invertible sheaf.
+* {forward}`AlgebraicGeometry.Scheme.Modules.nonempty_linearEquiv_stalk_of_isInvertible`: the stalk
+  of an invertible sheaf is isomorphic to the local ring as a module over it;
+* {forward}`AlgebraicGeometry.Scheme.Modules.free_stalk_of_isInvertible` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.finrank_stalk_of_isInvertible`: the stalk is free of
+  rank one.
+* {forward}`AlgebraicGeometry.Scheme.Modules.span_germ_trivializationGenerator`: the germ of the
+  basis section of a rank-one trivialization generates the stalk.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bijective_toSpanSingleton_of_span_eq_top`: every
+  generator of the stalk of an invertible sheaf is a basis of it, and
+  {forward}`AlgebraicGeometry.Scheme.Modules.span_smul_eq_top_iff`: a multiple $`a \cdot g`
+  generates the stalk exactly when $`a` is a unit and $`g` generates.
+* {forward}`AlgebraicGeometry.Scheme.Modules.flat_base_stalk_of_isInvertible_of_flat`: over a base
+  ring, flatness of the stalk of one invertible sheaf passes to every other invertible sheaf.
 -/
 
 public section
@@ -47,7 +51,7 @@ variable {X : Scheme.{u}} (M : X.Modules)
 
 omit [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X M] in
 /-- The germ of the basis section of a rank-one trivialization generates the stalk: every germ of
-a section of `M` is a germ of a regular function times it. -/
+a section of {lean}`M` is a germ of a regular function times it. -/
 theorem span_germ_trivializationGenerator {V : X.Opens}
     (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V) (hxV : x ∈ V) :
     Submodule.span (X.presheaf.stalk x) {M.presheaf.germ V x hxV (trivializationGenerator M t)} =
@@ -63,8 +67,8 @@ theorem span_germ_trivializationGenerator {V : X.Opens}
     ← eq_trivializationCoordinate_smul_map_trivializationGenerator,
     TopCat.Presheaf.germ_res_apply]
 
-/-- **The stalk of an invertible sheaf is free of rank one.** The stalk `M_x` of an invertible
-sheaf is isomorphic to the local ring `𝒪_{X,x}` as a module over it. -/
+/-- *The stalk of an invertible sheaf is free of rank one.* The stalk $`M_x` of an invertible
+sheaf is isomorphic to the local ring $`\mathcal{O}_{X,x}` as a module over it. -/
 theorem nonempty_linearEquiv_stalk_of_isInvertible :
     Nonempty (X.presheaf.stalk x ≃ₗ[X.presheaf.stalk x] M.presheaf.stalk x) := by
   obtain ⟨V, t, hxV⟩ := exists_mem_trivialization M x
@@ -109,17 +113,18 @@ theorem finrank_stalk_of_isInvertible :
     Module.finrank (X.presheaf.stalk x) (M.presheaf.stalk x) = 1 := by
   rw [← (nonempty_linearEquiv_stalk_of_isInvertible M x).some.finrank_eq, Module.finrank_self]
 
-/-- **A generator of the stalk of an invertible sheaf is a basis.** If the germ `g` generates
-the stalk `M_x`, then `a ↦ a • g` is a bijection from the local ring `𝒪_{X,x}` onto `M_x`: since
-`M_x` is isomorphic to `𝒪_{X,x}`, the coordinate of `g` is a unit. -/
+/-- *A generator of the stalk of an invertible sheaf is a basis.* If the germ {lean}`g` generates
+the stalk $`M_x`, then $`a \mapsto a \cdot g` is a bijection from the local ring
+$`\mathcal{O}_{X,x}` onto $`M_x`: since $`M_x` is isomorphic to $`\mathcal{O}_{X,x}`, the coordinate
+of {lean}`g` is a unit. -/
 theorem bijective_toSpanSingleton_of_span_eq_top {g : M.presheaf.stalk x}
     (hg : Submodule.span (X.presheaf.stalk x) {g} = ⊤) :
     Function.Bijective (LinearMap.toSpanSingleton (X.presheaf.stalk x) _ g) :=
   LinearEquiv.bijective_toSpanSingleton_of_span_eq_top
     (nonempty_linearEquiv_stalk_of_isInvertible M x).some.symm hg
 
-/-- A multiple `a • g` generates the stalk of an invertible sheaf exactly when `a` is a unit of the
-local ring and `g` generates the stalk. -/
+/-- A multiple $`a \cdot g` generates the stalk of an invertible sheaf exactly when {lean}`a` is a
+unit of the local ring and {lean}`g` generates the stalk. -/
 theorem span_smul_eq_top_iff {a : X.presheaf.stalk x} {g : M.presheaf.stalk x} :
     Submodule.span (X.presheaf.stalk x) {a • g} = ⊤ ↔
       IsUnit a ∧ Submodule.span (X.presheaf.stalk x) {g} = ⊤ := by

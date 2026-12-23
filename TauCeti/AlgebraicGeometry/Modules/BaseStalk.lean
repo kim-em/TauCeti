@@ -10,19 +10,22 @@ public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.AlgebraicGeometry.AffineScheme
 import Mathlib.RingTheory.Flat.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-ring actions on scheme-module stalks
 
-For a scheme over `Spec R`, each module stalk is an `R`-module through the canonical
-map `R → 𝒪_{X,x}`. These actions are compatible with both the local-ring action and
-the section-ring action on a neighbourhood of the point.
+For a scheme over $`\operatorname{Spec} R`, each module stalk is an $`R`-module through the
+canonical map $`R \to \mathcal{O}_{X,x}`. These actions are compatible with both the local-ring
+action and the section-ring action on a neighbourhood of the point.
 
-This file combines the module-stalk structures with the scheme's base-algebra
-structures without imposing the latter dependencies on `Modules.Stalk`.
+This file combines the module-stalk structures with the scheme's base-algebra structures without
+imposing the latter dependencies on {module}`TauCeti.AlgebraicGeometry.Modules.Stalk`.
 
-On a scheme flat over `Spec R`, a module stalk that is flat over the local ring is also flat
-over `R` (`AlgebraicGeometry.Scheme.Modules.flat_stalk_over_base`).
+On a scheme flat over $`\operatorname{Spec} R`, a module stalk that is flat over the local ring is
+also flat over $`R` ({forward}`AlgebraicGeometry.Scheme.Modules.flat_stalk_over_base`).
 -/
 
 public section
@@ -40,7 +43,8 @@ section Base
 variable {X : Scheme.{u}} (M : X.Modules) (x : X)
   (R : Type u) [CommRing R] [X.Over (Spec (.of R))]
 
-/-- A module stalk on a scheme over `Spec R` is an `R`-module through the local ring. -/
+/-- A module stalk on a scheme over $`\operatorname{Spec} R` is an {lean}`R`-module through the
+local ring. -/
 instance (priority := 900) stalkBaseModule : Module R (M.presheaf.stalk x) :=
   Module.compHom _ (X.baseRingToStalk R x)
 

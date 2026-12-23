@@ -9,45 +9,52 @@ public import TauCeti.AlgebraicGeometry.Modules.Localization
 public import Mathlib.RingTheory.LocalProperties.Exactness
 public import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.AlgebraicGeometry.Modules.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of quasi-coherent modules over nested affine opens
 
-Let `M` be a quasi-coherent `𝒪_X`-module on a scheme `X` and let `V ≤ U` be affine opens of `X`.
-Then restriction of sections exhibits `Γ(M, V)` as the base change of `Γ(M, U)` along the
-restriction of functions `Γ(X, U) → Γ(X, V)`:
+Let $`M` be a quasi-coherent $`\mathcal{O}_X`-module on a scheme $`X` and let $`V \le U` be affine
+opens of $`X`. Then restriction of sections exhibits $`\Gamma(M, V)` as the base change of
+$`\Gamma(M, U)` along the restriction of functions $`\Gamma(X, U) \to \Gamma(X, V)`:
 
-`Γ(X, V) ⊗[Γ(X, U)] Γ(M, U) ≅ Γ(M, V)`.
+$`\Gamma(X, V) \otimes_{\Gamma(X, U)} \Gamma(M, U) \cong \Gamma(M, V)`.
 
-When `V` is a basic open `X.basicOpen f` of `U` this is the localization statement
-`Scheme.Modules.isLocalizedModule_basicOpenRestrict`, and the general case is reduced to it: `V`
-is covered by basic opens of `U`, which are also basic opens of `V`, and bijectivity of the
-comparison map `Γ(X, V) ⊗[Γ(X, U)] Γ(M, U) → Γ(M, V)` can be checked after localizing at
-functions on `V` generating the unit ideal (`bijective_of_isLocalized_span`).
+When $`V` is a basic open $`\operatorname{basicOpen}_X(f)` of $`U` this is the localization
+statement
+{name (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict)}`Scheme.Modules.isLocalizedModule_basicOpenRestrict`,
+and the general case is reduced to it: $`V` is covered by basic opens of $`U`, which are also basic
+opens of $`V`, and bijectivity of the comparison map
+$`\Gamma(X, V) \otimes_{\Gamma(X, U)} \Gamma(M, U) \to \Gamma(M, V)` can be checked after localizing
+at functions on $`V` generating the unit ideal ({name}`bijective_of_isLocalized_span`).
 
-The `Γ(X, U)`-algebra structure on `Γ(X, V)` and the `Γ(X, U)`-module structure on `Γ(M, V)` are
-caller parameters, subject only to the algebra map being restriction of functions and the scalar
-tower condition. This lets the statement apply both to the module structures on basic opens used
-in `TauCeti.AlgebraicGeometry.Modules.Localization` and to those obtained by restriction of
-scalars.
+The $`\Gamma(X, U)`-algebra structure on $`\Gamma(X, V)` and the $`\Gamma(X, U)`-module structure on
+$`\Gamma(M, V)` are caller parameters, subject only to the algebra map being restriction of
+functions and the scalar tower condition. This lets the statement apply both to the module
+structures on basic opens used in {module}`TauCeti.AlgebraicGeometry.Modules.Localization` and to
+those obtained by restriction of scalars.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isBaseChange_sectionsRestriction`: for a quasi-coherent `M`
-  and affine opens `V ≤ U`, restriction `Γ(M, U) → Γ(M, V)` is a base change along
-  `Γ(X, U) → Γ(X, V)`.
-* `AlgebraicGeometry.Scheme.Modules.isBaseChange_sectionsRestrictionLinearMap`: the same for
-  restriction of sections as a named linear map `Scheme.Modules.sectionsRestrictionLinearMap`.
-* `AlgebraicGeometry.Scheme.Modules.Hom.bijective_app_of_le`: a morphism of quasi-coherent
-  modules bijective on the sections over an affine open `U` is bijective over every affine
-  `V ≤ U`.
-* `AlgebraicGeometry.Scheme.Modules.Hom.isIso_of_bijective_app`: a morphism of quasi-coherent
-  modules bijective on the sections over the members of an affine open cover is an isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isBaseChange_sectionsRestriction`: for a quasi-coherent
+  $`M` and affine opens $`V \le U`, restriction $`\Gamma(M, U) \to \Gamma(M, V)` is a base change
+  along $`\Gamma(X, U) \to \Gamma(X, V)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isBaseChange_sectionsRestrictionLinearMap`: the same
+  for restriction of sections as a named linear map
+  {forward (full := AlgebraicGeometry.Scheme.Modules.sectionsRestrictionLinearMap)}`Scheme.Modules.sectionsRestrictionLinearMap`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.Hom.bijective_app_of_le`: a morphism of quasi-coherent
+  modules bijective on the sections over an affine open $`U` is bijective over every affine
+  $`V \le U`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.Hom.isIso_of_bijective_app`: a morphism of
+  quasi-coherent modules bijective on the sections over the members of an affine open cover is an
+  isomorphism.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Lemma II.5.3 and Proposition II.5.4.
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I* (1971),
+* R. Hartshorne, _Algebraic Geometry_, Lemma II.5.3 and Proposition II.5.4.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_ (1971),
   Théorème 1.4.1.
 -/
 
@@ -63,9 +70,10 @@ noncomputable section
 
 variable {X : Scheme.{u}} (M : X.Modules) {U V : X.Opens}
 
-/-- Over a basic open `D = X.basicOpen f` of an affine open `U`, restriction `Γ(M, U) → Γ(M, D)` is
-the base change along `Γ(X, U) → Γ(X, D)`, for any module structures compatible with
-restriction. The open `D` is arbitrary up to the equality `X.basicOpen f = D`. -/
+/-- Over a basic open {lean}`D = X.basicOpen f` of an affine open {lean}`U`, restriction
+$`\Gamma(M, U) \to \Gamma(M, D)` is the base change along $`\Gamma(X, U) \to \Gamma(X, D)`, for any
+module structures compatible with restriction. The open {lean}`D` is arbitrary up to the equality
+{lean}`X.basicOpen f = D`. -/
 private theorem isBaseChange_sectionsRestriction_basicOpen [M.IsQuasicoherent]
     (hU : IsAffineOpen U) (f : Γ(X, U)) {D : X.Opens} (hD : X.basicOpen f = D) (hDU : D ≤ U)
     [Algebra Γ(X, U) Γ(X, D)] [Module Γ(X, U) Γ(M, D)] [IsScalarTower Γ(X, U) Γ(X, D) Γ(M, D)]
@@ -90,11 +98,14 @@ section
 variable [Algebra Γ(X, U) Γ(X, V)] [Module Γ(X, U) Γ(M, V)]
   [IsScalarTower Γ(X, U) Γ(X, V) Γ(M, V)]
 
-/-- Let `V ≤ U` be affine and let `g = f|_V` for a function `f` on `U` whose basic open lies in `V`.
-The comparison map `Γ(X, V) ⊗[Γ(X, U)] Γ(M, U) → Γ(M, V)` followed by the localization
-`Γ(M, V) → Γ(M, X.basicOpen g)` is a localization away from `g`: it is the localization
-`Γ(X, V) ⊗[Γ(X, U)] Γ(M, U) → Γ(X, X.basicOpen g) ⊗[Γ(X, U)] Γ(M, U)` followed by the base-change
-isomorphism for the basic open `X.basicOpen g = X.basicOpen f` of `U`. -/
+/-- Let $`V \le U` be affine and let $`g = f|_V` for a function {lean}`f` on {lean}`U` whose basic
+open lies in {lean}`V`. The comparison map
+$`\Gamma(X, V) \otimes_{\Gamma(X, U)} \Gamma(M, U) \to \Gamma(M, V)` followed by the localization
+$`\Gamma(M, V) \to \Gamma(M, \operatorname{basicOpen}_X(g))` is a localization away from $`g`: it is
+the localization
+$`\Gamma(X, V) \otimes_{\Gamma(X, U)} \Gamma(M, U) \to \Gamma(X, \operatorname{basicOpen}_X(g)) \otimes_{\Gamma(X, U)} \Gamma(M, U)`
+followed by the base-change isomorphism for the basic open
+$`\operatorname{basicOpen}_X(g) = \operatorname{basicOpen}_X(f)` of {lean}`U`. -/
 private theorem isLocalizedModule_basicOpenRestrict_comp_liftBaseChange [M.IsQuasicoherent]
     (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ U)
     (hA : ∀ r, algebraMap Γ(X, U) Γ(X, V) r = X.presheaf.map (homOfLE hVU).op r)
@@ -140,10 +151,11 @@ private theorem isLocalizedModule_basicOpenRestrict_comp_liftBaseChange [M.IsQua
     IsBaseChange.equiv_tmul, map_smul]
   exact (algebraMap_smul Γ(X, X.basicOpen g) a _).symm
 
-/-- **Sections of a quasi-coherent module over nested affine opens.** For a quasi-coherent
-`𝒪_X`-module `M` and affine opens `V ≤ U`, restriction of sections `Γ(M, U) → Γ(M, V)` exhibits
-`Γ(M, V)` as the base change of `Γ(M, U)` along the restriction of functions
-`Γ(X, U) → Γ(X, V)`. The module structures are any ones compatible with restriction. -/
+/-- *Sections of a quasi-coherent module over nested affine opens.* For a quasi-coherent
+$`\mathcal{O}_X`-module {lean}`M` and affine opens $`V \le U`, restriction of sections
+$`\Gamma(M, U) \to \Gamma(M, V)` exhibits $`\Gamma(M, V)` as the base change of $`\Gamma(M, U)`
+along the restriction of functions $`\Gamma(X, U) \to \Gamma(X, V)`. The module structures are any
+ones compatible with restriction. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isBaseChange_sectionsRestriction
     [M.IsQuasicoherent] (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ U)
     (hA : ∀ r, algebraMap Γ(X, U) Γ(X, V) r = X.presheaf.map (homOfLE hVU).op r)
@@ -173,8 +185,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isBaseChange_sectionsRestriction
   rw [h]
   exact Function.bijective_id
 
-/-- Restriction of sections `Γ(M, U) → Γ(M, V)` as a `Γ(X, U)`-linear map, for module structures
-compatible with restriction of functions. -/
+/-- Restriction of sections $`\Gamma(M, U) \to \Gamma(M, V)` as a $`\Gamma(X, U)`-linear map, for
+module structures compatible with restriction of functions. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.sectionsRestrictionLinearMap (hVU : V ≤ U)
     (hA : ∀ r, algebraMap Γ(X, U) Γ(X, V) r = X.presheaf.map (homOfLE hVU).op r) :
     Γ(M, U) →ₗ[Γ(X, U)] Γ(M, V) where
@@ -183,15 +195,16 @@ def _root_.AlgebraicGeometry.Scheme.Modules.sectionsRestrictionLinearMap (hVU : 
   map_smul' r s := by
     rw [RingHom.id_apply, Scheme.Modules.map_smul, ← hA, algebraMap_smul]
 
-/-- `Scheme.Modules.sectionsRestrictionLinearMap` applies the restriction map of `M`. -/
+/-- {name}`Scheme.Modules.sectionsRestrictionLinearMap` applies the restriction map of {lean}`M`. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.Scheme.Modules.sectionsRestrictionLinearMap_apply (hVU : V ≤ U)
     (hA : ∀ r, algebraMap Γ(X, U) Γ(X, V) r = X.presheaf.map (homOfLE hVU).op r) (s : Γ(M, U)) :
     M.sectionsRestrictionLinearMap hVU hA s = M.presheaf.map (homOfLE hVU).op s :=
   (rfl)
 
-/-- For a quasi-coherent `M` and affine opens `V ≤ U`, the restriction map
-`Scheme.Modules.sectionsRestrictionLinearMap` is a base change along `Γ(X, U) → Γ(X, V)`. -/
+/-- For a quasi-coherent {lean}`M` and affine opens $`V \le U`, the restriction map
+{name}`Scheme.Modules.sectionsRestrictionLinearMap` is a base change along
+$`\Gamma(X, U) \to \Gamma(X, V)`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isBaseChange_sectionsRestrictionLinearMap
     [M.IsQuasicoherent] (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ U)
     (hA : ∀ r, algebraMap Γ(X, U) Γ(X, V) r = X.presheaf.map (homOfLE hVU).op r) :
@@ -203,9 +216,10 @@ end
 variable {M} {N : X.Modules}
 
 open Scheme.Modules in
-/-- A morphism of quasi-coherent modules that is bijective on the sections over an affine open `U`
-is bijective on the sections over every affine open `V ≤ U`: both restrictions are base changes
-along `Γ(X, U) → Γ(X, V)`, and the map over `V` is the base change of the map over `U`. -/
+/-- A morphism of quasi-coherent modules that is bijective on the sections over an affine open
+{lean}`U` is bijective on the sections over every affine open $`V \le U`: both restrictions are base
+changes along $`\Gamma(X, U) \to \Gamma(X, V)`, and the map over {lean}`V` is the base change of the
+map over {lean}`U`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.Hom.bijective_app_of_le
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) (hU : IsAffineOpen U)
     (hV : IsAffineOpen V) (hVU : V ≤ U) (h : Function.Bijective (φ.app U)) :
@@ -237,7 +251,7 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.Hom.bijective_app_of_le
   exact (Function.Bijective.of_comp_iff φV hM.equiv.bijective).mp hcomp
 
 open Scheme.Modules in
-/-- **Isomorphisms of quasi-coherent modules are detected on an affine open cover.** A morphism
+/-- *Isomorphisms of quasi-coherent modules are detected on an affine open cover.* A morphism
 of quasi-coherent modules that is bijective on the sections over the members of an affine open
 cover is an isomorphism. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.Hom.isIso_of_bijective_app

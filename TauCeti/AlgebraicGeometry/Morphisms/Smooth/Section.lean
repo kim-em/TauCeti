@@ -14,41 +14,46 @@ public import TauCeti.RingTheory.Smooth.Section
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.RegularLocalRing.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of smooth morphisms and the smooth locus
 
 On a standard smooth chart around a quasi-compact section, étale coordinates generate its ideal
-locally (`Scheme.Hom.exists_affineOpen_etale_mvPolynomial_ker_eq`).
+locally
+({forward (full := AlgebraicGeometry.Scheme.Hom.exists_affineOpen_etale_mvPolynomial_ker_eq)}`Scheme.Hom.exists_affineOpen_etale_mvPolynomial_ker_eq`).
 
-Let `f : X ⟶ S` be locally of finite presentation and let `σ : S ⟶ X` be a section of `f`. If
-`s` is a point of `S` such that the local rings of `S` at `s` and of `X` at `σ s` are both regular,
-then `f` is smooth at `σ s`. No flatness of `f` is assumed: the regularity of both local rings
-forces it at `σ s`.
+Let $`f : X \longrightarrow S` be locally of finite presentation and let
+$`\sigma : S \longrightarrow X` be a section of $`f`. If $`s` is a point of $`S` such that the local
+rings of $`S` at $`s` and of $`X` at $`\sigma s` are both regular, then $`f` is smooth at
+$`\sigma s`. No flatness of $`f` is assumed: the regularity of both local rings forces it at
+$`\sigma s`.
 
-The local statement is `Algebra.IsSmoothAt.of_isRegularLocalRing`: the stalk map
-`𝒪_{S,s} → 𝒪_{X,σ s}` has the left inverse induced by `σ`, and a regular local algebra over a
-regular local ring with such a retraction is flat, with regular closed fibre whose residue field
-is that of the base.
+The local statement is {name}`Algebra.IsSmoothAt.of_isRegularLocalRing`: the stalk map
+$`\mathcal{O}_{S,s} \to \mathcal{O}_{X,\sigma s}` has the left inverse induced by $`\sigma`, and a
+regular local algebra over a regular local ring with such a retraction is flat, with regular closed
+fibre whose residue field is that of the base.
 
-The main application is to a regular model `X` of a curve over a discrete valuation ring `R`:
-every section of `X ⟶ Spec R`, for instance the extension of a rational point of the generic
-fibre, lies in the smooth locus of the structure morphism, so the special fibre is smooth along
-it. Regularity of `X` cannot be dropped: the section `x = y = π` of the node `xy = π²` over `R`
-passes through its singular point.
+The main application is to a regular model $`X` of a curve over a discrete valuation ring $`R`:
+every section of $`X \longrightarrow \operatorname{Spec} R`, for instance the extension of a
+rational point of the generic fibre, lies in the smooth locus of the structure morphism, so the
+special fibre is smooth along it. Regularity of $`X` cannot be dropped: the section $`x = y = \pi`
+of the node $`xy = \pi^2` over $`R` passes through its singular point.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing`: a section passes through
-  the smooth locus at every point where the base and the source are regular.
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_valuationRing`: a section passes through the
-  smooth locus at every point where the base is a valuation ring and the source is regular.
-* `AlgebraicGeometry.Scheme.Hom.range_subset_smoothLocus_of_isRegularLocalRing`: if the base and
-  the source have regular local rings, the image of every section lies in the smooth locus.
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing`: a section passes
+  through the smooth locus at every point where the base and the source are regular.
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_valuationRing`: a section passes through
+  the smooth locus at every point where the base is a valuation ring and the source is regular.
+* {forward}`AlgebraicGeometry.Scheme.Hom.range_subset_smoothLocus_of_isRegularLocalRing`: if the
+  base and the source have regular local rings, the image of every section lies in the smooth locus.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1 (sections of regular fibred
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1 (sections of regular fibred
   surfaces).
 -/
 
@@ -62,9 +67,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}}
 
-/-- **A section passes through the smooth locus at its regular points.** Let `f : X ⟶ S` be
-locally of finite presentation with a section `σ`. If the local rings of `S` at `s` and of `X` at
-`σ s` are regular, then `σ s` lies in the smooth locus of `f`. -/
+/-- *A section passes through the smooth locus at its regular points.* Let
+$`f : X \longrightarrow S` be locally of finite presentation with a section {lean}`σ`. If the local
+rings of {lean}`S` at {lean}`s` and of {lean}`X` at {lean}`σ s` are regular, then {lean}`σ s` lies
+in the smooth locus of {lean}`f`. -/
 theorem mem_smoothLocus_of_isRegularLocalRing (f : X ⟶ S) [LocallyOfFinitePresentation f]
     {σ : S ⟶ X} (hσ : σ ≫ f = 𝟙 S) (s : S) [IsRegularLocalRing (S.presheaf.stalk s)]
     [IsRegularLocalRing (X.presheaf.stalk (σ s))] : σ s ∈ f.smoothLocus := by
@@ -102,11 +108,12 @@ theorem mem_smoothLocus_of_isRegularLocalRing (f : X ⟶ S) [LocallyOfFinitePres
   rw [reassoc_of% hr, ← Arrow.comp_left, e.inv_hom_id, Arrow.id_left] at hg
   exact Algebra.IsSmoothAt.of_isRegularLocalRing p q _ congr(($hg.symm).hom)
 
-/-- **A section passes through the smooth locus over a valuation ring.** Let `f : X ⟶ S` be
-locally of finite presentation with a section `σ`. If the local ring of `S` at `s` is a valuation
-ring and the local ring of `X` at `σ s` is regular, then `σ s` lies in the smooth locus of `f`.
-No Noetherian hypothesis on `S` is needed: the local ring of `S` at `s` is a quotient of the
-Noetherian local ring of `X` at `σ s`, so it is a Noetherian valuation ring and hence regular. -/
+/-- *A section passes through the smooth locus over a valuation ring.* Let
+$`f : X \longrightarrow S` be locally of finite presentation with a section {lean}`σ`. If the local
+ring of {lean}`S` at {lean}`s` is a valuation ring and the local ring of {lean}`X` at {lean}`σ s` is
+regular, then {lean}`σ s` lies in the smooth locus of {lean}`f`. No Noetherian hypothesis on
+{lean}`S` is needed: the local ring of {lean}`S` at {lean}`s` is a quotient of the Noetherian local
+ring of {lean}`X` at {lean}`σ s`, so it is a Noetherian valuation ring and hence regular. -/
 theorem mem_smoothLocus_of_valuationRing (f : X ⟶ S) [LocallyOfFinitePresentation f]
     {σ : S ⟶ X} (hσ : σ ≫ f = 𝟙 S) (s : S) [IsDomain (S.presheaf.stalk s)]
     [ValuationRing (S.presheaf.stalk s)] [IsRegularLocalRing (X.presheaf.stalk (σ s))] :
@@ -116,9 +123,10 @@ theorem mem_smoothLocus_of_valuationRing (f : X ⟶ S) [LocallyOfFinitePresentat
   have := isNoetherianRing_of_surjective _ _ _ (σ.stalkMap_surjective s)
   exact f.mem_smoothLocus_of_isRegularLocalRing hσ s
 
-/-- **Sections of a regular scheme over a regular base lie in the smooth locus.** If `f : X ⟶ S`
-is locally of finite presentation and all local rings of `S` and of `X` are regular, then the
-image of every section of `f` is contained in the smooth locus of `f`. -/
+/-- *Sections of a regular scheme over a regular base lie in the smooth locus.* If
+$`f : X \longrightarrow S` is locally of finite presentation and all local rings of {lean}`S` and of
+{lean}`X` are regular, then the image of every section of {lean}`f` is contained in the smooth locus
+of {lean}`f`. -/
 theorem range_subset_smoothLocus_of_isRegularLocalRing (f : X ⟶ S)
     [LocallyOfFinitePresentation f] {σ : S ⟶ X} (hσ : σ ≫ f = 𝟙 S)
     [∀ s : S, IsRegularLocalRing (S.presheaf.stalk s)]

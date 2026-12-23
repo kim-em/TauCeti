@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Basic
 public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 
+set_option doc.verso true
+
 /-!
 # Fitting ideal sheaves of cokernels
 

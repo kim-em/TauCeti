@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Limit.Affine
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Cofiltered
 
+set_option doc.verso true
+
 /-!
 # Finitely presented coefficient models on affine charts
 
@@ -16,7 +18,7 @@ pullbacks to the stages of its slice. Finitely presented modules on their limit 
 admit separate finitely presented models at one common slice object. The models recover
 the respective modules along the canonical projections. Compatibility on overlaps is
 outside the statement. The base-changed limits come from
-`CategoryTheory.Limits.IsLimit.pullbackOver`.
+{name}`CategoryTheory.Limits.IsLimit.pullbackOver`.
 -/
 
 public section

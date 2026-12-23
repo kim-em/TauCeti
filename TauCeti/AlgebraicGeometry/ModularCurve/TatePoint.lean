@@ -7,47 +7,57 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.TateNormalForm
 public import TauCeti.AlgebraicGeometry.ModularCurve.ModuliProblem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moduli problem of Tate points
 
-A **Tate point** of an elliptic curve `E` over a scheme `S` is a section `P` such that none of
-`P`, `2P` and `3P` meets the zero section (`EllipticCurveGeom.IsTatePoint`): the sections to which
-the Tate normal form `Y² + aXY + bY = X³ + bX²` applies. Tate points pull back along arrows of
-`Ell/B`, so they form a moduli problem over `Ell/B` (`ModuliProblem.tatePoint`).
+A *Tate point* of an elliptic curve $`E` over a scheme $`S` is a section $`P` such that none of
+$`P`, $`2P` and $`3P` meets the zero section
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsTatePoint)}`EllipticCurveGeom.IsTatePoint`):
+the sections to which the Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2` applies. Tate points pull
+back along arrows of $`\operatorname{Ell}/B`, so they form a moduli problem over
+$`\operatorname{Ell}/B`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.tatePoint)}`ModuliProblem.tatePoint`).
 
-This problem is relatively representable over every base `B`
-(`ModuliProblem.tatePointRelRepData`): for an object `X = (E/S)` of `Ell/B`, the Tate points of
-the base changes `E_T` of `E` are represented by the Tate locus of `E`, the open subscheme of
-points `e` of `E` such that none of `e`, `2e` and `3e` lies on the zero section. As an open
-subscheme of `E`, the representing scheme is smooth of relative dimension one over `S`
-(`ModuliProblem.hasProperty_smoothOfRelativeDimension_tatePointRelRepData`), and it maps onto `S`
-as soon as `E` has a Tate point over `S` (`ModuliProblem.surjective_tatePointRelRepData_rep_hom`).
+This problem is relatively representable over every base $`B`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.tatePointRelRepData)}`ModuliProblem.tatePointRelRepData`):
+for an object $`X = (E/S)` of $`\operatorname{Ell}/B`, the Tate points of the base changes $`E_T` of
+$`E` are represented by the Tate locus of $`E`, the open subscheme of points $`e` of $`E` such that
+none of $`e`, $`2e` and $`3e` lies on the zero section. As an open subscheme of $`E`, the
+representing scheme is smooth of relative dimension one over $`S`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.hasProperty_smoothOfRelativeDimension_tatePointRelRepData)}`ModuliProblem.hasProperty_smoothOfRelativeDimension_tatePointRelRepData`),
+and it maps onto $`S` as soon as $`E` has a Tate point over $`S`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.surjective_tatePointRelRepData_rep_hom)}`ModuliProblem.surjective_tatePointRelRepData_rep_hom`).
 
-The problem is also representable, by the universal Tate normal form over `B × Spec ℤ[a, b][Δ⁻¹]`
-(`ModuliProblem.tatePointRepresentableBy`, in the file of `Y₁(N)`). Comparing the two projections
-of the simultaneous problem of a naive `[Γ₁(N)]`-structure and a Tate point computes the relative
-dimension of the fine modular curve `Y₁(N)`.
+The problem is also representable, by the universal Tate normal form over
+$`B \times \operatorname{Spec} \mathbb{Z}[a, b][\Delta^{-1}]`
+({name (scope := "TauCeti.AlgebraicGeometry.ModularCurve.YOne.Basic")}`TauCeti.AlgebraicGeometry.ModuliProblem.tatePointRepresentableBy`,
+in the file of $`Y_1(N)`). Comparing the two projections of the simultaneous problem of a naive
+$`[\Gamma_1(N)]`-structure and a Tate point computes the relative dimension of the fine modular
+curve $`Y_1(N)`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.tatePoint B`: the moduli problem of Tate points over
-  `Ell/B`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.tatePointEquiv`: its structures on an object `(E/S)` of
-  `Ell/B` are the Tate points of `E` over `S`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.tatePointRelRepData B`: its relative representability by
-  the Tate locus.
+* {forward_lean}`TauCeti.AlgebraicGeometry.ModuliProblem.tatePoint B`: the moduli problem of Tate
+  points over $`\operatorname{Ell}/B`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.tatePointEquiv`: its structures on an object
+  $`(E/S)` of $`\operatorname{Ell}/B` are the Tate points of $`E` over $`S`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.ModuliProblem.tatePointRelRepData B`: its relative
+  representability by the Tate locus.
 
 ## Main results
 
-* `ModuliProblem.hasProperty_smoothOfRelativeDimension_tatePointRelRepData`: the Tate point
-  problem is smooth of relative dimension one over `Ell/B`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.surjective_tatePointRelRepData_rep_hom`: the
+* {forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.hasProperty_smoothOfRelativeDimension_tatePointRelRepData)}`ModuliProblem.hasProperty_smoothOfRelativeDimension_tatePointRelRepData`:
+  the Tate point problem is smooth of relative dimension one over $`\operatorname{Ell}/B`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.surjective_tatePointRelRepData_rep_hom`: the
   representing scheme over an elliptic curve with a Tate point maps onto the base.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.2.3 (Tate normal form) and Chapter 4 (relatively
   representable moduli problems).
 -/
@@ -64,10 +74,10 @@ namespace ModuliProblem
 
 variable (B : Scheme.{u})
 
-/-- **The moduli problem of Tate points** over `Ell/B`. Its structures on an object `(E/S)` of
-`Ell/B` are the sections `P` of `E` such that none of `P`, `2P` and `3P` meets the zero section
-(`tatePointEquiv`), and they pull back along an arrow of `Ell/B` by base change of points
-(`tatePointEquiv_map`). -/
+/-- *The moduli problem of Tate points* over $`\operatorname{Ell}/B`. Its structures on an object
+$`(E/S)` of $`\operatorname{Ell}/B` are the sections $`P` of $`E` such that none of $`P`, $`2P` and
+$`3P` meets the zero section ({forward}`tatePointEquiv`), and they pull back along an arrow of
+$`\operatorname{Ell}/B` by base change of points ({forward}`tatePointEquiv_map`). -/
 noncomputable def tatePoint : ModuliProblem B where
   obj X := ULift.{u + 1}
     {P : 𝟙_ (Over X.unop.base) ⟶ Over.mk X.unop.curve.structureMap // X.unop.curve.IsTatePoint P}
@@ -83,14 +93,15 @@ noncomputable def tatePoint : ModuliProblem B where
 
 variable {B}
 
-/-- The structures of the Tate point problem on an object `(E/S)` of `Ell/B` are the Tate points
-of `E` over `S`. -/
+/-- The structures of the Tate point problem on an object $`(E/S)` of $`\operatorname{Ell}/B` are
+the Tate points of $`E` over $`S`. -/
 noncomputable def tatePointEquiv (X : EllObj B) :
     (tatePoint B).obj (op X) ≃
       {P : 𝟙_ (Over X.base) ⟶ Over.mk X.curve.structureMap // X.curve.IsTatePoint P} :=
   Equiv.ulift
 
-/-- The pull-back of a Tate point along an arrow `f` of `Ell/B` is its base change along `f`. -/
+/-- The pull-back of a Tate point along an arrow {lean}`f` of $`\operatorname{Ell}/B` is its base
+change along {lean}`f`. -/
 @[simp]
 theorem tatePointEquiv_map {X Y : EllObj B} (f : X ⟶ Y) (α : (tatePoint B).obj (op Y)) :
     (tatePointEquiv X ((tatePoint B).map f.op α)).val =
@@ -105,10 +116,10 @@ open EllipticCurveGeom
 
 variable {X : EllObj B}
 
-/-- **Tate points of a base change, read on the original curve.** For an object `X = (E/S)` of
-`Ell/B` and a scheme `T` over `S`, a `T`-point of the base change `E_T` is a Tate point exactly
-when the corresponding point of `E` with values in `T` (`EllObj.baseChangePointsEquiv`) lands in
-the Tate locus of `E`. -/
+/-- *Tate points of a base change, read on the original curve.* For an object $`X = (E/S)` of
+$`\operatorname{Ell}/B` and a scheme {lean}`T` over $`S`, a {lean}`T`-point of the base change
+$`E_T` is a Tate point exactly when the corresponding point of $`E` with values in {lean}`T`
+({name}`EllObj.baseChangePointsEquiv`) lands in the Tate locus of $`E`. -/
 theorem isTatePoint_baseChange_iff {T : Over X.base}
     {P : 𝟙_ (Over (X.baseChangeFunctor.obj T).base) ⟶
       Over.mk (X.baseChangeFunctor.obj T).curve.structureMap} :
@@ -121,7 +132,7 @@ theorem isTatePoint_baseChange_iff {T : Over X.base}
   -- `(X.baseChangeFunctor.obj T).base` of the base change is `T.left` by definition
   exact Iff.rfl
 
-/-- The Tate locus of the curve of `X = (E/S)`, as a scheme over `S`. -/
+/-- The Tate locus of the curve of $`X = (E/S)`, as a scheme over $`S`. -/
 noncomputable abbrev tateLocusOver (X : EllObj B) : Over X.base :=
   Over.mk (X.curve.tateLocusOpens.ι ≫ X.curve.structureMap)
 
@@ -136,9 +147,9 @@ theorem tateLocusι_left (X : EllObj B) : (tateLocusι X).left = X.curve.tateLoc
 instance (X : EllObj B) : Mono (tateLocusι X) :=
   (Over.forget X.base).mono_of_mono_map (inferInstanceAs (Mono X.curve.tateLocusOpens.ι))
 
-/-- The Tate point of the base change `E_T` given by a point `y` of the Tate locus with values in a
-scheme `T` over `S`: the `T`-point of `E_T` corresponding to the point `y ≫ tateLocusι X` of `E`
-with values in `T`. -/
+/-- The Tate point of the base change $`E_T` given by a point {lean}`y` of the Tate locus with
+values in a scheme {lean}`T` over $`S`: the {lean}`T`-point of $`E_T` corresponding to the point
+{lean}`y ≫ tateLocusι X` of $`E` with values in {lean}`T`. -/
 noncomputable def tateLocusPoint {T : Over X.base} (y : T ⟶ tateLocusOver X) :
     (tatePoint B).obj (op (X.baseChangeFunctor.obj T)) :=
   (tatePointEquiv _).symm ⟨(X.baseChangePointsEquiv T).symm (y ≫ tateLocusι X), by
@@ -148,7 +159,9 @@ noncomputable def tateLocusPoint {T : Over X.base} (y : T ⟶ tateLocusOver X) :
       ← Scheme.Opens.range_ι]
     exact ⟨_, rfl⟩⟩
 
-/-- Under `baseChangePointsEquiv`, the Tate point attached to `y` is `y ≫ tateLocusι X`. -/
+/-- Under
+{name (full := TauCeti.AlgebraicGeometry.EllObj.baseChangePointsEquiv)}`baseChangePointsEquiv`, the
+Tate point attached to {lean}`y` is {lean}`y ≫ tateLocusι X`. -/
 @[simp]
 theorem baseChangePointsEquiv_tateLocusPoint {T : Over X.base} (y : T ⟶ tateLocusOver X) :
     X.baseChangePointsEquiv T (tatePointEquiv _ (tateLocusPoint y)).val = y ≫ tateLocusι X := by
@@ -173,21 +186,22 @@ private theorem bijective_tateLocusPoint (T : Over X.base) :
     apply (X.baseChangePointsEquiv T).injective
     rw [baseChangePointsEquiv_tateLocusPoint, hy]
 
-/-- **Tate points are represented by the Tate locus.** For an object `X = (E/S)` of `Ell/B`, the
-points of the Tate locus of `E` with values in a scheme `T` over `S` correspond to the Tate points
-of the base change `E_T`, a point `y` corresponding to `tateLocusPoint y`. -/
+/-- *Tate points are represented by the Tate locus.* For an object $`X = (E/S)` of
+$`\operatorname{Ell}/B`, the points of the Tate locus of $`E` with values in a scheme {lean}`T` over
+$`S` correspond to the Tate points of the base change $`E_T`, a point $`y` corresponding to
+{forward_lean}`tateLocusPoint y`. -/
 noncomputable def tateLocusEquiv (T : Over X.base) :
     (T ⟶ tateLocusOver X) ≃ (tatePoint B).obj (op (X.baseChangeFunctor.obj T)) :=
   Equiv.ofBijective _ (bijective_tateLocusPoint T)
 
-/-- The correspondence `tateLocusEquiv` sends a point `y` of the Tate locus to
-`tateLocusPoint y`. -/
+/-- The correspondence {name}`tateLocusEquiv` sends a point {lean}`y` of the Tate locus to
+{lean}`tateLocusPoint y`. -/
 @[simp]
 theorem tateLocusEquiv_apply {T : Over X.base} (y : T ⟶ tateLocusOver X) :
     tateLocusEquiv T y = tateLocusPoint y :=
   (rfl)
 
-/-- The correspondence `tateLocusEquiv` is natural in the scheme `T` over `S`. -/
+/-- The correspondence {name}`tateLocusEquiv` is natural in the scheme {lean}`T` over $`S`. -/
 theorem tateLocusEquiv_comp {T' T : Over X.base} (f : T' ⟶ T) (y : T ⟶ tateLocusOver X) :
     tateLocusEquiv T' (f ≫ y) =
       (tatePoint B).map (X.baseChangeFunctor.map f).op (tateLocusEquiv T y) := by
@@ -198,26 +212,26 @@ theorem tateLocusEquiv_comp {T' T : Over X.base} (f : T' ⟶ T) (y : T ⟶ tateL
     Category.assoc]
 
 variable (B) in
-/-- **The moduli problem of Tate points is relatively representable.** For an object `X = (E/S)`
-of `Ell/B`, the Tate points of the base changes `E_T` of `E` are represented by the Tate locus of
-`E`, the open subscheme of points `e` such that none of `e`, `2e` and `3e` lies on the zero
-section. -/
+/-- *The moduli problem of Tate points is relatively representable.* For an object $`X = (E/S)` of
+$`\operatorname{Ell}/B`, the Tate points of the base changes $`E_T` of $`E` are represented by the
+Tate locus of $`E`, the open subscheme of points $`e` such that none of $`e`, $`2e` and $`3e` lies
+on the zero section. -/
 noncomputable def tatePointRelRepData : (tatePoint B).RelRepData where
   rep X := tateLocusOver X
   representableBy _ :=
     { homEquiv := tateLocusEquiv _
       homEquiv_comp f y := tateLocusEquiv_comp f y }
 
-/-- The object representing the Tate point problem over `X = (E/S)` is the Tate locus of `E`. -/
+/-- The object representing the Tate point problem over $`X = (E/S)` is the Tate locus of $`E`. -/
 @[simp]
 theorem tatePointRelRepData_rep (X : EllObj B) :
     (tatePointRelRepData B).rep X = tateLocusOver X :=
   (rfl)
 
-/-- The Tate point of `E_T` attached to a point `y` of the representing scheme is
-`tateLocusPoint y`, after identifying the representing scheme with the Tate locus through
-`tatePointRelRepData_rep`; it corresponds to the point `y ≫ tateLocusι X` of `E`
-(`baseChangePointsEquiv_tateLocusPoint`). -/
+/-- The Tate point of $`E_T` attached to a point {lean}`y` of the representing scheme is
+{lean}`tateLocusPoint y`, after identifying the representing scheme with the Tate locus through
+{name}`tatePointRelRepData_rep`; it corresponds to the point {lean}`y ≫ tateLocusι X` of $`E`
+({name}`baseChangePointsEquiv_tateLocusPoint`). -/
 @[simp]
 theorem tatePointRelRepData_homEquiv (X : EllObj B) {T : Over X.base}
     (y : T ⟶ (tatePointRelRepData B).rep X) :
@@ -225,16 +239,16 @@ theorem tatePointRelRepData_homEquiv (X : EllObj B) {T : Over X.base}
       tateLocusPoint (y ≫ eqToHom (tatePointRelRepData_rep X)) :=
   congrArg tateLocusPoint (Category.comp_id y).symm
 
-/-- **The Tate point problem is smooth of relative dimension one over `Ell/B`**: each representing
-scheme is an open subscheme of an elliptic curve. -/
+/-- *The Tate point problem is smooth of relative dimension one over $`\operatorname{Ell}/B`*: each
+representing scheme is an open subscheme of an elliptic curve. -/
 theorem hasProperty_smoothOfRelativeDimension_tatePointRelRepData :
     (tatePointRelRepData B).HasProperty (@SmoothOfRelativeDimension 1) :=
   (RelRepData.hasProperty_iff _).mpr fun X ↦ inferInstanceAs
     (SmoothOfRelativeDimension (0 + 1) (X.curve.tateLocusOpens.ι ≫ X.curve.structureMap))
 
-/-- **The Tate locus covers the base if there is a Tate point.** If the curve of `X = (E/S)` has
-a Tate point over `S`, then the representing morphism of the Tate point problem over `X` is
-surjective: the Tate point passes through the Tate locus over every point of `S`. -/
+/-- *The Tate locus covers the base if there is a Tate point.* If the curve of $`X = (E/S)` has
+a Tate point over $`S`, then the representing morphism of the Tate point problem over {lean}`X` is
+surjective: the Tate point passes through the Tate locus over every point of $`S`. -/
 theorem surjective_tatePointRelRepData_rep_hom {P : 𝟙_ (Over X.base) ⟶ Over.mk X.curve.structureMap}
     (hP : X.curve.IsTatePoint P) : Surjective ((tatePointRelRepData B).rep X).hom := by
   have hrange : Set.range P.left ⊆ Set.range X.curve.tateLocusOpens.ι := by

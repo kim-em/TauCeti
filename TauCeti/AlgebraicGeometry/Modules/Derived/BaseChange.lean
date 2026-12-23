@@ -11,24 +11,28 @@ public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Comp.
 import TauCeti.AlgebraicGeometry.Modules.Derived.Locality
 public import TauCeti.AlgebraicGeometry.Modules.Derived.OpenImmersion
 public import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open base change for total direct images
 
-For a morphism `f : X ⟶ Y` and an open `U` of `Y`, restricting `Rf_*` to `U` agrees with
-the total direct image along `f ∣_ U` of the restriction to `f ⁻¹ᵁ U`.
-The natural isomorphism `AlgebraicGeometry.Scheme.Hom.restrictTotalDirectImageIso`
-holds for unbounded complexes, with no assumptions on `f`.
+For a morphism $`f : X \longrightarrow Y` and an open $`U` of $`Y`, restricting $`Rf_*` to $`U`
+agrees with the total direct image along {forward_lean}`f ∣_ U` of the restriction to
+{forward_lean (ns := AlgebraicGeometry)}`f ⁻¹ᵁ U`. The natural isomorphism
+{forward}`AlgebraicGeometry.Scheme.Hom.restrictTotalDirectImageIso` holds for unbounded complexes,
+with no assumptions on $`f`.
 
 Restriction is exact and preserves K-injective complexes. These two properties allow the
-underived open base change isomorphism `TauCeti.AlgebraicGeometry.restrictPushforwardIso`
+underived open base change isomorphism {name}`TauCeti.AlgebraicGeometry.restrictPushforwardIso`
 to pass to unbounded right derived functors. This is the locality input for studying
 quasi-coherence of total direct images on affine opens of the target.
 
-`Scheme.Opens.restrictTotalDirectImageIsoInf` compares restriction of a total direct image from
-one open to another with the total direct image from their intersection. On a two-open cover,
-this implies that a derived object vanishing on one open is the total direct image of its
-restriction to the other.
+{forward (full := AlgebraicGeometry.Scheme.Opens.restrictTotalDirectImageIsoInf)}`Scheme.Opens.restrictTotalDirectImageIsoInf`
+compares restriction of a total direct image from one open to another with the total direct image
+from their intersection. On a two-open cover, this implies that a derived object vanishing on one
+open is the total direct image of its restriction to the other.
 
 ## References
 
@@ -54,7 +58,7 @@ variable {X Y : Scheme.{u}} [HasDerivedCategory.{w₁} X.Modules]
   [HasDerivedCategory.{w₃} U.toScheme.Modules]
   [HasDerivedCategory.{w₄} (f ⁻¹ᵁ U).toScheme.Modules]
 
-/-- **Open base change for the total direct image.** Restriction of `Rf_*` to an open `U` of
+/-- *Open base change for the total direct image.* Restriction of $`Rf_*` to an open {lean}`U` of
 the target is the total direct image of restriction to its inverse image. -/
 def restrictTotalDirectImageIso :
     f.totalDirectImage ⋙ U.ι.derivedRestrict ≅
@@ -104,8 +108,8 @@ variable {X : Scheme.{u}} [HasDerivedCategory.{w₁} X.Modules]
   (U V : X.Opens) [HasDerivedCategory.{w₂} U.toScheme.Modules]
   [HasDerivedCategory.{w₃} V.toScheme.Modules] [HasDerivedCategory.{w₄} (U ⊓ V).toScheme.Modules]
 
-/-- The restriction to `V` of a total direct image from `U` is the total direct image to
-`V` of the restriction to `U ⊓ V`. -/
+/-- The restriction to {lean}`V` of a total direct image from {lean}`U` is the total direct image to
+{lean}`V` of the restriction to $`U \sqcap V`. -/
 def restrictTotalDirectImageIsoInf :
     U.ι.totalDirectImage ⋙ V.ι.derivedRestrict ≅
       (X.homOfLE (inf_le_left : U ⊓ V ≤ U)).derivedRestrict ⋙
@@ -125,9 +129,10 @@ def restrictTotalDirectImageIsoInf :
       (associator _ _ _ ≪≫ isoWhiskerLeft _ V.ι.totalDirectImageCompDerivedRestrictIso ≪≫
         rightUnitor _)
 
-/-- The comparison `Scheme.Opens.restrictTotalDirectImageIsoInf` is the restriction to `V` of
-the restriction map `R(U.ι)_* K ⟶ R((U ⊓ V).ι)_* (K|_{U ⊓ V})`, followed by the factorization of
-`(U ⊓ V).ι` through `V` and the derived counit of `V.ι`. -/
+/-- The comparison {name}`Scheme.Opens.restrictTotalDirectImageIsoInf` is the restriction to
+{lean}`V` of the restriction map
+$`R(\iota_U)_* K \longrightarrow R(\iota_{U \sqcap V})_* (K|_{U \sqcap V})`, followed by the
+factorization of {lean}`(U ⊓ V).ι` through {lean}`V` and the derived counit of {lean}`V.ι`. -/
 lemma restrictTotalDirectImageIsoInf_hom_app (K : DerivedCategory U.toScheme.Modules) :
     (U.restrictTotalDirectImageIsoInf V).hom.app K =
       V.ι.derivedRestrict.map (((X.homOfLE (inf_le_left : U ⊓ V ≤ U)).totalDirectImageRestrict
@@ -147,8 +152,8 @@ namespace AlgebraicGeometry.Scheme
 
 open Limits
 
-/-- If `U` and `V` cover a scheme and a derived object vanishes on `U`, its unit map
-to the total direct image of its restriction to `V` is an isomorphism. -/
+/-- If {lean}`U` and {lean}`V` cover a scheme and a derived object vanishes on {lean}`U`, its unit
+map to the total direct image of its restriction to {lean}`V` is an isomorphism. -/
 theorem isIso_derivedRestrictAdjunction_unit_app_of_isZero
     {X : Scheme.{u}} [HasDerivedCategory.{w₁} X.Modules]
     {U V : X.Opens} [HasDerivedCategory.{w₂} U.toScheme.Modules]

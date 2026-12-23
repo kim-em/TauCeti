@@ -6,48 +6,52 @@ Authors: Axel Delaval, Jie Xu, Shitan Xu
 module
 
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Canonical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue trace on first cohomology of differentials
 
-Let `X` be an integral Noetherian separated curve over an exact constant field `k`, with
+Let $`X` be an integral Noetherian separated curve over an exact constant field $`k`, with
 discrete valuation rings at its codimension-one points, invertible relative differentials,
-and all the places of its function field. A separating rational function `t` identifies
-`Ω_{X/k}` with the sheaf of the divisor of `dt`. The Weil differential attached to `dt`
+and all the places of its function field. A separating rational function $`t` identifies
+$`\Omega_{X/k}` with the sheaf of the divisor of $`dt`. The Weil differential attached to $`dt`
 annihilates the kernel of the repartition map, and hence defines a linear form on
-`H¹(X, Ω_{X/k})`.
+$`H^1(X, \Omega_{X/k})`.
 
-`relativeDifferentialsResidueTrace` is this linear form. Its value on the class represented
-by `(a_P dt)_P` is the sum of the local
-components of the Kähler–Weil differentials `a_P dt`, evaluated at `1`. These local components
-of Weil differentials need no separability assumption on residue fields. Tate's residue
-theory is the reference for their interpretation as residues; this file proves the
-local-component formula.
-The trace is nonzero and is uniquely determined by its values on repartition classes.
+{forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTrace)}`relativeDifferentialsResidueTrace`
+is this linear form. Its value on the class represented by $`(a_P dt)_P` is the sum of the local
+components of the Kähler–Weil differentials $`a_P dt`, evaluated at $`1`. These local components of
+Weil differentials need no separability assumption on residue fields. Tate's residue theory is the
+reference for their interpretation as residues; this file proves the local-component formula. The
+trace is nonzero and is uniquely determined by its values on repartition classes.
 
-For a second separating function `t'`, the chain rule `dt = (dt/dt') dt'` sends
-`(a_P dt)_P` to `((dt/dt') a_P dt')_P` in cohomology. The equality
-`weilDifferentialOfSeparating_eq_derivativeOfSeparating_smul` identifies the two Weil
-differential pairings on these rescaled coefficients. Thus the residue trace `tr_{X/k}`
-has the same evaluation formula for every separating function.
+For a second separating function $`t'`, the chain rule $`dt = (dt/dt')\, dt'` sends $`(a_P dt)_P` to
+$`((dt/dt') a_P dt')_P` in cohomology. The equality
+{name (full := TauCeti.weilDifferentialOfSeparating_eq_derivativeOfSeparating_smul)}`weilDifferentialOfSeparating_eq_derivativeOfSeparating_smul`
+identifies the two Weil differential pairings on these rescaled coefficients. Thus the residue trace
+$`tr_{X/k}` has the same evaluation formula for every separating function.
 
 The normalized duality theorem is separate from this construction; for line bundles it is
-`InvertibleSheaf.bijective_residueTraceDualityHom` in
-`TauCeti/AlgebraicGeometry/Modules/Differentials/SerreDuality/Basic.lean`.
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.Basic")}`TauCeti.AlgebraicGeometry.InvertibleSheaf.bijective_residueTraceDualityHom`
+in {module -checked}`TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.Basic`.
 
 ## Main declarations
 
-* `isGreatest_weilDifferentialFiltration_equivFunctionFieldDivisor`: the divisor `K` of `dt`
-  is the largest divisor bounding the Weil differential `dt`;
-* `relativeDifferentialsResidueTrace`: the residue trace `tr_{X/k}`, with
-  `relativeDifferentialsResidueTrace_eq_finsum_residue`, the residue formula.
+* {forward (full := TauCeti.AlgebraicGeometry.isGreatest_weilDifferentialFiltration_equivFunctionFieldDivisor)}`isGreatest_weilDifferentialFiltration_equivFunctionFieldDivisor`:
+  the divisor $`K` of $`dt` is the largest divisor bounding the Weil differential $`dt`;
+* {forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTrace)}`relativeDifferentialsResidueTrace`:
+  the residue trace $`tr_{X/k}`, with
+  {forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTrace_eq_finsum_residue)}`relativeDifferentialsResidueTrace_eq_finsum_residue`,
+  the residue formula.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Ann. Sci. École Norm. Sup. (4) 1 (1968),
+* J. Tate, _Residues of differentials on curves_, Ann. Sci. École Norm. Sup. (4) 1 (1968),
   Sections 3–4.
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, Section 5.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Theorem 4.3.2, for the chain
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, Section 5.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Theorem 4.3.2, for the chain
   rule behind the independence of the separating function.
 -/
 
@@ -78,8 +82,8 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 include hK in
 omit [AlgebraicGeometry.IsNoetherian X]
   [SheafOfModules.isInvertible X (X.relativeDifferentials k)] in
-/-- The divisor `K` of `dt` is the largest divisor bounding the Weil differential `dt`; in
-particular `dt` is bounded by the divisor used in the sheaf comparison. -/
+/-- The divisor {lean}`K` of $`dt` is the largest divisor bounding the Weil differential $`dt`; in
+particular $`dt` is bounded by the divisor used in the sheaf comparison. -/
 theorem isGreatest_weilDifferentialFiltration_equivFunctionFieldDivisor :
     IsGreatest {E : Divisor k X.functionField |
         (weilDifferentialOfSeparating hF ht : Module.Dual k (repartitionSpace k X.functionField)) ∈
@@ -91,8 +95,9 @@ theorem isGreatest_weilDifferentialFiltration_equivFunctionFieldDivisor :
   rw [he, equivFunctionFieldDivisor_canonicalDivisorOfSeparating]
   exact isGreatest_weilDifferentialDivisor hF hk _ _
 
-/-- The trace on `H¹(X, Ω_{X/k})` obtained from the Weil differential `dt` and its divisor.
-The comparison with `𝒪_X(K)` transports the actual repartition linear form to cohomology. -/
+/-- The trace on $`H^1(X, \Omega_{X/k})` obtained from the Weil differential $`dt` and its divisor.
+The comparison with $`\mathcal{O}_X(K)` transports the actual repartition linear form to cohomology.
+-/
 private def relativeDifferentialsTrace :
     Module.Dual k (Scheme.Modules.Cohomology (X.relativeDifferentials k) 1) :=
   ((SchemeWeilDivisor.cohomologyOneDualEquivWeilDifferentialFiltration hex hdim hF K).symm
@@ -101,7 +106,7 @@ private def relativeDifferentialsTrace :
     (Scheme.Modules.cohomologyBaseLinearEquivOfIso k
       (relativeDifferentialsIsoDivisorSheaf ht hF hk hdim K hK) 1).toLinearMap
 
-/-- The class of the repartition `(a_P dt)_P` in first cohomology of relative differentials. -/
+/-- The class of the repartition $`(a_P dt)_P` in first cohomology of relative differentials. -/
 def repartitionToRelativeDifferentialsCohomologyOne :
     repartitionSpace k X.functionField →ₗ[k]
       Scheme.Modules.Cohomology (X.relativeDifferentials k) 1 :=
@@ -124,7 +129,7 @@ lemma cohomologyMap_repartitionToRelativeDifferentialsCohomologyOne
     LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
 
 /-- Every first cohomology class of relative differentials has a repartition representative
-in the rational basis `dt`. -/
+in the rational basis $`dt`. -/
 theorem repartitionToRelativeDifferentialsCohomologyOne_surjective :
     Function.Surjective
       (repartitionToRelativeDifferentialsCohomologyOne ht hF hk hex hdim K hK) :=
@@ -132,7 +137,7 @@ theorem repartitionToRelativeDifferentialsCohomologyOne_surjective :
     (relativeDifferentialsIsoDivisorSheaf ht hF hk hdim K hK) 1).symm.surjective.comp
       (SchemeWeilDivisor.repartitionToCohomologyOne_surjective hex hdim K)
 
-/-- On a repartition representative, the trace is the Weil differential `dt` evaluated on
+/-- On a repartition representative, the trace is the Weil differential $`dt` evaluated on
 its rational coefficients. -/
 private lemma relativeDifferentialsTrace_repartitionToRelativeDifferentialsCohomologyOne
     (a : repartitionSpace k X.functionField) :
@@ -151,7 +156,7 @@ private lemma relativeDifferentialsTrace_repartitionToRelativeDifferentialsCohom
         ⟨_, (isGreatest_weilDifferentialFiltration_equivFunctionFieldDivisor
           ht hF hk hex hdim K hK).1⟩) a).symm
 
-/-- The trace is the sum of the local components of `dt` evaluated on the repartition
+/-- The trace is the sum of the local components of $`dt` evaluated on the repartition
 coefficients; these have finite support even when some residue fields are inseparable. -/
 private theorem relativeDifferentialsTrace_eq_finsum
     (a : repartitionSpace k X.functionField) :
@@ -164,7 +169,7 @@ private theorem relativeDifferentialsTrace_eq_finsum
   exact apply_eq_finsum_repartitionDualComponent (weilDifferentialOfSeparating hF ht).property a
 
 /-- The residue formula on differential repartitions: each summand is the local component
-of the Weil differential attached to `a_P dt`, evaluated at `1`. -/
+of the Weil differential attached to $`a_P dt`, evaluated at $`1`. -/
 private theorem relativeDifferentialsTrace_eq_finsum_residue
     (a : repartitionSpace k X.functionField) :
     relativeDifferentialsTrace ht hF hk hex hdim K hK
@@ -213,8 +218,8 @@ variable {t' : X.functionField} (ht' : Transcendental k t')
     weilDifferentialOrder hF hk (weilDifferentialOfSeparating hF ht').property
       (coe_weilDifferentialOfSeparating_ne_zero hF ht') (X.toPlace (k := k) (y : X)))
 
-/-- **Change of separating function on differential repartitions.** The class of the repartition
-`(a_P dt)_P` is the class of `((dt/dt') a_P dt')_P`, since `dt = (dt/dt') dt'`. -/
+/-- *Change of separating function on differential repartitions.* The class of the repartition
+$`(a_P dt)_P` is the class of $`((dt/dt') a_P dt')_P`, since $`dt = (dt/dt')\, dt'`. -/
 theorem repartitionToRelativeDifferentialsCohomologyOne_eq_repartitionMul
     (a : repartitionSpace k X.functionField) :
     repartitionToRelativeDifferentialsCohomologyOne ht hF hk hex hdim K hK a =
@@ -251,8 +256,8 @@ theorem repartitionToRelativeDifferentialsCohomologyOne_eq_repartitionMul
   -- The left-hand divisor uses the local name `g` for the unit in the right-hand divisor.
   rfl
 
-/-- **The residue trace does not depend on the separating function**: the traces built from two
-separating functions `t` and `t'` and the divisors of `dt` and `dt'` are equal. -/
+/-- *The residue trace does not depend on the separating function*: the traces built from two
+separating functions {lean}`t` and {lean}`t'` and the divisors of $`dt` and $`dt'` are equal. -/
 private theorem relativeDifferentialsTrace_eq :
     relativeDifferentialsTrace ht hF hk hex hdim K hK =
       relativeDifferentialsTrace ht' hF hk hex hdim K' hK' := by
@@ -267,7 +272,7 @@ private theorem relativeDifferentialsTrace_eq :
 
 end ChangeOfSeparatingFunction
 
-/-- The separating function from which `relativeDifferentialsResidueTrace` is built. -/
+/-- The separating function from which {forward}`relativeDifferentialsResidueTrace` is built. -/
 private def residueTraceSeparating : X.functionField :=
   (exists_transcendental_and_isSeparable_adjoin_of_isInvertible hF).choose
 
@@ -281,10 +286,10 @@ private instance isSeparable_residueTraceSeparating :
     Algebra.IsSeparable k⟮residueTraceSeparating hF⟯ X.functionField :=
   (exists_transcendental_and_isSeparable_adjoin_of_isInvertible hF).choose_spec.2
 
-/-- **The residue trace** `tr_{X/k} : H¹(X, Ω_{X/k}) → k` of an integral curve over an exact
+/-- *The residue trace* $`tr_{X/k} : H^1(X, \Omega_{X/k}) \to k` of an integral curve over an exact
 constant field, with invertible differentials and all the places of its function field: on the
-class represented by a repartition of differentials `(η_P)_P` it is the sum over the places `P`
-of the local components at `1` of the Weil differentials attached to the `η_P`.
+class represented by a repartition of differentials $`(\eta_P)_P` it is the sum over the places $`P`
+of the local components at $`1` of the Weil differentials attached to the $`\eta_P`.
 Invertibility supplies a separating function, and the formula works with every separating
 function and the corresponding divisor of its differential. -/
 def relativeDifferentialsResidueTrace :
@@ -294,8 +299,8 @@ def relativeDifferentialsResidueTrace :
     (canonicalDivisorOfSeparating hv hF hk hdim hex)
     (coeff_canonicalDivisorOfSeparating hv hF hk hdim hex)
 
-/-- The residue trace is the trace built from any separating function `t` and the divisor
-of `dt`. -/
+/-- The residue trace is the trace built from any separating function {lean}`t` and the divisor
+of $`dt`. -/
 private theorem relativeDifferentialsResidueTrace_eq_relativeDifferentialsTrace :
     relativeDifferentialsResidueTrace hF hk hex hdim =
       relativeDifferentialsTrace ht hF hk hex hdim K hK :=
@@ -304,8 +309,8 @@ private theorem relativeDifferentialsResidueTrace_eq_relativeDifferentialsTrace 
     (canonicalDivisorOfSeparating hv hF hk hdim hex)
     (coeff_canonicalDivisorOfSeparating hv hF hk hdim hex) ht K hK
 
-/-- On the class of the repartition `(a_P dt)_P`, the residue trace is the Weil differential `dt`
-evaluated on the coefficients `(a_P)_P`. -/
+/-- On the class of the repartition $`(a_P dt)_P`, the residue trace is the Weil differential $`dt`
+evaluated on the coefficients $`(a_P)_P`. -/
 @[simp]
 theorem relativeDifferentialsResidueTrace_repartitionToRelativeDifferentialsCohomologyOne
     (a : repartitionSpace k X.functionField) :
@@ -317,7 +322,7 @@ theorem relativeDifferentialsResidueTrace_repartitionToRelativeDifferentialsCoho
     relativeDifferentialsTrace_repartitionToRelativeDifferentialsCohomologyOne]
 
 /-- The residue trace of a repartition class sums the local components of the Weil
-differential of `dt` on the corresponding local coefficients. -/
+differential of $`dt` on the corresponding local coefficients. -/
 theorem relativeDifferentialsResidueTrace_eq_finsum
     (a : repartitionSpace k X.functionField) :
     relativeDifferentialsResidueTrace hF hk hex hdim
@@ -328,8 +333,8 @@ theorem relativeDifferentialsResidueTrace_eq_finsum
   rw [relativeDifferentialsResidueTrace_eq_relativeDifferentialsTrace ht hF hk hex hdim K hK,
     relativeDifferentialsTrace_eq_finsum]
 
-/-- On the class of `(a_P dt)_P`, the residue trace sums the local components at `1` of
-the Weil differentials associated to `a_P dt`. -/
+/-- On the class of $`(a_P dt)_P`, the residue trace sums the local components at $`1` of
+the Weil differentials associated to $`a_P dt`. -/
 theorem relativeDifferentialsResidueTrace_eq_finsum_residue
     (a : repartitionSpace k X.functionField) :
     relativeDifferentialsResidueTrace hF hk hex hdim
@@ -351,7 +356,7 @@ theorem relativeDifferentialsResidueTrace_ne_zero :
     (canonicalDivisorOfSeparating hv hF hk hdim hex)
     (coeff_canonicalDivisorOfSeparating hv hF hk hdim hex)
 
-/-- Evaluation by the Weil differential associated to `dt` on all repartition classes
+/-- Evaluation by the Weil differential associated to $`dt` on all repartition classes
 characterizes the residue trace. -/
 theorem relativeDifferentialsResidueTrace_unique
     (φ : Module.Dual k (Scheme.Modules.Cohomology (X.relativeDifferentials k) 1))

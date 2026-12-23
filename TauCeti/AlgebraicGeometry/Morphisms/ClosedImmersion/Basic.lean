@@ -9,36 +9,42 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import TauCeti.Topology.KrullDimension.Basic
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed immersions over a base
 
-Mathlib's `IsClosedImmersion.lift` factors a scheme morphism through a closed immersion
-when the defining ideal vanishes on the source. The factor remains over the same base.
-When the morphism is itself a closed immersion, so is the lift
-(`AlgebraicGeometry.IsClosedImmersion.isClosedImmersion_lift`).
-This file packages that lift in `Over S`, for use with structure maps of group schemes.
-Sections over a base with at most one point are also closed immersions.
+Mathlib's {name (full := AlgebraicGeometry.IsClosedImmersion.lift)}`IsClosedImmersion.lift` factors
+a scheme morphism through a closed immersion when the defining ideal vanishes on the source. The
+factor remains over the same base. When the morphism is itself a closed immersion, so is the lift
+({forward}`AlgebraicGeometry.IsClosedImmersion.isClosedImmersion_lift`). This file packages that
+lift in {name}`CategoryTheory.Over` of $`S`, for use with structure maps of group schemes. Sections
+over a base with at most one point are also closed immersions.
 
 A closed immersion also preserves the height of every point for the specialization order
-(`AlgebraicGeometry.Scheme.Hom.height_apply_eq_height`): the closure of a point of the source is
-carried homeomorphically onto the closure of its image. So the dimension of the closure of a point
-can be computed in a closed subscheme or in the ambient scheme alike.
+({forward}`AlgebraicGeometry.Scheme.Hom.height_apply_eq_height`): the closure of a point of the
+source is carried homeomorphically onto the closure of its image. So the dimension of the closure of
+a point can be computed in a closed subscheme or in the ambient scheme alike.
 
 The inclusion of an open subscheme is a closed immersion exactly when its underlying set is
-closed (an instance when closedness is recorded by `Fact`), so every member of a
+closed (an instance when closedness is recorded by {name}`Fact`), so every member of a
 pairwise-disjoint open cover has a closed-immersion inclusion.
 These inclusions support clopen decompositions.
 An immersion which is both open and closed has a bundled clopen range
-(`AlgebraicGeometry.Scheme.Hom.clopensRange`).
+({forward}`AlgebraicGeometry.Scheme.Hom.clopensRange`).
 
 ## Provenance
 
-`AlgebraicGeometry.Scheme.Hom.exists_ideal_le_ker_iff_factors` is adapted from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/General/Geometry/PointsOfProperSchemes.lean`
-(`New.Variety.exists_ideal_le_ker_iff_factors`).
+{forward}`AlgebraicGeometry.Scheme.Hom.exists_ideal_le_ker_iff_factors` is adapted from grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/General/Geometry/PointsOfProperSchemes.lean][PointsOfProperSchemes]
+(the source's lemma of the same name in its namespace New.Variety).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PointsOfProperSchemes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Geometry/PointsOfProperSchemes.lean
 -/
 
 public section
@@ -56,8 +62,8 @@ instance isClosedImmersion_section [Subsingleton S] (x : Over.mk (𝟙 S) ⟶ X)
     IsClosedImmersion x.left :=
   isClosedImmersion_of_comp_eq_id X.hom x.left (Over.w x)
 
-/-- Factor a morphism over `S` through a closed immersion over `S`, when the defining ideal
-of the immersion vanishes on the morphism. -/
+/-- Factor a morphism over {lean}`S` through a closed immersion over {lean}`S`, when the defining
+ideal of the immersion vanishes on the morphism. -/
 noncomputable def closedImmersionOverLift (i : X ⟶ Y) (f : Z ⟶ Y)
     [IsClosedImmersion i.left] (h : i.left.ker ≤ f.left.ker) : Z ⟶ X :=
   Over.homMk (IsClosedImmersion.lift i.left f.left h) (by
@@ -79,7 +85,8 @@ theorem closedImmersionOverLift_comp (i : X ⟶ Y) (f : Z ⟶ Y)
 
 end TauCeti
 
-/-- The lift of a closed immersion `g` along a closed immersion `f` is a closed immersion. -/
+/-- The lift of a closed immersion {lean}`g` along a closed immersion {lean}`f` is a closed
+immersion. -/
 instance AlgebraicGeometry.IsClosedImmersion.isClosedImmersion_lift {X Y Z : Scheme}
     (f : X ⟶ Z) (g : Y ⟶ Z) [IsClosedImmersion f] [IsClosedImmersion g] (H : f.ker ≤ g.ker) :
     IsClosedImmersion (IsClosedImmersion.lift f g H) :=
@@ -147,9 +154,10 @@ theorem exists_lt_and_preimage_le (i : Z ⟶ X) [IsClosedImmersion i] (U : X.Ope
     · by_contra h
       exact hz ⟨z, h, rfl⟩
 
-/-- For a closed immersion `i : Z ⟶ X` and `a : Spec S ⟶ X`, there is an ideal `I` of `S`
-(finitely generated if `i` is locally of finite presentation) such that `Spec γ ≫ a` factors
-through `i` iff `I ≤ RingHom.ker γ`. -/
+/-- For a closed immersion $`i : Z \longrightarrow X` and
+$`a : \operatorname{Spec} S \longrightarrow X`, there is an ideal $`I` of {lean}`S` (finitely
+generated if {lean}`i` is locally of finite presentation) such that
+$`\operatorname{Spec} \gamma \gg a` factors through {lean}`i` iff $`I \le \ker(\gamma)`. -/
 theorem exists_ideal_le_ker_iff_factors {S : Type*} [CommRing S] {X Z : Scheme} (i : Z ⟶ X)
     [IsClosedImmersion i] (a : Spec (CommRingCat.of S) ⟶ X) :
     ∃ I : Ideal S,
@@ -200,7 +208,7 @@ theorem isClosedImmersion_ι_iff {X : Scheme} (U : X.Opens) :
   exact and_iff_right inferInstance
 
 /-- The inclusion of an open subscheme whose underlying set is closed is a closed immersion, as an
-instance for a clopen subscheme recorded by `Fact`. -/
+instance for a clopen subscheme recorded by {name}`Fact`. -/
 instance isClosedImmersion_ι_of_fact_isClosed {X : Scheme} (U : X.Opens)
     [h : Fact (IsClosed (U : Set X))] : IsClosedImmersion U.ι :=
   U.isClosedImmersion_ι_iff.mpr h.out

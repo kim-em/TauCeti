@@ -11,22 +11,25 @@ public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.Dualizable
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 public import TauCeti.CategoryTheory.Monoidal.Closed.Presentation
 
+set_option doc.verso true
+
 /-!
 # Internal Hom on an affine scheme
 
-For a finitely presented `R`-module `M` and any `R`-module `N`, the associated sheaf of
-`Hom_R(M, N)` is the internal Hom from `M~` to `N~`. The isomorphism is the canonical
-internal-Hom comparison of the strong monoidal tilde functor; in particular it respects
-evaluation and is natural in both modules. No projectivity or Noetherian hypothesis is needed.
+For a finitely presented $`R`-module $`M` and any $`R`-module $`N`, the associated sheaf of
+$`\operatorname{Hom}_R(M, N)` is the internal Hom from $`\widetilde{M}` to $`\widetilde{N}`. The
+isomorphism is the canonical internal-Hom comparison of the strong monoidal tilde functor; in
+particular it respects evaluation and is natural in both modules. No projectivity or Noetherian
+hypothesis is needed.
 
 This identifies the internal-Hom objects on affine charts with the modules to which
-`Module.FinitePresentation.isBaseChange_map` applies. Finite presentation is essential: the
+{name}`Module.FinitePresentation.isBaseChange_map` applies. Finite presentation is essential: the
 internal Hom of arbitrary quasicoherent sheaves need not be quasicoherent.
 
 ## References
 
 * The Stacks Project, Section 26.24 (Tag 01LA), item (10).
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.3.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.3.
 -/
 
 public section

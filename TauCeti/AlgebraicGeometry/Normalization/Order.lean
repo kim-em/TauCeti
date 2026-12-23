@@ -15,22 +15,26 @@ import TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.FiniteType
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.ProjectionFormula
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 import TauCeti.AlgebraicGeometry.Normalization.Modification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orders of a regular function on the finite normalization
 
-Let `M` be an integral scheme, locally of finite type over a field, and `ν : M^ν ⟶ M` its
-normalization in its function field, which is a finite modification. For a rational function `x`
-regular at a point `q` of `M`, the order of `x` at `q` is nonzero exactly when the order of `ν^* x`
-is nonzero at some point of `M^ν` over `q`. By the projection formula for `ν`, of topological degree
-one, the order of `x` at a codimension-one `q` is the sum of the nonnegative orders
-`[κ(w) : κ(q)] ord_w(ν^* x)`, and `ν` preserves codimension one.
+Let $`M` be an integral scheme, locally of finite type over a field, and
+$`\nu : M^{\nu} \longrightarrow M` its normalization in its function field, which is a finite
+modification. For a rational function $`x` regular at a point $`q` of $`M`, the order of $`x` at
+$`q` is nonzero exactly when the order of $`\nu^* x` is nonzero at some point of $`M^{\nu}` over
+$`q`. By the projection formula for $`\nu`, of topological degree one, the order of $`x` at a
+codimension-one $`q` is the sum of the nonnegative orders
+$`[\kappa(w) : \kappa(q)] \operatorname{ord}_w(\nu^* x)`, and $`\nu` preserves codimension one.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Scheme.ord_ne_zero_iff_exists_ord_fromNormalization_ne_zero`: at a
-  point where `x` is regular, `x` has nonzero order exactly when `ν^* x` has nonzero order at some
-  point over it.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.ord_ne_zero_iff_exists_ord_fromNormalization_ne_zero`:
+  at a point where $`x` is regular, $`x` has nonzero order exactly when $`\nu^* x` has nonzero order
+  at some point over it.
 -/
 
 public section
@@ -44,11 +48,12 @@ namespace TauCeti.AlgebraicGeometry.Scheme
 variable {M : Scheme.{u}} [IsIntegral M] [IsLocallyNoetherian M]
   [IsLocallyNoetherian (M.fromSpecStalk (genericPoint M)).normalization]
 
-/-- Over a field, at a point `q` where `x` is regular, `x` has nonzero order exactly when its
-pullback has nonzero order at some point of the normalization over `q`: by the projection formula
-for the finite birational normalization, the order of `x` at a codimension-one `q` is the sum of
-the nonnegative orders `[κ(w) : κ(q)] ord_w(ν^* x)`, and the normalization preserves codimension
-one. -/
+/-- Over a field, at a point {lean}`q` where {lean}`x` is regular, {lean}`x` has nonzero order
+exactly when its pullback has nonzero order at some point of the normalization over {lean}`q`: by
+the projection formula for the finite birational normalization, the order of {lean}`x` at a
+codimension-one {lean}`q` is the sum of the nonnegative orders
+$`[\kappa(w) : \kappa(q)] \operatorname{ord}_w(\nu^* x)`, and the normalization preserves
+codimension one. -/
 theorem ord_ne_zero_iff_exists_ord_fromNormalization_ne_zero
     {k : Type u} [Field k] (s : M ⟶ Spec (.of k)) [LocallyOfFiniteType s] {x : M.functionField}
     {q : M} (a : M.presheaf.stalk q) (ha : algebraMap _ M.functionField a = x) :

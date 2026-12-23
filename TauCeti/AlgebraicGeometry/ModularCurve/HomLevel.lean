@@ -7,43 +7,55 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Points
 public import TauCeti.AlgebraicGeometry.ModularCurve.ModuliProblem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moduli problems of homomorphisms to the group of points
 
-Let `A` be a group. Many level structures on an elliptic curve `E` over a scheme `S` are
-homomorphisms `φ : A →* E(S)` to the group of `S`-points of `E` satisfying a condition `p`: the
-naive level structures (`ModuliProblem.naiveLevel`) ask that `φ` be injective on every fibre, and
-the `[Γ(N)]`-structures (`ModuliProblem.gamma`) that `φ` be a Drinfeld basis of `E[N]`.
+Let $`A` be a group. Many level structures on an elliptic curve $`E` over a scheme $`S` are
+homomorphisms $`\varphi` from $`A` into $`E(S)`, to the group of $`S`-points of $`E` satisfying a
+condition $`p`: the naive level structures
+({name (scope := "TauCeti.AlgebraicGeometry.ModularCurve.NaiveLevel")}`TauCeti.AlgebraicGeometry.ModuliProblem.naiveLevel`)
+ask that $`\varphi` be injective on every fibre, and the $`[\Gamma(N)]`-structures
+({name (scope := "TauCeti.AlgebraicGeometry.ModularCurve.FullLevel")}`TauCeti.AlgebraicGeometry.ModuliProblem.gamma`)
+that $`\varphi` be a Drinfeld basis of $`E[N]`.
 
-An arrow `(E'/S') ⟶ (E/S)` of `Ell/B` exhibits `E'` as the base change of `E`, and composing with
-base change of points (`EllipticCurveGeom.pointsPullback`) turns a homomorphism `A →* E(S)` into
-a homomorphism `A →* E'(S')`. When the condition `p` is stable under this pull-back, the
-homomorphisms satisfying it form a moduli problem over `Ell/B` (`ModuliProblem.homLevel`).
-Restriction along a homomorphism `A' →* A` which carries the condition on `A` to the condition on
-`A'` is a morphism of such moduli problems (`ModuliProblem.homLevelMap`).
+An arrow $`(E'/S') \longrightarrow (E/S)` of $`\operatorname{Ell}/B` exhibits $`E'` as the base
+change of $`E`, and composing with base change of points
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.pointsPullback)}`EllipticCurveGeom.pointsPullback`)
+turns a homomorphism from $`A` to $`E(S)` into a homomorphism from $`A` to $`E'(S')`. When the
+condition $`p` is stable under this pull-back, the homomorphisms satisfying it form a moduli problem
+over $`\operatorname{Ell}/B`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.homLevel)}`ModuliProblem.homLevel`).
+Restriction along a homomorphism from $`A'` to $`A` which carries the condition on $`A` to the
+condition on $`A'` is a morphism of such moduli problems
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.homLevelMap)}`ModuliProblem.homLevelMap`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.homLevel B A p hp`: the moduli problem of
-  homomorphisms `A →* E(S)` satisfying a condition `p` stable under base change.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.homLevelEquiv`: its level structures on an object
-  `(E/S)` of `Ell/B` are the homomorphisms `A →* E(S)` satisfying `p`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.homLevelMap`: restriction of level structures along a
-  homomorphism of groups.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.homLevelAction`: the right action of automorphisms
-  of the source group, for a condition invariant under precomposition.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.homLevel` applied to $`B`, $`A`, $`p` and
+  $`\mathit{hp}`: the moduli problem of homomorphisms from $`A` to $`E(S)` satisfying a condition
+  $`p` stable under base change.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.homLevelEquiv`: its level structures on an
+  object $`(E/S)` of $`\operatorname{Ell}/B` are the homomorphisms from $`A` to $`E(S)` satisfying
+  $`p`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.homLevelMap`: restriction of level structures
+  along a homomorphism of groups.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.homLevelAction`: the right action of
+  automorphisms of the source group, for a condition invariant under precomposition.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.homLevelEquiv_map`: the pull-back of a level structure
-  along an arrow of `Ell/B` is its composite with base change of points.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.homLevelEquiv_homLevelMap_app`: restriction along `ψ`
-  composes a level structure with `ψ`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.homLevelEquiv_map`: the pull-back of a level
+  structure along an arrow of $`\operatorname{Ell}/B` is its composite with base change of points.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.homLevelEquiv_homLevelMap_app`: restriction
+  along $`\psi` composes a level structure with $`\psi`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Chapter 4.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Chapter 4.
 -/
 
 public section
@@ -61,12 +73,13 @@ namespace ModuliProblem
 
 variable (B) (A : Type) [Group A]
 
-/-- **The moduli problem of homomorphisms `A →* E(S)` satisfying `p`** over `Ell/B`, for a
-condition `p` stable under base change of points. Its level structures on an object `(E/S)` of
-`Ell/B` are the homomorphisms `A →* E(S)` satisfying `p` (`homLevelEquiv`), and they pull back
-along an arrow of `Ell/B` by base change of points (`homLevelEquiv_map`). The group `A` lies in
-`Type`, as the groups `(ℤ/Nℤ)ʳ` of level structures do, so that the level structures lie in the
-universe `Type (u + 1)` of moduli problems. -/
+/-- *The moduli problem of homomorphisms from $`A` to $`E(S)` satisfying {lean}`p`* over
+$`\operatorname{Ell}/B`, for a condition {lean}`p` stable under base change of points. Its level
+structures on an object $`(E/S)` of $`\operatorname{Ell}/B` are the homomorphisms from $`A` to
+$`E(S)` satisfying {lean}`p` ({forward}`homLevelEquiv`), and they pull back along an arrow of
+$`\operatorname{Ell}/B` by base change of points ({forward}`homLevelEquiv_map`). The group {lean}`A`
+lies in {lean}`Type`, as the groups $`(\mathbb{Z}/N\mathbb{Z})^r` of level structures do, so that
+the level structures lie in the universe {lean}`Type (u + 1)` of moduli problems. -/
 noncomputable def homLevel
     (p : ∀ X : EllObj B, (A →* (𝟙_ (Over X.base) ⟶ Over.mk X.curve.structureMap)) → Prop)
     (hp : ∀ {X Y : EllObj B} {φ} (f : X ⟶ Y), p Y φ →
@@ -91,23 +104,24 @@ variable {B A}
   {hp : ∀ {X Y : EllObj B} {φ} (f : X ⟶ Y), p Y φ →
     p X ((EllipticCurveGeom.pointsPullback f.isPullback f.zero_total).comp φ)}
 
-/-- The level structures of `homLevel B A p hp` on an object `(E/S)` of `Ell/B` are the
-homomorphisms `A →* E(S)` satisfying `p`. Unification cannot recover the proof `hp` from the type
-of a level structure, by proof irrelevance, so instances of `homLevel` pass it by name. -/
+/-- The level structures of {lean}`homLevel B A p hp` on an object $`(E/S)` of
+$`\operatorname{Ell}/B` are the homomorphisms from $`A` to $`E(S)` satisfying {lean}`p`. Unification
+cannot recover the proof {lean}`hp` from the type of a level structure, by proof irrelevance, so
+instances of {name}`homLevel` pass it by name. -/
 noncomputable def homLevelEquiv (X : EllObj B) :
     (homLevel B A p hp).obj (op X) ≃
       {φ : A →* (𝟙_ (Over X.base) ⟶ Over.mk X.curve.structureMap) // p X φ} :=
   Equiv.ulift
 
-/-- The pull-back of a level structure of `homLevel B A p hp` along an arrow `f` of `Ell/B` is its
-composite with base change of points along `f`. -/
+/-- The pull-back of a level structure of {lean}`homLevel B A p hp` along an arrow {lean}`f` of
+$`\operatorname{Ell}/B` is its composite with base change of points along {lean}`f`. -/
 @[simp]
 theorem homLevelEquiv_map {X Y : EllObj B} (f : X ⟶ Y) (α : (homLevel B A p hp).obj (op Y)) :
     (homLevelEquiv X ((homLevel B A p hp).map f.op α)).val =
       (EllipticCurveGeom.pointsPullback f.isPullback f.zero_total).comp (homLevelEquiv Y α).val :=
   (rfl)
 
-/-- Two morphisms into `homLevel` agree if their underlying homomorphisms agree on every
+/-- Two morphisms into {name}`homLevel` agree if their underlying homomorphisms agree on every
 level structure. -/
 @[ext]
 theorem homLevel_hom_ext {P : ModuliProblem B} {f g : P ⟶ homLevel B A p hp}
@@ -125,14 +139,15 @@ variable {A' : Type} [Group A']
     p' X ((EllipticCurveGeom.pointsPullback f.isPullback f.zero_total).comp φ)}
 
 variable (B) in
-/-- **Restriction of level structures.** A homomorphism `ψ : A' →* A` carrying homomorphisms
-satisfying `p` to homomorphisms satisfying `p'` restricts level structures of `homLevel B A p hp`
-to level structures of `homLevel B A' p' hp'`, `φ ↦ φ ∘ ψ`. -/
+/-- *Restriction of level structures.* A homomorphism {lean}`ψ : A' →* A` carrying homomorphisms
+satisfying {lean}`p` to homomorphisms satisfying {lean}`p'` restricts level structures of
+{lean}`homLevel B A p hp` to level structures of {lean}`homLevel B A' p' hp'`,
+$`\varphi \mapsto \varphi \circ \psi`. -/
 noncomputable def homLevelMap (ψ : A' →* A) (hψ : ∀ X φ, p X φ → p' X (φ.comp ψ)) :
     homLevel B A p hp ⟶ homLevel B A' p' hp' where
   app X := TypeCat.ofHom fun α ↦ ULift.up ⟨α.down.val.comp ψ, hψ _ _ α.down.property⟩
 
-/-- Restriction along `ψ` composes a level structure with `ψ`. -/
+/-- Restriction along {lean}`ψ` composes a level structure with {lean}`ψ`. -/
 @[simp]
 theorem homLevelEquiv_homLevelMap_app (ψ : A' →* A) (hψ : ∀ X φ, p X φ → p' X (φ.comp ψ))
     (X : EllObj B) (α : (homLevel B A p hp).obj (op X)) :
@@ -148,8 +163,9 @@ section Action
 variable (B A)
   (hσ : ∀ (X : EllObj B) φ (σ : MulAut A), p X φ → p X (φ.comp σ.toMonoidHom))
 
-/-- The right action of automorphisms of `A` on level structures whose condition is invariant
-under precomposition. An automorphism `σ` sends a homomorphism `φ` to `φ ∘ σ`. -/
+/-- The right action of automorphisms of {lean}`A` on level structures whose condition is invariant
+under precomposition. An automorphism $`\sigma` sends a homomorphism $`\varphi` to
+$`\varphi \circ \sigma`. -/
 noncomputable def homLevelAction : (MulAut A)ᵐᵒᵖ →* Aut (homLevel B A p hp) where
   toFun σ := Aut.of
     { hom := homLevelMap B σ.unop.toMonoidHom fun X φ h ↦ hσ X φ σ.unop h
@@ -171,7 +187,7 @@ noncomputable def homLevelAction : (MulAut A)ᵐᵒᵖ →* Aut (homLevel B A p 
 
 variable {B A}
 
-/-- The action of `σ` precomposes a level structure with `σ`. -/
+/-- The action of {lean}`σ` precomposes a level structure with {lean}`σ`. -/
 @[simp]
 theorem homLevelEquiv_homLevelAction_hom_app (σ : (MulAut A)ᵐᵒᵖ) (X : EllObj B)
     (α : (homLevel B A p hp).obj (op X)) :
@@ -179,7 +195,7 @@ theorem homLevelEquiv_homLevelAction_hom_app (σ : (MulAut A)ᵐᵒᵖ) (X : Ell
       (homLevelEquiv X α).val.comp σ.unop.toMonoidHom :=
   homLevelEquiv_homLevelMap_app _ (fun X φ h ↦ hσ X φ σ.unop h) X α
 
-/-- The inverse action precomposes a level structure with `σ⁻¹`. -/
+/-- The inverse action precomposes a level structure with $`\sigma^{-1}`. -/
 @[simp]
 theorem homLevelEquiv_homLevelAction_inv_app (σ : (MulAut A)ᵐᵒᵖ) (X : EllObj B)
     (α : (homLevel B A p hp).obj (op X)) :

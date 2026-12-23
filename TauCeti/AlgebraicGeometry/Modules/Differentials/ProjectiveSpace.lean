@@ -22,51 +22,60 @@ import TauCeti.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.LinearAlgebra.Alternating.RowOperation
 import Mathlib.RingTheory.Etale.Kaehler
 import Mathlib.RingTheory.Kaehler.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical sheaf of projective space
 
-Let `M` be a module over a commutative ring `R` with a basis `b` indexed by `Fin (n + 1)`, and let
-`ℙ = Proj (Sym M)` be the corresponding projective space of relative dimension `n` over `R`. The
-sheaf `Ωⁿ_{ℙ/R}` of top-degree relative differential forms is the twisting sheaf `𝒪(-n-1)`
-(`Module.Basis.differentialFormsIsoTwistingSheaf`); in particular the canonical class of `ℙ` is
-the class of `𝒪(-n-1)` in its Picard group (`Module.Basis.lineBundleClassMk_differentialForms`),
-and over a field, for `n ≥ 1`, it has degree `-(n + 1)`
-(`Module.Basis.picardTwistEquiv_mk_differentialForms`). For instance the
-canonical bundle of the projective plane is `𝒪(-3)`, and that of the projective line is `𝒪(-2)`,
-in agreement with `TauCeti.AlgebraicGeometry.projectiveLine.relativeDifferentialsIsoTwistingSheaf`
+Let $`M` be a module over a commutative ring $`R` with a basis $`b` indexed by
+{forward_lean}`Fin (n + 1)`, and let $`\mathbb{P} = \operatorname{Proj}(\operatorname{Sym} M)` be
+the corresponding projective space of relative dimension $`n` over $`R`. The sheaf
+$`\Omega^n_{\mathbb{P}/R}` of top-degree relative differential forms is the twisting sheaf
+$`\mathcal{O}(-n-1)` ({forward}`Module.Basis.differentialFormsIsoTwistingSheaf`); in particular the
+canonical class of $`\mathbb{P}` is the class of $`\mathcal{O}(-n-1)` in its Picard group
+({forward}`Module.Basis.lineBundleClassMk_differentialForms`), and over a field, for $`n \ge 1`, it
+has degree $`-(n + 1)` ({forward}`Module.Basis.picardTwistEquiv_mk_differentialForms`). For instance
+the canonical bundle of the projective plane is $`\mathcal{O}(-3)`, and that of the projective line
+is $`\mathcal{O}(-2)`, in agreement with
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Differentials.ProjectiveLine")}`TauCeti.AlgebraicGeometry.projectiveLine.relativeDifferentialsIsoTwistingSheaf`
 and with the same normalization of signs.
 
-On the standard chart `D₊(b a)`, the differentials of the affine coordinates `b j / b a`, `j ≠ a`,
-form a basis of `Ω_{ℙ/R}`, so their wedge, taken in the order `j = swap 0 a (m + 1)`, generates
-`Ωⁿ_{ℙ/R}`. On an overlap `D₊(b a) ∩ D₊(b c)` the coordinate differentials of the two charts are
-related by `d(b k / b a) = (b c / b a) • d(b k / b c) + (b k / b c) • d(b c / b a)` and
-`d(b c / b a) = -(b c / b a)^2 • d(b a / b c)`; expanding the wedge, the second terms cancel
-(`AlternatingMap.map_eq_of_forall_eq_add_smul`) and the wedge of the chart `a` is
-`±(b c / b a)^(n + 1)` times that of the chart `c`. With the sign `+` on `D₊(b 0)` and `-` on the
-other charts, these local generators change exactly as the standard generators `(b a)^(-n-1)` of
-`𝒪(-n-1)`, and the chart isomorphisms glue.
+On the standard chart $`D_+(b a)`, the differentials of the affine coordinates $`b j / b a`,
+$`j \ne a`, form a basis of $`\Omega_{\mathbb{P}/R}`, so their wedge, taken in the order
+$`j = \operatorname{swap}(0, a, m + 1)`, generates $`\Omega^n_{\mathbb{P}/R}`. On an overlap
+$`D_+(b a) \cap D_+(b c)` the coordinate differentials of the two charts are related by
+$`d(b k / b a) = (b c / b a) \cdot d(b k / b c) + (b k / b c) \cdot d(b c / b a)` and
+$`d(b c / b a) = -(b c / b a)^2 \cdot d(b a / b c)`; expanding the wedge, the second terms cancel
+({name}`AlternatingMap.map_eq_of_forall_eq_add_smul`) and the wedge of the chart $`a` is
+$`\pm(b c / b a)^{n + 1}` times that of the chart $`c`. With the sign $`+` on $`D_+(b 0)` and $`-`
+on the other charts, these local generators change exactly as the standard generators
+$`(b a)^{-n-1}` of $`\mathcal{O}(-n-1)`, and the chart isomorphisms glue.
 
 ## Main declarations
 
-* `Module.Basis.exteriorPowerRelativeDifferentialsIsoTwistingSheaf`: `⋀ⁿ Ω_{ℙ/R} ≅ 𝒪(-n-1)`, with
-  its value on the standard generators
-  `exteriorPowerRelativeDifferentialsIsoTwistingSheaf_inv_app_chartGenerator`;
-* `Module.Basis.differentialFormsIsoTwistingSheaf`: `Ωⁿ_{ℙ/R} ≅ 𝒪(-n-1)`;
-* `Module.Basis.lineBundleClassMk_differentialForms`: the canonical class is `[𝒪(-n-1)]`;
-* `Module.Basis.picardTwistEquiv_mk_differentialForms`: over a field and for `n ≥ 1`, under
-  `Pic ℙ ≃ ℤ` the canonical class is `-(n + 1)`.
+* {forward}`Module.Basis.exteriorPowerRelativeDifferentialsIsoTwistingSheaf`:
+  $`\bigwedge^n \Omega_{\mathbb{P}/R} \cong \mathcal{O}(-n-1)`, with its value on the standard
+  generators
+  {forward (full := Module.Basis.exteriorPowerRelativeDifferentialsIsoTwistingSheaf_inv_app_chartGenerator)}`exteriorPowerRelativeDifferentialsIsoTwistingSheaf_inv_app_chartGenerator`;
+* {forward}`Module.Basis.differentialFormsIsoTwistingSheaf`:
+  $`\Omega^n_{\mathbb{P}/R} \cong \mathcal{O}(-n-1)`;
+* {forward}`Module.Basis.lineBundleClassMk_differentialForms`: the canonical class is
+  $`[\mathcal{O}(-n-1)]`;
+* {forward}`Module.Basis.picardTwistEquiv_mk_differentialForms`: over a field and for $`n \ge 1`,
+  under $`\operatorname{Pic} \mathbb{P} \simeq \mathbb{Z}` the canonical class is $`-(n + 1)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Example II.8.20.1 (the canonical sheaf of `ℙⁿ` is
-  `𝒪(-n-1)`).
+* R. Hartshorne, _Algebraic Geometry_, Example II.8.20.1 (the canonical sheaf of $`\mathbb{P}^n` is
+  $`\mathcal{O}(-n-1)`).
 * The case of the projective plane is adapted from
-  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Canonical.lean`
-  (`AlgebraicGeometry.Proj.differentialFormsTwoIsoTwistingSheaf`), which glues the same chart
+  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0), the file
+  QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Polynomial/Canonical.lean (the source's declaration
+  AlgebraicGeometry.Proj.differentialFormsTwoIsoTwistingSheaf), which glues the same chart
   isomorphisms on the polynomial projective plane. The chart-by-chart construction follows
-  `TauCeti.AlgebraicGeometry.projectiveLine.relativeDifferentialsIsoTwistingSheaf`.
+  {name (scope := "TauCeti.AlgebraicGeometry.Modules.Differentials.ProjectiveLine")}`TauCeti.AlgebraicGeometry.projectiveLine.relativeDifferentialsIsoTwistingSheaf`.
 -/
 
 public section
@@ -80,12 +89,12 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry.ProjectiveSpace
 
-/-- The `m`-th affine coordinate index of the chart `D₊(b a)`: the image of `m + 1` under the
-transposition of `0` and `a`. -/
+/-- The {lean}`m`-th affine coordinate index of the chart $`D_+(b a)`: the image of $`m + 1` under
+the transposition of $`0` and {lean}`a`. -/
 private abbrev chartCoord {n : ℕ} (a : Fin (n + 1)) (m : Fin n) : Fin (n + 1) :=
   Equiv.swap 0 a m.succ
 
-/-- The sign of the standard generator of top forms on the chart `D₊(b a)`. -/
+/-- The sign of the standard generator of top forms on the chart $`D_+(b a)`. -/
 private abbrev chartSign {n : ℕ} (a : Fin (n + 1)) : ℤ :=
   if a = 0 then 1 else -1
 
@@ -96,9 +105,9 @@ private theorem chartCoord_injective {n : ℕ} (a : Fin (n + 1)) :
     Function.Injective (chartCoord (n := n) a) :=
   (Equiv.swap 0 a).injective.comp (Fin.succ_injective n)
 
-/-- For two nonzero charts `a' + 1 ≠ c' + 1`, exchanging `a' + 1` and `c' + 1` in the coordinates of
-the first chart gives the coordinates of the second, after exchanging the positions `a'`
-and `c'`. -/
+/-- For two nonzero charts $`a' + 1 \ne c' + 1`, exchanging $`a' + 1` and $`c' + 1` in the
+coordinates of the first chart gives the coordinates of the second, after exchanging the positions
+{lean}`a'` and {lean}`c'`. -/
 private theorem swap_chartCoord_succ {n : ℕ} {a' c' : Fin n} (hac' : a' ≠ c') (m : Fin n) :
     Equiv.swap a'.succ c'.succ (chartCoord a'.succ m) =
       chartCoord c'.succ (Equiv.swap a' c' m) := by
@@ -121,8 +130,8 @@ private theorem swap_chartCoord_succ {n : ℕ} {a' c' : Fin n} (hac' : a' ≠ c'
 
 variable {S N P : Type*} [CommRing S] [AddCommGroup N] [Module S N] [AddCommGroup P] [Module S P]
 
-/-- Exchanging `a` and `c` in the coordinates of the chart `a` gives the coordinates of the
-chart `c`, up to the sign `-(chartSign a * chartSign c)`. -/
+/-- Exchanging {lean}`a` and {lean}`c` in the coordinates of the chart {lean}`a` gives the
+coordinates of the chart {lean}`c`, up to the sign {lean}`-(chartSign a * chartSign c)`. -/
 private theorem map_swap_chartCoord {n : ℕ} (w : N [⋀^Fin n]→ₗ[S] P) {a c : Fin (n + 1)}
     (hac : a ≠ c) (du : Fin (n + 1) → N) :
     w (fun m ↦ du (Equiv.swap a c (chartCoord a m))) =
@@ -143,10 +152,11 @@ private theorem map_swap_chartCoord {n : ℕ} (w : N [⋀^Fin n]→ₗ[S] P) {a 
   rw [hperm, w.map_swap _ hac']
   simp [chartSign, ha, hc]
 
-/-- The coordinate differentials of the chart `a`, expanded in those of a chart `c ≠ a`: their
-wedge is `-(t c)^(n + 1)` times the wedge of the coordinate differentials of `c` with `c` and `a`
-exchanged. Here `t` and `u` are the coordinates of the two charts, with `t k = t c * u k` and
-`t c * u a = 1`, so that `dt c = -(t c)^2 du a`. -/
+/-- The coordinate differentials of the chart {lean}`a`, expanded in those of a chart $`c \ne a`:
+their wedge is {lean}`-(t c)^(n + 1)` times the wedge of the coordinate differentials of {lean}`c`
+with {lean}`c` and {lean}`a` exchanged. Here {lean}`t` and {lean}`u` are the coordinates of the two
+charts, with $`t(k) = t(c) \cdot u(k)` and {lean}`t c * u a = 1`, so that $`dt c = -(t c)^2 du a`.
+-/
 private theorem map_chartCoord_eq_smul {n : ℕ} (w : N [⋀^Fin n]→ₗ[S] P) {a c : Fin (n + 1)}
     (hac : a ≠ c) (t u : Fin (n + 1) → S) (dt du : Fin (n + 1) → N)
     (hdt : ∀ k, dt k = t c • du k + u k • dt c) (hdc : t c • du a + u a • dt c = 0)
@@ -195,10 +205,10 @@ private theorem map_chartCoord_eq_smul {n : ℕ} (w : N [⋀^Fin n]→ₗ[S] P) 
   rw [hv, w.map_smul_univ, Finset.prod_const, Finset.card_univ, Fintype.card_fin, hvW, hW,
     smul_smul]
 
-/-- **Change of chart for top forms.** Let `t` and `u` be the affine coordinates of two charts
-`a ≠ c` of projective space, with differentials `dt` and `du`, so that `t k = t c * u k` and
-`t c * u a = 1`. Then the signed wedge of the coordinate differentials of the chart `a` is
-`(t c)^(n + 1)` times that of the chart `c`. -/
+/-- *Change of chart for top forms.* Let {lean}`t` and {lean}`u` be the affine coordinates of two
+charts $`a \ne c` of projective space, with differentials {lean}`dt` and {lean}`du`, so that
+$`t(k) = t(c) \cdot u(k)` and {lean}`t c * u a = 1`. Then the signed wedge of the coordinate
+differentials of the chart {lean}`a` is {lean}`(t c)^(n + 1)` times that of the chart {lean}`c`. -/
 private theorem wedge_transition {n : ℕ} (w : N [⋀^Fin n]→ₗ[S] P) {a c : Fin (n + 1)}
     (hac : a ≠ c) (t u : Fin (n + 1) → S) (dt du : Fin (n + 1) → N)
     (hdt : ∀ k, dt k = t c • du k + u k • dt c) (hdc : t c • du a + u a • dt c = 0)
@@ -228,11 +238,11 @@ local notation "𝒮" => homogeneousSubmodule R M
 local notation "ℙ" => Proj (homogeneousSubmodule R M)
 local notation "ιₛ" => _root_.SymmetricAlgebra.ι R M
 
-/-- The coordinate `b a` is a linear form. -/
+/-- The coordinate {lean}`b a` is a linear form. -/
 private theorem ι_mem (a : Fin (n + 1)) : ιₛ (b a) ∈ 𝒮 1 :=
   ι_mem_homogeneousSubmodule R M (b a)
 
-/-- The standard chart `D₊(b a)`. -/
+/-- The standard chart $`D_+(b a)`. -/
 private abbrev chart (a : Fin (n + 1)) : (ℙ).Opens :=
   Proj.basicOpen 𝒮 (ιₛ (b a))
 
@@ -242,7 +252,7 @@ private theorem isAffineOpen_chart (a : Fin (n + 1)) : IsAffineOpen (chart b a) 
 private theorem iSup_chart : ⨆ a, chart b a = ⊤ :=
   iSup_basicOpen_ι_eq_top R M b b.span_eq
 
-/-- The coordinate ratio `b j / b a`, restricted to an open contained in the chart `D₊(b a)`. -/
+/-- The coordinate ratio $`b j / b a`, restricted to an open contained in the chart $`D_+(b a)`. -/
 private def ratio (a j : Fin (n + 1)) {V : (ℙ).Opens} (h : V ≤ chart b a) : Γ(ℙ, V) :=
   (ℙ).presheaf.map (homOfLE h).op
     (Proj.awayToSection 𝒮 (ιₛ (b a)) (awayLinearMap R (b a) (b j)))
@@ -275,8 +285,9 @@ private theorem res_ratio (a j : Fin (n + 1)) {V W : (ℙ).Opens} (f : W ⟶ V) 
   rw [ratio, ratio, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
-/-- The coordinates of the chart `D₊(b a)`, in the order `0, 1, …, a - 1` with `a` replaced by `0`,
-that is the image of `m ↦ m + 1` under the transposition of `0` and `a`. -/
+/-- The coordinates of the chart $`D_+(b a)`, in the order $`0, 1, \ldots, a - 1` with {lean}`a`
+replaced by $`0`, that is the image of $`m \mapsto m + 1` under the transposition of $`0` and
+{lean}`a`. -/
 private def chartIndexEquiv (a : Fin (n + 1)) : Fin n ≃ {j // j ≠ a} :=
   (finSuccAboveEquiv 0).trans ((Equiv.swap 0 a).subtypeEquiv fun j ↦ by
     simp [Equiv.swap_apply_eq_iff])
@@ -286,7 +297,7 @@ private theorem coe_chartIndexEquiv (a : Fin (n + 1)) (m : Fin n) :
   simp [chartIndexEquiv, finSuccAboveEquiv_apply]
 
 /-- The differentials of the coordinate ratios form a basis of the differentials on the chart
-`D₊(b a)`, in the order of `chartIndexEquiv`. -/
+$`D_+(b a)`, in the order of {name}`chartIndexEquiv`. -/
 private def chartDifferentialBasis (a : Fin (n + 1)) :
     Module.Basis (Fin n) Γ(ℙ, chart b a) Γ((ℙ).relativeDifferentials R, chart b a) := by
   let S := Γ(ℙ, chart b a)
@@ -325,7 +336,7 @@ local notation "Ωₙ" => Functor.obj (SheafOfModules.exteriorPower (Scheme.shea
   (Scheme.relativeDifferentials R ℙ)
 local notation "𝒪ₙ" => Proj.twistingSheaf 𝒮 (-((n : ℤ) + 1))
 
-/-- The signed wedge of the differentials of the affine coordinates of the chart `D₊(b a)`,
+/-- The signed wedge of the differentials of the affine coordinates of the chart $`D_+(b a)`,
 restricted to an open contained in it. -/
 private def chartForm (a : Fin (n + 1)) {V : (ℙ).Opens} (h : V ≤ chart b a) : Γ(Ωₙ, V) :=
   chartSign a • ((ℙ).relativeDifferentials R).exteriorPowerAlternatingMap (R := (ℙ).sheaf) n (op V)
@@ -346,8 +357,8 @@ private theorem res_chartForm (a : Fin (n + 1)) {V W : (ℙ).Opens} (f : W ⟶ V
   exact (((ℙ).universalDerivation R).d_map f.op _).symm.trans
     (congrArg ((ℙ).universalDerivation R).d (res_ratio b a _ f h))
 
-/-- Changing the chart from `D₊(b c)` to `D₊(b a)` multiplies the standard top form by the
-`(n + 1)`-st power of the ratio `b c / b a`. -/
+/-- Changing the chart from $`D_+(b c)` to $`D_+(b a)` multiplies the standard top form by the
+$`(n + 1)`-st power of the ratio $`b c / b a`. -/
 private theorem chartForm_transition (a c : Fin (n + 1)) {V : (ℙ).Opens}
     (ha : V ≤ chart b a) (hc : V ≤ chart b c) :
     chartForm b a ha = ratio b a c ha ^ (n + 1) • chartForm b c hc := by
@@ -365,8 +376,8 @@ private theorem chartForm_transition (a c : Fin (n + 1)) {V : (ℙ).Opens}
   · exact (congrArg D.d (ratio_mul b a c k ha hc).symm).trans (D.d_mul _ _)
   · exact (D.d_mul _ _).symm.trans ((congrArg D.d hu).trans (D.d_one _))
 
-/-- The chart morphism `𝒪(-n-1) ⟶ Ωⁿ` on `D₊(b a)`, sending the standard generator to the
-standard top form. -/
+/-- The chart morphism $`\mathcal{O}(-n-1) \longrightarrow \Omega^n` on $`D_+(b a)`, sending the
+standard generator to the standard top form. -/
 private def fromTwistLocal (a : Fin (n + 1)) : (𝒪ₙ).over (chart b a) ⟶ (Ωₙ).over (chart b a) :=
   Proj.twistingSheaf.chartHom _ (ιₛ (b a)) (ι_mem b a) (chart b a) le_rfl (chartForm b a le_rfl)
 
@@ -399,7 +410,7 @@ private theorem fromTwistLocal_compatible (a c : Fin (n + 1)) (V : (ℙ).Opens)
       ← Proj.twistingSheaf.chartSectionsLinearEquiv_apply, ea.apply_symm_apply]
   rw [hm, mul_smul, ← chartForm_transition]
 
-/-- The morphism `𝒪(-n-1) ⟶ Ωⁿ` glued from the chart morphisms. -/
+/-- The morphism $`\mathcal{O}(-n-1) \longrightarrow \Omega^n` glued from the chart morphisms. -/
 private def fromTwist : (𝒪ₙ : (ℙ).Modules) ⟶ Ωₙ :=
   SheafOfModules.glueOfOpenCover (X := (ℙ).toTopCat) (ι := Fin (n + 1)) (𝒪ₙ : (ℙ).Modules) Ωₙ
     (chart b) (iSup_chart b) (fromTwistLocal b) (fromTwistLocal_compatible b)
@@ -421,7 +432,7 @@ private theorem bijective_chartSign_smul {A : Type*} [AddCommGroup A] (a : Fin (
   unfold chartSign
   split_ifs <;> simp
 
-/-- On the chart `D₊(b a)`, the functions are the multiples of the standard top form. -/
+/-- On the chart $`D_+(b a)`, the functions are the multiples of the standard top form. -/
 private theorem bijective_smul_chartForm (a : Fin (n + 1)) :
     Function.Bijective fun s : Γ(ℙ, chart b a) ↦ s • chartForm b a le_rfl := by
   let B := b.chartDifferentialBasis a
@@ -461,23 +472,25 @@ private instance isIso_fromTwist : IsIso (fromTwist b) := by
       (chart b a) le_rfl).symm.bijective
   exact (funext (fromTwist_app b a le_rfl)) ▸ h
 
-/-- **Top differential forms on projective space.** Let `b` be a basis of a module `M` of rank
-`n + 1` over a commutative ring `R`. On the projective space `ℙ = Proj (Sym M)` of relative
-dimension `n` over `R`, the `n`-th exterior power of the sheaf `Ω_{ℙ/R}` of relative differentials
-is the twisting sheaf `𝒪(-n-1)`.
+/-- *Top differential forms on projective space.* Let {lean}`b` be a basis of a module {lean}`M` of
+rank $`n + 1` over a commutative ring {lean}`R`. On the projective space
+$`\mathbb{P} = \operatorname{Proj}(\operatorname{Sym} M)` of relative dimension {lean}`n` over
+{lean}`R`, the {lean}`n`-th exterior power of the sheaf $`\Omega_{\mathbb{P}/R}` of relative
+differentials is the twisting sheaf $`\mathcal{O}(-n-1)`.
 
-The isomorphism depends on `b`: its inverse sends the standard generator `(b a)^{-n-1}` of
-`𝒪(-n-1)` on the chart `D₊(b a)` to `±` the wedge of the differentials of the affine coordinates
-`b j / b a` (`exteriorPowerRelativeDifferentialsIsoTwistingSheaf_inv_app_chartGenerator`). -/
+The isomorphism depends on {lean}`b`: its inverse sends the standard generator $`(b a)^{-n-1}` of
+$`\mathcal{O}(-n-1)` on the chart $`D_+(b a)` to $`\pm` the wedge of the differentials of the affine
+coordinates $`b j / b a`
+({forward}`exteriorPowerRelativeDifferentialsIsoTwistingSheaf_inv_app_chartGenerator`). -/
 def exteriorPowerRelativeDifferentialsIsoTwistingSheaf :
     (Ωₙ : (ℙ).Modules) ≅ Proj.twistingSheaf 𝒮 (-((n : ℤ) + 1)) :=
   (asIso (fromTwist b)).symm
 
-/-- On an open contained in the chart `D₊(b a)`, the inverse of
-`exteriorPowerRelativeDifferentialsIsoTwistingSheaf` sends the standard generator of `𝒪(-n-1)` to
-the wedge `± d(b j₁ / b a) ∧ ⋯ ∧ d(b jₙ / b a)` of the affine coordinates of the chart, taken in
-the order `jₘ = swap 0 a (m + 1)`, with the sign `+` on the chart `D₊(b 0)` and `-` on the
-others. -/
+/-- On an open contained in the chart $`D_+(b a)`, the inverse of
+{name}`exteriorPowerRelativeDifferentialsIsoTwistingSheaf` sends the standard generator of
+$`\mathcal{O}(-n-1)` to the wedge $`\pm d(b j_1 / b a) \land \cdots \land d(b j_n / b a)` of the
+affine coordinates of the chart, taken in the order $`j_m = \operatorname{swap}(0, a, m + 1)`, with
+the sign $`+` on the chart $`D_+(b 0)` and $`-` on the others. -/
 @[simp]
 theorem exteriorPowerRelativeDifferentialsIsoTwistingSheaf_inv_app_chartGenerator
     (a : Fin (n + 1)) {V : (ℙ).Opens} (h : V ≤ Proj.basicOpen 𝒮 (ιₛ (b a))) :
@@ -494,17 +507,20 @@ theorem exteriorPowerRelativeDifferentialsIsoTwistingSheaf_inv_app_chartGenerato
   exact congrArg (_ • ·) (SheafOfModules.exteriorPowerAlternatingMap_apply (R := (ℙ).sheaf)
     ((ℙ).relativeDifferentials R) n (op V) _)
 
-/-- **The canonical sheaf of projective space.** For a basis `b` of a module `M` of rank `n + 1`
-over a commutative ring `R`, the sheaf `Ωⁿ_{ℙ/R}` of top-degree relative differential forms on
-`ℙ = Proj (Sym M)` is the twisting sheaf `𝒪(-n-1)`. This is
-`exteriorPowerRelativeDifferentialsIsoTwistingSheaf` read through `differentialForms_def`. -/
+/-- *The canonical sheaf of projective space.* For a basis {lean}`b` of a module {lean}`M` of rank
+$`n + 1` over a commutative ring {lean}`R`, the sheaf $`\Omega^n_{\mathbb{P}/R}` of top-degree
+relative differential forms on $`\mathbb{P} = \operatorname{Proj}(\operatorname{Sym} M)` is the
+twisting sheaf $`\mathcal{O}(-n-1)`. This is
+{name}`exteriorPowerRelativeDifferentialsIsoTwistingSheaf` read through
+{name}`differentialForms_def`. -/
 def differentialFormsIsoTwistingSheaf :
     differentialForms R ((ℙ) ↘ Spec (.of R)) n ≅ Proj.twistingSheaf 𝒮 (-((n : ℤ) + 1)) :=
   eqToIso (differentialForms_def R ℙ n) ≪≫
     b.exteriorPowerRelativeDifferentialsIsoTwistingSheaf
 
-/-- `differentialFormsIsoTwistingSheaf` is `exteriorPowerRelativeDifferentialsIsoTwistingSheaf` read
-through `differentialForms_def`. -/
+/-- {name}`differentialFormsIsoTwistingSheaf` is
+{name}`exteriorPowerRelativeDifferentialsIsoTwistingSheaf` read through
+{name}`differentialForms_def`. -/
 theorem differentialFormsIsoTwistingSheaf_def :
     b.differentialFormsIsoTwistingSheaf =
       eqToIso (differentialForms_def R ℙ n) ≪≫
@@ -512,7 +528,7 @@ theorem differentialFormsIsoTwistingSheaf_def :
   (rfl)
 
 include b in
-/-- **The canonical class of projective space** is the class of `𝒪(-n-1)` in the Picard
+/-- *The canonical class of projective space* is the class of $`\mathcal{O}(-n-1)` in the Picard
 group. -/
 theorem lineBundleClassMk_differentialForms
     (h : TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible ℙ
@@ -522,16 +538,17 @@ theorem lineBundleClassMk_differentialForms
   LineBundleClass.mk_eq_mk_iff.mpr ⟨b.differentialFormsIsoTwistingSheaf⟩
 
 include b in
-/-- The canonical bundle of smooth projective space represents the class of `𝒪(-n-1)`. -/
+/-- The canonical bundle of smooth projective space represents the class of $`\mathcal{O}(-n-1)`. -/
 theorem lineBundleClassMk_canonicalBundle [SmoothOfRelativeDimension n ((ℙ) ↘ Spec (.of R))] :
     LineBundleClass.mk ((ℙ).canonicalBundle R n) =
       LineBundleClass.mk ⟨Proj.twistingSheaf 𝒮 (-((n : ℤ) + 1)), inferInstance⟩ :=
   LineBundleClass.mk_eq_mk_iff.mpr
     ⟨eqToIso ((ℙ).canonicalBundle_obj R n) ≪≫ b.differentialFormsIsoTwistingSheaf⟩
 
-/-- **The degree of the canonical class of projective space.** Over a field, under the
-identification `Pic ℙ ≃ ℤ` by the twisting degree, the canonical class of `ℙ = Proj (Sym V)` with
-`dim V = n + 1 ≥ 2` is `-(n + 1)`. -/
+/-- *The degree of the canonical class of projective space.* Over a field, under the identification
+$`\operatorname{Pic} \mathbb{P} \simeq \mathbb{Z}` by the twisting degree, the canonical class of
+$`\mathbb{P} = \operatorname{Proj}(\operatorname{Sym} V)` with $`\dim V = n + 1 \ge 2` is
+$`-(n + 1)`. -/
 theorem picardTwistEquiv_mk_differentialForms {k V : Type u} [Field k] [AddCommGroup V]
     [Module k V] (b : Module.Basis (Fin (n + 1)) k V) (hV : 2 ≤ Module.finrank k V)
     (h : TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible (Proj (homogeneousSubmodule k V))

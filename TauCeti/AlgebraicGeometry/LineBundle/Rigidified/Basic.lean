@@ -7,14 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.CategoryTheory.CommSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidified line bundles
 
-Let `s : T ⟶ Y` be a morphism of schemes. A line bundle on `Y` *rigidified along `s`* is a line
-bundle `L` on `Y` together with a trivialization `s^* L ≅ 𝒪_T` of its pullback along `s`. Two
-rigidified line bundles represent the same class exactly when `Nonempty (RigidifiedIso P Q)`,
-where `RigidifiedIso P Q` consists of line bundle isomorphisms that preserve the trivialization.
+Let $`s : T \longrightarrow Y` be a morphism of schemes. A line bundle on $`Y` _rigidified along
+$`s`_ is a line bundle $`L` on $`Y` together with a trivialization $`s^* L \cong \mathcal{O}_T` of
+its pullback along $`s`. Two rigidified line bundles represent the same class exactly when
+{forward_lean (ns := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass)}`Nonempty (RigidifiedIso P Q)`,
+where {forward_lean (ns := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass)}`RigidifiedIso P Q`
+consists of line bundle isomorphisms that preserve the trivialization.
 
 Rigidified line bundles pull back along commutative squares
 ```
@@ -24,35 +29,45 @@ g          h
 v          v
 T  --s-->  Y
 ```
-by pulling the line bundle back along `h` and the trivialization back along `g`. On isomorphism
-classes this pullback is compatible with identity squares and with stacking squares. Taking for
-`s` the base changes of a section of a morphism `X ⟶ S` to the schemes over `S`, the classes
-therefore form a functor of the scheme over `S`: the rigidified Picard functor
-(`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor`).
+by pulling the line bundle back along $`h` and the trivialization back along $`g`. On isomorphism
+classes this pullback is compatible with identity squares and with stacking squares. Taking for $`s`
+the base changes of a section of a morphism $`X \longrightarrow S` to the schemes over $`S`, the
+classes therefore form a functor of the scheme over $`S`: the rigidified Picard functor
+({name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Rigidified.Basic")}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor`).
 
 Unlike isomorphism classes of line bundles, isomorphism classes of rigidified line bundles remember
-the trivialization up to the automorphisms of `L`; an automorphism of `L` given by a unit `u` of
-`Γ(Y, 𝒪_Y)` rescales the trivialization by the pullback of `u` along `s`.
+the trivialization up to the automorphisms of $`L`; an automorphism of $`L` given by a unit $`u` of
+$`\Gamma(Y, \mathcal{O}_Y)` rescales the trivialization by the pullback of $`u` along $`s`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundle s`: line bundles on `Y` rigidified along `s`;
-* `RigidifiedLineBundle.trivial`: the canonically rigidified structure sheaf;
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundle.pullback`: pullback along a commutative square;
-* `TauCeti.AlgebraicGeometry.RigidifiedIso`: rigidification-preserving isomorphisms, with
-  pullback along a commutative square given by `RigidifiedIso.pullback`;
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass s`: isomorphism classes of rigidified line
-  bundles, with `RigidifiedLineBundleClass.mk_eq_mk_iff` characterizing equality of classes;
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.pullback`, with the functoriality
-  statements `RigidifiedLineBundleClass.pullback_id`, `RigidifiedLineBundleClass.pullback_comp`,
-  and `RigidifiedLineBundleClass.pullback_trivial`;
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.toLineBundleClass`: forgetting the
-  trivialization, compatibly with pullback (`toLineBundleClass_pullback`).
+* {forward_lean}`TauCeti.AlgebraicGeometry.RigidifiedLineBundle s`: line bundles on $`Y` rigidified
+  along $`s`;
+* {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundle.trivial)}`RigidifiedLineBundle.trivial`:
+  the canonically rigidified structure sheaf;
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundle.pullback`: pullback along a commutative
+  square;
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedIso`: rigidification-preserving isomorphisms, with
+  pullback along a commutative square given by
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedIso.pullback)}`RigidifiedIso.pullback`;
+* {forward_lean}`TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass s`: isomorphism classes of
+  rigidified line bundles, with
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.mk_eq_mk_iff)}`RigidifiedLineBundleClass.mk_eq_mk_iff`
+  characterizing equality of classes;
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.pullback`, with the functoriality
+  statements
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.pullback_id)}`RigidifiedLineBundleClass.pullback_id`,
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.pullback_comp)}`RigidifiedLineBundleClass.pullback_comp`,
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.pullback_trivial)}`RigidifiedLineBundleClass.pullback_trivial`;
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.toLineBundleClass`: forgetting the
+  trivialization, compatibly with pullback
+  ({forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.toLineBundleClass_pullback)}`toLineBundleClass_pullback`).
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1 (rigidified line bundles).
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1 (rigidified line bundles).
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 -/
 
@@ -72,15 +87,16 @@ noncomputable section
 
 variable {T Y : Scheme.{u}}
 
-/-- A line bundle on `Y` rigidified along a morphism `s : T ⟶ Y`: a line bundle `L` on `Y`
-together with a trivialization `s^* L ≅ 𝒪_T` of its pullback along `s`. -/
+/-- A line bundle on {lean}`Y` rigidified along a morphism $`s : T \longrightarrow Y`: a line bundle
+$`L` on {lean}`Y` together with a trivialization $`s^* L \cong \mathcal{O}_T` of its pullback along
+{lean}`s`. -/
 structure RigidifiedLineBundle (s : T ⟶ Y) where
-  /-- The underlying line bundle on `Y`. -/
+  /-- The underlying line bundle on {lean}`Y`. -/
   lineBundle : InvertibleSheaf Y
-  /-- The trivialization of the pullback of the line bundle along `s`. -/
+  /-- The trivialization of the pullback of the line bundle along {lean}`s`. -/
   rigidification : (Scheme.Modules.pullback s).obj lineBundle.obj ≅ 𝟙_ T.Modules
 
-/-- An isomorphism of line bundles that preserves the trivializations along `s`. -/
+/-- An isomorphism of line bundles that preserves the trivializations along {lean}`s`. -/
 @[ext]
 structure RigidifiedIso {T Y : Scheme.{u}} {s : T ⟶ Y}
     (P Q : RigidifiedLineBundle s) where
@@ -128,7 +144,7 @@ namespace RigidifiedLineBundle
 
 variable {s : T ⟶ Y}
 
-/-- The structure sheaf, with its canonical rigidification along `s`. -/
+/-- The structure sheaf, with its canonical rigidification along {lean}`s`. -/
 -- The underlying sheaf must reduce to the unit for pullback coherence isomorphisms.
 @[expose]
 def trivial (s : T ⟶ Y) : RigidifiedLineBundle s where
@@ -146,7 +162,7 @@ lemma trivial_rigidification (s : T ⟶ Y) :
     (trivial s).rigidification = Scheme.Modules.pullbackObjUnitIso s := rfl
 
 /-- Isomorphism of rigidified line bundles: an isomorphism of the underlying line bundles whose
-pullback along `s` carries the first trivialization to the second. -/
+pullback along {lean}`s` carries the first trivialization to the second. -/
 def setoid (s : T ⟶ Y) : Setoid (RigidifiedLineBundle s) where
   r P Q := Nonempty (RigidifiedIso P Q)
   iseqv :=
@@ -156,9 +172,10 @@ def setoid (s : T ⟶ Y) : Setoid (RigidifiedLineBundle s) where
 
 variable {T' Y' : Scheme.{u}} {s' : T' ⟶ Y'} {h : Y' ⟶ Y} {g : T' ⟶ T}
 
-/-- For a commutative square `s' ≫ h = g ≫ s`, the trivialization `s'^* h^* L ≅ 𝒪_{T'}` obtained
-from a trivialization `α : s^* L ≅ 𝒪_T`: identify `s'^* h^* L` with `g^* s^* L` through the
-composition isomorphisms of pullback, and pull `α` back along `g`. -/
+/-- For a commutative square $`s' \gg h = g \gg s`, the trivialization
+$`s'^* h^* L \cong \mathcal{O}_{T'}` obtained from a trivialization
+$`\alpha : s^* L \cong \mathcal{O}_T`: identify $`s'^* h^* L` with $`g^* s^* L` through the
+composition isomorphisms of pullback, and pull {lean}`α` back along {lean}`g`. -/
 def pullbackRigidification (w : s' ≫ h = g ≫ s) (L : Y.Modules)
     (α : (Scheme.Modules.pullback s).obj L ≅ 𝟙_ T.Modules) :
     (Scheme.Modules.pullback s').obj ((Scheme.Modules.pullback h).obj L) ≅ 𝟙_ T'.Modules :=
@@ -166,8 +183,8 @@ def pullbackRigidification (w : s' ≫ h = g ≫ s) (L : Y.Modules)
     ((Scheme.Modules.pullbackComp g s).app L).symm ≪≫ (Scheme.Modules.pullback g).mapIso α ≪≫
       Scheme.Modules.pullbackObjUnitIso g
 
-/-- The pulled-back trivialization `pullbackRigidification w L α`, as a composite of the
-composition isomorphisms of pullback with the pullback of `α` along `g`. -/
+/-- The pulled-back trivialization {lean}`pullbackRigidification w L α`, as a composite of the
+composition isomorphisms of pullback with the pullback of {lean}`α` along {lean}`g`. -/
 lemma pullbackRigidification_hom (w : s' ≫ h = g ≫ s) (L : Y.Modules)
     (α : (Scheme.Modules.pullback s).obj L ≅ 𝟙_ T.Modules) :
     (pullbackRigidification w L α).hom =
@@ -176,9 +193,9 @@ lemma pullbackRigidification_hom (w : s' ≫ h = g ≫ s) (L : Y.Modules)
           (Scheme.Modules.pullbackObjUnitIso g).hom :=
   (rfl)
 
-/-- The trivializations obtained by pullback are natural in the line bundle: a morphism `e`
-carrying `α` to `β` pulls back to a morphism carrying the pulled-back trivializations to each
-other. -/
+/-- The trivializations obtained by pullback are natural in the line bundle: a morphism {lean}`e`
+carrying {lean}`α` to {lean}`β` pulls back to a morphism carrying the pulled-back trivializations to
+each other. -/
 lemma pullbackRigidification_naturality (w : s' ≫ h = g ≫ s) {L M : Y.Modules} (e : L ⟶ M)
     (α : (Scheme.Modules.pullback s).obj L ≅ 𝟙_ T.Modules)
     (β : (Scheme.Modules.pullback s).obj M ≅ 𝟙_ T.Modules)
@@ -191,7 +208,7 @@ lemma pullbackRigidification_naturality (w : s' ≫ h = g ≫ s) {L M : Y.Module
     NatTrans.naturality_assoc, Functor.comp_map, Category.assoc]
 
 /-- Pulling a trivialization back along the identity square recovers it, through the identity
-isomorphism `𝟙^* L ≅ L`. -/
+isomorphism $`\mathbb{1}^* L \cong L`. -/
 lemma pullbackRigidification_id (w : s ≫ 𝟙 Y = 𝟙 T ≫ s) (L : Y.Modules)
     (α : (Scheme.Modules.pullback s).obj L ≅ 𝟙_ T.Modules) :
     (Scheme.Modules.pullback s).map ((Scheme.Modules.pullbackId Y).hom.app L) ≫ α.hom =
@@ -206,7 +223,7 @@ lemma pullbackRigidification_id (w : s ≫ 𝟙 Y = 𝟙 T ≫ s) (L : Y.Modules
   simp [Scheme.Modules.pullbackCongr]
 
 /-- Pulling a trivialization back along two stacked squares agrees with pulling it back along the
-composite square, through the composition isomorphism `h'^* h^* L ≅ (h' ≫ h)^* L`. -/
+composite square, through the composition isomorphism $`h'^* h^* L \cong (h' \gg h)^* L`. -/
 lemma pullbackRigidification_comp {T'' Y'' : Scheme.{u}} {s'' : T'' ⟶ Y''} {h' : Y'' ⟶ Y'}
     {g' : T'' ⟶ T'} (w : s' ≫ h = g ≫ s) (w' : s'' ≫ h' = g' ≫ s')
     (w'' : s'' ≫ h' ≫ h = (g' ≫ g) ≫ s) (L : Y.Modules)
@@ -228,8 +245,8 @@ lemma pullbackRigidification_comp {T'' Y'' : Scheme.{u}} {s'' : T'' ⟶ Y''} {h'
     Scheme.Modules.pullbackComp_inv_app_comp_pullback_map_pullbackComp_inv_app_assoc]
   simp [Scheme.Modules.pullbackCongr]
 
-/-- The pullback of a rigidified line bundle along a commutative square `s' ≫ h = g ≫ s`: the line
-bundle is pulled back along `h`, and its trivialization along `g`. -/
+/-- The pullback of a rigidified line bundle along a commutative square $`s' \gg h = g \gg s`: the
+line bundle is pulled back along {lean}`h`, and its trivialization along {lean}`g`. -/
 -- The trivialization's type mentions the pulled-back bundle, whose module must reduce.
 @[expose]
 def pullback (w : s' ≫ h = g ≫ s) (P : RigidifiedLineBundle s) : RigidifiedLineBundle s' where
@@ -242,7 +259,7 @@ lemma pullback_lineBundle (w : s' ≫ h = g ≫ s) (P : RigidifiedLineBundle s) 
     (pullback w P).lineBundle = (InvertibleSheaf.pullback h).obj P.lineBundle :=
   rfl
 
-/-- The trivialization of a pulled-back rigidified line bundle is `pullbackRigidification`. -/
+/-- The trivialization of a pulled-back rigidified line bundle is {name}`pullbackRigidification`. -/
 @[simp]
 lemma pullback_rigidification (w : s' ≫ h = g ≫ s) (P : RigidifiedLineBundle s) :
     (pullback w P).rigidification = pullbackRigidification w P.lineBundle.obj P.rigidification :=
@@ -381,7 +398,7 @@ lemma pullbackComp_iso {T'' Y'' : Scheme.{u}} {s'' : T'' ⟶ Y''} {h' : Y'' ⟶ 
 
 end RigidifiedIso
 
-/-- Isomorphism classes of line bundles on `Y` rigidified along `s : T ⟶ Y`. -/
+/-- Isomorphism classes of line bundles on {lean}`Y` rigidified along $`s : T \longrightarrow Y`. -/
 def RigidifiedLineBundleClass (s : T ⟶ Y) : Type (u + 1) :=
   Quotient (RigidifiedLineBundle.setoid s)
 
@@ -413,7 +430,7 @@ def lift {α : Sort v} (f : RigidifiedLineBundle s → α)
     intro P Q h
     exact hf P Q h)
 
-/-- Applying `lift` to a representative returns the original function. -/
+/-- Applying {name}`lift` to a representative returns the original function. -/
 @[simp]
 theorem lift_mk {α : Sort v} {f : RigidifiedLineBundle s → α}
     {hf : ∀ P Q, Nonempty (RigidifiedIso P Q) → f P = f Q} (P : RigidifiedLineBundle s) :
@@ -423,7 +440,7 @@ theorem lift_mk {α : Sort v} {f : RigidifiedLineBundle s → α}
 variable {T' Y' : Scheme.{u}} {s' : T' ⟶ Y'} {h : Y' ⟶ Y} {g : T' ⟶ T}
 
 /-- Pullback of classes of rigidified line bundles along a commutative square
-`s' ≫ h = g ≫ s`. -/
+$`s' \gg h = g \gg s`. -/
 def pullback (w : s' ≫ h = g ≫ s) : RigidifiedLineBundleClass s → RigidifiedLineBundleClass s' :=
   Quotient.map (RigidifiedLineBundle.pullback w) fun _ _ ⟨e⟩ ↦ ⟨e.pullback w⟩
 
@@ -491,7 +508,7 @@ def toLineBundleClass : RigidifiedLineBundleClass s → LineBundleClass Y :=
   lift (fun P ↦ LineBundleClass.mk P.lineBundle) fun _ _ ⟨e⟩ ↦
     LineBundleClass.mk_eq_mk_iff.mpr ⟨e.iso⟩
 
-/-- Forgetting the trivialization of the class of `P` gives the class of its line bundle. -/
+/-- Forgetting the trivialization of the class of {lean}`P` gives the class of its line bundle. -/
 @[simp]
 lemma toLineBundleClass_mk (P : RigidifiedLineBundle s) :
     toLineBundleClass (mk P) = LineBundleClass.mk P.lineBundle :=

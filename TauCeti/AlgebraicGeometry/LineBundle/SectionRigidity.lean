@@ -12,16 +12,19 @@ import TauCeti.AlgebraicGeometry.LineBundle.Hom.Basic
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.Topology.Sets.OpenCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line-bundle rigidity along two sections
 
-Let `X` be an integral scheme over a ring `R`, and let `s` and `t` be sections
-of `π : Y ⟶ X`. Suppose each point of `X` has an open neighborhood whose inverse
+Let $`X` be an integral scheme over a ring $`R`, and let $`s` and $`t` be sections
+of $`\pi : Y \longrightarrow X`. Suppose each point of $`X` has an open neighborhood whose inverse
 image admits a nowhere-vanishing section of the line bundle. Suppose also that over
-each affine open of `X`, the pullbacks of every unit on its inverse image along
-`s` and `t` differ by the image of a unit of `R`.
-Normalizing local frames at the generic point gives isomorphic pullbacks along `s` and `t`.
+each affine open of $`X`, the pullbacks of every unit on its inverse image along
+$`s` and $`t` differ by the image of a unit of $`R`.
+Normalizing local frames at the generic point gives isomorphic pullbacks along $`s` and $`t`.
 -/
 
 public section
@@ -173,11 +176,12 @@ private theorem hom_app_eq_of_pullback_reference [IsIntegral X]
     (hW₂.trans inf_le_left) (hW₂.trans inf_le_right) hZ₂ e _ hφ₂
   exact h₁.trans h₂.symm
 
-/-- Let `X` be an integral scheme over a ring `R` and let `s` and `t` be sections of `π : Y ⟶ X`.
-Assume every point of `X` has an open neighborhood `U` whose inverse image admits a
-section of the line bundle with nonvanishing locus all of `π ⁻¹ᵁ U`. For each affine open
-`W` and every unit in `Γ(Y, π ⁻¹ᵁ W)`, assume its pullbacks along `s` and `t` differ by
-the image of a unit of `R`. Then the two line-bundle pullbacks are isomorphic. -/
+/-- Let {lean}`X` be an integral scheme over a ring {lean}`R` and let {lean}`s` and {lean}`t` be
+sections of $`\pi : Y \longrightarrow X`. Assume every point of {lean}`X` has an open neighborhood
+$`U` whose inverse image admits a section of the line bundle with nonvanishing locus all of
+{forward_lean}`π ⁻¹ᵁ U`. For each affine open $`W` and every unit in $`\Gamma(Y, \pi^{-1}(W))`,
+assume its pullbacks along {lean}`s` and {lean}`t` differ by the image of a unit of {lean}`R`. Then
+the two line-bundle pullbacks are isomorphic. -/
 theorem nonempty_iso_pullback_of_appLE_eq_mul [IsIntegral X]
     {R : Type u} [CommRing R] [X.Over (Spec (.of R))]
     (π : Y ⟶ X) {s t : X ⟶ Y} (hs : s ≫ π = 𝟙 X) (ht : t ≫ π = 𝟙 X)

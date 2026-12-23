@@ -9,14 +9,20 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Affine.Thickening.Iso
 public import TauCeti.AlgebraicGeometry.LineBundle.GluingPair
 import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Fpqc
 import TauCeti.AlgebraicGeometry.Sites.Zariski.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting line bundles on a scheme covered by two affine opens
 
-The theorem `LineBundleClass.pullback_surjective_of_two_affine_opens` lifts line-bundle
-classes through a nilpotent thickening covered by two affine opens with affine intersection.
-The general cube version `InvertibleSheaf.exists_lift_of_pair` lifts a line bundle given
-compatible covers and nilpotent closed immersions on the two charts and their overlap.
+The theorem
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pullback_surjective_of_two_affine_opens)}`LineBundleClass.pullback_surjective_of_two_affine_opens`
+lifts line-bundle classes through a nilpotent thickening covered by two affine opens with affine
+intersection. The general cube version
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_lift_of_pair)}`InvertibleSheaf.exists_lift_of_pair`
+lifts a line bundle given compatible covers and nilpotent closed immersions on the two charts and
+their overlap.
 -/
 
 public section

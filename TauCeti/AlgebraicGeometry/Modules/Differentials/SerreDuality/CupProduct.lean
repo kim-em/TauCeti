@@ -8,17 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Twisted.CupDuality
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.Basic
 
+set_option doc.verso true
+
 /-!
 # The residue cup pairing for line bundles
 
-Evaluation of `Ω_{X/k} ⊗ L⁻¹` on `L` sends the degree-zero cup product to differential
-cohomology. Composing with the residue trace yields the perfect pairing for a line
+Evaluation of $`\Omega_{X/k} \otimes L^{-1}` on $`L` sends the degree-zero cup product to
+differential cohomology. Composing with the residue trace yields the perfect pairing for a line
 bundle over an exact constant field.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Section 4.
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 7.
+* J. Tate, _Residues of differentials on curves_, Section 4.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 7.
 * The Stacks Project, Tag 0BS2.
 -/
 
@@ -46,7 +48,8 @@ variable {k : Type u} [Field k] [X.Over (Spec (.of k))]
 
 namespace InvertibleSheaf
 
-/-- The cup pairing of `H⁰(X, Ω ⊗ L⁻¹)` with `H¹(X, L)` followed by the residue trace. -/
+/-- The cup pairing of $`H^0(X, \Omega \otimes L^{-1})` with $`H^1(X, L)` followed by the residue
+trace. -/
 def residueTraceCupPairing (L : InvertibleSheaf X) :
     Cohomology (X.relativeDifferentials k ⊗ L.dual.obj) 0 →ₗ[k]
       Module.Dual k (Cohomology L.obj 1) :=
@@ -90,7 +93,7 @@ theorem residueTraceCupEquiv_apply (L : InvertibleSheaf X)
   rfl
 
 /-- The pairing is perfect in the degree-one argument
-`H¹(X, L) → H⁰(X, Ω ⊗ L⁻¹)ᵛ`. -/
+$`H^1(X, L) \to H^0(X, \Omega \otimes L^{-1})^v`. -/
 theorem bijective_residueTraceCupPairing_flip (L : InvertibleSheaf X) :
     Function.Bijective (L.residueTraceCupPairing hF hk hex hdim).flip := by
   obtain ⟨D, ⟨e⟩⟩ := SchemeWeilDivisor.exists_nonempty_iso_sheaf hdim L

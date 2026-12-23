@@ -12,39 +12,45 @@ import Mathlib.RingTheory.Ideal.GoingDown
 import TauCeti.AlgebraicGeometry.Fibers.Dimension.Basic
 import TauCeti.RingTheory.KrullDimension.Fiber
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension formula for generalizing morphisms
 
-Let `f : X ⟶ Y` be a morphism of schemes with `X` locally Noetherian whose underlying map is
-generalizing, for instance a flat morphism, and let `x` be a point of `X`. The codimension of `x`
-in `X` is the codimension of `f x` in `Y` plus the codimension of `x` in its fibre `f ⁻¹' {f x}`.
-Codimensions are coheights for the specialization order, so by
-`AlgebraicGeometry.ringKrullDim_stalk_eq_coheight` this is the scheme form of the dimension formula
-`dim 𝒪_{X,x} = dim 𝒪_{Y,f x} + dim 𝒪_{X_{f x},x}` for local homomorphisms satisfying going down,
-such as flat ones. It expresses the dimension of a fibre as a difference of dimensions, as in the
-computation of the dimension of an orbit from that of its stabilizer.
+Let $`f : X \longrightarrow Y` be a morphism of schemes with $`X` locally Noetherian whose
+underlying map is generalizing, for instance a flat morphism, and let $`x` be a point of $`X`. The
+codimension of $`x` in $`X` is the codimension of $`f(x)` in $`Y` plus the codimension of $`x` in
+its fibre {forward_lean}`f ⁻¹' {f x}`. Codimensions are coheights for the specialization order, so
+by {name}`AlgebraicGeometry.ringKrullDim_stalk_eq_coheight` this is the scheme form of the dimension
+formula $`\dim \mathcal{O}_{X,x} = \dim \mathcal{O}_{Y,f(x)} + \dim \mathcal{O}_{X_{f(x)},x}` for
+local homomorphisms satisfying going down, such as flat ones. It expresses the dimension of a fibre
+as a difference of dimensions, as in the computation of the dimension of an orbit from that of its
+stabilizer.
 
-The proof passes to compatible affine charts `Spec S → X` and `Spec R → Y` and applies
-`Ideal.height_eq_height_add_height_map_quotientMk_of_hasGoingDown`, which needs only `S` to be
-Noetherian, so `Y` need not be locally Noetherian: the chart map `Spec S → Spec R` is
-generalizing, which is going down for `R → S`. The codimension of a point of `Spec S` in its
-fibre over `Spec R` is its height in `S ⧸ q S` by
-`TauCeti.AlgebraicGeometry.coheight_fiber_eq_height_map`, and the chart identifies that fibre
-with an open part of the fibre of `f`, along which coheights agree by
-`Topology.IsInducing.coheight_subtype_eq`.
+The proof passes to compatible affine charts $`\operatorname{Spec} S \to X` and
+$`\operatorname{Spec} R \to Y` and applies
+{name}`Ideal.height_eq_height_add_height_map_quotientMk_of_hasGoingDown`, which needs only $`S` to
+be Noetherian, so $`Y` need not be locally Noetherian: the chart map
+$`\operatorname{Spec} S \to \operatorname{Spec} R` is generalizing, which is going down for
+$`R \to S`. The codimension of a point of $`\operatorname{Spec} S` in its fibre over
+$`\operatorname{Spec} R` is its height in $`S / q S` by
+{name}`TauCeti.AlgebraicGeometry.coheight_fiber_eq_height_map`, and the chart identifies that fibre
+with an open part of the fibre of $`f`, along which coheights agree by
+{name}`Topology.IsInducing.coheight_subtype_eq`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.coheight_eq_coheight_add_coheight_preimage`: for a generalizing
-  morphism, such as a flat one, the codimension of a point is that of its image plus that in its
-  fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_eq_coheight_add_coheight_preimage`: for a
+  generalizing morphism, such as a flat one, the codimension of a point is that of its image plus
+  that in its fibre.
 
 ## References
 
 * [Stacks Project, Tag 00ON](https://stacks.math.columbia.edu/tag/00ON), the algebraic dimension
   formula for going-down extensions.
-* H. Matsumura, *Commutative Ring Theory*, Theorem 15.1.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 15.1.
 -/
 
 public section
@@ -57,11 +63,11 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
-/-- **Dimension formula for generalizing morphisms.** For a morphism `f : X ⟶ Y` from a locally
-Noetherian scheme whose underlying map is generalizing, the codimension of a point `x` is the
-codimension of `f x` plus the codimension of `x` in the fibre `f ⁻¹' {f x}`, the latter for the
-specialization order induced from `X`. A flat morphism is generalizing by
-`AlgebraicGeometry.Flat.generalizingMap`. -/
+/-- *Dimension formula for generalizing morphisms.* For a morphism $`f : X \longrightarrow Y` from a
+locally Noetherian scheme whose underlying map is generalizing, the codimension of a point {lean}`x`
+is the codimension of {lean}`f x` plus the codimension of {lean}`x` in the fibre
+{lean}`f ⁻¹' {f x}`, the latter for the specialization order induced from {lean}`X`. A flat morphism
+is generalizing by {name}`AlgebraicGeometry.Flat.generalizingMap`. -/
 theorem Scheme.Hom.coheight_eq_coheight_add_coheight_preimage [IsLocallyNoetherian X]
     (f : X ⟶ Y) (hf : GeneralizingMap f) (x : X) :
     coheight x = coheight (f x) + coheight (⟨x, rfl⟩ : f ⁻¹' {f x}) := by

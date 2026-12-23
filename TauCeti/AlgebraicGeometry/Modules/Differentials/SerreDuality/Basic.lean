@@ -11,47 +11,62 @@ public import TauCeti.AlgebraicGeometry.Curves.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.LinearEquivalence
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Picard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre duality through the residue trace
 
-Let `X` be an integral Noetherian separated curve over an exact constant field `k`, with discrete
-valuation rings at its codimension-one points, invertible relative differentials, and all the
-places of its function field, and let `tr : H¹(X, Ω_{X/k}) → k` be the residue trace
-`relativeDifferentialsResidueTrace`. A morphism `φ : F ⟶ Ω_{X/k}` of sheaves of modules gives the
-linear form `tr ∘ H¹(φ)` on `H¹(X, F)`. This is the additive map
-`residueTraceDualityHom F : Hom(F, Ω_{X/k}) → H¹(X, F)^∨`, natural in `F` by
-`cohomologyFunctionalHom_comp`.
+Let $`X` be an integral Noetherian separated curve over an exact constant field $`k`, with discrete
+valuation rings at its codimension-one points, invertible relative differentials, and all the places
+of its function field, and let $`tr : H^1(X, \Omega_{X/k}) \to k` be the residue trace
+{name (full := TauCeti.AlgebraicGeometry.relativeDifferentialsResidueTrace)}`relativeDifferentialsResidueTrace`.
+A morphism $`\varphi : F \longrightarrow \Omega_{X/k}` of sheaves of modules gives the linear form
+$`tr \circ H^1(\varphi)` on $`H^1(X, F)`. This is the additive map
+{forward (full := TauCeti.AlgebraicGeometry.residueTraceDualityHom)}`residueTraceDualityHom`
+$`F : \operatorname{Hom}(F, \Omega_{X/k}) \to H^1(X, F)^\vee`, natural in $`F` by
+{name (full := TauCeti.AlgebraicGeometry.cohomologyFunctionalHom_comp)}`cohomologyFunctionalHom_comp`.
 
-For a line bundle `L` the map is bijective (`InvertibleSheaf.bijective_residueTraceDualityHom`):
-for every linear form `ℓ` on `H¹(X, L)` there is exactly one `φ : L ⟶ Ω_{X/k}` with
-`tr ∘ H¹(φ) = ℓ`. This is Serre duality for line bundles in its normalized form. The evaluated cup
-pairing gives the corresponding perfect pairing on `H⁰(X, Ω_{X/k} ⊗ L⁻¹) × H¹(X, L)` in
-`TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.CupProduct`.
+For a line bundle $`L` the map is bijective
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.bijective_residueTraceDualityHom)}`InvertibleSheaf.bijective_residueTraceDualityHom`):
+for every linear form $`\mathcal{l}` on $`H^1(X, L)` there is exactly one
+$`\varphi : L \longrightarrow \Omega_{X/k}` with $`tr \circ H^1(\varphi) = \mathcal{l}`. This is
+Serre duality for line bundles in its normalized form. The evaluated cup pairing gives the
+corresponding perfect pairing on $`H^0(X, \Omega_{X/k} \otimes L^{-1}) \times H^1(X, L)` in
+{module -checked}`TauCeti.AlgebraicGeometry.Modules.Differentials.SerreDuality.CupProduct`.
 
-Every line bundle on such a curve is the sheaf `𝒪_X(D)` of a Weil divisor, so it suffices to treat
-`𝒪_X(D)` (`bijective_residueTraceDualityHom_sheaf`). For a separating function `t`, the sheaf
-`Ω_{X/k}` is `𝒪_X(K)` for `K` the divisor of `dt`, a morphism `𝒪_X(D) ⟶ 𝒪_X(K)` is multiplication
-by a rational function `f` with `div f ≥ D - K`, and `tr ∘ H¹(φ)` sends the class of a repartition
-`a` to `ω(f a)`, where `ω` is the Weil differential of `dt`. Since `ω ≠ 0` this determines `f`,
-and every linear form on `H¹(X, 𝒪_X(D))` is of this shape by the duality `Ω(D) ≃ L(K - D)` of
-Weil differentials (`SchemeWeilDivisor.cohomologyOneDualEquivCohomologyZero`).
+Every line bundle on such a curve is the sheaf $`\mathcal{O}_X(D)` of a Weil divisor, so it suffices
+to treat $`\mathcal{O}_X(D)`
+({forward (full := TauCeti.AlgebraicGeometry.bijective_residueTraceDualityHom_sheaf)}`bijective_residueTraceDualityHom_sheaf`).
+For a separating function $`t`, the sheaf $`\Omega_{X/k}` is $`\mathcal{O}_X(K)` for $`K` the
+divisor of $`dt`, a morphism $`\mathcal{O}_X(D) \longrightarrow \mathcal{O}_X(K)` is multiplication
+by a rational function $`f` with $`\operatorname{div}(f) \ge D - K`, and $`tr \circ H^1(\varphi)`
+sends the class of a repartition $`a` to $`\omega(f a)`, where $`\omega` is the Weil differential of
+$`dt`. Since $`\omega \ne 0` this determines $`f`, and every linear form on
+$`H^1(X, \mathcal{O}_X(D))` is of this shape by the duality $`\Omega(D) \simeq L(K - D)` of Weil
+differentials
+({name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.cohomologyOneDualEquivCohomologyZero)}`SchemeWeilDivisor.cohomologyOneDualEquivCohomologyZero`).
 
 ## Main declarations
 
-* `residueTraceDualityHom` and `residueTraceDualityHomOfIsCurveOver`: the map `φ ↦ tr ∘ H¹(φ)`
-  and its specialization to a proper integral curve;
-* `bijective_residueTraceDualityHom_sheaf`: it is bijective for every divisor sheaf, and
-  `bijective_residueTraceDualityHom_iff_of_iso` transports bijectivity along isomorphisms;
-* `InvertibleSheaf.bijective_residueTraceDualityHom`: Serre duality for line bundles through the
-  trace.
+* {forward (full := TauCeti.AlgebraicGeometry.residueTraceDualityHom)}`residueTraceDualityHom` and
+  {forward (full := TauCeti.AlgebraicGeometry.residueTraceDualityHomOfIsCurveOver)}`residueTraceDualityHomOfIsCurveOver`:
+  the map $`\varphi \mapsto tr \circ H^1(\varphi)` and its specialization to a proper integral
+  curve;
+* {forward (full := TauCeti.AlgebraicGeometry.bijective_residueTraceDualityHom_sheaf)}`bijective_residueTraceDualityHom_sheaf`:
+  it is bijective for every divisor sheaf, and
+  {forward (full := TauCeti.AlgebraicGeometry.bijective_residueTraceDualityHom_iff_of_iso)}`bijective_residueTraceDualityHom_iff_of_iso`
+  transports bijectivity along isomorphisms;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.bijective_residueTraceDualityHom)}`InvertibleSheaf.bijective_residueTraceDualityHom`:
+  Serre duality for line bundles through the trace.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Ann. Sci. École Norm. Sup. (4) 1 (1968),
+* J. Tate, _Residues of differentials on curves_, Ann. Sci. École Norm. Sup. (4) 1 (1968),
   Section 4, Theorem 5 and its Corollary.
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, Section 5.
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 7.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, Section 5.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 7.
 * The Stacks Project, Tag 0BS2.
 -/
 
@@ -74,8 +89,9 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))
   (hdim : ∀ y : X, coheight y ≤ 1)
 
-/-- **The trace duality map** `Hom(F, Ω_{X/k}) → H¹(X, F)^∨`, sending `φ : F ⟶ Ω_{X/k}` to the
-linear form `tr ∘ H¹(φ)` on `H¹(X, F)`, where `tr` is the residue trace. -/
+/-- *The trace duality map* $`\operatorname{Hom}(F, \Omega_{X/k}) \to H^1(X, F)^\vee`, sending
+$`\varphi : F \longrightarrow \Omega_{X/k}` to the linear form $`tr \circ H^1(\varphi)` on
+$`H^1(X, F)`, where $`\operatorname{tr}` is the residue trace. -/
 abbrev residueTraceDualityHom (F : X.Modules) :
     (F ⟶ X.relativeDifferentials k) →+ Module.Dual k (Scheme.Modules.Cohomology F 1) :=
   cohomologyFunctionalHom (relativeDifferentialsResidueTrace hF hk hex hdim) F
@@ -88,9 +104,10 @@ variable {t : X.functionField} (ht : Transcendental k t)
     weilDifferentialOrder hF hk (weilDifferentialOfSeparating hF ht).property
       (coe_weilDifferentialOfSeparating_ne_zero hF ht) (X.toPlace (k := k) (y : X)))
 
-/-- A morphism `φ : 𝒪_X(D) ⟶ Ω_{X/k}` which, read through `Ω_{X/k} ≅ 𝒪_X(K)`, is multiplication by
-`g` sends the class of a repartition `a` to `ω(g a)` under `tr ∘ H¹(φ)`, where `ω` is the Weil
-differential of `dt`. -/
+/-- A morphism $`\varphi : \mathcal{O}_X(D) \longrightarrow \Omega_{X/k}` which, read through
+$`\Omega_{X/k} \cong \mathcal{O}_X(K)`, is multiplication by {lean}`g` sends the class of a
+repartition {lean}`a` to $`\omega(g a)` under $`tr \circ H^1(\varphi)`, where $`\omega` is the Weil
+differential of $`dt`. -/
 private lemma residueTraceDualityHom_sheaf_apply {D : SchemeWeilDivisor X}
     (φ : SchemeWeilDivisor.sheaf D ⟶ X.relativeDifferentials k) (g : X.functionField)
     (hφ : φ ≫ (relativeDifferentialsIsoDivisorSheaf ht hF hk hdim K hK).hom ≫
@@ -118,7 +135,8 @@ private lemma residueTraceDualityHom_sheaf_apply {D : SchemeWeilDivisor X}
     (cohomologyMap_repartitionToRelativeDifferentialsCohomologyOne ht hF hk hex hdim K hK _).symm
 
 include ht hK in
-/-- Serre duality through the trace for `𝒪_X(D)`, computed with a separating function `t`. -/
+/-- Serre duality through the trace for $`\mathcal{O}_X(D)`, computed with a separating function
+{lean}`t`. -/
 private lemma bijective_residueTraceDualityHom_sheaf_of_separating
     (D : SchemeWeilDivisor X) :
     Function.Bijective (residueTraceDualityHom hF hk hex hdim (SchemeWeilDivisor.sheaf D)) := by
@@ -156,8 +174,9 @@ private lemma bijective_residueTraceDualityHom_sheaf_of_separating
 
 end Separating
 
-/-- **Serre duality through the trace for divisor sheaves.** For every Weil divisor `D`, the map
-`φ ↦ tr ∘ H¹(φ)` from morphisms `𝒪_X(D) ⟶ Ω_{X/k}` to linear forms on `H¹(X, 𝒪_X(D))` is
+/-- *Serre duality through the trace for divisor sheaves.* For every Weil divisor {lean}`D`, the map
+$`\varphi \mapsto tr \circ H^1(\varphi)` from morphisms
+$`\mathcal{O}_X(D) \longrightarrow \Omega_{X/k}` to linear forms on $`H^1(X, \mathcal{O}_X(D))` is
 bijective. -/
 theorem bijective_residueTraceDualityHom_sheaf (D : SchemeWeilDivisor X) :
     Function.Bijective (residueTraceDualityHom hF hk hex hdim (SchemeWeilDivisor.sheaf D)) := by
@@ -166,9 +185,9 @@ theorem bijective_residueTraceDualityHom_sheaf (D : SchemeWeilDivisor X) :
     (canonicalDivisorOfSeparating ht hF hk hdim hex)
     (coeff_canonicalDivisorOfSeparating ht hF hk hdim hex) D
 
-/-- The trace duality map is bijective for `F` exactly when it is bijective for a sheaf `G`
-isomorphic to `F`: along `e : F ≅ G` the two maps differ by the bijections `(e.inv ≫ ·)` and the
-dual of `H¹(e)`. -/
+/-- The trace duality map is bijective for {lean}`F` exactly when it is bijective for a sheaf
+{lean}`G` isomorphic to {lean}`F`: along $`e : F \cong G` the two maps differ by the bijections
+{lean}`(e.inv ≫ ·)` and the dual of $`H^1(e)`. -/
 theorem bijective_residueTraceDualityHom_iff_of_iso {F G : X.Modules} (e : F ≅ G) :
     Function.Bijective (residueTraceDualityHom hF hk hex hdim F) ↔
       Function.Bijective (residueTraceDualityHom hF hk hex hdim G) := by
@@ -183,9 +202,10 @@ theorem bijective_residueTraceDualityHom_iff_of_iso {F G : X.Modules} (e : F ≅
   rw [h, Function.Bijective.of_comp_iff' (LinearEquiv.dualMap _).bijective,
     Function.Bijective.of_comp_iff _ e.homFromEquiv.bijective]
 
-/-- **Serre duality for line bundles, through the trace.** For every line bundle `L`, the map
-`φ ↦ tr ∘ H¹(φ)` from `Hom(L, Ω_{X/k})` to `H¹(X, L)^∨` is bijective: every linear form on
-`H¹(X, L)` is `tr ∘ H¹(φ)` for exactly one `φ : L ⟶ Ω_{X/k}`. -/
+/-- *Serre duality for line bundles, through the trace.* For every line bundle {lean}`L`, the map
+$`\varphi \mapsto tr \circ H^1(\varphi)` from $`\operatorname{Hom}(L, \Omega_{X/k})` to
+$`H^1(X, L)^\vee` is bijective: every linear form on $`H^1(X, L)` is $`tr \circ H^1(\varphi)` for
+exactly one $`\varphi : L \longrightarrow \Omega_{X/k}`. -/
 theorem InvertibleSheaf.bijective_residueTraceDualityHom (L : InvertibleSheaf X) :
     Function.Bijective (residueTraceDualityHom hF hk hex hdim L.obj) := by
   obtain ⟨D, ⟨e⟩⟩ := SchemeWeilDivisor.exists_nonempty_iso_sheaf hdim L

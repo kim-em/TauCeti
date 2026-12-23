@@ -10,36 +10,44 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Graph
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Pullback
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Relative
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Abel map from divisors to the relative Picard presheaf
 
-Let `f : X ⟶ S` be a morphism of schemes. A relative effective Cartier divisor `D` on the base
-change `X_T = T ×_S X` has an invertible ideal sheaf `𝒪(-D)`, and its dual is the line bundle
-`𝒪(D)`. Sending `D` to the class of `𝒪(D)` in `Pic(X_T) / Pic(T)` is natural in the scheme `T`
-over `S`: pulling back `D` along `X_{T'} ⟶ X_T` gives a relative effective Cartier divisor whose
-ideal sheaf is the pullback of `𝒪(-D)`
-(`Scheme.IdealSheafData.IsEffectiveCartier.pullback_mk_toInvertibleSheaf`). This gives the
-**Abel map** `D ↦ 𝒪(D)` from the functor `Div_{X/S}` of relative effective Cartier divisors to the
-relative Picard presheaf `T ↦ Pic(X_T) / Pic(T)`, as a natural transformation
-`TauCeti.AlgebraicGeometry.abelMap`. The empty divisor goes to the identity
-(`TauCeti.AlgebraicGeometry.abelMap_app_top`).
+Let $`f : X \longrightarrow S` be a morphism of schemes. A relative effective Cartier divisor $`D`
+on the base change `X_T = T ×_S X` has an invertible ideal sheaf $`\mathcal{O}(-D)`, and its dual is
+the line bundle $`\mathcal{O}(D)`. Sending $`D` to the class of $`\mathcal{O}(D)` in
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` is natural in the scheme $`T` over $`S`: pulling
+back $`D` along $`X_{T'} \longrightarrow X_T` gives a relative effective Cartier divisor whose ideal
+sheaf is the pullback of $`\mathcal{O}(-D)`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.pullback_mk_toInvertibleSheaf)}`Scheme.IdealSheafData.IsEffectiveCartier.pullback_mk_toInvertibleSheaf`).
+This gives the *Abel map* $`D \mapsto \mathcal{O}(D)` from the functor $`\operatorname{Div}_{X/S}`
+of relative effective Cartier divisors to the relative Picard presheaf
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, as a natural transformation
+{forward}`TauCeti.AlgebraicGeometry.abelMap`. The empty divisor goes to the identity
+({forward}`TauCeti.AlgebraicGeometry.abelMap_app_top`).
 
-For a smooth proper curve `X` over a field, restricting to divisors of degree `d` gives the Abel
-maps `Symᵈ X ⟶ Pic^d`, and in degree one the degree-one Abel map `X ⟶ Pic¹`. A base point `x₀`
-then gives the Abel–Jacobi map `x ↦ 𝒪(x - x₀)` into `Pic⁰`, by translating by `𝒪(-x₀)`.
-Separately, when `f` has a section, the target of the Abel map is also the rigidified Picard
-functor (`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorIso`). Neither the degree nor the
-representability of these functors is treated here.
+For a smooth proper curve $`X` over a field, restricting to divisors of degree $`d` gives the Abel
+maps $`\operatorname{Sym}^d X \longrightarrow \operatorname{Pic}^d`, and in degree one the
+degree-one Abel map $`X \longrightarrow \operatorname{Pic}^1`. A base point $`x_0` then gives the
+Abel–Jacobi map $`x \mapsto \mathcal{O}(x - x_0)` into $`\operatorname{Pic}^0`, by translating by
+$`\mathcal{O}(-x_0)`. Separately, when $`f` has a section, the target of the Abel map is also the
+rigidified Picard functor ({name}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorIso`). Neither
+the degree nor the representability of these functors is treated here.
 
-The functor `Div_{X/S}` takes values in `Type u`, while line-bundle classes live in `Type (u + 1)`,
-so the source of the Abel map is `Div_{X/S}` composed with `uliftFunctor`.
+The functor $`\operatorname{Div}_{X/S}` takes values in {forward_lean}`Type u`, while line-bundle
+classes live in {forward_lean}`Type (u + 1)`, so the source of the Abel map is
+$`\operatorname{Div}_{X/S}` composed with `uliftFunctor`.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
-  Explained*, Section 9.3 (the Abel map `Div_{X/S} ⟶ Pic_{X/S}`).
-* The Stacks Project, *Picard Schemes of Curves* (Tag 0B95).
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+  Explained*, Section 9.3 (the Abel map
+  $`\operatorname{Div}_{X/S} \longrightarrow \operatorname{Pic}_{X/S}`).
+* The Stacks Project, _Picard Schemes of Curves_ (Tag 0B95).
 -/
 
 public section
@@ -58,14 +66,16 @@ noncomputable section
 
 variable {S X : Scheme.{u}} (f : X ⟶ S)
 
-/-- The class of `𝒪(D)` in `Pic(X_T) / Pic(T)`, the inverse of the class of the ideal sheaf. -/
+/-- The class of $`\mathcal{O}(D)` in $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, the
+inverse of the class of the ideal sheaf. -/
 private def abelClass {T : (Over S)ᵒᵖ}
     (D : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T) :
     (relativePicardPresheaf f).obj T :=
   QuotientGroup.mk (LineBundleClass.mk ((mem_relativeEffectiveCartierSubfunctor_obj_iff f).mp
     D.property).isEffectiveCartier.toInvertibleSheaf)⁻¹
 
-/-- Pulling back a divisor along a morphism of base changes pulls back the class of `𝒪(D)`. -/
+/-- Pulling back a divisor along a morphism of base changes pulls back the class of
+$`\mathcal{O}(D)`. -/
 private lemma relativePicardPresheaf_map_abelClass {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T')
     (D : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T) :
     (relativePicardPresheaf f).map φ (abelClass f D) =
@@ -76,10 +86,11 @@ private lemma relativePicardPresheaf_map_abelClass {T T' : (Over S)ᵒᵖ} (φ :
   rw [abelClass, abelClass, relativePicardPresheaf_map_mk, LineBundleClass.pullback_inv,
     Scheme.IdealSheafData.IsEffectiveCartier.pullback_mk_toInvertibleSheaf hD hD']
 
-/-- **The Abel map** `D ↦ 𝒪(D)` of a morphism of schemes `f : X ⟶ S`: the natural transformation
-from the functor of relative effective Cartier divisors on the base changes `X_T = T ×_S X` to the
-relative Picard presheaf `T ↦ Pic(X_T) / Pic(T)`, sending a divisor `D` to the class of the line
-bundle `𝒪(D)`, the dual of its ideal sheaf (`abelMap_app_apply`). -/
+/-- *The Abel map* $`D \mapsto \mathcal{O}(D)` of a morphism of schemes $`f : X \longrightarrow S`:
+the natural transformation from the functor of relative effective Cartier divisors on the base
+changes `X_T = T ×_S X` to the relative Picard presheaf
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, sending a divisor $`D` to the class of
+the line bundle $`\mathcal{O}(D)`, the dual of its ideal sheaf ({forward}`abelMap_app_apply`). -/
 def abelMap : (relativeEffectiveCartierSubfunctor f).toFunctor ⋙ uliftFunctor.{u + 1} ⟶
     relativePicardPresheaf f ⋙ forget CommGrpCat where
   app T := TypeCat.ofHom fun D ↦ abelClass f D.down
@@ -89,9 +100,9 @@ def abelMap : (relativeEffectiveCartierSubfunctor f).toFunctor ⋙ uliftFunctor.
 
 -- The source and target of `(abelMap f).app T` are spelled out in their simp-normal form (without
 -- `Functor.comp_obj`), so that the left-hand side passes the `simpNF` linter.
-/-- The Abel map sends a relative effective Cartier divisor `D` on `X_T` to the image in
-`Pic(X_T) / Pic(T)` of the inverse of the class of its ideal sheaf, that is, of the class of
-`𝒪(D)`. -/
+/-- The Abel map sends a relative effective Cartier divisor {lean}`D` on $`X_T` to the image in
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` of the inverse of the class of its ideal sheaf,
+that is, of the class of $`\mathcal{O}(D)`. -/
 @[simp]
 lemma abelMap_app_apply {T : (Over S)ᵒᵖ}
     (D : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T) :
@@ -145,7 +156,8 @@ lemma abelMap_app_graphDivisor [IsSeparated f] [SmoothOfRelativeDimension 1 f]
   rw [abelMap_app_apply, graphDivisorIdealClass_def,
     LineBundleClass.mk_toInvertibleSheaf_congr _ _ (graphDivisor_app_apply_val x)]
 
-/-- The Abel map sends the empty divisor to the identity: `𝒪(∅) = 𝒪`. -/
+/-- The Abel map sends the empty divisor to the identity: $`\mathcal{O}(\emptyset) = \mathcal{O}`.
+-/
 lemma abelMap_app_top (T : (Over S)ᵒᵖ) :
     (abelMap f).app T (ULift.up ⟨(⊤ : (pullback T.unop.hom f).IdealSheafData),
       top_mem_relativeEffectiveCartierSubfunctor_obj f T⟩) =

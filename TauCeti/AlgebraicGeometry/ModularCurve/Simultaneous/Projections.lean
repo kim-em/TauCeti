@@ -8,20 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.ModularCurve.Simultaneous.Basic
 import TauCeti.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Forgetful projections between simultaneous moduli schemes
 
-If a moduli problem `𝒬` is relatively representable and `𝒫` and `(𝒬, 𝒫)` are represented by
-elliptic families, the map forgetting the `𝒬`-structure is, up to isomorphism, the representing
-morphism of `𝒬` over the universal `𝒫`-family. Thus every isomorphism-invariant property of that
-representing morphism holds for the forgetful map. In particular, a finite étale rigidifying
-problem gives finite étale projections from the scheme of two rigidifications to the scheme of
-one rigidification. This conclusion does not require rigidity of `𝒫`; rigidity is used separately
-to make the pair of projections a monomorphism.
+If a moduli problem $`\mathcal{Q}` is relatively representable and $`\mathcal{P}` and
+$`(\mathcal{Q}, \mathcal{P})` are represented by elliptic families, the map forgetting the
+$`\mathcal{Q}`-structure is, up to isomorphism, the representing morphism of $`\mathcal{Q}` over the
+universal $`\mathcal{P}`-family. Thus every isomorphism-invariant property of that representing
+morphism holds for the forgetful map. In particular, a finite étale rigidifying problem gives finite
+étale projections from the scheme of two rigidifications to the scheme of one rigidification. This
+conclusion does not require rigidity of $`\mathcal{P}`; rigidity is used separately to make the pair
+of projections a monomorphism.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Chapter 4,
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Chapter 4,
   proof of Theorem 4.7.0.
 -/
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport of module morphisms along pullback comparisons
 

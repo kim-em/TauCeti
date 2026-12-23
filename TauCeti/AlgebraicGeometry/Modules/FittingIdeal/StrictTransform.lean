@@ -12,52 +12,63 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 import TauCeti.AlgebraicGeometry.VectorBundle.Stalk
 import TauCeti.RingTheory.FittingIdeal.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict transform along the blowup of a Fitting ideal
 
-Let `M` be a quasi-coherent module of finite type on a scheme `X` that is finite locally free of
-rank at least `r` on a scheme-theoretically dense open `U`. Let `b : X' ⟶ X` be the blowup of the
-`r`-th Fitting ideal `Fitt_r(M)`. Then the strict transform of `M`, the quotient of `b^* M` by its
-sections vanishing off the exceptional divisor, is finite locally free of rank `r`.
+Let $`M` be a quasi-coherent module of finite type on a scheme $`X` that is finite locally free of
+rank at least $`r` on a scheme-theoretically dense open $`U`. Let $`b : X' \longrightarrow X` be the
+blowup of the $`r`-th Fitting ideal $`\operatorname{Fitt}_r(M)`. Then the strict transform of $`M`,
+the quotient of $`b^* M` by its sections vanishing off the exceptional divisor, is finite locally
+free of rank $`r`.
 
-This follows from a statement on a single scheme. Let `N` be a quasi-coherent module of finite type
-on `Y` such that `Fitt_r(N)` is an effective Cartier divisor and `Fitt_k(N) = 0` for `k < r`. Then
-the quotient of `N` by its sections vanishing off this divisor is finite locally free of rank `r`.
-On an affine open on which a nonzerodivisor `a` generates `Fitt_r(N)`, the sections vanishing off
-the divisor are killed by a power of `a`. They are in fact killed by `a`, and the sections of `N`
-modulo those killed by `a` form a projective module of rank `r`.
+This follows from a statement on a single scheme. Let $`N` be a quasi-coherent module of finite type
+on $`Y` such that $`\operatorname{Fitt}_r(N)` is an effective Cartier divisor and
+$`\operatorname{Fitt}_k(N) = 0` for $`k < r`. Then the quotient of $`N` by its sections vanishing
+off this divisor is finite locally free of rank $`r`. On an affine open on which a nonzerodivisor
+$`a` generates $`\operatorname{Fitt}_r(N)`, the sections vanishing off the divisor are killed by a
+power of $`a`. They are in fact killed by $`a`, and the sections of $`N` modulo those killed by $`a`
+form a projective module of rank $`r`.
 
-If `M` has rank exactly `r` on `U`, the centre of the blowup misses `U`
-(`comap_fittingIdeal_eq_top_iff`), and `b^* M` agrees with its strict transform over `U`
-(`isIso_pullback_map_supportedQuotientπ`). If `M` is moreover finitely presented, `Fitt_r(M)` is of
-finite type (`fittingIdeal_ideal_fg`), so `b` is a `U`-admissible blowup.
+If $`M` has rank exactly $`r` on $`U`, the centre of the blowup misses $`U`
+({forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`comap_fittingIdeal_eq_top_iff`), and
+$`b^* M` agrees with its strict transform over $`U`
+({name (full := AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_supportedQuotientπ)}`isIso_pullback_map_supportedQuotientπ`).
+If $`M` is moreover finitely presented, $`\operatorname{Fitt}_r(M)` is of finite type
+({name (full := AlgebraicGeometry.Scheme.Modules.fittingIdeal_ideal_fg)}`fittingIdeal_ideal_fg`), so
+$`b` is a $`U`-admissible blowup.
 
-The index may vary. Let `ρ` be a locally constant function on `X` such that `M` has rank at least
-`ρ` on `U`, and let `b : X' ⟶ X` be the blowup of the ideal sheaf that is `Fitt_r(M)` on `ρ⁻¹(r)`
-(`AlgebraicGeometry.Scheme.IdealSheafData.piecewise`). Then the strict transform of `M` is finite
-locally free of rank `ρ ∘ b`.
+The index may vary. Let $`\rho` be a locally constant function on $`X` such that $`M` has rank at
+least $`\rho` on $`U`, and let $`b : X' \longrightarrow X` be the blowup of the ideal sheaf that is
+$`\operatorname{Fitt}_r(M)` on $`\rho^{-1}(r)`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.piecewise`). Then the strict transform of $`M` is
+finite locally free of rank $`\rho \circ b`.
 
 ## Main results
 
-All names are in the namespace `AlgebraicGeometry.Scheme.Modules`.
+All names are in the namespace {name}`AlgebraicGeometry.Scheme.Modules`.
 
-* `ker_appₗ_supportedQuotientπ_eq_torsionBySet_fittingIdeal`: the sections of `N` that die in the
-  quotient, over a quasi-compact open `W` such that a nonzerodivisor generates `Fitt_r(Γ(N, W))`.
-* `exists_isFiniteLocallyFree_supportedQuotient_fittingIdeal`,
-  `exists_isFiniteLocallyFree_supportedQuotient_piecewise_fittingIdeal`: the statement on a single
-  scheme, for one index `r` and for a locally constant function `ρ`.
-* `exists_isFiniteLocallyFree_supportedQuotient_pullback_fittingIdeal`,
-  `exists_isFiniteLocallyFree_supportedQuotient_pullback_piecewise_fittingIdeal`: the same for the
-  pullback of `M` along any morphism along which the ideal sheaf becomes an effective Cartier
-  divisor and the lower Fitting ideals become zero.
-* `exists_isFiniteLocallyFree_supportedQuotient_blowup_fittingIdeal`: the strict transform of `M`
-  along the blowup of `Fitt_r(M)` is finite locally free of rank `r`.
-* `exists_isFiniteLocallyFree_supportedQuotient_blowup_piecewise_fittingIdeal`: the strict transform
-  of `M` along the blowup of the ideal sheaf given by `Fitt_r(M)` on `ρ⁻¹(r)` is finite locally free
-  of rank `ρ ∘ b`.
-* `exists_isFiniteLocallyFree_strictTransformModule_blowup_fittingIdeal`: the same for the strict
-  transform `AlgebraicGeometry.Scheme.Hom.strictTransformModule`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.ker_appₗ_supportedQuotientπ_eq_torsionBySet_fittingIdeal)}`ker_appₗ_supportedQuotientπ_eq_torsionBySet_fittingIdeal`:
+  the sections of $`N` that die in the quotient, over a quasi-compact open $`W` such that a
+  nonzerodivisor generates $`\operatorname{Fitt}_r(\Gamma(N, W))`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_supportedQuotient_fittingIdeal)}`exists_isFiniteLocallyFree_supportedQuotient_fittingIdeal`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_supportedQuotient_piecewise_fittingIdeal)}`exists_isFiniteLocallyFree_supportedQuotient_piecewise_fittingIdeal`:
+  the statement on a single scheme, for one index $`r` and for a locally constant function $`\rho`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_supportedQuotient_pullback_fittingIdeal)}`exists_isFiniteLocallyFree_supportedQuotient_pullback_fittingIdeal`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_supportedQuotient_pullback_piecewise_fittingIdeal)}`exists_isFiniteLocallyFree_supportedQuotient_pullback_piecewise_fittingIdeal`:
+  the same for the pullback of $`M` along any morphism along which the ideal sheaf becomes an
+  effective Cartier divisor and the lower Fitting ideals become zero.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_supportedQuotient_blowup_fittingIdeal)}`exists_isFiniteLocallyFree_supportedQuotient_blowup_fittingIdeal`:
+  the strict transform of $`M` along the blowup of $`\operatorname{Fitt}_r(M)` is finite locally
+  free of rank $`r`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_supportedQuotient_blowup_piecewise_fittingIdeal)}`exists_isFiniteLocallyFree_supportedQuotient_blowup_piecewise_fittingIdeal`:
+  the strict transform of $`M` along the blowup of the ideal sheaf given by
+  $`\operatorname{Fitt}_r(M)` on $`\rho^{-1}(r)` is finite locally free of rank $`\rho \circ b`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_strictTransformModule_blowup_fittingIdeal)}`exists_isFiniteLocallyFree_strictTransformModule_blowup_fittingIdeal`:
+  the same for the strict transform {name}`AlgebraicGeometry.Scheme.Hom.strictTransformModule`.
 
 ## References
 
@@ -81,10 +92,12 @@ section Quotient
 
 variable {Y : Scheme.{u}} (N : Y.Modules) [N.IsQuasicoherent]
 
-/-- Let `N` be a quasi-coherent module on `Y`, `j : V ⟶ Y` an open immersion and `W` a quasi-compact
-open of `Y` with `W ∩ V = D(a)` for a nonzerodivisor `a`. If `Fitt_r(Γ(N, W))` is generated by `a`
-and `Fitt_k(Γ(N, W)) = 0` for `k < r`, the sections of `N` over `W` that die in the quotient by the
-sections vanishing on `V` are those killed by `Fitt_r(Γ(N, W))`. -/
+/-- Let {lean}`N` be a quasi-coherent module on {lean}`Y`, $`j : V \longrightarrow Y` an open
+immersion and {lean}`W` a quasi-compact open of {lean}`Y` with $`W \cap V = D(a)` for a
+nonzerodivisor {lean}`a`. If $`\operatorname{Fitt}_r(\Gamma(N, W))` is generated by {lean}`a` and
+$`\operatorname{Fitt}_k(\Gamma(N, W)) = 0` for $`k < r`, the sections of {lean}`N` over {lean}`W`
+that die in the quotient by the sections vanishing on {lean}`V` are those killed by
+$`\operatorname{Fitt}_r(\Gamma(N, W))`. -/
 theorem ker_appₗ_supportedQuotientπ_eq_torsionBySet_fittingIdeal {V : Scheme.{u}} (j : V ⟶ Y)
     [IsOpenImmersion j] {W : Y.Opens} (hW : IsCompact (W : Set Y)) [Module.Finite Γ(Y, W) Γ(N, W)]
     {a : Γ(Y, W)} (ha : a ∈ nonZeroDivisors Γ(Y, W)) (hj : W ⊓ j.opensRange = Y.basicOpen a) {r : ℕ}
@@ -99,10 +112,11 @@ theorem ker_appₗ_supportedQuotientπ_eq_torsionBySet_fittingIdeal {V : Scheme.
 
 variable (hN : ∀ U : Y.affineOpens, Module.Finite Γ(Y, U) Γ(N, U))
 
-/-- Let `N` be a quasi-coherent module of finite type on `Y` and `ρ` a locally constant function
-with values in `ℕ`. Suppose that the ideal sheaf given by `Fitt_r(N)` on `ρ⁻¹(r)` is an effective
-Cartier divisor, and that `Fitt_k(N) = 0` on `ρ⁻¹(r)` for `k < r`. Then the quotient of `N` by its
-sections vanishing off this divisor is finite locally free of rank `ρ`. -/
+/-- Let {lean}`N` be a quasi-coherent module of finite type on {lean}`Y` and {lean}`ρ` a locally
+constant function with values in $`\mathbb{N}`. Suppose that the ideal sheaf given by
+$`\operatorname{Fitt}_r(N)` on $`\rho^{-1}(r)` is an effective Cartier divisor, and that
+$`\operatorname{Fitt}_k(N) = 0` on $`\rho^{-1}(r)` for $`k < r`. Then the quotient of {lean}`N` by
+its sections vanishing off this divisor is finite locally free of rank {lean}`ρ`. -/
 theorem exists_isFiniteLocallyFree_supportedQuotient_piecewise_fittingIdeal
     (ρ : LocallyConstant Y ℕ)
     (hr : (IdealSheafData.piecewise ρ (N.fittingIdeal hN)).IsEffectiveCartier)
@@ -151,9 +165,10 @@ theorem exists_isFiniteLocallyFree_supportedQuotient_piecewise_fittingIdeal
   exact ⟨h, fun y ↦ (FiniteLocallyFreeSheaf.rankAtStalk_sections_primeIdealOf ⟨_, h⟩
     (W y).property ⟨y, hW y⟩).symm.trans (hrank y _)⟩
 
-/-- Let `N` be a quasi-coherent module of finite type on `Y` such that `Fitt_r(N)` is an effective
-Cartier divisor and `Fitt_k(N) = 0` for `k < r`. Then the quotient of `N` by its sections vanishing
-off this divisor is finite locally free of rank `r`. -/
+/-- Let {lean}`N` be a quasi-coherent module of finite type on {lean}`Y` such that
+$`\operatorname{Fitt}_r(N)` is an effective Cartier divisor and $`\operatorname{Fitt}_k(N) = 0` for
+$`k < r`. Then the quotient of {lean}`N` by its sections vanishing off this divisor is finite
+locally free of rank {lean}`r`. -/
 theorem exists_isFiniteLocallyFree_supportedQuotient_fittingIdeal {r : ℕ}
     (hr : (N.fittingIdeal hN r).IsEffectiveCartier) (hlt : ∀ k < r, N.fittingIdeal hN k = ⊥) :
     ∃ h : isFiniteLocallyFree Y
@@ -175,10 +190,10 @@ section Blowup
 variable {X X' V : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent]
   (hM : ∀ U : X.affineOpens, Module.Finite Γ(X, U) Γ(M, U)) {r : ℕ}
 
-/-- Let `M` be a quasi-coherent module of finite type on `X` and `b : X' ⟶ X` a morphism along which
-`Fitt_r(M)` pulls back to an effective Cartier divisor and `Fitt_k(M)` to zero for `k < r`. Then the
-quotient of `b^* M` by its sections vanishing off this divisor is finite locally free of
-rank `r`. -/
+/-- Let {lean}`M` be a quasi-coherent module of finite type on {lean}`X` and
+$`b : X' \longrightarrow X` a morphism along which $`\operatorname{Fitt}_r(M)` pulls back to an
+effective Cartier divisor and $`\operatorname{Fitt}_k(M)` to zero for $`k < r`. Then the quotient of
+$`b^* M` by its sections vanishing off this divisor is finite locally free of rank {lean}`r`. -/
 theorem exists_isFiniteLocallyFree_supportedQuotient_pullback_fittingIdeal (b : X' ⟶ X)
     (hr : ((M.fittingIdeal hM r).comap b).IsEffectiveCartier)
     (hlt : ∀ k < r, (M.fittingIdeal hM k).comap b = ⊥) :
@@ -191,12 +206,13 @@ theorem exists_isFiniteLocallyFree_supportedQuotient_pullback_fittingIdeal (b : 
   exact exists_isFiniteLocallyFree_supportedQuotient_fittingIdeal _ _ hr fun k hk ↦ by
     rw [fittingIdeal_pullback, hlt k hk]
 
-/-- **The strict transform along the blowup of a Fitting ideal is locally free.** Let `M` be a
-quasi-coherent module of finite type on `X` and `j : V ⟶ X` a scheme-theoretically dominant
-morphism, for instance the inclusion of a scheme-theoretically dense open, along which `M` pulls
-back to a finite locally free sheaf of rank at least `r`. Let `b : X' ⟶ X` be the blowup of
-`Fitt_r(M)`. Then the strict transform of `M`, the quotient of `b^* M` by its sections vanishing off
-the exceptional divisor, is finite locally free of rank `r`. -/
+/-- *The strict transform along the blowup of a Fitting ideal is locally free.* Let {lean}`M` be a
+quasi-coherent module of finite type on {lean}`X` and $`j : V \longrightarrow X` a
+scheme-theoretically dominant morphism, for instance the inclusion of a scheme-theoretically dense
+open, along which {lean}`M` pulls back to a finite locally free sheaf of rank at least {lean}`r`.
+Let $`b : X' \longrightarrow X` be the blowup of $`\operatorname{Fitt}_r(M)`. Then the strict
+transform of {lean}`M`, the quotient of $`b^* M` by its sections vanishing off the exceptional
+divisor, is finite locally free of rank {lean}`r`. -/
 @[stacks 0ESN "(2)"]
 theorem exists_isFiniteLocallyFree_supportedQuotient_blowup_fittingIdeal (j : V ⟶ X)
     [IsSchemeTheoreticallyDominant j] (h : isFiniteLocallyFree V ((pullback j).obj M))
@@ -211,12 +227,13 @@ theorem exists_isFiniteLocallyFree_supportedQuotient_blowup_fittingIdeal (j : V 
   rw [(M.fittingIdeal_eq_bot_iff_of_isSchemeTheoreticallyDominant hM j h).2 fun v ↦
     hk.trans_le (hr v), IdealSheafData.comap_bot]
 
-/-- **The strict transform along the blowup of a Fitting ideal is locally free**, stated for
-`AlgebraicGeometry.Scheme.Hom.strictTransformModule`. If `M` pulls back along a scheme-theoretically
-dominant morphism to a finite locally free sheaf of rank at least `r`, the strict transform of `M`
-along the blowup `X' ⟶ X` of `Fitt_r(M)` is finite locally free of rank `r`. It is a module on the
-fibre product `X ×_X X'`, a copy of `X'`; the statement on `X'` itself is
-`exists_isFiniteLocallyFree_supportedQuotient_blowup_fittingIdeal`. -/
+/-- *The strict transform along the blowup of a Fitting ideal is locally free*, stated for
+{name}`AlgebraicGeometry.Scheme.Hom.strictTransformModule`. If {lean}`M` pulls back along a
+scheme-theoretically dominant morphism to a finite locally free sheaf of rank at least {lean}`r`,
+the strict transform of {lean}`M` along the blowup $`X' \longrightarrow X` of
+$`\operatorname{Fitt}_r(M)` is finite locally free of rank {lean}`r`. It is a module on the fibre
+product $`X \times_X X'`, a copy of $`X'`; the statement on $`X'` itself is
+{name}`exists_isFiniteLocallyFree_supportedQuotient_blowup_fittingIdeal`. -/
 theorem exists_isFiniteLocallyFree_strictTransformModule_blowup_fittingIdeal (j : V ⟶ X)
     [IsSchemeTheoreticallyDominant j] (h : isFiniteLocallyFree V ((pullback j).obj M))
     (hr : ∀ v, r ≤ FiniteLocallyFreeSheaf.rank ⟨_, h⟩ v) :
@@ -232,11 +249,12 @@ theorem exists_isFiniteLocallyFree_strictTransformModule_blowup_fittingIdeal (j 
   · rw [(M.fittingIdeal_eq_bot_iff_of_isSchemeTheoreticallyDominant hM j h).2 fun v ↦
       hk.trans_le (hr v), IdealSheafData.comap_bot]
 
-/-- Let `M` be a quasi-coherent module of finite type on `X`, `ρ` a locally constant function on `X`
-with values in `ℕ`, and `I` the ideal sheaf given by `Fitt_r(M)` on `ρ⁻¹(r)`. Let `b : X' ⟶ X` be a
-morphism along which `I` pulls back to an effective Cartier divisor, and suppose that `Fitt_k(M)`
-pulls back to zero over `ρ⁻¹(r)` for `k < r`. Then the quotient of `b^* M` by its sections vanishing
-off this divisor is finite locally free of rank `ρ ∘ b`. -/
+/-- Let {lean}`M` be a quasi-coherent module of finite type on {lean}`X`, {lean}`ρ` a locally
+constant function on {lean}`X` with values in $`\mathbb{N}`, and $`I` the ideal sheaf given by
+$`\operatorname{Fitt}_r(M)` on $`\rho^{-1}(r)`. Let $`b : X' \longrightarrow X` be a morphism along
+which $`I` pulls back to an effective Cartier divisor, and suppose that $`\operatorname{Fitt}_k(M)`
+pulls back to zero over $`\rho^{-1}(r)` for $`k < r`. Then the quotient of $`b^* M` by its sections
+vanishing off this divisor is finite locally free of rank $`\rho \circ b`. -/
 theorem exists_isFiniteLocallyFree_supportedQuotient_pullback_piecewise_fittingIdeal (b : X' ⟶ X)
     (ρ : LocallyConstant X ℕ)
     (hr : ((IdealSheafData.piecewise ρ (M.fittingIdeal hM)).comap b).IsEffectiveCartier)
@@ -257,13 +275,15 @@ theorem exists_isFiniteLocallyFree_supportedQuotient_pullback_piecewise_fittingI
   exact exists_isFiniteLocallyFree_supportedQuotient_piecewise_fittingIdeal _ hfin _ (hI ▸ hr)
     fun r k hk ↦ by rw [fittingIdeal_pullback, hlt r k hk]
 
-/-- **The strict transform along the blowup of a Fitting ideal of varying index is locally free.**
-Let `M` be a quasi-coherent module of finite type on `X` and `j : V ⟶ X` a scheme-theoretically
-dominant morphism along which `M` pulls back to a finite locally free sheaf. Let `ρ` be a locally
-constant function on `X` such that this sheaf has rank at least `ρ`. Let `b : X' ⟶ X` be the blowup
-of the ideal sheaf given by `Fitt_r(M)` on `ρ⁻¹(r)`. Then the strict transform of `M`, the quotient
-of `b^* M` by its sections vanishing off the exceptional divisor, is finite locally free of rank
-`ρ ∘ b`. -/
+/-- *The strict transform along the blowup of a Fitting ideal of varying index is locally free.* Let
+{lean}`M` be a quasi-coherent module of finite type on {lean}`X` and $`j : V \longrightarrow X` a
+scheme-theoretically dominant morphism along which {lean}`M` pulls back to a finite locally free
+sheaf. Let {lean}`ρ` be a locally constant function on {lean}`X` such that this sheaf has rank at
+least {lean}`ρ`. Let $`b : X' \longrightarrow X` be the blowup of the ideal sheaf given by
+$`\operatorname{Fitt}_r(M)` on $`\rho^{-1}(r)`. Then the strict transform of {lean}`M`, the quotient
+of $`b^* M` by its sections vanishing off the exceptional divisor, is finite locally free of rank
+$`\rho \circ b`.
+-/
 theorem exists_isFiniteLocallyFree_supportedQuotient_blowup_piecewise_fittingIdeal
     (ρ : LocallyConstant X ℕ) (j : V ⟶ X) [IsSchemeTheoreticallyDominant j]
     (h : isFiniteLocallyFree V ((pullback j).obj M))

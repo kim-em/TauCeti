@@ -9,64 +9,81 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.DirectSum
 public import TauCeti.AlgebraicGeometry.RelativeSpec.PullbackAlgebra
 public import TauCeti.CategoryTheory.Monoidal.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of graded quasicoherent algebras
 
-For a morphism of schemes `f : Y ⟶ X` and a nonnegatively graded quasicoherent algebra
-`A = ⨁ₙ Aₙ` on `X`, the pullback `f^* A = ⨁ₙ f^* Aₙ` is a graded quasicoherent algebra on `Y`.
-Its homogeneous components are the pullbacks `f^* Aₙ`, its unit is `𝒪_Y ≅ f^* 𝒪_X ⟶ f^* A₀`, and
-its homogeneous multiplications are
+For a morphism of schemes $`f : Y \longrightarrow X` and a nonnegatively graded quasicoherent
+algebra $`A = \bigoplus_n A_n` on $`X`, the pullback $`f^* A = \bigoplus_n f^* A_n` is a graded
+quasicoherent algebra on $`Y`. Its homogeneous components are the pullbacks $`f^* A_n`, its unit is
+$`\mathcal{O}_Y \cong f^* \mathcal{O}_X \longrightarrow f^* A_0`, and its homogeneous
+multiplications are
 
-`f^* Aᵢ ⊗ f^* Aⱼ ≅ f^* (Aᵢ ⊗ Aⱼ) ⟶ f^* Aᵢ₊ⱼ`,
+$`f^* A_i \otimes f^* A_j \cong f^* (A_i \otimes A_j) \longrightarrow f^* A_{i+j}`,
 
 where the first map inverts the tensor comparison of pullback, which is an isomorphism for all
-module sheaves (Stacks Project, Tag 03EL). This is base change of graded algebras along
-`f`, the graded counterpart of `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullback`. It is
-the algebraic side of base change for graded relative spectra, such as the linear scheme
-`Spec_X (Sym F)`.
+module sheaves (Stacks Project, Tag 03EL). This is base change of graded algebras along $`f`, the
+graded counterpart of {name}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullback`. It is the
+algebraic side of base change for graded relative spectra, such as the linear scheme
+$`\operatorname{Spec}_X(\operatorname{Sym} F)`.
 
-The algebra laws of `f^* A` are those of `A`, stated for its unit and homogeneous
-multiplications as morphisms of quasicoherent sheaves (`GradedQuasicoherentAlgebra.one` and
-`GradedQuasicoherentAlgebra.mul`), transported along the strong symmetric monoidal pullback of
-quasicoherent sheaves to modules on `Y`
-(`AlgebraicGeometry.Scheme.Modules.pullbackToModulesBraided`), by the transport lemmas
-`CategoryTheory.GradedObject.one_mul_of_laxMonoidal`, `mul_one_of_laxMonoidal`,
-`mul_assoc_of_laxMonoidal` and `mul_comm_of_laxBraided`.
+The algebra laws of $`f^* A` are those of $`A`, stated for its unit and homogeneous multiplications
+as morphisms of quasicoherent sheaves
+({name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.one)}`GradedQuasicoherentAlgebra.one`
+and
+{name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.mul)}`GradedQuasicoherentAlgebra.mul`),
+transported along the strong symmetric monoidal pullback of quasicoherent sheaves to modules on $`Y`
+({name}`AlgebraicGeometry.Scheme.Modules.pullbackToModulesBraided`), by the transport lemmas
+{name}`CategoryTheory.GradedObject.one_mul_of_laxMonoidal`,
+{name (full := CategoryTheory.GradedObject.mul_one_of_laxMonoidal)}`mul_one_of_laxMonoidal`,
+{name (full := CategoryTheory.GradedObject.mul_assoc_of_laxMonoidal)}`mul_assoc_of_laxMonoidal` and
+{name (full := CategoryTheory.GradedObject.mul_comm_of_laxBraided)}`mul_comm_of_laxBraided`.
 
 Pullback along the identity and along a composite are identified with the identity and with the
-composite of pullbacks (`pullbackId`, `pullbackComp`), degree by degree through the corresponding
-comparisons for modules.
+composite of pullbacks
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackId)}`pullbackId`,
+{forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackComp)}`pullbackComp`),
+degree by degree through the corresponding comparisons for modules.
 
 Pullback commutes with the two ways of forgetting structure. Pulling back commutes with taking
-homogeneous components (`pullbackDegreeIso`); in particular the degree-one component of `f^* A` is
-the pullback of the degree-one component of `A`. The underlying direct-sum algebra of `f^* A` is
-the pullback of the direct-sum algebra, `f^* (⨁ₙ Aₙ) ≅ ⨁ₙ f^* Aₙ` as quasicoherent algebras
-(`pullbackToQuasicoherentAlgebraIso`), because pullback preserves direct sums. These are the
-comparisons through which base change of graded relative spectra, such as linear schemes, reduces
-to base change of relative spectra.
+homogeneous components
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackDegreeIso)}`pullbackDegreeIso`);
+in particular the degree-one component of $`f^* A` is the pullback of the degree-one component of
+$`A`. The underlying direct-sum algebra of $`f^* A` is the pullback of the direct-sum algebra,
+$`f^* \left(\bigoplus_n A_n\right) \cong \bigoplus_n f^* A_n` as quasicoherent algebras
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackToQuasicoherentAlgebraIso)}`pullbackToQuasicoherentAlgebraIso`),
+because pullback preserves direct sums. These are the comparisons through which base change of
+graded relative spectra, such as linear schemes, reduces to base change of relative spectra.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback`: pullback of graded
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback`: pullback of graded
   quasicoherent algebras along a morphism of schemes;
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback_obj_obj_X`,
-  `pullback_obj_one`, `pullback_obj_mul` and `pullback_map_hom_hom_hom`: its homogeneous
-  components, unit, homogeneous multiplications and action on morphisms;
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackId` and
-  `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackComp`: its identity and
-  composition isomorphisms, given in each degree by Mathlib's `Scheme.Modules.pullbackId` and
-  `Scheme.Modules.pullbackComp`;
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackDegreeIso`: the degree-`n`
-  component of `f^* A` is the pullback of the degree-`n` component of `A`, naturally in `A`;
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackToQuasicoherentAlgebraIso`: the
-  isomorphism `f^* (⨁ₙ Aₙ) ≅ ⨁ₙ f^* Aₙ` of quasicoherent algebras, natural in `A`, whose inverse
-  is the pullback of the inclusion of `Aₙ` on the summand `f^* Aₙ`
-  (`ιTotal_pullbackToQuasicoherentAlgebraIso_inv_app`).
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback_obj_obj_X`,
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback_obj_one)}`pullback_obj_one`,
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback_obj_mul)}`pullback_obj_mul`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullback_map_hom_hom_hom)}`pullback_map_hom_hom_hom`:
+  its homogeneous components, unit, homogeneous multiplications and action on morphisms;
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackId` and
+  {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackComp`: its identity and
+  composition isomorphisms, given in each degree by Mathlib's
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackId)}`Scheme.Modules.pullbackId` and
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp`;
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackDegreeIso`: the degree-$`n`
+  component of $`f^* A` is the pullback of the degree-$`n` component of $`A`, naturally in $`A`;
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.pullbackToQuasicoherentAlgebraIso`:
+  the isomorphism $`f^* \left(\bigoplus_n A_n\right) \cong \bigoplus_n f^* A_n` of quasicoherent
+  algebras, natural in $`A`, whose inverse is the pullback of the inclusion of $`A_n` on the summand
+  $`f^* A_n`
+  ({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.ιTotal_pullbackToQuasicoherentAlgebraIso_inv_app)}`ιTotal_pullbackToQuasicoherentAlgebraIso_inv_app`).
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.5 and §8.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.5 and §8.
 * The Stacks Project, [Tag 01LQ](https://stacks.math.columbia.edu/tag/01LQ) (relative spectrum as
   a functor).
 * The Stacks Project, [Tag 03EL](https://stacks.math.columbia.edu/tag/03EL) (pullback of tensor
@@ -92,26 +109,28 @@ namespace GradedQuasicoherentAlgebra
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X)
 
-/-- Pullback of quasicoherent sheaves on `X` to modules on `Y`, a strong symmetric monoidal
-functor. -/
+/-- Pullback of quasicoherent sheaves on {lean}`X` to modules on {lean}`Y`, a strong symmetric
+monoidal functor. -/
 private abbrev pullbackQ : QuasicoherentSheaf X ⥤ Y.Modules :=
   (ObjectProperty.ι _ : QuasicoherentSheaf X ⥤ X.Modules) ⋙ Scheme.Modules.pullback f
 
 variable (A : GradedQuasicoherentAlgebra X)
 
-/-- The pullback of the underlying module of the degree-`n` component of `A` is the pullback of
-that component as a quasicoherent sheaf. -/
+/-- The pullback of the underlying module of the degree-{lean}`n` component of {lean}`A` is the
+pullback of that component as a quasicoherent sheaf. -/
 private def pullbackComponentIso (n : ℕ) :
     (Scheme.Modules.pullback f).obj (A.obj.X n) ≅ (pullbackQ f).obj ((degree n).obj A) :=
   eqToIso (congrArg (Scheme.Modules.pullback f).obj (degree_obj_obj A n).symm)
 
-/-- The unit `𝒪_Y ≅ f^* 𝒪_X ⟶ f^* A₀` of the pullback of a graded quasicoherent algebra. -/
+/-- The unit $`\mathcal{O}_Y \cong f^* \mathcal{O}_X \longrightarrow f^* A_0` of the pullback of a
+graded quasicoherent algebra. -/
 private def pullbackOne :
     𝟙_ Y.Modules ⟶ (Scheme.Modules.pullback f).obj (A.obj.X 0) :=
   ε (pullbackQ f) ≫ (pullbackQ f).map A.one ≫ (pullbackComponentIso f A 0).inv
 
-/-- The homogeneous multiplication `f^* Aᵢ ⊗ f^* Aⱼ ≅ f^* (Aᵢ ⊗ Aⱼ) ⟶ f^* Aᵢ₊ⱼ` of the pullback of
-a graded quasicoherent algebra. -/
+/-- The homogeneous multiplication
+$`f^* A_i \otimes f^* A_j \cong f^* (A_i \otimes A_j) \longrightarrow f^* A_{i+j}` of the pullback
+of a graded quasicoherent algebra. -/
 private def pullbackMul (i j : ℕ) :
     (Scheme.Modules.pullback f).obj (A.obj.X i) ⊗ (Scheme.Modules.pullback f).obj (A.obj.X j) ⟶
       (Scheme.Modules.pullback f).obj (A.obj.X (i + j)) :=
@@ -142,7 +161,7 @@ private lemma pullbackMul_def (i j : ℕ) :
     (Scheme.Modules.pullback f) (degree_obj_obj A i).symm
     (degree_obj_obj A j).symm (degree_obj_obj A (i + j)).symm _ _ (A.mul_hom i j)
 
-/-- The homogeneous components `f^* Aₙ` of the pullback of a graded quasicoherent algebra. -/
+/-- The homogeneous components $`f^* A_n` of the pullback of a graded quasicoherent algebra. -/
 private abbrev pullbackComponents : GradedObject ℕ Y.Modules :=
   fun n ↦ (Scheme.Modules.pullback f).obj (A.obj.X n)
 
@@ -178,8 +197,8 @@ private lemma pullbackMul_comm (i j : ℕ) :
     (Y := pullbackComponents f A) (e := pullbackComponentIso f A) A.mul (pullbackMul f A)
     (fun _ _ ↦ rfl) A.mul_comm i j
 
-/-- The pullback `f^* A = ⨁ₙ f^* Aₙ` of a single graded quasicoherent algebra, assembled from its
-homogeneous components by `GradedQuasicoherentAlgebra.ofHomogeneous`. -/
+/-- The pullback $`f^* A = \bigoplus_n f^* A_n` of a single graded quasicoherent algebra, assembled
+from its homogeneous components by {name}`GradedQuasicoherentAlgebra.ofHomogeneous`. -/
 private def pullbackObj : GradedQuasicoherentAlgebra Y :=
   ofHomogeneous (pullbackComponents f A) (pullbackOne f A) (pullbackMul f A)
     (pullbackOne_mul f A) (pullbackMul_one f A) (pullbackMul_assoc f A) (pullbackMul_comm f A)
@@ -204,8 +223,8 @@ section Hom
 
 variable {A} {B : GradedQuasicoherentAlgebra X}
 
-/-- In degree `n`, the pullback of a morphism of graded quasicoherent algebras, read through
-`pullbackComponentIso`, is the pullback of its degree-`n` component. -/
+/-- In degree {lean}`n`, the pullback of a morphism of graded quasicoherent algebras, read through
+{name}`pullbackComponentIso`, is the pullback of its degree-{lean}`n` component. -/
 private lemma pullback_map_degree_map (g : A ⟶ B) (n : ℕ) :
     (Scheme.Modules.pullback f).map (g.hom.hom.hom n) =
       (pullbackComponentIso f A n).hom ≫ (pullbackQ f).map ((degree n).map g) ≫
@@ -239,11 +258,13 @@ private lemma pullbackMul_map (g : A ⟶ B) (i j : ℕ) :
 
 end Hom
 
-/-- **Pullback of graded quasicoherent algebras.** For a morphism of schemes `f : Y ⟶ X`, the
-pullback of a graded quasicoherent algebra `A = ⨁ₙ Aₙ` on `X` is the graded quasicoherent algebra
-`f^* A = ⨁ₙ f^* Aₙ` on `Y`, with unit `𝒪_Y ≅ f^* 𝒪_X ⟶ f^* A₀` and homogeneous multiplications
-`f^* Aᵢ ⊗ f^* Aⱼ ≅ f^* (Aᵢ ⊗ Aⱼ) ⟶ f^* Aᵢ₊ⱼ` (`pullback_obj_one`, `pullback_obj_mul`). A morphism
-of graded algebras acts by pullback in each degree (`pullback_map_hom_hom_hom`). -/
+/-- *Pullback of graded quasicoherent algebras.* For a morphism of schemes
+$`f : Y \longrightarrow X`, the pullback of a graded quasicoherent algebra $`A = \bigoplus_n A_n` on
+{lean}`X` is the graded quasicoherent algebra $`f^* A = \bigoplus_n f^* A_n` on {lean}`Y`, with unit
+$`\mathcal{O}_Y \cong f^* \mathcal{O}_X \longrightarrow f^* A_0` and homogeneous multiplications
+$`f^* A_i \otimes f^* A_j \cong f^* (A_i \otimes A_j) \longrightarrow f^* A_{i+j}`
+({forward}`pullback_obj_one`, {forward}`pullback_obj_mul`). A morphism of graded algebras acts by
+pullback in each degree ({forward}`pullback_map_hom_hom_hom`). -/
 def pullback : GradedQuasicoherentAlgebra X ⥤ GradedQuasicoherentAlgebra Y where
   obj := pullbackObj f
   map {A B} g := homMkOfEq (pullbackObj_X f A) (pullbackObj_X f B) (one_pullbackObj f A)
@@ -254,15 +275,16 @@ def pullback : GradedQuasicoherentAlgebra X ⥤ GradedQuasicoherentAlgebra Y whe
   map_comp _ _ := homMkOfEq_comp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ fun _ ↦
     ((Scheme.Modules.pullback f).map_comp _ _).symm
 
-/-- The degree-`n` component of the pullback `f^* A` is the pullback `f^* Aₙ` of the degree-`n`
-component of `A`. -/
+/-- The degree-{lean}`n` component of the pullback $`f^* A` is the pullback $`f^* A_n` of the
+degree-{lean}`n` component of {lean}`A`. -/
 @[simp]
 theorem pullback_obj_obj_X (A : GradedQuasicoherentAlgebra X) (n : ℕ) :
     ((pullback f).obj A).obj.X n = (Scheme.Modules.pullback f).obj (A.obj.X n) :=
   congrFun (pullbackObj_X f A) n
 
-/-- In degree `n`, the pullback of a morphism `g` of graded quasicoherent algebras is the pullback
-of the degree-`n` component of `g`, up to the identifications `pullback_obj_obj_X`. -/
+/-- In degree {lean}`n`, the pullback of a morphism {lean}`g` of graded quasicoherent algebras is
+the pullback of the degree-{lean}`n` component of {lean}`g`, up to the identifications
+{name}`pullback_obj_obj_X`. -/
 @[simp]
 theorem pullback_map_hom_hom_hom {A B : GradedQuasicoherentAlgebra X} (g : A ⟶ B) (n : ℕ) :
     ((pullback f).map g).hom.hom.hom n =
@@ -270,8 +292,9 @@ theorem pullback_map_hom_hom_hom {A B : GradedQuasicoherentAlgebra X} (g : A ⟶
         eqToHom (pullback_obj_obj_X f B n).symm :=
   homMkOfEq_hom_hom_hom _ _ _ _ _ _ _ _ _ n
 
-/-- The unit of the pullback `f^* A` is the pullback of the unit of `A`, preceded by the
-identification `𝒪_Y ≅ f^* 𝒪_X`, up to the identification `pullback_obj_obj_X`. -/
+/-- The unit of the pullback $`f^* A` is the pullback of the unit of {lean}`A`, preceded by the
+identification $`\mathcal{O}_Y \cong f^* \mathcal{O}_X`, up to the identification
+{name}`pullback_obj_obj_X`. -/
 @[simp]
 theorem pullback_obj_one (A : GradedQuasicoherentAlgebra X) :
     ((pullback f).obj A).obj.toMon.one =
@@ -281,8 +304,8 @@ theorem pullback_obj_one (A : GradedQuasicoherentAlgebra X) :
   (one_pullbackObj f A).trans
     ((congrArg (· ≫ _) (pullbackOne_def f A)).trans (Category.assoc _ _ _))
 
-/-- If the unit `𝒪_X ⟶ A₀` of `A` is an isomorphism, so is the unit `𝒪_Y ⟶ f^* A₀` of the
-pullback `f^* A`. -/
+/-- If the unit $`\mathcal{O}_X \longrightarrow A_0` of {lean}`A` is an isomorphism, so is the unit
+$`\mathcal{O}_Y \longrightarrow f^* A_0` of the pullback $`f^* A`. -/
 instance isIso_one_pullback_obj (A : GradedQuasicoherentAlgebra X) [IsIso A.obj.toMon.one] :
     IsIso ((pullback f).obj A).obj.toMon.one := by
   rw [pullback_obj_one]
@@ -292,9 +315,10 @@ instance isIso_one_pullback_obj (A : GradedQuasicoherentAlgebra X) [IsIso A.obj.
   exact IsIso.comp_isIso' inferInstance
     (IsIso.comp_isIso' this (eqToIso (pullback_obj_obj_X f A 0).symm).isIso_hom)
 
-/-- The homogeneous multiplication of the pullback `f^* A` is the pullback of that of `A`,
-preceded by the inverse of the tensor comparison `f^* (Aᵢ ⊗ Aⱼ) ≅ f^* Aᵢ ⊗ f^* Aⱼ`, up to the
-identifications `pullback_obj_obj_X`. -/
+/-- The homogeneous multiplication of the pullback $`f^* A` is the pullback of that of {lean}`A`,
+preceded by the inverse of the tensor comparison
+$`f^* (A_i \otimes A_j) \cong f^* A_i \otimes f^* A_j`, up to the identifications
+{name}`pullback_obj_obj_X`. -/
 @[simp]
 theorem pullback_obj_mul (A : GradedQuasicoherentAlgebra X) (i j : ℕ) :
     ((pullback f).obj A).obj.toMon.mul i j =
@@ -308,16 +332,16 @@ theorem pullback_obj_mul (A : GradedQuasicoherentAlgebra X) (i j : ℕ) :
   simp only [tensorHom_def, eqToHom_whiskerRight, whiskerLeft_eqToHom, eqToHom_trans]
   exact congrArg (_ ≫ ·) (Category.assoc _ _ _)
 
-/-- The degree-`n` component of the pullback `f^* A` and the pullback of the degree-`n`
-component of `A` have the same underlying module `f^* Aₙ`. -/
+/-- The degree-{lean}`n` component of the pullback $`f^* A` and the pullback of the degree-{lean}`n`
+component of {lean}`A` have the same underlying module $`f^* A_n`. -/
 private lemma degree_pullback_obj_obj (A : GradedQuasicoherentAlgebra X) (n : ℕ) :
     ((degree n).obj ((pullback f).obj A)).obj =
       ((QuasicoherentSheaf.pullback f).obj ((degree n).obj A)).obj :=
   ((degree_obj_obj _ n).trans (pullback_obj_obj_X f A n)).trans
     ((QuasicoherentSheaf.pullback_obj_obj f _).trans (congrArg _ (degree_obj_obj A n))).symm
 
-/-- In degree `n`, pulling back a morphism of graded algebras and then taking its component agrees
-with taking its component and then pulling back, up to the identifications of the objects. -/
+/-- In degree {lean}`n`, pulling back a morphism of graded algebras and then taking its component
+agrees with taking its component and then pulling back, up to the identifications of the objects. -/
 private lemma degree_map_pullback_map_hom_heq {A B : GradedQuasicoherentAlgebra X} (g : A ⟶ B)
     (n : ℕ) :
     ((degree n).map ((pullback f).map g)).hom ≍
@@ -333,9 +357,9 @@ private lemma degree_map_pullback_map_hom_heq {A B : GradedQuasicoherentAlgebra 
   ((heq_of_eq (QuasicoherentSheaf.pullback_map_hom f _)).trans ((eqToHom_comp_heq _ _).trans
     (comp_eqToHom_heq _ _))).symm
 
-/-- Taking the degree-`n` component commutes with pullback: the degree-`n` component of the
-pullback `f^* A` of a graded quasicoherent algebra is the pullback of its degree-`n` component,
-naturally in `A`. -/
+/-- Taking the degree-{lean}`n` component commutes with pullback: the degree-{lean}`n` component of
+the pullback $`f^* A` of a graded quasicoherent algebra is the pullback of its degree-{lean}`n`
+component, naturally in $`A`. -/
 def pullbackDegreeIso (n : ℕ) :
     pullback f ⋙ degree n ≅ degree n ⋙ QuasicoherentSheaf.pullback f :=
   NatIso.ofComponents
@@ -345,8 +369,9 @@ def pullbackDegreeIso (n : ℕ) :
         ((degree_map_pullback_map_hom_heq f g n).trans
           (eqToHom_comp_heq _ (degree_pullback_obj_obj f _ n)).symm))))
 
-/-- The component of `pullbackDegreeIso` at `A` is the identification of the degree-`n` component
-of `f^* A` with the pullback of the degree-`n` component of `A`. -/
+/-- The component of {name}`pullbackDegreeIso` at {lean}`A` is the identification of the
+degree-{lean}`n` component of $`f^* A` with the pullback of the degree-{lean}`n` component of
+{lean}`A`. -/
 @[simp]
 theorem pullbackDegreeIso_hom_app_hom (n : ℕ) (A : GradedQuasicoherentAlgebra X) :
     ((pullbackDegreeIso f n).hom.app A).hom =
@@ -354,8 +379,9 @@ theorem pullbackDegreeIso_hom_app_hom (n : ℕ) (A : GradedQuasicoherentAlgebra 
         ((QuasicoherentSheaf.pullback_obj_obj f _).trans (congrArg _ (degree_obj_obj A n))).symm) :=
   (rfl)
 
-/-- The inverse component of `pullbackDegreeIso` at `A` is the identification of the pullback of
-the degree-`n` component of `A` with the degree-`n` component of `f^* A`. -/
+/-- The inverse component of {name}`pullbackDegreeIso` at {lean}`A` is the identification of the
+pullback of the degree-{lean}`n` component of {lean}`A` with the degree-{lean}`n` component of
+$`f^* A`. -/
 @[simp]
 theorem pullbackDegreeIso_inv_app_hom (n : ℕ) (A : GradedQuasicoherentAlgebra X) :
     ((pullbackDegreeIso f n).inv.app A).hom =
@@ -368,20 +394,20 @@ section IdComp
 
 variable {Z : Scheme.{u}}
 
-/-- The unit of a graded algebra, in the form required by `isoMkOfEq` for the trivial
+/-- The unit of a graded algebra, in the form required by {name}`isoMkOfEq` for the trivial
 identification of its components. -/
 private lemma one_eq_comp_eqToHom (P : GradedQuasicoherentAlgebra X) :
     P.obj.toMon.one = P.obj.toMon.one ≫ eqToHom (congrFun (rfl : P.obj.X = P.obj.X) 0).symm :=
   (Category.comp_id _).symm
 
-/-- The homogeneous multiplication of a graded algebra, in the form required by `isoMkOfEq` for
-the trivial identification of its components. -/
+/-- The homogeneous multiplication of a graded algebra, in the form required by {name}`isoMkOfEq`
+for the trivial identification of its components. -/
 private lemma mul_eq_comp_eqToHom (P : GradedQuasicoherentAlgebra X) (i j : ℕ) :
     P.obj.toMon.mul i j = (eqToHom (by rfl) : P.obj.X i ⊗ P.obj.X j ⟶ P.obj.X i ⊗ P.obj.X j) ≫
       P.obj.toMon.mul i j ≫ eqToHom (congrFun (rfl : P.obj.X = P.obj.X) (i + j)).symm :=
   ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- `pullback_obj_one`, bracketed as required by `isoMkOfEq`. -/
+/-- {name}`pullback_obj_one`, bracketed as required by {name}`isoMkOfEq`. -/
 private lemma pullback_obj_one_eq :
     ((pullback f).obj A).obj.toMon.one =
       ((Scheme.Modules.pullbackObjUnitIso f).inv ≫
@@ -389,14 +415,14 @@ private lemma pullback_obj_one_eq :
           eqToHom (pullback_obj_obj_X f A 0).symm := by
   rw [pullback_obj_one, Category.assoc]
 
-/-- The homogeneous components of the pullback `f^* A`, as one family, in the form required by
-`isoMkOfEq`. -/
+/-- The homogeneous components of the pullback $`f^* A`, as one family, in the form required by
+{name}`isoMkOfEq`. -/
 private lemma pullback_obj_X :
     ((pullback f).obj A).obj.X = fun n ↦ (Scheme.Modules.pullback f).obj (A.obj.X n) :=
   pullbackObj_X f A
 
-/-- `pullback_obj_mul`, with a single transport on the source, bracketed as required by
-`isoMkOfEq`. -/
+/-- {name}`pullback_obj_mul`, with a single transport on the source, bracketed as required by
+{name}`isoMkOfEq`. -/
 private lemma pullback_obj_mul_eq (i j : ℕ) :
     ((pullback f).obj A).obj.toMon.mul i j =
       (eqToHom (by rw [pullback_obj_X]) :
@@ -406,7 +432,8 @@ private lemma pullback_obj_mul_eq (i j : ℕ) :
             eqToHom (pullback_obj_obj_X f A (i + j)).symm :=
   (mul_pullbackObj f A i j).trans (congrArg (_ ≫ · ≫ _) (pullbackMul_def f A i j))
 
-/-- The component at `P` of `pullbackId`, given degreewise by `Scheme.Modules.pullbackId`. -/
+/-- The component at {lean}`P` of {forward}`pullbackId`, given degreewise by
+{name}`Scheme.Modules.pullbackId`. -/
 private def pullbackIdApp (P : GradedQuasicoherentAlgebra X) : (pullback (𝟙 X)).obj P ≅ P :=
   isoMkOfEq (pullback_obj_X (𝟙 X) P) rfl (pullback_obj_one_eq (𝟙 X) P)
     (one_eq_comp_eqToHom P) (pullback_obj_mul_eq (𝟙 X) P) (mul_eq_comp_eqToHom P)
@@ -463,7 +490,8 @@ theorem pullbackId_inv_app_hom_hom_hom (P : GradedQuasicoherentAlgebra X) (n : �
         eqToHom (pullback_obj_obj_X (𝟙 X) P n).symm :=
   pullbackIdApp_inv_hom_hom P n
 
-/-- The component at `P` of `pullbackComp`, given degreewise by `Scheme.Modules.pullbackComp`. -/
+/-- The component at {lean}`P` of {forward}`pullbackComp`, given degreewise by
+{name}`Scheme.Modules.pullbackComp`. -/
 private def pullbackCompApp (g : X ⟶ Z) (P : GradedQuasicoherentAlgebra Z) :
     (pullback f).obj ((pullback g).obj P) ≅ (pullback (f ≫ g)).obj P :=
   isoMkOfEq
@@ -566,21 +594,21 @@ section DirectSum
 
 open MonObj
 
-/-- The pullback along `f` of the inclusion of the summand `Aₙ` of `⨁ₙ Aₙ`. -/
+/-- The pullback along {lean}`f` of the inclusion of the summand $`A_n` of $`\bigoplus_n A_n`. -/
 private abbrev pullbackιTotal (n : ℕ) :
     ((pullback f).obj A).obj.X n ⟶
       (Scheme.Modules.pullback f).obj (toQuasicoherentAlgebra.obj A).obj.X :=
   eqToHom (pullback_obj_obj_X f A n) ≫ (Scheme.Modules.pullback f).map (ιTotal A n)
 
-/-- Pullback preserves the direct sum `⨁ₙ Aₙ`: the pullbacks of its summand inclusions exhibit
-`f^* (⨁ₙ Aₙ)` as a direct sum of the `f^* Aₙ`. -/
+/-- Pullback preserves the direct sum $`\bigoplus_n A_n`: the pullbacks of its summand inclusions
+exhibit $`f^* \left(\bigoplus_n A_n\right)` as a direct sum of the $`f^* A_n`. -/
 private def isColimitPullbackιTotal : IsColimit (Cofan.mk _ (pullbackιTotal f A)) :=
   (IsColimit.precomposeHomEquiv
       (Discrete.natIso fun n ↦ eqToIso (pullback_obj_obj_X f A n.as)) _).symm
     (isColimitCofanMkObjOfIsColimit (Scheme.Modules.pullback f) _ _ (isColimitιTotal A))
 
-/-- The comparison of modules `⨁ₙ f^* Aₙ ≅ f^* (⨁ₙ Aₙ)`, given on the summand `f^* Aₙ` by the
-pullback of the inclusion of `Aₙ`. -/
+/-- The comparison of modules $`\bigoplus_n f^* A_n \cong f^* \left(\bigoplus_n A_n\right)`, given
+on the summand $`f^* A_n` by the pullback of the inclusion of $`A_n`. -/
 private def directSumPullbackIso :
     (toQuasicoherentAlgebra.obj ((pullback f).obj A)).obj.X ≅
       (Scheme.Modules.pullback f).obj (toQuasicoherentAlgebra.obj A).obj.X :=
@@ -653,8 +681,8 @@ private lemma mul_directSumPullbackIso_hom :
     ιTotal_directSumPullbackIso_hom f A j, reassoc_of% hmul, pullback_obj_mul_eq]
   exact key _ _ _ _ _ _ _ _ _ _ (mul_ιTotal A i j).symm
 
-/-- The direct-sum algebra `⨁ₙ f^* Aₙ` of the pullback is the pullback `f^* (⨁ₙ Aₙ)` of the
-direct-sum algebra. -/
+/-- The direct-sum algebra $`\bigoplus_n f^* A_n` of the pullback is the pullback
+$`f^* \left(\bigoplus_n A_n\right)` of the direct-sum algebra. -/
 private def toQuasicoherentAlgebraPullbackIsoApp :
     toQuasicoherentAlgebra.obj ((pullback f).obj A) ≅
       (QuasicoherentAlgebra.pullback f).obj (toQuasicoherentAlgebra.obj A) :=
@@ -685,9 +713,9 @@ private lemma ιTotal_toQuasicoherentAlgebraPullbackIsoApp_hom (n : ℕ) :
   (reassoc_of% ιTotal_directSumPullbackIso_hom f A n) _
 
 /-- The pullback of the direct-sum algebra of a graded quasicoherent algebra is the direct-sum
-algebra of its pullback: `f^* (⨁ₙ Aₙ) ≅ ⨁ₙ f^* Aₙ` as quasicoherent algebras, naturally in `A`.
-Its inverse is, on the summand `f^* Aₙ`, the pullback of the inclusion of `Aₙ`
-(`ιTotal_pullbackToQuasicoherentAlgebraIso_inv_app`). -/
+algebra of its pullback: $`f^* \left(\bigoplus_n A_n\right) \cong \bigoplus_n f^* A_n` as
+quasicoherent algebras, naturally in $`A`. Its inverse is, on the summand $`f^* A_n`, the pullback
+of the inclusion of $`A_n` ({forward}`ιTotal_pullbackToQuasicoherentAlgebraIso_inv_app`). -/
 def pullbackToQuasicoherentAlgebraIso :
     toQuasicoherentAlgebra ⋙ QuasicoherentAlgebra.pullback f ≅
       pullback f ⋙ toQuasicoherentAlgebra :=
@@ -722,8 +750,9 @@ def pullbackToQuasicoherentAlgebraIso :
       simp [← Functor.map_comp, hψ]
     exact key _ _ _ _ (ιTotal_toQuasicoherentAlgebra_map φ n) _ _ _ _ _ _ _ _
 
-/-- On the summand `f^* Aₙ`, the comparison `⨁ₙ f^* Aₙ ≅ f^* (⨁ₙ Aₙ)` is the pullback of the
-inclusion of `Aₙ`. -/
+/-- On the summand $`f^* A_n`, the comparison
+$`\bigoplus_n f^* A_n \cong f^* \left(\bigoplus_n A_n\right)` is the pullback of the inclusion of
+$`A_n`. -/
 @[simp, reassoc]
 theorem ιTotal_pullbackToQuasicoherentAlgebraIso_inv_app (n : ℕ) :
     ιTotal ((pullback f).obj A) n ≫
@@ -733,8 +762,8 @@ theorem ιTotal_pullbackToQuasicoherentAlgebraIso_inv_app (n : ℕ) :
           eqToHom (QuasicoherentAlgebra.pullback_obj_X f _).symm :=
   ιTotal_toQuasicoherentAlgebraPullbackIsoApp_hom f A n
 
-/-- The comparison `f^* (⨁ₙ Aₙ) ≅ ⨁ₙ f^* Aₙ` sends the pullback of the summand `Aₙ` to the
-summand `f^* Aₙ`. -/
+/-- The comparison $`f^* \left(\bigoplus_n A_n\right) \cong \bigoplus_n f^* A_n` sends the pullback
+of the summand $`A_n` to the summand $`f^* A_n`. -/
 @[reassoc]
 theorem pullback_map_ιTotal_pullbackToQuasicoherentAlgebraIso_hom_app (n : ℕ) :
     (Scheme.Modules.pullback f).map (ιTotal A n) ≫

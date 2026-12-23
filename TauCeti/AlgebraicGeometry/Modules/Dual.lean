@@ -10,27 +10,31 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Dual
 public import TauCeti.AlgebraicGeometry.Modules.InternalHom.GlobalSections
 public import TauCeti.CategoryTheory.Monoidal.Rigid.DoubleDual
 import TauCeti.AlgebraicGeometry.Modules.Tensor.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for sheaves of modules on a scheme
 
 The self-duality of a finite free sheaf of modules specializes to the symmetric monoidal category
-`X.Modules` on a scheme. This is the local model for duality of finite locally free sheaves.
-Gluing these local dualities, the dual-tensor comparison `𝓗om(M, 𝒪_X) ⊗ N ⟶ 𝓗om(M, N)` of a
-locally free `𝒪_X`-module of finite type is an isomorphism, so `𝓗om(M, 𝒪_X)` is a left dual of `M`
-by `TauCeti.exactPairingOfIsIsoDualTensorIhom`.
+{name}`AlgebraicGeometry.Scheme.Modules` of $`X` on a scheme. This is the local model for duality of
+finite locally free sheaves. Gluing these local dualities, the dual-tensor comparison
+$`\mathcal{H}om(M, \mathcal{O}_X) \otimes N \longrightarrow \mathcal{H}om(M, N)` of a locally free
+$`\mathcal{O}_X`-module of finite type is an isomorphism, so $`\mathcal{H}om(M, \mathcal{O}_X)` is a
+left dual of $`M` by {name}`TauCeti.exactPairingOfIsIsoDualTensorIhom`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.ihomObjEquiv_doubleDualMap_apply`: the double-dual map
+* {forward}`AlgebraicGeometry.Scheme.Modules.ihomObjEquiv_doubleDualMap_apply`: the double-dual map
   sends a section to evaluation at that section;
-* `AlgebraicGeometry.Scheme.Modules.exactPairingFree`: a finite free `𝒪_X`-module is
-  self-dual;
-* `AlgebraicGeometry.Scheme.Modules.isIso_dualTensorIhom_of_isLocallyFree`: the dual-tensor
-  comparison of a locally free `𝒪_X`-module of finite type is an isomorphism;
-* `AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv`: for such a module `M`, linear functionals
-  `𝓗om(M, 𝒪_X) ⟶ 𝒪_X` on the dual are global sections `𝒪_X ⟶ M`, a section corresponding to
-  evaluation at it.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exactPairingFree`: a finite free
+  $`\mathcal{O}_X`-module is self-dual;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isIso_dualTensorIhom_of_isLocallyFree`: the dual-tensor
+  comparison of a locally free $`\mathcal{O}_X`-module of finite type is an isomorphism;
+* {forward}`AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv`: for such a module $`M`, linear
+  functionals $`\mathcal{H}om(M, \mathcal{O}_X) \longrightarrow \mathcal{O}_X` on the dual are
+  global sections $`\mathcal{O}_X \longrightarrow M`, a section corresponding to evaluation at it.
 -/
 
 public section
@@ -49,14 +53,14 @@ noncomputable section
 
 variable (X : Scheme.{u})
 
-/-- The monoidal structure of `X.Modules`, stated for the unfolded type
-`SheafOfModules X.ringCatSheaf`, which typeclass search does not see through the definition of
-`Scheme.Modules`. -/
+/-- The monoidal structure of {lean}`X.Modules`, stated for the unfolded type
+{lean}`SheafOfModules X.ringCatSheaf`, which typeclass search does not see through the definition of
+{name}`Scheme.Modules`. -/
 local instance monoidalCategorySheafOfModules : MonoidalCategory
     (_root_.SheafOfModules X.ringCatSheaf) :=
   _root_.AlgebraicGeometry.Scheme.Modules.instMonoidalCategory X
 
-/-- The free `𝒪_X`-module on a finite type is self-dual. -/
+/-- The free $`\mathcal{O}_X`-module on a finite type is self-dual. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.exactPairingFree
     (I : Type u) [Finite I] :
     ExactPairing
@@ -64,15 +68,16 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.exactPairingFree
       (_root_.SheafOfModules.free (R := X.ringCatSheaf) I : X.Modules) :=
   TauCeti.SheafOfModules.exactPairingFree (R := X.sheaf) I
 
-/-- The dual-tensor comparison `𝓗om(M, 𝒪_X) ⊗ N ⟶ 𝓗om(M, N)` of a locally free `𝒪_X`-module of
-finite type is an isomorphism. -/
+/-- The dual-tensor comparison
+$`\mathcal{H}om(M, \mathcal{O}_X) \otimes N \longrightarrow \mathcal{H}om(M, N)` of a locally free
+$`\mathcal{O}_X`-module of finite type is an isomorphism. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isIso_dualTensorIhom_of_isLocallyFree
     {X : Scheme.{u}} (M : X.Modules) [M.IsLocallyFree] [M.IsFiniteType] :
     IsIso (dualTensorIhom M) :=
   _root_.SheafOfModules.isIso_dualTensorIhom_of_isLocallyFree (R := X.sheaf) M
 
 open MonoidalClosed in
-/-- On sections over an open `W`, the double-dual map sends `m` to evaluation at `m`. -/
+/-- On sections over an open {lean}`W`, the double-dual map sends $`m` to evaluation at $`m`. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.Scheme.Modules.ihomObjEquiv_doubleDualMap_apply
     {X : Scheme.{u}} (M : X.Modules) (W : X.Opens)
@@ -117,18 +122,21 @@ open MonoidalClosed
 
 variable {X} (M : X.Modules) [M.IsLocallyFree] [M.IsFiniteType]
 
-/-- Linear functionals on the dual of a locally free `𝒪_X`-module `M` of finite type are global
-sections of `M`: `(𝓗om(M, 𝒪_X) ⟶ 𝒪_X) ≃ (𝒪_X ⟶ M)`. A global section `s` corresponds to
-evaluation of functionals at `s` (`Scheme.Modules.dualHomUnitEquiv_symm_apply`). This is
-`TauCeti.ExactPairing.homUnitEquiv` for the exact pairing of `𝓗om(M, 𝒪_X)` with `M`. -/
+/-- Linear functionals on the dual of a locally free $`\mathcal{O}_X`-module {lean}`M` of finite
+type are global sections of {lean}`M`:
+$`(\mathcal{H}om(M, \mathcal{O}_X) \longrightarrow \mathcal{O}_X) \simeq (\mathcal{O}_X \longrightarrow M)`.
+A global section $`s` corresponds to evaluation of functionals at $`s`
+({forward}`Scheme.Modules.dualHomUnitEquiv_symm_apply`). This is
+{name}`TauCeti.ExactPairing.homUnitEquiv` for the exact pairing of
+$`\mathcal{H}om(M, \mathcal{O}_X)` with {lean}`M`. -/
 def _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv :
     ((ihom M).obj (𝟙_ X.Modules) ⟶ 𝟙_ X.Modules) ≃ (𝟙_ X.Modules ⟶ M) :=
   letI : ExactPairing ((ihom M).obj (𝟙_ X.Modules)) M := exactPairingOfIsIsoDualTensorIhom
   ExactPairing.homUnitEquiv ((ihom M).obj (𝟙_ X.Modules)) M
 
-/-- The global section of a functional `φ` on the dual of `M` applies `φ` after the
-coevaluation `𝒪_X ⟶ 𝓗om(M, 𝒪_X) ⊗ M`, the preimage of the identity of `M` under the dual-tensor
-comparison. -/
+/-- The global section of a functional {lean}`φ` on the dual of {lean}`M` applies {lean}`φ` after
+the coevaluation $`\mathcal{O}_X \longrightarrow \mathcal{H}om(M, \mathcal{O}_X) \otimes M`, the
+preimage of the identity of {lean}`M` under the dual-tensor comparison. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv_apply
     (φ : (ihom M).obj (𝟙_ X.Modules) ⟶ 𝟙_ X.Modules) :
@@ -138,7 +146,7 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv_apply
   rw [Scheme.Modules.dualHomUnitEquiv, ExactPairing.homUnitEquiv_apply,
     exactPairingOfIsIsoDualTensorIhom_coevaluation]
 
-/-- The zero functional on the dual corresponds to the zero section of `M`. -/
+/-- The zero functional on the dual corresponds to the zero section of {lean}`M`. -/
 @[simp high]
 theorem _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv_zero :
     Scheme.Modules.dualHomUnitEquiv M 0 = 0 := by
@@ -146,7 +154,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv_zero :
   simp only [Scheme.Modules.dualHomUnitEquiv_apply, MonoidalPreadditive.zero_whiskerRight,
     Limits.comp_zero, Limits.zero_comp]
 
-/-- The functional on the dual of `M` of a global section `s` is evaluation at `s`. -/
+/-- The functional on the dual of {lean}`M` of a global section {lean}`s` is evaluation at
+{lean}`s`. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv_symm_apply
     (s : 𝟙_ X.Modules ⟶ M) :
@@ -158,17 +167,17 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv_symm_apply
 
 variable {M} {N : X.Modules} [N.IsLocallyFree] [N.IsFiniteType]
 
-/-- Evaluation at a section is natural: evaluating at the image `s ≫ b` of a section under
-`b : M ⟶ N` is evaluating at `s` after precomposition with `b`. -/
+/-- Evaluation at a section is natural: evaluating at the image $`s \gg b` of a section under
+$`b : M \longrightarrow N` is evaluating at {lean}`s` after precomposition with {lean}`b`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv_symm_comp
     (s : 𝟙_ X.Modules ⟶ M) (b : M ⟶ N) :
     (Scheme.Modules.dualHomUnitEquiv N).symm (s ≫ b) =
       (pre b).app (𝟙_ X.Modules) ≫ (Scheme.Modules.dualHomUnitEquiv M).symm s := by
   simp [← id_tensor_pre_app_comp_ev, ← whisker_exchange_assoc]
 
-/-- Evaluating the functional `M ⟶ 𝒪_X` of a global section `D` of the dual of `M` at a section
-`s` of `M` is evaluating the functional `(dualHomUnitEquiv M).symm s` of `s` at `D`: both are
-`D(s)`. -/
+/-- Evaluating the functional $`M \longrightarrow \mathcal{O}_X` of a global section {lean}`D` of
+the dual of {lean}`M` at a section {lean}`s` of {lean}`M` is evaluating the functional
+{lean}`(Scheme.Modules.dualHomUnitEquiv M).symm s` of {lean}`s` at {lean}`D`: both are $`D(s)`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.comp_uncurry'_eq_comp_dualHomUnitEquiv_symm
     (s : 𝟙_ X.Modules ⟶ M) (D : 𝟙_ X.Modules ⟶ (ihom M).obj (𝟙_ X.Modules)) :
     s ≫ uncurry' D = D ≫ (Scheme.Modules.dualHomUnitEquiv M).symm s := by
@@ -176,8 +185,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.comp_uncurry'_eq_comp_dualHomUni
     rightUnitor_inv_naturality_assoc, ← whisker_exchange_assoc]
   simp [unitors_equal]
 
-/-- The section of a functional precomposed with the dual of `b : M ⟶ N` is the image under `b`
-of the section of the functional. -/
+/-- The section of a functional precomposed with the dual of $`b : M \longrightarrow N` is the image
+under {lean}`b` of the section of the functional. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.dualHomUnitEquiv_pre_comp
     (φ : (ihom M).obj (𝟙_ X.Modules) ⟶ 𝟙_ X.Modules) (b : M ⟶ N) :
     Scheme.Modules.dualHomUnitEquiv N ((pre b).app (𝟙_ X.Modules) ≫ φ) =

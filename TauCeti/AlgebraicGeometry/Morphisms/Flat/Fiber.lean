@@ -12,36 +12,41 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import TauCeti.CategoryTheory.MorphismProperty.Limits
 import TauCeti.RingTheory.Flat.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibrewise criterion for flatness of finite morphisms
 
-Let `f : X ⟶ Y` and `g : Y ⟶ S` be morphisms of schemes, with `f` finite and locally of finite
-presentation and `X` flat over `S`. If for every point `s` of `S` the base change of `f` to the
-fibre `Y_s = g.fiber s`, that is `X ×_Y Y_s ⟶ Y_s`, is flat, then `f` is flat
-(`AlgebraicGeometry.Scheme.Hom.flat_of_flat_pullback_fiberι`). No Noetherian hypothesis is
+Let $`f : X \longrightarrow Y` and $`g : Y \longrightarrow S` be morphisms of schemes, with $`f`
+finite and locally of finite presentation and $`X` flat over $`S`. If for every point $`s` of $`S`
+the base change of $`f` to the fibre $`Y_s = \operatorname{fiber}(g, s)`, that is
+$`X \times_Y Y_s \longrightarrow Y_s`, is flat, then $`f` is flat
+({forward}`AlgebraicGeometry.Scheme.Hom.flat_of_flat_pullback_fiberι`). No Noetherian hypothesis is
 needed.
 
 This turns flatness over fields into flatness over an arbitrary base: for a finite morphism
-between two families over `S` (for instance multiplication by a nonzero integer on an elliptic
-curve over `S`), flatness of `f` reduces to flatness of its restrictions to the fibres, which are
+between two families over $`S` (for instance multiplication by a nonzero integer on an elliptic
+curve over $`S`), flatness of $`f` reduces to flatness of its restrictions to the fibres, which are
 morphisms of schemes over fields.
 
-The proof reduces to `S`, `Y` and `X` affine and then applies the algebraic criterion
-`Module.Flat.of_flat_fiber` to the finitely presented `Γ(Y)`-module `Γ(X)`. Along the way the
-hypothesis is used in the equivalent form that the base change of `f` along
-`Y ×_S Spec K ⟶ Y` is flat for every field `K` and every morphism `Spec K ⟶ S`; every such
-morphism factors through the residue field of its image point.
+The proof reduces to $`S`, $`Y` and $`X` affine and then applies the algebraic criterion
+{name}`Module.Flat.of_flat_fiber` to the finitely presented $`\Gamma(Y)`-module $`\Gamma(X)`. Along
+the way the hypothesis is used in the equivalent form that the base change of $`f` along
+$`Y \times_S \operatorname{Spec} K \longrightarrow Y` is flat for every field $`K` and every
+morphism $`\operatorname{Spec} K \longrightarrow S`; every such morphism factors through the residue
+field of its image point.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.flat_of_flat_pullback_fiberι`: the fibrewise criterion for
+* {forward}`AlgebraicGeometry.Scheme.Hom.flat_of_flat_pullback_fiberι`: the fibrewise criterion for
   flatness of a finite, locally finitely presented morphism.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, troisième partie, Théorème 11.3.10,
-  the *critère de platitude par fibres*.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, troisième partie, Théorème 11.3.10,
+  the _critère de platitude par fibres_.
 -/
 
 public section
@@ -62,8 +67,9 @@ private lemma flat_iso_hom_comp {X' Z : Scheme.{u}} (e : X' ≅ X) (k : X ⟶ Z)
     Flat (e.hom ≫ k) :=
   inferInstance
 
-/-- The affine case of `flat_of_flat_baseChange_field`, for `Spec A ⟶ Spec B ⟶ Spec R`, by the
-algebraic criterion `Module.Flat.of_flat_fiber`. -/
+/-- The affine case of {forward}`AlgebraicGeometry.flat_of_flat_baseChange_field`, for
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} B \longrightarrow \operatorname{Spec} R`,
+by the algebraic criterion {name}`Module.Flat.of_flat_fiber`. -/
 private lemma flat_SpecMap_of_flat_baseChange_field {R B A : CommRingCat.{u}} (φ : B ⟶ A)
     (ψ : R ⟶ B) [IsFinite (Spec.map φ)] [LocallyOfFinitePresentation (Spec.map φ)]
     [Flat (Spec.map φ ≫ Spec.map ψ)]
@@ -146,10 +152,11 @@ private theorem flat_of_flat_baseChange_field (f : X ⟶ Y) (g : Y ⟶ S) [IsFin
   obtain ⟨ψ, rfl⟩ := Spec.map_surjective g
   exact flat_SpecMap_of_flat_baseChange_field φ ψ h
 
-/-- **The fibrewise criterion for flatness of a finite morphism.** Let `f : X ⟶ Y` be finite and
-locally of finite presentation, and `g : Y ⟶ S` such that `X` is flat over `S`. If for every
-point `s` of `S` the base change `X ×_Y Y_s ⟶ Y_s` of `f` to the fibre `Y_s` of `g` is flat, then
-`f` is flat. -/
+/-- *The fibrewise criterion for flatness of a finite morphism.* Let $`f : X \longrightarrow Y` be
+finite and locally of finite presentation, and $`g : Y \longrightarrow S` such that {lean}`X` is
+flat over {lean}`S`. If for every point $`s` of {lean}`S` the base change
+$`X \times_Y Y_s \longrightarrow Y_s` of {lean}`f` to the fibre $`Y_s` of {lean}`g` is flat, then
+{lean}`f` is flat. -/
 theorem Scheme.Hom.flat_of_flat_pullback_fiberι (f : X ⟶ Y) (g : Y ⟶ S) [IsFinite f]
     [LocallyOfFinitePresentation f] [Flat (f ≫ g)]
     (h : ∀ s : S, Flat (pullback.snd f (g.fiberι s))) : Flat f := by

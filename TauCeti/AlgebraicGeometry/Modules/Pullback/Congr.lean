@@ -6,26 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of modules along equal morphisms and commutative squares
 
-Morphisms of schemes along which modules are pulled back are often equal only propositionally,
-for instance when they are composites written in two ways, and the comparison
-`Scheme.Modules.pullbackCongr` between the pullbacks along equal morphisms then appears in
-equations between composites of pullback comparisons. This file records coherences between
-`Scheme.Modules.pullbackCongr`, the composition isomorphisms `Scheme.Modules.pullbackComp` and
-the comparisons `Scheme.Modules.pullbackCompIsoOfCommSq` of commutative squares, in the forms
-used to transport a compatibility of morphisms of modules from one presentation of the morphisms
-of schemes to another. They are used to glue modules level by level along the levels of an open
-cover of an adic thickening system.
+Morphisms of schemes along which modules are pulled back are often equal only propositionally, for
+instance when they are composites written in two ways, and the comparison
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackCongr)}`Scheme.Modules.pullbackCongr`
+between the pullbacks along equal morphisms then appears in equations between composites of pullback
+comparisons. This file records coherences between
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackCongr)}`Scheme.Modules.pullbackCongr`, the
+composition isomorphisms
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp` and the
+comparisons
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackCompIsoOfCommSq)}`Scheme.Modules.pullbackCompIsoOfCommSq`
+of commutative squares, in the forms used to transport a compatibility of morphisms of modules from
+one presentation of the morphisms of schemes to another. They are used to glue modules level by
+level along the levels of an open cover of an adic thickening system.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.pullbackCongr_hom_app_comp_pullbackComp_inv_app_comp_map_comp`:
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullbackCongr_hom_app_comp_pullbackComp_inv_app_comp_map_comp`:
   the two ways of pulling a morphism back around a commutative square agree.
-* `AlgebraicGeometry.Scheme.Modules.pullback_map_pullbackCongr_hom_app_comp_comp_of_commSq` and
-  `AlgebraicGeometry.Scheme.Modules.pullback_map_pullbackCongr_hom_app_comp_comp_of_comp_eq`:
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullback_map_pullbackCongr_hom_app_comp_comp_of_commSq`
+  and
+  {forward}`AlgebraicGeometry.Scheme.Modules.pullback_map_pullbackCongr_hom_app_comp_comp_of_comp_eq`:
   transport of a compatibility of morphisms of modules along equalities of morphisms of schemes.
 -/
 
@@ -38,9 +46,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 universe u
 
 /-- A coherence of the composition isomorphisms of pullback around a commutative square
-`lᵢ ≫ a' = a ≫ lⱼ` whose composites with morphisms `Lᵢ` and `Lⱼ` to `Y` are written as `Gᵢ` and
-`Gⱼ`: pulling a morphism `r : Lⱼ^* M ⟶ N` back to `Aᵢ` along either side of the square gives the
-same morphism. -/
+$`l_i \gg a' = a \gg l_j` whose composites with morphisms {lean}`Lᵢ` and {lean}`Lⱼ` to {lean}`Y` are
+written as {lean}`Gᵢ` and {lean}`Gⱼ`: pulling a morphism $`r : L_j^* M \longrightarrow N` back to
+{lean}`Aᵢ` along either side of the square gives the same morphism. -/
 lemma pullbackCongr_hom_app_comp_pullbackComp_inv_app_comp_map_comp
     {Aᵢ Aⱼ Bᵢ Bⱼ Y : Scheme.{u}} {a : Aᵢ ⟶ Aⱼ} {a' : Bᵢ ⟶ Bⱼ} {lᵢ : Aᵢ ⟶ Bᵢ} {lⱼ : Aⱼ ⟶ Bⱼ}
     {Lᵢ : Bᵢ ⟶ Y} {Lⱼ : Bⱼ ⟶ Y} {Gᵢ : Aᵢ ⟶ Y} {Gⱼ : Aⱼ ⟶ Y} (nat : lᵢ ≫ a' = a ≫ lⱼ)
@@ -74,9 +82,10 @@ lemma pullbackCongr_hom_app_comp_pullbackComp_inv_app_comp_map_comp
   simp
 
 /-- Transport of a compatibility of morphisms of modules around a commutative square
-`l ≫ b = a ≫ r` along equalities `a = a'` and `b = b'`: if pulling `τ` back along `a'` and
-following it by `ρ₀` agrees with pulling `ρ₁` back along `l` and following it by `t`, then the same
-holds after replacing `a'` and `b'` by `a` and `b`. -/
+$`l \gg b = a \gg r` along equalities $`a = a'` and $`b = b'`: if pulling {lean}`τ` back along
+{lean}`a'` and following it by {lean}`ρ₀` agrees with pulling {lean}`ρ₁` back along {lean}`l` and
+following it by {lean}`t`, then the same holds after replacing {lean}`a'` and {lean}`b'` by
+{lean}`a` and {lean}`b`. -/
 lemma pullback_map_pullbackCongr_hom_app_comp_comp_of_commSq {P₀ P₁ Q₀ Q₁ : Scheme.{u}}
     {l : P₀ ⟶ P₁} {r : Q₀ ⟶ Q₁} {a a' : P₀ ⟶ Q₀} {b b' : P₁ ⟶ Q₁} (ha : a = a') (hb : b = b')
     (w : l ≫ b = a ≫ r) {M₁ : Q₁.Modules} {M₀ : Q₀.Modules}
@@ -95,8 +104,9 @@ lemma pullback_map_pullbackCongr_hom_app_comp_comp_of_commSq {P₀ P₁ Q₀ Q�
     Iso.refl_hom, NatTrans.id_app, Category.id_comp, Iso.inv_hom_id_app_assoc]
   simp
 
-/-- Transport of a factorization `ρᵢ = (a^* ρⱼ) ≫ ψ` of morphisms out of pullbacks of `M` along
-`ℓᵢ = a ≫ ℓⱼ` to morphisms `fⱼ = ℓⱼ` and `fᵢ = ℓᵢ` equal to them. -/
+/-- Transport of a factorization $`\rho_i = (a^* \rho_j) \gg \psi` of morphisms out of pullbacks of
+{lean}`M` along $`\mathcal{l}_i = a \gg \mathcal{l}_j` to morphisms $`f_j = \mathcal{l}_j` and
+$`f_i = \mathcal{l}_i` equal to them. -/
 lemma pullback_map_pullbackCongr_hom_app_comp_comp_of_comp_eq {A B Y : Scheme.{u}} {a : A ⟶ B}
     {fⱼ ℓⱼ : B ⟶ Y} {fᵢ ℓᵢ : A ⟶ Y} (hⱼ : fⱼ = ℓⱼ) (hᵢ : fᵢ = ℓᵢ) (v : a ≫ ℓⱼ = ℓᵢ)
     {M : Y.Modules} {Nⱼ : B.Modules} {Nᵢ : A.Modules}

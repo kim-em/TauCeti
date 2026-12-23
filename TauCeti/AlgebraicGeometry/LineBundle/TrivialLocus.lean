@@ -20,66 +20,70 @@ import TauCeti.AlgebraicGeometry.LineBundle.FieldExtension
 import TauCeti.AlgebraicGeometry.LineBundle.Seesaw
 import TauCeti.AlgebraicGeometry.ResidueField
 import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The locus where a line bundle is trivial on the fibres
 
-Let `R` be a Noetherian ring and `X` a scheme proper over `Spec R` whose fibres
-`X_p = X ×_R κ(p)` are integral, and let `L` be a line bundle on `X` that is flat over `R`, as
-every line bundle is when `X` is flat over `R`. The set of primes `p` of `R` at which the
-restriction of `L` to the fibre `X_p` is trivial is closed in `Spec R`
-(`TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one`). This is the first half of the
-seesaw theorem.
+Let $`R` be a Noetherian ring and $`X` a scheme proper over $`\operatorname{Spec} R` whose fibres
+$`X_p = X \times_R \kappa(p)` are integral, and let $`L` be a line bundle on $`X` that is flat over
+$`R`, as every line bundle is when $`X` is flat over $`R`. The set of primes $`p` of $`R` at which
+the restriction of $`L` to the fibre $`X_p` is trivial is closed in $`\operatorname{Spec} R`
+({forward}`TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one`). This is the first half of
+the seesaw theorem.
 
 The proof combines two facts. On an integral scheme proper over a field, a line bundle is
 trivial exactly when both it and its dual have a nonzero global section
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.mk_eq_one_iff_exists_ne_zero_of_isField`): the
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.mk_eq_one_iff_exists_ne_zero_of_isField`): the
 product of the two sections is a nonzero, hence invertible, constant. So the locus is the
-intersection of the loci where `H⁰(X_p, L_p)` and `H⁰(X_p, L_p^∨)` are nonzero, and both are
+intersection of the loci where $`H^0(X_p, L_p)` and $`H^0(X_p, L_p^\vee)` are nonzero, and both are
 closed by the semicontinuity theorem
-(`TauCeti.AlgebraicGeometry.upperSemicontinuous_finrank_cohomology_fiber`).
+({name}`TauCeti.AlgebraicGeometry.upperSemicontinuous_finrank_cohomology_fiber`).
 
 For a geometrically integral morphism every fibre is integral, which gives the form
-`TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one_of_geometricallyIntegral`.
+{forward}`TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one_of_geometricallyIntegral`.
 
-Over an arbitrary locally Noetherian base `S`, let `f : X ⟶ S` be proper and flat with
-geometrically integral fibres. The set of points `s ∈ S` such that `L` is trivial on the fibre
-`X_s` is closed
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isClosed_setOf_pullback_fiberι_eq_one`). Since
+Over an arbitrary locally Noetherian base $`S`, let $`f : X \longrightarrow S` be proper and flat
+with geometrically integral fibres. The set of points $`s \in S` such that $`L` is trivial on the
+fibre $`X_s` is closed
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isClosed_setOf_pullback_fiberι_eq_one`). Since
 fibrewise triviality is compatible with restriction to an open subscheme of the base
-(`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_fiberι_pullback_eq_one_iff`), this follows
-from the affine case. It is the closedness input in the proof of the theorem of the cube, where
-the locus of points `w` of a connected base `W` over which a line bundle on `U × V × W`
-restricts trivially is shown to be both closed and open. The fibre `X_s` maps to the local scheme
-`X ×_S Spec 𝒪_{S,s}`, so a class trivial over the local scheme is trivial on the fibre
-(`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_fiberι_eq_one_of_pullback_fromSpecStalk`).
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_fiberι_pullback_eq_one_iff`), this
+follows from the affine case. It is the closedness input in the proof of the theorem of the cube,
+where the locus of points $`w` of a connected base $`W` over which a line bundle on
+$`U \times V \times W` restricts trivially is shown to be both closed and open. The fibre $`X_s`
+maps to the local scheme $`X \times_S \operatorname{Spec} \mathcal{O}_{S,s}`, so a class trivial
+over the local scheme is trivial on the fibre
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_fiberι_eq_one_of_pullback_fromSpecStalk`).
 
-Over a field `K`, closedness combines with the seesaw principle: a line-bundle class on
-`S ×_K X`, for `S` reduced and locally Noetherian and `X` proper and geometrically integral with a
-rational point `x₀`, that is trivial on the fibres over a dense set of points of `S` and along the
-section `s ↦ (s, x₀)` is trivial
-(`TauCeti.AlgebraicGeometry.LineBundleClass.eq_one_of_dense_setOf_pullback_fiberι_eq_one`).
+Over a field $`K`, closedness combines with the seesaw principle: a line-bundle class on
+$`S \times_K X`, for $`S` reduced and locally Noetherian and $`X` proper and geometrically integral
+with a rational point $`x_0`, that is trivial on the fibres over a dense set of points of $`S` and
+along the section $`s \mapsto (s, x_0)` is trivial
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_one_of_dense_setOf_pullback_fiberι_eq_one`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one`: the trivial locus of a line
-  bundle on the fibres of a proper family with integral fibres is closed;
-* `TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one_of_geometricallyIntegral`: the
-  same for a geometrically integral family;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isClosed_setOf_pullback_fiberι_eq_one`: the
+* {forward}`TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one`: the trivial locus of a
+  line bundle on the fibres of a proper family with integral fibres is closed;
+* {forward}`TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one_of_geometricallyIntegral`:
+  the same for a geometrically integral family;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isClosed_setOf_pullback_fiberι_eq_one`: the
   trivial locus of a line-bundle class on the fibres of a proper flat morphism with
   geometrically integral fibres over a locally Noetherian scheme is closed;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.pullback_fiberι_eq_one_of_pullback_fromSpecStalk`:
-  a class trivial over the local scheme at `s` is trivial on the fibre at `s`;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.eq_one_of_dense_setOf_pullback_fiberι_eq_one`: over
-  a field, a class on `S ×_K X` that is trivial on a dense set of fibres and along a section is
-  trivial.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_fiberι_eq_one_of_pullback_fromSpecStalk`:
+  a class trivial over the local scheme at $`s` is trivial on the fibre at $`s`;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_one_of_dense_setOf_pullback_fiberι_eq_one`:
+  over a field, a class on $`S \times_K X` that is trivial on a dense set of fibres and along a
+  section is trivial.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5, Corollary 6 (the seesaw theorem).
-* J. S. Milne, *Abelian Varieties* (2008), I, §5, the seesaw principle.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem III.12.8.
+* D. Mumford, _Abelian Varieties_, §5, Corollary 6 (the seesaw theorem).
+* J. S. Milne, _Abelian Varieties_ (2008), I, §5, the seesaw principle.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem III.12.8.
 -/
 
 public section
@@ -93,10 +97,10 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
-/-- **The trivial locus is closed.** Let `R` be a Noetherian ring and `X` a scheme proper over
-`Spec R` whose fibres `X_p = X ×_R κ(p)` are integral. For a line bundle `L` on `X` flat over
-`R`, the set of primes `p` such that the restriction of `L` to `X_p` is trivial is closed in
-`Spec R`. -/
+/-- *The trivial locus is closed.* Let {lean}`R` be a Noetherian ring and {lean}`X` a scheme proper
+over $`\operatorname{Spec} R` whose fibres $`X_p = X \times_R \kappa(p)` are integral. For a line
+bundle {lean}`L` on {lean}`X` flat over {lean}`R`, the set of primes $`p` such that the restriction
+of {lean}`L` to $`X_p` is trivial is closed in $`\operatorname{Spec} R`. -/
 theorem isClosed_setOf_pullback_mk_eq_one [IsNoetherianRing R] [IsProper (X ↘ Spec (.of R))]
     (hX : ∀ p : PrimeSpectrum R, IsIntegral (pullback (X ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R p.asIdeal.ResidueField)))))
@@ -138,10 +142,10 @@ theorem isClosed_setOf_pullback_mk_eq_one [IsNoetherianRing R] [IsProper (X ↘ 
     (and_congr (finrank_cohomology_zero_pos_iff_of_isProper K _).symm
       (finrank_cohomology_zero_pos_iff_of_isProper K _).symm)
 
-/-- **The trivial locus is closed, geometrically integral form.** For a scheme `X` proper and
-geometrically integral over the spectrum of a Noetherian ring `R` and a line bundle `L` on `X`
-flat over `R`, the set of primes `p` such that the restriction of `L` to the fibre
-`X ×_R κ(p)` is trivial is closed in `Spec R`. -/
+/-- *The trivial locus is closed, geometrically integral form.* For a scheme {lean}`X` proper and
+geometrically integral over the spectrum of a Noetherian ring {lean}`R` and a line bundle {lean}`L`
+on {lean}`X` flat over {lean}`R`, the set of primes $`p` such that the restriction of {lean}`L` to
+the fibre $`X \times_R \kappa(p)` is trivial is closed in $`\operatorname{Spec} R`. -/
 theorem isClosed_setOf_pullback_mk_eq_one_of_geometricallyIntegral [IsNoetherianRing R]
     [IsProper (X ↘ Spec (.of R))] [GeometricallyIntegral (X ↘ Spec (.of R))]
     (L : InvertibleSheaf X) (hL : ∀ x : X, Module.Flat R (L.obj.presheaf.stalk x)) :
@@ -158,10 +162,11 @@ section Affine
 variable [IsNoetherianRing R] [IsProper (X ↘ Spec (.of R))] [Flat (X ↘ Spec (.of R))]
   [GeometricallyIntegral (X ↘ Spec (.of R))]
 
-/-- Over a Noetherian affine base, the locus of fibres `(X ↘ Spec R).fiberι p` on which a
-line-bundle class is trivial is closed: this is
-`TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one_of_geometricallyIntegral`, with the
-fibre over `p` identified with the base change along `Spec κ(p) ⟶ Spec R`. -/
+/-- Over a Noetherian affine base, the locus of fibres {lean}`(X ↘ Spec (.of R)).fiberι` at $`p` on
+which a line-bundle class is trivial is closed: this is
+{name}`TauCeti.AlgebraicGeometry.isClosed_setOf_pullback_mk_eq_one_of_geometricallyIntegral`, with
+the fibre over $`p` identified with the base change along
+$`\operatorname{Spec} \kappa(p) \longrightarrow \operatorname{Spec} R`. -/
 private theorem isClosed_setOf_pullback_fiberι_eq_one_of_affine (c : LineBundleClass X) :
     IsClosed {p : Spec (.of R) | pullback ((X ↘ Spec (.of R)).fiberι p) c = 1} := by
   obtain ⟨L, rfl⟩ := mk_surjective c
@@ -186,9 +191,10 @@ end Affine
 
 variable {S : Scheme.{u}} [IsLocallyNoetherian S]
 
-/-- **The triviality locus is closed.** Let `f : X ⟶ S` be a proper flat morphism with
-geometrically integral fibres over a locally Noetherian scheme. For a line-bundle class `c` on `X`,
-the set of points `s ∈ S` such that `c` is trivial on the fibre `X_s` is closed. -/
+/-- *The triviality locus is closed.* Let $`f : X \longrightarrow S` be a proper flat morphism with
+geometrically integral fibres over a locally Noetherian scheme. For a line-bundle class {lean}`c` on
+{lean}`X`, the set of points $`s \in S` such that {lean}`c` is trivial on the fibre $`X_s` is
+closed. -/
 theorem isClosed_setOf_pullback_fiberι_eq_one {X : Scheme.{u}} (c : LineBundleClass X)
     (f : X ⟶ S) [IsProper f] [Flat f] [GeometricallyIntegral f] :
     IsClosed {s : S | pullback (f.fiberι s) c = 1} := by
@@ -219,8 +225,8 @@ theorem isClosed_setOf_pullback_fiberι_eq_one {X : Scheme.{u}} (c : LineBundleC
   rw [← Scheme.Hom.comp_apply, U.property.isoSpec_hom_fromSpec] at key
   exact key.symm
 
-/-- **The fibre lies over the local scheme.** A line-bundle class trivial over the local scheme
-`X ×_S Spec 𝒪_{S,s}` is trivial on the fibre `X_s`. -/
+/-- *The fibre lies over the local scheme.* A line-bundle class trivial over the local scheme
+$`X \times_S \operatorname{Spec} \mathcal{O}_{S,s}` is trivial on the fibre $`X_s`. -/
 theorem pullback_fiberι_eq_one_of_pullback_fromSpecStalk {X S : Scheme.{u}} (π : X ⟶ S) (s : S)
     {c : LineBundleClass X} (h : pullback (Limits.pullback.fst π (S.fromSpecStalk s)) c = 1) :
     pullback (π.fiberι s) c = 1 := by
@@ -239,10 +245,11 @@ variable {K : Type u} [Field K] {S X : Scheme.{u}} [S.Over (Spec (.of K))]
   [X.Over (Spec (.of K))] [IsReduced S] [IsLocallyNoetherian S] [IsProper (X ↘ Spec (.of K))]
   [GeometricallyIntegral (X ↘ Spec (.of K))]
 
-/-- **The seesaw principle from a dense trivial locus.** Let `X` be a proper geometrically integral
-scheme over a field `K` with a rational point `x₀`, and `S` a reduced locally Noetherian scheme
-over `K`. A line-bundle class on `S ×_K X` which is trivial along the section `s ↦ (s, x₀)` and on
-the fibres over a dense set of points of `S` is trivial. -/
+/-- *The seesaw principle from a dense trivial locus.* Let {lean}`X` be a proper geometrically
+integral scheme over a field {lean}`K` with a rational point {lean}`x₀`, and {lean}`S` a reduced
+locally Noetherian scheme over {lean}`K`. A line-bundle class on $`S \times_K X` which is trivial
+along the section $`s \mapsto (s, x_0)` and on the fibres over a dense set of points of {lean}`S` is
+trivial. -/
 theorem eq_one_of_dense_setOf_pullback_fiberι_eq_one {x₀ : Spec (.of K) ⟶ X}
     (hx₀ : x₀ ≫ (X ↘ Spec (.of K)) = 𝟙 _)
     (c : LineBundleClass (Limits.pullback (S ↘ Spec (.of K)) (X ↘ Spec (.of K))))

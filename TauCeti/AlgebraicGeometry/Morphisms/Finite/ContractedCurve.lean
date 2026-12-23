@@ -12,31 +12,35 @@ import TauCeti.AlgebraicGeometry.Morphisms.Finite.TargetLocal
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 import TauCeti.Topology.NoetherianSpace.ClosedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper morphisms that are not finite contract curves
 
-Let `f : X ⟶ Y` be a proper morphism to a quasi-compact scheme. By Zariski's main theorem in the
-form `AlgebraicGeometry.exists_isFinite_morphismRestrict_of_finite_preimage_singleton`, the
-morphism `f` is finite over a neighbourhood of every point with finite fibre. Every point of a
-quasi-compact scheme specializes to a closed point, so `f` is finite as soon as its fibres over the
-closed points of `Y` are finite
-(`Scheme.Hom.isFinite_iff_forall_isClosed_finite_preimage_singleton`).
+Let $`f : X \longrightarrow Y` be a proper morphism to a quasi-compact scheme. By Zariski's main
+theorem in the form
+{name}`AlgebraicGeometry.exists_isFinite_morphismRestrict_of_finite_preimage_singleton`, the
+morphism $`f` is finite over a neighbourhood of every point with finite fibre. Every point of a
+quasi-compact scheme specializes to a closed point, so $`f` is finite as soon as its fibres over the
+closed points of $`Y` are finite
+({forward (full := AlgebraicGeometry.Scheme.Hom.isFinite_iff_forall_isClosed_finite_preimage_singleton)}`Scheme.Hom.isFinite_iff_forall_isClosed_finite_preimage_singleton`).
 
-If `f` is not finite, some fibre `X_y` over a closed point `y` is therefore infinite. It is of
-finite type over the residue field `κ(y)`, so it has a point that is not closed, and hence a point
-of height one. The reduced closure of that point is an integral closed curve in `X_y`
-(`Scheme.Hom.exists_curve_in_fiber_of_not_isFinite`), which `f` contracts to the point `y`. This
-is the geometric input of the ampleness criterion
-`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.isAmple_mk`: a line bundle
-pulled back along `f` has degree zero on such a curve.
+If $`f` is not finite, some fibre $`X_y` over a closed point $`y` is therefore infinite. It is of
+finite type over the residue field $`\kappa(y)`, so it has a point that is not closed, and hence a
+point of height one. The reduced closure of that point is an integral closed curve in $`X_y`
+({forward (full := AlgebraicGeometry.Scheme.Hom.exists_curve_in_fiber_of_not_isFinite)}`Scheme.Hom.exists_curve_in_fiber_of_not_isFinite`),
+which $`f` contracts to the point $`y`. This is the geometric input of the ampleness criterion
+{name (scope := "TauCeti.AlgebraicGeometry.IntersectionNumber.Ample")}`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.isAmple_mk`:
+a line bundle pulled back along $`f` has degree zero on such a curve.
 
 ## References
 
 * [The Stacks Project, Lemma 37.44.1, Tag 02UP](https://stacks.math.columbia.edu/tag/02UP).
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Exercise 11.2.
-* The two statements are adapted from
-  [QPainleve's curves in fibres of proper morphisms](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Morphisms/Finite.lean)
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Exercise 11.2.
+* The two statements are adapted from [QPainleve's curves in fibres of proper
+  morphisms](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Morphisms/Finite.lean)
   (Apache-2.0).
 -/
 
@@ -50,7 +54,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [CompactSpace Y]
 
-/-- **Finiteness is tested on the fibres over closed points.** A proper morphism to a
+/-- *Finiteness is tested on the fibres over closed points.* A proper morphism to a
 quasi-compact scheme is finite exactly when its fibres over the closed points are finite. -/
 theorem isFinite_iff_forall_isClosed_finite_preimage_singleton :
     IsFinite f ↔ ∀ y : Y, IsClosed ({y} : Set Y) → (f ⁻¹' {y}).Finite := by
@@ -67,9 +71,9 @@ theorem isFinite_iff_forall_isClosed_finite_preimage_singleton :
 
 attribute [local instance] specializationOrder
 
-/-- **A proper morphism that is not finite contracts a curve.** If a proper morphism `f` to a
-quasi-compact scheme is not finite, then some fibre `X_y` over a closed point `y` contains an
-integral closed subscheme `C` of dimension one. -/
+/-- *A proper morphism that is not finite contracts a curve.* If a proper morphism {lean}`f` to a
+quasi-compact scheme is not finite, then some fibre $`X_y` over a closed point $`y` contains an
+integral closed subscheme $`C` of dimension one. -/
 theorem exists_curve_in_fiber_of_not_isFinite (hf : ¬ IsFinite f) :
     ∃ y : Y, IsClosed ({y} : Set Y) ∧ ∃ (C : Scheme.{u}) (i : C ⟶ f.fiber y),
       IsClosedImmersion i ∧ IsIntegral C ∧ topologicalKrullDim C = 1 := by

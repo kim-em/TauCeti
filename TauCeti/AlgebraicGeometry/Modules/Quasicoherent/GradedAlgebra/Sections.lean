@@ -8,40 +8,47 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Sections
 public import TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the direct-sum algebra of a graded quasicoherent algebra
 
-Let `A = (Aₙ)ₙ` be a graded quasicoherent algebra on a scheme `X` and let `U` be an open of `X`.
-There are two rings attached to `A` over `U`: the graded ring `⨁ n, Γ(Aₙ, U)` of sections of the
-homogeneous components, with its native graded multiplication
-(`CategoryTheory.CommMon.gCommRingSections`), and the ring `Γ(⨁ₙ Aₙ, U)` of sections of the
-direct-sum algebra (`GradedQuasicoherentAlgebra.toQuasicoherentAlgebra`). The inclusions of the
-summands `Aₙ ⟶ ⨁ₙ Aₙ` induce a `Γ(X, U)`-algebra homomorphism
+Let $`A = (A_n)_n` be a graded quasicoherent algebra on a scheme $`X` and let $`U` be an open of
+$`X`. There are two rings attached to $`A` over $`U`: the graded ring $`\bigoplus n, \Gamma(A_n, U)`
+of sections of the homogeneous components, with its native graded multiplication
+({name}`CategoryTheory.CommMon.gCommRingSections`), and the ring $`\Gamma(\bigoplus_n A_n, U)` of
+sections of the direct-sum algebra
+({name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.toQuasicoherentAlgebra)}`GradedQuasicoherentAlgebra.toQuasicoherentAlgebra`).
+The inclusions of the summands $`A_n \longrightarrow \bigoplus_n A_n` induce a
+$`\Gamma(X, U)`-algebra homomorphism
 
-`⨁ n, Γ(Aₙ, U) → Γ(⨁ₙ Aₙ, U)`,
+$`\bigoplus_n \Gamma(A_n, U) \to \Gamma(\bigoplus_n A_n, U)`,
 
-compatible with restriction and with morphisms of graded algebras. When `U` is affine it is an
+compatible with restriction and with morphisms of graded algebras. When $`U` is affine it is an
 isomorphism, because sections over an affine open commute with direct sums of quasicoherent
 sheaves. So over an affine open the coordinate ring of the direct-sum algebra, which is the ring
-of an affine chart of its relative spectrum, is the graded ring of sections of `A`, with its
+of an affine chart of its relative spectrum, is the graded ring of sections of $`A`, with its
 grading.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.gradedSectionsHom`: the algebra
-  homomorphism `⨁ n, Γ(Aₙ, U) → Γ(⨁ₙ Aₙ, U)`, which sends a homogeneous section to its image in
-  the direct sum (`gradedSectionsHom_of`);
-* `GradedQuasicoherentAlgebra.restrictSections_gradedSectionsHom` and
-  `GradedQuasicoherentAlgebra.toQuasicoherentAlgebra_map_app_gradedSectionsHom`: its
-  compatibility with restriction and with morphisms of graded quasicoherent algebras;
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.gradedSectionsHom_bijective` and
-  `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.gradedSectionsEquiv`: over an affine
-  open it is an isomorphism of `Γ(X, U)`-algebras.
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.gradedSectionsHom`: the algebra
+  homomorphism $`\bigoplus_n \Gamma(A_n, U) \to \Gamma(\bigoplus_n A_n, U)`, which sends a
+  homogeneous section to its image in the direct sum
+  ({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.gradedSectionsHom_of)}`gradedSectionsHom_of`);
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.restrictSections_gradedSectionsHom)}`GradedQuasicoherentAlgebra.restrictSections_gradedSectionsHom`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.toQuasicoherentAlgebra_map_app_gradedSectionsHom)}`GradedQuasicoherentAlgebra.toQuasicoherentAlgebra_map_app_gradedSectionsHom`:
+  its compatibility with restriction and with morphisms of graded quasicoherent algebras;
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.gradedSectionsHom_bijective` and
+  {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.gradedSectionsEquiv`: over an
+  affine open it is an isomorphism of $`\Gamma(X, U)`-algebras.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 and Exercise II.5.17.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 and Exercise II.5.17.
 -/
 
 public section
@@ -60,7 +67,7 @@ namespace GradedQuasicoherentAlgebra
 
 variable {X : Scheme.{u}} (A : GradedQuasicoherentAlgebra X) (U : X.Opens)
 
-/-- The inclusion of the summand `A₀` sends the unit of the graded ring of sections to the unit
+/-- The inclusion of the summand $`A_0` sends the unit of the graded ring of sections to the unit
 of the sections of the direct-sum algebra. -/
 private lemma ιTotal_app_gOne :
     (ιTotal A 0).app U (GradedMonoid.GOne.one (A := fun n ↦ Γ(A.obj.X n, U))) = 1 := by
@@ -83,22 +90,23 @@ private lemma ιTotal_app_gMul {i j : ℕ} (x : Γ(A.obj.X i, U)) (y : Γ(A.obj.
   exact (ConcreteCategory.congr_hom (congrArg (Scheme.Modules.Hom.app · U) h) _).trans
     (congrArg (μ[(toQuasicoherentAlgebra.obj A).obj.X].app U) hμ.symm)
 
-/-- The `Γ(X, U)`-algebra homomorphism `⨁ n, Γ(Aₙ, U) → Γ(⨁ₙ Aₙ, U)` from the graded ring of
-sections of a graded quasicoherent algebra to the sections of its direct-sum algebra, induced by
-the inclusions of the homogeneous summands. -/
+/-- The $`\Gamma(X, U)`-algebra homomorphism
+$`\bigoplus_n \Gamma(A_n, U) \to \Gamma(\bigoplus_n A_n, U)` from the graded ring of sections of a
+graded quasicoherent algebra to the sections of its direct-sum algebra, induced by the inclusions of
+the homogeneous summands. -/
 def gradedSectionsHom :
     (⨁ n, Γ(A.obj.X n, U)) →ₐ[Γ(X, U)] Γ((toQuasicoherentAlgebra.obj A).obj.X, U) :=
   DirectSum.toAlgebra _ _ (fun n ↦ ((Scheme.Modules.sectionsFunctor U).map (ιTotal A n)).hom)
     (ιTotal_app_gOne A U) (ιTotal_app_gMul A U)
 
-/-- A homogeneous section of degree `n` is sent to its image under the inclusion of the summand
-`Aₙ` into the direct-sum algebra. -/
+/-- A homogeneous section of degree {lean}`n` is sent to its image under the inclusion of the
+summand $`A_n` into the direct-sum algebra. -/
 @[simp]
 lemma gradedSectionsHom_of (n : ℕ) (x : Γ(A.obj.X n, U)) :
     gradedSectionsHom A U (DirectSum.of _ n x) = (ιTotal A n).app U x :=
   (DirectSum.toAlgebra_apply _ _ _ _ _ _).trans (DirectSum.toSemiring_of _ _ _ _ _)
 
-/-- The comparison of sections commutes with restriction along an inclusion of opens `V ≤ U`. -/
+/-- The comparison of sections commutes with restriction along an inclusion of opens $`V \le U`. -/
 lemma restrictSections_gradedSectionsHom {V : X.Opens} (i : V ⟶ U)
     (x : ⨁ n, Γ(A.obj.X n, U)) :
     (toQuasicoherentAlgebra.obj A).obj.restrictSections i (gradedSectionsHom A U x) =
@@ -111,8 +119,8 @@ lemma restrictSections_gradedSectionsHom {V : X.Opens} (i : V ⟶ U)
     exact (PresheafOfModules.naturality_apply (ιTotal A n).val i.op x).symm
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- The comparison of sections is natural in the graded quasicoherent algebra: the algebra
-morphism induced on direct sums by a graded morphism `f` corresponds to the map induced by `f` on
+/-- The comparison of sections is natural in the graded quasicoherent algebra: the algebra morphism
+induced on direct sums by a graded morphism {lean}`f` corresponds to the map induced by {lean}`f` on
 graded rings of sections. -/
 lemma toQuasicoherentAlgebra_map_app_gradedSectionsHom {B : GradedQuasicoherentAlgebra X}
     (f : A ⟶ B) (x : ⨁ n, Γ(A.obj.X n, U)) :
@@ -134,8 +142,8 @@ lemma toQuasicoherentAlgebra_map_app_gradedSectionsHom {B : GradedQuasicoherentA
     exact (congrArg _ (map_add _ x y)).trans ((map_add _ _ _).trans
       ((congrArg₂ (· + ·) hx hy).trans ((congrArg _ (map_add _ x y)).trans (map_add _ _ _)).symm))
 
-/-- Over an affine open, the comparison `⨁ n, Γ(Aₙ, U) → Γ(⨁ₙ Aₙ, U)` is bijective: sections over
-an affine open commute with direct sums of quasicoherent sheaves. -/
+/-- Over an affine open, the comparison $`\bigoplus_n \Gamma(A_n, U) \to \Gamma(\bigoplus_n A_n, U)`
+is bijective: sections over an affine open commute with direct sums of quasicoherent sheaves. -/
 theorem gradedSectionsHom_bijective (hU : IsAffineOpen U) :
     Function.Bijective (gradedSectionsHom A U) := by
   let F := Scheme.Modules.sectionsFunctor U
@@ -154,21 +162,21 @@ theorem gradedSectionsHom_bijective (hU : IsAffineOpen U) :
   exact (congrArg Function.Bijective (funext h)).mpr
     (toModule_sectionsFunctor_map_bijective (isColimitιTotal A) hU)
 
-/-- Over an affine open `U`, the graded ring of sections `⨁ n, Γ(Aₙ, U)` of a graded
-quasicoherent algebra is isomorphic, as a `Γ(X, U)`-algebra, to the sections of its direct-sum
-algebra. -/
+/-- Over an affine open {lean}`U`, the graded ring of sections $`\bigoplus n, \Gamma(A_n, U)` of a
+graded quasicoherent algebra is isomorphic, as a $`\Gamma(X, U)`-algebra, to the sections of its
+direct-sum algebra. -/
 def gradedSectionsEquiv (hU : IsAffineOpen U) :
     (⨁ n, Γ(A.obj.X n, U)) ≃ₐ[Γ(X, U)] Γ((toQuasicoherentAlgebra.obj A).obj.X, U) :=
   AlgEquiv.ofBijective (gradedSectionsHom A U) (gradedSectionsHom_bijective A U hU)
 
-/-- The isomorphism of sections over an affine open is the comparison `gradedSectionsHom`. -/
+/-- The isomorphism of sections over an affine open is the comparison {name}`gradedSectionsHom`. -/
 @[simp]
 lemma gradedSectionsEquiv_apply (hU : IsAffineOpen U) (x : ⨁ n, Γ(A.obj.X n, U)) :
     gradedSectionsEquiv A U hU x = gradedSectionsHom A U x :=
   (rfl)
 
-/-- The inverse isomorphism sends the image of a section of `Aₙ` in the direct-sum algebra back
-to the homogeneous section of degree `n`. -/
+/-- The inverse isomorphism sends the image of a section of $`A_n` in the direct-sum algebra back
+to the homogeneous section of degree {lean}`n`. -/
 @[simp]
 lemma gradedSectionsEquiv_symm_ιTotal_app (hU : IsAffineOpen U) (n : ℕ)
     (x : Γ(A.obj.X n, U)) :

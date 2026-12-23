@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.LocalRing.ResidueField.Fiber.Length
 import Mathlib.AlgebraicGeometry.OpenImmersion
 import TauCeti.Algebra.Module.Equiv.Length
 
+set_option doc.verso true
+
 /-!
 # Local lengths of scheme-theoretic fibres
 
@@ -19,9 +21,11 @@ a module over itself. For the fibre of a map between affine schemes, this is the
 of the appropriate localization of the affine fibre algebra.
 
 The definition and affine comparison adapt AxiomMath/Mordell at revision
-`5678849972bbad0fb58362c61b553f413a33c86a`,
-`Mordell/AlgebraicGeometry/Norm/FibreMultiplicity.lean`, lines 34–42, and
-`Mordell/AlgebraicGeometry/Norm/FibreValues.lean`, lines 155–216 (Apache 2.0).
+[5678849972bbad0fb58362c61b553f413a33c86a](https://github.com/AxiomMath/Mordell/commit/5678849972bbad0fb58362c61b553f413a33c86a),
+[Mordell/AlgebraicGeometry/Norm/FibreMultiplicity.lean](https://github.com/AxiomMath/Mordell/blob/5678849972bbad0fb58362c61b553f413a33c86a/Mordell/AlgebraicGeometry/Norm/FibreMultiplicity.lean#L34-L42),
+lines 34–42, and
+[Mordell/AlgebraicGeometry/Norm/FibreValues.lean](https://github.com/AxiomMath/Mordell/blob/5678849972bbad0fb58362c61b553f413a33c86a/Mordell/AlgebraicGeometry/Norm/FibreValues.lean#L155-L216),
+lines 155–216 (Apache 2.0).
 -/
 
 public section
@@ -73,7 +77,7 @@ open PrimeSpectrum (primesOverOrderIsoFiber)
 
 variable (p : Ideal R) [p.IsPrime]
 
-/-- The point of the scheme-theoretic fibre corresponding to a prime over `p`. -/
+/-- The point of the scheme-theoretic fibre corresponding to a prime over {lean}`p`. -/
 noncomputable def primesOverFiberPoint (q : p.primesOver S) :
     (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber ⟨p, inferInstance⟩ :=
   (Spec.fiberToSpecResidueFieldIso R S ⟨p, inferInstance⟩).inv.left
@@ -88,7 +92,7 @@ theorem fiberToSpecResidueFieldIso_hom_left_primesOverFiberPoint (q : p.primesOv
   exact Scheme.inv_hom_apply
     (Arrow.leftFunc.mapIso (Spec.fiberToSpecResidueFieldIso R S ⟨p, inferInstance⟩)) _
 
-/-- The point of the scheme-theoretic fibre corresponding to a prime over `p` projects back
+/-- The point of the scheme-theoretic fibre corresponding to a prime over {lean}`p` projects back
 to that prime in the source scheme. -/
 @[simp]
 theorem fiberι_apply_primesOverFiberPoint (q : p.primesOver S) :

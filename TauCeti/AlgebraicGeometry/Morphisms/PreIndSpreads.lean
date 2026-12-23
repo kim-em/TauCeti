@@ -10,25 +10,28 @@ public import TauCeti.CategoryTheory.MorphismProperty.Ind
 import Mathlib.Order.Filter.Germ.Basic
 import TauCeti.Algebra.Category.Ring.AdjoinFinset
 import TauCeti.RingTheory.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change stability from spreading out
 
-The instance `AlgebraicGeometry.HasRingHomProperty.isStableUnderBaseChange_of_preIndSpreads`
-shows that a scheme morphism property given by a local ring homomorphism property that
-spreads out of filtered colimits is stable under arbitrary base change.
+The instance
+{forward}`AlgebraicGeometry.HasRingHomProperty.isStableUnderBaseChange_of_preIndSpreads` shows that
+a scheme morphism property given by a local ring homomorphism property that spreads out of filtered
+colimits is stable under arbitrary base change.
 
-For a ring map `f : A →+* B`, consider
-the ring of pairs `(a, x)` where the sequence `x : ℕ → B` is eventually equal to `f a`.
-The projection to `A` splits. By
-`CategoryTheory.MorphismProperty.exists_isPushout_of_isSplitEpi`, a model over `A`
-lifts to this ring. Spread the lift out again over a finitely generated subring.
-On this subring the composite to `B` agrees with evaluation at a sufficiently large index.
-Evaluation induces an open immersion, so Zariski locality gives the property over `B`.
+For a ring map $`f` from $`A` to $`B`, consider the ring of pairs $`(a, x)` where the sequence
+$`x : \mathbb{N} \to B` is eventually equal to $`f(a)`. The projection to $`A` splits. By
+{name}`CategoryTheory.MorphismProperty.exists_isPushout_of_isSplitEpi`, a model over $`A` lifts to
+this ring. Spread the lift out again over a finitely generated subring. On this subring the
+composite to $`B` agrees with evaluation at a sufficiently large index. Evaluation induces an open
+immersion, so Zariski locality gives the property over $`B`.
 
-The open immersion argument adapts the proof for `Pi.evalRingHom` in
-`Mathlib.AlgebraicGeometry.Limits` to the ring of pairs, using the idempotent
-`(0, Pi.single m 1)` for evaluation at `m`.
+The open immersion argument adapts the proof for {name}`Pi.evalRingHom` in
+{module}`Mathlib.AlgebraicGeometry.Limits` to the ring of pairs, using the idempotent
+$`(0, s)` with $`s` the function {name}`Pi.single` at $`m` with value $`1` for evaluation at $`m`.
 -/
 
 public section

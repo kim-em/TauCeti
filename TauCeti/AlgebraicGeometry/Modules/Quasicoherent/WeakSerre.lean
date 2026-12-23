@@ -12,29 +12,36 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Kernels
 
 import TauCeti.AlgebraicGeometry.Cohomology.Affine
 import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-coherent sheaves form a weak Serre subcategory
 
 On any scheme, an extension of a quasi-coherent sheaf of modules by a quasi-coherent sheaf of
-modules is quasi-coherent: if `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` is a short exact sequence of `𝒪_X`-modules
-with `M₁` and `M₃` quasi-coherent, then so is `M₂`
-(`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_isClosedUnderExtensions`). With the closure of
-quasi-coherent sheaves under kernels, cokernels and small colimits, this makes quasi-coherent
-sheaves a weak Serre subcategory of all `𝒪_X`-modules, closed under coproducts. These closure
-properties are recorded for `AlgebraicGeometry.Scheme.Modules.isQuasicoherent`, quasi-coherence as
-a property of objects of `X.Modules`; Mathlib's `SheafOfModules.isQuasicoherent` is the same
-property for the underlying category of sheaves of modules, whose category structure typeclass
-search does not identify with that of `X.Modules`. They show that the complexes with
-quasi-coherent cohomology sheaves form a triangulated subcategory of the derived category of
-`𝒪_X`-modules, closed under coproducts.
+modules is quasi-coherent: if
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` is a short exact
+sequence of $`\mathcal{O}_X`-modules with $`M_1` and $`M_3` quasi-coherent, then so is $`M_2`
+({forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_isClosedUnderExtensions`). With the
+closure of quasi-coherent sheaves under kernels, cokernels and small colimits, this makes
+quasi-coherent sheaves a weak Serre subcategory of all $`\mathcal{O}_X`-modules, closed under
+coproducts. These closure properties are recorded for
+{forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent`, quasi-coherence as a property of
+objects of {name (full := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules`; Mathlib's
+{name}`SheafOfModules.isQuasicoherent` is the same property for the underlying category of sheaves
+of modules, whose category structure typeclass search does not identify with that of
+{name (full := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules`. They show that the complexes
+with quasi-coherent cohomology sheaves form a triangulated subcategory of the derived category of
+$`\mathcal{O}_X`-modules, closed under coproducts.
 
 ## Implementation notes
 
-On `Spec R`, Serre's vanishing theorem `H¹(Spec R, M₁) = 0` makes the global sections of the
-sequence short exact. Applying `M ↦ M~` and comparing with the given sequence through the counit
-`Γ(M)~ ⟶ M`, which is an isomorphism on `M₁` and `M₃`, the five lemma shows that it is an
-isomorphism on `M₂`. The general case follows by restriction to affine opens.
+On $`\operatorname{Spec} R`, Serre's vanishing theorem $`H^1(\operatorname{Spec} R, M_1) = 0` makes
+the global sections of the sequence short exact. Applying $`M \mapsto \widetilde{M}` and comparing
+with the given sequence through the counit $`\widetilde{\Gamma(M)} \longrightarrow M`, which is an
+isomorphism on $`M_1` and $`M_3`, the five lemma shows that it is an isomorphism on $`M_2`. The
+general case follows by restriction to affine opens.
 
 ## References
 
@@ -113,34 +120,34 @@ universe w w' u
 
 variable (X : Scheme.{u})
 
-/-- Quasi-coherence, as a property of objects of `X.Modules`. It is Mathlib's
-`SheafOfModules.isQuasicoherent X.ringCatSheaf`, stated for the category structure of `X.Modules`
-so that typeclass search finds its closure properties there. -/
+/-- Quasi-coherence, as a property of objects of {lean}`X.Modules`. It is Mathlib's
+{lean}`SheafOfModules.isQuasicoherent X.ringCatSheaf`, stated for the category structure of
+{lean}`X.Modules` so that typeclass search finds its closure properties there. -/
 abbrev isQuasicoherent : ObjectProperty X.Modules :=
   SheafOfModules.isQuasicoherent X.ringCatSheaf
 
-/-- Quasi-coherence is invariant under isomorphisms of `𝒪_X`-modules. -/
+/-- Quasi-coherence is invariant under isomorphisms of $`\mathcal{O}_X`-modules. -/
 instance : (isQuasicoherent X).IsClosedUnderIsomorphisms :=
   inferInstanceAs (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderIsomorphisms
 
-/-- The zero `𝒪_X`-module is quasi-coherent. -/
+/-- The zero $`\mathcal{O}_X`-module is quasi-coherent. -/
 instance : (isQuasicoherent X).ContainsZero :=
   inferInstanceAs (SheafOfModules.isQuasicoherent X.ringCatSheaf).ContainsZero
 
-/-- Kernels of morphisms between quasi-coherent `𝒪_X`-modules are quasi-coherent. -/
+/-- Kernels of morphisms between quasi-coherent $`\mathcal{O}_X`-modules are quasi-coherent. -/
 instance : (isQuasicoherent X).IsClosedUnderKernels :=
   inferInstanceAs (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderKernels
 
-/-- Cokernels of morphisms between quasi-coherent `𝒪_X`-modules are quasi-coherent. -/
+/-- Cokernels of morphisms between quasi-coherent $`\mathcal{O}_X`-modules are quasi-coherent. -/
 instance : (isQuasicoherent X).IsClosedUnderCokernels :=
   inferInstanceAs (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderCokernels
 
-/-- Extensions of quasi-coherent `𝒪_X`-modules are quasi-coherent. -/
+/-- Extensions of quasi-coherent $`\mathcal{O}_X`-modules are quasi-coherent. -/
 instance : (isQuasicoherent X).IsClosedUnderExtensions :=
   inferInstanceAs (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderExtensions
 
-/-- Colimits of essentially `u`-small diagrams of quasi-coherent `𝒪_X`-modules are
-quasi-coherent; in particular so are coproducts of `u`-small families. -/
+/-- Colimits of essentially $`u`-small diagrams of quasi-coherent $`\mathcal{O}_X`-modules are
+quasi-coherent; in particular so are coproducts of $`u`-small families. -/
 instance (J : Type w) [Category.{w'} J] [EssentiallySmall.{u} J] :
     (isQuasicoherent X).IsClosedUnderColimitsOfShape J :=
   inferInstanceAs ((SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderColimitsOfShape J)

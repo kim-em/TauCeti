@@ -7,35 +7,41 @@ module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a modification
 
-For a morphism of schemes `f : X ⟶ Y`, the iso locus `f.isoLocus` is the largest open of `Y` over
-which `f` is an isomorphism, and its closed complement `f.centre` is the set of points over which
-`f` fails to be an isomorphism (`TauCeti/AlgebraicGeometry/Morphisms/IsoLocus.lean`). For a
-modification the iso locus contains the dense open of the definition, so it is dense and the
-centre is nowhere dense.
+For a morphism of schemes $`f : X \longrightarrow Y`, the iso locus
+{name}`AlgebraicGeometry.Scheme.Hom.isoLocus` of $`f` is the largest open of $`Y` over which $`f` is
+an isomorphism, and its closed complement {name}`AlgebraicGeometry.Scheme.Hom.centre` of $`f` is the
+set of points over which $`f` fails to be an isomorphism
+({module}`TauCeti.AlgebraicGeometry.Morphisms.IsoLocus`). For a modification the iso locus contains
+the dense open of the definition, so it is dense and the centre is nowhere dense.
 
-A *modification witness* (`IsModification.Witness f U`) is an open `U ⊆ Y` that is dense, has
-dense preimage `f⁻¹(U)` in `X`, and over which `f` is an isomorphism. A proper morphism is a
-modification exactly when it has a witness, and the iso locus of a modification is the largest
-witness.
+A _modification witness_
+({forward_lean (ns := TauCeti.AlgebraicGeometry.IsModification.Witness)}`IsModification.Witness f U`)
+is an open $`U \subseteq Y` that is dense, has dense preimage $`f^{-1}(U)` in $`X`, and over which
+$`f` is an isomorphism. A proper morphism is a modification exactly when it has a witness, and the
+iso locus of a modification is the largest witness.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.IsModification.Witness f U`: `U` is a dense open of `Y` with dense
-  preimage over which `f` is an isomorphism.
+* {forward_lean}`TauCeti.AlgebraicGeometry.IsModification.Witness f U`: $`U` is a dense open of $`Y`
+  with dense preimage over which $`f` is an isomorphism.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsModification.iff_exists_witness`: a proper morphism is a
+* {forward}`TauCeti.AlgebraicGeometry.IsModification.iff_exists_witness`: a proper morphism is a
   modification exactly when it has a witness.
-* `TauCeti.AlgebraicGeometry.IsModification.witness_isoLocus`: the iso locus of a modification is
-  a witness, and it contains every witness (`IsModification.Witness.le_isoLocus`).
-* `TauCeti.AlgebraicGeometry.IsModification.dense_isoLocus` and
-  `TauCeti.AlgebraicGeometry.IsModification.isNowhereDense_centre`: for a modification, the iso
-  locus is dense and the centre is nowhere dense.
+* {forward}`TauCeti.AlgebraicGeometry.IsModification.witness_isoLocus`: the iso locus of a
+  modification is a witness, and it contains every witness
+  ({forward (full := TauCeti.AlgebraicGeometry.IsModification.Witness.le_isoLocus)}`IsModification.Witness.le_isoLocus`).
+* {forward}`TauCeti.AlgebraicGeometry.IsModification.dense_isoLocus` and
+  {forward}`TauCeti.AlgebraicGeometry.IsModification.isNowhereDense_centre`: for a modification, the
+  iso locus is dense and the centre is nowhere dense.
 
 ## References
 
@@ -52,15 +58,15 @@ universe u
 
 variable {X Y : Scheme.{u}}
 
-/-- A *modification witness* for `f : X ⟶ Y` is an open `U ⊆ Y` that is dense, has dense preimage
-`f⁻¹(U)` in `X`, and over which `f` is an isomorphism. A proper morphism with a witness is a
-modification (`IsModification.of_witness`). -/
+/-- A _modification witness_ for $`f : X \longrightarrow Y` is an open $`U \subseteq Y` that is
+dense, has dense preimage $`f^{-1}(U)` in {lean}`X`, and over which {lean}`f` is an isomorphism. A
+proper morphism with a witness is a modification ({forward}`IsModification.of_witness`). -/
 structure IsModification.Witness (f : X ⟶ Y) (U : Y.Opens) : Prop where
-  /-- The open `U` is dense in `Y`. -/
+  /-- The open {lean}`U` is dense in {lean}`Y`. -/
   dense : Dense (U : Set Y)
-  /-- The preimage `f⁻¹(U)` is dense in `X`. -/
+  /-- The preimage $`f^{-1}(U)` is dense in {lean}`X`. -/
   dense_preimage : Dense (f ⁻¹ᵁ U : Set X)
-  /-- `f` restricts to an isomorphism `f⁻¹(U) ≅ U`. -/
+  /-- {lean}`f` restricts to an isomorphism $`f^{-1}(U) \cong U`. -/
   isIso : IsIso (f ∣_ U)
 
 namespace IsModification
@@ -88,12 +94,12 @@ theorem witness_top (f : X ⟶ Y) [IsIso f] : Witness f ⊤ :=
 theorem Witness.le_isoLocus {f : X ⟶ Y} {U : Y.Opens} (h : Witness f U) : U ≤ f.isoLocus :=
   f.le_isoLocus_iff.mpr h.isIso
 
-/-- A larger open over which `f` is still an isomorphism is again a witness. -/
+/-- A larger open over which {lean}`f` is still an isomorphism is again a witness. -/
 theorem Witness.mono {f : X ⟶ Y} {U U' : Y.Opens} (h : Witness f U) (hUU' : U ≤ U')
     (hU' : IsIso (f ∣_ U')) : Witness f U' :=
   ⟨h.dense.mono hUU', h.dense_preimage.mono (f.preimage_mono hUU'), hU'⟩
 
-/-- The iso locus of a modification is a witness, the largest one (`Witness.le_isoLocus`). -/
+/-- The iso locus of a modification is a witness, the largest one ({name}`Witness.le_isoLocus`). -/
 theorem witness_isoLocus (f : X ⟶ Y) [IsModification f] : Witness f f.isoLocus := by
   obtain ⟨U, hU⟩ := exists_witness f
   exact hU.mono hU.le_isoLocus inferInstance
@@ -103,8 +109,8 @@ theorem dense_isoLocus (f : X ⟶ Y) [IsModification f] : Dense (f.isoLocus : Se
   obtain ⟨U, hU, -, hf⟩ := exists_isIso_morphismRestrict (f := f)
   exact hU.mono (f.le_isoLocus_iff.mpr hf)
 
-/-- The centre of a modification is nowhere dense: it is closed, and `f` is an isomorphism over
-its dense complement. -/
+/-- The centre of a modification is nowhere dense: it is closed, and {lean}`f` is an isomorphism
+over its dense complement. -/
 theorem isNowhereDense_centre (f : X ⟶ Y) [IsModification f] : IsNowhereDense f.centre := by
   rw [f.isClosed_centre.isNowhereDense_iff, interior_eq_empty_iff_dense_compl,
     Scheme.Hom.compl_centre]

@@ -8,15 +8,21 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.KFlat
 public import TauCeti.Algebra.Homology.Monoidal.KFlat.LeftDerivedTensor
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The derived tensor product on `D(𝒪_X)`
+# The derived tensor product on $`D(\mathcal{O}_X)`
 
-For a scheme `X`, the K-flat complexes of `𝒪_X`-modules form a left derivability structure
-(`TauCeti.AlgebraicGeometry.Coherent.isLeftDerivabilityStructure_kFlat_localizerMorphism`), so
-the derived tensor product `TauCeti.derivedTensor X.Modules` exists on the unbounded derived
-category `D(𝒪_X)`, stated on `X.Modules` itself rather than on the unfolded category of sheaves of
-modules over `X.ringCatSheaf`.
+For a scheme $`X`, the K-flat complexes of $`\mathcal{O}_X`-modules form a left derivability
+structure
+({forward}`TauCeti.AlgebraicGeometry.Coherent.isLeftDerivabilityStructure_kFlat_localizerMorphism`),
+so the derived tensor product {name}`TauCeti.derivedTensor` applied to
+{name}`AlgebraicGeometry.Scheme.Modules` of $`X` exists on the unbounded derived category
+$`D(\mathcal{O}_X)`, stated on {name}`AlgebraicGeometry.Scheme.Modules` of $`X` itself rather than
+on the unfolded category of sheaves of modules over {name}`AlgebraicGeometry.Scheme.ringCatSheaf` of
+$`X`.
 -/
 
 public section
@@ -31,8 +37,9 @@ namespace TauCeti.AlgebraicGeometry.Coherent
 
 variable (X : Scheme.{u})
 
-/-- K-flat complexes of `𝒪_X`-modules form a left derivability structure, so the derived tensor
-product exists on `D(𝒪_X)`. This is the site-level instance for the structure sheaf of `X`. -/
+/-- K-flat complexes of $`\mathcal{O}_X`-modules form a left derivability structure, so the derived
+tensor product exists on $`D(\mathcal{O}_X)`. This is the site-level instance for the structure
+sheaf of {lean}`X`. -/
 instance isLeftDerivabilityStructure_kFlat_localizerMorphism :
     (CochainComplex.KFlat.localizerMorphism X.Modules).IsLeftDerivabilityStructure :=
   CochainComplex.KFlat.instIsLeftDerivabilityStructureLocalizerMorphismSheafOfModules

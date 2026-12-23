@@ -7,39 +7,54 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Functoriality
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra maps out of a graded algebra: the augmentation and scaling
 
-Let `A = (Aₙ)ₙ` be a graded quasicoherent algebra on a scheme `X`, with direct-sum algebra
-`⨁ₙ Aₙ`. Algebra maps out of `⨁ₙ Aₙ` are given by their homogeneous components (`descTotal`).
-Two families of this kind encode the geometry of the relative spectrum `Spec_X (⨁ₙ Aₙ)`, which is
-a cone over `X` when `A` is a cone algebra:
+Let $`A = (A_n)_n` be a graded quasicoherent algebra on a scheme $`X`, with direct-sum algebra
+$`\bigoplus_n A_n`. Algebra maps out of $`\bigoplus_n A_n` are given by their homogeneous components
+({forward_lean (ns := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra)}`descTotal`). Two
+families of this kind encode the geometry of the relative spectrum
+$`\operatorname{Spec}_X(\bigoplus_n A_n)`, which is a cone over $`X` when $`A` is a cone algebra:
 
-* When the unit `𝒪_X ⟶ A₀` is an isomorphism, the *augmentation* `⨁ₙ Aₙ ⟶ A₀ = 𝒪_X ⟶ B` kills
-  every summand of positive degree (`augmentation`). Its relative spectrum is the vertex of the
-  cone.
-* For a scheme `q : T ⟶ X`, an algebra map `ψ : ⨁ₙ Aₙ ⟶ q_* 𝒪_T` and a global function `c` on
-  `T`, multiplying `ψ` by `cⁿ` on the summand `Aₙ` is again an algebra map (`scaleHom`). Read
-  through the universal property of relative Spec, this is the contraction action of the affine
-  line on the cone: `ψ` is the pullback of functions along a point `t` of the cone, and
-  `scaleHom ψ c` is the pullback along `c • t`.
+* When the unit $`\mathcal{O}_X \longrightarrow A_0` is an isomorphism, the _augmentation_
+  $`\bigoplus_n A_n \longrightarrow A_0 = \mathcal{O}_X \longrightarrow B` kills every summand of
+  positive degree
+  ({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.augmentation)}`augmentation`).
+  Its relative spectrum is the vertex of the cone.
+* For a scheme $`q : T \longrightarrow X`, an algebra map
+  $`\psi : \bigoplus_n A_n \longrightarrow q_* \mathcal{O}_T` and a global function $`c` on $`T`,
+  multiplying $`\psi` by $`c^n` on the summand $`A_n` is again an algebra map
+  ({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.scaleHom)}`scaleHom`).
+  Read through the universal property of relative Spec, this is the contraction action of the affine
+  line on the cone: $`\psi` is the pullback of functions along a point $`t` of the cone, and
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra)}`scaleHom ψ c` is the
+  pullback along $`c \cdot t`.
 
-Scaling is an action of the multiplicative monoid `Γ(T, ⊤)` (`scaleHom_one`, `scaleHom_scaleHom`),
-scaling by `0` is the augmentation (`scaleHom_zero`), and scaling commutes with pullback of
-functions along morphisms over `X` and with morphisms of graded algebras.
+Scaling is an action of the multiplicative monoid $`\Gamma(T, \top)`
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.scaleHom_one)}`scaleHom_one`,
+{forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.scaleHom_scaleHom)}`scaleHom_scaleHom`),
+scaling by $`0` is the augmentation
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.scaleHom_zero)}`scaleHom_zero`),
+and scaling commutes with pullback of functions along morphisms over $`X` and with morphisms of
+graded algebras.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.augmentation`: the augmentation
-  `⨁ₙ Aₙ ⟶ B`, zero in positive degrees;
-* `TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.scaleHom`: the algebra map
-  `⨁ₙ Aₙ ⟶ q_* 𝒪_T` multiplied by `cⁿ` in degree `n`, characterized by `ιTotal_scaleHom`.
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.augmentation`: the augmentation
+  $`\bigoplus_n A_n \longrightarrow B`, zero in positive degrees;
+* {forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.scaleHom`: the algebra map
+  $`\bigoplus_n A_n \longrightarrow q_* \mathcal{O}_T` multiplied by $`c^n` in degree $`n`,
+  characterized by
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.ιTotal_scaleHom)}`ιTotal_scaleHom`.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed., Appendix B.5 (cones).
-* K. Behrend and B. Fantechi, *The intrinsic normal cone*, Invent. Math. 128 (1997), §1.
+* W. Fulton, _Intersection Theory_, 2nd ed., Appendix B.5 (cones).
+* K. Behrend and B. Fantechi, _The intrinsic normal cone_, Invent. Math. 128 (1997), §1.
 -/
 
 public section
@@ -60,7 +75,7 @@ variable {X : Scheme.{u}} (A : GradedQuasicoherentAlgebra X) {B : CommMon X.Modu
 
 section Augmentation
 
-/-- The components of the augmentation: the inverse of the unit followed by the unit of `B` in
+/-- The components of the augmentation: the inverse of the unit followed by the unit of {lean}`B` in
 degree zero, and zero in positive degrees. -/
 private def augmentationComponent [IsIso A.obj.toMon.one] (B : CommMon X.Modules) :
     ∀ n, A.obj.X n ⟶ B.X
@@ -96,10 +111,11 @@ private theorem augmentationComponent_mul [IsIso A.obj.toMon.one] (B : CommMon X
     simp only [MonoidalPreadditive.zero_tensor, zero_comp]
     exact comp_zero
 
-/-- **The augmentation.** If the unit `𝒪_X ⟶ A₀` is an isomorphism, the morphism of commutative
-algebras `⨁ₙ Aₙ ⟶ B` which is `A₀ ≅ 𝒪_X ⟶ B` on the summand of degree zero and zero on the
-summands of positive degree. For `B = 𝒪_X` it is the projection onto the degree-zero part; its
-relative spectrum is the vertex of the cone `Spec_X (⨁ₙ Aₙ)`. -/
+/-- *The augmentation.* If the unit $`\mathcal{O}_X \longrightarrow A_0` is an isomorphism, the
+morphism of commutative algebras $`\bigoplus_n A_n \longrightarrow B` which is
+$`A_0 \cong \mathcal{O}_X \longrightarrow B` on the summand of degree zero and zero on the summands
+of positive degree. For $`B = \mathcal{O}_X` it is the projection onto the degree-zero part; its
+relative spectrum is the vertex of the cone $`\operatorname{Spec}_X(\bigoplus_n A_n)`. -/
 def augmentation [IsIso A.obj.toMon.one] (B : CommMon X.Modules) :
     (toQuasicoherentAlgebra.obj A).obj ⟶ B :=
   descTotal A (augmentationComponent A B) (by simp [augmentationComponent])
@@ -111,17 +127,17 @@ theorem ιTotal_augmentation [IsIso A.obj.toMon.one] (B : CommMon X.Modules) (n 
     ιTotal A (n + 1) ≫ (augmentation A B).hom.hom = 0 :=
   ιTotal_descTotal A _ _ _ (n + 1)
 
-/-- **The augmentation is the algebra map killing positive degrees.** A morphism of commutative
-algebras `⨁ₙ Aₙ ⟶ B` is the augmentation exactly when it vanishes on every summand of positive
-degree. -/
+/-- *The augmentation is the algebra map killing positive degrees.* A morphism of commutative
+algebras $`\bigoplus_n A_n \longrightarrow B` is the augmentation exactly when it vanishes on every
+summand of positive degree. -/
 theorem eq_augmentation_iff [IsIso A.obj.toMon.one] (k : (toQuasicoherentAlgebra.obj A).obj ⟶ B) :
     k = augmentation A B ↔ ∀ n, ιTotal A (n + 1) ≫ k.hom.hom = 0 := by
   refine ⟨fun h n ↦ h ▸ ιTotal_augmentation A B n, fun h ↦ commMonHom_ext fun n ↦ ?_⟩
   rw [ιTotal_augmentation]
   exact h n
 
-/-- The augmentation into `B` followed by a morphism of algebras `B ⟶ B'` is the augmentation
-into `B'`. -/
+/-- The augmentation into {lean}`B` followed by a morphism of algebras $`B \longrightarrow B'` is
+the augmentation into {lean}`B'`. -/
 @[simp, reassoc]
 theorem augmentation_comp [IsIso A.obj.toMon.one] {B' : CommMon X.Modules} (g : B ⟶ B') :
     augmentation A B ≫ g = augmentation A B' :=
@@ -179,11 +195,13 @@ private theorem scaleHom_mul_aux (ψ : (toQuasicoherentAlgebra.obj A).obj ⟶
             (congrArg (· ≫ μ[q.pushforwardStructureAlgebra.X])
               (congrArg₂ (· ⊗ₘ ·) (Category.assoc _ _ _) (Category.assoc _ _ _))))))
 
-/-- **Scaling an algebra map by a function.** For a scheme `q : T ⟶ X`, a morphism of
-algebras `ψ : ⨁ₙ Aₙ ⟶ q_* 𝒪_T` and a global function `c` on `T`, the morphism of algebras
-`⨁ₙ Aₙ ⟶ q_* 𝒪_T` which is `ψ` followed by multiplication by `cⁿ` on the summand `Aₙ`. If `ψ`
-pulls back regular functions along a point `t : T ⟶ Spec_X (⨁ₙ Aₙ)`, then `scaleHom A q ψ c`
-pulls them back along the point `c • t` of the contraction action of the affine line. -/
+/-- *Scaling an algebra map by a function.* For a scheme $`q : T \longrightarrow X`, a morphism of
+algebras $`\psi : \bigoplus_n A_n \longrightarrow q_* \mathcal{O}_T` and a global function {lean}`c`
+on {lean}`T`, the morphism of algebras $`\bigoplus_n A_n \longrightarrow q_* \mathcal{O}_T` which is
+{lean}`ψ` followed by multiplication by $`c^n` on the summand $`A_n`. If {lean}`ψ` pulls back
+regular functions along a point $`t : T \longrightarrow \operatorname{Spec}_X(\bigoplus_n A_n)`,
+then {lean}`scaleHom A q ψ c` pulls them back along the point $`c \cdot t` of the contraction action
+of the affine line. -/
 def scaleHom (ψ : (toQuasicoherentAlgebra.obj A).obj ⟶ q.pushforwardStructureAlgebra)
     (c : Γ(T, ⊤)) : (toQuasicoherentAlgebra.obj A).obj ⟶ q.pushforwardStructureAlgebra :=
   descTotal A (fun n ↦ ιTotal A n ≫ ψ.hom.hom ≫ (Scheme.Modules.pushforward q).map
@@ -193,8 +211,8 @@ def scaleHom (ψ : (toQuasicoherentAlgebra.obj A).obj ⟶ q.pushforwardStructure
 variable (ψ : (toQuasicoherentAlgebra.obj A).obj ⟶ q.pushforwardStructureAlgebra)
   (c : Γ(T, ⊤))
 
-/-- On the summand `Aₙ`, the scaled algebra map `scaleHom A q ψ c` is `ψ` followed by
-multiplication by `cⁿ`. -/
+/-- On the summand $`A_n`, the scaled algebra map {lean}`scaleHom A q ψ c` is {lean}`ψ` followed by
+multiplication by $`c^n`. -/
 @[simp, reassoc]
 theorem ιTotal_scaleHom (n : ℕ) :
     ιTotal A n ≫ (scaleHom A q ψ c).hom.hom =
@@ -202,7 +220,7 @@ theorem ιTotal_scaleHom (n : ℕ) :
         (Scheme.Modules.globalSectionsSmul (𝟙_ T.Modules) (c ^ n)) :=
   ιTotal_descTotal A _ _ _ n
 
-/-- Scaling by the constant function `1` is the identity. -/
+/-- Scaling by the constant function $`1` is the identity. -/
 @[simp]
 theorem scaleHom_one : scaleHom A q ψ 1 = ψ := by
   refine CommMon.hom_ext _ _ (toQuasicoherentAlgebra_hom_ext fun n ↦ ?_)
@@ -210,7 +228,7 @@ theorem scaleHom_one : scaleHom A q ψ 1 = ψ := by
     (q.pushforward_map_globalSectionsSmul_of_eq_one _ (one_pow n))).trans
       (congrArg (ιTotal A n ≫ ·) (Category.comp_id _)))
 
-/-- Scaling by `c'` and then by `c` is scaling by `c * c'`. -/
+/-- Scaling by {lean}`c'` and then by {lean}`c` is scaling by $`c \cdot c'`. -/
 @[simp]
 theorem scaleHom_scaleHom (c' : Γ(T, ⊤)) :
     scaleHom A q (scaleHom A q ψ c') c = scaleHom A q ψ (c * c') := by
@@ -226,7 +244,7 @@ theorem scaleHom_scaleHom (c' : Γ(T, ⊤)) :
     (congrArg (fun f ↦ ιTotal A n ≫ ψ.hom.hom ≫ f) h.symm)).trans
       (ιTotal_scaleHom A q ψ (c * c') n).symm)
 
-/-- Scaling by the function `0` is the augmentation: it kills every summand of positive
+/-- Scaling by the function $`0` is the augmentation: it kills every summand of positive
 degree. -/
 @[simp]
 theorem scaleHom_zero [IsIso A.obj.toMon.one] :
@@ -246,8 +264,8 @@ theorem scaleHom_augmentation [IsIso A.obj.toMon.one] :
   exact (ιTotal_scaleHom A q _ c (n + 1)).trans ((Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ _) (ιTotal_augmentation A _ n)).trans (zero_comp (C := X.Modules))))
 
-/-- Scaling commutes with pullback of functions along a morphism `g : V ⟶ T` over `X`, which
-pulls back the scalar `c` to `g^♯ c`. -/
+/-- Scaling commutes with pullback of functions along a morphism $`g : V \longrightarrow T` over
+{lean}`X`, which pulls back the scalar {lean}`c` to $`g^\sharp(c)`. -/
 theorem scaleHom_comp_pushforwardStructureAlgebraMap {V : Scheme.{u}} {p : V ⟶ X} (g : V ⟶ T)
     (h : g ≫ q = p) :
     scaleHom A q ψ c ≫ Scheme.Hom.pushforwardStructureAlgebraMap g h =

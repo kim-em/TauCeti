@@ -9,61 +9,66 @@ public import TauCeti.AlgebraicGeometry.Morphisms.RelativeDimension
 public import TauCeti.Topology.PureDimension
 import TauCeti.AlgebraicGeometry.ResidueField
 import TauCeti.AlgebraicGeometry.Scheme.PureDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of pure relative dimension
 
-A morphism of schemes has pure relative dimension `d` when it has relative dimension at most `d`
-and every irreducible component of every nonempty fibre has dimension exactly `d`. Empty fibres
+A morphism of schemes has pure relative dimension $`d` when it has relative dimension at most $`d`
+and every irreducible component of every nonempty fibre has dimension exactly $`d`. Empty fibres
 impose no component condition. The definition is expressed using set-theoretic fibres; Mathlib's
 homeomorphism between a scheme-theoretic fibre and the corresponding set-theoretic fibre gives the
 equivalent scheme-theoretic formulation.
 
 The explicit dimension bound is included because the definition makes sense without a finiteness
 hypothesis. For locally finite type morphisms it follows mathematically from equidimensionality of
-the locally Noetherian fibres. Keeping it in the predicate makes the generally useful implication
-to `RelativeDimensionLE` available without silently assuming local finite type.
+the locally Noetherian fibres. Keeping it in the predicate makes the generally useful implication to
+{forward_lean (ns := TauCeti.AlgebraicGeometry.PureRelativeDimension)}`RelativeDimensionLE`
+available without silently assuming local finite type.
 
 Locally quasi-finite morphisms supply the basic example: their fibres are discrete and therefore
 pure zero-dimensional. The property is invariant under isomorphisms of arrows and local on the
 target. For morphisms locally of finite type it is also local on the source: the fibres are then
-locally of finite type over a field, where a nonempty open part of an irreducible component has
-the dimension of the component, so pure-dimensionality of a fibre can be tested on an open cover.
+locally of finite type over a field, where a nonempty open part of an irreducible component has the
+dimension of the component, so pure-dimensionality of a fibre can be tested on an open cover.
 Without the finiteness hypothesis locality on the source fails already for
-`Spec k[x]_(x) → Spec k`: its only fibre is irreducible of dimension one, while its open generic
-point has dimension zero.
+$`\operatorname{Spec} k[x]_x \to \operatorname{Spec} k`: its only fibre is irreducible of dimension
+one, while its open generic point has dimension zero.
 
 For morphisms locally of finite type the property is stable under arbitrary base change. The fibre
 of a base change is the base change of a fibre along an extension of residue fields, and a scheme
-locally of finite type over a field is pure-dimensional of dimension `d` exactly when its
+locally of finite type over a field is pure-dimensional of dimension $`d` exactly when its
 extension of scalars to a larger field is
-(`TauCeti.AlgebraicGeometry.isPureDimensional_pullback_Spec_map_iff_of_field`).
+({name}`TauCeti.AlgebraicGeometry.isPureDimensional_pullback_Spec_map_iff_of_field`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension d f`: `f` has relative dimension at most `d`,
-  and every fibre is pure-dimensional of dimension `d`.
-* `pureRelativeDimension_iff_relativeDimensionLE_and_isPureDimensional_fiber`: the
-  scheme-theoretic fibre characterization.
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension.isPureDimensional_fiber`: the
+* {forward_lean}`TauCeti.AlgebraicGeometry.PureRelativeDimension d f`: $`f` has relative dimension
+  at most $`d`, and every fibre is pure-dimensional of dimension $`d`.
+* {forward (full := TauCeti.AlgebraicGeometry.pureRelativeDimension_iff_relativeDimensionLE_and_isPureDimensional_fiber)}`pureRelativeDimension_iff_relativeDimensionLE_and_isPureDimensional_fiber`:
+  the scheme-theoretic fibre characterization.
+* {forward}`TauCeti.AlgebraicGeometry.PureRelativeDimension.isPureDimensional_fiber`: the
   scheme-theoretic fibre formulation.
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension.unique`: a morphism with nonempty source has
-  at most one pure relative dimension.
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension.of_locallyQuasiFinite`: locally quasi-finite
-  morphisms have pure relative dimension zero.
-* `TauCeti.AlgebraicGeometry.pureRelativeDimension_iff_of_field`: over a field, pure relative
-  dimension is pure dimension of the source together with the dimension bound.
-* `TauCeti.AlgebraicGeometry.pureRelativeDimension_comp_iff_of_injective`: postcomposition with a
-  morphism injective on points does not change pure relative dimension.
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension.isZariskiLocalAtTarget`: locality on the target.
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension.isOpenImmersion_comp` and
-  `TauCeti.AlgebraicGeometry.pureRelativeDimension_iff_of_openCover`: locality on the source for
-  morphisms locally of finite type.
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension.of_isPullback`: stability under base change of
-  morphisms locally of finite type.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_fiber_eq_of_pureRelativeDimension_comp`: an
-  irreducible fibre of a morphism locally of finite type that meets an open on which the morphism
-  has pure relative dimension `d` has dimension `d`.
+* {forward}`TauCeti.AlgebraicGeometry.PureRelativeDimension.unique`: a morphism with nonempty source
+  has at most one pure relative dimension.
+* {forward}`TauCeti.AlgebraicGeometry.PureRelativeDimension.of_locallyQuasiFinite`: locally
+  quasi-finite morphisms have pure relative dimension zero.
+* {forward}`TauCeti.AlgebraicGeometry.pureRelativeDimension_iff_of_field`: over a field, pure
+  relative dimension is pure dimension of the source together with the dimension bound.
+* {forward}`TauCeti.AlgebraicGeometry.pureRelativeDimension_comp_iff_of_injective`: postcomposition
+  with a morphism injective on points does not change pure relative dimension.
+* {forward}`TauCeti.AlgebraicGeometry.PureRelativeDimension.isZariskiLocalAtTarget`: locality on the
+  target.
+* {forward}`TauCeti.AlgebraicGeometry.PureRelativeDimension.isOpenImmersion_comp` and
+  {forward}`TauCeti.AlgebraicGeometry.pureRelativeDimension_iff_of_openCover`: locality on the
+  source for morphisms locally of finite type.
+* {forward}`TauCeti.AlgebraicGeometry.PureRelativeDimension.of_isPullback`: stability under base
+  change of morphisms locally of finite type.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_fiber_eq_of_pureRelativeDimension_comp`:
+  an irreducible fibre of a morphism locally of finite type that meets an open on which the morphism
+  has pure relative dimension $`d` has dimension $`d`.
 
 ## References
 
@@ -80,8 +85,9 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- A morphism of schemes has pure relative dimension `d` if it has relative dimension at most
-`d` and every irreducible component of every set-theoretic fibre has Krull dimension `d`. -/
+/-- A morphism of schemes has pure relative dimension {lean}`d` if it has relative dimension at most
+{lean}`d` and every irreducible component of every set-theoretic fibre has Krull dimension
+{lean}`d`. -/
 @[mk_iff]
 class PureRelativeDimension (d : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop
     extends RelativeDimensionLE d f where
@@ -89,8 +95,8 @@ class PureRelativeDimension (d : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop
 
 variable {d : ℕ} {X Y Z : Scheme.{u}}
 
-/-- A morphism has pure relative dimension `d` if and only if it has relative dimension at most
-`d` and every scheme-theoretic fibre is pure-dimensional of dimension `d`. -/
+/-- A morphism has pure relative dimension {lean}`d` if and only if it has relative dimension at
+most {lean}`d` and every scheme-theoretic fibre is pure-dimensional of dimension {lean}`d`. -/
 theorem pureRelativeDimension_iff_relativeDimensionLE_and_isPureDimensional_fiber (f : X ⟶ Y) :
     PureRelativeDimension d f ↔
       RelativeDimensionLE d f ∧ ∀ y : Y, IsPureDimensional d (f.fiber y) := by
@@ -102,8 +108,8 @@ theorem pureRelativeDimension_iff_relativeDimensionLE_and_isPureDimensional_fibe
     let _ : RelativeDimensionLE d f := hle
     exact ⟨fun y ↦ (f.fiberHomeo y).isPureDimensional_iff.mp (hpure y)⟩
 
-/-- Precomposing with an embedding whose range contains the fibre over `y` does not change that
-fibre up to homeomorphism. -/
+/-- Precomposing with an embedding whose range contains the fibre over {lean}`y` does not change
+that fibre up to homeomorphism. -/
 private theorem isPureDimensional_preimage_comp_iff (i : Z ⟶ X) (hi : IsEmbedding i) (f : X ⟶ Y)
     (y : Y) (hy : f ⁻¹' {y} ⊆ Set.range i) :
     IsPureDimensional d ↥((i ≫ f) ⁻¹' {y}) ↔ IsPureDimensional d ↥(f ⁻¹' {y}) := by
@@ -127,8 +133,8 @@ theorem pureRelativeDimension_comp_iff_of_injective (f : X ⟶ Y) (g : Y ⟶ Z)
 
 namespace PureRelativeDimension
 
-/-- Every scheme-theoretic fibre of a morphism of pure relative dimension `d` is
-pure-dimensional of dimension `d`. -/
+/-- Every scheme-theoretic fibre of a morphism of pure relative dimension {lean}`d` is
+pure-dimensional of dimension {lean}`d`. -/
 theorem isPureDimensional_fiber (f : X ⟶ Y) [PureRelativeDimension d f] (y : Y) :
     IsPureDimensional d (f.fiber y) :=
   ((pureRelativeDimension_iff_relativeDimensionLE_and_isPureDimensional_fiber f).mp
@@ -164,7 +170,7 @@ private theorem precomp_iso (e : Z ≅ X) (f : X ⟶ Y) [PureRelativeDimension d
   rw [hpre]
   exact hpure
 
-/-- Having pure relative dimension `d` is invariant under isomorphisms of arrows. -/
+/-- Having pure relative dimension {lean}`d` is invariant under isomorphisms of arrows. -/
 instance respectsIso (d : ℕ) :
     MorphismProperty.RespectsIso (@PureRelativeDimension.{u} d) :=
   MorphismProperty.RespectsIso.mk _
@@ -181,7 +187,7 @@ instance isOpenImmersion_comp (i : Z ⟶ X) [IsOpenImmersion i] (f : X ⟶ Y)
     exact (isPureDimensional_fiber f y).of_isOpenEmbedding
       (topologicalKrullDim_fiber_inter_eq f y) (isOpenEmbedding_fiber i f y)
 
-/-- Having pure relative dimension `d` is local on the target. -/
+/-- Having pure relative dimension {lean}`d` is local on the target. -/
 instance isZariskiLocalAtTarget (d : ℕ) :
     IsZariskiLocalAtTarget (@PureRelativeDimension.{u} d) := by
   refine .mk' (fun f U (_ : PureRelativeDimension d f) ↦ ?_) fun f ι U hU hf ↦ ?_
@@ -208,8 +214,8 @@ instance isZariskiLocalAtTarget (d : ℕ) :
     fun x hx ↦ ⟨⟨x, by simpa [Set.mem_singleton_iff.mp hx] using hi⟩, rfl⟩]
   exact isPureDimensional_preimage y
 
-/-- Having pure relative dimension `d` is stable under base change of morphisms locally of finite
-type. -/
+/-- Having pure relative dimension {lean}`d` is stable under base change of morphisms locally of
+finite type. -/
 theorem of_isPullback {P : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback fst snd f g) [LocallyOfFiniteType f] [PureRelativeDimension d f] :
     PureRelativeDimension d snd := by
@@ -227,23 +233,24 @@ theorem of_isPullback {P : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X �
       (L := Y.residueField y) (f.fiberToSpecResidueField (g y))).mpr
       (isPureDimensional_fiber f (g y))
 
-/-- The base change `pullback.snd f g` of a morphism `f` locally of finite type has pure relative
-dimension that of `f`. -/
+/-- The base change {lean}`pullback.snd f g` of a morphism {lean}`f` locally of finite type has pure
+relative dimension that of {lean}`f`. -/
 instance pullback_snd (f : X ⟶ Z) (g : Y ⟶ Z) [LocallyOfFiniteType f]
     [PureRelativeDimension d f] : PureRelativeDimension d (pullback.snd f g) :=
   .of_isPullback (.of_hasPullback f g)
 
-/-- The base change `pullback.fst f g` of a morphism `g` locally of finite type has pure relative
-dimension that of `g`. -/
+/-- The base change {lean}`pullback.fst f g` of a morphism {lean}`g` locally of finite type has pure
+relative dimension that of {lean}`g`. -/
 instance pullback_fst (f : X ⟶ Z) (g : Y ⟶ Z) [LocallyOfFiniteType g]
     [PureRelativeDimension d g] : PureRelativeDimension d (pullback.fst f g) :=
   .of_isPullback (IsPullback.of_hasPullback f g).flip
 
 end PureRelativeDimension
 
-/-- Let `f` be locally of finite type with irreducible fibre over `y`, and let `i` be an open
-immersion such that `i ≫ f` has pure relative dimension `d`. If the image of `i` meets the fibre
-of `f` over `y`, then that fibre has Krull dimension `d`. -/
+/-- Let {lean}`f` be locally of finite type with irreducible fibre over {lean}`y`, and let {lean}`i`
+be an open immersion such that $`i \gg f` has pure relative dimension {lean}`d`. If the image of
+{lean}`i` meets the fibre of {lean}`f` over {lean}`y`, then that fibre has Krull dimension
+{lean}`d`. -/
 theorem topologicalKrullDim_fiber_eq_of_pureRelativeDimension_comp (i : Z ⟶ X) [IsOpenImmersion i]
     (f : X ⟶ Y) [LocallyOfFiniteType f] [PureRelativeDimension d (i ≫ f)] {y : Y}
     [IrreducibleSpace (f.fiber y)] (z : Z) (hz : f (i z) = y) :
@@ -256,7 +263,7 @@ theorem topologicalKrullDim_fiber_eq_of_pureRelativeDimension_comp (i : Z ⟶ X)
     hpure.of_isOpenEmbedding_of_irreducibleSpace (topologicalKrullDim_fiber_inter_eq f y)
       (isOpenEmbedding_fiber i f y)
 
-/-- A morphism locally of finite type has pure relative dimension `d` exactly when its
+/-- A morphism locally of finite type has pure relative dimension {lean}`d` exactly when its
 restrictions to the members of an open cover of the source do. -/
 theorem pureRelativeDimension_iff_of_openCover (f : X ⟶ Y) [LocallyOfFiniteType f]
     (𝒰 : X.OpenCover) : PureRelativeDimension d f ↔ ∀ i, PureRelativeDimension d (𝒰.f i ≫ f) := by
@@ -278,8 +285,9 @@ theorem pureRelativeDimension_iff_of_openCover (f : X ⟶ Y) [LocallyOfFiniteTyp
     ext
     simpa using hz
 
-/-- Over a field, a morphism has pure relative dimension `d` exactly when its source is
-pure-dimensional of dimension `d` and the morphism has relative dimension at most `d`. -/
+/-- Over a field, a morphism has pure relative dimension {lean}`d` exactly when its source is
+pure-dimensional of dimension {lean}`d` and the morphism has relative dimension at most {lean}`d`.
+-/
 theorem pureRelativeDimension_iff_of_field {K : Type u} [Field K]
     (f : X ⟶ Spec (.of K)) :
     PureRelativeDimension d f ↔ RelativeDimensionLE d f ∧ IsPureDimensional d X := by
@@ -323,8 +331,8 @@ theorem relativeDimension_eq_of_mem {X S : Scheme.{u}} (f : X ⟶ S)
     infer_instance
   exact PureRelativeDimension.unique ((U ⊓ V : X.Opens).ι ≫ f)
 
-/-- Over a field, a codimension difference of `c` at a point of a closed immersion gives
-a difference of `c` between the pure relative dimensions on locally finite type neighbourhoods
+/-- Over a field, a codimension difference of $`c` at a point of a closed immersion gives
+a difference of $`c` between the pure relative dimensions on locally finite type neighbourhoods
 of the point and its image. -/
 theorem relativeDimension_eq_add_of_ringKrullDim_stalk_eq_add
     {k : Type u} [Field k] {Z X : Scheme.{u}}

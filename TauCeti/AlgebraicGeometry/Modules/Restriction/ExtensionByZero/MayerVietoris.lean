@@ -12,12 +12,14 @@ import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
 import Mathlib.Topology.Sheaves.Abelian
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
 
+set_option doc.verso true
+
 /-!
 # The short exact sequence of extension by zero over two opens
 
-For opens `U` and `V` of a scheme, extend the restrictions of a module sheaf on the intersection,
+For opens $`U` and $`V` of a scheme, extend the restrictions of a module sheaf on the intersection,
 the two opens and the union by zero to the ambient scheme. The resulting Mayer–Vietoris square
-gives a short exact sequence with maps `(a, -b)` and `(c, d)`. On the intersection the stalk
+gives a short exact sequence with maps $`(a, -b)` and $`(c, d)`. On the intersection the stalk
 sequence is split exact, with the signed diagonal followed by addition. At a point in just one
 open, the second map identifies that open's summand with the last term. Outside the union all
 stalks vanish.

@@ -17,70 +17,85 @@ import Mathlib.AlgebraicGeometry.Morphisms.RingHomProperties
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 import TauCeti.RingTheory.Spectrum.Prime.Finite
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteScheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of finite flat morphisms
 
-The rank `Scheme.Hom.finrank` of a finite flat morphism is invariant under isomorphisms over its
-base. This packages Mathlib's `Scheme.Hom.finrank_comp_left_of_isIso` for objects of `Over S`.
-`TauCeti.finrank_eq_of_nonempty_iso_over` requires only the existence of an isomorphism over the
-base, incorporating its commuting triangle. It compares an affine group scheme with the Hopf
-spectrum of its coordinate algebra, and also transports rank through isomorphisms with Cartier
+The rank {name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank` of a finite flat
+morphism is invariant under isomorphisms over its base. This packages Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Hom.finrank_comp_left_of_isIso)}`Scheme.Hom.finrank_comp_left_of_isIso`
+for objects of {name (full := CategoryTheory.Over)}`Over` $`S`.
+{forward}`TauCeti.finrank_eq_of_nonempty_iso_over` requires only the existence of an isomorphism
+over the base, incorporating its commuting triangle. It compares an affine group scheme with the
+Hopf spectrum of its coordinate algebra, and also transports rank through isomorphisms with Cartier
 duals. Composing with an isomorphism of targets instead moves the point at which the rank is
-evaluated (`AlgebraicGeometry.Scheme.Hom.finrank_comp_right_of_isIso`). Over an affine open `U` of
-the target, the rank is that of the spectrum of the map of coordinate rings `Γ(Y, U) ⟶ Γ(X, f⁻¹ U)`
-(`AlgebraicGeometry.Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE`).
+evaluated ({forward}`AlgebraicGeometry.Scheme.Hom.finrank_comp_right_of_isIso`). Over an affine open
+$`U` of the target, the rank is that of the spectrum of the map of coordinate rings
+$`\Gamma(Y, U) \longrightarrow \Gamma(X, f^{-1} U)`
+({forward}`AlgebraicGeometry.Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE`).
 
-For finite flat morphisms `f : X ⟶ Y` and `g : Y ⟶ S`, if `f` has constant rank `n`, then
-`(f ≫ g).finrank s = n * g.finrank s` (`AlgebraicGeometry.Scheme.Hom.finrank_comp`): degrees of
-finite locally free morphisms multiply in towers. The constancy hypothesis cannot be dropped,
-since the points of `Y` over a given point of `S` can carry different ranks of `f`. Over an
-affine base this is `TauCeti.Module.rankAtStalk_eq_mul_of_rankAtStalk_eq`, and the general case
-reduces to it because the rank is computed after base change to affine opens of `S`. More
-generally, it suffices that `f` have rank `n` on the fibre of `g` over `s`
-(`AlgebraicGeometry.Scheme.Hom.finrank_comp_of_fiber`): after base change to the residue field
-of `s`, the rank of `f` is constant.
+For finite flat morphisms $`f : X \longrightarrow Y` and $`g : Y \longrightarrow S`, if $`f` has
+constant rank $`n`, then
+$`\operatorname{finrank}(f \gg g)(s) = n \cdot \operatorname{finrank}(g)(s)`
+({forward}`AlgebraicGeometry.Scheme.Hom.finrank_comp`): degrees of finite locally free morphisms
+multiply in towers. The constancy hypothesis cannot be dropped, since the points of $`Y` over a
+given point of $`S` can carry different ranks of $`f`. Over an affine base this is
+{name}`TauCeti.Module.rankAtStalk_eq_mul_of_rankAtStalk_eq`, and the general case reduces to it
+because the rank is computed after base change to affine opens of $`S`. More generally, it suffices
+that $`f` have rank $`n` on the fibre of $`g` over $`s`
+({forward}`AlgebraicGeometry.Scheme.Hom.finrank_comp_of_fiber`): after base change to the residue
+field of $`s`, the rank of $`f` is constant.
 
-The rank is at least `1` at the points of the image (Mathlib's `Scheme.Hom.one_le_finrank_map`)
-and is `0` at every other point (`AlgebraicGeometry.Scheme.Hom.finrank_eq_zero_iff_notMem_range`).
+The rank is at least $`1` at the points of the image (Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Hom.one_le_finrank_map)}`Scheme.Hom.one_le_finrank_map`) and
+is $`0` at every other point
+({forward}`AlgebraicGeometry.Scheme.Hom.finrank_eq_zero_iff_notMem_range`).
 
-Over the spectrum of a field `K`, a finite morphism `f : X ⟶ Spec K` has affine source, and its
-rank is the `K`-dimension of `Γ(X, ⊤)` (`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`).
-This dimension is computed point by point: `X` has finitely many points, each local ring `𝒪_{X,x}`
-is Artinian, and the rank is the sum over the points `x` of the length of `𝒪_{X,x}` weighted by the
-residue degree `[κ(x) : K]`
-(`AlgebraicGeometry.Scheme.Hom.finrank_eq_finsum_residueDegree_mul_length`). For the intersection
-`D ∩ C` of two curves meeting properly on a regular surface over `K`, this writes the degree
-over `K` of the intersection as the sum of the local intersection multiplicities weighted by
-`[κ(x) : K]`.
+Over the spectrum of a field $`K`, a finite morphism $`f : X \longrightarrow \operatorname{Spec} K`
+has affine source, and its rank is the $`K`-dimension of $`\Gamma(X, \top)`
+({forward}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`). This dimension is computed
+point by point: $`X` has finitely many points, each local ring $`\mathcal{O}_{X,x}` is Artinian, and
+the rank is the sum over the points $`x` of the length of $`\mathcal{O}_{X,x}` weighted by the
+residue degree $`[\kappa(x) : K]`
+({forward}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finsum_residueDegree_mul_length`). For the
+intersection $`D \cap C` of two curves meeting properly on a regular surface over $`K`, this writes
+the degree over $`K` of the intersection as the sum of the local intersection multiplicities
+weighted by $`[\kappa(x) : K]`.
 
 ## Main results
 
-* `TauCeti.finrank_eq_of_nonempty_iso_over`: isomorphic schemes over `S` have the same rank.
-* `TauCeti.finiteLocallyFree_iff_of_iso`: being finite locally free of constant rank `k` over `S`
-  is invariant under isomorphism over `S`.
-* `AlgebraicGeometry.Scheme.Hom.finrank_comp_right_of_isIso`: the rank of `f ≫ e` at `e y` is the
-  rank of `f` at `y`, for an isomorphism `e`.
-* `AlgebraicGeometry.Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE`: over an affine open
-  `U` of the target, the rank of a finite flat morphism is that of the spectrum of its map of
-  coordinate rings over `U`.
-* `AlgebraicGeometry.Scheme.Hom.finrank_comp`: the rank of a composite whose first factor has
-  constant rank.
-* `AlgebraicGeometry.Scheme.Hom.finrank_comp_of_fiber`: the rank of a composite whose first factor
-  has constant rank on a fibre of the second.
-* `AlgebraicGeometry.Scheme.Hom.finrank_eq_zero_iff_notMem_range`: the rank vanishes exactly at
-  the points outside the image.
-* `AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`: over a field, the rank is the
+* {forward}`TauCeti.finrank_eq_of_nonempty_iso_over`: isomorphic schemes over $`S` have the same
+  rank.
+* {forward}`TauCeti.finiteLocallyFree_iff_of_iso`: being finite locally free of constant rank $`k`
+  over $`S` is invariant under isomorphism over $`S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_comp_right_of_isIso`: the rank of $`f \gg e` at
+  $`e(y)` is the rank of $`f` at $`y`, for an isomorphism $`e`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE`: over an affine
+  open $`U` of the target, the rank of a finite flat morphism is that of the spectrum of its map of
+  coordinate rings over $`U`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_comp`: the rank of a composite whose first factor
+  has constant rank.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_comp_of_fiber`: the rank of a composite whose first
+  factor has constant rank on a fibre of the second.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_eq_zero_iff_notMem_range`: the rank vanishes
+  exactly at the points outside the image.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`: over a field, the rank is the
   dimension of the global sections.
-* `AlgebraicGeometry.Scheme.Hom.finrank_eq_finsum_residueDegree_mul_length`: over a field, the rank
-  is the sum over the points of the lengths of the local rings times the residue degrees.
-* `AlgebraicGeometry.Scheme.Hom.ncard_preimage_singleton_le_finrank`: the number of points in
-  a fibre is bounded by the rank.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finsum_residueDegree_mul_length`: over a field,
+  the rank is the sum over the points of the lengths of the local rings times the residue degrees.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ncard_preimage_singleton_le_finrank`: the number of points
+  in a fibre is bounded by the rank.
 
 ## Usage
 
-For `e : X ≅ Y` in `Over S`, use `TauCeti.finrank_eq_of_nonempty_iso_over ⟨e⟩` to obtain
-`X.hom.finrank = Y.hom.finrank` when `Y.hom` is finite and flat.
+For $`e : X \cong Y` in {name (full := CategoryTheory.Over)}`Over` $`S`, use
+`TauCeti.finrank_eq_of_nonempty_iso_over ⟨e⟩` to obtain equality of the ranks
+{name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank` of the structure morphisms
+of $`X` and $`Y` when the structure morphism {name}`CategoryTheory.Comma.hom` of $`Y` is finite and
+flat.
 
 ## References
 
@@ -106,7 +121,7 @@ theorem finrank_eq_of_nonempty_iso_over {S : Scheme.{u}} {X Y : Over S}
   obtain ⟨e⟩ := h
   rw [← e.hom.w, Scheme.Hom.finrank_comp_left_of_isIso]
 
-/-- Being finite locally free of constant rank `k` is invariant under isomorphism over the
+/-- Being finite locally free of constant rank {lean}`k` is invariant under isomorphism over the
 base. -/
 theorem finiteLocallyFree_iff_of_iso {S : Scheme.{u}} {X Y : Over S} (e : X ≅ Y) {k : ℕ} :
     (IsFinite X.hom ∧ Flat X.hom ∧ LocallyOfFinitePresentation X.hom ∧
@@ -148,14 +163,15 @@ theorem Scheme.Hom.isFinite_flat_finrank_comp_left_iff_of_isIso
     rw [Scheme.Hom.finrank_comp_left_of_isIso]
 
 /-- Composing a finite flat morphism with an isomorphism of targets transports its rank: the
-rank of `f ≫ e` at `e y` is the rank of `f` at `y`. -/
+rank of $`f \gg e` at {lean}`e y` is the rank of {lean}`f` at {lean}`y`. -/
 @[simp]
 theorem Scheme.Hom.finrank_comp_right_of_isIso (f : X ⟶ Y) (e : Y ⟶ S) [IsIso e] [Flat f]
     [IsFinite f] (y : Y) : (f ≫ e).finrank (e y) = f.finrank y :=
   (finrank_of_isPullback (𝟙 X) f (f ≫ e) e (.of_horiz_isIso ⟨by simp⟩) y).symm
 
-/-- The rank of a finite flat morphism of affine schemes `f : X ⟶ Y` at `y` is the rank of the
-ring map `Γ(Y) ⟶ Γ(X)` at the prime corresponding to `y`. -/
+/-- The rank of a finite flat morphism of affine schemes $`f : X \longrightarrow Y` at {lean}`y` is
+the rank of the ring map $`\Gamma(Y) \longrightarrow \Gamma(X)` at the prime corresponding to
+{lean}`y`. -/
 lemma Scheme.Hom.finrank_eq_finrank_appTop {Y : Scheme.{u}} [IsAffine Y]
     (f : X ⟶ Y) [Flat f] [IsFinite f] (y : Y) :
     f.finrank y = f.appTop.hom.finrank (Y.isoSpec.hom y) := by
@@ -204,9 +220,10 @@ theorem Scheme.Hom.locallyOfFinitePresentation_of_finrank_eq (f : X ⟶ Y)
   rw [show f.finrank = fun _ ↦ d from funext hrank]
   exact IsLocallyConstant.const d
 
-/-- Over an affine open `U` of `Y`, a finite flat morphism `f : X ⟶ Y` is the spectrum of the map
-of coordinate rings `Γ(Y, U) ⟶ Γ(X, f⁻¹ U)`, so the rank of `f` at the point of `U` given by a
-prime `p` of `Γ(Y, U)` is the rank of that spectrum at `p`. -/
+/-- Over an affine open {lean}`U` of {lean}`Y`, a finite flat morphism $`f : X \longrightarrow Y` is
+the spectrum of the map of coordinate rings $`\Gamma(Y, U) \longrightarrow \Gamma(X, f^{-1} U)`, so
+the rank of {lean}`f` at the point of {lean}`U` given by a prime {lean}`p` of $`\Gamma(Y, U)` is the
+rank of that spectrum at {lean}`p`. -/
 theorem Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE (f : X ⟶ Y) [IsFinite f] [Flat f]
     {U : Y.Opens} (hU : IsAffineOpen U) (p : PrimeSpectrum Γ(Y, U)) :
     f.finrank (hU.fromSpec p) = (Spec.map (f.appLE U (f ⁻¹ᵁ U) le_rfl)).finrank p := by
@@ -216,8 +233,8 @@ theorem Scheme.Hom.finrank_fromSpec_eq_finrank_SpecMap_appLE (f : X ⟶ Y) [IsFi
       (by rw [hU.opensRange_fromSpec, hV.opensRange_fromSpec])
   exact (finrank_of_isPullback _ _ _ _ H.flip p).symm
 
-/-- **The rank vanishes exactly off the image.** A finite flat morphism `f : X ⟶ Y` has rank `0`
-at `y` if and only if `y` is not in the image of `f`. -/
+/-- *The rank vanishes exactly off the image.* A finite flat morphism $`f : X \longrightarrow Y` has
+rank $`0` at {lean}`y` if and only if {lean}`y` is not in the image of {lean}`f`. -/
 theorem Scheme.Hom.finrank_eq_zero_iff_notMem_range (f : X ⟶ Y) [Flat f] [IsFinite f] (y : Y) :
     f.finrank y = 0 ↔ y ∉ Set.range f := by
   refine ⟨fun h ⟨x, hx⟩ ↦ by simpa [hx, h] using f.one_le_finrank_map x, fun hy ↦ ?_⟩
@@ -240,8 +257,9 @@ theorem Scheme.Hom.finrank_eq_zero_iff_notMem_range (f : X ⟶ Y) [Flat f] [IsFi
   rw [← RingHom.algebraMap_toAlgebra φ.hom, RingHom.finrank_algebraMap, ← Nat.le_zero, ← not_lt]
   exact fun h ↦ hy ((PrimeSpectrum.rankAtStalk_pos_iff_mem_range_comap _).mp h)
 
-/-- **The rank is multiplicative in towers.** If `f : X ⟶ Y` and `g : Y ⟶ S` are finite and flat
-and `f` has constant rank `n`, then the rank of `f ≫ g` is `n` times the rank of `g`. -/
+/-- *The rank is multiplicative in towers.* If $`f : X \longrightarrow Y` and
+$`g : Y \longrightarrow S` are finite and flat and {lean}`f` has constant rank {lean}`n`, then the
+rank of $`f \gg g` is {lean}`n` times the rank of {lean}`g`. -/
 theorem Scheme.Hom.finrank_comp (f : X ⟶ Y) (g : Y ⟶ S) [Flat f] [IsFinite f] [Flat g]
     [IsFinite g] {n : ℕ} (hf : ∀ y, f.finrank y = n) (s : S) :
     (f ≫ g).finrank s = n * g.finrank s := by
@@ -290,9 +308,10 @@ theorem Scheme.Hom.finrank_comp (f : X ⟶ Y) (g : Y ⟶ S) [Flat f] [IsFinite f
   rwa [finrank_SpecMap_eq_finrank ‹φ.hom.Finite› ‹φ.hom.Flat›,
     ← RingHom.algebraMap_toAlgebra φ.hom, RingHom.finrank_algebraMap] at this
 
-/-- **The rank is multiplicative in towers, fibrewise.** If `f : X ⟶ Y` and `g : Y ⟶ S` are finite
-and flat and `f` has rank `n` at every point of the fibre of `g` over `s`, then the rank of
-`f ≫ g` at `s` is `n` times the rank of `g` at `s`. -/
+/-- *The rank is multiplicative in towers, fibrewise.* If $`f : X \longrightarrow Y` and
+$`g : Y \longrightarrow S` are finite and flat and {lean}`f` has rank {lean}`n` at every point of
+the fibre of {lean}`g` over {lean}`s`, then the rank of $`f \gg g` at {lean}`s` is {lean}`n` times
+the rank of {lean}`g` at {lean}`s`. -/
 theorem Scheme.Hom.finrank_comp_of_fiber (f : X ⟶ Y) (g : Y ⟶ S) [Flat f] [IsFinite f] [Flat g]
     [IsFinite g] {n : ℕ} {s : S} (hf : ∀ y, g y = s → f.finrank y = n) :
     (f ≫ g).finrank s = n * g.finrank s := by
@@ -308,9 +327,9 @@ theorem Scheme.Hom.finrank_comp_of_fiber (f : X ⟶ Y) (g : Y ⟶ S) [Flat f] [I
   rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
   simp only [t, S.fromSpecResidueField_apply]
 
-/-- **Over a field, the rank is the dimension of the global sections.** The rank of a finite
-morphism `f : X ⟶ Spec K` is the `K`-dimension of `Γ(X, ⊤)`, for the `K`-algebra structure given
-by the map of global sections. -/
+/-- *Over a field, the rank is the dimension of the global sections.* The rank of a finite morphism
+$`f : X \longrightarrow \operatorname{Spec} K` is the {lean}`K`-dimension of $`\Gamma(X, \top)`, for
+the {lean}`K`-algebra structure given by the map of global sections. -/
 theorem Scheme.Hom.finrank_eq_finrank_of_field {K : Type u} [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [IsFinite f] [Algebra K Γ(X, ⊤)]
     (hf : algebraMap K Γ(X, ⊤) = ((Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop).hom)
@@ -332,9 +351,10 @@ theorem Scheme.Hom.finrank_eq_finrank_of_field {K : Type u} [Field K] {X : Schem
   -- The rank of a free module is the constant function with value its `finrank`.
   rfl
 
-/-- **Over a field, the rank is a sum of local lengths.** Let `f : X ⟶ Spec K` be finite.
-Then the rank of `f` is the sum over the finitely many points `x` of `X` of the length
-of the Artinian local ring `𝒪_{X,x}` times the residue degree `[κ(x) : K]`. -/
+/-- *Over a field, the rank is a sum of local lengths.* Let
+$`f : X \longrightarrow \operatorname{Spec} K` be finite. Then the rank of {lean}`f` is the sum over
+the finitely many points $`x` of {lean}`X` of the length of the Artinian local ring
+$`\mathcal{O}_{X,x}` times the residue degree $`[\kappa(x) : K]`. -/
 theorem Scheme.Hom.finrank_eq_finsum_residueDegree_mul_length {K : Type u} [Field K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsFinite f] (s : Spec (.of K)) :
     f.finrank s = ∑ᶠ x : X,
@@ -385,9 +405,10 @@ theorem Scheme.Hom.ncard_preimage_singleton_le_finrank {X Y : Scheme.{u}} (f : X
       (finrank_pullback_snd f (Y.fromSpecResidueField y) s).trans
         (congrArg f.finrank (Y.fromSpecResidueField_apply y s))
 
-/-- **Rank at a point via the fibre over its residue field.** For a finite flat morphism
-`g : X ⟶ S` and `p : S`, `g.finrank p` is the `S.residueField p`-dimension of the global sections
-of the fibre `Spec (S.residueField p) ×_S X`. -/
+/-- *Rank at a point via the fibre over its residue field.* For a finite flat morphism
+$`g : X \longrightarrow S` and $`p : S`, {lean}`g.finrank p` is the
+{lean}`S.residueField p`-dimension of the global sections of the fibre
+$`\operatorname{Spec}(\kappa(p)) \times_S X`. -/
 theorem Scheme.Hom.finrank_eq_finrank_pullback_fromSpecResidueField
     (g : X ⟶ S) [Flat g] [IsFinite g] (p : S)
     [Algebra (S.residueField p) Γ(pullback (S.fromSpecResidueField p) g, ⊤)]

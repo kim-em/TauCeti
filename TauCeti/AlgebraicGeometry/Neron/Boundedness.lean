@@ -10,24 +10,26 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.MultiplicativeGroup
 public import TauCeti.AlgebraicGeometry.Neron.Model
 import TauCeti.AlgebraicGeometry.Scheme.SectionsBaseChange
 
+set_option doc.verso true
+
 /-!
 # Bounded denominators and the nonexistence of finite-type Néron models of split tori
 
-Let `K` be a localization of a ring `R` and let `M` be a marked model over `R` whose test
-class contains the identity of `Spec R`. Every global regular function on its marked fibre has
-a common denominator for its values at all `K`-points. Flat base change for global sections
-(`TauCeti.AlgebraicGeometry.isBaseChange_sectionsBaseChange`) on the quasi-compact
-quasi-separated total space supplies an integral numerator. Each
-`K`-point extends to an `R`-section on which to evaluate that numerator.
+Let $`K` be a localization of a ring $`R` and let $`M` be a marked model over $`R` whose test class
+contains the identity of $`\operatorname{Spec} R`. Every global regular function on its marked fibre
+has a common denominator for its values at all $`K`-points. Flat base change for global sections
+({name}`TauCeti.AlgebraicGeometry.isBaseChange_sectionsBaseChange`) on the quasi-compact
+quasi-separated total space supplies an integral numerator. Each $`K`-point extends to an
+$`R`-section on which to evaluate that numerator.
 
-Over the fraction field of a domain with a nonzero nonunit `r`, a split torus of positive rank
-violates this bound. For any proposed denominator `d ≠ 0`, a coordinate takes the value
-`1 / (d * r)`, and multiplying by `d` leaves `1 / r` outside the base ring. Thus the torus has
-no finite-type Néron model, even for étale tests alone.
+Over the fraction field of a domain with a nonzero nonunit $`r`, a split torus of positive rank
+violates this bound. For any proposed denominator $`d \ne 0`, a coordinate takes the value
+$`1 / (d \cdot r)`, and multiplying by $`d` leaves $`1 / r` outside the base ring. Thus the torus
+has no finite-type Néron model, even for étale tests alone.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert and M. Raynaud, *Néron Models*, §§1.1–1.2 and 10.1.
+* S. Bosch, W. Lütkebohmert and M. Raynaud, _Néron Models_, §§1.1–1.2 and 10.1.
 -/
 
 public section

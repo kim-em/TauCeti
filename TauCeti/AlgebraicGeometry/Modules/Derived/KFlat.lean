@@ -10,21 +10,25 @@ public import TauCeti.AlgebraicGeometry.Modules.Restriction.ProjectionFormula
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.ProjectionFormula
 import TauCeti.Algebra.Homology.Monoidal.KFlat.ProjectionFormula
 import TauCeti.CategoryTheory.Monoidal.Closed.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # K-flat complexes and restriction along open immersions
 
-For an open subscheme `U` of a scheme `X` with inclusion `j`, a complex `K` of `𝒪_X`-modules and a
-complex `E` of `𝒪_U`-modules, both unbounded, extension by zero satisfies the projection formula
-`j_! (K|_U ⊗ E) ≅ K ⊗ j_! E` for total tensor products of complexes
-(`AlgebraicGeometry.Scheme.Modules.extendByZeroProjectionComplexIso`). On each summand
-`K^p ⊗ j_! E^q` it is the projection formula of module sheaves.
+For an open subscheme $`U` of a scheme $`X` with inclusion $`j`, a complex $`K` of
+$`\mathcal{O}_X`-modules and a complex $`E` of $`\mathcal{O}_U`-modules, both unbounded, extension
+by zero satisfies the projection formula $`j_!(K|_U \otimes E) \cong K \otimes j_!(E)` for total
+tensor products of complexes
+({forward}`AlgebraicGeometry.Scheme.Modules.extendByZeroProjectionComplexIso`). On each summand
+$`K^p \otimes j_!(E^q)` it is the projection formula of module sheaves.
 
 Restriction along any open immersion sends K-flat complexes of module sheaves to K-flat complexes
-(`AlgebraicGeometry.Scheme.Modules.isKFlat_restrictFunctor_mapHomologicalComplex_obj`). Hence a
-K-flat resolution on `X` restricts to a K-flat resolution on `U`, and the derived tensor product
-can be computed on both schemes from the same resolution. No quasi-coherence or boundedness is
-assumed.
+({forward}`AlgebraicGeometry.Scheme.Modules.isKFlat_restrictFunctor_mapHomologicalComplex_obj`).
+Hence a K-flat resolution on $`X` restricts to a K-flat resolution on $`U`, and the derived tensor
+product can be computed on both schemes from the same resolution. No quasi-coherence or boundedness
+is assumed.
 
 ## References
 
@@ -46,8 +50,8 @@ section ProjectionFormula
 
 variable {X : Scheme.{u}} (U : X.Opens)
 
-/-- The projection formula `j_! (K|_U ⊗ E) ≅ K ⊗ j_! E` for extension by zero from an open
-subscheme and the total tensor products of unbounded complexes of module sheaves. -/
+/-- The projection formula $`j_!(K|_U \otimes E) \cong K \otimes j_!(E)` for extension by zero from
+an open subscheme and the total tensor products of unbounded complexes of module sheaves. -/
 def extendByZeroProjectionComplexIso (K : CochainComplex X.Modules ℤ)
     (E : CochainComplex U.toScheme.Modules ℤ) :
     ((extendByZero U).mapHomologicalComplex (.up ℤ)).obj
@@ -57,8 +61,8 @@ def extendByZeroProjectionComplexIso (K : CochainComplex X.Modules ℤ)
   (extendByZero U).projectionFormulaHomologicalComplexIso (restrictFunctor U.ι)
     (extendByZeroProjectionBifunctorIso U) K E
 
-/-- On the summand of degrees `p` and `q`, the projection formula for complexes is the projection
-formula for the module sheaves `K^p` and `E^q`. -/
+/-- On the summand of degrees {lean}`p` and {lean}`q`, the projection formula for complexes is the
+projection formula for the module sheaves $`K^p` and $`E^q`. -/
 @[reassoc (attr := simp)]
 lemma map_ι_extendByZeroProjectionComplexIso_hom_f (K : CochainComplex X.Modules ℤ)
     (E : CochainComplex U.toScheme.Modules ℤ) (p q n : ℤ) (h : p + q = n) :
@@ -70,8 +74,8 @@ lemma map_ι_extendByZeroProjectionComplexIso_hom_f (K : CochainComplex X.Module
   rw [extendByZeroProjectionComplexIso, Functor.map_ι_projectionFormulaHomologicalComplexIso_hom_f,
     Iso.app_hom, extendByZeroProjectionBifunctorIso_hom_app]
 
-/-- On the summand of degrees `p` and `q`, the inverse projection formula for complexes is the
-inverse projection formula for the module sheaves `K^p` and `E^q`. -/
+/-- On the summand of degrees {lean}`p` and {lean}`q`, the inverse projection formula for complexes
+is the inverse projection formula for the module sheaves $`K^p` and $`E^q`. -/
 @[reassoc (attr := simp)]
 lemma ι_extendByZeroProjectionComplexIso_inv_f (K : CochainComplex X.Modules ℤ)
     (E : CochainComplex U.toScheme.Modules ℤ) (p q n : ℤ) (h : p + q = n) :
@@ -83,8 +87,9 @@ lemma ι_extendByZeroProjectionComplexIso_inv_f (K : CochainComplex X.Modules �
   rw [extendByZeroProjectionComplexIso, Functor.ι_projectionFormulaHomologicalComplexIso_inv_f,
     Iso.app_inv, extendByZeroProjectionBifunctorIso_inv_app]
 
-/-- For module sheaves `M` and `N` placed in degrees `p` and `q`, the projection formula for
-complexes is, on the summand of these degrees, the projection formula for `M` and `N`. -/
+/-- For module sheaves {lean}`M` and {lean}`N` placed in degrees {lean}`p` and {lean}`q`, the
+projection formula for complexes is, on the summand of these degrees, the projection formula for
+{lean}`M` and {lean}`N`. -/
 @[reassoc]
 lemma single_extendByZeroProjectionComplexIso_hom_f (M : X.Modules) (N : U.toScheme.Modules)
     (p q n : ℤ) (h : p + q = n) :

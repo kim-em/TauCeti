@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Germ
 public import TauCeti.AlgebraicGeometry.Modules.RationalFunctions
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational functions represented by generically free rank-one module sections
@@ -21,23 +24,31 @@ line bundle is read off.
 
 ## Main declarations
 
-* `Scheme.Modules.rationalFunction` reads a local section as an element of the function field.
-* `Scheme.Modules.rationalFunction_smul` and `Scheme.Modules.rationalFunction_map` describe its
-  compatibility with scalar multiplication and restriction.
-* `Scheme.Modules.rationalTrivializationHom` is the resulting morphism to the rational-function
-  sheaf, and `Scheme.Modules.rationalFunctionsEquiv_rationalTrivializationHom_app` computes it on
-  every nonempty open subset.
-* `Scheme.Modules.rationalFunction_injective` and `Scheme.Modules.mono_rationalTrivializationHom`
+* {forward (full := AlgebraicGeometry.Scheme.Modules.rationalFunction)}`Scheme.Modules.rationalFunction`
+  reads a local section as an element of the function field.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.rationalFunction_smul)}`Scheme.Modules.rationalFunction_smul`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.rationalFunction_map)}`Scheme.Modules.rationalFunction_map`
+  describe its compatibility with scalar multiplication and restriction.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.rationalTrivializationHom)}`Scheme.Modules.rationalTrivializationHom`
+  is the resulting morphism to the rational-function sheaf, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.rationalFunctionsEquiv_rationalTrivializationHom_app)}`Scheme.Modules.rationalFunctionsEquiv_rationalTrivializationHom_app`
+  computes it on every nonempty open subset.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.rationalFunction_injective)}`Scheme.Modules.rationalFunction_injective`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.mono_rationalTrivializationHom)}`Scheme.Modules.mono_rationalTrivializationHom`
   show that, for a line bundle on an integral scheme, this morphism is injective on sections and
   hence a monomorphism.
-* `Scheme.Modules.range_rationalFunction` identifies the image of a line bundle in the rational
-  functions on any nonempty open subset of a rank-one trivializing chart with the regular
-  multiples of the rational function represented by the restricted basis section
-  `Scheme.Modules.trivializationGenerator` of that chart, and
-  `Scheme.Modules.isUnit_rationalFunction_trivializationGenerator` shows that this rational
-  function is a unit on every nonempty rank-one trivializing open subset.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.range_rationalFunction)}`Scheme.Modules.range_rationalFunction`
+  identifies the image of a line bundle in the rational functions on any nonempty open subset of a
+  rank-one trivializing chart with the regular multiples of the rational function represented by the
+  restricted basis section
+  {name (full := AlgebraicGeometry.Scheme.Modules.trivializationGenerator)}`Scheme.Modules.trivializationGenerator`
+  of that chart, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isUnit_rationalFunction_trivializationGenerator)}`Scheme.Modules.isUnit_rationalFunction_trivializationGenerator`
+  shows that this rational function is a unit on every nonempty rank-one trivializing open subset.
 
-The construction follows Hartshorne, *Algebraic Geometry*, II.6. No formalization is vendored.
+The construction follows Hartshorne, _Algebraic Geometry_, II.6. No formalization is vendored.
 -/
 
 public section
@@ -66,8 +77,8 @@ def rationalFunction (M : X.Modules) {U : X.Opens}
     (((trivializationCoordinateIso M e).hom.val.app (op A)).hom.toAddMonoidHom.comp
       (M.presheaf.map (homOfLE inf_le_left).op).hom)
 
-/-- Unfolding lemma for `rationalFunction`: restrict to `V ⊓ U`, read the section in the chosen
-basis, and take the germ at the generic point. -/
+/-- Unfolding lemma for {name}`rationalFunction`: restrict to $`V \sqcap U`, read the section in the
+chosen basis, and take the germ at the generic point. -/
 private lemma rationalFunction_apply (M : X.Modules) {U : X.Opens}
     (e : SheafOfModules.free (R := X.ringCatSheaf.over U) PUnit ≅ M.over U)
     (hU : Dense (U : Set X)) (V : X.Opens) [Nonempty V] [Nonempty (V ⊓ U : X.Opens)]
@@ -159,8 +170,8 @@ def rationalTrivializationHom (M : X.Modules) {U : X.Opens}
   Scheme.rationalFunctionsHom M (rationalApp M e hU)
     (fun i s ↦ rationalApp_naturality M e hU i s)
 
-/-- On a nonempty open subset, `rationalTrivializationHom` is the rational function obtained by
-restricting to the chosen dense open and reading the section in the chosen basis. -/
+/-- On a nonempty open subset, {name}`rationalTrivializationHom` is the rational function obtained
+by restricting to the chosen dense open and reading the section in the chosen basis. -/
 @[simp]
 theorem rationalFunctionsEquiv_rationalTrivializationHom_app (M : X.Modules)
     {U : X.Opens}
@@ -219,7 +230,7 @@ instance mono_rationalTrivializationHom [IsIntegral X] (M : X.Modules)
     (PresheafOfModules.mono_of_injective fun V ↦
       rationalTrivializationHom_app_injective M e hU V.unop)
 
-/-- On an open subset `W` of a rank-one trivializing open subset `V`, the image of the
+/-- On an open subset {lean}`W` of a rank-one trivializing open subset {lean}`V`, the image of the
 rational-trivialization morphism consists exactly of the regular-function multiples of the image
 of the restricted distinguished basis section. -/
 theorem range_rationalTrivializationHom_app (M : X.Modules) {U V W : X.Opens}
@@ -238,9 +249,9 @@ theorem range_rationalTrivializationHom_app (M : X.Modules) {U V W : X.Opens}
     exact ⟨r • M.presheaf.map i.op (trivializationGenerator M t),
       Scheme.Modules.Hom.app_smul _ _ _⟩
 
-/-- On a nonempty open subset `W` of a rank-one trivializing open subset `V`, the rational
-functions represented by sections are exactly the products of regular functions with the rational
-function represented by the restricted distinguished basis section. -/
+/-- On a nonempty open subset {lean}`W` of a rank-one trivializing open subset {lean}`V`, the
+rational functions represented by sections are exactly the products of regular functions with the
+rational function represented by the restricted distinguished basis section. -/
 theorem range_rationalFunction (M : X.Modules) {U V W : X.Opens}
     (e : SheafOfModules.free (R := X.ringCatSheaf.over U) PUnit ≅ M.over U)
     (hU : Dense (U : Set X))
@@ -277,7 +288,7 @@ theorem isUnit_rationalFunction_trivializationGenerator (M : X.Modules) {U V : X
 
 /-- The rational function represented by the distinguished basis section on a nonempty
 trivializing open subset, bundled as a unit of the function field. Its regular multiples are
-exactly the image of the module sheaf on that open subset (`range_rationalFunction`). -/
+exactly the image of the module sheaf on that open subset ({name}`range_rationalFunction`). -/
 def trivializationGeneratorRationalUnit (M : X.Modules) {U V : X.Opens}
     (e : SheafOfModules.free (R := X.ringCatSheaf.over U) PUnit ≅ M.over U)
     (hU : Dense (U : Set X))
@@ -296,9 +307,9 @@ theorem coe_trivializationGeneratorRationalUnit (M : X.Modules) {U V : X.Opens}
       rationalFunction M e hU V (trivializationGenerator M t) :=
   IsUnit.unit_spec _
 
-/-- On a nonempty open subset `W` of the domain of a rank-one trivialization `t`, the rational
-function of a section is a regular multiple of the rational function of the basis section of
-`t`. -/
+/-- On a nonempty open subset {lean}`W` of the domain of a rank-one trivialization {lean}`t`, the
+rational function of a section is a regular multiple of the rational function of the basis section
+of {lean}`t`. -/
 theorem exists_rationalFunction_eq_mul (M : X.Modules) {U V W : X.Opens}
     (e : SheafOfModules.free (R := X.ringCatSheaf.over U) PUnit ≅ M.over U)
     (hU : Dense (U : Set X)) [Nonempty V] [Nonempty W]
@@ -311,11 +322,12 @@ theorem exists_rationalFunction_eq_mul (M : X.Modules) {U V W : X.Opens}
   obtain ⟨r, hr⟩ := hs
   exact ⟨r, by rw [hr, rationalFunction_map, coe_trivializationGeneratorRationalUnit]⟩
 
-/-- On a nonempty open subset `W` of the domains `V₁`, `V₂` of two rank-one trivializations, the
-rational functions represented by their restricted basis sections differ by a regular unit on
-`W`, namely the transition unit of `existsUnique_map_trivializationGenerator_eq_smul`. This is the
-transition-unit condition needed to glue the local principal images of `range_rationalFunction`
-over overlapping charts into Cartier-divisor data. -/
+/-- On a nonempty open subset {lean}`W` of the domains {lean}`V₁`, {lean}`V₂` of two rank-one
+trivializations, the rational functions represented by their restricted basis sections differ by a
+regular unit on {lean}`W`, namely the transition unit of
+{name}`existsUnique_map_trivializationGenerator_eq_smul`. This is the transition-unit condition
+needed to glue the local principal images of {name}`range_rationalFunction` over overlapping charts
+into Cartier-divisor data. -/
 theorem exists_rationalFunction_trivializationGenerator_eq_mul (M : X.Modules)
     {U V₁ V₂ W : X.Opens}
     (e : SheafOfModules.free (R := X.ringCatSheaf.over U) PUnit ≅ M.over U)

@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation
 import TauCeti.AlgebraicGeometry.Morphisms.StalkMap
 import TauCeti.RingTheory.Localization.GenericFinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Generic étaleness and separability of function fields
 
@@ -18,7 +20,7 @@ A dominant morphism of integral schemes locally of finite type is étale on an o
 neighbourhood of the generic point exactly when its extension of function fields is separable.
 This lets purity criteria for the branch locus use separability of function fields to establish
 generic étaleness. For the pointwise criterion via stalks, see
-`AlgebraicGeometry.Scheme.Hom.etaleAt_iff_stalkMap`.
+{name}`AlgebraicGeometry.Scheme.Hom.etaleAt_iff_stalkMap`.
 -/
 
 public section

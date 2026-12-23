@@ -11,28 +11,31 @@ public import Mathlib.RingTheory.Ideal.Cotangent
 public import TauCeti.RingTheory.MvPolynomial.DiagonalForm
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Locus
 import TauCeti.RingTheory.RegularLocalRing.DiagonalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anisotropic forms over the function field of a variety
 
-Let `X` be an integral scheme over a field `k`, smooth at a point `x`, with function field `K`. A
-diagonal form `⟨a⟩_n` with coefficients in the local ring at `x` whose reduction to the residue
-field at `x` has no nontrivial zero stays anisotropic over `K`, even after multiplication by the
-Pfister form `⟨⟨t⟩⟩_n` of part of a regular system of parameters `t` at `x`. The residue field at
-`x` need not be separable over `k`.
+Let $`X` be an integral scheme over a field $`k`, smooth at a point $`x`, with function field $`K`.
+A diagonal form $`\langle a\rangle_n` with coefficients in the local ring at $`x` whose reduction to
+the residue field at $`x` has no nontrivial zero stays anisotropic over $`K`, even after
+multiplication by the Pfister form $`\langle\langle t\rangle\rangle_n` of part of a regular system
+of parameters $`t` at $`x`. The residue field at $`x` need not be separable over $`k`.
 
-This is how a smooth closed point on a variety of dimension `d` gives an anisotropic form with `d`
+This is how a smooth closed point on a variety of dimension $`d` gives an anisotropic form with $`d`
 Pfister slots over its function field.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.anisotropic_diagonalForm_mul_pfisterCoeff_of_mem_smoothLocus`
+* {forward}`AlgebraicGeometry.Scheme.Hom.anisotropic_diagonalForm_mul_pfisterCoeff_of_mem_smoothLocus`
 
 ## References
 
-* B. Poonen, *Uniform first-order definitions in finitely generated fields*, Duke Math. J. 138
+* B. Poonen, _Uniform first-order definitions in finitely generated fields_, Duke Math. J. 138
   (2007), 1–21, Appendix A, Lemma A.5 (numbering of the first arXiv version),
-  where the coefficients lie in `k`.
+  where the coefficients lie in $`k`.
 -/
 
 public section
@@ -43,11 +46,13 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- **Anisotropy at a smooth point.** Let `X` be an integral scheme locally of finite presentation
-over a field `k` and smooth at `x`, and let `t j` be part of a regular system of parameters of the
-local ring at `x`: elements of its maximal ideal `𝔪` with linearly independent classes in
-`𝔪 ⧸ 𝔪 ^ 2`. If the diagonal form `⟨a⟩_n` over the local ring has no nontrivial zero over the
-residue field at `x`, then `⟨a⟩_n ⊗ ⟨⟨t⟩⟩_n` has no nontrivial zero over the function field. -/
+/-- *Anisotropy at a smooth point.* Let {lean}`X` be an integral scheme locally of finite
+presentation over a field {lean}`k` and smooth at {lean}`x`, and let $`t(j)` be part of a regular
+system of parameters of the local ring at {lean}`x`: elements of its maximal ideal $`\mathfrak{m}`
+with linearly independent classes in $`\mathfrak{m} / \mathfrak{m}^2`. If the diagonal form
+$`\langle a\rangle_n` over the local ring has no nontrivial zero over the residue field at
+{lean}`x`, then $`\langle a\rangle_n \otimes \langle\langle t\rangle\rangle_n` has no nontrivial
+zero over the function field. -/
 theorem anisotropic_diagonalForm_mul_pfisterCoeff_of_mem_smoothLocus {k : Type u} [Field k]
     {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec (.of k)) [LocallyOfFinitePresentation f]
     {x : X} (hx : x ∈ f.smoothLocus) {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ] {n : ℕ}

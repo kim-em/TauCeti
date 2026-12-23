@@ -9,35 +9,43 @@ public import TauCeti.AlgebraicGeometry.Modules.Localization
 public import TauCeti.AlgebraicGeometry.Modules.LocallyBijective
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 public import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of tensor products over affine opens
 
-For quasi-coherent `𝒪_X`-modules `M` and `N` on a scheme `X` and an affine open `U`, the sections
-of the tensor product `M ⊗ N` over `U` are the tensor product of the `Γ(X, U)`-modules of sections:
+For quasi-coherent $`\mathcal{O}_X`-modules $`M` and $`N` on a scheme $`X` and an affine open $`U`,
+the sections of the tensor product $`M \otimes N` over $`U` are the tensor product of the
+$`\Gamma(X, U)`-modules of sections:
 
-`Γ(M, U) ⊗[Γ(X, U)] Γ(N, U) ≃ Γ(M ⊗ N, U)`.
+$`\Gamma(M, U) \otimes_{\Gamma(X, U)} \Gamma(N, U) \simeq \Gamma(M \otimes N, U)`.
 
 The map is the tensor map of the lax monoidal sections functor
-`AlgebraicGeometry.Scheme.Modules.sectionsFunctor U`, that is, the sheafification unit at `U` of
-the sectionwise tensor product `V ↦ Γ(M, V) ⊗[Γ(X, V)] Γ(N, V)`. It is an instance of
-`AlgebraicGeometry.IsAffineOpen.bijective_app_of_isLocalizedModule`: tensor products commute with
-base change, so the restrictions of the sectionwise tensor product from `U` to its basic opens are
-localizations. The proof follows that of
-`AlgebraicGeometry.Scheme.Modules.bijective_symmetricPower_unit_app` for symmetric powers.
+{forward_lean}`AlgebraicGeometry.Scheme.Modules.sectionsFunctor U`, that is, the sheafification unit
+at $`U` of the sectionwise tensor product
+$`V \mapsto \Gamma(M, V) \otimes_{\Gamma(X, V)} \Gamma(N, V)`. It is an instance of
+{name}`AlgebraicGeometry.IsAffineOpen.bijective_app_of_isLocalizedModule`: tensor products commute
+with base change, so the restrictions of the sectionwise tensor product from $`U` to its basic opens
+are localizations. The proof follows that of
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Sections")}`AlgebraicGeometry.Scheme.Modules.bijective_symmetricPower_unit_app`
+for symmetric powers.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isLocalizedModule_tensorObj_map_basicOpen`: on the basic
-  opens of an affine open, the restriction of the sectionwise tensor product is localization;
-* `AlgebraicGeometry.Scheme.Modules.bijective_tensorObj_unit_app`: the sheafification unit
-  `Γ(M, U) ⊗[Γ(X, U)] Γ(N, U) → Γ(sheafification (M ⊗ N), U)` is bijective;
-* `AlgebraicGeometry.Scheme.Modules.bijective_μ_sectionsFunctor`: the tensor map
-  `Γ(M, U) ⊗[Γ(X, U)] Γ(N, U) → Γ(M ⊗ N, U)` of the sections functor is bijective.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_tensorObj_map_basicOpen`: on the
+  basic opens of an affine open, the restriction of the sectionwise tensor product is localization;
+* {forward}`AlgebraicGeometry.Scheme.Modules.bijective_tensorObj_unit_app`: the sheafification unit
+  $`\Gamma(M, U) \otimes_{\Gamma(X, U)} \Gamma(N, U) \to \Gamma(\operatorname{sheafification}(M \otimes N), U)`
+  is bijective;
+* {forward}`AlgebraicGeometry.Scheme.Modules.bijective_μ_sectionsFunctor`: the tensor map
+  $`\Gamma(M, U) \otimes_{\Gamma(X, U)} \Gamma(N, U) \to \Gamma(M \otimes N, U)` of the sections
+  functor is bijective.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2.
 -/
 
 public section
@@ -54,7 +62,7 @@ variable {X : Scheme.{u}} (M N : X.Modules) [M.IsQuasicoherent] [N.IsQuasicohere
 
 /-- On the basic opens of an affine open, the restriction in the sectionwise tensor product of two
 quasi-coherent modules is localization at the defining function: tensor products commute with
-base change along `Γ(X, U) → Γ(X, D(f))`. -/
+base change along $`\Gamma(X, U) \to \Gamma(X, D(f))`. -/
 theorem isLocalizedModule_tensorObj_map_basicOpen (hU : IsAffineOpen U) (f : Γ(X, U)) :
     IsLocalizedModule (.powers f)
       (PresheafOfModulesOfCommRing.map (R := X.presheaf) (M.val ⊗ N.val)
@@ -98,9 +106,10 @@ theorem isLocalizedModule_tensorObj_map_basicOpen (hU : IsAffineOpen U) (f : Γ(
       exact congrArg₂ (· ⊗ₜ ·) (M.basicOpenRestrict_apply f _) (N.basicOpenRestrict_apply f _)
   exact key ▸ IsLocalizedModule.of_linearEquiv (.powers f) _ e (hf := h)
 
-/-- **Sections of tensor products over affine opens.** For quasi-coherent `M` and `N` and an
-affine open `U`, the sheafification unit `Γ(M, U) ⊗[Γ(X, U)] Γ(N, U) → Γ(M ⊗ N, U)` of the
-sectionwise tensor product is bijective. -/
+/-- *Sections of tensor products over affine opens.* For quasi-coherent {lean}`M` and {lean}`N` and
+an affine open {lean}`U`, the sheafification unit
+$`\Gamma(M, U) \otimes_{\Gamma(X, U)} \Gamma(N, U) \to \Gamma(M \otimes N, U)` of the sectionwise
+tensor product is bijective. -/
 theorem bijective_tensorObj_unit_app (hU : IsAffineOpen U) :
     Function.Bijective
       (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app
@@ -125,8 +134,9 @@ theorem bijective_tensorObj_unit_app (hU : IsAffineOpen U) :
   exact hU.bijective_app_of_isLocalizedModule (M := S) η fun f ↦
     isLocalizedModule_tensorObj_map_basicOpen M N hU f
 
-/-- **Sections of tensor products over affine opens.** For quasi-coherent `M` and `N` and an
-affine open `U`, the tensor map `Γ(M, U) ⊗[Γ(X, U)] Γ(N, U) → Γ(M ⊗ N, U)` of the sections
+/-- *Sections of tensor products over affine opens.* For quasi-coherent {lean}`M` and {lean}`N` and
+an affine open {lean}`U`, the tensor map
+$`\Gamma(M, U) \otimes_{\Gamma(X, U)} \Gamma(N, U) \to \Gamma(M \otimes N, U)` of the sections
 functor is bijective. -/
 theorem bijective_μ_sectionsFunctor (hU : IsAffineOpen U) :
     Function.Bijective (Functor.LaxMonoidal.μ (sectionsFunctor U) M N) := by

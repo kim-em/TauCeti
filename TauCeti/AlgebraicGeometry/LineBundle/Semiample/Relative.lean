@@ -7,54 +7,66 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Relative
 public import TauCeti.AlgebraicGeometry.LineBundle.Semiample.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively semiample line-bundle classes
 
-Let `f : X ⟶ S` be a morphism of schemes. A line-bundle class `a` on `X` is *relatively
-semiample* for `f`, or `f`-semiample, if some positive power `aⁿ` is relatively globally generated
-for `f` (`LineBundleClass.IsRelativelyGloballyGenerated`): over every affine open `V` of `S`, the
-restriction of `aⁿ` to `f⁻¹ V` is globally generated, with one exponent `n` for all `V`. This is the
-relative form of semiampleness (`LineBundleClass.IsSemiample`), to which it reduces over an affine
-base, in particular over the spectrum of a field. A relatively semiample class defines, through a
-relatively globally generated power, a morphism from `X` to a projective bundle over `S`, the
-starting point of the relative contraction attached to it.
+Let $`f : X \longrightarrow S` be a morphism of schemes. A line-bundle class $`a` on $`X` is
+*relatively semiample* for $`f`, or $`f`-semiample, if some positive power $`a^n` is relatively
+globally generated for $`f`
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyGloballyGenerated)}`LineBundleClass.IsRelativelyGloballyGenerated`):
+over every affine open $`V` of $`S`, the restriction of $`a^n` to $`f^{-1} V` is globally generated,
+with one exponent $`n` for all $`V`. This is the relative form of semiampleness
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsSemiample)}`LineBundleClass.IsSemiample`),
+to which it reduces over an affine base, in particular over the spectrum of a field. A relatively
+semiample class defines, through a relatively globally generated power, a morphism from $`X` to a
+projective bundle over $`S`, the starting point of the relative contraction attached to it.
 
 As in the absolute case, the exponent can be replaced by any positive multiple of it, relatively
 semiample classes form a submonoid of the Picard group, and a class is relatively semiample exactly
 when one of its positive powers is. Semiample classes are relatively semiample for every morphism.
-If a positive power of `a` is the pullback `f^* b` of a class on the base, then `a` is relatively
-semiample, since `b` is globally generated on every affine open of `S`; in particular every class
+If a positive power of $`a` is the pullback $`f^* b` of a class on the base, then $`a` is relatively
+semiample, since $`b` is globally generated on every affine open of $`S`; in particular every class
 pulled back from the base is. Relative semiampleness is preserved by pullback along every morphism
-`g : X' ⟶ X`, for the composite `g ≫ f`, and it restricts to open subschemes of the base.
+$`g : X' \longrightarrow X`, for the composite $`g \gg f`, and it restricts to open subschemes of
+the base.
 
-**Relatively semiample classes are relatively nef.** The scheme-theoretic fibre `X_s` over a point
-`s` of `S` maps into `f⁻¹ V` for every affine open `V` containing `s`, so the restriction of a
-relatively globally generated power `aⁿ` to `X_s` is globally generated, hence nef over the residue
-field `κ(s)` (`LineBundleClass.IsGloballyGenerated.isNef`). Thus `a` is nef on every fibre, closed
-or not, which is relative nefness `LineBundleClass.IsRelNef`. No hypothesis on `f` or on `S` is
-needed.
+*Relatively semiample classes are relatively nef.* The scheme-theoretic fibre $`X_s` over a point
+$`s` of $`S` maps into $`f^{-1} V` for every affine open $`V` containing $`s`, so the restriction of
+a relatively globally generated power $`a^n` to $`X_s` is globally generated, hence nef over the
+residue field $`\kappa(s)`
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated.isNef)}`LineBundleClass.IsGloballyGenerated.isNef`).
+Thus $`a` is nef on every fibre, closed or not, which is relative nefness
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelNef)}`LineBundleClass.IsRelNef`. No
+hypothesis on $`f` or on $`S` is needed.
 
 ## Main declarations
 
-* `LineBundleClass.IsRelativelySemiample f a`: some positive power of `a` is relatively globally
-  generated for `f`.
-* `LineBundleClass.relativelySemiampleClasses f`: the submonoid of relatively semiample classes.
-* `LineBundleClass.isRelativelySemiample_iff_isSemiample`: over an affine base, relative
-  semiampleness is semiampleness.
-* `LineBundleClass.isRelativelySemiample_of_pow_eq_pullback`: if `aⁿ = f^* b` for some `n > 0`,
-  then `a` is relatively semiample.
-* `LineBundleClass.IsRelativelySemiample.pullback`: relative semiampleness is preserved by pullback.
-* `LineBundleClass.IsRelativelySemiample.isRelNef`: relatively semiample classes are relatively
-  nef, so `relativelySemiampleClasses f ≤ relNefClasses f`.
-* `projectiveLine.isRelativelySemiample_picardDegreeEquiv_symm_iff`: `𝒪(n)` on `ℙ¹_k` is
-  relatively semiample over `Spec k` exactly when `n ≥ 0`.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelySemiample)}`LineBundleClass.IsRelativelySemiample f a`:
+  some positive power of $`a` is relatively globally generated for $`f`.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelySemiample)}`LineBundleClass.relativelySemiampleClasses f`:
+  the submonoid of relatively semiample classes.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelySemiample_iff_isSemiample)}`LineBundleClass.isRelativelySemiample_iff_isSemiample`:
+  over an affine base, relative semiampleness is semiampleness.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelySemiample_of_pow_eq_pullback)}`LineBundleClass.isRelativelySemiample_of_pow_eq_pullback`:
+  if $`a^n = f^* b` for some $`n > 0`, then $`a` is relatively semiample.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelySemiample.pullback)}`LineBundleClass.IsRelativelySemiample.pullback`:
+  relative semiampleness is preserved by pullback.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelySemiample.isRelNef)}`LineBundleClass.IsRelativelySemiample.isRelNef`:
+  relatively semiample classes are relatively nef, so
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelySemiample)}`relativelySemiampleClasses f ≤ relNefClasses f`.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.isRelativelySemiample_picardDegreeEquiv_symm_iff)}`projectiveLine.isRelativelySemiample_picardDegreeEquiv_symm_iff`:
+  $`\mathcal{O}(n)` on $`\mathbb{P}^1_k` is relatively semiample over $`\operatorname{Spec} k`
+  exactly when $`n \ge 0`.
 
 ## References
 
-* R. Lazarsfeld, *Positivity in Algebraic Geometry I*, Ergebnisse der Mathematik 48, Springer,
+* R. Lazarsfeld, _Positivity in Algebraic Geometry I_, Ergebnisse der Mathematik 48, Springer,
   2004, Definition 2.1.26 and Example 1.4.5.
-* S. Schröer, *There is no Enriques surface over the integers*, Annals of Mathematics 197 (2023),
+* S. Schröer, _There is no Enriques surface over the integers_, Annals of Mathematics 197 (2023),
   proof of Theorem 1.3, for relatively semiample sheaves and the contractions they define.
 -/
 
@@ -68,8 +80,9 @@ universe u
 
 variable {X Y S : Scheme.{u}}
 
-/-- A line-bundle class `a` on `X` is **relatively semiample** for a morphism `f : X ⟶ S`, or
-`f`-semiample, if some positive power `aⁿ`, `n > 0`, is relatively globally generated for `f`. -/
+/-- A line-bundle class {lean}`a` on {lean}`X` is *relatively semiample* for a morphism
+$`f : X \longrightarrow S`, or {lean}`f`-semiample, if some positive power $`a^n`, $`n > 0`, is
+relatively globally generated for {lean}`f`. -/
 def IsRelativelySemiample (f : X ⟶ S) (a : LineBundleClass X) : Prop :=
   ∃ n : ℕ, 0 < n ∧ (a ^ n).IsRelativelyGloballyGenerated f
 
@@ -98,9 +111,9 @@ section Power
 
 variable {f : X ⟶ S} {a b : LineBundleClass X}
 
-/-- The exponent witnessing relative semiampleness can be replaced by any multiple of it: if `a` is
-relatively semiample, then there is `m > 0` with `a^(m * n)` relatively globally generated for
-every `n`. -/
+/-- The exponent witnessing relative semiampleness can be replaced by any multiple of it: if
+{lean}`a` is relatively semiample, then there is $`m > 0` with $`a^{m \cdot n}` relatively globally
+generated for every $`n`. -/
 theorem IsRelativelySemiample.exists_pos_isRelativelyGloballyGenerated_pow_mul
     (h : a.IsRelativelySemiample f) :
     ∃ m : ℕ, 0 < m ∧ ∀ n : ℕ, (a ^ (m * n)).IsRelativelyGloballyGenerated f := by
@@ -113,13 +126,13 @@ theorem IsRelativelySemiample.pow (h : a.IsRelativelySemiample f) (n : ℕ) :
   obtain ⟨m, hm, hgen⟩ := h.exists_pos_isRelativelyGloballyGenerated_pow_mul
   exact ⟨m, hm, by simpa only [← pow_mul, mul_comm n m] using hgen n⟩
 
-/-- If a positive power of `a` is relatively semiample, then so is `a`. -/
+/-- If a positive power of {lean}`a` is relatively semiample, then so is {lean}`a`. -/
 theorem IsRelativelySemiample.of_pow {n : ℕ} (hn : 0 < n) (h : (a ^ n).IsRelativelySemiample f) :
     a.IsRelativelySemiample f := by
   obtain ⟨m, hm, hgen⟩ := h
   exact ⟨n * m, Nat.mul_pos hn hm, by rwa [pow_mul]⟩
 
-/-- A positive power `aⁿ` of a class is relatively semiample exactly when `a` is. -/
+/-- A positive power $`a^n` of a class is relatively semiample exactly when {lean}`a` is. -/
 @[simp]
 theorem isRelativelySemiample_pow_iff {n : ℕ} (hn : 0 < n) :
     (a ^ n).IsRelativelySemiample f ↔ a.IsRelativelySemiample f :=
@@ -134,8 +147,8 @@ theorem IsRelativelySemiample.mul (ha : a.IsRelativelySemiample f)
   rw [mul_pow, pow_mul, pow_mul']
   exact (hgm.pow n).mul (hgn.pow m)
 
-/-- The **relatively semiample classes** for `f : X ⟶ S`, a submonoid of the Picard group of
-`X`. -/
+/-- The *relatively semiample classes* for $`f : X \longrightarrow S`, a submonoid of the Picard
+group of {lean}`X`. -/
 def relativelySemiampleClasses (f : X ⟶ S) : Submonoid (LineBundleClass X) where
   carrier := {a | a.IsRelativelySemiample f}
   one_mem' := isRelativelySemiample_one f
@@ -149,16 +162,16 @@ theorem mem_relativelySemiampleClasses :
 
 end Power
 
-/-- **Over an affine base, relative semiampleness is semiampleness**; in particular over the
+/-- *Over an affine base, relative semiampleness is semiampleness*; in particular over the
 spectrum of a field. -/
 theorem isRelativelySemiample_iff_isSemiample [IsAffine S] (f : X ⟶ S) (a : LineBundleClass X) :
     a.IsRelativelySemiample f ↔ a.IsSemiample := by
   simp only [isRelativelySemiample_iff, isSemiample_iff,
     isRelativelyGloballyGenerated_iff_isGloballyGenerated]
 
-/-- **A class with a positive power pulled back from the base is relatively semiample.** If
-`aⁿ = f^* b` for some `n > 0` and some class `b` on `S`, then `a` is relatively semiample for
-`f`. -/
+/-- *A class with a positive power pulled back from the base is relatively semiample.* If
+$`a^n = f^* b` for some $`n > 0` and some class {lean}`b` on {lean}`S`, then {lean}`a` is relatively
+semiample for {lean}`f`. -/
 theorem isRelativelySemiample_of_pow_eq_pullback {f : X ⟶ S} {a : LineBundleClass X}
     {b : LineBundleClass S} {n : ℕ} (hn : 0 < n) (h : a ^ n = pullback f b) :
     a.IsRelativelySemiample f :=
@@ -169,27 +182,28 @@ theorem isRelativelySemiample_pullback (f : X ⟶ S) (b : LineBundleClass S) :
     (pullback f b).IsRelativelySemiample f :=
   isRelativelySemiample_of_pow_eq_pullback Nat.one_pos (pow_one _)
 
-/-- **Relative semiampleness is preserved by pullback.** If `a` is relatively semiample for
-`f : X ⟶ S`, then for every morphism `g : Y ⟶ X` the pullback of `a` is relatively semiample for
-`g ≫ f`. -/
+/-- *Relative semiampleness is preserved by pullback.* If {lean}`a` is relatively semiample for
+$`f : X \longrightarrow S`, then for every morphism $`g : Y \longrightarrow X` the pullback of
+{lean}`a` is relatively semiample for $`g \gg f`. -/
 theorem IsRelativelySemiample.pullback {f : X ⟶ S} {a : LineBundleClass X}
     (h : a.IsRelativelySemiample f) (g : Y ⟶ X) :
     (LineBundleClass.pullback g a).IsRelativelySemiample (g ≫ f) := by
   obtain ⟨n, hn, hgen⟩ := h
   exact ⟨n, hn, by simpa only [pullback_pow] using hgen.pullback g⟩
 
-/-- **Relative semiampleness restricts to open subschemes of the base.** If `a` is relatively
-semiample for `f`, then for every open `U` of `S` the restriction of `a` to `f⁻¹ U` is relatively
-semiample for `f ∣_ U : f⁻¹ U ⟶ U`. -/
+/-- *Relative semiampleness restricts to open subschemes of the base.* If {lean}`a` is relatively
+semiample for {lean}`f`, then for every open {lean}`U` of {lean}`S` the restriction of {lean}`a` to
+$`f^{-1} U` is relatively semiample for $`f|_U : f^{-1} U \longrightarrow U`. -/
 theorem IsRelativelySemiample.morphismRestrict {f : X ⟶ S} {a : LineBundleClass X}
     (h : a.IsRelativelySemiample f) (U : S.Opens) :
     (LineBundleClass.pullback (f ⁻¹ᵁ U).ι a).IsRelativelySemiample (f ∣_ U) := by
   obtain ⟨n, hn, hgen⟩ := h
   exact ⟨n, hn, by simpa only [pullback_pow] using hgen.morphismRestrict U⟩
 
-/-- **Relatively semiample classes are relatively nef.** If `a` is relatively semiample for `f`,
-then for every point `s` of `S`, closed or not, the pullback of `a` to the scheme-theoretic fibre
-`X_s` is nef over `κ(s)`. No hypothesis on `f` or on `S` is needed. -/
+/-- *Relatively semiample classes are relatively nef.* If {lean}`a` is relatively semiample for
+{lean}`f`, then for every point {lean}`s` of {lean}`S`, closed or not, the pullback of {lean}`a` to
+the scheme-theoretic fibre $`X_s` is nef over $`\kappa(s)`. No hypothesis on {lean}`f` or on
+{lean}`S` is needed. -/
 theorem IsRelativelySemiample.isRelNef {f : X ⟶ S} {a : LineBundleClass X}
     (h : a.IsRelativelySemiample f) : IsRelNef f a := (isRelNef_iff f a).mpr fun s ↦ by
   obtain ⟨n, hn, hgen⟩ := h
@@ -217,9 +231,9 @@ universe u
 
 variable (k : Type u) [Field k]
 
-/-- **Relative semiampleness on the projective line.** Over `Spec k`, the class of the twisting
-sheaf `𝒪(n)` on `ℙ¹_k`, which is `(picardDegreeEquiv k).symm n`, is relatively semiample exactly
-when `n ≥ 0`. -/
+/-- *Relative semiampleness on the projective line.* Over $`\operatorname{Spec} k`, the class of the
+twisting sheaf $`\mathcal{O}(n)` on $`\mathbb{P}^1_k`, which is
+{lean}`(picardDegreeEquiv k).symm n`, is relatively semiample exactly when $`n \ge 0`. -/
 theorem isRelativelySemiample_picardDegreeEquiv_symm_iff (n : ℤ) :
     ((picardDegreeEquiv k).symm n).toMul.IsRelativelySemiample
       (projectiveLine k ↘ Spec (.of k)) ↔ 0 ≤ n := by

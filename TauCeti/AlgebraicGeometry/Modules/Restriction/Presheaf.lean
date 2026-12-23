@@ -9,36 +9,39 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.OfCommRing
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Pushforward
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 import TauCeti.Algebra.Module.LocalizedModule.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of presheaves of modules along an open immersion
 
-For an open immersion `f : X ⟶ Y`, restriction of presheaves of `𝒪_Y`-modules to `X`
-(`AlgebraicGeometry.Scheme.PresheafOfModules.restrictFunctor`) evaluates a presheaf on the images
-of the opens of `X`, with scalars through `𝒪_X(V) ≅ 𝒪_Y(f(V))`
-(`AlgebraicGeometry.Scheme.PresheafOfModules.restrictFunctor_obj_smul`), so morphisms out of a
-restriction are linear for these scalars
-(`AlgebraicGeometry.Scheme.PresheafOfModules.restrictFunctor_obj_hom_app_smul`). It is the
-presheaf-level
-counterpart of Mathlib's restriction of sheaves of modules
-`AlgebraicGeometry.Scheme.Modules.restrictFunctor`: forgetting the sheaf condition and then
+For an open immersion $`f : X \longrightarrow Y`, restriction of presheaves of
+$`\mathcal{O}_Y`-modules to $`X`
+({forward}`AlgebraicGeometry.Scheme.PresheafOfModules.restrictFunctor`) evaluates a presheaf on the
+images of the opens of $`X`, with scalars through $`\mathcal{O}_X(V) \cong \mathcal{O}_Y(f(V))`
+({forward}`AlgebraicGeometry.Scheme.PresheafOfModules.restrictFunctor_obj_smul`), so morphisms out
+of a restriction are linear for these scalars
+({forward}`AlgebraicGeometry.Scheme.PresheafOfModules.restrictFunctor_obj_hom_app_smul`). It is the
+presheaf-level counterpart of Mathlib's restriction of sheaves of modules
+{name}`AlgebraicGeometry.Scheme.Modules.restrictFunctor`: forgetting the sheaf condition and then
 restricting is restricting and then forgetting
-(`AlgebraicGeometry.Scheme.PresheafOfModules.toPresheafOfModulesCompRestrictFunctorIso`).
+({forward}`AlgebraicGeometry.Scheme.PresheafOfModules.toPresheafOfModulesCompRestrictFunctorIso`).
 
-Restriction to an open subscheme `W` of `Y` turns a function `s` on `W` into a global function of
-`W`. Whether the restriction of a presheaf of modules from `W` to the basic open `D(s)` is the
-localization at `s` can therefore be checked on its restriction to `W`, where the basic open of the
-global function `s` is involved
-(`Scheme.PresheafOfModules.isLocalizedModule_map_basicOpen_of_restrictFunctor_obj_iso`).
+Restriction to an open subscheme $`W` of $`Y` turns a function $`s` on $`W` into a global function
+of $`W`. Whether the restriction of a presheaf of modules from $`W` to the basic open $`D(s)` is the
+localization at $`s` can therefore be checked on its restriction to $`W`, where the basic open of
+the global function $`s` is involved
+({forward (full := AlgebraicGeometry.Scheme.PresheafOfModules.isLocalizedModule_map_basicOpen_of_restrictFunctor_obj_iso)}`Scheme.PresheafOfModules.isLocalizedModule_map_basicOpen_of_restrictFunctor_obj_iso`).
 
 Restriction of presheaves is exact: it is a right adjoint
-(`AlgebraicGeometry.Scheme.PresheafOfModules.isRightAdjoint_restrictFunctor`), so it preserves
-limits, and as a pushforward it preserves finite colimits
-(`AlgebraicGeometry.Scheme.PresheafOfModules.preservesFiniteColimits_restrictFunctor`, from
-`TauCeti.PresheafOfModules.preservesFiniteColimits_pushforward`). Thus it preserves homology by
-Mathlib's `CategoryTheory.Functor.preservesHomologyOfExact`. Exactness is what lets restriction
-commute with right derived functors with values in presheaves of modules, such as the presheaf
-`V ↦ Hⁿ(f⁻¹ V, M)` of higher direct images.
+({forward}`AlgebraicGeometry.Scheme.PresheafOfModules.isRightAdjoint_restrictFunctor`), so it
+preserves limits, and as a pushforward it preserves finite colimits
+({forward}`AlgebraicGeometry.Scheme.PresheafOfModules.preservesFiniteColimits_restrictFunctor`, from
+{name}`TauCeti.PresheafOfModules.preservesFiniteColimits_pushforward`). Thus it preserves homology
+by Mathlib's {name}`CategoryTheory.Functor.preservesHomologyOfExact`. Exactness is what lets
+restriction commute with right derived functors with values in presheaves of modules, such as the
+presheaf $`V \mapsto H^n(f^{-1} V, M)` of higher direct images.
 -/
 
 public section
@@ -53,9 +56,9 @@ namespace AlgebraicGeometry.Scheme.PresheafOfModules
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
 
-/-- Restriction of presheaves of `𝒪_Y`-modules along an open immersion `f : X ⟶ Y`: the sections
-over an open `V` of `X` are the sections over its image `f(V)`, with scalars through
-`𝒪_X(V) ≅ 𝒪_Y(f(V))`. -/
+/-- Restriction of presheaves of $`\mathcal{O}_Y`-modules along an open immersion
+$`f : X \longrightarrow Y`: the sections over an open $`V` of {lean}`X` are the sections over its
+image $`f(V)`, with scalars through $`\mathcal{O}_X(V) \cong \mathcal{O}_Y(f(V))`. -/
 -- Exposed so that the sections of a restriction are those of the original presheaf over the
 -- images, as the statements of the characterizing lemmas below require.
 @[expose]
@@ -70,7 +73,8 @@ def toPresheafOfModulesCompRestrictFunctorIso :
   -- Restriction of sheaves of modules is defined as the pushforward of the underlying presheaves.
   Iso.refl _
 
-/-- On sections, the comparison `toPresheafOfModulesCompRestrictFunctorIso` is the identity. -/
+/-- On sections, the comparison {name}`toPresheafOfModulesCompRestrictFunctorIso` is the identity.
+-/
 @[simp]
 lemma toPresheafOfModulesCompRestrictFunctorIso_hom_app_app_apply (M : Y.Modules) (V : X.Opensᵒᵖ)
     (x : ((restrictFunctor f).obj ((Scheme.Modules.toPresheafOfModules Y).obj M)).obj V) :
@@ -78,7 +82,8 @@ lemma toPresheafOfModulesCompRestrictFunctorIso_hom_app_app_apply (M : Y.Modules
       (((toPresheafOfModulesCompRestrictFunctorIso f).hom.app M).app V) x = x :=
   (rfl)
 
-/-- On sections, the inverse of `toPresheafOfModulesCompRestrictFunctorIso` is the identity. -/
+/-- On sections, the inverse of {name}`toPresheafOfModulesCompRestrictFunctorIso` is the identity.
+-/
 @[simp]
 lemma toPresheafOfModulesCompRestrictFunctorIso_inv_app_app_apply (M : Y.Modules) (V : X.Opensᵒᵖ)
     (x : ((Scheme.Modules.toPresheafOfModules X).obj
@@ -89,7 +94,8 @@ lemma toPresheafOfModulesCompRestrictFunctorIso_inv_app_app_apply (M : Y.Modules
 
 variable {f}
 
-/-- The restriction maps of the restriction of `P` are those of `P` between the images. -/
+/-- The restriction maps of the restriction of {lean}`P` are those of {lean}`P` between the images.
+-/
 @[simp]
 lemma restrictFunctor_obj_map_apply (P : Y.PresheafOfModules) {U V : X.Opensᵒᵖ} (i : U ⟶ V)
     (y : ((restrictFunctor f).obj P).obj U) :
@@ -100,8 +106,9 @@ lemma restrictFunctor_obj_map_apply (P : Y.PresheafOfModules) {U V : X.Opensᵒ�
 
 -- The `show`s identify `Γ(X, V)` and `Γ(Y, f ''ᵁ V)` with the rings `ringCatSheaf.obj.obj` acting
 -- on the sections, and a section of the restriction with the section of `P` over the image.
-/-- A function `c` on an open `V` of `X` acts on the restriction of `P` as its image under
-`𝒪_X(V) ≅ 𝒪_Y(f(V))` acts on the sections of `P` over `f(V)`. -/
+/-- A function {lean}`c` on an open {lean}`V` of {lean}`X` acts on the restriction of {lean}`P` as
+its image under $`\mathcal{O}_X(V) \cong \mathcal{O}_Y(f(V))` acts on the sections of {lean}`P` over
+$`f(V)`. -/
 lemma restrictFunctor_obj_smul (P : Y.PresheafOfModules) (V : X.Opens) (c : Γ(X, V))
     (y : ((restrictFunctor f).obj P).obj (op V)) :
     (show X.ringCatSheaf.obj.obj (op V) from c) • y =
@@ -111,8 +118,9 @@ lemma restrictFunctor_obj_smul (P : Y.PresheafOfModules) (V : X.Opens) (c : Γ(X
 
 -- As in `restrictFunctor_obj_smul`, the `show`s identify the functions with the rings acting on
 -- the sections.
-/-- A morphism `φ` out of the restriction of `P` is linear for the functions `c` on opens `V` of
-`X`, which act on the sections of `P` over `f(V)` through `𝒪_X(V) ≅ 𝒪_Y(f(V))`. -/
+/-- A morphism {lean}`φ` out of the restriction of {lean}`P` is linear for the functions {lean}`c`
+on opens {lean}`V` of {lean}`X`, which act on the sections of {lean}`P` over $`f(V)` through
+$`\mathcal{O}_X(V) \cong \mathcal{O}_Y(f(V))`. -/
 lemma restrictFunctor_obj_hom_app_smul {P : Y.PresheafOfModules} {Q : X.PresheafOfModules}
     (φ : (restrictFunctor f).obj P ⟶ Q) (V : X.Opens) (c : Γ(X, V))
     (y : P.obj (op (f ''ᵁ V))) :
@@ -120,7 +128,8 @@ lemma restrictFunctor_obj_hom_app_smul {P : Y.PresheafOfModules} {Q : X.Presheaf
       (show X.ringCatSheaf.obj.obj (op V) from c) • φ.app (op V) y :=
   (congrArg _ (restrictFunctor_obj_smul P V c y).symm).trans ((φ.app (op V)).hom.map_smul c y)
 
-/-- On sections over `V`, the restriction of a morphism `φ` is `φ` over `f(V)`. -/
+/-- On sections over {lean}`V`, the restriction of a morphism {lean}`φ` is {lean}`φ` over $`f(V)`.
+-/
 @[simp]
 lemma restrictFunctor_map_app_apply {P Q : Y.PresheafOfModules} (φ : P ⟶ Q) (V : X.Opensᵒᵖ)
     (y : ((restrictFunctor f).obj P).obj V) :
@@ -142,11 +151,12 @@ instance preservesFiniteColimits_restrictFunctor :
     PreservesFiniteColimits (restrictFunctor f) :=
   TauCeti.PresheafOfModules.preservesFiniteColimits_pushforward (F := f.opensFunctor) _
 
-/-- **Localization of restriction maps can be checked on an open subscheme.** Let `W` be an open
-of `Y`, `s` a function on `W` and `e` an isomorphism from the restriction of `P` to `W` to a
-presheaf of modules `Q` on `W`. If the restriction of `Q` from `W` to the basic open of `s`, a
-global function of `W`, is the localization at the powers of `s`, then so is the restriction of
-`P` from `W` to `D(s)`. -/
+/-- *Localization of restriction maps can be checked on an open subscheme.* Let {lean}`W` be an open
+of {lean}`Y`, {lean}`s` a function on {lean}`W` and {lean}`e` an isomorphism from the restriction of
+{lean}`P` to {lean}`W` to a presheaf of modules {lean}`Q` on {lean}`W`. If the restriction of
+{lean}`Q` from {lean}`W` to the basic open of {lean}`s`, a global function of {lean}`W`, is the
+localization at the powers of {lean}`s`, then so is the restriction of {lean}`P` from {lean}`W` to
+$`D(s)`. -/
 theorem isLocalizedModule_map_basicOpen_of_restrictFunctor_obj_iso {W : Y.Opens}
     {P : Y.PresheafOfModules} {Q : W.toScheme.PresheafOfModules}
     (e : (restrictFunctor W.ι).obj P ≅ Q) (s : Γ(Y, W))

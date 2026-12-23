@@ -7,15 +7,20 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.SmallAffineZariski
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending the sections of a commutative algebra from the affine site
 
-`AlgebraicGeometry.Scheme.affineSectionsSheafIso` identifies the extension from the affine site with
-the original sheaf of algebras, naturally in the algebra. It uses
-`Scheme.sectionsSheafFunctor` and `Scheme.affineAlgebraSheafEquiv`.
-`CommMon.affineAlgebraSheafEquiv_functor_obj_hom_hom` identifies the affine restriction
-of the structure map with the restriction of `CommMon.toSectionsPresheaf`.
+{forward}`AlgebraicGeometry.Scheme.affineSectionsSheafIso` identifies the extension from the affine
+site with the original sheaf of algebras, naturally in the algebra. It uses
+{name (full := AlgebraicGeometry.Scheme.sectionsSheafFunctor)}`Scheme.sectionsSheafFunctor` and
+{name (full := AlgebraicGeometry.Scheme.affineAlgebraSheafEquiv)}`Scheme.affineAlgebraSheafEquiv`.
+{forward (full := CategoryTheory.CommMon.affineAlgebraSheafEquiv_functor_obj_hom_hom)}`CommMon.affineAlgebraSheafEquiv_functor_obj_hom_hom`
+identifies the affine restriction of the structure map with the restriction of
+{name (full := CategoryTheory.CommMon.toSectionsPresheaf)}`CommMon.toSectionsPresheaf`.
 
 ## References
 

@@ -11,42 +11,49 @@ import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence
 import TauCeti.AlgebraicGeometry.Modules.Pushforward.Unit
 import TauCeti.AlgebraicGeometry.Modules.Sections
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affineness descends along finite modifications in dimension at most one
 
-Let `f : Y ⟶ X` be a finite, scheme-theoretically dominant modification of a Noetherian scheme
-`X` of Krull dimension at most one which is locally of finite type over an Artinian ring `R`,
-for instance the normalization of a curve over a field. If `X` is also separated over `R`, then
-`X` is affine exactly when `Y` is. The affineness statements do not need Noetherianity as a
-hypothesis: when `Y` is affine, surjectivity makes `X` quasi-compact, and local finite type
-over `R` makes it locally Noetherian.
-This is the dimension-one case of Chevalley's theorem that the target of a finite surjective
-morphism from an affine scheme is affine, for a finite modification.
+Let $`f : Y \longrightarrow X` be a finite, scheme-theoretically dominant modification of a
+Noetherian scheme $`X` of Krull dimension at most one which is locally of finite type over an
+Artinian ring $`R`, for instance the normalization of a curve over a field. If $`X` is also
+separated over $`R`, then $`X` is affine exactly when $`Y` is. The affineness statements do not need
+Noetherianity as a hypothesis: when $`Y` is affine, surjectivity makes $`X` quasi-compact, and local
+finite type over $`R` makes it locally Noetherian. This is the dimension-one case of Chevalley's
+theorem that the target of a finite surjective morphism from an affine scheme is affine, for a
+finite modification.
 
-The proof avoids the general dévissage. Write `Q = coker(𝒪_X ⟶ f_* 𝒪_Y)`. Global sections are
-left exact, so `Γ(X, 𝒪_X) → Γ(Y, 𝒪_Y) → Γ(X, Q)` is exact, and `Γ(X, Q)` is a finitely generated
-`R`-module because `Q` is pushed forward from the Artinian conductor subscheme
-(`AlgebraicGeometry.Scheme.Hom.moduleFinite_globalSections_cokernel_unitToPushforwardObjUnit`).
-Hence `Γ(Y, 𝒪_Y)` is a finite `Γ(X, 𝒪_X)`-algebra. If `Y` is affine, the composite of `f` with
-`X ⟶ Spec Γ(X, 𝒪_X)` is therefore finite. As `f` is surjective, the morphism
-`X ⟶ Spec Γ(X, 𝒪_X)` is then universally closed, and its fibres are the images of the finite
-fibres of the composite. Separatedness of `X` over `R` supplies separatedness of
-`X ⟶ Spec Γ(X, 𝒪_X)`. So it is proper and locally quasi-finite, hence finite by Zariski's main
-theorem (`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`), and `X` is affine.
+The proof avoids the general dévissage. Write
+$`Q = \operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)`. Global sections are
+left exact, so $`\Gamma(X, \mathcal{O}_X) \to \Gamma(Y, \mathcal{O}_Y) \to \Gamma(X, Q)` is exact,
+and $`\Gamma(X, Q)` is a finitely generated $`R`-module because $`Q` is pushed forward from the
+Artinian conductor subscheme
+({name}`AlgebraicGeometry.Scheme.Hom.moduleFinite_globalSections_cokernel_unitToPushforwardObjUnit`).
+Hence $`\Gamma(Y, \mathcal{O}_Y)` is a finite $`\Gamma(X, \mathcal{O}_X)`-algebra. If $`Y` is
+affine, the composite of $`f` with $`X \longrightarrow \operatorname{Spec} \Gamma(X, \mathcal{O}_X)`
+is therefore finite. As $`f` is surjective, the morphism
+$`X \longrightarrow \operatorname{Spec} \Gamma(X, \mathcal{O}_X)` is then universally closed, and
+its fibres are the images of the finite fibres of the composite. Separatedness of $`X` over $`R`
+supplies separatedness of $`X \longrightarrow \operatorname{Spec} \Gamma(X, \mathcal{O}_X)`. So it
+is proper and locally quasi-finite, hence finite by Zariski's main theorem
+({name}`AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`), and $`X` is affine.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.finite_appTop_of_isModification`: for such `f`, the global
-  functions of `Y` form a finite algebra over the global functions of `X`.
-* `AlgebraicGeometry.Scheme.Hom.isAffine_of_isModification`: if moreover `X` is separated over
-  `R` and `Y` is affine, then `X` is affine.
-* `AlgebraicGeometry.Scheme.Hom.isAffine_iff_of_isModification`: if `X` is separated over `R`,
-  then `X` is affine if and only if `Y` is.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finite_appTop_of_isModification`: for such $`f`, the global
+  functions of $`Y` form a finite algebra over the global functions of $`X`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isAffine_of_isModification`: if moreover $`X` is separated
+  over $`R` and $`Y` is affine, then $`X` is affine.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isAffine_iff_of_isModification`: if $`X` is separated over
+  $`R`, then $`X` is affine if and only if $`Y` is.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercise III.4.2 (Chevalley's
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercise III.4.2 (Chevalley's
   theorem).
 * [Stacks Project, Lemma 33.43.4](https://stacks.math.columbia.edu/tag/0A26), whose proof reduces
   the affineness of a curve to that of its normalization.
@@ -65,10 +72,11 @@ variable {X Y : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] [IsModification f]
   [IsSchemeTheoreticallyDominant f]
   (R : Type u) [CommRing R] [IsArtinianRing R] [X.Over (Spec (.of R))]
 
-/-- **Global functions along a finite modification in dimension at most one.** If `f : Y ⟶ X` is
-a finite, scheme-theoretically dominant modification of a Noetherian scheme `X` of Krull dimension
-at most one which is locally of finite type over an Artinian ring `R`, then `Γ(Y, 𝒪_Y)` is a
-finite `Γ(X, 𝒪_X)`-algebra along `f`. -/
+/-- *Global functions along a finite modification in dimension at most one.* If
+$`f : Y \longrightarrow X` is a finite, scheme-theoretically dominant modification of a Noetherian
+scheme {lean}`X` of Krull dimension at most one which is locally of finite type over an Artinian
+ring {lean}`R`, then $`\Gamma(Y, \mathcal{O}_Y)` is a finite $`\Gamma(X, \mathcal{O}_X)`-algebra
+along {lean}`f`. -/
 theorem finite_appTop_of_isModification [IsNoetherian X] [LocallyOfFiniteType (X ↘ Spec (.of R))]
     (hX : topologicalKrullDim X ≤ 1) : f.appTop.hom.Finite := by
   let φ : (SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶
@@ -109,10 +117,10 @@ theorem finite_appTop_of_isModification [IsNoetherian X] [LocallyOfFiniteType (X
   exact hexact'.moduleFinite
 
 include f in
-/-- **Chevalley's theorem for finite modifications in dimension at most one.** Let `f : Y ⟶ X` be
-a finite, scheme-theoretically dominant modification of a scheme `X` of Krull
-dimension at most one which is separated and locally of finite type over an Artinian ring `R`.
-If `Y` is affine, then so is `X`. -/
+/-- *Chevalley's theorem for finite modifications in dimension at most one.* Let
+$`f : Y \longrightarrow X` be a finite, scheme-theoretically dominant modification of a scheme
+{lean}`X` of Krull dimension at most one which is separated and locally of finite type over an
+Artinian ring {lean}`R`. If {lean}`Y` is affine, then so is {lean}`X`. -/
 theorem isAffine_of_isModification [IsSeparated (X ↘ Spec (.of R))]
     [LocallyOfFiniteType (X ↘ Spec (.of R))] (hX : topologicalKrullDim X ≤ 1) [IsAffine Y] :
     IsAffine X := by
@@ -146,9 +154,9 @@ theorem isAffine_of_isModification [IsSeparated (X ↘ Spec (.of R))]
   exact isAffine_of_isAffineHom X.toSpecΓ
 
 include f in
-/-- A finite, scheme-theoretically dominant modification `f : Y ⟶ X` of a scheme `X` of
-Krull dimension at most one which is separated and locally of finite type over an Artinian ring
-has affine target exactly when it has affine source. -/
+/-- A finite, scheme-theoretically dominant modification $`f : Y \longrightarrow X` of a scheme
+{lean}`X` of Krull dimension at most one which is separated and locally of finite type over an
+Artinian ring has affine target exactly when it has affine source. -/
 theorem isAffine_iff_of_isModification [IsSeparated (X ↘ Spec (.of R))]
     [LocallyOfFiniteType (X ↘ Spec (.of R))] (hX : topologicalKrullDim X ≤ 1) :
     IsAffine X ↔ IsAffine Y :=

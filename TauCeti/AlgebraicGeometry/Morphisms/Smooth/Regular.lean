@@ -14,37 +14,41 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Basic
 import TauCeti.RingTheory.RegularLocalRing.Locus
 import TauCeti.RingTheory.RegularLocalRing.Smooth
 import TauCeti.RingTheory.Smooth.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth schemes over regular schemes are regular
 
-If `f : X ⟶ Y` is a smooth morphism and `Y` is a locally Noetherian scheme all of whose local
-rings are regular, then every local ring of `X` is regular. On affine opens `U ⊆ f⁻¹ V` this is
-`TauCeti.IsRegularRing.of_smooth`, since the ring of sections of `Y` over an affine open is a
-regular ring exactly when the local rings at its points are regular. In particular every local
-ring of a scheme smooth over a field is regular, and so its local rings at codimension-one points
-are discrete valuation rings.
+If $`f : X \longrightarrow Y` is a smooth morphism and $`Y` is a locally Noetherian scheme all of
+whose local rings are regular, then every local ring of $`X` is regular. On affine opens
+$`U \subseteq f^{-1} V` this is {name}`TauCeti.IsRegularRing.of_smooth`, since the ring of sections
+of $`Y` over an affine open is a regular ring exactly when the local rings at its points are
+regular. In particular every local ring of a scheme smooth over a field is regular, and so its local
+rings at codimension-one points are discrete valuation rings.
 
-Over a perfect field `k` the converse holds: a scheme locally of finite type over `k` is smooth
-over `k` at every point whose local ring is regular, so it is smooth when all its local rings are
-regular. Such a local ring is formally smooth over `k`
-(`TauCeti.formallySmooth_of_isRegularLocalRing`), since every residue field is formally smooth
-over a perfect field. Over an imperfect field a regular scheme need not be smooth: the regular
-curve `y ^ 2 = x ^ p - t` over `𝔽_p(t)`, for an odd prime `p`, is not smooth at its point `y = 0`.
+Over a perfect field $`k` the converse holds: a scheme locally of finite type over $`k` is smooth
+over $`k` at every point whose local ring is regular, so it is smooth when all its local rings are
+regular. Such a local ring is formally smooth over $`k`
+({name}`TauCeti.formallySmooth_of_isRegularLocalRing`), since every residue field is formally smooth
+over a perfect field. Over an imperfect field a regular scheme need not be smooth: the regular curve
+$`y^2 = x^p - t` over $`\mathbb{F}_p(t)`, for an odd prime $`p`, is not smooth at its point
+$`y = 0`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`: a scheme smooth over a
+* {forward}`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth`: a scheme smooth over a
   locally Noetherian scheme with regular local rings has regular local rings.
-* `TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_smooth`: the local rings of a
+* {forward}`TauCeti.AlgebraicGeometry.isDiscreteValuationRing_stalk_of_smooth`: the local rings of a
   scheme smooth over a field at its codimension-one points are discrete valuation rings.
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk`: a scheme locally of
-  finite type over a perfect field is smooth at every point with regular local ring.
-* `AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`: a scheme locally of finite
-  type over a perfect field with regular local rings is smooth.
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isField_stalk`: a regular point over
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isRegularLocalRing_stalk`: a scheme
+  locally of finite type over a perfect field is smooth at every point with regular local ring.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_of_isRegularLocalRing_stalk`: a scheme locally of
+  finite type over a perfect field with regular local rings is smooth.
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_isField_stalk`: a regular point over
   a characteristic-zero field stalk is smooth.
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_map_eq_genericPoint`: a regular point
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_map_eq_genericPoint`: a regular point
   over the generic point of an integral scheme over a characteristic-zero field is smooth.
 -/
 
@@ -58,8 +62,8 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- If `f : X ⟶ Y` is smooth and `Y` is locally Noetherian with regular local rings, then the
-local rings of `X` are regular. -/
+/-- If $`f : X \longrightarrow Y` is smooth and {lean}`Y` is locally Noetherian with regular local
+rings, then the local rings of {lean}`X` are regular. -/
 theorem isRegularLocalRing_stalk_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
     [IsLocallyNoetherian Y] [∀ y : Y, IsRegularLocalRing (Y.presheaf.stalk y)] (x : X) :
     IsRegularLocalRing (X.presheaf.stalk x) := by
@@ -74,7 +78,7 @@ theorem isRegularLocalRing_stalk_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smo
   have := IsRegularRing.of_smooth (R := Γ(Y, V)) (S := Γ(X, U))
   exact isRegularLocalRing_stalk_of_isRegularRing hU hxU
 
-/-- The local ring of a scheme smooth over `k` at a codimension-one point is a discrete
+/-- The local ring of a scheme smooth over {lean}`k` at a codimension-one point is a discrete
 valuation ring. -/
 theorem isDiscreteValuationRing_stalk_of_smooth (k : Type u) [Field k] {X : Scheme.{u}}
     [X.Over (Spec (.of k))] [Smooth (X ↘ Spec (.of k))]
@@ -94,9 +98,9 @@ open TauCeti TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- **Regular points over a perfect field are smooth points.** Let `k` be a perfect field and
-`f : X ⟶ Spec k` locally of finite type. If the local ring of `X` at `x` is regular, then `f` is
-smooth at `x`. -/
+/-- *Regular points over a perfect field are smooth points.* Let {lean}`k` be a perfect field and
+$`f : X \longrightarrow \operatorname{Spec} k` locally of finite type. If the local ring of
+{lean}`X` at {lean}`x` is regular, then {lean}`f` is smooth at {lean}`x`. -/
 theorem mem_smoothLocus_of_isRegularLocalRing_stalk {k : Type u} [Field k] [PerfectField k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] {x : X}
     [IsRegularLocalRing (X.presheaf.stalk x)] : x ∈ f.smoothLocus := by
@@ -114,9 +118,9 @@ theorem mem_smoothLocus_of_isRegularLocalRing_stalk {k : Type u} [Field k] [Perf
       (X.presheaf.stalk x)).mpr ‹_›)
   exact formallySmooth_of_isRegularLocalRing
 
-/-- **A regular scheme locally of finite type over a perfect field is smooth**: if `k` is perfect,
-`f : X ⟶ Spec k` is locally of finite type and every local ring of `X` is regular, then `f` is
-smooth. -/
+/-- *A regular scheme locally of finite type over a perfect field is smooth*: if {lean}`k` is
+perfect, $`f : X \longrightarrow \operatorname{Spec} k` is locally of finite type and every local
+ring of {lean}`X` is regular, then {lean}`f` is smooth. -/
 theorem smooth_of_isRegularLocalRing_stalk {k : Type u} [Field k] [PerfectField k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f]
     [∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)] : Smooth f := by
@@ -126,7 +130,9 @@ theorem smooth_of_isRegularLocalRing_stalk {k : Type u} [Field k] [PerfectField 
 /-- A morphism locally of finite presentation is smooth at a point with regular local ring over
 a point whose local ring is a field of characteristic zero.
 
-Adapted from [AxiomMath/MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/Morphisms/GenericSmoothness.lean#L127-L135). -/
+Adapted from
+[AxiomMath/MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/Morphisms/GenericSmoothness.lean#L127-L135).
+-/
 theorem mem_smoothLocus_of_isField_stalk {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFinitePresentation f] (x : X) (hF : IsField (Y.presheaf.stalk (f x)))
     [CharZero (Y.presheaf.stalk (f x))] [IsRegularLocalRing (X.presheaf.stalk x)] :

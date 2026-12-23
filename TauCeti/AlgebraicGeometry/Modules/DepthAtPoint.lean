@@ -11,20 +11,26 @@ public import TauCeti.AlgebraicGeometry.Modules.Stalk
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Stalk
 import TauCeti.Algebra.Category.ModuleCat.Presheaf.Stalk
 import TauCeti.RingTheory.Depth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth of the stalk of a scheme module
 
-`Scheme.Modules.stalkDepth` is the depth of a module stalk over the local ring at a point.
-It expresses the depth hypothesis in coherent Hartogs extension.
-For a quasi-coherent module, `Scheme.Modules.stalkDepth_eq_depth_localizedModule` reduces
-this condition on an affine open to the depth of the localized module of sections.
-The formula follows from `Scheme.Modules.isLocalizedModule_germₗ` and
-`IsLocalRing.depth_eq_of_isLocalizedModule`.
-`Scheme.Modules.stalkDepth_congr` uses `IsLocalRing.depth_eq_of_iso` to transport stalk depth
-across module isomorphisms. `Scheme.Modules.stalkDepth_unit` identifies the structure sheaf's
-stalk depth with the depth of the local ring, using preservation of filtered
-colimits by the forgetful functor to abelian groups.
+{forward (full := AlgebraicGeometry.Scheme.Modules.stalkDepth)}`Scheme.Modules.stalkDepth` is the
+depth of a module stalk over the local ring at a point. It expresses the depth hypothesis in
+coherent Hartogs extension. For a quasi-coherent module,
+{forward (full := AlgebraicGeometry.Scheme.Modules.stalkDepth_eq_depth_localizedModule)}`Scheme.Modules.stalkDepth_eq_depth_localizedModule`
+reduces this condition on an affine open to the depth of the localized module of sections. The
+formula follows from
+{name (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_germₗ)}`Scheme.Modules.isLocalizedModule_germₗ`
+and {name}`IsLocalRing.depth_eq_of_isLocalizedModule`.
+{forward (full := AlgebraicGeometry.Scheme.Modules.stalkDepth_congr)}`Scheme.Modules.stalkDepth_congr`
+uses {name}`IsLocalRing.depth_eq_of_iso` to transport stalk depth across module isomorphisms.
+{forward (full := AlgebraicGeometry.Scheme.Modules.stalkDepth_unit)}`Scheme.Modules.stalkDepth_unit`
+identifies the structure sheaf's stalk depth with the depth of the local ring, using preservation of
+filtered colimits by the forgetful functor to abelian groups.
 -/
 
 public section

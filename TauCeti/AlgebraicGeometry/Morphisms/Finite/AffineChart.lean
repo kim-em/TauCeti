@@ -8,19 +8,26 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.Tactic.Algebraize
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine charts of a base change and their finiteness
 
-Let `f : X ⟶ S` be a morphism of schemes, `U` an affine open of `S`, `V ⊆ f⁻¹ U` an affine open
-of `X`, and `R` a `Γ(S, U)`-algebra. Then `Spec (R ⊗[Γ(S, U)] Γ(X, V))` is an open of the base
-change `X ×[S] Spec R`, with the evident projections, and for `e : R ⊗[Γ(S, U)] Γ(X, V)` the image
-of the basic open `D(e)` is finite over `Spec R` as soon as `R → (R ⊗[Γ(S, U)] Γ(X, V))[1/e]` is
-finite (`AlgebraicGeometry.Scheme.Hom.exists_isOpenImmersion_tensor_isFinite`).
+Let $`f : X \longrightarrow S` be a morphism of schemes, $`U` an affine open of $`S`,
+$`V \subseteq f^{-1} U` an affine open of $`X`, and $`R` a $`\Gamma(S, U)`-algebra. Then
+$`\operatorname{Spec} (R \otimes_{\Gamma(S, U)} \Gamma(X, V))` is an open of the base change
+$`X \times[S] \operatorname{Spec} R`, with the evident projections, and for
+$`e : R \otimes_{\Gamma(S, U)} \Gamma(X, V)` the image of the basic open $`D(e)` is finite over
+$`\operatorname{Spec} R` as soon as $`R \to (R \otimes_{\Gamma(S, U)} \Gamma(X, V))[1/e]` is finite
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_isOpenImmersion_tensor_isFinite`).
 
-This is the chart in which an algebraic statement about `Γ(S, U) → Γ(X, V)`, such as Stacks 00UJ,
-is turned into a finite open of a base change of `f`. It is the chart used in Mathlib's
-`AlgebraicGeometry.exists_etale_isCompl_of_quasiFiniteAt` (Andrew Yang).
+This is the chart in which an algebraic statement about $`\Gamma(S, U) \to \Gamma(X, V)`, such as
+Stacks 00UJ, is turned into a finite open of a base change of $`f`. It is the chart used in
+Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.ZariskisMainTheorem")}`AlgebraicGeometry.exists_etale_isCompl_of_quasiFiniteAt`
+(Andrew Yang).
 
 ## References
 
@@ -35,9 +42,11 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- For affine opens `V ⊆ f⁻¹ U` and a `Γ(S, U)`-algebra `R`, the chart
-`Spec (R ⊗[Γ(S, U)] Γ(X, V))` is an open of `X ×[S] Spec R`, with the evident projections, and
-the image of `D(e)` is finite over `Spec R` whenever `R → (R ⊗[Γ(S, U)] Γ(X, V))[1/e]` is finite.
+/-- For affine opens $`V \subseteq f^{-1} U` and a $`\Gamma(S, U)`-algebra {lean}`R`, the chart
+$`\operatorname{Spec} (R \otimes_{\Gamma(S, U)} \Gamma(X, V))` is an open of
+$`X \times[S] \operatorname{Spec} R`, with the evident projections, and the image of $`D(e)` is
+finite over $`\operatorname{Spec} R` whenever $`R \to (R \otimes_{\Gamma(S, U)} \Gamma(X, V))[1/e]`
+is finite.
 -/
 lemma Scheme.Hom.exists_isOpenImmersion_tensor_isFinite {X S : Scheme.{u}} (f : X ⟶ S)
     {U : S.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V) (hUV : V ≤ f ⁻¹ᵁ U)

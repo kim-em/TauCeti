@@ -11,24 +11,30 @@ import TauCeti.AlgebraicGeometry.ProjectiveBundle.RankOne
 import TauCeti.AlgebraicGeometry.ProjectiveBundle.TwistingSheaf
 import TauCeti.AlgebraicGeometry.RelativeProj.ProjectiveBundle
 import TauCeti.AlgebraicGeometry.RelativeProj.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective morphisms
 
-A morphism of schemes is projective if it is a closed subscheme of the projective bundle of
-a finite-type quasi-coherent module on the base. This is the definition in the Stacks Project,
-[Definition 29.44.1](https://stacks.math.columbia.edu/tag/01W8). Projective morphisms are proper
-and stable under base change. Closed immersions are projective, and closed subschemes of projective
-schemes over the base are again projective over the base.
-In particular, the relative `Proj` of an algebra generated in degree one is projective whenever
-its degree-one component is of finite type.
+A morphism of schemes is projective if it is a closed subscheme of the projective bundle of a
+finite-type quasi-coherent module on the base. This is the definition in the Stacks Project,
+[Definition 29.44.1](https://stacks.math.columbia.edu/tag/01W8). Projective morphisms are proper and
+stable under base change. Closed immersions are projective, and closed subschemes of projective
+schemes over the base are again projective over the base. In particular, the relative
+$`\operatorname{Proj}` of an algebra generated in degree one is projective whenever its degree-one
+component is of finite type.
 
-The positive twists `𝒪(n)` of the projective bundle of a finite-type module are relatively ample
-for its projection (`projectiveBundle.isRelativelyAmple_twistingSheaf`), so the pullback of `𝒪(1)`
-along a closed immersion into it is relatively ample: every projective morphism carries a
-relatively ample line bundle (`IsProjective.exists_isRelativelyAmple`). Over a quasi-compact base,
-relative ampleness composes after twisting by a large power (Stacks, Tag 0C4K), so a composite of
-projective morphisms also carries one (`IsProjective.exists_isRelativelyAmple_comp`).
+The positive twists $`\mathcal{O}(n)` of the projective bundle of a finite-type module are
+relatively ample for its projection
+({name (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.isRelativelyAmple_twistingSheaf)}`projectiveBundle.isRelativelyAmple_twistingSheaf`),
+so the pullback of $`\mathcal{O}(1)` along a closed immersion into it is relatively ample: every
+projective morphism carries a relatively ample line bundle
+({forward (full := TauCeti.AlgebraicGeometry.IsProjective.exists_isRelativelyAmple)}`IsProjective.exists_isRelativelyAmple`).
+Over a quasi-compact base, relative ampleness composes after twisting by a large power (Stacks, Tag
+0C4K), so a composite of projective morphisms also carries one
+({forward (full := TauCeti.AlgebraicGeometry.IsProjective.exists_isRelativelyAmple_comp)}`IsProjective.exists_isRelativelyAmple_comp`).
 -/
 
 public section
@@ -43,8 +49,8 @@ universe u
 
 variable {X Y S : Scheme.{u}}
 
-/-- A scheme morphism `X ⟶ S` is projective if it admits a closed immersion over `S` into the
-projective bundle of a finite-type quasi-coherent module on `S`. -/
+/-- A scheme morphism $`X \longrightarrow S` is projective if it admits a closed immersion over
+{lean}`S` into the projective bundle of a finite-type quasi-coherent module on {lean}`S`. -/
 @[mk_iff, stacks 01W8]
 class IsProjective (f : X ⟶ S) : Prop where
   /-- A closed immersion over the base into a projective bundle of a finite-type module. -/
@@ -58,7 +64,7 @@ instance (F : S.Modules) [F.IsQuasicoherent] [F.IsFiniteType] :
     IsProjective (projection S F) :=
   ⟨⟨⟨F, inferInstance⟩, inferInstance, 𝟙 _, inferInstance, Category.id_comp _⟩⟩
 
-/-- A closed subscheme of a projective scheme over `S` is projective over `S`. -/
+/-- A closed subscheme of a projective scheme over {lean}`S` is projective over {lean}`S`. -/
 instance comp_of_isClosedImmersion (g : Y ⟶ S) [IsProjective g] (i : X ⟶ Y)
     [IsClosedImmersion i] : IsProjective (i ≫ g) := by
   obtain ⟨F, hF, j, _, rfl⟩ := IsProjective.exists_isClosedImmersion (f := g)
@@ -89,17 +95,18 @@ instance : MorphismProperty.IsStableUnderBaseChange @IsProjective.{u} where
     exact ⟨⟨(QuasicoherentSheaf.pullback f).obj F, hF, _,
       MorphismProperty.of_isPullback h'.flip hi, b.lift_fst _ _ _⟩⟩
 
-/-- **A projective morphism carries a relatively ample line bundle**, for instance the pullback of
-the twisting sheaf `𝒪(1)` along a closed immersion over the base into the projective bundle of a
-finite-type module. -/
+/-- *A projective morphism carries a relatively ample line bundle*, for instance the pullback of the
+twisting sheaf $`\mathcal{O}(1)` along a closed immersion over the base into the projective bundle
+of a finite-type module. -/
 theorem exists_isRelativelyAmple (f : X ⟶ S) [IsProjective f] :
     ∃ a : LineBundleClass X, a.IsRelativelyAmple f := by
   obtain ⟨F, _, i, _, rfl⟩ := IsProjective.exists_isClosedImmersion (f := f)
   exact ⟨_, (projectiveBundle.isRelativelyAmple_twistingSheaf S F.obj one_pos).pullback i⟩
 
-/-- **A composite of projective morphisms over a quasi-compact base carries a relatively ample
-line bundle.** For projective `f : X ⟶ Y` and `g : Y ⟶ S` with `S` quasi-compact, some line-bundle
-class on `X` is relatively ample for `f ≫ g` (Stacks, Tag 0C4K). -/
+/-- *A composite of projective morphisms over a quasi-compact base carries a relatively ample line
+bundle.* For projective $`f : X \longrightarrow Y` and $`g : Y \longrightarrow S` with {lean}`S`
+quasi-compact, some line-bundle class on {lean}`X` is relatively ample for $`f \gg g` (Stacks, Tag
+0C4K). -/
 theorem exists_isRelativelyAmple_comp [CompactSpace S] (f : X ⟶ Y) (g : Y ⟶ S) [IsProjective f]
     [IsProjective g] : ∃ a : LineBundleClass X, a.IsRelativelyAmple (f ≫ g) := by
   -- A class `a * f^*b ^ n` with `a` relatively ample for `f`, `b` for `g` and `n` large works
@@ -112,7 +119,7 @@ theorem exists_isRelativelyAmple_comp [CompactSpace S] (f : X ⟶ Y) (g : Y ⟶ 
 end IsProjective
 
 open GradedQuasicoherentAlgebra in
-/-- The relative `Proj` of an algebra generated in degree one, with degree-one component of
+/-- The relative {name}`Proj` of an algebra generated in degree one, with degree-one component of
 finite type, is projective over the base. The projective presentation is induced by the graded
 map from the symmetric algebra on the degree-one component. -/
 theorem _root_.CategoryTheory.CommMon.isProjective_relativeProjToBase_of_isGeneratedInDegreeOne

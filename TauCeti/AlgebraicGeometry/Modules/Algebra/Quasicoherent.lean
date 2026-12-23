@@ -8,20 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.RegularFunctions
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Functor
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-coherent direct-image algebras
 
-For a quasi-compact quasi-separated morphism `f : X ⟶ S`, the actual direct image
-`f_* 𝒪_X`, with its canonical algebra structure, is a quasi-coherent `𝒪_S`-algebra.
-This bundle supplies the regular-function algebra to constructions requiring quasi-coherence,
-such as algebra pullback and relative spectra.
+For a quasi-compact quasi-separated morphism $`f : X \longrightarrow S`, the actual direct image
+$`f_* \mathcal{O}_X`, with its canonical algebra structure, is a quasi-coherent
+$`\mathcal{O}_S`-algebra. This bundle supplies the regular-function algebra to constructions
+requiring quasi-coherence, such as algebra pullback and relative spectra.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.isQuasicoherent_pushforwardStructureAlgebra`: the function
+* {forward}`AlgebraicGeometry.Scheme.Hom.isQuasicoherent_pushforwardStructureAlgebra`: the function
   algebra of a quasi-compact quasi-separated (e.g. affine) morphism is quasi-coherent;
-* `AlgebraicGeometry.Scheme.Hom.pushforwardAlgebra`: that algebra as a quasi-coherent algebra.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pushforwardAlgebra`: that algebra as a quasi-coherent
+  algebra.
 
 ## References
 
@@ -41,8 +45,8 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}}
 
-/-- The function algebra `f_* 𝒪_X` of a quasi-compact quasi-separated (e.g. affine) morphism
-`f : X ⟶ S` is quasi-coherent (Stacks Project, Tag 01LC). -/
+/-- The function algebra $`f_* \mathcal{O}_X` of a quasi-compact quasi-separated (e.g. affine)
+morphism $`f : X \longrightarrow S` is quasi-coherent (Stacks Project, Tag 01LC). -/
 instance isQuasicoherent_pushforwardStructureAlgebra (f : X ⟶ S) [QuasiCompact f]
     [QuasiSeparated f] : f.pushforwardStructureAlgebra.X.IsQuasicoherent :=
   inferInstanceAs ((Scheme.Modules.pushforward f).obj (𝟙_ X.Modules)).IsQuasicoherent

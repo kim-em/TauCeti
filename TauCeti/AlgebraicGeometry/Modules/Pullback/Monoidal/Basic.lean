@@ -11,30 +11,34 @@ public import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
 public import TauCeti.CategoryTheory.Monoidal.Subcategory
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 
+set_option doc.verso true
+
 /-!
 # Pullback of quasicoherent sheaves preserves duals
 
-Pullback from quasicoherent sheaves to all modules on the source of an arbitrary scheme
-morphism is strong symmetric monoidal. Its inverse tensor comparison is the canonical oplax
-tensorator of module pullback, and its inverse unit comparison is the structure-sheaf
-identification. The existing identity and composition formulas for these canonical comparisons
-therefore still apply. The canonical `QuasicoherentSheaf.pullback` functor inherits this strong
-symmetric monoidal structure, with characteristic equations for all four comparisons on
-underlying modules. No flatness or finiteness assumptions are needed.
+Pullback from quasicoherent sheaves to all modules on the source of an arbitrary scheme morphism is
+strong symmetric monoidal. Its inverse tensor comparison is the canonical oplax tensorator of module
+pullback, and its inverse unit comparison is the structure-sheaf identification. The existing
+identity and composition formulas for these canonical comparisons therefore still apply. The
+canonical
+{name (full := TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback)}`QuasicoherentSheaf.pullback`
+functor inherits this strong symmetric monoidal structure, with characteristic equations for all
+four comparisons on underlying modules. No flatness or finiteness assumptions are needed.
 
 In particular, arbitrary pullback preserves both left and right dualizability inside the
 quasicoherent subcategories. This lets dualizability be transported to affine charts, where
 it is equivalent to finite projectivity of the module of global sections.
 
-The monoidal structure on pullback to modules is the composite of the strong symmetric
-monoidal full-subcategory inclusion and module pullback. The structure on quasicoherent
-pullback is lifted from this composite and transported along the canonical underlying-object
-identifications. Dual preservation then follows from `Functor.mapHasLeftDual` and
-`Functor.mapHasRightDual`.
+The monoidal structure on pullback to modules is the composite of the strong symmetric monoidal
+full-subcategory inclusion and module pullback. The structure on quasicoherent pullback is lifted
+from this composite and transported along the canonical underlying-object identifications. Dual
+preservation then follows from
+{name (full := CategoryTheory.Functor.mapHasLeftDual)}`Functor.mapHasLeftDual` and
+{name (full := CategoryTheory.Functor.mapHasRightDual)}`Functor.mapHasRightDual`.
 
 ## References
 
-* The Stacks Project, *Sheaves of Modules*, Lemma 03EL (pullback of tensor products).
+* The Stacks Project, _Sheaves of Modules_, Lemma 03EL (pullback of tensor products).
 -/
 
 public section

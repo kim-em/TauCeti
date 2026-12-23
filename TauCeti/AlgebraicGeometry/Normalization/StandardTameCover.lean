@@ -10,22 +10,27 @@ public import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic
 
 import TauCeti.AlgebraicGeometry.Normalization.SpecIntegralClosure
 import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative normalization of standard tame covers
 
 ## Main results
 
-* `TauCeti.IsFiniteProductOfStandardTameCovers.overNormalizationSpecIso` identifies the
+* {forward}`TauCeti.IsFiniteProductOfStandardTameCovers.overNormalizationSpecIso` identifies the
   relative normalization of the restriction of a product of standard tame covers to a principal
   open with the spectrum of the product algebra, over the base.
-* `TauCeti.IsFiniteProductOfStandardTameCovers.overNormalizationSpecIso_toNormalization`
+* {forward}`TauCeti.IsFiniteProductOfStandardTameCovers.overNormalizationSpecIso_toNormalization`
   identifies the map from the restriction to this normalization.
 
 The comparison uses Tau Ceti's
-`IsFiniteProductOfStandardTameCovers.isIntegralClosure` and
-`AlgebraicGeometry.normalizationSpecIso` for Mathlib's relative
-normalization `Scheme.Hom.normalization`.
+{name (full := TauCeti.IsFiniteProductOfStandardTameCovers.isIntegralClosure)}`IsFiniteProductOfStandardTameCovers.isIntegralClosure`
+and
+{name (full := TauCeti.AlgebraicGeometry.normalizationSpecIso)}`AlgebraicGeometry.normalizationSpecIso`
+for Mathlib's relative normalization
+{name (full := AlgebraicGeometry.Scheme.Hom.normalization)}`Scheme.Hom.normalization`.
 
 ## References
 
@@ -43,10 +48,11 @@ universe u
 variable {A C B : Type u} [CommRing A] [CommRing C] [CommRing B]
   [Algebra A C] [Algebra A B] [Algebra C B] [IsScalarTower A C B] {a : A}
 
-/-- Over a divisor cut out by a nonzerodivisor `a` with reduced quotient, the relative
-normalization of a product of standard tame covers restricted to `D(a)` is `Spec C`.
-The comparison identifies both the map from the restriction and the structure map to `Spec A`.
-This is the affine calculation in Stacks, Lemma 58.31.6 (0EYH). -/
+/-- Over a divisor cut out by a nonzerodivisor {lean}`a` with reduced quotient, the relative
+normalization of a product of standard tame covers restricted to $`D(a)` is
+$`\operatorname{Spec} C`. The comparison identifies both the map from the restriction and the
+structure map to $`\operatorname{Spec} A`. This is the affine calculation in Stacks, Lemma 58.31.6
+(0EYH). -/
 @[stacks 0EYH "relative normalization of the affine standard local model"]
 noncomputable def overNormalizationSpecIso (h : IsFiniteProductOfStandardTameCovers A C a)
     (ha : a ∈ nonZeroDivisors A) [IsReduced (A ⧸ Ideal.span {a})]
@@ -56,8 +62,8 @@ noncomputable def overNormalizationSpecIso (h : IsFiniteProductOfStandardTameCov
   Over.isoMk (AlgebraicGeometry.normalizationSpecIso A B C)
     AlgebraicGeometry.normalizationSpecIso_hom_algebraMap
 
-/-- The forward map underlying the comparison over `Spec A` is the affine normalization
-comparison, with `C` as the integral closure of `A` in `B`. -/
+/-- The forward map underlying the comparison over $`\operatorname{Spec} A` is the affine
+normalization comparison, with {lean}`C` as the integral closure of {lean}`A` in {lean}`B`. -/
 private theorem overNormalizationSpecIso_hom_left
     (h : IsFiniteProductOfStandardTameCovers A C a) (ha : a ∈ nonZeroDivisors A)
     [IsReduced (A ⧸ Ideal.span {a})] [IsLocalization.Away (algebraMap A C a) B] :
@@ -67,8 +73,8 @@ private theorem overNormalizationSpecIso_hom_left
   rw [overNormalizationSpecIso]
   exact Over.isoMk_hom_left _ _
 
-/-- The comparison over `Spec A` identifies the map from the restriction to `D(a)` with
-the localization morphism to the original product of standard tame covers. -/
+/-- The comparison over $`\operatorname{Spec} A` identifies the map from the restriction to $`D(a)`
+with the localization morphism to the original product of standard tame covers. -/
 @[reassoc (attr := simp)]
 theorem overNormalizationSpecIso_toNormalization
     (h : IsFiniteProductOfStandardTameCovers A C a) (ha : a ∈ nonZeroDivisors A)

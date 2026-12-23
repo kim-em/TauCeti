@@ -11,54 +11,64 @@ public import TauCeti.AlgebraicGeometry.Modules.Localization
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Restriction
 import TauCeti.Algebra.Module.LocalizedModule.Away.Basic
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally bijective maps from presheaves of modules with localized sections
 
-Let `X` be a scheme, `P` a presheaf of `𝒪_X`-modules and `M` an `𝒪_X`-module. A morphism
-`φ : P ⟶ M` which is locally injective and locally surjective (for instance the unit of the
-sheafification of `P`, when `M` is the sheafification of `P`) need not be bijective on sections.
-It is bijective on the sections over the basic opens `D(f)` of an affine open `U` as soon as the
-restrictions of `P` from `U` to the basic opens `D(f) ⊆ U` are localizations at the powers of `f`,
-as they are for a quasi-coherent module (`Scheme.Modules.isLocalizedModule_basicOpenRestrict`).
-No quasi-coherence of `M` is assumed: `M` inherits the localization property from `P`, so it is
-quasi-coherent as soon as `P` has this property on the members of an affine open cover.
+Let $`X` be a scheme, $`P` a presheaf of $`\mathcal{O}_X`-modules and $`M` an
+$`\mathcal{O}_X`-module. A morphism $`\varphi : P \longrightarrow M` which is locally injective and
+locally surjective (for instance the unit of the sheafification of $`P`, when $`M` is the
+sheafification of $`P`) need not be bijective on sections. It is bijective on the sections over the
+basic opens $`D(f)` of an affine open $`U` as soon as the restrictions of $`P` from $`U` to the
+basic opens $`D(f) \subseteq U` are localizations at the powers of $`f`, as they are for a
+quasi-coherent module
+({name (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict)}`Scheme.Modules.isLocalizedModule_basicOpenRestrict`).
+No quasi-coherence of $`M` is assumed: $`M` inherits the localization property from $`P`, so it is
+quasi-coherent as soon as $`P` has this property on the members of an affine open cover.
 
-The input on the side of `U` is that a covering sieve of a basic open `D(f)` of an affine open `U`
-contains the basic opens `D(g)` for a family of functions `g` whose ideal has `f` in its radical
-(`AlgebraicGeometry.IsAffineOpen.mem_radical_span_setOf_basicOpen_mem_sieve`, in
-`TauCeti.AlgebraicGeometry.AffineScheme`). Injectivity then follows by clearing denominators. For
-surjectivity, a section of `M` over `D(f)` that vanishes on `D(f) ∩ D(g)` is killed by a power of
-`g`: it comes locally from sections of `P` over finitely many `D(t)` covering `D(f)`, and these
-are killed by powers of `g` by injectivity over `D(t) ∩ D(g)`. As in Hartshorne, Lemma II.5.3, a
-section of `M` over `D(f)` is then multiplied into the image of `φ` by powers of the functions `g`
-over whose basic opens it comes from `P`, hence by a power of `f`.
+The input on the side of $`U` is that a covering sieve of a basic open $`D(f)` of an affine open
+$`U` contains the basic opens $`D(g)` for a family of functions $`g` whose ideal has $`f` in its
+radical ({name}`AlgebraicGeometry.IsAffineOpen.mem_radical_span_setOf_basicOpen_mem_sieve`, in the
+module TauCeti.AlgebraicGeometry.AffineScheme). Injectivity then follows by clearing denominators.
+For surjectivity, a section of $`M` over $`D(f)` that vanishes on $`D(f) \cap D(g)` is killed by a
+power of $`g`: it comes locally from sections of $`P` over finitely many $`D(t)` covering $`D(f)`,
+and these are killed by powers of $`g` by injectivity over $`D(t) \cap D(g)`. As in Hartshorne,
+Lemma II.5.3, a section of $`M` over $`D(f)` is then multiplied into the image of $`\varphi` by
+powers of the functions $`g` over whose basic opens it comes from $`P`, hence by a power of $`f`.
 
 This computes the sections over affine opens of sheaves obtained by sheafifying a sectionwise
 construction, such as the symmetric powers of a quasi-coherent module or the presheaf
-`V ↦ Hⁿ(f⁻¹ V, F)` whose sheafification is a higher direct image, and shows that these sheaves are
-quasi-coherent.
+$`V \mapsto H^n(f^{-1} V, F)` whose sheafification is a higher direct image, and shows that these
+sheaves are quasi-coherent.
 
 ## Main declarations
 
-* `PresheafOfModulesOfCommRing.exists_pow_smul_eq_zero_of_map_basicOpen_eq_zero`: if the
-  restrictions of `P` from `U` to `D(f)` and `D(f * g)` are localizations, a section of `P` over
-  `D(f)` vanishing on `D(f * g)` is killed by a power of `g`;
-* `AlgebraicGeometry.IsAffineOpen.bijective_app_basicOpen_of_isLocalizedModule`: a locally
+* {forward}`PresheafOfModulesOfCommRing.exists_pow_smul_eq_zero_of_map_basicOpen_eq_zero`: if the
+  restrictions of $`P` from $`U` to $`D(f)` and $`D(f \cdot g)` are localizations, a section of $`P`
+  over $`D(f)` vanishing on $`D(f \cdot g)` is killed by a power of $`g`;
+* {forward}`AlgebraicGeometry.IsAffineOpen.bijective_app_basicOpen_of_isLocalizedModule`: a locally
   bijective morphism from a presheaf of modules whose restrictions to basic opens of an affine
-  open `U` are localizations is bijective on the sections over every basic open of `U`;
-* `AlgebraicGeometry.IsAffineOpen.bijective_app_of_isLocalizedModule`: the same over `U` itself;
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isLocallyBijective`: the target of such a
-  morphism is quasi-coherent when these restrictions are localizations on an affine open cover.
+  open $`U` are localizations is bijective on the sections over every basic open of $`U`;
+* {forward}`AlgebraicGeometry.IsAffineOpen.bijective_app_of_isLocalizedModule`: the same over $`U`
+  itself;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isLocallyBijective`: the target of
+  such a morphism is quasi-coherent when these restrictions are localizations on an affine open
+  cover.
 
-The sheafification-unit specializations in `IsAffineOpen` are
-`bijective_sheafificationAdjunction_unit_app_basicOpen_of_isLocalizedModule` and
-`bijective_sheafificationAdjunction_unit_app_of_isLocalizedModule`; quasi-coherence is given by
-`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_sheafification_of_isLocalizedModule`.
+The sheafification-unit specializations in
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`IsAffineOpen` are
+{forward (full := AlgebraicGeometry.IsAffineOpen.bijective_sheafificationAdjunction_unit_app_basicOpen_of_isLocalizedModule)}`bijective_sheafificationAdjunction_unit_app_basicOpen_of_isLocalizedModule`
+and
+{forward (full := AlgebraicGeometry.IsAffineOpen.bijective_sheafificationAdjunction_unit_app_of_isLocalizedModule)}`bijective_sheafificationAdjunction_unit_app_of_isLocalizedModule`;
+quasi-coherence is given by
+{forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_sheafification_of_isLocalizedModule`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Lemma II.5.3.
+* R. Hartshorne, _Algebraic Geometry_, Lemma II.5.3.
 -/
 
 public section
@@ -73,10 +83,10 @@ open AlgebraicGeometry
 
 variable {X : Scheme.{u}} {U : X.Opens}
 
-/-- **Clearing denominators in a presheaf of modules with localized sections.** If the
-restrictions of `P` from `U` to `D(f)` and to `D(f * g)` are localizations at the powers of `f`
-and of `f * g`, then a section of `P` over `D(f)` vanishing on `D(f * g)` is killed by a power
-of `g`. -/
+/-- *Clearing denominators in a presheaf of modules with localized sections.* If the restrictions of
+{lean}`P` from {lean}`U` to $`D(f)` and to $`D(f \cdot g)` are localizations at the powers of
+{lean}`f` and of $`f \cdot g`, then a section of {lean}`P` over $`D(f)` vanishing on $`D(f \cdot g)`
+is killed by a power of {lean}`g`. -/
 theorem exists_pow_smul_eq_zero_of_map_basicOpen_eq_zero
     (P : PresheafOfModulesOfCommRing.{u} X.presheaf) (f g : Γ(X, U))
     [IsLocalizedModule (.powers f) (P.map (homOfLE (X.basicOpen_le f)).op).hom]
@@ -130,8 +140,8 @@ variable (hP : ∀ f : Γ(X, U),
   IsLocalizedModule (.powers f) (P.map (homOfLE (X.basicOpen_le f)).op).hom)
 include hP
 
-/-- A locally injective morphism from `P` is injective on the sections over every basic open of
-`U`. -/
+/-- A locally injective morphism from {lean}`P` is injective on the sections over every basic open
+of {lean}`U`. -/
 private lemma injective_app_basicOpen (hU : IsAffineOpen U) (φ : P ⟶ M.val)
     [Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
       ((PresheafOfModules.toPresheaf _).map φ)] (f : Γ(X, U)) :
@@ -163,8 +173,9 @@ private lemma injective_app_basicOpen (hU : IsAffineOpen U) (φ : P ⟶ M.val)
     (⟨f ^ n, n, rfl⟩ : Submonoid.powers f)
     (((Submodule.mem_bot _).1 (Submodule.mem_colon_singleton.1 hn)).trans (smul_zero _).symm)
 
-/-- On `D(t)` for `t` with `D(t) ⊆ D(f)`, a section of `M` over `D(f)` coming from `P` over `D(t)`
-and vanishing on `D(f * g)` is killed by all large enough powers of `g`. -/
+/-- On $`D(t)` for {lean}`t` with $`D(t) \subseteq D(f)`, a section of {lean}`M` over $`D(f)` coming
+from {lean}`P` over $`D(t)` and vanishing on $`D(f \cdot g)` is killed by all large enough powers of
+{lean}`g`. -/
 private lemma exists_forall_pow_smul_map_eq_zero (φ : P ⟶ M.val)
     [Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
       ((PresheafOfModules.toPresheaf _).map φ)] (hU : IsAffineOpen U) {f g t : Γ(X, U)}
@@ -203,7 +214,8 @@ private lemma exists_forall_pow_smul_map_eq_zero (φ : P ⟶ M.val)
   rw [h₂]
   exact map_zero (φ.app _).hom
 
-/-- A section of `M` over `D(f)` vanishing on `D(f * g)` is killed by a power of `g`. -/
+/-- A section of {lean}`M` over $`D(f)` vanishing on $`D(f \cdot g)` is killed by a power of
+{lean}`g`. -/
 private lemma exists_pow_smul_eq_zero (φ : P ⟶ M.val)
     [Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
       ((PresheafOfModules.toPresheaf _).map φ)]
@@ -234,7 +246,8 @@ end
 
 variable (φ : P ⟶ M.val) (f : Γ(X, U))
 
-/-- The sections of `φ` over the basic open `D(f)` of `f ∈ Γ(X, U)`, as a `Γ(X, U)`-linear map. -/
+/-- The sections of {lean}`φ` over the basic open $`D(f)` of $`f \in \Gamma(X, U)`, as a
+$`\Gamma(X, U)`-linear map. -/
 private def basicOpenAppLinear :
     (ModuleCat.restrictScalars (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom).obj
       (P.obj (op (X.basicOpen f))) →ₗ[Γ(X, U)] Γ(M, X.basicOpen f) where
@@ -244,8 +257,9 @@ private def basicOpenAppLinear :
 
 variable {f}
 
-/-- If a section `s` of `M` over `D(f)` comes from `P` on some `D(g) ⊆ D(f)`, then a power of `g`
-multiplies `s` into the image of `φ` over `D(f)`. -/
+/-- If a section {lean}`s` of {lean}`M` over $`D(f)` comes from {lean}`P` on some
+$`D(g) \subseteq D(f)`, then a power of {lean}`g` multiplies {lean}`s` into the image of {lean}`φ`
+over $`D(f)`. -/
 private lemma exists_pow_smul_mem_range (hP : ∀ f : Γ(X, U),
       IsLocalizedModule (.powers f) (P.map (homOfLE (X.basicOpen_le f)).op).hom)
     [Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
@@ -293,11 +307,12 @@ variable [Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
   [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X)
     ((PresheafOfModules.toPresheaf _).map φ)]
 
-/-- **Locally bijective maps are bijective over basic opens of affine opens.** Let `φ : P ⟶ M` be
-a locally injective and locally surjective morphism from a presheaf of `𝒪_X`-modules to an
-`𝒪_X`-module, and let `U` be an affine open such that the restrictions of `P` from `U` to the basic
-opens `D(f) ⊆ U` are localizations at the powers of `f`. Then `φ` is bijective on sections over
-every basic open `D(f)` of `U`. -/
+/-- *Locally bijective maps are bijective over basic opens of affine opens.* Let
+$`\varphi : P \longrightarrow M` be a locally injective and locally surjective morphism from a
+presheaf of $`\mathcal{O}_X`-modules to an $`\mathcal{O}_X`-module, and let {lean}`U` be an affine
+open such that the restrictions of {lean}`P` from {lean}`U` to the basic opens $`D(f) \subseteq U`
+are localizations at the powers of {lean}`f`. Then {lean}`φ` is bijective on sections over every
+basic open $`D(f)` of {lean}`U`. -/
 theorem bijective_app_basicOpen_of_isLocalizedModule (hU : IsAffineOpen U)
     (hP : ∀ f : Γ(X, U),
       IsLocalizedModule (.powers f) (P.map (homOfLE (X.basicOpen_le f)).op).hom)
@@ -323,10 +338,11 @@ theorem bijective_app_basicOpen_of_isLocalizedModule (hU : IsAffineOpen U)
   rw [← map_pow, Module.End.isUnit_iff] at hu
   exact ⟨y', hu.1 (((basicOpenAppLinear φ f).map_smul _ y').symm.trans hy)⟩
 
-/-- **Locally bijective maps are bijective on affine opens.** Let `φ : P ⟶ M` be a locally
-injective and locally surjective morphism from a presheaf of `𝒪_X`-modules to an `𝒪_X`-module, and
-let `U` be an affine open such that the restrictions of `P` from `U` to the basic opens `D(f) ⊆ U`
-are localizations at the powers of `f`. Then `φ` is bijective on sections over `U`. -/
+/-- *Locally bijective maps are bijective on affine opens.* Let $`\varphi : P \longrightarrow M` be
+a locally injective and locally surjective morphism from a presheaf of $`\mathcal{O}_X`-modules to
+an $`\mathcal{O}_X`-module, and let {lean}`U` be an affine open such that the restrictions of
+{lean}`P` from {lean}`U` to the basic opens $`D(f) \subseteq U` are localizations at the powers of
+$`f`. Then {lean}`φ` is bijective on sections over {lean}`U`. -/
 theorem bijective_app_of_isLocalizedModule (hU : IsAffineOpen U)
     (hP : ∀ f : Γ(X, U),
       IsLocalizedModule (.powers f) (P.map (homOfLE (X.basicOpen_le f)).op).hom) :
@@ -372,11 +388,12 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} {P : PresheafOfModulesOfCommRing.{u} X.presheaf} {M : X.Modules}
 
-/-- **Quasi-coherence from a locally bijective map.** Let `φ : P ⟶ M` be a locally injective and
-locally surjective morphism from a presheaf of `𝒪_X`-modules to an `𝒪_X`-module, for instance the
-unit of the sheafification of `P`. If `X` is covered by affine opens `U i` such that the
-restrictions of `P` from `U i` to the basic opens `D(f) ⊆ U i` are localizations at the powers of
-`f`, then `M` is quasi-coherent. -/
+/-- *Quasi-coherence from a locally bijective map.* Let $`\varphi : P \longrightarrow M` be a
+locally injective and locally surjective morphism from a presheaf of $`\mathcal{O}_X`-modules to an
+$`\mathcal{O}_X`-module, for instance the unit of the sheafification of {lean}`P`. If {lean}`X` is
+covered by affine opens $`U(i)` such that the restrictions of {lean}`P` from $`U(i)` to the basic
+opens $`D(f) \subseteq U i` are localizations at the powers of $`f`, then {lean}`M` is
+quasi-coherent. -/
 theorem isQuasicoherent_of_isLocallyBijective (φ : P ⟶ M.val)
     [Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
       ((PresheafOfModules.toPresheaf _).map φ)]

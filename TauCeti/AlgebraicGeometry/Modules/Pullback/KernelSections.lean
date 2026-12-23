@@ -7,25 +7,29 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.GlobalSections
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of global sections of a flat pullback on affine schemes
 
-Let `φ : A ⟶ B` be a flat ring map and `f : M ⟶ N` a morphism of quasi-coherent modules on
-`Spec A`. The global sections of the pullbacks along `Spec φ` are the base changes
-`B ⊗_A Γ(M)` and `B ⊗_A Γ(N)` (`CommRingCat.Hom.moduleSpecΓPullbackIso`), and base change along a
-flat map is exact. Hence every global section of `(Spec φ)^* M` killed by `(Spec φ)^* f` is a
-`B`-linear combination of pullbacks of global sections of `M` killed by `f`
-(`CommRingCat.Hom.mem_span_pullbackSections_of_flat`). Without flatness this fails: for
-`φ : k[t] → k`, `t ↦ 0`, and `f` multiplication by `t` on the structure sheaf, the pullback of
-`f` is zero while `f` is injective on global sections.
+Let $`\varphi : A \longrightarrow B` be a flat ring map and $`f : M \longrightarrow N` a morphism of
+quasi-coherent modules on $`\operatorname{Spec} A`. The global sections of the pullbacks along
+$`\operatorname{Spec} \varphi` are the base changes $`B \otimes_A \Gamma(M)` and
+$`B \otimes_A \Gamma(N)` ({name}`CommRingCat.Hom.moduleSpecΓPullbackIso`), and base change along a
+flat map is exact. Hence every global section of $`(\operatorname{Spec} \varphi)^* M` killed by
+$`(\operatorname{Spec} \varphi)^* f` is a $`B`-linear combination of pullbacks of global sections of
+$`M` killed by $`f` ({forward}`CommRingCat.Hom.mem_span_pullbackSections_of_flat`). Without flatness
+this fails: for $`\varphi : k[t] \to k`, $`t \mapsto 0`, and $`f` multiplication by $`t` on the
+structure sheaf, the pullback of $`f` is zero while $`f` is injective on global sections.
 
 ## Main results
 
-* `CommRingCat.Hom.mem_span_pullbackSections_of_flat`: the kernel of the global sections of a
-  flat pullback is spanned by pullbacks of the kernel of the global sections.
-* `CommRingCat.Hom.mem_span_pullbackSections_of_flat_of_eq`: the same result for a scheme
-  morphism identified with `Spec.map φ` by an equality.
+* {forward}`CommRingCat.Hom.mem_span_pullbackSections_of_flat`: the kernel of the global sections of
+  a flat pullback is spanned by pullbacks of the kernel of the global sections.
+* {forward}`CommRingCat.Hom.mem_span_pullbackSections_of_flat_of_eq`: the same result for a scheme
+  morphism identified with $`\operatorname{Spec}(\varphi)` by an equality.
 -/
 
 public section
@@ -40,10 +44,11 @@ namespace CommRingCat.Hom
 
 variable {A B : CommRingCat.{u}} (φ : A ⟶ B)
 
-/-- **Kernels of global sections commute with flat pullback on affine schemes.** For a flat ring
-map `φ : A ⟶ B` and a morphism `f : M ⟶ N` of quasi-coherent modules on `Spec A`, every global
-section of `(Spec φ)^* M` killed by `(Spec φ)^* f` is a `B`-linear combination of pullbacks of
-global sections of `M` killed by `f`. -/
+/-- *Kernels of global sections commute with flat pullback on affine schemes.* For a flat ring map
+$`\varphi : A \longrightarrow B` and a morphism $`f : M \longrightarrow N` of quasi-coherent modules
+on {lean}`Spec A`, every global section of $`(\operatorname{Spec} \varphi)^* M` killed by
+$`(\operatorname{Spec} \varphi)^* f` is a {lean}`B`-linear combination of pullbacks of global
+sections of {lean}`M` killed by {lean}`f`. -/
 theorem mem_span_pullbackSections_of_flat (hφ : φ.hom.Flat) {M N : (Spec A).Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (f : M ⟶ N)
     (y : moduleSpecΓFunctor.obj ((pullback (Spec.map φ)).obj M))
@@ -99,10 +104,10 @@ theorem mem_span_pullbackSections_of_flat (hφ : φ.hom.Flat) {M N : (Spec A).Mo
         -- of the kernel inclusion sends this to `1 ⊗ k.val` by definition.
         rfl)))
 
-/-- **Kernels of global sections commute with a flat pullback identified with `Spec φ`.**
-This form of `mem_span_pullbackSections_of_flat` transports the pullback modules and their sections
-along an equality `Spec.map φ = g`, so the section and its kernel condition can be stated
-over `g`. -/
+/-- *Kernels of global sections commute with a flat pullback identified with
+$`\operatorname{Spec} \varphi`.* This form of {name}`mem_span_pullbackSections_of_flat` transports
+the pullback modules and their sections along an equality {lean}`Spec.map φ = g`, so the section and
+its kernel condition can be stated over {lean}`g`. -/
 theorem mem_span_pullbackSections_of_flat_of_eq (hφ : φ.hom.Flat) {g : Spec B ⟶ Spec A}
     (hg : Spec.map φ = g) {M N : (Spec A).Modules}
     [hM : M.IsQuasicoherent] [hN : N.IsQuasicoherent] (f : M ⟶ N)

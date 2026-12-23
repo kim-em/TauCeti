@@ -10,17 +10,23 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction criteria for quasicoherent modules on schemes
 
-The equivalence `Scheme.Modules.overEquiv` between modules on the slice site of an open `U`
-and modules on the open subscheme `U` preserves quasicoherence in both directions. Consequently,
-a module on a scheme is quasicoherent if and only if its restrictions to the members of an open
-cover are (`Scheme.Modules.isQuasicoherent_iff_of_iSup_eq_top`), if and only if its restrictions
-to all affine opens are (`Scheme.Modules.isQuasicoherent_iff_forall_affineOpens`). Restriction
-along an isomorphism of schemes also preserves and reflects quasicoherence
-(`Scheme.Modules.isQuasicoherent_restrict_iff_of_isIso`).
+The equivalence
+{name (full := AlgebraicGeometry.Scheme.Modules.overEquiv)}`Scheme.Modules.overEquiv` between
+modules on the slice site of an open $`U` and modules on the open subscheme $`U` preserves
+quasicoherence in both directions. Consequently, a module on a scheme is quasicoherent if and only
+if its restrictions to the members of an open cover are
+({forward (full := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_of_iSup_eq_top)}`Scheme.Modules.isQuasicoherent_iff_of_iSup_eq_top`),
+if and only if its restrictions to all affine opens are
+({forward (full := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_forall_affineOpens)}`Scheme.Modules.isQuasicoherent_iff_forall_affineOpens`).
+Restriction along an isomorphism of schemes also preserves and reflects quasicoherence
+({forward (full := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrict_iff_of_isIso)}`Scheme.Modules.isQuasicoherent_restrict_iff_of_isIso`).
 -/
 
 public section
@@ -80,8 +86,8 @@ instance isQuasicoherent_overEquiv_inverse {X : Scheme.{u}} (U : X.Opens)
     _ _ _ _ _ _ _ _ _ _ _ _ _ G _ _ ψ
     (U.sheafOfModulesEquivOverInverseUnit X.ringCatSheaf) _ hψ hcont _ _ M hM
 
-/-- A module is quasicoherent on the slice site of an open `U` if and only if its restriction
-to the open subscheme `U` is quasicoherent. -/
+/-- A module is quasicoherent on the slice site of an open {lean}`U` if and only if its restriction
+to the open subscheme {lean}`U` is quasicoherent. -/
 theorem _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_over_iff {X : Scheme.{u}}
     (M : X.Modules) (U : X.Opens) :
     (M.over U).IsQuasicoherent ↔ (M.restrict U.ι).IsQuasicoherent := by

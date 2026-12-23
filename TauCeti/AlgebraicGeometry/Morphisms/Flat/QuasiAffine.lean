@@ -11,34 +11,40 @@ import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-affineness descends along faithfully flat base change
 
-Let `p : S' ⟶ S` be a flat, surjective, affine morphism to an affine scheme `S`, for instance
-`Spec R' ⟶ Spec R` for a faithfully flat ring map `R → R'` such as a field extension. If a
-scheme `X` over `S` becomes quasi-affine after base change along `p`, then `X` is quasi-affine
-(`AlgebraicGeometry.Scheme.IsQuasiAffine.of_isPullback_of_surjective_of_flat`).
+Let $`p : S' \longrightarrow S` be a flat, surjective, affine morphism to an affine scheme $`S`, for
+instance $`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` for a faithfully flat ring
+map $`R \to R'` such as a field extension. If a scheme $`X` over $`S` becomes quasi-affine after
+base change along $`p`, then $`X` is quasi-affine
+({forward}`AlgebraicGeometry.Scheme.IsQuasiAffine.of_isPullback_of_surjective_of_flat`).
 
-The base change `Y ⟶ X` is affine and surjective, so `X` inherits quasi-compactness and
-quasi-separatedness from the quasi-affine scheme `Y`
-(`AlgebraicGeometry.quasiSeparatedSpace_of_surjective`).
+The base change $`Y \longrightarrow X` is affine and surjective, so $`X` inherits quasi-compactness
+and quasi-separatedness from the quasi-affine scheme $`Y`
+({name}`AlgebraicGeometry.quasiSeparatedSpace_of_surjective`).
 
-The base change of the affinization `X ⟶ Spec Γ(X, ⊤)` along the flat surjective affine morphism
-`Spec Γ(X, ⊤) ×_S S' ⟶ Spec Γ(X, ⊤)` is a morphism from `Y = X ×_S S'` to the affine scheme
-`Spec Γ(X, ⊤) ×_S S'`. Flat base change for global functions
-(`TauCeti.AlgebraicGeometry.isIso_appTop_of_isPullback_of_flat`) makes it an isomorphism on global
-functions, so it is the affinization of `Y` up to isomorphism, an open immersion when `Y` is
-quasi-affine. Open immersions satisfy fpqc descent
-(`AlgebraicGeometry.descendsAlong_isOpenImmersion_surjective_inf_flat_inf_quasicompact'`), so the
-affinization of `X` is an open immersion.
+The base change of the affinization $`X \longrightarrow \operatorname{Spec} \Gamma(X, \top)` along
+the flat surjective affine morphism
+$`\operatorname{Spec} \Gamma(X, \top) \times_S S' \longrightarrow \operatorname{Spec} \Gamma(X, \top)`
+is a morphism from $`Y = X \times_S S'` to the affine scheme
+$`\operatorname{Spec} \Gamma(X, \top) \times_S S'`. Flat base change for global functions
+({name}`TauCeti.AlgebraicGeometry.isIso_appTop_of_isPullback_of_flat`) makes it an isomorphism on
+global functions, so it is the affinization of $`Y` up to isomorphism, an open immersion when $`Y`
+is quasi-affine. Open immersions satisfy fpqc descent
+({name}`AlgebraicGeometry.descendsAlong_isOpenImmersion_surjective_inf_flat_inf_quasicompact'`), so
+the affinization of $`X` is an open immersion.
 
 ## References
 
 * [The Stacks Project, Tag 01P6](https://stacks.math.columbia.edu/tag/01P6), quasi-affine schemes.
 * [The Stacks Project, Tag 02L3](https://stacks.math.columbia.edu/tag/02L3), fpqc descent of open
   immersions.
-* A. Grothendieck, *Éléments de géométrie algébrique* IV₂, Proposition 2.7.1.
+* A. Grothendieck, _Éléments de géométrie algébrique_ IV₂, Proposition 2.7.1.
 -/
 
 public section
@@ -49,10 +55,11 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- **Quasi-affineness descends along faithfully flat base change.** Let `p : S' ⟶ S` be a flat,
-surjective, affine morphism to an affine scheme, such as `Spec R' ⟶ Spec R` for a faithfully flat
-ring map `R → R'`, and let `Y = X ×_S S'` for a scheme `X` over `S`. If `Y` is quasi-affine, then
-so is `X`. -/
+/-- *Quasi-affineness descends along faithfully flat base change.* Let $`p : S' \longrightarrow S`
+be a flat, surjective, affine morphism to an affine scheme, such as
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` for a faithfully flat ring map
+$`R \to R'`, and let $`Y = X \times_S S'` for a scheme {lean}`X` over {lean}`S`. If {lean}`Y` is
+quasi-affine, then so is {lean}`X`. -/
 theorem IsQuasiAffine.of_isPullback_of_surjective_of_flat {X Y S S' : Scheme.{u}}
     {fX : X ⟶ S} {fY : Y ⟶ S'} {g : Y ⟶ X} {p : S' ⟶ S} (H : IsPullback g fY fX p) [IsAffine S]
     [IsAffineHom p] [Flat p] [Surjective p] [Y.IsQuasiAffine] :

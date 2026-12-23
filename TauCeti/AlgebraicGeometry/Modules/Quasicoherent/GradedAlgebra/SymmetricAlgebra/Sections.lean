@@ -20,44 +20,53 @@ import all TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 import all TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.Basic
 import all TauCeti.Algebra.Category.ModuleCat.Presheaf.SymmetricPower.Basic
 import all TauCeti.Algebra.Category.ModuleCat.SymmetricPower.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine sections of graded symmetric algebras
 
-For a quasicoherent sheaf `F` and an affine open `U`, the native graded ring
-`⨁ n, Γ(Symⁿ F, U)` is canonically the symmetric algebra of the module `Γ(F, U)`.
-The comparison is the sheafification map in each degree, so it retains the homogeneous
-multiplication, not just the underlying module. It is natural in `F` and compatible with
-restriction between affine opens. No finiteness, freeness or flatness is required.
+For a quasicoherent sheaf $`F` and an affine open $`U`, the native graded ring
+$`\bigoplus n, \Gamma(\operatorname{Sym}^n F, U)` is canonically the symmetric algebra of the module
+$`\Gamma(F, U)`. The comparison is the sheafification map in each degree, so it retains the
+homogeneous multiplication, not just the underlying module. It is natural in $`F` and compatible
+with restriction between affine opens. No finiteness, freeness or flatness is required.
 
-The construction combines `Scheme.Modules.symmetricPowerSectionsIso` with the internal
-grading of `TauCeti.SymmetricAlgebra.gradedAlgebra`.
+The construction combines
+{name (full := AlgebraicGeometry.Scheme.Modules.symmetricPowerSectionsIso)}`Scheme.Modules.symmetricPowerSectionsIso`
+with the internal grading of {name}`TauCeti.SymmetricAlgebra.gradedAlgebra`.
 
-Through this comparison, degree-one generation and finite-type generation over affine opens
-transfer from symmetric algebras of modules to `Sym F`: the graded symmetric algebra is generated
-in degree one (`TauCeti.AlgebraicGeometry.isGeneratedInDegreeOne_gradedSymmetricAlgebra`), and over
-an affine open `U` the graded ring of sections `⨁ n, Γ(Symⁿ F, U)` is a `Γ(X, U)`-algebra of finite
-type when `F` is of finite type. Separately, the unit `𝒪_X ⟶ Sym⁰ F` is an isomorphism
-(`TauCeti.AlgebraicGeometry.isIso_one_gradedSymmetricAlgebra`), so `Γ(Sym⁰ F, U)` is a finite
-`Γ(X, U)`-module over every open `U` (`CategoryTheory.CommMon.finite_sections_zero_of_isIso_one`).
-These are the inputs for the relative `Proj` of `Sym F` to be proper over `X` with invertible
+Through this comparison, degree-one generation and finite-type generation over affine opens transfer
+from symmetric algebras of modules to $`\operatorname{Sym} F`: the graded symmetric algebra is
+generated in degree one
+({forward}`TauCeti.AlgebraicGeometry.isGeneratedInDegreeOne_gradedSymmetricAlgebra`), and over an
+affine open $`U` the graded ring of sections $`\bigoplus n, \Gamma(\operatorname{Sym}^n F, U)` is a
+$`\Gamma(X, U)`-algebra of finite type when $`F` is of finite type. Separately, the unit
+$`\mathcal{O}_X \longrightarrow \operatorname{Sym}^0 F` is an isomorphism
+({name}`TauCeti.AlgebraicGeometry.isIso_one_gradedSymmetricAlgebra`), so
+$`\Gamma(\operatorname{Sym}^0 F, U)` is a finite $`\Gamma(X, U)`-module over every open $`U`
+({name}`CategoryTheory.CommMon.finite_sections_zero_of_isIso_one`). These are the inputs for the
+relative $`\operatorname{Proj}` of $`\operatorname{Sym} F` to be proper over $`X` with invertible
 twisting sheaves.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraSectionsEquiv`: over an affine open `U`, the
-  graded ring `⨁ n, Γ(Symⁿ F, U)` is the symmetric algebra of the `Γ(X, U)`-module `Γ(F, U)`.
-* `TauCeti.AlgebraicGeometry.adjoin_gradedSectionsGrading_one_gradedSymmetricAlgebra_eq_top`:
-  over an affine open `U`, the sections of `Sym¹ F` generate `⨁ n, Γ(Symⁿ F, U)` as a
-  `Γ(X, U)`-algebra.
-* `TauCeti.AlgebraicGeometry.isGeneratedInDegreeOne_gradedSymmetricAlgebra`: `Sym F` is generated
-  in degree one.
-* `TauCeti.AlgebraicGeometry.finiteType_gradedSections_gradedSymmetricAlgebra`: over an affine
-  open `U`, `⨁ n, Γ(Symⁿ F, U)` is a `Γ(X, U)`-algebra of finite type if `F` is of finite type.
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraSectionsEquiv`: over an affine open
+  $`U`, the graded ring $`\bigoplus n, \Gamma(\operatorname{Sym}^n F, U)` is the symmetric algebra
+  of the $`\Gamma(X, U)`-module $`\Gamma(F, U)`.
+* {forward}`TauCeti.AlgebraicGeometry.adjoin_gradedSectionsGrading_one_gradedSymmetricAlgebra_eq_top`:
+  over an affine open $`U`, the sections of $`\operatorname{Sym}^1 F` generate
+  $`\bigoplus n, \Gamma(\operatorname{Sym}^n F, U)` as a $`\Gamma(X, U)`-algebra.
+* {forward}`TauCeti.AlgebraicGeometry.isGeneratedInDegreeOne_gradedSymmetricAlgebra`:
+  $`\operatorname{Sym} F` is generated in degree one.
+* {forward}`TauCeti.AlgebraicGeometry.finiteType_gradedSections_gradedSymmetricAlgebra`: over an
+  affine open $`U`, $`\bigoplus n, \Gamma(\operatorname{Sym}^n F, U)` is a $`\Gamma(X, U)`-algebra
+  of finite type if $`F` is of finite type.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 and Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 and Exercise II.5.16.
 -/
 
 public section
@@ -150,8 +159,8 @@ private lemma sectionsLinearEquiv_mul (hU : IsAffineOpen U)
     | add y z hy hz => simp only [mul_add, map_add, hy, hz]
   | add x z hx hz => simp only [add_mul, map_add, hx, hz]
 
-/-- The native graded ring of sections of the graded symmetric algebra on an affine open `U`
-is the symmetric algebra of the module of sections on `U`. It sends each homogeneous tensor
+/-- The native graded ring of sections of the graded symmetric algebra on an affine open {lean}`U`
+is the symmetric algebra of the module of sections on {lean}`U`. It sends each homogeneous tensor
 to its image under the sheafification unit in the same degree. -/
 def gradedSymmetricAlgebraSectionsEquiv (hU : IsAffineOpen U) :
     SymmetricAlgebra Γ(X, U) ((Scheme.Modules.sectionsFunctor U).obj F.obj) ≃ₐ[Γ(X, U)]
@@ -161,8 +170,8 @@ def gradedSymmetricAlgebraSectionsEquiv (hU : IsAffineOpen U) :
       ((Scheme.Modules.sectionsFunctor U).obj F.obj))).trans <|
     AlgEquiv.ofLinearEquiv (sectionsLinearEquiv F hU) (sectionsLinearEquiv_mul F hU)
 
-/-- The affine comparison sends a homogeneous tensor of degree `n` to the corresponding section
-of the degree-`n` summand, via the canonical symmetric-power comparison. -/
+/-- The affine comparison sends a homogeneous tensor of degree {lean}`n` to the corresponding
+section of the degree-{lean}`n` summand, via the canonical symmetric-power comparison. -/
 @[simp]
 lemma gradedSymmetricAlgebraSectionsEquiv_homogeneous (hU : IsAffineOpen U) (n : ℕ)
     (x : TauCeti.SymmetricAlgebra.homogeneousSubmodule Γ(X, U)
@@ -176,7 +185,7 @@ lemma gradedSymmetricAlgebraSectionsEquiv_homogeneous (hU : IsAffineOpen U) (n :
   rw [DirectSum.decompose_of_mem _ x.property]
   exact sectionsLinearEquiv_of F hU n x
 
-/-- The inverse comparison takes a section of degree `n` to the corresponding homogeneous
+/-- The inverse comparison takes a section of degree {lean}`n` to the corresponding homogeneous
 tensor, using the inverse affine symmetric-power comparison. -/
 @[simp]
 lemma gradedSymmetricAlgebraSectionsEquiv_symm_of (hU : IsAffineOpen U) (n : ℕ)
@@ -191,7 +200,7 @@ lemma gradedSymmetricAlgebraSectionsEquiv_symm_of (hU : IsAffineOpen U) (n : ℕ
   exact (congrArg (DirectSum.of _ n)
     ((sectionsDegreeIso F hU n).inv_hom_id_apply x)).symm.trans h.symm
 
-/-- The affine comparison identifies exactly the degree-`n` homogeneous pieces. -/
+/-- The affine comparison identifies exactly the degree-{lean}`n` homogeneous pieces. -/
 @[simp]
 lemma gradedSymmetricAlgebraSectionsEquiv_mem_grade_iff (hU : IsAffineOpen U) (n : ℕ)
     (a : SymmetricAlgebra Γ(X, U) ((Scheme.Modules.sectionsFunctor U).obj F.obj)) :
@@ -330,9 +339,9 @@ lemma gradedSymmetricAlgebraSectionsEquiv_restrict (hU : IsAffineOpen U) {V : X.
     exact congrArg (DirectSum.of _ n) (sectionsDegreeIso_restrict F hU hV i n x)
   · simp only [map_add, ha, hb]
 
-/-- **The sections of the graded symmetric algebra are generated in degree one.** Over an affine
-open `U`, the sections of `Sym¹ F` generate the graded ring of sections `⨁ n, Γ(Symⁿ F, U)` as a
-`Γ(X, U)`-algebra. -/
+/-- *The sections of the graded symmetric algebra are generated in degree one.* Over an affine open
+{lean}`U`, the sections of $`\operatorname{Sym}^1 F` generate the graded ring of sections
+$`\bigoplus n, \Gamma(\operatorname{Sym}^n F, U)` as a $`\Gamma(X, U)`-algebra. -/
 theorem adjoin_gradedSectionsGrading_one_gradedSymmetricAlgebra_eq_top (hU : IsAffineOpen U) :
     Algebra.adjoin Γ(X, U)
       (((gradedSymmetricAlgebra X).obj F).obj.gradedSectionsGrading U 1 :
@@ -350,15 +359,17 @@ theorem adjoin_gradedSectionsGrading_one_gradedSymmetricAlgebra_eq_top (hU : IsA
   exact (gradedSymmetricAlgebraSectionsEquiv_mem_grade_iff F hU 1 _).mpr
     (TauCeti.SymmetricAlgebra.ι_mem_homogeneousSubmodule _ _ m)
 
-/-- **The graded symmetric algebra is generated in degree one**: over every affine open `U`, the
-graded ring of sections `⨁ n, Γ(Symⁿ F, U)` is generated by `Γ(Sym¹ F, U)`. -/
+/-- *The graded symmetric algebra is generated in degree one*: over every affine open {lean}`U`, the
+graded ring of sections $`\bigoplus n, \Gamma(\operatorname{Sym}^n F, U)` is generated by
+$`\Gamma(\operatorname{Sym}^1 F, U)`. -/
 theorem isGeneratedInDegreeOne_gradedSymmetricAlgebra :
     ((gradedSymmetricAlgebra X).obj F).obj.IsGeneratedInDegreeOne :=
   CommMon.isGeneratedInDegreeOne_of_adjoin_eq_top fun _ hU ↦
     adjoin_gradedSectionsGrading_one_gradedSymmetricAlgebra_eq_top F hU
 
-/-- Over an affine open `U`, the graded ring of sections `⨁ n, Γ(Symⁿ F, U)` of the graded
-symmetric algebra of a quasicoherent sheaf of finite type is a `Γ(X, U)`-algebra of finite type. -/
+/-- Over an affine open {lean}`U`, the graded ring of sections
+$`\bigoplus n, \Gamma(\operatorname{Sym}^n F, U)` of the graded symmetric algebra of a quasicoherent
+sheaf of finite type is a $`\Gamma(X, U)`-algebra of finite type. -/
 theorem finiteType_gradedSections_gradedSymmetricAlgebra [F.obj.IsFiniteType]
     (hU : IsAffineOpen U) :
     Algebra.FiniteType Γ(X, U) (⨁ n, Γ(((gradedSymmetricAlgebra X).obj F).obj.X n, U)) :=

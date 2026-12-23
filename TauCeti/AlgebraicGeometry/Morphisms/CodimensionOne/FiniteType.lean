@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.Basic
 import TauCeti.RingTheory.KrullDimension.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of codimension-one points over a field
@@ -19,16 +22,16 @@ scheme preserves the coheight of every point when its target is locally of finit
 type over a field.
 No normality or global Noetherian hypothesis is required. The coheight-one
 specialization supplies the preservation hypothesis for mapping codimension-one
-points with `AlgebraicGeometry.Scheme.Hom.codimensionOneMap`.
+points with {name}`AlgebraicGeometry.Scheme.Hom.codimensionOneMap`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.coheight_apply_eq`: a finite scheme-theoretically dominant
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_apply_eq`: a finite scheme-theoretically dominant
   morphism from an integral scheme with target locally of finite type over a field
   preserves coheight.
-* `AlgebraicGeometry.Scheme.Hom.coheight_apply_eq_one`: the image of a point of
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_apply_eq_one`: the image of a point of
   coheight one has coheight one. It supplies the preservation hypothesis of
-  `AlgebraicGeometry.Scheme.Hom.codimensionOneMap`.
+  {name}`AlgebraicGeometry.Scheme.Hom.codimensionOneMap`.
 
 ## References
 
@@ -39,9 +42,13 @@ points with `AlgebraicGeometry.Scheme.Hom.codimensionOneMap`.
   all clauses of these lemmas.
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `Pcf.coheight_apply_eq_one_of_mem_affine_finiteType` and
-  `Pcf.coheight_apply_eq_one_of_finiteType` in `lean/Pcf/Bounding/SchemeExtraction.lean`.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0), the source's
+  lemma on coheight one for points of affine opens of finite-type schemes and the source's lemma on
+  coheight one for finite-type schemes in
+  [lean/Pcf/Bounding/SchemeExtraction.lean][SchemeExtraction].
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[SchemeExtraction]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/SchemeExtraction.lean
 -/
 
 public section

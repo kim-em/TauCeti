@@ -9,21 +9,24 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.RingTheory.Localization.AtPrime.Extension
 public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 import Mathlib.Tactic.Algebraize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre of a finite morphism and maximal ideals of a semilocal ring
 
-Let `g : X ⟶ Y` be a finite morphism of schemes, `U` an affine open of `Y` and `x ∈ U`, with
-prime `p` of `Γ(Y, U)`. Localizing the finite `Γ(Y, U)`-algebra `Γ(X, g⁻¹ U)` at the complement of
-`p` gives a semilocal ring `Γ(X, g⁻¹ U)_x`, finite over the local ring `𝒪_{Y,x}`. Its maximal
-ideals are exactly the points of the fibre of `g` over `x`: the point `y` corresponds to the
-extension of its prime ideal in `Γ(X, g⁻¹ U)`
-(`AlgebraicGeometry.Scheme.Hom.exists_equiv_maximalSpectrum`). A maximal ideal of a finite
-extension lies over the maximal ideal of `𝒪_{Y,x}`, and primes disjoint from the localized
-submonoid are recovered from their extensions.
+Let $`g : X \longrightarrow Y` be a finite morphism of schemes, $`U` an affine open of $`Y` and
+$`x \in U`, with prime $`p` of $`\Gamma(Y, U)`. Localizing the finite $`\Gamma(Y, U)`-algebra
+$`\Gamma(X, g^{-1} U)` at the complement of $`p` gives a semilocal ring $`\Gamma(X, g^{-1} U)_x`,
+finite over the local ring $`\mathcal{O}_{Y,x}`. Its maximal ideals are exactly the points of the
+fibre of $`g` over $`x`: the point $`y` corresponds to the extension of its prime ideal in
+$`\Gamma(X, g^{-1} U)` ({forward}`AlgebraicGeometry.Scheme.Hom.exists_equiv_maximalSpectrum`). A
+maximal ideal of a finite extension lies over the maximal ideal of $`\mathcal{O}_{Y,x}`, and primes
+disjoint from the localized submonoid are recovered from their extensions.
 
 This is how sums over the fibre of a finite morphism, such as the local projection formula, are
-computed by commutative algebra over `𝒪_{Y,x}`.
+computed by commutative algebra over $`\mathcal{O}_{Y,x}`.
 -/
 
 public section
@@ -36,9 +39,10 @@ universe u
 
 variable {X Y : Scheme.{u}} (g : X ⟶ Y) [IsFinite g]
 
-/-- The points of the fibre of `g` over `x ∈ U`, for `U` affine, are the maximal ideals of the
-semilocal ring `Γ(X, g⁻¹ U)_x`, localized at the complement of the prime of `x`: the point `y`
-corresponds to the extension of its prime ideal in `Γ(X, g⁻¹ U)`. -/
+/-- The points of the fibre of {lean}`g` over $`x \in U`, for {lean}`U` affine, are the maximal
+ideals of the semilocal ring $`\Gamma(X, g^{-1} U)_x`, localized at the complement of the prime of
+{lean}`x`: the point $`y` corresponds to the extension of its prime ideal in $`\Gamma(X, g^{-1} U)`.
+-/
 theorem exists_equiv_maximalSpectrum {x : Y} {U : Y.Opens} (hU : IsAffineOpen U)
     (hxU : x ∈ U) :
     letI := (g.appLE U (g ⁻¹ᵁ U) le_rfl).hom.toAlgebra

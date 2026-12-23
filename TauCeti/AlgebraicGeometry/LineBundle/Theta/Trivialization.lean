@@ -7,33 +7,36 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Theta.Coordinates
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.HomogeneousCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta coordinates from a trivialization along an analytic family
 
-Let `M` be a line bundle on a scheme `X` with global sections `s i`, and let `φ` be a family of
-complex points of `X`, analytic everywhere. Homogeneous coordinates of the points `φ z` are only
-defined up to a factor at each `z`, but their quotients are analytic
-(`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.analyticAt_div_of_isHomogeneousCoordinates`).
-This gives theta coordinates from a trivialization: if `v z` are homogeneous coordinates of `φ z`
-and `σ` is a function without zeros such that near every point one of the products `σ * v i` is
-analytic and does not vanish, then all products `σ * v i` are entire. If they also satisfy the
-functional equation of the theta functions of an Appell–Humbert datum `D`, they are theta
-coordinates of type `D` along `φ`.
+Let $`M` be a line bundle on a scheme $`X` with global sections $`s(i)`, and let $`\varphi` be a
+family of complex points of $`X`, analytic everywhere. Homogeneous coordinates of the points
+$`\varphi z` are only defined up to a factor at each $`z`, but their quotients are analytic
+({name}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.analyticAt_div_of_isHomogeneousCoordinates`).
+This gives theta coordinates from a trivialization: if $`v(z)` are homogeneous coordinates of
+$`\varphi z` and $`\sigma` is a function without zeros such that near every point one of the
+products $`\sigma \cdot v(i)` is analytic and does not vanish, then all products
+$`\sigma \cdot v(i)` are entire. If they also satisfy the functional equation of the theta functions
+of an Appell–Humbert datum $`D`, they are theta coordinates of type $`D` along $`\varphi`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.hasThetaCoordinates_of_analyticAt_mul`: homogeneous coordinates along
-  an analytic family of complex points, multiplied by a function without zeros that makes one of
-  them analytic near every point and gives them the functional equation of `D`, are theta
-  coordinates of type `D`.
+* {forward}`TauCeti.AlgebraicGeometry.hasThetaCoordinates_of_analyticAt_mul`: homogeneous
+  coordinates along an analytic family of complex points, multiplied by a function without zeros
+  that makes one of them analytic near every point and gives them the functional equation of $`D`,
+  are theta coordinates of type $`D`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §§1–3, for the trivialization of the pull-back of a line bundle
+* D. Mumford, _Abelian Varieties_, §§1–3, for the trivialization of the pull-back of a line bundle
   to the universal cover of a complex torus and for theta functions as coordinates.
-* Compare `New.Uniformisation.appell_humbert` (`Lib/Shimura/Uniformisation/AppellHumbert`, in the
-  folder `grh` of https://github.com/lsernau/grh-lean, commit
+* Compare the source's Appell–Humbert theorem (file Lib/Shimura/Uniformisation/AppellHumbert, in the
+  folder grh of https://github.com/lsernau/grh-lean, commit
   72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), cited for
   the theorem that projective embeddings are given by theta functions, of which this is a step.
 -/
@@ -51,12 +54,13 @@ variable {k : Type} [CommRing k] [Algebra k ℂ] {X : Scheme.{0}} {f : X ⟶ Spe
   {φ : V → Points (R := ℂ) f} {M : X.Modules} {ι : Type*} {s : ι → Γ(M, ⊤)}
   {D : AppellHumbertData L}
 
-/-- **Theta coordinates from a trivialization.** Let `φ` be a family of complex points of `X`,
-analytic everywhere, let `M` be a line bundle on `X` with global sections `s i`, and let `v z` be
-a vector of homogeneous coordinates of `φ z` for every `z`. Let `σ` be a function without zeros
-such that near every `z` one of the products `σ * v i` is analytic and does not vanish at `z`. If
-the products `σ * v i` satisfy the functional equation of the theta functions of `D`, they are a
-system of theta coordinates of type `D` along `φ`. -/
+/-- *Theta coordinates from a trivialization.* Let {lean}`φ` be a family of complex points of
+{lean}`X`, analytic everywhere, let {lean}`M` be a line bundle on {lean}`X` with global sections
+$`s(i)`, and let $`v(z)` be a vector of homogeneous coordinates of $`\varphi z` for every $`z`. Let
+{lean}`σ` be a function without zeros such that near every $`z` one of the products
+$`\sigma \cdot v(i)` is analytic and does not vanish at $`z`. If the products $`\sigma \cdot v(i)`
+satisfy the functional equation of the theta functions of {lean}`D`, they are a system of theta
+coordinates of type {lean}`D` along {lean}`φ`. -/
 theorem hasThetaCoordinates_of_analyticAt_mul [SheafOfModules.isInvertible X M]
     (hφ : ∀ z, IsAnalyticFamilyAt φ z) {v : V → ι → ℂ}
     (hv : ∀ z, (φ z).val.IsHomogeneousCoordinates M s fun i ↦

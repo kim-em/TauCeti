@@ -8,42 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.NormalCrossings.Strict
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.RingTheory.KrullDimension.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict normal crossings supports
 
-A closed subset `Z` of a scheme `X` is a *strict normal crossings support* if it is the support of
+A closed subset $`Z` of a scheme $`X` is a _strict normal crossings support_ if it is the support of
 a strict normal crossings divisor
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`).
-The empty divisor is allowed, so `∅` is a strict normal crossings support of every scheme. This is
-the form in which boundaries enter desingularization theorems: one asks that the reduced inverse
-image of a prescribed nowhere dense closed subset under a resolving alteration be such a support,
-without fixing a scheme structure or a decomposition into components.
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`). The empty divisor is
+allowed, so $`\emptyset` is a strict normal crossings support of every scheme. This is the form in
+which boundaries enter desingularization theorems: one asks that the reduced inverse image of a
+prescribed nowhere dense closed subset under a resolving alteration be such a support, without
+fixing a scheme structure or a decomposition into components.
 
 A nonempty strict normal crossings support has pure codimension one: its maximal points, the
 generic points of its irreducible components, have coheight one. So the origin of the affine plane
 is not a strict normal crossings support, although it lies on the strict normal crossings divisor
-`V(xy)`. Strict normal crossings divisors, and hence their supports, restrict to open subschemes
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings.comap`).
+$`V(xy)`. Strict normal crossings divisors, and hence their supports, restrict to open subschemes
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings.comap`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.IsSNCSupport`: `Z` is the support of a strict normal crossings divisor.
+* {forward}`AlgebraicGeometry.Scheme.IsSNCSupport`: $`Z` is the support of a strict normal crossings
+  divisor.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.isSNCSupport_empty`: the empty set is a strict normal crossings
+* {forward}`AlgebraicGeometry.Scheme.isSNCSupport_empty`: the empty set is a strict normal crossings
   support.
-* `AlgebraicGeometry.Scheme.IsSNCSupport.preimage`: restriction to an open subscheme preserves
-  strict normal crossings supports.
-* `AlgebraicGeometry.Scheme.IsSNCSupport.coheight_eq_one_of_isGenericPoint`: every irreducible
-  component of a strict normal crossings support has codimension one.
+* {forward}`AlgebraicGeometry.Scheme.IsSNCSupport.preimage`: restriction to an open subscheme
+  preserves strict normal crossings supports.
+* {forward}`AlgebraicGeometry.Scheme.IsSNCSupport.coheight_eq_one_of_isGenericPoint`: every
+  irreducible component of a strict normal crossings support has codimension one.
 
 ## References
 
 * L. Illusie, Y. Laszlo, F. Orgogozo (eds.), *Travaux de Gabber sur l'uniformisation locale et la
   cohomologie étale des schémas quasi-excellents*, Astérisque 363–364 (2014), Exposé X, §3.3.3.
-* M. Temkin, *Tame distillation and desingularization by p-alterations*, Ann. of Math. 186
+* M. Temkin, _Tame distillation and desingularization by p-alterations_, Ann. of Math. 186
   (2017), §1.2.
 -/
 
@@ -57,8 +61,9 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y : Scheme.{u}}
 
-/-- A subset `Z` of a scheme `X` is a *strict normal crossings support* if it is the support of a
-strict normal crossings divisor on `X`. The empty divisor is allowed, so `Z` may be empty. -/
+/-- A subset {lean}`Z` of a scheme {lean}`X` is a _strict normal crossings support_ if it is the
+support of a strict normal crossings divisor on {lean}`X`. The empty divisor is allowed, so
+{lean}`Z` may be empty. -/
 def IsSNCSupport (X : Scheme.{u}) (Z : Set X) : Prop :=
   ∃ D : X.IdealSheafData, D.IsStrictNormalCrossings ∧ (D.support : Set X) = Z
 
@@ -72,7 +77,7 @@ theorem IdealSheafData.IsStrictNormalCrossings.isSNCSupport {D : X.IdealSheafDat
     (hD : D.IsStrictNormalCrossings) : X.IsSNCSupport D.support :=
   ⟨D, hD, rfl⟩
 
-/-- **The empty set is a strict normal crossings support**, the support of the empty divisor. -/
+/-- *The empty set is a strict normal crossings support*, the support of the empty divisor. -/
 @[simp]
 theorem isSNCSupport_empty (X : Scheme.{u}) : X.IsSNCSupport ∅ :=
   ⟨⊤, IdealSheafData.isStrictNormalCrossings_top, by simp⟩
@@ -93,14 +98,14 @@ theorem isRegularLocalRing (hZ : X.IsSNCSupport Z) {x : X} (hx : x ∈ Z) :
   obtain ⟨C, rfl, hreg, -⟩ := IdealSheafData.isStrictNormalCrossings_iff.mp hD
   exact hreg x hx
 
-/-- **Strict normal crossings supports restrict to open subschemes.** The inverse image of a
+/-- *Strict normal crossings supports restrict to open subschemes.* The inverse image of a
 strict normal crossings support along an open immersion is a strict normal crossings support. -/
 theorem preimage {Z : Set Y} (hZ : Y.IsSNCSupport Z) (f : X ⟶ Y) [IsOpenImmersion f] :
     X.IsSNCSupport (f ⁻¹' Z) := by
   obtain ⟨D, hD, rfl⟩ := hZ
   exact ⟨D.comap f, hD.comap f, by simp⟩
 
-/-- **The maximal points of a strict normal crossings support have codimension one.** A point of
+/-- *The maximal points of a strict normal crossings support have codimension one.* A point of
 a strict normal crossings support that has no proper generization in it has coheight one. -/
 theorem coheight_eq_one_of_maximal (hZ : X.IsSNCSupport Z) {x : X} (hx : Maximal (· ∈ Z) x) :
     coheight x = 1 := by
@@ -125,9 +130,9 @@ theorem coheight_eq_one_of_maximal (hZ : X.IsSNCSupport Z) {x : X} (hx : Maximal
     Finset.card_singleton] at h
   exact_mod_cast h
 
-/-- **The irreducible components of a strict normal crossings support have codimension one.**
-Let `T` be an irreducible component of a strict normal crossings support `Z`, that is, a maximal
-irreducible subset of `Z`. Its generic point has coheight one. -/
+/-- *The irreducible components of a strict normal crossings support have codimension one.* Let
+{lean}`T` be an irreducible component of a strict normal crossings support {lean}`Z`, that is, a
+maximal irreducible subset of {lean}`Z`. Its generic point has coheight one. -/
 theorem coheight_eq_one_of_isGenericPoint (hZ : X.IsSNCSupport Z) {T : Set X}
     (hT : Maximal (fun T ↦ IsIrreducible T ∧ T ⊆ Z) T) {η : X} (hη : IsGenericPoint η T) :
     coheight η = 1 := by
@@ -143,10 +148,10 @@ theorem coheight_eq_one_of_isGenericPoint (hZ : X.IsSNCSupport Z) {T : Set X}
 
 end IsSNCSupport
 
-/-- **A closed point of affine `n`-space is not a strict normal crossings support for `n ≠ 1`.**
-Its coheight is the number of variables `n`, not one. For `n = 2` this says that the origin of the
+/-- *A closed point of affine $`n`-space is not a strict normal crossings support for $`n \ne 1`.*
+Its coheight is the number of variables $`n`, not one. For $`n = 2` this says that the origin of the
 affine plane is not a strict normal crossings support, although it lies on the strict normal
-crossings divisor `V(xy)`. -/
+crossings divisor $`V(xy)`. -/
 theorem not_isSNCSupport_singleton_of_isMaximal {k ι : Type u} [Field k] [Finite ι]
     (hι : Nat.card ι ≠ 1) {x : Spec (.of (MvPolynomial ι k))} (hx : x.asIdeal.IsMaximal) :
     ¬(Spec (.of (MvPolynomial ι k))).IsSNCSupport {x} := fun hZ ↦ by

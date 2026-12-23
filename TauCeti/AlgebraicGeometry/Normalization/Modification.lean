@@ -11,30 +11,34 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Basic
 public import TauCeti.AlgebraicGeometry.Normalization.Finite
 public import TauCeti.AlgebraicGeometry.Normalization.IsIso
 import TauCeti.AlgebraicGeometry.Scheme.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite normalization of an integral scheme is a modification
 
-Let `Y` be an integral scheme and `ν : Y^ν ⟶ Y` its normalization in its function field, along
-`Spec k(Y) ⟶ Y`. Over an affine open `U = Spec A` of `Y`, the scheme `Y^ν` is the spectrum of the
-integral closure of `A` in `k(Y)`, the fraction field of `A`.
+Let $`Y` be an integral scheme and $`\nu : Y^{\nu} \longrightarrow Y` its normalization in its
+function field, along $`\operatorname{Spec} k(Y) \longrightarrow Y`. Over an affine open
+$`U = \operatorname{Spec} A` of $`Y`, the scheme $`Y^{\nu}` is the spectrum of the integral closure
+of $`A` in $`k(Y)`, the fraction field of $`A`.
 
-So `ν` is an isomorphism over every affine open whose ring is integrally closed
-(`TauCeti.AlgebraicGeometry.isIso_morphismRestrict_fromNormalization_of_isIntegrallyClosed`, in
-`TauCeti.AlgebraicGeometry.Normalization.IsIso`). When `ν` is finite, these rings are N-1
-(`TauCeti.AlgebraicGeometry.isFinite_fromNormalization_fromSpecStalk_genericPoint_iff`, in
-`TauCeti.AlgebraicGeometry.Normalization.Finite`), and an N-1 domain becomes integrally closed
-after inverting one nonzero element. Hence `ν` is an isomorphism over a nonempty, so dense, basic
-open of `Y`, and being finite it is proper: `ν` is a modification. Together with
-`TauCeti.AlgebraicGeometry.isRegular_normalization_fromSpecStalk_genericPoint`, this shows that the
-finite normalization of an integral locally Noetherian scheme of dimension at most one is a
-resolution of singularities: a regular scheme with a finite modification to `Y` (Stacks,
-Lemma 33.41.1 (0C45) over a field).
+So $`\nu` is an isomorphism over every affine open whose ring is integrally closed
+({name}`TauCeti.AlgebraicGeometry.isIso_morphismRestrict_fromNormalization_of_isIntegrallyClosed`,
+in {module}`TauCeti.AlgebraicGeometry.Normalization.IsIso`). When $`\nu` is finite, these rings are
+N-1 ({name}`TauCeti.AlgebraicGeometry.isFinite_fromNormalization_fromSpecStalk_genericPoint_iff`, in
+{module}`TauCeti.AlgebraicGeometry.Normalization.Finite`), and an N-1 domain becomes integrally
+closed after inverting one nonzero element. Hence $`\nu` is an isomorphism over a nonempty, so
+dense, basic open of $`Y`, and being finite it is proper: $`\nu` is a modification. Together with
+{name (scope := "TauCeti.AlgebraicGeometry.Normalization.Regular")}`TauCeti.AlgebraicGeometry.isRegular_normalization_fromSpecStalk_genericPoint`,
+this shows that the finite normalization of an integral locally Noetherian scheme of dimension at
+most one is a resolution of singularities: a regular scheme with a finite modification to $`Y`
+(Stacks, Lemma 33.41.1 (0C45) over a field).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isModification_fromNormalization_fromSpecStalk_genericPoint`: if this
-  normalization is finite, it is a modification.
+* {forward}`TauCeti.AlgebraicGeometry.isModification_fromNormalization_fromSpecStalk_genericPoint`:
+  if this normalization is finite, it is a modification.
 
 ## References
 
@@ -52,10 +56,10 @@ universe u
 
 variable {Y : Scheme.{u}} [IsIntegral Y]
 
-/-- **Resolution of curves: the normalization is a modification.** If the normalization of an
-integral scheme `Y` in its function field, along `Spec k(Y) ⟶ Y`, is finite over `Y`, then it is a
-modification of `Y`: it is proper, and an isomorphism over a dense open of `Y` with dense preimage.
-Stacks, Lemma 33.41.1 (0C45) over a field. -/
+/-- *Resolution of curves: the normalization is a modification.* If the normalization of an integral
+scheme {lean}`Y` in its function field, along $`\operatorname{Spec} k(Y) \longrightarrow Y`, is
+finite over {lean}`Y`, then it is a modification of {lean}`Y`: it is proper, and an isomorphism over
+a dense open of {lean}`Y` with dense preimage. Stacks, Lemma 33.41.1 (0C45) over a field. -/
 @[stacks 0C45 "modification part, for integral schemes"]
 instance isModification_fromNormalization_fromSpecStalk_genericPoint
     [IsFinite (Y.fromSpecStalk (genericPoint Y)).fromNormalization] :

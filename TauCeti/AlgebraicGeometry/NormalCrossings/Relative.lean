@@ -18,47 +18,59 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.SourceDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative strict normal crossings divisors
 
-Let `f : X ⟶ S` be a smooth morphism of schemes. A finite family of ideal sheaves `C = (D_i)` on
-`X` is *relatively transverse over `S`* (`AlgebraicGeometry.Scheme.SNCData.IsRelativeTransverse`)
-if for every nonempty finite subset `J` of components, the partial intersection
-`D_J = ⨆_{j ∈ J} D_j` is smooth over `S`, and near every point of `D_J` the morphisms `f` and
-`D_J ⟶ S` are smooth of relative dimensions `n` and `m` with `n = m + #J` (so `D_J` is empty
-where `#J` exceeds the local relative dimension). An ideal sheaf `D` is a *relative strict normal
-crossings divisor* (`AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeStrictNormalCrossings`) if
-`f` is smooth and `D` is the divisor `∏ D_i` of a global finite relatively transverse family
-`C : X.SNCData`. Matching `IsStrictNormalCrossings`, this requires a single global finite
-decomposition into components (bounding local branch counts by `Fintype.card C.ι`); on
-non-quasi-compact schemes it is strictly stronger than being locally strict normal crossings.
-The local chart characterization for a given finite family remains to be formalized.
+Let $`f : X \longrightarrow S` be a smooth morphism of schemes. A finite family of ideal sheaves
+$`C = (D_i)` on $`X` is _relatively transverse over $`S`_
+({forward}`AlgebraicGeometry.Scheme.SNCData.IsRelativeTransverse`) if for every nonempty finite
+subset $`J` of components, the partial intersection $`D_J = \bigsqcup_{j \in J} D_j` is smooth over
+$`S`, and near every point of $`D_J` the morphisms $`f` and $`D_J \longrightarrow S` are smooth of
+relative dimensions $`n` and $`m` with $`n = m + \#J` (so $`D_J` is empty where $`\#J` exceeds the
+local relative dimension). An ideal sheaf $`D` is a *relative strict normal crossings divisor*
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeStrictNormalCrossings`) if $`f` is
+smooth and $`D` is the divisor $`\prod D_i` of a global finite relatively transverse family $`C` in
+{name}`AlgebraicGeometry.Scheme.SNCData` on $`X`. Matching
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeStrictNormalCrossings)}`IsStrictNormalCrossings`,
+this requires a single global finite decomposition into components (bounding local branch counts by
+{name}`Fintype.card` of {name}`AlgebraicGeometry.Scheme.SNCData.ι` for $`C`); on non-quasi-compact
+schemes it is strictly stronger than being locally strict normal crossings. The local chart
+characterization for a given finite family remains to be formalized.
 
-Relative transversality is stable under smooth morphisms `Y ⟶ X` (replacing `f` by `Y ⟶ S`),
-under arbitrary base change `S' ⟶ S` without flatness hypotheses, and under étale surjections on
-the source. Any finite set of coordinate hyperplanes in finite-dimensional affine space forms a
-model relatively strict normal crossings divisor over any base scheme `S`. The hyperplanes
-`coordHyperplane` and the isomorphism `coordStratumIso` identifying their intersections with
-smaller affine spaces come from `TauCeti.AlgebraicGeometry.AffineSpace.CoordinateHyperplane`.
+Relative transversality is stable under smooth morphisms $`Y \longrightarrow X` (replacing $`f` by
+$`Y \longrightarrow S`), under arbitrary base change $`S' \longrightarrow S` without flatness
+hypotheses, and under étale surjections on the source. Any finite set of coordinate hyperplanes in
+finite-dimensional affine space forms a model relatively strict normal crossings divisor over any
+base scheme $`S`. The hyperplanes
+{forward_lean (ns := AlgebraicGeometry.AffineSpace)}`coordHyperplane` and the isomorphism
+{forward_lean (ns := AlgebraicGeometry.AffineSpace)}`coordStratumIso` identifying their
+intersections with smaller affine spaces come from
+{module}`TauCeti.AlgebraicGeometry.AffineSpace.CoordinateHyperplane`.
 
-Over a regular scheme `S`, relative strict normal crossings implies the absolute notion
-`AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`. Over a perfect field `k`, the
-two notions coincide on regular schemes locally of finite type over `k`.
+Over a regular scheme $`S`, relative strict normal crossings implies the absolute notion
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings`. Over a perfect field $`k`,
+the two notions coincide on regular schemes locally of finite type over $`k`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.AffineSpace.coordHyperplaneSNCData`: the family of hyperplanes indexed by
-  a finite set of coordinates.
-* `AlgebraicGeometry.AffineSpace.isRelativeStrictNormalCrossings_prod_coordHyperplane`: products of
-  distinct coordinate hyperplanes are relatively strict normal crossings over `S`.
-* `AlgebraicGeometry.Scheme.SNCData.IsRelativeTransverse` and
-  `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeStrictNormalCrossings`: relative
+* {forward}`AlgebraicGeometry.AffineSpace.coordHyperplaneSNCData`: the family of hyperplanes indexed
+  by a finite set of coordinates.
+* {forward}`AlgebraicGeometry.AffineSpace.isRelativeStrictNormalCrossings_prod_coordHyperplane`:
+  products of distinct coordinate hyperplanes are relatively strict normal crossings over $`S`.
+* {forward}`AlgebraicGeometry.Scheme.SNCData.IsRelativeTransverse` and
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeStrictNormalCrossings`: relative
   transversality and relative strict normal crossings divisors over a base scheme.
-* `AlgebraicGeometry.Scheme.SNCData.IsRelativeTransverse.comap`, `.baseChange`, and
-  `.of_etale_surjective`: stability and étale descent of relative transversality.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeStrictNormalCrossings.isStrictNormalCrossings`
-  and `isRelativeStrictNormalCrossings_iff_isStrictNormalCrossings_of_perfectField`.
+* {forward}`AlgebraicGeometry.Scheme.SNCData.IsRelativeTransverse.comap`,
+  {forward}`AlgebraicGeometry.Scheme.SNCData.IsRelativeTransverse.baseChange`, and
+  {forward}`AlgebraicGeometry.Scheme.SNCData.IsRelativeTransverse.of_etale_surjective`: stability
+  and étale descent of relative transversality.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeStrictNormalCrossings.isStrictNormalCrossings`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isRelativeStrictNormalCrossings_iff_isStrictNormalCrossings_of_perfectField)}`isRelativeStrictNormalCrossings_iff_isStrictNormalCrossings_of_perfectField`.
 
 ## References
 
@@ -68,7 +80,7 @@ two notions coincide on regular schemes locally of finite type over `k`.
   for ascent of regularity along smooth maps and
   [Lemma 10.106.3 (00NQ)](https://stacks.math.columbia.edu/tag/00NQ) for the absolute
   regular-parameter model.
-* H. Esnault and E. Viehweg, *Lectures on Vanishing Theorems*, DMV Seminar 20 (1992), §2,
+* H. Esnault and E. Viehweg, _Lectures on Vanishing Theorems_, DMV Seminar 20 (1992), §2,
   for the coordinate model underlying logarithmic forms.
 -/
 
@@ -86,10 +98,12 @@ namespace SNCData
 
 variable {X S : Scheme.{u}} (C : X.SNCData)
 
-/-- A finite family of ideal sheaves `C` on `X` is *relatively transverse over `S`* along
-`f : X ⟶ S` if every nonempty partial intersection `C.stratum J` is smooth over `S` and, near each
-point of `C.stratum J`, `f` and `C.stratum J ⟶ S` are smooth of relative dimensions `n` and `m`
-with `n = m + #J` (so `C.stratum J` is empty where `#J` exceeds the local relative dimension). -/
+/-- A finite family of ideal sheaves {lean}`C` on {lean}`X` is _relatively transverse over
+{lean}`S`_ along $`f : X \longrightarrow S` if every nonempty partial intersection {lean}`C.stratum`
+$`J` is smooth over {lean}`S` and, near each point of {lean}`C.stratum` $`J`, {lean}`f` and the
+morphism from {lean}`C.stratum` $`J` to {lean}`S` are smooth of relative dimensions $`n` and $`m`
+with $`n = m + \#J` (so {lean}`C.stratum` $`J` is empty where $`\#J` exceeds the local relative
+dimension). -/
 def IsRelativeTransverse (f : X ⟶ S) : Prop :=
   ∀ J : Finset C.ι, J.Nonempty → (C.stratum J).IsSmoothOfRelativeCodimension f J.card
 
@@ -115,7 +129,7 @@ theorem smooth_comp (hC : C.IsRelativeTransverse f) (i : C.ι) :
   rw [← C.stratum_singleton i]
   exact hC.smooth_stratum (Finset.singleton_nonempty i)
 
-/-- **A repeated component is empty.** If two distinct indices of a relatively transverse datum
+/-- *A repeated component is empty.* If two distinct indices of a relatively transverse datum
 carry the same ideal sheaf, its support is empty. -/
 theorem support_eq_bot_of_comp_eq (hC : C.IsRelativeTransverse f) {i j : C.ι} (hij : i ≠ j)
     (h : C.comp i = C.comp j) : (C.comp i).support = ⊥ := by
@@ -177,10 +191,11 @@ theorem IsRelativeTransverse.restrict {C : X.SNCData} {f : X ⟶ S}
   rw [hc] at h
   rwa [C.stratum_restrict K J]
 
-/-- When `f` is smooth of fixed relative dimension `n`, relative transversality simplifies to every
-nonempty partial intersection `C.stratum J` being smooth over `S`, with every point of
-`C.stratum J` having an open neighbourhood on which `C.stratum J` is smooth of relative dimension
-`m` satisfying `n = m + #J` (so in particular `C.stratum J` is empty whenever `#J > n`). -/
+/-- When {lean}`f` is smooth of fixed relative dimension {lean}`n`, relative transversality
+simplifies to every nonempty partial intersection {lean}`C.stratum` $`J` being smooth over
+{lean}`S`, with every point of {lean}`C.stratum` $`J` having an open neighbourhood on which
+{lean}`C.stratum` $`J` is smooth of relative dimension $`m` satisfying $`n = m + \#J` (so in
+particular {lean}`C.stratum` $`J` is empty whenever $`\#J > n`). -/
 theorem isRelativeTransverse_iff_of_smoothOfRelativeDimension {C : X.SNCData} {f : X ⟶ S} (n : ℕ)
     [SmoothOfRelativeDimension n f] :
     C.IsRelativeTransverse f ↔
@@ -205,8 +220,9 @@ theorem isRelativeTransverse_iff_of_smoothOfRelativeDimension {C : X.SNCData} {f
     have : SmoothOfRelativeDimension n (U.ι ≫ f) := IsZariskiLocalAtSource.comp ‹_› U.ι
     exact ⟨U, n, m, hyU, inferInstance, hm, hnm⟩
 
-/-- **Relative transversality pulls back along smooth morphisms.** For any smooth `u : Y ⟶ X`,
-the inverse image of a relatively transverse datum is relatively transverse over `S`. -/
+/-- *Relative transversality pulls back along smooth morphisms.* For any smooth
+$`u : Y \longrightarrow X`, the inverse image of a relatively transverse datum is relatively
+transverse over {lean}`S`. -/
 theorem IsRelativeTransverse.comap {Y : Scheme.{u}} {C : X.SNCData} {f : X ⟶ S}
     (hC : C.IsRelativeTransverse f) (u : Y ⟶ X) [Smooth u] :
     (C.comap u).IsRelativeTransverse (u ≫ f) := by
@@ -252,9 +268,9 @@ theorem IsRelativeTransverse.comap {Y : Scheme.{u}} {C : X.SNCData} {f : X ⟶ S
     rw [← hcomp]
     infer_instance
 
-/-- **Relative transversality is stable under arbitrary base change.** For any morphism
-`g : S' ⟶ S`, the pullback of a relatively transverse datum on `X ⟶ S` to `X ×_S S' ⟶ S'` is
-relatively transverse. -/
+/-- *Relative transversality is stable under arbitrary base change.* For any morphism
+$`g : S' \longrightarrow S`, the pullback of a relatively transverse datum on $`X \longrightarrow S`
+to $`X \times_S S' \longrightarrow S'` is relatively transverse. -/
 theorem IsRelativeTransverse.baseChange {S' : Scheme.{u}} {C : X.SNCData} {f : X ⟶ S}
     (hC : C.IsRelativeTransverse f) (g : S' ⟶ S) :
     (C.comap (pullback.fst f g)).IsRelativeTransverse (pullback.snd f g) := by
@@ -298,9 +314,9 @@ theorem IsRelativeTransverse.baseChange {S' : Scheme.{u}} {C : X.SNCData} {f : X
     exact hpb_res.flip.paste_vert (f.isPullback_pullback_fst_preimage U g)
   exact MorphismProperty.of_isPullback hpb_Z hm
 
-/-- **Étale descent of relative transversality.** If `u : Y ⟶ X` is étale and surjective,
-`f : X ⟶ S` is smooth, and `C.comap u` is relatively transverse over `S`, then `C` is relatively
-transverse over `S`. -/
+/-- *Étale descent of relative transversality.* If $`u : Y \longrightarrow X` is étale and
+surjective, $`f : X \longrightarrow S` is smooth, and {lean}`C.comap u` is relatively transverse
+over {lean}`S`, then {lean}`C` is relatively transverse over {lean}`S`. -/
 theorem IsRelativeTransverse.of_etale_surjective {Y : Scheme.{u}} {C : X.SNCData} {f : X ⟶ S}
     (u : Y ⟶ X) [Etale u] [Surjective u] [Smooth f]
     (hC : (C.comap u).IsRelativeTransverse (u ≫ f)) : C.IsRelativeTransverse f := by
@@ -336,19 +352,22 @@ namespace IdealSheafData
 
 variable {X S : Scheme.{u}}
 
-/-- An ideal sheaf `D` on `X` is a *relative strict normal crossings divisor* over `f : X ⟶ S` if
-`f` is smooth and `D` is the product `∏ D_i` of a global finite relatively transverse family
-`C : X.SNCData` over `S`.
+/-- An ideal sheaf {lean}`D` on {lean}`X` is a _relative strict normal crossings divisor_ over
+$`f : X \longrightarrow S` if {lean}`f` is smooth and {lean}`D` is the product $`\prod D_i` of a
+global finite relatively transverse family $`C` in {name}`AlgebraicGeometry.Scheme.SNCData` on $`X`
+over {lean}`S`.
 
-In alignment with `IsStrictNormalCrossings`, this requires a single global finite decomposition
-into components, globally bounding the number of branches by `Fintype.card C.ι`. On
-non-quasi-compact schemes this is strictly stronger than being locally strict normal crossings;
-the local chart characterization for a given finite family remains to be formalized. -/
+In alignment with {name}`IsStrictNormalCrossings`, this requires a single global finite
+decomposition into components, globally bounding the number of branches by {name}`Fintype.card` of
+{name}`AlgebraicGeometry.Scheme.SNCData.ι` for $`C`. On non-quasi-compact schemes this is strictly
+stronger than being locally strict normal crossings; the local chart characterization for a given
+finite family remains to be formalized. -/
 def IsRelativeStrictNormalCrossings (D : X.IdealSheafData) (f : X ⟶ S) : Prop :=
   Smooth f ∧ ∃ C : X.SNCData, D = C.divisor ∧ C.IsRelativeTransverse f
 
-/-- Unfolding characterization of `IsRelativeStrictNormalCrossings`: `f` is smooth and `D` is the
-divisor of a global finite relatively transverse family `C : X.SNCData`. -/
+/-- Unfolding characterization of {name}`IsRelativeStrictNormalCrossings`: {lean}`f` is smooth and
+{lean}`D` is the divisor of a global finite relatively transverse family $`C` in
+{name}`AlgebraicGeometry.Scheme.SNCData` on $`X`. -/
 theorem isRelativeStrictNormalCrossings_iff {D : X.IdealSheafData} (f : X ⟶ S) :
     D.IsRelativeStrictNormalCrossings f ↔
       Smooth f ∧ ∃ C : X.SNCData, D = C.divisor ∧ C.IsRelativeTransverse f :=
@@ -366,13 +385,13 @@ theorem IsRelativeStrictNormalCrossings.eq_top_of_etale {D : X.IdealSheafData} {
   rw [SNCData.divisor_def]
   exact Finset.prod_eq_one fun i _ ↦ hC.comp_eq_top_of_etale i
 
-/-- **The empty divisor is relatively strict normal crossings** along any smooth morphism. -/
+/-- *The empty divisor is relatively strict normal crossings* along any smooth morphism. -/
 theorem isRelativeStrictNormalCrossings_top (f : X ⟶ S) [Smooth f] :
     (⊤ : X.IdealSheafData).IsRelativeStrictNormalCrossings f :=
   ⟨‹_›, ⟨PEmpty, PEmpty.elim⟩, by simp [SNCData.divisor_def],
     fun J hJ ↦ (hJ.ne_empty (Subsingleton.elim _ _)).elim⟩
 
-/-- **A smooth divisor of relative codimension one is relatively strict normal crossings.** -/
+/-- *A smooth divisor of relative codimension one is relatively strict normal crossings.* -/
 theorem isRelativeStrictNormalCrossings_of_smooth {D : X.IdealSheafData} (f : X ⟶ S) [Smooth f]
     (hD : D.IsSmoothOfRelativeCodimension f 1) : D.IsRelativeStrictNormalCrossings f := by
   let C : X.SNCData := ⟨PUnit, fun _ ↦ D⟩
@@ -382,7 +401,7 @@ theorem isRelativeStrictNormalCrossings_of_smooth {D : X.IdealSheafData} (f : X 
   rw [C.stratum_singleton, Finset.card_singleton]
   exact hD
 
-/-- **Relative strict normal crossings divisors pull back along smooth morphisms.** -/
+/-- *Relative strict normal crossings divisors pull back along smooth morphisms.* -/
 theorem IsRelativeStrictNormalCrossings.comap {Y : Scheme.{u}} {D : X.IdealSheafData} {f : X ⟶ S}
     (hD : D.IsRelativeStrictNormalCrossings f) (u : Y ⟶ X) [Smooth u] :
     (D.comap u).IsRelativeStrictNormalCrossings (u ≫ f) := by
@@ -390,7 +409,7 @@ theorem IsRelativeStrictNormalCrossings.comap {Y : Scheme.{u}} {D : X.IdealSheaf
   obtain ⟨-, C, rfl, hC⟩ := hD
   exact ⟨inferInstance, C.comap u, (C.divisor_comap u).symm, hC.comap u⟩
 
-/-- **Relative strict normal crossings divisors are stable under arbitrary base change.** -/
+/-- *Relative strict normal crossings divisors are stable under arbitrary base change.* -/
 theorem IsRelativeStrictNormalCrossings.baseChange {S' : Scheme.{u}} {D : X.IdealSheafData}
     {f : X ⟶ S} (hD : D.IsRelativeStrictNormalCrossings f) (g : S' ⟶ S) :
     (D.comap (pullback.fst f g)).IsRelativeStrictNormalCrossings (pullback.snd f g) := by
@@ -406,8 +425,8 @@ end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.AffineSpace
 
-/-- The family of coordinate hyperplanes indexed by a finite set of coordinates `K`.
-Its index type reduces to the subtype of coordinates in `K`. -/
+/-- The family of coordinate hyperplanes indexed by a finite set of coordinates {lean}`K`.
+Its index type reduces to the subtype of coordinates in {lean}`K`. -/
 noncomputable abbrev coordHyperplaneSNCData (S : Scheme.{u}) {σ : Type u} (K : Finset σ) :
     (𝔸(σ; S)).SNCData where
   ι := K
@@ -473,7 +492,7 @@ namespace SNCData
 
 variable {X S : Scheme.{u}}
 
-/-- **Relative transversality implies absolute transversality** when the base scheme `S` is
+/-- *Relative transversality implies absolute transversality* when the base scheme {lean}`S` is
 regular. -/
 theorem IsRelativeTransverse.isTransverse {C : X.SNCData} {f : X ⟶ S}
     [TauCeti.AlgebraicGeometry.IsRegular S] (hC : C.IsRelativeTransverse f) :
@@ -518,7 +537,7 @@ theorem IsRelativeStrictNormalCrossings.isRegular {D : X.IdealSheafData} {f : X 
   have := hD.smooth
   IsRegular.of_smooth f
 
-/-- **Relative strict normal crossings implies absolute strict normal crossings** when the base
+/-- *Relative strict normal crossings implies absolute strict normal crossings* when the base
 scheme is regular. -/
 theorem IsRelativeStrictNormalCrossings.isStrictNormalCrossings {D : X.IdealSheafData}
     {f : X ⟶ S} [TauCeti.AlgebraicGeometry.IsRegular S]
@@ -553,7 +572,7 @@ theorem SNCData.isRelativeTransverse_iff_isTransverse_of_perfectField [PerfectFi
         (C.stratum J).subschemeι.relativeDimension_eq_add_of_ringKrullDim_stalk_eq_add f y
           (n := n) (m := m) hyU₁ hyV₁ (((SNCData.isTransverse_iff C).mp hC J hJ).right y)
 
-/-- **Over a perfect field, relative and absolute strict normal crossings coincide** on regular
+/-- *Over a perfect field, relative and absolute strict normal crossings coincide* on regular
 schemes locally of finite type. -/
 theorem IdealSheafData.isRelativeStrictNormalCrossings_iff_isStrictNormalCrossings_of_perfectField
     [PerfectField k] (D : X.IdealSheafData)

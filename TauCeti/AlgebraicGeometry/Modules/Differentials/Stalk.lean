@@ -11,15 +11,17 @@ public import TauCeti.AlgebraicGeometry.Modules.Stalk
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Stalk
 import all TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
 
+set_option doc.verso true
+
 /-!
 # Stalks of relative differentials
 
-For a scheme `X` over a commutative ring `R`, the stalk of the sheaf of relative differentials
-at `x` is canonically the module of Kähler differentials of the local ring `𝒪_{X,x}` over `R`.
-The comparison sends the germ of `d a` to the differential of the germ of `a`, and its inverse
-has the corresponding computation rule. No finiteness, smoothness, or integrality assumption is
-needed. This comparison connects local-ring regularity criteria for rational differentials
-with the sheaf of differentials used to represent the canonical line bundle.
+For a scheme $`X` over a commutative ring $`R`, the stalk of the sheaf of relative differentials at
+$`x` is canonically the module of Kähler differentials of the local ring $`\mathcal{O}_{X,x}` over
+$`R`. The comparison sends the germ of $`d a` to the differential of the germ of $`a`, and its
+inverse has the corresponding computation rule. No finiteness, smoothness, or integrality assumption
+is needed. This comparison connects local-ring regularity criteria for rational differentials with
+the sheaf of differentials used to represent the canonical line bundle.
 
 ## References
 
@@ -281,7 +283,7 @@ private lemma stalkInv_stalkMap : (stalkInv R X x).comp (stalkMap R X x) = Linea
         (congrArg (fun k ↦ k m) h))
 
 /-- The stalk of relative differentials is canonically the Kähler differential module of the
-local ring over the base ring. The base algebra is the canonical `Scheme.stalkBaseAlgebra`. -/
+local ring over the base ring. The base algebra is the canonical {name}`Scheme.stalkBaseAlgebra`. -/
 def _root_.AlgebraicGeometry.Scheme.relativeDifferentialsStalkEquiv :
     (X.relativeDifferentials R).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
       Ω[X.presheaf.stalk x⁄R] :=

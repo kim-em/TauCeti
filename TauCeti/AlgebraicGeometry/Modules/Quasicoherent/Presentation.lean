@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Global presentations of quasicoherent sheaves on affine schemes
 
@@ -15,11 +17,11 @@ A quasicoherent module on an affine scheme admits a global presentation by free 
 with arbitrary sets of generators and relations. This permits colimit arguments with
 quasicoherent modules on an affine scheme, even when no finite generation is assumed.
 Finite presentations on an open subscheme also transport to its slice site via Mathlib's
-`Scheme.Modules.overEquiv`.
+{name (full := AlgebraicGeometry.Scheme.Modules.overEquiv)}`Scheme.Modules.overEquiv`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.1.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.1.
 -/
 
 public section

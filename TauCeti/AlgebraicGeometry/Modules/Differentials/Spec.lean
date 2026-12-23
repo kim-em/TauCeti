@@ -8,59 +8,77 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 public import TauCeti.RingTheory.Derivation.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative differentials of an affine scheme
 
-Let `A` be an algebra over a commutative ring `R`. The sheaf of relative differentials of
-`Spec A` over `R` is the quasi-coherent sheaf associated with the module of Kähler differentials:
-`Ω_{Spec A/R} ≅ Ω[A⁄R]~`, with `d a ↦ D a` on the sections coming from `A`. In particular
-`Ω_{Spec A/R}` is quasi-coherent, and its global sections are the Kähler differentials `Ω[A⁄R]`.
-This is the local computation behind the identification of `Ω_{X/k}` with a line bundle on a
-smooth curve `X` over a field `k`.
+Let $`A` be an algebra over a commutative ring $`R`. The sheaf of relative differentials of
+$`\operatorname{Spec} A` over $`R` is the quasi-coherent sheaf associated with the module of Kähler
+differentials: $`\Omega_{\operatorname{Spec} A/R} \cong \widetilde{\Omega[A/R]}`, with
+$`d a \mapsto D a` on the sections coming from $`A`. In particular
+$`\Omega_{\operatorname{Spec} A/R}` is quasi-coherent, and its global sections are the Kähler
+differentials $`\Omega[A/R]`. This is the local computation behind the identification of
+$`\Omega_{X/k}` with a line bundle on a smooth curve $`X` over a field $`k`.
 
-Both sheaves carry an `R`-derivation of `𝒪_{Spec A}`, and the isomorphism compares them.
+Both sheaves carry an $`R`-derivation of $`\mathcal{O}_{\operatorname{Spec} A}`, and the isomorphism
+compares them.
 
-* The sheaf `Ω[A⁄R]~` receives a derivation `𝒪_{Spec A} → Ω[A⁄R]~` extending `D : A → Ω[A⁄R]`.
-  On a basic open `D(f)` the ring of sections is the localization `A_f`, and `D` extends uniquely
-  to `A_f` by the quotient rule (`Derivation.extendOfIsLocalization`). By uniqueness these
-  extensions are compatible with restriction, so they glue along the basis of basic opens. The
-  universal property of `Ω_{Spec A/R}` turns this derivation into a morphism
-  `Ω_{Spec A/R} ⟶ Ω[A⁄R]~`.
-* Conversely, the global component of the universal derivation is an `R`-derivation
-  `A → Γ(Spec A, Ω_{Spec A/R})`. It corresponds to an `A`-linear map
-  `Ω[A⁄R] → Γ(Spec A, Ω_{Spec A/R})`, hence by the adjunction between `M ↦ M~` and global
-  sections to a morphism `Ω[A⁄R]~ ⟶ Ω_{Spec A/R}`.
+* The sheaf $`\widetilde{\Omega[A/R]}` receives a derivation
+  $`\mathcal{O}_{\operatorname{Spec} A} \to \widetilde{\Omega[A/R]}` extending
+  $`D : A \to \Omega[A/R]`. On a basic open $`D(f)` the ring of sections is the localization $`A_f`,
+  and $`D` extends uniquely to $`A_f` by the quotient rule
+  ({name}`Derivation.extendOfIsLocalization`). By uniqueness these extensions are compatible with
+  restriction, so they glue along the basis of basic opens. The universal property of
+  $`\Omega_{\operatorname{Spec} A/R}` turns this derivation into a morphism
+  $`\Omega_{\operatorname{Spec} A/R} \longrightarrow \widetilde{\Omega[A/R]}`.
+* Conversely, the global component of the universal derivation is an $`R`-derivation
+  $`A \to \Gamma(\operatorname{Spec} A, \Omega_{\operatorname{Spec} A/R})`. It corresponds to an
+  $`A`-linear map
+  $`\Omega[A/R] \to \Gamma(\operatorname{Spec} A, \Omega_{\operatorname{Spec} A/R})`, hence by the
+  adjunction between $`M \mapsto \widetilde{M}` and global sections to a morphism
+  $`\widetilde{\Omega[A/R]} \longrightarrow \Omega_{\operatorname{Spec} A/R}`.
 
-The two composites are identities because an `R`-derivation of `𝒪_{Spec A}` is determined by its
-values on the global sections coming from `A` (`Scheme.Modules.Derivation.Spec_ext`): on a basic
-open `D(f)` every section is a fraction `a / fⁿ`, whose derivative is forced by the Leibniz rule.
+The two composites are identities because an $`R`-derivation of
+$`\mathcal{O}_{\operatorname{Spec} A}` is determined by its values on the global sections coming
+from $`A`
+({forward (full := TauCeti.AlgebraicGeometry.Scheme.Modules.Derivation.Spec_ext)}`Scheme.Modules.Derivation.Spec_ext`):
+on a basic open $`D(f)` every section is a fraction $`a / f^n`, whose derivative is forced by the
+Leibniz rule.
 
-Through the isomorphism, an `A`-linear map `g : Ω[A⁄R] → M` to an `A`-module `M` induces a
-morphism of sheaves `Ω_{Spec A/R} ⟶ M~`, which is an epimorphism if `g` is surjective. Since
-`M ↦ M~` is fully faithful, a morphism `M~ ⟶ N~` carrying the morphism induced by `g` to the one
-induced by `h` comes from an `A`-linear map, so the kernel of `g` lies in the kernel of `h`.
+Through the isomorphism, an $`A`-linear map $`g : \Omega[A/R] \to M` to an $`A`-module $`M` induces
+a morphism of sheaves $`\Omega_{\operatorname{Spec} A/R} \longrightarrow \widetilde{M}`, which is an
+epimorphism if $`g` is surjective. Since $`M \mapsto \widetilde{M}` is fully faithful, a morphism
+$`\widetilde{M} \longrightarrow \widetilde{N}` carrying the morphism induced by $`g` to the one
+induced by $`h` comes from an $`A`-linear map, so the kernel of $`g` lies in the kernel of $`h`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativeDifferentialsSpecIso R A`: the isomorphism
-  `Ω_{Spec A/R} ≅ Ω[A⁄R]~`, characterized by `relativeDifferentialsSpecIso_hom_app_d` and
-  `relativeDifferentialsSpecIso_inv_app_toOpen`;
-* `TauCeti.AlgebraicGeometry.differentialsSpecToTilde`: the morphism `Ω_{Spec A/R} ⟶ M~`
-  induced by an `A`-linear map `Ω[A⁄R] → M`, characterized by `differentialsSpecToTilde_app_d`;
-* `TauCeti.AlgebraicGeometry.epi_differentialsSpecToTilde`: it is an epimorphism if the linear
-  map is surjective;
-* `TauCeti.AlgebraicGeometry.ker_le_ker_of_differentialsSpecToTilde_comp_eq`: if the morphism
-  induced by `g` factors the one induced by `h`, then `ker g ≤ ker h`;
-* `TauCeti.AlgebraicGeometry.isQuasicoherent_relativeDifferentials_Spec`: `Ω_{Spec A/R}` is
-  quasi-coherent;
-* `TauCeti.AlgebraicGeometry.Scheme.Modules.Derivation.Spec_ext`: an `R`-derivation of
-  `𝒪_{Spec A}` is determined by its values on the global sections coming from `A`.
+* {forward}`TauCeti.AlgebraicGeometry.relativeDifferentialsSpecIso` applied to $`R` and $`A`: the
+  isomorphism $`\Omega_{\operatorname{Spec} A/R} \cong \widetilde{\Omega[A/R]}`, characterized by
+  {forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsSpecIso_hom_app_d)}`relativeDifferentialsSpecIso_hom_app_d`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsSpecIso_inv_app_toOpen)}`relativeDifferentialsSpecIso_inv_app_toOpen`;
+* {forward}`TauCeti.AlgebraicGeometry.differentialsSpecToTilde`: the morphism
+  $`\Omega_{\operatorname{Spec} A/R} \longrightarrow \widetilde{M}` induced by an $`A`-linear map
+  $`\Omega[A/R] \to M`, characterized by
+  {forward (full := TauCeti.AlgebraicGeometry.differentialsSpecToTilde_app_d)}`differentialsSpecToTilde_app_d`;
+* {forward}`TauCeti.AlgebraicGeometry.epi_differentialsSpecToTilde`: it is an epimorphism if the
+  linear map is surjective;
+* {forward}`TauCeti.AlgebraicGeometry.ker_le_ker_of_differentialsSpecToTilde_comp_eq`: if the
+  morphism induced by $`g` factors the one induced by $`h`, then $`\ker g \le \ker h`;
+* {forward}`TauCeti.AlgebraicGeometry.isQuasicoherent_relativeDifferentials_Spec`:
+  $`\Omega_{\operatorname{Spec} A/R}` is quasi-coherent;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.Modules.Derivation.Spec_ext`: an $`R`-derivation of
+  $`\mathcal{O}_{\operatorname{Spec} A}` is determined by its values on the global sections coming
+  from $`A`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Section II.8.
-* The Stacks Project, *Morphisms of Schemes*, Section *Sheaf of differential forms*.
+* R. Hartshorne, _Algebraic Geometry_, Section II.8.
+* The Stacks Project, _Morphisms of Schemes_, Section _Sheaf of differential forms_.
 -/
 
 public section
@@ -80,12 +98,12 @@ noncomputable section
 variable (R : Type u) [CommRing R] (A : CommRingCat.{u}) [Algebra R A]
 
 
-/-- The basic open `D(f)`, as an open of the scheme `Spec A`. -/
+/-- The basic open $`D(f)`, as an open of the scheme {lean}`Spec A`. -/
 private abbrev basicOpen (f : A) : (Spec A).Opens := PrimeSpectrum.basicOpen f
 
 variable {R A} in
-/-- An `R`-derivation of `𝒪_{Spec A}` is determined by its values on the global sections coming
-from `A`. -/
+/-- An {lean}`R`-derivation of $`\mathcal{O}_{\operatorname{Spec} A}` is determined by its values on
+the global sections coming from {lean}`A`. -/
 theorem Scheme.Modules.Derivation.Spec_ext {M : (Spec A).Modules}
     {d₁ d₂ : M.Derivation R}
     (h : ∀ a : A, d₁.d (X := op ⊤) (algebraMap A Γ(Spec A, ⊤) a) =
@@ -104,15 +122,16 @@ theorem Scheme.Modules.Derivation.Spec_ext {M : (Spec A).Modules}
   erw [d₁.d_map (homOfLE le_top).op (algebraMap A Γ(Spec A, ⊤) a),
     d₂.d_map (homOfLE le_top).op (algebraMap A Γ(Spec A, ⊤) a), h]
 
-/-! ### The derivation of `𝒪_{Spec A}` into `Ω[A⁄R]~` -/
+/-! ### The derivation of $`\mathcal{O}_{\operatorname{Spec} A}` into $`\widetilde{\Omega[A/R]}` -/
 
-/-- The structure map `Ω[A⁄R] → Γ(Ω[A⁄R]~, U)`, with codomain the sections of a sheaf of
-modules on `Spec A`. -/
+/-- The structure map $`\Omega[A/R] \to \Gamma(\widetilde{\Omega[A/R]}, U)`, with codomain the
+sections of a sheaf of modules on {lean}`Spec A`. -/
 private def toOpenₗ (U : (Spec A).Opens) : Ω[A⁄R] →ₗ[A] Γ(tilde (.of A Ω[A⁄R]), U) :=
   (tilde.toOpen (ModuleCat.of A Ω[A⁄R]) U).hom
 
-/-- On an open `U` whose ring of sections is a localization of `A`, the derivation
-`Γ(Spec A, U) → Γ(Ω[A⁄R]~, U)` extending `D : A → Ω[A⁄R]`. -/
+/-- On an open {lean}`U` whose ring of sections is a localization of {lean}`A`, the derivation
+$`\Gamma(\operatorname{Spec} A, U) \to \Gamma(\widetilde{\Omega[A/R]}, U)` extending
+$`D : A \to \Omega[A/R]`. -/
 private def localDerivation (U : (Spec A).Opens) (S : Submonoid A)
     [IsLocalization S Γ(Spec A, U)] : Derivation ℤ Γ(Spec A, U) Γ(tilde (.of A Ω[A⁄R]), U) :=
   Derivation.extendOfIsLocalization S
@@ -162,7 +181,7 @@ private def basicOpenNatTrans :
     exact (localDerivation_naturality R A i.unop.hom t).symm
 
 /-- The derivations on basic opens, glued to a morphism of presheaves of abelian groups
-`𝒪_{Spec A} ⟶ Ω[A⁄R]~`. -/
+$`\mathcal{O}_{\operatorname{Spec} A} \longrightarrow \widetilde{\Omega[A/R]}`. -/
 private def gluedHom :
     (Spec A).presheaf ⋙ forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat ⟶
       (tilde (.of A Ω[A⁄R])).presheaf :=
@@ -199,7 +218,8 @@ private lemma gluedHom_baseRing (U : (Spec A).Opensᵒᵖ) (r : R) :
   -- The two zeros are those of definitionally equal types of sections.
   rfl
 
-/-- The `R`-derivation `𝒪_{Spec A} → Ω[A⁄R]~` extending `D : A → Ω[A⁄R]`. -/
+/-- The {lean}`R`-derivation $`\mathcal{O}_{\operatorname{Spec} A} \to \widetilde{\Omega[A/R]}`
+extending $`D : A \to \Omega[A/R]`. -/
 private def tildeDerivation : (tilde (.of A Ω[A⁄R])).Derivation R :=
   PresheafOfModulesOfCommRing.Derivation'.mk
     (fun U ↦ ModuleCat.Derivation.mk (fun s ↦ (gluedHom R A).app U s) (fun _ _ ↦ map_add _ _ _)
@@ -220,9 +240,10 @@ private lemma tildeDerivation_d_algebraMap (U : (Spec A).Opens) (a : A) :
 
 /-! ### The comparison isomorphism -/
 
-/-- The morphism `Ω[A⁄R]~ ⟶ Ω_{Spec A/R}` adjoint to the `A`-linear map
-`Ω[A⁄R] → Γ(Spec A, Ω_{Spec A/R})` classifying the global component of the universal
-derivation. -/
+/-- The morphism $`\widetilde{\Omega[A/R]} \longrightarrow \Omega_{\operatorname{Spec} A/R}` adjoint
+to the {lean}`A`-linear map
+$`\Omega[A/R] \to \Gamma(\operatorname{Spec} A, \Omega_{\operatorname{Spec} A/R})` classifying the
+global component of the universal derivation. -/
 private def fromTilde : tilde (.of A Ω[A⁄R]) ⟶ (Spec A).relativeDifferentials R :=
   ((tilde.adjunction (R := A)).homEquiv _ _).symm
     (ModuleCat.ofHom (Y := moduleSpecΓFunctor.obj ((Spec A).relativeDifferentials R))
@@ -237,8 +258,9 @@ private lemma fromTilde_toOpen (ω : Ω[A⁄R]) :
   rw [Adjunction.homEquiv_unit] at this
   exact this
 
-/-- The morphism `Ω_{Spec A/R} ⟶ Ω[A⁄R]~` classifying the derivation `𝒪_{Spec A} → Ω[A⁄R]~`
-extending `D`. -/
+/-- The morphism $`\Omega_{\operatorname{Spec} A/R} \longrightarrow \widetilde{\Omega[A/R]}`
+classifying the derivation $`\mathcal{O}_{\operatorname{Spec} A} \to \widetilde{\Omega[A/R]}`
+extending $`D`. -/
 private def toTilde : (Spec A).relativeDifferentials R ⟶ tilde (.of A Ω[A⁄R]) :=
   ((Spec A).relativeDifferentialsHomEquiv R _).symm (tildeDerivation R A)
 
@@ -268,9 +290,9 @@ private lemma toTilde_liftKaehlerDifferential (ω : Ω[A⁄R]) :
     rw [map_smul, map_smul, ← hx]
     exact Scheme.Modules.Hom.app_smul (toTilde R A) (algebraMap A Γ(Spec A, ⊤) c) _
 
-/-- The **sheaf of relative differentials of an affine scheme**: for an `R`-algebra `A`,
-`Ω_{Spec A/R}` is the quasi-coherent sheaf `Ω[A⁄R]~` associated with the Kähler differentials,
-with `d a ↦ D a` for `a ∈ A`. -/
+/-- The *sheaf of relative differentials of an affine scheme*: for an {lean}`R`-algebra {lean}`A`,
+$`\Omega_{\operatorname{Spec} A/R}` is the quasi-coherent sheaf $`\widetilde{\Omega[A/R]}`
+associated with the Kähler differentials, with $`d a \mapsto D a` for $`a \in A`. -/
 def relativeDifferentialsSpecIso :
     (Spec A).relativeDifferentials R ≅ tilde (.of A Ω[A⁄R]) where
   hom := toTilde R A
@@ -288,9 +310,10 @@ def relativeDifferentialsSpecIso :
   inv_hom_id := tilde_hom_ext fun ω ↦
     (congrArg _ (fromTilde_toOpen R A ω)).trans (toTilde_liftKaehlerDifferential R A ω)
 
-/-- The isomorphism `Ω_{Spec A/R} ≅ Ω[A⁄R]~` sends the differential `d a` of `a ∈ A` to the
-section `D a` of `Ω[A⁄R]~`. Not a simp lemma: simp first rewrites the restriction out of the
-differential with `PresheafOfModulesOfCommRing.Derivation.d_map`. -/
+/-- The isomorphism $`\Omega_{\operatorname{Spec} A/R} \cong \widetilde{\Omega[A/R]}` sends the
+differential $`d a` of $`a \in A` to the section $`D a` of $`\widetilde{\Omega[A/R]}`. Not a simp
+lemma: simp first rewrites the restriction out of the differential with
+{name}`PresheafOfModulesOfCommRing.Derivation.d_map`. -/
 lemma relativeDifferentialsSpecIso_hom_app_d (U : (Spec A).Opens) (a : A) :
     (relativeDifferentialsSpecIso R A).hom.val.app (op U)
         (((Spec A).universalDerivation R).d
@@ -301,8 +324,8 @@ lemma relativeDifferentialsSpecIso_hom_app_d (U : (Spec A).Opens) (a : A) :
     Function.comp_apply] using
     (toTilde_universalDerivation R A _ _).trans (tildeDerivation_d_algebraMap R A U a)
 
-/-- The inverse of `Ω_{Spec A/R} ≅ Ω[A⁄R]~` sends the section `D a` of `Ω[A⁄R]~` to the
-differential `d a`. -/
+/-- The inverse of $`\Omega_{\operatorname{Spec} A/R} \cong \widetilde{\Omega[A/R]}` sends the
+section $`D a` of $`\widetilde{\Omega[A/R]}` to the differential $`d a`. -/
 lemma relativeDifferentialsSpecIso_inv_app_toOpen (U : (Spec A).Opens) (a : A) :
     dsimp% only [sheafCompose_obj_obj, Functor.comp_obj, CommRingCat.forgetToRingCat_obj]
     ((relativeDifferentialsSpecIso R A).inv.val.app (op U)
@@ -317,24 +340,26 @@ instance isQuasicoherent_relativeDifferentials_Spec :
   (SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf).prop_of_iso
     (relativeDifferentialsSpecIso R A).symm (inferInstanceAs (tilde (.of A Ω[A⁄R])).IsQuasicoherent)
 
-/-! ### Morphisms to `M~` induced by linear maps from `Ω[A⁄R]` -/
+/-! ### Morphisms to $`\widetilde{M}` induced by linear maps from $`\Omega[A/R]` -/
 
 variable {M N : Type u} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
 
-/-- The morphism `Ω_{Spec A/R} ⟶ M~` induced by an `A`-linear map `g : Ω[A⁄R] → M` through
-`Ω_{Spec A/R} ≅ Ω[A⁄R]~`. -/
+/-- The morphism $`\Omega_{\operatorname{Spec} A/R} \longrightarrow \widetilde{M}` induced by an
+{lean}`A`-linear map {lean}`g : Ω[A⁄R] → M` through
+$`\Omega_{\operatorname{Spec} A/R} \cong \widetilde{\Omega[A/R]}`. -/
 def differentialsSpecToTilde (g : Ω[A⁄R] →ₗ[A] M) :
     (Spec A).relativeDifferentials R ⟶ tilde (.of A M) :=
   (relativeDifferentialsSpecIso R A).hom ≫ (tilde.functor A).map (ModuleCat.ofHom g)
 
-/-- `differentialsSpecToTilde R A g` is `Ω_{Spec A/R} ≅ Ω[A⁄R]~` followed by `g~`. -/
+/-- {lean}`differentialsSpecToTilde R A g` is
+$`\Omega_{\operatorname{Spec} A/R} \cong \widetilde{\Omega[A/R]}` followed by $`\widetilde{g}`. -/
 lemma differentialsSpecToTilde_def (g : Ω[A⁄R] →ₗ[A] M) :
     differentialsSpecToTilde R A g =
       (relativeDifferentialsSpecIso R A).hom ≫ (tilde.functor A).map (ModuleCat.ofHom g) :=
   (rfl)
 
-/-- The morphism induced by `g` sends the differential `d a` of `a ∈ A` to the section `g (D a)`
-of `M~`. -/
+/-- The morphism induced by {lean}`g` sends the differential $`d a` of $`a \in A` to the section
+$`g(D a)` of $`\widetilde{M}`. -/
 lemma differentialsSpecToTilde_app_d (g : Ω[A⁄R] →ₗ[A] M)
     (U : (Spec A).Opens) (a : A) :
     (differentialsSpecToTilde R A g).val.app (.op U)
@@ -348,7 +373,9 @@ lemma differentialsSpecToTilde_app_d (g : Ω[A⁄R] →ₗ[A] M)
     ((relativeDifferentialsSpecIso R A).hom.val.app (.op U) _) = _
   rw [relativeDifferentialsSpecIso_hom_app_d, tilde_map_val_app_toOpen, ModuleCat.ofHom_apply]
 
-/-- The morphism induced by `ψ ∘ g` is the morphism induced by `g` followed by `ψ~`. -/
+/-- The morphism induced by $`\psi \circ g` is the morphism induced by {lean}`g` followed by
+$`\widetilde{\psi}`.
+-/
 @[reassoc]
 lemma differentialsSpecToTilde_comp (g : Ω[A⁄R] →ₗ[A] M) (ψ : M →ₗ[A] N) :
     differentialsSpecToTilde R A (ψ ∘ₗ g) =
@@ -356,16 +383,18 @@ lemma differentialsSpecToTilde_comp (g : Ω[A⁄R] →ₗ[A] M) (ψ : M →ₗ[A
   rw [differentialsSpecToTilde_def, ModuleCat.ofHom_comp, Functor.map_comp]
   exact (Category.assoc _ _ _).symm
 
-/-- If `g` is surjective, the morphism `Ω_{Spec A/R} ⟶ M~` it induces is an epimorphism, since
-`M ↦ M~` is a left adjoint. -/
+/-- If {lean}`g` is surjective, the morphism
+$`\Omega_{\operatorname{Spec} A/R} \longrightarrow \widetilde{M}` it induces is an epimorphism,
+since $`M \mapsto \widetilde{M}` is a left adjoint. -/
 theorem epi_differentialsSpecToTilde {g : Ω[A⁄R] →ₗ[A] M}
     (hg : Function.Surjective g) : Epi (differentialsSpecToTilde R A g) :=
   have : Epi (ModuleCat.ofHom g) := (ModuleCat.epi_iff_surjective _).mpr hg
   epi_comp' inferInstance (Functor.map_epi _ _)
 
-/-- If the morphism induced by `g` followed by a morphism `φ : M~ ⟶ N~` is the morphism induced
-by `h`, then the kernel of `g` lies in the kernel of `h`: as `M ↦ M~` is fully faithful, `φ` comes
-from an `A`-linear map `ψ` with `ψ ∘ g = h`. -/
+/-- If the morphism induced by {lean}`g` followed by a morphism
+$`\varphi : \widetilde{M} \longrightarrow \widetilde{N}` is the morphism induced by {lean}`h`, then
+the kernel of {lean}`g` lies in the kernel of {lean}`h`: as $`M \mapsto \widetilde{M}` is fully
+faithful, {lean}`φ` comes from an {lean}`A`-linear map $`\psi` with $`\psi \circ g = h`. -/
 theorem ker_le_ker_of_differentialsSpecToTilde_comp_eq
     (g : Ω[A⁄R] →ₗ[A] M) (h : Ω[A⁄R] →ₗ[A] N) (φ : tilde (.of A M) ⟶ tilde (.of A N))
     (hφ : differentialsSpecToTilde R A g ≫ φ = differentialsSpecToTilde R A h) :

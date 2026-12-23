@@ -9,10 +9,12 @@ public import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Pullback
 public import TauCeti.AlgebraicGeometry.Modules.Pushforward.BaseChange
 import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Cokernel
 
+set_option doc.verso true
+
 /-!
 # Base change of the degeneracy loci of evaluation
 
-The Fitting ideals of the cokernel of the evaluation map `f^* f_* M ⟶ M` commute
+The Fitting ideals of the cokernel of the evaluation map $`f^* f_* M \to M` commute
 with base change whenever the direct-image comparison is invertible. In particular the
 closed subscheme where evaluation fails to generate is obtained by base change.
 -/

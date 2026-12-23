@@ -12,38 +12,49 @@ public import TauCeti.AlgebraicGeometry.Scheme.Opens
 import Mathlib.Algebra.Category.Grp.Limits
 import TauCeti.Order.CompleteBooleanAlgebra
 import TauCeti.Topology.Sheaves.Presheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of derivations into the ideal of a first-order thickening
 
-Let `f : X ⟶ S` be a morphism of schemes, `i : T ⟶ T'` a morphism and `a : T ⟶ X`. Over an open
-`U` of `T'`, a *local derivation* is a compatible family of maps `Γ(X, V) → Γ(T', U')`, for opens
-`V` of `X` and opens `U' ≤ U` of `T'` with `i⁻¹(U') ≤ a⁻¹(V)`, satisfying the axioms of
-`TauCeti.AlgebraicGeometry.IsLiftDerivation` (`TauCeti.AlgebraicGeometry.LocalLiftDerivation`).
-Restricting the opens `U'` makes the local derivations a presheaf of abelian groups on `T'`
-(`TauCeti.AlgebraicGeometry.liftDerivationPresheaf i a f`), and since the structure sheaves of
-`T'` and `T` are sheaves, it is a sheaf (`TauCeti.AlgebraicGeometry.isSheaf_liftDerivationPresheaf`,
-`TauCeti.AlgebraicGeometry.liftDerivationSheaf`). When `i` is a first-order thickening with ideal
-sheaf `I`, this is mathematically the sheaf `U ↦ Der_{f⁻¹𝒪_S}(a⁻¹𝒪_X, I)(U)`, which corresponds to
-`Hom_{𝒪_T}(a^* Ω_{X/S}, I)`; that identification is not formalized here.
+Let $`f : X \longrightarrow S` be a morphism of schemes, $`i : T \longrightarrow T'` a morphism and
+$`a : T \longrightarrow X`. Over an open $`U` of $`T'`, a _local derivation_ is a compatible family
+of maps $`\Gamma(X, V) \to \Gamma(T', U')`, for opens $`V` of $`X` and opens $`U' \le U` of $`T'`
+with $`i^{-1}(U') \le a^{-1}(V)`, satisfying the axioms of
+{name}`TauCeti.AlgebraicGeometry.IsLiftDerivation`
+({forward}`TauCeti.AlgebraicGeometry.LocalLiftDerivation`). Restricting the opens $`U'` makes the
+local derivations a presheaf of abelian groups on $`T'`
+({forward_lean}`TauCeti.AlgebraicGeometry.liftDerivationPresheaf i a f`), and since the structure
+sheaves of $`T'` and $`T` are sheaves, it is a sheaf
+({forward}`TauCeti.AlgebraicGeometry.isSheaf_liftDerivationPresheaf`,
+{forward}`TauCeti.AlgebraicGeometry.liftDerivationSheaf`). When $`i` is a first-order thickening
+with ideal sheaf $`I`, this is mathematically the sheaf
+$`U \mapsto \operatorname{Der}_{f^{-1}\mathcal{O}_S}(a^{-1}\mathcal{O}_X, I)(U)`, which corresponds
+to $`\operatorname{Hom}_{\mathcal{O}_T}(a^* \Omega_{X/S}, I)`; that identification is not formalized
+here.
 
-Over `U`, the local derivations are the derivations `TauCeti.AlgebraicGeometry.LiftDerivation` of
-the restricted data `i ∣_ U` and `(i ⁻¹ᵁ U).ι ≫ a`, which act on the lifts over `U`
-(`TauCeti.AlgebraicGeometry.LocalLiftDerivation.toLiftDerivation`, an additive equivalence). The
-two descriptions differ only in how the opens of `U` are indexed: by opens of `T'` contained in
-`U`, or by opens of the scheme `U`.
+Over $`U`, the local derivations are the derivations
+{name}`TauCeti.AlgebraicGeometry.LiftDerivation` of the restricted data {forward_lean}`i ∣_ U` and
+the inclusion of $`i^{-1}(U)` into $`T` followed by $`a`, which act on the lifts over $`U`
+({forward}`TauCeti.AlgebraicGeometry.LocalLiftDerivation.toLiftDerivation`, an additive
+equivalence). The two descriptions differ only in how the opens of $`U` are indexed: by opens of
+$`T'` contained in $`U`, or by opens of the scheme $`U`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.LocalLiftDerivation i a f U`: the local derivations over `U`.
-* `TauCeti.AlgebraicGeometry.LocalLiftDerivation.restrict`: restriction to a smaller open.
-* `TauCeti.AlgebraicGeometry.liftDerivationSheaf i a f`: the sheaf of local derivations on `T'`.
-* `TauCeti.AlgebraicGeometry.LocalLiftDerivation.toLiftDerivation`: the local derivations over
-  `U` are the derivations of the data restricted to `U`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.LocalLiftDerivation i a f U`: the local derivations over
+  $`U`.
+* {forward}`TauCeti.AlgebraicGeometry.LocalLiftDerivation.restrict`: restriction to a smaller open.
+* {forward_lean}`TauCeti.AlgebraicGeometry.liftDerivationSheaf i a f`: the sheaf of local
+  derivations on $`T'`.
+* {forward}`TauCeti.AlgebraicGeometry.LocalLiftDerivation.toLiftDerivation`: the local derivations
+  over $`U` are the derivations of the data restricted to $`U`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isSheaf_liftDerivationPresheaf`: local derivations glue.
+* {forward}`TauCeti.AlgebraicGeometry.isSheaf_liftDerivationPresheaf`: local derivations glue.
 
 ## References
 
@@ -61,34 +72,36 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {T T' X S : Scheme.{u}} (i : T ⟶ T') (a : T ⟶ X) (f : X ⟶ S)
 
-/-- The families of maps on sections underlying a local derivation over an open `U` of `T'`: to
-an open `V` of `X` and an open `U' ≤ U` of `T'` whose part in `T` maps into `V` they assign a map
-`Γ(X, V) → Γ(T', U')`. -/
+/-- The families of maps on sections underlying a local derivation over an open {lean}`U` of
+{lean}`T'`: to an open $`V` of {lean}`X` and an open $`U' \le U` of {lean}`T'` whose part in
+{lean}`T` maps into $`V` they assign a map $`\Gamma(X, V) \to \Gamma(T', U')`. -/
 abbrev LocalLiftDerivationData (U : T'.Opens) : Type u :=
   ∀ (V : X.Opens) (U' : {U' : T'.Opens // U' ≤ U ∧ i ⁻¹ᵁ U' ≤ a ⁻¹ᵁ V}),
     Γ(X, V) → Γ(T', U'.val)
 
-/-- A family of maps `D V U' : Γ(X, V) → Γ(T', U')`, for `U' ≤ U`, is a derivation of `𝒪_X` over
-`𝒪_S` into the ideal sheaf of `i` over `U`, along `a`: the axioms of `IsLiftDerivation`, for the
-opens of `T'` contained in `U`. -/
+/-- A family of maps $`D V U' : \Gamma(X, V) \to \Gamma(T', U')`, for $`U' \le U`, is a derivation
+of $`\mathcal{O}_X` over $`\mathcal{O}_S` into the ideal sheaf of {lean}`i` over {lean}`U`, along
+{lean}`a`: the axioms of {name}`IsLiftDerivation`, for the opens of {lean}`T'` contained in
+{lean}`U`. -/
 structure IsLocalLiftDerivation {U : T'.Opens} (D : LocalLiftDerivationData i a U) : Prop where
-  /-- Each `D V U'` is additive. -/
+  /-- Each {lean}`D` at $`V` and $`U'` is additive. -/
   map_add (V U' h) (x y : Γ(X, V)) : D V ⟨U', h⟩ (x + y) = D V ⟨U', h⟩ x + D V ⟨U', h⟩ y
-  /-- `D` takes values in the ideal sheaf of `i`. -/
+  /-- {lean}`D` takes values in the ideal sheaf of {lean}`i`. -/
   app_apply_eq_zero (V U' h) (x : Γ(X, V)) : i.app U' (D V ⟨U', h⟩ x) = 0
-  /-- `D` is compatible with restriction. -/
+  /-- {lean}`D` is compatible with restriction. -/
   apply_map {V V' : X.Opens} {U₁ U₂ : T'.Opens} (h h') (hV : V' ≤ V) (hU : U₂ ≤ U₁)
     (x : Γ(X, V)) : D V' ⟨U₂, h'⟩ (X.presheaf.map (homOfLE hV).op x) =
       T'.presheaf.map (homOfLE hU).op (D V ⟨U₁, h⟩ x)
-  /-- The Leibniz rule, with `𝒪_X` acting on the ideal sheaf of `i` through `a`. -/
+  /-- The Leibniz rule, with $`\mathcal{O}_X` acting on the ideal sheaf of {lean}`i` through
+  {lean}`a`. -/
   leibniz (V U') (h : U' ≤ U ∧ i ⁻¹ᵁ U' ≤ a ⁻¹ᵁ V) (x y : Γ(X, V)) (x' y' : Γ(T', U'))
     (hx : i.app U' x' = a.appLE V _ h.2 x) (hy : i.app U' y' = a.appLE V _ h.2 y) :
     D V ⟨U', h⟩ (x * y) = x' * D V ⟨U', h⟩ y + y' * D V ⟨U', h⟩ x
-  /-- `D` kills the sections pulled back from `S`. -/
+  /-- {lean}`D` kills the sections pulled back from {lean}`S`. -/
   map_appLE (W : S.Opens) (V U' h) (e : V ≤ f ⁻¹ᵁ W) (s : Γ(S, W)) :
     D V ⟨U', h⟩ (f.appLE W V e s) = 0
 
-/-- The additive group of local derivations over an open `U` of `T'`. -/
+/-- The additive group of local derivations over an open {lean}`U` of {lean}`T'`. -/
 def localLiftDerivations (U : T'.Opens) : AddSubgroup (LocalLiftDerivationData i a U) where
   carrier := {D | IsLocalLiftDerivation i a f D}
   zero_mem' := ⟨by simp, by simp, by simp, by simp, by simp⟩
@@ -106,13 +119,14 @@ def localLiftDerivations (U : T'.Opens) : AddSubgroup (LocalLiftDerivationData i
       fun V U h x y x' y' hx hy ↦ by simp [hD.leibniz V U h x y x' y' hx hy]; ring,
       fun W V U h e s ↦ by simp [hD.map_appLE]⟩
 
-/-- Membership in `localLiftDerivations` is `IsLocalLiftDerivation`. -/
+/-- Membership in {name}`localLiftDerivations` is {name}`IsLocalLiftDerivation`. -/
 theorem mem_localLiftDerivations {U : T'.Opens} {D : LocalLiftDerivationData i a U} :
     D ∈ localLiftDerivations i a f U ↔ IsLocalLiftDerivation i a f D :=
   Iff.rfl
 
-/-- The local derivations over an open `U` of `T'`: derivations of `𝒪_X` over `𝒪_S` into the
-ideal sheaf of `i : T ⟶ T'` over `U`, along `a : T ⟶ X`. -/
+/-- The local derivations over an open {lean}`U` of {lean}`T'`: derivations of $`\mathcal{O}_X` over
+$`\mathcal{O}_S` into the ideal sheaf of $`i : T \longrightarrow T'` over {lean}`U`, along
+$`a : T \longrightarrow X`. -/
 abbrev LocalLiftDerivation (U : T'.Opens) : Type u := localLiftDerivations i a f U
 
 variable {i a f}
@@ -132,13 +146,13 @@ theorem ext {D D' : LocalLiftDerivation i a f U}
     (h : ∀ V U' x, D.val V U' x = D'.val V U' x) : D = D' :=
   Subtype.ext (funext fun V ↦ funext fun U' ↦ funext fun x ↦ h V U' x)
 
-/-- Compatibility with restriction, for a fixed open of `X`. -/
+/-- Compatibility with restriction, for a fixed open of {lean}`X`. -/
 theorem apply_map_self (D : LocalLiftDerivation i a f U) {V : X.Opens} {U₁ U₂ : T'.Opens}
     (h h') (hU : U₂ ≤ U₁) (x : Γ(X, V)) :
     D.val V ⟨U₂, h'⟩ x = T'.presheaf.map (homOfLE hU).op (D.val V ⟨U₁, h⟩ x) := by
   simpa using D.isLocalLiftDerivation.apply_map h h' le_rfl hU x
 
-/-- Restricting a local derivation over `U₁` to an open `U₂ ≤ U₁`. -/
+/-- Restricting a local derivation over {lean}`U₁` to an open $`U_2 \le U_1`. -/
 def restrict {U₁ U₂ : T'.Opens} (hU : U₂ ≤ U₁) :
     LocalLiftDerivation i a f U₁ →+ LocalLiftDerivation i a f U₂ where
   toFun D := ⟨fun V U' x ↦ D.val V ⟨U'.val, U'.property.1.trans hU, U'.property.2⟩ x,
@@ -175,7 +189,7 @@ theorem restrict_restrict {U₁ U₂ U₃ : T'.Opens} (h₁ : U₂ ≤ U₁) (h�
 end LocalLiftDerivation
 
 variable (i a f) in
-/-- The **presheaf of derivations** on `T'`: over an open `U`, the local derivations over `U`,
+/-- The *presheaf of derivations* on {lean}`T'`: over an open $`U`, the local derivations over $`U`,
 with restriction to smaller opens. -/
 noncomputable abbrev liftDerivationPresheaf : TopCat.Presheaf AddCommGrpCat.{u} T'.carrier where
   obj U := AddCommGrpCat.of (LocalLiftDerivation i a f U.unop)
@@ -204,8 +218,8 @@ private theorem val_eq_val_of_compatible {k l : ι} {V : X.Opens} {U' : T'.Opens
     (hsf k l)
 
 include hsf in
-/-- The values of compatible local derivations on the intersections of an open `U' ≤ ⨆ U k` with
-the `U k` glue. -/
+/-- The values of compatible local derivations on the intersections of an open {lean}`U' ≤ ⨆ k, U k`
+with the $`U(k)` glue. -/
 private theorem exists_glue {V : X.Opens} {U' : T'.Opens} (hU' : U' ≤ ⨆ k, U k)
     (h : i ⁻¹ᵁ U' ≤ a ⁻¹ᵁ V) (x : Γ(X, V)) :
     ∃! s : Γ(T', U'), ∀ k, T'.presheaf.map (homOfLE (inf_le_left : U' ⊓ U k ≤ U')).op s =
@@ -293,9 +307,9 @@ private theorem restrict_glue (k : ι) :
 end Gluing
 
 variable (i a f) in
-/-- **The presheaf of derivations is a sheaf**: local derivations over the members of an open
-cover that agree on the overlaps glue uniquely, since the structure sheaves of `T'` and `T` are
-sheaves. -/
+/-- *The presheaf of derivations is a sheaf*: local derivations over the members of an open cover
+that agree on the overlaps glue uniquely, since the structure sheaves of {lean}`T'` and {lean}`T`
+are sheaves. -/
 theorem isSheaf_liftDerivationPresheaf : (liftDerivationPresheaf i a f).IsSheaf := by
   rw [TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing]
   intro ι U sf hsf
@@ -309,8 +323,8 @@ theorem isSheaf_liftDerivationPresheaf : (liftDerivationPresheaf i a f).IsSheaf 
     D.val V ⟨U' ⊓ U k, inf_le_right, (i.preimage_mono inf_le_left).trans h⟩ x) (hs k)
 
 variable (i a f) in
-/-- The **sheaf of derivations** on `T'`: the presheaf of local derivations
-`liftDerivationPresheaf i a f`, which is a sheaf by `isSheaf_liftDerivationPresheaf`. -/
+/-- The *sheaf of derivations* on {lean}`T'`: the presheaf of local derivations
+{lean}`liftDerivationPresheaf i a f`, which is a sheaf by {name}`isSheaf_liftDerivationPresheaf`. -/
 noncomputable abbrev liftDerivationSheaf : TopCat.Sheaf AddCommGrpCat.{u} T'.carrier :=
   ⟨liftDerivationPresheaf i a f, isSheaf_liftDerivationPresheaf i a f⟩
 
@@ -359,14 +373,15 @@ namespace LocalLiftDerivation
 
 variable {U : T'.Opens}
 
-/-- The values of a local derivation over `U`, indexed by the opens of the scheme `U`. -/
+/-- The values of a local derivation over {lean}`U`, indexed by the opens of the scheme {lean}`U`.
+-/
 private noncomputable def toLiftDerivationData (D : LocalLiftDerivation i a f U) :
     LiftDerivationData (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) :=
   fun V U'' x ↦ (U.ι.appIso U''.val).hom
     (D.val V ⟨U.ι ''ᵁ U''.val, U.ι_image_le U''.val,
       i.preimage_ι_image_le_of_morphismRestrict U''.property⟩ x)
 
-/-- The values of `toLiftDerivationData D`. -/
+/-- The values of {lean}`toLiftDerivationData D`. -/
 private theorem toLiftDerivationData_apply (D : LocalLiftDerivation i a f U) (V : X.Opens) (U'')
     (x : Γ(X, V)) :
     toLiftDerivationData D V U'' x = (U.ι.appIso U''.val).hom
@@ -374,8 +389,8 @@ private theorem toLiftDerivationData_apply (D : LocalLiftDerivation i a f U) (V 
         i.preimage_ι_image_le_of_morphismRestrict U''.property⟩ x) :=
   (rfl)
 
-/-- The values of a local derivation over `U`, indexed by the opens of the scheme `U`, form a
-derivation for the data restricted to `U`. -/
+/-- The values of a local derivation over {lean}`U`, indexed by the opens of the scheme {lean}`U`,
+form a derivation for the data restricted to {lean}`U`. -/
 private theorem isLiftDerivation_toLiftDerivationData (D : LocalLiftDerivation i a f U) :
     IsLiftDerivation (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (toLiftDerivationData D) where
   map_add V U'' h x y := by
@@ -404,15 +419,15 @@ private theorem isLiftDerivation_toLiftDerivationData (D : LocalLiftDerivation i
   map_appLE W V U'' h e s := by
     rw [toLiftDerivationData_apply, D.isLocalLiftDerivation.map_appLE, map_zero]
 
-/-- The values of a derivation for the data restricted to `U`, re-indexed by the opens of `T'`
-contained in `U`. -/
+/-- The values of a derivation for the data restricted to {lean}`U`, re-indexed by the opens of
+{lean}`T'` contained in {lean}`U`. -/
 private noncomputable def ofLiftDerivationData
     (D : LiftDerivation (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f) : LocalLiftDerivationData i a U :=
   fun V U' x ↦ ((U.ι.appIso (U.ι ⁻¹ᵁ U'.val)).inv ≫
     T'.presheaf.map (homOfLE (U.le_ι_image_ι_preimage U'.property.1)).op)
       (D.val V ⟨U.ι ⁻¹ᵁ U'.val, i.morphismRestrict_preimage_ι_preimage_le U'.property.2⟩ x)
 
-/-- The values of `ofLiftDerivationData D`. -/
+/-- The values of {lean}`ofLiftDerivationData D`. -/
 private theorem ofLiftDerivationData_apply (D : LiftDerivation (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f)
     (V : X.Opens) (U') (x : Γ(X, V)) :
     ofLiftDerivationData D V U' x = ((U.ι.appIso (U.ι ⁻¹ᵁ U'.val)).inv ≫
@@ -420,8 +435,8 @@ private theorem ofLiftDerivationData_apply (D : LiftDerivation (i ∣_ U) ((i �
         (D.val V ⟨U.ι ⁻¹ᵁ U'.val, i.morphismRestrict_preimage_ι_preimage_le U'.property.2⟩ x) :=
   (rfl)
 
-/-- A derivation for the data restricted to `U`, re-indexed by the opens of `T'` contained in `U`,
-is a local derivation. -/
+/-- A derivation for the data restricted to {lean}`U`, re-indexed by the opens of {lean}`T'`
+contained in {lean}`U`, is a local derivation. -/
 private theorem isLocalLiftDerivation_ofLiftDerivationData
     (D : LiftDerivation (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f) :
     IsLocalLiftDerivation i a f (ofLiftDerivationData D) where
@@ -459,9 +474,9 @@ private theorem isLocalLiftDerivation_ofLiftDerivationData
   map_appLE W V U' h e s := by
     rw [ofLiftDerivationData_apply, D.isLiftDerivation.map_appLE, map_zero]
 
-/-- **Local derivations over `U` are the derivations of the data restricted to `U`**: the local
-derivations, indexed by the opens of `T'` contained in `U`, re-indexed by the opens of the scheme
-`U`. -/
+/-- *Local derivations over {lean}`U` are the derivations of the data restricted to {lean}`U`*: the
+local derivations, indexed by the opens of {lean}`T'` contained in {lean}`U`, re-indexed by the
+opens of the scheme {lean}`U`. -/
 noncomputable def toLiftDerivation :
     LocalLiftDerivation i a f U ≃+ LiftDerivation (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f where
   toFun D := ⟨toLiftDerivationData D,
@@ -489,7 +504,7 @@ noncomputable def toLiftDerivation :
     rw [← CommRingCat.comp_apply, Category.assoc, hnat, Iso.inv_hom_id_assoc]
   map_add' D D' := Subtype.ext (funext fun _ ↦ funext fun _ ↦ funext fun _ ↦ map_add _ _ _)
 
-/-- The values of `toLiftDerivation D`. -/
+/-- The values of {lean}`toLiftDerivation D`. -/
 @[simp]
 theorem toLiftDerivation_apply (D : LocalLiftDerivation i a f U) (V : X.Opens) (U'')
     (x : Γ(X, V)) :
@@ -498,7 +513,7 @@ theorem toLiftDerivation_apply (D : LocalLiftDerivation i a f U) (V : X.Opens) (
         i.preimage_ι_image_le_of_morphismRestrict U''.property⟩ x) :=
   (rfl)
 
-/-- The values of `toLiftDerivation.symm D`. -/
+/-- The values of {lean}`toLiftDerivation.symm D`. -/
 @[simp]
 theorem toLiftDerivation_symm_apply (D : LiftDerivation (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f)
     (V : X.Opens) (U') (x : Γ(X, V)) :

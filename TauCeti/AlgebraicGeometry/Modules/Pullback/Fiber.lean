@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.AlgebraicGeometry.Fibers.BaseChange
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 
+set_option doc.verso true
+
 /-! # Pullback of scheme modules under fibre base change -/
 
 public noncomputable section

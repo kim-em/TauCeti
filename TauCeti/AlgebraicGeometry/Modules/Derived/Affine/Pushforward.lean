@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.WeakSerre
 import TauCeti.Algebra.Homology.HomotopyCategory.MappingCone
 import TauCeti.CategoryTheory.ObjectProperty.Homology
 
+set_option doc.verso true
+
 /-!
 # Direct image of cochain complexes along affine morphisms
 

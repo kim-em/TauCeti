@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import TauCeti.AlgebraicGeometry.Morphisms.FormallySmooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and formally smooth morphisms of schemes
@@ -16,17 +19,19 @@ defined by the infinitesimal lifting property along affine first-order thickenin
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.smooth_of_formallySmooth`: a formally smooth morphism locally of
-  finite presentation is smooth.
-* `TauCeti.AlgebraicGeometry.FormallySmooth.of_smooth_of_isAffineHom`: a smooth affine morphism is
-  formally smooth, so `smooth_iff_formallySmooth_of_isAffineHom`.
+* {forward}`TauCeti.AlgebraicGeometry.smooth_of_formallySmooth`: a formally smooth morphism locally
+  of finite presentation is smooth.
+* {forward}`TauCeti.AlgebraicGeometry.FormallySmooth.of_smooth_of_isAffineHom`: a smooth affine
+  morphism is formally smooth, so
+  {forward (full := TauCeti.AlgebraicGeometry.smooth_iff_formallySmooth_of_isAffineHom)}`smooth_iff_formallySmooth_of_isAffineHom`.
 
-That an arbitrary smooth morphism `f : X ⟶ S` is formally smooth is not proved here. Fix a
-commutative square with top map `a : T ⟶ X`, bottom map `T' ⟶ S` and left map a first-order
-thickening `T ⟶ T'` with square-zero ideal sheaf `I`. Lifts `T' ⟶ X` of this square exist locally
-on `T'`, and the local lifts form a torsor under the sheaf `Hom(a* Ω_{X/S}, I)` of `𝒪_T`-module
-homomorphisms. This sheaf lives on `T`, and is viewed on `T'` because `T` and `T'` have the same
-underlying space. The step not covered here is that this torsor has a global section when `T'` is
+That an arbitrary smooth morphism $`f : X \longrightarrow S` is formally smooth is not proved here.
+Fix a commutative square with top map $`a : T \longrightarrow X`, bottom map $`T' \longrightarrow S`
+and left map a first-order thickening $`T \longrightarrow T'` with square-zero ideal sheaf $`I`.
+Lifts $`T' \longrightarrow X` of this square exist locally on $`T'`, and the local lifts form a
+torsor under the sheaf $`\operatorname{Hom}(a^* \Omega_{X/S}, I)` of $`\mathcal{O}_T`-module
+homomorphisms. This sheaf lives on $`T`, and is viewed on $`T'` because $`T` and $`T'` have the same
+underlying space. The step not covered here is that this torsor has a global section when $`T'` is
 affine.
 
 ## References

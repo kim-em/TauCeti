@@ -13,14 +13,19 @@ import TauCeti.Algebra.Homology.DerivedCategory.Grothendieck
 import TauCeti.AlgebraicGeometry.Modules.Derived.Affine.Pushforward
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
 import TauCeti.AlgebraicGeometry.Scheme.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total direct image and quasi-coherent cohomology
 
 The total direct image along a quasi-compact quasi-separated morphism preserves quasi-coherent
-cohomology (`Scheme.Hom.totalDirectImage_mem_DQCoh`). Open base change reduces the claim to an
-affine target. Mayer–Vietoris induction on quasi-compact quasi-separated opens reduces it further
-to an affine source, using the cone of the unit for one member of a two-open cover.
+cohomology
+({forward (full := AlgebraicGeometry.Scheme.Hom.totalDirectImage_mem_DQCoh)}`Scheme.Hom.totalDirectImage_mem_DQCoh`).
+Open base change reduces the claim to an affine target. Mayer–Vietoris induction on quasi-compact
+quasi-separated opens reduces it further to an affine source, using the cone of the unit for one
+member of a two-open cover.
 
 For a morphism of affine schemes, the total direct image of a complex with quasi-coherent terms
 is computed by taking its direct image termwise. This gives preservation of quasi-coherent

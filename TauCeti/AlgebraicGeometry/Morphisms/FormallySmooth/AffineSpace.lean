@@ -7,16 +7,22 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import TauCeti.AlgebraicGeometry.Morphisms.FormallySmooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine space is formally smooth
 
-For a scheme `S`, the structure morphism `𝔸(σ; S) ⟶ S` is formally smooth: it is the base change
-of `Spec ℤ[x_i, i ∈ σ] ⟶ Spec ℤ`, and `ℤ[x_i, i ∈ σ]` is a formally smooth `ℤ`-algebra.
+For a scheme $`S`, the structure morphism {forward_lean (ns := AlgebraicGeometry)}`𝔸(σ; S) ⟶ S` is
+formally smooth: it is the base change of
+$`\operatorname{Spec} \mathbb{Z}[x_i, i \in \sigma] \longrightarrow \operatorname{Spec} \mathbb{Z}`,
+and $`\mathbb{Z}[x_i, i \in \sigma]` is a formally smooth $`\mathbb{Z}`-algebra.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.FormallySmooth.affineSpace`: `𝔸(σ; S) ↘ S` is formally smooth.
+* {forward}`TauCeti.AlgebraicGeometry.FormallySmooth.affineSpace`:
+  {forward_lean (ns := AlgebraicGeometry)}`𝔸(σ; S) ↘ S` is formally smooth.
 -/
 
 public section
@@ -27,8 +33,9 @@ open CategoryTheory Limits AlgebraicGeometry
 
 namespace TauCeti.AlgebraicGeometry.FormallySmooth
 
-/-- **Affine space is formally smooth**: `𝔸(σ; S) ⟶ S` is the base change of
-`Spec ℤ[x_i, i ∈ σ] ⟶ Spec ℤ`, which is formally smooth. -/
+/-- *Affine space is formally smooth*: {lean}`𝔸(σ; S) ⟶ S` is the base change of
+$`\operatorname{Spec} \mathbb{Z}[x_i, i \in \sigma] \longrightarrow \operatorname{Spec} \mathbb{Z}`,
+which is formally smooth. -/
 instance affineSpace (σ : Type u) (S : Scheme.{u}) : FormallySmooth (𝔸(σ; S) ↘ S) := by
   -- `Spec (ULift ℤ)` is terminal, so `terminal.from (Spec (ULift ℤ))` is an isomorphism; this
   -- instance makes it formally smooth for the `infer_instance` on `Spec.map C ≫ terminal.from _`.

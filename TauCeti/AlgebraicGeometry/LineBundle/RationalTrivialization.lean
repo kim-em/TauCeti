@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Basic
 public import Mathlib.AlgebraicGeometry.FunctionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational trivializations of line bundles
@@ -18,8 +21,9 @@ points give the coefficients of the divisor.
 
 ## Main declaration
 
-* `SheafOfModules.exists_dense_open_trivialization` produces a dense open subset
-  containing the generic point on which an invertible sheaf is free of rank one.
+* {forward (full := TauCeti.SheafOfModules.exists_dense_open_trivialization)}`SheafOfModules.exists_dense_open_trivialization`
+  produces a dense open subset containing the generic point on which an invertible sheaf is free of
+  rank one.
 -/
 
 public section

@@ -9,32 +9,38 @@ public import TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.Sections
 public import TauCeti.CategoryTheory.GradedObject.Veronese
 public import TauCeti.RingTheory.GradedAlgebra.Veronese.Subalgebra
 import TauCeti.AlgebraicGeometry.Modules.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded sections of the Veronese subalgebra of a graded algebra
 
-Let `A = ⨁ₙ Aₙ` be a graded algebra on a scheme `X`, let `d : ℕ` and let
-`A^{(d)} = ⨁ₖ A_{dk}` be its `d`-th Veronese subalgebra (`CategoryTheory.CommMon.veronese`).
-Over an open `U` of `X`, the graded ring of sections `⨁ₖ Γ(A_{dk}, U)` of `A^{(d)}` maps to the
-graded ring of sections `⨁ₙ Γ(Aₙ, U)` of `A` by placing the degree-`k` summand in degree `d k`.
-For `d ≠ 0` this identifies the graded sections of `A^{(d)}` with the Veronese subalgebra of the
-graded sections of `A`, degree by degree and compatibly with restriction. This is the
-affine-local input for comparing the relative `Proj` of `A^{(d)}` with that of `A`
-(Stacks Project, Lemma 0B5J).
+Let $`A = \bigoplus_n A_n` be a graded algebra on a scheme $`X`, let $`d : \mathbb{N}` and let
+$`A^{(d)} = \bigoplus_k A_{dk}` be its $`d`-th Veronese subalgebra
+({name}`CategoryTheory.CommMon.veronese`). Over an open $`U` of $`X`, the graded ring of sections
+$`\bigoplus_k \Gamma(A_{dk}, U)` of $`A^{(d)}` maps to the graded ring of sections
+$`\bigoplus_n \Gamma(A_n, U)` of $`A` by placing the degree-$`k` summand in degree $`d k`. For
+$`d \ne 0` this identifies the graded sections of $`A^{(d)}` with the Veronese subalgebra of the
+graded sections of $`A`, degree by degree and compatibly with restriction. This is the affine-local
+input for comparing the relative $`\operatorname{Proj}` of $`A^{(d)}` with that of $`A` (Stacks
+Project, Lemma 0B5J).
 
 ## Main declarations
 
-* `CategoryTheory.CommMon.veroneseSectionsAlgHom`: the `Γ(X, U)`-algebra homomorphism
-  `⨁ₖ Γ(A_{dk}, U) → ⨁ₙ Γ(Aₙ, U)`, sending the degree-`k` summand to degree `d k` along the
-  identification `CategoryTheory.CommMon.veronese_X` of `A^{(d)}_k` with `A_{dk}`;
-* `CategoryTheory.CommMon.veroneseSectionsAlgHom_restrictGradedSections`: it commutes with
+* {forward}`CategoryTheory.CommMon.veroneseSectionsAlgHom`: the $`\Gamma(X, U)`-algebra homomorphism
+  $`\bigoplus_k \Gamma(A_{dk}, U) \to \bigoplus_n \Gamma(A_n, U)`, sending the degree-$`k` summand
+  to degree $`d k` along the identification {name}`CategoryTheory.CommMon.veronese_X` of
+  $`A^{(d)}_k` with $`A_{dk}`;
+* {forward}`CategoryTheory.CommMon.veroneseSectionsAlgHom_restrictGradedSections`: it commutes with
   restriction of sections;
-* `CategoryTheory.CommMon.veroneseSectionsEquiv`: for `d ≠ 0`, the isomorphism of
-  `Γ(X, U)`-algebras from `⨁ₖ Γ(A_{dk}, U)` onto the Veronese subalgebra of `⨁ₙ Γ(Aₙ, U)`,
-  carrying the degree-`k` summand onto the degree-`k` part of the Veronese grading
-  (`veroneseSectionsEquiv_mem_veroneseGrading`);
-* `CategoryTheory.CommMon.veroneseSectionsGradedHom`: the degree-preserving ring homomorphism
-  underlying this equivalence, commuting with graded restriction.
+* {forward}`CategoryTheory.CommMon.veroneseSectionsEquiv`: for $`d \ne 0`, the isomorphism of
+  $`\Gamma(X, U)`-algebras from $`\bigoplus_k \Gamma(A_{dk}, U)` onto the Veronese subalgebra of
+  $`\bigoplus_n \Gamma(A_n, U)`, carrying the degree-$`k` summand onto the degree-$`k` part of the
+  Veronese grading
+  ({forward (full := CategoryTheory.CommMon.veroneseSectionsEquiv_mem_veroneseGrading)}`veroneseSectionsEquiv_mem_veroneseGrading`);
+* {forward}`CategoryTheory.CommMon.veroneseSectionsGradedHom`: the degree-preserving ring
+  homomorphism underlying this equivalence, commuting with graded restriction.
 -/
 
 public section
@@ -49,8 +55,8 @@ namespace CategoryTheory.CommMon
 
 variable {X : Scheme.{u}} (A : CommMon (GradedObject ℕ X.Modules)) (d : ℕ)
 
-/-- The degree-`k` component of the `d`-th Veronese subalgebra is quasicoherent when the
-degree-`d k` component of `A` is. -/
+/-- The degree-{lean}`k` component of the {lean}`d`-th Veronese subalgebra is quasicoherent when the
+degree-$`d k` component of {lean}`A` is. -/
 instance isQuasicoherent_veronese_X (k : ℕ) [(A.X (d * k)).IsQuasicoherent] :
     ((A.veronese d).X k).IsQuasicoherent :=
   A.veronese_X d k ▸ inferInstance
@@ -65,8 +71,8 @@ private lemma of_eqToHom_app {m n : ℕ} (h : m = n) (x : Γ(A.X m, U)) :
   subst h
   rfl
 
-/-- Placing the unit of the graded sections of the Veronese subalgebra in degree `d · 0` gives the
-unit of the graded sections of `A`. -/
+/-- Placing the unit of the graded sections of the Veronese subalgebra in degree $`d \cdot 0` gives
+the unit of the graded sections of {lean}`A`. -/
 private lemma of_veronese_gOne :
     DirectSum.of (fun n ↦ Γ(A.X n, U)) (d * 0) ((eqToHom (A.veronese_X d 0)).app U
         (GradedMonoid.GOne.one (A := fun k ↦ Γ((A.veronese d).X k, U)))) = 1 := by
@@ -87,8 +93,8 @@ private lemma of_veronese_gOne :
         (GradedMonoid.GOne.one (A := fun n ↦ Γ(A.X n, U))) := by rw [sections_gOne_def]
     _ = 1 := DirectSum.of_zero_one _
 
-/-- Placing the product of homogeneous sections of the Veronese subalgebra in degree `d (i + j)`
-gives the product of the sections placed in degrees `d i` and `d j`. -/
+/-- Placing the product of homogeneous sections of the Veronese subalgebra in degree $`d(i + j)`
+gives the product of the sections placed in degrees $`d i` and $`d j`. -/
 private lemma of_veronese_gMul {i j : ℕ} (x : Γ((A.veronese d).X i, U))
     (y : Γ((A.veronese d).X j, U)) :
     DirectSum.of (fun n ↦ Γ(A.X n, U)) (d * (i + j)) ((eqToHom (A.veronese_X d (i + j))).app U
@@ -117,9 +123,9 @@ private lemma of_veronese_gMul {i j : ℕ} (x : Γ((A.veronese d).X i, U))
         (Functor.LaxMonoidal.μ_natural (Scheme.Modules.sectionsFunctor U)
           (eqToHom (A.veronese_X d i)) (eqToHom (A.veronese_X d j))) (x ⊗ₜ y)).symm
 
-/-- The graded ring of sections of the `d`-th Veronese subalgebra maps to the graded ring of
-sections of `A`, sending the degree-`k` summand `Γ(A_{dk}, U)` to degree `d k`
-(`veroneseSectionsAlgHom_of`). -/
+/-- The graded ring of sections of the {lean}`d`-th Veronese subalgebra maps to the graded ring of
+sections of {lean}`A`, sending the degree-$`k` summand $`\Gamma(A_{dk}, U)` to degree $`d k`
+({forward}`veroneseSectionsAlgHom_of`). -/
 def veroneseSectionsAlgHom :
     (⨁ k, Γ((A.veronese d).X k, U)) →ₐ[Γ(X, U)] ⨁ n, Γ(A.X n, U) :=
   DirectSum.toAlgebra _ _
@@ -127,8 +133,8 @@ def veroneseSectionsAlgHom :
       ((Scheme.Modules.sectionsFunctor U).map (eqToHom (A.veronese_X d k))).hom)
     (of_veronese_gOne A d U) (fun {_ _} x y ↦ of_veronese_gMul A d U x y)
 
-/-- The homomorphism `veroneseSectionsAlgHom` places a homogeneous section of degree `k` of the
-Veronese subalgebra in degree `d k`. -/
+/-- The homomorphism {name}`veroneseSectionsAlgHom` places a homogeneous section of degree {lean}`k`
+of the Veronese subalgebra in degree $`d k`. -/
 @[simp]
 lemma veroneseSectionsAlgHom_of (k : ℕ)
     (x : Γ((A.veronese d).X k, U)) :
@@ -136,8 +142,8 @@ lemma veroneseSectionsAlgHom_of (k : ℕ)
       DirectSum.of (fun n ↦ Γ(A.X n, U)) (d * k) ((eqToHom (A.veronese_X d k)).app U x) :=
   (DirectSum.toAlgebra_apply _ _ _ _ _ _).trans (DirectSum.toSemiring_of _ _ _ _ _)
 
-/-- A homogeneous section in degree `d k` lifts along the Veronese sections map by
-transporting it back to the degree-`k` component of the Veronese subalgebra. -/
+/-- A homogeneous section in degree $`d k` lifts along the Veronese sections map by
+transporting it back to the degree-{lean}`k` component of the Veronese subalgebra. -/
 private lemma veroneseSectionsAlgHom_of_inv (k : ℕ) (y : Γ(A.X (d * k), U)) :
     A.veroneseSectionsAlgHom d U
         (DirectSum.of (fun k ↦ Γ((A.veronese d).X k, U)) k
@@ -146,9 +152,9 @@ private lemma veroneseSectionsAlgHom_of_inv (k : ℕ) (y : Γ(A.X (d * k), U)) :
   (A.veroneseSectionsAlgHom_of d U k _).trans
     (congrArg _ (Scheme.Modules.eqToHom_app_eqToHom_symm_app (A.veronese_X d k) U y))
 
-/-- The homomorphism `veroneseSectionsAlgHom` carries the degree-`k` summand of the graded
-sections of the Veronese subalgebra into the degree-`d k` summand of the graded sections of
-`A`. -/
+/-- The homomorphism {name}`veroneseSectionsAlgHom` carries the degree-{lean}`k` summand of the
+graded sections of the Veronese subalgebra into the degree-$`d k` summand of the graded sections of
+{lean}`A`. -/
 theorem veroneseSectionsAlgHom_mem_gradedSectionsGrading {k : ℕ}
     {x : ⨁ k, Γ((A.veronese d).X k, U)} (hx : x ∈ (A.veronese d).gradedSectionsGrading U k) :
     A.veroneseSectionsAlgHom d U x ∈ A.gradedSectionsGrading U (d * k) := by
@@ -156,8 +162,8 @@ theorem veroneseSectionsAlgHom_mem_gradedSectionsGrading {k : ℕ}
   rw [veroneseSectionsAlgHom_of]
   exact A.of_mem_gradedSectionsGrading (d * k) _
 
-/-- The degree-`d k` component of the image of `x` under `veroneseSectionsAlgHom` is the
-degree-`k` component of `x`. -/
+/-- The degree-$`d k` component of the image of {lean}`x` under {name}`veroneseSectionsAlgHom` is
+the degree-{lean}`k` component of {lean}`x`. -/
 @[simp]
 lemma veroneseSectionsAlgHom_apply_mul (hd : d ≠ 0)
     (x : ⨁ k, Γ((A.veronese d).X k, U)) (k : ℕ) :
@@ -173,7 +179,8 @@ lemma veroneseSectionsAlgHom_apply_mul (hd : d ≠ 0)
         DirectSum.of_eq_of_ne _ _ _ hjk.symm, map_zero]
   | add x y hx hy => rw [map_add, DirectSum.add_apply, DirectSum.add_apply, hx, hy, map_add]
 
-/-- The image of `veroneseSectionsAlgHom` has no component in degrees not divisible by `d`. -/
+/-- The image of {name}`veroneseSectionsAlgHom` has no component in degrees not divisible by
+{lean}`d`. -/
 @[simp]
 lemma veroneseSectionsAlgHom_apply_eq_zero_of_not_dvd
     (x : ⨁ k, Γ((A.veronese d).X k, U)) {n : ℕ} (hn : ¬d ∣ n) :
@@ -186,7 +193,7 @@ lemma veroneseSectionsAlgHom_apply_eq_zero_of_not_dvd
     exact DirectSum.of_eq_of_ne _ _ _ fun h ↦ hn (h ▸ dvd_mul_right d j)
   | add x y hx hy => rw [map_add, DirectSum.add_apply, hx, hy, add_zero]
 
-/-- For `d ≠ 0`, `veroneseSectionsAlgHom` is injective. -/
+/-- For $`d \ne 0`, {name}`veroneseSectionsAlgHom` is injective. -/
 lemma veroneseSectionsAlgHom_injective (hd : d ≠ 0) :
     Function.Injective (A.veroneseSectionsAlgHom d U) := fun x y h ↦
   DFinsupp.ext fun k ↦ by
@@ -195,8 +202,8 @@ lemma veroneseSectionsAlgHom_injective (hd : d ≠ 0) :
     rw [← Scheme.Modules.eqToHom_app_eqToHom_symm_app (A.veronese_X d k).symm U (x k), hk,
       Scheme.Modules.eqToHom_app_eqToHom_symm_app]
 
-/-- The image of `veroneseSectionsAlgHom` is the Veronese subalgebra of the graded ring of
-sections of `A`. -/
+/-- The image of {name}`veroneseSectionsAlgHom` is the Veronese subalgebra of the graded ring of
+sections of {lean}`A`. -/
 lemma range_veroneseSectionsAlgHom :
     (A.veroneseSectionsAlgHom d U).range =
       TauCeti.GradedAlgebra.veronese (A.gradedSectionsGrading U) d := by
@@ -217,25 +224,25 @@ lemma range_veroneseSectionsAlgHom :
       ((eqToHom (A.veronese_X d k).symm).app U y),
       veroneseSectionsAlgHom_of_inv A d U k y⟩
 
-/-- For `d ≠ 0`, the graded ring of sections `⨁ₖ Γ(A_{dk}, U)` of the `d`-th Veronese
-subalgebra of `A` is isomorphic, as a `Γ(X, U)`-algebra, to the Veronese subalgebra of the graded
-ring of sections `⨁ₙ Γ(Aₙ, U)` of `A`. -/
+/-- For $`d \ne 0`, the graded ring of sections $`\bigoplus_k \Gamma(A_{dk}, U)` of the {lean}`d`-th
+Veronese subalgebra of {lean}`A` is isomorphic, as a $`\Gamma(X, U)`-algebra, to the Veronese
+subalgebra of the graded ring of sections $`\bigoplus_n \Gamma(A_n, U)` of {lean}`A`. -/
 def veroneseSectionsEquiv (hd : d ≠ 0) :
     (⨁ k, Γ((A.veronese d).X k, U)) ≃ₐ[Γ(X, U)]
       TauCeti.GradedAlgebra.veronese (A.gradedSectionsGrading U) d :=
   (AlgEquiv.ofInjective _ (A.veroneseSectionsAlgHom_injective d U hd)).trans
     (Subalgebra.equivOfEq _ _ (A.range_veroneseSectionsAlgHom d U))
 
-/-- The isomorphism `veroneseSectionsEquiv` is `veroneseSectionsAlgHom` with its codomain
-restricted to the Veronese subalgebra. -/
+/-- The isomorphism {name}`veroneseSectionsEquiv` is {name}`veroneseSectionsAlgHom` with its
+codomain restricted to the Veronese subalgebra. -/
 @[simp]
 lemma coe_veroneseSectionsEquiv (hd : d ≠ 0)
     (x : ⨁ k, Γ((A.veronese d).X k, U)) :
     (A.veroneseSectionsEquiv d U hd x : ⨁ n, Γ(A.X n, U)) = A.veroneseSectionsAlgHom d U x := by
   simp [veroneseSectionsEquiv, AlgEquiv.ofInjective_apply]
 
-/-- The degree-`k` component of the inverse Veronese sections equivalence is obtained by
-transporting the degree-`d k` component back along `veronese_X`. -/
+/-- The degree-{lean}`k` component of the inverse Veronese sections equivalence is obtained by
+transporting the degree-$`d k` component back along {name}`veronese_X`. -/
 @[simp]
 lemma veroneseSectionsEquiv_symm_apply (hd : d ≠ 0)
     (y : TauCeti.GradedAlgebra.veronese (A.gradedSectionsGrading U) d) (k : ℕ) :
@@ -247,8 +254,8 @@ lemma veroneseSectionsEquiv_symm_apply (hd : d ≠ 0)
   rw [← hmap, veroneseSectionsAlgHom_apply_mul A d U hd,
     Scheme.Modules.eqToHom_app_eqToHom_symm_app]
 
-/-- The isomorphism `veroneseSectionsEquiv` carries the degree-`k` summand of the graded sections
-of the Veronese subalgebra into the degree-`k` part of the Veronese grading. -/
+/-- The isomorphism {name}`veroneseSectionsEquiv` carries the degree-{lean}`k` summand of the graded
+sections of the Veronese subalgebra into the degree-{lean}`k` part of the Veronese grading. -/
 theorem veroneseSectionsEquiv_mem_veroneseGrading (hd : d ≠ 0)
     {k : ℕ} {x : ⨁ k, Γ((A.veronese d).X k, U)}
     (hx : x ∈ (A.veronese d).gradedSectionsGrading U k) :
@@ -257,8 +264,8 @@ theorem veroneseSectionsEquiv_mem_veroneseGrading (hd : d ≠ 0)
   rw [TauCeti.GradedAlgebra.mem_veroneseGrading, coe_veroneseSectionsEquiv]
   exact A.veroneseSectionsAlgHom_mem_gradedSectionsGrading d U hx
 
-/-- The isomorphism `veroneseSectionsEquiv` carries the degree-`k` summand of the graded sections
-of the Veronese subalgebra onto the degree-`k` part of the Veronese grading. -/
+/-- The isomorphism {name}`veroneseSectionsEquiv` carries the degree-{lean}`k` summand of the graded
+sections of the Veronese subalgebra onto the degree-{lean}`k` part of the Veronese grading. -/
 theorem map_veroneseSectionsEquiv_gradedSectionsGrading
     (hd : d ≠ 0) (k : ℕ) :
     ((A.veronese d).gradedSectionsGrading U k).map
@@ -276,8 +283,8 @@ theorem map_veroneseSectionsEquiv_gradedSectionsGrading
     rw [coe_veroneseSectionsEquiv A d U hd, veroneseSectionsAlgHom_of_inv]
     exact hy
 
-/-- The Veronese sections map with codomain restricted to the Veronese grading.
-For nonzero `d`, it is the graded ring homomorphism underlying `veroneseSectionsEquiv`. -/
+/-- The Veronese sections map with codomain restricted to the Veronese grading. For nonzero
+{lean}`d`, it is the graded ring homomorphism underlying {name}`veroneseSectionsEquiv`. -/
 def veroneseSectionsGradedHom :
     (A.veronese d).gradedSectionsGrading U →+*ᵍ
       TauCeti.GradedAlgebra.veroneseGrading (A.gradedSectionsGrading U) d where
@@ -290,7 +297,7 @@ def veroneseSectionsGradedHom :
     exact A.veroneseSectionsAlgHom_mem_gradedSectionsGrading d U hx
 
 /-- The graded Veronese sections homomorphism acts in the ambient section ring by
-`veroneseSectionsAlgHom`. -/
+{name}`veroneseSectionsAlgHom`. -/
 @[simp]
 lemma coe_veroneseSectionsGradedHom_apply
     (x : ⨁ k, Γ((A.veronese d).X k, U)) :
@@ -343,7 +350,7 @@ end
 
 variable {U} {V : X.Opens} (f : V ⟶ U)
 
-/-- The homomorphism `veroneseSectionsAlgHom` commutes with restriction of sections. -/
+/-- The homomorphism {name}`veroneseSectionsAlgHom` commutes with restriction of sections. -/
 theorem veroneseSectionsAlgHom_restrictGradedSections
     (x : ⨁ k, Γ((A.veronese d).X k, U)) :
     A.veroneseSectionsAlgHom d V ((A.veronese d).restrictGradedSections f x) =

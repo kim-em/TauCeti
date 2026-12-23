@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Homology.Additive
 
+set_option doc.verso true
+
 /-!
 # Direct image and complexes of module sections
 

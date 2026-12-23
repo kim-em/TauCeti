@@ -7,39 +7,44 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Theta.Evaluation.AnalyticFamily
 public import TauCeti.Analysis.Complex.AppellHumbert.SchurOrthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta functions as theta evaluations of sections over a valuation ring
 
-Let `O` be a valuation ring with fraction field `ℂ`, `X` a scheme over `O`, and `φ : V → X(ℂ)` a
-family of complex points of `X` over `O`, analytic everywhere and periodic under a full lattice
-`L`. Let `θ` be theta coordinates of type `D` along `φ`, without common zero, for finitely many
-sections `s i` of a line bundle `M`, with `D` positive, and let `N` be a natural number that is a
-unit of `O` with `N L^⊥ ⊆ L`, for the dual lattice `L^⊥` of the Riemann form. The theta evaluation
-is an `O`-linear map from the global sections of `M` to the functions on `V`
-(`TauCeti.AlgebraicGeometry.HasThetaCoordinates.thetaEvalLinearMap`).
+Let $`O` be a valuation ring with fraction field $`\mathbb{C}`, $`X` a scheme over $`O`, and
+$`\varphi : V \to X(\mathbb{C})` a family of complex points of $`X` over $`O`, analytic everywhere
+and periodic under a full lattice $`L`. Let $`\theta` be theta coordinates of type $`D` along
+$`\varphi`, without common zero, for finitely many sections $`s(i)` of a line bundle $`M`, with $`D`
+positive, and let $`N` be a natural number that is a unit of $`O` with $`N L^{\perp} \subseteq L`,
+for the dual lattice $`L^{\perp}` of the Riemann form. The theta evaluation is an $`O`-linear map
+from the global sections of $`M` to the functions on $`V`
+({name}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.thetaEvalLinearMap`).
 
-Suppose that for every `a ∈ L^⊥` there is an endomorphism of `X` that moves `φ z` to `φ (z + a)`,
-with a lift `Λ a` to the sections of `M`, and that some `u ∈ O` has `u • Λ a (Λ (-a) t) = t` for
-every section `t`. The theta evaluation carries `Λ a` to a multiple `c (a) • T_a` of the twisted
-translation, so it carries an `O`-module of sections stable under the `Λ a` to an `O`-module of
-functions stable under the `c (a) • T_a`, and Schur orthogonality over `O` applies: for every
-finite family `f` of theta functions of type `D`, not all zero, there is one nonzero complex
-number `γ` such that an `O`-module of sections stable under the lifts contains sections with theta
-evaluations `θ_i` if and only if it contains sections with theta evaluations `γ • f k`.
+Suppose that for every $`a \in L^{\perp}` there is an endomorphism of $`X` that moves $`\varphi z`
+to $`\varphi (z + a)`, with a lift $`\Lambda a` to the sections of $`M`, and that some $`u \in O`
+has $`u \cdot \Lambda a (\Lambda (-a) t) = t` for every section $`t`. The theta evaluation carries
+$`\Lambda a` to a multiple $`c (a) \cdot T_a` of the twisted translation, so it carries an
+$`O`-module of sections stable under the $`\Lambda a` to an $`O`-module of functions stable under
+the $`c (a) \cdot T_a`, and Schur orthogonality over $`O` applies: for every finite family $`f` of
+theta functions of type $`D`, not all zero, there is one nonzero complex number $`\gamma` such that
+an $`O`-module of sections stable under the lifts contains sections with theta evaluations
+$`\theta_i` if and only if it contains sections with theta evaluations $`\gamma \cdot f k`.
 
 ## Main result
 
-* `TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_forall_exists_mem_thetaEval_eq_iff`:
-  the scalar `γ` and the equivalence, for all `O`-modules of sections stable under the lifts.
+* {forward}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_forall_exists_mem_thetaEval_eq_iff`:
+  the scalar $`\gamma` and the equivalence, for all $`O`-modules of sections stable under the lifts.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §23, for the action of the lifts of translations on sections.
-  Compare `New.Variety.exists_sections_of_translation_stable` (`Lib/Shimura/ArcExtension`,
-  <https://github.com/lsernau/grh-lean>, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), cited for the sections stable under the lifts of
-  translations.
+* D. Mumford, _Abelian Varieties_, §23, for the action of the lifts of translations on sections.
+  Compare the source project's lemma on sections stable under the lifts of translations (the file
+  Lib/Shimura/ArcExtension, {url}`https://github.com/lsernau/grh-lean`, commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), cited for
+  the sections stable under the lifts of translations.
 -/
 
 public section
@@ -58,16 +63,19 @@ variable {O : Type} [CommRing O] [IsDomain O] [ValuationRing O] [Algebra O ℂ] 
   {M : X.Modules} [SheafOfModules.isInvertible X M] {ι : Type*} [Finite ι]
   {s : ι → Γ(M, ⊤)} {D : AppellHumbertData L} {θ : V → ι → ℂ}
 
-/-- **Schur orthogonality for sections over a valuation ring.** Let `O` be a valuation ring with
-fraction field `ℂ`, and `φ` a family of complex points of a scheme `X` over `O`, analytic
-everywhere and periodic under a full lattice `L`. Let `θ` be theta coordinates of positive type `D`
-along `φ`, without common zero, for finitely many sections `s i` of a line bundle `M`, and `N` a
-unit of `O` with `N L^⊥ ⊆ L`. Suppose that for each `a ∈ L^⊥` an endomorphism `g a` of `X` moves
-`φ z` to `φ (z + a)` and has a lift `Λ a` to the sections of `M`, and that some `u ∈ O` has
-`u • Λ a (Λ (-a) t) = t` for every section `t`. Then for every finite family `f` of theta
-functions of type `D`, not all zero, there is `γ ≠ 0` such that every `O`-module `P` of global
-sections of `M` that is stable under the `Λ a` contains sections with theta evaluations `θ_i`, for
-all `i`, if and only if it contains sections with theta evaluations `γ • f k`, for all `k`. -/
+/-- *Schur orthogonality for sections over a valuation ring.* Let {lean}`O` be a valuation ring with
+fraction field $`\mathbb{C}`, and {lean}`φ` a family of complex points of a scheme {lean}`X` over
+{lean}`O`, analytic everywhere and periodic under a full lattice {lean}`L`. Let {lean}`θ` be theta
+coordinates of positive type {lean}`D` along {lean}`φ`, without common zero, for finitely many
+sections $`s(i)` of a line bundle {lean}`M`, and {lean}`N` a unit of {lean}`O` with
+$`N L^{\perp} \subseteq L`. Suppose that for each $`a \in L^{\perp}` an endomorphism {lean}`g`
+applied to $`a` of {lean}`X` moves $`\varphi z` to $`\varphi (z + a)` and has a lift $`\Lambda a` to
+the sections of {lean}`M`, and that some $`u \in O` has $`u \cdot \Lambda a (\Lambda (-a) t) = t`
+for every section $`t`. Then for every finite family {lean}`f` of theta functions of type {lean}`D`,
+not all zero, there is $`\gamma \ne 0` such that every {lean}`O`-module $`P` of global sections of
+{lean}`M` that is stable under the $`\Lambda a` contains sections with theta evaluations
+$`\theta_i`, for all $`i`, if and only if it contains sections with theta evaluations
+$`\gamma \cdot f k`, for all $`k`. -/
 theorem exists_ne_zero_forall_exists_mem_thetaEval_eq_iff (hφ : ∀ z, IsAnalyticFamilyAt φ z)
     (hL : ∀ (l : L) (z : V), φ (z + l) = φ z)
     (h : HasThetaCoordinates M s (fun z ↦ (φ z).val) D θ) (hθ : ∀ z, ∃ i, θ z i ≠ 0)

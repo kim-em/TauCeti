@@ -8,21 +8,25 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.Complex
 public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 import TauCeti.Algebra.Homology.ModuleCat.FiniteFreeResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-coherence of bounded above affine complexes
 
-Three sufficient criteria for an object of `D(𝒪_{Spec R})` to be pseudo-coherent:
+Three sufficient criteria for an object of $`D(\mathcal{O}_{\operatorname{Spec} R})` to be
+pseudo-coherent:
 
-* `CochainComplex.isPseudoCoherentComplex_Q_obj_tilde_of_finite_free`: for any commutative ring
-  `R`, the sheafification `L~` of a bounded above complex `L` of finite free `R`-modules
-  represents a pseudo-coherent derived object.
-* `CochainComplex.isPseudoCoherentComplex_Q_obj_of_finite_homology`: for `R` Noetherian, a complex
-  of quasi-coherent sheaves whose complex of global sections has bounded above and finitely
+* {forward}`CochainComplex.isPseudoCoherentComplex_Q_obj_tilde_of_finite_free`: for any commutative
+  ring $`R`, the sheafification $`\widetilde{L}` of a bounded above complex $`L` of finite free
+  $`R`-modules represents a pseudo-coherent derived object.
+* {forward}`CochainComplex.isPseudoCoherentComplex_Q_obj_of_finite_homology`: for $`R` Noetherian, a
+  complex of quasi-coherent sheaves whose complex of global sections has bounded above and finitely
   generated cohomology represents a pseudo-coherent derived object.
-* `CochainComplex.isPseudoCoherentComplex_Q_obj_tilde_of_finite_projective`: for any commutative
-  ring `R`, the sheafification `P~` of a bounded above complex `P` of finitely generated projective
-  `R`-modules represents a pseudo-coherent derived object.
+* {forward}`CochainComplex.isPseudoCoherentComplex_Q_obj_tilde_of_finite_projective`: for any
+  commutative ring $`R`, the sheafification $`\widetilde{P}` of a bounded above complex $`P` of
+  finitely generated projective $`R`-modules represents a pseudo-coherent derived object.
 
 ## References
 
@@ -40,8 +44,8 @@ open AlgebraicGeometry Scheme.Modules TauCeti.AlgebraicGeometry.PseudoCoherence
 
 universe u w
 
-/-- On `Spec R`, the sheafification of a bounded above complex of finite free `R`-modules
-represents a pseudo-coherent derived object. -/
+/-- On {lean}`Spec R`, the sheafification of a bounded above complex of finite free
+{lean}`R`-modules represents a pseudo-coherent derived object. -/
 theorem isPseudoCoherentComplex_Q_obj_tilde_of_finite_free {R : CommRingCat.{u}}
     [HasDerivedCategory.{w} (Spec R).Modules] (L : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ)
     [L.IsStrictlyLE b] (hL : ∀ i, Module.Free R (L.X i) ∧ Module.Finite R (L.X i)) :
@@ -57,9 +61,10 @@ theorem isPseudoCoherentComplex_Q_obj_tilde_of_finite_free {R : CommRingCat.{u}}
     ⟨(tilde.functor R).mapIso (Module.Free.chooseBasis R (L.X i)).repr.toModuleIso ≪≫
       tildeFinsupp _⟩⟩
 
-/-- On `Spec R`, a bounded above complex `P` of finitely generated projective `R`-modules
-represents, through `M ↦ M~`, a pseudo-coherent object of `D(𝒪_{Spec R})` (compare Stacks,
-Lemma 36.10.2, Tag 08E7). The terms of `P~` need only be locally free of finite rank, not free. -/
+/-- On {lean}`Spec R`, a bounded above complex {lean}`P` of finitely generated projective
+{lean}`R`-modules represents, through $`M \mapsto \widetilde{M}`, a pseudo-coherent object of
+$`D(\mathcal{O}_{\operatorname{Spec} R})` (compare Stacks, Lemma 36.10.2, Tag 08E7). The terms of
+$`\widetilde{P}` need only be locally free of finite rank, not free. -/
 theorem isPseudoCoherentComplex_Q_obj_tilde_of_finite_projective {R : CommRingCat.{u}}
     [HasDerivedCategory.{w} (Spec R).Modules] (P : CochainComplex (ModuleCat.{u} R) ℤ) (b : ℤ)
     [P.IsStrictlyLE b] (hP : ∀ i, Module.Finite R (P.X i) ∧ Module.Projective R (P.X i)) :

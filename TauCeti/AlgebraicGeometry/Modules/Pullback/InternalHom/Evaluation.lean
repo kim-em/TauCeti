@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 public import TauCeti.CategoryTheory.Monoidal.Closed.Functor
 
+set_option doc.verso true
+
 /-!
 # Pullback and global sections of internal Homs
 

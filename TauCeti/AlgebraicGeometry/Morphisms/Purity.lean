@@ -19,79 +19,89 @@ import TauCeti.AlgebraicGeometry.Scheme.Regular.LocalRing
 import TauCeti.RingTheory.KrullDimension.Integral
 import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Purity of the branch locus for morphisms of schemes
 
-Let `f : X ⟶ Y` be locally of finite type over a locally Noetherian scheme `Y`, and let `x : X`
-be a point at which `f` is quasi-finite, the local ring `𝒪_{X,x}` is a normal domain and the
-local ring `𝒪_{Y,f x}` is a regular local ring of dimension `d ≥ 1`, at most that of `𝒪_{X,x}`.
-If `f` is unramified at every codimension-one generization of `x`, then `f` is étale on an open
-neighbourhood of `x`. This is purity of the branch locus (Stacks, Lemma 58.21.4 (0BMB); SGA 1,
-Exposé X, Théorème 3.1), stated here for the stalk forms of "unramified" and "étale at `x`".
-No global finiteness, dominance, normality or regularity is imposed.
+Let $`f : X \longrightarrow Y` be locally of finite type over a locally Noetherian scheme $`Y`, and
+let $`x : X` be a point at which $`f` is quasi-finite, the local ring $`\mathcal{O}_{X,x}` is a
+normal domain and the local ring $`\mathcal{O}_{Y,f x}` is a regular local ring of dimension
+$`d \ge 1`, at most that of $`\mathcal{O}_{X,x}`. If $`f` is unramified at every codimension-one
+generization of $`x`, then $`f` is étale on an open neighbourhood of $`x`. This is purity of the
+branch locus (Stacks, Lemma 58.21.4 (0BMB); SGA 1, Exposé X, Théorème 3.1), stated here for the
+stalk forms of "unramified" and "étale at $`x`". No global finiteness, dominance, normality or
+regularity is imposed.
 
 The local input is purity for regular local rings (Stacks, Lemma 58.21.3 (0BMA)), proved in every
-dimension at least two by `TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing`: every finite
-étale cover of the punctured spectrum of a regular local ring of dimension at least two extends
-across the closed point. Every localization of a regular local ring at a prime is again regular,
-so purity holds at every prime of height at least two of the target stalk.
+dimension at least two by
+{name (scope := "TauCeti.AlgebraicGeometry.FiniteEtale.Purity")}`TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing`:
+every finite étale cover of the punctured spectrum of a regular local ring of dimension at least two
+extends across the closed point. Every localization of a regular local ring at a prime is again
+regular, so purity holds at every prime of height at least two of the target stalk.
 
-The same statement holds with the Stacks Project's pointwise notions, which only ask `f` to be
-locally of finite type near `x` and unramified on neighbourhoods of the codimension-one
-generizations: restricting `f` to an open neighbourhood of `x` on which it is locally of finite
-type reduces it to the stalk form. Through the comparison of the stalks of `Spec S ⟶ Spec R` with
-the localizations of `S` and `R`, the stalk form also gives the affine statement for a finite type
-algebra `S` over a Noetherian ring `R` at a prime `q` of `S`, with unramifiedness at the primes of
-height one contained in `q`.
+The same statement holds with the Stacks Project's pointwise notions, which only ask $`f` to be
+locally of finite type near $`x` and unramified on neighbourhoods of the codimension-one
+generizations: restricting $`f` to an open neighbourhood of $`x` on which it is locally of finite
+type reduces it to the stalk form. Through the comparison of the stalks of
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` with the localizations of $`S` and
+$`R`, the stalk form also gives the affine statement for a finite type algebra $`S` over a
+Noetherian ring $`R` at a prime $`q` of $`S`, with unramifiedness at the primes of height one
+contained in $`q`.
 
 The finite-stalk version applies purity for finite normal algebras over the target stalk
-(`TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one`). The target stalk having
-dimension at most that of the source stalk makes the finite stalk map injective, hence its
-normal-domain target is torsion free. The general case uses an elementary étale neighbourhood
-isolating the chosen point (`AlgebraicGeometry.Scheme.Hom.exists_etale_square_finite_stalkMap`,
-Stacks 02LK): its finite horizontal map has a singleton fibre, so its stalk map really is finite.
-Étale invariance transports normality, regularity, dimension and the codimension-one unramifiedness
-hypothesis to this local model.
+({name}`TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one`). The target stalk having dimension
+at most that of the source stalk makes the finite stalk map injective, hence its normal-domain
+target is torsion free. The general case uses an elementary étale neighbourhood isolating the chosen
+point ({name}`AlgebraicGeometry.Scheme.Hom.exists_etale_square_finite_stalkMap`, Stacks 02LK): its
+finite horizontal map has a singleton fibre, so its stalk map really is finite. Étale invariance
+transports normality, regularity, dimension and the codimension-one unramifiedness hypothesis to
+this local model.
 
 Under the global hypotheses of SGA 1, Exposé X, Théorème 3.1, purity of the branch locus becomes a
-statement about loci. Let `f : X ⟶ Y` be a dominant morphism of integral schemes, locally of
-finite type and locally quasi-finite, with `X` normal and `Y` regular, and suppose the
-ramification locus of `f` is not all of `X`. Then every point `z` of the ramification locus with
-no proper generization in it has `dim 𝒪_{X,z} = 1`: as the locus is closed and misses the
-generic point, `dim 𝒪_{X,z} ≥ 1`, and if it were at least two, every codimension-one
-generization of `z` would be unramified, so purity of the branch locus would make `f` étale at
-`z`. Since `dim 𝒪_{X,z} = dim 𝒪_{Y,f z}` for such morphisms, the maximal points of the branch locus
-have codimension one as well. Every ramified point generizes to such a maximal one, so the
-ramification locus is the union of the closures of its codimension-one points. So is the branch
-locus when it is closed, for instance when `f` is a closed map such as a finite morphism: the
-branch locus is then empty or of pure codimension one. The hypothesis on the ramification locus
-cannot be dropped: the relative Frobenius of the affine line in characteristic `p` is ramified
-everywhere. As a global consequence, such a morphism, unramified at the generic point of `X`, is
-étale as soon as it is unramified at every point of codimension one, since a ramified point would
-generize to a maximal one, of codimension one.
+statement about loci. Let $`f : X \longrightarrow Y` be a dominant morphism of integral schemes,
+locally of finite type and locally quasi-finite, with $`X` normal and $`Y` regular, and suppose the
+ramification locus of $`f` is not all of $`X`. Then every point $`z` of the ramification locus with
+no proper generization in it has $`\dim \mathcal{O}_{X,z} = 1`: as the locus is closed and misses
+the generic point, $`\dim \mathcal{O}_{X,z} \ge 1`, and if it were at least two, every
+codimension-one generization of $`z` would be unramified, so purity of the branch locus would make
+$`f` étale at $`z`. Since $`\dim \mathcal{O}_{X,z} = \dim \mathcal{O}_{Y,f z}` for such morphisms,
+the maximal points of the branch locus have codimension one as well. Every ramified point generizes
+to such a maximal one, so the ramification locus is the union of the closures of its codimension-one
+points. So is the branch locus when it is closed, for instance when $`f` is a closed map such as a
+finite morphism: the branch locus is then empty or of pure codimension one. The hypothesis on the
+ramification locus cannot be dropped: the relative Frobenius of the affine line in characteristic
+$`p` is ramified everywhere. As a global consequence, such a morphism, unramified at the generic
+point of $`X`, is étale as soon as it is unramified at every point of codimension one, since a
+ramified point would generize to a maximal one, of codimension one.
 
 ## Main results
 
-* `Scheme.Hom.exists_etale_of_finite_stalkMap`: purity of the branch locus at `x` when the stalk
-  map is finite.
-* `Scheme.Hom.exists_etale_of_formallyUnramified_stalk_codimOne`: purity of the branch locus at
-  `x` (Stacks, Lemma 58.21.4 (0BMB)), in stalk form.
-* `Scheme.Hom.etaleAt_of_unramifiedAt_codimOne`: the same with Stacks' pointwise notions of
-  quasi-finite and unramified at a point.
-* `TauCeti.Algebra.isEtaleAt_of_isUnramifiedAt_height_eq_one`: the affine form, for a finite type
-  algebra over a Noetherian ring.
-* `Scheme.Hom.ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus`,
-  `Scheme.Hom.ringKrullDim_stalk_eq_one_of_maximal_branchLocus`: the maximal points of the
-  ramification and branch loci have codimension one (SGA 1, Exposé X, Théorème 3.1).
-* `Scheme.Hom.mem_ramificationLocus_iff_exists_codimensionOnePoint`,
-  `Scheme.Hom.mem_branchLocus_iff_exists_codimensionOnePoint`: the ramification locus, and a
-  closed branch locus (for instance of a finite morphism), have pure codimension one.
-* `Scheme.Hom.etale_iff_formallyUnramified_stalk_codimOne`: a dominant, locally finite type,
-  locally quasi-finite morphism from a normal integral scheme to a regular scheme, unramified at
-  the generic point, is étale iff it is unramified at every point of codimension one.
-* `Scheme.Hom.etale_of_etaleAt_codimOne`: the same criterion for a morphism étale on a
-  neighbourhood of the generic point of `X`, for instance a finite generically étale cover.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_etale_of_finite_stalkMap)}`Scheme.Hom.exists_etale_of_finite_stalkMap`:
+  purity of the branch locus at $`x` when the stalk map is finite.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_etale_of_formallyUnramified_stalk_codimOne)}`Scheme.Hom.exists_etale_of_formallyUnramified_stalk_codimOne`:
+  purity of the branch locus at $`x` (Stacks, Lemma 58.21.4 (0BMB)), in stalk form.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.etaleAt_of_unramifiedAt_codimOne)}`Scheme.Hom.etaleAt_of_unramifiedAt_codimOne`:
+  the same with Stacks' pointwise notions of quasi-finite and unramified at a point.
+* {forward}`TauCeti.Algebra.isEtaleAt_of_isUnramifiedAt_height_eq_one`: the affine form, for a
+  finite type algebra over a Noetherian ring.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus)}`Scheme.Hom.ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_eq_one_of_maximal_branchLocus)}`Scheme.Hom.ringKrullDim_stalk_eq_one_of_maximal_branchLocus`:
+  the maximal points of the ramification and branch loci have codimension one (SGA 1, Exposé X,
+  Théorème 3.1).
+* {forward (full := AlgebraicGeometry.Scheme.Hom.mem_ramificationLocus_iff_exists_codimensionOnePoint)}`Scheme.Hom.mem_ramificationLocus_iff_exists_codimensionOnePoint`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.mem_branchLocus_iff_exists_codimensionOnePoint)}`Scheme.Hom.mem_branchLocus_iff_exists_codimensionOnePoint`:
+  the ramification locus, and a closed branch locus (for instance of a finite morphism), have pure
+  codimension one.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.etale_iff_formallyUnramified_stalk_codimOne)}`Scheme.Hom.etale_iff_formallyUnramified_stalk_codimOne`:
+  a dominant, locally finite type, locally quasi-finite morphism from a normal integral scheme to a
+  regular scheme, unramified at the generic point, is étale iff it is unramified at every point of
+  codimension one.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.etale_of_etaleAt_codimOne)}`Scheme.Hom.etale_of_etaleAt_codimOne`:
+  the same criterion for a morphism étale on a neighbourhood of the generic point of $`X`, for
+  instance a finite generically étale cover.
 
 ## References
 
@@ -99,7 +109,7 @@ generize to a maximal one, of codimension one.
   branch locus.
 * [The Stacks Project, Lemma 58.21.3](https://stacks.math.columbia.edu/tag/0BMA), purity for
   regular local rings.
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé X, Théorème 3.1.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé X, Théorème 3.1.
 -/
 
 public section
@@ -112,10 +122,11 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}}
 
-/-- Purity of the branch locus at a point where the stalk map is finite: if `f` is locally of
-finite presentation, `𝒪_{X,x}` is a normal domain, `𝒪_{Y,f x}` is a regular local ring of positive
-dimension at most that of `𝒪_{X,x}`, and `f` is unramified at every codimension-one generization
-of `x`, then `f` is étale on an open neighbourhood of `x`. -/
+/-- Purity of the branch locus at a point where the stalk map is finite: if {lean}`f` is locally of
+finite presentation, $`\mathcal{O}_{X,x}` is a normal domain, $`\mathcal{O}_{Y,f x}` is a regular
+local ring of positive dimension at most that of $`\mathcal{O}_{X,x}`, and {lean}`f` is unramified
+at every codimension-one generization of {lean}`x`, then {lean}`f` is étale on an open neighbourhood
+of {lean}`x`. -/
 theorem exists_etale_of_finite_stalkMap (f : X ⟶ Y)
     [LocallyOfFinitePresentation f] (x : X) [IsDomain (X.presheaf.stalk x)]
     [IsIntegrallyClosed (X.presheaf.stalk x)] [IsRegularLocalRing (Y.presheaf.stalk (f x))]
@@ -141,11 +152,12 @@ theorem exists_etale_of_finite_stalkMap (f : X ⟶ Y)
     ⟨RingHom.flat_algebraMap_iff.mpr inferInstance,
       RingHom.formallyUnramified_algebraMap.mpr inferInstance⟩
 
-/-- **Purity of the branch locus.** Let `f : X ⟶ Y` be locally of finite type over a locally
-Noetherian scheme, and `x : X` a point at which `f` is quasi-finite, `𝒪_{X,x}` is a normal domain
-and `𝒪_{Y,f x}` is a regular local ring of dimension `d ≥ 1`, at most the dimension of `𝒪_{X,x}`.
-If the stalk map of `f` is formally unramified at every codimension-one generization of `x`, then
-`f` is étale on an open neighbourhood of `x`. -/
+/-- *Purity of the branch locus.* Let $`f : X \longrightarrow Y` be locally of finite type over a
+locally Noetherian scheme, and $`x : X` a point at which {lean}`f` is quasi-finite,
+$`\mathcal{O}_{X,x}` is a normal domain and $`\mathcal{O}_{Y,f x}` is a regular local ring of
+dimension $`d \ge 1`, at most the dimension of $`\mathcal{O}_{X,x}`. If the stalk map of {lean}`f`
+is formally unramified at every codimension-one generization of {lean}`x`, then {lean}`f` is étale
+on an open neighbourhood of {lean}`x`. -/
 @[stacks 0BMB]
 theorem exists_etale_of_formallyUnramified_stalk_codimOne (f : X ⟶ Y)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f] (x : X)
@@ -180,14 +192,15 @@ theorem exists_etale_of_formallyUnramified_stalk_codimOne (f : X ⟶ Y)
     (by rw [hYdim, ← hXdim]; exact hdim) (hYdim ▸ hpos)
     ((formallyUnramified_stalk_codimOne_iff_of_etale_square f f' e b hw x').mp hunram)
 
-/-- **Purity of the branch locus with Stacks' pointwise notions.** Let `f : X ⟶ Y` be a morphism
-to a locally Noetherian scheme, quasi-finite at `x` in the sense of the Stacks Project (locally of
-finite type on an open neighbourhood of `x`, and `f.QuasiFiniteAt x`), with `𝒪_{X,x}` a normal
-domain and `𝒪_{Y,f x}` a regular local ring of dimension `d ≥ 1`, at most the dimension of
-`𝒪_{X,x}`. If `f` is unramified, in the sense of Stacks, Definition 29.36.1 (02G4), at every
-codimension-one generization of `x`, then `f` is étale on an open neighbourhood of `x`. Unlike
-`exists_etale_of_formallyUnramified_stalk_codimOne`, `f` need not be locally of finite type away
-from `x`. -/
+/-- *Purity of the branch locus with Stacks' pointwise notions.* Let $`f : X \longrightarrow Y` be a
+morphism to a locally Noetherian scheme, quasi-finite at {lean}`x` in the sense of the Stacks
+Project (locally of finite type on an open neighbourhood of {lean}`x`, and
+{lean}`f.QuasiFiniteAt x`), with $`\mathcal{O}_{X,x}` a normal domain and $`\mathcal{O}_{Y,f x}` a
+regular local ring of dimension $`d \ge 1`, at most the dimension of $`\mathcal{O}_{X,x}`. If
+{lean}`f` is unramified, in the sense of Stacks, Definition 29.36.1 (02G4), at every codimension-one
+generization of {lean}`x`, then {lean}`f` is étale on an open neighbourhood of {lean}`x`. Unlike
+{name}`exists_etale_of_formallyUnramified_stalk_codimOne`, {lean}`f` need not be locally of finite
+type away from {lean}`x`. -/
 @[stacks 0BMB "Stacks form"]
 theorem etaleAt_of_unramifiedAt_codimOne (f : X ⟶ Y) [IsLocallyNoetherian Y]
     (x : X) [IsDomain (X.presheaf.stalk x)] [IsIntegrallyClosed (X.presheaf.stalk x)]
@@ -223,11 +236,11 @@ theorem etaleAt_of_unramifiedAt_codimOne (f : X ⟶ Y) [IsLocallyNoetherian Y]
 
 variable (f : X ⟶ Y)
 
-/-- **Purity of the ramification locus.** Let `f : X ⟶ Y` be a dominant morphism of integral
-schemes, locally of finite type over a locally Noetherian scheme, whose ramification locus is not
-all of `X`. Let `z` be a point of the ramification locus with no proper generization in it, at
-which `f` is quasi-finite, `𝒪_{X,z}` is integrally closed and `𝒪_{Y,f z}` is a regular local ring.
-Then `𝒪_{X,z}` has dimension one. -/
+/-- *Purity of the ramification locus.* Let $`f : X \longrightarrow Y` be a dominant morphism of
+integral schemes, locally of finite type over a locally Noetherian scheme, whose ramification locus
+is not all of {lean}`X`. Let {lean}`z` be a point of the ramification locus with no proper
+generization in it, at which {lean}`f` is quasi-finite, $`\mathcal{O}_{X,z}` is integrally closed
+and $`\mathcal{O}_{Y,f z}` is a regular local ring. Then $`\mathcal{O}_{X,z}` has dimension one. -/
 @[stacks 0BMB "consequence: the maximal points of the ramification locus have codimension one;
 SGA 1, Exposé X, Théorème 3.1"]
 theorem ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus
@@ -257,11 +270,11 @@ theorem ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus
       exact h₂.ne' hx
   exact mem_nonEtaleLocus_iff.mp (f.ramificationLocus_subset_nonEtaleLocus hz) ⟨U, hzU, hU⟩
 
-/-- **Purity of the branch locus as a locus.** Let `f : X ⟶ Y` be a dominant morphism of integral
-schemes, locally of finite type and locally quasi-finite over a locally Noetherian scheme, with
-`X` normal, whose ramification locus is not all of `X`. Let `y` be a point of the branch locus
-with no proper generization in it, at which `𝒪_{Y,y}` is a regular local ring. Then `𝒪_{Y,y}` has
-dimension one. -/
+/-- *Purity of the branch locus as a locus.* Let $`f : X \longrightarrow Y` be a dominant morphism
+of integral schemes, locally of finite type and locally quasi-finite over a locally Noetherian
+scheme, with {lean}`X` normal, whose ramification locus is not all of {lean}`X`. Let {lean}`y` be a
+point of the branch locus with no proper generization in it, at which $`\mathcal{O}_{Y,y}` is a
+regular local ring. Then $`\mathcal{O}_{Y,y}` has dimension one. -/
 @[stacks 0BMB "consequence: the maximal points of the branch locus have codimension one;
 SGA 1, Exposé X, Théorème 3.1"]
 theorem ringKrullDim_stalk_eq_one_of_maximal_branchLocus
@@ -276,11 +289,11 @@ theorem ringKrullDim_stalk_eq_one_of_maximal_branchLocus
   rw [← f.ringKrullDim_stalk_eq_of_quasiFiniteAt (f.quasiFiniteAt z)]
   exact f.ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus hR hz hzmax (f.quasiFiniteAt z)
 
-/-- **The ramification locus has pure codimension one.** Let `f : X ⟶ Y` be a dominant morphism,
-locally of finite type and locally quasi-finite, from a normal integral scheme to a regular
-scheme, whose ramification locus is not all of `X`. Then a point of `X` is ramified exactly when
-it is a specialization of a ramified point of codimension one: the closed ramification locus is
-the union of the closures of its codimension-one points. -/
+/-- *The ramification locus has pure codimension one.* Let $`f : X \longrightarrow Y` be a dominant
+morphism, locally of finite type and locally quasi-finite, from a normal integral scheme to a
+regular scheme, whose ramification locus is not all of {lean}`X`. Then a point of {lean}`X` is
+ramified exactly when it is a specialization of a ramified point of codimension one: the closed
+ramification locus is the union of the closures of its codimension-one points. -/
 theorem mem_ramificationLocus_iff_exists_codimensionOnePoint
     [IsIntegral X] [IsDominant f] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     [TauCeti.AlgebraicGeometry.IsNormalScheme X] [TauCeti.AlgebraicGeometry.IsRegular Y]
@@ -297,12 +310,12 @@ theorem mem_ramificationLocus_iff_exists_codimensionOnePoint
   rw [ringKrullDim_stalk_eq_coheight] at h
   exact ⟨⟨z, mod_cast h⟩, hz, hzx⟩
 
-/-- **Branch points generize from codimension-one branch points.** Let `f : X ⟶ Y` be a dominant
-morphism, locally of finite type and locally quasi-finite, from a normal integral scheme to a
-regular scheme, whose ramification locus is not all of `X`. Then every point of the branch locus
-is a specialization of a point of the branch locus of codimension one. No closedness of the
-branch locus is needed; `mem_branchLocus_iff_exists_codimensionOnePoint` adds the converse when
-the branch locus is closed. -/
+/-- *Branch points generize from codimension-one branch points.* Let $`f : X \longrightarrow Y` be a
+dominant morphism, locally of finite type and locally quasi-finite, from a normal integral scheme to
+a regular scheme, whose ramification locus is not all of {lean}`X`. Then every point of the branch
+locus is a specialization of a point of the branch locus of codimension one. No closedness of the
+branch locus is needed; {forward}`mem_branchLocus_iff_exists_codimensionOnePoint` adds the converse
+when the branch locus is closed. -/
 theorem exists_codimensionOnePoint_of_mem_branchLocus
     [IsIntegral X] [IsDominant f] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     [TauCeti.AlgebraicGeometry.IsNormalScheme X] [TauCeti.AlgebraicGeometry.IsRegular Y]
@@ -319,12 +332,13 @@ theorem exists_codimensionOnePoint_of_mem_branchLocus
   rw [ringKrullDim_stalk_eq_coheight, ringKrullDim_stalk_eq_coheight, p.property] at h
   exact ⟨⟨f p, mod_cast h.symm⟩, mem_branchLocus_iff.mpr ⟨p, hp, rfl⟩, hpx.map f.continuous⟩
 
-/-- **The branch locus has pure codimension one.** Let `f : X ⟶ Y` be a dominant morphism, locally
-of finite type and locally quasi-finite, from a normal integral scheme to a regular scheme, whose
-ramification locus is not all of `X` and whose branch locus is closed (for instance, `f` is a
-closed map, see `isClosed_branchLocus_of_isClosedMap`, or finite, see `isClosed_branchLocus`).
-Then a point of `Y` lies in the branch locus exactly when it is a specialization of a branch point
-of codimension one: the branch locus is empty or of pure codimension one. -/
+/-- *The branch locus has pure codimension one.* Let $`f : X \longrightarrow Y` be a dominant
+morphism, locally of finite type and locally quasi-finite, from a normal integral scheme to a
+regular scheme, whose ramification locus is not all of {lean}`X` and whose branch locus is closed
+(for instance, {lean}`f` is a closed map, see {name}`isClosed_branchLocus_of_isClosedMap`, or
+finite, see {name}`isClosed_branchLocus`). Then a point of {lean}`Y` lies in the branch locus
+exactly when it is a specialization of a branch point of codimension one: the branch locus is empty
+or of pure codimension one. -/
 theorem mem_branchLocus_iff_exists_codimensionOnePoint
     [IsIntegral X] [IsDominant f] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     [TauCeti.AlgebraicGeometry.IsNormalScheme X] [TauCeti.AlgebraicGeometry.IsRegular Y]
@@ -334,11 +348,12 @@ theorem mem_branchLocus_iff_exists_codimensionOnePoint
   ⟨f.exists_codimensionOnePoint_of_mem_branchLocus hR,
     fun ⟨_, hp, hpy⟩ ↦ hpy.mem_closed hB hp⟩
 
-/-- **Étaleness is detected in codimension one.** Let `f : X ⟶ Y` be a dominant morphism, locally
-of finite type and locally quasi-finite, from a normal integral scheme to a regular scheme,
-unramified at the generic point of `X` (equivalently, étale on a neighbourhood of it, or separable
-on function fields). Then `f` is étale iff its stalk map is formally unramified at every point of
-`X` whose local ring has dimension one. Finite dominant morphisms are an instance. -/
+/-- *Étaleness is detected in codimension one.* Let $`f : X \longrightarrow Y` be a dominant
+morphism, locally of finite type and locally quasi-finite, from a normal integral scheme to a
+regular scheme, unramified at the generic point of {lean}`X` (equivalently, étale on a neighbourhood
+of it, or separable on function fields). Then {lean}`f` is étale iff its stalk map is formally
+unramified at every point of {lean}`X` whose local ring has dimension one. Finite dominant morphisms
+are an instance. -/
 theorem etale_iff_formallyUnramified_stalk_codimOne
     [IsIntegral X] [IsDominant f] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     [TauCeti.AlgebraicGeometry.IsNormalScheme X] [TauCeti.AlgebraicGeometry.IsRegular Y]
@@ -358,14 +373,15 @@ theorem etale_iff_formallyUnramified_stalk_codimOne
   exact mem_ramificationLocus_iff.mp hz (h z
     (f.ringKrullDim_stalk_eq_one_of_maximal_ramificationLocus hR hz hzmax (f.quasiFiniteAt z)))
 
-/-- **Purity for generically étale covers.** Let `f : X ⟶ Y` be a dominant morphism, locally of
-finite type and locally quasi-finite (for instance finite), from a normal integral scheme to a
-regular scheme, which is étale on an open neighbourhood of the generic point of `X`; by
-`etaleAt_genericPoint_iff_isSeparable_functionField` this says that the extension of function
-fields is separable. Then `f` is étale iff its stalk map is formally unramified at every point of
-`X` whose local ring has dimension one. Generic étaleness cannot be dropped: for the purely
-inseparable extension `Spec 𝔽_p(t^{1/p}) ⟶ Spec 𝔽_p(t)` the right-hand side holds vacuously and
-`f` is not étale. -/
+/-- *Purity for generically étale covers.* Let $`f : X \longrightarrow Y` be a dominant morphism,
+locally of finite type and locally quasi-finite (for instance finite), from a normal integral scheme
+to a regular scheme, which is étale on an open neighbourhood of the generic point of {lean}`X`; by
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Etale.Generic")}`AlgebraicGeometry.Scheme.Hom.etaleAt_genericPoint_iff_isSeparable_functionField`
+this says that the extension of function fields is separable. Then {lean}`f` is étale iff its stalk
+map is formally unramified at every point of {lean}`X` whose local ring has dimension one. Generic
+étaleness cannot be dropped: for the purely inseparable extension
+$`\operatorname{Spec} \mathbb{F}_p(t^{1/p}) \longrightarrow \operatorname{Spec} \mathbb{F}_p(t)` the
+right-hand side holds vacuously and {lean}`f` is not étale. -/
 theorem etale_of_etaleAt_codimOne
     [IsIntegral X] [IsDominant f] [LocallyOfFiniteType f] [LocallyQuasiFinite f]
     [TauCeti.AlgebraicGeometry.IsNormalScheme X] [TauCeti.AlgebraicGeometry.IsRegular Y]
@@ -384,11 +400,12 @@ open _root_.AlgebraicGeometry
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **Purity of the branch locus for finite type algebras.** Let `S` be a finite type algebra over
-a Noetherian ring `R` and `q` a prime of `S` at which `S` is quasi-finite over `R`, with `S_q` a
-normal domain and `R_p` a regular local ring, where `p = q ∩ R`, of height `d ≥ 1` at most that of
-`q`. If `S` is unramified over `R` at every prime `q' ≤ q` of height one, then `S` is étale over
-`R` at `q`. -/
+/-- *Purity of the branch locus for finite type algebras.* Let {lean}`S` be a finite type algebra
+over a Noetherian ring {lean}`R` and {lean}`q` a prime of {lean}`S` at which {lean}`S` is
+quasi-finite over {lean}`R`, with $`S_q` a normal domain and $`R_p` a regular local ring, where
+$`p = q \cap R`, of height $`d \ge 1` at most that of {lean}`q`. If {lean}`S` is unramified over
+{lean}`R` at every prime $`q' \le q` of height one, then {lean}`S` is étale over {lean}`R` at
+{lean}`q`. -/
 @[stacks 0BMB "affine form"]
 theorem isEtaleAt_of_isUnramifiedAt_height_eq_one [IsNoetherianRing R]
     [Algebra.FiniteType R S] (q : Ideal S) [q.IsPrime] [IsDomain (Localization.AtPrime q)]

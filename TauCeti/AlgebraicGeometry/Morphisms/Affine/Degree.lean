@@ -8,25 +8,29 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Localization
 public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import Mathlib.Tactic.Algebraize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of the coordinate rings of a dominant affine morphism
 
-Let `f : X ⟶ Y` be a dominant affine morphism of integral schemes, and `f^* : K(Y) ⟶ K(X)` its
-pullback of rational functions. Over a nonempty affine open `U` of `Y`, the coordinate ring
-`Γ(X, f⁻¹ U)` has rank `[K(X) : f^* K(Y)]` over `Γ(Y, U)`
-(`AlgebraicGeometry.Scheme.Hom.finrank_appLE_eq_finrank_fieldRange_functionFieldMap`). Both
-coordinate rings are domains whose fraction fields are the function fields, `f^*` extends the map
+Let $`f : X \longrightarrow Y` be a dominant affine morphism of integral schemes, and
+$`f^* : K(Y) \longrightarrow K(X)` its pullback of rational functions. Over a nonempty affine open
+$`U` of $`Y`, the coordinate ring $`\Gamma(X, f^{-1} U)` has rank $`[K(X) : f^* K(Y)]` over
+$`\Gamma(Y, U)`
+({forward}`AlgebraicGeometry.Scheme.Hom.finrank_appLE_eq_finrank_fieldRange_functionFieldMap`). Both
+coordinate rings are domains whose fraction fields are the function fields, $`f^*` extends the map
 of coordinate rings, and the rank of a torsion-free module over a domain is the dimension after
-passing to fraction fields (`IsFractionRing.finrank_eq`). No finiteness or flatness is needed.
+passing to fraction fields ({name}`IsFractionRing.finrank_eq`). No finiteness or flatness is needed.
 
 This computes the rank of a finite flat dominant morphism of integral schemes
-(`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`) and the rank of
-the semilocal rings in the projection formula for finite dominant morphisms
-(`AlgebraicGeometry.Scheme.Hom.finsum_residueDegree_mul_toNat_ord_eq_finrank_mul_toNat_ord`).
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Finite.Flat.Degree")}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`)
+and the rank of the semilocal rings in the projection formula for finite dominant morphisms
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Finite.ProjectionFormula")}`AlgebraicGeometry.Scheme.Hom.finsum_residueDegree_mul_toNat_ord_eq_finrank_mul_toNat_ord`).
 
-As for the degree of a finite flat morphism, the degree is stated as the dimension of `K(X)` over
-the subfield `f^* K(Y)`, avoiding an algebra structure on `K(X)` over `K(Y)`.
+As for the degree of a finite flat morphism, the degree is stated as the dimension of $`K(X)` over
+the subfield $`f^* K(Y)`, avoiding an algebra structure on $`K(X)` over $`K(Y)`.
 -/
 
 public section
@@ -39,10 +43,11 @@ open CategoryTheory
 
 variable {X Y : Scheme.{u}}
 
-/-- **The rank of the coordinate rings of a dominant affine morphism.** For a dominant affine
-morphism `f : X ⟶ Y` of integral schemes and a nonempty affine open `U` of `Y`, the ring
-`Γ(X, f⁻¹ U)` has rank `[K(X) : f^* K(Y)]` over `Γ(Y, U)`, the algebra structure being given by
-`f`. No finiteness or flatness is needed: the rank is that of the fraction fields. -/
+/-- *The rank of the coordinate rings of a dominant affine morphism.* For a dominant affine morphism
+$`f : X \longrightarrow Y` of integral schemes and a nonempty affine open {lean}`U` of {lean}`Y`,
+the ring $`\Gamma(X, f^{-1} U)` has rank $`[K(X) : f^* K(Y)]` over $`\Gamma(Y, U)`, the algebra
+structure being given by {lean}`f`. No finiteness or flatness is needed: the rank is that of the
+fraction fields. -/
 theorem Scheme.Hom.finrank_appLE_eq_finrank_fieldRange_functionFieldMap (f : X ⟶ Y)
     [IsIntegral X] [IsIntegral Y] [IsAffineHom f] [IsDominant f] {U : Y.Opens}
     (hU : IsAffineOpen U) [Nonempty U] :

@@ -11,57 +11,71 @@ public import TauCeti.Algebra.Category.ModuleCat.Monoidal.GradedRing
 public import TauCeti.RingTheory.GradedAlgebra.DirectSum
 public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import Mathlib.RingTheory.GradedAlgebra.RingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded rings of sections of graded algebras
 
-Let `A = ⨁ₙ Aₙ` be a graded algebra on a scheme `X` and let `U` be an open of `X`.
-The sections `Γ(Aₙ, U)` of the homogeneous components carry a native graded multiplication
-`Γ(Aᵢ, U) × Γ(Aⱼ, U) → Γ(Aᵢ₊ⱼ, U)`: the homogeneous multiplication `Aᵢ ⊗ Aⱼ ⟶ Aᵢ₊ⱼ` applied to
-the image of `x ⊗ₜ y` in the sections of the tensor product. Together with the unit
-`Γ(X, U) → Γ(A₀, U)` this makes the family `n ↦ Γ(Aₙ, U)` a graded commutative `Γ(X, U)`-algebra,
-so that `⨁ n, Γ(Aₙ, U)` is a commutative `Γ(X, U)`-algebra graded by its summands. Over an affine
-open this is the graded ring whose homogeneous pieces are the modules corresponding to the `Aₙ`
-when they are quasicoherent; it is the input of affine-local constructions with graded algebras,
-such as their relative spectra and relative `Proj`.
+Let $`A = \bigoplus_n A_n` be a graded algebra on a scheme $`X` and let $`U` be an open of $`X`. The
+sections $`\Gamma(A_n, U)` of the homogeneous components carry a native graded multiplication
+$`\Gamma(A_i, U) \times \Gamma(A_j, U) \to \Gamma(A_{i+j}, U)`: the homogeneous multiplication
+$`A_i \otimes A_j \longrightarrow A_{i+j}` applied to the image of $`x \otimes y` in the sections of
+the tensor product. Together with the unit $`\Gamma(X, U) \to \Gamma(A_0, U)` this makes the family
+$`n \mapsto \Gamma(A_n, U)` a graded commutative $`\Gamma(X, U)`-algebra, so that
+$`\bigoplus n, \Gamma(A_n, U)` is a commutative $`\Gamma(X, U)`-algebra graded by its summands. Over
+an affine open this is the graded ring whose homogeneous pieces are the modules corresponding to the
+$`A_n` when they are quasicoherent; it is the input of affine-local constructions with graded
+algebras, such as their relative spectra and relative $`\operatorname{Proj}`.
 
-The graded laws are obtained by transporting the homogeneous laws of `A` along the lax braided
-sections functor `Scheme.Modules.sectionsFunctor U`
-(`CategoryTheory.GradedObject.mul_assoc_of_laxMonoidal` and its companions), and the graded ring
-is then assembled by `TauCeti.ModuleCat.gCommRingOfHomogeneous`.
+The graded laws are obtained by transporting the homogeneous laws of $`A` along the lax braided
+sections functor
+{name (full := AlgebraicGeometry.Scheme.Modules.sectionsFunctor)}`Scheme.Modules.sectionsFunctor` at
+$`U` ({name}`CategoryTheory.GradedObject.mul_assoc_of_laxMonoidal` and its companions), and the
+graded ring is then assembled by {name}`TauCeti.ModuleCat.gCommRingOfHomogeneous`.
 
 This is the graded analogue of the ungraded construction of
-`TauCeti/AlgebraicGeometry/Modules/Algebra/Sections.lean`, whose
-`CategoryTheory.CommMon.commRingSections`, `CategoryTheory.CommMon.restrictSections` and
-`CategoryTheory.CommMon.toSectionsPresheaf` give the sections of a commutative `𝒪_X`-algebra
-their ring structure, restriction maps and structure morphism; the restriction and naturality
-arguments here follow the proofs there.
+{module -checked}`TauCeti.AlgebraicGeometry.Modules.Algebra.Sections`, whose
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Algebra.Sections")}`CategoryTheory.CommMon.commRingSections`,
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Algebra.Sections")}`CategoryTheory.CommMon.restrictSections`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Algebra.Sections")}`CategoryTheory.CommMon.toSectionsPresheaf`
+give the sections of a commutative $`\mathcal{O}_X`-algebra their ring structure, restriction maps
+and structure morphism; the restriction and naturality arguments here follow the proofs there.
 
 ## Main declarations
 
-* `CategoryTheory.CommMon.gCommRingSections` and
-  `CategoryTheory.CommMon.gAlgebraSections`: the graded
-  commutative `Γ(X, U)`-algebra structure on `n ↦ Γ(Aₙ, U)`, characterized by
-  `sections_gMul_def`, `sections_gOne_def` and `gAlgebraSections_toFun`;
-* `CategoryTheory.CommMon.finite_sections_zero_of_isIso_one`: when the unit `𝒪_X ⟶ A₀` is an
-  isomorphism, the degree-zero sections are a finite module over the sections of `X`;
-* `CategoryTheory.CommMon.gradedSectionsGrading`: the grading of `⨁ n, Γ(Aₙ, U)` by its
-  summands, as an internally graded algebra in the sense of `GradedAlgebra`;
-* `CategoryTheory.CommMon.map_gMul_sections`: restriction of sections preserves the homogeneous
-  multiplication;
-* `CategoryTheory.CommMon.restrictGradedSections`: restriction of
-  sections along `V ≤ U`, a degree-preserving ring homomorphism, assembled into the presheaf of
-  commutative rings `gradedSectionsPresheaf` under the structure presheaf of `X`
-  (`toGradedSectionsPresheaf`); its graded form is
-  `CategoryTheory.CommMon.restrictGradedSectionsGradedHom`;
-* `CategoryTheory.CommMon.gradedSectionsMap`: the degree-preserving
-  `Γ(X, U)`-algebra homomorphism induced by a morphism of graded algebras, natural in `U`
-  (`gradedSectionsPresheafMap`); its graded form is
-  `CategoryTheory.CommMon.gradedSectionsGradedHom`, which is surjective onto a homogeneous
-  component over an affine open when the morphism is an epimorphism of quasicoherent sheaves in
-  that degree (`grade_subset_range_gradedSectionsGradedHom_of_epi`), so `gradedSectionsMap` is
-  surjective there when the morphism is an epimorphism in every degree
-  (`range_gradedSectionsMap_eq_top_of_epi`).
+* {forward}`CategoryTheory.CommMon.gCommRingSections` and
+  {forward}`CategoryTheory.CommMon.gAlgebraSections`: the graded commutative $`\Gamma(X, U)`-algebra
+  structure on $`n \mapsto \Gamma(A_n, U)`, characterized by
+  {forward (full := CategoryTheory.CommMon.sections_gMul_def)}`sections_gMul_def`,
+  {forward (full := CategoryTheory.CommMon.sections_gOne_def)}`sections_gOne_def` and
+  {forward (full := CategoryTheory.CommMon.gAlgebraSections_toFun)}`gAlgebraSections_toFun`;
+* {forward}`CategoryTheory.CommMon.finite_sections_zero_of_isIso_one`: when the unit
+  $`\mathcal{O}_X \longrightarrow A_0` is an isomorphism, the degree-zero sections are a finite
+  module over the sections of $`X`;
+* {forward}`CategoryTheory.CommMon.gradedSectionsGrading`: the grading of
+  $`\bigoplus n, \Gamma(A_n, U)` by its summands, as an internally graded algebra in the sense of
+  {name}`GradedAlgebra`;
+* {forward}`CategoryTheory.CommMon.map_gMul_sections`: restriction of sections preserves the
+  homogeneous multiplication;
+* {forward}`CategoryTheory.CommMon.restrictGradedSections`: restriction of sections along
+  $`V \le U`, a degree-preserving ring homomorphism, assembled into the presheaf of commutative
+  rings {forward (full := CategoryTheory.CommMon.gradedSectionsPresheaf)}`gradedSectionsPresheaf`
+  under the structure presheaf of $`X`
+  ({forward (full := CategoryTheory.CommMon.toGradedSectionsPresheaf)}`toGradedSectionsPresheaf`);
+  its graded form is {forward}`CategoryTheory.CommMon.restrictGradedSectionsGradedHom`;
+* {forward}`CategoryTheory.CommMon.gradedSectionsMap`: the degree-preserving $`\Gamma(X, U)`-algebra
+  homomorphism induced by a morphism of graded algebras, natural in $`U`
+  ({forward (full := CategoryTheory.CommMon.gradedSectionsPresheafMap)}`gradedSectionsPresheafMap`);
+  its graded form is {forward}`CategoryTheory.CommMon.gradedSectionsGradedHom`, which is surjective
+  onto a homogeneous component over an affine open when the morphism is an epimorphism of
+  quasicoherent sheaves in that degree
+  ({forward (full := CategoryTheory.CommMon.grade_subset_range_gradedSectionsGradedHom_of_epi)}`grade_subset_range_gradedSectionsGradedHom_of_epi`),
+  so {forward (full := CategoryTheory.CommMon.gradedSectionsMap)}`gradedSectionsMap` is surjective
+  there when the morphism is an epimorphism in every degree
+  ({forward (full := CategoryTheory.CommMon.range_gradedSectionsMap_eq_top_of_epi)}`range_gradedSectionsMap_eq_top_of_epi`).
 -/
 
 public section
@@ -82,14 +96,14 @@ variable (U : X.Opens)
 
 namespace TauCeti
 
-/-- The unit of `A` on sections over `U`, as a morphism of `Γ(X, U)`-modules. -/
+/-- The unit of {lean}`A` on sections over {lean}`U`, as a morphism of $`\Gamma(X, U)`-modules. -/
 private abbrev sectionsOne :
     𝟙_ (ModuleCat.{u} Γ(X, U)) ⟶ (Scheme.Modules.sectionsFunctor U).obj (A.X 0) :=
   Functor.LaxMonoidal.ε (Scheme.Modules.sectionsFunctor U) ≫
     (Scheme.Modules.sectionsFunctor U).map A.toMon.one
 
-/-- The homogeneous multiplication of `A` on sections over `U`, as a morphism of
-`Γ(X, U)`-modules out of the tensor product of the modules of sections. -/
+/-- The homogeneous multiplication of {lean}`A` on sections over {lean}`U`, as a morphism of
+$`\Gamma(X, U)`-modules out of the tensor product of the modules of sections. -/
 private abbrev sectionsMul (i j : ℕ) :
     (Scheme.Modules.sectionsFunctor U).obj (A.X i) ⊗
         (Scheme.Modules.sectionsFunctor U).obj (A.X j) ⟶
@@ -117,10 +131,10 @@ end TauCeti
 
 namespace CategoryTheory.CommMon
 
-/-- The sections over `U` of the homogeneous components of a graded algebra form a
-graded commutative ring. The product of `x : Γ(Aᵢ, U)` and `y : Γ(Aⱼ, U)` is the homogeneous
-multiplication of `A` applied to the image of `x ⊗ₜ y` in the sections of `Aᵢ ⊗ Aⱼ`
-(`sections_gMul_def`). -/
+/-- The sections over {lean}`U` of the homogeneous components of a graded algebra form a graded
+commutative ring. The product of $`x : \Gamma(A_i, U)` and $`y : \Gamma(A_j, U)` is the homogeneous
+multiplication of {lean}`A` applied to the image of $`x \otimes y` in the sections of
+$`A_i \otimes A_j` ({forward}`sections_gMul_def`). -/
 @[instance_reducible, instance]
 def gCommRingSections :
     DirectSum.GCommRing (fun n ↦ Γ(A.X n, U)) :=
@@ -134,9 +148,9 @@ def gCommRingSections :
     (GradedObject.mul_assoc_of_laxMonoidal _ _ (sectionsMul_eq A U) A.toMon.mul_assoc)
     (GradedObject.mul_comm_of_laxBraided _ _ (sectionsMul_eq A U) A.mul_comm)
 
-/-- The sections over `U` of the homogeneous components of a graded algebra form a
-graded `Γ(X, U)`-algebra, whose structure map `Γ(X, U) → Γ(A₀, U)` is the unit of `A`
-(`gAlgebraSections_toFun`). -/
+/-- The sections over {lean}`U` of the homogeneous components of a graded algebra form a graded
+$`\Gamma(X, U)`-algebra, whose structure map $`\Gamma(X, U) \to \Gamma(A_0, U)` is the unit of
+{lean}`A` ({forward}`gAlgebraSections_toFun`). -/
 @[instance_reducible, instance]
 def gAlgebraSections :
     DirectSum.GAlgebra Γ(X, U) (fun n ↦ Γ(A.X n, U)) :=
@@ -149,9 +163,9 @@ def gAlgebraSections :
       A.toMon.mul_one)
     (GradedObject.mul_assoc_of_laxMonoidal _ _ (sectionsMul_eq A U) A.toMon.mul_assoc)
 
-/-- The product of homogeneous sections `x : Γ(Aᵢ, U)` and `y : Γ(Aⱼ, U)` is the homogeneous
-multiplication of `A` applied to the image of `x ⊗ₜ y` under the tensor map of the sections
-functor. -/
+/-- The product of homogeneous sections $`x : \Gamma(A_i, U)` and $`y : \Gamma(A_j, U)` is the
+homogeneous multiplication of {lean}`A` applied to the image of $`x \otimes y` under the tensor map
+of the sections functor. -/
 @[simp]
 lemma sections_gMul_def {i j : ℕ}
     (x : Γ(A.X i, U)) (y : Γ(A.X j, U)) :
@@ -160,23 +174,24 @@ lemma sections_gMul_def {i j : ℕ}
         (Functor.LaxMonoidal.μ (Scheme.Modules.sectionsFunctor U) _ _ (x ⊗ₜ y)) :=
   (rfl)
 
-/-- The unit of the graded ring of sections is the unit of `A` applied to `1 : Γ(X, U)`. -/
+/-- The unit of the graded ring of sections is the unit of {lean}`A` applied to $`1 : \Gamma(X, U)`.
+-/
 @[simp]
 lemma sections_gOne_def :
     GradedMonoid.GOne.one (A := fun n ↦ Γ(A.X n, U)) =
       A.toMon.one.app U (Functor.LaxMonoidal.ε (Scheme.Modules.sectionsFunctor U) 1) :=
   (rfl)
 
-/-- The structure map `Γ(X, U) → Γ(A₀, U)` of the graded algebra of sections is the unit of
-`A` on sections over `U`. -/
+/-- The structure map $`\Gamma(X, U) \to \Gamma(A_0, U)` of the graded algebra of sections is the
+unit of {lean}`A` on sections over {lean}`U`. -/
 @[simp]
 lemma gAlgebraSections_toFun (r : Γ(X, U)) :
     GAlgebra.toFun (R := Γ(X, U)) (A := fun n ↦ Γ(A.X n, U)) r =
       A.toMon.one.app U (Functor.LaxMonoidal.ε (Scheme.Modules.sectionsFunctor U) r) :=
   (rfl)
 
-/-- If the unit `𝒪_X ⟶ A₀` of a graded algebra is an isomorphism, then over every open `U` the
-sections `Γ(A₀, U)` form a finite `Γ(X, U)`-module. -/
+/-- If the unit $`\mathcal{O}_X \longrightarrow A_0` of a graded algebra is an isomorphism, then
+over every open {lean}`U` the sections $`\Gamma(A_0, U)` form a finite $`\Gamma(X, U)`-module. -/
 instance finite_sections_zero_of_isIso_one [IsIso A.toMon.one] :
     Module.Finite Γ(X, U) Γ(A.X 0, U) := by
   -- the unit induces an isomorphism `Γ(X, U) ≅ Γ(A₀, U)`
@@ -197,8 +212,8 @@ variable {U V : X.Opens} (f : V ⟶ U)
 
 namespace TauCeti
 
-/-- Restriction of sections along `V ≤ U` commutes with the structure maps
-`Γ(X, U) → Γ(A₀, U)`. -/
+/-- Restriction of sections along $`V \le U` commutes with the structure maps
+$`\Gamma(X, U) \to \Gamma(A_0, U)`. -/
 private lemma map_gAlgebraSections_toFun (r : Γ(X, U)) :
     (A.X 0).presheaf.map f.op
         (GAlgebra.toFun (R := Γ(X, U)) (A := fun n ↦ Γ(A.X n, U)) r) =
@@ -213,7 +228,7 @@ private lemma map_gAlgebraSections_toFun (r : Γ(X, U)) :
   have h₂ := PresheafOfModules.naturality_apply (Functor.LaxMonoidal.ε F) f.op r
   exact h₁.symm.trans (congrArg _ h₂.symm)
 
-/-- Restriction of sections along `V ≤ U` preserves the unit. -/
+/-- Restriction of sections along $`V \le U` preserves the unit. -/
 private lemma map_gOne_sections :
     (A.X 0).presheaf.map f.op (GradedMonoid.GOne.one (A := fun n ↦ Γ(A.X n, U))) =
       GradedMonoid.GOne.one (A := fun n ↦ Γ(A.X n, V)) :=
@@ -223,7 +238,7 @@ end TauCeti
 
 namespace CategoryTheory.CommMon
 
-/-- Restriction of sections along `V ≤ U` preserves the homogeneous multiplication. -/
+/-- Restriction of sections along $`V \le U` preserves the homogeneous multiplication. -/
 lemma map_gMul_sections {i j : ℕ} (x : Γ(A.X i, U))
     (y : Γ(A.X j, U)) :
     (A.X (i + j)).presheaf.map f.op
@@ -242,9 +257,9 @@ lemma map_gMul_sections {i j : ℕ} (x : Γ(A.X i, U))
     f.op (x ⊗ₜ y)
   exact h₁.symm.trans (congrArg _ h₂.symm)
 
-/-- Restriction of sections along an inclusion of opens `V ≤ U`, as a ring homomorphism between
+/-- Restriction of sections along an inclusion of opens $`V \le U`, as a ring homomorphism between
 the graded rings of sections. It sends each homogeneous section to its restriction, in the same
-degree (`restrictGradedSections_of`). -/
+degree ({forward}`restrictGradedSections_of`). -/
 def restrictGradedSections :
     (⨁ n, Γ(A.X n, U)) →+* ⨁ n, Γ(A.X n, V) :=
   DirectSum.toSemiring
@@ -283,7 +298,8 @@ lemma restrictGradedSections_apply (x : ⨁ n, Γ(A.X n, U))
     DirectSum.addHom_ext fun n y ↦ by simp
   exact congrArg (· n) (DFunLike.congr_fun h x)
 
-/-- Restriction of sections commutes with the structure maps `Γ(X, U) → ⨁ n, Γ(Aₙ, U)`. -/
+/-- Restriction of sections commutes with the structure maps
+$`\Gamma(X, U) \to \bigoplus n, \Gamma(A_n, U)`. -/
 @[simp]
 lemma restrictGradedSections_algebraMap (r : Γ(X, U)) :
     A.restrictGradedSections f (algebraMap Γ(X, U) (⨁ n, Γ(A.X n, U)) r) =
@@ -297,8 +313,8 @@ end Restriction
 
 namespace CategoryTheory.CommMon
 
-/-- The grading of the ring `⨁ n, Γ(Aₙ, U)` of sections of a graded algebra by its summands
-`Γ(Aₙ, U)`. -/
+/-- The grading of the ring $`\bigoplus n, \Gamma(A_n, U)` of sections of a graded algebra by its
+summands $`\Gamma(A_n, U)`. -/
 abbrev gradedSectionsGrading (U : X.Opens) :
     ℕ → Submodule Γ(X, U) (⨁ n, Γ(A.X n, U)) :=
   DirectSum.summand Γ(X, U) fun n ↦ Γ(A.X n, U)
@@ -307,15 +323,15 @@ section GradedRestriction
 
 variable {U V : X.Opens}
 
-/-- A homogeneous section of degree `n` lies in the degree-`n` summand. -/
+/-- A homogeneous section of degree {lean}`n` lies in the degree-{lean}`n` summand. -/
 theorem of_mem_gradedSectionsGrading (n : ℕ) (x : Γ(A.X n, U)) :
     DirectSum.of _ n x ∈ A.gradedSectionsGrading U n :=
   DirectSum.of_mem_summand (R := Γ(X, U)) (M := fun n ↦ Γ(A.X n, U)) n x
 
-/-- Restriction of sections along an inclusion of opens `V ≤ U`, as a graded ring homomorphism
+/-- Restriction of sections along an inclusion of opens $`V \le U`, as a graded ring homomorphism
 between the graded rings of sections. Its underlying ring homomorphism is
-`CategoryTheory.CommMon.restrictGradedSections`
-(`CategoryTheory.CommMon.restrictGradedSectionsGradedHom_toRingHom`). -/
+{name}`CategoryTheory.CommMon.restrictGradedSections`
+({forward}`CategoryTheory.CommMon.restrictGradedSectionsGradedHom_toRingHom`). -/
 def restrictGradedSectionsGradedHom (i : V ⟶ U) :
     A.gradedSectionsGrading U →+*ᵍ A.gradedSectionsGrading V where
   __ := A.restrictGradedSections i
@@ -353,8 +369,8 @@ theorem restrictGradedSectionsGradedHom_comp {W : X.Opens}
 
 end GradedRestriction
 
-/-- The presheaf of graded rings of sections of a graded algebra: it sends an open
-`U` to `⨁ n, Γ(Aₙ, U)` and an inclusion of opens to `restrictGradedSections`. -/
+/-- The presheaf of graded rings of sections of a graded algebra: it sends an open $`U` to
+$`\bigoplus n, \Gamma(A_n, U)` and an inclusion of opens to {name}`restrictGradedSections`. -/
 @[expose]
 def gradedSectionsPresheaf : X.Opensᵒᵖ ⥤ CommRingCat.{u} where
   obj U := CommRingCat.of (⨁ n, Γ(A.X n, U.unop))
@@ -366,21 +382,22 @@ def gradedSectionsPresheaf : X.Opensᵒᵖ ⥤ CommRingCat.{u} where
     rw [unop_comp, restrictGradedSections_comp]
     rfl
 
-/-- The graded ring of sections over `U` is the value of `gradedSectionsPresheaf` at `U`. -/
+/-- The graded ring of sections over {lean}`U` is the value of {name}`gradedSectionsPresheaf` at
+{lean}`U`. -/
 @[simp]
 lemma gradedSectionsPresheaf_obj (U : X.Opensᵒᵖ) :
     A.gradedSectionsPresheaf.obj U = CommRingCat.of (⨁ n, Γ(A.X n, U.unop)) :=
   (rfl)
 
-/-- The restriction maps of `gradedSectionsPresheaf` are `restrictGradedSections`. -/
+/-- The restriction maps of {name}`gradedSectionsPresheaf` are {name}`restrictGradedSections`. -/
 @[simp]
 lemma gradedSectionsPresheaf_map {U V : X.Opensᵒᵖ} (f : U ⟶ V) :
     A.gradedSectionsPresheaf.map f = CommRingCat.ofHom (A.restrictGradedSections f.unop) :=
   (rfl)
 
-/-- The structure morphism from the structure presheaf of `X` to the presheaf of graded rings of
-sections, given on each open `U` by the algebra map `Γ(X, U) → ⨁ n, Γ(Aₙ, U)` into degree
-zero. -/
+/-- The structure morphism from the structure presheaf of {name}`X` to the presheaf of graded rings
+of sections, given on each open $`U` by the algebra map
+$`\Gamma(X, U) \to \bigoplus n, \Gamma(A_n, U)` into degree zero. -/
 def toGradedSectionsPresheaf :
     X.presheaf ⟶ A.gradedSectionsPresheaf where
   app U := CommRingCat.ofHom (algebraMap Γ(X, U.unop) (⨁ n, Γ(A.X n, U.unop)))
@@ -388,7 +405,7 @@ def toGradedSectionsPresheaf :
     ext r
     exact (A.restrictGradedSections_algebraMap f.unop r).symm
 
-/-- The structure morphism `toGradedSectionsPresheaf` is the algebra map on each open. -/
+/-- The structure morphism {name}`toGradedSectionsPresheaf` is the algebra map on each open. -/
 @[simp]
 lemma toGradedSectionsPresheaf_app (U : X.Opensᵒᵖ) :
     A.toGradedSectionsPresheaf.app U =
@@ -426,9 +443,8 @@ end TauCeti
 
 namespace CategoryTheory.CommMon
 
-/-- The `Γ(X, U)`-algebra homomorphism between graded rings of sections induced by a morphism of
-graded algebras. It applies the morphism degree by degree
-(`gradedSectionsMap_of`). -/
+/-- The $`\Gamma(X, U)`-algebra homomorphism between graded rings of sections induced by a morphism
+of graded algebras. It applies the morphism degree by degree ({forward}`gradedSectionsMap_of`). -/
 def gradedSectionsMap (φ : A ⟶ B) (U : X.Opens) :
     (⨁ n, Γ(A.X n, U)) →ₐ[Γ(X, U)] ⨁ n, Γ(B.X n, U) :=
   DirectSum.toAlgebra _ _
@@ -492,8 +508,8 @@ lemma gradedSectionsMap_restrictGradedSections
           (B.restrictGradedSections_of f n _)).symm
 
 /-- The graded ring homomorphism between graded rings of sections induced by a morphism of graded
-algebras. Its underlying ring homomorphism is `CategoryTheory.CommMon.gradedSectionsMap`
-(`CategoryTheory.CommMon.gradedSectionsGradedHom_toRingHom`). -/
+algebras. Its underlying ring homomorphism is {name}`CategoryTheory.CommMon.gradedSectionsMap`
+({forward}`CategoryTheory.CommMon.gradedSectionsGradedHom_toRingHom`). -/
 def gradedSectionsGradedHom (φ : A ⟶ B) (U : X.Opens) :
     A.gradedSectionsGrading U →+*ᵍ B.gradedSectionsGrading U where
   __ := (gradedSectionsMap φ U).toRingHom
@@ -501,16 +517,16 @@ def gradedSectionsGradedHom (φ : A ⟶ B) (U : X.Opens) :
     obtain ⟨x, rfl⟩ := DirectSum.mem_summand.mp hx
     simpa using B.of_mem_gradedSectionsGrading n _
 
-/-- The underlying ring homomorphism of the graded homomorphism of sections induced by `φ` is
-`CategoryTheory.CommMon.gradedSectionsMap`. -/
+/-- The underlying ring homomorphism of the graded homomorphism of sections induced by {lean}`φ` is
+{name}`CategoryTheory.CommMon.gradedSectionsMap`. -/
 @[simp]
 lemma gradedSectionsGradedHom_toRingHom (φ : A ⟶ B)
     (U : X.Opens) :
     (gradedSectionsGradedHom φ U).toRingHom = (gradedSectionsMap φ U).toRingHom :=
   (rfl)
 
-/-- The graded homomorphism of sections induced by `φ` applies
-`CategoryTheory.CommMon.gradedSectionsMap`. -/
+/-- The graded homomorphism of sections induced by {lean}`φ` applies
+{name}`CategoryTheory.CommMon.gradedSectionsMap`. -/
 @[simp]
 lemma gradedSectionsGradedHom_apply (φ : A ⟶ B) (U : X.Opens)
     (x : ⨁ n, Γ(A.X n, U)) :
@@ -531,7 +547,7 @@ lemma gradedSectionsGradedHom_comp
       (gradedSectionsGradedHom ψ U).comp (gradedSectionsGradedHom φ U) :=
   GradedRingHom.ext fun x ↦ by simp [gradedSectionsMap_comp]
 
-/-- The graded homomorphisms of sections induced by `φ` commute with restriction. -/
+/-- The graded homomorphisms of sections induced by {lean}`φ` commute with restriction. -/
 lemma gradedSectionsGradedHom_comp_restrictGradedSectionsGradedHom
     (φ : A ⟶ B) {U V : X.Opens} (i : V ⟶ U) :
     (gradedSectionsGradedHom φ V).comp (A.restrictGradedSectionsGradedHom i) =
@@ -540,8 +556,8 @@ lemma gradedSectionsGradedHom_comp_restrictGradedSectionsGradedHom
     simpa using gradedSectionsMap_restrictGradedSections φ i x
 
 /-- Over an affine open, a morphism of graded algebras that is an epimorphism of quasicoherent
-module sheaves in degree `i` maps the graded ring of sections onto its homogeneous component of
-degree `i`. -/
+module sheaves in degree {lean}`i` maps the graded ring of sections onto its homogeneous component
+of degree {lean}`i`. -/
 theorem grade_subset_range_gradedSectionsGradedHom_of_epi
     (φ : A ⟶ B) (U : X.Opens) (hU : IsAffineOpen U) (i : ℕ) [hφ : Epi (φ.hom.hom i)]
     [hA : (A.X i).IsQuasicoherent] [hB : (B.X i).IsQuasicoherent] :
@@ -573,7 +589,7 @@ theorem range_gradedSectionsMap_eq_top_of_epi
   | add x y hx hy => exact add_mem hx hy
 
 /-- The morphism of presheaves of graded rings of sections induced by a morphism of graded
-algebras: on each open `U` it is `gradedSectionsMap`. -/
+algebras: on each open $`U` it is {name}`gradedSectionsMap`. -/
 def gradedSectionsPresheafMap (φ : A ⟶ B) :
     A.gradedSectionsPresheaf ⟶ B.gradedSectionsPresheaf where
   app U := CommRingCat.ofHom (gradedSectionsMap φ U.unop).toRingHom
@@ -581,7 +597,8 @@ def gradedSectionsPresheafMap (φ : A ⟶ B) :
     ext x
     exact gradedSectionsMap_restrictGradedSections φ f.unop x
 
-/-- The components of `gradedSectionsPresheafMap φ` are the maps `gradedSectionsMap φ`. -/
+/-- The components of {lean}`gradedSectionsPresheafMap φ` are the maps {lean}`gradedSectionsMap φ`.
+-/
 @[simp]
 lemma gradedSectionsPresheafMap_app
     (φ : A ⟶ B) (U : X.Opensᵒᵖ) :

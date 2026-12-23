@@ -8,29 +8,33 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections under flat base change
 
-Let `X` be a scheme over a commutative ring `R`, let `R → S` be a ring map and let `Y = X ×_R S`
-be the base change, given as a cartesian square with projection `g : Y ⟶ X`. For a quasi-coherent
-sheaf `M` on `X` and a quasi-compact quasi-separated open `U` of `X`, flat base change of sections
-(`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections_of_isQuasiSeparated`) identifies the
-sections of `g^* M` over `g⁻¹ U` with `S ⊗[R] Γ(U, M)`, through pullback of sections. This file
-records three consequences used to compare sections, for instance global sections of a
-quasi-compact quasi-separated scheme, before and after base change:
+Let $`X` be a scheme over a commutative ring $`R`, let $`R \to S` be a ring map and let
+$`Y = X \times_R S` be the base change, given as a cartesian square with projection
+$`g : Y \longrightarrow X`. For a quasi-coherent sheaf $`M` on $`X` and a quasi-compact
+quasi-separated open $`U` of $`X`, flat base change of sections
+({name}`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSections_of_isQuasiSeparated`) identifies
+the sections of $`g^* M` over $`g^{-1} U` with $`S \otimes_{R} \Gamma(U, M)`, through pullback of
+sections. This file records three consequences used to compare sections, for instance global
+sections of a quasi-compact quasi-separated scheme, before and after base change:
 
-* when `R → S` is flat, the pullbacks of the sections of `M` over `U` span the sections of
-  `g^* M` over `g⁻¹ U` over `S`;
-* when `R → S` is faithfully flat, for instance a field extension, pulling back sections over `U`
-  is injective;
+* when $`R \to S` is flat, the pullbacks of the sections of $`M` over $`U` span the sections of
+  $`g^* M` over $`g^{-1} U` over $`S`;
+* when $`R \to S` is faithfully flat, for instance a field extension, pulling back sections over
+  $`U` is injective;
 * flat base change preserves linear independence of global sections.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.span_range_pullbackSections_of_isPullback`;
-* `AlgebraicGeometry.Scheme.Hom.pullbackSections_injective_of_isPullback`;
-* `AlgebraicGeometry.Scheme.Hom.linearIndependent_pullbackSections_of_isPullback`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.span_range_pullbackSections_of_isPullback`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.pullbackSections_injective_of_isPullback`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.linearIndependent_pullbackSections_of_isPullback`.
 -/
 
 public section
@@ -52,10 +56,10 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (Spec.map (CommRingCat.ofHom (algebraMap R S))))
 
 include H in
-/-- Flat base change of sections over a quasi-compact quasi-separated open `U`, for a given action
-of `S` on the sections of `g^* M` over `g⁻¹ U`: the pullbacks of the sections of `M` over `U` span
-the sections of `g^* M` over `g⁻¹ U`, and pulling back is injective when `R → S` is faithfully
-flat. -/
+/-- Flat base change of sections over a quasi-compact quasi-separated open {lean}`U`, for a given
+action of {lean}`S` on the sections of $`g^* M` over $`g^{-1} U`: the pullbacks of the sections of
+{lean}`M` over {lean}`U` span the sections of $`g^* M` over $`g^{-1} U`, and pulling back is
+injective when $`R \to S` is faithfully flat. -/
 private lemma span_range_pullbackSections_and_injective [Module.Flat R S] {U : X.Opens}
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) :
     letI : Algebra S Γ(Y, g ⁻¹ᵁ U) :=
@@ -81,11 +85,12 @@ private lemma span_range_pullbackSections_and_injective [Module.Flat R S] {U : X
       (Module.FaithfullyFlat.tensorProduct_mk_injective Γ(M, U))⟩
 
 include H in
-/-- **Pulled-back sections span after flat base change.** For a flat ring map `R → S`, a
-quasi-coherent sheaf `M` on a scheme `X` over `R`, the base change `g : Y = X ×_R S ⟶ X` and a
-quasi-compact quasi-separated open `U` of `X`, the pullbacks of the sections of `M` over `U` span
-the sections of `g^* M` over `g⁻¹ U` over `S`. The action of `S` is any one compatible with the
-action of the functions on `g⁻¹ U`, such as the usual action on global sections when `U = ⊤`. -/
+/-- *Pulled-back sections span after flat base change.* For a flat ring map $`R \to S`, a
+quasi-coherent sheaf {lean}`M` on a scheme {lean}`X` over {lean}`R`, the base change
+$`g : Y = X \times_R S \longrightarrow X` and a quasi-compact quasi-separated open {lean}`U` of
+{lean}`X`, the pullbacks of the sections of {lean}`M` over {lean}`U` span the sections of $`g^* M`
+over $`g^{-1} U` over {lean}`S`. The action of {lean}`S` is any one compatible with the action of
+the functions on $`g^{-1} U`, such as the usual action on global sections when $`U = \top`. -/
 theorem span_range_pullbackSections_of_isPullback [Module.Flat R S] {U : X.Opens}
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) :
     letI : Algebra S Γ(Y, g ⁻¹ᵁ U) :=
@@ -97,10 +102,11 @@ theorem span_range_pullbackSections_of_isPullback [Module.Flat R S] {U : X.Opens
   exact (span_range_pullbackSections_and_injective g M H hU hU').1
 
 include H in
-/-- **Pulling back sections is injective after faithfully flat base change.** For a faithfully
-flat ring map `R → S`, for instance a field extension, a quasi-coherent sheaf `M` on a scheme `X`
-over `R`, the base change `g : Y = X ×_R S ⟶ X` and a quasi-compact quasi-separated open `U` of
-`X`, pulling back sections of `M` over `U` along `g` is injective. -/
+/-- *Pulling back sections is injective after faithfully flat base change.* For a faithfully flat
+ring map $`R \to S`, for instance a field extension, a quasi-coherent sheaf {lean}`M` on a scheme
+{lean}`X` over {lean}`R`, the base change $`g : Y = X \times_R S \longrightarrow X` and a
+quasi-compact quasi-separated open {lean}`U` of {lean}`X`, pulling back sections of {lean}`M` over
+{lean}`U` along {lean}`g` is injective. -/
 theorem pullbackSections_injective_of_isPullback [Module.FaithfullyFlat R S] {U : X.Opens}
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) :
     Function.Injective (g.pullbackSections M U) := by

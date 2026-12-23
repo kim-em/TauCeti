@@ -8,16 +8,22 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Dual
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Subcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal category of quasicoherent sheaves
 
-For a scheme `X`, `QuasicoherentSheaf X` is the full subcategory of `X.Modules` on the
-quasicoherent sheaves. It inherits the symmetric monoidal structure of `X.Modules`.
+For a scheme $`X`,
+{forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentSheaf)}`QuasicoherentSheaf X` is the
+full subcategory of {name}`AlgebraicGeometry.Scheme.Modules` of $`X` on the quasicoherent
+sheaves. It inherits the symmetric monoidal structure of
+{name}`AlgebraicGeometry.Scheme.Modules` of $`X`.
 
 Finite free sheaves give the basic dualizable objects in the quasicoherent category. The free
 sheaf on a finite type is self-dual there, with evaluation and coevaluation inherited from the
-corresponding exact pairing in `X.Modules`.
+corresponding exact pairing in {name}`AlgebraicGeometry.Scheme.Modules` of $`X`.
 
 Quasi-coherence is stable under pullback along an arbitrary morphism of schemes, so pullback of
 modules restricts to quasicoherent sheaves.
@@ -27,13 +33,13 @@ an isomorphism of schemes induces an equivalence of their quasicoherent-sheaf ca
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf X`: quasicoherent sheaves on `X`;
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.free`: the finite free quasicoherent sheaf;
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.exactPairingFree`: finite free quasicoherent
-  sheaves are self-dual;
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback f`: the pullback of quasicoherent
-  sheaves along a morphism of schemes `f`, which commutes with the inclusion into all modules
-  (`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullbackCompιIso`).
+* {forward_lean}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf X`: quasicoherent sheaves on $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.free`: the finite free quasicoherent sheaf;
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.exactPairingFree`: finite free
+  quasicoherent sheaves are self-dual;
+* {forward_lean}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback f`: the pullback of
+  quasicoherent sheaves along a morphism of schemes $`f`, which commutes with the inclusion into all
+  modules ({forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullbackCompιIso`).
 -/
 
 -- The pullback comparisons follow the full-subcategory construction in
@@ -58,14 +64,15 @@ variable (X : Scheme.{u})
 
 attribute [local instance] monoidalCategorySheafOfModules
 
-/-- The symmetry of `X.Modules`, stated for the unfolded type `SheafOfModules X.ringCatSheaf`,
-which typeclass search does not see through the definition of `Scheme.Modules`. -/
+/-- The symmetry of {lean}`X.Modules`, stated for the unfolded type
+{lean}`SheafOfModules X.ringCatSheaf`, which typeclass search does not see through the definition of
+{name}`Scheme.Modules`. -/
 local instance symmetricCategorySheafOfModules : SymmetricCategory
     (_root_.SheafOfModules X.ringCatSheaf) :=
   _root_.AlgebraicGeometry.Scheme.Modules.instSymmetricCategory X
 
-/-- Quasi-coherence is a monoidal property of `SheafOfModules X.ringCatSheaf`, stated for that
-unfolded type rather than for `X.Modules`. -/
+/-- Quasi-coherence is a monoidal property of {lean}`SheafOfModules X.ringCatSheaf`, stated for that
+unfolded type rather than for {lean}`X.Modules`. -/
 local instance isMonoidalIsQuasicoherent : ObjectProperty.IsMonoidal
     (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf) :=
   _root_.AlgebraicGeometry.Scheme.Modules.isMonoidal_isQuasicoherent X
@@ -74,14 +81,14 @@ local instance isMonoidalIsQuasicoherent : ObjectProperty.IsMonoidal
 abbrev QuasicoherentSheaf : Type _ :=
   (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory
 
-/-- The symmetric monoidal structure on quasicoherent sheaves inherited from `X.Modules`. -/
+/-- The symmetric monoidal structure on quasicoherent sheaves inherited from {lean}`X.Modules`. -/
 instance : MonoidalCategory (QuasicoherentSheaf X) :=
   @ObjectProperty.fullMonoidalSubcategory X.Modules _
     (_root_.AlgebraicGeometry.Scheme.Modules.instMonoidalCategory X)
     (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf)
     (_root_.AlgebraicGeometry.Scheme.Modules.isMonoidal_isQuasicoherent X)
 
-/-- The symmetry on quasicoherent sheaves inherited from `X.Modules`. -/
+/-- The symmetry on quasicoherent sheaves inherited from {lean}`X.Modules`. -/
 instance : SymmetricCategory (QuasicoherentSheaf X) :=
   ObjectProperty.fullSymmetricSubcategory _
 
@@ -143,7 +150,7 @@ theorem coevaluation_free_hom (I : Type u) [Finite I] :
   ObjectProperty.exactPairingFullSubcategory_coevaluation_hom _ _
 
 variable {X} in
-/-- The pullback of quasicoherent sheaves along a morphism of schemes `f : X ⟶ Y`. -/
+/-- The pullback of quasicoherent sheaves along a morphism of schemes $`f : X \longrightarrow Y`. -/
 def pullback {Y : Scheme.{u}} (f : X ⟶ Y) :
     QuasicoherentSheaf Y ⥤ QuasicoherentSheaf X :=
   (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf).lift
@@ -161,7 +168,7 @@ lemma pullback_def {Y : Scheme.{u}} (f : X ⟶ Y) :
 
 variable {X} in
 /-- The underlying sheaf of the pullback of a quasicoherent sheaf is its pullback as an
-`𝒪_Y`-module. -/
+$`\mathcal{O}_Y`-module. -/
 @[simp]
 lemma pullback_obj_obj {Y : Scheme.{u}} (f : X ⟶ Y) (E : QuasicoherentSheaf Y) :
     ((pullback f).obj E).obj = (Scheme.Modules.pullback f).obj E.obj :=
@@ -184,8 +191,8 @@ lemma pullback_map_hom {Y : Scheme.{u}} (f : X ⟶ Y) {E F : QuasicoherentSheaf 
 
 variable {X} in
 /-- Pullback of quasicoherent sheaves commutes with the inclusion into all modules. This is
-Mathlib's `ObjectProperty.liftCompιIso` for the lift defining `pullback f`; its components are
-identities (`pullbackCompιIso_hom_app`). -/
+Mathlib's {name}`ObjectProperty.liftCompιIso` for the lift defining {lean}`pullback f`; its
+components are identities ({forward}`pullbackCompιIso_hom_app`). -/
 def pullbackCompιIso {Y : Scheme.{u}} (f : X ⟶ Y) :
     pullback f ⋙ (_root_.SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ≅
       (_root_.SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι ⋙ Scheme.Modules.pullback f :=

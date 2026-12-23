@@ -11,56 +11,67 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GeneratingSections
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Sections
 public import TauCeti.Algebra.Group.Action.Pow
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a module twisted by powers of a line bundle
 
-Let `F` be an `𝒪_X`-module and `L` an `𝒪_X`-module with a section `e` over an open `U`. The maps
-`t ↦ t ⊗ eⁿ` from `Γ(F, U)` to `Γ(F ⊗ Lⁿ, U)` (`Scheme.Modules.tmulRight` and
-`Scheme.Modules.tensorPowSection`, in `TauCeti/AlgebraicGeometry/Modules/Tensor/Sections.lean`)
-are bijective when `e` is a basis of `L` over `U`, for instance if `L` is an invertible sheaf and
-`U` lies in the nonvanishing locus of `e`.
+Let $`F` be an $`\mathcal{O}_X`-module and $`L` an $`\mathcal{O}_X`-module with a section $`e` over
+an open $`U`. The maps $`t \mapsto t \otimes e^n` from $`\Gamma(F, U)` to
+$`\Gamma(F \otimes L^n, U)`
+({name (full := AlgebraicGeometry.Scheme.Modules.tmulRight)}`Scheme.Modules.tmulRight` and
+{name (full := AlgebraicGeometry.Scheme.Modules.tensorPowSection)}`Scheme.Modules.tensorPowSection`,
+in {module}`TauCeti.AlgebraicGeometry.Modules.Tensor.Sections`) are bijective when $`e` is a basis
+of $`L` over $`U`, for instance if $`L` is an invertible sheaf and $`U` lies in the nonvanishing
+locus of $`e`.
 
-For a quasi-coherent `F` and an invertible `L`, this describes the sections of `F` over the
-nonvanishing locus `X_s` of a section `s` of `L` over a quasi-compact quasi-separated open `U`
+For a quasi-coherent $`F` and an invertible $`L`, this describes the sections of $`F` over the
+nonvanishing locus $`X_s` of a section $`s` of $`L` over a quasi-compact quasi-separated open $`U`
 (Hartshorne, Lemma II.5.14; Stacks, Tag 01PW):
 
-* a section `t` of `F` over `U` that vanishes on `X_s` satisfies `t ⊗ sⁿ = 0` for some `n`;
-* for every section `t` of `F` over `X_s`, some `t ⊗ sⁿ` extends to a section of `F ⊗ Lⁿ` over
-  `U`.
+* a section $`t` of $`F` over $`U` that vanishes on $`X_s` satisfies $`t \otimes s^n = 0` for some
+  $`n`;
+* for every section $`t` of $`F` over $`X_s`, some $`t \otimes s^n` extends to a section of
+  $`F \otimes L^n` over $`U`.
 
-Together with the bijectivity of `t ↦ t ⊗ sⁿ` over `X_s`, these two statements express that
-`Γ(X_s, F)` is the colimit of the modules `Γ(U, F ⊗ Lⁿ)` along `t ↦ t ⊗ s`; the colimit itself is
-not constructed here. For the structure sheaf in place of `L` this is the localization
-`Γ(X_f, F) = Γ(U, F)_f`
-(`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs`). Once `t ⊗ sⁿ`
-extends, so does `t ⊗ sᵐ` for every `m ≥ n`, by tensoring the extension with `sᵐ⁻ⁿ`.
+Together with the bijectivity of $`t \mapsto t \otimes s^n` over $`X_s`, these two statements
+express that $`\Gamma(X_s, F)` is the colimit of the modules $`\Gamma(U, F \otimes L^n)` along
+$`t \mapsto t \otimes s`; the colimit itself is not constructed here. For the structure sheaf in
+place of $`L` this is the localization $`\Gamma(X_f, F) = \Gamma(U, F)_f`
+({name}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs`). Once
+$`t \otimes s^n` extends, so does $`t \otimes s^m` for every $`m \ge n`, by tensoring the extension
+with $`s^{m-n}`.
 
 This gives Serre's theorem that a quasi-coherent sheaf of finite type becomes globally generated
 after twisting by a high power of a line bundle (Hartshorne, Theorem II.5.17). Suppose that the
-quasi-compact scheme `X` is covered by affine nonvanishing loci `X_s` of global sections of `L`, as
-the standard opens `D₊(xᵢ)` cover projective space for `L = 𝒪(1)`. Over each `X_s`, finitely many
-sections generate `F`, and once `n` is large, each of them, tensored with `sⁿ`, extends to a
-global section of `F ⊗ Lⁿ`. These global sections generate `F ⊗ Lⁿ`.
+quasi-compact scheme $`X` is covered by affine nonvanishing loci $`X_s` of global sections of $`L`,
+as the standard opens $`D_+(x_i)` cover projective space for $`L = \mathcal{O}(1)`. Over each
+$`X_s`, finitely many sections generate $`F`, and once $`n` is large, each of them, tensored with
+$`s^n`, extends to a global section of $`F \otimes L^n`. These global sections generate
+$`F \otimes L^n`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.bijective_tmulRight_tensorPowSection_of_le_nonvanishingLocus`:
-  for an invertible sheaf `L`, `t ↦ t ⊗ eⁿ` is bijective over the nonvanishing locus of `e`.
-* `AlgebraicGeometry.Scheme.Modules.exists_tmulRight_tensorPowSection_eq_zero`: a section over a
-  quasi-compact open vanishing on `X_s` is killed by tensoring with a power of `s`.
-* `AlgebraicGeometry.Scheme.Modules.exists_map_eq_tmulRight_tensorPowSection`: on a quasi-compact
-  quasi-separated open, `t ⊗ sⁿ` extends from `X_s` for every section `t` over `X_s` and some `n`.
-* `AlgebraicGeometry.Scheme.Modules.eventually_exists_map_eq_tmulRight_tensorPowSection`: the
-  extension exists for every sufficiently large `n`.
-* `AlgebraicGeometry.Scheme.Modules.eventually_exists_generatingSections_tensor_tensorPow`:
-  **Serre's theorem**: on a quasi-compact scheme covered by affine nonvanishing loci of global
-  sections of `L`, every quasi-coherent sheaf `F` of finite type has `F ⊗ Lⁿ` generated by finitely
-  many global sections for all large `n`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bijective_tmulRight_tensorPowSection_of_le_nonvanishingLocus`:
+  for an invertible sheaf $`L`, $`t \mapsto t \otimes e^n` is bijective over the nonvanishing locus
+  of $`e`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_tmulRight_tensorPowSection_eq_zero`: a section
+  over a quasi-compact open vanishing on $`X_s` is killed by tensoring with a power of $`s`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.exists_map_eq_tmulRight_tensorPowSection`: on a
+  quasi-compact quasi-separated open, $`t \otimes s^n` extends from $`X_s` for every section $`t`
+  over $`X_s` and some $`n`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.eventually_exists_map_eq_tmulRight_tensorPowSection`:
+  the extension exists for every sufficiently large $`n`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.eventually_exists_generatingSections_tensor_tensorPow`:
+  *Serre's theorem*: on a quasi-compact scheme covered by affine nonvanishing loci of global
+  sections of $`L`, every quasi-coherent sheaf $`F` of finite type has $`F \otimes L^n` generated by
+  finitely many global sections for all large $`n`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Lemma II.5.14 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Lemma II.5.14 and
   Theorem II.5.17.
 * [The Stacks Project, Tag 01PW](https://stacks.math.columbia.edu/tag/01PW).
 -/
@@ -81,16 +92,17 @@ variable {X : Scheme.{u}} (F : X.Modules) {L : X.Modules}
 
 variable [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X L]
 
-/-- For an invertible sheaf `L` and a section `e` of `L` over `U` that vanishes nowhere on `U`,
-tensoring with `eⁿ` is a bijection `Γ(F, U) → Γ(F ⊗ Lⁿ, U)` for every `n`. -/
+/-- For an invertible sheaf {lean}`L` and a section {lean}`e` of {lean}`L` over {lean}`U` that
+vanishes nowhere on {lean}`U`, tensoring with $`e^n` is a bijection
+$`\Gamma(F, U) \to \Gamma(F \otimes L^n, U)` for every {lean}`n`. -/
 theorem bijective_tmulRight_tensorPowSection_of_le_nonvanishingLocus {U : X.Opens}
     (e : Γ(L, U)) (h : U ≤ L.nonvanishingLocus e) (n : ℕ) :
     Function.Bijective (tmulRight F (tensorPowSection e n)) :=
   bijective_tmulRight_tensorPowSection F e (fun W i ↦ by
     simpa only [Category.comp_id] using (le_nonvanishingLocus_iff e (𝟙 U)).mp h W i) n
 
-/-- A quasi-compact open `U` is covered by finitely many affine opens `V i ≤ U`, each carrying a
-section `e i` of `L` that vanishes nowhere on `V i`. -/
+/-- A quasi-compact open {lean}`U` is covered by finitely many affine opens $`V i \le U`, each
+carrying a section $`e(i)` of {lean}`L` that vanishes nowhere on $`V(i)`. -/
 private theorem exists_finite_affine_cover_le_nonvanishingLocus {U : X.Opens}
     (hU : IsCompact (U : Set X)) :
     ∃ (ι : Type u) (_ : Finite ι) (V : ι → X.Opens) (e : ∀ i, Γ(L, V i)),
@@ -115,10 +127,11 @@ private theorem exists_finite_affine_cover_le_nonvanishingLocus {U : X.Opens}
   obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp (ht hx)
   exact Opens.mem_iSup.mpr ⟨⟨i, hi⟩, hxi⟩
 
-/-- **Sections vanishing on the nonvanishing locus are killed by a power of the section**
-(Hartshorne, Lemma II.5.14(a)). Let `F` be quasi-coherent and `L` invertible, let `s` be a section
-of `L` over a quasi-compact open `U`, and let `t` be a section of `F` over `U` that vanishes on the
-nonvanishing locus `X_s`. Then `t ⊗ sⁿ = 0` in `Γ(F ⊗ Lⁿ, U)` for some `n`. -/
+/-- *Sections vanishing on the nonvanishing locus are killed by a power of the section* (Hartshorne,
+Lemma II.5.14(a)). Let {lean}`F` be quasi-coherent and {lean}`L` invertible, let {lean}`s` be a
+section of {lean}`L` over a quasi-compact open {lean}`U`, and let {lean}`t` be a section of
+{lean}`F` over {lean}`U` that vanishes on the nonvanishing locus $`X_s`. Then $`t \otimes s^n = 0`
+in $`\Gamma(F \otimes L^n, U)` for some $`n`. -/
 theorem exists_tmulRight_tensorPowSection_eq_zero [F.IsQuasicoherent] {U : X.Opens}
     (hU : IsCompact (U : Set X)) (s : Γ(L, U)) (t : Γ(F, U))
     (ht : F.presheaf.map (homOfLE (L.nonvanishingLocus_le s)).op t = 0) :
@@ -147,11 +160,11 @@ theorem exists_tmulRight_tensorPowSection_eq_zero [F.IsQuasicoherent] {U : X.Ope
   rw [map_zero, map_tmulRight_tensorPowSection, ← hf i, tmulRight_tensorPowSection_smul,
     pow_smul_eq_zero_of_le (Finset.le_sup (f := n) (Finset.mem_univ i)) (hn i), map_zero]
 
-/-- **Sections over the nonvanishing locus extend after tensoring with a power of the section**
-(Hartshorne, Lemma II.5.14(b)). Let `F` be quasi-coherent and `L` invertible, and let `s` be a
-section of `L` over a quasi-compact quasi-separated open `U`. For every section `t` of `F` over the
-nonvanishing locus `X_s`, there are `n` and a section of `F ⊗ Lⁿ` over `U` whose restriction to
-`X_s` is `t ⊗ sⁿ`. -/
+/-- *Sections over the nonvanishing locus extend after tensoring with a power of the section*
+(Hartshorne, Lemma II.5.14(b)). Let {lean}`F` be quasi-coherent and {lean}`L` invertible, and let
+{lean}`s` be a section of {lean}`L` over a quasi-compact quasi-separated open {lean}`U`. For every
+section {lean}`t` of {lean}`F` over the nonvanishing locus $`X_s`, there are $`n` and a section of
+$`F \otimes L^n` over {lean}`U` whose restriction to $`X_s` is $`t \otimes s^n`. -/
 theorem exists_map_eq_tmulRight_tensorPowSection [F.IsQuasicoherent] {U : X.Opens}
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) (s : Γ(L, U))
     (t : Γ(F, L.nonvanishingLocus s)) :
@@ -237,11 +250,11 @@ theorem exists_map_eq_tmulRight_tensorPowSection [F.IsQuasicoherent] {U : X.Open
   rw [add_comm M N, ← tmulRight_tensorPowSection_smul, hs i]
   simp only [← Functor.map_comp_apply, ← op_comp, homOfLE_comp]
 
-/-- **Sections over the nonvanishing locus extend after tensoring with every large power of the
-section.** Let `F` be quasi-coherent and `L` invertible, and let `s` be a section of `L` over a
-quasi-compact quasi-separated open `U`. For every section `t` of `F` over the nonvanishing locus
-`X_s` and every sufficiently large `n`, there is a section of `F ⊗ Lⁿ` over `U` whose restriction
-to `X_s` is `t ⊗ sⁿ`. -/
+/-- *Sections over the nonvanishing locus extend after tensoring with every large power of the
+section.* Let {lean}`F` be quasi-coherent and {lean}`L` invertible, and let {lean}`s` be a section
+of {lean}`L` over a quasi-compact quasi-separated open {lean}`U`. For every section {lean}`t` of
+{lean}`F` over the nonvanishing locus $`X_s` and every sufficiently large $`n`, there is a section
+of $`F \otimes L^n` over {lean}`U` whose restriction to $`X_s` is $`t \otimes s^n`. -/
 theorem eventually_exists_map_eq_tmulRight_tensorPowSection [F.IsQuasicoherent] {U : X.Opens}
     (hU : IsCompact (U : Set X)) (hU' : IsQuasiSeparated (U : Set X)) (s : Γ(L, U))
     (t : Γ(F, L.nonvanishingLocus s)) :
@@ -262,10 +275,11 @@ theorem eventually_exists_map_eq_tmulRight_tensorPowSection [F.IsQuasicoherent] 
   refine ⟨ψ.app U (tmulRight (F ⊗ tensorPow L N) (tensorPowSection s m) t'), ?_⟩
   rw [hψ, map_tmulRight, ht', map_tensorPowSection, ← tmulRight_tensorPowSection_add]
 
-/-- **Twisting an extension once more by the section recovers the nonvanishing locus.** Let `F`
-and `L` be invertible and `u` a section of `L` over `U`. If a section `g` of `F ⊗ Lᵐ` over `U`, with
-`m > 0`, restricts on `X_u` to `t ⊗ uᵐ` for a section `t` of `F` over `X_u`, then `g ⊗ u` vanishes
-nowhere exactly where `t` does. -/
+/-- *Twisting an extension once more by the section recovers the nonvanishing locus.* Let {lean}`F`
+and {lean}`L` be invertible and {lean}`u` a section of {lean}`L` over {lean}`U`. If a section
+{lean}`g` of $`F \otimes L^m` over {lean}`U`, with $`m > 0`, restricts on $`X_u` to $`t \otimes u^m`
+for a section {lean}`t` of {lean}`F` over $`X_u`, then $`g \otimes u` vanishes nowhere exactly where
+{lean}`t` does. -/
 theorem nonvanishingLocus_tmulRight_of_map_eq
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X F] {U : X.Opens} {m : ℕ} (hm : 0 < m)
     (u : Γ(L, U)) (t : Γ(F, L.nonvanishingLocus u)) (g : Γ(F ⊗ tensorPow L m, U))
@@ -298,11 +312,12 @@ theorem eventually_exists_map_eq_smul_tensorPowSection {U : X.Opens}
     ((λ_ (tensorPow L n)).hom.mapPresheaf.naturality_apply _ t').symm
   rw [hnat, ht', leftUnitor_hom_app_tmulRight]
 
-/-- **Serre's theorem on global generation of twists.** Let `X` be a quasi-compact scheme and
-`L` an invertible sheaf on `X` such that `X` is covered by affine nonvanishing loci of global
-sections of `L`; on a projective scheme over a ring, the sheaf `𝒪(1)` is the motivating example.
-Then for every quasi-coherent `𝒪_X`-module `F` of finite type and every sufficiently large `n`, the
-twist `F ⊗ Lⁿ` is generated by finitely many global sections. -/
+/-- *Serre's theorem on global generation of twists.* Let {lean}`X` be a quasi-compact scheme and
+{lean}`L` an invertible sheaf on {lean}`X` such that {lean}`X` is covered by affine nonvanishing
+loci of global sections of {lean}`L`; on a projective scheme over a ring, the sheaf
+$`\mathcal{O}(1)` is the motivating example. Then for every quasi-coherent $`\mathcal{O}_X`-module
+{lean}`F` of finite type and every sufficiently large $`n`, the twist $`F \otimes L^n` is generated
+by finitely many global sections. -/
 theorem eventually_exists_generatingSections_tensor_tensorPow [CompactSpace X]
     [F.IsQuasicoherent] [F.IsFiniteType]
     (hL : ∀ x : X, ∃ s : Γ(L, ⊤), x ∈ L.nonvanishingLocus s ∧

@@ -9,27 +9,31 @@ public import TauCeti.AlgebraicGeometry.Birational.Irreducible
 public import TauCeti.AlgebraicGeometry.Morphisms.Integral.Normal
 public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Basic
 public import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite modifications with reduced source of normal integral schemes are isomorphisms
 
-A normal integral scheme admits no nontrivial finite modification with reduced source (Stacks,
-Lemma 29.54.8 (0AB1)). The source `X` of a modification `f : X ⟶ Y` of an integral scheme is
-birational to `Y`, so irreducible, hence integral when it is reduced. Over a nonempty affine open
-`V` of `Y`, the finite map `Γ(Y, V) → Γ(X, f ⁻¹ V)` is then a finite map of domains which becomes
-an isomorphism over a nonempty open where `f` is an isomorphism. Hence `Γ(X, f ⁻¹ V)` embeds into
-the function field of `Y`, the fraction field of `Γ(Y, V)`, as an integral extension of
-`Γ(Y, V)`. When `Γ(Y, V)` is integrally closed, this extension is trivial
-(`AlgebraicGeometry.Scheme.Hom.bijective_app_of_isIntegralHom_of_isIso_app`).
+A normal integral scheme admits no nontrivial finite modification with reduced source (Stacks, Lemma
+29.54.8 (0AB1)). The source $`X` of a modification $`f : X \longrightarrow Y` of an integral scheme
+is birational to $`Y`, so irreducible, hence integral when it is reduced. Over a nonempty affine
+open $`V` of $`Y`, the finite map $`\Gamma(Y, V) \to \Gamma(X, f^{-1}(V))` is then a finite map of
+domains which becomes an isomorphism over a nonempty open where $`f` is an isomorphism. Hence
+$`\Gamma(X, f^{-1}(V))` embeds into the function field of $`Y`, the fraction field of
+$`\Gamma(Y, V)`, as an integral extension of $`\Gamma(Y, V)`. When $`\Gamma(Y, V)` is integrally
+closed, this extension is trivial
+({name}`AlgebraicGeometry.Scheme.Hom.bijective_app_of_isIntegralHom_of_isIso_app`).
 
-Reducedness of the source cannot be dropped: over `Y = Spec k[t]`, the finite morphism from
-`Spec k[t, e] ⧸ (e², t e)` is an isomorphism over `D(t)`, whose preimage is dense, but it is not an
-isomorphism.
+Reducedness of the source cannot be dropped: over $`Y = \operatorname{Spec} k[t]`, the finite
+morphism from $`\operatorname{Spec} k[t, e] / (e^2, t e)` is an isomorphism over $`D(t)`, whose
+preimage is dense, but it is not an isomorphism.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsModification.isIso_of_isFinite`: a finite modification with reduced
-  source of a normal integral scheme is an isomorphism.
+* {forward}`TauCeti.AlgebraicGeometry.IsModification.isIso_of_isFinite`: a finite modification with
+  reduced source of a normal integral scheme is an isomorphism.
 
 ## References
 
@@ -46,9 +50,10 @@ universe u
 
 variable {X Y : Scheme.{u}}
 
-/-- **A finite modification with reduced source of a normal integral scheme is an isomorphism.**
-If `Y` is a normal integral scheme, `X` is reduced and `f : X ⟶ Y` is a finite modification, then
-`f` is an isomorphism. Stacks, Lemma 29.54.8 (0AB1), where `X` is assumed integral. -/
+/-- *A finite modification with reduced source of a normal integral scheme is an isomorphism.* If
+{lean}`Y` is a normal integral scheme, {lean}`X` is reduced and $`f : X \longrightarrow Y` is a
+finite modification, then {lean}`f` is an isomorphism. Stacks, Lemma 29.54.8 (0AB1), where {lean}`X`
+is assumed integral. -/
 @[stacks 0AB1]
 theorem isIso_of_isFinite [IsReduced X] [IsIntegral Y] [IsNormalScheme Y] (f : X ⟶ Y)
     [IsModification f] [IsFinite f] : IsIso f := by

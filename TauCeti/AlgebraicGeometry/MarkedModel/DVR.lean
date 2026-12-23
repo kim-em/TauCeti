@@ -7,25 +7,31 @@ module
 
 public import TauCeti.AlgebraicGeometry.MarkedModel.Basic
 public import TauCeti.AlgebraicGeometry.Curves.StableReduction.Fibers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked models over a discrete valuation ring
 
-For a discrete valuation ring `R` with a chosen fraction field `K`, `TauCeti.Model R K C toK` is
-the category of flat finitely presented models of a scheme `C` over `Spec K`, with the generic
-fibre computed as the scalar extension along `R → K`. This file identifies it with the category
-`TauCeti.MarkedModel (Spec R) C _` of marked models over the scheme `Spec R`, whose generic fibre
-is computed along the generic point `Spec K(Spec R) ⟶ Spec R`.
+For a discrete valuation ring $`R` with a chosen fraction field $`K`, {name}`TauCeti.Model` applied
+to $`R`, $`K`, $`C` and $`\mathrm{toK}` is the category of flat finitely presented models of a
+scheme $`C` over $`\operatorname{Spec} K`, with the generic fibre computed as the scalar extension
+along $`R \to K`. This file identifies it with the category {name}`TauCeti.MarkedModel` of marked
+models of $`C` over the scheme $`\operatorname{Spec} R`, whose generic fibre is computed along the
+generic point $`\operatorname{Spec} K(\operatorname{Spec} R) \longrightarrow \operatorname{Spec} R`.
 
 The two fraction fields are related by the canonical isomorphism
-`TauCeti.specFractionRingIsoFunctionField R K : Spec K ≅ Spec K(Spec R)` over `Spec R`, and the
-marking of `C` over `Spec K(Spec R)` is `toK` followed by it. The generic-fibre
+{name}`TauCeti.specFractionRingIsoFunctionField` for $`R` and $`K`,
+$`\operatorname{Spec} K \cong \operatorname{Spec} K(\operatorname{Spec} R)`, over
+$`\operatorname{Spec} R`, and the marking of $`C` over
+$`\operatorname{Spec} K(\operatorname{Spec} R)` is $`\mathrm{toK}` followed by it. The generic-fibre
 identification of the model attached to a marked model, computed as the scalar extension
-`TauCeti.genericFiber R K`, agrees with the marking through this isomorphism
-(`TauCeti.MarkedModel.toModel_genericFiberIso_hom_left`). The equivalence
-`TauCeti.Model.markedModelEquivalence` preserves total spaces, structure morphisms and the
-inclusions of the marked generic fibres, and acts as the identity on morphisms of total spaces;
-in particular it preserves properness.
+{name}`TauCeti.genericFiber` for $`R` and $`K`, agrees with the marking through this isomorphism
+({forward}`TauCeti.MarkedModel.toModel_genericFiberIso_hom_left`). The equivalence
+{forward}`TauCeti.Model.markedModelEquivalence` preserves total spaces, structure morphisms and the
+inclusions of the marked generic fibres, and acts as the identity on morphisms of total spaces; in
+particular it preserves properness.
 -/
 
 public section
@@ -45,8 +51,9 @@ variable {C : Scheme.{u}} {toK : C ⟶ Spec (.of K)}
 
 namespace Model
 
-/-- A model over a discrete valuation ring, regarded as a marked model over the scheme `Spec R`.
-The total space, structure morphism and generic-fibre inclusion are unchanged. -/
+/-- A model over a discrete valuation ring, regarded as a marked model over the scheme
+$`\operatorname{Spec} R`. The total space, structure morphism and generic-fibre inclusion are
+unchanged. -/
 -- The body is exposed so that the total spaces agree by definition, as the comparison of morphisms
 -- requires.
 @[expose] def toMarkedModel (M : Model R K C toK) :
@@ -82,8 +89,9 @@ end Model
 namespace MarkedModel
 
 omit [IsDiscreteValuationRing R] in
-/-- For a marked model over `Spec R` with marking `toK` followed by `Spec K ≅ Spec K(Spec R)`, the
-marked scheme `C` is also the scalar extension of the total space along `R → K`. -/
+/-- For a marked model over $`\operatorname{Spec} R` with marking {lean}`toK` followed by
+$`\operatorname{Spec} K \cong \operatorname{Spec} K(\operatorname{Spec} R)`, the marked scheme
+{lean}`C` is also the scalar extension of the total space along $`R \to K`. -/
 lemma isPullback_specMap
     (M : MarkedModel (Spec (.of R)) C (toK ≫ (specFractionRingIsoFunctionField R K).hom)) :
     IsPullback M.genericι toK M.toBase (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
@@ -93,7 +101,7 @@ lemma isPullback_specMap
         ← specFractionRingIsoFunctionField_hom_fromSpecStalk R K, Iso.inv_hom_id_assoc])
 
 /-- A marked model over the spectrum of a discrete valuation ring, regarded as a model over the
-ring with generic fibre computed along a chosen fraction field `K`. The total space, structure
+ring with generic fibre computed along a chosen fraction field {lean}`K`. The total space, structure
 morphism and generic-fibre inclusion are unchanged. -/
 -- The body is exposed so that the total spaces agree by definition, as the comparison of morphisms
 -- requires.
@@ -121,8 +129,8 @@ lemma toModel_genericι : M.toModel.genericι = M.genericι := by
   rw [eqToHom_refl, Category.comp_id]
 
 /-- The generic-fibre identification of the model attached to a marked model, computed as the
-scalar extension along `R → K`, is the marking precomposed with the comparison of the generic
-fibres along `R → K` and along the generic point of `Spec R`. -/
+scalar extension along $`R \to K`, is the marking precomposed with the comparison of the generic
+fibres along $`R \to K` and along the generic point of $`\operatorname{Spec} R`. -/
 lemma toModel_genericFiberIso_hom_left :
     M.toModel.genericFiberIso.hom.left =
       pullback.map M.toBase (Spec.map (CommRingCat.ofHom (algebraMap R K))) M.toBase
@@ -213,11 +221,12 @@ lemma ofMarkedModelFunctor_map_hom
     (f : M ⟶ N) : (ofMarkedModelFunctor.map f).hom = f.hom :=
   (rfl)
 
-/-- Over a discrete valuation ring `R` with fraction field `K`, models of `C` over `R` are
-equivalent to marked models of `C` over the scheme `Spec R`, with marking `toK` followed by the
-isomorphism `Spec K ≅ Spec K(Spec R)`. Both functors preserve total spaces, structure morphisms
-and generic-fibre inclusions, and act as the identity on maps of total spaces; the components of
-the unit and counit are identities of total spaces. -/
+/-- Over a discrete valuation ring {lean}`R` with fraction field {lean}`K`, models of {lean}`C` over
+{lean}`R` are equivalent to marked models of {lean}`C` over the scheme $`\operatorname{Spec} R`,
+with marking {lean}`toK` followed by the isomorphism
+$`\operatorname{Spec} K \cong \operatorname{Spec} K(\operatorname{Spec} R)`. Both functors preserve
+total spaces, structure morphisms and generic-fibre inclusions, and act as the identity on maps of
+total spaces; the components of the unit and counit are identities of total spaces. -/
 -- The body is exposed so that the components of its unit and counit are stated between total
 -- spaces that agree by definition.
 @[expose] def markedModelEquivalence :

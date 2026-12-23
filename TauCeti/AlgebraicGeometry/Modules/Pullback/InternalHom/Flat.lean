@@ -13,6 +13,9 @@ import TauCeti.CategoryTheory.Monoidal.Closed.Presentation
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Modules.InternalHom.Quasicoherent
 import TauCeti.CategoryTheory.Monoidal.Rigid.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat pullback of internal Hom
@@ -31,16 +34,16 @@ Restriction commutes with internal Hom, and composition coherence identifies the
 comparisons with the restrictions of the canonical comparison.
 
 The kernel comparison uses
-`CategoryTheory.Functor.ihomComparison_isIso_of_cokernel`.
-The canonical comparison is `CategoryTheory.Functor.ihomComparison` for module pullback.
+{name}`CategoryTheory.Functor.ihomComparison_isIso_of_cokernel`.
+The canonical comparison is {name}`CategoryTheory.Functor.ihomComparison` for module pullback.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.isIso_pullback_ihomComparison_app_of_presentation`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_pullback_ihomComparison_app_of_presentation`:
   invertibility from a finite global presentation, without an affineness hypothesis;
-* `AlgebraicGeometry.Scheme.Hom.isIso_pullback_ihomComparison_app_of_isAffine`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_pullback_ihomComparison_app_of_isAffine`:
   invertibility for finitely presented sources over an affine base;
-* `AlgebraicGeometry.Scheme.Hom.isIso_pullback_ihomComparison_app`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_pullback_ihomComparison_app`:
   invertibility for finitely presented sources on arbitrary schemes.
 
 ## References

@@ -7,43 +7,51 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback comparisons are invertible if they are invertible on affine charts
 
-Let `W X : X.Modules ⥤ X.Modules` be an endofunctor of module sheaves for every scheme `X`, such
-as a symmetric or exterior power, and let `c f : W Y ⋙ f^* ⟶ f^* ⋙ W X` be comparison maps for
-every morphism of schemes `f : X ⟶ Y`. Suppose that the comparisons are compatible with the
-composition isomorphisms `Scheme.Modules.pullbackComp`, that they are invertible on
-quasicoherent modules along open immersions, and that they are invertible on quasicoherent
-modules along morphisms `Spec S ⟶ Spec R` of affine spectra. Then `c f` is invertible on every
-quasicoherent module, for every morphism `f`.
+Let $`W(X) : \operatorname{Modules}(X) \to \operatorname{Modules}(X)` be an endofunctor of module
+sheaves for every scheme $`X`, such as a symmetric or exterior power, and let
+$`c(f) : W(Y) \ggg f^* \longrightarrow f^* \ggg W(X)` be comparison maps for every morphism of
+schemes $`f : X \longrightarrow Y`. Suppose that the comparisons are compatible with the composition
+isomorphisms
+{name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp`, that
+they are invertible on quasicoherent modules along open immersions, and that they are invertible on
+quasicoherent modules along morphisms $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+of affine spectra. Then $`c(f)` is invertible on every quasicoherent module, for every morphism
+$`f`.
 
 The proof reduces first to morphisms with affine target, by restricting to the preimages of the
-affine opens of `Y`, then to morphisms between affine schemes, by restricting to the affine opens
-of `X`, and finally to morphisms of spectra, along `Scheme.isoSpec`. Each step uses the
-composition compatibility and `Scheme.Modules.isIso_iff_of_isOpenCover`. The result applies to
-an arbitrary family of comparison maps.
+affine opens of $`Y`, then to morphisms between affine schemes, by restricting to the affine opens
+of $`X`, and finally to morphisms of spectra, along
+{name (full := AlgebraicGeometry.Scheme.isoSpec)}`Scheme.isoSpec`. Each step uses the composition
+compatibility and
+{name (full := AlgebraicGeometry.Scheme.Modules.isIso_iff_of_isOpenCover)}`Scheme.Modules.isIso_iff_of_isOpenCover`.
+The result applies to an arbitrary family of comparison maps.
 
-Invertibility along open immersions is itself formal. Along an open immersion `j`, a comparison
-whose transpose under the pullback--pushforward adjunction factors through a pushforward
-comparison `q`, as does the unit of the restriction--pushforward adjunction together with a
-restriction isomorphism `r`, is the inverse of `r` read through
-`Scheme.Modules.restrictFunctorIsoPullback`.
+Invertibility along open immersions is itself formal. Along an open immersion $`j`, a comparison
+whose transpose under the pullback--pushforward adjunction factors through a pushforward comparison
+$`q`, as does the unit of the restriction--pushforward adjunction together with a restriction
+isomorphism $`r`, is the inverse of $`r` read through
+{name (full := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback)}`Scheme.Modules.restrictFunctorIsoPullback`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.pullbackComparison_app_of_isOpenImmersion`: along an open
+* {forward}`TauCeti.AlgebraicGeometry.pullbackComparison_app_of_isOpenImmersion`: along an open
   immersion, such a comparison is the inverse of the restriction isomorphism;
-  `TauCeti.AlgebraicGeometry.isIso_pullbackComparison_app_of_isOpenImmersion` deduces that it is
-  invertible.
-* `TauCeti.AlgebraicGeometry.isIso_pullbackComparison_app_of_isQuasicoherent`: comparison
+  {forward}`TauCeti.AlgebraicGeometry.isIso_pullbackComparison_app_of_isOpenImmersion` deduces that
+  it is invertible.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_pullbackComparison_app_of_isQuasicoherent`: comparison
   maps compatible with composition, invertible along open immersions and along morphisms of
   affine spectra, are invertible on quasicoherent modules along every morphism.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 and Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 and Exercise II.5.16.
 -/
 
 public section
@@ -63,12 +71,12 @@ variable {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j]
   (c : W₁ ⋙ pullback j ⟶ pullback j ⋙ W₂) (q : pushforward j ⋙ W₁ ⟶ W₂ ⋙ pushforward j)
   (r : restrictFunctor j ⋙ W₂ ≅ W₁ ⋙ restrictFunctor j) (M : Y.Modules)
 
-/-- Along an open immersion `j`, let `c : W₁ ⋙ j^* ⟶ j^* ⋙ W₂` be a comparison whose transpose
-under the pullback--pushforward adjunction is `W₁` of the unit followed by a pushforward
-comparison `q`, and suppose that the unit of the restriction--pushforward adjunction factors
-through `q` and a restriction isomorphism `r : W₂ (M|_U) ≅ (W₁ M)|_U`. Then `c` is the inverse
-of `r`, read through the identification `Scheme.Modules.restrictFunctorIsoPullback` of
-restriction with pullback. -/
+/-- Along an open immersion {lean}`j`, let $`c : W_1 \ggg j^* \longrightarrow j^* \ggg W_2` be a
+comparison whose transpose under the pullback--pushforward adjunction is {lean}`W₁` of the unit
+followed by a pushforward comparison {lean}`q`, and suppose that the unit of the
+restriction--pushforward adjunction factors through {lean}`q` and a restriction isomorphism
+$`r : W_2 (M|_U) \cong (W_1 M)|_U`. Then {lean}`c` is the inverse of {lean}`r`, read through the
+identification {name}`Scheme.Modules.restrictFunctorIsoPullback` of restriction with pullback. -/
 theorem pullbackComparison_app_of_isOpenImmersion
     (h₁ : (pullbackPushforwardAdjunction j).unit.app (W₁.obj M) ≫ (pushforward j).map (c.app M) =
       W₁.map ((pullbackPushforwardAdjunction j).unit.app M) ≫ q.app _)
@@ -103,8 +111,8 @@ theorem pullbackComparison_app_of_isOpenImmersion
   exact (A.homEquiv _ _).injective ((A.homEquiv_unit _ _ _).trans
     (h₁.trans (key.trans (A.homEquiv_unit _ _ _).symm)))
 
-/-- Under the hypotheses of `pullbackComparison_app_of_isOpenImmersion`, the comparison along
-the open immersion `j` is invertible. -/
+/-- Under the hypotheses of {name}`pullbackComparison_app_of_isOpenImmersion`, the comparison along
+the open immersion {lean}`j` is invertible. -/
 theorem isIso_pullbackComparison_app_of_isOpenImmersion
     (h₁ : (pullbackPushforwardAdjunction j).unit.app (W₁.obj M) ≫ (pushforward j).map (c.app M) =
       W₁.map ((pullbackPushforwardAdjunction j).unit.app M) ≫ q.app _)
@@ -126,8 +134,8 @@ variable (W : ∀ X : Scheme.{u}, X.Modules ⥤ X.Modules)
 
 include hcomp
 
-/-- If the comparisons along `g` at `M` and along `f` at `g^* M` are invertible, so is the
-comparison along `f ≫ g` at `M`. -/
+/-- If the comparisons along {lean}`g` at {lean}`M` and along {lean}`f` at $`g^* M` are invertible,
+so is the comparison along $`f \gg g` at {lean}`M`. -/
 private lemma isIso_app_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (M : Z.Modules)
     [IsIso ((c g).app M)] [IsIso ((c f).app ((pullback g).obj M))] :
     IsIso ((c (f ≫ g)).app M) := by
@@ -139,8 +147,8 @@ private lemma isIso_app_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (M
   rw [(Iso.eq_comp_inv ((W X).mapIso e)).mpr h]
   exact Iso.isIso_hom (a ≪≫ ((W X).mapIso e).symm)
 
-/-- If the comparisons along `f ≫ g` at `M` and along `f` at `g^* M` are invertible, then the
-pullback along `f` of the comparison along `g` at `M` is invertible. -/
+/-- If the comparisons along $`f \gg g` at {lean}`M` and along {lean}`f` at $`g^* M` are invertible,
+then the pullback along {lean}`f` of the comparison along {lean}`g` at {lean}`M` is invertible. -/
 private lemma isIso_pullback_map_app {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : Z.Modules) [IsIso ((c (f ≫ g)).app M)] [IsIso ((c f).app ((pullback g).obj M))] :
     IsIso ((pullback f).map ((c g).app M)) := by
@@ -187,10 +195,10 @@ private lemma isIso_app_of_isAffine_target {X Y : Scheme.{u}} (f : X ⟶ Y) [IsA
   have := hopen V.val.ι ((pullback f).obj M)
   exact isIso_pullback_map_app W c hcomp V.val.ι f M
 
-/-- **Pullback comparisons are invertible if they are invertible on affine charts.** Comparison
-maps `W Y ⋙ f^* ⟶ f^* ⋙ W X` that are compatible with the composition isomorphisms of pullback,
-and are invertible on quasicoherent modules along open immersions and along morphisms of affine
-spectra, are invertible on every quasicoherent module along every morphism of schemes. -/
+/-- *Pullback comparisons are invertible if they are invertible on affine charts.* Comparison maps
+$`W(Y) \ggg f^* \longrightarrow f^* \ggg W(X)` that are compatible with the composition isomorphisms
+of pullback, and are invertible on quasicoherent modules along open immersions and along morphisms
+of affine spectra, are invertible on every quasicoherent module along every morphism of schemes. -/
 theorem isIso_pullbackComparison_app_of_isQuasicoherent {X Y : Scheme.{u}} (f : X ⟶ Y)
     (M : Y.Modules) [M.IsQuasicoherent] : IsIso ((c f).app M) := by
   -- Check after restriction to the preimages `f⁻¹ V` of the affine opens `V` of `Y`, using

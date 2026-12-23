@@ -13,43 +13,48 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.Rank
 public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.VectorBundle.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of the sheaf of relative differentials
 
-For a scheme `X` smooth of relative dimension `n` over `Spec R`, the sheaf of relative
-differentials `Ω_{X/R}` is finite locally free of rank `n` at every point. Around each point,
-`X` has an affine open `W` whose ring of functions is a standard smooth `R`-algebra of relative
-dimension `n`, so that its module of Kähler differentials is free of rank `n`; on `W` the sheaf
-`Ω_{X/R}` is the sheaf associated with that module.
+For a scheme $`X` smooth of relative dimension $`n` over $`\operatorname{Spec} R`, the sheaf of
+relative differentials $`\Omega_{X/R}` is finite locally free of rank $`n` at every point. Around
+each point, $`X` has an affine open $`W` whose ring of functions is a standard smooth $`R`-algebra
+of relative dimension $`n`, so that its module of Kähler differentials is free of rank $`n`; on $`W`
+the sheaf $`\Omega_{X/R}` is the sheaf associated with that module.
 
-When `X` is smooth of relative dimension one over `Spec R`, as a smooth curve over a field is,
-`Ω_{X/R}` is therefore an invertible sheaf.
+When $`X` is smooth of relative dimension one over $`\operatorname{Spec} R`, as a smooth curve over
+a field is, $`\Omega_{X/R}` is therefore an invertible sheaf.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply`: the
-  finite locally free sheaf `FiniteLocallyFreeSheaf.relativeDifferentials R X` has rank `n`
-  everywhere when `X` is smooth of relative dimension `n`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials`: the same
-  sheaf as a finite locally free sheaf of constant rank `n`;
-* `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_relativeDifferentials_of_isOpenImmersion`:
-  the rank is unchanged by restriction along an open immersion over `Spec R`;
-* `TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_of_forall_rank_relativeDifferentials_eq`:
-  conversely to the first item, a smooth scheme over `Spec R` on which `Ω_{X/R}` has constant
-  rank `d` is smooth of relative dimension `d`;
-* `TauCeti.AlgebraicGeometry.isInvertible_relativeDifferentials` and
-  `TauCeti.AlgebraicGeometry.InvertibleSheaf.relativeDifferentials`: in relative dimension one
-  it is an invertible sheaf;
-* `TauCeti.AlgebraicGeometry.free_kaehlerDifferential_stalk`,
-  `TauCeti.AlgebraicGeometry.finite_kaehlerDifferential_stalk` and
-  `TauCeti.AlgebraicGeometry.finrank_kaehlerDifferential_stalk`: on a scheme smooth of relative
-  dimension `n`, the Kähler differentials `Ω[𝒪_{X,x}⁄R]` of each local ring are free of rank `n`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply`: the
+  finite locally free sheaf
+  {name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.relativeDifferentials)}`FiniteLocallyFreeSheaf.relativeDifferentials`
+  of $`R` and $`X` has rank $`n` everywhere when $`X` is smooth of relative dimension $`n`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials`: the
+  same sheaf as a finite locally free sheaf of constant rank $`n`;
+* {forward}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_relativeDifferentials_of_isOpenImmersion`:
+  the rank is unchanged by restriction along an open immersion over $`\operatorname{Spec} R`;
+* {forward}`TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_of_forall_rank_relativeDifferentials_eq`:
+  conversely to the first item, a smooth scheme over $`\operatorname{Spec} R` on which
+  $`\Omega_{X/R}` has constant rank $`d` is smooth of relative dimension $`d`;
+* {forward}`TauCeti.AlgebraicGeometry.isInvertible_relativeDifferentials` and
+  {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.relativeDifferentials`: in relative dimension
+  one it is an invertible sheaf;
+* {forward}`TauCeti.AlgebraicGeometry.free_kaehlerDifferential_stalk`,
+  {forward}`TauCeti.AlgebraicGeometry.finite_kaehlerDifferential_stalk` and
+  {forward}`TauCeti.AlgebraicGeometry.finrank_kaehlerDifferential_stalk`: on a scheme smooth of
+  relative dimension $`n`, the Kähler differentials $`\Omega[\mathcal{O}_{X,x}/R]` of each local
+  ring are free of rank $`n`.
 
 ## References
 
-* The Stacks Project, *Morphisms of Schemes*, Lemma 29.34.12 (Tag 02G1).
-* R. Hartshorne, *Algebraic Geometry*, Theorem II.8.15.
+* The Stacks Project, _Morphisms of Schemes_, Lemma 29.34.12 (Tag 02G1).
+* R. Hartshorne, _Algebraic Geometry_, Theorem II.8.15.
 -/
 
 public section
@@ -64,8 +69,8 @@ noncomputable section
 
 variable (R : Type u) [CommRing R] (X : Scheme.{u}) [X.Over (Spec (.of R))]
 
-/-- On the spectrum of a standard smooth `R`-algebra `A` of relative dimension `n`, the sheaf of
-relative differentials is free of rank `n`. -/
+/-- On the spectrum of a standard smooth {lean}`R`-algebra {lean}`A` of relative dimension
+{lean}`n`, the sheaf of relative differentials is free of rank {lean}`n`. -/
 private lemma exists_relativeDifferentialsSpecIsoFree (n : ℕ) (A : CommRingCat.{u})
     [Nontrivial A] [Algebra R A] [Algebra.IsStandardSmoothOfRelativeDimension n R A] :
     ∃ (ι : Type u) (_ : Finite ι), Nat.card ι = n ∧
@@ -84,8 +89,8 @@ private lemma exists_relativeDifferentialsSpecIsoFree (n : ℕ) (A : CommRingCat
 
 variable {X}
 
-/-- On a scheme smooth of relative dimension `n` over `Spec R`, the sheaf of relative
-differentials has rank `n` at every point. -/
+/-- On a scheme smooth of relative dimension {lean}`n` over $`\operatorname{Spec} R`, the sheaf of
+relative differentials has rank {lean}`n` at every point. -/
 theorem FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply (n : ℕ)
     [SmoothOfRelativeDimension n (X ↘ Spec (.of R))] (x : X) :
     haveI := SmoothOfRelativeDimension.smooth n (X ↘ Spec (.of R))
@@ -111,8 +116,8 @@ theorem FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply (n : ℕ)
         relativeDifferentialsRestrictIso R W.property.fromSpec ≪≫ e),
     FiniteLocallyFreeSheaf.rank_free_apply, hι]
 
-/-- On a scheme smooth of relative dimension one over `Spec R`, the sheaf of relative
-differentials is invertible. -/
+/-- On a scheme smooth of relative dimension one over $`\operatorname{Spec} R`, the sheaf of
+relative differentials is invertible. -/
 theorem isInvertible_relativeDifferentials [SmoothOfRelativeDimension 1 (X ↘ Spec (.of R))] :
     SheafOfModules.isInvertible X (X.relativeDifferentials R) := by
   have := SmoothOfRelativeDimension.smooth 1 (X ↘ Spec (.of R))
@@ -120,8 +125,8 @@ theorem isInvertible_relativeDifferentials [SmoothOfRelativeDimension 1 (X ↘ S
   exact (FiniteLocallyFreeSheaf.relativeDifferentials R X).isInvertible_iff_forall_rank_eq_one.mpr
     (FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply R 1)
 
-/-- The rank of the sheaf of relative differentials of a smooth scheme over `Spec R` is
-unchanged by restriction along an open immersion over `Spec R`. -/
+/-- The rank of the sheaf of relative differentials of a smooth scheme over $`\operatorname{Spec} R`
+is unchanged by restriction along an open immersion over $`\operatorname{Spec} R`. -/
 theorem FiniteLocallyFreeSheaf.rank_relativeDifferentials_of_isOpenImmersion
     {U X : Scheme.{u}} [U.Over (Spec (.of R))] [X.Over (Spec (.of R))] (f : U ⟶ X)
     [IsOpenImmersion f] [f.IsOver (Spec (.of R))] [Smooth (U ↘ Spec (.of R))]
@@ -136,8 +141,8 @@ theorem FiniteLocallyFreeSheaf.rank_relativeDifferentials_of_isOpenImmersion
         relativeDifferentialsRestrictIso R f ≪≫
         eqToIso (FiniteLocallyFreeSheaf.relativeDifferentials_obj R U).symm)]
 
-/-- A scheme smooth over `Spec R` whose sheaf of relative differentials has rank `d` at every
-point is smooth of relative dimension `d` over `Spec R`. -/
+/-- A scheme smooth over $`\operatorname{Spec} R` whose sheaf of relative differentials has rank
+{lean}`d` at every point is smooth of relative dimension {lean}`d` over $`\operatorname{Spec} R`. -/
 theorem smoothOfRelativeDimension_of_forall_rank_relativeDifferentials_eq {X : Scheme.{u}}
     [X.Over (Spec (.of R))] [Smooth (X ↘ Spec (.of R))] {d : ℕ}
     (h : ∀ x, (FiniteLocallyFreeSheaf.relativeDifferentials R X).rank x = d) :
@@ -159,28 +164,29 @@ theorem smoothOfRelativeDimension_of_forall_rank_relativeDifferentials_eq {X : S
 variable (X)
 
 /-- The sheaf of relative differentials of a scheme smooth of relative dimension one over
-`Spec R`, as an invertible sheaf. -/
+$`\operatorname{Spec} R`, as an invertible sheaf. -/
 def InvertibleSheaf.relativeDifferentials [SmoothOfRelativeDimension 1 (X ↘ Spec (.of R))] :
     InvertibleSheaf X :=
   ⟨X.relativeDifferentials R, isInvertible_relativeDifferentials R⟩
 
-/-- The underlying sheaf of `InvertibleSheaf.relativeDifferentials R X` is `Ω_{X/R}`. -/
+/-- The underlying sheaf of {lean}`InvertibleSheaf.relativeDifferentials R X` is $`\Omega_{X/R}`. -/
 @[simp]
 lemma InvertibleSheaf.relativeDifferentials_obj
     [SmoothOfRelativeDimension 1 (X ↘ Spec (.of R))] :
     (InvertibleSheaf.relativeDifferentials R X).obj = X.relativeDifferentials R :=
   (rfl)
 
-/-- On a scheme smooth over `Spec R`, the Kähler differentials `Ω[𝒪_{X,x}⁄R]` of each local ring
-form a free `𝒪_{X,x}`-module. -/
+/-- On a scheme smooth over $`\operatorname{Spec} R`, the Kähler differentials
+$`\Omega[\mathcal{O}_{X,x}/R]` of each local ring form a free $`\mathcal{O}_{X,x}`-module. -/
 instance free_kaehlerDifferential_stalk [Smooth (X ↘ Spec (.of R))] (x : X) :
     Module.Free (X.presheaf.stalk x) Ω[X.presheaf.stalk x⁄R] := by
   have := FiniteLocallyFreeSheaf.free_stalk (FiniteLocallyFreeSheaf.relativeDifferentials R X) x
   rw [FiniteLocallyFreeSheaf.relativeDifferentials_obj] at this
   exact Module.Free.of_equiv (X.relativeDifferentialsStalkEquiv R x)
 
-/-- On a scheme smooth over `Spec R`, the Kähler differentials `Ω[𝒪_{X,x}⁄R]` of each local ring
-form a finitely generated `𝒪_{X,x}`-module. -/
+/-- On a scheme smooth over $`\operatorname{Spec} R`, the Kähler differentials
+$`\Omega[\mathcal{O}_{X,x}/R]` of each local ring form a finitely generated
+$`\mathcal{O}_{X,x}`-module. -/
 instance finite_kaehlerDifferential_stalk [Smooth (X ↘ Spec (.of R))] (x : X) :
     Module.Finite (X.presheaf.stalk x) Ω[X.presheaf.stalk x⁄R] := by
   have := FiniteLocallyFreeSheaf.finite_stalk (FiniteLocallyFreeSheaf.relativeDifferentials R X) x
@@ -189,16 +195,17 @@ instance finite_kaehlerDifferential_stalk [Smooth (X ↘ Spec (.of R))] (x : X) 
 
 variable (n : ℕ) [SmoothOfRelativeDimension n (X ↘ Spec (.of R))]
 
-/-- The sheaf of relative differentials `Ω_{X/R}` of a scheme smooth of relative dimension `n`
-over `Spec R`, as a finite locally free sheaf of constant rank `n`. -/
+/-- The sheaf of relative differentials $`\Omega_{X/R}` of a scheme smooth of relative dimension
+{lean}`n` over $`\operatorname{Spec} R`, as a finite locally free sheaf of constant rank {lean}`n`.
+-/
 def FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials : FiniteLocallyFreeSheaf.FixedRank X n :=
   haveI := SmoothOfRelativeDimension.smooth n (X ↘ Spec (.of R))
   ⟨FiniteLocallyFreeSheaf.relativeDifferentials R X,
     (FiniteLocallyFreeSheaf.isConstantRank_iff _ n).mpr
       (FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply R n)⟩
 
-/-- The underlying sheaf of `FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials R X n` is
-`Ω_{X/R}`. -/
+/-- The underlying sheaf of {lean}`FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials R X n` is
+$`\Omega_{X/R}`. -/
 @[simp]
 lemma FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials_obj_obj :
     (FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials R X n).obj.obj =
@@ -206,8 +213,9 @@ lemma FiniteLocallyFreeSheaf.FixedRank.relativeDifferentials_obj_obj :
   haveI := SmoothOfRelativeDimension.smooth n (X ↘ Spec (.of R))
   FiniteLocallyFreeSheaf.relativeDifferentials_obj R X
 
-/-- On a scheme smooth of relative dimension `n` over `Spec R`, the Kähler differentials
-`Ω[𝒪_{X,x}⁄R]` of each local ring have rank `n` over `𝒪_{X,x}`. -/
+/-- On a scheme smooth of relative dimension {lean}`n` over $`\operatorname{Spec} R`, the Kähler
+differentials $`\Omega[\mathcal{O}_{X,x}/R]` of each local ring have rank {lean}`n` over
+$`\mathcal{O}_{X,x}`. -/
 theorem finrank_kaehlerDifferential_stalk (x : X) :
     Module.finrank (X.presheaf.stalk x) Ω[X.presheaf.stalk x⁄R] = n := by
   rw [← (X.relativeDifferentialsStalkEquiv R x).finrank_eq,

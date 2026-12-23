@@ -12,6 +12,9 @@ import Mathlib.CategoryTheory.Monad.Adjunction
 import TauCeti.Algebra.Homology.DerivedCategory.Functoriality
 import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Shift
 import TauCeti.Algebra.Homology.ModelCategory.KInjective.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived extension by zero
@@ -21,9 +24,10 @@ unbounded derived categories. Its right adjoint is derived restriction. The adju
 compatible with shifts, and its counit is invertible for the full open subscheme.
 
 Restricting to an open and extending by zero is also computed termwise, as the endofunctor
-`Scheme.Modules.derivedRestrictExtendByZero` of the ambient derived category. For nested opens the
-comparison maps of module sheaves induce comparison maps of these endofunctors, and for the full
-open the endofunctor is isomorphic to the identity.
+{forward (full := AlgebraicGeometry.Scheme.Modules.derivedRestrictExtendByZero)}`Scheme.Modules.derivedRestrictExtendByZero`
+of the ambient derived category. For nested opens the comparison maps of module sheaves induce
+comparison maps of these endofunctors, and for the full open the endofunctor is isomorphic to the
+identity.
 
 * [Stacks, Lemma 20.32.8](https://stacks.math.columbia.edu/tag/08BT).
 -/
@@ -134,7 +138,7 @@ def derivedRestrictCompDerivedExtendByZeroIso [HasDerivedCategory.{w'} U.toSchem
     U.ι.derivedRestrict ⋙ derivedExtendByZero U ≅ derivedRestrictExtendByZero U :=
   Functor.mapDerivedCategoryCompIso _ _
 
-/-- On a complex, the comparison of `derivedRestrictCompDerivedExtendByZeroIso` composes the
+/-- On a complex, the comparison of {name}`derivedRestrictCompDerivedExtendByZeroIso` composes the
 identifications of the three derived functors with their termwise versions. -/
 lemma derivedRestrictCompDerivedExtendByZeroIso_hom_app_Q_obj
     [HasDerivedCategory.{w'} U.toScheme.Modules] (K : CochainComplex X.Modules ℤ) :

@@ -12,24 +12,27 @@ import TauCeti.AlgebraicGeometry.Normalization.IsIso
 import TauCeti.RingTheory.IntegralClosure.ReducedArtinian
 import TauCeti.RingTheory.Localization.Reduced
 import TauCeti.RingTheory.SerreCondition.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normality of relative normalization in a normal scheme
 
-For an affine morphism `f : X ⟶ Y` with `X` normal and locally Noetherian, the relative
-normalization of `Y` in `X` is normal. Neither finiteness of the normalization nor integrality
-of `X` or `Y` is required. In particular the source may be disconnected.
+For an affine morphism $`f : X \longrightarrow Y` with $`X` normal and locally Noetherian, the
+relative normalization of $`Y` in $`X` is normal. Neither finiteness of the normalization nor
+integrality of $`X` or $`Y` is required. In particular the source may be disconnected.
 
-On an affine open of `Y`, write `A → B` for the map on sections. The ring `B` is normal and
+On an affine open of $`Y`, write $`A \to B` for the map on sections. The ring $`B` is normal and
 Noetherian, so it is integrally closed in its total quotient ring, a reduced Artinian ring.
-The integral closure of `A` in `B` is therefore also integrally closed in that reduced Artinian
+The integral closure of $`A` in $`B` is therefore also integrally closed in that reduced Artinian
 ring, which makes its localizations at primes integrally closed domains.
 
 This ensures that normalizing a model in its smooth generic fibre produces a normal total
 space, as required when iterating normalized blowups.
 
 Conversely, a normal integral scheme is its own normalization in its function field
-(`AlgebraicGeometry.Scheme.isIso_fromNormalization_fromSpecStalk_genericPoint`), since the
+({forward}`AlgebraicGeometry.Scheme.isIso_fromNormalization_fromSpecStalk_genericPoint`), since the
 normalization is an isomorphism over each affine open with integrally closed ring of sections.
 
 ## References
@@ -37,8 +40,8 @@ normalization is an isomorphism over each affine open with integrally closed rin
 * The Stacks Project, Definition 29.54.3 (035H), relative normalization.
 * The Stacks Project, Lemma 10.37.16 (030C), normal rings and total quotient rings.
 * The Stacks Project, Lemma 10.157.4 (031S), Serre's criterion for normality.
-* `AlgebraicGeometry.Scheme.isIso_fromNormalization_fromSpecStalk_genericPoint` adapts
-  `QPainleve/AlgebraicGeometry/Normalization/Lift.lean` of
+* {forward}`AlgebraicGeometry.Scheme.isIso_fromNormalization_fromSpecStalk_genericPoint` adapts
+  the file QPainleve/AlgebraicGeometry/Normalization/Lift.lean of
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
@@ -92,8 +95,8 @@ namespace AlgebraicGeometry.Scheme
 
 universe u
 
-/-- **A normal integral scheme is its own normalization** in its function field: the
-normalization of `Y` along `Spec k(Y) ⟶ Y` is an isomorphism. -/
+/-- *A normal integral scheme is its own normalization* in its function field: the
+normalization of {lean}`Y` along $`\operatorname{Spec} k(Y) \longrightarrow Y` is an isomorphism. -/
 instance isIso_fromNormalization_fromSpecStalk_genericPoint
     (Y : Scheme.{u}) [IsIntegral Y] [IsNormalScheme Y] :
     IsIso (Y.fromSpecStalk (genericPoint Y)).fromNormalization := by

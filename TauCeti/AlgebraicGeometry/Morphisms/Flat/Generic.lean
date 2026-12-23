@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import TauCeti.RingTheory.Spectrum.Prime.GenericFreeness
 import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic flatness
@@ -19,23 +22,23 @@ flat over a dense open subset of the target. The source need not be reduced. Thi
 initial open set from which flatness of a homogeneous orbit morphism can be propagated by
 translations.
 
-The argument uses generic freeness (`Module.freeLocus_mem_nhds_of_mem_minimalPrimes`, and
-`Module.freeLocus_mem_nhds_bot` over a domain) on a finite affine
+The argument uses generic freeness ({name}`Module.freeLocus_mem_nhds_of_mem_minimalPrimes`, and
+{name}`Module.freeLocus_mem_nhds_bot` over a domain) on a finite affine
 cover of the source above each affine open of the target. Freeness over the base at a prime
 implies flatness of all source stalks above that prime.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat`: generic flatness over a reduced locally
-  Noetherian target.
-* `AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat_of_isIntegral`: generic flatness over an
-  integral target.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat`: generic flatness over a reduced
+  locally Noetherian target.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_dense_open_flat_of_isIntegral`: generic flatness
+  over an integral target.
 
 ## References
 
 * The Stacks Project, Tag 0529, generic flatness.
 * The Stacks Project, Proposition 29.28.1 (Tag 052A), generic flatness over an integral base.
-* H. Matsumura, *Commutative Ring Theory*, Theorem 24.1, generic freeness.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 24.1, generic freeness.
 -/
 
 public section
@@ -56,8 +59,9 @@ theorem _root_.PrimeSpectrum.flat_stalkMap_specMap_of_comap_mem_freeLocus
 
 namespace Scheme.Hom
 
-/-- A finite-type morphism to `Spec R` is flat over a dense open subset of the spectrum, provided
-every finitely generated `R`-algebra is free over `R` near each minimal prime of `R`. -/
+/-- A finite-type morphism to {lean}`Spec R` is flat over a dense open subset of the spectrum,
+provided every finitely generated {lean}`R`-algebra is free over {lean}`R` near each minimal prime
+of {lean}`R`. -/
 private theorem exists_dense_open_flat_of_target_spec_of_freeLocus
     {X : Scheme.{u}} {R : CommRingCat.{u}}
     (hfree : ∀ (B : Type u) [CommRing B] [Algebra R B] [Algebra.FiniteType R B] {p : Ideal R}
@@ -142,7 +146,7 @@ theorem exists_dense_open_flat_of_isAffine
   exact f.exists_dense_open_of_comp_iso @Flat Y.isoSpec
     (exists_dense_open_flat_of_target_spec (f ≫ Y.isoSpec.hom))
 
-/-- **Generic flatness.** A finite-type morphism to a reduced locally Noetherian scheme
+/-- *Generic flatness.* A finite-type morphism to a reduced locally Noetherian scheme
 is flat over a dense open subset of its target. Neither reducedness of the source nor
 separatedness of the morphism is required. -/
 theorem exists_dense_open_flat
@@ -168,7 +172,7 @@ theorem exists_dense_open_flat
     ((MorphismProperty.arrow_mk_iso_iff (@Flat : MorphismProperty Scheme.{u})
       (morphismRestrictRestrict f A.val (V A))).mp (hflat A)) x ⟨y, hy, hxy⟩
 
-/-- **Generic flatness** over an integral base. A finite-type morphism to an integral scheme is
+/-- *Generic flatness* over an integral base. A finite-type morphism to an integral scheme is
 flat over a dense open subset of its target. The target need not be Noetherian. -/
 theorem exists_dense_open_flat_of_isIntegral
     {X Y : Scheme.{u}} [IsIntegral Y]

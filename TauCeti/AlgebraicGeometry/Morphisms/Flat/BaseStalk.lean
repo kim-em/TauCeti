@@ -9,18 +9,22 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 import Mathlib.RingTheory.Flat.Localization
 
+set_option doc.verso true
+
 /-!
 # Local rings of a flat scheme over a ring are flat over it
 
-For a scheme `X` over `Spec R`, each local ring `𝒪_{X,x}` is an `R`-algebra through the canonical
-map `R → 𝒪_{X,x}` (`AlgebraicGeometry.Scheme.stalkBaseAlgebra`). When `X ⟶ Spec R` is flat, this
-`R`-algebra is flat: the map factors as the localization `R → R_p` at the image `p` of `x`, which
-is flat, the identification `R_p ≅ 𝒪_{Spec R, p}`, and the stalk map
-`𝒪_{Spec R, p} → 𝒪_{X,x}`, which is flat by definition of a flat morphism.
+For a scheme $`X` over $`\operatorname{Spec} R`, each local ring $`\mathcal{O}_{X,x}` is an
+$`R`-algebra through the canonical map $`R \to \mathcal{O}_{X,x}`
+({name}`AlgebraicGeometry.Scheme.stalkBaseAlgebra`). When $`X \longrightarrow \operatorname{Spec} R`
+is flat, this $`R`-algebra is flat: the map factors as the localization $`R \to R_p` at the image
+$`p` of $`x`, which is flat, the identification $`R_p \cong \mathcal{O}_{\operatorname{Spec} R, p}`,
+and the stalk map $`\mathcal{O}_{\operatorname{Spec} R, p} \to \mathcal{O}_{X,x}`, which is flat by
+definition of a flat morphism.
 
-This is the flatness hypothesis on stalks in the local constancy of fibrewise Euler
-characteristics (`TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber`), for
-coefficients that are locally free over `𝒪_X`.
+This is the flatness hypothesis on stalks in the local constancy of fibrewise Euler characteristics
+({name (scope := "TauCeti.AlgebraicGeometry.Cohomology.Fiber.EulerCharacteristic")}`TauCeti.AlgebraicGeometry.isLocallyConstant_eulerCharBelow_fiber`),
+for coefficients that are locally free over $`\mathcal{O}_X`.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace AlgebraicGeometry.Scheme
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
-/-- The local rings of a scheme flat over `Spec R` are flat `R`-algebras. -/
+/-- The local rings of a scheme flat over $`\operatorname{Spec} R` are flat {lean}`R`-algebras. -/
 instance flat_stalk [Flat (X ↘ Spec (.of R))] (x : X) : Module.Flat R (X.presheaf.stalk x) := by
   let p : PrimeSpectrum R := (X ↘ Spec (.of R)) x
   -- The canonical map `R → 𝒪_{X,x}` is `R → R_p ≅ 𝒪_{Spec R, p} → 𝒪_{X,x}`.

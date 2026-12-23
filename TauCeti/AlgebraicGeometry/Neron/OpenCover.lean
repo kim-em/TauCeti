@@ -7,18 +7,22 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cover.Open
 public import TauCeti.AlgebraicGeometry.Neron.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Néron mapping property is local on the base
 
-Let `j : η ⟶ S` be a morphism of schemes and `𝒰` an open cover of `S`, and let
-`j' i : η' i ⟶ 𝒰.X i` be the base change of `j` to the `i`-th member of `𝒰`. If, for every `i`,
-the restriction `X ×_S 𝒰.X i` of an `S`-scheme `X` has the mapping property relative to `j' i`,
-then `X` has the mapping property relative to `j`. This holds for every class `P` of test
-morphisms which is stable under base change and under precomposition with open immersions, in
-particular for smooth test morphisms. Since smooth base change restricts the Néron mapping
-property to open subschemes of the base, the Néron mapping property of `X` is equivalent to that
-of all its restrictions to the members of an open cover.
+Let $`j : \eta \longrightarrow S` be a morphism of schemes and $`\mathcal{U}` an open cover of $`S`,
+and let $`j'_i : \eta'_i \longrightarrow \mathcal{U}_i` be the base change of $`j` to the $`i`-th
+member of $`\mathcal{U}`. If, for every $`i`, the restriction $`X \times_S \mathcal{U}_i` of an
+$`S`-scheme $`X` has the mapping property relative to $`j'_i`, then $`X` has the mapping property
+relative to $`j`. This holds for every class $`P` of test morphisms which is stable under base
+change and under precomposition with open immersions, in particular for smooth test morphisms. Since
+smooth base change restricts the Néron mapping property to open subschemes of the base, the Néron
+mapping property of $`X` is equivalent to that of all its restrictions to the members of an open
+cover.
 
 This is how the Néron mapping property of a model glued from local pieces is verified: over a
 Dedekind scheme, Néron models over the local rings at the finitely many closed points of bad
@@ -28,18 +32,18 @@ restrictions does.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Neron.MappingProperty.of_openCover`: the mapping property for a
-  class of test morphisms stable under base change and under precomposition with open immersions
+* {forward}`TauCeti.AlgebraicGeometry.Neron.MappingProperty.of_openCover`: the mapping property for
+  a class of test morphisms stable under base change and under precomposition with open immersions
   holds as soon as it holds on the members of an open cover of the base.
-* `TauCeti.AlgebraicGeometry.Neron.mappingProperty_iff_of_openCover`: for such a class which is
-  moreover stable under postcomposition with open immersions, the mapping property holds exactly
-  when it holds on every member of an open cover of the base.
-* `TauCeti.AlgebraicGeometry.Neron.neronMappingProperty_iff_of_openCover`: the Néron mapping
-  property holds exactly when it holds on every member of an open cover of the base.
+* {forward}`TauCeti.AlgebraicGeometry.Neron.mappingProperty_iff_of_openCover`: for such a class
+  which is moreover stable under postcomposition with open immersions, the mapping property holds
+  exactly when it holds on every member of an open cover of the base.
+* {forward}`TauCeti.AlgebraicGeometry.Neron.neronMappingProperty_iff_of_openCover`: the Néron
+  mapping property holds exactly when it holds on every member of an open cover of the base.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Ergebnisse der Mathematik und ihrer
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Ergebnisse der Mathematik und ihrer
   Grenzgebiete (3) 21, Springer, 1990, §1.2, Definition 1, and §1.4, Proposition 1.
 -/
 
@@ -61,10 +65,12 @@ namespace MappingProperty
 variable {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
   [P.RespectsLeft @IsOpenImmersion]
 
-/-- Let `Y` be an `S`-scheme with structure morphism in `P`, and suppose that restriction along
-`j` is injective on `S`-morphisms into `X` from every `P`-scheme over the member `𝒰.X i` of an
-open cover of `S`. Then extensions to `Y ×_S 𝒰.X i` and to `Y ×_S 𝒰.X k` of the restrictions of
-one morphism `φ : Y ×_S η ⟶ X ×_S η` agree on the overlap of the two restrictions of `Y`. -/
+/-- Let {lean}`Y` be an {lean}`S`-scheme with structure morphism in {lean}`P`, and suppose that
+restriction along {lean}`j` is injective on {lean}`S`-morphisms into {lean}`X` from every
+{lean}`P`-scheme over the member {lean}`𝒰.X i` of an open cover of {lean}`S`. Then extensions to
+$`Y \times_S \mathcal{U}_i` and to $`Y \times_S \mathcal{U}_k` of the restrictions of one morphism
+$`\varphi : Y \times_S \eta \longrightarrow X \times_S \eta` agree on the overlap of the two
+restrictions of {lean}`Y`. -/
 private theorem pullback_fst_comp_left_eq_pullback_snd_comp_left {X Y : Over S} (hY : P Y.hom)
     {i k : 𝒰.I₀} (hinj : ∀ Z : Over (𝒰.X i), P Z.hom →
       Function.Injective ((Over.pullback j).map : ((Over.map (𝒰.f i)).obj Z ⟶ X) → _))
@@ -101,11 +107,12 @@ private theorem pullback_fst_comp_left_eq_pullback_snd_comp_left {X Y : Over S} 
     simp only [Functor.map_comp, hψi, hψk, ← Functor.map_comp_assoc, hαβ]
   exact congr($(this).left)
 
-/-- The mapping property for a class `P` of test morphisms which is stable under base change and
-under precomposition with open immersions holds for `X` as soon as it holds for the restrictions
-`X ×_S 𝒰.X i` of `X` to the members of an open cover `𝒰` of `S`, relative to the base changes
-`j' i` of `j` (Bosch–Lütkebohmert–Raynaud, *Néron Models*, §1.4, Proposition 1). The local
-extensions are assembled with Mathlib's `Scheme.Cover.glueMorphisms`. -/
+/-- The mapping property for a class {lean}`P` of test morphisms which is stable under base change
+and under precomposition with open immersions holds for {lean}`X` as soon as it holds for the
+restrictions $`X \times_S \mathcal{U}_i` of {lean}`X` to the members of an open cover {lean}`𝒰` of
+{lean}`S`, relative to the base changes $`j'_i` of {lean}`j` (Bosch–Lütkebohmert–Raynaud, _Néron
+Models_, §1.4, Proposition 1). The local extensions are assembled with Mathlib's
+{name}`Scheme.Cover.glueMorphisms`. -/
 theorem of_openCover (sq : ∀ i, IsPullback (j' i) (g' i) (𝒰.f i) j) {X : Over S}
     (h : ∀ i, MappingProperty P (j' i) ((Over.pullback (𝒰.f i)).obj X)) :
     MappingProperty P j X where
@@ -142,10 +149,11 @@ theorem of_openCover (sq : ∀ i, IsPullback (j' i) (g' i) (𝒰.f i) j) {X : Ov
 
 end MappingProperty
 
-/-- The mapping property for a class `P` of test morphisms which is stable under base change and
-under pre- and postcomposition with open immersions is local on the base: an `S`-scheme `X` has the
-property relative to `j` exactly when, for every member `𝒰.X i` of an open cover of `S`, its
-restriction `X ×_S 𝒰.X i` has the property relative to the base change `j' i` of `j`. -/
+/-- The mapping property for a class {lean}`P` of test morphisms which is stable under base change
+and under pre- and postcomposition with open immersions is local on the base: an {lean}`S`-scheme
+{lean}`X` has the property relative to {lean}`j` exactly when, for every member $`\mathcal{U}_i` of
+an open cover of {lean}`S`, its restriction $`X \times_S \mathcal{U}_i` has the property relative to
+the base change $`j'_i` of {lean}`j`. -/
 theorem mappingProperty_iff_of_openCover {P : MorphismProperty Scheme.{u}}
     [P.IsStableUnderBaseChange] [P.RespectsLeft @IsOpenImmersion]
     [P.RespectsRight @IsOpenImmersion] (sq : ∀ i, IsPullback (j' i) (g' i) (𝒰.f i) j)
@@ -154,10 +162,10 @@ theorem mappingProperty_iff_of_openCover {P : MorphismProperty Scheme.{u}}
   ⟨fun h i ↦ h.pullback (fun _ hY ↦ MorphismProperty.RespectsRight.postcomp (Q := @IsOpenImmersion)
     (𝒰.f i) inferInstance _ hY) (sq i), MappingProperty.of_openCover sq⟩
 
-/-- The Néron mapping property is local on the base: an `S`-scheme `X` has the Néron mapping
-property relative to `j` exactly when, for every member `𝒰.X i` of an open cover of `S`, its
-restriction `X ×_S 𝒰.X i` has the Néron mapping property relative to the base change `j' i` of
-`j`. -/
+/-- The Néron mapping property is local on the base: an {lean}`S`-scheme {lean}`X` has the Néron
+mapping property relative to {lean}`j` exactly when, for every member $`\mathcal{U}_i` of an open
+cover of {lean}`S`, its restriction $`X \times_S \mathcal{U}_i` has the Néron mapping property
+relative to the base change $`j'_i` of {lean}`j`. -/
 theorem neronMappingProperty_iff_of_openCover (sq : ∀ i, IsPullback (j' i) (g' i) (𝒰.f i) j)
     {X : Over S} :
     NeronMappingProperty j X ↔

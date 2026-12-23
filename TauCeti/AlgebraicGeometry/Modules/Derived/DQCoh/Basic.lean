@@ -9,43 +9,62 @@ public import TauCeti.Algebra.Homology.DerivedCategory.Coproduct
 public import TauCeti.Algebra.Homology.DerivedCategory.HomologyIn
 public import TauCeti.Algebra.Homology.ModelCategory.KInjective.Resolution
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.WeakSerre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived category of complexes with quasi-coherent cohomology
 
-Let `X` be a scheme. This file defines `TauCeti.AlgebraicGeometry.Coherent.DQCoh X`, the full
-subcategory `D_QCoh(𝒪_X)` of the derived category `D(𝒪_X)` of all `𝒪_X`-modules consisting of the
-complexes all of whose cohomology sheaves are quasi-coherent. It is the property
-`DerivedCategory.homologyIn` for quasi-coherence, and works for any model of the derived category
-(`HasDerivedCategory`).
+Let $`X` be a scheme. This file defines {forward}`TauCeti.AlgebraicGeometry.Coherent.DQCoh` $`X`,
+the full subcategory $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` of the derived category $`D(\mathcal{O}_X)`
+of all $`\mathcal{O}_X`-modules consisting of the complexes all of whose cohomology sheaves are
+quasi-coherent. It is the property {name}`DerivedCategory.homologyIn` for quasi-coherence, and works
+for any model of the derived category ({name}`HasDerivedCategory`).
 
-* `DQCoh.mem_iff`: membership is quasi-coherence of all cohomology sheaves.
-* `DQCoh.isTriangulated`: `D_QCoh(𝒪_X)` is a triangulated subcategory, closed under shifts and
-  cones. Quasi-coherent sheaves are closed under kernels, cokernels and extensions in all
-  `𝒪_X`-modules.
-* `DQCoh.isClosedUnderCoproducts` and `DQCoh.hasCoproducts`: `D(𝒪_X)` has coproducts indexed by
-  `u`-small types, computed by degreewise direct sums of complexes, and `D_QCoh(𝒪_X)` is closed
-  under them. Hence `D_QCoh(𝒪_X)` has these coproducts, computed in `D(𝒪_X)`.
-* `DQCoh.tStructure`: the standard t-structure of `D(𝒪_X)` induces a t-structure on
-  `D_QCoh(𝒪_X)`, because the truncations `τ^{≤ n} K` and `τ^{≥ n} K` of a complex `K` with
-  quasi-coherent cohomology again have quasi-coherent cohomology
-  (`DQCoh.hasInducedTStructure`).
-* `DQCoh.singleFunctor_obj_mem_iff`: a module sheaf placed in one degree lies in `D_QCoh(𝒪_X)` if
-  and only if it is quasi-coherent; for instance `𝒪_X[0] ∈ D_QCoh(𝒪_X)`.
-* `DQCoh.restrict`: derived restriction along an open immersion preserves `D_QCoh`, and
-  `DQCoh.mem_iff_of_iSup_eq_top`: membership in `D_QCoh(𝒪_X)` is local on `X`.
-* `DQCoh.mapDerivedCategory_tildeFunctor_obj`: for a commutative ring `A`, the derived functor of
-  `M ↦ M~` sends `D(A)` into `D_QCoh(𝒪_{Spec A})`, the easy half of the equivalence
-  `D(A) ≌ D_QCoh(𝒪_{Spec A})` of [Stacks, Lemma 36.3.5](https://stacks.math.columbia.edu/tag/06Z0),
-  which is `DQCoh.affineEquiv` in `TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine`.
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.mem_iff)}`DQCoh.mem_iff`: membership is
+  quasi-coherence of all cohomology sheaves.
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.isTriangulated)}`DQCoh.isTriangulated`:
+  $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` is a triangulated subcategory, closed under shifts and cones.
+  Quasi-coherent sheaves are closed under kernels, cokernels and extensions in all
+  $`\mathcal{O}_X`-modules.
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.isClosedUnderCoproducts)}`DQCoh.isClosedUnderCoproducts`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.hasCoproducts)}`DQCoh.hasCoproducts`:
+  $`D(\mathcal{O}_X)` has coproducts indexed by $`u`-small types, computed by degreewise direct sums
+  of complexes, and $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` is closed under them. Hence
+  $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` has these coproducts, computed in $`D(\mathcal{O}_X)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.tStructure)}`DQCoh.tStructure`: the
+  standard t-structure of $`D(\mathcal{O}_X)` induces a t-structure on
+  $`D_{\mathrm{QCoh}}(\mathcal{O}_X)`, because the truncations $`\tau^{\le n} K` and
+  $`\tau^{\ge n} K` of a complex $`K` with quasi-coherent cohomology again have quasi-coherent
+  cohomology
+  ({forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.hasInducedTStructure)}`DQCoh.hasInducedTStructure`).
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.singleFunctor_obj_mem_iff)}`DQCoh.singleFunctor_obj_mem_iff`:
+  a module sheaf placed in one degree lies in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` if and only if it
+  is quasi-coherent; for instance $`\mathcal{O}_X[0] \in D_{\mathrm{QCoh}}(\mathcal{O}_X)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.restrict)}`DQCoh.restrict`: derived
+  restriction along an open immersion preserves $`D_{\mathrm{QCoh}}`, and
+  {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.mem_iff_of_iSup_eq_top)}`DQCoh.mem_iff_of_iSup_eq_top`:
+  membership in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` is local on $`X`.
+* {forward (full := TauCeti.AlgebraicGeometry.Coherent.DQCoh.mapDerivedCategory_tildeFunctor_obj)}`DQCoh.mapDerivedCategory_tildeFunctor_obj`:
+  for a commutative ring $`A`, the derived functor of $`M \mapsto \widetilde{M}` sends $`D(A)` into
+  $`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`, the easy half of the equivalence
+  $`D(A) \simeq D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})` of [Stacks, Lemma
+  36.3.5](https://stacks.math.columbia.edu/tag/06Z0), which is
+  {name (scope := "TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine")}`TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv`
+  in {module -checked}`TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine`.
 
-The category of `𝒪_X`-modules is a Grothendieck abelian category, so it has K-injective
-resolutions and exact coproducts; these give the coproducts in `D(𝒪_X)` and their homology.
+The category of $`\mathcal{O}_X`-modules is a Grothendieck abelian category, so it has K-injective
+resolutions and exact coproducts; these give the coproducts in $`D(\mathcal{O}_X)` and their
+homology.
 
 ## References
 
-* [Stacks: Section 36.3](https://stacks.math.columbia.edu/tag/06YZ), the definition of `D_QCoh`.
-* [Stacks: Lemma 36.3.1](https://stacks.math.columbia.edu/tag/08DT), direct sums in `D_QCoh`.
+* [Stacks: Section 36.3](https://stacks.math.columbia.edu/tag/06YZ), the definition of
+  $`D_{\mathrm{QCoh}}`.
+* [Stacks: Lemma 36.3.1](https://stacks.math.columbia.edu/tag/08DT), direct sums in
+  $`D_{\mathrm{QCoh}}`.
 -/
 
 public section
@@ -62,52 +81,56 @@ section
 
 variable (X : Scheme.{u}) [HasDerivedCategory.{w} X.Modules]
 
-/-- `D_QCoh(𝒪_X)`: the objects of the derived category of `𝒪_X`-modules all of whose cohomology
-sheaves are quasi-coherent. -/
+/-- $`D_{\mathrm{QCoh}}(\mathcal{O}_X)`: the objects of the derived category of
+$`\mathcal{O}_X`-modules all of whose cohomology sheaves are quasi-coherent. -/
 def DQCoh : ObjectProperty (DerivedCategory X.Modules) :=
   homologyIn (Scheme.Modules.isQuasicoherent X)
 
 variable {X} in
-/-- An object of `D(𝒪_X)` lies in `D_QCoh(𝒪_X)` if and only if all its cohomology sheaves are
-quasi-coherent. -/
+/-- An object of $`D(\mathcal{O}_X)` lies in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` if and only if all
+its cohomology sheaves are quasi-coherent. -/
 theorem DQCoh.mem_iff {K : DerivedCategory X.Modules} :
     DQCoh X K ↔ ∀ n : ℤ, ((homologyFunctor X.Modules n).obj K).IsQuasicoherent :=
   homologyIn_iff K
 
-/-- Membership in `D_QCoh(𝒪_X)` is invariant under isomorphism in `D(𝒪_X)`. -/
+/-- Membership in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` is invariant under isomorphism in
+$`D(\mathcal{O}_X)`. -/
 instance : (DQCoh X).IsClosedUnderIsomorphisms :=
   inferInstanceAs (homologyIn (Scheme.Modules.isQuasicoherent X)).IsClosedUnderIsomorphisms
 
-/-- `D_QCoh(𝒪_X)` is a triangulated subcategory of `D(𝒪_X)`: it contains zero and is closed under
-shifts and extensions, hence under cones. -/
+/-- $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` is a triangulated subcategory of $`D(\mathcal{O}_X)`: it
+contains zero and is closed under shifts and extensions, hence under cones. -/
 instance DQCoh.isTriangulated : (DQCoh X).IsTriangulated :=
   inferInstanceAs (homologyIn (Scheme.Modules.isQuasicoherent X)).IsTriangulated
 
-/-- `D_QCoh(𝒪_X)` is closed under the coproducts of `D(𝒪_X)` indexed by `u`-small types. -/
+/-- $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` is closed under the coproducts of $`D(\mathcal{O}_X)`
+indexed by $`u`-small types.
+-/
 instance DQCoh.isClosedUnderCoproducts (J : Type u) :
     (DQCoh X).IsClosedUnderColimitsOfShape (Discrete J) :=
   inferInstanceAs
     ((homologyIn (Scheme.Modules.isQuasicoherent X)).IsClosedUnderColimitsOfShape (Discrete J))
 
-/-- `D_QCoh(𝒪_X)` has coproducts indexed by `u`-small types, computed in `D(𝒪_X)`. -/
+/-- $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` has coproducts indexed by $`u`-small types, computed in
+$`D(\mathcal{O}_X)`. -/
 instance DQCoh.hasCoproducts : HasCoproducts.{u} (DQCoh X).FullSubcategory :=
   ⟨fun _ ↦ hasColimitsOfShape_of_closedUnderColimits _ _⟩
 
-/-- `D_QCoh(𝒪_X)` is stable under the truncations of the standard t-structure of `D(𝒪_X)`: the
-cohomology sheaves of `τ^{≤ n} K` and `τ^{≥ n} K` are those of `K` in the degrees they keep, and
-zero in the others. -/
+/-- $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` is stable under the truncations of the standard t-structure
+of $`D(\mathcal{O}_X)`: the cohomology sheaves of $`\tau^{\le n} K` and $`\tau^{\ge n} K` are those
+of $`K` in the degrees they keep, and zero in the others. -/
 instance DQCoh.hasInducedTStructure : (DQCoh X).HasInducedTStructure TStructure.t :=
   hasInducedTStructure_homologyIn (Scheme.Modules.isQuasicoherent X)
 
-/-- The standard t-structure on `D_QCoh(𝒪_X)`, induced by the standard t-structure of `D(𝒪_X)`:
-an object lies in degrees `≤ n` (resp. `≥ n`) when its cohomology sheaves vanish in degrees `> n`
-(resp. `< n`). -/
+/-- The standard t-structure on $`D_{\mathrm{QCoh}}(\mathcal{O}_X)`, induced by the standard
+t-structure of $`D(\mathcal{O}_X)`: an object lies in degrees $`\le n` (resp. $`\ge n`) when its
+cohomology sheaves vanish in degrees $`> n` (resp. $`< n`). -/
 noncomputable abbrev DQCoh.tStructure : Triangulated.TStructure (DQCoh X).FullSubcategory :=
   (DQCoh X).tStructure TStructure.t
 
 variable {X} in
-/-- A sheaf of modules placed in one degree lies in `D_QCoh(𝒪_X)` if and only if it is
-quasi-coherent. -/
+/-- A sheaf of modules placed in one degree lies in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` if and only
+if it is quasi-coherent. -/
 @[simp]
 theorem DQCoh.singleFunctor_obj_mem_iff (F : X.Modules) (n : ℤ) :
     DQCoh X ((singleFunctor X.Modules n).obj F) ↔ F.IsQuasicoherent :=
@@ -119,8 +142,10 @@ section Restriction
 
 variable {X U : Scheme.{u}} [HasDerivedCategory.{w} X.Modules] [HasDerivedCategory.{w'} U.Modules]
 
-/-- Derived restriction along an open immersion `f : U ⟶ X`, the functor `D(𝒪_X) ⥤ D(𝒪_U)` induced
-by the exact restriction functor, sends `D_QCoh(𝒪_X)` into `D_QCoh(𝒪_U)`. -/
+/-- Derived restriction along an open immersion $`f : U \longrightarrow X`, the functor
+$`D(\mathcal{O}_X) \longrightarrow D(\mathcal{O}_U)` induced by the exact restriction functor, sends
+$`D_{\mathrm{QCoh}}(\mathcal{O}_X)` into $`D_{\mathrm{QCoh}}(\mathcal{O}_U)`.
+-/
 theorem DQCoh.restrict (f : U ⟶ X) [IsOpenImmersion f] {K : DerivedCategory X.Modules}
     (hK : DQCoh X K) : DQCoh U ((Scheme.Modules.restrictFunctor f).mapDerivedCategory.obj K) :=
   homologyIn_mapDerivedCategory_obj (P := Scheme.Modules.isQuasicoherent X)
@@ -130,9 +155,10 @@ theorem DQCoh.restrict (f : U ⟶ X) [IsOpenImmersion f] {K : DerivedCategory X.
 
 end Restriction
 
-/-- Membership in `D_QCoh(𝒪_X)` is local on `X`: for opens `U i` covering `X`, an object of
-`D(𝒪_X)` lies in `D_QCoh(𝒪_X)` if and only if each of its restrictions to the `U i` lies in
-`D_QCoh(𝒪_{U i})`. -/
+/-- Membership in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` is local on {lean}`X`: for opens $`U(i)`
+covering {lean}`X`, an object of $`D(\mathcal{O}_X)` lies in $`D_{\mathrm{QCoh}}(\mathcal{O}_X)` if
+and only if each of its restrictions to the $`U(i)` lies in
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{U(i)})`. -/
 theorem DQCoh.mem_iff_of_iSup_eq_top {X : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
     {ι : Type*} (U : ι → X.Opens) (hU : iSup U = ⊤)
     [∀ i, HasDerivedCategory.{w'} (U i).toScheme.Modules] (K : DerivedCategory X.Modules) :
@@ -145,9 +171,11 @@ theorem DQCoh.mem_iff_of_iSup_eq_top {X : Scheme.{u}} [HasDerivedCategory.{w} X.
     (((Scheme.Modules.restrictFunctor (U i).ι).mapDerivedCategoryCompHomologyFunctorIso n).app K)
     (DQCoh.mem_iff.1 (hK i) n)
 
-/-- For a commutative ring `A`, the functor `D(A) ⥤ D(𝒪_{Spec A})` induced by the exact functor
-`M ↦ M~` takes values in `D_QCoh(𝒪_{Spec A})`: the cohomology sheaves of `M~` are the sheaves
-associated with the cohomology modules of `M`. -/
+/-- For a commutative ring {lean}`A`, the functor
+$`D(A) \longrightarrow D(\mathcal{O}_{\operatorname{Spec} A})` induced by the exact functor
+$`M \mapsto \widetilde{M}` takes values in
+$`D_{\mathrm{QCoh}}(\mathcal{O}_{\operatorname{Spec} A})`: the cohomology sheaves of
+$`\widetilde{M}` are the sheaves associated with the cohomology modules of {lean}`M`. -/
 theorem DQCoh.mapDerivedCategory_tildeFunctor_obj (A : CommRingCat.{u})
     [HasDerivedCategory.{w} (Spec A).Modules] [HasDerivedCategory.{w'} (ModuleCat.{u} A)]
     (M : DerivedCategory (ModuleCat.{u} A)) :

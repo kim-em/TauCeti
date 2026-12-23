@@ -18,6 +18,9 @@ import TauCeti.AlgebraicGeometry.Morphisms.Epi
 import TauCeti.CategoryTheory.MorphismProperty.Limits
 import TauCeti.FieldTheory.IsSepClosed
 import TauCeti.RingTheory.Unramified.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre criterion for formal unramifiedness, and equalizers
@@ -26,41 +29,48 @@ A morphism locally of finite type is formally unramified exactly when its residu
 are formally unramified. Thus relative unramifiedness can be established by calculations over
 fields, even over a nonreduced or nonnoetherian base and without flatness.
 
-The affine case uses `Algebra.FormallyUnramified.of_formallyUnramified_fiber`.
+The affine case uses {name}`Algebra.FormallyUnramified.of_formallyUnramified_fiber`.
 The passage between arbitrary field-valued points and residue-field fibres uses Mathlib's
 factorization of a field-valued point through the residue field of its image.
 
 For a dominant morphism of integral schemes locally of finite type, the generic stalk map is
 formally unramified exactly when the extension of function fields is separable. This uses
-Mathlib's `Algebra.FormallyUnramified.iff_isSeparable` for fields.
+Mathlib's {name}`Algebra.FormallyUnramified.iff_isSeparable` for fields.
 
-Dually to Mathlib's `isClosedImmersion_equalizer_ι_left` for separated targets, the equalizer of
-two morphisms over `S` into a scheme formally unramified and locally of finite type over `S` is an
-open subscheme of their source (`isOpenImmersion_equalizer_ι_left`): it is a base change of the
-diagonal, which is an open immersion by Mathlib's `FormallyUnramified.isOpenImmersion_diagonal`.
-In particular two sections of an unramified morphism agree on an open subscheme, and two
-morphisms into an unramified scheme that agree after a surjective morphism are equal
-(`ext_of_surjective_of_formallyUnramified`).
+Dually to Mathlib's
+{name (full := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left)}`isClosedImmersion_equalizer_ι_left`
+for separated targets, the equalizer of two morphisms over $`S` into a scheme formally unramified
+and locally of finite type over $`S` is an open subscheme of their source
+({forward (full := AlgebraicGeometry.isOpenImmersion_equalizer_ι_left)}`isOpenImmersion_equalizer_ι_left`):
+it is a base change of the diagonal, which is an open immersion by Mathlib's
+{name (full := AlgebraicGeometry.FormallyUnramified.isOpenImmersion_diagonal)}`FormallyUnramified.isOpenImmersion_diagonal`.
+In particular two sections of an unramified morphism agree on an open subscheme, and two morphisms
+into an unramified scheme that agree after a surjective morphism are equal
+({forward (full := AlgebraicGeometry.ext_of_surjective_of_formallyUnramified)}`ext_of_surjective_of_formallyUnramified`).
 
-If the target is also separated, two morphisms that agree after a dominant morphism are
-equal (`ext_of_isDominant_of_isSeparated_of_formallyUnramified`). Unlike Mathlib's
-`ext_of_isDominant_of_isSeparated`, whose equalizer argument this follows, this does not
-require a reduced source: the equalizer is open as well as closed.
+If the target is also separated, two morphisms that agree after a dominant morphism are equal
+({forward (full := AlgebraicGeometry.ext_of_isDominant_of_isSeparated_of_formallyUnramified)}`ext_of_isDominant_of_isSeparated_of_formallyUnramified`).
+Unlike Mathlib's
+{name (full := AlgebraicGeometry.ext_of_isDominant_of_isSeparated)}`ext_of_isDominant_of_isSeparated`,
+whose equalizer argument this follows, this does not require a reduced source: the equalizer is open
+as well as closed.
 
 For the same reason, a morphism formally unramified and locally of finite type is a monomorphism
 exactly when it is universally injective
-(`AlgebraicGeometry.FormallyUnramified.mono_iff_universallyInjective`): its diagonal is an open
-immersion, which is an isomorphism exactly when it is surjective.
+({forward}`AlgebraicGeometry.FormallyUnramified.mono_iff_universallyInjective`): its diagonal is an
+open immersion, which is an isomorphism exactly when it is surjective.
 
-Formally unramified morphisms respect isomorphisms (`TauCeti.formallyUnramified_respectsIso`).
+Formally unramified morphisms respect isomorphisms
+({forward}`TauCeti.formallyUnramified_respectsIso`).
 
-The residue field extensions of a morphism formally unramified and locally of finite type are
-finite separable, so their embeddings into an extension `Ω'` of a separably closed field `Ω` all
-land in `Ω`. Hence lifts of an `Ω`-valued point along such a morphism do not change under extension
-of `Ω` (`AlgebraicGeometry.Scheme.Hom.bijective_comp_of_formallyUnramified`); this is why stalks of
-étale sheaves at separably closed points do not change under extension of the field. For the same
+The residue field extensions of a morphism formally unramified and locally of finite type are finite
+separable, so their embeddings into an extension $`\Omega'` of a separably closed field $`\Omega`
+all land in $`\Omega`. Hence lifts of an $`\Omega`-valued point along such a morphism do not change
+under extension of $`\Omega`
+({forward}`AlgebraicGeometry.Scheme.Hom.bijective_comp_of_formallyUnramified`); this is why stalks
+of étale sheaves at separably closed points do not change under extension of the field. For the same
 reason, a point over a separably closed point of the target has a separably closed residue field
-(`AlgebraicGeometry.Scheme.Hom.isSepClosed_residueField_of_formallyUnramified`).
+({forward}`AlgebraicGeometry.Scheme.Hom.isSepClosed_residueField_of_formallyUnramified`).
 
 ## References
 
@@ -229,9 +239,10 @@ theorem FormallyUnramified.iff_formallyUnramified_fiberToSpecResidueField
       (.of_hasPullback f (Y.fromSpecResidueField y)) hf
   · exact FormallyUnramified.of_formallyUnramified_fiberToSpecResidueField f
 
-/-- **Equalizers into an unramified scheme are open.** If `Y` is formally unramified and locally
-of finite type over `S`, the equalizer of two morphisms `X ⟶ Y` over `S` is an open subscheme of
-`X`: it is the base change of the diagonal of `Y ⟶ S`, which is an open immersion. -/
+/-- *Equalizers into an unramified scheme are open.* If {lean}`Y` is formally unramified and locally
+of finite type over {lean}`S`, the equalizer of two morphisms $`X \longrightarrow Y` over {lean}`S`
+is an open subscheme of {lean}`X`: it is the base change of the diagonal of $`Y \longrightarrow S`,
+which is an open immersion. -/
 instance isOpenImmersion_equalizer_ι_left {S : Scheme} {X Y : Over S} [FormallyUnramified Y.hom]
     [LocallyOfFiniteType Y.hom] (f g : X ⟶ Y) : IsOpenImmersion (equalizer.ι f g).left := by
   refine MorphismProperty.of_isPullback
@@ -290,7 +301,7 @@ theorem ext_of_surjective_of_formallyUnramified {W Z : Scheme.{u}} {f g : X ⟶ 
   rw [← cancel_epi (equalizer.ι f' g').left]
   exact congrArg (fun k ↦ k.left) (equalizer.condition f' g')
 
-/-- **An unramified morphism is a monomorphism exactly when it is universally injective.**
+/-- *An unramified morphism is a monomorphism exactly when it is universally injective.*
 Stacks, Tag 05VH. -/
 theorem FormallyUnramified.mono_iff_universallyInjective (f : X ⟶ Y) [FormallyUnramified f]
     [LocallyOfFiniteType f] : Mono f ↔ UniversallyInjective f := by
@@ -299,10 +310,12 @@ theorem FormallyUnramified.mono_iff_universallyInjective (f : X ⟶ Y) [Formally
   rw [← pullback.isIso_diagonal_iff, isIso_iff_isOpenImmersion_and_surjective]
   exact ⟨inferInstance, (UniversallyInjective.iff_diagonal f).1 hf⟩
 
-/-- **Lifts of a separably closed point along an unramified morphism do not change under
-extension of the field.** Let `f : X ⟶ Y` be formally unramified and locally of finite type (for
-instance étale), `s : Spec Ω ⟶ Y` with `Ω` separably closed and `φ : Spec Ω' ⟶ Spec Ω` for a field
-`Ω'`. Then `u ↦ φ ≫ u` is a bijection from the lifts of `s` to `X` onto the lifts of `φ ≫ s`. -/
+/-- *Lifts of a separably closed point along an unramified morphism do not change under extension of
+the field.* Let $`f : X \longrightarrow Y` be formally unramified and locally of finite type (for
+instance étale), $`s : \operatorname{Spec} \Omega \longrightarrow Y` with {lean}`Ω` separably closed
+and $`\varphi : \operatorname{Spec} \Omega' \longrightarrow \operatorname{Spec} \Omega` for a field
+{lean}`Ω'`. Then $`u \mapsto \varphi \gg u` is a bijection from the lifts of {lean}`s` to {lean}`X`
+onto the lifts of $`\varphi \gg s`. -/
 theorem Scheme.Hom.bijective_comp_of_formallyUnramified (f : X ⟶ Y)
     [FormallyUnramified f] [LocallyOfFiniteType f] {Ω Ω' : Type u} [Field Ω] [IsSepClosed Ω]
     [Field Ω'] (φ : Spec (.of Ω') ⟶ Spec (.of Ω)) (s : Spec (.of Ω) ⟶ Y) :
@@ -350,9 +363,10 @@ theorem Scheme.Hom.bijective_comp_of_formallyUnramified (f : X ⟶ Y)
   · ext1
     simp [Scheme.SpecToEquivOfField_symm_apply, ← hca]
 
-/-- **Points over a separably closed point of an unramified morphism.** If `f` is formally
-unramified and locally of finite type and the residue field of `f x` is separably closed, then
-so is the residue field of `x`: the finite separable extension `κ(f x) → κ(x)` is an isomorphism. -/
+/-- *Points over a separably closed point of an unramified morphism.* If {lean}`f` is formally
+unramified and locally of finite type and the residue field of {lean}`f x` is separably closed, then
+so is the residue field of {lean}`x`: the finite separable extension $`\kappa(f x) \to \kappa(x)` is
+an isomorphism. -/
 theorem Scheme.Hom.isSepClosed_residueField_of_formallyUnramified (f : X ⟶ Y)
     [FormallyUnramified f] [LocallyOfFiniteType f] (x : X)
     [IsSepClosed (Y.residueField (f x))] : IsSepClosed (X.residueField x) := by

@@ -8,36 +8,41 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections of modules pulled back from a field
 
-Let `K` be a field and `b : B ⟶ Spec K` a scheme over `K` whose only global functions are the
-constants, in the sense that `b^♯ : K = Γ(Spec K, ⊤) → Γ(B, ⊤)` is surjective; for instance a
-proper geometrically integral `K`-scheme. For a quasi-coherent module `N` on `Spec K`, that is a
-`K`-vector space `W`, every global section of the pullback `b^* N` is the pullback of an element
-of `W` (`AlgebraicGeometry.Scheme.Hom.pullbackSections_surjective_of_appTop_surjective`). In
-other words the pullback map `W → Γ(B, b^* N)` is surjective, with no finiteness hypothesis on `W`
-and no quasi-compactness hypothesis on `B`. Only surjectivity is proved here: when `B` is empty the
-target is zero, so the map need not be injective.
+Let $`K` be a field and $`b : B \longrightarrow \operatorname{Spec} K` a scheme over $`K` whose only
+global functions are the constants, in the sense that
+$`b^\sharp : K = \Gamma(\operatorname{Spec} K, \top) \to \Gamma(B, \top)` is surjective; for
+instance a proper geometrically integral $`K`-scheme. For a quasi-coherent module $`N` on
+$`\operatorname{Spec} K`, that is a $`K`-vector space $`W`, every global section of the pullback
+$`b^* N` is the pullback of an element of $`W`
+({forward}`AlgebraicGeometry.Scheme.Hom.pullbackSections_surjective_of_appTop_surjective`). In other
+words the pullback map $`W \to \Gamma(B, b^* N)` is surjective, with no finiteness hypothesis on
+$`W` and no quasi-compactness hypothesis on $`B`. Only surjectivity is proved here: when $`B` is
+empty the target is zero, so the map need not be injective.
 
-On an affine open `V` of `B` the sections of `b^* N` are `Γ(B, V) ⊗_K W`
-(`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLE`), so a basis `(e_j)` of `W`
-pulls back to a `Γ(B, V)`-basis of them. The coefficients of a global section `s` in these bases
-are compatible with restriction, so for each `j` they glue to a global function of `B`, which is a
-constant `a_j`. Only finitely many `a_j` are nonzero, because over a nonempty affine open the
-constants inject into the functions, and `s` is the pullback of `∑ⱼ aⱼ eⱼ`.
+On an affine open $`V` of $`B` the sections of $`b^* N` are $`\Gamma(B, V) \otimes_K W`
+({name}`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLE`), so a basis $`(e_j)` of $`W`
+pulls back to a $`\Gamma(B, V)`-basis of them. The coefficients of a global section $`s` in these
+bases are compatible with restriction, so for each $`j` they glue to a global function of $`B`,
+which is a constant $`a_j`. Only finitely many $`a_j` are nonzero, because over a nonempty affine
+open the constants inject into the functions, and $`s` is the pullback of $`\sum_j a_j e_j`.
 
 This is the input from the base needed to show that the higher direct images of a product
-`X ×_K B → B` have only the expected global sections.
+$`X \times_K B \to B` have only the expected global sections.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2(e) (sections of a pullback over an
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2(e) (sections of a pullback over an
   affine open).
 * [The Stacks Project, Lemma 0BED](https://stacks.math.columbia.edu/tag/0BED), the Künneth formula
   over a field for quasi-compact schemes, as related background; the statement here is not a case
-  of it, since `B` need not be quasi-compact.
+  of it, since $`B` need not be quasi-compact.
 -/
 
 public section
@@ -54,8 +59,8 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {K : Type u} [Field K] {B : Scheme.{u}} (b : B ⟶ Spec (.of K))
   (N : (Spec (.of K)).Modules) [N.IsQuasicoherent]
 
-/-- Over an affine open `V` of `B`, a basis of the global sections of `N` pulls back to a basis of
-the sections of `b^* N` over `V`. -/
+/-- Over an affine open {lean}`V` of {lean}`B`, a basis of the global sections of {lean}`N` pulls
+back to a basis of the sections of $`b^* N` over {lean}`V`. -/
 private lemma exists_basis_pullbackSectionsLE {ι : Type u}
     (e : Module.Basis ι Γ(Spec (.of K), ⊤) Γ(N, ⊤)) {V : B.Opens} (hV : IsAffineOpen V) :
     ∃ E : Module.Basis ι Γ(B, V) Γ((pullback b).obj N, V),
@@ -75,8 +80,8 @@ private lemma exists_basis_pullbackSectionsLE {ι : Type u}
   exact ⟨hφ.basis e, fun j ↦ by rw [hφ.basis_apply, LinearMap.coe_mk, AddHom.coe_mk]⟩
 
 omit [N.IsQuasicoherent] in
-/-- A section of `b^* N` over `V` is the combination of the pulled-back basis vectors with its
-coefficients in the pulled-back basis. -/
+/-- A section of $`b^* N` over {lean}`V` is the combination of the pulled-back basis vectors with
+its coefficients in the pulled-back basis. -/
 private lemma sum_repr_smul {ι : Type u} (e : Module.Basis ι Γ(Spec (.of K), ⊤) Γ(N, ⊤))
     {V : B.Opens} (E : Module.Basis ι Γ(B, V) Γ((pullback b).obj N, V))
     (hE : ∀ j, E j = b.pullbackSectionsLE N ⊤ V le_top (e j)) (t : Γ((pullback b).obj N, V)) :
@@ -85,7 +90,7 @@ private lemma sum_repr_smul {ι : Type u} (e : Module.Basis ι Γ(Spec (.of K), 
   exact E.linearCombination_repr t
 
 omit [N.IsQuasicoherent] in
-/-- In the pulled-back bases, restricting a section from `V` to `V' ≤ V` restricts its
+/-- In the pulled-back bases, restricting a section from {lean}`V` to $`V' \le V` restricts its
 coefficients. -/
 private lemma repr_presheaf_map {ι : Type u} (e : Module.Basis ι Γ(Spec (.of K), ⊤) Γ(N, ⊤))
     {V V' : B.Opens} (i : V' ⟶ V) (E : Module.Basis ι Γ(B, V) Γ((pullback b).obj N, V))
@@ -105,10 +110,11 @@ private lemma repr_presheaf_map {ι : Type u} (e : Module.Basis ι Γ(Spec (.of 
   exact congrArg _ (presheaf_map_pullbackSectionsLE b N ⊤ V le_top i (e j))
 
 include b in
-/-- **Global sections of a module pulled back from a field.** Let `b : B ⟶ Spec K` be a scheme
-over a field `K` whose global functions are the constants, `b^♯ : Γ(Spec K, ⊤) → Γ(B, ⊤)` being
-surjective. Then every global section of the pullback `b^* N` of a quasi-coherent module `N` on
-`Spec K` is the pullback of a global section of `N`. -/
+/-- *Global sections of a module pulled back from a field.* Let
+$`b : B \longrightarrow \operatorname{Spec} K` be a scheme over a field {lean}`K` whose global
+functions are the constants, $`b^\sharp : \Gamma(\operatorname{Spec} K, \top) \to \Gamma(B, \top)`
+being surjective. Then every global section of the pullback $`b^* N` of a quasi-coherent module
+{lean}`N` on $`\operatorname{Spec} K` is the pullback of a global section of {lean}`N`. -/
 theorem pullbackSections_surjective_of_appTop_surjective (hb : Function.Surjective b.appTop) :
     Function.Surjective (b.pullbackSections N ⊤) := by
   intro s

@@ -14,26 +14,37 @@ import TauCeti.AlgebraicGeometry.Limits.Coproduct.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Colimits
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered branches of strict normal crossings data
 
-For a strict normal crossings datum `C : X.SNCData`, define its *branch scheme*
-`C.branches = ∐ i, (C.comp i).subscheme` with the finite unramified projection `C.branchMap`.
+For a strict normal crossings datum
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`fun (X : AlgebraicGeometry.Scheme) (C : X.SNCData) => C`,
+define its _branch scheme_ {forward}`AlgebraicGeometry.Scheme.SNCData.branches` of $`C`, i.e.
+$`\coprod_i \operatorname{subscheme}(\operatorname{comp}(C, i))` with the finite unramified
+projection {forward}`AlgebraicGeometry.Scheme.SNCData.branchMap` of $`C`.
 
-The ordered distinct `m`-th fibre power `distinctFiberPower C.branchMap m` decomposes canonically
-as the disjoint union, over all injections `a : Fin m ↪ C.ι`, of the intersections
-`(C.stratum (Finset.univ.map a)).subscheme` (`C.distinctFiberPowerIsoSigma`). When `C` is
-relatively transverse along a morphism `f : X ⟶ S` smooth of relative dimension `n`, this scheme
-is smooth of relative dimension `n - m` over `S` for `m ≤ n`, and empty for `m > n`.
+The ordered distinct $`m`-th fibre power {name}`TauCeti.AlgebraicGeometry.distinctFiberPower` of
+{forward}`AlgebraicGeometry.Scheme.SNCData.branchMap` of $`C` and $`m` decomposes canonically as the
+disjoint union, over all injections $`a : \operatorname{Fin}(m) \hookrightarrow \iota`, of the
+intersections
+$`\operatorname{subscheme}(\operatorname{stratum}(C, \operatorname{map}(a, \operatorname{univ})))`
+({forward}`AlgebraicGeometry.Scheme.SNCData.distinctFiberPowerIsoSigma`). When $`C` is
+relatively transverse along a morphism $`f : X \longrightarrow S` smooth of relative dimension
+$`n`, this scheme is smooth of relative dimension $`n - m` over $`S` for $`m \le n`, and empty
+for $`m > n`.
 
-The file closes with the empty-divisor check (`isEmpty_distinctFiberPower_of_isEmpty`) and the
-coordinate-axes check `V(xy) ⊂ 𝔸²_k`
-(`card_two_and_isEmpty_three_distinctFiberPower_coordHyperplaneSNCData`).
+The file closes with the empty-divisor check
+({forward (full := AlgebraicGeometry.Scheme.SNCData.isEmpty_distinctFiberPower_of_isEmpty)}`isEmpty_distinctFiberPower_of_isEmpty`)
+and the coordinate-axes check $`V(xy) \subset \mathbb{A}^2_k`
+({forward (full := AlgebraicGeometry.Scheme.SNCData.card_two_and_isEmpty_three_distinctFiberPower_coordHyperplaneSNCData)}`card_two_and_isEmpty_three_distinctFiberPower_coordHyperplaneSNCData`).
 
 ## References
 
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), (3.1.4).
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), (3.1.4).
 -/
 
 public section
@@ -49,10 +60,12 @@ variable {X S : Scheme.{u}} (C : X.SNCData)
 /-- The branch scheme of a strict normal crossings datum: the disjoint union of its components. -/
 noncomputable abbrev branches : Scheme.{u} := ∐ fun i : C.ι ↦ (C.comp i).subscheme
 
-/-- The finite unramified morphism from `C.branches` to `X` induced by the component inclusions. -/
+/-- The finite unramified morphism from {lean}`C.branches` to {lean}`X` induced by the component
+inclusions. -/
 noncomputable def branchMap : C.branches ⟶ X := Sigma.desc fun i : C.ι ↦ (C.comp i).subschemeι
 
-/-- Restricting `C.branchMap` to the `i`-th summand recovers the `i`-th component inclusion. -/
+/-- Restricting {lean}`C.branchMap` to the {lean}`i`-th summand recovers the {lean}`i`-th component
+inclusion. -/
 @[reassoc (attr := simp)] theorem sigmaι_branchMap (i : C.ι) :
     Sigma.ι (fun j : C.ι ↦ (C.comp j).subscheme) i ≫ C.branchMap = (C.comp i).subschemeι :=
   Sigma.ι_comp_desc _ i
@@ -227,20 +240,22 @@ private lemma stratumToDistinctFiberPower_disj {m : ℕ} (a : Fin m ↪ C.ι)
   exact (mem_distinctFiberPowerOpens_iff C.branchMap m _).mp
     ((C.mem_distinctOpens_of_mem_tupleOpen a hmem).mpr a.injective) i j hij
 
-/-- The canonical open-and-closed immersion of the intersection of the branches `a 0, …, a (m-1)`
-into `distinctFiberPower C.branchMap m`. -/
+/-- The canonical open-and-closed immersion of the intersection of the branches
+$`a 0, \ldots, a (m-1)` into {lean}`distinctFiberPower C.branchMap m`. -/
 noncomputable def stratumToDistinctFiberPower {m : ℕ} (a : Fin m ↪ C.ι) :
     (C.stratum (Finset.univ.map a)).subscheme ⟶ distinctFiberPower C.branchMap m :=
   distinctFiberPower.lift C.branchMap m (C.stratum (Finset.univ.map a)).subschemeι
     (fun k ↦ IdealSheafData.inclusion (C.comp_le_stratum_map a k) ≫ C.ιSub (a k))
     (fun _ ↦ by simp) (C.stratumToDistinctFiberPower_disj a)
 
-/-- `stratumToDistinctFiberPower` lies over the closed immersion of the stratum into `X`. -/
+/-- {name}`stratumToDistinctFiberPower` lies over the closed immersion of the stratum into
+{lean}`X`. -/
 @[reassoc (attr := simp)] theorem stratumToDistinctFiberPower_toBase {m : ℕ} (a : Fin m ↪ C.ι) :
     C.stratumToDistinctFiberPower a ≫ distinctFiberPower.toBase C.branchMap m =
       (C.stratum (Finset.univ.map a)).subschemeι := distinctFiberPower.lift_toBase _ _ _ _ _ _
 
-/-- The `k`-th branch projection of `stratumToDistinctFiberPower` is the inclusion into `a k`. -/
+/-- The {lean}`k`-th branch projection of {name}`stratumToDistinctFiberPower` is the inclusion into
+{lean}`a k`. -/
 @[reassoc (attr := simp)] theorem stratumToDistinctFiberPower_proj {m : ℕ} (a : Fin m ↪ C.ι)
     (k : Fin m) : C.stratumToDistinctFiberPower a ≫ distinctFiberPower.proj C.branchMap m k =
       IdealSheafData.inclusion (C.comp_le_stratum_map a k) ≫
@@ -324,9 +339,11 @@ private lemma surjective_sigmaDesc_stratumToDistinctFiberPower (m : ℕ) :
   simp only [Scheme.Hom.comp_apply] at hz
   exact hz.trans (by simp only [z, Scheme.Opens.ι_apply])⟩
 
-/-- **Decomposition of ordered distinct branches of a strict normal crossings datum.** The scheme
-`distinctFiberPower C.branchMap m` is canonically isomorphic over `X` to the disjoint union, over
-all injections `a : Fin m ↪ C.ι`, of the intersections `C.stratum (Finset.univ.map a)`. -/
+/-- *Decomposition of ordered distinct branches of a strict normal crossings datum.* The scheme
+{lean}`distinctFiberPower C.branchMap m` is canonically isomorphic over {lean}`X` to the disjoint
+union, over all injections $`a : \operatorname{Fin}(m) \hookrightarrow \iota`, of the intersections
+$`\operatorname{stratum}(C, \operatorname{map}(a, \operatorname{univ}))`.
+-/
 noncomputable def distinctFiberPowerIsoSigma (m : ℕ) :
     distinctFiberPower C.branchMap m ≅
       ∐ fun a : Fin m ↪ C.ι ↦ (C.stratum (Finset.univ.map a)).subscheme :=
@@ -345,16 +362,16 @@ noncomputable def distinctFiberPowerIsoSigma (m : ℕ) :
         (C.distinctFiberPowerIsoSigma m).inv = C.stratumToDistinctFiberPower a := by
   simp [distinctFiberPowerIsoSigma]
 
-/-- On each summand `a`, `distinctFiberPowerIsoSigma.inv` maps to `X` as the closed immersion of
-the corresponding stratum. -/
+/-- On each summand {lean}`a`, {lean}`(C.distinctFiberPowerIsoSigma m).inv` maps to {lean}`X` as the
+closed immersion of the corresponding stratum. -/
 @[reassoc] theorem sigmaι_distinctFiberPowerIsoSigma_inv_toBase (m : ℕ)
     (a : Fin m ↪ C.ι) :
     Sigma.ι (fun b : Fin m ↪ C.ι ↦ (C.stratum (Finset.univ.map b)).subscheme) a ≫
         (C.distinctFiberPowerIsoSigma m).inv ≫ distinctFiberPower.toBase C.branchMap m =
       (C.stratum (Finset.univ.map a)).subschemeι := by simp
 
-/-- On each summand `a`, the `k`-th branch projection of `distinctFiberPowerIsoSigma.inv` is the
-inclusion into the `a k`-th component. -/
+/-- On each summand {lean}`a`, the {lean}`k`-th branch projection of
+{lean}`(C.distinctFiberPowerIsoSigma m).inv` is the inclusion into the {lean}`a k`-th component. -/
 @[reassoc] theorem sigmaι_distinctFiberPowerIsoSigma_inv_proj (m : ℕ)
     (a : Fin m ↪ C.ι) (k : Fin m) :
     Sigma.ι (fun b : Fin m ↪ C.ι ↦ (C.stratum (Finset.univ.map b)).subscheme) a ≫
@@ -380,7 +397,7 @@ private lemma isIso_subschemeι_zero (a : Fin 0 ↪ C.ι) :
   rw [hmap, stratum_empty]; infer_instance
 
 /-- For a relatively transverse datum over a smooth base morphism,
-`distinctFiberPower C.branchMap m` is smooth over `S`. -/
+{lean}`distinctFiberPower C.branchMap m` is smooth over {lean}`S`. -/
 theorem IsRelativeTransverse.smooth_distinctFiberPower (hC : C.IsRelativeTransverse f) [Smooth f]
     (m : ℕ) : Smooth (distinctFiberPower.toBase C.branchMap m ≫ f) := by
   rw [← MorphismProperty.cancel_left_of_respectsIso @Smooth (C.distinctFiberPowerIsoSigma m).inv,
@@ -393,8 +410,9 @@ theorem IsRelativeTransverse.smooth_distinctFiberPower (hC : C.IsRelativeTransve
     exact MorphismProperty.comp_mem @Smooth _ _ (inferInstance : Smooth _) ‹Smooth f›
   | succ m => exact hC.smooth_stratum (Finset.univ.map_nonempty.mpr ⟨0, Finset.mem_univ _⟩)
 
-/-- For a relatively transverse datum on a scheme smooth of relative dimension `n` over `S`,
-`distinctFiberPower C.branchMap m` is smooth of relative dimension `n - m` over `S` for all `m`. -/
+/-- For a relatively transverse datum on a scheme smooth of relative dimension {lean}`n` over
+{lean}`S`, {lean}`distinctFiberPower C.branchMap m` is smooth of relative dimension $`n - m` over
+{lean}`S` for all {lean}`m`. -/
 theorem IsRelativeTransverse.smoothOfRelativeDimension_distinctFiberPower
     (hC : C.IsRelativeTransverse f) (n m : ℕ) [SmoothOfRelativeDimension n f] :
     SmoothOfRelativeDimension (n - m) (distinctFiberPower.toBase C.branchMap m ≫ f) := by
@@ -416,8 +434,8 @@ theorem IsRelativeTransverse.smoothOfRelativeDimension_distinctFiberPower
     exact (IsZariskiLocalAtSource.iff_of_iSup_eq_top (P := @SmoothOfRelativeDimension (n - (m + 1)))
       _ hcov).mpr fun y ↦ (by have := hdim y; rw [hcard] at this; omega : d y = n - (m + 1)) ▸ hd y
 
-/-- For a relatively transverse datum on a scheme smooth of relative dimension `n` over `S`,
-`distinctFiberPower C.branchMap m` is empty for `m > n`. -/
+/-- For a relatively transverse datum on a scheme smooth of relative dimension {lean}`n` over
+{lean}`S`, {lean}`distinctFiberPower C.branchMap m` is empty for $`m > n`. -/
 theorem IsRelativeTransverse.isEmpty_distinctFiberPower (hC : C.IsRelativeTransverse f)
     (n m : ℕ) [SmoothOfRelativeDimension n f] (hm : n < m) :
     IsEmpty (distinctFiberPower C.branchMap m) := by
@@ -431,15 +449,16 @@ theorem IsRelativeTransverse.isEmpty_distinctFiberPower (hC : C.IsRelativeTransv
 
 end Transverse
 
-/-- For the empty divisor, `distinctFiberPower C.branchMap m` is empty for every `m ≥ 1`. -/
+/-- For the empty divisor, {lean}`distinctFiberPower C.branchMap m` is empty for every $`m \ge 1`.
+-/
 theorem isEmpty_distinctFiberPower_of_isEmpty [IsEmpty C.ι] {m : ℕ} (hm : 0 < m) :
     IsEmpty (distinctFiberPower C.branchMap m) :=
   have : IsEmpty C.branches :=
     ⟨fun x ↦ isEmptyElim (sigmaIndex (fun j : C.ι ↦ (C.comp j).subscheme) x)⟩
   distinctFiberPower.isEmpty_of_isEmpty C.branchMap hm
 
-/-- **Check for `D = V(xy) ⊂ 𝔸²_k`.** The ordered double-branch scheme has two points, and the
-triple-branch scheme is empty. -/
+/-- *Check for $`D = V(xy) \subset \mathbb{A}^2_k`.* The ordered double-branch scheme has two
+points, and the triple-branch scheme is empty. -/
 theorem card_two_and_isEmpty_three_distinctFiberPower_coordHyperplaneSNCData
     (k : Type u) [Field k] :
     let C := AffineSpace.coordHyperplaneSNCData (Spec (.of k))

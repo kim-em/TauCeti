@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Basic
 public import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing modifications
@@ -19,8 +22,8 @@ this shrinking remains dense, even for reducible or empty schemes.
 The auxiliary results show that a modification pulls back every dense open to a dense open,
 and that its isomorphism locus can be shrunk to have preimage in any prescribed dense open.
 
-Conversely, if `f ≫ g` and `g` are modifications, so is `f`
-(`TauCeti.AlgebraicGeometry.IsModification.of_comp`).
+Conversely, if $`f \gg g` and $`g` are modifications, so is $`f`
+({forward}`TauCeti.AlgebraicGeometry.IsModification.of_comp`).
 No integrality, reducedness or Noetherian hypothesis is needed.
 
 ## References
@@ -87,9 +90,10 @@ instance comp (f : X ⟶ Y) (g : Y ⟶ Z) [hf : IsModification f] [hg : IsModifi
     · rw [morphismRestrict_comp]
       exact IsIso.comp_isIso' hfW hgW
 
-/-- **Cancellation.** If `f ≫ g` and `g` are modifications, so is `f`: it is proper because
-`f ≫ g` is proper and `g` separated, and over the preimage under `g` of a dense open of `Z` over
-which `f ≫ g` and `g` are isomorphisms, `f` is an isomorphism. -/
+/-- *Cancellation.* If $`f \gg g` and {lean}`g` are modifications, so is {lean}`f`: it is proper
+because $`f \gg g` is proper and {lean}`g` separated, and over the preimage under {lean}`g` of a
+dense open of {lean}`Z` over which $`f \gg g` and {lean}`g` are isomorphisms, {lean}`f` is an
+isomorphism. -/
 theorem of_comp (f : X ⟶ Y) (g : Y ⟶ Z) [hfg : IsModification (f ≫ g)] [hg : IsModification g] :
     IsModification f := by
   have : IsProper f := IsProper.of_comp f g

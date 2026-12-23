@@ -9,18 +9,23 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Defs
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant morphisms and rational functions
 
-A morphism `f : X ⟶ Y` of schemes is dominant (`AlgebraicGeometry.IsDominant`) when its image is
-dense. Between irreducible schemes this says exactly that `f` sends the generic point of `X` to the
-generic point of `Y`. The map of stalks at the generic point is then a homomorphism
-`f^* : K(Y) ⟶ K(X)` of generic stalks, the pullback of rational functions along `f`. (The generic
-stalk `K(X)` of an irreducible scheme is a local ring; it is the function field, a field, when `X`
-is integral.) It is the homomorphism through which `f` acts on the generic point: the canonical
-morphism `Spec K(X) ⟶ X` followed by `f` is `Spec f^*` followed by the canonical morphism
-`Spec K(Y) ⟶ Y`, and `f^*` is the only homomorphism with this property.
+A morphism $`f : X \longrightarrow Y` of schemes is dominant ({name}`AlgebraicGeometry.IsDominant`)
+when its image is dense. Between irreducible schemes this says exactly that $`f` sends the generic
+point of $`X` to the generic point of $`Y`. The map of stalks at the generic point is then a
+homomorphism $`f^* : K(Y) \longrightarrow K(X)` of generic stalks, the pullback of rational
+functions along $`f`. (The generic stalk $`K(X)` of an irreducible scheme is a local ring; it is the
+function field, a field, when $`X` is integral.) It is the homomorphism through which $`f` acts on
+the generic point: the canonical morphism $`\operatorname{Spec} K(X) \longrightarrow X` followed by
+$`f` is $`\operatorname{Spec} f^*` followed by the canonical morphism
+$`\operatorname{Spec} K(Y) \longrightarrow Y`, and $`f^*` is the only homomorphism with this
+property.
 
 This is how a dominant morphism of integral curves is compared with a homomorphism of function
 fields given by other means, for instance by explicit formulae: it suffices to compute the image of
@@ -29,93 +34,101 @@ reduced irreducible scheme, so a morphism into a separated scheme is determined 
 the generic point, and a dominant one by its pullback of rational functions.
 
 The generic stalk morphism used below is defined in
-`TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Defs`.
+{module}`TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Defs`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.functionFieldMap`: the pullback `K(Y) ⟶ K(X)` of rational
-  functions along a dominant morphism `f : X ⟶ Y` of irreducible schemes.
-* `AlgebraicGeometry.Scheme.Hom.functionFieldEquiv`: the ring isomorphism `K(Y) ≃+* K(X)` when
-  that pullback is an isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.functionFieldMap`: the pullback
+  $`K(Y) \longrightarrow K(X)` of rational functions along a dominant morphism
+  $`f : X \longrightarrow Y` of irreducible schemes.
+* {forward}`AlgebraicGeometry.Scheme.Hom.functionFieldEquiv`: the ring isomorphism
+  $`K(Y) \simeq_{+*} K(X)` when that pullback is an isomorphism.
 
-* `AlgebraicGeometry.Scheme.Hom.fromBaseFunctionField`: a dominant morphism inducing an
+* {forward}`AlgebraicGeometry.Scheme.Hom.fromBaseFunctionField`: a dominant morphism inducing an
   isomorphism on generic stalks gives a map from the spectrum of the base's generic stalk.
 
 ## Main results
 
-* `AlgebraicGeometry.IsDominant.of_isPullback_of_isOpenMap` and
-  `AlgebraicGeometry.IsDominant.pullback_fst_of_isOpenMap`: base change of a dominant morphism
-  along a morphism with open underlying map (for instance an étale morphism) is dominant, without
-  reducedness or irreducibility assumptions.
-* `AlgebraicGeometry.Scheme.Hom.isDominant_of_isOpenMap`: a morphism with open underlying map
-  (for instance an open immersion) from a nonempty scheme into a preirreducible scheme is dominant.
-* `AlgebraicGeometry.isDominant_morphismRestrict_iff`: a morphism is dominant exactly when its
-  restriction over a dense open of the target is.
-* `AlgebraicGeometry.Scheme.Hom.dense_preimage_of_isDominant`: the preimage of a nonempty open
-  under a dominant morphism from a preirreducible scheme is dense.
-* `AlgebraicGeometry.Scheme.Hom.genericPoint_eq_of_isDominant`: a dominant morphism of
+* {forward}`AlgebraicGeometry.IsDominant.of_isPullback_of_isOpenMap` and
+  {forward}`AlgebraicGeometry.IsDominant.pullback_fst_of_isOpenMap`: base change of a dominant
+  morphism along a morphism with open underlying map (for instance an étale morphism) is dominant,
+  without reducedness or irreducibility assumptions.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isDominant_of_isOpenMap`: a morphism with open underlying
+  map (for instance an open immersion) from a nonempty scheme into a preirreducible scheme is
+  dominant.
+* {forward}`AlgebraicGeometry.isDominant_morphismRestrict_iff`: a morphism is dominant exactly when
+  its restriction over a dense open of the target is.
+* {forward}`AlgebraicGeometry.Scheme.Hom.dense_preimage_of_isDominant`: the preimage of a nonempty
+  open under a dominant morphism from a preirreducible scheme is dense.
+* {forward}`AlgebraicGeometry.Scheme.Hom.genericPoint_eq_of_isDominant`: a dominant morphism of
   irreducible schemes sends the generic point to the generic point.
-* `AlgebraicGeometry.Scheme.Hom.genericPoint_mem_preimage_iff`: for a dominant morphism of
+* {forward}`AlgebraicGeometry.Scheme.Hom.genericPoint_mem_preimage_iff`: for a dominant morphism of
   irreducible schemes, the generic point lies over an open exactly when the generic point of the
   target lies in it.
-* `AlgebraicGeometry.isDominant_iff_genericPoint_eq`: conversely, a morphism of irreducible
+* {forward}`AlgebraicGeometry.isDominant_iff_genericPoint_eq`: conversely, a morphism of irreducible
   schemes sending the generic point to the generic point is dominant.
-* `AlgebraicGeometry.eq_genericPoint_of_mem_range_fromSpecStalk`: the only point in the image of
-  the canonical morphism `Spec K(Y) ⟶ Y` is the generic point of `Y`.
-* `AlgebraicGeometry.Scheme.closure_mem_irreducibleComponents_of_isField_stalk`: a point whose
-  stalk is a field is the generic point of an irreducible component, the converse of Mathlib's
-  `AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents`;
-  `AlgebraicGeometry.Scheme.eq_genericPoint_of_isField_stalk` is the irreducible case.
-* `AlgebraicGeometry.Scheme.Hom.isDominant_of_SpecMap_fromSpecStalk`: a morphism of irreducible
-  schemes whose action on the generic point is given by a homomorphism of generic stalks is
-  dominant.
-* `AlgebraicGeometry.Scheme.Hom.SpecMap_functionFieldMap_fromSpecStalk`: `Spec f^*` followed by
-  `Spec K(Y) ⟶ Y` is `Spec K(X) ⟶ X` followed by `f`.
-* `AlgebraicGeometry.Scheme.Hom.eq_functionFieldMap_iff`: `f^*` is the only homomorphism of
-  generic stalks with this property.
-* `AlgebraicGeometry.Scheme.Hom.germToFunctionField_functionFieldMap`: `f^*` sends the germ of a
-  section `s` over an open `U` to the germ of its pullback `f^* s` over `f⁻¹ U`;
-  `AlgebraicGeometry.Scheme.Hom.appLE_germToFunctionField` and
-  `AlgebraicGeometry.Scheme.Hom.functionFieldMap_comp_algebraMap_comp_germ` are its versions for
-  pullback to a smaller nonempty open `V ≤ f⁻¹ U`.
-* `AlgebraicGeometry.Scheme.Hom.functionFieldMap_algebraMap_stalk`: `f^*` is compatible with the
-  maps of stalks `𝒪_{Y,f x} ⟶ 𝒪_{X,x}`.
-* `AlgebraicGeometry.Scheme.Hom.appLE_injective_of_isDominant`: from an irreducible scheme to an
-  integral scheme, the pullback of sections `Γ(Y, U) ⟶ Γ(X, V)` along a dominant morphism is
-  injective for nonempty `V`.
-* `AlgebraicGeometry.Scheme.Hom.functionFieldMap_id` and
-  `AlgebraicGeometry.Scheme.Hom.functionFieldMap_comp`: functoriality.
-* `AlgebraicGeometry.Scheme.Hom.stalkCongr_hom_stalkMap_genericPoint`: the stalk map at the
-  generic point, after identifying its source with the generic stalk of the target.
-* `AlgebraicGeometry.Scheme.Hom.isIso_functionFieldMap`: along a dominant morphism whose stalk map
-  at the generic point is an isomorphism (for instance an open immersion), `f^*` is an isomorphism.
-* `AlgebraicGeometry.Scheme.Hom.finrank_fieldRange_functionFieldMap_eq_residueDegree`: between
-  integral schemes, the degree `[K(X) : f^* K(Y)]` is the residue degree at the generic point.
-* `AlgebraicGeometry.Scheme.Hom.isIso_functionFieldMap_iff_isIso_stalkMap`: `f^*` is an
-  isomorphism exactly when the stalk map at the generic point is, and
-  `AlgebraicGeometry.Scheme.Hom.isIso_functionFieldMap_of_isOpenImmersion_morphismRestrict`: this
-  holds when `f` is an open immersion over a nonempty open of the target.
-* `AlgebraicGeometry.isDominant_fromSpecStalk_genericPoint`: the canonical morphism `Spec K(X) ⟶ X`
+* {forward}`AlgebraicGeometry.eq_genericPoint_of_mem_range_fromSpecStalk`: the only point in the
+  image of the canonical morphism $`\operatorname{Spec} K(Y) \longrightarrow Y` is the generic point
+  of $`Y`.
+* {forward}`AlgebraicGeometry.Scheme.closure_mem_irreducibleComponents_of_isField_stalk`: a point
+  whose stalk is a field is the generic point of an irreducible component, the converse of Mathlib's
+  {name}`AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents`;
+  {forward}`AlgebraicGeometry.Scheme.eq_genericPoint_of_isField_stalk` is the irreducible case.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isDominant_of_SpecMap_fromSpecStalk`: a morphism of
+  irreducible schemes whose action on the generic point is given by a homomorphism of generic stalks
   is dominant.
-* `AlgebraicGeometry.isDominant_of_isOpenImmersion` and
-  `AlgebraicGeometry.isIso_functionFieldMap_of_isOpenImmersion`: a nonempty open immersion into an
-  irreducible scheme is dominant and induces an isomorphism of generic stalks.
-* `AlgebraicGeometry.Scheme.Hom.ext_of_functionFieldMap_eq`: dominant morphisms from a reduced
-  irreducible scheme to a separated scheme agree as soon as their pullbacks of rational functions
-  agree.
-* `AlgebraicGeometry.Scheme.Hom.stalkClosedPointTo_comp_ofHom_of_specMap_comp_eq` and
-  `AlgebraicGeometry.Scheme.Hom.functionFieldEquiv_symm_algebraMap_stalk_mem_range_of_specMap_comp_eq`:
-  along a morphism from the spectrum of a local ring compatible with the generic-point pullback of
-  a dominant morphism inducing an isomorphism on generic stalks, the stalk at the closed-point
-  image maps into the local ring inside the target function field.
+* {forward}`AlgebraicGeometry.Scheme.Hom.SpecMap_functionFieldMap_fromSpecStalk`:
+  $`\operatorname{Spec} f^*` followed by $`\operatorname{Spec} K(Y) \longrightarrow Y` is
+  $`\operatorname{Spec} K(X) \longrightarrow X` followed by $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.eq_functionFieldMap_iff`: $`f^*` is the only homomorphism
+  of generic stalks with this property.
+* {forward}`AlgebraicGeometry.Scheme.Hom.germToFunctionField_functionFieldMap`: $`f^*` sends the
+  germ of a section $`s` over an open $`U` to the germ of its pullback $`f^* s` over $`f^{-1} U`;
+  {forward}`AlgebraicGeometry.Scheme.Hom.appLE_germToFunctionField` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.functionFieldMap_comp_algebraMap_comp_germ` are its
+  versions for pullback to a smaller nonempty open $`V \le f^{-1} U`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.functionFieldMap_algebraMap_stalk`: $`f^*` is compatible
+  with the maps of stalks $`\mathcal{O}_{Y,f x} \longrightarrow \mathcal{O}_{X,x}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.appLE_injective_of_isDominant`: from an irreducible scheme
+  to an integral scheme, the pullback of sections $`\Gamma(Y, U) \longrightarrow \Gamma(X, V)` along
+  a dominant morphism is injective for nonempty $`V`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.functionFieldMap_id` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.functionFieldMap_comp`: functoriality.
+* {forward}`AlgebraicGeometry.Scheme.Hom.stalkCongr_hom_stalkMap_genericPoint`: the stalk map at the
+  generic point, after identifying its source with the generic stalk of the target.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_functionFieldMap`: along a dominant morphism whose
+  stalk map at the generic point is an isomorphism (for instance an open immersion), $`f^*` is an
+  isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_fieldRange_functionFieldMap_eq_residueDegree`:
+  between integral schemes, the degree $`[K(X) : f^* K(Y)]` is the residue degree at the generic
+  point.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_functionFieldMap_iff_isIso_stalkMap`: $`f^*` is an
+  isomorphism exactly when the stalk map at the generic point is, and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isIso_functionFieldMap_of_isOpenImmersion_morphismRestrict`:
+  this holds when $`f` is an open immersion over a nonempty open of the target.
+* {forward}`AlgebraicGeometry.isDominant_fromSpecStalk_genericPoint`: the canonical morphism
+  $`\operatorname{Spec} K(X) \longrightarrow X` is dominant.
+* {forward}`AlgebraicGeometry.isDominant_of_isOpenImmersion` and
+  {forward}`AlgebraicGeometry.isIso_functionFieldMap_of_isOpenImmersion`: a nonempty open immersion
+  into an irreducible scheme is dominant and induces an isomorphism of generic stalks.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ext_of_functionFieldMap_eq`: dominant morphisms from a
+  reduced irreducible scheme to a separated scheme agree as soon as their pullbacks of rational
+  functions agree.
+* {forward}`AlgebraicGeometry.Scheme.Hom.stalkClosedPointTo_comp_ofHom_of_specMap_comp_eq` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.functionFieldEquiv_symm_algebraMap_stalk_mem_range_of_specMap_comp_eq`:
+  along a morphism from the spectrum of a local ring compatible with the generic-point pullback of a
+  dominant morphism inducing an isomorphism on generic stalks, the stalk at the closed-point image
+  maps into the local ring inside the target function field.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter I, Theorem 4.4 (dominant
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter I, Theorem 4.4 (dominant
   rational maps of varieties and homomorphisms of function fields).
-* `appLE_germToFunctionField` and `functionFieldMap_comp_algebraMap_comp_germ` are adapted from
-  the
-  [lookahead formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
+* {forward (full := AlgebraicGeometry.Scheme.Hom.appLE_germToFunctionField)}`appLE_germToFunctionField`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.functionFieldMap_comp_algebraMap_comp_germ)}`functionFieldMap_comp_algebraMap_comp_germ`
+  are adapted from the [lookahead
+  formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
 -/
 
 public section
@@ -215,24 +228,26 @@ theorem isDominant_iff_genericPoint_eq {f : X ⟶ Y} :
     ⟨(dense_iff_closure_eq.mpr (genericPoint_closure _)).mono
       (Set.singleton_subset_iff.mpr ⟨_, h⟩)⟩⟩
 
-/-- The canonical morphism `Spec K(X) ⟶ X` from the spectrum of the generic stalk of an
-irreducible scheme is dominant: its image is the generic point, which is dense. -/
+/-- The canonical morphism $`\operatorname{Spec} K(X) \longrightarrow X` from the spectrum of the
+generic stalk of an irreducible scheme is dominant: its image is the generic point, which is dense.
+-/
 instance isDominant_fromSpecStalk_genericPoint :
     IsDominant (X.fromSpecStalk (genericPoint X)) :=
   ⟨(dense_iff_closure_eq.mpr (genericPoint_closure _)).mono
     (Set.singleton_subset_iff.mpr ⟨IsLocalRing.closedPoint _, Scheme.fromSpecStalk_closedPoint⟩)⟩
 
-/-- The only point in the image of the canonical morphism `Spec K(Y) ⟶ Y` of an irreducible
-scheme is the generic point: the points of the image are generizations of the generic point. -/
+/-- The only point in the image of the canonical morphism
+$`\operatorname{Spec} K(Y) \longrightarrow Y` of an irreducible scheme is the generic point: the
+points of the image are generizations of the generic point. -/
 theorem eq_genericPoint_of_mem_range_fromSpecStalk {y : Y}
     (hy : y ∈ Set.range (Y.fromSpecStalk (genericPoint Y))) : y = genericPoint Y := by
   rw [Scheme.range_fromSpecStalk] at hy
   exact (hy.antisymm (genericPoint_specializes _)).eq
 
 omit [IrreducibleSpace X] in
-/-- **A point whose stalk is a field is the generic point of an irreducible component**: it has no
+/-- *A point whose stalk is a field is the generic point of an irreducible component*: it has no
 proper generization. This is the converse of Mathlib's
-`AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents`. -/
+{name}`AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents`. -/
 theorem Scheme.closure_mem_irreducibleComponents_of_isField_stalk {x : X}
     (hx : IsField (X.presheaf.stalk x)) : closure {x} ∈ irreducibleComponents X := by
   -- the generizations of `x` are the image of `Spec 𝒪_{X,x}`, a single point
@@ -243,7 +258,7 @@ theorem Scheme.closure_mem_irreducibleComponents_of_isField_stalk {x : X}
   rw [Subsingleton.elim (α := PrimeSpectrum (X.presheaf.stalk x)) z (IsLocalRing.closedPoint _),
     Scheme.fromSpecStalk_closedPoint]
 
-/-- **A point whose stalk is a field is the generic point** of an irreducible scheme. -/
+/-- *A point whose stalk is a field is the generic point* of an irreducible scheme. -/
 theorem Scheme.eq_genericPoint_of_isField_stalk {x : X} (hx : IsField (X.presheaf.stalk x)) :
     x = genericPoint X := by
   have : x ∈ genericPoints X := closure_mem_irreducibleComponents_of_isField_stalk hx
@@ -251,12 +266,14 @@ theorem Scheme.eq_genericPoint_of_isField_stalk {x : X} (hx : IsField (X.preshea
 
 namespace Scheme.Hom
 
-/-- A morphism `f : X ⟶ Y` of irreducible schemes is dominant when the canonical morphism
-`Spec K(X) ⟶ X` followed by `f` factors as `Spec φ` followed by the canonical morphism
-`Spec K(Y) ⟶ Y`, for a homomorphism `φ : K(Y) ⟶ K(X)` of generic stalks (function fields
-when `X` and `Y` are integral). The homomorphism `φ` need not be local, since the spectrum of the
-generic stalk of `Y` has a single point, which maps to the generic point. It is then the
-pullback of rational functions along `f` (`Scheme.Hom.eq_functionFieldMap_iff`). -/
+/-- A morphism $`f : X \longrightarrow Y` of irreducible schemes is dominant when the canonical
+morphism $`\operatorname{Spec} K(X) \longrightarrow X` followed by {lean}`f` factors as
+$`\operatorname{Spec} \varphi` followed by the canonical morphism
+$`\operatorname{Spec} K(Y) \longrightarrow Y`, for a homomorphism
+$`\varphi : K(Y) \longrightarrow K(X)` of generic stalks (function fields when {lean}`X` and
+{lean}`Y` are integral). The homomorphism {lean}`φ` need not be local, since the spectrum of the
+generic stalk of {lean}`Y` has a single point, which maps to the generic point. It is then the
+pullback of rational functions along {lean}`f` ({forward}`Scheme.Hom.eq_functionFieldMap_iff`). -/
 theorem isDominant_of_SpecMap_fromSpecStalk (f : X ⟶ Y) (φ : Y.functionField ⟶ X.functionField)
     (h : Spec.map φ ≫ Y.fromSpecStalk (genericPoint Y) = X.fromSpecStalk (genericPoint X) ≫ f) :
     IsDominant f := by
@@ -268,11 +285,13 @@ theorem isDominant_of_SpecMap_fromSpecStalk (f : X ⟶ Y) (φ : Y.functionField 
         (congrArg f Scheme.fromSpecStalk_closedPoint)⟩
   exact isDominant_iff_genericPoint_eq.mpr (eq_genericPoint_of_mem_range_fromSpecStalk hf)
 
-/-- The **pullback of rational functions** `f^* : K(Y) ⟶ K(X)` along a dominant morphism
-`f : X ⟶ Y` of irreducible schemes: the map of stalks of `f` at the generic point of `X`, which `f`
-sends to the generic point of `Y` (`genericPoint_eq_of_isDominant`). It is characterised by
-`SpecMap_functionFieldMap_fromSpecStalk` and `eq_functionFieldMap_iff`, and it sends the germ of a
-section `s` to the germ of `f^* s` (`germToFunctionField_functionFieldMap`). -/
+/-- The *pullback of rational functions* $`f^* : K(Y) \longrightarrow K(X)` along a dominant
+morphism $`f : X \longrightarrow Y` of irreducible schemes: the map of stalks of {lean}`f` at the
+generic point of {lean}`X`, which {lean}`f` sends to the generic point of {lean}`Y`
+({name}`genericPoint_eq_of_isDominant`). It is characterised by
+{forward}`SpecMap_functionFieldMap_fromSpecStalk` and {forward}`eq_functionFieldMap_iff`, and it
+sends the germ of a section $`s` to the germ of $`f^* s`
+({forward}`germToFunctionField_functionFieldMap`). -/
 noncomputable def functionFieldMap (f : X ⟶ Y) [IsDominant f] :
     Y.functionField ⟶ X.functionField :=
   Y.presheaf.stalkSpecializes (specializes_of_eq f.genericPoint_eq_of_isDominant) ≫
@@ -285,9 +304,10 @@ theorem stalkCongr_hom_stalkMap_genericPoint (f : X ⟶ Y) [IsDominant f] :
       f.stalkMap (genericPoint X) = f.functionFieldMap := by
   rw [TopCat.Presheaf.stalkCongr_hom, functionFieldMap]
 
-/-- **The pullback of rational functions describes the image of the generic point**: for a
-dominant morphism `f : X ⟶ Y` of irreducible schemes, the canonical morphism `Spec K(X) ⟶ X`
-followed by `f` is `Spec f^*` followed by the canonical morphism `Spec K(Y) ⟶ Y`. -/
+/-- *The pullback of rational functions describes the image of the generic point*: for a dominant
+morphism $`f : X \longrightarrow Y` of irreducible schemes, the canonical morphism
+$`\operatorname{Spec} K(X) \longrightarrow X` followed by {lean}`f` is $`\operatorname{Spec} f^*`
+followed by the canonical morphism $`\operatorname{Spec} K(Y) \longrightarrow Y`. -/
 @[reassoc (attr := simp)]
 theorem SpecMap_functionFieldMap_fromSpecStalk (f : X ⟶ Y) [IsDominant f] :
     Spec.map f.functionFieldMap ≫ Y.fromSpecStalk (genericPoint Y) =
@@ -295,19 +315,21 @@ theorem SpecMap_functionFieldMap_fromSpecStalk (f : X ⟶ Y) [IsDominant f] :
   rw [functionFieldMap, Spec.map_comp_assoc, SpecMap_stalkSpecializes_fromSpecStalk,
     SpecMap_stalkMap_fromSpecStalk]
 
-/-- **The pullback of rational functions is unique**: a homomorphism `φ : K(Y) ⟶ K(X)` of generic
-stalks (function fields when `X` and `Y` are integral) is the pullback `f^*` along a dominant
-morphism `f : X ⟶ Y` of irreducible schemes exactly when `Spec φ` followed by the canonical
-morphism `Spec K(Y) ⟶ Y` is the canonical morphism `Spec K(X) ⟶ X` followed by `f`. -/
+/-- *The pullback of rational functions is unique*: a homomorphism
+$`\varphi : K(Y) \longrightarrow K(X)` of generic stalks (function fields when {lean}`X` and
+{lean}`Y` are integral) is the pullback $`f^*` along a dominant morphism $`f : X \longrightarrow Y`
+of irreducible schemes exactly when $`\operatorname{Spec} \varphi` followed by the canonical
+morphism $`\operatorname{Spec} K(Y) \longrightarrow Y` is the canonical morphism
+$`\operatorname{Spec} K(X) \longrightarrow X` followed by {lean}`f`. -/
 theorem eq_functionFieldMap_iff (f : X ⟶ Y) [IsDominant f]
     (φ : Y.functionField ⟶ X.functionField) :
     φ = f.functionFieldMap ↔
       Spec.map φ ≫ Y.fromSpecStalk (genericPoint Y) = X.fromSpecStalk (genericPoint X) ≫ f := by
   rw [← f.SpecMap_functionFieldMap_fromSpecStalk, cancel_mono, Spec.map_inj]
 
-/-- The pullback of rational functions `f^*` along a dominant morphism `f : X ⟶ Y` of irreducible
-schemes sends the germ at the generic point of a section `s` of `𝒪_Y` over a nonempty open `U` to
-the germ of its pullback `f^* s` over `f⁻¹ U`. -/
+/-- The pullback of rational functions $`f^*` along a dominant morphism $`f : X \longrightarrow Y`
+of irreducible schemes sends the germ at the generic point of a section $`s` of $`\mathcal{O}_Y`
+over a nonempty open {lean}`U` to the germ of its pullback $`f^* s` over $`f^{-1} U`. -/
 @[reassoc (attr := simp)]
 theorem germToFunctionField_functionFieldMap (f : X ⟶ Y) [IsDominant f] (U : Y.Opens)
     [Nonempty U] :
@@ -315,11 +337,12 @@ theorem germToFunctionField_functionFieldMap (f : X ⟶ Y) [IsDominant f] (U : Y
   rw [Scheme.germToFunctionField, Scheme.germToFunctionField, functionFieldMap,
     TopCat.Presheaf.germ_stalkSpecializes_assoc, germ_stalkMap]
 
-/-- Pulling a section back to a smaller nonempty open and then taking its germ in the function
-field agrees with taking its germ first and pulling back along the dominant morphism. This is
-not a simp lemma: `simp` derives it from `Scheme.Hom.appLE_germ` in
-`TauCeti.AlgebraicGeometry.Scheme.Stalk.Basic`, `germ_stalkMap` and
-`germToFunctionField_functionFieldMap`. -/
+/-- Pulling a section back to a smaller nonempty open and then taking its germ in the function field
+agrees with taking its germ first and pulling back along the dominant morphism. This is not a simp
+lemma: {tactic}`simp` derives it from
+{name (scope := "TauCeti.AlgebraicGeometry.Scheme.Stalk.Basic")}`AlgebraicGeometry.Scheme.Hom.appLE_germ`
+in {module -checked}`TauCeti.AlgebraicGeometry.Scheme.Stalk.Basic`, {name}`germ_stalkMap` and
+{name}`germToFunctionField_functionFieldMap`. -/
 @[reassoc]
 theorem appLE_germToFunctionField (f : X ⟶ Y) [IsDominant f]
     (U : Y.Opens) (V : X.Opens) [Nonempty U] [Nonempty V] (e : V ≤ f ⁻¹ᵁ U) :
@@ -343,9 +366,10 @@ theorem functionFieldMap_comp_algebraMap_comp_germ (f : X ⟶ Y) [IsDominant f]
   exact congrArg (fun g : Γ(Y, U) ⟶ X.functionField ↦ g a)
     (f.appLE_germToFunctionField U V e).symm
 
-/-- The pullback of rational functions `f^*` along a dominant morphism `f : X ⟶ Y` of irreducible
-schemes is compatible with the maps of stalks: at a point `x` of `X`, it sends the image in `K(Y)`
-of an element `a` of `𝒪_{Y,f x}` to the image in `K(X)` of its pullback `f^* a ∈ 𝒪_{X,x}`. -/
+/-- The pullback of rational functions $`f^*` along a dominant morphism $`f : X \longrightarrow Y`
+of irreducible schemes is compatible with the maps of stalks: at a point {lean}`x` of {lean}`X`, it
+sends the image in $`K(Y)` of an element {lean}`a` of $`\mathcal{O}_{Y,f x}` to the image in $`K(X)`
+of its pullback $`f^* a \in \mathcal{O}_{X,x}`. -/
 theorem functionFieldMap_algebraMap_stalk (f : X ⟶ Y) [IsDominant f] (x : X)
     (a : Y.presheaf.stalk (f x)) :
     f.functionFieldMap.hom (algebraMap (Y.presheaf.stalk (f x)) Y.functionField a) =
@@ -354,10 +378,10 @@ theorem functionFieldMap_algebraMap_stalk (f : X ⟶ Y) [IsDominant f] (x : X)
     f.stalkSpecializes_stalkMap_apply _ _ ((genericPoint_spec X).specializes trivial)]
 
 omit [IrreducibleSpace Y] in
-/-- For a dominant morphism `f : X ⟶ Y` from an irreducible scheme to an integral scheme, the
-pullback of sections `f.appLE U V e : Γ(Y, U) ⟶ Γ(X, V)` is injective as soon as `V` is nonempty:
-`Γ(Y, U)` embeds into the function field `K(Y)`, and `f^* : K(Y) ⟶ K(X)` is a homomorphism from a
-field to a nonzero ring. -/
+/-- For a dominant morphism $`f : X \longrightarrow Y` from an irreducible scheme to an integral
+scheme, the pullback of sections {lean}`f.appLE U V e : Γ(Y, U) ⟶ Γ(X, V)` is injective as soon as
+{lean}`V` is nonempty: $`\Gamma(Y, U)` embeds into the function field $`K(Y)`, and
+$`f^* : K(Y) \longrightarrow K(X)` is a homomorphism from a field to a nonzero ring. -/
 theorem appLE_injective_of_isDominant [IsIntegral Y] (f : X ⟶ Y) [IsDominant f]
     (U : Y.Opens) (V : X.Opens) [Nonempty V] (e : V ≤ f ⁻¹ᵁ U) :
     Function.Injective (f.appLE U V e) := by
@@ -389,10 +413,10 @@ theorem isIso_functionFieldMap_iff_isIso_stalkMap (f : X ⟶ Y) [IsDominant f] :
     IsIso f.functionFieldMap ↔ IsIso (f.stalkMap (genericPoint X)) := by
   rw [← f.stalkCongr_hom_stalkMap_genericPoint, isIso_comp_left_iff]
 
-/-- **The degree of a dominant morphism is its residue degree at the generic point.** For a
-dominant morphism `f : X ⟶ Y` of integral schemes, `[K(X) : f^* K(Y)]` is the residue degree
-`[κ(η_X) : κ(f η_X)]`, both being zero when the extension is infinite: at the generic points the
-stalks are the function fields, which are their own residue fields. -/
+/-- *The degree of a dominant morphism is its residue degree at the generic point.* For a dominant
+morphism $`f : X \longrightarrow Y` of integral schemes, $`[K(X) : f^* K(Y)]` is the residue degree
+$`[\kappa(\eta_X) : \kappa(f \eta_X)]`, both being zero when the extension is infinite: at the
+generic points the stalks are the function fields, which are their own residue fields. -/
 theorem finrank_fieldRange_functionFieldMap_eq_residueDegree {X Y : Scheme.{u}} [IsIntegral X]
     [IsIntegral Y] (f : X ⟶ Y) [IsDominant f] :
     Module.finrank f.functionFieldMap.hom.fieldRange X.functionField =
@@ -440,8 +464,9 @@ instance isIso_functionFieldMap (f : X ⟶ Y) [IsDominant f] [IsIso (f.stalkMap 
     ← TopCat.Presheaf.stalkCongr_inv _ (Inseparable.of_eq f.genericPoint_eq_of_isDominant)]
   infer_instance
 
-/-- If a dominant morphism `f : X ⟶ Y` of irreducible schemes restricts to an open immersion over
-a nonempty open `U ⊆ Y`, then its pullback of rational functions is an isomorphism. -/
+/-- If a dominant morphism $`f : X \longrightarrow Y` of irreducible schemes restricts to an open
+immersion over a nonempty open $`U \subseteq Y`, then its pullback of rational functions is an
+isomorphism. -/
 theorem isIso_functionFieldMap_of_isOpenImmersion_morphismRestrict (f : X ⟶ Y) [IsDominant f]
     (U : Y.Opens) [Nonempty U] [IsOpenImmersion (f ∣_ U)] : IsIso f.functionFieldMap := by
   have hx : genericPoint X ∈ f ⁻¹ᵁ U :=
@@ -461,34 +486,35 @@ instance isIso_functionFieldMap_comp [IrreducibleSpace Z] (f : X ⟶ Y) (g : Y �
   rw [functionFieldMap_comp]
   infer_instance
 
-/-- The ring isomorphism `K(Y) ≃+* K(X)` of generic stalks (function fields when `X` and `Y` are
-integral) given by the pullback of rational functions along a dominant morphism `f : X ⟶ Y` of
-irreducible schemes, when that pullback is an isomorphism: for instance when `f` is a
-modification, or an open immersion. -/
+/-- The ring isomorphism $`K(Y) \simeq_{+*} K(X)` of generic stalks (function fields when {lean}`X`
+and {lean}`Y` are integral) given by the pullback of rational functions along a dominant morphism
+$`f : X \longrightarrow Y` of irreducible schemes, when that pullback is an isomorphism: for
+instance when {lean}`f` is a modification, or an open immersion. -/
 noncomputable def functionFieldEquiv (f : X ⟶ Y) [IsDominant f] [IsIso f.functionFieldMap] :
     Y.functionField ≃+* X.functionField :=
   (asIso f.functionFieldMap).commRingCatIsoToRingEquiv
 
-/-- `f.functionFieldEquiv` is the pullback of rational functions along `f`. -/
+/-- {lean}`f.functionFieldEquiv` is the pullback of rational functions along {lean}`f`. -/
 @[simp]
 theorem functionFieldEquiv_toRingHom (f : X ⟶ Y) [IsDominant f] [IsIso f.functionFieldMap] :
     (f.functionFieldEquiv : Y.functionField →+* X.functionField) = f.functionFieldMap.hom :=
   (rfl)
 
-/-- The inverse of `f.functionFieldEquiv` is the inverse of the pullback of rational functions. -/
+/-- The inverse of {lean}`f.functionFieldEquiv` is the inverse of the pullback of rational
+functions. -/
 @[simp]
 theorem functionFieldEquiv_symm_toRingHom (f : X ⟶ Y) [IsDominant f] [IsIso f.functionFieldMap] :
     (f.functionFieldEquiv.symm : X.functionField →+* Y.functionField) =
       (inv f.functionFieldMap).hom :=
   (rfl)
 
-/-- `f.functionFieldEquiv` applies the pullback of rational functions along `f`. -/
+/-- {lean}`f.functionFieldEquiv` applies the pullback of rational functions along {lean}`f`. -/
 @[simp]
 theorem functionFieldEquiv_apply (f : X ⟶ Y) [IsDominant f] [IsIso f.functionFieldMap]
     (a : Y.functionField) : f.functionFieldEquiv a = f.functionFieldMap.hom a :=
   (rfl)
 
-/-- The inverse of `f.functionFieldEquiv` applies the inverse of the pullback. -/
+/-- The inverse of {lean}`f.functionFieldEquiv` applies the inverse of the pullback. -/
 @[simp]
 theorem functionFieldEquiv_symm_apply (f : X ⟶ Y) [IsDominant f] [IsIso f.functionFieldMap]
     (a : X.functionField) : f.functionFieldEquiv.symm a = (inv f.functionFieldMap).hom a :=
@@ -509,8 +535,8 @@ theorem functionFieldEquiv_comp [IrreducibleSpace Z] (f : X ⟶ Y) (g : Y ⟶ Z)
 
 open AlgebraicGeometry.Scheme (fromSpecFunctionField fromSpecFunctionField_def)
 
-/-- The morphism `Spec K(X) ⟶ Y` induced by a dominant `p : Y ⟶ X` that is an
-isomorphism on generic stalks. -/
+/-- The morphism $`\operatorname{Spec} K(X) \longrightarrow Y` induced by a dominant
+$`p : Y \longrightarrow X` that is an isomorphism on generic stalks. -/
 noncomputable def fromBaseFunctionField (p : Y ⟶ X) [IsDominant p]
     [IsIso p.functionFieldMap] : Spec X.functionField ⟶ Y :=
   Spec.map (inv p.functionFieldMap) ≫ fromSpecFunctionField Y
@@ -525,7 +551,7 @@ theorem fromBaseFunctionField_def (p : Y ⟶ X) [IsDominant p]
     p.fromBaseFunctionField = Spec.map (inv p.functionFieldMap) ≫
       fromSpecFunctionField Y := (rfl)
 
-/-- Composing the generic lift with `p` gives the generic point of `X`. -/
+/-- Composing the generic lift with {lean}`p` gives the generic point of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem fromBaseFunctionField_comp (p : Y ⟶ X) [IsDominant p]
     [IsIso p.functionFieldMap] :
@@ -534,7 +560,7 @@ theorem fromBaseFunctionField_comp (p : Y ⟶ X) [IsDominant p]
     ← Spec.map_comp_assoc,
     ← p.SpecMap_functionFieldMap_fromSpecStalk, IsIso.hom_inv_id, Spec.map_id, Category.id_comp]
 
-/-- Composing the generic lift for `q ≫ p` with `q` gives the lift for `p`. -/
+/-- Composing the generic lift for $`q \gg p` with {lean}`q` gives the lift for {lean}`p`. -/
 @[reassoc (attr := simp)]
 theorem fromBaseFunctionField_comp_comp [IrreducibleSpace Z]
     (q : Z ⟶ Y) (p : Y ⟶ X) [IsDominant q] [IsDominant p]
@@ -550,10 +576,12 @@ theorem fromBaseFunctionField_id : (𝟙 X : X ⟶ X).fromBaseFunctionField =
     fromSpecFunctionField X := by
   simpa only [Category.comp_id] using fromBaseFunctionField_comp (𝟙 X : X ⟶ X)
 
-/-- Along a morphism `l : Spec R ⟶ X` from the spectrum of a local ring `R` compatible with
-`φ : R →+* K(Y)` and the generic-point pullback `Spec K(Y) ⟶ X` of a dominant morphism
-`f : X ⟶ Y` inducing an isomorphism on generic stalks, the stalk map `𝒪_{X,x} ⟶ R` at the
-image `x` of the closed point followed by `φ` agrees with `𝒪_{X,x} ⟶ K(X) ≃ K(Y)`. -/
+/-- Along a morphism $`l : \operatorname{Spec} R \longrightarrow X` from the spectrum of a local
+ring {lean}`R` compatible with {lean}`φ`, a ring homomorphism from {lean}`R` to $`K(Y)`, and the
+generic-point pullback $`\operatorname{Spec} K(Y) \longrightarrow X` of a dominant morphism
+$`f : X \longrightarrow Y` inducing an isomorphism on generic stalks, the stalk map
+$`\mathcal{O}_{X,x} \longrightarrow R` at the image $`x` of the closed point followed by {lean}`φ`
+agrees with $`\mathcal{O}_{X,x} \longrightarrow K(X) \simeq K(Y)`. -/
 theorem stalkClosedPointTo_comp_ofHom_of_specMap_comp_eq (f : X ⟶ Y) [IsDominant f]
     [IsIso f.functionFieldMap] {R : Type u} [CommRing R] [IsLocalRing R]
     (φ : R →+* Y.functionField) (l : Spec (.of R) ⟶ X)
@@ -583,10 +611,11 @@ theorem stalkClosedPointTo_comp_ofHom_of_specMap_comp_eq_apply (f : X ⟶ Y) [Is
   by simpa using
     ConcreteCategory.congr_hom (f.stalkClosedPointTo_comp_ofHom_of_specMap_comp_eq φ l hl) a
 
-/-- Along a morphism `l : Spec R ⟶ X` from the spectrum of a local ring `R` compatible with
-`φ : R →+* K(Y)` and the generic-point pullback `Spec K(Y) ⟶ X` of a dominant morphism
-`f : X ⟶ Y` inducing an isomorphism on generic stalks, the image of the stalk at
-`l (closedPoint R)` inside `K(Y)` lies in `φ.range`. -/
+/-- Along a morphism $`l : \operatorname{Spec} R \longrightarrow X` from the spectrum of a local
+ring {lean}`R` compatible with {lean}`φ`, a ring homomorphism from {lean}`R` to $`K(Y)`, and the
+generic-point pullback $`\operatorname{Spec} K(Y) \longrightarrow X` of a dominant morphism
+$`f : X \longrightarrow Y` inducing an isomorphism on generic stalks, the image of the stalk at
+$`l(\operatorname{closedPoint}(R))` inside $`K(Y)` lies in {lean}`φ.range`. -/
 theorem functionFieldEquiv_symm_algebraMap_stalk_mem_range_of_specMap_comp_eq (f : X ⟶ Y)
     [IsDominant f] [IsIso f.functionFieldMap] {R : Type u} [CommRing R] [IsLocalRing R]
     (φ : R →+* Y.functionField) (l : Spec (.of R) ⟶ X)
@@ -600,9 +629,10 @@ theorem functionFieldEquiv_symm_algebraMap_stalk_mem_range_of_specMap_comp_eq (f
     rw [f.functionFieldEquiv_symm_apply]
     exact f.stalkClosedPointTo_comp_ofHom_of_specMap_comp_eq_apply φ l hl a⟩
 
-/-- **A dominant morphism into a separated scheme is determined by its pullback of rational
-functions**: two dominant `S`-morphisms from a reduced irreducible scheme to an irreducible
-`S`-scheme separated over `S` with the same pullback `K(Y) ⟶ K(X)` are equal. -/
+/-- *A dominant morphism into a separated scheme is determined by its pullback of rational
+functions*: two dominant {lean}`S`-morphisms from a reduced irreducible scheme to an irreducible
+{lean}`S`-scheme separated over {lean}`S` with the same pullback $`K(Y) \longrightarrow K(X)` are
+equal. -/
 theorem ext_of_functionFieldMap_eq (S : Scheme.{u}) [X.Over S] [Y.Over S] [IsReduced X]
     [IsSeparated (Y ↘ S)] {f g : X ⟶ Y} [f.IsOver S] [g.IsOver S] [IsDominant f] [IsDominant g]
     (h : f.functionFieldMap = g.functionFieldMap) : f = g := by

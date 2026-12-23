@@ -7,16 +7,19 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties of schemes viewed over a base
 
-The bundled object `X.asOver S` retains local finite type of the structure morphism and
+The bundled object {name}`AlgebraicGeometry.Scheme.asOver` of $`X` over $`S` retains local finite type of the structure morphism and
 compactness of the underlying scheme. The instances below transfer these properties from
 the unbundled scheme and its structure morphism.
 
-The canonical residue-field point at `t` also lifts to a morphism over the base by
-`CategoryTheory.Over.fromSpecResidueFieldOver`.
+The canonical residue-field point at $`t` also lifts to a morphism over the base by
+{forward}`CategoryTheory.Over.fromSpecResidueFieldOver`.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace CategoryTheory.Over
 
 universe u
 
-/-- The canonical residue-field point of `T`, viewed as a morphism over the same base. -/
+/-- The canonical residue-field point of {lean}`T`, viewed as a morphism over the same base. -/
 noncomputable def fromSpecResidueFieldOver {S : Scheme.{u}} (T : Over S)
     (t : T.left) : Over.mk (T.left.fromSpecResidueField t ≫ T.hom) ⟶ T :=
   Over.homMk _ rfl

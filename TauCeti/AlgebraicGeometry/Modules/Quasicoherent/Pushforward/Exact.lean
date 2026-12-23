@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Exactness of affine pushforward
 
@@ -23,7 +25,7 @@ the direct-image exactness used when computing relative cohomology from affine c
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Proposition 8.1 and Theorem 3.5.
+* R. Hartshorne, _Algebraic Geometry_, III, Proposition 8.1 and Theorem 3.5.
 * The Stacks Project, Tag 01XC (higher direct images under affine morphisms).
 -/
 

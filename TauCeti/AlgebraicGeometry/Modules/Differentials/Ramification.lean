@@ -26,46 +26,62 @@ import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Colimits
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteType
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 import TauCeti.RingTheory.Kaehler.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification ideal sheaf and the Picard-group Riemann–Hurwitz relation
 
-Let `f : X ⟶ Y` be a morphism of schemes over `Spec R`. The cotangent map
-`cotangentMap R f : f^* Ω_{Y/R} ⟶ Ω_{X/R}` has quasi-coherent cokernel whose sections over
-compatible affine opens `V ⊆ Y` and `U ⊆ f⁻¹(V)` are the relative Kähler differentials
-`Ω[Γ(X, U)⁄Γ(Y, V)]` (`cotangentCokernelSectionsEquiv`), and whose formation commutes with
-arbitrary base change `R → S` (`cotangentCokernelBaseChangeIso`).
+Let $`f : X \longrightarrow Y` be a morphism of schemes over $`\operatorname{Spec} R`. The cotangent
+map $`\operatorname{cotangentMap}(R, f) : f^* \Omega_{Y/R} \longrightarrow \Omega_{X/R}` has
+quasi-coherent cokernel whose sections over compatible affine opens $`V \subseteq Y` and
+$`U \subseteq f^{-1}(V)` are the relative Kähler differentials $`\Omega_{\Gamma(X, U)/\Gamma(Y, V)}`
+({forward (full := TauCeti.AlgebraicGeometry.cotangentCokernelSectionsEquiv)}`cotangentCokernelSectionsEquiv`),
+and whose formation commutes with arbitrary base change $`R \to S`
+({forward (full := TauCeti.AlgebraicGeometry.cotangentCokernelBaseChangeIso)}`cotangentCokernelBaseChangeIso`).
 
-Whenever `cokernel (cotangentMap R f)` is of finite type (in particular whenever `Ω_{X/R}` is of
-finite type, or whenever `f` is locally of finite type, `isFiniteType_cokernel_cotangentMap`),
-its zeroth Fitting ideal sheaf is the **ramification ideal sheaf**
-`ramificationIdealSheaf R f ⊆ 𝒪_X`. It restricts on compatible affine opens to
-`Fitt₀(Ω[Γ(X, U)⁄Γ(Y, V)])` (`ramificationIdealSheaf_ideal_eq_fittingIdeal_kaehlerDifferential`)
-and commutes with arbitrary base change `R → S` (`comap_ramificationIdealSheaf`). When `Ω_{X/R}`
-and `Ω_{Y/R}` are invertible sheaves (for instance on smooth relative curves over `Spec R`),
-`ramificationIdealSheaf R f` also equals the image ideal sheaf of `cotangentMap R f` twisted by
-`(Ω_{X/R})∨` (`ramificationIdealSheaf_eq_imageIdealSheaf_twistedToUnit`).
+Whenever $`\operatorname{cokernel}(\operatorname{cotangentMap}(R, f))` is of finite type (in
+particular whenever $`\Omega_{X/R}` is of finite type, or whenever $`f` is locally of finite type,
+{forward (full := TauCeti.AlgebraicGeometry.isFiniteType_cokernel_cotangentMap)}`isFiniteType_cokernel_cotangentMap`),
+its zeroth Fitting ideal sheaf is the *ramification ideal sheaf*
+$`\operatorname{ramificationIdealSheaf}(R, f) \subseteq \mathcal{O}_X`. It restricts on compatible
+affine opens to $`\operatorname{Fitt}_0(\Omega_{\Gamma(X, U)/\Gamma(Y, V)})`
+({forward (full := TauCeti.AlgebraicGeometry.ramificationIdealSheaf_ideal_eq_fittingIdeal_kaehlerDifferential)}`ramificationIdealSheaf_ideal_eq_fittingIdeal_kaehlerDifferential`)
+and commutes with arbitrary base change $`R \to S`
+({forward (full := TauCeti.AlgebraicGeometry.comap_ramificationIdealSheaf)}`comap_ramificationIdealSheaf`).
+When $`\Omega_{X/R}` and $`\Omega_{Y/R}` are invertible sheaves (for instance on smooth relative
+curves over $`\operatorname{Spec} R`), $`\operatorname{ramificationIdealSheaf}(R, f)` also equals
+the image ideal sheaf of $`\operatorname{cotangentMap}(R, f)` twisted by $`(\Omega_{X/R})\lor`
+({forward (full := TauCeti.AlgebraicGeometry.ramificationIdealSheaf_eq_imageIdealSheaf_twistedToUnit)}`ramificationIdealSheaf_eq_imageIdealSheaf_twistedToUnit`).
 
-When `Ω_{X/R}` and `Ω_{Y/R}` are invertible and `cotangentMap R f` is a monomorphism on an
-arbitrary scheme `X`, `ramificationIdealSheaf R f` is an effective Cartier divisor `R_f`
-(`isEffectiveCartier_ramificationIdealSheaf`) satisfying the Picard-group Riemann–Hurwitz identity
-`[Ω_{X/R}] = f^* [Ω_{Y/R}] · [𝒪_X(-R_f)]⁻¹`
-(`mk_relativeDifferentials_eq_pullback_mul_inv_ramification`). On an integral scheme `X`,
-`cotangentMap R f ≠ 0` suffices for `Mono (cotangentMap R f)` (`mono_cotangentMap_of_ne_zero`),
+When $`\Omega_{X/R}` and $`\Omega_{Y/R}` are invertible and $`\operatorname{cotangentMap}(R, f)` is
+a monomorphism on an arbitrary scheme $`X`, $`\operatorname{ramificationIdealSheaf}(R, f)` is an
+effective Cartier divisor $`R_f`
+({forward (full := TauCeti.AlgebraicGeometry.isEffectiveCartier_ramificationIdealSheaf)}`isEffectiveCartier_ramificationIdealSheaf`)
+satisfying the Picard-group Riemann–Hurwitz identity
+$`[\Omega_{X/R}] = f^* [\Omega_{Y/R}] \cdot [\mathcal{O}_X(-R_f)]^{-1}`
+({forward (full := TauCeti.AlgebraicGeometry.mk_relativeDifferentials_eq_pullback_mul_inv_ramification)}`mk_relativeDifferentials_eq_pullback_mul_inv_ramification`).
+On an integral scheme $`X`, $`\operatorname{cotangentMap}(R, f) \ne 0` suffices for
+$`\operatorname{Mono}(\operatorname{cotangentMap}(R, f))`
+({forward (full := TauCeti.AlgebraicGeometry.mono_cotangentMap_of_ne_zero)}`mono_cotangentMap_of_ne_zero`),
 and non-vanishing holds automatically for any dominant morphism of integral schemes whose
 function-field extension is formally smooth and whose target has nontrivial rational differentials
-(`cotangentMap_ne_zero_of_isDominant_of_formallySmooth`, specializing to separable extensions when
-`Ω_{Y/R}` is invertible in `cotangentMap_ne_zero_of_isDominant_of_isSeparable`).
+({forward (full := TauCeti.AlgebraicGeometry.cotangentMap_ne_zero_of_isDominant_of_formallySmooth)}`cotangentMap_ne_zero_of_isDominant_of_formallySmooth`,
+specializing to separable extensions when $`\Omega_{Y/R}` is invertible in
+{forward (full := TauCeti.AlgebraicGeometry.cotangentMap_ne_zero_of_isDominant_of_isSeparable)}`cotangentMap_ne_zero_of_isDominant_of_isSeparable`).
 
 The Euler-characteristic degree specialization for proper integral curves over a field lives in
-`TauCeti.AlgebraicGeometry.Curves.Degree.RiemannHurwitz`.
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.Degree.RiemannHurwitz`.
 
-On an affine chart `j : Spec B ⟶ X` whose composite with `f` factors through
-`Spec B ⟶ Spec Γ(Y, V)` for an affine open `V ⊆ Y`, the pullback of the ramification ideal sheaf
-along `j` is the ideal sheaf of `Fitt₀(Ω[B⁄Γ(Y, V)])`
-(`comap_ramificationIdealSheaf_eq_ofIdealTop_fittingIdeal`). In particular the pullback along an
-open immersion `j : Z ⟶ X` is the unit ideal when `j ≫ f` is an open immersion
-(`comap_ramificationIdealSheaf_eq_top_of_isOpenImmersion_comp`).
+On an affine chart $`j : \operatorname{Spec} B \longrightarrow X` whose composite with $`f` factors
+through $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} \Gamma(Y, V)` for an affine open
+$`V \subseteq Y`, the pullback of the ramification ideal sheaf along $`j` is the ideal sheaf of
+$`\operatorname{Fitt}_0(\Omega_{B/\Gamma(Y, V)})`
+({forward (full := TauCeti.AlgebraicGeometry.comap_ramificationIdealSheaf_eq_ofIdealTop_fittingIdeal)}`comap_ramificationIdealSheaf_eq_ofIdealTop_fittingIdeal`).
+In particular the pullback along an open immersion $`j : Z \longrightarrow X` is the unit ideal when
+$`j \gg f` is an open immersion
+({forward (full := TauCeti.AlgebraicGeometry.comap_ramificationIdealSheaf_eq_top_of_isOpenImmersion_comp)}`comap_ramificationIdealSheaf_eq_top_of_isOpenImmersion_comp`).
 This affine coordinate comparison is adapted from [QPainleve (Apache-2.0)][QPainleve].
 
 [QPainleve]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Modules/Differentials/Ramification.lean
@@ -76,7 +92,7 @@ This affine coordinate comparison is adapted from [QPainleve (Apache-2.0)][QPain
 * [The Stacks Project, Tag 0C1B](https://stacks.math.columbia.edu/tag/0C1B)
 * [The Stacks Project, Tag 0C3C](https://stacks.math.columbia.edu/tag/0C3C) (Fitting ideals of
   finite-type quasi-coherent modules)
-* R. Hartshorne, *Algebraic Geometry*, Proposition IV.2.1 and Theorem IV.2.3
+* R. Hartshorne, _Algebraic Geometry_, Proposition IV.2.1 and Theorem IV.2.3
 -/
 
 public section
@@ -93,9 +109,9 @@ universe u
 
 section CotangentCokernel
 
-/-- Over compatible affine opens `V` of `Y` and `U ≤ f⁻¹ V` of `X`, the sections of
-`cokernel (cotangentMap R f)` over `U` identify with the relative Kähler differentials
-`Ω[Γ(X, U)⁄Γ(Y, V)]`. -/
+/-- Over compatible affine opens {lean}`V` of {lean}`Y` and $`U \le f^{-1} V` of {lean}`X`, the
+sections of {lean}`cokernel (cotangentMap R f)` over {lean}`U` identify with the relative Kähler
+differentials $`\Omega_{\Gamma(X, U)/\Gamma(Y, V)}`. -/
 def cotangentCokernelSectionsEquiv (R : Type u) [CommRing R] {X Y : Scheme.{u}}
     [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     (V : Y.affineOpens) (U : X.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val) :
@@ -131,8 +147,9 @@ def cotangentCokernelSectionsEquiv (R : Type u) [CommRing R] {X Y : Scheme.{u}}
     (KaehlerDifferential.map_surjective R Γ(Y, V) Γ(X, U))).symm.trans
       (eQuot.trans (cokernelSectionsEquiv (cotangentMap R f) U))
 
-/-- `cotangentCokernelSectionsEquiv` sends the relative Kähler differential `D a` of `a ∈ Γ(X, U)`
-to the image of `(X.universalDerivation R).d a` in `Γ(cokernel (cotangentMap R f), U)`. -/
+/-- {name}`cotangentCokernelSectionsEquiv` sends the relative Kähler differential $`D(a)` of
+$`a \in \Gamma(X, U)` to the image of {lean}`(X.universalDerivation R).d a` in
+{lean}`Γ(cokernel (cotangentMap R f), U)`. -/
 @[simp]
 theorem cotangentCokernelSectionsEquiv_D (R : Type u) [CommRing R] {X Y : Scheme.{u}}
     [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
@@ -163,9 +180,9 @@ theorem cotangentCokernelSectionsEquiv_D (R : Type u) [CommRing R] {X Y : Scheme
       (congrArg ((cokernel.π (cotangentMap R f)).app U.val)
         (relativeDifferentialsSectionsEquiv_D R X U a)))
 
-/-- The inverse of `cotangentCokernelSectionsEquiv` sends the image of
-`(X.universalDerivation R).d a` in `Γ(cokernel (cotangentMap R f), U)` to the relative Kähler
-differential `D a`. -/
+/-- The inverse of {name}`cotangentCokernelSectionsEquiv` sends the image of
+{lean}`(X.universalDerivation R).d a` in {lean}`Γ(cokernel (cotangentMap R f), U)` to the relative
+Kähler differential $`D(a)`. -/
 @[simp]
 theorem cotangentCokernelSectionsEquiv_symm_π_d (R : Type u) [CommRing R] {X Y : Scheme.{u}}
     [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
@@ -178,9 +195,9 @@ theorem cotangentCokernelSectionsEquiv_symm_π_d (R : Type u) [CommRing R] {X Y 
   let : Algebra Γ(Y, V) Γ(X, U) := (f.appLE V.val U.val hUV).hom.toAlgebra
   exact (LinearEquiv.symm_apply_eq _).mpr (cotangentCokernelSectionsEquiv_D R f V U hUV a).symm
 
-/-- If `f` is locally of finite type, `cokernel (cotangentMap R f)` is of finite type: over
-compatible affine opens its sections are the relative Kähler differentials of a finite type
-algebra. In particular the ramification ideal sheaf of `f` is defined. -/
+/-- If {lean}`f` is locally of finite type, {lean}`cokernel (cotangentMap R f)` is of finite type:
+over compatible affine opens its sections are the relative Kähler differentials of a finite type
+algebra. In particular the ramification ideal sheaf of {lean}`f` is defined. -/
 instance isFiniteType_cokernel_cotangentMap (R : Type u) [CommRing R] {X Y : Scheme.{u}}
     [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
     [LocallyOfFiniteType f] : (cokernel (cotangentMap R f)).IsFiniteType := by
@@ -207,8 +224,8 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (Spec.map (CommRingCat.ofHom (algebraMap R S))))
   (w : g_X ≫ f = f' ≫ g_Y)
 
-/-- Base change of `cokernel (cotangentMap R f)` along a ring map `R → S` for a commutative
-diagram of pullbacks over `Spec S ⟶ Spec R`. -/
+/-- Base change of {lean}`cokernel (cotangentMap R f)` along a ring map $`R \to S` for a commutative
+diagram of pullbacks over $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`. -/
 def cotangentCokernelBaseChangeIso :
     (Scheme.Modules.pullback g_X).obj (cokernel (cotangentMap R f)) ≅
       cokernel (cotangentMap S f') :=
@@ -217,8 +234,8 @@ def cotangentCokernelBaseChangeIso :
       (relativeDifferentialsBaseChangeIso H_X)
       (cotangentSourceBaseChangeIso_hom_comp_cotangentMap H_X H_Y w).symm
 
-/-- `cotangentCokernelBaseChangeIso` intertwines the pulled-back cokernel projection with
-`relativeDifferentialsBaseChangeIso` followed by `cokernel.π (cotangentMap S f')`. -/
+/-- {name}`cotangentCokernelBaseChangeIso` intertwines the pulled-back cokernel projection with
+{name}`relativeDifferentialsBaseChangeIso` followed by {lean}`cokernel.π (cotangentMap S f')`. -/
 @[reassoc (attr := simp)]
 theorem π_comp_cotangentCokernelBaseChangeIso_hom :
     (Scheme.Modules.pullback g_X).map (cokernel.π (cotangentMap R f)) ≫
@@ -227,9 +244,9 @@ theorem π_comp_cotangentCokernelBaseChangeIso_hom :
   dsimp [cotangentCokernelBaseChangeIso]
   rw [PreservesCokernel.π_iso_hom_assoc, cokernel.mapIso_hom, cokernel.π_desc]
 
-/-- The inverse of `cotangentCokernelBaseChangeIso` intertwines `cokernel.π (cotangentMap S f')`
-with `(relativeDifferentialsBaseChangeIso H_X).inv` followed by the pulled-back cokernel
-projection. -/
+/-- The inverse of {name}`cotangentCokernelBaseChangeIso` intertwines
+{lean}`cokernel.π (cotangentMap S f')` with {lean}`(relativeDifferentialsBaseChangeIso H_X).inv`
+followed by the pulled-back cokernel projection. -/
 @[reassoc (attr := simp)]
 theorem π_comp_cotangentCokernelBaseChangeIso_inv :
     cokernel.π (cotangentMap S f') ≫ (cotangentCokernelBaseChangeIso H_X H_Y w).inv =
@@ -251,16 +268,16 @@ section FixedBase
 variable (R : Type u) [CommRing R] {X Y : Scheme.{u}}
   [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))] (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
 
-/-- For a morphism `f : X ⟶ Y` over `Spec R` whose relative differential sheaf
-`cokernel (cotangentMap R f)` is of finite type, the **ramification ideal sheaf**
-`ramificationIdealSheaf R f` on `X` is the zeroth Fitting ideal sheaf of
-`cokernel (cotangentMap R f)`. -/
+/-- For a morphism $`f : X \longrightarrow Y` over $`\operatorname{Spec} R` whose relative
+differential sheaf {lean}`cokernel (cotangentMap R f)` is of finite type, the *ramification ideal
+sheaf* {lean}`ramificationIdealSheaf R f` on {lean}`X` is the zeroth Fitting ideal sheaf of
+{lean}`cokernel (cotangentMap R f)`. -/
 def ramificationIdealSheaf [(cokernel (cotangentMap R f)).IsFiniteType] : X.IdealSheafData :=
   (cokernel (cotangentMap R f)).fittingIdeal
     (fun U ↦ Scheme.Modules.finite_sections_of_isAffineOpen _ U.val U.property) 0
 
 /-- The ramification ideal sheaf equals the zeroth Fitting ideal sheaf of
-`cokernel (cotangentMap R f)`. -/
+{lean}`cokernel (cotangentMap R f)`. -/
 theorem ramificationIdealSheaf_eq_fittingIdeal_cokernel
     [(cokernel (cotangentMap R f)).IsFiniteType] :
     ramificationIdealSheaf R f =
@@ -268,8 +285,9 @@ theorem ramificationIdealSheaf_eq_fittingIdeal_cokernel
         (fun U ↦ Scheme.Modules.finite_sections_of_isAffineOpen _ U.val U.property) 0 := by
   rfl
 
-/-- When `Ω_{X/R}` and `Ω_{Y/R}` are invertible sheaves, `ramificationIdealSheaf R f` equals the
-image ideal sheaf of `cotangentMap R f` twisted by `(Ω_{X/R})∨`. -/
+/-- When $`\Omega_{X/R}` and $`\Omega_{Y/R}` are invertible sheaves,
+{lean}`ramificationIdealSheaf R f` equals the image ideal sheaf of {lean}`cotangentMap R f` twisted
+by $`(\Omega_{X/R})\lor`. -/
 theorem ramificationIdealSheaf_eq_imageIdealSheaf_twistedToUnit
     [SheafOfModules.isInvertible X (X.relativeDifferentials R)]
     [SheafOfModules.isInvertible Y (Y.relativeDifferentials R)] :
@@ -284,9 +302,10 @@ theorem ramificationIdealSheaf_eq_imageIdealSheaf_twistedToUnit
       ((InvertibleSheaf.pullback f).obj ⟨Y.relativeDifferentials R, inferInstance⟩)
       ⟨X.relativeDifferentials R, inferInstance⟩ (cotangentMap R f)).symm
 
-/-- When `cokernel (cotangentMap R f)` is of finite type, over compatible affine opens `V` of `Y`
-and `U ≤ f⁻¹ V` of `X`, the ideal of `ramificationIdealSheaf R f` on `U` is the zeroth Fitting
-ideal `Fitt₀(Ω[Γ(X, U)⁄Γ(Y, V)])`. -/
+/-- When {lean}`cokernel (cotangentMap R f)` is of finite type, over compatible affine opens
+{lean}`V` of {lean}`Y` and $`U \le f^{-1} V` of {lean}`X`, the ideal of
+{lean}`ramificationIdealSheaf R f` on {lean}`U` is the zeroth Fitting ideal
+$`\operatorname{Fitt}_0(\Omega_{\Gamma(X, U)/\Gamma(Y, V)})`. -/
 theorem ramificationIdealSheaf_ideal_eq_fittingIdeal_kaehlerDifferential
     [(cokernel (cotangentMap R f)).IsFiniteType]
     (V : Y.affineOpens) (U : X.affineOpens) (hUV : U.val ≤ f ⁻¹ᵁ V.val) :
@@ -308,9 +327,9 @@ theorem ramificationIdealSheaf_ideal_eq_fittingIdeal_kaehlerDifferential
 end FixedBase
 
 open Scheme.IdealSheafData in
-/-- On a specified affine chart `Spec B` mapping into an affine open `V` of the target, the
-ramification ideal is the zeroth Fitting ideal of the relative differentials of `B` over
-`Γ(Y, V)`, transported to the global sections of `Spec B`. -/
+/-- On a specified affine chart $`\operatorname{Spec} B` mapping into an affine open {lean}`V` of
+the target, the ramification ideal is the zeroth Fitting ideal of the relative differentials of
+{lean}`B` over $`\Gamma(Y, V)`, transported to the global sections of $`\operatorname{Spec} B`. -/
 theorem comap_ramificationIdealSheaf_eq_ofIdealTop_fittingIdeal
     (R : Type u) [CommRing R] {X Y : Scheme.{u}} [X.Over (Spec (.of R))]
     [Y.Over (Spec (.of R))] (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
@@ -414,9 +433,10 @@ theorem comap_ramificationIdealSheaf_eq_top_of_isOpenImmersion_comp
   rw [comap_eq_top_iff, Scheme.Hom.comp_preimage] at h
   exact hV.fromSpec.mem_preimage.mp (h.ge (TopologicalSpace.Opens.mem_top w))
 
-/-- **Base-change invariance of the ramification ideal sheaf.** Under any ring map `R → S`, when
-`cokernel (cotangentMap R f)` is of finite type, pulling back `ramificationIdealSheaf R f` along
-`g_X : X' ⟶ X` gives `ramificationIdealSheaf S f'`. -/
+/-- *Base-change invariance of the ramification ideal sheaf.* Under any ring map $`R \to S`, when
+{lean}`cokernel (cotangentMap R f)` is of finite type, pulling back
+{lean}`ramificationIdealSheaf R f` along $`g_X : X' \longrightarrow X` gives
+$`\operatorname{ramificationIdealSheaf}(S, f')`. -/
 theorem comap_ramificationIdealSheaf {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     {X Y X' Y' : Scheme.{u}} [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
     [X'.Over (Spec (.of S))] [Y'.Over (Spec (.of S))]
@@ -464,9 +484,10 @@ variable (R : Type u) [CommRing R] {X Y : Scheme.{u}}
   [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
   (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
 
-/-- For a dominant morphism `f : X ⟶ Y` of integral schemes over `Spec R` whose target has
-nontrivial rational differentials `Ω[Y.functionField⁄R]`, if `X.functionField` is formally smooth
-over `Y.functionField` along `f.functionFieldMap`, then `cotangentMap R f ≠ 0`. -/
+/-- For a dominant morphism $`f : X \longrightarrow Y` of integral schemes over
+$`\operatorname{Spec} R` whose target has nontrivial rational differentials
+{lean}`Ω[Y.functionField⁄R]`, if {lean}`X.functionField` is formally smooth over
+{lean}`Y.functionField` along {lean}`f.functionFieldMap`, then {lean}`cotangentMap R f ≠ 0`. -/
 theorem cotangentMap_ne_zero_of_isDominant_of_formallySmooth [IsIntegral X] [IsIntegral Y]
     [IsDominant f] [Nontrivial Ω[Y.functionField⁄R]]
     (hsm : letI : Algebra Y.functionField X.functionField := f.functionFieldMap.hom.toAlgebra
@@ -505,9 +526,9 @@ theorem cotangentMap_ne_zero_of_isDominant_of_formallySmooth [IsIntegral X] [IsI
     (TauCeti.injective_kaehlerDifferential_map_of_subsingleton_h1Cotangent
       R Y.functionField X.functionField)).mp hrat)
 
-/-- For a dominant morphism `f : X ⟶ Y` of integral schemes over `Spec R` with invertible `Ω_{Y/R}`,
-if `X.functionField` is separable over `Y.functionField` along `f.functionFieldMap`, then
-`cotangentMap R f ≠ 0`. -/
+/-- For a dominant morphism $`f : X \longrightarrow Y` of integral schemes over
+$`\operatorname{Spec} R` with invertible $`\Omega_{Y/R}`, if {lean}`X.functionField` is separable
+over {lean}`Y.functionField` along {lean}`f.functionFieldMap`, then {lean}`cotangentMap R f ≠ 0`. -/
 theorem cotangentMap_ne_zero_of_isDominant_of_isSeparable [IsIntegral X] [IsIntegral Y]
     [IsDominant f] [SheafOfModules.isInvertible Y (Y.relativeDifferentials R)]
     (hsep : letI : Algebra Y.functionField X.functionField := f.functionFieldMap.hom.toAlgebra
@@ -533,8 +554,8 @@ variable (R : Type u) [CommRing R] {X Y : Scheme.{u}}
   [SheafOfModules.isInvertible X (X.relativeDifferentials R)]
   [SheafOfModules.isInvertible Y (Y.relativeDifferentials R)]
 
-/-- When `Ω_{X/R}` and `Ω_{Y/R}` are invertible and `cotangentMap R f` is a monomorphism,
-`ramificationIdealSheaf R f` is an effective Cartier divisor on `X`. -/
+/-- When $`\Omega_{X/R}` and $`\Omega_{Y/R}` are invertible and {lean}`cotangentMap R f` is a
+monomorphism, {lean}`ramificationIdealSheaf R f` is an effective Cartier divisor on {lean}`X`. -/
 theorem isEffectiveCartier_ramificationIdealSheaf [Mono (cotangentMap R f)] :
     (ramificationIdealSheaf R f).IsEffectiveCartier := by
   let L₁ := (InvertibleSheaf.pullback f).obj ⟨Y.relativeDifferentials R, inferInstance⟩
@@ -546,9 +567,9 @@ theorem isEffectiveCartier_ramificationIdealSheaf [Mono (cotangentMap R f)] :
   exact L.isEffectiveCartier_imageIdealSheaf
     (InvertibleSheaf.twistedToUnit L₁ L₂ (cotangentMap R f))
 
-/-- **The Picard-group Riemann–Hurwitz relation** for `𝒪_X(-R_f)`: when `Ω_{X/R}` and `Ω_{Y/R}` are
-invertible and `cotangentMap R f` is a monomorphism, the line-bundle class of the ramification
-ideal sheaf is `f^* [Ω_{Y/R}] · [Ω_{X/R}]⁻¹`. -/
+/-- *The Picard-group Riemann–Hurwitz relation* for $`\mathcal{O}_X(-R_f)`: when $`\Omega_{X/R}` and
+$`\Omega_{Y/R}` are invertible and {lean}`cotangentMap R f` is a monomorphism, the line-bundle class
+of the ramification ideal sheaf is $`f^* [\Omega_{Y/R}] \cdot [\Omega_{X/R}]^{-1}`. -/
 @[simp]
 theorem mk_toInvertibleSheaf_ramificationIdealSheaf [Mono (cotangentMap R f)] :
     LineBundleClass.mk (isEffectiveCartier_ramificationIdealSheaf R f).toInvertibleSheaf =
@@ -573,8 +594,9 @@ theorem mk_toInvertibleSheaf_ramificationIdealSheaf [Mono (cotangentMap R f)] :
     (by rw [LineBundleClass.mk_tensorProduct, ← LineBundleClass.inv_mk,
       ← LineBundleClass.pullback_mk])
 
-/-- **The Picard-group Riemann–Hurwitz formula**: when `Ω_{X/R}` and `Ω_{Y/R}` are invertible and
-`cotangentMap R f` is a monomorphism, `[Ω_{X/R}] = f^* [Ω_{Y/R}] · [𝒪_X(-R_f)]⁻¹`. -/
+/-- *The Picard-group Riemann–Hurwitz formula*: when $`\Omega_{X/R}` and $`\Omega_{Y/R}` are
+invertible and {lean}`cotangentMap R f` is a monomorphism,
+$`[\Omega_{X/R}] = f^* [\Omega_{Y/R}] \cdot [\mathcal{O}_X(-R_f)]^{-1}`. -/
 theorem mk_relativeDifferentials_eq_pullback_mul_inv_ramification [Mono (cotangentMap R f)] :
     LineBundleClass.mk ⟨X.relativeDifferentials R, inferInstance⟩ =
       LineBundleClass.pullback f
@@ -584,17 +606,17 @@ theorem mk_relativeDifferentials_eq_pullback_mul_inv_ramification [Mono (cotange
   rw [mk_toInvertibleSheaf_ramificationIdealSheaf R f, mul_inv_rev, inv_inv,
     mul_comm _ (LineBundleClass.pullback f _)⁻¹, mul_inv_cancel_left]
 
-/-- On an integral scheme `X` with invertible `Ω_{X/R}` and `Ω_{Y/R}`, a nonzero cotangent map
-`cotangentMap R f ≠ 0` is automatically a monomorphism. -/
+/-- On an integral scheme {lean}`X` with invertible $`\Omega_{X/R}` and $`\Omega_{Y/R}`, a nonzero
+cotangent map {lean}`cotangentMap R f ≠ 0` is automatically a monomorphism. -/
 theorem mono_cotangentMap_of_ne_zero [IsIntegral X] (hf : cotangentMap R f ≠ 0) :
     Mono (cotangentMap R f) := by
   let L₁ := (InvertibleSheaf.pullback f).obj ⟨Y.relativeDifferentials R, inferInstance⟩
   let L₂ : InvertibleSheaf X := ⟨X.relativeDifferentials R, inferInstance⟩
   exact L₁.mono_of_ne_zero L₂ hf
 
-/-- For a dominant morphism of integral schemes over `Spec R` with separable function-field
-extension and invertible relative differential sheaves `Ω_{X/R}` and `Ω_{Y/R}`,
-`ramificationIdealSheaf R f` is effective Cartier. -/
+/-- For a dominant morphism of integral schemes over $`\operatorname{Spec} R` with separable
+function-field extension and invertible relative differential sheaves $`\Omega_{X/R}` and
+$`\Omega_{Y/R}`, {lean}`ramificationIdealSheaf R f` is effective Cartier. -/
 theorem isEffectiveCartier_ramificationIdealSheaf_of_isSeparable [IsIntegral X] [IsIntegral Y]
     [IsDominant f]
     (hsep : letI : Algebra Y.functionField X.functionField := f.functionFieldMap.hom.toAlgebra

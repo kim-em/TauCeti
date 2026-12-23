@@ -11,25 +11,28 @@ public import Mathlib.FieldTheory.IsSepClosed
 import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of an étale scheme over a field are determined by geometric points
 
-Let `X` be an étale scheme over a field `K` and `Ω` a separably closed field containing `K`.
-Every point of `X` is the image of a point of `X` with values in `Ω`
-(Mathlib's `AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed`), and `X` is reduced.
-So two morphisms from `X` to a separated `K`-scheme that agree on all `Ω`-valued points agree:
-their equalizer is a closed subscheme of the reduced scheme `X` containing every point.
+Let $`X` be an étale scheme over a field $`K` and $`\Omega` a separably closed field containing
+$`K`. Every point of $`X` is the image of a point of $`X` with values in $`\Omega` (Mathlib's
+{name}`AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed`), and $`X` is reduced. So two
+morphisms from $`X` to a separated $`K`-scheme that agree on all $`\Omega`-valued points agree:
+their equalizer is a closed subscheme of the reduced scheme $`X` containing every point.
 
 This is what makes finite étale group schemes over a field, such as the torsion of an abelian
 variety prime to the characteristic, detectable on points over a separable closure. Without
-étaleness it fails: the Frobenius kernel `α_p` in characteristic `p` has a single geometric point,
-yet its inclusion into the additive group is not the zero homomorphism.
+étaleness it fails: the Frobenius kernel $`\alpha_p` in characteristic $`p` has a single geometric
+point, yet its inclusion into the additive group is not the zero homomorphism.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.hom_ext_of_etale_of_isSepClosed`: morphisms from an étale `K`-scheme
-  to a separated `K`-scheme agreeing on all `Ω`-valued points are equal.
+* {forward}`TauCeti.AlgebraicGeometry.hom_ext_of_etale_of_isSepClosed`: morphisms from an étale
+  $`K`-scheme to a separated $`K`-scheme agreeing on all $`\Omega`-valued points are equal.
 
 ## References
 
@@ -44,9 +47,10 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- **Morphisms out of an étale scheme over a field are determined by geometric points.** Two
-morphisms from an étale `K`-scheme `X` to a separated `K`-scheme `Y` are equal if they agree on
-all points of `X` with values in a separably closed field `Ω` containing `K`. -/
+/-- *Morphisms out of an étale scheme over a field are determined by geometric points.* Two
+morphisms from an étale {lean}`K`-scheme {lean}`X` to a separated {lean}`K`-scheme {lean}`Y` are
+equal if they agree on all points of {lean}`X` with values in a separably closed field {lean}`Ω`
+containing {lean}`K`. -/
 theorem hom_ext_of_etale_of_isSepClosed {K Ω : Type u} [Field K] [Field Ω] [IsSepClosed Ω]
     [Algebra K Ω] {X Y : Over (Spec (.of K))} [Etale X.hom] [IsSeparated Y.hom] {f g : X ⟶ Y}
     (h : ∀ x : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) ⟶ X, x ≫ f = x ≫ g) :

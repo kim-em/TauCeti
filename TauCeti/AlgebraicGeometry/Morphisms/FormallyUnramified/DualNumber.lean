@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 import TauCeti.RingTheory.Unramified.DualNumber
 
+set_option doc.verso true
+
 /-!
 # Formal unramifiedness detected by tangent vectors
 

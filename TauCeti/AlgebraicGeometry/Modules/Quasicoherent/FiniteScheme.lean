@@ -13,13 +13,16 @@ import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
 import TauCeti.RingTheory.Artinian.Finrank
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections on a finite scheme over a field
 
 The dimension of the global sections of a quasi-coherent module of finite type on a finite
 scheme over a field is the sum of its stalk lengths weighted by residue degrees
-(`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_isFinite`).
+({forward}`AlgebraicGeometry.Scheme.Modules.finrank_globalSections_eq_finsum_of_isFinite`).
 The proof decomposes the module of global sections over the Artinian coordinate ring into
 its localizations, identifies these with stalks, and computes their dimensions by length.
 
@@ -40,10 +43,11 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable (k : Type u) [Field k] {Z : Scheme.{u}} [Z.Over (Spec (.of k))]
 
-/-- **Global sections on a finite scheme over a field.** Let `Z` be a scheme finite over a field
-`k` and `G` a quasi-coherent sheaf of finite type on `Z`. Then
-`dim_k Γ(Z, G) = Σ_z [κ(z) : k] · ℓ_{𝒪_{Z,z}}(G_z)`, the sum over the finitely many points of `Z`.
-For the structure sheaf, this computes the rank of the structure morphism. -/
+/-- *Global sections on a finite scheme over a field.* Let {lean}`Z` be a scheme finite over a field
+{lean}`k` and {lean}`G` a quasi-coherent sheaf of finite type on {lean}`Z`. Then
+$`\dim_k \Gamma(Z, G) = \sum_z [\kappa(z) : k] \cdot \ell_{\mathcal{O}_{Z,z}}(G_z)`, the sum over
+the finitely many points of {lean}`Z`. For the structure sheaf, this computes the rank of the
+structure morphism. -/
 theorem finrank_globalSections_eq_finsum_of_isFinite [IsFinite (Z ↘ Spec (.of k))]
     (G : Z.Modules) [G.IsQuasicoherent] [G.IsFiniteType] :
     finrank k Γ(G, ⊤) = ∑ᶠ z : Z, (Z ↘ Spec (.of k)).residueDegree z *

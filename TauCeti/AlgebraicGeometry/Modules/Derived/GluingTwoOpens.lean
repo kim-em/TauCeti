@@ -8,27 +8,31 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Derived.OpenImmersion
 public import TauCeti.CategoryTheory.Triangulated.Biproduct
 import TauCeti.CategoryTheory.Preadditive.IsIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing objects of derived categories of module sheaves along two opens
 
-Let `U` and `V` be opens of a scheme `X`, `A ∈ D(𝒪_U)`, `B ∈ D(𝒪_V)`, and
-`φ : A|_{U∩V} ≅ B|_{U∩V}`. Completing the map
-`TauCeti.AlgebraicGeometry.Coherent.gluingTwoOpensMap A B φ :
-  Rj_{U*} A ⊕ Rj_{V*} B ⟶ Rj_{U∩V*} (B|_{U∩V})`,
-the restriction map followed by `Rj_{U∩V*} φ` on the first summand and minus the restriction map
-on the second, to a distinguished triangle `K ⟶ Rj_{U*} A ⊕ Rj_{V*} B ⟶ Rj_{U∩V*} (B|_{U∩V}) ⟶ K[1]`
-gives an object `K ∈ D(𝒪_X)` with isomorphisms `K|_U ≅ A` and `K|_V ≅ B` compatible with `φ`
-(`TauCeti.AlgebraicGeometry.Coherent.exists_derivedGluing_two_opens`).
+Let $`U` and $`V` be opens of a scheme $`X`, $`A \in D(\mathcal{O}_U)`, $`B \in D(\mathcal{O}_V)`,
+and $`\varphi : A|_{U\cap V} \cong B|_{U\cap V}`. Completing the map
+$`\operatorname{gluingTwoOpensMap}(A, B, \varphi) : Rj_{U*} A \oplus Rj_{V*} B \longrightarrow Rj_{U\cap V*} (B|_{U\cap V})`,
+the restriction map followed by $`Rj_{U\cap V*} \varphi` on the first summand and minus the
+restriction map on the second, to a distinguished triangle
+$`K \longrightarrow Rj_{U*} A \oplus Rj_{V*} B \longrightarrow Rj_{U\cap V*} (B|_{U\cap V}) \longrightarrow K[1]`
+gives an object $`K \in D(\mathcal{O}_X)` with isomorphisms $`K|_U \cong A` and $`K|_V \cong B`
+compatible with $`\varphi`
+({forward}`TauCeti.AlgebraicGeometry.Coherent.exists_derivedGluing_two_opens`).
 
 The map is described on the two summands by
-`TauCeti.AlgebraicGeometry.Coherent.inl_gluingTwoOpensMap` and
-`TauCeti.AlgebraicGeometry.Coherent.inr_gluingTwoOpensMap`. Restricted to `U`, its second summand
-becomes invertible, so the triangle identifies `K|_U` with `(Rj_{U*} A)|_U ≅ A`
-(`CategoryTheory.Functor.isIso_map_comp_biprod_fst`); the same holds on `V`. Compatibility with
-`φ` on `U ∩ V` follows from the vanishing of the composite of the first two morphisms of the
-triangle and the compatibility of restriction maps with the derived counits
-(`AlgebraicGeometry.Scheme.Hom.derivedRestrict_map_totalDirectImageRestrict_app`).
+{forward}`TauCeti.AlgebraicGeometry.Coherent.inl_gluingTwoOpensMap` and
+{forward}`TauCeti.AlgebraicGeometry.Coherent.inr_gluingTwoOpensMap`. Restricted to $`U`, its second
+summand becomes invertible, so the triangle identifies $`K|_U` with $`(Rj_{U*} A)|_U \cong A`
+({name}`CategoryTheory.Functor.isIso_map_comp_biprod_fst`); the same holds on $`V`. Compatibility
+with $`\varphi` on $`U \cap V` follows from the vanishing of the composite of the first two
+morphisms of the triangle and the compatibility of restriction maps with the derived counits
+({name}`AlgebraicGeometry.Scheme.Hom.derivedRestrict_map_totalDirectImageRestrict_app`).
 
 ## References
 
@@ -52,9 +56,11 @@ variable {X : Scheme.{u}} (U V : X.Opens) [HasDerivedCategory.{w₁} X.Modules]
   [HasDerivedCategory.{w₂} U.toScheme.Modules] [HasDerivedCategory.{w₃} V.toScheme.Modules]
   [HasDerivedCategory.{w₄} (U ⊓ V).toScheme.Modules]
 
-/-- The map `Rj_{U*} A ⊕ Rj_{V*} B ⟶ Rj_{U∩V*} (B|_{U∩V})` whose fibre glues `A ∈ D(𝒪_U)` and
-`B ∈ D(𝒪_V)` along an isomorphism `φ : A|_{U∩V} ≅ B|_{U∩V}`: on `Rj_{U*} A` it is the restriction
-map to `U ∩ V` followed by `Rj_{U∩V*} φ`, and on `Rj_{V*} B` it is minus the restriction map. -/
+/-- The map $`Rj_{U*} A \oplus Rj_{V*} B \longrightarrow Rj_{U\cap V*} (B|_{U\cap V})` whose fibre
+glues $`A \in D(\mathcal{O}_U)` and $`B \in D(\mathcal{O}_V)` along an isomorphism
+$`\varphi : A|_{U\cap V} \cong B|_{U\cap V}`: on $`Rj_{U*} A` it is the restriction map to
+$`U \cap V` followed by $`Rj_{U\cap V*} \varphi`, and on $`Rj_{V*} B` it is minus the restriction
+map. -/
 def gluingTwoOpensMap (A : DerivedCategory U.toScheme.Modules)
     (B : DerivedCategory V.toScheme.Modules)
     (φ : (X.homOfLE inf_le_left : (U ⊓ V : X.Opens).toScheme ⟶ U).derivedRestrict.obj A ≅
@@ -68,8 +74,8 @@ def gluingTwoOpensMap (A : DerivedCategory U.toScheme.Modules)
     (-((X.homOfLE inf_le_right).totalDirectImageRestrict V.ι (U ⊓ V).ι
         (X.homOfLE_ι inf_le_right)).app B)
 
-/-- On the summand `Rj_{U*} A`, the map `gluingTwoOpensMap` is the restriction map to `U ∩ V`
-followed by `Rj_{U∩V*} φ`. -/
+/-- On the summand $`Rj_{U*} A`, the map {name}`gluingTwoOpensMap` is the restriction map to
+$`U \cap V` followed by $`Rj_{U\cap V*} \varphi`. -/
 @[reassoc (attr := simp)]
 lemma inl_gluingTwoOpensMap (A : DerivedCategory U.toScheme.Modules)
     (B : DerivedCategory V.toScheme.Modules)
@@ -80,8 +86,8 @@ lemma inl_gluingTwoOpensMap (A : DerivedCategory U.toScheme.Modules)
         (X.homOfLE_ι inf_le_left)).app A ≫ (U ⊓ V).ι.totalDirectImage.map φ.hom :=
   biprod.inl_desc _ _
 
-/-- On the summand `Rj_{V*} B`, the map `gluingTwoOpensMap` is minus the restriction map to
-`U ∩ V`. -/
+/-- On the summand $`Rj_{V*} B`, the map {name}`gluingTwoOpensMap` is minus the restriction map to
+$`U \cap V`. -/
 @[reassoc (attr := simp)]
 lemma inr_gluingTwoOpensMap (A : DerivedCategory U.toScheme.Modules)
     (B : DerivedCategory V.toScheme.Modules)
@@ -97,8 +103,9 @@ variable {U V} {A : DerivedCategory U.toScheme.Modules} {B : DerivedCategory V.t
     (X.homOfLE inf_le_right : (U ⊓ V : X.Opens).toScheme ⟶ V).derivedRestrict.obj B}
   {K : DerivedCategory X.Modules} {k : K ⟶ U.ι.totalDirectImage.obj A ⊞ V.ι.totalDirectImage.obj B}
 
-/-- If `k ≫ gluingTwoOpensMap = 0`, the morphisms `K|_U ⟶ A` and `K|_V ⟶ B` induced by `k` and the
-derived counits are compatible with `φ` on `U ∩ V`. -/
+/-- If {lean}`k ≫ gluingTwoOpensMap U V A B φ = 0`, the morphisms $`K|_U \longrightarrow A` and
+$`K|_V \longrightarrow B` induced by {lean}`k` and the derived counits are compatible with {lean}`φ`
+on $`U \cap V`. -/
 private lemma derivedRestrict_map_comp_hom_eq (hk : k ≫ gluingTwoOpensMap U V A B φ = 0) :
     (X.homOfLE inf_le_left : (U ⊓ V : X.Opens).toScheme ⟶ U).derivedRestrict.map
         (U.ι.derivedRestrict.map (k ≫ biprod.fst) ≫
@@ -141,15 +148,17 @@ private lemma derivedRestrict_map_comp_hom_eq (hk : k ≫ gluingTwoOpensMap U V 
   rw [h₀]
 
 variable (U V) in
-/-- **Gluing of objects of `D(𝒪_X)` along two opens** ([Stacks, Lemma 20.45.1]): for opens `U` and
-`V` of a scheme `X`, objects `A ∈ D(𝒪_U)` and `B ∈ D(𝒪_V)` and an isomorphism
-`φ : A|_{U∩V} ≅ B|_{U∩V}`, there are `K ∈ D(𝒪_X)` and isomorphisms `α : K|_U ≅ A` and
-`β : K|_V ≅ B` that are compatible with `φ` on `U ∩ V`, together with a distinguished triangle
-`K ⟶ Rj_{U*} A ⊕ Rj_{V*} B ⟶ Rj_{U∩V*} (B|_{U∩V}) ⟶ K[1]` whose second morphism is
-`TauCeti.AlgebraicGeometry.Coherent.gluingTwoOpensMap`. The isomorphisms `α` and `β` are induced
-by the first morphism of the triangle and the derived counits
-`Scheme.Hom.totalDirectImageCompDerivedRestrictIso`. When `U ⊔ V = ⊤`, `K` glues `A` and `B`;
-in general its restriction to `U ⊔ V` does. -/
+/-- *Gluing of objects of $`D(\mathcal{O}_X)` along two opens* (\[Stacks, Lemma 20.45.1\]): for
+opens {lean}`U` and {lean}`V` of a scheme {lean}`X`, objects $`A \in D(\mathcal{O}_U)` and
+$`B \in D(\mathcal{O}_V)` and an isomorphism $`\varphi : A|_{U\cap V} \cong B|_{U\cap V}`, there are
+$`K \in D(\mathcal{O}_X)` and isomorphisms $`\alpha : K|_U \cong A` and $`\beta : K|_V \cong B` that
+are compatible with {lean}`φ` on $`U \cap V`, together with a distinguished triangle
+$`K \longrightarrow Rj_{U*} A \oplus Rj_{V*} B \longrightarrow Rj_{U\cap V*} (B|_{U\cap V}) \longrightarrow K[1]`
+whose second morphism is {name}`TauCeti.AlgebraicGeometry.Coherent.gluingTwoOpensMap`. The
+isomorphisms $`\alpha` and $`\beta` are induced by the first morphism of the triangle and the
+derived counits {name}`Scheme.Hom.totalDirectImageCompDerivedRestrictIso`. When
+$`U \sqcup V = \top`, $`K` glues {lean}`A` and {lean}`B`; in general its restriction to
+$`U \sqcup V` does. -/
 theorem exists_derivedGluing_two_opens (A : DerivedCategory U.toScheme.Modules)
     (B : DerivedCategory V.toScheme.Modules)
     (φ : (X.homOfLE inf_le_left : (U ⊓ V : X.Opens).toScheme ⟶ U).derivedRestrict.obj A ≅

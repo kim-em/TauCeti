@@ -12,15 +12,19 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
 public import TauCeti.AlgebraicGeometry.Restrict
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The iso locus and centre of a morphism of schemes
 
-For a morphism of schemes `f : X ⟶ Y`, being an isomorphism over an open of `Y` is local on `Y`,
-so there is a largest open `f.isoLocus` of `Y` over which `f` is an isomorphism: the union of all
-opens `U` with `f ∣_ U` an isomorphism. Its closed complement `f.centre` is the set of points of
-`Y` over which `f` fails to be an isomorphism: a point lies in it exactly when `f` is an
-isomorphism over none of its open neighbourhoods.
+For a morphism of schemes $`f : X \longrightarrow Y`, being an isomorphism over an open of $`Y` is
+local on $`Y`, so there is a largest open $`\operatorname{isoLocus}(f)` of $`Y` over which $`f` is
+an isomorphism: the union of all opens $`U` with {forward_lean}`f ∣_ U` an isomorphism. Its closed
+complement {forward}`AlgebraicGeometry.Scheme.Hom.centre` of $`f` is the set of points of $`Y` over
+which $`f` fails to be an isomorphism: a point lies in it exactly when $`f` is an isomorphism over
+none of its open neighbourhoods.
 
 Over its iso locus a morphism induces isomorphisms of stalks, so it is quasi-finite at every point
 lying over it. Conversely, a separated morphism with reduced source is an isomorphism over every
@@ -30,54 +34,62 @@ open neighbourhood of that point.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.isoLocus f`: the largest open of `Y` over which `f` is an
-  isomorphism.
-* `AlgebraicGeometry.Scheme.Hom.centre f`: its complement, a closed subset of `Y`.
+* {forward_lean}`AlgebraicGeometry.Scheme.Hom.isoLocus f`: the largest open of $`Y` over which $`f`
+  is an isomorphism.
+* {forward_lean}`AlgebraicGeometry.Scheme.Hom.centre f`: its complement, a closed subset of $`Y`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_iSup`: an isomorphism over each of a
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_iSup`: an isomorphism over each of a
   family of opens is an isomorphism over their union.
-* `AlgebraicGeometry.Scheme.Hom.le_isoLocus_iff`: an open lies in the iso locus exactly when `f`
-  is an isomorphism over it.
-* `AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_isoLocus`: `f` is an isomorphism over its
-  iso locus, that is, over the complement of its centre.
-* `AlgebraicGeometry.Scheme.Hom.preimage_isoLocus_le_of_isPullback`: the inverse image of the
-  iso locus lies in the iso locus after base change.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_of_isIso_of_range_subset_isoLocus`: a commutative
-  square with an isomorphism on one side and the opposite side in the iso locus is cartesian.
-* `AlgebraicGeometry.Scheme.Hom.mem_isoLocus_iff`, `AlgebraicGeometry.Scheme.Hom.mem_centre_iff`:
-  the pointwise descriptions of the two loci.
-* `AlgebraicGeometry.Scheme.Hom.injOn_preimage_isoLocus`: `f` is injective on the preimage of
-  its iso locus.
-* `AlgebraicGeometry.Scheme.Hom.isClosed_centre`: the centre is closed.
-* `AlgebraicGeometry.Scheme.Hom.centre_eq_empty_iff`: the centre is empty exactly when `f` is an
-  isomorphism.
-* `AlgebraicGeometry.Scheme.Hom.centre_comp`: the centre of a composite `f ≫ g` is the centre of
-  `g` together with the image of the centre of `f`, for `f` surjective onto a reduced scheme and
-  `g` separated and universally closed.
-* `AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_mem_isoLocus` and
-  `AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_mem_isoLocus`: over the iso locus, `f` induces
-  isomorphisms of stalks and is quasi-finite.
-* `AlgebraicGeometry.Scheme.Hom.coheight_apply_of_mem_isoLocus`: over the iso locus, `f`
+* {forward}`AlgebraicGeometry.Scheme.Hom.le_isoLocus_iff`: an open lies in the iso locus exactly
+  when $`f` is an isomorphism over it.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_isoLocus`: $`f` is an isomorphism
+  over its iso locus, that is, over the complement of its centre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.preimage_isoLocus_le_of_isPullback`: the inverse image of
+  the iso locus lies in the iso locus after base change.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_of_isIso_of_range_subset_isoLocus`: a
+  commutative square with an isomorphism on one side and the opposite side in the iso locus is
+  cartesian.
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_isoLocus_iff`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.mem_centre_iff`: the pointwise descriptions of the two
+  loci.
+* {forward}`AlgebraicGeometry.Scheme.Hom.injOn_preimage_isoLocus`: $`f` is injective on the preimage
+  of its iso locus.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isClosed_centre`: the centre is closed.
+* {forward}`AlgebraicGeometry.Scheme.Hom.centre_eq_empty_iff`: the centre is empty exactly when $`f`
+  is an isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.centre_comp`: the centre of a composite $`f \gg g` is the
+  centre of $`g` together with the image of the centre of $`f`, for $`f` surjective onto a reduced
+  scheme and $`g` separated and universally closed.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_mem_isoLocus` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_mem_isoLocus`: over the iso locus, $`f`
+  induces isomorphisms of stalks and is quasi-finite.
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_apply_of_mem_isoLocus`: over the iso locus, $`f`
   preserves the coheight of points.
-* `AlgebraicGeometry.Scheme.Hom.isDominant_of_mem_isoLocus`: a morphism to an irreducible scheme
-  with nonempty iso locus is dominant.
-* `AlgebraicGeometry.Scheme.Hom.le_isoLocus_of_isDominant_of_comp_eq_ι`: a separated morphism with
-  reduced source is an isomorphism over an open over which it has a section with dense range.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isDominant_of_mem_isoLocus`: a morphism to an irreducible
+  scheme with nonempty iso locus is dominant.
+* {forward}`AlgebraicGeometry.Scheme.Hom.le_isoLocus_of_isDominant_of_comp_eq_ι`: a separated
+  morphism with reduced source is an isomorphism over an open over which it has a section with dense
+  range.
 
 ## References
 
 * [Stacks Project, Definition 29.52.11](https://stacks.math.columbia.edu/tag/0AAZ).
-* `AlgebraicGeometry.Scheme.Hom.injOn_preimage_isoLocus` adapts
-  `QPainleve/AlgebraicGeometry/Morphisms/IsoLocus.lean` of
-  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
-  The base-change comparison and the cartesian-square criterion adapt
-  `QPainleve/AlgebraicGeometry/Morphisms/Pullback/IsoLocus.lean` from the same project.
-  The stalk and section criteria adapt `QPainleve/AlgebraicGeometry/Morphisms/IsoLocus.lean`.
-* `AlgebraicGeometry.Scheme.Hom.centre_comp` adapts `centre_comp` of
-  [`QPainleve/AlgebraicGeometry/Morphisms/IsoLocus.lean`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Morphisms/IsoLocus.lean)
+* {forward}`AlgebraicGeometry.Scheme.Hom.injOn_preimage_isoLocus` adapts
+  [QPainleve/AlgebraicGeometry/Morphisms/IsoLocus.lean][IsoLocus] of
+  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0). The base-change comparison
+  and the cartesian-square criterion adapt
+  [QPainleve/AlgebraicGeometry/Morphisms/Pullback/IsoLocus.lean][IsoLocus-2] from the same project.
+  The stalk and section criteria adapt
+  [QPainleve/AlgebraicGeometry/Morphisms/IsoLocus.lean][IsoLocus].
+* {forward}`AlgebraicGeometry.Scheme.Hom.centre_comp` adapts
+  {forward (full := AlgebraicGeometry.Scheme.Hom.centre_comp)}`centre_comp` of
+  [QPainleve/AlgebraicGeometry/Morphisms/IsoLocus.lean][IsoLocus]
   (Apache-2.0).
+
+[IsoLocus]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Morphisms/IsoLocus.lean
+[IsoLocus-2]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Morphisms/Pullback/IsoLocus.lean
 -/
 
 public section
@@ -96,20 +108,21 @@ theorem isIso_morphismRestrict_iSup (f : X ⟶ Y) {ι : Type*} (U : ι → Y.Ope
     (H : ∀ i, IsIso (f ∣_ U i)) : IsIso (f ∣_ iSup U) :=
   IsZariskiLocalAtTarget.restrict_iSup (MorphismProperty.isomorphisms Scheme) H
 
-/-- The *iso locus* of `f : X ⟶ Y`: the largest open of `Y` over which `f` is an isomorphism. -/
+/-- The _iso locus_ of $`f : X \longrightarrow Y`: the largest open of {lean}`Y` over which
+{lean}`f` is an isomorphism. -/
 def isoLocus (f : X ⟶ Y) : Y.Opens :=
   ⨆ U : {U : Y.Opens // IsIso (f ∣_ U)}, U.val
 
-/-- The iso locus is the union of the opens over which `f` is an isomorphism. -/
+/-- The iso locus is the union of the opens over which {lean}`f` is an isomorphism. -/
 theorem isoLocus_def (f : X ⟶ Y) :
     f.isoLocus = ⨆ U : {U : Y.Opens // IsIso (f ∣_ U)}, U.val := by
   rw [isoLocus]
 
-/-- `f` is an isomorphism over its iso locus. -/
+/-- {lean}`f` is an isomorphism over its iso locus. -/
 instance isIso_morphismRestrict_isoLocus (f : X ⟶ Y) : IsIso (f ∣_ f.isoLocus) :=
   isIso_morphismRestrict_iSup f _ fun U ↦ U.property
 
-/-- An open lies in the iso locus of `f` exactly when `f` is an isomorphism over it. -/
+/-- An open lies in the iso locus of {lean}`f` exactly when {lean}`f` is an isomorphism over it. -/
 theorem le_isoLocus_iff (f : X ⟶ Y) {U : Y.Opens} : U ≤ f.isoLocus ↔ IsIso (f ∣_ U) :=
   ⟨fun h ↦ IsZariskiLocalAtTarget.restrict_of_le (MorphismProperty.isomorphisms Scheme)
       (inferInstanceAs (IsIso (f ∣_ f.isoLocus))) h,
@@ -129,9 +142,9 @@ theorem preimage_isoLocus_le_of_isPullback (f : X ⟶ Y) {P Z : Scheme.{u}}
     hr.isIso_fst_of_isIso (by simpa only [resLE_eq_morphismRestrict] using
       isIso_morphismRestrict_isoLocus f)
 
-/-- A commutative square `i ≫ f = e ≫ j` whose left map `e` is an isomorphism and whose bottom map
-`j` lands in the iso locus of `f` is cartesian: over its iso locus `f` changes nothing, so `A` is
-the fibre product `X ×_Y B`. -/
+/-- A commutative square $`i \gg f = e \gg j` whose left map {lean}`e` is an isomorphism and whose
+bottom map {lean}`j` lands in the iso locus of {lean}`f` is cartesian: over its iso locus {lean}`f`
+changes nothing, so {lean}`A` is the fibre product $`X \times_Y B`. -/
 theorem isPullback_of_isIso_of_range_subset_isoLocus (f : X ⟶ Y) {A B : Scheme.{u}}
     {i : A ⟶ X} {e : A ⟶ B} {j : B ⟶ Y} [IsIso e] (h : i ≫ f = e ≫ j)
     (hj : Set.range j ⊆ f.isoLocus) : IsPullback i e f j := by
@@ -153,14 +166,14 @@ theorem isPullback_of_isIso_of_range_subset_isoLocus (f : X ⟶ Y) {A B : Scheme
   have hpb : IsPullback i' e (f ∣_ U) j' := .of_vert_isIso ⟨hcomm⟩
   simpa only [hi', hj'] using hpb.paste_horiz (isPullback_morphismRestrict f U).flip
 
-/-- A point lies in the iso locus of `f` exactly when `f` is an isomorphism over one of its open
-neighbourhoods. -/
+/-- A point lies in the iso locus of {lean}`f` exactly when {lean}`f` is an isomorphism over one of
+its open neighbourhoods. -/
 theorem mem_isoLocus_iff (f : X ⟶ Y) {y : Y} :
     y ∈ f.isoLocus ↔ ∃ U : Y.Opens, y ∈ U ∧ IsIso (f ∣_ U) :=
   ⟨fun hy ↦ ⟨f.isoLocus, hy, inferInstance⟩,
     fun ⟨_, hy, hU⟩ ↦ (f.le_isoLocus_iff.mpr hU) hy⟩
 
-/-- The iso locus of `f` is the whole target exactly when `f` is an isomorphism. -/
+/-- The iso locus of {lean}`f` is the whole target exactly when {lean}`f` is an isomorphism. -/
 @[simp]
 theorem isoLocus_eq_top_iff (f : X ⟶ Y) : f.isoLocus = ⊤ ↔ IsIso f := by
   rw [eq_top_iff, le_isoLocus_iff]
@@ -168,17 +181,17 @@ theorem isoLocus_eq_top_iff (f : X ⟶ Y) : f.isoLocus = ⊤ ↔ IsIso f := by
     (f := f) (fun _ : Unit ↦ ⊤) (by simp)
   exact ⟨fun hf ↦ h.mpr fun _ ↦ hf, fun hf ↦ h.mp hf ()⟩
 
-/-- The *centre* of `f : X ⟶ Y`: the closed set of points of `Y` over which `f` is not an
-isomorphism, the complement of `f.isoLocus`. -/
+/-- The _centre_ of $`f : X \longrightarrow Y`: the closed set of points of {lean}`Y` over which
+{lean}`f` is not an isomorphism, the complement of {lean}`f.isoLocus`. -/
 def centre (f : X ⟶ Y) : Set Y :=
   (f.isoLocus : Set Y)ᶜ
 
-/-- The centre of `f` is the complement of its iso locus. -/
+/-- The centre of {lean}`f` is the complement of its iso locus. -/
 theorem centre_def (f : X ⟶ Y) : f.centre = (f.isoLocus : Set Y)ᶜ := by
   rw [centre]
 
-/-- A point lies in the centre of `f` exactly when `f` is an isomorphism over none of its open
-neighbourhoods. -/
+/-- A point lies in the centre of {lean}`f` exactly when {lean}`f` is an isomorphism over none of
+its open neighbourhoods. -/
 theorem mem_centre_iff (f : X ⟶ Y) {y : Y} :
     y ∈ f.centre ↔ ∀ U : Y.Opens, y ∈ U → ¬IsIso (f ∣_ U) := by
   rw [centre_def, Set.mem_compl_iff, SetLike.mem_coe, mem_isoLocus_iff]
@@ -193,7 +206,7 @@ theorem isClosed_centre (f : X ⟶ Y) : IsClosed f.centre :=
 theorem isClosed_singleton_of_centre_eq_singleton (f : X ⟶ Y) {y : Y} (h : f.centre = {y}) :
     IsClosed ({y} : Set Y) := h ▸ f.isClosed_centre
 
-/-- `f` is an isomorphism over the complement of its centre. -/
+/-- {lean}`f` is an isomorphism over the complement of its centre. -/
 @[simp]
 theorem compl_centre (f : X ⟶ Y) : f.centreᶜ = f.isoLocus :=
   compl_compl _
@@ -208,14 +221,14 @@ theorem mem_isoLocus_of_centre_eq_singleton (f : X ⟶ Y) {q y : Y}
     (hc : f.centre = {q}) (hy : y ≠ q) : y ∈ f.isoLocus :=
   f.mem_isoLocus_iff_notMem_centre.mpr (by rw [hc]; exact hy)
 
-/-- An open avoids the centre of `f` exactly when `f` is an isomorphism over it. -/
+/-- An open avoids the centre of {lean}`f` exactly when {lean}`f` is an isomorphism over it. -/
 theorem disjoint_centre_iff (f : X ⟶ Y) {U : Y.Opens} :
     Disjoint (U : Set Y) f.centre ↔ IsIso (f ∣_ U) := by
   rw [centre_def, Set.disjoint_compl_right_iff_subset, ← le_isoLocus_iff]
   rfl
 
-/-- A set of points of `X` is carried into the iso locus of `f` exactly when it avoids the preimage
-of the centre of `f`. -/
+/-- A set of points of {lean}`X` is carried into the iso locus of {lean}`f` exactly when it avoids
+the preimage of the centre of {lean}`f`. -/
 theorem image_subset_isoLocus_iff (f : X ⟶ Y) {s : Set X} :
     f '' s ⊆ f.isoLocus ↔ Disjoint s (f ⁻¹' f.centre) := by
   rw [← compl_centre, Set.image_subset_iff, Set.preimage_compl, Set.subset_compl_iff_disjoint_right]
@@ -234,16 +247,16 @@ theorem subsingleton_preimage_singleton_of_mem_isoLocus (f : X ⟶ Y) {y : Y}
   have h' : f b ∈ f.isoLocus := hb.symm ▸ hy
   exact f.injOn_preimage_isoLocus h h' (ha.trans hb.symm)
 
-/-- The centre of `f` is empty exactly when `f` is an isomorphism. -/
+/-- The centre of {lean}`f` is empty exactly when {lean}`f` is an isomorphism. -/
 @[simp]
 theorem centre_eq_empty_iff (f : X ⟶ Y) : f.centre = ∅ ↔ IsIso f := by
   rw [← isoLocus_eq_top_iff, centre_def, Set.compl_empty_iff, ← TopologicalSpace.Opens.coe_top,
     SetLike.coe_set_eq]
 
-/-- **The centre of a composite.** For a surjective `f : X ⟶ Y` onto a reduced scheme and a
-separated, universally closed `g : Y ⟶ Z`, for instance a composite of two proper birational
-contractions, the composite `f ≫ g` fails to be an isomorphism exactly over the centre of `g` and
-over the image of the centre of `f`. -/
+/-- *The centre of a composite.* For a surjective $`f : X \longrightarrow Y` onto a reduced scheme
+and a separated, universally closed $`g : Y \longrightarrow Z`, for instance a composite of two
+proper birational contractions, the composite $`f \gg g` fails to be an isomorphism exactly over the
+centre of {lean}`g` and over the image of the centre of {lean}`f`. -/
 theorem centre_comp {Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [Surjective f] [IsReduced Y]
     [IsSeparated g] [UniversallyClosed g] : (f ≫ g).centre = g.centre ∪ g '' f.centre := by
   apply compl_injective
@@ -276,7 +289,7 @@ theorem centre_comp {Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [Surjective f] 
     rw [morphismRestrict_comp]
     exact IsIso.comp_isIso' (f.le_isoLocus_iff.mp hV) (g.le_isoLocus_iff.mp inf_le_left)
 
-/-- The stalk maps of `f` at the points lying over its iso locus are isomorphisms. -/
+/-- The stalk maps of {lean}`f` at the points lying over its iso locus are isomorphisms. -/
 theorem isIso_stalkMap_of_mem_isoLocus (f : X ⟶ Y) {x : X} (hx : f x ∈ f.isoLocus) :
     IsIso (f.stalkMap x) :=
   ((MorphismProperty.isomorphisms CommRingCat).arrow_mk_iso_iff
@@ -307,9 +320,9 @@ theorem quasiFiniteAt_of_mem_isoLocus (f : X ⟶ Y) {x : X} (hx : f x ∈ f.isoL
   RingHom.QuasiFinite.of_finite <| RingHom.Finite.of_surjective _
     (ConcreteCategory.bijective_of_isIso (f.stalkMap x)).2
 
-/-- **A dense section over an open lies in the iso locus.** If a separated morphism `f` with
-reduced source has, over an open `U` of its target, a section `s` with dense range, then `f` is an
-isomorphism over `U`. -/
+/-- *A dense section over an open lies in the iso locus.* If a separated morphism {lean}`f` with
+reduced source has, over an open {lean}`U` of its target, a section {lean}`s` with dense range, then
+{lean}`f` is an isomorphism over {lean}`U`. -/
 theorem le_isoLocus_of_isDominant_of_comp_eq_ι (f : X ⟶ Y) [IsReduced X] [IsSeparated f]
     {U : Y.Opens} (s : U.toScheme ⟶ X) [IsDominant s] (hs : s ≫ f = U.ι) :
     U ≤ f.isoLocus := by

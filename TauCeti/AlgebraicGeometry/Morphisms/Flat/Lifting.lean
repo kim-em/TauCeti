@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
+set_option doc.verso true
+
 /-!
 # Fppf lifting of affine-valued points
 
@@ -23,7 +25,7 @@ points, for example when realizing a homogeneous quotient as a projective orbit.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §5, quotient sheaves.
+* J. S. Milne, _Algebraic Groups_ (2017), §5, quotient sheaves.
 -/
 
 public section

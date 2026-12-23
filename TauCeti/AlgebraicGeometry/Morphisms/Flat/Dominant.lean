@@ -15,15 +15,19 @@ import TauCeti.AlgebraicGeometry.Scheme.DiscreteValuationStalk
 import TauCeti.RingTheory.Flat.NonZeroDivisors
 import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant morphisms to curves are flat
 
-A dominant morphism `f : X ⟶ Y` from an integral scheme to a scheme whose local rings are
-valuation rings is flat. At a point `x` of `X`, the stalk map `𝒪_{Y,f x} → 𝒪_{X,x}` is
-injective, because a section of `𝒪_Y` killed by `f` vanishes on the dense image of `f`; so the
-domain `𝒪_{X,x}` is a torsion-free module over the valuation ring `𝒪_{Y,f x}`, and torsion-free
-modules over a valuation ring are flat.
+A dominant morphism $`f : X \longrightarrow Y` from an integral scheme to a scheme whose local rings
+are valuation rings is flat. At a point $`x` of $`X`, the stalk map
+$`\mathcal{O}_{Y,f x} \to \mathcal{O}_{X,x}` is injective, because a section of $`\mathcal{O}_Y`
+killed by $`f` vanishes on the dense image of $`f`; so the domain $`\mathcal{O}_{X,x}` is a
+torsion-free module over the valuation ring $`\mathcal{O}_{Y,f x}`, and torsion-free modules over a
+valuation ring are flat.
 
 The local rings of a scheme smooth over a field are regular, and when its dimension is at most one
 they are fields or discrete valuation rings. Hence every dominant morphism from an integral scheme
@@ -31,26 +35,28 @@ to a curve smooth over a field is flat. Since a nonconstant morphism between pro
 over a field is dominant, this applies to nonconstant morphisms of smooth projective curves over a
 field, such as the projective model of an elliptic curve. A morphism that is smooth of relative
 dimension one supplies the smoothness and dimension hypotheses through
-`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.relativeDimensionLE`.
+{forward}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.relativeDimensionLE`.
 
-The hypotheses on `f` and on `Y` are needed. The inclusion of a closed point into a curve is not
-dominant and not flat. The closed point `Spec k ⟶ Spec k[ε]/(ε²)` is dominant and not flat; there
-the target is not reduced, although its only local ring is a principal ideal ring.
+The hypotheses on $`f` and on $`Y` are needed. The inclusion of a closed point into a curve is not
+dominant and not flat. The closed point
+$`\operatorname{Spec} k \longrightarrow \operatorname{Spec} k[\varepsilon]/(\varepsilon^2)` is
+dominant and not flat; there the target is not reduced, although its only local ring is a principal
+ideal ring.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.stalkMap_injective_of_isDominant`: the stalk maps of a dominant
-  morphism from an integral scheme to a scheme with reduced local rings are injective.
-* `AlgebraicGeometry.Scheme.Hom.flat_of_isDominant_of_valuationRing`: a dominant morphism from an
-  integral scheme to a scheme whose local rings are valuation rings is flat.
-* `AlgebraicGeometry.Scheme.Hom.flat_of_isDominant_of_smooth`: a dominant morphism from an integral
-  scheme to a scheme smooth over a field, of dimension at most one, is flat.
-* `AlgebraicGeometry.Scheme.Hom.flat_of_isDominant_of_isNormalScheme`: a dominant morphism from
-  an integral scheme to a locally Noetherian normal scheme of dimension at most one is flat.
+* {forward}`AlgebraicGeometry.Scheme.Hom.stalkMap_injective_of_isDominant`: the stalk maps of a
+  dominant morphism from an integral scheme to a scheme with reduced local rings are injective.
+* {forward}`AlgebraicGeometry.Scheme.Hom.flat_of_isDominant_of_valuationRing`: a dominant morphism
+  from an integral scheme to a scheme whose local rings are valuation rings is flat.
+* {forward}`AlgebraicGeometry.Scheme.Hom.flat_of_isDominant_of_smooth`: a dominant morphism from an
+  integral scheme to a scheme smooth over a field, of dimension at most one, is flat.
+* {forward}`AlgebraicGeometry.Scheme.Hom.flat_of_isDominant_of_isNormalScheme`: a dominant morphism
+  from an integral scheme to a locally Noetherian normal scheme of dimension at most one is flat.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.9.7, for flatness over a regular integral
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.9.7, for flatness over a regular integral
   scheme of dimension one.
 -/
 
@@ -98,18 +104,18 @@ theorem flat_stalkMap_of_isDominant (f : X ⟶ Y) [IsIntegral X] [IsDominant f]
   exact mem_nonZeroDivisors_of_ne_zero
     ((map_ne_zero_iff _ (f.stalkMap_injective_of_isDominant x)).mpr hr)
 
-/-- **A dominant morphism to a scheme with valuation rings as local rings is flat.** If `X` is
-integral and every local ring of `Y` is a valuation ring, as for a Dedekind scheme, then a
-dominant morphism `X ⟶ Y` is flat. -/
+/-- *A dominant morphism to a scheme with valuation rings as local rings is flat.* If {lean}`X` is
+integral and every local ring of {lean}`Y` is a valuation ring, as for a Dedekind scheme, then a
+dominant morphism $`X \longrightarrow Y` is flat. -/
 theorem flat_of_isDominant_of_valuationRing (f : X ⟶ Y) [IsIntegral X] [IsDominant f]
     [∀ y : Y, IsDomain (Y.presheaf.stalk y)] [∀ y : Y, ValuationRing (Y.presheaf.stalk y)] :
     Flat f :=
   .of_stalkMap f fun x ↦ f.flat_stalkMap_of_isDominant x
 
-/-- **A dominant morphism to a smooth curve over a field is flat.** If `Y` is smooth over a field
-`K` with all fibres of dimension at most one, then every dominant morphism from an integral scheme
-to `Y` is flat. The local rings of `Y` are regular of dimension at most one, hence valuation
-rings. -/
+/-- *A dominant morphism to a smooth curve over a field is flat.* If {lean}`Y` is smooth over a
+field {lean}`K` with all fibres of dimension at most one, then every dominant morphism from an
+integral scheme to {lean}`Y` is flat. The local rings of {lean}`Y` are regular of dimension at most
+one, hence valuation rings. -/
 theorem flat_of_isDominant_of_smooth {K : Type u} [Field K] (f : X ⟶ Y)
     (g : Y ⟶ Spec (.of K)) [Smooth g] [RelativeDimensionLE 1 g] [IsIntegral X] [IsDominant f] :
     Flat f := by
@@ -122,10 +128,10 @@ theorem flat_of_isDominant_of_smooth {K : Type u} [Field K] (f : X ⟶ Y)
       exact (coheight_le_topologicalKrullDim y).trans hdim
   exact f.flat_of_isDominant_of_valuationRing
 
-/-- **A dominant morphism to a Dedekind scheme is flat.** If `X` is integral and `Y` is locally
-Noetherian, normal, and of Krull dimension at most one, then every dominant morphism `X ⟶ Y` is
-flat: dominance and normality make `Y` integral, so every local ring of `Y` is a field or a
-discrete valuation ring. -/
+/-- *A dominant morphism to a Dedekind scheme is flat.* If {lean}`X` is integral and {lean}`Y` is
+locally Noetherian, normal, and of Krull dimension at most one, then every dominant morphism
+$`X \longrightarrow Y` is flat: dominance and normality make {lean}`Y` integral, so every local ring
+of {lean}`Y` is a field or a discrete valuation ring. -/
 theorem flat_of_isDominant_of_isNormalScheme [IsIntegral X] [IsLocallyNoetherian Y]
     [TauCeti.AlgebraicGeometry.IsNormalScheme Y] (hY : topologicalKrullDim Y ≤ 1)
     (f : X ⟶ Y) [IsDominant f] : Flat f := by

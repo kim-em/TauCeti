@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Restriction
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 
+set_option doc.verso true
+
 /-!
 # Kernels of quasicoherent sheaves
 
@@ -19,14 +21,15 @@ quasicoherent sheaves is quasicoherent. No finiteness, separation, or Noetherian
 needed. Consequently the full subcategory of quasicoherent sheaves has kernels, and its
 inclusion creates them. This allows kernel presentations of sheaf internal Hom to be used
 inside quasicoherent sheaves. Restriction to an open subscheme preserves the resulting kernels;
-its comparison is Mathlib's `CategoryTheory.Limits.PreservesKernel.iso`.
+its comparison is Mathlib's {name}`CategoryTheory.Limits.PreservesKernel.iso`.
 
-The affine calculation uses the exactness of `AlgebraicGeometry.tilde.functor` and Mathlib's
-`tilde.adjunction`. Restriction to affine opens then gives the result on arbitrary schemes.
+The affine calculation uses the exactness of {name}`AlgebraicGeometry.tilde.functor` and Mathlib's
+{name (full := AlgebraicGeometry.tilde.adjunction)}`tilde.adjunction`. Restriction to affine opens
+then gives the result on arbitrary schemes.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.7.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.7.
 -/
 
 public section
@@ -66,7 +69,7 @@ instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_kernel
     (PreservesKernel.iso F f).symm (isQuasicoherent_kernel_affine (F.map f))
 
 /-- Kernels of quasicoherent modules on the slice site of an open subscheme are
-quasicoherent. This is the open-subscheme kernel criterion transported by `overEquiv`. -/
+quasicoherent. This is the open-subscheme kernel criterion transported by {name}`overEquiv`. -/
 instance isQuasicoherent_kernel_over {X : Scheme.{u}} (U : X.Opens)
     {M N : SheafOfModules.{u} (X.ringCatSheaf.over U)} (f : M ⟶ N)
     [M.IsQuasicoherent] [N.IsQuasicoherent] : (kernel f).IsQuasicoherent := by
@@ -80,7 +83,7 @@ instance isQuasicoherent_kernel_over {X : Scheme.{u}} (U : X.Opens)
     (e.unitIso.app (kernel f)).symm h
 
 /-- Quasicoherence is closed under ambient kernels. The generic full-subcategory construction
-therefore supplies kernels in `QuasicoherentSheaf X`. -/
+therefore supplies kernels in {lean}`QuasicoherentSheaf X`. -/
 instance _root_.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_isClosedUnderKernels
     (X : Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderKernels where

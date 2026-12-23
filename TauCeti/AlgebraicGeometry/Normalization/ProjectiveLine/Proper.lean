@@ -13,74 +13,90 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.Algebra.Ring.Hom
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.IsPushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized projective line is a proper, flat, normal model
 
-Let `R` be a commutative ring, `B` a commutative `R`-algebra, `u` a unit of `B`, and
-`X = projectiveLineNormalization R u` the normalization of `ℙ¹_R` in `B` along `t ↦ u`, glued from
-`Spec A₀` and `Spec A∞` along `Spec A₀∞`, where `A₀`, `A∞` and `A₀∞` are the integral closures in
-`B` of `R[u]`, `R[u⁻¹]` and `R[u, u⁻¹]`. This file proves the model properties of `X` over
-`Spec R`:
+Let $`R` be a commutative ring, $`B` a commutative $`R`-algebra, $`u` a unit of $`B`, and
+$`X = \operatorname{projectiveLineNormalization}(R, u)` the normalization of $`\mathbb{P}^1_R` in
+$`B` along $`t \mapsto u`, glued from $`\operatorname{Spec} A_0` and $`\operatorname{Spec} A_\infty`
+along $`\operatorname{Spec} A_0\infty`, where $`A_0`, $`A_\infty` and $`A_0\infty` are the integral
+closures in $`B` of $`R[u]`, $`R[u^{-1}]` and $`R[u, u^{-1}]`. This file proves the model properties
+of $`X` over $`\operatorname{Spec} R`:
 
-* `X` is **separated**, with no hypothesis on `R`, `B` or `u`. The charts meet in `Spec A₀∞`, and
-  `A₀ ⊗_R A∞ → A₀∞` is surjective: every element of `A₀∞` is `(uⁿ z) · (u⁻¹)ⁿ` with `uⁿ z ∈ A₀`.
-* `X → Spec R` is **universally closed**, again with no hypothesis, by the existence part of the
-  valuative criterion. A point of `X` over the fraction field `K` of a valuation ring `V` lies on
-  a chart, say `Spec A₀`, and is a ring map `φ : A₀ → K`. If `φ u ∈ V`, then `φ` maps `R[u]` into
-  `V`, hence all of `A₀`, which is integral over `R[u]`, into the integrally closed ring `V`. If
-  not, `(φ u)⁻¹ ∈ V`, and the point lies on the overlap, so on the chart at infinity, where the same
-  argument applies to `u⁻¹`.
-* `X → Spec R` is **proper** as soon as `A₀` and `A∞` are finitely generated `R`-algebras, for
-  instance when the normalization map to `ℙ¹_R` is finite, that is, when `A₀` is a finite
-  `R[u]`-module and `A∞` a finite `R[u⁻¹]`-module. If moreover `R` is Noetherian, then `X` is a
-  Noetherian scheme, and `X → Spec R` is locally of finite presentation by Mathlib's instance for
-  morphisms locally of finite type to a locally Noetherian scheme.
-* `X → Spec R` is **flat** as soon as `A₀` and `A∞` are flat `R`-modules. Over a Dedekind domain
-  `R` this holds whenever `B` is a torsion-free `R`-module, for instance a field containing `R`:
-  the charts are torsion-free, being contained in `B`.
-* `X` is a **normal** scheme when `B` is an integrally closed domain, for instance a field: the
-  charts are integrally closed in `B`.
+* $`X` is *separated*, with no hypothesis on $`R`, $`B` or $`u`. The charts meet in
+  $`\operatorname{Spec} A_0\infty`, and $`A_0 \otimes_R A_\infty \to A_0\infty` is surjective: every
+  element of $`A_0\infty` is $`(u^n z) \cdot (u^{-1})^n` with $`u^n z \in A_0`.
+* $`X \to \operatorname{Spec} R` is *universally closed*, again with no hypothesis, by the existence
+  part of the valuative criterion. A point of $`X` over the fraction field $`K` of a valuation ring
+  $`V` lies on a chart, say $`\operatorname{Spec} A_0`, and is a ring map $`\varphi : A_0 \to K`. If
+  $`\varphi u \in V`, then $`\varphi` maps $`R[u]` into $`V`, hence all of $`A_0`, which is integral
+  over $`R[u]`, into the integrally closed ring $`V`. If not, $`(\varphi u)^{-1} \in V`, and the
+  point lies on the overlap, so on the chart at infinity, where the same argument applies to
+  $`u^{-1}`.
+* $`X \to \operatorname{Spec} R` is *proper* as soon as $`A_0` and $`A_\infty` are finitely
+  generated $`R`-algebras, for instance when the normalization map to $`\mathbb{P}^1_R` is finite,
+  that is, when $`A_0` is a finite $`R[u]`-module and $`A_\infty` a finite $`R[u^{-1}]`-module. If
+  moreover $`R` is Noetherian, then $`X` is a Noetherian scheme, and $`X \to \operatorname{Spec} R`
+  is locally of finite presentation by Mathlib's instance for morphisms locally of finite type to a
+  locally Noetherian scheme.
+* $`X \to \operatorname{Spec} R` is *flat* as soon as $`A_0` and $`A_\infty` are flat $`R`-modules.
+  Over a Dedekind domain $`R` this holds whenever $`B` is a torsion-free $`R`-module, for instance a
+  field containing $`R`: the charts are torsion-free, being contained in $`B`.
+* $`X` is a *normal* scheme when $`B` is an integrally closed domain, for instance a field: the
+  charts are integrally closed in $`B`.
 
-For a Dedekind domain `R` with fraction field `K`, a one-variable function field `F ⊇ K(t)` and
-`u = t`, `X` is the normalized model `X_{F,t}` of `F` over `Spec R`. Its normalization map to
-`ℙ¹_R` is finite, for instance, when `F / K(t)` is finite separable or when `R` is excellent; that
-finiteness is not proved here. Given it, the results above make `X` a normal, Noetherian, proper and
-flat model of `F` over `Spec R`, of finite presentation.
+For a Dedekind domain $`R` with fraction field $`K`, a one-variable function field
+$`F \supseteq K(t)` and $`u = t`, $`X` is the normalized model $`X_{F,t}` of $`F` over
+$`\operatorname{Spec} R`. Its normalization map to $`\mathbb{P}^1_R` is finite, for instance, when
+$`F / K(t)` is finite separable or when $`R` is excellent; that finiteness is not proved here. Given
+it, the results above make $`X` a normal, Noetherian, proper and flat model of $`F` over
+$`\operatorname{Spec} R`, of finite presentation.
 
 The proofs of separatedness and universal closedness follow those for the two-chart model of a
-function field over a field (`TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Separated` and
-`TauCeti.AlgebraicGeometry.Curves.TwoChartModel.UniversallyClosed`), with integral closures of
-`R[u]` and `R[u⁻¹]` in place of holomorphy rings. Both models use the shared gluing criterion
-`AlgebraicGeometry.IsSeparated.pushout_desc_specMap`, the identification
-`CategoryTheory.IsPushout.eq_isoPushout_hom_comp_desc` of their structure morphisms with the glued
-one, the shared two-chart case split `AlgebraicGeometry.ValuativeCommSq.hasLift_of_twoCharts`, and
-`AlgebraicGeometry.ValuativeCommSq.isInteger_algebraMap_of_specMap_comp` for the values of the
+function field over a field
+({module -checked}`TauCeti.AlgebraicGeometry.Curves.TwoChartModel.Separated` and
+{module -checked}`TauCeti.AlgebraicGeometry.Curves.TwoChartModel.UniversallyClosed`), with integral
+closures of $`R[u]` and $`R[u^{-1}]` in place of holomorphy rings. Both models use the shared gluing
+criterion {name}`AlgebraicGeometry.IsSeparated.pushout_desc_specMap`, the identification
+{name}`CategoryTheory.IsPushout.eq_isoPushout_hom_comp_desc` of their structure morphisms with the
+glued one, the shared two-chart case split
+{name}`AlgebraicGeometry.ValuativeCommSq.hasLift_of_twoCharts`, and
+{name}`AlgebraicGeometry.ValuativeCommSq.isInteger_algebraMap_of_specMap_comp` for the values of the
 base ring.
 
 ## Main results
 
-* the instance `(projectiveLineNormalization R u).IsSeparated`.
-* `TauCeti.AlgebraicGeometry.projectiveLineNormalization.valuativeCriterion_existence` and the
-  instance `UniversallyClosed (projectiveLineNormalization R u ↘ Spec (.of R))`.
-* the instances `LocallyOfFiniteType (projectiveLineNormalization R u ↘ Spec (.of R))`,
-  `IsProper (projectiveLineNormalization R u ↘ Spec (.of R))` and, for Noetherian `R`,
-  `IsNoetherian (projectiveLineNormalization R u)`, when `A₀` and `A∞` are of finite type over `R`.
-* the instances `TauCeti.AlgebraicGeometry.projectiveLineNormalization.finiteType_finiteChart`
-  and `TauCeti.AlgebraicGeometry.projectiveLineNormalization.finiteType_infinityChart`: the charts
-  are of finite type over `R` when they are finite over `R[u]` and `R[u⁻¹]`.
-* the instance `Flat (projectiveLineNormalization R u ↘ Spec (.of R))`, when `A₀` and `A∞` are
-  flat over `R`, and the instances
-  `TauCeti.AlgebraicGeometry.projectiveLineNormalization.isTorsionFree_finiteChart` and
-  `TauCeti.AlgebraicGeometry.projectiveLineNormalization.isTorsionFree_infinityChart`: the charts
-  are torsion-free over `R` when `B` is, hence flat over a Dedekind domain `R` by Mathlib's
-  instance.
-* the instance `IsNormalScheme (projectiveLineNormalization R u)`, when `B` is an integrally closed
-  domain.
+* the instance $`\operatorname{IsSeparated}(\operatorname{projectiveLineNormalization}(R, u))`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.valuativeCriterion_existence` and
+  the instance
+  $`\operatorname{UniversallyClosed}(\operatorname{projectiveLineNormalization}(R, u) \to \operatorname{Spec} R)`.
+* the instances
+  $`\operatorname{LocallyOfFiniteType}(\operatorname{projectiveLineNormalization}(R, u) \to \operatorname{Spec} R)`,
+  $`\operatorname{IsProper}(\operatorname{projectiveLineNormalization}(R, u) \to \operatorname{Spec} R)`
+  and, for Noetherian $`R`,
+  $`\operatorname{IsNoetherian}(\operatorname{projectiveLineNormalization}(R, u))`, when $`A_0` and
+  $`A_\infty` are of finite type over $`R`.
+* the instances
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.finiteType_finiteChart` and
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.finiteType_infinityChart`: the
+  charts are of finite type over $`R` when they are finite over $`R[u]` and $`R[u^{-1}]`.
+* the instance
+  $`\operatorname{Flat}(\operatorname{projectiveLineNormalization}(R, u) \to \operatorname{Spec} R)`,
+  when $`A_0` and $`A_\infty` are flat over $`R`, and the instances
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.isTorsionFree_finiteChart` and
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.isTorsionFree_infinityChart`: the
+  charts are torsion-free over $`R` when $`B` is, hence flat over a Dedekind domain $`R` by
+  Mathlib's instance.
+* the instance $`\operatorname{IsNormalScheme}(\operatorname{projectiveLineNormalization}(R, u))`,
+  when $`B` is an integrally closed domain.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorems II.4.3 and II.4.7 (the
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorems II.4.3 and II.4.7 (the
   valuative criteria of separatedness and properness) and Exercise II.2.12 (gluing).
 * The Stacks Project, Section 29.54 (Tag 0BAK), relative normalization, and Lemma 29.54.4
   (Tag 035I), its description over affine opens.
@@ -97,7 +113,7 @@ universe u
 
 variable (R : Type u) {B : Type u} [CommRing R] [CommRing B] [Algebra R B] (u : Bˣ)
 
-/-- The two structure maps of the charts to `Spec R` agree on the overlap. -/
+/-- The two structure maps of the charts to $`\operatorname{Spec} R` agree on the overlap. -/
 private theorem specMap_algebraMap_condition :
     Spec.map (CommRingCat.ofHom (finiteChartRestriction R u).toRingHom) ≫
         Spec.map (CommRingCat.ofHom (algebraMap R (finiteChart R u))) =
@@ -106,7 +122,7 @@ private theorem specMap_algebraMap_condition :
   simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp, AlgHom.toRingHom_eq_coe,
     AlgHom.comp_algebraMap]
 
-/-- The structure morphism of `projectiveLineNormalization R u`, read through the canonical
+/-- The structure morphism of {lean}`projectiveLineNormalization R u`, read through the canonical
 isomorphism with the pushout of the charts, is the morphism glued from the structure maps of the
 two charts. -/
 private theorem over_eq :
@@ -119,8 +135,8 @@ private theorem over_eq :
   exact (isPushout R u).eq_isoPushout_hom_comp_desc (ιFinite_over R u) (ιInfinity_over R u) _
 
 /-- A property of morphisms that is local at the source holds for the structure morphism of
-`projectiveLineNormalization R u` once it holds for `Spec` of the structure maps of `A₀` and
-`A∞`. -/
+{lean}`projectiveLineNormalization R u` once it holds for {name}`Spec` of the structure maps of
+$`A_0` and $`A_\infty`. -/
 private theorem over_of_isZariskiLocalAtSource (P : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtSource P]
     (hfin : P (Spec.map (CommRingCat.ofHom (algebraMap R (finiteChart R u)))))
@@ -133,8 +149,8 @@ private theorem over_of_isZariskiLocalAtSource (P : MorphismProperty Scheme.{u})
 
 /-! ### Separatedness -/
 
-/-- The functions on the overlap are generated by those on the two charts: `z ∈ A₀∞` is
-`(uⁿ z) · (u⁻¹)ⁿ` with `uⁿ z ∈ A₀`. -/
+/-- The functions on the overlap are generated by those on the two charts: $`z \in A_0\infty` is
+$`(u^n z) \cdot (u^{-1})^n` with $`u^n z \in A_0`. -/
 private theorem lift_surjective :
     Function.Surjective (Algebra.TensorProduct.lift (finiteChartRestriction R u)
       (infinityChartRestriction R u) fun _ _ ↦ .all _ _) := by
@@ -144,8 +160,8 @@ private theorem lift_surjective :
     Subtype.ext ?_⟩
   simp [mul_right_comm _ (z : B), ← mul_pow]
 
-/-- **The normalized projective line is separated.** By Mathlib's instances, every morphism out
-of it, in particular its structure morphism to `Spec R`, is then separated. -/
+/-- *The normalized projective line is separated.* By Mathlib's instances, every morphism out
+of it, in particular its structure morphism to $`\operatorname{Spec} R`, is then separated. -/
 instance : (projectiveLineNormalization R u).IsSeparated := by
   have := isOpenImmersion_specMap_finiteChartRestriction R u
   have := isOpenImmersion_specMap_infinityChartRestriction R u
@@ -159,10 +175,11 @@ instance : (projectiveLineNormalization R u).IsSeparated := by
 
 /-! ### Universal closedness -/
 
-/-- A point of a scheme `X` over `Spec R`, over the fraction field `K` of a valuation ring `V`,
-that factors as `Spec φ` through a chart `Spec (integral closure of R[v] in B)` lying over `Spec R`
-extends to a `V`-point as soon as `φ v ∈ V`: then `φ` maps `R[v]` into `V`, and the integral
-closure of `R[v]` into the integrally closed ring `V`. -/
+/-- A point of a scheme {lean}`X` over $`\operatorname{Spec} R`, over the fraction field $`K` of a
+valuation ring $`V`, that factors as $`\operatorname{Spec} \varphi` through a chart
+$`\operatorname{Spec}(\text{integral closure of } R[v] \text{ in } B)` lying over
+$`\operatorname{Spec} R` extends to a $`V`-point as soon as $`\varphi v \in V`: then {lean}`φ` maps
+$`R[v]` into $`V`, and the integral closure of $`R[v]` into the integrally closed ring $`V`. -/
 private theorem hasLift_of_isInteger {X : Scheme.{u}} [X.Over (Spec (.of R))]
     (S : ValuativeCommSq (X ↘ Spec (.of R))) (v : Bˣ)
     (c : Spec (.of (integralClosure (adjoin R {(v : B)}) B)) ⟶ X)
@@ -200,9 +217,10 @@ private theorem hasLift_of_isInteger {X : Scheme.{u}} [X.Over (Spec (.of R))]
   ext b
   exact g.codRestrictOfInjective_comp_apply _ _ hg b
 
-/-- **The normalized projective line satisfies the existence part of the valuative criterion**
-over `Spec R`: for a valuation ring `V` with fraction field `K`, every `K`-point of
-`projectiveLineNormalization R u` over a `V`-point of `Spec R` extends to a `V`-point. -/
+/-- *The normalized projective line satisfies the existence part of the valuative criterion* over
+$`\operatorname{Spec} R`: for a valuation ring $`V` with fraction field $`K`, every $`K`-point of
+{lean}`projectiveLineNormalization R u` over a $`V`-point of $`\operatorname{Spec} R` extends to a
+$`V`-point. -/
 theorem valuativeCriterion_existence :
     ValuativeCriterion.Existence (projectiveLineNormalization R u ↘ Spec (.of R)) := fun S ↦
   -- `u` on the finite chart and `u⁻¹` on the chart at infinity are inverse on the overlap.
@@ -212,15 +230,15 @@ theorem valuativeCriterion_existence :
     (fun φ hφ hV ↦ hasLift_of_isInteger R S u _ (ιFinite_over R u) φ hφ hV)
     (fun ψ hψ hV ↦ hasLift_of_isInteger R S u⁻¹ _ (ιInfinity_over R u) ψ hψ hV)
 
-/-- **The normalized projective line is universally closed over `Spec R`**, by the valuative
-criterion: it is quasi-compact, being covered by two affine charts. -/
+/-- *The normalized projective line is universally closed over $`\operatorname{Spec} R`*, by the
+valuative criterion: it is quasi-compact, being covered by two affine charts. -/
 instance : UniversallyClosed (projectiveLineNormalization R u ↘ Spec (.of R)) :=
   UniversallyClosed.of_valuativeCriterion _ (valuativeCriterion_existence R u)
 
 /-! ### Finite type and properness -/
 
-/-- **The normalized projective line is locally of finite type over `Spec R`** when both chart
-rings `A₀` and `A∞` are finitely generated `R`-algebras. -/
+/-- *The normalized projective line is locally of finite type over $`\operatorname{Spec} R`* when
+both chart rings $`A_0` and $`A_\infty` are finitely generated {lean}`R`-algebras. -/
 instance [FiniteType R (finiteChart R u)] [FiniteType R (infinityChart R u)] :
     LocallyOfFiniteType (projectiveLineNormalization R u ↘ Spec (.of R)) :=
   have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
@@ -228,27 +246,30 @@ instance [FiniteType R (finiteChart R u)] [FiniteType R (infinityChart R u)] :
     (HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance))
     (HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance))
 
-/-- **The normalized projective line is proper over `Spec R`** when both chart rings `A₀` and `A∞`
-are finitely generated `R`-algebras: it is separated and universally closed in general. -/
+/-- *The normalized projective line is proper over $`\operatorname{Spec} R`* when both chart rings
+$`A_0` and $`A_\infty` are finitely generated {lean}`R`-algebras: it is separated and universally
+closed in general. -/
 instance [FiniteType R (finiteChart R u)] [FiniteType R (infinityChart R u)] :
     IsProper (projectiveLineNormalization R u ↘ Spec (.of R)) :=
   { }
 
-/-- If the normalization is finite over the finite chart `Spec R[u]` of `ℙ¹_R`, that is, `A₀` is a
-finite `R[u]`-module, then `A₀` is a finitely generated `R`-algebra. -/
+/-- If the normalization is finite over the finite chart $`\operatorname{Spec} R[u]` of
+$`\mathbb{P}^1_R`, that is, $`A_0` is a finite $`R[u]`-module, then $`A_0` is a finitely generated
+{lean}`R`-algebra. -/
 instance finiteType_finiteChart [Module.Finite (adjoin R {(u : B)}) (finiteChart R u)] :
     FiniteType R (finiteChart R u) :=
   .trans (S := adjoin R {(u : B)}) inferInstance inferInstance
 
-/-- If the normalization is finite over the chart `Spec R[u⁻¹]` at infinity of `ℙ¹_R`, that is,
-`A∞` is a finite `R[u⁻¹]`-module, then `A∞` is a finitely generated `R`-algebra. -/
+/-- If the normalization is finite over the chart $`\operatorname{Spec} R[u^{-1}]` at infinity of
+$`\mathbb{P}^1_R`, that is, $`A_\infty` is a finite $`R[u^{-1}]`-module, then $`A_\infty` is a
+finitely generated {lean}`R`-algebra. -/
 instance finiteType_infinityChart
     [Module.Finite (adjoin R {((u⁻¹ : Bˣ) : B)}) (infinityChart R u)] :
     FiniteType R (infinityChart R u) :=
   .trans (S := adjoin R {((u⁻¹ : Bˣ) : B)}) inferInstance inferInstance
 
-/-- **The normalized projective line is a Noetherian scheme** when `R` is Noetherian and both chart
-rings `A₀` and `A∞` are finitely generated `R`-algebras. -/
+/-- *The normalized projective line is a Noetherian scheme* when {lean}`R` is Noetherian and both
+chart rings $`A_0` and $`A_\infty` are finitely generated {lean}`R`-algebras. -/
 instance [IsNoetherianRing R] [FiniteType R (finiteChart R u)] [FiniteType R (infinityChart R u)] :
     IsNoetherian (projectiveLineNormalization R u) where
   toIsLocallyNoetherian :=
@@ -256,9 +277,9 @@ instance [IsNoetherianRing R] [FiniteType R (finiteChart R u)] [FiniteType R (in
 
 /-! ### Normality -/
 
-/-- **The normalized projective line is a normal scheme** when `B` is an integrally closed domain,
-for instance a field: its chart rings `A₀` and `A∞` are integrally closed in `B`, hence integrally
-closed domains. -/
+/-- *The normalized projective line is a normal scheme* when {lean}`B` is an integrally closed
+domain, for instance a field: its chart rings $`A_0` and $`A_\infty` are integrally closed in
+{lean}`B`, hence integrally closed domains. -/
 instance [IsDomain B] [IsIntegrallyClosed B] : IsNormalScheme (projectiveLineNormalization R u) :=
   have : IsIntegrallyClosed (finiteChart R u) :=
     .of_isIntegrallyClosed_of_isIntegrallyClosedIn _ B
@@ -271,21 +292,23 @@ instance [IsDomain B] [IsIntegrallyClosed B] : IsNormalScheme (projectiveLineNor
 
 /-! ### Flatness -/
 
-/-- The chart ring `A₀` is a torsion-free `R`-module when `B` is: it is an `R`-submodule of `B`.
-Over a Dedekind domain `R`, Mathlib's instance then makes `A₀` a flat `R`-module. -/
+/-- The chart ring $`A_0` is a torsion-free {lean}`R`-module when {lean}`B` is: it is an
+{lean}`R`-submodule of {lean}`B`. Over a Dedekind domain {lean}`R`, Mathlib's instance then makes
+$`A_0` a flat {lean}`R`-module. -/
 instance isTorsionFree_finiteChart [Module.IsTorsionFree R B] :
     Module.IsTorsionFree R (finiteChart R u) :=
   Subtype.val_injective.moduleIsTorsionFree _ fun _ _ ↦ by simp
 
-/-- The chart ring `A∞` is a torsion-free `R`-module when `B` is: it is the chart ring `A₀` of
-`u⁻¹`. Over a Dedekind domain `R`, Mathlib's instance then makes `A∞` a flat `R`-module. -/
+/-- The chart ring $`A_\infty` is a torsion-free {lean}`R`-module when {lean}`B` is: it is the chart
+ring $`A_0` of $`u^{-1}`. Over a Dedekind domain {lean}`R`, Mathlib's instance then makes
+$`A_\infty` a flat {lean}`R`-module. -/
 instance isTorsionFree_infinityChart [Module.IsTorsionFree R B] :
     Module.IsTorsionFree R (infinityChart R u) :=
   isTorsionFree_finiteChart R u⁻¹
 
-/-- **The normalized projective line is flat over `Spec R`** when both chart rings `A₀` and `A∞`
-are flat `R`-modules, for instance when `R` is a Dedekind domain and `B` a torsion-free
-`R`-module. -/
+/-- *The normalized projective line is flat over $`\operatorname{Spec} R`* when both chart rings
+$`A_0` and $`A_\infty` are flat {lean}`R`-modules, for instance when {lean}`R` is a Dedekind domain
+and {lean}`B` a torsion-free {lean}`R`-module. -/
 instance [Module.Flat R (finiteChart R u)] [Module.Flat R (infinityChart R u)] :
     Flat (projectiveLineNormalization R u ↘ Spec (.of R)) :=
   have := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat)

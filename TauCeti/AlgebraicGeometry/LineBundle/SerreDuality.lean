@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.SerreDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical line bundles and Serre duality
@@ -15,27 +18,30 @@ the divisor of a nonzero Weil differential determines a line bundle. When the cu
 places of its function field and the ground field is algebraically closed in that function
 field, this line bundle is independent of the differential up to isomorphism.
 
-This file constructs a representative `InvertibleSheaf.canonicalBundle` of that class and
-transports the divisor-sheaf duality to arbitrary line bundles:
+This file constructs a representative
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.canonicalBundle)}`InvertibleSheaf.canonicalBundle`
+of that class and transports the divisor-sheaf duality to arbitrary line bundles:
 
-`H¹(X, L)ᵛ ≃ H⁰(X, ω ⊗ L⁻¹)` and `H⁰(X, L)ᵛ ≃ H¹(X, ω ⊗ L⁻¹)`.
+$`H^1(X, L)^v \simeq H^0(X, \omega \otimes L^{-1})` and
+$`H^0(X, L)^v \simeq H^1(X, \omega \otimes L^{-1})`.
 
 The equivalence is asserted as an existence result: no canonical trace or naturality is claimed.
 The construction uses Weil differentials, not a relative dualizing complex, and does not yet
 identify the canonical bundle with the sheaf of Kähler differentials or provide base change.
-The degree of the canonical bundle is `2g - 2` on a proper curve, it has `g` independent global
-sections and one-dimensional `H¹`, and Riemann–Roch takes the form
+The degree of the canonical bundle is $`2g - 2` on a proper curve, it has $`g` independent global
+sections and one-dimensional $`H^1`, and Riemann–Roch takes the form
 
-`dim H⁰(X, L) - dim H⁰(X, ω ⊗ L⁻¹) = deg L + 1 - g`.
+$`\dim H^0(X, L) - \dim H^0(X, \omega \otimes L^{-1}) = \deg L + 1 - g`.
 
 Here exactness of the constants replaces the rational point used by the Euler-characteristic form
-`InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus`. These results allow
-line-bundle cohomology to be used without choosing divisor presentations in the statements.
+{name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Basic")}`AlgebraicGeometry.Scheme.InvertibleSheaf.eulerCharBelow_eq_relativeDegree_add_one_sub_genus`.
+These results allow line-bundle cohomology to be used without choosing divisor presentations in the
+statements.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter II, Section 5.
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Corollary 7.7, and Chapter IV, Section 1.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter II, Section 5.
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Corollary 7.7, and Chapter IV, Section 1.
 -/
 
 public section
@@ -61,7 +67,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsInte
 
 /-- A canonical line bundle, obtained by choosing a divisor in the canonical class of Weil
     differentials and forming its divisor sheaf. Its isomorphism class is characterized by
-    `mk_canonicalBundle_eq_iff`. -/
+    {forward}`mk_canonicalBundle_eq_iff`. -/
 def canonicalBundle : InvertibleSheaf X :=
   SchemeWeilDivisor.toInvertibleSheaf hdim <|
     (SchemeWeilDivisor.equivFunctionFieldDivisor hex hdim).symm
@@ -99,9 +105,9 @@ lemma nonempty_iso_canonicalBundle_sheaf {K : SchemeWeilDivisor X}
   rw [SchemeWeilDivisor.toInvertibleSheaf_obj] at e
   exact ⟨e.symm⟩
 
-/-- **Serre duality for line bundles.** The dual of `H¹(X, L)` is linearly isomorphic to
-    `H⁰(X, ω ⊗ L⁻¹)` for any representative `ω` of the canonical line-bundle class.
-    The existence statement does not select a canonical pairing. -/
+/-- *Serre duality for line bundles.* The dual of $`H^1(X, L)` is linearly isomorphic to
+$`H^0(X, \omega \otimes L^{-1})` for any representative {lean}`ω` of the canonical line-bundle
+class. The existence statement does not select a canonical pairing. -/
 theorem nonempty_cohomologyOneDualEquivCohomologyZero_tensor_dual
     (L ω : InvertibleSheaf X)
     (hω : LineBundleClass.mk ω = LineBundleClass.mk (canonicalBundle hex hdim hF hk)) :
@@ -132,8 +138,8 @@ theorem nonempty_cohomologyOneDualEquivCohomologyZero_tensor_dual
     (SchemeWeilDivisor.cohomologyOneDualEquivCohomologyZero hex hdim hF hk hgreat D).trans
       (Scheme.Modules.cohomologyBaseLinearEquivOfIso k etensor 0)⟩
 
-/-- **Serre duality in degree zero.** The dual of `H⁰(X, L)` is linearly isomorphic to
-    `H¹(X, ω ⊗ L⁻¹)` for any representative `ω` of the canonical class. -/
+/-- *Serre duality in degree zero.* The dual of $`H^0(X, L)` is linearly isomorphic to
+    $`H^1(X, \omega \otimes L^{-1})` for any representative {lean}`ω` of the canonical class. -/
 theorem nonempty_cohomologyZeroDualEquivCohomologyOne_tensor_dual
     (L ω : InvertibleSheaf X)
     (hω : LineBundleClass.mk ω = LineBundleClass.mk (canonicalBundle hex hdim hF hk)) :
@@ -168,8 +174,9 @@ theorem finrank_cohomology_one_eq_finrank_cohomology_zero_tensor_dual
   exact (nonempty_cohomologyOneDualEquivCohomologyZero_tensor_dual
     hex hdim hF hk L ω hω).some.finrank_eq
 
-/-- **The canonical line bundle has `g` independent global sections**: for every representative
-`ω` of the canonical class, `dim H⁰(X, ω) = g`, where `g = dim H¹(X, 𝒪_X)`. -/
+/-- *The canonical line bundle has $`g` independent global sections*: for every representative
+{lean}`ω` of the canonical class, $`\dim H^0(X, \omega) = g`, where
+$`g = \dim H^1(X, \mathcal{O}_X)`. -/
 theorem finrank_cohomology_zero_eq_genus_of_mk_eq_canonicalBundle (ω : InvertibleSheaf X)
     (hω : LineBundleClass.mk ω = LineBundleClass.mk (canonicalBundle hex hdim hF hk)) :
     haveI := (Scheme.Modules.finiteDimensional_cohomology_congr k
@@ -180,8 +187,9 @@ theorem finrank_cohomology_zero_eq_genus_of_mk_eq_canonicalBundle (ω : Invertib
   rw [Scheme.genus_def, finrank_cohomology_one_eq_finrank_cohomology_zero_tensor_dual
     hex hdim hF hk (trivial X) ω hω, Scheme.Modules.finrank_cohomology_congr k i 0]
 
-/-- **The canonical line bundle has one-dimensional `H¹`**: for every representative `ω` of the
-canonical class, `dim H¹(X, ω) = 1`, dual to the constants `H⁰(X, 𝒪_X) = k`. -/
+/-- *The canonical line bundle has one-dimensional $`H^1`*: for every representative {lean}`ω` of
+the canonical class, $`\dim H^1(X, \omega) = 1`, dual to the constants $`H^0(X, \mathcal{O}_X) = k`.
+-/
 theorem finrank_cohomology_one_eq_one_of_mk_eq_canonicalBundle (ω : InvertibleSheaf X)
     (hω : LineBundleClass.mk ω = LineBundleClass.mk (canonicalBundle hex hdim hF hk)) :
     finrank k (Scheme.Modules.Cohomology ω.obj 1) = 1 := by
@@ -193,14 +201,14 @@ theorem finrank_cohomology_one_eq_one_of_mk_eq_canonicalBundle (ω : InvertibleS
     SchemeWeilDivisor.finrank_cohomology_zero_trivial_eq_one_of_isIntegrallyClosedIn
       hex hdim hF hk]
 
-/-- **The Riemann–Roch theorem for line bundles, in Serre-duality form.** For every line bundle
-`L` and every representative `ω` of the canonical class,
+/-- *The Riemann–Roch theorem for line bundles, in Serre-duality form.* For every line bundle
+{lean}`L` and every representative {lean}`ω` of the canonical class,
 
-`dim H⁰(X, L) - dim H⁰(X, ω ⊗ L⁻¹) = deg L + 1 - g`,
+$`\dim H^0(X, L) - \dim H^0(X, \omega \otimes L^{-1}) = \deg L + 1 - g`,
 
-where `deg L = χ(L) - χ(𝒪_X)` is the Euler-characteristic degree and `g = dim H¹(X, 𝒪_X)`. No
-rational point is needed: it is the integral closedness of `k` in `k(X)` that makes
-`H⁰(X, 𝒪_X)` one-dimensional. -/
+where $`\deg L = \chi(L) - \chi(\mathcal{O}_X)` is the Euler-characteristic degree and
+$`g = \dim H^1(X, \mathcal{O}_X)`. No rational point is needed: it is the integral closedness of
+{lean}`k` in $`k(X)` that makes $`H^0(X, \mathcal{O}_X)` one-dimensional. -/
 theorem finrank_cohomology_zero_sub_finrank_cohomology_zero_tensor_dual
     (L ω : InvertibleSheaf X)
     (hω : LineBundleClass.mk ω = LineBundleClass.mk (canonicalBundle hex hdim hF hk)) :
@@ -218,7 +226,7 @@ theorem finrank_cohomology_zero_sub_finrank_cohomology_zero_tensor_dual
   ring
 
 /-- On a proper curve, the Euler-characteristic degree of the canonical line bundle is
-    `2g - 2`, where `g = dim H¹(X, 𝒪_X)`. -/
+    $`2g - 2`, where $`g = \dim H^1(X, \mathcal{O}_X)`. -/
 @[simp]
 theorem eulerDegree_canonicalBundle [IsProper (X ↘ Spec (.of k))] :
     haveI := (Scheme.Modules.finiteDimensional_cohomology_congr k

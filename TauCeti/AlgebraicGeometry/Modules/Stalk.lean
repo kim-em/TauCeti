@@ -11,30 +11,38 @@ public import Mathlib.Topology.Sheaves.CommRingCat
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.Stalk
 import Mathlib.Topology.Sheaves.LocallySurjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module structures on scheme-module stalks
 
-The stalk of an `𝒪_X`-module carries the action of the original commutative local ring
-`𝒪_{X,x}`. This exposes Mathlib's presheaf stalk action through the scheme-module presentation.
-For the unit module, `unitStalkLinearEquiv` identifies this module with the local ring.
+The stalk of an $`\mathcal{O}_X`-module carries the action of the original commutative local ring
+$`\mathcal{O}_{X,x}`. This exposes Mathlib's presheaf stalk action through the scheme-module
+presentation. For the unit module,
+{forward (full := AlgebraicGeometry.Scheme.Modules.unitStalkLinearEquiv)}`unitStalkLinearEquiv`
+identifies this module with the local ring.
 
-For a point `x` of an open `U`, the stalk `M_x` is also a `Γ(X, U)`-module through the germ map
-`Γ(X, U) ⟶ 𝒪_{X,x}` (`AlgebraicGeometry.Scheme.Modules.moduleSectionStalk`), and the germ map
-`Γ(M, U) → M_x` is `Γ(X, U)`-linear (`AlgebraicGeometry.Scheme.Modules.germₗ`).
+For a point $`x` of an open $`U`, the stalk $`M_x` is also a $`\Gamma(X, U)`-module through the germ
+map $`\Gamma(X, U) \longrightarrow \mathcal{O}_{X,x}`
+({forward}`AlgebraicGeometry.Scheme.Modules.moduleSectionStalk`), and the germ map
+$`\Gamma(M, U) \to M_x` is $`\Gamma(X, U)`-linear
+({forward}`AlgebraicGeometry.Scheme.Modules.germₗ`).
 
-A morphism `φ : M ⟶ N` of `𝒪_X`-modules induces, at every point `x`, an `𝒪_{X,x}`-linear map of
-stalks `M_x → N_x` sending the germ of a section `m` to the germ of `φ m`
-(`AlgebraicGeometry.Scheme.Modules.Hom.stalkₗ`); it agrees with the generic stalk map of
-presheaves of modules (`AlgebraicGeometry.Scheme.Modules.Hom.stalkₗ_eq_stalkMapCommRing`). An
-epimorphism of `𝒪_X`-modules is surjective on every stalk
-(`AlgebraicGeometry.Scheme.Modules.Hom.stalkₗ_surjective_of_epi`). Forgetting the
-module structures, the stalk at `x` of the underlying abelian sheaf is the functor
-`AlgebraicGeometry.Scheme.Modules.stalkFunctor x`.
+A morphism $`\varphi : M \longrightarrow N` of $`\mathcal{O}_X`-modules induces, at every point
+$`x`, an $`\mathcal{O}_{X,x}`-linear map of stalks $`M_x \to N_x` sending the germ of a section $`m`
+to the germ of $`\varphi m` ({forward}`AlgebraicGeometry.Scheme.Modules.Hom.stalkₗ`); it agrees with
+the generic stalk map of presheaves of modules
+({forward}`AlgebraicGeometry.Scheme.Modules.Hom.stalkₗ_eq_stalkMapCommRing`). An epimorphism of
+$`\mathcal{O}_X`-modules is surjective on every stalk
+({forward}`AlgebraicGeometry.Scheme.Modules.Hom.stalkₗ_surjective_of_epi`). Forgetting the module
+structures, the stalk at $`x` of the underlying abelian sheaf is the functor
+{forward_lean}`AlgebraicGeometry.Scheme.Modules.stalkFunctor x`.
 
-A morphism of `𝒪_X`-modules which is surjective on sections over every open contained in `U` has
-a cokernel with zero stalks at the points of `U`
-(`AlgebraicGeometry.Scheme.Modules.Hom.subsingleton_stalk_cokernel_of_surjective_app`).
+A morphism of $`\mathcal{O}_X`-modules which is surjective on sections over every open contained in
+$`U` has a cokernel with zero stalks at the points of $`U`
+({forward}`AlgebraicGeometry.Scheme.Modules.Hom.subsingleton_stalk_cokernel_of_surjective_app`).
 -/
 
 public section
@@ -113,25 +121,27 @@ section Section
 
 variable {U : X.Opens} (x : U)
 
-/-- For a point `x` of an open `U`, the stalk `M_x` is a `Γ(X, U)`-module through the germ map
-`Γ(X, U) ⟶ 𝒪_{X,x}`, which is Mathlib's algebra structure
-`TopCat.Presheaf.algebra_section_stalk`. -/
+/-- For a point {lean}`x` of an open {lean}`U`, the stalk $`M_x` is a $`\Gamma(X, U)`-module through
+the germ map $`\Gamma(X, U) \longrightarrow \mathcal{O}_{X,x}`, which is Mathlib's algebra structure
+{name}`TopCat.Presheaf.algebra_section_stalk`. -/
 instance moduleSectionStalk : Module Γ(X, U) (M.presheaf.stalk x) :=
   Module.compHom _ (algebraMap Γ(X, U) (X.presheaf.stalk x))
 
-/-- The `Γ(X, U)`-module structure on `M_x` factors through the local ring `𝒪_{X,x}`. -/
+/-- The $`\Gamma(X, U)`-module structure on $`M_x` factors through the local ring
+$`\mathcal{O}_{X,x}`. -/
 instance isScalarTower_sectionStalk :
     IsScalarTower Γ(X, U) (X.presheaf.stalk x) (M.presheaf.stalk x) :=
   IsScalarTower.of_compHom _ _ _
 
-/-- A function `r` on `U` acts on the stalk `M_x` through its germ at `x`. -/
+/-- A function {lean}`r` on {lean}`U` acts on the stalk $`M_x` through its germ at {lean}`x`. -/
 lemma section_smul_stalk_def (r : Γ(X, U)) (m : M.presheaf.stalk x) :
     r • m = X.presheaf.germ U x x.property r • m :=
   (rfl)
 
-/-- The germ map `Γ(M, U) → M_x` at a point `x` of `U`, as a `Γ(X, U)`-linear map. This is the
-linear form of `PresheafOfModules.germSemilinear`, which is semilinear along
-`Γ(X, U) ⟶ 𝒪_{X,x}`; localization of modules is phrased for linear maps. -/
+/-- The germ map $`\Gamma(M, U) \to M_x` at a point {lean}`x` of {lean}`U`, as a
+$`\Gamma(X, U)`-linear map. This is the linear form of {name}`PresheafOfModules.germSemilinear`,
+which is semilinear along $`\Gamma(X, U) \longrightarrow \mathcal{O}_{X,x}`; localization of modules
+is phrased for linear maps. -/
 def germₗ : Γ(M, U) →ₗ[Γ(X, U)] M.presheaf.stalk x where
   toFun := M.presheaf.germ U x x.property
   map_add' := map_add _
@@ -143,8 +153,8 @@ lemma germₗ_apply (m : Γ(M, U)) : M.germₗ x m = M.presheaf.germ U x x.prope
 
 end Section
 
-/-- If a morphism of `𝒪_X`-modules is surjective on sections over every open contained in `U`, its
-cokernel has zero stalks at the points of `U`. -/
+/-- If a morphism of $`\mathcal{O}_X`-modules is surjective on sections over every open contained in
+{lean}`U`, its cokernel has zero stalks at the points of {lean}`U`. -/
 theorem Hom.subsingleton_stalk_cokernel_of_surjective_app {X : Scheme.{u}} {M N : X.Modules}
     (φ : M ⟶ N) {U : X.Opens} {x : X} (hx : x ∈ U)
     (hφ : ∀ W ≤ U, Function.Surjective (φ.app W)) :
@@ -173,19 +183,21 @@ theorem Hom.subsingleton_stalk_cokernel_of_surjective_app {X : Scheme.{u}} {M N 
     rw [op_comp, Functor.map_comp, ConcreteCategory.comp_apply, ← hm', ← hnat]
   rw [← (cokernel φ).presheaf.germ_res_apply (k ≫ j) x ⟨hxV, hx⟩, hzero, map_zero]
 
-/-- The stalk at `x` of the underlying sheaf of abelian groups, as a functor on `𝒪_X`-modules. -/
+/-- The stalk at {lean}`x` of the underlying sheaf of abelian groups, as a functor on
+$`\mathcal{O}_X`-modules. -/
 abbrev stalkFunctor : X.Modules ⥤ AddCommGrpCat.{u} :=
   TauCeti.AlgebraicGeometry.Scheme.Modules.toSheaf X ⋙
     TopCat.Sheaf.forget AddCommGrpCat.{u} X.toTopCat ⋙
       TopCat.Presheaf.stalkFunctor (X := X.toTopCat) AddCommGrpCat.{u} x
 
-/-- The value of `stalkFunctor x` at `M` is the stalk at `x` of the underlying abelian presheaf. -/
+/-- The value of {lean}`stalkFunctor x` at {lean}`M` is the stalk at {lean}`x` of the underlying
+abelian presheaf. -/
 lemma stalkFunctor_obj : (stalkFunctor x).obj M = M.presheaf.stalk x :=
   rfl
 
 variable {M} in
-/-- The image of a morphism under `stalkFunctor x` is the stalk map of the underlying morphism of
-abelian presheaves. -/
+/-- The image of a morphism under {lean}`stalkFunctor x` is the stalk map of the underlying morphism
+of abelian presheaves. -/
 lemma stalkFunctor_map {N : X.Modules} (φ : M ⟶ N) :
     (stalkFunctor x).map φ = (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map φ.mapPresheaf :=
   rfl
@@ -194,8 +206,8 @@ section Hom
 
 variable {M} {N P : X.Modules}
 
-/-- The map on stalks at `x` of a morphism `φ : M ⟶ N` of `𝒪_X`-modules, as an
-`𝒪_{X,x}`-linear map `M_x → N_x`. -/
+/-- The map on stalks at {lean}`x` of a morphism $`\varphi : M \longrightarrow N` of
+$`\mathcal{O}_X`-modules, as an $`\mathcal{O}_{X,x}`-linear map $`M_x \to N_x`. -/
 def Hom.stalkₗ (φ : M ⟶ N) (x : X) :
     M.presheaf.stalk x →ₗ[X.presheaf.stalk x] N.presheaf.stalk x where
   toFun := (TopCat.Presheaf.stalkFunctor _ x).map φ.mapPresheaf
@@ -215,14 +227,14 @@ theorem Hom.coe_stalkₗ (φ : M ⟶ N) (x : X) :
     ⇑(φ.stalkₗ x) = (TopCat.Presheaf.stalkFunctor _ x).map φ.mapPresheaf :=
   (rfl)
 
-/-- The linear stalk map of a morphism of `𝒪_X`-modules is the stalk map of the underlying
-morphism of presheaves of modules, linear over the commutative-ring stalk. -/
+/-- The linear stalk map of a morphism of $`\mathcal{O}_X`-modules is the stalk map of the
+underlying morphism of presheaves of modules, linear over the commutative-ring stalk. -/
 theorem Hom.stalkₗ_eq_stalkMapCommRing (φ : M ⟶ N) (x : X) :
     φ.stalkₗ x = PresheafOfModules.stalkMapCommRing (S := X.presheaf) x φ.val :=
   LinearMap.coe_injective <|
     (Hom.coe_stalkₗ φ x).trans (PresheafOfModules.coe_stalkMapCommRing x φ.val).symm
 
-/-- The stalk map sends the germ of a section `m` to the germ of `φ m`. -/
+/-- The stalk map sends the germ of a section {lean}`m` to the germ of $`\varphi m`. -/
 @[simp]
 theorem Hom.stalkₗ_germ (φ : M ⟶ N) (U : X.Opens) (x : X) (hx : x ∈ U) (m : Γ(M, U)) :
     φ.stalkₗ x (M.presheaf.germ U x hx m) = N.presheaf.germ U x hx (φ.app U m) :=
@@ -258,7 +270,7 @@ theorem Hom.stalkₗ_comp (φ : M ⟶ N) (ψ : N ⟶ P) (x : X) :
   obtain ⟨U, hxU, m, rfl⟩ := M.presheaf.exists_germ_eq m
   simp
 
-/-- An epimorphism of `𝒪_X`-modules is surjective on every stalk. -/
+/-- An epimorphism of $`\mathcal{O}_X`-modules is surjective on every stalk. -/
 theorem Hom.stalkₗ_surjective_of_epi (φ : M ⟶ N) [Epi φ] (x : X) :
     Function.Surjective (φ.stalkₗ x) := by
   have h := (TopCat.Sheaf.isLocallySurjective_iff_epi

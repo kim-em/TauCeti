@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import Mathlib.RingTheory.Flat.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed immersions between finite flat schemes of equal rank
@@ -18,7 +21,7 @@ and does not require local finite presentation. It detects when an inclusion of 
 closed subschemes is equality.
 
 The algebraic input is Mathlib's
-`Module.bijective_of_surjective_of_rankAtStalk_eq`.
+{name}`Module.bijective_of_surjective_of_rankAtStalk_eq`.
 -/
 
 public section
@@ -31,8 +34,8 @@ universe u
 
 variable {X Y S : Scheme.{u}}
 
-/-- The affine case of `Scheme.Hom.isIso_iff_finrank_comp_eq`: on coordinates a closed immersion is
-surjective, and equal ranks force injectivity. -/
+/-- The affine case of {forward}`Scheme.Hom.isIso_iff_finrank_comp_eq`: on coordinates a closed
+immersion is surjective, and equal ranks force injectivity. -/
 private theorem isIso_of_finrank_comp_eq_spec {R A B : CommRingCat.{u}} (i : Spec B ⟶ Spec A)
     (g : Spec A ⟶ Spec R) [IsClosedImmersion i] [IsFinite g] [Flat g] [Flat (i ≫ g)]
     (h : (i ≫ g).finrank = g.finrank) : IsIso i := by
@@ -70,8 +73,8 @@ private theorem isIso_of_finrank_comp_eq_spec {R A B : CommRingCat.{u}} (i : Spe
     RingHom.finrank_algebraMap] at hm
   exact hm.symm
 
-/-- Reduction of `Scheme.Hom.isIso_iff_finrank_comp_eq` over an affine base to the case of affine
-source and target: finite morphisms to an affine scheme have affine sources. -/
+/-- Reduction of {forward}`Scheme.Hom.isIso_iff_finrank_comp_eq` over an affine base to the case of
+affine source and target: finite morphisms to an affine scheme have affine sources. -/
 private theorem isIso_of_finrank_comp_eq_of_target_spec (i : X ⟶ Y) (g : Y ⟶ S)
     [IsClosedImmersion i] [IsFinite g] [Flat g] [Flat (i ≫ g)]
     (h : (i ≫ g).finrank = g.finrank) (hS : ∃ R, S = Spec R) : IsIso i := by

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
+set_option doc.verso true
+
 /-!
 # Quasi-separated morphisms
 
@@ -24,8 +26,8 @@ open _root_.AlgebraicGeometry
 
 universe u
 
-/-- The pullback of a quasi-separated morphism `f` along a morphism from a quasi-separated
-scheme `T` is quasi-separated. -/
+/-- The pullback of a quasi-separated morphism {lean}`f` along a morphism from a quasi-separated
+scheme {lean}`T` is quasi-separated. -/
 instance quasiSeparatedSpace_pullback {T X S : Scheme.{u}}
     (g : T ⟶ S) (f : X ⟶ S) [QuasiSeparatedSpace T] [QuasiSeparated f] :
     QuasiSeparatedSpace ↥(pullback g f) :=

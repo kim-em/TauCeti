@@ -9,13 +9,15 @@ import TauCeti.Algebra.Homology.DerivedCategory.ExactFunctor
 import TauCeti.Algebra.Homology.DerivedCategory.TStructure
 public import TauCeti.AlgebraicGeometry.Modules.Derived.Restrict
 
+set_option doc.verso true
+
 /-!
 # Local detection in the derived category of a scheme
 
 Derived restriction to the members of an open cover jointly detects isomorphisms and zero
 objects. These criteria reduce, via cohomology sheaves and the cone of a morphism, to the fact that
 a module sheaf is zero when its restrictions to an open cover are zero
-(`AlgebraicGeometry.Scheme.Modules.isZero_iff_of_iSup_eq_top`).
+({name}`AlgebraicGeometry.Scheme.Modules.isZero_iff_of_iSup_eq_top`).
 -/
 
 public section

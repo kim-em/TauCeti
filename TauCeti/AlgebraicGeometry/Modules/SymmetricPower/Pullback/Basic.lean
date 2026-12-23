@@ -8,28 +8,32 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Pullback.Stalk
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback comparison for symmetric powers of modules on schemes
 
-For a morphism of schemes `f : X ⟶ Y`, this file specializes the sheaf-theoretic comparison to
-the canonical natural map `f^* (Symⁿ M) ⟶ Symⁿ (f^* M)`. Its transpose is characterized by the
-pullback--pushforward adjunction equation. It is an isomorphism at every module in every degree,
-quasi-coherent or not, by the stalkwise computation on ringed spaces
-(`SheafOfModules.isIso_pullbackSymmetricPowerComparison`). In degree one it is the identity under
-the degree-one identifications, and in degree zero it is the identification `f^* 𝒪_Y ≅ 𝒪_X` of
-`SheafOfModules.pullbackObjUnitToUnit`.
+For a morphism of schemes $`f : X \longrightarrow Y`, this file specializes the sheaf-theoretic
+comparison to the canonical natural map
+$`f^*(\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n(f^* M)`. Its transpose is
+characterized by the pullback--pushforward adjunction equation. It is an isomorphism at every module
+in every degree, quasi-coherent or not, by the stalkwise computation on ringed spaces
+({name}`SheafOfModules.isIso_pullbackSymmetricPowerComparison`). In degree one it is the identity
+under the degree-one identifications, and in degree zero it is the identification
+$`f^* \mathcal{O}_Y \cong \mathcal{O}_X` of {name}`SheafOfModules.pullbackObjUnitToUnit`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.pullbackSymmetricPowerComparison`: the canonical comparison
-  between pullback and symmetric power;
-* `AlgebraicGeometry.Scheme.Modules.isIso_pullbackSymmetricPowerComparison`: it is a natural
-  isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Modules.pullbackSymmetricPowerComparison`: the canonical
+  comparison between pullback and symmetric power;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isIso_pullbackSymmetricPowerComparison`: it is a
+  natural isomorphism.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -44,8 +48,9 @@ noncomputable section
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- The canonical comparison `f^* (Symⁿ M) ⟶ Symⁿ (f^* M)` for modules on schemes, obtained
-from the sheaf comparison along `f.toRingCatSheafHom`. -/
+/-- The canonical comparison
+$`f^*(\operatorname{Sym}^n M) \longrightarrow \operatorname{Sym}^n(f^* M)` for modules on schemes,
+obtained from the sheaf comparison along {lean}`f.toRingCatSheafHom`. -/
 def pullbackSymmetricPowerComparison (n : ℕ) :
     SheafOfModules.symmetricPower Y.sheaf n ⋙ pullback f ⟶
       pullback f ⋙ SheafOfModules.symmetricPower X.sheaf n :=
@@ -71,7 +76,7 @@ instance isIso_pullbackSymmetricPowerComparison_app (n : ℕ) (M : Y.Modules) :
   NatIso.isIso_app_of_isIso (pullbackSymmetricPowerComparison f n) M
 
 /-- The mate of the scheme comparison under the pullback--pushforward adjunction is the
-pushforward comparison along `f.toRingCatSheafHom`. -/
+pushforward comparison along {lean}`f.toRingCatSheafHom`. -/
 -- Not a simp lemma: `mateEquiv_apply` expands its left-hand side first.
 theorem mateEquiv_pullbackSymmetricPowerComparison (n : ℕ) :
     mateEquiv (pullbackPushforwardAdjunction f) (pullbackPushforwardAdjunction f)
@@ -92,8 +97,8 @@ theorem unit_comp_pushforward_map_pullbackSymmetricPowerComparison_app
   SheafOfModules.unit_comp_pushforward_pullbackSymmetricPowerComparison
     (pullbackPushforwardAdjunction f) n M
 
-/-- In degree one, the pullback comparison is the identity of `f^* M`, read through the
-identifications `Sym¹ M ≅ M`. -/
+/-- In degree one, the pullback comparison is the identity of $`f^* M`, read through the
+identifications $`\operatorname{Sym}^1 M \cong M`. -/
 theorem pullbackSymmetricPowerComparison_app_comp_symmetricPowerOneIso (M : Y.Modules) :
     (pullbackSymmetricPowerComparison f 1).app M ≫
         (SheafOfModules.symmetricPowerOneIso X.sheaf).hom.app ((pullback f).obj M) =
@@ -102,8 +107,8 @@ theorem pullbackSymmetricPowerComparison_app_comp_symmetricPowerOneIso (M : Y.Mo
     (pullbackPushforwardAdjunction f) M
 
 /-- In degree zero, the pullback comparison for modules on schemes is the identification
-`f^* 𝒪_Y ⟶ 𝒪_X` of `SheafOfModules.pullbackObjUnitToUnit`, read through the identifications
-`Sym⁰ M ≅ 𝒪`. -/
+$`f^* \mathcal{O}_Y \longrightarrow \mathcal{O}_X` of {name}`SheafOfModules.pullbackObjUnitToUnit`,
+read through the identifications $`\operatorname{Sym}^0 M \cong \mathcal{O}`. -/
 @[reassoc]
 theorem pullbackSymmetricPowerComparison_app_comp_symmetricPowerZeroIso (M : Y.Modules) :
     (pullbackSymmetricPowerComparison f 0).app M ≫

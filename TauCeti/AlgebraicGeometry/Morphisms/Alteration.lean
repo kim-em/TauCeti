@@ -6,36 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.Modification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alterations
 
-A morphism of schemes `f : X ⟶ Y` is an *alteration* if it is proper, dominant, and finite over
-some nonempty open `U ⊆ Y` (Stacks, Definition 29.52.12 (0AB0), where `X` and `Y` are integral).
-For integral schemes this says that `f` is proper and surjective and that the function field of
-`X` is a finite extension of that of `Y`. Modifications of nonempty schemes are alterations; when
-`X` and `Y` are integral, the modifications are exactly the alterations of generic degree one.
-De Jong's theorem resolves singularities up to alterations.
+A morphism of schemes $`f : X \longrightarrow Y` is an _alteration_ if it is proper, dominant, and
+finite over some nonempty open $`U \subseteq Y` (Stacks, Definition 29.52.12 (0AB0), where $`X` and
+$`Y` are integral). For integral schemes this says that $`f` is proper and surjective and that the
+function field of $`X` is a finite extension of that of $`Y`. Modifications of nonempty schemes are
+alterations; when $`X` and $`Y` are integral, the modifications are exactly the alterations of
+generic degree one. De Jong's theorem resolves singularities up to alterations.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.IsAlteration f`: `f` is proper, dominant, and finite over a nonempty
-  open of its target.
+* {forward_lean}`TauCeti.AlgebraicGeometry.IsAlteration f`: $`f` is proper, dominant, and finite
+  over a nonempty open of its target.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isAlteration_iff`: unfolds `IsAlteration f` into its defining
+* {forward}`TauCeti.AlgebraicGeometry.isAlteration_iff`: unfolds
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.IsAlteration)}`IsAlteration f` into its defining
   conditions.
-* `TauCeti.AlgebraicGeometry.IsModification.isAlteration`: a modification of a nonempty scheme is
-  an alteration.
-* `TauCeti.AlgebraicGeometry.isAlteration_of_isFinite`: a finite dominant morphism to a nonempty
-  scheme is an alteration. `TauCeti/Examples/AlgebraicGeometry/Morphisms/Alteration.lean` applies
-  it to `Spec ℂ ⟶ Spec ℝ`, an alteration of generic degree two.
+* {forward}`TauCeti.AlgebraicGeometry.IsModification.isAlteration`: a modification of a nonempty
+  scheme is an alteration.
+* {forward}`TauCeti.AlgebraicGeometry.isAlteration_of_isFinite`: a finite dominant morphism to a
+  nonempty scheme is an alteration.
+  {module -checked}`TauCeti.Examples.AlgebraicGeometry.Morphisms.Alteration` applies it to
+  $`\operatorname{Spec} \mathbb{C} \longrightarrow \operatorname{Spec} \mathbb{R}`, an alteration of
+  generic degree two.
 
 ## References
 
 * [Stacks Project, Definition 29.52.12](https://stacks.math.columbia.edu/tag/0AB0).
-* A. J. de Jong, *Smoothness, semi-stability and alterations*, Publ. Math. IHÉS 83 (1996),
+* A. J. de Jong, _Smoothness, semi-stability and alterations_, Publ. Math. IHÉS 83 (1996),
   2.20.
 -/
 
@@ -49,15 +55,15 @@ universe u
 
 variable {X Y : Scheme.{u}}
 
-/-- A morphism of schemes `f : X ⟶ Y` is an *alteration* if it is proper, dominant, and finite
-over some nonempty open `U ⊆ Y`. Stacks, Definition 29.52.12 (0AB0), where `X` and `Y` are
-integral. -/
+/-- A morphism of schemes $`f : X \longrightarrow Y` is an _alteration_ if it is proper, dominant,
+and finite over some nonempty open $`U \subseteq Y`. Stacks, Definition 29.52.12 (0AB0), where
+{lean}`X` and {lean}`Y` are integral. -/
 @[stacks 0AB0]
 class IsAlteration (f : X ⟶ Y) : Prop extends IsProper f, IsDominant f where
   exists_isFinite_morphismRestrict : ∃ U : Y.Opens, (U : Set Y).Nonempty ∧ IsFinite (f ∣_ U)
 
-/-- `f` is an alteration if and only if it is proper, dominant, and finite over some nonempty open
-of its target. -/
+/-- {lean}`f` is an alteration if and only if it is proper, dominant, and finite over some nonempty
+open of its target. -/
 theorem isAlteration_iff (f : X ⟶ Y) :
     IsAlteration f ↔
       IsProper f ∧ IsDominant f ∧ ∃ U : Y.Opens, (U : Set Y).Nonempty ∧ IsFinite (f ∣_ U) :=

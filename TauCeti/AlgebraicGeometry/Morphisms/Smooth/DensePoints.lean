@@ -12,32 +12,39 @@ import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of geometric points of a smooth scheme over a domain
 
-Let `k` be a commutative ring contained in a separably closed field `K`, for instance a valuation
-ring `k` of `K = ℂ`, and let `X` be a smooth scheme over `k`. Then the `K`-points of `X` over `k`
-are dense in `X`, in the Zariski topology of the whole scheme `X` and not only of its generic
-fibre. So two morphisms from `X` to a separated scheme that agree on all `K`-points are equal.
+Let $`k` be a commutative ring contained in a separably closed field $`K`, for instance a valuation
+ring $`k` of $`K = \mathbb{C}`, and let $`X` be a smooth scheme over $`k`. Then the $`K`-points of
+$`X` over $`k` are dense in $`X`, in the Zariski topology of the whole scheme $`X` and not only of
+its generic fibre. So two morphisms from $`X` to a separated scheme that agree on all $`K`-points
+are equal.
 
-The base change of `X` to `K` is smooth over the separably closed field `K`, so its rational
-points are dense (`AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`). The projection
-from the base change to `X` is dominant, as `Spec K ⟶ Spec k` is dominant and the smooth morphism
-`X ⟶ Spec k` is open (`AlgebraicGeometry.IsDominant.pullback_fst_of_isOpenMap`).
+The base change of $`X` to $`K` is smooth over the separably closed field $`K`, so its rational
+points are dense ({name}`AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`). The projection
+from the base change to $`X` is dominant, as
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k` is dominant and the smooth morphism
+$`X \longrightarrow \operatorname{Spec} k` is open
+({name}`AlgebraicGeometry.IsDominant.pullback_fst_of_isOpenMap`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.denseRange_points`: for `X` smooth over `k` and `K` separably
-  closed, the `K`-points of `X` are dense.
-* `AlgebraicGeometry.Scheme.Hom.dense_iUnion_range_points`: the same, as the density of the union
-  of the images of the `K`-points.
-* `AlgebraicGeometry.Scheme.Hom.ext_of_points`: for `X` smooth over `k` and `K` separably closed,
-  two morphisms from `X` that agree over a separated morphism and on all `K`-points are equal.
+* {forward}`AlgebraicGeometry.Scheme.Hom.denseRange_points`: for $`X` smooth over $`k` and $`K`
+  separably closed, the $`K`-points of $`X` are dense.
+* {forward}`AlgebraicGeometry.Scheme.Hom.dense_iUnion_range_points`: the same, as the density of the
+  union of the images of the $`K`-points.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ext_of_points`: for $`X` smooth over $`k` and $`K`
+  separably closed, two morphisms from $`X` that agree over a separated morphism and on all
+  $`K`-points are equal.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 2.2, Corollary 13: on a smooth
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 2.2, Corollary 13: on a smooth
   scheme over a field, the closed points with separable residue field are dense.
 -/
 
@@ -52,8 +59,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
   {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
-/-- **Density of geometric points.** For a scheme `X` smooth over a ring `k` contained in a
-separably closed field `K`, the images of the `K`-points of `X` over `k` are dense in `X`. -/
+/-- *Density of geometric points.* For a scheme {lean}`X` smooth over a ring {lean}`k` contained in
+a separably closed field {lean}`K`, the images of the {lean}`K`-points of {lean}`X` over {lean}`k`
+are dense in {lean}`X`. -/
 theorem denseRange_points [IsSepClosed K] [Smooth f] :
     DenseRange fun x : Points (R := K) f ↦ x.val default := by
   -- `Spec K ⟶ Spec k` is dominant and `f` is open, so the base change `X_K ⟶ X` is dominant
@@ -68,16 +76,17 @@ theorem denseRange_points [IsSepClosed K] [Smooth f] :
     rw [Category.assoc, pullback.condition, reassoc_of% s.property]
   exact ⟨⟨_, hs⟩, Scheme.Hom.comp_apply _ _ _⟩
 
-/-- For a scheme `X` smooth over a ring `k` contained in a separably closed field `K`, the union
-of the images of the `K`-points of `X` over `k` is dense in `X`. -/
+/-- For a scheme {lean}`X` smooth over a ring {lean}`k` contained in a separably closed field
+{lean}`K`, the union of the images of the {lean}`K`-points of {lean}`X` over {lean}`k` is dense in
+{lean}`X`. -/
 theorem dense_iUnion_range_points [IsSepClosed K] [Smooth f] :
     Dense (⋃ x : Points (R := K) f, Set.range x.val) :=
   (denseRange_points f).mono (Set.range_subset_iff.2 fun x ↦
     Set.mem_iUnion.2 ⟨x, default, rfl⟩)
 
-/-- Let `X` be smooth over a ring `k` contained in a separably closed field `K`. Two morphisms
-`g h : X ⟶ Y` that agree over a separated morphism `s : Y ⟶ Z` and on all `K`-points of `X` over
-`k` are equal. -/
+/-- Let {lean}`X` be smooth over a ring {lean}`k` contained in a separably closed field {lean}`K`.
+Two morphisms $`g h : X \longrightarrow Y` that agree over a separated morphism
+$`s : Y \longrightarrow Z` and on all {lean}`K`-points of {lean}`X` over {lean}`k` are equal. -/
 theorem ext_of_points [IsSepClosed K] [Smooth f] {Y Z : Scheme.{u}} {g h : X ⟶ Y} (s : Y ⟶ Z)
     [IsSeparated s] (hs : g ≫ s = h ≫ s)
     (hgh : ∀ x : Points (R := K) f, x.val ≫ g = x.val ≫ h) : g = h := by

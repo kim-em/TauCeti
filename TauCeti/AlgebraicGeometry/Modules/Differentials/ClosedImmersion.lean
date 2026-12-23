@@ -9,22 +9,27 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.Pullback
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent map of a closed immersion is surjective
 
-For a closed immersion `i : Z ⟶ X` over `Spec R`, the cotangent map
-`cotangentMap R i : i^* Ω_{X/R} ⟶ Ω_{Z/R}` is an epimorphism of `𝒪_Z`-modules (Stacks, Lemma
-29.33.15 (01UZ)). Over an affine open `V` of `X`, `Γ(X, V) → Γ(Z, i⁻¹ V)` is surjective and the
-map on sections over `i⁻¹ V` is `KaehlerDifferential.mapBaseChange`, which is surjective by
-`KaehlerDifferential.mapBaseChange_surjective`; the opens `i⁻¹ V` form a basis of `Z`.
+For a closed immersion $`i : Z \longrightarrow X` over $`\operatorname{Spec} R`, the cotangent map
+$`\operatorname{cotangentMap}(R, i) : i^* \Omega_{X/R} \longrightarrow \Omega_{Z/R}` is an
+epimorphism of $`\mathcal{O}_Z`-modules (Stacks, Lemma 29.33.15 (01UZ)). Over an affine open $`V` of
+$`X`, $`\Gamma(X, V) \to \Gamma(Z, i^{-1} V)` is surjective and the map on sections over $`i^{-1} V`
+is {name}`KaehlerDifferential.mapBaseChange`, which is surjective by
+{name}`KaehlerDifferential.mapBaseChange_surjective`; the opens $`i^{-1} V` form a basis of $`Z`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.surjective_cotangentMap_app_preimage`: for a closed immersion `i` and
-  an affine open `V` of `X`, `cotangentMap R i` is surjective on the sections over `i⁻¹ V`.
-* `TauCeti.AlgebraicGeometry.epi_cotangentMap_of_isClosedImmersion`: for a closed immersion `i`,
-  `cotangentMap R i` is an epimorphism.
+* {forward}`TauCeti.AlgebraicGeometry.surjective_cotangentMap_app_preimage`: for a closed immersion
+  $`i` and an affine open $`V` of $`X`, $`\operatorname{cotangentMap}(R, i)` is surjective on the
+  sections over $`i^{-1} V`.
+* {forward}`TauCeti.AlgebraicGeometry.epi_cotangentMap_of_isClosedImmersion`: for a closed immersion
+  $`i`, $`\operatorname{cotangentMap}(R, i)` is an epimorphism.
 
 ## References
 
@@ -44,9 +49,10 @@ namespace AlgebraicGeometry
 variable (R : Type u) [CommRing R] {X Z : Scheme.{u}} [X.Over (Spec (.of R))]
   [Z.Over (Spec (.of R))] (i : Z ⟶ X) [i.IsOver (Spec (.of R))] [IsClosedImmersion i]
 
-/-- For a closed immersion `i : Z ⟶ X` over `Spec R` and an affine open `V` of `X`, the cotangent
-map `cotangentMap R i` is surjective on the sections over `i⁻¹ V`: there it is
-`KaehlerDifferential.mapBaseChange` for the surjection `Γ(X, V) → Γ(Z, i⁻¹ V)`. -/
+/-- For a closed immersion $`i : Z \longrightarrow X` over $`\operatorname{Spec} R` and an affine
+open {lean}`V` of {lean}`X`, the cotangent map {lean}`cotangentMap R i` is surjective on the
+sections over $`i^{-1} V`: there it is {name}`KaehlerDifferential.mapBaseChange` for the surjection
+$`\Gamma(X, V) \to \Gamma(Z, i^{-1} V)`. -/
 theorem surjective_cotangentMap_app_preimage (V : X.affineOpens) :
     Function.Surjective ((cotangentMap R i).app (i ⁻¹ᵁ V.val)) := by
   let U : Z.affineOpens := ⟨i ⁻¹ᵁ V.val, V.property.preimage i⟩
@@ -65,9 +71,10 @@ theorem surjective_cotangentMap_app_preimage (V : X.affineOpens) :
   rw [cotangentMap_app_pullbackRelativeDifferentialsSectionsEquiv R i V U le_rfl ω, hω,
     LinearEquiv.apply_symm_apply]
 
-/-- **The cotangent map of a closed immersion is surjective** (Stacks, Lemma 29.33.15 (01UZ)): for
-a closed immersion `i : Z ⟶ X` over `Spec R`, `cotangentMap R i : i^* Ω_{X/R} ⟶ Ω_{Z/R}` is an
-epimorphism of `𝒪_Z`-modules. -/
+/-- *The cotangent map of a closed immersion is surjective* (Stacks, Lemma 29.33.15 (01UZ)): for a
+closed immersion $`i : Z \longrightarrow X` over $`\operatorname{Spec} R`,
+$`\operatorname{cotangentMap}(R, i) : i^* \Omega_{X/R} \longrightarrow \Omega_{Z/R}` is an
+epimorphism of $`\mathcal{O}_Z`-modules. -/
 theorem epi_cotangentMap_of_isClosedImmersion : Epi (cotangentMap R i) := by
   exact Scheme.Modules.Hom.epi_of_surjective_app_of_isBasis _
     (i.isBasis_range_preimage_affineOpens_of_isInducing i.isEmbedding.isInducing)

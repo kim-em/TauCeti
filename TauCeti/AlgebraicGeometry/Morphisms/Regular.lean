@@ -9,15 +9,19 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import TauCeti.Algebra.DualNumber.Basic
 public import TauCeti.RingTheory.RegularLocalRing.RegularAlgebraMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity on affine sections of scheme morphisms
 
-`TauCeti.AlgebraicGeometry.AffineSectionsRegular` requires `RingHom.RegularAlgebraMap`
-on the section maps of compatible affine opens. The theorem
-`TauCeti.AlgebraicGeometry.AffineSectionsRegular.iff_affineLocally` connects this condition
-to Mathlib’s `affineLocally`. Smooth morphisms satisfy the condition, and morphisms
-satisfying it are flat. The comparison with fibrewise regularity is not established here.
+{forward}`TauCeti.AlgebraicGeometry.AffineSectionsRegular` requires
+{name}`RingHom.RegularAlgebraMap` on the section maps of compatible affine opens. The theorem
+{forward}`TauCeti.AlgebraicGeometry.AffineSectionsRegular.iff_affineLocally` connects this condition
+to Mathlib’s {name (full := AlgebraicGeometry.affineLocally)}`affineLocally`. Smooth morphisms
+satisfy the condition, and morphisms satisfying it are flat. The comparison with fibrewise
+regularity is not established here.
 
 ## References
 
@@ -35,9 +39,9 @@ universe u
 
 variable {X Y : Scheme.{u}}
 
-/-- The affine-section condition for regularity: for each affine open `U` of the target
-and affine open `V` of the source contained in `f ⁻¹ᵁ U`, the section map
-from `Γ(Y, U)` to `Γ(X, V)` is regular. This is the affine condition in
+/-- The affine-section condition for regularity: for each affine open $`U` of the target
+and affine open $`V` of the source contained in {forward_lean}`f ⁻¹ᵁ U`, the section map
+from $`\Gamma(Y, U)` to $`\Gamma(X, V)` is regular. This is the affine condition in
 Stacks Project, Tag 07R8, not the fibrewise definition in Tag 07R7.
 No finite-presentation hypothesis is imposed. -/
 class AffineSectionsRegular (f : X ⟶ Y) : Prop where
@@ -47,7 +51,7 @@ class AffineSectionsRegular (f : X ⟶ Y) : Prop where
       (f.appLE U V e).hom.RegularAlgebraMap
 
 /-- Regularity of all compatible affine section maps is the specialization of
-`affineLocally` to `RingHom.RegularAlgebraMap`. -/
+{name}`affineLocally` to {name}`RingHom.RegularAlgebraMap`. -/
 theorem AffineSectionsRegular.iff_affineLocally (f : X ⟶ Y) :
     AffineSectionsRegular f ↔ affineLocally RingHom.RegularAlgebraMap f := by
   rw [affineLocally_iff_forall_isAffineOpen]

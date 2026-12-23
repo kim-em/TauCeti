@@ -12,32 +12,40 @@ import TauCeti.Algebra.Module.PseudoCoherent.Homology
 import TauCeti.AlgebraicGeometry.Cohomology.SectionsHomology
 import TauCeti.AlgebraicGeometry.VectorBundle.Free.OpenSections
 import TauCeti.CategoryTheory.ObjectProperty.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-coherent complexes concentrated in one degree
 
-An `𝒪_X`-module `F` on a scheme `X`, placed in a single degree `n`, is a pseudo-coherent object of
-the derived category `D(𝒪_X)` if and only if `F` is a pseudo-coherent module sheaf, that is, `F` has
-local resolutions `⋯ → 𝒪_U^{a₁} → 𝒪_U^{a₀} → F|_U → 0` by free modules of finite rank
-(`TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj_iff`;
+An $`\mathcal{O}_X`-module $`F` on a scheme $`X`, placed in a single degree $`n`, is a
+pseudo-coherent object of the derived category $`D(\mathcal{O}_X)` if and only if $`F` is a
+pseudo-coherent module sheaf, that is, $`F` has local resolutions
+$`\cdots \to \mathcal{O}_U^{a_1} \to \mathcal{O}_U^{a_0} \to F|_U \to 0` by free modules of finite
+rank
+({forward}`TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj_iff`;
 compare Stacks, Section 36.10, Tag 08E4).
 
-The forward direction, `isPseudoCoherentComplex_singleFunctor_obj`, places the local resolutions
-in nonpositive degrees. For the converse, a pseudo-coherent `F[-n]` is represented, on an affine
-open `U`, by a bounded above complex `P` of free `𝒪_U`-modules of finite rank, whose cohomology is
-that of `F[-n]`: `P` is exact outside degree `n` and `Hⁿ(P) ≅ F|_U`. On an affine scheme global
-sections are exact on quasi-coherent modules, so `Γ(U, P)` is a bounded above complex of finite
-free `Γ(U, 𝒪_U)`-modules, exact outside degree `n`, with `Hⁿ(Γ(U, P)) ≅ Γ(U, F)`. This module is
-pseudo-coherent by `TauCeti.Huber.IsPseudoCoherentOver.homology`, and a quasi-coherent module on
-an affine scheme with pseudo-coherent global sections has a finite free resolution.
+The forward direction,
+{name (full := TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj)}`isPseudoCoherentComplex_singleFunctor_obj`,
+places the local resolutions in nonpositive degrees. For the converse, a pseudo-coherent $`F[-n]` is
+represented, on an affine open $`U`, by a bounded above complex $`P` of free
+$`\mathcal{O}_U`-modules of finite rank, whose cohomology is that of $`F[-n]`: $`P` is exact outside
+degree $`n` and $`H^n(P) \cong F|_U`. On an affine scheme global sections are exact on
+quasi-coherent modules, so $`\Gamma(U, P)` is a bounded above complex of finite free
+$`\Gamma(U, \mathcal{O}_U)`-modules, exact outside degree $`n`, with
+$`H^n(\Gamma(U, P)) \cong \Gamma(U, F)`. This module is pseudo-coherent by
+{name}`TauCeti.Huber.IsPseudoCoherentOver.homology`, and a quasi-coherent module on an affine scheme
+with pseudo-coherent global sections has a finite free resolution.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.hasFiniteFreeResolution_homology`: on an affine scheme, the
-  cohomology sheaf `Hⁿ(P)` of a bounded above complex `P` of free modules of finite rank that is
-  exact outside degree `n` has a finite free resolution.
-* `TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj_iff`: a
-  module sheaf placed in one degree is a pseudo-coherent complex if and only if it is a
+* {forward}`AlgebraicGeometry.Scheme.Modules.hasFiniteFreeResolution_homology`: on an affine scheme,
+  the cohomology sheaf $`H^n(P)` of a bounded above complex $`P` of free modules of finite rank that
+  is exact outside degree $`n` has a finite free resolution.
+* {forward}`TauCeti.AlgebraicGeometry.PseudoCoherence.isPseudoCoherentComplex_singleFunctor_obj_iff`:
+  a module sheaf placed in one degree is a pseudo-coherent complex if and only if it is a
   pseudo-coherent module sheaf.
 
 ## References
@@ -59,8 +67,9 @@ variable {X : Scheme.{u}}
 open TauCeti.AlgebraicGeometry.Scheme.Modules
   (preservesLeftHomologyOf_sectionsFunctor_of_isQuasicoherent)
 
-/-- On an affine scheme, let `P` be a bounded above complex of free modules of finite rank that is
-exact in every degree except `n`. Then its cohomology sheaf `Hⁿ(P)` has a finite free resolution. -/
+/-- On an affine scheme, let {lean}`P` be a bounded above complex of free modules of finite rank
+that is exact in every degree except {lean}`n`. Then its cohomology sheaf $`H^n(P)` has a finite
+free resolution. -/
 theorem hasFiniteFreeResolution_homology [IsAffine X] (P : CochainComplex X.Modules ℤ) (N n : ℤ)
     [P.IsStrictlyLE N]
     (hfree : ∀ i, ∃ ι : Type u, Finite ι ∧
@@ -103,10 +112,10 @@ open _root_.AlgebraicGeometry Scheme.Modules
 
 variable {X : Scheme.{u}} [HasDerivedCategory.{w} X.Modules]
 
-/-- **A module sheaf in one degree is a pseudo-coherent complex if and only if it is
-pseudo-coherent.** For an `𝒪_X`-module `F` and `n : ℤ`, the object `F[-n]` of `D(𝒪_X)` is
-pseudo-coherent exactly when `F` has local resolutions by free modules of finite rank (Stacks,
-Section 36.10, Tag 08E4). -/
+/-- *A module sheaf in one degree is a pseudo-coherent complex if and only if it is
+pseudo-coherent.* For an $`\mathcal{O}_X`-module {lean}`F` and $`n : \mathbb{Z}`, the object
+$`F[-n]` of $`D(\mathcal{O}_X)` is pseudo-coherent exactly when {lean}`F` has local resolutions by
+free modules of finite rank (Stacks, Section 36.10, Tag 08E4). -/
 theorem isPseudoCoherentComplex_singleFunctor_obj_iff (F : X.Modules) (n : ℤ) :
     IsPseudoCoherentComplex ((singleFunctor X.Modules n).obj F) ↔ F.IsPseudoCoherent := by
   refine ⟨fun h ↦ isPseudoCoherent_iff.2 fun x ↦ ?_,

@@ -8,38 +8,56 @@ module
 public import TauCeti.Algebra.Homology.DerivedCategory.Equivalence
 public import TauCeti.Algebra.Homology.HomotopyCategory.Functor
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Coherence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived restriction to open subschemes
 
-For an open immersion `f : X ⟶ Y`, restriction of module sheaves
-`AlgebraicGeometry.Scheme.Modules.restrictFunctor f` is exact: it is a left adjoint in Mathlib, and
-additive and a right adjoint in Tau Ceti (`Scheme.Modules.restrictFunctorIsRightAdjoint`). Its
-derived functor `AlgebraicGeometry.Scheme.Hom.derivedRestrict f : D(𝒪_Y) ⥤ D(𝒪_X)`,
-`K ↦ K|_X`, is Mathlib's `Functor.mapDerivedCategory`, so it is a triangulated functor and Mathlib's
-API for derived functors of exact functors applies to it directly: on complexes through
-`Functor.mapDerivedCategoryFactors`, and on sheaves placed in one degree through
-`Functor.mapDerivedCategorySingleFunctor`. Derived restriction restricts objects and morphisms of
-derived categories; the following comparisons identify iterated restrictions with direct ones.
+For an open immersion $`f : X \longrightarrow Y`, restriction of module sheaves
+{name}`AlgebraicGeometry.Scheme.Modules.restrictFunctor` $`f` is exact: it is a left adjoint in
+Mathlib, and additive and a right adjoint in Tau Ceti
+({name (full := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsRightAdjoint)}`Scheme.Modules.restrictFunctorIsRightAdjoint`).
+Its derived functor {forward}`AlgebraicGeometry.Scheme.Hom.derivedRestrict` $`f`
+$`: D(\mathcal{O}_Y) \to D(\mathcal{O}_X)`, $`K \mapsto K|_X`, is Mathlib's
+{name (full := CategoryTheory.Functor.mapDerivedCategory)}`Functor.mapDerivedCategory`, so it is a
+triangulated functor and Mathlib's API for derived functors of exact functors applies to it
+directly: on complexes through
+{name (full := CategoryTheory.Functor.mapDerivedCategoryFactors)}`Functor.mapDerivedCategoryFactors`,
+and on sheaves placed in one degree through
+{name (full := CategoryTheory.Functor.mapDerivedCategorySingleFunctor)}`Functor.mapDerivedCategorySingleFunctor`.
+Derived restriction restricts objects and morphisms of derived categories; the following comparisons
+identify iterated restrictions with direct ones.
 
-* `Scheme.Hom.derivedRestrictComp f g h w`: for open immersions with `w : f ≫ g = h`, the
-  comparison `(K|_Y)|_X ≅ K|_X` induced by `Scheme.Modules.restrictFunctorComp` and
-  `Scheme.Modules.restrictFunctorCongr`, with its values on complexes, on complexes in the
-  homotopy category, and on sheaves placed in one degree.
-* `Scheme.Hom.restrictIsoDerivedRestrict`: an isomorphism `P ≅ E|_Y` of a complex with a derived
-  restriction restricts along `X ⟶ Y` to an isomorphism `P|_X ≅ E|_X`.
-* `Scheme.derivedRestrictId X`: derived restriction along the identity of `X` is the identity.
-* `Scheme.derivedRestrictIdObjQObjIsoStandard`: identity restriction into the standard derived
-  category gives the standard localization of the same complex.
-* `Scheme.Hom.derivedRestrictComp_associativity`: for three composable open immersions the two
-  comparisons of the threefold restriction with the restriction along the composite agree;
-  `TauCeti.AlgebraicGeometry.Coherent.derivedRestrictComp_homOfLE_associativity` is the case of
-  nested opens `W ≤ V ≤ U` of a scheme, `((K|_U)|_V)|_W ≅ K|_W`.
-* `Scheme.Hom.derivedRestrictComp_id_comp`, `Scheme.Hom.derivedRestrictComp_comp_id`: for a
-  composite with an identity, the comparison is induced by `Scheme.derivedRestrictId`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.derivedRestrictComp` $`f`, $`g`, $`h`, $`w`: for open
+  immersions with $`w : f \gg g = h`, the comparison $`(K|_Y)|_X \cong K|_X` induced by
+  {name (full := AlgebraicGeometry.Scheme.Modules.restrictFunctorComp)}`Scheme.Modules.restrictFunctorComp`
+  and
+  {name (full := AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr)}`Scheme.Modules.restrictFunctorCongr`,
+  with its values on complexes, on complexes in the homotopy category, and on sheaves placed in one
+  degree.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.restrictIsoDerivedRestrict)}`Scheme.Hom.restrictIsoDerivedRestrict`:
+  an isomorphism $`P \cong E|_Y` of a complex with a derived restriction restricts along
+  $`X \longrightarrow Y` to an isomorphism $`P|_X \cong E|_X`.
+* {forward (full := AlgebraicGeometry.Scheme.derivedRestrictId)}`Scheme.derivedRestrictId` $`X`:
+  derived restriction along the identity of $`X` is the identity.
+* {forward (full := AlgebraicGeometry.Scheme.derivedRestrictIdObjQObjIsoStandard)}`Scheme.derivedRestrictIdObjQObjIsoStandard`:
+  identity restriction into the standard derived category gives the standard localization of the
+  same complex.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.derivedRestrictComp_associativity)}`Scheme.Hom.derivedRestrictComp_associativity`:
+  for three composable open immersions the two comparisons of the threefold restriction with the
+  restriction along the composite agree;
+  {forward}`TauCeti.AlgebraicGeometry.Coherent.derivedRestrictComp_homOfLE_associativity` is the
+  case of nested opens $`W \le V \le U` of a scheme, $`((K|_U)|_V)|_W \cong K|_W`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.derivedRestrictComp_id_comp)}`Scheme.Hom.derivedRestrictComp_id_comp`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.derivedRestrictComp_comp_id)}`Scheme.Hom.derivedRestrictComp_comp_id`:
+  for a composite with an identity, the comparison is induced by
+  {forward (full := AlgebraicGeometry.Scheme.derivedRestrictId)}`Scheme.derivedRestrictId`.
 * Derived restriction along an isomorphism of schemes is an equivalence, obtained from the
-  equivalence `Scheme.Modules.restrictEquivalence` of categories of module sheaves; for instance
-  restriction to the open `⊤` is.
+  equivalence
+  {name (full := AlgebraicGeometry.Scheme.Modules.restrictEquivalence)}`Scheme.Modules.restrictEquivalence`
+  of categories of module sheaves; for instance restriction to the open $`\top` is.
 
 These comparisons are used to formulate the gluing of morphisms and objects of derived
 categories of module sheaves along open covers.
@@ -64,19 +82,20 @@ variable {X Y Z T : Scheme.{u}} [HasDerivedCategory.{w₁} X.Modules]
   [HasDerivedCategory.{w₂} Y.Modules] [HasDerivedCategory.{w₃} Z.Modules]
   [HasDerivedCategory.{w₄} T.Modules]
 
-/-- Derived restriction `K ↦ K|_X` along an open immersion `f : X ⟶ Y`: the functor
-`D(𝒪_Y) ⥤ D(𝒪_X)` induced by the exact functor `Scheme.Modules.restrictFunctor f`. It is an
-abbreviation, so that Mathlib's API for `Functor.mapDerivedCategory` (its shift and triangulated
-structure, its values on complexes and on sheaves in one degree) applies to it. -/
+/-- Derived restriction $`K \mapsto K|_X` along an open immersion $`f : X \longrightarrow Y`: the
+functor $`D(\mathcal{O}_Y) \to D(\mathcal{O}_X)` induced by the exact functor
+{lean}`Scheme.Modules.restrictFunctor f`. It is an abbreviation, so that Mathlib's API for
+{name}`Functor.mapDerivedCategory` (its shift and triangulated structure, its values on complexes
+and on sheaves in one degree) applies to it. -/
 noncomputable abbrev derivedRestrict (f : X ⟶ Y) [IsOpenImmersion f] :
     DerivedCategory Y.Modules ⥤ DerivedCategory X.Modules :=
   (Modules.restrictFunctor f).mapDerivedCategory
 
-/-- For open immersions `f : X ⟶ Y`, `g : Y ⟶ Z` and `h : X ⟶ Z` with `f ≫ g = h`, the
-comparison `(K|_Y)|_X ≅ K|_X` of derived restrictions: Mathlib's
-`Functor.mapDerivedCategoryCompIso` followed by the natural isomorphism induced by the comparison
-`Scheme.Modules.restrictFunctorComp` and `Scheme.Modules.restrictFunctorCongr` of restrictions of
-module sheaves. -/
+/-- For open immersions $`f : X \longrightarrow Y`, $`g : Y \longrightarrow Z` and
+$`h : X \longrightarrow Z` with $`f \gg g = h`, the comparison $`(K|_Y)|_X \cong K|_X` of derived
+restrictions: Mathlib's {name}`Functor.mapDerivedCategoryCompIso` followed by the natural
+isomorphism induced by the comparison {name}`Scheme.Modules.restrictFunctorComp` and
+{name}`Scheme.Modules.restrictFunctorCongr` of restrictions of module sheaves. -/
 noncomputable def derivedRestrictComp (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : f ≫ g = h)
     [IsOpenImmersion f] [IsOpenImmersion g] [IsOpenImmersion h] :
     g.derivedRestrict ⋙ f.derivedRestrict ≅ h.derivedRestrict :=
@@ -88,26 +107,26 @@ section
 variable (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : f ≫ g = h)
     [IsOpenImmersion f] [IsOpenImmersion g] [IsOpenImmersion h]
 
-/-- `derivedRestrictComp` is the composite of `Functor.mapDerivedCategoryCompIso` with the
-natural transformation induced by the comparison of restrictions of module sheaves. -/
+/-- {name}`derivedRestrictComp` is the composite of {name}`Functor.mapDerivedCategoryCompIso` with
+the natural transformation induced by the comparison of restrictions of module sheaves. -/
 lemma derivedRestrictComp_hom :
     (derivedRestrictComp f g h w).hom = (Functor.mapDerivedCategoryCompIso _ _).hom ≫
       NatTrans.mapDerivedCategory
         ((restrictFunctorComp f g).inv ≫ (restrictFunctorCongr w).hom) := by
   simp [derivedRestrictComp]
 
-/-- The inverse of `derivedRestrictComp` is the natural transformation induced by the inverse
+/-- The inverse of {name}`derivedRestrictComp` is the natural transformation induced by the inverse
 comparison of restrictions of module sheaves, followed by the inverse of
-`Functor.mapDerivedCategoryCompIso`. -/
+{name}`Functor.mapDerivedCategoryCompIso`. -/
 lemma derivedRestrictComp_inv :
     (derivedRestrictComp f g h w).inv = NatTrans.mapDerivedCategory
         ((restrictFunctorCongr w).inv ≫ (restrictFunctorComp f g).hom) ≫
       (Functor.mapDerivedCategoryCompIso _ _).inv := by
   simp [derivedRestrictComp]
 
-/-- On a complex `K`, the comparison `derivedRestrictComp` is the localization of the termwise
-comparison of restrictions of module sheaves, up to the identifications of derived restriction on
-complexes. -/
+/-- On a complex {lean}`K`, the comparison {name}`derivedRestrictComp` is the localization of the
+termwise comparison of restrictions of module sheaves, up to the identifications of derived
+restriction on complexes. -/
 @[reassoc]
 lemma derivedRestrictComp_hom_app_Q_obj (K : CochainComplex Z.Modules ℤ) :
     (derivedRestrictComp f g h w).hom.app (Q.obj K) =
@@ -120,9 +139,10 @@ lemma derivedRestrictComp_hom_app_Q_obj (K : CochainComplex Z.Modules ℤ) :
   rw [derivedRestrictComp_hom, NatTrans.comp_app]
   exact Functor.mapDerivedCategoryCompIso_hom_app_comp_mapDerivedCategory_app_Q_obj _ _ _ K
 
-/-- On a module sheaf `M` placed in degree `n`, the comparison `derivedRestrictComp` is the
-comparison `(M|_Y)|_X ≅ M|_X` of restrictions of `M` placed in degree `n`, up to the
-identifications of derived restriction on sheaves in one degree. -/
+/-- On a module sheaf {lean}`M` placed in degree {lean}`n`, the comparison
+{name}`derivedRestrictComp` is the comparison $`(M|_Y)|_X \cong M|_X` of restrictions of {lean}`M`
+placed in degree {lean}`n`, up to the identifications of derived restriction on sheaves in one
+degree. -/
 @[reassoc]
 lemma derivedRestrictComp_hom_app_singleFunctor_obj (M : Z.Modules) (n : ℤ) :
     (derivedRestrictComp f g h w).hom.app ((singleFunctor _ n).obj M) =
@@ -136,10 +156,10 @@ lemma derivedRestrictComp_hom_app_singleFunctor_obj (M : Z.Modules) (n : ℤ) :
     Functor.mapDerivedCategoryCompIso_hom_app_comp_mapDerivedCategorySingleFunctor_hom_app_assoc,
     NatTrans.comp_app]
 
-/-- On the image of a complex `K` in the homotopy category, the comparison `derivedRestrictComp` is
-the localization of the termwise comparison of restrictions of module sheaves, up to the
-identifications `Functor.mapDerivedCategoryFactorsh` of derived restriction on the homotopy
-category. -/
+/-- On the image of a complex {lean}`K` in the homotopy category, the comparison
+{name}`derivedRestrictComp` is the localization of the termwise comparison of restrictions of module
+sheaves, up to the identifications {name}`Functor.mapDerivedCategoryFactorsh` of derived restriction
+on the homotopy category. -/
 @[reassoc]
 lemma derivedRestrictComp_hom_app_Qh_obj (K : CochainComplex Z.Modules ℤ) :
     (derivedRestrictComp f g h w).hom.app (Qh.obj ((HomotopyCategory.quotient _ _).obj K)) ≫
@@ -172,18 +192,19 @@ lemma derivedRestrictComp_hom_app_Qh_obj (K : CochainComplex Z.Modules ℤ) :
   -- `(restrictFunctor g).mapDerivedCategory`, which is its definition.
   rfl
 
-/-- The comparison `derivedRestrictComp` commutes with the shifts of derived categories. -/
+/-- The comparison {name}`derivedRestrictComp` commutes with the shifts of derived categories. -/
 instance : NatTrans.CommShift (derivedRestrictComp f g h w).hom ℤ := by
   rw [derivedRestrictComp_hom]
   infer_instance
 
 end
 
-/-- For open immersions `g : Y ⟶ Z`, `φ : X ⟶ Y` and `k : X ⟶ Z` with `φ ≫ g = k`, an
-isomorphism of a complex `P` with the derived restriction of `E` along `g` restricts along `φ`
-to an isomorphism of `P|_X` with the derived restriction of `E` along `k`: the composite of
-`Functor.mapDerivedCategoryFactors`, the derived restriction of the given isomorphism, and
-`derivedRestrictComp`. -/
+/-- For open immersions $`g : Y \longrightarrow Z`, $`\varphi : X \longrightarrow Y` and
+$`k : X \longrightarrow Z` with $`\varphi \gg g = k`, an isomorphism of a complex {lean}`P` with the
+derived restriction of {lean}`E` along {lean}`g` restricts along {lean}`φ` to an isomorphism of
+$`P|_X` with the derived restriction of {lean}`E` along {lean}`k`: the composite of
+{name}`Functor.mapDerivedCategoryFactors`, the derived restriction of the given isomorphism, and
+{name}`derivedRestrictComp`. -/
 noncomputable def restrictIsoDerivedRestrict (g : Y ⟶ Z) [IsOpenImmersion g] (φ : X ⟶ Y)
     [IsOpenImmersion φ] (k : X ⟶ Z) [IsOpenImmersion k] (hk : φ ≫ g = k)
     {E : DerivedCategory Z.Modules} {P : CochainComplex Y.Modules ℤ}
@@ -194,9 +215,9 @@ noncomputable def restrictIsoDerivedRestrict (g : Y ⟶ Z) [IsOpenImmersion g] (
     φ.derivedRestrict.mapIso e ≪≫ (derivedRestrictComp φ g k hk).app E
 
 /-- Associativity of the comparisons of derived restrictions: for open immersions
-`f : X ⟶ Y`, `g : Y ⟶ Z`, `h : Z ⟶ T`, the comparison `((K|_Z)|_Y)|_X ≅ K|_X` built by first
-combining the restrictions along `h` and `g` agrees with the one built by first combining those
-along `g` and `f`. -/
+$`f : X \longrightarrow Y`, $`g : Y \longrightarrow Z`, $`h : Z \longrightarrow T`, the comparison
+$`((K|_Z)|_Y)|_X \cong K|_X` built by first combining the restrictions along {lean}`h` and {lean}`g`
+agrees with the one built by first combining those along {lean}`g` and {lean}`f`. -/
 theorem derivedRestrictComp_associativity (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ T) (fg : X ⟶ Z)
     (gh : Y ⟶ T) (fgh : X ⟶ T) (w₁ : f ≫ g = fg) (w₂ : g ≫ h = gh) (w₃ : fg ≫ h = fgh)
     [IsOpenImmersion f] [IsOpenImmersion g] [IsOpenImmersion h]
@@ -220,20 +241,20 @@ universe w
 
 variable (X : Scheme.{u}) [HasDerivedCategory.{w} X.Modules]
 
-/-- Derived restriction along the identity of `X` is the identity of `D(𝒪_X)`: the natural
-isomorphism induced by `Scheme.Modules.restrictFunctorId` followed by Mathlib's
-`Functor.mapDerivedCategoryIdIso`. -/
+/-- Derived restriction along the identity of {lean}`X` is the identity of $`D(\mathcal{O}_X)`: the
+natural isomorphism induced by {name}`Scheme.Modules.restrictFunctorId` followed by Mathlib's
+{name}`Functor.mapDerivedCategoryIdIso`. -/
 noncomputable def derivedRestrictId : Hom.derivedRestrict (𝟙 X) ≅ 𝟭 _ :=
   NatIso.mapDerivedCategory restrictFunctorId ≪≫ Functor.mapDerivedCategoryIdIso _
 
-/-- The comparison `derivedRestrictId` commutes with the shifts of derived categories. -/
+/-- The comparison {name}`derivedRestrictId` commutes with the shifts of derived categories. -/
 instance : NatTrans.CommShift (derivedRestrictId X).hom ℤ := by
   rw [derivedRestrictId, Iso.trans_hom]
   infer_instance
 
-/-- On a complex `K`, `derivedRestrictId` is the localization of the termwise identification
-`Scheme.Modules.restrictFunctorId` of restriction along the identity, up to the identification of
-derived restriction on complexes. -/
+/-- On a complex {lean}`K`, {name}`derivedRestrictId` is the localization of the termwise
+identification {name}`Scheme.Modules.restrictFunctorId` of restriction along the identity, up to the
+identification of derived restriction on complexes. -/
 lemma derivedRestrictId_hom_app_Q_obj (K : CochainComplex X.Modules ℤ) :
     (derivedRestrictId X).hom.app (Q.obj K) =
       (Modules.restrictFunctor (𝟙 X)).mapDerivedCategoryFactors.hom.app K ≫
@@ -259,8 +280,9 @@ noncomputable def derivedRestrictIdObjQObjIsoStandard (K : CochainComplex X.Modu
       ((NatIso.mapHomologicalComplex restrictFunctorId (.up ℤ) ≪≫
       Functor.mapHomologicalComplexIdIso _ _).app K)
 
-/-- On a module sheaf `M` placed in degree `n`, `derivedRestrictId` is the identification of
-`M|_X` with `M` for the identity of `X`, placed in degree `n`. -/
+/-- On a module sheaf {lean}`M` placed in degree {lean}`n`, {name}`derivedRestrictId` is the
+identification of $`M|_X` with {lean}`M` for the identity of {lean}`X`, placed in degree {lean}`n`.
+-/
 lemma derivedRestrictId_hom_app_singleFunctor_obj (M : X.Modules) (n : ℤ) :
     (derivedRestrictId X).hom.app ((singleFunctor _ n).obj M) =
       ((Modules.restrictFunctor (𝟙 X)).mapDerivedCategorySingleFunctor n).hom.app M ≫
@@ -280,8 +302,9 @@ open Scheme.Modules
 variable {X Y Z : Scheme.{u}} [HasDerivedCategory.{w₁} X.Modules]
   [HasDerivedCategory.{w₂} Y.Modules] [HasDerivedCategory.{w₃} Z.Modules]
 
-/-- For an open immersion `g : Y ⟶ Z`, the comparison `(K|_Y)|_Y ≅ K|_Y` for `𝟙 Y ≫ g = g` is
-induced by the identification `Scheme.derivedRestrictId` of derived restriction along `𝟙 Y`. -/
+/-- For an open immersion $`g : Y \longrightarrow Z`, the comparison $`(K|_Y)|_Y \cong K|_Y` for
+$`𝟙 Y \gg g = g` is induced by the identification {name}`Scheme.derivedRestrictId` of derived
+restriction along {lean}`𝟙 Y`. -/
 @[simp]
 lemma derivedRestrictComp_id_comp (g : Y ⟶ Z) [IsOpenImmersion g] :
     (derivedRestrictComp (𝟙 Y) g g (Category.id_comp g)).hom =
@@ -290,9 +313,9 @@ lemma derivedRestrictComp_id_comp (g : Y ⟶ Z) [IsOpenImmersion g] :
   rw [derivedRestrictComp_hom, derivedRestrictId, Iso.trans_hom, NatIso.mapDerivedCategory_hom]
   exact Functor.mapDerivedCategoryCompIso_right_unitality _ _ (restrictFunctorComp_id_comp g)
 
-/-- For an open immersion `f : X ⟶ Y`, the comparison `(K|_Y)|_X ≅ K|_X` for `f ≫ 𝟙 Y = f` is
-the derived restriction along `f` of the identification `Scheme.derivedRestrictId` of derived
-restriction along `𝟙 Y`. -/
+/-- For an open immersion $`f : X \longrightarrow Y`, the comparison $`(K|_Y)|_X \cong K|_X` for
+$`f \gg 𝟙 Y = f` is the derived restriction along {lean}`f` of the identification
+{name}`Scheme.derivedRestrictId` of derived restriction along {lean}`𝟙 Y`. -/
 @[simp]
 lemma derivedRestrictComp_comp_id (f : X ⟶ Y) [IsOpenImmersion f] :
     (derivedRestrictComp f (𝟙 Y) f (Category.comp_id f)).hom =
@@ -302,7 +325,7 @@ lemma derivedRestrictComp_comp_id (f : X ⟶ Y) [IsOpenImmersion f] :
   exact Functor.mapDerivedCategoryCompIso_left_unitality _ _ (restrictFunctorComp_comp_id f)
 
 /-- Derived restriction along an isomorphism of schemes is an equivalence: it is the functor of
-the derived equivalence induced by `Scheme.Modules.restrictEquivalence`. -/
+the derived equivalence induced by {name}`Scheme.Modules.restrictEquivalence`. -/
 instance (f : X ⟶ Y) [IsIso f] : f.derivedRestrict.IsEquivalence := by
   have : (restrictEquivalence (asIso f)).functor.Additive := by
     rw [restrictEquivalence_functor]
@@ -321,10 +344,10 @@ variable {X : Scheme.{u}} [HasDerivedCategory.{w₁} X.Modules] {U V W : X.Opens
   [HasDerivedCategory.{w₂} U.toScheme.Modules] [HasDerivedCategory.{w₃} V.toScheme.Modules]
   [HasDerivedCategory.{w₄} W.toScheme.Modules]
 
-/-- For nested opens `W ≤ V ≤ U` of a scheme `X` and `K ∈ D(𝒪_X)`, the two comparisons
-`((K|_U)|_V)|_W ≅ K|_W` built from `Scheme.Hom.derivedRestrictComp` agree: restricting the
-comparison for `V ≤ U` to `W` and then comparing on `W ≤ V`, or first comparing the restrictions
-along `W ≤ V ≤ U` and then on `W ≤ U`. -/
+/-- For nested opens $`W \le V \le U` of a scheme {lean}`X` and $`K \in D(\mathcal{O}_X)`, the two
+comparisons $`((K|_U)|_V)|_W \cong K|_W` built from {name}`Scheme.Hom.derivedRestrictComp` agree:
+restricting the comparison for $`V \le U` to {lean}`W` and then comparing on $`W \le V`, or first
+comparing the restrictions along $`W \le V \le U` and then on $`W \le U`. -/
 theorem derivedRestrictComp_homOfLE_associativity (hWV : W ≤ V) (hVU : V ≤ U)
     (K : DerivedCategory X.Modules) :
     (X.homOfLE hWV).derivedRestrict.map

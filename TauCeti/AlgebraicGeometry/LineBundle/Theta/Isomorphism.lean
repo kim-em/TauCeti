@@ -8,50 +8,58 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Theta.Coordinates
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.HomogeneousCoordinates
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta coordinates of isomorphic line bundles
 
-Let `N` be a line bundle on a scheme `X` and `M` a sheaf of modules isomorphic to `N`, with
-families of global sections `s i` of `N` and `t j` of `M`, and let `φ` be a family of complex
-points of `X` parametrized by `V`, analytic everywhere and periodic under a subgroup `L` of `V`.
-Suppose that `N` has theta coordinates `θ` of type `D` along `φ` for the sections `s`, without
-common zero, and that the vectors `θ' z` are homogeneous coordinates of the points `φ z` for the
-sections `t` of `M`.
+Let $`N` be a line bundle on a scheme $`X` and $`M` a sheaf of modules isomorphic to $`N`, with
+families of global sections $`s(i)` of $`N` and $`t(j)` of $`M`, and let $`\varphi` be a family of
+complex points of $`X` parametrized by $`V`, analytic everywhere and periodic under a subgroup $`L`
+of $`V`. Suppose that $`N` has theta coordinates $`\theta` of type $`D` along $`\varphi` for the
+sections $`s`, without common zero, and that the vectors $`\theta' z` are homogeneous coordinates of
+the points $`\varphi z` for the sections $`t` of $`M`.
 
-At each `z`, the two coordinate vectors fit together under the isomorphism `e : M ≅ N` after
-`θ' z` is multiplied by a scalar `u z ≠ 0`. Each quotient `u * θ'_j / θ_i` is analytic where
-`θ_i ≠ 0`, as a quotient of homogeneous coordinates along an analytic family; since the `θ_i`
-have no common zero, `u * θ'_j` is differentiable everywhere. As `φ` is periodic, the joint
-coordinates at `z + l` and at `z` differ by one factor, which is `D.factor l z`. So the
-functions `u * θ'_j` are theta functions of type `D`: the type of theta coordinates passes to
-isomorphic sheaves. If the `θ'_j` are themselves theta coordinates of a type `D'`, without common
-zero, then `θ'` and `u * θ'` are two systems of theta coordinates of `M` for the same sections,
-of types `D'` and `D`. Comparing them shows that `u` is a theta function of type `D - D'` and,
-over a full lattice in a finite-dimensional complex space, that `D` and `D'` have the same
-Riemann form and the same semicharacter and that `u z = c * exp ((D.form z z - D'.form z z) / 2)`
-for a constant `c ≠ 0`.
+At each $`z`, the two coordinate vectors fit together under the isomorphism $`e : M \cong N` after
+$`\theta' z` is multiplied by a scalar $`u z \ne 0`. Each quotient $`u \cdot \theta'_j / \theta_i`
+is analytic where $`\theta_i \ne 0`, as a quotient of homogeneous coordinates along an analytic
+family; since the $`\theta_i` have no common zero, $`u \cdot \theta'_j` is differentiable
+everywhere. As $`\varphi` is periodic, the joint coordinates at $`z + l` and at $`z` differ by one
+factor, which is $`\operatorname{factor}_D(l, z)`. So the functions $`u \cdot \theta'_j` are theta
+functions of type $`D`: the type of theta coordinates passes to isomorphic sheaves. If the
+$`\theta'_j` are themselves theta coordinates of a type $`D'`, without common zero, then $`\theta'`
+and $`u \cdot \theta'` are two systems of theta coordinates of $`M` for the same sections, of types
+$`D'` and $`D`. Comparing them shows that $`u` is a theta function of type $`D - D'` and, over a
+full lattice in a finite-dimensional complex space, that $`D` and $`D'` have the same Riemann form
+and the same semicharacter and that
+$`u(z) = c \cdot \exp((\operatorname{form}_D(z, z) - \operatorname{form}_{D'}(z, z)) / 2)` for a
+constant $`c \ne 0`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_sumElim_of_iso`: for some function `u`
-  without zeros, `θ` and `u * θ'` together are theta coordinates of type `D` for the sections
-  `s i` and `e (t j)` of `N`. In particular `u * θ'` are theta coordinates of type `D` for the
-  sections `t j` of `M`, by `CategoryTheory.Iso.hasThetaCoordinates_hom_app_iff`.
-* `TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_mem_thetaSpace_sub_sumElim_of_iso`: if the
-  `θ'_j` are theta coordinates of type `D'` without common zero, the same holds for some theta
-  function `u` of type `D - D'` without zeros.
-* `TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_sumElim_exp_of_iso`: over a full
-  lattice in a finite-dimensional complex space, if the `θ'_j` are theta coordinates of type `D'`
-  without common zero, `D` and `D'` have the same Riemann form and the same semicharacter, and
-  `θ` and `c * exp ((D.form z z - D'.form z z) / 2) * θ'` together are theta coordinates of
-  type `D` for the sections `s i` and `e (t j)`, for some constant `c ≠ 0`.
+* {forward}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_sumElim_of_iso`: for some function
+  $`u` without zeros, $`\theta` and $`u \cdot \theta'` together are theta coordinates of type $`D`
+  for the sections $`s(i)` and $`e(t(j))` of $`N`. In particular $`u \cdot \theta'` are theta
+  coordinates of type $`D` for the sections $`t(j)` of $`M`, by
+  {name}`CategoryTheory.Iso.hasThetaCoordinates_hom_app_iff`.
+* {forward}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_mem_thetaSpace_sub_sumElim_of_iso`:
+  if the $`\theta'_j` are theta coordinates of type $`D'` without common zero, the same holds for
+  some theta function $`u` of type $`D - D'` without zeros.
+* {forward}`TauCeti.AlgebraicGeometry.HasThetaCoordinates.exists_ne_zero_sumElim_exp_of_iso`: over a
+  full lattice in a finite-dimensional complex space, if the $`\theta'_j` are theta coordinates of
+  type $`D'` without common zero, $`D` and $`D'` have the same Riemann form and the same
+  semicharacter, and $`\theta` and
+  $`c \cdot \exp((\operatorname{form}_D(z, z) - \operatorname{form}_{D'}(z, z)) / 2) \cdot \theta'`
+  together are theta coordinates of type $`D` for the sections $`s(i)` and $`e(t(j))`, for some
+  constant $`c \ne 0`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §§1–3.
-* Compare `New.HasThetaCoords.riemannForm_eq_of_isFrame`
-  (`Lib/Shimura/Uniformisation/HolomorphicFamilies`, in the folder `grh` of
+* D. Mumford, _Abelian Varieties_, §§1–3.
+* Compare the source's lemma comparing the Riemann forms of two theta coordinate systems
+  (the file Lib/Shimura/Uniformisation/HolomorphicFamilies, in the folder grh of
   https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
   Apache 2.0, Copyright 2026 Anthropic, PBC), cited for the comparison of the theta coordinates
   of two isomorphic line bundles.
@@ -72,13 +80,13 @@ variable {k : Type} [CommRing k] [Algebra k ℂ] {X : Scheme.{0}} {f : X ⟶ Spe
   {φ : V → Points (R := ℂ) f} {M N : X.Modules} {ι κ : Type*} {s : ι → Γ(N, ⊤)}
   {t : κ → Γ(M, ⊤)} {D D' : AppellHumbertData L} {θ : V → ι → ℂ} {θ' : V → κ → ℂ}
 
-/-- **Theta coordinates of isomorphic line bundles fit together.** Let `e : M ≅ N` be an
-isomorphism onto a line bundle `N`, and let `φ` be a family of complex points, analytic
-everywhere and periodic under `L`. If `θ` are theta coordinates of type `D` for sections `s i` of
-`N`, without common zero, and the vectors `θ' z` are homogeneous coordinates of the points `φ z`
-for sections `t j` of `M`, then for some function `u` without zeros the functions `θ_i` and
-`u * θ'_j` together are theta coordinates of type `D` for the sections `s i` and `e (t j)` of
-`N`. -/
+/-- *Theta coordinates of isomorphic line bundles fit together.* Let $`e : M \cong N` be an
+isomorphism onto a line bundle {lean}`N`, and let {lean}`φ` be a family of complex points, analytic
+everywhere and periodic under {lean}`L`. If {lean}`θ` are theta coordinates of type {lean}`D` for
+sections $`s(i)` of {lean}`N`, without common zero, and the vectors $`\theta' z` are homogeneous
+coordinates of the points $`\varphi z` for sections $`t(j)` of {lean}`M`, then for some function
+$`u` without zeros the functions $`\theta_i` and $`u \cdot \theta'_j` together are theta coordinates
+of type {lean}`D` for the sections $`s(i)` and $`e(t(j))` of {lean}`N`. -/
 theorem exists_sumElim_of_iso [SheafOfModules.isInvertible X N]
     (hφ : ∀ z, IsAnalyticFamilyAt φ z) (hL : ∀ (l : L) (z : V), φ (z + l) = φ z) (e : M ≅ N)
     (h : HasThetaCoordinates N s (fun z ↦ (φ z).val) D θ) (hθ : ∀ z, ∃ i, θ z i ≠ 0)
@@ -117,13 +125,13 @@ theorem exists_sumElim_of_iso [SheafOfModules.isInvertible X N]
       mul_right_cancel₀ hi ((hc' (.inl i)).symm.trans (h.apply_add l z i))
     simpa only [Sum.elim_inr, hcD] using hc' (.inr j)
 
-/-- **The factor between theta coordinates of isomorphic line bundles is a theta function.** Let
-`e : M ≅ N` be an isomorphism onto a line bundle `N`, and let `φ` be a family of complex points,
-analytic everywhere and periodic under `L`. If `θ` are theta coordinates of type `D` for sections
-`s i` of `N` and `θ'` are theta coordinates of type `D'` for sections `t j` of `M`, both without
-common zero, then for some theta function `u` of type `D - D'` without zeros the functions `θ_i`
-and `u * θ'_j` together are theta coordinates of type `D` for the sections `s i` and `e (t j)`
-of `N`. -/
+/-- *The factor between theta coordinates of isomorphic line bundles is a theta function.* Let
+$`e : M \cong N` be an isomorphism onto a line bundle {lean}`N`, and let {lean}`φ` be a family of
+complex points, analytic everywhere and periodic under {lean}`L`. If {lean}`θ` are theta coordinates
+of type {lean}`D` for sections $`s(i)` of {lean}`N` and {lean}`θ'` are theta coordinates of type
+{lean}`D'` for sections $`t(j)` of {lean}`M`, both without common zero, then for some theta function
+$`u` of type $`D - D'` without zeros the functions $`\theta_i` and $`u \cdot \theta'_j` together are
+theta coordinates of type {lean}`D` for the sections $`s(i)` and $`e(t(j))` of {lean}`N`. -/
 theorem exists_mem_thetaSpace_sub_sumElim_of_iso [SheafOfModules.isInvertible X N]
     (hφ : ∀ z, IsAnalyticFamilyAt φ z) (hL : ∀ (l : L) (z : V), φ (z + l) = φ z) (e : M ≅ N)
     (h : HasThetaCoordinates N s (fun z ↦ (φ z).val) D θ) (hθ : ∀ z, ∃ i, θ z i ≠ 0)
@@ -139,14 +147,16 @@ theorem exists_mem_thetaSpace_sub_sumElim_of_iso [SheafOfModules.isInvertible X 
     exact (mul_right_cancel₀ hj (huu' z j)).symm
   exact ⟨u, huu ▸ hu', hu0, hu⟩
 
-/-- **Theta coordinates of isomorphic line bundles have the same Riemann form and
-semicharacter.** Let `L` be a full lattice in a finite-dimensional space `V`, `e : M ≅ N` an
-isomorphism onto a line bundle `N`, and `φ` a family of complex points, analytic everywhere and
-periodic under `L`. If `θ` are theta coordinates of type `D` for sections `s i` of `N` and `θ'`
-are theta coordinates of type `D'` for sections `t j` of `M`, both without common zero, then `D`
-and `D'` have the same Riemann form and the same semicharacter, and for some constant `c ≠ 0` the
-functions `θ_i` and `c * exp ((D.form z z - D'.form z z) / 2) * θ'_j` together are theta
-coordinates of type `D` for the sections `s i` and `e (t j)` of `N`. -/
+/-- *Theta coordinates of isomorphic line bundles have the same Riemann form and semicharacter.* Let
+{lean}`L` be a full lattice in a finite-dimensional space {lean}`V`, $`e : M \cong N` an isomorphism
+onto a line bundle {lean}`N`, and {lean}`φ` a family of complex points, analytic everywhere and
+periodic under {lean}`L`. If {lean}`θ` are theta coordinates of type {lean}`D` for sections $`s(i)`
+of {lean}`N` and {lean}`θ'` are theta coordinates of type {lean}`D'` for sections $`t(j)` of
+{lean}`M`, both without common zero, then {lean}`D` and {lean}`D'` have the same Riemann form and
+the same semicharacter, and for some constant $`c \ne 0` the functions $`\theta_i` and
+$`c \cdot \exp((\operatorname{form}_D(z, z) - \operatorname{form}_{D'}(z, z)) / 2) \cdot \theta'_j`
+together are theta coordinates of type {lean}`D` for the sections $`s(i)` and $`e(t(j))` of
+{lean}`N`. -/
 theorem exists_ne_zero_sumElim_exp_of_iso [FiniteDimensional ℂ V] [DiscreteTopology L]
     [IsZLattice ℝ L] [SheafOfModules.isInvertible X N]
     (hφ : ∀ z, IsAnalyticFamilyAt φ z) (hL : ∀ (l : L) (z : V), φ (z + l) = φ z) (e : M ≅ N)

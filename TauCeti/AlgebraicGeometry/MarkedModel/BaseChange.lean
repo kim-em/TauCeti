@@ -11,44 +11,53 @@ public import TauCeti.AlgebraicGeometry.MarkedModel.Basic
 public import TauCeti.AlgebraicGeometry.MarkedModel.DVR
 public import TauCeti.AlgebraicGeometry.Scheme.LocalSpectrum
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change, localization, and local properness for marked models
 
-Let `S` be an irreducible scheme with function field `K = K(S)` and let `C` be a scheme over
-`Spec K`. Given a dominant morphism `g : S' ⟶ S` of irreducible schemes and a Cartesian square
-`C' ≅ C ×_{Spec K} Spec K(S')`, or in particular the canonical pullback
-`C' = C ×_{Spec K} Spec K(S')`, pulling back a marked model `M` of `C` over `S` along `g` yields
-a marked model `TauCeti.MarkedModel.baseChangeOfIsPullback` of `C'` over `S'`. This operation
-is functorial in `M` (`TauCeti.MarkedModel.baseChangeOfIsPullbackFunctor`), satisfies identity
-and composition coherence, preserves properness, separatedness, and smoothness, and has flat
-base-change projection `TauCeti.MarkedModel.baseChangeOfIsPullbackFst` whenever `g` is flat
-(`TauCeti.MarkedModel.flat_baseChangeOfIsPullbackFst`).
+Let $`S` be an irreducible scheme with function field $`K = K(S)` and let $`C` be a scheme over
+$`\operatorname{Spec} K`. Given a dominant morphism $`g : S' \longrightarrow S` of irreducible
+schemes and a Cartesian square
+$`C' \cong C \times_{\operatorname{Spec} K} \operatorname{Spec} K(S')`, or in particular the
+canonical pullback $`C' = C \times_{\operatorname{Spec} K} \operatorname{Spec} K(S')`, pulling back
+a marked model $`M` of $`C` over $`S` along $`g` yields a marked model
+{forward}`TauCeti.MarkedModel.baseChangeOfIsPullback` of $`C'` over $`S'`. This operation is
+functorial in $`M` ({forward}`TauCeti.MarkedModel.baseChangeOfIsPullbackFunctor`), satisfies
+identity and composition coherence, preserves properness, separatedness, and smoothness, and has
+flat base-change projection {forward}`TauCeti.MarkedModel.baseChangeOfIsPullbackFst` whenever $`g`
+is flat ({forward}`TauCeti.MarkedModel.flat_baseChangeOfIsPullbackFst`).
 
-When `g` induces an isomorphism on function fields (`TauCeti.MarkedModel.baseChangeOfIsIso`), the
-generic scheme `C` itself is preserved, with its marking transported along `Spec g^*`. This
-covers:
+When $`g` induces an isomorphism on function fields
+({forward}`TauCeti.MarkedModel.baseChangeOfIsIso`), the generic scheme $`C` itself is preserved,
+with its marking transported along $`\operatorname{Spec} g^*`. This covers:
 
-* restriction of the base to a nonempty open subscheme (`TauCeti.MarkedModel.restrict`), and
-* localization at a point `s : S` (`TauCeti.MarkedModel.localize`).
+* restriction of the base to a nonempty open subscheme ({forward}`TauCeti.MarkedModel.restrict`),
+  and
+* localization at a point $`s : S` ({forward}`TauCeti.MarkedModel.localize`).
 
-At any point `s` of an integral scheme `S` whose stalk `𝒪_{S,s}` is a discrete valuation ring (for
-example a codimension-one point of a Dedekind base), localizing a marked model recovers a
-`TauCeti.Model` over `𝒪_{S,s}` (`TauCeti.MarkedModel.localizeToModel`). Over affine integral bases,
-dominant base change compares with chosen fraction fields (`TauCeti.MarkedModel.baseChangeSpec`).
+At any point $`s` of an integral scheme $`S` whose stalk $`\mathcal{O}_{S,s}` is a discrete
+valuation ring (for example a codimension-one point of a Dedekind base), localizing a marked model
+recovers a {name}`TauCeti.Model` over $`\mathcal{O}_{S,s}`
+({forward}`TauCeti.MarkedModel.localizeToModel`). Over affine integral bases, dominant base change
+compares with chosen fraction fields ({forward}`TauCeti.MarkedModel.baseChangeSpec`).
 
-A marked model over `S` is proper if and only if its localizations at all points of `S` are proper
-(`TauCeti.MarkedModel.isProper_iff_forall_localize`). Whenever every point of `S` specializes to a
-closed point (`TauCeti.MarkedModel.isProper_iff_forall_isClosed_localize_of_forall_specializes`) —
-for example over a quasi-compact base (`TauCeti.MarkedModel.isProper_iff_forall_isClosed_localize`),
-or over an irreducible base of dimension at most one such as any Dedekind scheme
-(`TauCeti.MarkedModel.isProper_iff_forall_isClosed_localize_of_topologicalKrullDim_le_one`) — it
-suffices to check properness at the closed points.
+A marked model over $`S` is proper if and only if its localizations at all points of $`S` are proper
+({forward}`TauCeti.MarkedModel.isProper_iff_forall_localize`). Whenever every point of $`S`
+specializes to a closed point
+({forward}`TauCeti.MarkedModel.isProper_iff_forall_isClosed_localize_of_forall_specializes`) — for
+example over a quasi-compact base
+({forward}`TauCeti.MarkedModel.isProper_iff_forall_isClosed_localize`), or over an irreducible base
+of dimension at most one such as any Dedekind scheme
+({forward}`TauCeti.MarkedModel.isProper_iff_forall_isClosed_localize_of_topologicalKrullDim_le_one`)
+— it suffices to check properness at the closed points.
 
 ## References
 
 * The Stacks Project, Lemma 32.13.1 (tag 081F, spreading properness from localizations).
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford University Press, 2002, §10.1.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Oxford University Press, 2002, §10.1.
 -/
 
 public section
@@ -69,8 +78,10 @@ section BaseChangeOfIsPullback
 variable {S S' : Scheme.{u}} [IrreducibleSpace S] [IrreducibleSpace S']
   {C C' : Scheme.{u}} {toK : C ⟶ Spec S.functionField} {toK' : C' ⟶ Spec S'.functionField}
 
-/-- The pullback of a marked model `M` along a dominant morphism `g : S' ⟶ S` of irreducible
-schemes, equipped with a Cartesian identification `C' ≅ C ×_{Spec K(S)} Spec K(S')`. -/
+/-- The pullback of a marked model {lean}`M` along a dominant morphism $`g : S' \longrightarrow S`
+of irreducible schemes, equipped with a Cartesian identification
+$`C' \cong C \times_{\operatorname{Spec} K(S)} \operatorname{Spec} K(S')`.
+-/
 def baseChangeOfIsPullback (M : MarkedModel S C toK) (g : S' ⟶ S) [IsDominant g]
     {c' : C' ⟶ C} (H : IsPullback c' toK' toK (Spec.map g.functionFieldMap)) :
     MarkedModel S' C' toK' where
@@ -111,7 +122,7 @@ lemma baseChangeOfIsPullback_fst_toBase (M : MarkedModel S C toK) (g : S' ⟶ S)
     M.baseChangeOfIsPullbackFst g H ≫ M.toBase = (M.baseChangeOfIsPullback g H).toBase ≫ g :=
   (M.baseChangeOfIsPullback_isPullback g H).w
 
-/-- The projection of a base-changed marked model restricts to `c'` on the marked generic
+/-- The projection of a base-changed marked model restricts to {lean}`c'` on the marked generic
 fibres. -/
 @[reassoc (attr := simp)]
 lemma baseChangeOfIsPullback_genericι_fst (M : MarkedModel S C toK) (g : S' ⟶ S) [IsDominant g]
@@ -182,7 +193,7 @@ instance flat_baseChangeOfIsPullbackFst (M : MarkedModel S C toK) (g : S' ⟶ S)
     apply hom_ext
     apply (P.baseChangeOfIsPullback_isPullback g H).hom_ext <;> simp
 
-/-- `baseChangeOfIsPullbackFunctor` acts on objects by `baseChangeOfIsPullback`. -/
+/-- {name}`baseChangeOfIsPullbackFunctor` acts on objects by {name}`baseChangeOfIsPullback`. -/
 @[simp]
 lemma baseChangeOfIsPullbackFunctor_obj (g : S' ⟶ S) [IsDominant g]
     {c' : C' ⟶ C} (H : IsPullback c' toK' toK (Spec.map g.functionFieldMap))
@@ -190,7 +201,7 @@ lemma baseChangeOfIsPullbackFunctor_obj (g : S' ⟶ S) [IsDominant g]
     (baseChangeOfIsPullbackFunctor g H).obj M = M.baseChangeOfIsPullback g H :=
   (rfl)
 
-/-- The action of `baseChangeOfIsPullbackFunctor` on morphisms commutes with the base-change
+/-- The action of {name}`baseChangeOfIsPullbackFunctor` on morphisms commutes with the base-change
 projections. -/
 @[simp, reassoc]
 lemma baseChangeOfIsPullbackFunctor_map_fst (g : S' ⟶ S) [IsDominant g]
@@ -216,7 +227,8 @@ def baseChangeOfIsPullbackIdIso (M : MarkedModel S C toK)
     (M.baseChangeOfIsPullback_isPullback (𝟙 S) H).isIso_fst_of_isIso
   isoMk (asIso (M.baseChangeOfIsPullbackFst (𝟙 S) H)) (by simp) (by simp)
 
-/-- The identity base-change isomorphism is given on total spaces by `baseChangeOfIsPullbackFst`. -/
+/-- The identity base-change isomorphism is given on total spaces by
+{name}`baseChangeOfIsPullbackFst`. -/
 @[simp]
 lemma baseChangeOfIsPullbackIdIso_hom_hom (M : MarkedModel S C toK)
     (H : IsPullback (𝟙 C) toK toK (Spec.map (Scheme.Hom.functionFieldMap (𝟙 S)))) :
@@ -315,8 +327,9 @@ section CanonicalBaseChange
 variable {S S' : Scheme.{u}} [IrreducibleSpace S] [IrreducibleSpace S']
   {C : Scheme.{u}} {toK : C ⟶ Spec S.functionField}
 
-/-- The canonical dominant base change of a marked model `M` along `g : S' ⟶ S`, using the
-pullback `C ×_{Spec K(S)} Spec K(S')` as the new generic scheme. -/
+/-- The canonical dominant base change of a marked model {lean}`M` along
+$`g : S' \longrightarrow S`, using the pullback
+$`C \times_{\operatorname{Spec} K(S)} \operatorname{Spec} K(S')` as the new generic scheme. -/
 abbrev baseChange (M : MarkedModel S C toK) (g : S' ⟶ S) [IsDominant g] :
     MarkedModel S' (pullback toK (Spec.map g.functionFieldMap)) (pullback.snd _ _) :=
   M.baseChangeOfIsPullback g (IsPullback.of_hasPullback toK (Spec.map g.functionFieldMap))
@@ -328,14 +341,14 @@ abbrev baseChangeFunctor (g : S' ⟶ S) [IsDominant g] :
   baseChangeOfIsPullbackFunctor g (IsPullback.of_hasPullback toK (Spec.map g.functionFieldMap))
 
 /-- The pullback square for base change along a morphism inducing an isomorphism on generic
-stalks, keeping the generic scheme `C` fixed. -/
+stalks, keeping the generic scheme {lean}`C` fixed. -/
 lemma isPullback_of_isIso_functionFieldMap (toK : C ⟶ Spec S.functionField)
     (g : S' ⟶ S) [IsDominant g] [IsIso g.functionFieldMap] :
     IsPullback (𝟙 C) (toK ≫ inv (Spec.map g.functionFieldMap)) toK (Spec.map g.functionFieldMap) :=
   IsPullback.of_horiz_isIso ⟨by simp⟩
 
 /-- Base change of a marked model along a dominant morphism inducing an isomorphism on generic
-stalks, preserving the generic scheme `C`. -/
+stalks, preserving the generic scheme {lean}`C`. -/
 abbrev baseChangeOfIsIso (M : MarkedModel S C toK) (g : S' ⟶ S)
     [IsDominant g] [IsIso g.functionFieldMap] :
     MarkedModel S' C (toK ≫ inv (Spec.map g.functionFieldMap)) :=
@@ -368,7 +381,7 @@ abbrev restrictFunctor (U : S.Opens) [Nonempty U] :
   baseChangeOfIsIsoFunctor U.ι
 
 /-- Restriction to an open subscheme is proper if and only if the restricted structure morphism
-`M.toBase ∣_ U` is proper. -/
+{lean}`M.toBase ∣_ U` is proper. -/
 theorem isProper_restrict_iff (M : MarkedModel S C toK) (U : S.Opens) [Nonempty U] :
     (M.restrict U).IsProper ↔ _root_.AlgebraicGeometry.IsProper (M.toBase ∣_ U) := by
   have H := M.baseChangeOfIsPullback_isPullback U.ι (isPullback_of_isIso_functionFieldMap toK U.ι)
@@ -398,8 +411,8 @@ section Localize
 variable {S : Scheme.{u}} [IrreducibleSpace S] {C : Scheme.{u}}
   {toK : C ⟶ Spec S.functionField}
 
-/-- Localization of a marked model at a point `s` of the base, yielding a marked model over
-`Spec 𝒪_{S,s}`. -/
+/-- Localization of a marked model at a point {lean}`s` of the base, yielding a marked model over
+$`\operatorname{Spec} \mathcal{O}_{S,s}`. -/
 abbrev localize (M : MarkedModel S C toK) (s : S) :
     MarkedModel (Spec (S.presheaf.stalk s)) C
       (toK ≫ inv (Spec.map (S.fromSpecStalk s).functionFieldMap)) :=
@@ -413,36 +426,36 @@ abbrev localizeFunctor (s : S) :
   baseChangeOfIsIsoFunctor (S.fromSpecStalk s)
 
 /-- Properness of a localized marked model is properness of the pulled-back structure morphism to
-`Spec 𝒪_{S,s}`. -/
+$`\operatorname{Spec} \mathcal{O}_{S,s}`. -/
 lemma isProper_localize_iff (M : MarkedModel S C toK) (s : S) :
     (M.localize s).IsProper ↔
       _root_.AlgebraicGeometry.IsProper (pullback.snd M.toBase (S.fromSpecStalk s)) :=
   isProper_baseChangeOfIsPullback_iff M (S.fromSpecStalk s) _
 
-/-- **Local properness criterion for marked models.** A marked model is proper if and only if
+/-- *Local properness criterion for marked models.* A marked model is proper if and only if
 its localization at every point of the base is proper. -/
 theorem isProper_iff_forall_localize (M : MarkedModel S C toK) :
     M.IsProper ↔ ∀ s : S, (M.localize s).IsProper :=
   Scheme.Hom.isProper_iff_forall_fromSpecStalk M.toBase
 
-/-- **Local properness criterion at closed points.** If every point of the irreducible base `S`
-specializes to a closed point, then a marked model over `S` is proper if and only if its
+/-- *Local properness criterion at closed points.* If every point of the irreducible base {lean}`S`
+specializes to a closed point, then a marked model over {lean}`S` is proper if and only if its
 localization at every closed point is proper. -/
 theorem isProper_iff_forall_isClosed_localize_of_forall_specializes (M : MarkedModel S C toK)
     (hclosed : ∀ x : S, ∃ s : S, x ⤳ s ∧ IsClosed ({s} : Set S)) :
     M.IsProper ↔ ∀ s : S, IsClosed ({s} : Set S) → (M.localize s).IsProper :=
   Scheme.Hom.isProper_iff_forall_isClosed_fromSpecStalk_of_forall_specializes M.toBase hclosed
 
-/-- **Local properness criterion at closed points over a quasi-compact base.** Over a quasi-compact
+/-- *Local properness criterion at closed points over a quasi-compact base.* Over a quasi-compact
 irreducible base, a marked model is proper if and only if its localization at every closed point is
 proper. -/
 theorem isProper_iff_forall_isClosed_localize [CompactSpace S] (M : MarkedModel S C toK) :
     M.IsProper ↔ ∀ s : S, IsClosed ({s} : Set S) → (M.localize s).IsProper :=
   Scheme.Hom.isProper_iff_forall_isClosed_fromSpecStalk M.toBase
 
-/-- **Local properness criterion at closed points over a base of dimension at most one.** Over an
-irreducible base `S` with `topologicalKrullDim S ≤ 1` (for example any Dedekind scheme, not
-necessarily quasi-compact), a marked model is proper if and only if its localization at every
+/-- *Local properness criterion at closed points over a base of dimension at most one.* Over an
+irreducible base {lean}`S` with {lean}`topologicalKrullDim S ≤ 1` (for example any Dedekind scheme,
+not necessarily quasi-compact), a marked model is proper if and only if its localization at every
 closed point is proper. -/
 theorem isProper_iff_forall_isClosed_localize_of_topologicalKrullDim_le_one
     (M : MarkedModel S C toK) (hS : topologicalKrullDim S ≤ 1) :
@@ -467,8 +480,9 @@ end Localize
 
 section DVRAndAffine
 
-/-- The localization of a marked model over an integral scheme `S` at a point `s` whose stalk
-`𝒪_{S,s}` is a discrete valuation ring, regarded as a `TauCeti.Model` over `𝒪_{S,s}`. -/
+/-- The localization of a marked model over an integral scheme {lean}`S` at a point {lean}`s` whose
+stalk $`\mathcal{O}_{S,s}` is a discrete valuation ring, regarded as a {name}`TauCeti.Model` over
+$`\mathcal{O}_{S,s}`. -/
 def localizeToModel {S : Scheme.{u}} [IsIntegral S] {C : Scheme.{u}}
     {toK : C ⟶ Spec (.of S.functionField)} (M : MarkedModel S C toK)
     (s : S) [IsDiscreteValuationRing (S.presheaf.stalk s)] :
@@ -478,7 +492,7 @@ def localizeToModel {S : Scheme.{u}} [IsIntegral S] {C : Scheme.{u}}
       (inv_specMap_functionFieldMap_fromSpecStalk s ▸
         isPullback_of_isIso_functionFieldMap toK (S.fromSpecStalk s)))
 
-/-- The total space of `localizeToModel` is that of the localized marked model. -/
+/-- The total space of {name}`localizeToModel` is that of the localized marked model. -/
 @[simp]
 lemma localizeToModel_total {S : Scheme.{u}} [IsIntegral S] {C : Scheme.{u}}
     {toK : C ⟶ Spec (.of S.functionField)} (M : MarkedModel S C toK)
@@ -486,7 +500,7 @@ lemma localizeToModel_total {S : Scheme.{u}} [IsIntegral S] {C : Scheme.{u}}
     (M.localizeToModel s).total = (M.localize s).total :=
   (rfl)
 
-/-- Properness of `localizeToModel` is properness of the localized marked model. -/
+/-- Properness of {name}`localizeToModel` is properness of the localized marked model. -/
 lemma isProper_localizeToModel_iff {S : Scheme.{u}} [IsIntegral S] {C : Scheme.{u}}
     {toK : C ⟶ Spec (.of S.functionField)} (M : MarkedModel S C toK)
     (s : S) [IsDiscreteValuationRing (S.presheaf.stalk s)] :
@@ -512,9 +526,10 @@ variable {R R' K K' : Type u} [CommRing R] [IsDomain R] [CommRing R'] [IsDomain 
 
 include hφK
 
-/-- Base change of a marked model over `Spec R` along a dominant morphism `Spec R' ⟶ Spec R`,
-using chosen fraction fields `K` and `K'` and a Cartesian identification
-`C' ≅ C ×_{Spec K} Spec K'`. -/
+/-- Base change of a marked model over $`\operatorname{Spec} R` along a dominant morphism
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`, using chosen fraction fields
+{lean}`K` and {lean}`K'` and a Cartesian identification
+$`C' \cong C \times_{\operatorname{Spec} K} \operatorname{Spec} K'`. -/
 abbrev baseChangeSpec
     (M : MarkedModel (Spec (.of R)) C (toK ≫ (specFractionRingIsoFunctionField R K).hom))
     {c' : C' ⟶ C} (H : IsPullback c' toK' toK (Spec.map (CommRingCat.ofHom φK))) :

@@ -7,45 +7,60 @@ module
 
 public import Mathlib.CategoryTheory.EquivalenceRelation
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.Double
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scheme of two rigidifications is an equivalence relation
 
-Suppose `(𝒫, δ)` is represented by an elliptic family `V` and `δ` is relatively representable, so
-that the base change `V_{δ_V}` of `V` to the relative representing scheme `δ_V` represents
-`(𝒫, δ, δ)` (`RelRepData.doubleRepresentableBy`). An arrow `X ⟶ V_{δ_V}` of `Ell/B` is a triple
-`(p, d₁, d₂)` on `X`, and the two forgetful projections `p₁, p₂ : V_{δ_V} ⟶ V` retain `(p, d₁)` and
-`(p, d₂)` respectively. Reading triples this way, this file constructs three arrows of `Ell/B`:
+Suppose $`(\mathcal{P}, \delta)` is represented by an elliptic family $`V` and $`\delta` is
+relatively representable, so that the base change $`V_{\delta_V}` of $`V` to the relative
+representing scheme $`\delta_V` represents $`(\mathcal{P}, \delta, \delta)`
+({name (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleRepresentableBy)}`RelRepData.doubleRepresentableBy`).
+An arrow $`X \longrightarrow V_{\delta_V}` of $`\mathrm{Ell}/B` is a triple $`(p, d_1, d_2)` on
+$`X`, and the two forgetful projections $`p_1, p_2 : V_{\delta_V} \longrightarrow V` retain
+$`(p, d_1)` and $`(p, d_2)` respectively. Reading triples this way, this file constructs three
+arrows of $`\mathrm{Ell}/B`:
 
-* the **diagonal** `V ⟶ V_{δ_V}`, `(p, d) ↦ (p, d, d)` (`RelRepData.doubleDiag`);
-* the **swap** `V_{δ_V} ⟶ V_{δ_V}`, `(p, d₁, d₂) ↦ (p, d₂, d₁)` (`RelRepData.doubleSwap`);
-* the **composition** of two triples `(p, d₁, d₂)` and `(p, d₂, d₃)` on the same object, which is
-  the triple `(p, d₁, d₃)` (`RelRepData.doubleComp`).
+* the *diagonal* $`V \longrightarrow V_{\delta_V}`, $`(p, d) \mapsto (p, d, d)`
+  ({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleDiag)}`RelRepData.doubleDiag`);
+* the *swap* $`V_{\delta_V} \longrightarrow V_{\delta_V}`, $`(p, d_1, d_2) \mapsto (p, d_2, d_1)`
+  ({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleSwap)}`RelRepData.doubleSwap`);
+* the *composition* of two triples $`(p, d_1, d_2)` and $`(p, d_2, d_3)` on the same object, which
+  is the triple $`(p, d_1, d_3)`
+  ({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleComp)}`RelRepData.doubleComp`).
 
-When `𝒫` is rigid, the morphisms of bases of `p₁` and `p₂` are jointly monic
-(`RelRepData.mono_pullback_lift_baseChangeFunctorHom_doubleSnd`), and the morphisms of bases of
-these three arrows make the pair `𝕄(𝒫, δ, δ) ⇉ 𝕄(𝒫, δ)` an internal equivalence relation in the
-category of schemes (`RelRepData.doubleEquivalenceRelation`). Transitivity is checked on the
-fibre product of schemes `𝕄(𝒫, δ, δ) ×_{p₂, 𝕄(𝒫, δ), p₁} 𝕄(𝒫, δ, δ)`: over it, the two
-projections are morphisms of bases of arrows of `Ell/B` from one common elliptic curve, which
-carries composable triples.
+When $`\mathcal{P}` is rigid, the morphisms of bases of $`p_1` and $`p_2` are jointly monic
+({name (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.mono_pullback_lift_baseChangeFunctorHom_doubleSnd)}`RelRepData.mono_pullback_lift_baseChangeFunctorHom_doubleSnd`),
+and the morphisms of bases of these three arrows make the pair
+$`\mathbb{M}(\mathcal{P}, \delta, \delta) \rightrightarrows \mathbb{M}(\mathcal{P}, \delta)` an
+internal equivalence relation in the category of schemes
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleEquivalenceRelation)}`RelRepData.doubleEquivalenceRelation`).
+Transitivity is checked on the fibre product of schemes
+$`\mathbb{M}(\mathcal{P}, \delta, \delta) \times_{p_2, \mathbb{M}(\mathcal{P}, \delta), p_1} \mathbb{M}(\mathcal{P}, \delta, \delta)`:
+over it, the two projections are morphisms of bases of arrows of $`\mathrm{Ell}/B` from one common
+elliptic curve, which carries composable triples.
 
-For a finite étale rigidifier `δ`, both projections are moreover finite étale
-(`RelRepData.mem_doubleSnd_base`), so this is the finite étale equivalence relation whose quotient
-Katz and Mazur take to construct the moduli scheme of `𝒫`. No group acting on `δ` is used.
+For a finite étale rigidifier $`\delta`, both projections are moreover finite étale
+({name (full := TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.mem_doubleSnd_base)}`RelRepData.mem_doubleSnd_base`),
+so this is the finite étale equivalence relation whose quotient Katz and Mazur take to construct the
+moduli scheme of $`\mathcal{P}`. No group acting on $`\delta` is used.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleDiag`,
-  `TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleSwap` and
-  `TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleComp`: reflexivity, symmetry and
-  transitivity of the relation, as arrows of `Ell/B`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleEquivalenceRelation`: for rigid `𝒫`,
-  the two projections `𝕄(𝒫, δ, δ) ⇉ 𝕄(𝒫, δ)` form an equivalence relation in schemes.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleDiag`,
+  {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleSwap` and
+  {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleComp`: reflexivity, symmetry
+  and transitivity of the relation, as arrows of $`\mathrm{Ell}/B`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.RelRepData.doubleEquivalenceRelation`: for rigid
+  $`\mathcal{P}`, the two projections
+  $`\mathbb{M}(\mathcal{P}, \delta, \delta) \rightrightarrows \mathbb{M}(\mathcal{P}, \delta)` form
+  an equivalence relation in schemes.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, Chapter 4, proof of Theorem 4.7.0.
 -/
 
@@ -62,13 +77,14 @@ variable {B : Scheme.{u}} {P Q : ModuliProblem B} (D : Q.RelRepData)
 
 /-! ### Reflexivity -/
 
-/-- The **diagonal** of the scheme of two rigidifications: the arrow `V ⟶ V_{δ_V}` classifying the
-triple `(p, d, d)`, where `(p, d)` is the universal pair on `V`. It is a section of both forgetful
-projections (`doubleDiag_comp_baseChangeFunctorHom`, `doubleDiag_comp_doubleSnd`). -/
+/-- The *diagonal* of the scheme of two rigidifications: the arrow $`V \longrightarrow V_{\delta_V}`
+classifying the triple $`(p, d, d)`, where $`(p, d)` is the universal pair on {lean}`V`. It is a
+section of both forgetful projections ({forward}`doubleDiag_comp_baseChangeFunctorHom`,
+{forward}`doubleDiag_comp_doubleSnd`). -/
 noncomputable def doubleDiag : V ⟶ V.baseChangeFunctor.obj (D.rep V) :=
   (D.doubleRepresentableBy R).homEquiv.symm ((P ◁ lift (𝟙 Q) (𝟙 Q)).app _ (R.homEquiv (𝟙 V)))
 
-/-- The diagonal classifies the universal pair with its `δ`-structure repeated. -/
+/-- The diagonal classifies the universal pair with its $`\delta`-structure repeated. -/
 theorem doubleRepresentableBy_homEquiv_doubleDiag :
     (D.doubleRepresentableBy R).homEquiv (D.doubleDiag R) =
       (P ◁ lift (𝟙 Q) (𝟙 Q)).app _ (R.homEquiv (𝟙 V)) :=
@@ -93,16 +109,16 @@ theorem doubleDiag_comp_doubleSnd : D.doubleDiag R ≫ D.doubleSnd R = 𝟙 V :=
 
 /-! ### Symmetry -/
 
-/-- The **swap** of the scheme of two rigidifications: the arrow `V_{δ_V} ⟶ V_{δ_V}` classifying
-the universal triple `(p, d₁, d₂)` with its two `δ`-structures exchanged, `(p, d₂, d₁)`. It
-exchanges the two forgetful projections (`doubleSwap_comp_baseChangeFunctorHom`,
-`doubleSwap_comp_doubleSnd`). -/
+/-- The *swap* of the scheme of two rigidifications: the arrow
+$`V_{\delta_V} \longrightarrow V_{\delta_V}` classifying the universal triple $`(p, d_1, d_2)` with
+its two $`\delta`-structures exchanged, $`(p, d_2, d_1)`. It exchanges the two forgetful projections
+({forward}`doubleSwap_comp_baseChangeFunctorHom`, {forward}`doubleSwap_comp_doubleSnd`). -/
 noncomputable def doubleSwap :
     V.baseChangeFunctor.obj (D.rep V) ⟶ V.baseChangeFunctor.obj (D.rep V) :=
   (D.doubleRepresentableBy R).homEquiv.symm
     ((P ◁ (β_ Q Q).hom).app _ ((D.doubleRepresentableBy R).homEquiv (𝟙 _)))
 
-/-- The swap classifies the universal triple with its two `δ`-structures exchanged. -/
+/-- The swap classifies the universal triple with its two $`\delta`-structures exchanged. -/
 theorem doubleRepresentableBy_homEquiv_doubleSwap :
     (D.doubleRepresentableBy R).homEquiv (D.doubleSwap R) =
       (P ◁ (β_ Q Q).hom).app _ ((D.doubleRepresentableBy R).homEquiv (𝟙 _)) :=
@@ -127,19 +143,20 @@ theorem doubleSwap_comp_doubleSnd :
 
 /-! ### Transitivity -/
 
-/-- The **composition** of two triples on the same object: for arrows `f g : X ⟶ V_{δ_V}`
-classifying triples `(p, d₁, d₂)` and `(p', d₂', d₃)`, the arrow classifying `(p, d₁, d₃)`. When
-`f ≫ p₂ = g ≫ p₁`, that is `(p, d₂) = (p', d₂')`, its composites with the two forgetful projections
-are those of `f` with the first and of `g` with the second (`doubleComp_comp_baseChangeFunctorHom`,
-`doubleComp_comp_doubleSnd`). -/
+/-- The *composition* of two triples on the same object: for arrows
+$`f g : X \longrightarrow V_{\delta_V}` classifying triples $`(p, d_1, d_2)` and $`(p', d_2', d_3)`,
+the arrow classifying $`(p, d_1, d_3)`. When $`f \gg p_2 = g \gg p_1`, that is
+$`(p, d_2) = (p', d_2')`, its composites with the two forgetful projections are those of {lean}`f`
+with the first and of {lean}`g` with the second ({forward}`doubleComp_comp_baseChangeFunctorHom`,
+{forward}`doubleComp_comp_doubleSnd`). -/
 noncomputable def doubleComp {X : EllObj B} (f g : X ⟶ V.baseChangeFunctor.obj (D.rep V)) :
     X ⟶ V.baseChangeFunctor.obj (D.rep V) :=
   (D.doubleRepresentableBy R).homEquiv.symm
     (((D.doubleRepresentableBy R).homEquiv f).1,
       (((D.doubleRepresentableBy R).homEquiv f).2.1, ((D.doubleRepresentableBy R).homEquiv g).2.2))
 
-/-- The composition of two triples classifies the `𝒫`-structure and first `δ`-structure of the
-first triple, followed by the last `δ`-structure of the second. -/
+/-- The composition of two triples classifies the $`\mathcal{P}`-structure and first
+$`\delta`-structure of the first triple, followed by the last $`\delta`-structure of the second. -/
 theorem doubleRepresentableBy_homEquiv_doubleComp {X : EllObj B}
     (f g : X ⟶ V.baseChangeFunctor.obj (D.rep V)) :
     (D.doubleRepresentableBy R).homEquiv (D.doubleComp R f g) =
@@ -184,12 +201,17 @@ theorem doubleComp_comp_doubleSnd {X : EllObj B} {f g : X ⟶ V.baseChangeFuncto
 
 /-! ### The equivalence relation on the scheme of one rigidification -/
 
-/-- **The scheme of two rigidifications is an equivalence relation** on the scheme of one
-rigidification (Katz and Mazur, proof of Theorem 4.7.0). If `𝒫` is rigid, the morphisms of bases
-`𝕄(𝒫, δ, δ) ⇉ 𝕄(𝒫, δ)` of the two forgetful projections form an equivalence relation in the
-category of schemes. Its reflexivity, symmetry and transitivity morphisms are the morphisms of
-bases of `doubleDiag`, `doubleSwap` and `doubleComp`; the last is evaluated on the two projections
-from the fibre product `𝕄(𝒫, δ, δ) ×_{𝕄(𝒫, δ)} 𝕄(𝒫, δ, δ)`, lifted to arrows of `Ell/B`. -/
+/-- *The scheme of two rigidifications is an equivalence relation* on the scheme of one
+rigidification (Katz and Mazur, proof of Theorem 4.7.0). If $`\mathcal{P}` is rigid, the morphisms
+of bases
+$`\mathbb{M}(\mathcal{P}, \delta, \delta) \rightrightarrows \mathbb{M}(\mathcal{P}, \delta)` of the
+two forgetful projections form an equivalence relation in the category of schemes. Its reflexivity,
+symmetry and transitivity morphisms are the morphisms of bases of {name}`doubleDiag`,
+{name}`doubleSwap` and {name}`doubleComp`; the last is evaluated on the two projections from the
+fibre product
+$`\mathbb{M}(\mathcal{P}, \delta, \delta) \times_{\mathbb{M}(\mathcal{P}, \delta)} \mathbb{M}(\mathcal{P}, \delta, \delta)`,
+lifted to arrows of $`\mathrm{Ell}/B`.
+-/
 noncomputable def doubleEquivalenceRelation (hP : P.IsRigid) :
     EquivalenceRelation (V.baseChangeFunctorHom (D.rep V)).base (D.doubleSnd R).base :=
   let W := V.baseChangeFunctor.obj (D.rep V)

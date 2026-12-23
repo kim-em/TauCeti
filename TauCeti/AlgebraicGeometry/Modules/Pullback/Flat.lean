@@ -11,35 +11,39 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Flat
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 public import Mathlib.AlgebraicGeometry.Fiber
 import TauCeti.AlgebraicGeometry.Fibers.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of flat pullback
 
-Pullback of sheaves of modules along a flat morphism of schemes `f : X ⟶ Y` is exact: it preserves
-monomorphisms, homology and finite limits. This holds for all sheaves of modules, not only
-quasi-coherent ones, so `f^*` carries an injective resolution of a sheaf of modules to a resolution
-of its pullback. No finiteness or Noetherian hypothesis is needed.
+Pullback of sheaves of modules along a flat morphism of schemes $`f : X \longrightarrow Y` is exact:
+it preserves monomorphisms, homology and finite limits. This holds for all sheaves of modules, not
+only quasi-coherent ones, so $`f^*` carries an injective resolution of a sheaf of modules to a
+resolution of its pullback. No finiteness or Noetherian hypothesis is needed.
 
-As a morphism of ringed spaces, `f` has the stalk maps `Scheme.Hom.stalkMap`
-(`AlgebraicGeometry.Scheme.Hom.ringStalkMap_toRingCatSheafHom`), and these are flat
-(`AlgebraicGeometry.Flat.iff_flat_stalkMap`). So the results for flat morphisms of ringed spaces
-of `TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Flat` apply.
-Consequently its right adjoint, direct image, preserves injective module sheaves.
+As a morphism of ringed spaces, $`f` has the stalk maps
+{name (full := AlgebraicGeometry.Scheme.Hom.stalkMap)}`Scheme.Hom.stalkMap`
+({forward}`AlgebraicGeometry.Scheme.Hom.ringStalkMap_toRingCatSheafHom`), and these are flat
+({name}`AlgebraicGeometry.Flat.iff_flat_stalkMap`). So the results for flat morphisms of ringed
+spaces of {module}`TauCeti.Algebra.Category.ModuleCat.Sheaf.Pullback.Flat` apply. Consequently its
+right adjoint, direct image, preserves injective module sheaves.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.preservesMonomorphisms_pullback_of_flat`,
-  `AlgebraicGeometry.Scheme.Modules.preservesHomology_pullback_of_flat` and
-  `AlgebraicGeometry.Scheme.Modules.preservesFiniteLimits_pullback_of_flat`: the instances saying
-  that pullback along a flat morphism of schemes is exact.
-* `AlgebraicGeometry.Scheme.Modules.jointlyFaithful_pullback_of_isOpenCover_opensRange`: pullbacks
-  along an open cover are jointly faithful.
-* `CategoryTheory.IsPullback.mono_fiber_pullback`: fibrewise injectivity of a functional
+* {forward}`AlgebraicGeometry.Scheme.Modules.preservesMonomorphisms_pullback_of_flat`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.preservesHomology_pullback_of_flat` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.preservesFiniteLimits_pullback_of_flat`: the instances
+  saying that pullback along a flat morphism of schemes is exact.
+* {forward}`AlgebraicGeometry.Scheme.Modules.jointlyFaithful_pullback_of_isOpenCover_opensRange`:
+  pullbacks along an open cover are jointly faithful.
+* {forward}`CategoryTheory.IsPullback.mono_fiber_pullback`: fibrewise injectivity of a functional
   into the structure sheaf is preserved by base change.
 
 ## References
 
-* The Stacks Project, *Sheaves of Modules*, the section on flat morphisms of ringed spaces.
+* The Stacks Project, _Sheaves of Modules_, the section on flat morphisms of ringed spaces.
 -/
 
 public section
@@ -53,7 +57,7 @@ universe u
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The stalk maps of a morphism of schemes, viewed as a morphism of ringed spaces through
-`Scheme.Hom.toRingCatSheafHom`, are its stalk maps `Scheme.Hom.stalkMap`. -/
+{name}`Scheme.Hom.toRingCatSheafHom`, are its stalk maps {name}`Scheme.Hom.stalkMap`. -/
 @[simp]
 lemma Scheme.Hom.ringStalkMap_toRingCatSheafHom (x : X) :
     TauCeti.SheafOfModules.ringStalkMap f.toRingCatSheafHom x = f.stalkMap x := by
@@ -93,7 +97,7 @@ instance preservesFiniteLimits_pullback_of_flat : PreservesFiniteLimits (pullbac
 
 end Flat
 
-/-- **Pullbacks along an open cover are jointly faithful**: two morphisms of modules agree as soon
+/-- *Pullbacks along an open cover are jointly faithful*: two morphisms of modules agree as soon
 as their pullbacks along a family of open immersions whose images cover the scheme agree. -/
 theorem jointlyFaithful_pullback_of_isOpenCover_opensRange {ι : Type*} {U : ι → Scheme.{u}}
     (g : ∀ i, U i ⟶ Y) [∀ i, IsOpenImmersion (g i)]

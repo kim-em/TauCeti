@@ -15,6 +15,9 @@ public import Mathlib.RingTheory.Extension.Cotangent.Basic
 public import Mathlib.CategoryTheory.Sites.Spaces
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteType
 import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-coherence and finite presentation of relative differentials
@@ -26,30 +29,31 @@ quasi-coherence on the whole scheme. If the structure morphism is locally of fin
 presentation, the same comparisons give finite presentation of the differential sheaf. No
 Noetherian, properness, or smoothness assumption is needed.
 
-On global sections over an affine open `U`, the same comparisons identify `Γ(Ω_{X/R}, U)` with
-the module of Kähler differentials `Ω[Γ(X, U)⁄R]`, matching `d a` with `D a`. In particular, if
-`X` is locally of finite type over `Spec R`, these modules of sections are finitely generated,
-which is the finiteness needed to form the Fitting ideal sheaves of `Ω_{X/R}`.
+On global sections over an affine open $`U`, the same comparisons identify
+$`\Gamma(\Omega_{X/R}, U)` with the module of Kähler differentials $`\Omega[\Gamma(X, U)/R]`,
+matching $`d a` with $`D a`. In particular, if $`X` is locally of finite type over
+$`\operatorname{Spec} R`, these modules of sections are finitely generated, which is the finiteness
+needed to form the Fitting ideal sheaves of $`\Omega_{X/R}`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.isQuasicoherent_relativeDifferentials`: `Ω_{X/R}` is
+* {forward}`TauCeti.AlgebraicGeometry.isQuasicoherent_relativeDifferentials`: $`\Omega_{X/R}` is
   quasi-coherent;
-* `TauCeti.AlgebraicGeometry.isFinitePresentation_relativeDifferentials`: `Ω_{X/R}` is finitely
-  presented when `X` is locally of finite presentation over `Spec R`;
-* `TauCeti.AlgebraicGeometry.finitePresentation_sections_of_locallyOfFinitePresentation`: the
-  ring of functions on an affine open is a finitely presented `R`-algebra when `X` is locally of
-  finite presentation over `Spec R`;
-* `TauCeti.AlgebraicGeometry.relativeDifferentialsSectionsEquiv`: over an affine open `U`,
-  `Ω[Γ(X, U)⁄R] ≃ Γ(Ω_{X/R}, U)`, characterized by
-  `TauCeti.AlgebraicGeometry.relativeDifferentialsSectionsEquiv_D`;
-* `TauCeti.AlgebraicGeometry.finite_relativeDifferentials_sections`: these modules of sections
-  are finitely generated when `X` is locally of finite type over `Spec R`.
+* {forward}`TauCeti.AlgebraicGeometry.isFinitePresentation_relativeDifferentials`: $`\Omega_{X/R}`
+  is finitely presented when $`X` is locally of finite presentation over $`\operatorname{Spec} R`;
+* {forward}`TauCeti.AlgebraicGeometry.finitePresentation_sections_of_locallyOfFinitePresentation`:
+  the ring of functions on an affine open is a finitely presented $`R`-algebra when $`X` is locally
+  of finite presentation over $`\operatorname{Spec} R`;
+* {forward}`TauCeti.AlgebraicGeometry.relativeDifferentialsSectionsEquiv`: over an affine open $`U`,
+  $`\Omega[\Gamma(X, U)/R] \simeq \Gamma(\Omega_{X/R}, U)`, characterized by
+  {forward}`TauCeti.AlgebraicGeometry.relativeDifferentialsSectionsEquiv_D`;
+* {forward}`TauCeti.AlgebraicGeometry.finite_relativeDifferentials_sections`: these modules of
+  sections are finitely generated when $`X` is locally of finite type over $`\operatorname{Spec} R`.
 
 ## References
 
 * The Stacks Project, Section 29.33, Lemmas 29.33.3 and 29.33.5 (Tag 01UM).
-* R. Hartshorne, *Algebraic Geometry*, Section II.8.
+* R. Hartshorne, _Algebraic Geometry_, Section II.8.
 -/
 
 public section
@@ -97,7 +101,8 @@ private def affinePresentation (U : X.affineOpens)
       (F.unitIso.app ((X.relativeDifferentials R).over U.val)).symm
   exact SheafOfModules.Presentation.ofIsIso.{u, u, u} e''.hom Q'''
 
-/-- The sheaf of relative differentials of a scheme over `Spec R` is quasi-coherent. -/
+/-- The sheaf of relative differentials of a scheme over $`\operatorname{Spec} R` is quasi-coherent.
+-/
 instance isQuasicoherent_relativeDifferentials : (X.relativeDifferentials R).IsQuasicoherent :=
   SheafOfModules.QuasicoherentData.isQuasicoherent (M := X.relativeDifferentials R)
     { I := X.affineOpens
@@ -123,8 +128,9 @@ private theorem isFinite_affinePresentation (U : X.affineOpens)
   apply +allowSynthFailures SheafOfModules.Presentation.isFinite_map
   apply +allowSynthFailures SheafOfModules.instIsFiniteOfIsIso
 
-/-- If `X` is locally of finite presentation over `Spec R`, then the ring of functions `Γ(X, U)`
-on every affine open `U` is a finitely presented `R`-algebra. -/
+/-- If {lean}`X` is locally of finite presentation over $`\operatorname{Spec} R`, then the ring of
+functions $`\Gamma(X, U)` on every affine open {lean}`U` is a finitely presented {lean}`R`-algebra.
+-/
 theorem finitePresentation_sections_of_locallyOfFinitePresentation
     [LocallyOfFinitePresentation (X ↘ Spec (.of R))] (U : X.affineOpens) :
     letI : Algebra R Γ(X, U) :=
@@ -152,8 +158,8 @@ private theorem exists_finiteAffinePresentation
   have : P.IsFinite := isFinite_presentationTilde _ _ hs _ ht
   exact ⟨affinePresentation R X U P, isFinite_affinePresentation R X U P⟩
 
-/-- Relative differentials of a scheme locally of finite presentation over `Spec R` are
-finitely presented as a sheaf of modules. -/
+/-- Relative differentials of a scheme locally of finite presentation over $`\operatorname{Spec} R`
+are finitely presented as a sheaf of modules. -/
 instance isFinitePresentation_relativeDifferentials
     [LocallyOfFinitePresentation (X ↘ Spec (.of R))] :
     (X.relativeDifferentials R).IsFinitePresentation := by
@@ -170,9 +176,10 @@ instance isFinitePresentation_relativeDifferentials
   exact SheafOfModules.IsFinitePresentation.mk (M := X.relativeDifferentials R)
     ⟨q, inferInstance⟩
 
-/-- Over an affine open `U`, the sections of the sheaf of relative differentials are the Kähler
-differentials of the ring of functions: `Ω[Γ(X, U)⁄R] ≃ Γ(Ω_{X/R}, U)`, sending `D a` to `d a`
-(`relativeDifferentialsSectionsEquiv_D`). -/
+/-- Over an affine open {lean}`U`, the sections of the sheaf of relative differentials are the
+Kähler differentials of the ring of functions:
+$`\Omega[\Gamma(X, U)/R] \simeq \Gamma(\Omega_{X/R}, U)`, sending $`D a` to $`d a`
+({forward}`relativeDifferentialsSectionsEquiv_D`). -/
 def relativeDifferentialsSectionsEquiv (U : X.affineOpens) :
     letI : Algebra R Γ(X, U) :=
       ((X.baseRingToStructurePresheaf R).app (op U.val)).hom.toAlgebra
@@ -189,8 +196,8 @@ def relativeDifferentialsSectionsEquiv (U : X.affineOpens) :
       (relativeDifferentialsRestrictIso R U.property.fromSpec).symm)).toLinearEquiv.trans
     ((X.relativeDifferentials R).fromSpecSectionsEquiv U.property).symm
 
-/-- The identification `Ω[Γ(X, U)⁄R] ≃ Γ(Ω_{X/R}, U)` sends the Kähler differential `D a` of a
-function `a` on `U` to its differential `d a`. -/
+/-- The identification $`\Omega[\Gamma(X, U)/R] \simeq \Gamma(\Omega_{X/R}, U)` sends the Kähler
+differential $`D a` of a function {lean}`a` on {lean}`U` to its differential $`d a`. -/
 @[simp]
 theorem relativeDifferentialsSectionsEquiv_D (U : X.affineOpens) (a : Γ(X, U)) :
     letI : Algebra R Γ(X, U) :=
@@ -222,8 +229,9 @@ theorem relativeDifferentialsSectionsEquiv_D (U : X.affineOpens) (a : Γ(X, U)) 
   rw [ha]
   exact (X.universalDerivation R).d_map (homOfLE h.le).op a
 
-/-- If `X` is locally of finite type over `Spec R`, the sections of `Ω_{X/R}` over every affine
-open `U` form a finitely generated `Γ(X, U)`-module. -/
+/-- If {lean}`X` is locally of finite type over $`\operatorname{Spec} R`, the sections of
+$`\Omega_{X/R}` over every affine open {lean}`U` form a finitely generated $`\Gamma(X, U)`-module.
+-/
 instance finite_relativeDifferentials_sections [LocallyOfFiniteType (X ↘ Spec (.of R))]
     (U : X.affineOpens) : Module.Finite Γ(X, U) Γ(X.relativeDifferentials R, U) := by
   let : Algebra R Γ(X, U) :=

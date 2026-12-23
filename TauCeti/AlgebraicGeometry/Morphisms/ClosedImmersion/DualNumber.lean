@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.DualNumber
 import TauCeti.AlgebraicGeometry.Morphisms.UniversallyInjective.RationalPoint
 
+set_option doc.verso true
+
 /-!
 # Closed immersions detected by rational points and tangent vectors
 
@@ -22,7 +24,7 @@ injectivity on their tangent vectors detects formal unramifiedness.
 
 ## Reference
 
-* J. S. Milne, *Abelian Varieties*, Chapter III, Lemma 2.4.
+* J. S. Milne, _Abelian Varieties_, Chapter III, Lemma 2.4.
 -/
 
 public section
@@ -55,10 +57,10 @@ theorem IsClosedImmersion.of_isProper_of_injective_dualNumberPoints [IsProper f]
   exact (IsClosedImmersion.iff_isProper_and_mono f).2
     ⟨inferInstance, (FormallyUnramified.mono_iff_universallyInjective f).2 hinj⟩
 
-/-- A proper morphism whose source is locally of finite type over an algebraically closed
-field `k` is a closed immersion if and only if it is injective on `k`-rational points and on the
-tangent vectors over each such point. The vectors are lifts along the reduction of the
-dual-number spectrum over `k`. -/
+/-- A proper morphism whose source is locally of finite type over an algebraically closed field
+{lean}`k` is a closed immersion if and only if it is injective on {lean}`k`-rational points and on
+the tangent vectors over each such point. The vectors are lifts along the reduction of the
+dual-number spectrum over {lean}`k`. -/
 theorem isClosedImmersion_iff_injective_rationalPoints_and_tangent [IsProper f] :
     IsClosedImmersion f ↔
       (∀ x y : Spec (.of k) ⟶ X, x ≫ f ≫ π = 𝟙 _ → y ≫ f ≫ π = 𝟙 _ →

@@ -11,24 +11,31 @@ public import TauCeti.AlgebraicGeometry.Fibers.SubsetOpen
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Basic
 import Mathlib.RingTheory.Smooth.Fiber
 import TauCeti.AlgebraicGeometry.Fibers.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness along a fibre
 
-For a morphism `f : X ⟶ S` locally of finite presentation and a point `s` of `S`, this file
-compares three ways of saying that `f` is smooth over `s`:
+For a morphism $`f : X \longrightarrow S` locally of finite presentation and a point $`s` of $`S`,
+this file compares three ways of saying that $`f` is smooth over $`s`:
 
-1. `f` is smooth at every point of the fibre `f⁻¹(s)`, that is, `f ⁻¹' {s} ⊆ f.smoothLocus`;
-2. the scheme-theoretic fibre `X_s ⟶ Spec κ(s)` is smooth;
-3. the base change `X ×_S Spec 𝒪_{S,s} ⟶ Spec 𝒪_{S,s}` is smooth.
+1. $`f` is smooth at every point of the fibre $`f^{-1}(s)`, that is, $`f^{-1}\{s\} \subseteq`
+   {name}`AlgebraicGeometry.Scheme.Hom.smoothLocus` of $`f`;
+2. the scheme-theoretic fibre $`X_s \longrightarrow \operatorname{Spec} \kappa(s)` is smooth;
+3. the base change
+   $`X \times_S \operatorname{Spec} \mathcal{O}_{S,s} \longrightarrow \operatorname{Spec} \mathcal{O}_{S,s}`
+   is smooth.
 
-Always (1) implies (2), and (3) implies (2). For flat `f` the fibrewise criterion makes (2) imply
-(1); this is the pointwise form of Mathlib's `Smooth.of_smooth_fiberToSpecResidueField`, resting on
-Mathlib's `Algebra.IsSmoothAt.of_formallySmooth_fiber` on affine charts. For universally closed
-(for instance proper) `f`, smoothness along the fibre over `s` spreads to the fibres over all
-generizations of `s`, because the image of the non-smooth locus is closed; so (1) implies (3).
-For the same reason, over a quasi-compact base a universally closed `f` is smooth as soon as it is
-smooth along its closed fibres.
+Always (1) implies (2), and (3) implies (2). For flat $`f` the fibrewise criterion makes (2) imply
+(1); this is the pointwise form of Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber")}`AlgebraicGeometry.Smooth.of_smooth_fiberToSpecResidueField`,
+resting on Mathlib's {name}`Algebra.IsSmoothAt.of_formallySmooth_fiber` on affine charts. For
+universally closed (for instance proper) $`f`, smoothness along the fibre over $`s` spreads to the
+fibres over all generizations of $`s`, because the image of the non-smooth locus is closed; so (1)
+implies (3). For the same reason, over a quasi-compact base a universally closed $`f` is smooth as
+soon as it is smooth along its closed fibres.
 
 These are the local forms of good reduction for models over a Dedekind scheme: a model is smooth
 near a closed point exactly when its special fibre there is smooth, and exactly when it is smooth
@@ -36,28 +43,29 @@ over the local ring.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_smooth_fiberToSpecResidueField`: a flat
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_smooth_fiberToSpecResidueField`: a flat
   morphism locally of finite presentation is smooth at every point of a smooth fibre.
-* `AlgebraicGeometry.Scheme.Hom.smooth_fiberToSpecResidueField_SpecMap_appLE`: smooth fibres
-  restrict to the affine charts `Spec Γ(X, V) ⟶ Spec Γ(S, U)`.
-* `AlgebraicGeometry.Scheme.Hom.smooth_fiberToSpecResidueField_iff`: for flat `f`, the fibre over
-  `s` is smooth exactly when `f` is smooth along it.
-* `AlgebraicGeometry.Scheme.Hom.smooth_pullback_snd_of_range_subset_smoothLocus`: a base change
-  landing in the smooth locus is smooth.
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_specializes`: for universally closed `f`,
-  smoothness along a fibre spreads to the fibres over generizations.
-* `AlgebraicGeometry.Scheme.Hom.smooth_pullback_fromSpecStalk_iff`: for flat universally closed
-  `f`, the base change to `Spec 𝒪_{S,s}` is smooth exactly when `f` is smooth along the fibre
-  over `s`.
-* `AlgebraicGeometry.Scheme.Hom.smooth_iff_forall_isClosed_preimage_subset_smoothLocus`: over a
-  quasi-compact base, a universally closed morphism is smooth exactly when it is smooth along its
-  closed fibres.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_fiberToSpecResidueField_SpecMap_appLE`: smooth
+  fibres restrict to the affine charts
+  $`\operatorname{Spec} \Gamma(X, V) \longrightarrow \operatorname{Spec} \Gamma(S, U)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_fiberToSpecResidueField_iff`: for flat $`f`, the
+  fibre over $`s` is smooth exactly when $`f` is smooth along it.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_pullback_snd_of_range_subset_smoothLocus`: a base
+  change landing in the smooth locus is smooth.
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_of_specializes`: for universally closed
+  $`f`, smoothness along a fibre spreads to the fibres over generizations.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_pullback_fromSpecStalk_iff`: for flat universally
+  closed $`f`, the base change to $`\operatorname{Spec} \mathcal{O}_{S,s}` is smooth exactly when
+  $`f` is smooth along the fibre over $`s`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_iff_forall_isClosed_preimage_subset_smoothLocus`:
+  over a quasi-compact base, a universally closed morphism is smooth exactly when it is smooth along
+  its closed fibres.
 
 ## References
 
 * The Stacks Project, Tag 00TF (a flat finitely presented algebra with smooth fibre is smooth at
   the primes over it).
-* A. Grothendieck, *Éléments de géométrie algébrique IV₄*, Publ. Math. IHÉS 32 (1967),
+* A. Grothendieck, _Éléments de géométrie algébrique IV₄_, Publ. Math. IHÉS 32 (1967),
   Théorème 17.5.1 (smoothness is flatness with smooth fibres).
 -/
 
@@ -71,9 +79,10 @@ universe u
 
 variable {X S T : Scheme.{u}}
 
-/-- **Smooth fibres restrict to affine charts.** Let `U ⊆ S` and `V ⊆ f ⁻¹ U` be affine opens and
-`y ∈ U`. If the fibre of `f` over `y` is smooth over `κ(y)`, then so is the fibre of the chart
-`Spec Γ(X, V) ⟶ Spec Γ(S, U)` over the prime ideal of `y`. -/
+/-- *Smooth fibres restrict to affine charts.* Let $`U \subseteq S` and $`V \subseteq f^{-1}(U)` be
+affine opens and $`y \in U`. If the fibre of {lean}`f` over {lean}`y` is smooth over $`\kappa(y)`,
+then so is the fibre of the chart {lean}`Spec Γ(X, V) ⟶ Spec Γ(S, U)` over the prime ideal of
+{lean}`y`. -/
 theorem smooth_fiberToSpecResidueField_SpecMap_appLE (f : X ⟶ S) {U : S.Opens}
     (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (y : U)
     (h : Smooth (f.fiberToSpecResidueField (y : S))) :
@@ -100,9 +109,9 @@ theorem smooth_fiberToSpecResidueField_SpecMap_appLE (f : X ⟶ S) {U : S.Opens}
   -- `primeIdealOf` is by definition the image under `isoSpec`, so `isoSpec.inv` returns `y`.
   rwa [show hU.isoSpec.inv (hU.primeIdealOf y) = y from Scheme.hom_inv_apply hU.isoSpec y]
 
-/-- **Smoothness at a point from a smooth fibre.** Let `f : X ⟶ S` be flat and locally of finite
-presentation. If the fibre of `f` over `f x` is smooth over the residue field `κ(f x)`, then `f`
-is smooth at `x`. -/
+/-- *Smoothness at a point from a smooth fibre.* Let $`f : X \longrightarrow S` be flat and locally
+of finite presentation. If the fibre of {lean}`f` over {lean}`f x` is smooth over the residue field
+$`\kappa(f x)`, then {lean}`f` is smooth at {lean}`x`. -/
 theorem mem_smoothLocus_of_smooth_fiberToSpecResidueField (f : X ⟶ S)
     [LocallyOfFinitePresentation f] [Flat f] {x : X}
     (h : Smooth (f.fiberToSpecResidueField (f x))) : x ∈ f.smoothLocus := by
@@ -136,8 +145,10 @@ theorem mem_smoothLocus_of_smooth_fiberToSpecResidueField (f : X ⟶ S)
     exact f.smooth_fiberToSpecResidueField_SpecMap_appLE hU hV hVU ⟨f x, hVU hxV⟩ h
   exact Algebra.IsSmoothAt.of_formallySmooth_fiber p.asIdeal q.asIdeal
 
-/-- **Base change over the smooth locus is smooth.** If the projection `X ×_S T ⟶ X` lands in the
-smooth locus of `f : X ⟶ S`, then the projection `X ×_S T ⟶ T` is smooth. -/
+/-- *Base change over the smooth locus is smooth.* If the projection
+$`X \times_S T \longrightarrow X` ({lean}`pullback.fst f g`) lands in the smooth locus of
+$`f : X \longrightarrow S`, then the projection $`X \times_S T \longrightarrow T`
+({lean}`pullback.snd f g`) is smooth. -/
 theorem smooth_pullback_snd_of_range_subset_smoothLocus (f : X ⟶ S)
     [LocallyOfFinitePresentation f] (g : T ⟶ S)
     (h : Set.range (pullback.fst f g) ⊆ f.smoothLocus) : Smooth (pullback.snd f g) := by
@@ -145,32 +156,33 @@ theorem smooth_pullback_snd_of_range_subset_smoothLocus (f : X ⟶ S)
   intro x _
   exact preimage_smoothLocus_le_smoothLocus_pullback_snd f g (h ⟨x, rfl⟩)
 
-/-- If `f` is smooth at every point of the fibre over `s`, that fibre is smooth over `κ(s)`. -/
+/-- If {lean}`f` is smooth at every point of the fibre over {lean}`s`, that fibre is smooth over
+$`\kappa(s)`. -/
 theorem smooth_fiberToSpecResidueField_of_preimage_subset_smoothLocus (f : X ⟶ S)
     [LocallyOfFinitePresentation f] {s : S} (h : f ⁻¹' {s} ⊆ f.smoothLocus) :
     Smooth (f.fiberToSpecResidueField s) := by
   refine f.smooth_pullback_snd_of_range_subset_smoothLocus _ ?_
   rwa [← range_fiberι] at h
 
-/-- **The fibrewise criterion for smoothness along a fibre.** A flat morphism `f` locally of
-finite presentation is smooth at every point of the fibre over `s` exactly when that fibre is
-smooth over the residue field `κ(s)`. -/
+/-- *The fibrewise criterion for smoothness along a fibre.* A flat morphism {lean}`f` locally of
+finite presentation is smooth at every point of the fibre over {lean}`s` exactly when that fibre is
+smooth over the residue field $`\kappa(s)`. -/
 theorem smooth_fiberToSpecResidueField_iff (f : X ⟶ S) [LocallyOfFinitePresentation f]
     [Flat f] {s : S} : Smooth (f.fiberToSpecResidueField s) ↔ f ⁻¹' {s} ⊆ f.smoothLocus := by
   refine ⟨fun h x hx ↦ ?_, f.smooth_fiberToSpecResidueField_of_preimage_subset_smoothLocus⟩
   obtain rfl : f x = s := hx
   exact f.mem_smoothLocus_of_smooth_fiberToSpecResidueField h
 
-/-- For a universally closed `f`, smoothness along the fibre over `s` spreads to the fibres over
-all generizations of `s`. -/
+/-- For a universally closed {lean}`f`, smoothness along the fibre over {lean}`s` spreads to the
+fibres over all generizations of {lean}`s`. -/
 theorem mem_smoothLocus_of_specializes (f : X ⟶ S) [LocallyOfFinitePresentation f]
     [UniversallyClosed f] {s : S} (h : f ⁻¹' {s} ⊆ f.smoothLocus) {x : X} (hx : f x ⤳ s) :
     x ∈ f.smoothLocus := by
   have hs : s ∈ f.fiberSubsetOpen f.smoothLocus := (f.mem_fiberSubsetOpen _ s).2 fun _ hy ↦ h hy
   exact (f.mem_fiberSubsetOpen _ _).1 (hx.mem_open (f.fiberSubsetOpen _).isOpen hs) x rfl
 
-/-- If the base change of `f` to the local ring `𝒪_{S,s}` is smooth, then so is the fibre of `f`
-over `s`, which is its closed fibre. -/
+/-- If the base change of {lean}`f` to the local ring $`\mathcal{O}_{S,s}` is smooth, then so is the
+fibre of {lean}`f` over {lean}`s`, which is its closed fibre. -/
 theorem smooth_fiberToSpecResidueField_of_smooth_pullback_fromSpecStalk (f : X ⟶ S) {s : S}
     (h : Smooth (pullback.snd f (S.fromSpecStalk s))) : Smooth (f.fiberToSpecResidueField s) := by
   have H : IsPullback (pullback.map f (S.fromSpecResidueField s) f (S.fromSpecStalk s) (𝟙 X)
@@ -183,9 +195,10 @@ theorem smooth_fiberToSpecResidueField_of_smooth_pullback_fromSpecStalk (f : X �
       IsPullback.of_hasPullback f (S.fromSpecResidueField s)
   exact MorphismProperty.of_isPullback H h
 
-/-- **Smoothness along a fibre is smoothness over the local ring.** Let `f` be flat, universally
-closed (for instance proper) and locally of finite presentation. Then `f` is smooth at every point
-of the fibre over `s` exactly when its base change to `Spec 𝒪_{S,s}` is smooth. -/
+/-- *Smoothness along a fibre is smoothness over the local ring.* Let {lean}`f` be flat, universally
+closed (for instance proper) and locally of finite presentation. Then {lean}`f` is smooth at every
+point of the fibre over {lean}`s` exactly when its base change to
+$`\operatorname{Spec} \mathcal{O}_{S,s}` is smooth. -/
 theorem smooth_pullback_fromSpecStalk_iff (f : X ⟶ S) [LocallyOfFinitePresentation f]
     [UniversallyClosed f] [Flat f] {s : S} :
     Smooth (pullback.snd f (S.fromSpecStalk s)) ↔ f ⁻¹' {s} ⊆ f.smoothLocus := by
@@ -195,7 +208,7 @@ theorem smooth_pullback_fromSpecStalk_iff (f : X ⟶ S) [LocallyOfFinitePresenta
   rw [Scheme.Pullback.range_fst, range_fromSpecStalk]
   exact fun x hx ↦ f.mem_smoothLocus_of_specializes h hx
 
-/-- **Smoothness is tested on closed fibres.** Over a quasi-compact base, a universally closed
+/-- *Smoothness is tested on closed fibres.* Over a quasi-compact base, a universally closed
 morphism locally of finite presentation is smooth as soon as it is smooth along the fibre over
 every closed point. -/
 theorem smooth_iff_forall_isClosed_preimage_subset_smoothLocus (f : X ⟶ S)

@@ -7,27 +7,33 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal injectivity
 
-Universal injectivity descends along surjections: if `f ≫ g` is universally injective and `f` is
-surjective, then `g` is universally injective. An injective morphism inducing isomorphisms of
+Universal injectivity descends along surjections: if $`f \gg g` is universally injective and $`f` is
+surjective, then $`g` is universally injective. An injective morphism inducing isomorphisms of
 residue fields is universally injective.
 
-For a ring map `φ : R ⟶ S`, the morphism `Spec S ⟶ Spec R` is universally injective iff any two
-ring maps from `S` into a field that agree on `R` are equal. This is Mathlib's field-valued
+For a ring map $`\varphi : R \longrightarrow S`, the morphism
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is universally injective iff any two
+ring maps from $`S` into a field that agree on $`R` are equal. This is Mathlib's field-valued
 criterion for universal injectivity (Stacks, Lemma 29.10.2 (01S4)) with arrows reversed under
-`Spec`.
+$`\operatorname{Spec}`.
 
 ## Main results
 
-* `AlgebraicGeometry.UniversallyInjective.of_comp_surjective`: universal injectivity descends
-  along a surjection; the instance of `MorphismProperty.HasOfPrecompProperty` records this.
-* `AlgebraicGeometry.UniversallyInjective.of_injective_of_isIso_residueFieldMap`: an injective
-  morphism with trivial residue field extensions is universally injective.
-* `AlgebraicGeometry.UniversallyInjective.SpecMap_iff`: the field-valued criterion for
-  `Spec.map φ`.
+* {forward}`AlgebraicGeometry.UniversallyInjective.of_comp_surjective`: universal injectivity
+  descends along a surjection; the instance of
+  {name (full := CategoryTheory.MorphismProperty.HasOfPrecompProperty)}`MorphismProperty.HasOfPrecompProperty`
+  records this.
+* {forward}`AlgebraicGeometry.UniversallyInjective.of_injective_of_isIso_residueFieldMap`: an
+  injective morphism with trivial residue field extensions is universally injective.
+* {forward}`AlgebraicGeometry.UniversallyInjective.SpecMap_iff`: the field-valued criterion for
+  {forward_lean (ns := AlgebraicGeometry.UniversallyInjective)}`Spec.map φ`.
 
 ## References
 
@@ -43,8 +49,8 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- If `f ≫ g` is universally injective and `f` is surjective, then `g` is universally
-injective. -/
+/-- If $`f \gg g` is universally injective and {lean}`f` is surjective, then {lean}`g` is
+universally injective. -/
 theorem UniversallyInjective.of_comp_surjective {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     [UniversallyInjective (f ≫ g)] [Surjective f] : UniversallyInjective g := by
   constructor
@@ -55,7 +61,8 @@ theorem UniversallyInjective.of_comp_surjective {X Y Z : Scheme.{u}} (f : X ⟶ 
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback i₁ f).flip ‹_›
   exact Function.Injective.of_comp_right (f := g'.base) this hs.surj
 
-/-- Universal injectivity descends along surjections (`UniversallyInjective.of_comp_surjective`). -/
+/-- Universal injectivity descends along surjections
+({name}`UniversallyInjective.of_comp_surjective`). -/
 instance : MorphismProperty.HasOfPrecompProperty @UniversallyInjective @Surjective.{u} where
   of_precomp f g _ (_ : UniversallyInjective (f ≫ g)) := .of_comp_surjective f g
 
@@ -76,9 +83,9 @@ theorem UniversallyInjective.of_injective_of_isIso_residueFieldMap {X Y : Scheme
   · rw [← Scheme.Hom.comp_apply, pullback.diagonal_snd]
     exact h
 
-/-- **Field-valued criterion for universal injectivity of affine morphisms.** The morphism
-`Spec S ⟶ Spec R` induced by `φ : R ⟶ S` is universally injective iff any two ring maps from `S`
-into a field that agree on `R` are equal. -/
+/-- *Field-valued criterion for universal injectivity of affine morphisms.* The morphism
+{lean}`Spec S ⟶ Spec R` induced by $`\varphi : R \longrightarrow S` is universally injective iff any
+two ring maps from {lean}`S` into a field that agree on {lean}`R` are equal. -/
 @[stacks 01S4]
 theorem UniversallyInjective.SpecMap_iff {R S : CommRingCat.{u}} (φ : R ⟶ S) :
     UniversallyInjective (Spec.map φ) ↔

@@ -7,39 +7,48 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.LocallyBijective
 public import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Quasicoherent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of symmetric powers over affine opens
 
-For a quasi-coherent `𝒪_X`-module `M` on a scheme `X` and an affine open `U`, the sections of the
-symmetric power `Symⁿ M` over `U` are the `n`-th symmetric power of the `Γ(X, U)`-module of
-sections of `M` over `U`:
+For a quasi-coherent $`\mathcal{O}_X`-module $`M` on a scheme $`X` and an affine open $`U`, the
+sections of the symmetric power $`\operatorname{Sym}^n M` over $`U` are the $`n`-th symmetric power
+of the $`\Gamma(X, U)`-module of sections of $`M` over $`U`:
 
-`Symⁿ_{Γ(X, U)} Γ(M, U) ≃ Γ(Symⁿ M, U)`.
+$`\operatorname{Sym}^n_{\Gamma(X, U)} \Gamma(M, U) \simeq \Gamma(\operatorname{Sym}^n M, U)`.
 
-The map is the canonical one: `Symⁿ M` is the sheafification of the presheaf of modules
-`V ↦ Symⁿ_{Γ(X, V)} Γ(M, V)`, and the map is the sheafification unit at `U`. No finiteness,
-freeness or flatness assumption on `M` is needed.
+The map is the canonical one: $`\operatorname{Sym}^n M` is the sheafification of the presheaf of
+modules $`V \mapsto \operatorname{Sym}^n_{\Gamma(X, V)} \Gamma(M, V)`, and the map is the
+sheafification unit at $`U`. No finiteness, freeness or flatness assumption on $`M` is needed.
 
-It is an instance of `AlgebraicGeometry.IsAffineOpen.bijective_app_of_isLocalizedModule`, since the
-restrictions of the sectionwise symmetric powers from `U` to its basic opens are localizations
-(`Scheme.Modules.isLocalizedModule_symmetricPower_map_basicOpen`). This extends the affine
-computation `TauCeti.AlgebraicGeometry.tildeSymmetricPowerIso` on `Spec R` to the sections
-over every affine open of an arbitrary scheme. The modules `Γ(Symⁿ M, U)` are the homogeneous
-components of the graded ring of sections over `U` of the graded symmetric algebra of `M`.
+It is an instance of {name}`AlgebraicGeometry.IsAffineOpen.bijective_app_of_isLocalizedModule`,
+since the restrictions of the sectionwise symmetric powers from $`U` to its basic opens are
+localizations
+({name (full := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_symmetricPower_map_basicOpen)}`Scheme.Modules.isLocalizedModule_symmetricPower_map_basicOpen`).
+This extends the affine computation {name}`TauCeti.AlgebraicGeometry.tildeSymmetricPowerIso` on
+$`\operatorname{Spec} R` to the sections over every affine open of an arbitrary scheme. The modules
+$`\Gamma(\operatorname{Sym}^n M, U)` are the homogeneous components of the graded ring of sections
+over $`U` of the graded symmetric algebra of $`M`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.bijective_symmetricPower_unit_app`: the sheafification unit
-  `Symⁿ_{Γ(X, U)} Γ(M, U) → Γ(Symⁿ M, U)` is bijective for quasi-coherent `M` and affine `U`;
-* `AlgebraicGeometry.Scheme.Modules.symmetricPowerSectionsIso`: the resulting isomorphism of
-  `Γ(X, U)`-modules, characterized by `symmetricPowerSectionsIso_hom_apply`; it is natural in `M`
-  (`symmetricPowerSectionsIso_hom_naturality`) and compatible with restriction to smaller affine
-  opens (`symmetricPowerSectionsIso_hom_restrict`).
+* {forward}`AlgebraicGeometry.Scheme.Modules.bijective_symmetricPower_unit_app`: the sheafification
+  unit $`\operatorname{Sym}^n_{\Gamma(X, U)} \Gamma(M, U) \to \Gamma(\operatorname{Sym}^n M, U)` is
+  bijective for quasi-coherent $`M` and affine $`U`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.symmetricPowerSectionsIso`: the resulting isomorphism
+  of $`\Gamma(X, U)`-modules, characterized by
+  {forward (full := AlgebraicGeometry.Scheme.Modules.symmetricPowerSectionsIso_hom_apply)}`symmetricPowerSectionsIso_hom_apply`;
+  it is natural in $`M`
+  ({forward (full := AlgebraicGeometry.Scheme.Modules.symmetricPowerSectionsIso_hom_naturality)}`symmetricPowerSectionsIso_hom_naturality`)
+  and compatible with restriction to smaller affine opens
+  ({forward (full := AlgebraicGeometry.Scheme.Modules.symmetricPowerSectionsIso_hom_restrict)}`symmetricPowerSectionsIso_hom_restrict`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 and Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 and Exercise II.5.16.
 -/
 
 public section
@@ -54,8 +63,10 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (M : X.Modules) [M.IsQuasicoherent] {U : X.Opens}
 
-/-- **Sections of symmetric powers over affine opens.** For a quasi-coherent `M` and an affine
-open `U`, the sheafification unit `Symⁿ_{Γ(X, U)} Γ(M, U) → Γ(Symⁿ M, U)` is bijective. -/
+/-- *Sections of symmetric powers over affine opens.* For a quasi-coherent {lean}`M` and an affine
+open {lean}`U`, the sheafification unit
+$`\operatorname{Sym}^n_{\Gamma(X, U)} \Gamma(M, U) \to \Gamma(\operatorname{Sym}^n M, U)` is
+bijective. -/
 theorem bijective_symmetricPower_unit_app (hU : IsAffineOpen U) (n : ℕ) :
     Function.Bijective
       (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app
@@ -64,9 +75,11 @@ theorem bijective_symmetricPower_unit_app (hU : IsAffineOpen U) (n : ℕ) :
   exact hU.bijective_sheafificationAdjunction_unit_app_of_isLocalizedModule _
     fun f ↦ M.isLocalizedModule_symmetricPower_map_basicOpen hU f n
 
-/-- **Sections of symmetric powers over affine opens.** For a quasi-coherent `M` and an affine
-open `U`, the isomorphism of `Γ(X, U)`-modules `Symⁿ_{Γ(X, U)} Γ(M, U) ≅ Γ(Symⁿ M, U)` given by the
-sheafification unit of the sectionwise symmetric power (`symmetricPowerSectionsIso_hom_apply`). -/
+/-- *Sections of symmetric powers over affine opens.* For a quasi-coherent {lean}`M` and an affine
+open {lean}`U`, the isomorphism of $`\Gamma(X, U)`-modules
+$`\operatorname{Sym}^n_{\Gamma(X, U)} \Gamma(M, U) \cong \Gamma(\operatorname{Sym}^n M, U)` given by
+the sheafification unit of the sectionwise symmetric power
+({forward}`symmetricPowerSectionsIso_hom_apply`). -/
 def symmetricPowerSectionsIso (hU : IsAffineOpen U) (n : ℕ) :
     (PresheafOfModulesOfCommRing.obj (R := X.presheaf) M.val (op U)).symmetricPower n ≅
       (sectionsFunctor U).obj ((SheafOfModules.symmetricPower X.sheaf n).obj M) :=
@@ -77,9 +90,9 @@ def symmetricPowerSectionsIso (hU : IsAffineOpen U) (n : ℕ) :
     (M.bijective_symmetricPower_unit_app hU n)).toModuleIso ≪≫
   (sectionsFunctor U).mapIso (SheafOfModules.symmetricPowerIso n M).symm
 
-/-- The isomorphism `symmetricPowerSectionsIso` is the sheafification unit of the sectionwise
-symmetric power, followed by the defining identification `SheafOfModules.symmetricPowerIso` of the
-symmetric power with that sheafification. -/
+/-- The isomorphism {name}`symmetricPowerSectionsIso` is the sheafification unit of the sectionwise
+symmetric power, followed by the defining identification {name}`SheafOfModules.symmetricPowerIso` of
+the symmetric power with that sheafification. -/
 @[simp]
 lemma symmetricPowerSectionsIso_hom_apply (hU : IsAffineOpen U) (n : ℕ)
     (x : (PresheafOfModulesOfCommRing.obj (R := X.presheaf) M.val (op U)).symmetricPower n) :
@@ -92,8 +105,9 @@ lemma symmetricPowerSectionsIso_hom_apply (hU : IsAffineOpen U) (n : ℕ)
   -- of `LinearEquiv.ofBijective`) followed by the component at `U` of `symmetricPowerIso.inv`.
   (rfl)
 
-/-- `symmetricPowerSectionsIso` is natural in the quasi-coherent module: for `φ : M ⟶ N`, it
-intertwines `Symⁿ` of the map of sections of `φ` over `U` with the map of sections of `Symⁿ φ`. -/
+/-- {name}`symmetricPowerSectionsIso` is natural in the quasi-coherent module: for
+$`\varphi : M \longrightarrow N`, it intertwines $`\operatorname{Sym}^n` of the map of sections of
+{lean}`φ` over {lean}`U` with the map of sections of $`\operatorname{Sym}^n \varphi`. -/
 @[reassoc]
 lemma symmetricPowerSectionsIso_hom_naturality {N : X.Modules} [N.IsQuasicoherent] (φ : M ⟶ N)
     (hU : IsAffineOpen U) (n : ℕ) :
@@ -105,10 +119,10 @@ lemma symmetricPowerSectionsIso_hom_naturality {N : X.Modules} [N.IsQuasicoheren
   -- after `symmetricPowerSectionsIso_hom_apply`, this is naturality of the sheafification unit
   exact (SheafOfModules.symmetricPower_map_val_app_unit n φ (op U) x).symm
 
-/-- `symmetricPowerSectionsIso` is compatible with restriction to a smaller affine open `V ≤ U`:
-the restriction of the image of `x` is the image of the restriction of `x` in the sectionwise
-symmetric power, which is `Symⁿ` of the restriction map of `M`
-(`PresheafOfModulesOfCommRing.coe_symmetricPower_obj_map_apply`). -/
+/-- {name}`symmetricPowerSectionsIso` is compatible with restriction to a smaller affine open
+$`V \le U`: the restriction of the image of {lean}`x` is the image of the restriction of {lean}`x`
+in the sectionwise symmetric power, which is $`\operatorname{Sym}^n` of the restriction map of
+{lean}`M` ({name}`PresheafOfModulesOfCommRing.coe_symmetricPower_obj_map_apply`). -/
 lemma symmetricPowerSectionsIso_hom_restrict (hU : IsAffineOpen U) {V : X.Opens}
     (hV : IsAffineOpen V) (i : V ⟶ U) (n : ℕ)
     (x : (PresheafOfModulesOfCommRing.obj (R := X.presheaf) M.val (op U)).symmetricPower n) :

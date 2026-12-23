@@ -33,7 +33,8 @@ proper ({forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isProper_projectiveM
 
 This construction is adapted from the QPainleve project
 (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), files
-[QPainleve/AlgebraicGeometry/LineBundle/Ample.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/LineBundle/Ample.lean) and
+[QPainleve/AlgebraicGeometry/LineBundle/Ample.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/LineBundle/Ample.lean)
+and
 [QPainleve/AlgebraicGeometry/Cohomology/SerreVanishing.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Cohomology/SerreVanishing.lean).
 
 ## References
@@ -71,7 +72,8 @@ theorem isProper_projectiveMap_appTop (L : InvertibleSheaf X) {I : Type u}
 
 /-- *A power of an ample line bundle is pulled back from projective space along a finite morphism.*
 If {lean}`L` is ample on a scheme {lean}`X` proper over $`\operatorname{Spec} R`, then for some
-$`d > 0` there are a finite type $`\iota` and a finite morphism $`g \colon X \to \operatorname{Proj}(\operatorname{Sym}_R(\iota \to_0 R))` over
+$`d > 0` there are a finite type $`\iota` and a finite morphism
+$`g \colon X \to \operatorname{Proj}(\operatorname{Sym}_R(\iota \to_0 R))` over
 $`\operatorname{Spec} R`, to the projective space over {lean}`R` with homogeneous coordinates
 indexed by $`\iota`, such that $`g^* \mathcal{O}(1) \cong L^{\otimes d}`. -/
 theorem exists_isFinite_pullback_twistingSheaf_of_isAmple (L : InvertibleSheaf X)

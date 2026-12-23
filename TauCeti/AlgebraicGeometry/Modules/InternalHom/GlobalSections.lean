@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.InternalHom.Basic
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 
+set_option doc.verso true
+
 /-!
 # Global functions acting on internal Hom
 

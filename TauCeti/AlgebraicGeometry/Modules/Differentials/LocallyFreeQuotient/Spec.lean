@@ -9,24 +9,31 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.LocallyFreeQuotien
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Spec
 public import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally free quotients of the differentials of an affine scheme
 
-Let `A` be an algebra over a commutative ring `R`. A surjective `A`-linear map `g : Ω[A⁄R] → A^d`
-induces an epimorphism `Ω_{Spec A/R} ⟶ (A^d)~` (`differentialsSpecToTilde`), and `(A^d)~` is the
-free sheaf of rank `d`, so `Ω_{Spec A/R}` admits a locally free quotient of rank `d`. This is the
-affine global case of the stalk criterion for `HasLocallyFreeQuotientOfDifferentials`. Through
-`Spec Γ(X, V) ≅ V`, the same holds on an affine open `V` of a scheme `X` over `Spec R`.
+Let $`A` be an algebra over a commutative ring $`R`. A surjective $`A`-linear map
+$`g \colon \Omega[A/R] \to A^d` induces an epimorphism
+$`\Omega_{\operatorname{Spec} A/R} \longrightarrow \widetilde{A^d}`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`differentialsSpecToTilde`), and $`\widetilde{A^d}`
+is the free sheaf of rank $`d`, so $`\Omega_{\operatorname{Spec} A/R}` admits a locally free
+quotient of rank $`d`. This is the affine global case of the stalk criterion for
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`HasLocallyFreeQuotientOfDifferentials`. Through
+$`\operatorname{Spec} \Gamma(X, V) \cong V`, the same holds on an affine open $`V` of a scheme $`X`
+over $`\operatorname{Spec} R`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.hasLocallyFreeQuotientOfDifferentials_Spec_of_surjective`: a
-  surjective `A`-linear map `Ω[A⁄R] → A^d` gives a locally free quotient of rank `d` of
-  `Ω_{Spec A/R}`.
-* `TauCeti.AlgebraicGeometry.hasLocallyFreeQuotientOfDifferentials_affineOpen_of_surjective`: a
-  surjection `Ω[Γ(X, V)⁄R] → Γ(X, V)^d` on an affine open `V` gives a locally free quotient of
-  rank `d` of `Ω_{V/R}`.
+* {forward}`TauCeti.AlgebraicGeometry.hasLocallyFreeQuotientOfDifferentials_Spec_of_surjective`: a
+  surjective $`A`-linear map $`\Omega[A/R] \to A^d` gives a locally free quotient of rank $`d` of
+  $`\Omega_{\operatorname{Spec} A/R}`.
+* {forward}`TauCeti.AlgebraicGeometry.hasLocallyFreeQuotientOfDifferentials_affineOpen_of_surjective`:
+  a surjection $`\Omega[\Gamma(X, V)/R] \to \Gamma(X, V)^d` on an affine open $`V` gives a locally
+  free quotient of rank $`d` of $`\Omega_{V/R}`.
 -/
 
 public section
@@ -41,9 +48,10 @@ noncomputable section
 
 variable (R : Type u) [CommRing R] (A : CommRingCat.{u}) [Algebra R A]
 
-/-- **A surjection of the Kähler differentials onto a free module gives a locally free quotient.**
-For an `R`-algebra `A`, a surjective `A`-linear map `Ω[A⁄R] → A^d` induces an epimorphism
-`Ω_{Spec A/R} ⟶ (A^d)~` onto the free sheaf of rank `d`. -/
+/-- *A surjection of the Kähler differentials onto a free module gives a locally free quotient.* For
+an {lean}`R`-algebra {lean}`A`, a surjective {lean}`A`-linear map $`\Omega[A/R] \to A^d` induces an
+epimorphism $`\Omega_{\operatorname{Spec} A/R} \longrightarrow \widetilde{A^d}` onto the free sheaf
+of rank {lean}`d`. -/
 theorem hasLocallyFreeQuotientOfDifferentials_Spec_of_surjective {d : ℕ}
     (g : Ω[A⁄R] →ₗ[A] (Fin d → A)) (hg : Function.Surjective g) :
     HasLocallyFreeQuotientOfDifferentials R (Spec A) d := by
@@ -53,10 +61,11 @@ theorem hasLocallyFreeQuotientOfDifferentials_Spec_of_surjective {d : ℕ}
   exact ⟨differentialsSpecToTilde R A g ≫ (FiniteLocallyFreeSheaf.tildePiIsoFree A d).hom,
     epi_comp' (epi_differentialsSpecToTilde R A hg) inferInstance⟩
 
-/-- **A surjection of the Kähler differentials of an affine open onto a free module gives a
-locally free quotient.** For an affine open `V` of a scheme `X` over `Spec R`, with `Γ(X, V)` an
-`R`-algebra through the base-ring map, a surjective `Γ(X, V)`-linear map
-`Ω[Γ(X, V)⁄R] → Γ(X, V)^d` gives a locally free quotient of rank `d` of `Ω_{V/R}`. -/
+/-- *A surjection of the Kähler differentials of an affine open onto a free module gives a locally
+free quotient.* For an affine open {lean}`V` of a scheme {lean}`X` over $`\operatorname{Spec} R`,
+with $`\Gamma(X, V)` an {lean}`R`-algebra through the base-ring map, a surjective
+$`\Gamma(X, V)`-linear map $`\Omega[\Gamma(X, V)/R] \to \Gamma(X, V)^d` gives a locally free
+quotient of rank {lean}`d` of $`\Omega_{V/R}`. -/
 theorem hasLocallyFreeQuotientOfDifferentials_affineOpen_of_surjective {X : Scheme.{u}}
     [X.Over (Spec (.of R))] (V : X.affineOpens) {d : ℕ}
     (g : letI : Algebra R Γ(X, V) :=

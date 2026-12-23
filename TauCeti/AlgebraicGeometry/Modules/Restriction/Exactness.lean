@@ -16,6 +16,8 @@ import TauCeti.Algebra.Homology.HomologicalComplex.Basic
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 import TauCeti.Topology.Sets.Opens
 
+set_option doc.verso true
+
 /-!
 # Exactness of module sheaves on an open basis
 
@@ -59,8 +61,8 @@ theorem _root_.CategoryTheory.ShortComplex.exact_of_sections_le_cover
   rw [← ShortComplex.exact_map_iff_of_faithful _ (forget₂ (ModuleCat _) AddCommGrpCat)]
   exact h W j hW
 
-/-- Exactness of a complex of module sheaves in degree `j` follows from exactness in degree `j`
-of the global sections of its restrictions to all affine opens. -/
+/-- Exactness of a complex of module sheaves in degree {lean}`j` follows from exactness in degree
+{lean}`j` of the global sections of its restrictions to all affine opens. -/
 theorem exactAt_of_forall_isAffineOpen {ι : Type*} {c : ComplexShape ι}
     (F : HomologicalComplex X.Modules c) (j : ι)
     (h : ∀ U : X.Opens, IsAffineOpen U →

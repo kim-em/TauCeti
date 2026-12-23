@@ -9,50 +9,75 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.Bounded.Functor
 public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import TauCeti.AlgebraicGeometry.VectorBundle.Retract
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strictly perfect complexes of `𝒪_X`-modules
+# Strictly perfect complexes of $`\mathcal{O}_X`-modules
 
-A cochain complex `E` of `𝒪_X`-modules on an arbitrary scheme `X` is **strictly perfect**
-(`AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect`) if it is globally bounded (`E^i = 0` outside
-a finite integer interval `[a, b]`) and every term `E^i` is finite locally free. This follows
-Thomason–Trobaugh Definition 2.2.2; in particular, terms need only be locally direct summands of
-finite free sheaves (`isStrictlyPerfect_iff_retract_free`). By contrast, Stacks Tag 08C4 uses the
-stronger global notion where each term is a direct summand of a finite free `𝒪_X`-module on all
-of `X`; the two notions agree locally on `X` (Stacks Tag 0BCJ).
+A cochain complex $`E` of $`\mathcal{O}_X`-modules on an arbitrary scheme $`X` is *strictly perfect*
+({forward}`AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect`) if it is globally bounded
+($`E^i = 0` outside a finite integer interval $`[a, b]`) and every term $`E^i` is finite locally
+free. This follows Thomason–Trobaugh Definition 2.2.2; in particular, terms need only be locally
+direct summands of finite free sheaves
+({forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_iff_retract_free)}`isStrictlyPerfect_iff_retract_free`).
+By contrast, Stacks Tag 08C4 uses the stronger global notion where each term is a direct summand of
+a finite free $`\mathcal{O}_X`-module on all of $`X`; the two notions agree locally on $`X` (Stacks
+Tag 0BCJ).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect`: the object property on
-  `CochainComplex X.Modules ℤ` of bounded complexes with finite locally free terms;
-* `isStrictlyPerfect_iff`, `isStrictlyPerfect_iff_exists_bounds`, and
-  `isStrictlyPerfect_iff_retract_free`: equivalent characterizations, including the
-  Thomason–Trobaugh local summand formulation;
-* `isStrictlyPerfect_zero`, `isStrictlyPerfect_single`, `isStrictlyPerfect_single_iff`,
-  `isStrictlyPerfect_double`, and the instances `containsZero_isStrictlyPerfect`,
-  `isStableUnderRetracts_isStrictlyPerfect` and `isStableUnderShift_isStrictlyPerfect`: closure
-  under zero, single and two-term complexes, retracts (hence isomorphisms) and shifts, so that the
-  generic `ObjectProperty` lemmas `prop_of_isZero`, `prop_of_retract`, `prop_of_iso`, `le_shift`
-  and `prop_shift_iff_of_isStableUnderShift` apply;
-* `isStrictlyPerfect_mappingCone`: the mapping cone of a morphism of strictly perfect complexes is
-  strictly perfect (Stacks Tag 08C5);
-* `isStrictlyPerfect_restrict`: closure under restriction along open immersions;
-* `exists_restrict_free_of_isStrictlyPerfect`: near each point, a strictly perfect complex has
-  finite free terms (Stacks Tag 0BCJ);
-* `isStrictlyPerfect_tilde`: the termwise tilde of a bounded complex of finitely generated
-  projective modules is strictly perfect;
-* `isStrictlyPerfect_spec_iff` and `isStrictlyPerfect_spec_iff_exists_tilde`: conversely, on
-  `Spec A` a strictly perfect complex is the termwise tilde of its complex of global sections
-  (`AlgebraicGeometry.Scheme.Modules.tildeΓComplexIso`), which is a bounded complex of finitely
-  generated projective `A`-modules;
-* `isStrictlyPerfect_of_isEmpty`: every complex on an empty scheme is zero, hence strictly perfect.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect`: the object property on
+  {lean}`fun (X : AlgebraicGeometry.Scheme) => CochainComplex X.Modules ℤ`
+  of bounded complexes with finite locally free terms;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_iff)}`isStrictlyPerfect_iff`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_iff_exists_bounds)}`isStrictlyPerfect_iff_exists_bounds`,
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_iff_retract_free)}`isStrictlyPerfect_iff_retract_free`:
+  equivalent characterizations, including the Thomason–Trobaugh local summand formulation;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_zero)}`isStrictlyPerfect_zero`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_single)}`isStrictlyPerfect_single`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_single_iff)}`isStrictlyPerfect_single_iff`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_double)}`isStrictlyPerfect_double`,
+  and the instances
+  {forward (full := AlgebraicGeometry.Scheme.Modules.containsZero_isStrictlyPerfect)}`containsZero_isStrictlyPerfect`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isStableUnderRetracts_isStrictlyPerfect)}`isStableUnderRetracts_isStrictlyPerfect`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isStableUnderShift_isStrictlyPerfect)}`isStableUnderShift_isStrictlyPerfect`:
+  closure under zero, single and two-term complexes, retracts (hence isomorphisms) and shifts, so
+  that the generic {name}`CategoryTheory.ObjectProperty` lemmas
+  {name (full := CategoryTheory.ObjectProperty.prop_of_isZero)}`prop_of_isZero`,
+  {name (full := CategoryTheory.ObjectProperty.prop_of_retract)}`prop_of_retract`,
+  {name (full := CategoryTheory.ObjectProperty.prop_of_iso)}`prop_of_iso`,
+  {name (full := CategoryTheory.ObjectProperty.le_shift)}`le_shift` and
+  {name (full := CategoryTheory.ObjectProperty.prop_shift_iff_of_isStableUnderShift)}`prop_shift_iff_of_isStableUnderShift`
+  apply;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_mappingCone)}`isStrictlyPerfect_mappingCone`:
+  the mapping cone of a morphism of strictly perfect complexes is strictly perfect (Stacks Tag
+  08C5);
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_restrict)}`isStrictlyPerfect_restrict`:
+  closure under restriction along open immersions;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.exists_restrict_free_of_isStrictlyPerfect)}`exists_restrict_free_of_isStrictlyPerfect`:
+  near each point, a strictly perfect complex has finite free terms (Stacks Tag 0BCJ);
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_tilde)}`isStrictlyPerfect_tilde`:
+  the termwise tilde of a bounded complex of finitely generated projective modules is strictly
+  perfect;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_spec_iff)}`isStrictlyPerfect_spec_iff`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_spec_iff_exists_tilde)}`isStrictlyPerfect_spec_iff_exists_tilde`:
+  conversely, on $`\operatorname{Spec} A` a strictly perfect complex is the termwise tilde of its
+  complex of global sections ({name}`AlgebraicGeometry.Scheme.Modules.tildeΓComplexIso`), which is a
+  bounded complex of finitely generated projective $`A`-modules;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isStrictlyPerfect_of_isEmpty)}`isStrictlyPerfect_of_isEmpty`:
+  every complex on an empty scheme is zero, hence strictly perfect.
 
 ## References
 
 * [The Stacks Project, Tag 08C4](https://stacks.math.columbia.edu/tag/08C4)
 * [The Stacks Project, Tag 08C5](https://stacks.math.columbia.edu/tag/08C5)
 * [The Stacks Project, Tag 0BCJ](https://stacks.math.columbia.edu/tag/0BCJ)
-* R. W. Thomason and T. Trobaugh, *Higher algebraic K-theory of schemes and of derived categories*,
+* R. W. Thomason and T. Trobaugh, _Higher algebraic K-theory of schemes and of derived categories_,
   Definition 2.2.2.
 -/
 
@@ -71,9 +96,10 @@ noncomputable section
 
 section Definition
 
-/-- A cochain complex of `𝒪_X`-modules is **strictly perfect** if it is globally bounded and every
-term `E.X i` is a finite locally free `𝒪_X`-module (TT90 Definition 2.2.2; cf. Stacks Tag 08C4,
-which requires global direct summands of finite free sheaves). -/
+/-- A cochain complex of $`\mathcal{O}_X`-modules is *strictly perfect* if it is globally bounded
+and every term {name}`HomologicalComplex.X` of $`E` at $`i` is a finite locally free
+$`\mathcal{O}_X`-module (TT90 Definition 2.2.2; cf. Stacks Tag 08C4, which requires global direct
+summands of finite free sheaves). -/
 def isStrictlyPerfect (X : Scheme.{u}) : ObjectProperty (CochainComplex X.Modules ℤ) :=
   fun E ↦ CochainComplex.bounded X.Modules E ∧ ∀ i : ℤ, isFiniteLocallyFree X (E.X i)
 
@@ -84,7 +110,7 @@ theorem isStrictlyPerfect_iff {X : Scheme.{u}} (E : CochainComplex X.Modules ℤ
       CochainComplex.bounded X.Modules E ∧ ∀ i : ℤ, isFiniteLocallyFree X (E.X i) :=
   Iff.rfl
 
-/-- A cochain complex is strictly perfect if and only if there exist integers `a ≤ b` outside
+/-- A cochain complex is strictly perfect if and only if there exist integers $`a \le b` outside
 which all terms are zero, and every term is locally free of finite type. -/
 theorem isStrictlyPerfect_iff_exists_bounds {X : Scheme.{u}} (E : CochainComplex X.Modules ℤ) :
     isStrictlyPerfect X E ↔
@@ -104,9 +130,9 @@ theorem isStrictlyPerfect_iff_exists_bounds {X : Scheme.{u}} (E : CochainComplex
       (E.isStrictlyGE_iff a).mpr fun i hi ↦ h i (Or.inl hi),
       (E.isStrictlyLE_iff b).mpr fun i hi ↦ h i (Or.inr hi)⟩
 
-/-- **Thomason–Trobaugh local summand characterization** (TT90 Definition 2.2.2): a cochain complex
-of `𝒪_X`-modules is strictly perfect if and only if it is bounded and every term is locally on `X`
-a retract (direct summand) of a finite free `𝒪_X`-module. -/
+/-- *Thomason–Trobaugh local summand characterization* (TT90 Definition 2.2.2): a cochain complex of
+$`\mathcal{O}_X`-modules is strictly perfect if and only if it is bounded and every term is locally
+on {name}`X` a retract (direct summand) of a finite free $`\mathcal{O}_X`-module. -/
 theorem isStrictlyPerfect_iff_retract_free {X : Scheme.{u}} (E : CochainComplex X.Modules ℤ) :
     isStrictlyPerfect X E ↔
       CochainComplex.bounded X.Modules E ∧
@@ -144,7 +170,8 @@ instance isStableUnderRetracts_isStrictlyPerfect (X : Scheme.{u}) :
   of_retract r hF := ⟨(CochainComplex.bounded X.Modules).prop_of_retract r hF.1,
     fun i ↦ (isFiniteLocallyFree X).prop_of_retract (r.map (eval X.Modules (.up ℤ) i)) (hF.2 i)⟩
 
-/-- A finite locally free `𝒪_X`-module placed in a single degree `n` is strictly perfect. -/
+/-- A finite locally free $`\mathcal{O}_X`-module placed in a single degree {lean}`n` is strictly
+perfect. -/
 theorem isStrictlyPerfect_single (n : ℤ) {M : X.Modules} (hM : isFiniteLocallyFree X M) :
     isStrictlyPerfect X ((single X.Modules (.up ℤ) n).obj M) := by
   refine ⟨CochainComplex.bounded_single n M, fun i ↦ ?_⟩
@@ -153,8 +180,8 @@ theorem isStrictlyPerfect_single (n : ℤ) {M : X.Modules} (hM : isFiniteLocally
     exact (isFiniteLocallyFree X).prop_of_iso (singleObjXSelf (.up ℤ) i M).symm hM
   · exact (isFiniteLocallyFree X).prop_of_isZero (isZero_single_obj_X (.up ℤ) n M i h)
 
-/-- A complex concentrated in degree `n` is strictly perfect if and only if its degree-`n` sheaf is
-finite locally free. -/
+/-- A complex concentrated in degree {lean}`n` is strictly perfect if and only if its
+degree-{lean}`n` sheaf is finite locally free. -/
 @[simp]
 theorem isStrictlyPerfect_single_iff (n : ℤ) (M : X.Modules) :
     isStrictlyPerfect X ((single X.Modules (.up ℤ) n).obj M) ↔ isFiniteLocallyFree X M :=
@@ -235,8 +262,8 @@ section Affine
 
 variable {A : CommRingCat.{u}}
 
-/-- Over an affine scheme `Spec A`, the termwise tilde of a bounded complex of finitely generated
-projective `A`-modules is strictly perfect. -/
+/-- Over an affine scheme {lean}`Spec A`, the termwise tilde of a bounded complex of finitely
+generated projective {lean}`A`-modules is strictly perfect. -/
 theorem isStrictlyPerfect_tilde {P : CochainComplex (ModuleCat.{u} A) ℤ}
     (hP : CochainComplex.bounded (ModuleCat.{u} A) P)
     (hfin : ∀ i : ℤ, Module.Finite A (P.X i)) (hproj : ∀ i : ℤ, Module.Projective A (P.X i)) :
@@ -245,9 +272,10 @@ theorem isStrictlyPerfect_tilde {P : CochainComplex (ModuleCat.{u} A) ℤ}
     fun i ↦ (TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde_iff (P.X i)).mpr
       ⟨hfin i, hproj i⟩⟩
 
-/-- A complex on `Spec A` is strictly perfect if and only if its terms are quasi-coherent and its
-complex of global sections is a bounded complex of finitely generated projective `A`-modules. Such
-a complex is then the termwise tilde of its complex of global sections (`tildeΓComplexIso`). -/
+/-- A complex on {lean}`Spec A` is strictly perfect if and only if its terms are quasi-coherent and
+its complex of global sections is a bounded complex of finitely generated projective
+{lean}`A`-modules. Such a complex is then the termwise tilde of its complex of global sections
+({name}`tildeΓComplexIso`). -/
 theorem isStrictlyPerfect_spec_iff (E : CochainComplex (Spec A).Modules ℤ) :
     isStrictlyPerfect (Spec A) E ↔ (∀ i : ℤ, (E.X i).IsQuasicoherent) ∧
       CochainComplex.bounded (ModuleCat.{u} A)
@@ -264,8 +292,8 @@ theorem isStrictlyPerfect_spec_iff (E : CochainComplex (Spec A).Modules ℤ) :
     exact (isStrictlyPerfect (Spec A)).prop_of_iso (tildeΓComplexIso E hqc)
       (isStrictlyPerfect_tilde hP (fun i ↦ (hterms i).1) (fun i ↦ (hterms i).2))
 
-/-- A complex on `Spec A` is strictly perfect if and only if it is isomorphic to the termwise tilde
-of a bounded complex of finitely generated projective `A`-modules. -/
+/-- A complex on {lean}`Spec A` is strictly perfect if and only if it is isomorphic to the termwise
+tilde of a bounded complex of finitely generated projective {lean}`A`-modules. -/
 theorem isStrictlyPerfect_spec_iff_exists_tilde (E : CochainComplex (Spec A).Modules ℤ) :
     isStrictlyPerfect (Spec A) E ↔ ∃ P : CochainComplex (ModuleCat.{u} A) ℤ,
       CochainComplex.bounded (ModuleCat.{u} A) P ∧
@@ -281,7 +309,7 @@ theorem isStrictlyPerfect_spec_iff_exists_tilde (E : CochainComplex (Spec A).Mod
 
 end Affine
 
-/-- Every cochain complex of `𝒪_X`-modules on an empty scheme is strictly perfect. -/
+/-- Every cochain complex of $`\mathcal{O}_X`-modules on an empty scheme is strictly perfect. -/
 theorem isStrictlyPerfect_of_isEmpty {X : Scheme.{u}} [IsEmpty X]
     (E : CochainComplex X.Modules ℤ) : isStrictlyPerfect X E :=
   (isStrictlyPerfect X).prop_of_isZero <|

@@ -10,36 +10,42 @@ public import TauCeti.AlgebraicGeometry.Morphisms.FormallySmooth.Lift.Torsor
 import Mathlib.AlgebraicGeometry.Gluing
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of lifts along a first-order thickening
 
-Let `f : X ⟶ S` be a morphism of schemes, `i : T ⟶ T'` a morphism with `T` and `T'` over `S`
-through `a : T ⟶ X` and `h : T' ⟶ S`. Over an open `U` of `T'`, the lifts of `a` along `i` are the
-morphisms `U ⟶ X` over `S` restricting to `a` on `i⁻¹(U)`
-(`TauCeti.AlgebraicGeometry.ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h)`). Restricting
-lifts to smaller opens makes them a presheaf of sets on `T'`
-(`TauCeti.AlgebraicGeometry.liftPresheaf i a f h`), and since morphisms of schemes glue along open
-covers it is a sheaf (`TauCeti.AlgebraicGeometry.isSheaf_liftPresheaf`,
-`TauCeti.AlgebraicGeometry.liftSheaf`). For `f` smooth and `i` a
-first-order thickening, the sheaf of lifts has a section near every point of `T'`
-(`TauCeti.AlgebraicGeometry.exists_thickeningLift_restrict`, whose lifts are exactly the
-sections `(liftPresheaf i a f h).obj (op U)`), and by
-`TauCeti.AlgebraicGeometry.ThickeningLift.instAddTorsor` its nonempty sets of sections are torsors
-under derivations. This is the sheaf of lifts of Stacks, Lemma 37.9.5 (04FJ).
+Let $`f : X \longrightarrow S` be a morphism of schemes, $`i : T \longrightarrow T'` a morphism with
+$`T` and $`T'` over $`S` through $`a : T \longrightarrow X` and $`h : T' \longrightarrow S`. Over an
+open $`U` of $`T'`, the lifts of $`a` along $`i` are the morphisms $`U \longrightarrow X` over $`S`
+restricting to $`a` on $`i^{-1}(U)` (the type {name}`TauCeti.AlgebraicGeometry.ThickeningLift` of
+$`i|_U`, $`a \circ \iota_{i^{-1}(U)}`, $`f` and $`h \circ \iota_U`). Restricting lifts to smaller
+opens makes them a presheaf of sets on $`T'`
+({forward_lean}`TauCeti.AlgebraicGeometry.liftPresheaf i a f h`), and since morphisms of schemes
+glue along open covers it is a sheaf ({forward}`TauCeti.AlgebraicGeometry.isSheaf_liftPresheaf`,
+{forward}`TauCeti.AlgebraicGeometry.liftSheaf`). For $`f` smooth and $`i` a first-order thickening,
+the sheaf of lifts has a section near every point of $`T'`
+({name}`TauCeti.AlgebraicGeometry.exists_thickeningLift_restrict`, whose lifts are exactly the
+sections
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`(liftPresheaf i a f h).obj (Opposite.op U)`), and
+by {name}`TauCeti.AlgebraicGeometry.ThickeningLift.instAddTorsor` its nonempty sets of sections are
+torsors under derivations. This is the sheaf of lifts of Stacks, Lemma 37.9.5 (04FJ).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ThickeningLift.restrictLE`: restricting a lift over `U` to `V ≤ U`.
-* `TauCeti.AlgebraicGeometry.liftPresheaf i a f h`: the presheaf of lifts on `T'`.
-* `TauCeti.AlgebraicGeometry.liftSheaf i a f h`: the sheaf of lifts on `T'`.
-* `TauCeti.AlgebraicGeometry.ThickeningLift.equivLiftPresheafObjTop`: global lifts are the
+* {forward}`TauCeti.AlgebraicGeometry.ThickeningLift.restrictLE`: restricting a lift over $`U` to
+  $`V \le U`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.liftPresheaf i a f h`: the presheaf of lifts on $`T'`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.liftSheaf i a f h`: the sheaf of lifts on $`T'`.
+* {forward}`TauCeti.AlgebraicGeometry.ThickeningLift.equivLiftPresheafObjTop`: global lifts are the
   sections of the lift presheaf over the top open.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isSheaf_liftPresheaf`: the presheaf of lifts is a sheaf.
-* `TauCeti.AlgebraicGeometry.ThickeningLift.nonempty_and_subsingleton_of_locally_nonempty`:
+* {forward}`TauCeti.AlgebraicGeometry.isSheaf_liftPresheaf`: the presheaf of lifts is a sheaf.
+* {forward}`TauCeti.AlgebraicGeometry.ThickeningLift.nonempty_and_subsingleton_of_locally_nonempty`:
   local existence and uniqueness on opens give a unique global lift.
 
 ## References
@@ -60,7 +66,7 @@ variable {X S T T' : Scheme.{u}} {i : T ⟶ T'} {a : T ⟶ X} {f : X ⟶ S} {h :
 
 namespace ThickeningLift
 
-/-- Restricting a lift over an open `U` of `T'` to an open `V ≤ U`. -/
+/-- Restricting a lift over an open {lean}`U` of {lean}`T'` to an open $`V \le U`. -/
 noncomputable def restrictLE {U V : T'.Opens} (hVU : V ≤ U)
     (b : ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h)) :
     ThickeningLift (i ∣_ V) ((i ⁻¹ᵁ V).ι ≫ a) f (V.ι ≫ h) where
@@ -76,8 +82,8 @@ theorem restrictLE_hom {U V : T'.Opens} (hVU : V ≤ U)
     (restrictLE hVU b).hom = T'.homOfLE hVU ≫ b.hom := by
   rw [restrictLE]
 
-/-- On sections, the restriction of a lift `b` over `U` to `V ≤ U` is `b` followed by restriction
-along the inclusion of `V` into `U`. -/
+/-- On sections, the restriction of a lift {lean}`b` over {lean}`U` to $`V \le U` is {lean}`b`
+followed by restriction along the inclusion of {lean}`V` into {lean}`U`. -/
 theorem restrictLE_hom_appLE {U V : T'.Opens} (hVU : V ≤ U)
     (b : ThickeningLift (i ∣_ U) ((i ⁻¹ᵁ U).ι ≫ a) f (U.ι ≫ h)) {W : X.Opens}
     {U'' : V.toScheme.Opens} (e : U'' ≤ (restrictLE hVU b).hom ⁻¹ᵁ W)
@@ -103,7 +109,7 @@ theorem restrictLE_restrictLE {U V W : T'.Opens} (hVU : V ≤ U) (hWV : W ≤ V)
   ext1
   simp
 
-/-- Restricting a global lift to `U` and then to `V ≤ U` is restricting it to `V`. -/
+/-- Restricting a global lift to {lean}`U` and then to $`V \le U` is restricting it to {lean}`V`. -/
 @[simp]
 theorem restrictLE_restrict {U V : T'.Opens} (hVU : V ≤ U) (b : ThickeningLift i a f h) :
     restrictLE hVU (b.restrict U) = b.restrict V := by
@@ -113,8 +119,9 @@ theorem restrictLE_restrict {U V : T'.Opens} (hVU : V ≤ U) (b : ThickeningLift
 end ThickeningLift
 
 variable (i a f h) in
-/-- The **presheaf of lifts** on `T'`: over an open `U`, the lifts of `a` restricted to `i⁻¹(U)`
-along `i ∣_ U`, over `h` restricted to `U`, with restriction of lifts to smaller opens. -/
+/-- The *presheaf of lifts* on {lean}`T'`: over an open $`U`, the lifts of {lean}`a` restricted to
+$`i^{-1}(U)` along {forward_lean}`i ∣_ U`, over {lean}`h` restricted to $`U`, with restriction of
+lifts to smaller opens. -/
 noncomputable abbrev liftPresheaf : TopCat.Presheaf (Type u) T'.carrier where
   obj U := ThickeningLift (i ∣_ U.unop) ((i ⁻¹ᵁ U.unop).ι ≫ a) f (Scheme.Opens.ι U.unop ≫ h)
   map g := ↾ThickeningLift.restrictLE g.unop.le
@@ -132,7 +139,7 @@ theorem liftPresheaf_map_hom {U V : T'.Opensᵒᵖ} (g : U ⟶ V) (b : (liftPres
   ThickeningLift.restrictLE_hom _ b
 
 variable (i a f h) in
-/-- **The presheaf of lifts is a sheaf**: lifts over the members of an open cover that agree on
+/-- *The presheaf of lifts is a sheaf*: lifts over the members of an open cover that agree on
 the overlaps glue uniquely, since morphisms of schemes glue along open covers. -/
 theorem isSheaf_liftPresheaf : (liftPresheaf i a f h).IsSheaf := by
   refine TopCat.Presheaf.isSheaf_of_isSheafUniqueGluing_types _ fun ι U sf hsf ↦ ?_
@@ -169,8 +176,8 @@ theorem isSheaf_liftPresheaf : (liftPresheaf i a f h).IsSheaf := by
   exact congrArg ThickeningLift.hom (hs k)
 
 variable (i a f h) in
-/-- The **sheaf of lifts** on `T'`: the presheaf of lifts `liftPresheaf i a f h`, which is a sheaf
-by `isSheaf_liftPresheaf`. -/
+/-- The *sheaf of lifts* on {lean}`T'`: the presheaf of lifts {lean}`liftPresheaf i a f h`, which is
+a sheaf by {name}`isSheaf_liftPresheaf`. -/
 noncomputable abbrev liftSheaf : TopCat.Sheaf (Type u) T'.carrier :=
   ⟨liftPresheaf i a f h, isSheaf_liftPresheaf i a f h⟩
 

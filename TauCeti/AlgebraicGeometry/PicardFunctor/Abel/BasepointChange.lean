@@ -6,25 +6,28 @@ Authors: Axel Delaval, Jie Xu, Shitan Xu
 module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Fppf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the Abel–Jacobi base point in the fppf sheaf
 
-For two sections `x₀` and `x₁` of a family of smooth curves, normalization at `x₁` translates
-normalization at `x₀` by the negative of the class of `x₁ - x₀`. This comparison holds on every
+For two sections $`x_0` and $`x_1` of a family of smooth curves, normalization at $`x_1` translates
+normalization at $`x_0` by the negative of the class of $`x_1 - x_0`. This comparison holds on every
 test scheme, both in the relative Picard presheaf and in its degree-zero fppf sheaf. For an
-effective divisor of degree `d`, the translation is multiplied by `d`.
+effective divisor of degree $`d`, the translation is multiplied by $`d`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.abelJacobiMapToPicZeroFppf_app_change_basePoint`: the comparison
-  in the degree-zero fppf sheaf;
-* `TauCeti.AlgebraicGeometry.abelJacobiMapOfDegreeToPicZeroFppf_app_change_basePoint`: the
-  degree-`d` comparison in that sheaf.
+* {forward}`TauCeti.AlgebraicGeometry.abelJacobiMapToPicZeroFppf_app_change_basePoint`: the
+  comparison in the degree-zero fppf sheaf;
+* {forward}`TauCeti.AlgebraicGeometry.abelJacobiMapOfDegreeToPicZeroFppf_app_change_basePoint`: the
+  degree-$`d` comparison in that sheaf.
 
 ## References
 
-* J. S. Milne, *Jacobian varieties*, in *Arithmetic Geometry* (G. Cornell, J. H. Silverman,
+* J. S. Milne, _Jacobian varieties_, in _Arithmetic Geometry_ (G. Cornell, J. H. Silverman,
   eds.), Springer, 1986, Sections 2 and 5.
 -/
 
@@ -47,8 +50,8 @@ section Proper
 
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
 
-/-- For an effective divisor of degree `d`, changing the Abel–Jacobi base point subtracts
-`d` times the class of `x₁ - x₀` in the degree-zero Picard fppf sheaf. -/
+/-- For an effective divisor of degree {lean}`d`, changing the Abel–Jacobi base point subtracts
+{lean}`d` times the class of $`x_1 - x_0` in the degree-zero Picard fppf sheaf. -/
 theorem abelJacobiMapOfDegreeToPicZeroFppf_app_change_basePoint (d : ℕ)
     {T : (Over S)ᵒᵖ} (D : (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.obj T) :
     ConcreteCategory.hom (C := Type (u + 1))
@@ -84,7 +87,7 @@ theorem abelJacobiMapOfDegreeToPicZeroFppf_app_change_basePoint (d : ℕ)
     congrArg (fun z ↦ relativePicardDegreeZeroToFppfSheafAddHom f T (Additive.ofMul z)) h
 
 /-- In the degree-zero Picard fppf sheaf, changing the Abel–Jacobi base point subtracts the
-class of `x₁ - x₀`. -/
+class of $`x_1 - x_0`. -/
 theorem abelJacobiMapToPicZeroFppf_app_change_basePoint {T : (Over S)ᵒᵖ}
     (x : T.unop ⟶ Over.mk f) :
     ConcreteCategory.hom (C := Type (u + 1))

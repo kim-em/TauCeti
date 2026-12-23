@@ -9,28 +9,32 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Cover.QuasiCompact
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 import TauCeti.RingTheory.Finiteness.SourceDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local finite presentation along smooth surjections of the source
 
-A morphism `f : X ⟶ S` is locally of finite presentation as soon as `u ≫ f` is, for some smooth
-surjection `u : X' ⟶ X` (`AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_surjective`).
-Together with stability under composition, being locally of finite presentation is local on the
-source for the smooth topology, in particular for the étale topology. No quasi-compactness is
-asked of the cover.
+A morphism $`f : X \longrightarrow S` is locally of finite presentation as soon as $`u \gg f` is,
+for some smooth surjection $`u : X' \longrightarrow X`
+({forward}`AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_surjective`). Together with
+stability under composition, being locally of finite presentation is local on the source for the
+smooth topology, in particular for the étale topology. No quasi-compactness is asked of the cover.
 
-Both properties are local on the base and on the source, so `X = Spec A` and `S = Spec R` may be
-taken affine. As `u` is open and `Spec A` is quasi-compact, finitely many affine opens of `X'`
-already cover `X`, and their disjoint union is an affine scheme `Spec B`, smooth and surjective
-over `Spec A`. Then `B` is a smooth, faithfully flat `A`-algebra of finite presentation over `R`,
-so `A` is of finite presentation over `R` by
-`Algebra.FinitePresentation.of_smooth_of_faithfullyFlat`.
+Both properties are local on the base and on the source, so $`X = \operatorname{Spec} A` and
+$`S = \operatorname{Spec} R` may be taken affine. As $`u` is open and $`\operatorname{Spec} A` is
+quasi-compact, finitely many affine opens of $`X'` already cover $`X`, and their disjoint union is
+an affine scheme $`\operatorname{Spec} B`, smooth and surjective over $`\operatorname{Spec} A`. Then
+$`B` is a smooth, faithfully flat $`A`-algebra of finite presentation over $`R`, so $`A` is of
+finite presentation over $`R` by {name}`Algebra.FinitePresentation.of_smooth_of_faithfullyFlat`.
 
 ## Main results
 
-* `AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_surjective`: local finite presentation
-  descends along smooth surjections of the source.
-* `AlgebraicGeometry.locallyOfFinitePresentation_iff_comp_of_smooth_of_surjective`: the iff form.
+* {forward}`AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_surjective`: local finite
+  presentation descends along smooth surjections of the source.
+* {forward}`AlgebraicGeometry.locallyOfFinitePresentation_iff_comp_of_smooth_of_surjective`: the iff
+  form.
 
 ## References
 
@@ -121,9 +125,9 @@ private theorem LocallyOfFinitePresentation.of_comp_surjective_of_isAffine_base
   exact @of_comp_surjective_of_spec _ _ _ (pullback.snd u (X.affineCover.f i))
     (X.affineCover.f i ≫ f) (hu i).1 (hu i).2 this
 
-/-- **Local finite presentation descends along smooth surjections of the source.** If
-`u : X' ⟶ X` is smooth and surjective and `u ≫ f` is locally of finite presentation, then so is
-`f`. The cover `u` need not be quasi-compact. -/
+/-- *Local finite presentation descends along smooth surjections of the source.* If
+$`u : X' \longrightarrow X` is smooth and surjective and $`u \gg f` is locally of finite
+presentation, then so is {lean}`f`. The cover {lean}`u` need not be quasi-compact. -/
 theorem LocallyOfFinitePresentation.of_comp_surjective {X' X S : Scheme.{u}} (u : X' ⟶ X)
     (f : X ⟶ S) [Smooth u] [Surjective u] [LocallyOfFinitePresentation (u ≫ f)] :
     LocallyOfFinitePresentation f := by

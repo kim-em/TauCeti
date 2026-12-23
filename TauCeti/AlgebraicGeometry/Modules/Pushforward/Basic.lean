@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Pushforward and restriction of modules on schemes
 
@@ -59,7 +61,7 @@ lemma pushforward_comp_toSheaf (f : X ⟶ Y) :
   (rfl)
 
 /-- Forgetting the module structure commutes with direct image, on underlying presheaves: the
-abelian presheaf of `f_* M` is the abelian presheaf of `M` precomposed with inverse image of
+abelian presheaf of $`f_* M` is the abelian presheaf of $`M` precomposed with inverse image of
 opens. -/
 def pushforwardCompToPresheafIso (f : X ⟶ Y) :
     pushforward f ⋙ Scheme.Modules.toPresheaf Y ≅
@@ -73,8 +75,8 @@ def pushforwardCompToPresheafIso (f : X ⟶ Y) :
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (SheafOfModules.toSheafCompSheafToPresheafIso X.ringCatSheaf) _
 
-/-- A function `r` on an open `U` of `Y` acts on sections of `f_* M` over `U` through `f.app U r`,
-as a section of `M` over `f ⁻¹ᵁ U`. -/
+/-- A function {lean}`r` on an open {lean}`U` of {lean}`Y` acts on sections of $`f_* M` over
+{lean}`U` through {lean}`f.app U r`, as a section of {lean}`M` over {lean}`f ⁻¹ᵁ U`. -/
 lemma pushforward_obj_smul (f : X ⟶ Y) (M : X.Modules) {U : Y.Opens} (r : Γ(Y, U))
     (x : Γ((pushforward f).obj M, U)) :
     r • x = (f.app U r • show Γ(M, f ⁻¹ᵁ U) from x : Γ(M, f ⁻¹ᵁ U)) :=

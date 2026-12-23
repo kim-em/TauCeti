@@ -9,21 +9,26 @@ public import TauCeti.Algebra.Homology.DerivedCategory.RightDerivedFunctor.Adjun
 public import TauCeti.Algebra.Homology.ModelCategory.KInjective.Resolution
 public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived global sections on an affine scheme
 
-For a commutative ring `A`, this file defines derived global sections
-`RΓ(Spec A, -) : D(𝒪_{Spec A}) ⥤ D(A)` on unbounded complexes
-(`TauCeti.AlgebraicGeometry.Coherent.derivedModuleSpecΓFunctor`), the right derived functor of the
-global-section functor with values in `A`-modules, computed on K-injective replacements. The
-category of `𝒪_{Spec A}`-modules is Grothendieck abelian, so these replacements exist.
+For a commutative ring $`A`, this file defines derived global sections
+$`R\Gamma(\operatorname{Spec} A, -) : D(\mathcal{O}_{\operatorname{Spec} A}) \to D(A)` on unbounded
+complexes ({forward}`TauCeti.AlgebraicGeometry.Coherent.derivedModuleSpecΓFunctor`), the right
+derived functor of the global-section functor with values in $`A`-modules, computed on K-injective
+replacements. The category of $`\mathcal{O}_{\operatorname{Spec} A}`-modules is Grothendieck
+abelian, so these replacements exist.
 
-Since `M ↦ M~` is exact and left adjoint to global sections, the functor it induces on derived
-categories is left adjoint to `RΓ(Spec A, -)`
-(`TauCeti.AlgebraicGeometry.Coherent.tildeDerivedAdjunction`). This adjunction is an equivalence
-onto the complexes with quasi-coherent cohomology, `DQCoh.affineEquiv`, in
-`TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine`.
+Since $`M \mapsto \widetilde{M}` is exact and left adjoint to global sections, the functor it
+induces on derived categories is left adjoint to $`R\Gamma(\operatorname{Spec} A, -)`
+({forward}`TauCeti.AlgebraicGeometry.Coherent.tildeDerivedAdjunction`). This adjunction is an
+equivalence onto the complexes with quasi-coherent cohomology,
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine")}`TauCeti.AlgebraicGeometry.Coherent.DQCoh.affineEquiv`,
+in {module -checked}`TauCeti.AlgebraicGeometry.Modules.Derived.DQCoh.Affine`.
 -/
 
 public section
@@ -39,21 +44,24 @@ universe w w' u
 variable (A : CommRingCat.{u}) [HasDerivedCategory.{w} (Spec A).Modules]
   [HasDerivedCategory.{w'} (ModuleCat.{u} A)]
 
-/-- Derived global sections `RΓ(Spec A, -) : D(𝒪_{Spec A}) ⥤ D(A)` on unbounded complexes: the right
-derived functor of the global-section functor, computed on K-injective replacements. -/
+/-- Derived global sections
+$`R\Gamma(\operatorname{Spec} A, -) : D(\mathcal{O}_{\operatorname{Spec} A}) \to D(A)` on unbounded
+complexes: the right derived functor of the global-section functor, computed on K-injective
+replacements. -/
 noncomputable abbrev derivedModuleSpecΓFunctor :
     DerivedCategory (Spec A).Modules ⥤ DerivedCategory (ModuleCat.{u} A) :=
   (moduleSpecΓFunctor (R := A)).rightDerivedFunctor
 
-/-- The derived adjunction `M ↦ M~ ⊣ RΓ(Spec A, -)` between `D(A)` and `D(𝒪_{Spec A})`, derived from
-the adjunction between `M ↦ M~` and global sections. -/
+/-- The derived adjunction $`(M \mapsto \widetilde{M}) \dashv R\Gamma(\operatorname{Spec} A, -)`
+between $`D(A)` and $`D(\mathcal{O}_{\operatorname{Spec} A})`, derived from the adjunction between
+$`M \mapsto \widetilde{M}` and global sections. -/
 noncomputable def tildeDerivedAdjunction :
     (tilde.functor A).mapDerivedCategory ⊣ derivedModuleSpecΓFunctor A :=
   tilde.adjunction.mapDerivedCategoryAdjunction
 
-/-- On a complex of modules, the derived unit followed by the derived-functor comparison is
-the unit `K ⟶ Γ(K~)` of `M ↦ M~ ⊣ Γ` on homotopy categories followed by the comparison
-`Γ(K~) ⟶ RΓ(K~)`. -/
+/-- On a complex of modules, the derived unit followed by the derived-functor comparison is the unit
+$`K \to \Gamma(\widetilde{K})` of $`(M \mapsto \widetilde{M}) \dashv \Gamma` on homotopy categories
+followed by the comparison $`\Gamma(\widetilde{K}) \to R\Gamma(\widetilde{K})`. -/
 @[reassoc]
 lemma tildeDerivedAdjunction_unit_fac_app (K : HomotopyCategory (ModuleCat.{u} A) (.up ℤ)) :
     (tildeDerivedAdjunction A).unit.app (Qh.obj K) ≫
@@ -64,8 +72,8 @@ lemma tildeDerivedAdjunction_unit_fac_app (K : HomotopyCategory (ModuleCat.{u} A
   tilde.adjunction.mapDerivedCategoryAdjunction_unit_fac_app K
 
 /-- On a complex of sheaves, the comparison to derived global sections followed by the derived
-counit is the identification of `M ↦ M~` on derived and homotopy categories followed by the
-counit `Γ(K)~ ⟶ K` on homotopy categories. -/
+counit is the identification of $`M \mapsto \widetilde{M}` on derived and homotopy categories
+followed by the counit $`\widetilde{\Gamma(K)} \to K` on homotopy categories. -/
 @[reassoc]
 lemma tildeDerivedAdjunction_counit_fac_app (K : HomotopyCategory (Spec A).Modules (.up ℤ)) :
     (tilde.functor A).mapDerivedCategory.map

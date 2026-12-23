@@ -6,40 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth locus of a morphism
 
-For a morphism `f : X ⟶ S` locally of finite presentation, Mathlib's `Scheme.Hom.smoothLocus`
-is the open subscheme of points of `X` at which `f` is smooth. This file records that `f` is
-smooth on its smooth locus, and that the smooth locus is preserved by base change: for every
-`g : T ⟶ S`, a point of `X ×_S T` lying over the smooth locus of `f` lies in the smooth locus of
-the projection `X ×_S T ⟶ T`.
+For a morphism $`f : X \longrightarrow S` locally of finite presentation, Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Hom.smoothLocus)}`Scheme.Hom.smoothLocus` is the open
+subscheme of points of $`X` at which $`f` is smooth. This file records that $`f` is smooth on its
+smooth locus, and that the smooth locus is preserved by base change: for every
+$`g : T \longrightarrow S`, a point of $`X \times_S T` lying over the smooth locus of $`f` lies in
+the smooth locus of the projection $`X \times_S T \longrightarrow T`.
 
 Over a perfect field, a reduced scheme locally of finite type is smooth if its
 automorphisms over the field act transitively on closed points. This spreads the dense
 smooth locus to the whole scheme, following Andrew Yang's proof underlying Mathlib's
-`AlgebraicGeometry.smooth_of_grpObj`.
+{name (scope := "Mathlib.AlgebraicGeometry.Group.Smooth")}`AlgebraicGeometry.smooth_of_grpObj`.
 
-Over an affine base `Spec R`, the smooth locus can also be tested directly on the
-localizations of affine source charts as `R`-algebras.
+Over an affine base $`\operatorname{Spec} R`, the smooth locus can also be tested directly on the
+localizations of affine source charts as $`R`-algebras.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_iff_formallySmooth_stalkMap_toAlgebra`: a
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_iff_formallySmooth_stalkMap_toAlgebra`: a
   morphism is smooth at a point exactly when its stalk map there is formally smooth.
-* `AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_iff_isSmoothAt`: the affine-base chart criterion.
-* `AlgebraicGeometry.Scheme.Hom.smooth_smoothLocus_ι_comp`: the restriction of `f` to its smooth
-  locus is smooth.
-* `AlgebraicGeometry.Scheme.Hom.smooth_ι_comp_iff_le_smoothLocus`: `f` is smooth on an open `U`
-  exactly when `U` lies in the smooth locus of `f`.
-* `TauCeti.AlgebraicGeometry.smooth_smoothLocus_over`: the same for the smooth locus of a
-  scheme over `S`, regarded as a scheme over `S`.
-* `AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_le_smoothLocus_pullback_snd`: the preimage
-  of the smooth locus of `f` in `X ×_S T` lies in the smooth locus of `X ×_S T ⟶ T`.
-* `AlgebraicGeometry.Scheme.Hom.smooth_of_closedPoints_subset_smoothLocus`: on a Jacobson scheme,
-  a morphism locally of finite presentation that is smooth at every closed point is smooth.
-* `AlgebraicGeometry.Scheme.Hom.smooth_of_transitive_on_closedPoints`: a reduced scheme
+* {forward}`AlgebraicGeometry.Scheme.Hom.mem_smoothLocus_iff_isSmoothAt`: the affine-base chart
+  criterion.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_smoothLocus_ι_comp`: the restriction of $`f` to its
+  smooth locus is smooth.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_ι_comp_iff_le_smoothLocus`: $`f` is smooth on an
+  open $`U` exactly when $`U` lies in the smooth locus of $`f`.
+* {forward}`TauCeti.AlgebraicGeometry.smooth_smoothLocus_over`: the same for the smooth locus of a
+  scheme over $`S`, regarded as a scheme over $`S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_le_smoothLocus_pullback_snd`: the
+  preimage of the smooth locus of $`f` in $`X \times_S T` lies in the smooth locus of
+  $`X \times_S T \longrightarrow T`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_of_closedPoints_subset_smoothLocus`: on a Jacobson
+  scheme, a morphism locally of finite presentation that is smooth at every closed point is smooth.
+* {forward}`AlgebraicGeometry.Scheme.Hom.smooth_of_transitive_on_closedPoints`: a reduced scheme
   locally of finite type over a perfect field is smooth if its automorphisms over the field
   act transitively on closed points.
 -/
@@ -59,16 +65,17 @@ instance smooth_smoothLocus_ι_comp (f : X ⟶ S) [LocallyOfFinitePresentation f
     Smooth (f.smoothLocus.ι ≫ f) := by
   rw [← smoothLocus_eq_top_iff, ← preimage_smoothLocus_eq, Scheme.Opens.ι_preimage_self]
 
-/-- A morphism `f` locally of finite presentation is smooth on an open `U` exactly when `U` lies in
-the smooth locus of `f`. -/
+/-- A morphism {lean}`f` locally of finite presentation is smooth on an open {lean}`U` exactly when
+{lean}`U` lies in the smooth locus of {lean}`f`. -/
 theorem smooth_ι_comp_iff_le_smoothLocus (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (U : X.Opens) : Smooth (U.ι ≫ f) ↔ U ≤ f.smoothLocus := by
   rw [← smoothLocus_eq_top_iff, ← preimage_smoothLocus_eq, ← top_le_iff]
   exact ⟨fun h x hx ↦ h (Set.mem_univ (⟨x, hx⟩ : U)), fun h x _ ↦ h x.property⟩
 
-/-- **The smooth locus is stable under base change.** For `f : X ⟶ S` locally of finite
-presentation and `g : T ⟶ S`, the preimage of the smooth locus of `f` under the projection
-`X ×_S T ⟶ X` lies in the smooth locus of the projection `X ×_S T ⟶ T`. -/
+/-- *The smooth locus is stable under base change.* For $`f : X \longrightarrow S` locally of finite
+presentation and $`g : T \longrightarrow S`, the preimage of the smooth locus of {lean}`f` under the
+projection $`X \times_S T \longrightarrow X` lies in the smooth locus of the projection
+$`X \times_S T \longrightarrow T`. -/
 theorem preimage_smoothLocus_le_smoothLocus_pullback_snd (f : X ⟶ S) (g : T ⟶ S)
     [LocallyOfFinitePresentation f] :
     pullback.fst f g ⁻¹ᵁ f.smoothLocus ≤ (pullback.snd f g).smoothLocus := by
@@ -83,9 +90,9 @@ theorem preimage_smoothLocus_le_smoothLocus_pullback_snd (f : X ⟶ S) (g : T �
     (smoothLocus_eq_top (V.ι ≫ pullback.snd f g)).ge trivial
   rwa [← preimage_smoothLocus_eq] at this
 
-/-- **Smoothness on a Jacobson scheme is tested at closed points.** If `X` is a Jacobson scheme
-and `f : X ⟶ S` is locally of finite presentation and smooth at every closed point of `X`, then
-`f` is smooth. -/
+/-- *Smoothness on a Jacobson scheme is tested at closed points.* If {lean}`X` is a Jacobson scheme
+and $`f : X \longrightarrow S` is locally of finite presentation and smooth at every closed point of
+{lean}`X`, then {lean}`f` is smooth. -/
 theorem smooth_of_closedPoints_subset_smoothLocus (f : X ⟶ S) [LocallyOfFinitePresentation f]
     [JacobsonSpace X] (h : closedPoints X ⊆ f.smoothLocus) : Smooth f := by
   rw [← smoothLocus_eq_top_iff, ← TopologicalSpace.Opens.coe_eq_univ,
@@ -112,8 +119,8 @@ theorem smooth_of_transitive_on_closedPoints {k : Type u} [Field k] [PerfectFiel
     exact hz
   simpa only [preimage_smoothLocus_eq, he, SetLike.mem_coe] using hz'
 
-/-- A morphism `f` locally of finite presentation is smooth at `x` exactly when the stalk map at
-`x`, as an algebra, is formally smooth. -/
+/-- A morphism {lean}`f` locally of finite presentation is smooth at {lean}`x` exactly when the
+stalk map at {lean}`x`, as an algebra, is formally smooth. -/
 theorem mem_smoothLocus_iff_formallySmooth_stalkMap_toAlgebra (f : X ⟶ S)
     [LocallyOfFinitePresentation f] {x : X} :
     letI := (f.stalkMap x).hom.toAlgebra
@@ -122,8 +129,9 @@ theorem mem_smoothLocus_iff_formallySmooth_stalkMap_toAlgebra (f : X ⟶ S)
   rw [← RingHom.formallySmooth_algebraMap, RingHom.algebraMap_toAlgebra]
   exact f.mem_smoothLocus
 
-/-- Over an affine base, membership in the smooth locus is smoothness of the local algebra
-of any affine source neighbourhood, with scalars restricted along `R ≅ Γ(Spec R, ⊤)`. -/
+/-- Over an affine base, membership in the smooth locus is smoothness of the local algebra of any
+affine source neighbourhood, with scalars restricted along
+$`R \cong \Gamma(\operatorname{Spec} R, \top)`. -/
 theorem mem_smoothLocus_iff_isSmoothAt {R : Type u} [CommRing R] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of R)) [LocallyOfFinitePresentation f]
     {U : X.affineOpens} {x : X} (hx : x ∈ U.val) :
@@ -159,8 +167,8 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- A morphism locally of finite presentation over `S` is smooth over `S` on its smooth locus,
-with the smooth locus regarded as a scheme over `S`. -/
+/-- A morphism locally of finite presentation over {lean}`S` is smooth over {lean}`S` on its smooth
+locus, with the smooth locus regarded as a scheme over {lean}`S`. -/
 instance smooth_smoothLocus_over {X S : Scheme.{u}} [X.Over S]
     [LocallyOfFinitePresentation (X ↘ S)] : Smooth ((X ↘ S).smoothLocus.toScheme ↘ S) :=
   (X ↘ S).smooth_smoothLocus_ι_comp

@@ -7,26 +7,29 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Basic
 public import TauCeti.CategoryTheory.Adjunction.Mates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of exterior powers under pullback
 
-The canonical exterior-power comparison respects the identity and composition isomorphisms
-of module pullback. These equations concern the actual mate of the pushforward comparison,
-not a separately chosen isomorphism. They require no quasicoherence or finiteness hypotheses.
-Consequently the comparison also respects the identification of pullbacks along equal morphisms
-(`TauCeti.AlgebraicGeometry.pullbackExteriorPowerComparison_congr`), and around a commutative
-square `g_X ≫ f = f' ≫ g_Y` the comparisons along its two sides agree
-(`TauCeti.AlgebraicGeometry.pullbackExteriorPowerComparison_comp_comm`).
+The canonical exterior-power comparison respects the identity and composition isomorphisms of module
+pullback. These equations concern the actual mate of the pushforward comparison, not a separately
+chosen isomorphism. They require no quasicoherence or finiteness hypotheses. Consequently the
+comparison also respects the identification of pullbacks along equal morphisms
+({forward}`TauCeti.AlgebraicGeometry.pullbackExteriorPowerComparison_congr`), and around a
+commutative square $`g_X \gg f = f' \gg g_Y` the comparisons along its two sides agree
+({forward}`TauCeti.AlgebraicGeometry.pullbackExteriorPowerComparison_comp_comm`).
 
 The pushforward equations are checked on sheafified wedges of local sections; the pullback
 equations follow from Mathlib's conjugacy of the canonical pullback and pushforward comparisons
-by `CategoryTheory.Adjunction.app_comp_map_app_eq_app_of_mateEquiv` and
-`CategoryTheory.Adjunction.app_comp_map_app_eq_app_comp_map_app_comp_app_of_mateEquiv`.
+by {name}`CategoryTheory.Adjunction.app_comp_map_app_eq_app_of_mateEquiv` and
+{name}`CategoryTheory.Adjunction.app_comp_map_app_eq_app_comp_map_app_comp_app_of_mateEquiv`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -193,8 +196,8 @@ theorem pullbackExteriorPowerComparison_congr {a b : X' ⟶ X} (e : a = b) (p : 
   rw [W.map_id, Category.comp_id, Category.id_comp]
 
 open Scheme.Modules in
-/-- Around a commutative square `g_X ≫ f = f' ≫ g_Y`, the exterior-power comparisons along the two
-sides agree, up to the identifications of iterated pullbacks. -/
+/-- Around a commutative square $`g_X \gg f = f' \gg g_Y`, the exterior-power comparisons along the
+two sides agree, up to the identifications of iterated pullbacks. -/
 theorem pullbackExteriorPowerComparison_comp_comm (w : g_X ≫ f = f' ≫ g_Y) (p : ℕ)
     (M : Y.Modules) :
     (pullback g_X).map ((pullbackExteriorPowerComparison f p).app M) ≫

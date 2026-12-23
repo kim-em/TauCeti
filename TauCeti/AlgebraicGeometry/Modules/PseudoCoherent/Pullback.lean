@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.PseudoCoherent.FinitePresentation
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Flat
 
+set_option doc.verso true
+
 /-!
 # Flat pullback of pseudo-coherent sheaves
 

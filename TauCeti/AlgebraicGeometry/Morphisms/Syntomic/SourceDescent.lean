@@ -12,19 +12,22 @@ import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Fiber
 import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Smooth
 import TauCeti.RingTheory.Syntomic.SourceDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Syntomicity along étale surjections of the source
 
-A morphism `f : X ⟶ S` is syntomic of relative dimension `n` as soon as `u ≫ f` is, for some
-étale surjection `u : X' ⟶ X`
-(`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_comp_surjective`). Local finite
-presentation descends along the smooth surjection `u`
-(`AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_surjective`), flatness descends along the
-flat surjection `u`, and by the fibrewise criterion it suffices to treat a morphism to
-the spectrum of a field. There, near a point of `X` under a point of an affine open of `X'`, the
+A morphism $`f : X \longrightarrow S` is syntomic of relative dimension $`n` as soon as $`u \gg f`
+is, for some étale surjection $`u : X' \longrightarrow X`
+({forward}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_comp_surjective`). Local finite
+presentation descends along the smooth surjection $`u`
+({name}`AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_surjective`), flatness descends along
+the flat surjection $`u`, and by the fibrewise criterion it suffices to treat a morphism to the
+spectrum of a field. There, near a point of $`X` under a point of an affine open of $`X'`, the
 ring-theoretic descent of local complete intersections along étale maps
-(`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt`)
+({name}`TauCeti.exists_notMem_isStandardSyntomicOfRelativeDimension_localization_away_of_isEtaleAt`)
 gives a standard syntomic basic open neighbourhood. The étale cover need not be quasi-compact.
 
 ## References
@@ -43,9 +46,10 @@ universe u
 
 variable {n : ℕ}
 
-/-- Let `A` be of finite type over a field `K`, and `u : X' ⟶ Spec A` étale with `X' ⟶ Spec K`
-syntomic of relative dimension `n`. Then every point of `Spec A` in the image of `u` has a
-basic open neighbourhood `D(a)` with `A[1/a]` standard syntomic of relative dimension `n`. -/
+/-- Let {lean}`A` be of finite type over a field {lean}`K`, and {lean}`u : X' ⟶ Spec A` étale with
+$`X' \longrightarrow \operatorname{Spec} K` syntomic of relative dimension {lean}`n`. Then every
+point of {lean}`Spec A` in the image of {lean}`u` has a basic open neighbourhood $`D(a)` with
+$`A[1/a]` standard syntomic of relative dimension {lean}`n`. -/
 private theorem exists_notMem_isStandardSyntomicOfRelativeDimension_of_etale {K : Type u}
     [Field K] {A : CommRingCat.{u}} [Algebra K A] [Algebra.FiniteType K A] {X' : Scheme.{u}}
     (u : X' ⟶ Spec A) [Etale u]
@@ -113,9 +117,9 @@ private theorem SyntomicOfRelativeDimension.of_comp_surjective_of_field {K : Typ
     exists_notMem_isStandardSyntomicOfRelativeDimension_of_etale (n := n) (K := K) u x'
   exact ⟨a, by rwa [hx'] at ha, hstd⟩
 
-/-- **Syntomicity descends along étale surjections of the source.** If `u : X' ⟶ X` is étale and
-surjective and `u ≫ f` is syntomic of relative dimension `n`, then so is `f`. The cover `u` need not
-be quasi-compact. -/
+/-- *Syntomicity descends along étale surjections of the source.* If $`u : X' \longrightarrow X` is
+étale and surjective and $`u \gg f` is syntomic of relative dimension {lean}`n`, then so is
+{lean}`f`. The cover {lean}`u` need not be quasi-compact. -/
 theorem SyntomicOfRelativeDimension.of_comp_surjective {X' X S : Scheme.{u}} (u : X' ⟶ X)
     (f : X ⟶ S) [Etale u] [Surjective u] [SyntomicOfRelativeDimension n (u ≫ f)] :
     SyntomicOfRelativeDimension n f := by
@@ -135,7 +139,7 @@ theorem SyntomicOfRelativeDimension.of_comp_surjective {X' X S : Scheme.{u}} (u 
   exact SyntomicOfRelativeDimension.of_comp_surjective_of_field (K := S.residueField s)
     (pullback.snd u (pullback.fst f g)) (pullback.snd f g)
 
-/-- Syntomicity of relative dimension `n` can be checked after an étale surjection of the
+/-- Syntomicity of relative dimension {lean}`n` can be checked after an étale surjection of the
 source. -/
 theorem syntomicOfRelativeDimension_iff_comp_of_etale_of_surjective {X' X S : Scheme.{u}}
     (u : X' ⟶ X) (f : X ⟶ S) [Etale u] [Surjective u] :

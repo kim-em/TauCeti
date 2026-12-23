@@ -7,18 +7,24 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Restriction.Adjunction
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products under restriction along open immersions
 
-Restriction along an open immersion `j : U ⟶ Y` is lax monoidal with invertible tensor map
-(`Scheme.Modules.restrictFunctorLaxMonoidal`, `Scheme.Modules.isIso_restrictFunctor_μ`).
-The restriction--pullback isomorphism identifies this tensor map with the inverse of the
-canonical pullback comparison (`Scheme.Modules.restrictFunctorIsoPullback_inv_app_tensor`).
+Restriction along an open immersion $`j : U \longrightarrow Y` is lax monoidal with invertible
+tensor map
+({forward (full := AlgebraicGeometry.Scheme.Modules.restrictFunctorLaxMonoidal)}`Scheme.Modules.restrictFunctorLaxMonoidal`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_μ)}`Scheme.Modules.isIso_restrictFunctor_μ`).
+The restriction--pullback isomorphism identifies this tensor map with the inverse of the canonical
+pullback comparison
+({forward (full := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_app_tensor)}`Scheme.Modules.restrictFunctorIsoPullback_inv_app_tensor`).
 
 ## References
 
-* G. M. Kelly, *Doctrinal adjunction*, Lecture Notes in Mathematics 420 (1974).
+* G. M. Kelly, _Doctrinal adjunction_, Lecture Notes in Mathematics 420 (1974).
 -/
 
 public section
@@ -35,14 +41,14 @@ section OpenImmersion
 
 variable {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j]
 
-/-- Restriction of modules along an open immersion `j` is lax monoidal, as the pushforward of
-sheaves of modules along the functor of opens `j.opensFunctor`
-(`SheafOfModules.pushforwardLaxMonoidal`). -/
+/-- Restriction of modules along an open immersion {lean}`j` is lax monoidal, as the pushforward of
+sheaves of modules along the functor of opens {lean}`j.opensFunctor`
+({name}`SheafOfModules.pushforwardLaxMonoidal`). -/
 instance restrictFunctorLaxMonoidal : (restrictFunctor j).LaxMonoidal :=
   SheafOfModules.pushforwardLaxMonoidal (restrictRingCatSheafHom j)
 
-/-- The unit `M ⟶ j_* (M|_U)` of the restriction--pushforward adjunction along an open immersion
-is compatible with the tensor maps of restriction and pushforward. -/
+/-- The unit $`M \longrightarrow j_*(M|_U)` of the restriction--pushforward adjunction along an open
+immersion is compatible with the tensor maps of restriction and pushforward. -/
 lemma restrictAdjunction_unit_app_tensor (M N : Y.Modules) :
     (restrictAdjunction j).unit.app (M ⊗ N) =
       ((restrictAdjunction j).unit.app M ⊗ₘ (restrictAdjunction j).unit.app N) ≫
@@ -53,8 +59,8 @@ lemma restrictAdjunction_unit_app_tensor (M N : Y.Modules) :
     j.isOpenEmbedding.isOpenMap.adjunction).pushforwardPushforwardAdj_unit_app_tensor
       (restrictRingCatSheafHom j) j.toRingCatSheafHom _ _ M N
 
-/-- The counit `(j_* A)|_U ⟶ A` of the restriction--pushforward adjunction along an open
-immersion is compatible with the tensor maps of restriction and pushforward. -/
+/-- The counit $`(j_* A)|_U \longrightarrow A` of the restriction--pushforward adjunction along an
+open immersion is compatible with the tensor maps of restriction and pushforward. -/
 lemma restrictAdjunction_counit_app_tensor (A B : U.Modules) :
     μ (restrictFunctor j) ((pushforward j).obj A) ((pushforward j).obj B) ≫
       (restrictFunctor j).map (μ (pushforward j) A B) ≫
@@ -66,7 +72,7 @@ lemma restrictAdjunction_counit_app_tensor (A B : U.Modules) :
       (restrictRingCatSheafHom j) j.toRingCatSheafHom _ _ A B
 
 /-- Restriction of modules along an open immersion commutes with tensor products: its tensor
-map `M|_U ⊗ N|_U ⟶ (M ⊗ N)|_U` is an isomorphism. -/
+map $`M|_U \otimes N|_U \longrightarrow (M \otimes N)|_U` is an isomorphism. -/
 instance isIso_restrictFunctor_μ (M N : Y.Modules) : IsIso (μ (restrictFunctor j) M N) :=
   (restrictAdjunction j).isIso_μ_of_unit_of_counit (restrictAdjunction_unit_app_tensor j)
     (restrictAdjunction_counit_app_tensor j) M N

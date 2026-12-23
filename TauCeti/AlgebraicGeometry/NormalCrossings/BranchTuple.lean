@@ -10,25 +10,35 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.WidePullback
 public import TauCeti.AlgebraicGeometry.Morphisms.Finite.Colimits
 public import TauCeti.AlgebraicGeometry.NormalCrossings.Strict
 public import TauCeti.AlgebraicGeometry.SmoothPair.AlgebraicChart.StrictNormalCrossings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered distinct branch tuples for strict normal crossings divisors
 
-Given a strict normal crossings datum `C : X.SNCData`, let `C.componentUnionToBase` be the
-canonical finite unramified morphism `∐ i, (C.comp i).subscheme ⟶ X`. This file defines
-the scheme of ordered distinct branches of `C` (Deligne, *Théorie de Hodge II*, (3.1.4)).
+Given a strict normal crossings datum $`C` of type {name}`AlgebraicGeometry.Scheme.SNCData` over
+$`X`, let
+{forward (full := AlgebraicGeometry.Scheme.SNCData.componentUnionToBase)}`componentUnionToBase` of
+$`C` be the canonical finite unramified morphism from the disjoint union over $`i` of the subschemes
+of the components of $`C` to $`X`. This file defines the scheme of ordered distinct branches of $`C`
+(Deligne, _Théorie de Hodge II_, (3.1.4)).
 
 ## Main results
 
-* `Scheme.SNCData.branchTupleIso` decomposes `C.branchTuple J` into a coproduct of strata
-  indexed by injections `c : J ↪ C.ι`. Its projection formulas identify the base map,
-  each branch on a summand, and the action of forgetful maps.
-* `Scheme.SNCData.isEmpty_branchTuple_of_card_lt` gives emptiness when there are too few
-  branches. For an algebraic chart with empty boundary, all nonempty tuple schemes are empty.
-* `Scheme.SNCData.branchTupleEmptyIso` identifies the empty tuple scheme with the base.
+* {forward (full := AlgebraicGeometry.Scheme.SNCData.branchTupleIso)}`Scheme.SNCData.branchTupleIso`
+  decomposes {forward (full := AlgebraicGeometry.Scheme.SNCData.branchTuple)}`branchTuple` of $`C`
+  and $`J` into a coproduct of strata indexed by injections $`c` from $`J` into the index type of
+  the components of $`C`. Its projection formulas identify the base map, each branch on a summand,
+  and the action of forgetful maps.
+* {forward (full := AlgebraicGeometry.Scheme.SNCData.isEmpty_branchTuple_of_card_lt)}`Scheme.SNCData.isEmpty_branchTuple_of_card_lt`
+  gives emptiness when there are too few branches. For an algebraic chart with empty boundary, all
+  nonempty tuple schemes are empty.
+* {forward (full := AlgebraicGeometry.Scheme.SNCData.branchTupleEmptyIso)}`Scheme.SNCData.branchTupleEmptyIso`
+  identifies the empty tuple scheme with the base.
 
 ## References
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), (3.1.4).
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), (3.1.4).
 -/
 
 public section
@@ -41,10 +51,10 @@ namespace AlgebraicGeometry.Scheme.SNCData
 
 variable {X : Scheme.{u}} (C : X.SNCData)
 
-/-- The disjoint union of the components `(C.comp i).subscheme` of `C`. -/
+/-- The disjoint union of the components {lean}`fun i ↦ (C.comp i).subscheme` of {lean}`C`. -/
 noncomputable abbrev componentUnion : Scheme.{u} := ∐ fun i : C.ι ↦ (C.comp i).subscheme
 
-/-- The canonical morphism from the disjoint union of the components of `C` to `X`. -/
+/-- The canonical morphism from the disjoint union of the components of {lean}`C` to {lean}`X`. -/
 noncomputable abbrev componentUnionToBase : C.componentUnion ⟶ X :=
   Sigma.desc fun i : C.ι ↦ (C.comp i).subschemeι
 
@@ -57,15 +67,16 @@ instance : Unramified C.componentUnionToBase :=
     inferInstance
   ⟨⟩
 
-/-- **Deligne's scheme `\tilde{D}_J` of ordered `J`-tuples of distinct branches** of `C`. -/
+/-- *Deligne's scheme $`\tilde{D}_J` of ordered {lean}`J`-tuples of distinct branches* of {lean}`C`.
+-/
 noncomputable abbrev branchTuple (J : Type) [Finite J] : Scheme.{u} :=
   distinctFiberProduct C.componentUnionToBase J
 
-/-- The canonical finite unramified morphism `C.branchTuple J ⟶ X`. -/
+/-- The canonical finite unramified morphism {lean}`C.branchTuple J ⟶ X`. -/
 noncomputable abbrev branchTupleToBase (J : Type) [Finite J] : C.branchTuple J ⟶ X :=
   distinctFiberProduct.base C.componentUnionToBase J
 
-/-- The scheme of empty tuples of branches of `C` is isomorphic to the base `X`. -/
+/-- The scheme of empty tuples of branches of {lean}`C` is isomorphic to the base {lean}`X`. -/
 noncomputable def branchTupleEmptyIso (J : Type) [IsEmpty J] : C.branchTuple J ≅ X :=
   distinctFiberProductEmptyIso C.componentUnionToBase J
 
@@ -87,8 +98,9 @@ private noncomputable def stratumMapIso {J : Type} [Fintype J] (c : J ↪ C.ι) 
     hom_inv_id := by simp
     inv_hom_id := by simp }
 
-/-- **Stratum decomposition of `C.branchTuple J`**: the scheme of ordered `J`-tuples of distinct
-branches is isomorphic to `∐ (c : J ↪ C.ι), (C.stratum (Finset.univ.map c)).subscheme`. -/
+/-- *Stratum decomposition of {lean}`C.branchTuple J`*: the scheme of ordered {lean}`J`-tuples of
+distinct branches is isomorphic to
+{lean}`∐ fun c : J ↪ C.ι ↦ (C.stratum (Finset.univ.map c)).subscheme`. -/
 noncomputable def branchTupleIso (J : Type) [Fintype J] :
     (∐ fun c : J ↪ C.ι ↦ (C.stratum (Finset.univ.map c)).subscheme) ≅ C.branchTuple J :=
   (Sigma.mapIso fun c : J ↪ C.ι ↦
@@ -116,8 +128,8 @@ theorem sigmaι_branchTupleIso_hom_π {J : Type} [Fintype J] (c : J ↪ C.ι) (j
     (fun i : C.ι ↦ (C.comp i).subscheme) (fun i : C.ι ↦ (C.comp i).subschemeι) J c j]
   simp [stratumMapIso]
 
-/-- Forgetting branches along `e : J' ↪ J` sends the `c`-stratum summand to the
-`(e.trans c)`-stratum summand via the canonical inclusion of closed subschemes. -/
+/-- Forgetting branches along $`e : J' \hookrightarrow J` sends the {lean}`c`-stratum summand to the
+{lean}`(e.trans c)`-stratum summand via the canonical inclusion of closed subschemes. -/
 @[reassoc (attr := simp)]
 theorem sigmaι_branchTupleIso_hom_map {J J' : Type} [Fintype J] [Fintype J']
     (e : J' ↪ J) (c : J ↪ C.ι) :
@@ -135,7 +147,8 @@ theorem sigmaι_branchTupleIso_hom_map {J J' : Type} [Fintype J] [Fintype J']
     exact (IdealSheafData.inclusion_comp_assoc hcomp hle
       (Sigma.ι (fun i : C.ι ↦ (C.comp i).subscheme) (c (e j')))).symm
 
-/-- When `#C.ι < #J`, there are no ordered `J`-tuples of distinct branches of `C`. -/
+/-- When {lean}`Nat.card C.ι < Nat.card J`, there are no ordered {lean}`J`-tuples of distinct
+branches of {lean}`C`. -/
 theorem isEmpty_branchTuple_of_card_lt (J : Type) [Finite J]
     (hcard : Nat.card C.ι < Nat.card J) : IsEmpty (C.branchTuple J) :=
   isEmpty_distinctFiberProduct_sigmaDesc_of_card_lt _ _ J hcard
@@ -154,7 +167,8 @@ namespace AlgebraicChart
 variable {K : Type*} [Field K] {R : CommRingCat.{v}} {σ : K →+* R} {I : Ideal R}
   (c : AlgebraicChart K σ I)
 
-/-- For the empty divisor (`r = 0`), `c.sncData.branchTuple J` is empty for nonempty `J`. -/
+/-- For the empty divisor ($`r = 0`), {lean}`c.sncData.branchTuple J` is empty for nonempty
+{lean}`J`. -/
 theorem isEmpty_branchTuple_of_r_eq_zero (hr : c.r = 0) (J : Type) [Finite J] [Nonempty J] :
     IsEmpty (c.sncData.branchTuple J) := by
   apply c.sncData.isEmpty_branchTuple_of_card_lt J

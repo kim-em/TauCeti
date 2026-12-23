@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import TauCeti.AlgebraicGeometry.Modules.Pushforward.Unit
 
+set_option doc.verso true
+
 /-!
 # Support of the zeroth Fitting ideal of a finite direct image
 

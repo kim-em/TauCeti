@@ -9,31 +9,37 @@ public import TauCeti.Algebra.Category.ModuleCat.ExteriorPower.BaseChange
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Pullback.Stalk
 public import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Affine
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of exterior powers of modules on schemes
 
-For a morphism of schemes `f : X ⟶ Y`, `Scheme.Modules.pullbackExteriorPowerComparison f n` is the
-canonical natural map `f^* (⋀ⁿ M) ⟶ ⋀ⁿ (f^* M)`, the scheme case of
-`SheafOfModules.pullbackExteriorPowerComparison`. It is characterized by its transpose
-under the pullback--pushforward adjunction and is an isomorphism at every module in every degree.
-In degree one it is the identity under the degree-one identifications, and in degree zero it is
-the identification `f^* 𝒪_Y ≅ 𝒪_X` of `SheafOfModules.pullbackObjUnitToUnit`.
+For a morphism of schemes $`f : X \longrightarrow Y`,
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules.pullbackExteriorPowerComparison f n`
+is the canonical natural map $`f^* (\bigwedge^n M) \longrightarrow \bigwedge^n (f^* M)`, the scheme
+case of {name}`SheafOfModules.pullbackExteriorPowerComparison`. It is characterized by its transpose
+under the pullback--pushforward adjunction and is an isomorphism at every module in every degree. In
+degree one it is the identity under the degree-one identifications, and in degree zero it is the
+identification $`f^* \mathcal{O}_Y \cong \mathcal{O}_X` of
+{name}`SheafOfModules.pullbackObjUnitToUnit`.
 
-For a ring map `φ : R ⟶ S`, pullback along `Spec φ` commutes with exterior powers of the
-sheaf associated with any `R`-module. The comparison is natural in the module and does not
-require flatness, finite presentation, or local freeness. It combines the affine computation
-of exterior powers with the identification of pullback with extension of scalars.
+For a ring map $`\varphi : R \longrightarrow S`, pullback along $`\operatorname{Spec} \varphi`
+commutes with exterior powers of the sheaf associated with any $`R`-module. The comparison is
+natural in the module and does not require flatness, finite presentation, or local freeness. It
+combines the affine computation of exterior powers with the identification of pullback with
+extension of scalars.
 
 The affine calculation includes finite projective modules and therefore the affine charts of
 finite locally free sheaves. The forward component is the composite of the existing affine
 comparisons and the scalar-extension map, whose value on a decomposable wedge is explicit in
-`TauCeti.extendScalarsExteriorPowerIso_hom_tmul_mk`.
+{name}`TauCeti.extendScalarsExteriorPowerIso_hom_tmul_mk`.
 
 ## References
 
 * The Stacks Project, Lemma 10.13.6 (Tag 0C6F).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 (e).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 (e).
 -/
 
 public section
@@ -69,7 +75,7 @@ def tildePullbackExteriorPowerIso (n : ℕ) :
       (SheafOfModules.exteriorPower (Spec S).sheaf n)
 
 /-- The affine pullback comparison is the scalar-extension comparison transported through
-`tildeExteriorPowerIso` and `tildeFunctorCompPullbackIso`. -/
+{name}`tildeExteriorPowerIso` and {name}`tildeFunctorCompPullbackIso`. -/
 @[simp]
 theorem tildePullbackExteriorPowerIso_hom_app (n : ℕ) (M : ModuleCat.{u} R) :
     (tildePullbackExteriorPowerIso φ n).hom.app M =
@@ -125,8 +131,9 @@ noncomputable section
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- The canonical comparison `f^* (⋀ⁿ M) ⟶ ⋀ⁿ (f^* M)` for modules on schemes:
-`SheafOfModules.pullbackExteriorPowerComparison` along `f.toRingCatSheafHom`. -/
+/-- The canonical comparison $`f^* (\bigwedge^n M) \longrightarrow \bigwedge^n (f^* M)` for modules
+on schemes: {name}`SheafOfModules.pullbackExteriorPowerComparison` along
+{lean}`f.toRingCatSheafHom`. -/
 def pullbackExteriorPowerComparison (n : ℕ) :
     SheafOfModules.exteriorPower Y.sheaf n ⋙ pullback f ⟶
       pullback f ⋙ SheafOfModules.exteriorPower X.sheaf n :=
@@ -152,7 +159,7 @@ instance isIso_pullbackExteriorPowerComparison_app (n : ℕ) (M : Y.Modules) :
   NatIso.isIso_app_of_isIso (pullbackExteriorPowerComparison f n) M
 
 /-- The mate of the scheme comparison under the pullback--pushforward adjunction is the
-pushforward comparison along `f.toRingCatSheafHom`. -/
+pushforward comparison along {lean}`f.toRingCatSheafHom`. -/
 -- Not a simp lemma: `mateEquiv_apply` expands its left-hand side first.
 theorem mateEquiv_pullbackExteriorPowerComparison (n : ℕ) :
     mateEquiv (pullbackPushforwardAdjunction f) (pullbackPushforwardAdjunction f)
@@ -161,8 +168,8 @@ theorem mateEquiv_pullbackExteriorPowerComparison (n : ℕ) :
   SheafOfModules.mateEquiv_pullbackExteriorPowerComparison (pullbackPushforwardAdjunction f) n
 
 /-- The adjunction equation characterizing the pullback comparison for modules on schemes: its
-transpose is the exterior power of the unit `M ⟶ f_* f^* M` followed by the exterior-power
-comparison of pushforward. -/
+transpose is the exterior power of the unit $`M \longrightarrow f_* f^* M` followed by the
+exterior-power comparison of pushforward. -/
 theorem unit_comp_pushforward_map_pullbackExteriorPowerComparison_app (n : ℕ) (M : Y.Modules) :
     (pullbackPushforwardAdjunction f).unit.app ((SheafOfModules.exteriorPower Y.sheaf n).obj M) ≫
         (pushforward f).map ((pullbackExteriorPowerComparison f n).app M) =
@@ -172,8 +179,8 @@ theorem unit_comp_pushforward_map_pullbackExteriorPowerComparison_app (n : ℕ) 
   SheafOfModules.unit_comp_pushforward_pullbackExteriorPowerComparison
     (pullbackPushforwardAdjunction f) n M
 
-/-- In degree one, the pullback comparison for modules on schemes is the identity of `f^* M`,
-read through the identifications `⋀¹ M ≅ M`. -/
+/-- In degree one, the pullback comparison for modules on schemes is the identity of $`f^* M`,
+read through the identifications $`\bigwedge^1 M \cong M`. -/
 theorem pullbackExteriorPowerComparison_app_comp_exteriorPowerOneIso (M : Y.Modules) :
     (pullbackExteriorPowerComparison f 1).app M ≫
         (SheafOfModules.exteriorPowerOneIso X.sheaf).hom.app ((pullback f).obj M) =
@@ -182,8 +189,8 @@ theorem pullbackExteriorPowerComparison_app_comp_exteriorPowerOneIso (M : Y.Modu
     (pullbackPushforwardAdjunction f) M
 
 /-- In degree zero, the pullback comparison for modules on schemes is the identification
-`f^* 𝒪_Y ⟶ 𝒪_X` of `SheafOfModules.pullbackObjUnitToUnit`, read through the identifications
-`⋀⁰ M ≅ 𝒪`. -/
+$`f^* \mathcal{O}_Y \longrightarrow \mathcal{O}_X` of {name}`SheafOfModules.pullbackObjUnitToUnit`,
+read through the identifications $`\bigwedge^0 M \cong \mathcal{O}`. -/
 @[reassoc]
 theorem pullbackExteriorPowerComparison_app_comp_exteriorPowerZeroIso (M : Y.Modules) :
     (pullbackExteriorPowerComparison f 0).app M ≫

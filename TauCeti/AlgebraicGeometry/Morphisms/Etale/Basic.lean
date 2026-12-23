@@ -20,84 +20,115 @@ import TauCeti.AlgebraicGeometry.RationalPoint.Affine
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.RingTheory.Etale.Field
 import TauCeti.RingTheory.TotallySplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Étale morphisms: open immersions, `X.Etale` basics, and rational points over a field
+# Étale morphisms: open immersions, {name}`AlgebraicGeometry.Scheme.Etale` of $`X` basics, and
+rational points over a field
 
 A morphism of schemes is an open immersion exactly when it is étale and universally injective
-(`AlgebraicGeometry.isOpenImmersion_iff_etale_and_universallyInjective`): an unramified
+({forward}`AlgebraicGeometry.isOpenImmersion_iff_etale_and_universallyInjective`): an unramified
 universally injective morphism is a monomorphism, and a flat monomorphism locally of finite
-presentation is an open immersion (Mathlib's `AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono`).
-In particular an étale morphism that is universally injective and surjective, for instance an
-étale universal homeomorphism, is an isomorphism
-(`AlgebraicGeometry.isIso_of_etale_of_universallyInjective_of_surjective`).
+presentation is an open immersion (Mathlib's
+{name}`AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono`). In particular an étale morphism that is
+universally injective and surjective, for instance an étale universal homeomorphism, is an
+isomorphism ({forward}`AlgebraicGeometry.isIso_of_etale_of_universallyInjective_of_surjective`).
 
-Let `f : X ⟶ Spec R` be a morphism from an affine scheme to the spectrum of a commutative ring.
-Then `f` is étale exactly when `Γ(X, ⊤)` is an étale `R`-algebra. In particular, for any étale
-`R`-algebra `A`, `Spec.algebraMap R A` is étale (`TauCeti.AlgebraicGeometry.etale_specAlgebraMap`),
-and morphisms in `(Spec (.of R)).Etale` between `Spec A` and `Spec B` correspond bijectively to
-`R`-algebra homomorphisms `B →ₐ[R] A` (`TauCeti.AlgebraicGeometry.etaleSpecAlgebraMapHomEquiv`).
-The points of `X` with values in `Spec R` are the characters `Γ(X, ⊤) →ₐ[R] R` of its coordinate
-ring (`AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom`, in
-`TauCeti.AlgebraicGeometry.RationalPoint.Affine`).
+Let $`f : X \longrightarrow \operatorname{Spec} R` be a morphism from an affine scheme to the
+spectrum of a commutative ring. Then $`f` is étale exactly when $`\Gamma(X, \top)` is an étale
+$`R`-algebra. In particular, for any étale $`R`-algebra $`A`,
+{name (full := AlgebraicGeometry.Spec.algebraMap)}`Spec.algebraMap` applied to $`R` and $`A` is
+étale ({forward}`TauCeti.AlgebraicGeometry.etale_specAlgebraMap`), and morphisms in the category of
+étale schemes over $`\operatorname{Spec} R` ({name}`AlgebraicGeometry.Scheme.Etale`) between
+$`\operatorname{Spec} A` and $`\operatorname{Spec} B` correspond bijectively to $`R`-algebra
+homomorphisms $`B \to A` (an {name}`AlgHom` over $`R`)
+({forward}`TauCeti.AlgebraicGeometry.etaleSpecAlgebraMapHomEquiv`). The points of $`X` with values
+in $`\operatorname{Spec} R` are the characters $`\Gamma(X, \top) \to R` (an {name}`AlgHom` over
+$`R`) of its coordinate ring ({name}`AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom`, in
+{module}`TauCeti.AlgebraicGeometry.RationalPoint.Affine`).
 
-For any scheme `X`, this file also collects basic categorical API for `X.Etale` (`Etale.id_left`,
-`Etale.comp_left`, `Etale.hom_ext`), including its collapse to a point when `X` is empty
-(`AlgebraicGeometry.Scheme.etaleEquivOfIsEmpty`).
+For any scheme $`X`, this file also collects basic categorical API for
+{name}`AlgebraicGeometry.Scheme.Etale` of $`X`
+({forward (full := AlgebraicGeometry.Scheme.Etale.id_left)}`Etale.id_left`,
+{forward (full := AlgebraicGeometry.Scheme.Etale.comp_left)}`Etale.comp_left`,
+{forward (full := AlgebraicGeometry.Scheme.Etale.hom_ext)}`Etale.hom_ext`), including its collapse
+to a point when $`X` is empty ({forward}`AlgebraicGeometry.Scheme.etaleEquivOfIsEmpty`).
 
-Now let `f : X ⟶ Spec K` be a finite morphism to the spectrum of a field. A finite-dimensional
-`K`-algebra has at most as many characters as its dimension, which is the rank of `f`
-(`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`).
-When `X` has at least that many points over `Spec K`, its coordinate ring is a finite product of
-copies of `K` (`Algebra.IsFiniteSplit.of_finrank_le_card_algHom`), so `f` is étale. Conversely,
-over a separably closed field a finite étale `K`-algebra is a finite product of copies of `K`, so a
-finite étale scheme over `Spec K` has exactly as many points over `Spec K` as its rank, and as many
-points of its underlying set.
+Now let $`f : X \longrightarrow \operatorname{Spec} K` be a finite morphism to the spectrum of a
+field. A finite-dimensional $`K`-algebra has at most as many characters as its dimension, which is
+the rank of $`f` ({name}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`). When $`X` has
+at least that many points over $`\operatorname{Spec} K`, its coordinate ring is a finite product of
+copies of $`K` ({name}`Algebra.IsFiniteSplit.of_finrank_le_card_algHom`), so $`f` is étale.
+Conversely, over a separably closed field a finite étale $`K`-algebra is a finite product of copies
+of $`K`, so a finite étale scheme over $`\operatorname{Spec} K` has exactly as many points over
+$`\operatorname{Spec} K` as its rank, and as many points of its underlying set.
 
-Points over `Spec K` are written as morphisms `𝟙_ (Over (Spec K)) ⟶ Over.mk f` of the cartesian
-monoidal category `Over (Spec K)`, as for the points of group schemes over `Spec K`.
+Points over $`\operatorname{Spec} K` are written as morphisms from the monoidal unit
+({name}`CategoryTheory.MonoidalCategoryStruct.tensorUnit`) to
+{name (full := CategoryTheory.Over.mk)}`Over.mk` $`f` of the cartesian monoidal category
+{name}`CategoryTheory.Over` $`(\operatorname{Spec} K)`, as for the points of group schemes over
+$`\operatorname{Spec} K`.
 
-Finally, let `A` be a local ring with residue field `κ` and `B` an `A`-algebra whose closed fibre
-`κ ⊗[A] B` is a finite étale `κ`-algebra. A field-valued point `Spec L ⟶ Spec A` of the closed
-point factors through `κ`, so the base change `L ⊗[A] B` is the base change of `κ ⊗[A] B` along
-`κ → L`; hence the base change of `Spec B ⟶ Spec A` to `Spec L` is finite étale of rank
-`dim_κ (κ ⊗[A] B)`.
+Finally, let $`A` be a local ring with residue field $`\kappa` and $`B` an $`A`-algebra whose closed
+fibre $`\kappa \otimes_{A} B` is a finite étale $`\kappa`-algebra. A field-valued point
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} A` of the closed point factors through
+$`\kappa`, so the base change $`L \otimes_{A} B` is the base change of $`\kappa \otimes_{A} B` along
+$`\kappa \to L`; hence the base change of
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` to $`\operatorname{Spec} L` is finite
+étale of rank $`\dim_{\kappa} (\kappa \otimes_{A} B)`.
 
 Étaleness of a morphism is local on the target
-(`TauCeti.AlgebraicGeometry.isZariskiLocalAtTarget_etale`); this is recorded as an instance because
-instance search does not derive it from Mathlib's ring-map description of `Etale`.
-Since étaleness is also local on the source, a morphism out of a binary coproduct is étale when its
-restrictions to both summands are (`TauCeti.AlgebraicGeometry.etale_coprodDesc`).
+({forward}`TauCeti.AlgebraicGeometry.isZariskiLocalAtTarget_etale`); this is recorded as an instance
+because instance search does not derive it from Mathlib's ring-map description of
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Etale`. Since étaleness is also local on the
+source, a morphism out of a binary coproduct is étale when its restrictions to both summands are
+({forward}`TauCeti.AlgebraicGeometry.etale_coprodDesc`).
 
 ## Main results
 
-* `AlgebraicGeometry.isOpenImmersion_iff_etale_and_universallyInjective`: the open immersions are
-  the étale universally injective morphisms.
-* `AlgebraicGeometry.isIso_of_etale_of_universallyInjective_of_surjective`: an étale universally
-  injective surjective morphism is an isomorphism.
-* `AlgebraicGeometry.Scheme.Hom.etale_iff_algebraEtale`: for affine `X`, `f : X ⟶ Spec R` is
-  étale exactly when `Γ(X, ⊤)` is an étale `R`-algebra.
-* `TauCeti.AlgebraicGeometry.etale_specAlgebraMap`: for any étale `R`-algebra `A`,
-  `Spec.algebraMap R A` is étale.
-* `TauCeti.AlgebraicGeometry.etale_specAlgebraMap_of_isSeparable`: for a separable `K`-algebra
-  `L` of essentially finite type over a field `K`, `Spec.algebraMap K L` is étale.
-* `TauCeti.AlgebraicGeometry.etaleSpecAlgebraMapHomEquiv`: morphisms in `(Spec (.of R)).Etale`
-  between affine étale `R`-schemes `Spec A` and `Spec B` correspond to `B →ₐ[R] A`.
-* `TauCeti.AlgebraicGeometry.etale_coprodDesc`: `coprod.desc f g` is étale when `f` and `g` are.
-* `AlgebraicGeometry.Scheme.etaleEquivOfIsEmpty`: equivalence `X.Etale ≌ Discrete PUnit` when `X`
-  is empty.
-* `AlgebraicGeometry.Scheme.Hom.etale_of_finrank_le_natCard`: a finite morphism `f : X ⟶ Spec K`
-  with at least `f.finrank s` points of `X` over `Spec K` is étale.
-* `AlgebraicGeometry.Scheme.Hom.natCard_eq_finrank_of_etale`: over a separably closed field `K`,
-  a finite étale morphism `f : X ⟶ Spec K` has exactly `f.finrank s` points of `X` over `Spec K`.
-* `AlgebraicGeometry.Scheme.Hom.natCard_source_eq_finrank_of_etale` and
-  `AlgebraicGeometry.Scheme.Hom.natCard_preimage_singleton_eq_finrank`: the underlying set of such
-  an `X` has `f.finrank s` elements, and a finite étale morphism has `f.finrank y` points over
-  each point `y` with separably closed residue field.
-* `TauCeti.AlgebraicGeometry.etale_isFinite_finrank_of_isPullback_SpecMap`: for a local ring `A`
-  and an `A`-algebra `B` whose closed fibre is finite étale, the base change of
-  `Spec B ⟶ Spec A` along a field-valued point of the closed point is finite étale of the same
-  rank.
+* {forward}`AlgebraicGeometry.isOpenImmersion_iff_etale_and_universallyInjective`: the open
+  immersions are the étale universally injective morphisms.
+* {forward}`AlgebraicGeometry.isIso_of_etale_of_universallyInjective_of_surjective`: an étale
+  universally injective surjective morphism is an isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.etale_iff_algebraEtale`: for affine $`X`,
+  $`f : X \longrightarrow \operatorname{Spec} R` is étale exactly when $`\Gamma(X, \top)` is an
+  étale $`R`-algebra.
+* {forward}`TauCeti.AlgebraicGeometry.etale_specAlgebraMap`: for any étale $`R`-algebra $`A`,
+  {name (full := AlgebraicGeometry.Spec.algebraMap)}`Spec.algebraMap` applied to $`R` and $`A` is
+  étale.
+* {forward}`TauCeti.AlgebraicGeometry.etale_specAlgebraMap_of_isSeparable`: for a separable
+  $`K`-algebra $`L` of essentially finite type over a field $`K`,
+  {name (full := AlgebraicGeometry.Spec.algebraMap)}`Spec.algebraMap` applied to $`K` and $`L` is
+  étale.
+* {forward}`TauCeti.AlgebraicGeometry.etaleSpecAlgebraMapHomEquiv`: morphisms in the category of
+  étale schemes over $`\operatorname{Spec} R` ({name}`AlgebraicGeometry.Scheme.Etale`) between
+  affine étale $`R`-schemes $`\operatorname{Spec} A` and $`\operatorname{Spec} B` correspond to
+  $`B \to A` (an {name}`AlgHom` over $`R`).
+* {forward}`TauCeti.AlgebraicGeometry.etale_coprodDesc`:
+  {name (full := CategoryTheory.Limits.coprod.desc)}`coprod.desc` of $`f` and $`g` is étale when
+  $`f` and $`g` are.
+* {forward}`AlgebraicGeometry.Scheme.etaleEquivOfIsEmpty`: equivalence of categories between
+  {name}`AlgebraicGeometry.Scheme.Etale` of $`X` and {name}`CategoryTheory.Discrete` {name}`PUnit`
+  when $`X` is empty.
+* {forward}`AlgebraicGeometry.Scheme.Hom.etale_of_finrank_le_natCard`: a finite morphism
+  $`f : X \longrightarrow \operatorname{Spec} K` with at least
+  {name}`AlgebraicGeometry.Scheme.Hom.finrank` of $`f` at $`s` points of $`X` over
+  $`\operatorname{Spec} K` is étale.
+* {forward}`AlgebraicGeometry.Scheme.Hom.natCard_eq_finrank_of_etale`: over a separably closed field
+  $`K`, a finite étale morphism $`f : X \longrightarrow \operatorname{Spec} K` has exactly
+  {name}`AlgebraicGeometry.Scheme.Hom.finrank` of $`f` at $`s` points of $`X` over
+  $`\operatorname{Spec} K`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.natCard_source_eq_finrank_of_etale` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.natCard_preimage_singleton_eq_finrank`: the underlying set
+  of such an $`X` has {name}`AlgebraicGeometry.Scheme.Hom.finrank` of $`f` at $`s` elements, and a
+  finite étale morphism has {name}`AlgebraicGeometry.Scheme.Hom.finrank` of $`f` at $`y` points over
+  each point $`y` with separably closed residue field.
+* {forward}`TauCeti.AlgebraicGeometry.etale_isFinite_finrank_of_isPullback_SpecMap`: for a local
+  ring $`A` and an $`A`-algebra $`B` whose closed fibre is finite étale, the base change of
+  $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` along a field-valued point of the
+  closed point is finite étale of the same rank.
 -/
 
 public section
@@ -110,7 +141,7 @@ namespace AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}}
 
-/-- **The open immersions are the étale universally injective morphisms.** Stacks, Tag 025G. -/
+/-- *The open immersions are the étale universally injective morphisms.* Stacks, Tag 025G. -/
 theorem isOpenImmersion_iff_etale_and_universallyInjective {Y : Scheme.{u}} (f : X ⟶ Y) :
     IsOpenImmersion f ↔ Etale f ∧ UniversallyInjective f := by
   refine ⟨fun _ ↦ ⟨inferInstance, inferInstance⟩, fun ⟨_, hf⟩ ↦ ?_⟩
@@ -128,9 +159,9 @@ theorem isIso_of_etale_of_universallyInjective_of_surjective {Y : Scheme.{u}} (f
   (isIso_iff_isOpenImmersion_and_surjective f).2
     ⟨.of_etale_of_universallyInjective f, ‹_›⟩
 
-/-- A morphism `f : X ⟶ Spec R` from an affine scheme is étale exactly when its coordinate ring
-`Γ(X, ⊤)` is an étale `R`-algebra, for the `R`-algebra structure given by the map of global
-sections of `f`. -/
+/-- A morphism $`f : X \longrightarrow \operatorname{Spec} R` from an affine scheme is étale exactly
+when its coordinate ring $`\Gamma(X, \top)` is an étale {lean}`R`-algebra, for the {lean}`R`-algebra
+structure given by the map of global sections of {lean}`f`. -/
 theorem Scheme.Hom.etale_iff_algebraEtale (f : X ⟶ Spec (.of R)) [IsAffine X] [Algebra R Γ(X, ⊤)]
     (hf : algebraMap R Γ(X, ⊤) = ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom) :
     Etale f ↔ Algebra.Etale R Γ(X, ⊤) := by
@@ -143,9 +174,10 @@ theorem Scheme.Hom.etale_iff_algebraEtale (f : X ⟶ Spec (.of R)) [IsAffine X] 
 
 variable {K : Type u} [Field K]
 
-/-- **A finite scheme over a field with as many rational points as its degree is étale.** Let
-`f : X ⟶ Spec K` be finite. If `X` has at least `f.finrank s` points over `Spec K`, then `f` is
-étale: the coordinate ring of `X` is a finite product of copies of `K`. -/
+/-- *A finite scheme over a field with as many rational points as its degree is étale.* Let
+$`f : X \longrightarrow \operatorname{Spec} K` be finite. If {lean}`X` has at least
+{lean}`f.finrank s` points over $`\operatorname{Spec} K`, then {lean}`f` is étale: the coordinate
+ring of {lean}`X` is a finite product of copies of {lean}`K`. -/
 theorem Scheme.Hom.etale_of_finrank_le_natCard (f : X ⟶ Spec (.of K)) [IsFinite f]
     (s : Spec (.of K)) (h : f.finrank s ≤ Nat.card (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk f)) :
     Etale f := by
@@ -158,9 +190,10 @@ theorem Scheme.Hom.etale_of_finrank_le_natCard (f : X ⟶ Spec (.of K)) [IsFinit
     exact h
   exact (f.etale_iff_algebraEtale hf).2 inferInstance
 
-/-- **A finite étale scheme over a separably closed field has as many rational points as its
-degree.** Let `K` be separably closed and `f : X ⟶ Spec K` finite étale. Then `X` has exactly
-`f.finrank s` points over `Spec K`: its coordinate ring is a finite product of copies of `K`. -/
+/-- *A finite étale scheme over a separably closed field has as many rational points as its degree.*
+Let {lean}`K` be separably closed and $`f : X \longrightarrow \operatorname{Spec} K` finite étale.
+Then {lean}`X` has exactly {lean}`f.finrank s` points over $`\operatorname{Spec} K`: its coordinate
+ring is a finite product of copies of {lean}`K`. -/
 theorem Scheme.Hom.natCard_eq_finrank_of_etale [IsSepClosed K] (f : X ⟶ Spec (.of K))
     [IsFinite f] [Etale f] (s : Spec (.of K)) :
     Nat.card (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk f) = f.finrank s := by
@@ -182,10 +215,10 @@ theorem Scheme.Hom.natCard_eq_finrank_of_etale [IsSepClosed K] (f : X ⟶ Spec (
   by_contra hne
   simp [hne] at this
 
-/-- **A finite étale scheme over a separably closed field has as many points as its degree.** Let
-`K` be separably closed and `f : X ⟶ Spec K` finite étale. Then the underlying set of `X` has
-exactly `f.finrank s` elements: its coordinate ring is the product of copies of `K` indexed by
-its prime ideals. -/
+/-- *A finite étale scheme over a separably closed field has as many points as its degree.* Let
+{lean}`K` be separably closed and $`f : X \longrightarrow \operatorname{Spec} K` finite étale. Then
+the underlying set of {lean}`X` has exactly {lean}`f.finrank s` elements: its coordinate ring is the
+product of copies of {lean}`K` indexed by its prime ideals. -/
 theorem Scheme.Hom.natCard_source_eq_finrank_of_etale [IsSepClosed K]
     (f : X ⟶ Spec (.of K)) [IsFinite f] [Etale f] (s : Spec (.of K)) :
     Nat.card X = f.finrank s := by
@@ -201,9 +234,9 @@ theorem Scheme.Hom.natCard_source_eq_finrank_of_etale [IsSepClosed K]
     Module.finrank_pi, Nat.card_congr X.isoSpec.hom.homeomorph.toEquiv]
   exact Nat.card_eq_fintype_card (α := PrimeSpectrum Γ(X, ⊤))
 
-/-- **The fibres of a finite étale morphism over separably closed points.** If `f` is finite étale
-and the residue field of `y` is separably closed, then exactly `f.finrank y` points of `X` lie
-over `y`. -/
+/-- *The fibres of a finite étale morphism over separably closed points.* If {lean}`f` is finite
+étale and the residue field of {lean}`y` is separably closed, then exactly {lean}`f.finrank y`
+points of {lean}`X` lie over {lean}`y`. -/
 theorem Scheme.Hom.natCard_preimage_singleton_eq_finrank {Y : Scheme.{u}} (f : X ⟶ Y)
     [IsFinite f] [Etale f] (y : Y) [IsSepClosed (Y.residueField y)] :
     Nat.card (f ⁻¹' {y}) = f.finrank y := by
@@ -239,37 +272,40 @@ instance etale_respectsIso :
 -- For the same reason, instance search does not derive these from the general instances for
 -- categories with pullbacks and for properties stable under base change, so register them here
 -- for base change of étale schemes along `f`.
-/-- Étale schemes over `Y` can be pulled back along any `f : X ⟶ Y`. -/
+/-- Étale schemes over {lean}`Y` can be pulled back along any $`f : X \longrightarrow Y`. -/
 instance etale_hasPullbacksAlong {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) :
     CategoryTheory.MorphismProperty.HasPullbacksAlong @AlgebraicGeometry.Etale f :=
   ⟨fun _ _ ↦ inferInstance⟩
 
-/-- Étale morphisms are stable under base change along any `f : X ⟶ Y`. -/
+/-- Étale morphisms are stable under base change along any $`f : X \longrightarrow Y`. -/
 instance etale_isStableUnderBaseChangeAlong {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) :
     CategoryTheory.MorphismProperty.IsStableUnderBaseChangeAlong @AlgebraicGeometry.Etale f :=
   ⟨CategoryTheory.MorphismProperty.IsStableUnderBaseChange.of_isPullback⟩
 
-/-- For any étale `R`-algebra `A`, the induced morphism `Spec.algebraMap R A : Spec A ⟶ Spec R` is
-étale. -/
+/-- For any étale {lean}`R`-algebra {lean}`A`, the induced morphism
+{lean}`(AlgebraicGeometry.Spec.algebraMap R A : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of R))`
+is étale. -/
 instance etale_specAlgebraMap {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
     [Algebra.Etale R A] :
     _root_.AlgebraicGeometry.Etale (_root_.AlgebraicGeometry.Spec.algebraMap R A) :=
   (_root_.AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @_root_.AlgebraicGeometry.Etale)).mpr
     (RingHom.etale_algebraMap.mpr inferInstance)
 
-/-- For a `K`-algebra `L` of essentially finite type over a field `K` in which every element is
-separable, such as a finite separable field extension or a finite product of them,
-`Spec.algebraMap K L : Spec L ⟶ Spec K` is étale. This is the separable case of
-`etale_specAlgebraMap`, needed as its own instance because `Algebra.Etale.of_isSeparable` is a
-theorem rather than an instance. -/
+/-- For a {lean}`K`-algebra {lean}`L` of essentially finite type over a field {lean}`K` in which
+every element is separable, such as a finite separable field extension or a finite product of them,
+{lean}`(AlgebraicGeometry.Spec.algebraMap K L : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of K))`
+is étale. This is the separable case of {name}`etale_specAlgebraMap`, needed as its own instance
+because {name}`Algebra.Etale.of_isSeparable` is a theorem rather than an instance. -/
 instance etale_specAlgebraMap_of_isSeparable {K L : Type u} [Field K] [CommRing L] [Algebra K L]
     [Algebra.EssFiniteType K L] [Algebra.IsSeparable K L] :
     _root_.AlgebraicGeometry.Etale (_root_.AlgebraicGeometry.Spec.algebraMap K L) :=
   have := Algebra.Etale.of_isSeparable K L
   inferInstance
 
-/-- Morphisms in `(Spec (.of R)).Etale` between affine étale `R`-schemes `Spec A` and `Spec B`
-correspond bijectively to `R`-algebra homomorphisms `B →ₐ[R] A`. -/
+/-- Morphisms in the category of étale schemes over $`\operatorname{Spec} R`
+({name}`AlgebraicGeometry.Scheme.Etale`) between affine étale {lean}`R`-schemes
+$`\operatorname{Spec} A` and $`\operatorname{Spec} B` correspond bijectively to {lean}`R`-algebra
+homomorphisms {lean}`B →ₐ[R] A`. -/
 noncomputable def etaleSpecAlgebraMapHomEquiv (R A B : Type u) [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B]
     [_root_.AlgebraicGeometry.Etale (_root_.AlgebraicGeometry.Spec.algebraMap R A)]
@@ -290,7 +326,8 @@ noncomputable def etaleSpecAlgebraMapHomEquiv (R A B : Type u) [CommRing R] [Com
           _root_.AlgebraicGeometry.Spec.algebraMap R A }).trans
       _root_.AlgebraicGeometry.Spec.homEquivAlgHom
 
-/-- The inverse of `etaleSpecAlgebraMapHomEquiv` applies `Spec.map` on underlying schemes. -/
+/-- The inverse of {name}`etaleSpecAlgebraMapHomEquiv` applies
+{name (full := AlgebraicGeometry.Spec.map)}`Spec.map` on underlying schemes. -/
 @[simp]
 theorem etaleSpecAlgebraMapHomEquiv_symm_apply_left (R A B : Type u) [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B]
@@ -301,8 +338,9 @@ theorem etaleSpecAlgebraMapHomEquiv_symm_apply_left (R A B : Type u) [CommRing R
       _root_.AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ : B →+* A)) :=
   (rfl)
 
-/-- Applying `Spec.map` to the algebra homomorphism associated to a morphism in
-`(Spec (.of R)).Etale` recovers its underlying morphism of schemes. -/
+/-- Applying {name (full := AlgebraicGeometry.Spec.map)}`Spec.map` to the algebra homomorphism
+associated to a morphism in the category of étale schemes over $`\operatorname{Spec} R`
+({name}`AlgebraicGeometry.Scheme.Etale`) recovers its underlying morphism of schemes. -/
 @[simp]
 theorem spec_map_etaleSpecAlgebraMapHomEquiv {R A B : Type u} [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B]
@@ -315,8 +353,9 @@ theorem spec_map_etaleSpecAlgebraMapHomEquiv {R A B : Type u} [CommRing R] [Comm
       f.left := by
   rw [← etaleSpecAlgebraMapHomEquiv_symm_apply_left, Equiv.symm_apply_apply]
 
-/-- Étaleness of a morphism of schemes is local on the target. Instance search does not find
-this from Mathlib's ring-map description of `Etale`, so it is recorded here. -/
+/-- Étaleness of a morphism of schemes is local on the target. Instance search does not find this
+from Mathlib's ring-map description of {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Etale`,
+so it is recorded here. -/
 instance isZariskiLocalAtTarget_etale :
     AlgebraicGeometry.IsZariskiLocalAtTarget @AlgebraicGeometry.Etale.{u} :=
   AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := @RingHom.Etale)
@@ -337,9 +376,10 @@ open scoped TensorProduct
 variable {A L B : Type u} [CommRing A] [IsLocalRing A] [Field L] [Algebra A L]
   [IsLocalHom (algebraMap A L)] [CommRing B] [Algebra A B]
 
-/-- If the closed fibre `κ ⊗[A] B` of `A → B` is a finite étale `κ`-algebra, then the base change of
-`Spec B ⟶ Spec A` along a field-valued point of the closed point of `Spec A` is finite étale, of
-the same rank. -/
+/-- If the closed fibre $`\kappa \otimes_{A} B` of $`A \to B` is a finite étale $`\kappa`-algebra,
+then the base change of $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` along a
+field-valued point of the closed point of $`\operatorname{Spec} A` is finite étale, of the same
+rank. -/
 theorem etale_isFinite_finrank_of_isPullback_SpecMap
     [Algebra.Etale (ResidueField A) (ResidueField A ⊗[A] B)]
     [Module.Finite (ResidueField A) (ResidueField A ⊗[A] B)] {P : Scheme.{u}}
@@ -375,24 +415,24 @@ end TauCeti.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme.Etale
 
-/-- The underlying morphism of the identity in `X.Etale` is the identity on `V.left`. -/
+/-- The underlying morphism of the identity in {lean}`X.Etale` is the identity on {lean}`V.left`. -/
 @[simp]
 theorem id_left {X : Scheme.{u}} (V : X.Etale) : (𝟙 V : V ⟶ V).left = 𝟙 V.left :=
   rfl
 
-/-- Composition in `X.Etale` composes the underlying morphisms of schemes. -/
+/-- Composition in {lean}`X.Etale` composes the underlying morphisms of schemes. -/
 @[simp]
 theorem comp_left {X : Scheme.{u}} {U V W : X.Etale} (f : U ⟶ V) (g : V ⟶ W) :
     (f ≫ g).left = f.left ≫ g.left :=
   rfl
 
-/-- Two morphisms in `X.Etale` are equal if their underlying scheme morphisms are equal. -/
+/-- Two morphisms in {lean}`X.Etale` are equal if their underlying scheme morphisms are equal. -/
 @[ext]
 theorem hom_ext {X : Scheme.{u}} {U V : X.Etale} {f g : U ⟶ V} (h : f.left = g.left) :
     f = g :=
   MorphismProperty.Over.Hom.ext h
 
-/-- Forgetting to `Over X` preserves the underlying scheme morphism. -/
+/-- Forgetting to {lean}`Over X` preserves the underlying scheme morphism. -/
 @[simp]
 theorem forget_map_left {X : Scheme.{u}} {U V : X.Etale} (f : U ⟶ V) :
     ((Etale.forget X).map f).left = f.left :=
@@ -406,7 +446,8 @@ namespace AlgebraicGeometry.Scheme
 instance isEmpty_etale_left {X : Scheme.{u}} [IsEmpty X] (W : X.Etale) : IsEmpty W.left :=
   Function.isEmpty (β := X) W.hom
 
-/-- From an empty étale `X`-scheme to any étale `X`-scheme, there is a unique `X`-morphism. -/
+/-- From an empty étale {lean}`X`-scheme to any étale {lean}`X`-scheme, there is a unique
+{lean}`X`-morphism. -/
 noncomputable instance uniqueEtaleHomOfIsEmpty {X : Scheme.{u}} (W₁ W₂ : X.Etale)
     [IsEmpty W₁.left] : Unique (W₁ ⟶ W₂) where
   default := MorphismProperty.Over.homMk (isInitialOfIsEmpty.to W₂.left)
@@ -415,21 +456,22 @@ noncomputable instance uniqueEtaleHomOfIsEmpty {X : Scheme.{u}} (W₁ W₂ : X.E
     ext1
     exact isInitialOfIsEmpty.hom_ext _ _
 
-/-- When `X` is an empty scheme, `X.Etale` is equivalent to the terminal category
-`Discrete PUnit`. -/
+/-- When {lean}`X` is an empty scheme, {lean}`X.Etale` is equivalent to the terminal category
+{lean}`Discrete PUnit`. -/
 @[pp_with_univ]
 noncomputable def etaleEquivOfIsEmpty (X : Scheme.{u}) [IsEmpty X] :
     X.Etale ≌ Discrete PUnit.{w + 1} :=
   MorphismProperty.overEquivOfIsInitial (@Etale : MorphismProperty Scheme.{u}) ⊤ X
     isInitialOfIsEmpty
 
-/-- The forward functor of `X.etaleEquivOfIsEmpty` is `Functor.star X.Etale`. -/
+/-- The forward functor of {lean}`X.etaleEquivOfIsEmpty` is {lean}`Functor.star X.Etale`. -/
 @[simp]
 theorem etaleEquivOfIsEmpty_functor (X : Scheme.{u}) [IsEmpty X] :
     (X.etaleEquivOfIsEmpty : X.Etale ≌ Discrete PUnit.{w + 1}).functor = Functor.star _ :=
   (rfl)
 
-/-- The inverse functor of `X.etaleEquivOfIsEmpty` is the constant functor at `Etale.mk (𝟙 X)`. -/
+/-- The inverse functor of {lean}`X.etaleEquivOfIsEmpty` is the constant functor at
+{lean}`Etale.mk (𝟙 X)`. -/
 @[simp]
 theorem etaleEquivOfIsEmpty_inverse (X : Scheme.{u}) [IsEmpty X] :
     (X.etaleEquivOfIsEmpty : X.Etale ≌ Discrete PUnit.{w + 1}).inverse =

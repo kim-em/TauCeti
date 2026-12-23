@@ -9,13 +9,17 @@ public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat surjective morphisms are scheme-theoretically dominant
 
 A flat surjective morphism is scheme-theoretically dominant
-(`AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_flat_of_surjective`), and so are all its base
-changes (`AlgebraicGeometry.IsSchemeTheoreticallyDominant.universally_of_flat_of_surjective`). The
+({forward}`AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_flat_of_surjective`), and so are all
+its base changes
+({forward}`AlgebraicGeometry.IsSchemeTheoreticallyDominant.universally_of_flat_of_surjective`). The
 proof is stalkwise: a flat local homomorphism of stalks is faithfully flat, and extension of ideals
 along a faithfully flat ring map is injective.
 -/
@@ -30,7 +34,7 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
-/-- **A flat surjective morphism is scheme-theoretically dominant**: its scheme-theoretic image is
+/-- *A flat surjective morphism is scheme-theoretically dominant*: its scheme-theoretic image is
 the whole target. -/
 instance IsSchemeTheoreticallyDominant.of_flat_of_surjective (f : X ⟶ Y) [Flat f]
     [Surjective f] : IsSchemeTheoreticallyDominant f where
@@ -47,7 +51,7 @@ instance IsSchemeTheoreticallyDominant.of_flat_of_surjective (f : X ⟶ Y) [Flat
     rw [Scheme.IdealSheafData.stalkIdeal_comap, Scheme.IdealSheafData.stalkIdeal_comap] at hy
     exact (Ideal.map_injective_of_faithfullyFlat (B := X.presheaf.stalk y) hy).le
 
-/-- **Flat surjective morphisms are universally scheme-theoretically dominant**, since flatness and
+/-- *Flat surjective morphisms are universally scheme-theoretically dominant*, since flatness and
 surjectivity are stable under base change. -/
 theorem IsSchemeTheoreticallyDominant.universally_of_flat_of_surjective (f : X ⟶ Y) [Flat f]
     [Surjective f] : MorphismProperty.universally @IsSchemeTheoreticallyDominant f :=

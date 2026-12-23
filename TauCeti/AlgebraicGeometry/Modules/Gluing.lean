@@ -12,73 +12,84 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.LocallyDirected
 import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing sheaves of modules along a locally directed diagram of open immersions
 
-Let `F : J ⥤ Scheme` be a locally directed diagram of open immersions indexed by a small thin
-category, so that its colimit is the scheme glued from the `F j` along the images of the
-transition maps (`AlgebraicGeometry.Scheme.IsLocallyDirected.openCover`). Relative spectra and
-relative `Proj` are glued in this way over the affine opens of the base.
+Let $`F : J \to \mathrm{Scheme}` be a locally directed diagram of open immersions indexed by a small
+thin category, so that its colimit is the scheme glued from the $`F(j)` along the images of the
+transition maps ({name}`AlgebraicGeometry.Scheme.IsLocallyDirected.openCover`). Relative spectra and
+relative $`\operatorname{Proj}` are glued in this way over the affine opens of the base.
 
-A *gluing datum of modules* on `F` (`TauCeti.ModulesGlueData F`) is a sheaf of modules `Mⱼ` on
-every `F j`, together with transition morphisms `Mⱼ ⟶ (F f)_* Mᵢ` for `f : i ⟶ j`, compatible with
-identities and composition. Its *glued module* (`TauCeti.ModulesGlueData.glued`) is the module on
-the colimit whose sections over an open `U` are the families of sections of the `Mⱼ` over the
-preimages of `U` that are compatible under the transition morphisms: the limit of the
-pushforwards `(ιⱼ)_* Mⱼ` along the inclusions `ιⱼ : F j ⟶ colimit F`.
+A _gluing datum of modules_ on $`F` ({forward}`TauCeti.ModulesGlueData` for $`F`) is a sheaf of
+modules $`M_j` on every $`F(j)`, together with transition morphisms
+$`M_j \longrightarrow (F(f))_* M_i` for $`f : i \longrightarrow j`, compatible with identities and
+composition. Its _glued module_ ({forward}`TauCeti.ModulesGlueData.glued`) is the module on the
+colimit whose sections over an open $`U` are the families of sections of the $`M_j` over the
+preimages of $`U` that are compatible under the transition morphisms: the limit of the pushforwards
+$`(\iota_j)_* M_j` along the inclusions $`\iota_j : F(j) \longrightarrow \operatorname{colimit}(F)`.
 
 When every transition morphism is bijective on the sections over opens inside the image of the
-transition map, that is, when it identifies `Mᵢ` with the restriction of `Mⱼ` to `F i`, the glued
-module restricts on each `F i` to `Mᵢ` (`TauCeti.ModulesGlueData.restrictGluedIso`). The proof
-reconstructs a compatible family from one section of `Mᵢ`, gluing on each `F j` along the cover by
-the images of the `F k` mapping to both `F i` and `F j`.
+transition map, that is, when it identifies $`M_i` with the restriction of $`M_j` to $`F(i)`, the
+glued module restricts on each $`F(i)` to $`M_i`
+({forward}`TauCeti.ModulesGlueData.restrictGluedIso`). The proof reconstructs a compatible family
+from one section of $`M_i`, gluing on each $`F(j)` along the cover by the images of the $`F(k)`
+mapping to both $`F(i)` and $`F(j)`.
 
 Morphisms into the glued module are compatible families of morphisms into the pushforwards
-`(ιⱼ)_* Mⱼ` (`TauCeti.ModulesGlueData.lift`). Under the same bijectivity hypothesis it suffices to
-give them for the indices `j` of a downward closed set `J'` whose images cover `colimit F`
-(`TauCeti.ModulesGlueData.liftOfCover`): the morphism into `(ιⱼ)_* Mⱼ` for any other `j` is glued
-on `F j` from the given ones along the cover by the images of the `F k`, `k ∈ J'`, mapping to `F j`.
-This is needed when the morphisms are only defined on small enough charts, as for maps out of a
-pullback to the charts of a relative `Proj` lying over a single chart of the base.
+$`(\iota_j)_* M_j` ({forward}`TauCeti.ModulesGlueData.lift`). Under the same bijectivity hypothesis
+it suffices to give them for the indices $`j` of a downward closed set $`J'` whose images cover
+$`\operatorname{colimit}(F)` ({forward}`TauCeti.ModulesGlueData.liftOfCover`): the morphism into
+$`(\iota_j)_* M_j` for any other $`j` is glued on $`F(j)` from the given ones along the cover by the
+images of the $`F(k)`, $`k \in J'`, mapping to $`F(j)`. This is needed when the morphisms are only
+defined on small enough charts, as for maps out of a pullback to the charts of a relative
+$`\operatorname{Proj}` lying over a single chart of the base.
 
-A gluing datum is often given by isomorphisms `(F f)^* Mⱼ ≅ Mᵢ` satisfying the cocycle conditions
-(`TauCeti.ModulesGlueData.ofPullback`); its transition morphisms are then bijective over opens
-inside the images of the transition maps (`TauCeti.ModulesGlueData.bijective_ofPullback_map_app`).
-When `colimit F` is identified with a scheme `Y` along `g : colimit F ⟶ Y`, the pushforward of the
-glued module along `g` is the limit of the pushforwards `(ιⱼ ≫ g)_* Mⱼ`
-(`TauCeti.ModulesGlueData.liftPushforward`, `TauCeti.ModulesGlueData.pushforward_hom_ext`).
+A gluing datum is often given by isomorphisms $`(F(f))^* M_j \cong M_i` satisfying the cocycle
+conditions ({forward}`TauCeti.ModulesGlueData.ofPullback`); its transition morphisms are then
+bijective over opens inside the images of the transition maps
+({forward}`TauCeti.ModulesGlueData.bijective_ofPullback_map_app`). When $`\operatorname{colimit}(F)`
+is identified with a scheme $`Y` along $`g : \operatorname{colimit}(F) \longrightarrow Y`, the
+pushforward of the glued module along $`g` is the limit of the pushforwards $`(\iota_j \gg g)_* M_j`
+({forward}`TauCeti.ModulesGlueData.liftPushforward`,
+{forward}`TauCeti.ModulesGlueData.pushforward_hom_ext`).
 
 ## Main definitions
 
-* `TauCeti.ModulesGlueData F`: sheaves of modules on the `F j` with compatible transition maps.
-* `TauCeti.ModulesGlueData.glued`: the glued module on `colimit F`.
-* `TauCeti.ModulesGlueData.restrictGluedIso`: the restriction of the glued module to `F i` is
-  `Mᵢ`.
-* `TauCeti.ModulesGlueData.liftOfCover`: the morphism into the glued module induced by a
+* {forward}`TauCeti.ModulesGlueData` for $`F`: sheaves of modules on the $`F(j)` with compatible
+  transition maps.
+* {forward}`TauCeti.ModulesGlueData.glued`: the glued module on $`\operatorname{colimit}(F)`.
+* {forward}`TauCeti.ModulesGlueData.restrictGluedIso`: the restriction of the glued module to
+  $`F(i)` is $`M_i`.
+* {forward}`TauCeti.ModulesGlueData.liftOfCover`: the morphism into the glued module induced by a
   compatible family of morphisms indexed by a downward closed covering set of indices.
-* `TauCeti.ModulesGlueData.ofPullback`: the gluing datum given by isomorphisms of pullbacks
+* {forward}`TauCeti.ModulesGlueData.ofPullback`: the gluing datum given by isomorphisms of pullbacks
   satisfying the cocycle conditions.
-* `TauCeti.ModulesGlueData.pushforwardπ`, `TauCeti.ModulesGlueData.liftPushforward`: the
-  projections from the pushforward of the glued module along `g : colimit F ⟶ Y`, and the morphism
-  into it induced by a compatible family.
+* {forward}`TauCeti.ModulesGlueData.pushforwardπ`,
+  {forward}`TauCeti.ModulesGlueData.liftPushforward`: the projections from the pushforward of the
+  glued module along $`g : \operatorname{colimit}(F) \longrightarrow Y`, and the morphism into it
+  induced by a compatible family.
 
 ## Main results
 
-* `TauCeti.ModulesGlueData.bijective_π_app`: over an open inside the image of `F i`, the
-  projection from the sections of the glued module to the sections of `Mᵢ` is bijective.
-* `TauCeti.ModulesGlueData.eq_of_transition_app_eq_of_le_cover`: if the transition morphisms are
-  injective over opens inside the images of the transition maps, sections of `(ιⱼ)_* Mⱼ` are
-  determined by their images under the transition morphisms along a downward closed set of indices
-  whose images cover the image of `F j`.
-* `TauCeti.ModulesGlueData.liftOfCover_π`: the projections of `liftOfCover` on `J'` are the given
-  morphisms, and by `TauCeti.ModulesGlueData.hom_ext_of_cover` these projections determine a
-  morphism into the glued module.
+* {forward}`TauCeti.ModulesGlueData.bijective_π_app`: over an open inside the image of $`F(i)`, the
+  projection from the sections of the glued module to the sections of $`M_i` is bijective.
+* {forward}`TauCeti.ModulesGlueData.eq_of_transition_app_eq_of_le_cover`: if the transition
+  morphisms are injective over opens inside the images of the transition maps, sections of
+  $`(\iota_j)_* M_j` are determined by their images under the transition morphisms along a downward
+  closed set of indices whose images cover the image of $`F(j)`.
+* {forward}`TauCeti.ModulesGlueData.liftOfCover_π`: the projections of
+  {forward (full := TauCeti.ModulesGlueData.liftOfCover)}`liftOfCover` on $`J'` are the given
+  morphisms, and by {forward}`TauCeti.ModulesGlueData.hom_ext_of_cover` these projections determine
+  a morphism into the glued module.
 
 ## References
 
 * The Stacks Project, Section 6.33, Glueing sheaves.
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.1.22.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.1.22.
 -/
 
 public section
@@ -89,21 +100,22 @@ namespace TauCeti
 
 universe u
 
-/-- A **gluing datum of modules** on a diagram of schemes `F : J ⥤ Scheme`: a sheaf of modules
-`Mⱼ` on each `F j`, with transition morphisms `Mⱼ ⟶ (F f)_* Mᵢ` for `f : i ⟶ j`, compatible with
-identities and composition on sections. -/
+/-- A *gluing datum of modules* on a diagram of schemes {lean}`F : J ⥤ Scheme`: a sheaf of modules
+$`M_j` on each $`F(j)`, with transition morphisms $`M_j \longrightarrow (F(f))_* M_i` for
+$`f : i \longrightarrow j`, compatible with identities and composition on sections. -/
 structure ModulesGlueData {J : Type u} [SmallCategory J] (F : J ⥤ Scheme.{u}) where
-  /-- The sheaf of modules on `F j`. -/
+  /-- The sheaf of modules on $`F(j)`. -/
   obj (j : J) : (F.obj j).Modules
-  /-- The transition morphism `Mⱼ ⟶ (F f)_* Mᵢ` along `f : i ⟶ j`. -/
+  /-- The transition morphism $`M_j \longrightarrow (F(f))_* M_i` along $`f : i \longrightarrow j`.
+-/
   map {i j : J} (f : i ⟶ j) : obj j ⟶ (Scheme.Modules.pushforward (F.map f)).obj (obj i)
   /-- The transition morphism along an identity is the identity on sections, up to the
-  restriction along `(F (𝟙 j))⁻¹ V = V`. -/
+  restriction along $`(F (𝟙 j))^{-1} V = V`. -/
   map_id (j : J) (V : (F.obj j).Opens) (s : Γ(obj j, V)) :
     (obj j).presheaf.map (eqToHom (show V = F.map (𝟙 j) ⁻¹ᵁ V by rw [F.map_id]; rfl)).op
       ((map (𝟙 j)).app V s) = s
   /-- The transition morphisms are compatible with composition on sections, up to the restriction
-  along `(F f)⁻¹ (F g)⁻¹ V = (F (f ≫ g))⁻¹ V`. -/
+  along $`(F f)^{-1} (F g)^{-1} V = (F (f \gg g))^{-1} V`. -/
   map_comp {i j k : J} (f : i ⟶ j) (g : j ⟶ k) (V : (F.obj k).Opens) (s : Γ(obj k, V)) :
     (obj i).presheaf.map
         (eqToHom (show F.map f ⁻¹ᵁ F.map g ⁻¹ᵁ V = F.map (f ≫ g) ⁻¹ᵁ V by rw [F.map_comp]; rfl)).op
@@ -118,8 +130,8 @@ variable {J : Type u} [SmallCategory J] {F : J ⥤ Scheme.{u}} (D : ModulesGlueD
   [∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)] [(F ⋙ Scheme.forget).IsLocallyDirected]
   [Quiver.IsThin J]
 
-/-- The morphism `(ιⱼ)_* Mⱼ ⟶ (ιᵢ)_* Mᵢ` induced by the transition morphism of a gluing datum
-along `f : i ⟶ j`, using `F f ≫ ιⱼ = ιᵢ`. -/
+/-- The morphism $`(\iota_j)_* M_j \longrightarrow (\iota_i)_* M_i` induced by the transition
+morphism of a gluing datum along $`f : i \longrightarrow j`, using $`F f \gg \iota_j = \iota_i`. -/
 def transition {i j : J} (f : i ⟶ j) :
     (Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j) ⟶
       (Scheme.Modules.pushforward (colimit.ι F i)).obj (D.obj i) :=
@@ -143,8 +155,9 @@ theorem transition_eq_of_map_comp_pushforwardCongr {i j : J} (f : i ⟶ j)
     Category.comp_id] at hz
   simp only [transition, hz]
 
-/-- On sections over `U`, the morphism induced by a transition morphism is the transition
-morphism over `ιⱼ⁻¹ U` followed by the restriction along `(F f)⁻¹ ιⱼ⁻¹ U = ιᵢ⁻¹ U`. -/
+/-- On sections over {lean}`U`, the morphism induced by a transition morphism is the transition
+morphism over $`\iota_j^{-1} U` followed by the restriction along
+$`(F f)^{-1} \iota_j^{-1} U = \iota_i^{-1} U`. -/
 theorem transition_app_apply {i j : J} (f : i ⟶ j) (U : (colimit F).Opens)
     (s : Γ((Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j), U)) :
     (D.transition f).app U s = (D.obj i).presheaf.map
@@ -152,8 +165,8 @@ theorem transition_app_apply {i j : J} (f : i ⟶ j) (U : (colimit F).Opens)
         rw [← colimit.w F f]; rfl)).op ((D.map f).app (colimit.ι F j ⁻¹ᵁ U) s) :=
   (rfl)
 
-/-- The diagram of the pushforwards `(ιⱼ)_* Mⱼ` to `colimit F` of the modules of a gluing
-datum, with the transition morphisms induced by those of the datum. -/
+/-- The diagram of the pushforwards $`(\iota_j)_* M_j` to {lean}`colimit F` of the modules of a
+gluing datum, with the transition morphisms induced by those of the datum. -/
 def diagram : Jᵒᵖ ⥤ (colimit F).Modules where
   obj j := (Scheme.Modules.pushforward (colimit.ι F j.unop)).obj (D.obj j.unop)
   map f := D.transition f.unop
@@ -175,16 +188,16 @@ def diagram : Jᵒᵖ ⥤ (colimit F).Modules where
     erw [← Functor.map_comp_apply, ← Functor.map_comp_apply]
     rfl
 
-/-- The composite of the morphisms induced by transition morphisms along `f : i ⟶ j` and
-`g : j ⟶ k` is the morphism induced along `f ≫ g`. -/
+/-- The composite of the morphisms induced by transition morphisms along $`f : i \longrightarrow j`
+and $`g : j \longrightarrow k` is the morphism induced along $`f \gg g`. -/
 theorem transition_comp_apply {i j k : J} (f : i ⟶ j) (g : j ⟶ k) (U : (colimit F).Opens)
     (s : Γ((Scheme.Modules.pushforward (colimit.ι F k)).obj (D.obj k), U)) :
     (D.transition f).app U ((D.transition g).app U s) = (D.transition (f ≫ g)).app U s := by
   have := congr(Scheme.Modules.Hom.app $(D.diagram.map_comp g.op f.op) U)
   exact (ConcreteCategory.congr_hom this s).symm
 
-/-- Over an open of `colimit F`, the morphisms induced by transition morphisms commute with the
-restriction of sections. -/
+/-- Over an open of {lean}`colimit F`, the morphisms induced by transition morphisms commute with
+the restriction of sections. -/
 theorem transition_app_map_apply {i j : J} (f : i ⟶ j) {U V : (colimit F).Opens} (h : V ≤ U)
     (s : Γ((Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j), U)) :
     (D.transition f).app V
@@ -194,13 +207,13 @@ theorem transition_app_map_apply {i j : J} (f : i ⟶ j) {U V : (colimit F).Open
         ((D.transition f).app U s) :=
   NatTrans.naturality_apply (D.transition f).mapPresheaf (homOfLE h).op s
 
-/-- The **glued module** of a gluing datum of modules on `F`: the module on `colimit F` whose
-sections over `U` are the compatible families of sections of the `Mⱼ` over the preimages
-`ιⱼ⁻¹ U`, the limit of the pushforwards `(ιⱼ)_* Mⱼ`. -/
+/-- The *glued module* of a gluing datum of modules on {lean}`F`: the module on {lean}`colimit F`
+whose sections over $`U` are the compatible families of sections of the $`M_j` over the preimages
+$`\iota_j^{-1} U`, the limit of the pushforwards $`(\iota_j)_* M_j`. -/
 def glued : (colimit F).Modules :=
   limit D.diagram
 
-/-- The projection from the glued module to the pushforward `(ιⱼ)_* Mⱼ`. -/
+/-- The projection from the glued module to the pushforward $`(\iota_j)_* M_j`. -/
 def π (j : J) : D.glued ⟶ (Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j) :=
   limit.π D.diagram (op j)
 
@@ -223,8 +236,8 @@ theorem hom_ext {M : (colimit F).Modules} {g g' : M ⟶ D.glued} (h : ∀ j, g �
     g = g' :=
   limit.hom_ext fun j ↦ h j.unop
 
-/-- The morphism into the glued module from a family of morphisms `M ⟶ (ιⱼ)_* Mⱼ` compatible with
-the transition morphisms. -/
+/-- The morphism into the glued module from a family of morphisms
+$`M \longrightarrow (\iota_j)_* M_j` compatible with the transition morphisms. -/
 def lift {M : (colimit F).Modules}
     (g : ∀ j, M ⟶ (Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j))
     (hg : ∀ {i j : J} (f : i ⟶ j), g j ≫ D.transition f = g i) : M ⟶ D.glued :=
@@ -240,8 +253,8 @@ theorem lift_π {M : (colimit F).Modules}
     D.lift g hg ≫ D.π j = g j :=
   limit.lift_π _ (op j)
 
-/-- The sections over `U` of the glued module are the limit of the sections over `U` of the
-pushforwards `(ιⱼ)_* Mⱼ`. -/
+/-- The sections over {lean}`U` of the glued module are the limit of the sections over {lean}`U` of
+the pushforwards $`(\iota_j)_* M_j`. -/
 private def isLimitSections (U : (colimit F).Opens) :=
   isLimitOfPreserves ((evaluation (colimit F).Opensᵒᵖ Ab.{u}).obj (op U))
     (isLimitOfPreserves (Scheme.Modules.toPresheaf _) (limit.isLimit D.diagram))
@@ -251,8 +264,8 @@ theorem π_ext {U : (colimit F).Opens} {s t : Γ(D.glued, U)}
     (h : ∀ j, (D.π j).app U s = (D.π j).app U t) : s = t :=
   Concrete.isLimit_ext _ (D.isLimitSections U) s t fun j ↦ h j.unop
 
-/-- A family of sections of the pushforwards `(ιⱼ)_* Mⱼ` over `U` compatible with the transition
-morphisms is the family of projections of a section of the glued module. -/
+/-- A family of sections of the pushforwards $`(\iota_j)_* M_j` over {lean}`U` compatible with the
+transition morphisms is the family of projections of a section of the glued module. -/
 theorem exists_π_app {U : (colimit F).Opens}
     (t : ∀ j, Γ((Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j), U))
     (ht : ∀ {i j : J} (f : i ⟶ j), (D.transition f).app U (t j) = t i) :
@@ -262,8 +275,9 @@ theorem exists_π_app {U : (colimit F).Opens}
     Types.isLimitEquivSections_symm_apply (isLimitOfPreserves (forget _) (D.isLimitSections U)) _
       (op j)⟩
 
-/-- Sections of `(ιⱼ)_* Mⱼ` over an open `U` contained in the image of `F i` agree if they agree
-over the opens `U ⊓ ιₖ(F k)`, for `k` mapping to both `i` and `j`. -/
+/-- Sections of $`(\iota_j)_* M_j` over an open {lean}`U` contained in the image of $`F(i)` agree if
+they agree over the opens $`U \sqcap \iota_k(F k)`, for $`k` mapping to both {lean}`i` and
+{lean}`j`. -/
 private theorem eq_of_restrict_eq {i j : J} {U : (colimit F).Opens}
     (hU : U ≤ (colimit.ι F i).opensRange)
     {x y : Γ((Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j), U)}
@@ -278,22 +292,25 @@ private theorem eq_of_restrict_eq {i j : J} {U : (colimit F).Opens}
     (colimit.ι F j ⁻¹ᵁ U) (fun _ ↦ homOfLE (Scheme.Hom.preimage_mono _ inf_le_left))
     (Scheme.IsLocallyDirected.preimage_le_iSup_preimage_inf_opensRange F hU) x y h
 
-/-- The morphism from the restriction of the glued module to `F i` to `Mᵢ`, adjoint to the
-projection `glued ⟶ (ιᵢ)_* Mᵢ` under the restriction–pushforward adjunction of `ιᵢ`. It is an
-isomorphism when the transition morphisms are bijective over opens inside the images of the
-transition maps (`TauCeti.ModulesGlueData.isIso_restrictGluedHom`). -/
+/-- The morphism from the restriction of the glued module to $`F(i)` to $`M_i`, adjoint to the
+projection $`\operatorname{glued} \longrightarrow (\iota_i)_* M_i` under the restriction–pushforward
+adjunction of $`\iota_i`. It is an isomorphism when the transition morphisms are bijective over
+opens inside the images of the transition maps
+({forward}`TauCeti.ModulesGlueData.isIso_restrictGluedHom`). -/
 def restrictGluedHom (i : J) : D.glued.restrict (colimit.ι F i) ⟶ D.obj i :=
   ((Scheme.Modules.restrictAdjunction (colimit.ι F i)).homEquiv _ _).symm (D.π i)
 
-/-- The morphism from the restriction of the glued module to `Mᵢ` is the transpose of the
-projection `glued ⟶ (ιᵢ)_* Mᵢ` under the restriction–pushforward adjunction of `ιᵢ`. -/
+/-- The morphism from the restriction of the glued module to $`M_i` is the transpose of the
+projection $`\operatorname{glued} \longrightarrow (\iota_i)_* M_i` under the restriction–pushforward
+adjunction of $`\iota_i`. -/
 theorem restrictGluedHom_eq (i : J) :
     D.restrictGluedHom i =
       ((Scheme.Modules.restrictAdjunction (colimit.ι F i)).homEquiv _ _).symm (D.π i) :=
   (rfl)
 
-/-- On sections over `W`, the morphism from the restriction of the glued module to `Mᵢ` is the
-projection over the image `ιᵢ(W)`, followed by the restriction along `ιᵢ⁻¹ ιᵢ(W) = W`. -/
+/-- On sections over {lean}`W`, the morphism from the restriction of the glued module to $`M_i` is
+the projection over the image $`\iota_i(W)`, followed by the restriction along
+$`\iota_i^{-1} \iota_i(W) = W`. -/
 theorem restrictGluedHom_app_apply (i : J) (W : (F.obj i).Opens)
     (s : Γ(D.glued.restrict (colimit.ι F i), W)) :
     (D.restrictGluedHom i).app W s = (D.obj i).presheaf.map
@@ -312,7 +329,7 @@ include hD
 
 /-- If the transition morphisms of a gluing datum are injective over opens inside the images of the
 transition maps, so are the induced morphisms of pushforwards over opens inside the image of
-`F i`. -/
+$`F(i)`. -/
 theorem injective_transition_app {i j : J} (f : i ⟶ j) {U : (colimit F).Opens}
     (hU : U ≤ (colimit.ι F i).opensRange) : Function.Injective ((D.transition f).app U) := by
   have h := hD f (colimit.ι F j ⁻¹ᵁ U)
@@ -322,8 +339,9 @@ theorem injective_transition_app {i j : J} (f : i ⟶ j) {U : (colimit F).Opens}
   rw [show ⇑((D.transition f).app U) = _ from funext (D.transition_app_apply f U)]
   exact (ConcreteCategory.bijective_of_isIso _).1.comp h
 
-/-- Sections of `(ιⱼ)_* Mⱼ` over an open contained in the image of `F i` are determined by their
-images under the transition morphisms along the `k ⟶ j` with `k` mapping to `i`. -/
+/-- Sections of $`(\iota_j)_* M_j` over an open contained in the image of $`F(i)` are determined by
+their images under the transition morphisms along the $`k \longrightarrow j` with $`k` mapping to
+{lean}`i`. -/
 private theorem eq_of_transition_app_eq {i j : J} {U : (colimit F).Opens}
     (hU : U ≤ (colimit.ι F i).opensRange)
     {x y : Γ((Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j), U)}
@@ -332,9 +350,9 @@ private theorem eq_of_transition_app_eq {i j : J} {U : (colimit F).Opens}
   D.eq_of_restrict_eq hU fun k ↦ D.injective_transition_app hD k.2.1 inf_le_right <| by
     rw [D.transition_app_map_apply, D.transition_app_map_apply, h k.1 k.2.1 k.2.2]
 
-/-- Over any open, sections of `(ιⱼ)_* Mⱼ` agree if their images under the transition morphisms
-along all `k ⟶ j` with `k ∈ J'` agree, for a set `J'` of indices closed under passing to smaller
-indices whose images cover the image of `F j`. -/
+/-- Over any open, sections of $`(\iota_j)_* M_j` agree if their images under the transition
+morphisms along all $`k \longrightarrow j` with $`k \in J'` agree, for a set {lean}`J'` of indices
+closed under passing to smaller indices whose images cover the image of $`F(j)`. -/
 theorem eq_of_transition_app_eq_of_le_cover
     (J' : Set J) (hJ' : ∀ {i j : J}, (i ⟶ j) → j ∈ J' → i ∈ J') {j : J}
     (hcov : ∀ x ∈ (colimit.ι F j).opensRange, ∃ k ∈ J', x ∈ (colimit.ι F k).opensRange)
@@ -354,9 +372,9 @@ theorem eq_of_transition_app_eq_of_le_cover
         ((congrArg _ (h l (hJ' b k.property) a)).trans
           (D.transition_app_map_apply a inf_le_left y).symm)
 
-/-- Over any open, sections of `(ιⱼ)_* Mⱼ` agree if their images under the transition morphisms
-along all `k ⟶ j` with `k ∈ J'` agree, for a downward closed set `J'` of indices whose images cover
-`colimit F`. -/
+/-- Over any open, sections of $`(\iota_j)_* M_j` agree if their images under the transition
+morphisms along all $`k \longrightarrow j` with $`k \in J'` agree, for a downward closed set
+{lean}`J'` of indices whose images cover {lean}`colimit F`. -/
 theorem eq_of_transition_app_eq_of_cover (J' : Set J)
     (hJ' : ∀ {i j : J}, (i ⟶ j) → j ∈ J' → i ∈ J')
     (hcov : ∀ x : (colimit F : Scheme.{u}), ∃ j ∈ J', x ∈ (colimit.ι F j).opensRange)
@@ -367,7 +385,7 @@ theorem eq_of_transition_app_eq_of_cover (J' : Set J)
   D.eq_of_transition_app_eq_of_le_cover hD J' hJ' (fun x _ ↦ hcov x) h
 
 /-- Morphisms into the glued module agree if they agree after the projections indexed by a set
-`J'` of indices whose images cover `colimit F`. -/
+{lean}`J'` of indices whose images cover {lean}`colimit F`. -/
 theorem hom_ext_of_cover (J' : Set J)
     (hcov : ∀ x : (colimit F : Scheme.{u}), ∃ j ∈ J', x ∈ (colimit.ι F j).opensRange)
     {M : (colimit F).Modules} {φ φ' : M ⟶ D.glued}
@@ -391,7 +409,7 @@ include hD
 
 /-- If the transition morphisms of a gluing datum are bijective over opens inside the images of the
 transition maps, so are the induced morphisms of pushforwards over opens inside the image of
-`F i`. -/
+$`F(i)`. -/
 theorem bijective_transition_app {i j : J} (f : i ⟶ j) {U : (colimit F).Opens}
     (hU : U ≤ (colimit.ι F i).opensRange) : Function.Bijective ((D.transition f).app U) := by
   have h := hD f (colimit.ι F j ⁻¹ᵁ U)
@@ -401,9 +419,9 @@ theorem bijective_transition_app {i j : J} (f : i ⟶ j) {U : (colimit F).Opens}
   rw [show ⇑((D.transition f).app U) = _ from funext (D.transition_app_apply f U)]
   exact (ConcreteCategory.bijective_of_isIso _).comp h
 
-/-- A section `t` of `(ιᵢ)_* Mᵢ` over an open contained in the image of `F i` extends to a section
-of `(ιⱼ)_* Mⱼ` with the same images under the transition morphisms to every `k` mapping to both
-`i` and `j`. -/
+/-- A section {lean}`t` of $`(\iota_i)_* M_i` over an open contained in the image of $`F(i)` extends
+to a section of $`(\iota_j)_* M_j` with the same images under the transition morphisms to every $`k`
+mapping to both {lean}`i` and {lean}`j`. -/
 private theorem exists_transition_app_eq {i j : J} {U : (colimit F).Opens}
     (hU : U ≤ (colimit.ι F i).opensRange)
     (t : Γ((Scheme.Modules.pushforward (colimit.ι F i)).obj (D.obj i), U)) :
@@ -445,10 +463,10 @@ private theorem exists_transition_app_eq {i j : J} {U : (colimit F).Opens}
   exact (congrArg ((D.transition a).app _) (hx' ⟨k.1, k.2.1 ≫ a, k.2.2⟩)).trans
     (hσ ⟨k.1, k.2.1 ≫ a, k.2.2⟩ l a b)
 
-/-- **The sections of the glued module over an open inside the image of `F i` are the sections
-of `Mᵢ`**: if the transition morphisms of a gluing datum are bijective over opens inside the images
-of the transition maps, the projection to `(ιᵢ)_* Mᵢ` is bijective on sections over every open
-contained in the image of `F i`. -/
+/-- *The sections of the glued module over an open inside the image of $`F(i)` are the sections of
+$`M_i`*: if the transition morphisms of a gluing datum are bijective over opens inside the images of
+the transition maps, the projection to $`(\iota_i)_* M_i` is bijective on sections over every open
+contained in the image of $`F(i)`. -/
 theorem bijective_π_app {i : J} {U : (colimit F).Opens}
     (hU : U ≤ (colimit.ι F i).opensRange) : Function.Bijective ((D.π i).app U) := by
   refine ⟨fun s s' h ↦ D.π_ext fun j ↦ D.eq_of_transition_app_eq (hD · · · |>.1) hU fun k a b ↦ ?_,
@@ -463,7 +481,7 @@ theorem bijective_π_app {i : J} {U : (colimit F).Opens}
   rw [hx, Subsingleton.elim a b]
 
 /-- If the transition morphisms of a gluing datum are bijective over opens inside the images of the
-transition maps, the morphism from the restriction of the glued module to `F i` to `Mᵢ` is an
+transition maps, the morphism from the restriction of the glued module to $`F(i)` to $`M_i` is an
 isomorphism. -/
 theorem isIso_restrictGluedHom (i : J) : IsIso (D.restrictGluedHom i) := by
   refine Scheme.Modules.Hom.isIso_iff_isIso_app.mpr fun W ↦ ?_
@@ -472,14 +490,14 @@ theorem isIso_restrictGluedHom (i : J) : IsIso (D.restrictGluedHom i) := by
   exact (ConcreteCategory.bijective_of_isIso _).comp
     (D.bijective_π_app hD ((colimit.ι F i).image_le_opensRange W))
 
-/-- **The glued module restricts to `Mᵢ` on `F i`**, if the transition morphisms of the gluing
+/-- *The glued module restricts to $`M_i` on $`F(i)`*, if the transition morphisms of the gluing
 datum are bijective over opens inside the images of the transition maps. -/
 def restrictGluedIso (i : J) : D.glued.restrict (colimit.ι F i) ≅ D.obj i :=
   have := D.isIso_restrictGluedHom hD i
   asIso (D.restrictGluedHom i)
 
-/-- The isomorphism from the restriction of the glued module to `Mᵢ` is the morphism adjoint to the
-projection to `(ιᵢ)_* Mᵢ`. -/
+/-- The isomorphism from the restriction of the glued module to $`M_i` is the morphism adjoint to
+the projection to $`(\iota_i)_* M_i`. -/
 @[simp]
 theorem restrictGluedIso_hom (i : J) : (D.restrictGluedIso hD i).hom = D.restrictGluedHom i :=
   (rfl)
@@ -494,9 +512,9 @@ variable (hD : ∀ {i j : J} (f : i ⟶ j) (V : (F.obj j).Opens), V ≤ (F.map f
   (hcov : ∀ x : (colimit F : Scheme.{u}), ∃ j ∈ J', x ∈ (colimit.ι F j).opensRange)
 include hD hJ' hcov
 
-/-- A family of sections of the pushforwards `(ιₖ)_* Mₖ` over `U`, for `k` in a downward closed
-set `J'` of indices whose images cover `colimit F`, compatible with the transition morphisms,
-extends to a section of `(ιⱼ)_* Mⱼ` for every `j`. -/
+/-- A family of sections of the pushforwards $`(\iota_k)_* M_k` over {lean}`U`, for $`k` in a
+downward closed set {lean}`J'` of indices whose images cover {lean}`colimit F`, compatible with the
+transition morphisms, extends to a section of $`(\iota_j)_* M_j` for every {lean}`j`. -/
 theorem exists_transition_app_eq_of_cover {j : J} {U : (colimit F).Opens}
     (t : ∀ k ∈ J', Γ((Scheme.Modules.pushforward (colimit.ι F k)).obj (D.obj k), U))
     (ht : ∀ {k l : J} (f : l ⟶ k) (hk : k ∈ J'), (D.transition f).app U (t k hk) = t l (hJ' f hk)) :
@@ -541,32 +559,34 @@ variable {M : (colimit F).Modules}
   (hg : ∀ {i j : J} (f : i ⟶ j) (hj : j ∈ J'), g j hj ≫ D.transition f = g i (hJ' f hj))
 include hg
 
-/-- The sections of `M` over `U` extend compatibly from the `(ιₖ)_* Mₖ`, `k ∈ J'`, to
-`(ιⱼ)_* Mⱼ`. -/
+/-- The sections of {lean}`M` over {lean}`U` extend compatibly from the $`(\iota_k)_* M_k`,
+$`k \in J'`, to $`(\iota_j)_* M_j`. -/
 private theorem exists_transition_app_eq_hom (j : J) (U : (colimit F).Opens) (s : Γ(M, U)) :
     ∃ x : Γ((Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j), U),
       ∀ k (hk : k ∈ J') (a : k ⟶ j), (D.transition a).app U x = (g k hk).app U s :=
   D.exists_transition_app_eq_of_cover hD J' hJ' hcov _ fun f hk ↦ by
     rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, hg f hk]
 
-/-- The sections of the extension `M ⟶ (ιⱼ)_* Mⱼ` of a covering compatible family. -/
+/-- The sections of the extension $`M \longrightarrow (\iota_j)_* M_j` of a covering compatible
+family. -/
 private def extendApp (j : J) (U : (colimit F).Opens) (s : Γ(M, U)) :
     Γ((Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j), U) :=
   (D.exists_transition_app_eq_hom hD J' hJ' hcov g hg j U s).choose
 
-/-- The sections `extendApp` are characterized by their images under the transition morphisms. -/
+/-- The sections {name}`extendApp` are characterized by their images under the transition morphisms.
+-/
 private theorem transition_app_extendApp (j : J) (U : (colimit F).Opens) (s : Γ(M, U)) {k : J}
     (hk : k ∈ J') (a : k ⟶ j) :
     (D.transition a).app U (D.extendApp hD J' hJ' hcov g hg j U s) = (g k hk).app U s :=
   (D.exists_transition_app_eq_hom hD J' hJ' hcov g hg j U s).choose_spec k hk a
 
-/-- The sections `extendApp` are additive: zero. -/
+/-- The sections {name}`extendApp` are additive: zero. -/
 private theorem extendApp_zero (j : J) (U : (colimit F).Opens) :
     D.extendApp hD J' hJ' hcov g hg j U 0 = 0 :=
   D.eq_of_transition_app_eq_of_cover (hD · · · |>.1) J' hJ' hcov fun k hk a ↦ by
     rw [D.transition_app_extendApp hD J' hJ' hcov g hg j _ _ hk, map_zero, map_zero]
 
-/-- The sections `extendApp` are additive. -/
+/-- The sections {name}`extendApp` are additive. -/
 private theorem extendApp_add (j : J) (U : (colimit F).Opens) (s t : Γ(M, U)) :
     D.extendApp hD J' hJ' hcov g hg j U (s + t) =
       D.extendApp hD J' hJ' hcov g hg j U s + D.extendApp hD J' hJ' hcov g hg j U t :=
@@ -575,7 +595,7 @@ private theorem extendApp_add (j : J) (U : (colimit F).Opens) (s t : Γ(M, U)) :
     rw [e _ hk, map_add, map_add, e _ hk,
       D.transition_app_extendApp hD J' hJ' hcov g hg j _ _ hk]
 
-/-- The sections `extendApp` are linear over the structure sheaf. -/
+/-- The sections {name}`extendApp` are linear over the structure sheaf. -/
 private theorem extendApp_smul (j : J) (U : (colimit F).Opens) (r : Γ(colimit F, U))
     (s : Γ(M, U)) :
     D.extendApp hD J' hJ' hcov g hg j U (r • s) = r • D.extendApp hD J' hJ' hcov g hg j U s :=
@@ -584,7 +604,7 @@ private theorem extendApp_smul (j : J) (U : (colimit F).Opens) (r : Γ(colimit F
     rw [e _ hk, Scheme.Modules.Hom.app_smul, Scheme.Modules.Hom.app_smul,
       D.transition_app_extendApp hD J' hJ' hcov g hg j _ _ hk]
 
-/-- The sections `extendApp` commute with restriction. -/
+/-- The sections {name}`extendApp` commute with restriction. -/
 private theorem extendApp_map (j : J) {U V : (colimit F).Opens} (i : V ⟶ U) (s : Γ(M, U)) :
     D.extendApp hD J' hJ' hcov g hg j V (M.presheaf.map i.op s) =
       ((Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j)).presheaf.map i.op
@@ -597,9 +617,9 @@ private theorem extendApp_map (j : J) {U V : (colimit F).Opens} (i : V ⟶ U) (s
     rw [D.transition_app_extendApp hD J' hJ' hcov g hg j _ _ hk, h₂, h₁,
       D.transition_app_extendApp hD J' hJ' hcov g hg j _ _ hk]
 
-/-- The morphism `M ⟶ (ιⱼ)_* Mⱼ`, for any index `j`, extending a compatible family of morphisms
-`M ⟶ (ιₖ)_* Mₖ` indexed by a downward closed set `J'` of indices whose images cover
-`colimit F`. -/
+/-- The morphism $`M \longrightarrow (\iota_j)_* M_j`, for any index {lean}`j`, extending a
+compatible family of morphisms $`M \longrightarrow (\iota_k)_* M_k` indexed by a downward closed set
+{lean}`J'` of indices whose images cover {lean}`colimit F`. -/
 def extendOfCover (j : J) : M ⟶ (Scheme.Modules.pushforward (colimit.ι F j)).obj (D.obj j) where
   val := PresheafOfModules.homMk
     { app U := AddCommGrpCat.ofHom
@@ -611,15 +631,15 @@ def extendOfCover (j : J) : M ⟶ (Scheme.Modules.pushforward (colimit.ι F j)).
         exact D.extendApp_map hD J' hJ' hcov g hg j i.unop s }
     fun U r s ↦ D.extendApp_smul hD J' hJ' hcov g hg j U.unop r s
 
-/-- The extension `extendOfCover` is characterized by its images under the transition morphisms
-along the `k ⟶ j` with `k ∈ J'`. -/
+/-- The extension {name}`extendOfCover` is characterized by its images under the transition
+morphisms along the $`k \longrightarrow j` with $`k \in J'`. -/
 @[reassoc]
 theorem extendOfCover_transition (j : J) {k : J} (hk : k ∈ J') (a : k ⟶ j) :
     D.extendOfCover hD J' hJ' hcov g hg j ≫ D.transition a = g k hk :=
   Scheme.Modules.hom_ext _ _ fun U ↦ ConcreteCategory.hom_ext _ _ fun s ↦
     D.transition_app_extendApp hD J' hJ' hcov g hg j U s hk a
 
-/-- On an index of `J'`, the extension `extendOfCover` is the given morphism. -/
+/-- On an index of {lean}`J'`, the extension {name}`extendOfCover` is the given morphism. -/
 @[simp]
 theorem extendOfCover_of_mem {j : J} (hj : j ∈ J') :
     D.extendOfCover hD J' hJ' hcov g hg j = g j hj :=
@@ -629,7 +649,7 @@ theorem extendOfCover_of_mem {j : J} (hj : j ∈ J') :
         extendOfCover_transition, ← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app,
         hg a hj]
 
-/-- The extensions `extendOfCover` are compatible with the transition morphisms. -/
+/-- The extensions {name}`extendOfCover` are compatible with the transition morphisms. -/
 @[reassoc (attr := simp)]
 theorem extendOfCover_comp_transition {i j : J} (f : i ⟶ j) :
     D.extendOfCover hD J' hJ' hcov g hg j ≫ D.transition f =
@@ -641,14 +661,15 @@ theorem extendOfCover_comp_transition {i j : J} (f : i ⟶ j) :
         D.extendOfCover_transition hD J' hJ' hcov g hg j hk, ← ConcreteCategory.comp_apply,
         ← Scheme.Modules.Hom.comp_app, D.extendOfCover_transition hD J' hJ' hcov g hg i hk]
 
-/-- **Morphisms into the glued module from a covering family of indices.** For a downward closed
-set `J'` of indices whose images cover `colimit F`, a family of morphisms `M ⟶ (ιₖ)_* Mₖ`,
-`k ∈ J'`, compatible with the transition morphisms induces a morphism into the glued module. -/
+/-- *Morphisms into the glued module from a covering family of indices.* For a downward closed set
+{lean}`J'` of indices whose images cover {lean}`colimit F`, a family of morphisms
+$`M \longrightarrow (\iota_k)_* M_k`, $`k \in J'`, compatible with the transition morphisms induces
+a morphism into the glued module. -/
 def liftOfCover : M ⟶ D.glued :=
   D.lift (D.extendOfCover hD J' hJ' hcov g hg) (D.extendOfCover_comp_transition hD J' hJ' hcov g hg)
 
 /-- The morphism into the glued module induced by a covering compatible family is the given
-morphism after each projection of `J'`. -/
+morphism after each projection of {lean}`J'`. -/
 @[reassoc (attr := simp)]
 theorem liftOfCover_π {j : J} (hj : j ∈ J') :
     D.liftOfCover hD J' hJ' hcov g hg ≫ D.π j = g j hj :=
@@ -669,9 +690,10 @@ open Scheme.Modules
 
 variable {J : Type u} [SmallCategory J] {F : J ⥤ Scheme.{u}}
 
-/-- The gluing datum of modules on `F` whose transition morphisms `Mⱼ ⟶ (F f)_* Mᵢ` are the
-transposes of morphisms `e f : (F f)^* Mⱼ ⟶ Mᵢ` compatible with identities and composition
-through the identity and composition isomorphisms of pullback. -/
+/-- The gluing datum of modules on {lean}`F` whose transition morphisms
+$`M_j \longrightarrow (F(f))_* M_i` are the transposes of morphisms
+$`e(f) : (F(f))^* M_j \longrightarrow M_i` compatible with identities and composition through the
+identity and composition isomorphisms of pullback. -/
 -- An abbreviation, so that the modules of the datum unfold reducibly to the given modules when
 -- morphisms out of and into them are composed.
 @[simps obj]
@@ -715,9 +737,9 @@ noncomputable abbrev ofPullback (obj : ∀ j, (F.obj j).Modules)
     exact h'
 
 
-/-- If the morphisms `(F f)^* Mⱼ ⟶ Mᵢ` defining a gluing datum are isomorphisms and the maps
-`F f` are open immersions, its transition morphisms are bijective over opens inside the images of
-the maps `F f`. -/
+/-- If the morphisms $`(F(f))^* M_j \longrightarrow M_i` defining a gluing datum are isomorphisms
+and the maps $`F(f)` are open immersions, its transition morphisms are bijective over opens inside
+the images of the maps $`F(f)`. -/
 theorem bijective_ofPullback_map_app (obj : ∀ j, (F.obj j).Modules)
     (e : ∀ {i j : J} (f : i ⟶ j), (Scheme.Modules.pullback (F.map f)).obj (obj j) ⟶ obj i)
     (e_id : ∀ j, e (𝟙 j) =
@@ -746,14 +768,14 @@ variable [∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)] [(F ⋙ Scheme.for
   [Quiver.IsThin J]
 variable (D : ModulesGlueData F) {Y : Scheme.{u}} (g : colimit F ⟶ Y)
 
-/-- The projection from the pushforward along `g : colimit F ⟶ Y` of the glued module to the
-pushforward `(ιⱼ ≫ g)_* Mⱼ`. -/
+/-- The projection from the pushforward along {lean}`g : colimit F ⟶ Y` of the glued module to the
+pushforward $`(\iota_j \gg g)_* M_j`. -/
 noncomputable def pushforwardπ (j : J) :
     (pushforward g).obj D.glued ⟶ (pushforward (colimit.ι F j ≫ g)).obj (D.obj j) :=
   (pushforward g).map (D.π j) ≫ (pushforwardComp (colimit.ι F j) g).hom.app (D.obj j)
 
-/-- The morphism into the pushforward along `g` of the glued module induced by a family of
-morphisms `A ⟶ (ιⱼ ≫ g)_* Mⱼ` compatible with the transition morphisms. -/
+/-- The morphism into the pushforward along {lean}`g` of the glued module induced by a family of
+morphisms $`A \longrightarrow (\iota_j \gg g)_* M_j` compatible with the transition morphisms. -/
 noncomputable def liftPushforward {A : Y.Modules}
     (φ : ∀ j, A ⟶ (pushforward (colimit.ι F j ≫ g)).obj (D.obj j))
     (hφ : ∀ {i j : J} (f : i ⟶ j), φ j ≫ (pushforward (colimit.ι F j ≫ g)).map (D.map f) ≫
@@ -807,8 +829,8 @@ theorem pushforwardπ_map {i j : J} (f : i ⟶ j) :
   -- by the restriction along an equality of opens.
   exact Scheme.Modules.hom_ext _ _ fun V ↦ rfl
 
-/-- The projections from the pushforward of the glued module along `g ≫ h` are the pushforwards
-along `h` of the projections from the pushforward along `g`. -/
+/-- The projections from the pushforward of the glued module along $`g \gg h` are the pushforwards
+along {lean}`h` of the projections from the pushforward along {lean}`g`. -/
 @[reassoc]
 theorem pushforwardComp_inv_app_comp_map_pushforwardπ {Z : Scheme.{u}} (h : Y ⟶ Z) (j : J) :
     (pushforwardComp g h).inv.app D.glued ≫ (pushforward h).map (D.pushforwardπ g j) =
@@ -818,8 +840,8 @@ theorem pushforwardComp_inv_app_comp_map_pushforwardπ {Z : Scheme.{u}} (h : Y �
   Scheme.Modules.hom_ext _ _ fun _ ↦ rfl
 
 /-- If the transition morphisms of a gluing datum are bijective over opens inside the images of
-the transition maps, the projections from the pushforward of the glued module along `g` are
-bijective over every open whose preimage lies in the image of `F j`. -/
+the transition maps, the projections from the pushforward of the glued module along {lean}`g` are
+bijective over every open whose preimage lies in the image of $`F(j)`. -/
 theorem bijective_pushforwardπ_app
     (hD : ∀ {i j : J} (f : i ⟶ j) (V : (F.obj j).Opens), V ≤ (F.map f).opensRange →
       Function.Bijective ((D.map f).app V))

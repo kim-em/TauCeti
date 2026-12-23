@@ -12,57 +12,70 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Stalk
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal crossings divisors
 
-An ideal sheaf `D` on a scheme `X` is a *normal crossings divisor* (`IsNormalCrossings`) if it
-becomes a strict normal crossings divisor (`IsStrictNormalCrossings`) after base change along some
-surjective étale morphism `f : X' ⟶ X`. Unlike strict normal crossings, components of `D` may cross
-themselves: a nodal curve on a smooth surface is normal crossings, even when irreducible.
+An ideal sheaf $`D` on a scheme $`X` is a _normal crossings divisor_
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings)}`IsNormalCrossings`)
+if it becomes a strict normal crossings divisor
+({forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings)}`IsStrictNormalCrossings`)
+after base change along some surjective étale morphism $`f : X' \longrightarrow X`. Unlike strict
+normal crossings, components of $`D` may cross themselves: a nodal curve on a smooth surface is
+normal crossings, even when irreducible.
 
 The global cover is the formulation of de Jong (1996, §2.4) for divisors on Noetherian schemes.
 Stacks Project Tag 0CBN defines normal crossings for effective Cartier divisors on locally
 Noetherian schemes using an étale neighbourhood of each point of the divisor. A global witness
-supplies those neighbourhoods. In Lean, `SNCData` has finitely many components, and
-`isNormalCrossings_of_forall_exists_etale` assembles pointwise witnesses when the support is
-quasi-compact.
+supplies those neighbourhoods. In Lean,
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings)}`SNCData` has
+finitely many components, and
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_of_forall_exists_etale)}`isNormalCrossings_of_forall_exists_etale`
+assembles pointwise witnesses when the support is quasi-compact.
 
-Because strict normal crossings divisors pull back along smooth morphisms, normal crossings
-divisors pull back along smooth morphisms and satisfy étale descent
-(`IsNormalCrossings.comap`, `IsNormalCrossings.of_etale_of_support_subset_range`). Along a normal
-crossings divisor the local rings of `X` are regular. With a finitely generated ideal sheaf, `D`
-is an effective Cartier divisor. At every point `x`, its stalk order `D.stalkOrder x` is at most
-the local Krull dimension `dim 𝒪_{X,x}` (`IsNormalCrossings.stalkOrder_le_ringKrullDim`).
+Because strict normal crossings divisors pull back along smooth morphisms, normal crossings divisors
+pull back along smooth morphisms and satisfy étale descent
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.comap)}`IsNormalCrossings.comap`,
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.of_etale_of_support_subset_range)}`IsNormalCrossings.of_etale_of_support_subset_range`).
+Along a normal crossings divisor the local rings of $`X` are regular. With a finitely generated
+ideal sheaf, $`D` is an effective Cartier divisor. At every point $`x`, its stalk order
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.stalkOrder)}`stalkOrder` of $`D` at $`x` is
+at most the local Krull dimension $`\dim \mathcal{O}_{X,x}`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.stalkOrder_le_ringKrullDim)}`IsNormalCrossings.stalkOrder_le_ringKrullDim`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings`: `D` pulls back to a strict normal
-  crossings divisor along a surjective étale morphism.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings`: $`D` pulls back to a strict
+  normal crossings divisor along a surjective étale morphism.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings.isNormalCrossings`: every
-  strict normal crossings divisor is a normal crossings divisor.
-* `AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_top`: the empty divisor is normal
-  crossings.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.isRegularLocalRing_stalk`: the
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsStrictNormalCrossings.isNormalCrossings`:
+  every strict normal crossings divisor is a normal crossings divisor.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_top`: the empty divisor is
+  normal crossings.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.isRegularLocalRing_stalk`: the
   ambient scheme has regular local rings at every point of a normal crossings divisor.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.isEffectiveCartier`: a normal
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.isEffectiveCartier`: a normal
   crossings divisor with a finitely generated ideal sheaf is effective Cartier.
-* `IsNormalCrossings.comap` and `isNormalCrossings_comap_iff_of_etale_of_support_subset_range`:
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.comap)}`IsNormalCrossings.comap`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_comap_iff_of_etale_of_support_subset_range)}`isNormalCrossings_comap_iff_of_etale_of_support_subset_range`:
   smooth pullback and étale descent.
-* `AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_of_finite_family_of_etale`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_iff_of_finite_family_of_etale`, and
-  `AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_of_forall_exists_etale`: detection by a
-  finite family of étale morphisms whose images cover the support, and étale locality for
-  quasi-compact support.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.stalkOrder_le_ringKrullDim`: the
-  multiplicity at any point is at most the Krull dimension of the local ring.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_of_finite_family_of_etale`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_iff_of_finite_family_of_etale`,
+  and {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isNormalCrossings_of_forall_exists_etale`:
+  detection by a finite family of étale morphisms whose images cover the support, and étale locality
+  for quasi-compact support.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.stalkOrder_le_ringKrullDim`:
+  the multiplicity at any point is at most the Krull dimension of the local ring.
 
 ## References
 
-* A. J. de Jong, *Smoothness, semi-stability and alterations*, Publ. Math. IHÉS 83 (1996),
+* A. J. de Jong, _Smoothness, semi-stability and alterations_, Publ. Math. IHÉS 83 (1996),
   2.4.
 * [Stacks Project, Tag 0CBN](https://stacks.math.columbia.edu/tag/0CBN).
 -/
@@ -77,13 +90,16 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X Y : Scheme.{u}}
 
-/-- An ideal sheaf `D` on `X` is a *normal crossings divisor* if there is a surjective étale
-morphism `f : X' ⟶ X` such that `D.comap f` is a strict normal crossings divisor.
+/-- An ideal sheaf {lean}`D` on {lean}`X` is a _normal crossings divisor_ if there is a surjective
+étale morphism $`f : X' \longrightarrow X` such that
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap)}`comap` of {lean}`D` along $`f` is a
+strict normal crossings divisor.
 
 This extends de Jong's single-cover formulation for divisors on Noetherian schemes to arbitrary
-ideal sheaves. For effective Cartier divisors on locally Noetherian schemes, a global witness
-gives the pointwise witnesses of Stacks Project Tag 0CBN. The Lean criterion
-`isNormalCrossings_of_forall_exists_etale` assembles local witnesses on quasi-compact support. -/
+ideal sheaves. For effective Cartier divisors on locally Noetherian schemes, a global witness gives
+the pointwise witnesses of Stacks Project Tag 0CBN. The Lean criterion
+{forward}`isNormalCrossings_of_forall_exists_etale` assembles local witnesses on quasi-compact
+support. -/
 def IsNormalCrossings (D : X.IdealSheafData) : Prop :=
   ∃ (X' : Scheme.{u}) (f : X' ⟶ X), Etale f ∧ Surjective f ∧ (D.comap f).IsStrictNormalCrossings
 
@@ -93,17 +109,17 @@ theorem isNormalCrossings_iff {D : X.IdealSheafData} :
         Etale f ∧ Surjective f ∧ (D.comap f).IsStrictNormalCrossings :=
   Iff.rfl
 
-/-- **Every strict normal crossings divisor is normal crossings.** -/
+/-- *Every strict normal crossings divisor is normal crossings.* -/
 theorem IsStrictNormalCrossings.isNormalCrossings {D : X.IdealSheafData}
     (hD : D.IsStrictNormalCrossings) : D.IsNormalCrossings :=
   ⟨X, 𝟙 X, inferInstance, inferInstance, by simpa only [comap_id] using hD⟩
 
-/-- **The empty divisor is normal crossings.** -/
+/-- *The empty divisor is normal crossings.* -/
 @[simp]
 theorem isNormalCrossings_top : (⊤ : X.IdealSheafData).IsNormalCrossings :=
   isStrictNormalCrossings_top.isNormalCrossings
 
-/-- **The ambient scheme is regular along a normal crossings divisor.** -/
+/-- *The ambient scheme is regular along a normal crossings divisor.* -/
 theorem IsNormalCrossings.isRegularLocalRing_stalk {D : X.IdealSheafData}
     (hD : D.IsNormalCrossings) {x : X} (hx : x ∈ D.support) :
     IsRegularLocalRing (X.presheaf.stalk x) := by
@@ -122,7 +138,7 @@ theorem IsNormalCrossings.isEffectiveCartier {D : X.IdealSheafData}
   obtain ⟨X', f, _, _, hSNC⟩ := hD
   exact .of_comap f hSNC.isEffectiveCartier
 
-/-- **Normal crossings divisors pull back along smooth morphisms.** -/
+/-- *Normal crossings divisors pull back along smooth morphisms.* -/
 theorem IsNormalCrossings.comap {D : Y.IdealSheafData} (hD : D.IsNormalCrossings)
     (f : X ⟶ Y) [Smooth f] : (D.comap f).IsNormalCrossings := by
   obtain ⟨Y', g, _, _, hSNC⟩ := hD
@@ -226,8 +242,8 @@ end Cover
 
 section OrderBound
 
-/-- **Multiplicity bound for normal crossings divisors.** At any point `x`, the stalk order of a
-normal crossings divisor is at most the Krull dimension of `𝒪_{X,x}`. -/
+/-- *Multiplicity bound for normal crossings divisors.* At any point {lean}`x`, the stalk order of a
+normal crossings divisor is at most the Krull dimension of $`\mathcal{O}_{X,x}`. -/
 theorem IsNormalCrossings.stalkOrder_le_ringKrullDim {D : X.IdealSheafData}
     (hD : D.IsNormalCrossings) (x : X) :
     (D.stalkOrder x : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x) := by

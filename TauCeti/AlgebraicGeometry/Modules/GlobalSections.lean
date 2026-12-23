@@ -7,48 +7,61 @@ module
 
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global-functions actions on sheaves of modules
 
-This file constructs the canonical action of the ring of global functions on a sheaf of modules
-on a scheme, shows that multiplication by a global unit is an isomorphism, and records how the
-action is carried along a morphism of schemes `f : X ⟶ Y`: pushing forward multiplication by
-`f^♯ r` is multiplication by `r`, and pulling back multiplication by `r` is multiplication by
-`f^♯ r` (`Scheme.Modules.pushforward_map_globalSectionsSmul` and
-`Scheme.Modules.pullback_map_globalSectionsSmul`). It also records the restriction of this
-action to the base ring for a scheme over a commutative ring, and the morphism
-`Scheme.baseRingToStructurePresheaf` from the constant presheaf of the base ring to the structure
-presheaf, which on the whole scheme is the base-ring map to global functions
-(`AlgebraicGeometry.Scheme.baseRingToStructurePresheaf_app_top`). When that map is bijective, every
-morphism to an affine scheme factors through the structure morphism
-(`AlgebraicGeometry.Scheme.exists_over_comp_specMap_eq`). The sections of the structure
+This file constructs the canonical action of the ring of global functions on a sheaf of modules on a
+scheme, shows that multiplication by a global unit is an isomorphism, and records how the action is
+carried along a morphism of schemes $`f : X \longrightarrow Y`: pushing forward multiplication by
+$`f^\sharp r` is multiplication by $`r`, and pulling back multiplication by $`r` is multiplication
+by $`f^\sharp r`
+({forward (full := AlgebraicGeometry.Scheme.Modules.pushforward_map_globalSectionsSmul)}`Scheme.Modules.pushforward_map_globalSectionsSmul`
+and
+{forward (full := AlgebraicGeometry.Scheme.Modules.pullback_map_globalSectionsSmul)}`Scheme.Modules.pullback_map_globalSectionsSmul`).
+It also records the restriction of this action to the base ring for a scheme over a commutative
+ring, and the morphism
+{forward (full := AlgebraicGeometry.Scheme.baseRingToStructurePresheaf)}`Scheme.baseRingToStructurePresheaf`
+from the constant presheaf of the base ring to the structure presheaf, which on the whole scheme is
+the base-ring map to global functions
+({forward}`AlgebraicGeometry.Scheme.baseRingToStructurePresheaf_app_top`). When that map is
+bijective, every morphism to an affine scheme factors through the structure morphism
+({forward}`AlgebraicGeometry.Scheme.exists_over_comp_specMap_eq`). The sections of the structure
 sheaf over the whole scheme are identified base-linearly with global functions by
-`Scheme.Modules.structureSheafSectionsBaseLinearEquiv`. Pullback of local functions by a morphism
-over the base preserves these images
-(`AlgebraicGeometry.Scheme.Modules.app_baseRingToStructurePresheaf`), and so does pullback of
-global functions (`AlgebraicGeometry.Scheme.Hom.appTop_baseRingToGlobalSections`).
-The structure morphism factors through the spectrum of the global functions
-(`AlgebraicGeometry.Scheme.toSpecΓ_SpecMap_baseRingToGlobalSections`).
+{forward (full := AlgebraicGeometry.Scheme.Modules.structureSheafSectionsBaseLinearEquiv)}`Scheme.Modules.structureSheafSectionsBaseLinearEquiv`.
+Pullback of local functions by a morphism over the base preserves these images
+({forward}`AlgebraicGeometry.Scheme.Modules.app_baseRingToStructurePresheaf`), and so does pullback
+of global functions ({forward}`AlgebraicGeometry.Scheme.Hom.appTop_baseRingToGlobalSections`). The
+structure morphism factors through the spectrum of the global functions
+({forward}`AlgebraicGeometry.Scheme.toSpecΓ_SpecMap_baseRingToGlobalSections`).
 
-In a commuting square over `Spec S ⟶ Spec R`,
-`Scheme.Modules.isScalarTower_baseRingToStructurePresheaf_app` gives the compatible base-ring
-actions on coordinate rings; over a fixed base `Spec R`,
-`Scheme.Modules.isScalarTower_baseRingToStructurePresheaf_appLE` gives the scalar tower
-`R → Γ(Y, V) → Γ(X, U)` for opens `U ≤ f⁻¹ V`. For a cartesian square and an affine open,
-`Scheme.isPushout_baseRingToStructurePresheaf_of_isAffineOpen` and
-`Scheme.algebraIsPushout_baseRingToStructurePresheaf_of_isAffineOpen` identify those rings as the
-pushout over the original base rings.
+In a commuting square over $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.isScalarTower_baseRingToStructurePresheaf_app)}`Scheme.Modules.isScalarTower_baseRingToStructurePresheaf_app`
+gives the compatible base-ring actions on coordinate rings; over a fixed base
+$`\operatorname{Spec} R`,
+{forward (full := AlgebraicGeometry.Scheme.Modules.isScalarTower_baseRingToStructurePresheaf_appLE)}`Scheme.Modules.isScalarTower_baseRingToStructurePresheaf_appLE`
+gives the scalar tower $`R \to \Gamma(Y, V) \to \Gamma(X, U)` for opens $`U \le f^{-1} V`. For a
+cartesian square and an affine open,
+{forward (full := AlgebraicGeometry.Scheme.isPushout_baseRingToStructurePresheaf_of_isAffineOpen)}`Scheme.isPushout_baseRingToStructurePresheaf_of_isAffineOpen`
+and
+{forward (full := AlgebraicGeometry.Scheme.algebraIsPushout_baseRingToStructurePresheaf_of_isAffineOpen)}`Scheme.algebraIsPushout_baseRingToStructurePresheaf_of_isAffineOpen`
+identify those rings as the pushout over the original base rings.
 
-For a scheme `X` over `Spec k`, `Scheme.algebraOfOver` makes the sections of the structure
-sheaf over each open a `k`-algebra through `Scheme.baseRingToStructurePresheaf`, compatibly with
-restriction (`Scheme.presheaf_map_algebraMap`). This `k`-algebra structure is
-a definition rather than a global instance: for an affine scheme over `Spec k`, or for `Spec k`
-over itself, Mathlib already provides other `k`-algebra structures on (global) sections, which
-are only propositionally equal to it.
+For a scheme $`X` over $`\operatorname{Spec} k`,
+{forward (full := AlgebraicGeometry.Scheme.algebraOfOver)}`Scheme.algebraOfOver` makes the sections
+of the structure sheaf over each open a $`k`-algebra through
+{forward (full := AlgebraicGeometry.Scheme.baseRingToStructurePresheaf)}`Scheme.baseRingToStructurePresheaf`,
+compatibly with restriction
+({forward (full := AlgebraicGeometry.Scheme.presheaf_map_algebraMap)}`Scheme.presheaf_map_algebraMap`).
+This $`k`-algebra structure is a definition rather than a global instance: for an affine scheme over
+$`\operatorname{Spec} k`, or for $`\operatorname{Spec} k` over itself, Mathlib already provides
+other $`k`-algebra structures on (global) sections, which are only propositionally equal to it.
 
 These constructions are independent of sheaf cohomology. They supply the scalar actions used by
-`TauCeti.AlgebraicGeometry.Cohomology.Module.Basic`.
+{module -checked}`TauCeti.AlgebraicGeometry.Cohomology.Module.Basic`.
 -/
 
 public section
@@ -101,7 +114,8 @@ lemma globalSectionsSmul_app
     (globalSectionsSmul M r).app U = (M.smul (X.presheaf.map U.leTop.op r)).asHom := by
   rfl
 
-/-- On global sections, multiplication by a global function `r` is the scalar action of `r`. -/
+/-- On global sections, multiplication by a global function {lean}`r` is the scalar action of
+{lean}`r`. -/
 lemma globalSectionsSmul_app_top_apply (M : X.Modules) (r : Γ(X, ⊤)) (s : Γ(M, ⊤)) :
     (M.globalSectionsSmul r).app ⊤ s = r • s := by
   rw [globalSectionsSmul_app]
@@ -215,8 +229,8 @@ section Functoriality
 
 variable {Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- Pushing forward multiplication by the pullback `f^♯ r` of a global function `r` on `Y` gives
-multiplication by `r` on the pushforward. -/
+/-- Pushing forward multiplication by the pullback $`f^\sharp r` of a global function {lean}`r` on
+{lean}`Y` gives multiplication by {lean}`r` on the pushforward. -/
 @[simp]
 lemma pushforward_map_globalSectionsSmul
     (N : X.Modules) (r : Γ(Y, ⊤)) :
@@ -233,8 +247,8 @@ lemma pushforward_map_globalSectionsSmul
   exact (ConcreteCategory.comp_apply _ _ r).symm.trans
     (congrArg (· r) (f.naturality U.leTop.op)).symm
 
-/-- Pulling back multiplication by a global function `r` on `Y` gives multiplication by the
-pullback `f^♯ r` of `r` on the pullback. -/
+/-- Pulling back multiplication by a global function {lean}`r` on {lean}`Y` gives multiplication by
+the pullback $`f^\sharp r` of {lean}`r` on the pullback. -/
 @[simp]
 lemma pullback_map_globalSectionsSmul
     (M : Y.Modules) (r : Γ(Y, ⊤)) :
@@ -262,8 +276,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 def baseRingToGlobalSections : R →+* Γ(X, ⊤) :=
   ((Scheme.ΓSpecIso (.of R)).inv ≫ (X ↘ Spec (.of R)).appTop).hom
 
-/-- The base ring acts through the pullback along the structure morphism: `r` is sent to the
-global function obtained by pulling back the function on `Spec R` corresponding to `r`. -/
+/-- The base ring acts through the pullback along the structure morphism: {lean}`r` is sent to the
+global function obtained by pulling back the function on $`\operatorname{Spec} R` corresponding to
+{lean}`r`. -/
 @[simp]
 lemma baseRingToGlobalSections_apply (r : R) :
     baseRingToGlobalSections R X r =
@@ -284,7 +299,8 @@ theorem _root_.AlgebraicGeometry.Scheme.toSpecΓ_SpecMap_baseRingToGlobalSection
     ← SpecMap_ΓSpecIso_hom, Category.assoc, ← Spec.map_comp, Iso.inv_hom_id,
     Spec.map_id, Category.comp_id]
 
-/-- Through `f ≫ Y.toSpecΓ`, a global function `r` on `Y` acts on `X` as `f^* r`. -/
+/-- Through {lean}`f ≫ Y.toSpecΓ`, a global function {lean}`r` on {lean}`Y` acts on {lean}`X` as
+$`f^* r`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.baseRingToGlobalSections_eq_appTop
     {X Y : Scheme.{u}} (f : X ⟶ Y) (r : Γ(Y, ⊤)) :
     letI : X.Over (Spec (.of Γ(Y, ⊤))) := ⟨f ≫ Y.toSpecΓ⟩
@@ -299,9 +315,9 @@ end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The morphism from the constant presheaf of rings `R` to the structure presheaf of a scheme
-over `R`: on an open `U` it is the base ring map to global functions followed by restriction
-to `U`. -/
+/-- The morphism from the constant presheaf of rings {lean}`R` to the structure presheaf of a scheme
+over {lean}`R`: on an open $`U` it is the base ring map to global functions followed by restriction
+to $`U`. -/
 def baseRingToStructurePresheaf :
     (Functor.const X.Opensᵒᵖ).obj (CommRingCat.of R) ⟶ X.presheaf where
   app U := CommRingCat.ofHom (Modules.baseRingToGlobalSections R X) ≫
@@ -311,8 +327,8 @@ def baseRingToStructurePresheaf :
       ← Functor.map_comp]
     rfl
 
-/-- On an open `U`, the base ring maps to sections over `U` through global functions followed by
-restriction to `U`. -/
+/-- On an open {lean}`U`, the base ring maps to sections over {lean}`U` through global functions
+followed by restriction to {lean}`U`. -/
 @[simp]
 lemma baseRingToStructurePresheaf_app (U : X.Opensᵒᵖ) :
     (X.baseRingToStructurePresheaf R).app U =
@@ -320,8 +336,9 @@ lemma baseRingToStructurePresheaf_app (U : X.Opensᵒᵖ) :
         X.presheaf.map U.unop.leTop.op :=
   (rfl)
 
-/-- On an open `U`, the base-ring map `R → Γ(X, U)` is the composite of `R ≅ Γ(Spec R, ⊤)` with
-the map on functions induced by the structure morphism. -/
+/-- On an open {lean}`U`, the base-ring map $`R \to \Gamma(X, U)` is the composite of
+$`R \cong \Gamma(\operatorname{Spec} R, \top)` with the map on functions induced by the structure
+morphism. -/
 lemma baseRingToStructurePresheaf_app_eq_appLE (U : X.Opens) :
     (X.baseRingToStructurePresheaf R).app (op U) =
       (Scheme.ΓSpecIso (.of R)).inv ≫ (X ↘ Spec (.of R)).appLE ⊤ U le_top := by
@@ -347,7 +364,7 @@ theorem baseRingToStructurePresheaf_ι_appLE (V : X.Opens) (A : V.toScheme.Opens
       (Category.assoc _ _ _).symm.trans
         (congrArg (· ≫ _) (X.baseRingToStructurePresheaf_app_eq_appLE R (V.ι ''ᵁ A)).symm)
 
-/-- On the whole scheme, the base-ring map to sections is `baseRingToGlobalSections`. -/
+/-- On the whole scheme, the base-ring map to sections is {name}`baseRingToGlobalSections`. -/
 lemma baseRingToStructurePresheaf_app_top :
     (X.baseRingToStructurePresheaf R).app (op ⊤) =
       CommRingCat.ofHom (Modules.baseRingToGlobalSections R X) := by
@@ -356,10 +373,11 @@ lemma baseRingToStructurePresheaf_app_top :
   exact Category.comp_id _
 
 variable {R X} in
-/-- **Morphisms to an affine scheme from a scheme whose global functions are constants.** If the
-global functions on a scheme `X` over `R` are exactly the constants, that is, the map
-`R → Γ(X, 𝒪_X)` is bijective, then every morphism `f : X ⟶ Spec S` is the structure morphism
-`X ⟶ Spec R` followed by `Spec` of a ring map `S → R`. -/
+/-- *Morphisms to an affine scheme from a scheme whose global functions are constants.* If the
+global functions on a scheme {lean}`X` over {lean}`R` are exactly the constants, that is, the map
+$`R \to \Gamma(X, \mathcal{O}_X)` is bijective, then every morphism
+$`f : X \longrightarrow \operatorname{Spec} S` is the structure morphism
+$`X \longrightarrow \operatorname{Spec} R` followed by {name}`Spec` of a ring map $`S \to R`. -/
 theorem exists_over_comp_specMap_eq {S : Type u} [CommRing S]
     (hX : Function.Bijective (Modules.baseRingToGlobalSections R X)) (f : X ⟶ Spec (.of S)) :
     ∃ φ : S →+* R, (X ↘ Spec (.of R)) ≫ Spec.map (CommRingCat.ofHom φ) = f := by
@@ -401,8 +419,8 @@ end AlgebraicGeometry.Scheme
 namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X} in
-/-- Pullback of local functions along a morphism over `Spec R` preserves the image of the
-base ring. -/
+/-- Pullback of local functions along a morphism over $`\operatorname{Spec} R` preserves the image
+of the base ring. -/
 lemma app_baseRingToStructurePresheaf {Y : Scheme.{u}} [Y.Over (Spec (.of R))]
     (f : X ⟶ Y) [f.IsOver (Spec (.of R))] (U : Y.Opens) (r : R) :
     f.app U ((Y.baseRingToStructurePresheaf R).app (op U) r) =
@@ -420,17 +438,17 @@ lemma app_baseRingToStructurePresheaf {Y : Scheme.{u}} [Y.Over (Spec (.of R))]
   rfl
 
 variable {R X} in
-/-- A morphism `f : X ⟶ Y` over `Spec R` carries the image of the base ring in the global
-functions of `Y` to that in the global functions of `X`. -/
+/-- A morphism $`f : X \longrightarrow Y` over $`\operatorname{Spec} R` carries the image of the
+base ring in the global functions of {lean}`Y` to that in the global functions of {lean}`X`. -/
 lemma _root_.AlgebraicGeometry.Scheme.Hom.appTop_baseRingToGlobalSections {Y : Scheme.{u}}
     [Y.Over (Spec (.of R))] (f : X ⟶ Y) [f.IsOver (Spec (.of R))] (r : R) :
     f.appTop (baseRingToGlobalSections R Y r) = baseRingToGlobalSections R X r := by
   rw [baseRingToGlobalSections_apply, baseRingToGlobalSections_apply,
     ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, HomIsOver.comp_over]
 
-/-- Global sections of a sheaf of modules on a scheme over a commutative ring form a module over
-the base ring. The priority is below the default so that the canonical action of
-`Γ(X, ⊤)` is still the one found when the base ring is the ring of global functions itself. -/
+/-- Global sections of a sheaf of modules on a scheme over a commutative ring form a module over the
+base ring. The priority is below the default so that the canonical action of $`\Gamma(X, \top)` is
+still the one found when the base ring is the ring of global functions itself. -/
 instance (priority := 900) globalSectionsBaseModule
     (M : X.Modules) : Module R Γ(M, ⊤) :=
   Module.compHom Γ(M, ⊤) (baseRingToGlobalSections R X)
@@ -537,9 +555,10 @@ section BaseScalars
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {X Y : Scheme.{u}} [X.Over (Spec (.of R))] [Y.Over (Spec (.of S))]
   (g : Y ⟶ X) (U : X.Opens)
-/-- In a commuting square over `Spec S ⟶ Spec R`, the action of `R` on sections over
-`g ⁻¹ᵁ U` through `g.app U` is compatible with the action of `S` from the structure morphism.
-This supplies the scalar tower for comparing base-ring actions on these coordinate rings. -/
+/-- In a commuting square over $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, the
+action of {lean}`R` on sections over {lean}`g ⁻¹ᵁ U` through {lean}`g.app U` is compatible with the
+action of {lean}`S` from the structure morphism. This supplies the scalar tower for comparing
+base-ring actions on these coordinate rings. -/
 lemma isScalarTower_baseRingToStructurePresheaf_app
     (C : CommSq g (Y ↘ Spec (.of S)) (X ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S)))) :
@@ -564,8 +583,9 @@ lemma isScalarTower_baseRingToStructurePresheaf_app
     (Y.baseRingToStructurePresheaf_app_algebraMap
       (R := R) (S := S) rfl (g ⁻¹ᵁ U) r).symm
 
-/-- For a morphism `f : X ⟶ Y` over `Spec R` and opens `V` of `Y` and `U ≤ f⁻¹ V` of `X`,
-`f.appLE V U hUV` makes `R → Γ(Y, V) → Γ(X, U)` a scalar tower. -/
+/-- For a morphism $`f : X \longrightarrow Y` over $`\operatorname{Spec} R` and opens {lean}`V` of
+{lean}`Y` and $`U \le f^{-1} V` of {lean}`X`, {lean}`f.appLE V U hUV` makes
+$`R \to \Gamma(Y, V) \to \Gamma(X, U)` a scalar tower. -/
 lemma isScalarTower_baseRingToStructurePresheaf_appLE (R : Type u) [CommRing R]
     {X Y : Scheme.{u}} [X.Over (Spec (.of R))] [Y.Over (Spec (.of R))]
     (f : X ⟶ Y) [f.IsOver (Spec (.of R))]
@@ -593,8 +613,8 @@ section SectionsAlgebra
 
 variable (X : Scheme.{u}) (k : Type u) [CommRing k] [X.Over (Spec (.of k))]
 
-/-- The `k`-algebra structure on the sections of a scheme `X` over `Spec k`, through the base
-ring map `X.baseRingToStructurePresheaf k`. -/
+/-- The {lean}`k`-algebra structure on the sections of a scheme {lean}`X` over
+$`\operatorname{Spec} k`, through the base ring map {lean}`X.baseRingToStructurePresheaf k`. -/
 @[expose, instance_reducible]
 def algebraOfOver (U : X.Opens) : Algebra k Γ(X, U) :=
   ((X.baseRingToStructurePresheaf k).app (op U)).hom.toAlgebra
@@ -607,7 +627,7 @@ theorem algebraMap_eq_baseRingToStructurePresheaf_app (U : X.Opens) :
     algebraMap k Γ(X, U) = ((X.baseRingToStructurePresheaf k).app (op U)).hom :=
   (rfl)
 
-/-- Restriction of sections is `k`-linear. -/
+/-- Restriction of sections is {lean}`k`-linear. -/
 @[simp]
 theorem presheaf_map_algebraMap {U V : X.Opens} (i : V ⟶ U) (c : k) :
     X.presheaf.map i.op (algebraMap k Γ(X, U) c) = algebraMap k Γ(X, V) c :=
@@ -619,8 +639,10 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {X Y : Scheme.{u}} [X.Over (Spec (.of R))] [Y.Over (Spec (.of S))]
   {g : Y ⟶ X}
 
-/-- In a cartesian square over affine bases, the coordinate rings of an affine open `U` and its
-inverse image `g⁻¹ U` form an algebra pushout `Algebra.IsPushout R S Γ(X, U) Γ(Y, g ⁻¹ᵁ U)`. -/
+/-- In a cartesian square over affine bases, the coordinate rings of an affine open {lean}`U` and
+its inverse image $`g^{-1} U` form an algebra pushout ({name}`Algebra.IsPushout` for $`R`, $`S`,
+$`\Gamma(X, U)` and $`\Gamma(Y, g^{-1} U)`).
+-/
 theorem algebraIsPushout_baseRingToStructurePresheaf_of_isAffineOpen
     (H : IsPullback g (Y ↘ Spec (.of S)) (X ↘ Spec (.of R))
       (Spec.map (CommRingCat.ofHom (algebraMap R S))))

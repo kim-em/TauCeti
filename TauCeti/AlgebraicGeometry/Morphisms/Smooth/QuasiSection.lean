@@ -14,42 +14,47 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.EtaleCoordinates
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.SeparablePoint
 import TauCeti.AlgebraicGeometry.ResidueField
 import TauCeti.RingTheory.Etale.FieldPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale quasi-sections of smooth morphisms
 
-A smooth surjective morphism `f : X ⟶ S` has sections étale locally on `S`: there is an étale
-surjective morphism `g : S' ⟶ S` together with a morphism `σ : S' ⟶ X` with `σ ≫ f = g`. Such a
-`σ` is a section of the base change of `f` along `g`. This is what makes a smooth surjection a
-covering for the étale topology, and is used to identify the quotient of a smooth equivalence
-relation as an étale sheaf with its fppf sheafification.
+A smooth surjective morphism $`f : X \longrightarrow S` has sections étale locally on $`S`: there is
+an étale surjective morphism $`g : S' \longrightarrow S` together with a morphism
+$`\sigma : S' \longrightarrow X` with $`\sigma \gg f = g`. Such a $`\sigma` is a section of the base
+change of $`f` along $`g`. This is what makes a smooth surjection a covering for the étale topology,
+and is used to identify the quotient of a smooth equivalence relation as an étale sheaf with its
+fppf sheafification.
 
-The local statement passes through points with finite separable residue fields. Let `P` be a
-point of `X` with values in a finite separable extension `K` of the residue field `κ(s)` of a
-point `s` of `S`. Choose étale coordinates `e : V ⟶ 𝔸ⁿ_S` of `f` around `P`
-(`AlgebraicGeometry.Smooth.exists_etale_affineSpace`), and an affine open `U = Spec A` around `s`.
-The image of `A` generates `κ(s)` as a field
-(`AlgebraicGeometry.IsAffineOpen.closure_range_evaluation`), so `K` with the coordinates of the
-point `P ≫ e` receives a map from an étale `A`-algebra `B`
-(`RingHom.exists_etale_forall_mem_range`). The coordinates lifted to `B` define a section
-`τ : Spec B ⟶ 𝔸ⁿ_S`, and the pullback of `e` along `τ` is an étale `S`-scheme mapping to `X`
-through which `P` factors.
+The local statement passes through points with finite separable residue fields. Let $`P` be a point
+of $`X` with values in a finite separable extension $`K` of the residue field $`\kappa(s)` of a
+point $`s` of $`S`. Choose étale coordinates $`e : V \longrightarrow \mathbb{A}^n_S` of $`f` around
+$`P` ({name}`AlgebraicGeometry.Smooth.exists_etale_affineSpace`), and an affine open
+$`U = \operatorname{Spec} A` around $`s`. The image of $`A` generates $`\kappa(s)` as a field
+({name}`AlgebraicGeometry.IsAffineOpen.closure_range_evaluation`), so $`K` with the coordinates of
+the point $`P \gg e` receives a map from an étale $`A`-algebra $`B`
+({name}`RingHom.exists_etale_forall_mem_range`). The coordinates lifted to $`B` define a section
+$`\tau : \operatorname{Spec} B \longrightarrow \mathbb{A}^n_S`, and the pullback of $`e` along
+$`\tau` is an étale $`S`-scheme mapping to $`X` through which $`P` factors.
 
 Globally, every fibre of a smooth surjective morphism is a nonempty smooth scheme over a field, so
 it has a point with values in a finite separable extension of the base field
-(`AlgebraicGeometry.Scheme.Hom.exists_finite_isSeparable_comp_eq`). The local construction at
-these points covers `S`, and the disjoint union of the resulting étale `S`-schemes is the
+({name}`AlgebraicGeometry.Scheme.Hom.exists_finite_isSeparable_comp_eq`). The local construction at
+these points covers $`S`, and the disjoint union of the resulting étale $`S`-schemes is the
 required étale surjection.
 
 ## Main results
 
-* `AlgebraicGeometry.Smooth.exists_etale_comp_eq_of_isSeparable`: a point of a smooth `S`-scheme
-  with values in a finite separable extension of a residue field of `S` lies on a section over an
-  étale `S`-scheme.
-* `AlgebraicGeometry.Smooth.exists_etale_isIso_residueFieldMap`: a point with finite separable
-  residue field extension lies on an étale-local section, at a point with the same residue field.
-* `AlgebraicGeometry.Smooth.exists_etale_surjective_comp_eq`,
-  `AlgebraicGeometry.Smooth.exists_etale_surjective_pullback_section`: a smooth surjective
+* {forward}`AlgebraicGeometry.Smooth.exists_etale_comp_eq_of_isSeparable`: a point of a smooth
+  $`S`-scheme with values in a finite separable extension of a residue field of $`S` lies on a
+  section over an étale $`S`-scheme.
+* {forward}`AlgebraicGeometry.Smooth.exists_etale_isIso_residueFieldMap`: a point with finite
+  separable residue field extension lies on an étale-local section, at a point with the same residue
+  field.
+* {forward}`AlgebraicGeometry.Smooth.exists_etale_surjective_comp_eq`,
+  {forward}`AlgebraicGeometry.Smooth.exists_etale_surjective_pullback_section`: a smooth surjective
   morphism has a section after base change along an étale surjective morphism.
 
 ## References
@@ -57,7 +62,7 @@ required étale surjection.
 * The Stacks Project, More on Morphisms, Lemmas 37.38.5 and 37.38.6,
   [Tag 057G](https://stacks.math.columbia.edu/tag/057G) and
   [Tag 055U](https://stacks.math.columbia.edu/tag/055U).
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Corollaire 17.16.3.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Corollaire 17.16.3.
 -/
 
 public section
@@ -70,14 +75,17 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- **Points with separable residue fields lie on étale-local sections.** Let `f : X ⟶ S` be
-smooth, let `s` be a point of `S`, and let `P : Spec K ⟶ X` be a point of `X` over `s` with values
-in a finite separable extension `K` of the residue field `κ(s)`. Then there are an étale morphism
-`g : W ⟶ S` and a morphism `σ : W ⟶ X` over `S`, that is, a section of the base change of `f`
-along `g`, such that `P` factors through `σ`.
+/-- *Points with separable residue fields lie on étale-local sections.* Let
+$`f : X \longrightarrow S` be smooth, let {lean}`s` be a point of {lean}`S`, and let
+$`P : \operatorname{Spec} K \longrightarrow X` be a point of {lean}`X` over {lean}`s` with values in
+a finite separable extension {lean}`K` of the residue field $`\kappa(s)`. Then there are an étale
+morphism $`g : W \longrightarrow S` and a morphism $`\sigma : W \longrightarrow X` over {lean}`S`,
+that is, a section of the base change of {lean}`f` along $`g`, such that {lean}`P` factors through
+$`\sigma`.
 
-Taking for `P` the canonical point `Spec κ(x) ⟶ X` of a point `x` with `κ(x)` finite separable over
-`κ(f x)` gives `AlgebraicGeometry.Smooth.exists_etale_isIso_residueFieldMap`. -/
+Taking for {lean}`P` the canonical point $`\operatorname{Spec} \kappa(x) \longrightarrow X` of a
+point $`x` with $`\kappa(x)` finite separable over $`\kappa(f x)` gives
+{forward}`AlgebraicGeometry.Smooth.exists_etale_isIso_residueFieldMap`. -/
 theorem Smooth.exists_etale_comp_eq_of_isSeparable (f : X ⟶ S) [Smooth f] (s : S)
     {K : Type u} [Field K] [Algebra (S.residueField s) K] [FiniteDimensional (S.residueField s) K]
     [Algebra.IsSeparable (S.residueField s) K] (P : Spec (.of K) ⟶ X)
@@ -129,13 +137,14 @@ theorem Smooth.exists_etale_comp_eq_of_isSeparable (f : X ⟶ S) [Smooth f] (s :
   · rw [Category.assoc, ← hef, pullback.condition_assoc, AffineSpace.homOfVector_over]
   · rw [pullback.lift_fst_assoc, hP']
 
-/-- **Étale-local sections through points with separable residue fields.** Let `f : X ⟶ S` be
-smooth, and let `x` be a point of `X` whose residue field `κ(x)` is finite and separable over
-`κ(f x)`, for instance a closed point of its fibre with separable residue field. Then there are an
-étale morphism `g : W ⟶ S`, a morphism `σ : W ⟶ X` over `S`, that is, a section of the base change
-of `f` along `g`, and a point `w` of `W` with `σ w = x` such that `σ` induces an isomorphism
-`κ(x) ≅ κ(w)` of residue fields. In particular `g w = f x`, and `κ(w) ≅ κ(x)` over `κ(f x)`.
-This is Stacks Tag 057G. -/
+/-- *Étale-local sections through points with separable residue fields.* Let
+$`f : X \longrightarrow S` be smooth, and let {lean}`x` be a point of {lean}`X` whose residue field
+$`\kappa(x)` is finite and separable over $`\kappa(f x)`, for instance a closed point of its fibre
+with separable residue field. Then there are an étale morphism $`g : W \longrightarrow S`, a
+morphism $`\sigma : W \longrightarrow X` over {lean}`S`, that is, a section of the base change of
+{lean}`f` along $`g`, and a point $`w` of $`W` with $`\sigma w = x` such that $`\sigma` induces an
+isomorphism $`\kappa(x) \cong \kappa(w)` of residue fields. In particular $`g(w) = f(x)`, and
+$`\kappa(w) \cong \kappa(x)` over $`\kappa(f x)`. This is Stacks Tag 057G. -/
 theorem Smooth.exists_etale_isIso_residueFieldMap (f : X ⟶ S) [Smooth f] (x : X)
     (hfin : (f.residueFieldMap x).hom.Finite)
     (hsep : letI := (f.residueFieldMap x).hom.toAlgebra
@@ -155,11 +164,12 @@ theorem Smooth.exists_etale_isIso_residueFieldMap (f : X ⟶ S) [Smooth f] (x : 
   exact ⟨W, g, σ, w, hg, hσ, hw,
     σ.isIso_residueFieldMap_of_comp_eq_fromSpecResidueField Q hQ⟩
 
-/-- **Étale quasi-sections of smooth surjections.** A smooth surjective morphism `f : X ⟶ S` has a
-section étale locally on `S`: there are an étale surjective morphism `g : S' ⟶ S` and a morphism
-`σ : S' ⟶ X` with `σ ≫ f = g`, that is, a section of the base change of `f` along `g`
-(see `AlgebraicGeometry.Smooth.exists_etale_surjective_pullback_section`). This is Stacks Tag 055U
-and EGA IV, Corollaire 17.16.3 (ii). -/
+/-- *Étale quasi-sections of smooth surjections.* A smooth surjective morphism
+$`f : X \longrightarrow S` has a section étale locally on {lean}`S`: there are an étale surjective
+morphism $`g : S' \longrightarrow S` and a morphism $`\sigma : S' \longrightarrow X` with
+$`\sigma \gg f = g`, that is, a section of the base change of {lean}`f` along $`g` (see
+{forward}`AlgebraicGeometry.Smooth.exists_etale_surjective_pullback_section`). This is Stacks Tag
+055U and EGA IV, Corollaire 17.16.3 (ii). -/
 theorem Smooth.exists_etale_surjective_comp_eq (f : X ⟶ S) [Smooth f] [Surjective f] :
     ∃ (S' : Scheme.{u}) (g : S' ⟶ S) (σ : S' ⟶ X), Etale g ∧ Surjective g ∧ σ ≫ f = g := by
   have H (s : S) : ∃ (W : Scheme.{u}) (g : W ⟶ S) (σ : W ⟶ X),
@@ -187,9 +197,9 @@ theorem Smooth.exists_etale_surjective_comp_eq (f : X ⟶ S) [Smooth f] [Surject
   obtain ⟨w, hw⟩ := hs s
   exact ⟨Sigma.ι W s w, by rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc, hw]⟩
 
-/-- **Smooth surjections have sections étale locally.** For a smooth surjective morphism
-`f : X ⟶ S` there is an étale surjective morphism `g : S' ⟶ S` such that the base change
-`X ×_S S' ⟶ S'` of `f` along `g` has a section. -/
+/-- *Smooth surjections have sections étale locally.* For a smooth surjective morphism
+$`f : X \longrightarrow S` there is an étale surjective morphism $`g : S' \longrightarrow S` such
+that the base change $`X \times_S S' \longrightarrow S'` of {lean}`f` along $`g` has a section. -/
 theorem Smooth.exists_etale_surjective_pullback_section (f : X ⟶ S) [Smooth f] [Surjective f] :
     ∃ (S' : Scheme.{u}) (g : S' ⟶ S) (σ : S' ⟶ pullback f g),
       Etale g ∧ Surjective g ∧ σ ≫ pullback.snd f g = 𝟙 S' := by

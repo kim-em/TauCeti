@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Section
 import Mathlib.AlgebraicGeometry.Pullbacks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open immersions: ranges, stalks, and sections
@@ -15,37 +18,37 @@ import Mathlib.AlgebraicGeometry.Pullbacks
 In a cartesian square of schemes, the preimage of an open immersion's range is the
 range of the base-changed immersion.
 
-An open immersion `j : U ⟶ X` identifies the stalk of `U` at `u` with the stalk of `X` at `j u`,
-so the former is factorial whenever the latter is
-(`AlgebraicGeometry.Scheme.Hom.uniqueFactorizationMonoid_stalk_of_isOpenImmersion`).
+An open immersion $`j : U \longrightarrow X` identifies the stalk of $`U` at $`u` with the stalk of
+$`X` at $`j(u)`, so the former is factorial whenever the latter is
+({forward}`AlgebraicGeometry.Scheme.Hom.uniqueFactorizationMonoid_stalk_of_isOpenImmersion`).
 
-For an open immersion `j : U ⟶ X`, a function on an open `W` of `X` pulls back to zero along `j`
-exactly when it restricts to zero on the image `j ''ᵁ (j ⁻¹ᵁ W)`
-(`AlgebraicGeometry.Scheme.Hom.app_eq_zero_iff`).
+For an open immersion $`j : U \longrightarrow X`, a function on an open $`W` of $`X` pulls back to
+zero along $`j` exactly when it restricts to zero on the image $`j(j^{-1}(W))`
+({forward}`AlgebraicGeometry.Scheme.Hom.app_eq_zero_iff`).
 
 An open immersion out of an empty scheme has empty range
-(`AlgebraicGeometry.Scheme.Hom.opensRange_eq_bot_of_isEmpty`).
+({forward}`AlgebraicGeometry.Scheme.Hom.opensRange_eq_bot_of_isEmpty`).
 
 Composing an open immersion with a further morphism gives an isomorphism exactly when the
 inclusion of its image gives an isomorphism with the same morphism
-(`AlgebraicGeometry.Scheme.Hom.isIso_opensRange_ι_comp_iff`).
+({forward}`AlgebraicGeometry.Scheme.Hom.isIso_opensRange_ι_comp_iff`).
 
-The range of a composite `g ≫ x` lies in the range of `x`
-(`AlgebraicGeometry.Scheme.Hom.range_comp_subset_range`).
+The range of a composite $`g \gg x` lies in the range of $`x`
+({forward}`AlgebraicGeometry.Scheme.Hom.range_comp_subset_range`).
 
 Changing the second factor of a fibre product by an open immersion induces an open immersion
-(`AlgebraicGeometry.isOpenImmersion_pullback_mapSnd`).
+({forward}`AlgebraicGeometry.isOpenImmersion_pullback_mapSnd`).
 
-For an open immersion `f : Y ⟶ X` of schemes over `S`, the morphisms `T ⟶ Y` over `S` are the
-morphisms `T ⟶ X` over `S` landing in the range of `f`
-(`TauCeti.AlgebraicGeometry.overHomEquivOfIsOpenImmersion`).
+For an open immersion $`f : Y \longrightarrow X` of schemes over $`S`, the morphisms
+$`T \longrightarrow Y` over $`S` are the morphisms $`T \longrightarrow X` over $`S` landing in the
+range of $`f` ({forward}`TauCeti.AlgebraicGeometry.overHomEquivOfIsOpenImmersion`).
 
-An open `W` of `X` maps to `Y` by an open immersion whenever it is covered by the preimages of
-opens of `Y` over which `g : X ⟶ Y` restricts to an open immersion
-(`AlgebraicGeometry.Scheme.Hom.isOpenImmersion_ι_comp_of_le_iSup`).
+An open $`W` of $`X` maps to $`Y` by an open immersion whenever it is covered by the preimages of
+opens of $`Y` over which $`g : X \longrightarrow Y` restricts to an open immersion
+({forward}`AlgebraicGeometry.Scheme.Hom.isOpenImmersion_ι_comp_of_le_iSup`).
 
-A monomorphism over a base is an open immersion when factoring through it is equivalent to
-having range in a fixed open subset (`CategoryTheory.Over.Hom.isOpenImmersion_of_factorsThrough`).
+A monomorphism over a base is an open immersion when factoring through it is equivalent to having
+range in a fixed open subset ({forward}`CategoryTheory.Over.Hom.isOpenImmersion_of_factorsThrough`).
 -/
 
 public section
@@ -74,16 +77,17 @@ lemma preimage_opensRange_of_isPullback {P X Y S : Scheme.{u}}
     b ⁻¹ᵁ g.opensRange = g'.opensRange := by
   simpa using (IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback h ⊤).symm
 
-/-- For an open immersion `j : U ⟶ X`, the stalk of `U` at `u` is a unique factorization monoid
-whenever the stalk of `X` at `j u` is. -/
+/-- For an open immersion $`j : U \longrightarrow X`, the stalk of {lean}`U` at {lean}`u` is a
+unique factorization monoid whenever the stalk of {lean}`X` at {lean}`j u` is. -/
 theorem Hom.uniqueFactorizationMonoid_stalk_of_isOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] (u : U) [UniqueFactorizationMonoid (X.presheaf.stalk (j u))] :
     UniqueFactorizationMonoid (U.presheaf.stalk u) :=
   (asIso (j.stalkMap u)).commRingCatIsoToRingEquiv.toMulEquiv.uniqueFactorizationMonoid
     inferInstance
 
-/-- For an open immersion `j : U ⟶ X`, a function on an open `W` of `X` pulls back to zero on
-`j ⁻¹ᵁ W` exactly when it restricts to zero on the image `j ''ᵁ (j ⁻¹ᵁ W)`. -/
+/-- For an open immersion $`j : U \longrightarrow X`, a function on an open {lean}`W` of {lean}`X`
+pulls back to zero on {lean}`j ⁻¹ᵁ W` exactly when it restricts to zero on the image
+{lean}`j ''ᵁ (j ⁻¹ᵁ W)`. -/
 theorem Hom.app_eq_zero_iff {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] (W : X.Opens)
     (s : Γ(X, W)) :
     j.app W s = 0 ↔ X.presheaf.map (homOfLE (j.image_preimage_le W)).op s = 0 := by
@@ -122,8 +126,9 @@ theorem Hom.range_comp_subset_range {T Y X : Scheme.{u}} (g : T ⟶ Y) (x : Y �
   rw [Scheme.Hom.comp_base, TopCat.coe_comp]
   exact Set.range_comp_subset_range _ _
 
-/-- If an open `W` of `X` is covered by the preimages of opens `U k` of `Y` over which
-`g : X ⟶ Y` restricts to an open immersion, then `W → X → Y` is an open immersion. -/
+/-- If an open {lean}`W` of {lean}`X` is covered by the preimages of opens $`U(k)` of {lean}`Y` over
+which $`g : X \longrightarrow Y` restricts to an open immersion, then $`W \to X \to Y` is an open
+immersion. -/
 theorem Hom.isOpenImmersion_ι_comp_of_le_iSup {X Y : Scheme.{u}} (g : X ⟶ Y) {ι : Type*}
     (U : ι → Y.Opens) (W : X.Opens) (hW : W ≤ ⨆ k, g ⁻¹ᵁ U k)
     (h : ∀ k, IsOpenImmersion (g ∣_ U k)) :
@@ -143,8 +148,8 @@ namespace TauCeti.AlgebraicGeometry
 
 open _root_.AlgebraicGeometry
 
-/-- Morphisms over `S` into the source of an open immersion `f : Y ⟶ X` are the morphisms into `X`
-landing in its image. -/
+/-- Morphisms over {lean}`S` into the source of an open immersion $`f : Y \longrightarrow X` are the
+morphisms into {lean}`X` landing in its image. -/
 noncomputable def overHomEquivOfIsOpenImmersion
     {S : Scheme.{u}} {T Y X : Over S} (f : Y ⟶ X) [IsOpenImmersion f.left] :
     (T ⟶ Y) ≃ { x : T ⟶ X // Set.range x.left ⊆ Set.range f.left } where
@@ -176,8 +181,8 @@ namespace CategoryTheory.Over
 
 open AlgebraicGeometry TauCeti.AlgebraicGeometry
 
-/-- A monomorphism over `S` is an open immersion if its factorization functor is given by
-the condition that the range lies in a fixed open `U` of the target. -/
+/-- A monomorphism over {lean}`S` is an open immersion if its factorization functor is given by
+the condition that the range lies in a fixed open {lean}`U` of the target. -/
 theorem Hom.isOpenImmersion_of_factorsThrough {S : Scheme.{u}} {A Y : Over S}
     (ψ : A ⟶ Y) [Mono ψ] (U : Y.left.Opens)
     (hfactor : ∀ {W : Over S} (a : W ⟶ Y),

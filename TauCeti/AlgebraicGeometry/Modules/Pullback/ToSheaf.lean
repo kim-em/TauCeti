@@ -12,25 +12,31 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.CategoryTheory.Sites.Pullback
 public import TauCeti.Topology.Sheaves.Functors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of modules and inverse image of the underlying abelian sheaves
 
-Let `g : Y ⟶ X` be a morphism of schemes and `M` a sheaf of modules on `X`. Pushforward of
-sheaves of modules along `g` and pushforward of abelian sheaves along `g` agree on underlying
-abelian sheaves. Taking mates under the two pullback--pushforward adjunctions gives a comparison
-`g⁻¹ M ⟶ g^* M` from the inverse image of the underlying abelian sheaf of `M` to the underlying
-abelian sheaf of the module pullback, natural in `M`.
+Let $`g : Y \longrightarrow X` be a morphism of schemes and $`M` a sheaf of modules on $`X`.
+Pushforward of sheaves of modules along $`g` and pushforward of abelian sheaves along $`g` agree on
+underlying abelian sheaves. Taking mates under the two pullback--pushforward adjunctions gives a
+comparison $`g^{-1} M \longrightarrow g^* M` from the inverse image of the underlying abelian sheaf
+of $`M` to the underlying abelian sheaf of the module pullback, natural in $`M`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison`: the comparison `g⁻¹ M ⟶ g^* M`;
-* `AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison_unit`: the unit of the module pullback
-  is the unit of the abelian inverse image followed by the comparison;
-* `AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison_unit_apply`: on sections, the comparison
-  after the unit of the abelian inverse image is `Scheme.Hom.pullbackSections`;
-* `AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison_comp`: the comparison for `a ≫ b` is the
-  comparison for `b` followed by that for `a` and `Scheme.Modules.pullbackComp`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison`: the comparison
+  $`g^{-1} M \longrightarrow g^* M`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison_unit`: the unit of the module
+  pullback is the unit of the abelian inverse image followed by the comparison;
+* {forward}`AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison_unit_apply`: on sections, the
+  comparison after the unit of the abelian inverse image is
+  {name (full := AlgebraicGeometry.Scheme.Hom.pullbackSections)}`Scheme.Hom.pullbackSections`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.toSheafPullbackComparison_comp`: the comparison for
+  $`a \gg b` is the comparison for $`b` followed by that for $`a` and
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp`.
 -/
 
 public section
@@ -47,9 +53,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (g : Y ⟶ X)
 
-/-- The comparison `g⁻¹ M ⟶ g^* M` from the inverse image of the underlying abelian sheaf of `M`
-to the underlying abelian sheaf of its pullback as a sheaf of modules: the mate of the equality of
-the underlying abelian sheaves of `g_* N` computed in both ways. -/
+/-- The comparison $`g^{-1} M \longrightarrow g^* M` from the inverse image of the underlying
+abelian sheaf of $`M` to the underlying abelian sheaf of its pullback as a sheaf of modules: the
+mate of the equality of the underlying abelian sheaves of $`g_* N` computed in both ways. -/
 def toSheafPullbackComparison :
     toSheaf X ⋙ (Opens.map g.base).sheafPullback AddCommGrpCat.{u}
         (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y) ⟶
@@ -58,7 +64,7 @@ def toSheafPullbackComparison :
     ((Opens.map g.base).sheafAdjunctionContinuous AddCommGrpCat.{u} _ _)).symm (𝟙 _)
 
 /-- On sections, the unit of the module pullback is the abelian unit followed by the comparison
-`g⁻¹ M ⟶ g^* M`. -/
+$`g^{-1} M \longrightarrow g^* M`. -/
 lemma toSheafPullbackComparison_unit (M : X.Modules) :
     (toSheaf X).map ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M) =
       ((Opens.map g.base).sheafAdjunctionContinuous AddCommGrpCat.{u}
@@ -72,8 +78,8 @@ lemma toSheafPullbackComparison_unit (M : X.Modules) :
     ((Opens.map g.base).sheafAdjunctionContinuous AddCommGrpCat.{u}
       (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y)) (𝟙 _) M)
 
-/-- On sections, the comparison `g⁻¹ M ⟶ g^* M` after the unit of the abelian inverse image is
-pullback of sections of `M`. -/
+/-- On sections, the comparison $`g^{-1} M \longrightarrow g^* M` after the unit of the abelian
+inverse image is pullback of sections of {lean}`M`. -/
 -- Not `@[simp]`: the types of the left-hand side contain `Functor.comp_obj` and `Functor.id_obj`
 -- redexes, which simp rewrites first, so this lemma could never fire.
 lemma toSheafPullbackComparison_unit_apply (M : X.Modules) (V : X.Opens)
@@ -90,8 +96,9 @@ section Comp
 
 variable {W Z : Scheme.{u}}
 
-/-- The unit of `(a ≫ b)^* ⊣ (a ≫ b)_*` on underlying abelian sheaves, written through the units of
-the inverse images along `b` and `a` and the comparisons `g⁻¹ ⟶ g^*` for `b` and `a`. -/
+/-- The unit of $`(a \gg b)^* \dashv (a \gg b)_*` on underlying abelian sheaves, written through the
+units of the inverse images along {lean}`b` and {lean}`a` and the comparisons
+$`g^{-1} \longrightarrow g^*` for {lean}`b` and {lean}`a`. -/
 private lemma toSheaf_map_unit_comp (a : Z ⟶ W) (b : W ⟶ X) (M : X.Modules) :
     (toSheaf X).map ((Scheme.Modules.pullbackPushforwardAdjunction (a ≫ b)).unit.app M) =
       ((Opens.map b.base).sheafAdjunctionContinuous AddCommGrpCat.{u}
@@ -160,9 +167,10 @@ private lemma toSheaf_map_unit_comp (a : Z ⟶ W) (b : W ⟶ X) (M : X.Modules) 
   ext U x
   rfl
 
-/-- The comparison `g⁻¹ M ⟶ g^* M` for `a ≫ b`, after the isomorphism `a⁻¹ b⁻¹ ≅ (a ≫ b)⁻¹` of
-inverse images of abelian sheaves, is the comparison for `b` followed by the comparison for `a`
-and the isomorphism `a^* b^* M ≅ (a ≫ b)^* M`. -/
+/-- The comparison $`g^{-1} M \longrightarrow g^* M` for $`a \gg b`, after the isomorphism
+$`a^{-1} b^{-1} \cong (a \gg b)^{-1}` of inverse images of abelian sheaves, is the comparison for
+{lean}`b` followed by the comparison for {lean}`a` and the isomorphism
+$`a^* b^* M \cong (a \gg b)^* M`. -/
 lemma toSheafPullbackComparison_comp (a : Z ⟶ W) (b : W ⟶ X) (M : X.Modules) :
     (Functor.sheafPullbackComp (Opens.map b.base) (Opens.map a.base) AddCommGrpCat.{u}
         (Opens.grothendieckTopology X) (Opens.grothendieckTopology W)

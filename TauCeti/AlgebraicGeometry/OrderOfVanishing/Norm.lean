@@ -12,28 +12,34 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.AffineScheme.PrimesOver
 import TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.Basic
 import TauCeti.RingTheory.Length.Norm.PrimesOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a norm at a point of codimension one
 
-Let `f : X ⟶ Y` be a dominant morphism of locally Noetherian integral schemes, so that `f`
-pulls back rational functions, `K(Y) → K(X)`. Let `y ∈ Y` be a point of codimension one with an
-affine open neighbourhood `V` whose preimage `f⁻¹ V` is affine and finite over `V`. For a
-rational function `r` on `X`,
-`ord_y N_{K(X)/K(Y)}(r) = Σ_{f x = y} [κ(x) : κ(y)] ord_x(r)`
-(`AlgebraicGeometry.Scheme.Hom.ord_norm_eq_finsum_of_isAffineOpen`). For nonzero `r`, this is the
-coefficient of `div N(r)` at `y` in Fulton, *Intersection Theory*, Proposition 1.4(b): the
-right-hand side is the coefficient at `y` of the pushforward of `div r` with residue-degree
-weights. The theorem also includes `r = 0`, with Mathlib's convention that its orders vanish.
+Let $`f : X \longrightarrow Y` be a dominant morphism of locally Noetherian integral schemes, so
+that $`f` pulls back rational functions, $`K(Y) \to K(X)`. Let $`y \in Y` be a point of codimension
+one with an affine open neighbourhood $`V` whose preimage $`f^{-1} V` is affine and finite over
+$`V`. For a rational function $`r` on $`X`,
+$`\operatorname{ord}_y N_{K(X)/K(Y)}(r) = \Sigma_{f x = y} [\kappa(x) : \kappa(y)] \operatorname{ord}_x(r)`
+({forward}`AlgebraicGeometry.Scheme.Hom.ord_norm_eq_finsum_of_isAffineOpen`). For nonzero $`r`, this
+is the coefficient of $`\operatorname{div} N(r)` at $`y` in Fulton, _Intersection Theory_,
+Proposition 1.4(b): the right-hand side is the coefficient at $`y` of the pushforward of
+$`\operatorname{div}(r)` with residue-degree weights. The theorem also includes $`r = 0`, with
+Mathlib's convention that its orders vanish.
 
 The proof reads the identity off the commutative algebra of Fulton's Appendix A.3
-(`TauCeti.ordFrac_norm_eq_finprod_primesOver`) applied to the finite extension
-`Γ(Y, V) → Γ(X, f⁻¹ V)`, the prime of `y` and the local rings of `X` at the points of the fibre,
-which are the primes over it (`AlgebraicGeometry.IsAffineOpen.preimageSingletonEquivPrimesOver`).
-The residue degrees enter as lengths: `length_{𝒪_{Y,y}} κ(x) = [κ(x) : κ(y)]`
-(`AlgebraicGeometry.Scheme.Hom.toNat_length_residueField_eq_residueDegree`).
+({name}`TauCeti.ordFrac_norm_eq_finprod_primesOver`) applied to the finite extension
+$`\Gamma(Y, V) \to \Gamma(X, f^{-1} V)`, the prime of $`y` and the local rings of $`X` at the points
+of the fibre, which are the primes over it
+({name}`AlgebraicGeometry.IsAffineOpen.preimageSingletonEquivPrimesOver`). The residue degrees enter
+as lengths: $`\operatorname{length}_{\mathcal{O}_{Y,y}} \kappa(x) = [\kappa(x) : \kappa(y)]`
+({name}`AlgebraicGeometry.Scheme.Hom.toNat_length_residueField_eq_residueDegree`).
 
-Adapted from the [lookahead formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
+Adapted from the [lookahead
+formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
 -/
 
 public section
@@ -165,11 +171,12 @@ private theorem ord_norm_eq_finsum_of_isAffineOpen_of_ne_zero
   apply ord_norm_eq_finsum_of_prod f hy1 e r
   simpa only [hex] using H
 
-/-- **The order of a norm at a point of codimension one** (Fulton, *Intersection Theory*,
-Proposition 1.4(b) and Appendix A.3). Let `f : X ⟶ Y` be a dominant morphism of locally
-Noetherian integral schemes, `y ∈ Y` a point of codimension one, and `V ∋ y` an affine open whose
-preimage is affine and finite over it. For a rational function `r` on `X`,
-`ord_y N_{K(X)/K(Y)}(r) = Σ_{f x = y} [κ(x) : κ(y)] ord_x(r)`. -/
+/-- *The order of a norm at a point of codimension one* (Fulton, _Intersection Theory_, Proposition
+1.4(b) and Appendix A.3). Let $`f : X \longrightarrow Y` be a dominant morphism of locally
+Noetherian integral schemes, $`y \in Y` a point of codimension one, and $`V \ni y` an affine open
+whose preimage is affine and finite over it. For a rational function {lean}`r` on {lean}`X`,
+$`\operatorname{ord}_y N_{K(X)/K(Y)}(r) = \Sigma_{f x = y} [\kappa(x) : \kappa(y)] \operatorname{ord}_x(r)`.
+-/
 theorem ord_norm_eq_finsum_of_isAffineOpen (f : X ⟶ Y) [IsDominant f] {V : Y.Opens}
     (hV : IsAffineOpen V) (hU : IsAffineOpen (f ⁻¹ᵁ V))
     (hfin : (f.appLE V (f ⁻¹ᵁ V) le_rfl).hom.Finite) {y : Y} (hy : y ∈ V)

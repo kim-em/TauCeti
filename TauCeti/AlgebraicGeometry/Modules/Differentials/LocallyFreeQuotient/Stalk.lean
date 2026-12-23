@@ -10,33 +10,38 @@ public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import TauCeti.AlgebraicGeometry.Modules.Differentials.Quasicoherent
 import TauCeti.RingTheory.Kaehler.SpreadSurjection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stalk criterion for locally free quotients of the differentials, local step
 
-Let `X` be a scheme locally of finite presentation over `Spec k` and `x` a point of `X`. A
-surjective `𝒪_{X,x}`-linear map `Ω[𝒪_{X,x}⁄k] → 𝒪_{X,x}^d` spreads out to a neighbourhood of
-`x`: there is an open `V ∋ x` such that `Ω_{V/k}` admits a locally free quotient of rank `d`.
+Let $`X` be a scheme locally of finite presentation over $`\operatorname{Spec} k` and $`x` a point
+of $`X`. A surjective $`\mathcal{O}_{X,x}`-linear map
+$`\Omega_{\mathcal{O}_{X,x}/k} \to \mathcal{O}_{X,x}^d` spreads out to a neighbourhood of $`x`:
+there is an open $`V \ni x` such that $`\Omega_{V/k}` admits a locally free quotient of rank $`d`.
 This is the local half of the converse to
-`HasLocallyFreeQuotientOfDifferentials.exists_surjective_stalk`: a free rank-`d` quotient of the
-differentials at a stalk extends to a neighbourhood.
+{name (full := TauCeti.AlgebraicGeometry.HasLocallyFreeQuotientOfDifferentials.exists_surjective_stalk)}`HasLocallyFreeQuotientOfDifferentials.exists_surjective_stalk`:
+a free rank-$`d` quotient of the differentials at a stalk extends to a neighbourhood.
 
-On an affine open `U ∋ x`, the stalk `𝒪_{X,x}` is the localization of `A = Γ(X, U)` at the prime
-of `x`, so the surjection spreads out to a surjection `Ω[A_s⁄k] → A_s^d` for some `s` not in
-that prime (`KaehlerDifferential.exists_notMem_away_surjective`). The basic open `D(s) ∋ x` is
-affine with ring of sections `A_s`, and a surjection `Ω[B⁄k] → B^d` for the sections `B` of an
-affine open `V` gives a locally free quotient on `V`
-(`hasLocallyFreeQuotientOfDifferentials_affineOpen_of_surjective`).
+On an affine open $`U \ni x`, the stalk $`\mathcal{O}_{X,x}` is the localization of
+$`A = \Gamma(X, U)` at the prime of $`x`, so the surjection spreads out to a surjection
+$`\Omega_{A_s/k} \to A_s^d` for some $`s` not in that prime
+({name}`KaehlerDifferential.exists_notMem_away_surjective`). The basic open $`D(s) \ni x` is affine
+with ring of sections $`A_s`, and a surjection $`\Omega_{B/k} \to B^d` for the sections $`B` of an
+affine open $`V` gives a locally free quotient on $`V`
+({name (full := TauCeti.AlgebraicGeometry.hasLocallyFreeQuotientOfDifferentials_affineOpen_of_surjective)}`hasLocallyFreeQuotientOfDifferentials_affineOpen_of_surjective`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.exists_mem_hasLocallyFreeQuotientOfDifferentials_of_surjective`: a
-  surjection `Ω[𝒪_{X,x}⁄k] → 𝒪_{X,x}^d` gives a locally free quotient of rank `d` of `Ω_{V/k}`
-  on an open neighbourhood `V` of `x`.
+* {forward}`TauCeti.AlgebraicGeometry.exists_mem_hasLocallyFreeQuotientOfDifferentials_of_surjective`:
+  a surjection $`\Omega_{\mathcal{O}_{X,x}/k} \to \mathcal{O}_{X,x}^d` gives a locally free quotient
+  of rank $`d` of $`\Omega_{V/k}` on an open neighbourhood $`V` of $`x`.
 
 ## References
 
-* The Stacks Project, *Commutative Algebra*, Lemma 10.10.2 (Tag 0583) and Lemma 10.40.5
+* The Stacks Project, _Commutative Algebra_, Lemma 10.10.2 (Tag 0583) and Lemma 10.40.5
   (Tag 00L2).
 -/
 
@@ -54,9 +59,11 @@ attribute [local instance] Scheme.algebraOfOver
 
 variable {k : Type u} [CommRing k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
-/-- **The stalk criterion, local step.** Let `X` be locally of finite presentation over `Spec k`.
-A surjective `𝒪_{X,x}`-linear map `Ω[𝒪_{X,x}⁄k] → 𝒪_{X,x}^d` at a point `x` spreads out: there is
-an open neighbourhood `V` of `x` such that `Ω_{V/k}` admits a locally free quotient of rank `d`. -/
+/-- *The stalk criterion, local step.* Let {lean}`X` be locally of finite presentation over
+$`\operatorname{Spec} k`. A surjective $`\mathcal{O}_{X,x}`-linear map
+$`\Omega_{\mathcal{O}_{X,x}/k} \to \mathcal{O}_{X,x}^d` at a point {lean}`x` spreads out: there is
+an open neighbourhood $`V` of {lean}`x` such that $`\Omega_{V/k}` admits a locally free quotient of
+rank {lean}`d`. -/
 theorem exists_mem_hasLocallyFreeQuotientOfDifferentials_of_surjective
     [LocallyOfFinitePresentation (X ↘ Spec (.of k))] {d : ℕ} (x : X)
     (g : Ω[X.presheaf.stalk x⁄k] →ₗ[X.presheaf.stalk x] (Fin d → X.presheaf.stalk x))

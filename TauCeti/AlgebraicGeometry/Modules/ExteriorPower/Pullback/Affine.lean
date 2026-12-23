@@ -6,19 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical exterior-power comparison on affine spectra
 
-For an arbitrary ring map `φ : R ⟶ S` and an associated sheaf `tilde M` on `Spec R`, the
-canonical exterior-power pullback comparison is the forward map of
-`tildePullbackExteriorPowerIso`, obtained from the scalar-extension isomorphism for modules.
-The identification follows by evaluating the pullback and tilde adjunctions on decomposable wedges.
+For an arbitrary ring map $`\varphi : R \longrightarrow S` and an associated sheaf
+$`\operatorname{tilde}(M)` on $`\operatorname{Spec} R`, the canonical exterior-power pullback
+comparison is the forward map of
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`tildePullbackExteriorPowerIso`, obtained from the
+scalar-extension isomorphism for modules. The identification follows by evaluating the pullback and
+tilde adjunctions on decomposable wedges.
 
 ## References
 
 * The Stacks Project, Lemma 10.13.6 (Tag 0C6F).
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2(e).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2(e).
 -/
 
 public section
@@ -53,7 +58,7 @@ private lemma tilde_baseChange_wedge (n : ℕ) (M : ModuleCat.{u} R) (m : Fin n 
   exact congrArg (tilde.toOpen (((ModuleCat.extendScalars φ.hom).obj M).exteriorPower n) ⊤)
     ((TauCeti.extendScalarsExteriorPowerIso_hom_tmul_mk φ.hom n M 1 m).trans (one_smul _ _))
 
-/-- The elementwise form of `pullback_tildeExteriorPowerIso_hom`: both routes agree on the
+/-- The elementwise form of {forward}`pullback_tildeExteriorPowerIso_hom`: both routes agree on the
 section of the pullback of an associated sheaf determined by a decomposable wedge. -/
 private lemma pullback_tildeExteriorPowerIso_hom_apply (n : ℕ) (M : ModuleCat.{u} R)
     (m : Fin n → M) :

@@ -13,67 +13,78 @@ import TauCeti.Algebra.Polynomial.AlgHom
 import TauCeti.RingTheory.PowerBasis
 import Mathlib.RingTheory.IsAdjoinRoot
 import Mathlib.Tactic.ComputeDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Legendre line over the `j`-line
+# The Legendre line over the $`j`-line
 
-The **Legendre line** over a commutative ring `R` is `Λ = Spec R[λ, (λ (λ - 1))⁻¹]`, the base of the
-Legendre family `y² = x (x - 1) (x - λ)`. Its `j`-invariant is
+The *Legendre line* over a commutative ring $`R` is
+$`\Lambda = \operatorname{Spec} R[\lambda, (\lambda (\lambda - 1))^{-1}]`, the base of the Legendre
+family $`y^2 = x (x - 1) (x - \lambda)`. Its $`j`-invariant is
 
-  `j = 2⁸ (λ² - λ + 1)³ / (λ² (λ - 1)²) = 2⁸ u`,  `u = (λ² - λ + 1)³ / (λ² (λ - 1)²)`.
+  $`j = 2^8 (\lambda^2 - \lambda + 1)^3 / (\lambda^2 (\lambda - 1)^2) = 2^8 u`,
+  $`u = (\lambda^2 - \lambda + 1)^3 / (\lambda^2 (\lambda - 1)^2)`.
 
-This file shows that `R[λ, (λ (λ - 1))⁻¹]` is a free module of rank six over the polynomial ring
-`R[u]`, and that, when `6` is a nonzerodivisor of `R`, the `R[u]`-algebra invariants of the six
-substitutions `λ ↦ λ, 1 - λ, 1 / λ, 1 / (1 - λ), (λ - 1) / λ, λ / (λ - 1)` are exactly `R[u]`.
-When `2` is invertible in `R`, the ring `R[u]` is the polynomial ring `R[j]` of the `j`-line, so
-the Legendre line is a finite free cover of degree six of the `j`-line, with the anharmonic group
-of these six substitutions acting on the fibres and having the `j`-line as its ring of invariants.
-This is the ring-theoretic input for identifying the coarse `j`-line away from `2` through the
-Legendre family (Katz–Mazur 8.2.1).
+This file shows that $`R[\lambda, (\lambda (\lambda - 1))^{-1}]` is a free module of rank six over
+the polynomial ring $`R[u]`, and that, when $`6` is a nonzerodivisor of $`R`, the $`R[u]`-algebra
+invariants of the six substitutions
+$`\lambda \mapsto \lambda, 1 - \lambda, 1 / \lambda, 1 / (1 - \lambda), (\lambda - 1) / \lambda, \lambda / (\lambda - 1)`
+are exactly $`R[u]`. When $`2` is invertible in $`R`, the ring $`R[u]` is the polynomial ring
+$`R[j]` of the $`j`-line, so the Legendre line is a finite free cover of degree six of the
+$`j`-line, with the anharmonic group of these six substitutions acting on the fibres and having the
+$`j`-line as its ring of invariants. This is the ring-theoretic input for identifying the coarse
+$`j`-line away from $`2` through the Legendre family (Katz–Mazur 8.2.1).
 
-## The presentation over `R[u]`
+## The presentation over $`R[u]`
 
-Put `d = λ (λ - 1)` and `f = λ² - λ + 1 = d + 1`. The defining identity `f³ = u d²` says that `λ`
-is a root of the polynomial `(T² - T + 1)³ - u T² (T - 1)²` over `R[u]`, which is monic of degree
-six (`TauCeti.legendreRelation`). Conversely, in `R[u][T] / ((T² - T + 1)³ - u T² (T - 1)²)` the
-identity `(d + 1)³ = u d²` rearranges to `d (u d - d² - 3 d - 3) = 1`, so `d` is already a unit.
-The Legendre ring is therefore *defined* as this quotient (`TauCeti.LegendreRing`), which makes it
-free with basis `1, λ, …, λ⁵` over `R[u]`, and it is identified with the localization
-`R[λ][(λ (λ - 1))⁻¹]` by its universal property (`TauCeti.LegendreRing.lift`,
-`TauCeti.LegendreRing.equivLocalization`).
+Put $`d = \lambda (\lambda - 1)` and $`f = \lambda^2 - \lambda + 1 = d + 1`. The defining identity
+$`f^3 = u d^2` says that $`\lambda` is a root of the polynomial $`(T^2 - T + 1)^3 - u T^2 (T - 1)^2`
+over $`R[u]`, which is monic of degree six ({forward}`TauCeti.legendreRelation`). Conversely, in
+$`R[u][T] / ((T^2 - T + 1)^3 - u T^2 (T - 1)^2)` the identity $`(d + 1)^3 = u d^2` rearranges to
+$`d (u d - d^2 - 3 d - 3) = 1`, so $`d` is already a unit. The Legendre ring is therefore _defined_
+as this quotient ({forward}`TauCeti.LegendreRing`), which makes it free with basis
+$`1, \lambda, \ldots, \lambda^5` over $`R[u]`, and it is identified with the localization
+$`R[\lambda][(\lambda (\lambda - 1))^{-1}]` by its universal property
+({forward}`TauCeti.LegendreRing.lift`, {forward}`TauCeti.LegendreRing.equivLocalization`).
 
 ## The invariants
 
-The substitutions `λ ↦ 1 - λ` and `λ ↦ 1 / λ` fix `u`, and generate the anharmonic group, whose
-elements are the six substitutions above (`TauCeti.LegendreRing.mem_anharmonicGroup_iff`). Its
-orbit of `λ` is `{r, 1 - r}` for `r ∈ {λ, 1 / λ, 1 / (1 - λ)}`, and the three products
-`s = r (1 - r)` satisfy
+The substitutions $`\lambda \mapsto 1 - \lambda` and $`\lambda \mapsto 1 / \lambda` fix $`u`, and
+generate the anharmonic group, whose elements are the six substitutions above
+({forward}`TauCeti.LegendreRing.mem_anharmonicGroup_iff`). Its orbit of $`\lambda` is
+$`\{r, 1 - r\}` for $`r \in \{\lambda, 1 / \lambda, 1 / (1 - \lambda)\}`, and the three products
+$`s = r(1 - r)` satisfy
 
-  `∑ s = 3 - u`,  `∑ s² = u² - 6 u + 3`.
+  $`\sum s = 3 - u`,  $`\sum s^2 = u^2 - 6 u + 3`.
 
-Since `r ^ k + (1 - r) ^ k` is a polynomial of degree at most two in `s` for `k ≤ 5`, the sum of
-the orbit of every basis vector `λ ^ k` lies in `R[u]`, and so does the orbit sum of every element.
-An invariant `a` has orbit sum `6 a`; comparing coefficients in the basis `1, λ, …, λ⁵` shows that
-`a ∈ R[u]` once `6` is a nonzerodivisor.
+Since $`r^k + (1 - r)^k` is a polynomial of degree at most two in $`s` for $`k \le 5`, the sum of
+the orbit of every basis vector $`\lambda^k` lies in $`R[u]`, and so does the orbit sum of every
+element. An invariant $`a` has orbit sum $`6 a`; comparing coefficients in the basis
+$`1, \lambda, \ldots, \lambda^5` shows that $`a \in R[u]` once $`6` is a nonzerodivisor.
 
 ## Main definitions and results
 
-* `TauCeti.legendreRelation`: the monic sextic `(T² - T + 1)³ - u T² (T - 1)²` over `R[u]`.
-* `TauCeti.LegendreRing`: the coordinate ring of the Legendre line, as an `R[u]`-algebra.
-* `TauCeti.finrank_legendreRing`: it is free of rank six over `R[u]`.
-* `TauCeti.LegendreRing.lift`, `TauCeti.LegendreRing.algHom_ext`: its universal property;
-  `R`-algebra maps to `S` are elements `x` of `S` with `x` and `x - 1` units.
-* `TauCeti.LegendreRing.equivLocalization`: it is the localization `R[λ][(λ (λ - 1))⁻¹]`.
-* `TauCeti.LegendreRing.anharmonicGroup`: the group generated by `λ ↦ 1 - λ` and `λ ↦ 1 / λ`.
-* `TauCeti.LegendreRing.mem_anharmonicGroup_iff`: its elements are the six substitutions.
-* `TauCeti.LegendreRing.isInvariant_anharmonicGroup`: its invariants are `R[u]`.
-* `TauCeti.LegendreRing.freyCurve_one_neg_lambda_j`: the Legendre curve `freyCurve 1 (-λ)` has
-  `j = 2⁸ u`.
+* {forward}`TauCeti.legendreRelation`: the monic sextic $`(T^2 - T + 1)^3 - u T^2 (T - 1)^2` over
+  $`R[u]`.
+* {forward}`TauCeti.LegendreRing`: the coordinate ring of the Legendre line, as an $`R[u]`-algebra.
+* {forward}`TauCeti.finrank_legendreRing`: it is free of rank six over $`R[u]`.
+* {forward}`TauCeti.LegendreRing.lift`, {forward}`TauCeti.LegendreRing.algHom_ext`: its universal
+  property; $`R`-algebra maps to $`S` are elements $`x` of $`S` with $`x` and $`x - 1` units.
+* {forward}`TauCeti.LegendreRing.equivLocalization`: it is the localization
+  $`R[\lambda][(\lambda (\lambda - 1))^{-1}]`.
+* {forward}`TauCeti.LegendreRing.anharmonicGroup`: the group generated by
+  $`\lambda \mapsto 1 - \lambda` and $`\lambda \mapsto 1 / \lambda`.
+* {forward}`TauCeti.LegendreRing.mem_anharmonicGroup_iff`: its elements are the six substitutions.
+* {forward}`TauCeti.LegendreRing.isInvariant_anharmonicGroup`: its invariants are $`R[u]`.
+* {forward}`TauCeti.LegendreRing.freyCurve_one_neg_lambda_j`: the Legendre curve
+  $`\operatorname{freyCurve}(1, -\lambda)` has $`j = 2^8 u`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 8.2.1.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.7.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 8.2.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1.7.
 -/
 
 public section
@@ -84,25 +95,28 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The **Legendre relation** `(T² - T + 1)³ - u T² (T - 1)²` over the polynomial ring `R[u]`. Its
-root `T = λ` and the coordinate `u = (λ² - λ + 1)³ / (λ² (λ - 1)²) = j / 2⁸` present the
-coordinate ring of the Legendre line over the `u`-line. -/
+/-- The *Legendre relation* $`(T^2 - T + 1)^3 - u T^2 (T - 1)^2` over the polynomial ring $`R[u]`.
+Its root $`T = \lambda` and the coordinate
+$`u = (\lambda^2 - \lambda + 1)^3 / (\lambda^2 (\lambda - 1)^2) = j / 2^8` present the coordinate
+ring of the Legendre line over the $`u`-line. -/
 noncomputable def legendreRelation : R[X][X] :=
   (X ^ 2 - X + 1) ^ 3 - C X * (X ^ 2 * (X - 1) ^ 2)
 
-/-- The Legendre relation is monic in `T`: the term `u T² (T - 1)²` has degree four. -/
+/-- The Legendre relation is monic in $`T`: the term $`u T^2 (T - 1)^2` has degree four. -/
 theorem monic_legendreRelation : (legendreRelation R).Monic := by
   unfold legendreRelation
   monicity!
 
-/-- The Legendre relation has degree six in `T`. -/
+/-- The Legendre relation has degree six in $`T`. -/
 theorem natDegree_legendreRelation [Nontrivial R] : (legendreRelation R).natDegree = 6 := by
   unfold legendreRelation
   compute_degree!
 
-/-- The coordinate ring `R[λ, (λ (λ - 1))⁻¹]` of the **Legendre line** over `R`, presented as the
-`R[u]`-algebra `R[u][λ] / ((λ² - λ + 1)³ - u λ² (λ - 1)²)`, where `u = j / 2⁸`. It is the
-localization of `R[λ]` away from `λ (λ - 1)` (`TauCeti.LegendreRing.equivLocalization`). -/
+/-- The coordinate ring $`R[\lambda, (\lambda (\lambda - 1))^{-1}]` of the *Legendre line* over
+{lean}`R`, presented as the $`R[u]`-algebra
+$`R[u][\lambda] / ((\lambda^2 - \lambda + 1)^3 - u \lambda^2 (\lambda - 1)^2)`, where
+$`u = j / 2^8`. It is the localization of $`R[\lambda]` away from $`\lambda (\lambda - 1)`
+({forward}`TauCeti.LegendreRing.equivLocalization`). -/
 def LegendreRing : Type _ :=
   AdjoinRoot (legendreRelation R)
 
@@ -118,26 +132,26 @@ noncomputable instance : Algebra R (LegendreRing R) :=
 instance : IsScalarTower R R[X] (LegendreRing R) :=
   inferInstanceAs (IsScalarTower R R[X] (AdjoinRoot (legendreRelation R)))
 
-/-- The Legendre ring is free over `R[u]`, with basis `1, λ, …, λ⁵`. -/
+/-- The Legendre ring is free over $`R[u]`, with basis $`1, \lambda, \ldots, \lambda^5`. -/
 instance : Module.Free R[X] (LegendreRing R) :=
   (monic_legendreRelation R).free_adjoinRoot
 
 instance : Module.Finite R[X] (LegendreRing R) :=
   (monic_legendreRelation R).finite_adjoinRoot
 
-/-- The Legendre line is a cover of degree six of the `u`-line. -/
+/-- The Legendre line is a cover of degree six of the $`u`-line. -/
 theorem finrank_legendreRing [Nontrivial R] : Module.finrank R[X] (LegendreRing R) = 6 := by
   rw [← natDegree_legendreRelation R]
   exact (AdjoinRoot.isAdjoinRootMonic _ (monic_legendreRelation R)).finrank
 
 namespace LegendreRing
 
-/-- The coordinate `λ` of the Legendre line. -/
+/-- The coordinate $`\lambda` of the Legendre line. -/
 noncomputable def lambda : LegendreRing R :=
   AdjoinRoot.root _
 
-/-- The defining identity `(λ² - λ + 1)³ = u (λ (λ - 1))²` of the coordinate `u` of the `u`-line,
-pulled back to the Legendre line. -/
+/-- The defining identity $`(\lambda^2 - \lambda + 1)^3 = u (\lambda (\lambda - 1))^2` of the
+coordinate $`u` of the $`u`-line, pulled back to the Legendre line. -/
 @[simp]
 theorem lambda_sq_sub_lambda_add_one_pow_three :
     (lambda R ^ 2 - lambda R + 1) ^ 3 =
@@ -161,8 +175,8 @@ section lift
 
 variable {R} {S : Type*} [CommRing S] [Algebra R S]
 
-/-- An `R`-algebra map out of the Legendre ring sends the coordinate `u` to
-`(x² - x + 1)³ / (x (x - 1))²`, where `x` is the image of `λ`. -/
+/-- An {lean}`R`-algebra map out of the Legendre ring sends the coordinate $`u` to
+$`(x^2 - x + 1)^3 / (x (x - 1))^2`, where $`x` is the image of $`\lambda`. -/
 theorem map_algebraMap_X_mul (φ : LegendreRing R →ₐ[R] S) :
     φ (algebraMap R[X] (LegendreRing R) X) * (φ (lambda R) * (φ (lambda R) - 1)) ^ 2 =
       (φ (lambda R) ^ 2 - φ (lambda R) + 1) ^ 3 := by
@@ -170,8 +184,9 @@ theorem map_algebraMap_X_mul (φ : LegendreRing R →ₐ[R] S) :
   simp only [map_pow, map_add, map_sub, map_mul, map_one] at h
   exact h.symm
 
-/-- The **universal property** of the Legendre line: an element `x` of an `R`-algebra `S` such that
-`x` and `x - 1` are units determines an `R`-algebra map sending `λ` to `x`. -/
+/-- The *universal property* of the Legendre line: an element {lean}`x` of an {lean}`R`-algebra
+{lean}`S` such that {lean}`x` and $`x - 1` are units determines an {lean}`R`-algebra map sending
+$`\lambda` to {lean}`x`. -/
 noncomputable def lift (x : S) (hx : IsUnit x) (hx₁ : IsUnit (x - 1)) :
     LegendreRing R →ₐ[R] S :=
   AdjoinRoot.liftAlgHom (legendreRelation R)
@@ -186,15 +201,15 @@ theorem lift_lambda (x : S) (hx : IsUnit x) (hx₁ : IsUnit (x - 1)) :
     lift (R := R) x hx hx₁ (lambda R) = x :=
   AdjoinRoot.liftAlgHom_root _ _ _ _
 
-/-- The map `TauCeti.LegendreRing.lift` sends the coordinate `u` to
-`(x² - x + 1)³ / (x (x - 1))²`. -/
+/-- The map {name}`TauCeti.LegendreRing.lift` sends the coordinate $`u` to
+$`(x^2 - x + 1)^3 / (x (x - 1))^2`. -/
 @[simp]
 theorem lift_algebraMap_X (x : S) (hx : IsUnit x) (hx₁ : IsUnit (x - 1)) :
     lift (R := R) x hx hx₁ (algebraMap R[X] (LegendreRing R) X) =
       (x ^ 2 - x + 1) ^ 3 * ↑(hx.mul hx₁).unit⁻¹ ^ 2 :=
   (AdjoinRoot.liftAlgHom_of _ _ _ _ X).trans (aeval_X _)
 
-/-- Two `R`-algebra maps out of the Legendre ring agree once they agree on `λ`. -/
+/-- Two {lean}`R`-algebra maps out of the Legendre ring agree once they agree on $`\lambda`. -/
 @[ext]
 theorem algHom_ext {φ ψ : LegendreRing R →ₐ[R] S} (h : φ (lambda R) = ψ (lambda R)) : φ = ψ := by
   have hu : φ (algebraMap R[X] (LegendreRing R) X) = ψ (algebraMap R[X] (LegendreRing R) X) := by
@@ -203,7 +218,7 @@ theorem algHom_ext {φ ψ : LegendreRing R →ₐ[R] S} (h : φ (lambda R) = ψ 
   exact AdjoinRoot.algHom_ext' (Polynomial.algHom_ext hu) h
 
 omit [Algebra R S] in
-/-- Two `R[u]`-algebra maps out of the Legendre ring agree once they agree on `λ`. -/
+/-- Two $`R[u]`-algebra maps out of the Legendre ring agree once they agree on $`\lambda`. -/
 @[ext]
 theorem algHom_ext' [Algebra R[X] S] {φ ψ : LegendreRing R →ₐ[R[X]] S}
     (h : φ (lambda R) = ψ (lambda R)) : φ = ψ :=
@@ -211,7 +226,8 @@ theorem algHom_ext' [Algebra R[X] S] {φ ψ : LegendreRing R →ₐ[R[X]] S}
 
 end lift
 
-/-- The Legendre ring is the localization `R[λ][(λ (λ - 1))⁻¹]` of the polynomial ring in `λ`. -/
+/-- The Legendre ring is the localization $`R[\lambda][(\lambda (\lambda - 1))^{-1}]` of the
+polynomial ring in $`\lambda`. -/
 noncomputable def equivLocalization :
     LegendreRing R ≃ₐ[R] Localization.Away (X * (X - 1) : R[X]) :=
   have hX : IsUnit (algebraMap R[X] (Localization.Away (X * (X - 1) : R[X])) X *
@@ -241,8 +257,8 @@ theorem equivLocalization_symm_algebraMap_X :
       lambda R :=
   (equivLocalization R).symm_apply_eq.mpr (equivLocalization_lambda R).symm
 
-/-- The identification `TauCeti.LegendreRing.equivLocalization` sends the coordinate `u` to
-`(λ² - λ + 1)³ / (λ (λ - 1))²`. -/
+/-- The identification {name}`TauCeti.LegendreRing.equivLocalization` sends the coordinate $`u` to
+$`(\lambda^2 - \lambda + 1)^3 / (\lambda (\lambda - 1))^2`. -/
 theorem equivLocalization_algebraMap_X :
     equivLocalization R (algebraMap R[X] (LegendreRing R) X) =
       IsLocalization.mk' (Localization.Away (X * (X - 1) : R[X])) ((X ^ 2 - X + 1) ^ 3 : R[X])
@@ -252,7 +268,7 @@ theorem equivLocalization_algebraMap_X :
 
 section anharmonic
 
-/-- The substitution `λ ↦ 1 - λ`, as an `R`-algebra endomorphism. -/
+/-- The substitution $`\lambda \mapsto 1 - \lambda`, as an {lean}`R`-algebra endomorphism. -/
 private noncomputable def oneSubAlgHom : LegendreRing R →ₐ[R] LegendreRing R :=
   lift (1 - lambda R) (by rw [← neg_sub]; exact (isUnit_lambda_sub_one R).neg)
     (by rw [sub_sub_cancel_left]; exact (isUnit_lambda R).neg)
@@ -272,7 +288,7 @@ private theorem oneSubAlgHom_comp_oneSubAlgHom :
       ((oneSubAlgHom R).toPolynomialAlgHom (oneSubAlgHom_algebraMap_X R)) = AlgHom.id R[X] _ :=
   algHom_ext' (by simp [oneSubAlgHom_lambda])
 
-/-- The substitution `λ ↦ λ⁻¹`, as an `R`-algebra endomorphism. -/
+/-- The substitution $`\lambda \mapsto \lambda^{-1}`, as an {lean}`R`-algebra endomorphism. -/
 private noncomputable def invAlgHom : LegendreRing R →ₐ[R] LegendreRing R :=
   lift (↑(isUnit_lambda R).unit⁻¹) (Units.isUnit _) (by
     have h : (↑(isUnit_lambda R).unit⁻¹ : LegendreRing R) - 1 =
@@ -316,11 +332,13 @@ private theorem invAlgHom_comp_invAlgHom :
     rwa [map_mul, map_one] at this
   linear_combination lambda R * h₁ - invAlgHom R i * hi
 
-/-- The substitution `λ ↦ 1 - λ`, an involution of the Legendre ring over the `u`-line. -/
+/-- The substitution $`\lambda \mapsto 1 - \lambda`, an involution of the Legendre ring over the
+$`u`-line. -/
 noncomputable def oneSubAut : LegendreRing R ≃ₐ[R[X]] LegendreRing R :=
   AlgEquiv.ofAlgHom _ _ (oneSubAlgHom_comp_oneSubAlgHom R) (oneSubAlgHom_comp_oneSubAlgHom R)
 
-/-- The substitution `λ ↦ λ⁻¹`, an involution of the Legendre ring over the `u`-line. -/
+/-- The substitution $`\lambda \mapsto \lambda^{-1}`, an involution of the Legendre ring over the
+$`u`-line. -/
 noncomputable def invAut : LegendreRing R ≃ₐ[R[X]] LegendreRing R :=
   AlgEquiv.ofAlgHom _ _ (invAlgHom_comp_invAlgHom R) (invAlgHom_comp_invAlgHom R)
 
@@ -335,7 +353,8 @@ theorem invAut_lambda : invAut R (lambda R) = ↑(isUnit_lambda R).unit⁻¹ := 
 theorem lambda_mul_invAut_lambda : lambda R * invAut R (lambda R) = 1 := by
   simp
 
-/-- The substitution `λ ↦ 1 / (1 - λ)` sends `λ` to an inverse of `1 - λ`. -/
+/-- The substitution $`\lambda \mapsto 1 / (1 - \lambda)` sends $`\lambda` to an inverse of
+$`1 - \lambda`. -/
 theorem oneSubAut_invAut_lambda_mul_one_sub_lambda :
     oneSubAut R (invAut R (lambda R)) * (1 - lambda R) = 1 := by
   have := congrArg (oneSubAut R) ((mul_comm _ _).trans (lambda_mul_invAut_lambda R))
@@ -349,10 +368,12 @@ theorem oneSubAut_oneSubAut (a : LegendreRing R) : oneSubAut R (oneSubAut R a) =
 theorem invAut_invAut (a : LegendreRing R) : invAut R (invAut R a) = a :=
   congr($(invAlgHom_comp_invAlgHom R) a)
 
-/-- The **anharmonic group**: the group of automorphisms of the Legendre ring over the `u`-line
-generated by `λ ↦ 1 - λ` and `λ ↦ 1 / λ`. Its elements are the six substitutions
-`λ ↦ λ, 1 - λ, 1 / λ, 1 / (1 - λ), (λ - 1) / λ, λ / (λ - 1)`
-(`TauCeti.LegendreRing.mem_anharmonicGroup_iff`), which coincide when `R` is the zero ring. -/
+/-- The *anharmonic group*: the group of automorphisms of the Legendre ring over the $`u`-line
+generated by $`\lambda \mapsto 1 - \lambda` and $`\lambda \mapsto 1 / \lambda`. Its elements are the
+six substitutions
+$`\lambda \mapsto \lambda, 1 - \lambda, 1 / \lambda, 1 / (1 - \lambda), (\lambda - 1) / \lambda, \lambda / (\lambda - 1)`
+({forward}`TauCeti.LegendreRing.mem_anharmonicGroup_iff`), which coincide when {lean}`R` is the zero
+ring. -/
 noncomputable def anharmonicGroup : Subgroup (LegendreRing R ≃ₐ[R[X]] LegendreRing R) :=
   Subgroup.closure {oneSubAut R, invAut R}
 
@@ -362,8 +383,9 @@ theorem oneSubAut_mem_anharmonicGroup : oneSubAut R ∈ anharmonicGroup R :=
 theorem invAut_mem_anharmonicGroup : invAut R ∈ anharmonicGroup R :=
   Subgroup.subset_closure (Set.mem_insert_of_mem _ rfl)
 
-/-- The involutions `σ : λ ↦ 1 - λ` and `τ : λ ↦ 1 / λ` satisfy the braid relation
-`σ τ σ = τ σ τ`: both send `λ` to `λ / (λ - 1)`. -/
+/-- The involutions $`\sigma : \lambda \mapsto 1 - \lambda` and
+$`\tau : \lambda \mapsto 1 / \lambda` satisfy the braid relation
+$`\sigma \tau \sigma = \tau \sigma \tau`: both send $`\lambda` to $`\lambda / (\lambda - 1)`. -/
 theorem oneSubAut_mul_invAut_mul_oneSubAut :
     oneSubAut R * invAut R * oneSubAut R = invAut R * oneSubAut R * invAut R := by
   refine AlgEquiv.coe_toAlgHom_injective (algHom_ext' ?_)
@@ -378,9 +400,11 @@ theorem oneSubAut_mul_invAut_mul_oneSubAut :
   refine (isUnit_lambda_mul_lambda_sub_one R).mul_right_cancel ?_
   linear_combination -(l ^ 2 * hτm + invAut R m * l * hi - l * hm)
 
-/-- The anharmonic group consists of the six substitutions `1`, `σ`, `τ`, `σ τ`, `τ σ` and
-`σ τ σ`, where `σ : λ ↦ 1 - λ` and `τ : λ ↦ 1 / λ`. They send `λ` to
-`λ, 1 - λ, 1 / λ, 1 / (1 - λ), (λ - 1) / λ, λ / (λ - 1)` respectively. -/
+/-- The anharmonic group consists of the six substitutions $`1`, $`\sigma`, $`\tau`, $`\sigma \tau`,
+$`\tau \sigma` and $`\sigma \tau \sigma`, where $`\sigma : \lambda \mapsto 1 - \lambda` and
+$`\tau : \lambda \mapsto 1 / \lambda`. They send $`\lambda` to
+$`\lambda, 1 - \lambda, 1 / \lambda, 1 / (1 - \lambda), (\lambda - 1) / \lambda, \lambda / (\lambda - 1)`
+respectively. -/
 theorem mem_anharmonicGroup_iff {g : LegendreRing R ≃ₐ[R[X]] LegendreRing R} :
     g ∈ anharmonicGroup R ↔ g = 1 ∨ g = oneSubAut R ∨ g = invAut R ∨
       g = oneSubAut R * invAut R ∨ g = invAut R * oneSubAut R ∨
@@ -417,15 +441,16 @@ instance : Finite (anharmonicGroup R) :=
     invAut R * oneSubAut R, oneSubAut R * invAut R * oneSubAut R}).subset fun _ hg ↦ by
       simpa using (mem_anharmonicGroup_iff R).mp hg
 
-/-- The sum of a point of the Legendre ring over the six substitutions `1`, `σ`, `τ`, `τ σ`, `σ τ`,
-`σ τ σ` of the anharmonic group, counted with multiplicity. -/
+/-- The sum of a point of the Legendre ring over the six substitutions $`1`, $`\sigma`, $`\tau`,
+$`\tau \sigma`, $`\sigma \tau`, $`\sigma \tau \sigma` of the anharmonic group, counted with
+multiplicity. -/
 private noncomputable def orbitSum : LegendreRing R →ₗ[R[X]] LegendreRing R :=
   let σ := (oneSubAut R).toLinearMap
   let τ := (invAut R).toLinearMap
   LinearMap.id + σ + τ + τ ∘ₗ σ + σ ∘ₗ τ + σ ∘ₗ τ ∘ₗ σ
 
-/-- The three products `s = r (1 - r)`, `r ∈ {λ, 1 / λ, 1 / (1 - λ)}`, have sum `3 - u` and sum
-of squares `u² - 6 u + 3`. -/
+/-- The three products $`s = r(1 - r)`, $`r \in \{\lambda, 1 / \lambda, 1 / (1 - \lambda)\}`, have
+sum $`3 - u` and sum of squares $`u^2 - 6 u + 3`. -/
 private theorem sum_and_sum_sq_eq :
     let l := lambda R
     let i := invAut R l
@@ -470,10 +495,10 @@ private theorem orbitSum_lambda_pow_mem {k : ℕ} (hk : k < 6) :
       simp only [map_sub, map_add, map_mul, map_pow, map_ofNat]
       linear_combination 5 * h₁ - 5 * h₂⟩
 
-/-- **The invariants of the anharmonic group.** If `6` is a nonzerodivisor of `R`, a point of the
-Legendre ring fixed by the substitutions `λ ↦ 1 - λ` and `λ ↦ 1 / λ` lies in `R[u]`. Thus the
-`u`-line, which is the `j`-line when `2` is invertible, is the quotient of the Legendre line by the
-anharmonic group. -/
+/-- *The invariants of the anharmonic group.* If $`6` is a nonzerodivisor of {lean}`R`, a point of
+the Legendre ring fixed by the substitutions $`\lambda \mapsto 1 - \lambda` and
+$`\lambda \mapsto 1 / \lambda` lies in $`R[u]`. Thus the $`u`-line, which is the $`j`-line when $`2`
+is invertible, is the quotient of the Legendre line by the anharmonic group. -/
 theorem isInvariant_anharmonicGroup (h6 : (6 : R) ∈ nonZeroDivisors R) :
     Algebra.IsInvariant R[X] (LegendreRing R) (anharmonicGroup R) := by
   refine ⟨fun a ha => ?_⟩
@@ -503,8 +528,8 @@ theorem isInvariant_anharmonicGroup (h6 : (6 : R) ∈ nonZeroDivisors R) :
 
 end anharmonic
 
-/-- The Legendre curve `y² = x (x - 1) (x - λ)` over the Legendre ring is elliptic when `2` is
-invertible. -/
+/-- The Legendre curve $`y^2 = x (x - 1) (x - \lambda)` over the Legendre ring is elliptic when $`2`
+is invertible. -/
 instance [Invertible (2 : R)] : (freyCurve (1 : LegendreRing R) (-lambda R)).IsElliptic := by
   rw [isElliptic_freyCurve_iff]
   refine ⟨(isUnit_of_invertible (2 : R)).map (algebraMap R (LegendreRing R)), isUnit_one,
@@ -512,8 +537,8 @@ instance [Invertible (2 : R)] : (freyCurve (1 : LegendreRing R) (-lambda R)).IsE
   rw [← sub_eq_add_neg, ← neg_sub]
   exact (isUnit_lambda_sub_one R).neg
 
-/-- The `j`-invariant of the Legendre curve `y² = x (x - 1) (x - λ)` is
-`2⁸ (λ² - λ + 1)³ / (λ² (λ - 1)²) = 2⁸ u`. -/
+/-- The $`j`-invariant of the Legendre curve $`y^2 = x (x - 1) (x - \lambda)` is
+$`2^8 (\lambda^2 - \lambda + 1)^3 / (\lambda^2 (\lambda - 1)^2) = 2^8 u`. -/
 theorem freyCurve_one_neg_lambda_j [Invertible (2 : R)] :
     (freyCurve (1 : LegendreRing R) (-lambda R)).j =
       256 * algebraMap R[X] (LegendreRing R) X := by

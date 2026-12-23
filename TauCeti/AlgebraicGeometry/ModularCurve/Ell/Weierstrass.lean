@@ -8,20 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.OfWeierstrass
 public import TauCeti.AlgebraicGeometry.ModularCurve.Ell
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.VariableChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass equations in the category of elliptic curves
 
-An elliptic Weierstrass equation over `R` gives an object of `Ell/Spec R` over the identity
-(`toEllObj`). Changes of variables induce isomorphisms of these objects
-(`toEllObjVariableChangeIso`). Every arrow between them comes from a unique change of variables
-(`EllObj.Hom.existsUnique_variableChange_of_toEllObj_hom`). The formulas for the isomorphism and
-its inverse identify their maps on total spaces with the maps on projective models.
+An elliptic Weierstrass equation over $`R` gives an object of $`\mathrm{Ell}/\operatorname{Spec} R`
+over the identity ({forward (full := WeierstrassCurve.toEllObj)}`toEllObj`). Changes of variables
+induce isomorphisms of these objects
+({forward (full := WeierstrassCurve.toEllObjVariableChangeIso)}`toEllObjVariableChangeIso`). Every
+arrow between them comes from a unique change of variables
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.Hom.existsUnique_variableChange_of_toEllObj_hom)}`EllObj.Hom.existsUnique_variableChange_of_toEllObj_hom`).
+The formulas for the isomorphism and its inverse identify their maps on total spaces with the maps
+on projective models.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Chapter 4, for `Ell`.
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1,
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Chapter 4, for $`\mathrm{Ell}`.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.1,
   for changes of Weierstrass coordinates.
 -/
 
@@ -36,14 +42,15 @@ namespace WeierstrassCurve
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R) [W.IsElliptic]
 
 -- Arrows below need the base and the total space to reduce to Spec R and the Weierstrass model.
-/-- The elliptic curve of a Weierstrass equation over the identity of `Spec R`. -/
+/-- The elliptic curve of a Weierstrass equation over the identity of $`\operatorname{Spec} R`. -/
 @[simps]
 noncomputable abbrev toEllObj : EllObj (Spec (.of R)) :=
   ⟨_, 𝟙 _, W.toEllipticCurveGeom⟩
 
 variable (C : VariableChange R)
 
-/-- The pointed isomorphism from the transformed equation to the original in `Ell/Spec R`. -/
+/-- The pointed isomorphism from the transformed equation to the original in
+$`\mathrm{Ell}/\operatorname{Spec} R`. -/
 noncomputable def toEllObjVariableChangeIso : (C • W).toEllObj ≅ W.toEllObj :=
   let f : (C • W).toEllObj ⟶ W.toEllObj := {
     base := 𝟙 _
@@ -91,7 +98,7 @@ variable {R : Type u} [CommRing R] {W V : WeierstrassCurve R} [W.IsElliptic] [V.
 theorem toEllObj_hom_base (f : V.toEllObj ⟶ W.toEllObj) : f.base = 𝟙 _ := by
   simpa only [toEllObj_structureMap, Category.comp_id] using f.base_structureMap
 
-/-- Every arrow between elliptic Weierstrass equations over the identity of `Spec R`
+/-- Every arrow between elliptic Weierstrass equations over the identity of $`\operatorname{Spec} R`
 is induced on projective models by a unique change of variables. -/
 private theorem existsUnique_variableChange_of_toEllObj_hom_total (f : V.toEllObj ⟶ W.toEllObj) :
     ∃! C : VariableChange R, ∃ h : C • W = V,
@@ -109,8 +116,8 @@ private theorem existsUnique_variableChange_of_toEllObj_hom_total (f : V.toEllOb
     simp only [e, Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc]
     rw [f.zero_total_assoc, hb, Category.id_comp, zero_toEllipticCurveGeomIso_hom]
 
-/-- Every arrow over the identity between Weierstrass objects in `Ell/Spec R`
-is the isomorphism induced by a unique change of variables. -/
+/-- Every arrow over the identity between Weierstrass objects in
+$`\mathrm{Ell}/\operatorname{Spec} R` is the isomorphism induced by a unique change of variables. -/
 theorem existsUnique_variableChange_of_toEllObj_hom (f : V.toEllObj ⟶ W.toEllObj) :
     ∃! C : VariableChange R, ∃ h : C • W = V,
       f = eqToHom (by clear f; subst V; rfl) ≫ (W.toEllObjVariableChangeIso C).hom := by

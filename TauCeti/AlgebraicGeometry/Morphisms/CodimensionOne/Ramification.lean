@@ -18,59 +18,67 @@ import TauCeti.AlgebraicGeometry.Scheme.DiscreteValuationStalk
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
 import TauCeti.RingTheory.DiscreteValuationRing.BaseChange.TamelyRamified
 import TauCeti.RingTheory.DiscreteValuationRing.BaseChange.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified and tamely ramified covers in codimension one
 
-Let `X` be a scheme, `U ⊆ X` an open subscheme and `f : Y ⟶ U` a morphism, typically a finite
-étale cover of `U`. Following Stacks, Section 58.31, `Y` is *unramified* (resp. *tamely
-ramified*) *over `X` in codimension one* if for every codimension-one point `ξ ∉ U` of `X` the
-generic fibre of `Y` over `Spec 𝒪_{X,ξ}` is unramified (resp. tamely ramified) with respect to
-`𝒪_{X,ξ}`, in the sense of `TauCeti.Algebra.IsUnramifiedWRT` (resp.
-`TauCeti.Algebra.IsTamelyRamifiedWRT`).
+Let $`X` be a scheme, $`U \subseteq X` an open subscheme and $`f : Y \longrightarrow U` a morphism,
+typically a finite étale cover of $`U`. Following Stacks, Section 58.31, $`Y` is _unramified_ (resp.
+*tamely ramified*) _over $`X` in codimension one_ if for every codimension-one point $`\xi \notin U`
+of $`X` the generic fibre of $`Y` over $`\operatorname{Spec} \mathcal{O}_{X,\xi}` is unramified
+(resp. tamely ramified) with respect to $`\mathcal{O}_{X,\xi}`, in the sense of
+{name}`TauCeti.Algebra.IsUnramifiedWRT` (resp. {name}`TauCeti.Algebra.IsTamelyRamifiedWRT`).
 
-Stacks writes the generic fibre as `Y ×_U Spec K_ξ = Spec L_ξ`, where `K_ξ` is the fraction field
-of the discrete valuation ring `𝒪_{X,ξ}`, and asks the condition of each field factor of the
-finite separable `K_ξ`-algebra `L_ξ`. Here the condition is stated pointwise. The points of
-`Spec 𝒪_{X,ξ}` map bijectively onto the generizations of `ξ`; for a discrete valuation ring the
-only one other than `ξ` is the image `η` of the generic point, and `κ(η)` is `K_ξ`
-(`TauCeti.AlgebraicGeometry.Scheme.isFractionRing_residueField_of_specializes`). The field
-factors of `L_ξ` are the residue fields `κ(y)` of the points `y` of `Y` over `η`, as
-`𝒪_{X,ξ}`-algebras through `𝒪_{X,ξ} ⟶ κ(η) ⟶ κ(y)`. So the definitions ask, for every `y : Y`
-whose image in `X` generizes `ξ`, that `κ(y)` be unramified (resp. tamely ramified) with respect
-to `𝒪_{X,ξ}`. Since `ξ ∉ U`, such an image is never `ξ` itself.
+Stacks writes the generic fibre as
+$`Y \times_U \operatorname{Spec} K_{\xi} = \operatorname{Spec} L_{\xi}`, where $`K_{\xi}` is the
+fraction field of the discrete valuation ring $`\mathcal{O}_{X,\xi}`, and asks the condition of each
+field factor of the finite separable $`K_{\xi}`-algebra $`L_{\xi}`. Here the condition is stated
+pointwise. The points of $`\operatorname{Spec} \mathcal{O}_{X,\xi}` map bijectively onto the
+generizations of $`\xi`; for a discrete valuation ring the only one other than $`\xi` is the image
+$`\eta` of the generic point, and $`\kappa(\eta)` is $`K_{\xi}`
+({name}`TauCeti.AlgebraicGeometry.Scheme.isFractionRing_residueField_of_specializes`). The field
+factors of $`L_{\xi}` are the residue fields $`\kappa(y)` of the points $`y` of $`Y` over $`\eta`,
+as $`\mathcal{O}_{X,\xi}`-algebras through
+$`\mathcal{O}_{X,\xi} \longrightarrow \kappa(\eta) \longrightarrow \kappa(y)`. So the definitions
+ask, for every $`y : Y` whose image in $`X` generizes $`\xi`, that $`\kappa(y)` be unramified (resp.
+tamely ramified) with respect to $`\mathcal{O}_{X,\xi}`. Since $`\xi \notin U`, such an image is
+never $`\xi` itself.
 
-Hypotheses such as `X` locally Noetherian, `U` dense, `f` finite étale and `𝒪_{X,ξ}` a discrete
-valuation ring are carried by the statements that use them, not by the definitions.
+Hypotheses such as $`X` locally Noetherian, $`U` dense, $`f` finite étale and $`\mathcal{O}_{X,\xi}`
+a discrete valuation ring are carried by the statements that use them, not by the definitions.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.IsUnramifiedInCodimOne f`: `f : Y ⟶ U` is unramified over `X`
-  in codimension one.
-* `AlgebraicGeometry.Scheme.Hom.IsTamelyRamifiedInCodimOne f`: `f : Y ⟶ U` is tamely ramified
-  over `X` in codimension one.
+* {forward_lean}`AlgebraicGeometry.Scheme.Hom.IsUnramifiedInCodimOne f`: $`f : Y \longrightarrow U`
+  is unramified over $`X` in codimension one.
+* {forward_lean}`AlgebraicGeometry.Scheme.Hom.IsTamelyRamifiedInCodimOne f`:
+  $`f : Y \longrightarrow U` is tamely ramified over $`X` in codimension one.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.IsUnramifiedInCodimOne.isTamelyRamifiedInCodimOne`: unramified
-  in codimension one implies tamely ramified in codimension one.
-* `AlgebraicGeometry.Scheme.Hom.isUnramifiedInCodimOne_of_isOpenImmersion`: if the codimension
-  one points outside `U` have regular local rings, every open subscheme of `U`, for instance the
-  trivial cover `𝟙 U`, is unramified over `X` in codimension one.
-* `AlgebraicGeometry.Scheme.Hom.IsUnramifiedInCodimOne.baseChange` and
-  `AlgebraicGeometry.Scheme.Hom.IsTamelyRamifiedInCodimOne.baseChange`: being unramified, resp.
-  tamely ramified, in codimension one is stable under base change along `g : X' ⟶ X`, if `g` maps
-  the codimension-one points of `X'` outside `g⁻¹ U` to codimension-one points of `X`, and the
-  local rings at these points are discrete valuation rings (Stacks, Lemma 58.31.1 (0EYD)).
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsUnramifiedInCodimOne.isTamelyRamifiedInCodimOne`:
+  unramified in codimension one implies tamely ramified in codimension one.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isUnramifiedInCodimOne_of_isOpenImmersion`: if the
+  codimension one points outside $`U` have regular local rings, every open subscheme of $`U`, for
+  instance the trivial cover $`\mathbb{1}_U`, is unramified over $`X` in codimension one.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsUnramifiedInCodimOne.baseChange` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.IsTamelyRamifiedInCodimOne.baseChange`: being unramified,
+  resp. tamely ramified, in codimension one is stable under base change along
+  $`g : X' \longrightarrow X`, if $`g` maps the codimension-one points of $`X'` outside $`g^{-1} U`
+  to codimension-one points of $`X`, and the local rings at these points are discrete valuation
+  rings (Stacks, Lemma 58.31.1 (0EYD)).
 
-The base change theorems reduce to the base change of unramified, resp. tamely ramified,
-extensions of discrete valuation rings, `TauCeti.Algebra.IsUnramifiedWRT.baseChange` and
-`TauCeti.Algebra.IsTamelyRamifiedWRT.baseChange` (Stacks, Lemma 15.116.9 (0EXY)):
-for a point `y'` of the base change over `y ∈ Y`, the residue field `κ(y')` is a quotient of
-`κ(x') ⊗[κ(x)] κ(y)`, where `x` and `x'` are the images of `y` and `y'` in `X` and `X'`
-(`AlgebraicGeometry.Scheme.Pullback.closure_range_residueFieldMap_eq_top`). Because the
-definitions are pointwise, Stacks' hypotheses that `X` and `X'` are locally Noetherian and that
-`g⁻¹ U` is dense are not needed.
+The base change theorems reduce to the base change of unramified, resp. tamely ramified, extensions
+of discrete valuation rings, {name}`TauCeti.Algebra.IsUnramifiedWRT.baseChange` and
+{name}`TauCeti.Algebra.IsTamelyRamifiedWRT.baseChange` (Stacks, Lemma 15.116.9 (0EXY)): for a point
+$`y'` of the base change over $`y \in Y`, the residue field $`\kappa(y')` is a quotient of
+$`\kappa(x') \otimes_{\kappa(x)} \kappa(y)`, where $`x` and $`x'` are the images of $`y` and $`y'`
+in $`X` and $`X'` ({name}`AlgebraicGeometry.Scheme.Pullback.closure_range_residueFieldMap_eq_top`).
+Because the definitions are pointwise, Stacks' hypotheses that $`X` and $`X'` are locally Noetherian
+and that $`g^{-1} U` is dense are not needed.
 
 ## References
 
@@ -89,11 +97,14 @@ universe u
 
 variable {X Y : Scheme.{u}} {U : X.Opens} (f : Y ⟶ U)
 
-/-- `f : Y ⟶ U` is **unramified over `X` in codimension one**: for every codimension-one point `ξ`
-of `X` outside `U` and every point `y` of `Y` whose image in `X` generizes `ξ`, the residue field
-`κ(y)` is unramified with respect to `𝒪_{X,ξ}`, as an algebra through `𝒪_{X,ξ} ⟶ κ(f y) ⟶ κ(y)`.
-For `f` finite étale and `𝒪_{X,ξ}` a discrete valuation ring, these residue fields are the field
-factors of the generic fibre `L_ξ` of `Y` over `Spec 𝒪_{X,ξ}`. -/
+/-- $`f : Y \longrightarrow U` is *unramified over {lean}`X` in codimension one*: for every
+codimension-one point $`\xi` of {lean}`X` outside {lean}`U` and every point $`y` of {lean}`Y` whose
+image in {lean}`X` generizes $`\xi`, the residue field $`\kappa(y)` is unramified with respect to
+$`\mathcal{O}_{X,\xi}`, as an algebra through
+$`\mathcal{O}_{X,\xi} \longrightarrow \kappa(f y) \longrightarrow \kappa(y)`. For {lean}`f` finite
+étale and $`\mathcal{O}_{X,\xi}` a discrete valuation ring, these residue fields are the field
+factors of the generic fibre $`L_{\xi}` of {lean}`Y` over
+$`\operatorname{Spec} \mathcal{O}_{X,\xi}`. -/
 @[stacks 0BSE "unramified over `X` in codimension one, stated on residue fields of points"]
 def IsUnramifiedInCodimOne : Prop :=
   ∀ ξ : CodimensionOnePoint X, (ξ : X) ∉ U → ∀ (y : Y) (h : (f ≫ U.ι) y ⤳ ξ),
@@ -101,11 +112,14 @@ def IsUnramifiedInCodimOne : Prop :=
       (f ≫ U.ι).residueFieldMap y).hom.toAlgebra
     TauCeti.Algebra.IsUnramifiedWRT (X.presheaf.stalk ξ) (Y.residueField y)
 
-/-- `f : Y ⟶ U` is **tamely ramified over `X` in codimension one**: for every codimension-one point
-`ξ` of `X` outside `U` and every point `y` of `Y` whose image in `X` generizes `ξ`, the residue
-field `κ(y)` is tamely ramified with respect to `𝒪_{X,ξ}`, as an algebra through
-`𝒪_{X,ξ} ⟶ κ(f y) ⟶ κ(y)`. For `f` finite étale and `𝒪_{X,ξ}` a discrete valuation ring, these
-residue fields are the field factors of the generic fibre `L_ξ` of `Y` over `Spec 𝒪_{X,ξ}`. -/
+/-- $`f : Y \longrightarrow U` is *tamely ramified over {lean}`X` in codimension one*: for every
+codimension-one point $`\xi` of {lean}`X` outside {lean}`U` and every point $`y` of {lean}`Y` whose
+image in {lean}`X` generizes $`\xi`, the residue field $`\kappa(y)` is tamely ramified with respect
+to $`\mathcal{O}_{X,\xi}`, as an algebra through
+$`\mathcal{O}_{X,\xi} \longrightarrow \kappa(f y) \longrightarrow \kappa(y)`. For {lean}`f` finite
+étale and $`\mathcal{O}_{X,\xi}` a discrete valuation ring, these residue fields are the field
+factors of the generic fibre $`L_{\xi}` of {lean}`Y` over
+$`\operatorname{Spec} \mathcal{O}_{X,\xi}`. -/
 @[stacks 0BSE "tamely ramified over `X` in codimension one, stated on residue fields of points"]
 def IsTamelyRamifiedInCodimOne : Prop :=
   ∀ ξ : CodimensionOnePoint X, (ξ : X) ∉ U → ∀ (y : Y) (h : (f ≫ U.ι) y ⤳ ξ),
@@ -113,7 +127,7 @@ def IsTamelyRamifiedInCodimOne : Prop :=
       (f ≫ U.ι).residueFieldMap y).hom.toAlgebra
     TauCeti.Algebra.IsTamelyRamifiedWRT (X.presheaf.stalk ξ) (Y.residueField y)
 
-/-- Unfolds `IsUnramifiedInCodimOne` to its condition on the residue fields of points. -/
+/-- Unfolds {name}`IsUnramifiedInCodimOne` to its condition on the residue fields of points. -/
 theorem isUnramifiedInCodimOne_def :
     f.IsUnramifiedInCodimOne ↔
       ∀ ξ : CodimensionOnePoint X, (ξ : X) ∉ U → ∀ (y : Y) (h : (f ≫ U.ι) y ⤳ ξ),
@@ -122,7 +136,7 @@ theorem isUnramifiedInCodimOne_def :
         TauCeti.Algebra.IsUnramifiedWRT (X.presheaf.stalk ξ) (Y.residueField y) :=
   Iff.rfl
 
-/-- Unfolds `IsTamelyRamifiedInCodimOne` to its condition on the residue fields of points. -/
+/-- Unfolds {name}`IsTamelyRamifiedInCodimOne` to its condition on the residue fields of points. -/
 theorem isTamelyRamifiedInCodimOne_def :
     f.IsTamelyRamifiedInCodimOne ↔
       ∀ ξ : CodimensionOnePoint X, (ξ : X) ∉ U → ∀ (y : Y) (h : (f ≫ U.ι) y ⤳ ξ),
@@ -133,17 +147,18 @@ theorem isTamelyRamifiedInCodimOne_def :
 
 variable {f}
 
-/-- A cover unramified over `X` in codimension one is tamely ramified over `X` in codimension
-one. -/
+/-- A cover unramified over {lean}`X` in codimension one is tamely ramified over {lean}`X` in
+codimension one. -/
 theorem IsUnramifiedInCodimOne.isTamelyRamifiedInCodimOne (hf : f.IsUnramifiedInCodimOne) :
     f.IsTamelyRamifiedInCodimOne := fun ξ hξ y h ↦
   letI := (X.presheaf.stalkSpecializes h ≫ X.residue _ ≫
     (f ≫ U.ι).residueFieldMap y).hom.toAlgebra
   (hf ξ hξ y h).isTamelyRamifiedWRT
 
-/-- If the local rings of `X` at the codimension-one points outside `U` are regular, so discrete
-valuation rings, then an open immersion into `U`, for instance the trivial cover `𝟙 U`, is
-unramified over `X` in codimension one: each residue field `κ(y)` is the fraction field `K_ξ`. -/
+/-- If the local rings of {lean}`X` at the codimension-one points outside {lean}`U` are regular, so
+discrete valuation rings, then an open immersion into {lean}`U`, for instance the trivial cover
+{lean}`𝟙 U`, is unramified over {lean}`X` in codimension one: each residue field $`\kappa(y)` is the
+fraction field $`K_{\xi}`. -/
 theorem isUnramifiedInCodimOne_of_isOpenImmersion [IsOpenImmersion f]
     (hX : ∀ ξ : CodimensionOnePoint X, (ξ : X) ∉ U → IsRegularLocalRing (X.presheaf.stalk ξ)) :
     f.IsUnramifiedInCodimOne := by
@@ -188,12 +203,13 @@ private lemma residueFieldMap_fst_comp_eq {X' : Scheme.{u}} {g : X' ⟶ X}
   -- The two sides differ only by associativity of composition, which holds definitionally.
   rfl
 
-/-- Let `P` be a property of algebras `L` over a discrete valuation ring `A` that passes to the
-factors of `K' ⊗[K] L`, in the form of `TauCeti.Algebra.IsUnramifiedWRT.baseChange`. If `P` holds
-of the residue field of every point of `Y` over a generization of a codimension-one point `ξ ∉ U`
-of `X`, as an algebra over `𝒪_{X,ξ}`, then the same holds for the base change of `f` along `g`,
-under the hypotheses of Stacks, Lemma 58.31.1. This is the common part of the unramified and tame
-cases of that lemma. -/
+/-- Let {lean}`P` be a property of algebras $`L` over a discrete valuation ring $`A` that passes to
+the factors of $`K' \otimes_{K} L`, in the form of
+{name}`TauCeti.Algebra.IsUnramifiedWRT.baseChange`. If {lean}`P` holds of the residue field of every
+point of {lean}`Y` over a generization of a codimension-one point $`\xi \notin U` of {lean}`X`, as
+an algebra over $`\mathcal{O}_{X,\xi}`, then the same holds for the base change of {lean}`f` along
+{lean}`g`, under the hypotheses of Stacks, Lemma 58.31.1. This is the common part of the unramified
+and tame cases of that lemma. -/
 private theorem forall_residueField_baseChange
     (P : ∀ (A L : Type u) [CommRing A] [IsLocalRing A] [Field L] [Algebra A L], Prop)
     (hP : ∀ {A K L A' K' L' : Type u}
@@ -292,11 +308,13 @@ private theorem forall_residueField_baseChange
     exact ⟨k, hk⟩
   exact hP (hf ξ hξU y h) _ hφ
 
-/-- **Base change of covers unramified in codimension one.** Let `f : Y ⟶ U` be unramified over
-`X` in codimension one, formally unramified and locally of finite type (for instance finite
-étale), and let `g : X' ⟶ X` map each codimension-one point `ξ'` of `X'` outside `g⁻¹ U` to a
-codimension-one point of `X`, with `𝒪_{X,g ξ'}` and `𝒪_{X',ξ'}` regular, so discrete valuation
-rings. Then the base change `Y ×_U g⁻¹ U ⟶ g⁻¹ U` is unramified over `X'` in codimension one. -/
+/-- *Base change of covers unramified in codimension one.* Let $`f : Y \longrightarrow U` be
+unramified over {lean}`X` in codimension one, formally unramified and locally of finite type (for
+instance finite étale), and let $`g : X' \longrightarrow X` map each codimension-one point $`\xi'`
+of {lean}`X'` outside $`g^{-1} U` to a codimension-one point of {lean}`X`, with
+$`\mathcal{O}_{X,g \xi'}` and $`\mathcal{O}_{X',\xi'}` regular, so discrete valuation rings. Then
+the base change $`Y \times_U g^{-1} U \longrightarrow g^{-1} U` is unramified over {lean}`X'` in
+codimension one. -/
 @[stacks 0EYD "unramified case"]
 theorem IsUnramifiedInCodimOne.baseChange [FormallyUnramified f] [LocallyOfFiniteType f]
     (hf : f.IsUnramifiedInCodimOne)
@@ -309,12 +327,13 @@ theorem IsUnramifiedInCodimOne.baseChange [FormallyUnramified f] [LocallyOfFinit
   forall_residueField_baseChange (f := f) g
     (fun A L _ _ _ _ ↦ TauCeti.Algebra.IsUnramifiedWRT A L) (fun h ↦ h.baseChange) hf hg hX hX'
 
-/-- **Base change of covers tamely ramified in codimension one.** Let `f : Y ⟶ U` be tamely
-ramified over `X` in codimension one, formally unramified and locally of finite type (for instance
-finite étale), and let `g : X' ⟶ X` map each codimension-one point `ξ'` of `X'` outside `g⁻¹ U` to
-a codimension-one point of `X`, with `𝒪_{X,g ξ'}` and `𝒪_{X',ξ'}` regular, so discrete valuation
-rings. Then the base change `Y ×_U g⁻¹ U ⟶ g⁻¹ U` is tamely ramified over `X'` in codimension
-one. -/
+/-- *Base change of covers tamely ramified in codimension one.* Let $`f : Y \longrightarrow U` be
+tamely ramified over {lean}`X` in codimension one, formally unramified and locally of finite type
+(for instance finite étale), and let $`g : X' \longrightarrow X` map each codimension-one point
+$`\xi'` of {lean}`X'` outside $`g^{-1} U` to a codimension-one point of {lean}`X`, with
+$`\mathcal{O}_{X,g \xi'}` and $`\mathcal{O}_{X',\xi'}` regular, so discrete valuation rings. Then
+the base change $`Y \times_U g^{-1} U \longrightarrow g^{-1} U` is tamely ramified over {lean}`X'`
+in codimension one. -/
 @[stacks 0EYD "tame case"]
 theorem IsTamelyRamifiedInCodimOne.baseChange [FormallyUnramified f] [LocallyOfFiniteType f]
     (hf : f.IsTamelyRamifiedInCodimOne)

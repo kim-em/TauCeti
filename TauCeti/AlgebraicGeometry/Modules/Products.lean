@@ -8,16 +8,20 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Types.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of products of modules on a scheme
 
-Limits of `𝒪_X`-modules are computed on sections: taking sections over an open `U` preserves
-limits. In particular the sections over `U` of a product `∏ⱼ Fⱼ` of `𝒪_X`-modules are the
-families of sections of the factors. This file records the consequence used to compute modules
-assembled as products of modules supported on disjoint open sets: if every factor other than
-`Fᵢ` has no nonzero section over `U`, then the projection `Γ(∏ⱼ Fⱼ, U) → Γ(Fᵢ, U)` is bijective
-(`AlgebraicGeometry.Scheme.Modules.bijective_app_π_of_subsingleton`).
+Limits of $`\mathcal{O}_X`-modules are computed on sections: taking sections over an open $`U`
+preserves limits. In particular the sections over $`U` of a product $`\prod_j F_j` of
+$`\mathcal{O}_X`-modules are the families of sections of the factors. This file records the
+consequence used to compute modules assembled as products of modules supported on disjoint open
+sets: if every factor other than $`F_i` has no nonzero section over $`U`, then the projection
+$`\Gamma(\prod_j F_j, U) \to \Gamma(F_i, U)` is bijective
+({forward}`AlgebraicGeometry.Scheme.Modules.bijective_app_π_of_subsingleton`).
 
 -/
 
@@ -31,9 +35,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- Over an open `U` on which every factor other than `F i` has only the zero section, the
-projection from the sections of a product of `𝒪_X`-modules to the sections of `F i` is
-bijective. -/
+/-- Over an open {lean}`U` on which every factor other than {lean}`F i` has only the zero section,
+the projection from the sections of a product of $`\mathcal{O}_X`-modules to the sections of
+{lean}`F i` is bijective. -/
 theorem bijective_app_π_of_subsingleton {ι : Type v} [Small.{u} ι] (F : ι → X.Modules)
     [HasProduct F] (i : ι) (U : X.Opens) (h : ∀ j ≠ i, Subsingleton Γ(F j, U)) :
     Function.Bijective ((Pi.π F i).app U) := by

@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 import TauCeti.Topology.Sheaves.ClosedEmbedding
 
+set_option doc.verso true
+
 /-!
 # Exact pushforward of modules along closed immersions
 
@@ -17,11 +19,11 @@ injective-resolution computations of higher direct images without any quasicoher
 or flatness assumption on the coefficient.
 
 Exactness is reflected by the exact faithful functor to abelian sheaves, using
-`TauCeti.Topology.exact_pushforward_of_isClosedEmbedding` on their underlying spaces.
+{name}`TauCeti.Topology.exact_pushforward_of_isClosedEmbedding` on their underlying spaces.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, III, Lemma 2.10.
+* R. Hartshorne, _Algebraic Geometry_, III, Lemma 2.10.
 -/
 
 public section

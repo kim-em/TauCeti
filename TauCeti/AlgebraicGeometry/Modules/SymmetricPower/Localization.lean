@@ -9,13 +9,16 @@ public import TauCeti.AlgebraicGeometry.Modules.Localization
 public import TauCeti.Algebra.Category.ModuleCat.Presheaf.SymmetricPower.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Localization
 
+set_option doc.verso true
+
 /-!
 # Symmetric powers of sections on basic affine opens
 
-For a quasicoherent module `M`, an affine open `U`, and a regular function `f` on `U`, the
-restriction from `Symⁿ Γ(M,U)` to `Symⁿ Γ(M,D(f))` is localization at the powers of `f`.
-The symmetric powers use the respective rings of regular functions, and the map is the actual
-restriction of `PresheafOfModulesOfCommRing.symmetricPower`.
+For a quasicoherent module $`M`, an affine open $`U`, and a regular function $`f` on $`U`, the
+restriction from $`\operatorname{Sym}^n \Gamma(M,U)` to $`\operatorname{Sym}^n \Gamma(M,D(f))` is
+localization at the powers of $`f`. The symmetric powers use the respective rings of regular
+functions, and the map is the actual restriction of
+{name}`PresheafOfModulesOfCommRing.symmetricPower`.
 
 This computes the sectionwise symmetric-power presheaf on an affine basis. It does not identify
 the symmetric power of sections with sections of the sheafified symmetric power on arbitrary
@@ -23,7 +26,7 @@ opens. The computation supplies the localization compatibility used in that affi
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Lemma II.5.3.
+* R. Hartshorne, _Algebraic Geometry_, Lemma II.5.3.
 -/
 
 public section

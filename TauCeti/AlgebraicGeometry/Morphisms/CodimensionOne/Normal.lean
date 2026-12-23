@@ -10,23 +10,26 @@ public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import Mathlib.RingTheory.IntegralClosure.GoingDown
 public import TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Codimension of points under integral morphisms to a normal scheme
 
-Let `f : X ⟶ Y` be an integral dominant morphism of integral schemes with `Y` normal. Then `f`
-preserves the codimension of every point, and in particular sends points of codimension one to
-points of codimension one. This supplies the input `hf` of
-`AlgebraicGeometry.Scheme.Hom.codimensionOneMap`. Without normality of `Y` this fails
-(Stacks, Section 110.19 (02JE)).
-Normality makes the target reduced, so dominance implies scheme-theoretic dominance.
+Let $`f : X \longrightarrow Y` be an integral dominant morphism of integral schemes with $`Y`
+normal. Then $`f` preserves the codimension of every point, and in particular sends points of
+codimension one to points of codimension one. This supplies the input hypothesis of
+{name}`AlgebraicGeometry.Scheme.Hom.codimensionOneMap`. Without normality of $`Y` this fails
+(Stacks, Section 110.19 (02JE)). Normality makes the target reduced, so dominance implies
+scheme-theoretic dominance.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.coheight_apply_eq_coheight`: an integral dominant morphism of
-  integral schemes with normal target preserves the coheight of every point.
-* `AlgebraicGeometry.Scheme.Hom.coheight_apply_eq_one_of_coheight_eq_one`: in particular it sends
-  points of coheight one to points of coheight one.
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_apply_eq_coheight`: an integral dominant morphism
+  of integral schemes with normal target preserves the coheight of every point.
+* {forward}`AlgebraicGeometry.Scheme.Hom.coheight_apply_eq_one_of_coheight_eq_one`: in particular it
+  sends points of coheight one to points of coheight one.
 
 ## References
 
@@ -34,10 +37,16 @@ Normality makes the target reduced, so dominance implies scheme-theoretic domina
   [Section 110.19](https://stacks.math.columbia.edu/tag/02JE).
 * Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0), `lean/Pcf/Bounding/SchemeDynamics.lean`:
-  `coheight_apply_eq_coheight` is its `Pcf.coheight_apply_eq_of_finite_dominant_normal`, whose
-  ring-level step is its `Pcf.height_under_eq_of_finite_of_normal`
-  (`lean/Pcf/Bounding/Divisors.lean`).
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Bounding/SchemeDynamics.lean][SchemeDynamics]:
+  {forward (full := AlgebraicGeometry.Scheme.Hom.coheight_apply_eq_coheight)}`coheight_apply_eq_coheight`
+  is its lemma on the coheight of points under finite dominant morphisms to normal schemes, whose
+  ring-level step is its lemma on the height of the contracted prime under a finite extension of a
+  normal domain ([lean/Pcf/Bounding/Divisors.lean][Divisors]).
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[SchemeDynamics]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/SchemeDynamics.lean
+[Divisors]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean
 -/
 
 public section

@@ -20,93 +20,105 @@ import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.RingTheory.Flat.Noetherian
 import TauCeti.RingTheory.Unramified.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified, étale and quasi-finite at a point, read off from the stalk map
 
-For a morphism of schemes `f : X ⟶ Y` and a point `x : X`, the Stacks Project calls `f`
-*unramified at `x`* (Definition 29.36.1 (02G4)) if `x` has an open neighbourhood `U` such that
-`U.ι ≫ f` is locally of finite type and formally unramified, and *étale at `x`* (Definition
-29.37.1 (02GI)) if `x` has an open neighbourhood `U` such that `U.ι ≫ f` is étale. This file
-shows that both conditions only depend on the stalk map `f.stalkMap x`:
+For a morphism of schemes $`f : X \longrightarrow Y` and a point $`x : X`, the Stacks Project calls
+$`f` _unramified at $`x`_ (Definition 29.36.1 (02G4)) if $`x` has an open neighbourhood $`U` such
+that {name}`AlgebraicGeometry.Scheme.Opens.ι` of $`U` composed with $`f` is locally of finite type
+and formally unramified, and _étale at $`x`_ (Definition 29.37.1 (02GI)) if $`x` has an open
+neighbourhood $`U` such that {name}`AlgebraicGeometry.Scheme.Opens.ι` of $`U` composed with $`f` is
+étale. This file shows that both conditions only depend on the stalk map
+{name}`AlgebraicGeometry.Scheme.Hom.stalkMap` of $`f` at $`x`:
 
-* for `f` locally of finite type, `f` is unramified at `x` iff `f.stalkMap x` is formally
-  unramified (`AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap`);
-* for `f` locally of finite presentation, `f` is étale at `x` iff `f.stalkMap x` is flat and
-  formally unramified (`AlgebraicGeometry.Scheme.Hom.etaleAt_iff_stalkMap`, Stacks, Lemma
-  29.37.15 (02GU), conditions (1) and (4)).
+* for $`f` locally of finite type, $`f` is unramified at $`x` iff
+  {name}`AlgebraicGeometry.Scheme.Hom.stalkMap` of $`f` at $`x` is formally unramified
+  ({forward}`AlgebraicGeometry.Scheme.Hom.unramifiedAt_iff_stalkMap`);
+* for $`f` locally of finite presentation, $`f` is étale at $`x` iff
+  {name}`AlgebraicGeometry.Scheme.Hom.stalkMap` of $`f` at $`x` is flat and formally unramified
+  ({forward}`AlgebraicGeometry.Scheme.Hom.etaleAt_iff_stalkMap`, Stacks, Lemma 29.37.15 (02GU),
+  conditions (1) and (4)).
 
-Both stalk conditions descend along flat morphisms: for `g : X' ⟶ X` with flat stalk map at
-`x'`, if the stalk map of `g ≫ f` at `x'` is flat (resp. formally unramified, with `f` and
-`g ≫ f` locally of finite type), then so is the stalk map of `f` at `g x'`; the flat case is
-`AlgebraicGeometry.Scheme.Hom.flat_stalkMap_of_comp`. Hence if `f` is locally of finite
-presentation, `g` is flat and surjective and `g ≫ f` is étale, then `f` is étale
-(`AlgebraicGeometry.Etale.of_comp_surjective`), because a morphism étale on an open
+Both stalk conditions descend along flat morphisms: for $`g : X' \longrightarrow X` with flat stalk
+map at $`x'`, if the stalk map of $`g \gg f` at $`x'` is flat (resp. formally unramified, with $`f`
+and $`g \gg f` locally of finite type), then so is the stalk map of $`f` at $`g(x')`; the flat case
+is {name}`AlgebraicGeometry.Scheme.Hom.flat_stalkMap_of_comp`. Hence if $`f` is locally of finite
+presentation, $`g` is flat and surjective and $`g \gg f` is étale, then $`f` is étale
+({forward}`AlgebraicGeometry.Etale.of_comp_surjective`), because a morphism étale on an open
 neighbourhood of every point is étale
-(`AlgebraicGeometry.IsZariskiLocalAtSource.of_forall_exists_ι_comp`). For
-an étale surjective `g` this is the statement of Stacks, Lemma 35.31.1 (036W), that étaleness is
-étale local on the source, for `f` locally of finite presentation.
-Similarly, if `g` is flat and surjective, `f` and `g ≫ f` are locally of finite type and `g ≫ f`
-is formally unramified, then `f` is formally unramified
-(`AlgebraicGeometry.FormallyUnramified.of_comp_surjective`). No quasi-compactness assumption on
-`g` is needed for either descent statement.
+({name}`AlgebraicGeometry.IsZariskiLocalAtSource.of_forall_exists_ι_comp`). For an étale surjective
+$`g` this is the statement of Stacks, Lemma 35.31.1 (036W), that étaleness is étale local on the
+source, for $`f` locally of finite presentation. Similarly, if $`g` is flat and surjective, $`f` and
+$`g \gg f` are locally of finite type and $`g \gg f` is formally unramified, then $`f` is formally
+unramified ({forward}`AlgebraicGeometry.FormallyUnramified.of_comp_surjective`). No
+quasi-compactness assumption on $`g` is needed for either descent statement.
 
-In a commutative square with étale vertical maps, the horizontal maps are étale at
-corresponding points simultaneously, provided the bottom map is locally of finite presentation
-(`AlgebraicGeometry.Scheme.Hom.exists_etale_iff_of_etale_square`). Neither a cartesian square nor
-surjective vertical maps are needed. This permits passage to finite local models in purity of
-the branch locus (Stacks, Lemma 58.21.4 (0BMB)).
+In a commutative square with étale vertical maps, the horizontal maps are étale at corresponding
+points simultaneously, provided the bottom map is locally of finite presentation
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_etale_iff_of_etale_square`). Neither a cartesian
+square nor surjective vertical maps are needed. This permits passage to finite local models in
+purity of the branch locus (Stacks, Lemma 58.21.4 (0BMB)).
 
-When the local ring of `Y` at `f x` is a Dedekind domain, for instance a discrete valuation ring,
-and the local ring of `X` at `x` is a domain but not a field, flatness of the stalk map is
-automatic, so `f` is étale at `x` as soon as its stalk map is formally unramified
-(`AlgebraicGeometry.Scheme.Hom.exists_etale_of_formallyUnramified_stalkMap_of_isDedekindDomain`).
-This is purity of the branch locus in dimension one, the case from which the proof of Stacks,
-Lemma 58.21.4 (0BMB) starts.
+When the local ring of $`Y` at $`f(x)` is a Dedekind domain, for instance a discrete valuation ring,
+and the local ring of $`X` at $`x` is a domain but not a field, flatness of the stalk map is
+automatic, so $`f` is étale at $`x` as soon as its stalk map is formally unramified
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_etale_of_formallyUnramified_stalkMap_of_isDedekindDomain`).
+This is purity of the branch locus in dimension one, the case from which the proof of Stacks, Lemma
+58.21.4 (0BMB) starts.
 
-These are compared with Mathlib's affine pointwise notions: on affine opens `V ⊆ f⁻¹ U`, the stalk
-map at `x` is formally unramified iff `Γ(X, V)` is unramified over `Γ(Y, U)` at the prime of `x`
-(`AlgebraicGeometry.formallyUnramified_stalkMap_iff`), in parallel with Mathlib's
-`AlgebraicGeometry.formallySmooth_stalkMap_iff` and with the flat analogue
-`AlgebraicGeometry.flat_stalkMap_iff`. For `Spec S ⟶ Spec R` this gives
-`AlgebraicGeometry.Scheme.Hom.etaleAt_spec_iff` and
-`AlgebraicGeometry.Scheme.Hom.unramifiedAt_spec_iff`: `Spec S ⟶ Spec R` is étale (resp.
-unramified) at `q` exactly when `Algebra.IsEtaleAt R q` (resp. `Algebra.IsUnramifiedAt R q`).
+These are compared with Mathlib's affine pointwise notions: on affine opens $`V \subseteq f^{-1} U`,
+the stalk map at $`x` is formally unramified iff $`\Gamma(X, V)` is unramified over $`\Gamma(Y, U)`
+at the prime of $`x` ({forward}`AlgebraicGeometry.formallyUnramified_stalkMap_iff`), in parallel
+with Mathlib's {name}`AlgebraicGeometry.formallySmooth_stalkMap_iff` and with the flat analogue
+{name}`AlgebraicGeometry.flat_stalkMap_iff`. For
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` this gives
+{forward}`AlgebraicGeometry.Scheme.Hom.etaleAt_spec_iff` and
+{forward}`AlgebraicGeometry.Scheme.Hom.unramifiedAt_spec_iff`:
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is étale (resp. unramified) at $`q`
+exactly when {name}`Algebra.IsEtaleAt` holds for $`R` and $`q` (resp. {name}`Algebra.IsUnramifiedAt`
+holds for $`R` and $`q`).
 
-For `f` locally of finite type over a locally Noetherian `Y` whose local ring at `f x` is a normal
-domain, a formally unramified stalk map at `x` already makes `f` étale near `x` as soon as
-`dim 𝒪_{Y, f x} ≤ dim 𝒪_{X, x}`
-(`AlgebraicGeometry.Scheme.Hom.exists_etale_of_formallyUnramified_stalkMap_of_ringKrullDim_le`,
-the scheme form of `Algebra.IsEtaleAt.of_isUnramifiedAt_of_height_le`).
+For $`f` locally of finite type over a locally Noetherian $`Y` whose local ring at $`f(x)` is a
+normal domain, a formally unramified stalk map at $`x` already makes $`f` étale near $`x` as soon as
+$`\dim \mathcal{O}_{Y, f x} \le \dim \mathcal{O}_{X, x}`
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_etale_of_formallyUnramified_stalkMap_of_ringKrullDim_le`,
+the scheme form of {name}`Algebra.IsEtaleAt.of_isUnramifiedAt_of_height_le`).
 
-Mathlib defines quasi-finiteness at `x` in stalk form, `f.QuasiFiniteAt x`, and shows that it
-implies quasi-finiteness of `Γ(X, V)` over `Γ(Y, U)` at the prime of `x` for affine opens
-`x ∈ V ⊆ f⁻¹ U` (`AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt.quasiFiniteAt`). The converse is
-`AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_appLE`. With both directions,
-`AlgebraicGeometry.Scheme.Hom.exists_appLE_quasiFiniteAt_iff` shows that `f` is quasi-finite at
-`x` in the sense of the Stacks Project, Tag 01TD, iff `f` is locally of finite type near `x` and
-`f.QuasiFiniteAt x`. For `Spec S ⟶ Spec R`,
-`AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_spec_iff` identifies quasi-finiteness at `q` with
-`Algebra.QuasiFiniteAt R q`.
+Mathlib defines quasi-finiteness at $`x` in stalk form,
+{name}`AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt` of $`f` at $`x`, and shows that it implies
+quasi-finiteness of $`\Gamma(X, V)` over $`\Gamma(Y, U)` at the prime of $`x` for affine opens
+$`x \in V \subseteq f^{-1} U` ({name}`AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt.quasiFiniteAt`).
+The converse is {forward}`AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_appLE`. With both
+directions, {forward}`AlgebraicGeometry.Scheme.Hom.exists_appLE_quasiFiniteAt_iff` shows that $`f`
+is quasi-finite at $`x` in the sense of the Stacks Project, Tag 01TD, iff $`f` is locally of finite
+type near $`x` and {name}`AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt` of $`f` at $`x`. For
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`,
+{forward}`AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_spec_iff` identifies quasi-finiteness at $`q`
+with {name}`Algebra.QuasiFiniteAt` for $`R` and $`q`.
 
-Viewing the stalk map as an algebra `𝒪_{Y, f x} → 𝒪_{X, x}`, it is local
-(`AlgebraicGeometry.Scheme.Hom.isLocalHom_stalkMap_toAlgebra`), essentially of finite type when `f`
-is locally of finite type (`AlgebraicGeometry.Scheme.Hom.essFiniteType_stalkMap_toAlgebra`), and
-formally unramified when `f` is
-(`AlgebraicGeometry.Scheme.Hom.formallyUnramified_stalkMap_toAlgebra`). When `f` is moreover flat,
-the stalk map is faithfully flat, so `𝒪_{Y, f x}` is Noetherian exactly when `𝒪_{X, x}` is
-(`AlgebraicGeometry.Scheme.Hom.isNoetherianRing_stalk_iff_of_flat_of_locallyOfFiniteType`).
-For `f` formally unramified and locally of finite type, the maximal ideal of `𝒪_{Y, f x}`
-generates the maximal ideal of `𝒪_{X, x}` along the stalk map
-(`AlgebraicGeometry.Scheme.Hom.map_maximalIdeal_stalkMap_of_formallyUnramified`).
+Viewing the stalk map as an algebra $`\mathcal{O}_{Y, f x} \to \mathcal{O}_{X, x}`, it is local
+({forward}`AlgebraicGeometry.Scheme.Hom.isLocalHom_stalkMap_toAlgebra`), essentially of finite type
+when $`f` is locally of finite type
+({forward}`AlgebraicGeometry.Scheme.Hom.essFiniteType_stalkMap_toAlgebra`), and formally unramified
+when $`f` is ({forward}`AlgebraicGeometry.Scheme.Hom.formallyUnramified_stalkMap_toAlgebra`). When
+$`f` is moreover flat, the stalk map is faithfully flat, so $`\mathcal{O}_{Y, f x}` is Noetherian
+exactly when $`\mathcal{O}_{X, x}` is
+({forward}`AlgebraicGeometry.Scheme.Hom.isNoetherianRing_stalk_iff_of_flat_of_locallyOfFiniteType`).
+For $`f` formally unramified and locally of finite type, the maximal ideal of
+$`\mathcal{O}_{Y, f x}` generates the maximal ideal of $`\mathcal{O}_{X, x}` along the stalk map
+({forward}`AlgebraicGeometry.Scheme.Hom.map_maximalIdeal_stalkMap_of_formallyUnramified`).
 
 The passage from the stalk to a neighbourhood follows Mathlib's
-`AlgebraicGeometry.exists_smooth_of_formallySmooth_stalk`: Mathlib's
-`Algebra.exists_formallyUnramified_of_isUnramifiedAt` and `Algebra.exists_etale_of_isEtaleAt`
-spread the condition from the prime of `x` to a basic open `D(r)`, and
-`AlgebraicGeometry.HasRingHomProperty.exists_ι_comp_of_away` turns this into an open
-neighbourhood of `x`. For étaleness the stalk condition is first turned into `Algebra.IsEtaleAt` by
-`Algebra.isEtaleAt_iff_flat_and_isUnramifiedAt`.
+{name}`AlgebraicGeometry.exists_smooth_of_formallySmooth_stalk`: Mathlib's
+{name}`Algebra.exists_formallyUnramified_of_isUnramifiedAt` and
+{name}`Algebra.exists_etale_of_isEtaleAt` spread the condition from the prime of $`x` to a basic
+open $`D(r)`, and {forward}`AlgebraicGeometry.HasRingHomProperty.exists_ι_comp_of_away` turns this
+into an open neighbourhood of $`x`. For étaleness the stalk condition is first turned into
+{name}`Algebra.IsEtaleAt` by {name}`Algebra.isEtaleAt_iff_flat_and_isUnramifiedAt`.
 
 ## References
 
@@ -128,8 +140,9 @@ namespace AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
-/-- On affine opens `x ∈ V ⊆ f⁻¹ U`, the stalk map of `f` at `x` is formally unramified iff
-`Γ(X, V)` is unramified over `Γ(Y, U)` at the prime of `x`. -/
+/-- On affine opens $`x \in V \subseteq f^{-1} U`, the stalk map of {lean}`f` at {lean}`x` is
+formally unramified iff $`\Gamma(X, V)` is unramified over $`\Gamma(Y, U)` at the prime of
+{lean}`x`. -/
 theorem formallyUnramified_stalkMap_iff {f : X ⟶ Y} {x : X} (U : Y.Opens) (hU : IsAffineOpen U)
     (V : X.Opens) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) (hx : x ∈ V) :
     letI := (f.appLE U V hVU).hom.toAlgebra
@@ -143,8 +156,8 @@ theorem formallyUnramified_stalkMap_iff {f : X ⟶ Y} {x : X} (U : Y.Opens) (hU 
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The stalk map of `Spec S ⟶ Spec R` at `q` is formally unramified iff `S` is unramified over
-`R` at `q`. -/
+/-- The stalk map of $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` at {lean}`q` is
+formally unramified iff {lean}`S` is unramified over {lean}`R` at {lean}`q`. -/
 theorem formallyUnramified_stalkMap_specMap_iff (q : PrimeSpectrum S) :
     ((Spec.map (CommRingCat.ofHom (algebraMap R S))).stalkMap q).hom.FormallyUnramified ↔
       Algebra.IsUnramifiedAt R q.asIdeal := by
@@ -153,8 +166,9 @@ theorem formallyUnramified_stalkMap_specMap_iff (q : PrimeSpectrum S) :
   simp only [CommRingCat.hom_ofHom] at h
   exact h.trans (Localization.formallyUnramified_localRingHom_iff _ _ _)
 
-/-- For an open immersion `i`, a ring-hom property `Q` stable under isomorphisms holds for the
-stalk map of `i ≫ f` at `x` iff it holds for the stalk map of `f` at `i x`. -/
+/-- For an open immersion {lean}`i`, a ring-hom property $`Q` stable under isomorphisms holds for
+the stalk map of $`i \gg f` at {lean}`x` iff it holds for the stalk map of {lean}`f` at {lean}`i x`.
+-/
 theorem _root_.RingHom.RespectsIso.stalkMap_comp_isOpenImmersion_iff
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
     (hQ : RingHom.RespectsIso Q) {U : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i] (f : X ⟶ Y)
@@ -164,9 +178,10 @@ theorem _root_.RingHom.RespectsIso.stalkMap_comp_isOpenImmersion_iff
   -- The stalks at `(i ≫ f) x` and `f (i x)` agree definitionally, but not reducibly.
   exact Iff.rfl
 
-/-- Let `V ⊆ f⁻¹ U` with `U` and `V` affine, and let `P` be a morphism property attached to the
-ring-hom property `Q`. If `Q` holds for `Γ(Y, U) → Γ(X, V)_r`, then `P` holds for the restriction
-`D(r) ⟶ U` of `f`. -/
+/-- Let $`V \subseteq f^{-1} U` with {lean}`U` and {lean}`V` affine, and let {lean}`P` be a morphism
+property attached to the ring-hom property $`Q`. If $`Q` holds for
+$`\Gamma(Y, U) \to \Gamma(X, V)_r`, then {lean}`P` holds for the restriction
+$`D(r) \longrightarrow U` of {lean}`f`. -/
 theorem HasRingHomProperty.resLE_basicOpen (P : MorphismProperty Scheme.{u})
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q]
     {f : X ⟶ Y} {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
@@ -181,10 +196,12 @@ theorem HasRingHomProperty.resLE_basicOpen (P : MorphismProperty Scheme.{u})
   ext a
   simp [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply]
 
-/-- Let `x ∈ V ⊆ f⁻¹ U` with `U` and `V` affine, and let `P` be a morphism property attached to
-the ring-hom property `Q`, stable under composition and containing identities. If `Q` holds for
-`Γ(Y, U) → Γ(X, V)_r` for some `r` not in the prime of `x`, then `x` has an open neighbourhood
-`W` with `P (W.ι ≫ f)`, namely `W = D(r)`. -/
+/-- Let $`x \in V \subseteq f^{-1} U` with {lean}`U` and {lean}`V` affine, and let {lean}`P` be a
+morphism property attached to the ring-hom property $`Q`, stable under composition and containing
+identities. If $`Q` holds for $`\Gamma(Y, U) \to \Gamma(X, V)_r` for some {lean}`r` not in the prime
+of {lean}`x`, then {lean}`x` has an open neighbourhood $`W` with $`P(\iota_W \gg f)`, namely
+$`W = D(r)`.
+-/
 theorem HasRingHomProperty.exists_ι_comp_of_away (P : MorphismProperty Scheme.{u})
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q]
     [P.IsMultiplicative] {f : X ⟶ Y} {x : X} {U : Y.Opens}
@@ -199,16 +216,16 @@ theorem HasRingHomProperty.exists_ι_comp_of_away (P : MorphismProperty Scheme.{
 
 namespace Scheme.Hom
 
-/-- If `i ≫ f` is formally unramified for an open immersion `i`, the stalk map of `f` at `i x` is
-formally unramified. -/
+/-- If $`i \gg f` is formally unramified for an open immersion {lean}`i`, the stalk map of {lean}`f`
+at {lean}`i x` is formally unramified. -/
 theorem formallyUnramified_stalkMap_of_isOpenImmersion_comp (f : X ⟶ Y) {U : Scheme.{u}}
     (i : U ⟶ X) [IsOpenImmersion i] (x : U) [FormallyUnramified (i ≫ f)] :
     (f.stalkMap (i x)).hom.FormallyUnramified :=
   (RingHom.FormallyUnramified.respectsIso.stalkMap_comp_isOpenImmersion_iff i f x).mp
     (FormallyUnramified.stalkMap _ _)
 
-/-- A morphism locally of finite type is unramified at `x` in the sense of Stacks, Definition
-29.36.1 (02G4), iff its stalk map at `x` is formally unramified. -/
+/-- A morphism locally of finite type is unramified at {lean}`x` in the sense of Stacks, Definition
+29.36.1 (02G4), iff its stalk map at {lean}`x` is formally unramified. -/
 @[stacks 02G4 "equivalence with the stalk form"]
 theorem unramifiedAt_iff_stalkMap (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X) :
     (∃ U : X.Opens, x ∈ U ∧ LocallyOfFiniteType (U.ι ≫ f) ∧ FormallyUnramified (U.ι ≫ f)) ↔
@@ -228,8 +245,8 @@ theorem unramifiedAt_iff_stalkMap (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X) 
     hxV r hrx (RingHom.formallyUnramified_algebraMap.mpr hr)
   exact ⟨W, hxW, inferInstance, hW⟩
 
-/-- A morphism locally of finite presentation is étale at `x` in the sense of Stacks, Definition
-29.37.1 (02GI), iff its stalk map at `x` is flat and formally unramified. -/
+/-- A morphism locally of finite presentation is étale at {lean}`x` in the sense of Stacks,
+Definition 29.37.1 (02GI), iff its stalk map at {lean}`x` is flat and formally unramified. -/
 @[stacks 02GU "(1) ⇔ (4)"]
 theorem etaleAt_iff_stalkMap (f : X ⟶ Y) [LocallyOfFinitePresentation f] (x : X) :
     (∃ U : X.Opens, x ∈ U ∧ Etale (U.ι ≫ f)) ↔
@@ -253,9 +270,10 @@ theorem etaleAt_iff_stalkMap (f : X ⟶ Y) [LocallyOfFinitePresentation f] (x : 
   exact HasRingHomProperty.exists_ι_comp_of_away @Etale hU hV hVU hxV r hrx
     (RingHom.etale_algebraMap.mpr hr)
 
-/-- Formal unramifiedness of stalk maps descends along flat morphisms: for `f` and `g ≫ f` locally
-of finite type, if `g` has flat stalk map at `x'` and `g ≫ f` has formally unramified stalk map at
-`x'`, then `f` has formally unramified stalk map at `g x'`. -/
+/-- Formal unramifiedness of stalk maps descends along flat morphisms: for {lean}`f` and $`g \gg f`
+locally of finite type, if {lean}`g` has flat stalk map at {lean}`x'` and $`g \gg f` has formally
+unramified stalk map at {lean}`x'`, then {lean}`f` has formally unramified stalk map at
+{lean}`g x'`. -/
 theorem formallyUnramified_stalkMap_of_comp {X' : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y)
     [LocallyOfFiniteType f] [LocallyOfFiniteType (g ≫ f)] (x' : X')
     (hg : (g.stalkMap x').hom.Flat) (h : ((g ≫ f).stalkMap x').hom.FormallyUnramified) :
@@ -303,9 +321,9 @@ theorem formallyUnramified_stalkMap_iff_of_flat_square {X' Y' : Scheme.{u}}
     rw [Scheme.Hom.stalkMap_comp] at hc'
     exact RingHom.FormallyUnramified.of_comp hc'
 
-/-- **Étaleness descends along flat morphisms.** Let `f` be locally of finite presentation and
-`g : X' ⟶ X` a morphism with flat stalk map at `x'` such that `g ≫ f` is étale. Then `f` is étale
-on an open neighbourhood of `g x'`. -/
+/-- *Étaleness descends along flat morphisms.* Let {lean}`f` be locally of finite presentation and
+$`g : X' \longrightarrow X` a morphism with flat stalk map at {lean}`x'` such that $`g \gg f` is
+étale. Then {lean}`f` is étale on an open neighbourhood of {lean}`g x'`. -/
 theorem exists_etale_of_etale_comp {X' : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y)
     [LocallyOfFinitePresentation f] [Etale (g ≫ f)] (x' : X') (hg : (g.stalkMap x').hom.Flat) :
     ∃ U : X.Opens, g x' ∈ U ∧ Etale (U.ι ≫ f) :=
@@ -339,12 +357,12 @@ theorem exists_etale_iff_of_etale_square {X' Y' : Scheme.{u}}
     exact exists_etale_of_etale_comp (U'.ι ≫ e) f ⟨x', hxU'⟩
       (Flat.stalkMap _ _)
 
-/-- **Purity in dimension one.** Let `f` be locally of finite presentation, for instance locally
-of finite type with `Y` locally Noetherian, and let `x : X` be a point at which the local ring of
-`X` is a domain but not a field (so `x` is not the generic point of an irreducible component of
-`X`), while the local ring of `Y` at `f x` is a Dedekind domain, for instance a discrete valuation
-ring. If the stalk map of `f` at `x` is formally unramified, then `f` is étale on an open
-neighbourhood of `x`. -/
+/-- *Purity in dimension one.* Let {lean}`f` be locally of finite presentation, for instance locally
+of finite type with {lean}`Y` locally Noetherian, and let $`x : X` be a point at which the local
+ring of {lean}`X` is a domain but not a field (so {lean}`x` is not the generic point of an
+irreducible component of {lean}`X`), while the local ring of {lean}`Y` at {lean}`f x` is a Dedekind
+domain, for instance a discrete valuation ring. If the stalk map of {lean}`f` at {lean}`x` is
+formally unramified, then {lean}`f` is étale on an open neighbourhood of {lean}`x`. -/
 theorem exists_etale_of_formallyUnramified_stalkMap_of_isDedekindDomain (f : X ⟶ Y)
     [LocallyOfFinitePresentation f] (x : X) [IsDedekindDomain (Y.presheaf.stalk (f x))]
     [IsDomain (X.presheaf.stalk x)] (hx : ¬IsField (X.presheaf.stalk x))
@@ -361,11 +379,11 @@ theorem exists_etale_of_formallyUnramified_stalkMap_of_isDedekindDomain (f : X �
     (R := Y.presheaf.stalk (f x)) hx
   exact RingHom.flat_algebraMap_iff.mpr inferInstance
 
-/-- **Unramified over a normal base of the same dimension implies étale** (compare SGA 1,
-Exposé I, Théorème 9.5 (ii)). Let `f` be locally of finite type over a locally Noetherian
-`Y`, with formally unramified stalk map at `x`. If the local ring of `Y` at `f x` is a normal
-domain of dimension at most that of the local ring of `X` at `x`, then `f` is étale on an open
-neighbourhood of `x`. -/
+/-- *Unramified over a normal base of the same dimension implies étale* (compare SGA 1, Exposé I,
+Théorème 9.5 (ii)). Let {lean}`f` be locally of finite type over a locally Noetherian {lean}`Y`,
+with formally unramified stalk map at {lean}`x`. If the local ring of {lean}`Y` at {lean}`f x` is a
+normal domain of dimension at most that of the local ring of {lean}`X` at {lean}`x`, then {lean}`f`
+is étale on an open neighbourhood of {lean}`x`. -/
 theorem exists_etale_of_formallyUnramified_stalkMap_of_ringKrullDim_le (f : X ⟶ Y)
     [IsLocallyNoetherian Y] [LocallyOfFiniteType f] {x : X}
     [IsDomain (Y.presheaf.stalk (f x))] [IsIntegrallyClosed (Y.presheaf.stalk (f x))]
@@ -402,9 +420,10 @@ theorem exists_etale_of_formallyUnramified_stalkMap_of_ringKrullDim_le (f : X �
   exact HasRingHomProperty.exists_ι_comp_of_away @Etale hU hV hVU hxV r hrx
     (RingHom.etale_algebraMap.mpr hr)
 
-/-- For a finitely presented `R`-algebra `S`, the morphism `Spec S ⟶ Spec R` is étale at `q` in
-the sense of Stacks, Definition 29.37.1 (02GI), iff `S` is étale over `R` at `q` in Mathlib's
-sense `Algebra.IsEtaleAt`. -/
+/-- For a finitely presented {lean}`R`-algebra {lean}`S`, the morphism
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is étale at {lean}`q` in the sense of
+Stacks, Definition 29.37.1 (02GI), iff {lean}`S` is étale over {lean}`R` at {lean}`q` in Mathlib's
+sense {name}`Algebra.IsEtaleAt`. -/
 theorem etaleAt_spec_iff [Algebra.FinitePresentation R S] (q : PrimeSpectrum S) :
     (∃ U : (Spec (.of S)).Opens,
         q ∈ U ∧ Etale (U.ι ≫ Spec.map (CommRingCat.ofHom (algebraMap R S)))) ↔
@@ -415,9 +434,10 @@ theorem etaleAt_spec_iff [Algebra.FinitePresentation R S] (q : PrimeSpectrum S) 
   exact (etaleAt_iff_stalkMap (Spec.map (CommRingCat.ofHom (algebraMap R S))) q).trans <|
     and_congr (flat_stalkMap_specMap_iff q) (formallyUnramified_stalkMap_specMap_iff q)
 
-/-- For a finite type `R`-algebra `S`, the morphism `Spec S ⟶ Spec R` is unramified at `q` in
-the sense of Stacks, Definition 29.36.1 (02G4), iff `S` is unramified over `R` at `q` in
-Mathlib's sense `Algebra.IsUnramifiedAt`. -/
+/-- For a finite type {lean}`R`-algebra {lean}`S`, the morphism
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is unramified at {lean}`q` in the
+sense of Stacks, Definition 29.36.1 (02G4), iff {lean}`S` is unramified over {lean}`R` at {lean}`q`
+in Mathlib's sense {name}`Algebra.IsUnramifiedAt`. -/
 theorem unramifiedAt_spec_iff [Algebra.FiniteType R S] (q : PrimeSpectrum S) :
     (∃ U : (Spec (.of S)).Opens, q ∈ U ∧
         LocallyOfFiniteType (U.ι ≫ Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
@@ -428,9 +448,10 @@ theorem unramifiedAt_spec_iff [Algebra.FiniteType R S] (q : PrimeSpectrum S) :
   exact (unramifiedAt_iff_stalkMap (Spec.map (CommRingCat.ofHom (algebraMap R S))) q).trans
     (formallyUnramified_stalkMap_specMap_iff q)
 
-/-- Let `x ∈ V ⊆ f⁻¹ U` with `U` and `V` affine. If `Γ(X, V)` is quasi-finite over `Γ(Y, U)` at
-the prime of `x`, then `f` is quasi-finite at `x`. This is the converse of Mathlib's
-`AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt.quasiFiniteAt`. -/
+/-- Let $`x \in V \subseteq f^{-1} U` with {lean}`U` and {lean}`V` affine. If $`\Gamma(X, V)` is
+quasi-finite over $`\Gamma(Y, U)` at the prime of {lean}`x`, then {lean}`f` is quasi-finite at
+{lean}`x`. This is the converse of Mathlib's
+{name}`AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt.quasiFiniteAt`. -/
 theorem quasiFiniteAt_of_appLE {f : X ⟶ Y} {x : X} {V : X.Opens} (hV : IsAffineOpen V)
     {U : Y.Opens} (hU : IsAffineOpen U) (hVU : V ≤ f ⁻¹ᵁ U) (hxV : x ∈ V)
     (h : (f.appLE U V hVU).hom.QuasiFiniteAt (hV.primeIdealOf ⟨x, hxV⟩).asIdeal) :
@@ -441,8 +462,9 @@ theorem quasiFiniteAt_of_appLE {f : X ⟶ Y} {x : X} {V : X.Opens} (hV : IsAffin
   exact (Localization.quasiFinite_localRingHom_iff _ _
     congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hxV).asIdeal).symm).mpr h
 
-/-- The morphism `Spec S ⟶ Spec R` is quasi-finite at `q` iff `S` is quasi-finite over `R` at
-`q` in Mathlib's sense `Algebra.QuasiFiniteAt`. -/
+/-- The morphism $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is quasi-finite at
+{lean}`q` iff {lean}`S` is quasi-finite over {lean}`R` at {lean}`q` in Mathlib's sense
+{name}`Algebra.QuasiFiniteAt`. -/
 theorem quasiFiniteAt_spec_iff (q : PrimeSpectrum S) :
     (Spec.map (CommRingCat.ofHom (algebraMap R S))).QuasiFiniteAt q ↔
       Algebra.QuasiFiniteAt R q.asIdeal := by
@@ -451,14 +473,16 @@ theorem quasiFiniteAt_spec_iff (q : PrimeSpectrum S) :
   simp only [CommRingCat.hom_ofHom] at h
   exact h.trans (Localization.quasiFinite_localRingHom_iff _ _ _)
 
-/-- A morphism `f` is quasi-finite at `x` in the sense of the Stacks Project, Tag 01TD, that is,
-there are affine opens `x ∈ V ⊆ f⁻¹ U` such that `Γ(X, V)` is of finite type over `Γ(Y, U)` and
-quasi-finite over it at the prime of `x`, iff `f` is locally of finite type on an open
-neighbourhood of `x` and quasi-finite at `x` in Mathlib's stalk form `Scheme.Hom.QuasiFiniteAt`.
+/-- A morphism {lean}`f` is quasi-finite at {lean}`x` in the sense of the Stacks Project, Tag 01TD,
+that is, there are affine opens $`x \in V \subseteq f^{-1} U` such that $`\Gamma(X, V)` is of finite
+type over $`\Gamma(Y, U)` and quasi-finite over it at the prime of {lean}`x`, iff {lean}`f` is
+locally of finite type on an open neighbourhood of {lean}`x` and quasi-finite at {lean}`x` in
+Mathlib's stalk form {name}`Scheme.Hom.QuasiFiniteAt`.
 
-Quasi-finiteness at a prime is Mathlib's `Algebra.QuasiFiniteAt`; for algebras of finite type it
-agrees with the Stacks Project's notion (the prime is isolated in its fibre) by Mathlib's
-`Algebra.quasiFiniteAt_iff_isOpen_singleton_fiber`. -/
+Quasi-finiteness at a prime is Mathlib's {name}`Algebra.QuasiFiniteAt`; for algebras of finite type
+it agrees with the Stacks Project's notion (the prime is isolated in its fibre) by Mathlib's
+{name (scope := "Mathlib.RingTheory.ZariskisMainTheorem")}`Algebra.quasiFiniteAt_iff_isOpen_singleton_fiber`.
+-/
 @[stacks 01TD "equivalence with the stalk form"]
 theorem exists_appLE_quasiFiniteAt_iff (f : X ⟶ Y) (x : X) :
     (∃ (U : Y.Opens) (_ : IsAffineOpen U) (V : X.Opens) (hV : IsAffineOpen V)
@@ -489,14 +513,14 @@ open IsLocalRing
 
 variable (f : X ⟶ Y) (x : X)
 
-/-- The stalk map at `x` of a morphism `f : X ⟶ Y`, as an algebra, is local. -/
+/-- The stalk map at {lean}`x` of a morphism $`f : X \longrightarrow Y`, as an algebra, is local. -/
 theorem isLocalHom_stalkMap_toAlgebra :
     letI := (f.stalkMap x).hom.toAlgebra
     IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
   inferInstanceAs <| IsLocalHom (f.stalkMap x).hom
 
-/-- The stalk map at `x` of a morphism `f : X ⟶ Y` locally of finite type, as an algebra, is
-essentially of finite type. -/
+/-- The stalk map at {lean}`x` of a morphism $`f : X \longrightarrow Y` locally of finite type, as
+an algebra, is essentially of finite type. -/
 theorem essFiniteType_stalkMap_toAlgebra [LocallyOfFiniteType f] :
     letI := (f.stalkMap x).hom.toAlgebra
     Algebra.EssFiniteType (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := by
@@ -504,8 +528,9 @@ theorem essFiniteType_stalkMap_toAlgebra [LocallyOfFiniteType f] :
   rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
   exact LocallyOfFiniteType.stalkMap f x
 
-/-- A flat morphism `f : X ⟶ Y` locally of finite type preserves and reflects Noetherian local
-rings: the local ring of `Y` at `f x` is Noetherian exactly when the local ring of `X` at `x` is. -/
+/-- A flat morphism $`f : X \longrightarrow Y` locally of finite type preserves and reflects
+Noetherian local rings: the local ring of {lean}`Y` at {lean}`f x` is Noetherian exactly when the
+local ring of {lean}`X` at {lean}`x` is. -/
 theorem isNoetherianRing_stalk_iff_of_flat_of_locallyOfFiniteType [Flat f]
     [LocallyOfFiniteType f] :
     IsNoetherianRing (Y.presheaf.stalk (f x)) ↔ IsNoetherianRing (X.presheaf.stalk x) := by
@@ -519,8 +544,8 @@ theorem isNoetherianRing_stalk_iff_of_flat_of_locallyOfFiniteType [Flat f]
     f.faithfullyFlat_stalkMap x (Flat.stalkMap f x)
   exact .of_faithfullyFlat (X.presheaf.stalk x)
 
-/-- The stalk map at `x` of a formally unramified morphism `f : X ⟶ Y`, as an algebra, is formally
-unramified. -/
+/-- The stalk map at {lean}`x` of a formally unramified morphism $`f : X \longrightarrow Y`, as an
+algebra, is formally unramified. -/
 theorem formallyUnramified_stalkMap_toAlgebra [FormallyUnramified f] :
     letI := (f.stalkMap x).hom.toAlgebra
     Algebra.FormallyUnramified (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := by
@@ -528,9 +553,9 @@ theorem formallyUnramified_stalkMap_toAlgebra [FormallyUnramified f] :
   rw [← RingHom.formallyUnramified_algebraMap, RingHom.algebraMap_toAlgebra]
   exact FormallyUnramified.stalkMap f x
 
-/-- Along the stalk map at `x` of a morphism `f : X ⟶ Y` that is formally unramified and locally of
-finite type, the maximal ideal of the local ring of `Y` at `f x` generates the maximal ideal of the
-local ring of `X` at `x`. -/
+/-- Along the stalk map at {lean}`x` of a morphism $`f : X \longrightarrow Y` that is formally
+unramified and locally of finite type, the maximal ideal of the local ring of {lean}`Y` at
+{lean}`f x` generates the maximal ideal of the local ring of {lean}`X` at {lean}`x`. -/
 theorem map_maximalIdeal_stalkMap_of_formallyUnramified [FormallyUnramified f]
     [LocallyOfFiniteType f] :
     (maximalIdeal (Y.presheaf.stalk (f x))).map (f.stalkMap x).hom =
@@ -545,9 +570,10 @@ end StalkAlgebra
 
 end Scheme.Hom
 
-/-- **Étaleness descends along flat surjections.** Let `f` be locally of finite presentation and
-`g` flat and surjective. If `g ≫ f` is étale, then `f` is étale. For an étale surjective `g`, this
-is Stacks, Lemma 35.31.1 (036W) for `f` locally of finite presentation. -/
+/-- *Étaleness descends along flat surjections.* Let {lean}`f` be locally of finite presentation and
+{lean}`g` flat and surjective. If $`g \gg f` is étale, then {lean}`f` is étale. For an étale
+surjective {lean}`g`, this is Stacks, Lemma 35.31.1 (036W) for {lean}`f` locally of finite
+presentation. -/
 @[stacks 036W "for `f` locally of finite presentation, with `g` flat and surjective"]
 theorem Etale.of_comp_surjective {X' : Scheme.{u}} (g : X' ⟶ X) (f : X ⟶ Y) [Flat g]
     [Surjective g] [LocallyOfFinitePresentation f] [Etale (g ≫ f)] : Etale f := by

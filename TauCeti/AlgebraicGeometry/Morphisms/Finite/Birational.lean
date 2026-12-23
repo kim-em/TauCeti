@@ -10,25 +10,29 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 
 import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite birational morphisms of integral schemes
 
-Let `f : X ⟶ Y` be a finite dominant morphism of integral schemes whose pullback of rational
-functions `f^* : K(Y) ⟶ K(X)` is an isomorphism. Then `f` is an isomorphism over a nonempty open
-of `Y`. Over a nonempty affine open `V` of `Y`, the map `Γ(Y, V) → Γ(X, f ⁻¹ V)` is a finite
-extension of domains with the same fraction field; clearing the denominators of finitely many
-module generators gives a nonzero `s ∈ Γ(Y, V)` with `s · Γ(X, f ⁻¹ V) ⊆ Γ(Y, V)`, and `f` is an
-isomorphism over the basic open `D(s)`.
+Let $`f : X \longrightarrow Y` be a finite dominant morphism of integral schemes whose pullback of
+rational functions $`f^* : K(Y) \longrightarrow K(X)` is an isomorphism. Then $`f` is an isomorphism
+over a nonempty open of $`Y`. Over a nonempty affine open $`V` of $`Y`, the map
+$`\Gamma(Y, V) \to \Gamma(X, f^{-1} V)` is a finite extension of domains with the same fraction
+field; clearing the denominators of finitely many module generators gives a nonzero
+$`s \in \Gamma(Y, V)` with $`s \cdot \Gamma(X, f^{-1} V) \subseteq \Gamma(Y, V)`, and $`f` is an
+isomorphism over the basic open $`D(s)`.
 
 This is the step showing that an alteration of generic degree one between integral schemes is a
 modification.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_of_isFinite`: a finite dominant
-  morphism of integral schemes inducing an isomorphism of function fields is an isomorphism over
-  a nonempty open of its target.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_of_isFinite`: a finite
+  dominant morphism of integral schemes inducing an isomorphism of function fields is an isomorphism
+  over a nonempty open of its target.
 -/
 
 public section
@@ -41,9 +45,9 @@ universe u
 
 variable {X Y : Scheme.{u}}
 
-/-- If `f` is finite between integral schemes and `f^*` is an isomorphism of function fields, then
-over a nonempty affine open `V` some nonzero `s ∈ Γ(Y, V)` multiplies every section of `𝒪_X` over
-`f ⁻¹ V` into the image of `Γ(Y, V)`. -/
+/-- If {lean}`f` is finite between integral schemes and {lean}`f.functionFieldMap` is an isomorphism
+of function fields, then over a nonempty affine open {lean}`V` some nonzero $`s \in \Gamma(Y, V)`
+multiplies every section of $`\mathcal{O}_X` over $`f^{-1} V` into the image of $`\Gamma(Y, V)`. -/
 private theorem exists_ne_zero_forall_mul_mem_range [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y)
     [IsFinite f] [IsDominant f] [IsIso f.functionFieldMap] {V : Y.Opens} (hV : IsAffineOpen V)
     [Nonempty V] [Nonempty (f ⁻¹ᵁ V)] :
@@ -76,10 +80,10 @@ private theorem exists_ne_zero_forall_mul_mem_range [IsIntegral X] [IsIntegral Y
   simp only [Algebra.linearMap_apply, LinearMap.mulLeft_apply, RingHom.algebraMap_toAlgebra]
   rw [map_mul, hgerm, hgerm, hc, ← map_mul, ← Algebra.smul_def, ← ha]
 
-/-- **A finite birational morphism of integral schemes is an isomorphism over a nonempty open.**
-If `f : X ⟶ Y` is a finite dominant morphism of integral schemes whose pullback of rational
-functions `f^* : K(Y) ⟶ K(X)` is an isomorphism, then `f` is an isomorphism over some nonempty
-open of `Y`. -/
+/-- *A finite birational morphism of integral schemes is an isomorphism over a nonempty open.* If
+$`f : X \longrightarrow Y` is a finite dominant morphism of integral schemes whose pullback of
+rational functions $`f^* : K(Y) \longrightarrow K(X)` is an isomorphism, then {lean}`f` is an
+isomorphism over some nonempty open of {lean}`Y`. -/
 theorem exists_isIso_morphismRestrict_of_isFinite [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y)
     [IsFinite f] [IsDominant f] [IsIso f.functionFieldMap] :
     ∃ U : Y.Opens, (U : Set Y).Nonempty ∧ IsIso (f ∣_ U) := by

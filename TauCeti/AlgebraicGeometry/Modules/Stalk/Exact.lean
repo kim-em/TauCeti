@@ -13,32 +13,38 @@ import Mathlib.Topology.Sheaves.Abelian
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 import TauCeti.Topology.Sheaves.Stalks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks of kernels, cokernels and exact sequences of scheme modules
 
-Taking the stalk `M_x` of an `𝒪_X`-module at a point `x` is exact. This file records the
-consequences of this used to compute supports `{x | M_x ≠ 0}` along morphisms of `𝒪_X`-modules:
+Taking the stalk $`M_x` of an $`\mathcal{O}_X`-module at a point $`x` is exact. This file records
+the consequences of this used to compute supports $`\{x \mid M_x \neq 0\}` along morphisms of
+$`\mathcal{O}_X`-modules:
 
 * a monomorphism is injective on stalks
-  (`AlgebraicGeometry.Scheme.Modules.Hom.stalkₗ_injective_of_mono`), complementing Tau Ceti's
-  surjectivity of epimorphisms on stalks;
-* an exact sequence of `𝒪_X`-modules is exact on stalks
-  (`AlgebraicGeometry.Scheme.Modules.exact_stalkₗ_of_exact`);
-* `Hom.cokernelStalkLinearEquiv` identifies a cokernel stalk with the quotient by the image
-  of the map on stalks, over the original local ring;
+  ({forward}`AlgebraicGeometry.Scheme.Modules.Hom.stalkₗ_injective_of_mono`), complementing Tau
+  Ceti's surjectivity of epimorphisms on stalks;
+* an exact sequence of $`\mathcal{O}_X`-modules is exact on stalks
+  ({forward}`AlgebraicGeometry.Scheme.Modules.exact_stalkₗ_of_exact`);
+* {forward (full := AlgebraicGeometry.Scheme.Modules.Hom.cokernelStalkLinearEquiv)}`Hom.cokernelStalkLinearEquiv`
+  identifies a cokernel stalk with the quotient by the image of the map on stalks, over the original
+  local ring;
 * a module vanishes exactly when all its stalks do
-  (`AlgebraicGeometry.Scheme.Modules.isZero_iff_forall_subsingleton_stalk`), and a biproduct has
-  zero stalk where both summands do (`AlgebraicGeometry.Scheme.Modules.subsingleton_stalk_biprod`);
-* the kernel of a morphism injective on the stalk at `x`, and the cokernel of a morphism
-  surjective on it, have zero stalk at `x`;
-* a morphism bijective on sections over every open inside `R`, for instance one restricting to an
-  isomorphism over an open subscheme, is bijective on stalks at the points of `R`.
+  ({forward}`AlgebraicGeometry.Scheme.Modules.isZero_iff_forall_subsingleton_stalk`), and a
+  biproduct has zero stalk where both summands do
+  ({forward}`AlgebraicGeometry.Scheme.Modules.subsingleton_stalk_biprod`);
+* the kernel of a morphism injective on the stalk at $`x`, and the cokernel of a morphism
+  surjective on it, have zero stalk at $`x`;
+* a morphism bijective on sections over every open inside $`R`, for instance one restricting to an
+  isomorphism over an open subscheme, is bijective on stalks at the points of $`R`.
 
 Exactness and injectivity on stalks are Mathlib's results for the underlying abelian sheaves
-(`TopCat.Sheaf.exact_iff_stalkFunctor_map_exact`, `TopCat.Presheaf.stalk_mono_of_mono`); the
-remaining proofs work with germs, since stalks of sheaves of modules on the small Zariski site are
-filtered colimits of sections.
+({name}`TopCat.Sheaf.exact_iff_stalkFunctor_map_exact`, {name}`TopCat.Presheaf.stalk_mono_of_mono`);
+the remaining proofs work with germs, since stalks of sheaves of modules on the small Zariski site
+are filtered colimits of sections.
 -/
 
 public section
@@ -51,7 +57,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} {M N : X.Modules}
 
-/-- A monomorphism of `𝒪_X`-modules is injective on every stalk. -/
+/-- A monomorphism of $`\mathcal{O}_X`-modules is injective on every stalk. -/
 theorem Hom.stalkₗ_injective_of_mono (φ : M ⟶ N) [Mono φ] (x : X) :
     Function.Injective (φ.stalkₗ x) := by
   have h := TopCat.Presheaf.stalk_mono_of_mono
@@ -59,19 +65,19 @@ theorem Hom.stalkₗ_injective_of_mono (φ : M ⟶ N) [Mono φ] (x : X) :
   rw [Hom.coe_stalkₗ, ← TauCeti.AlgebraicGeometry.Scheme.Modules.toSheaf_map_hom]
   exact (AddCommGrpCat.mono_iff_injective _).mp h
 
-/-- The support of the source of a monomorphism of `𝒪_X`-modules is contained in the support
-of its target. -/
+/-- The support of the source of a monomorphism of $`\mathcal{O}_X`-modules is contained in the
+support of its target. -/
 theorem Hom.setOf_nontrivial_stalk_subset_of_mono (φ : M ⟶ N) [Mono φ] :
     {x : X | Nontrivial (M.presheaf.stalk x)} ⊆ {x : X | Nontrivial (N.presheaf.stalk x)} := by
   exact fun x (_ : Nontrivial _) ↦ (φ.stalkₗ_injective_of_mono x).nontrivial
 
-/-- The support of the target of an epimorphism of `𝒪_X`-modules is contained in the support
-of its source. -/
+/-- The support of the target of an epimorphism of $`\mathcal{O}_X`-modules is contained in the
+support of its source. -/
 theorem Hom.setOf_nontrivial_stalk_subset_of_epi (φ : M ⟶ N) [Epi φ] :
     {x : X | Nontrivial (N.presheaf.stalk x)} ⊆ {x : X | Nontrivial (M.presheaf.stalk x)} := by
   exact fun x (_ : Nontrivial _) ↦ (φ.stalkₗ_surjective_of_epi x).nontrivial
 
-/-- An `𝒪_X`-module is zero exactly when all its stalks are zero. -/
+/-- An $`\mathcal{O}_X`-module is zero exactly when all its stalks are zero. -/
 theorem isZero_iff_forall_subsingleton_stalk (M : X.Modules) :
     IsZero M ↔ ∀ x : X, Subsingleton (M.presheaf.stalk x) := by
   refine ⟨fun h x ↦ subsingleton_of_forall_eq 0 fun m ↦ ?_, fun h ↦ ?_⟩
@@ -83,8 +89,8 @@ theorem isZero_iff_forall_subsingleton_stalk (M : X.Modules) :
     rw [IsZero.iff_id_eq_zero] at h' ⊢
     exact (TauCeti.AlgebraicGeometry.Scheme.Modules.toSheaf X).map_injective (by simpa using h')
 
-/-- **Stalks are exact.** An exact sequence `M₁ ⟶ M₂ ⟶ M₃` of `𝒪_X`-modules is exact on the
-stalks at every point. -/
+/-- *Stalks are exact.* An exact sequence $`M_1 \longrightarrow M_2 \longrightarrow M_3` of
+$`\mathcal{O}_X`-modules is exact on the stalks at every point. -/
 theorem exact_stalkₗ_of_exact {K : ShortComplex X.Modules} (hK : K.Exact) (x : X) :
     Function.Exact (K.f.stalkₗ x) (K.g.stalkₗ x) := by
   have h := (TopCat.Sheaf.exact_iff_stalkFunctor_map_exact _).mp
@@ -119,16 +125,16 @@ theorem Hom.cokernelStalkLinearEquiv_symm_stalkₗ (φ : M ⟶ N) (x : X)
       Submodule.Quotient.mk m := by
   rw [← Hom.cokernelStalkLinearEquiv_mk, LinearEquiv.symm_apply_apply]
 
-/-- The kernel of a morphism of `𝒪_X`-modules that is injective on the stalk at `y` has zero stalk
-at `y`. -/
+/-- The kernel of a morphism of $`\mathcal{O}_X`-modules that is injective on the stalk at {lean}`y`
+has zero stalk at {lean}`y`. -/
 theorem Hom.subsingleton_stalk_kernel_of_injective_stalkₗ (φ : M ⟶ N) {y : X}
     (hφ : Function.Injective (φ.stalkₗ y)) : Subsingleton ((kernel φ).presheaf.stalk y) := by
   refine subsingleton_of_forall_eq 0 fun k ↦ (kernel.ι φ).stalkₗ_injective_of_mono y (hφ ?_)
   rw [← LinearMap.comp_apply, ← Hom.stalkₗ_comp, kernel.condition, Hom.stalkₗ_zero, map_zero,
     map_zero, LinearMap.zero_apply]
 
-/-- The cokernel of a morphism of `𝒪_X`-modules that is surjective on the stalk at `y` has zero
-stalk at `y`. -/
+/-- The cokernel of a morphism of $`\mathcal{O}_X`-modules that is surjective on the stalk at
+{lean}`y` has zero stalk at {lean}`y`. -/
 theorem Hom.subsingleton_stalk_cokernel_of_surjective_stalkₗ (φ : M ⟶ N) {y : X}
     (hφ : Function.Surjective (φ.stalkₗ y)) : Subsingleton ((cokernel φ).presheaf.stalk y) := by
   refine subsingleton_of_forall_eq 0 fun c ↦ ?_
@@ -137,7 +143,8 @@ theorem Hom.subsingleton_stalk_cokernel_of_surjective_stalkₗ (φ : M ⟶ N) {y
   rw [← LinearMap.comp_apply, ← Hom.stalkₗ_comp, cokernel.condition, Hom.stalkₗ_zero,
     LinearMap.zero_apply]
 
-/-- The biproduct of two `𝒪_X`-modules has zero stalk at every point where both summands do. -/
+/-- The biproduct of two $`\mathcal{O}_X`-modules has zero stalk at every point where both summands
+do. -/
 theorem subsingleton_stalk_biprod {y : X} [Subsingleton (M.presheaf.stalk y)]
     [Subsingleton (N.presheaf.stalk y)] : Subsingleton ((M ⊞ N).presheaf.stalk y) := by
   refine subsingleton_of_forall_eq 0 fun w ↦ ?_
@@ -147,8 +154,8 @@ theorem subsingleton_stalk_biprod {y : X} [Subsingleton (M.presheaf.stalk y)]
   rw [← h, Subsingleton.elim ((biprod.fst : M ⊞ N ⟶ M).stalkₗ y w) 0,
     Subsingleton.elim ((biprod.snd : M ⊞ N ⟶ N).stalkₗ y w) 0, map_zero, map_zero, add_zero]
 
-/-- A morphism of `𝒪_X`-modules that is bijective on the sections over every open contained in
-`R` is bijective on the stalks at the points of `R`. -/
+/-- A morphism of $`\mathcal{O}_X`-modules that is bijective on the sections over every open
+contained in {lean}`R` is bijective on the stalks at the points of {lean}`R`. -/
 theorem Hom.stalkₗ_bijective_of_bijective_app (φ : M ⟶ N) {R : X.Opens}
     (h : ∀ W ≤ R, Function.Bijective (φ.app W)) {y : X} (hy : y ∈ R) :
     Function.Bijective (φ.stalkₗ y) := by
@@ -171,8 +178,8 @@ theorem Hom.stalkₗ_bijective_of_bijective_app (φ : M ⟶ N) {R : X.Opens}
     refine ⟨M.presheaf.germ (W ⊓ R) y hyWR s, ?_⟩
     rw [Hom.stalkₗ_germ, hs, TopCat.Presheaf.germ_res_apply]
 
-/-- A morphism of `𝒪_X`-modules whose restriction along an open immersion `j` is an isomorphism
-is bijective on the stalks at the points of the image of `j`. -/
+/-- A morphism of $`\mathcal{O}_X`-modules whose restriction along an open immersion {lean}`j` is an
+isomorphism is bijective on the stalks at the points of the image of {lean}`j`. -/
 theorem Hom.stalkₗ_bijective_of_isIso_restrictFunctor_map {U : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] (φ : M ⟶ N) [IsIso ((restrictFunctor j).map φ)] {y : X}
     (hy : y ∈ j.opensRange) : Function.Bijective (φ.stalkₗ y) := by

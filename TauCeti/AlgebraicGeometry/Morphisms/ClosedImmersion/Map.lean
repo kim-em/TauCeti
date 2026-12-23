@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
 
+set_option doc.verso true
+
 /-! # Closed immersions induced by changing a pullback factor -/
 
 public section

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Represented
 import TauCeti.AlgebraicGeometry.PicardFunctor.SheafPoints
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 
+set_option doc.verso true
+
 /-!
 # Universal injectivity of the represented Abel–Jacobi morphism
 
@@ -19,7 +21,7 @@ universally injective. Field-valued point separation in the relative Picard pres
 survives sheafification because the Picard comparison is injective at field-valued points.
 If the representing scheme is separated over the base, the morphism is finite.
 
-See J. S. Milne, *Jacobian Varieties*, Section 2.
+See J. S. Milne, _Jacobian Varieties_, Section 2.
 -/
 
 public section

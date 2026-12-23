@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicGeometry.Morphisms.StalkMap
 public import TauCeti.AlgebraicGeometry.Scheme.IntegrallyClosed
 public import TauCeti.RingTheory.Etale.Normal
 
+set_option doc.verso true
+
 /-!
 # Normal local rings under étale morphisms
 
-An étale morphism `f : X ⟶ Y` preserves and reflects normality of the local ring at a
-chosen point: `𝒪_{Y, f x}` is an integrally closed domain if and only if `𝒪_{X, x}` is.
-Neither scheme needs to be locally Noetherian or globally normal.
+An étale morphism $`f : X \longrightarrow Y` preserves and reflects normality of the local ring at a
+chosen point: $`\mathcal{O}_{Y, f x}` is an integrally closed domain if and only if
+$`\mathcal{O}_{X, x}` is. Neither scheme needs to be locally Noetherian or globally normal.
 
 This pointwise form is needed when replacing a morphism by an open subscheme of an étale
 base change in local purity arguments. In particular it applies to the composite of the
@@ -22,7 +24,7 @@ open inclusion with the projection to the original source, even when normality i
 only at the distinguished point.
 
 The ascent uses the localizations of an étale map on affine sections, via
-`TauCeti.Algebra.Etale.isDomain_localization_atPrime_of_localization_under` and its
+{name}`TauCeti.Algebra.Etale.isDomain_localization_atPrime_of_localization_under` and its
 integral-closedness counterpart. Descent uses faithful flatness of a flat local map.
 
 ## References

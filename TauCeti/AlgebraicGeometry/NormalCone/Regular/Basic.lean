@@ -12,32 +12,40 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.Quasicoherent
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Conormal
 import TauCeti.AlgebraicGeometry.VectorBundle.OpenCover
 import TauCeti.RingTheory.Regular.Cotangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conormal sheaf of a regular immersion
 
-The conormal sheaf `I/I²` of a regular immersion of codimension `d`
-(`Scheme.Hom.IsRegularImmersion`) is finite locally free of rank `d` (`IsRegularImmersion.conormal`;
-Stacks, Tags 063K and 063M; Fulton, Appendix B.7.1). Over an affine open `U` on which
-`I(U) = (f₁, …, f_d)` for a regular sequence, the conormal sheaf restricted to
-`Spec (Γ(U) ⧸ I(U))` is the sheaf associated with `I(U) ⧸ I(U)²`
-(`Scheme.Hom.pullbackConormalAffineChartIsoTilde`), which is free on the classes of `f₁, …, f_d`
-(`RingTheory.Sequence.IsWeaklyRegular.cotangentBasis`).
+The conormal sheaf $`I/I^2` of a regular immersion of codimension $`d`
+({name (full := AlgebraicGeometry.Scheme.Hom.IsRegularImmersion)}`Scheme.Hom.IsRegularImmersion`) is
+finite locally free of rank $`d`
+({forward (full := AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.conormal)}`IsRegularImmersion.conormal`;
+Stacks, Tags 063K and 063M; Fulton, Appendix B.7.1). Over an affine open $`U` on which
+$`I(U) = (f_1, \ldots, f_d)` for a regular sequence, the conormal sheaf restricted to
+$`\operatorname{Spec} (\Gamma(U) / I(U))` is the sheaf associated with $`I(U) / I(U)^2`
+({name (full := AlgebraicGeometry.Scheme.Hom.pullbackConormalAffineChartIsoTilde)}`Scheme.Hom.pullbackConormalAffineChartIsoTilde`),
+which is free on the classes of $`f_1, \ldots, f_d`
+({name}`RingTheory.Sequence.IsWeaklyRegular.cotangentBasis`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.isFiniteLocallyFree_conormal`: the conormal
-  sheaf of a regular immersion is finite locally free.
-* `AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.conormal`: the conormal sheaf of a regular
-  immersion of codimension `d`, as a finite locally free sheaf of rank `d`.
-* `AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.toQuasicoherentConormalIso`: the
-  identification of `IsRegularImmersion.conormal`, as a quasicoherent sheaf, with `I/I²`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.isFiniteLocallyFree_conormal`: the
+  conormal sheaf of a regular immersion is finite locally free.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.conormal`: the conormal sheaf of a
+  regular immersion of codimension $`d`, as a finite locally free sheaf of rank $`d`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.toQuasicoherentConormalIso`: the
+  identification of
+  {forward (full := AlgebraicGeometry.Scheme.Hom.IsRegularImmersion.conormal)}`IsRegularImmersion.conormal`,
+  as a quasicoherent sheaf, with $`I/I^2`.
 
 ## References
 
 * [The Stacks Project, Tag 063K](https://stacks.math.columbia.edu/tag/063K)
 * [The Stacks Project, Tag 063M](https://stacks.math.columbia.edu/tag/063M)
-* W. Fulton, *Intersection Theory*, 2nd ed., Appendix B.7.1.
+* W. Fulton, _Intersection Theory_, 2nd ed., Appendix B.7.1.
 -/
 
 public section
@@ -58,8 +66,8 @@ namespace IsRegularImmersion
 
 variable {i : X ⟶ Y} [IsImmersion i] {d : ℕ}
 
-/-- The conormal sheaf of a regular immersion of codimension `d` is free of rank `d` on an open
-neighbourhood of every point. -/
+/-- The conormal sheaf of a regular immersion of codimension {lean}`d` is free of rank {lean}`d` on
+an open neighbourhood of every point. -/
 theorem exists_pullback_conormal_iso_free (h : i.IsRegularImmersion d) (x : X) :
     ∃ (V : Scheme.{u}) (g : V ⟶ X), IsOpenImmersion g ∧ x ∈ Set.range g ∧
       Nonempty ((Scheme.Modules.pullback g).obj i.conormal.obj ≅
@@ -76,7 +84,7 @@ theorem exists_pullback_conormal_iso_free (h : i.IsRegularImmersion d) (x : X) :
     (i.liftCoborder.mem_range_affineChart_iff U).mpr hxU,
     ⟨(Scheme.Modules.pullback _).mapIso (eqToIso i.conormal_obj) ≪≫ e⟩⟩
 
-/-- **The conormal sheaf of a regular immersion is finite locally free** (Stacks, Tags 063K and
+/-- *The conormal sheaf of a regular immersion is finite locally free* (Stacks, Tags 063K and
 063M). -/
 theorem isFiniteLocallyFree_conormal (h : i.IsRegularImmersion d) :
     Scheme.Modules.isFiniteLocallyFree X i.conormal.obj := by
@@ -86,8 +94,8 @@ theorem isFiniteLocallyFree_conormal (h : i.IsRegularImmersion d) :
   exact ⟨Cover.mkOfCovers X V g (fun x ↦ ⟨x, y x, hy x⟩) hg,
     fun x ↦ ⟨ULift (Fin d), inferInstance, e x⟩⟩
 
-/-- The conormal sheaf `I/I²` of a regular immersion of codimension `d`, as a finite locally free
-sheaf of rank `d` (Stacks, Tags 063K and 063M). -/
+/-- The conormal sheaf $`I/I^2` of a regular immersion of codimension {lean}`d`, as a finite locally
+free sheaf of rank {lean}`d` (Stacks, Tags 063K and 063M). -/
 noncomputable def conormal (h : i.IsRegularImmersion d) : FiniteLocallyFreeSheaf.FixedRank X d :=
   ⟨⟨i.conormal.obj, h.isFiniteLocallyFree_conormal⟩,
     (FiniteLocallyFreeSheaf.isConstantRank_iff _ _).mpr fun x ↦ by
@@ -99,26 +107,26 @@ noncomputable def conormal (h : i.IsRegularImmersion d) : FiniteLocallyFreeSheaf
       FiniteLocallyFreeSheaf.rank_free_apply]
     simp⟩
 
-/-- The underlying sheaf of `IsRegularImmersion.conormal` is the conormal sheaf `I/I²`. -/
+/-- The underlying sheaf of {name}`IsRegularImmersion.conormal` is the conormal sheaf $`I/I^2`. -/
 @[simp]
 theorem conormal_obj_obj (h : i.IsRegularImmersion d) : h.conormal.obj.obj = i.conormal.obj :=
   (rfl)
 
 /-- The conormal sheaf of a regular immersion, as a finite locally free sheaf, is the conormal
-sheaf `I/I²`. -/
+sheaf $`I/I^2`. -/
 noncomputable def toQuasicoherentConormalIso (h : i.IsRegularImmersion d) :
     (FiniteLocallyFreeSheaf.toQuasicoherent X).obj h.conormal.obj ≅ i.conormal :=
   ObjectProperty.isoMk _ (eqToIso h.conormal_obj_obj)
 
-/-- The underlying morphism of `toQuasicoherentConormalIso` is the identification of the
-underlying sheaf of `h.conormal` with `I/I²`. -/
+/-- The underlying morphism of {name}`toQuasicoherentConormalIso` is the identification of the
+underlying sheaf of {lean}`h.conormal` with $`I/I^2`. -/
 @[simp]
 theorem toQuasicoherentConormalIso_hom_hom (h : i.IsRegularImmersion d) :
     h.toQuasicoherentConormalIso.hom.hom = eqToHom h.conormal_obj_obj :=
   (rfl)
 
-/-- The underlying morphism of the inverse of `toQuasicoherentConormalIso` is the identification
-of `I/I²` with the underlying sheaf of `h.conormal`. -/
+/-- The underlying morphism of the inverse of {name}`toQuasicoherentConormalIso` is the
+identification of $`I/I^2` with the underlying sheaf of {lean}`h.conormal`. -/
 @[simp]
 theorem toQuasicoherentConormalIso_inv_hom (h : i.IsRegularImmersion d) :
     h.toQuasicoherentConormalIso.inv.hom = eqToHom h.conormal_obj_obj.symm :=

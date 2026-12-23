@@ -18,6 +18,9 @@ import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.RationalPoint.AffineSpace
 import TauCeti.AlgebraicGeometry.Scheme.Connected.Component
 import TauCeti.FieldTheory.IsSepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points on smooth schemes
@@ -25,21 +28,22 @@ import TauCeti.FieldTheory.IsSepClosed
 Rational points are dense on a smooth scheme over a separably closed field. The proof uses
 étale charts over affine space and lifting of geometric points along étale morphisms.
 
-Over an arbitrary field `k`, a rational point `y` of a smooth `k`-scheme has an integral affine
-open neighbourhood `V` with an étale `k`-morphism `π : V ⟶ Spec k[X_0, …, X_{m-1}]` sending `y` to
-the origin (`AlgebraicGeometry.Smooth.exists_etale_chart_of_section`). This reduces the
-construction of curves through `y`, defined over `k` itself, to the case of an étale chart over
-affine space. For instance, pulling back a curve in affine space through the origin along `π`
-and keeping the component through `y` gives a curve over `k` through `y`.
+Over an arbitrary field $`k`, a rational point $`y` of a smooth $`k`-scheme has an integral affine
+open neighbourhood $`V` with an étale $`k`-morphism
+$`\pi : V \longrightarrow \operatorname{Spec} k[X_0, \ldots, X_{m-1}]` sending $`y` to the origin
+({forward}`AlgebraicGeometry.Smooth.exists_etale_chart_of_section`). This reduces the construction
+of curves through $`y`, defined over $`k` itself, to the case of an étale chart over affine space.
+For instance, pulling back a curve in affine space through the origin along $`\pi` and keeping the
+component through $`y` gives a curve over $`k` through $`y`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`: rational points are dense on a
-  smooth scheme over a separably closed field.
-* `AlgebraicGeometry.Smooth.exists_isAffineOpen_isIntegral_of_mem`: an integral affine open
+* {forward}`AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`: rational points are dense on
+  a smooth scheme over a separably closed field.
+* {forward}`AlgebraicGeometry.Smooth.exists_isAffineOpen_isIntegral_of_mem`: an integral affine open
   neighbourhood of a rational point on a smooth scheme over a field, inside a given open set.
-* `AlgebraicGeometry.Smooth.exists_etale_chart_of_section`: an integral affine étale chart over
-  affine space, centred at a rational point of a smooth scheme over a field.
+* {forward}`AlgebraicGeometry.Smooth.exists_etale_chart_of_section`: an integral affine étale chart
+  over affine space, centred at a rational point of a smooth scheme over a field.
 
 ## References
 
@@ -78,10 +82,10 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- **Integral affine neighbourhood of a rational point on a smooth scheme.** Let `y` be a
-rational point of a scheme `X` smooth over a field `k`, lying in an open set `U ⊆ X`. Then `y`
-lies in an affine open `W ⊆ U` that is integral as a scheme, and `y` lifts to a `k`-rational point
-of `W`. -/
+/-- *Integral affine neighbourhood of a rational point on a smooth scheme.* Let {lean}`y` be a
+rational point of a scheme {lean}`X` smooth over a field {lean}`k`, lying in an open set
+$`U \subseteq X`. Then {lean}`y` lies in an affine open $`W \subseteq U` that is integral as a
+scheme, and {lean}`y` lifts to a {lean}`k`-rational point of $`W`. -/
 theorem Smooth.exists_isAffineOpen_isIntegral_of_mem {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [Smooth f] (y : Spec (.of k) ⟶ X) {U : X.Opens}
     (hyU : y default ∈ U) :
@@ -101,10 +105,11 @@ theorem Smooth.exists_isAffineOpen_isIntegral_of_mem {k : Type u} [Field k] {X :
     rintro _ ⟨z, rfl⟩
     rwa [Scheme.Opens.range_ι, Subsingleton.elim z default]), IsOpenImmersion.lift_fac _ _ _⟩
 
-/-- **An étale chart centred at a rational point.** Let `y` be a rational point of a scheme `X`
-smooth over a field `k`, that is, a section of the structure morphism `f`. Then `y` lies in an
-affine open `V ⊆ X` that is integral as a scheme, and which carries an étale morphism
-`π : V ⟶ Spec k[X_0, …, X_{m-1}]` over `Spec k`, for some `m`, sending `y` to the origin. -/
+/-- *An étale chart centred at a rational point.* Let {lean}`y` be a rational point of a scheme
+{lean}`X` smooth over a field {lean}`k`, that is, a section of the structure morphism {lean}`f`.
+Then {lean}`y` lies in an affine open $`V \subseteq X` that is integral as a scheme, and which
+carries an étale morphism $`\pi : V \longrightarrow \operatorname{Spec} k[X_0, \ldots, X_{m-1}]`
+over $`\operatorname{Spec} k`, for some $`m`, sending {lean}`y` to the origin. -/
 theorem Smooth.exists_etale_chart_of_section {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [Smooth f] (y : Spec (.of k) ⟶ X) (hy : y ≫ f = 𝟙 _) :
     ∃ V : X.Opens, IsAffineOpen V ∧ IsIntegral V.toScheme ∧ ∃ (m : ℕ)

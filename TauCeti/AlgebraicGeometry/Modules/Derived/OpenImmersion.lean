@@ -14,37 +14,48 @@ public import TauCeti.AlgebraicGeometry.Modules.Derived.Restrict
 public import TauCeti.AlgebraicGeometry.Modules.Derived.TotalDirectImage
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.ExtensionByZero.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total direct images along open immersions
 
-For an open immersion `j : U ⟶ X`, this file compares the total direct image
-`Rj_* : D(𝒪_U) ⥤ D(𝒪_X)` (`AlgebraicGeometry.Scheme.Hom.totalDirectImage`) with derived restriction
-`K ↦ K|_U` (`AlgebraicGeometry.Scheme.Hom.derivedRestrict`).
+For an open immersion $`j : U \longrightarrow X`, this file compares the total direct image
+$`Rj_{*} : D(\mathcal{O}_U) \longrightarrow D(\mathcal{O}_X)`
+({name}`AlgebraicGeometry.Scheme.Hom.totalDirectImage`) with derived restriction $`K \mapsto K|_U`
+({name}`AlgebraicGeometry.Scheme.Hom.derivedRestrict`).
 
-* `Scheme.Modules.isKInjective_restrictFunctor_mapHomologicalComplex_obj`: restriction along an open
-  immersion preserves K-injective complexes, because up to an equivalence it is right adjoint to
-  the exact functor of extension by zero.
-* `Scheme.Hom.derivedRestrictAdjunction`: derived restriction is left adjoint to total direct image.
-* `Scheme.Hom.totalDirectImageCompDerivedRestrictIso`: the derived counit `(Rj_* K)|_U ≅ K`, induced
-  by the counit isomorphism `(j_* M)|_U ≅ M` of module sheaves.
-* `Scheme.Hom.totalDirectImageRestrict`: for open immersions `i : W ⟶ U` and `j : U ⟶ X` with
-  composite `k`, the restriction map `Rj_* K ⟶ Rk_* (K|_W)`, induced by the restriction map
-  `j_* M ⟶ k_* (M|_W)` of module sheaves (`Scheme.Modules.pushforwardRestriction`, constructed
-  with its termwise properties in `TauCeti.AlgebraicGeometry.Modules.Restriction.Pushforward`).
-* `Scheme.Hom.derivedRestrict_map_totalDirectImageRestrict_app`: restricted to `W`, the
-  restriction map followed by the derived counit of `k` is the restriction of the derived counit
-  of `j`.
-* `TauCeti.AlgebraicGeometry.Coherent.isIso_derivedRestrict_map_totalDirectImageRestrict_app`: for
-  opens `W ≤ V` and `U` of `X` with `U ⊓ V ≤ W`, the restriction map `R(V.ι)_* K ⟶ R(W.ι)_* (K|_W)`
-  becomes an isomorphism after restriction to `U`, a base change property of open immersions.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isKInjective_restrictFunctor_mapHomologicalComplex_obj)}`Scheme.Modules.isKInjective_restrictFunctor_mapHomologicalComplex_obj`:
+  restriction along an open immersion preserves K-injective complexes, because up to an equivalence
+  it is right adjoint to the exact functor of extension by zero.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.derivedRestrictAdjunction)}`Scheme.Hom.derivedRestrictAdjunction`:
+  derived restriction is left adjoint to total direct image.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.totalDirectImageCompDerivedRestrictIso)}`Scheme.Hom.totalDirectImageCompDerivedRestrictIso`:
+  the derived counit $`(Rj_{*} K)|_U \cong K`, induced by the counit isomorphism
+  $`(j_{*} M)|_U \cong M` of module sheaves.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.totalDirectImageRestrict)}`Scheme.Hom.totalDirectImageRestrict`:
+  for open immersions $`i : W \longrightarrow U` and $`j : U \longrightarrow X` with composite $`k`,
+  the restriction map $`Rj_{*} K \longrightarrow Rk_{*}(K|_W)`, induced by the restriction map
+  $`j_{*} M \longrightarrow k_{*}(M|_W)` of module sheaves
+  ({name (full := AlgebraicGeometry.Scheme.Modules.pushforwardRestriction)}`Scheme.Modules.pushforwardRestriction`,
+  constructed with its termwise properties in
+  {module}`TauCeti.AlgebraicGeometry.Modules.Restriction.Pushforward`).
+* {forward (full := AlgebraicGeometry.Scheme.Hom.derivedRestrict_map_totalDirectImageRestrict_app)}`Scheme.Hom.derivedRestrict_map_totalDirectImageRestrict_app`:
+  restricted to $`W`, the restriction map followed by the derived counit of $`k` is the restriction
+  of the derived counit of $`j`.
+* {forward}`TauCeti.AlgebraicGeometry.Coherent.isIso_derivedRestrict_map_totalDirectImageRestrict_app`:
+  for opens $`W \le V` and $`U` of $`X` with $`U \sqcap V \le W`, the restriction map
+  $`R(\iota_V)_{*} K \longrightarrow R(\iota_W)_{*}(K|_W)` becomes an isomorphism after restriction
+  to $`U`, a base change property of open immersions.
 
-Natural transformations out of `Rj_*` and out of `Rj_* ⋙ G` for any functor `G` are constructed and
-compared through the universal property of right derived functors
-(`CategoryTheory.Functor.isRightDerivedFunctor_rightDerivedFunctor_comp`), so that they are
+Natural transformations out of $`Rj_{*}` and out of $`Rj_{*} \ggg G` for any functor $`G` are
+constructed and compared through the universal property of right derived functors
+({name}`CategoryTheory.Functor.isRightDerivedFunctor_rightDerivedFunctor_comp`), so that they are
 determined by their values on all complexes; isomorphisms are checked on K-injective complexes,
-where `Rj_*` is computed termwise. These are the inputs of the gluing of objects of `D(𝒪_X)` along
-two opens, `TauCeti.AlgebraicGeometry.Coherent.exists_derivedGluing_two_opens`.
+where $`Rj_{*}` is computed termwise. These are the inputs of the gluing of objects of
+$`D(\mathcal{O}_X)` along two opens,
+{name (scope := "TauCeti.AlgebraicGeometry.Modules.Derived.GluingTwoOpens")}`TauCeti.AlgebraicGeometry.Coherent.exists_derivedGluing_two_opens`.
 
 ## References
 
@@ -95,9 +106,9 @@ section Counit
 
 variable (j : U ⟶ X) [IsOpenImmersion j]
 
-/-- The transformation `(j_* K)|_U ⟶ K` on complexes of module sheaves on `U` induced by the counit
-of the adjunction between restriction and pushforward along the open immersion `j`, from which
-`Scheme.Hom.totalDirectImageCompDerivedRestrictIso` is derived. -/
+/-- The transformation $`(j_{*} K)|_U \longrightarrow K` on complexes of module sheaves on {lean}`U`
+induced by the counit of the adjunction between restriction and pushforward along the open immersion
+{lean}`j`, from which {forward}`Scheme.Hom.totalDirectImageCompDerivedRestrictIso` is derived. -/
 private def totalDirectImageCompDerivedRestrictAux :
     ((pushforward j).mapHomotopyCategory (.up ℤ) ⋙ Qh) ⋙ j.derivedRestrict ⟶ Qh ⋙ 𝟭 _ :=
   Quotient.natTransLift _
@@ -123,9 +134,9 @@ private lemma totalDirectImageCompDerivedRestrictAux_app (K : CochainComplex U.M
           ((NatTrans.mapHomologicalComplex (restrictAdjunction j).counit _).app K)) :=
   Quotient.natTransLift_app _ _ _ _ K
 
-/-- On a complex `K` placed in the homotopy category, the auxiliary transformation of
-`Scheme.Hom.totalDirectImageCompDerivedRestrictAux` is an isomorphism, induced by the counit
-isomorphism `(j_* M)|_U ≅ M` of module sheaves. -/
+/-- On a complex {lean}`K` placed in the homotopy category, the auxiliary transformation of
+{name}`Scheme.Hom.totalDirectImageCompDerivedRestrictAux` is an isomorphism, induced by the counit
+isomorphism $`(j_{*} M)|_U \cong M` of module sheaves. -/
 private instance (K : HomotopyCategory U.Modules (.up ℤ)) :
     IsIso ((totalDirectImageCompDerivedRestrictAux j).app K) := by
   obtain ⟨K, rfl⟩ := HomotopyCategory.quotient_obj_surjective K
@@ -135,11 +146,12 @@ private instance (K : HomotopyCategory U.Modules (.up ℤ)) :
       (asIso (restrictAdjunction j).counit) (.up ℤ)).hom.app K))
   infer_instance
 
-/-- The derived counit `(Rj_* K)|_U ≅ K` for an open immersion `j : U ⟶ X` and `K ∈ D(𝒪_U)`: the
-total direct image along `j` followed by derived restriction along `j` is the identity of
-`D(𝒪_U)`. It is induced by the counit isomorphism `(j_* M)|_U ≅ M` of module sheaves, through the
-universal property of the right derived functor `Rj_* ⋙ j^*` of `j_* ⋙ j^*`; it is an
-isomorphism because every complex is quasi-isomorphic to a K-injective one. -/
+/-- The derived counit $`(Rj_{*} K)|_U \cong K` for an open immersion $`j : U \longrightarrow X` and
+$`K \in D(\mathcal{O}_U)`: the total direct image along {lean}`j` followed by derived restriction
+along {lean}`j` is the identity of $`D(\mathcal{O}_U)`. It is induced by the counit isomorphism
+$`(j_{*} M)|_U \cong M` of module sheaves, through the universal property of the right derived
+functor $`Rj_{*} \ggg j^{*}` of $`j_{*} \ggg j^{*}`; it is an isomorphism because every complex is
+quasi-isomorphic to a K-injective one. -/
 def totalDirectImageCompDerivedRestrictIso :
     j.totalDirectImage ⋙ j.derivedRestrict ≅ 𝟭 _ :=
   let τ := (j.totalDirectImage ⋙ j.derivedRestrict).rightDerivedDesc
@@ -160,10 +172,10 @@ def totalDirectImageCompDerivedRestrictIso :
     exact IsIso.of_isIso_fac_left h
   asIso τ
 
-/-- The derived counit `Scheme.Hom.totalDirectImageCompDerivedRestrictIso` on the image of a
-complex `K` is induced by the counit `(j_* K)|_U ≅ K` of module sheaves, up to the comparison
-`F(K) ⟶ RF(K)` of the total direct image and the identification of derived restriction on
-complexes. -/
+/-- The derived counit {name}`Scheme.Hom.totalDirectImageCompDerivedRestrictIso` on the image of a
+complex {lean}`K` is induced by the counit $`(j_{*} K)|_U \cong K` of module sheaves, up to the
+comparison $`F(K) \longrightarrow RF(K)` of the total direct image and the identification of derived
+restriction on complexes. -/
 @[reassoc]
 lemma totalDirectImageCompDerivedRestrictIso_hom_app_fac
     (K : CochainComplex U.Modules ℤ) :
@@ -261,8 +273,8 @@ def totalDirectImageCompIsoOfIsOpenImmersion (f : X ⟶ W) :
   NatIso.rightDerivedFunctor (pushforwardComp j f).symm ≪≫
     (pushforward j).rightDerivedFunctorCompIsoOfAdjunction (pushforward f) (restrictAdjunction j)
 
-/-- The comparison `R(j ≫ f)_* ≅ Rf_* ∘ Rj_*` along an open immersion `j` is induced by the
-identification of pushforward along a composite, on the homotopy category. -/
+/-- The comparison $`R(j \gg f)_{*} \cong Rf_{*} \circ Rj_{*}` along an open immersion {lean}`j` is
+induced by the identification of pushforward along a composite, on the homotopy category. -/
 @[reassoc]
 lemma totalDirectImageCompIsoOfIsOpenImmersion_hom_app_fac (f : X ⟶ W)
     (K : HomotopyCategory U.Modules (.up ℤ)) :
@@ -278,15 +290,16 @@ lemma totalDirectImageCompIsoOfIsOpenImmersion_hom_app_fac (f : X ⟶ W)
     rightDerivedFunctorCompIsoOfAdjunction_eq]
   rw [NatIso.comp_rightDerivedFunctor_hom_app_assoc, comp_rightDerivedFunctorCompIso_hom_app]
 
-/-- The total direct image along a morphism `g` factoring as `j ≫ f` with `j` an open immersion
-is the composite of the total direct image functors along `j` and `f`. -/
+/-- The total direct image along a morphism {lean}`g` factoring as $`j \gg f` with {lean}`j` an open
+immersion is the composite of the total direct image functors along {lean}`j` and {lean}`f`. -/
 def totalDirectImageCompIsoOfIsOpenImmersionOfEq (f : X ⟶ W) {g : U ⟶ W} (h : j ≫ f = g) :
     g.totalDirectImage ≅ j.totalDirectImage ⋙ f.totalDirectImage :=
   NatIso.rightDerivedFunctor (pushforwardCongr h).symm ≪≫
     j.totalDirectImageCompIsoOfIsOpenImmersion f
 
-/-- The comparison `Rg_* ≅ Rf_* ∘ Rj_*` for `j ≫ f = g` is the comparison for `j ≫ f`, after the
-identification of pushforward along `g` with pushforward along `j ≫ f`. -/
+/-- The comparison $`Rg_{*} \cong Rf_{*} \circ Rj_{*}` for $`j \gg f = g` is the comparison for
+$`j \gg f`, after the identification of pushforward along {lean}`g` with pushforward along
+$`j \gg f`. -/
 @[reassoc]
 lemma totalDirectImageCompIsoOfIsOpenImmersionOfEq_hom_app_fac (f : X ⟶ W) {g : U ⟶ W}
     (h : j ≫ f = g) (K : HomotopyCategory U.Modules (.up ℤ)) :
@@ -304,9 +317,9 @@ section Restriction
 
 variable (i : W ⟶ U) (j : U ⟶ X) (k : W ⟶ X) (w : i ≫ j = k) [IsOpenImmersion i]
 
-/-- The transformation `j_* K ⟶ Rk_* (K|_W)` on complexes of module sheaves on `U` induced by the
-restriction map `Scheme.Modules.pushforwardRestriction`, from which
-`Scheme.Hom.totalDirectImageRestrict` is derived. -/
+/-- The transformation $`j_{*} K \longrightarrow Rk_{*}(K|_W)` on complexes of module sheaves on
+{lean}`U` induced by the restriction map {name}`Scheme.Modules.pushforwardRestriction`, from which
+{forward}`Scheme.Hom.totalDirectImageRestrict` is derived. -/
 private def totalDirectImageRestrictAux :
     (pushforward j).mapHomotopyCategory (.up ℤ) ⋙ Qh ⟶
       Qh ⋙ i.derivedRestrict ⋙ k.totalDirectImage :=
@@ -350,17 +363,19 @@ private lemma totalDirectImageRestrictAux_app (K : CochainComplex U.Modules ℤ)
           ((HomotopyCategory.quotient _ _).obj K)) :=
   Quotient.natTransLift_app _ _ _ _ K
 
-/-- The restriction map `Rj_* K ⟶ Rk_* (K|_W)` for open immersions `i : W ⟶ U` and
-`j : U ⟶ X` with `i ≫ j = k`, natural in `K ∈ D(𝒪_U)`: the morphism of right derived functors
-induced by the restriction map `j_* M ⟶ k_* (M|_W)` of module sheaves
-(`Scheme.Modules.pushforwardRestriction`). -/
+/-- The restriction map $`Rj_{*} K \longrightarrow Rk_{*}(K|_W)` for open immersions
+$`i : W \longrightarrow U` and $`j : U \longrightarrow X` with $`i \gg j = k`, natural in
+$`K \in D(\mathcal{O}_U)`: the morphism of right derived functors induced by the restriction map
+$`j_{*} M \longrightarrow k_{*}(M|_W)` of module sheaves
+({name}`Scheme.Modules.pushforwardRestriction`). -/
 def totalDirectImageRestrict : j.totalDirectImage ⟶ i.derivedRestrict ⋙ k.totalDirectImage :=
   j.totalDirectImage.rightDerivedDesc (pushforward j).rightDerivedFunctorUnith
     (HomotopyCategory.quasiIso U.Modules (.up ℤ)) _ (totalDirectImageRestrictAux i j k w)
 
-/-- On the image of a complex `K`, the restriction map `Scheme.Hom.totalDirectImageRestrict` is
-induced by the restriction map of module sheaves, up to the comparisons `F(K) ⟶ RF(K)` of the
-total direct images and the identification of derived restriction on complexes. -/
+/-- On the image of a complex {lean}`K`, the restriction map
+{name}`Scheme.Hom.totalDirectImageRestrict` is induced by the restriction map of module sheaves, up
+to the comparisons $`F(K) \longrightarrow RF(K)` of the total direct images and the identification
+of derived restriction on complexes. -/
 @[reassoc]
 lemma totalDirectImageRestrict_app_fac
     (K : CochainComplex U.Modules ℤ) :
@@ -384,9 +399,10 @@ variable (i : W ⟶ U) (j : U ⟶ X) (k : W ⟶ X) (w : i ≫ j = k) [IsOpenImme
   [IsOpenImmersion j] [IsOpenImmersion k]
 
 omit [HasDerivedCategory W.Modules] [HasDerivedCategory U.Modules] [HasDerivedCategory X.Modules] in
-/-- The restriction map of complexes followed by the counit of `k` is the restriction to `W` of
-the counit of `j`, termwise by
-`Scheme.Modules.restrictFunctorComp_inv_app_comp_restrictFunctor_map_pushforwardRestriction_app`. -/
+/-- The restriction map of complexes followed by the counit of {lean}`k` is the restriction to
+{lean}`W` of the counit of {lean}`j`, termwise by
+{name}`Scheme.Modules.restrictFunctorComp_inv_app_comp_restrictFunctor_map_pushforwardRestriction_app`.
+-/
 private lemma mapHomologicalComplex_restrictFunctorComp_inv_comp_pushforwardRestriction
     (K : CochainComplex U.Modules ℤ) :
     (NatTrans.mapHomologicalComplex
@@ -402,8 +418,10 @@ private lemma mapHomologicalComplex_restrictFunctorComp_inv_comp_pushforwardRest
   simpa using restrictFunctorComp_inv_app_comp_restrictFunctor_map_pushforwardRestriction_app
     i j k w (K.X n)
 
-/-- The compatibility of restriction maps with derived counits on the image of a complex `K`,
-after precomposition with the comparison `F(K) ⟶ RF(K)` of the total direct image along `j`. -/
+/-- The compatibility of restriction maps with derived counits on the image of a complex {lean}`K`,
+after precomposition with the comparison $`F(K) \longrightarrow RF(K)` of the total direct image
+along {lean}`j`.
+-/
 private lemma derivedRestrict_map_totalDirectImageRestrict_app_aux
     (K : CochainComplex U.Modules ℤ) :
     k.derivedRestrict.map ((pushforward j).rightDerivedFunctorUnith.app
@@ -455,10 +473,11 @@ private lemma derivedRestrict_map_totalDirectImageRestrict_app_aux
     mapHomologicalComplex_restrictFunctorComp_inv_comp_pushforwardRestriction]
   rfl
 
-/-- **Restriction maps restrict to counits.** Restricted to `W` along `k`, the restriction map
-`Rj_* K ⟶ Rk_* (K|_W)` followed by the derived counit `(Rk_* L)|_W ≅ L` of `k` is the restriction
-to `W` of the derived counit `(Rj_* K)|_U ≅ K` of `j`, up to the comparison
-`((Rj_* K)|_U)|_W ≅ (Rj_* K)|_W` of `Scheme.Hom.derivedRestrictComp`. -/
+/-- *Restriction maps restrict to counits.* Restricted to {lean}`W` along {lean}`k`, the restriction
+map $`Rj_{*} K \longrightarrow Rk_{*}(K|_W)` followed by the derived counit $`(Rk_{*} L)|_W \cong L`
+of {lean}`k` is the restriction to {lean}`W` of the derived counit $`(Rj_{*} K)|_U \cong K` of
+{lean}`j`, up to the comparison $`((Rj_{*} K)|_U)|_W \cong (Rj_{*} K)|_W` of
+{name}`Scheme.Hom.derivedRestrictComp`. -/
 @[reassoc]
 theorem derivedRestrict_map_totalDirectImageRestrict_app (A : DerivedCategory U.Modules) :
     k.derivedRestrict.map ((totalDirectImageRestrict i j k w).app A) ≫
@@ -495,11 +514,12 @@ variable {X : Scheme.{u}} {U V W : X.Opens} [HasDerivedCategory.{w₁} U.toSchem
   [HasDerivedCategory.{w₂} V.toScheme.Modules] [HasDerivedCategory.{w₃} W.toScheme.Modules]
   [HasDerivedCategory.{w₄} X.Modules]
 
-/-- **Restriction maps are isomorphisms away from `V \ W`.** For opens `W ≤ V` and `U` of
-`X` with `U ⊓ V ≤ W`, the restriction map `R(V.ι)_* K ⟶ R(W.ι)_* (K|_W)` becomes an isomorphism
-after restriction to `U`, for every `K ∈ D(𝒪_V)`. It is computed on a K-injective replacement of
-`K`, whose restriction to `W` is K-injective, from the corresponding isomorphism of module sheaves
-`Scheme.Modules.isIso_restrictFunctor_map_pushforwardRestriction_app`. -/
+/-- *Restriction maps are isomorphisms away from $`V \setminus W`.* For opens $`W \le V` and
+{lean}`U` of {lean}`X` with $`U \sqcap V \le W`, the restriction map
+$`R(\iota_V)_{*} K \longrightarrow R(\iota_W)_{*}(K|_W)` becomes an isomorphism after restriction to
+{lean}`U`, for every $`K \in D(\mathcal{O}_V)`. It is computed on a K-injective replacement of $`K`,
+whose restriction to {lean}`W` is K-injective, from the corresponding isomorphism of module sheaves
+{name}`Scheme.Modules.isIso_restrictFunctor_map_pushforwardRestriction_app`. -/
 theorem isIso_derivedRestrict_map_totalDirectImageRestrict_app (hWV : W ≤ V) (hUVW : U ⊓ V ≤ W)
     (B : DerivedCategory V.toScheme.Modules) :
     IsIso (U.ι.derivedRestrict.map

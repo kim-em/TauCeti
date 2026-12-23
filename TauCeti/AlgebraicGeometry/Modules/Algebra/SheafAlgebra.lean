@@ -9,42 +9,51 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Composition
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Identity
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Functor
 public import TauCeti.CategoryTheory.Monoidal.Subcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-coherent sheaves of algebras
 
-A quasi-coherent sheaf of algebras on a scheme `X` is a sheaf of associative unital rings `A`
-with a structure map `𝒪_X ⟶ A` landing in the centre, whose underlying `𝒪_X`-module is
-quasi-coherent. We model it as a monoid object in the symmetric monoidal category `X.Modules`
-whose underlying module is quasi-coherent: the monoid structure on a module is the same as a
-multiplication that is `𝒪_X`-bilinear, so the structure map `𝒪_X ⟶ A` (the unit) is automatically
-central. Commutativity is not assumed, so matrix algebras and Azumaya algebras are included. The
-commutative case is `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra`, which embeds by
-`TauCeti.AlgebraicGeometry.SheafAlgebra.ofQuasicoherentAlgebra`.
+A quasi-coherent sheaf of algebras on a scheme $`X` is a sheaf of associative unital rings $`A` with
+a structure map $`\mathcal{O}_X \longrightarrow A` landing in the centre, whose underlying
+$`\mathcal{O}_X`-module is quasi-coherent. We model it as a monoid object in the symmetric monoidal
+category {name}`AlgebraicGeometry.Scheme.Modules` of $`X` whose underlying module is quasi-coherent:
+the monoid structure on a module is the same as a multiplication that is $`\mathcal{O}_X`-bilinear,
+so the structure map $`\mathcal{O}_X \longrightarrow A` (the unit) is automatically central.
+Commutativity is not assumed, so matrix algebras and Azumaya algebras are included. The commutative
+case is {name}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra`, which embeds by
+{forward}`TauCeti.AlgebraicGeometry.SheafAlgebra.ofQuasicoherentAlgebra`.
 
 The sections API does not use quasi-coherence and is stated for all monoid objects in
-`X.Modules` (`CategoryTheory.Mon.ringSections`, `CategoryTheory.Mon.algebraSections`,
-`CategoryTheory.Mon.restrictSections`, `CategoryTheory.Mon.sectionsPresheaf`,
-`CategoryTheory.Mon.sectionsAlgHom`): on each open `U` the sections `Γ(A, U)` form a
-`Γ(X, U)`-algebra, restriction is a ring homomorphism, so the sections form a sheaf of rings,
-and a morphism of sheaves of algebras is an algebra homomorphism on sections. Morphisms of
-sheaves of algebras are determined by their values on sections
-(`TauCeti.AlgebraicGeometry.SheafAlgebra.hom_ext`).
+{name}`AlgebraicGeometry.Scheme.Modules` of $`X` ({name}`CategoryTheory.Mon.ringSections`,
+{name}`CategoryTheory.Mon.algebraSections`, {name}`CategoryTheory.Mon.restrictSections`,
+{name}`CategoryTheory.Mon.sectionsPresheaf`, {name}`CategoryTheory.Mon.sectionsAlgHom`): on each
+open $`U` the sections $`\Gamma(A, U)` form a $`\Gamma(X, U)`-algebra, restriction is a ring
+homomorphism, so the sections form a sheaf of rings, and a morphism of sheaves of algebras is an
+algebra homomorphism on sections. Morphisms of sheaves of algebras are determined by their values on
+sections ({forward}`TauCeti.AlgebraicGeometry.SheafAlgebra.hom_ext`).
 
-Pullback along a morphism of schemes `f : Y ⟶ X` is Mathlib's `Functor.mapMon` applied to the
-strong monoidal pullback of quasi-coherent sheaves; the characteristic equations identify the
-carrier, unit and multiplication of `f^* A` with the pullback of those of `A`, through the
-monoidal comparisons of module pullback.
+Pullback along a morphism of schemes $`f : Y \longrightarrow X` is Mathlib's
+{name (full := CategoryTheory.Functor.mapMon)}`Functor.mapMon` applied to the strong monoidal
+pullback of quasi-coherent sheaves; the characteristic equations identify the carrier, unit and
+multiplication of $`f^* A` with the pullback of those of $`A`, through the monoidal comparisons of
+module pullback.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.SheafAlgebra X`: quasi-coherent, not necessarily commutative
-  `𝒪_X`-algebras.
-* `TauCeti.AlgebraicGeometry.SheafAlgebra.hom_ext`: morphisms agreeing on all sections are equal.
-* `TauCeti.AlgebraicGeometry.SheafAlgebra.pullback`: pullback along a morphism of schemes, with
-  `pullbackId` and `pullbackComp`, given on underlying modules by Mathlib's
-  `Scheme.Modules.pullbackId` and `Scheme.Modules.pullbackComp`.
-* `TauCeti.AlgebraicGeometry.SheafAlgebra.unit`: the scalar algebra `𝒪_X`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.SheafAlgebra X`: quasi-coherent, not necessarily
+  commutative $`\mathcal{O}_X`-algebras.
+* {forward}`TauCeti.AlgebraicGeometry.SheafAlgebra.hom_ext`: morphisms agreeing on all sections are
+  equal.
+* {forward}`TauCeti.AlgebraicGeometry.SheafAlgebra.pullback`: pullback along a morphism of schemes,
+  with {forward (full := TauCeti.AlgebraicGeometry.SheafAlgebra.pullbackId)}`pullbackId` and
+  {forward (full := TauCeti.AlgebraicGeometry.SheafAlgebra.pullbackComp)}`pullbackComp`, given on
+  underlying modules by Mathlib's
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackId)}`Scheme.Modules.pullbackId` and
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp`.
+* {forward}`TauCeti.AlgebraicGeometry.SheafAlgebra.unit`: the scalar algebra $`\mathcal{O}_X`.
 
 ## References
 
@@ -64,8 +73,9 @@ universe u
 
 noncomputable section
 
-/-- Quasi-coherent, not necessarily commutative `𝒪_X`-algebras on a scheme `X`: monoid objects in
-`X.Modules` whose underlying module is quasi-coherent, with monoid morphisms. -/
+/-- Quasi-coherent, not necessarily commutative $`\mathcal{O}_X`-algebras on a scheme {lean}`X`:
+monoid objects in {lean}`X.Modules` whose underlying module is quasi-coherent, with monoid
+morphisms. -/
 abbrev SheafAlgebra (X : Scheme.{u}) :=
   (show ObjectProperty (Mon X.Modules) from fun A ↦ A.X.IsQuasicoherent).FullSubcategory
 
@@ -78,7 +88,7 @@ instance isQuasicoherent_X (A : SheafAlgebra X) : A.obj.X.IsQuasicoherent := A.p
 variable {A B : SheafAlgebra X}
 
 /-- Morphisms of sheaves of algebras are determined by their values on sections, where they are
-the `Γ(X, U)`-algebra homomorphisms `CategoryTheory.Mon.sectionsAlgHom`. -/
+the $`\Gamma(X, U)`-algebra homomorphisms {name}`CategoryTheory.Mon.sectionsAlgHom`. -/
 @[ext]
 lemma hom_ext {f g : A ⟶ B}
     (h : ∀ (U : X.Opens) (x : Γ(A.obj.X, U)),
@@ -92,21 +102,22 @@ lemma hom_ext_of_hom {f g : A ⟶ B} (h : f.hom.hom = g.hom.hom) : f = g :=
   ObjectProperty.hom_ext _ (Mon.Hom.ext h)
 
 variable (X) in
-/-- The scalar algebra `𝒪_X`: the tensor unit of `X.Modules` with its trivial monoid
-structure. -/
+/-- The scalar algebra $`\mathcal{O}_X`: the tensor unit of {lean}`X.Modules` with its trivial
+monoid structure. -/
 def unit : SheafAlgebra X := ⟨Mon.trivial X.Modules, isQuasicoherent_unit X⟩
 
 @[simp]
 lemma unit_obj_X : (unit X).obj.X = 𝟙_ X.Modules :=
   (rfl)
 
-/-- The unit of the scalar algebra `𝒪_X` is the identity, transported along `unit_obj_X`. -/
+/-- The unit of the scalar algebra $`\mathcal{O}_X` is the identity, transported along
+{name}`unit_obj_X`. -/
 @[simp]
 lemma unit_obj_one : η[(unit X).obj.X] = eqToHom (unit_obj_X (X := X)).symm :=
   (rfl)
 
-/-- The multiplication of the scalar algebra `𝒪_X` is the left unitor, transported along
-`unit_obj_X`. -/
+/-- The multiplication of the scalar algebra $`\mathcal{O}_X` is the left unitor, transported along
+{name}`unit_obj_X`. -/
 @[simp]
 lemma unit_obj_mul : μ[(unit X).obj.X] =
     (eqToHom unit_obj_X ⊗ₘ eqToHom unit_obj_X) ≫ (λ_ (𝟙_ X.Modules)).hom ≫
@@ -126,7 +137,7 @@ lemma ofQuasicoherentAlgebra_obj_obj_X (A : QuasicoherentAlgebra X) :
   (rfl)
 
 /-- The unit of the image of a commutative algebra is its unit, transported along
-`ofQuasicoherentAlgebra_obj_obj_X`. -/
+{name}`ofQuasicoherentAlgebra_obj_obj_X`. -/
 @[simp]
 lemma ofQuasicoherentAlgebra_obj_obj_one (A : QuasicoherentAlgebra X) :
     η[((ofQuasicoherentAlgebra X).obj A).obj.X] =
@@ -134,7 +145,7 @@ lemma ofQuasicoherentAlgebra_obj_obj_one (A : QuasicoherentAlgebra X) :
   (Category.comp_id (obj := X.Modules) _).symm
 
 /-- The multiplication of the image of a commutative algebra is its multiplication, transported
-along `ofQuasicoherentAlgebra_obj_obj_X`. -/
+along {name}`ofQuasicoherentAlgebra_obj_obj_X`. -/
 @[simp]
 lemma ofQuasicoherentAlgebra_obj_obj_mul (A : QuasicoherentAlgebra X) :
     μ[((ofQuasicoherentAlgebra X).obj A).obj.X] =
@@ -144,7 +155,7 @@ lemma ofQuasicoherentAlgebra_obj_obj_mul (A : QuasicoherentAlgebra X) :
   (by simp : (𝟙 A.obj.X ⊗ₘ 𝟙 A.obj.X) ≫ μ[A.obj.X] ≫ 𝟙 _ = μ[A.obj.X]).symm
 
 /-- The underlying morphism of modules of the image of a morphism of commutative algebras is
-the original one, transported along `ofQuasicoherentAlgebra_obj_obj_X`. -/
+the original one, transported along {name}`ofQuasicoherentAlgebra_obj_obj_X`. -/
 @[simp]
 lemma ofQuasicoherentAlgebra_map_hom_hom {A B : QuasicoherentAlgebra X} (f : A ⟶ B) :
     ((ofQuasicoherentAlgebra X).map f).hom.hom =

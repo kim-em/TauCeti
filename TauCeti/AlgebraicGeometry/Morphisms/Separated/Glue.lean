@@ -6,36 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing morphisms that agree on a dense family of points
 
-Let `X` be a reduced scheme and `Y` a scheme separated over `Z`. Two morphisms to `Y`, defined
-on open subschemes `U` and `V` of `X` and agreeing over `Z` on `U ⊓ V`, agree on `U ⊓ V` as soon
-as they agree on a family of points `x j : T j ⟶ X` that lie in `U ⊓ V` and are dense in it. So
-morphisms `ψ a : U a ⟶ Y` over `Z` on the members of an open cover of `X`, any two of which agree
-on one family of points that lie in every member and are dense in `X`, glue to a morphism
-`X ⟶ Y` over `Z`.
+Let $`X` be a reduced scheme and $`Y` a scheme separated over $`Z`. Two morphisms to $`Y`, defined
+on open subschemes $`U` and $`V` of $`X` and agreeing over $`Z` on $`U \sqcap V`, agree on
+$`U \sqcap V` as soon as they agree on a family of points $`x j : T j \longrightarrow X` that lie in
+$`U \sqcap V` and are dense in it. So morphisms $`\psi a : U a \longrightarrow Y` over $`Z` on the
+members of an open cover of $`X`, any two of which agree on one family of points that lie in every
+member and are dense in $`X`, glue to a morphism $`X \longrightarrow Y` over $`Z`.
 
-This is how a morphism `ψ` known on an open subscheme `U` of a group scheme is extended to all
-of it: on the translate `U - q` of `U` by a point `q` there is the conjugate `p ↦ ψ (p + q) - q′`
-of `ψ`, for a point `q′` of the target. If the translates cover the group scheme and
-`ψ (p + q) = ψ p + q′` for a dense family of points `p` that lie in every translate, the
-conjugates agree on these points and glue.
+This is how a morphism $`\psi` known on an open subscheme $`U` of a group scheme is extended to all
+of it: on the translate $`U - q` of $`U` by a point $`q` there is the conjugate
+$`p \mapsto \psi (p + q) - q'` of $`\psi`, for a point $`q'` of the target. If the translates cover
+the group scheme and $`\psi (p + q) = \psi p + q'` for a dense family of points $`p` that lie in
+every translate, the conjugates agree on these points and glue.
 
 ## Main results
 
-* `AlgebraicGeometry.homOfLE_comp_eq_of_dense_iUnion_range_of_isSeparated`: two morphisms on
-  opens `U` and `V` of a reduced scheme, to a scheme separated over `Z` by `s`, whose composites
-  with `s` agree on `U ⊓ V` and which agree on a family of points of `U ⊓ V` that is dense in
-  `U ⊓ V`, agree on `U ⊓ V`.
-* `AlgebraicGeometry.exists_hom_of_dense_iUnion_range_of_isSeparated`: morphisms over `Z` to a
-  scheme separated over `Z`, on the members of an open cover of a reduced scheme, that pairwise
-  agree on a dense family of points lying in every member, glue to a morphism over `Z`.
+* {forward}`AlgebraicGeometry.homOfLE_comp_eq_of_dense_iUnion_range_of_isSeparated`: two morphisms
+  on opens $`U` and $`V` of a reduced scheme, to a scheme separated over $`Z` by $`s`, whose
+  composites with $`s` agree on $`U \sqcap V` and which agree on a family of points of $`U \sqcap V`
+  that is dense in $`U \sqcap V`, agree on $`U \sqcap V`.
+* {forward}`AlgebraicGeometry.exists_hom_of_dense_iUnion_range_of_isSeparated`: morphisms over $`Z`
+  to a scheme separated over $`Z`, on the members of an open cover of a reduced scheme, that
+  pairwise agree on a dense family of points lying in every member, glue to a morphism over $`Z`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.4.2, for the equality of two morphisms from a
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.4.2, for the equality of two morphisms from a
   reduced scheme to a separated scheme that agree on a dense open subset.
 -/
 
@@ -50,11 +53,12 @@ namespace AlgebraicGeometry
 variable {X Y Z : Scheme.{u}} [IsReduced X] (s : Y ⟶ Z) [IsSeparated s] (t : X ⟶ Z)
   {J : Type*} {T : J → Scheme.{u}} (x : ∀ j, T j ⟶ X)
 
-/-- **Morphisms on two opens that agree on a dense family of points agree on the intersection.**
-Let `X` be reduced, `s : Y ⟶ Z` separated, and `f : U ⟶ Y`, `g : V ⟶ Y` morphisms on opens `U`,
-`V` of `X` whose composites with `s` agree on `U ⊓ V`. If `f` and `g` agree on a family of points
-`x j : T j ⟶ X` that lie in `U ⊓ V` and whose images together are dense in `U ⊓ V`, then `f` and
-`g` agree on `U ⊓ V`. -/
+/-- *Morphisms on two opens that agree on a dense family of points agree on the intersection.* Let
+{lean}`X` be reduced, $`s : Y \longrightarrow Z` separated, and $`f : U \longrightarrow Y`,
+$`g : V \longrightarrow Y` morphisms on opens {lean}`U`, {lean}`V` of {lean}`X` whose composites
+with {lean}`s` agree on $`U \sqcap V`. If {lean}`f` and {lean}`g` agree on a family of points
+$`x j : T j \longrightarrow X` that lie in $`U \sqcap V` and whose images together are dense in
+$`U \sqcap V`, then {lean}`f` and {lean}`g` agree on $`U \sqcap V`. -/
 theorem homOfLE_comp_eq_of_dense_iUnion_range_of_isSeparated {U V : X.Opens}
     {f : U.toScheme ⟶ Y} {g : V.toScheme ⟶ Y}
     (h : X.homOfLE (inf_le_left : U ⊓ V ≤ U) ≫ f ≫ s =
@@ -89,11 +93,12 @@ theorem homOfLE_comp_eq_of_dense_iUnion_range_of_isSeparated {U V : X.Opens}
       simp [← cancel_mono V.ι]
     rw [reassoc_of% h1, reassoc_of% h2, hfg]
 
-/-- **Gluing morphisms that agree on a dense family of points.** Let `X` be reduced, `s : Y ⟶ Z`
-separated, and `ψ a : U a ⟶ Y` morphisms over `Z` on the members of an open cover of `X`. If
-there is a family of points `x j : T j ⟶ X` that lie in every `U a`, whose images together are
-dense in `X`, and on which any two of the `ψ a` agree, then the `ψ a` are the restrictions of one
-morphism `φ : X ⟶ Y` over `Z`. -/
+/-- *Gluing morphisms that agree on a dense family of points.* Let {lean}`X` be reduced,
+$`s : Y \longrightarrow Z` separated, and $`\psi a : U a \longrightarrow Y` morphisms over {lean}`Z`
+on the members of an open cover of {lean}`X`. If there is a family of points
+$`x j : T j \longrightarrow X` that lie in every $`U a`, whose images together are dense in
+{lean}`X`, and on which any two of the $`\psi a` agree, then the $`\psi a` are the restrictions of
+one morphism $`\varphi : X \longrightarrow Y` over {lean}`Z`. -/
 theorem exists_hom_of_dense_iUnion_range_of_isSeparated {ι : Type*} (U : ι → X.Opens)
     (hU : ⨆ a, U a = ⊤) (ψ : ∀ a, (U a).toScheme ⟶ Y) (hψ : ∀ a, ψ a ≫ s = (U a).ι ≫ t)
     (hd : Dense (⋃ j, Set.range (x j))) (hxU : ∀ a j, Set.range (x j) ⊆ U a)

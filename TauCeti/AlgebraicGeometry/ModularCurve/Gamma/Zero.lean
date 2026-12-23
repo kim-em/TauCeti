@@ -7,52 +7,65 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.CyclicSubgroup.Basic
 public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.One
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The moduli problem `[Γ₀(N)]`
+# The moduli problem $`[\Gamma_0(N)]`
 
-Following Katz and Mazur, a `[Γ₀(N)]`-structure on an elliptic curve `E` over a scheme `S` is a
-cyclic subgroup of `E` of order `N`: a finite locally free subgroup scheme of rank `N` which,
-fppf-locally on `S`, is the divisor `[P] + [2P] + ⋯ + [NP]` of a point `P` of exact order `N`
-(`EllipticCurveGeom.IsCyclicSubgroup`). Like `[Γ₁(N)]`, this is meaningful over every base,
-including bases on which `N` is not invertible.
+Following Katz and Mazur, a $`[\Gamma_0(N)]`-structure on an elliptic curve $`E` over a scheme $`S`
+is a cyclic subgroup of $`E` of order $`N`: a finite locally free subgroup scheme of rank $`N`
+which, fppf-locally on $`S`, is the divisor $`[P] + [2P] + \cdots + [NP]` of a point $`P` of exact
+order $`N`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsCyclicSubgroup)}`EllipticCurveGeom.IsCyclicSubgroup`).
+Like $`[\Gamma_1(N)]`, this is meaningful over every base, including bases on which $`N` is not
+invertible.
 
-An arrow `(E'/S') ⟶ (E/S)` of `Ell/B` exhibits `E'` as the base change of `E`, and the inverse
-image of a cyclic subgroup of `E` along it is a cyclic subgroup of `E'` of the same order
-(`EllipticCurveGeom.IsCyclicSubgroup.comap`). Inverse images of ideal sheaves are functorial, so
-the `[Γ₀(N)]`-structures form a moduli problem over `Ell/B` (`ModuliProblem.gammaZero`).
+An arrow $`(E'/S') \longrightarrow (E/S)` of $`\mathrm{Ell}/B` exhibits $`E'` as the base change of
+$`E`, and the inverse image of a cyclic subgroup of $`E` along it is a cyclic subgroup of $`E'` of
+the same order
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsCyclicSubgroup.comap)}`EllipticCurveGeom.IsCyclicSubgroup.comap`).
+Inverse images of ideal sheaves are functorial, so the $`[\Gamma_0(N)]`-structures form a moduli
+problem over $`\mathrm{Ell}/B`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.gammaZero)}`ModuliProblem.gammaZero`).
 
-A point `P` of exact order `N` generates the cyclic subgroup `⟨P⟩ = [P] + ⋯ + [NP]`, and this
-construction commutes with base change. It is therefore a morphism of moduli problems
-`[Γ₁(N)] ⟶ [Γ₀(N)]`, `(E, P) ↦ (E, ⟨P⟩)` (`ModuliProblem.gammaOneToGammaZero`).
+A point $`P` of exact order $`N` generates the cyclic subgroup
+$`\langle P\rangle = [P] + \cdots + [NP]`, and this construction commutes with base change. It is
+therefore a morphism of moduli problems $`[\Gamma_1(N)] \longrightarrow [\Gamma_0(N)]`,
+$`(E, P) \mapsto (E, \langle P\rangle)`
+({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneToGammaZero)}`ModuliProblem.gammaOneToGammaZero`).
 
-Multiplying `P` by a unit modulo `N` leaves the generated subgroup unchanged, so this morphism
-is invariant under the diamond operators on `[Γ₁(N)]`.
+Multiplying $`P` by a unit modulo $`N` leaves the generated subgroup unchanged, so this morphism
+is invariant under the diamond operators on $`[\Gamma_1(N)]`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaZero B N`: the moduli problem `[Γ₀(N)]` over
-  `Ell/B`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaZeroEquiv`: the `[Γ₀(N)]`-structures on an
-  object `(E/S)` of `Ell/B` are the ideal sheaves on `E` cutting out cyclic subgroups of order
-  `N`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneToGammaZero`: the morphism `[Γ₁(N)] ⟶ [Γ₀(N)]`
-  sending a point of exact order `N` to the cyclic subgroup it generates.
+* {forward_lean}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaZero B N`: the moduli problem
+  $`[\Gamma_0(N)]` over $`\mathrm{Ell}/B`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaZeroEquiv`: the $`[\Gamma_0(N)]`-structures
+  on an object $`(E/S)` of $`\mathrm{Ell}/B` are the ideal sheaves on $`E` cutting out cyclic
+  subgroups of order $`N`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneToGammaZero`: the morphism
+  $`[\Gamma_1(N)] \longrightarrow [\Gamma_0(N)]` sending a point of exact order $`N` to the cyclic
+  subgroup it generates.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaZeroEquiv_map`: the pull-back of a
-  `[Γ₀(N)]`-structure along an arrow of `Ell/B` is the inverse image of its ideal sheaf.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaZeroEquiv_gammaOneToGammaZero_app`: the image of
-  a `[Γ₁(N)]`-structure `P` in `[Γ₀(N)]` is the divisor `[P] + ⋯ + [NP]`.
-* `TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneDiamondHom_gammaOneToGammaZero`: forgetting
-  the generator is invariant under diamonds, also on each object
-  (`gammaOneDiamondHom_app_gammaOneToGammaZero_app`).
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaZeroEquiv_map`: the pull-back of a
+  $`[\Gamma_0(N)]`-structure along an arrow of $`\mathrm{Ell}/B` is the inverse image of its ideal
+  sheaf.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaZeroEquiv_gammaOneToGammaZero_app`: the
+  image of a $`[\Gamma_1(N)]`-structure $`P` in $`[\Gamma_0(N)]` is the divisor
+  $`[P] + \cdots + [NP]`.
+* {forward}`TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneDiamondHom_gammaOneToGammaZero`:
+  forgetting the generator is invariant under diamonds, also on each object
+  ({forward (full := TauCeti.AlgebraicGeometry.ModuliProblem.gammaOneDiamondHom_app_gammaOneToGammaZero_app)}`gammaOneDiamondHom_app_gammaOneToGammaZero_app`).
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §3.4 (the moduli problem
-  `[Γ₀(N)]`) and Chapter 4.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §3.4 (the moduli problem
+  $`[\Gamma_0(N)]`) and Chapter 4.
 -/
 
 public section
@@ -69,10 +82,10 @@ namespace ModuliProblem
 
 variable (B) (N : ℕ)
 
-/-- **The moduli problem `[Γ₀(N)]`** over `Ell/B` (Katz–Mazur, §3.4). A `[Γ₀(N)]`-structure on an
-object `(E/S)` of `Ell/B` is a cyclic subgroup of `E` of order `N`, recorded by its ideal sheaf
-(`gammaZeroEquiv`), and it pulls back along an arrow of `Ell/B` by inverse image
-(`gammaZeroEquiv_map`). -/
+/-- *The moduli problem $`[\Gamma_0(N)]`* over $`\mathrm{Ell}/B` (Katz–Mazur, §3.4). A
+$`[\Gamma_0(N)]`-structure on an object $`(E/S)` of $`\mathrm{Ell}/B` is a cyclic subgroup of $`E`
+of order {lean}`N`, recorded by its ideal sheaf ({forward}`gammaZeroEquiv`), and it pulls back along
+an arrow of $`\mathrm{Ell}/B` by inverse image ({forward}`gammaZeroEquiv_map`). -/
 noncomputable def gammaZero : ModuliProblem B where
   obj X := ULift.{u + 1}
     {I : X.unop.curve.carrier.IdealSheafData // X.unop.curve.IsCyclicSubgroup I N}
@@ -87,21 +100,21 @@ noncomputable def gammaZero : ModuliProblem B where
 
 variable {B N}
 
-/-- The `[Γ₀(N)]`-structures on an object `(E/S)` of `Ell/B` are the ideal sheaves on `E`
-cutting out cyclic subgroups of order `N`. -/
+/-- The $`[\Gamma_0(N)]`-structures on an object $`(E/S)` of $`\mathrm{Ell}/B` are the ideal sheaves
+on $`E` cutting out cyclic subgroups of order {lean}`N`. -/
 noncomputable def gammaZeroEquiv (X : EllObj B) :
     (gammaZero B N).obj (op X) ≃
       {I : X.curve.carrier.IdealSheafData // X.curve.IsCyclicSubgroup I N} :=
   Equiv.ulift
 
-/-- The pull-back of a `[Γ₀(N)]`-structure along an arrow `φ` of `Ell/B` is the inverse image of
-its ideal sheaf along the morphism of total spaces of `φ`. -/
+/-- The pull-back of a $`[\Gamma_0(N)]`-structure along an arrow {lean}`φ` of $`\mathrm{Ell}/B` is
+the inverse image of its ideal sheaf along the morphism of total spaces of {lean}`φ`. -/
 @[simp]
 theorem gammaZeroEquiv_map {X Y : EllObj B} (φ : X ⟶ Y) (α : (gammaZero B N).obj (op Y)) :
     (gammaZeroEquiv X ((gammaZero B N).map φ.op α)).val = (gammaZeroEquiv Y α).val.comap φ.total :=
   (rfl)
 
-/-- Two morphisms into `[Γ₀(N)]` agree if they give the same ideal sheaf on every object. -/
+/-- Two morphisms into $`[\Gamma_0(N)]` agree if they give the same ideal sheaf on every object. -/
 @[ext]
 theorem gammaZero_hom_ext {P : ModuliProblem B} {f g : P ⟶ gammaZero B N}
     (h : ∀ (X : EllObj B) (α : P.obj (op X)),
@@ -111,9 +124,10 @@ theorem gammaZero_hom_ext {P : ModuliProblem B} {f g : P ⟶ gammaZero B N}
   exact (gammaZeroEquiv X).injective (Subtype.ext (h X α))
 
 variable (B N) in
-/-- **The cyclic subgroup generated by a point of exact order `N`**, as a morphism of moduli
-problems `[Γ₁(N)] ⟶ [Γ₀(N)]`: it sends a point `P` of exact order `N` on `E` to the cyclic
-subgroup `⟨P⟩ = [P] + ⋯ + [NP]` (`gammaZeroEquiv_gammaOneToGammaZero_app`). -/
+/-- *The cyclic subgroup generated by a point of exact order {lean}`N`*, as a morphism of moduli
+problems $`[\Gamma_1(N)] \longrightarrow [\Gamma_0(N)]`: it sends a point $`P` of exact order
+{lean}`N` on $`E` to the cyclic subgroup $`\langle P\rangle = [P] + \cdots + [NP]`
+({forward}`gammaZeroEquiv_gammaOneToGammaZero_app`). -/
 noncomputable def gammaOneToGammaZero : gammaOne B N ⟶ gammaZero B N where
   app X := TypeCat.ofHom fun P ↦ (gammaZeroEquiv X.unop).symm
     ⟨X.unop.curve.multiplesDivisor (gammaOneEquiv X.unop P).val N,
@@ -128,8 +142,8 @@ noncomputable def gammaOneToGammaZero : gammaOne B N ⟶ gammaZero B N where
       (congrArg (fun Q ↦ Y.unop.curve.multiplesDivisor Q N) h).trans
         (EllipticCurveGeom.multiplesDivisor_pointsPullback φ.unop.isPullback φ.unop.zero_total _ N)
 
-/-- The image of a `[Γ₁(N)]`-structure `P` under `gammaOneToGammaZero` is the divisor
-`[P] + ⋯ + [NP]`. -/
+/-- The image of a $`[\Gamma_1(N)]`-structure {lean}`P` under {name}`gammaOneToGammaZero` is the
+divisor $`[P] + \cdots + [NP]`. -/
 @[simp]
 theorem gammaZeroEquiv_gammaOneToGammaZero_app (X : EllObj B) (P : (gammaOne B N).obj (op X)) :
     (gammaZeroEquiv X ((gammaOneToGammaZero B N).app (op X) P)).val =
@@ -137,7 +151,7 @@ theorem gammaZeroEquiv_gammaOneToGammaZero_app (X : EllObj B) (P : (gammaOne B N
   (rfl)
 
 /-- Forgetting the generator is invariant under the diamond operators:
-`P` and `aP` generate the same cyclic subgroup. -/
+$`P` and $`aP` generate the same cyclic subgroup. -/
 @[reassoc (attr := simp)]
 theorem gammaOneDiamondHom_gammaOneToGammaZero (a : (ZMod N)ˣ) :
     gammaOneDiamondHom a ≫ gammaOneToGammaZero B N = gammaOneToGammaZero B N := by
@@ -146,7 +160,8 @@ theorem gammaOneDiamondHom_gammaOneToGammaZero (a : (ZMod N)ˣ) :
     gammaZeroEquiv_gammaOneToGammaZero_app, gammaOneEquiv_gammaOneDiamondHom_app]
   exact EllipticCurveGeom.multiplesDivisor_zpow (gammaOneEquiv X α).property.pow_eq_one (by simp)
 
-/-- On each object, forgetting the generator after applying `⟨a⟩` gives the same subgroup. -/
+/-- On each object, forgetting the generator after applying $`\langle a\rangle` gives the same
+subgroup. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem gammaOneDiamondHom_app_gammaOneToGammaZero_app (a : (ZMod N)ˣ) (Y : (EllObj B)ᵒᵖ) :
     (gammaOneDiamondHom a).app Y ≫ (gammaOneToGammaZero B N).app Y =

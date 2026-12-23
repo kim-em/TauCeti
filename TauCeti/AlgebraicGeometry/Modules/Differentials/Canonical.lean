@@ -8,43 +8,50 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.WeilRegularity
 public import TauCeti.AlgebraicGeometry.LineBundle.SerreDuality
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential line bundle and canonical divisors
 
-On an integral curve over an exact constant field, with invertible differential sheaf and
-discrete valuation rings at its codimension-one points, the sheaf of relative differentials is the
-sheaf of a canonical divisor. A separating rational function `t` gives the rational basis
-`dt`; its Weil divisor `K` identifies a regular differential `f dt` with a section `f` of
-`𝒪_X(K)`. The isomorphism is characterized by this rational-coordinate formula, and changing
-the separating function from `t` to `t'` composes it with multiplication by `dt/dt'`
-(`relativeDifferentialsIsoDivisorSheaf_inv_hom_sheafι`); the divisor of `dt'` is
-`K - div (dt/dt')` (`eq_sub_principalDivisor_derivativeOfSeparating`). The
-codimension-one points need not be rational, and the constant field need not be perfect: the
+On an integral curve over an exact constant field, with invertible differential sheaf and discrete
+valuation rings at its codimension-one points, the sheaf of relative differentials is the sheaf of a
+canonical divisor. A separating rational function $`t` gives the rational basis $`dt`; its Weil
+divisor $`K` identifies a regular differential $`f\, dt` with a section $`f` of $`\mathcal{O}_X(K)`.
+The isomorphism is characterized by this rational-coordinate formula, and changing the separating
+function from $`t` to $`t'` composes it with multiplication by $`dt/dt'`
+({forward (full := TauCeti.AlgebraicGeometry.relativeDifferentialsIsoDivisorSheaf_inv_hom_sheafι)}`relativeDifferentialsIsoDivisorSheaf_inv_hom_sheafι`);
+the divisor of $`dt'` is $`K - \operatorname{div}(dt/dt')`
+({forward (full := TauCeti.AlgebraicGeometry.eq_sub_principalDivisor_derivativeOfSeparating)}`eq_sub_principalDivisor_derivativeOfSeparating`).
+The codimension-one points need not be rational, and the constant field need not be perfect: the
 local comparison only uses that the differentials of each codimension-one local ring are free of
-rank one, which follows from invertibility of the differential sheaf. In particular this applies
-to smooth curves over imperfect fields such as `𝔽_p(t)`.
+rank one, which follows from invertibility of the differential sheaf. In particular this applies to
+smooth curves over imperfect fields such as $`\mathbb{F}_p(t)`.
 
 For a proper curve this identifies the differential line bundle with the canonical bundle
-constructed from Weil differentials. A separating rational function exists because invertibility
-of the differential sheaf makes the differentials of the function field one-dimensional.
-Consequently, for every line bundle `L`, the dual of `H¹(X, L)` is linearly equivalent to
-`H⁰(X, Ω_{X/k} ⊗ L⁻¹)`. This is only the existence of a noncanonical equivalence: the comparison
-does not provide a natural trace pairing.
+constructed from Weil differentials. A separating rational function exists because invertibility of
+the differential sheaf makes the differentials of the function field one-dimensional. Consequently,
+for every line bundle $`L`, the dual of $`H^1(X, L)` is linearly equivalent to
+$`H^0(X, \Omega_{X/k} \otimes L^{-1})`. This is only the existence of a noncanonical equivalence:
+the comparison does not provide a natural trace pairing.
 
-The numerical invariants of `Ω_{X/k}` follow: it has `g` independent global sections,
-one-dimensional `H¹`, and degree `2g - 2`, and every line bundle `L` satisfies the Riemann–Roch
-theorem `dim H⁰(X, L) - dim H⁰(X, Ω_{X/k} ⊗ L⁻¹) = deg L + 1 - g`.
+The numerical invariants of $`\Omega_{X/k}` follow: it has $`g` independent global sections,
+one-dimensional $`H^1`, and degree $`2g - 2`, and every line bundle $`L` satisfies the Riemann–Roch
+theorem $`\dim H^0(X, L) - \dim H^0(X, \Omega_{X/k} \otimes L^{-1}) = \deg L + 1 - g`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II, Section 8, and IV, Section 1.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Sections I.5 and IV.3.
+* R. Hartshorne, _Algebraic Geometry_, II, Section 8, and IV, Section 1.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Sections I.5 and IV.3.
 
-The local comparison is `mem_range_rationalDifferential_iff_weilDifferentialOrder_nonneg`, the
-separating function comes from `exists_transcendental_and_isSeparable_adjoin_of_isInvertible`, and
-the rational basis and Weil divisor are those of `kaehlerBasisOfSeparating` and
-`weilDifferentialDivisor`.
+The local comparison is
+{name (full := TauCeti.AlgebraicGeometry.mem_range_rationalDifferential_iff_weilDifferentialOrder_nonneg)}`mem_range_rationalDifferential_iff_weilDifferentialOrder_nonneg`,
+the separating function comes from
+{name (full := TauCeti.AlgebraicGeometry.exists_transcendental_and_isSeparable_adjoin_of_isInvertible)}`exists_transcendental_and_isSeparable_adjoin_of_isInvertible`,
+and the rational basis and Weil divisor are those of
+{name (full := TauCeti.kaehlerBasisOfSeparating)}`kaehlerBasisOfSeparating` and
+{name (full := TauCeti.weilDifferentialDivisor)}`weilDifferentialDivisor`.
 -/
 
 public section
@@ -166,10 +173,10 @@ private lemma differentialCoordinateHom_mem (U : X.Opens)
     (differentialCoordinateHom ht).app U s ∈ SchemeWeilDivisor.sections K U :=
   (range_differentialCoordinateHom_app ht hF hk hdim K hK U _).mp ⟨s, rfl⟩
 
-/-- Reading a differential in the rational basis `dt` identifies `Ω_{X/k}` with `𝒪_X(K)`,
-where `K` has the Weil orders of `dt` as its coefficients. The constant field is exact but need
-not be perfect, and the differential sheaf is assumed invertible; the codimension-one places may
-have any degree. -/
+/-- Reading a differential in the rational basis $`dt` identifies $`\Omega_{X/k}` with
+$`\mathcal{O}_X(K)`, where {lean}`K` has the Weil orders of $`dt` as its coefficients. The constant
+field is exact but need not be perfect, and the differential sheaf is assumed invertible; the
+codimension-one places may have any degree. -/
 def relativeDifferentialsIsoDivisorSheaf :
     X.relativeDifferentials k ≅ SchemeWeilDivisor.sheaf K := by
   let φ := SchemeWeilDivisor.sheafLift K (differentialCoordinateHom ht)
@@ -179,7 +186,7 @@ def relativeDifferentialsIsoDivisorSheaf :
     (fun U s hs ↦ (range_differentialCoordinateHom_app ht hF hk hdim K hK U s).mpr hs)
   exact asIso φ
 
-/-- The divisor-sheaf isomorphism sends a differential to its rational coefficient in `dt`. -/
+/-- The divisor-sheaf isomorphism sends a differential to its rational coefficient in $`dt`. -/
 @[simp]
 lemma relativeDifferentialsIsoDivisorSheaf_hom_app (U : X.Opens) [Nonempty U]
     (s : Γ(X.relativeDifferentials k, U)) :
@@ -190,7 +197,7 @@ lemma relativeDifferentialsIsoDivisorSheaf_hom_app (U : X.Opens) [Nonempty U]
     SchemeWeilDivisor.sheafι_app_sheafLift, differentialCoordinateHom_app,
     differentialCoordinateEquiv_apply]
 
-/-- The inverse divisor-sheaf isomorphism sends a rational coefficient `f` to `f dt`. -/
+/-- The inverse divisor-sheaf isomorphism sends a rational coefficient $`f` to $`f\, dt`. -/
 @[simp]
 lemma relativeDifferentialsIsoDivisorSheaf_inv_app (U : X.Opens) [Nonempty U]
     (s : Γ(SchemeWeilDivisor.sheaf K, U)) :
@@ -219,7 +226,8 @@ variable {t' : X.functionField} (ht' : Transcendental k t')
 
 include hK in
 omit [IsLocallyNoetherian X] [SheafOfModules.isInvertible X (X.relativeDifferentials k)] in
-/-- Subtracting `div(dt/dt')` from the divisor of `dt` gives the Weil orders of `dt'`. -/
+/-- Subtracting $`\operatorname{div}(dt/dt')` from the divisor of $`dt` gives the Weil orders of
+$`dt'`. -/
 lemma coeff_sub_principalDivisor_derivativeOfSeparating [AlgebraicGeometry.IsNoetherian X]
     (y : CodimensionOnePoint X) :
     WeilDivisor.coeff (K - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor
@@ -234,8 +242,8 @@ lemma coeff_sub_principalDivisor_derivativeOfSeparating [AlgebraicGeometry.IsNoe
 
 include hK hK' in
 omit [IsLocallyNoetherian X] [SheafOfModules.isInvertible X (X.relativeDifferentials k)] in
-/-- The divisors of `dt` and of `dt'` differ by the principal divisor of `dt/dt'`:
-`K' = K - div (dt/dt')`, by the chain rule `dt = (dt/dt') dt'`. -/
+/-- The divisors of $`dt` and of $`dt'` differ by the principal divisor of $`dt/dt'`:
+$`K' = K - \operatorname{div}(dt/dt')`, by the chain rule $`dt = (dt/dt')\, dt'`. -/
 lemma eq_sub_principalDivisor_derivativeOfSeparating [IsNoetherian X] :
     K' = K - (WeilDivisor.OrderSystem.ofScheme X).principalDivisor
       (Additive.ofMul (Units.mk0 (derivativeOfSeparating ht' t)
@@ -243,10 +251,10 @@ lemma eq_sub_principalDivisor_derivativeOfSeparating [IsNoetherian X] :
   ext y
   rw [hK', coeff_sub_principalDivisor_derivativeOfSeparating ht hF hk K hK ht']
 
-/-- **Change of separating function.** Reading a differential in the basis `dt'` instead of
-`dt` multiplies its rational coefficient by `dt/dt'`: going from `𝒪_X(K)` back to `Ω_{X/k}`
-through `dt` and then to `𝒪_X(K')` through `dt'` is multiplication by `dt/dt'` on rational
-functions. -/
+/-- *Change of separating function.* Reading a differential in the basis $`dt'` instead of $`dt`
+multiplies its rational coefficient by $`dt/dt'`: going from $`\mathcal{O}_X(K)` back to
+$`\Omega_{X/k}` through $`dt` and then to $`\mathcal{O}_X(K')` through $`dt'` is multiplication by
+$`dt/dt'` on rational functions. -/
 @[reassoc]
 lemma relativeDifferentialsIsoDivisorSheaf_inv_hom_sheafι :
     (relativeDifferentialsIsoDivisorSheaf ht hF hk hdim K hK).inv ≫
@@ -284,9 +292,9 @@ variable [IsNoetherian X]
   {t' : X.functionField} (ht' : Transcendental k t')
   [Algebra.IsSeparable k⟮t'⟯ X.functionField]
 
-/-- Changing from `dt` to `dt'` on the sheaf of `K` is multiplication by `dt/dt'`
-into the sheaf of `K - div(dt/dt')`. The target divisor's coefficients follow from those
-of `K`. -/
+/-- Changing from $`dt` to $`dt'` on the sheaf of {lean}`K` is multiplication by $`dt/dt'` into the
+sheaf of $`K - \operatorname{div}(dt/dt')`. The target divisor's coefficients follow from those of
+{lean}`K`. -/
 lemma relativeDifferentialsIsoDivisorSheaf_inv_hom_eq_sheafMul :
     (relativeDifferentialsIsoDivisorSheaf ht hF hk hdim K hK).inv ≫
       (relativeDifferentialsIsoDivisorSheaf ht' hF hk hdim
@@ -322,7 +330,7 @@ def canonicalDivisorOfSeparating : SchemeWeilDivisor X :=
 
 omit [AlgebraicGeometry.IsNoetherian X]
   [SheafOfModules.isInvertible X (X.relativeDifferentials k)] in
-/-- The coefficient of the divisor of `dt` at a codimension-one point is its Weil order. -/
+/-- The coefficient of the divisor of $`dt` at a codimension-one point is its Weil order. -/
 @[simp]
 lemma coeff_canonicalDivisorOfSeparating (y : CodimensionOnePoint X) :
     WeilDivisor.coeff (canonicalDivisorOfSeparating ht hF hk hdim hex) y =
@@ -333,7 +341,7 @@ lemma coeff_canonicalDivisorOfSeparating (y : CodimensionOnePoint X) :
 
 omit [AlgebraicGeometry.IsNoetherian X]
   [SheafOfModules.isInvertible X (X.relativeDifferentials k)] in
-/-- Under the divisor equivalence, the scheme divisor of `dt` is its function-field divisor. -/
+/-- Under the divisor equivalence, the scheme divisor of $`dt` is its function-field divisor. -/
 @[simp]
 lemma equivFunctionFieldDivisor_canonicalDivisorOfSeparating :
     SchemeWeilDivisor.equivFunctionFieldDivisor hex hdim
@@ -363,10 +371,10 @@ theorem nonempty_iso_relativeDifferentials_canonicalBundle :
   exact ⟨relativeDifferentialsIsoDivisorSheaf ht hF hk hdim K hK ≪≫ e.symm⟩
 
 include hF hk hdim hex in
-/-- Over an exact constant field, the dual of `H¹(X, L)` is linearly equivalent to
-`H⁰(X, Ω_{X/k} ⊗ L⁻¹)`, by the identification of the differential line bundle with the canonical
-bundle. This asserts only the existence of a noncanonical linear equivalence, not a natural
-duality pairing. -/
+/-- Over an exact constant field, the dual of $`H^1(X, L)` is linearly equivalent to
+$`H^0(X, \Omega_{X/k} \otimes L^{-1})`, by the identification of the differential line bundle with
+the canonical bundle. This asserts only the existence of a noncanonical linear equivalence, not a
+natural duality pairing. -/
 theorem nonempty_cohomologyOneDualEquivCohomologyZero_differentials_tensor_dual
     (L : InvertibleSheaf X) :
     Nonempty (Module.Dual k (Scheme.Modules.Cohomology L.obj 1) ≃ₗ[k]
@@ -379,8 +387,8 @@ theorem nonempty_cohomologyOneDualEquivCohomologyZero_differentials_tensor_dual
       ⟨X.relativeDifferentials k, inferInstance⟩ (LineBundleClass.mk_eq_mk_iff.mpr ⟨e⟩)
 
 include hF hk hdim hex in
-/-- **The global differentials form a space of dimension the genus.** Over an exact constant
-field, `dim H⁰(X, Ω_{X/k}) = g`, where `g = dim H¹(X, 𝒪_X)`. -/
+/-- *The global differentials form a space of dimension the genus.* Over an exact constant
+field, $`\dim H^0(X, \Omega_{X/k}) = g`, where $`g = \dim H^1(X, \mathcal{O}_X)`. -/
 theorem finrank_cohomology_zero_relativeDifferentials :
     haveI := (Scheme.Modules.finiteDimensional_cohomology_congr k
       (SchemeWeilDivisor.sheafZeroIsoTrivial hdim) 1).mp
@@ -391,7 +399,7 @@ theorem finrank_cohomology_zero_relativeDifferentials :
     ⟨X.relativeDifferentials k, inferInstance⟩ (LineBundleClass.mk_eq_mk_iff.mpr ⟨e⟩)
 
 include hF hk hdim hex in
-/-- Over an exact constant field, `H¹(X, Ω_{X/k})` is one-dimensional. -/
+/-- Over an exact constant field, $`H^1(X, \Omega_{X/k})` is one-dimensional. -/
 theorem finrank_cohomology_one_relativeDifferentials :
     finrank k (Scheme.Modules.Cohomology (X.relativeDifferentials k) 1) = 1 := by
   obtain ⟨e⟩ := nonempty_iso_relativeDifferentials_canonicalBundle hF hk hdim hex
@@ -399,12 +407,13 @@ theorem finrank_cohomology_one_relativeDifferentials :
     ⟨X.relativeDifferentials k, inferInstance⟩ (LineBundleClass.mk_eq_mk_iff.mpr ⟨e⟩)
 
 include hF hk hdim hex in
-/-- **The Riemann–Roch theorem with the sheaf of differentials.** Over an exact constant field,
-every line bundle `L` satisfies
+/-- *The Riemann–Roch theorem with the sheaf of differentials.* Over an exact constant field,
+every line bundle {lean}`L` satisfies
 
-`dim H⁰(X, L) - dim H⁰(X, Ω_{X/k} ⊗ L⁻¹) = deg L + 1 - g`,
+$`\dim H^0(X, L) - \dim H^0(X, \Omega_{X/k} \otimes L^{-1}) = \deg L + 1 - g`,
 
-where `deg L = χ(L) - χ(𝒪_X)` is the Euler-characteristic degree and `g = dim H¹(X, 𝒪_X)`. -/
+where $`\deg L = \chi(L) - \chi(\mathcal{O}_X)` is the Euler-characteristic degree and
+$`g = \dim H^1(X, \mathcal{O}_X)`. -/
 theorem finrank_cohomology_zero_sub_finrank_cohomology_zero_differentials_tensor_dual
     (L : InvertibleSheaf X) :
     haveI := (Scheme.Modules.finiteDimensional_cohomology_congr k
@@ -421,9 +430,9 @@ theorem finrank_cohomology_zero_sub_finrank_cohomology_zero_differentials_tensor
       ⟨X.relativeDifferentials k, inferInstance⟩ (LineBundleClass.mk_eq_mk_iff.mpr ⟨e⟩)
 
 include hF hk hdim hex in
-/-- **The sheaf of differentials of a proper curve has degree `2g - 2`.** Over an exact constant
-field, the Euler-characteristic degree of `Ω_{X/k}` is `2g - 2`, where
-`g = dim H¹(X, 𝒪_X)`. -/
+/-- *The sheaf of differentials of a proper curve has degree $`2g - 2`.* Over an exact constant
+field, the Euler-characteristic degree of $`\Omega_{X/k}` is $`2g - 2`, where
+$`g = \dim H^1(X, \mathcal{O}_X)`. -/
 theorem eulerDegree_relativeDifferentials [IsProper (X ↘ Spec (.of k))] :
     haveI := (Scheme.Modules.finiteDimensional_cohomology_congr k
       (SchemeWeilDivisor.sheafZeroIsoTrivial hdim) 1).mp

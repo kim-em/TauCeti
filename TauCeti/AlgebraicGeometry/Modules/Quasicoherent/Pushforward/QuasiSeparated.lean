@@ -8,33 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Localization
 public import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of quasi-coherent modules along quasi-compact quasi-separated morphisms
 
-Let `f : X ⟶ Y` be a quasi-compact quasi-separated morphism of schemes and let `M` be a
-quasi-coherent `𝒪_X`-module. Then the pushforward `f_* M` is quasi-coherent. No Noetherian,
-finiteness or affineness hypothesis is needed.
+Let $`f : X \longrightarrow Y` be a quasi-compact quasi-separated morphism of schemes and let $`M`
+be a quasi-coherent $`\mathcal{O}_X`-module. Then the pushforward $`f_* M` is quasi-coherent. No
+Noetherian, finiteness or affineness hypothesis is needed.
 
-Quasi-coherence of `f_* M` is checked on the affine opens `V` of `Y`: for `g ∈ Γ(Y, V)`, the
-sections of `f_* M` over `Y.basicOpen g` must be the localization at `g` of its sections over
-`V` (`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_isLocalizedModule`). These are the
-sections of `M` over `f ⁻¹ᵁ V` and over `f ⁻¹ᵁ Y.basicOpen g = X.basicOpen (f.app V g)`. The
-open `f ⁻¹ᵁ V` is quasi-compact and quasi-separated, so the qcqs lemma for quasi-coherent
-modules (`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs`)
+Quasi-coherence of $`f_* M` is checked on the affine opens $`V` of $`Y`: for $`g \in \Gamma(Y, V)`,
+the sections of $`f_* M` over {name}`AlgebraicGeometry.Scheme.basicOpen` of $`g` in $`Y` must be the
+localization at $`g` of its sections over $`V`
+({name}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_iff_isLocalizedModule`). These are the
+sections of $`M` over $`f^{-1}(V)` and over
+$`f^{-1}(\operatorname{basicOpen}(Y, g)) = \operatorname{basicOpen}(X, \operatorname{app}(f, V)(g))`.
+The open $`f^{-1}(V)` is quasi-compact and quasi-separated, so the qcqs lemma for quasi-coherent
+modules ({name}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_of_qcqs`)
 applies.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_pushforward`: the
-  localization property on `Y.basicOpen g` of a pushforward follows from that of `M` on
-  `X.basicOpen (f.app V g)`;
-* `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_pushforward`: pushforward along a
+* {forward}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict_pushforward`: the
+  localization property on $`\operatorname{basicOpen}(Y, g)` of a pushforward follows from that of
+  $`M` on {name}`AlgebraicGeometry.Scheme.basicOpen` of {name}`AlgebraicGeometry.Scheme.Hom.app`
+  $`(f, V)(g)` in $`X`;
+* {forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_pushforward`: pushforward along a
   quasi-compact quasi-separated morphism preserves quasi-coherence.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.8(c).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.8(c).
 * The Stacks Project, Lemma 26.24.1 (Tag 01LC).
 -/
 
@@ -48,10 +54,10 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X Y : Scheme.{u}} (M : X.Modules) (f : X ⟶ Y)
 
-/-- Let `f : X ⟶ Y`, `V` an open of `Y` and `g ∈ Γ(Y, V)`. If the sections of `M` over
-`X.basicOpen (f.app V g)` are the localization at `f.app V g` of its sections over `f ⁻¹ᵁ V`,
-then the sections of `f_* M` over `Y.basicOpen g` are the localization at `g` of its sections
-over `V`. -/
+/-- Let $`f : X \longrightarrow Y`, {lean}`V` an open of {lean}`Y` and $`g \in \Gamma(Y, V)`. If the
+sections of {lean}`M` over {lean}`X.basicOpen (f.app V g)` are the localization at {lean}`f.app V g`
+of its sections over {lean}`f ⁻¹ᵁ V`, then the sections of $`f_* M` over {lean}`Y.basicOpen g` are
+the localization at {lean}`g` of its sections over {lean}`V`. -/
 theorem isLocalizedModule_basicOpenRestrict_pushforward {V : Y.Opens} (g : Γ(Y, V))
     [IsLocalizedModule.Away (f.app V g) (M.basicOpenRestrict (f.app V g))] :
     IsLocalizedModule.Away g (((pushforward f).obj M).basicOpenRestrict g) := by
@@ -103,7 +109,7 @@ theorem isLocalizedModule_basicOpenRestrict_pushforward {V : Y.Opens} (g : Γ(Y,
   rw [hcomp]
   exact this
 
-/-- **Pushforward along a quasi-compact quasi-separated morphism preserves quasi-coherence.** -/
+/-- *Pushforward along a quasi-compact quasi-separated morphism preserves quasi-coherence.* -/
 instance isQuasicoherent_pushforward [M.IsQuasicoherent] [QuasiCompact f] [QuasiSeparated f] :
     ((pushforward f).obj M).IsQuasicoherent :=
   ((pushforward f).obj M).isQuasicoherent_iff_isLocalizedModule.2 fun V hV g ↦

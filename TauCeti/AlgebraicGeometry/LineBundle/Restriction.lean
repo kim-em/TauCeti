@@ -10,24 +10,26 @@ public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.FinitePresenta
 public import TauCeti.AlgebraicGeometry.Curves.Cohomology.HighDegree.Basic
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.EulerCharacteristic
 
+set_option doc.verso true
+
 /-!
 # Restricting high-degree line bundles to effective divisors
 
-On a smooth proper geometrically connected curve, sections of a line bundle `L` can prescribe
-arbitrary restrictions along an effective Cartier divisor `D` whenever
-`deg L - deg D > 2g - 2`. The degree of `D` is the rank of its finite closed subscheme over the
+On a smooth proper geometrically connected curve, sections of a line bundle $`L` can prescribe
+arbitrary restrictions along an effective Cartier divisor $`D` whenever
+$`\deg L - \deg D > 2g - 2`. The degree of $`D` is the rank of its finite closed subscheme over the
 field, so multiplicities and residue-field degrees are included. In particular the result
 applies to doubled points, not only to reduced collections of points.
 
-Restriction is expressed as the tensor of `𝒪_X → i_*𝒪_D` with `L`, preceded by the inverse
-right unitor. Its target is `L ⊗ i_*𝒪_D`, the quotient by `L ⊗ 𝓘_D`. The vanishing of
-`H¹(X, L ⊗ 𝓘_D)` gives surjectivity. This is the restriction calculation used in separating
-points and tangent directions by complete linear systems; no projective embedding or
-very-ampleness criterion is asserted here.
+Restriction is expressed as the tensor of $`\mathcal{O}_X \to i_*\mathcal{O}_D` with $`L`, preceded
+by the inverse right unitor. Its target is $`L \otimes i_*\mathcal{O}_D`, the quotient by
+$`L \otimes \mathcal{I}_D`. The vanishing of $`H^1(X, L \otimes \mathcal{I}_D)` gives surjectivity.
+This is the restriction calculation used in separating points and tangent directions by complete
+linear systems; no projective embedding or very-ampleness criterion is asserted here.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, IV, Corollary 3.2 and its proof.
+* R. Hartshorne, _Algebraic Geometry_, IV, Corollary 3.2 and its proof.
 -/
 
 public section
@@ -43,9 +45,9 @@ variable {X : Scheme.{u}} {k : Type u} [Field k] [X.Over (Spec (.of k))]
   [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))]
   [GeometricallyConnected (X ↘ Spec (.of k))]
 
-/-- On a smooth proper geometrically connected curve, sections of `L` prescribe arbitrary
-restrictions along an effective Cartier divisor `D` if `deg L - deg D > 2g - 2`.
-The rank of `D → Spec k` counts its full scheme structure, including nonreduced points. -/
+/-- On a smooth proper geometrically connected curve, sections of {lean}`L` prescribe arbitrary
+restrictions along an effective Cartier divisor $`D` if $`\deg L - \deg D > 2g - 2`. The rank of
+$`D \to \operatorname{Spec} k` counts its full scheme structure, including nonreduced points. -/
 theorem surjective_tensorRestriction_of_high_degree
     (L : InvertibleSheaf X) (I : X.IdealSheafData) (hI : I.IsEffectiveCartier)
     (s : Spec (.of k))

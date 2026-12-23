@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicGeometry.Cohomology.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.Dual
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Sections
 
+set_option doc.verso true
+
 /-!
 # Degree-zero cohomology of a twisted dual
 
-For a line bundle `L` and a sheaf of modules `N`, the degree-zero cohomology of `N ⊗ L⁻¹`
-is additively equivalent to the morphisms `L ⟶ N`. A class acts by evaluating its global
-section on `L`.
+For a line bundle $`L` and a sheaf of modules $`N`, the degree-zero cohomology of
+$`N \otimes L^{-1}` is additively equivalent to the morphisms $`L \longrightarrow N`. A class acts
+by evaluating its global section on $`L`.
 -/
 
 public section
@@ -61,7 +63,7 @@ def cohomologyZeroTensorDualEquivHom (L : InvertibleSheaf X) (N : X.Modules) :
   map_add' := tensorDualHomEquiv_map_add L N
 
 /-- The cohomology comparison takes a class to its global section and applies the inverse of
-`homEquivUnitHom` to the corresponding morphism from the structure sheaf. -/
+{name}`homEquivUnitHom` to the corresponding morphism from the structure sheaf. -/
 theorem cohomologyZeroTensorDualEquivHom_eq_homEquivUnitHom_symm (L : InvertibleSheaf X)
     (N : X.Modules) (s : Cohomology (N ⊗ L.dual.obj) 0) :
     L.cohomologyZeroTensorDualEquivHom N s =

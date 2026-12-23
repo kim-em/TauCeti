@@ -11,32 +11,38 @@ public import TauCeti.AlgebraicGeometry.Modules.BaseStalk
 public import TauCeti.RingTheory.Flat.TensorProduct
 public import Mathlib.RingTheory.Flat.Localization
 
+set_option doc.verso true
+
 /-!
 # Flatness of sections over affine opens
 
-For a quasi-coherent module on a scheme over `Spec R`, flatness over `R` of the
-sections on an affine open is equivalent to flatness over `R` of all stalks on that
+For a quasi-coherent module on a scheme over $`\operatorname{Spec} R`, flatness over $`R` of the
+sections on an affine open is equivalent to flatness over $`R` of all stalks on that
 open. In particular, a sheaf flat over the base has flat modules of sections on
 affine opens. No flatness of the scheme over the base, finiteness, or Noetherian
 hypothesis is needed.
 
-This is the geometric input for constructing flat Čech complexes used in cohomology
-and base change. The base action on a stalk is through the canonical map
-`R → 𝒪_{X,x}`; localization at the image point of `Spec R` gives the usual
-relative-flatness condition. The base-ring action and its compatibility with the
-local-ring and section-ring actions are provided by `Modules.BaseStalk`.
+This is the geometric input for constructing flat Čech complexes used in cohomology and base change.
+The base action on a stalk is through the canonical map $`R \to \mathcal{O}_{X,x}`; localization at
+the image point of $`\operatorname{Spec} R` gives the usual relative-flatness condition. The
+base-ring action and its compatibility with the local-ring and section-ring actions are provided by
+{module}`TauCeti.AlgebraicGeometry.Modules.BaseStalk`.
 
-On sections `Γ(M, U)`, `R` acts through `Scheme.baseRingToStructurePresheaf` via
-`Scheme.Modules.sectionsBaseModule`, the module structure used by
-`(Scheme.Modules.sectionsBasePresheafFunctor R).obj M` at `U`. Callers must activate
-this instance locally with
-`attribute [local instance] AlgebraicGeometry.Scheme.Modules.sectionsBaseModule`
-to state and use the flatness criteria below.
+On sections $`\Gamma(M, U)`, $`R` acts through
+{name (full := AlgebraicGeometry.Scheme.baseRingToStructurePresheaf)}`Scheme.baseRingToStructurePresheaf`
+via
+{name (full := AlgebraicGeometry.Scheme.Modules.sectionsBaseModule)}`Scheme.Modules.sectionsBaseModule`,
+the module structure used at $`U` by the image of $`M` under
+{name (full := AlgebraicGeometry.Scheme.Modules.sectionsBasePresheafFunctor)}`Scheme.Modules.sectionsBasePresheafFunctor`
+for $`R`.
+Callers must activate this instance locally with
+{lit}`attribute [local instance] AlgebraicGeometry.Scheme.Modules.sectionsBaseModule` to state and
+use the flatness criteria below.
 
 ## References
 
 * The Stacks Project, Section 17.17 (Tag 05NC), flat modules on ringed spaces.
-* R. Hartshorne, *Algebraic Geometry*, III, Proposition 12.2.
+* R. Hartshorne, _Algebraic Geometry_, III, Proposition 12.2.
 -/
 
 public section

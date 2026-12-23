@@ -10,33 +10,40 @@ public import TauCeti.AlgebraicGeometry.Modules.Products
 import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 public import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exterior powers of `𝒪_X`-modules in a locally constant degree
+# Exterior powers of $`\mathcal{O}_X`-modules in a locally constant degree
 
-For a locally constant function `r : X → ℕ` on a scheme `X`, the exterior power `⋀^r M` of an
-`𝒪_X`-module `M` is the `𝒪_X`-module which over each open set `r⁻¹{n}` is the `n`-th exterior
-power `⋀ⁿ M`. The sets `r⁻¹{n}` form a cover of `X` by pairwise disjoint open sets, and `⋀^r M` is
-the product over `n` of the pushforwards of the restrictions of `⋀ⁿ M` to `r⁻¹{n}`: its sections
-over an open `V` are the families of sections of the `⋀ⁿ M` over the sets `V ∩ r⁻¹{n}`. Over an
-open set on which `r` is constantly `n`, the other factors have no nonzero sections, so `⋀^r M`
-restricts there to `⋀ⁿ M` (`restrictLocallyConstantExteriorPowerIso`), and if `r` is constantly
-`n` then `⋀^r M ≅ ⋀ⁿ M` (`locallyConstantExteriorPowerIso`). Both isomorphisms are the projection
-onto the `n`-th factor, read through the unit of the restriction--pushforward adjunction.
+For a locally constant function $`r : X \to \mathbb{N}` on a scheme $`X`, the exterior power
+$`\bigwedge^r M` of an $`\mathcal{O}_X`-module $`M` is the $`\mathcal{O}_X`-module which over each
+open set $`r^{-1}\{n\}` is the $`n`-th exterior power $`\bigwedge^n M`. The sets $`r^{-1}\{n\}` form
+a cover of $`X` by pairwise disjoint open sets, and $`\bigwedge^r M` is the product over $`n` of the
+pushforwards of the restrictions of $`\bigwedge^n M` to $`r^{-1}\{n\}`: its sections over an open
+$`V` are the families of sections of the $`\bigwedge^n M` over the sets $`V \cap r^{-1}\{n\}`. Over
+an open set on which $`r` is constantly $`n`, the other factors have no nonzero sections, so
+$`\bigwedge^r M` restricts there to $`\bigwedge^n M`
+({forward (full := TauCeti.AlgebraicGeometry.restrictLocallyConstantExteriorPowerIso)}`restrictLocallyConstantExteriorPowerIso`),
+and if $`r` is constantly $`n` then $`\bigwedge^r M \cong \bigwedge^n M`
+({forward (full := TauCeti.AlgebraicGeometry.locallyConstantExteriorPowerIso)}`locallyConstantExteriorPowerIso`).
+Both isomorphisms are the projection onto the $`n`-th factor, read through the unit of the
+restriction--pushforward adjunction.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.locallyConstantExteriorPower r`: the exterior power `⋀^r` of
-  `𝒪_X`-modules in a locally constant degree `r`;
-* `TauCeti.AlgebraicGeometry.locallyConstantExteriorPowerπ r n`: the projection of `⋀^r` onto its
-  `n`-th factor;
-* `TauCeti.AlgebraicGeometry.restrictLocallyConstantExteriorPowerIso` and
-  `TauCeti.AlgebraicGeometry.locallyConstantExteriorPowerIso`: over an open set where `r` is
-  constantly `n`, and if `r` is constantly `n`, `⋀^r` is the `n`-th exterior power.
+* {forward_lean}`TauCeti.AlgebraicGeometry.locallyConstantExteriorPower r`: the exterior power
+  $`\bigwedge^r` of $`\mathcal{O}_X`-modules in a locally constant degree $`r`;
+* {forward_lean}`TauCeti.AlgebraicGeometry.locallyConstantExteriorPowerπ r n`: the projection of
+  $`\bigwedge^r` onto its $`n`-th factor;
+* {forward}`TauCeti.AlgebraicGeometry.restrictLocallyConstantExteriorPowerIso` and
+  {forward}`TauCeti.AlgebraicGeometry.locallyConstantExteriorPowerIso`: over an open set where $`r`
+  is constantly $`n`, and if $`r` is constantly $`n`, $`\bigwedge^r` is the $`n`-th exterior power.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*][hartshorne1977], Chapter II, Exercise 5.16
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_], Chapter II, Exercise 5.16
 -/
 
 public section
@@ -53,34 +60,37 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- The `n`-th factor of `locallyConstantExteriorPower r`: the `n`-th exterior power, restricted
-to the fiber `r⁻¹{n}` and pushed forward to `X`. -/
+/-- The {lean}`n`-th factor of {lean}`locallyConstantExteriorPower r`: the {lean}`n`-th exterior
+power, restricted to the fiber $`r^{-1}\{n\}` and pushed forward to {lean}`X`. -/
 abbrev locallyConstantExteriorPowerFactor (r : LocallyConstant X ℕ) (n : ℕ) :
     X.Modules ⥤ X.Modules :=
   SheafOfModules.exteriorPower X.sheaf n ⋙
     restrictFunctor (Scheme.Opens.ι (r.fiberClopens n).toOpens) ⋙
     pushforward (Scheme.Opens.ι (r.fiberClopens n).toOpens)
 
-/-- The exterior power `⋀^r M` of an `𝒪_X`-module `M` in a locally constant degree
-`r : X → ℕ`: the `𝒪_X`-module whose restriction to each open set `r⁻¹{n}` is the `n`-th exterior
-power of `M` there (`restrictLocallyConstantExteriorPowerIso`). It is the product over `n` of
-the pushforwards of these restrictions, whose sections over an open `V` are the families of
-sections of `⋀ⁿ M` over the sets `V ∩ r⁻¹{n}`. -/
+/-- The exterior power $`\bigwedge^r M` of an $`\mathcal{O}_X`-module $`M` in a locally constant
+degree $`r : X \to \mathbb{N}`: the $`\mathcal{O}_X`-module whose restriction to each open set
+$`r^{-1}\{n\}` is the $`n`-th exterior power of $`M` there
+({forward}`restrictLocallyConstantExteriorPowerIso`). It is the product over $`n` of the
+pushforwards of these restrictions, whose sections over an open $`V` are the families of sections of
+$`\bigwedge^n M` over the sets $`V \cap r^{-1}\{n\}`. -/
 @[expose] def locallyConstantExteriorPower (r : LocallyConstant X ℕ) : X.Modules ⥤ X.Modules where
   obj M := ∏ᶜ fun n ↦ (locallyConstantExteriorPowerFactor r n).obj M
   map φ := Limits.Pi.map fun n ↦ (locallyConstantExteriorPowerFactor r n).map φ
   map_id M := by simp
   map_comp φ ψ := by simp [Limits.Pi.map_comp_map]
 
-/-- `⋀^r M` is the product over `n` of the factors `locallyConstantExteriorPowerFactor r n`. -/
+/-- $`\bigwedge^r M` is the product over $`n` of the factors
+{forward_lean}`locallyConstantExteriorPowerFactor r n`. -/
 @[simp]
 lemma locallyConstantExteriorPower_obj (r : LocallyConstant X ℕ) (M : X.Modules) :
     (locallyConstantExteriorPower r).obj M =
       ∏ᶜ fun n ↦ (locallyConstantExteriorPowerFactor r n).obj M :=
   (rfl)
 
-/-- `⋀^r φ` is the product over `n` of the maps `(locallyConstantExteriorPowerFactor r n).map φ`,
-compared through the projections onto the `n`-th factor. -/
+/-- $`\bigwedge^r \varphi` is the product over {lean}`n` of the maps
+{lean}`(locallyConstantExteriorPowerFactor r n).map φ`, compared through the projections onto the
+{lean}`n`-th factor. -/
 @[simp, reassoc]
 lemma locallyConstantExteriorPower_map_π (r : LocallyConstant X ℕ) {M N : X.Modules}
     (φ : M ⟶ N) (n : ℕ) :
@@ -90,22 +100,22 @@ lemma locallyConstantExteriorPower_map_π (r : LocallyConstant X ℕ) {M N : X.M
         (locallyConstantExteriorPowerFactor r n).map φ :=
   Limits.Pi.map_π (fun m ↦ (locallyConstantExteriorPowerFactor r m).map φ) n
 
-/-- The projection of `⋀^r M` onto its `n`-th factor, the pushforward of the restriction of
-`⋀ⁿ M` to `r⁻¹{n}`. -/
+/-- The projection of $`\bigwedge^r M` onto its {lean}`n`-th factor, the pushforward of the
+restriction of $`\bigwedge^n M` to $`r^{-1}\{n\}`. -/
 def locallyConstantExteriorPowerπ (r : LocallyConstant X ℕ) (n : ℕ) :
     locallyConstantExteriorPower r ⟶ locallyConstantExteriorPowerFactor r n where
   app M := Pi.π (fun m ↦ (locallyConstantExteriorPowerFactor r m).obj M) n
   naturality _ _ _ := by simp [locallyConstantExteriorPower]
 
-/-- The projection `locallyConstantExteriorPowerπ r n` is the product projection. -/
+/-- The projection {lean}`locallyConstantExteriorPowerπ r n` is the product projection. -/
 @[simp]
 lemma locallyConstantExteriorPowerπ_app (r : LocallyConstant X ℕ) (n : ℕ) (M : X.Modules) :
     (locallyConstantExteriorPowerπ r n).app M =
       Pi.π (fun m ↦ (locallyConstantExteriorPowerFactor r m).obj M) n :=
   (rfl)
 
-/-- Over an open `V` on which `r` is constantly `n`, the projection of `⋀^r M` onto its `n`-th
-factor is an isomorphism on sections. -/
+/-- Over an open {lean}`V` on which {lean}`r` is constantly {lean}`n`, the projection of
+$`\bigwedge^r M` onto its {lean}`n`-th factor is an isomorphism on sections. -/
 theorem isIso_locallyConstantExteriorPowerπ_app_app (r : LocallyConstant X ℕ) (M : X.Modules)
     {n : ℕ} {V : X.Opens} (hV : ∀ x ∈ V, r x = n) :
     IsIso (((locallyConstantExteriorPowerπ r n).app M).app V) := by
@@ -122,8 +132,10 @@ theorem isIso_locallyConstantExteriorPowerπ_app_app (r : LocallyConstant X ℕ)
   change Subsingleton Γ((pushforward (Scheme.Opens.ι (r.fiberClopens m).toOpens)).obj _, V)
   exact subsingleton_sections_pushforward_of_disjoint _ h
 
-/-- The unit `⋀ⁿ M ⟶ (r⁻¹{n}).ι_* (⋀ⁿ M|_{r⁻¹{n}})` of the restriction--pushforward adjunction,
-as a natural transformation into the `n`-th factor of `⋀^r`. -/
+/-- The unit
+$`\bigwedge^n M \longrightarrow (\iota_{r^{-1}\{n\}})_* \left(\bigwedge^n M|_{r^{-1}\{n\}}\right)`
+of the restriction--pushforward adjunction, as a natural transformation into the {lean}`n`-th factor
+of $`\bigwedge^r`. -/
 private def factorι (r : LocallyConstant X ℕ) (n : ℕ) :
     SheafOfModules.exteriorPower X.sheaf n ⟶ locallyConstantExteriorPowerFactor r n where
   app _ := (restrictAdjunction (Scheme.Opens.ι (r.fiberClopens n).toOpens)).unit.app _
@@ -137,8 +149,9 @@ private theorem isIso_factorι_app_app (r : LocallyConstant X ℕ) (M : X.Module
     rw [Scheme.Opens.opensRange_ι]
     exact fun x hx ↦ LocallyConstant.mem_fiberClopens.2 (hV x hx))
 
-/-- Over an open `U` on which `r` is constantly `n`, the restricted unit
-`(⋀ⁿ M)|_U ⟶ ((r⁻¹{n}).ι_* (⋀ⁿ M|_{r⁻¹{n}}))|_U` is an isomorphism, naturally in `M`. -/
+/-- Over an open {lean}`U` on which {lean}`r` is constantly {lean}`n`, the restricted unit
+$`\left(\bigwedge^n M\right)|_U \longrightarrow \left((\iota_{r^{-1}\{n\}})_* \left(\bigwedge^n M|_{r^{-1}\{n\}}\right)\right)|_U`
+is an isomorphism, naturally in $`M`. -/
 private def restrictFactorιIso (r : LocallyConstant X ℕ) {n : ℕ} (U : X.Opens)
     (hU : ∀ x ∈ U, r x = n) :
     SheafOfModules.exteriorPower X.sheaf n ⋙ restrictFunctor U.ι ≅
@@ -149,7 +162,7 @@ private def restrictFactorιIso (r : LocallyConstant X ℕ) {n : ℕ} (U : X.Ope
   have := NatIso.isIso_of_isIso_app (Functor.whiskerRight (factorι r n) (restrictFunctor U.ι))
   asIso (Functor.whiskerRight (factorι r n) (restrictFunctor U.ι))
 
-/-- The forward map of `restrictFactorιIso` is the restricted unit. -/
+/-- The forward map of {name}`restrictFactorιIso` is the restricted unit. -/
 private lemma restrictFactorιIso_hom_app (r : LocallyConstant X ℕ) {n : ℕ} (U : X.Opens)
     (hU : ∀ x ∈ U, r x = n) (M : X.Modules) :
     (restrictFactorιIso r U hU).hom.app M =
@@ -159,9 +172,10 @@ private lemma restrictFactorιIso_hom_app (r : LocallyConstant X ℕ) {n : ℕ} 
   -- By construction, the forward map is the whiskered unit `factorι r n`.
   (rfl)
 
-/-- **Restriction of `⋀^r M` to an open where `r` is constant.** Over an open `U` on which the
-locally constant function `r` takes the value `n`, the restriction of `⋀^r M` is the restriction
-of the `n`-th exterior power `⋀ⁿ M`, naturally in `M`. -/
+/-- *Restriction of $`\bigwedge^r M` to an open where {lean}`r` is constant.* Over an open {lean}`U`
+on which the locally constant function {lean}`r` takes the value {lean}`n`, the restriction of
+$`\bigwedge^r M` is the restriction of the {lean}`n`-th exterior power $`\bigwedge^n M`, naturally
+in $`M`. -/
 def restrictLocallyConstantExteriorPowerIso (r : LocallyConstant X ℕ) {n : ℕ} (U : X.Opens)
     (hU : ∀ x ∈ U, r x = n) :
     locallyConstantExteriorPower r ⋙ restrictFunctor U.ι ≅
@@ -175,8 +189,8 @@ def restrictLocallyConstantExteriorPowerIso (r : LocallyConstant X ℕ) {n : ℕ
   asIso (Functor.whiskerRight (locallyConstantExteriorPowerπ r n) (restrictFunctor U.ι)) ≪≫
     (restrictFactorιIso r U hU).symm
 
-/-- By construction, `restrictLocallyConstantExteriorPowerIso` is the restricted projection
-followed by the inverse of `restrictFactorιIso`. -/
+/-- By construction, {name}`restrictLocallyConstantExteriorPowerIso` is the restricted projection
+followed by the inverse of {name}`restrictFactorιIso`. -/
 private lemma restrictLocallyConstantExteriorPowerIso_hom_app (r : LocallyConstant X ℕ) {n : ℕ}
     (U : X.Opens) (hU : ∀ x ∈ U, r x = n) (M : X.Modules) :
     (restrictLocallyConstantExteriorPowerIso r U hU).hom.app M =
@@ -184,8 +198,10 @@ private lemma restrictLocallyConstantExteriorPowerIso_hom_app (r : LocallyConsta
         (restrictFactorιIso r U hU).inv.app M :=
   (rfl)
 
-/-- `restrictLocallyConstantExteriorPowerIso` is the restricted projection onto the `n`-th
-factor, read through the restricted unit `⋀ⁿ M ⟶ (r⁻¹{n}).ι_* (⋀ⁿ M|_{r⁻¹{n}})`. -/
+/-- {name}`restrictLocallyConstantExteriorPowerIso` is the restricted projection onto the
+{lean}`n`-th factor, read through the restricted unit
+$`\bigwedge^n M \longrightarrow (\iota_{r^{-1}\{n\}})_* \left(\bigwedge^n M|_{r^{-1}\{n\}}\right)`.
+-/
 @[reassoc]
 lemma restrictLocallyConstantExteriorPowerIso_hom_app_comp (r : LocallyConstant X ℕ) {n : ℕ}
     (U : X.Opens) (hU : ∀ x ∈ U, r x = n) (M : X.Modules) :
@@ -202,8 +218,9 @@ lemma restrictLocallyConstantExteriorPowerIso_hom_app_comp (r : LocallyConstant 
   exact (Category.assoc _ _ _).trans <|
     (congrArg (_ ≫ ·) ((restrictFactorιIso r U hU).inv_hom_id_app M)).trans (Category.comp_id _)
 
-/-- If `r` is constantly `n`, the unit `⋀ⁿ M ⟶ (r⁻¹{n}).ι_* (⋀ⁿ M|_{r⁻¹{n}})` is an
-isomorphism, naturally in `M`. -/
+/-- If {lean}`r` is constantly {lean}`n`, the unit
+$`\bigwedge^n M \longrightarrow (\iota_{r^{-1}\{n\}})_* \left(\bigwedge^n M|_{r^{-1}\{n\}}\right)`
+is an isomorphism, naturally in $`M`. -/
 private def factorιIso (r : LocallyConstant X ℕ) {n : ℕ} (hr : ∀ x, r x = n) :
     SheafOfModules.exteriorPower X.sheaf n ≅ locallyConstantExteriorPowerFactor r n :=
   have : ∀ M, IsIso ((factorι r n).app M) := fun M ↦
@@ -211,7 +228,7 @@ private def factorιIso (r : LocallyConstant X ℕ) {n : ℕ} (hr : ∀ x, r x =
   have := NatIso.isIso_of_isIso_app (factorι r n)
   asIso (factorι r n)
 
-/-- The forward map of `factorιIso` is the unit. -/
+/-- The forward map of {name}`factorιIso` is the unit. -/
 private lemma factorιIso_hom_app (r : LocallyConstant X ℕ) {n : ℕ} (hr : ∀ x, r x = n)
     (M : X.Modules) :
     (factorιIso r hr).hom.app M =
@@ -220,8 +237,9 @@ private lemma factorιIso_hom_app (r : LocallyConstant X ℕ) {n : ℕ} (hr : �
   -- By construction, the forward map is `factorι r n`.
   (rfl)
 
-/-- **`⋀^r M` in constant degree.** If the locally constant function `r` is constantly `n`,
-then `⋀^r M` is the `n`-th exterior power `⋀ⁿ M`, naturally in `M`. -/
+/-- *$`\bigwedge^r M` in constant degree.* If the locally constant function {lean}`r` is constantly
+{lean}`n`, then $`\bigwedge^r M` is the {lean}`n`-th exterior power $`\bigwedge^n M`, naturally in
+$`M`. -/
 def locallyConstantExteriorPowerIso (r : LocallyConstant X ℕ) {n : ℕ} (hr : ∀ x, r x = n) :
     locallyConstantExteriorPower r ≅ SheafOfModules.exteriorPower X.sheaf n :=
   have : ∀ M, IsIso ((locallyConstantExteriorPowerπ r n).app M) := fun M ↦
@@ -230,16 +248,18 @@ def locallyConstantExteriorPowerIso (r : LocallyConstant X ℕ) {n : ℕ} (hr : 
   have := NatIso.isIso_of_isIso_app (locallyConstantExteriorPowerπ r n)
   asIso (locallyConstantExteriorPowerπ r n) ≪≫ (factorιIso r hr).symm
 
-/-- By construction, `locallyConstantExteriorPowerIso` is the projection followed by the inverse
-of `factorιIso`. -/
+/-- By construction, {name}`locallyConstantExteriorPowerIso` is the projection followed by the
+inverse of {name}`factorιIso`. -/
 private lemma locallyConstantExteriorPowerIso_hom_app (r : LocallyConstant X ℕ) {n : ℕ}
     (hr : ∀ x, r x = n) (M : X.Modules) :
     (locallyConstantExteriorPowerIso r hr).hom.app M =
       (locallyConstantExteriorPowerπ r n).app M ≫ (factorιIso r hr).inv.app M :=
   (rfl)
 
-/-- `locallyConstantExteriorPowerIso` is the projection onto the `n`-th factor, read through the
-unit `⋀ⁿ M ⟶ (r⁻¹{n}).ι_* (⋀ⁿ M|_{r⁻¹{n}})`. -/
+/-- {name}`locallyConstantExteriorPowerIso` is the projection onto the {lean}`n`-th factor, read
+through the unit
+$`\bigwedge^n M \longrightarrow (\iota_{r^{-1}\{n\}})_* \left(\bigwedge^n M|_{r^{-1}\{n\}}\right)`.
+-/
 @[reassoc]
 lemma locallyConstantExteriorPowerIso_hom_app_comp (r : LocallyConstant X ℕ) {n : ℕ}
     (hr : ∀ x, r x = n) (M : X.Modules) :

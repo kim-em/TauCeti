@@ -8,30 +8,38 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine pushforward and restriction of scalars
 
-For a ring map `φ : R → S`, the sheaf associated with an `S`-module considered as an
-`R`-module is canonically the pushforward of its associated sheaf along `Spec φ`.
-This identifies module sequences obtained by restriction of scalars with sequences
-of direct-image sheaves, for example the normalization sequence of an affine curve.
+For a ring map $`\varphi : R \to S`, the sheaf associated with an $`S`-module considered as an
+$`R`-module is canonically the pushforward of its associated sheaf along
+$`\operatorname{Spec} \varphi`. This identifies module sequences obtained by restriction of scalars
+with sequences of direct-image sheaves, for example the normalization sequence of an affine curve.
 
-The comparison uses Mathlib's `Scheme.Modules.fromTildeΓ` and the global-sections
-comparison `pushforwardCompModuleSpecΓFunctorIso`.
+The comparison uses Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Modules.fromTildeΓ)}`Scheme.Modules.fromTildeΓ` and the
+global-sections comparison
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`pushforwardCompModuleSpecΓFunctorIso`.
 
-An `R`-linear map `g : M → N` from an `R`-module to an `S`-module therefore induces a morphism
-`M~ ⟶ (Spec φ)_* N~` (`TauCeti.AlgebraicGeometry.tildeToPushforward`), sending the section of `m`
-to the section of `g m`. When `g` is the localization of `M` away from `f ∈ R`, the map `M~ ⟶ N~`
-of sheaves of `R`-modules is bijective on sections over every open inside the basic open `D(f)`,
-because at each prime `p ∌ f` the localization of `g` is bijective. In particular, when `S` is the
-localization of `R` away from `f`, so that `Spec φ` is the open immersion onto `D(f)`, the morphism
-`M~ ⟶ (Spec φ)_* N~` identifies `N~` with the restriction of `M~` to `D(f)`. Such morphisms are the
-transition maps along which associated sheaves on the affine charts of a glued scheme are glued.
+An $`R`-linear map $`g : M \to N` from an $`R`-module to an $`S`-module therefore induces a morphism
+$`\widetilde{M} \to (\operatorname{Spec} \varphi)_* \widetilde{N}`
+({forward}`TauCeti.AlgebraicGeometry.tildeToPushforward`), sending the section of $`m` to the
+section of $`g(m)`. When $`g` is the localization of $`M` away from $`f \in R`, the map
+$`\widetilde{M} \to \widetilde{N}` of sheaves of $`R`-modules is bijective on sections over every
+open inside the basic open $`D(f)`, because at each prime $`p \not\ni f` the localization of $`g` is
+bijective. In particular, when $`S` is the localization of $`R` away from $`f`, so that
+$`\operatorname{Spec} \varphi` is the open immersion onto $`D(f)`, the morphism
+$`\widetilde{M} \to (\operatorname{Spec} \varphi)_* \widetilde{N}` identifies $`\widetilde{N}` with
+the restriction of $`\widetilde{M}` to $`D(f)`. Such morphisms are the transition maps along which
+associated sheaves on the affine charts of a glued scheme are glued.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2(d).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2(d).
 -/
 
 public section
@@ -84,15 +92,16 @@ section ToPushforward
 
 variable {R S : CommRingCat.{u}} (φ : R ⟶ S) {M : ModuleCat.{u} R} {N : ModuleCat.{u} S}
 
-/-- The morphism `M~ ⟶ (Spec φ)_* N~` induced by an `R`-linear map `g` from an `R`-module `M` to
-an `S`-module `N`: the associated-sheaf map of `g`, followed by the identification of the sheaf
-associated with `N` as an `R`-module with the pushforward of `N~`. -/
+/-- The morphism $`\widetilde{M} \to (\operatorname{Spec} \varphi)_* \widetilde{N}` induced by an
+{lean}`R`-linear map {lean}`g` from an {lean}`R`-module {lean}`M` to an {lean}`S`-module {lean}`N`:
+the associated-sheaf map of {lean}`g`, followed by the identification of the sheaf associated with
+{lean}`N` as an {lean}`R`-module with the pushforward of $`\widetilde{N}`. -/
 def tildeToPushforward (g : M ⟶ (ModuleCat.restrictScalars φ.hom).obj N) :
     tilde M ⟶ (Scheme.Modules.pushforward (Spec.map φ)).obj (tilde N) :=
   tilde.map g ≫ (tildeRestrictScalarsIsoPushforward φ N).hom
 
-/-- The morphism `M~ ⟶ (Spec φ)_* N~` sends the global section of `m` to the global section of
-`g m`. -/
+/-- The morphism $`\widetilde{M} \to (\operatorname{Spec} \varphi)_* \widetilde{N}` sends the global
+section of {lean}`m` to the global section of {lean}`g m`. -/
 theorem tildeToPushforward_toOpen (g : M ⟶ (ModuleCat.restrictScalars φ.hom).obj N) (m : M) :
     (tildeToPushforward φ g).app ⊤ (tilde.toOpen M ⊤ m) = tilde.toOpen N ⊤ (g m) := by
   let s : Γ(tilde M, ⊤) := tilde.toOpen M ⊤ m
@@ -104,9 +113,10 @@ theorem tildeToPushforward_toOpen (g : M ⟶ (ModuleCat.restrictScalars φ.hom).
   exact hcomp.trans ((congrArg ((tildeRestrictScalarsIsoPushforward φ N).hom.app ⊤) hg).trans
     (tildeRestrictScalarsIsoPushforward_hom_toOpen φ N (g m)))
 
-/-- If `g : M → N` is the localization of `M` away from `f`, then `M~ ⟶ (Spec φ)_* N~` is
-bijective on sections over every open contained in the basic open `D(f)`. When `φ` is the
-localization away from `f`, these are the opens inside the image of `Spec φ`. -/
+/-- If $`g : M \to N` is the localization of {lean}`M` away from {lean}`f`, then
+$`\widetilde{M} \to (\operatorname{Spec} \varphi)_* \widetilde{N}` is bijective on sections over
+every open contained in the basic open $`D(f)`. When {lean}`φ` is the localization away from
+{lean}`f`, these are the opens inside the image of $`\operatorname{Spec} \varphi`. -/
 theorem bijective_tildeToPushforward_app (g : M ⟶ (ModuleCat.restrictScalars φ.hom).obj N)
     (f : R) [IsLocalizedModule (.powers f) g.hom] {U : (Spec R).Opens}
     (hU : U ≤ PrimeSpectrum.basicOpen f) :
@@ -121,18 +131,20 @@ section Composition
 
 /-! ### Identity and composition
 
-The morphisms `M~ ⟶ (Spec φ)_* N~` are functorial in the linear maps inducing them. The laws below
-are stated for morphisms of schemes `a` equal to `Spec.map φ` rather than for `Spec.map φ` itself,
-so that they apply to transition maps of a diagram of affine schemes that are only propositionally
-spectra of ring maps; this is the form in which gluing data of modules (`TauCeti.ModulesGlueData`)
-need them. The section-level forms give the identity and composition axioms of such a gluing
-datum. -/
+The morphisms $`\widetilde{M} \to (\operatorname{Spec} \varphi)_* \widetilde{N}` are functorial in
+the linear maps inducing them. The laws below are stated for morphisms of schemes $`a` equal to
+{forward_lean}`Spec.map φ` rather than for {forward_lean}`Spec.map φ` itself, so that they apply to
+transition maps of a diagram of affine schemes that are only propositionally spectra of ring maps;
+this is the form in which gluing data of modules
+({name (scope := "TauCeti.AlgebraicGeometry.Modules.Gluing")}`TauCeti.ModulesGlueData`) need them.
+The section-level forms give the identity and composition axioms of such a gluing datum. -/
 
 variable {R S T : CommRingCat.{u}} {M : ModuleCat.{u} R} {N : ModuleCat.{u} S}
   {P : ModuleCat.{u} T}
 
-/-- Along a morphism `a` equal to `Spec.map φ`, the morphism `M~ ⟶ a_* N~` induced by `g` sends
-the section of `m` over an open `U` to the section of `g m` over `a⁻¹ U`. -/
+/-- Along a morphism {lean}`a` equal to {lean}`Spec.map φ`, the morphism
+$`\widetilde{M} \to a_* \widetilde{N}` induced by {lean}`g` sends the section of {lean}`m` over an
+open {lean}`U` to the section of {lean}`g m` over $`a^{-1} U`. -/
 theorem tildeToPushforward_comp_pushforwardCongr_toOpen {φ : R ⟶ S} {a : Spec S ⟶ Spec R}
     (ha : Spec.map φ = a) (g : M ⟶ (ModuleCat.restrictScalars φ.hom).obj N) (U : (Spec R).Opens)
     (m : M) :
@@ -155,8 +167,8 @@ theorem tildeToPushforward_comp_pushforwardCongr_toOpen {φ : R ⟶ S} {a : Spec
   refine (PresheafOfModules.naturality_apply _ (homOfLE (le_top : U ≤ ⊤)).op _).trans ?_
   exact congrArg _ ((Scheme.Modules.Hom.app_apply _ _ s).symm.trans h1)
 
-/-- The restriction–pushforward transpose of the map induced by `g` sends the section of `x`
-over an image open to the section of `g x` on the original open. -/
+/-- The restriction–pushforward transpose of the map induced by {lean}`g` sends the section of
+{lean}`x` over an image open to the section of {lean}`g x` on the original open. -/
 theorem restrictAdjunction_homEquiv_symm_tildeToPushforward_app_toOpen {φ : R ⟶ S}
     [IsOpenImmersion (Spec.map φ)] (g : M ⟶ (ModuleCat.restrictScalars φ.hom).obj N)
     (U : (Spec S).Opens) (x : M) :
@@ -176,8 +188,9 @@ theorem restrictAdjunction_homEquiv_symm_tildeToPushforward_app_toOpen {φ : R �
     (eqToHom ((Spec.map φ).preimage_image_eq U).symm).op) h).trans
     (ConcreteCategory.congr_hom (tilde.toOpen_res N _ _ _) _)
 
-/-- The morphism `M~ ⟶ (Spec φ)_* M~` induced by a linear map acting as the identity, along an
-endomorphism `φ` whose spectrum is the identity, is the identity. -/
+/-- The morphism $`\widetilde{M} \to (\operatorname{Spec} \varphi)_* \widetilde{M}` induced by a
+linear map acting as the identity, along an endomorphism {lean}`φ` whose spectrum is the identity,
+is the identity. -/
 theorem tildeToPushforward_comp_pushforwardCongr_id {φ : R ⟶ R} {a : Spec R ⟶ Spec R}
     (ha : Spec.map φ = a) (haid : a = 𝟙 _) (g : M ⟶ (ModuleCat.restrictScalars φ.hom).obj M)
     (hg : ∀ m, g m = m) :
@@ -195,8 +208,8 @@ theorem tildeToPushforward_comp_pushforwardCongr_id {φ : R ⟶ R} {a : Spec R �
     Scheme.Modules.pushforwardId_hom_app_app, Scheme.Modules.Hom.id_app, ConcreteCategory.id_apply]
   exact (tildeToPushforward_toOpen (𝟙 R) g m).trans (congrArg (tilde.toOpen M ⊤) (hg m))
 
-/-- On sections, a map induced by the identity on the module along a morphism `a` equal to the
-identity is the identity after restriction along `V = a⁻¹ V`. -/
+/-- On sections, a map induced by the identity on the module along a morphism {lean}`a` equal to the
+identity is the identity after restriction along $`V = a^{-1} V`. -/
 theorem tildeToPushforward_comp_pushforwardCongr_app_apply_of_eq_id {φ : R ⟶ R}
     {a : Spec R ⟶ Spec R} (ha : Spec.map φ = a) (haid : a = 𝟙 _)
     (g : M ⟶ (ModuleCat.restrictScalars φ.hom).obj M) (hg : ∀ m, g m = m) (V : (Spec R).Opens)
@@ -211,9 +224,11 @@ theorem tildeToPushforward_comp_pushforwardCongr_app_apply_of_eq_id {φ : R ⟶ 
   -- Sections of a pushforward are definitionally sections over the preimage.
   exact key
 
-/-- The morphisms `M~ ⟶ (Spec φ)_* N~` compose: if `k = h ∘ g` and `Spec χ = Spec ψ ≫ Spec φ`, the
-morphism induced by `k` is the composite of those induced by `g` and `h`, up to the identification
-of iterated pushforwards with pushforwards along composites. -/
+/-- The morphisms $`\widetilde{M} \to (\operatorname{Spec} \varphi)_* \widetilde{N}` compose: if
+$`k = h \circ g` and
+$`\operatorname{Spec} \chi = \operatorname{Spec} \psi \gg \operatorname{Spec} \varphi`, the morphism
+induced by {lean}`k` is the composite of those induced by {lean}`g` and {lean}`h`, up to the
+identification of iterated pushforwards with pushforwards along composites. -/
 theorem tildeToPushforward_comp_pushforwardCongr_comp {φ : R ⟶ S} {ψ : S ⟶ T} {χ : R ⟶ T}
     {a : Spec S ⟶ Spec R} {b : Spec T ⟶ Spec S} {c : Spec T ⟶ Spec R}
     (ha : Spec.map φ = a) (hb : Spec.map ψ = b) (hc : Spec.map χ = c) (hcomp : c = b ≫ a)
@@ -241,8 +256,8 @@ theorem tildeToPushforward_comp_pushforwardCongr_comp {φ : R ⟶ S} {ψ : S ⟶
   exact (congrArg ((tildeToPushforward ψ h).app ⊤) (tildeToPushforward_toOpen φ g m)).trans
     (tildeToPushforward_toOpen ψ h (g m))
 
-/-- On sections, the map induced by `k = h ∘ g` over `c = b ≫ a` is the composite of the maps
-induced by `g` and `h`, after restriction along `b⁻¹ (a⁻¹ V) = c⁻¹ V`. -/
+/-- On sections, the map induced by $`k = h \circ g` over $`c = b \gg a` is the composite of the
+maps induced by {lean}`g` and {lean}`h`, after restriction along $`b^{-1}(a^{-1} V) = c^{-1} V`. -/
 theorem tildeToPushforward_comp_pushforwardCongr_app_apply_of_eq_comp {φ : R ⟶ S} {ψ : S ⟶ T}
     {χ : R ⟶ T} {a : Spec S ⟶ Spec R} {b : Spec T ⟶ Spec S} {c : Spec T ⟶ Spec R}
     (ha : Spec.map φ = a) (hb : Spec.map ψ = b) (hc : Spec.map χ = c) (hcomp : c = b ≫ a)

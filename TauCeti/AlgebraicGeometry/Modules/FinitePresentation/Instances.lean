@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness instances for finitely presented modules on a scheme
 
-A finitely presented `𝒪_X`-module is quasi-coherent
-(`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isFinitePresentation`) and of finite type
-(`AlgebraicGeometry.Scheme.Modules.isFiniteType_of_isFinitePresentation`). These are the
-corresponding sheaf-of-modules instances, restated for `X.Modules`: typeclass search does not
-unfold `Scheme.Modules` to find them.
+A finitely presented $`\mathcal{O}_X`-module is quasi-coherent
+({forward}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isFinitePresentation`) and of finite
+type ({forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_of_isFinitePresentation`). These are
+the corresponding sheaf-of-modules instances, restated for {name}`AlgebraicGeometry.Scheme.Modules`
+of $`X`: typeclass search does not unfold
+{name (full := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules` to find them.
 -/
 
 public section

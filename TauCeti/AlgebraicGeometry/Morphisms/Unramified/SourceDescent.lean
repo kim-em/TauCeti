@@ -8,18 +8,21 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.Unramified.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.StalkMap
 
+set_option doc.verso true
+
 /-!
 # Descent of unramifiedness along flat source covers
 
-Let `g : X' ⟶ X` be flat and surjective and let `f : X ⟶ Y` be locally of finite type. If
-`g ≫ f` is unramified, then `f` is unramified. No quasi-compactness assumption on `g` is
-needed.
+Let $`g : X' \longrightarrow X` be flat and surjective and let $`f : X \longrightarrow Y` be locally
+of finite type. If $`g \gg f` is unramified, then $`f` is unramified. No quasi-compactness
+assumption on $`g` is needed.
 
 The descent takes place on the source, rather than after base change on the target. It is
-`AlgebraicGeometry.FormallyUnramified.of_comp_surjective`, which works on stalks: the local flat
-map induced by `g` is faithfully flat, and formal unramifiedness descends by
-`Scheme.Hom.formallyUnramified_stalkMap_of_comp`. This applies in particular to the map on
-singular subschemes induced by an étale surjection of relative curves.
+{name}`AlgebraicGeometry.FormallyUnramified.of_comp_surjective`, which works on stalks: the local
+flat map induced by $`g` is faithfully flat, and formal unramifiedness descends by
+{name (full := AlgebraicGeometry.Scheme.Hom.formallyUnramified_stalkMap_of_comp)}`Scheme.Hom.formallyUnramified_stalkMap_of_comp`.
+This applies in particular to the map on singular subschemes induced by an étale surjection of
+relative curves.
 
 ## References
 

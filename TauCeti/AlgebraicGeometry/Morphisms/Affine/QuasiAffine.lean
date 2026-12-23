@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.QuasiAffine
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+set_option doc.verso true
+
 /-!
 # Universally closed morphisms from quasi-affine schemes
 

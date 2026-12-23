@@ -8,13 +8,15 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Basic
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.ZeroLocus
 
+set_option doc.verso true
+
 /-!
 # Cartier image ideals and fibres of the Abel map
 
-The dual of an effective Cartier ideal sheaf has the same relative Picard class as `L`
-exactly when the ideal is cut out by a map into `L` from a line bundle pulled back from the
+The dual of an effective Cartier ideal sheaf has the same relative Picard class as $`L`
+exactly when the ideal is cut out by a map into $`L` from a line bundle pulled back from the
 base. For a relative effective Cartier divisor, this characterizes the fibre of the Abel
-map over the class of `L`.
+map over the class of $`L`.
 
 ## References
 
@@ -38,8 +40,9 @@ noncomputable section
 
 variable {S X : Scheme.{u}} {f : X ⟶ S} {T : Over S}
 
-/-- The dual of an effective Cartier ideal `I` has the same relative Picard class as `L`
-exactly when a map into `L` from a line bundle pulled back from the base cuts out `I`. -/
+/-- The dual of an effective Cartier ideal {lean}`I` has the same relative Picard class as {lean}`L`
+exactly when a map into {lean}`L` from a line bundle pulled back from the base cuts out {lean}`I`.
+-/
 theorem relativePicardPresheaf_mk_eq_mk_iff_exists_imageIdealSheaf_twistedToUnit_eq
     (L : InvertibleSheaf (pullback T.hom f))
     {I : (pullback T.hom f).IdealSheafData} (hI : I.IsEffectiveCartier) :
@@ -68,8 +71,8 @@ theorem relativePicardPresheaf_mk_eq_mk_iff_exists_imageIdealSheaf_twistedToUnit
     rw [hclass, LineBundleClass.mk_tensorProduct, QuotientGroup.mk_mul,
       relativePicardPresheaf_mk_pullback_obj_eq_one f (op T), one_mul]
 
-/-- The Abel image of `D` is the relative class of `L` exactly when a map into `L` from a
-line bundle pulled back from the base cuts out `D`. -/
+/-- The Abel image of {lean}`D` is the relative class of {lean}`L` exactly when a map into {lean}`L`
+from a line bundle pulled back from the base cuts out {lean}`D`. -/
 theorem abelMap_app_eq_mk_iff_exists_imageIdealSheaf_twistedToUnit_eq
     (L : InvertibleSheaf (pullback T.hom f))
     (D : (relativeEffectiveCartierSubfunctor f).toFunctor.obj (op T)) :

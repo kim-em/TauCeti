@@ -12,22 +12,25 @@ public import Mathlib.Algebra.Module.Projective
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.RingTheory.IsTensorProduct.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine morphisms and base-changed projection composites
 
-Affineness of an over-morphism after base change is compared with affineness of its
-composite with the projection to the original target. The base change `Over.pullback p` of an
-object affine over the base is affine over the new base
-(`AlgebraicGeometry.isAffineHom_pullback_obj_hom`). For an affine morphism, restriction to
-an affine subopen of an affine open gives a pushout square on sections
-(`AlgebraicGeometry.Scheme.Hom.isPushout_app_restrict`).
-Base change along `f : S' ⟶ S` of a morphism over `S` with affine underlying map has affine
-underlying map.
+Affineness of an over-morphism after base change is compared with affineness of its composite with
+the projection to the original target. The base change
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback` along $`p` of an object affine over the
+base is affine over the new base ({forward}`AlgebraicGeometry.isAffineHom_pullback_obj_hom`). For an
+affine morphism, restriction to an affine subopen of an affine open gives a pushout square on
+sections ({forward}`AlgebraicGeometry.Scheme.Hom.isPushout_app_restrict`). Base change along
+$`f : S' \longrightarrow S` of a morphism over $`S` with affine underlying map has affine underlying
+map.
 
 Over an affine base, an affine morphism whose global sections are projective has
 projective sections over each affine open after any base change
-(`CategoryTheory.IsPullback.projective_app`).
+({forward}`CategoryTheory.IsPullback.projective_app`).
 -/
 
 public section
@@ -128,7 +131,8 @@ instance isAffineHom_over_pullback_map_left {S S' : Scheme.{u}} (f : S' ⟶ S)
     IsAffineHom ((Over.pullback f).map g).left :=
   MorphismProperty.overPullbackMap (P := @IsAffineHom) f g inferInstance
 
-/-- The base change of a scheme affine over `S` along `p : S' ⟶ S` is affine over `S'`. -/
+/-- The base change of a scheme affine over {lean}`S` along $`p : S' \longrightarrow S` is affine
+over {lean}`S'`. -/
 instance isAffineHom_pullback_obj_hom {S S' : Scheme.{u}} (p : S' ⟶ S) (X : Over S)
     [IsAffineHom X.hom] : IsAffineHom ((Over.pullback p).obj X).hom :=
   isAffineHom_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _) ‹_›

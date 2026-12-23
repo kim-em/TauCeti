@@ -11,15 +11,19 @@ import TauCeti.AlgebraicGeometry.Modules.Pullback.InternalHom.Coherence
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Closed
 import TauCeti.CategoryTheory.Monoidal.Closed.Equivalence
 import TauCeti.CategoryTheory.Monoidal.Closed.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Internal Hom under pullback along open immersions
 
-The canonical internal-Hom comparison is invertible for any open immersion,
-with arbitrary source and target module sheaves
-(`Scheme.Modules.isIso_pullback_ihomComparison_app_of_isOpenImmersion`). Restriction commutes
-with internal Hom without a finiteness hypothesis. The restriction--pullback isomorphism
-identifies that restriction comparison with the canonical pullback comparison by evaluation.
+The canonical internal-Hom comparison is invertible for any open immersion, with arbitrary source
+and target module sheaves
+({forward (full := AlgebraicGeometry.Scheme.Modules.isIso_pullback_ihomComparison_app_of_isOpenImmersion)}`Scheme.Modules.isIso_pullback_ihomComparison_app_of_isOpenImmersion`).
+Restriction commutes with internal Hom without a finiteness hypothesis. The restriction--pullback
+isomorphism identifies that restriction comparison with the canonical pullback comparison by
+evaluation.
 
 ## References
 

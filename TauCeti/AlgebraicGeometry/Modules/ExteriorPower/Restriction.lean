@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Restriction
 public import TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of exterior powers on schemes
@@ -18,19 +21,20 @@ It is the canonical pushforward comparison for the functor sending an open to it
 with coefficient map the inverse structure-sheaf isomorphism. No quasicoherence, finiteness,
 or flatness hypothesis is required.
 
-The natural isomorphism is `TauCeti.AlgebraicGeometry.restrictExteriorPowerIso`;
-`TauCeti.AlgebraicGeometry.restrictExteriorPowerIso_hom_app` identifies its forward map.
+The natural isomorphism is {forward}`TauCeti.AlgebraicGeometry.restrictExteriorPowerIso`;
+{forward}`TauCeti.AlgebraicGeometry.restrictExteriorPowerIso_hom_app` identifies its forward map.
 
-The unit of the restriction--pushforward adjunction is compatible with this comparison and with
-the pushforward comparison (`TauCeti.AlgebraicGeometry.restrictAdjunction_unit_app_exteriorPower`).
-Consequently, along an open immersion `j` the canonical pullback comparison
-`j^* (⋀ⁿ M) ⟶ ⋀ⁿ (j^* M)` is the inverse of the restriction isomorphism, read through the
-identification of restriction with pullback
-(`TauCeti.AlgebraicGeometry.pullbackExteriorPowerComparison_app_of_isOpenImmersion`).
+The unit of the restriction--pushforward adjunction is compatible with this comparison and with the
+pushforward comparison
+({forward}`TauCeti.AlgebraicGeometry.restrictAdjunction_unit_app_exteriorPower`). Consequently,
+along an open immersion $`j` the canonical pullback comparison
+$`j^*(\bigwedge^n M) \to \bigwedge^n (j^* M)` is the inverse of the restriction isomorphism, read
+through the identification of restriction with pullback
+({forward}`TauCeti.AlgebraicGeometry.pullbackExteriorPowerComparison_app_of_isOpenImmersion`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section
@@ -74,7 +78,7 @@ theorem restrictExteriorPowerIso_hom_app (n : ℕ) (M : Y.Modules) :
   (rfl)
 
 -- Adapted from `AlgebraicGeometry.Scheme.Modules.restrictAdjunction_unit_app_symmetricPower`.
-/-- The unit `M ⟶ f_* (M|_X)` of the restriction--pushforward adjunction along an open
+/-- The unit $`M \to f_*(M|_X)` of the restriction--pushforward adjunction along an open
 immersion is compatible with the exterior-power comparisons of pushforward and restriction. -/
 theorem restrictAdjunction_unit_app_exteriorPower (n : ℕ) (M : Y.Modules) :
     (restrictAdjunction f).unit.app ((_root_.SheafOfModules.exteriorPower Y.sheaf n).obj M) =
@@ -95,9 +99,10 @@ end
 
 variable {U Y : Scheme.{u}} (j : U ⟶ Y) [IsOpenImmersion j]
 
-/-- Along an open immersion `j`, the canonical comparison `j^* (⋀ⁿ M) ⟶ ⋀ⁿ (j^* M)` is the
-inverse of the restriction isomorphism `⋀ⁿ (M|_U) ≅ (⋀ⁿ M)|_U`, read through the
-identification `Scheme.Modules.restrictFunctorIsoPullback` of restriction with pullback. -/
+/-- Along an open immersion {lean}`j`, the canonical comparison
+$`j^*(\bigwedge^n M) \to \bigwedge^n (j^* M)` is the inverse of the restriction isomorphism
+$`\bigwedge^n (M|_U) \cong (\bigwedge^n M)|_U`, read through the identification
+{name}`Scheme.Modules.restrictFunctorIsoPullback` of restriction with pullback. -/
 theorem pullbackExteriorPowerComparison_app_of_isOpenImmersion (n : ℕ) (M : Y.Modules) :
     (Scheme.Modules.pullbackExteriorPowerComparison j n).app M =
       (restrictFunctorIsoPullback j).inv.app

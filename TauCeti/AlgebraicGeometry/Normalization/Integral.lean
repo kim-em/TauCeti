@@ -7,12 +7,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Normalization
 
+set_option doc.verso true
+
 /-!
 # Relative normalization and integral changes of ambient scheme
 
-For a quasi-compact quasi-separated morphism `f : X ⟶ Y` and an integral morphism
-`g : Y ⟶ Z`, the relative normalizations of `Y` and `Z` in `X` are canonically isomorphic.
-The isomorphism respects the maps from `X` and the projections to `Z`.
+For a quasi-compact quasi-separated morphism $`f : X \longrightarrow Y` and an integral morphism
+$`g : Y \longrightarrow Z`, the relative normalizations of $`Y` and $`Z` in $`X` are canonically
+isomorphic. The isomorphism respects the maps from $`X` and the projections to $`Z`.
 
 In particular, a finite change of ambient scheme does not change a normalized closure,
 provided the morphism from the original source is retained. This applies even when the
@@ -20,7 +22,7 @@ ambient map identifies points or has nilpotents: no birationality, reducedness o
 assumption on the ambient schemes is needed.
 
 The construction uses the universal property of relative normalization, in both directions.
-The integral projection to `Z` factors canonically through `Y`; that factor is integral as
+The integral projection to $`Z` factors canonically through $`Y`; that factor is integral as
 well, so the two universal properties give inverse morphisms.
 
 ## References

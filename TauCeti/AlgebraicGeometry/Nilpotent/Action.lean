@@ -11,6 +11,8 @@ public import TauCeti.Algebra.AlgebraicGroup.Tangent.Scheme.Adjoint
 import Mathlib.Algebra.Group.Action.TransferInstance
 import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 
+set_option doc.verso true
+
 /-!
 # The adjoint action on the nilpotent cone
 

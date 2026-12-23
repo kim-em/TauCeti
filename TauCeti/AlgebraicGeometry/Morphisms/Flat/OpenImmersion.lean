@@ -10,20 +10,25 @@ public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat morphisms that are monomorphisms over a schematically dense base change
 
-`Scheme.Hom.mono_of_mono_pullback_of_isSchemeTheoreticallyDominant` detects monomorphisms
-among separated flat morphisms by a quasi-compact, scheme-theoretically dominant base change.
-It combines `pullback.fst_eq_comp_diagonal_of_mono_snd` with the preservation of schematic
-dominance by flat base change.
+{forward (full := AlgebraicGeometry.Scheme.Hom.mono_of_mono_pullback_of_isSchemeTheoreticallyDominant)}`Scheme.Hom.mono_of_mono_pullback_of_isSchemeTheoreticallyDominant`
+detects monomorphisms among separated flat morphisms by a quasi-compact, scheme-theoretically
+dominant base change. It combines
+{name (full := CategoryTheory.Limits.pullback.fst_eq_comp_diagonal_of_mono_snd)}`pullback.fst_eq_comp_diagonal_of_mono_snd`
+with the preservation of schematic dominance by flat base change.
 
-`Scheme.Hom.isOpenImmersion_of_mono_morphismRestrict` applies the criterion to restriction
-over a retrocompact, schematically dense open, using `IsOpenImmersion.of_flat_of_mono`.
-In particular, a separated flat morphism locally of finite presentation that is an isomorphism
-over such an open is an open immersion. This is the open-immersion step for a strict transform
-after flattening, as in [Stacks, Lemma 38.31.3](https://stacks.math.columbia.edu/tag/081S).
+{forward (full := AlgebraicGeometry.Scheme.Hom.isOpenImmersion_of_mono_morphismRestrict)}`Scheme.Hom.isOpenImmersion_of_mono_morphismRestrict`
+applies the criterion to restriction over a retrocompact, schematically dense open, using
+{name (full := AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono)}`IsOpenImmersion.of_flat_of_mono`.
+In particular, a separated flat morphism locally of finite presentation that is an isomorphism over
+such an open is an open immersion. This is the open-immersion step for a strict transform after
+flattening, as in [Stacks, Lemma 38.31.3](https://stacks.math.columbia.edu/tag/081S).
 -/
 
 public section
@@ -52,7 +57,7 @@ theorem mono_of_mono_pullback_of_isSchemeTheoreticallyDominant
 
 /-- A separated flat morphism locally of finite presentation is an open immersion if its
 restriction over a retrocompact, schematically dense open is a monomorphism. In particular
-the restriction may be an isomorphism. See [Stacks, Lemma 38.11.5]
+the restriction may be an isomorphism. See \[Stacks, Lemma 38.11.5\]
 (https://stacks.math.columbia.edu/tag/081M). -/
 theorem isOpenImmersion_of_mono_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
     [IsSeparated f] [Flat f] [LocallyOfFinitePresentation f] [QuasiCompact U.ι]

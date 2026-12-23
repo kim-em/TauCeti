@@ -7,35 +7,39 @@ module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.PureRelativeDimension
 public import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Syntomic morphisms of relative dimension `n` have pure relative dimension `n`
+# Syntomic morphisms of relative dimension $`n` have pure relative dimension $`n`
 
-A morphism `f : X ⟶ Y` that is syntomic of relative dimension `n` has pure relative dimension
-`n`: every irreducible component of every nonempty fibre has dimension exactly `n`. In particular
-a syntomic relative curve, such as a family of nodal curves or a smooth relative curve, has the
-pure one-dimensional fibres on which the relative singular locus `Fitt₁(Ω_{X/S})` is defined.
+A morphism $`f : X \longrightarrow Y` that is syntomic of relative dimension $`n` has pure relative
+dimension $`n`: every irreducible component of every nonempty fibre has dimension exactly $`n`. In
+particular a syntomic relative curve, such as a family of nodal curves or a smooth relative curve,
+has the pure one-dimensional fibres on which the relative singular locus
+$`\operatorname{Fitt}_1(\Omega_{X/S})` is defined.
 
-Both conditions are fibrewise, and the fibre `X_y ⟶ Spec κ(y)` is again syntomic of relative
-dimension `n`, so it suffices to treat a scheme `X` over a field `k`. Pure relative dimension is
-local on the source for morphisms locally of finite type, and `X` is covered by affine opens whose
-rings are standard syntomic `k`-algebras of relative dimension `n`. Such an algebra is a global
-complete intersection `k[x₁, …, x_{n+c}] ⧸ (f₁, …, f_c)` of dimension at most `n`, so its spectrum
-is pure-dimensional of dimension `n`
-(`TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension.isPureDimensional_primeSpectrum`).
+Both conditions are fibrewise, and the fibre $`X_y \longrightarrow \operatorname{Spec} \kappa(y)` is
+again syntomic of relative dimension $`n`, so it suffices to treat a scheme $`X` over a field $`k`.
+Pure relative dimension is local on the source for morphisms locally of finite type, and $`X` is
+covered by affine opens whose rings are standard syntomic $`k`-algebras of relative dimension $`n`.
+Such an algebra is a global complete intersection $`k[x_1, \ldots, x_{n+c}] / (f_1, \ldots, f_c)` of
+dimension at most $`n`, so its spectrum is pure-dimensional of dimension $`n`
+({name}`TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension.isPureDimensional_primeSpectrum`).
 
-Since smooth morphisms of relative dimension `n` are syntomic of relative dimension `n`
-(`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_smoothOfRelativeDimension`), this also
-gives pure relative dimension `n` for smooth morphisms.
+Since smooth morphisms of relative dimension $`n` are syntomic of relative dimension $`n`
+({forward}`TauCeti.AlgebraicGeometry.SyntomicOfRelativeDimension.of_smoothOfRelativeDimension`),
+this also gives pure relative dimension $`n` for smooth morphisms.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension.of_syntomicOfRelativeDimension`: a morphism
-  syntomic of relative dimension `n` has pure relative dimension `n`.
+* {forward}`TauCeti.AlgebraicGeometry.PureRelativeDimension.of_syntomicOfRelativeDimension`: a
+  morphism syntomic of relative dimension $`n` has pure relative dimension $`n`.
 
 ## References
 
-* The Stacks Project, Commutative Algebra, Section *Syntomic morphisms*: global complete
+* The Stacks Project, Commutative Algebra, Section _Syntomic morphisms_: global complete
   intersections over a field and their dimension.
 -/
 
@@ -49,9 +53,10 @@ universe u
 
 variable {n : ℕ}
 
-/-- Let `f : X ⟶ Spec k` be syntomic of relative dimension `n` over a field `k`. If the ring of an
-affine open `W` of `X` is standard syntomic of relative dimension `n` over the ring of global
-sections of `Spec k`, then `W` has pure relative dimension `n` over `k`. -/
+/-- Let $`f : X \longrightarrow \operatorname{Spec} k` be syntomic of relative dimension {lean}`n`
+over a field {lean}`k`. If the ring of an affine open {lean}`W` of {lean}`X` is standard syntomic of
+relative dimension {lean}`n` over the ring of global sections of $`\operatorname{Spec} k`, then
+{lean}`W` has pure relative dimension {lean}`n` over {lean}`k`. -/
 private lemma pureRelativeDimension_of_isStandardSyntomicOfRelativeDimension {k : Type u}
     [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [SyntomicOfRelativeDimension n f]
     {W : X.Opens} (hW : IsAffineOpen W)
@@ -73,7 +78,8 @@ private lemma pureRelativeDimension_of_isStandardSyntomicOfRelativeDimension {k 
   exact ⟨inferInstance,
     Algebra.IsStandardSyntomicOfRelativeDimension.isPureDimensional_primeSpectrum n k Γ(X, W)⟩
 
-/-- A scheme syntomic of relative dimension `n` over a field has pure relative dimension `n`. -/
+/-- A scheme syntomic of relative dimension {lean}`n` over a field has pure relative dimension
+{lean}`n`. -/
 private lemma pureRelativeDimension_of_field {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [SyntomicOfRelativeDimension n f] : PureRelativeDimension n f := by
   have := SyntomicOfRelativeDimension.locallyOfFinitePresentation n f
@@ -85,8 +91,8 @@ private lemma pureRelativeDimension_of_field {k : Type u} [Field k] {X : Scheme.
   exact fun x ↦ pureRelativeDimension_of_isStandardSyntomicOfRelativeDimension f (W x).property
       (hW x)
 
-/-- A morphism syntomic of relative dimension `n` has pure relative dimension `n`: every
-irreducible component of every nonempty fibre has dimension `n`. -/
+/-- A morphism syntomic of relative dimension {lean}`n` has pure relative dimension {lean}`n`: every
+irreducible component of every nonempty fibre has dimension {lean}`n`. -/
 instance (priority := low) PureRelativeDimension.of_syntomicOfRelativeDimension
     {X Y : Scheme.{u}} (f : X ⟶ Y) [SyntomicOfRelativeDimension n f] :
     PureRelativeDimension n f := by

@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 
+set_option doc.verso true
+
 /-!
 # Descent of reducedness at a point along a flat morphism
 
@@ -15,8 +17,9 @@ A flat morphism induces faithfully flat local homomorphisms on stalks. Consequen
 reducedness of a source stalk implies reducedness of the corresponding target stalk.
 This permits checking reducedness using flat neighbourhoods, in particular étale charts.
 
-The faithful-flatness argument on stalks follows Mathlib's `epi_of_flat_of_surjective` in
-`Mathlib.AlgebraicGeometry.Morphisms.Flat`.
+The faithful-flatness argument on stalks follows Mathlib's
+{name (full := AlgebraicGeometry.Flat.epi_of_flat_of_surjective)}`epi_of_flat_of_surjective` in
+{module}`Mathlib.AlgebraicGeometry.Morphisms.Flat`.
 -/
 
 public section

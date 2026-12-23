@@ -10,70 +10,75 @@ public import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 public import TauCeti.AlgebraicGeometry.Scheme.Characteristic
 public import TauCeti.RingTheory.Derivation.PPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The restricted Lie algebra of vector fields on a scheme
 
-Let `X` be a scheme over a commutative ring `k`. A global vector field on `X` is a `k`-derivation
-of the structure sheaf `𝒪_X` into itself: a family `D = (D_U)` of `k`-derivations of the rings of
-sections `Γ(X, U)`, over all opens `U`, compatible with restriction
-(`AlgebraicGeometry.Scheme.VectorField`). By the universal property of the sheaf of relative
-differentials (`AlgebraicGeometry.Scheme.relativeDifferentialsHomEquiv`), these are the morphisms
-`Ω_{X/k} ⟶ 𝒪_X`, that is, the global sections of the tangent sheaf.
+Let $`X` be a scheme over a commutative ring $`k`. A global vector field on $`X` is a
+$`k`-derivation of the structure sheaf $`\mathcal{O}_X` into itself: a family $`D = (D_U)` of
+$`k`-derivations of the rings of sections $`\Gamma(X, U)`, over all opens $`U`, compatible with
+restriction ({forward}`AlgebraicGeometry.Scheme.VectorField`). By the universal property of the
+sheaf of relative differentials ({name}`AlgebraicGeometry.Scheme.relativeDifferentialsHomEquiv`),
+these are the morphisms $`\Omega_{X/k} \longrightarrow \mathcal{O}_X`, that is, the global sections
+of the tangent sheaf.
 
-Vector fields form a Lie algebra over `k`, with the bracket defined openwise as the commutator
-`⁅D, E⁆_U = D_U ∘ E_U - E_U ∘ D_U`, and a module over the global functions `Γ(X, ⊤)`. When `X` has
-prime characteristic `p` (`TauCeti.AlgebraicGeometry.SchemeCharP`), for instance when `k` does,
-the `p`-th iterate of every `D_U` is again a derivation
-(`Derivation.iterate_leibniz_of_natCast_eq_zero`), and these iterates commute with restriction, so
-they form a vector field `D^[p]`. This `p`-map makes the vector fields a restricted Lie algebra
-over `k` (Jacobson): `(c • D)^[p] = c ^ p • D^[p]`, `ad (D^[p]) = (ad D) ^ p`, and
-`(D + E)^[p] = D^[p] + E^[p] + Λ_p(D, E)`. For a global function `f`, Hochschild's formula
-`(f • D)^[p] = f ^ p • D^[p] + ((f • D)^(p - 1) f) • D` holds. On an open `U` whose ring of
-sections has characteristic `p`, for instance any nonempty open, the component of `D^[p]` is the
-`p`-th power `Derivation.pPow` of the derivation `D_U`, so restriction to `U` is a morphism of
-restricted Lie algebras.
+Vector fields form a Lie algebra over $`k`, with the bracket defined openwise as the commutator
+$`[D, E]_U = D_U \circ E_U - E_U \circ D_U`, and a module over the global functions
+$`\Gamma(X, \top)`. When $`X` has prime characteristic $`p`
+({name}`TauCeti.AlgebraicGeometry.SchemeCharP`), for instance when $`k` does, the $`p`-th iterate of
+every $`D_U` is again a derivation ({name}`Derivation.iterate_leibniz_of_natCast_eq_zero`), and
+these iterates commute with restriction, so they form a vector field $`D^p`. This $`p`-map makes the
+vector fields a restricted Lie algebra over $`k` (Jacobson): $`(c \cdot D)^p = c^p \cdot D^p`,
+$`ad (D^p) = (ad D)^p`, and $`(D + E)^p = D^p + E^p + \Lambda_p(D, E)`. For a global function $`f`,
+Hochschild's formula $`(f \cdot D)^p = f^p \cdot D^p + ((f \cdot D)^{p - 1} f) \cdot D` holds. On an
+open $`U` whose ring of sections has characteristic $`p`, for instance any nonempty open, the
+component of $`D^p` is the $`p`-th power {name}`Derivation.pPow` of the derivation $`D_U`, so
+restriction to $`U` is a morphism of restricted Lie algebras.
 
-The construction does not require the rings of sections to have characteristic `p`: over the
-empty open the ring of sections is the zero ring, of characteristic one, and every derivation of it
-is zero. The restricted structure is obtained by embedding the vector fields into the
-endomorphisms of the `k`-module `∏_U Γ(X, U)`, a restricted Lie algebra under `f ↦ f ^ p` because
-`p` annihilates this module.
+The construction does not require the rings of sections to have characteristic $`p`: over the empty
+open the ring of sections is the zero ring, of characteristic one, and every derivation of it is
+zero. The restricted structure is obtained by embedding the vector fields into the endomorphisms of
+the $`k`-module $`\prod_U \Gamma(X, U)`, a restricted Lie algebra under $`f \mapsto f^p` because
+$`p` annihilates this module.
 
-This is the structure used to produce `p`-closed vector fields (`D^[p] = 0` or `D^[p] = D`) on a
+This is the structure used to produce $`p`-closed vector fields ($`D^p = 0` or $`D^p = D`) on a
 proper scheme with a nonzero vector field, in the theory of inseparable quotients of surfaces.
-Over an algebraically closed field of characteristic `p`, whenever the vector fields form a nonzero
+Over an algebraically closed field of characteristic $`p`, whenever the vector fields form a nonzero
 finite-dimensional space, for instance on a proper scheme with a nonzero vector field, some nonzero
-vector field is of additive type, `D^[p] = 0`, or of multiplicative type, `D^[p] = D`
-(`AlgebraicGeometry.Scheme.VectorField.exists_ne_zero_pPow_eq_zero_or_pPow_eq_self`).
+vector field is of additive type, $`D^p = 0`, or of multiplicative type, $`D^p = D`
+({forward}`AlgebraicGeometry.Scheme.VectorField.exists_ne_zero_pPow_eq_zero_or_pPow_eq_self`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.VectorField k X`: the `k`-derivations of `𝒪_X` into itself.
-* `AlgebraicGeometry.Scheme.VectorField.app`: the component `D_U`, a `k`-derivation of
-  `Γ(X, U)`; `AlgebraicGeometry.Scheme.VectorField.mk` builds a vector field from a compatible
-  family of derivations.
-* `AlgebraicGeometry.Scheme.VectorField.instLieAlgebra`: the Lie algebra of vector fields, with
-  `AlgebraicGeometry.Scheme.VectorField.appLieHom` the restriction to an open.
-* `AlgebraicGeometry.Scheme.VectorField.pPow`: the `p`-th power `D^[p]`, with
-  `AlgebraicGeometry.Scheme.VectorField.pPow_add` (Jacobson's formula) and
-  `AlgebraicGeometry.Scheme.VectorField.pPow_smul` (Hochschild's formula).
-* `AlgebraicGeometry.Scheme.VectorField.instRestrictedLieAlgebra`: the restricted Lie algebra
-  structure in characteristic `p`.
-* `AlgebraicGeometry.Scheme.VectorField.appRestrictedLieHom`: restriction to an open with ring of
-  sections of characteristic `p` is a morphism of restricted Lie algebras.
-* `AlgebraicGeometry.Scheme.VectorField.exists_ne_zero_pPow_eq_zero_or_pPow_eq_self`: a nonzero
-  vector field of additive or multiplicative type, when the vector fields are finite-dimensional
-  over an algebraically closed field (Rudakov–Šafarevič).
+* {forward}`AlgebraicGeometry.Scheme.VectorField` of $`k` and $`X`: the $`k`-derivations of
+  $`\mathcal{O}_X` into itself.
+* {forward}`AlgebraicGeometry.Scheme.VectorField.app`: the component $`D_U`, a $`k`-derivation of
+  $`\Gamma(X, U)`; {forward}`AlgebraicGeometry.Scheme.VectorField.mk` builds a vector field from a
+  compatible family of derivations.
+* {forward}`AlgebraicGeometry.Scheme.VectorField.instLieAlgebra`: the Lie algebra of vector fields,
+  with {forward}`AlgebraicGeometry.Scheme.VectorField.appLieHom` the restriction to an open.
+* {forward}`AlgebraicGeometry.Scheme.VectorField.pPow`: the $`p`-th power $`D^p`, with
+  {forward}`AlgebraicGeometry.Scheme.VectorField.pPow_add` (Jacobson's formula) and
+  {forward}`AlgebraicGeometry.Scheme.VectorField.pPow_smul` (Hochschild's formula).
+* {forward}`AlgebraicGeometry.Scheme.VectorField.instRestrictedLieAlgebra`: the restricted Lie
+  algebra structure in characteristic $`p`.
+* {forward}`AlgebraicGeometry.Scheme.VectorField.appRestrictedLieHom`: restriction to an open with
+  ring of sections of characteristic $`p` is a morphism of restricted Lie algebras.
+* {forward}`AlgebraicGeometry.Scheme.VectorField.exists_ne_zero_pPow_eq_zero_or_pPow_eq_self`: a
+  nonzero vector field of additive or multiplicative type, when the vector fields are
+  finite-dimensional over an algebraically closed field (Rudakov–Šafarevič).
 
 ## References
 
-* N. Jacobson, *Abstract derivation and Lie algebras*, Trans. Amer. Math. Soc. **42** (1937),
+* N. Jacobson, _Abstract derivation and Lie algebras_, Trans. Amer. Math. Soc. *42* (1937),
   206--224.
-* G. Hochschild, *Simple algebras with purely inseparable splitting fields of exponent 1*,
-  Trans. Amer. Math. Soc. **79** (1955), 477--489.
-* A. N. Rudakov and I. R. Šafarevič, *Inseparable morphisms of algebraic surfaces*, Math. USSR
-  Izv. **10** (1976), 1205--1237, §1, Lemma 1 and its Corollary.
+* G. Hochschild, _Simple algebras with purely inseparable splitting fields of exponent 1_,
+  Trans. Amer. Math. Soc. *79* (1955), 477--489.
+* A. N. Rudakov and I. R. Šafarevič, _Inseparable morphisms of algebraic surfaces_, Math. USSR
+  Izv. *10* (1976), 1205--1237, §1, Lemma 1 and its Corollary.
 -/
 
 public section
@@ -86,10 +91,11 @@ namespace AlgebraicGeometry.Scheme
 
 variable (k : Type u) [CommRing k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
 
-/-- The **global vector fields** on a scheme `X` over `k`: the `k`-derivations of the structure
-sheaf `𝒪_X` into itself, that is, compatible families of `k`-derivations of the rings of sections
-`Γ(X, U)`. They correspond to the morphisms `Ω_{X/k} ⟶ 𝒪_X`
-(`AlgebraicGeometry.Scheme.relativeDifferentialsHomEquiv`). -/
+/-- The *global vector fields* on a scheme {lean}`X` over {lean}`k`: the {lean}`k`-derivations of
+the structure sheaf $`\mathcal{O}_X` into itself, that is, compatible families of
+{lean}`k`-derivations of the rings of sections $`\Gamma(X, U)`. They correspond to the morphisms
+$`\Omega_{X/k} \longrightarrow \mathcal{O}_X`
+({name}`AlgebraicGeometry.Scheme.relativeDifferentialsHomEquiv`). -/
 abbrev VectorField : Type u :=
   Scheme.Modules.Derivation k (SheafOfModules.unit X.ringCatSheaf : X.Modules)
 
@@ -99,7 +105,8 @@ variable {k X}
 
 namespace VectorField
 
-/-- The component `D_U` of a vector field on an open `U`, as a `k`-derivation of `Γ(X, U)`. -/
+/-- The component $`D_U` of a vector field on an open {lean}`U`, as a {lean}`k`-derivation of
+$`\Gamma(X, U)`. -/
 noncomputable def app (D : X.VectorField k) (U : X.Opens) : Derivation k Γ(X, U) Γ(X, U) :=
   Derivation.mk'
     { toFun a := D.d (X := op U) a
@@ -131,8 +138,8 @@ theorem ext {D E : X.VectorField k} (h : ∀ U, D.app U = E.app U) : D = E := by
 theorem app_injective : Function.Injective fun (D : X.VectorField k) U ↦ D.app U :=
   fun _ _ h ↦ ext fun U ↦ congr_fun h U
 
-/-- The vector field with components a family of `k`-derivations of the rings of sections which
-commutes with restriction. -/
+/-- The vector field with components a family of {lean}`k`-derivations of the rings of sections
+which commutes with restriction. -/
 noncomputable def mk (d : ∀ U : X.Opens, Derivation k Γ(X, U) Γ(X, U))
     (hd : ∀ ⦃U V : X.Opens⦄ (i : V ⟶ U) (a : Γ(X, U)),
       d V (X.presheaf.map i.op a) = X.presheaf.map i.op (d U a)) :
@@ -195,7 +202,8 @@ noncomputable instance : SMul k (X.VectorField k) :=
 @[simp] theorem app_smul (c : k) (D : X.VectorField k) (U : X.Opens) :
     (c • D).app U = c • D.app U := (rfl)
 
-/-- Multiplication of a vector field by a global function `f`, `(f • D)_U = f|_U • D_U`. -/
+/-- Multiplication of a vector field by a global function $`f`, $`(f \cdot D)_U = f|_U \cdot D_U`.
+-/
 noncomputable instance : SMul Γ(X, ⊤) (X.VectorField k) :=
   ⟨fun f D ↦ mk (fun U ↦ X.presheaf.map (homOfLE le_top : U ⟶ ⊤).op f • D.app U)
     fun U V i _ ↦ by
@@ -241,8 +249,8 @@ instance : SMulCommClass k Γ(X, ⊤) (X.VectorField k) where
     simp only [app_smul, app_smul_globalSection, smul_apply]
     exact smul_comm _ _ _
 
-/-- The Lie bracket of vector fields, the commutator `⁅D, E⁆_U = D_U ∘ E_U - E_U ∘ D_U` on every
-open `U`. -/
+/-- The Lie bracket of vector fields, the commutator $`[D, E]_U = D_U \circ E_U - E_U \circ D_U` on
+every open $`U`. -/
 noncomputable instance : Bracket (X.VectorField k) (X.VectorField k) :=
   ⟨fun D E ↦ mk (fun U ↦ ⁅D.app U, E.app U⁆) fun _ _ _ _ ↦ by
     simp [Derivation.commutator_apply, app_map]⟩
@@ -260,8 +268,8 @@ noncomputable instance instLieAlgebra : LieAlgebra k (X.VectorField k) where
   lie_smul _ _ _ := ext fun _ ↦ by simp
 
 variable (k X) in
-/-- Restriction of vector fields to an open `U`, as a morphism of Lie algebras into the
-`k`-derivations of `Γ(X, U)`. -/
+/-- Restriction of vector fields to an open {lean}`U`, as a morphism of Lie algebras into the
+{lean}`k`-derivations of $`\Gamma(X, U)`. -/
 noncomputable def appLieHom (U : X.Opens) : X.VectorField k →ₗ⁅k⁆ Derivation k Γ(X, U) Γ(X, U) where
   toFun D := D.app U
   map_add' _ _ := app_add ..
@@ -271,7 +279,7 @@ noncomputable def appLieHom (U : X.Opens) : X.VectorField k →ₗ⁅k⁆ Deriva
 @[simp] theorem appLieHom_apply (U : X.Opens) (D : X.VectorField k) :
     appLieHom k X U D = D.app U := (rfl)
 
-/-! ### The `p`-th power of a vector field -/
+/-! ### The $`p`-th power of a vector field -/
 
 section PPow
 
@@ -279,8 +287,8 @@ open TauCeti.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime] [SchemeCharP X p]
 
-/-- The **`p`-th power of a vector field** on a scheme of characteristic `p`: the vector field
-whose component on every open `U` is the `p`-th iterate of `D_U`. -/
+/-- The *{lean}`p`-th power of a vector field* on a scheme of characteristic {lean}`p`: the vector
+field whose component on every open $`U` is the {lean}`p`-th iterate of $`D_U`. -/
 noncomputable def pPow (D : X.VectorField k) : X.VectorField k :=
   mk (fun U ↦ Derivation.mk' ((D.app U : Module.End k Γ(X, U)) ^ p) fun a b ↦ by
       simpa [pow_apply_eq_iterate, smul_eq_mul] using (D.app U).iterate_leibniz_of_natCast_eq_zero
@@ -296,18 +304,19 @@ theorem pPow_app_apply (D : X.VectorField k) (U : X.Opens) (a : Γ(X, U)) :
     (D.pPow p).app U a = (D.app U)^[p] a := by
   simp [pPow, pow_apply_eq_iterate]
 
-/-- On an open whose ring of sections has exponential characteristic `p`, for instance a nonempty
-open (`TauCeti.AlgebraicGeometry.SchemeCharP.charP_sections`), the component of the `p`-th power
-of a vector field is the `p`-th power of its component. -/
+/-- On an open whose ring of sections has exponential characteristic {lean}`p`, for instance a
+nonempty open ({name}`TauCeti.AlgebraicGeometry.SchemeCharP.charP_sections`), the component of the
+{lean}`p`-th power of a vector field is the {lean}`p`-th power of its component. -/
 theorem pPow_app (D : X.VectorField k) (U : X.Opens) [ExpChar Γ(X, U) p] :
     (D.pPow p).app U = (D.app U).pPow p := by
   ext a
   simp
 
-/-- **Hochschild's formula for vector fields.** For a global function `f` and a vector field `D`
-on a scheme of characteristic `p`, `(f • D)^[p] = f ^ p • D^[p] + ((f • D)^(p - 1) f) • D`, where
-`(f • D)^(p - 1) f` is the `(p - 1)`-st iterate of the derivation `f • D` of `Γ(X, ⊤)` applied
-to `f`. -/
+/-- *Hochschild's formula for vector fields.* For a global function {lean}`f` and a vector field
+{lean}`D` on a scheme of characteristic {lean}`p`,
+$`(f \cdot D)^p = f^p \cdot D^p + ((f \cdot D)^{p - 1} f) \cdot D`, where $`(f \cdot D)^{p - 1} f`
+is the $`(p - 1)`-st iterate of the derivation $`f \cdot D` of $`\Gamma(X, \top)` applied to
+{lean}`f`. -/
 theorem pPow_smul (f : Γ(X, ⊤)) (D : X.VectorField k) :
     (f • D).pPow p = f ^ p • D.pPow p + ((f • D).app ⊤)^[p - 1] f • D := by
   ext U : 1
@@ -326,8 +335,8 @@ theorem pPow_smul (f : Γ(X, ⊤)) (D : X.VectorField k) :
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (k X) in
-/-- The action of vector fields on families of local functions, `(D f)_U = D_U (f_U)`, as a
-morphism of Lie algebras into the endomorphisms of the `k`-module `∏_U Γ(X, U)`. -/
+/-- The action of vector fields on families of local functions, $`(D f)_U = D_U (f_U)`, as a
+morphism of Lie algebras into the endomorphisms of the {lean}`k`-module $`\prod_U \Gamma(X, U)`. -/
 private noncomputable def toEnd : X.VectorField k →ₗ⁅k⁆ Module.End k (∀ U : X.Opens, Γ(X, U)) where
   toFun D := LinearMap.pi fun U ↦ (D.app U : Module.End k Γ(X, U)) ∘ₗ LinearMap.proj U
   map_add' _ _ := by ext; simp
@@ -357,7 +366,7 @@ private theorem toEnd_pPow (D : X.VectorField k) : toEnd k X (D.pPow p) = toEnd 
   rw [toEnd_apply, pPow_app_apply, pow_apply_eq_iterate, h]
 
 /-- The restricted Lie algebra structure on vector fields, pulled back from the endomorphisms
-of `∏_U Γ(X, U)` along `toEnd`. -/
+of $`\prod_U \Gamma(X, U)` along {name}`toEnd`. -/
 private noncomputable abbrev restrictedLieAlgebraAux :
     TauCeti.RestrictedLieAlgebra k (X.VectorField k) p :=
   have hM (f : ∀ U : X.Opens, Γ(X, U)) : p • f = 0 :=
@@ -366,23 +375,24 @@ private noncomputable abbrev restrictedLieAlgebraAux :
   toEnd_injective.restrictedLieAlgebra (pPow p) fun D ↦
     (toEnd_pPow p D).trans (TauCeti.RestrictedLieAlgebra.ofModuleEnd_pMap k _ p hM _).symm
 
-/-- The `p`-th power of vector fields is `p`-homogeneous: `(c • D)^[p] = c ^ p • D^[p]`. -/
+/-- The {lean}`p`-th power of vector fields is {lean}`p`-homogeneous:
+$`(c \cdot D)^p = c^p \cdot D^p`. -/
 theorem pPow_const_smul (c : k) (D : X.VectorField k) : (c • D).pPow p = c ^ p • D.pPow p :=
   (restrictedLieAlgebraAux p).pMap_smul c D
 
-/-- **The `p`-th power and the adjoint action.** `ad (D^[p]) = (ad D) ^ p`. -/
+/-- *The {lean}`p`-th power and the adjoint action.* $`ad (D^p) = (ad D)^p`. -/
 theorem ad_pPow (D : X.VectorField k) :
     LieAlgebra.ad k (X.VectorField k) (D.pPow p) = LieAlgebra.ad k (X.VectorField k) D ^ p :=
   (restrictedLieAlgebraAux p).ad_pMap D
 
-/-- **Jacobson's formula for vector fields.** `(D + E)^[p] = D^[p] + E^[p] + Λ_p(D, E)`, where
-`Λ_p` is Jacobson's Lie polynomial. -/
+/-- *Jacobson's formula for vector fields.* $`(D + E)^p = D^p + E^p + \Lambda_p(D, E)`, where
+$`\Lambda_p` is Jacobson's Lie polynomial. -/
 theorem pPow_add (D E : X.VectorField k) :
     (D + E).pPow p = D.pPow p + E.pPow p + TauCeti.LieAlgebra.jacobson p D E :=
   (restrictedLieAlgebraAux p).pMap_add D E
 
-/-- **Vector fields form a restricted Lie algebra** (Jacobson): on a scheme of prime
-characteristic `p`, the `p`-map is the openwise `p`-th iterate `D ↦ D^[p]`. -/
+/-- *Vector fields form a restricted Lie algebra* (Jacobson): on a scheme of prime characteristic
+{lean}`p`, the {lean}`p`-map is the openwise {lean}`p`-th iterate $`D \mapsto D^p`. -/
 noncomputable instance instRestrictedLieAlgebra :
     TauCeti.RestrictedLieAlgebra k (X.VectorField k) p where
   pMap := pPow p
@@ -390,16 +400,16 @@ noncomputable instance instRestrictedLieAlgebra :
   ad_pMap := ad_pPow p
   pMap_add := pPow_add p
 
-/-- The `p`-map of the vector fields is `pPow`. -/
+/-- The {lean}`p`-map of the vector fields is {name}`pPow`. -/
 @[simp]
 theorem pMap_eq_pPow (D : X.VectorField k) :
     TauCeti.RestrictedLieAlgebra.pMap k p D = D.pPow p :=
   (rfl)
 
 variable (k X) in
-/-- Restriction of vector fields to an open `U` whose ring of sections has exponential
-characteristic `p` is a morphism of restricted Lie algebras into the `k`-derivations of
-`Γ(X, U)`. -/
+/-- Restriction of vector fields to an open {lean}`U` whose ring of sections has exponential
+characteristic {lean}`p` is a morphism of restricted Lie algebras into the {lean}`k`-derivations of
+$`\Gamma(X, U)`. -/
 noncomputable def appRestrictedLieHom (U : X.Opens) [ExpChar Γ(X, U) p] :
     TauCeti.RestrictedLieHom k (X.VectorField k) (Derivation k Γ(X, U) Γ(X, U)) p where
   __ := appLieHom k X U
@@ -423,10 +433,10 @@ open TauCeti.AlgebraicGeometry
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   (p : ℕ) [Fact p.Prime] [CharP k p] [SchemeCharP X p]
 
-/-- **Vector fields of additive or multiplicative type** (Rudakov–Šafarevič). Over an
-algebraically closed field `k` of characteristic `p`, if the global vector fields on `X` form a
-nonzero finite-dimensional `k`-vector space, then some nonzero vector field `D` satisfies
-`D^[p] = 0` or `D^[p] = D`. -/
+/-- *Vector fields of additive or multiplicative type* (Rudakov–Šafarevič). Over an algebraically
+closed field {lean}`k` of characteristic {lean}`p`, if the global vector fields on {lean}`X` form a
+nonzero finite-dimensional {lean}`k`-vector space, then some nonzero vector field $`D` satisfies
+$`D^p = 0` or $`D^p = D`. -/
 theorem exists_ne_zero_pPow_eq_zero_or_pPow_eq_self [FiniteDimensional k (X.VectorField k)]
     [Nontrivial (X.VectorField k)] :
     ∃ D : X.VectorField k, D ≠ 0 ∧ (D.pPow p = 0 ∨ D.pPow p = D) := by

@@ -11,20 +11,23 @@ import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 import Mathlib.AlgebraicGeometry.Morphisms.IsIso
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 
+set_option doc.verso true
+
 /-!
 # The finite separable spectra in an unramified fibre
 
-Over a field, a formally unramified morphism locally of finite type has source a disjoint union
-of spectra of finite separable extensions, with compatibility of the structure maps. The proof
-uses the local quasi-finiteness instance `LocallyQuasiFinite.of_formallyUnramified`. Applying the
-criterion of formal unramifiedness on residue-field fibres gives the corresponding equivalence
-over an arbitrary base.
+Over a field, a formally unramified morphism locally of finite type has source a disjoint union of
+spectra of finite separable extensions, with compatibility of the structure maps. The proof uses the
+local quasi-finiteness instance
+{name (full := AlgebraicGeometry.LocallyQuasiFinite.of_formallyUnramified)}`LocallyQuasiFinite.of_formallyUnramified`.
+Applying the criterion of formal unramifiedness on residue-field fibres gives the corresponding
+equivalence over an arbitrary base.
 
 ## References
 
 * The Stacks Project, Tag 02G7.
-* Axiom Math, `Stacks`,
-  [`Unramified/Fibers.lean`](https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/StacksFrontier/AlgebraicGeometry/Morphisms/Unramified/Fibers.lean#L191-L285)
+* Axiom Math, Stacks,
+  [Unramified/Fibers.lean](https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/StacksFrontier/AlgebraicGeometry/Morphisms/Unramified/Fibers.lean#L191-L285)
   (adapted decomposition argument).
 -/
 
@@ -41,14 +44,15 @@ namespace AlgebraicGeometry
 variable {k : Type u} [Field k] {X : Scheme.{u}}
 
 /-- A disjoint union of spectra of finite separable field extensions, with its given map
-    to `Spec k`. The index type is allowed to be infinite. -/
+    to $`\operatorname{Spec} k`. The index type is allowed to be infinite. -/
 def IsCoproductOfFiniteSeparableSpectra (f : X ⟶ Spec (.of k)) : Prop :=
   ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i)) (_ : ∀ i, Algebra k (K i))
     (_ : ∀ i, Module.Finite k (K i)) (_ : ∀ i, Algebra.IsSeparable k (K i))
     (e : (∐ fun i ↦ Spec (.of (K i))) ≅ X),
     e.hom ≫ f = Sigma.desc (fun i ↦ Spec.algebraMap k (K i))
 
-/-- The data exhibiting a morphism to `Spec k` as a coproduct of finite separable spectra. -/
+/-- The data exhibiting a morphism to $`\operatorname{Spec} k` as a coproduct of finite separable
+spectra. -/
 theorem isCoproductOfFiniteSeparableSpectra_def (f : X ⟶ Spec (.of k)) :
     IsCoproductOfFiniteSeparableSpectra f ↔
       ∃ (I : Type u) (K : I → Type u) (_ : ∀ i, Field (K i)) (_ : ∀ i, Algebra k (K i))

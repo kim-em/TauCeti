@@ -12,25 +12,29 @@ import TauCeti.AlgebraicGeometry.Fibers.Integral
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.Topology.NoetherianSpace.ClosedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness from a surjective precomposition
 
-A separated morphism locally of finite type is finite if its composite with a
-surjective morphism is integral (`IsFinite.of_surjective_of_isIntegralHom_comp`).
+A separated morphism locally of finite type is finite if its composite with a surjective morphism is
+integral
+({forward (full := AlgebraicGeometry.IsFinite.of_surjective_of_isIntegralHom_comp)}`IsFinite.of_surjective_of_isIntegralHom_comp`).
 
-For an integral composite `T ⟶ Z ⟶ S` as above, the fibres of `T ⟶ S` can be infinite,
-but all their points are closed in those fibres.
-The induced maps on fibres are closed surjections. Thus each fibre of `Z ⟶ S` is a
-Noetherian scheme in which every point is closed, so it has finitely many points.
+For an integral composite $`T \longrightarrow Z \longrightarrow S` as above, the fibres of
+$`T \longrightarrow S` can be infinite, but all their points are closed in those fibres. The induced
+maps on fibres are closed surjections. Thus each fibre of $`Z \longrightarrow S` is a Noetherian
+scheme in which every point is closed, so it has finitely many points.
 
 ## References
 
-* [Stacks Project, Tag 03GN](https://stacks.math.columbia.edu/tag/03GN) for the properness
-  step (`IsProper.of_comp_surjective`).
-* [Stacks Project, Tag 02LS](https://stacks.math.columbia.edu/tag/02LS) for the fact that
-  a proper locally quasi-finite morphism is finite
-  (`IsFinite.of_isProper_of_locallyQuasiFinite`).
+* [Stacks Project, Tag 03GN](https://stacks.math.columbia.edu/tag/03GN) for the properness step
+  ({name (full := AlgebraicGeometry.IsProper.of_comp_surjective)}`IsProper.of_comp_surjective`).
+* [Stacks Project, Tag 02LS](https://stacks.math.columbia.edu/tag/02LS) for the fact that a proper
+  locally quasi-finite morphism is finite
+  ({name (full := AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite)}`IsFinite.of_isProper_of_locallyQuasiFinite`).
 -/
 
 public section

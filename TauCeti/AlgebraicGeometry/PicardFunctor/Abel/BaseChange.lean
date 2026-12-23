@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Fppf
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of the Abel–Jacobi morphism
 

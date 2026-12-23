@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 public import Mathlib.LinearAlgebra.Dimension.Localization
 public import TauCeti.AlgebraicGeometry.Morphisms.Affine.Degree
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a finite flat morphism is the degree of its function-field extension
@@ -17,33 +20,37 @@ For a finite flat affine morphism with integral target, the rank at every target
 the dimension after passing to compatible fraction rings. When the source is also integral,
 these fraction rings are fields, and the dimension is the function-field extension degree.
 
-Globally, let `f : X ⟶ Y` be a finite flat dominant morphism of integral schemes, and
-`f^* : K(Y) ⟶ K(X)` its pullback of rational functions
-(`AlgebraicGeometry.Scheme.Hom.functionFieldMap`). Then the rank of `f` at every point of `Y` is
-the degree `[K(X) : f^* K(Y)]`. In particular the rank is constant, with no noetherian or finite
-presentation hypothesis. For instance, a finite dominant morphism from an integral scheme to an
-integral curve smooth over a field is flat
-(`AlgebraicGeometry.Scheme.Hom.flat_of_isDominant_of_smooth`), so its constant fibre length is
-the degree of its function-field extension.
+Globally, let $`f : X \longrightarrow Y` be a finite flat dominant morphism of integral schemes, and
+$`f^* : K(Y) \longrightarrow K(X)` its pullback of rational functions
+({name}`AlgebraicGeometry.Scheme.Hom.functionFieldMap`). Then the rank of $`f` at every point of
+$`Y` is the degree $`[K(X) : f^* K(Y)]`. In particular the rank is constant, with no noetherian or
+finite presentation hypothesis. For instance, a finite dominant morphism from an integral scheme to
+an integral curve smooth over a field is flat
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Flat.Dominant")}`AlgebraicGeometry.Scheme.Hom.flat_of_isDominant_of_smooth`),
+so its constant fibre length is the degree of its function-field extension.
 
-The local rank is Mathlib's `Scheme.Hom.finrank`. Over an affine open `U` of `Y`, whose preimage
-is affine because `f` is finite, Mathlib's fibre-rank calculation for finite flat modules over a
-domain identifies it with the rank of `Γ(X, f⁻¹ U)` over `Γ(Y, U)`. For any dominant affine
-morphism of integral schemes, flat or not, that rank is `[K(X) : f^* K(Y)]`
-(`AlgebraicGeometry.Scheme.Hom.finrank_appLE_eq_finrank_fieldRange_functionFieldMap`): both
-coordinate rings are domains whose fraction fields are the function fields, and `f^*` extends the
+The local rank is Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank`. Over an affine open $`U`
+of $`Y`, whose preimage is affine because $`f` is finite, Mathlib's fibre-rank calculation for
+finite flat modules over a domain identifies it with the rank of $`\Gamma(X, f^{-1} U)` over
+$`\Gamma(Y, U)`. For any dominant affine morphism of integral schemes, flat or not, that rank is
+$`[K(X) : f^* K(Y)]`
+({name}`AlgebraicGeometry.Scheme.Hom.finrank_appLE_eq_finrank_fieldRange_functionFieldMap`): both
+coordinate rings are domains whose fraction fields are the function fields, and $`f^*` extends the
 map of coordinate rings.
 
-The degree is stated as the dimension of `K(X)` over the subfield `f^* K(Y)`, as for the degree
-of an isogeny of Weierstrass curves (`TauCeti.Isogeny.degree`). This avoids putting an algebra
-structure on `K(X)` over `K(Y)`, which would clash with `Algebra.id` for an endomorphism.
+The degree is stated as the dimension of $`K(X)` over the subfield $`f^* K(Y)`, as for the degree of
+an isogeny of Weierstrass curves
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Degree")}`TauCeti.Isogeny.degree`).
+This avoids putting an algebra structure on $`K(X)` over $`K(Y)`, which would clash with
+{name}`Algebra.id` for an endomorphism.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.finrank_SpecMap_eq_finrank_fractionRing`: the affine statement, for
-  any compatible fraction rings.
-* `AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`: the rank of a
-  finite flat dominant morphism of integral schemes is the degree `[K(X) : f^* K(Y)]` at every
+* {forward}`TauCeti.AlgebraicGeometry.finrank_SpecMap_eq_finrank_fractionRing`: the affine
+  statement, for any compatible fraction rings.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`: the rank
+  of a finite flat dominant morphism of integral schemes is the degree $`[K(X) : f^* K(Y)]` at every
   point.
 
 ## References
@@ -59,10 +66,10 @@ universe u v w
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- The rank of a finite flat affine morphism with integral target is the dimension after
-passing to fraction rings. If `S` is a domain, `K` and `L` are fields and this is the degree
-of the induced function-field extension. The scalar towers record compatibility with the
-map of coordinate rings. -/
+/-- The rank of a finite flat affine morphism with integral target is the dimension after passing to
+fraction rings. If {lean}`S` is a domain, {lean}`K` and {lean}`L` are fields and this is the degree
+of the induced function-field extension. The scalar towers record compatibility with the map of
+coordinate rings. -/
 theorem finrank_SpecMap_eq_finrank_fractionRing
     {R S : Type u} {K : Type v} {L : Type w}
     [CommRing R] [IsDomain R] [CommRing S]
@@ -83,10 +90,11 @@ open CategoryTheory
 
 variable {X Y : Scheme.{u}}
 
-/-- **The rank of a finite flat morphism is its function-field degree.** For a finite flat
-dominant morphism `f : X ⟶ Y` of integral schemes, the rank of `f` at every point of `Y` is the
-degree `[K(X) : f^* K(Y)]` of the function field of `X` over the image of the pullback of
-rational functions `f^*` (`Scheme.Hom.functionFieldMap`). In particular the rank is constant. -/
+/-- *The rank of a finite flat morphism is its function-field degree.* For a finite flat dominant
+morphism $`f : X \longrightarrow Y` of integral schemes, the rank of {lean}`f` at every point of
+{lean}`Y` is the degree $`[K(X) : f^* K(Y)]` of the function field of {lean}`X` over the image of
+the pullback of rational functions $`f^*` ({name}`Scheme.Hom.functionFieldMap`). In particular the
+rank is constant. -/
 theorem Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap (f : X ⟶ Y) [IsIntegral X]
     [IsIntegral Y] [IsFinite f] [Flat f] [IsDominant f] (y : Y) :
     f.finrank y = Module.finrank f.functionFieldMap.hom.fieldRange X.functionField := by

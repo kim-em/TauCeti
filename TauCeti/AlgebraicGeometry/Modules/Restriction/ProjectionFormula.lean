@@ -9,17 +9,19 @@ public import TauCeti.AlgebraicGeometry.Modules.Restriction.ExtensionByZero.Basi
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Closed
 import TauCeti.CategoryTheory.Monoidal.Closed.ProjectionFormula
 
+set_option doc.verso true
+
 /-!
 # The projection formula for extension by zero
 
-For an open subscheme `U` of `X`, a module sheaf `M` on `X` and a module sheaf `N` on `U`,
-extension by zero satisfies `j_! (j^* M ⊗ N) ≅ M ⊗ j_! N`. No finiteness or
+For an open subscheme $`U` of $`X`, a module sheaf $`M` on $`X` and a module sheaf $`N` on $`U`,
+extension by zero satisfies $`j_!(j^* M \otimes N) \cong M \otimes j_! N`. No finiteness or
 quasicoherence hypothesis is required. This formula is the underived comparison used when
 tensoring complexes with extension by zero.
 
-The isomorphism is the conjugate, under the tensor--Hom and extension--restriction
-adjunctions, of restriction's canonical internal-Hom comparison. The construction uses
-`MonoidalClosed.ihomRightAdjointEquiv`.
+The isomorphism is the conjugate, under the tensor--Hom and extension--restriction adjunctions, of
+restriction's canonical internal-Hom comparison. The construction uses
+{name (full := CategoryTheory.MonoidalClosed.ihomRightAdjointEquiv)}`MonoidalClosed.ihomRightAdjointEquiv`.
 
 ## References
 
@@ -38,14 +40,14 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (U : X.Opens)
 
-/-- The projection formula for extension by zero, natural in the module sheaf on `U`. -/
+/-- The projection formula for extension by zero, natural in the module sheaf on {lean}`U`. -/
 def extendByZeroProjectionIso (M : X.Modules) :
     tensorLeft ((restrictFunctor U.ι).obj M) ⋙ extendByZero U ≅
       extendByZero U ⋙ tensorLeft M :=
   (extendByZeroAdjunction U).projectionIso M
 
 /-- Transposing the projection formula across extension--restriction gives the unit on
-`N` followed by restriction's tensor comparison. -/
+{lean}`N` followed by restriction's tensor comparison. -/
 @[simp]
 lemma homEquiv_extendByZeroProjectionIso_hom_app (M : X.Modules) (N : U.toScheme.Modules) :
     (extendByZeroAdjunction U).homEquiv
@@ -73,7 +75,7 @@ lemma extendByZeroProjectionIso_hom_naturality_left {M M' : X.Modules} (f : M �
   (extendByZeroAdjunction U).projectionIso_hom_naturality_left f N
 
 /-- The projection formula for extension by zero as an isomorphism of functors of both module
-sheaves. Its components are those of `extendByZeroProjectionIso`. -/
+sheaves. Its components are those of {name}`extendByZeroProjectionIso`. -/
 def extendByZeroProjectionBifunctorIso :
     (restrictFunctor U.ι).prod (𝟭 U.toScheme.Modules) ⋙ tensor U.toScheme.Modules ⋙
         extendByZero U ≅

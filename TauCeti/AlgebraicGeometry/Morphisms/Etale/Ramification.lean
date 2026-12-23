@@ -8,14 +8,16 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.Etale.Stalk
 public import TauCeti.AlgebraicGeometry.Morphisms.StalkMap
 
+set_option doc.verso true
+
 /-!
 # Codimension-one unramifiedness under étale localization
 
-Consider a commutative square with horizontal maps `f' : X' ⟶ Y'` and `f : X ⟶ Y`,
-source map `e : X' ⟶ X` étale, and target map `b : Y' ⟶ Y` formally unramified.
-If `f` is locally of finite type, then `f'` is unramified at `x'` exactly when `f` is
-unramified at `e x'`. If `X` is locally Noetherian, the same equivalence holds for
-unramifiedness at every codimension-one generization of these points.
+Consider a commutative square with horizontal maps $`f' : X' \longrightarrow Y'` and
+$`f : X \longrightarrow Y`, source map $`e : X' \longrightarrow X` étale, and target map
+$`b : Y' \longrightarrow Y` formally unramified. If $`f` is locally of finite type, then $`f'` is
+unramified at $`x'` exactly when $`f` is unramified at $`e(x')`. If $`X` is locally Noetherian, the
+same equivalence holds for unramifiedness at every codimension-one generization of these points.
 
 In particular, the codimension-one hypothesis in purity of the branch locus is unchanged
 by étale base change, even after restricting the base change to an open neighbourhood of

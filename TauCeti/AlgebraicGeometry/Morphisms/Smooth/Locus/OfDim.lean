@@ -11,45 +11,54 @@ public import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The smooth locus of dimension `d`
+# The smooth locus of dimension $`d`
 
-For a scheme `X` locally of finite presentation over `Spec R`, the sheaf of relative
-differentials `Ω_{X/R}` is finite locally free on the smooth locus `X_sm` of `X ⟶ Spec R`, so its
-rank is a locally constant function there. The smooth locus of dimension `d`, `X_sm^{(d)}`, is
-the open subscheme of points of `X_sm` at which this rank is `d`.
+For a scheme $`X` locally of finite presentation over $`\operatorname{Spec} R`, the sheaf of
+relative differentials $`\Omega_{X/R}` is finite locally free on the smooth locus $`X_{\mathrm{sm}}`
+of $`X \longrightarrow \operatorname{Spec} R`, so its rank is a locally constant function there. The
+smooth locus of dimension $`d`, $`X_{\mathrm{sm}}^{(d)}`, is the open subscheme of points of
+$`X_{\mathrm{sm}}` at which this rank is $`d`.
 
-On `X_sm^{(d)}` the structure morphism is smooth of relative dimension `d`, and the loci for
-different `d` are disjoint and cover `X_sm`. They are compatible with passing to an open
-subscheme. Over a field `k`, the rank of `Ω_{X/k}` at a smooth point `x` is the local dimension
-`dim_x X`, so `X_sm^{(d)} = X_sm` when `X` is pure of dimension `d`.
+On $`X_{\mathrm{sm}}^{(d)}` the structure morphism is smooth of relative dimension $`d`, and the
+loci for different $`d` are disjoint and cover $`X_{\mathrm{sm}}`. They are compatible with passing
+to an open subscheme. Over a field $`k`, the rank of $`\Omega_{X/k}` at a smooth point $`x` is the
+local dimension $`\dim_x X`, so $`X_{\mathrm{sm}}^{(d)} = X_{\mathrm{sm}}` when $`X` is pure of
+dimension $`d`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.smoothLocusOfDim`: the smooth locus of dimension `d`.
-* `TauCeti.AlgebraicGeometry.smoothLocusOfDim_eq_top_iff`: `X_sm^{(d)}` is all of `X` exactly
-  when `X` is smooth of relative dimension `d` over `Spec R`.
-* `TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_smoothLocusOfDim` and
-  `TauCeti.AlgebraicGeometry.rank_relativeDifferentials_smoothLocusOfDim`: `X_sm^{(d)}` is smooth
-  of relative dimension `d` over `Spec R`, and its sheaf of differentials has rank `d`.
-* `TauCeti.AlgebraicGeometry.iSup_smoothLocusOfDim_eq_smoothLocus` and
-  `TauCeti.AlgebraicGeometry.disjoint_smoothLocusOfDim`: the loci partition `X_sm`.
-* `TauCeti.AlgebraicGeometry.preimage_smoothLocusOfDim_eq`: compatibility with open immersions.
-* `TauCeti.AlgebraicGeometry.dense_smoothLocusOfDim_of_isOpenImmersion`: density of
-  `X_sm^{(d)}` passes to open subschemes.
-* `TauCeti.AlgebraicGeometry.rank_relativeDifferentials_smoothLocus_eq_topologicalKrullDimAt`:
+* {forward}`TauCeti.AlgebraicGeometry.smoothLocusOfDim`: the smooth locus of dimension $`d`.
+* {forward}`TauCeti.AlgebraicGeometry.smoothLocusOfDim_eq_top_iff`: $`X_{\mathrm{sm}}^{(d)}` is all
+  of $`X` exactly when $`X` is smooth of relative dimension $`d` over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.smoothOfRelativeDimension_smoothLocusOfDim` and
+  {forward}`TauCeti.AlgebraicGeometry.rank_relativeDifferentials_smoothLocusOfDim`:
+  $`X_{\mathrm{sm}}^{(d)}` is smooth of relative dimension $`d` over $`\operatorname{Spec} R`, and
+  its sheaf of differentials has rank $`d`.
+* {forward}`TauCeti.AlgebraicGeometry.iSup_smoothLocusOfDim_eq_smoothLocus` and
+  {forward}`TauCeti.AlgebraicGeometry.disjoint_smoothLocusOfDim`: the loci partition
+  $`X_{\mathrm{sm}}`.
+* {forward}`TauCeti.AlgebraicGeometry.preimage_smoothLocusOfDim_eq`: compatibility with open
+  immersions.
+* {forward}`TauCeti.AlgebraicGeometry.dense_smoothLocusOfDim_of_isOpenImmersion`: density of
+  $`X_{\mathrm{sm}}^{(d)}` passes to open subschemes.
+* {forward}`TauCeti.AlgebraicGeometry.rank_relativeDifferentials_smoothLocus_eq_topologicalKrullDimAt`:
   over a field, the rank at a smooth point is the local dimension.
-* `TauCeti.AlgebraicGeometry.smoothLocusOfDim_eq_smoothLocus` and
-  `TauCeti.AlgebraicGeometry.rank_relativeDifferentials_smoothLocus_of_isPureDimensional`: for `X`
-  pure of dimension `d`, `X_sm^{(d)} = X_sm`, and `Ω_{X/k}` has rank `d` on `X_sm`.
-* `TauCeti.AlgebraicGeometry.exists_genericPoint_specializes_of_mem_minimalPrimes_stalk`: when
-  the smooth locus is dense and `X` is pure of dimension `d`, minimal primes of stalks come from
-  generic points in `X_sm^{(d)}`.
+* {forward}`TauCeti.AlgebraicGeometry.smoothLocusOfDim_eq_smoothLocus` and
+  {forward}`TauCeti.AlgebraicGeometry.rank_relativeDifferentials_smoothLocus_of_isPureDimensional`:
+  for $`X` pure of dimension $`d`, $`X_{\mathrm{sm}}^{(d)} = X_{\mathrm{sm}}`, and $`\Omega_{X/k}`
+  has rank $`d` on $`X_{\mathrm{sm}}`.
+* {forward}`TauCeti.AlgebraicGeometry.exists_genericPoint_specializes_of_mem_minimalPrimes_stalk`:
+  when the smooth locus is dense and $`X` is pure of dimension $`d`, minimal primes of stalks come
+  from generic points in $`X_{\mathrm{sm}}^{(d)}`.
 
 ## References
 
-* The Stacks Project, *Commutative Algebra*, Lemma 10.140.3 (Tag 00TT).
+* The Stacks Project, _Commutative Algebra_, Lemma 10.140.3 (Tag 00TT).
 -/
 
 public section
@@ -66,9 +75,10 @@ variable (R : Type u) [CommRing R]
 
 variable (X : Scheme.{u}) [X.Over (Spec (.of R))] [LocallyOfFinitePresentation (X ↘ Spec (.of R))]
 
-/-- The **smooth locus of dimension `d`** of a scheme `X` locally of finite presentation over
-`Spec R`: the open subscheme of points of the smooth locus of `X ⟶ Spec R` at which the finite
-locally free sheaf of relative differentials of the smooth locus has rank `d`. -/
+/-- The *smooth locus of dimension {lean}`d`* of a scheme {lean}`X` locally of finite presentation
+over $`\operatorname{Spec} R`: the open subscheme of points of the smooth locus of
+$`X \longrightarrow \operatorname{Spec} R` at which the finite locally free sheaf of relative
+differentials of the smooth locus has rank {lean}`d`. -/
 def smoothLocusOfDim (d : ℕ) : X.Opens :=
   (X ↘ Spec (.of R)).smoothLocus.ι ''ᵁ
     ((FiniteLocallyFreeSheaf.relativeDifferentials R
@@ -76,8 +86,8 @@ def smoothLocusOfDim (d : ℕ) : X.Opens :=
 
 variable {R X}
 
-/-- A point lies in the smooth locus of dimension `d` exactly when it is a smooth point at which
-the sheaf of relative differentials of the smooth locus has rank `d`. -/
+/-- A point lies in the smooth locus of dimension {lean}`d` exactly when it is a smooth point at
+which the sheaf of relative differentials of the smooth locus has rank {lean}`d`. -/
 theorem mem_smoothLocusOfDim_iff {d : ℕ} {x : X} :
     x ∈ smoothLocusOfDim R X d ↔ ∃ hx : x ∈ (X ↘ Spec (.of R)).smoothLocus,
       (FiniteLocallyFreeSheaf.relativeDifferentials R
@@ -86,8 +96,8 @@ theorem mem_smoothLocusOfDim_iff {d : ℕ} {x : X} :
   rintro ⟨y, hy, rfl⟩
   exact ⟨y.property, FiniteLocallyFreeSheaf.mem_rankLocus.mp hy⟩
 
-/-- On a scheme smooth over `Spec R`, a point lies in the smooth locus of dimension `d` exactly
-when the sheaf of relative differentials has rank `d` there. -/
+/-- On a scheme smooth over $`\operatorname{Spec} R`, a point lies in the smooth locus of dimension
+{lean}`d` exactly when the sheaf of relative differentials has rank {lean}`d` there. -/
 theorem mem_smoothLocusOfDim_iff_of_smooth [Smooth (X ↘ Spec (.of R))] {d : ℕ} {x : X} :
     x ∈ smoothLocusOfDim R X d ↔ (FiniteLocallyFreeSheaf.relativeDifferentials R X).rank x = d := by
   have hx : x ∈ (X ↘ Spec (.of R)).smoothLocus := by
@@ -98,8 +108,8 @@ theorem mem_smoothLocusOfDim_iff_of_smooth [Smooth (X ↘ Spec (.of R))] {d : �
   exact Eq.congr_left (FiniteLocallyFreeSheaf.rank_relativeDifferentials_of_isOpenImmersion R
     (X ↘ Spec (.of R)).smoothLocus.ι ⟨x, hx⟩)
 
-/-- The smooth locus of dimension `d` is all of `X` exactly when `X` is smooth of relative
-dimension `d` over `Spec R`. -/
+/-- The smooth locus of dimension {lean}`d` is all of {lean}`X` exactly when {lean}`X` is smooth of
+relative dimension {lean}`d` over $`\operatorname{Spec} R`. -/
 theorem smoothLocusOfDim_eq_top_iff {d : ℕ} :
     smoothLocusOfDim R X d = ⊤ ↔ SmoothOfRelativeDimension d (X ↘ Spec (.of R)) := by
   refine ⟨fun h ↦ ?_, fun _ ↦ ?_⟩
@@ -115,8 +125,8 @@ theorem smoothLocusOfDim_eq_top_iff {d : ℕ} :
     exact eq_top_iff.mpr fun x _ ↦ mem_smoothLocusOfDim_iff_of_smooth.mpr
       (FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply R d x)
 
-/-- On a scheme smooth of relative dimension `d` over `Spec R`, the smooth locus of dimension `d`
-is everything. -/
+/-- On a scheme smooth of relative dimension {lean}`d` over $`\operatorname{Spec} R`, the smooth
+locus of dimension {lean}`d` is everything. -/
 @[simp]
 theorem smoothLocusOfDim_eq_top {d : ℕ} [SmoothOfRelativeDimension d (X ↘ Spec (.of R))] :
     smoothLocusOfDim R X d = ⊤ :=
@@ -124,7 +134,7 @@ theorem smoothLocusOfDim_eq_top {d : ℕ} [SmoothOfRelativeDimension d (X ↘ Sp
 
 variable (R X)
 
-/-- The smooth locus of dimension `d` lies in the smooth locus. -/
+/-- The smooth locus of dimension {lean}`d` lies in the smooth locus. -/
 theorem smoothLocusOfDim_le_smoothLocus (d : ℕ) :
     smoothLocusOfDim R X d ≤ (X ↘ Spec (.of R)).smoothLocus :=
   fun _ hx ↦ (mem_smoothLocusOfDim_iff.mp hx).1
@@ -144,7 +154,8 @@ theorem disjoint_smoothLocusOfDim {d e : ℕ} (h : d ≠ e) :
   obtain ⟨_, he⟩ := mem_smoothLocusOfDim_iff.mp hxe
   exact absurd (hd.symm.trans he) h
 
-/-- The smooth locus of dimension `d` is smooth of relative dimension `d` over `Spec R`. -/
+/-- The smooth locus of dimension {lean}`d` is smooth of relative dimension {lean}`d` over
+$`\operatorname{Spec} R`. -/
 instance smoothOfRelativeDimension_smoothLocusOfDim (d : ℕ) :
     SmoothOfRelativeDimension d ((smoothLocusOfDim R X d).toScheme ↘ Spec (.of R)) := by
   set V := smoothLocusOfDim R X d
@@ -163,20 +174,20 @@ instance smoothOfRelativeDimension_smoothLocusOfDim (d : ℕ) :
   -- eta, so that `rw` finds it.
   rwa [show X.homOfLE hVW v = ⟨v.val, hv⟩ from X.homOfLE_apply' hVW v.val v.property]
 
-/-- The smooth locus of dimension `d` is smooth over `Spec R`. -/
+/-- The smooth locus of dimension {lean}`d` is smooth over $`\operatorname{Spec} R`. -/
 instance smooth_smoothLocusOfDim (d : ℕ) :
     Smooth ((smoothLocusOfDim R X d).toScheme ↘ Spec (.of R)) :=
   SmoothOfRelativeDimension.smooth d _
 
-/-- The sheaf of relative differentials of the smooth locus of dimension `d` has rank `d` at every
-point. -/
+/-- The sheaf of relative differentials of the smooth locus of dimension {lean}`d` has rank
+{lean}`d` at every point. -/
 @[simp]
 theorem rank_relativeDifferentials_smoothLocusOfDim (d : ℕ) (x : smoothLocusOfDim R X d) :
     (FiniteLocallyFreeSheaf.relativeDifferentials R (smoothLocusOfDim R X d)).rank x = d :=
   FiniteLocallyFreeSheaf.rank_relativeDifferentials_apply (X := smoothLocusOfDim R X d) R d x
 
-/-- For an open immersion `f : U ⟶ X` over `Spec R`, the smooth locus of dimension `d` of `U` is
-the preimage of that of `X`. -/
+/-- For an open immersion $`f : U \longrightarrow X` over $`\operatorname{Spec} R`, the smooth locus
+of dimension {lean}`d` of {lean}`U` is the preimage of that of {lean}`X`. -/
 @[simp]
 theorem preimage_smoothLocusOfDim_eq {U : Scheme.{u}} [U.Over (Spec (.of R))]
     [LocallyOfFinitePresentation (U ↘ Spec (.of R))] (f : U ⟶ X) [IsOpenImmersion f]
@@ -210,9 +221,10 @@ theorem preimage_smoothLocusOfDim_eq {U : Scheme.{u}} [U.Over (Spec (.of R))]
     exact ⟨hx, (hrk ⟨u, hu⟩ hx).symm.trans h⟩
 
 variable {R X} in
-/-- **Density of the smooth locus passes to open subschemes.** For an open immersion
-`f : U ⟶ X` over `Spec R`, the smooth locus of dimension `d` of `U` is the preimage of that of
-`X`, so it is dense in `U` when `X_sm^{(d)}` is dense in `X`. -/
+/-- *Density of the smooth locus passes to open subschemes.* For an open immersion
+$`f : U \longrightarrow X` over $`\operatorname{Spec} R`, the smooth locus of dimension {lean}`d` of
+{lean}`U` is the preimage of that of {lean}`X`, so it is dense in {lean}`U` when
+$`X_{\mathrm{sm}}^{(d)}` is dense in {lean}`X`. -/
 theorem dense_smoothLocusOfDim_of_isOpenImmersion {d : ℕ} {U : Scheme.{u}}
     [U.Over (Spec (.of R))] [LocallyOfFinitePresentation (U ↘ Spec (.of R))] (f : U ⟶ X)
     [IsOpenImmersion f] [f.IsOver (Spec (.of R))]
@@ -226,8 +238,8 @@ section Field
 variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
-/-- Over a field `k`, the rank of `Ω_{X/k}` at a smooth point `x` is the local dimension
-`dim_x X`. -/
+/-- Over a field {lean}`k`, the rank of $`\Omega_{X/k}` at a smooth point {lean}`x` is the local
+dimension $`\dim_x X`. -/
 theorem rank_relativeDifferentials_smoothLocus_eq_topologicalKrullDimAt
     (x : (X ↘ Spec (.of k)).smoothLocus.toScheme) :
     ((FiniteLocallyFreeSheaf.relativeDifferentials k
@@ -247,8 +259,8 @@ theorem rank_relativeDifferentials_smoothLocus_eq_topologicalKrullDimAt
   exact (topologicalKrullDimAt_eq_of_isPureDimensional k hV ⟨_, hx⟩).symm.trans
     (V.ι.isOpenEmbedding.topologicalKrullDimAt_eq _)
 
-/-- Over a field, for `X` pure of dimension `d`, the sheaf of differentials of the smooth locus
-has rank `d` at every point. -/
+/-- Over a field, for {lean}`X` pure of dimension {lean}`d`, the sheaf of differentials of the
+smooth locus has rank {lean}`d` at every point. -/
 theorem rank_relativeDifferentials_smoothLocus_of_isPureDimensional {d : ℕ}
     (h : IsPureDimensional d X) (x : (X ↘ Spec (.of k)).smoothLocus.toScheme) :
     (FiniteLocallyFreeSheaf.relativeDifferentials k (X ↘ Spec (.of k)).smoothLocus).rank x = d := by
@@ -256,17 +268,18 @@ theorem rank_relativeDifferentials_smoothLocus_of_isPureDimensional {d : ℕ}
   rw [topologicalKrullDimAt_eq_of_isPureDimensional k h] at this
   exact_mod_cast this
 
-/-- Over a field, for `X` pure of dimension `d`, the smooth locus of dimension `d` is the whole
-smooth locus. -/
+/-- Over a field, for {lean}`X` pure of dimension {lean}`d`, the smooth locus of dimension {lean}`d`
+is the whole smooth locus. -/
 theorem smoothLocusOfDim_eq_smoothLocus {d : ℕ} (h : IsPureDimensional d X) :
     smoothLocusOfDim k X d = (X ↘ Spec (.of k)).smoothLocus :=
   le_antisymm (smoothLocusOfDim_le_smoothLocus k X d) fun x hx ↦
     mem_smoothLocusOfDim_iff.mpr
       ⟨hx, rank_relativeDifferentials_smoothLocus_of_isPureDimensional h ⟨x, hx⟩⟩
 
-/-- **Minimal primes of a stalk come from smooth generic points.** On a scheme pure of
-dimension `d` over a field with dense smooth locus, each minimal prime of `𝒪_{X,x}` is the
-prime lying under the maximal ideal at a generic point `η ⤳ x` in `X_sm^{(d)}`. -/
+/-- *Minimal primes of a stalk come from smooth generic points.* On a scheme pure of dimension
+{lean}`d` over a field with dense smooth locus, each minimal prime of $`\mathcal{O}_{X,x}` is the
+prime lying under the maximal ideal at a generic point $`\eta \rightsquigarrow x` in
+$`X_{\mathrm{sm}}^{(d)}`. -/
 theorem exists_genericPoint_specializes_of_mem_minimalPrimes_stalk {d : ℕ}
     (h : IsPureDimensional d X)
     (hsm : Dense ((X ↘ Spec (.of k)).smoothLocus : Set X)) {x : X}

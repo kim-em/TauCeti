@@ -7,35 +7,42 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Pullback.Basic
 public import TauCeti.CategoryTheory.Adjunction.Mates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of symmetric powers under pullback
 
-The canonical symmetric-power comparison `f^* (Symⁿ M) ⟶ Symⁿ (f^* M)` respects the identity
-and composition isomorphisms of module pullback. These equations concern the actual mate of the
-pushforward comparison, not a separately chosen isomorphism, and require no quasicoherence or
-finiteness hypotheses.
+The canonical symmetric-power comparison
+$`f^*(\operatorname{Sym}^n M) \to \operatorname{Sym}^n(f^* M)` respects the identity and composition
+isomorphisms of module pullback. These equations concern the actual mate of the pushforward
+comparison, not a separately chosen isomorphism, and require no quasicoherence or finiteness
+hypotheses.
 
 The pushforward equations are checked on sheafified sectionwise symmetric tensors; the pullback
-equations then follow from Mathlib's conjugacy of the canonical pullback and pushforward
-comparisons by `CategoryTheory.Adjunction.app_comp_map_app_eq_app_of_mateEquiv` and
-`CategoryTheory.Adjunction.app_comp_map_app_eq_app_comp_map_app_comp_app_of_mateEquiv`, exactly
-as for exterior powers in `TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Coherence`.
+equations then follow from Mathlib's conjugacy of the canonical pullback and pushforward comparisons
+by {name}`CategoryTheory.Adjunction.app_comp_map_app_eq_app_of_mateEquiv` and
+{name}`CategoryTheory.Adjunction.app_comp_map_app_eq_app_comp_map_app_comp_app_of_mateEquiv`,
+exactly as for exterior powers in
+{module -checked}`TauCeti.AlgebraicGeometry.Modules.ExteriorPower.Pullback.Coherence`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.pushforwardSymmetricPowerComparison_id` and
-  `TauCeti.AlgebraicGeometry.pushforwardSymmetricPowerComparison_comp`: the corresponding
-  equations for the comparison `Symⁿ (f_* M) ⟶ f_* (Symⁿ M)` of pushforward;
-* `TauCeti.AlgebraicGeometry.pullbackSymmetricPowerComparison_id`: along `𝟙 X` the comparison is
-  induced by `Scheme.Modules.pullbackId`;
-* `TauCeti.AlgebraicGeometry.pullbackSymmetricPowerComparison_comp`: along `f ≫ g` the
-  comparison is the composite of the comparisons along `g` and `f`, through
-  `Scheme.Modules.pullbackComp`.
+* {forward}`TauCeti.AlgebraicGeometry.pushforwardSymmetricPowerComparison_id` and
+  {forward}`TauCeti.AlgebraicGeometry.pushforwardSymmetricPowerComparison_comp`: the corresponding
+  equations for the comparison $`\operatorname{Sym}^n(f_* M) \to f_*(\operatorname{Sym}^n M)` of
+  pushforward;
+* {forward}`TauCeti.AlgebraicGeometry.pullbackSymmetricPowerComparison_id`: along $`\mathbb{1}_X`
+  the comparison is induced by
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackId)}`Scheme.Modules.pullbackId`;
+* {forward}`TauCeti.AlgebraicGeometry.pullbackSymmetricPowerComparison_comp`: along $`f \gg g` the
+  comparison is the composite of the comparisons along $`g` and $`f`, through
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise II.5.16.
+* R. Hartshorne, _Algebraic Geometry_, Exercise II.5.16.
 -/
 
 public section

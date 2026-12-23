@@ -10,34 +10,38 @@ public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients, images, and tensor products of modules of finite type
 
-A quotient of an `𝒪_X`-module of finite type is of finite type, and so the image of a morphism
-out of a module of finite type is of finite type. Local generators of the source are carried to
-local generators of the quotient by Mathlib's `SheafOfModules.GeneratingSections.ofEpi`, after
-restriction to the slice site over each open, which preserves epimorphisms. Likewise, the tensor
-product of two `𝒪_X`-modules of finite type is of finite type, by pairing local finite generators
-on a common refinement (`SheafOfModules.isFiniteType_tensorObj`).
+A quotient of an $`\mathcal{O}_X`-module of finite type is of finite type, and so the image of a
+morphism out of a module of finite type is of finite type. Local generators of the source are
+carried to local generators of the quotient by Mathlib's
+{name}`SheafOfModules.GeneratingSections.ofEpi`, after restriction to the slice site over each open,
+which preserves epimorphisms. Likewise, the tensor product of two $`\mathcal{O}_X`-modules of finite
+type is of finite type, by pairing local finite generators on a common refinement
+({name}`SheafOfModules.isFiniteType_tensorObj`).
 
 These closure properties produce the finite-type submodules of a quasi-coherent module: the image
-of `𝒪_X^n ⟶ N` for finitely many global sections of `N`.
+of $`\mathcal{O}_X^n \longrightarrow N` for finitely many global sections of $`N`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isFiniteType_of_epi`: a quotient of a module of finite type
-  is of finite type.
-* `AlgebraicGeometry.Scheme.Modules.isFiniteType_image`: the image of a morphism out of a module
-  of finite type is of finite type.
-* `AlgebraicGeometry.Scheme.Modules.isFiniteType_cokernel`: the cokernel of a morphism into a
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_of_epi`: a quotient of a module of finite
+  type is of finite type.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_image`: the image of a morphism out of a
   module of finite type is of finite type.
-* `AlgebraicGeometry.Scheme.Modules.isFiniteType_tensorObj`: the tensor product of two modules of
-  finite type is of finite type.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_cokernel`: the cokernel of a morphism into
+  a module of finite type is of finite type.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isFiniteType_tensorObj`: the tensor product of two
+  modules of finite type is of finite type.
 
 ## References
 
-* The Stacks Project, *Sheaves of Modules*, Section 17.9, Modules of finite type.
+* The Stacks Project, _Sheaves of Modules_, Section 17.9, Modules of finite type.
 -/
 
 public section
@@ -50,8 +54,8 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-- A quotient of a module of finite type is of finite type: local generators of `M` map to
-local generators of `N`. -/
+/-- A quotient of a module of finite type is of finite type: local generators of {lean}`M` map to
+local generators of {lean}`N`. -/
 theorem isFiniteType_of_epi {M N : X.Modules} (p : M ⟶ N) [Epi p] [M.IsFiniteType] :
     N.IsFiniteType := by
   obtain ⟨q, hq⟩ := SheafOfModules.IsFiniteType.exists_localGeneratorsData.{u} M
@@ -86,7 +90,7 @@ instance isFiniteType_cokernel_counit {Y Z : Scheme.{u}} (p : Y ⟶ Z) (N : Y.Mo
   isFiniteType_cokernel (X := Y) (N := N) ((pullbackPushforwardAdjunction p).counit.app N)
 
 open MonoidalCategory in
-/-- The tensor product of two `𝒪_X`-modules of finite type is of finite type. -/
+/-- The tensor product of two $`\mathcal{O}_X`-modules of finite type is of finite type. -/
 instance isFiniteType_tensorObj (M N : X.Modules) [M.IsFiniteType] [N.IsFiniteType] :
     (M ⊗ N).IsFiniteType :=
   SheafOfModules.isFiniteType_tensorObj (R := X.sheaf)

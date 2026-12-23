@@ -9,22 +9,29 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Dual
 public import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Pullback
 import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of the dual of a line bundle
 
-For a morphism of schemes `f : X ⟶ Y` and a line bundle `L` on `Y`, the pullback of the dual
-line bundle `L^∨ = 𝓗om(L, 𝒪_Y)` is the dual of the pullback: `f^*(L^∨) ≅ (f^* L)^∨`
-(`InvertibleSheaf.pullbackDualIso`). A line bundle is a finite locally free sheaf, and its dual
-as a line bundle is its dual as a finite locally free sheaf, so the comparison is the
-internal-Hom base-change comparison `FiniteLocallyFreeSheaf.pullbackDualIso`.
+For a morphism of schemes $`f : X \longrightarrow Y` and a line bundle $`L` on $`Y`, the pullback of
+the dual line bundle $`L^\vee = \mathcal{H}om(L, \mathcal{O}_Y)` is the dual of the pullback:
+$`f^*(L^\vee) \cong (f^* L)^\vee`
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackDualIso)}`InvertibleSheaf.pullbackDualIso`).
+A line bundle is a finite locally free sheaf, and its dual as a line bundle is its dual as a finite
+locally free sheaf, so the comparison is the internal-Hom base-change comparison
+{name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.pullbackDualIso)}`FiniteLocallyFreeSheaf.pullbackDualIso`.
 
-Together with `InvertibleSheaf.pullbackTensorProductIso`, this computes the pullback of a line
-bundle assembled from tensor products and duals, such as a canonical line twisted by the dual of
-the ideal sheaf of an effective Cartier divisor.
+Together with
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.pullbackTensorProductIso)}`InvertibleSheaf.pullbackTensorProductIso`,
+this computes the pullback of a line bundle assembled from tensor products and duals, such as a
+canonical line twisted by the dual of the ideal sheaf of an effective Cartier divisor.
 
-The tensor and dual comparisons identify the pullback of `twistedToUnit A B a` with
-the twist of the pulled-back map. The pulled-back twist is monic when the pulled-back map is monic.
+The tensor and dual comparisons identify the pullback of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.InvertibleSheaf)}`twistedToUnit A B a` with the twist
+of the pulled-back map. The pulled-back twist is monic when the pulled-back map is monic.
 
 ## References
 
@@ -46,8 +53,8 @@ noncomputable section
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (L : InvertibleSheaf Y)
 
-/-- The underlying sheaf of the pullback of `L^∨` is the pullback of the dual of `L` regarded as a
-finite locally free sheaf. -/
+/-- The underlying sheaf of the pullback of $`L^\vee` is the pullback of the dual of {lean}`L`
+regarded as a finite locally free sheaf. -/
 private lemma pullback_dual_obj :
     ((pullback f).obj (dual L)).obj =
       ((FiniteLocallyFreeSheaf.pullback f).obj
@@ -56,8 +63,8 @@ private lemma pullback_dual_obj :
     FiniteLocallyFreeSheaf.dual_obj]
   rfl
 
-/-- The underlying sheaf of the dual of `f^* L` is the dual of `f^* L` regarded as a finite locally
-free sheaf. -/
+/-- The underlying sheaf of the dual of $`f^* L` is the dual of $`f^* L` regarded as a finite
+locally free sheaf. -/
 private lemma dual_pullback_obj :
     (FiniteLocallyFreeSheaf.dual
         ((FiniteLocallyFreeSheaf.pullback f).obj ((toFiniteLocallyFree Y).obj L))).obj =
@@ -66,9 +73,9 @@ private lemma dual_pullback_obj :
     FiniteLocallyFreeSheaf.pullback_obj_obj]
   rfl
 
-/-- **Pullback commutes with duals of line bundles**: `f^*(L^∨) ≅ (f^* L)^∨`. It is the
-internal-Hom base-change comparison of `L` as a finite locally free sheaf
-(`FiniteLocallyFreeSheaf.pullbackDualIso`). -/
+/-- *Pullback commutes with duals of line bundles*: $`f^*(L^\vee) \cong (f^* L)^\vee`. It is the
+internal-Hom base-change comparison of {lean}`L` as a finite locally free sheaf
+({name}`FiniteLocallyFreeSheaf.pullbackDualIso`). -/
 def pullbackDualIso : (pullback f).obj (dual L) ≅ dual ((pullback f).obj L) :=
   ObjectProperty.isoMk _ <|
     eqToIso (pullback_dual_obj f L) ≪≫
@@ -76,8 +83,8 @@ def pullbackDualIso : (pullback f).obj (dual L) ≅ dual ((pullback f).obj L) :=
         (FiniteLocallyFreeSheaf.pullbackDualIso f ((toFiniteLocallyFree Y).obj L)) ≪≫
       eqToIso (dual_pullback_obj f L)
 
-/-- On underlying sheaves, the forward map of `pullbackDualIso` is that of the finite locally
-free comparison `FiniteLocallyFreeSheaf.pullbackDualIso`. -/
+/-- On underlying sheaves, the forward map of {name}`pullbackDualIso` is that of the finite locally
+free comparison {name}`FiniteLocallyFreeSheaf.pullbackDualIso`. -/
 @[simp]
 lemma pullbackDualIso_hom_hom :
     (pullbackDualIso f L).hom.hom =
@@ -92,8 +99,8 @@ lemma pullbackDualIso_hom_hom :
           rfl) :=
   (rfl)
 
-/-- On underlying sheaves, the inverse map of `pullbackDualIso` is that of the finite locally
-free comparison `FiniteLocallyFreeSheaf.pullbackDualIso`. -/
+/-- On underlying sheaves, the inverse map of {name}`pullbackDualIso` is that of the finite locally
+free comparison {name}`FiniteLocallyFreeSheaf.pullbackDualIso`. -/
 @[simp]
 lemma pullbackDualIso_inv_hom :
     (pullbackDualIso f L).inv.hom =

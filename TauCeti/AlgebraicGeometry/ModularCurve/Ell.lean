@@ -7,81 +7,116 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Points
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The category `Ell/B` of elliptic curves over `B`-schemes
+# The category $`\operatorname{Ell}/B` of elliptic curves over $`B`-schemes
 
-Let `B` be a scheme. The category `Ell/B` of Katz and Mazur has as objects the pairs `(S, E)` of a
-`B`-scheme `S` and an elliptic curve `E` over `S` (`EllipticCurveGeom S`), and as arrows
-`(S', E') ⟶ (S, E)` the pairs of a morphism of `B`-schemes `f : S' ⟶ S` and a morphism
-`g : E' ⟶ E` carrying the zero section of `E'` to that of `E`, such that the square formed by
-`g`, `f` and the two structure morphisms is cartesian. Thus every arrow exhibits its source as a
-base change of its target. For a ring `R`, the category `Ell/R` of Katz and Mazur is `Ell/Spec R`.
-A moduli problem is a contravariant functor on this category.
+Let $`B` be a scheme. The category $`\operatorname{Ell}/B` of Katz and Mazur has as objects the
+pairs $`(S, E)` of a $`B`-scheme $`S` and an elliptic curve $`E` over $`S`
+({forward_lean (ns := TauCeti.AlgebraicGeometry.EllObj.Hom)}`EllipticCurveGeom S`), and as arrows
+$`(S', E') \longrightarrow (S, E)` the pairs of a morphism of $`B`-schemes
+$`f : S' \longrightarrow S` and a morphism $`g : E' \longrightarrow E` carrying the zero section of
+$`E'` to that of $`E`, such that the square formed by $`g`, $`f` and the two structure morphisms is
+cartesian. Thus every arrow exhibits its source as a base change of its target. For a ring $`R`, the
+category $`\operatorname{Ell}/R` of Katz and Mazur is $`\operatorname{Ell}/\operatorname{Spec} R`. A
+moduli problem is a contravariant functor on this category.
 
-The forgetful functor `EllObj.forget B : Ell/B ⥤ Sch/B`, sending `(S, E)` to `S`, makes `Ell/B` a
-category fibred in groupoids over `Sch/B`:
+The forgetful functor {forward}`TauCeti.AlgebraicGeometry.EllObj.forget`
+$`B : \operatorname{Ell}/B \longrightarrow \operatorname{Sch}/B`, sending $`(S, E)` to $`S`, makes
+$`\operatorname{Ell}/B` a category fibred in groupoids over $`\operatorname{Sch}/B`:
 
-* every arrow of `Ell/B` is strongly cartesian (`EllObj.isStronglyCartesian`): an arrow
-  `X ⟶ Z` factors through an arrow `Y ⟶ Z` along any compatible morphism of bases, uniquely
-  (`EllObj.Hom.lift` and `EllObj.Hom.eq_lift`), because the square of `Y ⟶ Z` is cartesian;
-* every morphism `T ⟶ S` of `B`-schemes has a lift with target `(S, E)`, namely the base change of
-  `E` to `T` (`EllObj.baseChangeHom`), so `EllObj.forget B` is a fibered category;
-* consequently an arrow of `Ell/B` is an isomorphism exactly when its morphism of bases is
-  (`EllObj.isIso_iff_isIso_base`), and the fibre of `Ell/B` over a `B`-scheme `S` is the groupoid
-  of elliptic curves over `S`.
+* every arrow of $`\operatorname{Ell}/B` is strongly cartesian
+  ({forward (full := TauCeti.AlgebraicGeometry.EllObj.isStronglyCartesian)}`EllObj.isStronglyCartesian`):
+  an arrow $`X \longrightarrow Z` factors through an arrow $`Y \longrightarrow Z` along any
+  compatible morphism of bases, uniquely
+  ({forward (full := TauCeti.AlgebraicGeometry.EllObj.Hom.lift)}`EllObj.Hom.lift` and
+  {forward (full := TauCeti.AlgebraicGeometry.EllObj.Hom.eq_lift)}`EllObj.Hom.eq_lift`), because the
+  square of $`Y \longrightarrow Z` is cartesian;
+* every morphism $`T \longrightarrow S` of $`B`-schemes has a lift with target $`(S, E)`, namely the
+  base change of $`E` to $`T`
+  ({forward (full := TauCeti.AlgebraicGeometry.EllObj.baseChangeHom)}`EllObj.baseChangeHom`), so
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllObj.Hom)}`EllObj.forget B` is a fibered
+  category;
+* consequently an arrow of $`\operatorname{Ell}/B` is an isomorphism exactly when its morphism of
+  bases is
+  ({forward (full := TauCeti.AlgebraicGeometry.EllObj.isIso_iff_isIso_base)}`EllObj.isIso_iff_isIso_base`),
+  and the fibre of $`\operatorname{Ell}/B` over a $`B`-scheme $`S` is the groupoid of elliptic
+  curves over $`S`.
 
-Base change of a fixed object `X = (S, E)` is functorial in the scheme over `S`
-(`EllObj.baseChangeFunctor`), with the canonical morphisms `EllipticCurveGeom.baseChangeMap`
+Base change of a fixed object $`X = (S, E)` is functorial in the scheme over $`S`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.baseChangeFunctor)}`EllObj.baseChangeFunctor`),
+with the canonical morphisms
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap)}`EllipticCurveGeom.baseChangeMap`
 between base changes as the morphisms of total spaces, and with the projections
-`EllObj.baseChangeFunctorHom` to `X`. Along an arrow `f : X ⟶ Y` of `Ell/B`, base change of `X` is
-base change of `Y` along the composite with `f.base` (`EllObj.baseChangeFunctorIso`); this is what
-makes the fibres of moduli problems over `Ell/B` compatible with base change.
+{forward (full := TauCeti.AlgebraicGeometry.EllObj.baseChangeFunctorHom)}`EllObj.baseChangeFunctorHom`
+to $`X`. Along an arrow $`f : X \longrightarrow Y` of $`\operatorname{Ell}/B`, base change of $`X`
+is base change of $`Y` along the composite with {forward}`TauCeti.AlgebraicGeometry.EllObj.Hom.base`
+of $`f`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.baseChangeFunctorIso)}`EllObj.baseChangeFunctorIso`);
+this is what makes the fibres of moduli problems over $`\operatorname{Ell}/B` compatible with base
+change.
 
-The `T`-points of the base change `E_T` of `X = (S, E)` to a scheme `T` over `S` are the points of
-`E` with values in `T` (`EllObj.baseChangePointsEquiv`), naturally in `T`
-(`EllObj.baseChangePointsEquiv_pointsPullback`).
+The $`T`-points of the base change $`E_T` of $`X = (S, E)` to a scheme $`T` over $`S` are the points
+of $`E` with values in $`T`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.baseChangePointsEquiv)}`EllObj.baseChangePointsEquiv`),
+naturally in $`T`
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.baseChangePointsEquiv_pointsPullback)}`EllObj.baseChangePointsEquiv_pointsPullback`).
 
-An arrow of `Ell/B` is determined by its morphism of total spaces (`EllObj.hom_ext`): the morphism
-of bases is recovered through the zero section (`EllObj.Hom.base_eq`). It is automatically
-compatible with the group laws (`EllObj.Hom.addition_total` and `EllObj.Hom.neg_total`).
+An arrow of $`\operatorname{Ell}/B` is determined by its morphism of total spaces
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.hom_ext)}`EllObj.hom_ext`): the morphism of
+bases is recovered through the zero section
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.Hom.base_eq)}`EllObj.Hom.base_eq`). It is
+automatically compatible with the group laws
+({forward (full := TauCeti.AlgebraicGeometry.EllObj.Hom.addition_total)}`EllObj.Hom.addition_total`
+and {forward (full := TauCeti.AlgebraicGeometry.EllObj.Hom.neg_total)}`EllObj.Hom.neg_total`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllObj B`: the objects of `Ell/B`.
-* `TauCeti.AlgebraicGeometry.EllObj.Hom X Y`: the arrows of `Ell/B`, cartesian pointed morphisms
-  of elliptic curves over morphisms of `B`-schemes, with the category structure `EllObj.category`.
-* `TauCeti.AlgebraicGeometry.EllObj.forget B`: the functor `Ell/B ⥤ Over B` to the base.
-* `TauCeti.AlgebraicGeometry.EllObj.baseChange` and
-  `TauCeti.AlgebraicGeometry.EllObj.baseChangeHom`: the base change of an object along a morphism
-  of `B`-schemes, with its arrow to the object.
-* `TauCeti.AlgebraicGeometry.EllObj.baseChangeFunctor X`: base change of an object `X = (S, E)`
-  of `Ell/B` as a functor from schemes over `S` to `Ell/B`.
-* `TauCeti.AlgebraicGeometry.EllObj.baseChangeFunctorIso f`: for an arrow `f : X ⟶ Y`, the natural
-  isomorphism between base change of `X` and base change of `Y` along the composite with `f.base`.
-* `TauCeti.AlgebraicGeometry.EllObj.isoBaseChange g`: for an arrow `g : X ⟶ Y`, the isomorphism of
-  `X` with the base change of `Y` along `g.base`.
-* `TauCeti.AlgebraicGeometry.EllObj.baseChangePointsEquiv X T`: the `T`-points of the base change
-  of `X = (S, E)` to `T` are the points of `E` with values in `T`.
-* `TauCeti.AlgebraicGeometry.EllObj.prodCurve B C`: an elliptic curve `C` over a scheme `M`, pulled
-  back to `B × M`, as an object of `Ell/B`; `prodCurvePoint B R` is the pullback of a point `R`
-  of `C`.
-* `TauCeti.AlgebraicGeometry.EllObj.homProdCurveEquiv X`: arrows `X ⟶ prodCurve B C` are the
-  cartesian morphisms from the curve of `X` to `C` preserving the zero sections.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj B`: the objects of $`\operatorname{Ell}/B`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.Hom X Y`: the arrows of $`\operatorname{Ell}/B`,
+  cartesian pointed morphisms of elliptic curves over morphisms of $`B`-schemes, with the category
+  structure {forward (full := TauCeti.AlgebraicGeometry.EllObj.category)}`EllObj.category`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.forget B`: the functor
+  $`\operatorname{Ell}/B \longrightarrow \operatorname{Over}(B)` to the base.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.baseChange` and
+  {forward}`TauCeti.AlgebraicGeometry.EllObj.baseChangeHom`: the base change of an object along a
+  morphism of $`B`-schemes, with its arrow to the object.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.baseChangeFunctor X`: base change of an object
+  $`X = (S, E)` of $`\operatorname{Ell}/B` as a functor from schemes over $`S` to
+  $`\operatorname{Ell}/B`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.baseChangeFunctorIso f`: for an arrow
+  $`f : X \longrightarrow Y`, the natural isomorphism between base change of $`X` and base change of
+  $`Y` along the composite with {forward}`TauCeti.AlgebraicGeometry.EllObj.Hom.base` of $`f`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.isoBaseChange g`: for an arrow
+  $`g : X \longrightarrow Y`, the isomorphism of $`X` with the base change of $`Y` along
+  {forward}`TauCeti.AlgebraicGeometry.EllObj.Hom.base` of $`g`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.baseChangePointsEquiv X T`: the $`T`-points of the
+  base change of $`X = (S, E)` to $`T` are the points of $`E` with values in $`T`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.prodCurve B C`: an elliptic curve $`C` over a
+  scheme $`M`, pulled back to $`B \times M`, as an object of $`\operatorname{Ell}/B`;
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllObj.Hom)}`prodCurvePoint B R` is the pullback of
+  a point $`R` of $`C`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllObj.homProdCurveEquiv X`: arrows
+  $`X \longrightarrow \operatorname{prodCurve}(B, C)` are the cartesian morphisms from the curve of
+  $`X` to $`C` preserving the zero sections.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllObj.isStronglyCartesian`: every arrow of `Ell/B` is strongly
-  cartesian over `Sch/B`.
-* `TauCeti.AlgebraicGeometry.EllObj.isFibered_forget`: `Ell/B` is a fibered category over `Sch/B`.
-* `TauCeti.AlgebraicGeometry.EllObj.isIso_iff_isIso_base`: an arrow of `Ell/B` is an isomorphism
-  if and only if its morphism of bases is.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.isStronglyCartesian`: every arrow of
+  $`\operatorname{Ell}/B` is strongly cartesian over $`\operatorname{Sch}/B`.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.isFibered_forget`: $`\operatorname{Ell}/B` is a fibered
+  category over $`\operatorname{Sch}/B`.
+* {forward}`TauCeti.AlgebraicGeometry.EllObj.isIso_iff_isIso_base`: an arrow of
+  $`\operatorname{Ell}/B` is an isomorphism if and only if its morphism of bases is.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Chapter 4.
-* The Stacks Project, *Categories*, Section *Fibred categories* (Tag 02XJ) and Section
-  *Categories fibred in groupoids* (Tag 003S).
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Chapter 4.
+* The Stacks Project, _Categories_, Section _Fibred categories_ (Tag 02XJ) and Section
+  _Categories fibred in groupoids_ (Tag 003S).
 -/
 
 public section
@@ -92,33 +127,41 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- An **object of `Ell/B`**: a scheme `base` over `B`, through `structureMap`, together with an
-elliptic curve `curve` over `base`. For a ring `R`, the objects of the category `Ell/R` of Katz and
-Mazur are the objects of `EllObj (Spec R)`. -/
+/-- An *object of $`\operatorname{Ell}/B`*: a scheme
+{forward_lean (ns := TauCeti.AlgebraicGeometry.EllObj.Hom)}`base` over {lean}`B`, through
+{forward (full := TauCeti.AlgebraicGeometry.EllObj.structureMap)}`structureMap`, together with an
+elliptic curve {forward (full := TauCeti.AlgebraicGeometry.EllObj.curve)}`curve` over
+{forward_lean (ns := TauCeti.AlgebraicGeometry.EllObj.Hom)}`base`. For a ring $`R`, the objects of
+the category $`\operatorname{Ell}/R` of Katz and Mazur are the objects of
+{forward_lean}`EllObj (Spec R)`. -/
 structure EllObj (B : Scheme.{u}) where
-  /-- The base scheme `S` of the elliptic curve. -/
+  /-- The base scheme $`S` of the elliptic curve. -/
   base : Scheme.{u}
-  /-- The structure morphism `S ⟶ B` of the base. -/
+  /-- The structure morphism $`S \longrightarrow B` of the base. -/
   structureMap : base ⟶ B
-  /-- The elliptic curve over `S`. -/
+  /-- The elliptic curve over $`S`. -/
   curve : EllipticCurveGeom base
 
 namespace EllObj
 
 variable {B : Scheme.{u}}
 
-/-- An **arrow of `Ell/B`** from `X = (S', E')` to `Y = (S, E)`: a morphism of `B`-schemes
-`base : S' ⟶ S` and a morphism `total : E' ⟶ E` of total spaces such that the square formed by
-`total`, `base` and the two structure morphisms is cartesian, and carrying the zero section of `E'`
-to that of `E`. It exhibits `E'` as the base change of `E` along `base`. -/
+/-- An *arrow of $`\operatorname{Ell}/B`* from $`X = (S', E')` to $`Y = (S, E)`: a morphism of
+{lean}`B`-schemes {name}`base` $`: S' \longrightarrow S` and a morphism
+{forward (full := TauCeti.AlgebraicGeometry.EllObj.Hom.total)}`total` $`: E' \longrightarrow E` of
+total spaces such that the square formed by
+{forward (full := TauCeti.AlgebraicGeometry.EllObj.Hom.total)}`total`, {name}`base` and the two
+structure morphisms is cartesian, and carrying the zero section of $`E'` to that of $`E`. It
+exhibits $`E'` as the base change of $`E` along {name}`base`. -/
 structure Hom (X Y : EllObj B) where
   /-- The morphism of bases. -/
   base : X.base ⟶ Y.base
-  /-- The morphism of bases is a morphism of `B`-schemes. -/
+  /-- The morphism of bases is a morphism of {lean}`B`-schemes. -/
   base_structureMap : base ≫ Y.structureMap = X.structureMap
   /-- The morphism of total spaces. -/
   total : X.curve.carrier ⟶ Y.curve.carrier
-  /-- The square formed by `total`, `base` and the structure morphisms is cartesian. -/
+  /-- The square formed by {name (full := TauCeti.AlgebraicGeometry.EllObj.Hom.total)}`total`,
+  {name}`base` and the structure morphisms is cartesian. -/
   isPullback : IsPullback total X.curve.structureMap Y.curve.structureMap base
   /-- The morphism of total spaces carries the zero section to the zero section. -/
   zero_total : X.curve.zero ≫ total = base ≫ Y.curve.zero
@@ -129,33 +172,34 @@ namespace Hom
 
 variable {X Y Z : EllObj B}
 
-/-- The morphism of total spaces of an arrow of `Ell/B` lies over its morphism of bases. -/
+/-- The morphism of total spaces of an arrow of $`\operatorname{Ell}/B` lies over its morphism of
+bases. -/
 @[reassoc (attr := simp)]
 theorem total_structureMap (f : Hom X Y) :
     f.total ≫ Y.curve.structureMap = X.curve.structureMap ≫ f.base :=
   f.isPullback.w
 
-/-- The morphism of total spaces of an arrow of `Ell/B` carries the addition morphism of its
-source to that of its target. -/
+/-- The morphism of total spaces of an arrow of $`\operatorname{Ell}/B` carries the addition
+morphism of its source to that of its target. -/
 @[reassoc]
 theorem addition_total (f : Hom X Y) :
     X.curve.addition ≫ f.total = pullback.map _ _ _ _ f.total f.total f.base
       f.isPullback.w.symm f.isPullback.w.symm ≫ Y.curve.addition :=
   EllipticCurveGeom.addition_comp_of_isPullback f.isPullback f.zero_total
 
-/-- The morphism of total spaces of an arrow of `Ell/B` carries the negation morphism of its
-source to that of its target. -/
+/-- The morphism of total spaces of an arrow of $`\operatorname{Ell}/B` carries the negation
+morphism of its source to that of its target. -/
 @[reassoc]
 theorem neg_total (f : Hom X Y) : X.curve.neg ≫ f.total = f.total ≫ Y.curve.neg :=
   EllipticCurveGeom.neg_comp_of_isPullback f.isPullback f.zero_total
 
-/-- The morphism of bases of an arrow of `Ell/B` is determined by its morphism of total spaces:
-it is the composite of the zero section, the morphism of total spaces and the structure
-morphism. -/
+/-- The morphism of bases of an arrow of $`\operatorname{Ell}/B` is determined by its morphism of
+total spaces: it is the composite of the zero section, the morphism of total spaces and the
+structure morphism. -/
 theorem base_eq (f : Hom X Y) : f.base = X.curve.zero ≫ f.total ≫ Y.curve.structureMap := by
   simp
 
-/-- Two arrows of `Ell/B` with the same morphism of total spaces are equal. -/
+/-- Two arrows of $`\operatorname{Ell}/B` with the same morphism of total spaces are equal. -/
 private theorem ext_total {f g : Hom X Y} (h : f.total = g.total) : f = g := by
   have hb : f.base = g.base := by rw [f.base_eq, g.base_eq, h]
   cases f
@@ -164,8 +208,8 @@ private theorem ext_total {f g : Hom X Y} (h : f.total = g.total) : f = g := by
 
 end Hom
 
-/-- The category `Ell/B`, whose arrows are the cartesian pointed morphisms `EllObj.Hom`. The
-composite of two arrows pastes their cartesian squares. -/
+/-- The category $`\operatorname{Ell}/B`, whose arrows are the cartesian pointed morphisms
+{name}`EllObj.Hom`. The composite of two arrows pastes their cartesian squares. -/
 instance category : Category.{u} (EllObj B) where
   Hom := Hom
   id X :=
@@ -187,8 +231,8 @@ instance category : Category.{u} (EllObj B) where
 
 variable {X Y Z : EllObj B}
 
-/-- **Extensionality for arrows of `Ell/B`**: two arrows with the same morphism of total spaces
-are equal. -/
+/-- *Extensionality for arrows of $`\operatorname{Ell}/B`*: two arrows with the same morphism of
+total spaces are equal. -/
 @[ext]
 theorem hom_ext {f g : X ⟶ Y} (h : f.total = g.total) : f = g :=
   Hom.ext_total h
@@ -213,11 +257,12 @@ theorem comp_total (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).total = f.total ≫ g
 
 namespace Hom
 
-/-- **The cartesian factorisation in `Ell/B`.** Given arrows `g : Y ⟶ Z` and `f : X ⟶ Z` and a
-morphism of bases `h : X.base ⟶ Y.base` with `h ≫ g.base = f.base`, this is the arrow `X ⟶ Y`
-over `h` whose composite with `g` is `f` (`Hom.lift_comp`). It is unique (`Hom.eq_lift`). Its
-morphism of total spaces is `EllipticCurveGeom.baseChangeLift`, induced by the cartesian square
-of `g`. -/
+/-- *The cartesian factorisation in $`\operatorname{Ell}/B`.* Given arrows
+$`g : Y \longrightarrow Z` and $`f : X \longrightarrow Z` and a morphism of bases
+{lean}`h : X.base ⟶ Y.base` with {lean}`h ≫ g.base = f.base`, this is the arrow
+$`X \longrightarrow Y` over {lean}`h` whose composite with {lean}`g` is {lean}`f`
+({forward}`Hom.lift_comp`). It is unique ({forward}`Hom.eq_lift`). Its morphism of total spaces is
+{name}`EllipticCurveGeom.baseChangeLift`, induced by the cartesian square of {lean}`g`. -/
 noncomputable def lift (g : Y ⟶ Z) (f : X ⟶ Z) (h : X.base ⟶ Y.base) (hh : h ≫ g.base = f.base) :
     X ⟶ Y where
   base := h
@@ -237,13 +282,14 @@ theorem lift_base : (lift g f h hh).base = h :=
 theorem lift_total_total : (lift g f h hh).total ≫ g.total = f.total :=
   EllipticCurveGeom.baseChangeLift_fst _ _ _
 
-/-- The cartesian factorisation `Hom.lift g f h hh` composed with `g` is `f`. -/
+/-- The cartesian factorisation {lean}`Hom.lift g f h hh` composed with {lean}`g` is {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem lift_comp : lift g f h hh ≫ g = f :=
   hom_ext (lift_total_total g f h hh)
 
-/-- **Uniqueness of the cartesian factorisation.** An arrow `k : X ⟶ Y` over `h` whose composite
-with `g` is `f` is the cartesian factorisation `Hom.lift g f h hh`. -/
+/-- *Uniqueness of the cartesian factorisation.* An arrow $`k : X \longrightarrow Y` over {lean}`h`
+whose composite with {lean}`g` is {lean}`f` is the cartesian factorisation
+{lean}`Hom.lift g f h hh`. -/
 theorem eq_lift (k : X ⟶ Y) (hk : k ≫ g = f) (hkb : k.base = h) : k = lift g f h hh := by
   subst hk hkb
   ext
@@ -254,22 +300,23 @@ end Hom
 /-! ### The forgetful functor to the base -/
 
 variable (B) in
-/-- The **forgetful functor** `Ell/B ⥤ Sch/B`, sending an elliptic curve `E` over a `B`-scheme `S`
-to `S`, and an arrow of `Ell/B` to its morphism of bases. -/
+/-- The *forgetful functor* $`\operatorname{Ell}/B \longrightarrow \operatorname{Sch}/B`, sending an
+elliptic curve $`E` over a {lean}`B`-scheme $`S` to $`S`, and an arrow of $`\operatorname{Ell}/B` to
+its morphism of bases. -/
 @[expose, simps]
 def forget : EllObj B ⥤ Over B where
   obj X := Over.mk X.structureMap
   map f := Over.homMk f.base f.base_structureMap
 
-/-- An arrow of `Ell/B` lies over every morphism of `B`-schemes with the same underlying morphism
-of schemes as its morphism of bases. -/
+/-- An arrow of $`\operatorname{Ell}/B` lies over every morphism of {lean}`B`-schemes with the same
+underlying morphism of schemes as its morphism of bases. -/
 theorem isHomLift_of_base_eq {f : X ⟶ Y} {g : (forget B).obj X ⟶ (forget B).obj Y}
     (h : f.base = g.left) : (forget B).IsHomLift g f := by
   obtain rfl : (forget B).map f = g := Over.OverMorphism.ext h
   infer_instance
 
-/-- **Every arrow of `Ell/B` is strongly cartesian** over `Sch/B`: the cartesian factorisation
-`Hom.lift` is the unique lift of a morphism of bases. -/
+/-- *Every arrow of $`\operatorname{Ell}/B` is strongly cartesian* over $`\operatorname{Sch}/B`: the
+cartesian factorisation {name}`Hom.lift` is the unique lift of a morphism of bases. -/
 instance isStronglyCartesian {R S : Over B} (g : R ⟶ S) (f : X ⟶ Y) [(forget B).IsHomLift g f] :
     (forget B).IsStronglyCartesian g f := by
   subst_hom_lift (forget B) g f
@@ -282,8 +329,10 @@ instance isStronglyCartesian {R S : Over B} (g : R ⟶ S) (f : X ⟶ Y) [(forget
   exact Hom.eq_lift _ _ _ _ χ hχf
     (congr_arg CommaMorphism.left (IsHomLift.eq_of_isHomLift (forget B) k χ)).symm
 
-/-- Two arrows `X ⟶ Y` of `Ell/B` with the same morphism of bases and the same composite with an
-arrow `g : Y ⟶ Z` are equal, since `g` is strongly cartesian. -/
+/-- Two arrows $`X \longrightarrow Y` of $`\operatorname{Ell}/B` with the same morphism of bases and
+the same composite with an arrow $`g : Y \longrightarrow Z` are equal, since {lean}`g` is strongly
+cartesian.
+-/
 theorem hom_ext_of_comp (g : Y ⟶ Z) {k k' : X ⟶ Y} (hk : k ≫ g = k' ≫ g)
     (hb : k.base = k'.base) : k = k' :=
   have := isHomLift_of_base_eq (f := k) (g := (forget B).map k) rfl
@@ -292,16 +341,18 @@ theorem hom_ext_of_comp (g : Y ⟶ Z) {k k' : X ⟶ Y} (hk : k ≫ g = k' ≫ g)
 
 /-! ### Base change -/
 
-/-- The **base change** of an object `X = (S, E)` of `Ell/B` along a morphism `g : T ⟶ S` of
-`B`-schemes: the elliptic curve `E.baseChange g.left` over `T`. -/
+/-- The *base change* of an object $`X = (S, E)` of $`\operatorname{Ell}/B` along a morphism
+$`g : T \longrightarrow S` of {lean}`B`-schemes: the elliptic curve
+{name}`EllipticCurveGeom.baseChange` of $`E` along {lean}`g.left` over {lean}`T`. -/
 @[expose, simps]
 noncomputable def baseChange (X : EllObj B) {T : Over B} (g : T ⟶ (forget B).obj X) : EllObj B where
   base := T.left
   structureMap := T.hom
   curve := X.curve.baseChange g.left
 
-/-- The arrow of `Ell/B` from the base change of `X` along `g` to `X`, lying over `g`. Its
-morphism of total spaces is the first projection of the fibre product. -/
+/-- The arrow of $`\operatorname{Ell}/B` from the base change of {lean}`X` along {lean}`g` to
+{lean}`X`, lying over {lean}`g`. Its morphism of total spaces is the first projection of the fibre
+product. -/
 noncomputable def baseChangeHom (X : EllObj B) {T : Over B} (g : T ⟶ (forget B).obj X) :
     X.baseChange g ⟶ X where
   base := g.left
@@ -321,21 +372,24 @@ theorem baseChangeHom_total :
     (X.baseChangeHom g).total = (X.curve.baseChangeIso g.left).hom ≫ pullback.fst _ _ :=
   (rfl)
 
-/-- The arrow `baseChangeHom X g` lies over `g`. -/
+/-- The arrow {lean}`baseChangeHom X g` lies over {lean}`g`. -/
 instance isHomLift_baseChangeHom : (forget B).IsHomLift g (X.baseChangeHom g) :=
   isHomLift_of_base_eq (baseChangeHom_base X g)
 
-/-- **`Ell/B` is fibred over `Sch/B`**: every morphism of `B`-schemes `T ⟶ S` lifts to an arrow of
-`Ell/B` with target any given elliptic curve over `S`, namely the base change. Since every arrow
-of `Ell/B` is cartesian, `Ell/B` is a category fibred in groupoids. -/
+/-- *$`\operatorname{Ell}/B` is fibred over $`\operatorname{Sch}/B`*: every morphism of
+{lean}`B`-schemes $`T \longrightarrow S` lifts to an arrow of $`\operatorname{Ell}/B` with target
+any given elliptic curve over $`S`, namely the base change. Since every arrow of
+$`\operatorname{Ell}/B` is cartesian, $`\operatorname{Ell}/B` is a category fibred in groupoids. -/
 instance isFibered_forget : (forget B).IsFibered :=
   .of_exists_isStronglyCartesian fun X _ g ↦
     ⟨X.baseChange g, X.baseChangeHom g, inferInstance⟩
 
-/-- The **base-change functor** of an object `X = (S, E)` of `Ell/B`: it sends a scheme `T` over
-`S`, through `t : T ⟶ S`, to the elliptic curve `E.baseChange t` over the `B`-scheme `T`, and a
-morphism `k : T' ⟶ T` of schemes over `S` to the arrow of `Ell/B` over `k` whose morphism of total
-spaces is the canonical morphism `E.baseChangeMap k` between the base changes. -/
+/-- The *base-change functor* of an object $`X = (S, E)` of $`\operatorname{Ell}/B`: it sends a
+scheme $`T` over $`S`, through $`t : T \longrightarrow S`, to the elliptic curve
+{name}`EllipticCurveGeom.baseChange` of $`E` along $`t` over the {lean}`B`-scheme $`T`, and a
+morphism $`k : T' \longrightarrow T` of schemes over $`S` to the arrow of $`\operatorname{Ell}/B`
+over $`k` whose morphism of total spaces is the canonical morphism
+{name}`EllipticCurveGeom.baseChangeMap` of $`E` at $`k` between the base changes. -/
 @[expose, simps obj_base obj_structureMap obj_curve map_base map_total]
 noncomputable def baseChangeFunctor (X : EllObj B) : Over X.base ⥤ EllObj B where
   obj T := ⟨T.left, T.hom ≫ X.structureMap, X.curve.baseChange T.hom⟩
@@ -349,9 +403,9 @@ noncomputable def baseChangeFunctor (X : EllObj B) : Over X.base ⥤ EllObj B wh
   map_id T := hom_ext (by simp)
   map_comp k l := hom_ext (by simp)
 
-/-- **An arrow of `Ell/B` is an isomorphism if and only if its morphism of bases is.** In
-particular, every arrow of `Ell/B` lying over the identity of its base is an isomorphism, so the
-fibres of `Ell/B` are groupoids. -/
+/-- *An arrow of $`\operatorname{Ell}/B` is an isomorphism if and only if its morphism of bases is.*
+In particular, every arrow of $`\operatorname{Ell}/B` lying over the identity of its base is an
+isomorphism, so the fibres of $`\operatorname{Ell}/B` are groupoids. -/
 theorem isIso_iff_isIso_base (f : X ⟶ Y) : IsIso f ↔ IsIso f.base := by
   constructor
   -- `(Over.forget B).map ((forget B).map f)` is `f.base` by `Over.homMk_left`
@@ -362,23 +416,24 @@ theorem isIso_iff_isIso_base (f : X ⟶ Y) : IsIso f ↔ IsIso f.base := by
     have : IsIso ((forget B).map f) := isIso_of_reflects_iso _ (Over.forget B)
     exact Functor.IsStronglyCartesian.isIso_of_base_isIso (forget B) ((forget B).map f) f
 
-/-- The morphism of bases of an isomorphism of `Ell/B` is an isomorphism. -/
+/-- The morphism of bases of an isomorphism of $`\operatorname{Ell}/B` is an isomorphism. -/
 instance isIso_base {X Y : EllObj B} (f : X ⟶ Y) [IsIso f] : IsIso f.base :=
   (isIso_iff_isIso_base _ f).1 inferInstance
 
-/-- The morphism of bases of the inverse of an isomorphism of `Ell/B` is the inverse of its morphism
-of bases. -/
+/-- The morphism of bases of the inverse of an isomorphism of $`\operatorname{Ell}/B` is the inverse
+of its morphism of bases. -/
 @[simp]
 theorem inv_base {X Y : EllObj B} (f : X ⟶ Y) [IsIso f] : (inv f).base = inv f.base := by
   refine IsIso.eq_inv_of_hom_inv_id ?_
   rw [← comp_base, IsIso.hom_inv_id, id_base]
 
-/-! ### Base change along an arrow of `Ell/B` -/
+/-! ### Base change along an arrow of $`\operatorname{Ell}/B` -/
 
-/-- The arrow of `Ell/B` from the base change `X.baseChangeFunctor.obj T` of `X = (S, E)` along
-`T ⟶ S` to `X`, lying over the structure morphism of `T`: the arrow `baseChangeHom` along `T ⟶ S`,
-whose source is `X.baseChangeFunctor.obj T` by definition. Its morphism of total spaces is the
-first projection of the fibre product. -/
+/-- The arrow of $`\operatorname{Ell}/B` from the base change {lean}`X.baseChangeFunctor.obj T` of
+$`X = (S, E)` along $`T \longrightarrow S` to {lean}`X`, lying over the structure morphism of
+{lean}`T`: the arrow {name}`baseChangeHom` along $`T \longrightarrow S`, whose source is
+{lean}`X.baseChangeFunctor.obj T` by definition. Its morphism of total spaces is the first
+projection of the fibre product. -/
 noncomputable def baseChangeFunctorHom (X : EllObj B) (T : Over X.base) :
     X.baseChangeFunctor.obj T ⟶ X :=
   X.baseChangeHom (T := Over.mk (T.hom ≫ X.structureMap)) (Over.homMk T.hom)
@@ -393,7 +448,7 @@ theorem baseChangeFunctorHom_total {X : EllObj B} (T : Over X.base) :
     (X.baseChangeFunctorHom T).total = (X.curve.baseChangeIso T.hom).hom ≫ pullback.fst _ _ :=
   (rfl)
 
-/-- The arrows `baseChangeFunctorHom` are natural in the scheme over the base of `X`. -/
+/-- The arrows {name}`baseChangeFunctorHom` are natural in the scheme over the base of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem baseChangeFunctor_map_baseChangeFunctorHom {X : EllObj B} {T' T : Over X.base}
     (k : T' ⟶ T) :
@@ -404,8 +459,9 @@ theorem baseChangeFunctor_map_baseChangeFunctorHom {X : EllObj B} {T' T : Over X
   exact (X.curve.baseChangeMap_baseChangeIso_hom_assoc k.left (Over.w k) _).trans
     (congrArg ((X.curve.baseChangeIso T'.hom).hom ≫ ·) (pullback.mapSnd_fst _ _ _ _ _))
 
-/-- The component at `T` of `baseChangeFunctorIso f`: the cartesian factorisation of
-`X.baseChangeFunctorHom T ≫ f` through `Y.baseChangeFunctorHom`, over the identity of `T`. -/
+/-- The component at {lean}`T` of {lean}`baseChangeFunctorIso f`: the cartesian factorisation of
+{lean}`X.baseChangeFunctorHom T ≫ f` through {lean}`Y.baseChangeFunctorHom`, over the identity of
+{lean}`T`. -/
 private noncomputable def baseChangeFunctorIsoApp {X Y : EllObj B} (f : X ⟶ Y) (T : Over X.base) :
     X.baseChangeFunctor.obj T ⟶ Y.baseChangeFunctor.obj ((Over.map f.base).obj T) :=
   Hom.lift (Y.baseChangeFunctorHom ((Over.map f.base).obj T)) (X.baseChangeFunctorHom T ≫ f)
@@ -426,12 +482,13 @@ private theorem baseChangeFunctorIsoApp_naturality {X Y : EllObj B} (f : X ⟶ Y
   hom_ext_of_comp (Y.baseChangeFunctorHom _) (by simp)
     ((Category.comp_id k.left).trans (Category.id_comp _).symm)
 
-/-- **Base change along an arrow of `Ell/B`.** For an arrow `f : X ⟶ Y` of `Ell/B`, the base
-change of `X` along a scheme `T` over `X.base` is identified with the base change of `Y` along
-the composite `T ⟶ X.base ⟶ Y.base`, naturally in `T`. The component at `T` lies over the identity
-of `T` (`baseChangeFunctorIso_hom_app_base`) and is the cartesian factorisation of
-`X.baseChangeFunctorHom T ≫ f` through `Y.baseChangeFunctorHom`
-(`baseChangeFunctorIso_hom_app_comp`). -/
+/-- *Base change along an arrow of $`\operatorname{Ell}/B`.* For an arrow $`f : X \longrightarrow Y`
+of $`\operatorname{Ell}/B`, the base change of {lean}`X` along a scheme $`T` over {lean}`X.base` is
+identified with the base change of {lean}`Y` along the composite $`T \longrightarrow` {lean}`X.base`
+$`\longrightarrow` {lean}`Y.base`, naturally in $`T`. The component at $`T` lies over the identity
+of $`T` ({forward}`baseChangeFunctorIso_hom_app_base`) and is the cartesian factorisation of
+{lean}`fun T ↦ X.baseChangeFunctorHom T ≫ f` through {lean}`Y.baseChangeFunctorHom`
+({forward}`baseChangeFunctorIso_hom_app_comp`). -/
 noncomputable def baseChangeFunctorIso {X Y : EllObj B} (f : X ⟶ Y) :
     X.baseChangeFunctor ≅ Over.map f.base ⋙ Y.baseChangeFunctor :=
   NatIso.ofComponents
@@ -452,13 +509,14 @@ theorem baseChangeFunctorIso_hom_app_comp {X Y : EllObj B} (f : X ⟶ Y) (T : Ov
       X.baseChangeFunctorHom T ≫ f :=
   baseChangeFunctorIsoApp_comp f T
 
-/-! ### Arrows of `Ell/B` as base changes -/
+/-! ### Arrows of $`\operatorname{Ell}/B` as base changes -/
 
-/-- **Every arrow of `Ell/B` exhibits its source as a base change of its target.** For an arrow
-`g : X ⟶ Y` of `Ell/B`, this is the isomorphism of `X` with the base change of `Y` along
-`g.base : X.base ⟶ Y.base`. It lies over the identity of `X.base` (`isoBaseChange_hom_base`), and
-its composite with the projection of the base change to `Y` is `g` (`isoBaseChange_hom_comp`). It
-is the cartesian factorisation of `g` through `Y.baseChangeFunctorHom`. -/
+/-- *Every arrow of $`\operatorname{Ell}/B` exhibits its source as a base change of its target.* For
+an arrow $`g : X \longrightarrow Y` of $`\operatorname{Ell}/B`, this is the isomorphism of {lean}`X`
+with the base change of {lean}`Y` along {lean}`g.base : X.base ⟶ Y.base`. It lies over the identity
+of {lean}`X.base` ({forward}`isoBaseChange_hom_base`), and its composite with the projection of the
+base change to {lean}`Y` is {lean}`g` ({forward}`isoBaseChange_hom_comp`). It is the cartesian
+factorisation of {lean}`g` through {lean}`Y.baseChangeFunctorHom`. -/
 noncomputable def isoBaseChange {X Y : EllObj B} (g : X ⟶ Y) :
     X ≅ Y.baseChangeFunctor.obj (Over.mk g.base) :=
   have : IsIso (Hom.lift (Y.baseChangeFunctorHom (Over.mk g.base)) g (𝟙 X.base)
@@ -495,9 +553,10 @@ theorem isoBaseChange_inv_comp {X Y : EllObj B} (g : X ⟶ Y) :
 
 open MonoidalCategory MonObj
 
-/-- **Points of a base change.** For an object `X = (S, E)` of `Ell/B` and a scheme `T` over `S`,
-composing with the projection `E_T ⟶ E` identifies the group of `T`-points of the base change
-`E_T` of `E` to `T` with the group of points of `E` with values in `T`. -/
+/-- *Points of a base change.* For an object $`X = (S, E)` of $`\operatorname{Ell}/B` and a scheme
+{lean}`T` over $`S`, composing with the projection $`E_T \longrightarrow E` identifies the group of
+{lean}`T`-points of the base change $`E_T` of $`E` to {lean}`T` with the group of points of $`E`
+with values in {lean}`T`. -/
 noncomputable def baseChangePointsEquiv (X : EllObj B) (T : Over X.base) :
     (𝟙_ (Over (X.baseChangeFunctor.obj T).base) ⟶
       Over.mk (X.baseChangeFunctor.obj T).curve.structureMap) ≃*
@@ -512,9 +571,9 @@ theorem baseChangePointsEquiv_apply_left {X : EllObj B} {T : Over X.base}
     (X.baseChangePointsEquiv T P).left = P.left ≫ (X.baseChangeFunctorHom T).total :=
   EllipticCurveGeom.pointsBaseChangeEquiv_left _ _ P
 
-/-- **Points of base changes are natural.** Along a morphism `k : T' ⟶ T` of schemes over the base
-of `X`, the base change to `E_{T'}` of a `T`-point of `E_T` corresponds to the point of `E` with
-values in `T` precomposed with `k`. -/
+/-- *Points of base changes are natural.* Along a morphism $`k : T' \longrightarrow T` of schemes
+over the base of {lean}`X`, the base change to $`E_{T'}` of a {lean}`T`-point of $`E_T` corresponds
+to the point of $`E` with values in {lean}`T` precomposed with {lean}`k`. -/
 theorem baseChangePointsEquiv_pointsPullback {X : EllObj B} {T' T : Over X.base} (k : T' ⟶ T)
     (P : 𝟙_ (Over (X.baseChangeFunctor.obj T).base) ⟶
       Over.mk (X.baseChangeFunctor.obj T).curve.structureMap) :
@@ -529,16 +588,18 @@ theorem baseChangePointsEquiv_pointsPullback {X : EllObj B} {T' T : Over X.base}
   -- base `(X.baseChangeFunctor.obj T').base`, which is `T'.left` by definition
   rfl
 
-/-! ### Elliptic curves over a product with `B` -/
+/-! ### Elliptic curves over a product with $`B` -/
 
 section ProdCurve
 
 variable (B) {M : Scheme.{u}} (C : EllipticCurveGeom M)
 
-/-- **An elliptic curve over a product with `B`.** For an elliptic curve `C` over a scheme `M`, the
-object of `Ell/B` given by `C` pulled back to `B × M` along the second projection, over `B` through
-the first projection. Universal families, such as the universal elliptic curve with a basis of its
-`3`-torsion over `M = Spec ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`, are objects of this form. -/
+/-- *An elliptic curve over a product with {lean}`B`.* For an elliptic curve {lean}`C` over a scheme
+{lean}`M`, the object of $`\operatorname{Ell}/B` given by {lean}`C` pulled back to $`B \times M`
+along the second projection, over {lean}`B` through the first projection. Universal families, such
+as the universal elliptic curve with a basis of its $`3`-torsion over
+$`M = \operatorname{Spec} \mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`, are objects of this form.
+-/
 -- An `abbrev`, so that its base, structure morphism and curve are reducibly the product, the first
 -- projection and the base change, and morphisms into the product compose with them.
 noncomputable abbrev prodCurve : EllObj B where
@@ -546,36 +607,38 @@ noncomputable abbrev prodCurve : EllObj B where
   structureMap := prod.fst
   curve := C.baseChange prod.snd
 
-/-- The projection from the total space of `prodCurve B C` to that of `C`. -/
+/-- The projection from the total space of {lean}`prodCurve B C` to that of {lean}`C`. -/
 noncomputable def prodCurveProj : (prodCurve B C).curve.carrier ⟶ C.carrier :=
   (C.baseChangeIso prod.snd).hom ≫ pullback.fst _ _
 
-/-- The curve of `prodCurve B C` is the base change of `C` along the second projection. -/
+/-- The curve of {lean}`prodCurve B C` is the base change of {lean}`C` along the second projection.
+-/
 theorem isPullback_prodCurveProj :
     IsPullback (prodCurveProj B C) (prodCurve B C).curve.structureMap C.structureMap prod.snd :=
   C.isPullback_baseChange prod.snd
 
-/-- The projection `prodCurveProj B C` carries the zero section to the zero section. -/
+/-- The projection {lean}`prodCurveProj B C` carries the zero section to the zero section. -/
 @[reassoc]
 theorem zero_prodCurveProj :
     (prodCurve B C).curve.zero ≫ prodCurveProj B C = prod.snd ≫ C.zero := by
   simp [prodCurveProj]
 
-/-- The structure morphism of `prodCurve B C` is affine when `M` is affine. -/
+/-- The structure morphism of {lean}`prodCurve B C` is affine when {lean}`M` is affine. -/
 instance isAffineHom_prodCurve_structureMap [IsAffine M] :
     IsAffineHom (prodCurve B C).structureMap :=
   MorphismProperty.of_isPullback (IsPullback.of_hasBinaryProduct' _ _).flip inferInstance
 
-/-- The base of `prodCurve B C` is affine when `B` and `M` are. -/
+/-- The base of {lean}`prodCurve B C` is affine when {lean}`B` and {lean}`M` are. -/
 instance isAffine_prodCurve_base [IsAffine B] [IsAffine M] : IsAffine (prodCurve B C).base :=
   isAffine_of_isAffineHom (prodCurve B C).structureMap
 
 variable {B C}
 
-/-- **Arrows into `prodCurve B C`.** Arrows `X ⟶ prodCurve B C` of `Ell/B` correspond to the pairs
-of a morphism `f : S ⟶ M` and a morphism `g` from `E` to `C` carrying the zero section to the zero
-section and exhibiting `E` as the base change of `C` along `f`, for `X = (E/S)`, by composing with
-the second projection and with `prodCurveProj B C`. -/
+/-- *Arrows into {lean}`prodCurve B C`.* Arrows {lean}`X ⟶ prodCurve B C` of $`\operatorname{Ell}/B`
+correspond to the pairs of a morphism $`f : S \longrightarrow M` and a morphism $`g` from $`E` to
+{lean}`C` carrying the zero section to the zero section and exhibiting $`E` as the base change of
+{lean}`C` along $`f`, for $`X = (E/S)`, by composing with the second projection and with
+{lean}`prodCurveProj B C`. -/
 noncomputable def homProdCurveEquiv (X : EllObj B) :
     (X ⟶ prodCurve B C) ≃ {fg : (X.base ⟶ M) × (X.curve.carrier ⟶ C.carrier) //
       IsPullback fg.2 X.curve.structureMap C.structureMap fg.1 ∧
@@ -601,42 +664,44 @@ noncomputable def homProdCurveEquiv (X : EllObj B) :
     exact prod.hom_ext ((prod.lift_fst _ _).trans k.base_structureMap.symm) (prod.lift_snd _ _)
   right_inv fg := Subtype.ext <| Prod.ext (prod.lift_snd _ _) (IsPullback.lift_fst _ _ _ _)
 
-/-- The morphism of bases attached to an arrow `k : X ⟶ prodCurve B C` is `k.base` followed by the
-second projection. -/
+/-- The morphism of bases attached to an arrow {lean}`k : X ⟶ prodCurve B C` is {lean}`k.base`
+followed by the second projection. -/
 @[simp]
 theorem homProdCurveEquiv_apply_fst {X : EllObj B} (k : X ⟶ prodCurve B C) :
     (homProdCurveEquiv X k).val.1 = k.base ≫ prod.snd :=
   (rfl)
 
-/-- The morphism of curves attached to an arrow `k : X ⟶ prodCurve B C` is `k.total` followed by
-the projection to `C`. -/
+/-- The morphism of curves attached to an arrow {lean}`k : X ⟶ prodCurve B C` is {lean}`k.total`
+followed by the projection to {lean}`C`. -/
 @[simp]
 theorem homProdCurveEquiv_apply_snd {X : EllObj B} (k : X ⟶ prodCurve B C) :
     (homProdCurveEquiv X k).val.2 = k.total ≫ prodCurveProj B C :=
   (rfl)
 
 variable (B) in
-/-- The point of `prodCurve B C` given by the base change of a point `R` of `C`. -/
+/-- The point of {lean}`prodCurve B C` given by the base change of a point {lean}`R` of {lean}`C`.
+-/
 noncomputable def prodCurvePoint (R : 𝟙_ (Over M) ⟶ Over.mk C.structureMap) :
     𝟙_ (Over (prodCurve B C).base) ⟶ Over.mk (prodCurve B C).curve.structureMap :=
   EllipticCurveGeom.pointsPullback (isPullback_prodCurveProj B C) (zero_prodCurveProj B C) R
 
-/-- `prodCurvePoint B R` is the base change of `R` along the second projection. -/
+/-- {lean}`prodCurvePoint B R` is the base change of {lean}`R` along the second projection. -/
 theorem prodCurvePoint_def (R : 𝟙_ (Over M) ⟶ Over.mk C.structureMap) :
     prodCurvePoint B R =
       EllipticCurveGeom.pointsPullback (isPullback_prodCurveProj B C) (zero_prodCurveProj B C) R :=
   (rfl)
 
-/-- The projection `prodCurveProj B C` carries the point `prodCurvePoint B R` to `R`. -/
+/-- The projection {lean}`prodCurveProj B C` carries the point {lean}`prodCurvePoint B R` to
+{lean}`R`. -/
 @[reassoc (attr := simp)]
 theorem prodCurvePoint_left_prodCurveProj (R : 𝟙_ (Over M) ⟶ Over.mk C.structureMap) :
     (prodCurvePoint B R).left ≫ prodCurveProj B C = prod.snd ≫ R.left :=
   EllipticCurveGeom.pointsPullback_left_comp _ _ _
 
-/-- **Points pulled back along an arrow into `prodCurve B C`.** For an arrow
-`k : X ⟶ prodCurve B C`, with corresponding pair `(f, g)` (`homProdCurveEquiv`), a point `P` of
-`X` is the pullback along `k` of the point `prodCurvePoint B R` exactly when `g` carries `P` to the
-pullback of `R` along `f`. -/
+/-- *Points pulled back along an arrow into {lean}`prodCurve B C`.* For an arrow
+{lean}`k : X ⟶ prodCurve B C`, with corresponding pair $`(f, g)` ({name}`homProdCurveEquiv`), a
+point {lean}`P` of {lean}`X` is the pullback along {lean}`k` of the point {lean}`prodCurvePoint B R`
+exactly when $`g` carries {lean}`P` to the pullback of {lean}`R` along $`f`. -/
 theorem pointsPullback_prodCurvePoint_eq_iff {X : EllObj B} (k : X ⟶ prodCurve B C)
     (R : 𝟙_ (Over M) ⟶ Over.mk C.structureMap)
     (P : 𝟙_ (Over X.base) ⟶ Over.mk X.curve.structureMap) :

@@ -8,22 +8,25 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import TauCeti.RingTheory.Smooth.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth morphisms are geometrically reduced
 
 A smooth scheme over a reduced base is reduced. On affine charts, the coordinate algebras
-are reduced by `TauCeti.isReduced_of_smooth`. After base change to a field, this also shows
+are reduced by {name}`TauCeti.isReduced_of_smooth`. After base change to a field, this also shows
 that a smooth morphism has geometrically reduced fibres.
 
-The main results are `AlgebraicGeometry.Scheme.Hom.isReduced_of_smooth` and the instance
-`TauCeti.AlgebraicGeometry.Smooth.geometricallyReduced`. Smooth,
+The main results are {forward}`AlgebraicGeometry.Scheme.Hom.isReduced_of_smooth` and the instance
+{forward}`TauCeti.AlgebraicGeometry.Smooth.geometricallyReduced`. Smooth,
 geometrically connected morphisms are also shown to be geometrically integral in
-`TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral`.
+{module -checked}`TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral`.
 
 No formalization is vendored. The commutative-algebra input is
-`TauCeti.isReduced_of_smooth`; the passage from affine opens to the whole scheme uses
-Mathlib's `AlgebraicGeometry.IsReduced.of_openCover`.
+{name}`TauCeti.isReduced_of_smooth`; the passage from affine opens to the whole scheme uses
+Mathlib's {name}`AlgebraicGeometry.IsReduced.of_openCover`.
 -/
 
 public section

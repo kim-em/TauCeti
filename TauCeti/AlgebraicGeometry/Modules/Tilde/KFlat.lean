@@ -12,21 +12,24 @@ public import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.Monoidal
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Free K-flat resolutions on an affine scheme
 
-The functorial cellular resolution `CochainComplex.kFlatResolutionFunctor`, applied to
-`forget ⋙ ModuleCat.free` and the counit of `ModuleCat.adj`, resolves every unbounded complex
-of modules by a K-flat complex whose degreewise associated sheaf is also K-flat.
-Its augmentation remains a quasi-isomorphism after applying `tilde.functor`.
-Thus the same functorial resolution can compute derived tensor products both over a ring
-and over the structure sheaf of its spectrum.
+The functorial cellular resolution {name}`CochainComplex.kFlatResolutionFunctor`, applied to the
+composite of {name (full := CategoryTheory.forget)}`forget` with {name}`ModuleCat.free` and the
+counit of {name}`ModuleCat.adj`, resolves every unbounded complex of modules by a K-flat complex
+whose degreewise associated sheaf is also K-flat. Its augmentation remains a quasi-isomorphism after
+applying {name (full := AlgebraicGeometry.tilde.functor)}`tilde.functor`. Thus the same functorial
+resolution can compute derived tensor products both over a ring and over the structure sheaf of its
+spectrum.
 
-The free cells become free module sheaves by `AlgebraicGeometry.tildeFinsupp`. K-flatness of
-the mapped resolution follows from `CategoryTheory.Functor.isKFlat_map_kFlatResolution`, which uses
-zero-differential complexes, mapping cones and the sequential colimit of the cellular stages.
-All constructions and naturality laws are those of the native resolution functor and its
-natural augmentation `CochainComplex.kFlatResolutionNatTrans`.
+The free cells become free module sheaves by {name}`AlgebraicGeometry.tildeFinsupp`. K-flatness of
+the mapped resolution follows from {name}`CategoryTheory.Functor.isKFlat_map_kFlatResolution`, which
+uses zero-differential complexes, mapping cones and the sequential colimit of the cellular stages.
+All constructions and naturality laws are those of the native resolution functor and its natural
+augmentation {name}`CochainComplex.kFlatResolutionNatTrans`.
 
 ## References
 

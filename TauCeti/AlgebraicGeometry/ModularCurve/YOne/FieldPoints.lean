@@ -7,52 +7,60 @@ module
 
 public import TauCeti.AlgebraicGeometry.ModularCurve.YOne.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TateNormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The points of `Y₁(N)` with values in a field
+# The points of $`Y_1(N)` with values in a field
 
-Let `F` be a field and `N ≥ 1`. The modular curve `Y₁(N)` is cut out of the base
-`Spec ℤ[A, B][Δ⁻¹]` of the universal Tate normal form `Y² + AXY + BY = X³ + BX²` by the conditions
-that `N • (0, 0)` is the zero section and that no `k • (0, 0)`, `0 < k < N`, meets it
-(`TauCeti.AlgebraicGeometry.UniversalTate.yOne`). This file reads these scheme-theoretic conditions
-at the `F`-points: a morphism `Spec F ⟶ Y₁(N)` is the same as a pair `(a, b)` of elements of `F` for
-which the Tate normal form `Y² + aXY + bY = X³ + bX²` is an elliptic curve on which `(0, 0)` has
-exact order `N` (`TauCeti.AlgebraicGeometry.UniversalTate.yOnePointsEquiv`). The pair is the image
-of `(A, B)` under the ring homomorphism `ℤ[A, B][Δ⁻¹] →+* F` of the composite
-`Spec F ⟶ Y₁(N) ⟶ Spec ℤ[A, B][Δ⁻¹]`.
+Let $`F` be a field and $`N \ge 1`. The modular curve $`Y_1(N)` is cut out of the base
+$`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` of the universal Tate normal form
+$`Y^2 + AXY + BY = X^3 + BX^2` by the conditions that $`N \cdot (0, 0)` is the zero section and that
+no $`k \cdot (0, 0)`, $`0 < k < N`, meets it ({name}`TauCeti.AlgebraicGeometry.UniversalTate.yOne`).
+This file reads these scheme-theoretic conditions at the $`F`-points: a morphism
+$`\operatorname{Spec} F \longrightarrow Y_1(N)` is the same as a pair $`(a, b)` of elements of $`F`
+for which the Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2` is an elliptic curve on which
+$`(0, 0)` has exact order $`N` ({forward}`TauCeti.AlgebraicGeometry.UniversalTate.yOnePointsEquiv`).
+The pair is the image of $`(A, B)` under the ring homomorphism from $`\mathbb{Z}[A, B][\Delta^{-1}]`
+to $`F` of the composite
+$`\operatorname{Spec} F \longrightarrow Y_1(N) \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`.
 
-Base changing the universal Tate normal form along `Spec F ⟶ Spec ℤ[A, B][Δ⁻¹]` gives the elliptic
-curve over `Spec F` of the Tate normal form with coefficients `(a, b)`, with the point `(0, 0)`.
-Over a field, the scheme-theoretic multiple `n • (0, 0)` is the zero section exactly when it
-meets it at the one point of `Spec F`, and exactly when `n • (0, 0) = 0` in the group of points of
-the Weierstrass curve (`WeierstrassCurve.toEllipticCurveGeomPointsMulEquiv`).
+Base changing the universal Tate normal form along
+$`\operatorname{Spec} F \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` gives the
+elliptic curve over $`\operatorname{Spec} F` of the Tate normal form with coefficients $`(a, b)`,
+with the point $`(0, 0)`. Over a field, the scheme-theoretic multiple $`n \cdot (0, 0)` is the zero
+section exactly when it meets it at the one point of $`\operatorname{Spec} F`, and exactly when
+$`n \cdot (0, 0) = 0` in the group of points of the Weierstrass curve
+({name}`WeierstrassCurve.toEllipticCurveGeomPointsMulEquiv`).
 
 Together with the classification of pointed curves by their Tate normal forms
-(`TauCeti.PointedWeierstrassCurve.exactOrderQuotientEquivTateNormalForm`), this identifies, for
-`N ≥ 4`, the `F`-points of `Y₁(N)` with the isomorphism classes of elliptic curves over `F` with a
-point of exact order `N`.
+({name}`TauCeti.PointedWeierstrassCurve.exactOrderQuotientEquivTateNormalForm`), this identifies,
+for $`N \ge 4`, the $`F`-points of $`Y_1(N)` with the isomorphism classes of elliptic curves over
+$`F` with a point of exact order $`N`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.UniversalTate.yOnePointsEquiv F N`: for `N ≥ 1`, the bijection from
-  the morphisms `Spec F ⟶ Y₁(N)` to the pairs `(a, b)` whose Tate normal form is elliptic with
-  `(0, 0)` of exact order `N`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.yOnePointsEquiv` applied to $`F` and $`N`: for
+  $`N \ge 1`, the bijection from the morphisms $`\operatorname{Spec} F \longrightarrow Y_1(N)` to
+  the pairs $`(a, b)` whose Tate normal form is elliptic with $`(0, 0)` of exact order $`N`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_yOneι_eq_SpecMap_iff`: a morphism
-  `Spec F ⟶ Spec ℤ[A, B][Δ⁻¹]` factors through `Y₁(N)` exactly when the images of `A` and `B` are
-  the coefficients of an elliptic Tate normal form on which `(0, 0)` has exact order `N`.
-* `TauCeti.AlgebraicGeometry.UniversalTate.coe_yOnePointsEquiv_apply`,
-  `TauCeti.AlgebraicGeometry.UniversalTate.yOnePointsEquiv_symm_comp_yOneι`: the bijection reads off
-  the images of `A` and `B`, and the inverse of `(a, b)` lies over the classifying homomorphism
-  `A ↦ a`, `B ↦ b`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.exists_comp_yOneι_eq_SpecMap_iff`: a morphism
+  $`\operatorname{Spec} F \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` factors
+  through $`Y_1(N)` exactly when the images of $`A` and $`B` are the coefficients of an elliptic
+  Tate normal form on which $`(0, 0)` has exact order $`N`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.coe_yOnePointsEquiv_apply`,
+  {forward}`TauCeti.AlgebraicGeometry.UniversalTate.yOnePointsEquiv_symm_comp_yOneι`: the bijection
+  reads off the images of $`A` and $`B`, and the inverse of $`(a, b)` lies over the classifying
+  homomorphism $`A \mapsto a`, $`B \mapsto b`.
 
 ## References
 
-* D. S. Kubert, *Universal bounds on the torsion of elliptic curves*, Proc. London Math. Soc. (3)
+* D. S. Kubert, _Universal bounds on the torsion of elliptic curves_, Proc. London Math. Soc. (3)
   33 (1976), 193–237.
-* D. Loeffler, *Modular curves*, lecture notes, §3.3.
+* D. Loeffler, _Modular curves_, lecture notes, §3.3.
 -/
 
 public section
@@ -96,10 +104,11 @@ private theorem exists_comp_yOneι_eq_SpecMap_iff_addOrderOf
     (curveULift.map φ).toEllipticCurveGeomPointsMulEquiv.symm.orderOf_eq _
   exact hord ▸ Iff.rfl
 
-/-- **The `F`-points of `Y₁(N)`.** For a field `F` and `N ≥ 1`, the morphism
-`Spec φ : Spec F ⟶ Spec ℤ[A, B][Δ⁻¹]` of a ring homomorphism `φ` factors through `Y₁(N)` exactly
-when the images `a = φ(A)` and `b = φ(B)` are the coefficients of a Tate normal form
-`Y² + aXY + bY = X³ + bX²` which is elliptic and on which `(0, 0)` has exact order `N`. -/
+/-- *The {lean}`F`-points of $`Y_1(N)`.* For a field {lean}`F` and $`N \ge 1`, the morphism
+$`\operatorname{Spec} \varphi : \operatorname{Spec} F \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`
+of a ring homomorphism {lean}`φ` factors through $`Y_1(N)` exactly when the images $`a = \varphi(A)`
+and $`b = \varphi(B)` are the coefficients of a Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2`
+which is elliptic and on which $`(0, 0)` has exact order {lean}`N`. -/
 theorem exists_comp_yOneι_eq_SpecMap_iff (φ : ULift.{u} UniversalTate.Ring →+* F) (N : ℕ)
     [NeZero N] :
     (∃ f : Spec (.of F) ⟶ yOne.{u} N, f ≫ yOneι N = Spec.map (CommRingCat.ofHom φ)) ↔
@@ -155,11 +164,13 @@ private theorem yOnePointsFun_choose_preimage
   simp [yOnePointsFun, (exists_yOnePointsFun_preimage p).choose_spec]
 
 variable (F N) in
-/-- **The `F`-points of `Y₁(N)` are the Tate normal forms of level `N`.** For a field `F` and
-`N ≥ 1`, a morphism `Spec F ⟶ Y₁(N)` is the same as a pair `(a, b)` for which the Tate normal form
-`Y² + aXY + bY = X³ + bX²` is elliptic and `(0, 0)` has exact order `N`. The pair is the image of
-`(A, B)` under the ring homomorphism of `Spec F ⟶ Y₁(N) ⟶ Spec ℤ[A, B][Δ⁻¹]`
-(`coe_yOnePointsEquiv_apply`). -/
+/-- *The {lean}`F`-points of $`Y_1(N)` are the Tate normal forms of level {lean}`N`.* For a field
+{lean}`F` and $`N \ge 1`, a morphism $`\operatorname{Spec} F \longrightarrow Y_1(N)` is the same as
+a pair $`(a, b)` for which the Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2` is elliptic and
+$`(0, 0)` has exact order {lean}`N`. The pair is the image of $`(A, B)` under the ring homomorphism
+of
+$`\operatorname{Spec} F \longrightarrow Y_1(N) \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`
+({forward}`coe_yOnePointsEquiv_apply`). -/
 noncomputable def yOnePointsEquiv :
     (Spec (.of F) ⟶ yOne.{u} N) ≃ PointedWeierstrassCurve.tateNormalFormExactOrder F N :=
   { toFun := yOnePointsFun
@@ -167,16 +178,19 @@ noncomputable def yOnePointsEquiv :
     left_inv := fun _ ↦ yOnePointsFun_injective (yOnePointsFun_choose_preimage _)
     right_inv := yOnePointsFun_choose_preimage }
 
-/-- The pair `(a, b)` of an `F`-point `f` of `Y₁(N)` is the image of `(A, B)` under the ring
-homomorphism `ℤ[A, B][Δ⁻¹] →+* F` of `f ≫ yOneι N : Spec F ⟶ Spec ℤ[A, B][Δ⁻¹]`. -/
+/-- The pair $`(a, b)` of an {lean}`F`-point {lean}`f` of $`Y_1(N)` is the image of $`(A, B)` under
+the ring homomorphism from $`\mathbb{Z}[A, B][\Delta^{-1}]` to $`F` of
+$`f \gg \operatorname{yOne\iota}(N) : \operatorname{Spec} F \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`.
+-/
 @[simp]
 theorem coe_yOnePointsEquiv_apply (f : Spec (.of F) ⟶ yOne.{u} N) :
     (yOnePointsEquiv F N f : F × F) = ((Spec.preimage (f ≫ yOneι N)).hom curveULift.a₁,
       (Spec.preimage (f ≫ yOneι N)).hom curveULift.a₃) :=
   (rfl)
 
-/-- The `F`-point of `Y₁(N)` with coefficients `(a, b)` lies over the point of
-`Spec ℤ[A, B][Δ⁻¹]` of the classifying homomorphism `A ↦ a`, `B ↦ b`. -/
+/-- The {lean}`F`-point of $`Y_1(N)` with coefficients $`(a, b)` lies over the point of
+$`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` of the classifying homomorphism $`A \mapsto a`,
+$`B \mapsto b`. -/
 theorem yOnePointsEquiv_symm_comp_yOneι
     (p : PointedWeierstrassCurve.tateNormalFormExactOrder F N) :
     (yOnePointsEquiv F N).symm p ≫ yOneι N = Spec.map (CommRingCat.ofHom (liftULift

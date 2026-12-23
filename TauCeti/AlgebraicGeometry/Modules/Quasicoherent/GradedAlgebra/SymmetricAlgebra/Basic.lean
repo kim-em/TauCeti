@@ -8,54 +8,71 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.SymmetricPower.Mul
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.Basic
 public import TauCeti.AlgebraicGeometry.Modules.SymmetricPower.Quasicoherent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded symmetric algebra of a quasicoherent sheaf
 
-For a quasicoherent sheaf `F` on a scheme `X`, the symmetric powers `Symⁿ F` are quasicoherent,
-and the multiplications `Symⁱ F ⊗ Symʲ F ⟶ Symⁱ⁺ʲ F` together with the unit `𝒪_X ≅ Sym⁰ F` make
-`Sym F = ⨁ₙ Symⁿ F` a commutative nonnegatively graded quasicoherent `𝒪_X`-algebra. This file
-packages that construction as a functor
+For a quasicoherent sheaf $`F` on a scheme $`X`, the symmetric powers $`\operatorname{Sym}^n F` are
+quasicoherent, and the multiplications
+$`\operatorname{Sym}^i F \otimes \operatorname{Sym}^j F \longrightarrow \operatorname{Sym}^{i+j} F`
+together with the unit $`\mathcal{O}_X \cong \operatorname{Sym}^0 F` make
+$`\operatorname{Sym} F = \bigoplus_n \operatorname{Sym}^n F` a commutative nonnegatively graded
+quasicoherent $`\mathcal{O}_X`-algebra. This file packages that construction as a functor
 
-`gradedSymmetricAlgebra X : QuasicoherentSheaf X ⥤ GradedQuasicoherentAlgebra X`,
+{forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra` $`X`, a functor from
+{name}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf` $`X` to
+{name}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra` $`X`,
 
-whose value on a morphism `φ : F ⟶ G` is the family of symmetric powers `Symⁿ φ`. Its degree-`n`
-component is naturally the symmetric power functor `QuasicoherentSheaf.symmetricPower X n`
-(`gradedSymmetricAlgebraDegreeIso`), and its degree-one component recovers `F`
-(`gradedSymmetricAlgebraDegreeOneIso`), so the functor is faithful. Its unit and multiplications
-are epimorphisms, so `Sym F` is generated in degree one and a graded algebra morphism out of it is
+whose value on a morphism $`\varphi : F \longrightarrow G` is the family of symmetric powers
+$`\operatorname{Sym}^n \varphi`. Its degree-$`n` component is naturally the symmetric power functor
+{forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentSheaf)}`QuasicoherentSheaf.symmetricPower X n`
+({forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraDegreeIso)}`gradedSymmetricAlgebraDegreeIso`),
+and its degree-one component recovers $`F`
+({forward (full := TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraDegreeOneIso)}`gradedSymmetricAlgebraDegreeOneIso`),
+so the functor is faithful. Its unit and multiplications are epimorphisms, so
+$`\operatorname{Sym} F` is generated in degree one and a graded algebra morphism out of it is
 determined in degree one; hence the functor is also full. The graded algebras isomorphic to some
-`Sym F` are the coordinate algebras of linear schemes `Spec_X Sym F` over `X` (Stacks Project,
-tag 01M1).
+$`\operatorname{Sym} F` are the coordinate algebras of linear schemes
+$`\operatorname{Spec}_X \operatorname{Sym} F` over $`X` (Stacks Project, tag 01M1).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra`: the graded symmetric algebra functor;
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_obj_obj_X`,
-  `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_map_hom_hom_hom`,
-  `TauCeti.AlgebraicGeometry.mul_gradedSymmetricAlgebra` and
-  `TauCeti.AlgebraicGeometry.one_gradedSymmetricAlgebra`: its homogeneous components, its action
-  on morphisms, its homogeneous multiplication and its unit;
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraDegreeIso`: the natural isomorphism between
-  the degree-`n` component of `Sym F` and the quasicoherent symmetric power `Symⁿ F`;
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraDegreeOneIso`: the natural isomorphism between
-  the degree-one component of `Sym F` and `F`, and its component
-  `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraXOneIso` as an isomorphism of module sheaves;
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraXOneIso_inv_naturality`: naturality of the
-  identification of `F` with the degree-one component of `Sym F`;
-* `TauCeti.AlgebraicGeometry.isIso_one_gradedSymmetricAlgebra` and
-  `TauCeti.AlgebraicGeometry.epi_mul_gradedSymmetricAlgebra`: the unit and the multiplications of
-  `Sym F` are respectively an isomorphism and epimorphisms;
-* `TauCeti.AlgebraicGeometry.isZero_gradedSymmetricAlgebra_obj_X`: the symmetric powers of
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra`: the graded symmetric algebra functor;
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_obj_obj_X`,
+  {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_map_hom_hom_hom`,
+  {forward}`TauCeti.AlgebraicGeometry.mul_gradedSymmetricAlgebra` and
+  {forward}`TauCeti.AlgebraicGeometry.one_gradedSymmetricAlgebra`: its homogeneous components, its
+  action on morphisms, its homogeneous multiplication and its unit;
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraDegreeIso`: the natural isomorphism
+  between the degree-$`n` component of $`\operatorname{Sym} F` and the quasicoherent symmetric power
+  $`\operatorname{Sym}^n F`;
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraDegreeOneIso`: the natural isomorphism
+  between the degree-one component of $`\operatorname{Sym} F` and $`F`, and its component
+  {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraXOneIso` as an isomorphism of module
+  sheaves;
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebraXOneIso_inv_naturality`: naturality of
+  the identification of $`F` with the degree-one component of $`\operatorname{Sym} F`;
+* {forward}`TauCeti.AlgebraicGeometry.isIso_one_gradedSymmetricAlgebra` and
+  {forward}`TauCeti.AlgebraicGeometry.epi_mul_gradedSymmetricAlgebra`: the unit and the
+  multiplications of $`\operatorname{Sym} F` are respectively an isomorphism and epimorphisms;
+* {forward}`TauCeti.AlgebraicGeometry.isZero_gradedSymmetricAlgebra_obj_X`: the symmetric powers of
   positive degree of a zero sheaf vanish;
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_hom_ext`: a graded algebra morphism out of
-  `Sym F` is determined by its degree-one component;
-* `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_map_degreeOne`: a graded algebra morphism
-  `Sym F ⟶ Sym G` is the graded symmetric algebra of its degree-one component, and
-  `TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_preimage` computes its preimage accordingly;
-* `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.epi_gradedSymmetricAlgebra_map_one`:
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_hom_ext`: a graded algebra morphism out
+  of $`\operatorname{Sym} F` is determined by its degree-one component;
+* {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_map_degreeOne`: a graded algebra
+  morphism $`\operatorname{Sym} F \longrightarrow \operatorname{Sym} G` is the graded symmetric
+  algebra of its degree-one component, and
+  {forward}`TauCeti.AlgebraicGeometry.gradedSymmetricAlgebra_preimage` computes its preimage
+  accordingly;
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.epi_gradedSymmetricAlgebra_map_one`:
   the symmetric algebra map of an epimorphism is an epimorphism in degree one.;
-* the instances `(gradedSymmetricAlgebra X).Faithful` and `(gradedSymmetricAlgebra X).Full`.
+* the instances
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentSheaf)}`(gradedSymmetricAlgebra X).Faithful`
+  and
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.QuasicoherentSheaf)}`(gradedSymmetricAlgebra X).Full`.
 -/
 
 public section
@@ -75,7 +92,7 @@ noncomputable section
 variable (X : Scheme.{u})
 
 /-- The graded symmetric algebra of a single quasicoherent sheaf, assembled from its homogeneous
-components by `GradedQuasicoherentAlgebra.ofHomogeneous`. -/
+components by {name}`GradedQuasicoherentAlgebra.ofHomogeneous`. -/
 private def gradedSymmetricAlgebraObj (F : QuasicoherentSheaf X) : GradedQuasicoherentAlgebra X :=
   ofHomogeneous (fun n ↦ (SheafOfModules.symmetricPower X.sheaf n).obj F.obj)
     ((SheafOfModules.symmetricPowerZeroIso X.sheaf).inv.app F.obj)
@@ -84,14 +101,15 @@ private def gradedSymmetricAlgebraObj (F : QuasicoherentSheaf X) : GradedQuasico
     (SheafOfModules.symmetricPowerMul_assoc F.obj) (SheafOfModules.symmetricPowerMul_comm F.obj)
 
 variable {X} in
-/-- The homogeneous components of `gradedSymmetricAlgebraObj X F` are the symmetric powers. -/
+/-- The homogeneous components of {lean}`gradedSymmetricAlgebraObj X F` are the symmetric powers. -/
 private theorem gradedSymmetricAlgebraObj_X (F : QuasicoherentSheaf X) :
     (gradedSymmetricAlgebraObj X F).obj.X =
       fun n ↦ (SheafOfModules.symmetricPower X.sheaf n).obj F.obj :=
   ofHomogeneous_obj_X _ _ _ _ _ _ _
 
 variable {X} in
-/-- The unit of `gradedSymmetricAlgebraObj X F` is the identification `𝒪_X ≅ Sym⁰ F`. -/
+/-- The unit of {lean}`gradedSymmetricAlgebraObj X F` is the identification
+$`\mathcal{O}_X \cong \operatorname{Sym}^0 F`. -/
 private theorem one_gradedSymmetricAlgebraObj (F : QuasicoherentSheaf X) :
     (gradedSymmetricAlgebraObj X F).obj.toMon.one =
       (SheafOfModules.symmetricPowerZeroIso X.sheaf).inv.app F.obj ≫
@@ -99,7 +117,7 @@ private theorem one_gradedSymmetricAlgebraObj (F : QuasicoherentSheaf X) :
   one_ofHomogeneous _ _ _ _ _ _ _
 
 variable {X} in
-/-- The multiplication of `gradedSymmetricAlgebraObj X F` is the multiplication of symmetric
+/-- The multiplication of {lean}`gradedSymmetricAlgebraObj X F` is the multiplication of symmetric
 powers. -/
 private theorem mul_gradedSymmetricAlgebraObj (F : QuasicoherentSheaf X) (i j : ℕ) :
     (gradedSymmetricAlgebraObj X F).obj.toMon.mul i j =
@@ -109,11 +127,14 @@ private theorem mul_gradedSymmetricAlgebraObj (F : QuasicoherentSheaf X) (i j : 
         eqToHom (congrFun (gradedSymmetricAlgebraObj_X F) (i + j)).symm :=
   mul_ofHomogeneous _ _ _ _ _ _ _ i j
 
-/-- The graded symmetric algebra `Sym F = ⨁ₙ Symⁿ F` of a quasicoherent sheaf `F`, as a graded
-quasicoherent algebra, functorially in `F`: its homogeneous components are the symmetric powers
-`Symⁿ F`, its unit is `𝒪_X ≅ Sym⁰ F`, its homogeneous multiplication is the multiplication of
-symmetric powers `Symⁱ F ⊗ Symʲ F ⟶ Symⁱ⁺ʲ F`, and a morphism `φ : F ⟶ G` acts by `Symⁿ φ` in
-degree `n`. -/
+/-- The graded symmetric algebra $`\operatorname{Sym} F = \bigoplus_n \operatorname{Sym}^n F` of a
+quasicoherent sheaf $`F`, as a graded quasicoherent algebra, functorially in $`F`: its homogeneous
+components are the symmetric powers $`\operatorname{Sym}^n F`, its unit is
+$`\mathcal{O}_X \cong \operatorname{Sym}^0 F`, its homogeneous multiplication is the multiplication
+of symmetric powers
+$`\operatorname{Sym}^i F \otimes \operatorname{Sym}^j F \longrightarrow \operatorname{Sym}^{i+j} F`,
+and a morphism $`\varphi : F \longrightarrow G` acts by $`\operatorname{Sym}^n \varphi` in degree
+$`n`. -/
 def gradedSymmetricAlgebra : QuasicoherentSheaf X ⥤ GradedQuasicoherentAlgebra X where
   obj := gradedSymmetricAlgebraObj X
   map {F G} φ := homMkOfEq (gradedSymmetricAlgebraObj_X F) (gradedSymmetricAlgebraObj_X G)
@@ -130,17 +151,17 @@ def gradedSymmetricAlgebra : QuasicoherentSheaf X ⥤ GradedQuasicoherentAlgebra
 
 variable {X}
 
-/-- The degree-`n` component of the graded symmetric algebra of `F` is the symmetric power
-`Symⁿ F`. -/
+/-- The degree-{lean}`n` component of the graded symmetric algebra of {lean}`F` is the symmetric
+power $`\operatorname{Sym}^n F`. -/
 @[simp]
 theorem gradedSymmetricAlgebra_obj_obj_X (F : QuasicoherentSheaf X) (n : ℕ) :
     ((gradedSymmetricAlgebra X).obj F).obj.X n =
       (SheafOfModules.symmetricPower X.sheaf n).obj F.obj :=
   congrFun (gradedSymmetricAlgebraObj_X F) n
 
-/-- In degree `n`, the graded symmetric algebra acts on a morphism `φ` by `Symⁿ φ`, up to the
-identifications `gradedSymmetricAlgebra_obj_obj_X` of the homogeneous components with the
-symmetric powers. -/
+/-- In degree {lean}`n`, the graded symmetric algebra acts on a morphism {lean}`φ` by
+$`\operatorname{Sym}^n \varphi`, up to the identifications {name}`gradedSymmetricAlgebra_obj_obj_X`
+of the homogeneous components with the symmetric powers. -/
 @[simp]
 theorem gradedSymmetricAlgebra_map_hom_hom_hom {F G : QuasicoherentSheaf X} (φ : F ⟶ G) (n : ℕ) :
     ((gradedSymmetricAlgebra X).map φ).hom.hom.hom n =
@@ -149,9 +170,10 @@ theorem gradedSymmetricAlgebra_map_hom_hom_hom {F G : QuasicoherentSheaf X} (φ 
         eqToHom (gradedSymmetricAlgebra_obj_obj_X G n).symm :=
   homMkOfEq_hom_hom_hom _ _ _ _ _ _ _ _ _ n
 
-/-- The homogeneous multiplication of the graded symmetric algebra of `F` is the multiplication
-of symmetric powers `Symⁱ F ⊗ Symʲ F ⟶ Symⁱ⁺ʲ F`, up to the identifications
-`gradedSymmetricAlgebra_obj_obj_X`. -/
+/-- The homogeneous multiplication of the graded symmetric algebra of {lean}`F` is the
+multiplication of symmetric powers
+$`\operatorname{Sym}^i F \otimes \operatorname{Sym}^j F \longrightarrow \operatorname{Sym}^{i+j} F`,
+up to the identifications {name}`gradedSymmetricAlgebra_obj_obj_X`. -/
 @[simp]
 theorem mul_gradedSymmetricAlgebra (F : QuasicoherentSheaf X) (i j : ℕ) :
     ((gradedSymmetricAlgebra X).obj F).obj.toMon.mul i j =
@@ -162,8 +184,9 @@ theorem mul_gradedSymmetricAlgebra (F : QuasicoherentSheaf X) (i j : ℕ) :
         eqToHom (gradedSymmetricAlgebra_obj_obj_X F (i + j)).symm :=
   mul_gradedSymmetricAlgebraObj F i j
 
-/-- The unit of the graded symmetric algebra of `F` is the identification `𝒪_X ≅ Sym⁰ F`, up to
-the identification `gradedSymmetricAlgebra_obj_obj_X`. -/
+/-- The unit of the graded symmetric algebra of {lean}`F` is the identification
+$`\mathcal{O}_X \cong \operatorname{Sym}^0 F`, up to the identification
+{name}`gradedSymmetricAlgebra_obj_obj_X`. -/
 @[simp]
 theorem one_gradedSymmetricAlgebra (F : QuasicoherentSheaf X) :
     ((gradedSymmetricAlgebra X).obj F).obj.toMon.one =
@@ -171,18 +194,20 @@ theorem one_gradedSymmetricAlgebra (F : QuasicoherentSheaf X) :
         eqToHom (gradedSymmetricAlgebra_obj_obj_X F 0).symm :=
   one_gradedSymmetricAlgebraObj F
 
-/-- The degree-`n` component of the graded symmetric algebra of `F`, as a quasicoherent sheaf, has
-underlying module sheaf the symmetric power `Symⁿ F`. -/
+/-- The degree-{lean}`n` component of the graded symmetric algebra of {lean}`F`, as a quasicoherent
+sheaf, has underlying module sheaf the symmetric power $`\operatorname{Sym}^n F`. -/
 theorem degree_obj_gradedSymmetricAlgebra_obj (F : QuasicoherentSheaf X) (n : ℕ) :
     ((degree n).obj ((gradedSymmetricAlgebra X).obj F)).obj =
       (SheafOfModules.symmetricPower X.sheaf n).obj F.obj :=
   (degree_obj_obj _ n).trans (gradedSymmetricAlgebra_obj_obj_X F n)
 
-/-- The degree-`n` component functor acts on the graded symmetric algebra of a morphism `φ` by
-`Symⁿ φ`, up to the identifications `degree_obj_gradedSymmetricAlgebra_obj`.
+/-- The degree-{lean}`n` component functor acts on the graded symmetric algebra of a morphism
+{lean}`φ` by $`\operatorname{Sym}^n \varphi`, up to the identifications
+{name}`degree_obj_gradedSymmetricAlgebra_obj`.
 
-This is not a `simp` lemma: `degree_map_hom` and `gradedSymmetricAlgebra_map_hom_hom_hom` already
-rewrite its left-hand side, so pass it to `simp` explicitly in place of `degree_map_hom`. -/
+This is not a {tactic}`simp` lemma: {name}`degree_map_hom` and
+{name}`gradedSymmetricAlgebra_map_hom_hom_hom` already rewrite its left-hand side, so pass it to
+{tactic}`simp` explicitly in place of {name}`degree_map_hom`. -/
 theorem degree_map_gradedSymmetricAlgebra_map_hom {F G : QuasicoherentSheaf X} (φ : F ⟶ G)
     (n : ℕ) :
     ((degree n).map ((gradedSymmetricAlgebra X).map φ)).hom =
@@ -198,8 +223,8 @@ theorem degree_map_gradedSymmetricAlgebra_map_hom {F G : QuasicoherentSheaf X} (
       ((eqToHom_comp_heq _ _).trans (comp_eqToHom_heq _ _)).symm)
 
 variable (X) in
-/-- The degree-`n` component of the graded symmetric algebra of a quasicoherent sheaf `F` is
-naturally isomorphic to the symmetric power `Symⁿ F` of quasicoherent sheaves. -/
+/-- The degree-{lean}`n` component of the graded symmetric algebra of a quasicoherent sheaf $`F` is
+naturally isomorphic to the symmetric power $`\operatorname{Sym}^n F` of quasicoherent sheaves. -/
 def gradedSymmetricAlgebraDegreeIso (n : ℕ) :
     gradedSymmetricAlgebra X ⋙ degree n ≅ QuasicoherentSheaf.symmetricPower X n :=
   NatIso.ofComponents
@@ -208,8 +233,9 @@ def gradedSymmetricAlgebraDegreeIso (n : ℕ) :
     (fun φ ↦ ObjectProperty.hom_ext _ (by
       simp [-degree_map_hom, degree_map_gradedSymmetricAlgebra_map_hom]))
 
-/-- The component of `gradedSymmetricAlgebraDegreeIso` at `F` is the identification of the
-degree-`n` component of the graded symmetric algebra of `F` with `Symⁿ F`. -/
+/-- The component of {name}`gradedSymmetricAlgebraDegreeIso` at {lean}`F` is the identification of
+the degree-{lean}`n` component of the graded symmetric algebra of {lean}`F` with
+$`\operatorname{Sym}^n F`. -/
 @[simp]
 theorem gradedSymmetricAlgebraDegreeIso_hom_app_hom (n : ℕ) (F : QuasicoherentSheaf X) :
     ((gradedSymmetricAlgebraDegreeIso X n).hom.app F).hom =
@@ -217,8 +243,9 @@ theorem gradedSymmetricAlgebraDegreeIso_hom_app_hom (n : ℕ) (F : Quasicoherent
         (QuasicoherentSheaf.symmetricPower_obj_obj X n F).symm) :=
   (rfl)
 
-/-- The inverse component of `gradedSymmetricAlgebraDegreeIso` at `F` is the identification of
-`Symⁿ F` with the degree-`n` component of the graded symmetric algebra of `F`. -/
+/-- The inverse component of {name}`gradedSymmetricAlgebraDegreeIso` at {lean}`F` is the
+identification of $`\operatorname{Sym}^n F` with the degree-{lean}`n` component of the graded
+symmetric algebra of {lean}`F`. -/
 @[simp]
 theorem gradedSymmetricAlgebraDegreeIso_inv_app_hom (n : ℕ) (F : QuasicoherentSheaf X) :
     ((gradedSymmetricAlgebraDegreeIso X n).inv.app F).hom =
@@ -228,8 +255,8 @@ theorem gradedSymmetricAlgebraDegreeIso_inv_app_hom (n : ℕ) (F : Quasicoherent
 
 variable (X)
 
-/-- The degree-one component of the graded symmetric algebra of a quasicoherent sheaf `F` is
-naturally isomorphic to `F`, through the identification `Sym¹ F ≅ F`. -/
+/-- The degree-one component of the graded symmetric algebra of a quasicoherent sheaf $`F` is
+naturally isomorphic to $`F`, through the identification $`\operatorname{Sym}^1 F \cong F`. -/
 def gradedSymmetricAlgebraDegreeOneIso :
     gradedSymmetricAlgebra X ⋙ degreeOne ≅ 𝟭 (QuasicoherentSheaf X) :=
   NatIso.ofComponents
@@ -250,8 +277,9 @@ def gradedSymmetricAlgebraDegreeOneIso :
 
 variable {X}
 
-/-- The component of `gradedSymmetricAlgebraDegreeOneIso` at `F` is the identification
-`Sym¹ F ≅ F`, after identifying the degree-one component with `Sym¹ F`. -/
+/-- The component of {name}`gradedSymmetricAlgebraDegreeOneIso` at {lean}`F` is the identification
+$`\operatorname{Sym}^1 F \cong F`, after identifying the degree-one component with
+$`\operatorname{Sym}^1 F`. -/
 @[simp]
 theorem gradedSymmetricAlgebraDegreeOneIso_hom_app_hom (F : QuasicoherentSheaf X) :
     ((gradedSymmetricAlgebraDegreeOneIso X).hom.app F).hom =
@@ -259,8 +287,9 @@ theorem gradedSymmetricAlgebraDegreeOneIso_hom_app_hom (F : QuasicoherentSheaf X
         (SheafOfModules.symmetricPowerOneIso X.sheaf).hom.app F.obj :=
   (rfl)
 
-/-- The inverse component of `gradedSymmetricAlgebraDegreeOneIso` at `F` is the identification
-`F ≅ Sym¹ F`, followed by the identification of `Sym¹ F` with the degree-one component. -/
+/-- The inverse component of {name}`gradedSymmetricAlgebraDegreeOneIso` at {lean}`F` is the
+identification $`F \cong \operatorname{Sym}^1 F`, followed by the identification of
+$`\operatorname{Sym}^1 F` with the degree-one component. -/
 @[simp]
 theorem gradedSymmetricAlgebraDegreeOneIso_inv_app_hom (F : QuasicoherentSheaf X) :
     ((gradedSymmetricAlgebraDegreeOneIso X).inv.app F).hom =
@@ -268,16 +297,18 @@ theorem gradedSymmetricAlgebraDegreeOneIso_inv_app_hom (F : QuasicoherentSheaf X
         eqToHom (degree_obj_gradedSymmetricAlgebra_obj F 1).symm :=
   (rfl)
 
-/-- The degree-one component of the graded symmetric algebra of `F` is isomorphic to `F`, through
-the identification `Sym¹ F ≅ F`. This is the isomorphism of module sheaves underlying the component
-of `gradedSymmetricAlgebraDegreeOneIso` at `F`. -/
+/-- The degree-one component of the graded symmetric algebra of {lean}`F` is isomorphic to
+{lean}`F`, through the identification $`\operatorname{Sym}^1 F \cong F`. This is the isomorphism of
+module sheaves underlying the component of {name}`gradedSymmetricAlgebraDegreeOneIso` at {lean}`F`.
+-/
 def gradedSymmetricAlgebraXOneIso (F : QuasicoherentSheaf X) :
     ((gradedSymmetricAlgebra X).obj F).obj.X 1 ≅ F.obj :=
   eqToIso (gradedSymmetricAlgebra_obj_obj_X F 1) ≪≫
     (SheafOfModules.symmetricPowerOneIso X.sheaf).app F.obj
 
-/-- The isomorphism `gradedSymmetricAlgebraXOneIso` is the identification `Sym¹ F ≅ F`, after
-identifying the degree-one component with `Sym¹ F`. -/
+/-- The isomorphism {name}`gradedSymmetricAlgebraXOneIso` is the identification
+$`\operatorname{Sym}^1 F \cong F`, after identifying the degree-one component with
+$`\operatorname{Sym}^1 F`. -/
 @[simp]
 theorem gradedSymmetricAlgebraXOneIso_hom (F : QuasicoherentSheaf X) :
     (gradedSymmetricAlgebraXOneIso F).hom =
@@ -285,8 +316,9 @@ theorem gradedSymmetricAlgebraXOneIso_hom (F : QuasicoherentSheaf X) :
         (SheafOfModules.symmetricPowerOneIso X.sheaf).hom.app F.obj :=
   (rfl)
 
-/-- The inverse of `gradedSymmetricAlgebraXOneIso` is the identification `F ≅ Sym¹ F`, followed
-by the identification of `Sym¹ F` with the degree-one component. -/
+/-- The inverse of {name}`gradedSymmetricAlgebraXOneIso` is the identification
+$`F \cong \operatorname{Sym}^1 F`, followed by the identification of $`\operatorname{Sym}^1 F` with
+the degree-one component. -/
 @[simp]
 theorem gradedSymmetricAlgebraXOneIso_inv (F : QuasicoherentSheaf X) :
     (gradedSymmetricAlgebraXOneIso F).inv =
@@ -294,8 +326,9 @@ theorem gradedSymmetricAlgebraXOneIso_inv (F : QuasicoherentSheaf X) :
         eqToHom (gradedSymmetricAlgebra_obj_obj_X F 1).symm :=
   (rfl)
 
-/-- The identification `F ≅ Sym¹ F` is natural: it intertwines a morphism `φ : F ⟶ G` with the
-degree-one component of the induced morphism of graded symmetric algebras. -/
+/-- The identification $`F \cong \operatorname{Sym}^1 F` is natural: it intertwines a morphism
+$`\varphi : F \longrightarrow G` with the degree-one component of the induced morphism of graded
+symmetric algebras. -/
 theorem gradedSymmetricAlgebraXOneIso_inv_naturality {F G : QuasicoherentSheaf X} (φ : F ⟶ G) :
     (gradedSymmetricAlgebraXOneIso F).inv ≫ ((gradedSymmetricAlgebra X).map φ).hom.hom.hom 1 =
       φ.hom ≫ (gradedSymmetricAlgebraXOneIso G).inv := by
@@ -316,7 +349,8 @@ recovered from its action in degree one. -/
 instance : (gradedSymmetricAlgebra X).Faithful :=
   CategoryTheory.Functor.Faithful.of_comp_iso (gradedSymmetricAlgebraDegreeOneIso X)
 
-/-- The unit `𝒪_X ⟶ Sym⁰ F` of the graded symmetric algebra is an isomorphism. -/
+/-- The unit $`\mathcal{O}_X \longrightarrow \operatorname{Sym}^0 F` of the graded symmetric algebra
+is an isomorphism. -/
 instance isIso_one_gradedSymmetricAlgebra (F : QuasicoherentSheaf X) :
     IsIso ((gradedSymmetricAlgebra X).obj F).obj.toMon.one := by
   -- The factors live in the sheaf category, so supply their isomorphism instances explicitly.
@@ -325,8 +359,10 @@ instance isIso_one_gradedSymmetricAlgebra (F : QuasicoherentSheaf X) :
   exact IsIso.comp_isIso'
     (inferInstanceAs (IsIso ((SheafOfModules.symmetricPowerZeroIso X.sheaf).inv.app F.obj))) (h _)
 
-/-- The multiplications `Symⁱ F ⊗ Symʲ F ⟶ Symⁱ⁺ʲ F` of the graded symmetric algebra are
-epimorphisms; in particular the graded symmetric algebra is generated in degree one. -/
+/-- The multiplications
+$`\operatorname{Sym}^i F \otimes \operatorname{Sym}^j F \longrightarrow \operatorname{Sym}^{i+j} F`
+of the graded symmetric algebra are epimorphisms; in particular the graded symmetric algebra is
+generated in degree one. -/
 instance epi_mul_gradedSymmetricAlgebra (F : QuasicoherentSheaf X) (i j : ℕ) :
     Epi (((gradedSymmetricAlgebra X).obj F).obj.toMon.mul i j) := by
   -- The factors live in the sheaf category, so supply their epimorphism instances explicitly.
@@ -336,8 +372,10 @@ instance epi_mul_gradedSymmetricAlgebra (F : QuasicoherentSheaf X) (i j : ℕ) :
     (h _))
 
 open Limits in
-/-- The symmetric powers `Symⁿ F` of positive degree of a zero quasicoherent sheaf `F` vanish:
-the multiplication `Symⁿ⁻¹ F ⊗ F ⟶ Symⁿ F` is an epimorphism out of a zero sheaf. -/
+/-- The symmetric powers $`\operatorname{Sym}^n F` of positive degree of a zero quasicoherent sheaf
+{lean}`F` vanish: the multiplication
+$`\operatorname{Sym}^{n-1} F \otimes F \longrightarrow \operatorname{Sym}^n F` is an epimorphism out
+of a zero sheaf. -/
 theorem isZero_gradedSymmetricAlgebra_obj_X {F : QuasicoherentSheaf X} (hF : IsZero F.obj)
     {n : ℕ} (hn : n ≠ 0) : IsZero (((gradedSymmetricAlgebra X).obj F).obj.X n) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
@@ -349,8 +387,8 @@ theorem isZero_gradedSymmetricAlgebra_obj_X {F : QuasicoherentSheaf X} (hF : IsZ
   -- type (`(e :)`) lets it find `epi_mul_gradedSymmetricAlgebra` before unifying with the goal.
   exact (IsZero.of_epi (A.toMon.mul m 1) h :)
 
-/-- Morphisms of graded quasicoherent algebras out of the graded symmetric algebra `Sym F` are
-determined by their degree-one components. -/
+/-- Morphisms of graded quasicoherent algebras out of the graded symmetric algebra
+$`\operatorname{Sym} F` are determined by their degree-one components. -/
 theorem gradedSymmetricAlgebra_hom_ext {F : QuasicoherentSheaf X}
     {A : GradedQuasicoherentAlgebra X} {f g : (gradedSymmetricAlgebra X).obj F ⟶ A}
     (h : degreeOne.map f = degreeOne.map g) :
@@ -363,8 +401,9 @@ theorem gradedSymmetricAlgebra_hom_ext {F : QuasicoherentSheaf X}
     ((Iso.cancel_iso_hom_left (eqToIso (degree_obj_obj ((gradedSymmetricAlgebra X).obj F) 1))
       _ _).1 h')
 
-/-- Since `Sym F` is generated in degree one, a morphism of graded algebras `φ : Sym F ⟶ Sym G` is
-the graded symmetric algebra of its degree-one component `F ⟶ G`. -/
+/-- Since $`\operatorname{Sym} F` is generated in degree one, a morphism of graded algebras
+$`\varphi : \operatorname{Sym} F \longrightarrow \operatorname{Sym} G` is the graded symmetric
+algebra of its degree-one component $`F \longrightarrow G`. -/
 theorem gradedSymmetricAlgebra_map_degreeOne {F G : QuasicoherentSheaf X}
     (φ : (gradedSymmetricAlgebra X).obj F ⟶ (gradedSymmetricAlgebra X).obj G) :
     (gradedSymmetricAlgebra X).map ((gradedSymmetricAlgebraDegreeOneIso X).inv.app F ≫
@@ -388,14 +427,15 @@ theorem QuasicoherentSheaf.epi_gradedSymmetricAlgebra_map_one
   rw [← h] at he
   exact (epi_comp_iff_of_isIso _ ((ObjectProperty.ι _).map (e.hom.app G))).mp he
 
-/-- The graded symmetric algebra functor is full: a morphism of graded algebras `Sym F ⟶ Sym G`
-is the graded symmetric algebra of its degree-one component
-(`gradedSymmetricAlgebra_map_degreeOne`). -/
+/-- The graded symmetric algebra functor is full: a morphism of graded algebras
+$`\operatorname{Sym} F \longrightarrow \operatorname{Sym} G` is the graded symmetric algebra of its
+degree-one component ({name}`gradedSymmetricAlgebra_map_degreeOne`). -/
 instance : (gradedSymmetricAlgebra X).Full where
   map_surjective φ := ⟨_, gradedSymmetricAlgebra_map_degreeOne φ⟩
 
-/-- The preimage of a morphism of graded algebras `φ : Sym F ⟶ Sym G` under the graded symmetric
-algebra functor is its degree-one component `F ⟶ G`. -/
+/-- The preimage of a morphism of graded algebras
+$`\varphi : \operatorname{Sym} F \longrightarrow \operatorname{Sym} G` under the graded symmetric
+algebra functor is its degree-one component $`F \longrightarrow G`. -/
 theorem gradedSymmetricAlgebra_preimage {F G : QuasicoherentSheaf X}
     (φ : (gradedSymmetricAlgebra X).obj F ⟶ (gradedSymmetricAlgebra X).obj G) :
     (gradedSymmetricAlgebra X).preimage φ = (gradedSymmetricAlgebraDegreeOneIso X).inv.app F ≫

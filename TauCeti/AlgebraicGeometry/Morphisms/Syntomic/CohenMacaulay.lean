@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.CohenMacaulay
 public import TauCeti.RingTheory.Syntomic.CohenMacaulay
 
+set_option doc.verso true
+
 /-!
 # Syntomic morphisms and Cohen–Macaulay schemes
 
@@ -24,9 +26,9 @@ relative dualizing sheaf.
 
 ## References
 
-* The Stacks Project, Section 10.135, *Local complete intersections* (Tag 00S8).
-* The Stacks Project, Section 29.30, *Syntomic morphisms* (Tag 01UB).
-* H. Matsumura, *Commutative Ring Theory*, Corollary of Theorem 23.3.
+* The Stacks Project, Section 10.135, _Local complete intersections_ (Tag 00S8).
+* The Stacks Project, Section 29.30, _Syntomic morphisms_ (Tag 01UB).
+* H. Matsumura, _Commutative Ring Theory_, Corollary of Theorem 23.3.
 -/
 
 public section

@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Cokernel
 import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Invertible
 import TauCeti.AlgebraicGeometry.VectorBundle.ExteriorPower.FittingIdeal
 
+set_option doc.verso true
+
 /-!
 # Ramification and the pullback of top differential forms
 

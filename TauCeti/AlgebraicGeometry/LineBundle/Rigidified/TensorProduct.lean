@@ -7,49 +7,60 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Dual
 public import TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of rigidified line bundles
 
-Let `s : T ⟶ Y` be a morphism of schemes. The tensor product of two line bundles `L`, `K` on `Y`
-rigidified along `s`, by `α : s^* L ≅ 𝒪_T` and `β : s^* K ≅ 𝒪_T`, is rigidified by
+Let $`s : T \longrightarrow Y` be a morphism of schemes. The tensor product of two line bundles
+$`L`, $`K` on $`Y` rigidified along $`s`, by $`\alpha : s^* L \cong \mathcal{O}_T` and
+$`\beta : s^* K \cong \mathcal{O}_T`, is rigidified by
 ```
 s^* (L ⊗ K) ≅ s^* L ⊗ s^* K ≅ 𝒪_T ⊗ 𝒪_T ≅ 𝒪_T,
 ```
 using the tensor comparison of pullback, which is invertible for arbitrary module sheaves
-(`Scheme.Modules.isIso_pullback_δ`).
-The dual of `L` is rigidified so that the canonical isomorphism `L ⊗ L^∨ ≅ 𝒪_Y`
-respects the rigidifications. On isomorphism classes this makes the classes of line bundles
-rigidified along `s` a commutative group, with the canonically rigidified structure sheaf as
-identity. Forgetting the rigidification is a group homomorphism to the Picard group of `Y`, and
-pullback along a commutative square is a group homomorphism.
+({name (full := AlgebraicGeometry.Scheme.Modules.isIso_pullback_δ)}`Scheme.Modules.isIso_pullback_δ`).
+The dual of $`L` is rigidified so that the canonical isomorphism
+$`L \otimes L^\vee \cong \mathcal{O}_Y` respects the rigidifications. On isomorphism classes this
+makes the classes of line bundles rigidified along $`s` a commutative group, with the canonically
+rigidified structure sheaf as identity. Forgetting the rigidification is a group homomorphism to the
+Picard group of $`Y`, and pullback along a commutative square is a group homomorphism.
 
-When `s` is the base change of a section of a morphism `X ⟶ S`, this is the group law of the
-rigidified Picard functor.
+When $`s` is the base change of a section of a morphism $`X \longrightarrow S`, this is the group
+law of the rigidified Picard functor.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundle.tensorProduct`: the tensor product of two
-  rigidified line bundles, with `RigidifiedLineBundle.tensorProduct_rigidification`;
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundle.dual`: the dual of a rigidified line bundle,
-  with `RigidifiedLineBundle.dual_rigidification`;
-* `RigidifiedLineBundleClass.mk_tensorProduct_comm`,
-  `RigidifiedLineBundleClass.mk_tensorProduct_assoc`,
-  `RigidifiedLineBundleClass.mk_tensorProduct_trivial_left` and
-  `RigidifiedLineBundleClass.mk_tensorProduct_dual`: the group laws up to isomorphism of
-  rigidified line bundles;
-* the `CommGroup` instance on `TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass s`, with
-  `RigidifiedLineBundleClass.mk_mul_mk`, `RigidifiedLineBundleClass.one_def` and
-  `RigidifiedLineBundleClass.inv_mk`;
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.toLineBundleClassHom`: forgetting the
-  rigidification, as a group homomorphism;
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.pullbackHom`: pullback along a commutative
-  square, as a group homomorphism, from `RigidifiedLineBundleClass.mk_pullback_tensorProduct`.
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundle.tensorProduct`: the tensor product of two
+  rigidified line bundles, with
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundle.tensorProduct_rigidification)}`RigidifiedLineBundle.tensorProduct_rigidification`;
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundle.dual`: the dual of a rigidified line
+  bundle, with
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundle.dual_rigidification)}`RigidifiedLineBundle.dual_rigidification`;
+* {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.mk_tensorProduct_comm)}`RigidifiedLineBundleClass.mk_tensorProduct_comm`,
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.mk_tensorProduct_assoc)}`RigidifiedLineBundleClass.mk_tensorProduct_assoc`,
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.mk_tensorProduct_trivial_left)}`RigidifiedLineBundleClass.mk_tensorProduct_trivial_left`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.mk_tensorProduct_dual)}`RigidifiedLineBundleClass.mk_tensorProduct_dual`:
+  the group laws up to isomorphism of rigidified line bundles;
+* the {name}`CommGroup` instance on
+  {forward_lean}`TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass s`, with
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.mk_mul_mk)}`RigidifiedLineBundleClass.mk_mul_mk`,
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.one_def)}`RigidifiedLineBundleClass.one_def`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.inv_mk)}`RigidifiedLineBundleClass.inv_mk`;
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.toLineBundleClassHom`: forgetting
+  the rigidification, as a group homomorphism;
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.pullbackHom`: pullback along a
+  commutative square, as a group homomorphism, from
+  {forward (full := TauCeti.AlgebraicGeometry.RigidifiedLineBundleClass.mk_pullback_tensorProduct)}`RigidifiedLineBundleClass.mk_pullback_tensorProduct`.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 -/
 
@@ -71,8 +82,10 @@ variable {T Y : Scheme.{u}} {s : T ⟶ Y}
 
 namespace RigidifiedLineBundle
 
-/-- The tensor product of two line bundles rigidified along `s`: the rigidification of `L ⊗ K` is
-`s^* (L ⊗ K) ≅ s^* L ⊗ s^* K ≅ 𝒪_T ⊗ 𝒪_T ≅ 𝒪_T`. -/
+/-- The tensor product of two line bundles rigidified along {lean}`s`: the rigidification of
+$`L \otimes K` is
+$`s^* (L \otimes K) \cong s^* L \otimes s^* K \cong \mathcal{O}_T \otimes \mathcal{O}_T \cong \mathcal{O}_T`.
+-/
 -- Reducible, so that morphisms out of the line bundle of a tensor product typecheck against the
 -- rigidification at reducible transparency, as `simp` and `rw` require.
 abbrev tensorProduct (P Q : RigidifiedLineBundle s) : RigidifiedLineBundle s where
@@ -90,7 +103,8 @@ lemma tensorProduct_lineBundle (P Q : RigidifiedLineBundle s) :
   (rfl)
 
 /-- The rigidification of a tensor product of rigidified line bundles is
-`s^* (L ⊗ K) ≅ s^* L ⊗ s^* K ≅ 𝒪_T ⊗ 𝒪_T ≅ 𝒪_T`. -/
+$`s^* (L \otimes K) \cong s^* L \otimes s^* K \cong \mathcal{O}_T \otimes \mathcal{O}_T \cong \mathcal{O}_T`.
+-/
 -- Not `@[simp]`, for the same reason as `tensorProduct_lineBundle`.
 lemma tensorProduct_rigidification (P Q : RigidifiedLineBundle s) :
     (tensorProduct P Q).rigidification =
@@ -99,9 +113,11 @@ lemma tensorProduct_rigidification (P Q : RigidifiedLineBundle s) :
         (P.rigidification ⊗ᵢ Q.rigidification) ≪≫ λ_ (𝟙_ T.Modules) :=
   (rfl)
 
-/-- The dual of a line bundle rigidified along `s`, rigidified so that the canonical isomorphism
-`L ⊗ L^∨ ≅ 𝒪_Y` respects the rigidifications: `s^* L^∨` is identified with
-`𝒪_T ⊗ s^* L^∨ ≅ s^* L ⊗ s^* L^∨ ≅ s^* (L ⊗ L^∨) ≅ s^* 𝒪_Y ≅ 𝒪_T`. -/
+/-- The dual of a line bundle rigidified along {lean}`s`, rigidified so that the canonical
+isomorphism $`L \otimes L^\vee \cong \mathcal{O}_Y` respects the rigidifications: $`s^* L^\vee` is
+identified with
+$`\mathcal{O}_T \otimes s^* L^\vee \cong s^* L \otimes s^* L^\vee \cong s^* (L \otimes L^\vee) \cong s^* \mathcal{O}_Y \cong \mathcal{O}_T`.
+-/
 -- Reducible for the same reason as `RigidifiedLineBundle.tensorProduct`.
 abbrev dual (P : RigidifiedLineBundle s) : RigidifiedLineBundle s where
   lineBundle := InvertibleSheaf.dual P.lineBundle
@@ -120,7 +136,8 @@ lemma dual_lineBundle (P : RigidifiedLineBundle s) :
   (rfl)
 
 /-- The rigidification of the dual of a rigidified line bundle is
-`s^* L^∨ ≅ 𝒪_T ⊗ s^* L^∨ ≅ s^* L ⊗ s^* L^∨ ≅ s^* (L ⊗ L^∨) ≅ s^* 𝒪_Y ≅ 𝒪_T`. -/
+$`s^* L^\vee \cong \mathcal{O}_T \otimes s^* L^\vee \cong s^* L \otimes s^* L^\vee \cong s^* (L \otimes L^\vee) \cong s^* \mathcal{O}_Y \cong \mathcal{O}_T`.
+-/
 -- Not `@[simp]`: `simp` already unfolds the reducible `dual` and reaches the same normal form.
 lemma dual_rigidification (P : RigidifiedLineBundle s) :
     (dual P).rigidification = (λ_ _).symm ≪≫ whiskerRightIso P.rigidification.symm _ ≪≫
@@ -273,11 +290,11 @@ lemma toLineBundleClass_mul (a b : RigidifiedLineBundleClass s) :
 lemma toLineBundleClass_one : toLineBundleClass (1 : RigidifiedLineBundleClass s) = 1 :=
   toLineBundleClass_trivial
 
-/-- Forgetting the rigidification, as a homomorphism to the Picard group of `Y`. -/
+/-- Forgetting the rigidification, as a homomorphism to the Picard group of {lean}`Y`. -/
 def toLineBundleClassHom : RigidifiedLineBundleClass s →* LineBundleClass Y :=
   MonoidHom.mk' toLineBundleClass toLineBundleClass_mul
 
-/-- The homomorphism `toLineBundleClassHom` forgets the rigidification. -/
+/-- The homomorphism {name}`toLineBundleClassHom` forgets the rigidification. -/
 @[simp]
 lemma toLineBundleClassHom_apply (a : RigidifiedLineBundleClass s) :
     toLineBundleClassHom a = toLineBundleClass a :=
@@ -293,7 +310,7 @@ variable {T' Y' : Scheme.{u}} {s' : T' ⟶ Y'} {h : Y' ⟶ Y} {g : T' ⟶ T}
 
 /-- Pulling back the rigidification of a tensor product along a commutative square agrees with
 the tensor product of the pulled-back rigidifications, through the tensor comparison of the
-pullback along `h`. -/
+pullback along {lean}`h`. -/
 private lemma pullbackRigidification_tensorProduct (w : s' ≫ h = g ≫ s)
     (P Q : RigidifiedLineBundle s) :
     (pullbackRigidification w _ (tensorProduct P Q).rigidification).hom =
@@ -395,7 +412,7 @@ def pullbackHom (w : s' ≫ h = g ≫ s) :
     RigidifiedLineBundleClass s →* RigidifiedLineBundleClass s' :=
   MonoidHom.mk' (pullback w) (pullback_mul w)
 
-/-- The homomorphism `pullbackHom w` is pullback of classes. -/
+/-- The homomorphism {lean}`pullbackHom w` is pullback of classes. -/
 @[simp]
 lemma pullbackHom_apply (w : s' ≫ h = g ≫ s) (a : RigidifiedLineBundleClass s) :
     pullbackHom w a = pullback w a :=

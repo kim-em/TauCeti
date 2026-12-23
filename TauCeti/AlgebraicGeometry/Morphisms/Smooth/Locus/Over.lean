@@ -10,13 +10,17 @@ public import TauCeti.AlgebraicGeometry.Pullback.Over
 public import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Basic
 import TauCeti.AlgebraicGeometry.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of smooth-locus projections
 
-`Scheme.Hom.isIso_pullback_map_smoothLocus` identifies the projection from the smooth locus
-of a composite over an open where the first map is an isomorphism and the second is smooth.
-It uses the smooth-locus criterion and `Over.Hom.isIso_pullback_map_iff_of_isOpenImmersion`.
+{forward (full := AlgebraicGeometry.Scheme.Hom.isIso_pullback_map_smoothLocus)}`Scheme.Hom.isIso_pullback_map_smoothLocus`
+identifies the projection from the smooth locus of a composite over an open where the first map is
+an isomorphism and the second is smooth. It uses the smooth-locus criterion and
+{name (full := CategoryTheory.Over.Hom.isIso_pullback_map_iff_of_isOpenImmersion)}`Over.Hom.isIso_pullback_map_iff_of_isOpenImmersion`.
 -/
 
 public section
@@ -37,8 +41,9 @@ theorem isoLocus_le_smoothLocus {Y Y' S : Scheme} [Y.Over S] [Y'.Over S]
     hcomp ▸ inferInstance
   exact (MorphismProperty.cancel_left_of_respectsIso (P := @Smooth) (b ∣_ b.isoLocus) _).mp this
 
-/-- The projection from the smooth locus of `p ≫ f` to the source of `f` over `S` is an
-isomorphism after base change to an open where `p` is an isomorphism and `f` is smooth. -/
+/-- The projection from the smooth locus of $`p \gg f` to the source of {lean}`f` over {lean}`S` is
+an isomorphism after base change to an open where {lean}`p` is an isomorphism and {lean}`f` is
+smooth. -/
 theorem isIso_pullback_map_smoothLocus {η Y X S : Scheme} (p : Y ⟶ X) {f : X ⟶ S}
     [LocallyOfFinitePresentation (p ≫ f)] (j : η ⟶ S) [IsOpenImmersion j]
     (hf : Smooth (f ∣_ j.opensRange)) (hp : IsIso (p ∣_ f ⁻¹ᵁ j.opensRange)) :

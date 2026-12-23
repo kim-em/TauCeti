@@ -9,32 +9,39 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Unramified.Basic
 public import Mathlib.RingTheory.Unramified.LocalStructure
 import Mathlib.RingTheory.QuasiFinite.Basic
 import TauCeti.RingTheory.Spectrum.Prime.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale local structure of unramified morphisms
 
-An unramified morphism is, étale locally on its target, a closed immersion near any given
-point. Let `g : Z ⟶ Spec R` be unramified and let `z` be a point of `Z`.
+An unramified morphism is, étale locally on its target, a closed immersion near any given point. Let
+$`g : Z \longrightarrow \operatorname{Spec} R` be unramified and let $`z` be a point of $`Z`.
 
-* Some open neighbourhood of `z` is a closed subscheme of `Spec E` over `Spec R`, for an étale
-  `R`-algebra `E` (`AlgebraicGeometry.Scheme.Hom.exists_isClosedImmersion_etale_of_unramified`).
-  This is the scheme form of Mathlib's `Algebra.IsUnramifiedAt.exists_hasStandardEtaleSurjectionOn`:
-  a finite type algebra unramified at a prime is, after inverting an element outside it, a
-  quotient of a standard étale algebra.
-* After base change along `Spec E ⟶ Spec R`, the graph of that closed immersion is an open
-  subscheme of `Z ×_{Spec R} Spec E`. It maps isomorphically onto an open neighbourhood of `z`
-  in `Z`, and closed-immerses into `Spec E`
-  (`AlgebraicGeometry.Scheme.Hom.exists_isClosedImmersion_of_isPullback_etale`). The graph is an
-  open immersion because it is a section of the unramified projection to `Z`.
-* If `R` has finitely many prime ideals, for instance if `R` is a discrete valuation ring, then
-  `E` can be taken to be a local ring whose closed point is the image of the chosen point above `z`
-  (`AlgebraicGeometry.Scheme.Hom.exists_isClosedImmersion_isLocalRing_etale_of_unramified` and
-  `AlgebraicGeometry.Scheme.Hom.exists_isClosedImmersion_of_isPullback_isLocalRing_etale`). Such
-  an `E` has finitely many primes, so its localization at that point inverts a single element.
+* Some open neighbourhood of $`z` is a closed subscheme of $`\operatorname{Spec} E` over
+  $`\operatorname{Spec} R`, for an étale $`R`-algebra $`E`
+  ({forward}`AlgebraicGeometry.Scheme.Hom.exists_isClosedImmersion_etale_of_unramified`). This is
+  the scheme form of Mathlib's {name}`Algebra.IsUnramifiedAt.exists_hasStandardEtaleSurjectionOn`: a
+  finite type algebra unramified at a prime is, after inverting an element outside it, a quotient of
+  a standard étale algebra.
+* After base change along $`\operatorname{Spec} E \longrightarrow \operatorname{Spec} R`, the graph
+  of that closed immersion is an open subscheme of
+  $`Z \times_{\operatorname{Spec} R} \operatorname{Spec} E`. It maps isomorphically onto an open
+  neighbourhood of $`z` in $`Z`, and closed-immerses into $`\operatorname{Spec} E`
+  ({forward}`AlgebraicGeometry.Scheme.Hom.exists_isClosedImmersion_of_isPullback_etale`). The graph
+  is an open immersion because it is a section of the unramified projection to $`Z`.
+* If $`R` has finitely many prime ideals, for instance if $`R` is a discrete valuation ring, then
+  $`E` can be taken to be a local ring whose closed point is the image of the chosen point above
+  $`z`
+  ({forward}`AlgebraicGeometry.Scheme.Hom.exists_isClosedImmersion_isLocalRing_etale_of_unramified`
+  and
+  {forward}`AlgebraicGeometry.Scheme.Hom.exists_isClosedImmersion_of_isPullback_isLocalRing_etale`).
+  Such an $`E` has finitely many primes, so its localization at that point inverts a single element.
 
 ## References
 
-* The Stacks Project, Chapter *Étale Morphisms of Schemes*, Section *Étale local structure of
+* The Stacks Project, Chapter _Étale Morphisms of Schemes_, Section *Étale local structure of
   unramified morphisms*.
 -/
 
@@ -48,9 +55,10 @@ universe u
 
 variable {R : Type u} [CommRing R] {Z : Scheme.{u}}
 
-/-- **Local structure of unramified morphisms.** If `g : Z ⟶ Spec R` is unramified, then every
-point `z` of `Z` has an open neighbourhood `ι : W ⟶ Z` which is a closed subscheme of `Spec E`
-over `Spec R`, for some étale `R`-algebra `E`. -/
+/-- *Local structure of unramified morphisms.* If $`g : Z \longrightarrow \operatorname{Spec} R` is
+unramified, then every point {lean}`z` of {lean}`Z` has an open neighbourhood
+$`\iota : W \longrightarrow Z` which is a closed subscheme of $`\operatorname{Spec} E` over
+$`\operatorname{Spec} R`, for some étale {lean}`R`-algebra $`E`. -/
 theorem exists_isClosedImmersion_etale_of_unramified (g : Z ⟶ Spec (.of R)) [Unramified g]
     (z : Z) :
     ∃ (E : Type u) (_ : CommRing E) (_ : Algebra R E) (_ : Algebra.Etale R E)
@@ -86,11 +94,14 @@ theorem exists_isClosedImmersion_etale_of_unramified (g : Z ⟶ Spec (.of R)) [U
     exact IsScalarTower.algebraMap_apply R Γ(Z, V) (Localization.Away f) r
   · rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hw, hQ, Scheme.hom_inv_apply]
 
-/-- **Étale local structure of unramified morphisms.** If `g : Z ⟶ Spec R` is unramified and
-`z` is a point of `Z`, then there is an étale `R`-algebra `E` such that on every base change
-`Z'` of `Z` along `Spec E ⟶ Spec R`, with projections `p : Z' ⟶ Z` and `g' : Z' ⟶ Spec E`, some
-open subscheme `σ : W ⟶ Z'` containing a point above `z` maps isomorphically onto an open
-subscheme of `Z` under `p` and is a closed subscheme of `Spec E` under `g'`. -/
+/-- *Étale local structure of unramified morphisms.* If
+$`g : Z \longrightarrow \operatorname{Spec} R` is unramified and {lean}`z` is a point of {lean}`Z`,
+then there is an étale {lean}`R`-algebra $`E` such that on every base change $`Z'` of {lean}`Z`
+along $`\operatorname{Spec} E \longrightarrow \operatorname{Spec} R`, with projections
+$`p : Z' \longrightarrow Z` and $`g' : Z' \longrightarrow \operatorname{Spec} E`, some open
+subscheme $`\sigma : W \longrightarrow Z'` containing a point above {lean}`z` maps isomorphically
+onto an open subscheme of {lean}`Z` under $`p` and is a closed subscheme of $`\operatorname{Spec} E`
+under $`g'`. -/
 theorem exists_isClosedImmersion_of_isPullback_etale (g : Z ⟶ Spec (.of R)) [Unramified g]
     (z : Z) :
     ∃ (E : Type u) (_ : CommRing E) (_ : Algebra R E) (_ : Algebra.Etale R E),
@@ -107,11 +118,12 @@ theorem exists_isClosedImmersion_of_isPullback_etale (g : Z ⟶ Spec (.of R)) [U
     by rwa [H.lift_fst], by rwa [H.lift_snd], ?_⟩
   rw [← Scheme.Hom.comp_apply, H.lift_fst, hw]
 
-/-- **Local structure of unramified morphisms over a base with finitely many primes.** If `R` has
-finitely many prime ideals and `g : Z ⟶ Spec R` is unramified, then every point `z` of `Z` has an
-open neighbourhood `ι : W ⟶ Z` which is a closed subscheme `j : W ⟶ Spec E` over `Spec R`, for
-some local étale `R`-algebra `E`, such that a point `w` of `W` above `z` maps to the closed point
-of `Spec E`. -/
+/-- *Local structure of unramified morphisms over a base with finitely many primes.* If {lean}`R`
+has finitely many prime ideals and $`g : Z \longrightarrow \operatorname{Spec} R` is unramified,
+then every point {lean}`z` of {lean}`Z` has an open neighbourhood $`\iota : W \longrightarrow Z`
+which is a closed subscheme $`j : W \longrightarrow \operatorname{Spec} E` over
+$`\operatorname{Spec} R`, for some local étale {lean}`R`-algebra $`E`, such that a point $`w` of
+$`W` above {lean}`z` maps to the closed point of $`\operatorname{Spec} E`. -/
 theorem exists_isClosedImmersion_isLocalRing_etale_of_unramified [Finite (PrimeSpectrum R)]
     (g : Z ⟶ Spec (.of R)) [Unramified g] (z : Z) :
     ∃ (E : Type u) (_ : CommRing E) (_ : IsLocalRing E) (_ : Algebra R E) (_ : Algebra.Etale R E)
@@ -140,13 +152,15 @@ theorem exists_isClosedImmersion_isLocalRing_etale_of_unramified [Finite (PrimeS
       ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
   · rw [Scheme.Hom.comp_apply, hw'₁, hw]
 
-/-- **Étale local structure of unramified morphisms over a base with finitely many primes.** If
-`R` has finitely many prime ideals, `g : Z ⟶ Spec R` is unramified and `z` is a point of `Z`, then
-there is a local étale `R`-algebra `E`, whose closed point lies over the image of `z`, such that on
-every base change `Z'` of `Z` along `Spec E ⟶ Spec R`, with projections `p : Z' ⟶ Z` and
-`g' : Z' ⟶ Spec E`, some open subscheme `σ : W ⟶ Z'` maps isomorphically onto an open subscheme
-of `Z` under `p` and is a closed subscheme of `Spec E` under `g'`, and contains a point above `z`
-mapping to the closed point of `Spec E`. -/
+/-- *Étale local structure of unramified morphisms over a base with finitely many primes.* If
+{lean}`R` has finitely many prime ideals, $`g : Z \longrightarrow \operatorname{Spec} R` is
+unramified and {lean}`z` is a point of {lean}`Z`, then there is a local étale {lean}`R`-algebra
+$`E`, whose closed point lies over the image of {lean}`z`, such that on every base change $`Z'` of
+{lean}`Z` along $`\operatorname{Spec} E \longrightarrow \operatorname{Spec} R`, with projections
+$`p : Z' \longrightarrow Z` and $`g' : Z' \longrightarrow \operatorname{Spec} E`, some open
+subscheme $`\sigma : W \longrightarrow Z'` maps isomorphically onto an open subscheme of {lean}`Z`
+under $`p` and is a closed subscheme of $`\operatorname{Spec} E` under $`g'`, and contains a point
+above {lean}`z` mapping to the closed point of $`\operatorname{Spec} E`. -/
 theorem exists_isClosedImmersion_of_isPullback_isLocalRing_etale [Finite (PrimeSpectrum R)]
     (g : Z ⟶ Spec (.of R)) [Unramified g] (z : Z) :
     ∃ (E : Type u) (_ : CommRing E) (_ : IsLocalRing E) (_ : Algebra R E) (_ : Algebra.Etale R E),
