@@ -11,45 +11,48 @@ public import TauCeti.Topology.ContinuousMap.CodRestrict
 import TauCeti.Algebra.Category.ModuleCat.AB
 import TauCeti.Algebra.Category.ModuleCat.FilteredColimits
 import TauCeti.Algebra.Homology.ShortComplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of normalized cubical chains along path components
 
-Let `κ : X → ι` be a function that is constant along paths, such as the path component of a point,
-or the path component of its image under a continuous map `p : X → B`. A singular cube is path
-connected, so `κ` is constant on it, and the cube is a cube of exactly one of the pieces
-`κ ⁻¹' {i}`. Hence the normalized cubical chain complex of `X` is the coproduct of the normalized
-cubical chain complexes of the pieces, with the push-forwards along the inclusions as the cofan
-legs (`TauCeti.isColimitCofanNormalizedCubicalChainComplex`). No openness or closedness of the
-pieces is needed: the topology of a piece is the subspace topology, and a cube with values in a
-piece is continuous into it. So `X` need not be the disjoint union of the pieces as a space, which
-is the situation of the additivity of relative cubical homology
-(`TopPair.isColimitCofanCubicalHomologyOfIsColimit`).
+Let $`\kappa : X \to \iota` be a function that is constant along paths, such as the path component
+of a point, or the path component of its image under a continuous map $`p : X \to B`. A singular
+cube is path connected, so $`\kappa` is constant on it, and the cube is a cube of exactly one of the
+pieces {forward_lean}`κ ⁻¹' {i}`. Hence the normalized cubical chain complex of $`X` is the
+coproduct of the normalized cubical chain complexes of the pieces, with the push-forwards along the
+inclusions as the cofan legs ({forward}`TauCeti.isColimitCofanNormalizedCubicalChainComplex`). No
+openness or closedness of the pieces is needed: the topology of a piece is the subspace topology,
+and a cube with values in a piece is continuous into it. So $`X` need not be the disjoint union of
+the pieces as a space, which is the situation of the additivity of relative cubical homology
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Additivity")}`TauCeti.TopPair.isColimitCofanCubicalHomologyOfIsColimit`).
 
 For the fibres of a map over the path components of its base, this splits the chains of the total
 space into the chains over the components, which is how a statement about a path-connected base
 extends to an arbitrary base.
 
-For the same reason a directed family of unions of path components `S j` covering `X` exhausts the
-homology of `X`, although it need not absorb the compact subsets of `X`: every cube lies in some
-`S j`, so every chain, and every homology class, comes from a single `S j`
-(`TauCeti.exists_homologyMap_normalizedCubicalChainComplex_map_subtypeVal_eq`).
+For the same reason a directed family of unions of path components $`S(j)` covering $`X` exhausts
+the homology of $`X`, although it need not absorb the compact subsets of $`X`: every cube lies in
+some $`S(j)`, so every chain, and every homology class, comes from a single $`S(j)`
+({forward}`TauCeti.exists_homologyMap_normalizedCubicalChainComplex_map_subtypeVal_eq`).
 
 ## Main results
 
-* `TauCeti.isColimitCofanNormalizedCubicalChain`: in each dimension, the normalized cubical chains
-  of `X` are the coproduct of those of the pieces `κ ⁻¹' {i}`.
-* `TauCeti.isColimitCofanNormalizedCubicalChainComplex`: the same for the chain complexes.
-* `TauCeti.isSplitMono_normalizedCubicalChainComplex_map_subtypeVal` and
-  `TauCeti.mono_homologyMap_normalizedCubicalChainComplex_map_subtypeVal`: the chains, and the
-  homology, of a union of path components are a direct summand of those of `X`.
-* `TauCeti.exists_homologyMap_normalizedCubicalChainComplex_map_subtypeVal_eq`: when `X` is the
-  directed union of unions of path components `S j`, every homology class of `X` comes from some
-  `S j`.
+* {forward}`TauCeti.isColimitCofanNormalizedCubicalChain`: in each dimension, the normalized cubical
+  chains of $`X` are the coproduct of those of the pieces {forward_lean}`κ ⁻¹' {i}`.
+* {forward}`TauCeti.isColimitCofanNormalizedCubicalChainComplex`: the same for the chain complexes.
+* {forward}`TauCeti.isSplitMono_normalizedCubicalChainComplex_map_subtypeVal` and
+  {forward}`TauCeti.mono_homologyMap_normalizedCubicalChainComplex_map_subtypeVal`: the chains, and
+  the homology, of a union of path components are a direct summand of those of $`X`.
+* {forward}`TauCeti.exists_homologyMap_normalizedCubicalChainComplex_map_subtypeVal_eq`: when $`X`
+  is the directed union of unions of path components $`S(j)`, every homology class of $`X` comes
+  from some $`S(j)`.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -68,8 +71,9 @@ namespace NormalizedCubicalChain
 
 variable (R : Type u) [Ring R]
 
-/-- The class of a singular cube with values in the piece `κ ⁻¹' {i}`, read as a cube of that piece
-and sent along the leg of a cofan, does not depend on how the index of the piece is written. -/
+/-- The class of a singular cube with values in the piece {lean}`κ ⁻¹' {i}`, read as a cube of that
+piece and sent along the leg of a cofan, does not depend on how the index of the piece is written.
+-/
 private theorem inj_ofCube_codRestrict_congr {n : ℕ}
     (s : Cofan fun i ↦ ModuleCat.of R (NormalizedCubicalChain (κ ⁻¹' {i} : Set X) R n))
     (c : SingularCube X n) {i j : ι} (e : i = j) (hi : ∀ t, c t ∈ κ ⁻¹' {i})
@@ -81,13 +85,14 @@ private theorem inj_ofCube_codRestrict_congr {n : ℕ}
 variable (hκ : ∀ ⦃x y : X⦄, Joined x y → κ x = κ y)
 
 include hκ in
-/-- A singular cube has values in the piece `κ ⁻¹' {i}` of its value at `0`. -/
+/-- A singular cube has values in the piece {forward_lean}`κ ⁻¹' {i}` of its value at $`0`. -/
 private theorem mem_preimage_apply_zero {n : ℕ} (c : SingularCube X n)
     (t : Fin n → unitInterval) : c t ∈ κ ⁻¹' {κ (c 0)} :=
   Set.mem_singleton_iff.2 (SingularCube.apply_eq_apply_zero_of_joined κ hκ c t)
 
-/-- The linear map out of the normalized `n`-chains of `X` determined by a cofan of the chains of
-the pieces: a cube goes, through the leg of the piece containing it, to its class there. -/
+/-- The linear map out of the normalized {lean}`n`-chains of {lean}`X` determined by a cofan of the
+chains of the pieces: a cube goes, through the leg of the piece containing it, to its class there.
+-/
 private def piecesDesc {n : ℕ}
     (s : Cofan fun i ↦ ModuleCat.of R (NormalizedCubicalChain (κ ⁻¹' {i} : Set X) R n)) :
     NormalizedCubicalChain X R n →ₗ[R] s.pt :=
@@ -97,7 +102,7 @@ private def piecesDesc {n : ℕ}
         Subtype.val_injective (c.codRestrict (κ ⁻¹' {κ (c 0)}) (mem_preimage_apply_zero hκ c))).1
       rw [ofCube_eq_zero R (hc' (by rwa [ContinuousMap.subtypeVal_comp_codRestrict])), map_zero]
 
-/-- `piecesDesc` sends a cube with values in `κ ⁻¹' {i}` along the leg of `i`. -/
+/-- {name}`piecesDesc` sends a cube with values in {lean}`κ ⁻¹' {i}` along the leg of {lean}`i`. -/
 private theorem piecesDesc_ofCube {n : ℕ}
     (s : Cofan fun i ↦ ModuleCat.of R (NormalizedCubicalChain (κ ⁻¹' {i} : Set X) R n))
     (c : SingularCube X n) {i : ι} (hi : ∀ t, c t ∈ κ ⁻¹' {i}) :
@@ -108,9 +113,10 @@ private theorem piecesDesc_ofCube {n : ℕ}
 end NormalizedCubicalChain
 
 open NormalizedCubicalChain in
-/-- **Additivity of normalized cubical chains.** Let `κ : X → ι` be constant along paths. In each
-dimension, the normalized cubical chains of `X` are the coproduct of the normalized cubical chains
-of the pieces `κ ⁻¹' {i}`, with the push-forwards along the inclusions as the cofan legs. -/
+/-- *Additivity of normalized cubical chains.* Let $`\kappa : X \to \iota` be constant along paths.
+In each dimension, the normalized cubical chains of {lean}`X` are the coproduct of the normalized
+cubical chains of the pieces {forward_lean}`κ ⁻¹' {i}`, with the push-forwards along the inclusions
+as the cofan legs. -/
 def isColimitCofanNormalizedCubicalChain (R : Type u) [Ring R]
     (hκ : ∀ ⦃x y : X⦄, Joined x y → κ x = κ y) (n : ℕ) :
     IsColimit (Cofan.mk (ModuleCat.of R (NormalizedCubicalChain X R n)) fun i ↦
@@ -126,10 +132,11 @@ def isColimitCofanNormalizedCubicalChain (R : Type u) [Ring R]
       rw [ModuleCat.hom_ofHom, piecesDesc_ofCube R hκ s c (mem_preimage_apply_zero hκ c), ← hm]
       simp)
 
-/-- **Additivity of the normalized cubical chain complex.** Let `κ : X → ι` be constant along
-paths, for instance the path component of the image of a point under a continuous map. The
-normalized cubical chain complex of `X` is the coproduct of the normalized cubical chain complexes
-of the pieces `κ ⁻¹' {i}`, with the push-forwards along the inclusions as the cofan legs. -/
+/-- *Additivity of the normalized cubical chain complex.* Let $`\kappa : X \to \iota` be constant
+along paths, for instance the path component of the image of a point under a continuous map. The
+normalized cubical chain complex of {lean}`X` is the coproduct of the normalized cubical chain
+complexes of the pieces {forward_lean}`κ ⁻¹' {i}`, with the push-forwards along the inclusions as
+the cofan legs. -/
 def isColimitCofanNormalizedCubicalChainComplex (R : Type u) [Ring R]
     (hκ : ∀ ⦃x y : X⦄, Joined x y → κ x = κ y) :
     IsColimit (Cofan.mk ((normalizedCubicalChainComplex R).obj (TopCat.of X)) fun i ↦
@@ -139,10 +146,11 @@ def isColimitCofanNormalizedCubicalChainComplex (R : Type u) [Ring R]
     (isColimitMapCoconeCofanMkEquiv (HomologicalComplex.eval _ _ n) _ _).symm
       (isColimitCofanNormalizedCubicalChain R hκ n)
 
-/-- **The chains on a union of path components split off.** Let `S` be a union of path components
-of `X`. The push-forward of normalized cubical chains along the inclusion of `S` is a split
-monomorphism of chain complexes: the chains of `X` are the direct sum of the chains of `S` and of
-the chains of its complement (`TauCeti.isColimitCofanNormalizedCubicalChainComplex`). -/
+/-- *The chains on a union of path components split off.* Let {lean}`S` be a union of path
+components of {lean}`X`. The push-forward of normalized cubical chains along the inclusion of
+{lean}`S` is a split monomorphism of chain complexes: the chains of {lean}`X` are the direct sum of
+the chains of {lean}`S` and of the chains of its complement
+({name}`TauCeti.isColimitCofanNormalizedCubicalChainComplex`). -/
 theorem isSplitMono_normalizedCubicalChainComplex_map_subtypeVal (R : Type u) [Ring R]
     {S : Set X} (hS : ∀ ⦃x y : X⦄, Joined x y → x ∈ S → y ∈ S) :
     IsSplitMono ((normalizedCubicalChainComplex R).map
@@ -177,9 +185,9 @@ theorem isSplitMono_normalizedCubicalChainComplex_map_subtypeVal (R : Type u) [R
     rw [Category.assoc, reassoc_of% hr, ← Functor.map_comp, e.hom_inv_id,
       CategoryTheory.Functor.map_id]⟩
 
-/-- **The homology of a union of path components injects.** Let `S` be a union of path components
-of `X`. The map `Hₙ(S) → Hₙ(X)` induced by the inclusion is injective, since `Hₙ(S)` is a direct
-summand of `Hₙ(X)`. -/
+/-- *The homology of a union of path components injects.* Let {lean}`S` be a union of path
+components of {lean}`X`. The map $`H_n(S) \to H_n(X)` induced by the inclusion is injective, since
+$`H_n(S)` is a direct summand of $`H_n(X)`. -/
 theorem mono_homologyMap_normalizedCubicalChainComplex_map_subtypeVal (R : Type u) [Ring R]
     {S : Set X} (hS : ∀ ⦃x y : X⦄, Joined x y → x ∈ S → y ∈ S) (n : ℕ) :
     Mono (HomologicalComplex.homologyMap ((normalizedCubicalChainComplex R).map
@@ -225,11 +233,11 @@ private theorem exists_mem_range_map_subtypeVal {n : ℕ} (x : NormalizedCubical
     exact ⟨⟨c t, hjoined j ((PathConnectedSpace.joined 0 t).map c.continuous) hj⟩, rfl⟩
 
 include hS hjoined hcover in
-/-- **Homology of a directed union of unions of path components.** Let `S j` be a monotone family,
-over a directed index, of unions of path components of `X` covering `X`. Every class of the
-cubical homology `Hₙ(X)` comes from some `Hₙ(S j)`. The `S j` need be neither open nor closed, and
-need not absorb the compact subsets of `X`: a cube is path connected, so it lies in a member as
-soon as one of its points does. -/
+/-- *Homology of a directed union of unions of path components.* Let $`S(j)` be a monotone family,
+over a directed index, of unions of path components of {lean}`X` covering {lean}`X`. Every class of
+the cubical homology $`H_n(X)` comes from some $`H_n(S j)`. The $`S(j)` need be neither open nor
+closed, and need not absorb the compact subsets of {lean}`X`: a cube is path connected, so it lies
+in a member as soon as one of its points does. -/
 theorem exists_homologyMap_normalizedCubicalChainComplex_map_subtypeVal_eq (n : ℕ)
     (z : ((normalizedCubicalChainComplex R).obj (TopCat.of X)).homology n) :
     ∃ (j : J) (w : ((normalizedCubicalChainComplex R).obj (TopCat.of (S j))).homology n),

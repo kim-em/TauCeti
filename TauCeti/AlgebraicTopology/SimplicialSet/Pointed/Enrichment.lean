@@ -7,22 +7,28 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialCategory.SimplicialObject
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplicial category of pointed simplicial sets
 
-The based mapping simplicial sets form the hom objects of a native `SimplicialCategory`
-structure on `PointedSSet`. Composition is composition of the based families of maps,
-and the ordinary morphisms identify with its vertices. The hom objects are the underlying
-simplicial sets of the existing pointed internal hom, so its tensors and cotensors use
+The based mapping simplicial sets form the hom objects of a native
+{name (full := CategoryTheory.SimplicialCategory)}`SimplicialCategory` structure on
+{forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet`. Composition is composition of the based
+families of maps, and the ordinary morphisms identify with its vertices. The hom objects are the
+underlying simplicial sets of the existing pointed internal hom, so its tensors and cotensors use
 this same enrichment.
 
-The construction restricts Mathlib's `SimplicialObject` enrichment, whose simplices are
-`Functor.HomObj` families, to the subcomplex of families preserving the basepoint.
+The construction restricts Mathlib's
+{name (full := CategoryTheory.SimplicialObject)}`SimplicialObject` enrichment, whose simplices are
+{name (full := CategoryTheory.Functor.HomObj)}`Functor.HomObj` families, to the subcomplex of
+families preserving the basepoint.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter I.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter I.
 -/
 
 public section
@@ -117,7 +123,8 @@ lemma eHomWhiskerLeft_eq (X : PointedSSet.{u}) (g : Y ⟶ Z) :
     eHomWhiskerLeft SSet X g = ((PointedSSet.ihom X).map g).right := (rfl)
 
 /-- Enriched precomposition evaluates a family on the image of each simplex. This is not a
-`simp` lemma: `eHomWhiskerRight_eq` rewrites precomposition to the pointed internal hom. -/
+{tactic}`simp` lemma: {forward}`eHomWhiskerRight_eq` rewrites precomposition to the pointed internal
+hom. -/
 lemma eHomWhiskerRight_app_coe_app_apply (f : X ⟶ Y) (Z : PointedSSet.{u})
     {n m : SimplexCategoryᵒᵖ} (φ : (Y ⟶[SSet] Z).obj n) (g : n ⟶ m)
     (x : X.right.obj m) :

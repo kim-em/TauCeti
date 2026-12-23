@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.Anodyne
 public import TauCeti.AlgebraicTopology.SimplicialSet.Factorization
 import Mathlib.CategoryTheory.LiftingProperties.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators for monomorphisms of marked simplicial sets
@@ -16,19 +19,20 @@ The cofibrations in the Cartesian and coCartesian marked models are the underlyi
 monomorphisms. Here we construct their weak factorization system before choosing a
 class of weak equivalences.
 
-* `markedCofibrationGenerators` consists of minimally marked boundary inclusions and
-  the map marking the edge of `Δ[1]`.
-* `rlp_markedCofibrationGenerators_iff` identifies the right class as the underlying
-  trivial fibrations that reflect marked edges. In particular any underlying lift
-  against a monomorphism automatically preserves markings.
-* `markedFactorization` lifts a simplicial functorial factorization by pulling back
-  markings along the second map. This gives a functorial weak factorization system.
-* `markedAnodyneExtensions_le_monomorphisms` shows all marked anodyne maps are
-  cofibrations.
+* {forward (full := TauCeti.MarkedSSet.markedCofibrationGenerators)}`markedCofibrationGenerators`
+  consists of minimally marked boundary inclusions and the map marking the edge of $`\Delta[1]`.
+* {forward (full := TauCeti.MarkedSSet.rlp_markedCofibrationGenerators_iff)}`rlp_markedCofibrationGenerators_iff`
+  identifies the right class as the underlying trivial fibrations that reflect marked edges. In
+  particular any underlying lift against a monomorphism automatically preserves markings.
+* {forward (full := TauCeti.MarkedSSet.markedFactorization)}`markedFactorization` lifts a simplicial
+  functorial factorization by pulling back markings along the second map. This gives a functorial
+  weak factorization system.
+* {forward (full := TauCeti.MarkedSSet.markedAnodyneExtensions_le_monomorphisms)}`markedAnodyneExtensions_le_monomorphisms`
+  shows all marked anodyne maps are cofibrations.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §3.1.3.
+* J. Lurie, _Higher Topos Theory_, §3.1.3.
 
 -/
 
@@ -43,12 +47,12 @@ namespace TauCeti.MarkedSSet
 variable {X Y : MarkedSSet.{u}}
 
 /-- The generating cofibrations of marked simplicial sets are flat boundary
-inclusions together with the morphism marking the nondegenerate edge of `Δ[1]`. -/
+inclusions together with the morphism marking the nondegenerate edge of $`\Delta[1]`. -/
 inductive markedCofibrationGenerators : MorphismProperty MarkedSSet.{u} where
   | boundary (n : ℕ) : markedCofibrationGenerators (flat.map ∂Δ[n].ι)
   | marking : markedCofibrationGenerators (flatToSharp.app Δ[1])
 
-/-- The generating cofibrations form a small family indexed by `Option ℕ`. -/
+/-- The generating cofibrations form a small family indexed by {lean}`Option ℕ`. -/
 instance : MorphismProperty.IsSmall.{u} markedCofibrationGenerators.{u} := by
   let G : Option ℕ → Arrow MarkedSSet.{u}
     | none => Arrow.mk (flatToSharp.app Δ[1])
@@ -79,7 +83,8 @@ lemma markedCofibrationGenerators_le_monomorphisms :
   | boundary n => rw [flat_map_hom]; exact inferInstanceAs (Mono ∂Δ[n].ι)
   | marking => rw [flatToSharp_app_hom]; exact inferInstanceAs (Mono (𝟙 Δ[1]))
 
-/-- Lifting against `Δ[1]♭ ⟶ Δ[1]♯` is equivalent to reflecting marked edges. -/
+/-- Lifting against $`\Delta[1]^\flat \to \Delta[1]^\sharp` is equivalent to reflecting marked
+edges. -/
 theorem hasLiftingProperty_marking_iff (p : X ⟶ Y) :
     HasLiftingProperty (flatToSharp.app Δ[1]) p ↔
       ∀ e : X.toSSet _⦋1⦌, p.hom.app _ e ∈ Y.marked → e ∈ X.marked := by

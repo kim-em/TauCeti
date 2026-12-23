@@ -8,36 +8,41 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.NatTrans
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly contractible nerves
 
-A natural transformation `η : F ⟶ G` induces a simplicial homotopy from `nerveMap F` to
-`nerveMap G` (`CategoryTheory.NatTrans.nerveHomotopy`). Homotopy of maps into a Kan complex is
-an equivalence relation, so functors joined by a zigzag of natural transformations, in either
-direction, induce homotopic maps into every Kan complex after composing with a map out of the
-nerve of their target (`CategoryTheory.Zigzag.nonempty_homotopy_nerveMap_comp`).
+A natural transformation $`\eta : F \longrightarrow G` induces a simplicial homotopy from
+$`\operatorname{nerveMap}(F)` to $`\operatorname{nerveMap}(G)`
+({name}`CategoryTheory.NatTrans.nerveHomotopy`). Homotopy of maps into a Kan complex is an
+equivalence relation, so functors joined by a zigzag of natural transformations, in either
+direction, induce homotopic maps into every Kan complex after composing with a map out of the nerve
+of their target ({forward}`CategoryTheory.Zigzag.nonempty_homotopy_nerveMap_comp`).
 
 Hence a category whose identity functor is joined by a zigzag to a constant functor has a weakly
-contractible nerve (`CategoryTheory.Zigzag.isWeaklyContractible_nerve`): every map from
-the nerve to a Kan complex is homotopic to a constant map. In particular this holds for a
-category with a terminal or an initial object
-(`CategoryTheory.Limits.IsTerminal.isWeaklyContractible_nerve`,
-`CategoryTheory.Limits.IsInitial.isWeaklyContractible_nerve`). This is the simplicial form of
-Quillen's observation that such categories have contractible classifying spaces
-(`TauCeti.CategoryTheory.contractibleSpace_classifyingSpace_of_zigzag`).
+contractible nerve ({forward}`CategoryTheory.Zigzag.isWeaklyContractible_nerve`): every map from the
+nerve to a Kan complex is homotopic to a constant map. In particular this holds for a category with
+a terminal or an initial object
+({forward}`CategoryTheory.Limits.IsTerminal.isWeaklyContractible_nerve`,
+{forward}`CategoryTheory.Limits.IsInitial.isWeaklyContractible_nerve`). This is the simplicial form
+of Quillen's observation that such categories have contractible classifying spaces
+({name (scope := "TauCeti.AlgebraicTopology.ClassifyingSpace.Category.Homotopy")}`TauCeti.CategoryTheory.contractibleSpace_classifyingSpace_of_zigzag`).
 
-For an endofunctor `J` of `D` with natural transformations `ι : J ⟶ 𝟭 D` and `τ` from `J` to a
-constant functor, the category `StructuredArrow x (Functor.diag D)` of objects `Y` with maps
-`x.1 ⟶ Y` and `x.2 ⟶ Y` has a weakly contractible nerve whenever the components of `ι` at `x.1`
-and `x.2` are split epimorphisms
-(`CategoryTheory.Functor.isWeaklyContractible_nerve_structuredArrow_diag`): applying `J` and
-precomposing with sections of `ι` gives an endofunctor of this category, which `ι` and `τ` join to
-the identity functor and to a constant functor.
+For an endofunctor $`J` of $`D` with natural transformations $`\iota : J \longrightarrow 𝟭 D` and
+$`\tau` from $`J` to a constant functor, the category
+$`\operatorname{StructuredArrow}(x, \operatorname{diag}(D))` of objects $`Y` with maps
+$`x_1 \longrightarrow Y` and $`x_2 \longrightarrow Y` has a weakly contractible nerve whenever the
+components of $`\iota` at $`x_1` and $`x_2` are split epimorphisms
+({forward}`CategoryTheory.Functor.isWeaklyContractible_nerve_structuredArrow_diag`): applying $`J`
+and precomposing with sections of $`\iota` gives an endofunctor of this category, which $`\iota` and
+$`\tau` join to the identity functor and to a constant functor.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, Prop. 2 and
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, Prop. 2 and
   its Corollaries 1 and 2.
 -/
 
@@ -51,9 +56,9 @@ namespace CategoryTheory.Zigzag
 
 variable {C D : Type u} [Category.{v} C] [Category.{v} D]
 
-/-- Functors joined by a zigzag of natural transformations induce homotopic maps from the nerve
-of the source to a Kan complex `Z`, after composition with any map `g` from the nerve of the
-target to `Z`. -/
+/-- Functors joined by a zigzag of natural transformations induce homotopic maps from the nerve of
+the source to a Kan complex {lean}`Z`, after composition with any map {lean}`g` from the nerve of
+the target to {lean}`Z`. -/
 theorem nonempty_homotopy_nerveMap_comp {F G : C ⥤ D} (h : Zigzag F G)
     {Z : SSet.{max u v}} [KanComplex Z] (g : nerve D ⟶ Z) :
     Nonempty (Homotopy (nerveMap F ≫ g) (nerveMap G ≫ g)) := by
@@ -116,20 +121,22 @@ section StructuredArrowDiag
 variable {D : Type u} [Category.{v} D] (J : D ⥤ D) (ι : J ⟶ 𝟭 D) {d : D}
   (τ : J ⟶ (Functor.const D).obj d) (x : D × D) [IsSplitEpi (ι.app x.1)] [IsSplitEpi (ι.app x.2)]
 
-/-- The endofunctor of `StructuredArrow x (Functor.diag D)` applying `J` to an object `Y` with
-maps `x.1 ⟶ Y` and `x.2 ⟶ Y`, precomposed with the sections of `ι` at `x.1` and `x.2`. -/
+/-- The endofunctor of {lean}`StructuredArrow x (Functor.diag D)` applying {lean}`J` to an object
+$`Y` with maps $`x_1 \longrightarrow Y` and $`x_2 \longrightarrow Y`, precomposed with the sections
+of {lean}`ι` at {lean}`x.1` and {lean}`x.2`. -/
 private noncomputable def coneFunctor :
     StructuredArrow x (Functor.diag D) ⥤ StructuredArrow x (Functor.diag D) :=
   -- The composites `Functor.diag D ⋙ J.prod J` and `J ⋙ Functor.diag D` agree by definition.
   StructuredArrow.map₂ (F := J) (G := J.prod J)
     (section_ (ι.app x.1) ×ₘ section_ (ι.app x.2)) (𝟙 (J ⋙ Functor.diag D))
 
-/-- The object `d` of `StructuredArrow x (Functor.diag D)`, with the maps given by `τ`. -/
+/-- The object {lean}`d` of {lean}`StructuredArrow x (Functor.diag D)`, with the maps given by
+{lean}`τ`. -/
 private noncomputable def coneObj : StructuredArrow x (Functor.diag D) :=
   StructuredArrow.mk (Y := d)
     ((section_ (ι.app x.1) ≫ τ.app x.1) ×ₘ (section_ (ι.app x.2) ≫ τ.app x.2))
 
-/-- `ι` gives a natural transformation from `coneFunctor` to the identity functor. -/
+/-- {lean}`ι` gives a natural transformation from {name}`coneFunctor` to the identity functor. -/
 private noncomputable def coneFunctorToId : coneFunctor J ι x ⟶ 𝟭 _ where
   app A := StructuredArrow.homMk (ι.app A.right) (by
     have h₁ := ι.naturality A.hom.1
@@ -138,7 +145,8 @@ private noncomputable def coneFunctorToId : coneFunctor J ι x ⟶ 𝟭 _ where
     ext <;> simp [coneFunctor, h₁, h₂])
   naturality _ _ φ := by ext; exact ι.naturality φ.right
 
-/-- `τ` gives a natural transformation from `coneFunctor` to the constant functor at `coneObj`. -/
+/-- {lean}`τ` gives a natural transformation from {name}`coneFunctor` to the constant functor at
+{name}`coneObj`. -/
 private noncomputable def coneFunctorToConst :
     coneFunctor J ι x ⟶ (Functor.const _).obj (coneObj J ι τ x) where
   app A := StructuredArrow.homMk (τ.app A.right) (by
@@ -149,10 +157,12 @@ private noncomputable def coneFunctorToConst :
   naturality _ _ φ := by ext; exact τ.naturality φ.right
 
 include ι τ in
-/-- Let `J` be an endofunctor of `D` with natural transformations `ι : J ⟶ 𝟭 D` and `τ` from `J`
-to the constant functor at `d`. If the components of `ι` at the two components of `x : D × D` are
-split epimorphisms, then the category of objects `Y` with maps `x.1 ⟶ Y` and `x.2 ⟶ Y` has a
-weakly contractible nerve: `ι` and `τ` join its identity functor to a constant functor. -/
+/-- Let {lean}`J` be an endofunctor of {lean}`D` with natural transformations
+$`\iota : J \longrightarrow 𝟭 D` and {lean}`τ` from {lean}`J` to the constant functor at {lean}`d`.
+If the components of {lean}`ι` at the two components of $`x : D \times D` are split epimorphisms,
+then the category of objects $`Y` with maps $`x_1 \longrightarrow Y` and $`x_2 \longrightarrow Y`
+has a weakly contractible nerve: {lean}`ι` and {lean}`τ` join its identity functor to a constant
+functor. -/
 theorem isWeaklyContractible_nerve_structuredArrow_diag :
     IsWeaklyContractible (nerve (StructuredArrow x (Functor.diag D))) :=
   Zigzag.isWeaklyContractible_nerve (c := coneObj J ι τ x)

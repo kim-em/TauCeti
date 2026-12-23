@@ -7,49 +7,58 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.FiberHomotopy.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Kunneth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative homology of a space fibre homotopy trivial over a cube
 
-Let `π : Y → Iᵐ⁺¹` be a space over a cube of positive dimension, and `e` a fibre homotopy
-equivalence over the cube from the product `Iᵐ⁺¹ × F` to `Y`. Then `e` identifies the homology of
-the fibre `F` with the relative homology of `Y` over the boundary of the cube, up to the shift by
-the dimension of the cube:
+Let $`\pi : Y \to I^{m+1}` be a space over a cube of positive dimension, and $`e` a fibre homotopy
+equivalence over the cube from the product $`I^{m+1} \times F` to $`Y`. Then $`e` identifies the
+homology of the fibre $`F` with the relative homology of $`Y` over the boundary of the cube, up to
+the shift by the dimension of the cube:
 
-`H_q(F; k) ≃ₗ[k] H_{q+m+1}(Y, π⁻¹ ∂Iᵐ⁺¹; k)`,  `[z] ↦ [e_*(z × [Iᵐ⁺¹])]`,
+$`H_q(F; k) \simeq_{k} H_{q+m+1}(Y, \pi^{-1} \partial I^{m+1}; k)`,
+$`[z] \mapsto [e_*(z \times [I^{m+1}])]`,
 
-over every commutative ring `k` (`TauCeti.FiberHomotopyEquiv.cubicalHomologyCubeBoundaryEquiv`,
-`TauCeti.FiberHomotopyEquiv.isCubicalRepresentative_cubicalHomologyCubeBoundaryEquiv`), where
-`z × [Iᵐ⁺¹]` is the cross product of `z` with the identity cube, read in `Iᵐ⁺¹ × F` after
-interchanging the factors. Below degree `m + 1` the relative homology vanishes
-(`TauCeti.FiberHomotopyEquiv.isZero_cubicalHomology_of_lt`).
+over every commutative ring $`k`
+({forward}`TauCeti.FiberHomotopyEquiv.cubicalHomologyCubeBoundaryEquiv`,
+{forward}`TauCeti.FiberHomotopyEquiv.isCubicalRepresentative_cubicalHomologyCubeBoundaryEquiv`),
+where $`z \times [I^{m+1}]` is the cross product of $`z` with the identity cube, read in
+$`I^{m+1} \times F` after interchanging the factors. Below degree $`m + 1` the relative homology
+vanishes ({forward}`TauCeti.FiberHomotopyEquiv.isZero_cubicalHomology_of_lt`).
 
-The map of pairs `F × (Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (Y, π⁻¹ ∂Iᵐ⁺¹)` of `e` induces isomorphisms of relative
-homology (`TauCeti.FiberHomotopyEquiv.relativeCubicalChainHomotopyEquiv`), and the relative Künneth
-theorem for the cube pair (`TauCeti.cubicalHomologyCubeBoundaryPairProdLeftEquiv`) identifies the
-classes `z × [Iᵐ⁺¹]` with the homology of `F`.
+The map of pairs
+$`F \times (I^{m+1}, \partial I^{m+1}) \longrightarrow (Y, \pi^{-1} \partial I^{m+1})` of $`e`
+induces isomorphisms of relative homology
+({name}`TauCeti.FiberHomotopyEquiv.relativeCubicalChainHomotopyEquiv`), and the relative Künneth
+theorem for the cube pair ({name}`TauCeti.cubicalHomologyCubeBoundaryPairProdLeftEquiv`) identifies
+the classes $`z \times [I^{m+1}]` with the homology of $`F`.
 
-A continuous family of paths from a base point to the points of a map `f : Iᵐ⁺¹ → B` trivializes the
-pullback along `f` of a path fibration up to fibre homotopy, as for the based path fibration
-(`TauCeti.MoorePathPullback.fiberHomotopyEquiv`) or the Moore-path replacement of any map
-(`TauCeti.MooreReplacementPullback.fiberHomotopyEquiv`). This is the computation of the relative
-homology of such a pullback over one cell.
+A continuous family of paths from a base point to the points of a map $`f : I^{m+1} \to B`
+trivializes the pullback along $`f` of a path fibration up to fibre homotopy, as for the based path
+fibration
+({name (scope := "TauCeti.Topology.PathSpace.Moore.Pullback")}`TauCeti.MoorePathPullback.fiberHomotopyEquiv`)
+or the Moore-path replacement of any map
+({name (scope := "TauCeti.Topology.PathSpace.Moore.Replacement.Pullback")}`TauCeti.MooreReplacementPullback.fiberHomotopyEquiv`).
+This is the computation of the relative homology of such a pullback over one cell.
 
 ## Main definitions
 
-* `TauCeti.FiberHomotopyEquiv.cubicalHomologyCubeBoundaryEquiv e k q`: the isomorphism
-  `H_q(F; k) ≃ₗ[k] H_{q+m+1}(Y, π⁻¹ ∂Iᵐ⁺¹; k)`.
+* {forward}`TauCeti.FiberHomotopyEquiv.cubicalHomologyCubeBoundaryEquiv` applied to $`e`, $`k` and
+  $`q`: the isomorphism $`H_q(F; k) \simeq_{k} H_{q+m+1}(Y, \pi^{-1} \partial I^{m+1}; k)`.
 
 ## Main results
 
-* `TauCeti.FiberHomotopyEquiv.isCubicalRepresentative_cubicalHomologyCubeBoundaryEquiv`: for a
-  cycle `z` of `F`, the chain `e_*(z × [Iᵐ⁺¹])` represents the image of `[z]`.
-* `TauCeti.FiberHomotopyEquiv.isZero_cubicalHomology_of_lt`: the relative homology vanishes below
-  degree `m + 1`.
+* {forward}`TauCeti.FiberHomotopyEquiv.isCubicalRepresentative_cubicalHomologyCubeBoundaryEquiv`:
+  for a cycle $`z` of $`F`, the chain $`e_*(z \times [I^{m+1}])` represents the image of $`[z]`.
+* {forward}`TauCeti.FiberHomotopyEquiv.isZero_cubicalHomology_of_lt`: the relative homology vanishes
+  below degree $`m + 1`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1 and §7.2.
@@ -67,7 +76,7 @@ variable {F Y : Type} [TopologicalSpace F] [TopologicalSpace Y] {m : ℕ}
   (e : FiberHomotopyEquiv (ContinuousMap.fst : C((Fin (m + 1) → I) × F, Fin (m + 1) → I)) π)
   (k : Type) [CommRing k]
 
-/-- `e`, with the fibre factor first. -/
+/-- {lean}`e`, with the fibre factor first. -/
 private def fiberFirst :
     FiberHomotopyEquiv (ContinuousMap.snd : C(F × (Fin (m + 1) → I), Fin (m + 1) → I)) π :=
   (FiberHomotopyEquiv.ofHomeomorph (Homeomorph.prodComm _ _) rfl).trans e
@@ -76,15 +85,17 @@ private theorem fiberFirst_toFun :
     (fiberFirst e).toFun = e.toFun.comp ContinuousMap.prodSwap :=
   ContinuousMap.ext fun _ ↦ by simp [fiberFirst, Prod.swap]
 
-/-- The map of pairs `F × (Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (Y, π⁻¹ ∂Iᵐ⁺¹)` of `e`. -/
+/-- The map of pairs
+$`F \times (I^{m+1}, \partial I^{m+1}) \longrightarrow (Y, \pi^{-1} \partial I^{m+1})` of {lean}`e`.
+-/
 private def cubeBoundaryPairMap :
     (cubeBoundaryPair.{0} (m + 1)).prodLeft (TopCat.of F) ⟶
       TopPair.ofSubset (X := TopCat.of Y) (π ⁻¹' Cube.boundary (Fin (m + 1))) :=
   (cubeBoundaryPairProdLeftIso (TopCat.of F) (m + 1)).hom ≫
     (fiberFirst e).preimagePairMap (Cube.boundary (Fin (m + 1)))
 
-/-- On the ambient spaces, the map of pairs is `e` after interchanging the factors and lowering the
-cube coordinate out of `ULift`. -/
+/-- On the ambient spaces, the map of pairs is {lean}`e` after interchanging the factors and
+lowering the cube coordinate out of {name}`ULift`. -/
 private theorem cubeBoundaryPairMap_fst :
     (TopPair.Hom.fst (cubeBoundaryPairMap e)).hom =
       (e.toFun.comp ContinuousMap.prodSwap).comp
@@ -107,11 +118,12 @@ private theorem isIso_homologyMap_cubeBoundaryPairMap (n : ℕ) :
     infer_instance
   infer_instance
 
-/-- **The relative homology of a space fibre homotopy trivial over a cube**: a fibre homotopy
-equivalence `e` over `Iᵐ⁺¹` from `Iᵐ⁺¹ × F` to `Y` gives an isomorphism
-`H_q(F; k) ≃ₗ[k] H_{q+m+1}(Y, π⁻¹ ∂Iᵐ⁺¹; k)`, `[z] ↦ [e_*(z × [Iᵐ⁺¹])]`
-(`TauCeti.FiberHomotopyEquiv.isCubicalRepresentative_cubicalHomologyCubeBoundaryEquiv`), over
-every commutative ring `k`. -/
+/-- *The relative homology of a space fibre homotopy trivial over a cube*: a fibre homotopy
+equivalence {lean}`e` over $`I^{m+1}` from $`I^{m+1} \times F` to {lean}`Y` gives an isomorphism
+$`H_q(F; k) \simeq_{k} H_{q+m+1}(Y, \pi^{-1} \partial I^{m+1}; k)`,
+$`[z] \mapsto [e_*(z \times [I^{m+1}])]`
+({forward}`TauCeti.FiberHomotopyEquiv.isCubicalRepresentative_cubicalHomologyCubeBoundaryEquiv`),
+over every commutative ring {lean}`k`. -/
 def cubicalHomologyCubeBoundaryEquiv (q : ℕ) :
     ((normalizedCubicalChainComplex k).obj (TopCat.of F)).homology q ≃ₗ[k]
       ((TopPair.ofSubset (X := TopCat.of Y)
@@ -122,9 +134,10 @@ def cubicalHomologyCubeBoundaryEquiv (q : ℕ) :
       (q + (m + 1)))).toLinearEquiv
 
 include e in
-/-- **The relative homology of a space fibre homotopy trivial over a cube vanishes below the
-dimension of the cube**: if `Y` is fibre homotopy equivalent over `Iᵐ⁺¹` to a product
-`Iᵐ⁺¹ × F`, then `Hⱼ(Y, π⁻¹ ∂Iᵐ⁺¹; k) = 0` for `j < m + 1`, over every commutative ring `k`. -/
+/-- *The relative homology of a space fibre homotopy trivial over a cube vanishes below the
+dimension of the cube*: if {lean}`Y` is fibre homotopy equivalent over $`I^{m+1}` to a product
+$`I^{m+1} \times F`, then $`H_j(Y, \pi^{-1} \partial I^{m+1}; k) = 0` for $`j < m + 1`, over every
+commutative ring {lean}`k`. -/
 theorem isZero_cubicalHomology_of_lt {j : ℕ} (hj : j < m + 1) :
     IsZero (((TopPair.ofSubset (X := TopCat.of Y)
       (π ⁻¹' Cube.boundary (Fin (m + 1)))).cubicalChainComplex k).homology j) :=
@@ -132,8 +145,8 @@ theorem isZero_cubicalHomology_of_lt {j : ℕ} (hj : j < m + 1) :
   (isZero_cubicalHomology_cubeBoundaryPair_prodLeft_of_lt k (TopCat.of F) m hj).of_iso
     (asIso (homologyMap (TopPair.cubicalChainComplexMap k (cubeBoundaryPairMap e)) j)).symm
 
-/-- On chains, the map of pairs sends the cross product of a chain `a` of `F` with the identity
-cube of the cube model to `e_*(a × [Iᵐ⁺¹])`. -/
+/-- On chains, the map of pairs sends the cross product of a chain {lean}`a` of {lean}`F` with the
+identity cube of the cube model to $`e_*(a \times [I^{m+1}])`. -/
 private theorem map_crossProduct_upCube {q : ℕ} (a : NormalizedCubicalChain F k q) :
     NormalizedCubicalChain.map k (TopPair.Hom.fst (cubeBoundaryPairMap e)).hom (q + (m + 1))
         (NormalizedCubicalChain.crossProduct F (ULift.{0} (Fin (m + 1) → I)) k
@@ -161,10 +174,11 @@ private theorem map_crossProduct_upCube {q : ℕ} (a : NormalizedCubicalChain F 
   exact congrArg (fun φ ↦ NormalizedCubicalChain.map k φ (q + (m + 1)) _)
     (cubeBoundaryPairMap_fst e)
 
-/-- **The isomorphism `H_q(F) ≃ H_{q+m+1}(Y, π⁻¹ ∂Iᵐ⁺¹)` is `e_*(· × [Iᵐ⁺¹])`**: for a `q`-cycle
-`z` of `F`, the chain `e_*(z × [Iᵐ⁺¹])`, the push-forward along `e` (with the factors interchanged)
-of the cross product of `z` with the identity cube, is a relative cycle representing the image of
-the class of `z`. -/
+/-- *The isomorphism $`H_q(F) \simeq H_{q+m+1}(Y, \pi^{-1} \partial I^{m+1})` is
+$`e_*(\cdot \times [I^{m+1}])`*: for a {lean}`q`-cycle {lean}`z` of {lean}`F`, the chain
+$`e_*(z \times [I^{m+1}])`, the push-forward along {lean}`e` (with the factors interchanged) of the
+cross product of {lean}`z` with the identity cube, is a relative cycle representing the image of the
+class of {lean}`z`. -/
 theorem isCubicalRepresentative_cubicalHomologyCubeBoundaryEquiv (q : ℕ)
     (z : ((normalizedCubicalChainComplex k).obj (TopCat.of F)).cycles q) :
     (TopPair.ofSubset (X := TopCat.of Y)

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.Basic
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
 
+set_option doc.verso true
+
 /-!
 # Barycentric comparison and the last-vertex homotopy
 
@@ -21,7 +23,7 @@ of the subdivided boundary. This compares the two precompositions of a pointed
 simplex relative to its constant boundary.
 
 The construction follows the barycentre/last-vertex comparison in J. F. Jardine,
-*Simplicial approximation* (2004), using Mathlib's subdivision and realization.
+_Simplicial approximation_ (2004), using Mathlib's subdivision and realization.
 -/
 
 public section
@@ -37,9 +39,9 @@ namespace TauCeti.SSet
 
 open _root_.SSet
 
-/-- The realized last-vertex map is natural: realizing the subdivision of `f` and then the
+/-- The realized last-vertex map is natural: realizing the subdivision of {lean}`f` and then the
 last-vertex map of the target agrees with realizing the last-vertex map of the source and
-then `f`. -/
+then {lean}`f`. -/
 theorem toTop_map_lastVertex_naturality_apply {X Y : SSet.{u}} (f : X ⟶ Y)
     (z : toTop.obj (sd.obj X)) :
     toTop.map (lastVertex.app Y) (toTop.map (sd.map f) z) =
@@ -217,7 +219,7 @@ def sdRealizationHomotopyRel {X : Type v} [TopologicalSpace X] {n : ℕ}
     exact (hg i (sdRealizationHomotopy n (t, z))).trans
       (hg i (sdRealizationHomeomorph n z)).symm
 
-/-- The relative comparison is the original affine homotopy followed by `g`. -/
+/-- The relative comparison is the original affine homotopy followed by {lean}`g`. -/
 @[simp]
 theorem sdRealizationHomotopyRel_apply {X : Type v} [TopologicalSpace X] {n : ℕ}
     (g : C(StdSimplex ℝ (Fin (n + 2)), X)) (b : Fin (n + 2) → X)

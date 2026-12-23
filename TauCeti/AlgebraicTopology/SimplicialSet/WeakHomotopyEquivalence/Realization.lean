@@ -9,39 +9,44 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.WeakHomo
 public import TauCeti.AlgebraicTopology.SimplicialSet.Factorization
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.PrismRealization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak homotopy equivalences realize to homotopy equivalences
 
-A map `f : X ⟶ Y` of simplicial sets is a weak homotopy equivalence in the sense of
-`SSet.IsWeakHomotopyEquivalence` when it induces a bijection on homotopy classes of maps into every
-Kan complex. We show that its geometric realization `|f| : |X| ⟶ |Y|` is then a homotopy
-equivalence (`SSet.IsWeakHomotopyEquivalence.toTopHomotopyEquiv`). Hence `f` is a weak equivalence
-of the Kan–Quillen model structure, whose weak equivalences are the maps with weakly homotopy
-equivalent realizations (`SSet.modelCategoryQuillen.weakEquivalence_of_isWeakHomotopyEquivalence`).
+A map $`f : X \longrightarrow Y` of simplicial sets is a weak homotopy equivalence in the sense of
+{name}`SSet.IsWeakHomotopyEquivalence` when it induces a bijection on homotopy classes of maps into
+every Kan complex. We show that its geometric realization $`|f| : |X| \longrightarrow |Y|` is then a
+homotopy equivalence ({forward}`SSet.IsWeakHomotopyEquivalence.toTopHomotopyEquiv`). Hence $`f` is a
+weak equivalence of the Kan–Quillen model structure, whose weak equivalences are the maps with
+weakly homotopy equivalent realizations
+({forward}`SSet.modelCategoryQuillen.weakEquivalence_of_isWeakHomotopyEquivalence`).
 
-The test objects are the singular simplicial sets `Sing T` of spaces, which are Kan complexes. Maps
-`X ⟶ Sing T` are homotopic exactly when their adjoints `|X| ⟶ T` are
-(`SSet.nonempty_homotopy_iff_homotopic_homEquiv_symm`), so `f` induces a bijection between the
-homotopy classes of maps `|Y| ⟶ T` and `|X| ⟶ T`, for every space `T`. Taking `T = |X|`, the
-identity of `|X|` is homotopic to `g ∘ |f|` for some `g : |Y| ⟶ |X|`. Taking `T = |Y|`, the maps
-`|f| ∘ g` and the identity of `|Y|` become homotopic after composing with `|f|`, hence are
+The test objects are the singular simplicial sets $`\operatorname{Sing} T` of spaces, which are Kan
+complexes. Maps $`X \longrightarrow \operatorname{Sing} T` are homotopic exactly when their adjoints
+$`|X| \longrightarrow T` are ({name}`SSet.nonempty_homotopy_iff_homotopic_homEquiv_symm`), so $`f`
+induces a bijection between the homotopy classes of maps $`|Y| \longrightarrow T` and
+$`|X| \longrightarrow T`, for every space $`T`. Taking $`T = |X|`, the identity of $`|X|` is
+homotopic to $`g \circ |f|` for some $`g : |Y| \longrightarrow |X|`. Taking $`T = |Y|`, the maps
+$`|f| \circ g` and the identity of $`|Y|` become homotopic after composing with $`|f|`, hence are
 homotopic.
 
-The intermediate construction `SSet.toTopHomotopyEquivOfHomotopyUnit` uses only the chosen map
+The intermediate construction {name}`SSet.toTopHomotopyEquivOfHomotopyUnit` uses only the chosen map
 into the singular complex and the two homotopies to the adjunction units.
 
 Anodyne extensions are monomorphisms and weak homotopy equivalences
-(`SSet.anodyneExtensions.isWeakHomotopyEquivalence`), so they are trivial cofibrations of the
+({name}`SSet.anodyneExtensions.isWeakHomotopyEquivalence`), so they are trivial cofibrations of the
 Kan–Quillen model structure
-(`SSet.modelCategoryQuillen.anodyneExtensions_le_trivialCofibrations`). The converse inclusion,
-that every trivial cofibration is anodyne, is not proved here.
+({forward}`SSet.modelCategoryQuillen.anodyneExtensions_le_trivialCofibrations`). The converse
+inclusion, that every trivial cofibration is anodyne, is not proved here.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Sections I.4 and I.11.
-* J. Lurie, *Kerodon*, Definition 3.1.7.12 (Tag 00UA).
+* J. Lurie, _Kerodon_, Definition 3.1.7.12 (Tag 00UA).
 -/
 
 public section
@@ -58,16 +63,18 @@ namespace IsWeakHomotopyEquivalence
 
 variable (f : X ⟶ Y) [IsWeakHomotopyEquivalence f]
 
-/-- If `f : X ⟶ Y` is a weak homotopy equivalence, the unit `X ⟶ Sing |X|` of the
-realization–singular adjunction is homotopic to the composite of `f` with a map
-`Y ⟶ Sing |X|`. -/
+/-- If $`f : X \longrightarrow Y` is a weak homotopy equivalence, the unit
+$`X \longrightarrow \operatorname{Sing} |X|` of the realization–singular adjunction is homotopic to
+the composite of {lean}`f` with a map $`Y \longrightarrow \operatorname{Sing} |X|`. -/
 private lemma exists_homotopy_unit :
     ∃ h : Y ⟶ TopCat.toSSet.obj |X|, Nonempty (Homotopy (f ≫ h) (sSetTopAdj.unit.app X)) :=
   exists_homotopy f _
 
-/-- The realization of a weak homotopy equivalence `f : X ⟶ Y` is a homotopy equivalence. Its
-homotopy inverse `|Y| ⟶ |X|` is adjoint to a map `h : Y ⟶ Sing |X|` such that `f ≫ h` is
-homotopic to the unit `X ⟶ Sing |X|` of the realization–singular adjunction. -/
+/-- The realization of a weak homotopy equivalence $`f : X \longrightarrow Y` is a homotopy
+equivalence. Its homotopy inverse $`|Y| \longrightarrow |X|` is adjoint to a map
+$`h : Y \longrightarrow \operatorname{Sing} |X|` such that $`f \gg h` is homotopic to the unit
+$`X \longrightarrow \operatorname{Sing} |X|` of the realization–singular adjunction.
+-/
 noncomputable def toTopHomotopyEquiv : ContinuousMap.HomotopyEquiv |X| |Y| :=
   toTopHomotopyEquivOfHomotopyUnit f (exists_homotopy_unit f).choose
     (exists_homotopy_unit f).choose_spec (by
@@ -77,8 +84,8 @@ noncomputable def toTopHomotopyEquiv : ContinuousMap.HomotopyEquiv |X| |Y| :=
       rw [Category.assoc, sSetTopAdj.unit_naturality] at H'
       exact ⟨H'⟩)
 
-/-- The realization of a weak homotopy equivalence `f` is a homotopy equivalence with underlying
-map `|f|`. -/
+/-- The realization of a weak homotopy equivalence {lean}`f` is a homotopy equivalence with
+underlying map $`|f|`. -/
 @[simp]
 lemma toTopHomotopyEquiv_toFun : (toTopHomotopyEquiv f).toFun = (toTop.map f).hom := by
   simp only [toTopHomotopyEquiv, toTopHomotopyEquivOfHomotopyUnit_toFun]

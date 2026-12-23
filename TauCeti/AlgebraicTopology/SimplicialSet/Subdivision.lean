@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
 public import TauCeti.AlgebraicTopology.SimplicialSet.Colimits
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The last-vertex map of a simplicial set
@@ -17,10 +20,10 @@ simplex of their largest vertices. It extends to arbitrary simplicial sets throu
 the left Kan extension defining Mathlib's subdivision functor. Its naturality
 allows subdivision and last-vertex precomposition to be used on simplicial pairs.
 
-The construction uses `SSet.stdSimplex.sdIso` and `SSet.stdSimplex.isoNerve` to
+The construction uses {name}`SSet.stdSimplex.sdIso` and {name}`SSet.stdSimplex.isoNerve` to
 retain Mathlib's subdivision and standard-simplex conventions.
 
-`TauCeti.SSet.lastVertexIter` gives the iterated maps. Naturality supplies face,
+{forward}`TauCeti.SSet.lastVertexIter` gives the iterated maps. Naturality supplies face,
 degeneracy and subcomplex restriction squares. Original vertices are fixed, and
 the new vertex of the subdivided interval maps to its last endpoint.
 
@@ -30,7 +33,7 @@ for the simplexwise extension and approximation arguments.
 
 ## References
 
-* J. F. Jardine, *Simplicial approximation*, Theory and Applications of Categories
+* J. F. Jardine, _Simplicial approximation_, Theory and Applications of Categories
   12 (2004), 34–72.
 -/
 
@@ -170,9 +173,9 @@ lemma sdIso_inv_sd_map_lastVertex {X : SSet.{u}} {n : ℕ} (x : X _⦋n⦌) :
       SimplexCategory.sdLastVertex.app ⦋n⦌ ≫ yonedaEquiv.symm x := by
   rw [lastVertex.naturality, _root_.SimplexCategory.sdIso_inv_lastVertex_assoc, Functor.id_map]
 
-/-- On an arbitrary simplex x, a chain maps to `X.map f.op x`, where f is the
-simplex operator whose i-th value is the maximum of the i-th face, as computed by
-`TauCeti.SimplexCategory.sdLastVertex_app_apply`. -/
+/-- On an arbitrary simplex x, a chain maps to {lean}`fun (f : ⦋d⦌ ⟶ ⦋n⦌) => X.map f.op x`, where f
+is the simplex operator whose i-th value is the maximum of the i-th face, as computed by
+{name}`TauCeti.SimplexCategory.sdLastVertex_app_apply`. -/
 @[simp]
 lemma sdIso_inv_sd_map_lastVertex_apply {X : SSet.{u}} {n d : ℕ} (x : X _⦋n⦌)
     (s : (_root_.SimplexCategory.sd.obj ⦋n⦌ : SSet.{u}) _⦋d⦌) :
@@ -332,7 +335,7 @@ instance finite_sd_stdSimplex (n : ℕ) : (sd.obj (Δ[n] : SSet.{u})).Finite := 
     inferInstanceAs (nerve (NonemptyFiniteChains (ULift.{u} (Fin (n + 1))))).Finite
   exact finite_of_iso (stdSimplex.sdIso.app ⦋n⦌).symm
 
-/-- Subdivision preserves every dimension bound, including dimension `< 0`
+/-- Subdivision preserves every dimension bound, including dimension $`< 0`
 for the empty simplicial set. -/
 instance hasDimensionLT_sd (X : SSet.{u}) (d : ℕ) [X.HasDimensionLT d] :
     (sd.obj X).HasDimensionLT d := by

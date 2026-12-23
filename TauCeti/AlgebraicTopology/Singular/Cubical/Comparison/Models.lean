@@ -12,30 +12,34 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Cone
 public import TauCeti.Algebra.Homology.AcyclicModels
 
 import TauCeti.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The models of the cubical–simplicial comparison
 
-The simplicial singular chains are free on the topological simplices `Δⁿ`, with generator the
-identity simplex, and the normalized cubical chains are free on the cubes `Iⁿ` in the sense of
-`TauCeti.AcyclicModels.ModelPresentation`, through the normalization of
-`TauCeti.AlgebraicTopology.Singular.Cubical.Normalization`.  Both are acyclic on every
+The simplicial singular chains are free on the topological simplices $`\Delta^n`, with generator the
+identity simplex, and the normalized cubical chains are free on the cubes $`I^n` in the sense of
+{name}`TauCeti.AcyclicModels.ModelPresentation`, through the normalization of
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.Normalization`. Both are acyclic on every
 contractible space, in particular on both kinds of models: the cubical chains by the cone of
-`TauCeti.AlgebraicTopology.Singular.Cubical.Cone`, the simplicial chains by the vanishing of the
-singular homology of a contractible space and the computation of `H₀` of a connected simplicial
-set.
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.Cone`, the simplicial chains by the vanishing of
+the singular homology of a contractible space and the computation of $`H_0` of a connected
+simplicial set.
 
 ## Main definitions
 
-* `TauCeti.singularModelPresentation k`, `TauCeti.cubicalModelPresentation k`: the two functors
-  are free on models.
-* `TauCeti.rawCubicalModelPresentation k`: the raw cubical chains, degenerate cubes included, are
-  free on the cubes.
+* {forward_lean}`TauCeti.singularModelPresentation k`,
+  {forward_lean}`TauCeti.cubicalModelPresentation k`: the two functors are free on models.
+* {forward_lean}`TauCeti.rawCubicalModelPresentation k`: the raw cubical chains, degenerate cubes
+  included, are free on the cubes.
 
 ## Main results
 
-* `TauCeti.isAcyclicOn_singularChains`, `TauCeti.isAcyclicOn_normalizedCubicalChainComplex`:
-  both functors are acyclic on families of contractible spaces.
+* {forward}`TauCeti.isAcyclicOn_singularChains`,
+  {forward}`TauCeti.isAcyclicOn_normalizedCubicalChainComplex`: both functors are acyclic on
+  families of contractible spaces.
 -/
 
 public section
@@ -71,7 +75,7 @@ theorem singularCoord_simplexChain (X : TopCat.{u}) {n : ℕ} (σ : (TopCat.toSS
     (a : k) : singularCoord k X n (simplexChain σ a) = single σ.down a := by
   rw [singularCoord, chainsDesc_simplexChain, smul_single, smul_eq_mul, mul_one]
 
-/-- **The simplicial singular chains are free on the topological simplices.** -/
+/-- *The simplicial singular chains are free on the topological simplices.* -/
 @[expose] def singularModelPresentation : AcyclicModels.ModelPresentation (singularChains k) where
   model := simplexModel
   gen n := simplexChain (idSimplex n) 1
@@ -109,7 +113,7 @@ theorem singularModelPresentation_coord (X : TopCat.{u}) (n : ℕ) :
 
 /-! ### The cubical models -/
 
-/-- The cube `Iⁿ`, the model of the normalized cubical chains in degree `n`. -/
+/-- The cube $`I^n`, the model of the normalized cubical chains in degree {lean}`n`. -/
 abbrev cubeModel (n : ℕ) : TopCat.{u} := TopCat.of (ULift.{u} (Fin n → unitInterval))
 
 -- Exposed together with `cubeToHom`: the points of the model are transported by the maps
@@ -118,7 +122,7 @@ abbrev cubeModel (n : ℕ) : TopCat.{u} := TopCat.of (ULift.{u} (Fin n → unitI
 /-- The identity cube of the model, up to the universe lift. -/
 @[expose] def upCube (n : ℕ) : SingularCube (cubeModel.{u} n) n := ⟨ULift.up, continuous_uliftUp⟩
 
-/-- The origin of the model `Iⁿ`. -/
+/-- The origin of the model $`I^n`. -/
 abbrev cubeModelOrigin (n : ℕ) : cubeModel.{u} n := ULift.up 0
 
 -- Exposed so that the fibre of a local system at `cubeToHom c x` is the fibre at `c x.down` by
@@ -176,7 +180,7 @@ theorem sum_cubicalCoord {X : TopCat.{u}} {n : ℕ} (x : NormalizedCubicalChain 
   · simp only [NormalizedCubicalChain.map_ofCube]
     exact NormalizedCubicalChain.sum_toCubicalChain k x
 
-/-- **The normalized cubical chains are free on the cubes**, through the normalization. -/
+/-- *The normalized cubical chains are free on the cubes*, through the normalization. -/
 @[expose] def cubicalModelPresentation :
     AcyclicModels.ModelPresentation (normalizedCubicalChainComplex.{u} k) where
   model := cubeModel
@@ -198,8 +202,8 @@ theorem cubicalModelPresentation_coord (X : TopCat.{u}) (n : ℕ) :
     (cubicalModelPresentation k).coord X n = cubicalCoord k X n :=
   (rfl)
 
-/-- **The raw cubical chains are free on the cubes**: a chain is the combination of the images of
-the identity cube of `Iⁿ` under the cubes of its support. -/
+/-- *The raw cubical chains are free on the cubes*: a chain is the combination of the images of
+the identity cube of $`I^n` under the cubes of its support. -/
 @[expose] def rawCubicalModelPresentation :
     AcyclicModels.ModelPresentation (rawCubicalChainComplex k) where
   model := cubeModel
@@ -246,7 +250,7 @@ abbrev cubicalAugment (X : TopCat.{u}) : ((normalizedCubicalChainComplex k).obj 
 
 variable {k}
 
-/-- **The normalized cubical chains are acyclic on contractible models.** -/
+/-- *The normalized cubical chains are acyclic on contractible models.* -/
 theorem isAcyclicOn_normalizedCubicalChainComplex (M : ℕ → TopCat.{u})
     [∀ n, ContractibleSpace (M n)] :
     AcyclicModels.IsAcyclicOn (normalizedCubicalChainComplex k) M (cubicalAugment k) where
@@ -259,7 +263,7 @@ theorem isAcyclicOn_normalizedCubicalChainComplex (M : ℕ → TopCat.{u})
     obtain ⟨g, hg⟩ := NormalizedCubicalChain.exists_boundary_eq_of_augment_eq_zero k hz
     exact ⟨g, (normalizedCubicalChainComplex_obj_d_apply _ _ g).trans hg⟩
 
-/-- **The simplicial singular chains are acyclic on contractible models.** -/
+/-- *The simplicial singular chains are acyclic on contractible models.* -/
 theorem isAcyclicOn_singularChains (M : ℕ → TopCat.{u}) [∀ n, ContractibleSpace (M n)] :
     AcyclicModels.IsAcyclicOn (singularChains k) M (singularAugment k) where
   exists_d_eq_of_d_eq_zero n q z hz := singularChains_exists_d_eq_of_d_eq_zero (M n) q z hz
@@ -311,16 +315,16 @@ theorem cubicalAugment_d (X : TopCat.{u}) (x : ((normalizedCubicalChainComplex k
 
 variable (k)
 
-/-- The point of the `0`-cube. -/
+/-- The point of the $`0`-cube. -/
 def cubeModelPoint : cubeModel.{u} 0 := ULift.up fun i ↦ i.elim0
 
-/-- The `0`-simplex at the point of the `0`-cube: the value on the model of the comparison map
+/-- The $`0`-simplex at the point of the $`0`-cube: the value on the model of the comparison map
 from cubical to simplicial chains in degree zero. -/
 def cubicalToSingularGen₀ :
     ((singularChains k).obj ((cubicalModelPresentation.{u} k).model 0)).X 0 :=
   simplexChain (TopCat.toSSetObj₀Equiv.symm cubeModelPoint) 1
 
-/-- The `0`-cube at the vertex of the `0`-simplex: the value on the model of the comparison map
+/-- The $`0`-cube at the vertex of the $`0`-simplex: the value on the model of the comparison map
 from simplicial to cubical chains in degree zero. -/
 def singularToCubicalGen₀ :
     ((normalizedCubicalChainComplex k).obj ((singularModelPresentation.{u} k).model 0)).X 0 :=
@@ -361,8 +365,8 @@ theorem cubicalAugment_extend_singularToCubicalGen₀ (X : TopCat.{u})
 
 variable {k}
 
-/-- On the chain of a simplex, the map determined by an element `t` on the simplicial model is
-the image of `t` under that simplex. -/
+/-- On the chain of a simplex, the map determined by an element {lean}`t` on the simplicial model is
+the image of {lean}`t` under that simplex. -/
 theorem singularModelPresentation_extend_simplexChain
     {G : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ}
     {m n : ℕ} (t : (G.obj ((singularModelPresentation k).model n)).X m) {X : TopCat.{u}}
@@ -376,8 +380,8 @@ theorem singularModelPresentation_extend_simplexChain
   rw [singularCoord_simplexChain]
   exact (sum_single_index (by simp)).trans (one_smul _ _)
 
-/-- On the class of a point cube, the map determined by an element `t` on the `0`-cube is the
-image of `t` under the corresponding map from the `0`-cube. -/
+/-- On the class of a point cube, the map determined by an element {lean}`t` on the $`0`-cube is the
+image of {lean}`t` under the corresponding map from the $`0`-cube. -/
 theorem cubicalModelPresentation_extend_ofCube_zero
     {G : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ} {m : ℕ}
     (t : (G.obj ((cubicalModelPresentation k).model 0)).X m) {X : TopCat.{u}}

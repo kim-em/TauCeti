@@ -9,97 +9,111 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Transpose
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Relative.Reverse
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversed chain systems and transposed cocycles
 
-Let `S` be a twisting chain system (`TauCeti.TwistingChainSystem`) on spaces `M x y` indexed by a
-finite set `P` graded by `ind`, with composition maps `ι x z y : M x z × M z y → M x y`. In Morse
-theory `M x y` is the compactified space of trajectories of `f` from `x` to `y`. The trajectories of
-`-f` from `y` to `x` are the same broken trajectories read backwards, so the spaces of `-f` are the
-spaces `M x y` with the indices exchanged, the grading `-ind`, and the composition maps `ι` with the
+Let $`S` be a twisting chain system ({name}`TauCeti.TwistingChainSystem`) on spaces $`M(x, y)`
+indexed by a finite set $`P` graded by $`\operatorname{ind}`, with composition maps
+$`\iota x z y : M x z \times M z y \to M x y`. In Morse theory $`M(x, y)` is the compactified space
+of trajectories of $`f` from $`x` to $`y`. The trajectories of $`-f` from $`y` to $`x` are the same
+broken trajectories read backwards, so the spaces of $`-f` are the spaces $`M(x, y)` with the
+indices exchanged, the grading $`-\operatorname{ind}`, and the composition maps $`\iota` with the
 two factors exchanged.
 
-The **reversed chain system** (`TauCeti.TwistingChainSystem.reverse`) lives on these reversed
-spaces. Its chain from `y` to `x` is
+The *reversed chain system* ({forward}`TauCeti.TwistingChainSystem.reverse`) lives on these reversed
+spaces. Its chain from $`y` to $`x` is
 
-`sᵀ y x = -(-1) ^ (k choose 2) • reverse (s x y)`,  `k = ind x - ind y`,
+$`s^T(y, x) = -(-1)^{\binom{k}{2}} \operatorname{reverse}(s(x, y))`,
+$`k = \operatorname{ind}(x) - \operatorname{ind}(y)`,
 
-where `reverse` is the signed reversal of the coordinates of the cubes
-(`TauCeti.cubicalChainSumReverse`, the direct sum of `TauCeti.NormalizedCubicalChain.reverse`). The
-signed reversal is a chain map and reverses the pairings `f_* (a × b)` of chains with the Koszul
-sign (`TauCeti.cubicalChainSumReverse_cubicalChainSumPairing`), and the sign
-`-(-1) ^ (k choose 2)` is the sign of the transpose of a twisting cocycle
-(`TauCeti.TwistingCocycle.transpose`): it turns the twisting equation of `s x y` into that of
-`sᵀ y x`.
+where $`\operatorname{reverse}` is the signed reversal of the coordinates of the cubes
+({name}`TauCeti.cubicalChainSumReverse`, the direct sum of
+{name}`TauCeti.NormalizedCubicalChain.reverse`). The signed reversal is a chain map and reverses the
+pairings $`f_*(a \times b)` of chains with the Koszul sign
+({forward}`TauCeti.cubicalChainSumReverse_cubicalChainSumPairing`), and the sign
+$`-(-1)^{\binom{k}{2}}` is the sign of the transpose of a twisting cocycle
+({name}`TauCeti.TwistingCocycle.transpose`): it turns the twisting equation of $`s(x, y)` into that
+of $`s^T y x`.
 
-Let `q x y : M x y → G` be evaluation maps into a topological monoid, multiplicative along the
-composition maps, and `φ : G → G'` a continuous anti-homomorphism, such as the reversal of Moore
-loops. Then the evaluations `φ ∘ q x y` of the reversed spaces are multiplicative along the
-reversed composition maps, and the twisting cocycle of the reversed system is the transpose of the
-twisting cocycle of `S`, carried from the graded opposite of `C^□_*(G; R)` to `C^□_*(G'; R)` by `φ`
-(`TauCeti.TwistingChainSystem.twistingCocycle_reverse`):
+Let $`q x y : M x y \to G` be evaluation maps into a topological monoid, multiplicative along the
+composition maps, and $`\varphi : G \to G'` a continuous anti-homomorphism, such as the reversal of
+Moore loops. Then the evaluations $`\varphi \circ q x y` of the reversed spaces are multiplicative
+along the reversed composition maps, and the twisting cocycle of the reversed system is the
+transpose of the twisting cocycle of $`S`, carried from the graded opposite of $`C^\square_*(G; R)`
+to $`C^\square_*(G'; R)` by $`\varphi`
+({forward}`TauCeti.TwistingChainSystem.twistingCocycle_reverse`):
 
-`sᵀ.twistingCocycle (φ ∘ q) = (s.twistingCocycle q)ᵀ.map φ`.
+the twisting cocycle of $`s^T` for $`\varphi \circ q` is the transpose of the twisting cocycle of
+$`s` for $`q`, mapped by $`\varphi`.
 
-For the Barraud–Cornea cocycles this says that the cocycle of `-f` is the transposed cocycle of `f`
-read through the reversal of loops, the identification behind the cochain side of Poincaré duality
-for DG Morse homology.
+For the Barraud–Cornea cocycles this says that the cocycle of $`-f` is the transposed cocycle of
+$`f` read through the reversal of loops, the identification behind the cochain side of Poincaré
+duality for DG Morse homology.
 
-The reversed chains represent the same relative classes as the chains of `S`, up to the sign
-`-(-1) ^ (k choose 2)`: the signed reversal of a chain representing a class of the relative
-homology `H(M x y, A x y)` represents the same class
-(`TauCeti.IsRepresentingChain.cubicalChainSumReverse`, from
-`TopPair.IsCubicalRepresentative.reverse`), so if the chain of `S` from `x` to `y` represents `μ`,
-the chain of the reversed system from `y` to `x` represents `-(-1) ^ (k choose 2) • μ`
-(`TauCeti.TwistingChainSystem.isRepresentingChain_reverse_chain`).
+The reversed chains represent the same relative classes as the chains of $`S`, up to the sign
+$`-(-1)^{\binom{k}{2}}`: the signed reversal of a chain representing a class of the relative
+homology $`H(M(x, y), A(x, y))` represents the same class
+({name}`TauCeti.IsRepresentingChain.cubicalChainSumReverse`, from
+{name}`TopPair.IsCubicalRepresentative.reverse`), so if the chain of $`S` from $`x` to $`y`
+represents $`\mu`, the chain of the reversed system from $`y` to $`x` represents
+$`-(-1)^{\binom{k}{2}} \mu`
+({forward}`TauCeti.TwistingChainSystem.isRepresentingChain_reverse_chain`).
 
 Continuation and parametrized chain systems reverse in the same way, against their direction. A
-homotopy from `f₀` to `f₁` has continuation trajectory spaces `N x y` from the critical points `x`
-of `f₀` to the critical points `y` of `f₁`; read backwards, they are the continuation trajectory
-spaces of the reversed homotopy from `-f₁` to `-f₀`. For a continuation chain system `T` from `S`
-to `S'` (`TauCeti.ContinuationChainSystem`), the chains
+homotopy from $`f_0` to $`f_1` has continuation trajectory spaces $`N(x, y)` from the critical
+points $`x` of $`f_0` to the critical points $`y` of $`f_1`; read backwards, they are the
+continuation trajectory spaces of the reversed homotopy from $`-f_1` to $`-f_0`. For a continuation
+chain system $`T` from $`S` to $`S'` ({name}`TauCeti.ContinuationChainSystem`), the chains
 
-`νᵀ y x = (-1) ^ (k choose 2) • reverse (ν x y)`,  `k = ind x - indQ y`,
+$`\nu^T(y, x) = (-1)^{\binom{k}{2}} \operatorname{reverse}(\nu(x, y))`,
+$`k = \operatorname{ind}(x) - \operatorname{indQ}(y)`,
 
-form a continuation chain system from the reversed system of `S'` to that of `S`
-(`TauCeti.ContinuationChainSystem.reverse`), for the composition maps with the two factors
+form a continuation chain system from the reversed system of $`S'` to that of $`S`
+({forward}`TauCeti.ContinuationChainSystem.reverse`), for the composition maps with the two factors
 exchanged, and parametrized chain systems between continuation chain systems
-(`TauCeti.ParametrizedChainSystem`) reverse with the same sign
-(`TauCeti.ParametrizedChainSystem.reverse`) to parametrized chain systems between the reversed
-ones. The sign carries no extra `-1`, as for the transposes of continuation and parametrized
-cocycles (`TauCeti.ContinuationCocycle.transpose`, `TauCeti.ParametrizedCocycle.transpose`), and
-the cocycles of push-forwards of the reversed systems are these transposes read through `φ`
-(`TauCeti.ContinuationChainSystem.continuationCocycle_reverse_ν`,
-`TauCeti.ParametrizedChainSystem.parametrizedCocycle_reverse_h`). The continuation maps and
+({name}`TauCeti.ParametrizedChainSystem`) reverse with the same sign
+({forward}`TauCeti.ParametrizedChainSystem.reverse`) to parametrized chain systems between the
+reversed ones. The sign carries no extra $`-1`, as for the transposes of continuation and
+parametrized cocycles ({name}`TauCeti.ContinuationCocycle.transpose`,
+{name}`TauCeti.ParametrizedCocycle.transpose`), and the cocycles of push-forwards of the reversed
+systems are these transposes read through $`\varphi`
+({forward}`TauCeti.ContinuationChainSystem.continuationCocycle_reverse_ν`,
+{forward}`TauCeti.ParametrizedChainSystem.parametrizedCocycle_reverse_h`). The continuation maps and
 homotopies of these transposes, with coefficients in a left module, are the maps on the cochain side
-(`TauCeti.ContinuationCocycle.continuationMap_transpose_single_apply`,
-`TauCeti.ParametrizedCocycle.homotopyMap_transpose_single_apply`).
+({name}`TauCeti.ContinuationCocycle.continuationMap_transpose_single_apply`,
+{name}`TauCeti.ParametrizedCocycle.homotopyMap_transpose_single_apply`).
 
 ## Main definitions
 
-* `TauCeti.TwistingChainSystem.reverse`: the reversed twisting chain system on the spaces
-  `M x y` indexed in the opposite order.
-* `TauCeti.ContinuationChainSystem.reverse`: the reversed continuation chain system, from the
-  reversed target system to the reversed source system.
-* `TauCeti.ParametrizedChainSystem.reverse`: the reversed parametrized chain system, between the
-  reversed continuation chain systems.
+* {forward}`TauCeti.TwistingChainSystem.reverse`: the reversed twisting chain system on the spaces
+  $`M(x, y)` indexed in the opposite order.
+* {forward}`TauCeti.ContinuationChainSystem.reverse`: the reversed continuation chain system, from
+  the reversed target system to the reversed source system.
+* {forward}`TauCeti.ParametrizedChainSystem.reverse`: the reversed parametrized chain system,
+  between the reversed continuation chain systems.
 
 ## Main results
 
-* `TauCeti.cubicalChainSumReverse_cubicalChainSumPairing`: the signed reversal reverses pairings
-  with the Koszul sign.
-* `TauCeti.TwistingChainSystem.reverse_reverse_chain`: reversing twice gives back the chains.
-* `TauCeti.TwistingChainSystem.twistingCocycle_reverse`: the twisting cocycle of the reversed
-  system is the transposed cocycle, read through an anti-homomorphism.
-* `TauCeti.TwistingChainSystem.isRepresentingChain_reverse_chain`: a reversed chain represents the
-  class of the original chain, times the sign of the reversed system.
-* `TauCeti.ContinuationChainSystem.reverse_reverse_chain`,
-  `TauCeti.ParametrizedChainSystem.reverse_reverse_chain`: reversing twice gives back the chains.
-* `TauCeti.ContinuationChainSystem.continuationCocycle_reverse_ν`: the continuation cocycle of the
-  reversed continuation chain system is the transposed cocycle, read through an anti-homomorphism.
-* `TauCeti.ParametrizedChainSystem.parametrizedCocycle_reverse_h`: the same for parametrized
-  cocycles.
+* {forward}`TauCeti.cubicalChainSumReverse_cubicalChainSumPairing`: the signed reversal reverses
+  pairings with the Koszul sign.
+* {forward}`TauCeti.TwistingChainSystem.reverse_reverse_chain`: reversing twice gives back the
+  chains.
+* {forward}`TauCeti.TwistingChainSystem.twistingCocycle_reverse`: the twisting cocycle of the
+  reversed system is the transposed cocycle, read through an anti-homomorphism.
+* {forward}`TauCeti.TwistingChainSystem.isRepresentingChain_reverse_chain`: a reversed chain
+  represents the class of the original chain, times the sign of the reversed system.
+* {forward}`TauCeti.ContinuationChainSystem.reverse_reverse_chain`,
+  {forward}`TauCeti.ParametrizedChainSystem.reverse_reverse_chain`: reversing twice gives back the
+  chains.
+* {forward}`TauCeti.ContinuationChainSystem.continuationCocycle_reverse_ν`: the continuation cocycle
+  of the reversed continuation chain system is the transposed cocycle, read through an
+  anti-homomorphism.
+* {forward}`TauCeti.ParametrizedChainSystem.parametrizedCocycle_reverse_h`: the same for
+  parametrized cocycles.
 
 ## References
 
@@ -107,7 +121,7 @@ homotopies of these transposes, with coefficients in a left module, are the maps
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3, 6 and 9.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4, Definitions 1.10 and 1.11.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -125,10 +139,10 @@ section Pairing
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
   {R : Type*} [CommRing R]
 
-/-- **The signed reversal reverses pairings** with the Koszul sign: for `a` of cohomological degree
-`i` and `b` of cohomological degree `j`, the reversal of the pairing `f_* (a × b)` is
-`(-1) ^ (i * j)` times the pairing of the reversals taken in the opposite order, along `f` composed
-with the exchange of the factors. -/
+/-- *The signed reversal reverses pairings* with the Koszul sign: for {lean}`a` of cohomological
+degree {lean}`i` and {lean}`b` of cohomological degree {lean}`j`, the reversal of the pairing
+$`f_*(a \times b)` is $`(-1)^{i \cdot j}` times the pairing of the reversals taken in the opposite
+order, along {lean}`f` composed with the exchange of the factors. -/
 theorem cubicalChainSumReverse_cubicalChainSumPairing {Z : Type*} [TopologicalSpace Z]
     (f : C(X × Y, Z)) {i j : ℤ} {a : normalizedCubicalChainAlgebra X R}
     {b : normalizedCubicalChainAlgebra Y R} (ha : a ∈ cubicalChainGrading X R i)
@@ -151,13 +165,14 @@ theorem cubicalChainSumReverse_cubicalChainSumPairing {Z : Type*} [TopologicalSp
   -- The sign: `(-1) ^ (p * q)` in `R` is `(-p * -q).negOnePow`.
   simp [Units.smul_def, ← Int.cast_smul_eq_zsmul R, Int.natAbs_mul]
 
-/-- **Reversing a pairing with the reversal signs.** For `a` of cohomological degree `j - i + c`
-and `b` of cohomological degree `k - j + e`, the reversal of the pairing `f_* (a × b)` with the
-sign `(-1) ^ ((i - k) choose 2)` is the pairing of the reversals of `b` and `a` with the signs
-`(-1) ^ ((j - k) choose 2)` and `(-1) ^ ((i - j) choose 2)`, up to
-`(-1) ^ (c e + c (j - k) + e (i - j))`. Since
-`(u + v choose 2) = (u choose 2) + (v choose 2) + u v`, the reversal signs absorb the Koszul sign of
-`cubicalChainSumReverse_cubicalChainSumPairing`, up to the degree offsets `c` and `e`. -/
+/-- *Reversing a pairing with the reversal signs.* For {lean}`a` of cohomological degree
+$`j - i + c` and {lean}`b` of cohomological degree $`k - j + e`, the reversal of the pairing
+$`f_*(a \times b)` with the sign $`(-1)^{\binom{i - k}{2}}` is the pairing of the reversals of
+{lean}`b` and {lean}`a` with the signs $`(-1)^{\binom{j - k}{2}}` and $`(-1)^{\binom{i - j}{2}}`, up
+to $`(-1)^{c e + c (j - k) + e (i - j)}`. Since
+$`\binom{u + v}{2} = \binom{u}{2} + \binom{v}{2} + u v`, the reversal signs absorb the Koszul sign
+of {name}`cubicalChainSumReverse_cubicalChainSumPairing`, up to the degree offsets {lean}`c` and
+{lean}`e`. -/
 private theorem negOnePow_smul_cubicalChainSumReverse_cubicalChainSumPairing (f : C(X × Y, Z))
     {i j k c e : ℤ} {a : normalizedCubicalChainAlgebra X R}
     {b : normalizedCubicalChainAlgebra Y R} (ha : a ∈ cubicalChainGrading X R (j - i + c))
@@ -185,12 +200,12 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type*}
 
 namespace TwistingChainSystem
 
-/-- **The reversed twisting chain system.** For a twisting chain system `S` on the spaces `M x y`
-with the composition maps `ι`, graded by `ind`, the chains
-`-(-1) ^ ((ind x - ind y) choose 2) • reverse (s x y)` of the spaces `M x y`, indexed by `(y, x)`,
-form a twisting chain system for the grading `-ind` and the composition maps
-`(v, u) ↦ ι x z y (u, v)`. For the compactified trajectory spaces of a Morse function `f`, these
-are the trajectory spaces of `-f`. -/
+/-- *The reversed twisting chain system.* For a twisting chain system {lean}`S` on the spaces
+$`M(x, y)` with the composition maps {lean}`ι`, graded by {lean}`ind`, the chains
+$`-(-1)^{\binom{\operatorname{ind}(x) - \operatorname{ind}(y)}{2}} \operatorname{reverse}(s(x, y))`
+of the spaces $`M(x, y)`, indexed by $`(y, x)`, form a twisting chain system for the grading
+{lean}`-ind` and the composition maps $`(v, u) \mapsto \iota x z y (u, v)`. For the compactified
+trajectory spaces of a Morse function $`f`, these are the trajectory spaces of $`-f`. -/
 def reverse (S : TwistingChainSystem ind ι R) :
     TwistingChainSystem (M := fun y x ↦ M x y) (fun x ↦ -ind x)
       (fun y z x ↦ (ι x z y).comp ContinuousMap.prodSwap) R where
@@ -223,7 +238,7 @@ theorem reverse_chain (S : TwistingChainSystem ind ι R) (y x : P) :
       cubicalChainSumReverse (M x y) R (S.chain x y)) :=
   (rfl)
 
-/-- **Reversing twice gives back the chains**: the two signs and the two reversals cancel. -/
+/-- *Reversing twice gives back the chains*: the two signs and the two reversals cancel. -/
 theorem reverse_reverse_chain (S : TwistingChainSystem ind ι R) (x y : P) :
     S.reverse.reverse.chain x y = S.chain x y := by
   rw [reverse_chain, reverse_chain, show -ind y - -ind x = ind x - ind y by ring]
@@ -232,12 +247,13 @@ theorem reverse_reverse_chain (S : TwistingChainSystem ind ι R) (x y : P) :
 variable {G G' : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] [Monoid G']
   [TopologicalSpace G'] [ContinuousMul G'] {q : ∀ x y, C(M x y, G)}
 
-/-- **The twisting cocycle of the reversed chain system is the transposed cocycle.** Let
-`q x y : M x y → G` be evaluation maps into a topological monoid, multiplicative along the
-composition maps, and `φ : G → G'` a continuous anti-homomorphism. The evaluations `φ ∘ q x y` of
-the reversed spaces are multiplicative along the reversed composition maps, and the twisting
-cocycle of the reversed system for them is the transpose of the twisting cocycle of `S`, carried
-from the graded opposite of `C^□_*(G; R)` to `C^□_*(G'; R)` by `φ`. -/
+/-- *The twisting cocycle of the reversed chain system is the transposed cocycle.* Let
+$`q x y : M x y \to G` be evaluation maps into a topological monoid, multiplicative along the
+composition maps, and $`\varphi : G \to G'` a continuous anti-homomorphism. The evaluations
+$`\varphi \circ q x y` of the reversed spaces are multiplicative along the reversed composition
+maps, and the twisting cocycle of the reversed system for them is the transpose of the twisting
+cocycle of {lean}`S`, carried from the graded opposite of $`C^\square_*(G; R)` to
+$`C^\square_*(G'; R)` by {lean}`φ`. -/
 theorem twistingCocycle_reverse (S : TwistingChainSystem ind ι R)
     (hq : ∀ x z y (u : M x z) (v : M z y), q x y (ι x z y (u, v)) = q x z u * q z y v)
     (φ : G →ₜ* G'ᵐᵒᵖ) :
@@ -261,10 +277,12 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- **The classes represented by a reversed twisting chain system.** If the chain of `S` from `x`
-to `y` represents the class `μ` of the relative homology of `(M x y, A)`, then the chain of the
-reversed system from `y` to `x`, a chain of the same space, represents `-(-1) ^ (k choose 2) • μ`
-with `k = ind x - ind y`, the sign of `TauCeti.TwistingChainSystem.reverse`. -/
+/-- *The classes represented by a reversed twisting chain system.* If the chain of {lean}`S` from
+{lean}`x` to {lean}`y` represents the class {lean}`μ` of the relative homology of
+{lean}`(M x y, A)`, then the chain of the reversed system from {lean}`y` to {lean}`x`, a chain of
+the same space, represents $`-(-1)^{\binom{k}{2}} \mu` with
+$`k = \operatorname{ind}(x) - \operatorname{ind}(y)`, the sign of
+{name}`TauCeti.TwistingChainSystem.reverse`. -/
 theorem TwistingChainSystem.isRepresentingChain_reverse_chain {M : P → P → TopCat.{u}}
     {ι : ∀ x y z, C(M x y × M y z, M x z)} (S : TwistingChainSystem ind ι R) {x y : P}
     {A : Set (M x y)} {n : ℕ} {μ : ((TopPair.ofSubset A).cubicalChainComplex R).homology n}
@@ -288,12 +306,14 @@ namespace ContinuationChainSystem
 variable {N : P → Q → Type*} [∀ x y, TopologicalSpace (N x y)]
   {κ : ∀ x y z, C(M x y × N y z, N x z)} {κ' : ∀ x y z, C(N x y × M' y z, N x z)}
 
-/-- **The reversed continuation chain system.** For a continuation chain system `T` from `S` to
-`S'` on the spaces `N x y`, the chains `(-1) ^ ((ind x - indQ y) choose 2) • reverse (ν x y)` of
-the spaces `N x y`, indexed by `(y, x)`, form a continuation chain system from the reversed system
-of `S'` to the reversed system of `S`, for the composition maps `(v, u) ↦ κ' x w y (u, v)` and
-`(u, v) ↦ κ x w y (v, u)`. For the continuation trajectory spaces of a homotopy from `f₀` to `f₁`,
-these are the continuation trajectory spaces of the reversed homotopy from `-f₁` to `-f₀`. -/
+/-- *The reversed continuation chain system.* For a continuation chain system {lean}`T` from
+{lean}`S` to {lean}`S'` on the spaces $`N(x, y)`, the chains
+$`(-1)^{\binom{\operatorname{ind}(x) - \operatorname{indQ}(y)}{2}} \operatorname{reverse}(\nu(x, y))`
+of the spaces $`N(x, y)`, indexed by $`(y, x)`, form a continuation chain system from the reversed
+system of {lean}`S'` to the reversed system of {lean}`S`, for the composition maps
+$`(v, u) \mapsto \kappa' x w y (u, v)` and $`(u, v) \mapsto \kappa x w y (v, u)`. For the
+continuation trajectory spaces of a homotopy from $`f_0` to $`f_1`, these are the continuation
+trajectory spaces of the reversed homotopy from $`-f_1` to $`-f_0`. -/
 def reverse (T : ContinuationChainSystem κ κ' S S') :
     ContinuationChainSystem (N := fun y x ↦ N x y)
       (fun y w x ↦ (κ' x w y).comp ContinuousMap.prodSwap)
@@ -334,7 +354,7 @@ theorem reverse_chain (T : ContinuationChainSystem κ κ' S S') (y : Q) (x : P) 
       cubicalChainSumReverse (N x y) R (T.chain x y) :=
   (rfl)
 
-/-- **Reversing a continuation chain system twice gives back the chains**: the two signs and the
+/-- *Reversing a continuation chain system twice gives back the chains*: the two signs and the
 two reversals cancel. -/
 theorem reverse_reverse_chain (T : ContinuationChainSystem κ κ' S S') (x : P) (y : Q) :
     T.reverse.reverse.chain x y = T.chain x y := by
@@ -345,15 +365,16 @@ variable {G G' : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] [Monoi
   [TopologicalSpace G'] [ContinuousMul G'] {q : ∀ x y, C(M x y, G)} {q' : ∀ x y, C(M' x y, G)}
   {r : ∀ x y, C(N x y, G)}
 
-/-- **The continuation cocycle of the reversed continuation chain system is the transposed
-cocycle.** Let `q`, `q'` and `r` be evaluation maps into a topological monoid, multiplicative for
-all the composition maps, and `φ : G → G'` a continuous anti-homomorphism. The evaluations
-`φ ∘ q`, `φ ∘ q'` and `φ ∘ r` of the reversed spaces are multiplicative for the reversed
-composition maps, and the entries of the continuation cocycle of the reversed continuation chain
-system for them are those of the transpose of the continuation cocycle of `T`, carried from the
-graded opposite of `C^□_*(G; R)` to `C^□_*(G'; R)` by `φ`. Its source and target are the twisting
-cocycles of the reversed systems of `S'` and `S`, which are the transposed cocycles read through
-`φ` by `TauCeti.TwistingChainSystem.twistingCocycle_reverse`. -/
+/-- *The continuation cocycle of the reversed continuation chain system is the transposed cocycle.*
+Let {lean}`q`, {lean}`q'` and {lean}`r` be evaluation maps into a topological monoid, multiplicative
+for all the composition maps, and $`\varphi : G \to G'` a continuous anti-homomorphism. The
+evaluations $`\varphi \circ q`, $`\varphi \circ q'` and $`\varphi \circ r` of the reversed spaces
+are multiplicative for the reversed composition maps, and the entries of the continuation cocycle of
+the reversed continuation chain system for them are those of the transpose of the continuation
+cocycle of {lean}`T`, carried from the graded opposite of $`C^\square_*(G; R)` to
+$`C^\square_*(G'; R)` by {lean}`φ`. Its source and target are the twisting cocycles of the reversed
+systems of {lean}`S'` and {lean}`S`, which are the transposed cocycles read through {lean}`φ` by
+{name}`TauCeti.TwistingChainSystem.twistingCocycle_reverse`. -/
 theorem continuationCocycle_reverse_ν (T : ContinuationChainSystem κ κ' S S')
     (hq : ∀ x z y (u : M x z) (v : M z y), q x y (ι x z y (u, v)) = q x z u * q z y v)
     (hq' : ∀ x z y (u : M' x z) (v : M' z y), q' x y (ι' x z y (u, v)) = q' x z u * q' z y v)
@@ -387,13 +408,14 @@ variable {N₀ N₁ H : P → Q → Type*} [∀ x y, TopologicalSpace (N₀ x y)
   {j₀ : ∀ x y, C(N₀ x y, H x y)} {j₁ : ∀ x y, C(N₁ x y, H x y)}
   {T₀ : ContinuationChainSystem κ₀ κ₀' S S'} {T₁ : ContinuationChainSystem κ₁ κ₁' S S'}
 
-/-- **The reversed parametrized chain system.** For a parametrized chain system `η` between the
-continuation chain systems `T₀` and `T₁` on the spaces `H x y`, the chains
-`(-1) ^ ((ind x - indQ y) choose 2) • reverse (h x y)` of the spaces `H x y`, indexed by `(y, x)`,
-form a parametrized chain system between the reversed continuation chain systems of `T₀` and
-`T₁`, for the reversed composition maps and the same inclusions `j₀` and `j₁`. For the trajectory
-spaces of a one-parameter family of homotopies, these are the trajectory spaces of the reversed
-family of reversed homotopies. -/
+/-- *The reversed parametrized chain system.* For a parametrized chain system {lean}`η` between the
+continuation chain systems {lean}`T₀` and {lean}`T₁` on the spaces $`H(x, y)`, the chains
+$`(-1)^{\binom{\operatorname{ind}(x) - \operatorname{indQ}(y)}{2}} \operatorname{reverse}(h(x, y))`
+of the spaces $`H(x, y)`, indexed by $`(y, x)`, form a parametrized chain system between the
+reversed continuation chain systems of {lean}`T₀` and {lean}`T₁`, for the reversed composition maps
+and the same inclusions {lean}`j₀` and {lean}`j₁`. For the trajectory spaces of a one-parameter
+family of homotopies, these are the trajectory spaces of the reversed family of reversed homotopies.
+-/
 def reverse (η : ParametrizedChainSystem κH κH' j₀ j₁ T₀ T₁) :
     ParametrizedChainSystem (H := fun y x ↦ H x y)
       (fun y w x ↦ (κH' x w y).comp ContinuousMap.prodSwap)
@@ -442,7 +464,7 @@ theorem reverse_chain (η : ParametrizedChainSystem κH κH' j₀ j₁ T₀ T₁
       cubicalChainSumReverse (H x y) R (η.chain x y) :=
   (rfl)
 
-/-- **Reversing a parametrized chain system twice gives back the chains**: the two signs and the
+/-- *Reversing a parametrized chain system twice gives back the chains*: the two signs and the
 two reversals cancel. -/
 theorem reverse_reverse_chain (η : ParametrizedChainSystem κH κH' j₀ j₁ T₀ T₁) (x : P) (y : Q) :
     η.reverse.reverse.chain x y = η.chain x y := by
@@ -453,14 +475,15 @@ variable {G G' : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] [Monoi
   [TopologicalSpace G'] [ContinuousMul G'] {q : ∀ x y, C(M x y, G)} {q' : ∀ x y, C(M' x y, G)}
   {r₀ : ∀ x y, C(N₀ x y, G)} {r₁ : ∀ x y, C(N₁ x y, G)} {rH : ∀ x y, C(H x y, G)}
 
-/-- **The parametrized cocycle of the reversed parametrized chain system is the transposed
-cocycle.** Let `q`, `q'`, `r₀`, `r₁` and `rH` be evaluation maps into a topological monoid,
-multiplicative for all the composition maps and compatible with the inclusions, and `φ : G → G'` a
-continuous anti-homomorphism. The entries of the parametrized cocycle of the reversed parametrized
-chain system for the evaluations `φ ∘ q'`, `φ ∘ q`, `φ ∘ r₀`, `φ ∘ r₁` and `φ ∘ rH` are those of
-the transpose of the parametrized cocycle of `η`, carried from the graded opposite of
-`C^□_*(G; R)` to `C^□_*(G'; R)` by `φ`. The continuation cocycles it joins are those of
-`TauCeti.ContinuationChainSystem.continuationCocycle_reverse_ν`. -/
+/-- *The parametrized cocycle of the reversed parametrized chain system is the transposed cocycle.*
+Let {lean}`q`, {lean}`q'`, {lean}`r₀`, {lean}`r₁` and {lean}`rH` be evaluation maps into a
+topological monoid, multiplicative for all the composition maps and compatible with the inclusions,
+and $`\varphi : G \to G'` a continuous anti-homomorphism. The entries of the parametrized cocycle of
+the reversed parametrized chain system for the evaluations $`\varphi \circ q'`, $`\varphi \circ q`,
+$`\varphi \circ r_0`, $`\varphi \circ r_1` and $`\varphi \circ \mathit{rH}` are those of the
+transpose of the parametrized cocycle of {lean}`η`, carried from the graded opposite of
+$`C^\square_*(G; R)` to $`C^\square_*(G'; R)` by {lean}`φ`. The continuation cocycles it joins are
+those of {name}`TauCeti.ContinuationChainSystem.continuationCocycle_reverse_ν`. -/
 theorem parametrizedCocycle_reverse_h (η : ParametrizedChainSystem κH κH' j₀ j₁ T₀ T₁)
     (hq : ∀ x z y (u : M x z) (v : M z y), q x y (ι x z y (u, v)) = q x z u * q z y v)
     (hq' : ∀ x z y (u : M' x z) (v : M' z y), q' x y (ι' x z y (u, v)) = q' x z u * q' z y v)

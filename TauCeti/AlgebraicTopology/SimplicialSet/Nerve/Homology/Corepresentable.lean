@@ -10,37 +10,45 @@ public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import Mathlib.CategoryTheory.Adjunction.Evaluation
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Homology.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Category homology with free corepresentable coefficients
 
-For an object `X` of `C` and an object `V` of `A`, the free corepresentable coefficient functor
-`(evaluationLeftAdjoint A X).obj V` sends `c` to `∐_{X ⟶ c} V`; it is the left adjoint of
-evaluation at `X` applied to `V`. For `A = ModuleCat R` and `V = R` it is the free module functor
-`R[C(X, -)]`, written as a coproduct of copies of `R` indexed by `C(X, c)`.
+For an object $`X` of $`C` and an object $`V` of $`A`, the free corepresentable coefficient functor
+({name}`CategoryTheory.evaluationLeftAdjoint` $`A` $`X` applied to $`V`) sends $`c` to
+$`\coprod_{X \longrightarrow c} V`; it is the left adjoint of evaluation at $`X` applied to $`V`.
+For $`A` = {name}`ModuleCat` $`R` and $`V = R` it is the free module functor $`R[C(X, -)]`,
+written as a coproduct of copies of $`R` indexed by $`C(X, c)`.
 
-The category chain complex of this functor is contractible onto `V` in degree zero. A summand of
-its simplicial object in degree `n` is indexed by a string `σ = (c₀ ⟶ ⋯ ⟶ cₙ)` and an arrow
-`f : X ⟶ c₀`. Prepending `f` to `σ` (`CategoryTheory.ComposableArrows.precomp`) and moving the
-coefficient to the summand of `𝟙 X` is an extra degeneracy, in the sense of Mathlib's
-`SimplicialObject.Augmented.ExtraDegeneracy`, of the simplicial object augmented to `V`. Mathlib's
-`SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv` then gives the chain homotopy
-equivalence `TauCeti.categoryChainComplexHomotopyEquivSingle₀EvaluationLeftAdjoint` with
-`(ChainComplex.single₀ A).obj V`, hence the vanishing of higher category homology
-`TauCeti.isZero_categoryHomology_succ_evaluationLeftAdjoint`: for `A = ModuleCat R` and `V = R`
-this is `Hₙ₊₁(C, R[C(X, -)]) = 0`.
+The category chain complex of this functor is contractible onto $`V` in degree zero. A summand of
+its simplicial object in degree $`n` is indexed by a string
+$`\sigma = (c_0 \longrightarrow \cdots \longrightarrow c_n)` and an arrow
+$`f : X \longrightarrow c_0`. Prepending $`f` to $`\sigma`
+({name}`CategoryTheory.ComposableArrows.precomp`) and moving the coefficient to the summand of
+$`\mathbb{1}_X` is an extra degeneracy, in the sense of Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy)}`SimplicialObject.Augmented.ExtraDegeneracy`,
+of the simplicial object augmented to $`V`. Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv)}`SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv`
+then gives the chain homotopy equivalence
+{forward}`TauCeti.categoryChainComplexHomotopyEquivSingle₀EvaluationLeftAdjoint` with
+$`V` in degree zero ({name}`ChainComplex.single₀` $`A` applied to $`V`), hence the vanishing of
+higher category homology {forward}`TauCeti.isZero_categoryHomology_succ_evaluationLeftAdjoint`:
+for $`A` = {name}`ModuleCat` $`R` and $`V = R` this is $`H_{n+1}(C, R[C(X, -)]) = 0`.
 
-These coefficient functors are projective when `V` is, and every coefficient functor is a
-quotient of a coproduct of them (`TauCeti.CategoryTheory.Preadditive.Projective.FunctorCategory`).
-So category homology vanishes in positive degrees on the building blocks of projective
-resolutions of coefficient functors, as needed to compare it with the left derived functors of
-the colimit.
+These coefficient functors are projective when $`V` is, and every coefficient functor is a quotient
+of a coproduct of them
+({module -checked}`TauCeti.CategoryTheory.Preadditive.Projective.FunctorCategory`). So category
+homology vanishes in positive degrees on the building blocks of projective resolutions of
+coefficient functors, as needed to compare it with the left derived functors of the colimit.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, p. 91.
-* P. Gabriel and M. Zisman, *Calculus of Fractions and Homotopy Theory* (1967), Appendix II, §3.
-* C. A. Weibel, *The K-book*, Grad. Stud. Math. 145 (2013), Chapter IV, §3.5.
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, p. 91.
+* P. Gabriel and M. Zisman, _Calculus of Fractions and Homotopy Theory_ (1967), Appendix II, §3.
+* C. A. Weibel, _The K-book_, Grad. Stud. Math. 145 (2013), Chapter IV, §3.5.
 -/
 
 public section
@@ -60,12 +68,12 @@ section Coefficients
 
 variable (X : C) (V : A)
 
-/-- The inclusion of `V` into `((evaluationLeftAdjoint A X).obj V).obj c = ∐_{X ⟶ c} V` as the
-summand of `f : X ⟶ c`. -/
+/-- The inclusion of {lean}`V` into $`\coprod_{X \longrightarrow c} V`, the value at $`c` of
+{lean}`(evaluationLeftAdjoint A X).obj V` as the summand of $`f : X \longrightarrow c`. -/
 private def ιCoeff {c : C} (f : X ⟶ c) : V ⟶ ((evaluationLeftAdjoint A X).obj V).obj c :=
   Sigma.ι (fun _ : X ⟶ c ↦ V) f
 
-/-- A morphism out of `((evaluationLeftAdjoint A X).obj V).obj c`, given on each summand. -/
+/-- A morphism out of {lean}`((evaluationLeftAdjoint A X).obj V).obj c`, given on each summand. -/
 private def descCoeff {c : C} {T : A} (φ : (X ⟶ c) → (V ⟶ T)) :
     ((evaluationLeftAdjoint A X).obj V).obj c ⟶ T :=
   Sigma.desc φ
@@ -86,14 +94,19 @@ end Coefficients
 
 variable [HasCoproducts.{max u v} A]
 
-/-! The summands below are typed only up to unfolding `ComposableArrows.precomp`,
-`ComposableArrows.mk₀`, the nerve (`ComposableArrows C n` against `nerve C _⦋n⦌`) and the unexposed
-`categorySimplicialObjectFunctor`, so `rw` and `simp` reject most of these goals as not
-type-correct at instance transparency. The proofs therefore compose the `ιCategorySimplicial_*` and
-`ιCoeff_*` lemmas with `Eq.trans` and `congrArg`, which elaborate up to definitional unfolding. -/
+/-! The summands below are typed only up to unfolding {name}`ComposableArrows.precomp`,
+{name}`ComposableArrows.mk₀`, the nerve ({name}`CategoryTheory.ComposableArrows` $`C` $`n` against
+the degree-$`n` simplices of {lean}`nerve C`) and the unexposed
+{name}`categorySimplicialObjectFunctor`, so {tactic}`rw` and {tactic}`simp` reject most of these
+goals as not type-correct at instance transparency. The proofs therefore compose the lemmas
+{name}`ιCategorySimplicial_desc`, {name}`ιCategorySimplicial_map`,
+{name}`ιCategorySimplicial_δ_zero`, {name}`ιCategorySimplicial_δ_succ`,
+{name}`ιCategorySimplicial_σ`, {name}`ιCategorySimplicial_congr`, {name}`ιCoeff_map` and
+{name}`ιCoeff_descCoeff` with {name}`Eq.trans` and {name}`congrArg`, which elaborate up to
+definitional unfolding. -/
 
-/-- The simplicial object of `(evaluationLeftAdjoint A X).obj V`, augmented to `V` by sending
-every coefficient summand to `V` by the identity. -/
+/-- The simplicial object of {lean}`(evaluationLeftAdjoint A X).obj V`, augmented to {lean}`V` by
+sending every coefficient summand to {lean}`V` by the identity. -/
 private def augmented (X : C) (V : A) : SimplicialObject.Augmented A :=
   SimplicialObject.augment (categorySimplicialObject ((evaluationLeftAdjoint A X).obj V)) V
     (descCategorySimplicial _ fun _ ↦ descCoeff X V fun _ ↦ 𝟙 V) fun i g₁ g₂ ↦ by
@@ -112,13 +125,13 @@ private def augmented (X : C) (V : A) : SimplicialObject.Augmented A :=
               (ιCoeff_descCoeff X V _ _)
       exact (h g₁).trans (h g₂).symm
 
-/-- The summand inclusion at `σ.precomp f` and the identity of `X`. -/
+/-- The summand inclusion at {lean}`σ.precomp f` and the identity of {lean}`X`. -/
 private def ιPrecomp (X : C) (V : A) {n : ℕ} (σ : ComposableArrows C n) (f : X ⟶ σ.obj 0) :
     V ⟶ (categorySimplicialObject ((evaluationLeftAdjoint A X).obj V)) _⦋n + 1⦌ :=
   ιCoeff X V (𝟙 X) ≫ ιCategorySimplicial ((evaluationLeftAdjoint A X).obj V) (σ.precomp f)
 
-/-- The extra degeneracy: prepend the coefficient arrow `f : X ⟶ σ.obj 0` to `σ`, moving the
-coefficient to the summand of the identity of `X`. -/
+/-- The extra degeneracy: prepend the coefficient arrow $`f : X \longrightarrow \sigma(0)` to
+$`\sigma`, moving the coefficient to the summand of the identity of {lean}`X`. -/
 private def extraDegeneracyS (X : C) (V : A) (n : ℕ) :
     (categorySimplicialObject ((evaluationLeftAdjoint A X).obj V)) _⦋n⦌ ⟶
       (categorySimplicialObject ((evaluationLeftAdjoint A X).obj V)) _⦋n + 1⦌ :=
@@ -138,8 +151,8 @@ private lemma ιPrecomp_δ_zero (X : C) (V : A) {n : ℕ} (σ : ComposableArrows
     (ιCategorySimplicial_δ_zero _ (σ.precomp f))).trans <|
       (ιCoeff_map_assoc X V _ _ _).trans (congrArg (ιCoeff X V · ≫ _) (id_comp f))
 
-/-- Deleting the vertex `j + 1` of a prepended string is the prepended summand of the face
-`δ j σ`, with `f` composed with the arrow of `σ` to its new first vertex. -/
+/-- Deleting the vertex $`j + 1` of a prepended string is the prepended summand of the face
+$`\delta j \sigma`, with {lean}`f` composed with the arrow of {lean}`σ` to its new first vertex. -/
 private lemma ιPrecomp_δ_succ (X : C) (V : A) {n : ℕ} (j : Fin (n + 2))
     (σ : ComposableArrows C (n + 1)) (f : X ⟶ σ.obj 0) :
     ιPrecomp X V σ f ≫ (categorySimplicialObject ((evaluationLeftAdjoint A X).obj V)).δ j.succ =
@@ -148,8 +161,8 @@ private lemma ιPrecomp_δ_succ (X : C) (V : A) {n : ℕ} (j : Fin (n + 2))
     (ιCategorySimplicial_δ_succ _ j (σ.precomp f)).trans <|
       (ιCategorySimplicial_congr _ (nerve.δ_succ_precomp j σ f) rfl).trans (id_comp _)
 
-/-- Repeating the vertex `i + 1` of a prepended string is the prepended summand of the
-degeneracy `σ i σ`. -/
+/-- Repeating the vertex $`i + 1` of a prepended string is the prepended summand of the
+degeneracy $`\sigma i \sigma`. -/
 private lemma ιPrecomp_σ_succ (X : C) (V : A) {n : ℕ} (i : Fin (n + 1))
     (σ : ComposableArrows C n) (f : X ⟶ σ.obj 0) :
     ιPrecomp X V σ f ≫ (categorySimplicialObject ((evaluationLeftAdjoint A X).obj V)).σ i.succ =
@@ -173,7 +186,7 @@ private lemma ιCoeff_ιCategorySimplicial_augmented_hom_app_zero (X : C) (V : A
         (ιCoeff_descCoeff X V _ _)
 
 /-- Prepending the coefficient arrow is an extra degeneracy of the augmented simplicial object of
-`(evaluationLeftAdjoint A X).obj V`. -/
+{lean}`(evaluationLeftAdjoint A X).obj V`. -/
 private def extraDegeneracy (X : C) (V : A) :
     SimplicialObject.Augmented.ExtraDegeneracy (augmented X V) where
   s' := ιCoeff X V (𝟙 X) ≫ ιCategorySimplicial _ (.mk₀ X)
@@ -227,8 +240,8 @@ section HomotopyEquiv
 variable [HasZeroObject A]
 
 /-- The category chain complex of the free corepresentable coefficient functor
-`(evaluationLeftAdjoint A X).obj V`, `c ↦ ∐_{X ⟶ c} V`, is chain homotopy equivalent to `V`
-concentrated in degree zero. -/
+{lean}`(evaluationLeftAdjoint A X).obj V`, $`c \mapsto \coprod_{X \longrightarrow c} V`, is chain
+homotopy equivalent to {lean}`V` concentrated in degree zero. -/
 def categoryChainComplexHomotopyEquivSingle₀EvaluationLeftAdjoint (X : C) (V : A) :
     HomotopyEquiv (categoryChainComplex ((evaluationLeftAdjoint A X).obj V))
       ((ChainComplex.single₀ A).obj V) :=
@@ -236,8 +249,8 @@ def categoryChainComplexHomotopyEquivSingle₀EvaluationLeftAdjoint (X : C) (V :
   -- `categorySimplicialObject`, the simplicial object augmented in `augmented X V`.
   (extraDegeneracy X V).homotopyEquiv
 
-/-- In degree zero, the homotopy equivalence sends every coefficient summand `V` to `V` by the
-identity. -/
+/-- In degree zero, the homotopy equivalence sends every coefficient summand {lean}`V` to {lean}`V`
+by the identity. -/
 @[simp] lemma categoryChainComplexHomotopyEquivSingle₀EvaluationLeftAdjoint_hom_f_zero (X : C)
     (V : A) :
     (categoryChainComplexHomotopyEquivSingle₀EvaluationLeftAdjoint X V).hom.f 0 =
@@ -250,7 +263,8 @@ identity. -/
     ((evaluationLeftAdjoint A X).obj V) (fun c ↦ Sigma.desc fun _ : X ⟶ c ↦ 𝟙 V) c).symm.trans
       (congrArg (· ≫ _) (ιCategoryChainComplex_eq _ _))
 
-/-- In degree zero, the homotopy inverse is the summand inclusion of `V` at the identity of `X`. -/
+/-- In degree zero, the homotopy inverse is the summand inclusion of {lean}`V` at the identity of
+{lean}`X`. -/
 @[simp] lemma categoryChainComplexHomotopyEquivSingle₀EvaluationLeftAdjoint_inv_f_zero (X : C)
     (V : A) :
     dsimp% (categoryChainComplexHomotopyEquivSingle₀EvaluationLeftAdjoint X V).inv.f 0 =
@@ -263,8 +277,8 @@ identity. -/
 
 end HomotopyEquiv
 
-/-- Category homology with free corepresentable coefficients `c ↦ ∐_{X ⟶ c} V` vanishes in
-positive degrees. -/
+/-- Category homology with free corepresentable coefficients
+$`c \mapsto \coprod_{X \longrightarrow c} V` vanishes in positive degrees. -/
 theorem isZero_categoryHomology_succ_evaluationLeftAdjoint [CategoryWithHomology A] (X : C)
     (V : A) (n : ℕ) : IsZero (categoryHomology ((evaluationLeftAdjoint A X).obj V) (n + 1)) := by
   have : HasZeroObject A := Preadditive.hasZeroObject_of_hasCoproduct.{max u v} A

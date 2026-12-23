@@ -8,27 +8,32 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps to the nerve of a preorder
 
-The nerve of a preorder `P` is thin: an `n`-simplex is a monotone chain of `n + 1` elements of
-`P`, determined by its vertices. Accordingly, a map of simplicial sets `X ⟶ nerve P` is the same as
-a map `g : X _⦋0⦌ → P` on vertices that is monotone along the edges of `X`, in the sense that
-`g x ≤ g y` whenever `X` has an edge from `x` to `y`. A simplex of `X` is sent to the chain of the
-values of `g` at its vertices.
+The nerve of a preorder $`P` is thin: an $`n`-simplex is a monotone chain of $`n + 1` elements of
+$`P`, determined by its vertices. Accordingly, a map of simplicial sets
+$`X \longrightarrow \operatorname{nerve}(P)` is the same as a map $`g \colon X_{[0]} \to P` on
+vertices that is monotone along the edges of $`X`, in the sense that $`g x \le g y` whenever $`X`
+has an edge from $`x` to $`y`. A simplex of $`X` is sent to the chain of the values of $`g` at its
+vertices.
 
 This describes, for instance, the maps from a join to the nerve of a preorder, where a cone point
 is sent to an upper bound.
 
 ## Main declarations
 
-* `CategoryTheory.nerve.homOfVertex`: the map `X ⟶ nerve P` given by a map on vertices that is
-  monotone along edges.
-* `CategoryTheory.nerve.homEquivOfPreorder`: maps `X ⟶ nerve P` correspond to maps on vertices
-  that are monotone along edges.
-* `CategoryTheory.nerve.hom_ext_of_preorder`: maps to the nerve of a preorder agree when they agree
-  on vertices.
+* {forward}`CategoryTheory.nerve.homOfVertex`: the map $`X \longrightarrow \operatorname{nerve}(P)`
+  given by a map on vertices that is monotone along edges.
+* {forward}`CategoryTheory.nerve.homEquivOfPreorder`: maps
+  $`X \longrightarrow \operatorname{nerve}(P)` correspond to maps on vertices that are monotone
+  along edges.
+* {forward}`CategoryTheory.nerve.hom_ext_of_preorder`: maps to the nerve of a preorder agree when
+  they agree on vertices.
 -/
 
 public section
@@ -49,8 +54,8 @@ def homOfVertex (g : X _⦋0⦌ → P) (hg : ∀ ⦃x y⦄, X.Edge x y → g x �
     ext s i
     exact congrArg g (SSet.map_const_map f s i)
 
-/-- The `i`-th vertex of the image of a simplex `s` under `homOfVertex g hg` is the value of `g`
-at the `i`-th vertex of `s`. -/
+/-- The {lean}`i`-th vertex of the image of a simplex {lean}`s` under {lean}`homOfVertex g hg` is
+the value of {lean}`g` at the {lean}`i`-th vertex of {lean}`s`. -/
 @[simp]
 lemma homOfVertex_app_obj (g : X _⦋0⦌ → P) (hg : ∀ ⦃x y⦄, X.Edge x y → g x ≤ g y)
     {n : SimplexCategoryᵒᵖ} (s : X.obj n) (i : Fin (n.unop.len + 1)) :
@@ -80,8 +85,8 @@ lemma hom_ext_of_preorder {f f' : X ⟶ nerve P}
   have hf' := congrArg nerveEquiv (f'.naturality_apply (SimplexCategory.const ⦋0⦌ n.unop i).op s)
   exact hf.symm.trans ((h _).trans hf')
 
-/-- Maps from a simplicial set `X` to the nerve of a preorder `P` correspond to maps
-`X _⦋0⦌ → P` on vertices that are monotone along the edges of `X`. -/
+/-- Maps from a simplicial set {lean}`X` to the nerve of a preorder {lean}`P` correspond to maps
+{lean}`X _⦋0⦌ → P` on vertices that are monotone along the edges of {lean}`X`. -/
 def homEquivOfPreorder :
     (X ⟶ nerve P) ≃ {g : X _⦋0⦌ → P // ∀ ⦃x y⦄, X.Edge x y → g x ≤ g y} where
   toFun f := ⟨fun x ↦ nerveEquiv (f.app _ x), fun _ _ e ↦ le_of_edge f e⟩

@@ -7,30 +7,34 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Additivity
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct-sum descriptions of relative homology, on the graded chains of a space
 
-Let `S` be a subset of a space `X`, `K` a chain complex and `m : ℕ`. Suppose the relative homology
-of the pair `(X, S)` vanishes below degree `m + 1`, and that for every `q` an identification
-`e q : ⨁ᵢ H_q(K) ≃ₗ[R] H_{q+m+1}(X, S)` sends the class of a `q`-cycle `z` in the summand of `i` to
-the class represented by a given chain `c q i z`. The lemmas
-`TopPair.exists_d_eq_of_sum_sub_d_mem_range` and `TopPair.exists_sub_sum_sub_d_mem_range` read this
-identification on the chains of `X` of one dimension. This file reads it on the graded module
-`TauCeti.cubicalChainModule X H R` of all chains, with the relative boundaries and cycles taken
-modulo the chains supported in `S` (`TauCeti.cubicalChainModuleSupportedIn`).
+Let $`S` be a subset of a space $`X`, $`K` a chain complex and $`m : \mathbb{N}`. Suppose the
+relative homology of the pair $`(X, S)` vanishes below degree $`m + 1`, and that for every $`q` an
+identification $`e(q) : \bigoplus_i H_q(K) \simeq_{R} H_{q+m+1}(X, S)` sends the class of a
+$`q`-cycle $`z` in the summand of $`i` to the class represented by a given chain $`c(q, i, z)`. The
+lemmas {name}`TopPair.exists_d_eq_of_sum_sub_d_mem_range` and
+{name}`TopPair.exists_sub_sum_sub_d_mem_range` read this identification on the chains of $`X` of one
+dimension. This file reads it on the graded module $`\operatorname{cubicalChainModule}(X, H, R)` of
+all chains, with the relative boundaries and cycles taken modulo the chains supported in $`S`
+({name}`TauCeti.cubicalChainModuleSupportedIn`).
 
-This is the form used for the pullbacks over the cells of a CW complex, where `K` is the chain
-complex of the fibre and the shift `m + 1` is the dimension of the cells.
+This is the form used for the pullbacks over the cells of a CW complex, where $`K` is the chain
+complex of the fibre and the shift $`m + 1` is the dimension of the cells.
 
 ## Main results
 
-* `TauCeti.exists_d_eq_of_cubicalChainModuleLof_sum_sub_differential_mem`: injectivity on chains;
-  if `∑ᵢ c q i aᵢ` is a relative boundary, for `q`-cycles `aᵢ` of `K`, then every `aᵢ` is a
-  boundary.
-* `TauCeti.exists_sub_cubicalChainModuleLof_sum_sub_differential_mem`: surjectivity on chains; every
-  homogeneous relative cycle is, up to a relative boundary, `∑ᵢ c q i aᵢ` for finitely many
-  `q`-cycles `aᵢ` of `K`.
+* {forward}`TauCeti.exists_d_eq_of_cubicalChainModuleLof_sum_sub_differential_mem`: injectivity on
+  chains; if $`\sum_i c(q, i, a_i)` is a relative boundary, for $`q`-cycles $`a_i` of $`K`, then
+  every $`a_i` is a boundary.
+* {forward}`TauCeti.exists_sub_cubicalChainModuleLof_sum_sub_differential_mem`: surjectivity on
+  chains; every homogeneous relative cycle is, up to a relative boundary, $`\sum_i c(q, i, a_i)` for
+  finitely many $`q`-cycles $`a_i` of $`K`.
 -/
 
 public section
@@ -47,11 +51,12 @@ namespace TauCeti
 variable {R : Type u} [CommRing R] {X : Type u} [TopologicalSpace X] {S : Set X} {H : Type*}
   {κ : Type*} [DecidableEq κ] {K : ChainComplex (ModuleCat.{u} R) ℕ} {m : ℕ}
 
-/-- **Injectivity of a direct-sum description of relative homology, on graded chains.** Let
-`e : ⨁ᵢ H_q(K) ≃ H_{q+m+1}(X, S)` send the class of a `q`-cycle `z` of `K` in the summand of `i` to
-the class represented by the chain `c i z`. If `∑ᵢ c i aᵢ` is, modulo the chains supported in `S`,
-the differential of a chain `u` of `X`, for `q`-cycles `aᵢ` of `K`, then every `aᵢ` is a
-boundary. -/
+/-- *Injectivity of a direct-sum description of relative homology, on graded chains.* Let
+$`e : \bigoplus_i H_q(K) \simeq H_{q+m+1}(X, S)` send the class of a {lean}`q`-cycle $`z` of
+{lean}`K` in the summand of {lean}`i` to the class represented by the chain $`c(i, z)`. If
+$`\sum_i c(i, a_i)` is, modulo the chains supported in {lean}`S`, the differential of a chain
+{lean}`u` of {lean}`X`, for {lean}`q`-cycles $`a_i` of {lean}`K`, then every $`a_i` is a boundary.
+-/
 theorem exists_d_eq_of_cubicalChainModuleLof_sum_sub_differential_mem {q : ℕ}
     (e : (⨁ _ : κ, K.homology q) ≃ₗ[R]
       ((TopPair.ofSubset (X := TopCat.of X) S).cubicalChainComplex R).homology (q + (m + 1)))
@@ -70,12 +75,13 @@ theorem exists_d_eq_of_cubicalChainModuleLof_sum_sub_differential_mem {q : ℕ}
   exact TopPair.exists_d_eq_of_sum_sub_d_mem_range e c hc s a ha u
     ((TopPair.sub_d_mem_range_ofSubset_map_f_iff _ u).2 hsu)
 
-/-- **Surjectivity of a direct-sum description of relative homology, on graded chains.** Suppose
-`H_n(X, S) = 0` for `n < m + 1`, and that for every `q` the identification
-`e q : ⨁ᵢ H_q(K) ≃ H_{q+m+1}(X, S)` sends the class of a `q`-cycle `z` of `K` in the summand of
-`i` to the class represented by the chain `c q i z`. Every homogeneous chain `r` of `X` whose
-differential is supported in `S` is, up to the differential of a chain and modulo the chains
-supported in `S`, `∑ᵢ c q i aᵢ` for some `q` and finitely many `q`-cycles `aᵢ` of `K`. -/
+/-- *Surjectivity of a direct-sum description of relative homology, on graded chains.* Suppose
+$`H_n(X, S) = 0` for $`n < m + 1`, and that for every $`q` the identification
+$`e(q) : \bigoplus_i H_q(K) \simeq H_{q+m+1}(X, S)` sends the class of a $`q`-cycle $`z` of
+{lean}`K` in the summand of {lean}`i` to the class represented by the chain $`c(q, i, z)`. Every
+homogeneous chain {lean}`r` of {lean}`X` whose differential is supported in {lean}`S` is, up to the
+differential of a chain and modulo the chains supported in {lean}`S`, $`\sum_i c(q, i, a_i)` for
+some $`q` and finitely many $`q`-cycles $`a_i` of {lean}`K`. -/
 theorem exists_sub_cubicalChainModuleLof_sum_sub_differential_mem
     (hzero : ∀ n < m + 1,
       IsZero (((TopPair.ofSubset (X := TopCat.of X) S).cubicalChainComplex R).homology n))

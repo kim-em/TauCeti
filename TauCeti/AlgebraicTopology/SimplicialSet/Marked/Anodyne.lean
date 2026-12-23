@@ -12,20 +12,27 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
 public import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 
 import TauCeti.AlgebraicTopology.SimplicialSet.Horn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked anodyne extensions
 
-The *marked anodyne extensions* are the morphisms of marked simplicial sets with the left lifting
+The _marked anodyne extensions_ are the morphisms of marked simplicial sets with the left lifting
 property with respect to every morphism which has the right lifting property with respect to the
 following generators (HTT Definition 3.1.1.1):
 
-1. the inner horn inclusions `Λ[n, i]♭ ⟶ Δ[n]♭` for `0 < i < n`;
-2. the inclusions `Λ[n + 1, n + 1] ⟶ Δ[n + 1]` of the last horns, where in both the edge from
-   `n` to `n + 1` is marked together with the degenerate edges;
-3. the morphism `Δ[2] ⟶ Δ[2]♯` from `Δ[2]` marked at the two edges of its spine `Λ[2, 1]`, that
-   is, from the pushout `Λ[2, 1]♯ ⊔ Δ[2]♭` of `Λ[2, 1]♭ ⟶ Λ[2, 1]♯` along `Λ[2, 1]♭ ⟶ Δ[2]♭`;
-4. the morphisms `K♭ ⟶ K♯` for every Kan complex `K`.
+1. the inner horn inclusions $`\Lambda[n, i]^{\flat} \longrightarrow \Delta[n]^{\flat}` for
+   $`0 < i < n`;
+2. the inclusions $`\Lambda[n + 1, n + 1] \longrightarrow \Delta[n + 1]` of the last horns, where in
+   both the edge from $`n` to $`n + 1` is marked together with the degenerate edges;
+3. the morphism $`\Delta[2] \longrightarrow \Delta[2]^{\sharp}` from $`\Delta[2]` marked at the two
+   edges of its spine $`\Lambda[2, 1]`, that is, from the pushout
+   $`\Lambda[2, 1]^{\sharp} \sqcup \Delta[2]^{\flat}` of
+   $`\Lambda[2, 1]^{\flat} \longrightarrow \Lambda[2, 1]^{\sharp}` along
+   $`\Lambda[2, 1]^{\flat} \longrightarrow \Delta[2]^{\flat}`;
+4. the morphisms $`K^{\flat} \longrightarrow K^{\sharp}` for every Kan complex $`K`.
 
 Being defined by a left lifting property, they form a weakly saturated class. They are the
 anodyne extensions of the marked models for Cartesian fibrations. The morphisms with the right
@@ -34,48 +41,50 @@ model structure is fibrant exactly when its morphism to the base has this liftin
 over a point the fibrant objects are the quasicategories marked at their equivalences (HTT
 Proposition 3.1.4.1).
 
-This file proves the properties of the class which do not use Cartesian edges or Joyal's theorem
-on special outer horns. The functor `(-)♭` sends inner anodyne extensions to marked anodyne
-extensions, and the functor `(-)♯` sends every morphism with the right lifting property with
-respect to the horns `Λ[n, i]`, `0 < i`, for instance every Kan fibration, to a morphism with the
-right lifting property with respect to marked anodyne extensions; in particular `K♯` is fibrant
-for every Kan complex `K`. Conversely, if a marked simplicial set `X` is fibrant, that is
-`X ⟶ 𝟙_` has the right lifting property with respect to marked anodyne extensions, then its
-underlying simplicial set is a quasicategory, every marked edge is an equivalence, a composite of
-two marked edges is marked, and every morphism from a Kan complex sends all edges to marked edges.
-That every equivalence of `X` is marked is not proved here.
+This file proves the properties of the class which do not use Cartesian edges or Joyal's theorem on
+special outer horns. The functor $`(-)^{\flat}` sends inner anodyne extensions to marked anodyne
+extensions, and the functor $`(-)^{\sharp}` sends every morphism with the right lifting property
+with respect to the horns $`\Lambda[n, i]`, $`0 < i`, for instance every Kan fibration, to a
+morphism with the right lifting property with respect to marked anodyne extensions; in particular
+$`K^{\sharp}` is fibrant for every Kan complex $`K`. Conversely, if a marked simplicial set $`X` is
+fibrant, that is $`X \longrightarrow \mathbb{1}` has the right lifting property with respect to
+marked anodyne extensions, then its underlying simplicial set is a quasicategory, every marked edge
+is an equivalence, a composite of two marked edges is marked, and every morphism from a Kan complex
+sends all edges to marked edges. That every equivalence of $`X` is marked is not proved here.
 
 ## Main definitions
 
-* `TauCeti.MarkedSSet.markedAnodyneGenerators`: the four families of generators above.
-* `TauCeti.MarkedSSet.markedAnodyneExtensions`: the marked anodyne extensions.
+* {forward}`TauCeti.MarkedSSet.markedAnodyneGenerators`: the four families of generators above.
+* {forward}`TauCeti.MarkedSSet.markedAnodyneExtensions`: the marked anodyne extensions.
 
 ## Main results
 
-* `TauCeti.MarkedSSet.markedAnodyneExtensions.flat_map`: `(-)♭` sends inner anodyne extensions to
-  marked anodyne extensions.
-* `TauCeti.MarkedSSet.rlp_markedAnodyneExtensions_sharp_map`: `(-)♯` sends a morphism with the
-  right lifting property with respect to the horns `Λ[n, i]`, `0 < i`, to a morphism with the right
-  lifting property with respect to marked anodyne extensions.
-* `TauCeti.MarkedSSet.rlp_markedAnodyneExtensions_toUnit_sharp_obj`: `K♯` is fibrant for every Kan
-  complex `K`.
-* `TauCeti.MarkedSSet.hasLiftingProperty_iff_of_hom_eq_id`: lifting against a morphism `A ⟶ A♯`
-  which is the identity on underlying simplicial sets only asks to mark edges.
-* `TauCeti.MarkedSSet.quasicategory_of_rlp_markedAnodyneExtensions`,
-  `TauCeti.MarkedSSet.isEquivalence_of_mem_marked`, `TauCeti.MarkedSSet.mem_marked_of_compStruct`
-  and `TauCeti.MarkedSSet.map_mem_marked_of_kanComplex`: the properties of fibrant marked
+* {forward}`TauCeti.MarkedSSet.markedAnodyneExtensions.flat_map`: $`(-)^{\flat}` sends inner anodyne
+  extensions to marked anodyne extensions.
+* {forward}`TauCeti.MarkedSSet.rlp_markedAnodyneExtensions_sharp_map`: $`(-)^{\sharp}` sends a
+  morphism with the right lifting property with respect to the horns $`\Lambda[n, i]`, $`0 < i`, to
+  a morphism with the right lifting property with respect to marked anodyne extensions.
+* {forward}`TauCeti.MarkedSSet.rlp_markedAnodyneExtensions_toUnit_sharp_obj`: $`K^{\sharp}` is
+  fibrant for every Kan complex $`K`.
+* {forward}`TauCeti.MarkedSSet.hasLiftingProperty_iff_of_hom_eq_id`: lifting against a morphism
+  $`A \longrightarrow A^{\sharp}` which is the identity on underlying simplicial sets only asks to
+  mark edges.
+* {forward}`TauCeti.MarkedSSet.quasicategory_of_rlp_markedAnodyneExtensions`,
+  {forward}`TauCeti.MarkedSSet.isEquivalence_of_mem_marked`,
+  {forward}`TauCeti.MarkedSSet.mem_marked_of_compStruct` and
+  {forward}`TauCeti.MarkedSSet.map_mem_marked_of_kanComplex`: the properties of fibrant marked
   simplicial sets listed above.
 
 ## Implementation notes
 
-That a marked edge `e` of a fibrant marked simplicial set is an equivalence follows from filling
-two last horns whose last edge is `e`: `Λ[2, 2]` gives an edge `g` with `g ≫ e = id`, and then
-`Λ[3, 3]` gives `e ≫ g = id`. This is the easy half of Joyal's characterization of equivalences
-by special outer horns (HTT Proposition 1.2.4.3).
+That a marked edge $`e` of a fibrant marked simplicial set is an equivalence follows from filling
+two last horns whose last edge is $`e`: $`\Lambda[2, 2]` gives an edge $`g` with $`g \gg e = id`,
+and then $`\Lambda[3, 3]` gives $`e \gg g = id`. This is the easy half of Joyal's characterization
+of equivalences by special outer horns (HTT Proposition 1.2.4.3).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 3.1.1.1, Proposition 3.1.4.1 and
+* J. Lurie, _Higher Topos Theory_, Definition 3.1.1.1, Proposition 3.1.4.1 and
   Proposition 1.2.4.3.
 -/
 
@@ -92,19 +101,19 @@ namespace MarkedSSet
 
 section generators
 
-/-- The standard simplex `Δ[n + 1]` marked at its last edge, from `n` to `n + 1`. -/
+/-- The standard simplex $`\Delta[n + 1]` marked at its last edge, from {lean}`n` to $`n + 1`. -/
 abbrev lastEdgeSimplex (n : ℕ) : MarkedSSet.{u} :=
   ofEdges Δ[n + 1]
     {SSet.stdSimplex.edge (n + 1) (Fin.last n).castSucc (Fin.last (n + 1)) (Fin.le_last _)}
 
-/-- The horn `Λ[n + 1, n + 1]` marked at the last edge of `Δ[n + 1]`. For `n = 0` this edge does
-not lie in the horn, and no nondegenerate edge is marked. -/
+/-- The horn $`\Lambda[n + 1, n + 1]` marked at the last edge of $`\Delta[n + 1]`. For $`n = 0` this
+edge does not lie in the horn, and no nondegenerate edge is marked. -/
 abbrev lastEdgeHorn (n : ℕ) : MarkedSSet.{u} :=
   ofEdges Λ[n + 1, Fin.last (n + 1)]
     (Λ[n + 1, Fin.last (n + 1)].ι.app _ ⁻¹'
       {SSet.stdSimplex.edge (n + 1) (Fin.last n).castSucc (Fin.last (n + 1)) (Fin.le_last _)})
 
-/-- The inclusion of the marked horn `lastEdgeHorn n` into `lastEdgeSimplex n`. -/
+/-- The inclusion of the marked horn {lean}`lastEdgeHorn n` into {lean}`lastEdgeSimplex n`. -/
 def lastEdgeHornι (n : ℕ) : lastEdgeHorn.{u} n ⟶ lastEdgeSimplex n :=
   ofEdgesHom Λ[n + 1, Fin.last (n + 1)].ι fun _ he ↦ Or.inr he
 
@@ -113,15 +122,16 @@ lemma lastEdgeHornι_hom (n : ℕ) :
     (lastEdgeHornι.{u} n).hom = Λ[n + 1, Fin.last (n + 1)].ι :=
   ofEdgesHom_hom _ _
 
-/-- The standard simplex `Δ[2]` marked at the two edges of its spine `Λ[2, 1]`, the faces `δ 2`
-from `0` to `1` and `δ 0` from `1` to `2`. This is the pushout of `Λ[2, 1]♭ ⟶ Λ[2, 1]♯` along
-`Λ[2, 1]♭ ⟶ Δ[2]♭`. -/
+/-- The standard simplex $`\Delta[2]` marked at the two edges of its spine $`\Lambda[2, 1]`, the
+faces $`\delta 2` from $`0` to $`1` and $`\delta 0` from $`1` to $`2`. This is the pushout of
+$`\Lambda[2, 1]^{\flat} \longrightarrow \Lambda[2, 1]^{\sharp}` along
+$`\Lambda[2, 1]^{\flat} \longrightarrow \Delta[2]^{\flat}`. -/
 abbrev spineMarked : MarkedSSet.{u} :=
   ofEdges Δ[2]
     {SSet.yonedaEquiv (SSet.stdSimplex.δ 2), SSet.yonedaEquiv (SSet.stdSimplex.δ 0)}
 
-/-- The morphism from `Δ[2]` marked along its spine to `Δ[2]♯`, the identity on underlying
-simplicial sets. -/
+/-- The morphism from $`\Delta[2]` marked along its spine to $`\Delta[2]^{\sharp}`, the identity on
+underlying simplicial sets. -/
 def spineMarkedToSharp : spineMarked.{u} ⟶ sharp.obj Δ[2] :=
   toSharp (𝟙 _)
 
@@ -138,7 +148,7 @@ inductive markedAnodyneGenerators : MorphismProperty MarkedSSet.{u} where
   | kanComplex (K : SSet.{u}) [K.KanComplex] : markedAnodyneGenerators (flatToSharp.app K)
 
 /-- The marked anodyne extensions: the morphisms with the left lifting property with respect to
-every morphism with the right lifting property with respect to `markedAnodyneGenerators`. -/
+every morphism with the right lifting property with respect to {name}`markedAnodyneGenerators`. -/
 def markedAnodyneExtensions : MorphismProperty MarkedSSet.{u} :=
   markedAnodyneGenerators.rlp.llp
 deriving IsMultiplicative, RespectsIso, IsStableUnderCobaseChange,
@@ -159,7 +169,7 @@ lemma rlp_markedAnodyneExtensions :
     markedAnodyneExtensions.{u}.rlp = markedAnodyneGenerators.rlp :=
   rlp_llp_rlp _
 
-/-- The functor `(-)♭` sends inner anodyne extensions to marked anodyne extensions. -/
+/-- The functor $`(-)^{\flat}` sends inner anodyne extensions to marked anodyne extensions. -/
 lemma markedAnodyneExtensions.flat_map {A B : SSet.{u}} {f : A ⟶ B}
     (hf : SSet.innerAnodyneExtensions f) : markedAnodyneExtensions (flat.map f) := by
   intro X Y p hp
@@ -174,9 +184,9 @@ section lifting
 
 variable {X Y : MarkedSSet.{u}}
 
-/-- Lifting against a morphism `A ⟶ A♯` which is the identity on underlying simplicial sets: every
-morphism `A ⟶ X` sending all edges to edges with marked image in `Y` sends all edges to marked
-edges. -/
+/-- Lifting against a morphism $`A \longrightarrow A^{\sharp}` which is the identity on underlying
+simplicial sets: every morphism $`A \longrightarrow X` sending all edges to edges with marked image
+in {lean}`Y` sends all edges to marked edges. -/
 lemma hasLiftingProperty_iff_of_hom_eq_id {A : MarkedSSet.{u}} (i : A ⟶ sharp.obj A.toSSet)
     (hi : i.hom = 𝟙 _) (p : X ⟶ Y) :
     HasLiftingProperty i p ↔ ∀ a : A ⟶ X, (∀ e, p.hom.app _ (a.hom.app _ e) ∈ Y.marked) →
@@ -197,9 +207,9 @@ lemma hasLiftingProperty_iff_of_hom_eq_id {A : MarkedSSet.{u}} (i : A ⟶ sharp.
               fac_left := by ext : 1; exact hcomp _
               fac_right := by ext : 1; exact hw }⟩⟩
 
-/-- The functor `(-)♯` sends a morphism with the right lifting property with respect to the horns
-`Λ[n + 1, i]` with `0 < i` to a morphism with the right lifting property with respect to all marked
-anodyne extensions. -/
+/-- The functor $`(-)^{\sharp}` sends a morphism with the right lifting property with respect to the
+horns $`\Lambda[n + 1, i]` with $`0 < i` to a morphism with the right lifting property with respect
+to all marked anodyne extensions. -/
 lemma rlp_markedAnodyneExtensions_sharp_map {A B : SSet.{u}} (p : A ⟶ B)
     (hp : ∀ ⦃n : ℕ⦄ (i : Fin (n + 2)), 0 < i → HasLiftingProperty Λ[n + 1, i].ι p) :
     markedAnodyneExtensions.rlp (sharp.map p) := by
@@ -223,16 +233,16 @@ lemma rlp_markedAnodyneExtensions_sharp_map {A B : SSet.{u}} (p : A ⟶ B)
     infer_instance
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
-/-- The functor `(-)♯` sends Kan fibrations to morphisms with the right lifting property with
-respect to marked anodyne extensions. -/
+/-- The functor $`(-)^{\sharp}` sends Kan fibrations to morphisms with the right lifting property
+with respect to marked anodyne extensions. -/
 lemma rlp_markedAnodyneExtensions_sharp_map_of_fibration {A B : SSet.{u}} (p : A ⟶ B)
     [Fibration p] : markedAnodyneExtensions.rlp (sharp.map p) :=
   rlp_markedAnodyneExtensions_sharp_map p fun n i _ ↦
     (SSet.modelCategoryQuillen.fibration_iff p).1 inferInstance _ (horn_ι_mem_J (n + 1) i)
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
-/-- For a Kan complex `K`, the marked simplicial set `K♯` is fibrant: its morphism to the terminal
-object has the right lifting property with respect to marked anodyne extensions. -/
+/-- For a Kan complex {lean}`K`, the marked simplicial set $`K^{\sharp}` is fibrant: its morphism to
+the terminal object has the right lifting property with respect to marked anodyne extensions. -/
 lemma rlp_markedAnodyneExtensions_toUnit_sharp_obj (K : SSet.{u}) [K.KanComplex] :
     markedAnodyneExtensions.rlp (toUnit (sharp.obj K)) := by
   have : Fibration (toUnit K) := (isFibrant_iff_of_isTerminal _ isTerminalTensorUnit).1 ‹_›
@@ -281,8 +291,8 @@ lemma map_mem_marked_of_kanComplex (hX : markedAnodyneExtensions.rlp (toUnit X))
   rwa [fromFlat_hom] at h
 
 /-- In a fibrant marked simplicial set, the composite of two marked edges is marked: in a
-`2`-simplex whose edges from `0` to `1` and from `1` to `2` are marked, the edge from `0` to `2` is
-marked. -/
+$`2`-simplex whose edges from $`0` to $`1` and from $`1` to $`2` are marked, the edge from $`0` to
+$`2` is marked. -/
 lemma mem_marked_of_compStruct (hX : markedAnodyneExtensions.rlp (toUnit X))
     {x₀ x₁ x₂ : X.toSSet _⦋0⦌} {e₀₁ : SSet.Edge x₀ x₁} {e₁₂ : SSet.Edge x₁ x₂}
     {e₀₂ : SSet.Edge x₀ x₂} (h : e₀₁.CompStruct e₁₂ e₀₂) (h₀₁ : e₀₁.edge ∈ X.marked)
@@ -317,10 +327,10 @@ private lemma stdSimplex_δ_zero_app_edge (n : ℕ) :
   ext i
   fin_cases i <;> rfl
 
-/-- In a fibrant marked simplicial set, a compatible family of faces of the horn `Λ[n + 2, n + 2]`
-whose face `0` sends the last edge of `Δ[n + 1]` to a marked edge consists of the faces of an
-`(n + 2)`-simplex: the last edge of the horn is the last edge of its face `0`, so the horn
-extends along the generator `lastEdgeHornι (n + 1)`. -/
+/-- In a fibrant marked simplicial set, a compatible family of faces of the horn
+$`\Lambda[n + 2, n + 2]` whose face $`0` sends the last edge of $`\Delta[n + 1]` to a marked edge
+consists of the faces of an $`(n + 2)`-simplex: the last edge of the horn is the last edge of its
+face $`0`, so the horn extends along the generator {lean}`lastEdgeHornι (n + 1)`. -/
 private lemma exists_δ_eq_of_isCompatible (hX : markedAnodyneExtensions.rlp (toUnit X)) {n : ℕ}
     {f : ∀ j : Fin (n + 3), j ≠ Fin.last (n + 2) → (Δ[n + 1] ⟶ X.toSSet)}
     (hf : SSet.horn.IsCompatible f)
@@ -344,9 +354,9 @@ private lemma exists_δ_eq_of_isCompatible (hX : markedAnodyneExtensions.rlp (to
     simpa [hs] using congrArg Hom.hom hb
   exact ⟨s, fun j hj ↦ by simpa using hf.δ_yonedaEquiv_of_desc_eq hι.symm j hj⟩
 
-/-- In a fibrant marked simplicial set, a marked edge `e : x₀ ⟶ x₁` has a right inverse up to a
-`2`-simplex: filling the horn `Λ[2, 2]` with faces `e` (from `1` to `2`) and `id x₁` (from `0`
-to `2`) gives an edge `g` with `g ≫ e = id x₁`. -/
+/-- In a fibrant marked simplicial set, a marked edge $`e : x_0 \longrightarrow x_1` has a right
+inverse up to a $`2`-simplex: filling the horn $`\Lambda[2, 2]` with faces {lean}`e` (from $`1` to
+$`2`) and {lean}`id x₁` (from $`0` to $`2`) gives an edge $`g` with $`g \gg e = id x_1`. -/
 private lemma exists_compStruct_id_of_mem_marked (hX : markedAnodyneExtensions.rlp (toUnit X))
     {x₀ x₁ : X.toSSet _⦋0⦌} (e : SSet.Edge x₀ x₁) (he : e.edge ∈ X.marked) :
     ∃ g : SSet.Edge x₁ x₀, Nonempty (g.CompStruct e (.id x₁)) := by
@@ -369,10 +379,10 @@ private lemma exists_compStruct_id_of_mem_marked (hX : markedAnodyneExtensions.r
     ((SSet.δ_comp_δ_apply (i := 0) (j := 1) (by decide) s).trans (by simp [hs₀])),
     ⟨.mk s rfl hs₀ hs₁⟩⟩
 
-/-- In a fibrant marked simplicial set, a right inverse `g` of a marked edge `e : x₀ ⟶ x₁` is also
-a left inverse: filling the horn `Λ[3, 3]` with faces given by `g ≫ e = id x₁` (on `1, 2, 3`),
-`id x₀ ≫ e = e` (on `0, 2, 3`) and `e ≫ id x₁ = e` (on `0, 1, 3`), the remaining face exhibits
-`e ≫ g = id x₀`. -/
+/-- In a fibrant marked simplicial set, a right inverse {lean}`g` of a marked edge
+$`e : x_0 \longrightarrow x_1` is also a left inverse: filling the horn $`\Lambda[3, 3]` with faces
+given by $`g \gg e = id x_1` (on $`1, 2, 3`), $`id x_0 \gg e = e` (on $`0, 2, 3`) and
+$`e \gg id x_1 = e` (on $`0, 1, 3`), the remaining face exhibits $`e \gg g = id x_0`. -/
 private lemma nonempty_compStruct_id_of_mem_marked (hX : markedAnodyneExtensions.rlp (toUnit X))
     {x₀ x₁ : X.toSSet _⦋0⦌} {e : SSet.Edge x₀ x₁} (he : e.edge ∈ X.marked)
     {g : SSet.Edge x₁ x₀} (c : g.CompStruct e (.id x₁)) :

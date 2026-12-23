@@ -7,35 +7,46 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Basic
 public import Mathlib.Algebra.DirectSum.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded algebra of normalized cubical chains of a topological monoid
 
-For a topological monoid `G`, the Pontryagin product of
-`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Basic` makes the family
-`n ↦ C^□_n(G; R)` of normalized cubical chains a graded `R`-algebra, in the sense of Mathlib's
-`DirectSum.GAlgebra`: the product of a `p`-chain and a `q`-chain is a `(p + q)`-chain, the unit
-is the `0`-cube at `1`, and the scalars act through `r ↦ r • 1`.  The strict associativity and
-unit laws hold up to the reindexings of `NormalizedCubicalChain.cast`, which are the equalities of
-graded components `HEq` required by `GradedMonoid.GMonoid`.
+For a topological monoid $`G`, the Pontryagin product of
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Basic` makes the family
+$`n \mapsto C^\square_n(G; R)` of normalized cubical chains a graded $`R`-algebra, in the sense of
+Mathlib's {name}`DirectSum.GAlgebra`: the product of a $`p`-chain and a $`q`-chain is a
+$`(p + q)`-chain, the unit is the $`0`-cube at $`1`, and the scalars act through
+$`r \mapsto r \cdot 1`. The strict associativity and unit laws hold up to the reindexings of
+{name (full := TauCeti.NormalizedCubicalChain.cast)}`NormalizedCubicalChain.cast`, which are the
+equalities of graded components {name}`HEq` required by {name}`GradedMonoid.GMonoid`.
 
-Hence `⨁ n : ℕ, C^□_n(G; R)` is an `R`-algebra, `TauCeti.normalizedCubicalChainAlgebra G R`, in
-which the product of homogeneous elements is their Pontryagin product (`DirectSum.of_mul_of` and
-`NormalizedCubicalChain.gMul_mul`), with unit the `0`-cube at `1`
-(`NormalizedCubicalChain.gOne_one`).
+Hence $`\bigoplus_{n : \mathbb{N}} C^\square_n(G; R)` is an $`R`-algebra,
+{forward}`TauCeti.normalizedCubicalChainAlgebra` applied to $`G` and $`R`, in which the product of
+homogeneous elements is their Pontryagin product ({name}`DirectSum.of_mul_of` and
+{forward (full := TauCeti.NormalizedCubicalChain.gMul_mul)}`NormalizedCubicalChain.gMul_mul`), with
+unit the $`0`-cube at $`1`
+({forward (full := TauCeti.NormalizedCubicalChain.gOne_one)}`NormalizedCubicalChain.gOne_one`).
 
 ## Main definitions
 
-* `TauCeti.cubicalChainLof G R n`: the inclusion of the `n`-chains, with `cubicalChainLof_mul` and
-  `cubicalChainLof_one`.
-* `TauCeti.cubicalChainPoint G R g`: the point chain `[g]`, with `cubicalChainPoint_one` and
-  `cubicalChainPoint_mul`.
-* `TauCeti.normalizedCubicalChainAlgebra G R`: the graded algebra `⨁ n, C^□_n(G; R)`.
-* `TauCeti.NormalizedCubicalChain.gMonoid`, `.gRing`, `.gAlgebra`: the graded structures.
+* {forward}`TauCeti.cubicalChainLof` applied to $`G`, $`R` and $`n`: the inclusion of the
+  $`n`-chains, with {forward (full := TauCeti.cubicalChainLof_mul)}`cubicalChainLof_mul` and
+  {forward (full := TauCeti.cubicalChainLof_one)}`cubicalChainLof_one`.
+* {forward}`TauCeti.cubicalChainPoint` applied to $`G`, $`R` and $`g`: the point chain $`[g]`, with
+  {forward (full := TauCeti.cubicalChainPoint_one)}`cubicalChainPoint_one` and
+  {forward (full := TauCeti.cubicalChainPoint_mul)}`cubicalChainPoint_mul`.
+* {forward}`TauCeti.normalizedCubicalChainAlgebra` applied to $`G` and $`R`: the graded algebra
+  $`\bigoplus_n C^\square_n(G; R)`.
+* {forward}`TauCeti.NormalizedCubicalChain.gMonoid`,
+  {forward}`TauCeti.NormalizedCubicalChain.gRing`,
+  {forward}`TauCeti.NormalizedCubicalChain.gAlgebra`: the graded structures.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -61,7 +72,7 @@ instance gMul : GradedMonoid.GMul fun n : ℕ ↦ NormalizedCubicalChain G R n w
   mul := fun {p q} a b ↦ mul G R p q a b
 
 omit [ContinuousMul G] in
-/-- The unit of the graded structure is the `0`-cube at `1`. -/
+/-- The unit of the graded structure is the $`0`-cube at $`1`. -/
 @[simp]
 theorem gOne_one : (GradedMonoid.GOne.one : NormalizedCubicalChain G R 0) = one G R :=
   (rfl)
@@ -105,18 +116,18 @@ theorem mul_smul_one_zero {p : ℕ} (r : R) (a : NormalizedCubicalChain G R p) :
   rw [map_smul, map_smul, mul_one]
 
 variable (G R) in
-/-- The graded semiring structure underlying `gRing`. -/
+/-- The graded semiring structure underlying {name}`gRing`. -/
 instance gSemiring : DirectSum.GSemiring fun n : ℕ ↦ NormalizedCubicalChain G R n :=
   (gRing G R).toGSemiring
 
 variable (G R) in
-/-- The graded nonunital nonassociative semiring structure underlying `gRing`. -/
+/-- The graded nonunital nonassociative semiring structure underlying {name}`gRing`. -/
 instance gNonUnitalNonAssocSemiring :
     DirectSum.GNonUnitalNonAssocSemiring fun n : ℕ ↦ NormalizedCubicalChain G R n :=
   (gRing G R).toGSemiring.toGNonUnitalNonAssocSemiring
 
 variable (G R) in
-/-- Scalar multiples of the unit make the normalized cubical chains a graded `R`-algebra. -/
+/-- Scalar multiples of the unit make the normalized cubical chains a graded {lean}`R`-algebra. -/
 instance gAlgebra : DirectSum.GAlgebra R fun n : ℕ ↦ NormalizedCubicalChain G R n where
   toFun := (LinearMap.toSpanSingleton R _ (one G R)).toAddMonoidHom
   map_one := one_smul R (one G R)
@@ -139,9 +150,9 @@ section Space
 
 variable (G : Type*) [TopologicalSpace G] (R : Type*) [CommRing R]
 
-/-- The direct sum `⨁ n, C^□_n(G; R)` of the normalized cubical chains of a space.  When `G` is a
-topological monoid it is the **graded algebra of normalized cubical chains**, with the Pontryagin
-product. -/
+/-- The direct sum $`\bigoplus_n C^\square_n(G; R)` of the normalized cubical chains of a space.
+When {lean}`G` is a topological monoid it is the *graded algebra of normalized cubical chains*, with
+the Pontryagin product. -/
 abbrev normalizedCubicalChainAlgebra : Type _ := ⨁ n : ℕ, NormalizedCubicalChain G R n
 
 /-- The additive group structure of the direct sum of the normalized cubical chains.  It is
@@ -150,7 +161,7 @@ summands under the binder. -/
 instance : AddCommGroup (normalizedCubicalChainAlgebra G R) :=
   @DirectSum.instAddCommGroup ℕ (fun n ↦ NormalizedCubicalChain G R n) fun _ ↦ inferInstance
 
-/-- The inclusion of the chains of dimension `n` into the direct sum. -/
+/-- The inclusion of the chains of dimension {lean}`n` into the direct sum. -/
 abbrev cubicalChainLof (n : ℕ) :
     NormalizedCubicalChain G R n →ₗ[R] normalizedCubicalChainAlgebra G R :=
   DirectSum.lof R ℕ (fun n ↦ NormalizedCubicalChain G R n) n
@@ -161,13 +172,13 @@ theorem cubicalChainLof_cast {n m : ℕ} (h : n = m) (x : NormalizedCubicalChain
   subst h
   rw [NormalizedCubicalChain.cast_rfl]
 
-/-- The **point chain** `[g]` of a point `g`: the `0`-chain of the singular point at `g`, in
-`⨁ n, C^□_n(G; R)`. -/
+/-- The *point chain* $`[g]` of a point {lean}`g`: the $`0`-chain of the singular point at
+{lean}`g`, in $`\bigoplus_n C^\square_n(G; R)`. -/
 def cubicalChainPoint (g : G) : normalizedCubicalChainAlgebra G R :=
   cubicalChainLof G R 0 (NormalizedCubicalChain.ofCube G R (SingularCube.point g))
 
 variable {G R} in
-/-- Unfold `TauCeti.cubicalChainPoint`. -/
+/-- Unfold {name}`TauCeti.cubicalChainPoint`. -/
 theorem cubicalChainPoint_def (g : G) :
     cubicalChainPoint G R g =
       cubicalChainLof G R 0 (NormalizedCubicalChain.ofCube G R (SingularCube.point g)) :=
@@ -181,15 +192,16 @@ variable (G : Type*) [Monoid G] [TopologicalSpace G] [ContinuousMul G] (R : Type
 instance : Ring (normalizedCubicalChainAlgebra G R) :=
   DirectSum.ring (fun n : ℕ ↦ NormalizedCubicalChain G R n)
 
-/-- Scalars of `R` pass out of the left factor of a product. Instance search does not identify the
-module scalar action of the direct sum with the scalar action of `DirectSum.instAlgebra`, so this
-is not found from `IsScalarTower.right`; it is `Algebra.smul_mul_assoc`. -/
+/-- Scalars of {lean}`R` pass out of the left factor of a product. Instance search does not identify
+the module scalar action of the direct sum with the scalar action of {name}`DirectSum.instAlgebra`,
+so this is not found from {name}`IsScalarTower.right`; it is {name}`Algebra.smul_mul_assoc`. -/
 instance :
     IsScalarTower R (normalizedCubicalChainAlgebra G R) (normalizedCubicalChainAlgebra G R) :=
   ⟨fun r p q ↦ Algebra.smul_mul_assoc r p q⟩
 
-/-- Scalars of `R` pass out of the right factor of a product. As for the `IsScalarTower` instance,
-this is not found from `Algebra.to_smulCommClass`; it is `Algebra.mul_smul_comm`. -/
+/-- Scalars of {lean}`R` pass out of the right factor of a product. As for the {name}`IsScalarTower`
+instance, this is not found from {name}`Algebra.to_smulCommClass`; it is
+{name}`Algebra.mul_smul_comm`. -/
 instance :
     SMulCommClass R (normalizedCubicalChainAlgebra G R) (normalizedCubicalChainAlgebra G R) :=
   ⟨fun r p q ↦ (Algebra.mul_smul_comm r p q).symm⟩
@@ -203,9 +215,9 @@ theorem cubicalChainLof_mul {p q : ℕ} (a : NormalizedCubicalChain G R p)
     NormalizedCubicalChain.gMul_mul]
 
 variable {G R} in
-/-- The component of dimension `j + p` of the product of an element of the algebra of cubical
-chains with a chain `y` of dimension `p` is the Pontryagin product of its component of dimension
-`j` with `y`. -/
+/-- The component of dimension $`j + p` of the product of an element of the algebra of cubical
+chains with a chain {lean}`y` of dimension {lean}`p` is the Pontryagin product of its component of
+dimension {lean}`j` with {lean}`y`. -/
 @[simp]
 theorem mul_cubicalChainLof_apply_add (z : normalizedCubicalChainAlgebra G R) {p : ℕ}
     (y : NormalizedCubicalChain G R p) (j : ℕ) :
@@ -223,7 +235,7 @@ theorem mul_cubicalChainLof_apply_add (z : normalizedCubicalChainAlgebra G R) {p
   | add z z' hz hz' => simp [add_mul, hz, hz']
 
 omit [ContinuousMul G] in
-/-- The `0`-chain of the unit is the unit of the graded algebra. -/
+/-- The $`0`-chain of the unit is the unit of the graded algebra. -/
 theorem cubicalChainLof_one : cubicalChainLof G R 0 (NormalizedCubicalChain.one G R) = 1 := by
   rw [← NormalizedCubicalChain.gOne_one, DirectSum.lof_eq_of, DirectSum.one_def]
 
@@ -236,7 +248,7 @@ theorem cubicalChainPoint_one : cubicalChainPoint G R 1 = 1 := by
   rw [cubicalChainPoint_def, ← NormalizedCubicalChain.one_def, cubicalChainLof_one]
 
 /-- The point chain of a product is the Pontryagin product of the point chains:
-`[g * h] = [g] * [h]`. -/
+$`[g \cdot h] = [g] \cdot [h]`. -/
 @[simp]
 theorem cubicalChainPoint_mul (g h : G) :
     cubicalChainPoint G R (g * h) = cubicalChainPoint G R g * cubicalChainPoint G R h := by

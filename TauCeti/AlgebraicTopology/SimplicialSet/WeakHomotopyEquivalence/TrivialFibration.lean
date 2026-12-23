@@ -8,51 +8,55 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.WeakHomotopyEquivalence
 public import TauCeti.AlgebraicTopology.SimplicialSet.Factorization
 import Mathlib.CategoryTheory.MorphismProperty.RetractArgument
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kan fibrations which are weak homotopy equivalences
 
-Let `p : X ⟶ Y` be a Kan fibration whose source `X` is a Kan complex. We prove that `p` is a
-trivial fibration, that is, has the right lifting property with respect to all monomorphisms,
-exactly when it is a simplicial homotopy equivalence
-(`SSet.rlp_monomorphisms_iff_exists_homotopy_inverse`). Given a homotopy inverse `g`, lifting
-the homotopy from `g ≫ p` to `𝟙 Y` along `p` deforms `g` into a section `s` of `p`, and `p ≫ s`
-is still homotopic to `𝟙 X`. Such a section extends to a shrinking of `p`
-(`SSet.Shrinking.ofHomotopy`), and a shrinkable Kan fibration is a trivial fibration.
+Let $`p : X \longrightarrow Y` be a Kan fibration whose source $`X` is a Kan complex. We prove that
+$`p` is a trivial fibration, that is, has the right lifting property with respect to all
+monomorphisms, exactly when it is a simplicial homotopy equivalence
+({forward}`SSet.rlp_monomorphisms_iff_exists_homotopy_inverse`). Given a homotopy inverse $`g`,
+lifting the homotopy from $`g \gg p` to $`\mathbb{1}_Y` along $`p` deforms $`g` into a section $`s`
+of $`p`, and $`p \gg s` is still homotopic to $`\mathbb{1}_X`. Such a section extends to a shrinking
+of $`p` ({name}`SSet.Shrinking.ofHomotopy`), and a shrinkable Kan fibration is a trivial fibration.
 
-When `Y` is a Kan complex, the simplicial homotopy equivalences between Kan complexes are the weak
-homotopy equivalences of `SSet.IsWeakHomotopyEquivalence`, so a Kan fibration with target a Kan
-complex is a trivial fibration exactly when it is a weak homotopy equivalence
-(`SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence`).
+When $`Y` is a Kan complex, the simplicial homotopy equivalences between Kan complexes are the weak
+homotopy equivalences of {name}`SSet.IsWeakHomotopyEquivalence`, so a Kan fibration with target a
+Kan complex is a trivial fibration exactly when it is a weak homotopy equivalence
+({forward}`SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence`).
 
-By the retract argument, a monomorphism `i : A ⟶ B` into a Kan complex is then anodyne exactly
-when it is a weak homotopy equivalence (`SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence`):
-factor `i` as an anodyne extension `j : A ⟶ Z` followed by a Kan fibration `q : Z ⟶ B`. Then `Z`
-is a Kan complex and `q` is a weak homotopy equivalence by two out of three, hence a trivial
-fibration, and `i` is a retract of `j`. The anodyne extensions are the trivial cofibrations of
-the Kan–Quillen model structure, and this identifies them among the monomorphisms into Kan
-complexes with the maps which are weak homotopy equivalences.
+By the retract argument, a monomorphism $`i : A \longrightarrow B` into a Kan complex is then
+anodyne exactly when it is a weak homotopy equivalence
+({forward}`SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence`): factor $`i` as an anodyne
+extension $`j : A \longrightarrow Z` followed by a Kan fibration $`q : Z \longrightarrow B`. Then
+$`Z` is a Kan complex and $`q` is a weak homotopy equivalence by two out of three, hence a trivial
+fibration, and $`i` is a retract of $`j`. The anodyne extensions are the trivial cofibrations of the
+Kan–Quillen model structure, and this identifies them among the monomorphisms into Kan complexes
+with the maps which are weak homotopy equivalences.
 
 ## Main declarations
 
-* `SSet.rlp_monomorphisms_of_homotopy_inverse`: a Kan fibration with source a Kan complex which
-  is a simplicial homotopy equivalence is a trivial fibration.
-* `SSet.rlp_monomorphisms_iff_exists_homotopy_inverse`: the corresponding characterization.
-* `SSet.isWeakHomotopyEquivalence_of_rlp_monomorphisms`: a trivial fibration is a weak homotopy
-  equivalence.
-* `SSet.isWeakHomotopyEquivalence_overPullbackMap_of_rlp_monomorphisms` compares maps
+* {forward}`SSet.rlp_monomorphisms_of_homotopy_inverse`: a Kan fibration with source a Kan complex
+  which is a simplicial homotopy equivalence is a trivial fibration.
+* {forward}`SSet.rlp_monomorphisms_iff_exists_homotopy_inverse`: the corresponding characterization.
+* {forward}`SSet.isWeakHomotopyEquivalence_of_rlp_monomorphisms`: a trivial fibration is a weak
+  homotopy equivalence.
+* {forward}`SSet.isWeakHomotopyEquivalence_overPullbackMap_of_rlp_monomorphisms` compares maps
   over a base after arbitrary base change by cancelling trivial fibrations.
-* `SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence`: a Kan fibration with target a Kan
+* {forward}`SSet.rlp_monomorphisms_iff_isWeakHomotopyEquivalence`: a Kan fibration with target a Kan
   complex is a trivial fibration exactly when it is a weak homotopy equivalence.
-* `SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence`: a monomorphism into a Kan complex is
-  anodyne exactly when it is a weak homotopy equivalence.
-* `SSet.isWeakHomotopyEquivalence_fiber_map_of_section`: a section of a trivial fibration followed
-  by a trivial fibration, over a base, induces weak homotopy equivalences on the fibres.
+* {forward}`SSet.anodyneExtensions_iff_isWeakHomotopyEquivalence`: a monomorphism into a Kan complex
+  is anodyne exactly when it is a weak homotopy equivalence.
+* {forward}`SSet.isWeakHomotopyEquivalence_fiber_map_of_section`: a section of a trivial fibration
+  followed by a trivial fibration, over a base, induces weak homotopy equivalences on the fibres.
 
 ## References
 
-* J. Lurie, *Kerodon*, Proposition 3.2.7.2 (Tag 00X1).
-* A. Dold, *Partitions of unity in the theory of fibrations*, Ann. of Math. 78 (1963).
+* J. Lurie, _Kerodon_, Proposition 3.2.7.2 (Tag 00X1).
+* A. Dold, _Partitions of unity in the theory of fibrations_, Ann. of Math. 78 (1963).
 -/
 
 public section
@@ -138,9 +142,9 @@ theorem anodyneExtensions_iff_isWeakHomotopyEquivalence {A B : SSet.{u}} (i : A 
   exact MorphismProperty.of_retract (P := (fibrations SSet.{u}).llp)
     (RetractArrow.ofLeftLiftingProperty h.fac) h.hi
 
-/-- Suppose a map `f` over `S` lifts to a map `g` between trivial fibrations over its source
-and target. If `g` commutes with trivial fibrations to a common object over `S`, then `f`
-is a weak homotopy equivalence after any base change along `u`. -/
+/-- Suppose a map {lean}`f` over {name}`S` lifts to a map {lean}`g` between trivial fibrations over
+its source and target. If {lean}`g` commutes with trivial fibrations to a common object over
+{name}`S`, then {lean}`f` is a weak homotopy equivalence after any base change along {lean}`u`. -/
 theorem isWeakHomotopyEquivalence_overPullbackMap_of_rlp_monomorphisms
     {S K : SSet.{u}} {A B T U V : Over S} (f : U ⟶ V)
     (a : A ⟶ U) (b : B ⟶ V) (g : A ⟶ B) (k : B ⟶ T) (hg : g ≫ b = a ≫ f)
@@ -192,8 +196,9 @@ theorem isWeakHomotopyEquivalence_overPullbackMap_of_comparison
     (by simpa only [Over.homMk_left] using h₁)
     (by simpa only [Over.comp_left, Over.homMk_left] using h₂) u
 
-/-- Let `m` be a section of a trivial fibration `b` and `a` a trivial fibration, over `C`. Then
-`m ≫ a` induces weak homotopy equivalences on the fibres over the vertices of `C`. -/
+/-- Let {lean}`m` be a section of a trivial fibration {lean}`b` and {lean}`a` a trivial fibration,
+over {lean}`C`. Then $`m \gg a` induces weak homotopy equivalences on the fibres over the vertices
+of {lean}`C`. -/
 theorem isWeakHomotopyEquivalence_fiber_map_of_section {C D E E' : SSet.{u}} {π : E ⟶ C}
     {π' : E' ⟶ C} {m : E ⟶ D} {b : D ⟶ E} {a : D ⟶ E'} {g : E ⟶ E'}
     (hb : (monomorphisms SSet.{u}).rlp b) (ha : (monomorphisms SSet.{u}).rlp a) (hmb : m ≫ b = 𝟙 _)

@@ -8,45 +8,54 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.Algebra.Module.Projective
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalization of cubical chains
 
-For a finite set `S` of coordinates, let `ζ_S : Iⁿ → Iⁿ` set the coordinates in `S` to `0`.  The
-**normalization** of a singular `n`-cube `c` is the signed sum
+For a finite set $`S` of coordinates, let $`\zeta_S : I^n \to I^n` set the coordinates in $`S` to
+$`0`. The *normalization* of a singular $`n`-cube $`c` is the signed sum
 
-`normalize c = Σ_S (-1) ^ |S| (c ∘ ζ_S)`,
+$`\operatorname{normalize}(c) = \sum_S (-1)^{|S|} (c \circ \zeta_S)`,
 
-that is, the image of `c` under the product of the commuting projections `1 - ζ_i`.  It is natural
-in the space, it vanishes on degenerate cubes
-(`CubicalChain.normalize_eq_zero_of_mem_degenerate`), and it differs from the identity by a
-degenerate chain (`CubicalChain.normalize_sub_mem_degenerate`): every term with `S ≠ ∅` does not
-depend on the coordinates in `S`.  So it induces a natural section
-`NormalizedCubicalChain.toCubicalChain` of the quotient map from unnormalized to normalized chains.
+that is, the image of $`c` under the product of the commuting projections $`1 - \zeta_i`. It is
+natural in the space, it vanishes on degenerate cubes
+({forward (full := TauCeti.CubicalChain.normalize_eq_zero_of_mem_degenerate)}`CubicalChain.normalize_eq_zero_of_mem_degenerate`),
+and it differs from the identity by a degenerate chain
+({forward (full := TauCeti.CubicalChain.normalize_sub_mem_degenerate)}`CubicalChain.normalize_sub_mem_degenerate`):
+every term with $`S \ne \emptyset` does not depend on the coordinates in $`S`. So it induces a
+natural section
+{forward (full := TauCeti.NormalizedCubicalChain.toCubicalChain)}`NormalizedCubicalChain.toCubicalChain`
+of the quotient map from unnormalized to normalized chains.
 
-Through this section, the normalized cubical `n`-chains are naturally a retract of the free module
-on the singular `n`-cubes, that is, on the continuous maps from the model `Iⁿ`.  This is the form
+Through this section, the normalized cubical $`n`-chains are naturally a retract of the free module
+on the singular $`n`-cubes, that is, on the continuous maps from the model $`I^n`.  This is the form
 in which the method of acyclic models applies to them.
 
 ## Main definitions
 
-* `TauCeti.SingularCube.zeroOn`: the map `ζ_S` of the cube setting the coordinates in `S` to `0`.
-* `TauCeti.CubicalChain.normalize`: the normalization of unnormalized cubical chains.
-* `TauCeti.NormalizedCubicalChain.toCubicalChain`: the induced natural section of the quotient.
+* {forward}`TauCeti.SingularCube.zeroOn`: the map $`\zeta_S` of the cube setting the coordinates in
+  $`S` to $`0`.
+* {forward}`TauCeti.CubicalChain.normalize`: the normalization of unnormalized cubical chains.
+* {forward}`TauCeti.NormalizedCubicalChain.toCubicalChain`: the induced natural section of the
+  quotient.
 
 ## Main results
 
-* `TauCeti.CubicalChain.normalize_eq_zero_of_mem_degenerate`: normalization kills degenerate chains.
-* `TauCeti.CubicalChain.normalize_sub_mem_degenerate`: normalization is the identity up to a
-  degenerate chain.
-* `TauCeti.NormalizedCubicalChain.mk_toCubicalChain`: the section is a section.
+* {forward}`TauCeti.CubicalChain.normalize_eq_zero_of_mem_degenerate`: normalization kills
+  degenerate chains.
+* {forward}`TauCeti.CubicalChain.normalize_sub_mem_degenerate`: normalization is the identity up to
+  a degenerate chain.
+* {forward}`TauCeti.NormalizedCubicalChain.mk_toCubicalChain`: the section is a section.
 * the instance that the normalized cubical chains are a projective module.
-* `TauCeti.NormalizedCubicalChain.toCubicalChain_map`: the section is natural.
+* {forward}`TauCeti.NormalizedCubicalChain.toCubicalChain_map`: the section is natural.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
-* S. Eilenberg and S. Mac Lane, *Acyclic models*, Amer. J. Math. 75 (1953), for normalized chains
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
+* S. Eilenberg and S. Mac Lane, _Acyclic models_, Amer. J. Math. 75 (1953), for normalized chains
   as a natural retract of free ones.
 -/
 
@@ -62,7 +71,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace SingularCube
 
-/-- The map of the cube `Iⁿ` setting the coordinates in `S` to `0`. -/
+/-- The map of the cube $`I^n` setting the coordinates in {lean}`S` to $`0`. -/
 def zeroOn {n : ℕ} (S : Finset (Fin n)) : C(Fin n → I, Fin n → I) where
   toFun x j := if j ∈ S then 0 else x j
   continuous_toFun := continuous_pi fun j ↦ by split_ifs <;> fun_prop
@@ -77,7 +86,7 @@ theorem zeroOn_empty {n : ℕ} : zeroOn (∅ : Finset (Fin n)) = ContinuousMap.i
   ext x j
   simp
 
-/-- A cube composed with `ζ_S` does not depend on the coordinates in `S`. -/
+/-- A cube composed with $`\zeta_S` does not depend on the coordinates in {lean}`S`. -/
 theorem isDegenerateAt_comp_zeroOn {n : ℕ} (c : SingularCube X n) {S : Finset (Fin n)}
     {j : Fin n} (hj : j ∈ S) : IsDegenerateAt (c.comp (zeroOn S)) j :=
   isDegenerateAt_iff.2 fun x t ↦ by
@@ -89,7 +98,7 @@ theorem isDegenerateAt_comp_zeroOn {n : ℕ} (c : SingularCube X n) {S : Finset 
     · have hij : i ≠ j := fun h ↦ hi (h ▸ hj)
       simp [hi, Function.update_of_ne hij]
 
-/-- Setting one more coordinate, on which the cube does not depend, to `0` does not change the
+/-- Setting one more coordinate, on which the cube does not depend, to $`0` does not change the
 cube. -/
 theorem comp_zeroOn_insert {n : ℕ} {c : SingularCube X n} {j : Fin n} (h : IsDegenerateAt c j)
     (S : Finset (Fin n)) : c.comp (zeroOn (insert j S)) = c.comp (zeroOn S) := by
@@ -111,8 +120,8 @@ open SingularCube
 
 variable (R : Type*) [Ring R]
 
-/-- The **normalization** of cubical chains: a cube `c` is sent to
-`Σ_S (-1) ^ |S| (c ∘ ζ_S)`, where `ζ_S` sets the coordinates in `S` to `0`. -/
+/-- The *normalization* of cubical chains: a cube $`c` is sent to
+$`\sum_S (-1)^{|S|} (c \circ \zeta_S)`, where $`\zeta_S` sets the coordinates in $`S` to $`0`. -/
 def normalize (n : ℕ) : CubicalChain X R n →ₗ[R] CubicalChain X R n :=
   linearCombination R fun c ↦
     ∑ S : Finset (Fin n), (-1 : R) ^ S.card • single (c.comp (zeroOn S)) (1 : R)
@@ -135,7 +144,7 @@ theorem map_normalize (f : C(X, Y)) {n : ℕ} (g : CubicalChain X R n) :
   | single c a => simp [normalize_single, ContinuousMap.comp_assoc]
 
 /-- Normalization kills a cube which does not depend on one of its coordinates: the terms for
-`S` and for `S` with that coordinate added or removed cancel. -/
+$`S` and for $`S` with that coordinate added or removed cancel. -/
 theorem normalize_single_eq_zero_of_isDegenerateAt {n : ℕ} {c : SingularCube X n} {j : Fin n}
     (h : IsDegenerateAt c j) (a : R) : normalize R n (single c a) = 0 := by
   classical
@@ -157,7 +166,7 @@ theorem normalize_single_eq_zero_of_isDegenerateAt {n : ℕ} {c : SingularCube X
     · simp [hS, Finset.insert_erase hS]
     · simp [hS, Finset.erase_insert hS]
 
-/-- **Normalization kills degenerate chains.** -/
+/-- *Normalization kills degenerate chains.* -/
 theorem normalize_eq_zero_of_mem_degenerate {n : ℕ} {f : CubicalChain X R n}
     (hf : f ∈ degenerate X R n) : normalize R n f = 0 := by
   refine degenerate_induction R (P := fun f ↦ normalize R n f = 0) (by simp) ?_ ?_ ?_ hf
@@ -169,8 +178,8 @@ theorem normalize_eq_zero_of_mem_degenerate {n : ℕ} {f : CubicalChain X R n}
   · intro r f hf
     rw [map_smul, hf, smul_zero]
 
-/-- **Normalization is the identity up to a degenerate chain**: every term with `S ≠ ∅` does not
-depend on the coordinates in `S`. -/
+/-- *Normalization is the identity up to a degenerate chain*: every term with $`S \ne \emptyset`
+does not depend on the coordinates in $`S`. -/
 theorem normalize_sub_mem_degenerate {n : ℕ} (f : CubicalChain X R n) :
     normalize R n f - f ∈ degenerate X R n := by
   classical
@@ -234,7 +243,7 @@ theorem sum_toCubicalChain {n : ℕ} (f : NormalizedCubicalChain X R n) :
       ofCube_def, ← Submodule.Quotient.mk_smul, smul_single_one]
 
 /-- The normalized cubical chains are a projective module: they are a retract of the free module on
-the cubes, through the section `toCubicalChain` of the quotient map. -/
+the cubes, through the section {name}`toCubicalChain` of the quotient map. -/
 instance (n : ℕ) : Module.Projective R (NormalizedCubicalChain X R n) :=
   Module.Projective.of_split (toCubicalChain X R n) (Submodule.mkQ _)
     (LinearMap.ext fun x ↦ mk_toCubicalChain R x)

@@ -14,25 +14,32 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Homology.Basic
 import TauCeti.AlgebraicTopology.SimplexCategory.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 import TauCeti.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate chains for homology of a category with functor coefficients
 
-For a category `C` and `M : C ⥤ A`, every epimorphism `φ : ⦋n⦌ ⟶ ⦋m⦌` in `SimplexCategory` fixes
-`0`, so `categorySimplicialObject M` admits a canonical splitting
-`TauCeti.categorySimplicialObjectSplitting M` indexed by `(nerve C).nonDegenerate n`. When `A` is
-preadditive, the associated complex `TauCeti.nondegCategoryChainComplex M`, with degree `n` equal
-to `∐_{σ ∈ (nerve C).nonDegenerate n} M.obj (σ.obj 0)`, is chain homotopy equivalent to
-`categoryChainComplex M` (`TauCeti.homotopyEquivNondegCategoryChainComplex`), vanishes on
-degenerate nerve simplices (`TauCeti.ιNondegCategoryChainComplex_eq_zero`), and computes
-`categoryHomology M n` (`TauCeti.nondegCategoryHomologyIso`). When `A` is abelian it is isomorphic
-to the Dold–Kan normalized complex `TauCeti.normalizedCategoryChainComplex M`
-(`TauCeti.nondegCategoryChainComplexIsoNormalized`).
+For a category $`C` and a functor $`M : C \to A`, every epimorphism $`\varphi : [n] \to [m]` in
+{name}`SimplexCategory` fixes $`0`, so $`\operatorname{categorySimplicialObject}(M)` admits a
+canonical splitting {forward}`TauCeti.categorySimplicialObjectSplitting` of $`M` indexed by the
+nondegenerate $`n`-simplices of the nerve of $`C` ({name}`SSet.nonDegenerate`,
+{name}`CategoryTheory.nerve`). When $`A` is preadditive, the associated complex
+{forward}`TauCeti.nondegCategoryChainComplex` of $`M`, with degree $`n` equal to
+$`\coprod_{\sigma \in \operatorname{nonDegenerate}(\operatorname{nerve}(C), n)} M(\sigma(0))`, is
+chain homotopy equivalent to $`\operatorname{categoryChainComplex}(M)`
+({forward}`TauCeti.homotopyEquivNondegCategoryChainComplex`), vanishes on degenerate nerve simplices
+({forward}`TauCeti.ιNondegCategoryChainComplex_eq_zero`), and computes
+$`\operatorname{categoryHomology}(M, n)` ({forward}`TauCeti.nondegCategoryHomologyIso`). When $`A`
+is abelian it is isomorphic to the Dold–Kan normalized complex
+{forward}`TauCeti.normalizedCategoryChainComplex` of $`M`
+({forward}`TauCeti.nondegCategoryChainComplexIsoNormalized`).
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, p. 91.
-* [Paul G. Goerss, John F. Jardine, *Simplicial Homotopy Theory*][goerss-jardine-2009]
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, p. 91.
+* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_]
 -/
 
 public noncomputable section
@@ -48,8 +55,9 @@ section Splitting
 
 variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A] [HasCoproducts.{max u v} A]
 
-/-- Canonical `SimplicialObject.Splitting` of `categorySimplicialObject M` indexed by
-`(nerve C).nonDegenerate n`. -/
+/-- Canonical {name}`SimplicialObject.Splitting` of {lean}`categorySimplicialObject M` indexed by
+the nondegenerate $`n`-simplices of the nerve of $`C` ({name}`SSet.nonDegenerate`,
+{name}`CategoryTheory.nerve`). -/
 def categorySimplicialObjectSplitting (M : C ⥤ A) :
     (categorySimplicialObject M).Splitting where
   N n := ∐ fun y : (nerve C).nonDegenerate n ↦ M.obj ((y.val : ComposableArrows C n).obj 0)
@@ -94,23 +102,25 @@ section Nondeg
 variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A]
   [HasCoproducts.{max u v} A] [Preadditive A]
 
-/-- The chain complex of nondegenerate simplices computing homology of `C` with coefficients in
-`M : C ⥤ A`, with degree `n` equal to `∐_{σ ∈ (nerve C).nonDegenerate n} M.obj (σ.obj 0)`. -/
+/-- The chain complex of nondegenerate simplices computing homology of {lean}`C` with coefficients
+in {lean}`M : C ⥤ A`, with degree $`n` equal to
+$`\coprod_{\sigma \in \operatorname{nonDegenerate}(\operatorname{nerve}(C), n)} M(\sigma(0))`.
+-/
 def nondegCategoryChainComplex (M : C ⥤ A) : ChainComplex A ℕ :=
   (categorySimplicialObjectSplitting M).nondegComplex
 
-/-- The split epimorphism `categoryChainComplex M ⟶ nondegCategoryChainComplex M`. -/
+/-- The split epimorphism {lean}`categoryChainComplex M ⟶ nondegCategoryChainComplex M`. -/
 def toNondegCategoryChainComplex (M : C ⥤ A) :
     categoryChainComplex M ⟶ nondegCategoryChainComplex M :=
   (categorySimplicialObjectSplitting M).toNondegComplex
 
-/-- The split monomorphism `nondegCategoryChainComplex M ⟶ categoryChainComplex M`. -/
+/-- The split monomorphism {lean}`nondegCategoryChainComplex M ⟶ categoryChainComplex M`. -/
 def fromNondegCategoryChainComplex (M : C ⥤ A) :
     nondegCategoryChainComplex M ⟶ categoryChainComplex M :=
   (categorySimplicialObjectSplitting M).fromNondegComplex
 
-/-- Chain homotopy equivalence between `categoryChainComplex M` and
-`nondegCategoryChainComplex M`. -/
+/-- Chain homotopy equivalence between {lean}`categoryChainComplex M` and
+{lean}`nondegCategoryChainComplex M`. -/
 def homotopyEquivNondegCategoryChainComplex (M : C ⥤ A) :
     HomotopyEquiv (categoryChainComplex M) (nondegCategoryChainComplex M) :=
   (categorySimplicialObjectSplitting M).homotopyEquivNondegComplex
@@ -164,13 +174,13 @@ lemma toNondegCategoryChainComplex_f_fromNondegCategoryChainComplex_f (M : C ⥤
     (homotopyEquivNondegCategoryChainComplex M).inv =
       fromNondegCategoryChainComplex M := (rfl)
 
-/-- Generator morphism `M.obj (σ.obj 0) ⟶ (nondegCategoryChainComplex M).X n` attached to
-`σ : ComposableArrows C n`. -/
+/-- Generator morphism {lean}`M.obj (σ.obj 0) ⟶ (nondegCategoryChainComplex M).X n` attached to
+{lean}`σ : ComposableArrows C n`. -/
 def ιNondegCategoryChainComplex (M : C ⥤ A) {n : ℕ} (σ : ComposableArrows C n) :
     M.obj (σ.obj 0) ⟶ (nondegCategoryChainComplex M).X n :=
   ιCategoryChainComplex M σ ≫ (toNondegCategoryChainComplex M).f n
 
-/-- Alternating face boundary formula in `nondegCategoryChainComplex M`. -/
+/-- Alternating face boundary formula in {lean}`nondegCategoryChainComplex M`. -/
 @[reassoc] lemma ιNondegCategoryChainComplex_d (M : C ⥤ A) {n : ℕ}
     (σ : ComposableArrows C (n + 1)) :
     ιNondegCategoryChainComplex M σ ≫ (nondegCategoryChainComplex M).d (n + 1) n =
@@ -189,7 +199,8 @@ def ιNondegCategoryChainComplex (M : C ⥤ A) {n : ℕ} (σ : ComposableArrows 
     ((Preadditive.sum_comp _ _ _).trans (Finset.sum_congr rfl fun j _ ↦
       Preadditive.zsmul_comp _ _ _)))
 
-/-- `ιNondegCategoryChainComplex M σ` vanishes whenever `σ` is a degenerate nerve simplex. -/
+/-- {lean}`ιNondegCategoryChainComplex M σ` vanishes whenever {lean}`σ` is a degenerate nerve
+simplex. -/
 lemma ιNondegCategoryChainComplex_eq_zero (M : C ⥤ A) {n : ℕ} (σ : ComposableArrows C n)
     (hσ : σ ∈ (nerve C).degenerate n) : ιNondegCategoryChainComplex M σ = 0 := by
   obtain _ | n := n
@@ -228,13 +239,14 @@ private lemma ιNondegCategoryChainComplex_eq_ι (M : C ⥤ A) {n : ℕ}
       ιCategorySimplicial M z.val) y)).symm.trans
     ((Category.assoc _ _ _).trans ((congrArg (Sigma.ι _ y ≫ ·) hs).trans (Category.comp_id _)))
 
-/-- Cofan presenting `(nondegCategoryChainComplex M).X n` over `(nerve C).nonDegenerate n`. -/
+/-- Cofan presenting {lean}`(nondegCategoryChainComplex M).X n` over
+{lean}`(nerve C).nonDegenerate n`. -/
 abbrev cofanNondegCategoryChainComplex (M : C ⥤ A) (n : ℕ) :
     Cofan (fun y : (nerve C).nonDegenerate n ↦ M.obj ((y.val : ComposableArrows C n).obj 0)) :=
   Cofan.mk ((nondegCategoryChainComplex M).X n)
     (fun y ↦ ιNondegCategoryChainComplex M y.val)
 
-/-- `cofanNondegCategoryChainComplex M n` is a coproduct colimit. -/
+/-- {lean}`cofanNondegCategoryChainComplex M n` is a coproduct colimit. -/
 def isColimitCofanNondegCategoryChainComplex (M : C ⥤ A) (n : ℕ) :
     IsColimit (cofanNondegCategoryChainComplex M n) :=
   IsColimit.ofIsoColimit (coproductIsCoproduct _)
@@ -248,8 +260,8 @@ def isColimitCofanNondegCategoryChainComplex (M : C ⥤ A) (n : ℕ) :
   Cofan.IsColimit.hom_ext (isColimitCofanNondegCategoryChainComplex M n) _ _ fun ⟨σ, hσ⟩ ↦
     h σ hσ
 
-/-- Isomorphism onto degree-`n` nondegenerate chains when `(nerve C).nonDegenerate n` is
-`Unique`. -/
+/-- Isomorphism onto degree-{lean}`n` nondegenerate chains when {lean}`(nerve C).nonDegenerate n` is
+{name}`Unique`. -/
 def nondegCategoryChainComplexXIsoOfUnique (M : C ⥤ A) (n : ℕ)
     [Unique ((nerve C).nonDegenerate n)] :
     M.obj (((default : (nerve C).nonDegenerate n).val : ComposableArrows C n).obj 0) ≅
@@ -288,8 +300,8 @@ instance quasiIso_fromNondegCategoryChainComplex (M : C ⥤ A) :
     QuasiIso (fromNondegCategoryChainComplex M) :=
   (homotopyEquivNondegCategoryChainComplex M).quasiIso_inv
 
-/-- Canonical isomorphism `categoryHomology M n ≅` degree-`n` homology of
-`nondegCategoryChainComplex M`. -/
+/-- Canonical isomorphism $`\operatorname{categoryHomology}(M, n) \cong` degree-{lean}`n` homology
+of {lean}`nondegCategoryChainComplex M`. -/
 def nondegCategoryHomologyIso (M : C ⥤ A) (n : ℕ) :
     categoryHomology M n ≅ (nondegCategoryChainComplex M).homology n :=
   (homotopyEquivNondegCategoryChainComplex M).toHomologyIso n
@@ -306,9 +318,9 @@ end Homology
 
 end Nondeg
 
-/-- When `B` is abelian, `nondegCategoryChainComplex M` is canonically isomorphic to the Dold–Kan
-normalized complex `normalizedCategoryChainComplex M`, the normalized Moore complex of
-`categorySimplicialObject M`. -/
+/-- When {lean}`B` is abelian, {lean}`nondegCategoryChainComplex M` is canonically isomorphic to the
+Dold–Kan normalized complex {lean}`normalizedCategoryChainComplex M`, the normalized Moore complex
+of {lean}`categorySimplicialObject M`. -/
 def nondegCategoryChainComplexIsoNormalized {C : Type u} [Category.{v} C]
     {B : Type u'} [Category.{v'} B] [Abelian B] [HasCoproducts.{max u v} B] (M : C ⥤ B) :
     nondegCategoryChainComplex M ≅ normalizedCategoryChainComplex M :=

@@ -7,26 +7,32 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalized
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical prisms
 
-A homotopy sweeps an `n`-cube out into an `(n + 1)`-cube, with time as the first coordinate.
-This construction preserves Massey's degeneracies, so it induces a degree-one operator on
-normalized cubical chains. With the boundary convention `∑ i, (-1)^i (face i 0 - face i 1)`,
-we take the negative of the swept cube. The resulting identity is
-`∂ prism + prism ∂ = map g - map f` for a homotopy from `f` to `g`.
+A homotopy sweeps an $`n`-cube out into an $`(n + 1)`-cube, with time as the first coordinate. This
+construction preserves Massey's degeneracies, so it induces a degree-one operator on normalized
+cubical chains. With the boundary convention
+$`\sum_i (-1)^i (\operatorname{face}(i, 0) - \operatorname{face}(i, 1))`, we take the negative of
+the swept cube. The resulting identity is
+$`\partial\,\operatorname{prism} + \operatorname{prism}\,\partial = \operatorname{map}(g) - \operatorname{map}(f)`
+for a homotopy from $`f` to $`g`.
 
-Sweeping with time as the **last** coordinate instead gives `prismLast`. With the sign
-`(-1) ^ (n + 1)` on `n`-chains it satisfies the same identity. The two operators suit different
-actions of a monoid on the space: placing time first keeps the coordinates of a chain acting on
-the right after those of the swept cube, and placing time last keeps the coordinates of a chain
-acting on the left before them; the module operators built from them are in
-`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Prism`.
+Sweeping with time as the *last* coordinate instead gives
+{forward}`TauCeti.NormalizedCubicalChain.prismLast`. With the sign $`(-1)^{n + 1}` on $`n`-chains it
+satisfies the same identity. The two operators suit different actions of a monoid on the space:
+placing time first keeps the coordinates of a chain acting on the right after those of the swept
+cube, and placing time last keeps the coordinates of a chain acting on the left before them; the
+module operators built from them are in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Prism`.
 
 A map along which the homotopy does not depend on time pushes the prism to zero
-(`TauCeti.NormalizedCubicalChain.map_prism_eq_zero`): every swept cube becomes degenerate in its
-time coordinate.
+({forward}`TauCeti.NormalizedCubicalChain.map_prism_eq_zero`): every swept cube becomes degenerate
+in its time coordinate.
 
 In particular, a contraction supplies explicit fillings of cycles. These fillings give the
 acyclicity of the standard cubes needed by the acyclic-models comparison of cubical and
@@ -34,7 +40,7 @@ simplicial chains.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -195,9 +201,9 @@ theorem boundary_prism_zero (H : ContinuousMap.Homotopy f g)
       LinearMap.sub_apply] using
       congrArg (Submodule.mkQ (CubicalChain.degenerate Y R 0)) h
 
-/-- **Forgetting time kills the prism**: if `φ (H (t, x))` does not depend on the time `t`, the
-push-forward along `φ` of the prism of `H` vanishes, since every swept cube becomes degenerate in
-its time coordinate. -/
+/-- *Forgetting time kills the prism*: if $`\varphi (H (t, x))` does not depend on the time $`t`,
+the push-forward along {lean}`φ` of the prism of {lean}`H` vanishes, since every swept cube becomes
+degenerate in its time coordinate. -/
 theorem map_prism_eq_zero {Z : Type*} [TopologicalSpace Z] (H : ContinuousMap.Homotopy f g)
     {φ : C(Y, Z)} (hφ : ∀ t x, φ (H (t, x)) = φ (H (0, x))) {n : ℕ}
     (c : NormalizedCubicalChain X R n) : map R φ (n + 1) (prism R H n c) = 0 := by
@@ -283,7 +289,7 @@ namespace CubicalChain
 variable (R : Type*) [Ring R]
 
 /-- The swept-cube operator with time last, extended linearly to unnormalized chains, with the
-sign `(-1) ^ (n + 1)` on `n`-chains. -/
+sign $`(-1)^{n + 1}` on {lean}`n`-chains. -/
 def prismLast (H : ContinuousMap.Homotopy f g) (n : ℕ) :
     CubicalChain X R n →ₗ[R] CubicalChain Y R (n + 1) :=
   ((-1 : ℤ) ^ (n + 1)) • lmapDomain R R (SingularCube.prismLast H (n := n))

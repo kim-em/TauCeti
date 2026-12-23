@@ -8,68 +8,72 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CoherentHomotopy
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Deformation
 public import TauCeti.Topology.Homotopy.Extension.Cube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deforming singular cubes into based cubes
 
-Let `x` be a point of a space `X`. A singular `m`-cube is **`n`-based at `x`**
-(`TauCeti.SingularCube.IsBased`) when it sends the `(n - 1)`-skeleton of the cube `Iᵐ`, the points
-with fewer than `n` coordinates in the open interval `(0, 1)`, to `x`. In dimension less than `n`
-only the constant cube at `x` is `n`-based (`TauCeti.SingularCube.isBased_iff_of_lt`), and an
-`n`-cube is `n`-based exactly when it is a generalized loop in `Ω^ (Fin n) X x`
-(`TauCeti.SingularCube.isBased_iff_mem_genLoop`). Faces of `n`-based cubes are `n`-based.
+Let $`x` be a point of a space $`X`. A singular $`m`-cube is *$`n`-based at $`x`*
+({forward}`TauCeti.SingularCube.IsBased`) when it sends the $`(n - 1)`-skeleton of the cube $`I^m`,
+the points with fewer than $`n` coordinates in the open interval $`(0, 1)`, to $`x`. In dimension
+less than $`n` only the constant cube at $`x` is $`n`-based
+({forward}`TauCeti.SingularCube.isBased_iff_of_lt`), and an $`n`-cube is $`n`-based exactly when it
+is a generalized loop in $`\Omega^{\operatorname{Fin}(n)}(X, x)`
+({forward}`TauCeti.SingularCube.isBased_iff_mem_genLoop`). Faces of $`n`-based cubes are $`n`-based.
 
-This file shows that when `X` is `(n - 1)`-connected, that is, when `π_k(X, x)` is trivial for
-every `k < n`, every singular cube deforms into an `n`-based cube, coherently: there is a
-`TauCeti.BasedCubeDeformation`, a homotopy of each singular cube `c` from `c` to an `n`-based cube,
-such that
+This file shows that when $`X` is $`(n - 1)`-connected, that is, when $`\pi_k(X, x)` is trivial for
+every $`k < n`, every singular cube deforms into an $`n`-based cube, coherently: there is a
+{forward}`TauCeti.BasedCubeDeformation`, a homotopy of each singular cube $`c` from $`c` to an
+$`n`-based cube, such that
 
-* the homotopy of a face of `c` is the restriction of the homotopy of `c` to that face;
+* the homotopy of a face of $`c` is the restriction of the homotopy of $`c` to that face;
 * the homotopy of a cube not depending on a coordinate does not depend on it either;
-* the homotopy of an `n`-based cube is constant.
+* the homotopy of an $`n`-based cube is constant.
 
-Conversely such a deformation contracts every generalized loop of dimension `k < n` relative to
-the boundary, so it exists exactly when `X` is `(n - 1)`-connected
-(`TauCeti.nonempty_basedCubeDeformation_iff`).
+Conversely such a deformation contracts every generalized loop of dimension $`k < n` relative to
+the boundary, so it exists exactly when $`X` is $`(n - 1)`-connected
+({forward}`TauCeti.nonempty_basedCubeDeformation_iff`).
 
-The `n`-based cubes span a subcomplex of the normalized cubical chains, and the three properties
+The $`n`-based cubes span a subcomplex of the normalized cubical chains, and the three properties
 above are what the prism operators of the homotopies need to define a chain homotopy from the
-identity to a retraction onto that subcomplex. In positive degrees below `n` that subcomplex is
-zero, since the constant cube is degenerate, and in degree `n` it is spanned by generalized loops;
-this is how the deformation enters the comparison of homotopy and homology of `(n - 1)`-connected
+identity to a retraction onto that subcomplex. In positive degrees below $`n` that subcomplex is
+zero, since the constant cube is degenerate, and in degree $`n` it is spanned by generalized loops;
+this is how the deformation enters the comparison of homotopy and homology of $`(n - 1)`-connected
 spaces.
 
 ## Construction
 
-The homotopies are built by induction on the dimension of the cubes. The
-homotopy of an `n`-based cube is constant, and that of a degenerate cube is read off one of its
-faces. For any other `(m + 1)`-cube `c`, the homotopies of the faces of `c` agree where two faces
-meet, so they glue to a homotopy of the restriction of `c` to the boundary of the cube, and the
-homotopy extension property of the boundary (`TauCeti.hasHomotopyExtensionProperty_cubeBoundary`)
-extends it to a homotopy of `c`. Its end sends the `(n - 1)`-skeleton to `x` as soon as
-`m + 1 ≥ n`, because the `(n - 1)`-skeleton then lies in the boundary. When `m + 1 < n` the whole
-end must be the constant cube: there the boundary homotopy is constant at `x` after some time, at
-which the extension is a generalized loop in `Ω^ (Fin (m + 1)) X x`; it is contracted, relative to
-the boundary, using that `π_{m + 1}(X, x)` is trivial. To leave room for these contractions, the
-homotopies of cubes of dimension `k < n` reach `x` by the increasing times `(k + 1) / (k + 2)`.
-The gluing of the face homotopies, the homotopies of degenerate cubes and the coherence of each
-new dimension come from `TauCeti.CoherentCubeHomotopies`.
+The homotopies are built by induction on the dimension of the cubes. The homotopy of an $`n`-based
+cube is constant, and that of a degenerate cube is read off one of its faces. For any other
+$`(m + 1)`-cube $`c`, the homotopies of the faces of $`c` agree where two faces meet, so they glue
+to a homotopy of the restriction of $`c` to the boundary of the cube, and the homotopy extension
+property of the boundary ({name}`TauCeti.hasHomotopyExtensionProperty_cubeBoundary`) extends it to a
+homotopy of $`c`. Its end sends the $`(n - 1)`-skeleton to $`x` as soon as $`m + 1 \ge n`, because
+the $`(n - 1)`-skeleton then lies in the boundary. When $`m + 1 < n` the whole end must be the
+constant cube: there the boundary homotopy is constant at $`x` after some time, at which the
+extension is a generalized loop in $`\Omega^{\operatorname{Fin}(m + 1)}(X, x)`; it is contracted,
+relative to the boundary, using that $`\pi_{m + 1}(X, x)` is trivial. To leave room for these
+contractions, the homotopies of cubes of dimension $`k < n` reach $`x` by the increasing times
+$`(k + 1) / (k + 2)`. The gluing of the face homotopies, the homotopies of degenerate cubes and the
+coherence of each new dimension come from {name}`TauCeti.CoherentCubeHomotopies`.
 
 ## Main definitions and results
 
-* `TauCeti.SingularCube.IsBased`: cubes sending the `(n - 1)`-skeleton to `x`.
-* `TauCeti.BasedCubeDeformation`: a coherent deformation of all singular cubes into `n`-based
-  cubes.
-* `TauCeti.basedCubeDeformation`: such a deformation for an `(n - 1)`-connected space.
-* `TauCeti.nonempty_basedCubeDeformation_iff`: such a deformation exists exactly when `X` is
-  `(n - 1)`-connected.
+* {forward}`TauCeti.SingularCube.IsBased`: cubes sending the $`(n - 1)`-skeleton to $`x`.
+* {forward}`TauCeti.BasedCubeDeformation`: a coherent deformation of all singular cubes into
+  $`n`-based cubes.
+* {forward}`TauCeti.basedCubeDeformation`: such a deformation for an $`(n - 1)`-connected space.
+* {forward}`TauCeti.nonempty_basedCubeDeformation_iff`: such a deformation exists exactly when $`X`
+  is $`(n - 1)`-connected.
 
 ## References
 
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407–447, for the
-  subcomplex of singular simplices sending the `(n - 1)`-skeleton to the base point, of which the
-  `n`-based cubes are the cubical analogue.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II, for singular cubes
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407–447, for the
+  subcomplex of singular simplices sending the $`(n - 1)`-skeleton to the base point, of which the
+  $`n`-based cubes are the cubical analogue.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II, for singular cubes
   and their degeneracies.
 -/
 
@@ -87,19 +91,20 @@ variable {X : Type*} [TopologicalSpace X]
 
 namespace SingularCube
 
-/-- A singular `m`-cube `c` is **`n`-based at `x`** when it sends the `(n - 1)`-skeleton of the
-cube `Iᵐ` to `x`: every point of `Iᵐ` with fewer than `n` coordinates in the open interval
-`(0, 1)` lies on a face of dimension less than `n`, and is sent to `x`. -/
+/-- A singular {lean}`m`-cube {lean}`c` is *{lean}`n`-based at {lean}`x`* when it sends the
+$`(n - 1)`-skeleton of the cube $`I^m` to {lean}`x`: every point of $`I^m` with fewer than {lean}`n`
+coordinates in the open interval $`(0, 1)` lies on a face of dimension less than {lean}`n`, and is
+sent to {lean}`x`. -/
 def IsBased (n : ℕ) (x : X) {m : ℕ} (c : SingularCube X m) : Prop :=
   ∀ y : Fin m → I, (Finset.univ.filter fun i ↦ y i ≠ 0 ∧ y i ≠ 1).card < n → c y = x
 
-/-- Unfolding of `TauCeti.SingularCube.IsBased`. -/
+/-- Unfolding of {name}`TauCeti.SingularCube.IsBased`. -/
 theorem isBased_iff {n : ℕ} {x : X} {m : ℕ} {c : SingularCube X m} :
     c.IsBased n x ↔
       ∀ y : Fin m → I, (Finset.univ.filter fun i ↦ y i ≠ 0 ∧ y i ≠ 1).card < n → c y = x :=
   Iff.rfl
 
-/-- The constant cube at `x` is `n`-based at `x`. -/
+/-- The constant cube at {lean}`x` is {lean}`n`-based at {lean}`x`. -/
 @[simp]
 theorem isBased_const (n : ℕ) (x : X) (m : ℕ) :
     IsBased n x (ContinuousMap.const (Fin m → I) x : SingularCube X m) :=
@@ -139,7 +144,7 @@ namespace SingularCube
 
 variable {n : ℕ} {x : X}
 
-/-- A face of an `n`-based cube, at an endpoint of the interval, is `n`-based. -/
+/-- A face of an {lean}`n`-based cube, at an endpoint of the interval, is {lean}`n`-based. -/
 theorem IsBased.face {m : ℕ} {c : SingularCube X (m + 1)} (hc : c.IsBased n x) (i : Fin (m + 1))
     {t : I} (ht : t = 0 ∨ t = 1) : (face i t c).IsBased n x := by
   intro y hy
@@ -151,14 +156,15 @@ theorem IsBased.face {m : ℕ} {c : SingularCube X (m + 1)} (hc : c.IsBased n x)
   rw [← card_free_removeNth_of_mem i hti, Fin.removeNth_insertNth]
   exact hy
 
-/-- In dimension less than `n`, the only `n`-based cube is the constant cube at `x`. -/
+/-- In dimension less than {lean}`n`, the only {lean}`n`-based cube is the constant cube at
+{lean}`x`. -/
 theorem isBased_iff_of_lt {m : ℕ} (hm : m < n) {c : SingularCube X m} :
     c.IsBased n x ↔ ∀ y, c y = x :=
   ⟨fun hc y ↦ hc y ((Finset.card_filter_le _ _).trans_lt (by simpa using hm)),
     fun hc y _ ↦ hc y⟩
 
-/-- An `n`-cube is `n`-based at `x` exactly when it sends the boundary of the cube to `x`, that
-is, when it is a generalized loop in `Ω^ (Fin n) X x`. -/
+/-- An {lean}`n`-cube is {lean}`n`-based at {lean}`x` exactly when it sends the boundary of the cube
+to {lean}`x`, that is, when it is a generalized loop in $`\Omega^{\operatorname{Fin}(n)}(X, x)`. -/
 theorem isBased_iff_mem_genLoop {c : SingularCube X n} :
     c.IsBased n x ↔ c ∈ GenLoop (Fin n) X x := by
   refine ⟨fun hc y hy ↦ hc y ?_, fun hc y hy ↦ hc y (mem_boundary_of_card_free_lt hy)⟩
@@ -178,12 +184,13 @@ end SingularCube
 
 variable {n : ℕ} {x : X}
 
-/-- **The inductive step for a single cube.** Let `c` be a singular `m`-cube and `B` a homotopy of
-its restriction to the boundary of the cube that ends at a map sending the `(n - 1)`-skeleton to
-`x`, and that, when `m < n`, is constant at `x` from time `threshold m` on. Then `B` extends to a
-homotopy of `c` ending at an `n`-based cube, which, when `m < n`, is constant at `x` from time
-`threshold (m + 1)` on. When `m < n` the extension contracts a generalized loop in
-`Ω^ (Fin m) X x`, using that `π_m(X, x)` is trivial. -/
+/-- *The inductive step for a single cube.* Let {lean}`c` be a singular {lean}`m`-cube and {lean}`B`
+a homotopy of its restriction to the boundary of the cube that ends at a map sending the
+$`(n - 1)`-skeleton to {lean}`x`, and that, when $`m < n`, is constant at {lean}`x` from time
+{lean}`threshold m` on. Then {lean}`B` extends to a homotopy of {lean}`c` ending at an
+{lean}`n`-based cube, which, when $`m < n`, is constant at {lean}`x` from time
+{lean}`threshold (m + 1)` on. When $`m < n` the extension contracts a generalized loop in
+$`\Omega^{\operatorname{Fin}(m)}(X, x)`, using that $`\pi_m(X, x)` is trivial. -/
 private lemma exists_extension (hX : ∀ k < n, Subsingleton (HomotopyGroup (Fin k) X x)) {m : ℕ}
     (c : SingularCube X m) (B : C(I × Cube.boundary (Fin m), X)) (hB₀ : ∀ y, B (0, y) = c y)
     (hB₁ : ∀ y : Cube.boundary (Fin m),
@@ -239,8 +246,8 @@ private lemma exists_extension (hX : ∀ k < n, Subsingleton (HomotopyGroup (Fin
 
 /-! ### Deforming all cubes of one dimension -/
 
-/-- Homotopies of all singular `m`-cubes into `n`-based cubes, with the properties maintained by
-the inductive construction on top of coherence. -/
+/-- Homotopies of all singular {lean}`m`-cubes into {lean}`n`-based cubes, with the properties
+maintained by the inductive construction on top of coherence. -/
 private structure Level (n : ℕ) (x : X) (m : ℕ) extends CoherentCubeHomotopies X m where
   apply_of_isBased : ∀ c, c.IsBased n x → ∀ s y, homotopy c (s, y) = c y
   isBased_one : ∀ c, SingularCube.IsBased n x ((homotopy c).curry 1)
@@ -269,7 +276,7 @@ variable (hX : ∀ k < n, Subsingleton (HomotopyGroup (Fin k) X x))
 include hX
 
 open Classical in
-/-- The homotopies of the `(m + 1)`-cubes: constant on `n`-based cubes, read off a face on
+/-- The homotopies of the $`(m + 1)`-cubes: constant on {lean}`n`-based cubes, read off a face on
 degenerate cubes, and otherwise extended from the glued homotopies of the faces. -/
 private def nextH (L : Level n x m) (c : SingularCube X (m + 1)) : C(I × (Fin (m + 1) → I), X) :=
   if c.IsBased n x then c.comp ContinuousMap.snd
@@ -298,7 +305,7 @@ private lemma nextH_spec (L : Level n x m) {c : SingularCube X (m + 1)} (hc : ¬
   exact (exists_extension hX c (L.boundaryHomotopy c) (L.boundaryHomotopy_zero c) (L.bdry_one c)
     (L.bdry_of_lt c)).choose_spec
 
-/-- The homotopies of the `(m + 1)`-cubes restrict on faces to the homotopies of the faces. -/
+/-- The homotopies of the $`(m + 1)`-cubes restrict on faces to the homotopies of the faces. -/
 private lemma nextH_insertNth (L : Level n x m) (c : SingularCube X (m + 1)) (i : Fin (m + 1))
     {t : I} (ht : t = 0 ∨ t = 1) (s : I) (z : Fin m → I) :
     nextH hX L c (s, i.insertNth t z) = L.homotopy (SingularCube.face i t c) (s, z) := by
@@ -313,7 +320,7 @@ private lemma nextH_insertNth (L : Level n x m) (c : SingularCube X (m + 1)) (i 
     L.boundaryHomotopy_apply c s ⟨_, hy⟩ i (by simpa using ht)]
   simp
 
-/-- The `(m + 1)`-st level of the construction, built from the `m`-th. -/
+/-- The $`(m + 1)`-st level of the construction, built from the {lean}`m`-th. -/
 private def next (L : Level n x m) : Level n x (m + 1) where
   homotopy := nextH hX L
   homotopy_zero c y := by
@@ -372,7 +379,8 @@ private lemma exists_extension_zero (c : SingularCube X 0) :
   exact ⟨G, hG₀, hG⟩
 
 open Classical in
-/-- The homotopies of points: constant at `x`, or a path to `x` reaching it by time `1 / 2`. -/
+/-- The homotopies of points: constant at {lean}`x`, or a path to {lean}`x` reaching it by time
+$`1 / 2`. -/
 private def baseH (c : SingularCube X 0) : C(I × (Fin 0 → I), X) :=
   if c.IsBased n x then c.comp ContinuousMap.snd else (exists_extension_zero hX c).choose
 
@@ -389,7 +397,7 @@ private lemma baseH_spec {c : SingularCube X 0} (hc : ¬ c.IsBased n x) :
   simp only [baseH, hc, ite_false]
   exact (exists_extension_zero hX c).choose_spec
 
-/-- The `0`-th level of the construction. -/
+/-- The $`0`-th level of the construction. -/
 private def base : Level n x 0 where
   homotopy := baseH hX
   homotopy_zero c y := by
@@ -422,24 +430,24 @@ private def levels : ∀ m, Level n x m
 /-! ### The deformation -/
 
 variable (n x) in
-/-- A **deformation of the singular cubes of `X` into `n`-based cubes**: a homotopy of every
-singular cube `c`, with time as the first coordinate, starting at `c` and ending at a cube sending
-the `(n - 1)`-skeleton to `x`. The homotopies are compatible with faces and degeneracies, and fix
-the cubes that are already `n`-based. -/
+/-- A *deformation of the singular cubes of {lean}`X` into {lean}`n`-based cubes*: a homotopy of
+every singular cube $`c`, with time as the first coordinate, starting at $`c` and ending at a cube
+sending the $`(n - 1)`-skeleton to {lean}`x`. The homotopies are compatible with faces and
+degeneracies, and fix the cubes that are already {lean}`n`-based. -/
 structure BasedCubeDeformation extends CubeDeformation X where
-  /-- The homotopy of `c` ends at an `n`-based cube. -/
+  /-- The homotopy of {lean}`c` ends at an {lean}`n`-based cube. -/
   isBased_curry_one {m : ℕ} (c : SingularCube X m) :
     SingularCube.IsBased n x ((homotopy c).curry 1)
-  /-- The homotopy of an `n`-based cube is constant. -/
+  /-- The homotopy of an {lean}`n`-based cube is constant. -/
   homotopy_of_isBased {m : ℕ} {c : SingularCube X m} (hc : c.IsBased n x) (s : I)
     (y : Fin m → I) : homotopy c (s, y) = c y
 
 attribute [simp] BasedCubeDeformation.homotopy_of_isBased
 
-/-- **Every singular cube of an `(n - 1)`-connected space deforms into an `n`-based cube.** If
-`π_k(X, x)` is trivial for every `k < n` (for `k = 0`, if `X` is path connected), then there is a
-deformation of the singular cubes of `X` into cubes sending the `(n - 1)`-skeleton to `x`,
-compatible with faces and degeneracies and fixing the `n`-based cubes. -/
+/-- *Every singular cube of an $`(n - 1)`-connected space deforms into an {lean}`n`-based cube.* If
+$`\pi_k(X, x)` is trivial for every $`k < n` (for $`k = 0`, if {lean}`X` is path connected), then
+there is a deformation of the singular cubes of {lean}`X` into cubes sending the $`(n - 1)`-skeleton
+to {lean}`x`, compatible with faces and degeneracies and fixing the {lean}`n`-based cubes. -/
 def basedCubeDeformation : BasedCubeDeformation n x where
   homotopy {m} c := (levels hX m).homotopy c
   homotopy_zero {m} c y := (levels hX m).homotopy_zero c y
@@ -449,8 +457,8 @@ def basedCubeDeformation : BasedCubeDeformation n x where
   homotopy_of_isBased {m} c hc s y := (levels hX m).apply_of_isBased c hc s y
 
 omit hX in
-/-- A deformation of the singular cubes into `n`-based cubes deforms every generalized loop of
-dimension `k < n` to the constant loop, relative to the boundary of the cube. -/
+/-- A deformation of the singular cubes into {lean}`n`-based cubes deforms every generalized loop of
+dimension $`k < n` to the constant loop, relative to the boundary of the cube. -/
 theorem BasedCubeDeformation.homotopic_const (D : BasedCubeDeformation n x) {k : ℕ} (hk : k < n)
     (p : GenLoop (Fin k) X x) : GenLoop.Homotopic p GenLoop.const := by
   -- On the boundary the homotopy follows the homotopies of the faces of `p`, which are constant
@@ -473,8 +481,8 @@ theorem BasedCubeDeformation.homotopic_const (D : BasedCubeDeformation n x) {k :
            prop' := fun s y hy ↦ (hbd s y hy).trans (p.property y hy).symm }⟩
 
 omit hX in
-/-- **The singular cubes of `X` deform into `n`-based cubes exactly when `X` is
-`(n - 1)`-connected**: when `π_k(X, x)` is trivial for every `k < n`. -/
+/-- *The singular cubes of {lean}`X` deform into {lean}`n`-based cubes exactly when {lean}`X` is
+$`(n - 1)`-connected*: when $`\pi_k(X, x)` is trivial for every $`k < n`. -/
 theorem nonempty_basedCubeDeformation_iff :
     Nonempty (BasedCubeDeformation n x) ↔ ∀ k < n, Subsingleton (HomotopyGroup (Fin k) X x) :=
   ⟨fun ⟨D⟩ _ hk ↦ ⟨fun a b ↦ Quotient.inductionOn₂ a b fun p q ↦

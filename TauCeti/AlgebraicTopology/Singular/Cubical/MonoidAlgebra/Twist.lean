@@ -7,37 +7,43 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Coefficients
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting the chain algebra of a monoid by a path-constant character
 
-Let `G` be a topological monoid and `χ : G →* R` a monoid homomorphism into the multiplicative
-monoid of a commutative ring which is constant along paths (`Joined x y → χ x = χ y`).  Scaling
-each singular cube `σ` by `χ (σ 0)`, the value of `χ` at its origin, is a linear endomorphism of
-the cubical chains (`TauCeti.CubicalChain.twist`).  It preserves degenerate chains, so it descends
-to the normalized chains, and it is a morphism of DG algebras of `C^□_*(G; R)`
-(`TauCeti.cubicalChainTwist`):
+Let $`G` be a topological monoid and $`\chi` from $`G` to $`R` a monoid homomorphism into the
+multiplicative monoid of a commutative ring which is constant along paths
+($`\operatorname{Joined}(x, y) \to \chi(x) = \chi(y)`). Scaling each singular cube $`\sigma` by
+$`\chi (\sigma 0)`, the value of $`\chi` at its origin, is a linear endomorphism of the cubical
+chains ({forward}`TauCeti.CubicalChain.twist`). It preserves degenerate chains, so it descends to
+the normalized chains, and it is a morphism of DG algebras of $`C^\square_*(G; R)`
+({forward}`TauCeti.cubicalChainTwist`):
 
-* it fixes the unit, since the unit is the `0`-cube at `1` and `χ 1 = 1`;
+* it fixes the unit, since the unit is the $`0`-cube at $`1` and $`\chi 1 = 1`;
 * it is multiplicative, since the origin of a product cube is the product of the origins;
-* it commutes with the boundary, since `χ` takes the same value at every point of a cube, the
+* it commutes with the boundary, since $`\chi` takes the same value at every point of a cube, the
   cube being path connected.
 
-Twisting is multiplicative in the character (`TauCeti.cubicalChainTwist_mul`), so a
-character with values in the units `Rˣ` gives an automorphism. Twisting is natural: pushing
-chains forward along a map `f` turns the twist by `w ∘ f` into the twist by `w`
-(`TauCeti.NormalizedCubicalChain.map_comp_twist`), and for a continuous monoid homomorphism this
-holds for the induced morphism of DG algebras
-(`TauCeti.cubicalChainDGAlgHom_comp_cubicalChainTwist`).  Twisting also commutes with change of
-coefficients: along a ring homomorphism `φ : R →+* S`, the twist by `w` becomes the twist by
-`φ ∘ w` (`TauCeti.NormalizedCubicalChain.mapRingHom_twist`).  For the Moore loop space this is
-the map `Φ^L` of the source's §2.3, attached to a rank-one local system `L`.
+Twisting is multiplicative in the character ({forward}`TauCeti.cubicalChainTwist_mul`), so a
+character with values in the units $`R^x` gives an automorphism. Twisting is natural: pushing chains
+forward along a map $`f` turns the twist by $`w \circ f` into the twist by $`w`
+({forward}`TauCeti.NormalizedCubicalChain.map_comp_twist`), and for a continuous monoid homomorphism
+this holds for the induced morphism of DG algebras
+({forward}`TauCeti.cubicalChainDGAlgHom_comp_cubicalChainTwist`). Twisting also commutes with change
+of coefficients: along a ring homomorphism $`\varphi` from $`R` to $`S`, the twist by $`w` becomes
+the twist by $`\varphi \circ w` ({forward}`TauCeti.NormalizedCubicalChain.mapRingHom_twist`). For
+the Moore loop space this is the map $`\Phi^L` of the source's §2.3, attached to a rank-one local
+system $`L`.
 
 ## Main definitions
 
-* `TauCeti.CubicalChain.twist χ n`: the twist of unnormalized `n`-chains.
-* `TauCeti.NormalizedCubicalChain.twist χ n`: the twist of normalized `n`-chains.
-* `TauCeti.cubicalChainTwist χ hχ`: the twist as a morphism of DG algebras.
+* {forward}`TauCeti.CubicalChain.twist`: the twist by $`\chi` of unnormalized $`n`-chains.
+* {forward}`TauCeti.NormalizedCubicalChain.twist`: the twist by $`\chi` of normalized $`n`-chains.
+* {forward}`TauCeti.cubicalChainTwist`: the twist by a character $`\chi` that is constant on path
+  components, as a morphism of DG algebras.
 
 ## References
 
@@ -59,8 +65,8 @@ namespace CubicalChain
 
 variable (w : G → R)
 
-/-- The **twist** of cubical `n`-chains by a weight `w : G → R`: a cube `σ` is scaled by the weight
-`w (σ 0)` of its origin. -/
+/-- The *twist* of cubical {lean}`n`-chains by a weight $`w : G \to R`: a cube $`\sigma` is scaled
+by the weight $`w (\sigma 0)` of its origin. -/
 def twist (n : ℕ) : CubicalChain G R n →ₗ[R] CubicalChain G R n :=
   linearCombination R fun c ↦ single c (w (c 0))
 
@@ -85,8 +91,8 @@ theorem twist_mem_degenerate {n : ℕ} {g : CubicalChain G R n}
     rw [map_smul]
     exact Submodule.smul_mem _ r hf
 
-/-- Change of coefficients along `φ : R →+* S` turns the twist by a weight `w` into the twist by
-`φ ∘ w`. -/
+/-- Change of coefficients along {lean}`φ : R →+* S` turns the twist by a weight {lean}`w` into the
+twist by $`\varphi \circ w`. -/
 theorem mapRingHom_twist {S : Type*} [CommRing S] (φ : R →+* S) {n : ℕ} (g : CubicalChain G R n) :
     mapRingHom G φ n (twist w n g) = twist (φ ∘ w) n (mapRingHom G φ n g) := by
   induction g using Finsupp.induction_linear with
@@ -100,7 +106,7 @@ namespace NormalizedCubicalChain
 
 variable (w : G → R)
 
-/-- The twist of normalized cubical `n`-chains by a weight `w : G → R`. -/
+/-- The twist of normalized cubical {lean}`n`-chains by a weight $`w : G \to R`. -/
 def twist (n : ℕ) : NormalizedCubicalChain G R n →ₗ[R] NormalizedCubicalChain G R n :=
   Submodule.mapQ _ _ (CubicalChain.twist w n) fun _ ↦ CubicalChain.twist_mem_degenerate w
 
@@ -122,20 +128,21 @@ theorem twist_comp (w w' : G → R) (n : ℕ) :
   linearMap_ext fun c ↦ by
     simp [smul_smul, mul_comm (w (c 0))]
 
-/-- The twist by the constant weight `1` is the identity. -/
+/-- The twist by the constant weight $`1` is the identity. -/
 @[simp]
 theorem twist_one (n : ℕ) : twist (1 : G → R) n = LinearMap.id :=
   linearMap_ext fun c ↦ by simp
 
-/-- Change of coefficients along `φ : R →+* S` turns the twist by a weight `w` into the twist by
-`φ ∘ w`. -/
+/-- Change of coefficients along {lean}`φ : R →+* S` turns the twist by a weight {lean}`w` into the
+twist by $`\varphi \circ w`. -/
 theorem mapRingHom_twist {S : Type*} [CommRing S] (φ : R →+* S) {n : ℕ}
     (g : NormalizedCubicalChain G R n) :
     mapRingHom G φ n (twist w n g) = twist (φ ∘ w) n (mapRingHom G φ n g) := by
   induction g using Submodule.Quotient.induction_on with
   | H g => rw [twist_mk, mapRingHom_mk, mapRingHom_mk, twist_mk, CubicalChain.mapRingHom_twist]
 
-/-- Pushing chains forward along `f` turns the twist by the weight `w ∘ f` into the twist by `w`. -/
+/-- Pushing chains forward along {lean}`f` turns the twist by the weight $`w \circ f` into the twist
+by {lean}`w`. -/
 theorem map_comp_twist {G' : Type*} [TopologicalSpace G'] (f : C(G, G')) (w : G' → R) (n : ℕ) :
     map R f n ∘ₗ twist (w ∘ f) n = twist w n ∘ₗ map R f n :=
   linearMap_ext fun c ↦ by simp
@@ -186,7 +193,7 @@ end NormalizedCubicalChain
 open NormalizedCubicalChain
 
 variable (R) in
-/-- The twist of `C^□_*(G; R)` by a character, as an algebra homomorphism, dimension by
+/-- The twist of $`C^\square_*(G; R)` by a character, as an algebra homomorphism, dimension by
 dimension. -/
 def cubicalChainTwistAlgHom (χ : G →* R) :
     normalizedCubicalChainAlgebra G R →ₐ[R] normalizedCubicalChainAlgebra G R :=
@@ -198,7 +205,7 @@ def cubicalChainTwistAlgHom (χ : G →* R) :
       rw [gMul_mul, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply,
         twist_mul, cubicalChainLof_mul])
 
-/-- The twist on a chain of dimension `n`. -/
+/-- The twist on a chain of dimension {lean}`n`. -/
 @[simp]
 theorem cubicalChainTwistAlgHom_lof (n : ℕ) (y : NormalizedCubicalChain G R n) :
     cubicalChainTwistAlgHom R χ (cubicalChainLof G R n y) =
@@ -235,22 +242,23 @@ theorem cubicalChainDifferential_cubicalChainTwistAlgHom
   | add a b ha hb => rw [map_add, map_add, ha, hb, map_add, map_add]
 
 variable (R) in
-/-- **The twist by a path-constant character is a morphism of DG algebras** of `C^□_*(G; R)`:
-on a cube, `σ ↦ χ (σ 0) • σ`.  For the Moore loop space this is the source's `Φ^L`. -/
+/-- *The twist by a path-constant character is a morphism of DG algebras* of $`C^\square_*(G; R)`:
+on a cube, $`\sigma \mapsto \chi (\sigma 0) \cdot \sigma`. For the Moore loop space this is the
+source's $`\Phi^L`. -/
 def cubicalChainTwist (χ : G →* R) (hχ : ∀ ⦃x y : G⦄, Joined x y → χ x = χ y) :
     DGAlgHom (cubicalChain_isDGAlgebra G R) (cubicalChain_isDGAlgebra G R) where
   toAlgHom := cubicalChainTwistAlgHom R χ
   map_mem := cubicalChainTwistAlgHom_mem χ
   map_d' := cubicalChainDifferential_cubicalChainTwistAlgHom hχ
 
-/-- The twist on a chain of dimension `n`. -/
+/-- The twist on a chain of dimension {lean}`n`. -/
 @[simp]
 theorem cubicalChainTwist_lof (hχ : ∀ ⦃x y : G⦄, Joined x y → χ x = χ y) (n : ℕ)
     (y : NormalizedCubicalChain G R n) :
     cubicalChainTwist R χ hχ (cubicalChainLof G R n y) = cubicalChainLof G R n (twist χ n y) :=
   cubicalChainTwistAlgHom_lof χ n y
 
-/-- **Twisting is multiplicative in the character.** -/
+/-- *Twisting is multiplicative in the character.* -/
 theorem cubicalChainTwist_mul {ψ : G →* R} (hχ : ∀ ⦃x y : G⦄, Joined x y → χ x = χ y)
     (hψ : ∀ ⦃x y : G⦄, Joined x y → ψ x = ψ y) :
     (cubicalChainTwist R χ hχ).comp (cubicalChainTwist R ψ hψ) =
@@ -270,8 +278,8 @@ theorem cubicalChainTwist_one :
     rw [cubicalChainTwist_lof, DGAlgHom.id_apply]
     exact congrArg _ (LinearMap.congr_fun (twist_one n) y)
 
-/-- **Twisting is natural in the monoid**: the morphism induced by a continuous monoid
-homomorphism `φ` turns the twist by `χ ∘ φ` into the twist by `χ`. -/
+/-- *Twisting is natural in the monoid*: the morphism induced by a continuous monoid
+homomorphism {lean}`φ` turns the twist by $`\chi \circ \varphi` into the twist by {lean}`χ`. -/
 theorem cubicalChainDGAlgHom_comp_cubicalChainTwist {G' : Type*} [TopologicalSpace G'] [Monoid G']
     [ContinuousMul G'] (φ : G →ₜ* G') {χ : G' →* R}
     (hχ : ∀ ⦃x y : G'⦄, Joined x y → χ x = χ y) :

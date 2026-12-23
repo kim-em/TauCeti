@@ -7,22 +7,26 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Relative
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The short exact sequence of cubical chains of a pair
 
-For any subspace `A ⊆ X`, the sequence of normalized cubical chains
-`0 → C^□_n(A; R) → C^□_n(X; R) → C^□_n(X, A; R) → 0` is short exact.
-The inclusion is injective even after normalization: an injective continuous map reflects
+For any subspace $`A \subseteq X`, the sequence of normalized cubical chains
+$`0 \to C^{\square}_n(A; R) \to C^{\square}_n(X; R) \to C^{\square}_n(X, A; R) \to 0` is short
+exact. The inclusion is injective even after normalization: an injective continuous map reflects
 coordinate independence, so no nondegenerate cube becomes degenerate in the ambient space.
 
-`TauCeti.NormalizedCubicalChain.pairShortComplex` packages this sequence in `ModuleCat` in each
-degree. This supplies the degreewise exactness needed to construct the homology sequence of a
-pair. No openness, closedness, or separation assumption on the subspace is required.
+{forward}`TauCeti.NormalizedCubicalChain.pairShortComplex` packages this sequence in
+{name}`ModuleCat` in each degree. This supplies the degreewise exactness needed to construct the
+homology sequence of a pair. No openness, closedness, or separation assumption on the subspace is
+required.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section

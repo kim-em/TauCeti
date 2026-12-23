@@ -7,20 +7,25 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universe lifts of nerves
 
-The nerve of `AsSmall.{w} C` is canonically isomorphic to the universe lift
-`SSet.uliftFunctor.obj (nerve C)` (`CategoryTheory.nerve.asSmallIso`).
+The nerve of $`\operatorname{AsSmall}_{w}(C)` is canonically isomorphic to the universe lift
+{forward_lean}`SSet.uliftFunctor.obj (nerve (C : Cat))`
+({forward}`CategoryTheory.nerve.asSmallIso`).
 
 ## Main declarations
 
-* `CategoryTheory.nerve.asSmallIso`: isomorphism
-  `nerve (AsSmall.{w} C) ≅ SSet.uliftFunctor.{w, max u v}.obj (nerve C)`.
-* `CategoryTheory.nerve.asSmallIso_hom_app`, `CategoryTheory.nerve.asSmallIso_inv_app`,
-  `CategoryTheory.nerve.asSmallIso_inv_app_ulift_nerveEquiv_symm`: action on simplices and
-  `0`-simplices.
+* {forward}`CategoryTheory.nerve.asSmallIso`: isomorphism
+  {forward_lean}`nerve (AsSmall.{w} (C : Cat.{v, u})) ≅ SSet.uliftFunctor.{w, max u v}.obj (nerve C)`.
+* {forward}`CategoryTheory.nerve.asSmallIso_hom_app`,
+  {forward}`CategoryTheory.nerve.asSmallIso_inv_app`,
+  {forward}`CategoryTheory.nerve.asSmallIso_inv_app_ulift_nerveEquiv_symm`: action on simplices and
+  $`0`-simplices.
 -/
 
 public section
@@ -31,7 +36,7 @@ universe w v u
 
 namespace CategoryTheory.nerve
 
-/-- The nerve of `AsSmall.{w} C` is isomorphic to the universe lift of `nerve C`. -/
+/-- The nerve of {lean}`AsSmall.{w} C` is isomorphic to the universe lift of {lean}`nerve C`. -/
 def asSmallIso (C : Type u) [Category.{v} C] :
     nerve (AsSmall.{w} C) ≅ SSet.uliftFunctor.{w, max u v}.obj (nerve C) where
   hom := { app m := ↾fun s ↦ ULift.up ((AsSmall.down.mapComposableArrows m.unop.len).obj s) }

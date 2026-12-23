@@ -8,28 +8,37 @@ module
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Prism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deformations of singular cubes and the chain homotopies they induce
 
-A `TauCeti.CubeDeformation X` is a homotopy of every singular cube `c` of a space `X`, with time as
-the first coordinate, starting at `c`, compatible with faces and degeneracies: the homotopy of a
-face of `c` is the restriction of the homotopy of `c`, and the homotopy of a cube not depending on
-a coordinate does not depend on it either. Deformations of the singular cubes into a prescribed
-kind of cube, such as the cubes sending a skeleton to a base point
-(`TauCeti.BasedCubeDeformation`) or the cubes with values in a subspace
-(`TauCeti.SubspaceCubeDeformation`), extend this structure. This file turns a deformation into
-chain-level data on Massey's normalized cubical chains, independently of where the cubes are
-deformed to.
+A {forward}`TauCeti.CubeDeformation` on $`X` is a homotopy of every singular cube $`c` of a space
+$`X`, with time as the first coordinate, starting at $`c`, compatible with faces and degeneracies:
+the homotopy of a face of $`c` is the restriction of the homotopy of $`c`, and the homotopy of a
+cube not depending on a coordinate does not depend on it either. Deformations of the singular cubes
+into a prescribed kind of cube, such as the cubes sending a skeleton to a base point
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Based.Deformation")}`TauCeti.BasedCubeDeformation`)
+or the cubes with values in a subspace
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Compression.Deformation")}`TauCeti.SubspaceCubeDeformation`),
+extend this structure. This file turns a deformation into chain-level data on Massey's normalized
+cubical chains, independently of where the cubes are deformed to.
 
-* The end of the homotopy of `c` is a cube `D.endCube c`. It commutes with faces and preserves
-  degeneracies, so it induces a chain endomorphism `D.endChainMap R` of the normalized cubical
-  chains of `X`.
-* The homotopy of `c`, with time as the first coordinate, sweeps out the cube `D.sweep c` of one
-  dimension more. Its first two faces are `c` and `D.endCube c`, and its other faces are the swept
-  faces of `c`. The negative swept-cube operator `D.prismChain R` therefore satisfies
-  `∂ P + P ∂ = ε - id` for the end `ε` of the deformation, so the swept-cube operator
-  `-D.prismChain R` is a chain homotopy `D.endHomotopy R` from the identity to `D.endChainMap R`.
+* The end of the homotopy of $`c` is a cube {forward}`TauCeti.CubeDeformation.endCube` of $`D` at
+  $`c`. It commutes with faces and preserves degeneracies, so it induces a chain endomorphism
+  {forward}`TauCeti.CubeDeformation.endChainMap` of $`D` over $`R` of the normalized cubical chains
+  of $`X`.
+* The homotopy of $`c`, with time as the first coordinate, sweeps out the cube
+  {forward}`TauCeti.CubeDeformation.sweep` of $`D` at $`c` of one dimension more. Its first two
+  faces are $`c` and {forward}`TauCeti.CubeDeformation.endCube` of $`D` at $`c`, and its other
+  faces are the swept faces of $`c`. The negative swept-cube operator
+  {forward}`TauCeti.CubeDeformation.prismChain` of $`D` over $`R` therefore satisfies
+  $`\partial P + P \partial = \varepsilon - id` for the end $`\varepsilon` of the deformation, so
+  the swept-cube operator the negative of {forward}`TauCeti.CubeDeformation.prismChain` of $`D` over
+  $`R` is a chain homotopy {forward}`TauCeti.CubeDeformation.endHomotopy` of $`D` over $`R` from the
+  identity to {forward}`TauCeti.CubeDeformation.endChainMap` of $`D` over $`R`.
 
 In particular the end of a deformation induces the identity on normalized cubical homology.
 Applied to the deformations of the singular cubes into based cubes and into a compressible
@@ -38,27 +47,28 @@ invariance of homology under weak homotopy equivalences.
 
 ## Main definitions
 
-* `TauCeti.CubeDeformation`: a deformation of the singular cubes of a space, compatible with faces
-  and degeneracies.
-* `TauCeti.CubeDeformation.endCube`, `TauCeti.CubeDeformation.cubeHomotopy`,
-  `TauCeti.CubeDeformation.sweep`: the end of the deformation of a cube, the deformation as a
-  homotopy, and the cube it sweeps out (its `SingularCube.prism`).
-* `TauCeti.CubeDeformation.endChain`, `TauCeti.CubeDeformation.prismChain`: the induced operators
-  on normalized cubical chains.
-* `TauCeti.CubeDeformation.endChainMap`, `TauCeti.CubeDeformation.endHomotopy`: the end of the
-  deformation as an endomorphism of the normalized cubical chain complex, and the chain homotopy
-  from the identity to it.
+* {forward}`TauCeti.CubeDeformation`: a deformation of the singular cubes of a space, compatible
+  with faces and degeneracies.
+* {forward}`TauCeti.CubeDeformation.endCube`, {forward}`TauCeti.CubeDeformation.cubeHomotopy`,
+  {forward}`TauCeti.CubeDeformation.sweep`: the end of the deformation of a cube, the deformation as
+  a homotopy, and the cube it sweeps out (its
+  {name (full := TauCeti.SingularCube.prism)}`SingularCube.prism`).
+* {forward}`TauCeti.CubeDeformation.endChain`, {forward}`TauCeti.CubeDeformation.prismChain`: the
+  induced operators on normalized cubical chains.
+* {forward}`TauCeti.CubeDeformation.endChainMap`, {forward}`TauCeti.CubeDeformation.endHomotopy`:
+  the end of the deformation as an endomorphism of the normalized cubical chain complex, and the
+  chain homotopy from the identity to it.
 
 ## Main results
 
-* `TauCeti.CubeDeformation.boundary_prismChain_add_prismChain_boundary`: the prism identity
-  `∂ P + P ∂ = ε - id`.
+* {forward}`TauCeti.CubeDeformation.boundary_prismChain_add_prismChain_boundary`: the prism identity
+  $`\partial P + P \partial = \varepsilon - id`.
 
 ## References
 
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407–447, for the
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407–447, for the
   deformation of singular chains into a subcomplex.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II, for normalized
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II, for normalized
   cubical chains and their prism operators.
 -/
 
@@ -72,18 +82,19 @@ namespace TauCeti
 
 section Cubes
 
-/-- A **deformation of the singular cubes of `X`**: a homotopy of every singular cube `c`, with time
-as the first coordinate, starting at `c`, compatible with faces and degeneracies. -/
+/-- A *deformation of the singular cubes of {lean}`X`*: a homotopy of every singular cube $`c`, with
+time as the first coordinate, starting at $`c`, compatible with faces and degeneracies. -/
 structure CubeDeformation (X : Type*) [TopologicalSpace X] where
-  /-- The homotopy deforming the singular cube `c`. -/
+  /-- The homotopy deforming the singular cube {lean}`c`. -/
   homotopy {m : ℕ} (c : SingularCube X m) : C(I × (Fin m → I), X)
-  /-- The homotopy of `c` starts at `c`. -/
+  /-- The homotopy of {lean}`c` starts at {lean}`c`. -/
   homotopy_zero {m : ℕ} (c : SingularCube X m) (y : Fin m → I) : homotopy c (0, y) = c y
-  /-- The homotopy of a face of `c` is the restriction of the homotopy of `c` to that face. -/
+  /-- The homotopy of a face of {lean}`c` is the restriction of the homotopy of {lean}`c` to that
+  face. -/
   homotopy_insertNth {m : ℕ} (c : SingularCube X (m + 1)) (i : Fin (m + 1)) {t : I}
     (ht : t = 0 ∨ t = 1) (s : I) (z : Fin m → I) :
     homotopy c (s, i.insertNth t z) = homotopy (SingularCube.face i t c) (s, z)
-  /-- If `c` does not depend on a coordinate, then neither does its homotopy at any time. -/
+  /-- If {lean}`c` does not depend on a coordinate, then neither does its homotopy at any time. -/
   isDegenerateAt_curry {m : ℕ} {c : SingularCube X m} {i : Fin m} (hc : c.IsDegenerateAt i)
     (s : I) : SingularCube.IsDegenerateAt ((homotopy c).curry s) i
 
@@ -97,7 +108,7 @@ variable (D : CubeDeformation X)
 
 /-! ### The end of the deformation and the swept cube -/
 
-/-- The cube at the end of the deformation of the singular cube `c`. -/
+/-- The cube at the end of the deformation of the singular cube {lean}`c`. -/
 def endCube {m : ℕ} (c : SingularCube X m) : SingularCube X m :=
   (D.homotopy c).curry 1
 
@@ -113,7 +124,7 @@ theorem face_endCube {m : ℕ} (c : SingularCube X (m + 1)) (i : Fin (m + 1)) {t
   ext y
   simp [D.homotopy_insertNth c i ht]
 
-/-- If `c` does not depend on its coordinate `i`, then neither does the end of its
+/-- If {lean}`c` does not depend on its coordinate {lean}`i`, then neither does the end of its
 deformation. -/
 theorem isDegenerateAt_endCube {m : ℕ} {c : SingularCube X m} {i : Fin m}
     (hc : c.IsDegenerateAt i) : (D.endCube c).IsDegenerateAt i :=
@@ -124,7 +135,8 @@ theorem isDegenerate_endCube {m : ℕ} {c : SingularCube X m} (hc : c.IsDegenera
     (D.endCube c).IsDegenerate :=
   (SingularCube.isDegenerate_iff.1 hc).elim fun _ hi ↦ (D.isDegenerateAt_endCube hi).isDegenerate
 
-/-- The deformation of the singular cube `c`, as a homotopy from `c` to the cube `D.endCube c`. -/
+/-- The deformation of the singular cube {lean}`c`, as a homotopy from {lean}`c` to the cube
+{lean}`D.endCube c`. -/
 def cubeHomotopy {m : ℕ} (c : SingularCube X m) : ContinuousMap.Homotopy c (D.endCube c) where
   toContinuousMap := D.homotopy c
   map_zero_left := D.homotopy_zero c
@@ -135,7 +147,7 @@ theorem cubeHomotopy_apply {m : ℕ} (c : SingularCube X m) (p : I × (Fin m →
     D.cubeHomotopy c p = D.homotopy c p :=
   (rfl)
 
-/-- The cube swept out by the deformation of the singular cube `c`, with time as the first
+/-- The cube swept out by the deformation of the singular cube {lean}`c`, with time as the first
 coordinate. -/
 def sweep {m : ℕ} (c : SingularCube X m) : SingularCube X (m + 1) :=
   SingularCube.prism (D.cubeHomotopy c) (ContinuousMap.id _)
@@ -145,19 +157,19 @@ theorem sweep_apply {m : ℕ} (c : SingularCube X m) (y : Fin (m + 1) → I) :
     D.sweep c y = D.homotopy c (y 0, Fin.tail y) := by
   simp [sweep]
 
-/-- The swept cube starts at the origin of `c`. -/
+/-- The swept cube starts at the origin of {lean}`c`. -/
 theorem sweep_apply_zero {m : ℕ} (c : SingularCube X m) : D.sweep c 0 = c 0 := by
   rw [sweep_apply, Pi.zero_apply, D.homotopy_zero]
   -- `Fin.tail 0` is the zero vector, coordinatewise by definition.
   exact congrArg c (funext fun _ ↦ rfl)
 
-/-- The swept cube starts at `c`. -/
+/-- The swept cube starts at {lean}`c`. -/
 @[simp]
 theorem face_zero_zero_sweep {m : ℕ} (c : SingularCube X m) :
     SingularCube.face 0 0 (D.sweep c) = c := by
   simp [sweep]
 
-/-- The swept cube ends at the end of the deformation of `c`. -/
+/-- The swept cube ends at the end of the deformation of {lean}`c`. -/
 @[simp]
 theorem face_zero_one_sweep {m : ℕ} (c : SingularCube X m) :
     SingularCube.face 0 1 (D.sweep c) = D.endCube c := by
@@ -173,8 +185,8 @@ theorem face_succ_sweep {m : ℕ} (c : SingularCube X (m + 1)) (i : Fin (m + 1))
     Fin.insertNth_succ_cons]
   simp [D.homotopy_insertNth c i ht]
 
-/-- If `c` does not depend on its coordinate `i`, then its swept cube does not depend on the
-coordinate `i.succ`. -/
+/-- If {lean}`c` does not depend on its coordinate {lean}`i`, then its swept cube does not depend on
+the coordinate {lean}`i.succ`. -/
 theorem isDegenerateAt_sweep {m : ℕ} {c : SingularCube X m} {i : Fin m}
     (hc : c.IsDegenerateAt i) : (D.sweep c).IsDegenerateAt i.succ := by
   rw [SingularCube.isDegenerateAt_iff]
@@ -191,7 +203,7 @@ theorem isDegenerate_sweep {m : ℕ} {c : SingularCube X m} (hc : c.IsDegenerate
 
 variable (R : Type*) [Ring R]
 
-/-- The end of the deformation, on normalized cubical chains of `X`. -/
+/-- The end of the deformation, on normalized cubical chains of {lean}`X`. -/
 def endChain (m : ℕ) : NormalizedCubicalChain X R m →ₗ[R] NormalizedCubicalChain X R m :=
   Submodule.mapQ _ _ (lmapDomain R R D.endCube) fun _ hg ↦
     CubicalChain.lmapDomain_mem_degenerate R (fun _ ↦ D.isDegenerate_endCube) hg
@@ -223,8 +235,8 @@ theorem boundary_endChain (m : ℕ) (g : NormalizedCubicalChain X R (m + 1)) :
   | smul r a ha => simp [ha]
   | ofCube c => simp [D.face_endCube c _ (Or.inl rfl), D.face_endCube c _ (Or.inr rfl)]
 
-/-- **The prism identity** `∂ P + P ∂ = ε - id` in positive degrees, for the swept-cube operator
-`P` and the end `ε` of the deformation. -/
+/-- *The prism identity* $`\partial P + P \partial = \varepsilon - id` in positive degrees, for the
+swept-cube operator $`P` and the end $`\varepsilon` of the deformation. -/
 theorem boundary_prismChain_add_prismChain_boundary (m : ℕ)
     (g : NormalizedCubicalChain X R (m + 1)) :
     NormalizedCubicalChain.boundary X R (m + 1) (D.prismChain R (m + 1) g) +
@@ -246,7 +258,7 @@ theorem boundary_prismChain_add_prismChain_boundary (m : ℕ)
       mul_neg_one, neg_smul, smul_neg, smul_sub]
     abel
 
-/-- The prism identity `∂ P = ε - id` in degree zero. -/
+/-- The prism identity $`\partial P = \varepsilon - id` in degree zero. -/
 theorem boundary_prismChain_zero (g : NormalizedCubicalChain X R 0) :
     NormalizedCubicalChain.boundary X R 0 (D.prismChain R 0 g) = D.endChain R 0 g - g := by
   induction g using NormalizedCubicalChain.induction_on with
@@ -270,7 +282,7 @@ namespace CubeDeformation
 variable {X : TopCat.{u}} (D : CubeDeformation X) (R : Type u) [Ring R]
 
 /-- The end of the deformation, as an endomorphism of the normalized cubical chain complex of
-`X`. -/
+{lean}`X`. -/
 def endChainMap :
     (normalizedCubicalChainComplex R).obj X ⟶ (normalizedCubicalChainComplex R).obj X :=
   ChainComplex.ofHom (fun m ↦ ModuleCat.ofHom (D.endChain R m)) fun m ↦ by
@@ -285,7 +297,7 @@ theorem endChainMap_f_apply (m : ℕ) (g : NormalizedCubicalChain X R m) :
   (rfl)
 
 /-- Under the concrete identification of chain-complex terms, the chain map of the end of the
-deformation acts by `TauCeti.CubeDeformation.endChain`. -/
+deformation acts by {name}`TauCeti.CubeDeformation.endChain`. -/
 theorem normalizedCubicalChainComplexXEquiv_endChainMap_f_apply (m : ℕ)
     (g : ((normalizedCubicalChainComplex R).obj X).X m) :
     normalizedCubicalChainComplexXEquiv X m ((D.endChainMap R).f m g) =
@@ -305,8 +317,8 @@ private def prismHom (m : ℕ) :
       ((normalizedCubicalChainComplex R).obj X).X (m + 1) :=
   ModuleCat.ofHom (D.prismChain R m)
 
-/-- **The chain homotopy from the identity to the end of the deformation**, given in degree `m` by
-the swept-cube operator `-D.prismChain R m`. -/
+/-- *The chain homotopy from the identity to the end of the deformation*, given in degree $`m` by
+the swept-cube operator the negative of {lean}`D.prismChain R` in degree $`m`. -/
 def endHomotopy : Homotopy (𝟙 _) (D.endChainMap R) :=
   (Homotopy.equivSubZero.symm
     (Homotopy.mkChainComplex (D.endChainMap R - 𝟙 _)

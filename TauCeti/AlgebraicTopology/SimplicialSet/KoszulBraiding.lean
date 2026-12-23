@@ -8,43 +8,51 @@ module
 public import TauCeti.Algebra.Homology.ComplexShape.Signs
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Symmetry
 public import TauCeti.AlgebraicTopology.SimplicialSet.EilenbergZilber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander–Whitney and shuffle maps and the interchange of factors
 
-For simplicial sets `K` and `L`, the shuffle map `C(K; R) ⊗ C(L; S) ⟶ C(K × L; R ⊗ S)` commutes
-with the interchange of factors: the Koszul braiding
-`C(K; R) ⊗ C(L; S) ⟶ C(L; S) ⊗ C(K; R)` (`HomologicalComplex.tensorBraiding`), which is
-`x ⊗ y ↦ (-1)^(p * q) y ⊗ x` in bidegree `(p, q)`, followed by the shuffle map of `L × K`, is equal
-to the shuffle map of `K × L` followed by the coefficient braiding `R ⊗ S ⟶ S ⊗ R` and the swap
-`K × L ⟶ L × K` (`SSet.tensorBraiding_hom_comp_shuffle`).  On the summand of a `p`-simplex and a
-`q`-simplex both sides are images of shuffle chains, and the swap `Δ[p] ⊗ Δ[q] ⟶ Δ[q] ⊗ Δ[p]`
-sends the shuffle chain of `Δ[p] ⊗ Δ[q]` to `(-1)^(p * q)` times that of `Δ[q] ⊗ Δ[p]`
-(`SSet.shuffleChain_chainComplexMap_braiding`).  So the shuffle product of two `1`-simplices,
-followed by the swap, is minus the shuffle product of the swapped pair.
+For simplicial sets $`K` and $`L`, the shuffle map
+$`C(K; R) \otimes C(L; S) \longrightarrow C(K \times L; R \otimes S)` commutes with the interchange
+of factors: the Koszul braiding $`C(K; R) \otimes C(L; S) \longrightarrow C(L; S) \otimes C(K; R)`
+({name}`HomologicalComplex.tensorBraiding`), which is
+$`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x` in bidegree $`(p, q)`, followed by the shuffle
+map of $`L \times K`, is equal to the shuffle map of $`K \times L` followed by the coefficient
+braiding $`R \otimes S \longrightarrow S \otimes R` and the swap
+$`K \times L \longrightarrow L \times K` ({forward}`SSet.tensorBraiding_hom_comp_shuffle`). On the
+summand of a $`p`-simplex and a $`q`-simplex both sides are images of shuffle chains, and the swap
+$`\Delta[p] \otimes \Delta[q] \longrightarrow \Delta[q] \otimes \Delta[p]` sends the shuffle chain
+of $`\Delta[p] \otimes \Delta[q]` to $`(-1)^{p \cdot q}` times that of
+$`\Delta[q] \otimes \Delta[p]` ({name}`SSet.shuffleChain_chainComplexMap_braiding`). So the shuffle
+product of two $`1`-simplices, followed by the swap, is minus the shuffle product of the swapped
+pair.
 
-For simplicial sets `K` and `L`, the Alexander–Whitney map
-`C(K × L; R ⊗ S) ⟶ C(K; R) ⊗ C(L; S)` followed by the Koszul braiding
-`C(K; R) ⊗ C(L; S) ⟶ C(L; S) ⊗ C(K; R)`, which is `x ⊗ y ↦ (-1)^(p * q) y ⊗ x` in bidegree
-`(p, q)`, is chain homotopic to the map that first swaps the factors of `K × L` and of `R ⊗ S` and
-then applies the Alexander–Whitney map of `L × K`
-(`SSet.alexanderWhitneyKoszulBraidingHomotopy`).  The two maps are not equal: the first sends a
-simplex to a sum of front faces of its `K`-component tensored with back faces of its
-`L`-component, the second the other way around.
+For simplicial sets $`K` and $`L`, the Alexander–Whitney map
+$`C(K \times L; R \otimes S) \longrightarrow C(K; R) \otimes C(L; S)` followed by the Koszul
+braiding $`C(K; R) \otimes C(L; S) \longrightarrow C(L; S) \otimes C(K; R)`, which is
+$`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x` in bidegree $`(p, q)`, is chain homotopic to the
+map that first swaps the factors of $`K \times L` and of $`R \otimes S` and then applies the
+Alexander–Whitney map of $`L \times K` ({forward}`SSet.alexanderWhitneyKoszulBraidingHomotopy`). The
+two maps are not equal: the first sends a simplex to a sum of front faces of its $`K`-component
+tensored with back faces of its $`L`-component, the second the other way around.
 
-This is the chain-level input for the graded commutativity of cup products.  The proof is by
-acyclic models (`SSet.prodChainComplexHomotopy`): after composing with the shuffle map of `L × K`
-and the swap back to `K × L`, the first map agrees in degree zero with the coefficient braiding
-`R ⊗ S ⟶ S ⊗ R`, and the shuffle map is a right homotopy inverse of the Alexander–Whitney map
-(`SSet.shuffleAlexanderWhitneyHomotopy`).  The homotopy is natural in both simplicial sets
-(`SSet.alexanderWhitneyKoszulBraidingHomotopy_hom_naturality`).
+This is the chain-level input for the graded commutativity of cup products. The proof is by acyclic
+models ({name}`SSet.prodChainComplexHomotopy`): after composing with the shuffle map of
+$`L \times K` and the swap back to $`K \times L`, the first map agrees in degree zero with the
+coefficient braiding $`R \otimes S \longrightarrow S \otimes R`, and the shuffle map is a right
+homotopy inverse of the Alexander–Whitney map ({name}`SSet.shuffleAlexanderWhitneyHomotopy`). The
+homotopy is natural in both simplicial sets
+({forward}`SSet.alexanderWhitneyKoszulBraidingHomotopy_hom_naturality`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2, Theorem 3.11, for graded commutativity of the
+* A. Hatcher, _Algebraic Topology_, Section 3.2, Theorem 3.11, for graded commutativity of the
   cup product.
-* S. Eilenberg and S. Mac Lane, *Acyclic models*, Amer. J. Math. 75 (1953).
-* S. Eilenberg and S. Mac Lane, *On the groups `H(Π, n)`, I*, Ann. of Math. 58 (1953), on the
+* S. Eilenberg and S. Mac Lane, _Acyclic models_, Amer. J. Math. 75 (1953).
+* S. Eilenberg and S. Mac Lane, _On the groups $`H(\Pi, n)`, I_, Ann. of Math. 58 (1953), on the
   commutativity of the shuffle product.
 -/
 
@@ -67,11 +75,13 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight X)]
   (K L : SSet.{w}) (R S : C)
 
-/-- **The shuffle map is graded commutative**: the Koszul braiding
-`C(K; R) ⊗ C(L; S) ⟶ C(L; S) ⊗ C(K; R)`, `x ⊗ y ↦ (-1)^(p * q) y ⊗ x` in bidegree `(p, q)`,
-followed by the shuffle map of `L × K`, is the shuffle map of `K × L` followed by the maps induced
-by the coefficient braiding `R ⊗ S ⟶ S ⊗ R` and the swap `K × L ⟶ L × K`. This is an equality of
-chain maps, not only a chain homotopy. -/
+/-- *The shuffle map is graded commutative*: the Koszul braiding
+$`C(K; R) \otimes C(L; S) \longrightarrow C(L; S) \otimes C(K; R)`,
+$`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x` in bidegree $`(p, q)`, followed by the shuffle
+map of $`L \times K`, is the shuffle map of $`K \times L` followed by the maps induced by the
+coefficient braiding $`R \otimes S \longrightarrow S \otimes R` and the swap
+$`K \times L \longrightarrow L \times K`. This is an equality of chain maps, not only a chain
+homotopy. -/
 @[reassoc]
 lemma tensorBraiding_hom_comp_shuffle :
     (tensorBraiding (K.chainComplex R) (L.chainComplex S)).hom ≫ shuffle L K S R =
@@ -89,8 +99,8 @@ lemma tensorBraiding_hom_comp_shuffle :
   rw [← chainComplexMap_f_comp, shuffleChain_chainComplexMap_braiding_assoc,
     Preadditive.zsmul_comp, Preadditive.comp_zsmul]
 
-/-- The Alexander–Whitney map of `K × L`, followed by the Koszul braiding, the shuffle map of
-`L × K` and the swap back to `K × L`. -/
+/-- The Alexander–Whitney map of $`K \times L`, followed by the Koszul braiding, the shuffle map of
+$`L \times K` and the swap back to $`K \times L`. -/
 private def alexanderWhitneyKoszulBraidingShuffle :
     (K ⊗ L).chainComplex (R ⊗ S) ⟶ (K ⊗ L).chainComplex (S ⊗ R) :=
   alexanderWhitney K L R S ≫ (tensorBraiding (K.chainComplex R) (L.chainComplex S)).hom ≫
@@ -111,9 +121,9 @@ private lemma alexanderWhitneyKoszulBraidingShuffle_naturality {K' L' : SSet.{w}
     reassoc_of% hκ, shuffle_naturality_assoc, Category.assoc, ← Functor.map_comp,
     BraidedCategory.braiding_naturality]
 
-/-- In degree zero, `alexanderWhitneyKoszulBraidingShuffle` is the coefficient braiding: a vertex
-`(x, y)` goes to `x ⊗ y`, then to `y ⊗ x` with the braided coefficients, then to the vertex
-`(y, x)` of `L × K` and back to `(x, y)`. -/
+/-- In degree zero, {name}`alexanderWhitneyKoszulBraidingShuffle` is the coefficient braiding: a
+vertex $`(x, y)` goes to $`x \otimes y`, then to $`y \otimes x` with the braided coefficients, then
+to the vertex $`(y, x)` of $`L \times K` and back to $`(x, y)`. -/
 private lemma alexanderWhitneyKoszulBraidingShuffle_f_zero :
     (alexanderWhitneyKoszulBraidingShuffle K L R S).f 0 =
       (((chainComplexFunctor C).map (β_ R S).hom).app (K ⊗ L)).f 0 := by
@@ -129,10 +139,12 @@ private lemma alexanderWhitneyKoszulBraidingShuffle_f_zero :
   -- the swap sends the vertex `(x.2, x.1)` of `L × K` to `(x.1, x.2) = x`, by definition
   exact congrArg _ (ι_chainComplexMap_f (L ⊗ K) (K ⊗ L) (β_ L K).hom (S ⊗ R) (n := 0) (x.2, x.1))
 
-/-- **The Alexander–Whitney map commutes with the interchange of factors up to homotopy**: the
-Alexander–Whitney map `C(K × L; R ⊗ S) ⟶ C(K; R) ⊗ C(L; S)` followed by the Koszul braiding,
-`x ⊗ y ↦ (-1)^(p * q) y ⊗ x` in bidegree `(p, q)`, is chain homotopic to the coefficient braiding
-`R ⊗ S ⟶ S ⊗ R` followed by the swap `K × L ⟶ L × K` and the Alexander–Whitney map of `L × K`. -/
+/-- *The Alexander–Whitney map commutes with the interchange of factors up to homotopy*: the
+Alexander–Whitney map $`C(K \times L; R \otimes S) \longrightarrow C(K; R) \otimes C(L; S)` followed
+by the Koszul braiding, $`x \otimes y \mapsto (-1)^{p \cdot q} y \otimes x` in bidegree $`(p, q)`,
+is chain homotopic to the coefficient braiding $`R \otimes S \longrightarrow S \otimes R` followed
+by the swap $`K \times L \longrightarrow L \times K` and the Alexander–Whitney map of $`L \times K`.
+-/
 def alexanderWhitneyKoszulBraidingHomotopy :
     Homotopy (alexanderWhitney K L R S ≫
         (tensorBraiding (K.chainComplex R) (L.chainComplex S)).hom)
@@ -152,9 +164,10 @@ def alexanderWhitneyKoszulBraidingHomotopy :
           (fun K L ↦ alexanderWhitneyKoszulBraidingShuffle_f_zero K L R S) K L).compRight _
 
 variable {K L} in
-/-- The homotopy of `SSet.alexanderWhitneyKoszulBraidingHomotopy` is natural in both simplicial
-sets: maps `f : K ⟶ K'` and `g : L ⟶ L'` intertwine it with the homotopy for `K'` and `L'`, the
-chains of the target being mapped by `g` and `f` in the interchanged order. -/
+/-- The homotopy of {name}`SSet.alexanderWhitneyKoszulBraidingHomotopy` is natural in both
+simplicial sets: maps $`f : K \longrightarrow K'` and $`g : L \longrightarrow L'` intertwine it with
+the homotopy for {lean}`K'` and {lean}`L'`, the chains of the target being mapped by {lean}`g` and
+{lean}`f` in the interchanged order. -/
 @[reassoc]
 lemma alexanderWhitneyKoszulBraidingHomotopy_hom_naturality {K' L' : SSet.{w}} (f : K ⟶ K')
     (g : L ⟶ L') (i j : ℕ) :

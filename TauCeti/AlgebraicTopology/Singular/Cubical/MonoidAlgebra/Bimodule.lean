@@ -7,55 +7,63 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action
 public import TauCeti.Algebra.Homology.DG.Bimodule.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical chains on a space with commuting left and right monoid actions
 
-Let `G` and `H` be topological monoids, with `G` acting continuously on a space `Y` from the left
-and `H` from the right, and the two actions commuting.  The left action `G × Y → Y` and the cross
-product of normalized cubical chains give a left action of the Pontryagin algebra of `G` on the
-chains of `Y`: `a · c := act_* (a × c) : C^□_{p + q}(Y; R)` for `a ∈ C^□_p(G; R)` and
-`c ∈ C^□_q(Y; R)`.  It is strictly associative and unital, the boundary is a derivation for it with
-the Koszul sign `(-1) ^ p`, and it commutes strictly with the right action of the chains of `H` of
-`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`.  Hence the module
-`⨁ n, C^□_n(Y; R)` of that file is a **differential graded bimodule** over the DG algebras of
-cubical chains of `G` and of `H`.
+Let $`G` and $`H` be topological monoids, with $`G` acting continuously on a space $`Y` from the
+left and $`H` from the right, and the two actions commuting. The left action $`G \times Y \to Y` and
+the cross product of normalized cubical chains give a left action of the Pontryagin algebra of $`G`
+on the chains of $`Y`: $`a \cdot c := \operatorname{act}_*(a \times c) : C^\square_{p + q}(Y; R)`
+for $`a \in C^\square_p(G; R)` and $`c \in C^\square_q(Y; R)`. It is strictly associative and
+unital, the boundary is a derivation for it with the Koszul sign $`(-1)^p`, and it commutes strictly
+with the right action of the chains of $`H` of
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`. Hence the module
+$`\bigoplus_n C^\square_n(Y; R)` of that file is a *differential graded bimodule* over the DG
+algebras of cubical chains of $`G` and of $`H`.
 
-The basic example is the space of Moore paths from `b` to `b'`, on which the Moore loops at `b`
-act by concatenation in front and those at `b'` by concatenation behind
-(`TauCeti.MoorePathBetween`): its chains are the bimodule that changes the basepoint of a DG local
-system.
+The basic example is the space of Moore paths from $`b` to $`b'`, on which the Moore loops at $`b`
+act by concatenation in front and those at $`b'` by concatenation behind
+({name (scope := "TauCeti.Topology.PathSpace.Moore.Between.Basic")}`TauCeti.MoorePathBetween`): its
+chains are the bimodule that changes the basepoint of a DG local system.
 
 ## Main definitions
 
-* `TauCeti.leftActMap G Y`: the left action `G × Y → Y`, `(g, y) ↦ g • y`.
-* `TauCeti.NormalizedCubicalChain.leftAct G Y R p q`: the action
-  `C^□_p(G; R) ⊗ C^□_q(Y; R) → C^□_{p + q}(Y; R)`.
-* The `Module (normalizedCubicalChainAlgebra G R) (cubicalChainModule Y H R)` instance.
-* `TauCeti.cubicalChainModuleLeftPhantomEquiv G Y H H' R`: the change of phantom monoid, linear
-  over the chains of `G`.
-* `TauCeti.cubicalChainModuleToAlgebra R φ`: the push-forward of the chains of `Y` along a map
-  `φ : Y → G`, into the chain algebra of `G`.
+* {forward}`TauCeti.leftActMap` applied to $`G` and $`Y`: the left action $`G \times Y \to Y`,
+  $`(g, y) \mapsto g \cdot y`.
+* {forward}`TauCeti.NormalizedCubicalChain.leftAct` applied to $`G`, $`Y`, $`R`, $`p` and $`q`: the
+  action $`C^\square_p(G; R) \otimes C^\square_q(Y; R) \to C^\square_{p + q}(Y; R)`.
+* The {name}`Module` instance of {name}`TauCeti.cubicalChainModule` applied to $`Y`, $`H` and
+  $`R` over {name}`TauCeti.normalizedCubicalChainAlgebra` applied to $`G` and $`R`.
+* {forward}`TauCeti.cubicalChainModuleLeftPhantomEquiv` applied to $`G`, $`Y`, $`H`, $`H'` and $`R`:
+  the change of phantom monoid, linear over the chains of $`G`.
+* {forward}`TauCeti.cubicalChainModuleToAlgebra` applied to $`R` and $`\varphi`: the
+  push-forward of the chains of $`Y` along a map $`\varphi : Y \to G`, into the chain algebra of
+  $`G`.
 
 ## Main results
 
-* `TauCeti.NormalizedCubicalChain.leftAct_assoc`, `TauCeti.NormalizedCubicalChain.one_leftAct`:
-  the left action is strictly associative and unital.
-* `TauCeti.NormalizedCubicalChain.boundary_leftAct`: the Leibniz rule, and
-  `TauCeti.NormalizedCubicalChain.boundary_leftAct_of_boundary_eq_zero` its form for the action of
-  a cycle.
-* `TauCeti.NormalizedCubicalChain.leftAct_act`: the left and right actions commute.
-* `TauCeti.NormalizedCubicalChain.augment_leftAct`: the augmentation is multiplicative on the left
-  action of `0`-chains.
-* `TauCeti.cubicalChainModule_isDGLeftModule`: the chains form a DG left module.
-* `TauCeti.cubicalChainModuleToAlgebra_smul`: pushing forward along a map that commutes with the
-  left actions is linear for the chains of `G` acting in front.
-* `TauCeti.cubicalChainModule_isDGBimodule`: with commuting actions, they form a DG bimodule,
-  bundled as `TauCeti.cubicalChainBimoduleDG`.
+* {forward}`TauCeti.NormalizedCubicalChain.leftAct_assoc`,
+  {forward}`TauCeti.NormalizedCubicalChain.one_leftAct`: the left action is strictly associative and
+  unital.
+* {forward}`TauCeti.NormalizedCubicalChain.boundary_leftAct`: the Leibniz rule, and
+  {forward}`TauCeti.NormalizedCubicalChain.boundary_leftAct_of_boundary_eq_zero` its form for the
+  action of a cycle.
+* {forward}`TauCeti.NormalizedCubicalChain.leftAct_act`: the left and right actions commute.
+* {forward}`TauCeti.NormalizedCubicalChain.augment_leftAct`: the augmentation is multiplicative on
+  the left action of $`0`-chains.
+* {forward}`TauCeti.cubicalChainModule_isDGLeftModule`: the chains form a DG left module.
+* {forward}`TauCeti.cubicalChainModuleToAlgebra_smul`: pushing forward along a map that commutes
+  with the left actions is linear for the chains of $`G` acting in front.
+* {forward}`TauCeti.cubicalChainModule_isDGBimodule`: with commuting actions, they form a DG
+  bimodule, bundled as {forward}`TauCeti.cubicalChainBimoduleDG`.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 2 and §7.1.
 -/
@@ -72,7 +80,8 @@ section LeftActMap
 
 variable (G Y : Type*) [TopologicalSpace G] [TopologicalSpace Y] [SMul G Y] [ContinuousSMul G Y]
 
-/-- The left action of `G` on `Y` as a continuous map `G × Y → Y`, `(g, y) ↦ g • y`. -/
+/-- The left action of {lean}`G` on {lean}`Y` as a continuous map $`G \times Y \to Y`,
+$`(g, y) \mapsto g \cdot y`. -/
 def leftActMap : C(G × Y, Y) :=
   ⟨fun x ↦ x.1 • x.2, continuous_smul⟩
 
@@ -89,7 +98,8 @@ section LeftAct
 variable (G Y : Type*) [TopologicalSpace G] [TopologicalSpace Y] [SMul G Y] [ContinuousSMul G Y]
   (R : Type*) [CommRing R]
 
-/-- The **left action of chains on `G` on chains on `Y`**: `a · c = act_* (a × c)`. -/
+/-- The *left action of chains on {lean}`G` on chains on {lean}`Y`*:
+$`a \cdot c = \operatorname{act}_*(a \times c)`. -/
 def leftAct (p q : ℕ) :
     NormalizedCubicalChain G R p →ₗ[R] NormalizedCubicalChain Y R q →ₗ[R]
       NormalizedCubicalChain Y R (p + q) :=
@@ -110,8 +120,8 @@ theorem leftAct_ofCube {p q : ℕ} (a : SingularCube G p) (c : SingularCube Y q)
       ofCube Y R ((leftActMap G Y).comp (SingularCube.crossProduct a c)) := by
   simp [leftAct_def]
 
-/-- The left action of the point chain of `g` on the point chain of `y` is the point chain of
-`g • y`. -/
+/-- The left action of the point chain of {lean}`g` on the point chain of {lean}`y` is the point
+chain of $`g \cdot y`. -/
 @[simp]
 theorem leftAct_ofCube_point (g : G) (y : Y) :
     leftAct G Y R 0 0 (ofCube G R (SingularCube.point g)) (ofCube Y R (SingularCube.point y)) =
@@ -121,9 +131,9 @@ theorem leftAct_ofCube_point (g : G) (y : Y) :
   -- `simp` does not apply `crossProduct_apply` to cubes of dimension `0 + 0`.
   simp
 
-/-- **The left action on a point chain** is a push-forward: a chain `a` of `G` acts on the point
-chain of `y` as the push-forward of `a` along any map `f` with `f g = g • y`, such as the orbit
-map of `y`. -/
+/-- *The left action on a point chain* is a push-forward: a chain {lean}`a` of {lean}`G` acts on the
+point chain of {lean}`y` as the push-forward of {lean}`a` along any map {lean}`f` with
+$`f g = g \cdot y`, such as the orbit map of {lean}`y`. -/
 theorem leftAct_ofCube_point_right {p : ℕ} (a : NormalizedCubicalChain G R p) (y : Y)
     (f : C(G, Y)) (hf : ∀ g, f g = g • y) :
     leftAct G Y R p 0 a (ofCube Y R (SingularCube.point y)) = map R f p a := by
@@ -137,8 +147,9 @@ theorem leftAct_ofCube_point_right {p : ℕ} (a : NormalizedCubicalChain G R p) 
   rw [← h, map_comp, LinearMap.comp_apply, ← crossProduct_point_right, map_cast, cast_rfl,
     leftAct_def]
 
-/-- **The Leibniz rule for the left action**: for `a` of degree `p + 1` and `c` of degree `q + 1`,
-`∂ (a · c) = ∂ a · c + (-1) ^ (p + 1) • (a · ∂ c)`, in degree `p + q + 1`. -/
+/-- *The Leibniz rule for the left action*: for {lean}`a` of degree $`p + 1` and {lean}`c` of degree
+$`q + 1`, $`\partial (a \cdot c) = \partial a \cdot c + (-1)^{p + 1} \cdot (a \cdot \partial c)`, in
+degree $`p + q + 1`. -/
 theorem boundary_leftAct {p q : ℕ} (a : NormalizedCubicalChain G R (p + 1))
     (c : NormalizedCubicalChain Y R (q + 1)) :
     boundary Y R (p + q + 1)
@@ -152,7 +163,7 @@ theorem boundary_leftAct {p q : ℕ} (a : NormalizedCubicalChain G R (p + 1))
     boundary_crossProduct, map_add, map_smul, map_cast]
   rfl
 
-/-- The Leibniz rule for the left action on a `0`-chain. -/
+/-- The Leibniz rule for the left action on a $`0`-chain. -/
 theorem boundary_leftAct_zero_right {p : ℕ} (a : NormalizedCubicalChain G R (p + 1))
     (c : NormalizedCubicalChain Y R 0) :
     boundary Y R p (leftAct G Y R (p + 1) 0 a c) = leftAct G Y R p 0 (boundary G R p a) c := by
@@ -161,7 +172,7 @@ theorem boundary_leftAct_zero_right {p : ℕ} (a : NormalizedCubicalChain G R (p
     boundary_crossProduct_zero_right]
   rfl
 
-/-- The Leibniz rule for the left action of a `0`-chain. -/
+/-- The Leibniz rule for the left action of a $`0`-chain. -/
 theorem boundary_leftAct_zero_left {q : ℕ} (a : NormalizedCubicalChain G R 0)
     (c : NormalizedCubicalChain Y R (q + 1)) :
     boundary Y R q (cast R (Nat.zero_add (q + 1)) (leftAct G Y R 0 (q + 1) a c)) =
@@ -170,10 +181,11 @@ theorem boundary_leftAct_zero_left {q : ℕ} (a : NormalizedCubicalChain G R 0)
   rw [← map_cast, ← LinearMap.comp_apply (boundary Y R q), ← map_boundary, LinearMap.comp_apply,
     boundary_crossProduct_zero_left, map_cast]
 
-/-- **The Leibniz rule for the left action of a cycle**: acting by a `q`-cycle `a` commutes with the
-boundary up to the sign `(-1) ^ q`, `∂ (a · c) = (-1) ^ q • (a · ∂ c)`. In degree `0` every chain is
-a cycle; in positive degree `a` is a cycle when its boundary vanishes, which `ha` states up to the
-reindexing of `q` as `p + 1`. -/
+/-- *The Leibniz rule for the left action of a cycle*: acting by a {lean}`q`-cycle {lean}`a`
+commutes with the boundary up to the sign $`(-1)^q`,
+$`\partial (a \cdot c) = (-1)^q \cdot (a \cdot \partial c)`. In degree $`0` every chain is a cycle;
+in positive degree {lean}`a` is a cycle when its boundary vanishes, which {lean}`ha` states up to
+the reindexing of {lean}`q` as $`p + 1`. -/
 theorem boundary_leftAct_of_boundary_eq_zero {q n : ℕ} (a : NormalizedCubicalChain G R q)
     (ha : ∀ p (hp : q = p + 1), boundary G R p (cast R hp a) = 0)
     (c : NormalizedCubicalChain Y R (n + 1)) :
@@ -195,8 +207,8 @@ theorem boundary_leftAct_of_boundary_eq_zero {q n : ℕ} (a : NormalizedCubicalC
 variable {Y' : Type*} [TopologicalSpace Y'] [SMul G Y'] [ContinuousSMul G Y']
 
 omit [SMul G Y'] [ContinuousSMul G Y'] in
-/-- Pushing forward along a map `f` that intertwines the left actions of two spaces through a
-map `g` of the acting spaces commutes with the left action. -/
+/-- Pushing forward along a map {lean}`f` that intertwines the left actions of two spaces through a
+map {lean}`g` of the acting spaces commutes with the left action. -/
 theorem map_leftAct_map {G' : Type*} [TopologicalSpace G'] [SMul G' Y'] [ContinuousSMul G' Y']
     (f : C(Y, Y')) (g : C(G, G')) (hf : ∀ (x : G) (y : Y), f (x • y) = g x • f y) {p q : ℕ}
     (a : NormalizedCubicalChain G R p) (c : NormalizedCubicalChain Y R q) :
@@ -213,8 +225,9 @@ theorem map_leftAct (f : C(Y, Y')) (hf : ∀ (g : G) (y : Y), f (g • y) = g �
     map R f (p + q) (leftAct G Y R p q a c) = leftAct G Y' R p q a (map R f q c) := by
   rw [map_leftAct_map f (ContinuousMap.id G) hf, map_id, LinearMap.id_apply]
 
-/-- **The left and right actions commute**, after the reindexing `(p + q) + r = p + (q + r)`:
-`(a · c) · b = a · (c · b)` for chains `a` on `G`, `c` on `Y` and `b` on `H`. -/
+/-- *The left and right actions commute*, after the reindexing $`(p + q) + r = p + (q + r)`:
+$`(a \cdot c) \cdot b = a \cdot (c \cdot b)` for chains {lean}`a` on {lean}`G`, {lean}`c` on
+{lean}`Y` and {lean}`b` on {lean}`H`. -/
 theorem leftAct_act {H : Type*} [TopologicalSpace H] [SMul Hᵐᵒᵖ Y] [ContinuousSMul Hᵐᵒᵖ Y]
     [SMulCommClass G Hᵐᵒᵖ Y] {p q r : ℕ} (a : NormalizedCubicalChain G R p)
     (c : NormalizedCubicalChain Y R q) (b : NormalizedCubicalChain H R r) :
@@ -225,7 +238,7 @@ theorem leftAct_act {H : Type*} [TopologicalSpace H] [SMul Hᵐᵒᵖ Y] [Contin
   ext x
   simp [Homeomorph.prodAssoc, Equiv.prodAssoc, smul_comm]
 
-/-- **The augmentation is multiplicative** on the left action of a `0`-chain on a `0`-chain. -/
+/-- *The augmentation is multiplicative* on the left action of a $`0`-chain on a $`0`-chain. -/
 theorem augment_leftAct (a : NormalizedCubicalChain G R 0) (c : NormalizedCubicalChain Y R 0) :
     augment Y R (leftAct G Y R 0 0 a c) = augment G R a * augment Y R c := by
   rw [leftAct_def, ← LinearMap.comp_apply (augment Y R), augment_map, augment_crossProduct]
@@ -237,8 +250,8 @@ section SemigroupAction
 variable {G Y : Type*} [Semigroup G] [TopologicalSpace G] [TopologicalSpace Y]
   [SemigroupAction G Y] [ContinuousSMul G Y] {R : Type*} [CommRing R]
 
-/-- **Strict associativity of the left action**, after the reindexing
-`(p + q) + r = p + (q + r)`: `(a b) · c = a · (b · c)`. -/
+/-- *Strict associativity of the left action*, after the reindexing
+$`(p + q) + r = p + (q + r)`: $`(a b) \cdot c = a \cdot (b \cdot c)`. -/
 theorem leftAct_assoc [ContinuousMul G] {p q r : ℕ} (a : NormalizedCubicalChain G R p)
     (b : NormalizedCubicalChain G R q) (c : NormalizedCubicalChain Y R r) :
     cast R (Nat.add_assoc p q r) (leftAct G Y R (p + q) r (mul G R p q a b) c) =
@@ -255,7 +268,7 @@ section MulAction
 variable {G Y : Type*} [Monoid G] [TopologicalSpace G] [TopologicalSpace Y] [MulAction G Y]
   [ContinuousSMul G Y] {R : Type*} [CommRing R]
 
-/-- **The unit acts trivially from the left**, after the reindexing `0 + q = q`. -/
+/-- *The unit acts trivially from the left*, after the reindexing $`0 + q = q`. -/
 @[simp]
 theorem one_leftAct {q : ℕ} (c : NormalizedCubicalChain Y R q) :
     cast R (Nat.zero_add q) (leftAct G Y R 0 q (one G R) c) = c := by
@@ -278,14 +291,14 @@ section LeftAction
 variable (G Y H : Type*) [Monoid G] [TopologicalSpace G] [ContinuousMul G] [TopologicalSpace Y]
   [MulAction G Y] [ContinuousSMul G Y] (R : Type*) [CommRing R]
 
-/-- The left action of a homogeneous chain of `G` on a homogeneous chain of `Y`, landing in the
-module. -/
+/-- The left action of a homogeneous chain of {lean}`G` on a homogeneous chain of {lean}`Y`, landing
+in the module. -/
 def cubicalChainLeftActLof (p q : ℕ) :
     NormalizedCubicalChain G R p →ₗ[R] NormalizedCubicalChain Y R q →ₗ[R]
       cubicalChainModule Y H R :=
   (leftAct G Y R p q).compr₂ (cubicalChainModuleLof Y H R (p + q))
 
-/-- The left action as a bilinear map `A × M → M`, `(a, m) ↦ a · m`. -/
+/-- The left action as a bilinear map $`A \times M \to M`, $`(a, m) \mapsto a \cdot m`. -/
 def cubicalChainLeftActBilin :
     normalizedCubicalChainAlgebra G R →ₗ[R] cubicalChainModule Y H R →ₗ[R]
       cubicalChainModule Y H R :=
@@ -316,7 +329,7 @@ theorem cubicalChainLeftActBilin_one (m : cubicalChainModule Y H R) :
       one_leftAct]
   | add m m' hm hm' => rw [map_add, hm, hm']
 
-/-- The left action is associative: `(a b) · m = a · (b · m)`. -/
+/-- The left action is associative: $`(a b) \cdot m = a \cdot (b \cdot m)`. -/
 theorem cubicalChainLeftActBilin_mul (a b : normalizedCubicalChainAlgebra G R)
     (m : cubicalChainModule Y H R) :
     cubicalChainLeftActBilin G Y H R (a * b) m =
@@ -338,7 +351,7 @@ theorem cubicalChainLeftActBilin_mul (a b : normalizedCubicalChainAlgebra G R)
 
 variable (G Y H R)
 
-/-- The left action of the chain algebra of `G` on the module, as a ring homomorphism to the
+/-- The left action of the chain algebra of {lean}`G` on the module, as a ring homomorphism to the
 endomorphisms. -/
 def cubicalChainLeftActHom :
     normalizedCubicalChainAlgebra G R →+* Module.End R (cubicalChainModule Y H R) where
@@ -348,18 +361,19 @@ def cubicalChainLeftActHom :
   map_zero' := map_zero _
   map_add' := map_add _
 
-/-- The chains of a space with a left action of `G` form a left module over the chains of `G`. -/
+/-- The chains of a space with a left action of {lean}`G` form a left module over the chains of
+{lean}`G`. -/
 instance : Module (normalizedCubicalChainAlgebra G R) (cubicalChainModule Y H R) :=
   Module.compHom _ (cubicalChainLeftActHom G Y H R)
 
 variable {G Y H R}
 
-/-- The left action of a chain of `G`. -/
+/-- The left action of a chain of {lean}`G`. -/
 theorem smul_cubicalChainModule (a : normalizedCubicalChainAlgebra G R)
     (m : cubicalChainModule Y H R) : a • m = cubicalChainLeftActBilin G Y H R a m :=
   (rfl)
 
-/-- The left action of a homogeneous chain of `G` on a homogeneous chain of `Y`. -/
+/-- The left action of a homogeneous chain of {lean}`G` on a homogeneous chain of {lean}`Y`. -/
 @[simp]
 theorem lof_smul_cubicalChainModuleLof {p q : ℕ} (a : NormalizedCubicalChain G R p)
     (c : NormalizedCubicalChain Y R q) :
@@ -367,13 +381,14 @@ theorem lof_smul_cubicalChainModuleLof {p q : ℕ} (a : NormalizedCubicalChain G
       cubicalChainModuleLof Y H R (p + q) (leftAct G Y R p q a c) :=
   cubicalChainLeftActBilin_lof_lof a c
 
-/-- The ground ring and the chains of `G` act compatibly, since the left action is bilinear. -/
+/-- The ground ring and the chains of {lean}`G` act compatibly, since the left action is bilinear.
+-/
 instance : IsScalarTower R (normalizedCubicalChainAlgebra G R) (cubicalChainModule Y H R) where
   smul_assoc r a m := by
     rw [smul_cubicalChainModule, smul_cubicalChainModule, map_smul, LinearMap.smul_apply]
 
-/-- The left action is graded: a chain of `G` of cohomological degree `i` sends the chains of `Y`
-of degree `j` to degree `i + j`, as the action adds dimensions. -/
+/-- The left action is graded: a chain of {lean}`G` of cohomological degree $`i` sends the chains of
+{lean}`Y` of degree $`j` to degree $`i + j`, as the action adds dimensions. -/
 instance : SetLike.GradedSMul (cubicalChainGrading G R) (cubicalChainModuleGrading Y H R) where
   smul_mem := by
     intro i j a m ha hm
@@ -434,9 +449,9 @@ theorem cubicalChainModuleDifferential_lof_smul {p q : ℕ} (a : NormalizedCubic
 
 variable (G Y H R)
 
-/-- **The cubical chains of a space with a left action of a topological monoid `G` form a
-differential graded left module** over the DG algebra of cubical chains of `G`.  The monoid `H` is
-the phantom parameter of `TauCeti.cubicalChainModule` and plays no role. -/
+/-- *The cubical chains of a space with a left action of a topological monoid {lean}`G` form a
+differential graded left module* over the DG algebra of cubical chains of {lean}`G`. The monoid
+{lean}`H` is the phantom parameter of {name}`TauCeti.cubicalChainModule` and plays no role. -/
 theorem cubicalChainModule_isDGLeftModule :
     IsDGLeftModule (cubicalChain_isDGAlgebra G R) (cubicalChainModuleGrading Y H R)
       (cubicalChainModuleDifferential Y H R) where
@@ -460,8 +475,9 @@ variable {G G' Y Y' H H' : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul
   [TopologicalSpace Y] [TopologicalSpace Y'] [MulAction G Y] [ContinuousSMul G Y]
   {R : Type*} [CommRing R]
 
-/-- The map of modules induced by a map `f` that intertwines the left actions through a map `g` of
-the acting monoids is semilinear for the left action, through the push-forward along `g`. -/
+/-- The map of modules induced by a map {lean}`f` that intertwines the left actions through a map
+{lean}`g` of the acting monoids is semilinear for the left action, through the push-forward along
+{lean}`g`. -/
 theorem cubicalChainModuleLinearMap_smul_map [Monoid G'] [TopologicalSpace G'] [ContinuousMul G']
     [MulAction G' Y'] [ContinuousSMul G' Y'] (f : C(Y, Y')) (g : C(G, G'))
     (hf : ∀ (x : G) (y : Y), f (x • y) = g x • f y) (a : normalizedCubicalChainAlgebra G R)
@@ -479,7 +495,7 @@ theorem cubicalChainModuleLinearMap_smul_map [Monoid G'] [TopologicalSpace G'] [
         cubicalChainModuleLinearMap_lof, cubicalChainModuleLinearMap_lof, cubicalChainSumMap_lof,
         lof_smul_cubicalChainModuleLof, map_leftAct_map f g hf]
 
-/-- The map of modules induced by a `G`-equivariant map commutes with the left action. -/
+/-- The map of modules induced by a {lean}`G`-equivariant map commutes with the left action. -/
 theorem cubicalChainModuleLinearMap_smul [MulAction G Y'] [ContinuousSMul G Y'] (f : C(Y, Y'))
     (hf : ∀ (g : G) (y : Y), f (g • y) = g • f y) (a : normalizedCubicalChainAlgebra G R)
     (x : cubicalChainModule Y H R) :
@@ -488,8 +504,8 @@ theorem cubicalChainModuleLinearMap_smul [MulAction G Y'] [ContinuousSMul G Y'] 
     LinearMap.id_apply]
 
 variable (G Y H H' R) in
-/-- The change of phantom monoid `TauCeti.cubicalChainModulePhantomEquiv`, as an equivalence of
-left modules over the chains of `G`. -/
+/-- The change of phantom monoid {name}`TauCeti.cubicalChainModulePhantomEquiv`, as an equivalence
+of left modules over the chains of {lean}`G`. -/
 def cubicalChainModuleLeftPhantomEquiv :
     cubicalChainModule Y H R ≃ₗ[normalizedCubicalChainAlgebra G R] cubicalChainModule Y H' R :=
   { cubicalChainModulePhantomEquiv Y H H' R with
@@ -498,12 +514,12 @@ def cubicalChainModuleLeftPhantomEquiv :
         cubicalChainModulePhantomEquiv_apply]
       exact cubicalChainModuleLinearMap_smul (ContinuousMap.id Y) (fun _ _ ↦ rfl) a x }
 
-/-- The change of phantom monoid over the chains of `G` is the one over `R`. -/
+/-- The change of phantom monoid over the chains of {lean}`G` is the one over {lean}`R`. -/
 theorem cubicalChainModuleLeftPhantomEquiv_apply (x : cubicalChainModule Y H R) :
     cubicalChainModuleLeftPhantomEquiv G Y H H' R x = cubicalChainModulePhantomEquiv Y H H' R x :=
   (rfl)
 
-/-- The inverse of the change of phantom monoid over the chains of `G` is the change back. -/
+/-- The inverse of the change of phantom monoid over the chains of {lean}`G` is the change back. -/
 @[simp]
 theorem cubicalChainModuleLeftPhantomEquiv_symm :
     (cubicalChainModuleLeftPhantomEquiv G Y H H' R).symm =
@@ -513,14 +529,14 @@ theorem cubicalChainModuleLeftPhantomEquiv_symm :
       cubicalChainModuleLeftPhantomEquiv_apply,
       ← cubicalChainModulePhantomEquiv_symm (G := H) (G' := H'), LinearEquiv.apply_symm_apply]
 
-/-- The change of phantom monoid over the chains of `G` commutes with the differentials. -/
+/-- The change of phantom monoid over the chains of {lean}`G` commutes with the differentials. -/
 theorem cubicalChainModuleDifferential_leftPhantomEquiv (x : cubicalChainModule Y H R) :
     cubicalChainModuleDifferential Y H' R (cubicalChainModuleLeftPhantomEquiv G Y H H' R x) =
       cubicalChainModuleLeftPhantomEquiv G Y H H' R (cubicalChainModuleDifferential Y H R x) := by
   rw [cubicalChainModuleLeftPhantomEquiv_apply, cubicalChainModuleLeftPhantomEquiv_apply,
     cubicalChainModuleDifferential_phantomEquiv]
 
-/-- The change of phantom monoid over the chains of `G` preserves the grading. -/
+/-- The change of phantom monoid over the chains of {lean}`G` preserves the grading. -/
 theorem cubicalChainModuleLeftPhantomEquiv_mem {i : ℤ} {x : cubicalChainModule Y H R}
     (hx : x ∈ cubicalChainModuleGrading Y H R i) :
     cubicalChainModuleLeftPhantomEquiv G Y H H' R x ∈ cubicalChainModuleGrading Y H' R i := by
@@ -548,20 +564,21 @@ section ToAlgebra
 variable {G Y H : Type*} [TopologicalSpace G] [TopologicalSpace Y] {R : Type*} [CommRing R]
 
 variable (R) in
-/-- The push-forward `φ_* : C^□_*(Y; R) → C^□_*(G; R)` of the chains of a space `Y` along a map
-`φ : Y → G`, landing in the chain algebra of `G`. When `G` is a monoid acting on `Y` and `φ`
-commutes with the left actions, it is linear for the chains of `G` acting in front
-(`TauCeti.cubicalChainModuleToAlgebra_smul`). -/
+/-- The push-forward $`\varphi_* : C^\square_*(Y; R) \to C^\square_*(G; R)` of the chains of a space
+{lean}`Y` along a map $`\varphi : Y \to G`, landing in the chain algebra of {lean}`G`. When
+{lean}`G` is a monoid acting on {lean}`Y` and {lean}`φ` commutes with the left actions, it is linear
+for the chains of {lean}`G` acting in front ({forward}`TauCeti.cubicalChainModuleToAlgebra_smul`).
+-/
 def cubicalChainModuleToAlgebra (φ : C(Y, G)) :
     cubicalChainModule Y H R →ₗ[R] normalizedCubicalChainAlgebra G R :=
   cubicalChainSumMap R φ ∘ₗ (cubicalChainModuleEquiv Y H R).toLinearMap
 
-/-- `cubicalChainModuleToAlgebra` is the push-forward of the underlying sum of chains. -/
+/-- {name}`cubicalChainModuleToAlgebra` is the push-forward of the underlying sum of chains. -/
 theorem cubicalChainModuleToAlgebra_apply (φ : C(Y, G)) (x : cubicalChainModule Y H R) :
     cubicalChainModuleToAlgebra R φ x = cubicalChainSumMap R φ (cubicalChainModuleEquiv Y H R x) :=
   (rfl)
 
-/-- On a homogeneous chain, `cubicalChainModuleToAlgebra` is the push-forward of the chain. -/
+/-- On a homogeneous chain, {name}`cubicalChainModuleToAlgebra` is the push-forward of the chain. -/
 @[simp]
 theorem cubicalChainModuleToAlgebra_lof (φ : C(Y, G)) {n : ℕ}
     (c : NormalizedCubicalChain Y R n) :
@@ -569,7 +586,7 @@ theorem cubicalChainModuleToAlgebra_lof (φ : C(Y, G)) {n : ℕ}
       cubicalChainLof G R n (NormalizedCubicalChain.map R φ n c) := by
   simp [cubicalChainModuleToAlgebra, cubicalChainSumMap_lof]
 
-/-- `cubicalChainModuleToAlgebra` preserves cohomological degree. -/
+/-- {name}`cubicalChainModuleToAlgebra` preserves cohomological degree. -/
 theorem cubicalChainModuleToAlgebra_mem (φ : C(Y, G)) {i : ℤ} {x : cubicalChainModule Y H R}
     (hx : x ∈ cubicalChainModuleGrading Y H R i) :
     cubicalChainModuleToAlgebra R φ x ∈ cubicalChainGrading G R i := by
@@ -578,15 +595,16 @@ theorem cubicalChainModuleToAlgebra_mem (φ : C(Y, G)) {i : ℤ} {x : cubicalCha
   · rw [cubicalChainModuleToAlgebra_lof]
     exact (mem_cubicalChainGrading_iff _ _).2 (Or.inr ⟨n, _, hn, rfl⟩)
 
-/-- `cubicalChainModuleToAlgebra` commutes with the differentials. -/
+/-- {name}`cubicalChainModuleToAlgebra` commutes with the differentials. -/
 theorem cubicalChainModuleToAlgebra_differential (φ : C(Y, G)) (x : cubicalChainModule Y H R) :
     cubicalChainModuleToAlgebra R φ (cubicalChainModuleDifferential Y H R x) =
       cubicalChainDifferential G R (cubicalChainModuleToAlgebra R φ x) := by
   simp only [cubicalChainModuleToAlgebra, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     cubicalChainModuleEquiv_differential, cubicalChainDifferential_cubicalChainSumMap]
 
-/-- **A map commuting with the left actions pushes chains forward linearly for the chains of `G`
-acting in front**: if `φ (g • y) = g * φ y`, then `φ_* (α • x) = α * φ_* x`. -/
+/-- *A map commuting with the left actions pushes chains forward linearly for the chains of
+{lean}`G` acting in front*: if $`\varphi(g \cdot y) = g \cdot \varphi(y)`, then
+$`\varphi_*(\alpha \cdot x) = \alpha * \varphi_*(x)`. -/
 theorem cubicalChainModuleToAlgebra_smul [Monoid G] [ContinuousMul G] [MulAction G Y]
     [ContinuousSMul G Y] (φ : C(Y, G)) (hφ : ∀ (g : G) (y : Y), φ (g • y) = g * φ y)
     (α : normalizedCubicalChainAlgebra G R) (x : cubicalChainModule Y H R) :
@@ -610,7 +628,8 @@ variable (G Y H : Type*) [Monoid G] [TopologicalSpace G] [ContinuousMul G] [Topo
   [MulAction G Y] [ContinuousSMul G Y] [Monoid H] [TopologicalSpace H] [ContinuousMul H]
   [MulAction Hᵐᵒᵖ Y] [ContinuousSMul Hᵐᵒᵖ Y] [SMulCommClass G Hᵐᵒᵖ Y] (R : Type*) [CommRing R]
 
-/-- When the actions of `G` and `H` on `Y` commute, so do the actions of their chains. -/
+/-- When the actions of {lean}`G` and {lean}`H` on {lean}`Y` commute, so do the actions of their
+chains. -/
 instance : SMulCommClass (normalizedCubicalChainAlgebra G R) (normalizedCubicalChainAlgebra H R)ᵐᵒᵖ
     (cubicalChainModule Y H R) where
   smul_comm a b m := by
@@ -630,16 +649,16 @@ instance : SMulCommClass (normalizedCubicalChainAlgebra G R) (normalizedCubicalC
             op_lof_smul_cubicalChainModuleLof, op_lof_smul_cubicalChainModuleLof,
             lof_smul_cubicalChainModuleLof, ← leftAct_act, cubicalChainModuleLof_cast]
 
-/-- **The cubical chains of a space with commuting left and right actions of topological monoids
-`G` and `H` form a differential graded `(C_*(G), C_*(H))`-bimodule.** -/
+/-- *The cubical chains of a space with commuting left and right actions of topological monoids
+{lean}`G` and {lean}`H` form a differential graded $`(C_*(G), C_*(H))`-bimodule.* -/
 theorem cubicalChainModule_isDGBimodule :
     IsDGBimodule (cubicalChain_isDGAlgebra G R) (cubicalChain_isDGAlgebra H R)
       (cubicalChainModuleGrading Y H R) (cubicalChainModuleDifferential Y H R) where
   toIsDGLeftModule := cubicalChainModule_isDGLeftModule G Y H R
   leibniz_right := (cubicalChainModule_isDGRightModule Y H R).leibniz
 
-/-- The cubical chains of a space with commuting left and right actions of `G` and `H`, as an
-object of the category of DG `(C_*(G), C_*(H))`-bimodules. -/
+/-- The cubical chains of a space with commuting left and right actions of {lean}`G` and {lean}`H`,
+as an object of the category of DG $`(C_*(G), C_*(H))`-bimodules. -/
 abbrev cubicalChainBimoduleDG :
     DGBimoduleCat (cubicalChain_isDGAlgebra G R) (cubicalChain_isDGAlgebra H R) :=
   DGBimoduleCat.of (cubicalChainModule_isDGBimodule G Y H R)

@@ -7,49 +7,55 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalized
 import TauCeti.Topology.ContinuousMap.CodRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cubical chains
 
-For a subspace `A ⊆ X`, the normalized cubical chains of `A` push forward to those of `X` along
-the inclusion, and the **relative cubical chains** `C^□_n(X, A; R)` are the quotient of the chains
-of `X` by this image.  The boundary descends, since it is natural, and the three complexes fit
-into the short exact sequence `C^□_*(A) → C^□_*(X) → C^□_*(X, A)`: the projection kills exactly
-the chains supported in `A` (`Submodule.ker_mkQ`), and the connecting map gives the long exact
-sequence of the pair once the complexes are packaged as chain complexes.
+For a subspace $`A \subseteq X`, the normalized cubical chains of $`A` push forward to those of $`X`
+along the inclusion, and the *relative cubical chains* $`C^\square_n(X, A; R)` are the quotient of
+the chains of $`X` by this image. The boundary descends, since it is natural, and the three
+complexes fit into the short exact sequence
+$`C^\square_*(A) \to C^\square_*(X) \to C^\square_*(X, A)`: the projection kills exactly the chains
+supported in $`A` ({name}`Submodule.ker_mkQ`), and the connecting map gives the long exact sequence
+of the pair once the complexes are packaged as chain complexes.
 
-A cube contributes to a chain supported in `A` only if its image lies in `A`, so a chain supported
-in `A` and in `B` is supported in `A ∩ B`. This is what makes the relative chains of a product of
-pairs fit into a short exact sequence.
+A cube contributes to a chain supported in $`A` only if its image lies in $`A`, so a chain supported
+in $`A` and in $`B` is supported in $`A \cap B`. This is what makes the relative chains of a product
+of pairs fit into a short exact sequence.
 
 ## Main definitions
 
-* `TauCeti.NormalizedCubicalChain.supportedIn R A n`: the chains of `X` supported in `A`, the image
-  of the chains of `A`.
-* `TauCeti.RelativeCubicalChain X A R n`: the relative chains, their boundary
-  `TauCeti.RelativeCubicalChain.boundary` and their push-forward `TauCeti.RelativeCubicalChain.map`
-  along a map of pairs.
+* {forward}`TauCeti.NormalizedCubicalChain.supportedIn` applied to $`R`, $`A` and $`n`: the chains
+  of $`X` supported in $`A`, the image of the chains of $`A`.
+* {forward}`TauCeti.RelativeCubicalChain` applied to $`X`, $`A`, $`R` and $`n`: the relative chains,
+  their boundary {forward}`TauCeti.RelativeCubicalChain.boundary` and their push-forward
+  {forward}`TauCeti.RelativeCubicalChain.map` along a map of pairs.
 
 ## Main results
 
-* `TauCeti.NormalizedCubicalChain.boundary_mem_supportedIn`: the chains supported in `A` form a
-  subcomplex.
-* `TauCeti.NormalizedCubicalChain.map_mem_supportedIn_range`: the push-forward along any map is
-  supported in its range.
-* `TauCeti.NormalizedCubicalChain.range_map_eq_supportedIn_range`: the push-forward along an
-  inducing map has image the chains supported in its range.
-* `TauCeti.NormalizedCubicalChain.map_mem_supportedIn_image_iff`: along an embedding `ι`, a chain is
-  supported in `A` exactly when its push-forward is supported in `ι '' A`.
-* `TauCeti.NormalizedCubicalChain.supportedIn_inter`: chains supported in `A` and in `B` are
-  supported in `A ∩ B`.
-* `TauCeti.NormalizedCubicalChain.mem_supportedIn_zero_iff`: a `0`-chain is supported in `A`
-  exactly when it vanishes off `A`.
-* `TauCeti.RelativeCubicalChain.boundary_boundary`: `∂ ∘ ∂ = 0` on relative chains.
-* `TauCeti.RelativeCubicalChain.map_boundary`: the relative boundary is natural.
+* {forward}`TauCeti.NormalizedCubicalChain.boundary_mem_supportedIn`: the chains supported in $`A`
+  form a subcomplex.
+* {forward}`TauCeti.NormalizedCubicalChain.map_mem_supportedIn_range`: the push-forward along any
+  map is supported in its range.
+* {forward}`TauCeti.NormalizedCubicalChain.range_map_eq_supportedIn_range`: the push-forward along
+  an inducing map has image the chains supported in its range.
+* {forward}`TauCeti.NormalizedCubicalChain.map_mem_supportedIn_image_iff`: along an embedding
+  $`\iota`, a chain is supported in $`A` exactly when its push-forward is supported in
+  $`\iota '' A`.
+* {forward}`TauCeti.NormalizedCubicalChain.supportedIn_inter`: chains supported in $`A` and in $`B`
+  are supported in $`A \cap B`.
+* {forward}`TauCeti.NormalizedCubicalChain.mem_supportedIn_zero_iff`: a $`0`-chain is supported in
+  $`A` exactly when it vanishes off $`A`.
+* {forward}`TauCeti.RelativeCubicalChain.boundary_boundary`: $`\partial \circ \partial = 0` on
+  relative chains.
+* {forward}`TauCeti.RelativeCubicalChain.map_boundary`: the relative boundary is natural.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -64,8 +70,8 @@ variable {X : Type*} [TopologicalSpace X] (R : Type*) [Ring R]
 
 namespace NormalizedCubicalChain
 
-/-- The normalized chains of `X` **supported in** the subspace `A`: the image of the chains of
-`A` along the inclusion. -/
+/-- The normalized chains of {lean}`X` *supported in* the subspace {lean}`A`: the image of the
+chains of {lean}`A` along the inclusion. -/
 def supportedIn (A : Set X) (n : ℕ) : Submodule R (NormalizedCubicalChain X R n) :=
   LinearMap.range (map R (ContinuousMap.subtypeVal A) n)
 
@@ -73,13 +79,13 @@ theorem supportedIn_def (A : Set X) (n : ℕ) :
     supportedIn R A n = LinearMap.range (map R (ContinuousMap.subtypeVal A) n) := by
   rw [supportedIn]
 
-/-- The push-forward of a chain of `A` is supported in `A`. -/
+/-- The push-forward of a chain of {lean}`A` is supported in {lean}`A`. -/
 theorem map_subtypeVal_mem_supportedIn {A : Set X} {n : ℕ} (c : NormalizedCubicalChain A R n) :
     map R (ContinuousMap.subtypeVal A) n c ∈ supportedIn R A n := by
   rw [supportedIn_def]
   exact LinearMap.mem_range_self _ c
 
-/-- The chain of a cube with image in `A` is supported in `A`. -/
+/-- The chain of a cube with image in {lean}`A` is supported in {lean}`A`. -/
 theorem ofCube_mem_supportedIn {A : Set X} {n : ℕ} {c : SingularCube X n}
     (hc : Set.range c ⊆ A) : ofCube X R c ∈ supportedIn R A n := by
   rw [supportedIn_def]
@@ -96,8 +102,8 @@ private theorem supportedIn_le_comap_boundary (A : Set X) (n : ℕ) :
     supportedIn R A (n + 1) ≤ (supportedIn R A n).comap (boundary X R n) :=
   fun _ hg ↦ boundary_mem_supportedIn R hg
 
-/-- A map of pairs `f : (X, A) → (Y, B)` carries the chains supported in `A` to chains supported
-in `B`. -/
+/-- A map of pairs $`f : (X, A) \to (Y, B)` carries the chains supported in {lean}`A` to chains
+supported in {lean}`B`. -/
 theorem map_mem_supportedIn {Y : Type*} [TopologicalSpace Y] {A : Set X} {B : Set Y} {f : C(X, Y)}
     (hf : Set.MapsTo f A B) {n : ℕ} {g : NormalizedCubicalChain X R n}
     (hg : g ∈ supportedIn R A n) : map R f n g ∈ supportedIn R B n := by
@@ -110,7 +116,7 @@ theorem map_mem_supportedIn {Y : Type*} [TopologicalSpace Y] {A : Set X} {B : Se
   refine ⟨map R f' n h, ?_⟩
   rw [← LinearMap.comp_apply, ← map_comp, hres, map_comp, LinearMap.comp_apply]
 
-/-- The push-forward of a chain along a map `f` is supported in the range of `f`. -/
+/-- The push-forward of a chain along a map {lean}`f` is supported in the range of {lean}`f`. -/
 theorem map_mem_supportedIn_range {Y : Type*} [TopologicalSpace Y] (f : C(X, Y)) {n : ℕ}
     (g : NormalizedCubicalChain X R n) : map R f n g ∈ supportedIn R (Set.range f) n := by
   -- `f` factors through its range.
@@ -127,8 +133,8 @@ theorem supportedIn_mono {A B : Set X} (h : A ⊆ B) (n : ℕ) :
     supportedIn R A n ≤ supportedIn R B n := fun g hg ↦ by
   simpa using map_mem_supportedIn R (f := ContinuousMap.id X) (Set.mapsTo_id _ |>.mono_right h) hg
 
-/-- The image of the push-forward along an inducing map `f` consists of the chains supported in
-the range of `f`. -/
+/-- The image of the push-forward along an inducing map {lean}`f` consists of the chains supported
+in the range of {lean}`f`. -/
 theorem range_map_eq_supportedIn_range {Y : Type*} [TopologicalSpace Y] {f : C(X, Y)}
     (hf : Topology.IsInducing f) (n : ℕ) :
     LinearMap.range (map R f n) = supportedIn R (Set.range f) n := by
@@ -150,8 +156,8 @@ theorem range_map_eq_supportedIn_range {Y : Type*} [TopologicalSpace Y] {f : C(X
       rw [map_ofCube]
       exact ofCube_mem_range_map R hf fun _ ⟨t, ht⟩ ↦ ht ▸ (c t).property
 
-/-- **Supports along an embedding**: a chain is supported in `A` exactly when its push-forward
-along an embedding `ι` is supported in `ι '' A`. -/
+/-- *Supports along an embedding*: a chain is supported in {lean}`A` exactly when its push-forward
+along an embedding {lean}`ι` is supported in $`\iota '' A`. -/
 theorem map_mem_supportedIn_image_iff {Y : Type*} [TopologicalSpace Y] {ι : C(X, Y)}
     (hι : Topology.IsEmbedding ι) (A : Set X) {n : ℕ} (c : NormalizedCubicalChain X R n) :
     map R ι n c ∈ supportedIn R (ι '' A) n ↔ c ∈ supportedIn R A n := by
@@ -168,8 +174,8 @@ theorem map_mem_supportedIn_image_iff {Y : Type*} [TopologicalSpace Y] {ι : C(X
   exact map_subtypeVal_mem_supportedIn R c₀
 
 open Classical in
-/-- The projection of normalized chains onto the chains supported in `A`, keeping the cubes with
-image in `A` and killing the others. -/
+/-- The projection of normalized chains onto the chains supported in {lean}`A`, keeping the cubes
+with image in {lean}`A` and killing the others. -/
 private def restrictTo (A : Set X) (n : ℕ) :
     NormalizedCubicalChain X R n →ₗ[R] NormalizedCubicalChain X R n :=
   desc (fun c ↦ if Set.range c ⊆ A then ofCube X R c else 0) fun c hc ↦ by
@@ -206,9 +212,9 @@ private theorem restrictTo_restrictTo_mem (A B : Set X) {n : ℕ} (g : Normalize
       · exact zero_mem _
     · simp
 
-/-- **Chains supported in two subspaces are supported in their intersection.** A cube contributes
-to a normalized chain supported in `A` only if its image lies in `A`, so a chain supported both in
-`A` and in `B` is a combination of cubes with image in `A ∩ B`. -/
+/-- *Chains supported in two subspaces are supported in their intersection.* A cube contributes to a
+normalized chain supported in {lean}`A` only if its image lies in {lean}`A`, so a chain supported
+both in {lean}`A` and in {lean}`B` is a combination of cubes with image in $`A \cap B`. -/
 theorem supportedIn_inter (A B : Set X) (n : ℕ) :
     supportedIn R (A ∩ B) n = supportedIn R A n ⊓ supportedIn R B n := by
   refine le_antisymm (le_inf (supportedIn_mono R Set.inter_subset_left n)
@@ -216,8 +222,8 @@ theorem supportedIn_inter (A B : Set X) (n : ℕ) :
   rw [← restrictTo_eq_self R hA, ← restrictTo_eq_self R hB]
   exact restrictTo_restrictTo_mem R A B g
 
-/-- **A `0`-chain is supported in `A` exactly when it vanishes off `A`**, read as a formal
-combination of points (`TauCeti.NormalizedCubicalChain.zeroEquiv`). -/
+/-- *A $`0`-chain is supported in {lean}`A` exactly when it vanishes off {lean}`A`*, read as a
+formal combination of points ({name}`TauCeti.NormalizedCubicalChain.zeroEquiv`). -/
 theorem mem_supportedIn_zero_iff {A : Set X} {g : NormalizedCubicalChain X R 0} :
     g ∈ supportedIn R A 0 ↔ ∀ x ∉ A, zeroEquiv X R g x = 0 := by
   have hrange : g ∈ supportedIn R A 0 ↔
@@ -231,8 +237,8 @@ theorem mem_supportedIn_zero_iff {A : Set X} {g : NormalizedCubicalChain X R 0} 
 
 end NormalizedCubicalChain
 
-/-- The **relative normalized cubical chains** of the pair `(X, A)`: the chains of `X` modulo
-those supported in `A`. -/
+/-- The *relative normalized cubical chains* of the pair $`(X, A)`: the chains of {lean}`X` modulo
+those supported in {lean}`A`. -/
 abbrev RelativeCubicalChain (X : Type*) [TopologicalSpace X] (A : Set X) (R : Type*) [Ring R]
     (n : ℕ) : Type _ :=
   NormalizedCubicalChain X R n ⧸ NormalizedCubicalChain.supportedIn R A n
@@ -280,7 +286,7 @@ theorem heq_of_cast_eq {n m : ℕ} (h : n = m) {x : RelativeCubicalChain X A R n
   rw [cast_rfl] at hxy
   exact heq_of_eq hxy
 
-/-- The boundary of relative chains, induced by the boundary of the chains of `X`. -/
+/-- The boundary of relative chains, induced by the boundary of the chains of {lean}`X`. -/
 def boundary (n : ℕ) : RelativeCubicalChain X A R (n + 1) →ₗ[R] RelativeCubicalChain X A R n :=
   Submodule.mapQ _ _ (NormalizedCubicalChain.boundary X R n)
     (NormalizedCubicalChain.supportedIn_le_comap_boundary R A n)
@@ -309,7 +315,7 @@ section Map
 
 variable {X A} {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] {B : Set Y} {C : Set Z}
 
-/-- The relative chains pushed forward along a map of pairs `f : (X, A) → (Y, B)`. -/
+/-- The relative chains pushed forward along a map of pairs $`f : (X, A) \to (Y, B)`. -/
 def map (f : C(X, Y)) (hf : Set.MapsTo f A B) (n : ℕ) :
     RelativeCubicalChain X A R n →ₗ[R] RelativeCubicalChain Y B R n :=
   Submodule.mapQ _ _ (NormalizedCubicalChain.map R f n)

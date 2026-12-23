@@ -14,45 +14,59 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Basic
 import all TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Basic
 import all TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Basic
 import all TauCeti.CategoryTheory.Category.Pointed.Smash.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointed mapping simplicial set
 
-For pointed simplicial sets `X` and `Y`, the pointed mapping simplicial set `Map_*(X, Y)` is the
-subcomplex of the internal hom `[X, Y]` of the underlying simplicial sets consisting of the based
-maps. An `n`-simplex of `[X, Y]` is a family of maps `X_m ⟶ Y_m` indexed by the `m`-simplices of
-`Δ[n]` and natural in `m` (Mathlib's `Functor.HomObj`); it is based when every map of the family
-sends the basepoint of `X` to the basepoint of `Y`. The basepoint of `Map_*(X, Y)` is the
-constant map to the basepoint of `Y`.
+For pointed simplicial sets $`X` and $`Y`, the pointed mapping simplicial set
+$`\operatorname{Map}_*(X, Y)` is the subcomplex of the internal hom $`[X, Y]` of the underlying
+simplicial sets consisting of the based maps. An $`n`-simplex of $`[X, Y]` is a family of maps
+$`X_m \longrightarrow Y_m` indexed by the $`m`-simplices of $`\Delta[n]` and natural in $`m`
+(Mathlib's {name (full := CategoryTheory.Functor.HomObj)}`Functor.HomObj`); it is based when every
+map of the family sends the basepoint of $`X` to the basepoint of $`Y`. The basepoint of
+$`\operatorname{Map}_*(X, Y)` is the constant map to the basepoint of $`Y`.
 
-Currying identifies based maps `X ∧ Y ⟶ Z` out of the smash product with based maps
-`Y ⟶ Map_*(X, Z)`, naturally in `Y` and `Z`, so the smash product of pointed simplicial sets is a
-closed monoidal structure. Consequently `X ∧ -` is a left adjoint and preserves all colimits; as
-the smash product is symmetric, so is `- ∧ X`, by `Mathlib.CategoryTheory.Monoidal.Closed.Braided`.
-Applied to the simplicial circle `S¹`, this gives the adjunction `S¹ ∧ - ⊣ Map_*(S¹, -)` between
+Currying identifies based maps $`X \land Y \longrightarrow Z` out of the smash product with based
+maps $`Y \longrightarrow \operatorname{Map}_*(X, Z)`, naturally in $`Y` and $`Z`, so the smash
+product of pointed simplicial sets is a closed monoidal structure. Consequently $`X \land -` is a
+left adjoint and preserves all colimits; as the smash product is symmetric, so is $`- \land X`, by
+{module -checked}`Mathlib.CategoryTheory.Monoidal.Closed.Braided`. Applied to the simplicial circle
+$`S^1`, this gives the adjunction $`S^1 \land - \dashv \operatorname{Map}_*(S^1, -)` between
 simplicial suspension and loops.
 
 ## Main definitions
 
-* `PointedSSet.basedMaps X Y`: the subcomplex of based maps in the internal hom
-  `[X.right, Y.right]` of simplicial sets.
-* `PointedSSet.ihom X`: the functor `Y ↦ Map_*(X, Y)`, acting by postcomposition.
-* `PointedSSet.tensorHomEquiv X Y Z`: the currying bijection `(X ⊗ Y ⟶ Z) ≃ (Y ⟶ Map_*(X, Z))`.
-* `PointedSSet.pointRestriction E K`: the constant family of maps to the basepoint of `E`.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.basedMaps X Y`: the subcomplex of based
+  maps in the internal hom
+  {forward_lean (ns := TauCeti.PointedSSet)}`(CategoryTheory.ihom (X : TauCeti.PointedSSet).right).obj (Y : TauCeti.PointedSSet).right`
+  of simplicial sets.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.ihom X`: the functor
+  $`Y \mapsto \operatorname{Map}_*(X, Y)`, acting by postcomposition.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.tensorHomEquiv X Y Z`: the currying
+  bijection
+  $`(X \otimes Y \longrightarrow Z) \simeq (Y \longrightarrow \operatorname{Map}_*(X, Z))`.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.pointRestriction E K`: the constant family
+  of maps to the basepoint of $`E`.
 
 ## Main statements
 
-* The instance `MonoidalClosed PointedSSet`, with right adjoint `PointedSSet.ihom X` to
-  `tensorLeft X`.
-* `PointedSSet.homEquiv_def`: its hom-set bijection is `PointedSSet.tensorHomEquiv`.
+* The instance {lean}`CategoryTheory.MonoidalClosed TauCeti.PointedSSet`, with right adjoint
+  {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.ihom X` to $`\operatorname{tensorLeft}(X)`.
+* {forward (full := TauCeti.PointedSSet.homEquiv_def)}`PointedSSet.homEquiv_def`: its hom-set
+  bijection is {forward (full := TauCeti.PointedSSet.tensorHomEquiv)}`PointedSSet.tensorHomEquiv`.
 * Simplex-level descriptions of currying, uncurrying, evaluation and coevaluation.
-* `PointedSSet.range_le_basedMaps_iff`: a family is based exactly when its restriction to the
-  source basepoint is constant at the target basepoint.
-* `PointedSSet.basedMaps_isPullback`: based maps are the fibre of restriction to the basepoint.
+* {forward (full := TauCeti.PointedSSet.range_le_basedMaps_iff)}`PointedSSet.range_le_basedMaps_iff`:
+  a family is based exactly when its restriction to the source basepoint is constant at the target
+  basepoint.
+* {forward (full := TauCeti.PointedSSet.basedMaps_isPullback)}`PointedSSet.basedMaps_isPullback`:
+  based maps are the fibre of restriction to the basepoint.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 1.
 -/
 
@@ -68,9 +82,9 @@ namespace PointedSSet
 
 variable (X Y Z : PointedSSet.{u})
 
-/-- The based maps among the simplices of the internal hom `[X, Y]` of the underlying simplicial
-sets: the `n`-simplices whose every component sends the basepoint of `X` to the basepoint
-of `Y`. -/
+/-- The based maps among the simplices of the internal hom $`[X, Y]` of the underlying simplicial
+sets: the $`n`-simplices whose every component sends the basepoint of {lean}`X` to the basepoint
+of {lean}`Y`. -/
 def basedMaps : SSet.Subcomplex ((ihom X.right).obj Y.right) where
   obj n := {φ | ∀ m (f : n ⟶ m), φ.app m f (X.point m) = Y.point m}
   map g _ hφ m f := hφ m (g ≫ f)
@@ -94,8 +108,8 @@ variable (X Y)
 def basedMapsPoint : Δ[0] ⟶ (basedMaps X Y).toSSet where
   app _ := ↾fun _ ↦ ⟨Functor.HomObj.ofNatTrans (SSet.const (Y.point _)), fun _ _ ↦ by simp⟩
 
-/-- The pointed mapping simplicial set `Map_*(X, Y)` of based maps, as a functor of `Y`; it
-acts on based maps by postcomposition. -/
+/-- The pointed mapping simplicial set $`\operatorname{Map}_*(X, Y)` of based maps, as a functor of
+$`Y`; it acts on based maps by postcomposition. -/
 @[expose]
 protected def ihom : PointedSSet.{u} ⥤ PointedSSet.{u} where
   obj Y := Under.mk (basedMapsPoint X Y)
@@ -114,7 +128,8 @@ protected def ihom : PointedSSet.{u} ⥤ PointedSSet.{u} where
       simp [basedMapsPoint])
 
 variable {X Y} in
-/-- Two simplices of `Map_*(X, Y)` are equal when their components agree on every simplex. -/
+/-- Two simplices of $`\operatorname{Map}_*(X, Y)` are equal when their components agree on every
+simplex. -/
 @[ext]
 lemma ihom_obj_right_ext {n : SimplexCategoryᵒᵖ} {φ ψ : ((PointedSSet.ihom X).obj Y).right.obj n}
     (h : ∀ m (f : n ⟶ m) x, (φ : (basedMaps X Y).obj n).val.app m f x =
@@ -123,8 +138,8 @@ lemma ihom_obj_right_ext {n : SimplexCategoryᵒᵖ} {φ ψ : ((PointedSSet.ihom
   Subtype.ext (Functor.functorHom_ext fun m f ↦ by ext x; exact h m f x)
 
 variable {X Y} in
-/-- The curried map `Y ⟶ [X, Z]` of `f : X ⊗ Y ⟶ Z` sends a simplex `y` to the map
-`x ↦ f (x ∧ y)`. -/
+/-- The curried map $`Y \longrightarrow [X, Z]` of $`f : X \otimes Y \longrightarrow Z` sends a
+simplex {lean}`y` to the map $`x \mapsto f (x \land y)`. -/
 private lemma functorHomEquiv_symm_smashProj_comp_app_app_apply (f : X ⊗ Y ⟶ Z)
     {n m : SimplexCategoryᵒᵖ} (y : Y.right.obj n) (g : n ⟶ m) (x : X.right.obj m) :
     dsimp% (((FunctorToTypes.functorHomEquiv X.right Y.right Z.right).symm
@@ -132,8 +147,9 @@ private lemma functorHomEquiv_symm_smashProj_comp_app_app_apply (f : X ⊗ Y ⟶
   (rfl)
 
 variable {X Y} in
-/-- The uncurried map `X ⊗ Y ⟶ Z` of a based map `g : Y ⟶ Map_*(X, Z)` sends `(x, y)` to
-`g y` evaluated at `x`. -/
+/-- The uncurried map $`X \otimes Y \longrightarrow Z` of a based map
+$`g \colon Y \longrightarrow \operatorname{Map}_*(X, Z)` sends $`(x, y)` to $`g(y)` evaluated at
+{lean}`x`. -/
 private lemma functorHomEquiv_comp_ι_app_apply (g : Y ⟶ (PointedSSet.ihom X).obj Z)
     {n : SimplexCategoryᵒᵖ} (x : X.right.obj n) (y : Y.right.obj n) :
     dsimp% (FunctorToTypes.functorHomEquiv X.right Y.right Z.right
@@ -142,8 +158,9 @@ private lemma functorHomEquiv_comp_ι_app_apply (g : Y ⟶ (PointedSSet.ihom X).
 
 variable (Z)
 
-/-- Currying identifies based maps `X ⊗ Y ⟶ Z` out of the smash product with based maps
-`Y ⟶ Map_*(X, Z)`: a simplex `y` goes to the based map `x ↦ f (x ∧ y)`. -/
+/-- Currying identifies based maps $`X \otimes Y \longrightarrow Z` out of the smash product with
+based maps $`Y \longrightarrow \operatorname{Map}_*(X, Z)`: a simplex $`y` goes to the based map
+$`x \mapsto f (x \land y)`. -/
 def tensorHomEquiv : (X ⊗ Y ⟶ Z) ≃ (Y ⟶ (PointedSSet.ihom X).obj Z) where
   -- The goals below are about simplices of `[X, Z]`, which are `Functor.HomObj`s only after
   -- unfolding Mathlib's internal hom. Where they are not type-correct at the transparency `rw`
@@ -197,21 +214,21 @@ lemma tensorHomEquiv_symm_apply_right_app_smashMk (g : Y ⟶ (PointedSSet.ihom X
     dsimp% ((tensorHomEquiv X Y Z).symm g).right.app n (smashMk x y) =
       (g.right.app n y : (basedMaps X Z).obj n).val.app n (𝟙 n) x := (rfl)
 
-/-- Currying is natural in the source: precomposition with `f` corresponds to precomposition
-with `X ◁ f`. -/
+/-- Currying is natural in the source: precomposition with {lean}`f` corresponds to precomposition
+with {lean}`X ◁ f`. -/
 lemma tensorHomEquiv_symm_comp {Y' : PointedSSet.{u}} (f : Y' ⟶ Y)
     (g : Y ⟶ (PointedSSet.ihom X).obj Z) :
     (tensorHomEquiv X Y' Z).symm (f ≫ g) = X ◁ f ≫ (tensorHomEquiv X Y Z).symm g :=
   tensor_ext fun _ _ _ ↦ by simp
 
-/-- Currying is natural in the target: postcomposition with `g` corresponds to postcomposition
-with `Map_*(X, g)`. -/
+/-- Currying is natural in the target: postcomposition with {lean}`g` corresponds to postcomposition
+with $`\operatorname{Map}_*(X, g)`. -/
 lemma tensorHomEquiv_comp {Z' : PointedSSet.{u}} (f : X ⊗ Y ⟶ Z) (g : Z ⟶ Z') :
     tensorHomEquiv X Y Z' (f ≫ g) = tensorHomEquiv X Y Z f ≫ (PointedSSet.ihom X).map g :=
   (rfl)
 
-/-- The smash product of pointed simplicial sets is closed: `X ⊗ -` is left adjoint to the
-pointed mapping simplicial set functor `Map_*(X, -)`. -/
+/-- The smash product of pointed simplicial sets is closed: $`X \otimes -` is left adjoint to the
+pointed mapping simplicial set functor $`\operatorname{Map}_*(X, -)`. -/
 instance monoidalClosed : MonoidalClosed PointedSSet.{u} where
   closed X :=
     { rightAdj := PointedSSet.ihom X
@@ -220,7 +237,7 @@ instance monoidalClosed : MonoidalClosed PointedSSet.{u} where
           homEquiv_naturality_left_symm := tensorHomEquiv_symm_comp
           homEquiv_naturality_right := tensorHomEquiv_comp } }
 
-/-- The hom-set bijection of the smash–hom adjunction is `PointedSSet.tensorHomEquiv`. -/
+/-- The hom-set bijection of the smash–hom adjunction is {name}`PointedSSet.tensorHomEquiv`. -/
 lemma homEquiv_def (X Y Z : PointedSSet.{u}) :
     (ihom.adjunction X).homEquiv Y Z = tensorHomEquiv X Y Z :=
   congrFun (congrFun (Adjunction.mkOfHomEquiv_homEquiv _) _) _
@@ -241,22 +258,24 @@ lemma uncurry_right_app_smashMk (g : Y ⟶ (ihom X).obj Z) {n : SimplexCategory�
   rw [← MonoidalClosed.homEquiv_symm_apply_eq, homEquiv_def]
   exact tensorHomEquiv_symm_apply_right_app_smashMk g x y
 
-/-- A simplex of `Map_*(X, Y)` sends the basepoint of `X` to the basepoint of `Y`. -/
+/-- A simplex of $`\operatorname{Map}_*(X, Y)` sends the basepoint of {lean}`X` to the basepoint of
+{lean}`Y`. -/
 @[simp]
 lemma ihom_obj_right_coe_app_point {n m : SimplexCategoryᵒᵖ} (φ : ((ihom X).obj Y).right.obj n)
     (f : n ⟶ m) :
     dsimp% (φ : (basedMaps X Y).obj n).val.app m f (X.point m) = Y.point m :=
   basedMaps_app_point φ f
 
-/-- The simplicial operator of `Map_*(X, Y)` along `f` precomposes the components of a based map
-with `f`. -/
+/-- The simplicial operator of $`\operatorname{Map}_*(X, Y)` along {lean}`f` precomposes the
+components of a based map with {lean}`f`. -/
 @[simp]
 lemma ihom_obj_right_map_coe_app_apply {n m k : SimplexCategoryᵒᵖ} (f : n ⟶ m)
     (φ : ((ihom X).obj Y).right.obj n) (g : m ⟶ k) (x : X.right.obj k) :
     dsimp% (((ihom X).obj Y).right.map f φ : (basedMaps X Y).obj m).val.app k g x =
       (φ : (basedMaps X Y).obj n).val.app k (f ≫ g) x := (rfl)
 
-/-- The basepoint of `Map_*(X, Y)` is the constant map to the basepoint of `Y`. -/
+/-- The basepoint of $`\operatorname{Map}_*(X, Y)` is the constant map to the basepoint of
+{lean}`Y`. -/
 @[simp]
 lemma ihom_obj_point_coe_app_apply {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m) (x : X.right.obj m) :
     dsimp% (((ihom X).obj Y).point n : (basedMaps X Y).obj n).val.app m f x = Y.point m :=
@@ -295,7 +314,8 @@ lemma ihom_map_right_app_coe_app_apply (g : Y ⟶ Z) {n m : SimplexCategoryᵒ�
     dsimp% (((ihom X).map g).right.app n φ : (basedMaps X Z).obj n).val.app m f x =
       g.right.app m ((φ : (basedMaps X Y).obj n).val.app m f x) := (rfl)
 
-/-- Evaluation `X ⊗ Map_*(X, Y) ⟶ Y` applies a based map to a simplex. -/
+/-- Evaluation $`X \otimes \operatorname{Map}_*(X, Y) \longrightarrow Y` applies a based map to a
+simplex. -/
 @[simp]
 lemma ihom_ev_app_right_app_smashMk {n : SimplexCategoryᵒᵖ} (x : X.right.obj n)
     (φ : ((ihom X).obj Y).right.obj n) :
@@ -304,7 +324,8 @@ lemma ihom_ev_app_right_app_smashMk {n : SimplexCategoryᵒᵖ} (x : X.right.obj
   rw [← MonoidalClosed.uncurry_id_eq_ev, uncurry_right_app_smashMk]
   simp
 
-/-- Coevaluation `Y ⟶ Map_*(X, X ⊗ Y)` sends a simplex `y` to the based map `x ↦ x ∧ y`. -/
+/-- Coevaluation $`Y \longrightarrow \operatorname{Map}_*(X, X \otimes Y)` sends a simplex {lean}`y`
+to the based map $`x \mapsto x \land y`. -/
 @[simp]
 lemma ihom_coev_app_right_app_coe_app_apply {n m : SimplexCategoryᵒᵖ} (y : Y.right.obj n)
     (f : n ⟶ m) (x : X.right.obj m) :
@@ -345,7 +366,7 @@ lemma pre_point_app (X E : PointedSSet.{u}) {n m : SimplexCategoryᵒᵖ}
     φ.app m (f ≫ 𝟙 m) (X.hom.app m z) at result
   simpa only [Category.comp_id, hom_app] using result
 
-/-- The constant family of maps from the zero-simplex to the chosen point of `E`. -/
+/-- The constant family of maps from the zero-simplex to the chosen point of {lean}`E`. -/
 def pointRestriction (E : PointedSSet.{u}) (K : SSet.{u}) :
     K ⟶ (CategoryTheory.ihom (Δ[0] : SSet.{u})).obj E.right where
   app _ := ↾fun _ ↦ Functor.HomObj.ofNatTrans E.hom

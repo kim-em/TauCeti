@@ -10,49 +10,58 @@ public import TauCeti.Algebra.Homology.DG.Algebra.Defs
 public import TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.Order.WellFounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG algebra of normalized cubical chains of a topological monoid
 
-For a topological monoid `G`, the graded algebra `⨁ n, C^□_n(G; R)` of
-`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Graded` is a differential graded algebra,
-with the boundary as differential and `C^□_n` in cohomological degree `-n` (the convention
-`C^{-n} = C_n`).  The grading and the differential make sense for the chains of any space; they
-are also those of the DG right modules of chains of a space with a right action of `G`
-(`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`).
+For a topological monoid $`G`, the graded algebra $`\bigoplus_n C^\square_n(G; R)` of
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Graded` is a differential graded
+algebra, with the boundary as differential and $`C^\square_n` in cohomological degree $`-n` (the
+convention $`C^{-n} = C_n`). The grading and the differential make sense for the chains of any
+space; they are also those of the DG right modules of chains of a space with a right action of $`G`
+({module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`).
 
 ## Main definitions
 
-* `TauCeti.cubicalChainGrading G R`: the `ℤ`-grading of `normalizedCubicalChainAlgebra G R`, with
-  `C^□_n` in degree `-n`.
-* `TauCeti.cubicalChainDifferential G R`: the boundary as an `R`-linear endomorphism.
-* `TauCeti.cubicalChainSumMap R f`: the push-forward `⨁ n, C^□_n(X; R) → ⨁ n, C^□_n(Y; R)` along
-  a continuous map `f : X → Y`.
-* The `GradedAlgebra` instance on `cubicalChainGrading G R`.
+* {forward}`TauCeti.cubicalChainGrading` of $`G` and $`R`: the $`\mathbb{Z}`-grading of
+  $`\operatorname{normalizedCubicalChainAlgebra}(G, R)`, with $`C^\square_n` in degree $`-n`.
+* {forward}`TauCeti.cubicalChainDifferential` of $`G` and $`R`: the boundary as an $`R`-linear
+  endomorphism.
+* {forward}`TauCeti.cubicalChainSumMap` of $`R` and $`f`: the push-forward
+  $`\bigoplus_n C^\square_n(X; R) \to \bigoplus_n C^\square_n(Y; R)` along a continuous map
+  $`f : X \to Y`.
+* The {name}`GradedAlgebra` instance on {forward}`TauCeti.cubicalChainGrading` of $`G` and $`R`.
 
 ## Main results
 
-* `TauCeti.span_cubicalChainLof_ofCube_eq_top`: the chains of the cubes span the cubical chain
-  algebra.
-* `TauCeti.cubicalChainPoint_mem`, `TauCeti.cubicalChainDifferential_cubicalChainPoint`: the point
-  chain `[g]` is a cycle of degree `0`.
-* `TauCeti.cubicalChainPoint_sub_one_mem`,
-  `TauCeti.cubicalChainDifferential_cubicalChainPoint_sub_one`: for a topological monoid, `[g] - 1`
-  is a cycle of degree `0`.
-* `TauCeti.cubicalChainSumMap_id`, `TauCeti.cubicalChainSumMap_comp`,
-  `TauCeti.cubicalChainDifferential_cubicalChainSumMap`: the push-forward is a functorial chain map.
-* `TauCeti.cubicalChainSumMap_injective`: the push-forward along an injective map is injective.
-* `TauCeti.cubicalChainSumMap_cubicalChainPoint`: the push-forward sends `[x]` to `[f x]`.
-* `TauCeti.cubicalChain_isDGAlgebra`: `normalizedCubicalChainAlgebra G R` with this grading and
-  differential is a differential graded algebra.
-* `TauCeti.cubicalChainGrading_ne_bot_of_not_isZero_homology`: nonzero homology in dimension `d`
-  forces nonzero chains of cohomological degree `-d`.
-* `TauCeti.exists_forall_mem_cubicalChainGrading_of_forall_exists`: families of chains of
+* {forward}`TauCeti.span_cubicalChainLof_ofCube_eq_top`: the chains of the cubes span the cubical
+  chain algebra.
+* {forward}`TauCeti.cubicalChainPoint_mem`,
+  {forward}`TauCeti.cubicalChainDifferential_cubicalChainPoint`: the point chain $`[g]` is a cycle
+  of degree $`0`.
+* {forward}`TauCeti.cubicalChainPoint_sub_one_mem`,
+  {forward}`TauCeti.cubicalChainDifferential_cubicalChainPoint_sub_one`: for a topological monoid,
+  $`[g] - 1` is a cycle of degree $`0`.
+* {forward}`TauCeti.cubicalChainSumMap_id`, {forward}`TauCeti.cubicalChainSumMap_comp`,
+  {forward}`TauCeti.cubicalChainDifferential_cubicalChainSumMap`: the push-forward is a functorial
+  chain map.
+* {forward}`TauCeti.cubicalChainSumMap_injective`: the push-forward along an injective map is
+  injective.
+* {forward}`TauCeti.cubicalChainSumMap_cubicalChainPoint`: the push-forward sends $`[x]` to
+  $`[f(x)]`.
+* {forward}`TauCeti.cubicalChain_isDGAlgebra`: $`\operatorname{normalizedCubicalChainAlgebra}(G, R)`
+  with this grading and differential is a differential graded algebra.
+* {forward}`TauCeti.cubicalChainGrading_ne_bot_of_not_isZero_homology`: nonzero homology in
+  dimension $`d` forces nonzero chains of cohomological degree $`-d`.
+* {forward}`TauCeti.exists_forall_mem_cubicalChainGrading_of_forall_exists`: families of chains of
   prescribed degrees are built one degree at a time, downwards from the largest.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -69,12 +78,12 @@ section Grading
 
 variable (G : Type*) [TopologicalSpace G] (R : Type*) [CommRing R]
 
-/-- The graded piece of cohomological degree `i` of the algebra of cubical chains: the chains of
-dimension `-i` when `i ≤ 0`, and zero otherwise. -/
+/-- The graded piece of cohomological degree {lean}`i` of the algebra of cubical chains: the chains
+of dimension $`-i` when $`i \le 0`, and zero otherwise. -/
 def cubicalChainGrading (i : ℤ) : Submodule R (normalizedCubicalChainAlgebra G R) :=
   if 0 ≤ -i then LinearMap.range (cubicalChainLof G R (-i).toNat) else ⊥
 
-/-- Membership in a graded piece: zero, or a chain of the dimension `-i`. -/
+/-- Membership in a graded piece: zero, or a chain of the dimension $`-i`. -/
 theorem mem_cubicalChainGrading_iff {i : ℤ} {x : normalizedCubicalChainAlgebra G R} :
     x ∈ cubicalChainGrading G R i ↔
       x = 0 ∨ ∃ (n : ℕ) (y : NormalizedCubicalChain G R n), (n : ℤ) = -i ∧
@@ -110,12 +119,12 @@ theorem eq_zero_of_mem_cubicalChainGrading_of_pos {i : ℤ} (hi : 0 < i)
     {x : normalizedCubicalChainAlgebra G R} (hx : x ∈ cubicalChainGrading G R i) : x = 0 := by
   rwa [cubicalChainGrading_eq_bot G R hi, Submodule.mem_bot] at hx
 
-/-- A chain of dimension `n` lies in cohomological degree `-n`. -/
+/-- A chain of dimension {lean}`n` lies in cohomological degree $`-n`. -/
 theorem cubicalChainLof_mem {n : ℕ} (y : NormalizedCubicalChain G R n) :
     cubicalChainLof G R n y ∈ cubicalChainGrading G R (-(n : ℤ)) :=
   (mem_cubicalChainGrading_iff G R).2 (Or.inr ⟨n, y, by simp, rfl⟩)
 
-/-- The chains of the cubes span the cubical chain algebra over `R`. -/
+/-- The chains of the cubes span the cubical chain algebra over {lean}`R`. -/
 theorem span_cubicalChainLof_ofCube_eq_top :
     Submodule.span R (Set.range fun p : Σ n, SingularCube G n ↦
       cubicalChainLof G R p.1 (NormalizedCubicalChain.ofCube G R p.2)) = ⊤ := by
@@ -132,12 +141,12 @@ theorem span_cubicalChainLof_ofCube_eq_top :
   | add a a' ha ha' => exact Submodule.add_mem _ ha ha'
 
 variable {G R} in
-/-- The point chain `[g]` lies in degree `0`. -/
+/-- The point chain $`[g]` lies in degree $`0`. -/
 theorem cubicalChainPoint_mem (g : G) : cubicalChainPoint G R g ∈ cubicalChainGrading G R 0 :=
   (mem_cubicalChainGrading_iff G R).2 (Or.inr ⟨0, _, by simp, (cubicalChainPoint_def g).symm⟩)
 
 variable {G R} in
-/-- A chain of cohomological degree `-n` is a chain of dimension `n`. -/
+/-- A chain of cohomological degree $`-n` is a chain of dimension {lean}`n`. -/
 theorem exists_cubicalChainLof_eq {i : ℤ} {x : normalizedCubicalChainAlgebra G R}
     (hx : x ∈ cubicalChainGrading G R i) (n : ℕ) (hn : (n : ℤ) = -i) :
     ∃ y, cubicalChainLof G R n y = x := by
@@ -147,13 +156,13 @@ theorem exists_cubicalChainLof_eq {i : ℤ} {x : normalizedCubicalChainAlgebra G
     exact ⟨y, rfl⟩
 
 variable {G R} in
-/-- A chain of cohomological degree `-n` is the image of its component of dimension `n`. -/
+/-- A chain of cohomological degree $`-n` is the image of its component of dimension {lean}`n`. -/
 theorem cubicalChainLof_apply_self_of_mem {n : ℕ} {x : normalizedCubicalChainAlgebra G R}
     (hx : x ∈ cubicalChainGrading G R (-(n : ℤ))) : cubicalChainLof G R n (x n) = x := by
   obtain ⟨y, rfl⟩ := exists_cubicalChainLof_eq hx n (neg_neg _).symm
   simp [cubicalChainLof]
 
-/-- The decomposition of the algebra of cubical chains along its `ℤ`-grading. -/
+/-- The decomposition of the algebra of cubical chains along its $`\mathbb{Z}`-grading. -/
 def cubicalChainDecompose :
     normalizedCubicalChainAlgebra G R →+ ⨁ i : ℤ, cubicalChainGrading G R i :=
   DirectSum.toAddMonoid fun n ↦
@@ -199,13 +208,13 @@ instance : SetLike.GradedMonoid (cubicalChainGrading G R) where
     rw [DirectSum.lof_eq_of, DirectSum.lof_eq_of, DirectSum.lof_eq_of, DirectSum.of_mul_of,
       NormalizedCubicalChain.gMul_mul]
 
-/-- The algebra of cubical chains is a `ℤ`-graded algebra. -/
+/-- The algebra of cubical chains is a $`\mathbb{Z}`-graded algebra. -/
 instance :
     GradedAlgebra (R := R) (A := normalizedCubicalChainAlgebra G R) (cubicalChainGrading G R) :=
   { }
 
 variable {G R} in
-/-- The difference `[g] - 1` of a point chain and the unit lies in degree `0`. -/
+/-- The difference $`[g] - 1` of a point chain and the unit lies in degree $`0`. -/
 theorem cubicalChainPoint_sub_one_mem (g : G) :
     cubicalChainPoint G R g - 1 ∈ cubicalChainGrading G R 0 :=
   sub_mem (cubicalChainPoint_mem g) (SetLike.one_mem_graded (cubicalChainGrading G R))
@@ -219,11 +228,11 @@ section Recursion
 variable {P Q : Type*} [Finite P] [Finite Q] {N : P → Q → Type*} [∀ x y, TopologicalSpace (N x y)]
   {k : Type*} [CommRing k] {deg : P → Q → ℤ}
 
-/-- **Families of chains built one degree at a time.** Let `deg x y` be the cohomological degree
-of the chain of the pair `(x, y)`, and let `V s x y c` be a condition on the chain `c` of `(x, y)`
-which only depends on the chains of the family `s` at the pairs of larger degree. If it can be met
-at `(x, y)` as soon as it holds at all the pairs of larger degree, some family of chains of these
-degrees meets it everywhere. -/
+/-- *Families of chains built one degree at a time.* Let $`\deg(x, y)` be the cohomological degree
+of the chain of the pair $`(x, y)`, and let $`V(s, x, y, c)` be a condition on the chain $`c` of
+$`(x, y)` which only depends on the chains of the family $`s` at the pairs of larger degree. If it
+can be met at $`(x, y)` as soon as it holds at all the pairs of larger degree, some family of chains
+of these degrees meets it everywhere. -/
 theorem exists_forall_mem_cubicalChainGrading_of_forall_exists
     (V : (∀ x y, normalizedCubicalChainAlgebra (N x y) k) → ∀ x y,
       normalizedCubicalChainAlgebra (N x y) k → Prop)
@@ -259,15 +268,15 @@ variable (G : Type*) [TopologicalSpace G] (R : Type*) [CommRing R]
 
 open NormalizedCubicalChain
 
-/-- The boundary of the chains of dimension `n`, as a map into the graded algebra; it vanishes in
-dimension `0`. -/
+/-- The boundary of the chains of dimension {lean}`n`, as a map into the graded algebra; it vanishes
+in dimension $`0`. -/
 def cubicalChainBoundaryLof :
     ∀ n : ℕ, NormalizedCubicalChain G R n →ₗ[R] normalizedCubicalChainAlgebra G R
   | 0 => 0
   | k + 1 => (cubicalChainLof G R k).comp (boundary G R k)
 
 /-- The differential of the algebra of cubical chains: the boundary, of cohomological degree
-`+1`. -/
+$`+1`. -/
 def cubicalChainDifferential :
     normalizedCubicalChainAlgebra G R →ₗ[R] normalizedCubicalChainAlgebra G R :=
   DirectSum.toModule R ℕ _ (cubicalChainBoundaryLof G R)
@@ -277,7 +286,7 @@ theorem cubicalChainDifferential_lof (n : ℕ) (y : NormalizedCubicalChain G R n
     cubicalChainDifferential G R (cubicalChainLof G R n y) = cubicalChainBoundaryLof G R n y :=
   DirectSum.toModule_lof R n y
 
-/-- The differential vanishes on `0`-chains. -/
+/-- The differential vanishes on $`0`-chains. -/
 @[simp]
 theorem cubicalChainDifferential_lof_zero (y : NormalizedCubicalChain G R 0) :
     cubicalChainDifferential G R (cubicalChainLof G R 0 y) = 0 := by
@@ -285,13 +294,13 @@ theorem cubicalChainDifferential_lof_zero (y : NormalizedCubicalChain G R 0) :
   rfl
 
 variable {G R} in
-/-- The point chain `[g]` is a cycle. -/
+/-- The point chain $`[g]` is a cycle. -/
 @[simp]
 theorem cubicalChainDifferential_cubicalChainPoint (g : G) :
     cubicalChainDifferential G R (cubicalChainPoint G R g) = 0 := by
   rw [cubicalChainPoint_def, cubicalChainDifferential_lof_zero]
 
-/-- The differential on `(k + 1)`-chains is the boundary. -/
+/-- The differential on $`(k + 1)`-chains is the boundary. -/
 @[simp]
 theorem cubicalChainDifferential_lof_succ (k : ℕ) (y : NormalizedCubicalChain G R (k + 1)) :
     cubicalChainDifferential G R (cubicalChainLof G R (k + 1) y) =
@@ -300,8 +309,8 @@ theorem cubicalChainDifferential_lof_succ (k : ℕ) (y : NormalizedCubicalChain 
   rfl
 
 variable {G R} in
-/-- The component of dimension `j` of the differential of an element of the algebra of cubical
-chains is the boundary of its component of dimension `j + 1`. -/
+/-- The component of dimension {lean}`j` of the differential of an element of the algebra of cubical
+chains is the boundary of its component of dimension $`j + 1`. -/
 @[simp]
 theorem cubicalChainDifferential_apply (z : normalizedCubicalChainAlgebra G R) (j : ℕ) :
     cubicalChainDifferential G R z j = NormalizedCubicalChain.boundary G R j (z (j + 1)) := by
@@ -334,7 +343,7 @@ theorem cubicalChainDifferential_lof_apply_eq_zero {z : normalizedCubicalChainAl
     rw [cubicalChainDifferential_lof_succ, ← cubicalChainDifferential_apply, hz]
     simp
 
-/-- The sign `(-1) ^ (-n)` acts on the graded algebra as `(-1) ^ n ∈ R`. -/
+/-- The sign $`(-1)^{-n}` acts on the graded algebra as $`(-1)^n \in R`. -/
 theorem negOnePow_neg_natCast_smul (n : ℕ) (x : normalizedCubicalChainAlgebra G R) :
     (-(n : ℤ)).negOnePow • x = (-1 : R) ^ n • x := by
   have h : (((-(n : ℤ)).negOnePow : ℤ) : R) = (-1 : R) ^ n := by
@@ -385,21 +394,21 @@ section SumMap
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- The **push-forward** `f_* : ⨁ n, C^□_n(X; R) → ⨁ n, C^□_n(Y; R)` along a continuous map,
-dimension by dimension. -/
+/-- The *push-forward* $`f_* : \bigoplus_n C^\square_n(X; R) \to \bigoplus_n C^\square_n(Y; R)`
+along a continuous map, dimension by dimension. -/
 def cubicalChainSumMap (f : C(X, Y)) :
     normalizedCubicalChainAlgebra X R →ₗ[R] normalizedCubicalChainAlgebra Y R :=
   DirectSum.lmap fun n ↦ map R f n
 
 variable {R}
 
-/-- The push-forward on a chain of dimension `n`. -/
+/-- The push-forward on a chain of dimension {lean}`n`. -/
 @[simp]
 theorem cubicalChainSumMap_lof (f : C(X, Y)) {n : ℕ} (c : NormalizedCubicalChain X R n) :
     cubicalChainSumMap R f (cubicalChainLof X R n c) = cubicalChainLof Y R n (map R f n c) :=
   DirectSum.lmap_lof _ n c
 
-/-- The dimension `n` component of a push-forward is the push-forward of the component. -/
+/-- The dimension {lean}`n` component of a push-forward is the push-forward of the component. -/
 theorem cubicalChainSumMap_apply (f : C(X, Y)) (x : normalizedCubicalChainAlgebra X R) (n : ℕ) :
     cubicalChainSumMap R f x n = map R f n (x n) :=
   DirectSum.lmap_apply _ x n
@@ -424,7 +433,7 @@ theorem cubicalChainSumMap_comp (g : C(Y, Z)) (f : C(X, Y)) :
       cubicalChainSumMap_lof, cubicalChainSumMap_lof, NormalizedCubicalChain.map_comp,
       LinearMap.comp_apply]
 
-/-- The push-forward sends the point chain `[x]` to `[f x]`. -/
+/-- The push-forward sends the point chain $`[x]` to {lean}`[f x]`. -/
 @[simp]
 theorem cubicalChainSumMap_cubicalChainPoint (f : C(X, Y)) (x : X) :
     cubicalChainSumMap R f (cubicalChainPoint X R x) = cubicalChainPoint Y R (f x) := by
@@ -441,7 +450,7 @@ theorem cubicalChainSumMap_mem (f : C(X, Y)) {i : ℤ} {a : normalizedCubicalCha
   · exact (mem_cubicalChainGrading_iff Y R).2
       (Or.inr ⟨n, _, hn, (cubicalChainSumMap_lof f c).symm⟩)
 
-/-- **The push-forward is a chain map**: it commutes with the boundary. -/
+/-- *The push-forward is a chain map*: it commutes with the boundary. -/
 theorem cubicalChainDifferential_cubicalChainSumMap (f : C(X, Y))
     (a : normalizedCubicalChainAlgebra X R) :
     cubicalChainDifferential Y R (cubicalChainSumMap R f a) =
@@ -505,9 +514,9 @@ theorem cubicalChainDifferential_lof_mul_lof {m q : ℕ} (y : NormalizedCubicalC
       cubicalChainLof_cast]
     rfl
 
-/-- **The normalized cubical chains of a topological monoid form a differential graded algebra**:
-`⨁ n, C^□_n(G; R)` with the Pontryagin product, `C^□_n` in cohomological degree `-n`, and the
-boundary as differential. -/
+/-- *The normalized cubical chains of a topological monoid form a differential graded algebra*:
+$`\bigoplus_n C^\square_n(G; R)` with the Pontryagin product, $`C^\square_n` in cohomological degree
+$`-n`, and the boundary as differential. -/
 theorem cubicalChain_isDGAlgebra :
     IsDGAlgebra (R := R) (A := normalizedCubicalChainAlgebra G R) (cubicalChainGrading G R)
       (cubicalChainDifferential G R) where
@@ -527,7 +536,7 @@ theorem cubicalChain_isDGAlgebra :
       abel
 
 variable {G R} in
-/-- The difference `[g] - 1` of a point chain and the unit is a cycle. -/
+/-- The difference $`[g] - 1` of a point chain and the unit is a cycle. -/
 theorem cubicalChainDifferential_cubicalChainPoint_sub_one (g : G) :
     cubicalChainDifferential G R (cubicalChainPoint G R g - 1) = 0 := by
   simp [(cubicalChain_isDGAlgebra G R).map_one_eq_zero]
@@ -552,9 +561,9 @@ theorem normalizedCubicalChainComplex_d_eq_zero_iff {n : ℕ} (a : NormalizedCub
     exact DirectSum.of_injective (β := fun n ↦ NormalizedCubicalChain G R n) n
       (h.trans (map_zero _).symm)
 
-/-- **Nonzero homology needs nonzero chains.** If the normalized cubical chain complex of `G` has
-nonzero homology in dimension `d`, then the cubical chains have a nonzero element of cohomological
-degree `-d`. -/
+/-- *Nonzero homology needs nonzero chains.* If the normalized cubical chain complex of {lean}`G`
+has nonzero homology in dimension {lean}`d`, then the cubical chains have a nonzero element of
+cohomological degree $`-d`. -/
 theorem cubicalChainGrading_ne_bot_of_not_isZero_homology (d : ℕ)
     (h : ¬ CategoryTheory.Limits.IsZero
       (((normalizedCubicalChainComplex R).obj (TopCat.of G)).homology d)) :

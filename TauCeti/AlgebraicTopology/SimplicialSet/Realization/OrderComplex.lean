@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.AlgebraicTopology.SimplicialComplex.OrderComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the realization of a poset nerve with its order complex
@@ -24,16 +27,19 @@ continuity for the weak topology without any finiteness hypothesis on the partia
 The comparison commutes with arbitrary monotone maps, including maps identifying vertices.
 This identifies the two realizations of face posets used in barycentric subdivision.
 
-The public API consists of `TauCeti.orderComplexRealizationMap`, its simplex computation
-and naturality, `TauCeti.orderComplexRealizationHomeomorph`, and the inverse computation
-`TauCeti.orderComplexRealizationHomeomorph_symm_apply_of_weights`.
+The public API consists of {forward}`TauCeti.orderComplexRealizationMap`, its simplex computation
+and naturality, {forward}`TauCeti.orderComplexRealizationHomeomorph`, and the inverse computation
+{forward}`TauCeti.orderComplexRealizationHomeomorph_symm_apply_of_weights`.
 
-The forward construction uses Mathlib's realization adjunction and `StdSimplex.map`.
-The inverse uses `orderIsoFinOfMemOrderComplex` and `Finset.standardSimplexHomeomorph`
-to parameterize each closed face, and `continuous_iff_faceInclusion` to check continuity.
+The forward construction uses Mathlib's realization adjunction and
+{name (full := Convexity.StdSimplex.map)}`StdSimplex.map`. The inverse uses
+{name (full := TauCeti.AbstractSimplicialComplex.orderIsoFinOfMemOrderComplex)}`orderIsoFinOfMemOrderComplex`
+and {name}`Finset.standardSimplexHomeomorph` to parameterize each closed face, and
+{name (full := AbstractSimplicialComplex.continuous_iff_faceInclusion)}`continuous_iff_faceInclusion`
+to check continuity.
 
 The construction follows the usual barycentric description of realization; see
-Goerss and Jardine, *Simplicial Homotopy Theory*, Chapter I, §2.
+Goerss and Jardine, _Simplicial Homotopy Theory_, Chapter I, §2.
 -/
 
 public section

@@ -9,17 +9,21 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import TauCeti.Algebra.Category.ModuleCat.ZModCoefficientSequence
 import TauCeti.Algebra.Homology.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Singular homology and the mod-`m` coefficient sequence
+# Singular homology and the mod-$`m` coefficient sequence
 
-The first map of the coefficient sequence `0 ⟶ ℤ ⟶ ℤ ⟶ ℤ/m ⟶ 0`
-(`TauCeti.zmodCoefficientSequence`) is multiplication by `m`, so it induces multiplication by `m`
-on integral singular homology `Hₙ(X; ℤ)`
-(`TopCat.singularHomologyFunctor_map_zmodCoefficientSequence_f_app`). This identifies the maps
-`Hₙ(X; ℤ) ⟶ Hₙ(X; ℤ)` in the coefficient long exact sequence of
-`TauCeti.AlgebraicTopology.Singular.Coefficients.Bockstein`; for `m = 2` see
-`TauCeti.AlgebraicTopology.Singular.Coefficients.ModTwo`.
+The first map of the coefficient sequence
+$`0 \longrightarrow \mathbb{Z} \longrightarrow \mathbb{Z} \longrightarrow \mathbb{Z}/m \longrightarrow 0`
+({name}`TauCeti.zmodCoefficientSequence`) is multiplication by $`m`, so it induces multiplication by
+$`m` on integral singular homology $`H_n(X; \mathbb{Z})`
+({forward}`TopCat.singularHomologyFunctor_map_zmodCoefficientSequence_f_app`). This identifies the
+maps $`H_n(X; \mathbb{Z}) \longrightarrow H_n(X; \mathbb{Z})` in the coefficient long exact sequence
+of {module -checked}`TauCeti.AlgebraicTopology.Singular.Coefficients.Bockstein`; for $`m = 2` see
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Coefficients.ModTwo`.
 -/
 
 public section
@@ -30,8 +34,8 @@ universe u
 
 namespace TopCat
 
-/-- The coefficient map `ℤ ⟶ ℤ` of the mod-`m` coefficient sequence induces multiplication by `m`
-on integral singular homology. -/
+/-- The coefficient map $`\mathbb{Z} \longrightarrow \mathbb{Z}` of the mod-{lean}`m` coefficient
+sequence induces multiplication by {lean}`m` on integral singular homology. -/
 theorem singularHomologyFunctor_map_zmodCoefficientSequence_f_app (X : TopCat.{u}) (m n : ℕ) :
     (((singularHomologyFunctor (ModuleCat.{u} ℤ) n).map
         (TauCeti.zmodCoefficientSequence.{u} m).f).app X).hom =

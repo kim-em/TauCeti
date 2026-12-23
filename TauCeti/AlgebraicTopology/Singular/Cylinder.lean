@@ -9,41 +9,52 @@ public import TauCeti.AlgebraicTopology.Singular.Empty
 public import TauCeti.AlgebraicTopology.Singular.Excision
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.AlgebraicTopology.Singular.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative homology of a cylinder modulo its ends
 
-For a topological space `X`, the cylinder pair `(X × I, X × ∂I)`, where `∂I = {0, 1}`, has
-relative singular homology `Hₙ₊₁(X × I, X × ∂I) ≅ Hₙ(X)`, naturally in `X`, and
-`H₀(X × I, X × ∂I) = 0`.  Coefficients are an object of an abelian category with coproducts.
+For a topological space $`X`, the cylinder pair $`(X \times I, X \times \partial I)`, where
+$`\partial I = \{0, 1\}`, has relative singular homology
+$`H_{n+1}(X \times I, X \times \partial I) \cong H_n(X)`, naturally in $`X`, and
+$`H_0(X \times I, X \times \partial I) = 0`. Coefficients are an object of an abelian category with
+coproducts.
 
-The isomorphism comes from the triple `(X × I, X × ∂I, X × {0})`.  The bottom end `X × {0}` is a
-strong deformation retract of the cylinder, so the relative homology of `(X × I, X × {0})`
-vanishes and the connecting morphism `Hₙ₊₁(X × I, X × ∂I) ⟶ Hₙ(X × ∂I, X × {0})` of the triple is
-an isomorphism.  Excising the bottom end, the top end `x ↦ (x, 1)` induces an isomorphism
-`Hₙ(X) ⟶ Hₙ(X × ∂I, X × {0})`.
+The isomorphism comes from the triple $`(X \times I, X \times \partial I, X \times \{0\})`. The
+bottom end $`X \times \{0\}` is a strong deformation retract of the cylinder, so the relative
+homology of $`(X \times I, X \times \{0\})` vanishes and the connecting morphism
+$`H_{n+1}(X \times I, X \times \partial I) \longrightarrow H_n(X \times \partial I, X \times \{0\})`
+of the triple is an isomorphism. Excising the bottom end, the top end $`x \mapsto (x, 1)` induces an
+isomorphism $`H_n(X) \longrightarrow H_n(X \times \partial I, X \times \{0\})`.
 
 The isomorphism is characterized by the connecting morphism of the pair: under
-`Hₙ₊₁(X × I, X × ∂I) ≅ Hₙ(X)`, the connecting morphism `Hₙ₊₁(X × I, X × ∂I) ⟶ Hₙ(X × ∂I)` is the
-difference `ι₁ - ι₀` of the maps induced by the two ends
-(`TauCeti.singularHomologyδ_cylinderBoundaryPair`).  This is the form in which the computation
-enters the homology of spaces obtained by gluing the two ends of a cylinder, such as mapping tori:
-after the gluing, `ι₁ - ι₀` becomes `f_* - id` for the gluing map `f`.
+$`H_{n+1}(X \times I, X \times \partial I) \cong H_n(X)`, the connecting morphism
+$`H_{n+1}(X \times I, X \times \partial I) \longrightarrow H_n(X \times \partial I)` is the
+difference $`\iota_1 - \iota_0` of the maps induced by the two ends
+({forward}`TauCeti.singularHomologyδ_cylinderBoundaryPair`). This is the form in which the
+computation enters the homology of spaces obtained by gluing the two ends of a cylinder, such as
+mapping tori: after the gluing, $`\iota_1 - \iota_0` becomes $`f_* - \operatorname{id}` for the
+gluing map $`f`.
 
 ## Main declarations
 
-* `TauCeti.cylinderBoundaryPair X`: the pair `(X × I, X × ∂I)`, with the inclusions
-  `TauCeti.cylinderBoundaryι₀` and `TauCeti.cylinderBoundaryι₁` of the two ends and the maps of
-  pairs `TauCeti.cylinderBoundaryPairMap` induced by maps of spaces.
-* `TauCeti.singularHomologyCylinderBoundaryPairIso`: `Hₙ₊₁(X × I, X × ∂I) ≅ Hₙ(X)`, natural in `X`
-  (`TauCeti.singularHomologyCylinderBoundaryPairIso_hom_naturality`).
-* `TauCeti.singularHomologyδ_cylinderBoundaryPair`: the connecting morphism of the pair is the
-  difference of the maps induced by the two ends.
-* `TauCeti.isZero_singularHomology_cylinderBoundaryPair_zero`: `H₀(X × I, X × ∂I) = 0`.
+* {forward_lean}`TauCeti.cylinderBoundaryPair X`: the pair $`(X \times I, X \times \partial I)`,
+  with the inclusions {forward}`TauCeti.cylinderBoundaryι₀` and
+  {forward}`TauCeti.cylinderBoundaryι₁` of the two ends and the maps of pairs
+  {forward}`TauCeti.cylinderBoundaryPairMap` induced by maps of spaces.
+* {forward}`TauCeti.singularHomologyCylinderBoundaryPairIso`:
+  $`H_{n+1}(X \times I, X \times \partial I) \cong H_n(X)`, natural in $`X`
+  ({forward}`TauCeti.singularHomologyCylinderBoundaryPairIso_hom_naturality`).
+* {forward}`TauCeti.singularHomologyδ_cylinderBoundaryPair`: the connecting morphism of the pair is
+  the difference of the maps induced by the two ends.
+* {forward}`TauCeti.isZero_singularHomology_cylinderBoundaryPair_zero`:
+  $`H_0(X \times I, X \times \partial I) = 0`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1: the long exact sequence of a triple and
+* A. Hatcher, _Algebraic Topology_, Section 2.1: the long exact sequence of a triple and
   excision (Theorem 2.20).
 -/
 
@@ -59,21 +70,21 @@ namespace TauCeti
 
 variable (X : TopCat.{w})
 
-/-- The ends `X × ∂I = X × {0, 1}` of the cylinder `X × I`. -/
+/-- The ends $`X \times \partial I = X \times \{0, 1\}` of the cylinder $`X \times I`. -/
 def cylinderBoundary : Set (X × I) := Prod.snd ⁻¹' {0, 1}
 
 @[simp]
 lemma mem_cylinderBoundary {p : X × I} : p ∈ cylinderBoundary X ↔ p.2 = 0 ∨ p.2 = 1 := Iff.rfl
 
-/-- The cylinder pair `(X × I, X × ∂I)`. -/
+/-- The cylinder pair $`(X \times I, X \times \partial I)`. -/
 abbrev cylinderBoundaryPair : TopPair.{w} :=
   TopPair.ofSubset (X := TopCat.of (X × I)) (cylinderBoundary X)
 
-/-- The inclusion `x ↦ (x, 0)` of `X` as the bottom end of the cylinder. -/
+/-- The inclusion $`x \mapsto (x, 0)` of {lean}`X` as the bottom end of the cylinder. -/
 def cylinderBoundaryι₀ : X ⟶ (cylinderBoundaryPair X).snd :=
   TopCat.ofHom ⟨fun x ↦ ⟨(x, 0), (mem_cylinderBoundary X).2 (Or.inl rfl)⟩, by fun_prop⟩
 
-/-- The inclusion `x ↦ (x, 1)` of `X` as the top end of the cylinder. -/
+/-- The inclusion $`x \mapsto (x, 1)` of {lean}`X` as the top end of the cylinder. -/
 def cylinderBoundaryι₁ : X ⟶ (cylinderBoundaryPair X).snd :=
   TopCat.ofHom ⟨fun x ↦ ⟨(x, 1), (mem_cylinderBoundary X).2 (Or.inr rfl)⟩, by fun_prop⟩
 
@@ -90,7 +101,9 @@ lemma isEmbedding_cylinderBoundaryι₁ : IsEmbedding (cylinderBoundaryι₁ X) 
     (mem_cylinderBoundary X).2 (Or.inr rfl)
 
 variable {X} in
-/-- The map of cylinder pairs `(X × I, X × ∂I) ⟶ (Y × I, Y × ∂I)` induced by `g : X ⟶ Y`. -/
+/-- The map of cylinder pairs
+$`(X \times I, X \times \partial I) \longrightarrow (Y \times I, Y \times \partial I)` induced by
+$`g : X \longrightarrow Y`. -/
 def cylinderBoundaryPairMap {Y : TopCat.{w}} (g : X ⟶ Y) :
     cylinderBoundaryPair X ⟶ cylinderBoundaryPair Y :=
   TopPair.ofSubsetMap (TopCat.ofHom (g.hom.prodMap (ContinuousMap.id I))) fun _ hp ↦
@@ -135,11 +148,11 @@ lemma cylinderBoundaryι₁_comp_cylinderBoundaryPairMap {Y : TopCat.{w}} (g : X
   ext x
   exact Subtype.ext (TopPair.ofSubsetMap_snd_apply _ _ _)
 
-/-- The projection `X × I ⟶ X`. -/
+/-- The projection $`X \times I \longrightarrow X`. -/
 private def cylinderProj : (cylinderBoundaryPair X).fst ⟶ X :=
   TopCat.ofHom ⟨Prod.fst, continuous_fst⟩
 
-/-- The projection `X × ∂I ⟶ X`. -/
+/-- The projection $`X \times \partial I \longrightarrow X`. -/
 private abbrev cylinderBoundaryProj : (cylinderBoundaryPair X).snd ⟶ X :=
   (cylinderBoundaryPair X).map ≫ cylinderProj X
 
@@ -149,12 +162,13 @@ private lemma cylinderBoundaryι₀_proj : cylinderBoundaryι₀ X ≫ cylinderB
 private lemma cylinderBoundaryι₁_proj : cylinderBoundaryι₁ X ≫ cylinderBoundaryProj X = 𝟙 X :=
   rfl
 
-/-- The triple `(X × I, X × ∂I, X)`, with `X` included as the bottom end. -/
+/-- The triple $`(X \times I, X \times \partial I, X)`, with {lean}`X` included as the bottom end.
+-/
 private abbrev cylinderTriple : TopTriple.{w} :=
   TopTriple.of (cylinderBoundaryι₀ X) (cylinderBoundaryPair X).map
     (isEmbedding_cylinderBoundaryι₀ X) (cylinderBoundaryPair X).isEmbedding_map
 
-/-- The bottom end `X × {0}` of the cylinder. -/
+/-- The bottom end $`X \times \{0\}` of the cylinder. -/
 private def cylinderBottom : Set (X × I) := Prod.snd ⁻¹' {0}
 
 private lemma mem_cylinderBottom {p : X × I} : p ∈ cylinderBottom X ↔ p.2 = 0 := Iff.rfl
@@ -182,8 +196,8 @@ private lemma isZero_singularHomology_cylinderBottom (n : ℕ) :
   exact TopPair.isZero_singularHomology_ofSubset_of_homotopy F hF
     (fun _ ↦ (mem_cylinderBottom X).2 rfl) R n
 
-/-- The pair `(X × I, X × {0})` as a subset pair maps isomorphically onto the total pair of
-`cylinderTriple X`. -/
+/-- The pair $`(X \times I, X \times \{0\})` as a subset pair maps isomorphically onto the total
+pair of {lean}`cylinderTriple X`. -/
 private def cylinderBottomToTotal :
     TopPair.ofSubset (X := TopCat.of (X × I)) (cylinderBottom X) ⟶
       TopTriple.totalPair.obj (cylinderTriple X) :=
@@ -197,27 +211,30 @@ private instance : IsIso (cylinderBottomToTotal X) :=
   TopPair.isIso_of_isIso_fst_of_surjective_snd _ fun x ↦
     ⟨⟨(x, 0), (mem_cylinderBottom X).2 rfl⟩, rfl⟩
 
-/-- The relative homology of `(X × I, X)`, the total pair of `cylinderTriple X`, vanishes. -/
+/-- The relative homology of $`(X \times I, X)`, the total pair of {lean}`cylinderTriple X`,
+vanishes. -/
 private lemma isZero_singularHomology_cylinderTriple_totalPair (n : ℕ) :
     IsZero ((TopTriple.totalPair.obj (cylinderTriple X)).singularHomology R n) :=
   (isZero_singularHomology_cylinderBottom X R n).of_iso
     (asIso (TopPair.singularHomologyMap (cylinderBottomToTotal X) R n)).symm
 
-/-- The connecting morphism `Hₙ₊₁(X × I, X × ∂I) ⟶ Hₙ(X × ∂I, X)` of `cylinderTriple X` is an
-isomorphism, since the total pair has vanishing homology. -/
+/-- The connecting morphism
+$`H_{n+1}(X \times I, X \times \partial I) \longrightarrow H_n(X \times \partial I, X)` of
+{lean}`cylinderTriple X` is an isomorphism, since the total pair has vanishing homology. -/
 private instance isIso_singularHomologyδ_cylinderTriple (n : ℕ) :
     IsIso ((cylinderTriple X).singularHomologyδ R (n + 1) n) :=
   (cylinderTriple X).isIso_singularHomologyδ_of_isZero R (n + 1) n
     (isZero_singularHomology_cylinderTriple_totalPair X R (n + 1))
     (isZero_singularHomology_cylinderTriple_totalPair X R n)
 
-/-- The top end `x ↦ (x, 1)` as a map of pairs `(X, ∅) ⟶ (X × ∂I, X)`. -/
+/-- The top end $`x \mapsto (x, 1)` as a map of pairs
+$`(X, \emptyset) \longrightarrow (X \times \partial I, X)`. -/
 private def cylinderTopToInner :
     TopPair.incl.obj X ⟶ TopTriple.innerPair.obj (cylinderTriple X) :=
   TopPair.ofHom (cylinderBoundaryι₁ X) (TopCat.isInitialPEmpty.to _) (by ext x; induction x)
 
 /-- Excision of the bottom end: the top end induces isomorphisms
-`Hₙ(X) ≅ Hₙ(X, ∅) ⟶ Hₙ(X × ∂I, X)`. -/
+$`H_n(X) \cong H_n(X, \emptyset) \longrightarrow H_n(X \times \partial I, X)`. -/
 private instance isIso_singularHomologyMap_cylinderTopToInner (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (cylinderTopToInner X) R n) := by
   refine TopPair.isIso_singularHomologyMap_of_open_cover R (cylinderTopToInner X)
@@ -237,7 +254,7 @@ private instance isIso_singularHomologyMap_cylinderTopToInner (n : ℕ) :
     · refine Or.inr fun p hp ↦ ⟨p.val.1, Subtype.ext (Prod.ext rfl ?_)⟩
       exact (((mem_cylinderBoundary X).1 p.property).resolve_left (by simpa using hp)).symm
 
-/-- The comparison `Hₙ(X) ⟶ Hₙ(X × ∂I, X)` induced by the top end. -/
+/-- The comparison $`H_n(X) \longrightarrow H_n(X \times \partial I, X)` induced by the top end. -/
 private abbrev cylinderTopComparison (n : ℕ) :
     ((singularHomologyFunctor A n).obj R).obj X ⟶
       (TopTriple.innerPair.obj (cylinderTriple X)).singularHomology R n :=
@@ -252,16 +269,17 @@ private instance (n : ℕ) : IsIso (cylinderTopComparison X R n) := by
   rw [h]
   exact IsIso.comp_isIso' hπ (isIso_singularHomologyMap_cylinderTopToInner X R n)
 
-/-- The relative homology `H₀(X × I, X × ∂I)` vanishes: every point of the cylinder is joined to
-its ends by a path. -/
+/-- The relative homology $`H_0(X \times I, X \times \partial I)` vanishes: every point of the
+cylinder is joined to its ends by a path. -/
 theorem isZero_singularHomology_cylinderBoundaryPair_zero :
     IsZero ((cylinderBoundaryPair X).singularHomology R 0) :=
   (isZero_singularHomology_cylinderTriple_totalPair X R 0).of_epi
     (TopPair.singularHomologyMap (TopTriple.totalToOuter.app (cylinderTriple X)) R 0)
 
-/-- **The homology of a cylinder modulo its ends**: `Hₙ₊₁(X × I, X × ∂I) ≅ Hₙ(X)`.  It is the
-connecting morphism of the triple `(X × I, X × ∂I, X × {0})` followed by the inverse of the map
-`Hₙ(X) ⟶ Hₙ(X × ∂I, X × {0})` induced by the top end. -/
+/-- *The homology of a cylinder modulo its ends*:
+$`H_{n+1}(X \times I, X \times \partial I) \cong H_n(X)`. It is the connecting morphism of the
+triple $`(X \times I, X \times \partial I, X \times \{0\})` followed by the inverse of the map
+$`H_n(X) \longrightarrow H_n(X \times \partial I, X \times \{0\})` induced by the top end. -/
 def singularHomologyCylinderBoundaryPairIso (n : ℕ) :
     (cylinderBoundaryPair X).singularHomology R (n + 1) ≅
       ((singularHomologyFunctor A n).obj R).obj X :=
@@ -275,9 +293,9 @@ private lemma singularHomologyCylinderBoundaryPairIso_hom_comp (n : ℕ) :
   refine Eq.trans ?_ ((cylinderTriple X).singularHomologyδ_eq_comp_singularHomologyπ R (n + 1) n)
   simp [singularHomologyCylinderBoundaryPairIso]
 
-/-- **The connecting morphism of the cylinder pair.**  Under
-`Hₙ₊₁(X × I, X × ∂I) ≅ Hₙ(X)`, the connecting morphism to `Hₙ(X × ∂I)` is the difference of the
-maps induced by the top and bottom ends. -/
+/-- *The connecting morphism of the cylinder pair.* Under
+$`H_{n+1}(X \times I, X \times \partial I) \cong H_n(X)`, the connecting morphism to
+$`H_n(X \times \partial I)` is the difference of the maps induced by the top and bottom ends. -/
 theorem singularHomologyδ_cylinderBoundaryPair (n : ℕ) :
     (cylinderBoundaryPair X).singularHomologyδ R (n + 1) n =
       (singularHomologyCylinderBoundaryPairIso X R n).hom ≫
@@ -321,8 +339,8 @@ theorem singularHomologyδ_cylinderBoundaryPair (n : ℕ) :
     abel
   exact key
 
-/-- The difference of the maps induced by the two ends is a monomorphism: followed by the
-quotient map to `Hₙ(X × ∂I, X × {0})` it is the comparison induced by the top end. -/
+/-- The difference of the maps induced by the two ends is a monomorphism: followed by the quotient
+map to $`H_n(X \times \partial I, X \times \{0\})` it is the comparison induced by the top end. -/
 private lemma mono_singularHomologyMap_cylinderBoundaryι₁_sub (n : ℕ) :
     Mono (((singularHomologyFunctor A n).obj R).map (cylinderBoundaryι₁ X) -
       ((singularHomologyFunctor A n).obj R).map (cylinderBoundaryι₀ X)) := by
@@ -337,7 +355,8 @@ private lemma mono_singularHomologyMap_cylinderBoundaryι₁_sub (n : ℕ) :
     rw [Preadditive.sub_comp, h₀, sub_zero]
   exact mono_of_mono_fac h
 
-/-- **Naturality of `Hₙ₊₁(X × I, X × ∂I) ≅ Hₙ(X)`** in maps `g : X ⟶ Y`. -/
+/-- *Naturality of $`H_{n+1}(X \times I, X \times \partial I) \cong H_n(X)`* in maps
+$`g : X \longrightarrow Y`. -/
 @[reassoc]
 theorem singularHomologyCylinderBoundaryPairIso_hom_naturality {Y : TopCat.{w}} (g : X ⟶ Y)
     (n : ℕ) :

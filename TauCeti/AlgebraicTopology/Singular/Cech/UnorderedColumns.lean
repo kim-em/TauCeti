@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Additivity
 public import TauCeti.AlgebraicTopology.Singular.Cech.DoubleComplex
 
+set_option doc.verso true
+
 /-!
 # Unordered Čech columns
 

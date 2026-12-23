@@ -6,55 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of the fundamental class of the cube at the points of its faces
 
-The connecting morphism `Hₘ₊₂(Iᵐ⁺², ∂Iᵐ⁺²) ⟶ Hₘ₊₁(∂Iᵐ⁺²)` of normalized cubical homology sends the
-class of the identity cube to the class of its boundary, the signed sum `∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ¹)` of
-the faces of the cube (`TauCeti.cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle`). This file reads
-that class in the local homology of `∂Iᵐ⁺²` at a point of the interior of one face.
+The connecting morphism
+$`H_{m+2}(I^{m+2}, \partial I^{m+2}) \longrightarrow H_{m+1}(\partial I^{m+2})` of normalized
+cubical homology sends the class of the identity cube to the class of its boundary, the signed sum
+$`\sum_i (-1)^i (\partial_i^0 - \partial_i^1)` of the faces of the cube
+({name}`TauCeti.cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle`). This file reads that class in
+the local homology of $`\partial I^{m+2}` at a point of the interior of one face.
 
-For `i : Fin (m + 2)` and `t ∈ {0, 1}`, the face `∂ᵢᵗ` of `Iᵐ⁺²` is the cube `x ↦ i.insertNth t x`,
-read in the boundary `∂Iᵐ⁺²` (`TauCeti.cubeBoundaryFace`). Let `a = ∂ᵢᵗ(y)` be the image of a point
-`y` of the interior of `Iᵐ⁺¹`. Every other face misses `a`, and the face `∂ᵢᵗ` carries `∂Iᵐ⁺¹` off
-`a`, so it is a map of pairs `(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {a})`. In the local homology
-`Hₘ₊₁(∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {a}; k)`, with coefficients in any ring `k`, the image of the boundary of the
-fundamental class `[Iᵐ⁺², ∂Iᵐ⁺²]` is therefore the image of the fundamental class
-`[Iᵐ⁺¹, ∂Iᵐ⁺¹]` under this face, with the sign of the face in the boundary of the identity cube:
+For $`i \in \operatorname{Fin}(m + 2)` and $`t \in \{0, 1\}`, the face $`\partial_i^t` of $`I^{m+2}`
+is the cube $`x \mapsto \operatorname{insertNth}(i, t, x)`, read in the boundary $`\partial I^{m+2}`
+({forward}`TauCeti.cubeBoundaryFace`). Let $`a = \partial_i^t(y)` be the image of a point $`y` of
+the interior of $`I^{m+1}`. Every other face misses $`a`, and the face $`\partial_i^t` carries
+$`\partial I^{m+1}` off $`a`, so it is a map of pairs
+$`(I^{m+1}, \partial I^{m+1}) \longrightarrow (\partial I^{m+2}, \partial I^{m+2} \setminus \{a\})`.
+In the local homology $`H_{m+1}(\partial I^{m+2}, \partial I^{m+2} \setminus \{a\}; k)`, with
+coefficients in any ring $`k`, the image of the boundary of the fundamental class
+$`[I^{m+2}, \partial I^{m+2}]` is therefore the image of the fundamental class
+$`[I^{m+1}, \partial I^{m+1}]` under this face, with the sign of the face in the boundary of the
+identity cube:
 
-* `(-1)ⁱ` for the face `t = 0`
-  (`TauCeti.homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_zero`);
-* `-(-1)ⁱ` for the face `t = 1`
-  (`TauCeti.homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_one`).
+* $`(-1)^i` for the face $`t = 0`
+  ({forward}`TauCeti.homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_zero`);
+* $`-(-1)^i` for the face $`t = 1`
+  ({forward}`TauCeti.homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_one`).
 
-This is the cube case of the comparison that fundamental chains of manifolds with corners need
-over the integers: at an interior point of each codimension-one face, the boundary of the
-fundamental class relative to the boundary is compared with the fundamental class of the face, up
-to a sign that integral coefficients see. The face condition of
-`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces` asks for this comparison on the
-compactified trajectory spaces, whose faces are products. Over a ring in which `-1 = 1`, such as
-`ZMod 2`, the signs disappear.
+This is the cube case of the comparison that fundamental chains of manifolds with corners need over
+the integers: at an interior point of each codimension-one face, the boundary of the fundamental
+class relative to the boundary is compared with the fundamental class of the face, up to a sign that
+integral coefficients see. The face condition of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FaceGluing")}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces`
+asks for this comparison on the compactified trajectory spaces, whose faces are products. Over a
+ring in which $`-1 = 1`, such as {lean}`ZMod 2`, the signs disappear.
 
 ## Main definitions
 
-* `TauCeti.cubeBoundaryFace`: the face `∂ᵢᵗ` of `Iᵐ⁺²`, as a singular cube of `∂Iᵐ⁺²`.
-* `TauCeti.cubeBoundaryFaceLocalPair`: the local pair `(∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {∂ᵢᵗ(y)})`.
+* {forward}`TauCeti.cubeBoundaryFace`: the face $`\partial_i^t` of $`I^{m+2}`, as a singular cube of
+  $`\partial I^{m+2}`.
+* {forward}`TauCeti.cubeBoundaryFaceLocalPair`: the local pair
+  $`(\partial I^{m+2}, \partial I^{m+2} \setminus \{\partial_i^t(y)\})`.
 
 ## Main results
 
-* `TauCeti.cubicalBoundaryChainOfCube_upCube`: the boundary of the identity cube of `Iᵐ⁺²` is the
-  signed sum `∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ¹)` of the faces `cubeBoundaryFace`.
-* `TauCeti.homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_zero`,
-  `TauCeti.homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_one`: at an interior
-  point of the face `∂ᵢᵗ`, the boundary of `[Iᵐ⁺², ∂Iᵐ⁺²]` is `(-1)ⁱ`, respectively `-(-1)ⁱ`, times
-  the image of `[Iᵐ⁺¹, ∂Iᵐ⁺¹]` under the face.
+* {forward}`TauCeti.cubicalBoundaryChainOfCube_upCube`: the boundary of the identity cube of
+  $`I^{m+2}` is the signed sum $`\sum_i (-1)^i (\partial_i^0 - \partial_i^1)` of the faces
+  {forward (full := TauCeti.cubeBoundaryFace)}`cubeBoundaryFace`.
+* {forward}`TauCeti.homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_zero`,
+  {forward}`TauCeti.homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_one`: at an
+  interior point of the face $`\partial_i^t`, the boundary of $`[I^{m+2}, \partial I^{m+2}]` is
+  $`(-1)^i`, respectively $`-(-1)^i`, times the image of $`[I^{m+1}, \partial I^{m+1}]` under the
+  face.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II (the boundary of a
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II (the boundary of a
   singular cube).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), Lemma 2.2 (fundamental chains of manifolds with corners).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6.
@@ -77,14 +90,16 @@ section Face
 
 variable (m : ℕ) (i : Fin (m + 2)) {t : I} (ht : t = 0 ∨ t = 1)
 
-/-- The face `∂ᵢᵗ` of the cube `Iᵐ⁺²`, for `t ∈ {0, 1}`: the face `x ↦ i.insertNth t x` of the
-identity cube, read as a singular cube of the boundary `∂Iᵐ⁺²`. -/
+/-- The face $`\partial_i^t` of the cube $`I^{m+2}`, for $`t \in \{0, 1\}`: the face
+$`x \mapsto \operatorname{insertNth}(i, t, x)` of the identity cube, read as a singular cube of the
+boundary $`\partial I^{m+2}`. -/
 def cubeBoundaryFace : SingularCube (cubeBoundaryPair.{u} (m + 1 + 1)).snd (m + 1) :=
   (cubeBoundaryPair.{u} (m + 1 + 1)).liftSnd (SingularCube.face i t
       (upCube.{u} (m + 1 + 1) : SingularCube (cubeBoundaryPair.{u} (m + 1 + 1)).fst (m + 1 + 1)))
     (TopPair.face_mem_range_map (mapsTo_upCube_boundary (m + 1 + 1)) i ht)
 
-/-- The face `∂ᵢᵗ` of the identity cube, lifted to the boundary `∂Iᵐ⁺²`, is `cubeBoundaryFace`. -/
+/-- The face $`\partial_i^t` of the identity cube, lifted to the boundary $`\partial I^{m+2}`, is
+{name}`cubeBoundaryFace`. -/
 theorem liftSnd_face_upCube
     (h : ∀ x, SingularCube.face i t (upCube.{u} (m + 1 + 1) :
       SingularCube (cubeBoundaryPair.{u} (m + 1 + 1)).fst (m + 1 + 1)) x ∈
@@ -95,8 +110,8 @@ theorem liftSnd_face_upCube
       cubeBoundaryFace m i ht :=
   (rfl)
 
-/-- Pushed into the cube `Iᵐ⁺²`, the face `cubeBoundaryFace` is the face `∂ᵢᵗ` of the identity
-cube. -/
+/-- Pushed into the cube $`I^{m+2}`, the face {name}`cubeBoundaryFace` is the face $`\partial_i^t`
+of the identity cube. -/
 theorem map_comp_cubeBoundaryFace :
     (cubeBoundaryPair.{u} (m + 1 + 1)).map.hom.comp (cubeBoundaryFace m i ht) =
       SingularCube.face i t
@@ -105,14 +120,15 @@ theorem map_comp_cubeBoundaryFace :
   rw [← liftSnd_face_upCube m i ht (TopPair.face_mem_range_map (mapsTo_upCube_boundary _) i ht)]
   exact ContinuousMap.ext fun x ↦ TopPair.map_liftSnd (X := cubeBoundaryPair.{u} (m + 1 + 1)) _ _ x
 
-/-- The face `∂ᵢᵗ` sends `x` to the point `i.insertNth t x` of the cube. -/
+/-- The face $`\partial_i^t` sends {lean}`x` to the point
+{lean}`(i.insertNth t x : I^(Fin (m + 2)))` of the cube. -/
 theorem val_cubeBoundaryFace_apply (x : I^(Fin (m + 1))) :
     (cubeBoundaryFace.{u} m i ht x).val = ULift.up (i.insertNth t x) :=
   -- The embedding of `∂Iᵐ⁺²` is the inclusion of the subtype, and the identity cube is `ULift.up`.
   (ContinuousMap.congr_fun (map_comp_cubeBoundaryFace m i ht) x).trans
     (SingularCube.face_apply i t _ x)
 
-/-- The face `∂ᵢᵗ` is injective. -/
+/-- The face $`\partial_i^t` is injective. -/
 theorem cubeBoundaryFace_injective : Function.Injective (cubeBoundaryFace.{u} m i ht) :=
   fun _ _ h ↦ by
     simpa using congrArg ULift.down ((val_cubeBoundaryFace_apply m i ht _).symm.trans
@@ -120,9 +136,9 @@ theorem cubeBoundaryFace_injective : Function.Injective (cubeBoundaryFace.{u} m 
 
 variable {m i ht} {y : I^(Fin (m + 1))}
 
-/-- **The other faces miss the interior points of a face.** For `t, s ∈ {0, 1}` and a face `∂ⱼˢ`
-other than `∂ᵢᵗ`, the face `∂ⱼˢ` misses the image under `∂ᵢᵗ` of every interior point of
-`Iᵐ⁺¹`. -/
+/-- *The other faces miss the interior points of a face.* For $`t, s \in \{0, 1\}` and a face
+$`\partial_j^s` other than $`\partial_i^t`, the face $`\partial_j^s` misses the image under
+$`\partial_i^t` of every interior point of $`I^{m+1}`. -/
 theorem cubeBoundaryFace_ne_of_notMem_boundary (hy : y ∉ Cube.boundary (Fin (m + 1)))
     (j : Fin (m + 2)) {s : I} (hs : s = 0 ∨ s = 1) (hji : j ≠ i ∨ s ≠ t) (x : I^(Fin (m + 1))) :
     cubeBoundaryFace.{u} m j hs x ≠ cubeBoundaryFace.{u} m i ht y := by
@@ -139,14 +155,15 @@ theorem cubeBoundaryFace_ne_of_notMem_boundary (hy : y ∉ Cube.boundary (Fin (m
     rw [Fin.insertNth_apply_succAbove] at h'
     exact hy ⟨j', by rcases hs with rfl | rfl <;> simp [← h']⟩
 
-/-- The local pair `(∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {∂ᵢᵗ(y)})` of the boundary of the cube `Iᵐ⁺²` at the image of a
-point `y` under the face `∂ᵢᵗ`. -/
+/-- The local pair $`(\partial I^{m+2}, \partial I^{m+2} \setminus \{\partial_i^t(y)\})` of the
+boundary of the cube $`I^{m+2}` at the image of a point {lean}`y` under the face $`\partial_i^t`. -/
 abbrev cubeBoundaryFaceLocalPair (i : Fin (m + 2)) (ht : t = 0 ∨ t = 1) (y : I^(Fin (m + 1))) :
     TopPair.{u} :=
   TopPair.ofSubset ({cubeBoundaryFace m i ht y}ᶜ : Set (cubeBoundaryPair.{u} (m + 1 + 1)).snd)
 
-/-- **The face `∂ᵢᵗ` as a map of pairs.** For a point `y` of the interior of `Iᵐ⁺¹`, the face `∂ᵢᵗ`
-carries the boundary `∂Iᵐ⁺¹` into the complement of `∂ᵢᵗ(y)` in `∂Iᵐ⁺²`. -/
+/-- *The face $`\partial_i^t` as a map of pairs.* For a point {lean}`y` of the interior of
+$`I^{m+1}`, the face $`\partial_i^t` carries the boundary $`\partial I^{m+1}` into the complement of
+$`\partial_i^t(y)` in $`\partial I^{m+2}`. -/
 theorem mapsTo_cubeBoundaryFace (hy : y ∉ Cube.boundary (Fin (m + 1))) :
     MapsTo (cubeBoundaryFace m i ht) (Cube.boundary (Fin (m + 1)))
       (range (cubeBoundaryFaceLocalPair.{u} i ht y).map) :=
@@ -161,8 +178,8 @@ section Boundary
 variable (k : Type u) [Ring k] {m : ℕ} (i : Fin (m + 2)) {t : I} (ht : t = 0 ∨ t = 1)
   {y : I^(Fin (m + 1))} (hy : y ∉ Cube.boundary (Fin (m + 1)))
 
-/-- **The boundary of the identity cube of `Iᵐ⁺²`**, as a chain of `∂Iᵐ⁺²`, is the signed sum
-`∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ¹)` of its faces. -/
+/-- *The boundary of the identity cube of $`I^{m+2}`*, as a chain of $`\partial I^{m+2}`, is the
+signed sum $`\sum_i (-1)^i (\partial_i^0 - \partial_i^1)` of its faces. -/
 theorem cubicalBoundaryChainOfCube_upCube (m : ℕ) :
     TopPair.cubicalBoundaryChainOfCube k _ (mapsTo_upCube_boundary.{u} (m + 1 + 1)) =
       ∑ i : Fin (m + 2), (-1 : k) ^ (i : ℕ) •
@@ -171,7 +188,8 @@ theorem cubicalBoundaryChainOfCube_upCube (m : ℕ) :
   TopPair.cubicalBoundaryChainOfCube_def k _ _
 
 include hy in
-/-- A face other than `∂ᵢᵗ` vanishes in the relative chains of `(∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {∂ᵢᵗ(y)})`. -/
+/-- A face other than $`\partial_i^t` vanishes in the relative chains of
+$`(\partial I^{m+2}, \partial I^{m+2} \setminus \{\partial_i^t(y)\})`. -/
 private lemma cubicalChainOfCube_cubeBoundaryFace_eq_zero (j : Fin (m + 2)) {s : I}
     (hs : s = 0 ∨ s = 1) (hji : j ≠ i ∨ s ≠ t) :
     TopPair.cubicalChainOfCube k (P := cubeBoundaryFaceLocalPair i ht y)
@@ -187,9 +205,10 @@ private lemma cubicalChainOfCube_cubeBoundaryFace_eq_zero (j : Fin (m + 2)) {s :
   exact TopPair.cubicalChainOfCube_map_comp_eq_zero k _
 
 include hy in
-/-- **The boundary of the identity cube at a point of a face, at the chain level.** In the relative
-chains of `(∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {∂ᵢᵗ(y)})`, the boundary `∑ⱼ (-1)ʲ (∂ⱼ⁰ - ∂ⱼ¹)` of the identity cube
-of `Iᵐ⁺²` is the term `(-1)ⁱ (∂ᵢ⁰ - ∂ᵢ¹)` of the direction `i` alone. -/
+/-- *The boundary of the identity cube at a point of a face, at the chain level.* In the relative
+chains of $`(\partial I^{m+2}, \partial I^{m+2} \setminus \{\partial_i^t(y)\})`, the boundary
+$`\sum_j (-1)^j (\partial_j^0 - \partial_j^1)` of the identity cube of $`I^{m+2}` is the term
+$`(-1)^i (\partial_i^0 - \partial_i^1)` of the direction {lean}`i` alone. -/
 private lemma cokernel_π_f_cubicalBoundaryChainOfCube_upCube :
     ((cokernel.π ((normalizedCubicalChainComplex k).map
         (cubeBoundaryFaceLocalPair i ht y).map)).f (m + 1)).hom
@@ -209,9 +228,10 @@ private lemma cokernel_π_f_cubicalBoundaryChainOfCube_upCube :
     cubicalChainOfCube_cubeBoundaryFace_eq_zero k i ht hy j _ (.inl hj), sub_zero, smul_zero]
 
 include hy in
-/-- The image of the boundary of the fundamental class of `Iᵐ⁺²` in the local homology at
-`∂ᵢᵗ(y)` is `c` times the image of the fundamental class of `Iᵐ⁺¹` under the face `∂ᵢᵗ`, as soon
-as the same holds for the chains: the boundary of the identity cube is `c` times the face. -/
+/-- The image of the boundary of the fundamental class of $`I^{m+2}` in the local homology at
+$`\partial_i^t(y)` is {lean}`c` times the image of the fundamental class of $`I^{m+1}` under the
+face $`\partial_i^t`, as soon as the same holds for the chains: the boundary of the identity cube is
+{lean}`c` times the face. -/
 private lemma homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_of_eq_smul (c : k)
     (hc : ((cokernel.π ((normalizedCubicalChainComplex k).map
         (cubeBoundaryFaceLocalPair i ht y).map)).f (m + 1)).hom
@@ -254,12 +274,14 @@ private lemma homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_of_
       (congrArg _ (homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle k _ _).symm))
 
 include hy in
-/-- **The boundary of the fundamental class of the cube at a point of a face `∂ᵢ⁰`.** Let `y` be a
-point of the interior of `Iᵐ⁺¹` and `a = ∂ᵢ⁰(y)` the corresponding point of the face
-`x ↦ i.insertNth 0 x` of `Iᵐ⁺²`. In the local homology `Hₘ₊₁(∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {a}; k)`, the image
-of the boundary of the fundamental class `[Iᵐ⁺², ∂Iᵐ⁺²]` is `(-1)ⁱ` times the image of the
-fundamental class `[Iᵐ⁺¹, ∂Iᵐ⁺¹]` under the face, read as a map of pairs
-`(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {a})`. -/
+/-- *The boundary of the fundamental class of the cube at a point of a face $`\partial_i^0`.* Let
+{lean}`y` be a point of the interior of $`I^{m+1}` and $`a = \partial_i^0(y)` the corresponding
+point of the face $`x \mapsto \operatorname{insertNth}(i, 0, x)` of $`I^{m+2}`. In the local
+homology $`H_{m+1}(\partial I^{m+2}, \partial I^{m+2} \setminus \{a\}; k)`, the image of the
+boundary of the fundamental class $`[I^{m+2}, \partial I^{m+2}]` is $`(-1)^i` times the image of the
+fundamental class $`[I^{m+1}, \partial I^{m+1}]` under the face, read as a map of pairs
+$`(I^{m+1}, \partial I^{m+1}) \longrightarrow (\partial I^{m+2}, \partial I^{m+2} \setminus \{a\})`.
+-/
 theorem homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_zero :
     (HomologicalComplex.homologyMap (cokernel.π ((normalizedCubicalChainComplex k).map
         (cubeBoundaryFaceLocalPair i (.inl rfl) y).map)) (m + 1)).hom
@@ -279,12 +301,14 @@ theorem homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_zero
         (.inr zero_ne_one.symm), sub_zero])
 
 include hy in
-/-- **The boundary of the fundamental class of the cube at a point of a face `∂ᵢ¹`.** Let `y` be a
-point of the interior of `Iᵐ⁺¹` and `a = ∂ᵢ¹(y)` the corresponding point of the face
-`x ↦ i.insertNth 1 x` of `Iᵐ⁺²`. In the local homology `Hₘ₊₁(∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {a}; k)`, the image
-of the boundary of the fundamental class `[Iᵐ⁺², ∂Iᵐ⁺²]` is `-(-1)ⁱ` times the image of the
-fundamental class `[Iᵐ⁺¹, ∂Iᵐ⁺¹]` under the face, read as a map of pairs
-`(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (∂Iᵐ⁺², ∂Iᵐ⁺² ∖ {a})`. -/
+/-- *The boundary of the fundamental class of the cube at a point of a face $`\partial_i^1`.* Let
+{lean}`y` be a point of the interior of $`I^{m+1}` and $`a = \partial_i^1(y)` the corresponding
+point of the face $`x \mapsto \operatorname{insertNth}(i, 1, x)` of $`I^{m+2}`. In the local
+homology $`H_{m+1}(\partial I^{m+2}, \partial I^{m+2} \setminus \{a\}; k)`, the image of the
+boundary of the fundamental class $`[I^{m+2}, \partial I^{m+2}]` is $`-(-1)^i` times the image of
+the fundamental class $`[I^{m+1}, \partial I^{m+1}]` under the face, read as a map of pairs
+$`(I^{m+1}, \partial I^{m+1}) \longrightarrow (\partial I^{m+2}, \partial I^{m+2} \setminus \{a\})`.
+-/
 theorem homologyMap_cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle_face_one :
     (HomologicalComplex.homologyMap (cokernel.π ((normalizedCubicalChainComplex k).map
         (cubeBoundaryFaceLocalPair i (.inr rfl) y).map)) (m + 1)).hom

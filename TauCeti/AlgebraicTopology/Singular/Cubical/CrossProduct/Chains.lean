@@ -8,45 +8,56 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalized
 import Mathlib.LinearAlgebra.BilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross product of cubical chains
 
-The cross product of singular cubes (`TauCeti.SingularCube.crossProduct`) extends bilinearly to
-cubical chains,
-`CubicalChain X R p →ₗ[R] CubicalChain Y R q →ₗ[R] CubicalChain (X × Y) R (p + q)`.  It is natural
-in both spaces, and it sends degenerate chains to degenerate chains in each variable, so it
-descends to the normalized chains.  The boundary is a derivation for it, with the Koszul sign:
-`∂ (a × b) = ∂ a × b + (-1) ^ p • (a × ∂ b)` for `a` of degree `p`.
+The cross product of singular cubes ({name}`TauCeti.SingularCube.crossProduct`) extends bilinearly
+to cubical chains, an $`R`-bilinear map, that is, an $`R`-linear map from
+$`\operatorname{CubicalChain}(X, R, p)` to the $`R`-linear maps from
+$`\operatorname{CubicalChain}(Y, R, q)` to $`\operatorname{CubicalChain}(X \times Y, R, p + q)`. It
+is natural in both spaces, and it sends degenerate chains to degenerate chains in each variable, so
+it descends to the normalized chains. The boundary is a derivation for it, with the Koszul sign:
+$`\partial (a \times b) = \partial a \times b + (-1)^p \cdot (a \times \partial b)` for $`a` of
+degree $`p`.
 
-The boundary `CubicalChain.boundary X R R n` is defined on `(n + 1)`-chains, so the Leibniz rule is
-stated for factors of positive degree `p + 1` and `q + 1`, where the product has degree
-`(p + 1) + (q + 1) = (p + q + 1) + 1` after the reindexing `CubicalChain.cast`; the two cases where
-a factor has degree `0` are stated separately.
+The boundary {name (full := TauCeti.CubicalChain.boundary)}`CubicalChain.boundary` applied to $`X`,
+$`R`, $`R`, $`n` is defined on $`(n + 1)`-chains, so the Leibniz rule is stated for factors of
+positive degree $`p + 1` and $`q + 1`, where the product has degree
+$`(p + 1) + (q + 1) = (p + q + 1) + 1` after the reindexing
+{name (full := TauCeti.CubicalChain.cast)}`CubicalChain.cast`; the two cases where a factor has
+degree $`0` are stated separately.
 
 ## Main definitions
 
-* `TauCeti.CubicalChain.crossProduct X Y R p q`: the cross product of cubical chains.
-* `TauCeti.NormalizedCubicalChain.crossProduct X Y R p q`: the cross product of normalized chains.
+* {forward}`TauCeti.CubicalChain.crossProduct` applied to $`X`, $`Y`, $`R`, $`p`, $`q`: the cross
+  product of cubical chains.
+* {forward}`TauCeti.NormalizedCubicalChain.crossProduct` applied to $`X`, $`Y`, $`R`, $`p`, $`q`:
+  the cross product of normalized chains.
 
 ## Main results
 
-* `TauCeti.CubicalChain.crossProduct_single`: the cross product of two cubes.
-* `TauCeti.NormalizedCubicalChain.map_appendHomeomorph_crossProduct_ofCube_id`: the cross product
-  of the identity cubes of `Iᵖ` and `I^q` is the identity cube of `I^(p + q)`.
-* `TauCeti.CubicalChain.map_crossProduct`: naturality.
-* `TauCeti.CubicalChain.crossProduct_left_mem_degenerate`,
-  `TauCeti.CubicalChain.crossProduct_right_mem_degenerate`: degenerate chains go to degenerate
-  chains, so the product descends to `TauCeti.NormalizedCubicalChain.crossProduct`.
-* `TauCeti.CubicalChain.boundary_crossProduct`: the Leibniz rule, with
-  `boundary_crossProduct_zero_left` and `boundary_crossProduct_zero_right` for a factor of
-  degree `0`.
-* `TauCeti.NormalizedCubicalChain.boundary_crossProduct`: the Leibniz rule on normalized chains,
-  with `boundary_crossProduct_zero_left` and `boundary_crossProduct_zero_right`.
+* {forward}`TauCeti.CubicalChain.crossProduct_single`: the cross product of two cubes.
+* {forward}`TauCeti.NormalizedCubicalChain.map_appendHomeomorph_crossProduct_ofCube_id`: the cross
+  product of the identity cubes of $`I^p` and $`I^q` is the identity cube of $`I^{p + q}`.
+* {forward}`TauCeti.CubicalChain.map_crossProduct`: naturality.
+* {forward}`TauCeti.CubicalChain.crossProduct_left_mem_degenerate`,
+  {forward}`TauCeti.CubicalChain.crossProduct_right_mem_degenerate`: degenerate chains go to
+  degenerate chains, so the product descends to
+  {forward}`TauCeti.NormalizedCubicalChain.crossProduct`.
+* {forward}`TauCeti.CubicalChain.boundary_crossProduct`: the Leibniz rule, with
+  {forward}`TauCeti.CubicalChain.boundary_crossProduct_zero_left` and
+  {forward}`TauCeti.CubicalChain.boundary_crossProduct_zero_right` for a factor of degree $`0`.
+* {forward}`TauCeti.NormalizedCubicalChain.boundary_crossProduct`: the Leibniz rule on normalized
+  chains, with {forward}`TauCeti.CubicalChain.boundary_crossProduct_zero_left` and
+  {forward}`TauCeti.CubicalChain.boundary_crossProduct_zero_right`.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -67,7 +78,7 @@ section CrossProduct
 variable {p q : ℕ} (R : Type*) [CommSemiring R]
 
 variable (X Y) in
-/-- The **cross product of cubical chains**, the bilinear extension of the cross product of
+/-- The *cross product of cubical chains*, the bilinear extension of the cross product of
 singular cubes. -/
 def crossProduct (p q : ℕ) :
     CubicalChain X R p →ₗ[R] CubicalChain Y R q →ₗ[R] CubicalChain (X × Y) R (p + q) :=
@@ -129,9 +140,9 @@ section Leibniz
 
 variable {p q : ℕ} (R : Type*) [CommRing R]
 
-/-- **The Leibniz rule for cubes**: the boundary of the cross product of a `(p + 1)`-cube and a
-`(q + 1)`-cube is the sum of the cross products of the boundary of the first factor with the
-second, and of the first factor with the boundary of the second, with the sign `(-1) ^ (p + 1)`. -/
+/-- *The Leibniz rule for cubes*: the boundary of the cross product of a $`(p + 1)`-cube and a
+$`(q + 1)`-cube is the sum of the cross products of the boundary of the first factor with the
+second, and of the first factor with the boundary of the second, with the sign $`(-1)^{p + 1}`. -/
 theorem boundaryCube_crossProduct (c : SingularCube X (p + 1)) (d : SingularCube Y (q + 1)) :
     boundaryCube R (SingularCube.cast (by omega : (p + 1) + (q + 1) = (p + q + 1) + 1)
         (SingularCube.crossProduct c d)) =
@@ -163,8 +174,9 @@ theorem boundaryCube_crossProduct (c : SingularCube X (p + 1)) (d : SingularCube
     map_sub, LinearMap.sub_apply, crossProduct_single, mul_one, cast_single, Finset.smul_sum,
     smul_sub, smul_smul, pow_add, Fin.val_cast, Fin.val_natAdd, Fin.val_castAdd]
 
-/-- **The Leibniz rule for cubical chains**: for `a` of degree `p + 1` and `b` of degree `q + 1`,
-`∂ (a × b) = ∂ a × b + (-1) ^ (p + 1) • (a × ∂ b)`, in degree `p + q + 1`. -/
+/-- *The Leibniz rule for cubical chains*: for {lean}`a` of degree $`p + 1` and {lean}`b` of degree
+$`q + 1`, $`\partial (a \times b) = \partial a \times b + (-1)^{p + 1} \cdot (a \times \partial b)`,
+in degree $`p + q + 1`. -/
 theorem boundary_crossProduct (a : CubicalChain X R (p + 1)) (b : CubicalChain Y R (q + 1)) :
     boundary (X × Y) R R (p + q + 1)
         (cast R (by omega : (p + 1) + (q + 1) = (p + q + 1) + 1)
@@ -226,7 +238,7 @@ theorem boundaryCube_crossProduct_zero_left (c : SingularCube X 0) (d : Singular
   simp only [boundaryCube_def, hB, map_sum, map_smul, map_sub, crossProduct_single, mul_one,
     cast_single]
 
-/-- The Leibniz rule for chains when the second factor has degree `0`. -/
+/-- The Leibniz rule for chains when the second factor has degree $`0`. -/
 theorem boundary_crossProduct_zero_right (a : CubicalChain X R (p + 1))
     (b : CubicalChain Y R 0) :
     boundary (X × Y) R R p (crossProduct X Y R (p + 1) 0 a b) =
@@ -243,7 +255,7 @@ theorem boundary_crossProduct_zero_right (a : CubicalChain X R (p + 1))
       simp only [map_smul, LinearMap.smul_apply, crossProduct_single, boundary_single_one, mul_one,
         boundaryCube_crossProduct_zero_right]
 
-/-- The Leibniz rule for chains when the first factor has degree `0`. -/
+/-- The Leibniz rule for chains when the first factor has degree $`0`. -/
 theorem boundary_crossProduct_zero_left (a : CubicalChain X R 0) (b : CubicalChain Y R (q + 1)) :
     boundary (X × Y) R R q (cast R (by omega : 0 + (q + 1) = q + 1)
         (crossProduct X Y R 0 (q + 1) a b)) =
@@ -271,7 +283,7 @@ open CubicalChain
 variable (R : Type*) [CommRing R]
 
 variable (X Y) in
-/-- The **cross product of normalized cubical chains**, induced by the cross product of the
+/-- The *cross product of normalized cubical chains*, induced by the cross product of the
 unnormalized chains, since degenerate chains go to degenerate chains in each variable. -/
 def crossProduct (p q : ℕ) :
     NormalizedCubicalChain X R p →ₗ[R] NormalizedCubicalChain Y R q →ₗ[R]
@@ -302,10 +314,11 @@ theorem crossProduct_ofCube {p q : ℕ} (c : SingularCube X p) (d : SingularCube
   rw [ofCube_def, ofCube_def, ofCube_def, crossProduct_mk, CubicalChain.crossProduct_single,
     mul_one]
 
-/-- **The cross product of the fundamental chains of `Iᵖ` and `I^q` is the fundamental chain of
-`I^(p + q)`**: pushed to `I^(p + q)` along `Fin.appendHomeomorph : Iᵖ × I^q ≃ₜ I^(p + q)`, the cross
-product of the identity cubes of `Iᵖ` and `I^q` is the identity cube of `I^(p + q)`, on the
-nose. -/
+/-- *The cross product of the fundamental chains of $`I^p` and $`I^q` is the fundamental chain of
+$`I^{p + q}`*: pushed to $`I^{p + q}` along
+{lean}`(Fin.appendHomeomorph (X := I) p q : (Fin p → I) × (Fin q → I) ≃ₜ (Fin (p + q) → I))`, the
+cross product of the identity cubes of $`I^p` and $`I^q` is the identity cube of $`I^{p + q}`, on
+the nose. -/
 theorem map_appendHomeomorph_crossProduct_ofCube_id (p q : ℕ) :
     map R (Fin.appendHomeomorph (X := I) p q).toContinuousMap
         (p + q) (crossProduct (Fin p → I) (Fin q → I) R p q
@@ -325,8 +338,10 @@ theorem map_crossProduct {p q : ℕ} (f : C(X, Z)) (g : C(Y, W)) (a : Normalized
     induction b using Submodule.Quotient.induction_on with
     | H b => simp [CubicalChain.map_crossProduct]
 
-/-- **The Leibniz rule for normalized cubical chains**: for `a` of degree `p + 1` and `b` of degree
-`q + 1`, `∂ (a × b) = ∂ a × b + (-1) ^ (p + 1) • (a × ∂ b)`, in degree `p + q + 1`. -/
+/-- *The Leibniz rule for normalized cubical chains*: for {lean}`a` of degree $`p + 1` and {lean}`b`
+of degree $`q + 1`,
+$`\partial (a \times b) = \partial a \times b + (-1)^{p + 1} \cdot (a \times \partial b)`, in degree
+$`p + q + 1`. -/
 theorem boundary_crossProduct {p q : ℕ} (a : NormalizedCubicalChain X R (p + 1))
     (b : NormalizedCubicalChain Y R (q + 1)) :
     boundary (X × Y) R (p + q + 1)
@@ -342,7 +357,7 @@ theorem boundary_crossProduct {p q : ℕ} (a : NormalizedCubicalChain X R (p + 1
       simp only [crossProduct_mk, boundary_mk, cast_mk, CubicalChain.boundary_crossProduct,
         Submodule.Quotient.mk_add, Submodule.Quotient.mk_smul]
 
-/-- The Leibniz rule for normalized chains when the second factor has degree `0`. -/
+/-- The Leibniz rule for normalized chains when the second factor has degree $`0`. -/
 theorem boundary_crossProduct_zero_right {p : ℕ} (a : NormalizedCubicalChain X R (p + 1))
     (b : NormalizedCubicalChain Y R 0) :
     boundary (X × Y) R p (crossProduct X Y R (p + 1) 0 a b) =
@@ -353,7 +368,7 @@ theorem boundary_crossProduct_zero_right {p : ℕ} (a : NormalizedCubicalChain X
     | H b =>
       simp only [crossProduct_mk, boundary_mk, CubicalChain.boundary_crossProduct_zero_right]
 
-/-- The Leibniz rule for normalized chains when the first factor has degree `0`. -/
+/-- The Leibniz rule for normalized chains when the first factor has degree $`0`. -/
 theorem boundary_crossProduct_zero_left {q : ℕ} (a : NormalizedCubicalChain X R 0)
     (b : NormalizedCubicalChain Y R (q + 1)) :
     boundary (X × Y) R q (cast R (by omega : 0 + (q + 1) = q + 1)

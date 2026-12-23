@@ -15,75 +15,87 @@ public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Pairing
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle map
 
-Let `C` be a preadditive monoidal category with `w`-small coproducts, in which tensoring on either
-side preserves `w`-small coproducts (for instance `ModuleCat k`).  For simplicial sets `K` and `L`
-and objects `R` and `S` of `C`, the shuffle map of Eilenberg and Mac Lane is the morphism of chain
-complexes `SSet.shuffle K L R S` from `K.chainComplex R ⊗ L.chainComplex S`, the tensor product of
-the simplicial chains of the factors, to `(K ⊗ L).chainComplex (R ⊗ S)`, the simplicial chains of
-the product `K × L`.  The tensor product of chain complexes is Mathlib's monoidal structure on
-`ChainComplex C ℕ`, whose differential is `d (a ⊗ b) = d a ⊗ b + (-1)^p a ⊗ d b` for `a` of
-degree `p`.  The shuffle map is the other half, besides the Alexander–Whitney map
-`SSet.alexanderWhitney`, of the Eilenberg–Zilber comparison between chains on a product and tensor
-products of chains.
+Let $`C` be a preadditive monoidal category with $`w`-small coproducts, in which tensoring on either
+side preserves $`w`-small coproducts (for instance {name}`ModuleCat` over a ring $`k`). For
+simplicial sets $`K` and $`L` and objects $`R` and $`S` of $`C`, the shuffle map of Eilenberg and
+Mac Lane is the morphism of chain complexes {forward}`SSet.shuffle` of $`K`, $`L`, $`R` and $`S`
+from $`C(K; R) \otimes C(L; S)`, the tensor product of the simplicial chains of the factors, to
+{name}`SSet.chainComplex` of $`K \otimes L` with coefficients in $`R \otimes S`, the simplicial
+chains of the product $`K \times L`. The tensor product of chain complexes is Mathlib's monoidal
+structure on {name}`ChainComplex` of $`C` indexed by $`\mathbb{N}`, whose differential is
+$`d (a \otimes b) = d a \otimes b + (-1)^p a \otimes d b` for $`a` of degree $`p`. The shuffle map
+is the other half, besides the Alexander–Whitney map
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.AlexanderWhitney")}`SSet.alexanderWhitney`,
+of the Eilenberg–Zilber comparison between chains on a product and tensor products of chains.
 
-The shuffle map is first constructed on the standard simplices.  The shuffle chain
-`SSet.shuffleChain T p q (p + q)` is a `(p + q)`-chain of `Δ[p] ⊗ Δ[q]` with coefficients in `T`.
-Unwinding its recursion, it is the signed sum of the nondegenerate `(p + q)`-simplices of
-`Δ[p] ⊗ Δ[q]`: the monotone lattice paths from `(0, 0)` to `(p, q)`, each with the sign
-`(-1)^N`, where `N` counts the pairs of a vertical step followed, later on the path, by a
-horizontal step.  Here a path is built from its first step: either a horizontal step `(0, 0) →
-(1, 0)` followed by a path from `(1, 0)`, or a vertical step `(0, 0) → (0, 1)` followed by a path
-from `(0, 1)` with the sign `(-1)^p`.  The two cases are the cone from `(0, 0)`
-(`SSet.stdSimplex.prodConeChain`) on the shuffle chains of `Δ[p - 1] ⊗ Δ[q]` and `Δ[p] ⊗ Δ[q - 1]`,
-pushed along the zeroth face maps.  The shuffle map then sends the summand of a `p`-simplex `x` of
-`K` and a `q`-simplex `y` of `L` to the image of the shuffle chain under the map
-`Δ[p] ⊗ Δ[q] ⟶ K ⊗ L` classifying `(x, y)` (`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f`).
-This is the classical formula `x ⊗ y ↦ ∑ ± (s_ν x, s_μ y)` over the `(p, q)`-shuffles `(μ, ν)`,
-the interval case is stated explicitly by `SSet.shuffleChain_right_interval`, while the
-general case uses the recursion.
+The shuffle map is first constructed on the standard simplices. The shuffle chain
+{forward}`SSet.shuffleChain` applied to $`T`, $`p`, $`q` and $`p + q` is a $`(p + q)`-chain of
+$`\Delta[p] \otimes \Delta[q]` with coefficients in $`T`. Unwinding its recursion, it is the signed
+sum of the nondegenerate $`(p + q)`-simplices of $`\Delta[p] \otimes \Delta[q]`: the monotone
+lattice paths from $`(0, 0)` to $`(p, q)`, each with the sign $`(-1)^N`, where $`N` counts the pairs
+of a vertical step followed, later on the path, by a horizontal step. Here a path is built from its
+first step: either a horizontal step $`(0, 0) \to (1, 0)` followed by a path from $`(1, 0)`, or a
+vertical step $`(0, 0) \to (0, 1)` followed by a path from $`(0, 1)` with the sign $`(-1)^p`. The
+two cases are the cone from $`(0, 0)` ({forward}`SSet.stdSimplex.prodConeChain`) on the shuffle
+chains of $`\Delta[p - 1] \otimes \Delta[q]` and $`\Delta[p] \otimes \Delta[q - 1]`, pushed along
+the zeroth face maps. The shuffle map then sends the summand of a $`p`-simplex $`x` of $`K` and a
+$`q`-simplex $`y` of $`L` to the image of the shuffle chain under the map
+$`\Delta[p] \otimes \Delta[q] \longrightarrow K \otimes L` classifying $`(x, y)`
+({forward}`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f`). This is the classical formula
+$`x \otimes y \mapsto \sum \pm (s_\nu(x), s_\mu(y))` over the $`(p, q)`-shuffles $`(\mu, \nu)`, the
+interval case is stated explicitly by {forward}`SSet.shuffleChain_right_interval`, while the general
+case uses the recursion.
 
-The boundary of the cone is `∂ (c σ) = σ - c (∂ σ)` in positive degrees
-(`SSet.stdSimplex.prodConeChain_d`).  An induction on the degree then shows that the boundary of
-the shuffle chain is the alternating sum of its faces in the first factor plus `(-1)^p` times the
-alternating sum of its faces in the second factor, which is exactly the statement that the shuffle
-map is a morphism of chain complexes.
+The boundary of the cone is $`\partial (c \sigma) = \sigma - c (\partial \sigma)` in positive
+degrees ({forward}`SSet.stdSimplex.prodConeChain_d`). An induction on the degree then shows that the
+boundary of the shuffle chain is the alternating sum of its faces in the first factor plus $`(-1)^p`
+times the alternating sum of its faces in the second factor, which is exactly the statement that the
+shuffle map is a morphism of chain complexes.
 
 ## Main definitions and results
 
-* `SSet.stdSimplex.coneChain`: the cone from the vertex `0` on the simplicial chains of `Δ[a]`,
-  with `SSet.stdSimplex.coneChain_d` and `SSet.stdSimplex.coneChain_zero_d` its boundary formulas.
-* `SSet.stdSimplex.prodConeChain`: the cone from the vertex `(0, 0)` on the simplicial chains of
-  `Δ[a] ⊗ Δ[b]`, with `SSet.stdSimplex.prodConeChain_d` its boundary formula.
-* `SSet.shuffleChain`: the shuffle chain of `Δ[p] ⊗ Δ[q]`, with its defining recursion
-  `SSet.shuffleChain_zero_zero`, `SSet.shuffleChain_succ_zero`, `SSet.shuffleChain_zero_succ` and
-  `SSet.shuffleChain_succ_succ`, its values `SSet.shuffleChain_zero_left` on a vertex and a
-  simplex and `SSet.shuffleChain_zero_right` on a simplex and a vertex, its boundary formula
-  `SSet.shuffleChain_d_succ_succ`,
-  `SSet.shuffleChain_d_succ_zero` and `SSet.shuffleChain_d_zero_succ`, and its naturality in the
-  coefficient object.
-* `SSet.shuffleChain_chainComplexMap_braiding`: the swap `Δ[p] ⊗ Δ[q] ⟶ Δ[q] ⊗ Δ[p]` sends the
-  shuffle chain of `Δ[p] ⊗ Δ[q]` to `(-1)^(p * q)` times that of `Δ[q] ⊗ Δ[p]`.
-* `SSet.shuffle`: the shuffle map, a morphism of chain complexes.
-* `SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f`: its value on the summand of a pair of
-  simplices, `SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_zero` in degree zero,
-  `SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd` on a vertex and a simplex followed by
-  the projection to the second factor, `SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst`
-  on a simplex and a vertex followed by the projection to the first factor, and
-  `SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one` on two `1`-simplices.
-* `SSet.shuffle_naturality`: it is natural in both simplicial sets.
-* `SSet.shuffle_coefficient_naturality`: it is natural in both coefficient objects.
+* {forward}`SSet.stdSimplex.coneChain`: the cone from the vertex $`0` on the simplicial chains of
+  $`\Delta[a]`, with {forward}`SSet.stdSimplex.coneChain_d` and
+  {forward}`SSet.stdSimplex.coneChain_zero_d` its boundary formulas.
+* {forward}`SSet.stdSimplex.prodConeChain`: the cone from the vertex $`(0, 0)` on the simplicial
+  chains of $`\Delta[a] \otimes \Delta[b]`, with {forward}`SSet.stdSimplex.prodConeChain_d` its
+  boundary formula.
+* {forward}`SSet.shuffleChain`: the shuffle chain of $`\Delta[p] \otimes \Delta[q]`, with its
+  defining recursion {forward}`SSet.shuffleChain_zero_zero`, {forward}`SSet.shuffleChain_succ_zero`,
+  {forward}`SSet.shuffleChain_zero_succ` and {forward}`SSet.shuffleChain_succ_succ`, its values
+  {forward}`SSet.shuffleChain_zero_left` on a vertex and a simplex and
+  {forward}`SSet.shuffleChain_zero_right` on a simplex and a vertex, its boundary formula
+  {forward}`SSet.shuffleChain_d_succ_succ`, {forward}`SSet.shuffleChain_d_succ_zero` and
+  {forward}`SSet.shuffleChain_d_zero_succ`, and its naturality in the coefficient object.
+* {forward}`SSet.shuffleChain_chainComplexMap_braiding`: the swap
+  $`\Delta[p] \otimes \Delta[q] \longrightarrow \Delta[q] \otimes \Delta[p]` sends the shuffle chain
+  of $`\Delta[p] \otimes \Delta[q]` to $`(-1)^{p \cdot q}` times that of
+  $`\Delta[q] \otimes \Delta[p]`.
+* {forward}`SSet.shuffle`: the shuffle map, a morphism of chain complexes.
+* {forward}`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f`: its value on the summand of a
+  pair of simplices, {forward}`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_zero` in degree
+  zero, {forward}`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd` on a vertex and a
+  simplex followed by the projection to the second factor,
+  {forward}`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst` on a simplex and a vertex
+  followed by the projection to the first factor, and
+  {forward}`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one` on two $`1`-simplices.
+* {forward}`SSet.shuffle_naturality`: it is natural in both simplicial sets.
+* {forward}`SSet.shuffle_coefficient_naturality`: it is natural in both coefficient objects.
 
-* `SSet.shuffleChain_right_interval`: the signed native prism expansion in every degree.
+* {forward}`SSet.shuffleChain_right_interval`: the signed native prism expansion in every degree.
 
 ## References
 
-* S. Eilenberg and S. Mac Lane, *On the groups `H(Π, n)`, I*, Ann. of Math. 58 (1953).
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
-* C. Weibel, *An Introduction to Homological Algebra*, Section 8.5.
+* S. Eilenberg and S. Mac Lane, _On the groups $`H(\Pi, n)`, I_, Ann. of Math. 58 (1953).
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
+* C. Weibel, _An Introduction to Homological Algebra_, Section 8.5.
 -/
 
 public section
@@ -101,8 +113,8 @@ attribute [local instance] HasFiniteBiproducts.of_hasFiniteCoproducts
 
 namespace stdSimplex
 
-/-- The cone from the vertex `0` on a simplex `x` of the standard simplex `Δ[a]`: the simplex
-whose vertices are `0, x 0, …, x m`. -/
+/-- The cone from the vertex $`0` on a simplex {lean}`x` of the standard simplex $`\Delta[a]`: the
+simplex whose vertices are $`0, x 0, \ldots, x m`. -/
 def cone {a m : ℕ} (x : (Δ[a] : SSet.{w}) _⦋m⦌) : (Δ[a] : SSet.{w}) _⦋m + 1⦌ :=
   objMk ⟨Matrix.vecCons 0 x, (monotone_apply x).vecCons (Fin.zero_le _)⟩
 
@@ -113,13 +125,14 @@ lemma cone_apply_zero {a m : ℕ} (x : (Δ[a] : SSet.{w}) _⦋m⦌) : cone x 0 =
 lemma cone_apply_succ {a m : ℕ} (x : (Δ[a] : SSet.{w}) _⦋m⦌) (i : Fin (m + 1)) :
     cone x i.succ = x i := (rfl)
 
-/-- The zeroth face of the cone on `x` is `x`. -/
+/-- The zeroth face of the cone on {lean}`x` is {lean}`x`. -/
 @[simp]
 lemma δ_zero_cone {a m : ℕ} (x : (Δ[a] : SSet.{w}) _⦋m⦌) : Δ[a].δ 0 (cone x) = x := by
   ext j
   simp [δ_apply]
 
-/-- The `(i + 1)`-st face of the cone on `x` is the cone on the `i`-th face of `x`. -/
+/-- The $`(i + 1)`-st face of the cone on {lean}`x` is the cone on the {lean}`i`-th face of
+{lean}`x`. -/
 @[simp]
 lemma δ_succ_cone {a m : ℕ} (x : (Δ[a] : SSet.{w}) _⦋m + 1⦌) (i : Fin (m + 2)) :
     Δ[a].δ i.succ (cone x) = cone (Δ[a].δ i x) := by
@@ -128,15 +141,15 @@ lemma δ_succ_cone {a m : ℕ} (x : (Δ[a] : SSet.{w}) _⦋m + 1⦌) (i : Fin (m
   | zero => simp [δ_apply]
   | succ j => simp [δ_apply, Fin.succ_succAbove_succ]
 
-/-- The second face (index `1`) of the cone on a vertex `x` is the vertex `0`. -/
+/-- The second face (index $`1`) of the cone on a vertex {lean}`x` is the vertex $`0`. -/
 lemma δ_one_cone {a : ℕ} (x : (Δ[a] : SSet.{w}) _⦋0⦌) : Δ[a].δ 1 (cone x) = const a 0 _ := by
   ext j
   fin_cases j
   -- both vertices are `0`
   rfl
 
-/-- The cone on the zeroth face of the top simplex of `Δ[q]` is the top simplex of `Δ[q + 1]`:
-both have the vertices `0, 1, …, q + 1`. -/
+/-- The cone on the zeroth face of the top simplex of $`\Delta[q]` is the top simplex of
+$`\Delta[q + 1]`: both have the vertices $`0, 1, \ldots, q + 1`. -/
 lemma cone_δ_zero_yonedaEquiv_id (q : ℕ) :
     cone ((stdSimplex.δ 0).app _ (yonedaEquiv (𝟙 (Δ[q] : SSet.{w})))) =
       yonedaEquiv (𝟙 (Δ[q + 1] : SSet.{w})) :=
@@ -145,7 +158,7 @@ lemma cone_δ_zero_yonedaEquiv_id (q : ℕ) :
     | zero => rfl
     | succ j => rfl
 
-/-- A map of standard simplices which fixes the vertex `0` commutes with cones. -/
+/-- A map of standard simplices which fixes the vertex $`0` commutes with cones. -/
 lemma map_cone {a b m : ℕ} (g : ⦋a⦌ ⟶ ⦋b⦌) (hg : g.toOrderHom 0 = 0)
     (x : (Δ[a] : SSet.{w}) _⦋m⦌) :
     (stdSimplex.map g).app _ (cone x) = cone ((stdSimplex.map g).app _ x) := by
@@ -155,18 +168,20 @@ lemma map_cone {a b m : ℕ} (g : ⦋a⦌ ⟶ ⦋b⦌) (hg : g.toOrderHom 0 = 0)
   -- both sides are `g` evaluated at the vertex `x j`
   | succ j => rfl
 
-/-- The cone from the vertex `(0, 0)` on a simplex of the product `Δ[a] ⊗ Δ[b]`. -/
+/-- The cone from the vertex $`(0, 0)` on a simplex of the product $`\Delta[a] \otimes \Delta[b]`.
+-/
 def prodCone {a b m : ℕ} (x : ((Δ[a] : SSet.{w}) ⊗ Δ[b]) _⦋m⦌) :
     ((Δ[a] : SSet.{w}) ⊗ Δ[b]) _⦋m + 1⦌ :=
   (cone x.1, cone x.2)
 
-/-- The zeroth face of the cone on a simplex `x` of `Δ[a] ⊗ Δ[b]` is `x`. -/
+/-- The zeroth face of the cone on a simplex {lean}`x` of $`\Delta[a] \otimes \Delta[b]` is
+{lean}`x`. -/
 lemma δ_zero_prodCone {a b m : ℕ} (x : ((Δ[a] : SSet.{w}) ⊗ Δ[b]) _⦋m⦌) :
     ((Δ[a] : SSet.{w}) ⊗ Δ[b]).δ 0 (prodCone x) = x :=
   Prod.ext (δ_zero_cone _) (δ_zero_cone _)
 
-/-- The `(i + 1)`-st face of the cone on a simplex `x` of `Δ[a] ⊗ Δ[b]` is the cone on the `i`-th
-face of `x`. -/
+/-- The $`(i + 1)`-st face of the cone on a simplex {lean}`x` of $`\Delta[a] \otimes \Delta[b]` is
+the cone on the {lean}`i`-th face of {lean}`x`. -/
 lemma δ_succ_prodCone {a b m : ℕ} (x : ((Δ[a] : SSet.{w}) ⊗ Δ[b]) _⦋m + 1⦌) (i : Fin (m + 2)) :
     ((Δ[a] : SSet.{w}) ⊗ Δ[b]).δ i.succ (prodCone x) =
       prodCone (((Δ[a] : SSet.{w}) ⊗ Δ[b]).δ i x) :=
@@ -178,9 +193,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
 
 variable (a b : ℕ) (T : C)
 
-/-- The cone from the vertex `0`, as a map raising the degree of the simplicial chains of `Δ[a]`
-by one.  It is a contracting homotopy in positive degrees (`SSet.stdSimplex.coneChain_d`), and in
-degree zero it contracts onto the vertex `0` (`SSet.stdSimplex.coneChain_zero_d`). -/
+/-- The cone from the vertex $`0`, as a map raising the degree of the simplicial chains of
+$`\Delta[a]` by one. It is a contracting homotopy in positive degrees
+({forward}`SSet.stdSimplex.coneChain_d`), and in degree zero it contracts onto the vertex $`0`
+({forward}`SSet.stdSimplex.coneChain_zero_d`). -/
 def coneChain (m : ℕ) :
     ((Δ[a] : SSet.{w}).chainComplex T).X m ⟶ ((Δ[a] : SSet.{w}).chainComplex T).X (m + 1) :=
   Cofan.IsColimit.desc (isColimitChainComplexXCofan _ T m) fun x ↦
@@ -192,8 +208,9 @@ lemma ιChainComplex_coneChain {m : ℕ} (x : (Δ[a] : SSet.{w}) _⦋m⦌) :
       (Δ[a] : SSet.{w}).ιChainComplex (cone x) :=
   Cofan.IsColimit.fac _ _ x
 
-/-- The cone on the simplicial chains of `Δ[a]` is a contracting homotopy in positive degrees:
-`∂ (c ∘ σ) = σ - c ∘ ∂ σ` for a chain `σ` of positive degree. -/
+/-- The cone on the simplicial chains of $`\Delta[a]` is a contracting homotopy in positive degrees:
+$`\partial (c \circ \sigma) = \sigma - c \circ \partial \sigma` for a chain $`\sigma` of positive
+degree. -/
 lemma coneChain_d (m : ℕ) :
     coneChain a T (m + 1) ≫ ((Δ[a] : SSet.{w}).chainComplex T).d (m + 1 + 1) (m + 1) =
       𝟙 _ - ((Δ[a] : SSet.{w}).chainComplex T).d (m + 1) m ≫ coneChain a T m := by
@@ -205,8 +222,8 @@ lemma coneChain_d (m : ℕ) :
   simp only [Fin.val_succ, pow_succ, mul_neg_one, neg_smul, Finset.sum_neg_distrib,
     sub_eq_add_neg, δ_succ_cone]
 
-/-- The map on the `0`-chains of `Δ[a]` which sends the summand of every vertex to the summand of
-the vertex `0`. -/
+/-- The map on the $`0`-chains of $`\Delta[a]` which sends the summand of every vertex to the
+summand of the vertex $`0`. -/
 def constZeroChain :
     ((Δ[a] : SSet.{w}).chainComplex T).X 0 ⟶ ((Δ[a] : SSet.{w}).chainComplex T).X 0 :=
   Cofan.IsColimit.desc (isColimitChainComplexXCofan _ T 0) fun _ ↦
@@ -218,22 +235,22 @@ lemma ιChainComplex_constZeroChain (x : (Δ[a] : SSet.{w}) _⦋0⦌) :
       (Δ[a] : SSet.{w}).ιChainComplex (const a 0 _) :=
   Cofan.IsColimit.fac _ _ x
 
-/-- In degree zero, the boundary of the cone on a vertex `x` is `x` minus the vertex `0`. -/
+/-- In degree zero, the boundary of the cone on a vertex $`x` is $`x` minus the vertex $`0`. -/
 lemma coneChain_zero_d :
     coneChain a T 0 ≫ ((Δ[a] : SSet.{w}).chainComplex T).d 1 0 = 𝟙 _ - constZeroChain a T := by
   ext x
   simp [ιChainComplex_d, Fin.sum_univ_two, δ_one_cone, sub_eq_add_neg]
 
-/-- Collapsing every vertex onto the vertex `0` kills boundaries. -/
+/-- Collapsing every vertex onto the vertex $`0` kills boundaries. -/
 @[reassoc (attr := simp)]
 lemma d_constZeroChain :
     ((Δ[a] : SSet.{w}).chainComplex T).d 1 0 ≫ constZeroChain a T = 0 := by
   ext x
   simp [Fin.sum_univ_two]
 
-/-- The cone from the vertex `(0, 0)`, as a map raising the degree of the simplicial chains of
-`Δ[a] ⊗ Δ[b]` by one.  It is a contracting homotopy in positive degrees
-(`SSet.stdSimplex.prodConeChain_d`). -/
+/-- The cone from the vertex $`(0, 0)`, as a map raising the degree of the simplicial chains of
+$`\Delta[a] \otimes \Delta[b]` by one.  It is a contracting homotopy in positive degrees
+({forward}`SSet.stdSimplex.prodConeChain_d`). -/
 def prodConeChain (m : ℕ) :
     (((Δ[a] : SSet.{w}) ⊗ Δ[b]).chainComplex T).X m ⟶
       (((Δ[a] : SSet.{w}) ⊗ Δ[b]).chainComplex T).X (m + 1) :=
@@ -246,8 +263,9 @@ lemma ιChainComplex_prodConeChain {m : ℕ} (x : ((Δ[a] : SSet.{w}) ⊗ Δ[b])
       ((Δ[a] : SSet.{w}) ⊗ Δ[b]).ιChainComplex (prodCone x) :=
   Cofan.IsColimit.fac _ _ x
 
-/-- The cone on the simplicial chains of `Δ[a] ⊗ Δ[b]` is a contracting homotopy in positive
-degrees: `∂ (c ∘ σ) = σ - c ∘ ∂ σ` for a chain `σ` of positive degree. -/
+/-- The cone on the simplicial chains of $`\Delta[a] \otimes \Delta[b]` is a contracting homotopy in
+positive degrees: $`\partial (c \circ \sigma) = \sigma - c \circ \partial \sigma` for a chain
+$`\sigma` of positive degree. -/
 lemma prodConeChain_d (m : ℕ) :
     prodConeChain a b T (m + 1) ≫
         (((Δ[a] : SSet.{w}) ⊗ Δ[b]).chainComplex T).d (m + 1 + 1) (m + 1) =
@@ -276,7 +294,8 @@ lemma chainComplexMap_f_prodConeChain {a' b' : ℕ}
   simp only [ι_chainComplexMap_f_assoc]
   rw [ιChainComplex_prodConeChain, ιChainComplex_prodConeChain_assoc, ι_chainComplexMap_f, hf]
 
-/-- The cone on simplicial chains of `Δ[a] ⊗ Δ[b]` is natural in the coefficient object. -/
+/-- The cone on simplicial chains of $`\Delta[a] \otimes \Delta[b]` is natural in the coefficient
+object. -/
 @[reassoc]
 lemma prodConeChain_chainComplexFunctor_map_app_f {T' : C} (u : T ⟶ T') (m : ℕ) :
     prodConeChain a b T m ≫
@@ -318,15 +337,15 @@ private lemma braiding_hom_app_prodCone {p q m : ℕ} (x : ((Δ[p] : SSet.{w}) �
   -- the swap of simplicial sets exchanges the two components of a simplex of the product
   rfl
 
-/-- The step adding a first horizontal edge: the face `δ 0` in the first factor followed by the
-cone from `(0, 0)`. -/
+/-- The step adding a first horizontal edge: the face $`\delta 0` in the first factor followed by
+the cone from $`(0, 0)`. -/
 private def hStep (p q n : ℕ) :
     (((Δ[p] : SSet.{w}) ⊗ Δ[q]).chainComplex T).X n ⟶
       (((Δ[p + 1] : SSet.{w}) ⊗ Δ[q]).chainComplex T).X (n + 1) :=
   (chainComplexMap (stdSimplex.δ 0 ▷ (Δ[q] : SSet.{w})) T).f n ≫ prodConeChain (p + 1) q T n
 
-/-- The step adding a first vertical edge: the face `δ 0` in the second factor followed by the
-cone from `(0, 0)`. -/
+/-- The step adding a first vertical edge: the face $`\delta 0` in the second factor followed by the
+cone from $`(0, 0)`. -/
 private def vStep (p q n : ℕ) :
     (((Δ[p] : SSet.{w}) ⊗ Δ[q]).chainComplex T).X n ⟶
       (((Δ[p] : SSet.{w}) ⊗ Δ[q + 1]).chainComplex T).X (n + 1) :=
@@ -393,8 +412,8 @@ private lemma vStep_whiskerRight_succ (p q n : ℕ) (k : Fin (p + 1)) :
     chainComplexMap_f_comp_assoc, chainComplexMap_f_comp_assoc, ← whisker_exchange]
 
 /-- The first horizontal edge followed by the first vertical face is the first vertical edge
-followed by the first horizontal face: both send a simplex `σ` to the cone on `σ` shifted
-diagonally. -/
+followed by the first horizontal face: both send a simplex $`\sigma` to the cone on $`\sigma`
+shifted diagonally. -/
 @[reassoc]
 private lemma whiskerLeft_hStep (p q n : ℕ) :
     (chainComplexMap ((Δ[p] : SSet.{w}) ◁ stdSimplex.δ 0) T).f n ≫ hStep T p (q + 1) n =
@@ -445,21 +464,23 @@ private lemma vStep_xFaces (p q n : ℕ) :
     Preadditive.comp_zsmul, Preadditive.zsmul_comp, vStep_whiskerRight_succ]
   abel
 
-/-- The unique vertex of `Δ[0] ⊗ Δ[0]`. -/
+/-- The unique vertex of $`\Delta[0] \otimes \Delta[0]`. -/
 private def vertex : ((Δ[0] : SSet.{w}) ⊗ Δ[0]) _⦋0⦌ := (yonedaEquiv (𝟙 _), yonedaEquiv (𝟙 _))
 
 private lemma eq_vertex (x : ((Δ[0] : SSet.{w}) ⊗ Δ[0]) _⦋0⦌) : x = vertex :=
   Prod.ext (stdSimplex.ext _ _ fun _ ↦ Subsingleton.elim (α := Fin 1) _ _)
     (stdSimplex.ext _ _ fun _ ↦ Subsingleton.elim (α := Fin 1) _ _)
 
-/-- **The shuffle chain** of `Δ[p] ⊗ Δ[q]` with coefficients in `T`, a chain of degree
-`n = p + q`.  It is defined by recursion on the first step of a lattice path from `(0, 0)` to
-`(p, q)`: the shuffle chain of `Δ[0] ⊗ Δ[0]` is its unique vertex (`SSet.shuffleChain_zero_zero`),
-and otherwise it is the cone from `(0, 0)` on the shuffle chain of `Δ[p - 1] ⊗ Δ[q]` pushed along
-the zeroth face `Δ[p - 1] ⟶ Δ[p]`, plus `(-1)^p` times the cone on the shuffle chain of
-`Δ[p] ⊗ Δ[q - 1]` pushed along the zeroth face `Δ[q - 1] ⟶ Δ[q]`, where a term is absent when the
-corresponding index is zero (`SSet.shuffleChain_succ_zero`, `SSet.shuffleChain_zero_succ` and
-`SSet.shuffleChain_succ_succ`). -/
+/-- *The shuffle chain* of $`\Delta[p] \otimes \Delta[q]` with coefficients in {lean}`T`, a chain of
+degree $`n = p + q`. It is defined by recursion on the first step of a lattice path from $`(0, 0)`
+to $`(p, q)`: the shuffle chain of $`\Delta[0] \otimes \Delta[0]` is its unique vertex
+({forward}`SSet.shuffleChain_zero_zero`), and otherwise it is the cone from $`(0, 0)` on the shuffle
+chain of $`\Delta[p - 1] \otimes \Delta[q]` pushed along the zeroth face
+$`\Delta[p - 1] \longrightarrow \Delta[p]`, plus $`(-1)^p` times the cone on the shuffle chain of
+$`\Delta[p] \otimes \Delta[q - 1]` pushed along the zeroth face
+$`\Delta[q - 1] \longrightarrow \Delta[q]`, where a term is absent when the corresponding index is
+zero ({forward}`SSet.shuffleChain_succ_zero`, {forward}`SSet.shuffleChain_zero_succ` and
+{forward}`SSet.shuffleChain_succ_succ`). -/
 def shuffleChain : (p q n : ℕ) → p + q = n →
     (T ⟶ (((Δ[p] : SSet.{w}) ⊗ Δ[q]).chainComplex T).X n)
   | 0, 0, 0, _ => ((Δ[0] : SSet.{w}) ⊗ Δ[0]).ιChainComplex vertex
@@ -501,30 +522,31 @@ lemma shuffleChain_chainComplexFunctor_map_app_f {T' : C} (u : T ⟶ T') :
       reassoc_of% (shuffleChain_chainComplexFunctor_map_app_f u (p + 1) q n (by omega))]
   | 0, 0, _ + 1, h | _ + 1, _, 0, h | 0, _ + 1, 0, h => absurd h (by omega)
 
-/-- The shuffle chain of `Δ[0] ⊗ Δ[0]` is its unique vertex. -/
+/-- The shuffle chain of $`\Delta[0] \otimes \Delta[0]` is its unique vertex. -/
 lemma shuffleChain_zero_zero (h : 0 + 0 = 0) (x : ((Δ[0] : SSet.{w}) ⊗ Δ[0]) _⦋0⦌) :
     shuffleChain T 0 0 0 h = ((Δ[0] : SSet.{w}) ⊗ Δ[0]).ιChainComplex x := by
   rw [shuffleChain, eq_vertex x]
 
-/-- The shuffle chain of `Δ[p + 1] ⊗ Δ[0]` is the cone on the shuffle chain of `Δ[p] ⊗ Δ[0]`,
-pushed along the zeroth face of `Δ[p + 1]`. -/
+/-- The shuffle chain of $`\Delta[p + 1] \otimes \Delta[0]` is the cone on the shuffle chain of
+$`\Delta[p] \otimes \Delta[0]`, pushed along the zeroth face of $`\Delta[p + 1]`. -/
 lemma shuffleChain_succ_zero (p n : ℕ) (h : p + 1 + 0 = n + 1) :
     shuffleChain T (p + 1) 0 (n + 1) h = shuffleChain T p 0 n (by omega) ≫
       (chainComplexMap (stdSimplex.δ 0 ▷ (Δ[0] : SSet.{w})) T).f n ≫
         prodConeChain (p + 1) 0 T n := by
   rw [shuffleChain]
 
-/-- The shuffle chain of `Δ[0] ⊗ Δ[q + 1]` is the cone on the shuffle chain of `Δ[0] ⊗ Δ[q]`,
-pushed along the zeroth face of `Δ[q + 1]`. -/
+/-- The shuffle chain of $`\Delta[0] \otimes \Delta[q + 1]` is the cone on the shuffle chain of
+$`\Delta[0] \otimes \Delta[q]`, pushed along the zeroth face of $`\Delta[q + 1]`. -/
 lemma shuffleChain_zero_succ (q n : ℕ) (h : 0 + (q + 1) = n + 1) :
     shuffleChain T 0 (q + 1) (n + 1) h = shuffleChain T 0 q n (by omega) ≫
       (chainComplexMap ((Δ[0] : SSet.{w}) ◁ stdSimplex.δ 0) T).f n ≫
         prodConeChain 0 (q + 1) T n := by
   rw [shuffleChain]
 
-/-- The shuffle chain of `Δ[p + 1] ⊗ Δ[q + 1]` is the cone on the shuffle chain of
-`Δ[p] ⊗ Δ[q + 1]` pushed along the zeroth face of `Δ[p + 1]`, plus `(-1)^(p + 1)` times the cone on
-the shuffle chain of `Δ[p + 1] ⊗ Δ[q]` pushed along the zeroth face of `Δ[q + 1]`. -/
+/-- The shuffle chain of $`\Delta[p + 1] \otimes \Delta[q + 1]` is the cone on the shuffle chain of
+$`\Delta[p] \otimes \Delta[q + 1]` pushed along the zeroth face of $`\Delta[p + 1]`, plus
+$`(-1)^{p + 1}` times the cone on the shuffle chain of $`\Delta[p + 1] \otimes \Delta[q]` pushed
+along the zeroth face of $`\Delta[q + 1]`. -/
 lemma shuffleChain_succ_succ (p q n : ℕ) (h : p + 1 + (q + 1) = n + 1) :
     shuffleChain T (p + 1) (q + 1) (n + 1) h =
       shuffleChain T p (q + 1) n (by omega) ≫
@@ -592,10 +614,12 @@ private lemma prodCone_vertical_top (p : ℕ) (f : (Δ[p] : SSet.{w}) ⟶ Δ[0])
       rw [hi]
       simp [Fin.lt_def, SimplexCategory.coe_δ]
 
-/-- **The shuffle chain of a vertex and a simplex**: the shuffle chain of `Δ[0] ⊗ Δ[q]` is the
-single `q`-simplex whose first component is the constant simplex of `Δ[0]` and whose second
-component is the top simplex of `Δ[q]`. Here it is written as the simplex classified by the map
-`(f, 𝟙) : Δ[q] ⟶ Δ[0] ⊗ Δ[q]`, for the unique map `f : Δ[q] ⟶ Δ[0]`. -/
+/-- *The shuffle chain of a vertex and a simplex*: the shuffle chain of
+$`\Delta[0] \otimes \Delta[q]` is the single {lean}`q`-simplex whose first component is the constant
+simplex of $`\Delta[0]` and whose second component is the top simplex of $`\Delta[q]`. Here it is
+written as the simplex classified by the map
+$`(f, 𝟙) : \Delta[q] \longrightarrow \Delta[0] \otimes \Delta[q]`, for the unique map
+$`f : \Delta[q] \longrightarrow \Delta[0]`. -/
 lemma shuffleChain_zero_left (q : ℕ) (h : 0 + q = q) (f : (Δ[q] : SSet.{w}) ⟶ Δ[0]) :
     shuffleChain T 0 q q h = ((Δ[0] : SSet.{w}) ⊗ Δ[q]).ιChainComplex
       (yonedaEquiv (CartesianMonoidalCategory.lift f (𝟙 _))) := by
@@ -610,10 +634,12 @@ lemma shuffleChain_zero_left (q : ℕ) (h : 0 + q = q) (f : (Δ[q] : SSet.{w}) �
     exact Prod.ext (stdSimplex.ext _ _ fun _ ↦ Subsingleton.elim (α := Fin 1) _ _)
       (stdSimplex.cone_δ_zero_yonedaEquiv_id q)
 
-/-- **The shuffle chain of a simplex and a vertex**: the shuffle chain of `Δ[p] ⊗ Δ[0]` is the
-single `p`-simplex whose first component is the top simplex of `Δ[p]` and whose second component
-is the constant simplex of `Δ[0]`. Here it is written as the simplex classified by the map
-`(𝟙, f) : Δ[p] ⟶ Δ[p] ⊗ Δ[0]`, for the unique map `f : Δ[p] ⟶ Δ[0]`. -/
+/-- *The shuffle chain of a simplex and a vertex*: the shuffle chain of
+$`\Delta[p] \otimes \Delta[0]` is the single {lean}`p`-simplex whose first component is the top
+simplex of $`\Delta[p]` and whose second component is the constant simplex of $`\Delta[0]`. Here it
+is written as the simplex classified by the map
+$`(𝟙, f) : \Delta[p] \longrightarrow \Delta[p] \otimes \Delta[0]`, for the unique map
+$`f : \Delta[p] \longrightarrow \Delta[0]`. -/
 lemma shuffleChain_zero_right (p : ℕ) (h : p + 0 = p) (f : (Δ[p] : SSet.{w}) ⟶ Δ[0]) :
     shuffleChain T p 0 p h = ((Δ[p] : SSet.{w}) ⊗ Δ[0]).ιChainComplex
       (yonedaEquiv (CartesianMonoidalCategory.lift (𝟙 _) f)) := by
@@ -628,7 +654,8 @@ lemma shuffleChain_zero_right (p : ℕ) (h : p + 0 = p) (f : (Δ[p] : SSet.{w}) 
     exact Prod.ext (stdSimplex.cone_δ_zero_yonedaEquiv_id p)
       (stdSimplex.ext _ _ fun _ ↦ Subsingleton.elim (α := Fin 1) _ _)
 
-/-- The swap `Δ[p] ⊗ Δ[q] ⟶ Δ[q] ⊗ Δ[p]` commutes with the cones from `(0, 0)`. -/
+/-- The swap $`\Delta[p] \otimes \Delta[q] \longrightarrow \Delta[q] \otimes \Delta[p]` commutes
+with the cones from $`(0, 0)`. -/
 @[reassoc]
 private lemma prodConeChain_chainComplexMap_braiding (p q m : ℕ) :
     prodConeChain p q T m ≫ (chainComplexMap (β_ (Δ[p] : SSet.{w}) Δ[q]).hom T).f (m + 1) =
@@ -653,10 +680,11 @@ private lemma chainComplexMap_whiskerLeft_braiding (p q n : ℕ) :
         (chainComplexMap (stdSimplex.δ 0 ▷ (Δ[p] : SSet.{w})) T).f n := by
   rw [chainComplexMap_f_comp, chainComplexMap_f_comp, BraidedCategory.braiding_naturality_right]
 
-/-- **The shuffle chain is graded symmetric**: the swap `Δ[p] ⊗ Δ[q] ⟶ Δ[q] ⊗ Δ[p]` sends the
-shuffle chain of `Δ[p] ⊗ Δ[q]` to `(-1)^(p * q)` times the shuffle chain of `Δ[q] ⊗ Δ[p]`. The swap
-exchanges the horizontal and vertical steps of a lattice path, and the sign counts the pairs of a
-horizontal and a vertical step. -/
+/-- *The shuffle chain is graded symmetric*: the swap
+$`\Delta[p] \otimes \Delta[q] \longrightarrow \Delta[q] \otimes \Delta[p]` sends the shuffle chain
+of $`\Delta[p] \otimes \Delta[q]` to $`(-1)^{p \cdot q}` times the shuffle chain of
+$`\Delta[q] \otimes \Delta[p]`. The swap exchanges the horizontal and vertical steps of a lattice
+path, and the sign counts the pairs of a horizontal and a vertical step. -/
 @[reassoc]
 lemma shuffleChain_chainComplexMap_braiding : ∀ (p q n : ℕ) (h : p + q = n),
     shuffleChain T p q n h ≫ (chainComplexMap (β_ (Δ[p] : SSet.{w}) Δ[q]).hom T).f n =
@@ -713,9 +741,10 @@ private lemma prism_horizontal_ι {p : ℕ} (r : Fin (p + 1)) :
   rw [ι_chainComplexMap_f_assoc, stdSimplex.ιChainComplex_prodConeChain,
     prodCone_horizontal_prism]
 
-/-- The shuffle with an interval is its signed sum over Mathlib's actual nondegenerate
-prism simplices, in every degree. The two coordinate maps are given by
-`prodStdSimplex₁.nonDegenerateEquiv_fst` and `prodStdSimplex₁.nonDegenerateEquiv_snd`. -/
+/-- The shuffle with an interval is its signed sum over Mathlib's actual nondegenerate prism
+simplices, in every degree. The two coordinate maps are given by
+{name}`prodStdSimplex₁.nonDegenerateEquiv_fst` and {name}`prodStdSimplex₁.nonDegenerateEquiv_snd`.
+-/
 lemma shuffleChain_right_interval (p : ℕ) (h : p + 1 = p + 1) :
     shuffleChain T p 1 (p + 1) h =
       ∑ r : Fin (p + 1), ((-1 : ℤ) ^ (p + (r : ℕ))) •
@@ -776,7 +805,7 @@ private lemma shuffleChain_d_one_zero (h : 1 + 0 = 0 + 1) :
     (stdSimplex.ext _ _ fun _ ↦ Subsingleton.elim (α := Fin 1) _ _)
 
 /-- The boundary of the shuffle chain: the alternating sum of its faces in the first factor plus
-`(-1)^p` times the alternating sum of its faces in the second factor. -/
+$`(-1)^p` times the alternating sum of its faces in the second factor. -/
 private lemma shuffleChain_d (n : ℕ) : ∀ (p q : ℕ) (h : p + q = n + 1),
     shuffleChain T p q (n + 1) h ≫ (((Δ[p] : SSet.{w}) ⊗ Δ[q]).chainComplex T).d (n + 1) n =
       xFace T p q n h + (-1 : ℤ) ^ p • yFace T p q n h := by
@@ -818,9 +847,9 @@ private lemma shuffleChain_d (n : ℕ) : ∀ (p q : ℕ) (h : p + q = n + 1),
           whiskerLeft_hStep]
         module
 
-/-- The boundary of the shuffle chain of `Δ[p + 1] ⊗ Δ[q + 1]`: the alternating sum of its faces
-in the first factor plus `(-1)^(p + 1)` times the alternating sum of its faces in the second
-factor, each face being the image of a smaller shuffle chain under a face map. -/
+/-- The boundary of the shuffle chain of $`\Delta[p + 1] \otimes \Delta[q + 1]`: the alternating sum
+of its faces in the first factor plus $`(-1)^{p + 1}` times the alternating sum of its faces in the
+second factor, each face being the image of a smaller shuffle chain under a face map. -/
 lemma shuffleChain_d_succ_succ (p q n : ℕ) (h : p + 1 + (q + 1) = n + 1) :
     shuffleChain T (p + 1) (q + 1) (n + 1) h ≫
         (((Δ[p + 1] : SSet.{w}) ⊗ Δ[q + 1]).chainComplex T).d (n + 1) n =
@@ -831,8 +860,8 @@ lemma shuffleChain_d_succ_succ (p q n : ℕ) (h : p + 1 + (q + 1) = n + 1) :
             (chainComplexMap ((Δ[p + 1] : SSet.{w}) ◁ stdSimplex.δ j) T).f n :=
   shuffleChain_d T n (p + 1) (q + 1) h
 
-/-- The boundary of the shuffle chain of `Δ[p + 1] ⊗ Δ[0]`: the alternating sum of its faces in
-the first factor. -/
+/-- The boundary of the shuffle chain of $`\Delta[p + 1] \otimes \Delta[0]`: the alternating sum of
+its faces in the first factor. -/
 lemma shuffleChain_d_succ_zero (p n : ℕ) (h : p + 1 + 0 = n + 1) :
     shuffleChain T (p + 1) 0 (n + 1) h ≫
         (((Δ[p + 1] : SSet.{w}) ⊗ Δ[0]).chainComplex T).d (n + 1) n =
@@ -840,8 +869,8 @@ lemma shuffleChain_d_succ_zero (p n : ℕ) (h : p + 1 + 0 = n + 1) :
         (chainComplexMap (stdSimplex.δ j ▷ (Δ[0] : SSet.{w})) T).f n := by
   rw [shuffleChain_d, yFace, smul_zero, add_zero, xFace, xFaces]
 
-/-- The boundary of the shuffle chain of `Δ[0] ⊗ Δ[q + 1]`: the alternating sum of its faces in
-the second factor. -/
+/-- The boundary of the shuffle chain of $`\Delta[0] \otimes \Delta[q + 1]`: the alternating sum of
+its faces in the second factor. -/
 lemma shuffleChain_d_zero_succ (q n : ℕ) (h : 0 + (q + 1) = n + 1) :
     shuffleChain T 0 (q + 1) (n + 1) h ≫
         (((Δ[0] : SSet.{w}) ⊗ Δ[q + 1]).chainComplex T).d (n + 1) n =
@@ -859,7 +888,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] [Mo
   [∀ (X : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight X)]
   (K L : SSet.{w}) (R S : C)
 
-/-- The degree-`n` component of the shuffle map. -/
+/-- The degree-{lean}`n` component of the shuffle map. -/
 private def shuffleX (n : ℕ) :
     (K.chainComplex R ⊗ L.chainComplex S).X n ⟶ ((K ⊗ L).chainComplex (R ⊗ S)).X n :=
   mapBifunctorDesc fun p q h ↦ tensorChainComplexXDesc fun x y ↦
@@ -913,10 +942,12 @@ private lemma ι_D₂_shuffleX {p q n : ℕ} (x : K _⦋p⦌) (y : L _⦋q⦌) (
     rw [tensorHom_zsmul, Preadditive.zsmul_comp, ι_shuffleX, chainComplexMap_f_comp,
       whiskerLeft_comp_tensorHom, stdSimplex.δ_comp_yonedaEquiv_symm]
 
-/-- **The shuffle map** `C(K; R) ⊗ C(L; S) ⟶ C(K × L; R ⊗ S)` of Eilenberg and Mac Lane.  It sends
-the summand of a `p`-simplex `x` of `K` and a `q`-simplex `y` of `L` to the image of the shuffle
-chain `SSet.shuffleChain (R ⊗ S) p q (p + q)` under the map `Δ[p] ⊗ Δ[q] ⟶ K ⊗ L` classifying
-`(x, y)` (`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f`).  It is a morphism of chain
+/-- *The shuffle map* $`C(K; R) \otimes C(L; S) \longrightarrow C(K \times L; R \otimes S)` of
+Eilenberg and Mac Lane. It sends the summand of a $`p`-simplex $`x` of {lean}`K` and a $`q`-simplex
+$`y` of {lean}`L` to the image of the shuffle chain {name}`SSet.shuffleChain` applied to
+{lean}`R ⊗ S`, $`p`, $`q` and $`p + q` under the map
+$`\Delta[p] \otimes \Delta[q] \longrightarrow K \otimes L` classifying $`(x, y)`
+({forward}`SSet.ιChainComplex_tensorHom_ιChainComplex_shuffle_f`). It is a morphism of chain
 complexes for the Koszul sign rule on the tensor product. -/
 def shuffle : K.chainComplex R ⊗ L.chainComplex S ⟶ (K ⊗ L).chainComplex (R ⊗ S) where
   f := shuffleX K L R S
@@ -931,9 +962,10 @@ def shuffle : K.chainComplex R ⊗ L.chainComplex S ⟶ (K ⊗ L).chainComplex (
     simp only [Preadditive.add_comp, Preadditive.comp_add]
     rw [ι_D₁_shuffleX, ι_D₂_shuffleX]
 
-/-- The shuffle map on the summand of a `p`-simplex `x` of `K` and a `q`-simplex `y` of `L` is the
-image of the shuffle chain of `Δ[p] ⊗ Δ[q]` under the map `Δ[p] ⊗ Δ[q] ⟶ K ⊗ L` classifying
-`(x, y)`. -/
+/-- The shuffle map on the summand of a {lean}`p`-simplex {lean}`x` of {lean}`K` and a
+{lean}`q`-simplex {lean}`y` of {lean}`L` is the image of the shuffle chain of
+$`\Delta[p] \otimes \Delta[q]` under the map
+$`\Delta[p] \otimes \Delta[q] \longrightarrow K \otimes L` classifying $`(x, y)`. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f {p q n : ℕ} (x : K _⦋p⦌) (y : L _⦋q⦌)
     (h : p + q = n) :
@@ -943,8 +975,8 @@ lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f {p q n : ℕ} (x : K _�
         (chainComplexMap (yonedaEquiv.symm x ⊗ₘ yonedaEquiv.symm y) (R ⊗ S)).f n :=
   ι_shuffleX K L R S x y h
 
-/-- In degree zero, the shuffle map sends the summand of a pair of vertices `(x, y)` to the summand
-of the vertex `(x, y)` of `K × L`. -/
+/-- In degree zero, the shuffle map sends the summand of a pair of vertices $`(x, y)` to the summand
+of the vertex $`(x, y)` of $`K \times L`. -/
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_zero (x : K _⦋0⦌) (y : L _⦋0⦌) :
     (K.ιChainComplex x ⊗ₘ L.ιChainComplex y) ≫
         ιTensorObj (K.chainComplex R) (L.chainComplex S) 0 0 0 rfl ≫ (shuffle K L R S).f 0 =
@@ -956,8 +988,9 @@ lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_zero (x : K _⦋0⦌) (y
   -- under the maps classifying `x` and `y`
   exact congrArg _ (Prod.ext (yonedaEquiv_symm_app_id x) (yonedaEquiv_symm_app_id y))
 
-/-- In bidegree `(0, q)`, the shuffle map followed by the projection `K × L ⟶ L` sends the summand
-of a vertex `x` of `K` and a `q`-simplex `y` of `L` to the summand of `y`: the shuffle product of a
+/-- In bidegree $`(0, q)`, the shuffle map followed by the projection
+$`K \times L \longrightarrow L` sends the summand of a vertex {lean}`x` of {lean}`K` and a
+{lean}`q`-simplex {lean}`y` of {lean}`L` to the summand of {lean}`y`: the shuffle product of a
 vertex with a simplex projects onto that simplex. -/
 @[reassoc]
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd {q : ℕ} (x : K _⦋0⦌) (y : L _⦋q⦌) :
@@ -971,9 +1004,10 @@ lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_snd {q : ℕ} (x : K _�
     chainComplexMap_f_comp, ι_chainComplexMap_f]
   exact congrArg _ (yonedaEquiv_symm_app_id y)
 
-/-- In bidegree `(p, 0)`, the shuffle map followed by the projection `K × L ⟶ K` sends the summand
-of a `p`-simplex `x` of `K` and a vertex `y` of `L` to the summand of `x`: the shuffle product of a
-simplex with a vertex projects onto that simplex. -/
+/-- In bidegree $`(p, 0)`, the shuffle map followed by the projection
+$`K \times L \longrightarrow K` sends the summand of a {lean}`p`-simplex {lean}`x` of {lean}`K` and
+a vertex {lean}`y` of {lean}`L` to the summand of {lean}`x`: the shuffle product of a simplex with a
+vertex projects onto that simplex. -/
 @[reassoc]
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst {p : ℕ} (x : K _⦋p⦌) (y : L _⦋0⦌) :
     (K.ιChainComplex x ⊗ₘ L.ιChainComplex y) ≫
@@ -986,9 +1020,9 @@ lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_fst {p : ℕ} (x : K _�
     chainComplexMap_f_comp, ι_chainComplexMap_f]
   exact congrArg _ (yonedaEquiv_symm_app_id x)
 
-/-- In bidegree `(1, 1)`, the shuffle map sends the summand of a pair of `1`-simplices `(x, y)` to
-`(s₁ x, s₀ y) - (s₀ x, s₁ y)`, the classical formula for the shuffle product of two
-`1`-simplices. -/
+/-- In bidegree $`(1, 1)`, the shuffle map sends the summand of a pair of $`1`-simplices $`(x, y)`
+to $`(s_1 x, s_0 y) - (s_0 x, s_1 y)`, the classical formula for the shuffle product of two
+$`1`-simplices. -/
 @[reassoc]
 lemma ιChainComplex_tensorHom_ιChainComplex_shuffle_f_one_one (x : K _⦋1⦌) (y : L _⦋1⦌) :
     (K.ιChainComplex x ⊗ₘ L.ιChainComplex y) ≫

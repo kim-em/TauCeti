@@ -10,34 +10,45 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.Geometry.Convex.ConvexSpace.CellBall
 import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric realization of simplex boundaries
 
 This file identifies the geometric realization of each simplex boundary inclusion
-`|∂Δ[n].ι| : |∂Δ[n]| ⟶ |Δ[n]|` with the standard sphere-to-disk inclusion
-`TopCat.diskBoundaryInclusion n : ∂𝔻 n ⟶ 𝔻 n` in `Arrow TopCat`.
+$`|\iota_{\partial\Delta[n]}| : |\partial\Delta[n]| \to |\Delta[n]|` with the standard
+sphere-to-disk inclusion
+{forward_lean}`(TopCat.diskBoundaryInclusion n : TopCat.diskBoundary n ⟶ TopCat.disk n)` in
+{lean}`CategoryTheory.Arrow TopCat`.
 
-Because `SSet.toTop` is a left adjoint, it preserves the multicoequalizer presentation
-`SSet.boundary.isColimit` of `∂Δ[n + 1]` by its codimension-one faces. From this presentation we
-deduce that `|∂Δ[n]|` is compact, that `|∂Δ[n].ι|` is a closed embedding, and that under
-`SimplexCategory.toTopHomeo ⦋n⦌` its image is precisely the simplicial boundary of the ordered
-standard `n`-simplex, i.e. the points with a vanishing barycentric weight. Composing with
-`TauCeti.standardCellBallToOrderedSimplex` and `TauCeti.diskHomeomorphClosedBall` identifies the
-realized boundary inclusion with `TopCat.diskBoundaryInclusion n`
-(`SSet.toTopBoundaryInclusionArrowIso`).
+Because {name}`SSet.toTop` is a left adjoint, it preserves the multicoequalizer presentation
+{name}`SSet.boundary.isColimit` of $`\partial\Delta[n + 1]` by its codimension-one faces. From this
+presentation we deduce that $`|\partial\Delta[n]|` is compact, that $`|\iota_{\partial\Delta[n]}|`
+is a closed embedding, and that under {name}`SimplexCategory.toTopHomeo` at $`[n]` its image is
+precisely the simplicial boundary of the ordered standard $`n`-simplex, i.e. the points with a
+vanishing barycentric weight. Composing with {name}`TauCeti.standardCellBallToOrderedSimplex` and
+{name}`TauCeti.diskHomeomorphClosedBall` identifies the realized boundary inclusion with
+{forward_lean}`TopCat.diskBoundaryInclusion n` ({forward}`SSet.toTopBoundaryInclusionArrowIso`).
 
 ## Main definitions and results
 
-* `SSet.isClosedEmbedding_toTop_map_boundary_ι`: `|∂Δ[n].ι|` is a closed embedding.
-* `SSet.range_toTopHomeo_comp_toTop_map_boundary_ι`: the image of `|∂Δ[n].ι|` in
-  `StdSimplex ℝ (Fin (n + 1))` consists of the points with a vanishing barycentric weight.
-* `SSet.toTopStdSimplexIsoDisk`: the isomorphism `|Δ[n]| ≅ 𝔻 n` in `TopCat` induced by
-  `TauCeti.standardCellBallToOrderedSimplex n` and `TauCeti.diskHomeomorphClosedBall n`.
-* `SSet.toTopBoundaryIsoDiskBoundary`: the restriction of `SSet.toTopStdSimplexIsoDisk` identifying
-  `|∂Δ[n]| ≅ ∂𝔻 n` in `TopCat`.
-* `SSet.toTopBoundaryInclusionArrowIso`: the induced arrow isomorphism
-  `Arrow.mk |∂Δ[n].ι| ≅ Arrow.mk (TopCat.diskBoundaryInclusion n)`.
+* {forward}`SSet.isClosedEmbedding_toTop_map_boundary_ι`: $`|\iota_{\partial\Delta[n]}|` is a closed
+  embedding.
+* {forward}`SSet.range_toTopHomeo_comp_toTop_map_boundary_ι`: the image of
+  $`|\iota_{\partial\Delta[n]}|` in
+  $`\operatorname{StdSimplex}(\mathbb{R}, \operatorname{Fin}(n + 1))` consists of the points with a
+  vanishing barycentric weight.
+* {forward}`SSet.toTopStdSimplexIsoDisk`: the isomorphism $`|\Delta[n]| \cong \mathbb{D} n` in
+  {name}`TopCat` induced by {forward_lean}`TauCeti.standardCellBallToOrderedSimplex n` and
+  {forward_lean}`TauCeti.diskHomeomorphClosedBall n`.
+* {forward}`SSet.toTopBoundaryIsoDiskBoundary`: the restriction of
+  {forward}`SSet.toTopStdSimplexIsoDisk` identifying
+  $`|\partial\Delta[n]| \cong \partial\mathbb{D} n` in {name}`TopCat`.
+* {forward}`SSet.toTopBoundaryInclusionArrowIso`: the induced arrow isomorphism
+  {forward_lean}`CategoryTheory.Arrow.mk (SSet.toTop.map (SSet.boundary n).ι) ≅
+  CategoryTheory.Arrow.mk (TopCat.diskBoundaryInclusion n)`.
 -/
 
 public section
@@ -50,20 +61,20 @@ universe u
 
 namespace SSet
 
-/-- The geometric realization of `∂Δ[0]` is empty. -/
+/-- The geometric realization of $`\partial\Delta[0]` is empty. -/
 instance isEmpty_toTop_boundary_zero : IsEmpty |(∂Δ[0] : SSet.{u})| :=
   Concrete.empty_of_initial_of_preserves |(∂Δ[0] : SSet.{u})|
     ⟨(isInitialToTopBot (Δ[0] : SSet.{u})).ofIso
       (toTop.mapIso (Subcomplex.eqToIso boundary_zero).symm)⟩
 
-/-- Every point of `|∂Δ[n + 1]|` lies in the image of one of the codimension-one faces
-`|boundary.ι j| : |Δ[n]| ⟶ |∂Δ[n + 1]|`. -/
+/-- Every point of $`|\partial\Delta[n + 1]|` lies in the image of one of the codimension-one faces
+$`|\iota_j| : |\Delta[n]| \to |\partial\Delta[n + 1]|`. -/
 lemma exists_toTop_map_stdSimplex_boundary_ι_eq {n : ℕ} (x : |(∂Δ[n + 1] : SSet.{u})|) :
     ∃ (j : Fin (n + 2)) (z : |(Δ[n] : SSet.{u})|),
       toTop.map (boundary.ι j) z = x :=
   exists_map_stdSimplex_boundary_ι_eq (toTop ⋙ forget TopCat) x
 
-/-- The geometric realization of `∂Δ[n]` is compact. -/
+/-- The geometric realization of $`\partial\Delta[n]` is compact. -/
 instance compactSpace_toTop_boundary (n : ℕ) : CompactSpace |(∂Δ[n] : SSet.{u})| := by
   cases n with
   | zero => infer_instance
@@ -120,7 +131,8 @@ private lemma toTop_map_stdSimplex_boundary_ι_eq_of_lt {m : ℕ} {j k : Fin (m 
     simp only [Functor.map_comp, ConcreteCategory.comp_apply] at hpt
     rw [hz₁, hz₂, hpt]
 
-/-- The geometric realization of the boundary inclusion `∂Δ[n].ι : ∂Δ[n] ⟶ Δ[n]` is injective. -/
+/-- The geometric realization of the boundary inclusion
+{lean}`(∂Δ[n].ι : (∂Δ[n] : SSet.{u}) ⟶ Δ[n])` is injective. -/
 lemma toTop_map_boundary_ι_injective (n : ℕ) :
     Function.Injective (toTop.map (∂Δ[n].ι : (∂Δ[n] : SSet.{u}) ⟶ Δ[n])) := by
   cases n with
@@ -139,14 +151,15 @@ lemma toTop_map_boundary_ι_injective (n : ℕ) :
       rw [hz]
     · exact (toTop_map_stdSimplex_boundary_ι_eq_of_lt hkj hmap.symm).symm
 
-/-- The geometric realization of the boundary inclusion `∂Δ[n].ι : ∂Δ[n] ⟶ Δ[n]` is a closed
-embedding. -/
+/-- The geometric realization of the boundary inclusion
+{lean}`(∂Δ[n].ι : (∂Δ[n] : SSet.{u}) ⟶ Δ[n])` is a closed embedding. -/
 theorem isClosedEmbedding_toTop_map_boundary_ι (n : ℕ) :
     Topology.IsClosedEmbedding (toTop.map (∂Δ[n].ι : (∂Δ[n] : SSet.{u}) ⟶ Δ[n])) :=
   (toTop.map ∂Δ[n].ι).hom.continuous.isClosedEmbedding (toTop_map_boundary_ι_injective n)
 
-/-- Under `SimplexCategory.toTopHomeo ⦋n⦌`, the image of `|∂Δ[n].ι|` consists of the points of
-the ordered standard `n`-simplex with a vanishing barycentric weight. -/
+/-- Under {lean}`SimplexCategory.toTopHomeo ⦋n⦌`, the image of $`|\iota_{\partial\Delta[n]}|`
+consists of the points of the ordered standard {lean}`n`-simplex with a vanishing barycentric
+weight. -/
 lemma range_toTopHomeo_comp_toTop_map_boundary_ι (n : ℕ) :
     Set.range (⦋n⦌.toTopHomeo ∘ toTop.map (∂Δ[n].ι : (∂Δ[n] : SSet.{u}) ⟶ Δ[n])) =
       Set.ofPred fun y : StdSimplex ℝ (Fin (n + 1)) ↦ ∃ i, y.weights i = 0 := by
@@ -176,26 +189,29 @@ lemma range_toTopHomeo_comp_toTop_map_boundary_ι (n : ℕ) :
       simp only [Function.comp_apply, toTopHomeo_toTop_map_boundary_ι_stdSimplex_boundary_ι,
         Homeomorph.apply_symm_apply]
 
-/-- The isomorphism `|Δ[n]| ≅ 𝔻 n` in `TopCat` obtained by composing
-`SimplexCategory.toTopHomeo ⦋n⦌` with the inverses of the explicit radial homeomorphism
-`TauCeti.standardCellBallToOrderedSimplex n` and the chosen homeomorphism
-`TauCeti.diskHomeomorphClosedBall n`. -/
+/-- The isomorphism $`|\Delta[n]| \cong \mathbb{D} n` in {name}`TopCat` obtained by composing
+{lean}`SimplexCategory.toTopHomeo ⦋n⦌` with the inverses of the explicit radial homeomorphism
+{lean}`TauCeti.standardCellBallToOrderedSimplex n` and the chosen homeomorphism
+{lean}`TauCeti.diskHomeomorphClosedBall n`. -/
 def toTopStdSimplexIsoDisk (n : ℕ) : |(Δ[n] : SSet.{u})| ≅ TopCat.disk.{u} n :=
   TopCat.isoOfHomeo <|
     (SimplexCategory.toTopHomeo.{u} ⦋n⦌).trans <|
       (TauCeti.standardCellBallToOrderedSimplex n).symm.trans
         (TauCeti.diskHomeomorphClosedBall.{u} n).symm
 
-/-- Reading `(toTopStdSimplexIsoDisk n).hom x` through `TauCeti.diskHomeomorphClosedBall n`
-applies `(standardCellBallToOrderedSimplex n).symm` to the barycentric coordinates of `x`. -/
+/-- Reading {lean}`(toTopStdSimplexIsoDisk n).hom x` through
+{lean}`TauCeti.diskHomeomorphClosedBall n` applies
+{lean}`(TauCeti.standardCellBallToOrderedSimplex n).symm` to the barycentric coordinates of
+{lean}`x`. -/
 @[simp]
 lemma diskHomeomorphClosedBall_toTopStdSimplexIsoDisk_hom_apply (n : ℕ) (x : |(Δ[n] : SSet.{u})|) :
     TauCeti.diskHomeomorphClosedBall.{u} n ((toTopStdSimplexIsoDisk.{u} n).hom x) =
       (TauCeti.standardCellBallToOrderedSimplex n).symm (⦋n⦌.toTopHomeo x) := by
   simp [toTopStdSimplexIsoDisk]
 
-/-- Reading the inverse of `toTopStdSimplexIsoDisk n` through `TauCeti.diskHomeomorphClosedBall n`
-cancels the ball-to-disk comparison and recovers `standardCellBallToOrderedSimplex n`. -/
+/-- Reading the inverse of {lean}`toTopStdSimplexIsoDisk n` through
+{lean}`TauCeti.diskHomeomorphClosedBall n` cancels the ball-to-disk comparison and recovers
+$`\operatorname{standardCellBallToOrderedSimplex}(n)`. -/
 @[simp]
 lemma toTopStdSimplexIsoDisk_inv_diskHomeomorphClosedBall_symm (n : ℕ)
     (x : closedBall (0 : Fin n → ℝ) 1) :
@@ -227,8 +243,8 @@ private lemma range_toTopBoundary_toDisk_eq (n : ℕ) :
     TauCeti.exists_weights_standardCellBallToOrderedSimplex_eq_zero_iff,
     TauCeti.norm_diskHomeomorphClosedBall_eq_one_iff]
 
-/-- The isomorphism `|∂Δ[n]| ≅ ∂𝔻 n` in `TopCat` obtained by restricting
-`toTopStdSimplexIsoDisk n` to the simplicial and disk boundaries. -/
+/-- The isomorphism $`|\partial\Delta[n]| \cong \partial\mathbb{D} n` in {name}`TopCat` obtained by
+restricting {lean}`toTopStdSimplexIsoDisk n` to the simplicial and disk boundaries. -/
 def toTopBoundaryIsoDiskBoundary (n : ℕ) :
     |(∂Δ[n] : SSet.{u})| ≅ TopCat.diskBoundary.{u} n :=
   TopCat.isoOfHomeo <|
@@ -237,8 +253,8 @@ def toTopBoundaryIsoDiskBoundary (n : ℕ) :
     (Homeomorph.setCongr (range_toTopBoundary_toDisk_eq.{u} n)).trans
       (TauCeti.TopCat.isClosedEmbedding_diskBoundaryInclusion.{u} n).isEmbedding.toHomeomorph.symm
 
-/-- The boundary isomorphism `toTopBoundaryIsoDiskBoundary n` commutes with the boundary inclusions
-into `|Δ[n]|` and `𝔻 n`. -/
+/-- The boundary isomorphism {lean}`toTopBoundaryIsoDiskBoundary n` commutes with the boundary
+inclusions into $`|\Delta[n]|` and $`\mathbb{D} n`. -/
 @[reassoc (attr := simp)]
 lemma toTopBoundaryIsoDiskBoundary_hom_comp_diskBoundaryInclusion (n : ℕ) :
     (toTopBoundaryIsoDiskBoundary.{u} n).hom ≫ TopCat.diskBoundaryInclusion.{u} n =
@@ -254,9 +270,11 @@ lemma toTopBoundaryIsoDiskBoundary_hom_comp_diskBoundaryInclusion (n : ℕ) :
   -- and `hcomp.toHomeomorph_apply_coe` unwraps the embedding's `.toHomeomorph` coercion.
   exact (hcomp.toHomeomorph_apply_coe x).trans rfl
 
-/-- The isomorphism in `Arrow TopCat` identifying the realized simplex boundary inclusion
-`|∂Δ[n].ι| : |∂Δ[n]| ⟶ |Δ[n]|` with the standard sphere-to-disk inclusion
-`TopCat.diskBoundaryInclusion n : ∂𝔻 n ⟶ 𝔻 n`, induced by `toTopStdSimplexIsoDisk n`. -/
+/-- The isomorphism in {lean}`Arrow TopCat` identifying the realized simplex boundary inclusion
+$`|\iota_{\partial\Delta[n]}| : |\partial\Delta[n]| \to |\Delta[n]|` with the standard
+sphere-to-disk inclusion
+{lean}`(TopCat.diskBoundaryInclusion n : TopCat.diskBoundary n ⟶ TopCat.disk n)`, induced by
+{lean}`toTopStdSimplexIsoDisk n`. -/
 def toTopBoundaryInclusionArrowIso (n : ℕ) :
     Arrow.mk (toTop.map (∂Δ[n].ι : (∂Δ[n] : SSet.{u}) ⟶ Δ[n])) ≅
       Arrow.mk (TopCat.diskBoundaryInclusion.{u} n) :=

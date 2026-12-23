@@ -12,35 +12,39 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Topology.Category.TopCat.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized cubical chain complex functor
 
-The normalized cubical chains of a topological space, with their boundary, form a chain complex
-of modules over the coefficient ring, and continuous maps induce chain maps.  This packages the
-concrete normalized cubical chains of `TauCeti.AlgebraicTopology.Singular.Cubical.Normalized` as a
-functor `TopCat ⥤ ChainComplex (ModuleCat R) ℕ`, the form in which they are compared with the
-simplicial singular chain complex. The raw cubical chains, degenerate cubes included, likewise form
-a functor, with the normalization quotient a natural chain map onto the normalized chains.
+The normalized cubical chains of a topological space, with their boundary, form a chain complex of
+modules over the coefficient ring, and continuous maps induce chain maps. This packages the concrete
+normalized cubical chains of {module}`TauCeti.AlgebraicTopology.Singular.Cubical.Normalized` as a
+functor from {name}`TopCat` to {name}`ChainComplex` of {name}`ModuleCat` $`R`, indexed by
+$`\mathbb{N}`, the form in which they are compared with the simplicial singular chain complex. The
+raw cubical chains, degenerate cubes included, likewise form a functor, with the normalization
+quotient a natural chain map onto the normalized chains.
 
 ## Main definitions
 
-* `TauCeti.normalizedCubicalChainComplex R`: the functor sending a space to its normalized cubical
-  chain complex with coefficients in `R`.
-* `TauCeti.rawCubicalChainComplex k`: the raw cubical chain complex functor.
-* `TauCeti.rawCubicalChainComplexπ k`: the normalization quotient, a natural chain map to the
-  normalized cubical chains.
+* {forward}`TauCeti.normalizedCubicalChainComplex` $`R`: the functor sending a space to its
+  normalized cubical chain complex with coefficients in $`R`.
+* {forward}`TauCeti.rawCubicalChainComplex` $`k`: the raw cubical chain complex functor.
+* {forward}`TauCeti.rawCubicalChainComplexπ` $`k`: the normalization quotient, a natural chain map
+  to the normalized cubical chains.
 
 ## Main results
 
-* `TauCeti.isZero_normalizedCubicalChainComplex_obj_of_isEmpty`: the normalized cubical chains of
-  an empty space vanish.
-* `TauCeti.isZero_normalizedCubicalChainComplex_homology_of_isEmpty`: and so does its normalized
-  cubical homology.
-* `TauCeti.NormalizedCubicalChain.exists_boundary_eq_of_isZero_homology`: if the normalized
-  cubical homology vanishes in dimension `n + 1`, every `(n + 1)`-cycle is a boundary.
-* `TauCeti.normalizedCubicalChainComplex_homologyπ_eq_iff`: two cycles have the same homology
-  class exactly when the difference of their chains is a boundary.
+* {forward}`TauCeti.isZero_normalizedCubicalChainComplex_obj_of_isEmpty`: the normalized cubical
+  chains of an empty space vanish.
+* {forward}`TauCeti.isZero_normalizedCubicalChainComplex_homology_of_isEmpty`: and so does its
+  normalized cubical homology.
+* {forward}`TauCeti.NormalizedCubicalChain.exists_boundary_eq_of_isZero_homology`: if the normalized
+  cubical homology vanishes in dimension $`n + 1`, every $`(n + 1)`-cycle is a boundary.
+* {forward}`TauCeti.normalizedCubicalChainComplex_homologyπ_eq_iff`: two cycles have the same
+  homology class exactly when the difference of their chains is a boundary.
 -/
 
 @[expose] public section
@@ -57,7 +61,8 @@ section Normalized
 
 variable (R : Type u) [Ring R]
 
-/-- The **normalized cubical chain complex** of a topological space, with coefficients in `R`. -/
+/-- The *normalized cubical chain complex* of a topological space, with coefficients in {lean}`R`.
+-/
 def normalizedCubicalChainComplexObj (X : TopCat.{u}) : ChainComplex (ModuleCat.{u} R) ℕ :=
   ChainComplex.of (fun n ↦ ModuleCat.of R (NormalizedCubicalChain X R n))
     (fun n ↦ ModuleCat.ofHom (NormalizedCubicalChain.boundary X R n))
@@ -65,7 +70,7 @@ def normalizedCubicalChainComplexObj (X : TopCat.{u}) : ChainComplex (ModuleCat.
       rw [← ModuleCat.ofHom_comp, NormalizedCubicalChain.boundary_boundary]
       rfl
 
-/-- The **normalized cubical chain complex functor**, with coefficients in `R`. -/
+/-- The *normalized cubical chain complex functor*, with coefficients in {lean}`R`. -/
 def normalizedCubicalChainComplex : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} R) ℕ where
   obj X := normalizedCubicalChainComplexObj R X
   map f := ChainComplex.ofHom
@@ -124,7 +129,7 @@ theorem normalizedCubicalChainComplexXEquiv_d_apply (X : TopCat.{u}) (n : ℕ)
   normalizedCubicalChainComplex_obj_d_apply X n g
 
 /-- The boundary of a cycle of the normalized cubical chain complex vanishes, for every
-reindexing of its degree `q` as `p + 1`. -/
+reindexing of its degree {lean}`q` as $`p + 1`. -/
 theorem NormalizedCubicalChain.boundary_cast_iCycles_eq_zero {X : TopCat.{u}} {q : ℕ}
     (z : ((normalizedCubicalChainComplex R).obj X).cycles q) (p : ℕ) (hp : q = p + 1) :
     NormalizedCubicalChain.boundary X R p
@@ -180,8 +185,8 @@ theorem isZero_normalizedCubicalChainComplex_homology_of_isEmpty (X : TopCat.{u}
   (HomologicalComplex.homologyFunctor _ _ n).map_isZero
     (isZero_normalizedCubicalChainComplex_obj_of_isEmpty X)
 
-/-- If the normalized cubical homology of `X` vanishes in dimension `n + 1`, every normalized
-cubical `(n + 1)`-cycle of `X` is a boundary. -/
+/-- If the normalized cubical homology of {lean}`X` vanishes in dimension $`n + 1`, every normalized
+cubical $`(n + 1)`-cycle of {lean}`X` is a boundary. -/
 theorem NormalizedCubicalChain.exists_boundary_eq_of_isZero_homology {X : TopCat.{u}} {n : ℕ}
     (h : Limits.IsZero (((normalizedCubicalChainComplex R).obj X).homology (n + 1)))
     {c : NormalizedCubicalChain X R (n + 1)} (hc : NormalizedCubicalChain.boundary X R n c = 0) :
@@ -253,8 +258,8 @@ open Finsupp
 
 variable (k : Type u) [Ring k]
 
-/-- The **raw cubical chain complex functor** with coefficients in `k`: the formal combinations of
-all singular cubes, degenerate ones included, with the cubical boundary. -/
+/-- The *raw cubical chain complex functor* with coefficients in {lean}`k`: the formal combinations
+of all singular cubes, degenerate ones included, with the cubical boundary. -/
 def rawCubicalChainComplex : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ where
   obj X := rawCubicalChainComplexObj X (ModuleCat.of k k)
   map {X Y} f := ChainComplex.ofHom
@@ -272,7 +277,8 @@ def rawCubicalChainComplex : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ w
 
 variable {k}
 
-/-- The raw cubical chain complex of a space is the native raw complex with coefficients in `k`. -/
+/-- The raw cubical chain complex of a space is the native raw complex with coefficients in
+{lean}`k`. -/
 theorem rawCubicalChainComplex_obj (X : TopCat.{u}) :
     (rawCubicalChainComplex k).obj X = rawCubicalChainComplexObj X (ModuleCat.of k k) :=
   (rfl)
@@ -284,7 +290,7 @@ theorem rawCubicalChainComplex_map_f {X Y : TopCat.{u}} (f : X ⟶ Y) (n : ℕ) 
       ModuleCat.ofHom (lmapDomain (ModuleCat.of k k) k f.hom.comp) :=
   (rfl)
 
-/-- The map of raw cubical chains induced by a map of spaces acts by `Finsupp.mapDomain`. -/
+/-- The map of raw cubical chains induced by a map of spaces acts by {name}`Finsupp.mapDomain`. -/
 @[simp]
 theorem rawCubicalChainComplex_map_f_apply {X Y : TopCat.{u}} (f : X ⟶ Y) (n : ℕ)
     (x : SingularCube X n →₀ k) :
@@ -300,7 +306,7 @@ theorem rawCubicalChainOfCube_def {X : TopCat.{u}} {n : ℕ} (c : SingularCube X
     rawCubicalChainOfCube (k := k) c = single c 1 :=
   (rfl)
 
-/-- Two linear maps out of the raw cubical `n`-chains agree if they agree on every cube. -/
+/-- Two linear maps out of the raw cubical {lean}`n`-chains agree if they agree on every cube. -/
 @[ext]
 theorem rawCubicalChainComplex_X_linearMap_ext {X : TopCat.{u}} {n : ℕ} {M : Type*}
     [AddCommGroup M] [Module k M] {f₁ f₂ : ((rawCubicalChainComplex k).obj X).X n →ₗ[k] M}
@@ -309,7 +315,7 @@ theorem rawCubicalChainComplex_X_linearMap_ext {X : TopCat.{u}} {n : ℕ} {M : T
   simp only [rawCubicalChainOfCube_def] at h
   exact lhom_ext' (φ := f₁) (ψ := f₂) fun c ↦ LinearMap.ext_ring (h c)
 
-/-- A continuous map sends the raw chain of a cube `c` to that of `f ∘ c`. -/
+/-- A continuous map sends the raw chain of a cube {lean}`c` to that of $`f \circ c`. -/
 @[simp]
 theorem rawCubicalChainComplex_map_f_rawCubicalChainOfCube {X Y : TopCat.{u}} (f : X ⟶ Y) {n : ℕ}
     (c : SingularCube X n) :

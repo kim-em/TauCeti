@@ -8,78 +8,84 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.Relative.Disk
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CoherentHomotopy
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Deformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deforming singular cubes into a subspace
 
-Let `A` be a subset of a space `X` and let `n ∈ ℕ∞`. Suppose that `A` is **compressible** in `X`
-below dimension `n`, in the sense of Hatcher's compression lemma: every singular cube `c : Iᵐ → X`
-with `m < n` sending the boundary of the cube into `A` is homotopic, relative to that boundary, to
-a cube with values in `A`. For `m = 0` the boundary is empty, so this says that every point of `X`
-is joined by a path to a point of `A`.
+Let $`A` be a subset of a space $`X` and let $`n \in \mathbb{N}_\infty`. Suppose that $`A` is
+*compressible* in $`X` below dimension $`n`, in the sense of Hatcher's compression lemma: every
+singular cube $`c : I^m \to X` with $`m < n` sending the boundary of the cube into $`A` is
+homotopic, relative to that boundary, to a cube with values in $`A`. For $`m = 0` the boundary is
+empty, so this says that every point of $`X` is joined by a path to a point of $`A`.
 
-This file shows that the singular cubes of `X` then deform coherently, into `A` below dimension
-`n`: there is a `TauCeti.SubspaceCubeDeformation A n`, a homotopy of each singular cube `c`
-starting at `c`, ending at a cube with values in `A` when the dimension of `c` is less than `n`,
-such that
+This file shows that the singular cubes of $`X` then deform coherently, into $`A` below dimension
+$`n`: there is a {forward}`TauCeti.SubspaceCubeDeformation` for $`A` and $`n`, a homotopy of each
+singular cube $`c` starting at $`c`, ending at a cube with values in $`A` when the dimension of $`c`
+is less than $`n`, such that
 
-* the homotopy of a face of `c` is the restriction of the homotopy of `c` to that face;
+* the homotopy of a face of $`c` is the restriction of the homotopy of $`c` to that face;
 * the homotopy of a cube not depending on a coordinate does not depend on it either;
-* the homotopy of a cube with values in `A` is constant.
+* the homotopy of a cube with values in $`A` is constant.
 
-For `n = ⊤` every singular cube deforms into `A`. Conversely such a deformation compresses every
-cube of dimension less than `n` whose boundary lies in `A`, relative to the boundary, so it exists
-exactly when `A` is compressible in `X` below dimension `n`
-(`TauCeti.nonempty_subspaceCubeDeformation_iff`). By the compression lemma for disks, `A` is
-compressible below dimension `n` as soon as every point of `X` is joined by a path to `A` and the
-relative homotopy sets `π_{k+1}(X, A, a)` are trivial for every `k + 1 < n` and every `a ∈ A`
-(`TauCeti.nonempty_subspaceCubeDeformation_of_relHomotopyGroup`). For `n = ⊤` this is the case for
-the bottom face of the mapping cylinder of a weak homotopy equivalence.
+For $`n = \top` every singular cube deforms into $`A`. Conversely such a deformation compresses
+every cube of dimension less than $`n` whose boundary lies in $`A`, relative to the boundary, so it
+exists exactly when $`A` is compressible in $`X` below dimension $`n`
+({forward}`TauCeti.nonempty_subspaceCubeDeformation_iff`). By the compression lemma for disks, $`A`
+is compressible below dimension $`n` as soon as every point of $`X` is joined by a path to $`A` and
+the relative homotopy sets $`\pi_{k+1}(X, A, a)` are trivial for every $`k + 1 < n` and every
+$`a \in A` ({forward}`TauCeti.nonempty_subspaceCubeDeformation_of_relHomotopyGroup`). For
+$`n = \top` this is the case for the bottom face of the mapping cylinder of a weak homotopy
+equivalence.
 
 The three properties above are what the prism operators of the homotopies need to deform the
-normalized cubical chains of `X` by a map chain homotopic to the identity, in the same way as
-`TauCeti.BasedCubeDeformation` retracts them onto the based cubes. For `n = ⊤` this retracts them
-onto the chains of `A`; applied to the mapping cylinder, this is the input for the invariance of
-singular homology under weak homotopy equivalences (Hatcher, Proposition 4.21). For finite `n` it
-shows that the relative homology of `(X, A)` vanishes below degree `n`.
+normalized cubical chains of $`X` by a map chain homotopic to the identity, in the same way as
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Based.Deformation")}`TauCeti.BasedCubeDeformation`
+retracts them onto the based cubes. For $`n = \top` this retracts them onto the chains of $`A`;
+applied to the mapping cylinder, this is the input for the invariance of singular homology under
+weak homotopy equivalences (Hatcher, Proposition 4.21). For finite $`n` it shows that the relative
+homology of $`(X, A)` vanishes below degree $`n`.
 
 ## Construction
 
 The homotopies are built by induction on the dimension of the cubes. The homotopy of a cube with
-values in `A` is constant, and that of a degenerate cube is read off one of its faces. For any
-other `(m + 1)`-cube `c`, the homotopies of the faces of `c` agree where two faces meet, so they
-glue to a homotopy of the restriction of `c` to the boundary of the cube, and the homotopy
-extension property of the boundary (`TauCeti.hasHomotopyExtensionProperty_cubeBoundary`) extends
-it to a homotopy of `c`. If `m + 1 < n`, the boundary homotopy has reached its end, with values in
-`A`, by some time `a`; at that time the extension is a cube with boundary in `A`, which is then
-compressed into `A` relative to the boundary. To leave room for these compressions, the homotopies
-of cubes of dimension `k < n` are stationary from the time `(k + 1) / (k + 2)` on.
-The gluing of the face homotopies, the homotopies of degenerate cubes and the coherence of each
-new dimension come from `TauCeti.CoherentCubeHomotopies`.
+values in $`A` is constant, and that of a degenerate cube is read off one of its faces. For any
+other $`(m + 1)`-cube $`c`, the homotopies of the faces of $`c` agree where two faces meet, so they
+glue to a homotopy of the restriction of $`c` to the boundary of the cube, and the homotopy
+extension property of the boundary ({name}`TauCeti.hasHomotopyExtensionProperty_cubeBoundary`)
+extends it to a homotopy of $`c`. If $`m + 1 < n`, the boundary homotopy has reached its end, with
+values in $`A`, by some time $`a`; at that time the extension is a cube with boundary in $`A`, which
+is then compressed into $`A` relative to the boundary. To leave room for these compressions, the
+homotopies of cubes of dimension $`k < n` are stationary from the time $`(k + 1) / (k + 2)` on. The
+gluing of the face homotopies, the homotopies of degenerate cubes and the coherence of each new
+dimension come from {name}`TauCeti.CoherentCubeHomotopies`.
 
 ## Main definitions and results
 
-* `TauCeti.SubspaceCubeDeformation`: a coherent deformation of all singular cubes, into `A` below
-  dimension `n`.
-* `TauCeti.subspaceCubeDeformation`: such a deformation when `A` is compressible in `X` below
-  dimension `n`.
-* `TauCeti.SubspaceCubeDeformation.homotopicRel`: such a deformation deforms each cube with
-  boundary in `A` relative to the boundary.
-* `TauCeti.nonempty_subspaceCubeDeformation_iff`: such a deformation exists exactly when `A` is
-  compressible in `X` below dimension `n`.
-* `TauCeti.SingularCube.exists_homotopicRel_range_subset_of_subsingleton`: a singular cube with
-  boundary in `A` compresses into `A` when the relative homotopy sets in its dimension vanish.
-* `TauCeti.nonempty_subspaceCubeDeformation_of_relHomotopyGroup`: the deformation exists when the
-  relative homotopy sets vanish below dimension `n`.
+* {forward}`TauCeti.SubspaceCubeDeformation`: a coherent deformation of all singular cubes, into
+  $`A` below dimension $`n`.
+* {forward}`TauCeti.subspaceCubeDeformation`: such a deformation when $`A` is compressible in $`X`
+  below dimension $`n`.
+* {forward}`TauCeti.SubspaceCubeDeformation.homotopicRel`: such a deformation deforms each cube with
+  boundary in $`A` relative to the boundary.
+* {forward}`TauCeti.nonempty_subspaceCubeDeformation_iff`: such a deformation exists exactly when
+  $`A` is compressible in $`X` below dimension $`n`.
+* {forward}`TauCeti.SingularCube.exists_homotopicRel_range_subset_of_subsingleton`: a singular cube
+  with boundary in $`A` compresses into $`A` when the relative homotopy sets in its dimension
+  vanish.
+* {forward}`TauCeti.nonempty_subspaceCubeDeformation_of_relHomotopyGroup`: the deformation exists
+  when the relative homotopy sets vanish below dimension $`n`.
 
 ## References
 
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407–447, for the
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407–447, for the
   deformation of singular chains into the subcomplex of a subspace.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Lemma 4.6 (the compression lemma) and Proposition 4.21 (a weak homotopy
   equivalence induces isomorphisms on homology).
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II, for singular cubes
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II, for singular cubes
   and their degeneracies.
 -/
 
@@ -102,11 +108,11 @@ variable (hA : ∀ m : ℕ, (m : ℕ∞) < n → ∀ c : SingularCube X m,
     ∃ c' : SingularCube X m, c.HomotopicRel c' (Cube.boundary (Fin m)) ∧ range c' ⊆ A)
 
 include hA in
-/-- **The inductive step for a single cube.** Let `c` be a singular `m`-cube and `B` a homotopy of
-its restriction to the boundary of the cube. Then `B` extends to a homotopy of `c`. If moreover
-`m < n`, and `B` ends in `A` and is stationary from time `threshold m` on, then the extension can
-be chosen to end at a cube with values in `A` and to be stationary from time `threshold (m + 1)`
-on. -/
+/-- *The inductive step for a single cube.* Let {lean}`c` be a singular {lean}`m`-cube and {lean}`B`
+a homotopy of its restriction to the boundary of the cube. Then {lean}`B` extends to a homotopy of
+{lean}`c`. If moreover $`m < n`, and {lean}`B` ends in {lean}`A` and is stationary from time
+{lean}`threshold m` on, then the extension can be chosen to end at a cube with values in {lean}`A`
+and to be stationary from time {lean}`threshold (m + 1)` on. -/
 private lemma exists_extension {m : ℕ} (c : SingularCube X m)
     (B : C(I × Cube.boundary (Fin m), X)) (hB₀ : ∀ y, B (0, y) = c y)
     (hB₁ : (m : ℕ∞) < n → ∀ y, B (1, y) ∈ A)
@@ -159,8 +165,8 @@ private lemma exists_extension {m : ℕ} (c : SingularCube X m)
 /-! ### Deforming all cubes of one dimension -/
 
 variable (A n) in
-/-- Homotopies of all singular `m`-cubes, into `A` if `m < n`, with the properties maintained by
-the inductive construction on top of coherence. -/
+/-- Homotopies of all singular {lean}`m`-cubes, into {lean}`A` if $`m < n`, with the properties
+maintained by the inductive construction on top of coherence. -/
 private structure Level (m : ℕ) extends CoherentCubeHomotopies X m where
   apply_of_range_subset : ∀ c : SingularCube X m, range c ⊆ A → ∀ s y, homotopy c (s, y) = c y
   apply_one_mem : (m : ℕ∞) < n → ∀ c y, homotopy c (1, y) ∈ A
@@ -189,8 +195,8 @@ private lemma bdry_of_le (L : Level A n m) (c : SingularCube X (m + 1))
 include hA
 
 open Classical in
-/-- The homotopies of the `(m + 1)`-cubes: constant on cubes with values in `A`, read off a face on
-degenerate cubes, and otherwise extended from the glued homotopies of the faces. -/
+/-- The homotopies of the $`(m + 1)`-cubes: constant on cubes with values in {lean}`A`, read off a
+face on degenerate cubes, and otherwise extended from the glued homotopies of the faces. -/
 private def nextH (L : Level A n m) (c : SingularCube X (m + 1)) : C(I × (Fin (m + 1) → I), X) :=
   if range c ⊆ A then c.comp ContinuousMap.snd
   else if hd : c.IsDegenerate then
@@ -219,7 +225,7 @@ private lemma nextH_spec (L : Level A n m) {c : SingularCube X (m + 1)} (hc : ¬
   exact (exists_extension hA c (L.boundaryHomotopy c) (L.boundaryHomotopy_zero c) (L.bdry_one_mem c)
     (L.bdry_of_le c)).choose_spec
 
-/-- The homotopies of the `(m + 1)`-cubes restrict on faces to the homotopies of the faces. -/
+/-- The homotopies of the $`(m + 1)`-cubes restrict on faces to the homotopies of the faces. -/
 private lemma nextH_insertNth (L : Level A n m) (c : SingularCube X (m + 1)) (i : Fin (m + 1))
     {t : I} (ht : t = 0 ∨ t = 1) (s : I) (z : Fin m → I) :
     nextH hA L c (s, i.insertNth t z) = L.homotopy (SingularCube.face i t c) (s, z) := by
@@ -236,7 +242,7 @@ private lemma nextH_insertNth (L : Level A n m) (c : SingularCube X (m + 1)) (i 
     L.boundaryHomotopy_apply c s ⟨_, hy⟩ i (by simpa using ht)]
   simp
 
-/-- The `(m + 1)`-st level of the construction, built from the `m`-th. -/
+/-- The $`(m + 1)`-st level of the construction, built from the {lean}`m`-th. -/
 private def next (L : Level A n m) : Level A n (m + 1) where
   homotopy := nextH hA L
   homotopy_zero c y := by
@@ -288,8 +294,8 @@ private lemma exists_extension_zero (c : SingularCube X 0) :
   exact ⟨G, hG₀, hG⟩
 
 open Classical in
-/-- The homotopies of points: constant on the points of `A`, and otherwise, if `0 < n`, a path into
-`A` reaching it by time `1 / 2`. -/
+/-- The homotopies of points: constant on the points of {lean}`A`, and otherwise, if $`0 < n`, a
+path into {lean}`A` reaching it by time $`1 / 2`. -/
 private def baseH (c : SingularCube X 0) : C(I × (Fin 0 → I), X) :=
   if range c ⊆ A then c.comp ContinuousMap.snd else (exists_extension_zero hA c).choose
 
@@ -306,7 +312,7 @@ private lemma baseH_spec {c : SingularCube X 0} (hc : ¬ range c ⊆ A) :
   simp only [baseH, hc, ite_false]
   exact (exists_extension_zero hA c).choose_spec
 
-/-- The `0`-th level of the construction. -/
+/-- The $`0`-th level of the construction. -/
 private def base : Level A n 0 where
   homotopy := baseH hA
   homotopy_zero c y := by
@@ -337,26 +343,27 @@ private def levels : ∀ m, Level A n m
 /-! ### The deformation -/
 
 variable (A n) in
-/-- A **deformation of the singular cubes of `X` into `A` below dimension `n`**: a homotopy of
-every singular cube `c`, with time as the first coordinate, starting at `c`, and ending at a cube
-with values in `A` when the dimension of `c` is less than `n`. The homotopies are compatible with
-faces and degeneracies, and fix the cubes that already have values in `A`. For `n = ⊤` every cube
-deforms into `A`. -/
+/-- A *deformation of the singular cubes of {lean}`X` into {lean}`A` below dimension {lean}`n`*: a
+homotopy of every singular cube $`c`, with time as the first coordinate, starting at $`c`, and
+ending at a cube with values in {lean}`A` when the dimension of $`c` is less than {lean}`n`. The
+homotopies are compatible with faces and degeneracies, and fix the cubes that already have values in
+{lean}`A`. For $`n = \top` every cube deforms into {lean}`A`. -/
 structure SubspaceCubeDeformation extends CubeDeformation X where
-  /-- The homotopy of a cube of dimension less than `n` ends at a cube with values in `A`. -/
+  /-- The homotopy of a cube of dimension less than {lean}`n` ends at a cube with values in
+  {lean}`A`. -/
   homotopy_one_mem {m : ℕ} (hm : (m : ℕ∞) < n) (c : SingularCube X m) (y : Fin m → I) :
     homotopy c (1, y) ∈ A
-  /-- The homotopy of a cube with values in `A` is constant. -/
+  /-- The homotopy of a cube with values in {lean}`A` is constant. -/
   homotopy_of_range_subset {m : ℕ} {c : SingularCube X m} (hc : range c ⊆ A) (s : I)
     (y : Fin m → I) : homotopy c (s, y) = c y
 
 attribute [simp] SubspaceCubeDeformation.homotopy_of_range_subset
 
-/-- **Below dimension `n`, the singular cubes deform into a compressible subspace.** If every
-singular cube of `X` of dimension less than `n` with boundary in `A` is homotopic, relative to the
-boundary of the cube, to a cube with values in `A`, then there is a deformation of the singular
-cubes of `X` into `A` below dimension `n`, compatible with faces and degeneracies and fixing the
-cubes with values in `A`. -/
+/-- *Below dimension {lean}`n`, the singular cubes deform into a compressible subspace.* If every
+singular cube of {lean}`X` of dimension less than {lean}`n` with boundary in {lean}`A` is homotopic,
+relative to the boundary of the cube, to a cube with values in {lean}`A`, then there is a
+deformation of the singular cubes of {lean}`X` into {lean}`A` below dimension {lean}`n`, compatible
+with faces and degeneracies and fixing the cubes with values in {lean}`A`. -/
 def subspaceCubeDeformation : SubspaceCubeDeformation A n where
   homotopy {m} c := (levels hA m).homotopy c
   homotopy_zero {m} c y := (levels hA m).homotopy_zero c y
@@ -366,8 +373,9 @@ def subspaceCubeDeformation : SubspaceCubeDeformation A n where
   homotopy_of_range_subset {m} c hc s y := (levels hA m).apply_of_range_subset c hc s y
 
 omit hA in
-/-- The homotopy of a cube with boundary in `A` is relative to the boundary of the cube. Below
-dimension `n` it ends at a cube with values in `A`, so it compresses the cube into `A`. -/
+/-- The homotopy of a cube with boundary in {lean}`A` is relative to the boundary of the cube. Below
+dimension {lean}`n` it ends at a cube with values in {lean}`A`, so it compresses the cube into
+{lean}`A`. -/
 theorem SubspaceCubeDeformation.homotopicRel (D : SubspaceCubeDeformation A n) {m : ℕ}
     {c : SingularCube X m} (hc : MapsTo c (Cube.boundary (Fin m)) A) :
     c.HomotopicRel ((D.homotopy c).curry 1) (Cube.boundary (Fin m)) := by
@@ -391,10 +399,10 @@ theorem SubspaceCubeDeformation.homotopicRel (D : SubspaceCubeDeformation A n) {
            prop' := fun s y hy ↦ hbd s y hy }⟩
 
 omit hA in
-/-- **The singular cubes of `X` deform into `A` below dimension `n` exactly when `A` is
-compressible in `X` below dimension `n`**: when every singular cube of dimension less than `n`
-with boundary in `A` is homotopic, relative to the boundary of the cube, to a cube with values in
-`A`. -/
+/-- *The singular cubes of {lean}`X` deform into {lean}`A` below dimension {lean}`n` exactly when
+{lean}`A` is compressible in {lean}`X` below dimension {lean}`n`*: when every singular cube of
+dimension less than {lean}`n` with boundary in {lean}`A` is homotopic, relative to the boundary of
+the cube, to a cube with values in {lean}`A`. -/
 theorem nonempty_subspaceCubeDeformation_iff :
     Nonempty (SubspaceCubeDeformation A n) ↔
       ∀ m : ℕ, (m : ℕ∞) < n → ∀ c : SingularCube X m, MapsTo c (Cube.boundary (Fin m)) A →
@@ -411,10 +419,10 @@ section RelHomotopyGroup
 variable {X : TopCat} {A : Set X}
 
 omit hA in
-/-- **Compressing a singular cube.** Let `A ⊆ X` be such that the relative homotopy set
-`π_{n+1}(X, A, a)` is trivial for every `a ∈ A`. Then every singular `(n + 1)`-cube of `X` sending
-the boundary of the cube into `A` is homotopic, relative to that boundary, to a cube with values
-in `A`. -/
+/-- *Compressing a singular cube.* Let $`A \subseteq X` be such that the relative homotopy set
+$`\pi_{n+1}(X, A, a)` is trivial for every $`a \in A`. Then every singular $`(n + 1)`-cube of
+{lean}`X` sending the boundary of the cube into {lean}`A` is homotopic, relative to that boundary,
+to a cube with values in {lean}`A`. -/
 theorem SingularCube.exists_homotopicRel_range_subset_of_subsingleton {n : ℕ}
     (h : ∀ a : A, Subsingleton (RelHomotopyGroup (Fin n) ⟨TopPair.ofSubset A, a⟩))
     (c : SingularCube X (n + 1)) (hc : MapsTo c (Cube.boundary (Fin (n + 1))) A) :
@@ -439,10 +447,11 @@ theorem SingularCube.exists_homotopicRel_range_subset_of_subsingleton {n : ℕ}
   exact hg' ⟨e y, rfl⟩
 
 omit hA in
-/-- **The singular cubes deform into `A` below dimension `n` when the relative homotopy sets
-vanish below `n`.** If every point of `X` is joined by a path to a point of `A`, and the relative
-homotopy set `π_{k+1}(X, A, a)` is trivial for every `k + 1 < n` and every `a ∈ A`, then there is
-a deformation of the singular cubes of `X` into `A` below dimension `n`. -/
+/-- *The singular cubes deform into {lean}`A` below dimension {lean}`n` when the relative homotopy
+sets vanish below {lean}`n`.* If every point of {lean}`X` is joined by a path to a point of
+{lean}`A`, and the relative homotopy set $`\pi_{k+1}(X, A, a)` is trivial for every $`k + 1 < n` and
+every $`a \in A`, then there is a deformation of the singular cubes of {lean}`X` into {lean}`A`
+below dimension {lean}`n`. -/
 theorem nonempty_subspaceCubeDeformation_of_relHomotopyGroup
     (h₀ : ∀ x : X, ∃ a ∈ A, Joined x a)
     (h : ∀ k : ℕ, ((k + 1 : ℕ) : ℕ∞) < n → ∀ a : A,

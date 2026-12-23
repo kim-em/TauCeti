@@ -7,21 +7,24 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Coefficients
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Chains
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients and the cross product of cubical chains
 
-A ring homomorphism `φ : R →+* R'` applies coefficientwise to cubical chains
-(`TauCeti.CubicalChain.mapRingHom`, `TauCeti.NormalizedCubicalChain.mapRingHom`). It is
-multiplicative for the cross product, `φ (a × b) = φ a × φ b`, since the coefficient of the cross
-product of two cubes is the product of their coefficients.
+A ring homomorphism $`\varphi` from $`R` to $`R'` applies coefficientwise to cubical chains
+({name}`TauCeti.CubicalChain.mapRingHom`, {name}`TauCeti.NormalizedCubicalChain.mapRingHom`). It is
+multiplicative for the cross product, $`\varphi (a \times b) = \varphi a \times \varphi b`, since
+the coefficient of the cross product of two cubes is the product of their coefficients.
 
 ## Main results
 
-* `TauCeti.CubicalChain.mapRingHom_crossProduct`: change of coefficients commutes with the cross
-  product of cubical chains.
-* `TauCeti.NormalizedCubicalChain.mapRingHom_crossProduct`: change of coefficients commutes with
-  the cross product of normalized cubical chains.
+* {forward}`TauCeti.CubicalChain.mapRingHom_crossProduct`: change of coefficients commutes with the
+  cross product of cubical chains.
+* {forward}`TauCeti.NormalizedCubicalChain.mapRingHom_crossProduct`: change of coefficients commutes
+  with the cross product of normalized cubical chains.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {R R' : Type*}
 
-/-- **Change of coefficients commutes with the cross product of cubical chains**: the coefficient
-of the cross product of two cubes is the product of their coefficients, and `φ` is
+/-- *Change of coefficients commutes with the cross product of cubical chains*: the coefficient
+of the cross product of two cubes is the product of their coefficients, and {lean}`φ` is
 multiplicative. -/
 theorem CubicalChain.mapRingHom_crossProduct [CommSemiring R] [CommSemiring R'] (φ : R →+* R')
     {p q : ℕ} (a : CubicalChain X R p)
@@ -52,7 +55,7 @@ theorem CubicalChain.mapRingHom_crossProduct [CommSemiring R] [CommSemiring R'] 
 
 namespace NormalizedCubicalChain
 
-/-- **Change of coefficients commutes with the cross product of normalized cubical chains.** -/
+/-- *Change of coefficients commutes with the cross product of normalized cubical chains.* -/
 theorem mapRingHom_crossProduct [CommRing R] [CommRing R'] (φ : R →+* R') {p q : ℕ}
     (a : NormalizedCubicalChain X R p)
     (b : NormalizedCubicalChain Y R q) :

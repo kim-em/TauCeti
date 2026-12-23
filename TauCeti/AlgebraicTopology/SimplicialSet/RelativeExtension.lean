@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.InternalHom.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Skeleton
 import Mathlib.CategoryTheory.Functor.OfSequence
 
+set_option doc.verso true
+
 /-!
 # Relative extensions of simplicial maps
 

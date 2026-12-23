@@ -14,69 +14,77 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Op
 public import TauCeti.AlgebraicTopology.SimplicialSet.PiZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial fibrations of simplicial sets are shrinkable
 
-A morphism `p : X ⟶ Y` of simplicial sets is *shrinkable* (in the sense of Dold) when it has a
-section `s` such that `p ≫ s` is homotopic to `𝟙 X` through a homotopy over `Y`, that is, a
-homotopy `h : X ⊗ Δ[1] ⟶ X` with `h ≫ p = fst ≫ p`. This is the simplicial analogue of a
-fibrewise deformation of `X` onto the image of a section.
+A morphism $`p : X \longrightarrow Y` of simplicial sets is _shrinkable_ (in the sense of Dold) when
+it has a section $`s` such that $`p \gg s` is homotopic to $`\mathbb{1}_X` through a homotopy over
+$`Y`, that is, a homotopy $`h : X \otimes \Delta[1] \longrightarrow X` with
+$`h \gg p = \operatorname{fst} \gg p`. This is the simplicial analogue of a fibrewise deformation of
+$`X` onto the image of a section.
 
-We prove that a morphism has the right lifting property with respect to all monomorphisms (a
-trivial fibration for the Kan–Quillen model structure, see `SSet.rlp_monomorphisms`) exactly when
-it is a Kan fibration which is shrinkable:
+We prove that a morphism has the right lifting property with respect to all monomorphisms (a trivial
+fibration for the Kan–Quillen model structure, see {name}`SSet.rlp_monomorphisms`) exactly when it
+is a Kan fibration which is shrinkable:
 
 * a trivial fibration is a split epimorphism, any two maps into its source which agree after
   composing with it are homotopic over its target, and hence every section of it extends to a
   shrinking;
 * conversely, a shrinkable left fibration is a trivial fibration;
-* for a Kan fibration, a section `s` such that `p ≫ s` is homotopic to `𝟙 X`, by a homotopy which
-  need not lie over `Y`, already extends to a shrinking: correcting the homotopy is a lifting
-  problem against the anodyne inclusion `X ⊗ Λ[2, 0] ⟶ X ⊗ Δ[2]`.
+* for a Kan fibration, a section $`s` such that $`p \gg s` is homotopic to $`\mathbb{1}_X`, by a
+  homotopy which need not lie over $`Y`, already extends to a shrinking: correcting the homotopy is
+  a lifting problem against the anodyne inclusion
+  $`X \otimes \Lambda[2, 0] \longrightarrow X \otimes \Delta[2]`.
 
 In particular a trivial fibration is a simplicial homotopy equivalence, compatibly with the
-projection to `Y`, and so induces a bijection on connected components. This is the combinatorial
+projection to $`Y`, and so induces a bijection on connected components. This is the combinatorial
 input for the comparison of trivial fibrations with weak equivalences in the Kan–Quillen model
 structure.
 
 ## Main declarations
 
-* `SSet.Shrinking p`: a section of `p` together with a homotopy over `Y` from `p ≫ s` to `𝟙 X`.
-* `SSet.isSplitEpi_of_rlp_monomorphisms`: a trivial fibration is a split epimorphism; in
-  particular it is surjective on vertices (`SSet.exists_app_eq_of_rlp`).
-* `SSet.rlp_lift_of_isPullback`: trivial fibrations `E_k ⟶ C ×_T V_k` over a trivial fibration
-  `C ⟶ T` induce a trivial fibration `E₁ ×_C E₂ ⟶ V₁ ×_T V₂`.
-* `SSet.app_surjective_of_rlp_monomorphisms`, `SSet.exists_edge_map_eq_of_rlp_monomorphisms`: a
-  trivial fibration is surjective on simplices of every dimension, and lifts edges with prescribed
-  endpoints.
-* `SSet.exists_homotopy_of_rlp_monomorphisms`: maps into the source of a trivial fibration which
-  agree after composing with it are homotopic over its target.
-* `SSet.exists_homotopy_of_rlp_pullbackObjObjπ`: the same conclusion for maps that agree
+* {forward_lean}`SSet.Shrinking p`: a section of $`p` together with a homotopy over $`Y` from
+  $`p \gg s` to $`\mathbb{1}_X`.
+* {forward}`SSet.isSplitEpi_of_rlp_monomorphisms`: a trivial fibration is a split epimorphism; in
+  particular it is surjective on vertices ({forward}`SSet.exists_app_eq_of_rlp`).
+* {forward}`SSet.rlp_lift_of_isPullback`: trivial fibrations $`E_k \longrightarrow C \times_T V_k`
+  over a trivial fibration $`C \longrightarrow T` induce a trivial fibration
+  $`E_1 \times_C E_2 \longrightarrow V_1 \times_T V_2`.
+* {forward}`SSet.app_surjective_of_rlp_monomorphisms`,
+  {forward}`SSet.exists_edge_map_eq_of_rlp_monomorphisms`: a trivial fibration is surjective on
+  simplices of every dimension, and lifts edges with prescribed endpoints.
+* {forward}`SSet.exists_homotopy_of_rlp_monomorphisms`: maps into the source of a trivial fibration
+  which agree after composing with it are homotopic over its target.
+* {forward}`SSet.exists_homotopy_of_rlp_pullbackObjObjπ`: the same conclusion for maps that agree
   along a morphism whose pullback-hom against the projection is a trivial fibration.
-* `SSet.Shrinking.ofRLP`: every section of a trivial fibration extends to a shrinking.
-* `SSet.Shrinking.rlp_monomorphisms`: a shrinkable left fibration is a trivial fibration.
-* `SSet.RightFibration.rlp_monomorphisms_of_homotopy`: the dual test with the homotopy
+* {forward}`SSet.Shrinking.ofRLP`: every section of a trivial fibration extends to a shrinking.
+* {forward}`SSet.Shrinking.rlp_monomorphisms`: a shrinkable left fibration is a trivial fibration.
+* {forward}`SSet.RightFibration.rlp_monomorphisms_of_homotopy`: the dual test with the homotopy
   running from the identity to the section composed with the projection.
-* `SSet.RightFibration.rlp_monomorphisms_of_rightAnodyneExtensions_section` and
-  `SSet.LeftFibration.rlp_monomorphisms_of_leftAnodyneExtensions_section`: a right or left
+* {forward}`SSet.RightFibration.rlp_monomorphisms_of_rightAnodyneExtensions_section` and
+  {forward}`SSet.LeftFibration.rlp_monomorphisms_of_leftAnodyneExtensions_section`: a right or left
   fibration with an anodyne section of the same variance is a trivial fibration.
-* `SSet.Homotopy.exists_lift_horn₂₀`: filling a horn `Λ[2, 0]` of homotopies relative to a Kan
-  fibration.
-* `SSet.Shrinking.ofHomotopy`: a section of a Kan fibration which is a homotopy inverse extends to
-  a shrinking.
-* `SSet.rlp_monomorphisms_iff`: the resulting characterization of trivial fibrations.
-* `SSet.rlp_monomorphisms_opFunctor_map_iff`: opposite preserves and reflects trivial fibrations.
-* `SSet.bijective_mapπ₀_of_rlp_monomorphisms`: a trivial fibration induces a bijection on
+* {forward}`SSet.Homotopy.exists_lift_horn₂₀`: filling a horn $`\Lambda[2, 0]` of homotopies
+  relative to a Kan fibration.
+* {forward}`SSet.Shrinking.ofHomotopy`: a section of a Kan fibration which is a homotopy inverse
+  extends to a shrinking.
+* {forward}`SSet.rlp_monomorphisms_iff`: the resulting characterization of trivial fibrations.
+* {forward}`SSet.rlp_monomorphisms_opFunctor_map_iff`: opposite preserves and reflects trivial
+  fibrations.
+* {forward}`SSet.bijective_mapπ₀_of_rlp_monomorphisms`: a trivial fibration induces a bijection on
   connected components.
 
 ## References
 
-* D.-C. Cisinski, *Higher Categories and Homotopical Algebra*, Corollary 4.1.9 and
+* D.-C. Cisinski, _Higher Categories and Homotopical Algebra_, Corollary 4.1.9 and
   Proposition 2.5.3, for the section criteria.
-* J. Lurie, *Kerodon*, Proposition 4.2.5.4, for the pullback-hom lifting argument.
-* A. Dold, *Partitions of unity in the theory of fibrations*, Ann. of Math. 78 (1963).
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Progress in Mathematics 174,
+* J. Lurie, _Kerodon_, Proposition 4.2.5.4, for the pullback-hom lifting argument.
+* A. Dold, _Partitions of unity in the theory of fibrations_, Ann. of Math. 78 (1963).
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Chapter I.
 -/
 
@@ -117,9 +125,9 @@ lemma exists_app_eq_of_rlp {f : X ⟶ Y} (hf : (monomorphisms SSet.{u}).rlp f) (
     ∃ x, f.app _ x = y :=
   app_surjective_of_rlp_monomorphisms hf _ y
 
-/-- **Lifting through a fibre product.** Let `S = E₁ ×_C E₂`, let `C ⟶ T` be a trivial fibration
-and, for `k = 1, 2`, let `E_k ⟶ C ×_T V_k` be a trivial fibration. Then the induced map
-`S ⟶ V₁ ×_T V₂` is a trivial fibration. -/
+/-- *Lifting through a fibre product.* Let $`S = E_1 \times_C E_2`, let $`C \longrightarrow T` be a
+trivial fibration and, for $`k = 1, 2`, let $`E_k \longrightarrow C \times_T V_k` be a trivial
+fibration. Then the induced map $`S \longrightarrow V_1 \times_T V_2` is a trivial fibration. -/
 lemma rlp_lift_of_isPullback {S E₁ E₂ C T V₁ V₂ : SSet.{u}} {σ₁ : S ⟶ E₁} {σ₂ : S ⟶ E₂}
     {m₁ : E₁ ⟶ C} {m₂ : E₂ ⟶ C} (hP : IsPullback σ₁ σ₂ m₁ m₂) {π₀ : C ⟶ T}
     (h₀ : (monomorphisms SSet.{u}).rlp π₀) {n₁ : E₁ ⟶ V₁} {n₂ : E₂ ⟶ V₂} {w₁ : V₁ ⟶ T}
@@ -179,8 +187,9 @@ lemma exists_edge_map_eq_of_rlp_monomorphisms {p : X ⟶ Y} (hp : (monomorphisms
   · apply Edge.ext
     simp [← yonedaEquiv_comp]
 
-/-- Two morphisms `f g : Z ⟶ X` which agree after composing with a morphism `p : X ⟶ Y` having
-the right lifting property with respect to all monomorphisms are homotopic over `Y`. -/
+/-- Two morphisms $`f g : Z \longrightarrow X` which agree after composing with a morphism
+$`p : X \longrightarrow Y` having the right lifting property with respect to all monomorphisms are
+homotopic over {lean}`Y`. -/
 lemma exists_homotopy_of_rlp_monomorphisms {p : X ⟶ Y} (hp : (monomorphisms SSet.{u}).rlp p)
     {Z : SSet.{u}} (f g : Z ⟶ X) (w : f ≫ p = g ≫ p) :
     ∃ H : Homotopy f g, H.h ≫ p = fst Z Δ[1] ≫ f ≫ p := by
@@ -210,7 +219,7 @@ section PullbackHom
 open MonoidalClosed
 
 /-- If the pullback-hom is a trivial fibration, two maps agreeing on the source
-of `i` and over `Y` are homotopic over `Y`. -/
+of {lean}`i` and over {lean}`Y` are homotopic over {lean}`Y`. -/
 theorem exists_homotopy_of_rlp_pullbackObjObjπ {A B : SSet.{u}} {i : A ⟶ B} {p : X ⟶ Y}
     (P : internalHom.PullbackObjObj i p) (hP : (monomorphisms SSet.{u}).rlp P.π)
     (f g : B ⟶ X) (hi : i ≫ f = i ≫ g) (hp : f ≫ p = g ≫ p) :
@@ -251,17 +260,17 @@ theorem exists_homotopy_of_rlp_pullbackObjObjπ {A B : SSet.{u}} {i : A ⟶ B} {
 
 end PullbackHom
 
-/-- A *shrinking* of a morphism `p : X ⟶ Y` of simplicial sets: a section `s` of `p` together
-with a homotopy from `p ≫ s` to `𝟙 X` over `Y`. A morphism admitting a shrinking is shrinkable
-in the sense of Dold. -/
+/-- A _shrinking_ of a morphism $`p : X \longrightarrow Y` of simplicial sets: a section $`s` of
+{lean}`p` together with a homotopy from $`p \gg s` to {lean}`𝟙 X` over {lean}`Y`. A morphism
+admitting a shrinking is shrinkable in the sense of Dold. -/
 structure Shrinking (p : X ⟶ Y) where
-  /-- The section of `p`. -/
+  /-- The section of {lean}`p`. -/
   section_ : Y ⟶ X
-  /-- The section is a right inverse of `p`. -/
+  /-- The section is a right inverse of {lean}`p`. -/
   section_comp : section_ ≫ p = 𝟙 Y := by cat_disch
-  /-- The homotopy from `p ≫ section_` to the identity. -/
+  /-- The homotopy from $`p \gg \operatorname{section\_}` to the identity. -/
   homotopy : Homotopy (p ≫ section_) (𝟙 X)
-  /-- The homotopy lies over `Y`. -/
+  /-- The homotopy lies over {lean}`Y`. -/
   homotopy_h_comp : homotopy.h ≫ p = fst X Δ[1] ≫ p := by cat_disch
 
 namespace Shrinking
@@ -270,8 +279,8 @@ attribute [reassoc (attr := simp)] section_comp homotopy_h_comp
 
 variable {p : X ⟶ Y}
 
-/-- Given a morphism `p` with the right lifting property with respect to all monomorphisms (a
-trivial fibration), every section `s` of `p` extends to a shrinking of `p`. -/
+/-- Given a morphism {lean}`p` with the right lifting property with respect to all monomorphisms (a
+trivial fibration), every section {lean}`s` of {lean}`p` extends to a shrinking of {lean}`p`. -/
 noncomputable def ofRLP (hp : (monomorphisms SSet.{u}).rlp p) (s : Y ⟶ X) (hs : s ≫ p = 𝟙 Y) :
     Shrinking p where
   section_ := s
@@ -281,17 +290,18 @@ noncomputable def ofRLP (hp : (monomorphisms SSet.{u}).rlp p) (s : Y ⟶ X) (hs 
     simpa [hs] using
       (exists_homotopy_of_rlp_monomorphisms hp (p ≫ s) (𝟙 X) (by simp [hs])).choose_spec
 
-/-- The section of `ofRLP hp s hs` is `s`. -/
+/-- The section of {lean}`ofRLP hp s hs` is {lean}`s`. -/
 @[simp]
 theorem ofRLP_section_ (hp : (monomorphisms SSet.{u}).rlp p) (s : Y ⟶ X) (hs : s ≫ p = 𝟙 Y) :
     (ofRLP hp s hs).section_ = s := by
   -- A tactic proof keeps the body of `ofRLP` private: an exported `dsimp` lemma would need it.
   rfl
 
-/-- Filling the horn `Λ[2, 0]` of homotopies relative to a Kan fibration `p`: given homotopies
-`H₀₁` from `f₀` to `f₁` and `H₀₂` from `f₀` to `f₂`, and a map `ω : Z ⊗ Δ[2] ⟶ Y` whose faces
-`0 → 1` and `0 → 2` are the composites of `H₀₁` and `H₀₂` with `p`, there is a homotopy from `f₁`
-to `f₂` whose composite with `p` is the face `1 → 2` of `ω`. -/
+/-- Filling the horn $`\Lambda[2, 0]` of homotopies relative to a Kan fibration {lean}`p`: given
+homotopies {lean}`H₀₁` from {lean}`f₀` to {lean}`f₁` and {lean}`H₀₂` from {lean}`f₀` to {lean}`f₂`,
+and a map $`\omega : Z \otimes \Delta[2] \longrightarrow Y` whose faces $`0 \to 1` and $`0 \to 2`
+are the composites of {lean}`H₀₁` and {lean}`H₀₂` with {lean}`p`, there is a homotopy from
+{lean}`f₁` to {lean}`f₂` whose composite with {lean}`p` is the face $`1 \to 2` of {lean}`ω`. -/
 lemma Homotopy.exists_lift_horn₂₀ [Fibration p] {Z : SSet.{u}} {f₀ f₁ f₂ : Z ⟶ X}
     (H₀₁ : Homotopy f₀ f₁) (H₀₂ : Homotopy f₀ f₂) (ω : Z ⊗ Δ[2] ⟶ Y)
     (h₀₁ : Z ◁ stdSimplex.δ 2 ≫ ω = H₀₁.h ≫ p) (h₀₂ : Z ◁ stdSimplex.δ 1 ≫ ω = H₀₂.h ≫ p) :
@@ -332,8 +342,8 @@ lemma Homotopy.exists_lift_horn₂₀ [Fibration p] {Z : SSet.{u}} {f₀ f₁ f�
       fstStdSimplexZeroIso_inv_whiskerLeft_stdSimplex_δ_zero_assoc, H₀₂.h₁]
   · rw [Homotopy.mk'_h, Category.assoc, sq.fac_right]
 
-/-- Let `p` be a Kan fibration with a section `s` such that `p ≫ s` is homotopic to `𝟙 X`. Then
-there is also such a homotopy over `Y`. -/
+/-- Let {lean}`p` be a Kan fibration with a section {lean}`s` such that $`p \gg s` is homotopic to
+{lean}`𝟙 X`. Then there is also such a homotopy over {lean}`Y`. -/
 private lemma exists_homotopy_over_of_homotopy [Fibration p] (s : Y ⟶ X) (hs : s ≫ p = 𝟙 Y)
     (H : Homotopy (p ≫ s) (𝟙 X)) :
     ∃ K : Homotopy (p ≫ s) (𝟙 X), K.h ≫ p = fst X Δ[1] ≫ p := by
@@ -356,8 +366,9 @@ private lemma exists_homotopy_over_of_homotopy [Fibration p] (s : Y ⟶ X) (hs :
   rw [hK, ← whiskerLeft_comp_assoc, d₀]
   simp [whiskerLeft_stdSimplex_δ_zero]
 
-/-- A section `s` of a Kan fibration `p` such that `p ≫ s` is homotopic to `𝟙 X`, through a
-homotopy which need not lie over `Y`, extends to a shrinking of `p`. -/
+/-- A section {lean}`s` of a Kan fibration {lean}`p` such that $`p \gg s` is homotopic to
+{lean}`𝟙 X`, through a homotopy which need not lie over {lean}`Y`, extends to a shrinking of
+{lean}`p`. -/
 noncomputable def ofHomotopy [Fibration p] (s : Y ⟶ X) (hs : s ≫ p = 𝟙 Y)
     (H : Homotopy (p ≫ s) (𝟙 X)) : Shrinking p where
   section_ := s
@@ -365,7 +376,7 @@ noncomputable def ofHomotopy [Fibration p] (s : Y ⟶ X) (hs : s ≫ p = 𝟙 Y)
   homotopy := (exists_homotopy_over_of_homotopy s hs H).choose
   homotopy_h_comp := (exists_homotopy_over_of_homotopy s hs H).choose_spec
 
-/-- The section of `ofHomotopy s hs H` is `s`. -/
+/-- The section of {lean}`ofHomotopy s hs H` is {lean}`s`. -/
 @[simp]
 theorem ofHomotopy_section_ [Fibration p] (s : Y ⟶ X) (hs : s ≫ p = 𝟙 Y)
     (H : Homotopy (p ≫ s) (𝟙 X)) : (ofHomotopy s hs H).section_ = s := by
@@ -388,7 +399,7 @@ theorem rlp_monomorphisms [LeftFibration p] (h : Shrinking p) : (monomorphisms S
 
 end Shrinking
 
-/-- Dual to `Shrinking.rlp_monomorphisms`. A right fibration with a section admitting a
+/-- Dual to {name}`Shrinking.rlp_monomorphisms`. A right fibration with a section admitting a
 homotopy over the base from the identity to the section after projection is trivial. -/
 theorem RightFibration.rlp_monomorphisms_of_homotopy {p : X ⟶ Y} [RightFibration p]
     (i : Y ⟶ X) (h : i ≫ p = 𝟙 Y) (H : Homotopy (𝟙 X) (p ≫ i))
@@ -450,8 +461,8 @@ lemma bijective_mapπ₀_of_rlp_monomorphisms {p : X ⟶ Y} (hp : (monomorphisms
   · rw [← mapπ₀_comp_apply, H₁.mapπ₀_eq, mapπ₀_id_apply]
   · rw [← mapπ₀_comp_apply, H₂.mapπ₀_eq, mapπ₀_id_apply]
 
-/-- The opposite of a map `p` has the right lifting property with respect to `∂Δ[n] ⟶ Δ[n]`
-exactly when `p` has it. -/
+/-- The opposite of a map {lean}`p` has the right lifting property with respect to
+$`\partial\Delta[n] \longrightarrow \Delta[n]` exactly when {lean}`p` has it. -/
 theorem hasLiftingProperty_boundary_ι_opFunctor_map_iff (p : X ⟶ Y) (n : ℕ) :
     HasLiftingProperty ∂Δ[n].ι (opFunctor.map p) ↔ HasLiftingProperty ∂Δ[n].ι p :=
   (opEquivalence.toAdjunction.hasLiftingProperty_iff ∂Δ[n].ι p).symm.trans
@@ -471,8 +482,9 @@ variable {A B D : SSet.{u}} {s : A ⟶ B} (hs : (monomorphisms SSet.{u}).rlp s)
   (t : A ⟶ D)
 include hs
 
-/-- For a trivial fibration `s : A ⟶ B` and a map `t : A ⟶ D`, the composite with `t` of any
-section `σ` of `s` is homotopic to the composite with `t` of any other section `τ`. -/
+/-- For a trivial fibration $`s : A \longrightarrow B` and a map $`t : A \longrightarrow D`, the
+composite with {lean}`t` of any section {lean}`σ` of {lean}`s` is homotopic to the composite with
+{lean}`t` of any other section {lean}`τ`. -/
 lemma nonempty_homotopy_comp_section_comp (σ τ : B ⟶ A)
     (hσ : σ ≫ s = 𝟙 B) (hτ : τ ≫ s = 𝟙 B) :
     Nonempty (Homotopy (σ ≫ t) (τ ≫ t)) := by

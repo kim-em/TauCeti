@@ -11,78 +11,87 @@ public import TauCeti.Algebra.Homology.Monoidal.Homology.Braiding
 public import TauCeti.AlgebraicTopology.Singular.EilenbergZilber
 public import TauCeti.AlgebraicTopology.Singular.KoszulBraiding
 public import TauCeti.AlgebraicTopology.Singular.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cross product in singular homology
 
-For topological spaces `X` and `Y` and coefficient objects `R` and `S`, the homology cross
+For topological spaces $`X` and $`Y` and coefficient objects $`R` and $`S`, the homology cross
 product is the morphism
 
-`Hₚ(X; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)`, for `p + q = n`.
+$`H_p(X; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y; R \otimes S)`, for $`p + q = n`.
 
-It is the cross product `HomologicalComplex.homologyCross` of the singular chain complexes,
-`Hₚ(C(X; R)) ⊗ H_q(C(Y; S)) ⟶ Hₙ(C(X; R) ⊗ C(Y; S))`, followed by the map on homology induced
-by the Eilenberg–Mac Lane shuffle map `C(X; R) ⊗ C(Y; S) ⟶ C(X × Y; R ⊗ S)`.  On classes of
-cycles `a` and `b` it is the class of the shuffle product `a × b`.  It is natural in both spaces
-and in both coefficient objects.  As for `HomologicalComplex.homologyCross`, each declaration
-only assumes that tensoring preserves cokernels for the three objects the construction uses:
-`tensorLeft` of `Hₚ(C(X; R))`, and `tensorRight` of the cycles `Z_q(C(Y; S))` and of the chains
-`C_{q+1}(Y; S)`.  For `ModuleCat` these are found by instance search.
+It is the cross product {name}`HomologicalComplex.homologyCross` of the singular chain complexes,
+$`H_p(C(X; R)) \otimes H_q(C(Y; S)) \longrightarrow H_n(C(X; R) \otimes C(Y; S))`, followed by the
+map on homology induced by the Eilenberg–Mac Lane shuffle map
+$`C(X; R) \otimes C(Y; S) \longrightarrow C(X \times Y; R \otimes S)`. On classes of cycles $`a` and
+$`b` it is the class of the shuffle product $`a \times b`. It is natural in both spaces and in both
+coefficient objects. As for {name}`HomologicalComplex.homologyCross`, each declaration only assumes
+that tensoring preserves cokernels for the three objects the construction uses:
+{name (full := CategoryTheory.MonoidalCategory.tensorLeft)}`tensorLeft` of $`H_p(C(X; R))`, and
+{name (full := CategoryTheory.MonoidalCategory.tensorRight)}`tensorRight` of the cycles
+$`Z_q(C(Y; S))` and of the chains $`C_{q+1}(Y; S)`. For {name}`ModuleCat` these are found by
+instance search.
 
 By the Eilenberg–Zilber theorem the shuffle map is a chain homotopy equivalence with homotopy
-inverse the Alexander–Whitney map, so the map induced by Alexander–Whitney on homology recovers
-the algebraic cross product (`TopCat.singularHomologyCross_comp_homologyMap_alexanderWhitney`).
-So the Künneth theorem over a field, that the direct sum over all `p + q = n` of the homology
-cross products `Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₙ(X × Y; k)` is an isomorphism, reduces to the
-corresponding statement for the direct sum of the algebraic cross products of the singular chain
-complexes.
+inverse the Alexander–Whitney map, so the map induced by Alexander–Whitney on homology recovers the
+algebraic cross product ({forward}`TopCat.singularHomologyCross_comp_homologyMap_alexanderWhitney`).
+So the Künneth theorem over a field, that the direct sum over all $`p + q = n` of the homology cross
+products $`H_p(X; k) \otimes H_q(Y; k) \longrightarrow H_n(X \times Y; k)` is an isomorphism,
+reduces to the corresponding statement for the direct sum of the algebraic cross products of the
+singular chain complexes.
 
-The class of a point is a unit for the cross product: for a point `y` of `Y`, the cross product
-`a × [y]` is the image of `a` under the inclusion `X → X × Y`, `x ↦ (x, y)`, with the coefficients
-`R ≅ R ⊗ 𝟙_ C` (`TopCat.singularHomology₀Section_singularHomologyCross`). On chains, the shuffle
-product of a singular simplex with a vertex projects back onto the simplex.
+The class of a point is a unit for the cross product: for a point $`y` of $`Y`, the cross product
+$`a \times [y]` is the image of $`a` under the inclusion $`X \to X \times Y`, $`x \mapsto (x, y)`,
+with the coefficients $`R \cong R \otimes 𝟙_C`
+({forward}`TopCat.singularHomology₀Section_singularHomologyCross`). On chains, the shuffle product
+of a singular simplex with a vertex projects back onto the simplex.
 
 The cross product is associative: the map induced by the associators of the spaces and of the
-coefficients sends `(a × b) × c` to `a × (b × c)`, with no sign
-(`TopCat.singularHomologyCross_assoc`).  Under the Eilenberg–Zilber isomorphisms this is the
-coassociativity of the Alexander–Whitney map (`TopCat.alexanderWhitney_coassoc`) together with
-the associativity of the algebraic cross product (`HomologicalComplex.homologyCross_assoc`).
-Since it involves the cross products of the intermediate complexes `C(X; R) ⊗ C(Y; S)` and
-`C(Y; S) ⊗ C(Z; T)`, this statement assumes that tensoring with any object preserves cokernels,
-as in `ModuleCat`.  It makes iterated cross products independent of the bracketing.
+coefficients sends $`(a \times b) \times c` to $`a \times (b \times c)`, with no sign
+({forward}`TopCat.singularHomologyCross_assoc`). Under the Eilenberg–Zilber isomorphisms this is the
+coassociativity of the Alexander–Whitney map ({name}`TopCat.alexanderWhitney_coassoc`) together with
+the associativity of the algebraic cross product ({name}`HomologicalComplex.homologyCross_assoc`).
+Since it involves the cross products of the intermediate complexes $`C(X; R) \otimes C(Y; S)` and
+$`C(Y; S) \otimes C(Z; T)`, this statement assumes that tensoring with any object preserves
+cokernels, as in {name}`ModuleCat`. It makes iterated cross products independent of the bracketing.
 
 In a braided coefficient category the cross product is graded commutative: the swap
-`X × Y ⟶ Y × X`, together with the coefficient braiding `R ⊗ S ⟶ S ⊗ R`, sends `a × b` to
-`(-1)^(p * q) b × a` for `a ∈ Hₚ(X; R)` and `b ∈ H_q(Y; S)`
-(`TopCat.singularHomologyCross_comp_map_braiding`).  At chain level, the shuffle map commutes
-with the interchange of factors, with the Koszul sign (`TopCat.tensorBraiding_hom_comp_shuffle`); on
-homology this sign is that of the algebraic cross product
-(`ChainComplex.homologyCross_comp_homologyMap_tensorBraiding_hom`).  With
-coefficients in the monoidal unit, such as `k` in `ModuleCat k`, and `𝟙_ C ⊗ 𝟙_ C` identified
-with `𝟙_ C` through the left unitor, the statement needs no coefficient braiding
-(`TopCat.singularHomologyCross_comp_map_leftUnitor_comp_map_braiding`).
+$`X \times Y \longrightarrow Y \times X`, together with the coefficient braiding
+$`R \otimes S \longrightarrow S \otimes R`, sends $`a \times b` to $`(-1)^{p \cdot q} b \times a`
+for $`a \in H_p(X; R)` and $`b \in H_q(Y; S)`
+({forward}`TopCat.singularHomologyCross_comp_map_braiding`). At chain level, the shuffle map
+commutes with the interchange of factors, with the Koszul sign
+({name}`TopCat.tensorBraiding_hom_comp_shuffle`); on homology this sign is that of the algebraic
+cross product ({name}`ChainComplex.homologyCross_comp_homologyMap_tensorBraiding_hom`). With
+coefficients in the monoidal unit, such as $`k` in {name}`ModuleCat` $`k`, and $`𝟙_C \otimes 𝟙_C`
+identified with $`𝟙_C` through the left unitor, the statement needs no coefficient braiding
+({forward}`TopCat.singularHomologyCross_comp_map_leftUnitor_comp_map_braiding`).
 
 ## Main definitions and results
 
-* `TopCat.singularHomologyCross`: the homology cross product.
-* `TopCat.homologyπ_tensorHom_singularHomologyCross`: its value on classes of cycles.
-* `TopCat.singularHomologyCross_naturality` and
-  `TopCat.singularHomologyCross_coefficient_naturality`: naturality in the spaces and in the
-  coefficients.
-* `TopCat.singularHomology₀Section_singularHomologyCross`: the cross product with the class of a
-  point is the inclusion of the first factor at that point.
-* `TopCat.singularHomologyCross_comp_homologyMap_alexanderWhitney`: under the Eilenberg–Zilber
-  isomorphism, the homology cross product is the cross product of the singular chain complexes.
-* `TopCat.singularHomologyCross_assoc`: associativity of the homology cross product.
-* `TopCat.singularHomologyCross_comp_map_braiding` and
-  `TopCat.singularHomologyCross_comp_map_leftUnitor_comp_map_braiding`: graded commutativity of
-  the homology cross product.
+* {forward}`TopCat.singularHomologyCross`: the homology cross product.
+* {forward}`TopCat.homologyπ_tensorHom_singularHomologyCross`: its value on classes of cycles.
+* {forward}`TopCat.singularHomologyCross_naturality` and
+  {forward}`TopCat.singularHomologyCross_coefficient_naturality`: naturality in the spaces and in
+  the coefficients.
+* {forward}`TopCat.singularHomology₀Section_singularHomologyCross`: the cross product with the class
+  of a point is the inclusion of the first factor at that point.
+* {forward}`TopCat.singularHomologyCross_comp_homologyMap_alexanderWhitney`: under the
+  Eilenberg–Zilber isomorphism, the homology cross product is the cross product of the singular
+  chain complexes.
+* {forward}`TopCat.singularHomologyCross_assoc`: associativity of the homology cross product.
+* {forward}`TopCat.singularHomologyCross_comp_map_braiding` and
+  {forward}`TopCat.singularHomologyCross_comp_map_leftUnitor_comp_map_braiding`: graded
+  commutativity of the homology cross product.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B, the cross product in homology.
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
 -/
 
 public section
@@ -103,8 +112,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [CategoryWithHomology C]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
 
-/-- **The homology cross product** `Hₚ(X; R) ⊗ H_q(Y; S) ⟶ Hₙ(X × Y; R ⊗ S)` for `p + q = n`:
-the cross product of the singular chain complexes followed by the shuffle map. -/
+/-- *The homology cross product*
+$`H_p(X; R) \otimes H_q(Y; S) \longrightarrow H_n(X \times Y; R \otimes S)` for $`p + q = n`: the
+cross product of the singular chain complexes followed by the shuffle map. -/
 def singularHomologyCross (X Y : TopCat.{w}) (R S : C) (p q n : ℕ) (h : p + q = n)
     [PreservesColimitsOfShape WalkingParallelPair
       (tensorLeft (((toSSet.obj X).chainComplex R).homology p))]
@@ -150,8 +160,8 @@ lemma homologyπ_tensorHom_singularHomologyCross (X Y : TopCat.{w}) (R S : C) (p
   (homologyπ_tensorHom_homologyCross_assoc _ _ p q n h _).trans
     (cyclesCross _ _ p q n h ≫= homologyπ_naturality (shuffle X Y R S) n)
 
-/-- **Naturality of the homology cross product** in both spaces:
-`f_* a × g_* b = (f × g)_* (a × b)`. -/
+/-- *Naturality of the homology cross product* in both spaces:
+$`f_* a \times g_* b = (f \times g)_* (a \times b)`. -/
 @[reassoc]
 lemma singularHomologyCross_naturality {X Y X' Y' : TopCat.{w}} (f : X ⟶ X') (g : Y ⟶ Y')
     (R S : C) (p q n : ℕ) (h : p + q = n)
@@ -182,7 +192,7 @@ lemma singularHomologyCross_naturality {X Y X' Y' : TopCat.{w}} (f : X ⟶ X') (
   rw [← homologyMap_comp, hsh, homologyMap_comp] at this
   exact this.trans (Category.assoc _ _ _).symm
 
-/-- **Naturality of the homology cross product** in both coefficient objects. -/
+/-- *Naturality of the homology cross product* in both coefficient objects. -/
 @[reassoc]
 lemma singularHomologyCross_coefficient_naturality (X Y : TopCat.{w}) {R S R' S' : C}
     (φ : R ⟶ R') (ψ : S ⟶ S') (p q n : ℕ) (h : p + q = n)
@@ -215,8 +225,9 @@ lemma singularHomologyCross_coefficient_naturality (X Y : TopCat.{w}) {R S R' S'
   exact this.trans (Category.assoc _ _ _).symm
 
 omit [CategoryWithHomology C] in
-/-- On chains, the shuffle product with a vertex `y`, weighted by `t : 𝟙_ C ⟶ S`, followed by the
-projection to the first factor is the coefficient map `r ↦ r ⊗ t`. -/
+/-- On chains, the shuffle product with a vertex {lean}`y`, weighted by
+$`t : 𝟙_C \longrightarrow S`, followed by the projection to the first factor is the coefficient map
+$`r \mapsto r \otimes t`. -/
 private lemma rightUnitor_inv_whiskerLeft_shuffle_f_fst (X Y : TopCat.{w}) (R S : C) (p : ℕ)
     (y : Y) (t : 𝟙_ C ⟶ S) :
     (ρ_ (((toSSet.obj X).chainComplex R).X p)).inv ≫
@@ -232,7 +243,7 @@ private lemma rightUnitor_inv_whiskerLeft_shuffle_f_fst (X Y : TopCat.{w}) (R S 
     SSet.ιChainComplex_chainComplexFunctor_map_app_f, Category.assoc]
 
 /-- The cross product with the class of a point, followed by the projection to the first factor,
-is the coefficient map `r ↦ r ⊗ t`. -/
+is the coefficient map $`r \mapsto r \otimes t`. -/
 private lemma singularHomology₀Section_singularHomologyCross_map_fst (X Y : TopCat.{w})
     (R S : C) (p : ℕ)
     [PreservesColimitsOfShape WalkingParallelPair
@@ -288,10 +299,11 @@ private lemma singularHomology₀Section_singularHomologyCross_map_fst (X Y : To
   rw [singularHomologyCross_def, TauCeti.singularHomology₀Section_def]
   exact key
 
-/-- **The cross product with the class of a point.** For a point `y` of `Y` and a morphism
-`t : 𝟙_ C ⟶ S`, which selects a coefficient of `S`, the cross product `a × t[y]` of a class
-`a ∈ Hₚ(X; R)` with the class of `y` weighted by `t` is the image of `a` under the coefficient map
-`R ≅ R ⊗ 𝟙_ C ⟶ R ⊗ S`, `r ↦ r ⊗ t`, followed by the inclusion `X → X × Y`, `x ↦ (x, y)`. -/
+/-- *The cross product with the class of a point.* For a point {lean}`y` of {lean}`Y` and a morphism
+$`t : 𝟙_C \longrightarrow S`, which selects a coefficient of {lean}`S`, the cross product
+$`a \times t[y]` of a class $`a \in H_p(X; R)` with the class of {lean}`y` weighted by {lean}`t` is
+the image of $`a` under the coefficient map $`R \cong R \otimes 𝟙_C \longrightarrow R \otimes S`,
+$`r \mapsto r \otimes t`, followed by the inclusion $`X \to X \times Y`, $`x \mapsto (x, y)`. -/
 @[reassoc]
 lemma singularHomology₀Section_singularHomologyCross (X Y : TopCat.{w}) (R S : C) (p : ℕ)
     [PreservesColimitsOfShape WalkingParallelPair
@@ -320,7 +332,7 @@ lemma singularHomology₀Section_singularHomologyCross (X Y : TopCat.{w}) (R S :
   rw [hc, ← Category.assoc t, whiskerLeft_comp_assoc, hnat,
     reassoc_of% (singularHomology₀Section_singularHomologyCross_map_fst X Y R S p y t)]
 
-/-- **The homology cross product under Eilenberg–Zilber**: following the homology cross product
+/-- *The homology cross product under Eilenberg–Zilber*: following the homology cross product
 by the map induced by the Alexander–Whitney map gives the cross product of the singular chain
 complexes.  Since the Alexander–Whitney map is a chain homotopy equivalence, this identifies the
 homology cross product with the algebraic one. -/
@@ -346,9 +358,10 @@ variable [∀ T : C, PreservesColimitsOfShape WalkingParallelPair (tensorLeft T)
 variable (X Y Z : TopCat.{w}) (R S T : C) (p q r pq qr n : ℕ)
   (hpq : p + q = pq) (hqr : q + r = qr) (hn : pq + r = n) (hn' : p + qr = n)
 
-/-- `singularHomologyCross_assoc` followed by the map induced on homology by `AW_{X, Y × Z}` and
-`C(X) ◁ AW_{Y, Z}`, with the singular homology objects and maps unfolded to the homology of the
-singular chain complexes.  Both sides become iterated algebraic cross products. -/
+/-- {forward}`singularHomologyCross_assoc` followed by the map induced on homology by
+$`\operatorname{AW}_{X, Y \times Z}` and $`C(X) \triangleleft \operatorname{AW}_{Y, Z}`, with the
+singular homology objects and maps unfolded to the homology of the singular chain complexes. Both
+sides become iterated algebraic cross products. -/
 private lemma singularHomologyCross_assoc_comp_homologyMap :
     ((homologyCross _ _ p q pq hpq ≫ homologyMap (shuffle X Y R S) pq) ▷
         ((toSSet.obj Z).chainComplex T).homology r ≫
@@ -405,9 +418,10 @@ private lemma singularHomologyCross_assoc_comp_homologyMap :
   exact homologyCross_assoc ((toSSet.obj X).chainComplex R) ((toSSet.obj Y).chainComplex S)
     ((toSSet.obj Z).chainComplex T) p q r pq qr n hpq hqr hn hn'
 
-/-- **Associativity of the homology cross product**: the map induced by the associator
-`(X × Y) × Z ⟶ X × (Y × Z)` and the coefficient associator `(R ⊗ S) ⊗ T ⟶ R ⊗ (S ⊗ T)` sends
-`(a × b) × c` to `a × (b × c)`, with no sign. -/
+/-- *Associativity of the homology cross product*: the map induced by the associator
+$`(X \times Y) \times Z \longrightarrow X \times (Y \times Z)` and the coefficient associator
+$`(R \otimes S) \otimes T \longrightarrow R \otimes (S \otimes T)` sends $`(a \times b) \times c` to
+$`a \times (b \times c)`, with no sign. -/
 @[reassoc]
 lemma singularHomologyCross_assoc :
     singularHomologyCross X Y R S p q pq hpq ▷ ((singularHomologyFunctor C r).obj T).obj Z ≫
@@ -455,9 +469,10 @@ variable (X Y : TopCat.{w}) (R S : C) (p q n : ℕ) (h : p + q = n)
   [PreservesColimitsOfShape WalkingParallelPair
     (tensorRight (((toSSet.obj X).chainComplex R).X ((ComplexShape.down ℕ).prev p)))]
 
-/-- **Graded commutativity of the homology cross product**: the map induced by the swap
-`X × Y ⟶ Y × X` and the coefficient braiding `R ⊗ S ⟶ S ⊗ R` sends the cross product `a × b` of
-`a ∈ Hₚ(X; R)` and `b ∈ H_q(Y; S)` to `(-1)^(p * q) b × a`. -/
+/-- *Graded commutativity of the homology cross product*: the map induced by the swap
+$`X \times Y \longrightarrow Y \times X` and the coefficient braiding
+$`R \otimes S \longrightarrow S \otimes R` sends the cross product $`a \times b` of
+$`a \in H_p(X; R)` and $`b \in H_q(Y; S)` to $`(-1)^{p \cdot q} b \times a`. -/
 @[reassoc (attr := simp)]
 lemma singularHomologyCross_comp_map_braiding :
     singularHomologyCross X Y R S p q n h ≫
@@ -474,10 +489,10 @@ lemma singularHomologyCross_comp_map_braiding :
   simp only [homologyMap_comp, Preadditive.zsmul_comp, Category.assoc] at key
   exact (Category.assoc _ _ _).trans key
 
-/-- **Graded commutativity of the homology cross product with coefficients in the unit**: with
-coefficients in the monoidal unit `𝟙_ C`, for instance `k` in `ModuleCat k`, and the product of
-coefficients identified with `𝟙_ C` through the left unitor, the map induced by the swap
-`X × Y ⟶ Y × X` sends `a × b` to `(-1)^(p * q) b × a`. -/
+/-- *Graded commutativity of the homology cross product with coefficients in the unit*: with
+coefficients in the monoidal unit $`𝟙_C`, for instance $`k` in {name}`ModuleCat` $`k`, and the
+product of coefficients identified with $`𝟙_C` through the left unitor, the map induced by the swap
+$`X \times Y \longrightarrow Y \times X` sends $`a \times b` to $`(-1)^{p \cdot q} b \times a`. -/
 @[reassoc (attr := simp)]
 lemma singularHomologyCross_comp_map_leftUnitor_comp_map_braiding
     [PreservesColimitsOfShape WalkingParallelPair

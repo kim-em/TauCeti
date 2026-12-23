@@ -11,27 +11,32 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import TauCeti.Algebra.Homology.ModuleCat.Tensor
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Models
 public import TauCeti.LinearAlgebra.DirectSum.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The models of the tensor product of normalized cubical chains
 
-The functor `N(X) ⊗ N(Y)` on pairs of spaces, with `N` the normalized cubical chains, is free on
-the models `(Iᵖ, I^q)`, one for each pair of degrees `p + q = n`, in degree `n`
-(`TauCeti.AcyclicModels.MultiModelPresentation`): a chain of the summand `Nₚ(X) ⊗ N_q(Y)` is
-a combination of the images of the generator `[Iᵖ] ⊗ [I^q]` under the pairs of maps
-`(Iᵖ, I^q) ⟶ (X, Y)`, with the coefficients of the two factors
-(`TauCeti.cubicalModelPresentation`).  The simplicial singular chains of the product are acyclic
-on these models, since a product of cubes is contractible.  This is the input to the method of
-acyclic models for natural maps out of the tensor product.
+The functor $`N(X) \otimes N(Y)` on pairs of spaces, with $`N` the normalized cubical chains, is
+free on the models $`(I^p, I^q)`, one for each pair of degrees $`p + q = n`, in degree $`n`
+({name}`TauCeti.AcyclicModels.MultiModelPresentation`): a chain of the summand
+$`N_p(X) \otimes N_q(Y)` is a combination of the images of the generator $`[I^p] \otimes [I^q]`
+under the pairs of maps $`(I^p, I^q) \longrightarrow (X, Y)`, with the coefficients of the two
+factors ({name}`TauCeti.cubicalModelPresentation`). The simplicial singular chains of the product
+are acyclic on these models, since a product of cubes is contractible. This is the input to the
+method of acyclic models for natural maps out of the tensor product.
 
 ## Main definitions
 
-* `TauCeti.cubicalTensor k`: the functor `(X, Y) ↦ N(X; k) ⊗ N(Y; k)` on pairs of spaces.
-* `TauCeti.cubicalTensorModelPresentation k`: its presentation on the models `(Iᵖ, I^q)`.
-* `TauCeti.singularChainsProduct k`: the singular chains of the product, as a functor on pairs of
-  spaces.
-* `TauCeti.isAcyclicOnMulti_singularChainsProduct`: it is acyclic on any family of models with
-  contractible products, in particular on these.
+* {forward}`TauCeti.cubicalTensor` applied to $`k`: the functor
+  $`(X, Y) \mapsto N(X; k) \otimes N(Y; k)` on pairs of spaces.
+* {forward}`TauCeti.cubicalTensorModelPresentation` applied to $`k`: its presentation on the models
+  $`(I^p, I^q)`.
+* {forward}`TauCeti.singularChainsProduct` applied to $`k`: the singular chains of the product, as a
+  functor on pairs of spaces.
+* {forward}`TauCeti.isAcyclicOnMulti_singularChainsProduct`: it is acyclic on any family of models
+  with contractible products, in particular on these.
 -/
 
 public section
@@ -46,29 +51,29 @@ namespace TauCeti
 
 variable (k : Type u) [CommRing k]
 
-/-- The functor `(X, Y) ↦ N(X; k) ⊗ N(Y; k)`, the tensor product of the normalized cubical chain
-complexes, on pairs of spaces. -/
+/-- The functor $`(X, Y) \mapsto N(X; k) \otimes N(Y; k)`, the tensor product of the normalized
+cubical chain complexes, on pairs of spaces. -/
 abbrev cubicalTensor : TopCat.{u} × TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ :=
   (normalizedCubicalChainComplex.{u} k).prod (normalizedCubicalChainComplex.{u} k) ⋙
     MonoidalCategory.tensor _
 
-/-- The bidegrees `(p, q)` with `p + q = n`: the index of the models in degree `n`. -/
+/-- The bidegrees $`(p, q)` with $`p + q = n`: the index of the models in degree {lean}`n`. -/
 abbrev BidegreeIndex (n : ℕ) : Type := {pq : ℕ × ℕ // pq.1 + pq.2 = n}
 
-/-- The only bidegree of total degree `0` is `(0, 0)`. -/
+/-- The only bidegree of total degree $`0` is $`(0, 0)`. -/
 theorem BidegreeIndex.eq_mk_zero_zero (i : BidegreeIndex 0) : i = ⟨(0, 0), rfl⟩ := by
   obtain ⟨⟨p, q⟩, h⟩ := i
   exact Subtype.ext (Prod.ext (by simp only; omega) (by simp only; omega))
 
-/-- The model of bidegree `(p, q)`: the pair of cubes `(Iᵖ, I^q)`. -/
+/-- The model of bidegree $`(p, q)`: the pair of cubes $`(I^p, I^q)`. -/
 abbrev cubicalBidegreeModel (n : ℕ) (i : BidegreeIndex n) : TopCat.{u} × TopCat.{u} :=
   (cubeModel.{u} i.val.1, cubeModel.{u} i.val.2)
 
 variable {k}
 
-/-- The coefficients of the tensor product of a normalized cubical chain of `X` of degree `p`
-and of one of `Y` of degree `q` on the pairs of maps from the models: the product of the
-coefficients of the factors. -/
+/-- The coefficients of the tensor product of a normalized cubical chain of {name}`X` of degree
+{lean}`p` and of one of {lean}`Y` of degree {lean}`q` on the pairs of maps from the models: the
+product of the coefficients of the factors. -/
 def cubicalTensorSummandCoord (X Y : TopCat.{u}) (n p q : ℕ) (h : p + q = n) :
     NormalizedCubicalChain X k p ⊗[k] NormalizedCubicalChain Y k q →ₗ[k]
       ((Σ i : BidegreeIndex n, (cubicalBidegreeModel.{u} n i ⟶ (X, Y))) →₀ k) :=
@@ -79,8 +84,8 @@ def cubicalTensorSummandCoord (X Y : TopCat.{u}) (n p q : ℕ) (h : p + q = n) :
     TensorProduct.map (cubicalCoord k X p) (cubicalCoord k Y q)
 
 variable (k) in
-/-- The coefficients of a chain of the tensor product in degree `n`, on the pairs of maps from the
-models. -/
+/-- The coefficients of a chain of the tensor product in degree {lean}`n`, on the pairs of maps from
+the models. -/
 def cubicalTensorCoord (X : TopCat.{u} × TopCat.{u}) (n : ℕ) :
     ((cubicalTensor k).obj X).X n →ₗ[k]
       ((Σ i : BidegreeIndex n, (cubicalBidegreeModel.{u} n i ⟶ X)) →₀ k) :=
@@ -91,8 +96,8 @@ def cubicalTensorCoord (X : TopCat.{u} × TopCat.{u}) (n : ℕ) :
     (fun p q h ↦ ModuleCat.ofHom (cubicalTensorSummandCoord X.1 X.2 n p q h))).hom
 
 variable (k) in
-/-- The generator in bidegree `(p, q)`: the tensor product of the identity cubes of `Iᵖ` and
-`I^q`, in the summand of bidegree `(p, q)`. -/
+/-- The generator in bidegree $`(p, q)`: the tensor product of the identity cubes of $`I^p` and
+$`I^q`, in the summand of bidegree $`(p, q)`. -/
 def cubicalTensorGen (n : ℕ) (i : BidegreeIndex n) :
     ((cubicalTensor k).obj (cubicalBidegreeModel.{u} n i)).X n :=
   (ιTensorObj ((normalizedCubicalChainComplex.{u} k).obj (cubeModel.{u} i.val.1))
@@ -189,7 +194,7 @@ theorem cubicalTensorCoord_map {X Y : TopCat.{u} × TopCat.{u}} (f : X ⟶ Y) (n
         (congrArg (lmapDomain k k _) (cubicalTensorCoord_ι X n p q h (a ⊗ₜ[k] b))).symm))
   exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom key) x
 
-/-- The image of the generator of bidegree `(p, q)` under a pair of maps is the tensor product of
+/-- The image of the generator of bidegree $`(p, q)` under a pair of maps is the tensor product of
 the images of the identity cubes. -/
 theorem map_cubicalTensorGen (X : TopCat.{u} × TopCat.{u}) (n p q : ℕ) (h : p + q = n)
     (σ : cubeModel.{u} p ⟶ X.1) (τ : cubeModel.{u} q ⟶ X.2) :
@@ -204,7 +209,7 @@ theorem map_cubicalTensorGen (X : TopCat.{u} × TopCat.{u}) (n p q : ℕ) (h : p
   cubicalTensor_map_ι ((σ, τ) : cubicalBidegreeModel.{u} n ⟨(p, q), h⟩ ⟶ X) n p q h _ _
 
 variable (k) in
-/-- The inclusion of the summand of bidegree `(p, q)` into the tensor product, as a linear map out
+/-- The inclusion of the summand of bidegree $`(p, q)` into the tensor product, as a linear map out
 of the tensor product of the chains. -/
 -- A proof-internal name for `(ιTensorObj …).hom`, which keeps the instances of the tensor product
 -- of chains visible to `simp`.
@@ -214,8 +219,8 @@ private def summandInclusion (X : TopCat.{u} × TopCat.{u}) (n p q : ℕ) (h : p
   (ιTensorObj ((normalizedCubicalChainComplex.{u} k).obj X.1)
     ((normalizedCubicalChainComplex.{u} k).obj X.2) p q n h).hom
 
-/-- The combination of the images of the generators with the coefficients `c ⊗ d` is the tensor
-product of the combinations of the images of the identity cubes. -/
+/-- The combination of the images of the generators with the coefficients $`c \otimes d` is the
+tensor product of the combinations of the images of the identity cubes. -/
 private theorem linearCombination_cubicalTensorSummand (X : TopCat.{u} × TopCat.{u})
     (n p q : ℕ) (h : p + q = n)
     (c : (cubeModel.{u} p ⟶ X.1) →₀ k) (d : (cubeModel.{u} q ⟶ X.2) →₀ k) :
@@ -280,8 +285,8 @@ theorem sum_cubicalTensorCoord (X : TopCat.{u} × TopCat.{u}) (n : ℕ)
     (LinearMap.congr_fun (congrArg ModuleCat.Hom.hom key) x)
 
 variable (k) in
-/-- **The tensor product of the normalized cubical chains is free on the pairs of cubes**: in
-degree `n`, on the models `(Iᵖ, I^q)` with `p + q = n`. -/
+/-- *The tensor product of the normalized cubical chains is free on the pairs of cubes*: in
+degree $`n`, on the models $`(I^p, I^q)` with $`p + q = n`. -/
 -- The body is exposed so that `.model n i` reduces to `cubicalBidegreeModel n i` in the statements
 -- of `cubicalTensorModelPresentation_gen` and `_coord`.
 @[expose] def cubicalTensorModelPresentation :
@@ -292,20 +297,20 @@ degree `n`, on the models `(Iᵖ, I^q)` with `p + q = n`. -/
   coord_map f n x := cubicalTensorCoord_map f n x
   sum_coord X n x := sum_cubicalTensorCoord X n x
 
-/-- The models of `cubicalTensorModelPresentation` are the pairs of cubes. -/
+/-- The models of {name}`cubicalTensorModelPresentation` are the pairs of cubes. -/
 @[simp]
 theorem cubicalTensorModelPresentation_model (n : ℕ) (i : BidegreeIndex n) :
     (cubicalTensorModelPresentation.{u} k).model n i = cubicalBidegreeModel n i :=
   (rfl)
 
-/-- The generators of `cubicalTensorModelPresentation` are the tensor products of the identity
+/-- The generators of {name}`cubicalTensorModelPresentation` are the tensor products of the identity
 cubes. -/
 @[simp]
 theorem cubicalTensorModelPresentation_gen (n : ℕ) (i : BidegreeIndex n) :
     (cubicalTensorModelPresentation.{u} k).gen n i = cubicalTensorGen k n i :=
   (rfl)
 
-/-- The coefficients of `cubicalTensorModelPresentation` are `cubicalTensorCoord`. -/
+/-- The coefficients of {name}`cubicalTensorModelPresentation` are {name}`cubicalTensorCoord`. -/
 @[simp]
 theorem cubicalTensorModelPresentation_coord (X : TopCat.{u} × TopCat.{u}) (n : ℕ) :
     (cubicalTensorModelPresentation.{u} k).coord X n = cubicalTensorCoord k X n :=
@@ -323,8 +328,8 @@ instance (p q : ℕ) :
       ((MonoidalCategory.tensor TopCat.{u}).obj (cubeModel.{u} p, cubeModel.{u} q)) :=
   inferInstanceAs (ContractibleSpace (cubeModel.{u} p × cubeModel.{u} q))
 
-/-- **The simplicial singular chains of the product are acyclic on any family of models whose
-products are contractible.** -/
+/-- *The simplicial singular chains of the product are acyclic on any family of models whose
+products are contractible.* -/
 theorem isAcyclicOnMulti_singularChainsProduct (k : Type u) [Ring k] {ι : ℕ → Type*}
     (M : ∀ n, ι n → TopCat.{u} × TopCat.{u})
     [∀ n i, ContractibleSpace ((MonoidalCategory.tensor TopCat.{u}).obj (M n i))] :
@@ -338,8 +343,8 @@ theorem isAcyclicOnMulti_singularChainsProduct (k : Type u) [Ring k] {ι : ℕ �
       ((MonoidalCategory.tensor TopCat.{u}).obj (M n i)) z hz
 
 variable (k) in
-/-- **The simplicial singular chains of the product are acyclic on the models of the tensor
-product of the normalized cubical chains**, since a product of cubes is contractible. -/
+/-- *The simplicial singular chains of the product are acyclic on the models of the tensor
+product of the normalized cubical chains*, since a product of cubes is contractible. -/
 theorem isAcyclicOnMulti_singularChainsProduct_cubicalTensorModelPresentation :
     AcyclicModels.IsAcyclicOnMulti (singularChainsProduct k)
       (cubicalTensorModelPresentation.{u} k).model

@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.ProdStdSimplex.One
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Gluing the two triangles of a simplicial square
 
-The square `Δ[1] ⊗ Δ[1]` is the pushout of its two nondegenerate triangles along their
-common diagonal. Consequently a square in any simplicial set is specified by two
-2-simplices with the same long edge. This construction allows two chosen homotopies
-to be assembled into one coherent square.
+The square $`\Delta[1] \otimes \Delta[1]` is the pushout of its two nondegenerate triangles along
+their common diagonal. Consequently a square in any simplicial set is specified by two 2-simplices
+with the same long edge. This construction allows two chosen homotopies to be assembled into one
+coherent square.
 
-The triangulation and its side formulas are those of `SSet.prodStdSimplex₁.ι`, built
+The triangulation and its side formulas are those of {name}`SSet.prodStdSimplex₁.ι`, built
 from Joël Riou's enumeration of the nondegenerate simplices of a prism in Mathlib. The two
-triangles cover the square by Mathlib's `SSet.prodStdSimplex₁.filtration_last`, and the
-pushout is obtained from Joël Riou's theorem `SSet.Subcomplex.BicartSq.isPushout` that a
+triangles cover the square by Mathlib's {name}`SSet.prodStdSimplex₁.filtration_last`, and the
+pushout is obtained from Joël Riou's theorem {name}`SSet.Subcomplex.BicartSq.isPushout` that a
 bicartesian square of subcomplexes is a pushout.
 -/
 
@@ -106,7 +108,7 @@ theorem isPushout_square :
 variable {X : SSet.{u}}
 
 /-- Glue two triangles with the same long edge to form a square. The first triangle has
-vertices `(0,0), (0,1), (1,1)` and the second `(0,0), (1,0), (1,1)`. -/
+vertices $`(0,0), (0,1), (1,1)` and the second $`(0,0), (1,0), (1,1)`. -/
 noncomputable def squareDesc (a b : Δ[2] ⟶ X)
     (h : stdSimplex.δ 1 ≫ a = stdSimplex.δ 1 ≫ b) : Δ[1] ⊗ Δ[1] ⟶ X :=
   isPushout_square.desc a b h

@@ -9,23 +9,26 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import TauCeti.AlgebraicTopology.SimplicialSet.Horn
 import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 import Mathlib.CategoryTheory.Limits.Preserves.Ulift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universe lifts of simplicial sets
 
-The universe lift `SSet.uliftFunctor.{v}.obj X` of a simplicial set `X : SSet.{u}` has the
-simplices of `X`, wrapped in `ULift`. It is a fully faithful functor
-(`SSet.fullyFaithfulUliftFunctor`), and iterating universe lifts collapses to a single lift
-(`SSet.uliftFunctorCompIso`) and commutes up to natural isomorphism
-(`SSet.uliftFunctorCompCommIso`); lifting to a universe the simplicial set already lives in is
-trivial (`SSet.uliftFunctorTrivial`). It also commutes with taking opposites
-(`SSet.opFunctorCompUliftFunctorIso`).
+The universe lift {forward_lean}`SSet.uliftFunctor.{v}.obj X` of a simplicial set $`X` (an object of
+{name}`SSet` in universe $`u`) has the simplices of $`X`, wrapped in {name}`ULift`. It is a fully
+faithful functor ({forward}`SSet.fullyFaithfulUliftFunctor`), and iterating universe lifts collapses
+to a single lift ({forward}`SSet.uliftFunctorCompIso`) and commutes up to natural isomorphism
+({forward}`SSet.uliftFunctorCompCommIso`); lifting to a universe the simplicial set already lives in
+is trivial ({forward}`SSet.uliftFunctorTrivial`). It also commutes with taking opposites
+({forward}`SSet.opFunctorCompUliftFunctorIso`).
 
-Horn-filling conditions only involve finitely many simplices and their faces, so they do not see
-the universe: the lift of a map `p` has the right lifting property with respect to a horn inclusion
-exactly when `p` has it (`SSet.hasLiftingProperty_horn_ι_uliftFunctor_map_iff`). Consequently the
-universe lift preserves and reflects Kan fibrations, inner fibrations, Kan complexes and
-quasicategories.
+Horn-filling conditions only involve finitely many simplices and their faces, so they do not see the
+universe: the lift of a map $`p` has the right lifting property with respect to a horn inclusion
+exactly when $`p` has it ({forward}`SSet.hasLiftingProperty_horn_ι_uliftFunctor_map_iff`).
+Consequently the universe lift preserves and reflects Kan fibrations, inner fibrations, Kan
+complexes and quasicategories.
 
 This is the universe control needed whenever a construction forces a simplicial set into a
 larger universe than its simplices require. For instance, the differential graded nerve of a dg
@@ -35,27 +38,32 @@ complexes; likewise the mapping spaces of a quasicategory are compared with lift
 models.
 
 The comparison goes through compatible families of faces: by
-`SSet.hasLiftingProperty_horn_ι_iff`, lifting against a horn inclusion is a statement about
-simplices and their faces, and maps from a standard simplex into the universe lift of `X` are
-the simplices of `X` (`SSet.uliftFunctorObjEquiv`, `SSet.uliftFunctorHomEquiv`), compatibly with
-faces and with maps of simplicial sets.
+{name}`SSet.hasLiftingProperty_horn_ι_iff`, lifting against a horn inclusion is a statement about
+simplices and their faces, and maps from a standard simplex into the universe lift of $`X` are the
+simplices of $`X` ({forward}`SSet.uliftFunctorObjEquiv`, {forward}`SSet.uliftFunctorHomEquiv`),
+compatibly with faces and with maps of simplicial sets.
 
 ## Main results
 
-* `SSet.uliftFunctorObjEquiv`: equivalence `X.obj m ≃ (uliftFunctor.obj X).obj m` on simplices.
-* `SSet.fullyFaithfulUliftFunctor`: `SSet.uliftFunctor` is fully faithful, providing
-  `Full` and `Faithful` instances and preimage computation on simplices.
-* `SSet.uliftFunctorCompIso`, `SSet.uliftFunctorCompCommIso`: iterated universe lifts collapse
-  to a single lift and commute up to natural isomorphism.
-* `SSet.uliftFunctorTrivial`: lifting to a universe the simplicial set already lives in is
+* {forward}`SSet.uliftFunctorObjEquiv`: equivalence
+  {forward_lean (ns := SSet)}`(X : SSet).obj m ≃ (uliftFunctor.obj X).obj m` on simplices.
+* {forward}`SSet.fullyFaithfulUliftFunctor`: {name}`SSet.uliftFunctor` is fully faithful, providing
+  {name (full := CategoryTheory.Functor.Full)}`Full` and
+  {name (full := CategoryTheory.Functor.Faithful)}`Faithful` instances and preimage computation on
+  simplices.
+* {forward}`SSet.uliftFunctorCompIso`, {forward}`SSet.uliftFunctorCompCommIso`: iterated universe
+  lifts collapse to a single lift and commute up to natural isomorphism.
+* {forward}`SSet.uliftFunctorTrivial`: lifting to a universe the simplicial set already lives in is
   naturally isomorphic to the identity.
-* `SSet.opFunctorCompUliftFunctorIso`: the universe lift commutes with taking opposites.
-* `SSet.hasLiftingProperty_horn_ι_uliftFunctor_map_iff`: the universe lift of a map has the right
-  lifting property with respect to a horn inclusion exactly when the map has it.
-* `SSet.fibration_uliftFunctor_map_iff`, `SSet.innerFibration_uliftFunctor_map_iff`: the
-  universe lift preserves and reflects Kan fibrations and inner fibrations.
-* `SSet.kanComplex_uliftFunctor_obj_iff`, `SSet.quasicategory_uliftFunctor_obj_iff`: the
-  universe lift preserves and reflects Kan complexes and quasicategories.
+* {forward}`SSet.opFunctorCompUliftFunctorIso`: the universe lift commutes with taking opposites.
+* {forward}`SSet.hasLiftingProperty_horn_ι_uliftFunctor_map_iff`: the universe lift of a map has the
+  right lifting property with respect to a horn inclusion exactly when the map has it.
+* {forward}`SSet.fibration_uliftFunctor_map_iff`,
+  {forward}`SSet.innerFibration_uliftFunctor_map_iff`: the universe lift preserves and reflects Kan
+  fibrations and inner fibrations.
+* {forward}`SSet.kanComplex_uliftFunctor_obj_iff`,
+  {forward}`SSet.quasicategory_uliftFunctor_obj_iff`: the universe lift preserves and reflects Kan
+  complexes and quasicategories.
 -/
 
 public section
@@ -69,8 +77,10 @@ section ObjEquiv
 
 universe w u'
 
-/-- Equivalence `X.obj m ≃ (uliftFunctor.{w, u'}.obj X).obj m` on simplices of `X : SSet.{u'}`,
-mirroring `TopCat.uliftFunctorObjHomeo` under `implicit` transparency. -/
+/-- Equivalence {lean}`X.obj m ≃ (uliftFunctor.{w, u'}.obj X).obj m` on simplices of
+{lean}`X : SSet.{u'}`, mirroring
+{name (scope := "Mathlib.Topology.Category.TopCat.ULift")}`TopCat.uliftFunctorObjHomeo` under
+{name (full := Lean.Meta.TransparencyMode.implicit)}`implicit` transparency. -/
 def uliftFunctorObjEquiv (X : SSet.{u'}) (m : SimplexCategoryᵒᵖ) :
     X.obj m ≃ (uliftFunctor.{w, u'}.obj X).obj m := Equiv.ulift.symm
 
@@ -112,7 +122,7 @@ universe u v w
 
 variable {X Y : SSet.{u}}
 
-/-- The universe-lift functor `SSet.uliftFunctor` is fully faithful. -/
+/-- The universe-lift functor {name}`SSet.uliftFunctor` is fully faithful. -/
 def fullyFaithfulUliftFunctor : (uliftFunctor.{v, u}).FullyFaithful :=
   CategoryTheory.fullyFaithfulULiftFunctor.whiskeringRight SimplexCategoryᵒᵖ
 
@@ -122,28 +132,29 @@ instance : (uliftFunctor.{v, u}).Full :=
 instance : (uliftFunctor.{v, u}).Faithful :=
   fullyFaithfulUliftFunctor.faithful
 
-/-- The universe lift `SSet.uliftFunctor` preserves small colimits. -/
+/-- The universe lift {name}`SSet.uliftFunctor` preserves small colimits. -/
 noncomputable instance preservesColimitsOfSize_uliftFunctor :
     PreservesColimitsOfSize.{0, u} uliftFunctor.{v, u} :=
   inferInstanceAs (PreservesColimitsOfSize.{0, u}
     ((Functor.whiskeringRight SimplexCategoryᵒᵖ (Type u) (Type max u v)).obj
       CategoryTheory.uliftFunctor.{v, u}))
 
-/-- On simplices, the preimage under `SSet.fullyFaithfulUliftFunctor` strips the outer `ULift`. -/
+/-- On simplices, the preimage under {name}`SSet.fullyFaithfulUliftFunctor` strips the outer
+{name}`ULift`. -/
 @[simp]
 lemma fullyFaithfulUliftFunctor_preimage_app_apply
     (f : uliftFunctor.{v}.obj X ⟶ uliftFunctor.{v}.obj Y) (n : SimplexCategoryᵒᵖ) (x : X.obj n) :
     (fullyFaithfulUliftFunctor.preimage f).app n x = (f.app n (ULift.up x)).down :=
   (rfl)
 
-/-- On simplices, `SSet.uliftFunctor.preimage` strips the outer `ULift`. -/
+/-- On simplices, {lean}`SSet.uliftFunctor.preimage` strips the outer {name}`ULift`. -/
 @[simp]
 lemma uliftFunctor_preimage_app_apply
     (f : uliftFunctor.{v}.obj X ⟶ uliftFunctor.{v}.obj Y) (n : SimplexCategoryᵒᵖ) (x : X.obj n) :
     (uliftFunctor.{v}.preimage f).app n x = (f.app n (ULift.up x)).down :=
   congrArg ULift.down congr($(uliftFunctor.{v}.map_preimage f).app n (ULift.up x))
 
-/-- On simplices, `SSet.uliftFunctor.map` lowers to the action of the underlying map. -/
+/-- On simplices, {lean}`SSet.uliftFunctor.map` lowers to the action of the underlying map. -/
 @[simp]
 lemma uliftFunctor_map_app_down (f : X ⟶ Y) {m : SimplexCategoryᵒᵖ}
     (s : (uliftFunctor.{v, u}.obj X).obj m) :
@@ -156,14 +167,15 @@ lemma nonempty_uliftFunctor_obj_iff (X : SSet.{u}) :
     (uliftFunctor.{v}.obj X).Nonempty ↔ X.Nonempty :=
   ⟨fun ⟨x⟩ ↦ ⟨x.down⟩, fun ⟨x⟩ ↦ ⟨ULift.up x⟩⟩
 
-/-- The universe lift commutes with the involution `SSet.opFunctor`: both composites send a
-simplicial set to the same simplices, wrapped in `ULift`, with the reversed simplicial operators. -/
+/-- The universe lift commutes with the involution {name}`SSet.opFunctor`: both composites send a
+simplicial set to the same simplices, wrapped in {name}`ULift`, with the reversed simplicial
+operators. -/
 def opFunctorCompUliftFunctorIso :
     opFunctor.{u} ⋙ uliftFunctor.{v} ≅ uliftFunctor.{v} ⋙ opFunctor :=
   Iso.refl _
 
-/-- On simplices, `SSet.opFunctorCompUliftFunctorIso.hom` moves the `ULift` wrapper inside the
-opposite, keeping the underlying simplex. -/
+/-- On simplices, {lean}`SSet.opFunctorCompUliftFunctorIso.hom` moves the {name}`ULift` wrapper
+inside the opposite, keeping the underlying simplex. -/
 @[simp]
 lemma opFunctorCompUliftFunctorIso_hom_app_app_apply (X : SSet.{u}) (m : SimplexCategoryᵒᵖ)
     (x : (uliftFunctor.{v}.obj X.op).obj m) :
@@ -171,8 +183,8 @@ lemma opFunctorCompUliftFunctorIso_hom_app_app_apply (X : SSet.{u}) (m : Simplex
       opObjEquiv.symm (ULift.up (opObjEquiv x.down)) :=
   (rfl)
 
-/-- On simplices, `SSet.opFunctorCompUliftFunctorIso.inv` moves the `ULift` wrapper outside the
-opposite, keeping the underlying simplex. -/
+/-- On simplices, {lean}`SSet.opFunctorCompUliftFunctorIso.inv` moves the {name}`ULift` wrapper
+outside the opposite, keeping the underlying simplex. -/
 @[simp]
 lemma opFunctorCompUliftFunctorIso_inv_app_app_apply (X : SSet.{u}) (m : SimplexCategoryᵒᵖ)
     (x : (uliftFunctor.{v}.obj X).op.obj m) :
@@ -180,7 +192,7 @@ lemma opFunctorCompUliftFunctorIso_inv_app_app_apply (X : SSet.{u}) (m : Simplex
       ULift.up (opObjEquiv.symm (opObjEquiv x).down) :=
   (rfl)
 
-/-- Iterating `SSet.uliftFunctor` is naturally isomorphic to a single universe lift. -/
+/-- Iterating {name}`SSet.uliftFunctor` is naturally isomorphic to a single universe lift. -/
 def uliftFunctorCompIso :
     uliftFunctor.{v, u} ⋙ uliftFunctor.{w, max u v} ≅ uliftFunctor.{max v w, u} :=
   NatIso.ofComponents
@@ -193,14 +205,16 @@ def uliftFunctorCompIso :
             naturality _ _ _ := rfl } })
     fun _ ↦ rfl
 
-/-- On simplices, `SSet.uliftFunctorCompIso.hom` collapses the two `ULift` wrappers into one. -/
+/-- On simplices, {lean}`SSet.uliftFunctorCompIso.hom` collapses the two {name}`ULift` wrappers into
+one. -/
 @[simp]
 lemma uliftFunctorCompIso_hom_app_app_apply (X : SSet.{u}) (m : SimplexCategoryᵒᵖ)
     (x : (uliftFunctor.{w, max u v}.obj (uliftFunctor.{v, u}.obj X)).obj m) :
     dsimp% ((uliftFunctorCompIso.{u, v, w}.hom.app X).app m) x = ULift.up x.down.down :=
   (rfl)
 
-/-- On simplices, `SSet.uliftFunctorCompIso.inv` splits a single `ULift` wrapper into two. -/
+/-- On simplices, {lean}`SSet.uliftFunctorCompIso.inv` splits a single {name}`ULift` wrapper into
+two. -/
 @[simp]
 lemma uliftFunctorCompIso_inv_app_app_apply (X : SSet.{u}) (m : SimplexCategoryᵒᵖ)
     (x : (uliftFunctor.{max v w, u}.obj X).obj m) :
@@ -214,7 +228,7 @@ def uliftFunctorCompCommIso :
       uliftFunctor.{w, u} ⋙ uliftFunctor.{v, max u w} :=
   uliftFunctorCompIso.{u, v, w} ≪≫ uliftFunctorCompIso.{u, w, v}.symm
 
-/-- On simplices, `SSet.uliftFunctorCompCommIso.hom` swaps the two `ULift` wrappers. -/
+/-- On simplices, {lean}`SSet.uliftFunctorCompCommIso.hom` swaps the two {name}`ULift` wrappers. -/
 @[simp]
 lemma uliftFunctorCompCommIso_hom_app_app_apply (X : SSet.{u}) (m : SimplexCategoryᵒᵖ)
     (x : (uliftFunctor.{w, max u v}.obj (uliftFunctor.{v, u}.obj X)).obj m) :
@@ -222,7 +236,7 @@ lemma uliftFunctorCompCommIso_hom_app_app_apply (X : SSet.{u}) (m : SimplexCateg
       ULift.up (ULift.up x.down.down) :=
   (rfl)
 
-/-- On simplices, `SSet.uliftFunctorCompCommIso.inv` swaps the two `ULift` wrappers. -/
+/-- On simplices, {lean}`SSet.uliftFunctorCompCommIso.inv` swaps the two {name}`ULift` wrappers. -/
 @[simp]
 lemma uliftFunctorCompCommIso_inv_app_app_apply (X : SSet.{u}) (m : SimplexCategoryᵒᵖ)
     (x : (uliftFunctor.{v, max u w}.obj (uliftFunctor.{w, u}.obj X)).obj m) :
@@ -243,22 +257,22 @@ def uliftFunctorTrivial : uliftFunctor.{v, max u v} ≅ 𝟭 SSet.{max u v} :=
             naturality _ _ _ := rfl } })
     fun _ ↦ rfl
 
-/-- On simplices, `SSet.uliftFunctorTrivial.hom` removes the `ULift` wrapper. -/
+/-- On simplices, {lean}`SSet.uliftFunctorTrivial.hom` removes the {name}`ULift` wrapper. -/
 @[simp]
 lemma uliftFunctorTrivial_hom_app_app_apply (X : SSet.{max u v}) (m : SimplexCategoryᵒᵖ)
     (x : (uliftFunctor.{v, max u v}.obj X).obj m) :
     dsimp% ((uliftFunctorTrivial.{u, v}.hom.app X).app m) x = x.down :=
   (rfl)
 
-/-- On simplices, `SSet.uliftFunctorTrivial.inv` adds a `ULift` wrapper. -/
+/-- On simplices, {lean}`SSet.uliftFunctorTrivial.inv` adds a {name}`ULift` wrapper. -/
 @[simp]
 lemma uliftFunctorTrivial_inv_app_app_apply (X : SSet.{max u v}) (m : SimplexCategoryᵒᵖ)
     (x : X.obj m) :
     dsimp% ((uliftFunctorTrivial.{u, v}.inv.app X).app m) x = ULift.up x :=
   (rfl)
 
-/-- Maps from a standard simplex into the universe lift of `X` are maps from the standard
-simplex into `X`: both are the simplices of `X`. -/
+/-- Maps from a standard simplex into the universe lift of {lean}`X` are maps from the standard
+simplex into {lean}`X`: both are the simplices of {lean}`X`. -/
 def uliftFunctorHomEquiv (X : SSet.{u}) (n : SimplexCategory) :
     (stdSimplex.{max u v}.obj n ⟶ uliftFunctor.{v}.obj X) ≃ (stdSimplex.{u}.obj n ⟶ X) :=
   yonedaEquiv.trans (Equiv.ulift.trans yonedaEquiv.symm)
@@ -275,7 +289,7 @@ theorem uliftFunctorHomEquiv_symm_apply {n : SimplexCategory} (f : stdSimplex.{u
   (rfl)
 
 /-- Universe-lifting natural isomorphism
-`stdSimplex.{u} ⋙ uliftFunctor.{v, u} ≅ stdSimplex.{max u v}`. -/
+{lean}`stdSimplex.{u} ⋙ uliftFunctor.{v, u} ≅ stdSimplex.{max u v}`. -/
 def stdSimplexUliftIso :
     stdSimplex.{u} ⋙ uliftFunctor.{v, u} ≅ stdSimplex.{max u v} :=
   NatIso.ofComponents
@@ -283,24 +297,24 @@ def stdSimplexUliftIso :
       Equiv.toIso (Equiv.ulift.trans (Equiv.ulift.trans Equiv.ulift.symm)))
     fun _ ↦ rfl
 
-/-- On simplices, `SSet.stdSimplexUliftIso.hom` lowers one `ULift` layer between universe lifts of
-standard simplices. -/
+/-- On simplices, {lean}`SSet.stdSimplexUliftIso.hom` lowers one {name}`ULift` layer between
+universe lifts of standard simplices. -/
 @[simp]
 lemma stdSimplexUliftIso_hom_app_app_apply (m : SimplexCategory) (k : SimplexCategoryᵒᵖ)
     (x : ((stdSimplex.{u} ⋙ uliftFunctor.{v, u}).obj m).obj k) :
     dsimp% ((stdSimplexUliftIso.{u, v}.hom.app m).app k) x = ULift.up x.down.down :=
   (rfl)
 
-/-- On simplices, `SSet.stdSimplexUliftIso.inv` inserts one `ULift` layer between universe lifts of
-standard simplices. -/
+/-- On simplices, {lean}`SSet.stdSimplexUliftIso.inv` inserts one {name}`ULift` layer between
+universe lifts of standard simplices. -/
 @[simp]
 lemma stdSimplexUliftIso_inv_app_app_apply (m : SimplexCategory) (k : SimplexCategoryᵒᵖ)
     (x : (stdSimplex.{max u v}.obj m).obj k) :
     dsimp% ((stdSimplexUliftIso.{u, v}.inv.app m).app k) x = ULift.up (ULift.up x.down) :=
   (rfl)
 
-/-- The inverse component `stdSimplexUliftIso.inv.app m` corresponds under `uliftFunctorHomEquiv`
-to the identity on `stdSimplex.{u}.obj m`. -/
+/-- The inverse component {lean}`stdSimplexUliftIso.inv.app m` corresponds under
+{name}`uliftFunctorHomEquiv` to the identity on {lean}`stdSimplex.{u}.obj m`. -/
 lemma stdSimplexUliftIso_inv_app (m : SimplexCategory) :
     stdSimplexUliftIso.{u, v}.inv.app m =
       (uliftFunctorHomEquiv.{u, v} (stdSimplex.{u}.obj m) m).symm (𝟙 _) := by
@@ -317,7 +331,7 @@ theorem uliftFunctorHomEquiv_const {n : ℕ} (x : (uliftFunctor.{v}.obj X) _⦋0
   rw [yonedaEquiv_uliftFunctorHomEquiv]
   rfl
 
-/-- The bijection `SSet.uliftFunctorHomEquiv` is compatible with the simplicial operators. -/
+/-- The bijection {name}`SSet.uliftFunctorHomEquiv` is compatible with the simplicial operators. -/
 theorem uliftFunctorHomEquiv_map_comp {m n : SimplexCategory} (g : m ⟶ n)
     (f : stdSimplex.{max u v}.obj n ⟶ uliftFunctor.{v}.obj X) :
     uliftFunctorHomEquiv X m (stdSimplex.map g ≫ f) =
@@ -327,7 +341,7 @@ theorem uliftFunctorHomEquiv_map_comp {m n : SimplexCategory} (g : m ⟶ n)
   -- The simplicial operators of `uliftFunctor.obj X` are those of `X` under `ULift`.
   rfl
 
-/-- The bijection `SSet.uliftFunctorHomEquiv` is compatible with the faces. -/
+/-- The bijection {name}`SSet.uliftFunctorHomEquiv` is compatible with the faces. -/
 @[simp]
 theorem uliftFunctorHomEquiv_δ_comp {n : ℕ} (j : Fin (n + 2))
     (f : (Δ[n + 1] : SSet.{max u v}) ⟶ uliftFunctor.{v}.obj X) :
@@ -335,7 +349,7 @@ theorem uliftFunctorHomEquiv_δ_comp {n : ℕ} (j : Fin (n + 2))
       stdSimplex.δ j ≫ uliftFunctorHomEquiv X ⦋n + 1⦌ f :=
   uliftFunctorHomEquiv_map_comp _ f
 
-/-- The bijection `SSet.uliftFunctorHomEquiv` is natural in the simplicial set. -/
+/-- The bijection {name}`SSet.uliftFunctorHomEquiv` is natural in the simplicial set. -/
 @[simp]
 theorem uliftFunctorHomEquiv_comp_map {n : SimplexCategory}
     (f : stdSimplex.{max u v}.obj n ⟶ uliftFunctor.{v}.obj X) (p : X ⟶ Y) :
@@ -345,8 +359,8 @@ theorem uliftFunctorHomEquiv_comp_map {n : SimplexCategory}
   -- The components of `uliftFunctor.map p` are those of `p` under `ULift`.
   rfl
 
-/-- A family of maps from standard simplices into the universe lift of `X` is compatible on a
-horn exactly when the corresponding family of maps into `X` is. -/
+/-- A family of maps from standard simplices into the universe lift of {lean}`X` is compatible on a
+horn exactly when the corresponding family of maps into {lean}`X` is. -/
 theorem horn.isCompatible_uliftFunctorHomEquiv_iff {n : ℕ} {i : Fin (n + 2)}
     (f : ∀ (j : Fin (n + 2)) (_ : j ≠ i), (Δ[n] : SSet.{max u v}) ⟶ uliftFunctor.{v}.obj X) :
     horn.IsCompatible (fun j hj ↦ uliftFunctorHomEquiv X ⦋n⦌ (f j hj)) ↔
@@ -399,7 +413,7 @@ theorem innerFibration_uliftFunctor_map_iff (p : X ⟶ Y) :
 instance (p : X ⟶ Y) [InnerFibration p] : InnerFibration (uliftFunctor.{v}.map p) :=
   (innerFibration_uliftFunctor_map_iff p).2 inferInstance
 
-/-- The universe lift of the standard `0`-simplex is a terminal simplicial set. -/
+/-- The universe lift of the standard $`0`-simplex is a terminal simplicial set. -/
 def stdSimplex.isTerminalUliftFunctorObj₀ : IsTerminal (uliftFunctor.{v}.obj Δ[0]) :=
   IsTerminal.ofUniqueHom (fun _ ↦ SSet.const (ULift.up (stdSimplex.obj₀Equiv.symm 0)))
     fun _ _ ↦ by

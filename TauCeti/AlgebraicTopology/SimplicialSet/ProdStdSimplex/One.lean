@@ -7,30 +7,38 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplexOne
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The nondegenerate simplices of the prism `Δ[p] ⊗ Δ[1]` as morphisms
+# The nondegenerate simplices of the prism $`\Delta[p] \otimes \Delta[1]` as morphisms
 
-Mathlib's `SSet.prodStdSimplex₁.nonDegenerateEquiv` enumerates the nondegenerate
-`(p + 1)`-simplices of the prism `Δ[p] ⊗ Δ[1]`, and `SSet.prodStdSimplex₁.codimOneSimplex` its
-`p`-simplices which are faces of them. This file repackages them as morphisms out of standard
-simplices: `SSet.prodStdSimplex₁.ι i : Δ[p + 1] ⟶ Δ[p] ⊗ Δ[1]` is the `i`th nondegenerate
-`(p + 1)`-simplex. We compute its first projection (`SSet.prodStdSimplex₁.ι_fst`) and its faces
-opposite to the vertices `(i, 0)` and `(i, 1)` (`SSet.prodStdSimplex₁.δ_castSucc_ι`,
-`SSet.prodStdSimplex₁.δ_succ_ι`), and identify the extreme faces `codimOneSimplex 0` and
-`codimOneSimplex (Fin.last (p + 1))` with the top and bottom inclusions `ι₁` and `ι₀` of `Δ[p]`.
-The vertices of the `k`th nondegenerate `(p + 1)`-simplex are `(i, 0)` at `i.castSucc` for `i ≤ k`
-and `(i, 1)` at `i.succ` for `k ≤ i`, all distinct. Consequently a simplex of the prism lies in the
-image of `ι k` exactly when its vertices over `0` lie at or before `k` and those over `1` at or
-after `k` (`SSet.prodStdSimplex₁.mem_range_ι_iff`).
+Mathlib's {name}`SSet.prodStdSimplex₁.nonDegenerateEquiv` enumerates the nondegenerate
+$`(p + 1)`-simplices of the prism $`\Delta[p] \otimes \Delta[1]`, and
+{name}`SSet.prodStdSimplex₁.codimOneSimplex` its $`p`-simplices which are faces of them. This file
+repackages them as morphisms out of standard simplices:
+{forward_lean}`SSet.prodStdSimplex₁.ι i`, a morphism
+$`\Delta[p + 1] \to \Delta[p] \otimes \Delta[1]`, is the $`i`th nondegenerate $`(p + 1)`-simplex.
+We compute its first projection ({forward}`SSet.prodStdSimplex₁.ι_fst`) and its faces opposite to
+the vertices $`(i, 0)` and $`(i, 1)` ({forward}`SSet.prodStdSimplex₁.δ_castSucc_ι`,
+{forward}`SSet.prodStdSimplex₁.δ_succ_ι`), and identify the extreme faces
+{forward_lean (ns := SSet.prodStdSimplex₁)}`codimOneSimplex 0` and
+{forward_lean (ns := SSet.prodStdSimplex₁)}`codimOneSimplex (Fin.last (p + 1))` with the top and
+bottom inclusions $`\iota_1` and $`\iota_0` of $`\Delta[p]`. The vertices of the $`k`th
+nondegenerate $`(p + 1)`-simplex are $`(i, 0)` at {name}`Fin.castSucc` $`i` for $`i \le k` and
+$`(i, 1)` at {name}`Fin.succ` $`i` for $`k \le i`, all distinct. Consequently a simplex of the prism
+lies in the image of $`\iota k` exactly when its vertices over $`0` lie at or before $`k` and those
+over $`1` at or after $`k` ({forward}`SSet.prodStdSimplex₁.mem_range_ι_iff`).
 
-For `p = 1`, the square `Δ[1] ⊗ Δ[1]` is the union of the `2`-simplices `ι 0`, with vertices
-`(0, 0), (0, 1), (1, 1)`, and `ι 1`, with vertices `(0, 0), (1, 0), (1, 1)`, glued along the
-diagonal (`SSet.prodStdSimplex₁.δ_one_ι_zero`). We describe their sides as whiskered inclusions
-of `Δ[0] ⊗ Δ[1]` and `Δ[1] ⊗ Δ[0]`, the form in which maps out of `Δ[1] ⊗ Z` are constrained on
-`{i} × Z` and `Z × {i}`. We also give the sides and the diagonal as cartesian edges
-`lift a b : Δ[1] ⟶ Δ[1] ⊗ Δ[1]` (`SSet.prodStdSimplex₁.δ_two_ι_one_eq_lift` and its
-companions).
+For $`p = 1`, the square $`\Delta[1] \otimes \Delta[1]` is the union of the $`2`-simplices
+$`\iota 0`, with vertices $`(0, 0), (0, 1), (1, 1)`, and $`\iota 1`, with vertices
+$`(0, 0), (1, 0), (1, 1)`, glued along the diagonal ({forward}`SSet.prodStdSimplex₁.δ_one_ι_zero`).
+We describe their sides as whiskered inclusions of $`\Delta[0] \otimes \Delta[1]` and
+$`\Delta[1] \otimes \Delta[0]`, the form in which maps out of $`\Delta[1] \otimes Z` are constrained
+on $`\{i\} \times Z` and $`Z \times \{i\}`. We also give the sides and the diagonal as cartesian
+edges $`\operatorname{lift}(a, b) : \Delta[1] \to \Delta[1] \otimes \Delta[1]`
+({forward}`SSet.prodStdSimplex₁.δ_two_ι_one_eq_lift` and its companions).
 -/
 
 public section
@@ -45,8 +53,9 @@ namespace prodStdSimplex₁
 
 variable {p : ℕ}
 
-/-- The `i`th nondegenerate `(p + 1)`-simplex of `Δ[p] ⊗ Δ[1]`, with vertices
-`(0, 0), …, (i, 0), (i, 1), …, (p, 1)`, as a morphism `Δ[p + 1] ⟶ Δ[p] ⊗ Δ[1]`. -/
+/-- The {lean}`i`th nondegenerate $`(p + 1)`-simplex of $`\Delta[p] \otimes \Delta[1]`, with
+vertices $`(0, 0), \ldots, (i, 0), (i, 1), \ldots, (p, 1)`, as a morphism
+$`\Delta[p + 1] \longrightarrow \Delta[p] \otimes \Delta[1]`. -/
 noncomputable def ι (i : Fin (p + 1)) : Δ[p + 1] ⟶ (Δ[p] ⊗ Δ[1] : SSet.{u}) :=
   yonedaEquiv.symm (nonDegenerateEquiv i).val
 
@@ -55,50 +64,52 @@ lemma yonedaEquiv_ι (i : Fin (p + 1)) :
     yonedaEquiv (ι.{u} i) = (nonDegenerateEquiv i).val :=
   Equiv.apply_symm_apply _ _
 
-/-- The first projection of `ι i` is the degeneracy `σ i : Δ[p + 1] ⟶ Δ[p]`. -/
+/-- The first projection of {lean}`ι i` is the degeneracy
+$`\sigma i : \Delta[p + 1] \longrightarrow \Delta[p]`. -/
 @[reassoc (attr := simp)]
 lemma ι_fst (i : Fin (p + 1)) :
     ι.{u} i ≫ fst _ _ = stdSimplex.σ i :=
   yonedaEquiv.injective (yonedaEquiv_map _).symm
 
-/-- The face of `ι i` opposite to its vertex `(i, 0)`. -/
+/-- The face of {lean}`ι i` opposite to its vertex $`(i, 0)`. -/
 @[reassoc]
 lemma δ_castSucc_ι (i : Fin (p + 1)) :
     stdSimplex.δ i.castSucc ≫ ι.{u} i =
       yonedaEquiv.symm (codimOneSimplex i.castSucc).val := by
   rw [ι, stdSimplex.δ_comp_yonedaEquiv_symm, δ_castSucc_nonDegenerateEquiv]
 
-/-- The face of `ι i` opposite to its vertex `(i, 1)`. -/
+/-- The face of {lean}`ι i` opposite to its vertex $`(i, 1)`. -/
 @[reassoc]
 lemma δ_succ_ι (i : Fin (p + 1)) :
     stdSimplex.δ i.succ ≫ ι.{u} i =
       yonedaEquiv.symm (codimOneSimplex i.succ).val := by
   rw [ι, stdSimplex.δ_comp_yonedaEquiv_symm, δ_succ_nonDegenerateEquiv]
 
-/-- The `p`-simplex `codimOneSimplex j` of `Δ[p] ⊗ Δ[1]` is a section of the first projection. -/
+/-- The {lean}`p`-simplex {lean}`codimOneSimplex j` of $`\Delta[p] \otimes \Delta[1]` is a section
+of the first projection. -/
 @[reassoc]
 lemma yonedaEquiv_symm_codimOneSimplex_fst (j : Fin (p + 2)) :
     yonedaEquiv.symm (codimOneSimplex.{u} j).val ≫ fst _ _ = 𝟙 _ :=
   yonedaEquiv.injective rfl
 
-/-- The `p`-simplex of `Δ[p] ⊗ Δ[1]` whose second projection never takes the value `0` is the top
-inclusion `ι₁`. -/
+/-- The {lean}`p`-simplex of $`\Delta[p] \otimes \Delta[1]` whose second projection never takes the
+value $`0` is the top inclusion {name}`ι₁`. -/
 lemma yonedaEquiv_symm_codimOneSimplex_zero :
     yonedaEquiv.symm (codimOneSimplex.{u} (p := p) 0).val = ι₁ := by
   rw [Equiv.symm_apply_eq, ← Category.id_comp ι₁, yonedaEquiv_comp]
   refine Prod.ext rfl (stdSimplex.ext _ _ fun k ↦ ?_)
   simp [stdSimplex.objMk₁_apply]
 
-/-- The `p`-simplex of `Δ[p] ⊗ Δ[1]` whose second projection is constant with value `0` is the
-bottom inclusion `ι₀`. -/
+/-- The {lean}`p`-simplex of $`\Delta[p] \otimes \Delta[1]` whose second projection is constant with
+value $`0` is the bottom inclusion {name}`ι₀`. -/
 lemma yonedaEquiv_symm_codimOneSimplex_last :
     yonedaEquiv.symm (codimOneSimplex.{u} (Fin.last (p + 1))).val = ι₀ := by
   rw [Equiv.symm_apply_eq, ← Category.id_comp ι₀, yonedaEquiv_comp]
   refine Prod.ext rfl (stdSimplex.ext _ _ fun k ↦ ?_)
   simp [stdSimplex.objMk₁_apply]
 
-/-- The vertex at `i.castSucc` of the `k`th nondegenerate `(p + 1)`-simplex of `Δ[p] ⊗ Δ[1]` is
-`(i, 0)` when `i ≤ k`. -/
+/-- The vertex at {lean}`i.castSucc` of the {lean}`k`th nondegenerate $`(p + 1)`-simplex of
+$`\Delta[p] \otimes \Delta[1]` is $`(i, 0)` when $`i \le k`. -/
 lemma objEquiv_nonDegenerateEquiv_castSucc (k i : Fin (p + 1)) (hi : i ≤ k) :
     prodStdSimplex.objEquiv (nonDegenerateEquiv.{u} k).val i.castSucc = (i, 0) := by
   refine Prod.ext ?_ ?_
@@ -109,8 +120,8 @@ lemma objEquiv_nonDegenerateEquiv_castSucc (k i : Fin (p + 1)) (hi : i ≤ k) :
     have := Fin.le_def.1 hi
     lia
 
-/-- The vertex at `i.succ` of the `k`th nondegenerate `(p + 1)`-simplex of `Δ[p] ⊗ Δ[1]` is
-`(i, 1)` when `k ≤ i`. -/
+/-- The vertex at {lean}`i.succ` of the {lean}`k`th nondegenerate $`(p + 1)`-simplex of
+$`\Delta[p] \otimes \Delta[1]` is $`(i, 1)` when $`k \le i`. -/
 lemma objEquiv_nonDegenerateEquiv_succ (k i : Fin (p + 1)) (hi : k ≤ i) :
     prodStdSimplex.objEquiv (nonDegenerateEquiv.{u} k).val i.succ = (i, 1) := by
   refine Prod.ext ?_ ?_
@@ -121,13 +132,15 @@ lemma objEquiv_nonDegenerateEquiv_succ (k i : Fin (p + 1)) (hi : k ≤ i) :
     have := Fin.le_def.1 hi
     lia
 
-/-- The vertices of a nondegenerate `(p + 1)`-simplex of `Δ[p] ⊗ Δ[1]` are distinct. -/
+/-- The vertices of a nondegenerate $`(p + 1)`-simplex of $`\Delta[p] \otimes \Delta[1]` are
+distinct. -/
 lemma injective_objEquiv_nonDegenerateEquiv (k : Fin (p + 1)) :
     Function.Injective (prodStdSimplex.objEquiv (nonDegenerateEquiv.{u} k).val) :=
   (prodStdSimplex.nonDegenerate_iff_injective_objEquiv _).1 (nonDegenerateEquiv k).property
 
-/-- The `j`th vertex of the `k`th nondegenerate `(p + 1)`-simplex of `Δ[p] ⊗ Δ[1]` is
-`(k.predAbove j, 0)` for `j ≤ k` and `(k.predAbove j, 1)` otherwise. -/
+/-- The {lean}`j`th vertex of the {lean}`k`th nondegenerate $`(p + 1)`-simplex of
+$`\Delta[p] \otimes \Delta[1]` is {lean}`(k.predAbove j, 0)` for $`j \le k` and
+{lean}`(k.predAbove j, 1)` otherwise. -/
 lemma objEquiv_nonDegenerateEquiv_apply (k : Fin (p + 1)) (j : Fin (p + 2)) :
     prodStdSimplex.objEquiv (nonDegenerateEquiv.{u} k).val j =
       (k.predAbove j, if j ≤ k.castSucc then 0 else 1) := by
@@ -141,9 +154,9 @@ lemma objEquiv_nonDegenerateEquiv_apply (k : Fin (p + 1)) (j : Fin (p + 2)) :
   simp [Fin.lt_def, Fin.le_def]
   omega
 
-/-- A simplex of `Δ[p] ⊗ Δ[1]` lies in the `k`th nondegenerate `(p + 1)`-simplex exactly when
-its vertices with second coordinate `0` have first coordinate at most `k`, and those with
-second coordinate `1` have first coordinate at least `k`. -/
+/-- A simplex of $`\Delta[p] \otimes \Delta[1]` lies in the {lean}`k`th nondegenerate
+$`(p + 1)`-simplex exactly when its vertices with second coordinate $`0` have first coordinate at
+most {lean}`k`, and those with second coordinate $`1` have first coordinate at least {lean}`k`. -/
 lemma mem_range_ι_iff {n : ℕ} (k : Fin (p + 1)) (x : (Δ[p] ⊗ Δ[1] : SSet.{u}) _⦋n⦌) :
     x ∈ (Subcomplex.range (ι k)).obj _ ↔
       ∀ i, (x.2 i = 0 → x.1 i ≤ k) ∧ (x.2 i = 1 → k ≤ x.1 i) := by
@@ -183,10 +196,10 @@ instance (k : Fin (p + 1)) : Mono (ι.{u} k) := by
   unfold ι
   infer_instance
 
-/-! ### The square `Δ[1] ⊗ Δ[1]` -/
+/-! ## The square $`\Delta[1] \otimes \Delta[1]` -/
 
-/-- The side of `ι 0 : Δ[2] ⟶ Δ[1] ⊗ Δ[1]` opposite to its vertex `(1, 1)` is the edge
-`{0} × Δ[1]`. -/
+/-- The side of {lean}`ι 0 : Δ[2] ⟶ Δ[1] ⊗ Δ[1]` opposite to its vertex $`(1, 1)` is the edge
+$`\{0\} \times \Delta[1]`. -/
 @[reassoc]
 lemma δ_two_ι_zero :
     stdSimplex.δ 2 ≫ ι.{u} (p := 1) 0 =
@@ -196,8 +209,8 @@ lemma δ_two_ι_zero :
   ext i : 2
   fin_cases i <;> rfl
 
-/-- The side of `ι 1 : Δ[2] ⟶ Δ[1] ⊗ Δ[1]` opposite to its vertex `(0, 0)` is the edge
-`{1} × Δ[1]`. -/
+/-- The side of {lean}`ι 1 : Δ[2] ⟶ Δ[1] ⊗ Δ[1]` opposite to its vertex $`(0, 0)` is the edge
+$`\{1\} \times \Delta[1]`. -/
 @[reassoc]
 lemma δ_zero_ι_one :
     stdSimplex.δ 0 ≫ ι.{u} (p := 1) 1 =
@@ -207,8 +220,8 @@ lemma δ_zero_ι_one :
   ext i : 2
   fin_cases i <;> rfl
 
-/-- The side of `ι 0 : Δ[2] ⟶ Δ[1] ⊗ Δ[1]` opposite to its vertex `(0, 0)` is the edge
-`Δ[1] × {1}`. -/
+/-- The side of {lean}`ι 0 : Δ[2] ⟶ Δ[1] ⊗ Δ[1]` opposite to its vertex $`(0, 0)` is the edge
+$`\Delta[1] \times \{1\}`. -/
 @[reassoc]
 lemma δ_zero_ι_zero :
     stdSimplex.δ 0 ≫ ι.{u} (p := 1) 0 =
@@ -218,8 +231,8 @@ lemma δ_zero_ι_zero :
   ext i : 2
   fin_cases i <;> rfl
 
-/-- The side of `ι 1 : Δ[2] ⟶ Δ[1] ⊗ Δ[1]` opposite to its vertex `(1, 1)` is the edge
-`Δ[1] × {0}`. -/
+/-- The side of {lean}`ι 1 : Δ[2] ⟶ Δ[1] ⊗ Δ[1]` opposite to its vertex $`(1, 1)` is the edge
+$`\Delta[1] \times \{0\}`. -/
 @[reassoc]
 lemma δ_two_ι_one :
     stdSimplex.δ 2 ≫ ι.{u} (p := 1) 1 =
@@ -229,8 +242,8 @@ lemma δ_two_ι_one :
   ext i : 2
   fin_cases i <;> rfl
 
-/-- The two `2`-simplices `ι 0` and `ι 1` of `Δ[1] ⊗ Δ[1]` share their diagonal, the edge from
-`(0, 0)` to `(1, 1)`. -/
+/-- The two $`2`-simplices {lean}`ι 0` and {lean}`ι 1` of $`\Delta[1] \otimes \Delta[1]` share their
+diagonal, the edge from $`(0, 0)` to $`(1, 1)`. -/
 @[reassoc]
 lemma δ_one_ι_zero : stdSimplex.δ 1 ≫ ι.{u} (p := 1) 0 = stdSimplex.δ 1 ≫ ι 1 :=
   (δ_succ_ι 0).trans (δ_castSucc_ι 1).symm
@@ -245,25 +258,25 @@ lemma δ_one_ι_zero_eq_lift :
   ext i : 2
   fin_cases i <;> rfl
 
-/-- The side `{0} × Δ[1]` of the square, as a cartesian edge. -/
+/-- The side $`\{0\} \times \Delta[1]` of the square, as a cartesian edge. -/
 @[reassoc]
 lemma δ_two_ι_zero_eq_lift :
     stdSimplex.δ 2 ≫ ι.{u} (p := 1) 0 = lift (stdSimplex.σ 0 ≫ stdSimplex.δ 1) (𝟙 _) := by
   rw [δ_two_ι_zero, lift_whiskerRight]
 
-/-- The side `{1} × Δ[1]` of the square, as a cartesian edge. -/
+/-- The side $`\{1\} \times \Delta[1]` of the square, as a cartesian edge. -/
 @[reassoc]
 lemma δ_zero_ι_one_eq_lift :
     stdSimplex.δ 0 ≫ ι.{u} (p := 1) 1 = lift (stdSimplex.σ 0 ≫ stdSimplex.δ 0) (𝟙 _) := by
   rw [δ_zero_ι_one, lift_whiskerRight]
 
-/-- The side `Δ[1] × {1}` of the square, as a cartesian edge. -/
+/-- The side $`\Delta[1] \times \{1\}` of the square, as a cartesian edge. -/
 @[reassoc]
 lemma δ_zero_ι_zero_eq_lift :
     stdSimplex.δ 0 ≫ ι.{u} (p := 1) 0 = lift (𝟙 _) (stdSimplex.σ 0 ≫ stdSimplex.δ 0) := by
   rw [δ_zero_ι_zero, lift_whiskerLeft]
 
-/-- The side `Δ[1] × {0}` of the square, as a cartesian edge. -/
+/-- The side $`\Delta[1] \times \{0\}` of the square, as a cartesian edge. -/
 @[reassoc]
 lemma δ_two_ι_one_eq_lift :
     stdSimplex.δ 2 ≫ ι.{u} (p := 1) 1 = lift (𝟙 _) (stdSimplex.σ 0 ≫ stdSimplex.δ 1) := by

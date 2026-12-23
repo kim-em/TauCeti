@@ -7,57 +7,67 @@ module
 
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Chains
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized cubical chains with local coefficients
 
-Let `L` be a local coefficient system on a space `X`.  The **degenerate chains** with coefficients
-in `L` are the sums of the summands of the degenerate cubes, and the **normalized cubical chains**
-`C^□_n(X; L)` are the cubical chains with coefficients in `L` modulo the degenerate ones.  They are
-the chains with local coefficients of Serre, *Homologie singulière des espaces fibrés*,
-Chapter II, in Massey's convention for degeneracy, and they extend the normalized cubical chains
-of `TauCeti.AlgebraicTopology.Singular.Cubical.Normalized` from constant coefficients to local
-ones.
+Let $`L` be a local coefficient system on a space $`X`. The *degenerate chains* with coefficients in
+$`L` are the sums of the summands of the degenerate cubes, and the *normalized cubical chains*
+$`C^\square_n(X; L)` are the cubical chains with coefficients in $`L` modulo the degenerate ones.
+They are the chains with local coefficients of Serre, _Homologie singulière des espaces fibrés_,
+Chapter II, in Massey's convention for degeneracy, and they extend the normalized cubical chains of
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.Normalized` from constant coefficients
+to local ones.
 
-The degenerate chains form a subcomplex.  On a cube `c` which does not depend on its coordinate
-`i`, every face of `c` in another coordinate is degenerate, and the two faces in the coordinate
-`i` coincide, with the same transported coefficient: writing `c` as a degeneracy `s ∘ π`, both
-faces are the subcube `s` of `c`, and the transport inside `c` is the transport inside `s`.
+The degenerate chains form a subcomplex. On a cube $`c` which does not depend on its coordinate
+$`i`, every face of $`c` in another coordinate is degenerate, and the two faces in the coordinate
+$`i` coincide, with the same transported coefficient: writing $`c` as a degeneracy $`s \circ \pi`,
+both faces are the subcube $`s` of $`c`, and the transport inside $`c` is the transport inside $`s`.
 
 The boundary, the maps induced by morphisms of local systems and by continuous maps, and the
 augmentation all descend to the normalized chains; the chain complex they form is in
-`TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.ChainComplex`.
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.ChainComplex`.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.degenerate L n`: the degenerate chains.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain L n`: the normalized cubical
-  chains.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary`, `.coefficientMap`,
-  `.map`, `.augment`: the induced boundary, functoriality and augmentation.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.degenerate` applied to $`L` and $`n`:
+  the degenerate chains.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain` applied to $`L` and $`n`:
+  the normalized cubical chains.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary`,
+  {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.coefficientMap`,
+  {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map`,
+  {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.augment`: the induced
+  boundary, functoriality and augmentation.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.boundary_ofCube_mem_degenerate`,
-  `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.degenerate_le_comap_boundary`: the
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.boundary_ofCube_mem_degenerate`,
+  {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.degenerate_le_comap_boundary`: the
   degenerate chains form a subcomplex.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_ofCube`: the boundary
-  of a cube, and `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_boundary`:
-  `∂ ∘ ∂ = 0`.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.augment_boundary`: `ε ∘ ∂ = 0`.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map_id`,
-  `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map_comp`: functoriality.
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.mem_degenerate_iff`: a chain is degenerate
-  exactly when its components at the nondegenerate cubes vanish.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map_injective`: an injective
-  continuous map, such as the inclusion of a subspace, induces an injective map of normalized
-  chains, since a cube composed with an injective map is degenerate exactly when the cube is.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_ofCube`: the
+  boundary of a cube, and
+  {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_boundary`:
+  $`\partial \circ \partial = 0`.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.augment_boundary`:
+  $`\varepsilon \circ \partial = 0`.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map_id`,
+  {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map_comp`: functoriality.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.mem_degenerate_iff`: a chain is
+  degenerate exactly when its components at the nondegenerate cubes vanish.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map_injective`: an
+  injective continuous map, such as the inclusion of a subspace, induces an injective map of
+  normalized chains, since a cube composed with an injective map is degenerate exactly when the cube
+  is.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and XIV.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and XIV.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §7.2.
 -/
@@ -85,8 +95,8 @@ section Degenerate
 
 variable (L : LocalCoefficientSystem.{u, v₁, w} R X)
 
-/-- The **degenerate `n`-chains** with coefficients in `L`: the sum of the summands of the
-degenerate `n`-cubes. -/
+/-- The *degenerate {lean}`n`-chains* with coefficients in {lean}`L`: the sum of the summands of the
+degenerate {lean}`n`-cubes. -/
 def degenerate (n : ℕ) : Submodule R (L.TwistedCubicalChain n) :=
   ⨆ (c : SingularCube X n) (_ : IsDegenerate c), LinearMap.range (ofCube L c)
 
@@ -115,13 +125,13 @@ theorem degenerate_le {n : ℕ} {p : Submodule R (L.TwistedCubicalChain n)}
     exact h c hc a
 
 variable (L) in
-/-- There are no degenerate `0`-chains: a `0`-cube is a point. -/
+/-- There are no degenerate $`0`-chains: a $`0`-cube is a point. -/
 @[simp]
 theorem degenerate_zero : degenerate L 0 = ⊥ :=
   le_bot_iff.1 (degenerate_le fun c hc ↦ (not_isDegenerate_zero c hc).elim)
 
-/-- Subcubes of a degeneracy `s ∘ π` along two maps which agree after `π` carry the same
-coefficient. -/
+/-- Subcubes of a degeneracy $`s \circ \pi` along two maps which agree after {lean}`π` carry the
+same coefficient. -/
 private theorem ofSubcube_eq_of_comp_eq {m n k : ℕ} (s : SingularCube X k)
     (π : C(Fin n → I, Fin k → I)) {c : SingularCube X n} (hc : s.comp π = c)
     {ι ι' : C(Fin m → I, Fin n → I)} (h : π.comp ι = π.comp ι') :
@@ -242,8 +252,8 @@ end Degenerate
 
 end TwistedCubicalChain
 
-/-- The **normalized cubical `n`-chains with coefficients in a local system** `L`: the cubical
-chains with coefficients in `L` modulo the degenerate ones. -/
+/-- The *normalized cubical {lean}`n`-chains with coefficients in a local system* {lean}`L`: the
+cubical chains with coefficients in {lean}`L` modulo the degenerate ones. -/
 abbrev NormalizedTwistedCubicalChain (L : LocalCoefficientSystem.{u, v₁, w} R X) (n : ℕ) :
     Type (max v₁ w) :=
   L.TwistedCubicalChain n ⧸ TwistedCubicalChain.degenerate L n
@@ -296,7 +306,7 @@ section Boundary
 
 variable (L : LocalCoefficientSystem.{u, v₁, w} R X)
 
-/-- The boundary of normalized cubical chains with coefficients in `L`. -/
+/-- The boundary of normalized cubical chains with coefficients in {lean}`L`. -/
 def boundary (n : ℕ) :
     L.NormalizedTwistedCubicalChain (n + 1) →ₗ[R] L.NormalizedTwistedCubicalChain n :=
   Submodule.mapQ _ _ (TwistedCubicalChain.boundary L n)
@@ -399,8 +409,9 @@ section Map
 
 variable (f : C(X, Y)) (L : LocalCoefficientSystem.{u, v₂, w} R Y)
 
-/-- The map of normalized cubical chains induced by a continuous map `f`, from the chains with
-coefficients in the pulled back system `f⁎L` to the chains with coefficients in `L`. -/
+/-- The map of normalized cubical chains induced by a continuous map {lean}`f`, from the chains with
+coefficients in the pulled back system {lean}`(pullback f).obj L` to the chains with coefficients in
+{lean}`L`. -/
 def map (n : ℕ) :
     ((pullback f).obj L).NormalizedTwistedCubicalChain n →ₗ[R] L.NormalizedTwistedCubicalChain n :=
   Submodule.mapQ _ _ (TwistedCubicalChain.map f L n)
@@ -469,12 +480,13 @@ section Augment
 
 variable {L : LocalCoefficientSystem.{u, v₁, w} R X}
 
-/-- The **augmentation** of the normalized `0`-chains into a cocone `s` over the local system. -/
+/-- The *augmentation* of the normalized $`0`-chains into a cocone {lean}`s` over the local system.
+-/
 def augment (s : Cocone L) : L.NormalizedTwistedCubicalChain 0 →ₗ[R] s.pt :=
   Submodule.liftQ _ (TwistedCubicalChain.augment s)
     (by rw [TwistedCubicalChain.degenerate_zero]; exact bot_le)
 
-/-- The augmentation of the class of a `0`-chain is its augmentation. -/
+/-- The augmentation of the class of a $`0`-chain is its augmentation. -/
 @[simp]
 theorem augment_mk (s : Cocone L) (x : L.TwistedCubicalChain 0) :
     augment s (Submodule.Quotient.mk x) = TwistedCubicalChain.augment s x := by

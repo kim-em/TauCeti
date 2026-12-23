@@ -11,46 +11,54 @@ import Mathlib.Data.Fin.Parity
 import Mathlib.Tactic.Abel
 import Mathlib.Topology.CompactOpen
 import TauCeti.Data.Fin.FaceSwap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unnormalized cubical chains
 
-The **unnormalized cubical `n`-chains** of a space `X` with coefficients in a ring `R` are the
-formal `R`-combinations of singular `n`-cubes, `SingularCube X n →₀ R`.  The boundary of an
-`(n+1)`-cube is the alternating sum of its faces,
+The *unnormalized cubical $`n`-chains* of a space $`X` with coefficients in a ring $`R` are the
+formal $`R`-combinations of singular $`n`-cubes, that is the finitely supported functions
+$`\operatorname{SingularCube}(X, n) \to_0 R` (a {name}`Finsupp` on {name}`TauCeti.SingularCube`).
+The boundary of an $`(n+1)`-cube is the alternating sum of its faces,
 
-`∂ c = Σᵢ (-1) ^ i (face i 0 c - face i 1 c)`,
+$`\partial c = \sum_i (-1)^i (\operatorname{face}(i, 0, c) - \operatorname{face}(i, 1, c))`,
 
-following Massey, *Singular Homology Theory*, Chapter II, and it satisfies `∂ ∘ ∂ = 0`.  Chains
-push forward along continuous maps, and the boundary is natural.
+following Massey, _Singular Homology Theory_, Chapter II, and it satisfies
+$`\partial \circ \partial = 0`. Chains push forward along continuous maps, and the boundary is
+natural.
 
 Chains are modelled concretely, as finitely supported functions on a type, rather than as a chain
 complex in an abstract preadditive category: the normalized cubical chains built on top of this
 file are the quotient of this module by the degenerate cubes, and the constructions on them
 (products, actions) are maps between such carriers.  The coefficient ring need not be commutative:
-only the central signs `(-1) ^ i` enter the boundary.
+only the central signs $`(-1)^i` enter the boundary.
 
 ## Main definitions
 
-* `TauCeti.CubicalChain X R n`: unnormalized cubical `n`-chains.
-* `TauCeti.CubicalChain.boundary X R M n`: the boundary on original raw cubes with arbitrary
-  module coefficients. Scalar, module and space universes are independent.
-* `TauCeti.CubicalChain.map R f n`: the chains pushed forward along a continuous map.
-* `TauCeti.CubicalChain.cast R h`: reindexing of chains along an equality of dimensions.
+* {forward}`TauCeti.CubicalChain` of $`X`, $`R` and $`n`: unnormalized cubical $`n`-chains.
+* {forward}`TauCeti.CubicalChain.boundary` of $`X`, $`R`, $`M` and $`n`: the boundary on original
+  raw cubes with arbitrary module coefficients. Scalar, module and space universes are independent.
+* {forward}`TauCeti.CubicalChain.map` of $`R`, $`f` and $`n`: the chains pushed forward along a
+  continuous map.
+* {forward}`TauCeti.CubicalChain.cast` of $`R` and $`h`: reindexing of chains along an equality of
+  dimensions.
 
 ## Main results
 
-* `TauCeti.CubicalChain.boundary_boundary`: `∂ ∘ ∂ = 0`.
-* `TauCeti.CubicalChain.map_boundary`: the boundary is natural.
+* {forward}`TauCeti.CubicalChain.boundary_boundary`: $`\partial \circ \partial = 0`.
+* {forward}`TauCeti.CubicalChain.map_boundary`: the boundary is natural.
 
 ## Implementation notes
 
-The concrete model, with its `boundary` and `boundary_boundary`, follows
-`TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain`.
+The concrete model, with its {forward (full := TauCeti.CubicalChain.boundary)}`boundary` and
+{forward (full := TauCeti.CubicalChain.boundary_boundary)}`boundary_boundary`, follows
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain`.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -63,8 +71,8 @@ namespace TauCeti
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- The **unnormalized cubical `n`-chains** of `X` with coefficients in `R`: formal
-`R`-combinations of singular `n`-cubes. -/
+/-- The *unnormalized cubical {lean}`n`-chains* of {lean}`X` with coefficients in {lean}`R`: formal
+{lean}`R`-combinations of singular {lean}`n`-cubes. -/
 abbrev CubicalChain (X : Type*) [TopologicalSpace X] (R : Type*) [Semiring R] (n : ℕ) :
     Type _ :=
   SingularCube X n →₀ R
@@ -148,7 +156,7 @@ variable (R : Type*) [Semiring R] (M : Type*) [AddCommGroup M] [Module R M]
 
 variable (X) in
 /-- The boundary on original raw cubical chains with arbitrary module coefficients.
-Central integer signs give the native interval boundary `[0] - [1]`. -/
+Central integer signs give the native interval boundary $`[0] - [1]`. -/
 def boundary (n : ℕ) :
     (SingularCube X (n + 1) →₀ M) →ₗ[R] (SingularCube X n →₀ M) :=
   ∑ j : Fin (n + 1), ((-1 : ℤ) ^ (j : ℕ)) •
@@ -193,8 +201,8 @@ section RingBoundary
 
 variable (R : Type*) [Ring R]
 
-/-- The boundary of a single `(n+1)`-cube, as an `n`-chain:
-`∂ c = Σᵢ (-1) ^ i (face i 0 c - face i 1 c)`. -/
+/-- The boundary of a single $`(n+1)`-cube, as an {lean}`n`-chain:
+$`\partial c = \sum_i (-1)^i (\operatorname{face}(i, 0, c) - \operatorname{face}(i, 1, c))`. -/
 def boundaryCube {n : ℕ} (c : SingularCube X (n + 1)) : CubicalChain X R n :=
   ∑ i : Fin (n + 1), (-1 : R) ^ (i : ℕ) • (single (face i 0 c) 1 - single (face i 1 c) 1)
 

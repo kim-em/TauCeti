@@ -9,28 +9,33 @@ public import TauCeti.Algebra.Homology.Embedding.HomEquiv
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cochain complex of the cubical chain module
 
-The module `TauCeti.cubicalChainModule Y G R` of normalized cubical chains of a space `Y`, graded
-with the chains of dimension `n` in cohomological degree `-n` and with the boundary as
-differential, is the form in which cubical chains enter DG modules over the chains of a monoid.
-Its graded cochain complex (`TauCeti.cubicalChainModuleCochainComplex`) is the normalized cubical
-chain complex of `Y` (`TauCeti.normalizedCubicalChainComplex`), reindexed as a cochain complex in
-nonpositive degrees along `n ↦ -n`, the form in which the spectral sequences of filtered spaces
-are built from it (`TauCeti.cubicalChainModuleCochainComplexIso`). The isomorphism sends a chain
-of dimension `n` to itself (`TauCeti.cubicalChainModuleCochainComplexIso_hom_f_apply`), and it is
+The module {name}`TauCeti.cubicalChainModule` $`Y` $`G` $`R` of normalized cubical chains of a
+space $`Y`, graded with the chains of dimension $`n` in cohomological degree $`-n` and with the
+boundary as differential, is the form in which cubical chains enter DG modules over the chains of
+a monoid. Its graded cochain complex ({forward}`TauCeti.cubicalChainModuleCochainComplex`) is the
+normalized cubical chain complex of $`Y` ({name}`TauCeti.normalizedCubicalChainComplex`),
+reindexed as a cochain complex in nonpositive degrees along $`n \mapsto -n`, the form in which
+the spectral sequences of filtered spaces are built from it
+({forward}`TauCeti.cubicalChainModuleCochainComplexIso`). The isomorphism sends a chain of dimension
+$`n` to itself ({forward}`TauCeti.cubicalChainModuleCochainComplexIso_hom_f_apply`), and it is
 natural in continuous maps
-(`TauCeti.cubicalChainModuleCochainComplexHom_comp_cubicalChainModuleCochainComplexIso_hom`).
+({forward}`TauCeti.cubicalChainModuleCochainComplexHom_comp_cubicalChainModuleCochainComplexIso_hom`).
 
 ## Main definitions
 
-* `TauCeti.cubicalChainModuleCochainComplex Y G R`: the graded cochain complex of the cubical chain
-  module.
-* `TauCeti.cubicalChainModuleCochainComplexHom R f`: the cochain map induced by a continuous map.
-* `TauCeti.cubicalChainModuleCochainComplexIso Y G R`: its isomorphism with the reindexed
-  normalized cubical chain complex.
+* {forward}`TauCeti.cubicalChainModuleCochainComplex` $`Y` $`G` $`R`: the graded cochain complex of
+  the cubical chain module.
+* {forward}`TauCeti.cubicalChainModuleCochainComplexHom` $`R` $`f`: the cochain map induced by a
+  continuous map.
+* {forward}`TauCeti.cubicalChainModuleCochainComplexIso` $`Y` $`G` $`R`: its isomorphism with the
+  reindexed normalized cubical chain complex.
 -/
 
 public section
@@ -45,23 +50,23 @@ universe u
 
 variable (Y : Type u) [TopologicalSpace Y] (G : Type*) (R : Type u) [CommRing R]
 
-/-- The **cochain complex of the cubical chain module** of `Y`: the graded cochain complex of the
-module of normalized cubical chains, with the chains of dimension `n` in degree `-n` and the
+/-- The *cochain complex of the cubical chain module* of {lean}`Y`: the graded cochain complex of
+the module of normalized cubical chains, with the chains of dimension $`n` in degree $`-n` and the
 boundary as differential. -/
 abbrev cubicalChainModuleCochainComplex : CochainComplex (ModuleCat.{u} R) ℤ :=
   gradedCochainComplex (cubicalChainModuleGrading Y G R) (cubicalChainModuleDifferential Y G R)
     (cubicalChainModuleDifferential_isHomogeneous Y G R)
     fun _ _ ↦ cubicalChainModuleDifferential_cubicalChainModuleDifferential _
 
-/-- The components of `cubicalChainModuleRestrictionHom`: a homogeneous element of degree `-n` is a
-chain of dimension `n`. -/
+/-- The components of the restriction morphism: a homogeneous element of degree $`-n` is a
+chain of dimension {lean}`n`. -/
 private def cubicalChainModuleRestrictionHomF (n : ℕ) :
     ((cubicalChainModuleCochainComplex Y G R).restriction ComplexShape.embeddingDownNat).X n ⟶
       ((normalizedCubicalChainComplex R).obj (TopCat.of Y)).X n :=
   ModuleCat.ofHom ((cubicalChainModuleGradingEquiv Y G R n).symm.toLinearMap ∘ₗ
     (gradedCochainComplexXEquiv (-(n : ℤ))).toLinearMap)
 
-/-- The components of `cubicalChainModuleRestrictionHom` send a homogeneous element to the chain it
+/-- The components of the restriction morphism send a homogeneous element to the chain it
 is. -/
 private theorem cubicalChainModuleLof_cubicalChainModuleRestrictionHomF_apply (n : ℕ)
     (x : ((cubicalChainModuleCochainComplex Y G R).restriction ComplexShape.embeddingDownNat).X n) :
@@ -69,9 +74,9 @@ private theorem cubicalChainModuleLof_cubicalChainModuleRestrictionHomF_apply (n
       gradedCochainComplexXEquiv (-(n : ℤ)) x :=
   cubicalChainModuleLof_cubicalChainModuleGradingEquiv_symm n _
 
-/-- The restriction of the cochain complex of the cubical chain module to the degrees `-n`, sent
-to the normalized cubical chain complex: a homogeneous element of degree `-n` is a chain of
-dimension `n`. -/
+/-- The restriction of the cochain complex of the cubical chain module to the degrees $`-n`, sent
+to the normalized cubical chain complex: a homogeneous element of degree $`-n` is a chain of
+dimension $`n`. -/
 private def cubicalChainModuleRestrictionHom :
     (cubicalChainModuleCochainComplex Y G R).restriction ComplexShape.embeddingDownNat ⟶
       (normalizedCubicalChainComplex R).obj (TopCat.of Y) where
@@ -105,8 +110,8 @@ private def cubicalChainModuleCochainComplexHomExtend :
     (ComplexShape.Embedding.hasLift_of_isTruncLE _ _)
 
 /-- The cochain map to the reindexed normalized cubical chain complex is an isomorphism in each
-degree: in degree `-n` it is the identification of the homogeneous elements with the chains of
-dimension `n`, and in positive degrees both terms vanish. -/
+degree: in degree $`-n` it is the identification of the homogeneous elements with the chains of
+dimension $`n`, and in positive degrees both terms vanish. -/
 private theorem isIso_cubicalChainModuleCochainComplexHomExtend :
     IsIso (cubicalChainModuleCochainComplexHomExtend Y G R) := by
   suffices ∀ i, IsIso ((cubicalChainModuleCochainComplexHomExtend Y G R).f i) from
@@ -126,9 +131,9 @@ private theorem isIso_cubicalChainModuleCochainComplexHomExtend :
         exact hi ⟨(-i).toNat, by simp; omega⟩)]
     infer_instance
 
-/-- **The cochain complex of the cubical chain module is the normalized cubical chain complex**,
-reindexed as a cochain complex in nonpositive degrees along `n ↦ -n`: a homogeneous element of
-degree `-n` is a chain of dimension `n`. -/
+/-- *The cochain complex of the cubical chain module is the normalized cubical chain complex*,
+reindexed as a cochain complex in nonpositive degrees along $`n \mapsto -n`: a homogeneous element
+of degree $`-n` is a chain of dimension $`n`. -/
 def cubicalChainModuleCochainComplexIso :
     cubicalChainModuleCochainComplex Y G R ≅
       ((normalizedCubicalChainComplex R).obj (TopCat.of Y)).extend
@@ -138,8 +143,8 @@ def cubicalChainModuleCochainComplexIso :
 
 variable {Y G R}
 
-/-- The isomorphism `TauCeti.cubicalChainModuleCochainComplexIso` sends a homogeneous element of
-degree `-n` to the chain of dimension `n` it is. -/
+/-- The isomorphism {name}`TauCeti.cubicalChainModuleCochainComplexIso` sends a homogeneous element
+of degree $`-n` to the chain of dimension {lean}`n` it is. -/
 theorem cubicalChainModuleCochainComplexIso_hom_f_apply {n : ℕ} {i : ℤ}
     (h : ComplexShape.embeddingDownNat.f n = i)
     (x : (cubicalChainModuleCochainComplex Y G R).X i) :
@@ -165,8 +170,9 @@ abbrev cubicalChainModuleCochainComplexHom (f : C(Y, Y')) :
     (cubicalChainModuleLinearMap_isHomogeneous f)
     fun _ x ↦ cubicalChainModuleDifferential_linearMap f (x : cubicalChainModule Y G R)
 
-/-- **Naturality of `TauCeti.cubicalChainModuleCochainComplexIso`**: it carries the push-forward of
-chains along a continuous map `f` to the map of normalized cubical chain complexes induced by `f`.
+/-- *Naturality of {name}`TauCeti.cubicalChainModuleCochainComplexIso`*: it carries the push-forward
+of chains along a continuous map {lean}`f` to the map of normalized cubical chain complexes induced
+by {lean}`f`.
 -/
 @[reassoc]
 theorem cubicalChainModuleCochainComplexHom_comp_cubicalChainModuleCochainComplexIso_hom

@@ -10,38 +10,42 @@ public import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak homotopy equivalences on the modules of cubical chains
 
-A weak homotopy equivalence `f : Y → Y'` induces a quasi-isomorphism of normalized cubical chains
-(`ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_normalizedCubicalChainComplex_map`). This file
-reads that quasi-isomorphism on the modules `TauCeti.cubicalChainModule` of all cubical chains, the
-carriers of the DG modules of chains on spaces with a monoid action: every relative cycle of the
-push-forward along `f` is a relative boundary (in the namespace
-`ContinuousMap.IsWeakHomotopyEquivalence`,
-`exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq`). This is the form in which the
-quasi-isomorphism is used to compare twisted complexes and Brown models along maps that are only
-weak homotopy equivalences, such as the Moore loop map of a CW approximation, and along homotopy
-equivalences (`ContinuousMap.HomotopyEquiv.isWeakHomotopyEquivalence`).
+A weak homotopy equivalence $`f : Y \to Y'` induces a quasi-isomorphism of normalized cubical chains
+({name}`ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_normalizedCubicalChainComplex_map`). This
+file reads that quasi-isomorphism on the modules {name}`TauCeti.cubicalChainModule` of all cubical
+chains, the carriers of the DG modules of chains on spaces with a monoid action: every relative
+cycle of the push-forward along $`f` is a relative boundary (in the namespace
+{name}`ContinuousMap.IsWeakHomotopyEquivalence`,
+{forward (full := ContinuousMap.IsWeakHomotopyEquivalence.exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq)}`exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq`).
+This is the form in which the quasi-isomorphism is used to compare twisted complexes and Brown
+models along maps that are only weak homotopy equivalences, such as the Moore loop map of a CW
+approximation, and along homotopy equivalences
+({name}`ContinuousMap.HomotopyEquiv.isWeakHomotopyEquivalence`).
 
 The quasi-isomorphism is read in each dimension through
-`HomologicalComplex.moduleCat_quasiIsoAt_iff`: injectivity on homology in dimension `m` and
-surjectivity in dimension `m + 1` together bound the relative cycles of dimensions `m` and
-`m + 1`, and the statement for all chains follows by splitting them into homogeneous components
-(`TauCeti.exists_differential_eq_and_add_eq_of_forall_homogeneous`).
+{name}`HomologicalComplex.moduleCat_quasiIsoAt_iff`: injectivity on homology in dimension $`m` and
+surjectivity in dimension $`m + 1` together bound the relative cycles of dimensions $`m` and
+$`m + 1`, and the statement for all chains follows by splitting them into homogeneous components
+({name}`TauCeti.exists_differential_eq_and_add_eq_of_forall_homogeneous`).
 
 ## Main results
 
-* `exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq`, in the namespace
-  `ContinuousMap.IsWeakHomotopyEquivalence`: pushing chains forward along a weak homotopy
-  equivalence is a quasi-isomorphism, on elements.
-* `exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq`, in the same namespace: the
-  same on the direct sums of chains.
+* {forward (full := ContinuousMap.IsWeakHomotopyEquivalence.exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq)}`exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq`,
+  in the namespace {name}`ContinuousMap.IsWeakHomotopyEquivalence`: pushing chains forward along a
+  weak homotopy equivalence is a quasi-isomorphism, on elements.
+* {forward (full := ContinuousMap.IsWeakHomotopyEquivalence.exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq)}`exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq`,
+  in the same namespace: the same on the direct sums of chains.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Proposition 4.21.
 -/
 
@@ -58,8 +62,8 @@ variable {Y Y' : Type u} [TopologicalSpace Y] [TopologicalSpace Y'] {G G' : Type
 
 open NormalizedCubicalChain
 
-/-- A chain of dimension `m` is a cycle of the normalized cubical chain complex exactly when it is
-a cycle of the module of chains. -/
+/-- A chain of dimension {lean}`m` is a cycle of the normalized cubical chain complex exactly when
+it is a cycle of the module of chains. -/
 private theorem d_eq_zero_iff (Z : Type u) [TopologicalSpace Z] (H : Type*) {m : ℕ}
     (c : ((normalizedCubicalChainComplex R).obj (TopCat.of Z)).X m) :
     ((normalizedCubicalChainComplex R).obj (TopCat.of Z)).d m (m - 1) c = 0 ↔
@@ -77,8 +81,8 @@ private theorem d_eq_zero_iff (Z : Type u) [TopologicalSpace Z] (H : Type*) {m :
 
 variable (G G')
 
-/-- **Injectivity on homology, on chains**: a cycle `x` of dimension `m` whose image is a boundary
-is itself a boundary. -/
+/-- *Injectivity on homology, on chains*: a cycle {lean}`x` of dimension {lean}`m` whose image is a
+boundary is itself a boundary. -/
 private theorem exists_boundary_eq (hf : f.IsWeakHomotopyEquivalence) {m : ℕ}
     (x : NormalizedCubicalChain Y R m)
     (hx : cubicalChainModuleDifferential Y G R (cubicalChainModuleLof Y G R m x) = 0)
@@ -99,8 +103,8 @@ private theorem exists_boundary_eq (hf : f.IsWeakHomotopyEquivalence) {m : ℕ}
   have ha := congrArg (normalizedCubicalChainComplexXEquiv _ m) ha
   rwa [normalizedCubicalChainComplexXEquiv_d_apply, LinearEquiv.apply_symm_apply] at ha
 
-/-- **Surjectivity on homology, on chains**: every cycle `y` of dimension `m` is the image of a
-cycle up to a boundary. -/
+/-- *Surjectivity on homology, on chains*: every cycle {lean}`y` of dimension {lean}`m` is the image
+of a cycle up to a boundary. -/
 private theorem exists_boundary_eq_sub (hf : f.IsWeakHomotopyEquivalence) {m : ℕ}
     (y : NormalizedCubicalChain Y' R m)
     (hy : cubicalChainModuleDifferential Y' G' R (cubicalChainModuleLof Y' G' R m y) = 0) :
@@ -120,8 +124,8 @@ private theorem exists_boundary_eq_sub (hf : f.IsWeakHomotopyEquivalence) {m : �
     normalizedCubicalChainComplexXEquiv_map_f_apply, TopCat.hom_ofHom] at hb
   exact hb
 
-/-- **Relative cycles are relative boundaries, for chains of dimensions `m` and `m + 1`.** This
-combines injectivity on homology in dimension `m` with surjectivity in dimension `m + 1`. -/
+/-- *Relative cycles are relative boundaries, for chains of dimensions {lean}`m` and $`m + 1`.* This
+combines injectivity on homology in dimension {lean}`m` with surjectivity in dimension $`m + 1`. -/
 private theorem exists_of_lof (hf : f.IsWeakHomotopyEquivalence) {m : ℕ}
     (x : NormalizedCubicalChain Y R m) (y : NormalizedCubicalChain Y' R (m + 1))
     (hx : cubicalChainModuleDifferential Y G R (cubicalChainModuleLof Y G R m x) = 0)
@@ -149,8 +153,8 @@ private theorem exists_of_lof (hf : f.IsWeakHomotopyEquivalence) {m : ℕ}
     rw [map_add]
     abel
 
-/-- **Every chain of dimension `0` is the image of a cycle up to a boundary**, by surjectivity on
-homology in dimension `0`. -/
+/-- *Every chain of dimension $`0` is the image of a cycle up to a boundary*, by surjectivity on
+homology in dimension $`0`. -/
 private theorem exists_of_lof_zero (hf : f.IsWeakHomotopyEquivalence)
     (y : NormalizedCubicalChain Y' R 0) :
     ∃ (u : cubicalChainModule Y G R) (v : cubicalChainModule Y' G' R),
@@ -166,9 +170,9 @@ private theorem exists_of_lof_zero (hf : f.IsWeakHomotopyEquivalence)
 
 variable {G G'}
 
-/-- **Pushing chains forward along a weak homotopy equivalence is a quasi-isomorphism, on
-elements**: every relative cycle `(x, w)` of the push-forward along `f`, with `d x = 0` and
-`f x = d w`, is a relative boundary `(d x', f x' + d w')`. -/
+/-- *Pushing chains forward along a weak homotopy equivalence is a quasi-isomorphism, on
+elements*: every relative cycle $`(x, w)` of the push-forward along {lean}`f`, with $`d(x) = 0` and
+$`f(x) = d(w)`, is a relative boundary $`(d(x'), f(x') + d(w'))`. -/
 theorem exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq
     (hf : f.IsWeakHomotopyEquivalence) {x : cubicalChainModule Y G R}
     {w : cubicalChainModule Y' G' R} (hx : cubicalChainModuleDifferential Y G R x = 0)
@@ -191,10 +195,10 @@ theorem exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq
     · obtain rfl := eq_zero_of_mem_cubicalChainModuleGrading hy (by omega)
       exact ⟨0, 0, by simp, by simp⟩
 
-/-- **Pushing chains forward along a weak homotopy equivalence is a quasi-isomorphism of the direct
-sums of chains, on elements**: every relative cycle `(x, w)` of `TauCeti.cubicalChainSumMap`, with
-`d x = 0` and `f x = d w`, is a relative boundary `(d x', f x' + d w')`. This is the form used for
-the morphism `C_*(Ωf)` of chain algebras of Moore loops. -/
+/-- *Pushing chains forward along a weak homotopy equivalence is a quasi-isomorphism of the direct
+sums of chains, on elements*: every relative cycle $`(x, w)` of {name}`TauCeti.cubicalChainSumMap`,
+with $`d(x) = 0` and $`f(x) = d(w)`, is a relative boundary $`(d(x'), f(x') + d(w'))`. This is the
+form used for the morphism $`C_*(\Omega f)` of chain algebras of Moore loops. -/
 theorem exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq
     (hf : f.IsWeakHomotopyEquivalence) {x : normalizedCubicalChainAlgebra Y R}
     {w : normalizedCubicalChainAlgebra Y' R} (hx : cubicalChainDifferential Y R x = 0)

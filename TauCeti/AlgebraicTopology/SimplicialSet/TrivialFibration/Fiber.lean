@@ -9,62 +9,69 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Cylinder
 public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial fibrations are the Kan fibrations with contractible fibres
 
-A morphism of simplicial sets with the right lifting property with respect to all monomorphisms
-(a trivial fibration of the Kan–Quillen model structure) is a Kan fibration whose fibres
-`SSet.fiber p y` over the vertices `y` of the base are weakly contractible
-(`SSet.IsWeaklyContractible`). Conversely, a Kan fibration whose fibres are weakly contractible
-is a trivial fibration. The fibres of a Kan fibration are Kan complexes, for which weak
-contractibility is contractibility, so being a trivial fibration is a condition on the fibres of
-a Kan fibration, one vertex of the base at a time. This reduces the proof that a Kan fibration
-which is a weak equivalence is a trivial fibration to the contractibility of its fibres.
+A morphism of simplicial sets with the right lifting property with respect to all monomorphisms (a
+trivial fibration of the Kan–Quillen model structure) is a Kan fibration whose fibres
+{forward_lean}`SSet.fiber p y` over the vertices $`y` of the base are weakly contractible
+({name}`SSet.IsWeaklyContractible`). Conversely, a Kan fibration whose fibres are weakly
+contractible is a trivial fibration. The fibres of a Kan fibration are Kan complexes, for which weak
+contractibility is contractibility, so being a trivial fibration is a condition on the fibres of a
+Kan fibration, one vertex of the base at a time. This reduces the proof that a Kan fibration which
+is a weak equivalence is a trivial fibration to the contractibility of its fibres.
 
-The case of a map to a point comes first: a map from `K` to a terminal simplicial set is a trivial
-fibration exactly when `K` is a weakly contractible Kan complex
-(`SSet.rlp_monomorphisms_iff_kanComplex_and_isWeaklyContractible_of_isTerminal`). Over a point, a
-shrinking in the sense of `TauCeti/AlgebraicTopology/SimplicialSet/TrivialFibration.lean` is a
-homotopy from a constant map to the identity.
+The case of a map to a point comes first: a map from $`K` to a terminal simplicial set is a trivial
+fibration exactly when $`K` is a weakly contractible Kan complex
+({forward}`SSet.rlp_monomorphisms_iff_kanComplex_and_isWeaklyContractible_of_isTerminal`). Over a
+point, a shrinking in the sense of
+{module}`TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration` is a homotopy from a constant map
+to the identity.
 
-For a Kan fibration `p` with weakly contractible fibres it suffices to lift against the boundary
-inclusions `∂Δ[n] ⟶ Δ[n]`. Given a square from `∂Δ[n] ⟶ Δ[n]` to `p` with top map `a` and bottom
-map `b`, let `y` be the image under `b` of the initial vertex, and compose the contraction of
-`Δ[n]` onto its initial vertex (`SSet.stdSimplex.contraction`) with `b`.
+For a Kan fibration $`p` with weakly contractible fibres it suffices to lift against the boundary
+inclusions $`\partial\Delta[n] \longrightarrow \Delta[n]`. Given a square from
+$`\partial\Delta[n] \longrightarrow \Delta[n]` to $`p` with top map $`a` and bottom map $`b`, let
+$`y` be the image under $`b` of the initial vertex, and compose the contraction of $`\Delta[n]` onto
+its initial vertex ({name}`SSet.stdSimplex.contraction`) with $`b`.
 
-* Over the boundary, lift this homotopy backwards from `a`; its other end lies in the fibre over
-  `y`.
-* That end is a map from `∂Δ[n]` to the contractible fibre, so it extends to `Δ[n]`.
-* Lift the homotopy over all of `Δ[n]`, extending these two lifts
-  (`SSet.exists_lift_cylinder_ι₀_of_mono`). Its end over `1` solves the lifting problem.
+* Over the boundary, lift this homotopy backwards from $`a`; its other end lies in the fibre over
+  $`y`.
+* That end is a map from $`\partial\Delta[n]` to the contractible fibre, so it extends to
+  $`\Delta[n]`.
+* Lift the homotopy over all of $`\Delta[n]`, extending these two lifts
+  ({name}`SSet.exists_lift_cylinder_ι₀_of_mono`). Its end over $`1` solves the lifting problem.
 
-Triviality can also be tested over a further base. Given `f : X ⟶ Y` and `p : Y ⟶ S`, suppose that
-`f` is a trivial fibration as soon as its fibres are weakly contractible. Then `f` is a trivial
-fibration exactly when the maps it induces from the fibres of `f ≫ p` to those of `p`, over the
-vertices of `S`, are trivial fibrations. This holds because each fibre of `f` is also a fibre of
-one of these induced maps.
+Triviality can also be tested over a further base. Given $`f : X \longrightarrow Y` and
+$`p : Y \longrightarrow S`, suppose that $`f` is a trivial fibration as soon as its fibres are
+weakly contractible. Then $`f` is a trivial fibration exactly when the maps it induces from the
+fibres of $`f \gg p` to those of $`p`, over the vertices of $`S`, are trivial fibrations. This holds
+because each fibre of $`f` is also a fibre of one of these induced maps.
 
 ## Main results
 
-* `SSet.rlp_monomorphisms_iff_kanComplex_and_isWeaklyContractible_of_isTerminal`: a map to a
-  terminal simplicial set is a trivial fibration exactly when its source is a weakly
-  contractible Kan complex.
-* `SSet.fiber.isWeaklyContractible_of_rlp_monomorphisms_map`: if the map induced by `f` on the
-  fibres over `p y` is a trivial fibration, then the fibre of `f` over `y` is weakly contractible.
-* `SSet.rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map_of_isWeaklyContractible_fiber_imp`:
-  if weakly contractible fibres imply that `f` is a trivial fibration, then `f` is a trivial
-  fibration exactly when its induced maps on the fibres over all vertices of `S` are.
-* `SSet.rlp_monomorphisms_of_isWeaklyContractible_fiber`: a Kan fibration whose fibres are weakly
-  contractible is a trivial fibration.
-* `SSet.rlp_monomorphisms_iff_fibration_and_isWeaklyContractible_fiber`: the resulting
+* {forward}`SSet.rlp_monomorphisms_iff_kanComplex_and_isWeaklyContractible_of_isTerminal`: a map to
+  a terminal simplicial set is a trivial fibration exactly when its source is a weakly contractible
+  Kan complex.
+* {forward}`SSet.fiber.isWeaklyContractible_of_rlp_monomorphisms_map`: if the map induced by $`f` on
+  the fibres over $`p(y)` is a trivial fibration, then the fibre of $`f` over $`y` is weakly
+  contractible.
+* {forward}`SSet.rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map_of_isWeaklyContractible_fiber_imp`:
+  if weakly contractible fibres imply that $`f` is a trivial fibration, then $`f` is a trivial
+  fibration exactly when its induced maps on the fibres over all vertices of $`S` are.
+* {forward}`SSet.rlp_monomorphisms_of_isWeaklyContractible_fiber`: a Kan fibration whose fibres are
+  weakly contractible is a trivial fibration.
+* {forward}`SSet.rlp_monomorphisms_iff_fibration_and_isWeaklyContractible_fiber`: the resulting
   characterization of trivial fibrations.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Chapter I.
-* P. Gabriel and M. Zisman, *Calculus of fractions and homotopy theory*, Ergebnisse der
+* P. Gabriel and M. Zisman, _Calculus of fractions and homotopy theory_, Ergebnisse der
   Mathematik 35, Springer, 1967, Chapter IV.
 -/
 
@@ -81,9 +88,9 @@ open modelCategoryQuillen
 
 variable {X Y : SSet.{u}}
 
-/-- The fibres of the restriction `A.fromPreimage q` of `q` over a subcomplex `A` are weakly
-contractible exactly when the corresponding fibres of `q` are, since they are isomorphic
-(`SSet.fiber.fromPreimageIso`). -/
+/-- The fibres of the restriction {lean}`A.fromPreimage q` of {lean}`q` over a subcomplex {lean}`A`
+are weakly contractible exactly when the corresponding fibres of {lean}`q` are, since they are
+isomorphic ({name}`SSet.fiber.fromPreimageIso`). -/
 lemma isWeaklyContractible_fiber_fromPreimage_iff {X Y : SSet.{u}} (q : X ⟶ Y)
     (A : Y.Subcomplex) (y : (A : SSet.{u}) _⦋0⦌) :
     IsWeaklyContractible (fiber (A.fromPreimage q) y : SSet.{u}) ↔
@@ -91,9 +98,9 @@ lemma isWeaklyContractible_fiber_fromPreimage_iff {X Y : SSet.{u}} (q : X ⟶ Y)
   ⟨fun _ ↦ .of_iso (fiber.fromPreimageIso q A y),
     fun _ ↦ .of_iso (fiber.fromPreimageIso q A y).symm⟩
 
-/-- A map `p : K ⟶ T` to a terminal simplicial set has the right lifting property with respect to
-all monomorphisms (it is a trivial fibration) if and only if `K` is a weakly contractible Kan
-complex. -/
+/-- A map $`p : K \longrightarrow T` to a terminal simplicial set has the right lifting property
+with respect to all monomorphisms (it is a trivial fibration) if and only if {lean}`K` is a weakly
+contractible Kan complex. -/
 theorem rlp_monomorphisms_iff_kanComplex_and_isWeaklyContractible_of_isTerminal
     {K T : SSet.{u}} (hT : IsTerminal T) (p : K ⟶ T) :
     (monomorphisms SSet.{u}).rlp p ↔ KanComplex K ∧ IsWeaklyContractible K := by
@@ -111,8 +118,9 @@ theorem rlp_monomorphisms_iff_kanComplex_and_isWeaklyContractible_of_isTerminal
              homotopy := .mk' H.h (by rw [H.h₀, comp_const]) H.h₁
              homotopy_h_comp := hT.hom_ext _ _ }⟩
 
-/-- If the map induced by `f` on the fibre over `p y` is a trivial fibration,
-then the fibre of `f` over `y` is weakly contractible. No fibration hypothesis on `f` is needed. -/
+/-- If the map induced by {lean}`f` on the fibre over $`p(y)` is a trivial fibration, then the fibre
+of {lean}`f` over {lean}`y` is weakly contractible. No fibration hypothesis on {lean}`f` is needed.
+-/
 theorem fiber.isWeaklyContractible_of_rlp_monomorphisms_map {S : SSet.{u}} (f : X ⟶ Y) (p : Y ⟶ S)
     {q : X ⟶ S} (hq : f ≫ p = q) (y : Y _⦋0⦌)
     (h : (monomorphisms SSet.{u}).rlp (fiber.map f hq (p.app _ y))) :
@@ -122,10 +130,10 @@ theorem fiber.isWeaklyContractible_of_rlp_monomorphisms_map {S : SSet.{u}} (f : 
       (stdSimplex.isTerminalObj₀.from (fiber f y : SSet.{u}))).1 ?_).2
   exact (monomorphisms SSet.{u}).rlp.of_isPullback (fiber.isPullback_map_const f p hq y) h
 
-/-- If weakly contractible fibres imply that `f` is a trivial fibration, then `f` is a
-trivial fibration exactly when, for a given map `p : Y ⟶ S`, the induced maps `fiber.map f hq s`
-on the fibres over all vertices `s` of `S` are trivial fibrations. The map `p` need not be a
-fibration. -/
+/-- If weakly contractible fibres imply that {lean}`f` is a trivial fibration, then {lean}`f` is a
+trivial fibration exactly when, for a given map $`p : Y \longrightarrow S`, the induced maps
+{lean}`fiber.map f hq` at $`s` on the fibres over all vertices $`s` of {name}`S` are trivial
+fibrations. The map {lean}`p` need not be a fibration. -/
 theorem
     rlp_monomorphisms_iff_forall_rlp_monomorphisms_fiber_map_of_isWeaklyContractible_fiber_imp
     {S : SSet.{u}} (f : X ⟶ Y) (p : Y ⟶ S) {q : X ⟶ S} (hq : f ≫ p = q)

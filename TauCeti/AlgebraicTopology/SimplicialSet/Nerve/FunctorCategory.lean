@@ -8,25 +8,32 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.HoFunctorMonoidal
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nerves of functor categories
 
-The evaluation functor `C × (C ⥤ D) ⥤ D` induces a comparison map
-`N(C ⥤ D) ⟶ Fun(N C, N D)` from the nerve of the functor category to the internal hom of
-nerves. It sends the vertex `F` to the vertex classifying `nerveMap F`.
+The evaluation functor $`C \times (C \to D) \to D` induces a comparison map
+$`N(C \to D) \to \operatorname{Fun}(N(C), N(D))` from the nerve of the functor category to the
+internal hom of nerves. It sends the vertex $`F` to the vertex classifying
+$`\operatorname{nerveMap}(F)`.
 
 Together with the isomorphisms in the homotopy category of a nerve given by isomorphisms of the
-category, this turns a natural isomorphism `F ≅ G` into an isomorphism between the vertices
-`nerveMap F` and `nerveMap G` of the homotopy category of `Fun(N C, N D)`.
+category, this turns a natural isomorphism $`F \cong G` into an isomorphism between the vertices
+$`\operatorname{nerveMap}(F)` and $`\operatorname{nerveMap}(G)` of the homotopy category of
+$`\operatorname{Fun}(N(C), N(D))`.
 
 ## Main declarations
 
-* `CategoryTheory.Iso.toNerveHomotopyCategory`: an isomorphism `a ≅ b` in `E` gives an
-  isomorphism between the corresponding objects of the homotopy category of `nerve E`.
-* `TauCeti.nerveFunctorCategoryToIhom`: the comparison map `N(C ⥤ D) ⟶ Fun(N C, N D)`.
-* `TauCeti.nerveFunctorCategoryToIhom_app_nerveEquiv_symm`: it sends the vertex `F` to the vertex
-  classifying `nerveMap F`.
+* {forward}`CategoryTheory.Iso.toNerveHomotopyCategory`: an isomorphism $`a \cong b` in $`E` gives
+  an isomorphism between the corresponding objects of the homotopy category of
+  $`\operatorname{nerve}(E)`.
+* {forward}`TauCeti.nerveFunctorCategoryToIhom`: the comparison map
+  $`N(C \to D) \to \operatorname{Fun}(N(C), N(D))`.
+* {forward}`TauCeti.nerveFunctorCategoryToIhom_app_nerveEquiv_symm`: it sends the vertex $`F` to the
+  vertex classifying $`\operatorname{nerveMap}(F)`.
 -/
 
 public section
@@ -39,8 +46,8 @@ namespace CategoryTheory.Iso
 
 variable {E : Type u} [Category.{v} E]
 
-/-- An isomorphism `a ≅ b` in a category `E` gives an isomorphism between the corresponding
-objects of the homotopy category of the nerve of `E`. -/
+/-- An isomorphism $`a \cong b` in a category {lean}`E` gives an isomorphism between the
+corresponding objects of the homotopy category of the nerve of {lean}`E`. -/
 noncomputable def toNerveHomotopyCategory {a b : E} (u : a ≅ b) :
     HomotopyCategory.mk (X := nerve E) (nerveEquiv.symm a) ≅ .mk (nerveEquiv.symm b) where
   hom := HomotopyCategory.homMk (nerve.edgeMk u.hom)
@@ -67,15 +74,15 @@ namespace TauCeti
 variable {C D : Type u} [Category.{v} C] [Category.{v} D]
 
 variable (C D) in
-/-- The comparison map `N(C ⥤ D) ⟶ Fun(N C, N D)`, adjoint to the nerve of the evaluation
-functor `C × (C ⥤ D) ⥤ D`. -/
+/-- The comparison map $`N(C \to D) \to \operatorname{Fun}(N(C), N(D))`, adjoint to the nerve of the
+evaluation functor {lean}`C × (C ⥤ D) ⥤ D`. -/
 noncomputable def nerveFunctorCategoryToIhom : nerve (C ⥤ D) ⟶ (ihom (nerve C)).obj (nerve D) :=
   (Functor.functorHomEquiv _ _ _).symm
     { app _ Φ := ↾fun c ↦ c.prod' Φ ⋙ evaluationUncurried C D
       naturality _ _ := rfl }
 
-/-- The comparison map `N(C ⥤ D) ⟶ Fun(N C, N D)` sends the vertex `F` to the vertex
-classifying `nerveMap F`. -/
+/-- The comparison map $`N(C \to D) \to \operatorname{Fun}(N(C), N(D))` sends the vertex {lean}`F`
+to the vertex classifying {lean}`nerveMap F`. -/
 @[simp]
 lemma nerveFunctorCategoryToIhom_app_nerveEquiv_symm (F : C ⥤ D) :
     (nerveFunctorCategoryToIhom C D).app (Opposite.op ⦋0⦌) (nerveEquiv.symm F) =

@@ -12,6 +12,8 @@ import TauCeti.AlgebraicTopology.SimplicialSet.Subcomplex
 import TauCeti.CategoryTheory.Abelian.GrothendieckAxioms.Coproducts
 import TauCeti.CategoryTheory.Subfunctor.Coproduct
 
+set_option doc.verso true
+
 /-!
 # Restricted unordered Čech columns
 
@@ -20,10 +22,10 @@ restricts each tuple intersection. Exactness of the coproduct indexed by the tup
 in a fixed degree passes comparison on each tuple intersection to the column.
 
 Exactness of coproducts indexed by the cover gives exactness of the tuple coproducts in
-every Čech degree (`CategoryTheory.Limits.hasExactColimitsOfShape_discrete_pi`). So if the
+every Čech degree ({name}`CategoryTheory.Limits.hasExactColimitsOfShape_discrete_pi`). So if the
 comparisons on all tuple intersections are quasi-isomorphisms, then the inclusion from the
 chains of the chosen small subcomplex into the singular chains of the space is a
-quasi-isomorphism with coefficients `R`.
+quasi-isomorphism with coefficients $`R`.
 -/
 
 public section
@@ -82,7 +84,9 @@ theorem mem_openCoverCechTupleSubcomplex_iff {p : ℕ} (a : Fin (p + 1) → ι)
   rw [openCoverCechTupleSubcomplex_eq_preimage, SSet.Subcomplex.preimage_obj, Set.mem_preimage]
 
 /-- The inclusion from a restricted tuple summand into the restricted Čech term, which is the
-preimage of the chosen subcomplex under the augmentation (`restrictSubcomplex_left_obj`). -/
+preimage of the chosen subcomplex under the augmentation
+({name (full := CategoryTheory.SimplicialObject.Augmented.restrictSubcomplex_left_obj)}`restrictSubcomplex_left_obj`).
+-/
 def openCoverCechTupleSubcomplexInclusion {p : ℕ} (a : Fin (p + 1) → ι) :
     (openCoverCechTupleSubcomplex U S a).toSSet ⟶
       (S.preimage ((openCoverSmallAugmentedSingularNerve U).hom.app (op ⦋p⦌))).toSSet :=
@@ -110,9 +114,9 @@ theorem openCoverCechTupleSubcomplexInclusion_app_coe {p : ℕ} (a : Fin (p + 1)
       (TopCat.toSSet.map (openCoverCechTupleInclusion U a)).app q x.val :=
   congr_arg (fun k ↦ k.app q x) (openCoverCechTupleSubcomplexInclusion_ι U S a)
 
-/-- The restricted Čech term, which is the preimage of the chosen subcomplex under the
-augmentation (`restrictSubcomplex_left_obj`), is the coproduct of the restricted tuple
-summands. -/
+/-- The restricted Čech term, which is the preimage of the chosen subcomplex under the augmentation
+({name (full := CategoryTheory.SimplicialObject.Augmented.restrictSubcomplex_left_obj)}`restrictSubcomplex_left_obj`),
+is the coproduct of the restricted tuple summands. -/
 def isColimitOpenCoverCechSubcomplexCofan (p : ℕ) :
     IsColimit (Cofan.mk
       (S.preimage ((openCoverSmallAugmentedSingularNerve U).hom.app (op ⦋p⦌))).toSSet
@@ -149,7 +153,7 @@ theorem quasiIso_openCoverSubcomplexSingularBicomplexInclusion_f (p : ℕ)
 /-- If the restriction compares by quasi-isomorphisms on every tuple intersection of
 an open cover and coproducts indexed by the cover are exact, then the inclusion from the
 chains of the chosen small subcomplex into the singular chains of the space is a
-quasi-isomorphism with coefficients `R`. -/
+quasi-isomorphism with coefficients {lean}`R`. -/
 theorem quasiIso_openCoverSubcomplexSingularChainMap_of_tuples
     [HasExactColimitsOfShape (Discrete ι) C]
     (hU : ⋃ i, (U i : Set X) = Set.univ)

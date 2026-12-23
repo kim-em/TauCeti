@@ -7,25 +7,30 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.AlexanderWhitney.Basic
 public import TauCeti.AlgebraicTopology.Singular.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Alexander–Whitney diagonal
 
-For a topological pair `(X, A)` and a coefficient morphism `u : T ⟶ R ⊗ S`, the Alexander–Whitney
-diagonal `C(X; T) ⟶ C(X; R) ⊗ C(X; S)` of `X`, followed by the quotient map to relative chains on
-the first factor, vanishes on the singular chains of `A`: a singular simplex `σ` of `A` is sent to
-`∑_{p + q = n} σ|[0, …, p] ⊗ σ|[p, …, n]`, whose front faces lie in `A`. It therefore descends to
-the relative Alexander–Whitney diagonal `C(X, A; T) ⟶ C(X, A; R) ⊗ C(X; S)`, along which relative
-cap products are taken.
+For a topological pair $`(X, A)` and a coefficient morphism $`u : T \longrightarrow R \otimes S`,
+the Alexander–Whitney diagonal $`C(X; T) \longrightarrow C(X; R) \otimes C(X; S)` of $`X`, followed
+by the quotient map to relative chains on the first factor, vanishes on the singular chains of $`A`:
+a singular simplex $`\sigma` of $`A` is sent to
+$`\sum_{p + q = n} \sigma|[0, \ldots, p] \otimes \sigma|[p, \ldots, n]`, whose front faces lie in
+$`A`. It therefore descends to the relative Alexander–Whitney diagonal
+$`C(X, A; T) \longrightarrow C(X, A; R) \otimes C(X; S)`, along which relative cap products are
+taken.
 
 ## Main definitions and results
 
-* `TopPair.alexanderWhitneyDiagonal`: the relative Alexander–Whitney diagonal, characterized by
-  `TopPair.singularChainComplexπ_alexanderWhitneyDiagonal`.
-* `TopPair.alexanderWhitneyDiagonal_naturality`: it is natural in maps of pairs.
+* {forward}`TopPair.alexanderWhitneyDiagonal`: the relative Alexander–Whitney diagonal,
+  characterized by {forward}`TopPair.singularChainComplexπ_alexanderWhitneyDiagonal`.
+* {forward}`TopPair.alexanderWhitneyDiagonal_naturality`: it is natural in maps of pairs.
 
-* `TopPair.alexanderWhitneyDiagonal_coefficient_naturality`: the coefficient square descends through
-  the native quotient map to relative chains.
+* {forward}`TopPair.alexanderWhitneyDiagonal_coefficient_naturality`: the coefficient square
+  descends through the native quotient map to relative chains.
 -/
 
 public section
@@ -59,10 +64,11 @@ private lemma chainComplexMap_comp_alexanderWhitneyDiagonal_comp_whiskerRight (P
       (congrArg (· ⊗ₘ _) (chainComplexMap_comp_singularChainComplexπ P R)).trans
         (HomologicalComplex.zero_tensorHom _)).trans comp_zero
 
-/-- **The relative Alexander–Whitney diagonal** `C(X, A; T) ⟶ C(X, A; R) ⊗ C(X; S)` of a pair
-`(X, A)`: the Alexander–Whitney diagonal `C(X; T) ⟶ C(X; R) ⊗ C(X; S)` of `X` followed by the
-quotient map to relative chains on the first factor, which vanishes on the chains of `A` and so
-descends to relative chains. -/
+/-- *The relative Alexander–Whitney diagonal*
+$`C(X, A; T) \longrightarrow C(X, A; R) \otimes C(X; S)` of a pair $`(X, A)`: the Alexander–Whitney
+diagonal $`C(X; T) \longrightarrow C(X; R) \otimes C(X; S)` of $`X` followed by the quotient map to
+relative chains on the first factor, which vanishes on the chains of $`A` and so descends to
+relative chains. -/
 def alexanderWhitneyDiagonal (P : TopPair.{w}) (u : T ⟶ R ⊗ S) :
     P.singularChainComplex T ⟶
       P.singularChainComplex R ⊗ (TopCat.toSSet.obj P.fst).chainComplex S :=
@@ -71,8 +77,8 @@ def alexanderWhitneyDiagonal (P : TopPair.{w}) (u : T ⟶ R ⊗ S) :
       (P.singularChainComplexπ R ▷ (TopCat.toSSet.obj P.fst).chainComplex S))
     (chainComplexMap_comp_alexanderWhitneyDiagonal_comp_whiskerRight P u)).val
 
-/-- The relative Alexander–Whitney diagonal of a pair `(X, A)` is the descent of the
-Alexander–Whitney diagonal of `X`, followed by the quotient map on the first factor. -/
+/-- The relative Alexander–Whitney diagonal of a pair $`(X, A)` is the descent of the
+Alexander–Whitney diagonal of $`X`, followed by the quotient map on the first factor. -/
 @[reassoc (attr := simp)]
 lemma singularChainComplexπ_alexanderWhitneyDiagonal (P : TopPair.{w}) (u : T ⟶ R ⊗ S) :
     P.singularChainComplexπ T ≫ P.alexanderWhitneyDiagonal u =
@@ -107,8 +113,8 @@ section Coefficients
 
 variable {R' S' T' : C}
 
-/-- If `c ≫ u = u' ≫ (a ⊗ b)`, the relative Alexander–Whitney diagonals commute with the
-chain coefficient maps of `a`, `b` and `c`. -/
+/-- If $`c \gg u = u' \gg (a \otimes b)`, the relative Alexander–Whitney diagonals commute with the
+chain coefficient maps of {lean}`a`, {lean}`b` and {lean}`c`. -/
 theorem alexanderWhitneyDiagonal_coefficient_naturality (P : TopPair.{w})
     (u : T ⟶ R ⊗ S) (u' : T' ⟶ R' ⊗ S')
     (a : R' ⟶ R) (b : S' ⟶ S) (c : T' ⟶ T)

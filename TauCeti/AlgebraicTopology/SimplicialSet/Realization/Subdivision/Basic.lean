@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Subdivision
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Homeomorph
 public import TauCeti.Geometry.Convex.ConvexSpace.Barycenter
 
+set_option doc.verso true
+
 /-!
 # Realization of the subdivided standard simplex
 
@@ -18,10 +20,10 @@ The realization of Mathlib's subdivided standard simplex is canonically homeomor
 to the topological standard simplex. The comparison sends a nonempty face to its
 barycentre and interpolates affinely on chains of faces, allowing repeated faces.
 
-The construction composes `SSet.stdSimplex.sdIso`, the comparison between poset nerves
+The construction composes {name}`SSet.stdSimplex.sdIso`, the comparison between poset nerves
 and order complexes, and the abstract barycentric subdivision homeomorphism.
-The conventions agree with Jardine, *Simplicial approximation* (2004), and
-Rourke--Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+The conventions agree with Jardine, _Simplicial approximation_ (2004), and
+Rourke--Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section

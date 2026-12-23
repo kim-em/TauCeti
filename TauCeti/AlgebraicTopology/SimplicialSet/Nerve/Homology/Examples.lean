@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Second group cohomology of `ℤ/2` with trivial integral coefficients
+# Second group cohomology of $`\mathbb{Z}/2` with trivial integral coefficients
 
-Degree-`2` category homology of `SingleObj (Multiplicative (ZMod 2))` with constant coefficients
-`ℤ` vanishes (`TauCeti.isZero_categoryHomology_two_singleObj_zmod_two_int`), whereas second group
-cohomology `H²(ℤ/2, ℤ)` with trivial action is isomorphic to `ℤ/2`
-(`TauCeti.groupCohomologyTrivialZModTwoIntTwoIso`) and therefore nonzero
-(`TauCeti.not_isZero_groupCohomology_trivial_zmod_two_int_two`). This distinguishes covariant
-category homology from cohomology via universal coefficients.
+Degree-$`2` category homology of {lean}`CategoryTheory.SingleObj (Multiplicative (ZMod 2))` with
+constant coefficients $`\mathbb{Z}` vanishes
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Homology.CyclicTwo")}`TauCeti.isZero_categoryHomology_two_singleObj_zmod_two_int`),
+whereas second group cohomology $`H^2(\mathbb{Z}/2, \mathbb{Z})` with trivial action is isomorphic
+to $`\mathbb{Z}/2` ({forward}`TauCeti.groupCohomologyTrivialZModTwoIntTwoIso`) and therefore nonzero
+({forward}`TauCeti.not_isZero_groupCohomology_trivial_zmod_two_int_two`). This distinguishes
+covariant category homology from cohomology via universal coefficients.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, p. 91.
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, p. 91.
 -/
 
 public noncomputable section
@@ -40,7 +44,8 @@ private lemma zpowers_gen_g₂ (x : G₂) :
   · exact ⟨0, zpow_zero _⟩
   · exact ⟨1, (zpow_one _).trans ((g₂_ne_one_iff x).mp hx).symm⟩
 
-/-- Second group cohomology `H²(ℤ/2, ℤ)` with trivial integral action is isomorphic to `ℤ/2`. -/
+/-- Second group cohomology $`H^2(\mathbb{Z}/2, \mathbb{Z})` with trivial integral action is
+isomorphic to $`\mathbb{Z}/2`. -/
 def groupCohomologyTrivialZModTwoIntTwoIso :
     groupCohomology (Rep.trivial ℤ (Multiplicative (ZMod 2)) ℤ) 2 ≅ ModuleCat.of ℤ (ZMod 2) := by
   let A₀ := Rep.trivial ℤ G₂ ℤ; let g₀ : G₂ := Multiplicative.ofAdd (1 : ZMod 2)
@@ -66,7 +71,8 @@ def groupCohomologyTrivialZModTwoIntTwoIso :
   exact Rep.FiniteCyclicGroup.groupCohomologyIsoEven A₀ g₀ zpowers_gen_g₂ 2 ⟨1, rfl⟩ ≪≫
     S.moduleCatHomologyIso ≪≫ (LinearEquiv.ofBijective ψ ⟨hinj, hsurj⟩).toModuleIso
 
-/-- Second group cohomology `H²(ℤ/2, ℤ)` with trivial integral action is nonzero. -/
+/-- Second group cohomology $`H^2(\mathbb{Z}/2, \mathbb{Z})` with trivial integral action is
+nonzero. -/
 theorem not_isZero_groupCohomology_trivial_zmod_two_int_two :
     ¬ IsZero (groupCohomology (Rep.trivial ℤ (Multiplicative (ZMod 2)) ℤ) 2) := fun hz ↦ by
   have hid : (𝟙 (ModuleCat.of ℤ (ZMod 2))) = 0 :=

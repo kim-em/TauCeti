@@ -11,96 +11,104 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Relative.
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.RepresentingChainSystem
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Relative
 public import TauCeti.Topology.ContinuousMap.CodRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing cycles glued from faces
 
-Let `A` be a compact topological manifold of dimension `m`, such as the boundary of a compact
-manifold with corners, and let `(Uᵢ)` be a family of subsets of `A` whose union is dense, such as
-the interiors of its faces. A class of the cubical homology `Hₘ(A)` is determined by its images in
-the relative groups `Hₘ(A, A ∖ Uᵢ)` (`TauCeti.cubicalHomology_ext_of_dense_iUnion`), the cubical
-form of `TauCeti.singularHomology_ext_of_dense_iUnion`.
+Let $`A` be a compact topological manifold of dimension $`m`, such as the boundary of a compact
+manifold with corners, and let $`(U_i)` be a family of subsets of $`A` whose union is dense, such as
+the interiors of its faces. A class of the cubical homology $`H_m(A)` is determined by its images in
+the relative groups $`H_m(A, A \setminus U_i)`
+({name}`TauCeti.cubicalHomology_ext_of_dense_iUnion`), the cubical form of
+{name}`TauCeti.singularHomology_ext_of_dense_iUnion`.
 
-At the level of chains this gives a criterion for an `m`-cycle `z` of `A` to represent a class
-`ν ∈ Hₘ(A)` (`TauCeti.isRepresentingCycle_of_forall_isCubicalRepresentative`). It suffices that for
-each `i` some chain `cᵢ`, agreeing with `z` up to a chain of `A ∖ Uᵢ`, is at every point `a` of
-`Uᵢ` a relative cycle of `(A, A ∖ {a})` representing the image of `ν` in the local homology: the
-relative class of a cycle is that of any chain agreeing with it modulo the subspace
-(`TopPair.homologyMap_homologyπ_eq_of_isCubicalRepresentative`), and the classes are compared
-point by point, the points of the `Uᵢ` forming a dense set. Nothing is asked of `z` near the
-points outside the `Uᵢ`.
+At the level of chains this gives a criterion for an $`m`-cycle $`z` of $`A` to represent a class
+$`\nu \in H_m(A)` ({forward}`TauCeti.isRepresentingCycle_of_forall_isCubicalRepresentative`). It
+suffices that for each $`i` some chain $`c_i`, agreeing with $`z` up to a chain of
+$`A \setminus U_i`, is at every point $`a` of $`U_i` a relative cycle of $`(A, A \setminus \{a\})`
+representing the image of $`\nu` in the local homology: the relative class of a cycle is that of any
+chain agreeing with it modulo the subspace
+({name}`TopPair.homologyMap_homologyπ_eq_of_isCubicalRepresentative`), and the classes are compared
+point by point, the points of the $`U_i` forming a dense set. Nothing is asked of $`z` near the
+points outside the $`U_i`.
 
-When `z` is a finite sum of chains `cᵢ`, each supported in a closed piece `Fᵢ` (a face of `A`),
-and `Uᵢ` meets no other piece, the chain agreeing with `z` modulo `A ∖ Uᵢ` is `cᵢ` itself
-(`TauCeti.isRepresentingCycle_of_eq_sum`). This is the form of the gluing condition of
-representing chain systems (`TauCeti.TwistingChainSystem.exists_isRepresenting`) for fundamental
-classes of manifolds with corners. There `A` is the boundary of a compactified trajectory space
-`M`, `ν` is the image of the fundamental class of `M` relative to `A` under the connecting
-morphism, and `z` is the signed sum of the products of fundamental chains of the
+When $`z` is a finite sum of chains $`c_i`, each supported in a closed piece $`F_i` (a face of
+$`A`), and $`U_i` meets no other piece, the chain agreeing with $`z` modulo $`A \setminus U_i` is
+$`c_i` itself ({forward}`TauCeti.isRepresentingCycle_of_eq_sum`). This is the form of the gluing
+condition of representing chain systems ({name}`TauCeti.TwistingChainSystem.exists_isRepresenting`)
+for fundamental classes of manifolds with corners. There $`A` is the boundary of a compactified
+trajectory space $`M`, $`\nu` is the image of the fundamental class of $`M` relative to $`A` under
+the connecting morphism, and $`z` is the signed sum of the products of fundamental chains of the
 lower-dimensional trajectory spaces, one for each boundary face. The condition is then checked on
-the interior of each face separately, comparing the product chain of the face with `ν`; the
+the interior of each face separately, comparing the product chain of the face with $`\nu`; the
 corners, where several faces meet, need not be examined.
 
 What remains of the gluing condition is homological and local to the faces
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces`). Suppose that the composition map
-`ι x z y : M x z × M z y → M x y` lands in the boundary `A x y`, that it carries the boundary
-`A x z × M z y ∪ M x z × A z y` of the product off the interior `U x z y` of its face, and that the
-face of every other `z'` misses `U x z y`. A chain representing `μ x z` crossed with one
-representing `μ z y` is then, for every point `a` of `U x z y`, a relative cycle of
-`(A x y, A x y ∖ {a})`, whose class is the cross product of the two classes pushed forward along
-`ι x z y` (`TopPair.IsCubicalRepresentative.crossProduct`). So the gluing condition holds, and a
+({forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces`). Suppose that the
+composition map $`\iota x z y : M x z \times M z y \to M x y` lands in the boundary $`A x y`, that
+it carries the boundary $`A x z \times M z y \cup M x z \times A z y` of the product off the
+interior $`U x z y` of its face, and that the face of every other $`z'` misses $`U x z y`. A chain
+representing $`\mu x z` crossed with one representing $`\mu z y` is then, for every point $`a` of
+$`U x z y`, a relative cycle of $`(A x y, A x y \setminus \{a\})`, whose class is the cross product
+of the two classes pushed forward along $`\iota x z y`
+({name}`TopPair.IsCubicalRepresentative.crossProduct`). So the gluing condition holds, and a
 representing chain system exists, as soon as at each point of the interior of each face this
-pushed-forward cross product is `(-1) ^ (ind x - ind z)` times the image of `∂ μ x y` in the local
-homology. For the fundamental classes of compactified trajectory spaces this compares the boundary
-orientation of each face with its product orientation; when `1` is the only unit of the
-coefficients both sides are the unique generator of the local homology, and the condition holds
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`).
+pushed-forward cross product is $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times the
+image of $`\partial \mu x y` in the local homology. For the fundamental classes of compactified
+trajectory spaces this compares the boundary orientation of each face with its product orientation;
+when $`1` is the only unit of the coefficients both sides are the unique generator of the local
+homology, and the condition holds
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`).
 
 The same argument applies to continuation chain systems
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces`). The boundary of a space
-`N x y` of continuation trajectories has two kinds of faces, `M x z × N z y` and
-`N x w × M' w y`, and the continuation sum is the sum of their face chains, with the sign
-`(-1) ^ (ind x - indQ w - 1)` on the second kind; the twisting chain systems of the two ends are
-fixed and represent their own classes.
+({forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces`). The boundary of a space
+$`N x y` of continuation trajectories has two kinds of faces, $`M x z \times N z y` and
+$`N x w \times M' w y`, and the continuation sum is the sum of their face chains, with the sign
+$`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w) - 1}` on the second kind; the twisting chain
+systems of the two ends are fixed and represent their own classes.
 
 It applies as well to parametrized chain systems
-(`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces`), which join two continuation
-chain systems. The boundary of a space `H x y` of trajectories of a one-parameter family of
-homotopies has, besides the faces `M x z × H z y` and `H x w × M' w y`, the two ends `N₀ x y` and
-`N₁ x y`, the spaces of continuation trajectories of the homotopies at the two ends of the family.
-The parametrized sum is the sum of their face chains, with the sign `-1` on the end `N₀ x y` and
-the signs `(-1) ^ (ind x - ind z)` and `(-1) ^ (ind x - indQ w)` on the two kinds of faces; the
-twisting and continuation chain systems are fixed and represent their own classes.
+({forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces`), which join two
+continuation chain systems. The boundary of a space $`H x y` of trajectories of a one-parameter
+family of homotopies has, besides the faces $`M x z \times H z y` and $`H x w \times M' w y`, the
+two ends $`N_0 x y` and $`N_1 x y`, the spaces of continuation trajectories of the homotopies at the
+two ends of the family. The parametrized sum is the sum of their face chains, with the sign $`-1` on
+the end $`N_0 x y` and the signs $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` and
+$`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w)}` on the two kinds of faces; the twisting and
+continuation chain systems are fixed and represent their own classes.
 
 It applies finally to cell chain systems
-(`TauCeti.CellChainSystem.exists_isRepresenting_of_faces`). The boundary of a compactified unstable
-manifold `U x` has the faces `M x y × U y`, a broken trajectory from `x` to `y` followed by a
-half-trajectory leaving `y`, and the cell sum is the sum of their face chains, with no sign; the
-twisting chain system of the trajectory spaces is fixed and represents its own classes.
+({forward}`TauCeti.CellChainSystem.exists_isRepresenting_of_faces`). The boundary of a compactified
+unstable manifold $`U x` has the faces $`M x y \times U y`, a broken trajectory from $`x` to $`y`
+followed by a half-trajectory leaving $`y`, and the cell sum is the sum of their face chains, with
+no sign; the twisting chain system of the trajectory spaces is fixed and represents its own classes.
 
 ## Main results
 
-* `TauCeti.isRepresentingCycle_of_forall_isCubicalRepresentative`: a cycle of `A` which, modulo
-  `A ∖ Uᵢ`, agrees for each `i` with a chain representing the image of `ν` at every point of `Uᵢ`,
-  represents `ν`.
-* `TauCeti.isRepresentingCycle_of_eq_sum`: a sum of chains supported in pieces `Fᵢ`, each
-  representing the image of `ν` at every point of `Uᵢ`, represents `ν`.
-* `TauCeti.isRepresentingCycle_map_sum`: the same for a sum of chains whose push-forward to the
-  ambient space is a cycle there.
-* `TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces`: a twisting chain system
-  representing classes `μ` of spaces whose boundaries are compact manifolds glued from faces exists
-  when, at each point of the interior of each face, the image of `∂ μ x y` is the signed cross
-  product of the classes of the two factors.
-* `TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces`: the same for continuation
-  chain systems between two representing twisting chain systems.
-* `TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces`: the same for parametrized
-  chain systems between two representing continuation chain systems.
-* `TauCeti.CellChainSystem.exists_isRepresenting_of_faces`: the same for cell chain systems over a
-  representing twisting chain system.
+* {forward}`TauCeti.isRepresentingCycle_of_forall_isCubicalRepresentative`: a cycle of $`A` which,
+  modulo $`A \setminus U_i`, agrees for each $`i` with a chain representing the image of $`\nu` at
+  every point of $`U_i`, represents $`\nu`.
+* {forward}`TauCeti.isRepresentingCycle_of_eq_sum`: a sum of chains supported in pieces $`F_i`, each
+  representing the image of $`\nu` at every point of $`U_i`, represents $`\nu`.
+* {forward}`TauCeti.isRepresentingCycle_map_sum`: the same for a sum of chains whose push-forward to
+  the ambient space is a cycle there.
+* {forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces`: a twisting chain system
+  representing classes $`\mu` of spaces whose boundaries are compact manifolds glued from faces
+  exists when, at each point of the interior of each face, the image of $`\partial \mu x y` is the
+  signed cross product of the classes of the two factors.
+* {forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces`: the same for
+  continuation chain systems between two representing twisting chain systems.
+* {forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces`: the same for
+  parametrized chain systems between two representing continuation chain systems.
+* {forward}`TauCeti.CellChainSystem.exists_isRepresenting_of_faces`: the same for cell chain systems
+  over a representing twisting chain system.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
   Mathematics 166 (2007), Appendix A, the representing chain systems of compactified trajectory
   spaces.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -123,12 +131,13 @@ variable {k : Type u} [CommRing k] {E : Type u} [NormedAddCommGroup E] [NormedSp
 
 variable {X : TopCat.{u}} {A : Set X}
 
-/-- **A cycle glued from relative cycles over a dense family of pieces represents their class.**
-Let `A` be a compact `m`-manifold, `ν` a class of the cubical homology `Hₘ(A)`, and `(Uᵢ)` a family
-of subsets of `A` with dense union. Let `z` be an `m`-cycle of `A` such that, for each `i`, some
-chain `cᵢ` agreeing with `z` up to a chain supported in `A ∖ Uᵢ` represents the image of `ν` in
-the local homology `Hₘ(A, A ∖ {a})` at every point `a` of `Uᵢ`. Then `z`, pushed forward to `X`,
-represents `ν`. -/
+/-- *A cycle glued from relative cycles over a dense family of pieces represents their class.* Let
+{lean}`A` be a compact {lean}`m`-manifold, {lean}`ν` a class of the cubical homology $`H_m(A)`, and
+$`(U_i)` a family of subsets of {lean}`A` with dense union. Let {lean}`z` be an {lean}`m`-cycle of
+{lean}`A` such that, for each $`i`, some chain $`c_i` agreeing with {lean}`z` up to a chain
+supported in $`A \setminus U_i` represents the image of {lean}`ν` in the local homology
+$`H_m(A, A \setminus \{a\})` at every point $`a` of $`U_i`. Then {lean}`z`, pushed forward to
+{lean}`X`, represents {lean}`ν`. -/
 theorem isRepresentingCycle_of_forall_isCubicalRepresentative [T2Space A] [CompactSpace A]
     [ChartedSpace E A] [FiniteDimensional ℝ E] {m : ℕ} (hm : finrank ℝ E = m)
     (z : ((normalizedCubicalChainComplex k).obj (TopPair.ofSubset A).snd).cycles m)
@@ -165,17 +174,19 @@ theorem isRepresentingCycle_of_forall_isCubicalRepresentative [T2Space A] [Compa
   exact NormalizedCubicalChain.supportedIn_mono k
     (Set.compl_subset_compl.2 (Set.singleton_subset_iff.2 ha)) m (hzc i)
 
-/-- **A sum of face chains represents the class they represent face by face.** Let `A` be a
-compact `m`-manifold, `ν` a class of the cubical homology `Hₘ(A)`, and let `z` be an `m`-cycle of
-`A` which is a finite sum of chains `cᵢ`, each supported in a set `Fᵢ` (a face of `A`). Let `Uᵢ` be
-sets with dense union (the interiors of the faces) such that `Uᵢ` meets no other face `Fⱼ`,
-`j ≠ i`. If each `cᵢ` represents the image of `ν` in the local homology `Hₘ(A, A ∖ {a})` at every
-point `a` of `Uᵢ`, then `z`, pushed forward to `X`, represents `ν`.
+/-- *A sum of face chains represents the class they represent face by face.* Let {lean}`A` be a
+compact {lean}`m`-manifold, {lean}`ν` a class of the cubical homology $`H_m(A)`, and let {lean}`z`
+be an {lean}`m`-cycle of {lean}`A` which is a finite sum of chains $`c_i`, each supported in a set
+$`F_i` (a face of {lean}`A`). Let $`U_i` be sets with dense union (the interiors of the faces) such
+that $`U_i` meets no other face $`F_j`, $`j \ne i`. If each $`c_i` represents the image of {lean}`ν`
+in the local homology $`H_m(A, A \setminus \{a\})` at every point $`a` of $`U_i`, then {lean}`z`,
+pushed forward to {lean}`X`, represents {lean}`ν`.
 
-For the boundary `A` of a compactified trajectory space, with `ν` the image of its fundamental
-class relative to `A` and `z` the signed sum of the products of fundamental chains of its faces,
-this is the gluing condition of `TauCeti.TwistingChainSystem.exists_isRepresenting`: it is checked
-on the interior of each face separately, with nothing to check at the corners. -/
+For the boundary {lean}`A` of a compactified trajectory space, with {lean}`ν` the image of its
+fundamental class relative to {lean}`A` and {lean}`z` the signed sum of the products of fundamental
+chains of its faces, this is the gluing condition of
+{name}`TauCeti.TwistingChainSystem.exists_isRepresenting`: it is checked on the interior of each
+face separately, with nothing to check at the corners. -/
 theorem isRepresentingCycle_of_eq_sum [T2Space A] [CompactSpace A] [ChartedSpace E A]
     [FiniteDimensional ℝ E] {m : ℕ} (hm : finrank ℝ E = m)
     (z : ((normalizedCubicalChainComplex k).obj (TopPair.ofSubset A).snd).cycles m)
@@ -203,10 +214,11 @@ theorem isRepresentingCycle_of_eq_sum [T2Space A] [CompactSpace A] [ChartedSpace
   exact NormalizedCubicalChain.supportedIn_mono k
     (Set.subset_compl_iff_disjoint_right.2 (hFU i j (Finset.ne_of_mem_erase hj))) m (hcF j)
 
-/-- **A sum of face chains that is a cycle of the ambient space represents the class it represents
-face by face.** This is the form of `TauCeti.isRepresentingCycle_of_eq_sum` used by chain systems
-and by fundamental chains of manifolds with corners: the sum of the face chains of `A`, pushed
-forward to `X`, is only known to be a cycle of `X`, and is then a cycle of `A`. -/
+/-- *A sum of face chains that is a cycle of the ambient space represents the class it represents
+face by face.* This is the form of {name}`TauCeti.isRepresentingCycle_of_eq_sum` used by chain
+systems and by fundamental chains of manifolds with corners: the sum of the face chains of
+{lean}`A`, pushed forward to {lean}`X`, is only known to be a cycle of {lean}`X`, and is then a
+cycle of {lean}`A`. -/
 theorem isRepresentingCycle_map_sum [T2Space A] [CompactSpace A] [ChartedSpace E A]
     [FiniteDimensional ℝ E] {m : ℕ} (hm : finrank ℝ E = m)
     {ν : ((normalizedCubicalChainComplex k).obj (TopPair.ofSubset A).snd).homology m}
@@ -241,10 +253,11 @@ variable {k : Type u} [CommRing k] {P : Type*} [Fintype P] {ind : P → ℤ} {M 
   {ι : ∀ x y z, C(M x y × M y z, M x z)} {A : ∀ x y, Set (M x y)}
   {μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homology (ind x - ind y - 1).toNat}
 
-/-- A face chain represents the local class prescribed on its face: if `a` and `b` represent
-classes `μ₁` and `μ₂` of the pairs `(X₁, A₁)` and `(X₂, A₂)`, and the face map `g` carries the
-boundary of the product pair off the point `z`, then the push-forward along `g` of `a × b`
-represents the image of `μ₁ × μ₂` in the local homology at `z`. -/
+/-- A face chain represents the local class prescribed on its face: if {lean}`a` and {lean}`b`
+represent classes {lean}`μ₁` and {lean}`μ₂` of the pairs $`(X_1, A_1)` and $`(X_2, A_2)`, and the
+face map {lean}`g` carries the boundary of the product pair off the point {lean}`z`, then the
+push-forward along {lean}`g` of $`a \times b` represents the image of $`\mu_1 \times \mu_2` in the
+local homology at {lean}`z`. -/
 theorem isCubicalRepresentative_map_crossProduct {X₁ X₂ : TopCat.{u}} {A₁ : Set X₁}
     {A₂ : Set X₂} {Z : Type u} [TopologicalSpace Z] {p q n : ℕ} (hpq : p + q = n)
     {a : NormalizedCubicalChain X₁ k p}
@@ -270,7 +283,8 @@ theorem isCubicalRepresentative_map_crossProduct {X₁ X₂ : TopCat.{u}} {A₁ 
   exact (TopPair.isCubicalRepresentative_iff _ _).2 ⟨r, hr, hcl⟩
 
 /-- A signed face chain represents the local class prescribed on its face: if the push-forward of
-`μ₁ × μ₂` is `ε • v` for a sign `ε`, then `ε` times the push-forward of `a × b` represents `v`. -/
+$`\mu_1 \times \mu_2` is $`\varepsilon \cdot v` for a sign {lean}`ε`, then {lean}`ε` times the
+push-forward of $`a \times b` represents {lean}`v`. -/
 theorem isCubicalRepresentative_zsmul_map_crossProduct {X₁ X₂ : TopCat.{u}} {A₁ : Set X₁}
     {A₂ : Set X₂} {Z : Type u} [TopologicalSpace Z] {p q n : ℕ} (hpq : p + q = n)
     {a : NormalizedCubicalChain X₁ k p}
@@ -296,8 +310,8 @@ theorem isCubicalRepresentative_zsmul_map_crossProduct {X₁ X₂ : TopCat.{u}} 
   refine (TopPair.isCubicalRepresentative_iff _ _).2 ⟨r, hr, hcl.trans ?_⟩
   rw [hv, ← Units.smul_def, smul_smul, Int.units_mul_self, one_smul]
 
-/-- The pairing along `f` of the homogeneous chains `a` and `b` is the push-forward of `a × b`
-through any subspace `B` containing the image of `f`. -/
+/-- The pairing along {lean}`f` of the homogeneous chains {lean}`a` and {lean}`b` is the
+push-forward of $`a \times b` through any subspace {lean}`B` containing the image of {lean}`f`. -/
 theorem cubicalChainSumPairing_lof_lof_eq_subtypeVal {X₁ X₂ Z : Type*}
     [TopologicalSpace X₁] [TopologicalSpace X₂] [TopologicalSpace Z] (f : C(X₁ × X₂, Z))
     (B : Set Z) (hf : ∀ p, f p ∈ B) {p q n : ℕ} (hpq : p + q = n)
@@ -308,9 +322,9 @@ theorem cubicalChainSumPairing_lof_lof_eq_subtypeVal {X₁ X₂ Z : Type*}
   rw [cubicalChainSumPairing_lof_lof, ← LinearMap.comp_apply (map k (ContinuousMap.subtypeVal B) n),
     ← map_comp, ContinuousMap.subtypeVal_comp_codRestrict, map_cast, cubicalChainLof_cast]
 
-/-- The twisting sum of `(x, y)` of chains `s` with representatives `a z` of `s x z` and `b z` of
-`s z y` is the push-forward from the boundary `A x y` of the sum over the faces of the signed cross
-products `a z × b z`, carried to `A x y` by the composition maps. -/
+/-- The twisting sum of $`(x, y)` of chains {lean}`s` with representatives $`a z` of $`s x z` and
+$`b z` of $`s z y` is the push-forward from the boundary {lean}`A x y` of the sum over the faces of
+the signed cross products $`a z \times b z`, carried to {lean}`A x y` by the composition maps. -/
 private theorem twistingChainSum_eq_sum_face {s : ∀ x y, normalizedCubicalChainAlgebra (M x y) k}
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) k (ind y - ind x + 1)) {x y : P}
     (hιA : ∀ z : {z // ind y < ind z ∧ ind z < ind x}, ∀ p, ι x z.val y p ∈ A x y)
@@ -331,22 +345,25 @@ private theorem twistingChainSum_eq_sum_face {s : ∀ x y, normalizedCubicalChai
   rw [← ha z, ← hb z, cubicalChainSumPairing_lof_lof_eq_subtypeVal _ _ (hιA z) (hpq z),
     map_zsmul_unit, map_zsmul_unit]
 
-/-- **Representing chain systems from a face-by-face condition.** Let `μ x y` be classes of the
-relative homology `H_{ind x - ind y - 1}(M x y, A x y)`. Suppose that:
+/-- *Representing chain systems from a face-by-face condition.* Let $`\mu x y` be classes of the
+relative homology $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M x y, A x y)`. Suppose
+that:
 
-* each boundary `A x y` is a compact Hausdorff space charted on a finite-dimensional real normed
-  space `E x y`, of dimension `ind x - ind y - 2` whenever `ind x - ind y ≥ 2`, so that `A x y`
-  is then a closed topological manifold of that dimension;
-* the composition maps `ι x z y : M x z × M z y → M x y` are associative and, for `z` strictly
-  between `y` and `x` in index, land in `A x y`;
-* the sets `U x z y`, the interiors of the faces, are together dense in `A x y`, the face of every
-  other `z'` strictly between `y` and `x` misses `U x z y`, and `ι x z y` carries
-  `A x z × M z y ∪ M x z × A z y` off `U x z y`;
-* at each point `a` of the interior `U x z y` of each face, the cross product of `μ x z` and
-  `μ z y`, pushed forward along `ι x z y` to the local homology `H(A x y, A x y ∖ {a})`, is
-  `(-1) ^ (ind x - ind z)` times the image of the boundary `∂ μ x y ∈ H(A x y)`.
+* each boundary $`A x y` is a compact Hausdorff space charted on a finite-dimensional real normed
+  space $`E x y`, of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2` whenever
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) \ge 2`, so that $`A x y` is then a closed
+  topological manifold of that dimension;
+* the composition maps $`\iota x z y : M x z \times M z y \to M x y` are associative and, for $`z`
+  strictly between $`y` and $`x` in index, land in $`A x y`;
+* the sets $`U x z y`, the interiors of the faces, are together dense in $`A x y`, the face of every
+  other $`z'` strictly between $`y` and $`x` misses $`U x z y`, and $`\iota x z y` carries
+  $`A x z \times M z y \cup M x z \times A z y` off $`U x z y`;
+* at each point $`a` of the interior $`U x z y` of each face, the cross product of $`\mu x z` and
+  $`\mu z y`, pushed forward along $`\iota x z y` to the local homology
+  $`H(A x y, A x y \setminus \{a\})`, is $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}`
+  times the image of the boundary $`\partial \mu x y \in H(A x y)`.
 
-Then some twisting chain system represents the classes `μ`. For the fundamental classes rel
+Then some twisting chain system represents the classes {lean}`μ`. For the fundamental classes rel
 boundary of compactified trajectory spaces, the last condition compares the boundary orientation
 of each face with its product orientation; no condition is imposed at the corners. -/
 theorem TwistingChainSystem.exists_isRepresenting_of_faces
@@ -438,11 +455,11 @@ variable {Q : Type*} [Fintype Q] {indQ : Q → ℤ} {M' : Q → Q → TopCat.{u}
     (indQ x - indQ y - 1).toNat}
   {ν : ∀ x y, ((TopPair.ofSubset (B x y)).cubicalChainComplex k).homology (ind x - indQ y).toNat}
 
-/-- The continuation sum of `(x, y)` of chains `t` with representatives `a z` of `s x z` and `b z`
-of `t z y` on the left faces, and `a' w` of `t x w` and `b' w` of `s' w y` on the right faces, is
-the push-forward from the boundary `B x y` of the sum over the faces of the cross products
-`a z × b z` and the signed cross products `a' w × b' w`, carried to `B x y` by the composition
-maps. -/
+/-- The continuation sum of $`(x, y)` of chains {lean}`t` with representatives $`a z` of $`s x z`
+and $`b z` of $`t z y` on the left faces, and $`a' w` of $`t x w` and $`b' w` of $`s' w y` on the
+right faces, is the push-forward from the boundary {lean}`B x y` of the sum over the faces of the
+cross products $`a z \times b z` and the signed cross products $`a' w \times b' w`, carried to
+{lean}`B x y` by the composition maps. -/
 private theorem continuationChainSum_eq_sum_face
     {t : ∀ x y, normalizedCubicalChainAlgebra (N x y) k}
     (ht : ∀ x y, t x y ∈ cubicalChainGrading (N x y) k (indQ y - ind x)) {x : P} {y : Q}
@@ -478,30 +495,35 @@ private theorem continuationChainSum_eq_sum_face
   · rw [← ha' w, ← hb' w, cubicalChainSumPairing_lof_lof_eq_subtypeVal _ _ (hκ'B w) (hpq' w),
       map_zsmul_unit, map_zsmul_unit]
 
-/-- **Representing continuation chain systems from a face-by-face condition.** Let `S` and `S'` be
-twisting chain systems representing classes `μ x y` of `H_{ind x - ind y - 1}(M x y, A x y)` and
-`μ' x y` of `H_{indQ x - indQ y - 1}(M' x y, A' x y)`, and let `ν x y` be classes of
-`H_{ind x - indQ y}(N x y, B x y)`. Suppose that:
+/-- *Representing continuation chain systems from a face-by-face condition.* Let {lean}`S` and
+{lean}`S'` be twisting chain systems representing classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M x y, A x y)` and $`\mu' x y` of
+$`H_{\operatorname{indQ}(x) - \operatorname{indQ}(y) - 1}(M' x y, A' x y)`, and let $`\nu x y` be
+classes of $`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N x y, B x y)`. Suppose that:
 
-* each boundary `B x y` is a compact Hausdorff space charted on a finite-dimensional real normed
-  space `E x y`, of dimension `ind x - indQ y - 1` whenever `indQ y < ind x`, so that `B x y` is
-  then a closed topological manifold of that dimension;
-* the composition maps `κ x z y : M x z × N z y → N x y` and `κ' x w y : N x w × M' w y → N x y`
-  are associative and, for `indQ y ≤ ind z < ind x` and `indQ y < indQ w ≤ ind x`, land in
-  `B x y`;
-* the sets `U x z y` and `U' x w y`, the interiors of the left and right faces, are together
-  dense in `B x y`, the face of every other `z'` or `w'` misses each of them, and `κ x z y`
-  carries `A x z × N z y ∪ M x z × B z y` off `U x z y`, while `κ' x w y` carries
-  `B x w × M' w y ∪ N x w × A' w y` off `U' x w y`;
-* at each point `a` of the interior `U x z y` of a left face, the cross product of `μ x z` and
-  `ν z y`, pushed forward along `κ x z y` to the local homology `H(B x y, B x y ∖ {a})`, is the
-  image of the boundary `∂ ν x y ∈ H(B x y)`, and at each point of the interior `U' x w y` of a
-  right face, the cross product of `ν x w` and `μ' w y`, pushed forward along `κ' x w y`, is
-  `(-1) ^ (ind x - indQ w - 1)` times the image of `∂ ν x y`.
+* each boundary $`B x y` is a compact Hausdorff space charted on a finite-dimensional real normed
+  space $`E x y`, of dimension $`\operatorname{ind}(x) - \operatorname{indQ}(y) - 1` whenever
+  $`\operatorname{indQ}(y) < \operatorname{ind}(x)`, so that $`B x y` is then a closed topological
+  manifold of that dimension;
+* the composition maps $`\kappa x z y : M x z \times N z y \to N x y` and
+  $`\kappa' x w y : N x w \times M' w y \to N x y` are associative and, for
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(z) < \operatorname{ind}(x)` and
+  $`\operatorname{indQ}(y) < \operatorname{indQ}(w) \le \operatorname{ind}(x)`, land in $`B x y`;
+* the sets $`U x z y` and $`U' x w y`, the interiors of the left and right faces, are together dense
+  in $`B x y`, the face of every other $`z'` or $`w'` misses each of them, and $`\kappa x z y`
+  carries $`A x z \times N z y \cup M x z \times B z y` off $`U x z y`, while $`\kappa' x w y`
+  carries $`B x w \times M' w y \cup N x w \times A' w y` off $`U' x w y`;
+* at each point $`a` of the interior $`U x z y` of a left face, the cross product of $`\mu x z` and
+  $`\nu z y`, pushed forward along $`\kappa x z y` to the local homology
+  $`H(B x y, B x y \setminus \{a\})`, is the image of the boundary $`\partial \nu x y \in H(B x y)`,
+  and at each point of the interior $`U' x w y` of a right face, the cross product of $`\nu x w` and
+  $`\mu' w y`, pushed forward along $`\kappa' x w y`, is
+  $`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w) - 1}` times the image of
+  $`\partial \nu x y`.
 
-Then some continuation chain system from `S` to `S'` represents the classes `ν`. For the
-fundamental classes rel boundary of compactified spaces of continuation trajectories, the last
-condition compares the boundary orientation of each face with its product orientation; no
+Then some continuation chain system from {lean}`S` to {lean}`S'` represents the classes {lean}`ν`.
+For the fundamental classes rel boundary of compactified spaces of continuation trajectories, the
+last condition compares the boundary orientation of each face with its product orientation; no
 condition is imposed at the corners (BDHO, Chapter 6, the continuation morphisms). -/
 theorem ContinuationChainSystem.exists_isRepresenting_of_faces (hS : S.IsRepresenting A μ)
     (hS' : S'.IsRepresenting A' μ')
@@ -671,9 +693,10 @@ variable {Q : Type*} [Fintype Q] {indQ : Q → ℤ} {M' : Q → Q → TopCat.{u}
   {θ : ∀ x y, ((TopPair.ofSubset (C x y)).cubicalChainComplex k).homology
     (ind x - indQ y + 1).toNat}
 
-/-- An end chain represents the local class prescribed on its face: if `a` represents the class
-`μ₁` of the pair `(X₁, A₁)` and the map `g` carries `A₁` off the point `z`, then the push-forward
-of `a` along `g` represents the image of `μ₁` in the local homology at `z`. -/
+/-- An end chain represents the local class prescribed on its face: if {lean}`a` represents the
+class {lean}`μ₁` of the pair $`(X_1, A_1)` and the map {lean}`g` carries {lean}`A₁` off the point
+{lean}`z`, then the push-forward of {lean}`a` along {lean}`g` represents the image of {lean}`μ₁` in
+the local homology at {lean}`z`. -/
 private theorem isCubicalRepresentative_map {X₁ : TopCat.{u}} {A₁ : Set X₁} {Z : Type u}
     [TopologicalSpace Z] {n : ℕ} {a : NormalizedCubicalChain X₁ k n}
     {μ₁ : ((TopPair.ofSubset A₁).cubicalChainComplex k).homology n}
@@ -687,8 +710,8 @@ private theorem isCubicalRepresentative_map {X₁ : TopCat.{u}} {A₁ : Set X₁
   rw [TopPair.ofSubsetMap_fst] at hr
   exact (TopPair.isCubicalRepresentative_iff _ _).2 ⟨r, hr, hcl⟩
 
-/-- The push-forward along `f` of the homogeneous chain `a` is its push-forward through any
-subspace `B` containing the image of `f`. -/
+/-- The push-forward along {lean}`f` of the homogeneous chain {lean}`a` is its push-forward through
+any subspace {lean}`B` containing the image of {lean}`f`. -/
 private theorem cubicalChainSumMap_lof_eq_subtypeVal {X₁ Z : Type*} [TopologicalSpace X₁]
     [TopologicalSpace Z] (f : C(X₁, Z)) (B : Set Z) (hf : ∀ p, f p ∈ B) {n : ℕ}
     (a : NormalizedCubicalChain X₁ k n) :
@@ -697,11 +720,12 @@ private theorem cubicalChainSumMap_lof_eq_subtypeVal {X₁ Z : Type*} [Topologic
   rw [cubicalChainSumMap_lof, ← LinearMap.comp_apply (map k (ContinuousMap.subtypeVal B) n),
     ← map_comp, ContinuousMap.subtypeVal_comp_codRestrict]
 
-/-- The parametrized sum of `(x, y)` of chains `h`, with representatives `e₀` of `ν₀ x y` and `e₁`
-of `ν₁ x y` on the two ends, `a z` of `s x z` and `b z` of `h z y` on the left faces, and `a' w` of
-`h x w` and `b' w` of `s' w y` on the right faces, is the push-forward from the boundary `C x y` of
-the sum over the faces of the end chains, with the sign `-1` on the end `j₀`, and of the signed
-cross products `a z × b z` and `a' w × b' w`, carried to `C x y` by the face maps. -/
+/-- The parametrized sum of $`(x, y)` of chains {lean}`h`, with representatives {lean}`e₀` of
+$`\nu_0 x y` and {lean}`e₁` of $`\nu_1 x y` on the two ends, $`a z` of $`s x z` and $`b z` of
+$`h z y` on the left faces, and $`a' w` of $`h x w` and $`b' w` of $`s' w y` on the right faces, is
+the push-forward from the boundary {lean}`C x y` of the sum over the faces of the end chains, with
+the sign $`-1` on the end {lean}`j₀`, and of the signed cross products $`a z \times b z` and
+$`a' w \times b' w`, carried to {lean}`C x y` by the face maps. -/
 private theorem parametrizedChainSum_eq_sum_face
     {h : ∀ x y, normalizedCubicalChainAlgebra (H x y) k}
     (hh : ∀ x y, h x y ∈ cubicalChainGrading (H x y) k (indQ y - ind x - 1)) {x : P} {y : Q}
@@ -746,8 +770,8 @@ private theorem parametrizedChainSum_eq_sum_face
   · rw [← ha' w, ← hb' w, cubicalChainSumPairing_lof_lof_eq_subtypeVal _ _ (hκH'C w) (hpq' w)]
 
 omit [Fintype P] [Fintype Q] in
-/-- In the setting of `ParametrizedChainSystem.exists_isRepresenting_of_faces`, the face of `i'`
-misses the interior of the face of `i ≠ i'`. -/
+/-- In the setting of {forward}`ParametrizedChainSystem.exists_isRepresenting_of_faces`, the face of
+{lean}`i'` misses the interior of the face of $`i \ne i'`. -/
 private theorem parametrized_disjoint_faces {x : P} {y : Q} (hxy : indQ y ≤ ind x)
     (hj₀C : ∀ x y, indQ y ≤ ind x → ∀ p, j₀ x y p ∈ C x y)
     (hj₁C : ∀ x y, indQ y ≤ ind x → ∀ p, j₁ x y p ∈ C x y)
@@ -819,8 +843,8 @@ private theorem parametrized_disjoint_faces {x : P} {y : Q} (hxy : indQ y ≤ in
       (congrArg (Sum.inr ∘ Sum.inr) (Subtype.ext h))).preimage _).mono_left (hgκ' w')
 
 omit [Fintype P] [Fintype Q] in
-/-- In the setting of `ParametrizedChainSystem.exists_isRepresenting_of_faces`, the interiors of
-the faces cover the dense set of the hypothesis. -/
+/-- In the setting of {forward}`ParametrizedChainSystem.exists_isRepresenting_of_faces`, the
+interiors of the faces cover the dense set of the hypothesis. -/
 private theorem parametrized_dense_faces {x : P} {y : Q} (V₀ V₁ : ∀ x y, Set (H x y))
     (U : ∀ x, P → ∀ y, Set (H x y)) (U' : ∀ x, Q → ∀ y, Set (H x y)) :
     {a : C x y | (a : H x y) ∈ V₀ x y ∨ (a : H x y) ∈ V₁ x y ∨
@@ -837,37 +861,46 @@ private theorem parametrized_dense_faces {x : P} {y : Q} (V₀ V₁ : ∀ x y, S
   · exact Set.mem_iUnion.2 ⟨Sum.inr (Sum.inl ⟨z, hyz, hzx⟩), ha⟩
   · exact Set.mem_iUnion.2 ⟨Sum.inr (Sum.inr ⟨w, hyw, hwx⟩), ha⟩
 
-/-- **Representing parametrized chain systems from a face-by-face condition.** Let `S` and `S'`
-be twisting chain systems representing classes `μ x y` of `H_{ind x - ind y - 1}(M x y, A x y)` and
-`μ' x y` of `H_{indQ x - indQ y - 1}(M' x y, A' x y)`, let `T₀` and `T₁` be continuation chain
-systems from `S` to `S'` representing classes `ν₀ x y` of `H_{ind x - indQ y}(N₀ x y, B₀ x y)` and
-`ν₁ x y` of `H_{ind x - indQ y}(N₁ x y, B₁ x y)`, and let `θ x y` be classes of
-`H_{ind x - indQ y + 1}(H x y, C x y)`. Suppose that:
+/-- *Representing parametrized chain systems from a face-by-face condition.* Let {lean}`S` and
+{lean}`S'` be twisting chain systems representing classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M x y, A x y)` and $`\mu' x y` of
+$`H_{\operatorname{indQ}(x) - \operatorname{indQ}(y) - 1}(M' x y, A' x y)`, let {lean}`T₀` and
+{lean}`T₁` be continuation chain systems from {lean}`S` to {lean}`S'` representing classes
+$`\nu_0 x y` of $`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N_0 x y, B_0 x y)` and
+$`\nu_1 x y` of $`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N_1 x y, B_1 x y)`, and let
+$`\theta x y` be classes of $`H_{\operatorname{ind}(x) - \operatorname{indQ}(y) + 1}(H x y, C x y)`.
+Suppose that:
 
-* each boundary `C x y` is a compact Hausdorff space charted on a finite-dimensional real normed
-  space `E x y`, of dimension `ind x - indQ y` whenever `indQ y ≤ ind x`, so that `C x y` is then a
-  closed topological manifold of that dimension;
-* the composition maps `κH x z y : M x z × H z y → H x y` and `κH' x w y : H x w × M' w y → H x y`
-  are associative, the inclusions `j₀ x y : N₀ x y → H x y` and `j₁ x y : N₁ x y → H x y` of the two
-  ends are compatible with the composition maps, and for `indQ y ≤ ind x` the ends, the left faces
-  with `indQ y ≤ ind z + 1` and `ind z < ind x`, and the right faces with `indQ y < indQ w` and
-  `indQ w ≤ ind x + 1` land in `C x y`;
-* the sets `V₀ x y`, `V₁ x y`, `U x z y` and `U' x w y`, the interiors of the two ends and of the
-  left and right faces, are together dense in `C x y`, each face misses the interior of every
-  other face, and each face map carries the boundary of its source (`B₀ x y`, `B₁ x y`,
-  `A x z × H z y ∪ M x z × C z y` or `C x w × M' w y ∪ H x w × A' w y`) off the interior of its
-  face;
-* at each point `a` of the interior of a face, the image of the class of the face in the local
-  homology `H(C x y, C x y ∖ {a})` is a signed image of the boundary `∂ θ x y ∈ H(C x y)`: with
-  the sign `-1` for `ν₀ x y` on the end `j₀`, `+1` for `ν₁ x y` on the end `j₁`,
-  `(-1) ^ (ind x - ind z)` for the cross product of `μ x z` and `θ z y` on a left face, and
-  `(-1) ^ (ind x - indQ w)` for the cross product of `θ x w` and `μ' w y` on a right face.
+* each boundary $`C x y` is a compact Hausdorff space charted on a finite-dimensional real normed
+  space $`E x y`, of dimension $`\operatorname{ind}(x) - \operatorname{indQ}(y)` whenever
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(x)`, so that $`C x y` is then a closed topological
+  manifold of that dimension;
+* the composition maps $`\kappa_H x z y : M x z \times H z y \to H x y` and
+  $`\kappa_H' x w y : H x w \times M' w y \to H x y` are associative, the inclusions
+  $`j_0 x y : N_0 x y \to H x y` and $`j_1 x y : N_1 x y \to H x y` of the two ends are compatible
+  with the composition maps, and for $`\operatorname{indQ}(y) \le \operatorname{ind}(x)` the ends,
+  the left faces with $`\operatorname{indQ}(y) \le \operatorname{ind}(z) + 1` and
+  $`\operatorname{ind}(z) < \operatorname{ind}(x)`, and the right faces with
+  $`\operatorname{indQ}(y) < \operatorname{indQ}(w)` and
+  $`\operatorname{indQ}(w) \le \operatorname{ind}(x) + 1` land in $`C x y`;
+* the sets $`V_0 x y`, $`V_1 x y`, $`U x z y` and $`U' x w y`, the interiors of the two ends and of
+  the left and right faces, are together dense in $`C x y`, each face misses the interior of every
+  other face, and each face map carries the boundary of its source ($`B_0 x y`, $`B_1 x y`,
+  $`A x z \times H z y \cup M x z \times C z y` or $`C x w \times M' w y \cup H x w \times A' w y`)
+  off the interior of its face;
+* at each point $`a` of the interior of a face, the image of the class of the face in the local
+  homology $`H(C x y, C x y \setminus \{a\})` is a signed image of the boundary
+  $`\partial \theta x y \in H(C x y)`: with the sign $`-1` for $`\nu_0 x y` on the end {lean}`j₀`,
+  $`+1` for $`\nu_1 x y` on the end {lean}`j₁`,
+  $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` for the cross product of $`\mu x z` and
+  $`\theta z y` on a left face, and $`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w)}` for the
+  cross product of $`\theta x w` and $`\mu' w y` on a right face.
 
-Then some parametrized chain system between `T₀` and `T₁` represents the classes `θ`. For the
-fundamental classes rel boundary of the compactified spaces of trajectories of a one-parameter
-family of homotopies, the last condition compares the boundary orientation of each face with its
-product orientation; no condition is imposed at the corners (BDHO, Chapter 6, the homotopies
-between continuation morphisms). -/
+Then some parametrized chain system between {lean}`T₀` and {lean}`T₁` represents the classes
+{lean}`θ`. For the fundamental classes rel boundary of the compactified spaces of trajectories of a
+one-parameter family of homotopies, the last condition compares the boundary orientation of each
+face with its product orientation; no condition is imposed at the corners (BDHO, Chapter 6, the
+homotopies between continuation morphisms). -/
 theorem ParametrizedChainSystem.exists_isRepresenting_of_faces (hS : S.IsRepresenting A μ)
     (hS' : S'.IsRepresenting A' μ') (hT₀ : T₀.IsRepresenting B₀ ν₀)
     (hT₁ : T₁.IsRepresenting B₁ ν₁)
@@ -1088,9 +1121,9 @@ variable {U : P → TopCat.{u}} {κ : ∀ x y, C(M x y × U y, U x)} {S : Twisti
   {B : ∀ x, Set (U x)}
   {ν : ∀ x, ((TopPair.ofSubset (B x)).cubicalChainComplex k).homology (ind x).toNat}
 
-/-- The cell sum of `x` of chains `σ` with representatives `a y` of `s x y` and `b y` of `σ y` is
-the push-forward from the boundary `B x` of the sum over the faces of the cross products
-`a y × b y`, carried to `B x` by the composition maps. -/
+/-- The cell sum of {lean}`x` of chains {lean}`σ` with representatives $`a y` of $`s x y` and $`b y`
+of $`\sigma y` is the push-forward from the boundary {lean}`B x` of the sum over the faces of the
+cross products $`a y \times b y`, carried to {lean}`B x` by the composition maps. -/
 private theorem cellChainSum_eq_sum_face {σ : ∀ x, normalizedCubicalChainAlgebra (U x) k}
     (hσ : ∀ x, σ x ∈ cubicalChainGrading (U x) k (-ind x)) {x : P}
     (hκB : ∀ y : {y // 0 ≤ ind y ∧ ind y < ind x}, ∀ p, κ x y.val p ∈ B x)
@@ -1110,25 +1143,27 @@ private theorem cellChainSum_eq_sum_face {σ : ∀ x, normalizedCubicalChainAlge
   refine Finset.sum_congr rfl fun y _ ↦ ?_
   rw [← ha y, ← hb y, cubicalChainSumPairing_lof_lof_eq_subtypeVal _ _ (hκB y) (hpq y)]
 
-/-- **Representing cell chain systems from a face-by-face condition.** Let `S` be a twisting chain
-system representing classes `μ x y` of `H_{ind x - ind y - 1}(M x y, A x y)`, and let `ν x` be
-classes of `H_{ind x}(U x, B x)`. Suppose that:
+/-- *Representing cell chain systems from a face-by-face condition.* Let {lean}`S` be a twisting
+chain system representing classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M x y, A x y)`, and let $`\nu x` be classes
+of $`H_{\operatorname{ind}(x)}(U x, B x)`. Suppose that:
 
-* each boundary `B x` is a compact Hausdorff space charted on a finite-dimensional real normed
-  space `E x`, of dimension `ind x - 1` whenever `0 < ind x`, so that `B x` is then a closed
-  topological manifold of that dimension;
-* the composition maps `κ x y : M x y × U y → U x` are associative and, for `0 ≤ ind y < ind x`,
-  land in `B x`;
-* the sets `V x y`, the interiors of the faces, are together dense in `B x`, the face of every
-  other `y'` misses `V x y`, and `κ x y` carries `A x y × U y ∪ M x y × B y` off `V x y`;
-* at each point `a` of the interior `V x y` of a face, the cross product of `μ x y` and `ν y`,
-  pushed forward along `κ x y` to the local homology `H(B x, B x ∖ {a})`, is the image of the
-  boundary `∂ ν x ∈ H(B x)`.
+* each boundary $`B x` is a compact Hausdorff space charted on a finite-dimensional real normed
+  space $`E x`, of dimension $`\operatorname{ind}(x) - 1` whenever $`0 < \operatorname{ind}(x)`, so
+  that $`B x` is then a closed topological manifold of that dimension;
+* the composition maps $`\kappa x y : M x y \times U y \to U x` are associative and, for
+  $`0 \le \operatorname{ind}(y) < \operatorname{ind}(x)`, land in $`B x`;
+* the sets $`V x y`, the interiors of the faces, are together dense in $`B x`, the face of every
+  other $`y'` misses $`V x y`, and $`\kappa x y` carries $`A x y \times U y \cup M x y \times B y`
+  off $`V x y`;
+* at each point $`a` of the interior $`V x y` of a face, the cross product of $`\mu x y` and
+  $`\nu y`, pushed forward along $`\kappa x y` to the local homology $`H(B x, B x \setminus \{a\})`,
+  is the image of the boundary $`\partial \nu x \in H(B x)`.
 
-Then some cell chain system over `S` represents the classes `ν`. For the fundamental classes rel
-boundary of the compactified unstable manifolds of a Morse function, the last condition compares
-the boundary orientation of each face with its product orientation; no condition is imposed at the
-corners (BDHO, Chapter 7, the Latour cells). -/
+Then some cell chain system over {lean}`S` represents the classes {lean}`ν`. For the fundamental
+classes rel boundary of the compactified unstable manifolds of a Morse function, the last condition
+compares the boundary orientation of each face with its product orientation; no condition is imposed
+at the corners (BDHO, Chapter 7, the Latour cells). -/
 theorem CellChainSystem.exists_isRepresenting_of_faces (hS : S.IsRepresenting A μ)
     {E : P → Type u} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℝ (E x)]
     [∀ x, FiniteDimensional ℝ (E x)] [∀ x, T2Space (B x)] [∀ x, CompactSpace (B x)]

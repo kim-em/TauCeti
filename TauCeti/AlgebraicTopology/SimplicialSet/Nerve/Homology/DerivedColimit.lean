@@ -14,48 +14,56 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Homology.Zero
 public import TauCeti.CategoryTheory.Preadditive.Projective.FunctorCategory
 import TauCeti.Algebra.Homology.HomotopyCategory.Coproduct
 import TauCeti.Algebra.Homology.ShortComplex.Colimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Category homology computes the left derived functors of the colimit
 
-Let `C` be a category and `A` an abelian category with exact coproducts (`AB4OfSize.{max u v} A`)
-such that `C ⥤ A` admits projective resolutions, for example if `A` has enough projectives.
-This file identifies the homology `Hₙ(C, M)` of `C` with coefficients in
-`M : C ⥤ A` with the left derived functors of `colim : (C ⥤ A) ⥤ A`:
-`TauCeti.categoryHomologyNatIsoLeftDerivedColim` is a natural isomorphism
-`Hₙ(C, -) ≅ Lₙ colim`. Compare `TauCeti.categoryHomology₀NatIsoColim`, which identifies
-`H₀(C, -)` with `colim`.
+Let $`C` be a category and $`A` an abelian category with exact coproducts
+({name (full := CategoryTheory.AB4OfSize)}`AB4OfSize` of size $`\max(u, v)` for $`A`) such that the
+functor category from $`C` to $`A` admits projective resolutions, for example if $`A` has enough
+projectives. This file identifies the homology $`H_n(C, M)` of $`C` with coefficients in a functor
+$`M` from $`C` to $`A` with the left derived functors of
+{name (full := CategoryTheory.Limits.colim)}`colim`, from functors $`C \to A` to $`A`:
+{forward}`TauCeti.categoryHomologyNatIsoLeftDerivedColim` is a natural isomorphism
+$`H_n(C, -) \cong L_n \operatorname{colim}`. Compare {name}`TauCeti.categoryHomology₀NatIsoColim`,
+which identifies $`H_0(C, -)` with {name (full := CategoryTheory.Limits.colim)}`colim`.
 
 The steps are the following.
 
-* The colimit insertions give an augmentation `TauCeti.categoryChainComplexε` of the category
-  chain complex to `colimit M`, exact at `(categoryChainComplex M).X 0`
-  (`TauCeti.exact_categoryChainComplexε`). So `categoryChainComplex M` resolves `colimit M`,
-  through `TauCeti.categoryChainComplexToSingle₀`, exactly when `Hₙ₊₁(C, M)` vanishes for all `n`
-  (`TauCeti.quasiIso_categoryChainComplexToSingle₀_iff`).
-* Every projective `Q : C ⥤ A` is a retract of the coproduct of free corepresentables on
-  `Q.obj X`. Their chain homotopy equivalences with objects placed in degree zero assemble in
-  the homotopy category, so `Hₙ₊₁(C, Q) = 0`
-  (`TauCeti.isZero_categoryHomology_succ_of_projective`). This step requires neither enough
-  projectives nor exact coproducts in `A`.
-* For a projective resolution `P` of `M`, consider the bicomplex of category chains
-  `(p, q) ↦ (categoryChainComplex (P.complex.X p)).X q`. Taking degree `q` chains is exact, so its
-  rows resolve the chains of `M`; by the previous step its columns resolve the colimits of the
-  terms of `P`. Comparing both augmentations of its total complex
-  (`HomologicalComplex₂.quasiIso_totalAugmentation_of_quasiIso_rows`) gives
-  `CategoryTheory.ProjectiveResolution.categoryHomologyIso`, `Hₙ(C, M) ≅ Hₙ(colim(P))`, natural
-  along chain maps of resolutions
-  (`CategoryTheory.ProjectiveResolution.categoryHomologyIso_hom_naturality`).
+* The colimit insertions give an augmentation {name}`TauCeti.categoryChainComplexε` of the category
+  chain complex to $`\operatorname{colimit}(M)`, exact at $`\operatorname{categoryChainComplex}(M)`
+  in degree $`0` ({name}`TauCeti.exact_categoryChainComplexε`). So
+  $`\operatorname{categoryChainComplex}(M)` resolves $`\operatorname{colimit}(M)`, through
+  {forward}`TauCeti.categoryChainComplexToSingle₀`, exactly when $`H_{n+1}(C, M)` vanishes for all
+  $`n` ({forward}`TauCeti.quasiIso_categoryChainComplexToSingle₀_iff`).
+* Every projective functor $`Q` from $`C` to $`A` is a retract of the coproduct of free
+  corepresentables on $`Q(X)`. Their chain homotopy equivalences with objects placed in degree zero
+  assemble in the homotopy category, so $`H_{n+1}(C, Q) = 0`
+  ({forward}`TauCeti.isZero_categoryHomology_succ_of_projective`). This step requires neither enough
+  projectives nor exact coproducts in $`A`.
+* For a projective resolution $`P` of $`M`, consider the bicomplex of category chains
+  $`(p, q) \mapsto \operatorname{categoryChainComplex}(P_p)_q`. Taking degree $`q` chains is exact,
+  so its rows resolve the chains of $`M`; by the previous step its columns resolve the colimits of
+  the terms of $`P`. Comparing both augmentations of its total complex
+  ({name}`HomologicalComplex₂.quasiIso_totalAugmentation_of_quasiIso_rows`) gives
+  {forward}`CategoryTheory.ProjectiveResolution.categoryHomologyIso`,
+  $`H_n(C, M) \cong H_n(\operatorname{colim}(P))`, natural along chain maps of resolutions
+  ({forward}`CategoryTheory.ProjectiveResolution.categoryHomologyIso_hom_naturality`).
 
-The left derived functors of `colim` use projective resolutions in `C ⥤ A` and additivity of
-`colim`. When `A` has enough projectives, `CategoryTheory.functorCategoryHasProjectiveResolutions`
-provides these resolutions using `CategoryTheory.functorCategoryEnoughProjectives`.
+The left derived functors of {name (full := CategoryTheory.Limits.colim)}`colim` use projective
+resolutions in the functor category from $`C` to $`A` and additivity of
+{name (full := CategoryTheory.Limits.colim)}`colim`. When $`A` has enough projectives,
+{name}`CategoryTheory.functorCategoryHasProjectiveResolutions` provides these resolutions using
+{name}`CategoryTheory.functorCategoryEnoughProjectives`.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, p. 91.
-* P. Gabriel and M. Zisman, *Calculus of Fractions and Homotopy Theory* (1967), Appendix II, §3.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, p. 91.
+* P. Gabriel and M. Zisman, _Calculus of Fractions and Homotopy Theory_ (1967), Appendix II, §3.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38 (1994), Section 2.7, for the comparison of the two augmentations of a bicomplex.
 -/
 
@@ -95,8 +103,9 @@ section Preadditive
 
 variable [Preadditive A]
 
-/-- The augmentation `categoryChainComplex M ⟶ colimit M`, with `colimit M` placed in degree
-`0`. -/
+/-- The augmentation
+$`\operatorname{categoryChainComplex}(M) \longrightarrow \operatorname{colimit}(M)`, with
+{lean}`colimit M` placed in degree $`0`. -/
 def categoryChainComplexToSingle₀ (M : C ⥤ A) [HasColimit M] :
     categoryChainComplex M ⟶ (ChainComplex.single₀ A).obj (colimit M) :=
   (ChainComplex.toSingle₀Equiv _ _).symm ⟨categoryChainComplexε M, d_categoryChainComplexε M⟩
@@ -123,9 +132,9 @@ lemma categoryChainComplexToSingle₀_homologyMap_zero (M : C ⥤ A) [HasColimit
   rw [isoHomologyι_inv_hom_id_assoc, pOpcycles_singleObjOpcyclesSelfIso_inv]
   simp
 
-/-- **The category chain complex resolves the colimit exactly when higher homology vanishes.**
-The augmentation `categoryChainComplex M ⟶ colimit M` is a quasi-isomorphism if and only if
-`Hₙ₊₁(C, M) = 0` for every `n`. -/
+/-- *The category chain complex resolves the colimit exactly when higher homology vanishes.* The
+augmentation $`\operatorname{categoryChainComplex}(M) \longrightarrow \operatorname{colimit}(M)` is
+a quasi-isomorphism if and only if $`H_{n+1}(C, M) = 0` for every $`n`. -/
 theorem quasiIso_categoryChainComplexToSingle₀_iff (M : C ⥤ A) [HasColimit M] :
     QuasiIso (categoryChainComplexToSingle₀ M) ↔ ∀ n, IsZero (categoryHomology M (n + 1)) := by
   refine ⟨fun _ n ↦ ?_, fun h ↦ ⟨fun n ↦ ?_⟩⟩
@@ -150,7 +159,7 @@ section Projective
 
 variable [Preadditive A] [CategoryWithHomology A]
 
-/-- **Category homology vanishes in positive degrees on projective coefficients.** This holds
+/-- *Category homology vanishes in positive degrees on projective coefficients.* This holds
 in a preadditive category with homology and coproducts, without exactness of coproducts or enough
 projectives. -/
 theorem isZero_categoryHomology_succ_of_projective (Q : C ⥤ A) [Projective Q] (n : ℕ) :
@@ -183,23 +192,23 @@ section Comparison
 
 /-! ### The bicomplex of category chains of a projective resolution
 
-For a projective resolution `P` of `M`, the bicomplex
-`(p, q) ↦ (categoryChainComplex (P.complex.X p)).X q` has two augmentations. Its rows `q` resolve
-`(categoryChainComplex M).X q`, since taking degree `q` chains is an exact functor; its columns `p`
-resolve `colimit (P.complex.X p)`, since category homology vanishes in positive degrees on
-projective coefficients. So its total complex is quasi-isomorphic both to `categoryChainComplex M`
-and to `colim(P)`. -/
+For a projective resolution $`P` of $`M`, the bicomplex
+$`(p, q) \mapsto \operatorname{categoryChainComplex}(P_p)_q` has two augmentations. Its rows $`q`
+resolve $`\operatorname{categoryChainComplex}(M)_q`, since taking degree $`q` chains is an exact
+functor; its columns $`p` resolve $`\operatorname{colimit}(P_p)`, since category homology vanishes
+in positive degrees on projective coefficients. So its total complex is quasi-isomorphic both to
+$`\operatorname{categoryChainComplex}(M)` and to $`\operatorname{colim}(P)`. -/
 
 variable {M : C ⥤ A} (P : ProjectiveResolution M)
 
-/-- The first-quadrant bicomplex `(p, q) ↦ (categoryChainComplex (P.complex.X p)).X q`: the
-category chain complexes of the terms of the resolution `P`. -/
+/-- The first-quadrant bicomplex $`(p, q) \mapsto \operatorname{categoryChainComplex}(P_p)_q`: the
+category chain complexes of the terms of the resolution {lean}`P`. -/
 private abbrev resolutionBicomplex :
     HomologicalComplex₂ A (ComplexShape.down ℕ) (ComplexShape.down ℕ) :=
   ((categoryChainComplexFunctor C A).mapHomologicalComplex _).obj P.complex
 
-/-- The augmentation of the column `0` of `resolutionBicomplex P` to `categoryChainComplex M`
-induced by the augmentation of `P`. -/
+/-- The augmentation of the column $`0` of {lean}`resolutionBicomplex P` to
+{lean}`categoryChainComplex M` induced by the augmentation of {lean}`P`. -/
 private abbrev resolutionAugmentation :
     (resolutionBicomplex P).X 0 ⟶ categoryChainComplex M :=
   categoryChainComplexMap (P.π.f 0)
@@ -209,14 +218,15 @@ private lemma resolutionBicomplex_d_comp_resolutionAugmentation :
   rw [Functor.mapHomologicalComplex_obj_d, ← Functor.map_comp, P.complex_d_comp_π_f_zero,
     Functor.map_zero]
 
-/-- The augmentation `Tot(resolutionBicomplex P) ⟶ categoryChainComplex M`. -/
+/-- The augmentation from the total complex of {lean}`resolutionBicomplex P` to
+{lean}`categoryChainComplex M`. -/
 private abbrev totalAugmentation₁ :
     (resolutionBicomplex P).total (ComplexShape.down ℕ) ⟶ categoryChainComplex M :=
   (resolutionBicomplex P).totalAugmentation _
     (resolutionBicomplex_d_comp_resolutionAugmentation P)
 
-/-- A chain map `φ` of resolutions over `f` induces a map of bicomplexes compatible with the
-augmentations to the category chain complexes. -/
+/-- A chain map {lean}`φ` of resolutions over {lean}`f` induces a map of bicomplexes compatible with
+the augmentations to the category chain complexes. -/
 private lemma total_map_totalAugmentation₁ {P : ProjectiveResolution M} {N : C ⥤ A} {f : M ⟶ N}
     {Q : ProjectiveResolution N} (φ : P.complex ⟶ Q.complex)
     (comm : φ.f 0 ≫ Q.π.f 0 = P.π.f 0 ≫ f) :
@@ -227,8 +237,9 @@ private lemma total_map_totalAugmentation₁ {P : ProjectiveResolution M} {N : C
   congr 1
   simp [← Functor.map_comp, comm]
 
-/-- The rows of `resolutionBicomplex P` are the images of `P` under the exact functors
-`M ↦ (categoryChainComplex M).X q`, so they resolve the degree `q` chains of `M`. -/
+/-- The rows of {lean}`resolutionBicomplex P` are the images of {lean}`P` under the exact functors
+$`M \mapsto \operatorname{categoryChainComplex}(M)_q`, so they resolve the degree {lean}`q` chains
+of {lean}`M`. -/
 private lemma quasiIso_resolutionBicomplex_row [AB4OfSize.{max u v} A] (q : ℕ) :
     QuasiIso ((ChainComplex.toSingle₀Equiv
       (((HomologicalComplex.eval A _ q).mapHomologicalComplex _).obj (resolutionBicomplex P))
@@ -253,8 +264,9 @@ private instance [AB4OfSize.{max u v} A] : QuasiIso (totalAugmentation₁ P) :=
   HomologicalComplex₂.quasiIso_totalAugmentation_of_quasiIso_rows _ _ _
     (quasiIso_resolutionBicomplex_row P)
 
-/-- The augmentation of the column `0` of the flip of `resolutionBicomplex P`: in each degree `p`
-it is the augmentation `categoryChainComplexε (P.complex.X p)` to `colimit (P.complex.X p)`. -/
+/-- The augmentation of the column $`0` of the flip of {lean}`resolutionBicomplex P`: in each degree
+$`p` it is the augmentation $`\operatorname{categoryChainComplex}\varepsilon(P_p)` to
+$`\operatorname{colimit}(P_p)`. -/
 private def flipAugmentation :
     (resolutionBicomplex P).flip.X 0 ⟶ ((colim : (C ⥤ A) ⥤ A).mapHomologicalComplex _).obj
       P.complex where
@@ -268,14 +280,15 @@ private lemma flip_d_comp_flipAugmentation :
   ext p
   exact d_categoryChainComplexε (P.complex.X p)
 
-/-- The augmentation `Tot((resolutionBicomplex P).flip) ⟶ colim(P)`. -/
+/-- The augmentation from the total complex of {lean}`(resolutionBicomplex P).flip` to
+$`\operatorname{colim}(P)`. -/
 private abbrev totalAugmentation₂ :
     (resolutionBicomplex P).flip.total (ComplexShape.down ℕ) ⟶
       ((colim : (C ⥤ A) ⥤ A).mapHomologicalComplex _).obj P.complex :=
   (resolutionBicomplex P).flip.totalAugmentation _ (flip_d_comp_flipAugmentation P)
 
-/-- A chain map `φ` of resolutions induces a map of the flipped bicomplexes compatible with the
-augmentations to the colimits of the resolutions. -/
+/-- A chain map {lean}`φ` of resolutions induces a map of the flipped bicomplexes compatible with
+the augmentations to the colimits of the resolutions. -/
 private lemma total_map_totalAugmentation₂ {P : ProjectiveResolution M} {N : C ⥤ A}
     {Q : ProjectiveResolution N} (φ : P.complex ⟶ Q.complex) :
     HomologicalComplex₂.total.map ((HomologicalComplex₂.flipFunctor A _ _).map
@@ -311,8 +324,9 @@ variable [Abelian A] [AB4OfSize.{max u v} A]
 
 variable {M : C ⥤ A} (P : ProjectiveResolution M)
 
-/-- **Category homology is computed by the colimit of a projective resolution.** For a projective
-resolution `P` of `M : C ⥤ A`, `Hₙ(C, M)` is the `n`-th homology of the complex `colim(P)`. -/
+/-- *Category homology is computed by the colimit of a projective resolution.* For a projective
+resolution {lean}`P` of {lean}`M : C ⥤ A`, $`H_n(C, M)` is the {lean}`n`-th homology of the complex
+$`\operatorname{colim}(P)`. -/
 def categoryHomologyIso (n : ℕ) :
     categoryHomology M n ≅
       (((colim : (C ⥤ A) ⥤ A).mapHomologicalComplex _).obj P.complex).homology n :=
@@ -320,9 +334,9 @@ def categoryHomologyIso (n : ℕ) :
     homologyMapIso ((resolutionBicomplex P).totalFlipIso _).symm n ≪≫
       asIso (homologyMap (totalAugmentation₂ P) n)
 
-/-- `ProjectiveResolution.categoryHomologyIso` is natural: a chain map `φ` between projective
-resolutions over `f : M ⟶ N` makes the map `Hₙ(C, f)` correspond to the map induced by
-`colim(φ)`. -/
+/-- {name}`ProjectiveResolution.categoryHomologyIso` is natural: a chain map {lean}`φ` between
+projective resolutions over $`f : M \longrightarrow N` makes the map $`H_n(C, f)` correspond to the
+map induced by $`\operatorname{colim}(\varphi)`. -/
 @[reassoc]
 lemma categoryHomologyIso_hom_naturality {N : C ⥤ A} (f : M ⟶ N) (Q : ProjectiveResolution N)
     (φ : P.complex ⟶ Q.complex) (comm : φ.f 0 ≫ Q.π.f 0 = P.π.f 0 ≫ f) (n : ℕ) :
@@ -344,8 +358,8 @@ lemma categoryHomologyIso_hom_naturality {N : C ⥤ A} (f : M ⟶ N) (Q : Projec
     homologyMapIso_hom, assoc, IsIso.hom_inv_id_assoc, ← reassoc_of% h₁]
   rw [← homologyMap_comp_assoc, ← h₃, homologyMap_comp_assoc, ← h₂]
 
-/-- `Hₙ(C, M)` is isomorphic to the `n`-th left derived functor of `colim` at `M`, computed
-through the projective resolution `P`. -/
+/-- $`H_n(C, M)` is isomorphic to the {lean}`n`-th left derived functor of {name}`colim` at
+{lean}`M`, computed through the projective resolution {lean}`P`. -/
 def categoryHomologyIsoLeftDerivedObj [HasProjectiveResolutions (C ⥤ A)] (n : ℕ) :
     categoryHomology M n ≅ ((colim : (C ⥤ A) ⥤ A).leftDerived n).obj M :=
   P.categoryHomologyIso n ≪≫ (P.isoLeftDerivedObj colim n).symm
@@ -375,11 +389,12 @@ variable [Abelian A] [AB4OfSize.{max u v} A]
   [HasProjectiveResolutions (C ⥤ A)]
 
 variable (C A) in
-/-- **Category homology computes the left derived functors of the colimit.** If `A` is abelian
-with exact coproducts of size `max u v` and `C ⥤ A` admits projective resolutions, the homology
-`Hₙ(C, -)` of `C` with coefficients in functors `C ⥤ A` is naturally isomorphic to the `n`-th
-left derived functor `Lₙ colim` of `colim : (C ⥤ A) ⥤ A`. Its naturality is compatibility with
-every transformation of coefficients. -/
+/-- *Category homology computes the left derived functors of the colimit.* If {lean}`A` is abelian
+with exact coproducts of size $`\max(u, v)` and {lean}`C ⥤ A` admits projective resolutions, the
+homology $`H_n(C, -)` of {lean}`C` with coefficients in functors {lean}`C ⥤ A` is naturally
+isomorphic to the {lean}`n`-th left derived functor $`L_n \operatorname{colim}` of
+{name (full := CategoryTheory.Limits.colim)}`colim`, from functors $`C \to A` to $`A`. Its
+naturality is compatibility with every transformation of coefficients. -/
 def categoryHomologyNatIsoLeftDerivedColim (n : ℕ) :
     categoryHomologyFunctor C A n ≅ (colim : (C ⥤ A) ⥤ A).leftDerived n :=
   NatIso.ofComponents (fun M ↦ (projectiveResolution M).categoryHomologyIsoLeftDerivedObj n)

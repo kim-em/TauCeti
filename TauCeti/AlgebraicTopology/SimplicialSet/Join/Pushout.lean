@@ -7,34 +7,40 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
 public import TauCeti.AlgebraicTopology.SimplicialSet.Coslice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joins preserve pushouts, and slices turn pushouts of diagrams into pullbacks
 
-For a fixed simplicial set `Y`, the joins `Y ⋆ -` and `- ⋆ Y` preserve pushouts
-(`SSet.join.isPushout_map_id_left`, `SSet.join.isPushout_map_id_right`). Indeed, maps `Y ⋆ X ⟶ C`
-restricting to `p : Y ⟶ C` are the maps `X ⟶ C_{p/}` into the coslice
-(`SSet.coslice.homEquiv`). Two maps out of `Y ⋆ B` and `Y ⋆ D` which agree on `Y ⋆ A` have the same
-restriction `p` to `Y`, so they are maps from `B` and `D` into the one coslice `C_{p/}`, and these
-glue along a pushout of `B` and `D`. Dually, `- ⋆ Y` is handled through slices.
+For a fixed simplicial set $`Y`, the joins $`Y \star -` and $`- \star Y` preserve pushouts
+({forward}`SSet.join.isPushout_map_id_left`, {forward}`SSet.join.isPushout_map_id_right`). Indeed,
+maps $`Y \star X \longrightarrow C` restricting to $`p : Y \longrightarrow C` are the maps
+$`X \longrightarrow C_{p/}` into the coslice ({name}`SSet.coslice.homEquiv`). Two maps out of
+$`Y \star B` and $`Y \star D` which agree on $`Y \star A` have the same restriction $`p` to $`Y`, so
+they are maps from $`B` and $`D` into the one coslice $`C_{p/}`, and these glue along a pushout of
+$`B` and $`D`. Dually, $`- \star Y` is handled through slices.
 
 Consequently slices and coslices turn pushouts of diagrams into pullbacks
-(`SSet.slice.isPullback_map_of_isPushout`, `SSet.coslice.isPullback_map_of_isPushout`): if `K` is
-the pushout of `B` and `D` along `A`, then the slice over a diagram `p : K ⟶ C` is the fibre product
-of the slices over the restrictions of `p` to `B` and to `D`, over the slice over its restriction to
-`A`. In other words, a cone over `p` is a pair of cones over its restrictions to `B` and `D` which
-agree on `A`. Since the horn `Λ[2, 2]` is the pushout of two edges along their common target, the
-slice over a cospan `Λ[2, 2] ⟶ C` is the fibre product of the slices over its two edges, over the
-slice over the vertex `2` (`SSet.slice.isPullback_horn₂₂`); dually, the coslice under a span
-`Λ[2, 0] ⟶ C` is the fibre product of the coslices under its two edges
-(`SSet.coslice.isPullback_horn₂₀`). Pullback and pushout squares in a quasicategory are limit cones
-over cospans and colimit cocones under spans, so this reduces them to cones over edges and cocones
-under edges. The span `Λ[2, 0]` itself is the pushout of two copies of `Δ[0] ⋆ Δ[0] ≅ Δ[1]`
-along their cone point (`SSet.join.isPushout_horn₂₀`).
+({forward}`SSet.slice.isPullback_map_of_isPushout`,
+{forward}`SSet.coslice.isPullback_map_of_isPushout`): if $`K` is the pushout of $`B` and $`D` along
+$`A`, then the slice over a diagram $`p : K \longrightarrow C` is the fibre product of the slices
+over the restrictions of $`p` to $`B` and to $`D`, over the slice over its restriction to $`A`. In
+other words, a cone over $`p` is a pair of cones over its restrictions to $`B` and $`D` which agree
+on $`A`. Since the horn $`\Lambda[2, 2]` is the pushout of two edges along their common target, the
+slice over a cospan $`\Lambda[2, 2] \longrightarrow C` is the fibre product of the slices over its
+two edges, over the slice over the vertex $`2` ({forward}`SSet.slice.isPullback_horn₂₂`); dually,
+the coslice under a span $`\Lambda[2, 0] \longrightarrow C` is the fibre product of the coslices
+under its two edges ({forward}`SSet.coslice.isPullback_horn₂₀`). Pullback and pushout squares in a
+quasicategory are limit cones over cospans and colimit cocones under spans, so this reduces them to
+cones over edges and cocones under edges. The span $`\Lambda[2, 0]` itself is the pushout of two
+copies of $`\Delta[0] \star \Delta[0] \cong \Delta[1]` along their cone point
+({forward}`SSet.join.isPushout_horn₂₀`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.8 and §1.2.9.
+* J. Lurie, _Higher Topos Theory_, §1.2.8 and §1.2.9.
 -/
 
 public section
@@ -51,9 +57,9 @@ namespace join
 
 variable (Y : SSet.{u})
 
-/-- **The join `Y ⋆ -` preserves pushouts**: for a pushout square of simplicial sets with corners
-`A`, `B`, `D` and `K`, the square of joins `Y ⋆ A`, `Y ⋆ B`, `Y ⋆ D` and `Y ⋆ K` is a pushout
-square. -/
+/-- *The join $`Y \star -` preserves pushouts*: for a pushout square of simplicial sets with corners
+{lean}`A`, {lean}`B`, {lean}`D` and {lean}`K`, the square of joins $`Y \star A`, $`Y \star B`,
+$`Y \star D` and $`Y \star K` is a pushout square. -/
 lemma isPushout_map_id_left (sq : IsPushout t l r b) :
     IsPushout (map (𝟙 Y) t) (map (𝟙 Y) l) (map (𝟙 Y) r) (map (𝟙 Y) b) := by
   have hw : map (𝟙 Y) t ≫ map (𝟙 Y) r = map (𝟙 Y) l ≫ map (𝟙 Y) b := by
@@ -80,9 +86,9 @@ lemma isPushout_map_id_left (sq : IsPushout t l r b) :
       sq.hom_ext (coslice.hom_ext (by simp [F₁, hm₁])) (coslice.hom_ext (by simp [F₂, hm₂]))
     rw [← h, Equiv.apply_symm_apply]
 
-/-- **The join `- ⋆ Y` preserves pushouts**: for a pushout square of simplicial sets with corners
-`A`, `B`, `D` and `K`, the square of joins `A ⋆ Y`, `B ⋆ Y`, `D ⋆ Y` and `K ⋆ Y` is a pushout
-square. -/
+/-- *The join $`- \star Y` preserves pushouts*: for a pushout square of simplicial sets with corners
+{lean}`A`, {lean}`B`, {lean}`D` and {lean}`K`, the square of joins $`A \star Y`, $`B \star Y`,
+$`D \star Y` and $`K \star Y` is a pushout square. -/
 lemma isPushout_map_id_right (sq : IsPushout t l r b) :
     IsPushout (map t (𝟙 Y)) (map l (𝟙 Y)) (map r (𝟙 Y)) (map b (𝟙 Y)) := by
   have hw : map t (𝟙 Y) ≫ map r (𝟙 Y) = map l (𝟙 Y) ≫ map b (𝟙 Y) := by
@@ -108,8 +114,8 @@ lemma isPushout_map_id_right (sq : IsPushout t l r b) :
       sq.hom_ext (slice.hom_ext (by simp [F₁, hm₁])) (slice.hom_ext (by simp [F₂, hm₂]))
     rw [← h, Equiv.apply_symm_apply]
 
-/-- The span `Λ[2, 0]` is the pushout of two copies of `Δ[0] ⋆ Δ[0] ≅ Δ[1]` along their cone
-point. -/
+/-- The span $`\Lambda[2, 0]` is the pushout of two copies of
+$`\Delta[0] \star \Delta[0] \cong \Delta[1]` along their cone point. -/
 lemma isPushout_horn₂₀ :
     IsPushout (inl (Δ[0] : SSet.{u}) Δ[0]) (inl Δ[0] Δ[0])
       ((stdSimplexIso 0 0).hom ≫ horn₂₀.ι₀₁) ((stdSimplexIso 0 0).hom ≫ horn₂₀.ι₀₂) :=
@@ -121,9 +127,10 @@ end join
 
 namespace slice
 
-/-- **Slices turn pushouts of diagrams into pullbacks**: if `K` is the pushout of `B` and `D`
-along `A`, the slice over a diagram `p : K ⟶ C` is the fibre product of the slices over its
-restrictions to `B` and to `D`, over the slice over its restriction to `A`. -/
+/-- *Slices turn pushouts of diagrams into pullbacks*: if {lean}`K` is the pushout of {lean}`B` and
+{lean}`D` along {lean}`A`, the slice over a diagram $`p : K \longrightarrow C` is the fibre product
+of the slices over its restrictions to {lean}`B` and to {lean}`D`, over the slice over its
+restriction to {lean}`A`. -/
 lemma isPullback_map_of_isPushout (sq : IsPushout t l r b) {p : K ⟶ C} {pA : A ⟶ C}
     {pB : B ⟶ C} {pD : D ⟶ C} (hr : r ≫ p ≫ 𝟙 C = pB) (hb : b ≫ p ≫ 𝟙 C = pD)
     (ht : t ≫ pB ≫ 𝟙 C = pA) (hl : l ≫ pD ≫ 𝟙 C = pA) :
@@ -154,9 +161,9 @@ lemma isPullback_map_of_isPushout (sq : IsPushout t l r b) {p : K ⟶ C} {pA : A
   exact (join.isPushout_map_id_left s.pt sq).hom_ext (by simp [h₁]) (by simp [h₂])
 
 open MorphismProperty in
-/-- In a pushout square of indexing simplicial sets, if relative cone restriction along
-`i` is a trivial fibration for the induced diagram `r ≫ σ`, then relative cone restriction
-along the pushout map `s` is a trivial fibration for `σ`. -/
+/-- In a pushout square of indexing simplicial sets, if relative cone restriction along {lean}`i` is
+a trivial fibration for the induced diagram $`r \gg \sigma`, then relative cone restriction along
+the pushout map {lean}`s` is a trivial fibration for {lean}`σ`. -/
 theorem rlp_restrictionMap_of_isPushout {M L X S : SSet.{u}} {p : X ⟶ S} {σ : K ⟶ X}
     {i : M ⟶ L} {k : M ⟶ D} {r : L ⟶ K} {s : D ⟶ K} (sq : IsPushout i k r s)
     (hi : (monomorphisms SSet.{u}).rlp (restrictionMap i p (r ≫ σ))) :
@@ -177,9 +184,9 @@ theorem rlp_restrictionMap_of_isPushout {M L X S : SSet.{u}} {p : X ⟶ S} {σ :
   · rw [push.inl_desc_assoc, hd₃]
   · rw [push.inr_desc_assoc, hbc]
 
-/-- The slice over a cospan `p : Λ[2, 2] ⟶ C` is the fibre product of the slices over its edges
-from `0` and from `1` to `2`, over the slice over the vertex `2`. Thus a cone over `p` is a pair of
-cones over the two edges which agree on their common target. -/
+/-- The slice over a cospan $`p : \Lambda[2, 2] \longrightarrow C` is the fibre product of the
+slices over its edges from $`0` and from $`1` to $`2`, over the slice over the vertex $`2`. Thus a
+cone over {lean}`p` is a pair of cones over the two edges which agree on their common target. -/
 lemma isPullback_horn₂₂ (p : (Λ[2, 2] : SSet.{u}) ⟶ C) :
     IsPullback (map (p := p) (q := horn₂₂.ι₀₂ ≫ p) horn₂₂.ι₀₂ (𝟙 C) (by simp))
       (map (p := p) (q := horn₂₂.ι₁₂ ≫ p) horn₂₂.ι₁₂ (𝟙 C) (by simp))
@@ -192,9 +199,10 @@ end slice
 
 namespace coslice
 
-/-- **Coslices turn pushouts of diagrams into pullbacks**: if `K` is the pushout of `B` and `D`
-along `A`, the coslice under a diagram `p : K ⟶ C` is the fibre product of the coslices under its
-restrictions to `B` and to `D`, over the coslice under its restriction to `A`. -/
+/-- *Coslices turn pushouts of diagrams into pullbacks*: if {lean}`K` is the pushout of {lean}`B`
+and {lean}`D` along {lean}`A`, the coslice under a diagram $`p : K \longrightarrow C` is the fibre
+product of the coslices under its restrictions to {lean}`B` and to {lean}`D`, over the coslice under
+its restriction to {lean}`A`. -/
 lemma isPullback_map_of_isPushout (sq : IsPushout t l r b) {p : K ⟶ C} {pA : A ⟶ C}
     {pB : B ⟶ C} {pD : D ⟶ C} (hr : r ≫ p ≫ 𝟙 C = pB) (hb : b ≫ p ≫ 𝟙 C = pD)
     (ht : t ≫ pB ≫ 𝟙 C = pA) (hl : l ≫ pD ≫ 𝟙 C = pA) :
@@ -224,9 +232,10 @@ lemma isPullback_map_of_isPushout (sq : IsPushout t l r b) {p : K ⟶ C} {pA : A
   rw [Equiv.apply_symm_apply]
   exact (join.isPushout_map_id_right s.pt sq).hom_ext (by simp [h₁]) (by simp [h₂])
 
-/-- The coslice under a span `p : Λ[2, 0] ⟶ C` is the fibre product of the coslices under its
-edges from `0` to `1` and to `2`, over the coslice under the vertex `0`. Thus a cocone under `p` is
-a pair of cocones under the two edges which agree on their common source. -/
+/-- The coslice under a span $`p : \Lambda[2, 0] \longrightarrow C` is the fibre product of the
+coslices under its edges from $`0` to $`1` and to $`2`, over the coslice under the vertex $`0`. Thus
+a cocone under {lean}`p` is a pair of cocones under the two edges which agree on their common
+source. -/
 lemma isPullback_horn₂₀ (p : (Λ[2, 0] : SSet.{u}) ⟶ C) :
     IsPullback (map (p := p) (q := horn₂₀.ι₀₁ ≫ p) horn₂₀.ι₀₁ (𝟙 C) (by simp))
       (map (p := p) (q := horn₂₀.ι₀₂ ≫ p) horn₂₀.ι₀₂ (𝟙 C) (by simp))

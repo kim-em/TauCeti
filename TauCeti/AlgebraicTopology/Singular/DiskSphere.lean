@@ -10,45 +10,52 @@ public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
 public import TauCeti.Topology.Homotopy.Punctured.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative homology of a disk and its boundary
 
-The relative singular homology of the `n`-disk modulo its boundary is one copy of the coefficient
-object in degree `n` and vanishes in every other degree.
+The relative singular homology of the $`n`-disk modulo its boundary is one copy of the coefficient
+object in degree $`n` and vanishes in every other degree.
 
 The degree-zero relative homology of a positive-dimensional disk vanishes relative to its
 boundary, since the disk is path connected and its boundary is nonempty
-(`TopPair.isZero_singularHomology_zero`).  The lower bound is
-sharp: for `n = 0`, the disk is a point and its boundary is empty, so the degree-zero group is one
+({name}`TopPair.isZero_singularHomology_zero`).  The lower bound is
+sharp: for $`n = 0`, the disk is a point and its boundary is empty, so the degree-zero group is one
 copy of the coefficient object, identified by the augmentation.
 
 In positive degrees, the disk is contractible, so the reduced connecting morphism of the pair
-identifies `Hₖ₊₁(Dⁿ, Sⁿ⁻¹)` with the reduced homology `H~ₖ(Sⁿ⁻¹)` of the boundary sphere, which is
-computed in `TauCeti/AlgebraicTopology/Singular/Sphere.lean`.  The isomorphism
-`Hₙ(Dⁿ, Sⁿ⁻¹) ≅ R` in the top degree is this connecting morphism followed by the standard generator
-`TauCeti.reducedSingularHomologyTopCatSphereIso` of `H~ₙ₋₁(Sⁿ⁻¹)`, so the connecting morphism
-carries the generator of the pair to the standard generator of the sphere.
+identifies $`H_{k+1}(D^n, S^{n-1})` with the reduced homology $`\tilde{H}_k(S^{n-1})` of the
+boundary sphere, which is computed in {module}`TauCeti.AlgebraicTopology.Singular.Sphere`. The
+isomorphism $`H_n(D^n, S^{n-1}) \cong R` in the top degree is this connecting morphism followed by
+the standard generator {name}`TauCeti.reducedSingularHomologyTopCatSphereIso` of
+$`\tilde{H}_{n-1}(S^{n-1})`, so the connecting morphism carries the generator of the pair to the
+standard generator of the sphere.
 
 ## Main results
 
-* `TauCeti.isZero_singularHomology_diskBoundaryPair_zero`: `H₀(Dⁿ, Sⁿ⁻¹) = 0` for `n ≥ 1`.
-* `TauCeti.isZero_singularHomology_diskBoundaryPair_of_ne`: `Hₖ(Dⁿ, Sⁿ⁻¹) = 0` for `k ≠ n`.
-* `TauCeti.singularHomologyDiskBoundaryPairIso`: `Hₙ(Dⁿ, Sⁿ⁻¹) ≅ R`.
-* `TauCeti.singularHomologyCubeBoundaryPairIso` and
-  `TauCeti.isZero_singularHomology_cubeBoundaryPair_of_ne`: the same for the cube pair
-  `(Iⁿ, ∂Iⁿ)`, transported along `TauCeti.diskBoundaryPairIsoCube`.
-* `TauCeti.isIso_singularHomologyMap_diskBoundaryPairToComplDiskCenter`: the inclusion
-  `(Dⁿ, Sⁿ⁻¹) ⟶ (Dⁿ, Dⁿ ∖ {0})` induces isomorphisms on relative homology, since the boundary
-  sphere is a deformation retract of the punctured disk (`StarConvex.sphereHomotopyEquiv`).
-* `TauCeti.diskBoundaryPairSphereCone`: the cone over a self-map of `Sᵐ⁻¹`, as a self-map of the
-  pair `(Dᵐ, Sᵐ⁻¹)`.
-* `TauCeti.singularHomologyMap_diskBoundaryPairSphereCone`: the cone over a self-map of the sphere
-  of degree `a` acts on the top relative homology of the disk pair by `a`.
+* {forward}`TauCeti.isZero_singularHomology_diskBoundaryPair_zero`: $`H_0(D^n, S^{n-1}) = 0` for
+  $`n \ge 1`.
+* {forward}`TauCeti.isZero_singularHomology_diskBoundaryPair_of_ne`: $`H_k(D^n, S^{n-1}) = 0` for
+  $`k \ne n`.
+* {forward}`TauCeti.singularHomologyDiskBoundaryPairIso`: $`H_n(D^n, S^{n-1}) \cong R`.
+* {forward}`TauCeti.singularHomologyCubeBoundaryPairIso` and
+  {forward}`TauCeti.isZero_singularHomology_cubeBoundaryPair_of_ne`: the same for the cube pair
+  $`(I^n, \partial I^n)`, transported along {name}`TauCeti.diskBoundaryPairIsoCube`.
+* {forward}`TauCeti.isIso_singularHomologyMap_diskBoundaryPairToComplDiskCenter`: the inclusion
+  $`(D^n, S^{n-1}) \to (D^n, D^n \setminus \{0\})` induces isomorphisms on relative homology, since
+  the boundary sphere is a deformation retract of the punctured disk
+  ({name}`StarConvex.sphereHomotopyEquiv`).
+* {forward}`TauCeti.diskBoundaryPairSphereCone`: the cone over a self-map of $`S^{m-1}`, as a
+  self-map of the pair $`(D^m, S^{m-1})`.
+* {forward}`TauCeti.singularHomologyMap_diskBoundaryPairSphereCone`: the cone over a self-map of the
+  sphere of degree $`a` acts on the top relative homology of the disk pair by $`a`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Corollary 2.24 and Example 2.23.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Corollary 2.24 and Example 2.23.
 -/
 
 public section
@@ -94,15 +101,16 @@ lemma isZero_singularHomology_diskBoundaryPair_zero {n : ℕ} (hn : 1 ≤ n) :
 
 section HigherDegrees
 
-/-- The relative homology of the pair of the `0`-disk and its empty boundary is the ordinary
-homology of the point `D⁰`: the quotient map from ambient to relative singular homology is an
-isomorphism, and this is its inverse (`TauCeti.singularHomologyDiskBoundaryPairZeroIso_inv`). -/
+/-- The relative homology of the pair of the $`0`-disk and its empty boundary is the ordinary
+homology of the point $`D^0`: the quotient map from ambient to relative singular homology is an
+isomorphism, and this is its inverse
+({forward}`TauCeti.singularHomologyDiskBoundaryPairZeroIso_inv`). -/
 def singularHomologyDiskBoundaryPairZeroIso (k : ℕ) :
     (diskBoundaryPair.{w} 0).singularHomology R k ≅
       ((AlgebraicTopology.singularHomologyFunctor C k).obj R).obj (TopCat.disk.{w} 0) :=
   (asIso ((diskBoundaryPair.{w} 0).singularHomologyπ R k)).symm
 
-/-- The comparison from the relative homology of the `0`-disk pair to the ordinary homology of the
+/-- The comparison from the relative homology of the $`0`-disk pair to the ordinary homology of the
 point is the inverse of the quotient map. -/
 @[simp]
 lemma singularHomologyDiskBoundaryPairZeroIso_hom (k : ℕ) :
@@ -110,14 +118,14 @@ lemma singularHomologyDiskBoundaryPairZeroIso_hom (k : ℕ) :
       inv ((diskBoundaryPair.{w} 0).singularHomologyπ R k) := (rfl)
 
 /-- The comparison from the ordinary homology of the point to the relative homology of the
-`0`-disk pair is the quotient map from ambient to relative singular homology. -/
+$`0`-disk pair is the quotient map from ambient to relative singular homology. -/
 @[simp]
 lemma singularHomologyDiskBoundaryPairZeroIso_inv (k : ℕ) :
     (singularHomologyDiskBoundaryPairZeroIso R k).inv =
       (diskBoundaryPair.{w} 0).singularHomologyπ R k := (rfl)
 
-/-- **The relative homology of a disk modulo its boundary vanishes outside its dimension**:
-`Hₖ(Dⁿ, Sⁿ⁻¹) = 0` for `k ≠ n`. -/
+/-- *The relative homology of a disk modulo its boundary vanishes outside its dimension*:
+$`H_k(D^n, S^{n-1}) = 0` for $`k \ne n`. -/
 theorem isZero_singularHomology_diskBoundaryPair_of_ne {n k : ℕ} (hk : k ≠ n) :
     IsZero ((diskBoundaryPair.{w} n).singularHomology R k) := by
   cases n with
@@ -133,11 +141,12 @@ theorem isZero_singularHomology_diskBoundaryPair_of_ne {n k : ℕ} (hk : k ≠ n
         (@asIso _ _ _ _ ((diskBoundaryPair.{w} (m + 1)).reducedSingularHomologyδ R k)
           (TopPair.isIso_reducedSingularHomologyδ_of_contractibleSpace _ R k))
 
-/-- **The relative homology of a disk modulo its boundary in its dimension**: `Hₙ(Dⁿ, Sⁿ⁻¹) ≅ R`.
-For `n = m + 1` it is the reduced connecting isomorphism onto `H~ₘ(Sᵐ)` followed by the standard
-generator `TauCeti.reducedSingularHomologyTopCatSphereIso` of the sphere
-(`TauCeti.singularHomologyDiskBoundaryPairIso_succ_hom`); for `n = 0` the pair is a point modulo
-the empty set and the isomorphism is the augmentation. -/
+/-- *The relative homology of a disk modulo its boundary in its dimension*:
+$`H_n(D^n, S^{n-1}) \cong R`. For $`n = m + 1` it is the reduced connecting isomorphism onto
+$`\tilde{H}_m(S^m)` followed by the standard generator
+{name}`TauCeti.reducedSingularHomologyTopCatSphereIso` of the sphere
+({forward}`TauCeti.singularHomologyDiskBoundaryPairIso_succ_hom`); for $`n = 0` the pair is a point
+modulo the empty set and the isomorphism is the augmentation. -/
 def singularHomologyDiskBoundaryPairIso :
     (n : ℕ) → ((diskBoundaryPair.{w} n).singularHomology R n ≅ R)
   | 0 => singularHomologyDiskBoundaryPairZeroIso R 0 ≪≫
@@ -148,8 +157,8 @@ def singularHomologyDiskBoundaryPairIso :
     asIso ((diskBoundaryPair.{w} (m + 1)).reducedSingularHomologyδ R m) ≪≫
       reducedSingularHomologyTopCatSphereIso R m
 
-/-- In positive dimension, the identification `Hₘ₊₁(Dᵐ⁺¹, Sᵐ) ≅ R` is the reduced connecting
-morphism of the pair followed by the standard generator of `H~ₘ(Sᵐ)`. -/
+/-- In positive dimension, the identification $`H_{m+1}(D^{m+1}, S^m) \cong R` is the reduced
+connecting morphism of the pair followed by the standard generator of $`\tilde{H}_m(S^m)`. -/
 @[simp]
 lemma singularHomologyDiskBoundaryPairIso_succ_hom (m : ℕ) :
     (singularHomologyDiskBoundaryPairIso R (m + 1)).hom =
@@ -178,8 +187,8 @@ lemma singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyδ (m : ℕ) 
   erw [← TopPair.reducedSingularHomologyδ_comp_ι, ← Category.assoc, h]
   rfl
 
-/-- In dimension zero, the identification `H₀(D⁰, ∅) ≅ R` is the inverse of the quotient map from
-the ordinary homology of the point followed by the augmentation. -/
+/-- In dimension zero, the identification $`H_0(D^0, \emptyset) \cong R` is the inverse of the
+quotient map from the ordinary homology of the point followed by the augmentation. -/
 @[simp]
 lemma singularHomologyDiskBoundaryPairIso_zero_hom :
     (singularHomologyDiskBoundaryPairIso R 0).hom =
@@ -187,8 +196,8 @@ lemma singularHomologyDiskBoundaryPairIso_zero_hom :
         (TopCat.disk.{w} 0).singularHomology₀ε R := by
   rfl
 
-/-- In dimension zero, the inverse of the identification `H₀(D⁰, ∅) ≅ R` is the class of the point
-of `D⁰`. -/
+/-- In dimension zero, the inverse of the identification $`H_0(D^0, \emptyset) \cong R` is the class
+of the point of $`D^0`. -/
 lemma singularHomologyDiskBoundaryPairIso_zero_inv :
     (singularHomologyDiskBoundaryPairIso R 0).inv =
       singularHomology₀Section R (diskCenter.{w} 0) ≫
@@ -205,16 +214,18 @@ section CubePairHomology
 
 variable (n : ℕ)
 
-/-- **The relative homology of a cube modulo its boundary in its dimension**:
-`Hₙ(Iⁿ, ∂Iⁿ; R) ≅ R`, transported from `TauCeti.singularHomologyDiskBoundaryPairIso` along the
-isomorphism of pairs `TauCeti.diskBoundaryPairIsoCube`. -/
+/-- *The relative homology of a cube modulo its boundary in its dimension*:
+$`H_n(I^n, \partial I^n; R) \cong R`, transported from
+{name}`TauCeti.singularHomologyDiskBoundaryPairIso` along the isomorphism of pairs
+{name}`TauCeti.diskBoundaryPairIsoCube`. -/
 def singularHomologyCubeBoundaryPairIso : (cubeBoundaryPair.{w} n).singularHomology R n ≅ R :=
   (SSetPair.homologyFunctor R n).mapIso
       (TopPair.toSSetPair.mapIso (diskBoundaryPairIsoCube n)).symm ≪≫
     singularHomologyDiskBoundaryPairIso R n
 
-/-- `TauCeti.singularHomologyCubeBoundaryPairIso` is the map induced by the inverse of
-`TauCeti.diskBoundaryPairIsoCube`, followed by `TauCeti.singularHomologyDiskBoundaryPairIso`. -/
+/-- {name}`TauCeti.singularHomologyCubeBoundaryPairIso` is the map induced by the inverse of
+{name}`TauCeti.diskBoundaryPairIsoCube`, followed by
+{name}`TauCeti.singularHomologyDiskBoundaryPairIso`. -/
 lemma singularHomologyCubeBoundaryPairIso_hom :
     (singularHomologyCubeBoundaryPairIso R n).hom =
       TopPair.singularHomologyMap (diskBoundaryPairIsoCube.{w} n).inv R n ≫
@@ -222,8 +233,8 @@ lemma singularHomologyCubeBoundaryPairIso_hom :
   -- This is the composite defining `singularHomologyCubeBoundaryPairIso`.
   (rfl)
 
-/-- The generator of `Hₙ(Iⁿ, ∂Iⁿ; R)` is the image of the generator of `Hₙ(Dⁿ, Sⁿ⁻¹; R)` under
-`TauCeti.diskBoundaryPairToCube`. -/
+/-- The generator of $`H_n(I^n, \partial I^n; R)` is the image of the generator of
+$`H_n(D^n, S^{n-1}; R)` under {name}`TauCeti.diskBoundaryPairToCube`. -/
 lemma singularHomologyCubeBoundaryPairIso_inv :
     (singularHomologyCubeBoundaryPairIso R n).inv =
       (singularHomologyDiskBoundaryPairIso R n).inv ≫
@@ -233,7 +244,7 @@ lemma singularHomologyCubeBoundaryPairIso_inv :
   rfl
 
 /-- The relative homology of a cube modulo its boundary vanishes outside its dimension:
-`Hₖ(Iⁿ, ∂Iⁿ; R) = 0` for `k ≠ n`. -/
+$`H_k(I^n, \partial I^n; R) = 0` for $`k \ne n`. -/
 theorem isZero_singularHomology_cubeBoundaryPair_of_ne {k : ℕ} (hk : k ≠ n) :
     IsZero ((cubeBoundaryPair.{w} n).singularHomology R k) :=
   (isZero_singularHomology_diskBoundaryPair_of_ne R hk).of_iso
@@ -246,7 +257,7 @@ section PuncturedDisk
 
 variable (n : ℕ)
 
-/-- The inclusion of pairs `(Dⁿ, Sⁿ⁻¹) ⟶ (Dⁿ, Dⁿ ∖ {0})`. -/
+/-- The inclusion of pairs $`(D^n, S^{n-1}) \to (D^n, D^n \setminus \{0\})`. -/
 def diskBoundaryPairToComplDiskCenter :
     diskBoundaryPair.{w} n ⟶ TopPair.ofSubset ({diskCenter n}ᶜ : Set (TopCat.disk.{w} n)) :=
   TopPair.ofHom (𝟙 _) (TopCat.ofHom ⟨fun s ↦ ⟨TopCat.diskBoundaryInclusion n s,
@@ -258,7 +269,9 @@ lemma diskBoundaryPairToComplDiskCenter_fst :
     TopPair.Hom.fst (diskBoundaryPairToComplDiskCenter.{w} n) = 𝟙 _ :=
   (rfl)
 
-/-- The punctured closed ball of `EuclideanSpace ℝ (Fin n)` is the punctured disk `Dⁿ ∖ {0}`. -/
+/-- The punctured closed ball of {lean}`EuclideanSpace ℝ (Fin n)` is the punctured disk
+$`D^n \setminus \{0\}`.
+-/
 private def complDiskCenterHomeomorph :
     ↥(Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 \ {0}) ≃ₜ
       ↥({diskCenter n}ᶜ : Set (TopCat.disk.{w} n)) where
@@ -278,8 +291,9 @@ private def complDiskCenterHomeomorph :
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- **The punctured disk retracts onto its boundary**: the inclusion `(Dⁿ, Sⁿ⁻¹) ⟶ (Dⁿ, Dⁿ ∖ {0})`
-induces isomorphisms on relative singular homology. -/
+/-- *The punctured disk retracts onto its boundary*: the inclusion
+$`(D^n, S^{n-1}) \to (D^n, D^n \setminus \{0\})` induces isomorphisms on relative singular homology.
+-/
 theorem isIso_singularHomologyMap_diskBoundaryPairToComplDiskCenter (k : ℕ) :
     IsIso (TopPair.singularHomologyMap (diskBoundaryPairToComplDiskCenter.{w} n) R k) := by
   -- The subspace map is the inclusion of the boundary sphere into the punctured disk, a homotopy
@@ -307,8 +321,8 @@ variable {m : ℕ}
   (g : C(Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1,
     Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1))
 
-/-- The cone over a self-map `g` of the unit sphere `Sᵐ⁻¹`, as a self-map of the pair `(Dᵐ, Sᵐ⁻¹)`:
-it is `C g` on the disk and `g` on its boundary sphere. -/
+/-- The cone over a self-map {lean}`g` of the unit sphere $`S^{m-1}`, as a self-map of the pair
+$`(D^m, S^{m-1})`: it is $`C(g)` on the disk and {lean}`g` on its boundary sphere. -/
 def diskBoundaryPairSphereCone : diskBoundaryPair.{w} m ⟶ diskBoundaryPair.{w} m :=
   TopPair.ofHom
     (TopCat.ofHom ⟨fun x ↦ ULift.up ⟨g.sphereCone x.down, by
@@ -317,7 +331,7 @@ def diskBoundaryPairSphereCone : diskBoundaryPair.{w} m ⟶ diskBoundaryPair.{w}
     (TopCat.ext fun s ↦ ULift.ext (Subtype.ext
       (ContinuousMap.sphereCone_apply_coe g s.down).symm))
 
-/-- On the disk, `TauCeti.diskBoundaryPairSphereCone g` is the cone over `g`. -/
+/-- On the disk, {lean}`TauCeti.diskBoundaryPairSphereCone g` is the cone over {lean}`g`. -/
 @[simp]
 theorem coe_diskBoundaryPairSphereCone_fst_apply_down (x : TopCat.disk.{w} m) :
     ((ConcreteCategory.hom (X := TopCat.disk.{w} m) (Y := TopCat.disk.{w} m)
@@ -325,7 +339,7 @@ theorem coe_diskBoundaryPairSphereCone_fst_apply_down (x : TopCat.disk.{w} m) :
       g.sphereCone x.down :=
   (rfl)
 
-/-- On the boundary sphere, `TauCeti.diskBoundaryPairSphereCone g` is `g`. -/
+/-- On the boundary sphere, {lean}`TauCeti.diskBoundaryPairSphereCone g` is {lean}`g`. -/
 @[simp]
 theorem diskBoundaryPairSphereCone_snd_apply_down (s : TopCat.diskBoundary.{w} m) :
     (ConcreteCategory.hom (X := TopCat.diskBoundary.{w} m) (Y := TopCat.diskBoundary.{w} m)
@@ -343,8 +357,8 @@ variable {A : Type*} [Category A] [HasCoproducts.{0} A] [Abelian A] (R : A) {m :
     (TopCat.ofHom g) = a • 𝟙 _)
 
 include hg in
-/-- On the boundary sphere, the cone over a self-map `g` of `Sᵐ⁺¹` of degree `a` acts on reduced
-homology by `a`. -/
+/-- On the boundary sphere, the cone over a self-map {lean}`g` of $`S^{m+1}` of degree {lean}`a`
+acts on reduced homology by {lean}`a`. -/
 private theorem reducedSingularHomologyFunctor_map_diskBoundaryPairSphereCone_snd :
     (reducedSingularHomologyFunctor R (m + 1)).map
         (TopPair.Hom.snd (diskBoundaryPairSphereCone.{0} g)) = a • 𝟙 _ := by
@@ -364,8 +378,9 @@ private theorem reducedSingularHomologyFunctor_map_diskBoundaryPairSphereCone_sn
     Preadditive.zsmul_comp, Category.comp_id, Category.id_comp]
 
 include hg in
-/-- **The cone over a map of degree `a` has degree `a` on the disk pair.** If `g : Sᵐ⁺¹ → Sᵐ⁺¹`
-acts on `Hₘ₊₁(Sᵐ⁺¹; R)` by `a`, then the cone over `g` acts on `Hₘ₊₂(Dᵐ⁺², Sᵐ⁺¹; R)` by `a`. -/
+/-- *The cone over a map of degree {lean}`a` has degree {lean}`a` on the disk pair.* If
+$`g : S^{m+1} \to S^{m+1}` acts on $`H_{m+1}(S^{m+1}; R)` by {lean}`a`, then the cone over {lean}`g`
+acts on $`H_{m+2}(D^{m+2}, S^{m+1}; R)` by {lean}`a`. -/
 theorem singularHomologyMap_diskBoundaryPairSphereCone :
     TopPair.singularHomologyMap (diskBoundaryPairSphereCone.{0} g) R (m + 1 + 1) = a • 𝟙 _ :=
   (TopPair.singularHomologyMap_succ_eq_smul_iff R _ a (m + 1)).2

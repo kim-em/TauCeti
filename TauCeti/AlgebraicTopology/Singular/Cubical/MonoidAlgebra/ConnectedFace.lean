@@ -7,66 +7,71 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FaceGluing
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The face condition on connected components of the faces
 
-Representing chain systems of classes `μ x y ∈ H(M x y, A x y; k)` exist as soon as, at each point
-`a` of the interior `U x z y` of each face of each boundary `A x y`, the cross product of `μ x z`
-and `μ z y`, pushed forward to the local homology `H(A x y, A x y ∖ {a}; k)`, is
-`(-1) ^ (ind x - ind z)` times the image of the boundary `∂ μ x y`
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces`). For the fundamental classes of
+Representing chain systems of classes $`\mu x y \in H(M x y, A x y; k)` exist as soon as, at each
+point $`a` of the interior $`U x z y` of each face of each boundary $`A x y`, the cross product of
+$`\mu x z` and $`\mu z y`, pushed forward to the local homology
+$`H(A x y, A x y \setminus \{a\}; k)`, is $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}`
+times the image of the boundary $`\partial \mu x y`
+({name}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces`). For the fundamental classes of
 compactified trajectory spaces this compares, at each point of each face, the boundary orientation
-of the face with its product orientation. When `1` is the only unit of the coefficients, both sides
+of the face with its product orientation. When $`1` is the only unit of the coefficients, both sides
 are the unique generator of the local homology and the comparison is automatic
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`); over `ℤ` it is not.
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`);
+over $`\mathbb{Z}` it is not.
 
 This file shows that the comparison need only be made at one point of each connected component of
 each face interior, for coefficients in any commutative ring
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`). When the
-face interiors are open in the boundary, both sides of the condition at `a` are the images in the
-local homology at `a` of two classes of `H(A x y, A x y ∖ U x z y; k)`: the cross product pushed
-forward along the composition map, which carries the boundary of the product off `U x z y`, and
-the image of `± ∂ μ x y`. The condition at `a` says that the local class of their difference
-vanishes at `a`, and the local classes of a class along an open set vanish on whole preconnected
-subsets as soon as they vanish at one of their points. So the condition holds on a whole
-connected component of the face interior once it holds at one of its points
-(`TauCeti.homologyMap_cubicalChainComplexMap_ofSubsetMap_eq_of_isPreconnected`).
+({forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`).
+When the face interiors are open in the boundary, both sides of the condition at $`a` are the images
+in the local homology at $`a` of two classes of $`H(A x y, A x y \setminus U x z y; k)`: the cross
+product pushed forward along the composition map, which carries the boundary of the product off
+$`U x z y`, and the image of $`\pm \partial \mu x y`. The condition at $`a` says that the local
+class of their difference vanishes at $`a`, and the local classes of a class along an open set
+vanish on whole preconnected subsets as soon as they vanish at one of their points. So the condition
+holds on a whole connected component of the face interior once it holds at one of its points
+({name}`TauCeti.homologyMap_cubicalChainComplexMap_ofSubsetMap_eq_of_isPreconnected`).
 
 The same reduction applies to the face conditions of continuation chain systems
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`), on the
-left faces `M x z × N z y` and the right faces `N x w × M' w y` of the spaces of continuation
-trajectories, and of parametrized chain systems
-(`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`), on
-these two kinds of faces and on the two ends `N₀ x y` and `N₁ x y` of the spaces of trajectories of
-a one-parameter family of homotopies, and to the faces `M x y × U y` of cells over a representing
-twisting chain system
-(`TauCeti.CellChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`). With integral
-coefficients and oriented interiors, a sign
-convention on the orientations of the compactified trajectory spaces, such as that of Barraud,
-Damian, Humilière and Oancea, therefore needs to be checked at one point of each component of each
-face, for the trajectory spaces of a function, of a homotopy between two functions and of a
-family of such homotopies, and for the compactified unstable manifolds, alike.
+({forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`),
+on the left faces $`M x z \times N z y` and the right faces $`N x w \times M' w y` of the spaces of
+continuation trajectories, and of parametrized chain systems
+({forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`),
+on these two kinds of faces and on the two ends $`N_0 x y` and $`N_1 x y` of the spaces of
+trajectories of a one-parameter family of homotopies, and to the faces $`M x y \times U y` of cells
+over a representing twisting chain system
+({forward}`TauCeti.CellChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`). With
+integral coefficients and oriented interiors, a sign convention on the orientations of the
+compactified trajectory spaces, such as that of Barraud, Damian, Humilière and Oancea, therefore
+needs to be checked at one point of each component of each face, for the trajectory spaces of a
+function, of a homotopy between two functions and of a family of such homotopies, and for the
+compactified unstable manifolds, alike.
 
 ## Main results
 
-* `TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`: a
-  twisting chain system representing classes `μ` of spaces whose boundaries are compact manifolds
+* {forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`: a
+  twisting chain system representing classes $`\mu` of spaces whose boundaries are compact manifolds
   glued from faces with open interiors exists when the face condition holds at one point of each
   connected component of each face interior.
-* `TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`: the
-  same for continuation chain systems between two representing twisting chain systems.
-* `TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`: the
-  same for parametrized chain systems between two representing continuation chain systems.
-* `TauCeti.CellChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`: the same for
-  cell chain systems over a representing twisting chain system.
+* {forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`:
+  the same for continuation chain systems between two representing twisting chain systems.
+* {forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`:
+  the same for parametrized chain systems between two representing continuation chain systems.
+* {forward}`TauCeti.CellChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn`: the
+  same for cell chain systems over a representing twisting chain system.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6 and the
   orientation relation (5.11), and Chapter 6, the continuation morphisms and their homotopies.
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
   Mathematics 166 (2007), Lemma 2.2 and Appendix A.
 -/
 
@@ -85,23 +90,26 @@ variable {k : Type u} [CommRing k] {P : Type*} [Fintype P] {ind : P → ℤ} {M 
   {ι : ∀ x y z, C(M x y × M y z, M x z)} {A : ∀ x y, Set (M x y)}
   {μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homology (ind x - ind y - 1).toNat}
 
-/-- **Representing chain systems from the face condition on one point of each component.** Let
-`μ x y` be classes of the relative homology `H_{ind x - ind y - 1}(M x y, A x y)`. Suppose that:
+/-- *Representing chain systems from the face condition on one point of each component.* Let
+$`\mu x y` be classes of the relative homology
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M x y, A x y)`. Suppose that:
 
-* each boundary `A x y` is a compact Hausdorff space charted on a finite-dimensional real normed
-  space `E x y`, of dimension `ind x - ind y - 2` whenever `ind x - ind y ≥ 2`;
-* the composition maps `ι x z y : M x z × M z y → M x y` are associative and, for `z` strictly
-  between `y` and `x` in index, land in `A x y`;
-* the sets `U x z y`, the interiors of the faces, are open in `A x y` and together dense in it, the
-  face of every other `z'` strictly between `y` and `x` misses `U x z y`, and `ι x z y` carries
-  `A x z × M z y ∪ M x z × A z y` off `U x z y`;
-* every connected component of the interior `U x z y` of each face contains a point `b` at which
-  the cross product of `μ x z` and `μ z y`, pushed forward along `ι x z y` to the local homology
-  `H(A x y, A x y ∖ {b})`, is `(-1) ^ (ind x - ind z)` times the image of the boundary
-  `∂ μ x y ∈ H(A x y)`.
+* each boundary $`A x y` is a compact Hausdorff space charted on a finite-dimensional real normed
+  space $`E x y`, of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2` whenever
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) \ge 2`;
+* the composition maps $`\iota x z y : M x z \times M z y \to M x y` are associative and, for $`z`
+  strictly between $`y` and $`x` in index, land in $`A x y`;
+* the sets $`U x z y`, the interiors of the faces, are open in $`A x y` and together dense in it,
+  the face of every other $`z'` strictly between $`y` and $`x` misses $`U x z y`, and $`\iota x z y`
+  carries $`A x z \times M z y \cup M x z \times A z y` off $`U x z y`;
+* every connected component of the interior $`U x z y` of each face contains a point $`b` at which
+  the cross product of $`\mu x z` and $`\mu z y`, pushed forward along $`\iota x z y` to the local
+  homology $`H(A x y, A x y \setminus \{b\})`, is
+  $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times the image of the boundary
+  $`\partial \mu x y \in H(A x y)`.
 
-Then some twisting chain system represents the classes `μ`. The coefficients are any commutative
-ring. -/
+Then some twisting chain system represents the classes {lean}`μ`. The coefficients are any
+commutative ring. -/
 theorem TwistingChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn
     {E : P → P → Type u} [∀ x y, NormedAddCommGroup (E x y)] [∀ x y, NormedSpace ℝ (E x y)]
     [∀ x y, FiniteDimensional ℝ (E x y)] [∀ x y, T2Space (A x y)] [∀ x y, CompactSpace (A x y)]
@@ -159,18 +167,21 @@ variable {Q : Type*} [Fintype Q] {indQ : Q → ℤ} {M' : Q → Q → TopCat.{u}
     (indQ x - indQ y - 1).toNat}
   {ν : ∀ x y, ((TopPair.ofSubset (B x y)).cubicalChainComplex k).homology (ind x - indQ y).toNat}
 
-/-- **Representing continuation chain systems from the face condition on one point of each
-component.** Let `S` and `S'` be twisting chain systems representing classes `μ` and `μ'`, and let
-`ν x y` be classes of `H_{ind x - indQ y}(N x y, B x y)`. Suppose that the boundaries `B x y`, the
-composition maps `κ` and `κ'` and the interiors `U x z y` and `U' x w y` of the left and right
-faces satisfy the hypotheses of `TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces`,
-that the face interiors are open in `B x y`, and that every connected component of each face
-interior contains a point `b` at which the face condition holds: on a left face the cross product
-of `μ x z` and `ν z y`, pushed forward along `κ x z y` to the local homology
-`H(B x y, B x y ∖ {b})`, is the image of the boundary `∂ ν x y`, and on a right face the cross
-product of `ν x w` and `μ' w y`, pushed forward along `κ' x w y`, is `(-1) ^ (ind x - indQ w - 1)`
-times that image. Then some continuation chain system from `S` to `S'` represents the classes `ν`.
-The coefficients are any commutative ring. -/
+/-- *Representing continuation chain systems from the face condition on one point of each
+component.* Let {lean}`S` and {lean}`S'` be twisting chain systems representing classes {lean}`μ`
+and {lean}`μ'`, and let $`\nu x y` be classes of
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N x y, B x y)`. Suppose that the boundaries
+$`B x y`, the composition maps {lean}`κ` and {lean}`κ'` and the interiors $`U x z y` and $`U' x w y`
+of the left and right faces satisfy the hypotheses of
+{name}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_faces`, that the face interiors are
+open in $`B x y`, and that every connected component of each face interior contains a point $`b` at
+which the face condition holds: on a left face the cross product of $`\mu x z` and $`\nu z y`,
+pushed forward along $`\kappa x z y` to the local homology $`H(B x y, B x y \setminus \{b\})`, is
+the image of the boundary $`\partial \nu x y`, and on a right face the cross product of $`\nu x w`
+and $`\mu' w y`, pushed forward along $`\kappa' x w y`, is
+$`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w) - 1}` times that image. Then some
+continuation chain system from {lean}`S` to {lean}`S'` represents the classes {lean}`ν`. The
+coefficients are any commutative ring. -/
 theorem ContinuationChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn
     (hS : S.IsRepresenting A μ)
     (hS' : S'.IsRepresenting A' μ')
@@ -267,16 +278,16 @@ variable {U : P → TopCat.{u}} {κ : ∀ x y, C(M x y × U y, U x)} {S : Twisti
   {B : ∀ x, Set (U x)}
   {ν : ∀ x, ((TopPair.ofSubset (B x)).cubicalChainComplex k).homology (ind x).toNat}
 
-/-- **Representing cell chain systems from the face condition on one point of each component.**
-Let `S` be a twisting chain system representing classes `μ`, and let `ν x` be classes of
-`H_{ind x}(U x, B x)`. Suppose that the boundaries `B x`, the composition maps `κ` and the
-interiors `V x y` of the faces satisfy the hypotheses of
-`TauCeti.CellChainSystem.exists_isRepresenting_of_faces`, that the face interiors are open in
-`B x`, and that every connected component of each face
-interior contains a point `b` at which the cross product of `μ x y` and `ν y`, pushed forward along
-`κ x y` to the local homology `H(B x, B x ∖ {b})`, is the image of the boundary `∂ ν x`. Then some
-cell chain system over `S` represents the classes `ν`. The coefficients are any commutative
-ring. -/
+/-- *Representing cell chain systems from the face condition on one point of each component.* Let
+{lean}`S` be a twisting chain system representing classes {lean}`μ`, and let $`\nu x` be classes of
+$`H_{\operatorname{ind}(x)}(U x, B x)`. Suppose that the boundaries $`B x`, the composition maps
+{lean}`κ` and the interiors $`V x y` of the faces satisfy the hypotheses of
+{name}`TauCeti.CellChainSystem.exists_isRepresenting_of_faces`, that the face interiors are open in
+$`B x`, and that every connected component of each face interior contains a point $`b` at which the
+cross product of $`\mu x y` and $`\nu y`, pushed forward along $`\kappa x y` to the local homology
+$`H(B x, B x \setminus \{b\})`, is the image of the boundary $`\partial \nu x`. Then some cell chain
+system over {lean}`S` represents the classes {lean}`ν`. The coefficients are any commutative ring.
+-/
 theorem CellChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn
     (hS : S.IsRepresenting A μ)
     {E : P → Type u} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℝ (E x)]
@@ -341,20 +352,24 @@ variable {Q : Type*} [Fintype Q] {indQ : Q → ℤ} {M' : Q → Q → TopCat.{u}
   {θ : ∀ x y, ((TopPair.ofSubset (C x y)).cubicalChainComplex k).homology
     (ind x - indQ y + 1).toNat}
 
-/-- **Representing parametrized chain systems from the face condition on one point of each
-component.** Let `S` and `S'` be twisting chain systems representing classes `μ` and `μ'`, let
-`T₀` and `T₁` be continuation chain systems from `S` to `S'` representing classes `ν₀` and `ν₁`,
-and let `θ x y` be classes of `H_{ind x - indQ y + 1}(H x y, C x y)`. Suppose that the boundaries
-`C x y`, the composition maps `κH` and `κH'`, the inclusions `j₀` and `j₁` of the two ends, and the
-interiors `V₀ x y`, `V₁ x y`, `U x z y` and `U' x w y` of the two ends and of the left and right
-faces satisfy the hypotheses of `TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces`,
-that these interiors are open in `C x y`, and that every connected component of each of them
-contains a point `b` at which the face condition holds: the image of the class of the face in the
-local homology `H(C x y, C x y ∖ {b})` is the image of the boundary `∂ θ x y` with the sign `-1`
-for `ν₀ x y` on the end `j₀`, `+1` for `ν₁ x y` on the end `j₁`, `(-1) ^ (ind x - ind z)` for the
-cross product of `μ x z` and `θ z y` on a left face, and `(-1) ^ (ind x - indQ w)` for the cross
-product of `θ x w` and `μ' w y` on a right face. Then some parametrized chain system between `T₀`
-and `T₁` represents the classes `θ`. The coefficients are any commutative ring. -/
+/-- *Representing parametrized chain systems from the face condition on one point of each
+component.* Let {lean}`S` and {lean}`S'` be twisting chain systems representing classes {lean}`μ`
+and {lean}`μ'`, let {lean}`T₀` and {lean}`T₁` be continuation chain systems from {lean}`S` to
+{lean}`S'` representing classes {lean}`ν₀` and {lean}`ν₁`, and let $`\theta x y` be classes of
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y) + 1}(H x y, C x y)`. Suppose that the boundaries
+$`C x y`, the composition maps {lean}`κH` and {lean}`κH'`, the inclusions {lean}`j₀` and {lean}`j₁`
+of the two ends, and the interiors $`V_0 x y`, $`V_1 x y`, $`U x z y` and $`U' x w y` of the two
+ends and of the left and right faces satisfy the hypotheses of
+{name}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_faces`, that these interiors are
+open in $`C x y`, and that every connected component of each of them contains a point $`b` at which
+the face condition holds: the image of the class of the face in the local homology
+$`H(C x y, C x y \setminus \{b\})` is the image of the boundary $`\partial \theta x y` with the sign
+$`-1` for $`\nu_0 x y` on the end {lean}`j₀`, $`+1` for $`\nu_1 x y` on the end {lean}`j₁`,
+$`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` for the cross product of $`\mu x z` and
+$`\theta z y` on a left face, and $`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w)}` for the
+cross product of $`\theta x w` and $`\mu' w y` on a right face. Then some parametrized chain system
+between {lean}`T₀` and {lean}`T₁` represents the classes {lean}`θ`. The coefficients are any
+commutative ring. -/
 theorem ParametrizedChainSystem.exists_isRepresenting_of_faces_of_connectedComponentIn
     (hS : S.IsRepresenting A μ)
     (hS' : S'.IsRepresenting A' μ') (hT₀ : T₀.IsRepresenting B₀ ν₀)

@@ -9,17 +9,22 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.Finsupp.Supported
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Chains
 import Mathlib.Topology.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized cubical chains
 
-The **degenerate chains** `D_n(X; R)` are the span of the degenerate singular `n`-cubes inside the
-unnormalized cubical chains.  They form a subcomplex: on a cube `c` degenerate at the coordinate
-`i`, the two `i`-terms of `∂ c` cancel, because the two `i`-faces of `c` coincide
-(`face_eq_of_isDegenerateAt`), and every other term is a degenerate cube
-(`isDegenerate_face_of_ne`).  The **normalized cubical chains** `C^□_n(X; R)` are the quotient
-`CubicalChain X R n ⧸ D_n`, with the induced boundary, and they are the cubical singular chains of
-Massey, *Singular Homology Theory*, Chapter II.
+The *degenerate chains* $`D_n(X; R)` are the span of the degenerate singular $`n`-cubes inside the
+unnormalized cubical chains. They form a subcomplex: on a cube $`c` degenerate at the coordinate
+$`i`, the two $`i`-terms of $`\partial c` cancel, because the two $`i`-faces of $`c` coincide
+({name (full := TauCeti.SingularCube.face_eq_of_isDegenerateAt)}`face_eq_of_isDegenerateAt`), and
+every other term is a degenerate cube
+({name (full := TauCeti.SingularCube.isDegenerate_face_of_ne)}`isDegenerate_face_of_ne`). The
+*normalized cubical chains* $`C^{\square}_n(X; R)` are the quotient
+$`\operatorname{CubicalChain}(X, R, n) / D_n`, with the induced boundary, and they are the cubical
+singular chains of Massey, _Singular Homology Theory_, Chapter II.
 
 Degenerate cubes are preserved by composition with a continuous map, so the push-forward descends
 to the quotient and the normalized chains are functorial. An injective continuous map also
@@ -28,35 +33,43 @@ inverse.
 
 ## Main definitions
 
-* `TauCeti.CubicalChain.degenerate X R n`: the submodule spanned by the degenerate `n`-cubes.
-* `TauCeti.NormalizedCubicalChain X R n`: the normalized cubical `n`-chains.
-* `TauCeti.NormalizedCubicalChain.boundary X R n`: the induced boundary.
-* `TauCeti.NormalizedCubicalChain.map R f n`: the push-forward along a continuous map.
-* `TauCeti.NormalizedCubicalChain.cast R h`: reindexing along an equality of dimensions.
-* `TauCeti.NormalizedCubicalChain.desc g hg`: the linear map determined by its values on cubes,
-  vanishing on the degenerate ones.
-* `TauCeti.NormalizedCubicalChain.zeroEquiv X R`: the normalized `0`-chains are the formal
-  combinations of points.
+* {forward}`TauCeti.CubicalChain.degenerate` applied to $`X`, $`R`, $`n`: the submodule spanned by
+  the degenerate $`n`-cubes.
+* {forward}`TauCeti.NormalizedCubicalChain` applied to $`X`, $`R`, $`n`: the normalized cubical
+  $`n`-chains.
+* {forward}`TauCeti.NormalizedCubicalChain.boundary` applied to $`X`, $`R`, $`n`: the induced
+  boundary.
+* {forward}`TauCeti.NormalizedCubicalChain.map` applied to $`R`, $`f`, $`n`: the push-forward along
+  a continuous map.
+* {forward}`TauCeti.NormalizedCubicalChain.cast` applied to $`R`, $`h`: reindexing along an equality
+  of dimensions.
+* {forward}`TauCeti.NormalizedCubicalChain.desc` applied to $`g` and $`hg`: the linear map
+  determined by its values on cubes, vanishing on the degenerate ones.
+* {forward}`TauCeti.NormalizedCubicalChain.zeroEquiv` applied to $`X`, $`R`: the normalized
+  $`0`-chains are the formal combinations of points.
 
 ## Main results
 
-* `TauCeti.CubicalChain.degenerate_def`, `TauCeti.CubicalChain.degenerate_induction`: the
-  degenerate chains as a span, and induction on them.
-* `TauCeti.CubicalChain.boundary_mem_degenerate`: the boundary of a degenerate chain is degenerate.
-* `TauCeti.CubicalChain.degenerate_zero`: there are no degenerate `0`-chains.
-* `TauCeti.NormalizedCubicalChain.boundary_boundary`: `∂ ∘ ∂ = 0` on normalized chains.
-* `TauCeti.NormalizedCubicalChain.boundary_ofCube_comp_squareSwap`: transposing a square negates
-  its boundary.
-* `TauCeti.NormalizedCubicalChain.map_boundary` and
-  `TauCeti.NormalizedCubicalChain.map_boundary_apply`: the boundary is natural.
-* `TauCeti.NormalizedCubicalChain.map_injective`: injective continuous maps induce injective
-  push-forwards, including all subspace inclusions.
-* `TauCeti.NormalizedCubicalChain.exists_comp_map_eq_id`: the push-forward along an injective
-  continuous map has a left inverse.
+* {forward}`TauCeti.CubicalChain.degenerate_def`,
+  {forward}`TauCeti.CubicalChain.degenerate_induction`: the degenerate chains as a span, and
+  induction on them.
+* {forward}`TauCeti.CubicalChain.boundary_mem_degenerate`: the boundary of a degenerate chain is
+  degenerate.
+* {forward}`TauCeti.CubicalChain.degenerate_zero`: there are no degenerate $`0`-chains.
+* {forward}`TauCeti.NormalizedCubicalChain.boundary_boundary`: $`\partial \circ \partial = 0` on
+  normalized chains.
+* {forward}`TauCeti.NormalizedCubicalChain.boundary_ofCube_comp_squareSwap`: transposing a square
+  negates its boundary.
+* {forward}`TauCeti.NormalizedCubicalChain.map_boundary` and
+  {forward}`TauCeti.NormalizedCubicalChain.map_boundary_apply`: the boundary is natural.
+* {forward}`TauCeti.NormalizedCubicalChain.map_injective`: injective continuous maps induce
+  injective push-forwards, including all subspace inclusions.
+* {forward}`TauCeti.NormalizedCubicalChain.exists_comp_map_eq_id`: the push-forward along an
+  injective continuous map has a left inverse.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -78,12 +91,12 @@ section Semiring
 variable (R : Type*) [Semiring R]
 
 variable (X) in
-/-- The **degenerate `n`-chains**: the span of the degenerate singular `n`-cubes. -/
+/-- The *degenerate {lean}`n`-chains*: the span of the degenerate singular {lean}`n`-cubes. -/
 def degenerate (n : ℕ) : Submodule R (CubicalChain X R n) :=
   Submodule.span R {f | ∃ c : SingularCube X n, IsDegenerate c ∧ f = single c 1}
 
 variable (X) in
-/-- The degenerate `n`-chains are the span of the chains of the degenerate `n`-cubes. -/
+/-- The degenerate {lean}`n`-chains are the span of the chains of the degenerate {lean}`n`-cubes. -/
 theorem degenerate_def (n : ℕ) : degenerate X R n =
     Submodule.span R {f | ∃ c : SingularCube X n, IsDegenerate c ∧ f = single c 1} :=
   (rfl)
@@ -103,7 +116,7 @@ theorem mem_degenerate_iff {n : ℕ} (g : CubicalChain X R n) :
   rw [degenerate_eq_supported, Finsupp.mem_supported']
   rfl
 
-/-- **Induction on degenerate chains**: a property of chains which holds for `0` and for the chain
+/-- *Induction on degenerate chains*: a property of chains which holds for $`0` and for the chain
 of each degenerate cube, and is stable under sums and scalar multiples, holds for every degenerate
 chain. -/
 theorem degenerate_induction {n : ℕ} {P : CubicalChain X R n → Prop} (zero : P 0)
@@ -124,7 +137,7 @@ theorem single_mem_degenerate {n : ℕ} {c : SingularCube X n} (hc : IsDegenerat
   rw [← smul_single_one]
   exact Submodule.smul_mem _ a (Submodule.subset_span ⟨c, hc, rfl⟩)
 
-/-- There are no degenerate `0`-chains: a `0`-cube is a point. -/
+/-- There are no degenerate $`0`-chains: a $`0`-cube is a point. -/
 @[simp]
 theorem degenerate_zero : degenerate X R 0 = ⊥ := by
   rw [degenerate, Submodule.span_eq_bot]
@@ -210,8 +223,8 @@ end Ring
 
 end CubicalChain
 
-/-- The **normalized cubical `n`-chains** of `X` with coefficients in `R`: the unnormalized chains
-modulo the degenerate ones. -/
+/-- The *normalized cubical {lean}`n`-chains* of {lean}`X` with coefficients in {lean}`R`: the
+unnormalized chains modulo the degenerate ones. -/
 abbrev NormalizedCubicalChain (X : Type*) [TopologicalSpace X] (R : Type*) [Ring R]
     (n : ℕ) : Type _ :=
   CubicalChain X R n ⧸ CubicalChain.degenerate X R n
@@ -232,14 +245,14 @@ theorem ofCube_def {n : ℕ} (c : SingularCube X n) :
   rw [ofCube]
 
 variable {R} in
-/-- Two linear maps out of the normalized `n`-chains agree if they agree on cubes. -/
+/-- Two linear maps out of the normalized {lean}`n`-chains agree if they agree on cubes. -/
 theorem linearMap_ext {N : Type*} [AddCommGroup N] [Module R N] {n : ℕ}
     {f g : NormalizedCubicalChain X R n →ₗ[R] N}
     (h : ∀ c : SingularCube X n, f (ofCube X R c) = g (ofCube X R c)) : f = g := by
   refine Submodule.linearMap_qext _ (Finsupp.lhom_ext' fun c ↦ LinearMap.ext_ring ?_)
   simpa [ofCube_def] using h c
 
-/-- **Induction on normalized chains**: a property of normalized chains which holds for `0` and
+/-- *Induction on normalized chains*: a property of normalized chains which holds for $`0` and
 for the class of each cube, and is stable under sums and scalar multiples, holds for every
 normalized chain. -/
 @[elab_as_elim]
@@ -270,8 +283,8 @@ theorem ofCube_eq_zero {n : ℕ} {c : SingularCube X n} (hc : SingularCube.IsDeg
   (Submodule.Quotient.mk_eq_zero _).2 (single_mem_degenerate R hc 1)
 
 variable {R} in
-/-- The linear map out of the normalized `n`-chains determined by its values on cubes, which must
-vanish on the degenerate cubes. -/
+/-- The linear map out of the normalized {lean}`n`-chains determined by its values on cubes, which
+must vanish on the degenerate cubes. -/
 def desc {N : Type*} [AddCommGroup N] [Module R N] {n : ℕ} (g : SingularCube X n → N)
     (hg : ∀ c, SingularCube.IsDegenerate c → g c = 0) : NormalizedCubicalChain X R n →ₗ[R] N :=
   (degenerate X R n).liftQ (Finsupp.linearCombination R g) <| by
@@ -287,19 +300,19 @@ theorem desc_ofCube {N : Type*} [AddCommGroup N] [Module R N] {n : ℕ} (g : Sin
   simp [desc, ofCube_def]
 
 variable (X) in
-/-- **The normalized `0`-chains are the formal combinations of points**: no `0`-cube is
-degenerate, and a `0`-cube is the constant cube at its value. -/
+/-- *The normalized $`0`-chains are the formal combinations of points*: no $`0`-cube is
+degenerate, and a $`0`-cube is the constant cube at its value. -/
 def zeroEquiv : NormalizedCubicalChain X R 0 ≃ₗ[R] (X →₀ R) :=
   Submodule.quotEquivOfEqBot _ (CubicalChain.degenerate_zero (X := X) (R := R)) ≪≫ₗ
     Finsupp.domLCongr (Homeomorph.continuousMapOfUnique (X := Fin 0 → I) (Y := X)).symm.toEquiv
 
-/-- The class of the `0`-cube at a point is the indicator of that point. -/
+/-- The class of the $`0`-cube at a point is the indicator of that point. -/
 @[simp]
 theorem zeroEquiv_ofCube_point (x : X) :
     zeroEquiv X R (ofCube X R (SingularCube.point x)) = Finsupp.single x 1 := by
   simp [zeroEquiv, ofCube_def]
 
-/-- The indicator of a point is the class of the `0`-cube at that point. -/
+/-- The indicator of a point is the class of the $`0`-cube at that point. -/
 @[simp]
 theorem zeroEquiv_symm_single (x : X) (r : R) :
     (zeroEquiv X R).symm (Finsupp.single x r) = r • ofCube X R (SingularCube.point x) := by
@@ -363,7 +376,8 @@ theorem map_comp (g : C(Y, Z)) (f : C(X, Y)) (n : ℕ) :
   exact Submodule.mapQ_comp _ _ _ _ _ (degenerate_le_comap_map R f n)
     (degenerate_le_comap_map R g n)
 
-/-- Pushing forward along `f` and then along `g` is pushing forward along `g ∘ f`. -/
+/-- Pushing forward along {lean}`f` and then along {lean}`g` is pushing forward along $`g \circ f`.
+-/
 @[simp]
 theorem map_map (g : C(Y, Z)) (f : C(X, Y)) {n : ℕ} (x : NormalizedCubicalChain X R n) :
     map R g n (map R f n x) = map R (g.comp f) n x := by
@@ -379,7 +393,7 @@ theorem map_map_symm_apply (e : X ≃ₜ Y) {n : ℕ} (c : NormalizedCubicalChai
     map R e.toContinuousMap n (map R e.symm.toContinuousMap n c) = c := by
   simp
 
-/-- The push-forward of a `0`-chain, read as a formal combination of points, is its push-forward
+/-- The push-forward of a $`0`-chain, read as a formal combination of points, is its push-forward
 along the map of points. -/
 @[simp]
 theorem zeroEquiv_map (f : C(X, Y)) (c : NormalizedCubicalChain X R 0) :
@@ -400,8 +414,8 @@ theorem map_injective (f : C(X, Y)) (hf : Function.Injective f) (n : ℕ) :
     exact CubicalChain.map_mem_degenerate_iff_of_injective R f hf g
   rw [hcomap, Submodule.mkQ_map_self]
 
-/-- A cube with values in the range of an inducing map `f` lifts through `f`, so its class is a
-push-forward along `f`. -/
+/-- A cube with values in the range of an inducing map {lean}`f` lifts through {lean}`f`, so its
+class is a push-forward along {lean}`f`. -/
 theorem ofCube_mem_range_map {f : C(X, Y)} (hf : Topology.IsInducing f) {n : ℕ}
     {c : SingularCube Y n} (hc : Set.range c ⊆ Set.range f) :
     ofCube Y R c ∈ LinearMap.range (map R f n) := by
@@ -459,7 +473,7 @@ theorem cast_cast {n m k : ℕ} (h : n = m) (h' : m = k) (c : NormalizedCubicalC
   induction c using Submodule.Quotient.induction_on with
   | H c => simp
 
-/-- Reindexing along `rfl` is the identity. -/
+/-- Reindexing along {name}`rfl` is the identity. -/
 @[simp]
 theorem cast_rfl {n : ℕ} (c : NormalizedCubicalChain X R n) : cast R rfl c = c := by
   induction c using Submodule.Quotient.induction_on with

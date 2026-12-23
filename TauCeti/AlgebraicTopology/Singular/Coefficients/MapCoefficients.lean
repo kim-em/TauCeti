@@ -8,39 +8,43 @@ module
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.MapHomologicalComplex
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the category of coefficients of singular homology
 
-Let `F : C ⥤ D` be an additive functor between preadditive categories which preserves coproducts,
-and let `R : C`. The singular `n`-chains of a space `X` with coefficients in `R` are a coproduct of
-copies of `R`, one for each singular `n`-simplex, so applying `F` to them gives the singular
-`n`-chains with coefficients in `F R`. This identifies the singular chain complex with coefficients
-in `F R` with the image under `F` of the one with coefficients in `R`, naturally in `X`
-(`CategoryTheory.Functor.singularChainComplexFunctorObjCompMapIso`); it is Mathlib's simplicial
-statement `SSet.chainComplexFunctorObjCompMapIso` applied to the singular simplicial set. When `F`
-also preserves homology, for instance when it is an exact functor of abelian categories, it follows
-that `F` commutes with singular homology
-(`CategoryTheory.Functor.singularHomologyFunctorObjCompIso`):
+Let $`F : C \to D` be an additive functor between preadditive categories which preserves coproducts,
+and let $`R : C`. The singular $`n`-chains of a space $`X` with coefficients in $`R` are a coproduct
+of copies of $`R`, one for each singular $`n`-simplex, so applying $`F` to them gives the singular
+$`n`-chains with coefficients in $`F(R)`. This identifies the singular chain complex with
+coefficients in $`F(R)` with the image under $`F` of the one with coefficients in $`R`, naturally in
+$`X` ({forward}`CategoryTheory.Functor.singularChainComplexFunctorObjCompMapIso`); it is Mathlib's
+simplicial statement {name}`SSet.chainComplexFunctorObjCompMapIso` applied to the singular
+simplicial set. When $`F` also preserves homology, for instance when it is an exact functor of
+abelian categories, it follows that $`F` commutes with singular homology
+({forward}`CategoryTheory.Functor.singularHomologyFunctorObjCompIso`):
 
-`F (Hₙ(X; R)) ≅ Hₙ(X; F R)`.
+$`F(H_n(X; R)) \cong H_n(X; F(R))`.
 
-The main example is restriction of scalars `ModuleCat S ⥤ ModuleCat R` along a ring homomorphism
-`R →+* S`: it preserves all colimits, being left adjoint to coextension of scalars, and it is exact.
-So the homology with coefficients in an `S`-module `M`, regarded as an `R`-module, is the homology
-with coefficients in `M` regarded as an `R`-module. Along `ℤ →+* ℤ/2` this compares integral chains
-reduced modulo two with mod-two chains; see
-`TauCeti.AlgebraicTopology.Singular.Coefficients.ModTwo`.
-Extension of scalars is another example of the chain-level statement, since it preserves colimits.
+The main example is restriction of scalars
+$`\operatorname{ModuleCat}(S) \to \operatorname{ModuleCat}(R)` along a ring homomorphism $`R \to S`:
+it preserves all colimits, being left adjoint to coextension of scalars, and it is exact. So the
+homology with coefficients in an $`S`-module $`M`, regarded as an $`R`-module, is the homology with
+coefficients in $`M` regarded as an $`R`-module. Along the ring homomorphism
+$`\mathbb{Z} \to \mathbb{Z}/2` this compares integral chains reduced modulo two with mod-two chains;
+see {module -checked}`TauCeti.AlgebraicTopology.Singular.Coefficients.ModTwo`. Extension of scalars
+is another example of the chain-level statement, since it preserves colimits.
 
 ## Main declarations
 
-* `CategoryTheory.Functor.singularChainComplexFunctorObjCompMapIso`: `F (C(X; R)) ≅ C(X; F R)`,
-  naturally in `X`.
-* `CategoryTheory.Functor.singularHomologyFunctorObjCompIso`: `F (Hₙ(X; R)) ≅ Hₙ(X; F R)`,
-  naturally in `X`.
-* `CategoryTheory.Functor.isZero_singularHomologyFunctor_iff`: when `F` is also faithful,
-  `Hₙ(X; F R) = 0` if and only if `Hₙ(X; R) = 0`.
+* {forward}`CategoryTheory.Functor.singularChainComplexFunctorObjCompMapIso`:
+  $`F(C(X; R)) \cong C(X; F(R))`, naturally in $`X`.
+* {forward}`CategoryTheory.Functor.singularHomologyFunctorObjCompIso`:
+  $`F(H_n(X; R)) \cong H_n(X; F(R))`, naturally in $`X`.
+* {forward}`CategoryTheory.Functor.isZero_singularHomologyFunctor_iff`: when $`F` is also faithful,
+  $`H_n(X; F(R)) = 0` if and only if $`H_n(X; R) = 0`.
 -/
 
 public section
@@ -57,16 +61,17 @@ variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [Preadditive C] [Preadditive D] [HasCoproducts.{w} C] [HasCoproducts.{w} D]
   (F : C ⥤ D) [F.Additive] [∀ T : Type w, PreservesColimitsOfShape (Discrete T) F] (R : C)
 
-/-- **Singular chains commute with a coproduct-preserving functor of coefficients**: for an additive
-functor `F : C ⥤ D` preserving coproducts, the singular chain complex with coefficients in `F R` is
-the image under `F` of the one with coefficients in `R`, naturally in the space. -/
+/-- *Singular chains commute with a coproduct-preserving functor of coefficients*: for an additive
+functor {lean}`F : C ⥤ D` preserving coproducts, the singular chain complex with coefficients in
+$`F(R)` is the image under {lean}`F` of the one with coefficients in {lean}`R`, naturally in the
+space. -/
 def singularChainComplexFunctorObjCompMapIso :
     (singularChainComplexFunctor C).obj R ⋙ F.mapHomologicalComplex (.down ℕ) ≅
       (singularChainComplexFunctor D).obj (F.obj R) :=
   Functor.isoWhiskerLeft TopCat.toSSet (SSet.chainComplexFunctorObjCompMapIso F R)
 
-/-- The inverse of `F (C(X; R)) ≅ C(X; F R)` at a space `X` is the inverse of Mathlib's simplicial
-comparison at the singular simplicial set of `X`. -/
+/-- The inverse of $`F(C(X; R)) \cong C(X; F(R))` at a space {lean}`X` is the inverse of Mathlib's
+simplicial comparison at the singular simplicial set of {lean}`X`. -/
 lemma singularChainComplexFunctorObjCompMapIso_inv_app (X : TopCat.{w}) :
     (singularChainComplexFunctorObjCompMapIso F R).inv.app X =
       (SSet.chainComplexFunctorObjCompMapIso F R).inv.app (TopCat.toSSet.obj X) :=
@@ -74,10 +79,11 @@ lemma singularChainComplexFunctorObjCompMapIso_inv_app (X : TopCat.{w}) :
 
 variable [CategoryWithHomology C] [CategoryWithHomology D] [F.PreservesHomology]
 
-/-- **Singular homology commutes with an exact coproduct-preserving functor of coefficients**: for
-an additive functor `F : C ⥤ D` preserving coproducts and homology, `F (Hₙ(X; R)) ≅ Hₙ(X; F R)`,
-naturally in the space. Its component at `X` is the comparison of the homology of the image complex
-with the image of the homology, followed by the map induced by `F (C(X; R)) ≅ C(X; F R)`. -/
+/-- *Singular homology commutes with an exact coproduct-preserving functor of coefficients*: for an
+additive functor {lean}`F : C ⥤ D` preserving coproducts and homology,
+$`F(H_n(X; R)) \cong H_n(X; F(R))`, naturally in the space. Its component at $`X` is the comparison
+of the homology of the image complex with the image of the homology, followed by the map induced by
+$`F(C(X; R)) \cong C(X; F(R))`. -/
 def singularHomologyFunctorObjCompIso (n : ℕ) :
     (singularHomologyFunctor C n).obj R ⋙ F ≅ (singularHomologyFunctor D n).obj (F.obj R) :=
   -- Mathlib's `singularHomologyFunctor` is by definition singular chains followed by homology
@@ -86,9 +92,9 @@ def singularHomologyFunctorObjCompIso (n : ℕ) :
     Functor.isoWhiskerRight (singularChainComplexFunctorObjCompMapIso F R)
       (HomologicalComplex.homologyFunctor D (.down ℕ) n)
 
-/-- The component at a space `X` of `F (Hₙ(X; R)) ≅ Hₙ(X; F R)` is the comparison of the image of
-the homology with the homology of the image complex, followed by the map induced by
-`F (C(X; R)) ≅ C(X; F R)`. -/
+/-- The component at a space {lean}`X` of $`F(H_n(X; R)) \cong H_n(X; F(R))` is the comparison of
+the image of the homology with the homology of the image complex, followed by the map induced by
+$`F(C(X; R)) \cong C(X; F(R))`. -/
 lemma singularHomologyFunctorObjCompIso_hom_app (n : ℕ) (X : TopCat.{w}) :
     (singularHomologyFunctorObjCompIso F R n).hom.app X =
       (F.mapHomologicalComplexCompHomologyFunctorIso (.down ℕ) n).inv.app
@@ -97,8 +103,8 @@ lemma singularHomologyFunctorObjCompIso_hom_app (n : ℕ) (X : TopCat.{w}) :
           n :=
   (rfl)
 
-/-- The inverse of `F (Hₙ(X; R)) ≅ Hₙ(X; F R)` at a space `X` is the map induced by
-`C(X; F R) ≅ F (C(X; R))`, followed by the comparison of the homology of the image complex with
+/-- The inverse of $`F(H_n(X; R)) \cong H_n(X; F(R))` at a space {lean}`X` is the map induced by
+$`C(X; F(R)) \cong F(C(X; R))`, followed by the comparison of the homology of the image complex with
 the image of the homology. -/
 lemma singularHomologyFunctorObjCompIso_inv_app (n : ℕ) (X : TopCat.{w}) :
     (singularHomologyFunctorObjCompIso F R n).inv.app X =
@@ -108,8 +114,8 @@ lemma singularHomologyFunctorObjCompIso_inv_app (n : ℕ) (X : TopCat.{w}) :
           (((singularChainComplexFunctor C).obj R).obj X) :=
   (rfl)
 
-/-- For a faithful additive functor `F : C ⥤ D` preserving coproducts and homology,
-`Hₙ(X; F R) = 0` if and only if `Hₙ(X; R) = 0`. -/
+/-- For a faithful additive functor {lean}`F : C ⥤ D` preserving coproducts and homology,
+$`H_n(X; F(R)) = 0` if and only if $`H_n(X; R) = 0`. -/
 lemma isZero_singularHomologyFunctor_iff [F.Faithful] (n : ℕ) (X : TopCat.{w}) :
     IsZero (((singularHomologyFunctor D n).obj (F.obj R)).obj X) ↔
       IsZero (((singularHomologyFunctor C n).obj R).obj X) := by

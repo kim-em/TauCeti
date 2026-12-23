@@ -14,47 +14,52 @@ import TauCeti.Algebra.Homology.ShortComplex.Colimit
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
 import TauCeti.AlgebraicTopology.SimplicialSet.Realization.CWComplex
 import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric realization of filtered colimits of simplicial sets
 
-Let `c` be a colimit cocone over a filtered diagram `X : J ⥤ SSet` of simplicial sets. The legs
-`|X j| → |c.pt|` of its realization need not be injective, so `|c.pt|` is in general not an
-increasing union of copies of the spaces `|X j|`; still, the diagram approximates `|c.pt|` exactly
-on compact spaces:
+Let $`c` be a colimit cocone over a filtered diagram $`X \colon J \to \mathrm{SSet}` of simplicial
+sets. The legs $`|X(j)| \to |\operatorname{pt}(c)|` of its realization need not be injective, so
+$`|\operatorname{pt}(c)|` is in general not an increasing union of copies of the spaces $`|X(j)|`;
+still, the diagram approximates $`|\operatorname{pt}(c)|` exactly on compact spaces:
 
-* every continuous map from a compact space `T` to `|c.pt|` factors through some `|X j|`
-  (`SSet.exists_toTop_map_comp_eq_of_isColimit`);
-* two continuous maps `T → |X j|` which agree in `|c.pt|` agree in some later `|X k|`
-  (`SSet.exists_toTop_map_comp_eq_comp_of_isColimit`).
+* every continuous map from a compact space $`T` to $`|\operatorname{pt}(c)|` factors through some
+  $`|X(j)|` ({forward}`SSet.exists_toTop_map_comp_eq_of_isColimit`);
+* two continuous maps $`T \to |X j|` which agree in $`|\operatorname{pt}(c)|` agree in some later
+  $`|X(k)|` ({forward}`SSet.exists_toTop_map_comp_eq_comp_of_isColimit`).
 
 Both follow from two facts about finite simplicial sets: a compact subset of a realization lies in
-the realization of a finite subcomplex (`SSet.exists_finite_subcomplex_of_isCompact`), and finite
-simplicial sets are finitely presentable, so that a map from one of them to `c.pt` factors through
-some `X j`, and two such factorizations agree at a later stage. A map into a realization whose
-image lies in the realization of a subcomplex factors through it, since monomorphisms of
-simplicial sets realize to closed embeddings (`SSet.exists_toTop_map_comp_eq_of_range_subset`).
+the realization of a finite subcomplex ({name}`SSet.exists_finite_subcomplex_of_isCompact`), and
+finite simplicial sets are finitely presentable, so that a map from one of them to
+$`\operatorname{pt}(c)` factors through some $`X(j)`, and two such factorizations agree at a later
+stage. A map into a realization whose image lies in the realization of a subcomplex factors through
+it, since monomorphisms of simplicial sets realize to closed embeddings
+({name}`SSet.exists_toTop_map_comp_eq_of_range_subset`).
 
-Taking for `T` the standard topological simplices shows that the singular simplicial set of the
-realization, `X ↦ Sing |X|`, preserves filtered colimits
-(`SSet.preservesFilteredColimits_toTop_comp_toSSet`). Hence so does the singular homology of the
-realization, with coefficients in any abelian category in which colimits of the given shape are
-exact, such as a category of modules
-(`SSet.preservesColimitsOfShape_toTop_comp_singularHomology`).
+Taking for $`T` the standard topological simplices shows that the singular simplicial set of the
+realization, $`X \mapsto \operatorname{Sing}|X|`, preserves filtered colimits
+({forward}`SSet.preservesFilteredColimits_toTop_comp_toSSet`). Hence so does the singular homology
+of the realization, with coefficients in any abelian category in which colimits of the given shape
+are exact, such as a category of modules
+({forward}`SSet.preservesColimitsOfShape_toTop_comp_singularHomology`).
 
 ## Main results
 
-* `SSet.exists_toTop_map_comp_eq_of_isColimit` and
-  `SSet.exists_toTop_map_comp_eq_comp_of_isColimit`: maps from compact spaces into the
+* {forward}`SSet.exists_toTop_map_comp_eq_of_isColimit` and
+  {forward}`SSet.exists_toTop_map_comp_eq_comp_of_isColimit`: maps from compact spaces into the
   realization of a filtered colimit come from the diagram, uniquely up to a later stage.
-* `SSet.preservesFilteredColimits_toTop_comp_toSSet`: `Sing |-|` preserves filtered colimits.
-* `SSet.preservesColimitsOfShape_toTop_comp_singularHomology`: singular homology of geometric
-  realizations commutes with filtered colimits of simplicial sets.
+* {forward}`SSet.preservesFilteredColimits_toTop_comp_toSSet`: $`\operatorname{Sing}|{-}|` preserves
+  filtered colimits.
+* {forward}`SSet.preservesColimitsOfShape_toTop_comp_singularHomology`: singular homology of
+  geometric realizations commutes with filtered colimits of simplicial sets.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Appendix, Proposition A.1 (compact subsets of CW complexes).
-* D. Quillen, *Higher algebraic K-theory: I*, in *Algebraic K-theory I*, Lecture Notes in Math.
+* A. Hatcher, _Algebraic Topology_, Appendix, Proposition A.1 (compact subsets of CW complexes).
+* D. Quillen, _Higher algebraic K-theory: I_, in _Algebraic K-theory I_, Lecture Notes in Math.
   341, Springer, 1973, §1, proof of Proposition 3, p. 92.
 -/
 
@@ -70,8 +75,8 @@ namespace SSet
 
 variable {J : Type u} [SmallCategory J] {X : J ⥤ SSet.{u}} {c : Cocone X}
 
-/-- **Maps from compact spaces into the realization of a filtered colimit come from the
-diagram.** Every continuous map from a compact space to the realization of the colimit of a
+/-- *Maps from compact spaces into the realization of a filtered colimit come from the
+diagram.* Every continuous map from a compact space to the realization of the colimit of a
 filtered diagram of simplicial sets factors through the realization of some member of the
 diagram. -/
 theorem exists_toTop_map_comp_eq_of_isColimit [IsFiltered J] (hc : IsColimit c) {T : Type*}
@@ -84,10 +89,10 @@ theorem exists_toTop_map_comp_eq_of_isColimit [IsFiltered J] (hc : IsColimit c) 
   refine ⟨j, (toTop.map p).hom.comp g', ?_⟩
   rw [← ContinuousMap.comp_assoc, ← TopCat.hom_comp, ← Functor.map_comp, hp]
 
-/-- **Maps from compact spaces into a filtered diagram are compared at a later stage.** Two
-continuous maps from a compact space to the realization of a member `X j` of a filtered diagram of
+/-- *Maps from compact spaces into a filtered diagram are compared at a later stage.* Two
+continuous maps from a compact space to the realization of a member $`X(j)` of a filtered diagram of
 simplicial sets which agree in the realization of the colimit already agree in the realization of
-some later member `X k`. -/
+some later member $`X(k)`. -/
 theorem exists_toTop_map_comp_eq_comp_of_isColimit [IsFilteredOrEmpty J] (hc : IsColimit c)
     {T : Type*} [TopologicalSpace T] [CompactSpace T] {j : J} (x y : C(T, |X.obj j|))
     (h : (toTop.map (c.ι.app j)).hom.comp x = (toTop.map (c.ι.app j)).hom.comp y) :
@@ -125,8 +130,9 @@ theorem exists_toTop_map_comp_eq_comp_of_isColimit [IsFilteredOrEmpty J] (hc : I
       Category.assoc]
   exact ⟨m, u, by rw [hu, hu, hq]⟩
 
-/-- **The singular simplicial set of the realization preserves filtered colimits.** The functor
-`X ↦ Sing |X|` from simplicial sets to simplicial sets preserves filtered colimits. -/
+/-- *The singular simplicial set of the realization preserves filtered colimits.* The functor
+$`X \mapsto \operatorname{Sing}|X|` from simplicial sets to simplicial sets preserves filtered
+colimits. -/
 instance preservesFilteredColimits_toTop_comp_toSSet :
     PreservesFilteredColimits (toTop.{u} ⋙ TopCat.toSSet.{u}) where
   preserves_filtered_colimits _ _ _ := ⟨fun {_} ↦ ⟨fun {c} hc ↦ ⟨by
@@ -152,10 +158,10 @@ instance preservesFilteredColimits_toTop_comp_toSSet :
 
 variable {C : Type*} [Category C] [HasCoproducts.{u} C] [Abelian C] (R : C) (n : ℕ)
 
-/-- **Singular homology of realizations commutes with filtered colimits.** For a small filtered
-category `J` whose colimits are exact in an abelian category `C`, the `n`-th singular homology
-`Hₙ(|X|; R)` of the realization of a simplicial set, with coefficients in `R : C`, preserves
-colimits of shape `J`. -/
+/-- *Singular homology of realizations commutes with filtered colimits.* For a small filtered
+category {lean}`J` whose colimits are exact in an abelian category {lean}`C`, the {lean}`n`-th
+singular homology $`H_n(|X|; R)` of the realization of a simplicial set, with coefficients in
+$`R : C`, preserves colimits of shape {lean}`J`. -/
 instance preservesColimitsOfShape_toTop_comp_singularHomology [IsFiltered J]
     [HasColimitsOfShape J C] [HasExactColimitsOfShape J C] :
     PreservesColimitsOfShape J (toTop.{u} ⋙ (singularHomologyFunctor C n).obj R) :=

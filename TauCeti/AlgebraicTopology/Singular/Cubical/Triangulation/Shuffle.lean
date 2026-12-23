@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Triangulation.Chains
 public import TauCeti.AlgebraicTopology.Singular.Shuffle
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Literal integral iterated shuffle
@@ -17,10 +20,11 @@ require or assert a tensor product on modules over a noncommutative coefficient 
 
 ## Main definitions and results
 
-* `TauCeti.integralShuffleStep`: native integral shuffle with the positive interval, followed
-  by the coefficient unitor and coordinate concatenation.
-* `TauCeti.iteratedIntegralShuffle`: the literal left-associated iteration starting at a point.
-* `TauCeti.iteratedIntegralShuffle_eq_orderedChain`: its equality, in every degree, with
+* {forward}`TauCeti.integralShuffleStep`: native integral shuffle with the positive interval,
+  followed by the coefficient unitor and coordinate concatenation.
+* {forward}`TauCeti.iteratedIntegralShuffle`: the literal left-associated iteration starting at a
+  point.
+* {forward}`TauCeti.iteratedIntegralShuffle_eq_orderedChain`: its equality, in every degree, with
   the positive permutation sum on the universal coordinate cube.
 -/
 
@@ -42,7 +46,7 @@ private lemma staircaseVertex_prismPermutation_castSucc {n : ℕ} (r : Fin (n + 
     apply_ite Fin.val, Fin.val_succ]
   split_ifs <;> first | rfl | omega
 
-/-- The vertical staircase switches after step `r`. -/
+/-- The vertical staircase switches after step {lean}`r`. -/
 private lemma staircaseVertex_prismPermutation_last {n : ℕ} (r : Fin (n + 1)) (π : Perm (Fin n))
     (k : Fin (n + 2)) :
     staircaseVertex ((snocFin r π.symm).symm) k (Fin.last n) = if (r : ℕ) < (k : ℕ) then 1 else 0
@@ -195,7 +199,7 @@ private lemma classified_prism {n : ℕ} (r : Fin (n + 1)) (π : Perm (Fin n)) :
 
 
 /-- One actual integral shuffle with the positive interval, with the coefficient tensor
-identified with `ℤ` by its native unitor, followed by coordinate concatenation. -/
+identified with $`\mathbb{Z}` by its native unitor, followed by coordinate concatenation. -/
 def integralShuffleStep (n : ℕ) :
     (((TopCat.toSSet.obj (TopCat.of (Fin n → unitInterval))).chainComplex
       (ModuleCat.of ℤ ℤ)).X n) →+
@@ -319,7 +323,7 @@ private lemma integralShuffleStep_simplex (n : ℕ) (π : Perm (Fin n)) :
   simpa only [ModuleCat.hom_sum, ModuleCat.hom_zsmul,
     ← LinearMap.evalAddMonoidHom_apply, map_sum, map_zsmul, Category.assoc] using he
 
-/-- A shuffle step takes the actual integral ordered `n`-cube to the ordered `(n+1)`-cube. -/
+/-- A shuffle step takes the actual integral ordered {lean}`n`-cube to the ordered $`(n+1)`-cube. -/
 lemma integralShuffleStep_orderedChain (n : ℕ) :
     integralShuffleStep n
       ((orderedChain (X := TopCat.of (Fin n → unitInterval)) (ContinuousMap.id (Fin n →
@@ -346,7 +350,7 @@ lemma integralShuffleStep_orderedChain (n : ℕ) :
         (((TopCat.of (Fin (n + 1) → unitInterval)).toSSetObjEquiv _).symm
           (staircaseSimplex ρ))).hom 1)
 
-/-- The literal left-associated integral shuffle of `n` positive intervals,
+/-- The literal left-associated integral shuffle of {lean}`n` positive intervals,
 starting with a point. -/
 def iteratedIntegralShuffle : (n : ℕ) →
     ↑(((TopCat.toSSet.obj (TopCat.of (Fin n → unitInterval))).chainComplex

@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.NerveCodiscrete
 
+set_option doc.verso true
+
 /-!
 # Homotopies into codiscrete nerves
 
@@ -15,11 +17,11 @@ Any two simplicial maps into the nerve of a codiscrete category are simplicially
 The same assertion after universe lifting lets arbitrarily large codiscrete nerves be
 compared with small models. The homotopy chooses the first or second vertex list according
 to the corresponding vertex of the interval. This uses Mathlib's
-`CategoryTheory.Codiscrete.equivFun` description of the simplices of a codiscrete nerve.
+{name}`CategoryTheory.Codiscrete.equivFun` description of the simplices of a codiscrete nerve.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Chapter I, §1.
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Chapter I, §1.
 -/
 
 public section

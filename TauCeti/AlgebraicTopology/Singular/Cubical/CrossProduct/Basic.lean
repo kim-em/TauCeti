@@ -9,12 +9,15 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Basic
 public import Mathlib.Topology.Homeomorph.Lemmas
 
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cross products of singular cubes
 
-The cross product of a `p`-cube and a `q`-cube uses the first `p` and last `q` coordinates of
-`I^(p+q)`, respectively. This is the geometric operation underlying the cross product of cubical
+The cross product of a $`p`-cube and a $`q`-cube uses the first $`p` and last $`q` coordinates of
+$`I^{p+q}`, respectively. This is the geometric operation underlying the cross product of cubical
 chains. Faces in either block are the cross products with the corresponding face of that factor.
 Degeneracy in a coordinate is equivalent to degeneracy of the corresponding factor, so this
 operation preserves Massey's degenerate cubes in both variables.
@@ -22,14 +25,15 @@ operation preserves Massey's degenerate cubes in both variables.
 Associativity holds as an equality after the canonical reindexing of finite coordinates and
 reassociation of Cartesian products. For zero-dimensional factors, the formulas retain the
 chosen point in the product. No homotopy or shuffle correction is involved. The cross product of the
-identity cubes of `Iᵖ` and `I^q` is the inverse of the canonical homeomorphism
-`Fin.appendHomeomorph : Iᵖ × I^q ≃ₜ I^(p + q)` (`TauCeti.SingularCube.crossProduct_id_id`).
+identity cubes of $`I^p` and $`I^q` is the inverse of the canonical homeomorphism
+{name}`Fin.appendHomeomorph` from $`I^p \times I^q` to $`I^{p + q}`
+({forward}`TauCeti.SingularCube.crossProduct_id_id`).
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Chapter VII.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea,
-  *Morse homology with differential graded coefficients*, Chapter 5.
+  _Morse homology with differential graded coefficients_, Chapter 5.
 -/
 
 public section
@@ -59,10 +63,10 @@ theorem crossProduct_comp (f : C(X, Z)) (g : C(Y, W))
     crossProduct (f.comp c) (g.comp d) = (f.prodMap g).comp (crossProduct c d) := by
   ext x <;> simp
 
-/-- **The cross product of the identity cubes** of `Iᵖ` and `I^q` is the inverse of the canonical
-homeomorphism `Fin.appendHomeomorph : Iᵖ × I^q ≃ₜ I^(p + q)`. So, read in `I^(p + q)` through this
-homeomorphism, the cross product of the fundamental cubes of `Iᵖ` and `I^q` is the fundamental cube
-of `I^(p + q)` (`Homeomorph.toContinuousMap_comp_symm`). -/
+/-- *The cross product of the identity cubes* of $`I^p` and $`I^q` is the inverse of the canonical
+homeomorphism {name}`Fin.appendHomeomorph` from $`I^p \times I^q` to $`I^{p + q}`. So, read in
+$`I^{p + q}` through this homeomorphism, the cross product of the fundamental cubes of $`I^p` and
+$`I^q` is the fundamental cube of $`I^{p + q}` ({name}`Homeomorph.toContinuousMap_comp_symm`). -/
 @[simp]
 theorem crossProduct_id_id (p q : ℕ) :
     crossProduct (ContinuousMap.id (Fin p → I)) (ContinuousMap.id (Fin q → I)) =

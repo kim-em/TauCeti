@@ -7,50 +7,68 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
 public import TauCeti.AlgebraicTopology.SimplicialSet.ProdStdSimplex.One
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of pointed simplices in Kan complexes
 
-For a simplicial set `X` with a vertex `x`, Mathlib's `X.PtSimplex n x` is the type of morphisms
-`Δ[n] ⟶ X` sending the boundary `∂Δ[n]` to `x`, and `SSet.PtSimplex.RelStruct p q i` is the
-combinatorial homotopy relation: an `(n + 1)`-simplex whose `i`th and `(i + 1)`st faces are `p`
-and `q` and whose other faces are constant. This file compares these relations with each other and
-with homotopies `Δ[n] ⊗ Δ[1] ⟶ X` relative to `∂Δ[n]` (`SSet.PtSimplex.Homotopy`), which is what
-makes the homotopy groups of a Kan complex well defined.
+For a simplicial set $`X` with a vertex $`x`, Mathlib's {forward_lean}`SSet.PtSimplex X n x` is the
+type of morphisms $`\Delta[n] \longrightarrow X` sending the boundary $`\partial\Delta[n]` to $`x`,
+and {forward_lean}`SSet.PtSimplex.RelStruct p q i` is the combinatorial homotopy relation: an
+$`(n + 1)`-simplex whose $`i`th and $`(i + 1)`st faces are $`p` and $`q` and whose other faces are
+constant. This file compares these relations with each other and with homotopies
+$`\Delta[n] \otimes \Delta[1] \longrightarrow X` relative to $`\partial\Delta[n]`
+({forward}`SSet.PtSimplex.Homotopy`), which is what makes the homotopy groups of a Kan complex well
+defined.
 
-* For a Kan complex and `n ≥ 1`, each relation `RelStruct · · i` is symmetric and transitive
-  (`SSet.PtSimplex.RelStruct.symm`, `SSet.PtSimplex.RelStruct.trans`), and all of them are
-  equivalent to `RelStruct₀ = RelStruct · · 0` (`SSet.PtSimplex.RelStruct.relStruct₀`,
-  `SSet.PtSimplex.RelStruct₀.relStruct`). These follow from the associativity and unit laws of
-  Mathlib's `SSet.PtSimplex.MulStruct`.
-* In any simplicial set, `h : RelStruct₀ p q` gives a homotopy from `q` to `p`
-  (`SSet.PtSimplex.RelStruct₀.homotopy`): precompose the simplex of `h` with the map
-  `Δ[n] ⊗ Δ[1] ⟶ Δ[n + 1]` which collapses the edges `{k} × Δ[1]` for `k ≠ 0`.
-* In a Kan complex and for `n ≥ 1`, a homotopy from `p` to `q` gives a `RelStruct₀ p q`
-  (`SSet.PtSimplex.Homotopy.relStruct₀`): restricting the homotopy to the `n + 1` nondegenerate
-  `(n + 1)`-simplices `SSet.prodStdSimplex₁.ι i` of the prism `Δ[n] ⊗ Δ[1]` gives a chain of
-  `RelStruct`s from `q` to `p`.
-* A morphism `Δ[n + 1] ⟶ X` all of whose faces are constant at `x` is a pointed simplex
-  (`SSet.PtSimplex.ofδ`).
-* In any simplicial set and for `n = 0`, a homotopy from `p` to `q` restricts to an edge from `p`
-  to `q`, that is, a `RelStruct₀ q p` (`SSet.PtSimplex.Homotopy.relStruct₀Zero`).
-* Products in the sense of `MulStruct` are well defined up to `RelStruct₀`
-  (`SSet.PtSimplex.MulStruct.unique`, `SSet.PtSimplex.MulStruct.unique'`), and morphisms of
-  simplicial sets carry `MulStruct`s to `MulStruct`s (`SSet.PtSimplex.MulStruct.postcomp`).
+* For a Kan complex and $`n \ge 1`, each relation {name}`SSet.PtSimplex.RelStruct` with index $`i`
+  is symmetric and transitive ({forward}`SSet.PtSimplex.RelStruct.symm`,
+  {forward}`SSet.PtSimplex.RelStruct.trans`), and all of them are equivalent to
+  {forward}`SSet.PtSimplex.RelStruct₀`, that is, {name}`SSet.PtSimplex.RelStruct` with index $`0`
+  ({forward}`SSet.PtSimplex.RelStruct.relStruct₀`, {forward}`SSet.PtSimplex.RelStruct₀.relStruct`).
+  These follow from the associativity and unit laws of Mathlib's {name}`SSet.PtSimplex.MulStruct`.
+* In any simplicial set, $`h` of type
+  {forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`RelStruct₀ p q` gives a homotopy from $`q` to
+  $`p` ({forward}`SSet.PtSimplex.RelStruct₀.homotopy`): precompose the simplex of $`h` with the map
+  $`\Delta[n] \otimes \Delta[1] \longrightarrow \Delta[n + 1]` which collapses the edges
+  $`\{k\} \times \Delta[1]` for $`k \ne 0`.
+* In a Kan complex and for $`n \ge 1`, a homotopy from $`p` to $`q` gives a
+  {forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`RelStruct₀ p q`
+  ({forward}`SSet.PtSimplex.Homotopy.relStruct₀`): restricting the homotopy to the $`n + 1`
+  nondegenerate $`(n + 1)`-simplices {forward_lean}`SSet.prodStdSimplex₁.ι i` of the prism
+  $`\Delta[n] \otimes \Delta[1]` gives a chain of
+  {forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`RelStruct`s from $`q` to $`p`.
+* A morphism $`\Delta[n + 1] \longrightarrow X` all of whose faces are constant at $`x` is a pointed
+  simplex ({forward}`SSet.PtSimplex.ofδ`).
+* In any simplicial set and for $`n = 0`, a homotopy from $`p` to $`q` restricts to an edge from
+  $`p` to $`q`, that is, a {forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`RelStruct₀ q p`
+  ({forward}`SSet.PtSimplex.Homotopy.relStruct₀Zero`).
+* Products in the sense of {forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`MulStruct` are well
+  defined up to {forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`RelStruct₀`
+  ({forward}`SSet.PtSimplex.MulStruct.unique`, {forward}`SSet.PtSimplex.MulStruct.unique'`), and
+  morphisms of simplicial sets carry {forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`MulStruct`s to
+  {forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`MulStruct`s
+  ({forward}`SSet.PtSimplex.MulStruct.postcomp`).
 
-Apart from the last comparison, the case `n = 0`, where `RelStruct₀` is an edge between
-vertices, is not treated here.
+Apart from the last comparison, the case $`n = 0`, where
+{forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`RelStruct₀` is an edge between vertices, is not
+treated here.
 
 ## References
 
-The statements and the proofs of the comparisons between `RelStruct`, `MulStruct` and homotopies
-in Kan complexes follow Joël Riou's Mathlib pull request
+The statements and the proofs of the comparisons between
+{forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`RelStruct`,
+{forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`MulStruct` and homotopies in Kan complexes follow
+Joël Riou's Mathlib pull request
 [mathlib4#42435](https://github.com/leanprover-community/mathlib4/pull/42435) (file
-`Mathlib/AlgebraicTopology/SimplicialSet/KanComplex/PtSimplexEquiv.lean`), restricted to
-positive dimensions. The construction of a homotopy from a `RelStruct₀` through an explicit map
-`Δ[n] ⊗ Δ[1] ⟶ Δ[n + 1]` is different from the one there.
+[Mathlib/AlgebraicTopology/SimplicialSet/KanComplex/PtSimplexEquiv.lean](https://github.com/leanprover-community/mathlib4/pull/42435/files)),
+restricted to positive dimensions. The construction of a homotopy from a
+{forward_lean (ns := SSet.PtSimplex.RelStruct₀)}`RelStruct₀` through an explicit map
+$`\Delta[n] \otimes \Delta[1] \longrightarrow \Delta[n + 1]` is different from the one there.
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, University of Chicago Press, 1967,
+* J. P. May, _Simplicial Objects in Algebraic Topology_, University of Chicago Press, 1967,
   Chapter I, §3–§4.
 -/
 
@@ -68,8 +86,8 @@ section collapse
 
 variable (p : ℕ)
 
-/-- The monotone map `Fin (p + 1) × Fin 2 → Fin (p + 2)` which sends `(0, e)` to `e` and
-`(k, e)` to `k + 1` for `k ≠ 0`. -/
+/-- The monotone map {lean}`Fin (p + 1) × Fin 2 → Fin (p + 2)` which sends $`(0, e)` to $`e` and
+$`(k, e)` to $`k + 1` for $`k \ne 0`. -/
 private def collapseOrderHom : Fin (p + 1) × Fin 2 →o Fin (p + 2) where
   toFun z := if z.1 = 0 then z.2.castLE (by lia) else z.1.succ
   monotone' := by
@@ -79,8 +97,9 @@ private def collapseOrderHom : Fin (p + 1) × Fin 2 →o Fin (p + 2) where
       simp only [Fin.le_def, Fin.ext_iff, Fin.val_zero, Fin.val_castLE, Fin.val_succ] at * <;>
       lia
 
-/-- The morphism `Δ[p] ⊗ Δ[1] ⟶ Δ[p + 1]` induced by `collapseOrderHom p`. Its restrictions to
-the bottom and the top of the prism are the faces `δ 1` and `δ 0` of `Δ[p + 1]`. -/
+/-- The morphism $`\Delta[p] \otimes \Delta[1] \longrightarrow \Delta[p + 1]` induced by
+{lean}`collapseOrderHom p`. Its restrictions to the bottom and the top of the prism are the faces
+$`\delta 1` and $`\delta 0` of $`\Delta[p + 1]`. -/
 private noncomputable def collapse : (Δ[p] ⊗ Δ[1] : SSet.{u}) ⟶ Δ[p + 1] where
   app _ := TypeCat.ofHom fun z ↦ stdSimplex.objEquiv.symm (SimplexCategory.Hom.mk
     ((collapseOrderHom p).comp
@@ -119,7 +138,7 @@ open MulStruct
 
 variable [KanComplex X]
 
-/-- Symmetry of `RelStruct` in a Kan complex. -/
+/-- Symmetry of {name}`RelStruct` in a Kan complex. -/
 noncomputable def symm {p q : X.PtSimplex (n + 1) x} {i : Fin (n + 2)} (h : RelStruct p q i) :
     RelStruct q p i := by
   cases i using Fin.lastCases with
@@ -129,7 +148,7 @@ noncomputable def symm {p q : X.PtSimplex (n + 1) x} {i : Fin (n + 2)} (h : RelS
   | cast i =>
     exact relStructCastSuccEquivMulStruct.symm (oneMulEqSymm (relStructCastSuccEquivMulStruct h))
 
-/-- Transitivity of `RelStruct` in a Kan complex. -/
+/-- Transitivity of {name}`RelStruct` in a Kan complex. -/
 noncomputable def trans {p q r : X.PtSimplex (n + 1) x} {i : Fin (n + 2)} (h : RelStruct p q i)
     (h' : RelStruct q r i) : RelStruct p r i := by
   cases i using Fin.lastCases with
@@ -141,17 +160,19 @@ noncomputable def trans {p q r : X.PtSimplex (n + 1) x} {i : Fin (n + 2)} (h : R
     exact relStructCastSuccEquivMulStruct.symm
       (oneMulEqTrans (relStructCastSuccEquivMulStruct h) (relStructCastSuccEquivMulStruct h'))
 
-/-- A `RelStruct p q i.succ` deduced from a `RelStruct p q i.castSucc` in a Kan complex. -/
+/-- A {lean}`RelStruct p q i.succ` deduced from a {lean}`RelStruct p q i.castSucc` in a Kan complex.
+-/
 noncomputable def succ {p q : X.PtSimplex (n + 1) x} {i : Fin (n + 1)}
     (h : RelStruct p q i.castSucc) : RelStruct p q i.succ :=
   relStructSuccEquivMulStruct.symm (mulOneEqOfOneMulEq (relStructCastSuccEquivMulStruct h.symm))
 
-/-- A `RelStruct p q i.castSucc` deduced from a `RelStruct p q i.succ` in a Kan complex. -/
+/-- A {lean}`RelStruct p q i.castSucc` deduced from a {lean}`RelStruct p q i.succ` in a Kan complex.
+-/
 noncomputable def ofSucc {p q : X.PtSimplex (n + 1) x} {i : Fin (n + 1)}
     (h : RelStruct p q i.succ) : RelStruct p q i.castSucc :=
   relStructCastSuccEquivMulStruct.symm (oneMulEqOfMulOneEq (relStructSuccEquivMulStruct h.symm))
 
-/-- A `RelStruct₀ p q` deduced from a `RelStruct p q i` in a Kan complex. -/
+/-- A {lean}`RelStruct₀ p q` deduced from a {lean}`RelStruct p q i` in a Kan complex. -/
 noncomputable def relStruct₀ {p q : X.PtSimplex (n + 1) x} {i : Fin (n + 2)}
     (h : RelStruct p q i) : RelStruct₀ p q := by
   induction i using Fin.induction with
@@ -164,16 +185,16 @@ namespace RelStruct₀
 
 variable [KanComplex X]
 
-/-- Symmetry of `RelStruct₀` in a Kan complex. -/
+/-- Symmetry of {name}`RelStruct₀` in a Kan complex. -/
 noncomputable abbrev symm {p q : X.PtSimplex (n + 1) x} (h : RelStruct₀ p q) : RelStruct₀ q p :=
   RelStruct.symm h
 
-/-- Transitivity of `RelStruct₀` in a Kan complex. -/
+/-- Transitivity of {name}`RelStruct₀` in a Kan complex. -/
 noncomputable abbrev trans {p q r : X.PtSimplex (n + 1) x} (h₁ : RelStruct₀ p q)
     (h₂ : RelStruct₀ q r) : RelStruct₀ p r :=
   RelStruct.trans h₁ h₂
 
-/-- A `RelStruct p q i` deduced from a `RelStruct₀ p q` in a Kan complex. -/
+/-- A {lean}`RelStruct p q i` deduced from a {lean}`RelStruct₀ p q` in a Kan complex. -/
 noncomputable def relStruct {p q : X.PtSimplex (n + 1) x} (h : RelStruct₀ p q) (i : Fin (n + 2)) :
     RelStruct p q i := by
   induction i using Fin.induction with
@@ -186,8 +207,8 @@ namespace MulStruct
 
 variable [KanComplex X]
 
-/-- In a Kan complex, a product of pointed simplices is well defined up to `RelStruct₀`: products
-of `RelStruct₀`-related factors are `RelStruct₀`-related. -/
+/-- In a Kan complex, a product of pointed simplices is well defined up to {name}`RelStruct₀`:
+products of {name}`RelStruct₀`-related factors are {name}`RelStruct₀`-related. -/
 noncomputable def unique {p₀₁ p₁₂ p₀₂ p₀₁' p₁₂' p₀₂' : X.PtSimplex (n + 1) x} {i : Fin (n + 1)}
     (h : MulStruct p₀₁ p₁₂ p₀₂ i) (h' : MulStruct p₀₁' p₁₂' p₀₂' i)
     (h₀₁ : RelStruct₀ p₀₁ p₀₁') (h₁₂ : RelStruct₀ p₁₂ p₁₂') : RelStruct₀ p₀₂ p₀₂' :=
@@ -195,8 +216,8 @@ noncomputable def unique {p₀₁ p₁₂ p₀₂ p₀₁' p₁₂' p₀₂' : X
     (assoc h' (relStructSuccEquivMulStruct (h₁₂.relStruct i.succ))
       (assoc (relStructSuccEquivMulStruct (h₀₁.symm.relStruct i.succ)) (oneMul p₁₂ i) h)))
 
-/-- In a Kan complex, a `MulStruct p₀₁ p₁₂ p₀₂ i` gives a `MulStruct p₀₁ p₁₂ p₀₂' i` when
-`p₀₂` and `p₀₂'` are related by `RelStruct₀`. -/
+/-- In a Kan complex, a {lean}`MulStruct p₀₁ p₁₂ p₀₂ i` gives a {lean}`MulStruct p₀₁ p₁₂ p₀₂' i`
+when {lean}`p₀₂` and {lean}`p₀₂'` are related by {name}`RelStruct₀`. -/
 noncomputable def unique' {p₀₁ p₁₂ p₀₂ p₀₂' : X.PtSimplex (n + 1) x} {i : Fin (n + 1)}
     (h : MulStruct p₀₁ p₁₂ p₀₂ i) (h₀₂ : RelStruct₀ p₀₂ p₀₂') : MulStruct p₀₁ p₁₂ p₀₂' i :=
   assoc' h (mulOne p₁₂ i) (relStructSuccEquivMulStruct (h₀₂.symm.relStruct i.succ))
@@ -207,7 +228,8 @@ namespace MulStruct
 
 variable {Y : SSet.{u}} {y : Y _⦋0⦌}
 
-/-- The image of a `MulStruct` under a morphism of simplicial sets sending `x` to `y`. -/
+/-- The image of a {name}`MulStruct` under a morphism of simplicial sets sending {lean}`x` to
+{lean}`y`. -/
 def postcomp {p q pq : X.PtSimplex n x} {i : Fin n} (h : MulStruct p q pq i) (f : X ⟶ Y)
     (hy : f.app _ x = y) :
     MulStruct (p.comp (.ofSimplex₀ f x y hy) (by simp)) (q.comp (.ofSimplex₀ f x y hy) (by simp))
@@ -218,7 +240,8 @@ def postcomp {p q pq : X.PtSimplex n x} {i : Fin n} (h : MulStruct p q pq i) (f 
 
 end MulStruct
 
-/-- A morphism `Δ[n + 1] ⟶ X` all of whose faces are constant at `x`, as a pointed simplex. -/
+/-- A morphism $`\Delta[n + 1] \longrightarrow X` all of whose faces are constant at {lean}`x`, as a
+pointed simplex. -/
 def ofδ (f : Δ[n + 1] ⟶ X) (hf : ∀ j, stdSimplex.δ j ≫ f = const x) : X.PtSimplex (n + 1) x where
   map := f
   comm := boundary.hom_ext fun j ↦ by simp [hf]
@@ -227,16 +250,17 @@ def ofδ (f : Δ[n + 1] ⟶ X) (hf : ∀ j, stdSimplex.δ j ≫ f = const x) : X
 lemma ofδ_map (f : Δ[n + 1] ⟶ X) (hf : ∀ j, stdSimplex.δ j ≫ f = const x) : (ofδ f hf).map = f :=
   (rfl)
 
-/-- Given `p` and `q` in `X.PtSimplex n x`, this is the type of homotopies `Δ[n] ⊗ Δ[1] ⟶ X`
-from `p` to `q` relative to the boundary `∂Δ[n]`. -/
+/-- Given {lean}`p` and {lean}`q` in {lean}`X.PtSimplex n x`, this is the type of homotopies
+$`\Delta[n] \otimes \Delta[1] \longrightarrow X` from {lean}`p` to {lean}`q` relative to the
+boundary $`\partial\Delta[n]`. -/
 abbrev Homotopy (p q : X.PtSimplex n x) : Type u := RelativeMorphism.Homotopy p q
 
 namespace Homotopy
 
 variable {p q : X.PtSimplex (n + 1) x} (h : Homotopy p q)
 
-/-- A homotopy between pointed simplices is constant on the simplices of `Δ[n + 1] ⊗ Δ[1]` whose
-first projection lies in a face of `Δ[n + 1]`. -/
+/-- A homotopy between pointed simplices is constant on the simplices of
+$`\Delta[n + 1] \otimes \Delta[1]` whose first projection lies in a face of $`\Delta[n + 1]`. -/
 lemma comp_h_eq_const {Y : SSet.{u}} (f : Y ⟶ Δ[n + 1] ⊗ Δ[1]) (g : Y ⟶ Δ[n]) (k : Fin (n + 2))
     (hf : f ≫ fst _ _ = g ≫ stdSimplex.δ k) : f ≫ h.h = const x := by
   have : f = lift (g ≫ boundary.ι k) (f ≫ snd _ _) ≫ ∂Δ[n + 1].ι ▷ Δ[1] := by
@@ -244,8 +268,8 @@ lemma comp_h_eq_const {Y : SSet.{u}} (f : Y ⟶ Δ[n + 1] ⊗ Δ[1]) (g : Y ⟶ 
   rw [this, Category.assoc, h.rel]
   simp
 
-/-- The restriction of `h` to the `(n + 1)`-simplex of `Δ[n + 1] ⊗ Δ[1]` whose second
-projection takes the value `0` exactly `j` times. -/
+/-- The restriction of {lean}`h` to the $`(n + 1)`-simplex of $`\Delta[n + 1] \otimes \Delta[1]`
+whose second projection takes the value $`0` exactly {lean}`j` times. -/
 private noncomputable def face (j : Fin (n + 1 + 2)) : X.PtSimplex (n + 1) x where
   map := yonedaEquiv.symm (prodStdSimplex₁.codimOneSimplex j).val ≫ h.h
   comm := by
@@ -267,7 +291,8 @@ private lemma face_last : face h (Fin.last _) = p := by
   ext : 1
   rw [face_map, prodStdSimplex₁.yonedaEquiv_symm_codimOneSimplex_last, h.h₀]
 
-/-- The restriction of `h` to the `i`th nondegenerate `(n + 2)`-simplex of `Δ[n + 1] ⊗ Δ[1]`. -/
+/-- The restriction of {lean}`h` to the {lean}`i`th nondegenerate $`(n + 2)`-simplex of
+$`\Delta[n + 1] \otimes \Delta[1]`. -/
 private noncomputable def ρ (i : Fin (n + 2)) :
     RelStruct (face h i.castSucc) (face h i.succ) i where
   map := prodStdSimplex₁.ι i ≫ h.h
@@ -291,7 +316,7 @@ private noncomputable def ρ (i : Fin (n + 2)) :
     rw [Category.assoc, prodStdSimplex₁.ι_fst,
       stdSimplex.δ_comp_σ_of_gt (by simpa using hj)]
 
-/-- A homotopy between pointed simplices of a Kan complex gives a `RelStruct₀`. -/
+/-- A homotopy between pointed simplices of a Kan complex gives a {name}`RelStruct₀`. -/
 noncomputable def relStruct₀ [KanComplex X] : RelStruct₀ p q := by
   have (j : Fin (n + 1 + 2)) : RelStruct₀ q (face h j) := by
     induction j using Fin.induction with
@@ -299,9 +324,10 @@ noncomputable def relStruct₀ [KanComplex X] : RelStruct₀ p q := by
     | succ i hi => exact hi.trans (ρ h i).relStruct₀
   exact ((this (Fin.last _)).copy rfl (face_last h)).symm
 
-/-- A homotopy from `p` to `q` between pointed `0`-simplices restricts to an edge from `p` to `q`,
-that is, a `RelStruct₀ q p` (see `SSet.PtSimplex.RelStruct₀.equiv₀`). Unlike
-`SSet.PtSimplex.Homotopy.relStruct₀` in positive dimension, this needs no Kan condition. -/
+/-- A homotopy from {lean}`p` to {lean}`q` between pointed $`0`-simplices restricts to an edge from
+{lean}`p` to {lean}`q`, that is, a {lean}`RelStruct₀ q p` (see
+{name}`SSet.PtSimplex.RelStruct₀.equiv₀`). Unlike {name}`SSet.PtSimplex.Homotopy.relStruct₀` in
+positive dimension, this needs no Kan condition. -/
 noncomputable def relStruct₀Zero {p q : X.PtSimplex 0 x} (h : Homotopy p q) :
     RelStruct₀ q p where
   map := prodStdSimplex₁.ι 0 ≫ h.h
@@ -322,8 +348,8 @@ namespace RelStruct₀
 
 variable {p q : X.PtSimplex n x} (h : RelStruct₀ p q)
 
-/-- The `(n + 1)`-simplex of a `RelStruct₀` is constant on the simplices of `Δ[n + 1]` which miss
-a vertex `v ≥ 2`, or both vertices `0` and `1`. -/
+/-- The $`(n + 1)`-simplex of a {name}`RelStruct₀` is constant on the simplices of $`\Delta[n + 1]`
+which miss a vertex $`v \ge 2`, or both vertices $`0` and $`1`. -/
 private lemma stdSimplex_map_comp_map_eq_const {d : ℕ} (θ : ⦋d⦌ ⟶ ⦋n + 1⦌)
     (hθ : (∃ v : Fin (n + 2), 1 < v ∧ ∀ t, θ.toOrderHom t ≠ v) ∨
       ∀ t, θ.toOrderHom t ≠ 0 ∧ θ.toOrderHom t ≠ 1) :
@@ -342,9 +368,9 @@ private lemma stdSimplex_map_comp_map_eq_const {d : ℕ} (θ : ⦋d⦌ ⟶ ⦋n 
     rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc, hδ, hδ,
       (by simpa using h.δ_castSucc_map : stdSimplex.δ 0 ≫ h.map = p.map), p.δ_map, comp_const]
 
-/-- The collapse `Δ[n] ⊗ Δ[1] ⟶ Δ[n + 1]` of a simplex `(a, b)` whose first component lies in
-`∂Δ[n]` is a simplex `θ` of `Δ[n + 1]` which misses a vertex `v > 1`, or misses both vertices `0`
-and `1`. -/
+/-- The collapse $`\Delta[n] \otimes \Delta[1] \longrightarrow \Delta[n + 1]` of a simplex $`(a, b)`
+whose first component lies in $`\partial\Delta[n]` is a simplex {lean}`θ` of $`\Delta[n + 1]` which
+misses a vertex $`v > 1`, or misses both vertices $`0` and $`1`. -/
 private lemma collapse_boundary_misses_vertex {d : ℕ} {a : Δ[n] _⦋d⦌} (ha : a ∈ (∂Δ[n]).obj _)
     (b : Δ[1] _⦋d⦌) {θ : ⦋d⦌ ⟶ ⦋n + 1⦌}
     (hθ : θ = SimplexCategory.Hom.mk ((prodStdSimplex₁.collapseOrderHom n).comp
@@ -367,9 +393,10 @@ private lemma collapse_boundary_misses_vertex {d : ℕ} {a : Δ[n] _⦋d⦌} (ha
       lia
     · exact fun h' ↦ hat (Fin.succ_injective _ h')
 
-/-- Given `h : RelStruct₀ p q`, the homotopy from `q` to `p` obtained by precomposing the
-`(n + 1)`-simplex of `h` with the map `Δ[n] ⊗ Δ[1] ⟶ Δ[n + 1]` which collapses the edges
-`{k} × Δ[1]` for `k ≠ 0`. -/
+/-- Given {lean}`h : RelStruct₀ p q`, the homotopy from {lean}`q` to {lean}`p` obtained by
+precomposing the $`(n + 1)`-simplex of {lean}`h` with the map
+$`\Delta[n] \otimes \Delta[1] \longrightarrow \Delta[n + 1]` which collapses the edges
+$`\{k\} \times \Delta[1]` for $`k \ne 0`. -/
 noncomputable def homotopy : Homotopy q p where
   h := prodStdSimplex₁.collapse n ≫ h.map
   h₀ := by

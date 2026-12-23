@@ -7,39 +7,47 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Op
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The opposite of a join
 
-The covariant involution `SSet.opFunctor` reverses the order of the vertices of every simplex. A
-simplex of the join `K ⋆ L` splits into an initial segment in `K` and a final segment in `L`;
-reversing its vertices gives a simplex that splits into an initial segment in `Lᵒᵖ` and a final
-segment in `Kᵒᵖ`. Hence `(K ⋆ L)ᵒᵖ ≅ Lᵒᵖ ⋆ Kᵒᵖ` (`SSet.join.opIso`), naturally in `K` and `L` and
-exchanging the two inclusions. This duality exchanges the two variables of the join, so that
-constructions and statements for one factor, such as slices `C_{/p}` built from the joins `X ⋆ K`,
-transfer to the other, such as coslices `C_{p/}` built from the joins `K ⋆ X`.
+The covariant involution {name}`SSet.opFunctor` reverses the order of the vertices of every simplex.
+A simplex of the join $`K \star L` splits into an initial segment in $`K` and a final segment in
+$`L`; reversing its vertices gives a simplex that splits into an initial segment in
+$`L^{\mathrm{op}}` and a final segment in $`K^{\mathrm{op}}`. Hence
+$`(K \star L)^{\mathrm{op}} \cong L^{\mathrm{op}} \star K^{\mathrm{op}}`
+({forward}`SSet.join.opIso`), naturally in $`K` and $`L` and exchanging the two inclusions. This
+duality exchanges the two variables of the join, so that constructions and statements for one
+factor, such as slices $`C_{/p}` built from the joins $`X \star K`, transfer to the other, such as
+coslices $`C_{p/}` built from the joins $`K \star X`.
 
 ## Main definitions
 
-* `SSet.JoinData.op`: the opposite of join data on `X` for `K ⋆ L`, which are join data on `Xᵒᵖ`
-  for `Lᵒᵖ ⋆ Kᵒᵖ`.
-* `SSet.join.opIso`: the isomorphism `(K ⋆ L)ᵒᵖ ≅ Lᵒᵖ ⋆ Kᵒᵖ`.
+* {forward}`SSet.JoinData.op`: the opposite of join data on $`X` for $`K \star L`, which are join
+  data on $`X^{\mathrm{op}}` for $`L^{\mathrm{op}} \star K^{\mathrm{op}}`.
+* {forward}`SSet.join.opIso`: the isomorphism
+  $`(K \star L)^{\mathrm{op}} \cong L^{\mathrm{op}} \star K^{\mathrm{op}}`.
 
 ## Main results
 
-* `SSet.joinFiber_op`: the parts of `Xᵒᵖ` over the vertices of `Δ[1]` along the opposite of
-  `p : X ⟶ Δ[1]` are the opposites of the parts of `X` over the reversed vertices.
-* `SSet.JoinData.op_op`: taking opposite join data is involutive.
-* `SSet.join.homEquiv_opFunctor_map_comp_opIso_hom`: under the universal property of the join,
-  `SSet.join.opIso` corresponds to taking opposite join data.
-* `SSet.join.opFunctor_map_inl_comp_opIso_hom`, `SSet.join.opFunctor_map_inr_comp_opIso_hom`: the
-  isomorphism exchanges the inclusions of the two factors.
-* `SSet.join.opFunctor_map_map_comp_opIso_hom`: the isomorphism is natural in both factors;
-  `SSet.join.opIso_inv_comp_opFunctor_map_map` states this for its inverse.
+* {forward}`SSet.joinFiber_op`: the parts of $`X^{\mathrm{op}}` over the vertices of $`\Delta[1]`
+  along the opposite of $`p : X \longrightarrow \Delta[1]` are the opposites of the parts of $`X`
+  over the reversed vertices.
+* {forward}`SSet.JoinData.op_op`: taking opposite join data is involutive.
+* {forward}`SSet.join.homEquiv_opFunctor_map_comp_opIso_hom`: under the universal property of the
+  join, {forward}`SSet.join.opIso` corresponds to taking opposite join data.
+* {forward}`SSet.join.opFunctor_map_inl_comp_opIso_hom`,
+  {forward}`SSet.join.opFunctor_map_inr_comp_opIso_hom`: the isomorphism exchanges the inclusions of
+  the two factors.
+* {forward}`SSet.join.opFunctor_map_map_comp_opIso_hom`: the isomorphism is natural in both factors;
+  {forward}`SSet.join.opIso_inv_comp_opFunctor_map_map` states this for its inverse.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.8.
+* J. Lurie, _Higher Topos Theory_, §1.2.8.
 -/
 
 public section
@@ -52,8 +60,9 @@ namespace SSet
 
 variable {X Y K L K' L' : SSet.{u}}
 
-/-- The part of `Xᵒᵖ` over the vertex `e'` of `Δ[1]` along the opposite of `p : X ⟶ Δ[1]` is the
-opposite of the part of `X` over the reversed vertex `e`. -/
+/-- The part of $`X^{\mathrm{op}}` over the vertex {lean}`e'` of $`\Delta[1]` along the opposite of
+$`p : X \longrightarrow \Delta[1]` is the opposite of the part of {lean}`X` over the reversed vertex
+{lean}`e`. -/
 lemma joinFiber_op (p : X ⟶ Δ[1]) {e e' : Fin 2} (h : e.rev = e') :
     joinFiber (opFunctor.map p ≫ (stdSimplex.opIso _).hom) e' = (joinFiber p e).op := by
   subst h
@@ -66,20 +75,21 @@ lemma joinFiber_op (p : X ⟶ Δ[1]) {e e' : Fin 2} (h : e.rev = e') :
 
 namespace JoinData
 
-/-- The opposite of join data on `X` for `K ⋆ L`: join data on `Xᵒᵖ` for `Lᵒᵖ ⋆ Kᵒᵖ`, whose map to
-`Δ[1]` is the opposite of the original one, with the two vertices exchanged. -/
+/-- The opposite of join data on {lean}`X` for $`K \star L`: join data on $`X^{\mathrm{op}}` for
+$`L^{\mathrm{op}} \star K^{\mathrm{op}}`, whose map to $`\Delta[1]` is the opposite of the original
+one, with the two vertices exchanged. -/
 def op (d : JoinData X K L) : JoinData X.op L.op K.op where
   p := opFunctor.map d.p ≫ (stdSimplex.opIso _).hom
   left := (Subcomplex.eqToIso (joinFiber_op d.p (by decide))).hom ≫ opFunctor.map d.right
   right := (Subcomplex.eqToIso (joinFiber_op d.p (by decide))).hom ≫ opFunctor.map d.left
 
-/-- The map to `Δ[1]` of the opposite join data is the opposite of the original one. -/
+/-- The map to $`\Delta[1]` of the opposite join data is the opposite of the original one. -/
 @[simp]
 lemma op_p (d : JoinData X K L) : d.op.p = opFunctor.map d.p ≫ (stdSimplex.opIso _).hom :=
   (rfl)
 
-/-- Over the vertex `0`, the opposite join data on `Xᵒᵖ` are the opposite of the map to `L` of the
-original join data. -/
+/-- Over the vertex $`0`, the opposite join data on $`X^{\mathrm{op}}` are the opposite of the map
+to {lean}`L` of the original join data. -/
 @[simp]
 lemma op_left_app (d : JoinData X K L) {n : SimplexCategoryᵒᵖ} (x : X.op.obj n)
     (hx : x ∈ (joinFiber d.op.p 0).obj n) :
@@ -87,8 +97,8 @@ lemma op_left_app (d : JoinData X K L) {n : SimplexCategoryᵒᵖ} (x : X.op.obj
       by rwa [op_p, joinFiber_op d.p (by decide : (1 : Fin 2).rev = 0)] at hx⟩) :=
   (rfl)
 
-/-- Over the vertex `1`, the opposite join data on `Xᵒᵖ` are the opposite of the map to `K` of the
-original join data. -/
+/-- Over the vertex $`1`, the opposite join data on $`X^{\mathrm{op}}` are the opposite of the map
+to {lean}`K` of the original join data. -/
 @[simp]
 lemma op_right_app (d : JoinData X K L) {n : SimplexCategoryᵒᵖ} (x : X.op.obj n)
     (hx : x ∈ (joinFiber d.op.p 1).obj n) :
@@ -96,21 +106,21 @@ lemma op_right_app (d : JoinData X K L) {n : SimplexCategoryᵒᵖ} (x : X.op.ob
       by rwa [op_p, joinFiber_op d.p (by decide : (0 : Fin 2).rev = 1)] at hx⟩) :=
   (rfl)
 
-/-- Taking opposite join data commutes with restriction along a map `g : Y ⟶ X`. -/
+/-- Taking opposite join data commutes with restriction along a map $`g : Y \longrightarrow X`. -/
 @[simp]
 lemma op_precomp (d : JoinData X K L) (g : Y ⟶ X) :
     (d.precomp g).op = d.op.precomp (opFunctor.map g) :=
   ext (by simp) (fun _ _ _ _ ↦ rfl) (fun _ _ _ _ ↦ rfl)
 
-/-- Taking opposite join data commutes with composition with maps `f : K ⟶ K'` and `g : L ⟶ L'`,
-which exchange their roles. -/
+/-- Taking opposite join data commutes with composition with maps $`f : K \longrightarrow K'` and
+$`g : L \longrightarrow L'`, which exchange their roles. -/
 @[simp]
 lemma op_postcomp (d : JoinData X K L) (f : K ⟶ K') (g : L ⟶ L') :
     (d.postcomp f g).op = d.op.postcomp (opFunctor.map g) (opFunctor.map f) :=
   ext (by simp) (fun _ _ _ _ ↦ by simp [opFunctor_map]) (fun _ _ _ _ ↦ by simp [opFunctor_map])
 
 /-- Taking opposite join data twice gives back the original join data, through the involution
-`Xᵒᵖᵒᵖ ≅ X`. -/
+$`X^{opop} \cong X`. -/
 lemma op_op (d : JoinData X K L) :
     d.op.op = (d.precomp (opFunctorCompOpFunctorIso.hom.app X)).postcomp
       (opFunctorCompOpFunctorIso.inv.app K) (opFunctorCompOpFunctorIso.inv.app L) := by
@@ -121,8 +131,9 @@ end JoinData
 
 namespace join
 
-/-- The bijection between the simplices of `(K ⋆ L)ᵒᵖ` and of `Lᵒᵖ ⋆ Kᵒᵖ` underlying
-`SSet.join.opIso`: the opposite of the join data of a simplex, transported along `Δ[n] ≅ Δ[n]ᵒᵖ`. -/
+/-- The bijection between the simplices of $`(K \star L)^{\mathrm{op}}` and of
+$`L^{\mathrm{op}} \star K^{\mathrm{op}}` underlying {forward}`SSet.join.opIso`: the opposite of the
+join data of a simplex, transported along $`\Delta[n] \cong \Delta[n]^{\mathrm{op}}`. -/
 private def opObjEquiv' {n : SimplexCategoryᵒᵖ} : (join K L).op.obj n ≃ (join L.op K.op).obj n where
   toFun x := objEquiv.symm ((objEquiv (opObjEquiv x)).op.precomp (stdSimplex.opIso _).inv)
   invFun y := opObjEquiv.symm (objEquiv.symm
@@ -146,25 +157,29 @@ private def opObjEquiv' {n : SimplexCategoryᵒᵖ} : (join K L).op.obj n ≃ (j
       (opEquivalence.unit_inverse_comp K)).trans (JoinData.postcomp_id _)
 
 variable (K L) in
-/-- **The opposite of a join**: `(K ⋆ L)ᵒᵖ ≅ Lᵒᵖ ⋆ Kᵒᵖ`. A simplex of `(K ⋆ L)ᵒᵖ` is a simplex of
-`K ⋆ L` with its vertices read in reverse order, so its initial segment in `K` becomes a final
-segment in `Kᵒᵖ`, and its final segment in `L` an initial segment in `Lᵒᵖ`. -/
+/-- *The opposite of a join*:
+$`(K \star L)^{\mathrm{op}} \cong L^{\mathrm{op}} \star K^{\mathrm{op}}`. A simplex of
+$`(K \star L)^{\mathrm{op}}` is a simplex of $`K \star L` with its vertices read in reverse order,
+so its initial segment in {lean}`K` becomes a final segment in $`K^{\mathrm{op}}`, and its final
+segment in {lean}`L` an initial segment in $`L^{\mathrm{op}}`. -/
 def opIso : (join K L).op ≅ join L.op K.op :=
   NatIso.ofComponents (fun _ ↦ Equiv.toIso opObjEquiv') fun {n m} f ↦ by
     ext x
     apply objEquiv.injective
     simp [opObjEquiv', op_map, JoinData.op_precomp, stdSimplex.map_comp_opIso_inv]
 
-/-- The join data of the simplex of `Lᵒᵖ ⋆ Kᵒᵖ` corresponding to a simplex `x` of `(K ⋆ L)ᵒᵖ` are
-the opposite of the join data of `x`, transported along `Δ[n] ≅ Δ[n]ᵒᵖ`. -/
+/-- The join data of the simplex of $`L^{\mathrm{op}} \star K^{\mathrm{op}}` corresponding to a
+simplex {lean}`x` of $`(K \star L)^{\mathrm{op}}` are the opposite of the join data of {lean}`x`,
+transported along $`\Delta[n] \cong \Delta[n]^{\mathrm{op}}`. -/
 @[simp]
 lemma objEquiv_opIso_hom_app {n : SimplexCategoryᵒᵖ} (x : (join K L).op.obj n) :
     objEquiv ((opIso K L).hom.app n x) =
       (objEquiv (opObjEquiv x)).op.precomp (stdSimplex.opIso _).inv := by
   simp [opIso, opObjEquiv']
 
-/-- Under the universal property of the join, the opposite `Xᵒᵖ ⟶ (K ⋆ L)ᵒᵖ ≅ Lᵒᵖ ⋆ Kᵒᵖ` of a map
-`G : X ⟶ K ⋆ L` corresponds to the opposite of the join data of `G`. -/
+/-- Under the universal property of the join, the opposite
+$`X^{\mathrm{op}} \to (K \star L)^{\mathrm{op}} \cong L^{\mathrm{op}} \star K^{\mathrm{op}}` of a
+map $`G \colon X \to K \star L` corresponds to the opposite of the join data of {lean}`G`. -/
 lemma homEquiv_opFunctor_map_comp_opIso_hom (G : X ⟶ join K L) :
     homEquiv (opFunctor.map G ≫ (opIso K L).hom) = (homEquiv G).op := by
   rw [← Equiv.eq_symm_apply]
@@ -180,15 +195,16 @@ lemma homEquiv_opFunctor_map_comp_opIso_hom (G : X ⟶ join K L) :
     Equiv.symm_apply_apply]
 
 variable (K L) in
-/-- Under the universal property of the join, the isomorphism `(K ⋆ L)ᵒᵖ ≅ Lᵒᵖ ⋆ Kᵒᵖ` corresponds
-to the opposite of the tautological join data on `K ⋆ L`. -/
+/-- Under the universal property of the join, the isomorphism
+$`(K \star L)^{\mathrm{op}} \cong L^{\mathrm{op}} \star K^{\mathrm{op}}` corresponds to the opposite
+of the tautological join data on $`K \star L`. -/
 @[simp]
 lemma homEquiv_opIso_hom : homEquiv (opIso K L).hom = (univ K L).op := by
   simpa using homEquiv_opFunctor_map_comp_opIso_hom (𝟙 (join K L))
 
 variable (K L) in
-/-- The opposite of the inclusion of `K` into `K ⋆ L` is the inclusion of `Kᵒᵖ` into
-`Lᵒᵖ ⋆ Kᵒᵖ`. -/
+/-- The opposite of the inclusion of {lean}`K` into $`K \star L` is the inclusion of
+$`K^{\mathrm{op}}` into $`L^{\mathrm{op}} \star K^{\mathrm{op}}`. -/
 @[reassoc (attr := simp)]
 lemma opFunctor_map_inl_comp_opIso_hom :
     opFunctor.map (inl K L) ≫ (opIso K L).hom = inr L.op K.op := by
@@ -201,8 +217,8 @@ lemma opFunctor_map_inl_comp_opIso_hom :
       Equiv.symm_apply_apply]
 
 variable (K L) in
-/-- The opposite of the inclusion of `L` into `K ⋆ L` is the inclusion of `Lᵒᵖ` into
-`Lᵒᵖ ⋆ Kᵒᵖ`. -/
+/-- The opposite of the inclusion of {lean}`L` into $`K \star L` is the inclusion of
+$`L^{\mathrm{op}}` into $`L^{\mathrm{op}} \star K^{\mathrm{op}}`. -/
 @[reassoc (attr := simp)]
 lemma opFunctor_map_inr_comp_opIso_hom :
     opFunctor.map (inr K L) ≫ (opIso K L).hom = inl L.op K.op := by
@@ -214,7 +230,8 @@ lemma opFunctor_map_inr_comp_opIso_hom :
   · rw [JoinData.op_left_app, homEquiv_inr_right_app, homEquiv_inl_left_app,
       Equiv.symm_apply_apply]
 
-/-- The isomorphism `(K ⋆ L)ᵒᵖ ≅ Lᵒᵖ ⋆ Kᵒᵖ` is natural in `K` and `L`. -/
+/-- The isomorphism $`(K \star L)^{\mathrm{op}} \cong L^{\mathrm{op}} \star K^{\mathrm{op}}` is
+natural in {lean}`K` and {lean}`L`. -/
 @[reassoc (attr := simp)]
 lemma opFunctor_map_map_comp_opIso_hom (f : K ⟶ K') (g : L ⟶ L') :
     opFunctor.map (map f g) ≫ (opIso K' L').hom =
@@ -223,7 +240,8 @@ lemma opFunctor_map_map_comp_opIso_hom (f : K ⟶ K') (g : L ⟶ L') :
   rw [homEquiv_opFunctor_map_comp_opIso_hom, homEquiv_comp_map, homEquiv_opIso_hom,
     ← JoinData.op_postcomp, ← Category.id_comp (map f g), homEquiv_comp_map, homEquiv_id]
 
-/-- The naturality of the isomorphism `(K ⋆ L)ᵒᵖ ≅ Lᵒᵖ ⋆ Kᵒᵖ`, stated for its inverse. -/
+/-- The naturality of the isomorphism
+$`(K \star L)^{\mathrm{op}} \cong L^{\mathrm{op}} \star K^{\mathrm{op}}`, stated for its inverse. -/
 @[reassoc]
 lemma opIso_inv_comp_opFunctor_map_map (f : K ⟶ K') (g : L ⟶ L') :
     (opIso K L).inv ≫ opFunctor.map (map f g) =

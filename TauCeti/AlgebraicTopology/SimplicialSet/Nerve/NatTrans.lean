@@ -10,30 +10,35 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
 public import TauCeti.CategoryTheory.Functor.Currying
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplicial homotopy of nerves induced by a natural transformation
 
-A natural transformation `η : F ⟶ G` between functors `F G : C ⥤ D` is the same as a functor
-`[1] × C ⥤ D` restricting to `F` and `G` on the two ends, namely
-`Functor.uncurry.obj (ComposableArrows.mk₁ η)`. Since `Δ[1]` is the nerve of `[1]` and the nerve
-preserves products, its nerve is a simplicial homotopy `N C ⊗ Δ[1] ⟶ N D` from `nerveMap F` to
-`nerveMap G` (`CategoryTheory.NatTrans.nerveHomotopy`): an `n`-simplex `(x, s)` of the cylinder,
-a string `x` of `n` composable arrows of `C` together with a monotone map `s : [n] ⟶ [1]`, goes to
-the string of `D` obtained by applying `F` at the positions where `s` is `0` and `G` where it is
-`1`, joined by a component of `η`; its `k`-th vertex is `F.obj (x.obj k)` or `G.obj (x.obj k)`
-according to `s k` (`CategoryTheory.NatTrans.nerveHomotopy_h_app_obj`). Over a vertex `c` of
-`N C`, the homotopy moves along the edge `η.app c`
-(`CategoryTheory.NatTrans.nerveHomotopy_h_app_verticalEdge`).
+A natural transformation $`\eta : F \longrightarrow G` between functors $`F, G : C \to D` is the
+same as a functor $`[1] \times C \to D` restricting to $`F` and $`G` on the two ends, namely
+$`\operatorname{uncurry}(\operatorname{mk}_1(\eta))`. Since $`\Delta[1]` is the nerve of $`[1]` and
+the nerve preserves products, its nerve is a simplicial homotopy
+$`N C \otimes \Delta[1] \longrightarrow N D` from $`\operatorname{nerveMap}(F)` to
+$`\operatorname{nerveMap}(G)` ({forward}`CategoryTheory.NatTrans.nerveHomotopy`): an $`n`-simplex
+$`(x, s)` of the cylinder, a string $`x` of $`n` composable arrows of $`C` together with a monotone
+map $`s : [n] \longrightarrow [1]`, goes to the string of $`D` obtained by applying $`F` at the
+positions where $`s` is $`0` and $`G` where it is $`1`, joined by a component of $`\eta`; its
+$`k`-th vertex is $`F(x(k))` or $`G(x(k))` according to $`s(k)`
+({forward}`CategoryTheory.NatTrans.nerveHomotopy_h_app_obj`). Over a vertex $`c` of $`N C`, the
+homotopy moves along the edge $`\eta_c`
+({forward}`CategoryTheory.NatTrans.nerveHomotopy_h_app_verticalEdge`).
 
 Realized, this is the homotopy of classifying spaces induced by a natural transformation.
 In particular, the unique arrows out of an initial object contract the nerve to its vertex
-(`CategoryTheory.Limits.IsInitial.nerveContraction`).
+({forward}`CategoryTheory.Limits.IsInitial.nerveContraction`).
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, Prop. 2.
-* G. Segal, *Classifying spaces and spectral sequences*, Publ. Math. IHÉS 34 (1968), §2.
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, Prop. 2.
+* G. Segal, _Classifying spaces and spectral sequences_, Publ. Math. IHÉS 34 (1968), §2.
 -/
 
 public section
@@ -46,9 +51,10 @@ namespace CategoryTheory.NatTrans
 
 variable {C D : Type u} [Category.{v} C] [Category.{v} D] {F G : C ⥤ D}
 
-/-- On a simplex `(x, s)` of `N C ⊗ Δ[1]` with `N C`-coordinate `y` and whose `[1]`-coordinate is
-constant at `b`, as on the ends `N C ⊗ {0}` and `N C ⊗ {1}` of the cylinder, the string of `D`
-assigned by the homotopy induced by `η` is the image of `y` under the end `F` or `G` at `b`. -/
+/-- On a simplex $`(x, s)` of $`N C \otimes \Delta[1]` with {forward_lean}`N C`-coordinate {lean}`y`
+and whose $`[1]`-coordinate is constant at {lean}`b`, as on the ends $`N C \otimes \{0\}` and
+$`N C \otimes \{1\}` of the cylinder, the string of {lean}`D` assigned by the homotopy induced by
+{lean}`η` is the image of {lean}`y` under the end {lean}`F` or {lean}`G` at {lean}`b`. -/
 private lemma prod'_comp_uncurry_mk₁_of_asOrderHom_eq (η : F ⟶ G) {m : SimplexCategoryᵒᵖ}
     (x : (nerve C ⊗ Δ[1] : SSet.{max u v}).obj m) {y : (nerve C).obj m} (b : Fin 2)
     (hx : x.1 = y) (hb : ∀ k, stdSimplex.asOrderHom x.2 k = b) :
@@ -57,9 +63,10 @@ private lemma prod'_comp_uncurry_mk₁_of_asOrderHom_eq (η : F ⟶ G) {m : Simp
   rw [stdSimplex.asOrderHom_monotone_functor_eq_const _ b hb, ← hx]
   exact Functor.const_obj_prod'_comp_uncurry_obj _ b x.1
 
-/-- The simplicial homotopy from `nerveMap F` to `nerveMap G` induced by a natural transformation
-`η : F ⟶ G`: the nerve of the functor `[1] × C ⥤ D` given by `η`, precomposed with the
-identification of `N C ⊗ Δ[1]` with the nerve of `[1] × C`. -/
+/-- The simplicial homotopy from {lean}`nerveMap F` to {lean}`nerveMap G` induced by a natural
+transformation $`\eta : F \longrightarrow G`: the nerve of the functor $`[1] \times C \to D` given
+by {lean}`η`, precomposed with the identification of $`N C \otimes \Delta[1]` with the nerve of
+$`[1] \times C`. -/
 noncomputable def nerveHomotopy (η : F ⟶ G) : SSet.Homotopy (nerveMap F) (nerveMap G) :=
   SSet.Homotopy.mk'
     { app _ := ↾fun x ↦ (stdSimplex.asOrderHom x.2).monotone.functor.prod' x.1 ⋙
@@ -74,17 +81,18 @@ noncomputable def nerveHomotopy (η : F ⟶ G) : SSet.Homotopy (nerveMap F) (ner
       rw [NatTrans.comp_app, ConcreteCategory.comp_apply]
       exact prod'_comp_uncurry_mk₁_of_asOrderHom_eq η _ 1 (ι₁_app_fst x) (ι₁_app_snd_apply x))
 
-/-- The homotopy induced by `η` sends an `n`-simplex `(x, s)` of `N C ⊗ Δ[1]` to the string of
-composable arrows of `D` obtained from the string `(s, x)` of `[1] × C` by the functor
-`[1] × C ⥤ D` given by `η`. -/
+/-- The homotopy induced by {lean}`η` sends an $`n`-simplex $`(x, s)` of $`N C \otimes \Delta[1]` to
+the string of composable arrows of {lean}`D` obtained from the string $`(s, x)` of $`[1] \times C`
+by the functor $`[1] \times C \to D` given by {lean}`η`. -/
 lemma nerveHomotopy_h_app (η : F ⟶ G) {m : SimplexCategoryᵒᵖ}
     (x : (nerve C ⊗ Δ[1] : SSet.{max u v}).obj m) :
     η.nerveHomotopy.h.app m x = (stdSimplex.asOrderHom x.2).monotone.functor.prod' x.1 ⋙
       Functor.uncurry.obj (ComposableArrows.mk₁ η) :=
   (rfl)
 
-/-- The `k`-th vertex of the image of an `n`-simplex `(x, s)` of `N C ⊗ Δ[1]` under the homotopy
-induced by `η` is `F.obj (x.obj k)` when `s k = 0` and `G.obj (x.obj k)` otherwise. -/
+/-- The {lean}`k`-th vertex of the image of an {lean}`n`-simplex $`(x, s)` of
+$`N C \otimes \Delta[1]` under the homotopy induced by {lean}`η` is $`F(x(k))` when $`s(k) = 0`
+and $`G(x(k))` otherwise. -/
 @[simp]
 lemma nerveHomotopy_h_app_obj (η : F ⟶ G) {n : ℕ}
     (x : (nerve C ⊗ Δ[1] : SSet.{max u v}) _⦋n⦌) (k : Fin (n + 1)) :
@@ -97,8 +105,9 @@ lemma nerveHomotopy_h_app_obj (η : F ⟶ G) {n : ℕ}
   generalize x.2 k = a
   fin_cases a <;> rfl
 
-/-- Over the vertex of an object `c`, the homotopy induced by `η` moves along the edge `η.app c`:
-it sends the vertical edge `{c} × Δ[1]` of the cylinder to the `1`-simplex `η.app c` of `N D`. -/
+/-- Over the vertex of an object {lean}`c`, the homotopy induced by {lean}`η` moves along the edge
+{lean}`η.app c`: it sends the vertical edge $`\{c\} \times \Delta[1]` of the cylinder to the
+$`1`-simplex {lean}`η.app c` of {forward_lean}`N D`. -/
 lemma nerveHomotopy_h_app_verticalEdge (η : F ⟶ G) (c : C) :
     η.nerveHomotopy.h.app _ (verticalEdge (nerveEquiv.symm c)) =
       (nerve.edgeMk (η.app c)).edge := by
@@ -129,7 +138,7 @@ noncomputable def nerveContraction (hx : IsInitial x) :
     -- `nerveFunctor` is definitionally `nerveMap (𝟭 C)`, the endpoint of `H`.
     (H.h₁.trans (nerveFunctor.map_id (Cat.of C)))
 
-/-- The contraction replaces precisely the vertices at interval coordinate zero by `x`. -/
+/-- The contraction replaces precisely the vertices at interval coordinate zero by {lean}`x`. -/
 @[simp]
 lemma nerveContraction_h_app_obj (hx : IsInitial x) {n : ℕ}
     (p : (nerve C ⊗ Δ[1] : SSet.{max u v}) _⦋n⦌) (k : Fin (n + 1)) :

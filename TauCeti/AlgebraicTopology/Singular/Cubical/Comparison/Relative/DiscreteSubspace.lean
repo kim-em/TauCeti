@@ -8,32 +8,37 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.HomotopyInvariance
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Gluing
 public import TauCeti.AlgebraicTopology.Singular.Cubical.TotallyDisconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical homology relative to a totally disconnected subspace
 
-Let `A` be a totally disconnected subspace of a space `X`, such as a finite set of points of a
-Hausdorff space. Then `A` has no normalized cubical chains of positive dimension
-(`TauCeti.isZero_homology_succ_of_totallyDisconnectedSpace`). So in the long exact sequence of the
-pair `(X, A)` the map `Hₙ(X) ⟶ Hₙ(X, A)` from absolute to relative cubical homology is an
-isomorphism in every degree `n ≥ 2`
-(`TopPair.isIso_homologyMap_cokernel_π_of_totallyDisconnectedSpace`).
+Let $`A` be a totally disconnected subspace of a space $`X`, such as a finite set of points of a
+Hausdorff space. Then $`A` has no normalized cubical chains of positive dimension
+({name}`TauCeti.isZero_homology_succ_of_totallyDisconnectedSpace`). So in the long exact sequence of
+the pair $`(X, A)` the map $`H_n(X) \longrightarrow H_n(X, A)` from absolute to relative cubical
+homology is an isomorphism in every degree $`n \ge 2`
+({forward}`TopPair.isIso_homologyMap_cokernel_π_of_totallyDisconnectedSpace`).
 
-Two consequences concern the top degree of a compact connected manifold `Y` of dimension `d ≥ 2`
-relative to such a subspace `A`.
+Two consequences concern the top degree of a compact connected manifold $`Y` of dimension $`d \ge 2`
+relative to such a subspace $`A`.
 
-* A class of `H_d(Y, A)` is detected in the local homology `H_d(Y, Y ∖ {x})` at any single point
-  `x ∉ A` (`TauCeti.injective_homologyMap_ofSubsetMap_compl_singleton`): through the isomorphism
-  with `H_d(Y)` this is the detection of top-dimensional classes of a compact connected manifold by
-  their local images (`TauCeti.cubicalHomology_ext_of_localHomology`). In particular a class whose
-  local image at one point generates the local homology generates `H_d(Y, A)`.
-* A map `θ : X ⟶ X` homotopic to the identity and carrying a subspace `A` into a totally
-  disconnected subspace `B` carries a generator of `H_d(X, A)` to a generator of `H_d(X, B)`, for
-  `d ≥ 2` (`TauCeti.span_homologyMap_ofSubsetMap_eq_top_of_homotopic`). The homotopy need not
-  respect the subspaces: on `H_d(X)` the map `θ` induces the identity, and every class of
-  `H_d(X, B)` comes from `H_d(X)`.
+* A class of $`H_d(Y, A)` is detected in the local homology $`H_d(Y, Y \setminus \{x\})` at any
+  single point $`x \notin A` ({forward}`TauCeti.injective_homologyMap_ofSubsetMap_compl_singleton`):
+  through the isomorphism with $`H_d(Y)` this is the detection of top-dimensional classes of a
+  compact connected manifold by their local images
+  ({name}`TauCeti.cubicalHomology_ext_of_localHomology`). In particular a class whose local image at
+  one point generates the local homology generates $`H_d(Y, A)`.
+* A map $`\theta : X \longrightarrow X` homotopic to the identity and carrying a subspace $`A` into
+  a totally disconnected subspace $`B` carries a generator of $`H_d(X, A)` to a generator of
+  $`H_d(X, B)`, for $`d \ge 2`
+  ({forward}`TauCeti.span_homologyMap_ofSubsetMap_eq_top_of_homotopic`). The homotopy need not
+  respect the subspaces: on $`H_d(X)` the map $`\theta` induces the identity, and every class of
+  $`H_d(X, B)` comes from $`H_d(X)`.
 
-For the unit sphere `Sⁿ`, `n ≥ 2`, relative to its two poles or to one of them, these say that
+For the unit sphere $`S^n`, $`n \ge 2`, relative to its two poles or to one of them, these say that
 the relative top homology injects into the local homology at every other point, and that a map
 collapsing the poles to one of them and homotopic to the identity carries a generator relative
 to the poles to a generator relative to that pole. This is how a fundamental class of the
@@ -42,18 +47,19 @@ the class of the top cell.
 
 ## Main results
 
-* `TopPair.isIso_homologyMap_cokernel_π_of_totallyDisconnectedSpace`: `Hₙ(X) ≅ Hₙ(X, A)` for
-  `n ≥ 2`.
-* `TopPair.surjective_homologyMap_cokernel_π_ofSubset`: for a totally disconnected subset `A`,
-  every class of `Hₙ(X, A)`, `n ≥ 2`, comes from `Hₙ(X)`.
-* `TauCeti.injective_homologyMap_ofSubsetMap_compl_singleton`: `H_d(Y, A) ⟶ H_d(Y, Y ∖ {x})` is
-  injective on a compact connected `d`-manifold, `d ≥ 2`.
-* `TauCeti.span_homologyMap_ofSubsetMap_eq_top_of_homotopic`: a map homotopic to the identity
-  carries generators of `H_d(X, A)` to generators of `H_d(X, B)`.
+* {forward}`TopPair.isIso_homologyMap_cokernel_π_of_totallyDisconnectedSpace`:
+  $`H_n(X) \cong H_n(X, A)` for $`n \ge 2`.
+* {forward}`TopPair.surjective_homologyMap_cokernel_π_ofSubset`: for a totally disconnected subset
+  $`A`, every class of $`H_n(X, A)`, $`n \ge 2`, comes from $`H_n(X)`.
+* {forward}`TauCeti.injective_homologyMap_ofSubsetMap_compl_singleton`:
+  $`H_d(Y, A) \longrightarrow H_d(Y, Y \setminus \{x\})` is injective on a compact connected
+  $`d`-manifold, $`d \ge 2`.
+* {forward}`TauCeti.span_homologyMap_ofSubsetMap_eq_top_of_homotopic`: a map homotopic to the
+  identity carries generators of $`H_d(X, A)` to generators of $`H_d(X, B)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.1 (the long exact
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.1 (the long exact
   sequence of a pair) and Section 3.3, Lemma 3.27.
 -/
 
@@ -71,10 +77,10 @@ open TauCeti
 
 variable (k : Type u) [Ring k]
 
-/-- **Homology relative to a totally disconnected subspace.** If the subspace `A` of a pair
-`(X, A)` is totally disconnected, then the map `Hₙ(X) ⟶ Hₙ(X, A)` from absolute to relative cubical
-homology is an isomorphism in every degree `n ≥ 2`: in the long exact sequence of the pair it sits
-between `Hₙ(A)` and `Hₙ₋₁(A)`, which vanish. -/
+/-- *Homology relative to a totally disconnected subspace.* If the subspace $`A` of a pair $`(X, A)`
+is totally disconnected, then the map $`H_n(X) \longrightarrow H_n(X, A)` from absolute to relative
+cubical homology is an isomorphism in every degree $`n \ge 2`: in the long exact sequence of the
+pair it sits between $`H_n(A)` and $`H_{n-1}(A)`, which vanish. -/
 theorem isIso_homologyMap_cokernel_π_of_totallyDisconnectedSpace (P : TopPair.{u})
     [TotallyDisconnectedSpace P.snd] (n : ℕ) :
     IsIso (homologyMap (cokernel.π ((normalizedCubicalChainComplex k).map P.map)) (n + 2)) := by
@@ -89,9 +95,9 @@ theorem isIso_homologyMap_cokernel_π_of_totallyDisconnectedSpace (P : TopPair.{
       ((isZero_homology_succ_of_totallyDisconnectedSpace k P.snd n).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- **Relative classes over a totally disconnected subset are absolute.** If the subset `A ⊆ X` is
-totally disconnected, then every class of `Hₙ(X, A)`, `n ≥ 2`, is the image of a class of
-`Hₙ(X)`. -/
+/-- *Relative classes over a totally disconnected subset are absolute.* If the subset
+$`A \subseteq X` is totally disconnected, then every class of $`H_n(X, A)`, $`n \ge 2`, is the image
+of a class of $`H_n(X)`. -/
 theorem surjective_homologyMap_cokernel_π_ofSubset {X : TopCat.{u}} (A : Set X)
     [TotallyDisconnectedSpace A] (n : ℕ) :
     Function.Surjective (homologyMap (cokernel.π
@@ -111,10 +117,11 @@ variable {k : Type u} [Ring k] {Y : Type u} [TopologicalSpace Y] [T2Space Y] [Co
   [PathConnectedSpace Y] {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [ChartedSpace E Y] {d : ℕ}
 
-/-- **Top homology relative to a totally disconnected subspace is detected at one point.** Let `Y`
-be a compact, Hausdorff, path-connected space modelled on a real normed space of dimension
-`d ≥ 2`, and `A ⊆ Y` a totally disconnected subspace missing the point `x`. Then the map
-`H_d(Y, A) ⟶ H_d(Y, Y ∖ {x})` to the local cubical homology at `x` is injective. -/
+/-- *Top homology relative to a totally disconnected subspace is detected at one point.* Let
+{lean}`Y` be a compact, Hausdorff, path-connected space modelled on a real normed space of dimension
+$`d \ge 2`, and $`A \subseteq Y` a totally disconnected subspace missing the point {lean}`x`. Then
+the map $`H_d(Y, A) \longrightarrow H_d(Y, Y \setminus \{x\})` to the local cubical homology at
+{lean}`x` is injective. -/
 theorem injective_homologyMap_ofSubsetMap_compl_singleton (hd : Module.finrank ℝ E = d)
     (hd₂ : 2 ≤ d) {A : Set (TopCat.of Y)} [TotallyDisconnectedSpace A] {x : TopCat.of Y}
     (hx : MapsTo (𝟙 (TopCat.of Y)) A ({x}ᶜ : Set (TopCat.of Y))) :
@@ -141,10 +148,11 @@ section Homotopic
 
 variable {k : Type u} [Ring k] {X : TopCat.{u}}
 
-/-- **A map homotopic to the identity carries relative generators to relative generators.** Let
-`θ : X ⟶ X` be homotopic to the identity and carry `A ⊆ X` into a totally disconnected subspace
-`B`. In every degree `d ≥ 2`, if `ζ` generates `H_d(X, A)`, then its image under `θ` generates
-`H_d(X, B)`. The homotopy need not respect the subspaces. -/
+/-- *A map homotopic to the identity carries relative generators to relative generators.* Let
+$`\theta : X \longrightarrow X` be homotopic to the identity and carry $`A \subseteq X` into a
+totally disconnected subspace {lean}`B`. In every degree $`d \ge 2`, if {lean}`ζ` generates
+$`H_d(X, A)`, then its image under {lean}`θ` generates $`H_d(X, B)`. The homotopy need not respect
+the subspaces. -/
 theorem span_homologyMap_ofSubsetMap_eq_top_of_homotopic {A B : Set X}
     [TotallyDisconnectedSpace B] {θ : X ⟶ X} (hθ : θ.hom.Homotopic (ContinuousMap.id X))
     (hAB : MapsTo θ A B) {d : ℕ} (hd₂ : 2 ≤ d)

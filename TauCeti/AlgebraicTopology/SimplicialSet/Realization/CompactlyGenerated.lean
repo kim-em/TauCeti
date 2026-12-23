@@ -11,29 +11,35 @@ public import TauCeti.Topology.Category.CompactlyGenerated.CartesianClosed
 import TauCeti.AlgebraicTopology.SimplicialSet.Realization.CWComplex
 import TauCeti.Topology.Category.CompactlyGenerated.CWComplex
 
+set_option doc.verso true
+
 /-!
 # Products of simplicial realizations in compactly generated spaces
 
-The geometric realization of a simplicial set is compactly generated. The realization functor
-with values in compactly generated spaces preserves finite products. In particular, its binary
-product comparison gives a homeomorphism from `|X ⊗ Y|` to the Kelley product of `|X|` and `|Y|`.
-Use `CompactlyGenerated.homeoOfIso` on
-`CartesianMonoidalCategory.prodComparisonIso SSet.toCompactlyGenerated X Y` for the homeomorphism.
+The geometric realization of a simplicial set is compactly generated. The realization functor with
+values in compactly generated spaces preserves finite products. In particular, its binary product
+comparison gives a homeomorphism from $`|X \otimes Y|` to the Kelley product of $`|X|` and $`|Y|`.
+Use {name}`CompactlyGenerated.homeoOfIso` on
+{forward_lean (ns := CategoryTheory)}`CartesianMonoidalCategory.prodComparisonIso SSet.toCompactlyGenerated X Y`
+for the homeomorphism.
 
-The binary comparison uses `SSet.prodComparison_toTop_bijective` and the homeomorphism for
+The binary comparison uses {name}`SSet.prodComparison_toTop_bijective` and the homeomorphism for
 locally compact factors. Each projection of a compact Hausdorff test map into the Kelley product
 lands in the realization of a finite simplicial subcomplex by
-`SSet.exists_finite_subcomplex_of_isCompact`. The comparison on these finite subcomplexes then
+{name}`SSet.exists_finite_subcomplex_of_isCompact`. The comparison on these finite subcomplexes then
 computes the inverse on that test map.
 
 The comparison commutes with projections and is natural by
-`CartesianMonoidalCategory.prodComparison_fst`, `CartesianMonoidalCategory.prodComparison_snd`
-and `CartesianMonoidalCategory.prodComparison_natural`. The diagonal and paired basepoint maps
-are preserved by `Functor.map_lift_prodComparison`.
+{name (full := CategoryTheory.CartesianMonoidalCategory.prodComparison_fst)}`CartesianMonoidalCategory.prodComparison_fst`,
+{name (full := CategoryTheory.CartesianMonoidalCategory.prodComparison_snd)}`CartesianMonoidalCategory.prodComparison_snd`
+and
+{name (full := CategoryTheory.CartesianMonoidalCategory.prodComparison_natural)}`CartesianMonoidalCategory.prodComparison_natural`.
+The diagonal and paired basepoint maps are preserved by
+{name (full := CategoryTheory.Functor.map_lift_prodComparison)}`Functor.map_lift_prodComparison`.
 
 ## References
 
-* J. Milnor, *The geometric realization of a semi-simplicial complex*, Ann. of Math. 65 (1957).
+* J. Milnor, _The geometric realization of a semi-simplicial complex_, Ann. of Math. 65 (1957).
 -/
 
 public section

@@ -7,40 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Coefficients
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients in relative cubical homology
 
-A ring homomorphism `φ : k →+* k'` applies coefficientwise to normalized cubical chains
-(`TauCeti.NormalizedCubicalChain.mapRingHom`), commuting with boundaries and push-forwards. So it
-carries relative cycles of a pair `(X, A)` to relative cycles and relative boundaries to relative
-boundaries, and induces a `φ`-semilinear map on relative cubical homology
+A ring homomorphism $`\varphi` from $`k` to $`k'` applies coefficientwise to normalized cubical
+chains ({name}`TauCeti.NormalizedCubicalChain.mapRingHom`), commuting with boundaries and
+push-forwards. So it carries relative cycles of a pair $`(X, A)` to relative cycles and relative
+boundaries to relative boundaries, and induces a $`\varphi`-semilinear map on relative cubical
+homology
 
-`φ_* : Hₙ(X, A; k) → Hₙ(X, A; k')`
+$`\varphi_* : H_n(X, A; k) \to H_n(X, A; k')`
 
-(`TopPair.cubicalHomologyMapRingHom`). It is characterized by its effect on representatives: if a
-chain `c` represents `μ`, then `φ c` represents `φ_* μ`
-(`TopPair.IsCubicalRepresentative.mapRingHom`). For instance the class of a relative cube goes to
-the class of the same cube (`NormalizedCubicalChain.mapRingHom_ofCube`).
+({forward}`TopPair.cubicalHomologyMapRingHom`). It is characterized by its effect on
+representatives: if a chain $`c` represents $`\mu`, then $`\varphi c` represents $`\varphi_* \mu`
+({forward}`TopPair.IsCubicalRepresentative.mapRingHom`). For instance the class of a relative cube
+goes to the class of the same cube
+({name (full := TauCeti.NormalizedCubicalChain.mapRingHom_ofCube)}`NormalizedCubicalChain.mapRingHom_ofCube`).
 
-The map is natural in maps of pairs (`TopPair.cubicalHomologyMapRingHom_homologyMap`) and
-functorial in the ring homomorphism (`TopPair.cubicalHomologyMapRingHom_id`,
-`TopPair.cubicalHomologyMapRingHom_comp`). With `φ = ℤ →+* R` it carries integral classes, such
-as integral fundamental classes of manifolds relative to their boundary, to classes with
-coefficients in any ring.
+The map is natural in maps of pairs ({forward}`TopPair.cubicalHomologyMapRingHom_homologyMap`) and
+functorial in the ring homomorphism ({forward}`TopPair.cubicalHomologyMapRingHom_id`,
+{forward}`TopPair.cubicalHomologyMapRingHom_comp`). With $`\varphi` the ring homomorphism from
+$`\mathbb{Z}` to $`R` it carries integral classes, such as integral fundamental classes of manifolds
+relative to their boundary, to classes with coefficients in any ring.
 
 ## Main definitions
 
-* `TopPair.cubicalHomologyMapRingHom`: change of coefficients on relative cubical homology.
+* {forward}`TopPair.cubicalHomologyMapRingHom`: change of coefficients on relative cubical homology.
 
 ## Main results
 
-* `TopPair.IsCubicalRepresentative.mapRingHom`: change of coefficients on representatives.
-* `TopPair.cubicalHomologyMapRingHom_homologyMap`: naturality in maps of pairs.
+* {forward}`TopPair.IsCubicalRepresentative.mapRingHom`: change of coefficients on representatives.
+* {forward}`TopPair.cubicalHomologyMapRingHom_homologyMap`: naturality in maps of pairs.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -98,7 +103,7 @@ private theorem IsCubicalRepresentative.mapRingHom_unique (φ : k →+* k')
 
 variable (P) in
 /-- The value of change of coefficients on a class, through the representative chosen by
-`TopPair.exists_isCubicalRepresentative`. -/
+{name}`TopPair.exists_isCubicalRepresentative`. -/
 private def cubicalHomologyMapRingHomFun (φ : k →+* k') (n : ℕ)
     (μ : (P.cubicalChainComplex k).homology n) : (P.cubicalChainComplex k').homology n :=
   (exists_isCubicalRepresentative_mapRingHom φ
@@ -117,10 +122,10 @@ private theorem isCubicalRepresentative_cubicalHomologyMapRingHomFun (φ : k →
   rwa [IsCubicalRepresentative.mapRingHom_unique φ h hc hν hd] at hν
 
 variable (P) in
-/-- **Change of coefficients in relative cubical homology.** A ring homomorphism `φ : k →+* k'`
-induces the `φ`-semilinear map `Hₙ(X, A; k) → Hₙ(X, A; k')` sending the class of a relative cycle
-`c` to the class of the relative cycle `φ c`, with coefficients changed along `φ`
-(`TopPair.IsCubicalRepresentative.mapRingHom`). -/
+/-- *Change of coefficients in relative cubical homology.* A ring homomorphism {lean}`φ : k →+* k'`
+induces the {lean}`φ`-semilinear map $`H_n(X, A; k) \to H_n(X, A; k')` sending the class of a
+relative cycle $`c` to the class of the relative cycle $`\varphi c`, with coefficients changed along
+{lean}`φ` ({forward}`TopPair.IsCubicalRepresentative.mapRingHom`). -/
 def cubicalHomologyMapRingHom (φ : k →+* k') (n : ℕ) :
     (P.cubicalChainComplex k).homology n →ₛₗ[φ] (P.cubicalChainComplex k').homology n where
   toFun := cubicalHomologyMapRingHomFun P φ n
@@ -137,8 +142,9 @@ def cubicalHomologyMapRingHom (φ : k →+* k') (n : ℕ) :
     exact (map_smulₛₗ (NormalizedCubicalChain.mapRingHom P.fst φ n) a c).symm ▸
       (isCubicalRepresentative_cubicalHomologyMapRingHomFun φ hc).smul (φ a)
 
-/-- **Change of coefficients on representatives.** If the chain `c` represents the relative class
-`μ`, then the chain `φ c`, with coefficients changed along `φ`, represents `φ_* μ`. -/
+/-- *Change of coefficients on representatives.* If the chain {lean}`c` represents the relative
+class {lean}`μ`, then the chain $`\varphi c`, with coefficients changed along {lean}`φ`, represents
+$`\varphi_* \mu`. -/
 theorem IsCubicalRepresentative.mapRingHom (φ : k →+* k')
     {c : NormalizedCubicalChain P.fst k n} {μ : (P.cubicalChainComplex k).homology n}
     (h : P.IsCubicalRepresentative k c μ) :
@@ -146,7 +152,9 @@ theorem IsCubicalRepresentative.mapRingHom (φ : k →+* k')
       (P.cubicalHomologyMapRingHom φ n μ) :=
   isCubicalRepresentative_cubicalHomologyMapRingHomFun φ h
 
-/-- `φ_* μ` is the class represented by `φ c` for any representative `c` of `μ`. -/
+/-- $`\varphi_* \mu` is the class represented by $`\varphi c` for any representative {lean}`c` of
+{lean}`μ`.
+-/
 theorem cubicalHomologyMapRingHom_eq_of_isCubicalRepresentative (φ : k →+* k')
     {c : NormalizedCubicalChain P.fst k n} {μ : (P.cubicalChainComplex k).homology n}
     (h : P.IsCubicalRepresentative k c μ) {ν : (P.cubicalChainComplex k').homology n}
@@ -179,7 +187,7 @@ theorem cubicalHomologyMapRingHom_comp (φ : k →+* k') (ψ : k' →+* k'') (n 
   rw [e]
   exact (hc.mapRingHom φ).mapRingHom ψ
 
-/-- **Change of coefficients is natural in maps of pairs**: it commutes with the maps of relative
+/-- *Change of coefficients is natural in maps of pairs*: it commutes with the maps of relative
 cubical homology induced by a map of pairs. -/
 theorem cubicalHomologyMapRingHom_homologyMap {P' : TopPair.{u}} (f : P ⟶ P') (φ : k →+* k')
     (n : ℕ) (μ : (P.cubicalChainComplex k).homology n) :

@@ -7,52 +7,63 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Coslice
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Associator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated slices and coslices
 
-Let `p : K ⟶ C` be a diagram. A diagram `q : L ⟶ C_{p/}` in its coslice corresponds to a map
-`r : K ⋆ L ⟶ C` extending `p`, and the coslice of `C_{p/}` under `q` is the coslice of `C` under
-`r`: maps from `X` to either are maps from the triple join of `K`, `L` and `X` to `C` that extend
-`r`, with the two bracketings identified by `SSet.join.associator`. Dually, a diagram
-`q : L ⟶ C_{/p}` corresponds to a map `r : L ⋆ K ⟶ C`, and the slice of `C_{/p}` over `q` is the
-slice of `C` over `r`.
+Let $`p : K \longrightarrow C` be a diagram. A diagram $`q : L \longrightarrow C_{p/}` in its
+coslice corresponds to a map $`r : K \star L \longrightarrow C` extending $`p`, and the coslice of
+$`C_{p/}` under $`q` is the coslice of $`C` under $`r`: maps from $`X` to either are maps from the
+triple join of $`K`, $`L` and $`X` to $`C` that extend $`r`, with the two bracketings identified by
+{name}`SSet.join.associator`. Dually, a diagram $`q : L \longrightarrow C_{/p}` corresponds to a map
+$`r : L \star K \longrightarrow C`, and the slice of $`C_{/p}` over $`q` is the slice of $`C` over
+$`r`.
 
-Under these identifications the projection `(C_{p/})_{q/} ⟶ C_{p/}` is the restriction of cocones
-along `K ⟶ K ⋆ L`, and the maps induced by maps of `K`, `L` and `C` agree. This allows one to
-replace lifting problems for iterated slices by lifting problems for slices over a join.
+Under these identifications the projection $`(C_{p/})_{q/} \longrightarrow C_{p/}` is the
+restriction of cocones along $`K \longrightarrow K \star L`, and the maps induced by maps of $`K`,
+$`L` and $`C` agree. This allows one to replace lifting problems for iterated slices by lifting
+problems for slices over a join.
 
-A family `F : A ⟶ C_{/p}` of cones over `p` is itself a diagram `A ⋆ K ⟶ C`, with cocones
-`SSet.slice.under F`, and dually a family `G : B ⟶ C_{p/}` of cocones has cones
-`SSet.coslice.over G`. Cocones under `F` lying over `G` and cones over `G` lying over `F` are both
-maps `A ⋆ K ⋆ B ⟶ C` (`SSet.slice.under.exchange`).
+A family $`F : A \longrightarrow C_{/p}` of cones over $`p` is itself a diagram
+$`A \star K \longrightarrow C`, with cocones {forward_lean}`SSet.slice.under F`, and dually a family
+$`G : B \longrightarrow C_{p/}` of cocones has cones {forward_lean}`SSet.coslice.over G`. Cocones
+under $`F` lying over $`G` and cones over $`G` lying over $`F` are both maps
+$`A \star K \star B \longrightarrow C` ({forward}`SSet.slice.under.exchange`).
 
 ## Main definitions
 
-* `SSet.coslice.iteratedIso q`: the isomorphism `(C_{p/})_{q/} ≅ C_{r/}`.
-* `SSet.slice.iteratedIso q`: the isomorphism `(C_{/p})_{/q} ≅ C_{/r}`.
-* `SSet.slice.under F`, `SSet.coslice.over G`: cocones under a family of cones and cones over a
-  family of cocones, with restriction maps `under.map` and `over.map` and projections `under.π` to
-  `C_{p/}` and `over.π` to `C_{/p}`.
-* `SSet.slice.under.exchange`: the exchange bijection, and `SSet.slice.under.toOver` its effect on
-  vertices.
+* {forward_lean}`SSet.coslice.iteratedIso q`: the isomorphism $`(C_{p/})_{q/} \cong C_{r/}`.
+* {forward_lean}`SSet.slice.iteratedIso q`: the isomorphism $`(C_{/p})_{/q} \cong C_{/r}`.
+* {forward_lean}`SSet.slice.under F`, {forward_lean}`SSet.coslice.over G`: cocones under a family of
+  cones and cones over a family of cocones, with restriction maps
+  {forward (full := SSet.slice.under.map)}`under.map` and
+  {forward (full := SSet.coslice.over.map)}`over.map` and projections
+  {forward (full := SSet.slice.under.π)}`under.π` to $`C_{p/}` and
+  {forward (full := SSet.coslice.over.π)}`over.π` to $`C_{/p}`.
+* {forward}`SSet.slice.under.exchange`: the exchange bijection, and
+  {forward}`SSet.slice.under.toOver` its effect on vertices.
 
 ## Main results
 
-* `SSet.coslice.homEquiv_comp_iteratedIso_hom_coe`, `SSet.slice.homEquiv_comp_iteratedIso_hom_coe`:
-  the isomorphisms under the universal properties of slices and joins.
-* `SSet.coslice.iteratedIso_hom_map_inl`, `SSet.slice.iteratedIso_hom_map_inr`: the projection of
-  the iterated (co)slice to the (co)slice is restriction along the inclusion of `K` into the join.
-* `SSet.coslice.iteratedIso_hom_map_inr`: pushing a cocone of the iterated coslice forward to `C`
-  is restriction along the inclusion of `L` into the join.
-* `SSet.coslice.iteratedIso_hom_π`, `SSet.slice.iteratedIso_hom_π`: the isomorphisms are compatible
-  with the projections to `C`.
-* `SSet.coslice.map_map_comp_iteratedIso_hom`, `SSet.slice.map_map_comp_iteratedIso_hom`: they are
-  natural in `K`, `L` and `C`.
+* {forward}`SSet.coslice.homEquiv_comp_iteratedIso_hom_coe`,
+  {forward}`SSet.slice.homEquiv_comp_iteratedIso_hom_coe`: the isomorphisms under the universal
+  properties of slices and joins.
+* {forward}`SSet.coslice.iteratedIso_hom_map_inl`, {forward}`SSet.slice.iteratedIso_hom_map_inr`:
+  the projection of the iterated (co)slice to the (co)slice is restriction along the inclusion of
+  $`K` into the join.
+* {forward}`SSet.coslice.iteratedIso_hom_map_inr`: pushing a cocone of the iterated coslice forward
+  to $`C` is restriction along the inclusion of $`L` into the join.
+* {forward}`SSet.coslice.iteratedIso_hom_π`, {forward}`SSet.slice.iteratedIso_hom_π`: the
+  isomorphisms are compatible with the projections to $`C`.
+* {forward}`SSet.coslice.map_map_comp_iteratedIso_hom`,
+  {forward}`SSet.slice.map_map_comp_iteratedIso_hom`: they are natural in $`K`, $`L` and $`C`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.9, §2.1.2 and the proof of Proposition 4.2.3.4.
+* J. Lurie, _Higher Topos Theory_, §1.2.9, §2.1.2 and the proof of Proposition 4.2.3.4.
 -/
 
 public section
@@ -67,8 +78,10 @@ variable {X Y K L C K' L' C' : SSet.{u}} {p : K ⟶ C} {p' : K' ⟶ C'}
 
 namespace coslice
 
-/-- Maps `X ⟶ (C_{p/})_{q/}` correspond to maps `K ⋆ (L ⋆ X) ⟶ C` extending the map `r : K ⋆ L ⟶ C`
-given by `q`, and hence, through the associator, to maps `(K ⋆ L) ⋆ X ⟶ C` extending `r`. -/
+/-- Maps $`X \longrightarrow (C_{p/})_{q/}` correspond to maps
+$`K \star (L \star X) \longrightarrow C` extending the map $`r : K \star L \longrightarrow C` given
+by {lean}`q`, and hence, through the associator, to maps $`(K \star L) \star X \longrightarrow C`
+extending $`r`. -/
 private noncomputable def iteratedHomEquiv (q : L ⟶ coslice p) :
     (X ⟶ coslice q) ≃
       {τ : join (join K L) X ⟶ C // join.inl (join K L) X ≫ τ = (homEquiv q).val} where
@@ -81,20 +94,23 @@ private noncomputable def iteratedHomEquiv (q : L ⟶ coslice p) :
   left_inv F := hom_ext (hom_ext (by simp))
   right_inv τ := Subtype.ext (by simp)
 
-/-- The map `(K ⋆ L) ⋆ X ⟶ C` corresponding to `F : X ⟶ (C_{p/})_{q/}` is the rebracketed map
-given by two applications of `homEquiv`. -/
+/-- The map $`(K \star L) \star X \longrightarrow C` corresponding to
+$`F : X \longrightarrow (C_{p/})_{q/}` is the rebracketed map given by two applications of
+{name}`homEquiv`. -/
 private lemma iteratedHomEquiv_apply_coe (q : L ⟶ coslice p) (F : X ⟶ coslice q) :
     (iteratedHomEquiv q F).val = (join.associator K L X).hom ≫ (homEquiv (homEquiv F).val).val :=
   (rfl)
 
-/-- The map `(K ⋆ L) ⋆ X ⟶ C` corresponding to a map `X ⟶ (C_{p/})_{q/}` is natural in `X`. -/
+/-- The map $`(K \star L) \star X \longrightarrow C` corresponding to a map
+$`X \longrightarrow (C_{p/})_{q/}` is natural in {lean}`X`. -/
 private lemma iteratedHomEquiv_comp_coe {q : L ⟶ coslice p} (f : Y ⟶ X) (F : X ⟶ coslice q) :
     (iteratedHomEquiv q (f ≫ F)).val =
       join.map (𝟙 (join K L)) f ≫ (iteratedHomEquiv q F).val := by
   simp [iteratedHomEquiv, ← join.map_id]
 
-/-- **Iterated coslices**: for a diagram `q : L ⟶ C_{p/}` corresponding to `r : K ⋆ L ⟶ C`, the
-coslice of `C_{p/}` under `q` is the coslice `C_{r/}`. -/
+/-- *Iterated coslices*: for a diagram $`q : L \longrightarrow C_{p/}` corresponding to
+$`r : K \star L \longrightarrow C`, the coslice of $`C_{p/}` under {lean}`q` is the coslice
+$`C_{r/}`. -/
 noncomputable def iteratedIso (q : L ⟶ coslice p) : coslice q ≅ coslice (homEquiv q).val where
   hom := homEquiv.symm (iteratedHomEquiv q (𝟙 _))
   inv := (iteratedHomEquiv q).symm (homEquiv (𝟙 _))
@@ -105,8 +121,9 @@ noncomputable def iteratedIso (q : L ⟶ coslice p) : coslice q ≅ coslice (hom
     rw [homEquiv_comp_coe, Equiv.apply_symm_apply, ← iteratedHomEquiv_comp_coe, Category.comp_id,
       Equiv.apply_symm_apply])
 
-/-- The map `(K ⋆ L) ⋆ X ⟶ C` corresponding to the image of `F : X ⟶ (C_{p/})_{q/}` in `C_{r/}` is
-the map `K ⋆ (L ⋆ X) ⟶ C` corresponding to `F`, rebracketed. -/
+/-- The map $`(K \star L) \star X \longrightarrow C` corresponding to the image of
+$`F : X \longrightarrow (C_{p/})_{q/}` in $`C_{r/}` is the map
+$`K \star (L \star X) \longrightarrow C` corresponding to {lean}`F`, rebracketed. -/
 @[simp high]
 lemma homEquiv_comp_iteratedIso_hom_coe (q : L ⟶ coslice p) (F : X ⟶ coslice q) :
     (homEquiv (F ≫ (iteratedIso q).hom)).val =
@@ -115,8 +132,9 @@ lemma homEquiv_comp_iteratedIso_hom_coe (q : L ⟶ coslice p) (F : X ⟶ coslice
     Category.comp_id, iteratedHomEquiv_apply_coe]
 
 -- Not `@[simp]`: the naturality of the universal property rewrites the left-hand side.
-/-- The map `K ⋆ (L ⋆ X) ⟶ C` corresponding to the image of `F : X ⟶ C_{r/}` in `(C_{p/})_{q/}` is
-the map `(K ⋆ L) ⋆ X ⟶ C` corresponding to `F`, rebracketed. -/
+/-- The map $`K \star (L \star X) \longrightarrow C` corresponding to the image of
+$`F : X \longrightarrow C_{r/}` in $`(C_{p/})_{q/}` is the map
+$`(K \star L) \star X \longrightarrow C` corresponding to {lean}`F`, rebracketed. -/
 lemma homEquiv_homEquiv_comp_iteratedIso_inv_coe (q : L ⟶ coslice p)
     (F : X ⟶ coslice (homEquiv q).val) :
     (homEquiv (homEquiv (F ≫ (iteratedIso q).inv)).val).val =
@@ -124,8 +142,8 @@ lemma homEquiv_homEquiv_comp_iteratedIso_inv_coe (q : L ⟶ coslice p)
   rw [Iso.eq_inv_comp, ← homEquiv_comp_iteratedIso_hom_coe, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
 
-/-- The projection of the iterated coslice `(C_{p/})_{q/}` to `C_{p/}` is the restriction of cocones
-along the inclusion of `K` into `K ⋆ L`. -/
+/-- The projection of the iterated coslice $`(C_{p/})_{q/}` to $`C_{p/}` is the restriction of
+cocones along the inclusion of {lean}`K` into $`K \star L`. -/
 @[reassoc]
 lemma iteratedIso_hom_map_inl (q : L ⟶ coslice p) :
     (iteratedIso q).hom ≫ map (join.inl K L) (𝟙 C) (by simp [(homEquiv q).property]) = π q := by
@@ -134,9 +152,9 @@ lemma iteratedIso_hom_map_inl (q : L ⟶ coslice p) :
   rw [homEquiv_comp_map_coe, homEquiv_comp_iteratedIso_hom_coe, ← Category.id_comp (π q), comp_π]
   simp [join.map_inl_id_associator_hom_assoc]
 
-/-- Under the identification of iterated coslices, pushing a cocone under `q : L ⟶ C_{p/}`
-forward to `C` is restricting the corresponding cocone along the inclusion of `L` into
-`K ⋆ L`. -/
+/-- Under the identification of iterated coslices, pushing a cocone under
+$`q : L \longrightarrow C_{p/}` forward to {lean}`C` is restricting the corresponding cocone along
+the inclusion of {lean}`L` into $`K \star L`. -/
 @[reassoc]
 lemma iteratedIso_hom_map_inr (q : L ⟶ coslice p) :
     (iteratedIso q).hom ≫ map (q := q ≫ π p) (join.inr K L) (𝟙 C) (by simp) =
@@ -147,25 +165,29 @@ lemma iteratedIso_hom_map_inr (q : L ⟶ coslice p) :
     homEquiv_comp_map_coe, join.map_id, Category.id_comp, Category.comp_id, comp_π,
     ← join.inr_associator_inv_assoc, Iso.inv_hom_id_assoc]
 
-/-- The iterated coslice `(C_{p/})_{q/}` and the coslice `C_{r/}` have the same projection to
-`C`. -/
+/-- The iterated coslice $`(C_{p/})_{q/}` and the coslice $`C_{r/}` have the same projection to
+{lean}`C`. -/
 @[reassoc]
 lemma iteratedIso_hom_π (q : L ⟶ coslice p) : (iteratedIso q).hom ≫ π (homEquiv q).val =
     π q ≫ π p := by
   rw [← iteratedIso_hom_map_inl, Category.assoc, map_π, Category.comp_id]
 
-/-- Let `i : K' ⟶ K`, `j : L' ⟶ L` and `g : C ⟶ C'`, and let `p'` and `q'` be the diagrams obtained
-from `p` and `q`. The diagram `K' ⋆ L' ⟶ C'` corresponding to `q'` is obtained from the diagram
-`K ⋆ L ⟶ C` corresponding to `q` by restriction along `i ⋆ j` and composition with `g`. -/
+/-- Let $`i : K' \longrightarrow K`, $`j : L' \longrightarrow L` and $`g : C \longrightarrow C'`,
+and let {lean}`p'` and {lean}`q'` be the diagrams obtained from {lean}`p` and {lean}`q`. The diagram
+$`K' \star L' \longrightarrow C'` corresponding to {lean}`q'` is obtained from the diagram
+$`K \star L \longrightarrow C` corresponding to {lean}`q` by restriction along $`i \star j` and
+composition with {lean}`g`. -/
 lemma map_comp_homEquiv_coe_comp {q : L ⟶ coslice p} {q' : L' ⟶ coslice p'} (i : K' ⟶ K)
     (j : L' ⟶ L) (g : C ⟶ C') (h : i ≫ p ≫ g = p') (h' : j ≫ q ≫ map i g h = q') :
     join.map i j ≫ (homEquiv q).val ≫ g = (homEquiv q').val := by
   rw [← h', homEquiv_comp_coe, homEquiv_comp_map_coe, ← join.map_comp_assoc, Category.comp_id,
     Category.id_comp]
 
-/-- The identification of iterated coslices is natural: the map `(C_{p/})_{q/} ⟶ (C'_{p'/})_{q'/}`
-induced by maps `i : K' ⟶ K`, `j : L' ⟶ L` and `g : C ⟶ C'` is the map
-`C_{r/} ⟶ C'_{r'/}` induced by `i ⋆ j` and `g`. For `g = 𝟙 C` these are the restriction maps. -/
+/-- The identification of iterated coslices is natural: the map
+$`(C_{p/})_{q/} \longrightarrow (C'_{p'/})_{q'/}` induced by maps $`i : K' \longrightarrow K`,
+$`j : L' \longrightarrow L` and $`g : C \longrightarrow C'` is the map
+$`C_{r/} \longrightarrow C'_{r'/}` induced by $`i \star j` and {lean}`g`. For $`g = \mathrm{id}_C`
+these are the restriction maps. -/
 @[reassoc]
 lemma map_map_comp_iteratedIso_hom {q : L ⟶ coslice p} {q' : L' ⟶ coslice p'} (i : K' ⟶ K)
     (j : L' ⟶ L) (g : C ⟶ C') (h : i ≫ p ≫ g = p') (h' : j ≫ q ≫ map i g h = q') :
@@ -181,8 +203,10 @@ end coslice
 
 namespace slice
 
-/-- Maps `X ⟶ (C_{/p})_{/q}` correspond to maps `(X ⋆ L) ⋆ K ⟶ C` extending the map `r : L ⋆ K ⟶ C`
-given by `q`, and hence, through the associator, to maps `X ⋆ (L ⋆ K) ⟶ C` extending `r`. -/
+/-- Maps $`X \longrightarrow (C_{/p})_{/q}` correspond to maps
+$`(X \star L) \star K \longrightarrow C` extending the map $`r : L \star K \longrightarrow C` given
+by {lean}`q`, and hence, through the associator, to maps $`X \star (L \star K) \longrightarrow C`
+extending $`r`. -/
 private noncomputable def iteratedHomEquiv (q : L ⟶ slice p) :
     (X ⟶ slice q) ≃
       {τ : join X (join L K) ⟶ C // join.inr X (join L K) ≫ τ = (homEquiv q).val} where
@@ -195,20 +219,22 @@ private noncomputable def iteratedHomEquiv (q : L ⟶ slice p) :
   left_inv F := hom_ext (hom_ext (by simp))
   right_inv τ := Subtype.ext (by simp)
 
-/-- The map `X ⋆ (L ⋆ K) ⟶ C` corresponding to `F : X ⟶ (C_{/p})_{/q}` is the rebracketed map
-given by two applications of `homEquiv`. -/
+/-- The map $`X \star (L \star K) \longrightarrow C` corresponding to
+$`F : X \longrightarrow (C_{/p})_{/q}` is the rebracketed map given by two applications of
+{name}`homEquiv`. -/
 private lemma iteratedHomEquiv_apply_coe (q : L ⟶ slice p) (F : X ⟶ slice q) :
     (iteratedHomEquiv q F).val = (join.associator X L K).inv ≫ (homEquiv (homEquiv F).val).val :=
   (rfl)
 
-/-- The map `X ⋆ (L ⋆ K) ⟶ C` corresponding to a map `X ⟶ (C_{/p})_{/q}` is natural in `X`. -/
+/-- The map $`X \star (L \star K) \longrightarrow C` corresponding to a map
+$`X \longrightarrow (C_{/p})_{/q}` is natural in {lean}`X`. -/
 private lemma iteratedHomEquiv_comp_coe {q : L ⟶ slice p} (f : Y ⟶ X) (F : X ⟶ slice q) :
     (iteratedHomEquiv q (f ≫ F)).val =
       join.map f (𝟙 (join L K)) ≫ (iteratedHomEquiv q F).val := by
   simp [iteratedHomEquiv, ← join.map_id]
 
-/-- **Iterated slices**: for a diagram `q : L ⟶ C_{/p}` corresponding to `r : L ⋆ K ⟶ C`, the slice
-of `C_{/p}` over `q` is the slice `C_{/r}`. -/
+/-- *Iterated slices*: for a diagram $`q : L \longrightarrow C_{/p}` corresponding to
+$`r : L \star K \longrightarrow C`, the slice of $`C_{/p}` over {lean}`q` is the slice $`C_{/r}`. -/
 noncomputable def iteratedIso (q : L ⟶ slice p) : slice q ≅ slice (homEquiv q).val where
   hom := homEquiv.symm (iteratedHomEquiv q (𝟙 _))
   inv := (iteratedHomEquiv q).symm (homEquiv (𝟙 _))
@@ -219,8 +245,9 @@ noncomputable def iteratedIso (q : L ⟶ slice p) : slice q ≅ slice (homEquiv 
     rw [homEquiv_comp_coe, Equiv.apply_symm_apply, ← iteratedHomEquiv_comp_coe, Category.comp_id,
       Equiv.apply_symm_apply])
 
-/-- The map `X ⋆ (L ⋆ K) ⟶ C` corresponding to the image of `F : X ⟶ (C_{/p})_{/q}` in `C_{/r}` is
-the map `(X ⋆ L) ⋆ K ⟶ C` corresponding to `F`, rebracketed. -/
+/-- The map $`X \star (L \star K) \longrightarrow C` corresponding to the image of
+$`F : X \longrightarrow (C_{/p})_{/q}` in $`C_{/r}` is the map
+$`(X \star L) \star K \longrightarrow C` corresponding to {lean}`F`, rebracketed. -/
 @[simp high]
 lemma homEquiv_comp_iteratedIso_hom_coe (q : L ⟶ slice p) (F : X ⟶ slice q) :
     (homEquiv (F ≫ (iteratedIso q).hom)).val =
@@ -229,8 +256,9 @@ lemma homEquiv_comp_iteratedIso_hom_coe (q : L ⟶ slice p) (F : X ⟶ slice q) 
     Category.comp_id, iteratedHomEquiv_apply_coe]
 
 -- Not `@[simp]`: the naturality of the universal property rewrites the left-hand side.
-/-- The map `(X ⋆ L) ⋆ K ⟶ C` corresponding to the image of `F : X ⟶ C_{/r}` in `(C_{/p})_{/q}` is
-the map `X ⋆ (L ⋆ K) ⟶ C` corresponding to `F`, rebracketed. -/
+/-- The map $`(X \star L) \star K \longrightarrow C` corresponding to the image of
+$`F : X \longrightarrow C_{/r}` in $`(C_{/p})_{/q}` is the map
+$`X \star (L \star K) \longrightarrow C` corresponding to {lean}`F`, rebracketed. -/
 lemma homEquiv_homEquiv_comp_iteratedIso_inv_coe (q : L ⟶ slice p)
     (F : X ⟶ slice (homEquiv q).val) :
     (homEquiv (homEquiv (F ≫ (iteratedIso q).inv)).val).val =
@@ -238,8 +266,8 @@ lemma homEquiv_homEquiv_comp_iteratedIso_inv_coe (q : L ⟶ slice p)
   rw [← Iso.inv_comp_eq, ← homEquiv_comp_iteratedIso_hom_coe, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
 
-/-- The projection of the iterated slice `(C_{/p})_{/q}` to `C_{/p}` is the restriction of cones
-along the inclusion of `K` into `L ⋆ K`. -/
+/-- The projection of the iterated slice $`(C_{/p})_{/q}` to $`C_{/p}` is the restriction of cones
+along the inclusion of {lean}`K` into $`L \star K`. -/
 @[reassoc]
 lemma iteratedIso_hom_map_inr (q : L ⟶ slice p) :
     (iteratedIso q).hom ≫ map (join.inr L K) (𝟙 C) (by simp [(homEquiv q).property]) = π q := by
@@ -248,24 +276,29 @@ lemma iteratedIso_hom_map_inr (q : L ⟶ slice p) :
   rw [homEquiv_comp_map_coe, homEquiv_comp_iteratedIso_hom_coe, ← Category.id_comp (π q), comp_π]
   simp [← join.map_inl_id_associator_hom_assoc]
 
-/-- The iterated slice `(C_{/p})_{/q}` and the slice `C_{/r}` have the same projection to `C`. -/
+/-- The iterated slice $`(C_{/p})_{/q}` and the slice $`C_{/r}` have the same projection to
+{lean}`C`. -/
 @[reassoc]
 lemma iteratedIso_hom_π (q : L ⟶ slice p) : (iteratedIso q).hom ≫ π (homEquiv q).val =
     π q ≫ π p := by
   rw [← iteratedIso_hom_map_inr, Category.assoc, map_π, Category.comp_id]
 
-/-- Let `i : K' ⟶ K`, `j : L' ⟶ L` and `g : C ⟶ C'`, and let `p'` and `q'` be the diagrams obtained
-from `p` and `q`. The diagram `L' ⋆ K' ⟶ C'` corresponding to `q'` is obtained from the diagram
-`L ⋆ K ⟶ C` corresponding to `q` by restriction along `j ⋆ i` and composition with `g`. -/
+/-- Let $`i : K' \longrightarrow K`, $`j : L' \longrightarrow L` and $`g : C \longrightarrow C'`,
+and let {lean}`p'` and {lean}`q'` be the diagrams obtained from {lean}`p` and {lean}`q`. The diagram
+$`L' \star K' \longrightarrow C'` corresponding to {lean}`q'` is obtained from the diagram
+$`L \star K \longrightarrow C` corresponding to {lean}`q` by restriction along $`j \star i` and
+composition with {lean}`g`. -/
 lemma map_comp_homEquiv_coe_comp {q : L ⟶ slice p} {q' : L' ⟶ slice p'} (i : K' ⟶ K)
     (j : L' ⟶ L) (g : C ⟶ C') (h : i ≫ p ≫ g = p') (h' : j ≫ q ≫ map i g h = q') :
     join.map j i ≫ (homEquiv q).val ≫ g = (homEquiv q').val := by
   rw [← h', homEquiv_comp_coe, homEquiv_comp_map_coe, ← join.map_comp_assoc, Category.comp_id,
     Category.id_comp]
 
-/-- The identification of iterated slices is natural: the map `(C_{/p})_{/q} ⟶ (C'_{/p'})_{/q'}`
-induced by maps `i : K' ⟶ K`, `j : L' ⟶ L` and `g : C ⟶ C'` is the map
-`C_{/r} ⟶ C'_{/r'}` induced by `j ⋆ i` and `g`. For `g = 𝟙 C` these are the restriction maps. -/
+/-- The identification of iterated slices is natural: the map
+$`(C_{/p})_{/q} \longrightarrow (C'_{/p'})_{/q'}` induced by maps $`i : K' \longrightarrow K`,
+$`j : L' \longrightarrow L` and $`g : C \longrightarrow C'` is the map
+$`C_{/r} \longrightarrow C'_{/r'}` induced by $`j \star i` and {lean}`g`. For $`g = \mathrm{id}_C`
+these are the restriction maps. -/
 @[reassoc]
 lemma map_map_comp_iteratedIso_hom {q : L ⟶ slice p} {q' : L' ⟶ slice p'} (i : K' ⟶ K)
     (j : L' ⟶ L) (g : C ⟶ C') (h : i ≫ p ≫ g = p') (h' : j ≫ q ≫ map i g h = q') :
@@ -285,27 +318,30 @@ variable {A A' A'' B B' B'' : SSet.{u}}
 
 namespace slice
 
-/-- For a family `f : A ⟶ C_{/p}` of cones over `p : K ⟶ C`, corresponding to a map `A ⋆ K ⟶ C`,
-the simplicial set of cocones under that map. Its vertices are maps `(A ⋆ K) ⋆ Δ[0] ⟶ C`. -/
+/-- For a family $`f : A \longrightarrow C_{/p}` of cones over $`p : K \longrightarrow C`,
+corresponding to a map $`A \star K \longrightarrow C`, the simplicial set of cocones under that map.
+Its vertices are maps $`(A \star K) \star \Delta[0] \longrightarrow C`. -/
 noncomputable abbrev under (f : A ⟶ slice p) : SSet.{u} :=
   coslice (slice.homEquiv f).val
 
-/-- Restriction of cocones under a family of cones along a map `θ : A' ⟶ A` of the parameters. -/
+/-- Restriction of cocones under a family of cones along a map $`\theta : A' \longrightarrow A` of
+the parameters. -/
 noncomputable def under.map (θ : A' ⟶ A) {f : A ⟶ slice p} {f' : A' ⟶ slice p} (h : θ ≫ f = f') :
     under f ⟶ under f' :=
   coslice.map (join.map θ (𝟙 K)) (𝟙 C) (by rw [← h, slice.homEquiv_comp_coe, Category.comp_id])
 
-/-- Restriction of cocones is the map of coslices induced by `θ ⋆ K`. -/
+/-- Restriction of cocones is the map of coslices induced by $`\theta \star K`. -/
 lemma under.map_def (θ : A' ⟶ A) {f : A ⟶ slice p} {f' : A' ⟶ slice p} (h : θ ≫ f = f') :
     under.map θ h = coslice.map (join.map θ (𝟙 K)) (𝟙 C)
       (by rw [← h, slice.homEquiv_comp_coe, Category.comp_id]) :=
   (rfl)
 
-/-- The cocone under `p` underlying a cocone under a family of cones over `p`. -/
+/-- The cocone under {lean}`p` underlying a cocone under a family of cones over {lean}`p`. -/
 noncomputable def under.π (f : A ⟶ slice p) : under f ⟶ coslice p :=
   coslice.map (join.inr A K) (𝟙 C) (by rw [Category.comp_id, (slice.homEquiv f).property])
 
-/-- Restriction along `θ` depends only on `θ`, not on the proof identifying the restricted family.
+/-- Restriction along {lean}`θ` depends only on {lean}`θ`, not on the proof identifying the
+restricted family.
 -/
 lemma under.map_congr {θ θ' : A' ⟶ A} (w : θ = θ') {f : A ⟶ slice p} {f' : A' ⟶ slice p}
     (h : θ ≫ f = f') : under.map θ h = under.map θ' (w ▸ h) := by
@@ -324,18 +360,18 @@ lemma under.map_comp (θ : A' ⟶ A) (θ' : A'' ⟶ A') {f : A ⟶ slice p} {f' 
     under.map θ h ≫ under.map θ' h' = under.map (θ' ≫ θ) (by rw [Category.assoc, h, h']) := by
   simp only [under.map, coslice.map_comp, ← join.map_comp, Category.comp_id]
 
-/-- Restriction of the family of cones does not change the underlying cocone under `p`. -/
+/-- Restriction of the family of cones does not change the underlying cocone under {lean}`p`. -/
 @[reassoc (attr := simp)]
 lemma under.map_π (θ : A' ⟶ A) {f : A ⟶ slice p} {f' : A' ⟶ slice p} (h : θ ≫ f = f') :
     under.map θ h ≫ under.π f' = under.π f := by
   simp only [under.map, under.π, coslice.map_comp, join.inr_map, Category.comp_id, Category.id_comp]
 
-/-- Elementwise form of `SSet.slice.under.map_π`. -/
+/-- Elementwise form of {name}`SSet.slice.under.map_π`. -/
 lemma under.π_app_map_app (θ : A' ⟶ A) {f : A ⟶ slice p} {f' : A' ⟶ slice p} (h : θ ≫ f = f') {n}
     (s : (under f).obj n) : (under.π f').app _ ((under.map θ h).app _ s) = (under.π f).app _ s := by
   rw [← NatTrans.comp_app_apply, under.map_π]
 
-/-- Restriction of cocones under an `(n + 1)`-simplex of cones to its `i`-th face. -/
+/-- Restriction of cocones under an $`(n + 1)`-simplex of cones to its {lean}`i`-th face. -/
 noncomputable abbrev under.δ {n : ℕ} (i : Fin (n + 2)) (f : (slice p) _⦋n + 1⦌)
     {f' : (slice p) _⦋n⦌}
     (h : (slice p).δ i f = f') : under (yonedaEquiv.symm f) ⟶ under (yonedaEquiv.symm f') :=
@@ -360,28 +396,30 @@ end slice
 
 namespace coslice
 
-/-- For a family `g : B ⟶ C_{p/}` of cocones under `p : K ⟶ C`, corresponding to a map
-`K ⋆ B ⟶ C`, the simplicial set of cones over that map. Its vertices are maps
-`Δ[0] ⋆ (K ⋆ B) ⟶ C`. -/
+/-- For a family $`g : B \longrightarrow C_{p/}` of cocones under $`p : K \longrightarrow C`,
+corresponding to a map $`K \star B \longrightarrow C`, the simplicial set of cones over that map.
+Its vertices are maps $`\Delta[0] \star (K \star B) \longrightarrow C`. -/
 noncomputable abbrev over (g : B ⟶ coslice p) : SSet.{u} :=
   slice (coslice.homEquiv g).val
 
-/-- Restriction of cones over a family of cocones along a map `κ : B' ⟶ B` of the parameters. -/
+/-- Restriction of cones over a family of cocones along a map $`\kappa : B' \longrightarrow B` of
+the parameters. -/
 noncomputable def over.map (κ : B' ⟶ B) {g : B ⟶ coslice p} {g' : B' ⟶ coslice p} (h : κ ≫ g = g') :
     over g ⟶ over g' :=
   slice.map (join.map (𝟙 K) κ) (𝟙 C) (by rw [← h, coslice.homEquiv_comp_coe, Category.comp_id])
 
-/-- Restriction of cones is the map of slices induced by `K ⋆ κ`. -/
+/-- Restriction of cones is the map of slices induced by $`K \star \kappa`. -/
 lemma over.map_def (κ : B' ⟶ B) {g : B ⟶ coslice p} {g' : B' ⟶ coslice p} (h : κ ≫ g = g') :
     over.map κ h = slice.map (join.map (𝟙 K) κ) (𝟙 C)
       (by rw [← h, coslice.homEquiv_comp_coe, Category.comp_id]) :=
   (rfl)
 
-/-- The cone over `p` underlying a cone over a family of cocones under `p`. -/
+/-- The cone over {lean}`p` underlying a cone over a family of cocones under {lean}`p`. -/
 noncomputable def over.π (g : B ⟶ coslice p) : over g ⟶ slice p :=
   slice.map (join.inl K B) (𝟙 C) (by rw [Category.comp_id, (coslice.homEquiv g).property])
 
-/-- Restriction along `κ` depends only on `κ`, not on the proof identifying the restricted family.
+/-- Restriction along {lean}`κ` depends only on {lean}`κ`, not on the proof identifying the
+restricted family.
 -/
 lemma over.map_congr {κ κ' : B' ⟶ B} (w : κ = κ') {g : B ⟶ coslice p} {g' : B' ⟶ coslice p}
     (h : κ ≫ g = g') : over.map κ h = over.map κ' (w ▸ h) := by
@@ -400,18 +438,18 @@ lemma over.map_comp (κ : B' ⟶ B) (κ' : B'' ⟶ B') {g : B ⟶ coslice p} {g'
     over.map κ h ≫ over.map κ' h' = over.map (κ' ≫ κ) (by rw [Category.assoc, h, h']) := by
   simp only [over.map, slice.map_comp, ← join.map_comp, Category.comp_id]
 
-/-- Restriction of the family of cocones does not change the underlying cone over `p`. -/
+/-- Restriction of the family of cocones does not change the underlying cone over {lean}`p`. -/
 @[reassoc (attr := simp)]
 lemma over.map_π (κ : B' ⟶ B) {g : B ⟶ coslice p} {g' : B' ⟶ coslice p} (h : κ ≫ g = g') :
     over.map κ h ≫ over.π g' = over.π g := by
   simp only [over.map, over.π, slice.map_comp, join.inl_map, Category.comp_id, Category.id_comp]
 
-/-- Elementwise form of `SSet.coslice.over.map_π`. -/
+/-- Elementwise form of {name}`SSet.coslice.over.map_π`. -/
 lemma over.π_app_map_app (κ : B' ⟶ B) {g : B ⟶ coslice p} {g' : B' ⟶ coslice p} (h : κ ≫ g = g') {n}
     (s : (over g).obj n) : (over.π g').app _ ((over.map κ h).app _ s) = (over.π g).app _ s := by
   rw [← NatTrans.comp_app_apply, over.map_π]
 
-/-- Restriction of cones over an `(n + 1)`-simplex of cocones to its `i`-th face. -/
+/-- Restriction of cones over an $`(n + 1)`-simplex of cocones to its {lean}`i`-th face. -/
 noncomputable abbrev over.δ {n : ℕ} (i : Fin (n + 2)) (g : (coslice p) _⦋n + 1⦌)
     {g' : (coslice p) _⦋n⦌} (h : (coslice p).δ i g = g') :
     over (yonedaEquiv.symm g) ⟶ over (yonedaEquiv.symm g') :=
@@ -432,8 +470,8 @@ lemma over.δ_app_δ_app {n : ℕ} {i i' : Fin (n + 3)} {j j' : Fin (n + 2)}
     (stdSimplex.map_comp _ _).symm.trans ((congrArg _ w).trans (stdSimplex.map_comp _ _))
   rw [over.map_congr this]
 
-/-- The family of cones over `p` underlying `v : A ⟶ over G` is the restriction of the map
-`A ⋆ (K ⋆ B) ⟶ C` to `A ⋆ K`. -/
+/-- The family of cones over {lean}`p` underlying {lean}`v : A ⟶ over G` is the restriction of the
+map $`A \star (K \star B) \longrightarrow C` to $`A \star K`. -/
 lemma over.homEquiv_comp_π_coe {G : B ⟶ coslice p} (v : A ⟶ over G) :
     (slice.homEquiv (v ≫ over.π G)).val =
       join.map (𝟙 A) (join.inl K B) ≫ (slice.homEquiv v).val := by
@@ -445,16 +483,17 @@ namespace slice
 
 open coslice
 
-/-- The family of cocones under `p` underlying `u : B ⟶ under F` is the restriction of the map
-`(A ⋆ K) ⋆ B ⟶ C` to `K ⋆ B`. -/
+/-- The family of cocones under {lean}`p` underlying {lean}`u : B ⟶ under F` is the restriction of
+the map $`(A \star K) \star B \longrightarrow C` to $`K \star B`. -/
 lemma under.homEquiv_comp_π_coe {F : A ⟶ slice p} (u : B ⟶ under F) :
     (coslice.homEquiv (u ≫ under.π F)).val =
       join.map (join.inr A K) (𝟙 B) ≫ (coslice.homEquiv u).val := by
   rw [under.π, coslice.homEquiv_comp_map_coe, Category.comp_id]
 
-/-- **Cocones under cones are cones over cocones.** For `F : A ⟶ C_{/p}` and `G : B ⟶ C_{p/}`,
-maps `B ⟶ under F` over `G` and maps `A ⟶ over G` over `F` are both maps `A ⋆ K ⋆ B ⟶ C`
-restricting to `F` and `G`, through the associator of the join. -/
+/-- *Cocones under cones are cones over cocones.* For $`F : A \longrightarrow C_{/p}` and
+$`G : B \longrightarrow C_{p/}`, maps {lean}`B ⟶ under F` over {lean}`G` and maps {lean}`A ⟶ over G`
+over {lean}`F` are both maps $`A \star K \star B \longrightarrow C` restricting to {lean}`F` and
+{lean}`G`, through the associator of the join. -/
 noncomputable def under.exchange {F : A ⟶ slice p} {G : B ⟶ coslice p} :
     {u : B ⟶ under F // u ≫ under.π F = G} ≃ {v : A ⟶ over G // v ≫ over.π G = F} where
   toFun u := ⟨slice.homEquiv.symm ⟨(join.associator A K B).inv ≫ (coslice.homEquiv u.val).val, by
@@ -472,7 +511,8 @@ noncomputable def under.exchange {F : A ⟶ slice p} {G : B ⟶ coslice p} :
   left_inv u := Subtype.ext (coslice.hom_ext (by simp))
   right_inv v := Subtype.ext (slice.hom_ext (by simp))
 
-/-- Under the universal properties, `SSet.slice.under.exchange` is the associator of the join. -/
+/-- Under the universal properties, {name}`SSet.slice.under.exchange` is the associator of the join.
+-/
 lemma under.homEquiv_exchange_coe {F : A ⟶ slice p} {G : B ⟶ coslice p}
     (u : {u : B ⟶ under F // u ≫ under.π F = G}) :
     (slice.homEquiv (under.exchange u).val).val =
@@ -513,19 +553,21 @@ lemma under.exchange_eq_comp_iff {F : A ⟶ slice p} {F' : A' ⟶ slice p} {G : 
   rw [over.map_id, Category.comp_id] at h
   rw [← h, ← Subtype.ext_iff, under.exchange.apply_eq_iff_eq, Subtype.ext_iff]
 
-/-- A cocone `e` under a cone `x`, read as a cone over the cocone under `p` underlying `e`. -/
+/-- A cocone {lean}`e` under a cone {lean}`x`, read as a cone over the cocone under {lean}`p`
+underlying {lean}`e`. -/
 noncomputable def under.toOver {x : (slice p) _⦋0⦌} (e : (under (yonedaEquiv.symm x)) _⦋0⦌) :
     (over (yonedaEquiv.symm ((under.π _).app _ e))) _⦋0⦌ :=
   yonedaEquiv (under.exchange ⟨yonedaEquiv.symm e, (yonedaEquiv_symm_comp _ _)⟩).val
 
-/-- The map `Δ[0] ⟶ over _` given by `SSet.slice.under.toOver` is the exchange of the one given by
-`e`. -/
+/-- The map {lean}`Δ[0] ⟶ over _` given by {name}`SSet.slice.under.toOver` is the exchange of the
+one given by {lean}`e`. -/
 lemma under.yonedaEquiv_symm_toOver {x : (slice p) _⦋0⦌} (e : (under (yonedaEquiv.symm x)) _⦋0⦌) :
     yonedaEquiv.symm (under.toOver e) =
       (under.exchange ⟨yonedaEquiv.symm e, yonedaEquiv_symm_comp _ _⟩).val :=
   yonedaEquiv.symm_apply_apply _
 
-/-- The cone over `p` underlying `SSet.slice.under.toOver e` is the cone `x` that `e` lies under.
+/-- The cone over {lean}`p` underlying {lean}`SSet.slice.under.toOver e` is the cone {lean}`x` that
+{lean}`e` lies under.
 -/
 @[simp]
 lemma under.π_app_toOver {x : (slice p) _⦋0⦌} (e : (under (yonedaEquiv.symm x)) _⦋0⦌) :

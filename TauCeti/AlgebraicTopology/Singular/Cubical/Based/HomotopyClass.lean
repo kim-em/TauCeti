@@ -9,62 +9,67 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Based.Deformation
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalized
 public import TauCeti.Data.Fin.Tuple.Basic
 public import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy classes of based cubes and the face relation
 
-An `n`-cube that is `n`-based at `x` is a generalized loop in `Ω^ (Fin n) X x`
-(`TauCeti.SingularCube.isBased_iff_mem_genLoop`), so it has a class in `π_n(X, x)`
-(`TauCeti.SingularCube.basedClass`). For `n ≥ 2` these classes assemble into a homomorphism
-`TauCeti.NormalizedCubicalChain.basedClassHom` from the normalized integral cubical `n`-chains to
-`π_n(X, x)`, sending every cube that is not based to zero; it is well defined on normalized chains
-because a degenerate based cube is constant.
+An $`n`-cube that is $`n`-based at $`x` is a generalized loop in
+$`\Omega^{\operatorname{Fin}(n)}(X, x)` ({name}`TauCeti.SingularCube.isBased_iff_mem_genLoop`), so
+it has a class in $`\pi_n(X, x)` ({forward}`TauCeti.SingularCube.basedClass`). For $`n \ge 2` these
+classes assemble into a homomorphism {forward}`TauCeti.NormalizedCubicalChain.basedClassHom` from
+the normalized integral cubical $`n`-chains to $`\pi_n(X, x)`, sending every cube that is not based
+to zero; it is well defined on normalized chains because a degenerate based cube is constant.
 
-The main result is the **face relation**: if an `(n + 1)`-cube `c` is `n`-based at `x`, its faces
+The main result is the *face relation*: if an $`(n + 1)`-cube $`c` is $`n`-based at $`x`, its faces
 are generalized loops, and
 
-`Σᵢ (-1) ^ i ([face i 0 c] - [face i 1 c]) = 0` in `π_n(X, x)`,
+$`\sum_i (-1)^i \left([\operatorname{face}(i, 0, c)] - [\operatorname{face}(i, 1, c)]\right) = 0` in
+$`\pi_n(X, x)`,
 
-that is, `basedClassHom` kills the boundary of `c`
-(`TauCeti.NormalizedCubicalChain.basedClassHom_boundary_ofCube`), and hence the boundary of every
-combination of based cubes (`TauCeti.NormalizedCubicalChain.basedClassHom_boundary_of_mem_span`).
-So a combination of based cubes that is a boundary of based cubes has trivial class. This is the
-relation needed to invert the Hurewicz map `π_n(X, x) → H_n(X; ℤ)` of an `(n - 1)`-connected space,
+that is, {forward (full := TauCeti.NormalizedCubicalChain.basedClassHom)}`basedClassHom` kills the
+boundary of $`c` ({forward}`TauCeti.NormalizedCubicalChain.basedClassHom_boundary_ofCube`), and
+hence the boundary of every combination of based cubes
+({forward}`TauCeti.NormalizedCubicalChain.basedClassHom_boundary_of_mem_span`). So a combination of
+based cubes that is a boundary of based cubes has trivial class. This is the relation needed to
+invert the Hurewicz map $`\pi_n(X, x) \to H_n(X; \mathbb{Z})` of an $`(n - 1)`-connected space,
 whose singular chains deform into combinations of based cubes.
 
 ## Proof of the face relation
 
-Write `a = k` and `b = k + 1` for two adjacent coordinates. Precomposing `c` with the
-reparametrisation `z ↦ z[a ↦ max(z_a, 2 z_b - 1), b ↦ min(1, 2 z_b)]` *caps* the face `b = 1`: the
-new cube runs `c` at double speed in the coordinate `b` and then the face `b = 1`, swept along the
-coordinate `a`. Its face `b = 1` is constant, its face `a = 0` is the concatenation of the old
-face `a = 0` with the old face `b = 1`, and every other face is an old face concatenated with a
-constant loop. As the face `b = 1` has sign `-(-1) ^ b = (-1) ^ a` in the alternating sum, the sum
-is unchanged. Reflecting the coordinate `b` swaps the two faces in that coordinate and reverses
-every other face in it, which negates the sum. Capping, reflecting and capping again therefore
-makes both faces in the coordinate `b` constant without changing whether the sum vanishes. Doing
-this for `b = n, n - 1, …, 1` leaves a cube whose faces outside the first coordinate are all
-constant; such a cube is a homotopy relative to the boundary between its two faces in the first
-coordinate, whose classes then agree.
+Write $`a = k` and $`b = k + 1` for two adjacent coordinates. Precomposing $`c` with the
+reparametrisation $`z \mapsto z[a \mapsto \max(z_a, 2 z_b - 1), b \mapsto \min(1, 2 z_b)]` _caps_
+the face $`b = 1`: the new cube runs $`c` at double speed in the coordinate $`b` and then the face
+$`b = 1`, swept along the coordinate $`a`. Its face $`b = 1` is constant, its face $`a = 0` is the
+concatenation of the old face $`a = 0` with the old face $`b = 1`, and every other face is an old
+face concatenated with a constant loop. As the face $`b = 1` has sign $`-(-1)^b = (-1)^a` in the
+alternating sum, the sum is unchanged. Reflecting the coordinate $`b` swaps the two faces in that
+coordinate and reverses every other face in it, which negates the sum. Capping, reflecting and
+capping again therefore makes both faces in the coordinate $`b` constant without changing whether
+the sum vanishes. Doing this for $`b = n, n - 1, \ldots, 1` leaves a cube whose faces outside the
+first coordinate are all constant; such a cube is a homotopy relative to the boundary between its
+two faces in the first coordinate, whose classes then agree.
 
-The adjacent coordinates matter: the faces `a = 0` and `b = 1` share their parametrisation, so
+The adjacent coordinates matter: the faces $`a = 0` and $`b = 1` share their parametrisation, so
 the transfer involves no permutation of coordinates.
 
 ## Main definitions and results
 
-* `TauCeti.SingularCube.basedClass`: the class in `π_n(X, x)` of an `n`-cube that is `n`-based at
-  `x`, and of the constant loop for any other cube.
-* `TauCeti.NormalizedCubicalChain.basedClassHom`: the homomorphism from normalized integral cubical
-  `(n + 2)`-chains to `π_{n+2}(X, x)`.
-* `TauCeti.NormalizedCubicalChain.basedClassHom_boundary_ofCube` and
-  `TauCeti.NormalizedCubicalChain.basedClassHom_boundary_of_mem_span`: **the face relation**.
+* {forward}`TauCeti.SingularCube.basedClass`: the class in $`\pi_n(X, x)` of an $`n`-cube that is
+  $`n`-based at $`x`, and of the constant loop for any other cube.
+* {forward}`TauCeti.NormalizedCubicalChain.basedClassHom`: the homomorphism from normalized integral
+  cubical $`(n + 2)`-chains to $`\pi_{n+2}(X, x)`.
+* {forward}`TauCeti.NormalizedCubicalChain.basedClassHom_boundary_ofCube` and
+  {forward}`TauCeti.NormalizedCubicalChain.basedClassHom_boundary_of_mem_span`: *the face relation*.
 
 ## References
 
-* S. Eilenberg, *Singular homology theory*, Ann. of Math. (2) 45 (1944), 407–447, for the class in
-  `π_n` of an `n`-chain of singular simplices sending the `(n - 1)`-skeleton to the base point,
+* S. Eilenberg, _Singular homology theory_, Ann. of Math. (2) 45 (1944), 407–447, for the class in
+  $`\pi_n` of an $`n`-chain of singular simplices sending the $`(n - 1)`-skeleton to the base point,
   of which this is the cubical analogue.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II, for singular cubes,
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II, for singular cubes,
   their faces and normalized cubical chains.
 -/
 
@@ -83,9 +88,9 @@ namespace SingularCube
 /-! ### The class of a based cube -/
 
 open scoped Classical in
-/-- The class in `π_n(X, x)` of a singular `n`-cube that is `n`-based at `x`, that is, of a
-generalized loop at `x` (`TauCeti.SingularCube.isBased_iff_mem_genLoop`). Every other `n`-cube is
-sent to the class of the constant loop. -/
+/-- The class in $`\pi_n(X, x)` of a singular {lean}`n`-cube that is {lean}`n`-based at {lean}`x`,
+that is, of a generalized loop at {lean}`x` ({name}`TauCeti.SingularCube.isBased_iff_mem_genLoop`).
+Every other {lean}`n`-cube is sent to the class of the constant loop. -/
 def basedClass (x : X) {n : ℕ} (c : SingularCube X n) : HomotopyGroup (Fin n) X x :=
   if h : c.IsBased n x then ⟦⟨c, isBased_iff_mem_genLoop.1 h⟩⟧ else ⟦GenLoop.const⟧
 
@@ -102,7 +107,7 @@ theorem basedClass_of_not_isBased {n : ℕ} {c : SingularCube X n} (h : ¬ c.IsB
 theorem basedClass_coe {n : ℕ} (p : Ω^ (Fin n) X x) : basedClass x (p : SingularCube X n) = ⟦p⟧ :=
   basedClass_of_isBased (isBased_iff_mem_genLoop.2 p.property)
 
-/-- The constant cube at `x` has the class of the constant loop. -/
+/-- The constant cube at {lean}`x` has the class of the constant loop. -/
 @[simp]
 theorem basedClass_const {n : ℕ} :
     basedClass x (ContinuousMap.const (Fin n → I) x) = ⟦GenLoop.const⟧ :=
@@ -122,10 +127,10 @@ theorem basedClass_of_isDegenerate {n : ℕ} {c : SingularCube X n} (hc : c.IsDe
 
 /-! ### Reparametrising one coordinate -/
 
-/-- `t ↦ 2t`, clamped to the unit interval. -/
+/-- $`t \mapsto 2t`, clamped to the unit interval. -/
 private def dbl (t : I) : I := Set.projIcc 0 1 zero_le_one (2 * t)
 
-/-- `t ↦ 2t - 1`, clamped to the unit interval. -/
+/-- $`t \mapsto 2t - 1`, clamped to the unit interval. -/
 private def dblSub (t : I) : I := Set.projIcc 0 1 zero_le_one (2 * t - 1)
 
 private lemma continuous_dbl : Continuous dbl := by unfold dbl; fun_prop
@@ -163,14 +168,14 @@ private lemma coe_dblSub_of_lt {t : I} (h : 1 / 2 < (t : ℝ)) :
 
 /-! ### Cubes whose faces are generalized loops -/
 
-/-- The faces of `c` at both ends of every coordinate are generalized loops at `x`. For an
-`(m + 1)`-cube this amounts to being `m`-based at `x`; it is the form in which the hypothesis is
-checked after reparametrising, from the faces alone. -/
+/-- The faces of {lean}`c` at both ends of every coordinate are generalized loops at {lean}`x`. For
+an $`(m + 1)`-cube this amounts to being {lean}`m`-based at {lean}`x`; it is the form in which the
+hypothesis is checked after reparametrising, from the faces alone. -/
 private def FacesBased (x : X) {m : ℕ} (c : SingularCube X (m + 1)) : Prop :=
   ∀ (j : Fin (m + 1)) (t : I), (t = 0 ∨ t = 1) → face j t c ∈ GenLoop (Fin m) X x
 
 /-- A cube whose faces are generalized loops sends every point with two coordinates at an end of
-the interval to `x`. -/
+the interval to {lean}`x`. -/
 private lemma FacesBased.apply_eq {m : ℕ} {c : SingularCube X (m + 1)} (hc : FacesBased x c)
     {z : Fin (m + 1) → I} {i j : Fin (m + 1)} (hij : i ≠ j) (hi : z i = 0 ∨ z i = 1)
     (hj : z j = 0 ∨ z j = 1) : c z = x := by
@@ -194,7 +199,8 @@ private lemma FacesBased.basedClass_face {m : ℕ} {c : SingularCube X (m + 1)}
     basedClass x (face j t c) = ⟦hc.loop j ht⟧ :=
   basedClass_coe (hc.loop j ht)
 
-/-- A cube one of whose faces is constant at `x` sends every point of that face to `x`. -/
+/-- A cube one of whose faces is constant at {lean}`x` sends every point of that face to {lean}`x`.
+-/
 private lemma apply_eq_of_face_eq_const {m : ℕ} {c : SingularCube X (m + 1)} {j : Fin (m + 1)}
     {t : I} (h : face j t c = ContinuousMap.const _ x) {w : Fin (m + 1) → I} (hw : w j = t) :
     c w = x := by
@@ -203,8 +209,9 @@ private lemma apply_eq_of_face_eq_const {m : ℕ} {c : SingularCube X (m + 1)} {
 
 /-! ### Capping a face -/
 
-/-- The reparametrisation of `Iᵐ⁺¹` that runs a cube at double speed in the coordinate `k.succ`
-and then its face `k.succ = 1`, swept by `max` along the coordinate `k.castSucc`. -/
+/-- The reparametrisation of $`I^{m+1}` that runs a cube at double speed in the coordinate
+{lean}`k.succ` and then its face {lean}`k.succ = 1`, swept by {name}`max` along the coordinate
+{lean}`k.castSucc`. -/
 private def capMap {m : ℕ} (k : Fin m) : C(Fin (m + 1) → I, Fin (m + 1) → I) where
   toFun z := Function.update
     (Function.update z k.castSucc (max (z k.castSucc) (dblSub (z k.succ)))) k.succ
@@ -333,8 +340,8 @@ private lemma reflectMap_apply_of_ne {i j : Fin m} {z : Fin m → I} (hji : j �
     reflectMap i z j = z j := by
   rw [reflectMap_apply, Function.update_of_ne hji]
 
-/-- If the faces of a cube in every coordinate but the first are constant at `x`, then the cube is
-a homotopy relative to the boundary between its two faces in the first coordinate. -/
+/-- If the faces of a cube in every coordinate but the first are constant at {lean}`x`, then the
+cube is a homotopy relative to the boundary between its two faces in the first coordinate. -/
 private lemma homotopic_loop_zero (hc : FacesBased x c)
     (h : ∀ j : Fin (m + 1), j ≠ 0 → ∀ t : I, (t = 0 ∨ t = 1) → face j t c = .const _ x) :
     GenLoop.Homotopic (hc.loop 0 (.inl rfl)) (hc.loop 0 (.inr rfl)) :=
@@ -356,7 +363,7 @@ section FaceSum
 
 variable {n : ℕ}
 
-/-- The signed classes of the two faces of a cube in the coordinate `j`. -/
+/-- The signed classes of the two faces of a cube in the coordinate {lean}`j`. -/
 private def faceTerm (x : X) (c : SingularCube X (n + 3)) (j : Fin (n + 3)) :
     Additive (HomotopyGroup (Fin (n + 2)) X x) :=
   (-1 : ℤ) ^ (j : ℕ) • (Additive.ofMul (basedClass x (face j 0 c)) -
@@ -408,8 +415,8 @@ private lemma sum_faceTerm_eq_zero_of_face_eq_const {c : SingularCube X (n + 3)}
   · simp only [faceTerm, h j.succ (Fin.succ_ne_zero j) _ (.inl rfl),
       h j.succ (Fin.succ_ne_zero j) _ (.inr rfl), basedClass_const, sub_self, smul_zero]
 
-/-- The alternating sum vanishes when the faces in every coordinate after the `k`-th are constant:
-induction on `k`, capping both faces in the coordinate `k`. -/
+/-- The alternating sum vanishes when the faces in every coordinate after the {lean}`k`-th are
+constant: induction on {lean}`k`, capping both faces in the coordinate {lean}`k`. -/
 private lemma sum_faceTerm_eq_zero_aux (k : ℕ) (c : SingularCube X (n + 3)) (hc : FacesBased x c)
     (h : ∀ j : Fin (n + 3), k < (j : ℕ) → ∀ t : I, (t = 0 ∨ t = 1) → face j t c = .const _ x) :
     ∑ j, faceTerm x c j = 0 := by
@@ -441,8 +448,8 @@ private lemma sum_faceTerm_eq_zero_aux (k : ℕ) (c : SingularCube X (n + 3)) (h
     rwa [sum_faceTerm_comp_capMap hc₂, sum_faceTerm_comp_reflectMap hc₁,
       sum_faceTerm_comp_capMap hc, neg_eq_zero] at key
 
-/-- **The face relation.** The faces of a cube that is `(n + 2)`-based at `x` are generalized loops,
-and the alternating sum of their classes vanishes in `π_{n+2}(X, x)`. -/
+/-- *The face relation.* The faces of a cube that is $`(n + 2)`-based at {lean}`x` are generalized
+loops, and the alternating sum of their classes vanishes in $`\pi_{n+2}(X, x)`. -/
 private lemma sum_faceTerm_eq_zero {c : SingularCube X (n + 3)} (hc : c.IsBased (n + 2) x) :
     ∑ j, faceTerm x c j = 0 :=
   sum_faceTerm_eq_zero_aux (n + 2) c (fun j _ ht ↦ isBased_iff_mem_genLoop.1 (hc.face j ht))
@@ -456,10 +463,10 @@ namespace NormalizedCubicalChain
 
 open SingularCube
 
-/-- The homomorphism from the normalized integral cubical `(n + 2)`-chains of `X` to
-`π_{n+2}(X, x)` that sends the class of an `(n + 2)`-based cube, a generalized loop, to its
-homotopy class (`TauCeti.SingularCube.basedClass`), and the class of every other cube to zero. It
-is well defined on normalized chains because a degenerate based cube is constant. -/
+/-- The homomorphism from the normalized integral cubical $`(n + 2)`-chains of {lean}`X` to
+$`\pi_{n+2}(X, x)` that sends the class of an $`(n + 2)`-based cube, a generalized loop, to its
+homotopy class ({name}`TauCeti.SingularCube.basedClass`), and the class of every other cube to zero.
+It is well defined on normalized chains because a degenerate based cube is constant. -/
 def basedClassHom (x : X) (n : ℕ) :
     NormalizedCubicalChain X ℤ (n + 2) →ₗ[ℤ] Additive (HomotopyGroup (Fin (n + 2)) X x) :=
   (CubicalChain.degenerate X ℤ (n + 2)).liftQ
@@ -473,7 +480,7 @@ theorem basedClassHom_ofCube {n : ℕ} (c : SingularCube X (n + 2)) :
     basedClassHom x n (ofCube X ℤ c) = Additive.ofMul (basedClass x c) := by
   simp [basedClassHom, ofCube_def]
 
-/-- An `(n + 2)`-based cube is sent to its class as a generalized loop. -/
+/-- An $`(n + 2)`-based cube is sent to its class as a generalized loop. -/
 theorem basedClassHom_ofCube_of_isBased {n : ℕ} {c : SingularCube X (n + 2)}
     (hc : c.IsBased (n + 2) x) :
     basedClassHom x n (ofCube X ℤ c) =
@@ -481,20 +488,20 @@ theorem basedClassHom_ofCube_of_isBased {n : ℕ} {c : SingularCube X (n + 2)}
         ⟦⟨c, isBased_iff_mem_genLoop.1 hc⟩⟧ := by
   rw [basedClassHom_ofCube, basedClass_of_isBased hc]
 
-/-- A cube that is not `(n + 2)`-based is sent to zero. -/
+/-- A cube that is not $`(n + 2)`-based is sent to zero. -/
 theorem basedClassHom_ofCube_of_not_isBased {n : ℕ} {c : SingularCube X (n + 2)}
     (hc : ¬ c.IsBased (n + 2) x) : basedClassHom x n (ofCube X ℤ c) = 0 := by
   rw [basedClassHom_ofCube, basedClass_of_not_isBased hc, HomotopyGroup.ofMul_const]
 
-/-- **Boundaries of based cubes have trivial class**: the boundary of an `(n + 2)`-based
-`(n + 3)`-cube is sent to zero in `π_{n+2}(X, x)`. Equivalently, the alternating sum of the classes
-of its faces, which are generalized loops, vanishes. -/
+/-- *Boundaries of based cubes have trivial class*: the boundary of an $`(n + 2)`-based
+$`(n + 3)`-cube is sent to zero in $`\pi_{n+2}(X, x)`. Equivalently, the alternating sum of the
+classes of its faces, which are generalized loops, vanishes. -/
 theorem basedClassHom_boundary_ofCube {n : ℕ} {c : SingularCube X (n + 3)}
     (hc : c.IsBased (n + 2) x) : basedClassHom x n (boundary X ℤ (n + 2) (ofCube X ℤ c)) = 0 := by
   simpa [faceTerm] using sum_faceTerm_eq_zero hc
 
-/-- The boundary of a combination of `(n + 2)`-based `(n + 3)`-cubes is sent to zero in
-`π_{n+2}(X, x)`. -/
+/-- The boundary of a combination of $`(n + 2)`-based $`(n + 3)`-cubes is sent to zero in
+$`\pi_{n+2}(X, x)`. -/
 theorem basedClassHom_boundary_of_mem_span {n : ℕ} {g : NormalizedCubicalChain X ℤ (n + 3)}
     (hg : g ∈ Submodule.span ℤ (ofCube X ℤ '' {c | c.IsBased (n + 2) x})) :
     basedClassHom x n (boundary X ℤ (n + 2) g) = 0 := by

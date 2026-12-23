@@ -7,22 +7,25 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 public import TauCeti.AlgebraicTopology.SimplicialSet.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups and universe lifts
 
 Universe lifting does not change the positive homotopy groups of a Kan complex, nor the path
-components `π 0` of any simplicial set.
+components $`\pi 0` of any simplicial set.
 The comparison is induced by the bijection on pointed simplices and preserves products.
 This allows mapping spaces in a large universe to be compared with complexes of modules
 in a smaller universe.
 
 The proof uses the descriptions of homotopies and products by faces of a simplex;
-these descriptions are unchanged by `ULift`.
+these descriptions are unchanged by {name}`ULift`.
 
 ## References
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, Chapter I, §§3–4.
+* J. P. May, _Simplicial Objects in Algebraic Topology_, Chapter I, §§3–4.
 -/
 
 public noncomputable section
@@ -140,8 +143,8 @@ lemma PtSimplex.MulStruct.unlift_map
 
 namespace KanComplex.π
 
-/-- Path components, as the pointed set `π 0`, are unchanged by universe lifting. Unlike the
-positive-degree comparison `SSet.KanComplex.π.uliftEquiv`, no Kan condition is needed. -/
+/-- Path components, as the pointed set {lean}`π 0`, are unchanged by universe lifting. Unlike the
+positive-degree comparison {forward}`SSet.KanComplex.π.uliftEquiv`, no Kan condition is needed. -/
 def uliftEquivZero (x : (uliftFunctor.{v}.obj X) _⦋0⦌) :
     π 0 (uliftFunctor.{v}.obj X) x ≃ π 0 X x.down where
   toFun := lift (fun p ↦ mk (PtSimplex.uliftEquiv p))

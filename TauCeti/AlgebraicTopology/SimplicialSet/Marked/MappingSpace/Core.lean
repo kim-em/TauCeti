@@ -13,33 +13,40 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
 import TauCeti.AlgebraicTopology.Quasicategory.PointwiseEquivalence
 import TauCeti.AlgebraicTopology.Quasicategory.OuterHorn.Basic
 import TauCeti.AlgebraicTopology.Quasicategory.InnerFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat and sharp mapping spaces into a quasicategory
 
-For marked simplicial sets `X` and `Y`, the flat mapping space is the full subcategory
+For marked simplicial sets $`X` and $`Y`, the flat mapping space is the full subcategory
 of the internal hom on maps preserving markings. In particular it is a quasicategory
-whenever the underlying simplicial set of `Y` is. For a minimally marked source the
+whenever the underlying simplicial set of $`Y` is. For a minimally marked source the
 inclusion into the internal hom is an isomorphism.
 
-If `Y` is a quasicategory marked at precisely its equivalences, the sharp mapping
+If $`Y` is a quasicategory marked at precisely its equivalences, the sharp mapping
 space is the core of the flat one. To see this, the pointwise equivalence criterion
-identifies simplices of the core by checking tracks at every vertex of `X`.
-A pair consisting of a parameter edge and a marked edge of `X` is the diagonal of
+identifies simplices of the core by checking tracks at every vertex of $`X`.
+A pair consisting of a parameter edge and a marked edge of $`X` is the diagonal of
 a square. It is the composite of a track and an edge in a vertex restriction,
 so its image is an equivalence as well.
 
 ## Main results
 
-* `mapFlat.range_toIhom` identifies the image in the underlying functor simplicial set.
-* `mapFlat.quasicategory` and `mapFlat.isIso_toIhom_flat` give the quasicategory and
-  minimally marked source specializations.
-* `range_mapSharpToMapFlat`, `mapSharp.coreIso` and `mapSharp.kanComplex` exhibit the
-  sharp mapping space as the maximal Kan subcomplex.
+* {forward (full := TauCeti.MarkedSSet.mapFlat.range_toIhom)}`mapFlat.range_toIhom` identifies the
+  image in the underlying functor simplicial set.
+* {forward (full := TauCeti.MarkedSSet.mapFlat.quasicategory)}`mapFlat.quasicategory` and
+  {forward (full := TauCeti.MarkedSSet.mapFlat.isIso_toIhom_flat)}`mapFlat.isIso_toIhom_flat` give
+  the quasicategory and minimally marked source specializations.
+* {forward (full := TauCeti.MarkedSSet.range_mapSharpToMapFlat)}`range_mapSharpToMapFlat`,
+  {forward (full := TauCeti.MarkedSSet.mapSharp.coreIso)}`mapSharp.coreIso` and
+  {forward (full := TauCeti.MarkedSSet.mapSharp.kanComplex)}`mapSharp.kanComplex` exhibit the sharp
+  mapping space as the maximal Kan subcomplex.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Remark 3.1.3.1.
+* J. Lurie, _Higher Topos Theory_, Remark 3.1.3.1.
 -/
 
 public section

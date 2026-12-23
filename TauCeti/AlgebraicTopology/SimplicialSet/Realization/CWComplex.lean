@@ -15,45 +15,54 @@ public import TauCeti.Topology.CWComplex.Classical.Map
 import Mathlib.Data.Set.PowersetCard
 import TauCeti.CategoryTheory.Limits.Preserves.Shapes.Preorder
 import TauCeti.Topology.CWComplex.Classical.Subcomplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The CW structure on geometric realizations of simplicial sets
 
-This file equips the geometric realization `|X|` of any simplicial set `X` with a CW complex
-structure (using the chosen disk parametrization `TauCeti.standardCellBallToOrderedSimplex`),
-with canonical `n`-cell indexing by the nondegenerate `n`-simplices of `X`, canonical skeletal
-filtration by `|X.skeleton n|`, and characteristic maps
-`SSet.toTopObjMk σ.1 ∘ TauCeti.standardCellBallToOrderedSimplex n`.
+This file equips the geometric realization $`|X|` of any simplicial set $`X` with a CW complex
+structure (using the chosen disk parametrization {name}`TauCeti.standardCellBallToOrderedSimplex`),
+with canonical $`n`-cell indexing by the nondegenerate $`n`-simplices of $`X`, canonical skeletal
+filtration by $`|\operatorname{skeleton}(X, n)|`, and characteristic maps
+$`\operatorname{toTopObjMk}(\sigma_1) \circ \operatorname{standardCellBallToOrderedSimplex}(n)`.
 
-For any monomorphism `i : X ⟶ Y` in `SSet`, transporting Mathlib's simplicial relative cell complex
-`SSet.relativeCellComplexOfMono i` along the left adjoint `SSet.toTop` and reindexing its basic
-cells along `SSet.toTopBoundaryInclusionArrowIso` yields a categorical relative CW complex
-`SSet.toTopRelativeCWComplex i : TopCat.RelativeCWComplex (SSet.toTop.map i)`. In particular,
-monomorphisms of simplicial sets realize to closed embeddings (`SSet.isClosedEmbedding_toTop_map`),
-so a continuous map into `|Y|` whose range lies in the range of `|i|` factors through `|X|`
-(`SSet.exists_toTop_map_comp_eq_of_range_subset`). Every realization `|X|` carries a categorical CW
-structure (`SSet.toTopCWComplex X`), is Hausdorff (`SSet.t2Space_toTop`), has CW type
-(`SSet.cwType_toTop`), and receives a classical CW structure `SSet.simplicialRealizationCW X`.
+For any monomorphism $`i : X \longrightarrow Y` in {name}`SSet`, transporting Mathlib's simplicial
+relative cell complex {name}`SSet.relativeCellComplexOfMono` applied to $`i` along the left adjoint
+{name}`SSet.toTop` and reindexing its basic cells along {name}`SSet.toTopBoundaryInclusionArrowIso`
+yields a categorical relative CW complex {forward}`SSet.toTopRelativeCWComplex` applied to $`i`, a
+{name}`TopCat.RelativeCWComplex` structure on {lean}`SSet.toTop.map` applied to $`i`. In particular,
+monomorphisms of simplicial sets realize to closed embeddings
+({forward}`SSet.isClosedEmbedding_toTop_map`), so a continuous map into $`|Y|` whose range lies in
+the range of $`|i|` factors through $`|X|`
+({forward}`SSet.exists_toTop_map_comp_eq_of_range_subset`). Every realization $`|X|` carries a
+categorical CW structure ({forward_lean}`SSet.toTopCWComplex X`), is Hausdorff
+({forward}`SSet.t2Space_toTop`), has CW type ({forward}`SSet.cwType_toTop`), and receives a
+classical CW structure {forward_lean}`SSet.simplicialRealizationCW X`.
 
 Under this CW structure:
-* the `n`-cells identify canonically with `X.nonDegenerate n`
-  (`SSet.simplicialRealizationCWCellEquiv`), with characteristic maps given explicitly by
-  `SSet.simplicialRealizationCW_map_apply`;
-* the realization of `X.skeleton n` is `skeletonLT univ n`, so `|X.skeleton (n + 1)|` is the
-  classical `n`-skeleton `CWComplex.skeleton univ n` (`SSet.range_toTop_map_skeleton_ι`,
-  `SSet.range_toTop_map_skeleton_succ_ι`);
-* every simplicial map `f : X ⟶ Y` realizes to a cellular map (`SSet.mapsTo_toTop_map_skeletonLT`,
-  `SSet.isCellular_toTop_map`);
-* every subcomplex `A : X.Subcomplex` realizes to a CW subcomplex
-  (`SSet.Subcomplex.toTopCWSubcomplex`), so the image of any simplicial map is a CW subcomplex
-  (`SSet.range_toTop_map_eq_toTopCWSubcomplex`);
-* every compact subset of `|X|` is contained in the realization of a finite simplicial subcomplex
-  (`SSet.exists_finite_subcomplex_of_isCompact`).
+* the $`n`-cells identify canonically with {name}`SSet.nonDegenerate` of $`X` in degree $`n`
+  ({forward}`SSet.simplicialRealizationCWCellEquiv`), with characteristic maps given explicitly by
+  {forward}`SSet.simplicialRealizationCW_map_apply`;
+* the realization of $`\operatorname{skeleton}(X, n)` is
+  {name (full := Topology.RelCWComplex.skeletonLT)}`skeletonLT` {name (full := Set.univ)}`univ`
+  $`n`, so $`|\operatorname{skeleton}(X, n + 1)|` is the classical $`n`-skeleton
+  {name (full := Topology.CWComplex.skeleton)}`CWComplex.skeleton` {name (full := Set.univ)}`univ`
+  $`n` ({forward}`SSet.range_toTop_map_skeleton_ι`,
+  {forward}`SSet.range_toTop_map_skeleton_succ_ι`);
+* every simplicial map $`f : X \longrightarrow Y` realizes to a cellular map
+  ({forward}`SSet.mapsTo_toTop_map_skeletonLT`, {forward}`SSet.isCellular_toTop_map`);
+* every subcomplex $`A`, a {name}`SSet.Subcomplex` of $`X`, realizes to a CW subcomplex
+  ({forward}`SSet.Subcomplex.toTopCWSubcomplex`), so the image of any simplicial map is a CW
+  subcomplex ({forward}`SSet.range_toTop_map_eq_toTopCWSubcomplex`);
+* every compact subset of $`|X|` is contained in the realization of a finite simplicial subcomplex
+  ({forward}`SSet.exists_finite_subcomplex_of_isCompact`).
 
 ## References
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, Chapter III, Theorem 14.1.
-* A. Hatcher, *Algebraic Topology*, Appendix, Propositions A.1 and A.2.
+* J. P. May, _Simplicial Objects in Algebraic Topology_, Chapter III, Theorem 14.1.
+* A. Hatcher, _Algebraic Topology_, Appendix, Propositions A.1 and A.2.
 -/
 
 public section
@@ -66,18 +75,19 @@ universe u
 
 namespace SSet
 
-/-- The geometric realization of a monomorphism `i : X ⟶ Y` of simplicial sets carries a
-categorical relative CW complex structure, obtained by transporting `relativeCellComplexOfMono i`
-along the left adjoint `SSet.toTop` and replacing each realized simplex boundary inclusion
-`|∂Δ[n].ι|` by `TopCat.diskBoundaryInclusion n` via the chosen isomorphism
-`SSet.toTopBoundaryInclusionArrowIso n`. -/
+/-- The geometric realization of a monomorphism $`i : X \longrightarrow Y` of simplicial sets
+carries a categorical relative CW complex structure, obtained by transporting
+{lean}`relativeCellComplexOfMono i` along the left adjoint {name}`SSet.toTop` and replacing each
+realized simplex boundary inclusion $`|\partial\Delta[n] \hookrightarrow \Delta[n]|` by
+{forward_lean}`TopCat.diskBoundaryInclusion n` via the chosen isomorphism
+{forward_lean}`SSet.toTopBoundaryInclusionArrowIso n`. -/
 def toTopRelativeCWComplex {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] :
     TopCat.RelativeCWComplex (toTop.map i) :=
   ((relativeCellComplexOfMono i).map toTop).reindexCellTypes
     TopCat.RelativeCWComplex.basicCell (fun _ _ ↦ .unit)
     fun n _ ↦ toTopBoundaryInclusionArrowIso n
 
-/-- **Monomorphisms of simplicial sets realize to closed embeddings.** -/
+/-- *Monomorphisms of simplicial sets realize to closed embeddings.* -/
 theorem isClosedEmbedding_toTop_map {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] :
     IsClosedEmbedding (toTop.map i) :=
   (toTopRelativeCWComplex i).isClosedEmbedding
@@ -87,8 +97,8 @@ instance preservesMonomorphisms_toTop : toTop.{u}.PreservesMonomorphisms where
   preserves {_ _} {i} _ :=
     (TopCat.mono_iff_injective _).2 (isClosedEmbedding_toTop_map i).injective
 
-/-- A continuous map into `|X|` whose range lies in the range of the realization of a
-monomorphism `i : Y ⟶ X` factors through `|Y|`. -/
+/-- A continuous map into $`|X|` whose range lies in the range of the realization of a
+monomorphism $`i : Y \longrightarrow X` factors through $`|Y|`. -/
 theorem exists_toTop_map_comp_eq_of_range_subset {X Y : SSet.{u}} (i : Y ⟶ X) [Mono i]
     {T : Type*} [TopologicalSpace T] (g : C(T, |X|)) (hg : Set.range g ⊆ Set.range (toTop.map i)) :
     ∃ g' : C(T, |Y|), (toTop.map i).hom.comp g' = g := by
@@ -108,8 +118,9 @@ private lemma toTopBotArrowIso_hom_right (X : SSet.{u}) :
     (toTopBotArrowIso X).hom.right = 𝟙 |X| :=
   rfl
 
-/-- The categorical CW complex structure on the geometric realization `|X|` of a simplicial set `X`
-induced by `SSet.toTopRelativeCWComplex` and `SSet.toTopBoundaryInclusionArrowIso`. -/
+/-- The categorical CW complex structure on the geometric realization $`|X|` of a simplicial set
+{lean}`X` induced by {name}`SSet.toTopRelativeCWComplex` and
+{name}`SSet.toTopBoundaryInclusionArrowIso`. -/
 def toTopCWComplex (X : SSet.{u}) : TopCat.CWComplex |X| :=
   (toTopRelativeCWComplex (Subcomplex.ι (⊥ : X.Subcomplex))).ofArrowIso (toTopBotArrowIso X)
 
@@ -121,21 +132,22 @@ instance t2Space_toTop (X : SSet.{u}) : T2Space |X| :=
 theorem cwType_toTop (X : SSet.{u}) : TauCeti.CWType |X| :=
   (toTopCWComplex X).cwType
 
-/-- The stage functor of `SSet.toTopRelativeCWComplex i` is
-`(relativeCellComplexOfMono i).F ⋙ SSet.toTop`. -/
+/-- The stage functor of {lean}`SSet.toTopRelativeCWComplex i` is
+{lean}`(relativeCellComplexOfMono i).F ⋙ SSet.toTop`. -/
 @[simp]
 lemma toTopRelativeCWComplex_F {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] :
     (toTopRelativeCWComplex i).F = (relativeCellComplexOfMono i).F ⋙ toTop := by
   simp [toTopRelativeCWComplex]
 
-/-- The `n`-th categorical stage of `SSet.toTopRelativeCWComplex i` identifies with the geometric
-realization of `SSet.skeletonOfMono i n`. -/
+/-- The {lean}`n`-th categorical stage of {lean}`SSet.toTopRelativeCWComplex i` identifies with the
+geometric realization of {lean}`SSet.skeletonOfMono i n`. -/
 def toTopRelativeCWComplexStageIso {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] (n : ℕ) :
     (toTopRelativeCWComplex i).F.obj n ≅ |(skeletonOfMono i n : SSet.{u})| :=
   eqToIso (congrArg (fun F ↦ F.obj n) (toTopRelativeCWComplex_F i))
 
-/-- The stage isomorphism `SSet.toTopRelativeCWComplexStageIso` intertwines the stage inclusion of
-`SSet.toTopRelativeCWComplex i` with the realization of `(SSet.skeletonOfMono i n).ι`. -/
+/-- The stage isomorphism {name}`SSet.toTopRelativeCWComplexStageIso` intertwines the stage
+inclusion of {lean}`SSet.toTopRelativeCWComplex i` with the realization of
+{lean}`(SSet.skeletonOfMono i n).ι`. -/
 @[simp, reassoc]
 lemma toTopRelativeCWComplexStageIso_hom_comp {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] (n : ℕ) :
     (toTopRelativeCWComplexStageIso i n).hom ≫ toTop.map (skeletonOfMono i n).ι =
@@ -150,8 +162,9 @@ lemma toTopRelativeCWComplexStageIso_hom_comp {X Y : SSet.{u}} (i : X ⟶ Y) [Mo
   -- `(skeletonOfMono i).functor.obj n` is definitionally `skeletonOfMono i n`.
   rfl
 
-/-- The stage isomorphism `SSet.toTopRelativeCWComplexStageIso` intertwines the realization of
-`(SSet.skeletonOfMono i n).ι` with the stage inclusion of `SSet.toTopRelativeCWComplex i`. -/
+/-- The stage isomorphism {name}`SSet.toTopRelativeCWComplexStageIso` intertwines the realization of
+{lean}`(SSet.skeletonOfMono i n).ι` with the stage inclusion of
+{lean}`SSet.toTopRelativeCWComplex i`. -/
 @[simp, reassoc]
 lemma toTopRelativeCWComplexStageIso_inv_comp {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] (n : ℕ) :
     (toTopRelativeCWComplexStageIso i n).inv ≫ (toTopRelativeCWComplex i).incl.app n =
@@ -171,9 +184,9 @@ private lemma stageIso_hom_naturality_of_comp {Y : SSet.{u}} {W : TopCat.{u}} {f
   rw [← cancel_mono (toTop.map (S n).ι), Category.assoc, Category.assoc,
     hn, hnat, ← toTop.map_comp, Subcomplex.homOfLE_ι, hm]
 
-/-- The stage isomorphism `SSet.toTopRelativeCWComplexStageIso` intertwines the categorical
-transition maps of `SSet.toTopRelativeCWComplex i` with the realizations of the skeletal
-inclusions of `SSet.skeletonOfMono i`. -/
+/-- The stage isomorphism {name}`SSet.toTopRelativeCWComplexStageIso` intertwines the categorical
+transition maps of {lean}`SSet.toTopRelativeCWComplex i` with the realizations of the skeletal
+inclusions of {lean}`SSet.skeletonOfMono i`. -/
 @[reassoc]
 lemma toTopRelativeCWComplexStageIso_hom_naturality {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i]
     {m n : ℕ} (h : m ≤ n) :
@@ -183,8 +196,8 @@ lemma toTopRelativeCWComplexStageIso_hom_naturality {X Y : SSet.{u}} (i : X ⟶ 
   stageIso_hom_naturality_of_comp (toTopRelativeCWComplex i) (skeletonOfMono i).monotone h
     (toTopRelativeCWComplexStageIso_hom_comp i m) (toTopRelativeCWComplexStageIso_hom_comp i n)
 
-/-- The `n`-th categorical stage of `SSet.toTopCWComplex X` identifies with the geometric
-realization of `X.skeleton n`. -/
+/-- The {lean}`n`-th categorical stage of {lean}`SSet.toTopCWComplex X` identifies with the
+geometric realization of {lean}`X.skeleton n`. -/
 def toTopCWComplexStageIso (X : SSet.{u}) (n : ℕ) :
     (toTopCWComplex X).F.obj n ≅ |(X.skeleton n : SSet.{u})| :=
   eqToIso (congrArg (fun F ↦ F.obj n)
@@ -193,8 +206,8 @@ def toTopCWComplexStageIso (X : SSet.{u}) (n : ℕ) :
     toTopRelativeCWComplexStageIso (Subcomplex.ι (⊥ : X.Subcomplex)) n ≪≫
     toTop.mapIso (Subcomplex.eqToIso (skeletonOfMono_bot_eq_skeleton X n))
 
-/-- The stage isomorphism `SSet.toTopCWComplexStageIso` intertwines the stage inclusion of
-`SSet.toTopCWComplex X` with the realization of `(X.skeleton n).ι`. -/
+/-- The stage isomorphism {name}`SSet.toTopCWComplexStageIso` intertwines the stage inclusion of
+{lean}`SSet.toTopCWComplex X` with the realization of {lean}`(X.skeleton n).ι`. -/
 @[simp, reassoc]
 lemma toTopCWComplexStageIso_hom_comp (X : SSet.{u}) (n : ℕ) :
     (toTopCWComplexStageIso X n).hom ≫ toTop.map (X.skeleton n).ι =
@@ -208,17 +221,17 @@ lemma toTopCWComplexStageIso_hom_comp (X : SSet.{u}) (n : ℕ) :
   rw [RelativeCellComplex.ofArrowIso_incl_app, toTopBotArrowIso_hom_right]
   simp
 
-/-- The stage isomorphism `SSet.toTopCWComplexStageIso` intertwines the realization of
-`(X.skeleton n).ι` with the stage inclusion of `SSet.toTopCWComplex X`. -/
+/-- The stage isomorphism {name}`SSet.toTopCWComplexStageIso` intertwines the realization of
+{lean}`(X.skeleton n).ι` with the stage inclusion of {lean}`SSet.toTopCWComplex X`. -/
 @[simp, reassoc]
 lemma toTopCWComplexStageIso_inv_comp (X : SSet.{u}) (n : ℕ) :
     (toTopCWComplexStageIso X n).inv ≫ (toTopCWComplex X).incl.app n =
       toTop.map (X.skeleton n).ι := by
   rw [← toTopCWComplexStageIso_hom_comp, Iso.inv_hom_id_assoc]
 
-/-- The stage isomorphism `SSet.toTopCWComplexStageIso` intertwines the categorical transition
-maps of `SSet.toTopCWComplex X` with the realizations of the skeletal inclusions of
-`X.skeleton`. -/
+/-- The stage isomorphism {name}`SSet.toTopCWComplexStageIso` intertwines the categorical transition
+maps of {lean}`SSet.toTopCWComplex X` with the realizations of the skeletal inclusions of
+{lean}`X.skeleton`. -/
 @[reassoc]
 lemma toTopCWComplexStageIso_hom_naturality (X : SSet.{u}) {m n : ℕ} (h : m ≤ n) :
     (toTopCWComplex X).F.map (homOfLE h) ≫ (toTopCWComplexStageIso X n).hom =
@@ -233,8 +246,8 @@ private noncomputable abbrev toTopRelativeCWComplexReindexEquiv
     ((relativeCellComplexOfMono i).map toTop) TopCat.RelativeCWComplex.basicCell
     (fun _ _ ↦ .unit) (fun k _ ↦ toTopBoundaryInclusionArrowIso k) n (not_isMax n)
 
-/-- The `n`-cells attached in `toTopRelativeCWComplex i` identify canonically with the simplicial
-`n`-cells of `relativeCellComplexOfMono i`. -/
+/-- The {lean}`n`-cells attached in {lean}`toTopRelativeCWComplex i` identify canonically with the
+simplicial {lean}`n`-cells of {lean}`relativeCellComplexOfMono i`. -/
 def toTopRelativeCWComplexCellEquiv {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] (n : ℕ) :
     ((toTopRelativeCWComplex i).attachCells n (not_isMax n)).ι ≃
       relativeCellComplexOfMono.Cell i n :=
@@ -242,8 +255,8 @@ def toTopRelativeCWComplexCellEquiv {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] (n :
     (RelativeCellComplex.mapAttachCellsEquiv
       (relativeCellComplexOfMono i) toTop n (not_isMax n))
 
-/-- The inclusion of an `n`-cell of `toTopRelativeCWComplex i` is the classifying map of its
-nondegenerate simplex, precomposed with `(toTopStdSimplexIsoDisk n).inv`. -/
+/-- The inclusion of an {lean}`n`-cell of {lean}`toTopRelativeCWComplex i` is the classifying map of
+its nondegenerate simplex, precomposed with {lean}`(toTopStdSimplexIsoDisk n).inv`. -/
 lemma toTopRelativeCWComplex_cells_ι {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] (n : ℕ)
     (c : ((toTopRelativeCWComplex i).attachCells n (not_isMax n)).ι) :
     (⟨n, not_isMax n, c⟩ : (toTopRelativeCWComplex i).Cells).ι =
@@ -276,8 +289,9 @@ lemma toTopRelativeCWComplex_cells_ι {X Y : SSet.{u}} (i : X ⟶ Y) [Mono i] (n
       (hstep2 _ (RelativeCellComplex.mapCellsEquiv_mk _ _ _ _ _) _)
   exact hstep1 _ (RelativeCellComplex.reindexCellTypesCellsEquiv_mk _ _ _ _ _ _ _) _
 
-/-- The `n`-cells attached in `toTopCWComplex X` identify canonically with the simplicial
-`n`-cells of `relativeCellComplexOfMono (Subcomplex.ι (⊥ : X.Subcomplex))`. -/
+/-- The {lean}`n`-cells attached in {lean}`toTopCWComplex X` identify canonically with the
+simplicial {lean}`n`-cells of {lean}`relativeCellComplexOfMono (Subcomplex.ι (⊥ : X.Subcomplex))`.
+-/
 def toTopCWComplexCellEquiv (X : SSet.{u}) (n : ℕ) :
     ((toTopCWComplex X).attachCells n (not_isMax n)).ι ≃
       relativeCellComplexOfMono.Cell (Subcomplex.ι (⊥ : X.Subcomplex)) n :=
@@ -296,8 +310,8 @@ private lemma toTopCWComplexCellEquiv_apply (X : SSet.{u}) (n : ℕ)
           (toTopBotArrowIso X) n (not_isMax n) c) :=
   rfl
 
-/-- The inclusion of an `n`-cell of `toTopCWComplex X` is the classifying map of its
-nondegenerate simplex, precomposed with `(toTopStdSimplexIsoDisk n).inv`. -/
+/-- The inclusion of an {lean}`n`-cell of {lean}`toTopCWComplex X` is the classifying map of its
+nondegenerate simplex, precomposed with {lean}`(toTopStdSimplexIsoDisk n).inv`. -/
 lemma toTopCWComplex_cells_ι (X : SSet.{u}) (n : ℕ)
     (c : ((toTopCWComplex X).attachCells n (not_isMax n)).ι) :
     (⟨n, not_isMax n, c⟩ : (toTopCWComplex X).Cells).ι =
@@ -323,17 +337,17 @@ lemma toTopCWComplex_cells_ι (X : SSet.{u}) (n : ℕ)
     simp [toTopRelativeCWComplex_cells_ι]
   exact hstep _ (RelativeCellComplex.ofArrowIsoCellsEquiv_mk _ _ _ _ _) _
 
-/-- The classical CW complex structure on the geometric realization `|X|` of a simplicial set `X`
-induced by `SSet.toTopCWComplex X`. Its `n`-cells correspond canonically to the nondegenerate
-`n`-simplices of `X`, its skeletal filtration is the canonical realization filtration
-`|X.skeleton n|`, and each characteristic map is
-`SSet.toTopObjMk σ.1 ∘ TauCeti.standardCellBallToOrderedSimplex n`. -/
+/-- The classical CW complex structure on the geometric realization $`|X|` of a simplicial set
+{lean}`X` induced by {lean}`SSet.toTopCWComplex X`. Its $`n`-cells correspond canonically to the
+nondegenerate $`n`-simplices of {lean}`X`, its skeletal filtration is the canonical realization
+filtration $`|\operatorname{skeleton}(X, n)|`, and each characteristic map is
+$`\operatorname{toTopObjMk}(\sigma_1) \circ \operatorname{standardCellBallToOrderedSimplex}(n)`. -/
 @[instance_reducible]
 def simplicialRealizationCW (X : SSet.{u}) : CWComplex (Set.univ : Set |X|) :=
   (toTopCWComplex X).toCWComplex
 
-/-- The `n`-cells of `simplicialRealizationCW X` are in canonical bijection with the nondegenerate
-`n`-simplices of `X`. -/
+/-- The {lean}`n`-cells of {lean}`simplicialRealizationCW X` are in canonical bijection with the
+nondegenerate {lean}`n`-simplices of {lean}`X`. -/
 def simplicialRealizationCWCellEquiv (X : SSet.{u}) (n : ℕ) :
     (simplicialRealizationCW X).cell n ≃ X.nonDegenerate n :=
   ((toTopCWComplex X).toCWComplexCellEquiv n).trans <|
@@ -343,16 +357,17 @@ def simplicialRealizationCWCellEquiv (X : SSet.{u}) (n : ℕ) :
         left_inv _ := rfl
         right_inv _ := rfl }
 
-/-- The nondegenerate simplex corresponding to a cell `i` of `simplicialRealizationCW X`. -/
+/-- The nondegenerate simplex corresponding to a cell {lean}`i` of
+{lean}`simplicialRealizationCW X`. -/
 private lemma simplicialRealizationCWCellEquiv_coe (X : SSet.{u}) (n : ℕ)
     (i : (simplicialRealizationCW X).cell n) :
     (simplicialRealizationCWCellEquiv X n i).val =
       (toTopCWComplexCellEquiv X n ((toTopCWComplex X).toCWComplexCellEquiv n i)).simplex := by
   simp [simplicialRealizationCWCellEquiv]
 
-/-- The characteristic map of a cell `i` of `simplicialRealizationCW X` on the closed unit ball is
-the simplex map `SSet.toTopObjMk` of the corresponding nondegenerate `n`-simplex, precomposed with
-`TauCeti.standardCellBallToOrderedSimplex n`. -/
+/-- The characteristic map of a cell {lean}`i` of {lean}`simplicialRealizationCW X` on the closed
+unit ball is the simplex map {name}`SSet.toTopObjMk` of the corresponding nondegenerate
+{lean}`n`-simplex, precomposed with {lean}`TauCeti.standardCellBallToOrderedSimplex n`. -/
 lemma simplicialRealizationCW_map_apply (X : SSet.{u}) (n : ℕ)
     (i : (simplicialRealizationCW X).cell n) (x : closedBall (0 : Fin n → ℝ) 1) :
     letI := simplicialRealizationCW X
@@ -364,7 +379,8 @@ lemma simplicialRealizationCW_map_apply (X : SSet.{u}) (n : ℕ)
     ConcreteCategory.comp_apply, toTopStdSimplexIsoDisk_inv_diskHomeomorphClosedBall_symm,
     toTop_map_yonedaEquiv_symm_toTopHomeo_symm, simplicialRealizationCWCellEquiv_coe]
 
-/-- Variant of `simplicialRealizationCW_map_apply` indexed directly by a nondegenerate simplex. -/
+/-- Variant of {name}`simplicialRealizationCW_map_apply` indexed directly by a nondegenerate
+simplex. -/
 lemma simplicialRealizationCW_map_cellEquiv_symm_apply (X : SSet.{u}) (n : ℕ)
     (σ : X.nonDegenerate n) (x : closedBall (0 : Fin n → ℝ) 1) :
     letI := simplicialRealizationCW X
@@ -374,9 +390,9 @@ lemma simplicialRealizationCW_map_cellEquiv_symm_apply (X : SSet.{u}) (n : ℕ)
   let _ := simplicialRealizationCW X
   rw [simplicialRealizationCW_map_apply, Equiv.apply_symm_apply]
 
-/-- The open cell of `SSet.simplicialRealizationCW X` indexed by a nondegenerate `n`-simplex `σ`
-is the image under `SSet.toTopObjMk σ.val` of the points with strictly positive barycentric
-weights. -/
+/-- The open cell of {lean}`SSet.simplicialRealizationCW X` indexed by a nondegenerate
+{lean}`n`-simplex {lean}`σ` is the image under {lean}`SSet.toTopObjMk σ.val` of the points with
+strictly positive barycentric weights. -/
 lemma simplicialRealizationCW_openCell_cellEquiv_symm (X : SSet.{u}) (n : ℕ)
     (σ : X.nonDegenerate n) :
     letI := simplicialRealizationCW X
@@ -402,8 +418,8 @@ lemma simplicialRealizationCW_openCell_cellEquiv_symm (X : SSet.{u}) (n : ℕ)
     refine ⟨z.val, hz, ?_⟩
     simpa [z] using simplicialRealizationCW_map_cellEquiv_symm_apply X n σ z
 
-/-- The closed cell of `SSet.simplicialRealizationCW X` indexed by a nondegenerate `n`-simplex `σ`
-is the full range of `SSet.toTopObjMk σ.val`. -/
+/-- The closed cell of {lean}`SSet.simplicialRealizationCW X` indexed by a nondegenerate
+{lean}`n`-simplex {lean}`σ` is the full range of {lean}`SSet.toTopObjMk σ.val`. -/
 lemma simplicialRealizationCW_closedCell_cellEquiv_symm (X : SSet.{u}) (n : ℕ)
     (σ : X.nonDegenerate n) :
     letI := simplicialRealizationCW X
@@ -424,8 +440,9 @@ lemma simplicialRealizationCW_closedCell_cellEquiv_symm (X : SSet.{u}) (n : ℕ)
     refine ⟨z.val, mem_closedBall_zero_iff.1 z.property, ?_⟩
     simpa [z] using simplicialRealizationCW_map_cellEquiv_symm_apply X n σ z
 
-/-- The realization of `X.skeleton n` is the classical subcomplex `skeletonLT univ n` of
-`SSet.simplicialRealizationCW X`, the union of all closed cells of dimension `< n`. -/
+/-- The realization of {lean}`X.skeleton n` is the classical subcomplex
+{name (full := Topology.RelCWComplex.skeletonLT)}`skeletonLT` {name (full := Set.univ)}`univ` $`n`
+of {lean}`SSet.simplicialRealizationCW X`, the union of all closed cells of dimension $`< n`. -/
 theorem range_toTop_map_skeleton_ι (X : SSet.{u}) (n : ℕ) :
     letI := simplicialRealizationCW X
     Set.range (toTop.map (X.skeleton n).ι) =
@@ -435,8 +452,9 @@ theorem range_toTop_map_skeleton_ι (X : SSet.{u}) (n : ℕ) :
     (ConcreteCategory.bijective_of_isIso (toTopCWComplexStageIso X n).inv).surjective.range_comp _]
   exact (toTopCWComplex X).range_incl_app_eq_toCWComplex_skeletonLT n
 
-/-- The realization of `X.skeleton (n + 1)` is the classical `n`-skeleton
-`CWComplex.skeleton univ n` of `SSet.simplicialRealizationCW X`. -/
+/-- The realization of {lean}`X.skeleton (n + 1)` is the classical {lean}`n`-skeleton
+{name (full := Topology.CWComplex.skeleton)}`CWComplex.skeleton` {name (full := Set.univ)}`univ`
+$`n` of {lean}`SSet.simplicialRealizationCW X`. -/
 theorem range_toTop_map_skeleton_succ_ι (X : SSet.{u}) (n : ℕ) :
     letI := simplicialRealizationCW X
     Set.range (toTop.map (X.skeleton (n + 1)).ι) =
@@ -444,8 +462,9 @@ theorem range_toTop_map_skeleton_succ_ι (X : SSet.{u}) (n : ℕ) :
   let _ := simplicialRealizationCW X
   simpa [CWComplex.skeleton] using range_toTop_map_skeleton_ι X (n + 1)
 
-/-- The geometric realization of any simplicial map preserves every `skeletonLT` stage of
-`SSet.simplicialRealizationCW`. -/
+/-- The geometric realization of any simplicial map preserves every
+{name (full := Topology.RelCWComplex.skeletonLT)}`skeletonLT` stage of
+{name}`SSet.simplicialRealizationCW`. -/
 theorem mapsTo_toTop_map_skeletonLT {X Y : SSet.{u}} (f : X ⟶ Y) (n : ℕ) :
     letI := simplicialRealizationCW X
     letI := simplicialRealizationCW Y
@@ -465,8 +484,8 @@ theorem mapsTo_toTop_map_skeletonLT {X Y : SSet.{u}} (f : X ⟶ Y) (n : ℕ) :
   simp only [Functor.map_comp, ConcreteCategory.comp_apply] at hpt
   exact ⟨toTop.map g x, hpt⟩
 
-/-- The geometric realization of any simplicial map preserves every classical `n`-skeleton of
-`SSet.simplicialRealizationCW`. -/
+/-- The geometric realization of any simplicial map preserves every classical {lean}`n`-skeleton of
+{name}`SSet.simplicialRealizationCW`. -/
 theorem mapsTo_toTop_map_skeleton {X Y : SSet.{u}} (f : X ⟶ Y) (n : ℕ) :
     letI := simplicialRealizationCW X
     letI := simplicialRealizationCW Y
@@ -477,8 +496,8 @@ theorem mapsTo_toTop_map_skeleton {X Y : SSet.{u}} (f : X ⟶ Y) (n : ℕ) :
   let _ := simplicialRealizationCW Y
   simpa [CWComplex.skeleton] using mapsTo_toTop_map_skeletonLT f (n + 1)
 
-/-- **Every simplicial map realizes to a cellular map** between the induced CW structures
-`SSet.simplicialRealizationCW`. -/
+/-- *Every simplicial map realizes to a cellular map* between the induced CW structures
+{name}`SSet.simplicialRealizationCW`. -/
 theorem isCellular_toTop_map {X Y : SSet.{u}} (f : X ⟶ Y) :
     letI := simplicialRealizationCW X
     letI := simplicialRealizationCW Y
@@ -488,8 +507,8 @@ theorem isCellular_toTop_map {X Y : SSet.{u}} (f : X ⟶ Y) :
 
 namespace Subcomplex
 
-/-- Any closed cell of `SSet.simplicialRealizationCW X` whose nondegenerate simplex belongs to a
-subcomplex `A` is contained in `Set.range (SSet.toTop.map A.ι)`. -/
+/-- Any closed cell of {lean}`SSet.simplicialRealizationCW X` whose nondegenerate simplex belongs to
+a subcomplex {lean}`A` is contained in {lean}`Set.range (SSet.toTop.map A.ι)`. -/
 lemma closedCell_subset_range_toTop_map_ι {X : SSet.{u}} (A : X.Subcomplex) {n : ℕ}
     (i : (simplicialRealizationCW X).cell n)
     (hi : (simplicialRealizationCWCellEquiv X n i).val ∈ A.obj (op ⦋n⦌)) :
@@ -503,8 +522,8 @@ lemma closedCell_subset_range_toTop_map_ι {X : SSet.{u}} (A : X.Subcomplex) {n 
       (TauCeti.standardCellBallToOrderedSimplex n ⟨x, hx⟩), ?_⟩
   simp [toTop_map_toTopObjMk]
 
-/-- The image of `SSet.toTop.map A.ι` is covered by the open cells of
-`SSet.simplicialRealizationCW X` indexed by nondegenerate simplices belonging to `A`. -/
+/-- The image of {lean}`SSet.toTop.map A.ι` is covered by the open cells of
+{lean}`SSet.simplicialRealizationCW X` indexed by nondegenerate simplices belonging to {lean}`A`. -/
 lemma range_toTop_map_ι_subset_iUnion_openCell {X : SSet.{u}} (A : X.Subcomplex) :
     letI := simplicialRealizationCW X
     Set.range (toTop.map A.ι) ⊆
@@ -525,9 +544,9 @@ lemma range_toTop_map_ι_subset_iUnion_openCell {X : SSet.{u}} (A : X.Subcomplex
     toTop_map_toTopObjMk]
   simp [j, σA]
 
-/-- Every simplicial subcomplex `A : X.Subcomplex` realizes to a classical CW subcomplex of
-`SSet.simplicialRealizationCW X`, whose cells are the nondegenerate simplices of `X` lying in
-`A` and whose underlying closed subset is `Set.range (SSet.toTop.map A.ι)`. -/
+/-- Every simplicial subcomplex {lean}`A : X.Subcomplex` realizes to a classical CW subcomplex of
+{lean}`SSet.simplicialRealizationCW X`, whose cells are the nondegenerate simplices of {lean}`X`
+lying in {lean}`A` and whose underlying closed subset is {lean}`Set.range (SSet.toTop.map A.ι)`. -/
 def toTopCWSubcomplex {X : SSet.{u}} (A : X.Subcomplex) :
     letI := simplicialRealizationCW X
     CWComplex.Subcomplex (Set.univ : Set |X|) :=
@@ -541,15 +560,15 @@ def toTopCWSubcomplex {X : SSet.{u}} (A : X.Subcomplex) :
           (closedCell_subset_range_toTop_map_ι A i.val i.property))
       (range_toTop_map_ι_subset_iUnion_openCell A))
 
-/-- The underlying set of `A.toTopCWSubcomplex` is `Set.range (SSet.toTop.map A.ι)`. -/
+/-- The underlying set of {lean}`A.toTopCWSubcomplex` is {lean}`Set.range (SSet.toTop.map A.ι)`. -/
 @[simp]
 lemma coe_toTopCWSubcomplex {X : SSet.{u}} (A : X.Subcomplex) :
     letI := simplicialRealizationCW X
     (A.toTopCWSubcomplex : Set |X|) = Set.range (toTop.map A.ι) :=
   (rfl)
 
-/-- A cell of `SSet.simplicialRealizationCW X` belongs to `A.toTopCWSubcomplex` precisely when
-its nondegenerate simplex belongs to `A`. -/
+/-- A cell of {lean}`SSet.simplicialRealizationCW X` belongs to {lean}`A.toTopCWSubcomplex`
+precisely when its nondegenerate simplex belongs to {lean}`A`. -/
 @[simp]
 lemma mem_toTopCWSubcomplex_I_iff {X : SSet.{u}} (A : X.Subcomplex) (n : ℕ)
     (i : (simplicialRealizationCW X).cell n) :
@@ -558,7 +577,7 @@ lemma mem_toTopCWSubcomplex_I_iff {X : SSet.{u}} (A : X.Subcomplex) (n : ℕ)
       (simplicialRealizationCWCellEquiv X n i).val ∈ A.obj (op ⦋n⦌) :=
   Iff.rfl
 
-/-- `SSet.Subcomplex.toTopCWSubcomplex` is monotone with respect to inclusion of simplicial
+/-- {name}`SSet.Subcomplex.toTopCWSubcomplex` is monotone with respect to inclusion of simplicial
 subcomplexes. -/
 lemma toTopCWSubcomplex_monotone (X : SSet.{u}) :
     Monotone (toTopCWSubcomplex (X := X)) := by
@@ -571,8 +590,8 @@ lemma toTopCWSubcomplex_monotone (X : SSet.{u}) :
 
 end Subcomplex
 
-/-- The image of the realization of any simplicial map `i : X ⟶ Y` is the CW subcomplex
-`(Subcomplex.range i).toTopCWSubcomplex`. -/
+/-- The image of the realization of any simplicial map $`i : X \longrightarrow Y` is the CW
+subcomplex {lean}`(Subcomplex.range i).toTopCWSubcomplex`. -/
 lemma range_toTop_map_eq_toTopCWSubcomplex {X Y : SSet.{u}} (i : X ⟶ Y) :
     letI := simplicialRealizationCW Y
     Set.range (toTop.map i) = ((Subcomplex.range i).toTopCWSubcomplex : Set |Y|) := by
@@ -580,9 +599,9 @@ lemma range_toTop_map_eq_toTopCWSubcomplex {X Y : SSet.{u}} (i : X ⟶ Y) :
   rw [Subcomplex.coe_toTopCWSubcomplex, ← Subcomplex.toRange_ι i, toTop.map_comp]
   exact ((TopCat.epi_iff_surjective _).1 inferInstance).range_comp _
 
-/-- **Compact subsets of geometric realizations lie in finite simplicial subcomplexes.**
-For any compact subset `K ⊆ |X|`, there is a finite subcomplex `A : X.Subcomplex` (`SSet.Finite A`)
-whose realization contains `K`. -/
+/-- *Compact subsets of geometric realizations lie in finite simplicial subcomplexes.* For any
+compact subset $`K \subseteq |X|`, there is a finite subcomplex $`A`, a {name}`SSet.Subcomplex` of
+$`X`, ({forward_lean}`SSet.Finite A`) whose realization contains {lean}`K`. -/
 theorem exists_finite_subcomplex_of_isCompact {X : SSet.{u}} {K : Set |X|} (hK : IsCompact K) :
     ∃ A : X.Subcomplex, SSet.Finite A ∧ K ⊆ Set.range (toTop.map A.ι) := by
   let _ := simplicialRealizationCW X
@@ -618,14 +637,15 @@ private def simplicialRealizationCWStdSimplexCellEquiv (n k : ℕ) :
   (simplicialRealizationCWCellEquiv (Δ[n] : SSet.{u}) k).trans
     (stdSimplex.nonDegenerateEquiv' (n := n) (d := k))
 
-/-- The number of `k`-cells of `simplicialRealizationCW Δ[n]` is `Nat.choose (n + 1) (k + 1)`. -/
+/-- The number of {lean}`k`-cells of {lean}`simplicialRealizationCW Δ[n]` is
+{lean}`Nat.choose (n + 1) (k + 1)`. -/
 lemma natCard_simplicialRealizationCW_stdSimplex_cell (n k : ℕ) :
     Nat.card ((simplicialRealizationCW (Δ[n] : SSet.{u})).cell k) =
       Nat.choose (n + 1) (k + 1) := by
   rw [Nat.card_congr (simplicialRealizationCWStdSimplexCellEquiv.{u} n k),
     Set.powersetCard.card, Nat.card_eq_fintype_card, Fintype.card_fin]
 
-/-- The CW structure on `|Δ[0]|` has a unique `0`-cell. -/
+/-- The CW structure on $`|\Delta[0]|` has a unique $`0`-cell. -/
 @[instance_reducible]
 noncomputable def uniqueSimplicialRealizationCWStdSimplexZeroCellZero :
     Unique ((simplicialRealizationCW (Δ[0] : SSet.{u})).cell 0) :=
@@ -633,7 +653,7 @@ noncomputable def uniqueSimplicialRealizationCWStdSimplexZeroCellZero :
     (natCard_simplicialRealizationCW_stdSimplex_cell 0 0)
   ⟨⟨Classical.choice hcard.2⟩, fun y ↦ @Subsingleton.elim _ hcard.1 y _⟩
 
-/-- The CW structure on `|Δ[0]|` has no cells of positive dimension. -/
+/-- The CW structure on $`|\Delta[0]|` has no cells of positive dimension. -/
 lemma isEmpty_simplicialRealizationCW_stdSimplex_zero_cell_succ (n : ℕ) :
     IsEmpty ((simplicialRealizationCW (Δ[0] : SSet.{u})).cell (n + 1)) := by
   have : _root_.Finite ((simplicialRealizationCW (Δ[0] : SSet.{u})).cell (n + 1)) :=

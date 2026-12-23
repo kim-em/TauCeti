@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.Subdivision.Homotopy
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
 
+set_option doc.verso true
+
 /-!
 # Last-vertex precomposition with prescribed facet values
 
@@ -17,7 +19,7 @@ on each facet. Prescribing the same value on every facet gives the pointed
 comparison. The inverse precomposes with the inverse barycentric homeomorphism.
 
 The comparison uses the barycentre/last-vertex homotopy of J. F. Jardine,
-*Simplicial approximation* (2004), with the actual realization images as the
+_Simplicial approximation_ (2004), with the actual realization images as the
 relative loci.
 -/
 

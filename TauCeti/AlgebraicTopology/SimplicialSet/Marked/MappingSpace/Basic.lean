@@ -7,45 +7,54 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.Limits
 public import Mathlib.CategoryTheory.Limits.Presheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping simplicial sets of marked simplicial sets
 
-For marked simplicial sets `X` and `Y` there are two simplicial sets of maps from `X` to `Y`:
+For marked simplicial sets $`X` and $`Y` there are two simplicial sets of maps from $`X` to $`Y`:
 
-* `Map♭(X, Y)`, whose `n`-simplices are the morphisms of marked simplicial sets
-  `Δ[n]♭ × X ⟶ Y`;
-* `Map♯(X, Y)`, whose `n`-simplices are the morphisms of marked simplicial sets
-  `Δ[n]♯ × X ⟶ Y`.
+* $`\operatorname{Map}^\flat(X, Y)`, whose $`n`-simplices are the morphisms of marked simplicial
+  sets $`\Delta[n]^\flat \times X \longrightarrow Y`;
+* $`\operatorname{Map}^\sharp(X, Y)`, whose $`n`-simplices are the morphisms of marked simplicial
+  sets $`\Delta[n]^\sharp \times X \longrightarrow Y`.
 
-Both have the morphisms `X ⟶ Y` as vertices. An edge of either is a homotopy
-`h : Δ[1] × X ⟶ Y`. In `Map♭(X, Y)` it is only required that both ends of `h` preserve the
-marked edges; in `Map♯(X, Y)` the edge `(a, e)` must be sent to a marked edge for every edge `a`
-of `Δ[1]` and every marked edge `e` of `X`, so in particular each track `h(-, x)` of a vertex `x`
-is marked. For a quasicategory `C` marked at its equivalences, `Map♭(X, C)` is a quasicategory
-and `Map♯(X, C)` is its largest Kan complex (HTT Remark 3.1.3.1); for `X = K♭` the former is the
-functor quasicategory `Fun(K, C)`. These are the mapping spaces of the marked models of
-fibrations.
+Both have the morphisms $`X \longrightarrow Y` as vertices. An edge of either is a homotopy
+$`h : \Delta[1] \times X \longrightarrow Y`. In $`\operatorname{Map}^\flat(X, Y)` it is only
+required that both ends of $`h` preserve the marked edges; in $`\operatorname{Map}^\sharp(X, Y)` the
+edge $`(a, e)` must be sent to a marked edge for every edge $`a` of $`\Delta[1]` and every marked
+edge $`e` of $`X`, so in particular each track $`h(-, x)` of a vertex $`x` is marked. For a
+quasicategory $`C` marked at its equivalences, $`\operatorname{Map}^\flat(X, C)` is a quasicategory
+and $`\operatorname{Map}^\sharp(X, C)` is its largest Kan complex (HTT Remark 3.1.3.1); for
+$`X = K^\flat` the former is the functor quasicategory $`\operatorname{Fun}(K, C)`. These are the
+mapping spaces of the marked models of fibrations.
 
-The two are related by the inclusion `Map♯(X, Y) ⟶ Map♭(X, Y)` induced by the identities
-`Δ[n]♭ ⟶ Δ[n]♯`, which is a bijection on vertices.
+The two are related by the inclusion
+$`\operatorname{Map}^\sharp(X, Y) \longrightarrow \operatorname{Map}^\flat(X, Y)` induced by the
+identities $`\Delta[n]^\flat \longrightarrow \Delta[n]^\sharp`, which is a bijection on vertices.
 
 ## Main definitions
 
-* `TauCeti.MarkedSSet.mapFlat X`: the functor `Y ↦ Map♭(X, Y)`.
-* `TauCeti.MarkedSSet.mapSharp X`: the functor `Y ↦ Map♯(X, Y)`.
-* `TauCeti.MarkedSSet.mapSharpToMapFlat X`: the inclusion `Map♯(X, -) ⟶ Map♭(X, -)`.
+* {forward_lean}`TauCeti.MarkedSSet.mapFlat X`: the functor
+  $`Y \mapsto \operatorname{Map}^\flat(X, Y)`.
+* {forward_lean}`TauCeti.MarkedSSet.mapSharp X`: the functor
+  $`Y \mapsto \operatorname{Map}^\sharp(X, Y)`.
+* {forward_lean}`TauCeti.MarkedSSet.mapSharpToMapFlat X`: the inclusion
+  $`\operatorname{Map}^\sharp(X, -) \longrightarrow \operatorname{Map}^\flat(X, -)`.
 
 ## Main results
 
-* `TauCeti.MarkedSSet.mapFlat.obj₀Equiv`, `TauCeti.MarkedSSet.mapSharp.obj₀Equiv`: the vertices
-  of both mapping simplicial sets are the morphisms `X ⟶ Y`.
-* `TauCeti.MarkedSSet.mono_mapSharpToMapFlat_app`: `Map♯(X, Y)` is a simplicial subset of
-  `Map♭(X, Y)`, with the same vertices (`TauCeti.MarkedSSet.mapFlat.obj₀Equiv_mapSharpToMapFlat`).
+* {forward}`TauCeti.MarkedSSet.mapFlat.obj₀Equiv`, {forward}`TauCeti.MarkedSSet.mapSharp.obj₀Equiv`:
+  the vertices of both mapping simplicial sets are the morphisms $`X \longrightarrow Y`.
+* {forward}`TauCeti.MarkedSSet.mono_mapSharpToMapFlat_app`: $`\operatorname{Map}^\sharp(X, Y)` is a
+  simplicial subset of $`\operatorname{Map}^\flat(X, Y)`, with the same vertices
+  ({forward}`TauCeti.MarkedSSet.mapFlat.obj₀Equiv_mapSharpToMapFlat`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §3.1.3, in particular Remark 3.1.3.1.
+* J. Lurie, _Higher Topos Theory_, §3.1.3, in particular Remark 3.1.3.1.
 -/
 
 public section
@@ -58,11 +67,11 @@ namespace TauCeti
 
 namespace MarkedSSet
 
-/-- Every edge of `Δ[0]♭` is marked. -/
+/-- Every edge of $`\Delta[0]^\flat` is marked. -/
 lemma mem_flat_stdSimplex₀_marked (e : Δ[0] _⦋1⦌) : e ∈ (flat.obj Δ[0] : MarkedSSet.{u}).marked :=
   ⟨SSet.stdSimplex.obj₀Equiv.symm 0, SSet.stdSimplex.objEquiv.injective (Subsingleton.elim _ _)⟩
 
-/-- `Δ[0]♭` is a terminal marked simplicial set. -/
+/-- $`\Delta[0]^\flat` is a terminal marked simplicial set. -/
 def isTerminalFlatStdSimplex₀ : IsTerminal (flat.obj Δ[0] : MarkedSSet.{u}) :=
   IsTerminal.ofUniqueHom
     (fun X ↦ ⟨SSet.stdSimplex.isTerminalObj₀.from X.toSSet, fun _ _ ↦
@@ -71,14 +80,16 @@ def isTerminalFlatStdSimplex₀ : IsTerminal (flat.obj Δ[0] : MarkedSSet.{u}) :
 
 variable (X : MarkedSSet.{u})
 
-/-- The functor `Y ↦ Map♭(X, Y)`: the `n`-simplices of `Map♭(X, Y)` are the morphisms of
-marked simplicial sets `Δ[n]♭ × X ⟶ Y`. -/
+/-- The functor $`Y \mapsto \operatorname{Map}^\flat(X, Y)`: the $`n`-simplices of
+$`\operatorname{Map}^\flat(X, Y)` are the morphisms of marked simplicial sets
+$`\Delta[n]^\flat \times X \longrightarrow Y`. -/
 @[expose]
 def mapFlat : MarkedSSet.{u} ⥤ SSet.{u} :=
   Presheaf.restrictedULiftYoneda.{0} (SSet.stdSimplex ⋙ flat ⋙ tensorRight X)
 
-/-- The functor `Y ↦ Map♯(X, Y)`: the `n`-simplices of `Map♯(X, Y)` are the morphisms of
-marked simplicial sets `Δ[n]♯ × X ⟶ Y`. -/
+/-- The functor $`Y \mapsto \operatorname{Map}^\sharp(X, Y)`: the $`n`-simplices of
+$`\operatorname{Map}^\sharp(X, Y)` are the morphisms of marked simplicial sets
+$`\Delta[n]^\sharp \times X \longrightarrow Y`. -/
 @[expose]
 def mapSharp : MarkedSSet.{u} ⥤ SSet.{u} :=
   Presheaf.restrictedULiftYoneda.{0} (SSet.stdSimplex ⋙ sharp ⋙ tensorRight X)
@@ -87,7 +98,8 @@ variable {X} {Y Y' : MarkedSSet.{u}}
 
 namespace mapFlat
 
-/-- The `n`-simplices of `Map♭(X, Y)` are the morphisms `Δ[n]♭ × X ⟶ Y`. -/
+/-- The {lean}`n`-simplices of $`\operatorname{Map}^\flat(X, Y)` are the morphisms
+$`\Delta[n]^\flat \times X \longrightarrow Y`. -/
 def objEquiv {n : ℕ} : ((mapFlat X).obj Y) _⦋n⦌ ≃ (flat.obj Δ[n] ⊗ X ⟶ Y) :=
   Equiv.ulift
 
@@ -99,20 +111,20 @@ lemma objEquiv_symm_apply {n : ℕ} (f : flat.obj Δ[n] ⊗ X ⟶ Y) :
     objEquiv.symm f = ULift.up f :=
   (rfl)
 
-/-- The simplicial operators of `Map♭(X, Y)` act by precomposition. -/
+/-- The simplicial operators of $`\operatorname{Map}^\flat(X, Y)` act by precomposition. -/
 @[simp]
 lemma objEquiv_map {m n : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (φ : ((mapFlat X).obj Y) _⦋n⦌) :
     objEquiv (((mapFlat X).obj Y).map f.op φ) =
       flat.map (SSet.stdSimplex.map f) ▷ X ≫ objEquiv φ :=
   (rfl)
 
-/-- The functoriality of `Map♭(X, -)` is by postcomposition. -/
+/-- The functoriality of $`\operatorname{Map}^\flat(X, -)` is by postcomposition. -/
 @[simp]
 lemma objEquiv_map_app {n : ℕ} (g : Y ⟶ Y') (φ : ((mapFlat X).obj Y) _⦋n⦌) :
     objEquiv (((mapFlat X).map g).app _ φ) = objEquiv φ ≫ g :=
   (rfl)
 
-/-- The vertices of `Map♭(X, Y)` are the morphisms `X ⟶ Y`. -/
+/-- The vertices of $`\operatorname{Map}^\flat(X, Y)` are the morphisms $`X \longrightarrow Y`. -/
 def obj₀Equiv : ((mapFlat X).obj Y) _⦋0⦌ ≃ (X ⟶ Y) :=
   objEquiv.trans ((whiskerRightIso (isTerminalFlatStdSimplex₀.uniqueUpToIso
     isTerminalTensorUnit) X ≪≫ λ_ X).homCongr (Iso.refl Y))
@@ -126,7 +138,8 @@ end mapFlat
 
 namespace mapSharp
 
-/-- The `n`-simplices of `Map♯(X, Y)` are the morphisms `Δ[n]♯ × X ⟶ Y`. -/
+/-- The {lean}`n`-simplices of $`\operatorname{Map}^\sharp(X, Y)` are the morphisms
+$`\Delta[n]^\sharp \times X \longrightarrow Y`. -/
 def objEquiv {n : ℕ} : ((mapSharp X).obj Y) _⦋n⦌ ≃ (sharp.obj Δ[n] ⊗ X ⟶ Y) :=
   Equiv.ulift
 
@@ -138,20 +151,20 @@ lemma objEquiv_symm_apply {n : ℕ} (f : sharp.obj Δ[n] ⊗ X ⟶ Y) :
     objEquiv.symm f = ULift.up f :=
   (rfl)
 
-/-- The simplicial operators of `Map♯(X, Y)` act by precomposition. -/
+/-- The simplicial operators of $`\operatorname{Map}^\sharp(X, Y)` act by precomposition. -/
 @[simp]
 lemma objEquiv_map {m n : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (φ : ((mapSharp X).obj Y) _⦋n⦌) :
     objEquiv (((mapSharp X).obj Y).map f.op φ) =
       sharp.map (SSet.stdSimplex.map f) ▷ X ≫ objEquiv φ :=
   (rfl)
 
-/-- The functoriality of `Map♯(X, -)` is by postcomposition. -/
+/-- The functoriality of $`\operatorname{Map}^\sharp(X, -)` is by postcomposition. -/
 @[simp]
 lemma objEquiv_map_app {n : ℕ} (g : Y ⟶ Y') (φ : ((mapSharp X).obj Y) _⦋n⦌) :
     objEquiv (((mapSharp X).map g).app _ φ) = objEquiv φ ≫ g :=
   (rfl)
 
-/-- The vertices of `Map♯(X, Y)` are the morphisms `X ⟶ Y`. -/
+/-- The vertices of $`\operatorname{Map}^\sharp(X, Y)` are the morphisms $`X \longrightarrow Y`. -/
 def obj₀Equiv : ((mapSharp X).obj Y) _⦋0⦌ ≃ (X ⟶ Y) :=
   objEquiv.trans ((whiskerRightIso
     ((isTerminalSharpObj SSet.stdSimplex.isTerminalObj₀).uniqueUpToIso isTerminalTensorUnit) X ≪≫
@@ -165,8 +178,9 @@ lemma obj₀Equiv_map_app (g : Y ⟶ Y') (φ : ((mapSharp X).obj Y) _⦋0⦌) :
 end mapSharp
 
 variable (X) in
-/-- The inclusion `Map♯(X, Y) ⟶ Map♭(X, Y)`, precomposing with the identities
-`Δ[n]♭ × X ⟶ Δ[n]♯ × X`. -/
+/-- The inclusion $`\operatorname{Map}^\sharp(X, Y) \longrightarrow \operatorname{Map}^\flat(X, Y)`,
+precomposing with the identities
+$`\Delta[n]^\flat \times X \longrightarrow \Delta[n]^\sharp \times X`. -/
 def mapSharpToMapFlat : mapSharp X ⟶ mapFlat X where
   app Y :=
     { app n := ↾fun (φ : ((mapSharp X).obj Y).obj n) ↦
@@ -181,7 +195,8 @@ lemma mapFlat.objEquiv_mapSharpToMapFlat {n : ℕ} (φ : ((mapSharp X).obj Y) _�
       flatToSharp.app Δ[n] ▷ X ≫ mapSharp.objEquiv φ :=
   (rfl)
 
-/-- The inclusion `Map♯(X, Y) ⟶ Map♭(X, Y)` is the identity on vertices. -/
+/-- The inclusion $`\operatorname{Map}^\sharp(X, Y) \longrightarrow \operatorname{Map}^\flat(X, Y)`
+is the identity on vertices. -/
 @[simp]
 lemma mapFlat.obj₀Equiv_mapSharpToMapFlat (φ : ((mapSharp X).obj Y) _⦋0⦌) :
     mapFlat.obj₀Equiv (((mapSharpToMapFlat X).app Y).app _ φ) = mapSharp.obj₀Equiv φ := by
@@ -191,7 +206,8 @@ lemma mapFlat.obj₀Equiv_mapSharpToMapFlat (φ : ((mapSharp X).obj Y) _⦋0⦌)
     ← comp_whiskerRight_assoc]
   rw [(isTerminalSharpObj SSet.stdSimplex.isTerminalObj₀).hom_ext (_ ≫ flatToSharp.app Δ[0])]
 
-/-- `Map♯(X, Y)` is a simplicial subset of `Map♭(X, Y)`. -/
+/-- $`\operatorname{Map}^\sharp(X, Y)` is a simplicial subset of $`\operatorname{Map}^\flat(X, Y)`.
+-/
 instance mono_mapSharpToMapFlat_app : Mono ((mapSharpToMapFlat X).app Y) := by
   have (n : SimplexCategoryᵒᵖ) : Mono (((mapSharpToMapFlat X).app Y).app n) := by
     refine (mono_iff_injective _).2 fun φ ψ h ↦ ULift.ext (hom_ext ?_)

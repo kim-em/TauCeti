@@ -10,64 +10,68 @@ public import Mathlib.AlgebraicTopology.Quasicategory.StrictSegal
 public import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 public import TauCeti.AlgebraicTopology.SimplicialSet.Colimits
 public import TauCeti.AlgebraicTopology.SimplicialSet.Truncated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict Segal simplicial sets
 
 In a strict Segal simplicial set, such as the nerve of a category, a simplex is determined by its
-spine (Mathlib's `SSet.IsStrictSegal`), so it is determined by its simplices of dimension at most
-two. This file records consequences of this.
+spine (Mathlib's {name}`SSet.IsStrictSegal`), so it is determined by its simplices of dimension at
+most two. This file records consequences of this.
 
-A simplicial operator fixes a simplex as soon as it fixes every edge of its spine. Since every
-inner horn contains the spine of the standard simplex, a map from a standard simplex to a strict
-Segal simplicial set is determined by its restriction to an inner horn, so any map from a
-quasicategory to a strict Segal simplicial set is an inner fibration. In particular the nerve of
-every functor is an inner fibration. The inner horn containing the spine is Mathlib's
-`SSet.horn.spineId`, as in Mathlib's proof `SSet.StrictSegal.quasicategory` that strict Segal
-simplicial sets are quasicategories.
+A simplicial operator fixes a simplex as soon as it fixes every edge of its spine. Since every inner
+horn contains the spine of the standard simplex, a map from a standard simplex to a strict Segal
+simplicial set is determined by its restriction to an inner horn, so any map from a quasicategory to
+a strict Segal simplicial set is an inner fibration. In particular the nerve of every functor is an
+inner fibration. The inner horn containing the spine is Mathlib's {name}`SSet.horn.spineId`, as in
+Mathlib's proof {name}`SSet.StrictSegal.quasicategory` that strict Segal simplicial sets are
+quasicategories.
 
 A simplex of dimension at least two is determined by its first and last faces, which together
-contain its spine. Every map from the boundary `∂Δ[n]` with `n ≥ 3` extends to `Δ[n]`: fill the
-inner horn `Λ[n, 1]` and observe that the missing face is forced by the others. In dimensions one
-and two this fails in general: two vertices need not be joined by an edge, and the third edge of
-the boundary of a triangle need not be the composite of the other two.
+contain its spine. Every map from the boundary $`\partial\Delta[n]` with $`n \ge 3` extends to
+$`\Delta[n]`: fill the inner horn $`\Lambda[n, 1]` and observe that the missing face is forced by
+the others. In dimensions one and two this fails in general: two vertices need not be joined by an
+edge, and the third edge of the boundary of a triangle need not be the composite of the other two.
 
-An `(n + 1)`-simplex of a strict Segal simplicial set is the same as its first edge together with
-its face opposite to the vertex `0`, glued along a vertex: this is Mathlib's
-`SSet.StrictSegalCore`, which conversely characterizes strict Segal simplicial sets
-(`SSet.StrictSegal.ofCore`). This condition involves only one edge, one simplex and one equation,
-which in a filtered colimit all come from a common stage. Hence a filtered colimit of strict Segal
-simplicial sets is strict Segal; applied to nerves, this shows that the nerve commutes with
-filtered colimits of categories.
+An $`(n + 1)`-simplex of a strict Segal simplicial set is the same as its first edge together with
+its face opposite to the vertex $`0`, glued along a vertex: this is Mathlib's
+{name}`SSet.StrictSegalCore`, which conversely characterizes strict Segal simplicial sets
+({name}`SSet.StrictSegal.ofCore`). This condition involves only one edge, one simplex and one
+equation, which in a filtered colimit all come from a common stage. Hence a filtered colimit of
+strict Segal simplicial sets is strict Segal; applied to nerves, this shows that the nerve commutes
+with filtered colimits of categories.
 
 For truncated simplicial sets, a morphism between strict Segal ones that is bijective on edges is
 an isomorphism, since simplices correspond to their spines.
 
 ## Main results
 
-* `SSet.map_eq_of_isStrictSegal`: an `(n + 1)`-simplex whose face opposite to the last vertex is
-  constant at a vertex is fixed by any operator that fixes its last edge.
-* `SSet.IsStrictSegal.of_iso`: the strict Segal condition is invariant under isomorphism; in
-  particular the standard simplices, being isomorphic to nerves of finite linear orders, are
-  strict Segal (`SSet.stdSimplex.isStrictSegal`).
-* `SSet.IsStrictSegal.hom_ext_of_innerHorn`: maps from `Δ[n + 2]` to a strict Segal simplicial
-  set agree as soon as they agree on an inner horn.
-* `SSet.IsStrictSegal.hom_ext_of_horn`: maps from `Δ[n + 3]` to a strict Segal simplicial set agree
-  as soon as they agree on any horn.
-* `SSet.innerFibration_of_isStrictSegal`: a map from a quasicategory to a strict Segal simplicial
-  set is an inner fibration.
-* `SSet.IsStrictSegal.ext_of_δ_zero_of_δ_last`: a simplex of dimension at least two is determined
-  by its first and last faces.
-* `SSet.IsStrictSegal.exists_boundary_extension`: every map `∂Δ[n + 3] ⟶ X` extends to
-  `Δ[n + 3]`.
-* `SSet.Edge.CompStruct.eq_of_isStrictSegal`: in a strict Segal simplicial set, the edge `e₀₂` of
-  a `CompStruct e₀₁ e₁₂ e₀₂` is determined by the spine edges `e₀₁` and `e₁₂`.
-* `SSet.StrictSegal.core`: a strict Segal structure gives `SSet.StrictSegalCore` in every
-  dimension.
-* `SSet.IsStrictSegal.of_isColimit`: a filtered colimit of strict Segal simplicial sets is strict
-  Segal, for diagrams of any size.
-* `SSet.Truncated.isIso_of_bijective_app_one`: a morphism of strict Segal truncated simplicial sets
-  that is bijective on edges is an isomorphism.
+* {forward}`SSet.map_eq_of_isStrictSegal`: an $`(n + 1)`-simplex whose face opposite to the last
+  vertex is constant at a vertex is fixed by any operator that fixes its last edge.
+* {forward}`SSet.IsStrictSegal.of_iso`: the strict Segal condition is invariant under isomorphism;
+  in particular the standard simplices, being isomorphic to nerves of finite linear orders, are
+  strict Segal ({forward}`SSet.stdSimplex.isStrictSegal`).
+* {forward}`SSet.IsStrictSegal.hom_ext_of_innerHorn`: maps from $`\Delta[n + 2]` to a strict Segal
+  simplicial set agree as soon as they agree on an inner horn.
+* {forward}`SSet.IsStrictSegal.hom_ext_of_horn`: maps from $`\Delta[n + 3]` to a strict Segal
+  simplicial set agree as soon as they agree on any horn.
+* {forward}`SSet.innerFibration_of_isStrictSegal`: a map from a quasicategory to a strict Segal
+  simplicial set is an inner fibration.
+* {forward}`SSet.IsStrictSegal.ext_of_δ_zero_of_δ_last`: a simplex of dimension at least two is
+  determined by its first and last faces.
+* {forward}`SSet.IsStrictSegal.exists_boundary_extension`: every map
+  $`\partial\Delta[n + 3] \longrightarrow X` extends to $`\Delta[n + 3]`.
+* {forward}`SSet.Edge.CompStruct.eq_of_isStrictSegal`: in a strict Segal simplicial set, the edge
+  $`e_{02}` of a {forward_lean (ns := SSet.Edge.CompStruct)}`CompStruct e₀₁ e₁₂ e₀₂` is determined
+  by the spine edges $`e_{01}` and $`e_{12}`.
+* {forward}`SSet.StrictSegal.core`: a strict Segal structure gives {name}`SSet.StrictSegalCore` in
+  every dimension.
+* {forward}`SSet.IsStrictSegal.of_isColimit`: a filtered colimit of strict Segal simplicial sets is
+  strict Segal, for diagrams of any size.
+* {forward}`SSet.Truncated.isIso_of_bijective_app_one`: a morphism of strict Segal truncated
+  simplicial sets that is bijective on edges is an isomorphism.
 -/
 
 public section
@@ -80,8 +84,8 @@ namespace SSet
 
 variable {X : SSet.{u}} [X.IsStrictSegal]
 
-/-- Two maps from `Δ[n + 2]` to a strict Segal simplicial set agree as soon as they agree on an
-inner horn: the inner horn contains the spine of `Δ[n + 2]`. -/
+/-- Two maps from $`\Delta[n + 2]` to a strict Segal simplicial set agree as soon as they agree on
+an inner horn: the inner horn contains the spine of $`\Delta[n + 2]`. -/
 theorem IsStrictSegal.hom_ext_of_innerHorn {n : ℕ} {i : Fin (n + 3)} (h₀ : 0 < i)
     (hₙ : i < Fin.last (n + 2)) {f g : Δ[n + 2] ⟶ X}
     (h : Λ[n + 2, i].ι ≫ f = Λ[n + 2, i].ι ≫ g) : f = g := by
@@ -93,9 +97,9 @@ theorem IsStrictSegal.hom_ext_of_innerHorn {n : ℕ} {i : Fin (n + 3)} (h₀ : 0
     rfl
   exact yonedaEquiv.injective ((IsStrictSegal.segal (n + 2)).injective (by rw [key, key, h]))
 
-/-- Two maps from `Δ[n + 3]` to a strict Segal simplicial set agree as soon as they agree on a
-horn, inner or outer: in dimension at least `3`, every horn contains every edge of `Δ[n + 3]`, so
-in particular the spine. -/
+/-- Two maps from $`\Delta[n + 3]` to a strict Segal simplicial set agree as soon as they agree on a
+horn, inner or outer: in dimension at least $`3`, every horn contains every edge of
+$`\Delta[n + 3]`, so in particular the spine. -/
 theorem IsStrictSegal.hom_ext_of_horn {n : ℕ} (i : Fin (n + 4)) {f g : Δ[n + 3] ⟶ X}
     (h : Λ[n + 3, i].ι ≫ f = Λ[n + 3, i].ι ≫ g) : f = g := by
   have key (f : Δ[n + 3] ⟶ X) (k : Fin (n + 3)) :
@@ -122,8 +126,8 @@ instance innerFibration_of_isStrictSegal {W : SSet.{u}} [Quasicategory W] (p : W
                fac_right := IsStrictSegal.hom_ext_of_innerHorn h₀ hₙ ?_ }⟩⟩
     rw [← Category.assoc, ← hσ, sq.w]⟩
 
-/-- In a strict Segal simplicial set, an `(n + 1)`-simplex whose face opposite to the last vertex
-is constant at `x` is fixed by any operator `r` that fixes the last edge. -/
+/-- In a strict Segal simplicial set, an $`(n + 1)`-simplex whose face opposite to the last vertex
+is constant at {lean}`x` is fixed by any operator {lean}`r` that fixes the last edge. -/
 theorem map_eq_of_isStrictSegal {n : ℕ} (r : ⦋n + 1⦌ ⟶ ⦋n + 1⦌)
     (hlast : mkOfSucc (Fin.last n) ≫ r = mkOfSucc (Fin.last n))
     {x : X _⦋0⦌} (σ : X _⦋n + 1⦌)
@@ -158,8 +162,8 @@ theorem map_eq_of_isStrictSegal {n : ℕ} (r : ⦋n + 1⦌ ⟶ ⦋n + 1⦌)
     rw [hedge _ fun a => hlt _ (hle a),
       hedge _ fun a => ((hle a).trans_lt (Fin.castSucc_lt_last _)).ne]
 
-/-- The strict Segal condition is invariant under isomorphism: an isomorphism `X ≅ Y` matches the
-spines of the simplices of `X` and of `Y`. -/
+/-- The strict Segal condition is invariant under isomorphism: an isomorphism $`X \cong Y` matches
+the spines of the simplices of {lean}`X` and of {lean}`Y`. -/
 theorem IsStrictSegal.of_iso {Y : SSet.{u}} (e : X ≅ Y) : Y.IsStrictSegal where
   segal n := by
     have h : Y.spine n = (fun p ↦ p.map e.hom) ∘ X.spine n ∘ e.inv.app _ := by
@@ -199,8 +203,8 @@ lemma ext_of_δ_zero_of_δ_last {n : ℕ} {x y : X _⦋n + 2⦌}
     rw [← Fin.succ_last]
     exact hx.symm.trans ((congrArg (fun z ↦ (X.spine _ z).arrow (Fin.last n)) h₀).trans hy)
 
-/-- In a strict Segal simplicial set, every map from the boundary `∂Δ[n + 3]` extends to
-`Δ[n + 3]`. -/
+/-- In a strict Segal simplicial set, every map from the boundary $`\partial\Delta[n + 3]` extends
+to $`\Delta[n + 3]`. -/
 lemma exists_boundary_extension {n : ℕ} (σ₀ : (∂Δ[n + 3] : SSet) ⟶ X) :
     ∃ σ : Δ[n + 3] ⟶ X, σ₀ = ∂Δ[n + 3].ι ≫ σ := by
   have hΛ : Λ[n + 3, 1] ≤ ∂Δ[n + 3] := by
@@ -249,7 +253,8 @@ section Core
 
 variable {X : SSet.{u}}
 
-/-- The path obtained by prepending an edge `e` to a path `p` that starts at the target of `e`. -/
+/-- The path obtained by prepending an edge {lean}`e` to a path {lean}`p` that starts at the target
+of {lean}`e`. -/
 def Path.cons {n : ℕ} (e : X _⦋1⦌) (p : X.Path n) (h : X.δ 0 e = p.vertex 0) :
     X.Path (n + 1) where
   vertex := Fin.cons (X.δ 1 e) p.vertex
@@ -279,7 +284,7 @@ lemma Path.cons_arrow_zero : (p.cons e h).arrow 0 = e := (rfl)
 @[simp]
 lemma Path.cons_arrow_succ (i : Fin n) : (p.cons e h).arrow i.succ = p.arrow i := (rfl)
 
-/-- Removing the first edge of `p.cons e h` recovers `p`. -/
+/-- Removing the first edge of {lean}`p.cons e h` recovers {lean}`p`. -/
 @[simp]
 lemma Path.cons_interval : (p.cons e h).interval 1 n = p := by
   cases n with
@@ -290,15 +295,15 @@ lemma Path.cons_interval : (p.cons e h).interval 1 n = p := by
 
 end
 
-/-- The edges of the spine of an `(n + 1)`-simplex after the first one are the edges of the spine
-of its face opposite to the vertex `0`. -/
+/-- The edges of the spine of an $`(n + 1)`-simplex after the first one are the edges of the spine
+of its face opposite to the vertex $`0`. -/
 lemma spine_arrow_succ {n : ℕ} (x : X _⦋n + 1⦌) (i : Fin n) :
     (X.spine (n + 1) x).arrow i.succ = (X.spine n (X.δ 0 x)).arrow i := by
   rw [spine_δ₀, Path.arrow_interval _ 1 n i i.succ]
 
-/-- A strict Segal structure gives, in each dimension, Mathlib's `SSet.StrictSegalCore`: an
-`(n + 1)`-simplex is the same as its first edge together with its face opposite to the vertex `0`,
-glued along a vertex. This is a converse to `SSet.StrictSegal.ofCore`. -/
+/-- A strict Segal structure gives, in each dimension, Mathlib's {name}`SSet.StrictSegalCore`: an
+$`(n + 1)`-simplex is the same as its first edge together with its face opposite to the vertex $`0`,
+glued along a vertex. This is a converse to {name}`SSet.StrictSegal.ofCore`. -/
 noncomputable def StrictSegal.core (sx : X.StrictSegal) (n : ℕ) : X.StrictSegalCore n where
   concat e s h := sx.spineToSimplex ((X.spine n s).cons e (h.trans (X.spine_vertex n s 0).symm))
   map_mkOfSucc_zero_concat e s h := by
@@ -317,8 +322,8 @@ noncomputable def StrictSegal.core (sx : X.StrictSegal) (n : ℕ) : X.StrictSega
     | zero => exact h
     | succ i => rw [spine_arrow_succ, spine_arrow_succ, h₀]
 
-/-- The simplex `(sx.core n).concat e s h` is the simplex whose spine is `e` followed by the spine
-of `s`. -/
+/-- The simplex {lean}`(sx.core n).concat e s h` is the simplex whose spine is {lean}`e` followed by
+the spine of {lean}`s`. -/
 @[simp]
 lemma StrictSegal.core_concat (sx : X.StrictSegal) (n : ℕ) (e : X _⦋1⦌) (s : X _⦋n⦌)
     (h : X.δ 0 e = X.map (SimplexCategory.const _ _ 0).op s) :
@@ -326,8 +331,9 @@ lemma StrictSegal.core_concat (sx : X.StrictSegal) (n : ℕ) (e : X _⦋1⦌) (s
       sx.spineToSimplex ((X.spine n s).cons e (h.trans (X.spine_vertex n s 0).symm)) :=
   (rfl)
 
-/-- In a strict Segal simplicial set, the edge `e₀₂` of a `CompStruct e₀₁ e₁₂ e₀₂` is determined
-by the spine edges `e₀₁` and `e₁₂`. -/
+/-- In a strict Segal simplicial set, the edge {lean}`e₀₂` of a
+{forward_lean (ns := SSet.Edge.CompStruct)}`CompStruct e₀₁ e₁₂ e₀₂` is determined by the spine edges
+{lean}`e₀₁` and {lean}`e₁₂`. -/
 lemma Edge.CompStruct.eq_of_isStrictSegal [X.IsStrictSegal] {x₀ x₁ x₂ : X _⦋0⦌}
     {e₀₁ : Edge x₀ x₁} {e₁₂ : Edge x₁ x₂} {e₀₂ e₀₂' : Edge x₀ x₂}
     (h : CompStruct e₀₁ e₁₂ e₀₂) (h' : CompStruct e₀₁ e₁₂ e₀₂') : e₀₂ = e₀₂' := by
@@ -403,8 +409,8 @@ variable {J : Type*} [Category* J] {F : J ⥤ SSet.{u}} {c : Cocone F} (hc : IsC
 variable [IsFilteredOrEmpty J] [∀ j, (F.obj j).IsStrictSegal]
 
 include hc in
-/-- In a filtered colimit of strict Segal simplicial sets, an `(n + 1)`-simplex is determined by
-its first edge and its face opposite to the vertex `0`. -/
+/-- In a filtered colimit of strict Segal simplicial sets, an $`(n + 1)`-simplex is determined by
+its first edge and its face opposite to the vertex $`0`. -/
 private lemma ext_of_isColimit {n : ℕ} {x y : c.pt _⦋n + 1⦌}
     (h : c.pt.map (mkOfSucc 0).op x = c.pt.map (mkOfSucc 0).op y)
     (h₀ : c.pt.δ 0 x = c.pt.δ 0 y) : x = y := by
@@ -428,8 +434,9 @@ private lemma ext_of_isColimit {n : ℕ} {x y : c.pt _⦋n + 1⦌}
       SimplicialObject.δ_def, ← NatTrans.naturality_apply, h₂]
 
 include hc in
-/-- In a filtered colimit of strict Segal simplicial sets, an edge and an `n`-simplex glued along
-a vertex are the first edge and the face opposite to the vertex `0` of an `(n + 1)`-simplex. -/
+/-- In a filtered colimit of strict Segal simplicial sets, an edge and an {lean}`n`-simplex glued
+along a vertex are the first edge and the face opposite to the vertex $`0` of an $`(n + 1)`-simplex.
+-/
 private lemma exists_concat_of_isColimit {n : ℕ} (e : c.pt _⦋1⦌) (s : c.pt _⦋n⦌)
     (h : c.pt.δ 0 e = c.pt.map (SimplexCategory.const _ _ 0).op s) :
     ∃ x : c.pt _⦋n + 1⦌, c.pt.map (mkOfSucc 0).op x = e ∧ c.pt.δ 0 x = s := by

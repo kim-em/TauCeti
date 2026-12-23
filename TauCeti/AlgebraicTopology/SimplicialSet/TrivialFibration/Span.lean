@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
 
+set_option doc.verso true
+
 /-!
 # Spans of trivial fibrations over a simplicial set
 
@@ -31,7 +33,7 @@ variable {E S : SSet.{u}}
 
 variable {F G : SSet.{u}} {p : E ⟶ S} {q : F ⟶ S} {r : G ⟶ S}
 
-/-- A common replacement of two maps to `S` by trivial fibrations over `S`. -/
+/-- A common replacement of two maps to {name}`S` by trivial fibrations over {name}`S`. -/
 def HasTrivialFibrationSpan (p : E ⟶ S) (q : F ⟶ S) : Prop :=
   ∃ (T : SSet.{u}) (f : T ⟶ E) (g : T ⟶ F), f ≫ p = g ≫ q ∧
     (monomorphisms SSet.{u}).rlp f ∧ (monomorphisms SSet.{u}).rlp g

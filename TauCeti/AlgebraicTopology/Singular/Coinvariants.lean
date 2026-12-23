@@ -9,43 +9,49 @@ public import TauCeti.AlgebraicTopology.Singular.Transfer.Degree
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
 public import TauCeti.CategoryTheory.Limits.Shapes.SingleObj
 public import TauCeti.Topology.Category.TopCat.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular chains of a quotient covering are coinvariants
 
-Let a group `G` act on a space `E` so that `p : E ⟶ B` is the quotient covering map of the action,
-in the sense of Mathlib's `IsQuotientCoveringMap`. The action is the functor
-`E.actionFunctor G : SingleObj G ⥤ TopCat` sending the unique object to `E`, and `p` is a cocone
-`hG.cocone` over it. This file shows that the singular simplicial set, and the singular chain
-complex with any coefficients, of `B` are the coinvariants of those of `E`:
+Let a group $`G` act on a space $`E` so that $`p : E \longrightarrow B` is the quotient covering map
+of the action, in the sense of Mathlib's {name}`IsQuotientCoveringMap`. The action is the functor
+$`\operatorname{actionFunctor}(E, G) : \operatorname{SingleObj}(G) \longrightarrow \mathrm{TopCat}`
+sending the unique object to $`E`, and $`p` is a cocone {forward}`IsQuotientCoveringMap.cocone` of
+the hypothesis hG over it. This file shows that the singular simplicial set, and the singular chain
+complex with any coefficients, of $`B` are the coinvariants of those of $`E`:
 
-* `IsQuotientCoveringMap.isColimitMapCoconeToSSet`: the singular simplicial set of `B` is the
-  quotient of that of `E` by `G`: every singular simplex of `B` lifts to `E`, and any two lifts of
-  the same simplex differ by an element of `G` (`IsQuotientCoveringMap.toSSet_map_app_surjective`
-  and `IsQuotientCoveringMap.toSSet_map_app_eq_iff`).
-* `IsQuotientCoveringMap.isColimitMapCoconeSingularChainComplex`: hence `C(B; R)` is the colimit
-  `C(E; R)_G` of the action of `G` on `C(E; R)` by the chain maps `g_*`, for coefficients `R` in
-  any preadditive category with coproducts, since the simplicial chain complex preserves
-  colimits.
+* {forward}`IsQuotientCoveringMap.isColimitMapCoconeToSSet`: the singular simplicial set of $`B` is
+  the quotient of that of $`E` by $`G`: every singular simplex of $`B` lifts to $`E`, and any two
+  lifts of the same simplex differ by an element of $`G`
+  ({forward}`IsQuotientCoveringMap.toSSet_map_app_surjective` and
+  {forward}`IsQuotientCoveringMap.toSSet_map_app_eq_iff`).
+* {forward}`IsQuotientCoveringMap.isColimitMapCoconeSingularChainComplex`: hence $`C(B; R)` is the
+  colimit $`C(E; R)_G` of the action of $`G` on $`C(E; R)` by the chain maps $`g_*`, for
+  coefficients $`R` in any preadditive category with coproducts, since the simplicial chain complex
+  preserves colimits.
 
-Neither statement needs `G` to be finite. Taking coinvariants is not exact, so the corresponding
-statement for homology fails in general. It holds when `G` is finite and multiplication by `|G|` is
-invertible on `R`: the transfer `t` of the finite covering `p` satisfies `t ≫ p_* = |G| • 𝟙` and
-`p_* ≫ t = ∑_{g ∈ G} g_*`, so the colimit is preserved by every additive functor
-(`CategoryTheory.Limits.SingleObj.isColimitMapCoconeOfTransfer`) and in particular survives
+Neither statement needs $`G` to be finite. Taking coinvariants is not exact, so the corresponding
+statement for homology fails in general. It holds when $`G` is finite and multiplication by $`|G|`
+is invertible on $`R`: the transfer $`t` of the finite covering $`p` satisfies
+$`t \gg p_* = |G| \cdot \mathbb{1}` and $`p_* \gg t = \sum_{g \in G} g_*`, so the colimit is
+preserved by every additive functor
+({name}`CategoryTheory.Limits.SingleObj.isColimitMapCoconeOfTransfer`) and in particular survives
 homology:
 
-* `IsQuotientCoveringMap.isColimitMapCoconeSingularHomology`: `Hₙ(B; R) ≅ Hₙ(E; R)_G` through
-  `p_*` when `|G|` is invertible on `R`.
+* {forward}`IsQuotientCoveringMap.isColimitMapCoconeSingularHomology`:
+  $`H_n(B; R) \cong H_n(E; R)_G` through $`p_*` when $`|G|` is invertible on $`R`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.G (Proposition 3G.1), for the transfer and the averaging argument, stated there for
   cohomology with field coefficients and invariants; the homology and coinvariant form here is
   its dual.
-* K. S. Brown, *Cohomology of Groups*, Springer GTM 87, Chapter VII, for the Cartan–Leray
-  spectral sequence, which starts from the identification `C(E)_G = C(B)`.
+* K. S. Brown, _Cohomology of Groups_, Springer GTM 87, Chapter VII, for the Cartan–Leray
+  spectral sequence, which starts from the identification $`C(E)_G = C(B)`.
 -/
 
 public section
@@ -61,7 +67,8 @@ namespace IsQuotientCoveringMap
 variable {E B : TopCat.{w}} {p : E ⟶ B} {G : Type*} [Group G] [MulAction G E]
   (hG : IsQuotientCoveringMap p G)
 
-/-- The quotient covering map `p : E ⟶ B`, as a cocone over the action of `G` on `E`. -/
+/-- The quotient covering map $`p : E \longrightarrow B`, as a cocone over the action of {lean}`G`
+on {lean}`E`. -/
 @[expose, simps]
 def cocone : Cocone (@TopCat.actionFunctor E G _ _ hG.toContinuousConstSMul) where
   pt := B
@@ -69,10 +76,10 @@ def cocone : Cocone (@TopCat.actionFunctor E G _ _ hG.toContinuousConstSMul) whe
     { app _ := p
       naturality _ _ g := by ext e; exact hG.map_smul g }
 
-/-- **The singular simplicial set of the base of a quotient covering is the quotient of that of
-the total space.** For the quotient covering map `p : E ⟶ B` of an action of a group `G`, the
-singular simplicial set of `B` is the colimit of the action of `G` on the singular simplicial set
-of `E`, with legs `p_*`. -/
+/-- *The singular simplicial set of the base of a quotient covering is the quotient of that of the
+total space.* For the quotient covering map $`p : E \longrightarrow B` of an action of a group
+{lean}`G`, the singular simplicial set of {lean}`B` is the colimit of the action of {lean}`G` on the
+singular simplicial set of {lean}`E`, with legs $`p_*`. -/
 def isColimitMapCoconeToSSet : IsColimit (TopCat.toSSet.mapCocone hG.cocone) :=
   evaluationJointlyReflectsColimits _ fun n ↦ by
     have hp := hG.isCoveringMap
@@ -97,15 +104,15 @@ def isColimitMapCoconeToSSet : IsColimit (TopCat.toSSet.mapCocone hG.cocone) :=
         exact (TopCat.actionFunctor_map_apply ..).trans hg
 
 include hG in
-/-- **Every singular simplex of the base of a quotient covering lifts** to the total space. -/
+/-- *Every singular simplex of the base of a quotient covering lifts* to the total space. -/
 theorem toSSet_map_app_surjective (n : SimplexCategoryᵒᵖ) :
     Function.Surjective ((TopCat.toSSet.map p).app n) :=
   ((SingleObj.Types.nonempty_isColimit_iff _).1
     ⟨isColimitOfPreserves ((evaluation _ _).obj n) hG.isColimitMapCoconeToSSet⟩).1
 
-/-- **Two lifts of a singular simplex of the base of a quotient covering differ by an element of
-`G`**: two singular simplices of the total space have the same image in the base exactly when one
-is a translate of the other. -/
+/-- *Two lifts of a singular simplex of the base of a quotient covering differ by an element of
+{lean}`G`*: two singular simplices of the total space have the same image in the base exactly when
+one is a translate of the other. -/
 theorem toSSet_map_app_eq_iff {n : SimplexCategoryᵒᵖ} (σ σ' : (TopCat.toSSet.obj E).obj n) :
     haveI := hG.toContinuousConstSMul
     (TopCat.toSSet.map p).app n σ = (TopCat.toSSet.map p).app n σ' ↔ ∃ g : G, g • σ' = σ :=
@@ -114,17 +121,18 @@ theorem toSSet_map_app_eq_iff {n : SimplexCategoryᵒᵖ} (σ σ' : (TopCat.toSS
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C)
 
-/-- **The singular chains of the base of a quotient covering are coinvariants.** For the quotient
-covering map `p : E ⟶ B` of an action of a group `G`, the singular chain complex `C(B; R)` is the
-colimit `C(E; R)_G` of the action of `G` on `C(E; R)` by the chain maps `g_*`, with legs `p_*`. -/
+/-- *The singular chains of the base of a quotient covering are coinvariants.* For the quotient
+covering map $`p : E \longrightarrow B` of an action of a group {lean}`G`, the singular chain
+complex $`C(B; R)` is the colimit $`C(E; R)_G` of the action of {lean}`G` on $`C(E; R)` by the chain
+maps $`g_*`, with legs $`p_*`. -/
 def isColimitMapCoconeSingularChainComplex :
     IsColimit (((singularChainComplexFunctor C).obj R).mapCocone hG.cocone) :=
   isColimitOfPreserves ((SSet.chainComplexFunctor C).obj R) hG.isColimitMapCoconeToSSet
 
-/-- **The singular homology of the base of a finite quotient covering is coinvariants.** For the
-quotient covering map `p : E ⟶ B` of an action of a finite group `G`, and coefficients `R` on
-which multiplication by `|G|` is invertible, `Hₙ(B; R)` is the colimit `Hₙ(E; R)_G` of the action
-of `G` on `Hₙ(E; R)`, with legs `p_*`. -/
+/-- *The singular homology of the base of a finite quotient covering is coinvariants.* For the
+quotient covering map $`p : E \longrightarrow B` of an action of a finite group {lean}`G`, and
+coefficients {lean}`R` on which multiplication by $`|G|` is invertible, $`H_n(B; R)` is the colimit
+$`H_n(E; R)_G` of the action of {lean}`G` on $`H_n(E; R)`, with legs $`p_*`. -/
 def isColimitMapCoconeSingularHomology [Fintype G] [CategoryWithHomology C] (n : ℕ)
     [IsIso (Fintype.card G • 𝟙 R)] :
     IsColimit (((singularHomologyFunctor C n).obj R).mapCocone hG.cocone) := by

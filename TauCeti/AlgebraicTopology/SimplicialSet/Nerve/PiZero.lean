@@ -9,23 +9,27 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import Mathlib.AlgebraicTopology.SimplicialSet.PiZero
 public import Mathlib.CategoryTheory.ConnectedComponents
 import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of the nerve of a category
 
-The vertices of the nerve of a category `C` are the objects of `C`, and its edges are the arrows
-(`CategoryTheory.nerve.homEquiv`). Two vertices lie in the same connected component when a chain of
-edges joins them, each edge traversed in either direction. So the connected components of
-`nerve C` are the connected components of `C`, the classes of objects under zigzags of arrows
-(`CategoryTheory.nerve.π₀Equiv`). The component of the vertex of an object `X` corresponds to the
-component of `X` (`CategoryTheory.nerve.π₀Equiv_symm_mk`), and the identification is natural in
-functors (`CategoryTheory.nerve.π₀Equiv_mapπ₀_nerveMap`). In particular, the vertices of two objects
+The vertices of the nerve of a category $`C` are the objects of $`C`, and its edges are the arrows
+({name}`CategoryTheory.nerve.homEquiv`). Two vertices lie in the same connected component when a
+chain of edges joins them, each edge traversed in either direction. So the connected components of
+$`\operatorname{nerve}(C)` are the connected components of $`C`, the classes of objects under
+zigzags of arrows ({forward}`CategoryTheory.nerve.π₀Equiv`). The component of the vertex of an
+object $`X` corresponds to the component of $`X` ({forward}`CategoryTheory.nerve.π₀Equiv_symm_mk`),
+and the identification is natural in functors
+({forward}`CategoryTheory.nerve.π₀Equiv_mapπ₀_nerveMap`). In particular, the vertices of two objects
 lie in the same connected component exactly when the objects are joined by a zigzag
-(`CategoryTheory.nerve.π₀_mk_nerveEquiv_symm_eq_iff`).
+({forward}`CategoryTheory.nerve.π₀_mk_nerveEquiv_symm_eq_iff`).
 
 ## References
 
-* C. A. Weibel, *The K-book*, Grad. Stud. Math. 145 (2013), Chapter IV, Lemma 3.3.
+* C. A. Weibel, _The K-book_, Grad. Stud. Math. 145 (2013), Chapter IV, Lemma 3.3.
 -/
 
 public section
@@ -90,8 +94,8 @@ theorem π₀_mk_nerveEquiv_symm_eq_iff {X Y : C} :
   exact Quotient.eq
 
 /-- The identification of the connected components of nerves with those of categories is natural:
-the map of components induced by the nerve of a functor `F` corresponds to
-`F.mapConnectedComponents`. -/
+the map of components induced by the nerve of a functor {lean}`F` corresponds to
+{lean}`F.mapConnectedComponents`. -/
 theorem π₀Equiv_mapπ₀_nerveMap {D : Type u} [Category.{v} D] (F : C ⥤ D) (c : π₀ (nerve C)) :
     π₀Equiv D (mapπ₀ (nerveMap F) c) = F.mapConnectedComponents (π₀Equiv C c) := by
   induction c using π₀.rec with | mk x => ?_

@@ -6,40 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Normalized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized cubical chains with local coefficients supported in a subset
 
-Let `L` be a local coefficient system on a space `X` and `S` a subset of `X`. The normalized
-cubical chains of `X` with coefficients in `L` **supported in `S`**
-(`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn`) are the image of the
-chains of the subspace `S`, with coefficients in the restriction of `L`, under the map induced by
-the inclusion. They are the local-coefficient form of the supported chains
-`TauCeti.NormalizedCubicalChain.supportedIn`.
+Let $`L` be a local coefficient system on a space $`X` and $`S` a subset of $`X`. The normalized
+cubical chains of $`X` with coefficients in $`L` *supported in $`S`*
+({forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn`) are the image
+of the chains of the subspace $`S`, with coefficients in the restriction of $`L`, under the map
+induced by the inclusion. They are the local-coefficient form of the supported chains
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Relative")}`TauCeti.NormalizedCubicalChain.supportedIn`.
 
-A cube with image in `S` gives a supported chain with any coefficient at its origin
-(`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.ofCube_mem_supportedIn`), and the
-supported chains are the smallest submodule containing these
-(`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn_le`). So they increase
-with the subset (`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn_mono`)
-and the boundary preserves them
-(`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_mem_supportedIn`).
+A cube with image in $`S` gives a supported chain with any coefficient at its origin
+({forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.ofCube_mem_supportedIn`),
+and the supported chains are the smallest submodule containing these
+({forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn_le`). So they
+increase with the subset
+({forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn_mono`) and the
+boundary preserves them
+({forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_mem_supportedIn`).
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn L S n`: the normalized
-  cubical `n`-chains with coefficients in `L` supported in `S`.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn` applied to
+  $`L`, $`S` and $`n`: the normalized cubical $`n`-chains with coefficients in $`L` supported in
+  $`S`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.ofCube_mem_supportedIn`: a cube
-  with image in `S` is supported in `S`.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn_le`: a submodule
-  containing every cube with image in `S` contains the chains supported in `S`.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn_mono`: the supported
-  chains increase with the subset.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_mem_supportedIn`: the
-  boundary of a chain supported in `S` is supported in `S`.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.ofCube_mem_supportedIn`: a
+  cube with image in $`S` is supported in $`S`.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn_le`: a
+  submodule containing every cube with image in $`S` contains the chains supported in $`S`.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.supportedIn_mono`: the
+  supported chains increase with the subset.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_mem_supportedIn`:
+  the boundary of a chain supported in $`S` is supported in $`S`.
 -/
 
 public section
@@ -58,9 +63,9 @@ namespace NormalizedTwistedCubicalChain
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, w} R X)
 
-/-- The normalized cubical `n`-chains of `X` with coefficients in `L` **supported in a subset
-`S`**: the image of the chains of the subspace `S`, with coefficients in the pulled back system,
-under the map induced by the inclusion. -/
+/-- The normalized cubical {lean}`n`-chains of {lean}`X` with coefficients in {lean}`L` *supported
+in a subset {lean}`S`*: the image of the chains of the subspace {lean}`S`, with coefficients in the
+pulled back system, under the map induced by the inclusion. -/
 def supportedIn (S : Set X) (n : ℕ) : Submodule R (L.NormalizedTwistedCubicalChain n) :=
   LinearMap.range (map (X := TopCat.of S) (ContinuousMap.subtypeVal S) L n)
 
@@ -72,7 +77,8 @@ theorem mem_supportedIn_iff {S : Set X} {n : ℕ} {x : L.NormalizedTwistedCubica
       ∃ y, map (X := TopCat.of S) (ContinuousMap.subtypeVal S) L n y = x :=
   Iff.rfl
 
-/-- The class of a cube with image in `S` is supported in `S`, whatever its coefficient. -/
+/-- The class of a cube with image in {lean}`S` is supported in {lean}`S`, whatever its coefficient.
+-/
 theorem ofCube_mem_supportedIn {S : Set X} {n : ℕ} {c : SingularCube X n} (hc : Set.range c ⊆ S)
     (a : L.obj (FundamentalGroupoid.mk (c 0))) : ofCube L c a ∈ supportedIn L S n := by
   -- The cube with its codomain restricted to `S` has the same coefficients, since the fibres of
@@ -83,9 +89,9 @@ theorem ofCube_mem_supportedIn {S : Set X} {n : ℕ} {c : SingularCube X n} (hc 
       C(Fin n → unitInterval, S)) a, ?_⟩
   exact (map_ofCube _ _).trans (ofCube_congr (ContinuousMap.ext fun _ ↦ rfl) HEq.rfl)
 
-/-- **The supported chains are generated by the cubes in the subset**: a submodule containing the
-class of every cube with image in `S`, with every coefficient, contains the chains supported in
-`S`. -/
+/-- *The supported chains are generated by the cubes in the subset*: a submodule containing the
+class of every cube with image in {lean}`S`, with every coefficient, contains the chains supported
+in {lean}`S`. -/
 theorem supportedIn_le {S : Set X} {n : ℕ} {p : Submodule R (L.NormalizedTwistedCubicalChain n)}
     (h : ∀ (c : SingularCube X n), Set.range c ⊆ S → ∀ a, ofCube L c a ∈ p) :
     supportedIn L S n ≤ p := by
@@ -102,7 +108,7 @@ theorem supportedIn_le {S : Set X} {n : ℕ} {p : Submodule R (L.NormalizedTwist
     rw [Submodule.Quotient.mk_add, map_add]
     exact p.add_mem hy hy'
 
-/-- **Only the zero chain is supported in the empty set**, since every cube has a point. -/
+/-- *Only the zero chain is supported in the empty set*, since every cube has a point. -/
 @[simp]
 theorem supportedIn_empty (n : ℕ) : supportedIn L (∅ : Set X) n = ⊥ :=
   eq_bot_iff.2 (supportedIn_le fun _ hc _ ↦ (hc ⟨0, rfl⟩).elim)
@@ -112,7 +118,7 @@ theorem supportedIn_mono {S S' : Set X} (hS : S ⊆ S') (n : ℕ) :
     supportedIn L S n ≤ supportedIn L S' n :=
   supportedIn_le fun _ hc a ↦ ofCube_mem_supportedIn (hc.trans hS) a
 
-/-- The boundary of a chain supported in `S` is supported in `S`. -/
+/-- The boundary of a chain supported in {lean}`S` is supported in {lean}`S`. -/
 theorem boundary_mem_supportedIn {S : Set X} {n : ℕ} {x : L.NormalizedTwistedCubicalChain (n + 1)}
     (hx : x ∈ supportedIn L S (n + 1)) : boundary L n x ∈ supportedIn L S n := by
   obtain ⟨y, rfl⟩ := hx

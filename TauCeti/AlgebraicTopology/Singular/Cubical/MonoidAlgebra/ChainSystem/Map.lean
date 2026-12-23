@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Push-forward, reindexing and regrading of continuation chain systems
 
-A twisting chain system (`TauCeti.TwistingChainSystem`) can be pushed forward along maps of its
-spaces compatible with the composition maps (`TauCeti.TwistingChainSystem.map`), and reindexed along
-a bijection of its generators preserving the grading (`TauCeti.TwistingChainSystem.reindex`). This
-file does the same for a continuation chain system `T` (`TauCeti.ContinuationChainSystem`) from `S`
-to `S'` on spaces `N x y`:
+A twisting chain system ({name}`TauCeti.TwistingChainSystem`) can be pushed forward along maps of
+its spaces compatible with the composition maps ({name}`TauCeti.TwistingChainSystem.map`), and
+reindexed along a bijection of its generators preserving the grading
+({name}`TauCeti.TwistingChainSystem.reindex`). This file does the same for a continuation chain
+system $`T` ({name}`TauCeti.ContinuationChainSystem`) from $`S` to $`S'` on spaces $`N(x, y)`:
 
-* along maps `φ`, `φ'` and `ψ` of the spaces of `S`, of `S'` and of `T`, compatible with all the
-  composition maps, the push-forwards of the chains of `T` form a continuation chain system from
-  the push-forward of `S` along `φ` to that of `S'` along `φ'`
-  (`TauCeti.ContinuationChainSystem.map`);
-* along bijections `e : P₀ ≃ P` and `e' : Q₀ ≃ Q` of the generators preserving the gradings, the
-  chains `ν (e x) (e' y)` form a continuation chain system from the reindexed `S` to the reindexed
-  `S'` (`TauCeti.ContinuationChainSystem.reindex`);
-* moving both gradings by the same constant `c`, the chains of `T` form a continuation chain system
-  between the regraded twisting chain systems (`TauCeti.ContinuationChainSystem.regrade`, after
-  `TauCeti.TwistingChainSystem.regrade`);
-* a copy of `T` with new chains equal to its chains, between twisting chain systems equal to `S` and
-  `S'` (`TauCeti.ContinuationChainSystem.copy`), fixes definitional equalities after these
-  operations.
+* along maps $`\varphi`, $`\varphi'` and $`\psi` of the spaces of $`S`, of $`S'` and of $`T`,
+  compatible with all the composition maps, the push-forwards of the chains of $`T` form a
+  continuation chain system from the push-forward of $`S` along $`\varphi` to that of $`S'` along
+  $`\varphi'` ({forward}`TauCeti.ContinuationChainSystem.map`);
+* along bijections $`e : P_0 \simeq P` and $`e' : Q_0 \simeq Q` of the generators preserving the
+  gradings, the chains $`\nu(e(x), e'(y))` form a continuation chain system from the reindexed $`S`
+  to the reindexed $`S'` ({forward}`TauCeti.ContinuationChainSystem.reindex`);
+* moving both gradings by the same constant $`c`, the chains of $`T` form a continuation chain
+  system between the regraded twisting chain systems
+  ({forward}`TauCeti.ContinuationChainSystem.regrade`, after
+  {name}`TauCeti.TwistingChainSystem.regrade`);
+* a copy of $`T` with new chains equal to its chains, between twisting chain systems equal to $`S`
+  and $`S'` ({forward}`TauCeti.ContinuationChainSystem.copy`), fixes definitional equalities after
+  these operations.
 
-In Morse theory, the first carries a continuation chain system along homeomorphisms of the spaces
-of continuation trajectories, such as the backward reading of the continuation trajectories of a
-pair `(f₀, f₁)` as those of `(-f₁, -f₀)`; the second identifies the critical points of `-f` with
-those of `f`; the third moves the grading `-ind` of the backward reading to the Morse index
-`n - ind` of `-f`, on a manifold of dimension `n`.
+In Morse theory, the first carries a continuation chain system along homeomorphisms of the spaces of
+continuation trajectories, such as the backward reading of the continuation trajectories of a pair
+$`(f_0, f_1)` as those of $`(-f_1, -f_0)`; the second identifies the critical points of $`-f` with
+those of $`f`; the third moves the grading $`-\operatorname{ind}` of the backward reading to the
+Morse index $`n - \operatorname{ind}` of $`-f`, on a manifold of dimension $`n`.
 -/
 
 public section
@@ -53,7 +57,7 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type*}
   {ι : ∀ x y z, C(M x y × M y z, M x z)} {ι' : ∀ x y z, C(M' x y × M' y z, M' x z)}
   {S : TwistingChainSystem ind ι R} {S' : TwistingChainSystem indQ ι' R}
 
-/-! ### Push-forward along maps of the spaces -/
+/-! ## Push-forward along maps of the spaces -/
 
 section Map
 
@@ -66,10 +70,11 @@ variable {M₂ : P → P → Type*} [∀ x y, TopologicalSpace (M₂ x y)] {M₂
 namespace ContinuationChainSystem
 
 variable (φ φ' ψ) in
-/-- **The push-forward of a continuation chain system** along maps `φ`, `φ'` and `ψ` of the spaces
-of `S`, of `S'` and of `T` that carry the composition maps `ι`, `ι'`, `κ` and `κ'` to `ι₂`, `ι₂'`,
-`κ₂` and `κ₂'`: its chains are the push-forwards `ψ_* (ν x y)`, and it runs from the push-forward
-of `S` along `φ` to the push-forward of `S'` along `φ'`. -/
+/-- *The push-forward of a continuation chain system* along maps {lean}`φ`, {lean}`φ'` and {lean}`ψ`
+of the spaces of {lean}`S`, of {lean}`S'` and of {lean}`T` that carry the composition maps
+{lean}`ι`, {lean}`ι'`, {lean}`κ` and {lean}`κ'` to {lean}`ι₂`, {lean}`ι₂'`, {lean}`κ₂` and
+{lean}`κ₂'`: its chains are the push-forwards $`\psi_*(\nu(x, y))`, and it runs from the
+push-forward of {lean}`S` along {lean}`φ` to the push-forward of {lean}`S'` along {lean}`φ'`. -/
 def map (T : ContinuationChainSystem κ κ' S S')
     (hφ : ∀ x z y (u : M x z) (v : M z y), φ x y (ι x z y (u, v)) = ι₂ x z y (φ x z u, φ z y v))
     (hφ' : ∀ x z y (u : M' x z) (v : M' z y),
@@ -115,10 +120,10 @@ variable {P₀ : Type*} [Fintype P₀] {ind₀ : P₀ → ℤ} {Q₀ : Type*} [F
 
 namespace ContinuationChainSystem
 
-/-- **Reindexing a continuation chain system** along bijections `e : P₀ ≃ P` and `e' : Q₀ ≃ Q` of
-the generators that preserve the gradings: the chains `ν (e x) (e' y)` of the spaces
-`N (e x) (e' y)`, with the composition maps at the images of the generators, form a continuation
-chain system from the reindexed `S` to the reindexed `S'`. -/
+/-- *Reindexing a continuation chain system* along bijections $`e : P_0 \simeq P` and
+$`e' : Q_0 \simeq Q` of the generators that preserve the gradings: the chains $`\nu(e(x), e'(y))` of
+the spaces $`N(e(x), e'(y))`, with the composition maps at the images of the generators, form a
+continuation chain system from the reindexed {lean}`S` to the reindexed {lean}`S'`. -/
 def reindex (T : ContinuationChainSystem κ κ' S S') (e : P₀ ≃ P) (e' : Q₀ ≃ Q)
     (hind : ∀ x, ind (e x) = ind₀ x) (hind' : ∀ y, indQ (e' y) = indQ₀ y) :
     ContinuationChainSystem (N := fun x y ↦ N (e x) (e' y)) (fun x z y ↦ κ (e x) (e z) (e' y))
@@ -150,12 +155,13 @@ variable {ind' : P → ℤ} {indQ' : Q → ℤ}
 
 namespace ContinuationChainSystem
 
-/-- **Regrading a continuation chain system** by a constant: the degrees of the chains and the
-signs of the continuation equation involve the gradings `ind` and `indQ` only through differences
-`indQ y - ind x` and `ind x - indQ z`, so the chains of a continuation chain system from `S` to
-`S'` form a continuation chain system between the regraded twisting chain systems
-(`TauCeti.TwistingChainSystem.regrade`) for all gradings `ind' = ind + c` and `indQ' = indQ + c`
-moved by the same constant `c`. -/
+/-- *Regrading a continuation chain system* by a constant: the degrees of the chains and the signs
+of the continuation equation involve the gradings {lean}`ind` and {lean}`indQ` only through
+differences $`\operatorname{indQ}(y) - \operatorname{ind}(x)` and
+$`\operatorname{ind}(x) - \operatorname{indQ}(z)`, so the chains of a continuation chain system from
+{lean}`S` to {lean}`S'` form a continuation chain system between the regraded twisting chain systems
+({name}`TauCeti.TwistingChainSystem.regrade`) for all gradings {lean}`ind' = ind + c` and
+{lean}`indQ' = indQ + c` moved by the same constant {lean}`c`. -/
 def regrade (T : ContinuationChainSystem κ κ' S S') (c : ℤ) (hc : ∀ x, ind' x = ind x + c)
     (hc' : ∀ y, indQ' y = indQ y + c) :
     ContinuationChainSystem κ κ' (S.regrade c hc) (S'.regrade c hc') where
@@ -180,10 +186,10 @@ end Regrade
 
 namespace ContinuationChainSystem
 
-/-- **A copy of a continuation chain system** with new chains `ν` equal to its chains, between
-twisting chain systems `S₂` and `S₂'` equal to `S` and `S'`. Useful to fix definitional equalities,
-for instance to state a push-forward or a reindexing of `T` between twisting chain systems
-characterized by their chains. -/
+/-- *A copy of a continuation chain system* with new chains {lean}`ν` equal to its chains, between
+twisting chain systems {lean}`S₂` and {lean}`S₂'` equal to {lean}`S` and {lean}`S'`. Useful to fix
+definitional equalities, for instance to state a push-forward or a reindexing of {lean}`T` between
+twisting chain systems characterized by their chains. -/
 protected def copy (T : ContinuationChainSystem κ κ' S S') {S₂ : TwistingChainSystem ind ι R}
     {S₂' : TwistingChainSystem indQ ι' R} (hS : S₂ = S) (hS' : S₂' = S')
     (ν : ∀ x y, normalizedCubicalChainAlgebra (N x y) R) (hν : ν = T.chain) :

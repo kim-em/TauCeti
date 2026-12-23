@@ -8,33 +8,38 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Support
 import TauCeti.Algebra.Homology.ComplexShape.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-isomorphisms of relative cubical chains, on the chains of other spaces
 
-Let `f : P ⟶ P'` be a map of pairs inducing a quasi-isomorphism of relative normalized cubical
-chains. This file reads the quasi-isomorphism on the module `TauCeti.cubicalChainModule` of chains
-of spaces related to the pairs: a space `Z` homeomorphic to the ambient space of `P`, and a space
-`Y` in which the ambient space of `P'` embeds. The relative chains of `P` become the chains of `Z`
-modulo those supported in the preimage of the subspace, and the relative chains of `P'` become the
-chains of `Y` supported in the range of the embedding modulo those supported in the image of the
-subspace. In this form every relative cycle is a relative boundary
-(`TauCeti.exists_add_differential_sub_mem_cubicalChainModuleSupportedIn_of_quasiIso`).
+Let $`f : P \longrightarrow P'` be a map of pairs inducing a quasi-isomorphism of relative
+normalized cubical chains. This file reads the quasi-isomorphism on the module
+{name}`TauCeti.cubicalChainModule` of chains of spaces related to the pairs: a space $`Z`
+homeomorphic to the ambient space of $`P`, and a space $`Y` in which the ambient space of $`P'`
+embeds. The relative chains of $`P` become the chains of $`Z` modulo those supported in the preimage
+of the subspace, and the relative chains of $`P'` become the chains of $`Y` supported in the range
+of the embedding modulo those supported in the image of the subspace. In this form every relative
+cycle is a relative boundary
+({forward}`TauCeti.exists_add_differential_sub_mem_cubicalChainModuleSupportedIn_of_quasiIso`).
 
 This is how a quasi-isomorphism of relative chains of pullbacks is transported to the quotients of
 a filtration of the chains of a space by supports, as for the skeletal filtration of the chains on
 the based path space.
 
 The proof reads the quasi-isomorphism on chains with
-`TauCeti.TopPair.quasiIsoAt_cubicalChainComplexMap_iff`. Injectivity on relative homology in
-dimension `m` and surjectivity in dimension `m + 1` together bound the relative cycles of
-dimensions `m` and `m + 1`, and the statement for all chains follows by splitting them into
-homogeneous components (`TauCeti.exists_relative_boundary_of_forall_homogeneous`).
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic")}`TauCeti.TopPair.quasiIsoAt_cubicalChainComplexMap_iff`.
+Injectivity on relative homology in dimension $`m` and surjectivity in dimension $`m + 1` together
+bound the relative cycles of dimensions $`m` and $`m + 1`, and the statement for all chains follows
+by splitting them into homogeneous components
+({name}`TauCeti.exists_relative_boundary_of_forall_homogeneous`).
 
 ## Main results
 
-* `TauCeti.exists_add_differential_sub_mem_cubicalChainModuleSupportedIn_of_quasiIso`: a
-  quasi-isomorphism of relative cubical chains, read on the chains of `Z` and `Y`, makes every
+* {forward}`TauCeti.exists_add_differential_sub_mem_cubicalChainModuleSupportedIn_of_quasiIso`: a
+  quasi-isomorphism of relative cubical chains, read on the chains of $`Z` and $`Y`, makes every
   relative cycle a relative boundary.
 -/
 
@@ -50,14 +55,14 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-! ### Chains of the ambient space of a pair and `cubicalChainModule` -/
+/-! ### Chains of the ambient space of a pair and {name}`cubicalChainModule` -/
 
 variable (H : Type*)
 
 open NormalizedCubicalChain in
 /-- The differential of a chain of the ambient space of a pair is a chain of the subspace exactly
-when the differential of its push-forward along an embedding `ι` is supported in the image of the
-subspace. -/
+when the differential of its push-forward along an embedding {lean}`ι` is supported in the image of
+the subspace. -/
 private theorem d_mem_range_map_f_iff (P : TopPair.{u}) {Y : Type u} [TopologicalSpace Y]
     {ι : C(P.fst, Y)} (hι : IsEmbedding ι) {m : ℕ}
     (c : ((normalizedCubicalChainComplex R).obj P.fst).X m) :
@@ -79,12 +84,14 @@ private theorem d_mem_range_map_f_iff (P : TopPair.{u}) {Y : Type u} [Topologica
 
 /-! ### Quasi-isomorphisms of relative chains, read on chains of other spaces
 
-Throughout, `f : P ⟶ P'` is a map of pairs, `e : Z ≃ₜ P.fst` identifies a space `Z` with the
-ambient space of `P`, `ι : P'.fst → Y` embeds the ambient space of `P'` in a space `Y`, and
-`Φ : Z → Y` is the composite of `e`, the map of ambient spaces and `ι`. A quasi-isomorphism of
-relative chains `N(P) ⟶ N(P')` is read on the chains of `Z` and `Y`: the subspace of `P` becomes
-its preimage under `e`, and the relative chains of `P'` become the chains of `Y` supported in the
-range of `ι` modulo those supported in the image of the subspace of `P'`. -/
+Throughout, $`f : P \longrightarrow P'` is a map of pairs, a homeomorphism $`e` from $`Z` to the
+ambient space of $`P` identifies a space $`Z` with the ambient space of $`P`,
+$`\iota : \operatorname{fst}(P') \to Y` embeds the ambient space of $`P'` in a space $`Y`, and
+$`\Phi : Z \to Y` is the composite of $`e`, the map of ambient spaces and $`\iota`. A
+quasi-isomorphism of relative chains $`N(P) \longrightarrow N(P')` is read on the chains of $`Z`
+and $`Y`: the subspace of $`P` becomes its preimage under $`e`, and the relative chains of $`P'`
+become the chains of $`Y` supported in the range of $`\iota` modulo those supported in the image of
+the subspace of $`P'`. -/
 
 section QuasiIsoAt
 
@@ -93,7 +100,8 @@ variable {P P' : TopPair.{u}} (f : P ⟶ P') {Z Y : Type u} [TopologicalSpace Z]
   (hΦ : ∀ z, Φ z = ι (TopPair.Hom.fst f (e z)))
 
 include hΦ in
-/-- The map `Φ` is the composite of `e`, the map of ambient spaces and `ι`, on chains. -/
+/-- The map {lean}`Φ` is the composite of {lean}`e`, the map of ambient spaces and {lean}`ι`, on
+chains. -/
 private theorem map_map_homeomorph_symm (m : ℕ) (x : NormalizedCubicalChain P.fst R m) :
     NormalizedCubicalChain.map R Φ m
         (NormalizedCubicalChain.map R e.symm.toContinuousMap m x) =
@@ -104,7 +112,7 @@ private theorem map_map_homeomorph_symm (m : ℕ) (x : NormalizedCubicalChain P.
   rw [NormalizedCubicalChain.map_map, h, ← NormalizedCubicalChain.map_map]
 
 include hΦ in
-/-- The map `Φ` on chains, through the ambient spaces of the pairs. -/
+/-- The map {lean}`Φ` on chains, through the ambient spaces of the pairs. -/
 private theorem map_eq_map_map (m : ℕ) (a : NormalizedCubicalChain Z R m) :
     NormalizedCubicalChain.map R Φ m a = NormalizedCubicalChain.map R ι m
       (NormalizedCubicalChain.map R (TopPair.Hom.fst f).hom m
@@ -113,7 +121,7 @@ private theorem map_eq_map_map (m : ℕ) (a : NormalizedCubicalChain Z R m) :
 
 include hΦ hι in
 open NormalizedCubicalChain in
-/-- **Surjectivity on relative homology, read in `Z` and `Y`.** -/
+/-- *Surjectivity on relative homology, read in {lean}`Z` and {lean}`Y`.* -/
 private theorem exists_sub_sub_mem_supportedIn {m : ℕ}
     [QuasiIsoAt (TopPair.cubicalChainComplexMap R f) m] (y : NormalizedCubicalChain Y R m)
     (hy : y ∈ supportedIn R (Set.range ι) m)
@@ -144,7 +152,7 @@ private theorem exists_sub_sub_mem_supportedIn {m : ℕ}
 
 include hΦ hι in
 open NormalizedCubicalChain in
-/-- **Injectivity on relative homology, read in `Z` and `Y`.** -/
+/-- *Injectivity on relative homology, read in {lean}`Z` and {lean}`Y`.* -/
 private theorem exists_sub_boundary_mem_supportedIn {m : ℕ}
     [QuasiIsoAt (TopPair.cubicalChainComplexMap R f) m] (x : NormalizedCubicalChain Z R m)
     (hx : cubicalChainModuleDifferential Z H R (cubicalChainModuleLof Z H R m x) ∈
@@ -180,7 +188,7 @@ private theorem exists_sub_boundary_mem_supportedIn {m : ℕ}
 
 include hΦ hι in
 open NormalizedCubicalChain in
-/-- The map `Φ` takes values in the range of `ι`. -/
+/-- The map {lean}`Φ` takes values in the range of {lean}`ι`. -/
 private theorem map_mem_supportedIn_range {m : ℕ} (a : NormalizedCubicalChain Z R m) :
     map R Φ m a ∈ supportedIn R (Set.range ι) m := by
   rw [map_eq_map_map f e Φ hΦ, ← range_map_eq_supportedIn_range R hι.isInducing]
@@ -188,7 +196,8 @@ private theorem map_mem_supportedIn_range {m : ℕ} (a : NormalizedCubicalChain 
 
 include hΦ in
 open NormalizedCubicalChain in
-/-- The map `Φ` sends chains of `e⁻¹(A)` to chains of `ι(A')`, since `f` is a map of pairs. -/
+/-- The map {lean}`Φ` sends chains of $`e^{-1}(A)` to chains of $`\iota(A')`, since {lean}`f` is a
+map of pairs. -/
 private theorem map_mem_supportedIn_image {m : ℕ} {a : NormalizedCubicalChain Z R m}
     (ha : a ∈ supportedIn R (e.symm.toContinuousMap '' Set.range P.map) m) :
     map R Φ m a ∈ supportedIn R (ι '' Set.range P'.map) m := by
@@ -200,9 +209,9 @@ private theorem map_mem_supportedIn_image {m : ℕ} {a : NormalizedCubicalChain 
 
 include hΦ hι in
 open NormalizedCubicalChain in
-/-- **Relative cycles are relative boundaries, for chains of dimensions `m` and `m + 1`.** This
-combines injectivity on relative homology in dimension `m` with surjectivity in dimension
-`m + 1`. -/
+/-- *Relative cycles are relative boundaries, for chains of dimensions {lean}`m` and $`m + 1`.* This
+combines injectivity on relative homology in dimension {lean}`m` with surjectivity in dimension
+$`m + 1`. -/
 private theorem exists_of_lof {m : ℕ} [QuasiIsoAt (TopPair.cubicalChainComplexMap R f) m]
     [QuasiIsoAt (TopPair.cubicalChainComplexMap R f) (m + 1)] (x : NormalizedCubicalChain Z R m)
     (y : NormalizedCubicalChain Y R (m + 1))
@@ -248,8 +257,8 @@ private theorem exists_of_lof {m : ℕ} [QuasiIsoAt (TopPair.cubicalChainComplex
 
 include hΦ hι in
 open NormalizedCubicalChain in
-/-- **Relative cycles are relative boundaries, in dimension `0`.** Every chain of dimension `0` is
-a relative cycle; surjectivity on relative homology in dimension `0` realizes it. -/
+/-- *Relative cycles are relative boundaries, in dimension $`0`.* Every chain of dimension $`0` is
+a relative cycle; surjectivity on relative homology in dimension $`0` realizes it. -/
 private theorem exists_of_lof_zero [QuasiIsoAt (TopPair.cubicalChainComplexMap R f) 0]
     (y : NormalizedCubicalChain Y R 0)
     (hy : cubicalChainModuleLof Y H R 0 y ∈ cubicalChainModuleSupportedIn H R (Set.range ι)) :
@@ -274,13 +283,14 @@ private theorem exists_of_lof_zero [QuasiIsoAt (TopPair.cubicalChainComplexMap R
     abel
 
 include hΦ hι in
-/-- **Quasi-isomorphisms of relative chains, read on chains of other spaces.** If a map of pairs
-`f : P ⟶ P'` induces a quasi-isomorphism of relative normalized cubical chains, then relative cycles
-are relative boundaries, for all chains of `Z` and `Y`: if `x` is a chain of `Z` whose boundary is
-supported in the preimage `A` of the subspace of `P`, and `y` a chain of `Y` supported in the range
-`T` of `ι` such that `Φ x - ∂y` is supported in the image `S` of the subspace of `P'`, then `x` is
-the boundary of a chain `u` modulo `A`, and `y` is `Φ u` plus the boundary of a chain `v` supported
-in `T`, modulo `S`. -/
+/-- *Quasi-isomorphisms of relative chains, read on chains of other spaces.* If a map of pairs
+$`f : P \longrightarrow P'` induces a quasi-isomorphism of relative normalized cubical chains, then
+relative cycles are relative boundaries, for all chains of {lean}`Z` and {lean}`Y`: if {lean}`x` is
+a chain of {lean}`Z` whose boundary is supported in the preimage {lean}`A` of the subspace of
+{lean}`P`, and {lean}`y` a chain of {lean}`Y` supported in the range {lean}`T` of {lean}`ι` such
+that $`\Phi x - \partial y` is supported in the image {lean}`S` of the subspace of {lean}`P'`, then
+{lean}`x` is the boundary of a chain $`u` modulo {lean}`A`, and {lean}`y` is $`\Phi u` plus the
+boundary of a chain $`v` supported in {lean}`T`, modulo {lean}`S`. -/
 theorem exists_add_differential_sub_mem_cubicalChainModuleSupportedIn_of_quasiIso
     [QuasiIso (TopPair.cubicalChainComplexMap R f)]
     {A : Set Z} {S T : Set Y} (hA : e.symm.toContinuousMap '' Set.range P.map = A)

@@ -12,58 +12,77 @@ public import TauCeti.CategoryTheory.FiniteBijection
 -- Proof-only: the degreewise description of the smash power unfolds the bodies of
 -- `toSimplicialPointed` and `fromSimplicialPointed`, which are not exposed.
 import all TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smash powers of pointed simplicial sets and the sphere sequence
 
-The smash power `X^∧ι` of a pointed simplicial set `X`, indexed by a type `ι`, is the degreewise
-smash power of pointed types: its `n`-simplices are the basepoint and the families of
-`n`-simplices of `X` avoiding the basepoint in every coordinate. Bijections of the index type act
-by reindexing coordinates, concatenation of families identifies `X^∧ι ∧ X^∧κ` with
-`X^∧(ι ⊕ κ)`, and the smash power indexed by an empty type is the unit `S⁰`. A based map
-`X ⟶ Y` acts on smash powers coordinatewise, compatibly with these operations, and the smash power
-indexed by a type with a unique element is `X` itself.
+The smash power $`X^{\wedge\iota}` of a pointed simplicial set $`X`, indexed by a type $`\iota`, is
+the degreewise smash power of pointed types: its $`n`-simplices are the basepoint and the families
+of $`n`-simplices of $`X` avoiding the basepoint in every coordinate. Bijections of the index type
+act by reindexing coordinates, concatenation of families identifies
+$`X^{\wedge\iota} \land X^{\wedge\kappa}` with $`X^{\wedge(\iota \oplus \kappa)}`, and the smash
+power indexed by an empty type is the unit $`S^0`. A based map $`X \longrightarrow Y` acts on smash
+powers coordinatewise, compatibly with these operations, and the smash power indexed by a type with
+a unique element is $`X` itself.
 
 Indexing by the finite-bijection groupoid gives the symmetric sequence
-`PointedSSet.smashPowFunctor X : FiniteBijection ⥤ PointedSSet`, `n ↦ X^∧n`, on which
-`Equiv.Perm (Fin n)` acts by permuting the smash factors. Block concatenation
-`X^∧p ∧ X^∧q ≅ X^∧(p + q)` and the identification `S⁰ ≅ X^∧0` make it a braided strong monoidal
-functor from the block-sum symmetric monoidal structure on `FiniteBijection` to the smash product
-of pointed simplicial sets: the block swap of `FiniteBijection` corresponds to swapping the two
-smash factors.
+$`\operatorname{smashPowFunctor}(X) : \operatorname{FiniteBijection} \to \operatorname{PointedSSet}`,
+$`n \mapsto X^{\wedge n}`, on which {forward_lean}`Equiv.Perm (Fin n)` acts by permuting the smash
+factors. Block concatenation $`X^{\wedge p} \land X^{\wedge q} \cong X^{\wedge(p + q)}` and the
+identification $`S^0 \cong X^{\wedge 0}` make it a braided strong monoidal functor from the
+block-sum symmetric monoidal structure on
+{forward_lean (ns := TauCeti.PointedSSet)}`FiniteBijection` to the smash product of pointed
+simplicial sets: the block swap of {forward_lean (ns := TauCeti.PointedSSet)}`FiniteBijection`
+corresponds to swapping the two smash factors.
 
-For `X` the simplicial circle `S¹ = Δ[1]/∂Δ[1]` this is the sphere sequence
-`PointedSSet.smashPowFunctor PointedSSet.circle`, `n ↦ S^n = (S¹)^∧n`, with its
-coordinate-permutation actions and block-concatenation multiplication `S^p ∧ S^q → S^(p+q)`.
-Under Day convolution along the block sum, lax braided monoidal functors out of
-`FiniteBijection` are the commutative monoids of symmetric sequences, and symmetric spectra are
-the modules over the sphere sequence.
+For $`X` the simplicial circle $`S^1 = \Delta[1]/\partial\Delta[1]` this is the sphere sequence
+{forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.smashPowFunctor PointedSSet.circle`,
+$`n \mapsto S^n = (S^1)^{\wedge n}`, with its coordinate-permutation actions and block-concatenation
+multiplication $`S^p \land S^q \to S^{p+q}`. Under Day convolution along the block sum, lax braided
+monoidal functors out of {forward_lean (ns := TauCeti.PointedSSet)}`FiniteBijection` are the
+commutative monoids of symmetric sequences, and symmetric spectra are the modules over the sphere
+sequence.
 
 ## Main definitions
 
-* `PointedSSet.smashPow X ι`: the smash power `X^∧ι`.
-* `PointedSSet.smashPowMk`: the class of a family of simplices.
-* `PointedSSet.smashPowLift`: the based map out of a smash power induced by degreewise functions
-  of families sending the families with a coordinate at the basepoint to the basepoint.
-* `PointedSSet.smashPowReindex`, `PointedSSet.smashPowReindexIso`: the action of a bijection of
-  index types.
-* `PointedSSet.smashPowMap`, `PointedSSet.smashPowMapIso`: functoriality in the pointed
-  simplicial set, applying a based map in every coordinate.
-* `PointedSSet.smashPowFunctorMap`: the morphism `X^∧n ⟶ Y^∧n` of symmetric sequences induced by
-  a based map `X ⟶ Y`, applying it in every coordinate; it is a monoidal natural transformation
-  (`NatTrans.IsMonoidal`).
-* `PointedSSet.smashPowAppendIso`: concatenation `X^∧ι ⊗ X^∧κ ≅ X^∧(ι ⊕ κ)`.
-* `PointedSSet.smashPowUnitIso`: the identification `𝟙_ ≅ X^∧ι` for empty `ι`.
-* `PointedSSet.smashPowUniqueIso`: the identification `X^∧ι ≅ X` for `ι` with a unique element.
-* `PointedSSet.smashPowFunctor X`: the symmetric sequence `n ↦ X^∧n`, with its
-  `Functor.Monoidal` and `Functor.Braided` instances.
-* `PointedSSet.sphere k`: the simplicial `k`-sphere `S^k = (S¹)^∧k`.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.smashPow X ι`: the smash power
+  $`X^{\wedge\iota}`.
+* {forward (full := TauCeti.PointedSSet.smashPowMk)}`PointedSSet.smashPowMk`: the class of a family
+  of simplices.
+* {forward (full := TauCeti.PointedSSet.smashPowLift)}`PointedSSet.smashPowLift`: the based map out
+  of a smash power induced by degreewise functions of families sending the families with a
+  coordinate at the basepoint to the basepoint.
+* {forward (full := TauCeti.PointedSSet.smashPowReindex)}`PointedSSet.smashPowReindex`,
+  {forward (full := TauCeti.PointedSSet.smashPowReindexIso)}`PointedSSet.smashPowReindexIso`: the
+  action of a bijection of index types.
+* {forward (full := TauCeti.PointedSSet.smashPowMap)}`PointedSSet.smashPowMap`,
+  {forward (full := TauCeti.PointedSSet.smashPowMapIso)}`PointedSSet.smashPowMapIso`: functoriality
+  in the pointed simplicial set, applying a based map in every coordinate.
+* {forward (full := TauCeti.PointedSSet.smashPowFunctorMap)}`PointedSSet.smashPowFunctorMap`: the
+  morphism $`X^{\wedge n} \longrightarrow Y^{\wedge n}` of symmetric sequences induced by a based
+  map $`X \longrightarrow Y`, applying it in every coordinate; it is a monoidal natural
+  transformation ({name (full := CategoryTheory.NatTrans.IsMonoidal)}`NatTrans.IsMonoidal`).
+* {forward (full := TauCeti.PointedSSet.smashPowAppendIso)}`PointedSSet.smashPowAppendIso`:
+  concatenation $`X^{\wedge\iota} \otimes X^{\wedge\kappa} \cong X^{\wedge(\iota \oplus \kappa)}`.
+* {forward (full := TauCeti.PointedSSet.smashPowUnitIso)}`PointedSSet.smashPowUnitIso`: the
+  identification $`\mathbb{1} \cong X^{\wedge\iota}` for empty $`\iota`.
+* {forward (full := TauCeti.PointedSSet.smashPowUniqueIso)}`PointedSSet.smashPowUniqueIso`: the
+  identification $`X^{\wedge\iota} \cong X` for $`\iota` with a unique element.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.smashPowFunctor X`: the symmetric sequence
+  $`n \mapsto X^{\wedge n}`, with its
+  {name (full := CategoryTheory.Functor.Monoidal)}`Functor.Monoidal` and
+  {name (full := CategoryTheory.Functor.Braided)}`Functor.Braided` instances.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.sphere k`: the simplicial $`k`-sphere
+  $`S^k = (S^1)^{\wedge k}`.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Sections 1 and 2.
-* S. Schwede, *Symmetric spectra*, book project, Chapter I.
+* S. Schwede, _Symmetric spectra_, book project, Chapter I.
 -/
 
 public section
@@ -78,8 +97,9 @@ variable (X : PointedSSet.{u}) {ι κ μ : Type}
 
 /-! ### The smash power -/
 
-/-- The smash power `X^∧ι` of a pointed simplicial set, formed degreewise: its `n`-simplices are
-the basepoint and the families `ι → X_n` avoiding the basepoint in every coordinate. -/
+/-- The smash power $`X^{\wedge\iota}` of a pointed simplicial set, formed degreewise: its
+$`n`-simplices are the basepoint and the families $`\iota \to X_n` avoiding the basepoint in every
+coordinate. -/
 noncomputable def smashPow (ι : Type) : PointedSSet.{u} :=
   fromSimplicialPointed.obj (toSimplicialPointed.obj X ⋙ Pointed.smashPowFunctor ι)
 
@@ -91,8 +111,8 @@ private lemma smashPow_point :
     (X.smashPow ι).point n = (Pointed.smashPow (Pointed.of (X.point n)) ι).point :=
   point_mk _ n
 
-/-- The class in the smash power `X^∧ι` of a family of `n`-simplices of `X`. It is the basepoint
-exactly when some coordinate is the basepoint. -/
+/-- The class in the smash power $`X^{\wedge\iota}` of a family of {lean}`n`-simplices of {lean}`X`.
+It is the basepoint exactly when some coordinate is the basepoint. -/
 noncomputable def smashPowMk (f : ι → X.right.obj n) : (X.smashPow ι).right.obj n :=
   Pointed.smashPow.mk (X := Pointed.of (X.point n)) f
 
@@ -146,8 +166,8 @@ lemma smashPow_tensor_hom_ext {Y Z : PointedSSet.{u}} {f g : X.smashPow ι ⊗ Y
     | point => simp
     | mk y => exact h n x y
 
-/-- The function on `n`-simplices out of a smash power induced by a function of families sending
-the families with a coordinate at the basepoint to the basepoint. -/
+/-- The function on {lean}`n`-simplices out of a smash power induced by a function of families
+sending the families with a coordinate at the basepoint to the basepoint. -/
 private noncomputable def liftAt {Z : PointedSSet.{u}} (n : SimplexCategoryᵒᵖ)
     (F : (ι → X.right.obj n) → Z.right.obj n) (hF : ∀ f i, f i = X.point n → F f = Z.point n) :
     (X.smashPow ι).right.obj n → Z.right.obj n :=
@@ -163,9 +183,9 @@ private lemma liftAt_point {Z : PointedSSet.{u}} (F : (ι → X.right.obj n) →
     liftAt n F hF ((X.smashPow ι).point n) = Z.point n :=
   (congrArg _ smashPow_point).trans (Pointed.Hom.map_point _)
 
-/-- The based map out of the smash power `X^∧ι` induced by degreewise functions of families that
-send the families with a coordinate at the basepoint to the basepoint and commute with the
-simplicial operators. -/
+/-- The based map out of the smash power $`X^{\wedge\iota}` induced by degreewise functions of
+families that send the families with a coordinate at the basepoint to the basepoint and commute with
+the simplicial operators. -/
 noncomputable def smashPowLift {Z : PointedSSet.{u}}
     (F : ∀ n, (ι → X.right.obj n) → Z.right.obj n)
     (hF : ∀ n f i, f i = X.point n → F n f = Z.point n)
@@ -195,8 +215,8 @@ lemma smashPowLift_app_smashPowMk {Z : PointedSSet.{u}}
 /-! ### Reindexing -/
 
 variable (X) in
-/-- The action of a bijection `e : ι ≃ κ` on smash powers, sending the class of a family `f` to
-the class of `f ∘ e.symm`. -/
+/-- The action of a bijection $`e : \iota \simeq \kappa` on smash powers, sending the class of a
+family $`f` to the class of $`f \circ e^{-1}`. -/
 noncomputable def smashPowReindex (e : ι ≃ κ) : X.smashPow ι ⟶ X.smashPow κ :=
   fromSimplicialPointed.map
     { app _ := Pointed.smashPow.reindex _ e
@@ -247,7 +267,8 @@ lemma smashPowReindex_symm_comp_smashPowReindex (e : ι ≃ κ) :
 /-! ### Concatenation -/
 
 variable (X ι κ) in
-/-- Concatenation of families, the based map `X^∧ι ⊗ X^∧κ ⟶ X^∧(ι ⊕ κ)`. -/
+/-- Concatenation of families, the based map
+$`X^{\wedge\iota} \otimes X^{\wedge\kappa} \longrightarrow X^{\wedge(\iota \oplus \kappa)}`. -/
 noncomputable def smashPowAppend : X.smashPow ι ⊗ X.smashPow κ ⟶ X.smashPow (ι ⊕ κ) :=
   smashLift
     { app n := ↾fun p ↦ Pointed.smashPow.append (X := Pointed.of (X.point n)) p.1 p.2
@@ -268,7 +289,8 @@ lemma smashPowAppend_app_smashMk (f : ι → X.right.obj n) (g : κ → X.right.
     (Pointed.smashPow.append_mk_mk (X := Pointed.of (X.point n)) f g)
 
 variable (X ι κ) in
-/-- Splitting a family into its two blocks, the based map `X^∧(ι ⊕ κ) ⟶ X^∧ι ⊗ X^∧κ` inverse
+/-- Splitting a family into its two blocks, the based map
+$`X^{\wedge(\iota \oplus \kappa)} \longrightarrow X^{\wedge\iota} \otimes X^{\wedge\kappa}` inverse
 to concatenation. -/
 noncomputable def smashPowSplit : X.smashPow (ι ⊕ κ) ⟶ X.smashPow ι ⊗ X.smashPow κ :=
   smashPowLift (fun _ h ↦ smashMk (smashPowMk (h ∘ Sum.inl)) (smashPowMk (h ∘ Sum.inr)))
@@ -287,7 +309,8 @@ lemma smashPowSplit_app_smashPowMk (h : ι ⊕ κ → X.right.obj n) :
   smashPowLift_app_smashPowMk _ _ _ h
 
 variable (X ι κ) in
-/-- Concatenation of families identifies `X^∧ι ⊗ X^∧κ` with `X^∧(ι ⊕ κ)`. -/
+/-- Concatenation of families identifies $`X^{\wedge\iota} \otimes X^{\wedge\kappa}` with
+$`X^{\wedge(\iota \oplus \kappa)}`. -/
 noncomputable def smashPowAppendIso : X.smashPow ι ⊗ X.smashPow κ ≅ X.smashPow (ι ⊕ κ) where
   hom := smashPowAppend X ι κ
   inv := smashPowSplit X ι κ
@@ -315,8 +338,8 @@ lemma smashPowSplit_comp_smashPowAppend :
 /-! ### The unit -/
 
 variable (X ι) in
-/-- The based map `X^∧ι ⟶ S⁰` for empty `ι`, sending the class of the empty family to the
-non-basepoint simplex. -/
+/-- The based map $`X^{\wedge\iota} \longrightarrow S^0` for empty {lean}`ι`, sending the class of
+the empty family to the non-basepoint simplex. -/
 noncomputable def smashPowToUnit [IsEmpty ι] : X.smashPow ι ⟶ 𝟙_ PointedSSet.{u} :=
   smashPowLift (fun n _ ↦ tensorUnitSimplex n) (fun _ _ i ↦ isEmptyElim i)
     (fun _ _ _ _ ↦ (map_tensorUnitSimplex _).symm)
@@ -347,7 +370,7 @@ instance [IsEmpty ι] : IsIso (smashPowToUnit X ι) := by
     · exact ⟨smashPowMk isEmptyElim, smashPowToUnit_app_smashPowMk _⟩
 
 variable (X ι) in
-/-- The smash power indexed by an empty type is the unit `S⁰`. -/
+/-- The smash power indexed by an empty type is the unit $`S^0`. -/
 noncomputable def smashPowUnitIso [IsEmpty ι] : 𝟙_ PointedSSet.{u} ≅ X.smashPow ι :=
   (asIso (smashPowToUnit X ι)).symm
 
@@ -377,8 +400,8 @@ section Functoriality
 
 variable {Y Z : PointedSSet.{u}}
 
-/-- The based map `X^∧ι ⟶ Y^∧ι` induced by a based map `f : X ⟶ Y`, applying `f` in every
-coordinate. -/
+/-- The based map $`X^{\wedge\iota} \longrightarrow Y^{\wedge\iota}` induced by a based map
+$`f : X \longrightarrow Y`, applying {lean}`f` in every coordinate. -/
 noncomputable def smashPowMap (f : X ⟶ Y) (ι : Type) : X.smashPow ι ⟶ Y.smashPow ι :=
   smashPowLift (fun n x ↦ smashPowMk (f.right.app n ∘ x))
     (fun n x i hi ↦ smashPowMk_eq_point_iff.2 ⟨i, by simp [hi]⟩)
@@ -419,15 +442,15 @@ lemma smashPowAppend_comp_smashPowMap (f : X ⟶ Y) :
       tensorHom_app_smashMk, Sum.comp_elim]
 
 /-- Applying a based map in every coordinate of the smash power indexed by an empty type is
-compatible with the identifications with the unit `S⁰`. -/
+compatible with the identifications with the unit $`S^0`. -/
 @[reassoc (attr := simp)]
 lemma smashPowMap_comp_smashPowToUnit [IsEmpty ι] (f : X ⟶ Y) :
     smashPowMap f ι ≫ smashPowToUnit Y ι = smashPowToUnit X ι := by
   ext n x
   simp
 
-/-- The isomorphism `X^∧ι ≅ Y^∧ι` induced by an isomorphism `e : X ≅ Y`, applying `e` in every
-coordinate. -/
+/-- The isomorphism $`X^{\wedge\iota} \cong Y^{\wedge\iota}` induced by an isomorphism
+$`e : X \cong Y`, applying {lean}`e` in every coordinate. -/
 noncomputable def smashPowMapIso (e : X ≅ Y) (ι : Type) : X.smashPow ι ≅ Y.smashPow ι where
   hom := smashPowMap e.hom ι
   inv := smashPowMap e.inv ι
@@ -489,14 +512,15 @@ lemma smashPowUniqueIso_inv_app [Unique ι] (x : X.right.obj n) :
 /-! ### The symmetric sequence of smash powers -/
 
 variable (X) in
-/-- The symmetric sequence `n ↦ X^∧n` of smash powers of a pointed simplicial set, on which a
-bijection `Fin n ≃ Fin m` acts by permuting the smash factors. -/
+/-- The symmetric sequence $`n \mapsto X^{\wedge n}` of smash powers of a pointed simplicial set, on
+which a bijection {forward_lean}`Fin n ≃ Fin m` acts by permuting the smash factors. -/
 -- An abbreviation, so that the lemmas about `smashPow` apply to its objects and morphisms.
 noncomputable abbrev smashPowFunctor : FiniteBijection ⥤ PointedSSet.{u} where
   obj n := X.smashPow (Fin n.len)
   map e := X.smashPowReindex e.toEquiv
 
-/-- The block-concatenation isomorphism `X^∧k ⊗ X^∧l ≅ X^∧(k + l)`. -/
+/-- The block-concatenation isomorphism
+$`X^{\wedge k} \otimes X^{\wedge l} \cong X^{\wedge(k + l)}`. -/
 private noncomputable def μIso (X : PointedSSet.{u}) (k l : FiniteBijection) :
     X.smashPow (Fin k.len) ⊗ X.smashPow (Fin l.len) ≅ X.smashPow (Fin (k ⊗ l).len) :=
   smashPowAppendIso X (Fin k.len) (Fin l.len) ≪≫ X.smashPowReindexIso finSumFinEquiv
@@ -511,7 +535,7 @@ private lemma μIso_hom_app {k l : FiniteBijection} (x : Fin k.len → X.right.o
   exact congrArg smashPowMk ((Equiv.eq_comp_symm finSumFinEquiv (Fin.append x y)
     (Sum.elim x y)).2 Fin.append_comp_sumElim).symm
 
-/-- The identification `S⁰ ≅ X^∧0`. -/
+/-- The identification $`S^0 \cong X^{\wedge 0}`. -/
 private noncomputable def εIso (X : PointedSSet.{u}) :
     𝟙_ PointedSSet.{u} ≅ X.smashPow (Fin (𝟙_ FiniteBijection).len) :=
   smashPowUnitIso X (Fin 0)
@@ -522,14 +546,14 @@ private lemma εIso_hom_app :
   (smashPowUnitIso_hom_app_tensorUnitSimplex (ι := Fin 0)).trans
     (congrArg smashPowMk (Subsingleton.elim _ _))
 
-/-- Two classes agree when the families agree after reindexing the second along `e`. -/
+/-- Two classes agree when the families agree after reindexing the second along {lean}`e`. -/
 private lemma smashPowMk_eq_smashPowMk_comp_symm {f : κ → X.right.obj n} {g : ι → X.right.obj n}
     (e : ι ≃ κ) (h : ∀ i, f (e i) = g i) : smashPowMk f = smashPowMk (g ∘ e.symm) :=
   congrArg smashPowMk ((Equiv.eq_comp_symm e f g).2 (funext h))
 
 variable (X) in
-/-- Block concatenation and `S⁰ ≅ X^∧0` make the symmetric sequence of smash powers a (strong)
-monoidal functor. -/
+/-- Block concatenation and $`S^0 \cong X^{\wedge 0}` make the symmetric sequence of smash powers a
+(strong) monoidal functor. -/
 noncomputable def smashPowFunctorCoreMonoidal : (smashPowFunctor X).CoreMonoidal where
   εIso := εIso X
   μIso := μIso X
@@ -629,8 +653,9 @@ lemma smashPowFunctor_δ_app_smashPowMk {k l : FiniteBijection}
       smashMk (smashPowMk (h ∘ Fin.castAdd l.len)) (smashPowMk (h ∘ Fin.natAdd k.len)) := by
   simp [Function.comp_def]
 
-/-- The block swap of `FiniteBijection` acts on `X^∧(k + l)` as the swap of the two smash factors
-`X^∧k ∧ X^∧l`, so the symmetric sequence of smash powers is a braided monoidal functor. -/
+/-- The block swap of {name}`FiniteBijection` acts on $`X^{\wedge(k + l)}` as the swap of the two
+smash factors $`X^{\wedge k} \land X^{\wedge l}`, so the symmetric sequence of smash powers is a
+braided monoidal functor. -/
 noncomputable instance : (smashPowFunctor X).Braided where
   braided k l := smashPow_tensor_hom_ext fun n x y ↦ by
     simp only [comp_right_app_apply, braiding_hom_app_smashMk]
@@ -639,8 +664,9 @@ noncomputable instance : (smashPowFunctor X).Braided where
     refine (smashPowMk_eq_smashPowMk_comp_symm _ fun i ↦ ?_).symm
     induction i using Fin.addCases <;> simp
 
-/-- A based map `f : X ⟶ Y` induces the morphism `X^∧n ⟶ Y^∧n` of symmetric sequences of smash
-powers applying `f` in every coordinate. It is a monoidal natural transformation. -/
+/-- A based map $`f : X \longrightarrow Y` induces the morphism
+$`X^{\wedge n} \longrightarrow Y^{\wedge n}` of symmetric sequences of smash powers applying
+{lean}`f` in every coordinate. It is a monoidal natural transformation. -/
 noncomputable def smashPowFunctorMap {Y : PointedSSet.{u}} (f : X ⟶ Y) :
     smashPowFunctor X ⟶ smashPowFunctor Y where
   app k := smashPowMap f (Fin k.len)
@@ -661,7 +687,7 @@ lemma smashPowFunctorMap_comp {Y Z : PointedSSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z
   simp
 
 /-- Applying a based map in every coordinate is compatible with block concatenation and with the
-identifications `S⁰ ≅ X^∧0`. -/
+identifications $`S^0 \cong X^{\wedge 0}`. -/
 instance {Y : PointedSSet.{u}} (f : X ⟶ Y) : NatTrans.IsMonoidal (smashPowFunctorMap f) where
   unit := by
     rw [smashPowFunctor_ε, smashPowFunctor_ε, smashPowFunctorMap_app]
@@ -673,8 +699,8 @@ instance {Y : PointedSSet.{u}} (f : X ⟶ Y) : NatTrans.IsMonoidal (smashPowFunc
     exact (congrArg (_ ≫ ·) (smashPowReindex_comp_smashPowMap f finSumFinEquiv)).trans
       (smashPowAppend_comp_smashPowMap_assoc f _)
 
-/-- The simplicial `k`-sphere `S^k = (S¹)^∧k`, the `k`-fold smash power of the simplicial
-circle. -/
+/-- The simplicial {lean}`k`-sphere $`S^k = (S^1)^{\wedge k}`, the {lean}`k`-fold smash power of the
+simplicial circle. -/
 noncomputable abbrev sphere (k : ℕ) : PointedSSet.{0} :=
   circle.smashPow (Fin k)
 

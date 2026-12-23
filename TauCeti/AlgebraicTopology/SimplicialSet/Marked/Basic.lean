@@ -7,35 +7,39 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 public import Mathlib.CategoryTheory.Adjunction.FullyFaithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked simplicial sets
 
-A *marked simplicial set* is a simplicial set `X` together with a set of edges of `X`, the
-*marked* edges, which contains every degenerate edge. A morphism of marked simplicial sets is a
+A _marked simplicial set_ is a simplicial set $`X` together with a set of edges of $`X`, the
+_marked_ edges, which contains every degenerate edge. A morphism of marked simplicial sets is a
 morphism of simplicial sets sending marked edges to marked edges. Marked simplicial sets are the
 underlying objects of the marked models for Cartesian and coCartesian fibrations, and of the
 marked categorical model of quasicategories, in which a fibrant object is a quasicategory marked
 at its equivalences.
 
-Every simplicial set `X` carries a smallest marking `X♭`, in which only the degenerate edges are
-marked, and a largest marking `X♯`, in which every edge is marked. These are the left and right
-adjoints of the forgetful functor to simplicial sets, and both are fully faithful.
+Every simplicial set $`X` carries a smallest marking $`X^\flat`, in which only the degenerate edges
+are marked, and a largest marking $`X^\sharp`, in which every edge is marked. These are the left and
+right adjoints of the forgetful functor to simplicial sets, and both are fully faithful.
 
 ## Main definitions
 
-* `TauCeti.MarkedSSet`: the category of marked simplicial sets.
-* `TauCeti.MarkedSSet.forget`: the forgetful functor to simplicial sets.
-* `TauCeti.MarkedSSet.flat`: the functor `X ↦ X♭`, marking only the degenerate edges.
-* `TauCeti.MarkedSSet.sharp`: the functor `X ↦ X♯`, marking every edge.
-* `TauCeti.MarkedSSet.ofEdges X S`: the simplicial set `X` marked at the edges in `S` and at its
-  degenerate edges.
-* `TauCeti.MarkedSSet.flatForgetAdj`, `TauCeti.MarkedSSet.forgetSharpAdj`: the adjunctions
-  `(-)♭ ⊣ forget ⊣ (-)♯`.
+* {forward}`TauCeti.MarkedSSet`: the category of marked simplicial sets.
+* {forward}`TauCeti.MarkedSSet.forget`: the forgetful functor to simplicial sets.
+* {forward}`TauCeti.MarkedSSet.flat`: the functor $`X \mapsto X^\flat`, marking only the degenerate
+  edges.
+* {forward}`TauCeti.MarkedSSet.sharp`: the functor $`X \mapsto X^\sharp`, marking every edge.
+* {forward_lean}`TauCeti.MarkedSSet.ofEdges X S`: the simplicial set $`X` marked at the edges in
+  $`S` and at its degenerate edges.
+* {forward}`TauCeti.MarkedSSet.flatForgetAdj`, {forward}`TauCeti.MarkedSSet.forgetSharpAdj`: the
+  adjunctions $`(-)^\flat \dashv \operatorname{forget} \dashv (-)^\sharp`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 3.1.0.1.
+* J. Lurie, _Higher Topos Theory_, Definition 3.1.0.1.
 -/
 
 public section
@@ -133,7 +137,7 @@ instance : forget.{u}.Faithful where
 
 section flat
 
-/-- The functor `X ↦ X♭` marking only the degenerate edges of a simplicial set. -/
+/-- The functor $`X \mapsto X^\flat` marking only the degenerate edges of a simplicial set. -/
 @[expose, simps obj_toSSet map_hom]
 def flat : SSet.{u} ⥤ MarkedSSet.{u} where
   obj X :=
@@ -144,7 +148,7 @@ def flat : SSet.{u} ⥤ MarkedSSet.{u} where
     rintro _ ⟨x, rfl⟩
     exact ⟨f.app _ x, (SSet.σ_naturality_apply f 0 x).symm⟩⟩
 
-/-- The marked edges of `X♭` are the degenerate edges of `X`. -/
+/-- The marked edges of $`X^\flat` are the degenerate edges of {lean}`X`. -/
 @[simp]
 lemma mem_flat_marked_iff {X : SSet.{u}} {e : X _⦋1⦌} :
     e ∈ (flat.obj X).marked ↔ ∃ x, X.σ 0 x = e :=
@@ -157,8 +161,8 @@ lemma map_σ_mem_marked {X : SSet.{u}} (f : X ⟶ Y.toSSet) (x : X _⦋0⦌) :
   rw [SSet.σ_naturality_apply]
   exact Y.σ_mem_marked _
 
-/-- A morphism of simplicial sets `X ⟶ Y` is a morphism of marked simplicial sets `X♭ ⟶ Y`:
-it sends degenerate edges to degenerate, hence marked, edges. -/
+/-- A morphism of simplicial sets $`X \longrightarrow Y` is a morphism of marked simplicial sets
+$`X^\flat \longrightarrow Y`: it sends degenerate edges to degenerate, hence marked, edges. -/
 def fromFlat {X : SSet.{u}} (f : X ⟶ Y.toSSet) : flat.obj X ⟶ Y :=
   ⟨f, by
     rintro _ ⟨x, rfl⟩
@@ -168,7 +172,7 @@ def fromFlat {X : SSet.{u}} (f : X ⟶ Y.toSSet) : flat.obj X ⟶ Y :=
 lemma fromFlat_hom {X : SSet.{u}} (f : X ⟶ Y.toSSet) : (fromFlat f).hom = f :=
   (rfl)
 
-/-- The marking `(-)♭` is left adjoint to the forgetful functor. -/
+/-- The marking $`(-)^\flat` is left adjoint to the forgetful functor. -/
 def flatForgetAdj : flat.{u} ⊣ forget.{u} :=
   Adjunction.mkOfHomEquiv
     { homEquiv X Y :=
@@ -187,7 +191,7 @@ lemma flatForgetAdj_homEquiv_symm_apply {X : SSet.{u}} (f : X ⟶ Y.toSSet) :
     (flatForgetAdj.homEquiv X Y).symm f = fromFlat f :=
   (rfl)
 
-/-- The functor `(-)♭` is fully faithful. -/
+/-- The functor $`(-)^\flat` is fully faithful. -/
 def fullyFaithfulFlat : flat.{u}.FullyFaithful where
   preimage f := f.hom
 
@@ -201,21 +205,21 @@ end flat
 
 section ofEdges
 
-/-- The simplicial set `X` marked at the edges in `S` and at its degenerate edges. -/
+/-- The simplicial set {lean}`X` marked at the edges in {lean}`S` and at its degenerate edges. -/
 abbrev ofEdges (X : SSet.{u}) (S : Set (X _⦋1⦌)) : MarkedSSet.{u} where
   toSSet := X
   marked := Set.range (X.σ 0) ∪ S
   σ_mem_marked x := Or.inl ⟨x, rfl⟩
 
-/-- The marked edges of `ofEdges X S` are the degenerate edges of `X` and the edges in `S`.
-Since `ofEdges` is reducible, `simp` already rewrites this membership with `Set.mem_union` and
-`Set.mem_range`, so this lemma is not tagged `@[simp]`. -/
+/-- The marked edges of {lean}`ofEdges X S` are the degenerate edges of {lean}`X` and the edges in
+{lean}`S`. Since {name}`ofEdges` is reducible, {tactic}`simp` already rewrites this membership with
+{name}`Set.mem_union` and {name}`Set.mem_range`, so this lemma is not tagged {attr}`@[simp]`. -/
 lemma mem_ofEdges_marked_iff {X : SSet.{u}} {S : Set (X _⦋1⦌)} {e : X _⦋1⦌} :
     e ∈ (ofEdges X S).marked ↔ (∃ x, X.σ 0 x = e) ∨ e ∈ S :=
   Iff.rfl
 
-/-- A morphism of simplicial sets out of `X` which sends the edges in `S` to marked edges, as a
-morphism of marked simplicial sets out of `ofEdges X S`. -/
+/-- A morphism of simplicial sets out of {lean}`X` which sends the edges in {lean}`S` to marked
+edges, as a morphism of marked simplicial sets out of {lean}`ofEdges X S`. -/
 def ofEdgesHom {X : SSet.{u}} {S : Set (X _⦋1⦌)} {Y : MarkedSSet.{u}} (f : X ⟶ Y.toSSet)
     (hf : ∀ e ∈ S, f.app _ e ∈ Y.marked) : ofEdges X S ⟶ Y :=
   ⟨f, by
@@ -232,7 +236,7 @@ end ofEdges
 
 section sharp
 
-/-- The functor `X ↦ X♯` marking every edge of a simplicial set. -/
+/-- The functor $`X \mapsto X^\sharp` marking every edge of a simplicial set. -/
 @[expose, simps obj_toSSet map_hom]
 def sharp : SSet.{u} ⥤ MarkedSSet.{u} where
   obj X :=
@@ -241,12 +245,13 @@ def sharp : SSet.{u} ⥤ MarkedSSet.{u} where
       σ_mem_marked _ := Set.mem_univ _ }
   map f := ⟨f, fun _ _ ↦ Set.mem_univ _⟩
 
-/-- Every edge of `X♯` is marked. -/
+/-- Every edge of $`X^\sharp` is marked. -/
 @[simp]
 lemma mem_sharp_marked {X : SSet.{u}} (e : X _⦋1⦌) : e ∈ (sharp.obj X).marked :=
   Set.mem_univ e
 
-/-- A morphism of simplicial sets `X ⟶ Y` is a morphism of marked simplicial sets `X ⟶ Y♯`. -/
+/-- A morphism of simplicial sets $`X \longrightarrow Y` is a morphism of marked simplicial sets
+$`X \longrightarrow Y^\sharp`. -/
 @[expose]
 def toSharp {Y : SSet.{u}} (f : X.toSSet ⟶ Y) : X ⟶ sharp.obj Y :=
   ⟨f, fun _ _ ↦ mem_sharp_marked _⟩
@@ -255,7 +260,7 @@ def toSharp {Y : SSet.{u}} (f : X.toSSet ⟶ Y) : X ⟶ sharp.obj Y :=
 lemma toSharp_hom {Y : SSet.{u}} (f : X.toSSet ⟶ Y) : (toSharp f).hom = f :=
   (rfl)
 
-/-- The marking `(-)♯` is right adjoint to the forgetful functor. -/
+/-- The marking $`(-)^\sharp` is right adjoint to the forgetful functor. -/
 def forgetSharpAdj : forget.{u} ⊣ sharp.{u} :=
   Adjunction.mkOfHomEquiv
     { homEquiv X Y :=
@@ -274,7 +279,7 @@ lemma forgetSharpAdj_homEquiv_symm_apply {Y : SSet.{u}} (f : X ⟶ sharp.obj Y) 
     (forgetSharpAdj.homEquiv X Y).symm f = f.hom :=
   (rfl)
 
-/-- The functor `(-)♯` is fully faithful. -/
+/-- The functor $`(-)^\sharp` is fully faithful. -/
 def fullyFaithfulSharp : sharp.{u}.FullyFaithful where
   preimage f := f.hom
 
@@ -286,7 +291,8 @@ instance : sharp.{u}.Faithful :=
 
 end sharp
 
-/-- The natural transformation `X♭ ⟶ X♯`, the identity on underlying simplicial sets. -/
+/-- The natural transformation $`X^\flat \longrightarrow X^\sharp`, the identity on underlying
+simplicial sets. -/
 @[expose]
 def flatToSharp : flat.{u} ⟶ sharp.{u} where
   app X := toSharp (𝟙 X)

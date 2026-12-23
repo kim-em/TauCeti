@@ -8,42 +8,46 @@ module
 public import TauCeti.Algebra.Homology.TotalComplex.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cech.SmallChains
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Čech--singular total complex computes singular homology
 
-Let `U` be a family of open subsets of `X`. The augmentation of the Čech--singular bicomplex of
-`U` onto the singular chains of `X` induces a chain map `openCoverSingularTotalAugmentation` from
-the total complex to the singular chains of `X`. On the summand of Čech degree zero it is the map
-of singular chains induced by the projection `∐ᵢ Uᵢ ⟶ X`, and it vanishes on the summands of
-positive Čech degree.
+Let $`U` be a family of open subsets of $`X`. The augmentation of the Čech--singular bicomplex of
+$`U` onto the singular chains of $`X` induces a chain map
+{forward (full := TauCeti.TopCat.openCoverSingularTotalAugmentation)}`openCoverSingularTotalAugmentation`
+from the total complex to the singular chains of $`X`. On the summand of Čech degree zero it is the
+map of singular chains induced by the projection $`\coprod_i U_i \to X`, and it vanishes on the
+summands of positive Čech degree.
 
-The augmentation is natural: for a map `f` carrying each member `U i` into a member `V (r i)` of
+The augmentation is natural: for a map $`f` carrying each member $`U(i)` into a member $`V(r(i))` of
 a family of open subsets of the target, the induced map of total complexes followed by the
-augmentation for `V` is the augmentation for `U` followed by the singular chain map of `f`
-(`TauCeti.TopCat.openCoverSingularTotalMap_comp_openCoverSingularTotalAugmentation`).
+augmentation for $`V` is the augmentation for $`U` followed by the singular chain map of $`f`
+({forward}`TauCeti.TopCat.openCoverSingularTotalMap_comp_openCoverSingularTotalAugmentation`).
 
-When `U` covers `X` and the coefficients lie in an abelian category, this chain map is a
-quasi-isomorphism. The rows of the bicomplex resolve the singular chains which are small for `U`
-(`TauCeti.TopCat.openCoverSmallSingularAugmentationRowHomotopyEquiv`), so the total complex is
-quasi-isomorphic to the small chains (`HomologicalComplex₂.quasiIso_totalAugmentation_of_rows`),
-and the small-chain theorem `TauCeti.smallSingularChainHomotopyEquiv` identifies these with all
-singular chains.
+When $`U` covers $`X` and the coefficients lie in an abelian category, this chain map is a
+quasi-isomorphism. The rows of the bicomplex resolve the singular chains which are small for $`U`
+({name}`TauCeti.TopCat.openCoverSmallSingularAugmentationRowHomotopyEquiv`), so the total complex is
+quasi-isomorphic to the small chains
+({name}`HomologicalComplex₂.quasiIso_totalAugmentation_of_rows`), and the small-chain theorem
+{name}`TauCeti.smallSingularChainHomotopyEquiv` identifies these with all singular chains.
 
 ## Main definitions and results
 
-* `TauCeti.TopCat.openCoverSingularTotalAugmentation`: the augmentation of the total
-  Čech--singular complex onto the singular chains of `X`.
-* `TauCeti.TopCat.openCoverSingularTotalMap_comp_openCoverSingularTotalAugmentation`: its
+* {forward}`TauCeti.TopCat.openCoverSingularTotalAugmentation`: the augmentation of the total
+  Čech--singular complex onto the singular chains of $`X`.
+* {forward}`TauCeti.TopCat.openCoverSingularTotalMap_comp_openCoverSingularTotalAugmentation`: its
   naturality in maps of covered spaces.
-* `TauCeti.TopCat.quasiIso_openCoverSingularTotalAugmentation`: it is a quasi-isomorphism when `U`
-  covers `X`.
+* {forward}`TauCeti.TopCat.quasiIso_openCoverSingularTotalAugmentation`: it is a quasi-isomorphism
+  when $`U` covers $`X`.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §15, for the Čech--singular double complex of an open cover.
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.21, for the small-chain theorem.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.21, for the small-chain theorem.
 -/
 
 public section
@@ -122,9 +126,9 @@ theorem ιTotal_openCoverSingularTotalAugmentation_f_succ (p q n : ℕ)
         (openCoverSingularTotalAugmentation U R).f n = 0 :=
   HomologicalComplex₂.ιTotal_totalAugmentation_f_succ _ _ _ p q n h
 
-/-- **Naturality of the augmentation onto singular chains.** For a map `f` carrying each member
-`U i` into `V (r i)`, the induced map of total Čech--singular complexes is compatible, through the
-augmentations, with the map of singular chains induced by `f`. -/
+/-- *Naturality of the augmentation onto singular chains.* For a map {lean}`f` carrying each member
+$`U(i)` into $`V(r(i))`, the induced map of total Čech--singular complexes is compatible, through
+the augmentations, with the map of singular chains induced by {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem openCoverSingularTotalMap_comp_openCoverSingularTotalAugmentation {Y : TopCat.{u}}
     {κ : Type u} (V : κ → Opens Y) (f : X ⟶ Y) (r : ι → κ)
@@ -158,9 +162,9 @@ section Abelian
 
 variable {C : Type v} [Category C] [Abelian C] [HasCoproducts.{u} C] [HasCoproducts.{0} C] (R : C)
 
-/-- **The total Čech--singular complex of an open cover computes singular homology.** For an
-open cover `U` of `X` and coefficients in an abelian category, the augmentation of the total
-Čech--singular complex onto the singular chains of `X` is a quasi-isomorphism. -/
+/-- *The total Čech--singular complex of an open cover computes singular homology.* For an open
+cover {lean}`U` of {lean}`X` and coefficients in an abelian category, the augmentation of the total
+Čech--singular complex onto the singular chains of {lean}`X` is a quasi-isomorphism. -/
 theorem quasiIso_openCoverSingularTotalAugmentation (hU : ⋃ i, (U i : Set X) = Set.univ) :
     QuasiIso (openCoverSingularTotalAugmentation U R) := by
   -- The small chains include into all singular chains by a chain homotopy equivalence.

@@ -6,6 +6,8 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Algebra.Homology.Homotopy
+
+set_option doc.verso true
 public import
   TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Comparison.SingularToCubical
 
@@ -53,10 +55,10 @@ for the homotopies), and on the model the identities are those of the untwisted 
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters VII and XIV.
-* S. Eilenberg and S. Mac Lane, *Acyclic models*, Amer. J. Math. 75 (1953).
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters VII and XIV.
+* S. Eilenberg and S. Mac Lane, _Acyclic models_, Amer. J. Math. 75 (1953).
 -/
 
 public section
@@ -120,7 +122,7 @@ theorem twistedSingularHomotopy_ιTwistedChainComplex {n : ℕ} (σ : (TopCat.to
       twistedSingularHomotopySummand L σ a :=
   ConcreteCategory.congr_hom (ιTwistedChainComplex_comp_twistedSingularHomotopy L σ) a
 
-/-- **Compatibility with pushforwards.** The homotopy carries the simplicial pushforward of a
+/-- *Compatibility with pushforwards.* The homotopy carries the simplicial pushforward of a
 chain of a simply connected space to the pushforward of its image under the untwisted
 homotopy. -/
 theorem twistedSingularHomotopy_twistedPushforward {Z : TopCat.{v}} [SimplyConnectedSpace Z]
@@ -333,7 +335,7 @@ theorem normalizedTwistedCubicalHomotopy_ofCube {n : ℕ} (c : SingularCube X n)
   rw [NormalizedTwistedCubicalChain.ofCube_apply]
   exact (Submodule.liftQ_apply _ _ _).trans (TwistedCubicalChain.desc_ofCube _ c a)
 
-/-- **Compatibility with pushforwards.** The homotopy carries the cubical pushforward of a chain
+/-- *Compatibility with pushforwards.* The homotopy carries the cubical pushforward of a chain
 of a simply connected space to the pushforward of its image under the untwisted homotopy. -/
 theorem normalizedTwistedCubicalHomotopy_pushforward {Z : TopCat.{v}} [SimplyConnectedSpace Z]
     (f : Z ⟶ X) (z₀ : Z) {n : ℕ} (y : NormalizedCubicalChain Z (ULift.{v} ℤ) n)
@@ -452,7 +454,7 @@ theorem twistedCubicalToSingularCompHomotopy_hom (n : ℕ) :
       ModuleCat.ofHom (normalizedTwistedCubicalHomotopy L n) :=
   Homotopy.mkChainComplex_hom_succ _ _ _ _ n
 
-/-- **Cubical and simplicial chains with local coefficients are chain homotopy equivalent.** -/
+/-- *Cubical and simplicial chains with local coefficients are chain homotopy equivalent.* -/
 def twistedCubicalSingularHomotopyEquiv :
     HomotopyEquiv L.normalizedTwistedCubicalChainComplex (twistedChainComplex L) where
   hom := twistedCubicalToSingularMap L

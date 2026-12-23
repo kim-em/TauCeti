@@ -8,13 +8,16 @@ module
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.ChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant coefficients in cubical chains
 
-Cubical chains with coefficients in the constant local system with fibre `R` are the ordinary
-cubical chains with coefficients in `R`.  On unnormalized chains this is the standard equivalence
-between the direct sum of copies of `R`, indexed by the singular cubes, and the finitely supported
+Cubical chains with coefficients in the constant local system with fibre $`R` are the ordinary
+cubical chains with coefficients in $`R`.  On unnormalized chains this is the standard equivalence
+between the direct sum of copies of $`R`, indexed by the singular cubes, and the finitely supported
 functions on those cubes.  It sends the summand of a cube to the corresponding singleton chain.
 
 The equivalence commutes with boundaries and carries the degenerate submodule onto the ordinary
@@ -23,31 +26,31 @@ complexes.  This isomorphism is natural in the space.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.twistedCubicalChainConstantEquiv`: the equivalence on
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalChainConstantEquiv`: the equivalence on
   unnormalized chains.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainConstantEquiv`: the equivalence on
-  normalized chains.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexConstantIso`: the induced
-  isomorphism of chain complexes.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainConstantEquiv`: the
+  equivalence on normalized chains.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexConstantIso`: the
+  induced isomorphism of chain complexes.
 
 ## Main statements
 
-* `TauCeti.LocalCoefficientSystem.twistedCubicalChainConstantEquiv_ofCube` and
-  `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainConstantEquiv_ofCube`: both
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalChainConstantEquiv_ofCube` and
+  {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainConstantEquiv_ofCube`: both
   equivalences send a cube with a coefficient to the corresponding singleton chain.
-* `TauCeti.LocalCoefficientSystem.twistedCubicalChainConstantEquiv_boundary` and
-  `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainConstantEquiv_boundary`: both
-  equivalences commute with boundaries.
-* `TauCeti.LocalCoefficientSystem.twistedCubicalChainConstantEquiv_degenerate`: it identifies the
-  degenerate submodules.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexConstantIso_hom_naturality`:
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalChainConstantEquiv_boundary` and
+  {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainConstantEquiv_boundary`:
+  both equivalences commute with boundaries.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalChainConstantEquiv_degenerate`: it
+  identifies the degenerate submodules.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexConstantIso_hom_naturality`:
   the chain-complex isomorphism commutes with maps of spaces.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and XIV.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and XIV.
 -/
 
 public section
@@ -66,7 +69,7 @@ variable {R : Type u} [Ring R] {X : TopCat.{v}}
 
 variable (R X) in
 /-- Cubical chains with coefficients in the constant rank-one local system are ordinary cubical
-chains.  The equivalence forgets that the copy of `R` attached to each cube was presented as a
+chains.  The equivalence forgets that the copy of {lean}`R` attached to each cube was presented as a
 dependent direct summand. -/
 def twistedCubicalChainConstantEquiv (n : ℕ) :
     ((constantFunctor X).obj (ModuleCat.of R R)).TwistedCubicalChain n ≃ₗ[R]

@@ -13,65 +13,76 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.OpenEmbedding
 import TauCeti.Analysis.InnerProductSpace.Euclidean.Space
 import TauCeti.Topology.Homotopy.Contractible
 import TauCeti.Topology.Homotopy.Punctured.StarConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate sphere class
 
-For `m ≥ 0` and every ring `k`, this file constructs the normalized reference class
-`[Sᵐ⁺¹] ∈ Hₘ₊₁(Sᵐ⁺¹; k)` of the sphere `Sᵐ⁺¹ = TopCat.sphere (m + 1) ⊆ ℝᵐ⁺²`, from the coordinate
-cube class `[Iᵐ⁺¹, ∂Iᵐ⁺¹]` (`TauCeti.coordinateCubeClass`) and a positive chart at the first pole
-`e₀ = TauCeti.sphereBasePoint m`.
+For $`m \ge 0` and every ring $`k`, this file constructs the normalized reference class
+$`[S^{m+1}] \in H_{m+1}(S^{m+1}; k)` of the sphere $`S^{m+1}` =
+{forward_lean (ns := TauCeti)}`TopCat.sphere (m + 1)` $`\subseteq \mathbb{R}^{m+2}`, from the
+coordinate cube class $`[I^{m+1}, \partial I^{m+1}]` ({name}`TauCeti.coordinateCubeClass`) and a
+positive chart at the first pole $`e_0` = {name}`TauCeti.sphereBasePoint` $`m`.
 
-* The **positive chart** `TauCeti.sphereChart` sends a vector `v` of the open unit ball of `ℝᵐ⁺¹`
-  to `(√(1 - ‖v‖²), v)`. It is an open embedding onto the open hemisphere `x₀ > 0`
-  (`TauCeti.isOpenEmbedding_sphereChart`, `TauCeti.range_sphereChart`) and sends `0` to `e₀`. The
-  outward normal at `e₀` is `e₀`, and the chart coordinates follow it in the standard order, so the
-  chart is positive for the outward-first orientation of the sphere.
-* The **chart cube** `TauCeti.sphereChartCube` is the cube `Iᵐ⁺¹`, scaled into the ball by
-  `t ↦ (tᵢ - 1 / 2) / (m + 1)` and carried to the sphere by the chart. As a map of pairs
-  `(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (Sᵐ⁺¹, Sᵐ⁺¹ ∖ {e₀})` it induces isomorphisms on relative homology in every
-  degree (`TauCeti.isIso_singularHomologyMap_sphereChartCubePairHom`): by excision along the open
-  embeddings of the ball into the sphere and into `ℝᵐ⁺¹`, this reduces to `(ℝᵐ⁺¹, ℝᵐ⁺¹ ∖ {0})`,
-  where radial projection carries the boundary of the scaled cube onto the unit sphere by the
-  radial homeomorphism `TauCeti.CubeBoundary.radialHomeomorph`.
-* The **local chart class** `TauCeti.sphereLocalChartClass k m` is the image of the coordinate cube
-  class under the chart cube, in the local homology `Hₘ₊₁(Sᵐ⁺¹, Sᵐ⁺¹ ∖ {e₀}; k)`; it generates
-  (`TauCeti.bijective_smul_sphereLocalChartClass`).
-* The **coordinate sphere class** `TauCeti.coordinateSphereClass k m` is the unique class of
-  `Hₘ₊₁(Sᵐ⁺¹; k)` whose image in the local homology at `e₀` is the local chart class
-  (`TauCeti.singularHomologyToLocalHomology_coordinateSphereClass`,
-  `TauCeti.eq_coordinateSphereClass_iff`). It exists and is unique because the map from
-  `Hₘ₊₁(Sᵐ⁺¹; k)` to the local homology at a point is bijective
-  (`TauCeti.bijective_singularHomologyToLocalHomology_topCatSphere`). It generates
-  `Hₘ₊₁(Sᵐ⁺¹; k)` (`TauCeti.bijective_smul_coordinateSphereClass`) and is a fundamental class
-  of the sphere (`TauCeti.isFundamentalClass_coordinateSphereClass`).
+* The *positive chart* {forward}`TauCeti.sphereChart` sends a vector $`v` of the open unit ball of
+  $`\mathbb{R}^{m+1}` to $`(\sqrt{1 - \|v\|^2}, v)`. It is an open embedding onto the open
+  hemisphere $`x_0 > 0` ({forward}`TauCeti.isOpenEmbedding_sphereChart`,
+  {forward}`TauCeti.range_sphereChart`) and sends $`0` to $`e_0`. The outward normal at $`e_0` is
+  $`e_0`, and the chart coordinates follow it in the standard order, so the chart is positive for
+  the outward-first orientation of the sphere.
+* The *chart cube* {forward}`TauCeti.sphereChartCube` is the cube $`I^{m+1}`, scaled into the ball
+  by $`t \mapsto (t_i - 1 / 2) / (m + 1)` and carried to the sphere by the chart. As a map of pairs
+  $`(I^{m+1}, \partial I^{m+1}) \to (S^{m+1}, S^{m+1} \setminus \{e_0\})` it induces isomorphisms on
+  relative homology in every degree
+  ({forward}`TauCeti.isIso_singularHomologyMap_sphereChartCubePairHom`): by excision along the open
+  embeddings of the ball into the sphere and into $`\mathbb{R}^{m+1}`, this reduces to
+  $`(\mathbb{R}^{m+1}, \mathbb{R}^{m+1} \setminus \{0\})`, where radial projection carries the
+  boundary of the scaled cube onto the unit sphere by the radial homeomorphism
+  {name}`TauCeti.CubeBoundary.radialHomeomorph`.
+* The *local chart class* {forward}`TauCeti.sphereLocalChartClass` applied to $`k` and $`m` is the
+  image of the coordinate cube class under the chart cube, in the local homology
+  $`H_{m+1}(S^{m+1}, S^{m+1} \setminus \{e_0\}; k)`; it generates
+  ({forward}`TauCeti.bijective_smul_sphereLocalChartClass`).
+* The *coordinate sphere class* {forward}`TauCeti.coordinateSphereClass` applied to $`k` and $`m` is
+  the unique class of $`H_{m+1}(S^{m+1}; k)` whose image in the local homology at $`e_0` is the
+  local chart class ({forward}`TauCeti.singularHomologyToLocalHomology_coordinateSphereClass`,
+  {forward}`TauCeti.eq_coordinateSphereClass_iff`). It exists and is unique because the map from
+  $`H_{m+1}(S^{m+1}; k)` to the local homology at a point is bijective
+  ({name}`TauCeti.bijective_singularHomologyToLocalHomology_topCatSphere`). It generates
+  $`H_{m+1}(S^{m+1}; k)` ({forward}`TauCeti.bijective_smul_coordinateSphereClass`) and is a
+  fundamental class of the sphere ({forward}`TauCeti.isFundamentalClass_coordinateSphereClass`).
 
 The coordinate sphere class is therefore a unit multiple of the standard generator
-`TauCeti.singularHomologyTopCatSphereGenerator`, which is built by iterated suspension; this file
-does not compute that unit.
+{name}`TauCeti.singularHomologyTopCatSphereGenerator`, which is built by iterated suspension; this
+file does not compute that unit.
 
-For the zero-sphere `S⁰ = {e₀, -e₀}` (`TauCeti.spherePlus`, `TauCeti.sphereMinus`), a single local
-image does not determine a class of `H₀(S⁰; k)`, so the reference class lives in reduced
-homology. In dimension zero the chart sends the point, whose class has augmentation `1`, to `e₀`,
-so the positive local generator at `e₀` is the class of the point `e₀`.
+For the zero-sphere $`S^0 = \{e_0, -e_0\}` ({name}`TauCeti.spherePlus`,
+{name}`TauCeti.sphereMinus`), a single local image does not determine a class of $`H_0(S^0; k)`, so
+the reference class lives in reduced homology. In dimension zero the chart sends the point, whose
+class has augmentation $`1`, to $`e_0`, so the positive local generator at $`e_0` is the class of
+the point $`e_0`.
 
-* The **zero-sphere class** `TauCeti.coordinateSphereZeroClass k`, in reduced `H₀(S⁰; k)`, has
-  ordinary image `[e₀] - [-e₀]` (`TauCeti.reducedSingularHomologyι_coordinateSphereZeroClass`),
-  hence augmentation zero (`TauCeti.singularHomology₀ε_coordinateSphereZeroClass`). Its local
-  image is the class of `e₀` at `e₀` and minus the class of `-e₀` at `-e₀`
-  (`TauCeti.singularHomologyToLocalHomology_spherePlus_coordinateSphereZeroClass`,
-  `TauCeti.singularHomologyToLocalHomology_sphereMinus_coordinateSphereZeroClass`).
-* It is the unique reduced class with this local image at `e₀`
-  (`TauCeti.eq_coordinateSphereZeroClass_iff`); in ordinary homology, the local image at `e₀`
-  together with augmentation zero determines it
-  (`TauCeti.eq_reducedSingularHomologyι_coordinateSphereZeroClass_iff`). It generates reduced
-  `H₀(S⁰; k)` (`TauCeti.bijective_smul_coordinateSphereZeroClass`), and it is the negative of the
-  standard generator `[-e₀] - [e₀]` of `TauCeti.reducedSingularHomologyTopCatSphereIso`
-  (`TauCeti.reducedSingularHomologyTopCatSphereIso_hom_coordinateSphereZeroClass`).
+* The *zero-sphere class* {forward}`TauCeti.coordinateSphereZeroClass` applied to $`k`, in reduced
+  $`H_0(S^0; k)`, has ordinary image $`[e_0] - [-e_0]`
+  ({forward}`TauCeti.reducedSingularHomologyι_coordinateSphereZeroClass`), hence augmentation zero
+  ({forward}`TauCeti.singularHomology₀ε_coordinateSphereZeroClass`). Its local image is the class of
+  $`e_0` at $`e_0` and minus the class of $`-e_0` at $`-e_0`
+  ({forward}`TauCeti.singularHomologyToLocalHomology_spherePlus_coordinateSphereZeroClass`,
+  {forward}`TauCeti.singularHomologyToLocalHomology_sphereMinus_coordinateSphereZeroClass`).
+* It is the unique reduced class with this local image at $`e_0`
+  ({forward}`TauCeti.eq_coordinateSphereZeroClass_iff`); in ordinary homology, the local image at
+  $`e_0` together with augmentation zero determines it
+  ({forward}`TauCeti.eq_reducedSingularHomologyι_coordinateSphereZeroClass_iff`). It generates
+  reduced $`H_0(S^0; k)` ({forward}`TauCeti.bijective_smul_coordinateSphereZeroClass`), and it is
+  the negative of the standard generator $`[-e_0] - [e_0]` of
+  {name}`TauCeti.reducedSingularHomologyTopCatSphereIso`
+  ({forward}`TauCeti.reducedSingularHomologyTopCatSphereIso_hom_coordinateSphereZeroClass`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3, local orientations and Lemma 3.27 on the top homology of a closed manifold, and
   Section 2.1, Theorem 2.20 (excision).
 -/
@@ -91,7 +102,7 @@ section Chart
 
 variable {m : ℕ}
 
-/-- The point `(√(1 - ‖v‖²), v)` of `ℝᵐ⁺²`. -/
+/-- The point $`(\sqrt{1 - \|v\|^2}, v)` of $`\mathbb{R}^{m+2}`. -/
 private def chartVec (v : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))) :
     EuclideanSpace ℝ (Fin (m + 2)) :=
   WithLp.toLp 2 (Fin.cons (√(1 - ‖v‖ ^ 2)) fun i ↦ v (ULift.up i))
@@ -108,10 +119,11 @@ private lemma norm_chartVec {v : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))} (
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h
 
 variable (m) in
-/-- **The positive chart of the sphere at the first pole.** A vector `v` of the open unit ball of
-`ℝᵐ⁺¹` goes to the point `(√(1 - ‖v‖²), v)` of `Sᵐ⁺¹ ⊆ ℝᵐ⁺²`. It is an open embedding onto the
-open hemisphere `x₀ > 0` (`TauCeti.isOpenEmbedding_sphereChart`) and sends `0` to the first pole
-`e₀ = TauCeti.sphereBasePoint m`. -/
+/-- *The positive chart of the sphere at the first pole.* A vector $`v` of the open unit ball of
+$`\mathbb{R}^{m+1}` goes to the point $`(\sqrt{1 - \|v\|^2}, v)` of
+$`S^{m+1} \subseteq \mathbb{R}^{m+2}`. It is an open embedding onto the open hemisphere $`x_0 > 0`
+({forward}`TauCeti.isOpenEmbedding_sphereChart`) and sends $`0` to the first pole $`e_0` =
+{name}`TauCeti.sphereBasePoint` $`m`. -/
 def sphereChart : C(ball (0 : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))) 1,
     TopCat.sphere.{u} (m + 1)) where
   toFun v := ULift.up ⟨chartVec v.val,
@@ -121,13 +133,13 @@ def sphereChart : C(ball (0 : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))) 1,
     unfold chartVec
     fun_prop
 
-/-- The first coordinate of `sphereChart m v` is `√(1 - ‖v‖²)`. -/
+/-- The first coordinate of {lean}`sphereChart m v` is $`\sqrt{1 - \|v\|^2}`. -/
 @[simp]
 lemma sphereChart_apply_zero (v : ball (0 : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))) 1) :
     ((sphereChart m v).down : EuclideanSpace ℝ (Fin (m + 2))) 0 = √(1 - ‖v.val‖ ^ 2) :=
   (rfl)
 
-/-- The coordinate `i + 1` of `sphereChart m v` is the coordinate `i` of `v`. -/
+/-- The coordinate $`i + 1` of {lean}`sphereChart m v` is the coordinate {lean}`i` of {lean}`v`. -/
 @[simp]
 lemma sphereChart_apply_succ (v : ball (0 : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))) 1)
     (i : Fin (m + 1)) :
@@ -135,7 +147,7 @@ lemma sphereChart_apply_succ (v : ball (0 : EuclideanSpace ℝ (ULift.{u} (Fin (
       (v : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))) (ULift.up i) :=
   (rfl)
 
-/-- The last `m + 1` coordinates of a point of `Sᵐ⁺¹`, the inverse of the chart. -/
+/-- The last $`m + 1` coordinates of a point of $`S^{m+1}`, the inverse of the chart. -/
 private def chartProj (x : TopCat.sphere.{u} (m + 1)) :
     EuclideanSpace ℝ (ULift.{u} (Fin (m + 1))) :=
   WithLp.toLp 2 fun i ↦ (x.down : EuclideanSpace ℝ (Fin (m + 2))) i.down.succ
@@ -150,7 +162,7 @@ private lemma chartProj_sphereChart
   ext i
   rfl
 
-/-- Every point of `Sᵐ⁺¹` with positive first coordinate is in the image of the chart. -/
+/-- Every point of $`S^{m+1}` with positive first coordinate is in the image of the chart. -/
 private lemma mem_range_sphereChart {x : TopCat.sphere.{u} (m + 1)}
     (hx : 0 < (x.down : EuclideanSpace ℝ (Fin (m + 2))) 0) : x ∈ range (sphereChart m) := by
   set y : EuclideanSpace ℝ (Fin (m + 2)) := ↑x.down
@@ -171,7 +183,7 @@ private lemma mem_range_sphereChart {x : TopCat.sphere.{u} (m + 1)}
   rw [sphereChart_apply_zero, hsq, sub_sub_cancel, Real.sqrt_sq hx.le]
 
 variable (m) in
-/-- **The positive chart is onto the open hemisphere** `x₀ > 0`. -/
+/-- *The positive chart is onto the open hemisphere* $`x_0 > 0`. -/
 theorem range_sphereChart :
     range (sphereChart m) = {x | 0 < (x.down : EuclideanSpace ℝ (Fin (m + 2))) 0} := by
   refine Set.ext fun x ↦ ⟨?_, mem_range_sphereChart⟩
@@ -180,8 +192,8 @@ theorem range_sphereChart :
   nlinarith [mem_ball_zero_iff.1 v.property, norm_nonneg v.val]
 
 variable (m) in
-/-- **The positive chart is an open embedding.** Its inverse on the open hemisphere `x₀ > 0` keeps
-the last `m + 1` coordinates. -/
+/-- *The positive chart is an open embedding.* Its inverse on the open hemisphere $`x_0 > 0` keeps
+the last $`m + 1` coordinates. -/
 theorem isOpenEmbedding_sphereChart : IsOpenEmbedding (sphereChart.{u} m) where
   toIsInducing := IsInducing.of_comp (sphereChart m).continuous continuous_chartProj <| by
     rw [show chartProj ∘ sphereChart m = Subtype.val from funext chartProj_sphereChart]
@@ -193,7 +205,7 @@ theorem isOpenEmbedding_sphereChart : IsOpenEmbedding (sphereChart.{u} m) where
     exact isOpen_lt continuous_const (by fun_prop)
 
 variable (m) in
-/-- The positive chart sends the centre of the ball to the first pole `e₀`. -/
+/-- The positive chart sends the centre of the ball to the first pole $`e_0`. -/
 theorem sphereChart_zero : sphereChart.{u} m ⟨0, mem_ball_self one_pos⟩ = sphereBasePoint m := by
   refine ULift.ext (Subtype.ext ?_)
   ext i
@@ -210,7 +222,8 @@ theorem sphereChart_preimage_sphereBasePoint :
 
 /-! ### The chart cube -/
 
-/-- The positively scaled coordinate cube `t ↦ (tᵢ - 1 / 2) / (m + 1)` in `ℝᵐ⁺¹`. -/
+/-- The positively scaled coordinate cube $`t \mapsto (t_i - 1 / 2) / (m + 1)` in
+$`\mathbb{R}^{m+1}`. -/
 private def cubeVec (t : I^(Fin (m + 1))) : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1))) :=
   WithLp.toLp 2 fun i ↦ ((t i.down : ℝ) - 1 / 2) / (m + 1)
 
@@ -258,7 +271,8 @@ private lemma exists_pos_cubeVec_eq_smul (x : (cubeBoundaryPair.{u} (m + 1)).snd
   field_simp
   ring
 
-/-- The scaled cube as a map of pairs `(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (ℝᵐ⁺¹, ℝᵐ⁺¹ ∖ {0})`. -/
+/-- The scaled cube as a map of pairs
+$`(I^{m+1}, \partial I^{m+1}) \to (\mathbb{R}^{m+1}, \mathbb{R}^{m+1} \setminus \{0\})`. -/
 private def cubeToEuclidean :
     cubeBoundaryPair.{u} (m + 1) ⟶
       TopPair.ofSubset ({0}ᶜ : Set (TopCat.of (EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))))) :=
@@ -270,9 +284,10 @@ section Coefficients
 
 variable {C : Type*} [Category C] [Limits.HasCoproducts.{u} C] [Abelian C] (R : C)
 
-/-- The scaled cube induces isomorphisms `Hₖ(Iᵐ⁺¹, ∂Iᵐ⁺¹) ≅ Hₖ(ℝᵐ⁺¹, ℝᵐ⁺¹ ∖ {0})`: both ambient
-spaces are contractible, and radial projection carries the boundary of the scaled cube onto the
-unit sphere by the radial homeomorphism. -/
+/-- The scaled cube induces isomorphisms
+$`H_k(I^{m+1}, \partial I^{m+1}) \cong H_k(\mathbb{R}^{m+1}, \mathbb{R}^{m+1} \setminus \{0\})`:
+both ambient spaces are contractible, and radial projection carries the boundary of the scaled cube
+onto the unit sphere by the radial homeomorphism. -/
 private lemma isIso_singularHomologyMap_cubeToEuclidean (k : ℕ) :
     IsIso (TopPair.singularHomologyMap (cubeToEuclidean.{u} (m := m)) R k) := by
   set E := EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))
@@ -327,7 +342,8 @@ private def cubeToBallMap :
   ⟨fun t ↦ ⟨cubeVec t, mem_ball_zero_iff.2 (norm_cubeVec_lt t)⟩,
     continuous_cubeVec.subtype_mk _⟩
 
-/-- The scaled cube as a map of pairs `(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (B, B ∖ {0})` into the open unit ball. -/
+/-- The scaled cube as a map of pairs $`(I^{m+1}, \partial I^{m+1}) \to (B, B \setminus \{0\})` into
+the open unit ball. -/
 private def cubeToBall :
     cubeBoundaryPair.{u} (m + 1) ⟶ TopPair.ofSubset ({⟨0, mem_ball_self one_pos⟩}ᶜ :
       Set (TopCat.of (ball (0 : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))) 1))) :=
@@ -340,16 +356,18 @@ private lemma cubeToBall_fst_apply (x : (cubeBoundaryPair.{u} (m + 1)).fst) :
   cubeBoundaryPairHom_fst_apply _ _ x
 
 variable (m) in
-/-- **The positively scaled chart cube** of `Sᵐ⁺¹` at the first pole: the cube `Iᵐ⁺¹` carried
-into the open unit ball of `ℝᵐ⁺¹` by `t ↦ (tᵢ - 1 / 2) / (m + 1)`, a positive multiple of the
-coordinate map `t ↦ 2t - 1` onto the sup-norm ball, and then into the sphere by the positive chart
-`TauCeti.sphereChart` (`TauCeti.sphereChartCube_apply_zero`, `TauCeti.sphereChartCube_apply_succ`).
+/-- *The positively scaled chart cube* of $`S^{m+1}` at the first pole: the cube $`I^{m+1}` carried
+into the open unit ball of $`\mathbb{R}^{m+1}` by $`t \mapsto (t_i - 1 / 2) / (m + 1)`, a positive
+multiple of the coordinate map $`t \mapsto 2t - 1` onto the sup-norm ball, and then into the sphere
+by the positive chart {name}`TauCeti.sphereChart` ({forward}`TauCeti.sphereChartCube_apply_zero`,
+{forward}`TauCeti.sphereChartCube_apply_succ`).
 -/
 def sphereChartCube : C(I^(Fin (m + 1)), TopCat.sphere.{u} (m + 1)) :=
   (sphereChart m).comp cubeToBallMap
 
-/-- The first coordinate of the chart cube at `t` is `√(1 - ∑ᵢ ((tᵢ - 1 / 2) / (m + 1))²)`, the
-positive square root determined by the other coordinates (`sphereChartCube_apply_succ`). -/
+/-- The first coordinate of the chart cube at {lean}`t` is
+$`\sqrt{1 - \sum_i ((t_i - 1 / 2) / (m + 1))^2}`, the positive square root determined by the other
+coordinates ({forward}`sphereChartCube_apply_succ`). -/
 @[simp]
 lemma sphereChartCube_apply_zero (t : I^(Fin (m + 1))) :
     ((sphereChartCube.{u} m t).down : EuclideanSpace ℝ (Fin (m + 2))) 0 =
@@ -359,7 +377,7 @@ lemma sphereChartCube_apply_zero (t : I^(Fin (m + 1))) :
   rw [← EuclideanSpace.sum_sq_apply_equiv Equiv.ulift.symm]
   rfl
 
-/-- The coordinate `i + 1` of the chart cube at `t` is `(tᵢ - 1 / 2) / (m + 1)`. -/
+/-- The coordinate $`i + 1` of the chart cube at {lean}`t` is $`(t_i - 1 / 2) / (m + 1)`. -/
 @[simp]
 lemma sphereChartCube_apply_succ (t : I^(Fin (m + 1))) (i : Fin (m + 1)) :
     ((sphereChartCube.{u} m t).down : EuclideanSpace ℝ (Fin (m + 2))) i.succ =
@@ -374,7 +392,8 @@ theorem sphereChartCube_ne_sphereBasePoint {t : I^(Fin (m + 1))}
     (congrArg Subtype.val ((isOpenEmbedding_sphereChart m).injective h))
 
 variable (m) in
-/-- The chart cube as a map of pairs `(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (Sᵐ⁺¹, Sᵐ⁺¹ ∖ {e₀})`. -/
+/-- The chart cube as a map of pairs
+$`(I^{m+1}, \partial I^{m+1}) \to (S^{m+1}, S^{m+1} \setminus \{e_0\})`. -/
 def sphereChartCubePairHom :
     cubeBoundaryPair.{u} (m + 1) ⟶
       TopPair.ofSubset ({sphereBasePoint m}ᶜ : Set (TopCat.sphere.{u} (m + 1))) :=
@@ -392,8 +411,9 @@ section Coefficients
 
 variable {C : Type*} [Category C] [Limits.HasCoproducts.{u} C] [Abelian C] (R : C)
 
-/-- A cube pair map `c` into `(X, X ∖ {x})` that is the scaled cube in the ball followed by a map
-`f` of the ball factors in homology through the local homology map of `f`. -/
+/-- A cube pair map {lean}`c` into $`(X, X \setminus \{x\})` that is the scaled cube in the ball
+followed by a map {lean}`f` of the ball factors in homology through the local homology map of
+{lean}`f`. -/
 private lemma singularHomologyMap_cubeBoundaryPairHom_eq_comp {X : Type u} [TopologicalSpace X]
     (f : C(ball (0 : EuclideanSpace ℝ (ULift.{u} (Fin (m + 1)))) 1, X)) {x : X}
     (hf : f ⁻¹' {x} ⊆ {⟨0, mem_ball_self one_pos⟩}) (c : C(I^(Fin (m + 1)), X))
@@ -411,9 +431,9 @@ private lemma singularHomologyMap_cubeBoundaryPairHom_eq_comp {X : Type u} [Topo
     t).trans (hfc t.down).symm
 
 variable (m) in
-/-- **The chart cube computes the local homology of the sphere at the first pole**: it induces
-isomorphisms `Hₖ(Iᵐ⁺¹, ∂Iᵐ⁺¹) ≅ Hₖ(Sᵐ⁺¹, Sᵐ⁺¹ ∖ {e₀})` in every degree, for every coefficient
-object. -/
+/-- *The chart cube computes the local homology of the sphere at the first pole*: it induces
+isomorphisms $`H_k(I^{m+1}, \partial I^{m+1}) \cong H_k(S^{m+1}, S^{m+1} \setminus \{e_0\})` in
+every degree, for every coefficient object. -/
 theorem isIso_singularHomologyMap_sphereChartCubePairHom (k : ℕ) :
     IsIso (TopPair.singularHomologyMap (sphereChartCubePairHom.{u} m) R k) := by
   -- The chart and the inclusion of the open ball into `ℝᵐ⁺¹` are open embeddings, so by excision
@@ -462,23 +482,25 @@ section Class
 
 variable (k : Type u) [Ring k] (m : ℕ)
 
-/-- **The local chart class** of `Sᵐ⁺¹` at the first pole `e₀`: the image of the coordinate cube
-class `[Iᵐ⁺¹, ∂Iᵐ⁺¹]` (`TauCeti.coordinateCubeClass`) under the positively scaled chart cube
-`TauCeti.sphereChartCube`, in the local homology `Hₘ₊₁(Sᵐ⁺¹, Sᵐ⁺¹ ∖ {e₀}; k)`. -/
+/-- *The local chart class* of $`S^{m+1}` at the first pole $`e_0`: the image of the coordinate cube
+class $`[I^{m+1}, \partial I^{m+1}]` ({name}`TauCeti.coordinateCubeClass`) under the positively
+scaled chart cube {name}`TauCeti.sphereChartCube`, in the local homology
+$`H_{m+1}(S^{m+1}, S^{m+1} \setminus \{e_0\}; k)`. -/
 def sphereLocalChartClass :
     (localHomology (ModuleCat.of k k) ({sphereBasePoint.{u} m} : Set (TopCat.sphere.{u} (m + 1)))
       (m + 1) : ModuleCat.{u} k) :=
   TopPair.singularHomologyMap (sphereChartCubePairHom m) (ModuleCat.of k k) (m + 1)
     (coordinateCubeClass k m)
 
-/-- The defining formula of `TauCeti.sphereLocalChartClass`. -/
+/-- The defining formula of {name}`TauCeti.sphereLocalChartClass`. -/
 lemma sphereLocalChartClass_def :
     sphereLocalChartClass k m = TopPair.singularHomologyMap (sphereChartCubePairHom m)
       (ModuleCat.of k k) (m + 1) (coordinateCubeClass k m) :=
   (rfl)
 
-/-- **The local chart class generates** the local homology of `Sᵐ⁺¹` at the first pole:
-`a ↦ a • [e₀]_chart` is a bijection from `k` onto `Hₘ₊₁(Sᵐ⁺¹, Sᵐ⁺¹ ∖ {e₀}; k)`. -/
+/-- *The local chart class generates* the local homology of $`S^{m+1}` at the first pole:
+$`a \mapsto a \cdot [e_0]_{\mathrm{chart}}` is a bijection from {lean}`k` onto
+$`H_{m+1}(S^{m+1}, S^{m+1} \setminus \{e_0\}; k)`. -/
 theorem bijective_smul_sphereLocalChartClass :
     Function.Bijective fun a : k ↦ a • sphereLocalChartClass k m := by
   have := isIso_singularHomologyMap_sphereChartCubePairHom (m := m) (R := ModuleCat.of k k)
@@ -489,29 +511,29 @@ theorem bijective_smul_sphereLocalChartClass :
   funext a
   exact (map_smul _ a _).symm
 
-/-- The map `Hₘ₊₁(Sᵐ⁺¹; k) → Hₘ₊₁(Sᵐ⁺¹, Sᵐ⁺¹ ∖ {e₀}; k)` to the local homology at the first pole,
-as a linear equivalence. -/
+/-- The map $`H_{m+1}(S^{m+1}; k) \to H_{m+1}(S^{m+1}, S^{m+1} \setminus \{e_0\}; k)` to the local
+homology at the first pole, as a linear equivalence. -/
 private def toLocalEquiv :=
   LinearEquiv.ofBijective _ (bijective_singularHomologyToLocalHomology_topCatSphere
     (ModuleCat.of k k) m (sphereBasePoint.{u} m))
 
-/-- **The coordinate sphere class** `[Sᵐ⁺¹] ∈ Hₘ₊₁(Sᵐ⁺¹; k)`: the unique class whose image in
-the local homology at the first pole `e₀` is the local chart class
-(`TauCeti.singularHomologyToLocalHomology_coordinateSphereClass`,
-`TauCeti.eq_coordinateSphereClass_iff`). -/
+/-- *The coordinate sphere class* $`[S^{m+1}] \in H_{m+1}(S^{m+1}; k)`: the unique class whose image
+in the local homology at the first pole $`e_0` is the local chart class
+({forward}`TauCeti.singularHomologyToLocalHomology_coordinateSphereClass`,
+{forward}`TauCeti.eq_coordinateSphereClass_iff`). -/
 def coordinateSphereClass :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) (m + 1)).obj
       (ModuleCat.of k k)).obj (TopCat.sphere.{u} (m + 1)) :=
   (toLocalEquiv k m).symm (sphereLocalChartClass k m)
 
-/-- **The local image of the coordinate sphere class** at the first pole is the local chart
+/-- *The local image of the coordinate sphere class* at the first pole is the local chart
 class. -/
 theorem singularHomologyToLocalHomology_coordinateSphereClass :
     singularHomologyToLocalHomology (ModuleCat.of k k) (sphereBasePoint.{u} m) (m + 1)
       (coordinateSphereClass k m) = sphereLocalChartClass k m :=
   (toLocalEquiv k m).apply_symm_apply _
 
-/-- **Uniqueness of the coordinate sphere class**: a class of `Hₘ₊₁(Sᵐ⁺¹; k)` is the coordinate
+/-- *Uniqueness of the coordinate sphere class*: a class of $`H_{m+1}(S^{m+1}; k)` is the coordinate
 sphere class exactly when its image in the local homology at the first pole is the local chart
 class. -/
 theorem eq_coordinateSphereClass_iff
@@ -524,8 +546,8 @@ theorem eq_coordinateSphereClass_iff
   exact (bijective_singularHomologyToLocalHomology_topCatSphere (ModuleCat.of k k) m
     (sphereBasePoint m)).1.eq_iff.symm
 
-/-- **The coordinate sphere class generates**: `a ↦ a • [Sᵐ⁺¹]` is a bijection from `k` onto
-`Hₘ₊₁(Sᵐ⁺¹; k)`. -/
+/-- *The coordinate sphere class generates*: $`a \mapsto a \cdot [S^{m+1}]` is a bijection from
+{lean}`k` onto $`H_{m+1}(S^{m+1}; k)`. -/
 theorem bijective_smul_coordinateSphereClass :
     Function.Bijective fun a : k ↦ a • coordinateSphereClass k m := by
   set e := toLocalEquiv k m
@@ -535,7 +557,7 @@ theorem bijective_smul_coordinateSphereClass :
   rw [hf]
   exact e.symm.bijective.comp (bijective_smul_sphereLocalChartClass k m)
 
-/-- **The coordinate sphere class is a fundamental class** of `Sᵐ⁺¹`: its image in the local
+/-- *The coordinate sphere class is a fundamental class* of $`S^{m+1}`: its image in the local
 homology at every point generates. -/
 theorem isFundamentalClass_coordinateSphereClass :
     IsFundamentalClass (M := TopCat.sphere.{u} (m + 1)) (N := ModuleCat.of k k) (n := m + 1)
@@ -554,30 +576,31 @@ section Zero
 
 variable (k : Type u) [Ring k]
 
-/-- **The reference class of the zero-sphere** `s₀`: the class of reduced `H₀(S⁰; k)` whose image in
-`H₀(S⁰; k)` is `[e₀] - [-e₀]` (`TauCeti.reducedSingularHomologyι_coordinateSphereZeroClass`). It is
-the unique reduced class whose local image at the pole `e₀` is the class of `e₀`
-(`TauCeti.eq_coordinateSphereZeroClass_iff`). It is the negative of the standard generator
-`[-e₀] - [e₀]` of `TauCeti.reducedSingularHomologyTopCatSphereIso`
-(`TauCeti.reducedSingularHomologyTopCatSphereIso_hom_coordinateSphereZeroClass`). -/
+/-- *The reference class of the zero-sphere* $`s_0`: the class of reduced $`H_0(S^0; k)` whose image
+in $`H_0(S^0; k)` is $`[e_0] - [-e_0]`
+({forward}`TauCeti.reducedSingularHomologyι_coordinateSphereZeroClass`). It is the unique reduced
+class whose local image at the pole $`e_0` is the class of $`e_0`
+({forward}`TauCeti.eq_coordinateSphereZeroClass_iff`). It is the negative of the standard generator
+$`[-e_0] - [e_0]` of {name}`TauCeti.reducedSingularHomologyTopCatSphereIso`
+({forward}`TauCeti.reducedSingularHomologyTopCatSphereIso_hom_coordinateSphereZeroClass`). -/
 def coordinateSphereZeroClass :
     (reducedSingularHomologyFunctor (ModuleCat.of k k) 0).obj (TopCat.sphere.{u} 0) :=
   -(reducedSingularHomologyTopCatSphereIso (ModuleCat.of k k) 0).inv (1 : k)
 
-/-- The zero-sphere class is the negative of the standard generator of reduced `H₀(S⁰; k)`. -/
+/-- The zero-sphere class is the negative of the standard generator of reduced $`H_0(S^0; k)`. -/
 -- Not a simp lemma: `reducedSingularHomologyTopCatSphereIso_hom` unfolds the left-hand side first.
 theorem reducedSingularHomologyTopCatSphereIso_hom_coordinateSphereZeroClass :
     (reducedSingularHomologyTopCatSphereIso (ModuleCat.of k k) 0).hom
       (coordinateSphereZeroClass k) = -1 := by
   rw [coordinateSphereZeroClass, map_neg, Iso.inv_hom_id_apply]
 
-/-- The standard generator of reduced `H₀(S⁰; k)` sends `c` to `-c • s₀`. -/
+/-- The standard generator of reduced $`H_0(S^0; k)` sends {lean}`c` to $`-c \cdot s_0`. -/
 private lemma reducedSingularHomologyTopCatSphereIso_inv_apply (c : k) :
     (reducedSingularHomologyTopCatSphereIso (ModuleCat.of k k) 0).inv c =
       (-c) • coordinateSphereZeroClass k := by
   rw [coordinateSphereZeroClass, smul_neg, neg_smul, neg_neg, ← map_smul, smul_eq_mul, mul_one]
 
-/-- **The ordinary image of the zero-sphere class** in `H₀(S⁰; k)` is `[e₀] - [-e₀]`. -/
+/-- *The ordinary image of the zero-sphere class* in $`H_0(S^0; k)` is $`[e_0] - [-e_0]`. -/
 theorem reducedSingularHomologyι_coordinateSphereZeroClass :
     (reducedSingularHomologyι (ModuleCat.of k k) 0).app (TopCat.sphere.{u} 0)
         (coordinateSphereZeroClass k) =
@@ -595,14 +618,15 @@ theorem reducedSingularHomologyι_coordinateSphereZeroClass :
   rw [coordinateSphereZeroClass, map_neg, ← ConcreteCategory.comp_apply, hgen]
   simp
 
-/-- **The zero-sphere class has augmentation zero** in `H₀(S⁰; k)`. -/
+/-- *The zero-sphere class has augmentation zero* in $`H_0(S^0; k)`. -/
 theorem singularHomology₀ε_coordinateSphereZeroClass :
     (TopCat.sphere.{u} 0).singularHomology₀ε (ModuleCat.of k k)
       ((reducedSingularHomologyι (ModuleCat.of k k) 0).app (TopCat.sphere.{u} 0)
         (coordinateSphereZeroClass k)) = 0 := by
   simp
 
-/-- The local image at `x` of `[x] - [y]`, for `y ≠ x`, is the point class of `x`. -/
+/-- The local image at {lean}`x` of $`[x] - [y]`, for $`y \ne x`, is the point class of {lean}`x`.
+-/
 private lemma singularHomologyToLocalHomology_sub_singularHomology₀Section {M : Type u}
     [TopologicalSpace M] {x y : M} (hxy : y ≠ x) :
     singularHomologyToLocalHomology (ModuleCat.of k k) x 0
@@ -620,8 +644,8 @@ private lemma singularHomologyToLocalHomology_sub_singularHomology₀Section {M 
     localHomologyPointClass_eq_zero_of_notMem _ (y := y) hxy] at h
   exact h.trans (by simp)
 
-/-- **The local image of the zero-sphere class at `e₀`** is the class of the point `e₀`, the
-positive generator of `H₀(S⁰, S⁰ ∖ {e₀}; k)`. -/
+/-- *The local image of the zero-sphere class at $`e_0`* is the class of the point $`e_0`, the
+positive generator of $`H_0(S^0, S^0 \setminus \{e_0\}; k)`. -/
 theorem singularHomologyToLocalHomology_spherePlus_coordinateSphereZeroClass :
     singularHomologyToLocalHomology (ModuleCat.of k k) (spherePlus : TopCat.sphere.{u} 0) 0
         ((reducedSingularHomologyι (ModuleCat.of k k) 0).app (TopCat.sphere.{u} 0)
@@ -631,7 +655,8 @@ theorem singularHomologyToLocalHomology_spherePlus_coordinateSphereZeroClass :
   rw [reducedSingularHomologyι_coordinateSphereZeroClass]
   exact singularHomologyToLocalHomology_sub_singularHomology₀Section k sphereMinus_ne_spherePlus
 
-/-- **The local image of the zero-sphere class at `-e₀`** is minus the class of the point `-e₀`. -/
+/-- *The local image of the zero-sphere class at $`-e_0`* is minus the class of the point $`-e_0`.
+-/
 theorem singularHomologyToLocalHomology_sphereMinus_coordinateSphereZeroClass :
     singularHomologyToLocalHomology (ModuleCat.of k k) (sphereMinus : TopCat.sphere.{u} 0) 0
         ((reducedSingularHomologyι (ModuleCat.of k k) 0).app (TopCat.sphere.{u} 0)
@@ -644,8 +669,8 @@ theorem singularHomologyToLocalHomology_sphereMinus_coordinateSphereZeroClass :
   exact congrArg Neg.neg
     (singularHomologyToLocalHomology_sub_singularHomology₀Section k sphereMinus_ne_spherePlus.symm)
 
-/-- **The zero-sphere class generates**: `a ↦ a • s₀` is a bijection from `k` onto reduced
-`H₀(S⁰; k)`. -/
+/-- *The zero-sphere class generates*: $`a \mapsto a \cdot s_0` is a bijection from {lean}`k` onto
+reduced $`H_0(S^0; k)`. -/
 theorem bijective_smul_coordinateSphereZeroClass :
     Function.Bijective fun a : k ↦ a • coordinateSphereZeroClass k := by
   set e := (reducedSingularHomologyTopCatSphereIso.{u} (ModuleCat.of k k) 0).toLinearEquiv
@@ -655,8 +680,8 @@ theorem bijective_smul_coordinateSphereZeroClass :
   rw [hf]
   exact e.symm.bijective.comp neg_bijective
 
-/-- **Uniqueness of the zero-sphere class**: a reduced class of `S⁰` is the zero-sphere class
-exactly when its local image at `e₀` is the class of the point `e₀`. -/
+/-- *Uniqueness of the zero-sphere class*: a reduced class of $`S^0` is the zero-sphere class
+exactly when its local image at $`e_0` is the class of the point $`e_0`. -/
 theorem eq_coordinateSphereZeroClass_iff
     (z : (reducedSingularHomologyFunctor (ModuleCat.of k k) 0).obj (TopCat.sphere.{u} 0)) :
     z = coordinateSphereZeroClass k ↔
@@ -687,10 +712,10 @@ theorem eq_coordinateSphereZeroClass_iff
   rw [hz, map_smul, hL, ← map_smul, smul_eq_mul, mul_one] at h'
   rw [hz, (ConcreteCategory.bijective_of_isIso P).1 h', one_smul]
 
-/-- **The zero-sphere class in ordinary homology**: a class of `H₀(S⁰; k)` is the image of the
-zero-sphere class exactly when its local image at `e₀` is the class of the point `e₀` and its
-augmentation is zero. Neither condition alone suffices: `[e₀] + [-e₀]` has the same local image at
-`e₀`, and `0` has augmentation zero. -/
+/-- *The zero-sphere class in ordinary homology*: a class of $`H_0(S^0; k)` is the image of the
+zero-sphere class exactly when its local image at $`e_0` is the class of the point $`e_0` and its
+augmentation is zero. Neither condition alone suffices: $`[e_0] + [-e_0]` has the same local image
+at $`e_0`, and $`0` has augmentation zero. -/
 theorem eq_reducedSingularHomologyι_coordinateSphereZeroClass_iff
     (z : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) 0).obj
       (ModuleCat.of k k)).obj (TopCat.sphere.{u} 0)) :

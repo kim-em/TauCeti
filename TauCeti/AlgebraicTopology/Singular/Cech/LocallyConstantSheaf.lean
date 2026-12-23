@@ -9,56 +9,59 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.AlgebraicTopology.Singular.Cech.NerveTheorem
 public import TauCeti.Topology.Sheaves.Cech.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of the locally constant sheaf and singular cohomology
 
-Let `U : ι → Opens X` be an open cover of a topological space `X` and `R` a ring. When every tuple
-intersection of `U` is preconnected, the Čech complex of the sheaf
-`TopCat.locallyConstantAddCommGrpSheaf X R` of locally constant `R`-valued functions is the
-complex of simplicial cochains of the nerve `TauCeti.TopCat.openCoverNerve U`
-(`TauCeti.TopCat.cechComplexLocallyConstantIsoNerveCochains`).
+Let $`U : \iota \to \operatorname{Opens}(X)` be an open cover of a topological space $`X` and $`R` a
+ring. When every tuple intersection of $`U` is preconnected, the Čech complex of the sheaf $`R_X` on
+$`X` of locally constant $`R`-valued functions is the complex of simplicial cochains of the nerve
+{forward_lean}`TauCeti.TopCat.openCoverNerve U`
+({name}`TauCeti.TopCat.cechComplexLocallyConstantIsoNerveCochains`).
 
-If moreover every nonempty intersection of finitely many members of `U` is contractible, as for a
+If moreover every nonempty intersection of finitely many members of $`U` is contractible, as for a
 good cover of a manifold, the nerve theorem
-(`TauCeti.TopCat.singularCohomologyIsoOpenCoverNerveCohomology`) identifies the cohomology of the
-nerve cochains with the singular cohomology of `X`. So the Čech cohomology of `U` with coefficients
-in the locally constant sheaf `R_X` is the singular cohomology `Hⁿ(X; R)`
-(`TauCeti.TopCat.cechHomologyLocallyConstantIsoSingularCohomology`). This is the comparison through
-which classes constructed in Čech cohomology, such as the transition class of a circle bundle in
-`H²(U; ℤ_X)`, become singular cohomology classes.
+({name}`TauCeti.TopCat.singularCohomologyIsoOpenCoverNerveCohomology`) identifies the cohomology of
+the nerve cochains with the singular cohomology of $`X`. So the Čech cohomology of $`U` with
+coefficients in the locally constant sheaf $`R_X` is the singular cohomology $`H^n(X; R)`
+({forward}`TauCeti.TopCat.cechHomologyLocallyConstantIsoSingularCohomology`). This is the comparison
+through which classes constructed in Čech cohomology, such as the transition class of a circle
+bundle in $`H^2(U; \mathbb{Z}_X)`, become singular cohomology classes.
 
-The comparison is natural. For a refinement of one good cover by another, the comparison through
-the finer cover, composed with the refinement map of Čech cohomology, is the comparison through the
-coarser one
-(`TauCeti.TopCat.`
-`homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`),
-so singular classes read off from Čech classes do not depend on the good cover. For a continuous
-map `f : X ⟶ Y` and a good cover of `X` refining the inverse image of a good cover of `Y`, the
-comparisons carry the pullback map of Čech cohomology to the pullback `f^*` on singular cohomology
-(`TauCeti.TopCat.`
-`homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`). Both
-follow from the naturality of the identification of Čech cochains with nerve cochains
-(`TauCeti.TopCat.cechComplexMap_comp_cechComplexLocallyConstantIsoNerveCochains_hom`) and of the
-nerve theorem (`TauCeti.TopCat.singularCohomologyIsoOpenCoverNerveCohomology_hom_naturality`).
+The comparison is natural. For a refinement of one good cover by another, the comparison through the
+finer cover, composed with the refinement map of Čech cohomology, is the comparison through the
+coarser one (TauCeti.TopCat.
+{forward (full := TauCeti.TopCat.homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom)}`homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`),
+so singular classes read off from Čech classes do not depend on the good cover. For a continuous map
+$`f : X \longrightarrow Y` and a good cover of $`X` refining the inverse image of a good cover of
+$`Y`, the comparisons carry the pullback map of Čech cohomology to the pullback $`f^*` on singular
+cohomology (TauCeti.TopCat.
+{forward (full := TauCeti.TopCat.homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom)}`homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`).
+Both follow from the naturality of the identification of Čech cochains with nerve cochains
+({name}`TauCeti.TopCat.cechComplexMap_comp_cechComplexLocallyConstantIsoNerveCochains_hom`) and of
+the nerve theorem
+({name}`TauCeti.TopCat.singularCohomologyIsoOpenCoverNerveCohomology_hom_naturality`).
 
 ## Main definitions and results
 
-* `TauCeti.TopCat.cechHomologyLocallyConstantIsoSingularCohomology`: for an open cover with
-  contractible nonempty finite intersections, the Čech cohomology with coefficients in `R_X` is the
-  singular cohomology with coefficients in `R`.
-* `TauCeti.TopCat.`
-  `homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`: the
-  comparison is compatible with refinement.
-* `TauCeti.TopCat.`
-  `homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`: the
-  comparison is natural under pullback along continuous maps.
+* {forward}`TauCeti.TopCat.cechHomologyLocallyConstantIsoSingularCohomology`: for an open cover with
+  contractible nonempty finite intersections, the Čech cohomology with coefficients in $`R_X` is the
+  singular cohomology with coefficients in $`R`.
+* TauCeti.TopCat.
+  {forward (full := TauCeti.TopCat.homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom)}`homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`:
+  the comparison is compatible with refinement.
+* TauCeti.TopCat.
+  {forward (full := TauCeti.TopCat.homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom)}`homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`:
+  the comparison is natural under pullback along continuous maps.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §15 (Čech and singular cohomology of a good cover).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.G, Corollary 4G.3
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.G, Corollary 4G.3
   (the nerve theorem).
 -/
 
@@ -84,11 +87,11 @@ theorem isPreconnected_piObj_of_contractibleSpace
   · have := hU n a h
     exact isPreconnected_iff_preconnectedSpace.mpr inferInstance
 
-/-- **Čech cohomology with locally constant coefficients is singular cohomology.** Let `U` be an
-open cover of `X` such that every nonempty intersection of finitely many of its members is
-contractible, such as a good cover of a manifold. Then the Čech cohomology of `U` with
-coefficients in the sheaf `R_X` of locally constant `R`-valued functions is the singular
-cohomology `Hⁿ(X; R)`. It is the composite of the identification of the Čech complex with the
+/-- *Čech cohomology with locally constant coefficients is singular cohomology.* Let {lean}`U` be an
+open cover of {lean}`X` such that every nonempty intersection of finitely many of its members is
+contractible, such as a good cover of a manifold. Then the Čech cohomology of {lean}`U` with
+coefficients in the sheaf $`R_X` of locally constant {lean}`R`-valued functions is the singular
+cohomology $`H^n(X; R)`. It is the composite of the identification of the Čech complex with the
 cochains of the nerve and of the nerve theorem. -/
 def cechHomologyLocallyConstantIsoSingularCohomology (hX : ⋃ i, (U i : Set X) = Set.univ)
     (hU : ∀ (p : ℕ) (a : Fin (p + 1) → ι), (openCoverTupleIntersection U a).Nonempty →
@@ -107,10 +110,10 @@ def cechHomologyLocallyConstantIsoSingularCohomology (hX : ⋃ i, (U i : Set X) 
         hX hU n).symm
 
 
-/-- `TauCeti.TopCat.cechHomologyLocallyConstantIsoSingularCohomology` is the composite of the
-homology isomorphism induced by `TauCeti.TopCat.cechComplexLocallyConstantIsoNerveCochains`, the
-comparison of homology with `forget₂ (ModuleCat ℤ) AddCommGrpCat`, and the inverse of the nerve
-theorem `TauCeti.TopCat.singularCohomologyIsoOpenCoverNerveCohomology`. -/
+/-- {name}`TauCeti.TopCat.cechHomologyLocallyConstantIsoSingularCohomology` is the composite of the
+homology isomorphism induced by {name}`TauCeti.TopCat.cechComplexLocallyConstantIsoNerveCochains`,
+the comparison of homology with {lean}`forget₂ (ModuleCat ℤ) AddCommGrpCat`, and the inverse of the
+nerve theorem {name}`TauCeti.TopCat.singularCohomologyIsoOpenCoverNerveCohomology`. -/
 theorem cechHomologyLocallyConstantIsoSingularCohomology_def (hX : ⋃ i, (U i : Set X) = Set.univ)
     (hU : ∀ (p : ℕ) (a : Fin (p + 1) → ι), (openCoverTupleIntersection U a).Nonempty →
       ContractibleSpace (openCoverTupleIntersection U a)) (n : ℕ) :
@@ -129,8 +132,8 @@ theorem cechHomologyLocallyConstantIsoSingularCohomology_def (hX : ⋃ i, (U i :
 variable {κ : Type}
 
 /-- The comparisons of the cohomology of nerve cochains with singular cohomology, through
-`forget₂ (ModuleCat ℤ) AddCommGrpCat`, carry the map of nerve cohomology induced by a map of covered
-spaces `f` to the pullback `f^*` on singular cohomology. -/
+{lean}`forget₂ (ModuleCat ℤ) AddCommGrpCat`, carry the map of nerve cohomology induced by a map of
+covered spaces {lean}`f` to the pullback $`f^*` on singular cohomology. -/
 private theorem homologyMap_mapHomologicalComplex_comp_mapHomologyIso_hom_comp_map_inv
     {Y : _root_.TopCat.{0}} (f : X ⟶ Y) {U : ι → Opens Y} {W : κ → Opens X} (r : κ → ι)
     (hf : ∀ k, Set.MapsTo f (W k) (U (r k)))
@@ -185,8 +188,8 @@ private theorem homologyMap_mapHomologicalComplex_comp_mapHomologyIso_hom_comp_m
   exact ((forget₂ (ModuleCat.{0} ℤ) AddCommGrpCat.{0}).congr_map hN').trans (Functor.map_comp ..)
 
 /-- A map of Čech complexes of locally constant sheaves which the identifications with the nerve
-cochains carry to the pullback along a map of nerves induced by `f` is carried by the comparisons
-with singular cohomology to the pullback `f^*`. -/
+cochains carry to the pullback along a map of nerves induced by {lean}`f` is carried by the
+comparisons with singular cohomology to the pullback $`f^*`. -/
 private theorem homologyMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom
     {Y : _root_.TopCat.{0}} (f : X ⟶ Y) {U : ι → Opens Y} {W : κ → Opens X} (r : κ → ι)
     (hf : ∀ k, Set.MapsTo f (W k) (U (r k)))
@@ -234,12 +237,12 @@ private theorem homologyMap_comp_cechHomologyLocallyConstantIsoSingularCohomolog
   rw [reassoc_of% hC]
   exact _ ≫= hS
 
-/-- **Naturality of the comparison with singular cohomology in refinements.** For a refinement
-`φ` of an open cover `U` of `X` by an open cover `V`, both with contractible nonempty finite
-intersections, the comparison of Čech cohomology with locally constant coefficients and singular
-cohomology through `V`, composed with the refinement map of Čech cohomology, is the comparison
-through `U`. So classes of singular cohomology read off from Čech classes on good covers do not
-depend on the cover. -/
+/-- *Naturality of the comparison with singular cohomology in refinements.* For a refinement
+{lean}`φ` of an open cover {lean}`U` of {lean}`X` by an open cover {lean}`V`, both with contractible
+nonempty finite intersections, the comparison of Čech cohomology with locally constant coefficients
+and singular cohomology through {lean}`V`, composed with the refinement map of Čech cohomology, is
+the comparison through {lean}`U`. So classes of singular cohomology read off from Čech classes on
+good covers do not depend on the cover. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom
     {V : κ → Opens X} (φ : FormalCoproduct.mk _ V ⟶ FormalCoproduct.mk _ U)
@@ -257,12 +260,13 @@ theorem homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCo
     (cechComplexMap_comp_cechComplexLocallyConstantIsoNerveCochains_hom R φ _ _),
     _root_.TopCat.singularCohomologyMap_id, CategoryTheory.Functor.map_id, Category.comp_id]
 
-/-- **Naturality of the comparison with singular cohomology in pullbacks.** Let `f : X ⟶ Y` be
-continuous, `U` an open cover of `Y`, and `φ` a refinement of the inverse-image cover `f⁻¹(U)` by an
-open cover `W` of `X`, with `U` and `W` having contractible nonempty finite intersections. Then the
-comparisons of Čech cohomology with locally constant coefficients and singular cohomology carry
-the pullback along `f` followed by the refinement along `φ` to the pullback `f^*` on singular
-cohomology. -/
+/-- *Naturality of the comparison with singular cohomology in pullbacks.* Let
+$`f : X \longrightarrow Y` be continuous, {lean}`U` an open cover of {lean}`Y`, and {lean}`φ` a
+refinement of the inverse-image cover $`f^{-1}(U)` by an open cover {lean}`W` of {lean}`X`, with
+{lean}`U` and {lean}`W` having contractible nonempty finite intersections. Then the comparisons of
+Čech cohomology with locally constant coefficients and singular cohomology carry the pullback along
+{lean}`f` followed by the refinement along {lean}`φ` to the pullback $`f^*` on singular cohomology.
+-/
 @[reassoc]
 theorem homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom
     {Y : _root_.TopCat.{0}} (f : X ⟶ Y) {U : ι → Opens Y} {W : κ → Opens X}

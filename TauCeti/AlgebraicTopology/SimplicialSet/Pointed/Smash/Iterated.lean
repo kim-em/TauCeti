@@ -15,22 +15,24 @@ import all TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Basic
 import all TauCeti.CategoryTheory.Category.Pointed.Smash.Power
 import all TauCeti.CategoryTheory.Category.Pointed.Smash.Iterated
 
+set_option doc.verso true
+
 /-!
 # Block coordinates for iterated simplicial smash powers
 
-The isomorphism `(X^∧κ)^∧ι ≅ X^∧(ι × κ)` flattens nested smash powers, with the
-outer coordinate first. It is natural in `X`, intertwines permutations of both indices,
-and carries concatenation of outer blocks to concatenation of flattened coordinates.
-No nonemptiness assumption on either index is needed.
+The isomorphism $`(X^{\wedge\kappa})^{\wedge\iota} \cong X^{\wedge(\iota\times\kappa)}` flattens
+nested smash powers, with the outer coordinate first. It is natural in $`X`, intertwines
+permutations of both indices, and carries concatenation of outer blocks to concatenation of
+flattened coordinates. No nonemptiness assumption on either index is needed.
 
-For simplicial spheres it gives `(S^k)^∧n ≅ S^(n*k)`, with lexicographically ordered
-coordinates: `(a,b)` has index `a*k+b`. The symmetric-group action permutes entire
+For simplicial spheres it gives $`(S^k)^{\wedge n} \cong S^{n\cdot k}`, with lexicographically
+ordered coordinates: $`(a,b)` has index $`a\cdot k+b`. The symmetric-group action permutes entire
 blocks. These are the coordinate identifications used for sphere-indexed spectra.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, Section 1.
-* S. Schwede, *Symmetric spectra*, Chapter I.
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, Section 1.
+* S. Schwede, _Symmetric spectra_, Chapter I.
 -/
 
 public section
@@ -141,8 +143,8 @@ lemma smashPowAppend_comp_smashPowCurry :
 
 /-! ### Simplicial spheres -/
 
-/-- Flatten `n` ordered blocks of `k` circle coordinates. The coordinate `(a,b)` is
-numbered `a*k+b`, so the block index precedes the coordinate within the block. -/
+/-- Flatten {lean}`n` ordered blocks of {lean}`k` circle coordinates. The coordinate $`(a,b)` is
+numbered $`a\cdot k+b`, so the block index precedes the coordinate within the block. -/
 noncomputable def sphereSmashPowIso (k n : ℕ) :
     (sphere k).smashPow (Fin n) ≅ sphere (n * k) :=
   smashPowProdIso circle (Fin n) (Fin k) ≪≫ circle.smashPowReindexIso finProdFinEquiv
@@ -161,8 +163,8 @@ lemma sphereSmashPowIso_inv_app_smashPowMk {k r : ℕ}
       smashPowMk (fun i ↦ smashPowMk fun j ↦ f (finProdFinEquiv (i, j))) := by
   simp [sphereSmashPowIso, Function.comp_def]
 
-/-- Flattening carries the permutation of `r` sphere blocks to the permutation of
-`r*k` circle coordinates induced by `(a,b) ↦ (e a,b)`. -/
+/-- Flattening carries the permutation of {lean}`r` sphere blocks to the permutation of
+$`r\cdot k` circle coordinates induced by $`(a,b) \mapsto (e a,b)`. -/
 @[reassoc]
 lemma sphereSmashPowIso_hom_block_permutation (k r : ℕ) (e : Equiv.Perm (Fin r)) :
     (sphere k).smashPowReindex e ≫ (sphereSmashPowIso k r).hom =

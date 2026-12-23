@@ -10,88 +10,97 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Boundary.Orientat
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
 import TauCeti.Data.Set.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing chain systems of oriented fundamental classes
 
-Let `M x y` be compact Hausdorff spaces, indexed by pairs of elements of a finite set `P` graded by
-`ind`, each containing an oriented manifold `N x y` of dimension `ind x - ind y - 1` as an open
-subset whose complement `∂M x y` is collared, such as the compactified trajectory spaces of a Morse
-function with their orientations. Their relative fundamental classes `[M x y, ∂M x y]`, read in
-integral normalized cubical homology (`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`),
-are represented by a twisting chain system
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`) as soon as, on the
-interior of each face `M x z × M z y` of the boundary `∂M x y`, a closed manifold glued along the
-composition maps, the product orientation of `N x z × N z y` is `(-1) ^ (ind x - ind z)` times the
-boundary orientation of `∂M x y` (`TauCeti.HomologicalOrientation.boundary`). The fundamental
-chains relative to the boundary can then be chosen so that the boundary of each is the signed sum
-of the cross products of the fundamental chains of its faces, with integral coefficients.
+Let $`M x y` be compact Hausdorff spaces, indexed by pairs of elements of a finite set $`P` graded
+by $`\operatorname{ind}`, each containing an oriented manifold $`N x y` of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` as an open subset whose complement
+$`\partial M x y` is collared, such as the compactified trajectory spaces of a Morse function with
+their orientations. Their relative fundamental classes $`[M x y, \partial M x y]`, read in integral
+normalized cubical homology ({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`), are
+represented by a twisting chain system
+({forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`) as soon as, on
+the interior of each face $`M x z \times M z y` of the boundary $`\partial M x y`, a closed manifold
+glued along the composition maps, the product orientation of $`N x z \times N z y` is
+$`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times the boundary orientation of
+$`\partial M x y` ({name}`TauCeti.HomologicalOrientation.boundary`). The fundamental chains relative
+to the boundary can then be chosen so that the boundary of each is the signed sum of the cross
+products of the fundamental chains of its faces, with integral coefficients.
 
-With coefficients in a ring whose only unit is `1`, such as `ZMod 2`, no orientations enter and the
-face condition is automatic
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`). Over `ℤ` this file
-discharges the face condition of `TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces` at
-each interior point `a` of a face, in the local homology of `∂M x y` at `a` read with integral
-singular homology:
+With coefficients in a ring whose only unit is $`1`, such as {lean}`ZMod 2`, no orientations enter
+and the face condition is automatic
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`).
+Over $`\mathbb{Z}` this file discharges the face condition of
+{name}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces` at each interior point $`a` of a
+face, in the local homology of $`\partial M x y` at $`a` read with integral singular homology:
 
 * the cross product of the relative fundamental classes of the two factors, carried along the face
   map, is the local orientation of the product orientation
-  (`TauCeti.HomologicalOrientation.coe_prod_apply`) carried along the face map, since the Künneth
-  map is natural and each relative fundamental class restricts to the local orientation at an
-  interior point
-  (`TauCeti.HomologicalOrientation.localHomologyRestriction_uliftInt_fundamentalClassRel`);
-* the image of the boundary `∂[M x y, ∂M x y]` is the local orientation of the boundary orientation
-  (`TauCeti.HomologicalOrientation.uliftIntSingularHomologyIso_hom_coe_boundary_apply`).
+  ({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological")}`TauCeti.HomologicalOrientation.coe_prod_apply`)
+  carried along the face map, since the Künneth map is natural and each relative fundamental class
+  restricts to the local orientation at an interior point
+  ({name}`TauCeti.HomologicalOrientation.localHomologyRestriction_uliftInt_fundamentalClassRel`);
+* the image of the boundary $`\partial[M x y, \partial M x y]` is the local orientation of the
+  boundary orientation
+  ({name}`TauCeti.HomologicalOrientation.uliftIntSingularHomologyIso_hom_coe_boundary_apply`).
 
 The same discharge gives the other chain systems built on twisting chain systems, as in the
-`ZMod 2` case of `TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem`.
+{lean}`ZMod 2` case of
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem`.
 Over two representing twisting chain systems, the integral relative fundamental classes of the
-compactified spaces of continuation trajectories are represented by a continuation chain system
-when the left faces `M x z × N z y` carry the boundary orientation and the right faces
-`N x w × M' w y` carry `(-1) ^ (ind x - indQ w - 1)` times it
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`). The integral
-relative fundamental classes of the compactified unstable manifolds are represented by a cell chain
-system when the faces `M x y × U y` carry the boundary orientation
-(`TauCeti.CellChainSystem.exists_isRepresenting_of_boundaryOrientation`). For the spaces of
-trajectories of a one-parameter family of homotopies there are, besides the faces, the two ends,
-the spaces of continuation trajectories of the homotopies at the ends of the family. An end carries
-no cross product: its relative fundamental class, carried into the boundary, is the local
-orientation of its own orientation, which must be `-1` times the boundary orientation on the first
-end and the boundary orientation on the second
-(`TauCeti.HomologicalOrientation.end_eq_negOnePow_smul_boundary`,
-`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_boundaryOrientation`).
+compactified spaces of continuation trajectories are represented by a continuation chain system when
+the left faces $`M x z \times N z y` carry the boundary orientation and the right faces
+$`N x w \times M' w y` carry $`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w) - 1}` times it
+({forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`). The
+integral relative fundamental classes of the compactified unstable manifolds are represented by a
+cell chain system when the faces $`M x y \times U y` carry the boundary orientation
+({forward}`TauCeti.CellChainSystem.exists_isRepresenting_of_boundaryOrientation`). For the spaces of
+trajectories of a one-parameter family of homotopies there are, besides the faces, the two ends, the
+spaces of continuation trajectories of the homotopies at the ends of the family. An end carries no
+cross product: its relative fundamental class, carried into the boundary, is the local orientation
+of its own orientation, which must be $`-1` times the boundary orientation on the first end and the
+boundary orientation on the second
+({forward}`TauCeti.HomologicalOrientation.end_eq_negOnePow_smul_boundary`,
+{forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_boundaryOrientation`).
 
 The same discharge gives a single fundamental chain glued from product faces: if the signed sum of
-the cross products of fundamental chains of the faces of a compact space `X`, with an oriented
-open manifold and collared complement, is a cycle, it bounds a chain representing `[X, ∂X]`
-(`TauCeti.HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces`).
+the cross products of fundamental chains of the faces of a compact space $`X`, with an oriented open
+manifold and collared complement, is a cycle, it bounds a chain representing $`[X, \partial X]`
+({forward}`TauCeti.HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces`).
 There the hypothesis that each face map carries the boundary of its source off the interior of its
-face is proved rather than assumed (`TauCeti.mapsTo_prodSubspace_compl_preimage_range`).
+face is proved rather than assumed ({forward}`TauCeti.mapsTo_prodSubspace_compl_preimage_range`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.face_eq_negOnePow_smul_boundary`: the face condition at an
-  interior point of a single face, when the product orientation along the face map is a sign
+* {forward}`TauCeti.HomologicalOrientation.face_eq_negOnePow_smul_boundary`: the face condition at
+  an interior point of a single face, when the product orientation along the face map is a sign
   times the boundary orientation.
-* `TauCeti.HomologicalOrientation.end_eq_negOnePow_smul_boundary`: the end condition at an interior
-  point of an end, when the orientation of the end along its inclusion is a sign times the boundary
-  orientation.
-* `TauCeti.HomologicalOrientation.face_eq_boundary`,
-  `TauCeti.HomologicalOrientation.end_eq_boundary`: the same conditions when there is no sign.
-* `TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`: integral
+* {forward}`TauCeti.HomologicalOrientation.end_eq_negOnePow_smul_boundary`: the end condition at an
+  interior point of an end, when the orientation of the end along its inclusion is a sign times the
+  boundary orientation.
+* {forward}`TauCeti.HomologicalOrientation.face_eq_boundary`,
+  {forward}`TauCeti.HomologicalOrientation.end_eq_boundary`: the same conditions when there is no
+  sign.
+* {forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`: integral
   representing twisting chain systems of the relative fundamental classes exist when the boundary
-  orientation of each face is `(-1) ^ (ind x - ind z)` times its product orientation.
-* `TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`,
-  `TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_boundaryOrientation`,
-  `TauCeti.CellChainSystem.exists_isRepresenting_of_boundaryOrientation`: so do integral
+  orientation of each face is $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times its
+  product orientation.
+* {forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation`,
+  {forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_boundaryOrientation`,
+  {forward}`TauCeti.CellChainSystem.exists_isRepresenting_of_boundaryOrientation`: so do integral
   representing continuation, parametrized and cell chain systems, under the corresponding
   comparisons of the face orientations with the boundary orientations.
-* `TauCeti.mapsTo_prodSubspace_compl_preimage_range`: a face map which is an open embedding on the
-  product of the interiors carries the boundary of the product off the interior of its face.
-* `TauCeti.HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces`:
-  a cycle glued from the signed cross products of fundamental chains of product faces, whose
-  product orientations are the boundary orientation up to the same signs, bounds a chain
-  representing the relative fundamental class.
+* {forward}`TauCeti.mapsTo_prodSubspace_compl_preimage_range`: a face map which is an open embedding
+  on the product of the interiors carries the boundary of the product off the interior of its face.
+* {forward}`TauCeti.HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces`:
+  a cycle glued from the signed cross products of fundamental chains of product faces, whose product
+  orientations are the boundary orientation up to the same signs, bounds a chain representing the
+  relative fundamental class.
 
 ## References
 
@@ -100,8 +109,8 @@ face is proved rather than assumed (`TauCeti.mapsTo_prodSubspace_compl_preimage_
   orientation relation (5.11), the representing chain systems of compactified trajectory spaces
   with orientations; Chapter 6, the fundamental chains of the spaces of continuation trajectories
   and of their one-parameter families; Chapter 7, the Latour cells.
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
-  Mathematics 166 (2007), Lemma 2.2, the representing chain systems over `ℤ/2`.
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
+  Mathematics 166 (2007), Lemma 2.2, the representing chain systems over $`\mathbb{Z}/2`.
 -/
 
 public section
@@ -115,9 +124,10 @@ namespace TauCeti
 
 namespace HomologicalOrientation
 
-/-- The image of the boundary `∂[X, ∂X]` of the cubical relative fundamental class in the local
-cubical homology of `∂X` at `z` is the local orientation of the boundary orientation at `z`, read
-with coefficients `ℤ` and carried to cubical homology by the cubical–singular comparison. -/
+/-- The image of the boundary $`\partial[X, \partial X]` of the cubical relative fundamental class
+in the local cubical homology of $`\partial X` at {lean}`z` is the local orientation of the boundary
+orientation at {lean}`z`, read with coefficients $`\mathbb{Z}` and carried to cubical homology by
+the cubical–singular comparison. -/
 private theorem homologyMap_cubicalHomologyδ_cubicalFundamentalClassRel
     {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X] {N : Type} [TopologicalSpace N]
     [T2Space N] {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -171,9 +181,9 @@ variable {X₁ X₂ N₁ N₂ Y : Type} [TopologicalSpace X₁] [TopologicalSpac
 
 omit [TopologicalSpace X₁] [TopologicalSpace X₂] [T2Space X₁] [T2Space X₂] [CompactSpace X₁]
   [CompactSpace X₂] [T2Space N₁] [T2Space N₂] in
-/-- Read with coefficients `ℤ`, the local cross product of two local classes at `r`, carried to the
-local homology of `Y` at `φ r` by an open embedding `φ : N₁ × N₂ → Y`, is the image under `φ` of
-their Künneth class. -/
+/-- Read with coefficients $`\mathbb{Z}`, the local cross product of two local classes at {lean}`r`,
+carried to the local homology of {lean}`Y` at {lean}`φ r` by an open embedding
+$`\varphi : N_1 \times N_2 \to Y`, is the image under {lean}`φ` of their Künneth class. -/
 private theorem localHomologyCross_comp_localHomologyIsoOfIsOpenEmbedding_hom_comp_uliftInt
     {φ : N₁ × N₂ → Y} (hφ : IsOpenEmbedding φ) (r : N₁ × N₂)
     (hmφ : MapsTo (TopCat.ofHom ⟨φ, hφ.continuous⟩ : TopCat.of (N₁ × N₂) ⟶ TopCat.of Y)
@@ -201,9 +211,10 @@ private theorem localHomologyCross_comp_localHomologyIsoOfIsOpenEmbedding_hom_co
     localHomologyCross_comp_uliftIntSingularHomologyIso_hom_assoc]
 
 omit [TopologicalSpace Y] [T1Space Y] in
-/-- Read with coefficients `ℤ`, the singular Künneth class of the restrictions of two relative
-fundamental classes to interior points `ι₁ r.1` and `ι₂ r.2` is the image under `ι₁ × ι₂` of the
-Künneth class of the local orientations at `r.1` and `r.2`. -/
+/-- Read with coefficients $`\mathbb{Z}`, the singular Künneth class of the restrictions of two
+relative fundamental classes to interior points {lean}`ι₁ r.1` and {lean}`ι₂ r.2` is the image under
+$`\iota_1 \times \iota_2` of the Künneth class of the local orientations at {lean}`r.1` and
+{lean}`r.2`. -/
 private theorem singularHomologyKunnethPair_localHomologyRestriction_uliftInt_fundamentalClassRel
     (r : N₁ × N₂)
     (hm₁ : MapsTo (TopCat.ofHom ⟨ι₁, hι₁.continuous⟩ : TopCat.of N₁ ⟶ TopCat.of X₁)
@@ -251,12 +262,15 @@ private theorem singularHomologyKunnethPair_localHomologyRestriction_uliftInt_fu
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
   exact hK'
 
-/-- **The cross product of two relative fundamental classes at an interior point of a face, with
-coefficients `ℤ`.** Let `g : X₁ × X₂ → Y` be an open embedding `φ` on `N₁ × N₂`, sending every
-point other than `(ι₁ r.1, ι₂ r.2)` off `g (ι₁ r.1, ι₂ r.2)`. The singular Künneth class of the
-restrictions of the two relative fundamental classes to the local homology at `ι₁ r.1` and at
-`ι₂ r.2`, carried by `g`, is the image under `φ` of the local orientation of the product orientation
-at `r` (`TauCeti.HomologicalOrientation.coe_prod_apply`). -/
+/-- *The cross product of two relative fundamental classes at an interior point of a face, with
+coefficients $`\mathbb{Z}`.* Let $`g : X_1 \times X_2 \to Y` be an open embedding $`\varphi` on
+$`N_1 \times N_2`, sending every point other than {lean}`(ι₁ r.1, ι₂ r.2)` off
+{lean}`g (ι₁ r.1, ι₂ r.2)`. The singular Künneth class of the restrictions of the two relative
+fundamental classes to the local homology at {lean}`ι₁ r.1` and at {lean}`ι₂ r.2`, carried by
+{lean}`g`, is the image under $`\varphi` of the local orientation of the product orientation at
+{lean}`r`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological")}`TauCeti.HomologicalOrientation.coe_prod_apply`).
+-/
 private theorem singularHomologyMap_singularHomologyKunnethPair_fundamentalClassRel
     (g : C(X₁ × X₂, Y)) (hφ : IsOpenEmbedding fun r : N₁ × N₂ ↦ g (ι₁ r.1, ι₂ r.2))
     (r : N₁ × N₂)
@@ -335,14 +349,16 @@ private theorem singularHomologyMap_singularHomologyKunnethPair_fundamentalClass
       ((TopPair.uliftIntSingularHomologyIso _ p).hom (o₁ r.1).val ⊗ₜ
         (TopPair.uliftIntSingularHomologyIso _ q).hom (o₂ r.2).val)))
 
-/-- **The face condition at an interior point of a face, from orientations.** Let `X₁`, `X₂` and
-`X` be compact Hausdorff spaces containing oriented manifolds `N₁`, `N₂` and `N`, of dimensions
-`p`, `q` and `n = p + q + 1`, as open subsets with collared complements, and let `∂X` be a
-manifold of dimension `m = p + q`. Let the face map `f : X₁ × X₂ → ∂X` be an open embedding `φ` on
-`N₁ × N₂`, along which the product orientation is `(-1) ^ e` times the boundary orientation. Then
-at a point `a` of the interior of the face, the cross product of the cubical relative fundamental
-classes of `X₁` and `X₂`, carried by `f` to the local homology of `∂X` at `a`, is `(-1) ^ e` times
-the image of the boundary of the cubical relative fundamental class of `X`. -/
+/-- *The face condition at an interior point of a face, from orientations.* Let {lean}`X₁`,
+{lean}`X₂` and {name}`X` be compact Hausdorff spaces containing oriented manifolds {lean}`N₁`,
+{lean}`N₂` and {lean}`N`, of dimensions {lean}`p`, {lean}`q` and $`n = p + q + 1`, as open subsets
+with collared complements, and let $`\partial X` be a manifold of dimension $`m = p + q`. Let the
+face map $`f : X_1 \times X_2 \to \partial X` be an open embedding $`\varphi` on $`N_1 \times N_2`,
+along which the product orientation is $`(-1)^e` times the boundary orientation. Then at a point
+{lean}`a` of the interior of the face, the cross product of the cubical relative fundamental classes
+of {lean}`X₁` and {lean}`X₂`, carried by {lean}`f` to the local homology of $`\partial X` at
+{lean}`a`, is $`(-1)^e` times the image of the boundary of the cubical relative fundamental class of
+{name}`X`. -/
 theorem face_eq_negOnePow_smul_boundary (X : Type) [TopologicalSpace X] [T2Space X]
     [CompactSpace X] {N : Type} [TopologicalSpace N] [T2Space N] {F : Type} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N] {n m : ℕ}
@@ -405,11 +421,12 @@ theorem face_eq_negOnePow_smul_boundary (X : Type) [TopologicalSpace X] [T2Space
   rw [map_zsmul_unit, homologyMap_cubicalHomologyδ_cubicalFundamentalClassRel (E := E),
     Iso.hom_inv_id_apply]
 
-/-- **The face condition at an interior point of a face, from orientations, without a sign.** The
-case `e = 0` of `TauCeti.HomologicalOrientation.face_eq_negOnePow_smul_boundary`: when the product
-orientation of `N₁ × N₂` is the boundary orientation along `φ`, the cross product of the cubical
-relative fundamental classes of `X₁` and `X₂`, carried by `f` to the local homology of `∂X` at `a`,
-is the image of the boundary of the cubical relative fundamental class of `X`. -/
+/-- *The face condition at an interior point of a face, from orientations, without a sign.* The case
+$`e = 0` of {name}`TauCeti.HomologicalOrientation.face_eq_negOnePow_smul_boundary`: when the product
+orientation of $`N_1 \times N_2` is the boundary orientation along $`\varphi`, the cross product of
+the cubical relative fundamental classes of {lean}`X₁` and {lean}`X₂`, carried by {lean}`f` to the
+local homology of $`\partial X` at {lean}`a`, is the image of the boundary of the cubical relative
+fundamental class of {name}`X`. -/
 theorem face_eq_boundary (X : Type) [TopologicalSpace X] [T2Space X]
     [CompactSpace X] {N : Type} [TopologicalSpace N] [T2Space N] {F : Type} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N] {n m : ℕ}
@@ -448,13 +465,15 @@ theorem face_eq_boundary (X : Type) [TopologicalSpace X] [T2Space X]
     face_eq_negOnePow_smul_boundary o₁ o₂ hp hq hι₁ hι₂ hcol₁ hcol₂ X o hn hι hcol hnm hpq f hf hφ 0
       (fun r ↦ by simpa only [Int.negOnePow_zero, one_smul] using hor r) ha h
 
-/-- **The end condition at an interior point of an end, from orientations.** Let `X₁` and `X` be
-compact Hausdorff spaces containing oriented manifolds `N₁` and `N`, of dimensions `p` and
-`n = p + 1`, as open subsets with collared complements, and let `∂X` be a manifold of dimension
-`p`. Let the map `f : X₁ → ∂X` be an open embedding `φ` on `N₁`, along which the orientation of
-`N₁` is `(-1) ^ e` times the boundary orientation. Then at a point `a` of the image of `N₁`, the
-cubical relative fundamental class of `X₁`, carried by `f` to the local homology of `∂X` at `a`, is
-`(-1) ^ e` times the image of the boundary of the cubical relative fundamental class of `X`. -/
+/-- *The end condition at an interior point of an end, from orientations.* Let {lean}`X₁` and
+{name}`X` be compact Hausdorff spaces containing oriented manifolds {lean}`N₁` and {lean}`N`, of
+dimensions {lean}`p` and $`n = p + 1`, as open subsets with collared complements, and let
+$`\partial X` be a manifold of dimension {lean}`p`. Let the map $`f : X_1 \to \partial X` be an open
+embedding $`\varphi` on {lean}`N₁`, along which the orientation of {lean}`N₁` is $`(-1)^e` times the
+boundary orientation. Then at a point {lean}`a` of the image of {lean}`N₁`, the cubical relative
+fundamental class of {lean}`X₁`, carried by {lean}`f` to the local homology of $`\partial X` at
+{lean}`a`, is $`(-1)^e` times the image of the boundary of the cubical relative fundamental class of
+{name}`X`. -/
 theorem end_eq_negOnePow_smul_boundary (X : Type) [TopologicalSpace X] [T2Space X]
     [CompactSpace X] {N : Type} [TopologicalSpace N] [T2Space N] {F : Type} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N] {n : ℕ}
@@ -510,11 +529,11 @@ theorem end_eq_negOnePow_smul_boundary (X : Type) [TopologicalSpace X] [T2Space 
   -- agree by unfolding `ContinuousMap.comp`.
   rfl
 
-/-- **The end condition at an interior point of an end, from orientations, without a sign.** The
-case `e = 0` of `TauCeti.HomologicalOrientation.end_eq_negOnePow_smul_boundary`: when the
-orientation of `N₁` is the boundary orientation along `φ`, the cubical relative fundamental class
-of `X₁`, carried by `f` to the local homology of `∂X` at `a`, is the image of the boundary of the
-cubical relative fundamental class of `X`. -/
+/-- *The end condition at an interior point of an end, from orientations, without a sign.* The case
+$`e = 0` of {name}`TauCeti.HomologicalOrientation.end_eq_negOnePow_smul_boundary`: when the
+orientation of {lean}`N₁` is the boundary orientation along $`\varphi`, the cubical relative
+fundamental class of {lean}`X₁`, carried by {lean}`f` to the local homology of $`\partial X` at
+{lean}`a`, is the image of the boundary of the cubical relative fundamental class of {name}`X`. -/
 theorem end_eq_boundary (X : Type) [TopologicalSpace X] [T2Space X]
     [CompactSpace X] {N : Type} [TopologicalSpace N] [T2Space N] {F : Type} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F N] {n : ℕ}
@@ -544,15 +563,16 @@ end Face
 
 end HomologicalOrientation
 
-/-- **A face map carries the boundary of its source off the interior of its face.** Let `X₁` and
-`X₂` be Hausdorff spaces containing manifolds `N₁` and `N₂` as open subsets `ι₁(N₁)` and `ι₂(N₂)`
-with collared complements, and let `f : X₁ × X₂ → X` land in a set `B` and be an open embedding
-into `B` on `N₁ × N₂`. Then `f` carries the boundary `∂X₁ × X₂ ∪ X₁ × ∂X₂` of the product off the
-interior `f(ι₁(N₁) × ι₂(N₂))` of its face: the interiors of `X₁` and `X₂` are dense, since their
-complements are collared, and locally compact, since they are manifolds
-(`TauCeti.mapsTo_prodSubspace_compl_range`). This is the hypothesis `h` of
-`TauCeti.HomologicalOrientation.face_eq_negOnePow_smul_boundary` at every interior point of the
-face. -/
+/-- *A face map carries the boundary of its source off the interior of its face.* Let {lean}`X₁` and
+{lean}`X₂` be Hausdorff spaces containing manifolds {lean}`N₁` and {lean}`N₂` as open subsets
+$`\iota_1(N_1)` and $`\iota_2(N_2)` with collared complements, and let $`f : X_1 \times X_2 \to X`
+land in a set {lean}`B` and be an open embedding into {lean}`B` on $`N_1 \times N_2`. Then {lean}`f`
+carries the boundary $`\partial X_1 \times X_2 \cup X_1 \times \partial X_2` of the product off the
+interior $`f(\iota_1(N_1) \times \iota_2(N_2))` of its face: the interiors of {lean}`X₁` and
+{lean}`X₂` are dense, since their complements are collared, and locally compact, since they are
+manifolds ({name}`TauCeti.mapsTo_prodSubspace_compl_range`). This is the hypothesis $`h` of
+{name}`TauCeti.HomologicalOrientation.face_eq_negOnePow_smul_boundary` at every interior point of
+the face. -/
 theorem mapsTo_prodSubspace_compl_preimage_range {X₁ X₂ N₁ N₂ F₁ F₂ X : Type}
     [TopologicalSpace X₁] [TopologicalSpace X₂] [T2Space X₁] [T2Space X₂] [TopologicalSpace N₁]
     [TopologicalSpace N₂] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] [FiniteDimensional ℝ F₁]
@@ -578,29 +598,30 @@ theorem mapsTo_prodSubspace_compl_preimage_range {X₁ X₂ N₁ N₂ F₁ F₂ 
   rintro z ⟨r, hr⟩
   exact ⟨r, Subtype.ext ((ContinuousMap.coe_codRestrict_apply _ _ _ _).trans hr)⟩
 
-/-- **Oriented fundamental chains glued from product faces** (the inductive step of Barraud and
+/-- *Oriented fundamental chains glued from product faces* (the inductive step of Barraud and
 Cornea, Lemma 2.2, with the orientations of Barraud, Damian, Humilière and Oancea, Proposition
-5.2.6). Let `X` be a compact Hausdorff space containing an oriented manifold `N` of dimension
-`n + 1` as an open subset `j(N)`, whose complement `∂X` is collared and is a manifold modelled on
-`E` of dimension `n`, oriented by the boundary orientation of `o`
-(`TauCeti.HomologicalOrientation.boundary`), and let `[X, ∂X]` be the integral relative fundamental
-class of `o` in normalized cubical homology
-(`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`).
+5.2.6). Let {name}`X` be a compact Hausdorff space containing an oriented manifold {lean}`N` of
+dimension $`n + 1` as an open subset $`j(N)`, whose complement $`\partial X` is collared and is a
+manifold modelled on {lean}`E` of dimension {lean}`n`, oriented by the boundary orientation of
+{lean}`o` ({name}`TauCeti.HomologicalOrientation.boundary`), and let $`[X, \partial X]` be the
+integral relative fundamental class of {lean}`o` in normalized cubical homology
+({name}`TauCeti.HomologicalOrientation.cubicalFundamentalClassRel`).
 
-Let the faces of `X`, indexed by a finite type, be the images of maps `gᵢ : X₁ᵢ × X₂ᵢ → ∂X`, where
-each `Xⱼᵢ` is a compact Hausdorff space containing an open copy `jⱼᵢ(Nⱼᵢ)` of an oriented manifold,
-of dimensions `pᵢ` and `qᵢ` with `pᵢ + qᵢ = n`, whose complement `∂Xⱼᵢ` is collared. Suppose that:
+Let the faces of {name}`X`, indexed by a finite type, be the images of maps
+$`g_i : X_{1i} \times X_{2i} \to \partial X`, where each $`X_{ji}` is a compact Hausdorff space
+containing an open copy $`j_{ji}(N_{ji})` of an oriented manifold, of dimensions $`p_i` and $`q_i`
+with $`p_i + q_i = n`, whose complement $`\partial X_{ji}` is collared. Suppose that:
 
-* `gᵢ` is an open embedding into `∂X` on `N₁ᵢ × N₂ᵢ`, the interior of the face, along which the
-  product orientation is `(-1) ^ eᵢ` times the boundary orientation;
-* the interiors of the faces are together dense in `∂X`, and every other face misses the interior
-  of the face `i`;
-* `s₁ᵢ` and `s₂ᵢ` are chains representing the relative fundamental classes of `X₁ᵢ` and `X₂ᵢ`, and
-  the signed sum `∑ᵢ (-1) ^ eᵢ gᵢ*(s₁ᵢ × s₂ᵢ)` of their cross products, pushed forward to `X`, is a
-  cycle.
+* $`g_i` is an open embedding into $`\partial X` on $`N_{1i} \times N_{2i}`, the interior of the
+  face, along which the product orientation is $`(-1)^e_i` times the boundary orientation;
+* the interiors of the faces are together dense in $`\partial X`, and every other face misses the
+  interior of the face $`i`;
+* $`s_{1i}` and $`s_{2i}` are chains representing the relative fundamental classes of $`X_{1i}` and
+  $`X_{2i}`, and the signed sum $`\sum_i (-1)^{e_i} g_{i*}(s_{1i} \times s_{2i})` of their cross
+  products, pushed forward to {name}`X`, is a cycle.
 
-Then some chain of `X` represents `[X, ∂X]` and has differential that signed sum. Nothing is
-checked at the corners, where several faces meet. -/
+Then some chain of {name}`X` represents $`[X, \partial X]` and has differential that signed sum.
+Nothing is checked at the corners, where several faces meet. -/
 theorem HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClassRel_of_faces
     {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X] {N : Type} [TopologicalSpace N]
     [T2Space N] {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -694,25 +715,30 @@ theorem HomologicalOrientation.exists_isRepresentingChain_cubicalFundamentalClas
       (face_eq_negOnePow_smul_boundary (o₁ i) (o₂ i) (hp i) (hq i) (hj₁ i) (hj₂ i) (hcol₁ i)
         (hcol₂ i) X o hn hj hcol rfl (hpq i) (g i) (hg i) (hgj i) (e i) (hor i) hz hm)
 
-/-- **Representing chain systems of oriented fundamental classes.** Suppose that:
+/-- *Representing chain systems of oriented fundamental classes.* Suppose that:
 
-* each `M x y` is a compact Hausdorff space containing an open subset `j x y (N x y)`, a copy of
-  `N x y`, whose complement is the boundary `∂M x y`; when `ind y < ind x`, `N x y` is a manifold of
-  dimension `ind x - ind y - 1` with an orientation `o x y` and `∂M x y` is collared, and when
-  `ind y + 1 < ind x`, `∂M x y` is a manifold of dimension `ind x - ind y - 2`;
-* when `ind y < ind x`, `μ x y` is the integral relative fundamental class `[M x y, ∂M x y]` of
-  `o x y`, read in normalized cubical homology;
-* the composition maps `ι x z y : M x z × M z y → M x y` are associative, land in `∂M x y`, and are
-  open embeddings `φ` into `∂M x y` on the interiors `N x z × N z y`;
-* the interiors of the faces are together dense in `∂M x y`, the face of every other `z'` misses
-  the interior of the face of `z`, and `ι x z y` carries the boundary of the product off the
-  interior of its face;
-* at each point `r` of `N x z × N z y`, the local orientation of the product orientation of
-  `o x z` and `o z y` (`TauCeti.HomologicalOrientation.coe_prod_apply`), carried along `φ`, is
-  `(-1) ^ (ind x - ind z)` times the local orientation of the boundary orientation of `∂M x y` at
-  `φ r` (`TauCeti.HomologicalOrientation.boundary`).
+* each $`M x y` is a compact Hausdorff space containing an open subset $`j x y (N x y)`, a copy of
+  $`N x y`, whose complement is the boundary $`\partial M x y`; when
+  $`\operatorname{ind}(y) < \operatorname{ind}(x)`, $`N x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` with an orientation $`o x y` and
+  $`\partial M x y` is collared, and when $`\operatorname{ind}(y) + 1 < \operatorname{ind}(x)`,
+  $`\partial M x y` is a manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2`;
+* when $`\operatorname{ind}(y) < \operatorname{ind}(x)`, $`\mu x y` is the integral relative
+  fundamental class $`[M x y, \partial M x y]` of $`o x y`, read in normalized cubical homology;
+* the composition maps $`\iota x z y : M x z \times M z y \to M x y` are associative, land in
+  $`\partial M x y`, and are open embeddings $`\varphi` into $`\partial M x y` on the interiors
+  $`N x z \times N z y`;
+* the interiors of the faces are together dense in $`\partial M x y`, the face of every other $`z'`
+  misses the interior of the face of $`z`, and $`\iota x z y` carries the boundary of the product
+  off the interior of its face;
+* at each point $`r` of $`N x z \times N z y`, the local orientation of the product orientation of
+  $`o x z` and $`o z y`
+  ({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological")}`TauCeti.HomologicalOrientation.coe_prod_apply`),
+  carried along $`\varphi`, is $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` times the
+  local orientation of the boundary orientation of $`\partial M x y` at $`\varphi r`
+  ({name}`TauCeti.HomologicalOrientation.boundary`).
 
-Then some twisting chain system with integral coefficients represents the classes `μ`. For the
+Then some twisting chain system with integral coefficients represents the classes {lean}`μ`. For the
 compactified trajectory spaces of a Morse function, once their face orientations are shown to
 satisfy relation (5.11), this gives the integral representing chain systems of BDHO,
 Proposition 5.2.6. -/
@@ -777,34 +803,43 @@ theorem TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation
     (o x y (by omega)) _ (hj x y) (hcol x y (by omega)) _ _ (ι x z y) (hιA x z y hyz hzx)
     (hιj x z y hyz hzx) _ (hor x z y hyz hzx) ha _
 
-/-- **Representing continuation chain systems of oriented fundamental classes.** Let `S` and `S'`
-be twisting chain systems with integral coefficients representing the relative fundamental classes
-`μ x y = [M x y, ∂M x y]` and `μ' x y = [M' x y, ∂M' x y]` of orientations `σ x y` and `σ' x y` of
-open subsets `o x y (O x y)` and `o' x y (O' x y)`, of dimensions `ind x - ind y - 1` and
-`indQ x - indQ y - 1`, with collared complements. Suppose that:
+/-- *Representing continuation chain systems of oriented fundamental classes.* Let {lean}`S` and
+{lean}`S'` be twisting chain systems with integral coefficients representing the relative
+fundamental classes $`\mu x y = [M x y, \partial M x y]` and $`\mu' x y = [M' x y, \partial M' x y]`
+of orientations $`\sigma x y` and $`\sigma' x y` of open subsets $`o x y (O x y)` and
+$`o' x y (O' x y)`, of dimensions $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` and
+$`\operatorname{indQ}(x) - \operatorname{indQ}(y) - 1`, with collared complements. Suppose that:
 
-* each `N x y` is a compact Hausdorff space containing an open subset `j x y (W x y)`, a copy of
-  `W x y`, whose complement is the boundary `∂N x y`; when `indQ y ≤ ind x`, `W x y` is a manifold
-  of dimension `ind x - indQ y` with an orientation `τ x y`, `∂N x y` is collared and `ν x y` is the
-  integral relative fundamental class `[N x y, ∂N x y]` of `τ x y`, read in normalized cubical
-  homology, and when `indQ y < ind x`, `∂N x y` is a manifold of dimension `ind x - indQ y - 1`;
-* the composition maps `κ x z y : M x z × N z y → N x y` and `κ' x w y : N x w × M' w y → N x y`
-  are associative, land in `∂N x y` for `indQ y ≤ ind z < ind x` and `indQ y < indQ w ≤ ind x`,
-  and are open embeddings `φ` into `∂N x y` on the interiors `O x z × W z y` and `W x w × O' w y`;
-* the interiors of the faces are together dense in `∂N x y`, the face of every other `z'` or `w'`
-  misses the interior of each face, and each face map carries the boundary of its source off the
-  interior of its face;
-* at each point `r` of `O x z × W z y`, the local orientation of the product orientation of
-  `σ x z` and `τ z y` (`TauCeti.HomologicalOrientation.coe_prod_apply`), carried along `φ`, is the
-  local orientation of the boundary orientation of `∂N x y` at `φ r`
-  (`TauCeti.HomologicalOrientation.boundary`), and at each point `r` of `W x w × O' w y` that of the
-  product orientation of `τ x w` and `σ' w y` is `(-1) ^ (ind x - indQ w - 1)` times it.
+* each $`N x y` is a compact Hausdorff space containing an open subset $`j x y (W x y)`, a copy of
+  $`W x y`, whose complement is the boundary $`\partial N x y`; when
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(x)`, $`W x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{indQ}(y)` with an orientation $`\tau x y`,
+  $`\partial N x y` is collared and $`\nu x y` is the integral relative fundamental class
+  $`[N x y, \partial N x y]` of $`\tau x y`, read in normalized cubical homology, and when
+  $`\operatorname{indQ}(y) < \operatorname{ind}(x)`, $`\partial N x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{indQ}(y) - 1`;
+* the composition maps $`\kappa x z y : M x z \times N z y \to N x y` and
+  $`\kappa' x w y : N x w \times M' w y \to N x y` are associative, land in $`\partial N x y` for
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(z) < \operatorname{ind}(x)` and
+  $`\operatorname{indQ}(y) < \operatorname{indQ}(w) \le \operatorname{ind}(x)`, and are open
+  embeddings $`\varphi` into $`\partial N x y` on the interiors $`O x z \times W z y` and
+  $`W x w \times O' w y`;
+* the interiors of the faces are together dense in $`\partial N x y`, the face of every other $`z'`
+  or $`w'` misses the interior of each face, and each face map carries the boundary of its source
+  off the interior of its face;
+* at each point $`r` of $`O x z \times W z y`, the local orientation of the product orientation of
+  $`\sigma x z` and $`\tau z y`
+  ({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological")}`TauCeti.HomologicalOrientation.coe_prod_apply`),
+  carried along $`\varphi`, is the local orientation of the boundary orientation of
+  $`\partial N x y` at $`\varphi r` ({name}`TauCeti.HomologicalOrientation.boundary`), and at each
+  point $`r` of $`W x w \times O' w y` that of the product orientation of $`\tau x w` and
+  $`\sigma' w y` is $`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w) - 1}` times it.
 
-Then some continuation chain system from `S` to `S'` with integral coefficients represents the
-classes `ν`. For the compactified spaces of continuation trajectories of a homotopy between two
-Morse functions, once their face orientations are shown to satisfy these relations, this gives the
-integral fundamental chains whose push-forwards form the continuation cocycle between the
-Barraud–Cornea cocycles of the two functions (BDHO, Chapter 6). -/
+Then some continuation chain system from {lean}`S` to {lean}`S'` with integral coefficients
+represents the classes {lean}`ν`. For the compactified spaces of continuation trajectories of a
+homotopy between two Morse functions, once their face orientations are shown to satisfy these
+relations, this gives the integral fundamental chains whose push-forwards form the continuation
+cocycle between the Barraud–Cornea cocycles of the two functions (BDHO, Chapter 6). -/
 theorem ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation
     {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type} [∀ x y, TopologicalSpace (M x y)]
     [∀ x y, T2Space (M x y)] [∀ x y, CompactSpace (M x y)] {ι : ∀ x y z, C(M x y × M y z, M x z)}
@@ -946,31 +981,35 @@ theorem ContinuationChainSystem.exists_isRepresenting_of_boundaryOrientation
       (τ x y (by omega)) _ (hj x y) (hcol x y (by omega)) _ _ (κ' x w y) (hκ'B x w y hyw hwx)
       (hκ'j x w y hyw hwx) _ (hor' x w y hyw hwx) ha _
 
-/-- **Representing cell chain systems of oriented fundamental classes.** Let `S` be a twisting chain
-system with integral coefficients representing the relative fundamental classes
-`μ x y = [M x y, ∂M x y]` of orientations `σ x y` of open subsets `o x y (O x y)`, of dimension
-`ind x - ind y - 1`, with collared complements. Suppose that:
+/-- *Representing cell chain systems of oriented fundamental classes.* Let {lean}`S` be a twisting
+chain system with integral coefficients representing the relative fundamental classes
+$`\mu x y = [M x y, \partial M x y]` of orientations $`\sigma x y` of open subsets $`o x y (O x y)`,
+of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`, with collared complements.
+Suppose that:
 
-* each `U x` is a compact Hausdorff space containing an open subset `j x (W x)`, a copy of `W x`,
-  whose complement is the boundary `∂U x`; when `0 ≤ ind x`, `W x` is a manifold of dimension
-  `ind x` with an orientation `τ x`, `∂U x` is collared and `ν x` is the integral relative
-  fundamental class `[U x, ∂U x]` of `τ x`, read in normalized cubical homology, and when
-  `0 < ind x`, `∂U x` is a manifold of dimension `ind x - 1`;
-* the composition maps `κ x y : M x y × U y → U x` are associative, land in `∂U x` for
-  `0 ≤ ind y < ind x`, and are open embeddings `φ` into `∂U x` on the interiors `O x y × W y`;
-* the interiors of the faces are together dense in `∂U x`, the face of every other `y'` misses the
-  interior of the face of `y`, and `κ x y` carries the boundary of the product off the interior of
-  its face;
-* at each point `r` of `O x y × W y`, the local orientation of the product orientation of `σ x y`
-  and `τ y` (`TauCeti.HomologicalOrientation.coe_prod_apply`), carried along `φ`, is the local
-  orientation of the boundary orientation of `∂U x` at `φ r`
-  (`TauCeti.HomologicalOrientation.boundary`).
+* each $`U x` is a compact Hausdorff space containing an open subset $`j x (W x)`, a copy of $`W x`,
+  whose complement is the boundary $`\partial U x`; when $`0 \le \operatorname{ind}(x)`, $`W x` is a
+  manifold of dimension $`\operatorname{ind}(x)` with an orientation $`\tau x`, $`\partial U x` is
+  collared and $`\nu x` is the integral relative fundamental class $`[U x, \partial U x]` of
+  $`\tau x`, read in normalized cubical homology, and when $`0 < \operatorname{ind}(x)`,
+  $`\partial U x` is a manifold of dimension $`\operatorname{ind}(x) - 1`;
+* the composition maps $`\kappa x y : M x y \times U y \to U x` are associative, land in
+  $`\partial U x` for $`0 \le \operatorname{ind}(y) < \operatorname{ind}(x)`, and are open
+  embeddings $`\varphi` into $`\partial U x` on the interiors $`O x y \times W y`;
+* the interiors of the faces are together dense in $`\partial U x`, the face of every other $`y'`
+  misses the interior of the face of $`y`, and $`\kappa x y` carries the boundary of the product off
+  the interior of its face;
+* at each point $`r` of $`O x y \times W y`, the local orientation of the product orientation of
+  $`\sigma x y` and $`\tau y`
+  ({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Homological")}`TauCeti.HomologicalOrientation.coe_prod_apply`),
+  carried along $`\varphi`, is the local orientation of the boundary orientation of $`\partial U x`
+  at $`\varphi r` ({name}`TauCeti.HomologicalOrientation.boundary`).
 
-Then some cell chain system over `S` with integral coefficients represents the classes `ν`. For the
-compactified unstable manifolds of a Morse function, the Latour cells, once their face orientations
-are shown to satisfy this relation, this gives integral fundamental chains rel boundary whose
-boundaries are the sums of the products of the representing chains of the trajectory spaces with
-the chains of the smaller cells (BDHO, Chapter 7). -/
+Then some cell chain system over {lean}`S` with integral coefficients represents the classes
+{lean}`ν`. For the compactified unstable manifolds of a Morse function, the Latour cells, once their
+face orientations are shown to satisfy this relation, this gives integral fundamental chains rel
+boundary whose boundaries are the sums of the products of the representing chains of the trajectory
+spaces with the chains of the smaller cells (BDHO, Chapter 7). -/
 theorem CellChainSystem.exists_isRepresenting_of_boundaryOrientation
     {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type} [∀ x y, TopologicalSpace (M x y)]
     [∀ x y, T2Space (M x y)] [∀ x y, CompactSpace (M x y)] {ι : ∀ x y z, C(M x y × M y z, M x z)}
@@ -1127,44 +1166,57 @@ variable
 include ho hF hcolO σ hμ hS ho' hF' hcolO' σ' hμ' hS' ho₀ hF₀ hcolO₀ τ₀ hν₀ hT₀ ho₁ hF₁ hcolO₁ τ₁
   hν₁ hT₁
 
-/-- **Representing parametrized chain systems of oriented fundamental classes.** Let `S` and `S'`
-be twisting chain systems with integral coefficients representing the relative fundamental classes
-`μ x y = [M x y, ∂M x y]` and `μ' x y = [M' x y, ∂M' x y]` of orientations `σ x y` and `σ' x y`
-of open subsets `o x y (O x y)` and `o' x y (O' x y)`, and let `T₀` and `T₁` be continuation chain
-systems from `S` to `S'` representing the relative fundamental classes
-`ν₀ x y = [N₀ x y, ∂N₀ x y]` and `ν₁ x y = [N₁ x y, ∂N₁ x y]` of orientations `τ₀ x y` and
-`τ₁ x y` of open subsets `o₀ x y (O₀ x y)` and `o₁ x y (O₁ x y)`, all with collared complements
-and of dimensions `ind x - ind y - 1`, `indQ x - indQ y - 1`, `ind x - indQ y` and
-`ind x - indQ y`. Suppose that:
+/-- *Representing parametrized chain systems of oriented fundamental classes.* Let {lean}`S` and
+{lean}`S'` be twisting chain systems with integral coefficients representing the relative
+fundamental classes $`\mu x y = [M x y, \partial M x y]` and $`\mu' x y = [M' x y, \partial M' x y]`
+of orientations $`\sigma x y` and $`\sigma' x y` of open subsets $`o x y (O x y)` and
+$`o' x y (O' x y)`, and let {lean}`T₀` and {lean}`T₁` be continuation chain systems from {lean}`S`
+to {lean}`S'` representing the relative fundamental classes
+$`\nu_0 x y = [N_0 x y, \partial N_0 x y]` and $`\nu_1 x y = [N_1 x y, \partial N_1 x y]` of
+orientations $`\tau_0 x y` and $`\tau_1 x y` of open subsets $`o_0 x y (O_0 x y)` and
+$`o_1 x y (O_1 x y)`, all with collared complements and of dimensions
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`,
+$`\operatorname{indQ}(x) - \operatorname{indQ}(y) - 1`,
+$`\operatorname{ind}(x) - \operatorname{indQ}(y)` and
+$`\operatorname{ind}(x) - \operatorname{indQ}(y)`. Suppose that:
 
-* each `H x y` is a compact Hausdorff space containing an open subset `j x y (W x y)`, a copy of
-  `W x y`, whose complement is the boundary `∂H x y`; when `indQ y ≤ ind x + 1`, `W x y` is a
-  manifold of dimension `ind x - indQ y + 1` with an orientation `ρ x y`, `∂H x y` is collared and
-  `θ x y` is the integral relative fundamental class `[H x y, ∂H x y]` of `ρ x y`, read in
-  normalized cubical homology, and when `indQ y ≤ ind x`, `∂H x y` is a manifold of dimension
-  `ind x - indQ y`;
-* the composition maps `κH x z y : M x z × H z y → H x y` and `κH' x w y : H x w × M' w y → H x y`
-  are associative, the inclusions `j₀ x y : N₀ x y → H x y` and `j₁ x y : N₁ x y → H x y` of the
-  two ends are compatible with the composition maps, and for `indQ y ≤ ind x` the ends, the left
-  faces with `indQ y ≤ ind z + 1` and `ind z < ind x`, and the right faces with `indQ y < indQ w`
-  and `indQ w ≤ ind x + 1` land in `∂H x y` and are open embeddings `φ` into `∂H x y` on the
-  interiors `O₀ x y`, `O₁ x y`, `O x z × W z y` and `W x w × O' w y`;
-* the interiors of the faces are together dense in `∂H x y`, each face misses the interior of
-  every other face, and each face map carries the boundary of its source off the interior of its
+* each $`H x y` is a compact Hausdorff space containing an open subset $`j x y (W x y)`, a copy of
+  $`W x y`, whose complement is the boundary $`\partial H x y`; when
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(x) + 1`, $`W x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{indQ}(y) + 1` with an orientation $`\rho x y`,
+  $`\partial H x y` is collared and $`\theta x y` is the integral relative fundamental class
+  $`[H x y, \partial H x y]` of $`\rho x y`, read in normalized cubical homology, and when
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(x)`, $`\partial H x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{indQ}(y)`;
+* the composition maps $`\kappa_H x z y : M x z \times H z y \to H x y` and
+  $`\kappa_H' x w y : H x w \times M' w y \to H x y` are associative, the inclusions
+  $`j_0 x y : N_0 x y \to H x y` and $`j_1 x y : N_1 x y \to H x y` of the two ends are compatible
+  with the composition maps, and for $`\operatorname{indQ}(y) \le \operatorname{ind}(x)` the ends,
+  the left faces with $`\operatorname{indQ}(y) \le \operatorname{ind}(z) + 1` and
+  $`\operatorname{ind}(z) < \operatorname{ind}(x)`, and the right faces with
+  $`\operatorname{indQ}(y) < \operatorname{indQ}(w)` and
+  $`\operatorname{indQ}(w) \le \operatorname{ind}(x) + 1` land in $`\partial H x y` and are open
+  embeddings $`\varphi` into $`\partial H x y` on the interiors $`O_0 x y`, $`O_1 x y`,
+  $`O x z \times W z y` and $`W x w \times O' w y`;
+* the interiors of the faces are together dense in $`\partial H x y`, each face misses the interior
+  of every other face, and each face map carries the boundary of its source off the interior of its
   face;
-* at each point `r` of the interior of a face, the local orientation of the orientation of that
-  interior, carried along `φ`, is a sign times the local orientation of the boundary orientation of
-  `∂H x y` at `φ r` (`TauCeti.HomologicalOrientation.boundary`): the sign is `-1` for `τ₀ x y` on
-  the end `j₀`, `+1` for `τ₁ x y` on the end `j₁`, `(-1) ^ (ind x - ind z)` for the product
-  orientation of `σ x z` and `ρ z y` on a left face, and `(-1) ^ (ind x - indQ w)` for the product
-  orientation of `ρ x w` and `σ' w y` on a right face.
+* at each point $`r` of the interior of a face, the local orientation of the orientation of that
+  interior, carried along $`\varphi`, is a sign times the local orientation of the boundary
+  orientation of $`\partial H x y` at $`\varphi r`
+  ({name}`TauCeti.HomologicalOrientation.boundary`): the sign is $`-1` for $`\tau_0 x y` on the end
+  {lean}`j₀`, $`+1` for $`\tau_1 x y` on the end {lean}`j₁`,
+  $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` for the product orientation of
+  $`\sigma x z` and $`\rho z y` on a left face, and
+  $`(-1)^{\operatorname{ind}(x) - \operatorname{indQ}(w)}` for the product orientation of
+  $`\rho x w` and $`\sigma' w y` on a right face.
 
-Then some parametrized chain system between `T₀` and `T₁` with integral coefficients represents the
-classes `θ`. For the compactified spaces of trajectories of a one-parameter family of homotopies
-between two Morse functions, once their face orientations are shown to satisfy these relations,
-this gives the integral fundamental chains whose push-forwards form the parametrized cocycle, and so
-the chain homotopy, between the continuation cocycles of the two homotopies at the ends of the
-family (BDHO, Chapter 6). -/
+Then some parametrized chain system between {lean}`T₀` and {lean}`T₁` with integral coefficients
+represents the classes {lean}`θ`. For the compactified spaces of trajectories of a one-parameter
+family of homotopies between two Morse functions, once their face orientations are shown to satisfy
+these relations, this gives the integral fundamental chains whose push-forwards form the
+parametrized cocycle, and so the chain homotopy, between the continuation cocycles of the two
+homotopies at the ends of the family (BDHO, Chapter 6). -/
 theorem ParametrizedChainSystem.exists_isRepresenting_of_boundaryOrientation
     {W : P → Q → Type} [∀ x y, TopologicalSpace (W x y)] [∀ x y, T2Space (W x y)]
     {j : ∀ x y, W x y → H x y} (hj : ∀ x y, IsOpenEmbedding (j x y))

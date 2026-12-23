@@ -8,44 +8,47 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Support
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
 public import TauCeti.Topology.CWComplex.Classical.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical chains over the zero-skeleton
 
-Let `C` be a CW complex in a space `X` and `f : Y → X` a continuous map. The chains of `Y`
-supported over the zero-skeleton, in the preimage `TauCeti.preimageSkeleton C f 0`, split over the
-zero-cells: a cube of `Y` over the zero-skeleton lies over a single zero-cell, since the cube is
-connected and the zero-skeleton is discrete
-(`TauCeti.forall_mem_base_or_exists_forall_eq_zeroCellCenter`, with an empty base). So these
-chains are the sums of the chains supported over the points of the zero-cells, and the sum is
-direct, since the preimages of distinct points are disjoint.
+Let $`C` be a CW complex in a space $`X` and $`f : Y \to X` a continuous map. The chains of $`Y`
+supported over the zero-skeleton, in the preimage {name}`TauCeti.preimageSkeleton` $`C`, $`f`, $`0`,
+that is $`\operatorname{preimageSkeleton}(C, f, 0)`, split over the zero-cells: a cube of $`Y` over
+the zero-skeleton lies over a single zero-cell, since the cube is connected and the zero-skeleton is
+discrete ({name}`TauCeti.forall_mem_base_or_exists_forall_eq_zeroCellCenter`, with an empty base).
+So these chains are the sums of the chains supported over the points of the zero-cells, and the sum
+is direct, since the preimages of distinct points are disjoint.
 
-When the chains over each zero-cell are the push-forwards of the chains of a space `Z q` embedded
-in `Y` as the preimage of the point of `q`, such as a fibre of `f`, a chain over the zero-skeleton
-is a finite sum of push-forwards of chains of the `Z q`, and these push-forwards are independent.
-This is the first stage of the skeletal filtration of the chains of the total space of a map over a
-CW complex, as for the based path space and the Moore-path replacement of a map.
+When the chains over each zero-cell are the push-forwards of the chains of a space $`Z(q)` embedded
+in $`Y` as the preimage of the point of $`q`, such as a fibre of $`f`, a chain over the
+zero-skeleton is a finite sum of push-forwards of chains of the $`Z(q)`, and these push-forwards are
+independent. This is the first stage of the skeletal filtration of the chains of the total space of
+a map over a CW complex, as for the based path space and the Moore-path replacement of a map.
 
-For a CW complex relative to a base `D`, a cube over the zero-skeleton lies over `D` or over a
-single zero-cell, so the chains over the zero-skeleton are the chains over `D` plus the sums of the
+For a CW complex relative to a base $`D`, a cube over the zero-skeleton lies over $`D` or over a
+single zero-cell, so the chains over the zero-skeleton are the chains over $`D` plus the sums of the
 chains over the points of the zero-cells, and a sum of push-forwards over the zero-cells that is
-supported over `D` vanishes term by term. This is the first stage of the relative skeletal
-filtration, whose stage below it is the chains over `D`.
+supported over $`D` vanishes term by term. This is the first stage of the relative skeletal
+filtration, whose stage below it is the chains over $`D`.
 
 ## Main results
 
-* `TauCeti.cubicalChainModuleSupportedIn_preimageSkeleton_zero_eq_sup_iSup`: for a relative CW
-  complex, the chains over the zero-skeleton are the chains over the base plus the sums of the
+* {forward}`TauCeti.cubicalChainModuleSupportedIn_preimageSkeleton_zero_eq_sup_iSup`: for a relative
+  CW complex, the chains over the zero-skeleton are the chains over the base plus the sums of the
   chains over the points of the zero-cells.
-* `TauCeti.iSupIndep_cubicalChainModuleSupportedIn_preimage_zeroCellCenter`: chains over distinct
-  zero-cells are independent.
-* `TauCeti.exists_eq_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_zero`,
-  `TauCeti.eq_zero_of_sum_cubicalChainModuleLinearMap_eq_zero_of_range_subset`: the same for the
-  push-forwards of chains of spaces embedded as (for independence, mapped injectively into) the
-  preimages of the points of the zero-cells.
-* `TauCeti.exists_eq_add_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_zero`,
-  `TauCeti.eq_zero_of_sum_cubicalChainModuleLinearMap_mem_preimage_base_of_range_subset`: the
-  relative forms, with a chain over the base.
+* {forward}`TauCeti.iSupIndep_cubicalChainModuleSupportedIn_preimage_zeroCellCenter`: chains over
+  distinct zero-cells are independent.
+* {forward}`TauCeti.exists_eq_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_zero`,
+  {forward}`TauCeti.eq_zero_of_sum_cubicalChainModuleLinearMap_eq_zero_of_range_subset`: the same
+  for the push-forwards of chains of spaces embedded as (for independence, mapped injectively into)
+  the preimages of the points of the zero-cells.
+* {forward}`TauCeti.exists_eq_add_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_zero`,
+  {forward}`TauCeti.eq_zero_of_sum_cubicalChainModuleLinearMap_mem_preimage_base_of_range_subset`:
+  the relative forms, with a chain over the base.
 -/
 
 public section
@@ -77,7 +80,7 @@ theorem pairwise_disjoint_preimage_zeroCellCenter (f : Y → X) :
     (disjoint_singleton.2 fun h ↦ hqq' (zeroCellCenter_injective C (Subtype.ext h)))
 
 variable (C H R) in
-/-- **The chains over the zero-skeleton of a relative CW complex split** into the chains over the
+/-- *The chains over the zero-skeleton of a relative CW complex split* into the chains over the
 base and the chains supported over the points of the zero-cells. A cube over the zero-skeleton lies
 over the base or over a single zero-cell, since the cube is connected and the base and the points
 of the zero-cells are open and closed in the zero-skeleton. -/
@@ -101,7 +104,7 @@ theorem cubicalChainModuleSupportedIn_preimageSkeleton_zero_eq_sup_iSup (f : C(Y
         (by rintro _ ⟨t, rfl⟩; exact hq t)))
 
 variable (C H R) in
-/-- **Chains over distinct zero-cells are independent.** -/
+/-- *Chains over distinct zero-cells are independent.* -/
 theorem iSupIndep_cubicalChainModuleSupportedIn_preimage_zeroCellCenter (f : Y → X) :
     iSupIndep fun q : cell C 0 ↦
       cubicalChainModuleSupportedIn H R (f ⁻¹' {(zeroCellCenter C q : X)}) :=
@@ -127,9 +130,9 @@ section Embedding
 variable {f : C(Y, X)} {Z : cell C 0 → Type u} [∀ q, TopologicalSpace (Z q)] {G : cell C 0 → Type*}
   {g : ∀ q, C(Z q, Y)}
 
-/-- **Push-forwards over distinct zero-cells are independent**: for spaces `Z q` mapped injectively
-into the preimages of the points of the zero-cells, if a finite sum of push-forwards of chains of
-the `Z q` over distinct zero-cells vanishes, every term vanishes. -/
+/-- *Push-forwards over distinct zero-cells are independent*: for spaces {lean}`Z q` mapped
+injectively into the preimages of the points of the zero-cells, if a finite sum of push-forwards of
+chains of the {lean}`Z q` over distinct zero-cells vanishes, every term vanishes. -/
 theorem eq_zero_of_sum_cubicalChainModuleLinearMap_eq_zero_of_range_subset
     (hg : ∀ q, Function.Injective (g q))
     (hgf : ∀ q, range (g q) ⊆ f ⁻¹' {(zeroCellCenter C q : X)})
@@ -146,9 +149,10 @@ theorem eq_zero_of_sum_cubicalChainModuleLinearMap_eq_zero_of_range_subset
     exact cubicalChainModuleLinearMap_mem_cubicalChainModuleSupportedIn (S := univ)
       (fun z _ ↦ hgf q ⟨z, rfl⟩) (by simp)
 
-/-- **Push-forwards over the zero-cells are independent of the base**: for spaces `Z q` mapped
+/-- *Push-forwards over the zero-cells are independent of the base*: for spaces {lean}`Z q` mapped
 injectively into the preimages of the points of the zero-cells, if a finite sum of push-forwards of
-chains of the `Z q` over distinct zero-cells is supported over the base, every term vanishes. -/
+chains of the {lean}`Z q` over distinct zero-cells is supported over the base, every term vanishes.
+-/
 theorem eq_zero_of_sum_cubicalChainModuleLinearMap_mem_preimage_base_of_range_subset
     (hg : ∀ q, Function.Injective (g q))
     (hgf : ∀ q, range (g q) ⊆ f ⁻¹' {(zeroCellCenter C q : X)})
@@ -168,9 +172,9 @@ theorem eq_zero_of_sum_cubicalChainModuleLinearMap_mem_preimage_base_of_range_su
     exact cubicalChainModuleLinearMap_mem_cubicalChainModuleSupportedIn (S := univ)
       (fun z _ ↦ Set.mem_iUnion_of_mem q (hgf q ⟨z, rfl⟩)) (by simp)
 
-/-- **A chain over the zero-skeleton of a relative CW complex** is a chain over the base plus a
-finite sum of push-forwards of chains of spaces `Z q` embedded as the preimages of the points of
-the zero-cells, and the chains of the `Z q` vanish off the finite set. -/
+/-- *A chain over the zero-skeleton of a relative CW complex* is a chain over the base plus a
+finite sum of push-forwards of chains of spaces $`Z(q)` embedded as the preimages of the points of
+the zero-cells, and the chains of the $`Z(q)` vanish off the finite set. -/
 theorem exists_eq_add_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_zero
     (hg : ∀ q, IsEmbedding (g q)) (hgf : ∀ q, range (g q) = f ⁻¹' {(zeroCellCenter C q : X)})
     {w : cubicalChainModule Y H R}
@@ -191,9 +195,9 @@ theorem exists_eq_add_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_ze
   · rw [hW, map_zero, ← Finsupp.notMem_support_iff.1 hq]
   · simp only [Finsupp.sum, hW]
 
-/-- **A chain over the zero-skeleton is a finite sum of push-forwards** of chains of spaces `Z q`
+/-- *A chain over the zero-skeleton is a finite sum of push-forwards* of chains of spaces $`Z(q)`
 embedded as the preimages of the points of the zero-cells, for an absolute CW complex, and the
-chains of the `Z q` vanish off the finite set. -/
+chains of the $`Z(q)` vanish off the finite set. -/
 theorem exists_eq_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_zero {C : Set X}
     [CWComplex C] {Z : cell C 0 → Type u} [∀ q, TopologicalSpace (Z q)] {G : cell C 0 → Type*}
     {g : ∀ q, C(Z q, Y)}

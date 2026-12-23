@@ -8,47 +8,51 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.ChainComplex
 public import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeroth cubical homology with local coefficients
 
-The zeroth homology of the normalized cubical chains with coefficients in a local system `L` is
-the colimit of `L` over the fundamental groupoid.  Its generators are the classes of the fibres at
-points, and its relations identify a coefficient with its parallel transport along a path: a path
-is a cubical `1`-chain whose boundary is the difference of the two end points, one of them with
-the transported coefficient.  The identification is induced by the augmentation of `0`-chains into
-the colimit.  The argument follows the one for singular chains with local coefficients in
-`TauCeti.AlgebraicTopology.Singular.Twisted.Zero` (`twistedHomology₀IsoColimit`), with the
-cubical `1`-chain of a path in place of the singular `1`-simplex, and the cubical augmentation in
-place of the simplicial one.
+The zeroth homology of the normalized cubical chains with coefficients in a local system $`L` is the
+colimit of $`L` over the fundamental groupoid. Its generators are the classes of the fibres at
+points, and its relations identify a coefficient with its parallel transport along a path: a path is
+a cubical $`1`-chain whose boundary is the difference of the two end points, one of them with the
+transported coefficient. The identification is induced by the augmentation of $`0`-chains into the
+colimit. The argument follows the one for singular chains with local coefficients in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Zero`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.Zero")}`TauCeti.LocalCoefficientSystem.twistedHomology₀IsoColimit`),
+with the cubical $`1`-chain of a path in place of the singular $`1`-simplex, and the cubical
+augmentation in place of the simplicial one.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.ιNormalizedTwistedCubicalHomology₀ L x`: the class in zeroth
-  homology of a coefficient in the fibre at `x`.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalHomology₀Cocone L`: the cocone of
-  these classes, and
-  `TauCeti.LocalCoefficientSystem.isColimitNormalizedTwistedCubicalHomology₀Cocone` the proof
-  that it is a colimit.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalHomology₀IsoColimit L`: the
-  identification of zeroth homology with `colimit L`.
+* {forward}`TauCeti.LocalCoefficientSystem.ιNormalizedTwistedCubicalHomology₀` applied to $`L` and
+  $`x`: the class in zeroth homology of a coefficient in the fibre at $`x`.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalHomology₀Cocone` applied to $`L`:
+  the cocone of these classes, and
+  {forward}`TauCeti.LocalCoefficientSystem.isColimitNormalizedTwistedCubicalHomology₀Cocone` the
+  proof that it is a colimit.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalHomology₀IsoColimit` applied to
+  $`L`: the identification of zeroth homology with $`\operatorname{colimit}(L)`.
 
 ## Main statements
 
-* `TauCeti.LocalCoefficientSystem.map_ιNormalizedTwistedCubicalHomology₀`: parallel transport
-  does not change the class of a coefficient.
-* `TauCeti.LocalCoefficientSystem.pOpcycles_comp_normalizedTwistedCubicalHomology₀IsoColimit_hom`:
-  the identification is induced by the augmentation of `0`-chains into the colimit.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalHomology₀IsoColimit_hom_naturality`:
+* {forward}`TauCeti.LocalCoefficientSystem.map_ιNormalizedTwistedCubicalHomology₀`: parallel
+  transport does not change the class of a coefficient.
+* {forward}`TauCeti.LocalCoefficientSystem.pOpcycles_comp_normalizedTwistedCubicalHomology₀IsoColimit_hom`:
+  the identification is induced by the augmentation of $`0`-chains into the colimit.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalHomology₀IsoColimit_hom_naturality`:
   naturality in the local system.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* `TauCeti/AlgebraicTopology/Singular/Twisted/Zero.lean`: the colimit description of zeroth
-  singular homology with local coefficients, whose proof this file adapts.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* {module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Zero`: the colimit description of
+  zeroth singular homology with local coefficients, whose proof this file adapts.
 -/
 
 public section
@@ -66,24 +70,24 @@ open NormalizedTwistedCubicalChain
 variable {R : Type u} [Ring R] {X : TopCat.{v}}
   (L : LocalCoefficientSystem.{u, v, max v w} R X)
 
-/-- The `0`-chain of a `0`-cube with a coefficient, as a morphism into the degree-zero term. -/
+/-- The $`0`-chain of a $`0`-cube with a coefficient, as a morphism into the degree-zero term. -/
 private def ofCubeHom (c : SingularCube X 0) :
     L.obj (FundamentalGroupoid.mk (c 0)) ⟶ L.normalizedTwistedCubicalChainComplex.X 0 :=
   ModuleCat.ofHom (ofCube L c)
 
-/-- The class in zeroth homology of a coefficient at a `0`-cube. -/
+/-- The class in zeroth homology of a coefficient at a $`0`-cube. -/
 private def ιCube (c : SingularCube X 0) :
     L.obj (FundamentalGroupoid.mk (c 0)) ⟶ L.normalizedTwistedCubicalChainComplex.homology 0 :=
   ofCubeHom L c ≫ L.normalizedTwistedCubicalChainComplex.pOpcycles 0 ≫
     L.normalizedTwistedCubicalChainComplex.isoHomologyι₀.inv
 
-/-- The class in zeroth homology of a coefficient in the fibre at `x`. -/
+/-- The class in zeroth homology of a coefficient in the fibre at {lean}`x`. -/
 def ιNormalizedTwistedCubicalHomology₀ (x : X) :
     L.obj (FundamentalGroupoid.mk x) ⟶ L.normalizedTwistedCubicalChainComplex.homology 0 :=
   -- The fibre at the constant `0`-cube is the fibre at `x` by definition.
   ιCube L (ContinuousMap.const _ x)
 
-/-- A `0`-cube is the constant cube at its point, so its class is the class at that point. -/
+/-- A $`0`-cube is the constant cube at its point, so its class is the class at that point. -/
 private lemma ιCube_eq (c : SingularCube X 0) :
     ιCube L c = ιNormalizedTwistedCubicalHomology₀ L (c 0) := by
   have : c = ContinuousMap.const _ (c 0) := ContinuousMap.ext fun t ↦ by
@@ -93,7 +97,7 @@ private lemma ιCube_eq (c : SingularCube X 0) :
   obtain ⟨x, rfl⟩ : ∃ x, c = ContinuousMap.const _ x := ⟨_, this⟩
   rfl
 
-/-- The class in zeroth homology of a `0`-chain given by a point with a coefficient is the fibre
+/-- The class in zeroth homology of a $`0`-chain given by a point with a coefficient is the fibre
 class of that coefficient. -/
 theorem pOpcycles_comp_isoHomologyι₀_inv_ofCube (c : SingularCube X 0)
     (a : L.obj (FundamentalGroupoid.mk (c 0))) :
@@ -109,7 +113,7 @@ private lemma d_comp_pOpcycles_isoHomologyι₀_inv :
         L.normalizedTwistedCubicalChainComplex.isoHomologyι₀.inv = 0 := by
   rw [← Category.assoc, HomologicalComplex.d_pOpcycles, zero_comp]
 
-/-- A boundary of a normalized `1`-chain vanishes in zeroth homology. -/
+/-- A boundary of a normalized $`1`-chain vanishes in zeroth homology. -/
 private lemma boundary_class_eq_zero (z : L.NormalizedTwistedCubicalChain 1) :
     (L.normalizedTwistedCubicalChainComplex.pOpcycles 0 ≫
       L.normalizedTwistedCubicalChainComplex.isoHomologyι₀.inv) (boundary L 0 z) = 0 := by
@@ -117,9 +121,9 @@ private lemma boundary_class_eq_zero (z : L.NormalizedTwistedCubicalChain 1) :
   rw [← normalizedTwistedCubicalChainComplex_d_apply]
   exact h
 
-/-- To compare the classes of the end points of a `1`-cube it suffices to do so at any two
-coordinates `u` and `v` that equal `0` and `1`; this removes the dependence of the fibres on the
-description of the end points as faces of the cube. -/
+/-- To compare the classes of the end points of a $`1`-cube it suffices to do so at any two
+coordinates {lean}`u` and {lean}`v` that equal $`0` and $`1`; this removes the dependence of the
+fibres on the description of the end points as faces of the cube. -/
 private lemma ι_cube_one_aux (c : SingularCube X 1) (u v : Fin 1 → I) (hu : u = 0) (hv : v = 1)
     (a : L.obj (FundamentalGroupoid.mk (c 0)))
     (h : ιNormalizedTwistedCubicalHomology₀ L (c u) (L.map (c.pathClass 0 u) a) =
@@ -129,7 +133,7 @@ private lemma ι_cube_one_aux (c : SingularCube X 1) (u v : Fin 1 → I) (hu : u
   subst hu hv
   simpa using h
 
-/-- The two end points of a cubical `1`-chain with a coefficient have the same class in zeroth
+/-- The two end points of a cubical $`1`-chain with a coefficient have the same class in zeroth
 homology, after transport of the coefficient along the path inside the cube. -/
 private lemma ι_cube_one (c : SingularCube X 1) (a : L.obj (FundamentalGroupoid.mk (c 0))) :
     ιNormalizedTwistedCubicalHomology₀ L (c 0) a =
@@ -149,7 +153,7 @@ private lemma ι_cube_one (c : SingularCube X 1) (a : L.obj (FundamentalGroupoid
     fin_cases j
     simp
 
-/-- The classes of the end points of a `1`-cube agree after transport of the coefficient along
+/-- The classes of the end points of a $`1`-cube agree after transport of the coefficient along
 the cast path class of the cube, whose end points are identified with given points. -/
 private lemma ι_cube_one_cast (c : SingularCube X 1) (x y : X) (hx : c 0 = x) (hy : c 1 = y)
     (a : L.obj (FundamentalGroupoid.mk x)) :
@@ -160,7 +164,7 @@ private lemma ι_cube_one_cast (c : SingularCube X 1) (x y : X) (hx : c 0 = x) (
   simpa using ι_cube_one L c a
 
 /-- Parallel transport along a path does not change the class of a coefficient in zeroth
-homology: the path, as a cubical `1`-chain, has the two classes as its boundary. -/
+homology: the path, as a cubical $`1`-chain, has the two classes as its boundary. -/
 @[reassoc (attr := simp)]
 lemma map_ιNormalizedTwistedCubicalHomology₀ {x y : FundamentalGroupoid X} (p : x ⟶ y) :
     L.map p ≫ ιNormalizedTwistedCubicalHomology₀ L y.as =
@@ -210,7 +214,7 @@ def normalizedTwistedCubicalHomology₀Cocone : Cocone L where
         rw [Functor.const_obj_map]
         exact (map_ιNormalizedTwistedCubicalHomology₀ L p).trans (Category.comp_id _).symm }
 
-/-- The augmentation of `0`-chains into a cocone, as a morphism out of the degree-zero term. -/
+/-- The augmentation of $`0`-chains into a cocone, as a morphism out of the degree-zero term. -/
 private def chainsDesc (s : Cocone L) : L.normalizedTwistedCubicalChainComplex.X 0 ⟶ s.pt :=
   ModuleCat.ofHom (augment s)
 
@@ -228,7 +232,7 @@ private def homologyDesc (s : Cocone L) :
     L.normalizedTwistedCubicalChainComplex.descOpcycles (chainsDesc L s) 1 (by simp)
       (d_comp_chainsDesc L s)
 
-/-- The induced map restricts to the augmentation on `0`-chains. -/
+/-- The induced map restricts to the augmentation on $`0`-chains. -/
 private lemma π_comp_homologyDesc (s : Cocone L) :
     L.normalizedTwistedCubicalChainComplex.pOpcycles 0 ≫
         L.normalizedTwistedCubicalChainComplex.isoHomologyι₀.inv ≫ homologyDesc L s =
@@ -245,7 +249,7 @@ private lemma ι_comp_homologyDesc (s : Cocone L) (x : X) :
     (ofCubeHom L (ContinuousMap.const _ x) a)).trans
     (augment_ofCube s (ContinuousMap.const _ x) a)
 
-/-- **Zeroth cubical homology with local coefficients is the colimit of the local system.**
+/-- *Zeroth cubical homology with local coefficients is the colimit of the local system.*
 The structure maps are the classes of the point fibres. -/
 def isColimitNormalizedTwistedCubicalHomology₀Cocone :
     IsColimit (normalizedTwistedCubicalHomology₀Cocone L) where
@@ -278,8 +282,8 @@ lemma colimit_ι_normalizedTwistedCubicalHomology₀IsoColimit_inv (x : Fundamen
       ιNormalizedTwistedCubicalHomology₀ L x.as :=
   (isColimitNormalizedTwistedCubicalHomology₀Cocone L).comp_coconePointUniqueUpToIso_inv _ x
 
-/-- The colimit identification is induced by the augmentation of `0`-chains into the colimit: a
-`0`-chain goes to the same element of the colimit as its class in homology. -/
+/-- The colimit identification is induced by the augmentation of $`0`-chains into the colimit: a
+$`0`-chain goes to the same element of the colimit as its class in homology. -/
 lemma pOpcycles_comp_normalizedTwistedCubicalHomology₀IsoColimit_hom :
     L.normalizedTwistedCubicalChainComplex.pOpcycles 0 ≫
         L.normalizedTwistedCubicalChainComplex.isoHomologyι₀.inv ≫
@@ -292,7 +296,7 @@ lemma pOpcycles_comp_normalizedTwistedCubicalHomology₀IsoColimit_hom :
   rw [← ιCube_eq] at h
   exact h.trans (augment_ofCube (colimit.cocone L) c a).symm
 
-/-- A morphism of local systems acts on `0`-chains of a `0`-cube by its component at the
+/-- A morphism of local systems acts on $`0`-chains of a $`0`-cube by its component at the
 point. -/
 private lemma ofCubeHom_comp_coefficientMap_f {K : LocalCoefficientSystem.{u, v, max v w} R X}
     (η : L ⟶ K) (c : SingularCube X 0) :

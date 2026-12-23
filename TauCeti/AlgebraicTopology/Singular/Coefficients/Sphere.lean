@@ -6,40 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generators of the homology of spheres are natural in the coefficients
 
-An orthonormal basis `b` of a real inner product space `E` of dimension `n + 1` identifies the
-reduced homology `H~ₙ(S; R)` of the unit sphere `S` of `E` with the coefficient object `R`
-(`TauCeti.reducedSingularHomologySphereIso`): in dimension one through the class `[-b₀] - [b₀]` of
-the zero-sphere, and in higher dimensions by suspending through the Mayer–Vietoris connecting
-morphism of the cover of `S` by the complements of the last basis vector and its antipode. These
-identifications are natural in the coefficients: for a morphism `φ : R ⟶ R'`, the map
-`H~ₙ(S; R) ⟶ H~ₙ(S; R')` it induces (`TauCeti.reducedSingularHomologyCoefficientMap`) corresponds
-to `φ` itself (`TauCeti.reducedSingularHomologySphereIso_hom_coefficient_naturality`): the
-isomorphisms `H~ₙ(S; R) ≅ R` and `H~ₙ(S; R') ≅ R'` selected by `b` turn the coefficient map of `φ`
-into `φ`. So for module coefficients the class corresponding to `r : R` goes to the class
-corresponding to `φ r`; for instance `TauCeti.uliftIntIso`, which sends `1` to `1`, carries the
-generator selected by `b` with coefficients `ULift ℤ` to the one selected by `b` with
-coefficients `ℤ`.
+An orthonormal basis $`b` of a real inner product space $`E` of dimension $`n + 1` identifies the
+reduced homology $`\tilde{H}_n(S; R)` of the unit sphere $`S` of $`E` with the coefficient object
+$`R` ({name}`TauCeti.reducedSingularHomologySphereIso`): in dimension one through the class
+$`[-b_0] - [b_0]` of the zero-sphere, and in higher dimensions by suspending through the
+Mayer–Vietoris connecting morphism of the cover of $`S` by the complements of the last basis vector
+and its antipode. These identifications are natural in the coefficients: for a morphism
+$`\varphi : R \longrightarrow R'`, the map $`\tilde{H}_n(S; R) \longrightarrow \tilde{H}_n(S; R')`
+it induces ({name}`TauCeti.reducedSingularHomologyCoefficientMap`) corresponds to $`\varphi` itself
+({forward}`TauCeti.reducedSingularHomologySphereIso_hom_coefficient_naturality`): the isomorphisms
+$`\tilde{H}_n(S; R) \cong R` and $`\tilde{H}_n(S; R') \cong R'` selected by $`b` turn the
+coefficient map of $`\varphi` into $`\varphi`. So for module coefficients the class corresponding to
+$`r : R` goes to the class corresponding to $`\varphi r`; for instance
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Coefficients.ULift")}`TauCeti.uliftIntIso`,
+which sends $`1` to $`1`, carries the generator selected by $`b` with coefficients {lean}`ULift ℤ`
+to the one selected by $`b` with coefficients $`\mathbb{Z}`.
 
 The proof is by induction on the dimension, through the suspension isomorphism
-(`TauCeti.reducedSingularHomologySphereSuccIso_hom_coefficient_naturality`) and the
+({forward}`TauCeti.reducedSingularHomologySphereSuccIso_hom_coefficient_naturality`) and the
 identification of the reduced homology of the zero-sphere
-(`TauCeti.reducedSingularHomologySphereZeroIso_inv_coefficient_naturality`), using that the class
-of a point and the reduced Mayer–Vietoris connecting morphism are natural in the coefficients.
+({forward}`TauCeti.reducedSingularHomologySphereZeroIso_inv_coefficient_naturality`), using that the
+class of a point and the reduced Mayer–Vietoris connecting morphism are natural in the coefficients.
 
 ## Main results
 
-* `TauCeti.reducedSingularHomologySphereIso_hom_coefficient_naturality`: the generator selected by
-  an orthonormal basis is natural in the coefficients.
-* `TauCeti.reducedSingularHomologySphereSuccIso_hom_coefficient_naturality`: the suspension
+* {forward}`TauCeti.reducedSingularHomologySphereIso_hom_coefficient_naturality`: the generator
+  selected by an orthonormal basis is natural in the coefficients.
+* {forward}`TauCeti.reducedSingularHomologySphereSuccIso_hom_coefficient_naturality`: the suspension
   isomorphism is natural in the coefficients.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (the homology of spheres, Mayer–Vietoris
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (the homology of spheres, Mayer–Vietoris
   sequences, and homology with coefficients).
 -/
 
@@ -56,8 +61,8 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R R' : C}
   (φ : R ⟶ R') {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The identification of the reduced homology of the zero-sphere `{p, -p}` with the coefficients,
-through the class `[-p] - [p]`, is natural in the coefficients. -/
+/-- The identification of the reduced homology of the zero-sphere $`\{p, -p\}` with the
+coefficients, through the class $`[-p] - [p]`, is natural in the coefficients. -/
 @[reassoc]
 lemma reducedSingularHomologySphereZeroIso_inv_coefficient_naturality (h : finrank ℝ E = 1)
     (p : sphere (0 : E) 1) :
@@ -85,8 +90,8 @@ lemma reducedSingularHomologySphereZeroIso_hom_coefficient_naturality (h : finra
 
 variable (p : sphere (0 : E) 1)
 
-/-- The suspension isomorphism `H~ₖ₊₁(S) ≅ H~ₖ(S ∩ pᗮ)` of the reduced homology of spheres is
-natural in the coefficients. -/
+/-- The suspension isomorphism $`\tilde{H}_{k+1}(S) \cong \tilde{H}_k(S \cap p^\perp)` of the
+reduced homology of spheres is natural in the coefficients. -/
 @[reassoc]
 lemma reducedSingularHomologySphereSuccIso_hom_coefficient_naturality (k : ℕ) :
     (reducedSingularHomologyCoefficientMap φ (k + 1)).app (TopCat.of (sphere (0 : E) 1)) ≫
@@ -104,10 +109,11 @@ lemma reducedSingularHomologySphereSuccIso_hom_coefficient_naturality (k : ℕ) 
     TopCat.reducedMayerVietorisδ_coefficient_naturality_assoc]
   rfl
 
-/-- **The generator of the homology of a sphere selected by an orthonormal basis is natural in the
-coefficients.** For an orthonormal basis `b` of `E`, indexed by `Fin (n + 1)`, the identification
-`H~ₙ(S; R) ≅ R` of the reduced homology of the unit sphere of `E` selected by `b` carries the
-coefficient map of `φ : R ⟶ R'` to `φ`. -/
+/-- *The generator of the homology of a sphere selected by an orthonormal basis is natural in the
+coefficients.* For an orthonormal basis {lean}`b` of {lean}`E`, indexed by {lean}`Fin (n + 1)`, the
+identification $`\tilde{H}_n(S; R) \cong R` of the reduced homology of the unit sphere of {lean}`E`
+selected by {lean}`b` carries the coefficient map of $`\varphi : R \longrightarrow R'` to {lean}`φ`.
+-/
 @[reassoc]
 theorem reducedSingularHomologySphereIso_hom_coefficient_naturality {n : ℕ}
     (b : OrthonormalBasis (Fin (n + 1)) ℝ E) :

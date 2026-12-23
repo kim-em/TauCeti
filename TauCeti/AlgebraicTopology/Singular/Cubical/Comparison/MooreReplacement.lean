@@ -7,27 +7,32 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.HomotopyInvariance
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Identity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical chains of the Moore-path replacement
 
-For a map `p : E → B`, the projection `E' → E` from the total space of the Moore-path replacement
-is a homotopy inverse of the inclusion `e ↦ (e, const)` (`TauCeti.MooreReplacement.homotopyEquiv`),
-so it induces a quasi-isomorphism of normalized cubical chains.
+For a map $`p : E \to B`, the projection $`E' \to E` from the total space of the Moore-path
+replacement is a homotopy inverse of the inclusion $`e \mapsto (e, \operatorname{const})`
+({name}`TauCeti.MooreReplacement.homotopyEquiv`), so it induces a quasi-isomorphism of normalized
+cubical chains.
 
-On the base change `Y ×_X E'` along `g : Y → X` of the Moore-path replacement `E'` of the identity
-of `X`, the map `(y, (e, γ)) ↦ e` is homotopic to `g ∘ fst`
-(`TauCeti.MooreReplacement.homotopic_proj_comp_pullbackSnd`), and `fst` is a homotopy equivalence
-(`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv`). So `(y, (e, γ)) ↦ e` is injective on cubical
-homology exactly when `g` is.
+On the base change $`Y \times_X E'` along $`g : Y \to X` of the Moore-path replacement $`E'` of the
+identity of $`X`, the map $`(y, (e, \gamma)) \mapsto e` is homotopic to
+$`g \circ \operatorname{fst}` ({name}`TauCeti.MooreReplacement.homotopic_proj_comp_pullbackSnd`),
+and $`\operatorname{fst}` is a homotopy equivalence
+({name}`TauCeti.MooreReplacement.pullbackIdHomotopyEquiv`). So $`(y, (e, \gamma)) \mapsto e` is
+injective on cubical homology exactly when $`g` is.
 
 ## Main results
 
-* `TauCeti.quasiIso_normalizedCubicalChainComplex_map_proj`: the projection from the total space of
-  the Moore-path replacement induces a quasi-isomorphism of normalized cubical chains.
-* `TauCeti.MooreReplacement.injective_homologyMap_proj_comp_pullbackSnd_iff`: on the base change
-  along `g` of the Moore-path replacement of the identity, `(y, (e, γ)) ↦ e` is injective on
-  cubical homology if and only if `g` is.
+* {forward}`TauCeti.quasiIso_normalizedCubicalChainComplex_map_proj`: the projection from the total
+  space of the Moore-path replacement induces a quasi-isomorphism of normalized cubical chains.
+* {forward}`TauCeti.MooreReplacement.injective_homologyMap_proj_comp_pullbackSnd_iff`: on the base
+  change along $`g` of the Moore-path replacement of the identity, $`(y, (e, \gamma)) \mapsto e` is
+  injective on cubical homology if and only if $`g` is.
 
 ## References
 
@@ -47,9 +52,9 @@ universe u
 
 variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] (R : Type u) [Ring R]
 
-/-- **The total space of the Moore-path replacement has the chains of the source**: for every map
-`p : E → B`, the projection `E' → E` from the total space of the Moore-path replacement, a
-homotopy inverse of the inclusion (`TauCeti.MooreReplacement.homotopyEquiv`), induces a
+/-- *The total space of the Moore-path replacement has the chains of the source*: for every map
+$`p : E \to B`, the projection $`E' \to E` from the total space of the Moore-path replacement, a
+homotopy inverse of the inclusion ({name}`TauCeti.MooreReplacement.homotopyEquiv`), induces a
 quasi-isomorphism of normalized cubical chains. -/
 theorem quasiIso_normalizedCubicalChainComplex_map_proj (p : C(E, B)) :
     QuasiIso ((normalizedCubicalChainComplex R).map (TopCat.ofHom (MooreReplacement.proj p))) := by
@@ -60,10 +65,11 @@ theorem quasiIso_normalizedCubicalChainComplex_map_proj (p : C(E, B)) :
 
 namespace MooreReplacement
 
-/-- **On the base change of the replacement of the identity, `e` is injective on homology exactly
-when `g` is**: on the base change `Y ×_X E'` along `g : Y → X` of the Moore-path replacement `E'`
-of the identity of `X`, the map `(y, (e, γ)) ↦ e` to `X` is injective on cubical homology if and
-only if `g` is. It is homotopic to `g ∘ fst`, and the projection `fst` to `Y` is a homotopy
+/-- *On the base change of the replacement of the identity, $`e` is injective on homology exactly
+when {lean}`g` is*: on the base change $`Y \times_X E'` along $`g : Y \to X` of the Moore-path
+replacement $`E'` of the identity of {lean}`X`, the map $`(y, (e, \gamma)) \mapsto e` to {lean}`X`
+is injective on cubical homology if and only if {lean}`g` is. It is homotopic to
+$`g \circ \operatorname{fst}`, and the projection $`\operatorname{fst}` to {lean}`Y` is a homotopy
 equivalence. -/
 theorem injective_homologyMap_proj_comp_pullbackSnd_iff {X Y : Type u} [TopologicalSpace X]
     [TopologicalSpace Y] (g : C(Y, X)) (n : ℕ) :

@@ -9,46 +9,50 @@ public import TauCeti.AlgebraicTopology.LocalCoefficient.Contractible
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Generator
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Comparison.Constant
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity cube with a coefficient, read in relative homology with local coefficients
 
-Let `L` be a local coefficient system on the cube `Iᵐ⁺¹` and `a` a coefficient in the fibre of `L`
-at the origin of the cube. The identity cube with coefficient `a` is a relative cycle of the
-cubical chains of the cube pair `(Iᵐ⁺¹, ∂Iᵐ⁺¹)` with coefficients in `L`
-(`TopPair.twistedCubicalCycleOfCube`). Read in relative singular homology with local coefficients,
-its class is `(-1) ^ ((m + 1) choose 2)` times the image, under the identification
-`TauCeti.diskBoundaryPairToCube` of the Euclidean disk pair with the cube pair, of the generator of
-`Hₘ₊₁(Dᵐ⁺¹, Sᵐ; L) ≅ L(0)` (`TauCeti.twistedHomologyDiskBoundaryPairIso`) at the coefficient
-obtained by transporting `a` from the origin of the cube to the point over the centre of the disk
-(`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_upCube`).
+Let $`L` be a local coefficient system on the cube $`I^{m+1}` and $`a` a coefficient in the fibre of
+$`L` at the origin of the cube. The identity cube with coefficient $`a` is a relative cycle of the
+cubical chains of the cube pair $`(I^{m+1}, \partial I^{m+1})` with coefficients in $`L`
+({name}`TopPair.twistedCubicalCycleOfCube`). Read in relative singular homology with local
+coefficients, its class is $`(-1)^{\binom{m+1}{2}}` times the image, under the identification
+{name}`TauCeti.diskBoundaryPairToCube` of the Euclidean disk pair with the cube pair, of the
+generator of $`H_{m+1}(D^{m+1}, S^m; L) \cong L(0)`
+({name}`TauCeti.twistedHomologyDiskBoundaryPairIso`) at the coefficient obtained by transporting
+$`a` from the origin of the cube to the point over the centre of the disk
+({forward}`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_upCube`).
 
 This is the form with local coefficients of the calibration of the identity cube against the
 generator of the cube pair
-(`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_of_isCubicalRepresentative_upCube`),
-and the sign is the same. The proof reduces to that statement. The cube is contractible, so `a`
-is the value at `1` of a morphism `η` from the constant system with fibre `R` to `L`
-(`TauCeti.LocalCoefficientSystem.exists_constantFunctor_hom_app_eq`). Every identification in the
-statement is natural in the local system, so it is enough to treat the constant system and the
-coefficient `1`. There the comparison of relative cubical and singular homology with local
+({name}`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_of_isCubicalRepresentative_upCube`),
+and the sign is the same. The proof reduces to that statement. The cube is contractible, so $`a` is
+the value at $`1` of a morphism $`\eta` from the constant system with fibre $`R` to $`L`
+({name}`TauCeti.LocalCoefficientSystem.exists_constantFunctor_hom_app_eq`). Every identification in
+the statement is natural in the local system, so it is enough to treat the constant system and the
+coefficient $`1`. There the comparison of relative cubical and singular homology with local
 coefficients is the comparison without coefficients
-(`TopPair.twistedCubicalSingularHomologyIso_constant`), and the disk identification is the one
-without coefficients (`TauCeti.twistedHomologyDiskBoundaryPairIso_constantFunctor_inv`).
+({name}`TopPair.twistedCubicalSingularHomologyIso_constant`), and the disk identification is the one
+without coefficients ({name}`TauCeti.twistedHomologyDiskBoundaryPairIso_constantFunctor_inv`).
 
 Pushed forward along the characteristic cube of a cell, this computes the class of the
 characteristic cube with a coefficient in the cellular chains with local coefficients.
 
 ## Main results
 
-* `TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_upCube`: the
+* {forward}`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_upCube`: the
   identity cube with a coefficient is a signed generator of the relative homology with local
   coefficients of the cube pair.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII (the comparison of
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII (the comparison of
   cubical and simplicial chains).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI (homology
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI (homology
   with local coefficients).
 -/
 
@@ -64,9 +68,9 @@ namespace TauCeti
 
 variable {R : Type u} [Ring R] {m : ℕ}
 
-/-- The class of the identity cube with coefficient `a` is the image, under the change of
-coefficients along a morphism `η` from the constant system with `η (1) = a`, of the class of the
-identity cube without coefficients. -/
+/-- The class of the identity cube with coefficient {lean}`a` is the image, under the change of
+coefficients along a morphism {lean}`η` from the constant system with $`\eta (1) = a`, of the class
+of the identity cube without coefficients. -/
 private lemma homologyπ_twistedCubicalCycleOfCube_upCube_eq
     {L : LocalCoefficientSystem.{u, u, u} R (cubeBoundaryPair.{u} (m + 1)).fst}
     {a : L.obj (FundamentalGroupoid.mk (upCube.{u} (m + 1) 0))}
@@ -95,9 +99,9 @@ private lemma homologyπ_twistedCubicalCycleOfCube_upCube_eq
     ← hconst, ← HomologicalComplex.cyclesMapIso_hom,
     ← HomologicalComplex.cyclesMapIso_inv, Iso.hom_inv_id_apply, hcyc]
 
-/-- On the disk, the class of `1` with constant coefficients, carried to the pullback of `L` by
-the change of coefficients along `η`, is the class of `η (1)`, which is `a` transported along `q`
-when `η (1) = a` at the origin of the cube. -/
+/-- On the disk, the class of $`1` with constant coefficients, carried to the pullback of {lean}`L`
+by the change of coefficients along {lean}`η`, is the class of $`\eta (1)`, which is {lean}`a`
+transported along {lean}`q` when $`\eta (1) = a` at the origin of the cube. -/
 private lemma twistedHomologyCoefficientMap_singularHomologyDiskBoundaryPairIso_inv_one
     {L : LocalCoefficientSystem.{u, u, u} R (cubeBoundaryPair.{u} (m + 1)).fst}
     {a : L.obj (FundamentalGroupoid.mk (upCube.{u} (m + 1) 0))}
@@ -146,12 +150,13 @@ private lemma twistedHomologyCoefficientMap_singularHomologyDiskBoundaryPairIso_
   exact (ConcreteCategory.comp_apply _ _ _).symm.trans (hnatη.trans
     ((ConcreteCategory.comp_apply _ _ _).trans (congrArg (L.map q) hη)))
 
-/-- **The identity cube with a coefficient is a signed generator.** Let `L` be a local coefficient
-system on the cube `Iᵐ⁺¹` and `a` a coefficient at the origin of the cube. Read in relative
-singular homology with local coefficients, the class of the identity cube with coefficient `a` is
-`(-1) ^ ((m + 1) choose 2)` times the image along `TauCeti.diskBoundaryPairToCube` of the class
-that `TauCeti.twistedHomologyDiskBoundaryPairIso` attaches to `a` transported along any path class
-`q` of the cube to the point over the centre of the disk. -/
+/-- *The identity cube with a coefficient is a signed generator.* Let {lean}`L` be a local
+coefficient system on the cube $`I^{m+1}` and {lean}`a` a coefficient at the origin of the cube.
+Read in relative singular homology with local coefficients, the class of the identity cube with
+coefficient {lean}`a` is $`(-1)^{\binom{m+1}{2}}` times the image along
+{name}`TauCeti.diskBoundaryPairToCube` of the class that
+{name}`TauCeti.twistedHomologyDiskBoundaryPairIso` attaches to {lean}`a` transported along any path
+class {lean}`q` of the cube to the point over the centre of the disk. -/
 theorem twistedCubicalSingularHomologyIso_hom_homologyπ_upCube
     (L : LocalCoefficientSystem.{u, u, u} R (cubeBoundaryPair.{u} (m + 1)).fst)
     (a : L.obj (FundamentalGroupoid.mk (upCube.{u} (m + 1) 0)))

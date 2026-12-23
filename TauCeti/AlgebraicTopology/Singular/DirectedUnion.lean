@@ -19,6 +19,9 @@ public import TauCeti.Topology.Sets.Compacts
 public import Mathlib.Topology.Category.TopCat.Opens
 public import TauCeti.AlgebraicTopology.Singular.Relative
 public import TauCeti.CategoryTheory.Limits.Shapes.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular homology of a directed union
@@ -35,42 +38,45 @@ The typical family is an increasing family of open subsets covering a space: a c
 covered by finitely many of them, hence by one. For coefficients in modules, the colimit statement
 says that a class in the homology of a member which vanishes in the whole space already vanishes in
 some larger member. This is the compactness step in the computation of the homology of the
-complement of an embedded cube or sphere (`TauCeti/AlgebraicTopology/Singular/CubeComplement`).
+complement of an embedded cube or sphere (the module
+TauCeti.AlgebraicTopology.Singular.CubeComplement).
 
 The same holds for relative singular homology of a filtered diagram of topological pairs, provided
 compact subsets of both the ambient space and the subspace of the apex are absorbed.  The relative
 chains are the cokernel of the chains of the subspace in the chains of the ambient space, and
-cokernels commute with colimits (`TauCeti.isColimitOfIsColimitCokernelCofork`).
+cokernels commute with colimits ({name}`TauCeti.isColimitOfIsColimitCokernelCofork`).
 
 ## Main definitions and results
 
-* `TauCeti.exists_toSSet_map_app_eq`: for a cocone of spaces whose legs are inducing, such that
-  every compact path-connected subset of the apex lies in the range of a leg, every singular
+* {forward}`TauCeti.exists_toSSet_map_app_eq`: for a cocone of spaces whose legs are inducing, such
+  that every compact path-connected subset of the apex lies in the range of a leg, every singular
   simplex of the apex comes from a space of the diagram.
-* `TauCeti.isColimitMapCoconeToSSet`: for a cocone over a filtered diagram of spaces whose legs
-  are embeddings, such that every compact path-connected subset of the apex lies in the range of a
-  leg, the singular simplicial sets form a colimit cocone.
-* `TauCeti.isColimitMapCoconeSingularHomology`: the same cocone is a colimit cocone after applying
-  singular homology, for coefficients in an abelian category whose filtered colimits are exact.
-* `TauCeti.exists_singularHomologyMap_inclusion_eq_zero`: with coefficients in a module, a class of
-  one member of an increasing cover of a subspace by relatively open sets that vanishes in the
-  subspace already vanishes in some larger member.
-* `TauCeti.isColimitMapCoconeOpensInclusionCocone`: singular homology of a space covered by a
-  directed family of open sets is the colimit of the singular homology of the members.
-* `TauCeti.exists_singularHomologyMap_inclusion'_eq_of_iSup_eq_top` and
-  `TauCeti.exists_singularHomologyMap_toTopCat_map_eq_zero_of_iSup_eq_top`: with coefficients in a
-  module, the elements of the colimit over a directed open cover of a space: every class of the
-  space comes from a member, and a class of a member vanishing in the space vanishes in a larger
-  member.
-* `TopPair.isColimitMapCoconeSingularChainComplex` and `TopPair.isColimitMapCoconeSingularHomology`:
-  for a cocone over a filtered diagram of topological pairs whose legs are embeddings of the
-  ambient spaces, such that every compact subset of the ambient space and of the subspace of the
-  apex lies in the range of a leg, the relative singular chain complexes, and relative singular
-  homology for coefficients whose filtered colimits are exact, form colimit cocones.
+* {forward}`TauCeti.isColimitMapCoconeToSSet`: for a cocone over a filtered diagram of spaces whose
+  legs are embeddings, such that every compact path-connected subset of the apex lies in the range
+  of a leg, the singular simplicial sets form a colimit cocone.
+* {forward}`TauCeti.isColimitMapCoconeSingularHomology`: the same cocone is a colimit cocone after
+  applying singular homology, for coefficients in an abelian category whose filtered colimits are
+  exact.
+* {forward}`TauCeti.exists_singularHomologyMap_inclusion_eq_zero`: with coefficients in a module, a
+  class of one member of an increasing cover of a subspace by relatively open sets that vanishes in
+  the subspace already vanishes in some larger member.
+* {forward}`TauCeti.isColimitMapCoconeOpensInclusionCocone`: singular homology of a space covered by
+  a directed family of open sets is the colimit of the singular homology of the members.
+* {forward}`TauCeti.exists_singularHomologyMap_inclusion'_eq_of_iSup_eq_top` and
+  {forward}`TauCeti.exists_singularHomologyMap_toTopCat_map_eq_zero_of_iSup_eq_top`: with
+  coefficients in a module, the elements of the colimit over a directed open cover of a space: every
+  class of the space comes from a member, and a class of a member vanishing in the space vanishes in
+  a larger member.
+* {forward}`TopPair.isColimitMapCoconeSingularChainComplex` and
+  {forward}`TopPair.isColimitMapCoconeSingularHomology`: for a cocone over a filtered diagram of
+  topological pairs whose legs are embeddings of the ambient spaces, such that every compact subset
+  of the ambient space and of the subspace of the apex lies in the range of a leg, the relative
+  singular chain complexes, and relative singular homology for coefficients whose filtered colimits
+  are exact, form colimit cocones.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.6 and the compactness argument in
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.6 and the compactness argument in
   the proof of Proposition 2B.1.
 -/
 
@@ -88,9 +94,9 @@ section SSet
 
 variable {J : Type*} [Category J] {F : J ⥤ TopCat.{w}} (c : Cocone F)
 
-/-- Let `c` be a cocone over a diagram of spaces whose legs are inducing, such that every compact
-path-connected subset of the apex lies in the range of some leg. Then every singular simplex of
-`c.pt` comes from one of the spaces of the diagram, since its image is compact and path
+/-- Let {lean}`c` be a cocone over a diagram of spaces whose legs are inducing, such that every
+compact path-connected subset of the apex lies in the range of some leg. Then every singular simplex
+of {lean}`c.pt` comes from one of the spaces of the diagram, since its image is compact and path
 connected. -/
 lemma exists_toSSet_map_app_eq (hc : ∀ j, IsInducing (c.ι.app j))
     (hK : ∀ K : Set c.pt, IsCompact K → IsPathConnected K → ∃ j, K ⊆ Set.range (c.ι.app j))
@@ -100,10 +106,10 @@ lemma exists_toSSet_map_app_eq (hc : ∀ j, IsInducing (c.ι.app j))
     (isPathConnected_range (c.pt.toSSetObjEquiv n σ).continuous)
   exact ⟨j, ((hc j).mem_range_toSSet_map_app_iff n σ).2 hj⟩
 
-/-- **Singular simplices have compact support.** Let `c` be a cocone over a filtered diagram of
+/-- *Singular simplices have compact support.* Let {lean}`c` be a cocone over a filtered diagram of
 spaces whose legs are embeddings, such that every compact path-connected subset of the apex lies in
 the range of some leg. Then the singular simplicial sets of the diagram form a colimit cocone with
-apex the singular simplicial set of `c.pt`. -/
+apex the singular simplicial set of {lean}`c.pt`. -/
 def isColimitMapCoconeToSSet [IsFiltered J] (hc : ∀ j, IsEmbedding (c.ι.app j))
     (hK : ∀ K : Set c.pt, IsCompact K → IsPathConnected K →
       ∃ j, K ⊆ Set.range (c.ι.app j)) :
@@ -126,7 +132,7 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {J : Type*} [Category J] [IsFiltered J] [HasColimitsOfShape J (Type w)]
   [HasColimitsOfShape J C] [HasExactColimitsOfShape J C] {F : J ⥤ TopCat.{w}} (c : Cocone F)
 
-/-- **Singular homology has compact supports.** For a cocone over a filtered diagram of spaces
+/-- *Singular homology has compact supports.* For a cocone over a filtered diagram of spaces
 whose legs are embeddings, such that every compact path-connected subset of the apex lies in the
 range of some leg, singular homology of the apex is the colimit of singular homology of the
 diagram, provided filtered colimits of the coefficient category are exact. -/
@@ -148,9 +154,10 @@ variable {A : Type w} [Ring A] (M : ModuleCat.{w} A) (n : ℕ) {Y : TopCat.{w}} 
   (hcover : V ⊆ ⋃ j, U j)
 
 include hopen hcover in
-/-- **Vanishing of a homology class is detected in a member of an increasing open cover.** With
-coefficients in a module, a singular homology class of one member `U i` of an increasing cover of
-`V` by subsets open in `V` that vanishes in `V` already vanishes in some larger member `U j`. -/
+/-- *Vanishing of a homology class is detected in a member of an increasing open cover.* With
+coefficients in a module, a singular homology class of one member {lean}`U i` of an increasing cover
+of {lean}`V` by subsets open in {lean}`V` that vanishes in {lean}`V` already vanishes in some larger
+member $`U(j)`. -/
 theorem exists_singularHomologyMap_inclusion_eq_zero {i : J}
     (x : ((singularHomologyFunctor (ModuleCat.{w} A) n).obj M).obj (of (U i)))
     (hx : ((singularHomologyFunctor _ n).obj M).map (ofHom (ContinuousMap.inclusion (hUV i))) x =
@@ -187,8 +194,8 @@ open TopologicalSpace
 variable {A : Type w} [Ring A] (M : ModuleCat.{w} A) (n : ℕ) {X : TopCat.{w}} {J : Type}
   [Preorder J] {U : J → Opens X} (hU : Monotone U) (hcover : ⨆ j, U j = ⊤)
 
-/-- The inclusions of the members of a monotone family of open sets of `X`, as a cocone with apex
-`X`. -/
+/-- The inclusions of the members of a monotone family of open sets of {lean}`X`, as a cocone with
+apex {lean}`X`. -/
 -- Its point and legs must compute, so that the legs are the inclusions on the nose.
 @[expose, simps]
 def opensInclusionCocone : Cocone (hU.functor ⋙ Opens.toTopCat X) where
@@ -196,7 +203,7 @@ def opensInclusionCocone : Cocone (hU.functor ⋙ Opens.toTopCat X) where
   ι := { app j := Opens.inclusion' (U j) }
 
 include hcover in
-/-- **Singular homology of a directed union of open sets.** Singular homology of a space covered by
+/-- *Singular homology of a directed union of open sets.* Singular homology of a space covered by
 a directed family of open sets is the colimit of the singular homology of its members, along the
 inclusions. -/
 def isColimitMapCoconeOpensInclusionCocone [IsDirected J (· ≤ ·)] [Nonempty J] :
@@ -209,7 +216,7 @@ def isColimitMapCoconeOpensInclusionCocone [IsDirected J (· ≤ ·)] [Nonempty 
       exact ⟨j, fun x hx ↦ ⟨⟨x, hj hx⟩, rfl⟩⟩
 
 include hU hcover in
-/-- **Every homology class comes from a member of a directed open cover.** With coefficients in a
+/-- *Every homology class comes from a member of a directed open cover.* With coefficients in a
 module, every singular homology class of a space covered by a directed family of open sets is the
 image of a class of one of its members. -/
 theorem exists_singularHomologyMap_inclusion'_eq_of_iSup_eq_top [IsDirected J (· ≤ ·)]
@@ -220,9 +227,9 @@ theorem exists_singularHomologyMap_inclusion'_eq_of_iSup_eq_top [IsDirected J (�
   exact Concrete.isColimit_exists_rep _ (isColimitMapCoconeOpensInclusionCocone M n hU hcover) x
 
 include hcover in
-/-- **Vanishing of a homology class is detected in a member of a directed open cover.** With
-coefficients in a module, a singular homology class of one member `U i` of a directed open cover of
-a space that vanishes in the space already vanishes in some larger member `U j`. -/
+/-- *Vanishing of a homology class is detected in a member of a directed open cover.* With
+coefficients in a module, a singular homology class of one member {lean}`U i` of a directed open
+cover of a space that vanishes in the space already vanishes in some larger member $`U(j)`. -/
 theorem exists_singularHomologyMap_toTopCat_map_eq_zero_of_iSup_eq_top [IsDirected J (· ≤ ·)]
     {i : J}
     (y : ((singularHomologyFunctor (ModuleCat.{w} A) n).obj M).obj ((Opens.toTopCat X).obj (U i)))
@@ -250,11 +257,11 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] (R 
   {J : Type*} [Category J] [IsFiltered J] [HasColimitsOfShape J (Type w)]
   {F : J ⥤ TopPair.{w}} (c : Cocone F)
 
-/-- **Relative singular chains have compact supports.** Let `c` be a cocone over a filtered
+/-- *Relative singular chains have compact supports.* Let {lean}`c` be a cocone over a filtered
 diagram of topological pairs whose legs are embeddings of the ambient spaces, such that every
 compact subset of the ambient space of the apex, and every compact subset of its subspace, lies in
 the range of some leg. Then the relative singular chain complexes form a colimit cocone with apex
-the relative singular chain complex of `c.pt`. -/
+the relative singular chain complex of {lean}`c.pt`. -/
 def isColimitMapCoconeSingularChainComplex (hfst : ∀ j, IsEmbedding (Hom.fst (c.ι.app j)))
     (hfstK : ∀ K : Set c.pt.fst, IsCompact K → ∃ j, K ⊆ Set.range (Hom.fst (c.ι.app j)))
     (hsndK : ∀ K : Set c.pt.snd, IsCompact K → ∃ j, K ⊆ Set.range (Hom.snd (c.ι.app j))) :
@@ -291,7 +298,7 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
   {J : Type*} [Category J] [IsFiltered J] [HasColimitsOfShape J (Type w)]
   [HasColimitsOfShape J C] [HasExactColimitsOfShape J C] {F : J ⥤ TopPair.{w}} (c : Cocone F)
 
-/-- **Relative singular homology has compact supports.** For a cocone over a filtered diagram of
+/-- *Relative singular homology has compact supports.* For a cocone over a filtered diagram of
 topological pairs whose legs are embeddings of the ambient spaces, such that every compact subset
 of the ambient space of the apex, and every compact subset of its subspace, lies in the range of
 some leg, relative singular homology of the apex is the colimit of relative singular homology of

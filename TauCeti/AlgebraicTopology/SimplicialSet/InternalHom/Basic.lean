@@ -32,17 +32,18 @@ functors from $`K` to $`X`.
 For a map $`p : E \longrightarrow B` and a map $`f : K \longrightarrow B`, the simplicial set
 {forward_lean}`SSet.ihomOver p f` of functors from $`K` to $`E` over $`f` (written
 $`\operatorname{Fun}_B(K, E)`, or $`\operatorname{Map}_B(K, E)` by Lurie) is the fiber of
-postcomposition with $`p`, `K ⟶[SSet] E ⟶ K ⟶[SSet] B`, over the vertex $`f`. Its $`n`-simplices are
-the maps $`K \otimes \Delta[n] \longrightarrow E` lying over $`f`, that is, whose composite with
-$`p` is the projection to $`K` followed by $`f`. Transformations between such functors thus lie over
-the identity of $`f`. For $`K = B` and `f = 𝟙 B` this is the simplicial set
-{forward_lean}`SSet.coherentSections p` of sections of $`p`, whose vertices are the sections of $`p`
-in the ordinary sense.
+postcomposition with $`p`,
+$`(K \longrightarrow[\mathsf{SSet}] E) \longrightarrow (K \longrightarrow[\mathsf{SSet}] B)`, over
+the vertex $`f`. Its $`n`-simplices are the maps $`K \otimes \Delta[n] \longrightarrow E` lying over
+$`f`, that is, whose composite with $`p` is the projection to $`K` followed by $`f`. Transformations
+between such functors thus lie over the identity of $`f`. For $`K = B` and
+$`f = \operatorname{id}_B` this is the simplicial set {forward_lean}`SSet.coherentSections p` of
+sections of $`p`, whose vertices are the sections of $`p` in the ordinary sense.
 
 When $`p` is an inner fibration, $`\operatorname{Fun}_B(K, E)` is a quasicategory, and when $`p` is
-a Kan fibration it is a Kan complex. For `p = 𝟙 B` there is exactly one functor over $`f`, and for
-the projection $`B \otimes C \longrightarrow B` of a product the functors over $`f` are the functors
-$`K \longrightarrow C`.
+a Kan fibration it is a Kan complex. For $`p = \operatorname{id}_B` there is exactly one functor
+over $`f`, and for the projection $`B \otimes C \longrightarrow B` of a product the functors over
+$`f` are the functors $`K \longrightarrow C`.
 
 ## Main definitions
 
@@ -51,7 +52,8 @@ $`K \longrightarrow C`.
 * {forward}`SSet.ihomObj₀Equiv`: the vertices of {forward_lean}`K ⟶[SSet] X` are the maps
   $`K \longrightarrow X`.
 * {forward}`SSet.sHom_eq_ihom`: the mapping simplicial set $`\operatorname{sHom}(A, B)` of
-  {name}`SSet` is the internal hom `(ihom A).obj B`.
+  {name}`SSet` is the internal hom
+  {forward_lean (ns := SSet)}`(CategoryTheory.ihom (A : SSet)).obj (B : SSet)`.
 * {forward}`SSet.sHomObj₀Iso`: the function complex $`\operatorname{Fun}(\Delta[0], X)` out of the
   point is isomorphic to $`X`.
 * {forward_lean}`SSet.ihomOver p f`: the simplicial set $`\operatorname{Fun}_B(K, E)` of functors
@@ -90,8 +92,10 @@ $`K \longrightarrow C`.
 * J. Lurie, _Higher Topos Theory_, Warning 1.2.2.2, Notation 1.2.7.2 and Corollary 3.3.3.2.
 
 The quasicategory and Kan complex statements are deduced from the Mathlib results that
-postcomposition `(ihom K).map p` with an inner (resp. Kan) fibration $`p` is an inner (resp. Kan)
-fibration, proved by Jack McKoen and Joël Riou in
+postcomposition
+{forward_lean (ns := SSet)}`(CategoryTheory.ihom (K : SSet)).map (p : (E : SSet) ⟶ (B : SSet))` with
+an inner (resp. Kan) fibration $`p` is an inner (resp. Kan) fibration, proved by Jack McKoen and
+Joël Riou in
 {module}`Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Inner.PushoutProduct` and
 {module}`Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.PushoutProduct`.
 -/
@@ -202,7 +206,8 @@ lemma unitHomEquiv_symm_apply {K : SSet.{u}} (x : K _⦋0⦌) : (unitHomEquiv K)
   rfl
 
 /-- The map corresponding to the vertex of $`\operatorname{Fun}(X, Z)` given by
-`φ : 𝟙_ SSet ⟶ Fun(X, Z)` is the uncurried form {lean}`MonoidalClosed.uncurry' φ` of {lean}`φ`. -/
+$`\varphi : \mathbb{1}_{\mathrm{SSet}} \longrightarrow \operatorname{Fun}(X, Z)` is the uncurried
+form {lean}`MonoidalClosed.uncurry' φ` of {lean}`φ`. -/
 lemma ihomObj₀Equiv_unitHomEquiv (φ : 𝟙_ SSet ⟶ (ihom X).obj Z) :
     ihomObj₀Equiv X Z (unitHomEquiv _ φ) = MonoidalClosed.uncurry' φ := by
   have h : toUnit X ≫ φ = const (unitHomEquiv _ φ) := by
@@ -219,7 +224,7 @@ lemma ihomObj₀Equiv_symm_eq_unitHomEquiv (g : X ⟶ Z) :
 
 /-- The map corresponding to the image of a vertex {lean}`y` under
 $`b : Y \longrightarrow \operatorname{Fun}(X, Z)` is the restriction of the uncurried form of
-{lean}`b` to `X ⊗ {y}`. -/
+{lean}`b` to $`X \otimes \{y\}`. -/
 lemma ihomObj₀Equiv_app {Y : SSet.{u}} (b : Y ⟶ (ihom X).obj Z) (y : Y _⦋0⦌) :
     ihomObj₀Equiv X Z (b.app _ y) = lift (𝟙 X) (const y) ≫ uncurry b := by
   rw [ihomObj₀Equiv_apply, uncurry_eq, lift_whiskerLeft_assoc, const_comp]
@@ -398,9 +403,11 @@ variable {K E B : SSet.{u}} (p : E ⟶ B) (f : K ⟶ B)
 
 /-- The simplicial set $`\operatorname{Fun}_B(K, E)` of functors from {lean}`K` to {lean}`E` over
 $`f : K \longrightarrow B`, for a map $`p : E \longrightarrow B`: the fiber over the vertex
-{lean}`f` of the postcomposition map `(K ⟶[SSet] E) ⟶ (K ⟶[SSet] B)` with {lean}`p`. Its
-$`n`-simplices are the maps $`K \otimes \Delta[n] \longrightarrow E` whose composite with {lean}`p`
-is the projection to {lean}`K` followed by {lean}`f` ({forward}`SSet.ihomOver.objEquiv`). -/
+{lean}`f` of the postcomposition map
+$`(K \longrightarrow[\mathsf{SSet}] E) \longrightarrow (K \longrightarrow[\mathsf{SSet}] B)` with
+{lean}`p`. Its $`n`-simplices are the maps $`K \otimes \Delta[n] \longrightarrow E` whose composite
+with {lean}`p` is the projection to {lean}`K` followed by {lean}`f`
+({forward}`SSet.ihomOver.objEquiv`). -/
 def ihomOver : ((ihom K).obj E).Subcomplex :=
   fiber ((ihom K).map p) ((ihomObj₀Equiv K B).symm f)
 
@@ -418,8 +425,9 @@ abbrev coherentSections : ((ihom B).obj E).Subcomplex :=
 
 variable {p f}
 
-/-- A map `g : Z ⟶ (K ⟶[SSet] E)` lands in $`\operatorname{Fun}_B(K, E)` exactly when its uncurried
-form $`K \otimes Z \longrightarrow E` lies over {lean}`f`. -/
+/-- A map $`g : Z \longrightarrow (K \longrightarrow[\mathsf{SSet}] E)` lands in
+$`\operatorname{Fun}_B(K, E)` exactly when its uncurried form $`K \otimes Z \longrightarrow E` lies
+over {lean}`f`. -/
 lemma range_le_ihomOver_iff {Z : SSet.{u}} (g : Z ⟶ (ihom K).obj E) :
     Subcomplex.range g ≤ ihomOver p f ↔ uncurry g ≫ p = fst K Z ≫ f := by
   rw [ihomOver, range_le_fiber_iff, const_ihomObj₀Equiv_symm, eq_curry_iff, uncurry_natural_right]
@@ -516,9 +524,11 @@ lemma toPullbackObjObj_snd {L : SSet.{u}} {i : L ⟶ K}
     toPullbackObjObj (f := f) sq ≫ sq.snd = const ((ihomObj₀Equiv K B).symm f) :=
   sq.isPullback.lift_snd _ _ _
 
-/-- Restriction `pre i : Fun_B(K, E) ⟶ Fun_B(L, E)` is the base change of the pullback-hom map
-`Fun(K, E) ⟶ Fun(L, E) ×_{Fun(L, B)} Fun(K, B)` of {lean}`i` and {lean}`p` along
-{name}`toPullbackObjObj`. -/
+/-- Restriction
+$`\operatorname{pre}(i) : \operatorname{Fun}_B(K, E) \longrightarrow \operatorname{Fun}_B(L, E)` is
+the base change of the pullback-hom map
+$`\operatorname{Fun}(K, E) \longrightarrow \operatorname{Fun}(L, E) \times_{\operatorname{Fun}(L, B)} \operatorname{Fun}(K, B)`
+of {lean}`i` and {lean}`p` along {name}`toPullbackObjObj`. -/
 lemma isPullback_pre {L : SSet.{u}} {i : L ⟶ K}
     (sq : MonoidalClosed.internalHom.PullbackObjObj i p) :
     IsPullback (ihomOver p f).ι (pre i) sq.π (toPullbackObjObj sq) := by
@@ -604,7 +614,7 @@ lemma homEquiv_const_coe {Z : SSet.{u}} (g : {g : K ⟶ E // g ≫ p = f}) :
 
 /-- The functor over {lean}`f` corresponding to the image of a vertex {lean}`z` under
 $`\varphi : Z \longrightarrow \operatorname{Fun}_B(K, E)` is the restriction of the uncurried form
-of {lean}`φ` to `K ⊗ {z}`. -/
+of {lean}`φ` to $`K \otimes \{z\}`. -/
 lemma obj₀Equiv_app_coe {Z : SSet.{u}} (φ : Z ⟶ ihomOver p f) (z : Z _⦋0⦌) :
     (obj₀Equiv (φ.app _ z)).val = lift (𝟙 _) (const z) ≫ (homEquiv φ).val := by
   rw [obj₀Equiv_apply_coe, homEquiv_apply_coe, ← ihomObj₀Equiv_app, NatTrans.comp_app_apply]

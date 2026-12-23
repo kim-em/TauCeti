@@ -13,6 +13,8 @@ import TauCeti.Geometry.Convex.ConvexSpace.HornCylinder
 import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex
 import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 
+set_option doc.verso true
+
 /-!
 # The singular complex detects Serre fibrations
 
@@ -27,10 +29,12 @@ a map is a Serre fibration precisely when its singular map is a Kan fibration.
 
 ## References
 
-* J. Lurie, [*Kerodon*, Proposition 3.6.6.5](https://kerodon.net/tag/021V).
-* M. Hovey, *Model Categories*, pp. 79–80, for the horn and cylinder comparison.
-  Here we use `mem_serreFibrations_iff_cube` with `cylinderInclusion` and
-  `cylinderRetraction` from `TauCeti.Geometry.Convex.ConvexSpace.HornCylinder`.
+* J. Lurie, [_Kerodon_, Proposition 3.6.6.5](https://kerodon.net/tag/021V).
+* M. Hovey, _Model Categories_, pp. 79–80, for the horn and cylinder comparison. Here we use
+  {name (full := TauCeti.TopCat.mem_serreFibrations_iff_cube)}`mem_serreFibrations_iff_cube` with
+  {name (full := Convexity.StdSimplex.cylinderInclusion)}`cylinderInclusion` and
+  {name (full := Convexity.StdSimplex.cylinderRetraction)}`cylinderRetraction` from
+  {module}`TauCeti.Geometry.Convex.ConvexSpace.HornCylinder`.
 -/
 
 public section

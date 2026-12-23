@@ -8,11 +8,13 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Homotopy
 public import TauCeti.Topology.Homotopy.FiberHomotopyEquiv.Pair
 
+set_option doc.verso true
+
 /-!
 # Relative cubical chains and fibre homotopy equivalences
 
-A fibre homotopy equivalence over `B` induces a chain homotopy equivalence of relative
-normalized cubical chains, relative to the preimage of any subset of `B`. No openness,
+A fibre homotopy equivalence over $`B` induces a chain homotopy equivalence of relative
+normalized cubical chains, relative to the preimage of any subset of $`B`. No openness,
 closedness or cofibration assumption on that subset is needed: the inverse homotopies
 stay over the base and hence preserve its preimage.
 

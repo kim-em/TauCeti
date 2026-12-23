@@ -8,14 +8,17 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Zero.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Comparison.SingularToCubical
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison of cubical and simplicial chains in degree zero
 
 The zeroth homology with local coefficients is the colimit of the local system over the
 fundamental groupoid, both for the simplicial singular chains
-(`TauCeti.LocalCoefficientSystem.twistedHomology₀IsoColimit`) and for the normalized cubical
-chains (`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalHomology₀IsoColimit`).  The
+({name}`TauCeti.LocalCoefficientSystem.twistedHomology₀IsoColimit`) and for the normalized cubical
+chains ({name}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalHomology₀IsoColimit`).  The
 comparison chain maps between the two theories are compatible with these identifications: on
 zeroth homology they send the class of a coefficient at a point to the class of the same
 coefficient at the same point.  Hence the two colimit identifications are intertwined by the
@@ -23,22 +26,24 @@ comparison maps, and the comparison is the identity of the colimit.
 
 ## Main statements
 
-* `ιNormalizedTwistedCubicalHomology₀_comp_homologyMap_twistedCubicalToSingularMap` and
-  `ιTwistedHomology₀_comp_homologyMap_twistedSingularToCubicalMap` (in the namespace
-  `TauCeti.LocalCoefficientSystem`): the comparison maps send fibre classes to fibre classes.
-* `TauCeti.LocalCoefficientSystem.homologyMap_twistedCubicalToSingularMap_comp_isoColimit_hom`,
-  `TauCeti.LocalCoefficientSystem.homologyMap_twistedSingularToCubicalMap_comp_isoColimit_hom`:
+* {forward (full := TauCeti.LocalCoefficientSystem.ιNormalizedTwistedCubicalHomology₀_comp_homologyMap_twistedCubicalToSingularMap)}`ιNormalizedTwistedCubicalHomology₀_comp_homologyMap_twistedCubicalToSingularMap`
+  and
+  {forward (full := TauCeti.LocalCoefficientSystem.ιTwistedHomology₀_comp_homologyMap_twistedSingularToCubicalMap)}`ιTwistedHomology₀_comp_homologyMap_twistedSingularToCubicalMap`
+  (in the namespace {name}`TauCeti.LocalCoefficientSystem`): the comparison maps send fibre classes
+  to fibre classes.
+* {forward}`TauCeti.LocalCoefficientSystem.homologyMap_twistedCubicalToSingularMap_comp_isoColimit_hom`,
+  {forward}`TauCeti.LocalCoefficientSystem.homologyMap_twistedSingularToCubicalMap_comp_isoColimit_hom`:
   the compatibility of the two comparison maps with the colimit identifications.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* `TauCeti/AlgebraicTopology/Singular/Twisted/Zero.lean` and
-  `TauCeti/AlgebraicTopology/Singular/Cubical/LocalCoefficients/Zero/Basic.lean`: the two colimit
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* {module}`TauCeti.AlgebraicTopology.Singular.Twisted.Zero` and
+  {module}`TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Zero.Basic`: the two colimit
   identifications that are compared here.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters VII and XIV.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters VII and XIV.
 -/
 
 public section
@@ -55,8 +60,8 @@ namespace TauCeti.LocalCoefficientSystem
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, v} R X)
 
-/-- The comparison to simplicial chains sends the class of a coefficient in the fibre at `x` in
-zeroth cubical homology to the class of the same coefficient in zeroth simplicial homology. -/
+/-- The comparison to simplicial chains sends the class of a coefficient in the fibre at {lean}`x`
+in zeroth cubical homology to the class of the same coefficient in zeroth simplicial homology. -/
 @[reassoc (attr := simp)]
 theorem ιNormalizedTwistedCubicalHomology₀_comp_homologyMap_twistedCubicalToSingularMap (x : X) :
     ιNormalizedTwistedCubicalHomology₀ L x ≫
@@ -85,7 +90,7 @@ theorem ιNormalizedTwistedCubicalHomology₀_comp_homologyMap_twistedCubicalToS
       (normalizedTwistedCubicalToSingular_ofCube_const L x a)).trans
       (ConcreteCategory.congr_hom (ιTwistedHomology₀_def L x) a).symm
 
-/-- The comparison to cubical chains sends the class of a coefficient in the fibre at `x` in
+/-- The comparison to cubical chains sends the class of a coefficient in the fibre at {lean}`x` in
 zeroth simplicial homology to the class of the same coefficient in zeroth cubical homology. -/
 @[reassoc (attr := simp)]
 theorem ιTwistedHomology₀_comp_homologyMap_twistedSingularToCubicalMap (x : X) :
@@ -114,7 +119,7 @@ theorem ιTwistedHomology₀_comp_homologyMap_twistedSingularToCubicalMap (x : X
       (pOpcycles_comp_isoHomologyι₀_inv_ofCube L (ContinuousMap.const _ x) a)
 
 open Limits in
-/-- **The comparison to simplicial chains is compatible with the colimit identifications.** On
+/-- *The comparison to simplicial chains is compatible with the colimit identifications.* On
 zeroth homology it intertwines the identification of cubical homology with the colimit and the
 identification of simplicial homology with the colimit. -/
 @[reassoc (attr := simp)]
@@ -130,7 +135,7 @@ theorem homologyMap_twistedCubicalToSingularMap_comp_isoColimit_hom :
     ιNormalizedTwistedCubicalHomology₀_isoColimit_hom L (FundamentalGroupoid.mk x)]
 
 open Limits in
-/-- **The comparison to cubical chains is compatible with the colimit identifications.** On
+/-- *The comparison to cubical chains is compatible with the colimit identifications.* On
 zeroth homology it intertwines the identification of simplicial homology with the colimit and the
 identification of cubical homology with the colimit. -/
 @[reassoc (attr := simp)]

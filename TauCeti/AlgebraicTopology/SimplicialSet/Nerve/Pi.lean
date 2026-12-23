@@ -10,15 +10,17 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 
+set_option doc.verso true
+
 /-!
 # Nerves of categories of families
 
-A string of arrows between families is a family of strings of arrows. Thus the nerve of
-the category of `I`-indexed families in `C` is the product of copies of `nerve C`, with
+A string of arrows between families is a family of strings of arrows. Thus the nerve of the category
+of $`I`-indexed families in $`C` is the product of copies of $`\operatorname{nerve}(C)`, with
 projections induced by coordinate evaluation. This includes the empty family.
 
-The index type is in `Type`, so the comparison preserves the natural universe `max u v`
-of the nerve without imposing a relation between the object and morphism universes of `C`.
+The index type is in {lean}`Type`, so the comparison preserves the natural universe $`\max(u, v)`
+of the nerve without imposing a relation between the object and morphism universes of $`C`.
 -/
 
 public section

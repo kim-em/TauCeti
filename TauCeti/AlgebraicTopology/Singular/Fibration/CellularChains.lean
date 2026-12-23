@@ -11,103 +11,109 @@ public import TauCeti.AlgebraicTopology.Singular.Fibration.SerreLocalSystem
 public import TauCeti.AlgebraicTopology.Singular.Fibration.TopCell
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.LocalHomology
 public import TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first page of the Serre spectral sequence as cellular chains with local coefficients
 
-Let `p : E ⟶ B` be a Serre fibration and `C ⊆ B` a relative CW complex with skeleta `Xⁿ`. The
-fibre homology `b ↦ Hq(p⁻¹(b); R)` is a local coefficient system on `B` with path-transport
-monodromy (`TauCeti.TopCat.serreFiberLocalSystem`); write `Hq(F)` for its restriction to `C`
-(`TauCeti.TopCat.serreFiberLocalSystemOn`). This file identifies, in every degree, the first page
-of the Serre spectral sequence of `p` with the cellular chains of `C` with coefficients in `Hq(F)`:
+Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relative CW complex with
+skeleta $`X^n`. The fibre homology `b ↦ Hq(p⁻¹(b); R)` is a local coefficient system on $`B` with
+path-transport monodromy ({name}`TauCeti.TopCat.serreFiberLocalSystem`); write `Hq(F)` for its
+restriction to $`C` ({name}`TauCeti.TopCat.serreFiberLocalSystemOn`). This file identifies, in every
+degree, the first page of the Serre spectral sequence of $`p` with the cellular chains of $`C` with
+coefficients in `Hq(F)`:
 
 `E¹_{n,q} = Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))`
 
-(`TauCeti.TopCat.serreChainsIso`, and on the page itself
-`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup`). Cellular homology
-with these coefficients is the homology `Hn(C, D; Hq(F))` of `C` relative to its base
-(`TauCeti.twistedCellularSingularHomologyIso`), so this is the identification of the terms of the
-first page on which the classical computation `E²_{n,q} ≅ Hn(B; Hq(F))` of the second page rests.
-The comparison of the first differential with the cellular differential, which that computation
-also needs, is not made here; it is reduced to one statement for each pair of cells in
-`TauCeti.AlgebraicTopology.Singular.Fibration.Differential`.
+({forward}`TauCeti.TopCat.serreChainsIso`, and on the page itself
+{forward}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup`). Cellular
+homology with these coefficients is the homology `Hn(C, D; Hq(F))` of $`C` relative to its base
+({name}`TauCeti.twistedCellularSingularHomologyIso`), so this is the identification of the terms of
+the first page on which the classical computation `E²_{n,q} ≅ Hn(B; Hq(F))` of the second page
+rests. The comparison of the first differential with the cellular differential, which that
+computation also needs, is not made here; it is reduced to one statement for each pair of cells in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Fibration.Differential`.
 
-The identification is made cell by cell. Both sides are coproducts over the `n`-cells `j`, along
-the characteristic maps `χⱼ`:
+The identification is made cell by cell. Both sides are coproducts over the $`n`-cells $`j`, along
+the characteristic maps $`\chi_j`:
 
 * `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R)` is the coproduct of the groups `Hq+n(Pⱼ, ∂Pⱼ; R)` of the pullback
-  `Pⱼ` of `p` to the disk of `j`, relative to its part over the boundary sphere
-  (`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonPair`);
+  $`P_j` of $`p` to the disk of $`j`, relative to its part over the boundary sphere
+  ({name}`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonPair`);
 * `Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` is the coproduct of the groups `Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))` of the disk pair
   with the pulled-back coefficients
-  (`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`).
+  ({name}`TauCeti.isColimitCofanTwistedHomologyMapCharacteristicCellPairMap`).
 
-Over a single cell the two summands agree (`TauCeti.TopCat.cellDiskPullbackPairTwistedIso`): both
-are the fibre homology `Hq(p⁻¹(χⱼ(0)); R)` over the centre of the cell, the first by the
-computation of the relative homology of a fibration over a disk
-(`TauCeti.TopCat.cellDiskPullbackPairSingularHomologyIso`), the second because a local system on a
-disk is constant (`TauCeti.twistedHomologyDiskBoundaryPairIso`). The global isomorphism is the one
-induced on the coproducts, so it is characterized by its restriction to each cell
-(`TauCeti.TopCat.singularHomologyMap_cellDiskPullbackPairMap_comp_serreChainsIso_hom`).
+Over a single cell the two summands agree
+({forward}`TauCeti.TopCat.cellDiskPullbackPairTwistedIso`): both are the fibre homology
+`Hq(p⁻¹(χⱼ(0)); R)` over the centre of the cell, the first by the computation of the relative
+homology of a fibration over a disk
+({name}`TauCeti.TopCat.cellDiskPullbackPairSingularHomologyIso`), the second because a local system
+on a disk is constant ({name}`TauCeti.twistedHomologyDiskBoundaryPairIso`). The global isomorphism
+is the one induced on the coproducts, so it is characterized by its restriction to each cell
+({forward}`TauCeti.TopCat.singularHomologyMap_cellDiskPullbackPairMap_comp_serreChainsIso_hom`).
 
-The identification is compatible with localization at the centre `b = χⱼ(0)` of an `n`-cell `j`.
-On the first page, the localization along the fibre over `b`,
+The identification is compatible with localization at the centre $`b = \chi_j(0)` of an $`n`-cell
+$`j`. On the first page, the localization along the fibre over $`b`,
 `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ⟶ Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ ∖ {b}); R)`, is an isomorphism on the
-contribution of `j` and vanishes on those of the other `n`-cells
-(`TauCeti.AlgebraicTopology.Singular.Fibration.TopCell`); on cellular chains the localization
-`Hn(Xⁿ, Xⁿ⁻¹; Hq(F)) ⟶ Hn(Xⁿ, Xⁿ ∖ {b}; Hq(F))` at `b` does the same
-(`TauCeti.twistedCellularChainLocalization`). Identifying the two local homology groups through
-the contribution of `j` (`TauCeti.TopCat.serreLocalHomologyIso`), the two localizations correspond
-under `serreChainsIso`
-(`TauCeti.TopCat.serreChainsIso_hom_comp_twistedCellularChainLocalization`). So the coefficient of
-`j` of the cellular chain corresponding to a class of the first page is read off along the fibre
-over the centre of `j`, which is how the first differential can be compared with the cellular
-differential one target cell at a time.
+contribution of $`j` and vanishes on those of the other $`n`-cells
+({module}`TauCeti.AlgebraicTopology.Singular.Fibration.TopCell`); on cellular chains the
+localization `Hn(Xⁿ, Xⁿ⁻¹; Hq(F)) ⟶ Hn(Xⁿ, Xⁿ ∖ {b}; Hq(F))` at $`b` does the same
+({name}`TauCeti.twistedCellularChainLocalization`). Identifying the two local homology groups
+through the contribution of $`j` ({forward}`TauCeti.TopCat.serreLocalHomologyIso`), the two
+localizations correspond under {forward (full := TauCeti.TopCat.serreChainsIso)}`serreChainsIso`
+({forward}`TauCeti.TopCat.serreChainsIso_hom_comp_twistedCellularChainLocalization`). So the
+coefficient of $`j` of the cellular chain corresponding to a class of the first page is read off
+along the fibre over the centre of $`j`, which is how the first differential can be compared with
+the cellular differential one target cell at a time.
 
-The identification is natural in maps `f : E ⟶ E'` over `B` between Serre fibrations
-(`TauCeti.TopCat.serreChainsIso_hom_naturality`). On the side of the first page `f` acts by the map
-it induces on the consecutive stages of the skeletal filtrations; on the cellular chains it acts by
-the change of coefficients along the morphism of local systems of fibre homology
-`TauCeti.TopCat.serreFiberLocalSystemOnMap`, which is the map induced by `f` on the fibre over each
-point. Over a single cell both are the map of fibres over the centre of the cell
-(`TauCeti.TopCat.cellDiskPullbackPairTwistedIso_hom_naturality`). This is the compatibility on the
-first page that the naturality in the fibration of the classical computation
-`E²_{n,q} ≅ Hn(C, D; Hq(F))` of the second page requires, the cellular side being the naturality
-of cellular chains in the coefficients
-(`TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Naturality`).
+The identification is natural in maps $`f : E \longrightarrow E'` over $`B` between Serre fibrations
+({forward}`TauCeti.TopCat.serreChainsIso_hom_naturality`). On the side of the first page $`f` acts
+by the map it induces on the consecutive stages of the skeletal filtrations; on the cellular chains
+it acts by the change of coefficients along the morphism of local systems of fibre homology
+{name}`TauCeti.TopCat.serreFiberLocalSystemOnMap`, which is the map induced by $`f` on the fibre
+over each point. Over a single cell both are the map of fibres over the centre of the cell
+({forward}`TauCeti.TopCat.cellDiskPullbackPairTwistedIso_hom_naturality`). This is the compatibility
+on the first page that the naturality in the fibration of the classical computation
+`E²_{n,q} ≅ Hn(C, D; Hq(F))` of the second page requires, the cellular side being the naturality of
+cellular chains in the coefficients
+({module}`TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Naturality`).
 
 ## Main definitions
 
-* `TauCeti.TopCat.cellDiskPullbackPairTwistedIso`: `Hq+n(Pⱼ, ∂Pⱼ; R) ≅ Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))`.
-* `TauCeti.TopCat.serreChainsIso`:
+* {forward}`TauCeti.TopCat.cellDiskPullbackPairTwistedIso`:
+  `Hq+n(Pⱼ, ∂Pⱼ; R) ≅ Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))`.
+* {forward}`TauCeti.TopCat.serreChainsIso`:
   `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))`.
-* `TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup`: the object
-  `E¹_{n,q}` of the first page of the Serre spectral sequence is `Hn(Xⁿ, Xⁿ⁻¹; Hq(F))`.
-* `TauCeti.TopCat.serreLocalHomologyIso`: for the centre `b` of an `n`-cell,
+* {forward}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup`: the object
+  $`E^1_{n,q}` of the first page of the Serre spectral sequence is `Hn(Xⁿ, Xⁿ⁻¹; Hq(F))`.
+* {forward}`TauCeti.TopCat.serreLocalHomologyIso`: for the centre $`b` of an $`n`-cell,
   `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ ∖ {b}); R) ≅ Hn(Xⁿ, Xⁿ ∖ {b}; Hq(F))`.
 
 ## Main results
 
-* `TauCeti.TopCat.singularHomologyMap_cellDiskPullbackPairMap_comp_serreChainsIso_hom`:
-  on the contribution of the cell `j`, the identification is the one over the single cell,
-  followed by the map induced by the characteristic map of `j`.
-* `TauCeti.TopCat.singularHomologyMap_cellDiskPullbackPairMap_comp_serreLocalHomologyIso_hom`:
-  on the contribution of the cell `j`, the local homology isomorphism at its centre is the
+* {forward}`TauCeti.TopCat.singularHomologyMap_cellDiskPullbackPairMap_comp_serreChainsIso_hom`:
+  on the contribution of the cell $`j`, the identification is the one over the single cell,
+  followed by the map induced by the characteristic map of $`j`.
+* {forward}`TauCeti.TopCat.singularHomologyMap_cellDiskPullbackPairMap_comp_serreLocalHomologyIso_hom`:
+  on the contribution of the cell $`j`, the local homology isomorphism at its centre is the
   identification over the single cell, followed by the characteristic map and the localization.
-* `TauCeti.TopCat.serreChainsIso_hom_comp_twistedCellularChainLocalization`: the identification is
-  compatible with localization at the centre of a cell.
-* `TauCeti.TopCat.serreChainsIso_hom_naturality`: the identification is natural in maps of Serre
-  fibrations over the base, which act on the cellular chains through the maps they induce on the
-  fibre homology.
+* {forward}`TauCeti.TopCat.serreChainsIso_hom_comp_twistedCellularChainLocalization`: the
+  identification is compatible with localization at the centre of a cell.
+* {forward}`TauCeti.TopCat.serreChainsIso_hom_naturality`: the identification is natural in maps of
+  Serre fibrations over the base, which act on the cellular chains through the maps they induce on
+  the fibre homology.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 * A. Hatcher,
-  [*Spectral Sequences in Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
+  [_Spectral Sequences in Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf),
   Chapter 1, the proof of Theorem 1.3 (the second page with local coefficients).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Theorem 5.2.
 -/
 
@@ -126,11 +132,11 @@ namespace TopCat
 variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} [T2Space B] {C D : Set B} [RelCWComplex C D]
   (hp : serreFibrations p) (R : Type u) [Ring R]
 
-/-- **Over a single cell, the relative homology of a Serre fibration is the relative homology of
-the disk with coefficients in the fibre homology.** For an `n`-cell `j` with characteristic map
-`χⱼ`, the homology of the pullback `Pⱼ` of `p` to the disk of `j`, relative to its part over the
-boundary sphere, is `Hq+n(Pⱼ, ∂Pⱼ; R) ≅ Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))`. Both are identified with the
-fibre homology `Hq(p⁻¹(χⱼ(0)); R)` over the centre of the cell. -/
+/-- *Over a single cell, the relative homology of a Serre fibration is the relative homology of the
+disk with coefficients in the fibre homology.* For an {lean}`n`-cell {lean}`j` with characteristic
+map $`\chi_j`, the homology of the pullback $`P_j` of {lean}`p` to the disk of {lean}`j`, relative
+to its part over the boundary sphere, is `Hq+n(Pⱼ, ∂Pⱼ; R) ≅ Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))`. Both are
+identified with the fibre homology `Hq(p⁻¹(χⱼ(0)); R)` over the centre of the cell. -/
 def cellDiskPullbackPairTwistedIso (n q : ℕ) (j : cell C n) :
     (cellDiskPullbackPair p C n j).singularHomology (ModuleCat.of R R) (q + n) ≅
       (diskBoundaryPair.{u} n).twistedHomology
@@ -146,9 +152,10 @@ def cellDiskPullbackPairTwistedIso (n q : ℕ) (j : cell C n) :
       ((LocalCoefficientSystem.pullback (TopPair.Hom.fst (characteristicCellPairMap C j)).hom).obj
         (skeletonSystem C (serreFiberLocalSystemOn C R hp q) (n + 1)))).symm
 
-/-- `TauCeti.TopCat.cellDiskPullbackPairTwistedIso` is the identification of `Hq+n(Pⱼ, ∂Pⱼ; R)`
-with the fibre homology over the centre of the cell, followed by the inverse identification of
-`Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))` with the fibre of the coefficients over the centre of the disk. -/
+/-- {name}`TauCeti.TopCat.cellDiskPullbackPairTwistedIso` is the identification of
+`Hq+n(Pⱼ, ∂Pⱼ; R)` with the fibre homology over the centre of the cell, followed by the inverse
+identification of `Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))` with the fibre of the coefficients over the centre of the
+disk. -/
 lemma cellDiskPullbackPairTwistedIso_hom (n q : ℕ) (j : cell C n) :
     (cellDiskPullbackPairTwistedIso hp R n q j).hom =
       (cellDiskPullbackPairSingularHomologyIso hp R n q j).hom ≫
@@ -166,12 +173,13 @@ lemma cellDiskPullbackPairTwistedIso_hom (n q : ℕ) (j : cell C n) :
   (rfl)
 
 variable (C) in
-/-- **The first page of the Serre spectral sequence is the cellular chains with coefficients in the
-fibre homology.** For a Serre fibration `p : E ⟶ B` and a relative CW complex `C ⊆ B` with skeleta
-`Xⁿ`, `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))`, with coefficients in the local system
-of fibre homology `b ↦ Hq(p⁻¹(b); R)` with its path-transport monodromy. On the contribution of
-each `n`-cell it is `TauCeti.TopCat.cellDiskPullbackPairTwistedIso`
-(`TauCeti.TopCat.singularHomologyMap_cellDiskPullbackPairMap_comp_serreChainsIso_hom`). -/
+/-- *The first page of the Serre spectral sequence is the cellular chains with coefficients in the
+fibre homology.* For a Serre fibration $`p : E \longrightarrow B` and a relative CW complex
+$`C \subseteq B` with skeleta $`X^n`, `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))`, with
+coefficients in the local system of fibre homology `b ↦ Hq(p⁻¹(b); R)` with its path-transport
+monodromy. On the contribution of each {lean}`n`-cell it is
+{name}`TauCeti.TopCat.cellDiskPullbackPairTwistedIso`
+({forward}`TauCeti.TopCat.singularHomologyMap_cellDiskPullbackPairMap_comp_serreChainsIso_hom`). -/
 def serreChainsIso (n q : ℕ) :
     (preimageSkeletonPair p C n).singularHomology (ModuleCat.of R R) (q + n) ≅
       twistedCellularChainGroup.{u, u, u} C (serreFiberLocalSystemOn C R hp q) n :=
@@ -182,11 +190,11 @@ def serreChainsIso (n q : ℕ) :
         (serreFiberLocalSystemOn C R hp q) n))
 
 variable (C) in
-/-- **The identification of the first page with cellular chains, cell by cell.** On the
-contribution `Hq+n(Pⱼ, ∂Pⱼ; R)` of an `n`-cell `j`, the isomorphism
+/-- *The identification of the first page with cellular chains, cell by cell.* On the
+contribution `Hq+n(Pⱼ, ∂Pⱼ; R)` of an {lean}`n`-cell {lean}`j`, the isomorphism
 `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` is the identification
 `Hq+n(Pⱼ, ∂Pⱼ; R) ≅ Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))` over the cell, followed by the map induced by the
-characteristic map of `j`. -/
+characteristic map of {lean}`j`. -/
 @[reassoc (attr := simp)]
 theorem singularHomologyMap_cellDiskPullbackPairMap_comp_serreChainsIso_hom
     (n q : ℕ) (j : cell C n) :
@@ -199,11 +207,12 @@ theorem singularHomologyMap_cellDiskPullbackPairMap_comp_serreChainsIso_hom
     ).comp_coconePointUniqueUpToIso_hom _ ⟨j⟩
 
 variable (C) in
-/-- **The first page of the Serre spectral sequence is the cellular chains with coefficients in the
-fibre homology.** For a Serre fibration `p : E ⟶ B` and a relative CW complex `C ⊆ B`, the object
-of the first page (numbered `2`) of the Serre spectral sequence at `pq = (a, b)`, with `b = n - 1`
-and `a + b = -(q + n)`, is the cellular chain group `Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` with coefficients in the
-local system of fibre homology. In the classical indexing this is `E¹_{n,q}`. -/
+/-- *The first page of the Serre spectral sequence is the cellular chains with coefficients in the
+fibre homology.* For a Serre fibration $`p : E \longrightarrow B` and a relative CW complex
+$`C \subseteq B`, the object of the first page (numbered $`2`) of the Serre spectral sequence at
+`pq = (a, b)`, with $`b = n - 1` and $`a + b = -(q + n)`, is the cellular chain group
+`Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` with coefficients in the local system of fibre homology. In the classical
+indexing this is $`E^1_{n,q}`. -/
 def serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup (n q : ℕ) (pq : ℤ × ℤ)
     (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -(q + n : ℕ)) :
     ((serreSpectralSequence C p R).page 2).X pq ≅
@@ -216,9 +225,9 @@ def serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup (n q : ℕ) (pq 
 
 variable (C) in
 /-- The forward map of
-`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup`: the first-page
+{name}`TauCeti.TopCat.serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup`: the first-page
 identification of the filtered space, followed by the identification of the pair of consecutive
-stages with `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` and by `TauCeti.TopCat.serreChainsIso`. -/
+stages with $`(p^{-1}(X^n), p^{-1}(X^{n-1}))` and by {name}`TauCeti.TopCat.serreChainsIso`. -/
 lemma serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup_hom (n q : ℕ) (pq : ℤ × ℤ)
     (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -(q + n : ℕ)) :
     (serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup C hp R n q pq hb ha).hom =
@@ -236,12 +245,12 @@ lemma serreSpectralSequenceFirstPageXIsoTwistedCellularChainGroup_hom (n q : ℕ
 section Localization
 
 variable (C) in
-/-- **The local homology along the fibre over the centre of a cell, with coefficients in the fibre
-homology.** For the centre `b = χⱼ(0)` of an `n`-cell `j`, the local homology of `p⁻¹(Xⁿ)` along the
-fibre over `b` is the local homology of `Xⁿ` at `b` with coefficients in `Hq(F)`:
-`Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ ∖ {b}); R) ≅ Hn(Xⁿ, Xⁿ ∖ {b}; Hq(F))`. Both are identified with the
-contribution of `j` to the cellular chains, through the localizations at `b`, and the two
-contributions are identified by `TauCeti.TopCat.cellDiskPullbackPairTwistedIso`. -/
+/-- *The local homology along the fibre over the centre of a cell, with coefficients in the fibre
+homology.* For the centre $`b = \chi_j(0)` of an {lean}`n`-cell {lean}`j`, the local homology of
+$`p^{-1}(X^n)` along the fibre over $`b` is the local homology of $`X^n` at $`b` with coefficients
+in `Hq(F)`: `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ ∖ {b}); R) ≅ Hn(Xⁿ, Xⁿ ∖ {b}; Hq(F))`. Both are identified with
+the contribution of {lean}`j` to the cellular chains, through the localizations at $`b`, and the two
+contributions are identified by {name}`TauCeti.TopCat.cellDiskPullbackPairTwistedIso`. -/
 def serreLocalHomologyIso (n q : ℕ) (j : cell C n) (x : skeletonObj C (n + 1))
     (hx : (x : B) = map n j 0) :
     (preimageSkeletonComplFiberPair p C n (map n j 0)).singularHomology (ModuleCat.of R R)
@@ -263,12 +272,12 @@ def serreLocalHomologyIso (n q : ℕ) (j : cell C n) (x : skeletonObj C (n + 1))
         (hx ▸ map_zero_notMem_skeletonLT j))
 
 variable (C) in
-/-- **The local homology isomorphism over the centre of a cell, on the contribution of the cell.**
-On the contribution `Hq+n(Pⱼ, ∂Pⱼ; R)` of the `n`-cell `j`, mapped to
-`Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ ∖ {b}); R)` for the centre `b = χⱼ(0)`,
-`TauCeti.TopCat.serreLocalHomologyIso` is the identification
+/-- *The local homology isomorphism over the centre of a cell, on the contribution of the cell.*
+On the contribution `Hq+n(Pⱼ, ∂Pⱼ; R)` of the {lean}`n`-cell {lean}`j`, mapped to
+`Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ ∖ {b}); R)` for the centre $`b = \chi_j(0)`,
+{name}`TauCeti.TopCat.serreLocalHomologyIso` is the identification
 `Hq+n(Pⱼ, ∂Pⱼ; R) ≅ Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))` over the cell, followed by the map induced by the
-characteristic map of `j` and the localization of cellular chains at `b`. -/
+characteristic map of {lean}`j` and the localization of cellular chains at $`b`. -/
 @[reassoc]
 theorem singularHomologyMap_cellDiskPullbackPairMap_comp_serreLocalHomologyIso_hom
     (n q : ℕ) (j : cell C n) (x : skeletonObj C (n + 1)) (hx : (x : B) = map n j 0) :
@@ -285,13 +294,15 @@ theorem singularHomologyMap_cellDiskPullbackPairMap_comp_serreLocalHomologyIso_h
     IsIso.hom_inv_id_assoc]
 
 variable (C) in
-/-- **The identification of the first page with cellular chains is compatible with localization at
-the centre of a cell.** For the centre `b = χⱼ(0)` of an `n`-cell `j`, the isomorphism
-`Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` of `TauCeti.TopCat.serreChainsIso`, followed by
-the localization `Hn(Xⁿ, Xⁿ⁻¹; Hq(F)) ⟶ Hn(Xⁿ, Xⁿ ∖ {b}; Hq(F))` of cellular chains at `b`, is the
-localization `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ⟶ Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ ∖ {b}); R)` along the fibre over
-`b`, followed by `TauCeti.TopCat.serreLocalHomologyIso`. So the coefficient of `j` of the image of a
-class under `serreChainsIso` is read off from the class along the fibre over the centre of `j`. -/
+/-- *The identification of the first page with cellular chains is compatible with localization at
+the centre of a cell.* For the centre $`b = \chi_j(0)` of an {lean}`n`-cell {lean}`j`, the
+isomorphism `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` of
+{name}`TauCeti.TopCat.serreChainsIso`, followed by the localization
+`Hn(Xⁿ, Xⁿ⁻¹; Hq(F)) ⟶ Hn(Xⁿ, Xⁿ ∖ {b}; Hq(F))` of cellular chains at $`b`, is the localization
+`Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ⟶ Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ ∖ {b}); R)` along the fibre over $`b`, followed
+by {name}`TauCeti.TopCat.serreLocalHomologyIso`. So the coefficient of {lean}`j` of the image of a
+class under {name}`serreChainsIso` is read off from the class along the fibre over the centre of
+{lean}`j`. -/
 theorem serreChainsIso_hom_comp_twistedCellularChainLocalization (n q : ℕ) (j : cell C n)
     (x : skeletonObj C (n + 1)) (hx : (x : B) = map n j 0) :
     (serreChainsIso C hp R n q).hom ≫
@@ -325,8 +336,8 @@ variable {E' : _root_.TopCat.{u}} {p' : E' ⟶ B} {f : E ⟶ E'} (hp' : serreFib
 
 omit [T2Space B] in
 include hf in
-/-- Moving the map of fibres induced by `f` across the identification of the fibre homology over
-two equal points `b = b'`. -/
+/-- Moving the map of fibres induced by {lean}`f` across the identification of the fibre homology
+over two equal points $`b = b'`. -/
 private lemma map_preimageMap_comp_eqToHom (q : ℕ) {b b' : B} (h : b = b') :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) q).obj (ModuleCat.of R R)).map
         (f.preimageMap hf {b}) ≫
@@ -343,9 +354,10 @@ private lemma map_preimageMap_comp_eqToHom (q : ℕ) {b b' : B} (h : b = b') :
   subst h
   simp
 
-/-- At the centre of the disk of an `n`-cell `j`, the pullback along the characteristic map of the
-morphism of local systems induced by `f` is the map of fibres over `χⱼ(0)`, read through the
-identification of the pulled-back system at the centre with the fibre homology over `χⱼ(0)`. -/
+/-- At the centre of the disk of an {lean}`n`-cell {lean}`j`, the pullback along the characteristic
+map of the morphism of local systems induced by {lean}`f` is the map of fibres over $`\chi_j(0)`,
+read through the identification of the pulled-back system at the centre with the fibre homology over
+$`\chi_j(0)`. -/
 @[reassoc]
 private lemma map_preimageMap_comp_eqToHom_diskCenter (n q : ℕ) (j : cell C n) :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} R) q).obj (ModuleCat.of R R)).map
@@ -369,12 +381,12 @@ private lemma map_preimageMap_comp_eqToHom_diskCenter (n q : ℕ) (j : cell C n)
   exact map_preimageMap_comp_eqToHom hp R hp' hf q
     (coe_characteristicCellPairMap_fst_diskCenter C j).symm
 
-/-- **Over a single cell, the identification with the homology of the disk is natural in maps over
-the base.** For a map `f` over `B` between Serre fibrations, the identifications
-`Hq+n(Pⱼ, ∂Pⱼ; R) ≅ Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))` of `TauCeti.TopCat.cellDiskPullbackPairTwistedIso`
-carry the map induced by `f` on the pullbacks to the disk of the cell `j` to the change of
-coefficients along the pullback to the disk of the morphism of local systems
-`TauCeti.TopCat.serreFiberLocalSystemOnMap` induced by `f`. -/
+/-- *Over a single cell, the identification with the homology of the disk is natural in maps over
+the base.* For a map {lean}`f` over {lean}`B` between Serre fibrations, the identifications
+`Hq+n(Pⱼ, ∂Pⱼ; R) ≅ Hn(Dⁿ, Sⁿ⁻¹; χⱼ*Hq(F))` of {name}`TauCeti.TopCat.cellDiskPullbackPairTwistedIso`
+carry the map induced by {lean}`f` on the pullbacks to the disk of the cell {lean}`j` to the change
+of coefficients along the pullback to the disk of the morphism of local systems
+{name}`TauCeti.TopCat.serreFiberLocalSystemOnMap` induced by {lean}`f`. -/
 @[reassoc]
 theorem cellDiskPullbackPairTwistedIso_hom_naturality (n q : ℕ) (j : cell C n) :
     TopPair.singularHomologyMap (cellDiskPullbackPairHom hf n j) (ModuleCat.of R R) (q + n) ≫
@@ -396,13 +408,13 @@ theorem cellDiskPullbackPairTwistedIso_hom_naturality (n q : ℕ) (j : cell C n)
     map_preimageMap_comp_eqToHom_diskCenter_assoc hp R hp' hf]
 
 variable (C) in
-/-- **The identification of the first page with cellular chains is natural in maps over the
-base.** For a map `f : E ⟶ E'` with `f ≫ p' = p` between Serre fibrations over `B`, the
-isomorphisms `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` of
-`TauCeti.TopCat.serreChainsIso` carry the map induced by `f` on the consecutive stages of the
-skeletal filtrations to the map of cellular chain groups induced by the morphism of local systems
-of fibre homology `TauCeti.TopCat.serreFiberLocalSystemOnMap`, which acts on the fibre over each
-point of `C` by the map induced by `f`. -/
+/-- *The identification of the first page with cellular chains is natural in maps over the base.*
+For a map $`f : E \longrightarrow E'` with $`f \gg p' = p` between Serre fibrations over {lean}`B`,
+the isomorphisms `Hq+n(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹); R) ≅ Hn(Xⁿ, Xⁿ⁻¹; Hq(F))` of
+{name}`TauCeti.TopCat.serreChainsIso` carry the map induced by {lean}`f` on the consecutive stages
+of the skeletal filtrations to the map of cellular chain groups induced by the morphism of local
+systems of fibre homology {name}`TauCeti.TopCat.serreFiberLocalSystemOnMap`, which acts on the fibre
+over each point of {lean}`C` by the map induced by {lean}`f`. -/
 @[reassoc]
 theorem serreChainsIso_hom_naturality (n q : ℕ) :
     TopPair.singularHomologyMap

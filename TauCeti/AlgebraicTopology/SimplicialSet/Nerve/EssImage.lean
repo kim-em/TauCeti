@@ -10,50 +10,57 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 public import Mathlib.CategoryTheory.Monoidal.Closed.Ideal
 public import TauCeti.AlgebraicTopology.Quasicategory.HomotopyCategory
 public import TauCeti.AlgebraicTopology.SimplicialSet.StrictSegal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential image of the nerve
 
 A simplicial set is isomorphic to the nerve of a category exactly when it is strict Segal
-(`SSet.mem_essImage_nerveFunctor_iff`): nerves are strict Segal, and conversely a strict Segal
-simplicial set `X` is the nerve of its homotopy category `X.HomotopyCategory`. Equivalently, the
-unit `X ⟶ nerve X.HomotopyCategory` of Mathlib's adjunction `nerveAdjunction` is an isomorphism
-exactly when `X` is strict Segal (`SSet.isIso_nerveAdjunction_unit_app_iff`).
+({forward}`SSet.mem_essImage_nerveFunctor_iff`): nerves are strict Segal, and conversely a strict
+Segal simplicial set $`X` is the nerve of its homotopy category {name}`SSet.HomotopyCategory` of
+$`X`. Equivalently, the unit $`X \to \operatorname{nerve}(\operatorname{HomotopyCategory}(X))` of
+Mathlib's adjunction {name (full := CategoryTheory.nerveAdjunction)}`nerveAdjunction` is an
+isomorphism exactly when $`X` is strict Segal ({forward}`SSet.isIso_nerveAdjunction_unit_app_iff`).
 
 The point is that the morphisms of the homotopy category of a strict Segal simplicial set are
-exactly its edges (`SSet.HomotopyCategory.homMk_bijective`). A strict Segal simplicial set is a
-quasicategory (Mathlib's `SSet.StrictSegal.quasicategory'`), so every morphism of its homotopy
-category is represented by an edge (`SSet.HomotopyCategory.homMk_surjective`), and two edges that
-represent the same morphism are related by a triangle whose spine is an identity followed by the
-first edge (`SSet.HomotopyCategory.homMk_eq_homMk_iff`). In a strict Segal simplicial set that
-triangle is degenerate, so the two edges are equal.
+exactly its edges ({forward}`SSet.HomotopyCategory.homMk_bijective`). A strict Segal simplicial set
+is a quasicategory (Mathlib's {name}`SSet.StrictSegal.quasicategory'`), so every morphism of its
+homotopy category is represented by an edge ({name}`SSet.HomotopyCategory.homMk_surjective`), and
+two edges that represent the same morphism are related by a triangle whose spine is an identity
+followed by the first edge ({name}`SSet.HomotopyCategory.homMk_eq_homMk_iff`). In a strict Segal
+simplicial set that triangle is degenerate, so the two edges are equal.
 
-Hence the morphism from the `2`-truncation of `X` to the `2`-truncated nerve of its homotopy
+Hence the morphism from the $`2`-truncation of $`X` to the $`2`-truncated nerve of its homotopy
 category that corresponds to the identity functor under Mathlib's
-`SSet.Truncated.HomotopyCategory.functorEquiv` is bijective on edges, so it is an isomorphism
-(`SSet.Truncated.isIso_of_bijective_app_one`). Strict Segal simplicial sets and nerves are
-`2`-coskeletal, which extends the isomorphism to all dimensions.
+{name}`SSet.Truncated.HomotopyCategory.functorEquiv` is bijective on edges, so it is an isomorphism
+({name}`SSet.Truncated.isIso_of_bijective_app_one`). Strict Segal simplicial sets and nerves are
+$`2`-coskeletal, which extends the isomorphism to all dimensions.
 
 ## Main results
 
-* `SSet.HomotopyCategory.homMk_bijective`: in a strict Segal simplicial set, the edges from `x` to
-  `y` are the morphisms from `x` to `y` in the homotopy category.
-* `SSet.isIso_homToNerveMk_id`: for strict Segal `X`, the morphism from the `2`-truncation of `X`
-  to the `2`-truncated nerve of `X.HomotopyCategory` given by the identity functor is an
-  isomorphism.
-* `SSet.mem_essImage_nerveFunctor_iff`: a simplicial set is isomorphic to the nerve of a category
-  exactly when it is strict Segal.
-* `SSet.isIso_nerveAdjunction_unit_app_iff`: the unit of `nerveAdjunction` at `X` is an isomorphism
-  exactly when `X` is strict Segal.
-* `SSet.exponentialIdeal_nerveFunctor`: nerves form an exponential ideal, since the homotopy
-  category functor preserves binary products. Hence every function complex `Fun(X, N C)` into a
-  nerve is strict Segal (`SSet.isStrictSegal_ihom_nerve`).
-* `SSet.nerveHomotopyCategoryEquiv C`: the equivalence `ho (N C) ≌ C` given by the counit of
-  `nerveAdjunction`, natural in `C`.
+* {forward}`SSet.HomotopyCategory.homMk_bijective`: in a strict Segal simplicial set, the edges from
+  $`x` to $`y` are the morphisms from $`x` to $`y` in the homotopy category.
+* {forward}`SSet.isIso_homToNerveMk_id`: for strict Segal $`X`, the morphism from the
+  $`2`-truncation of $`X` to the $`2`-truncated nerve of $`\operatorname{HomotopyCategory}(X)` given
+  by the identity functor is an isomorphism.
+* {forward}`SSet.mem_essImage_nerveFunctor_iff`: a simplicial set is isomorphic to the nerve of a
+  category exactly when it is strict Segal.
+* {forward}`SSet.isIso_nerveAdjunction_unit_app_iff`: the unit of
+  {name (full := CategoryTheory.nerveAdjunction)}`nerveAdjunction` at $`X` is an isomorphism exactly
+  when $`X` is strict Segal.
+* {forward}`SSet.exponentialIdeal_nerveFunctor`: nerves form an exponential ideal, since the
+  homotopy category functor preserves binary products. Hence every function complex
+  $`\operatorname{Fun}(X, N(C))` into a nerve is strict Segal
+  ({forward}`SSet.isStrictSegal_ihom_nerve`).
+* {forward}`SSet.nerveHomotopyCategoryEquiv` $`C`: the equivalence
+  $`\operatorname{ho}(N(C)) \simeq C` given by the counit of
+  {name (full := CategoryTheory.nerveAdjunction)}`nerveAdjunction`, natural in $`C`.
 
 ## References
 
-* G. Segal, *Classifying spaces and spectral sequences*, Publ. Math. IHÉS 34 (1968), 105--112.
+* G. Segal, _Classifying spaces and spectral sequences_, Publ. Math. IHÉS 34 (1968), 105--112.
 -/
 
 public section
@@ -74,14 +81,14 @@ lemma homMk_injective {x y : X _⦋0⦌} :
     Function.Injective (homMk : Edge x y → (mk x ⟶ mk y)) := fun e e' h ↦
   (Edge.CompStruct.idComp e).eq_of_isStrictSegal ((homMk_eq_homMk_iff e e').1 h).some
 
-/-- In a strict Segal simplicial set, the edges from `x` to `y` are exactly the morphisms from `x`
-to `y` in the homotopy category. -/
+/-- In a strict Segal simplicial set, the edges from {lean}`x` to {lean}`y` are exactly the
+morphisms from {lean}`x` to {lean}`y` in the homotopy category. -/
 theorem homMk_bijective {x y : X _⦋0⦌} :
     Function.Bijective (homMk : Edge x y → (mk x ⟶ mk y)) :=
   ⟨homMk_injective, homMk_surjective⟩
 
 /-- In a strict Segal simplicial set, two edges define the same arrow of the homotopy category
-exactly when they are equal as `1`-simplices. -/
+exactly when they are equal as $`1`-simplices. -/
 lemma arrowMk_homMk_eq_arrowMk_homMk_iff {x y x' y' : X _⦋0⦌} {e : Edge x y}
     {e' : Edge x' y'} : Arrow.mk (homMk e) = Arrow.mk (homMk e') ↔ e.edge = e'.edge := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -95,8 +102,8 @@ lemma arrowMk_homMk_eq_arrowMk_homMk_iff {x y x' y' : X _⦋0⦌} {e : Edge x y}
 end HomotopyCategory
 
 open HomotopyCategory in
-/-- For a strict Segal simplicial set `X`, the morphism from the `2`-truncation of `X` to the
-`2`-truncated nerve of its homotopy category corresponding to the identity functor is an
+/-- For a strict Segal simplicial set {lean}`X`, the morphism from the $`2`-truncation of {lean}`X`
+to the $`2`-truncated nerve of its homotopy category corresponding to the identity functor is an
 isomorphism. -/
 instance isIso_homToNerveMk_id :
     IsIso (Truncated.HomotopyCategory.homToNerveMk (𝟭 X.HomotopyCategory)) := by
@@ -115,7 +122,8 @@ instance isIso_homToNerveMk_id :
     exact ⟨e.edge, Truncated.HomotopyCategory.homToNerveMk_app_edge _ e.toTruncated⟩
 
 /-- A simplicial set is isomorphic to the nerve of a category exactly when it is strict Segal. See
-`SSet.isIso_nerveAdjunction_unit_app_iff` for the isomorphism `X ≅ nerve X.HomotopyCategory`. -/
+{forward}`SSet.isIso_nerveAdjunction_unit_app_iff` for the isomorphism
+{lean}`X ≅ nerve X.HomotopyCategory`. -/
 @[simp]
 theorem mem_essImage_nerveFunctor_iff {X : SSet.{u}} :
     nerveFunctor.{u, u}.essImage X ↔ X.IsStrictSegal := by
@@ -127,24 +135,26 @@ theorem mem_essImage_nerveFunctor_iff {X : SSet.{u}} :
       (asIso (Truncated.HomotopyCategory.homToNerveMk (𝟭 X.HomotopyCategory))) ≪≫
     (Nerve.cosk₂Iso.app (Cat.of X.HomotopyCategory)).symm).symm
 
-/-- The unit `X ⟶ nerve X.HomotopyCategory` of the adjunction between simplicial sets and
-categories is an isomorphism exactly when `X` is strict Segal. -/
+/-- The unit {lean}`X ⟶ nerve X.HomotopyCategory` of the adjunction between simplicial sets and
+categories is an isomorphism exactly when {lean}`X` is strict Segal. -/
 theorem isIso_nerveAdjunction_unit_app_iff {X : SSet.{u}} :
     IsIso (nerveAdjunction.unit.app X) ↔ X.IsStrictSegal :=
   nerveAdjunction.isIso_unit_app_iff_mem_essImage.trans mem_essImage_nerveFunctor_iff
 
-/-- The unit `X ⟶ nerve X.HomotopyCategory` of the adjunction between simplicial sets and
-categories is an isomorphism when `X` is strict Segal. -/
+/-- The unit {lean}`X ⟶ nerve X.HomotopyCategory` of the adjunction between simplicial sets and
+categories is an isomorphism when {lean}`X` is strict Segal. -/
 instance isIso_nerveAdjunction_unit_app : IsIso (nerveAdjunction.unit.app X) :=
   isIso_nerveAdjunction_unit_app_iff.2 ‹_›
 
-/-- The homotopy category of the nerve of a category `C` is equivalent to `C`, through the counit
-`ho (N C) ≅ C` of the adjunction between simplicial sets and categories. -/
+/-- The homotopy category of the nerve of a category {lean}`C` is equivalent to {lean}`C`, through
+the counit $`\operatorname{ho}(N(C)) \cong C` of the adjunction between simplicial sets and
+categories. -/
 noncomputable def nerveHomotopyCategoryEquiv (C : Type u) [Category.{u} C] :
     (nerve C).HomotopyCategory ≌ C :=
   Cat.equivOfIso (nerveFunctorCompHoFunctorIso.app (Cat.of C))
 
-/-- The equivalence `ho (N C) ≌ C` is natural in `C`: it turns `ho (N F)` into `F`. -/
+/-- The equivalence $`\operatorname{ho}(N(C)) \simeq C` is natural in {lean}`C`: it turns
+$`\operatorname{ho}(N(F))` into {lean}`F`. -/
 lemma mapHomotopyCategory_nerveMap_comp_nerveHomotopyCategoryEquiv_functor {C D : Type u}
     [Category.{u} C] [Category.{u} D] (F : C ⥤ D) :
     mapHomotopyCategory (nerveMap F) ⋙ (nerveHomotopyCategoryEquiv D).functor =
@@ -159,8 +169,8 @@ instance exponentialIdeal_nerveFunctor : ExponentialIdeal nerveFunctor.{u, u} :=
     inferInstanceAs (Limits.PreservesLimitsOfShape (Discrete Limits.WalkingPair) hoFunctor)
   inferInstance
 
-/-- A function complex `Fun(X, N C)` into the nerve of a category is strict Segal: it is isomorphic
-to a nerve, as nerves form an exponential ideal. -/
+/-- A function complex $`\operatorname{Fun}(X, N(C))` into the nerve of a category is strict Segal:
+it is isomorphic to a nerve, as nerves form an exponential ideal. -/
 instance isStrictSegal_ihom_nerve (X : SSet.{u}) (C : Type u) [Category.{u} C] :
     ((ihom X).obj (nerve C)).IsStrictSegal :=
   mem_essImage_nerveFunctor_iff.1

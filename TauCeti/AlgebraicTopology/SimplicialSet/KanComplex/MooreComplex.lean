@@ -9,70 +9,79 @@ public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.AlgebraicTopology.DoldKan.ModuleCat
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.SimplicialGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of simplicial modules
 
-Let `G` be a simplicial module over a ring `R`, for instance a simplicial abelian group regarded as
-a simplicial `ℤ`-module. Its underlying simplicial set `G ⋙ forget (ModuleCat R)` is a Kan complex
-(`CategoryTheory.SimplicialObject.kanComplex_comp_forget_moduleCat`), so it has combinatorial
-homotopy groups `SSet.KanComplex.π (n + 1) (G ⋙ forget (ModuleCat R)) 0` at the vertex `0`, and a
-pointed set of path components `SSet.KanComplex.π 0 (G ⋙ forget (ModuleCat R)) 0`. This file
-identifies them with the homology of the normalized Moore complex `N(G)`, naturally in `G`:
+Let $`G` be a simplicial module over a ring $`R`, for instance a simplicial abelian group regarded
+as a simplicial $`\mathbb{Z}`-module. Its underlying simplicial set
+$`G \ggg \operatorname{forget}(\operatorname{ModuleCat}(R))` is a Kan complex
+({name}`CategoryTheory.SimplicialObject.kanComplex_comp_forget_moduleCat`), so it has combinatorial
+homotopy groups $`\pi_{n+1}(G \ggg \operatorname{forget}(\operatorname{ModuleCat}(R)), 0)` at the
+vertex $`0`, and a pointed set of path components
+$`\pi_0(G \ggg \operatorname{forget}(\operatorname{ModuleCat}(R)), 0)`. This file identifies them
+with the homology of the normalized Moore complex $`N(G)`, naturally in $`G`:
 
-`π_{n+1}(G, 0) ≃+ H_{n+1}(N(G))`, `π₀(G, 0) ≃ H₀(N(G))`
+$`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(N(G))`, $`\pi_0(G, 0) \simeq H_0(N(G))`
 
-(`CategoryTheory.SimplicialObject.piAddEquivNormalizedMooreComplexHomology`,
-`CategoryTheory.SimplicialObject.piZeroEquivNormalizedMooreComplexHomology`), and likewise with the
-homology of the alternating face map complex `C(G)`, the unnormalized complex
-(`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology`,
-`CategoryTheory.SimplicialObject.piZeroEquivAlternatingFaceMapComplexHomology`).
+({forward}`CategoryTheory.SimplicialObject.piAddEquivNormalizedMooreComplexHomology`,
+{forward}`CategoryTheory.SimplicialObject.piZeroEquivNormalizedMooreComplexHomology`), and likewise
+with the homology of the alternating face map complex $`C(G)`, the unnormalized complex
+({forward}`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology`,
+{forward}`CategoryTheory.SimplicialObject.piZeroEquivAlternatingFaceMapComplexHomology`).
 
-The identification is elementary. A pointed `(n + 1)`-simplex of `G` at `0` is an element
-`g ∈ G_{n+1}` all of whose faces vanish (`CategoryTheory.SimplicialObject.ptSimplexEquiv`), that
-is, a cycle of `N(G)` of degree `n + 1`. If two such simplices `p` and `q` are the faces `0` and `1`
-of an `(n + 2)`-simplex `y` whose other faces vanish, then `p - q` is the boundary of `y`; so
-homotopic pointed simplices have the same homology class. The product of the classes of `p` and
-`q` is witnessed by the simplex `s_{n+1} p + s_n q`, so it is the class of the sum `p + q`
-(`CategoryTheory.SimplicialObject.mk_mul_mk_eq_mk_add`).
+The identification is elementary. A pointed $`(n + 1)`-simplex of $`G` at $`0` is an element
+$`g \in G_{n+1}` all of whose faces vanish
+({forward}`CategoryTheory.SimplicialObject.ptSimplexEquiv`), that is, a cycle of $`N(G)` of degree
+$`n + 1`. If two such simplices $`p` and $`q` are the faces $`0` and $`1` of an $`(n + 2)`-simplex
+$`y` whose other faces vanish, then $`p - q` is the boundary of $`y`; so homotopic pointed simplices
+have the same homology class. The product of the classes of $`p` and $`q` is witnessed by the
+simplex $`s_{n+1} p + s_n q`, so it is the class of the sum $`p + q`
+({forward}`CategoryTheory.SimplicialObject.mk_mul_mk_eq_mk_add`).
 
-The comparison is made with `C(G)`, whose terms are the modules `G_n` themselves, through
-Mathlib's Dold–Kan projector `AlgebraicTopology.DoldKan.PInfty`: a chain endomorphism of `C(G)`
-homotopic to the identity, whose values have vanishing faces `δᵢ` for `i ≥ 1`, and which fixes
-such elements. So every homology class of `C(G)` is represented by a pointed simplex, and a
-pointed simplex `g` that is a boundary `d y` in `C(G)` is the face `δ₀` of `PInfty y`, whose other
-faces vanish, so it is homotopic to the constant simplex. The passage to `N(G)` is then the
-homotopy equivalence
-`AlgebraicTopology.DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex`, in the
-form `CategoryTheory.SimplicialObject.toNormalizedMooreComplexHomology`; this and the elementwise
-facts about `C(G)` and `PInfty` are in `TauCeti.AlgebraicTopology.DoldKan.ModuleCat`. In degree
-zero a homotopy of vertices restricts to an edge, whose boundary is their difference, and
-conversely an edge `e` with `d e = p - q` is corrected to the edge `e + s₀ (q - δ₁ e)` from `q`
-to `p`.
+The comparison is made with $`C(G)`, whose terms are the modules $`G_n` themselves, through
+Mathlib's Dold–Kan projector {name}`AlgebraicTopology.DoldKan.PInfty`: a chain endomorphism of
+$`C(G)` homotopic to the identity, whose values have vanishing faces $`\delta_i` for $`i \ge 1`, and
+which fixes such elements. So every homology class of $`C(G)` is represented by a pointed simplex,
+and a pointed simplex $`g` that is a boundary $`d y` in $`C(G)` is the face $`\delta_0` of
+{name}`AlgebraicTopology.DoldKan.PInfty` applied to $`y`, whose other faces vanish, so it is
+homotopic to the constant simplex. The passage to $`N(G)` is then the homotopy equivalence
+{name}`AlgebraicTopology.DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex`, in
+the form {name}`CategoryTheory.SimplicialObject.toNormalizedMooreComplexHomology`; this and the
+elementwise facts about $`C(G)` and {name (full := AlgebraicTopology.DoldKan.PInfty)}`PInfty` are in
+{module}`TauCeti.AlgebraicTopology.DoldKan.ModuleCat`. In degree zero a homotopy of vertices
+restricts to an edge, whose boundary is their difference, and conversely an edge $`e` with
+$`d e = p - q` is corrected to the edge $`e + s_0(q - \delta_1 e)` from $`q` to $`p`.
 
 ## Main declarations
 
-* `CategoryTheory.SimplicialObject.ptSimplexEquiv`: pointed `(n + 1)`-simplices of `G` at `0` are
-  the elements of `G_{n+1}` all of whose faces vanish.
-* `CategoryTheory.SimplicialObject.mk_mul_mk_eq_mk_add`: the product of the classes of two pointed
-  simplices is the class of their sum.
-* `CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology`: the isomorphism
-  `π_{n+1}(G, 0) ≃+ H_{n+1}(C(G))`, with its value on a class
-  (`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology_mk`) and its
-  naturality (`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology_map`).
-* `CategoryTheory.SimplicialObject.piAddEquivNormalizedMooreComplexHomology`: the isomorphism
-  `π_{n+1}(G, 0) ≃+ H_{n+1}(N(G))`, with its value on a class represented by a normalized cycle
-  (`CategoryTheory.SimplicialObject.piAddEquivNormalizedMooreComplexHomology_mk`) and its
-  naturality (`CategoryTheory.SimplicialObject.piAddEquivNormalizedMooreComplexHomology_map`).
-* `CategoryTheory.SimplicialObject.piZeroEquivAlternatingFaceMapComplexHomology`,
-  `CategoryTheory.SimplicialObject.piZeroEquivNormalizedMooreComplexHomology`: the bijections in
-  degree zero, with their naturality.
+* {forward}`CategoryTheory.SimplicialObject.ptSimplexEquiv`: pointed $`(n + 1)`-simplices of $`G` at
+  $`0` are the elements of $`G_{n+1}` all of whose faces vanish.
+* {forward}`CategoryTheory.SimplicialObject.mk_mul_mk_eq_mk_add`: the product of the classes of two
+  pointed simplices is the class of their sum.
+* {forward}`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology`: the
+  isomorphism $`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(C(G))`, with its value on a class
+  ({forward}`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology_mk`) and
+  its naturality
+  ({forward}`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology_map`).
+* {forward}`CategoryTheory.SimplicialObject.piAddEquivNormalizedMooreComplexHomology`: the
+  isomorphism $`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(N(G))`, with its value on a class represented by
+  a normalized cycle
+  ({forward}`CategoryTheory.SimplicialObject.piAddEquivNormalizedMooreComplexHomology_mk`) and its
+  naturality
+  ({forward}`CategoryTheory.SimplicialObject.piAddEquivNormalizedMooreComplexHomology_map`).
+* {forward}`CategoryTheory.SimplicialObject.piZeroEquivAlternatingFaceMapComplexHomology`,
+  {forward}`CategoryTheory.SimplicialObject.piZeroEquivNormalizedMooreComplexHomology`: the
+  bijections in degree zero, with their naturality.
 
 ## References
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, University of Chicago Press, 1967, §17,
+* J. P. May, _Simplicial Objects in Algebraic Topology_, University of Chicago Press, 1967, §17,
   for the homotopy groups of simplicial groups and the normalized complex.
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Chapter III, §2, for simplicial abelian groups.
 -/
 
@@ -88,31 +97,31 @@ variable {R : Type*} [Ring R] (G : SimplicialObject (ModuleCat.{u} R)) {n : ℕ}
 
 /-! ### Pointed simplices of a simplicial module -/
 
-/-- The constant `m`-simplex at `0` of the underlying simplicial set of a simplicial module is
-`0`. -/
+/-- The constant {lean}`m`-simplex at $`0` of the underlying simplicial set of a simplicial module
+is $`0`. -/
 lemma yonedaEquiv_const_zero (m : ℕ) :
     SSet.yonedaEquiv (SSet.const (0 : G _⦋0⦌) : Δ[m] ⟶ G ⋙ forget (ModuleCat R)) = 0 :=
   map_zero (G.map _).hom
 
-/-- An `(m + 1)`-simplex of `G` whose face `δⱼ` is the simplex of a morphism `f` is a morphism whose
-face `j` is `f`. -/
+/-- An $`(m + 1)`-simplex of {lean}`G` whose face $`\delta_j` is the simplex of a morphism {lean}`f`
+is a morphism whose face {lean}`j` is {lean}`f`. -/
 lemma δ_comp_yonedaEquiv_symm_eq {m : ℕ} {w : G _⦋m + 1⦌} {j : Fin (m + 2)}
     {f : Δ[m] ⟶ G ⋙ forget (ModuleCat R)} (h : G.δ j w = SSet.yonedaEquiv f) :
     stdSimplex.δ j ≫ (SSet.yonedaEquiv.symm w : Δ[m + 1] ⟶ G ⋙ forget (ModuleCat R)) = f := by
   rw [stdSimplex.δ_comp_yonedaEquiv_symm, Equiv.symm_apply_eq]
   exact h
 
-/-- An `(m + 1)`-simplex of `G` whose face `δⱼ` vanishes is a morphism whose face `j` is constant
-at `0`. -/
+/-- An $`(m + 1)`-simplex of {lean}`G` whose face $`\delta_j` vanishes is a morphism whose face
+{lean}`j` is constant at $`0`. -/
 lemma δ_comp_yonedaEquiv_symm_eq_const {m : ℕ} {w : G _⦋m + 1⦌} {j : Fin (m + 2)}
     (h : G.δ j w = 0) :
     stdSimplex.δ j ≫ (SSet.yonedaEquiv.symm w : Δ[m + 1] ⟶ G ⋙ forget (ModuleCat R)) =
       SSet.const (0 : G _⦋0⦌) :=
   δ_comp_yonedaEquiv_symm_eq G (h.trans (yonedaEquiv_const_zero G m).symm)
 
-/-- The pointed `(n + 1)`-simplices of the underlying simplicial set of a simplicial module `G` at
-the vertex `0` are the elements of `G_{n+1}` all of whose faces vanish, that is, the cycles of
-degree `n + 1` of the normalized Moore complex. -/
+/-- The pointed $`(n + 1)`-simplices of the underlying simplicial set of a simplicial module
+{lean}`G` at the vertex $`0` are the elements of $`G_{n+1}` all of whose faces vanish, that is, the
+cycles of degree $`n + 1` of the normalized Moore complex. -/
 def ptSimplexEquiv :
     SSet.PtSimplex (G ⋙ forget (ModuleCat R)) (n + 1) (0 : G _⦋0⦌) ≃
       ↥(⨅ i : Fin (n + 2), LinearMap.ker (G.δ i).hom) where
@@ -143,7 +152,7 @@ lemma ptSimplexEquiv_symm_apply_map (g : ↥(⨅ i : Fin (n + 2), LinearMap.ker 
       (SSet.yonedaEquiv.symm g.val : Δ[n + 1] ⟶ G ⋙ forget (ModuleCat R)) :=
   (rfl)
 
-/-- The faces of the element of `G_{n+1}` corresponding to a pointed simplex vanish. -/
+/-- The faces of the element of $`G_{n+1}` corresponding to a pointed simplex vanish. -/
 lemma δ_ptSimplexEquiv
     (p : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) (n + 1) (0 : G _⦋0⦌)) (i : Fin (n + 2)) :
     G.δ i (ptSimplexEquiv G p) = 0 :=
@@ -200,7 +209,7 @@ lemma mk_mul_mk_eq_mk_add
     δ_map_of_lt := fun j hj ↦ δ_comp_yonedaEquiv_symm_eq_const G (hlt j hj)
     δ_map_of_gt := fun j hj ↦ absurd hj (not_lt.2 (Fin.le_last j)) }⟩
 
-/-- The constant pointed simplex corresponds to `0`. -/
+/-- The constant pointed simplex corresponds to $`0`. -/
 @[simp]
 lemma ptSimplexEquiv_const :
     ptSimplexEquiv G (.const : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) (n + 1) (0 : G _⦋0⦌)) =
@@ -210,7 +219,7 @@ lemma ptSimplexEquiv_const :
 /-! ### The comparison with the homology of the alternating face map complex -/
 
 variable (G n) in
-/-- The homology class in the alternating face map complex of an element of `G_{n+1}` all of
+/-- The homology class in the alternating face map complex of an element of $`G_{n+1}` all of
 whose faces vanish. -/
 private def mooreCyclesHomologyClass :
     ↥(⨅ i : Fin (n + 2), LinearMap.ker (G.δ i).hom) →ₗ[R]
@@ -221,8 +230,8 @@ private def mooreCyclesHomologyClass :
     exact Finset.sum_eq_zero fun i _ ↦ by
       simp [LinearMap.mem_ker.1 ((Submodule.mem_iInf _).1 z.property i)]
 
-/-- Two pointed simplices related by `SSet.PtSimplex.RelStruct₀` have the same homology class:
-if `y` has faces `p`, `q`, `0`, …, `0`, then `p - q` is the boundary of `y`. -/
+/-- Two pointed simplices related by {name}`SSet.PtSimplex.RelStruct₀` have the same homology class:
+if $`y` has faces {lean}`p`, {lean}`q`, $`0`, …, $`0`, then $`p - q` is the boundary of $`y`. -/
 private lemma mooreCyclesHomologyClass_eq_of_relStruct₀
     {p q : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) (n + 1) (0 : G _⦋0⦌)}
     (h : p.RelStruct₀ q) :
@@ -263,9 +272,10 @@ private lemma piToHomology_mk
       mooreCyclesHomologyClass G n (ptSimplexEquiv G p) :=
   KanComplex.π.lift_mk _ _ p
 
-/-- A pointed simplex whose homology class in the alternating face map complex vanishes is
-homotopic to the constant simplex: if it is the boundary of `y`, it is the boundary, and so the
-face `δ₀`, of `PInfty y`, whose other faces vanish. -/
+/-- A pointed simplex whose homology class in the alternating face map complex vanishes is homotopic
+to the constant simplex: if it is the boundary of $`y`, it is the boundary, and so the face
+$`\delta_0`, of {name}`AlgebraicTopology.DoldKan.PInfty` applied to $`y`, whose other faces vanish.
+-/
 private lemma mk_eq_mk_const_of_mooreCyclesHomologyClass_eq_zero
     {p : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) (n + 1) (0 : G _⦋0⦌)}
     (hp : mooreCyclesHomologyClass G n (ptSimplexEquiv G p) = 0) :
@@ -309,8 +319,9 @@ private lemma piToHomology_injective : Function.Injective (piToHomology (G := G)
     rw [mk_mul_mk_eq_mk_add, Equiv.apply_symm_apply, add_sub_cancel, Equiv.symm_apply_apply]
   rw [hp, hr, mk_mul_mk_eq_mk_add, ptSimplexEquiv_const, add_zero, Equiv.symm_apply_apply]
 
-/-- Every homology class of the alternating face map complex is the class of a pointed simplex:
-the class of a cycle `x` is the class of `PInfty x`, whose faces vanish. -/
+/-- Every homology class of the alternating face map complex is the class of a pointed simplex: the
+class of a cycle $`x` is the class of {name}`AlgebraicTopology.DoldKan.PInfty` applied to $`x`,
+whose faces vanish. -/
 private lemma piToHomology_surjective : Function.Surjective (piToHomology (G := G) (n := n)) := by
   intro c
   obtain ⟨x, hx, rfl⟩ :=
@@ -336,16 +347,16 @@ private lemma piToHomology_bijective : Function.Bijective (piToHomology (G := G)
   ⟨piToHomology_injective, piToHomology_surjective⟩
 
 variable (G n) in
-/-- The homotopy groups of a simplicial module `G` at the vertex `0` are the homology groups of
-its alternating face map complex `C(G)`: the class of a pointed `(n + 1)`-simplex, an element of
-`G_{n+1}` all of whose faces vanish, is sent to its homology class. -/
+/-- The homotopy groups of a simplicial module {lean}`G` at the vertex $`0` are the homology groups
+of its alternating face map complex $`C(G)`: the class of a pointed $`(n + 1)`-simplex, an element
+of $`G_{n+1}` all of whose faces vanish, is sent to its homology class. -/
 def piAddEquivAlternatingFaceMapComplexHomology :
     Additive (KanComplex.π (n + 1) (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌)) ≃+
       ((alternatingFaceMapComplex (ModuleCat R)).obj G).homology (n + 1) :=
   AddEquiv.ofBijective piToHomology piToHomology_bijective
 
-/-- The isomorphism `π_{n+1}(G, 0) ≃+ H_{n+1}(C(G))` sends the class of a pointed simplex to the
-homology class of the corresponding element of `G_{n+1}`. -/
+/-- The isomorphism $`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(C(G))` sends the class of a pointed simplex
+to the homology class of the corresponding element of $`G_{n+1}`. -/
 lemma piAddEquivAlternatingFaceMapComplexHomology_mk
     (p : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) (n + 1) (0 : G _⦋0⦌))
     (c : ((alternatingFaceMapComplex (ModuleCat R)).obj G).cycles (n + 1))
@@ -360,7 +371,9 @@ lemma piAddEquivAlternatingFaceMapComplexHomology_mk
   rw [HomologicalComplex.iCycles_moduleCatCyclesMk, hc, Submodule.subtype_apply,
     coe_ptSimplexEquiv_apply]
 
-/-- The isomorphism `π_{n+1}(G, 0) ≃+ H_{n+1}(C(G))` is natural in the simplicial module `G`. -/
+/-- The isomorphism $`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(C(G))` is natural in the simplicial module
+{lean}`G`.
+-/
 lemma piAddEquivAlternatingFaceMapComplexHomology_map {G' : SimplicialObject (ModuleCat.{u} R)}
     (f : G ⟶ G') (a : KanComplex.π (n + 1) (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌)) :
     piAddEquivAlternatingFaceMapComplexHomology G' n
@@ -380,7 +393,7 @@ lemma piAddEquivAlternatingFaceMapComplexHomology_map {G' : SimplicialObject (Mo
 
 variable (G) in
 /-- The homology class in degree zero of the alternating face map complex of an element of
-`G_0`. -/
+$`G_0`. -/
 private def homologyClassZero :
     G _⦋0⦌ →ₗ[R] ((alternatingFaceMapComplex (ModuleCat R)).obj G).homology 0 :=
   ((alternatingFaceMapComplex (ModuleCat R)).obj G).moduleCatHomologyClass (m := 0) (by simp)
@@ -388,7 +401,7 @@ private def homologyClassZero :
       rw [HomologicalComplex.shape _ 0 0 (by simp)]
       simp
 
-/-- Homotopic `0`-simplices have the same homology class: a homotopy restricts to an edge from
+/-- Homotopic $`0`-simplices have the same homology class: a homotopy restricts to an edge from
 one to the other, whose boundary is their difference. -/
 private lemma homologyClassZero_eq_of_homotopy
     {p q : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) 0 (0 : G _⦋0⦌)} (h : p.Homotopy q) :
@@ -456,15 +469,16 @@ private lemma piZeroToHomology_bijective : Function.Bijective (piZeroToHomology 
       (congrArg _ (by rw [← PtSimplex.equiv₀_apply, Equiv.apply_symm_apply]))⟩
 
 variable (G) in
-/-- The path components of the underlying simplicial set of a simplicial module `G` are the
-degree-zero homology of its alternating face map complex `C(G)`: the class of a vertex is sent to
+/-- The path components of the underlying simplicial set of a simplicial module {lean}`G` are the
+degree-zero homology of its alternating face map complex $`C(G)`: the class of a vertex is sent to
 its homology class. -/
 def piZeroEquivAlternatingFaceMapComplexHomology :
     KanComplex.π 0 (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌) ≃
       ((alternatingFaceMapComplex (ModuleCat R)).obj G).homology 0 :=
   Equiv.ofBijective piZeroToHomology piZeroToHomology_bijective
 
-/-- The isomorphism `π₀(G, 0) ≃ H₀(C(G))` sends the class of a vertex to its homology class. -/
+/-- The isomorphism $`\pi_0(G, 0) \simeq H_0(C(G))` sends the class of a vertex to its homology
+class. -/
 lemma piZeroEquivAlternatingFaceMapComplexHomology_mk
     (p : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) 0 (0 : G _⦋0⦌))
     (c : ((alternatingFaceMapComplex (ModuleCat R)).obj G).cycles 0)
@@ -478,7 +492,8 @@ lemma piZeroEquivAlternatingFaceMapComplexHomology_mk
   apply HomologicalComplex.moduleCat_iCycles_injective
   rw [HomologicalComplex.iCycles_moduleCatCyclesMk, hc, LinearMap.id_apply]
 
-/-- The isomorphism `π₀(G, 0) ≃ H₀(C(G))` is natural in the simplicial module `G`. -/
+/-- The isomorphism $`\pi_0(G, 0) \simeq H_0(C(G))` is natural in the simplicial module {lean}`G`.
+-/
 lemma piZeroEquivAlternatingFaceMapComplexHomology_map {G' : SimplicialObject (ModuleCat.{u} R)}
     (f : G ⟶ G') (a : KanComplex.π 0 (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌)) :
     piZeroEquivAlternatingFaceMapComplexHomology G'
@@ -497,19 +512,21 @@ lemma piZeroEquivAlternatingFaceMapComplexHomology_map {G' : SimplicialObject (M
 /-! ### The comparison with the homology of the normalized Moore complex -/
 
 variable (G n) in
-/-- **The homotopy groups of a simplicial module are the homology groups of its normalized Moore
-complex.** For a simplicial module `G`, in particular for a simplicial abelian group regarded as a
-simplicial `ℤ`-module, `π_{n+1}(G, 0)` is isomorphic to `H_{n+1}(N(G))`. It is the isomorphism
-`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology` followed by the
-inverse of the isomorphism induced by the inclusion `N(G) ⟶ C(G)`, a homotopy equivalence. -/
+/-- *The homotopy groups of a simplicial module are the homology groups of its normalized Moore
+complex.* For a simplicial module {lean}`G`, in particular for a simplicial abelian group regarded
+as a simplicial $`\mathbb{Z}`-module, $`\pi_{n+1}(G, 0)` is isomorphic to $`H_{n+1}(N(G))`. It is
+the isomorphism {name}`CategoryTheory.SimplicialObject.piAddEquivAlternatingFaceMapComplexHomology`
+followed by the inverse of the isomorphism induced by the inclusion $`N(G) \longrightarrow C(G)`, a
+homotopy equivalence. -/
 def piAddEquivNormalizedMooreComplexHomology :
     Additive (KanComplex.π (n + 1) (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌)) ≃+
       ((normalizedMooreComplex (ModuleCat R)).obj G).homology (n + 1) :=
   (piAddEquivAlternatingFaceMapComplexHomology G n).trans
     (toNormalizedMooreComplexHomology G (n + 1)).toAddEquiv
 
-/-- Composed with the map induced by the inclusion `N(G) ⟶ C(G)`, the isomorphism
-`π_{n+1}(G, 0) ≃+ H_{n+1}(N(G))` is the isomorphism `π_{n+1}(G, 0) ≃+ H_{n+1}(C(G))`. -/
+/-- Composed with the map induced by the inclusion $`N(G) \longrightarrow C(G)`, the isomorphism
+$`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(N(G))` is the isomorphism
+$`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(C(G))`. -/
 lemma homologyMap_inclusionOfMooreComplexMap_piAddEquivNormalizedMooreComplexHomology
     (a : Additive (KanComplex.π (n + 1) (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌))) :
     HomologicalComplex.homologyMap (inclusionOfMooreComplexMap G) (n + 1)
@@ -517,7 +534,7 @@ lemma homologyMap_inclusionOfMooreComplexMap_piAddEquivNormalizedMooreComplexHom
       piAddEquivAlternatingFaceMapComplexHomology G n a :=
   homologyMap_inclusionOfMooreComplexMap_toNormalizedMooreComplexHomology _
 
-/-- The isomorphism `π_{n+1}(G, 0) ≃+ H_{n+1}(N(G))` sends the class of a pointed simplex
+/-- The isomorphism $`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(N(G))` sends the class of a pointed simplex
 represented by a normalized cycle to the homology class of that cycle. -/
 lemma piAddEquivNormalizedMooreComplexHomology_mk
     (p : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) (n + 1) (0 : G _⦋0⦌))
@@ -534,7 +551,9 @@ lemma piAddEquivNormalizedMooreComplexHomology_mk
       (by simpa only [← ModuleCat.comp_apply, HomologicalComplex.cyclesMap_i] using hc),
     HomologicalComplex.moduleCat_homologyMap_homologyπ]
 
-/-- The isomorphism `π_{n+1}(G, 0) ≃+ H_{n+1}(N(G))` is natural in the simplicial module `G`. -/
+/-- The isomorphism $`\pi_{n+1}(G, 0) \simeq_{+} H_{n+1}(N(G))` is natural in the simplicial module
+{lean}`G`.
+-/
 lemma piAddEquivNormalizedMooreComplexHomology_map {G' : SimplicialObject (ModuleCat.{u} R)}
     (f : G ⟶ G') (a : KanComplex.π (n + 1) (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌)) :
     piAddEquivNormalizedMooreComplexHomology G' n
@@ -547,16 +566,16 @@ lemma piAddEquivNormalizedMooreComplexHomology_map {G' : SimplicialObject (Modul
   exact toNormalizedMooreComplexHomology_homologyMap f _
 
 variable (G) in
-/-- The path components of the underlying simplicial set of a simplicial module `G` are the
-degree-zero homology of its normalized Moore complex `N(G)`. -/
+/-- The path components of the underlying simplicial set of a simplicial module {lean}`G` are the
+degree-zero homology of its normalized Moore complex $`N(G)`. -/
 def piZeroEquivNormalizedMooreComplexHomology :
     KanComplex.π 0 (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌) ≃
       ((normalizedMooreComplex (ModuleCat R)).obj G).homology 0 :=
   (piZeroEquivAlternatingFaceMapComplexHomology G).trans
     (toNormalizedMooreComplexHomology G 0).toEquiv
 
-/-- Composed with the map induced by the inclusion `N(G) ⟶ C(G)`, the isomorphism
-`π₀(G, 0) ≃ H₀(N(G))` is the isomorphism `π₀(G, 0) ≃ H₀(C(G))`. -/
+/-- Composed with the map induced by the inclusion $`N(G) \longrightarrow C(G)`, the isomorphism
+$`\pi_0(G, 0) \simeq H_0(N(G))` is the isomorphism $`\pi_0(G, 0) \simeq H_0(C(G))`. -/
 lemma homologyMap_inclusionOfMooreComplexMap_piZeroEquivNormalizedMooreComplexHomology
     (a : KanComplex.π 0 (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌)) :
     HomologicalComplex.homologyMap (inclusionOfMooreComplexMap G) 0
@@ -564,7 +583,7 @@ lemma homologyMap_inclusionOfMooreComplexMap_piZeroEquivNormalizedMooreComplexHo
       piZeroEquivAlternatingFaceMapComplexHomology G a :=
   homologyMap_inclusionOfMooreComplexMap_toNormalizedMooreComplexHomology _
 
-/-- The isomorphism `π₀(G, 0) ≃ H₀(N(G))` sends the class of a vertex represented by a
+/-- The isomorphism $`\pi_0(G, 0) \simeq H_0(N(G))` sends the class of a vertex represented by a
 normalized cycle to the homology class of that cycle. -/
 lemma piZeroEquivNormalizedMooreComplexHomology_mk
     (p : SSet.PtSimplex (G ⋙ forget (ModuleCat R)) 0 (0 : G _⦋0⦌))
@@ -581,7 +600,8 @@ lemma piZeroEquivNormalizedMooreComplexHomology_mk
       (by simpa only [← ModuleCat.comp_apply, HomologicalComplex.cyclesMap_i] using hc),
     HomologicalComplex.moduleCat_homologyMap_homologyπ]
 
-/-- The isomorphism `π₀(G, 0) ≃ H₀(N(G))` is natural in the simplicial module `G`. -/
+/-- The isomorphism $`\pi_0(G, 0) \simeq H_0(N(G))` is natural in the simplicial module {lean}`G`.
+-/
 lemma piZeroEquivNormalizedMooreComplexHomology_map {G' : SimplicialObject (ModuleCat.{u} R)}
     (f : G ⟶ G') (a : KanComplex.π 0 (G ⋙ forget (ModuleCat R)) (0 : G _⦋0⦌)) :
     piZeroEquivNormalizedMooreComplexHomology G'

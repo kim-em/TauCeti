@@ -12,6 +12,9 @@ public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Basic
 public import TauCeti.Geometry.Convex.ConvexSpace.Topology
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered simplices in the cube
@@ -22,11 +25,14 @@ actual affine simplex maps.
 
 ## Main definitions and results
 
-* `Equiv.Perm.staircaseSimplex`: the actual ordered simplex in the coordinate cube.
-* `Equiv.Perm.staircaseSimplex_mul_swap_face`: adjacent orderings share their internal face.
-* `Equiv.Perm.staircaseSimplex_decompose_upper` and
-  `Equiv.Perm.staircaseSimplex_snocFin_lower`: the exterior simplex faces are coordinate faces.
-* `Equiv.Perm.staircaseSimplex_coordinatePermutation`: reindexing coordinates reindexes the order.
+* {forward}`Equiv.Perm.staircaseSimplex`: the actual ordered simplex in the coordinate cube.
+* {forward}`Equiv.Perm.staircaseSimplex_mul_swap_face`: adjacent orderings share their internal
+  face.
+* {forward}`Equiv.Perm.staircaseSimplex_decompose_upper` and
+  {forward}`Equiv.Perm.staircaseSimplex_snocFin_lower`: the exterior simplex faces are coordinate
+  faces.
+* {forward}`Equiv.Perm.staircaseSimplex_coordinatePermutation`: reindexing coordinates reindexes the
+  order.
 -/
 
 public section
@@ -37,8 +43,8 @@ open Equiv Convexity
 
 namespace Equiv.Perm
 
-/-- The staircase vertex after the first `k` coordinates in the order `π` have changed to
-  one. -/
+/-- The staircase vertex after the first {lean}`k` coordinates in the order {lean}`π` have changed
+to one. -/
 def staircaseVertex {n : ℕ} (π : Perm (Fin n)) (k : Fin (n + 1)) (j : Fin n) : ℝ :=
   if (π.symm j : ℕ) < (k : ℕ) then 1 else 0
 

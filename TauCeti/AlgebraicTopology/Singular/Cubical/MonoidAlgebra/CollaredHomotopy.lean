@@ -7,55 +7,59 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ChainSystem.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of representing chain systems on spaces with collared boundaries
 
-Two twisting chain systems representing the same relative classes `μ x y` of
-`H_{ind x - ind y - 1}(M x y, A x y)` are joined by a homotopy
-(`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy`), provided the composition maps are
-associative and land in the subspaces `A x y`, and the maps
-`H_{ind x - ind y - 1}(M x y) → H_{ind x - ind y - 1}(M x y, A x y)` are injective. Likewise two
-continuation chain systems representing the same classes are joined by a parametrized chain system
-(`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem`) under the
+Two twisting chain systems representing the same relative classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y), A(x, y))` are joined by a homotopy
+({name}`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy`), provided the composition
+maps are associative and land in the subspaces $`A(x, y)`, and the maps
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y)) \to H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y), A(x, y))`
+are injective. Likewise two continuation chain systems representing the same classes are joined by a
+parametrized chain system
+({name}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem`) under the
 corresponding injectivity.
 
 This file discharges the injectivity for the spaces on which Barraud and Cornea build representing
-chain systems: each `M x y` is a compact Hausdorff space containing a manifold of dimension
-`ind x - ind y - 1` as an open subset, whose complement `A x y` is collared, as for a compact
-topological manifold with boundary or with corners and its boundary. Then the top homology of
-`M x y` embeds in its homology relative to `A x y`
-(`TauCeti.injective_homologyMap_cokernel_π_of_isCollared`). So:
+chain systems: each $`M(x, y)` is a compact Hausdorff space containing a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` as an open subset, whose complement $`A(x, y)`
+is collared, as for a compact topological manifold with boundary or with corners and its boundary.
+Then the top homology of $`M(x, y)` embeds in its homology relative to $`A(x, y)`
+({name}`TauCeti.injective_homologyMap_cokernel_π_of_isCollared`). So:
 
 * any two twisting chain systems on such spaces representing the same classes are homotopic
-  (`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy_of_isCollared`);
-* any two continuation chain systems on such spaces representing the same classes are joined by
-  a parametrized chain system
-  (`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem_of_isCollared`).
+  ({forward}`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy_of_isCollared`);
+* any two continuation chain systems on such spaces representing the same classes are joined by a
+  parametrized chain system
+  ({forward}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem_of_isCollared`).
 
-These hold in every index difference and with coefficients in every commutative ring: they are
-the uniqueness statement of Barraud–Damian–Humilière–Oancea, Proposition 5.2.8, for every family
-of spaces with this structure. The existence of representing chain systems of fundamental classes
-on such spaces, when `1` is the only unit of the coefficients and under further hypotheses on the
-boundary faces and the classes `μ`, is
-`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`. For the Morse
-trajectory spaces in index differences at most three, uniqueness of chain systems representing
-the same classes is proved directly from the vanishing of the homology of their boundaries, which
-are manifolds of one dimension less
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_homotopy_of_isRepresenting`).
+These hold in every index difference and with coefficients in every commutative ring: they are the
+uniqueness statement of Barraud–Damian–Humilière–Oancea, Proposition 5.2.8, for every family of
+spaces with this structure. The existence of representing chain systems of fundamental classes on
+such spaces, when $`1` is the only unit of the coefficients and under further hypotheses on the
+boundary faces and the classes $`\mu`, is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`.
+For the Morse trajectory spaces in index differences at most three, uniqueness of chain systems
+representing the same classes is proved directly from the vanishing of the homology of their
+boundaries, which are manifolds of one dimension less
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Representing")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_homotopy_of_isRepresenting`).
 
 ## Main results
 
-* `TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy_of_isCollared`: representing
-  twisting chain systems on compact spaces with manifold interiors and collared boundaries are
-  unique up to homotopy.
-* `TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem_of_isCollared`:
+* {forward}`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy_of_isCollared`:
+  representing twisting chain systems on compact spaces with manifold interiors and collared
+  boundaries are unique up to homotopy.
+* {forward}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem_of_isCollared`:
   representing continuation chain systems on such spaces are unique up to a parametrized chain
   system.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Lemma 2.2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Propositions 5.2.6 and 5.2.8.
@@ -82,12 +86,14 @@ variable {M : P → P → TopCat.{u}} {ι : ∀ x y z, C(M x y × M y z, M x z)}
     (ind x - ind y - 1).toNat}
   {S S' : TwistingChainSystem ind ι k}
 
-/-- **Representing chain systems on spaces with collared boundaries are homotopic.** Let each
-`M x y` be a compact Hausdorff space and `j x y : N x y → M x y` an open embedding of a manifold
-of dimension `ind x - ind y - 1` whose complement `∂M x y` is collared, whenever `ind y < ind x`.
-For associative composition maps `ι` landing in the boundaries, any two twisting chain systems
-representing the same classes of `H_{ind x - ind y - 1}(M x y, ∂M x y; k)` are joined by a
-homotopy. -/
+/-- *Representing chain systems on spaces with collared boundaries are homotopic.* Let each
+$`M(x, y)` be a compact Hausdorff space and $`j x y : N x y \to M x y` an open embedding of a
+manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` whose complement
+$`\partial M x y` is collared, whenever $`\operatorname{ind}(y) < \operatorname{ind}(x)`. For
+associative composition maps {lean}`ι` landing in the boundaries, any two twisting chain systems
+representing the same classes of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y), \partial M(x, y); k)` are joined by
+a homotopy. -/
 theorem TwistingChainSystem.IsRepresenting.nonempty_homotopy_of_isCollared
     (hS : S.IsRepresenting (fun x y ↦ (range (j x y))ᶜ) μ)
     (hS' : S'.IsRepresenting (fun x y ↦ (range (j x y))ᶜ) μ)
@@ -119,13 +125,16 @@ variable {M : P → P → Type*} [∀ x y, TopologicalSpace (M x y)] {Q : Type*}
   {ν : ∀ x y, ((TopPair.ofSubset (range (j x y))ᶜ).cubicalChainComplex k).homology
     (ind x - indQ y).toNat}
 
-/-- **Representing continuation chain systems on spaces with collared boundaries are joined by a
-parametrized chain system.** Let each `N x y` be a compact Hausdorff space and
-`j x y : O x y → N x y` an open embedding of a manifold of dimension `ind x - indQ y` whose
-complement `∂N x y` is collared, whenever `indQ y ≤ ind x`. For associative composition maps `κ`
-and `κ'` landing in the boundaries, any two continuation chain systems from `S` to `S'`
-representing the same classes of `H_{ind x - indQ y}(N x y, ∂N x y; k)` are joined by a
-parametrized chain system on the spaces `N x y` themselves, included by the identities. -/
+/-- *Representing continuation chain systems on spaces with collared boundaries are joined by a
+parametrized chain system.* Let each $`N(x, y)` be a compact Hausdorff space and
+$`j x y : O x y \to N x y` an open embedding of a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{indQ}(y)` whose complement $`\partial N x y` is collared,
+whenever $`\operatorname{indQ}(y) \le \operatorname{ind}(x)`. For associative composition maps
+{lean}`κ` and {lean}`κ'` landing in the boundaries, any two continuation chain systems from
+{lean}`S` to {lean}`S'` representing the same classes of
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N(x, y), \partial N(x, y); k)` are joined by a
+parametrized chain system on the spaces $`N(x, y)` themselves, included by the identities.
+-/
 theorem ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem_of_isCollared
     (hT₀ : T₀.IsRepresenting (fun x y ↦ (range (j x y))ᶜ) ν)
     (hT₁ : T₁.IsRepresenting (fun x y ↦ (range (j x y))ᶜ) ν)

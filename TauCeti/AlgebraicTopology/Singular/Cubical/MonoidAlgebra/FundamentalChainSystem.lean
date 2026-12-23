@@ -9,89 +9,94 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FaceGluin
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Representing chain systems of fundamental classes when `1` is the only unit
+# Representing chain systems of fundamental classes when $`1` is the only unit
 
-Let `M x y` be compact Hausdorff spaces, indexed by pairs of elements of a finite set `P` graded by
-`ind`, each containing a manifold `O x y` of dimension `ind x - ind y - 1` as an open subset whose
-complement `∂ M x y` is collared, such as the compactified trajectory spaces of a Morse function.
-With coefficients in a commutative ring `k` whose only unit is `1`, such as `ZMod 2`, let
-`μ x y ∈ H(M x y, ∂ M x y; k)` generate the local homology at every interior point, as the mod `2`
-fundamental class relative to the boundary does
-(`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`). Suppose that the boundary is a
-closed manifold of dimension `ind x - ind y - 2`, glued along the composition maps
-`ι x z y : M x z × M z y → M x y` from faces whose interiors are the images of `O x z × O z y`.
-Then some twisting chain system represents the classes `μ`
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`): the fundamental
-chains rel boundary can be chosen so that the boundary of each is the sum of the cross products of
-the fundamental chains of its faces.
+Let $`M x y` be compact Hausdorff spaces, indexed by pairs of elements of a finite set $`P` graded
+by $`\operatorname{ind}`, each containing a manifold $`O x y` of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` as an open subset whose complement
+$`\partial M x y` is collared, such as the compactified trajectory spaces of a Morse function. With
+coefficients in a commutative ring $`k` whose only unit is $`1`, such as {lean}`ZMod 2`, let
+$`\mu x y \in H(M x y, \partial M x y; k)` generate the local homology at every interior point, as
+the mod $`2` fundamental class relative to the boundary does
+({name}`TauCeti.existsUnique_span_localHomologyRestriction_range_eq_top`). Suppose that the boundary
+is a closed manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2`, glued along
+the composition maps $`\iota x z y : M x z \times M z y \to M x y` from faces whose interiors are
+the images of $`O x z \times O z y`. Then some twisting chain system represents the classes $`\mu`
+({forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`): the
+fundamental chains rel boundary can be chosen so that the boundary of each is the sum of the cross
+products of the fundamental chains of its faces.
 
-This discharges the face condition of `TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces`
-at each interior point `a` of a face. In the local homology `H(∂ M x y, ∂ M x y ∖ {a}; k) ≅ k`:
+This discharges the face condition of
+{name}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_faces` at each interior point $`a` of a
+face. In the local homology $`H(\partial M x y, \partial M x y \setminus \{a\}; k) \cong k`:
 
-* the image of the boundary `∂ μ x y` generates
-  (`TauCeti.span_homologyMap_cubicalHomologyδ_eq_top`), the cubical form of
-  `TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`;
-* the image of the cross product `μ x z × μ z y` under the face map generates
-  (`TauCeti.span_homologyMap_cubicalChainComplexMap_cubicalHomologyKunnethPair_eq_top`): by the
-  Künneth theorem for the local pairs
-  (`TauCeti.span_homologyMap_cubicalHomologyKunnethPair_tmul_eq_top`) it generates the local
-  homology of the product at the preimage of `a`, and the face map is an open embedding near that
-  point
-  (`TauCeti.isIso_localHomologyMap_singleton_of_isOpenEmbedding_comp`);
-* a module isomorphic to `k` has only one generator when `1` is the only unit of `k`
-  (`TauCeti.eq_of_span_cubicalHomology_eq_top`), and the sign `(-1) ^ (ind x - ind z)` acts
-  trivially, since `-1 = 1` in `k`.
+* the image of the boundary $`\partial \mu x y` generates
+  ({name}`TauCeti.span_homologyMap_cubicalHomologyδ_eq_top`), the cubical form of
+  {name}`TauCeti.isFundamentalClass_singularHomologyδ_of_forall_span_eq_top`;
+* the image of the cross product $`\mu x z \times \mu z y` under the face map generates
+  ({name}`TauCeti.span_homologyMap_cubicalChainComplexMap_cubicalHomologyKunnethPair_eq_top`): by
+  the Künneth theorem for the local pairs
+  ({name}`TauCeti.span_homologyMap_cubicalHomologyKunnethPair_tmul_eq_top`) it generates the local
+  homology of the product at the preimage of $`a`, and the face map is an open embedding near that
+  point ({name}`TauCeti.isIso_localHomologyMap_singleton_of_isOpenEmbedding_comp`);
+* a module isomorphic to $`k` has only one generator when $`1` is the only unit of $`k`
+  ({name}`TauCeti.eq_of_span_cubicalHomology_eq_top`), and the sign
+  $`(-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)}` acts trivially, since $`-1 = 1` in $`k`.
 
-The same discharge applies to the left faces `M x z × N z y` and the right faces
-`N x w × M' w y` of the spaces `N x y` of continuation trajectories, so representing continuation
-chain systems of fundamental classes exist between two representing twisting chain systems
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`). The Künneth step
-uses the dimension of the first factor of each face only.
+The same discharge applies to the left faces $`M x z \times N z y` and the right faces
+$`N x w \times M' w y` of the spaces $`N x y` of continuation trajectories, so representing
+continuation chain systems of fundamental classes exist between two representing twisting chain
+systems ({forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`).
+The Künneth step uses the dimension of the first factor of each face only.
 
-For the spaces `H x y` of trajectories of a one-parameter family of homotopies, the faces
-`M x z × H z y` and `H x w × M' w y` are discharged in the same way, and so are the two ends
-`N₀ x y` and `N₁ x y`, the spaces of continuation trajectories of the homotopies at the ends of the
-family. On an end there is no cross product: the class of the end, carried along its inclusion,
-generates the local homology at every interior point of the end
-(`TauCeti.span_homologyMap_cubicalChainComplexMap_eq_top`), so it is again the unique generator, and
-the sign `-1` of the end `N₀ x y` acts trivially. So representing parametrized chain systems of
-fundamental classes exist between two representing continuation chain systems
-(`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`); their
+For the spaces $`H x y` of trajectories of a one-parameter family of homotopies, the faces
+$`M x z \times H z y` and $`H x w \times M' w y` are discharged in the same way, and so are the two
+ends $`N_0 x y` and $`N_1 x y`, the spaces of continuation trajectories of the homotopies at the
+ends of the family. On an end there is no cross product: the class of the end, carried along its
+inclusion, generates the local homology at every interior point of the end
+({name}`TauCeti.span_homologyMap_cubicalChainComplexMap_eq_top`), so it is again the unique
+generator, and the sign $`-1` of the end $`N_0 x y` acts trivially. So representing parametrized
+chain systems of fundamental classes exist between two representing continuation chain systems
+({forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`); their
 push-forwards are the chain homotopies between the continuation maps of the two ends.
 
-The faces `M x y × U y` of the compactified unstable manifolds `U x` of the critical points are
-discharged in the same way, with no sign at all. So, over a representing twisting chain system of
-the trajectory spaces, representing cell chain systems of the fundamental classes of the unstable
-manifolds exist (`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`); their
-push-forwards into the Moore paths of the base solve the cocycle equation of the Barraud–Cornea
-cocycle.
+The faces $`M x y \times U y` of the compactified unstable manifolds $`U x` of the critical points
+are discharged in the same way, with no sign at all. So, over a representing twisting chain system
+of the trajectory spaces, representing cell chain systems of the fundamental classes of the unstable
+manifolds exist ({forward}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`);
+their push-forwards into the Moore paths of the base solve the cocycle equation of the
+Barraud–Cornea cocycle.
 
 No orientations enter: with integral coefficients the face condition compares the boundary
 orientation of each face with its product orientation, which is not done here.
 
 ## Main results
 
-* `TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`: representing twisting
-  chain systems of fundamental classes exist when `1` is the only unit of the coefficients.
-* `TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`: so do
+* {forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`: representing
+  twisting chain systems of fundamental classes exist when $`1` is the only unit of the
+  coefficients.
+* {forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`: so do
   representing continuation chain systems.
-* `TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`: and representing
-  parametrized chain systems between two representing continuation chain systems.
-* `TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`: and representing cell
-  chain systems over a representing twisting chain system.
+* {forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units`: and
+  representing parametrized chain systems between two representing continuation chain systems.
+* {forward}`TauCeti.CellChainSystem.exists_isRepresenting_of_subsingleton_units`: and representing
+  cell chain systems over a representing twisting chain system.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Annals of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Annals of
   Mathematics 166 (2007), Lemma 2.2 and Appendix A, the representing chain systems of
-  compactified trajectory spaces over `ℤ/2`.
+  compactified trajectory spaces over $`\mathbb{Z}/2`.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Proposition 5.2.6, and Chapter 6,
   the fundamental chains of the spaces of continuation trajectories and of their one-parameter
   families, and Chapter 7, the Latour cells.
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the mod `2` fundamental class.
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the mod $`2` fundamental class.
 -/
 
 public section
@@ -107,14 +112,16 @@ namespace TauCeti
 
 variable {k : Type u} [CommRing k]
 
-/-- **The face condition at an interior point of a face, when `1` is the only unit.** Let
-`μ₁ ∈ Hₚ(X₁, ∂ X₁)`, `μ₂ ∈ H_q(X₂, ∂ X₂)` and `μ ∈ Hₙ(X, ∂ X)` generate the local homology at every
-interior point, where `∂ X₁`, `∂ X₂` and `∂ X` are the complements of open embeddings `j₁`, `j₂` and
-`j`, the interior of `X₁` is a manifold of dimension `p`, and `∂ X` is collared and a manifold of
-dimension `p + q = n - 1`. Let the face map `f : X₁ × X₂ → ∂ X` be an open embedding on the
-interiors. At a point `a` of the interior of the face, the cross product `μ₁ × μ₂`, carried by `f`
-to the local homology of `∂ X` at `a`, is any sign times the image of `∂ μ`: both generate a module
-isomorphic to `k`, which has a single generator, and signs act trivially. -/
+/-- *The face condition at an interior point of a face, when $`1` is the only unit.* Let
+$`\mu_1 \in H_p(X_1, \partial X_1)`, $`\mu_2 \in H_q(X_2, \partial X_2)` and
+$`\mu \in H_n(X, \partial X)` generate the local homology at every interior point, where
+$`\partial X_1`, $`\partial X_2` and $`\partial X` are the complements of open embeddings
+{lean}`j₁`, {lean}`j₂` and {name}`j`, the interior of {lean}`X₁` is a manifold of dimension
+{lean}`p`, and $`\partial X` is collared and a manifold of dimension $`p + q = n - 1`. Let the face
+map $`f : X_1 \times X_2 \to \partial X` be an open embedding on the interiors. At a point {lean}`a`
+of the interior of the face, the cross product $`\mu_1 \times \mu_2`, carried by {lean}`f` to the
+local homology of $`\partial X` at {lean}`a`, is any sign times the image of $`\partial \mu`: both
+generate a module isomorphic to {lean}`k`, which has a single generator, and signs act trivially. -/
 private theorem face_eq_negOnePow_smul_of_subsingleton_units [Subsingleton kˣ]
     {X₁ X₂ X : TopCat.{u}} [T1Space X₁] [T1Space X₂] [T2Space X] {N₁ N₂ N : Type u}
     [TopologicalSpace N₁] [TopologicalSpace N₂] {j₁ : N₁ → X₁} {j₂ : N₂ → X₂} {j : N → X}
@@ -165,23 +172,29 @@ private theorem face_eq_negOnePow_smul_of_subsingleton_units [Subsingleton kˣ]
 variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → TopCat.{u}}
   {ι : ∀ x y z, C(M x y × M y z, M x z)}
 
-/-- **Representing chain systems of fundamental classes when `1` is the only unit.** Let `k` be a
-commutative ring whose only unit is `1`, such as `ZMod 2`. Suppose that:
+/-- *Representing chain systems of fundamental classes when $`1` is the only unit.* Let {lean}`k` be
+a commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`. Suppose that:
 
-* each `M x y` is a compact Hausdorff space containing an open subset `j x y (N x y)`, a copy of
-  `N x y`, whose complement is the boundary `∂ M x y`; when `ind y < ind x`, `N x y` is a manifold
-  of dimension `ind x - ind y - 1`, and when `ind y + 1 < ind x`, `∂ M x y` is collared and a
-  manifold of dimension `ind x - ind y - 2`;
-* when `ind y < ind x`, `μ x y ∈ H(M x y, ∂ M x y; k)` generates the local homology at every
-  interior point, as the fundamental class relative to the boundary does;
-* the composition maps `ι x z y : M x z × M z y → M x y` are associative, land in `∂ M x y`, and are
-  open embeddings into `∂ M x y` on the interiors `N x z × N z y`;
-* the images of these interiors, the interiors of the faces, are together dense in `∂ M x y`, the
-  face of every other `z'` misses the interior of the face of `z`, and `ι x z y` carries the
-  boundary `∂ M x z × M z y ∪ M x z × ∂ M z y` of the product off the interior of its face.
+* each $`M x y` is a compact Hausdorff space containing an open subset $`j x y (N x y)`, a copy of
+  $`N x y`, whose complement is the boundary $`\partial M x y`; when
+  $`\operatorname{ind}(y) < \operatorname{ind}(x)`, $`N x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`, and when
+  $`\operatorname{ind}(y) + 1 < \operatorname{ind}(x)`, $`\partial M x y` is collared and a manifold
+  of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2`;
+* when $`\operatorname{ind}(y) < \operatorname{ind}(x)`, $`\mu x y \in H(M x y, \partial M x y; k)`
+  generates the local homology at every interior point, as the fundamental class relative to the
+  boundary does;
+* the composition maps $`\iota x z y : M x z \times M z y \to M x y` are associative, land in
+  $`\partial M x y`, and are open embeddings into $`\partial M x y` on the interiors
+  $`N x z \times N z y`;
+* the images of these interiors, the interiors of the faces, are together dense in
+  $`\partial M x y`, the face of every other $`z'` misses the interior of the face of $`z`, and
+  $`\iota x z y` carries the boundary
+  $`\partial M x z \times M z y \cup M x z \times \partial M z y` of the product off the interior of
+  its face.
 
-Then some twisting chain system represents the classes `μ`. For the compactified trajectory
-spaces of a Morse function this is the existence of representing chain systems over `ℤ/2`
+Then some twisting chain system represents the classes {lean}`μ`. For the compactified trajectory
+spaces of a Morse function this is the existence of representing chain systems over $`\mathbb{Z}/2`
 (Barraud–Cornea, Lemma 2.2; BDHO, Proposition 5.2.6). -/
 theorem TwistingChainSystem.exists_isRepresenting_of_subsingleton_units [Subsingleton kˣ]
     [∀ x y, T2Space (M x y)] [∀ x y, CompactSpace (M x y)]
@@ -231,33 +244,42 @@ variable {Q : Type*} [Fintype Q] {indQ : Q → ℤ} {M' : Q → Q → TopCat.{u}
   {κ' : ∀ x y z, C(N x y × M' y z, N x z)} {S : TwistingChainSystem ind ι k}
   {S' : TwistingChainSystem indQ ι' k}
 
-/-- **Representing continuation chain systems of fundamental classes when `1` is the only unit.**
-Let `k` be a commutative ring whose only unit is `1`, such as `ZMod 2`, and let `S` and `S'` be
-twisting chain systems representing classes `μ x y ∈ H(M x y, ∂ M x y; k)` and
-`μ' x y ∈ H(M' x y, ∂ M' x y; k)`, where `∂ M x y` is the complement of an open subset
-`o x y (O x y)` and `∂ M' x y` that of `o' x y (O' x y)`. Suppose that:
+/-- *Representing continuation chain systems of fundamental classes when $`1` is the only unit.* Let
+{lean}`k` be a commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`, and let {lean}`S`
+and {lean}`S'` be twisting chain systems representing classes
+$`\mu x y \in H(M x y, \partial M x y; k)` and $`\mu' x y \in H(M' x y, \partial M' x y; k)`, where
+$`\partial M x y` is the complement of an open subset $`o x y (O x y)` and $`\partial M' x y` that
+of $`o' x y (O' x y)`. Suppose that:
 
-* when `ind y < ind x`, `O x y` is a manifold of dimension `ind x - ind y - 1` and `μ x y`
-  generates the local homology at every point of `O x y`, and when `indQ y < indQ x`, `μ' x y`
-  generates the local homology at every point of `O' x y`, as fundamental classes relative to the
-  boundary do;
-* each `N x y` is a compact Hausdorff space containing an open subset `j x y (W x y)`, a copy of
-  `W x y`, whose complement is the boundary `∂ N x y`; when `indQ y ≤ ind x`, `W x y` is a
-  manifold of dimension `ind x - indQ y` and `ν x y ∈ H(N x y, ∂ N x y; k)` generates the local
-  homology at every point of `W x y`, and when `indQ y < ind x`, `∂ N x y` is collared and a
-  manifold of dimension `ind x - indQ y - 1`;
-* the composition maps `κ x z y : M x z × N z y → N x y` and `κ' x w y : N x w × M' w y → N x y`
-  are associative, land in `∂ N x y` for `indQ y ≤ ind z < ind x` and `indQ y < indQ w ≤ ind x`,
-  and are open embeddings into `∂ N x y` on the interiors `O x z × W z y` and `W x w × O' w y`;
-* the images of these interiors, the interiors of the faces, are together dense in `∂ N x y`, the
-  face of every other `z'` or `w'` misses the interior of each face, and `κ x z y` and
-  `κ' x w y` carry the boundaries `∂ M x z × N z y ∪ M x z × ∂ N z y` and
-  `∂ N x w × M' w y ∪ N x w × ∂ M' w y` of the products off the interiors of their faces.
+* when $`\operatorname{ind}(y) < \operatorname{ind}(x)`, $`O x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` and $`\mu x y` generates the local homology
+  at every point of $`O x y`, and when $`\operatorname{indQ}(y) < \operatorname{indQ}(x)`,
+  $`\mu' x y` generates the local homology at every point of $`O' x y`, as fundamental classes
+  relative to the boundary do;
+* each $`N x y` is a compact Hausdorff space containing an open subset $`j x y (W x y)`, a copy of
+  $`W x y`, whose complement is the boundary $`\partial N x y`; when
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(x)`, $`W x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{indQ}(y)` and $`\nu x y \in H(N x y, \partial N x y; k)`
+  generates the local homology at every point of $`W x y`, and when
+  $`\operatorname{indQ}(y) < \operatorname{ind}(x)`, $`\partial N x y` is collared and a manifold of
+  dimension $`\operatorname{ind}(x) - \operatorname{indQ}(y) - 1`;
+* the composition maps $`\kappa x z y : M x z \times N z y \to N x y` and
+  $`\kappa' x w y : N x w \times M' w y \to N x y` are associative, land in $`\partial N x y` for
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(z) < \operatorname{ind}(x)` and
+  $`\operatorname{indQ}(y) < \operatorname{indQ}(w) \le \operatorname{ind}(x)`, and are open
+  embeddings into $`\partial N x y` on the interiors $`O x z \times W z y` and
+  $`W x w \times O' w y`;
+* the images of these interiors, the interiors of the faces, are together dense in
+  $`\partial N x y`, the face of every other $`z'` or $`w'` misses the interior of each face, and
+  $`\kappa x z y` and $`\kappa' x w y` carry the boundaries
+  $`\partial M x z \times N z y \cup M x z \times \partial N z y` and
+  $`\partial N x w \times M' w y \cup N x w \times \partial M' w y` of the products off the
+  interiors of their faces.
 
-Then some continuation chain system from `S` to `S'` represents the classes `ν`. For the
-compactified spaces of continuation trajectories of a homotopy between two Morse functions, this
-is the existence over `ℤ/2` of the fundamental chains whose push-forwards form the continuation
-cocycle between the Barraud–Cornea cocycles of the two functions (BDHO, Chapter 6). -/
+Then some continuation chain system from {lean}`S` to {lean}`S'` represents the classes {lean}`ν`.
+For the compactified spaces of continuation trajectories of a homotopy between two Morse functions,
+this is the existence over $`\mathbb{Z}/2` of the fundamental chains whose push-forwards form the
+continuation cocycle between the Barraud–Cornea cocycles of the two functions (BDHO, Chapter 6). -/
 theorem ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units [Subsingleton kˣ]
     [∀ x y, T1Space (M x y)] [∀ x y, T1Space (M' x y)] [∀ x y, T2Space (N x y)]
     [∀ x y, CompactSpace (N x y)]
@@ -354,13 +376,14 @@ end Continuation
 
 section Parametrized
 
-/-- **The end condition at an interior point of an end, when `1` is the only unit.** Let
-`ν₁ ∈ Hₘ(X₁, ∂ X₁)` and `μ ∈ Hₙ(X, ∂ X)` generate the local homology at every interior point, where
-`∂ X₁` and `∂ X` are the complements of open embeddings `j₁` and `j`, and `∂ X` is collared and a
-manifold of dimension `m = n - 1`. Let the map `f : X₁ → ∂ X` be an open embedding on the interior
-of `X₁`. At a point `a` of the image of that interior, the class `ν₁`, carried by `f` to the local
-homology of `∂ X` at `a`, is the image of `∂ μ`: both generate a module isomorphic to `k`, which
-has a single generator. -/
+/-- *The end condition at an interior point of an end, when $`1` is the only unit.* Let
+$`\nu_1 \in H_m(X_1, \partial X_1)` and $`\mu \in H_n(X, \partial X)` generate the local homology at
+every interior point, where $`\partial X_1` and $`\partial X` are the complements of open embeddings
+{lean}`j₁` and {name}`j`, and $`\partial X` is collared and a manifold of dimension $`m = n - 1`.
+Let the map $`f : X_1 \to \partial X` be an open embedding on the interior of {lean}`X₁`. At a point
+{lean}`a` of the image of that interior, the class {lean}`ν₁`, carried by {lean}`f` to the local
+homology of $`\partial X` at {lean}`a`, is the image of $`\partial \mu`: both generate a module
+isomorphic to {lean}`k`, which has a single generator. -/
 private theorem end_eq_of_subsingleton_units [Subsingleton kˣ] {X₁ X : TopCat.{u}} [T1Space X₁]
     [T2Space X] {N₁ N : Type u} [TopologicalSpace N₁] {j₁ : N₁ → X₁}
     {j : N → X} (hj₁ : IsOpenEmbedding j₁)
@@ -400,39 +423,48 @@ variable {Q : Type*} [Fintype Q] {indQ : Q → ℤ} {M' : Q → Q → TopCat.{u}
   {S : TwistingChainSystem ind ι k} {S' : TwistingChainSystem indQ ι' k}
   {T₀ : ContinuationChainSystem κ₀ κ₀' S S'} {T₁ : ContinuationChainSystem κ₁ κ₁' S S'}
 
-/-- **Representing parametrized chain systems of fundamental classes when `1` is the only unit.**
-Let `k` be a commutative ring whose only unit is `1`, such as `ZMod 2`. Let `S` and `S'` be
-twisting chain systems representing classes `μ x y ∈ H(M x y, ∂ M x y; k)` and
-`μ' x y ∈ H(M' x y, ∂ M' x y; k)`, and `T₀` and `T₁` continuation chain systems from `S` to `S'`
-representing classes `ν₀ x y ∈ H(N₀ x y, ∂ N₀ x y; k)` and `ν₁ x y ∈ H(N₁ x y, ∂ N₁ x y; k)`, where
-each boundary is the complement of an open subset, the image of `o x y`, `o' x y`, `o₀ x y` and
-`o₁ x y` respectively. Suppose that:
+/-- *Representing parametrized chain systems of fundamental classes when $`1` is the only unit.* Let
+{lean}`k` be a commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`. Let {lean}`S` and
+{lean}`S'` be twisting chain systems representing classes $`\mu x y \in H(M x y, \partial M x y; k)`
+and $`\mu' x y \in H(M' x y, \partial M' x y; k)`, and {lean}`T₀` and {lean}`T₁` continuation chain
+systems from {lean}`S` to {lean}`S'` representing classes
+$`\nu_0 x y \in H(N_0 x y, \partial N_0 x y; k)` and
+$`\nu_1 x y \in H(N_1 x y, \partial N_1 x y; k)`, where each boundary is the complement of an open
+subset, the image of $`o x y`, $`o' x y`, $`o_0 x y` and $`o_1 x y` respectively. Suppose that:
 
-* when `ind y < ind x`, `O x y` is a manifold of dimension `ind x - ind y - 1` and `μ x y`
-  generates the local homology at every point of `O x y`; when `indQ y < indQ x`, `μ' x y`
-  generates the local homology at every point of `O' x y`; and when `indQ y ≤ ind x`, `ν₀ x y` and
-  `ν₁ x y` generate the local homology at every point of `O₀ x y` and `O₁ x y`, as fundamental
-  classes relative to the boundary do;
-* each `H x y` is a compact Hausdorff space containing an open subset `j x y (W x y)`, a copy of
-  `W x y`, whose complement is the boundary `∂ H x y`; when `indQ y ≤ ind x + 1`, `W x y` is a
-  manifold of dimension `ind x - indQ y + 1` and `θ x y ∈ H(H x y, ∂ H x y; k)` generates the local
-  homology at every point of `W x y`, and when `indQ y ≤ ind x`, `∂ H x y` is collared and a
-  manifold of dimension `ind x - indQ y`;
-* the composition maps `κH x z y : M x z × H z y → H x y` and `κH' x w y : H x w × M' w y → H x y`
-  are associative, the inclusions `j₀ x y : N₀ x y → H x y` and `j₁ x y : N₁ x y → H x y` of the
-  two ends are compatible with the composition maps, and for `indQ y ≤ ind x` the ends, the left
-  faces with `indQ y ≤ ind z + 1` and `ind z < ind x`, and the right faces with `indQ y < indQ w`
-  and `indQ w ≤ ind x + 1` land in `∂ H x y` and are open embeddings into `∂ H x y` on the
-  interiors `O₀ x y`, `O₁ x y`, `O x z × W z y` and `W x w × O' w y`;
-* the images of these interiors, the interiors of the faces, are together dense in `∂ H x y`,
-  each face misses the interior of every other face, and each face map carries the boundary of
-  its source off the interior of its face.
+* when $`\operatorname{ind}(y) < \operatorname{ind}(x)`, $`O x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` and $`\mu x y` generates the local homology
+  at every point of $`O x y`; when $`\operatorname{indQ}(y) < \operatorname{indQ}(x)`, $`\mu' x y`
+  generates the local homology at every point of $`O' x y`; and when
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(x)`, $`\nu_0 x y` and $`\nu_1 x y` generate the
+  local homology at every point of $`O_0 x y` and $`O_1 x y`, as fundamental classes relative to the
+  boundary do;
+* each $`H x y` is a compact Hausdorff space containing an open subset $`j x y (W x y)`, a copy of
+  $`W x y`, whose complement is the boundary $`\partial H x y`; when
+  $`\operatorname{indQ}(y) \le \operatorname{ind}(x) + 1`, $`W x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{indQ}(y) + 1` and
+  $`\theta x y \in H(H x y, \partial H x y; k)` generates the local homology at every point of
+  $`W x y`, and when $`\operatorname{indQ}(y) \le \operatorname{ind}(x)`, $`\partial H x y` is
+  collared and a manifold of dimension $`\operatorname{ind}(x) - \operatorname{indQ}(y)`;
+* the composition maps $`\kappa_H x z y : M x z \times H z y \to H x y` and
+  $`\kappa_H' x w y : H x w \times M' w y \to H x y` are associative, the inclusions
+  $`j_0 x y : N_0 x y \to H x y` and $`j_1 x y : N_1 x y \to H x y` of the two ends are compatible
+  with the composition maps, and for $`\operatorname{indQ}(y) \le \operatorname{ind}(x)` the ends,
+  the left faces with $`\operatorname{indQ}(y) \le \operatorname{ind}(z) + 1` and
+  $`\operatorname{ind}(z) < \operatorname{ind}(x)`, and the right faces with
+  $`\operatorname{indQ}(y) < \operatorname{indQ}(w)` and
+  $`\operatorname{indQ}(w) \le \operatorname{ind}(x) + 1` land in $`\partial H x y` and are open
+  embeddings into $`\partial H x y` on the interiors $`O_0 x y`, $`O_1 x y`, $`O x z \times W z y`
+  and $`W x w \times O' w y`;
+* the images of these interiors, the interiors of the faces, are together dense in
+  $`\partial H x y`, each face misses the interior of every other face, and each face map carries
+  the boundary of its source off the interior of its face.
 
-Then some parametrized chain system between `T₀` and `T₁` represents the classes `θ`. For the
-compactified spaces of trajectories of a one-parameter family of homotopies between two Morse
-functions, this is the existence over `ℤ/2` of the fundamental chains whose push-forwards form the
-parametrized cocycle, and so the chain homotopy, between the continuation cocycles of the two
-homotopies at the ends of the family (BDHO, Chapter 6). -/
+Then some parametrized chain system between {lean}`T₀` and {lean}`T₁` represents the classes
+{lean}`θ`. For the compactified spaces of trajectories of a one-parameter family of homotopies
+between two Morse functions, this is the existence over $`\mathbb{Z}/2` of the fundamental chains
+whose push-forwards form the parametrized cocycle, and so the chain homotopy, between the
+continuation cocycles of the two homotopies at the ends of the family (BDHO, Chapter 6). -/
 theorem ParametrizedChainSystem.exists_isRepresenting_of_subsingleton_units [Subsingleton kˣ]
     [∀ x y, T1Space (M x y)] [∀ x y, T1Space (M' x y)] [∀ x y, T1Space (N₀ x y)]
     [∀ x y, T1Space (N₁ x y)] [∀ x y, T2Space (H x y)] [∀ x y, CompactSpace (H x y)]
@@ -605,30 +637,34 @@ section Cell
 
 variable {U : P → TopCat.{u}} {κ : ∀ x y, C(M x y × U y, U x)} {S : TwistingChainSystem ind ι k}
 
-/-- **Representing cell chain systems of fundamental classes when `1` is the only unit.** Let `k`
-be a commutative ring whose only unit is `1`, such as `ZMod 2`, and let `S` be a twisting chain
-system representing classes `μ x y ∈ H(M x y, ∂ M x y; k)`, where `∂ M x y` is the complement of
-an open subset `o x y (O x y)`. Suppose that:
+/-- *Representing cell chain systems of fundamental classes when $`1` is the only unit.* Let
+{lean}`k` be a commutative ring whose only unit is $`1`, such as {lean}`ZMod 2`, and let {lean}`S`
+be a twisting chain system representing classes $`\mu x y \in H(M x y, \partial M x y; k)`, where
+$`\partial M x y` is the complement of an open subset $`o x y (O x y)`. Suppose that:
 
-* when `ind y < ind x`, `O x y` is a manifold of dimension `ind x - ind y - 1` and `μ x y`
-  generates the local homology at every point of `O x y`, as the fundamental class relative to
-  the boundary does;
-* each `U x` is a compact Hausdorff space containing an open subset `j x (W x)`, a copy of
-  `W x`, whose complement is the boundary `∂ U x`; when `0 ≤ ind x`, `ν x ∈ H(U x, ∂ U x; k)`
-  generates the local homology at every point of `W x`, as the fundamental class relative to the
-  boundary of a manifold of dimension `ind x` does, and when `0 < ind x`, `∂ U x` is collared and a
-  manifold of dimension `ind x - 1`;
-* the composition maps `κ x y : M x y × U y → U x` are associative, land in `∂ U x` for
-  `0 ≤ ind y < ind x`, and are open embeddings into `∂ U x` on the interiors `O x y × W y`;
-* the images of these interiors, the interiors of the faces, are together dense in `∂ U x`, the
-  face of every other `y'` misses the interior of the face of `y`, and `κ x y` carries the
-  boundary `∂ M x y × U y ∪ M x y × ∂ U y` of the product off the interior of its face.
+* when $`\operatorname{ind}(y) < \operatorname{ind}(x)`, $`O x y` is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` and $`\mu x y` generates the local homology
+  at every point of $`O x y`, as the fundamental class relative to the boundary does;
+* each $`U x` is a compact Hausdorff space containing an open subset $`j x (W x)`, a copy of $`W x`,
+  whose complement is the boundary $`\partial U x`; when $`0 \le \operatorname{ind}(x)`,
+  $`\nu x \in H(U x, \partial U x; k)` generates the local homology at every point of $`W x`, as the
+  fundamental class relative to the boundary of a manifold of dimension $`\operatorname{ind}(x)`
+  does, and when $`0 < \operatorname{ind}(x)`, $`\partial U x` is collared and a manifold of
+  dimension $`\operatorname{ind}(x) - 1`;
+* the composition maps $`\kappa x y : M x y \times U y \to U x` are associative, land in
+  $`\partial U x` for $`0 \le \operatorname{ind}(y) < \operatorname{ind}(x)`, and are open
+  embeddings into $`\partial U x` on the interiors $`O x y \times W y`;
+* the images of these interiors, the interiors of the faces, are together dense in $`\partial U x`,
+  the face of every other $`y'` misses the interior of the face of $`y`, and $`\kappa x y` carries
+  the boundary $`\partial M x y \times U y \cup M x y \times \partial U y` of the product off the
+  interior of its face.
 
-Then some cell chain system over `S` represents the classes `ν`. For the compactified unstable
-manifolds of a Morse function, the Latour cells, this is the existence over `ℤ/2` of fundamental
-chains rel boundary whose boundaries are the sums of the products of the representing chains of
-the trajectory spaces with the chains of the smaller cells (BDHO, Chapter 7). The Künneth step at
-an interior point of a face `M x y × U y` uses the dimension of the factor `M x y` only. -/
+Then some cell chain system over {lean}`S` represents the classes {lean}`ν`. For the compactified
+unstable manifolds of a Morse function, the Latour cells, this is the existence over $`\mathbb{Z}/2`
+of fundamental chains rel boundary whose boundaries are the sums of the products of the representing
+chains of the trajectory spaces with the chains of the smaller cells (BDHO, Chapter 7). The Künneth
+step at an interior point of a face $`M x y \times U y` uses the dimension of the factor $`M x y`
+only. -/
 theorem CellChainSystem.exists_isRepresenting_of_subsingleton_units [Subsingleton kˣ]
     [∀ x y, T1Space (M x y)] [∀ x, T2Space (U x)] [∀ x, CompactSpace (U x)]
     {O : P → P → Type u} [∀ x y, TopologicalSpace (O x y)] {o : ∀ x y, O x y → M x y}

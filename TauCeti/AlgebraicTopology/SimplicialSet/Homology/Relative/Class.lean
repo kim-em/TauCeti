@@ -17,15 +17,15 @@ set_option doc.verso true
 # Relative classes of $`1`-simplices
 
 For a pair of simplicial sets $`Q` (a monomorphism a morphism {forward_lean}`(Q.left ⟶ Q.right)`), a
-$`1`-simplex $`s` of `Q.right` whose two faces lie in the left simplicial set of $`Q` is a relative
-cycle, and so has a class `SSetPair.relClass₁ R Q s v₀ v₁ h₀ h₁ : R ⟶ Q.homology R 1` in relative
-homology with coefficients in $`R`. This file computes its image under the connecting morphism, the
-difference $`[v_1] - [v_0]` of the classes of its endpoints
-({forward}`SSetPair.relClass₁_homologyδ`); proves that the class is natural in maps of pairs
-({forward}`SSetPair.relClass₁_homologyMap`); and identifies it with the image of the absolute class
-{name}`SSet.ιHomology₁` (in {module}`TauCeti.AlgebraicTopology.SimplicialSet.Homology.One`) when the
-two faces agree ({forward}`SSetPair.ιHomology₁_homologyπ`). The computation of the connecting
-morphism is
+$`1`-simplex $`s` of the right simplicial set of $`Q` whose two faces lie in the left simplicial
+set of $`Q` is a relative cycle, and so has a class {forward}`SSetPair.relClass₁`, a morphism from
+$`R` to the degree-$`1` relative homology of $`Q` with coefficients in $`R`. This file computes
+its image under the connecting morphism, the difference $`[v_1] - [v_0]` of the classes of its
+endpoints ({forward}`SSetPair.relClass₁_homologyδ`); proves that the class is natural in maps of
+pairs ({forward}`SSetPair.relClass₁_homologyMap`); and identifies it with the image of the absolute
+class {name}`SSet.ιHomology₁` (in {module}`TauCeti.AlgebraicTopology.SimplicialSet.Homology.One`)
+when the two faces agree ({forward}`SSetPair.ιHomology₁_homologyπ`). The computation of the
+connecting morphism is
 {name (full := CategoryTheory.ShortComplex.ShortExact.δ_eq)}`ShortComplex.ShortExact.δ_eq` for the
 short exact sequence of chain complexes of the pair.
 

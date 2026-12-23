@@ -9,19 +9,23 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Coslice
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence
 import TauCeti.AlgebraicTopology.SimplicialSet.Join.Associator
 import TauCeti.AlgebraicTopology.SimplicialSet.Join.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex slices are weakly contractible
 
 The slice and coslice of any simplicial set at a vertex are weakly contractible
-(`SSet.slice.isWeaklyContractible_const`, `SSet.coslice.isWeaklyContractible_const`).
-The coslice contracts to the degenerate edge at its base vertex: collapsing the first two
-vertices of the iterated cone gives a cone on the coslice whose restriction is the identity.
-The slice result follows by opposition. No horn-filling assumption is needed.
+({forward}`SSet.slice.isWeaklyContractible_const`,
+{forward}`SSet.coslice.isWeaklyContractible_const`). The coslice contracts to the degenerate edge at
+its base vertex: collapsing the first two vertices of the iterated cone gives a cone on the coslice
+whose restriction is the identity. The slice result follows by opposition. No horn-filling
+assumption is needed.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Section 1.2.9.
+* J. Lurie, _Higher Topos Theory_, Section 1.2.9.
 -/
 
 public section

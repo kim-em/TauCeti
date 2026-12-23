@@ -11,76 +11,85 @@ public import TauCeti.AlgebraicTopology.Singular.Triple
 public import TauCeti.Topology.Category.TopPair
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excision for relative singular homology
 
-Let `(X, B)` be a topological pair and `A ⊆ X` a subset such that the interiors of `A` and `B`
-cover `X`.  The inclusion of pairs `(A, A ∩ B) ⟶ (X, B)` induces an isomorphism on relative
-singular homology in every degree, with coefficients in any object of an abelian category with
-coproducts (`TopPair.isIso_singularHomologyMap_excisionMap`).  Equivalently, excising a set `Z`
-whose closure lies in the interior of `B` does not change relative homology
-(`TopPair.isIso_singularHomologyMap_excisionMap_compl`).  In particular, relative homology modulo
-the complement of a closed set `K` may be computed in any open neighbourhood `U` of `K`:
-`(U, U ∖ K) ⟶ (X, X ∖ K)` induces isomorphisms
-(`TopPair.isIso_singularHomologyMap_excisionMap_of_isClosed_subset`). If `s` and `t` are
-disjoint closed subsets of `X`, then relative to `s` the union `s ∪ t` has the homology of `t`: the
-inclusion `(t, ∅) ⟶ (s ∪ t, s)` induces isomorphisms
-(`TopPair.isIso_singularHomologyMap_ofInclusionMap_union_of_disjoint`).
+Let $`(X, B)` be a topological pair and $`A \subseteq X` a subset such that the interiors of $`A`
+and $`B` cover $`X`. The inclusion of pairs $`(A, A \cap B) \longrightarrow (X, B)` induces an
+isomorphism on relative singular homology in every degree, with coefficients in any object of an
+abelian category with coproducts ({forward}`TopPair.isIso_singularHomologyMap_excisionMap`).
+Equivalently, excising a set $`Z` whose closure lies in the interior of $`B` does not change
+relative homology ({forward}`TopPair.isIso_singularHomologyMap_excisionMap_compl`). In particular,
+relative homology modulo the complement of a closed set $`K` may be computed in any open
+neighbourhood $`U` of $`K`: $`(U, U \setminus K) \longrightarrow (X, X \setminus K)` induces
+isomorphisms ({forward}`TopPair.isIso_singularHomologyMap_excisionMap_of_isClosed_subset`). If $`s`
+and $`t` are disjoint closed subsets of $`X`, then relative to $`s` the union $`s \cup t` has the
+homology of $`t`: the inclusion $`(t, \emptyset) \longrightarrow (s \cup t, s)` induces isomorphisms
+({forward}`TopPair.isIso_singularHomologyMap_ofInclusionMap_union_of_disjoint`).
 
-All of these follow from a statement about an arbitrary map of topological pairs `f : P ⟶ P'`
-whose map on ambient spaces is an embedding and whose subspace is the full preimage of the subspace
-of `P'`: if the ambient space of `P'` has an open cover each of whose members lies in the subspace
-of `P'` or in the image of `f`, then `f` induces isomorphisms on relative singular homology
-(`TopPair.isIso_singularHomologyMap_of_open_cover`). In particular an open embedding `f : U ⟶ X`
-induces isomorphisms `Hₙ(U, f⁻¹ T) ≅ Hₙ(X, T)` for every open `T` whose complement lies in the
-image of `f` (`TopPair.isIso_singularHomologyMap_ofSubsetMap_of_isOpenEmbedding`).
+All of these follow from a statement about an arbitrary map of topological pairs
+$`f : P \longrightarrow P'` whose map on ambient spaces is an embedding and whose subspace is the
+full preimage of the subspace of $`P'`: if the ambient space of $`P'` has an open cover each of
+whose members lies in the subspace of $`P'` or in the image of $`f`, then $`f` induces isomorphisms
+on relative singular homology ({forward}`TopPair.isIso_singularHomologyMap_of_open_cover`). In
+particular an open embedding $`f : U \longrightarrow X` induces isomorphisms
+$`H_n(U, f^{-1} T) \cong H_n(X, T)` for every open $`T` whose complement lies in the image of $`f`
+({forward}`TopPair.isIso_singularHomologyMap_ofSubsetMap_of_isOpenEmbedding`).
 
-Two intermediate results are available on their own.  The relative small-chain theorem
-(`TopPair.isIso_homologyMap_restrictι_smallSingularSubcomplex`) identifies the relative homology
-of a topological pair with that of its singular pair restricted to the simplices subordinate to
-any open cover of the ambient space.  Under the hypotheses of
-`TopPair.isIso_singularHomologyMap_of_open_cover`, the map `f` puts the simplices subordinate to
-the pulled-back cover which do not lie in the subspace of `P` in bijection with the simplices
-subordinate to the cover which do not lie in the subspace of `P'`
-(`TopPair.relativeSimplex_restrictMap_bijective`); this is the form in which the hypotheses on `f`
-and the cover enter, and it feeds the complementary-simplex criterion of simplicial excision.
+Two intermediate results are available on their own. The relative small-chain theorem
+({name}`TopPair.isIso_homologyMap_restrictι_smallSingularSubcomplex`) identifies the relative
+homology of a topological pair with that of its singular pair restricted to the simplices
+subordinate to any open cover of the ambient space. Under the hypotheses of
+{forward}`TopPair.isIso_singularHomologyMap_of_open_cover`, the map $`f` puts the simplices
+subordinate to the pulled-back cover which do not lie in the subspace of $`P` in bijection with the
+simplices subordinate to the cover which do not lie in the subspace of $`P'`
+({forward}`TopPair.relativeSimplex_restrictMap_bijective`); this is the form in which the hypotheses
+on $`f` and the cover enter, and it feeds the complementary-simplex criterion of simplicial
+excision.
 
-A continuous map `g : X ⟶ Y` carrying `A` into `A'` and `B` into `B'` is a map of excision data:
-it induces a map of pairs `TopPair.interPairMap g hA hB : (A, A ∩ B) ⟶ (A', A' ∩ B')`, functorial
-in `g`, which together with `TopPair.ofSubsetMap g hB : (X, B) ⟶ (Y, B')` forms a commutative
-square with the excision maps (`TopPair.interPairMap_comp_excisionMap`), so the excision
-isomorphisms are natural in the data.
-More generally, for `A ∩ B ⊆ C` the inclusion `(A, A ∩ B) ⟶ (X, C)` is
-`TopPair.interPairMapOfSubset`; for `C = B` it is the excision map.
-Compatibility with the connecting morphism of the pair is `TopPair.singularHomologyδ_naturality`
-applied to the excision map.
+A continuous map $`g : X \longrightarrow Y` carrying $`A` into $`A'` and $`B` into $`B'` is a map of
+excision data: it induces a map of pairs
+{forward}`TopPair.interPairMap` $`(A, A \cap B) \longrightarrow (A', A' \cap B')`, built from $`g` and
+the two inclusion hypotheses $`hA` and $`hB`, functorial in $`g`, which together with
+{name}`TopPair.ofSubsetMap` applied to $`g` and $`hB`, a map of pairs
+$`(X, B) \longrightarrow (Y, B')` forms a commutative square with the excision maps
+({forward}`TopPair.interPairMap_comp_excisionMap`), so the excision isomorphisms are natural in the
+data. More generally, for $`A \cap B \subseteq C` the inclusion
+$`(A, A \cap B) \longrightarrow (X, C)` is {forward}`TopPair.interPairMapOfSubset`; for $`C = B` it
+is the excision map. Compatibility with the connecting morphism of the pair is
+{name}`TopPair.singularHomologyδ_naturality` applied to the excision map.
 
-For subsets `A ⊆ X` and `B ⊆ Y`, write `A × Y` and `X × B` for their preimages under the
-projections of `X × Y`. The inclusion of pairs `(X × B, A × B) ⟶ (A × Y ∪ X × B, A × Y)` into the
-inner pair of the triple `TopPair.prodUnionTripleFst` (`TopPair.prodExcisionFst`) is an excision
-when the interiors of `A × Y` and `X × B` cover their union
-(`TopPair.isIso_singularHomologyMap_prodExcisionFst`), in particular when `A` and `B` are open
-(`TopPair.isIso_singularHomologyMap_prodExcisionFst_of_isOpen`). The excision map
-`(A × Y, A × B) ⟶ (A × Y ∪ X × B, X × B)` of a product of pairs (`TopPair.prodExcisionMap`) is an
-excision when the interiors of `A × Y` and `X × B` cover their union
-(`TopPair.isIso_singularHomologyMap_prodExcisionMap`), in particular when `A` and `B` are open
-(`TopPair.isIso_singularHomologyMap_prodExcisionMap_of_isOpen`).
+For subsets $`A \subseteq X` and $`B \subseteq Y`, write $`A \times Y` and $`X \times B` for their
+preimages under the projections of $`X \times Y`. The inclusion of pairs
+$`(X \times B, A \times B) \longrightarrow (A \times Y \cup X \times B, A \times Y)` into the inner
+pair of the triple {forward}`TopPair.prodUnionTripleFst` ({forward}`TopPair.prodExcisionFst`) is an
+excision when the interiors of $`A \times Y` and $`X \times B` cover their union
+({forward}`TopPair.isIso_singularHomologyMap_prodExcisionFst`), in particular when $`A` and $`B` are
+open ({forward}`TopPair.isIso_singularHomologyMap_prodExcisionFst_of_isOpen`). The excision map
+$`(A \times Y, A \times B) \longrightarrow (A \times Y \cup X \times B, X \times B)` of a product of
+pairs ({name}`TopPair.prodExcisionMap`) is an excision when the interiors of $`A \times Y` and
+$`X \times B` cover their union ({forward}`TopPair.isIso_singularHomologyMap_prodExcisionMap`), in
+particular when $`A` and $`B` are open
+({forward}`TopPair.isIso_singularHomologyMap_prodExcisionMap_of_isOpen`).
 
-Combined with the long exact sequence of the triple `(X, A, A ∩ B)`, excision shows that when the
-interiors of `A` and `B` cover `X`, a morphism into `Hₙ(X, A ∩ B)` is determined by its images in
-`Hₙ(X, A)` and `Hₙ(X, B)` (`TopPair.singularHomology_inter_hom_ext`): a morphism vanishing in
-`Hₙ(X, A)` comes from `Hₙ(A, A ∩ B)`, which excision identifies with `Hₙ(X, B)`.
-By induction on the number of sets, the same holds for finitely many subsets any two of whose
-interiors cover `X`: a morphism into `Hₙ(X, ⋂ j, U j)` is determined by its images in the groups
-`Hₙ(X, U j)` (`TopPair.singularHomology_iInter_hom_ext`). Dually, a class of `Hₙ(X, U)` vanishing
-in `Hₙ(X, U ∪ V)`, for open `U` and `V`, comes from `Hₙ(V, V ∩ U)`
-(`TopPair.exists_singularHomologyMap_excisionMap_eq`).
+Combined with the long exact sequence of the triple $`(X, A, A \cap B)`, excision shows that when
+the interiors of $`A` and $`B` cover $`X`, a morphism into $`H_n(X, A \cap B)` is determined by its
+images in $`H_n(X, A)` and $`H_n(X, B)` ({forward}`TopPair.singularHomology_inter_hom_ext`): a
+morphism vanishing in $`H_n(X, A)` comes from $`H_n(A, A \cap B)`, which excision identifies with
+$`H_n(X, B)`. By induction on the number of sets, the same holds for finitely many subsets any two
+of whose interiors cover $`X`: a morphism into $`H_n(X, \bigcap j, U j)` is determined by its images
+in the groups $`H_n(X, U j)` ({forward}`TopPair.singularHomology_iInter_hom_ext`). Dually, a class
+of $`H_n(X, U)` vanishing in $`H_n(X, U \cup V)`, for open $`U` and $`V`, comes from
+$`H_n(V, V \cap U)` ({forward}`TopPair.exists_singularHomologyMap_excisionMap_eq`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Theorem 2.20 and Proposition 2.21.
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter VII.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Theorem 2.20 and Proposition 2.21.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter VII.
 -/
 
 public section
@@ -103,9 +112,9 @@ variable {P P' : TopPair.{w}} (f : P ⟶ P') (hf : IsEmbedding (Hom.fst f))
   (hUf : ∀ i, U i ⊆ Set.range P'.map ∨ U i ⊆ Set.range (Hom.fst f))
 
 include hsnd in
-/-- If the subspace of `P` is the full preimage of the subspace of `P'`, then a map of pairs sends
-small simplices not lying in the subspace of `P` to small simplices not lying in the subspace of
-`P'`. -/
+/-- If the subspace of {lean}`P` is the full preimage of the subspace of {lean}`P'`, then a map of
+pairs sends small simplices not lying in the subspace of {lean}`P` to small simplices not lying in
+the subspace of {lean}`P'`. -/
 lemma mem_relativeSimplex_restrictMap_right_app (n : ℕ)
     (x : ((toSSetPair.obj P).restrict
         (P.smallSingularSubcomplex (fun i ↦ Hom.fst f ⁻¹' U i))).RelativeSimplex n) :
@@ -123,7 +132,7 @@ lemma mem_relativeSimplex_restrictMap_right_app (n : ℕ)
   exact ⟨t, rfl⟩
 
 include hf hsnd hUf in
-/-- **Complementary small simplices correspond.** For a map of pairs which is an embedding on
+/-- *Complementary small simplices correspond.* For a map of pairs which is an embedding on
 ambient spaces, whose subspace is the full preimage of the subspace of the target, and an open
 cover of the target each of whose members lies in the subspace or in the image, the simplices small
 for the pulled-back cover not lying in the subspace correspond bijectively to the simplices small
@@ -171,10 +180,11 @@ lemma relativeSimplex_restrictMap_bijective (n : ℕ) :
       exact (SSetPair.restrictMap_right_app_coe _ _ _).trans hσ
 
 include hf hsnd hU hcov hUf in
-/-- **Excision for relative singular homology.** Let `f : P ⟶ P'` be a map of topological pairs
-which is an embedding on ambient spaces and whose subspace is the full preimage of the subspace of
-`P'`.  If the ambient space of `P'` has an open cover each of whose members lies in the subspace of
-`P'` or in the image of `f`, then `f` induces isomorphisms on relative singular homology. -/
+/-- *Excision for relative singular homology.* Let $`f : P \longrightarrow P'` be a map of
+topological pairs which is an embedding on ambient spaces and whose subspace is the full preimage of
+the subspace of {lean}`P'`. If the ambient space of {lean}`P'` has an open cover each of whose
+members lies in the subspace of {lean}`P'` or in the image of {lean}`f`, then {lean}`f` induces
+isomorphisms on relative singular homology. -/
 theorem isIso_singularHomologyMap_of_open_cover (n : ℕ) :
     IsIso (TopPair.singularHomologyMap f R n) := by
   have h₁ := isIso_homologyMap_restrictι_smallSingularSubcomplex R P' U hU hcov n
@@ -202,11 +212,11 @@ section Subsets
 
 variable {X : TopCat.{w}} (A B : Set X)
 
-/-- The topological pair `(A, A ∩ B)`, with `A ∩ B` realised as the preimage of `B` in the
-subspace `A`. -/
+/-- The topological pair $`(A, A \cap B)`, with $`A \cap B` realised as the preimage of {lean}`B` in
+the subspace {lean}`A`. -/
 abbrev interPair : TopPair.{w} := ofSubset (X := TopCat.of A) (Subtype.val ⁻¹' B)
 
-/-- The inclusion of pairs `(A, A ∩ B) ⟶ (X, B)`. -/
+/-- The inclusion of pairs $`(A, A \cap B) \longrightarrow (X, B)`. -/
 -- The body is exposed so that the ambient component of the excision maps for different `B` is the
 -- same inclusion `A → X` up to unfolding: twisted chains of `(A, A ∩ B)` use the coefficient system
 -- pulled back along it, and these must agree for all `B` and with other constructions on `A`.
@@ -225,12 +235,13 @@ lemma excisionMap_snd_apply (x : (interPair A B).snd) :
 lemma isEmbedding_fst_excisionMap : IsEmbedding (Hom.fst (excisionMap A B)) :=
   IsEmbedding.subtypeVal
 
-/-- The excision map has image `A` on ambient spaces. -/
+/-- The excision map has image {lean}`A` on ambient spaces. -/
 @[simp]
 lemma range_fst_excisionMap : Set.range (Hom.fst (excisionMap A B)) = A :=
   Subtype.range_coe
 
-/-- The subspace `A ∩ B` of `(A, A ∩ B)` is the full preimage of `B` under the excision map. -/
+/-- The subspace $`A \cap B` of $`(A, A \cap B)` is the full preimage of {lean}`B` under the
+excision map. -/
 lemma mem_range_map_of_fst_excisionMap_mem (x : (interPair A B).fst)
     (hx : Hom.fst (excisionMap A B) x ∈ Set.range (ofSubset B).map) :
     x ∈ Set.range (interPair A B).map := by
@@ -238,9 +249,9 @@ lemma mem_range_map_of_fst_excisionMap_mem (x : (interPair A B).fst)
   rw [range_ofSubset_map]
   exact hx
 
-/-- If the interiors of `A` and `B` cover `X`, then each of them lies in the subspace `B` of
-`(X, B)` or in the image of the excision map: this is the cover to which the general excision
-theorems for maps of pairs are applied. -/
+/-- If the interiors of {lean}`A` and {lean}`B` cover {lean}`X`, then each of them lies in the
+subspace {lean}`B` of $`(X, B)` or in the image of the excision map: this is the cover to which the
+general excision theorems for maps of pairs are applied. -/
 lemma interior_subset_range_or_subset_range_fst_excisionMap (b : Bool) :
     (bif b then interior A else interior B) ⊆ Set.range (ofSubset B).map ∨
       (bif b then interior A else interior B) ⊆ Set.range (Hom.fst (excisionMap A B)) := by
@@ -248,8 +259,8 @@ lemma interior_subset_range_or_subset_range_fst_excisionMap (b : Bool) :
   · exact Or.inl (interior_subset.trans (range_ofSubset_map (B := B)).ge)
   · exact Or.inr (interior_subset.trans (range_fst_excisionMap A B).ge)
 
-/-- **Excision.** If the interiors of `A` and `B` cover `X`, the inclusion of pairs
-`(A, A ∩ B) ⟶ (X, B)` induces isomorphisms on relative singular homology. -/
+/-- *Excision.* If the interiors of {lean}`A` and {lean}`B` cover {lean}`X`, the inclusion of pairs
+$`(A, A \cap B) \longrightarrow (X, B)` induces isomorphisms on relative singular homology. -/
 theorem isIso_singularHomologyMap_excisionMap (h : interior A ∪ interior B = Set.univ)
     (n : ℕ) : IsIso (TopPair.singularHomologyMap (excisionMap A B) R n) := by
   exact isIso_singularHomologyMap_of_open_cover R (excisionMap A B)
@@ -258,17 +269,18 @@ theorem isIso_singularHomologyMap_excisionMap (h : interior A ∪ interior B = S
     (fun b ↦ by cases b <;> exact isOpen_interior) (Set.union_eq_iUnion.symm.trans h)
     (interior_subset_range_or_subset_range_fst_excisionMap A B) n
 
-/-- **Excision of a set with closure in the interior of the subspace.** If `closure Z ⊆ interior B`,
-the inclusion of pairs `(X ∖ Z, B ∖ Z) ⟶ (X, B)` induces isomorphisms on relative singular
+/-- *Excision of a set with closure in the interior of the subspace.* If
+{lean}`closure Z ⊆ interior B`, the inclusion of pairs
+$`(X \setminus Z, B \setminus Z) \longrightarrow (X, B)` induces isomorphisms on relative singular
 homology. -/
 theorem isIso_singularHomologyMap_excisionMap_compl (Z : Set X) (h : closure Z ⊆ interior B)
     (n : ℕ) : IsIso (TopPair.singularHomologyMap (excisionMap Zᶜ B) R n) := by
   exact isIso_singularHomologyMap_excisionMap R Zᶜ B
     (TauCeti.interior_compl_union_interior_eq_univ_iff.2 h) n
 
-/-- **Excision onto a neighbourhood of the closure.** If `U` is open and contains the closure of
-`K`, the inclusion of pairs `(U, U ∖ K) ⟶ (X, X ∖ K)` induces isomorphisms on relative singular
-homology. -/
+/-- *Excision onto a neighbourhood of the closure.* If {lean}`U` is open and contains the closure of
+{lean}`K`, the inclusion of pairs $`(U, U \setminus K) \longrightarrow (X, X \setminus K)` induces
+isomorphisms on relative singular homology. -/
 theorem isIso_singularHomologyMap_excisionMap_of_closure_subset {U K : Set X} (hU : IsOpen U)
     (hKU : closure K ⊆ U) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (excisionMap U Kᶜ) R n) := by
@@ -276,9 +288,9 @@ theorem isIso_singularHomologyMap_excisionMap_of_closure_subset {U K : Set X} (h
   rw [hU.interior_eq, interior_compl]
   exact Set.eq_univ_of_subset (Set.union_subset_union_left _ hKU) (Set.union_compl_self _)
 
-/-- **Excision onto a neighbourhood.** If `U` is open and contains the closed set `K`, the
-inclusion of pairs `(U, U ∖ K) ⟶ (X, X ∖ K)` induces isomorphisms on relative singular
-homology. -/
+/-- *Excision onto a neighbourhood.* If {lean}`U` is open and contains the closed set {lean}`K`, the
+inclusion of pairs $`(U, U \setminus K) \longrightarrow (X, X \setminus K)` induces isomorphisms on
+relative singular homology. -/
 theorem isIso_singularHomologyMap_excisionMap_of_isClosed_subset {U K : Set X} (hU : IsOpen U)
     (hK : IsClosed K) (hKU : K ⊆ U) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (excisionMap U Kᶜ) R n) :=
@@ -287,8 +299,9 @@ theorem isIso_singularHomologyMap_excisionMap_of_isClosed_subset {U K : Set X} (
 variable {A B} {Y : TopCat.{w}} (g : X ⟶ Y) {A' B' : Set Y}
   (hA : Set.MapsTo g A A') (hB : Set.MapsTo g B B')
 
-/-- A map of excision data: a continuous map `g : X ⟶ Y` carrying `A` into `A'` and `B` into `B'`
-induces a map of pairs `(A, A ∩ B) ⟶ (A', A' ∩ B')`. -/
+/-- A map of excision data: a continuous map $`g : X \longrightarrow Y` carrying {lean}`A` into
+{lean}`A'` and {lean}`B` into {lean}`B'` induces a map of pairs
+$`(A, A \cap B) \longrightarrow (A', A' \cap B')`. -/
 def interPairMap : interPair A B ⟶ interPair A' B' :=
   ofSubsetMap (TopCat.ofHom ⟨hA.restrict, g.hom.continuous.restrict hA⟩)
     (fun _ hx ↦ hB hx)
@@ -326,8 +339,9 @@ lemma interPairMap_comp {Z : TopCat.{w}} (g' : Y ⟶ Z) {A'' B'' : Set Z}
         interPairMap_fst_apply, interPairMap_fst_apply]
       rfl)
 
-/-- For subsets `U` and `B₁ ⊆ B₂` of `X`, the inclusion `(U, U ∩ B₁) ⟶ (U, U ∩ B₂)` is the map of
-excision data induced by the identity of `X`. -/
+/-- For subsets {lean}`U` and $`B_1 \subseteq B_2` of {lean}`X`, the inclusion
+$`(U, U \cap B_1) \longrightarrow (U, U \cap B_2)` is the map of excision data induced by the
+identity of {lean}`X`. -/
 lemma ofSubsetMap_id_eq_interPairMap {U B₁ B₂ : Set X} (h : B₁ ⊆ B₂) :
     ofSubsetMap (𝟙 (TopCat.of U)) (B := Subtype.val ⁻¹' B₁) (B' := Subtype.val ⁻¹' B₂)
         (fun _ hz ↦ h hz) =
@@ -346,8 +360,9 @@ lemma interPairMap_comp_excisionMap :
       (congrArg g (excisionMap_snd_apply A B _).symm))).trans (ofSubsetMap_snd_apply g hB _).symm
   · exact (interPairMap_fst_apply g hA hB _).trans (ofSubsetMap_fst_apply g hB _).symm
 
-/-- The inclusion of pairs `(A, A ∩ B) ⟶ (X, C)` for `A ∩ B ⊆ C`. For `C = B` it is the excision
-map `TopPair.excisionMap A B` (`TopPair.interPairMapOfSubset_eq_excisionMap`). -/
+/-- The inclusion of pairs $`(A, A \cap B) \longrightarrow (X, C)` for $`A \cap B \subseteq C`. For
+$`C = B` it is the excision map {lean}`TopPair.excisionMap A B`
+({forward}`TopPair.interPairMapOfSubset_eq_excisionMap`). -/
 def interPairMapOfSubset {C : Set X} (h : A ∩ B ⊆ C) : interPair A B ⟶ ofSubset C :=
   ofSubsetMap (X := TopCat.of A) (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩)
     fun x hx ↦ h ⟨x.property, hx⟩
@@ -365,7 +380,8 @@ lemma interPairMapOfSubset_fst {C : Set X} (h : A ∩ B ⊆ C) :
     Hom.fst (interPairMapOfSubset h) = TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩ :=
   ofSubsetMap_fst (X := TopCat.of A) _ _
 
-/-- The inclusion `(A, A ∩ B) ⟶ (X, C)` is the map of pairs induced by the inclusion of `A`. -/
+/-- The inclusion $`(A, A \cap B) \longrightarrow (X, C)` is the map of pairs induced by the
+inclusion of {lean}`A`. -/
 lemma interPairMapOfSubset_eq_ofSubsetMap {C : Set X} (h : A ∩ B ⊆ C) :
     interPairMapOfSubset h = ofSubsetMap (X := TopCat.of A)
       (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩) fun x hx ↦ h ⟨x.property, hx⟩ :=
@@ -377,8 +393,8 @@ lemma interPairMapOfSubset_eq_excisionMap :
   hom_ext_of_fst _ (TopCat.ext fun x ↦
     (interPairMapOfSubset_fst_apply _ x).trans (excisionMap_fst_apply A B x).symm)
 
-/-- Following the inclusion `(A, A ∩ B) ⟶ (X, C)` by the restriction `(X, C) ⟶ (X, C')` is the
-inclusion `(A, A ∩ B) ⟶ (X, C')`. -/
+/-- Following the inclusion $`(A, A \cap B) \longrightarrow (X, C)` by the restriction
+$`(X, C) \longrightarrow (X, C')` is the inclusion $`(A, A \cap B) \longrightarrow (X, C')`. -/
 @[simp]
 lemma interPairMapOfSubset_comp_ofSubsetMap_id {C C' : Set X} (h : A ∩ B ⊆ C)
     (hC : Set.MapsTo (𝟙 X) C C') :
@@ -386,16 +402,17 @@ lemma interPairMapOfSubset_comp_ofSubsetMap_id {C C' : Set X} (h : A ∩ B ⊆ C
       interPairMapOfSubset (h.trans fun _ hx ↦ hC hx) :=
   ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ (Category.comp_id _)
 
-/-- Following the excision map `(A, A ∩ B) ⟶ (X, B)` by the restriction `(X, B) ⟶ (X, C')` is the
-inclusion `(A, A ∩ B) ⟶ (X, C')`. -/
+/-- Following the excision map $`(A, A \cap B) \longrightarrow (X, B)` by the restriction
+$`(X, B) \longrightarrow (X, C')` is the inclusion $`(A, A \cap B) \longrightarrow (X, C')`. -/
 @[simp]
 lemma excisionMap_comp_ofSubsetMap_id {C' : Set X} (hC : Set.MapsTo (𝟙 X) B C') :
     excisionMap A B ≫ ofSubsetMap (𝟙 X) hC =
       interPairMapOfSubset (Set.inter_subset_right.trans fun _ hx ↦ hC hx) := by
   rw [← interPairMapOfSubset_eq_excisionMap, interPairMapOfSubset_comp_ofSubsetMap_id]
 
-/-- Following the excision map `(A, A ∩ B) ⟶ (X, B)` by the map of pairs `(X, B) ⟶ (Y, B')` of
-`g` is the map of pairs of the restriction of `g` to `A`. -/
+/-- Following the excision map $`(A, A \cap B) \longrightarrow (X, B)` by the map of pairs
+$`(X, B) \longrightarrow (Y, B')` of {lean}`g` is the map of pairs of the restriction of {lean}`g`
+to {lean}`A`. -/
 lemma excisionMap_comp_ofSubsetMap :
     excisionMap A B ≫ ofSubsetMap g hB = ofSubsetMap (X := TopCat.of A)
       (TopCat.ofHom (g.hom.comp ⟨Subtype.val, continuous_subtypeVal⟩)) fun _ hx ↦ hB hx := by
@@ -403,10 +420,12 @@ lemma excisionMap_comp_ofSubsetMap :
   exact ofSubsetMap_comp_ofSubsetMap_of_comp_eq _ _ _ rfl
 
 omit hA hB in
-/-- **Excision is compatible with shrinking the excised set.** Let `U` be open and let
-`L₂ ⊆ L₁` with `closure L₁ ⊆ U`. The inclusion `(U, U ∖ L₁) ⟶ (U, U ∖ L₂)` induces isomorphisms on
-relative singular homology exactly when `(X, X ∖ L₁) ⟶ (X, X ∖ L₂)` does, since both pairs in `U`
-are carried isomorphically to the corresponding pairs in `X` by excision. -/
+/-- *Excision is compatible with shrinking the excised set.* Let {lean}`U` be open and let
+$`L_2 \subseteq L_1` with {lean}`closure L₁ ⊆ U`. The inclusion
+$`(U, U \setminus L_1) \longrightarrow (U, U \setminus L_2)` induces isomorphisms on relative
+singular homology exactly when $`(X, X \setminus L_1) \longrightarrow (X, X \setminus L_2)` does,
+since both pairs in {lean}`U` are carried isomorphically to the corresponding pairs in {lean}`X` by
+excision. -/
 theorem isIso_singularHomologyMap_ofSubsetMap_compl_iff {U L₁ L₂ : Set X} (hU : IsOpen U)
     (hL₁U : closure L₁ ⊆ U) (h : L₂ ⊆ L₁) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (ofSubsetMap (𝟙 (TopCat.of U))
@@ -428,10 +447,11 @@ section DisjointUnion
 
 variable {X : TopCat.{w}} {s t : Set X}
 
-/-- **Excision of a closed summand.** If `s` and `t` are disjoint closed subsets of `X`, the
-inclusion of pairs `(t, ∅) ⟶ (s ∪ t, s)` induces isomorphisms on relative singular homology:
-relative to `s`, the union `s ∪ t` has the singular homology of `t`. Both `s` and `t` are open in
-`s ∪ t`, so this is the excision of `s` from the pair `(s ∪ t, s)`. -/
+/-- *Excision of a closed summand.* If {lean}`s` and {lean}`t` are disjoint closed subsets of
+{lean}`X`, the inclusion of pairs $`(t, \emptyset) \longrightarrow (s \cup t, s)` induces
+isomorphisms on relative singular homology: relative to {lean}`s`, the union $`s \cup t` has the
+singular homology of {lean}`t`. Both {lean}`s` and {lean}`t` are open in $`s \cup t`, so this is the
+excision of {lean}`s` from the pair $`(s \cup t, s)`. -/
 theorem isIso_singularHomologyMap_ofInclusionMap_union_of_disjoint (hs : IsClosed s)
     (ht : IsClosed t) (hst : Disjoint s t) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (ofInclusionMap (Set.empty_subset t)
@@ -468,23 +488,24 @@ open TauCeti
 
 variable {X : TopCat.{w}} (U V : Set X)
 
-/-- The triple `(X, U, U ∩ V)`, with `U ∩ V` realised as the preimage of `V` in the subspace `U`,
-so that its inner pair is `TopPair.interPair U V`. -/
+/-- The triple $`(X, U, U \cap V)`, with $`U \cap V` realised as the preimage of {lean}`V` in the
+subspace {lean}`U`, so that its inner pair is {lean}`TopPair.interPair U V`. -/
 private abbrev interTriple : TopTriple.{w} :=
   TopTriple.of (B := TopCat.of (Subtype.val ⁻¹' V : Set U)) (A := TopCat.of U) (X := X)
     (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩)
     (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩) IsEmbedding.subtypeVal
     IsEmbedding.subtypeVal
 
-/-- The inner pair of `TopPair.interTriple U V` is `TopPair.interPair U V`. -/
+/-- The inner pair of {lean}`TopPair.interTriple U V` is {lean}`TopPair.interPair U V`. -/
 private def interPairToInner : interPair U V ⟶ TopTriple.innerPair.obj (interTriple U V) :=
   ofHom (𝟙 _) (𝟙 _) rfl
 
-/-- The outer pair of `TopPair.interTriple U V` is `(X, U)`. -/
+/-- The outer pair of {lean}`TopPair.interTriple U V` is $`(X, U)`. -/
 private def subsetToOuter : ofSubset U ⟶ TopTriple.outerPair.obj (interTriple U V) :=
   ofHom (𝟙 _) (𝟙 _) rfl
 
-/-- The identification of `(X, U ∩ V)` with the total pair of `TopPair.interTriple U V`. -/
+/-- The identification of $`(X, U \cap V)` with the total pair of {lean}`TopPair.interTriple U V`.
+-/
 private def interToTotal : ofSubset (U ∩ V) ⟶ TopTriple.totalPair.obj (interTriple U V) :=
   ofHom (𝟙 X) (TopCat.ofHom ⟨fun y ↦ ⟨⟨y.val, y.property.1⟩, y.property.2⟩, by fun_prop⟩)
       (by ext; rfl)
@@ -497,7 +518,8 @@ private instance : IsIso (interPairToInner U V) :=
   have : IsIso (Hom.fst (interPairToInner U V)) := inferInstanceAs (IsIso (𝟙 (TopCat.of U)))
   isIso_of_isIso_fst_of_surjective_snd _ fun y ↦ ⟨y, rfl⟩
 
-/-- The map from the total pair `(X, U ∩ V)` of `TopPair.interTriple U V` to the pair `(X, V)`. -/
+/-- The map from the total pair $`(X, U \cap V)` of {lean}`TopPair.interTriple U V` to the pair
+$`(X, V)`. -/
 private def totalToSubset : TopTriple.totalPair.obj (interTriple U V) ⟶ ofSubset V :=
   ofHom (𝟙 X) (TopCat.ofHom ⟨fun y ↦ ⟨y.val.val, y.property⟩, by fun_prop⟩) (by ext; rfl)
 
@@ -528,12 +550,13 @@ private lemma interToTotal_comp_totalToSubset (hV : Set.MapsTo (𝟙 X) (U ∩ V
   · exact Subtype.ext (ofSubsetMap_snd_apply (𝟙 X) hV x).symm
   · exact (ofSubsetMap_fst_apply (𝟙 X) hV x).symm
 
-/-- **Relative homology of `(X, U ∩ V)` is detected on `(X, U)` and `(X, V)`** when the interiors
-of `U` and `V` cover `X`: two morphisms into `Hₙ(X, U ∩ V)` agree as soon as their images in
-`Hₙ(X, U)` and in `Hₙ(X, V)` agree.  By the long exact sequence of the triple `(X, U, U ∩ V)`, a
-morphism vanishing in `Hₙ(X, U)` comes from `Hₙ(U, U ∩ V)`, which excision identifies with
-`Hₙ(X, V)`.  As for `TopPair.ofSubsetMap_id`, the inclusions `hU` and `hV` are arguments, so that
-the maps of pairs in the hypotheses match those of the caller. -/
+/-- *Relative homology of $`(X, U \cap V)` is detected on $`(X, U)` and $`(X, V)`* when the
+interiors of {lean}`U` and {lean}`V` cover {lean}`X`: two morphisms into $`H_n(X, U \cap V)` agree
+as soon as their images in $`H_n(X, U)` and in $`H_n(X, V)` agree. By the long exact sequence of the
+triple $`(X, U, U \cap V)`, a morphism vanishing in $`H_n(X, U)` comes from $`H_n(U, U \cap V)`,
+which excision identifies with $`H_n(X, V)`. As for {name}`TopPair.ofSubsetMap_id`, the inclusions
+{lean}`hU` and {lean}`hV` are arguments, so that the maps of pairs in the hypotheses match those of
+the caller. -/
 theorem singularHomology_inter_hom_ext (h : interior U ∪ interior V = Set.univ)
     (hU : Set.MapsTo (𝟙 X) (U ∩ V) U) (hV : Set.MapsTo (𝟙 X) (U ∩ V) V) (n : ℕ) {M : A}
     {u v : M ⟶ (ofSubset (U ∩ V)).singularHomology R n}
@@ -568,8 +591,8 @@ theorem singularHomology_inter_hom_ext (h : interior U ∪ interior V = Set.univ
     exact hl ▸ hw₂
   rw [← hl, hl₀, zero_comp]
 
-/-- The induction behind `TopPair.singularHomology_iInter_hom_ext`, over the finite set `s` of
-indices of the subsets intersected. -/
+/-- The induction behind {forward}`TopPair.singularHomology_iInter_hom_ext`, over the finite set
+{lean}`s` of indices of the subsets intersected. -/
 private theorem singularHomology_biInter_hom_ext {ι : Type*} {U : ι → Set X}
     (hU : Pairwise fun j k ↦ interior (U j) ∪ interior (U k) = Set.univ) (s : Finset ι)
     {W : Set X} (hW : W = ⋂ j ∈ s, U j) (n : ℕ) {M : A}
@@ -603,12 +626,13 @@ private theorem singularHomology_biInter_hom_ext {ι : Type*} {U : ι → Set X}
           (Category.comp_id _)]
       exact h j (Finset.mem_insert_of_mem hj) _
 
-/-- **Relative homology modulo a finite intersection is detected on the members.** Let `U j`, for
-`j` in a finite type, be subsets of a space `X` such that the interiors of any two of them cover
-`X`, and let `W = ⋂ j, U j`. Two morphisms into `Hₙ(X, W)` agree as soon as their images in every
-`Hₙ(X, U j)` agree. For two sets this is `TopPair.singularHomology_inter_hom_ext`. The
-intersection `W` is an argument with `hW : W = ⋂ j, U j`, and `h` quantifies over the inclusion
-proofs, so that the maps of pairs in the hypotheses match those of the caller. -/
+/-- *Relative homology modulo a finite intersection is detected on the members.* Let $`U(j)`, for
+{name}`j` in a finite type, be subsets of a space {lean}`X` such that the interiors of any two of
+them cover {lean}`X`, and let {lean}`W = ⋂ j, U j`. Two morphisms into $`H_n(X, W)` agree as soon as
+their images in every $`H_n(X, U j)` agree. For two sets this is
+{name}`TopPair.singularHomology_inter_hom_ext`. The intersection {lean}`W` is an argument with
+{lean}`hW : W = ⋂ j, U j`, and {lean}`h` quantifies over the inclusion proofs, so that the maps of
+pairs in the hypotheses match those of the caller. -/
 theorem singularHomology_iInter_hom_ext {ι : Type*} [Finite ι] {U : ι → Set X}
     (hU : Pairwise fun j k ↦ interior (U j) ∪ interior (U k) = Set.univ) {W : Set X}
     (hW : W = ⋂ j, U j) (n : ℕ) {M : A} {u v : M ⟶ (ofSubset W).singularHomology R n}
@@ -628,23 +652,24 @@ variable {X Y : TopCat.{w}} (A : Set X) (B : Set Y)
 
 open MonoidalCategory
 
-/-- The triple `(X × Y, A × Y ∪ X × B, A × Y)`, with `A × Y` and `X × B` the preimages of `A` and
-`B` under the projections. -/
+/-- The triple $`(X \times Y, A \times Y \cup X \times B, A \times Y)`, with $`A \times Y` and
+$`X \times B` the preimages of {lean}`A` and {lean}`B` under the projections. -/
 abbrev prodUnionTripleFst : TauCeti.TopTriple.{w} :=
   TauCeti.TopTriple.ofSubset (X := X ⊗ Y)
     (A := CartesianMonoidalCategory.fst X Y ⁻¹' A ∪ CartesianMonoidalCategory.snd X Y ⁻¹' B)
     (B := CartesianMonoidalCategory.fst X Y ⁻¹' A) Set.subset_union_left
 
-/-- The triple `(X × Y, A × Y ∪ X × B, X × B)`, with `A × Y` and `X × B` the preimages of `A` and
-`B` under the projections. -/
+/-- The triple $`(X \times Y, A \times Y \cup X \times B, X \times B)`, with $`A \times Y` and
+$`X \times B` the preimages of {lean}`A` and {lean}`B` under the projections. -/
 abbrev prodUnionTripleSnd : TauCeti.TopTriple.{w} :=
   TauCeti.TopTriple.ofSubset (X := X ⊗ Y)
     (A := CartesianMonoidalCategory.fst X Y ⁻¹' A ∪ CartesianMonoidalCategory.snd X Y ⁻¹' B)
     (B := CartesianMonoidalCategory.snd X Y ⁻¹' B) Set.subset_union_right
 
-/-- The inclusion of pairs `(X × B, A × B) ⟶ (A × Y ∪ X × B, A × Y)` into the inner pair of
-`TopPair.prodUnionTripleFst`, an excision when the interiors of `A × Y` and `X × B` cover their
-union (`TopPair.isIso_singularHomologyMap_prodExcisionFst`). -/
+/-- The inclusion of pairs
+$`(X \times B, A \times B) \longrightarrow (A \times Y \cup X \times B, A \times Y)` into the inner
+pair of {name}`TopPair.prodUnionTripleFst`, an excision when the interiors of $`A \times Y` and
+$`X \times B` cover their union ({forward}`TopPair.isIso_singularHomologyMap_prodExcisionFst`). -/
 def prodExcisionFst :
     ofSubset (CartesianMonoidalCategory.fst X (ofSubset B).snd ⁻¹' A) ⟶
       TauCeti.TopTriple.innerPair.obj (prodUnionTripleFst A B) :=
@@ -653,7 +678,8 @@ def prodExcisionFst :
       (CartesianMonoidalCategory.snd X (ofSubset B).snd p.val).val), p.property⟩, by fun_prop⟩)
     (by ext; rfl)
 
-/-- On ambient spaces, `TopPair.prodExcisionFst` is the inclusion `X × B ⟶ A × Y ∪ X × B`. -/
+/-- On ambient spaces, {name}`TopPair.prodExcisionFst` is the inclusion
+$`X \times B \longrightarrow A \times Y \cup X \times B`. -/
 theorem prodExcisionFst_fst :
     Hom.fst (prodExcisionFst A B) =
       TopCat.ofHom ⟨fun p ↦ ⟨(p.1, p.2.val), Or.inr p.2.property⟩, by fun_prop⟩ :=
@@ -663,7 +689,8 @@ theorem prodExcisionFst_fst_apply (p : X × B) :
     Hom.fst (prodExcisionFst A B) p = ⟨(p.1, p.2.val), Or.inr p.2.property⟩ :=
   (rfl)
 
-/-- On subspaces, `TopPair.prodExcisionFst` is the inclusion `A × B ⟶ A × Y`. -/
+/-- On subspaces, {name}`TopPair.prodExcisionFst` is the inclusion
+$`A \times B \longrightarrow A \times Y`. -/
 theorem prodExcisionFst_snd :
     Hom.snd (prodExcisionFst A B) =
       TopCat.ofHom ⟨fun p ↦ ⟨(CartesianMonoidalCategory.fst X _ p.val,
@@ -675,8 +702,8 @@ theorem prodExcisionFst_snd_apply
     Hom.snd (prodExcisionFst A B) p = ⟨(p.val.1, p.val.2.val), p.property⟩ :=
   (rfl)
 
-/-- The isomorphism of pairs `(X × B, A × B) ≅ (B × X, B × A)` exchanging the factors, the source
-of `TopPair.prodExcisionMap` for the pairs `(Y, B)` and `(X, A)`. -/
+/-- The isomorphism of pairs $`(X \times B, A \times B) \cong (B \times X, B \times A)` exchanging
+the factors, the source of {name}`TopPair.prodExcisionMap` for the pairs $`(Y, B)` and $`(X, A)`. -/
 private def prodExcisionFstSwap :
     ofSubset (CartesianMonoidalCategory.fst X (ofSubset B).snd ⁻¹' A) ⟶
       (ofSubset A).prodLeft (ofSubset B).snd :=
@@ -689,7 +716,8 @@ private instance : IsIso (prodExcisionFstSwap A B) := by
     inferInstanceAs (IsIso (TopCat.isoOfHomeo _).hom)
   exact isIso_of_isIso_fst_of_surjective_snd _ fun y ↦ ⟨⟨(y.2.val, y.1), y.2.property⟩, rfl⟩
 
-/-- The homeomorphism `B × X ∪ Y × A ≃ₜ A × Y ∪ X × B` exchanging the factors. -/
+/-- The homeomorphism $`B \times X \cup Y \times A \simeq_{t} A \times Y \cup X \times B` exchanging
+the factors. -/
 private def prodSubspaceSwap :
     (ofSubset B).prodSubspace (ofSubset A) ≃ₜ
       ↥(CartesianMonoidalCategory.fst X Y ⁻¹' A ∪ CartesianMonoidalCategory.snd X Y ⁻¹' B) :=
@@ -698,9 +726,10 @@ private def prodSubspaceSwap :
     rw [prodSubspace, range_ofSubset_map, range_ofSubset_map]
     exact Or.comm
 
-/-- The isomorphism of pairs `(B × X ∪ Y × A, Y × A) ≅ (A × Y ∪ X × B, A × Y)` exchanging the
-factors, from the target of `TopPair.prodExcisionMap` for the pairs `(Y, B)` and `(X, A)` to the
-inner pair of `TopPair.prodUnionTripleFst`. -/
+/-- The isomorphism of pairs
+$`(B \times X \cup Y \times A, Y \times A) \cong (A \times Y \cup X \times B, A \times Y)`
+exchanging the factors, from the target of {name}`TopPair.prodExcisionMap` for the pairs $`(Y, B)`
+and $`(X, A)` to the inner pair of {name}`TopPair.prodUnionTripleFst`. -/
 private def prodExcisionPairSwap :
     (ofSubset B).prodExcisionPair (ofSubset A) ⟶
       TauCeti.TopTriple.innerPair.obj (prodUnionTripleFst A B) :=
@@ -715,8 +744,8 @@ private instance : IsIso (prodExcisionPairSwap A B) := by
     inferInstanceAs (IsIso (TopCat.isoOfHomeo _).hom)
   exact isIso_of_isIso_fst_of_surjective_snd _ fun y ↦ ⟨(y.val.2, ⟨y.val.1, y.property⟩), rfl⟩
 
-/-- `TopPair.prodExcisionFst` is `TopPair.prodExcisionMap` for the pairs `(Y, B)` and `(X, A)`, read
-through the isomorphisms exchanging the factors. -/
+/-- {name}`TopPair.prodExcisionFst` is {name}`TopPair.prodExcisionMap` for the pairs $`(Y, B)` and
+$`(X, A)`, read through the isomorphisms exchanging the factors. -/
 private theorem prodExcisionFstSwap_comp_prodExcisionMap_comp_prodExcisionPairSwap :
     prodExcisionFstSwap A B ≫ (ofSubset B).prodExcisionMap (ofSubset A) ≫
       prodExcisionPairSwap A B = prodExcisionFst A B :=
@@ -727,10 +756,10 @@ private theorem prodExcisionFstSwap_comp_prodExcisionMap_comp_prodExcisionPairSw
 
 variable (P Q : TopPair.{w})
 
-/-- **Excision for a product of pairs.** For pairs `P = (X, A)` and `Q = (Y, B)`, if the interiors
-of `A × Y` and `X × B` in `A × Y ∪ X × B` cover it, then the excision map of pairs
-`(A × Y, A × B) ⟶ (A × Y ∪ X × B, X × B)` (`TopPair.prodExcisionMap`) induces isomorphisms on
-relative singular homology. -/
+/-- *Excision for a product of pairs.* For pairs $`P = (X, A)` and $`Q = (Y, B)`, if the interiors
+of $`A \times Y` and $`X \times B` in $`A \times Y \cup X \times B` cover it, then the excision map
+of pairs $`(A \times Y, A \times B) \longrightarrow (A \times Y \cup X \times B, X \times B)`
+({name}`TopPair.prodExcisionMap`) induces isomorphisms on relative singular homology. -/
 theorem isIso_singularHomologyMap_prodExcisionMap
     (h : interior ((↑) ⁻¹' (CartesianMonoidalCategory.fst P.fst Q.fst ⁻¹' Set.range P.map) :
         Set (P.prodSubspace Q)) ∪
@@ -759,9 +788,10 @@ theorem isIso_singularHomologyMap_prodExcisionMap
       rw [prodExcisionMap_fst]
       exact ⟨(a, x.val.2), Subtype.ext ((P.coe_prodSubspaceInl_apply Q _).trans (Prod.ext ha rfl))⟩
 
-/-- **Excision for a product of open pairs.** For pairs `P = (X, A)` and `Q = (Y, B)` with `A` open
-in `X` and `B` open in `Y`, the excision map of pairs `(A × Y, A × B) ⟶ (A × Y ∪ X × B, X × B)`
-(`TopPair.prodExcisionMap`) induces isomorphisms on relative singular homology. -/
+/-- *Excision for a product of open pairs.* For pairs $`P = (X, A)` and $`Q = (Y, B)` with {lean}`A`
+open in $`X` and $`B` open in $`Y`, the excision map of pairs
+$`(A \times Y, A \times B) \longrightarrow (A \times Y \cup X \times B, X \times B)`
+({name}`TopPair.prodExcisionMap`) induces isomorphisms on relative singular homology. -/
 theorem isIso_singularHomologyMap_prodExcisionMap_of_isOpen (hA : IsOpen (Set.range P.map))
     (hB : IsOpen (Set.range Q.map)) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (P.prodExcisionMap Q) R n) := by
@@ -771,10 +801,11 @@ theorem isIso_singularHomologyMap_prodExcisionMap_of_isOpen (hA : IsOpen (Set.ra
   exact Set.eq_univ_of_forall fun x ↦ x.property
 
 variable {A B} in
-/-- **Excision onto `X × B`**: if the interiors of `A × Y` and `X × B` in `A × Y ∪ X × B` cover it,
-then the inclusion of pairs `(X × B, A × B) ⟶ (A × Y ∪ X × B, A × Y)` induces isomorphisms on
-relative singular homology. Up to exchanging the factors, it is the excision map
-`TopPair.prodExcisionMap` of `(Y, B)` and `(X, A)`. -/
+/-- *Excision onto $`X \times B`*: if the interiors of $`A \times Y` and $`X \times B` in
+$`A \times Y \cup X \times B` cover it, then the inclusion of pairs
+$`(X \times B, A \times B) \longrightarrow (A \times Y \cup X \times B, A \times Y)` induces
+isomorphisms on relative singular homology. Up to exchanging the factors, it is the excision map
+{name}`TopPair.prodExcisionMap` of $`(Y, B)` and $`(X, A)`. -/
 theorem isIso_singularHomologyMap_prodExcisionFst
     (h : interior ((↑) ⁻¹' (CartesianMonoidalCategory.fst X Y ⁻¹' A) :
         Set ↥(CartesianMonoidalCategory.fst X Y ⁻¹' A ∪ CartesianMonoidalCategory.snd X Y ⁻¹' B)) ∪
@@ -800,8 +831,9 @@ theorem isIso_singularHomologyMap_prodExcisionFst
   infer_instance
 
 variable {A B} in
-/-- **Excision onto `X × B` for open sets**: for open `A` and `B`, the inclusion of pairs
-`(X × B, A × B) ⟶ (A × Y ∪ X × B, A × Y)` induces isomorphisms on relative singular homology. -/
+/-- *Excision onto $`X \times B` for open sets*: for open {lean}`A` and {lean}`B`, the inclusion of
+pairs $`(X \times B, A \times B) \longrightarrow (A \times Y \cup X \times B, A \times Y)` induces
+isomorphisms on relative singular homology. -/
 theorem isIso_singularHomologyMap_prodExcisionFst_of_isOpen (hA : IsOpen A) (hB : IsOpen B)
     (n : ℕ) : IsIso (TopPair.singularHomologyMap (prodExcisionFst A B) R n) := by
   refine isIso_singularHomologyMap_prodExcisionFst R ?_ n
@@ -813,10 +845,11 @@ end Prod
 
 section OpenEmbedding
 
-/-- **Excision along an open embedding.** Let `f : U ⟶ X` be an open embedding, `T ⊆ X` an open
-set whose complement lies in the image of `f`, and `S ⊆ U` the preimage of `T`. Then the map of
-pairs `(U, S) ⟶ (X, T)` induced by `f` is an isomorphism `Hₙ(U, S) ≅ Hₙ(X, T)` on relative
-singular homology: the complement of `T` is excised to its preimage in the open set `f(U)`. -/
+/-- *Excision along an open embedding.* Let $`f : U \longrightarrow X` be an open embedding,
+$`T \subseteq X` an open set whose complement lies in the image of {lean}`f`, and $`S \subseteq U`
+the preimage of {lean}`T`. Then the map of pairs $`(U, S) \longrightarrow (X, T)` induced by
+{lean}`f` is an isomorphism $`H_n(U, S) \cong H_n(X, T)` on relative singular homology: the
+complement of {lean}`T` is excised to its preimage in the open set $`f(U)`. -/
 theorem isIso_singularHomologyMap_ofSubsetMap_of_isOpenEmbedding {U X : TopCat.{w}}
     {f : U ⟶ X} (hf : IsOpenEmbedding f) {S : Set U} {T : Set X} (hST : Set.MapsTo f S T)
     (hTS : f ⁻¹' T ⊆ S) (hT : IsOpen T) (hTf : Tᶜ ⊆ Set.range f) (n : ℕ) :
@@ -850,8 +883,8 @@ open TauCeti
 
 variable {Λ : Type*} [Ring Λ] (R : ModuleCat.{w} Λ) {X : TopCat.{w}} {U V : Set X}
 
-/-- The inclusion of pairs `(V, V ∩ U) ⟶ (U ∪ V, U)`, into the inner pair of the triple
-`(X, U ∪ V, U)`. -/
+/-- The inclusion of pairs $`(V, V \cap U) \longrightarrow (U \cup V, U)`, into the inner pair of
+the triple $`(X, U \cup V, U)`. -/
 private def interPairToUnion (h : U ⊆ U ∪ V) :
     interPair V U ⟶ TopTriple.innerPair.obj (TopTriple.ofSubset h) :=
   ofHom (TopCat.ofHom ⟨fun x ↦ ⟨x.val, Or.inr x.property⟩, by fun_prop⟩)
@@ -863,12 +896,13 @@ private lemma interPairToUnion_comp_innerToTotal (h : U ⊆ U ∪ V) :
   · exact Subtype.ext (excisionMap_snd_apply V U x).symm
   · exact (excisionMap_fst_apply V U x).symm
 
-/-- **A class vanishing modulo a larger open set comes from the excised pair.** For open subsets
-`U` and `V` of `X`, a class of `Hₙ(X, U)` whose image in `Hₙ(X, U ∪ V)` vanishes is the image of
-a class of `Hₙ(V, V ∩ U)` under the excision map `(V, V ∩ U) ⟶ (X, U)`. By the long exact
-sequence of the triple `(X, U ∪ V, U)` it comes from `Hₙ(U ∪ V, U)`, which excision identifies with
-`Hₙ(V, V ∩ U)`. As for `TopPair.singularHomology_inter_hom_ext`, the inclusion `h` is an argument,
-so that the map of pairs in the hypothesis matches that of the caller. -/
+/-- *A class vanishing modulo a larger open set comes from the excised pair.* For open subsets
+{lean}`U` and {lean}`V` of {lean}`X`, a class of $`H_n(X, U)` whose image in $`H_n(X, U \cup V)`
+vanishes is the image of a class of $`H_n(V, V \cap U)` under the excision map
+$`(V, V \cap U) \longrightarrow (X, U)`. By the long exact sequence of the triple
+$`(X, U \cup V, U)` it comes from $`H_n(U \cup V, U)`, which excision identifies with
+$`H_n(V, V \cap U)`. As for {name}`TopPair.singularHomology_inter_hom_ext`, the inclusion {lean}`h`
+is an argument, so that the map of pairs in the hypothesis matches that of the caller. -/
 theorem exists_singularHomologyMap_excisionMap_eq (hU : IsOpen U) (hV : IsOpen V)
     (h : Set.MapsTo (𝟙 X) U (U ∪ V)) (n : ℕ)
     {y : ((ofSubset U).singularHomology R n : ModuleCat.{w} Λ)}

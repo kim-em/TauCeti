@@ -12,24 +12,31 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Homology.Zero
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Category homology of a category with a terminal object
 
-When `C` has a terminal object `t`, appending `ht.from σ.right` via
-`CategoryTheory.ComposableArrows.postcomp` gives an extra degeneracy on `nerve C` fixing vertex `0`,
-contracting `categoryChainComplex M` to `(ChainComplex.single₀ A).obj (M.obj t)`
-(`TauCeti.categoryChainComplexToSingle₀OfIsTerminal`, `TauCeti.categoryChainComplexFromSingle₀`,
-`TauCeti.categoryChainComplexContractingHomotopy`, `TauCeti.categoryHomology₀IsoOfIsTerminal`,
-`TauCeti.categoryChainComplexHomotopyEquivSingle₀OfIsTerminal`, and
-`TauCeti.isZero_categoryHomology_succ_of_isTerminal`).
+When $`C` has a terminal object $`t`, appending the unique morphism $`\sigma_{\mathrm{right}} \to t`
+given by {name}`CategoryTheory.Limits.IsTerminal.from` for the terminality proof $`ht` via
+{name}`CategoryTheory.ComposableArrows.postcomp` gives an extra degeneracy on
+$`\operatorname{nerve}(C)` fixing vertex $`0`, contracting $`\operatorname{categoryChainComplex}(M)`
+to the complex $`M(t)` concentrated in degree $`0` (via {name}`ChainComplex.single₀` for $`A`)
+({forward}`TauCeti.categoryChainComplexToSingle₀OfIsTerminal`,
+{forward}`TauCeti.categoryChainComplexFromSingle₀`,
+{forward}`TauCeti.categoryChainComplexContractingHomotopy`,
+{forward}`TauCeti.categoryHomology₀IsoOfIsTerminal`,
+{forward}`TauCeti.categoryChainComplexHomotopyEquivSingle₀OfIsTerminal`, and
+{forward}`TauCeti.isZero_categoryHomology_succ_of_isTerminal`).
 
 ## References
 
-* P. Gabriel and M. Zisman, *Calculus of Fractions and Homotopy Theory* (1967), Appendix II, §3.
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, p. 91
+* P. Gabriel and M. Zisman, _Calculus of Fractions and Homotopy Theory_ (1967), Appendix II, §3.
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, p. 91
   (see also §1, Prop. 2, Cor. 2, p. 92).
-* C. A. Weibel, *The K-book*, Grad. Stud. Math. 145 (2013), Chapter IV, §3.5.
+* C. A. Weibel, _The K-book_, Grad. Stud. Math. 145 (2013), Chapter IV, §3.5.
 -/
 
 public section
@@ -144,7 +151,8 @@ section WithZeroObject
 
 variable [HasZeroObject A]
 
-/-- Augmentation chain map `categoryChainComplex M ⟶ (ChainComplex.single₀ A).obj (M.obj t)`. -/
+/-- Augmentation chain map {lean}`categoryChainComplex M ⟶ (ChainComplex.single₀ A).obj (M.obj t)`.
+-/
 def categoryChainComplexToSingle₀OfIsTerminal (M : C ⥤ A) {t : C} (ht : IsTerminal t) :
     categoryChainComplex M ⟶ (ChainComplex.single₀ A).obj (M.obj t) :=
   (ChainComplex.toSingle₀Equiv (categoryChainComplex M) (M.obj t)).symm
@@ -156,7 +164,7 @@ def categoryChainComplexToSingle₀OfIsTerminal (M : C ⥤ A) {t : C} (ht : IsTe
       descCategoryChainComplex₀ M (fun X ↦ M.map (ht.from X)) :=
   ChainComplex.toSingle₀Equiv_symm_apply_f_zero _ _
 
-/-- Inclusion chain map `(ChainComplex.single₀ A).obj (M.obj X) ⟶ categoryChainComplex M`. -/
+/-- Inclusion chain map {lean}`(ChainComplex.single₀ A).obj (M.obj X) ⟶ categoryChainComplex M`. -/
 def categoryChainComplexFromSingle₀ (M : C ⥤ A) (X : C) :
     (ChainComplex.single₀ A).obj (M.obj X) ⟶ categoryChainComplex M :=
   (ChainComplex.fromSingle₀Equiv _ _).symm (ιCategoryChainComplex₀ M X)
@@ -182,7 +190,8 @@ private lemma contractingHomotopyStep_comm_zero (M : C ⥤ A) {t : C} (ht : IsTe
   rw [HomologicalComplex.comp_f]; refine categoryChainComplex₀_hom_ext fun X ↦ ?_
   dsimp; simp [ιPostcompTerminal_mk₀]
 
-/-- Contracting homotopy from `𝟙 (categoryChainComplex M)` to the projection through `M.obj t`. -/
+/-- Contracting homotopy from {lean}`𝟙 (categoryChainComplex M)` to the projection through
+{lean}`M.obj t`. -/
 def categoryChainComplexContractingHomotopy (M : C ⥤ A) {t : C} (ht : IsTerminal t) :
     Homotopy (𝟙 (categoryChainComplex M))
       (categoryChainComplexToSingle₀OfIsTerminal M ht ≫ categoryChainComplexFromSingle₀ M t) :=
@@ -198,8 +207,9 @@ def categoryChainComplexContractingHomotopy (M : C ⥤ A) {t : C} (ht : IsTermin
   dsimp [categoryChainComplexContractingHomotopy, Homotopy.equivSubZero]
   rw [Homotopy.mkChainComplex_hom_succ, ι_contractingHomotopyStep, ιPostcompTerminal]
 
-/-- Chain homotopy equivalence `categoryChainComplex M ≃ (ChainComplex.single₀ A).obj (M.obj t)`
-when `t` is terminal in `C`. -/
+/-- Chain homotopy equivalence
+{lean}`HomotopyEquiv (categoryChainComplex M) ((ChainComplex.single₀ A).obj (M.obj t))` when
+{lean}`t` is terminal in {lean}`C`. -/
 def categoryChainComplexHomotopyEquivSingle₀OfIsTerminal (M : C ⥤ A) {t : C} (ht : IsTerminal t) :
     HomotopyEquiv (categoryChainComplex M) ((ChainComplex.single₀ A).obj (M.obj t)) where
   hom := categoryChainComplexToSingle₀OfIsTerminal M ht
@@ -222,7 +232,8 @@ section Homology
 
 variable [CategoryWithHomology A]
 
-/-- When `t` is terminal in `C`, `categoryHomology M 0` is canonically isomorphic to `M.obj t`. -/
+/-- When {lean}`t` is terminal in {lean}`C`, {lean}`categoryHomology M 0` is canonically isomorphic
+to {lean}`M.obj t`. -/
 def categoryHomology₀IsoOfIsTerminal (M : C ⥤ A) {t : C} (ht : IsTerminal t) :
     categoryHomology M 0 ≅ M.obj t :=
   (isColimitCategoryHomology₀Cocone M).coconePointUniqueUpToIso (colimitOfDiagramTerminal ht M)
@@ -237,7 +248,8 @@ def categoryHomology₀IsoOfIsTerminal (M : C ⥤ A) {t : C} (ht : IsTerminal t)
   rw [← cancel_mono (categoryHomology₀IsoOfIsTerminal M ht).hom, Iso.inv_hom_id,
     ιCategoryHomology₀_isoOfIsTerminal_hom, ht.hom_ext (ht.from t) (𝟙 t), M.map_id]
 
-/-- Higher category homology `categoryHomology M (n + 1)` vanishes when `t` is terminal in `C`. -/
+/-- Higher category homology {lean}`categoryHomology M (n + 1)` vanishes when {lean}`t` is terminal
+in {lean}`C`. -/
 lemma isZero_categoryHomology_succ_of_isTerminal (M : C ⥤ A) {t : C} (ht : IsTerminal t) (n : ℕ) :
     IsZero (categoryHomology M (n + 1)) := by
   have : HasZeroObject A := Preadditive.hasZeroObject_of_hasCoproduct.{max u v} A
@@ -250,7 +262,8 @@ lemma isZero_categoryHomology_of_isTerminal (M : C ⥤ A) {t : C} (ht : IsTermin
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   exact isZero_categoryHomology_succ_of_isTerminal M ht m
 
-/-- Canonical isomorphism `categoryHomology M 0 ≅ M.obj (⊤_ C)` when `C` has a terminal object. -/
+/-- Canonical isomorphism {lean}`categoryHomology M 0 ≅ M.obj (⊤_ C)` when {lean}`C` has a terminal
+object. -/
 def categoryHomology₀IsoTerminal (M : C ⥤ A) [HasTerminal C] :
     categoryHomology M 0 ≅ M.obj (⊤_ C) := categoryHomology₀IsoOfIsTerminal M terminalIsTerminal
 

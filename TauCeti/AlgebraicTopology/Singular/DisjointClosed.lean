@@ -7,35 +7,41 @@ module
 
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.AlgebraicTopology.Singular.Excision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology of a union of disjoint closed sets
 
-Let `L` be a subset of a topological space and let `D j`, for `j` in a finite type, be pairwise
-disjoint closed subsets. Write `Z = L ∪ ⋃ j, D j`. Then, in every degree and with coefficients in
-any abelian category with coproducts, the relative singular homology `Hₙ(Z, L)` is the coproduct
-of the groups `Hₙ(L ∪ D j, L)`, with the maps induced by the inclusions as the coproduct
-inclusions (`TopPair.isColimitCofanSingularHomologyOfDisjointClosed`). The sets `D j` may meet
-`L`, and they need not be attached along any particular subspace: only their closedness and
-disjointness enter. This is how the relative homology across a critical level of a function
-splits over the critical sets on that level, when these are compact and disjoint.
+Let $`L` be a subset of a topological space and let $`D(j)`, for $`j` in a finite type, be pairwise
+disjoint closed subsets. Write $`Z = L \cup \bigcup j, D j`. Then, in every degree and with
+coefficients in any abelian category with coproducts, the relative singular homology $`H_n(Z, L)` is
+the coproduct of the groups $`H_n(L \cup D j, L)`, with the maps induced by the inclusions as the
+coproduct inclusions ({forward}`TopPair.isColimitCofanSingularHomologyOfDisjointClosed`). The sets
+$`D(j)` may meet $`L`, and they need not be attached along any particular subspace: only their
+closedness and disjointness enter. This is how the relative homology across a critical level of a
+function splits over the critical sets on that level, when these are compact and disjoint.
 
-The proof compares `Hₙ(Z, L)` with the groups `Hₙ(Z, Tⱼ)`, where `Tⱼ = L ∪ (Z ∖ D j)`. Excision
-of the closed sets `D k`, `k ≠ j`, identifies `Hₙ(L ∪ D j, L)` with `Hₙ(Z, Tⱼ)`, and the inclusion
-of `L ∪ D k` into `Z` carries `L ∪ D k` into `Tⱼ` for `k ≠ j`, so it induces zero into `Hₙ(Z, Tⱼ)`.
-Finally `L` is the intersection of the `Tⱼ`, and any two of the `Tⱼ` have interiors covering `Z`;
-so a morphism into `Hₙ(Z, L)` is determined by its images in the `Hₙ(Z, Tⱼ)`
-(`TopPair.singularHomology_iInter_hom_ext`). Together these make the maps
-`Hₙ(L ∪ D j, L) ⟶ Hₙ(Z, L)` and the projections through the excision isomorphisms a biproduct.
+The proof compares $`H_n(Z, L)` with the groups $`H_n(Z, T_j)`, where
+$`T_j = L \cup (Z \setminus D j)`. Excision of the closed sets $`D(k)`, $`k \ne j`, identifies
+$`H_n(L \cup D j, L)` with $`H_n(Z, T_j)`, and the inclusion of $`L \cup D k` into $`Z` carries
+$`L \cup D k` into $`T_j` for $`k \ne j`, so it induces zero into $`H_n(Z, T_j)`. Finally $`L` is
+the intersection of the $`T_j`, and any two of the $`T_j` have interiors covering $`Z`; so a
+morphism into $`H_n(Z, L)` is determined by its images in the $`H_n(Z, T_j)`
+({name}`TopPair.singularHomology_iInter_hom_ext`). Together these make the maps
+$`H_n(L \cup D j, L) \longrightarrow H_n(Z, L)` and the projections through the excision
+isomorphisms a biproduct.
 
 ## Main results
 
-* `TopPair.isColimitCofanSingularHomologyOfDisjointClosed`: `Hₙ(L ∪ ⋃ j, D j, L)` is the coproduct
-  of the `Hₙ(L ∪ D j, L)` for finitely many pairwise disjoint closed sets `D j`.
+* {forward}`TopPair.isColimitCofanSingularHomologyOfDisjointClosed`:
+  $`H_n(L \cup \bigcup j, D j, L)` is the coproduct of the $`H_n(L \cup D j, L)` for finitely many
+  pairwise disjoint closed sets $`D(j)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.1, Theorem 2.20
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.1, Theorem 2.20
   (excision).
 -/
 
@@ -55,14 +61,14 @@ section DisjointClosed
 
 variable {Y : TopCat.{w}} {ι : Type*} {L : Set Y} {D : ι → Set Y}
 
-/-- The inclusion of pairs `(L ∪ D j, L) ⟶ (L ∪ ⋃ k, D k, L)`. -/
+/-- The inclusion of pairs {lean}`(L ∪ D j, L) ⟶ (L ∪ ⋃ k, D k, L)`. -/
 private abbrev unionMap (j : ι) :
     ofInclusion (subset_union_left : L ⊆ L ∪ D j) ⟶
       ofInclusion (subset_union_left : L ⊆ L ∪ ⋃ k, D k) :=
   ofInclusionMap _ _ (ContinuousMap.inclusion (union_subset_union_right L (subset_iUnion D j)))
     fun _ hx ↦ hx
 
-/-- The subset `Tⱼ = L ∪ (Z ∖ D j)` of `Z = L ∪ ⋃ k, D k`. -/
+/-- The subset $`T_j = L \cup (Z \setminus D j)` of $`Z = L \cup \bigcup k, D k`. -/
 private abbrev complPiece (L : Set Y) (D : ι → Set Y) (j : ι) : Set Y :=
   L ∪ ((L ∪ ⋃ k, D k) \ D j)
 
@@ -73,12 +79,13 @@ private lemma complPiece_subset (L : Set Y) (D : ι → Set Y) (j : ι) :
 private lemma mem_complPiece_of_mem {x : Y} (j : ι) (hx : x ∈ L) : x ∈ complPiece L D j :=
   Or.inl hx
 
-/-- The map of pairs `(Z, L) ⟶ (Z, Tⱼ)` given by the identity of `Z = L ∪ ⋃ k, D k`. -/
+/-- The map of pairs $`(Z, L) \longrightarrow (Z, T_j)` given by the identity of
+$`Z = L \cup \bigcup k, D k`. -/
 private abbrev toCompl (j : ι) :
     ofInclusion (subset_union_left : L ⊆ L ∪ ⋃ k, D k) ⟶ ofInclusion (complPiece_subset L D j) :=
   ofInclusionMap _ _ (ContinuousMap.id _) fun _ hx ↦ mem_complPiece_of_mem j hx
 
-/-- The inclusion of pairs `(L ∪ D j, L) ⟶ (Z, Tⱼ)`. -/
+/-- The inclusion of pairs $`(L \cup D j, L) \longrightarrow (Z, T_j)`. -/
 private abbrev unionToCompl (j k : ι) :
     ofInclusion (subset_union_left : L ⊆ L ∪ D k) ⟶ ofInclusion (complPiece_subset L D j) :=
   ofInclusionMap _ _ (ContinuousMap.inclusion (union_subset_union_right L (subset_iUnion D k)))
@@ -91,7 +98,7 @@ private lemma unionMap_comp_toCompl (j k : ι) :
 variable (hD : ∀ j, IsClosed (D j)) (hd : Pairwise (Disjoint on D))
 
 include hD in
-/-- The interior of `Tⱼ` in `Z` contains the complement of `D j`. -/
+/-- The interior of $`T_j` in $`Z` contains the complement of {lean}`D j`. -/
 private lemma preimage_compl_subset_interior_complPiece (j : ι) :
     Subtype.val ⁻¹' (D j)ᶜ ⊆
       interior (Subtype.val ⁻¹' complPiece L D j : Set (L ∪ ⋃ k, D k : Set Y)) :=
@@ -99,8 +106,8 @@ private lemma preimage_compl_subset_interior_complPiece (j : ι) :
     ((hD j).isOpen_compl.preimage continuous_subtypeVal)
 
 include hD hd in
-/-- **Excision of the other closed sets.** The inclusion `(L ∪ D j, L) ⟶ (Z, Tⱼ)` induces
-isomorphisms on relative singular homology. -/
+/-- *Excision of the other closed sets.* The inclusion $`(L \cup D j, L) \longrightarrow (Z, T_j)`
+induces isomorphisms on relative singular homology. -/
 private lemma isIso_singularHomologyMap_unionToCompl [Finite ι] (j : ι) (n : ℕ) :
     IsIso (TopPair.singularHomologyMap (unionToCompl (L := L) (D := D) j j) R n) := by
   -- In `Z`, this is the excision map for `A = L ∪ D j` and `B = Tⱼ`, since `A ∩ B = L`.
@@ -146,8 +153,8 @@ private lemma isIso_singularHomologyMap_unionToCompl [Finite ι] (j : ι) (n : �
   infer_instance
 
 include hd in
-/-- The inclusion `(L ∪ D k, L) ⟶ (Z, Tⱼ)` induces zero for `k ≠ j`, since it sends all of
-`L ∪ D k` into `Tⱼ`. -/
+/-- The inclusion $`(L \cup D k, L) \longrightarrow (Z, T_j)` induces zero for $`k \ne j`, since it
+sends all of {lean}`L ∪ D k` into $`T_j`. -/
 private lemma singularHomologyMap_unionToCompl_eq_zero {j k : ι} (hjk : k ≠ j) (n : ℕ) :
     TopPair.singularHomologyMap (unionToCompl (L := L) (D := D) j k) R n = 0 := by
   have hsub : L ∪ D k ⊆ complPiece L D j := by
@@ -159,7 +166,7 @@ private lemma singularHomologyMap_unionToCompl_eq_zero {j k : ι} (hjk : k ≠ j
   ext; rfl
 
 include hD hd in
-/-- The projection `Hₙ(Z, L) ⟶ Hₙ(Z, Tⱼ) ≅ Hₙ(L ∪ D j, L)`. -/
+/-- The projection $`H_n(Z, L) \longrightarrow H_n(Z, T_j) \cong H_n(L \cup D j, L)`. -/
 private noncomputable def proj [Finite ι] (j : ι) (n : ℕ) :
     (ofInclusion (subset_union_left : L ⊆ L ∪ ⋃ k, D k)).singularHomology R n ⟶
       (ofInclusion (subset_union_left : L ⊆ L ∪ D j)).singularHomology R n :=
@@ -181,7 +188,7 @@ private lemma singularHomologyMap_unionMap_comp_proj [Finite ι] (j k : ι) (n :
   · rw [singularHomologyMap_unionToCompl_eq_zero R hd hkj, zero_comp]
 
 /-- The sum of the composites of the projections with the inclusions is the identity of
-`Hₙ(Z, L)`. -/
+$`H_n(Z, L)`. -/
 private lemma sum_proj_comp_singularHomologyMap_unionMap [Fintype ι] (n : ℕ) :
     ∑ j, proj R hD hd j n ≫ TopPair.singularHomologyMap (unionMap (L := L) (D := D) j) R n =
       𝟙 _ := by
@@ -223,11 +230,11 @@ private lemma sum_proj_comp_singularHomologyMap_unionMap [Fintype ι] (n : ℕ) 
     · exact fun h ↦ absurd (Finset.mem_univ j) h
 
 include hD hd in
-/-- **Relative homology of a union of disjoint closed sets.** Let `L` be a subset of a
-topological space and let `D j`, for `j` in a finite type, be pairwise disjoint closed subsets.
-Then, in every degree and with coefficients in any abelian category with coproducts,
-`Hₙ(L ∪ ⋃ j, D j, L)` is the coproduct of the `Hₙ(L ∪ D j, L)`, with the maps induced by the
-inclusions of pairs as the coproduct inclusions. -/
+/-- *Relative homology of a union of disjoint closed sets.* Let {lean}`L` be a subset of a
+topological space and let $`D(j)`, for {name}`j` in a finite type, be pairwise disjoint closed
+subsets. Then, in every degree and with coefficients in any abelian category with coproducts,
+$`H_n(L \cup \bigcup j, D j, L)` is the coproduct of the $`H_n(L \cup D j, L)`, with the maps
+induced by the inclusions of pairs as the coproduct inclusions. -/
 def isColimitCofanSingularHomologyOfDisjointClosed [Finite ι] (n : ℕ) :
     IsColimit (Cofan.mk
       ((ofInclusion (subset_union_left : L ⊆ L ∪ ⋃ j, D j)).singularHomology R n)

@@ -14,56 +14,66 @@ import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.AlgebraicTopology.SimplicialSet.ProdStdSimplex.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.ProdStdSimplex.Realization
 import TauCeti.Data.Set.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric realization of simplicial homotopies
 
-A homotopy of simplicial sets `H : X ⊗ Δ[1] ⟶ Y` from `f` to `g` realizes to a homotopy from `|f|`
-to `|g|` (`SSet.Homotopy.toTop`). Consequently simplicial homotopy equivalences, and in particular
-the trivial fibrations of the Kan–Quillen model structure (the maps with the right lifting property
-with respect to all monomorphisms), are weak equivalences
-(`SSet.modelCategoryQuillen.weakEquivalence_of_homotopyEquiv`,
-`SSet.modelCategoryQuillen.weakEquivalence_of_rlp_monomorphisms`). This is the converse direction
-to Mathlib's `TopCat.Homotopy.toSSet`. Together, the two directions show that two maps from `X` to
-the singular simplicial set of a space `T` are simplicially homotopic exactly when their adjoint
-maps `|X| ⟶ T` are homotopic (`SSet.nonempty_homotopy_iff_homotopic_homEquiv_symm`).
+A homotopy of simplicial sets $`H : X \otimes \Delta[1] \longrightarrow Y` from $`f` to $`g`
+realizes to a homotopy from $`|f|` to $`|g|` ({forward}`SSet.Homotopy.toTop`). Consequently
+simplicial homotopy equivalences, and in particular the trivial fibrations of the Kan–Quillen model
+structure (the maps with the right lifting property with respect to all monomorphisms), are weak
+equivalences ({forward}`SSet.modelCategoryQuillen.weakEquivalence_of_homotopyEquiv`,
+{forward}`SSet.modelCategoryQuillen.weakEquivalence_of_rlp_monomorphisms`). This is the converse
+direction to Mathlib's {name}`TopCat.Homotopy.toSSet`. Together, the two directions show that two
+maps from $`X` to the singular simplicial set of a space $`T` are simplicially homotopic exactly
+when their adjoint maps $`|X| \longrightarrow T` are homotopic
+({forward}`SSet.nonempty_homotopy_iff_homotopic_homEquiv_symm`).
 
-The realization `|X ⊗ Δ[1]|` is not identified with `|X| × I` here; what is needed is the continuous
-map `SSet.toTopCylinder X : |X| × I → |X ⊗ Δ[1]|` restricting to `|ι₀|` and `|ι₁|` on the two ends.
-It is adjoint to a map from `X` to the singular simplicial set of the path space
-`C(I, |X ⊗ Δ[1]|)`, obtained from the triangulation of the prism `Δᵖ × I` by the nondegenerate
-`(p + 1)`-simplices of `Δ[p] ⊗ Δ[1]` (`SSet.prodStdSimplex₁.prism`): the `k`th simplex, with
-vertices `(0, 0), …, (k, 0), (k, 1), …, (p, 1)`, covers the points `(s, t)` with
-`s₀ + ⋯ + s_(k-1) ≤ 1 - t ≤ s₀ + ⋯ + s_k`.
+The realization $`|X \otimes \Delta[1]|` is not identified with $`|X| \times I` here; what is needed
+is the continuous map {forward_lean}`SSet.toTopCylinder X` from $`|X| \times I` to
+$`|X \otimes \Delta[1]|`, restricting to $`|\iota_0|` and $`|\iota_1|` on the two ends. It is
+adjoint to a map from $`X` to the singular simplicial set of the path space
+$`C(I, |X \otimes \Delta[1]|)`, obtained from the triangulation of the prism
+$`\Delta^p \times I` by the nondegenerate $`(p + 1)`-simplices of $`\Delta[p] \otimes \Delta[1]`
+({forward}`SSet.prodStdSimplex₁.prism`): the $`k`th simplex, with vertices
+$`(0, 0), \ldots, (k, 0), (k, 1), \ldots, (p, 1)`, covers the points $`(s, t)` with
+$`s_0 + \cdots + s_{k-1} \le 1 - t \le s_0 + \cdots + s_k`.
 
-The pieces must agree on overlaps, and the triangulations must be natural in `Δ[p]`, including
-under degeneracies. Both follow from one fact (`SSet.prodStdSimplex.toTopObjMk_eq_of_map_eq`): the
-point `SSet.toTopObjMk x w` of `|Δ[p] ⊗ Δ[q]|` with barycentric coordinates `w` in a simplex `x` is
-determined by the distribution of `w` on the vertices `Fin (p + 1) × Fin (q + 1)`. The distribution
-of the point `(s, t)` of the prism is the comonotone coupling of `s` with the distribution
-`(1 - t, t)` on `Fin 2`, which is natural in `s`.
+The pieces must agree on overlaps, and the triangulations must be natural in $`\Delta[p]`, including
+under degeneracies. Both follow from one fact ({name}`SSet.prodStdSimplex.toTopObjMk_eq_of_map_eq`):
+the point {forward_lean}`SSet.toTopObjMk x w` of $`|\Delta[p] \otimes \Delta[q]|` with barycentric
+coordinates $`w` in a simplex $`x` is determined by the distribution of $`w` on the vertices
+{forward_lean}`Fin (p + 1) × Fin (q + 1)`. The distribution of the point $`(s, t)` of the prism is
+the comonotone coupling of $`s` with the distribution $`(1 - t, t)` on {lean}`Fin 2`, which is
+natural in $`s`.
 
 ## Main declarations
 
-* `SSet.prodStdSimplex₁.prism`: the triangulation `Δᵖ × I → |Δ[p] ⊗ Δ[1]|` of the prism, natural
-  in `Δ[p]` (`SSet.prodStdSimplex₁.prism_naturality`), with ends `ι₀` and `ι₁`.
-* `SSet.toTopCylinder X`: the triangulation `|X| × I → |X ⊗ Δ[1]|` of the realized cylinder.
-* `SSet.toTopCylinder_toTopObjMk_verticalEdge`: over a vertex `v`, the triangulation traces the
-  vertical edge `{v} × Δ[1]`, so a realized homotopy moves `v` along the image of that edge.
-* `SSet.Homotopy.toTop`: the realization of a simplicial homotopy.
-* `SSet.Homotopy.ofTop`: the simplicial homotopy between maps into a singular simplicial set
-  determined by a homotopy between their adjoints.
-* `SSet.toTopHomotopyEquiv`: the realization of a simplicial homotopy equivalence.
-* `SSet.toTopHomotopyEquivOfHomotopyUnit`: a homotopy equivalence of realizations from two
+* {forward}`SSet.prodStdSimplex₁.prism`: the triangulation
+  $`\Delta^p \times I \to |\Delta[p] \otimes \Delta[1]|` of the prism, natural in $`\Delta[p]`
+  ({forward}`SSet.prodStdSimplex₁.prism_naturality`), with ends $`\iota_0` and $`\iota_1`.
+* {forward_lean}`SSet.toTopCylinder X`: the triangulation $`|X| \times I \to |X \otimes \Delta[1]|`
+  of the realized cylinder.
+* {forward}`SSet.toTopCylinder_toTopObjMk_verticalEdge`: over a vertex $`v`, the triangulation
+  traces the vertical edge $`\{v\} \times \Delta[1]`, so a realized homotopy moves $`v` along the
+  image of that edge.
+* {forward}`SSet.Homotopy.toTop`: the realization of a simplicial homotopy.
+* {forward}`SSet.Homotopy.ofTop`: the simplicial homotopy between maps into a singular simplicial
+  set determined by a homotopy between their adjoints.
+* {forward}`SSet.toTopHomotopyEquiv`: the realization of a simplicial homotopy equivalence.
+* {forward}`SSet.toTopHomotopyEquivOfHomotopyUnit`: a homotopy equivalence of realizations from two
   homotopies to the adjunction units.
-* `SSet.nonempty_homotopy_iff_homotopic_homEquiv_symm`: maps into a singular simplicial set are
-  homotopic exactly when their adjoints are.
+* {forward}`SSet.nonempty_homotopy_iff_homotopic_homEquiv_symm`: maps into a singular simplicial set
+  are homotopic exactly when their adjoints are.
 
 ## References
 
-* J. Milnor, *The geometric realization of a semi-simplicial complex*, Ann. of Math. 65 (1957),
+* J. Milnor, _The geometric realization of a semi-simplicial complex_, Ann. of Math. 65 (1957),
   357–362.
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Sections I.2 and I.11.
 -/
 
@@ -88,7 +98,7 @@ open unitInterval
 
 variable {p : ℕ}
 
-/-- `min a v` for `b = 0`, and `max a v` for `b = 1`. -/
+/-- {lean}`min a v` for $`b = 0`, and {lean}`max a v` for $`b = 1`. -/
 private noncomputable def clamp (v : ℝ) (b : Fin 2) (a : ℝ) : ℝ :=
   if b = 0 then min a v else max a v
 
@@ -104,10 +114,10 @@ private lemma clamp_mono (v : ℝ) (b : Fin 2) : Monotone (clamp v b) := by
   split_ifs
   exacts [min_le_min_right _ h, max_le_max_right _ h]
 
-/-- The barycentric coordinates on the vertices `Fin (p + 1) × Fin 2` of the point `(s, t)` of the
-prism: of the first coordinate `s` of a vertex `i`, the part in `[0, 1 - t]` of the interval of
-cumulative sums it occupies goes to the bottom vertex `(i, 0)`, and the rest to the top vertex
-`(i, 1)`. -/
+/-- The barycentric coordinates on the vertices {lean}`Fin (p + 1) × Fin 2` of the point $`(s, t)`
+of the prism: of the first coordinate {lean}`s` of a vertex $`i`, the part in $`[0, 1 - t]` of the
+interval of cumulative sums it occupies goes to the bottom vertex $`(i, 0)`, and the rest to the top
+vertex $`(i, 1)`. -/
 private noncomputable def prismWeights (s : StdSimplex ℝ (Fin (p + 1))) (t : I)
     (x : Fin (p + 1) × Fin 2) : ℝ :=
   clamp (1 - t) x.2 (prefixSum (x.1.val + 1) s.weights) -
@@ -119,7 +129,7 @@ private lemma continuous_prismWeights (x : Fin (p + 1) × Fin 2) :
   unfold prismWeights clamp
   split_ifs <;> fun_prop
 
-/-- The first marginal of `prismWeights s t` is `s`. -/
+/-- The first marginal of {lean}`prismWeights s t` is {lean}`s`. -/
 private lemma sum_prismWeights_right (s : StdSimplex ℝ (Fin (p + 1))) (t : I) (i : Fin (p + 1)) :
     ∑ j, prismWeights s t (i, j) = s.weights i := by
   have h := TauCeti.prefixSum_succ i.isLt (x := s.weights)
@@ -132,7 +142,7 @@ private lemma sum_prismWeights (s : StdSimplex ℝ (Fin (p + 1))) (t : I) :
     ∑ x, prismWeights s t x = 1 := by
   simp only [Fintype.sum_prod_type, sum_prismWeights_right, StdSimplex.total_of_fintype]
 
-/-- The barycentric coordinates `prismWeights s t` on the vertices of the prism. -/
+/-- The barycentric coordinates {lean}`prismWeights s t` on the vertices of the prism. -/
 private noncomputable def prismMeasure (s : StdSimplex ℝ (Fin (p + 1))) (t : I) :
     StdSimplex ℝ (Fin (p + 1) × Fin 2) where
   weights := Finsupp.equivFunOnFinite.symm (prismWeights s t)
@@ -152,8 +162,8 @@ private lemma map_fst_prismMeasure (s : StdSimplex ℝ (Fin (p + 1))) (t : I) :
   simp only [prismMeasure_weights, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
     sum_prismWeights_right]
 
-/-- The `k`th closed piece of the prism `Δᵖ × I`, the realization of the `k`th nondegenerate
-`(p + 1)`-simplex of `Δ[p] ⊗ Δ[1]`. -/
+/-- The {lean}`k`th closed piece of the prism $`\Delta^p \times I`, the realization of the
+{lean}`k`th nondegenerate $`(p + 1)`-simplex of $`\Delta[p] \otimes \Delta[1]`. -/
 private def piece (k : Fin (p + 1)) : Set (StdSimplex ℝ (Fin (p + 1)) × I) :=
   {z | prefixSum k.val z.1.weights ≤ 1 - z.2 ∧
     1 - (z.2 : ℝ) ≤ prefixSum (k.val + 1) z.1.weights}
@@ -211,8 +221,8 @@ private lemma support_prismMeasure_subset {k : Fin (p + 1)} {z : StdSimplex ℝ 
       rw [max_eq_right (by linarith), max_eq_right (by linarith [hmono (Nat.le_succ i.val)]),
         sub_self]
 
-/-- The barycentric coordinates in the `k`th nondegenerate `(p + 1)`-simplex of `Δ[p] ⊗ Δ[1]` of a
-point of the `k`th piece of the prism. -/
+/-- The barycentric coordinates in the {lean}`k`th nondegenerate $`(p + 1)`-simplex of
+$`\Delta[p] \otimes \Delta[1]` of a point of the {lean}`k`th piece of the prism. -/
 private noncomputable def pieceWeights (k : Fin (p + 1)) (z : StdSimplex ℝ (Fin (p + 1)) × I)
     (hz : z ∈ piece k) : StdSimplex ℝ (Fin (p + 2)) :=
   StdSimplex.comap (f := prodStdSimplex.objEquiv (nonDegenerateEquiv.{u} k).val)
@@ -237,7 +247,7 @@ private lemma continuous_pieceWeights (k : Fin (p + 1)) :
   simp only [Function.comp_apply, h, prismMeasure_weights]
   exact (continuous_prismWeights _).comp continuous_subtypeVal
 
-/-- The underlying function of `SSet.prodStdSimplex₁.prism`. -/
+/-- The underlying function of {forward}`SSet.prodStdSimplex₁.prism`. -/
 private noncomputable def prismFun (p : ℕ) (z : StdSimplex ℝ (Fin (p + 1)) × I) :
     |(Δ[p] ⊗ Δ[1] : SSet.{u})| :=
   toTopObjMk (nonDegenerateEquiv (exists_mem_piece z).choose).val
@@ -250,10 +260,11 @@ private lemma prismFun_eq {s : StdSimplex ℝ (Fin (p + 1))} {t : I} {n : ℕ}
   prodStdSimplex.toTopObjMk_eq_of_map_eq ((map_pieceWeights _ _ _).trans h.symm)
 
 variable (p) in
-/-- The triangulation of the prism `Δᵖ × I` by the nondegenerate `(p + 1)`-simplices of
-`Δ[p] ⊗ Δ[1]`, as a continuous map to the geometric realization `|Δ[p] ⊗ Δ[1]|`. For `k ≤ p`, the
-points `(s, t)` with `s₀ + ⋯ + s_(k-1) ≤ 1 - t ≤ s₀ + ⋯ + s_k` lie in the realization of the
-`k`th simplex `(0, 0), …, (k, 0), (k, 1), …, (p, 1)`. -/
+/-- The triangulation of the prism $`\Delta^p \times I` by the nondegenerate $`(p + 1)`-simplices of
+$`\Delta[p] \otimes \Delta[1]`, as a continuous map to the geometric realization
+$`|\Delta[p] \otimes \Delta[1]|`. For $`k \le p`, the points $`(s, t)` with
+$`s_0 + \cdots + s_{k-1} \le 1 - t \le s_0 + \cdots + s_k` lie in the realization of the $`k`th
+simplex $`(0, 0), \ldots, (k, 0), (k, 1), \ldots, (p, 1)`. -/
 noncomputable def prism : C(StdSimplex ℝ (Fin (p + 1)) × I, |(Δ[p] ⊗ Δ[1] : SSet.{u})|) where
   toFun := prismFun p
   continuous_toFun := by
@@ -266,8 +277,8 @@ noncomputable def prism : C(StdSimplex ℝ (Fin (p + 1)) × I, |(Δ[p] ⊗ Δ[1]
     rw [this]
     exact (continuous_toTopObjMk _).comp (continuous_pieceWeights.{u} k)
 
-/-- A point of a simplex of `Δ[p] ⊗ Δ[1]` whose coordinates on the vertices are those of `(s, t)` is
-the image of `(s, t)` under the triangulation of the prism. -/
+/-- A point of a simplex of $`\Delta[p] \otimes \Delta[1]` whose coordinates on the vertices are
+those of $`(s, t)` is the image of $`(s, t)` under the triangulation of the prism. -/
 private lemma prism_eq {s : StdSimplex ℝ (Fin (p + 1))} {t : I} {n : ℕ}
     (x : (Δ[p] ⊗ Δ[1] : SSet.{u}) _⦋n⦌) (w : StdSimplex ℝ (Fin (n + 1)))
     (h : StdSimplex.map (prodStdSimplex.objEquiv x) w = prismMeasure s t) :
@@ -331,16 +342,16 @@ lemma prism_naturality {m n : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (s : StdSimplex ℝ
   rw [← map_prismMeasure, ← map_pieceWeights.{u} k (s, t) hk, StdSimplex.map_map,
     prodStdSimplex.objEquiv_whiskerRight_app, Function.comp_def]
 
-/-- At the ends `t = 0` and `t = 1`, the clamps cutting the prism are the identity on `[0, 1]`
-for the vertices `(i, b)` at that end, with `t = b`, and constant for the other vertices. -/
+/-- At the ends $`t = 0` and $`t = 1`, the clamps cutting the prism are the identity on $`[0, 1]`
+for the vertices $`(i, b)` at that end, with $`t = b`, and constant for the other vertices. -/
 private lemma clamp_one_sub_of_mem_Icc {a : ℝ} (ha₀ : 0 ≤ a) (ha₁ : a ≤ 1) (b b' : Fin 2) :
     clamp (1 - (b : ℕ)) b' a = if b' = b then a else 1 - (b : ℕ) := by
   revert b b'
   refine Fin.forall_fin_two.2 ⟨Fin.forall_fin_two.2 ⟨?_, ?_⟩, Fin.forall_fin_two.2 ⟨?_, ?_⟩⟩ <;>
     simp [ha₀, ha₁]
 
-/-- At the end `t = b` of the prism, all the coordinates of `(s, t)` lie on the vertices
-`(i, b)`. -/
+/-- At the end $`t = b` of the prism, all the coordinates of $`(s, t)` lie on the vertices
+$`(i, b)`. -/
 private lemma prismMeasure_of_eq {t : I} {b : Fin 2} (ht : (t : ℝ) = (b : ℕ))
     (s : StdSimplex ℝ (Fin (p + 1))) : prismMeasure s t = StdSimplex.map (fun i ↦ (i, b)) s := by
   have hinj : Function.Injective fun i : Fin (p + 1) ↦ (i, b) := fun _ _ h ↦ congrArg Prod.fst h
@@ -359,8 +370,9 @@ private lemma prismMeasure_of_eq {t : I} {b : Fin 2} (ht : (t : ℝ) = (b : ℕ)
     rintro ⟨j, hj⟩
     exact hb (congrArg Prod.snd hj).symm
 
-/-- If the vertices of the image of the identity simplex under `ι : Δ[p] ⟶ Δ[p] ⊗ Δ[1]` are the
-`(i, b)`, then the end `t = b` of the triangulation of the prism is the realization of `ι`. -/
+/-- If the vertices of the image of the identity simplex under
+$`\iota : \Delta[p] \longrightarrow \Delta[p] \otimes \Delta[1]` are the $`(i, b)`, then the end
+$`t = b` of the triangulation of the prism is the realization of {name}`ι`. -/
 private lemma prism_of_eq {t : I} {b : Fin 2} (ht : (t : ℝ) = (b : ℕ)) (ι : Δ[p] ⟶ Δ[p] ⊗ Δ[1])
     (hι : ⇑(prodStdSimplex.objEquiv (ι.app _ (stdSimplex.objEquiv.symm (𝟙 ⦋p⦌)))) =
       fun i ↦ (i, b))
@@ -369,7 +381,8 @@ private lemma prism_of_eq {t : I} {b : Fin 2} (ht : (t : ℝ) = (b : ℕ)) (ι :
   rw [toTop_map_toTopObjMk]
   exact prism_eq _ _ (by rw [hι, prismMeasure_of_eq ht])
 
-/-- The bottom face `t = 0` of the triangulation of the prism is the bottom inclusion `ι₀`. -/
+/-- The bottom face $`t = 0` of the triangulation of the prism is the bottom inclusion {name}`ι₀`.
+-/
 @[simp]
 lemma prism_zero (s : StdSimplex ℝ (Fin (p + 1))) :
     prism.{u} p (s, 0) = toTop.map ι₀ (toTopObjMk (stdSimplex.objEquiv.symm (𝟙 ⦋p⦌)) s) :=
@@ -377,7 +390,7 @@ lemma prism_zero (s : StdSimplex ℝ (Fin (p + 1))) :
     (funext fun i ↦ Prod.ext (prodStdSimplex.objEquiv_apply_fst _ i)
       (prodStdSimplex.objEquiv_apply_snd _ i)) s
 
-/-- The top face `t = 1` of the triangulation of the prism is the top inclusion `ι₁`. -/
+/-- The top face $`t = 1` of the triangulation of the prism is the top inclusion {name}`ι₁`. -/
 @[simp]
 lemma prism_one (s : StdSimplex ℝ (Fin (p + 1))) :
     prism.{u} p (s, 1) = toTop.map ι₁ (toTopObjMk (stdSimplex.objEquiv.symm (𝟙 ⦋p⦌)) s) :=
@@ -385,8 +398,8 @@ lemma prism_one (s : StdSimplex ℝ (Fin (p + 1))) :
     (funext fun i ↦ Prod.ext (prodStdSimplex.objEquiv_apply_fst _ i)
       (prodStdSimplex.objEquiv_apply_snd _ i)) s
 
-/-- Over the `0`-simplex, the triangulation of the prism is the vertical edge `{0} × Δ[1]`: the
-point `(s, t)` has barycentric coordinates `(1 - t, t)` in it. -/
+/-- Over the $`0`-simplex, the triangulation of the prism is the vertical edge
+$`\{0\} \times \Delta[1]`: the point $`(s, t)` has barycentric coordinates $`(1 - t, t)` in it. -/
 private lemma prism_zero_eq (s : StdSimplex ℝ (Fin 1)) (t : I) :
     prism.{u} 0 (s, t) = toTopObjMk (verticalEdge (stdSimplex.objEquiv.symm (𝟙 ⦋0⦌)))
       (StdSimplex.homeomorphI.symm t) := by
@@ -419,9 +432,10 @@ end prodStdSimplex₁
 open unitInterval
 
 variable (X) in
-/-- The map from `X` to the singular simplicial set of the path space `C(I, |X ⊗ Δ[1]|)` sending
-an `n`-simplex `x` to the triangulated prism over it, the composite of
-`SSet.prodStdSimplex₁.prism n` with the realization of `x ▷ Δ[1]`. -/
+/-- The map from {lean}`X` to the singular simplicial set of the path space
+$`C(I, |X \otimes \Delta[1]|)` sending an $`n`-simplex $`x` to the triangulated prism over it, the
+composite of {forward_lean}`SSet.prodStdSimplex₁.prism n` with the realization of
+{forward_lean}`x ▷ Δ[1]`. -/
 private noncomputable def cylinderPaths :
     X ⟶ TopCat.toSSet.obj (TopCat.of C(I, |X ⊗ Δ[1]|)) where
   app n := ↾fun x ↦ (TopCat.toSSetObjEquiv _ n).symm
@@ -442,8 +456,9 @@ private noncomputable def cylinderPaths :
       TopCat.toSSetObjEquiv_naturality_apply, Equiv.apply_symm_apply, ContinuousMap.curry_apply,
       ContinuousMap.comp_apply]
 
-/-- The `ι₀` and `ι₁` simplices of the prism over a simplex `x` of `X` are mapped by `x ▷ Δ[1]` to
-the `ι₀` and `ι₁` simplices of `X ⊗ Δ[1]` over `x`. -/
+/-- The {name}`ι₀` and {name}`ι₁` simplices of the prism over a simplex {lean}`x` of {lean}`X` are
+mapped by {forward_lean}`x ▷ Δ[1]` to the {name}`ι₀` and {name}`ι₁` simplices of
+$`X \otimes \Delta[1]` over {lean}`x`. -/
 private lemma whiskerRight_app_app_objEquiv_symm_id {n : ℕ} (x : X _⦋n⦌) (i : Δ[n] ⟶ Δ[n] ⊗ Δ[1])
     (j : X ⟶ X ⊗ Δ[1]) (hij : i ≫ yonedaEquiv.symm x ▷ Δ[1] = yonedaEquiv.symm x ≫ j) :
     (yonedaEquiv.symm x ▷ Δ[1]).app _ (i.app _ (stdSimplex.objEquiv.symm (𝟙 ⦋n⦌))) =
@@ -453,9 +468,9 @@ private lemma whiskerRight_app_app_objEquiv_symm_id {n : ℕ} (x : X _⦋n⦌) (
     CategoryTheory.Functor.map_id, types_id_apply]
 
 variable (X) in
-/-- The triangulation of the realization of the cylinder `X ⊗ Δ[1]`: the continuous map
-`|X| × I → |X ⊗ Δ[1]|` which over the realization of each simplex `x` of `X` is the triangulation
-`SSet.prodStdSimplex₁.prism` of the prism over `x`. -/
+/-- The triangulation of the realization of the cylinder $`X \otimes \Delta[1]`: the continuous map
+$`|X| \times I \to |X \otimes \Delta[1]|` which over the realization of each simplex $`x` of
+{lean}`X` is the triangulation {name}`SSet.prodStdSimplex₁.prism` of the prism over $`x`. -/
 noncomputable def toTopCylinder : C(|X| × I, |X ⊗ Δ[1]|) :=
   ((sSetTopAdj.homEquiv _ _).symm (cylinderPaths X)).hom.uncurry
 
@@ -490,9 +505,9 @@ lemma toTop_fst_toTopCylinder (z : |X|) (t : I) :
     prodStdSimplex₁.toTop_fst_prism, toTop_map_yonedaEquiv_symm_toTopHomeo_symm] using
     ConcreteCategory.congr_hom (congrArg (fun k ↦ toTop.map k) h) (prodStdSimplex₁.prism n (w, t))
 
-/-- Over a vertex `v` of `X`, the triangulation of the realized cylinder traces the vertical edge
-`{v} × Δ[1]`: at time `t` it is the point of `SSet.verticalEdge v` with barycentric coordinates
-`(1 - t, t)`. -/
+/-- Over a vertex {lean}`v` of {lean}`X`, the triangulation of the realized cylinder traces the
+vertical edge $`\{v\} \times \Delta[1]`: at time {lean}`t` it is the point of
+{lean}`SSet.verticalEdge v` with barycentric coordinates $`(1 - t, t)`. -/
 lemma toTopCylinder_toTopObjMk_verticalEdge (v : X _⦋0⦌) (w : StdSimplex ℝ (Fin 1)) (t : I) :
     toTopCylinder X (toTopObjMk v w, t) =
       toTopObjMk (verticalEdge v) (StdSimplex.homeomorphI.symm t) := by
@@ -504,8 +519,9 @@ lemma toTopCylinder_toTopObjMk_verticalEdge (v : X _⦋0⦌) (w : StdSimplex ℝ
   rw [verticalEdge_fst, yonedaEquiv_symm_app_objEquiv_symm, op_id, CategoryTheory.Functor.map_id,
     types_id_apply]
 
-/-- If at the end `t` the triangulation of every prism is the realization of `j`, for a natural
-family `j : Z ⟶ Z ⊗ Δ[1]`, then so is the triangulation of the realized cylinder. -/
+/-- If at the end {lean}`t` the triangulation of every prism is the realization of {lean}`j`, for a
+natural family $`j : Z \longrightarrow Z \otimes \Delta[1]`, then so is the triangulation of the
+realized cylinder. -/
 private lemma toTopCylinder_of_prism {t : I} (j : ∀ {Z : SSet.{u}}, Z ⟶ Z ⊗ Δ[1])
     (hj : ∀ {Z Z' : SSet.{u}} (f : Z ⟶ Z'), j ≫ f ▷ Δ[1] = f ≫ j)
     (hprism : ∀ (n : ℕ) (s : StdSimplex ℝ (Fin (n + 1))), prodStdSimplex₁.prism n (s, t) =
@@ -518,19 +534,19 @@ private lemma toTopCylinder_of_prism {t : I} (j : ∀ {Z : SSet.{u}}, Z ⟶ Z �
   rw [toTopCylinder_toTopObjMk, hprism, toTop_map_toTopObjMk, toTop_map_toTopObjMk,
     toTop_map_toTopObjMk, whiskerRight_app_app_objEquiv_symm_id x j j (hj _)]
 
-/-- The bottom of the triangulation of the realized cylinder is the realization of `ι₀`. -/
+/-- The bottom of the triangulation of the realized cylinder is the realization of {name}`ι₀`. -/
 @[simp]
 lemma toTopCylinder_zero (z : |X|) : toTopCylinder X (z, 0) = toTop.map ι₀ z :=
   toTopCylinder_of_prism ι₀ ι₀_comp (fun _ ↦ prodStdSimplex₁.prism_zero) z
 
-/-- The top of the triangulation of the realized cylinder is the realization of `ι₁`. -/
+/-- The top of the triangulation of the realized cylinder is the realization of {name}`ι₁`. -/
 @[simp]
 lemma toTopCylinder_one (z : |X|) : toTopCylinder X (z, 1) = toTop.map ι₁ z :=
   toTopCylinder_of_prism ι₁ ι₁_comp (fun _ ↦ prodStdSimplex₁.prism_one) z
 
-/-- The realization of a simplicial homotopy `H` between `f` and `g`: the homotopy between `|f|` and
-`|g|` given by the realization of `H.h : X ⊗ Δ[1] ⟶ Y` composed with the triangulation of the
-realized cylinder. -/
+/-- The realization of a simplicial homotopy {lean}`H` between {lean}`f` and {lean}`g`: the homotopy
+between $`|f|` and $`|g|` given by the realization of {lean}`H.h : X ⊗ Δ[1] ⟶ Y` composed with the
+triangulation of the realized cylinder. -/
 noncomputable def Homotopy.toTop {f g : X ⟶ Y} (H : Homotopy f g) :
     TopCat.Homotopy (SSet.toTop.map f) (SSet.toTop.map g) where
   -- Inside this declaration `toTop` would refer to `SSet.Homotopy.toTop` itself.
@@ -541,16 +557,16 @@ noncomputable def Homotopy.toTop {f g : X ⟶ Y} (H : Homotopy f g) :
   map_one_left z := by
     rw [toTopCylinder_one, ← ConcreteCategory.comp_apply, ← Functor.map_comp, H.h₁]
 
-/-- The realization of a simplicial homotopy at time `t` is the realization of the homotopy
+/-- The realization of a simplicial homotopy at time {lean}`t` is the realization of the homotopy
 applied to the triangulation of the realized cylinder. -/
 @[simp]
 lemma Homotopy.toTop_apply {f g : X ⟶ Y} (H : Homotopy f g) (t : I) (z : |X|) :
     H.toTop (t, z) = SSet.toTop.map H.h (toTopCylinder X (z, t)) :=
   (rfl)
 
-/-- The simplicial homotopy between maps into the singular simplicial set of `T` determined by a
-continuous homotopy `H` between their adjoints: the singular homotopy of `H`, precomposed with the
-unit of the realization–singular adjunction. -/
+/-- The simplicial homotopy between maps into the singular simplicial set of {lean}`T` determined by
+a continuous homotopy {lean}`H` between their adjoints: the singular homotopy of {lean}`H`,
+precomposed with the unit of the realization–singular adjunction. -/
 noncomputable def Homotopy.ofTop {T : TopCat.{u}} {φ ψ : X ⟶ TopCat.toSSet.obj T}
     (H : TopCat.Homotopy ((sSetTopAdj.homEquiv X T).symm φ) ((sSetTopAdj.homEquiv X T).symm ψ)) :
     Homotopy φ ψ :=
@@ -560,9 +576,9 @@ noncomputable def Homotopy.ofTop {T : TopCat.{u}} {φ ψ : X ⟶ TopCat.toSSet.o
   let H' := H.toSSet.precomp (sSetTopAdj.unit.app X)
   Homotopy.mk' H'.h (H'.h₀.trans (e φ)) (H'.h₁.trans (e ψ))
 
-/-- On a simplex `a` of `X` and a simplex `b` of `Δ[1]`, the simplicial homotopy
-`SSet.Homotopy.ofTop H` is the singular simplex evaluating `H` at the point of `|X|` and the time
-which `a` and `b` determine at the same barycentric coordinates. -/
+/-- On a simplex {lean}`a` of {lean}`X` and a simplex {lean}`b` of $`\Delta[1]`, the simplicial
+homotopy {lean}`SSet.Homotopy.ofTop H` is the singular simplex evaluating {lean}`H` at the point of
+$`|X|` and the time which {lean}`a` and {lean}`b` determine at the same barycentric coordinates. -/
 @[simp]
 lemma Homotopy.ofTop_h_app_apply {T : TopCat.{u}} {φ ψ : X ⟶ TopCat.toSSet.obj T}
     (H : TopCat.Homotopy ((sSetTopAdj.homEquiv X T).symm φ) ((sSetTopAdj.homEquiv X T).symm ψ))
@@ -574,8 +590,8 @@ lemma Homotopy.ofTop_h_app_apply {T : TopCat.{u}} {φ ψ : X ⟶ TopCat.toSSet.o
   rw [h, toTopObjMk_def]
   exact TopCat.Homotopy.toSSet_h_app_apply H ((sSetTopAdj.unit.app X).app _ a) b w
 
-/-- Two maps from `X` to the singular simplicial set of a space `T` are simplicially homotopic
-exactly when their adjoint maps `|X| ⟶ T` are homotopic. -/
+/-- Two maps from {lean}`X` to the singular simplicial set of a space {lean}`T` are simplicially
+homotopic exactly when their adjoint maps $`|X| \longrightarrow T` are homotopic. -/
 theorem nonempty_homotopy_iff_homotopic_homEquiv_symm {T : TopCat.{u}}
     (φ ψ : X ⟶ TopCat.toSSet.obj T) :
     Nonempty (Homotopy φ ψ) ↔
@@ -599,13 +615,13 @@ noncomputable def toTopHomotopyEquiv (f : X ⟶ Y) (g : Y ⟶ X) (H₁ : Homotop
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_id] at this
     exact ⟨this⟩
 
-/-- The realization of a simplicial homotopy equivalence has underlying map `|f|`. -/
+/-- The realization of a simplicial homotopy equivalence has underlying map $`|f|`. -/
 @[simp]
 lemma toTopHomotopyEquiv_toFun (f : X ⟶ Y) (g : Y ⟶ X) (H₁ : Homotopy (f ≫ g) (𝟙 X))
     (H₂ : Homotopy (g ≫ f) (𝟙 Y)) : (toTopHomotopyEquiv f g H₁ H₂).toFun = (toTop.map f).hom :=
   (rfl)
 
-/-- The realization of a simplicial homotopy equivalence has homotopy inverse `|g|`. -/
+/-- The realization of a simplicial homotopy equivalence has homotopy inverse $`|g|`. -/
 @[simp]
 lemma toTopHomotopyEquiv_invFun (f : X ⟶ Y) (g : Y ⟶ X) (H₁ : Homotopy (f ≫ g) (𝟙 X))
     (H₂ : Homotopy (g ≫ f) (𝟙 Y)) : (toTopHomotopyEquiv f g H₁ H₂).invFun = (toTop.map g).hom :=
@@ -635,13 +651,13 @@ noncomputable def toTopHomotopyEquivOfHomotopyUnit
 variable (hX : Nonempty (Homotopy (f ≫ g) (sSetTopAdj.unit.app X)))
   (hY : Nonempty (Homotopy (g ≫ TopCat.toSSet.map (toTop.map f)) (sSetTopAdj.unit.app Y)))
 
-/-- The forward map is the realization of `f`. -/
+/-- The forward map is the realization of {lean}`f`. -/
 @[simp]
 lemma toTopHomotopyEquivOfHomotopyUnit_toFun :
     (toTopHomotopyEquivOfHomotopyUnit f g hX hY).toFun = (toTop.map f).hom :=
   (rfl)
 
-/-- The inverse map is adjoint to `g`. -/
+/-- The inverse map is adjoint to {lean}`g`. -/
 @[simp]
 lemma toTopHomotopyEquivOfHomotopyUnit_invFun :
     (toTopHomotopyEquivOfHomotopyUnit f g hX hY).invFun =

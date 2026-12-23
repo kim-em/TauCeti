@@ -6,49 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeaklyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak homotopy equivalences of simplicial sets
 
-A map `f : X ⟶ Y` of simplicial sets is a *weak homotopy equivalence*
-(`SSet.IsWeakHomotopyEquivalence`) when, for every Kan complex `Z`, precomposition with `f` induces
-a bijection `π₀ Fun(Y, Z) → π₀ Fun(X, Z)` on the connected components of the simplicial sets of
-maps. This is the definition of Kerodon, which tests `f` against Kan complexes rather than through
-geometric realization; it does not use the realization-based weak equivalences of
-`TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean`.
+A map $`f : X \longrightarrow Y` of simplicial sets is a _weak homotopy equivalence_
+({forward}`SSet.IsWeakHomotopyEquivalence`) when, for every Kan complex $`Z`, precomposition with
+$`f` induces a bijection $`\pi_0 \operatorname{Fun}(Y, Z) \to \pi_0 \operatorname{Fun}(X, Z)` on the
+connected components of the simplicial sets of maps. This is the definition of Kerodon, which tests
+$`f` against Kan complexes rather than through geometric realization; it does not use the
+realization-based weak equivalences of
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialSet.WeakEquivalence`.
 
-The vertices of `Fun(X, Z) = (ihom X).obj Z` are the maps `X ⟶ Z` (`SSet.ihomObj₀Equiv`) and its
-edges between two such vertices are the simplicial homotopies between them
-(`SSet.ihomEdgeEquiv`), see `TauCeti/AlgebraicTopology/SimplicialSet/Homotopy/Basic.lean`.
-When `Z` is a Kan complex, two maps lie in the same connected component of `Fun(X, Z)` exactly when
-they are homotopic (`SSet.π₀_mk_ihomObj₀Equiv_symm_eq_iff`), so that `f` is a weak homotopy
+The vertices of $`\operatorname{Fun}(X, Z)` =
+{forward_lean}`(CategoryTheory.ihom (X : SSet)).obj (Z : SSet)` are the maps $`X \longrightarrow Z`
+({name}`SSet.ihomObj₀Equiv`) and its edges between two such vertices are the simplicial homotopies
+between them ({name}`SSet.ihomEdgeEquiv`), see
+{module}`TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic`. When $`Z` is a Kan complex, two
+maps lie in the same connected component of $`\operatorname{Fun}(X, Z)` exactly when they are
+homotopic ({name}`SSet.π₀_mk_ihomObj₀Equiv_symm_eq_iff`), so that $`f` is a weak homotopy
 equivalence exactly when it induces a bijection on homotopy classes of maps into every Kan complex
-(`SSet.isWeakHomotopyEquivalence_iff_homotopy`).
+({forward}`SSet.isWeakHomotopyEquivalence_iff_homotopy`).
 
-Weak homotopy equivalences contain the isomorphisms, are stable under composition and satisfy
-two out of three and two out of six. Every simplicial homotopy equivalence is a weak homotopy
-equivalence, and between Kan complexes the converse holds. A simplicial set `K` is weakly
-contractible in the sense of `SSet.IsWeaklyContractible` exactly when its map to `Δ[0]` is a weak
-homotopy equivalence, which is Kerodon's definition of weak contractibility.
+Weak homotopy equivalences contain the isomorphisms, are stable under composition and satisfy two
+out of three and two out of six. Every simplicial homotopy equivalence is a weak homotopy
+equivalence, and between Kan complexes the converse holds. A simplicial set $`K` is weakly
+contractible in the sense of {name}`SSet.IsWeaklyContractible` exactly when its map to $`\Delta[0]`
+is a weak homotopy equivalence, which is Kerodon's definition of weak contractibility.
 
 ## Main declarations
 
-* `SSet.IsWeakHomotopyEquivalence`: weak homotopy equivalences of simplicial sets.
-* `SSet.isWeakHomotopyEquivalence_iff_homotopy`: the characterization through homotopy classes.
-* `SSet.IsWeakHomotopyEquivalence.of_homotopy`: homotopy equivalences are weak homotopy
-  equivalences, and `SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`: between Kan
-  complexes, weak homotopy equivalences are homotopy equivalences.
-* `SSet.IsWeakHomotopyEquivalence.of_precomp`, `SSet.IsWeakHomotopyEquivalence.of_postcomp`:
-  two out of three, and `SSet.IsWeakHomotopyEquivalence.of_comp_of_comp`: two out of six.
-* `SSet.isWeaklyContractible_op_iff`: opposite preserves and reflects weak contractibility.
-* `SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`: `K` is weakly contractible exactly
-  when `K ⟶ Δ[0]` is a weak homotopy equivalence.
-* `SSet.isWeaklyContractible_iff_of_isWeakHomotopyEquivalence`: weak homotopy equivalences
+* {forward}`SSet.IsWeakHomotopyEquivalence`: weak homotopy equivalences of simplicial sets.
+* {forward}`SSet.isWeakHomotopyEquivalence_iff_homotopy`: the characterization through homotopy
+  classes.
+* {forward}`SSet.IsWeakHomotopyEquivalence.of_homotopy`: homotopy equivalences are weak homotopy
+  equivalences, and {forward}`SSet.isWeakHomotopyEquivalence_iff_exists_homotopy_inverse`: between
+  Kan complexes, weak homotopy equivalences are homotopy equivalences.
+* {forward}`SSet.IsWeakHomotopyEquivalence.of_precomp`,
+  {forward}`SSet.IsWeakHomotopyEquivalence.of_postcomp`: two out of three, and
+  {forward}`SSet.IsWeakHomotopyEquivalence.of_comp_of_comp`: two out of six.
+* {forward}`SSet.isWeaklyContractible_op_iff`: opposite preserves and reflects weak contractibility.
+* {forward}`SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`: $`K` is weakly contractible
+  exactly when $`K \longrightarrow \Delta[0]` is a weak homotopy equivalence.
+* {forward}`SSet.isWeaklyContractible_iff_of_isWeakHomotopyEquivalence`: weak homotopy equivalences
   preserve and reflect weak contractibility.
 
 ## References
 
-* J. Lurie, *Kerodon*, Definition 3.1.7.12 (Tag 00UA), Proposition 3.1.7.13 (Tag 00UB) and
+* J. Lurie, _Kerodon_, Definition 3.1.7.12 (Tag 00UA), Proposition 3.1.7.13 (Tag 00UB) and
   Definition 3.2.4.16 (Tag 04GW).
 -/
 
@@ -64,16 +72,18 @@ namespace SSet
 
 variable {X Y Z : SSet.{u}}
 
-/-- A map `f : X ⟶ Y` of simplicial sets is a *weak homotopy equivalence* if, for every Kan complex
-`Z` in the same universe, precomposition with `f` induces a bijection
-`π₀ Fun(Y, Z) → π₀ Fun(X, Z)` on connected components of the simplicial sets of maps. -/
+/-- A map $`f : X \longrightarrow Y` of simplicial sets is a _weak homotopy equivalence_ if, for
+every Kan complex $`Z` in the same universe, precomposition with {lean}`f` induces a bijection
+$`\pi_0 \operatorname{Fun}(Y, Z) \to \pi_0 \operatorname{Fun}(X, Z)` on connected components of the
+simplicial sets of maps. -/
 class IsWeakHomotopyEquivalence (f : X ⟶ Y) : Prop where
   bijective_mapπ₀_pre_app (Z : SSet.{u}) [KanComplex Z] :
     Function.Bijective (mapπ₀ ((pre f).app Z))
 
 /-- A map is a weak homotopy equivalence exactly when it induces a bijection on homotopy classes of
-maps into every Kan complex `Z`: every map `X ⟶ Z` is homotopic to one factoring through `f`, and
-two maps `Y ⟶ Z` are homotopic as soon as their composites with `f` are. -/
+maps into every Kan complex $`Z`: every map $`X \longrightarrow Z` is homotopic to one factoring
+through {lean}`f`, and two maps $`Y \longrightarrow Z` are homotopic as soon as their composites
+with {lean}`f` are. -/
 lemma isWeakHomotopyEquivalence_iff_homotopy (f : X ⟶ Y) :
     IsWeakHomotopyEquivalence f ↔ ∀ (Z : SSet.{u}) [KanComplex Z],
       (∀ g : X ⟶ Z, ∃ h : Y ⟶ Z, Nonempty (Homotopy (f ≫ h) g)) ∧
@@ -103,14 +113,14 @@ namespace IsWeakHomotopyEquivalence
 
 variable (f : X ⟶ Y)
 
-/-- If `f : X ⟶ Y` is a weak homotopy equivalence, every map from `X` to a Kan complex is homotopic
-to the composite of `f` with a map from `Y`. -/
+/-- If $`f : X \longrightarrow Y` is a weak homotopy equivalence, every map from {lean}`X` to a Kan
+complex is homotopic to the composite of {lean}`f` with a map from {lean}`Y`. -/
 lemma exists_homotopy [IsWeakHomotopyEquivalence f] [KanComplex Z] (g : X ⟶ Z) :
     ∃ h : Y ⟶ Z, Nonempty (Homotopy (f ≫ h) g) :=
   (((isWeakHomotopyEquivalence_iff_homotopy f).1 ‹_› Z).1 g)
 
-/-- If `f : X ⟶ Y` is a weak homotopy equivalence, two maps from `Y` to a Kan complex are homotopic
-as soon as their composites with `f` are. -/
+/-- If $`f : X \longrightarrow Y` is a weak homotopy equivalence, two maps from {lean}`Y` to a Kan
+complex are homotopic as soon as their composites with {lean}`f` are. -/
 lemma nonempty_homotopy [IsWeakHomotopyEquivalence f] [KanComplex Z] {h h' : Y ⟶ Z}
     (H : Nonempty (Homotopy (f ≫ h) (f ≫ h'))) : Nonempty (Homotopy h h') :=
   (((isWeakHomotopyEquivalence_iff_homotopy f).1 ‹_› Z).2 h h' H)
@@ -132,23 +142,23 @@ instance comp (g : Y ⟶ Z) [IsWeakHomotopyEquivalence f] [IsWeakHomotopyEquival
     rw [mapπ₀_pre_app_comp]
     exact (bijective_mapπ₀_pre_app (f := f) W).comp (bijective_mapπ₀_pre_app W)
 
-/-- If `f` and `f ≫ g` are weak homotopy equivalences, then so is `g`. -/
+/-- If {lean}`f` and $`f \gg g` are weak homotopy equivalences, then so is {lean}`g`. -/
 lemma of_precomp (g : Y ⟶ Z) [IsWeakHomotopyEquivalence f]
     [IsWeakHomotopyEquivalence (f ≫ g)] : IsWeakHomotopyEquivalence g where
   bijective_mapπ₀_pre_app W _ := by
     have h := bijective_mapπ₀_pre_app (f := f ≫ g) W
     rwa [mapπ₀_pre_app_comp, Function.Bijective.of_comp_iff' (bijective_mapπ₀_pre_app W)] at h
 
-/-- If `g` and `f ≫ g` are weak homotopy equivalences, then so is `f`. -/
+/-- If {lean}`g` and $`f \gg g` are weak homotopy equivalences, then so is {lean}`f`. -/
 lemma of_postcomp (g : Y ⟶ Z) [IsWeakHomotopyEquivalence g]
     [IsWeakHomotopyEquivalence (f ≫ g)] : IsWeakHomotopyEquivalence f where
   bijective_mapπ₀_pre_app W _ := by
     have h := bijective_mapπ₀_pre_app (f := f ≫ g) W
     rwa [mapπ₀_pre_app_comp, Function.Bijective.of_comp_iff _ (bijective_mapπ₀_pre_app W)] at h
 
-/-- **Two out of six**: if `f ≫ g` and `g ≫ h` are weak homotopy equivalences, then so is `g`.
-On homotopy classes of maps into a Kan complex, the first composite makes precomposition with `g`
-injective and the second makes it surjective. -/
+/-- *Two out of six*: if $`f \gg g` and $`g \gg h` are weak homotopy equivalences, then so is
+{lean}`g`. On homotopy classes of maps into a Kan complex, the first composite makes precomposition
+with {lean}`g` injective and the second makes it surjective. -/
 lemma of_comp_of_comp {W : SSet.{u}} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
     [IsWeakHomotopyEquivalence (f ≫ g)] [IsWeakHomotopyEquivalence (g ≫ h)] :
     IsWeakHomotopyEquivalence g where
@@ -247,8 +257,8 @@ lemma isWeakHomotopyEquivalence_iff_exists_homotopy_inverse [KanComplex X] [KanC
   rw [Category.assoc, Category.id_comp, ← Category.comp_id f] at H'
   exact ⟨H'⟩
 
-/-- A simplicial set `K` is weakly contractible exactly when its map to `Δ[0]` is a weak homotopy
-equivalence. -/
+/-- A simplicial set {lean}`K` is weakly contractible exactly when its map to $`\Delta[0]` is a weak
+homotopy equivalence. -/
 lemma isWeaklyContractible_iff_isWeakHomotopyEquivalence {K : SSet.{u}} (p : K ⟶ Δ[0]) :
     IsWeaklyContractible K ↔ IsWeakHomotopyEquivalence p := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ ⟨fun Z _ ↦ ?_⟩⟩
@@ -287,7 +297,8 @@ lemma isWeaklyContractible_iff_isWeakHomotopyEquivalence {K : SSet.{u}} (p : K �
     rw [h₁, h₂] at H'
     exact ⟨H'⟩
 
-/-- The map from a weakly contractible simplicial set to `Δ[0]` is a weak homotopy equivalence. -/
+/-- The map from a weakly contractible simplicial set to $`\Delta[0]` is a weak homotopy
+equivalence. -/
 instance {K : SSet.{u}} [IsWeaklyContractible K] (p : K ⟶ Δ[0]) :
     IsWeakHomotopyEquivalence p :=
   (isWeaklyContractible_iff_isWeakHomotopyEquivalence p).1 ‹_›

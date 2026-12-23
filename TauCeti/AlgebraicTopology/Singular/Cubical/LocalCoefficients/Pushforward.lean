@@ -7,56 +7,63 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Normalized
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing cubical chains of a simply connected space into chains with local coefficients
 
-Let `L` be a local coefficient system on `X` and `f : Z → X` a map from a simply connected space,
-with a base point `z₀ : Z`.  A singular cube `d` of `Z` together with a coefficient
-`a ∈ L(f z₀)` gives a cube of `X` with a coefficient: the cube `f ∘ d` with `a` transported from
-`f z₀` to its origin along the path class inside the image of `f` (`ContinuousMap.pathClass`).
-Extended to integral normalized cubical chains of `Z`, this is the **twisted pushforward**
-`NormalizedTwistedCubicalChain.pushforward L f z₀`, the cubical counterpart of
-`TauCeti.LocalCoefficientSystem.twistedPushforward`.  It commutes with the boundaries, changes
-source along maps of simply connected spaces by changing the base point, and is natural in the
-space and in the coefficient system.
+Let $`L` be a local coefficient system on $`X` and $`f : Z \to X` a map from a simply connected
+space, with a base point $`z_0 : Z`. A singular cube $`d` of $`Z` together with a coefficient
+$`a \in L(f z_0)` gives a cube of $`X` with a coefficient: the cube $`f \circ d` with $`a`
+transported from $`f z_0` to its origin along the path class inside the image of $`f`
+({name}`ContinuousMap.pathClass`). Extended to integral normalized cubical chains of $`Z`, this is
+the *twisted pushforward*
+{forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.pushforward` of $`L`, $`f`
+and $`z₀`, the cubical counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.Pushforward")}`TauCeti.LocalCoefficientSystem.twistedPushforward`.
+It commutes with the boundaries, changes source along maps of simply connected spaces by changing
+the base point, and is natural in the space and in the coefficient system.
 
-For commutative `R`, the `R`-linear extension of the twisted pushforward from the cubes to the
-chains of `Z` with coefficients in the ground ring `R` of `L` is
-`NormalizedTwistedCubicalChain.scalarPushforward L f z₀`: a cube `d` with coefficient `r ∈ R` and
-`a ∈ L(f z₀)` goes to the cube `f ∘ d` with the coefficient `r • a` transported to its origin. It
-commutes with the boundaries as well and changes source in the same way.
+For commutative $`R`, the $`R`-linear extension of the twisted pushforward from the cubes to the
+chains of $`Z` with coefficients in the ground ring $`R` of $`L` is
+{forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.scalarPushforward` of $`L`,
+$`f` and $`z₀`: a cube $`d` with coefficient $`r \in R` and $`a \in L(f z_0)` goes to the cube
+$`f \circ d` with the coefficient $`r \cdot a` transported to its origin. It commutes with the
+boundaries as well and changes source in the same way.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.pushCube L f z₀ d`: the cube `f ∘ d` with
-  the transported coefficient.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.pushforward L f z₀ n`: the
-  twisted pushforward of integral normalized cubical `n`-chains of `Z`.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.scalarPushforward L f z₀ n`: the
-  twisted pushforward of normalized cubical `n`-chains of `Z` with coefficients in `R`.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.pushCube` of $`L`, $`f`, $`z₀` and
+  $`d`: the cube $`f \circ d` with the transported coefficient.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.pushforward` of $`L`, $`f`,
+  $`z₀` and $`n`: the twisted pushforward of integral normalized cubical $`n`-chains of $`Z`.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.scalarPushforward` of
+  $`L`, $`f`, $`z₀` and $`n`: the twisted pushforward of normalized cubical $`n`-chains of $`Z`
+  with coefficients in $`R`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.pushforward_ofCube`: the
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.pushforward_ofCube`: the
   pushforward of a cube is the composite cube with the transported coefficient.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_pushforward`: it
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_pushforward`: it
   commutes with the boundaries.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.pushforward_map`: change of the
-  source, with change of base point.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map_pushforward`,
-  `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.coefficientMap_pushforward`:
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.pushforward_map`: change of
+  the source, with change of base point.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map_pushforward`,
+  {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.coefficientMap_pushforward`:
   naturality in the space and in the coefficient system.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_scalarPushforward`: the
-  pushforward of chains with coefficients in `R` commutes with the boundaries.
-* `TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.scalarPushforward_map`: change of
-  the source for chains with coefficients in `R`, with change of base point.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.boundary_scalarPushforward`:
+  the pushforward of chains with coefficients in $`R` commutes with the boundaries.
+* {forward}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.scalarPushforward_map`:
+  change of the source for chains with coefficients in $`R`, with change of base point.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter XIV.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter XIV.
 -/
 
 public section
@@ -81,15 +88,15 @@ variable {R : Type u} [Ring R] {X : TopCat.{v}} {Z : Type*} [TopologicalSpace Z]
 
 namespace TwistedCubicalChain
 
-/-- The cube `f ∘ d` of `X`, with a coefficient at `f z₀` transported to its origin along the
-path class inside the image of `f`. -/
+/-- The cube $`f \circ d` of {lean}`X`, with a coefficient at {lean}`f z₀` transported to its origin
+along the path class inside the image of {lean}`f`. -/
 def pushCube {m : ℕ} (d : SingularCube Z m) :
     L.obj (FundamentalGroupoid.mk (f z₀)) →ₗ[R] L.TwistedCubicalChain m :=
   ofCube L (f.comp d) ∘ₗ (L.map (f.pathClass z₀ (d 0))).hom
 
 variable {L f z₀}
 
-/-- The value of `pushCube`. -/
+/-- The value of {name}`pushCube`. -/
 @[simp]
 theorem pushCube_apply {m : ℕ} (d : SingularCube Z m) (a : L.obj (FundamentalGroupoid.mk (f z₀))) :
     pushCube L f z₀ d a = ofCube L (f.comp d) (L.map (f.pathClass z₀ (d 0)) a) := by
@@ -121,8 +128,9 @@ theorem pushCube_mem_degenerate {m : ℕ} {d : SingularCube Z m} (hd : IsDegener
   rw [pushCube_apply]
   exact ofCube_mem_degenerate (hd.comp f) _
 
-/-- Pushing a cube `g ∘ d` forward along `f` is pushing `d` forward along `f ∘ g` from the base
-point `w₀`, after transporting the coefficient from `f z₀` to `f (g w₀)`. -/
+/-- Pushing a cube $`g \circ d` forward along {lean}`f` is pushing {lean}`d` forward along
+$`f \circ g` from the base point {lean}`w₀`, after transporting the coefficient from {lean}`f z₀` to
+{lean}`f (g w₀)`. -/
 theorem pushCube_comp {Z' : Type*} [TopologicalSpace Z'] [SimplyConnectedSpace Z'] (g : C(Z', Z))
     (w₀ : Z') {m : ℕ} (d : SingularCube Z' m) (a : L.obj (FundamentalGroupoid.mk (f z₀))) :
     pushCube L (f.comp g) w₀ d (L.map (f.pathClass z₀ (g w₀)) a) =
@@ -132,8 +140,8 @@ theorem pushCube_comp {Z' : Type*} [TopologicalSpace Z'] [SimplyConnectedSpace Z
     ((congrArg (f.pathClass z₀ (g w₀) ≫ ·) (pathClass_comp f g w₀ (d 0))).trans
       (pathClass_comp_pathClass f _ _ _))
 
-/-- Pushing forward along a map `h : X → Y` after pushing a cube forward with coefficients in the
-pulled back system is pushing the cube forward along `h ∘ f`. -/
+/-- Pushing forward along a map $`h : X \to Y` after pushing a cube forward with coefficients in the
+pulled back system is pushing the cube forward along $`h \circ f`. -/
 theorem map_pushCube {Y : TopCat.{v}} (h : C(X, Y)) (L : LocalCoefficientSystem.{u, v, w} R Y)
     {m : ℕ} (d : SingularCube Z m)
     (a : ((pullback h).obj L).obj (FundamentalGroupoid.mk (f z₀))) :
@@ -156,9 +164,9 @@ namespace NormalizedTwistedCubicalChain
 
 open TwistedCubicalChain
 
-/-- The **twisted pushforward** of integral normalized cubical chains of a simply connected space
-`Z` along `f : Z → X`: a cube `d` with a coefficient `a ∈ L(f z₀)` goes to the cube `f ∘ d` with
-the coefficient transported from `f z₀` to its origin. -/
+/-- The *twisted pushforward* of integral normalized cubical chains of a simply connected space
+{lean}`Z` along $`f : Z \to X`: a cube $`d` with a coefficient $`a \in L(f z_0)` goes to the cube
+$`f \circ d` with the coefficient transported from {lean}`f z₀` to its origin. -/
 def pushforward (n : ℕ) :
     NormalizedCubicalChain Z (ULift.{v} ℤ) n →ₗ[ULift.{v} ℤ]
       (L.obj (FundamentalGroupoid.mk (f z₀)) →ₗ[R] L.NormalizedTwistedCubicalChain n) :=
@@ -187,7 +195,7 @@ theorem pushforward_ofCube_eq_mk {n : ℕ} (d : SingularCube Z n)
     Finsupp.linearCombination_single, one_smul, LinearMap.comp_apply, Submodule.mkQ_apply]
 
 /-- The twisted pushforward of the class of a cube is the class of the composite cube, with the
-coefficient transported from `f z₀` to the origin of the cube. -/
+coefficient transported from {lean}`f z₀` to the origin of the cube. -/
 @[simp]
 theorem pushforward_ofCube {n : ℕ} (d : SingularCube Z n)
     (a : L.obj (FundamentalGroupoid.mk (f z₀))) :
@@ -211,9 +219,9 @@ theorem boundary_pushforward {n : ℕ} (y : NormalizedCubicalChain Z (ULift.{v} 
   | add y y' hy hy' => simp only [map_add, LinearMap.add_apply, hy, hy']
   | smul r y hy => simp only [LinearMap.smul_apply, ULift.smul_def, map_zsmul, hy]
 
-/-- **Change of source.** Pushing forward the image of a chain under a map `g : Z' → Z` of simply
-connected spaces is pushing forward the chain along `f ∘ g`, from the base point `w₀` of `Z'`,
-after transporting the coefficient from `f z₀` to `f (g w₀)`. -/
+/-- *Change of source.* Pushing forward the image of a chain under a map $`g : Z' \to Z` of simply
+connected spaces is pushing forward the chain along $`f \circ g`, from the base point {lean}`w₀` of
+{lean}`Z'`, after transporting the coefficient from {lean}`f z₀` to {lean}`f (g w₀)`. -/
 theorem pushforward_map {Z' : Type*} [TopologicalSpace Z'] [SimplyConnectedSpace Z']
     (g : C(Z', Z)) (w₀ : Z') {n : ℕ} (y : NormalizedCubicalChain Z' (ULift.{v} ℤ) n)
     (a : L.obj (FundamentalGroupoid.mk (f z₀))) :
@@ -274,11 +282,11 @@ namespace NormalizedTwistedCubicalChain
 
 open TwistedCubicalChain
 
-/-- The **twisted pushforward with coefficients in the ground ring**: normalized cubical chains of
-a simply connected space `Z` with coefficients in `R` go to the normalized chains of `X` with
-coefficients in `L`, a cube `d` with a coefficient `a ∈ L(f z₀)` going to the cube `f ∘ d` with the
-coefficient transported from `f z₀` to its origin. It is the `R`-linear extension of the integral
-`pushforward` from the cubes. -/
+/-- The *twisted pushforward with coefficients in the ground ring*: normalized cubical chains of a
+simply connected space {lean}`Z` with coefficients in {lean}`R` go to the normalized chains of
+{lean}`X` with coefficients in {lean}`L`, a cube $`d` with a coefficient $`a \in L(f z_0)` going to
+the cube $`f \circ d` with the coefficient transported from {lean}`f z₀` to its origin. It is the
+{lean}`R`-linear extension of the integral {name}`pushforward` from the cubes. -/
 def scalarPushforward (n : ℕ) :
     NormalizedCubicalChain Z R n →ₗ[R]
       (L.obj (FundamentalGroupoid.mk (f z₀)) →ₗ[R] L.NormalizedTwistedCubicalChain n) :=
@@ -288,7 +296,7 @@ def scalarPushforward (n : ℕ) :
 
 variable {L f z₀}
 
-/-- On the class of a cube, the twisted pushforward with coefficients in `R` is the integral
+/-- On the class of a cube, the twisted pushforward with coefficients in {lean}`R` is the integral
 twisted pushforward. -/
 theorem scalarPushforward_ofCube_eq_pushforward {n : ℕ} (d : SingularCube Z n) :
     scalarPushforward L f z₀ n (NormalizedCubicalChain.ofCube Z R d) =
@@ -296,7 +304,7 @@ theorem scalarPushforward_ofCube_eq_pushforward {n : ℕ} (d : SingularCube Z n)
   NormalizedCubicalChain.desc_ofCube _ _ d
 
 /-- The twisted pushforward of the class of a cube is the class of the composite cube, with the
-coefficient transported from `f z₀` to the origin of the cube. -/
+coefficient transported from {lean}`f z₀` to the origin of the cube. -/
 @[simp]
 theorem scalarPushforward_ofCube {n : ℕ} (d : SingularCube Z n)
     (a : L.obj (FundamentalGroupoid.mk (f z₀))) :
@@ -323,9 +331,9 @@ theorem boundary_scalarPushforward {n : ℕ} (y : NormalizedCubicalChain Z R (n 
   | add y y' hy hy' => simp only [map_add, LinearMap.add_apply, hy, hy']
   | smul r y hy => simp only [map_smul, LinearMap.smul_apply, hy]
 
-/-- **Change of source.** Pushing forward the image of a chain under a map `g : Z' → Z` of simply
-connected spaces is pushing forward the chain along `f ∘ g`, from the base point `w₀` of `Z'`,
-after transporting the coefficient from `f z₀` to `f (g w₀)`. -/
+/-- *Change of source.* Pushing forward the image of a chain under a map $`g : Z' \to Z` of simply
+connected spaces is pushing forward the chain along $`f \circ g`, from the base point {lean}`w₀` of
+{lean}`Z'`, after transporting the coefficient from {lean}`f z₀` to {lean}`f (g w₀)`. -/
 theorem scalarPushforward_map {Z' : Type*} [TopologicalSpace Z'] [SimplyConnectedSpace Z']
     (g : C(Z', Z)) (w₀ : Z') {n : ℕ} (y : NormalizedCubicalChain Z' R n)
     (a : L.obj (FundamentalGroupoid.mk (f z₀))) :

@@ -9,27 +9,30 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Chains
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Relative
 public import TauCeti.Topology.Homotopy.Cube.Basic
 import Mathlib.LinearAlgebra.Quotient.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative cubical cross product
 
 The cubical cross product descends to pairs:
-`Cₚ(X, A) × Cq(Y, B) → Cₚ₊q(X × Y, A × Y ∪ X × B)`.
-It is bilinear, natural under maps of pairs, and satisfies the signed Leibniz rule,
-including when either factor has degree zero. In particular, the product of relative
-cycles is a relative cycle. This is the chain operation used to take products of
-fundamental chains relative to the boundary of a product of manifolds. For the cubes themselves
-the product is exact: the cross product of the identity cubes of `(Iᵖ, ∂Iᵖ)` and `(I^q, ∂I^q)`,
-read in `(I^(p + q), ∂I^(p + q))`, is the identity cube
-(`TauCeti.RelativeCubicalChain.map_appendHomeomorph_crossProduct_mk_ofCube_id`), which is a
-relative cycle (`TauCeti.NormalizedCubicalChain.boundary_ofCube_id_mem_supportedIn`).
+$`C_p(X, A) \times C_q(Y, B) \to C_{p+q}(X \times Y, A \times Y \cup X \times B)`. It is bilinear,
+natural under maps of pairs, and satisfies the signed Leibniz rule, including when either factor has
+degree zero. In particular, the product of relative cycles is a relative cycle. This is the chain
+operation used to take products of fundamental chains relative to the boundary of a product of
+manifolds. For the cubes themselves the product is exact: the cross product of the identity cubes of
+$`(I^p, \partial I^p)` and $`(I^q, \partial I^q)`, read in $`(I^{p + q}, \partial I^{p + q})`, is
+the identity cube
+({forward}`TauCeti.RelativeCubicalChain.map_appendHomeomorph_crossProduct_mk_ofCube_id`), which is a
+relative cycle ({forward}`TauCeti.NormalizedCubicalChain.boundary_ofCube_id_mem_supportedIn`).
 
 The support lemmas on normalized chains allow any target subspace containing the
 appropriate product subspace. No closedness or separation assumptions are needed.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public noncomputable section
@@ -41,8 +44,8 @@ variable {X Y Z W : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace NormalizedCubicalChain
 
-/-- Crossing a chain supported in `A` with any chain gives a chain supported in any
-subspace containing `A × Y`. -/
+/-- Crossing a chain supported in {lean}`A` with any chain gives a chain supported in any
+subspace containing $`A \times Y`. -/
 theorem crossProduct_left_mem_supportedIn {A : Set X} {C : Set (X × Y)}
     (hC : A ×ˢ Set.univ ⊆ C) {p q : ℕ} {a : NormalizedCubicalChain X R p}
     (ha : a ∈ supportedIn R A p) (b : NormalizedCubicalChain Y R q) :
@@ -58,8 +61,8 @@ theorem crossProduct_left_mem_supportedIn {A : Set X} {C : Set (X × Y)}
     ContinuousMap.ext fun _ ↦ rfl
   rw [← LinearMap.comp_apply, ← map_comp, hf, map_crossProduct, map_id, LinearMap.id_apply]
 
-/-- Crossing any chain with a chain supported in `B` gives a chain supported in any
-subspace containing `X × B`. -/
+/-- Crossing any chain with a chain supported in {lean}`B` gives a chain supported in any
+subspace containing $`X \times B`. -/
 theorem crossProduct_right_mem_supportedIn {B : Set Y} {C : Set (X × Y)}
     (hC : Set.univ ×ˢ B ⊆ C) {p q : ℕ} (a : NormalizedCubicalChain X R p)
     {b : NormalizedCubicalChain Y R q} (hb : b ∈ supportedIn R B q) :
@@ -76,8 +79,9 @@ theorem crossProduct_right_mem_supportedIn {B : Set Y} {C : Set (X × Y)}
   rw [← LinearMap.comp_apply, ← map_comp, hf, map_crossProduct, map_id, LinearMap.id_apply]
 
 open unitInterval in
-/-- **The identity cube is a relative cycle of `(Iⁿ⁺¹, ∂Iⁿ⁺¹)`**: the boundary of the identity
-cube, the signed sum of the faces of `Iⁿ⁺¹`, is supported in the boundary `∂Iⁿ⁺¹`. -/
+/-- *The identity cube is a relative cycle of $`(I^{n+1}, \partial I^{n+1})`*: the boundary of the
+identity cube, the signed sum of the faces of $`I^{n+1}`, is supported in the boundary
+$`\partial I^{n+1}`. -/
 theorem boundary_ofCube_id_mem_supportedIn (n : ℕ) :
     boundary (Fin (n + 1) → I) R n (ofCube _ R (ContinuousMap.id _)) ∈
       supportedIn R (Cube.boundary (Fin (n + 1))) n := by
@@ -93,7 +97,7 @@ namespace RelativeCubicalChain
 variable (X Y) (A : Set X) (B : Set Y)
 
 /-- The cross product of relative cubical chains, with target relative to the union
-`A × Y ∪ X × B`. -/
+$`A \times Y \cup X \times B`. -/
 def crossProduct (p q : ℕ) :
     RelativeCubicalChain X A R p →ₗ[R] RelativeCubicalChain Y B R q →ₗ[R]
       RelativeCubicalChain (X × Y) (A ×ˢ Set.univ ∪ Set.univ ×ˢ B) R (p + q) :=
@@ -178,11 +182,13 @@ theorem boundary_crossProduct_zero_left {q : ℕ} (a : RelativeCubicalChain X A 
     | H b => simp [NormalizedCubicalChain.boundary_crossProduct_zero_left]
 
 open unitInterval in
-/-- **The cross product of the fundamental relative chains of cubes**: pushed to
-`(I^(p + q), ∂I^(p + q))` along `Fin.appendHomeomorph : Iᵖ × I^q ≃ₜ I^(p + q)`, which carries
-`∂Iᵖ × I^q ∪ Iᵖ × ∂I^q` onto `∂I^(p + q)` (`Cube.preimage_appendHomeomorph_boundary`), the cross
-product of the identity cubes of `(Iᵖ, ∂Iᵖ)` and `(I^q, ∂I^q)` is the identity cube of
-`(I^(p + q), ∂I^(p + q))`, on the nose. -/
+/-- *The cross product of the fundamental relative chains of cubes*: pushed to
+$`(I^{p + q}, \partial I^{p + q})` along the homeomorphism {name}`Fin.appendHomeomorph`
+$`I^p \times I^q \simeq_t I^{p + q}`, which carries
+$`\partial I^p \times I^q \cup I^p \times \partial I^q` onto $`\partial I^{p + q}`
+({name}`Cube.preimage_appendHomeomorph_boundary`), the cross product of the identity cubes of
+$`(I^p, \partial I^p)` and $`(I^q, \partial I^q)` is the identity cube of
+$`(I^{p + q}, \partial I^{p + q})`, on the nose. -/
 theorem map_appendHomeomorph_crossProduct_mk_ofCube_id (p q : ℕ) :
     map R (Fin.appendHomeomorph (X := I) p q).toContinuousMap
         (Set.mapsTo_iff_subset_preimage.2 (Cube.preimage_appendHomeomorph_boundary p q).ge)

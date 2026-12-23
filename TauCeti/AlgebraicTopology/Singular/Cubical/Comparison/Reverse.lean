@@ -9,51 +9,54 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Bas
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Reverse
 import TauCeti.Algebra.Homology.Homotopy
 import TauCeti.Algebra.Homology.ModuleCat.Cokernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reversal of cubical chains is homotopic to the identity
 
-The signed reversal of normalized cubical chains (`TauCeti.NormalizedCubicalChain.reverse`) sends
-an `n`-cube `c` to `(-1) ^ (n choose 2) • reverse c`, the cube read with its coordinates in the
-opposite order, weighted by the sign of the reversal permutation of the `n` coordinates. It is a
-natural chain map (`TauCeti.cubicalChainReverse`) which is the identity on `0`-chains. The
-normalized cubical chains are free on the cubes `Iⁿ` and acyclic on them
-(`TauCeti.cubicalModelPresentation`,
-`TauCeti.isAcyclicOn_normalizedCubicalChainComplex_cubicalModelPresentation`), so by the method of
-acyclic models the signed reversal is naturally chain homotopic to the identity
-(`TauCeti.cubicalChainReverseHomotopy`). It therefore induces the identity on cubical homology
-(`TauCeti.homologyMap_cubicalChainReverse`).
+The signed reversal of normalized cubical chains ({name}`TauCeti.NormalizedCubicalChain.reverse`)
+sends an $`n`-cube $`c` to $`(-1)^{\binom{n}{2}} \cdot \operatorname{reverse}(c)`, the cube read
+with its coordinates in the opposite order, weighted by the sign of the reversal permutation of the
+$`n` coordinates. It is a natural chain map ({forward}`TauCeti.cubicalChainReverse`) which is the
+identity on $`0`-chains. The normalized cubical chains are free on the cubes $`I^n` and acyclic on
+them ({name}`TauCeti.cubicalModelPresentation`,
+{name}`TauCeti.isAcyclicOn_normalizedCubicalChainComplex_cubicalModelPresentation`), so by the
+method of acyclic models the signed reversal is naturally chain homotopic to the identity
+({forward}`TauCeti.cubicalChainReverseHomotopy`). It therefore induces the identity on cubical
+homology ({forward}`TauCeti.homologyMap_cubicalChainReverse`).
 
-The homotopy is natural, so it carries the chains of a subspace `A ⊆ X` to chains of `A`. Hence
-the signed reversal of a relative cycle of `(X, A)` is again a relative cycle, with the same
-relative class (`TopPair.IsCubicalRepresentative.reverse`). For instance, the signed reversal of a
-fundamental chain of a compact manifold relative to its boundary is again a fundamental chain, with
-the same class. Without the sign the class changes by `(-1) ^ (n choose 2)`, the degree of the
-coordinate reversal of `Iⁿ`.
+The homotopy is natural, so it carries the chains of a subspace $`A \subseteq X` to chains of $`A`.
+Hence the signed reversal of a relative cycle of $`(X, A)` is again a relative cycle, with the same
+relative class ({forward}`TopPair.IsCubicalRepresentative.reverse`). For instance, the signed
+reversal of a fundamental chain of a compact manifold relative to its boundary is again a
+fundamental chain, with the same class. Without the sign the class changes by
+$`(-1)^{\binom{n}{2}}`, the degree of the coordinate reversal of $`I^n`.
 
 This is the homological input for reading a family of fundamental chains backwards, as the
-trajectory spaces of `-f` read those of a Morse function `f`: the chains of a twisting chain
+trajectory spaces of $`-f` read those of a Morse function $`f`: the chains of a twisting chain
 system, with their coordinates reversed, represent the same relative classes up to the signs of
 the reversal.
 
 ## Main definitions
 
-* `TauCeti.cubicalChainReverse`: the signed reversal, as a natural chain map of normalized cubical
-  chains.
-* `TauCeti.cubicalChainReverseHomotopy`: the chain homotopy from the signed reversal to the
-  identity, natural in the space (`TauCeti.cubicalChainReverseHomotopy_hom_naturality`).
+* {forward}`TauCeti.cubicalChainReverse`: the signed reversal, as a natural chain map of normalized
+  cubical chains.
+* {forward}`TauCeti.cubicalChainReverseHomotopy`: the chain homotopy from the signed reversal to the
+  identity, natural in the space ({forward}`TauCeti.cubicalChainReverseHomotopy_hom_naturality`).
 
 ## Main results
 
-* `TauCeti.homologyMap_cubicalChainReverse`: the signed reversal is the identity on cubical
+* {forward}`TauCeti.homologyMap_cubicalChainReverse`: the signed reversal is the identity on cubical
   homology.
-* `TopPair.IsCubicalRepresentative.reverse`: the signed reversal of a chain representing a
+* {forward}`TopPair.IsCubicalRepresentative.reverse`: the signed reversal of a chain representing a
   relative class represents the same class.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII.
-* S. Eilenberg and S. Mac Lane, *Acyclic models*, Amer. J. Math. 75 (1953).
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII.
+* S. Eilenberg and S. Mac Lane, _Acyclic models_, Amer. J. Math. 75 (1953).
 -/
 
 public section
@@ -68,9 +71,9 @@ namespace TauCeti
 
 variable (k : Type u) [Ring k]
 
-/-- **The signed reversal of normalized cubical chains**, as a natural chain map: on the
-`n`-chains of a space `X` it is `NormalizedCubicalChain.reverse`, which sends a cube `c` to
-`(-1) ^ (n choose 2) • reverse c`. -/
+/-- *The signed reversal of normalized cubical chains*, as a natural chain map: on the
+$`n`-chains of a space $`X` it is {name}`NormalizedCubicalChain.reverse`, which sends a cube $`c` to
+$`(-1)^{\binom{n}{2}} \cdot \operatorname{reverse}(c)`. -/
 def cubicalChainReverse :
     normalizedCubicalChainComplex.{u} k ⟶ normalizedCubicalChainComplex.{u} k where
   app X := ChainComplex.ofHom (fun n ↦ ModuleCat.ofHom (NormalizedCubicalChain.reverse X k n))
@@ -81,15 +84,16 @@ def cubicalChainReverse :
   naturality _ _ f := HomologicalComplex.hom_ext _ _ fun _ ↦ ModuleCat.hom_ext <|
     LinearMap.ext fun x ↦ (NormalizedCubicalChain.map_reverse k f.hom x).symm
 
-/-- The signed reversal on the `n`-chains of `X` is `NormalizedCubicalChain.reverse`. -/
+/-- The signed reversal on the {lean}`n`-chains of {lean}`X` is
+{name}`NormalizedCubicalChain.reverse`. -/
 @[simp]
 theorem cubicalChainReverse_app_f_apply (X : TopCat.{u}) (n : ℕ)
     (x : ((normalizedCubicalChainComplex k).obj X).X n) :
     ((cubicalChainReverse k).app X).f n x = NormalizedCubicalChain.reverse X k n x :=
   (rfl)
 
-/-- **The signed reversal is homotopic to the identity.** Both are natural chain maps of normalized
-cubical chains which are the identity on `0`-chains, so they are chain homotopic by the method of
+/-- *The signed reversal is homotopic to the identity.* Both are natural chain maps of normalized
+cubical chains which are the identity on $`0`-chains, so they are chain homotopic by the method of
 acyclic models. -/
 def cubicalChainReverseHomotopy (X : TopCat.{u}) :
     Homotopy ((cubicalChainReverse k).app X) (𝟙 _) :=
@@ -98,13 +102,13 @@ def cubicalChainReverseHomotopy (X : TopCat.{u}) :
     (cubicalChainReverse k) (𝟙 _) (fun X x ↦ congrArg (cubicalAugment k X)
       (LinearMap.congr_fun (NormalizedCubicalChain.reverse_zero (X := X) k) x)) X
 
-/-- The homotopy `cubicalChainReverseHomotopy` is natural. -/
+/-- The homotopy {name}`cubicalChainReverseHomotopy` is natural. -/
 theorem cubicalChainReverseHomotopy_hom_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (i j : ℕ) :
     ((normalizedCubicalChainComplex k).map f).f i ≫ (cubicalChainReverseHomotopy k Y).hom i j =
       (cubicalChainReverseHomotopy k X).hom i j ≫ ((normalizedCubicalChainComplex k).map f).f j :=
   AcyclicModels.ModelPresentation.homotopy_hom_naturality _ _ _ _ _ f i j
 
-/-- **The signed reversal is the identity on cubical homology.** -/
+/-- *The signed reversal is the identity on cubical homology.* -/
 @[simp]
 theorem homologyMap_cubicalChainReverse (X : TopCat.{u}) (n : ℕ) :
     HomologicalComplex.homologyMap ((cubicalChainReverse k).app X) n = 𝟙 _ :=
@@ -119,9 +123,9 @@ open TauCeti
 
 variable {k : Type u} [Ring k] {P : TopPair.{u}}
 
-/-- **The signed reversal of a representative represents the same relative class.** If a chain `c`
-of `X` is a relative cycle of the pair `(X, A)` with class `μ`, then so is its signed reversal
-`NormalizedCubicalChain.reverse`. -/
+/-- *The signed reversal of a representative represents the same relative class.* If a chain
+{lean}`c` of $`X` is a relative cycle of the pair $`(X, A)` with class {lean}`μ`, then so is its
+signed reversal {name}`NormalizedCubicalChain.reverse`. -/
 theorem IsCubicalRepresentative.reverse {n : ℕ} {c : NormalizedCubicalChain P.fst k n}
     {μ : (P.cubicalChainComplex k).homology n} (h : P.IsCubicalRepresentative k c μ) :
     P.IsCubicalRepresentative k (NormalizedCubicalChain.reverse P.fst k n c) μ := by

@@ -9,38 +9,44 @@ public import TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.Sequence.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.CrossProduct
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Basic
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.HomologyCross
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical Eilenberg–Zilber theorem and the Künneth theorem for cubical homology
 
-The cubical cross product `TauCeti.cubicalCrossProduct`, `N(X; k) ⊗ N(Y; k) ⟶ N(X × Y; k)`, is a
-quasi-isomorphism (`TauCeti.quasiIso_cubicalCrossProduct`).  After the comparison with simplicial
-chains it is naturally chain homotopic to the tensor product of the two comparison maps followed
-by the simplicial cross product (`TauCeti.cubicalSingularCrossProductHomotopy`), which is a
+The cubical cross product {name}`TauCeti.cubicalCrossProduct`,
+$`N(X; k) \otimes N(Y; k) \to N(X \times Y; k)`, is a quasi-isomorphism
+({forward}`TauCeti.quasiIso_cubicalCrossProduct`). After the comparison with simplicial chains it is
+naturally chain homotopic to the tensor product of the two comparison maps followed by the
+simplicial cross product ({name}`TauCeti.cubicalSingularCrossProductHomotopy`), which is a
 quasi-isomorphism since the shuffle map is a homotopy equivalence (Eilenberg–Zilber) and the
 comparison maps are homotopy equivalences.
 
-The Künneth map of the cubical chain complexes, `⨁_{p + q = n} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₙ(X × Y; k)`
-with the cubical homology modules, is the algebraic Künneth map followed by the map induced by the
-cross product (`TauCeti.cubicalHomologyKunneth`).  The Künneth theorem for it is the algebraic
-Künneth theorem for the chain complexes `N(X; k)` and `N(Y; k)`, transported along the cross
-product: when the cycles split off and the homology splits off the cycles, for instance over a
-semisimple ring, it is an isomorphism, and over a principal ideal domain the Künneth sequence is
-exact.  The normalized cubical chains are projective, being a retract of the free module on the
-cubes (an instance in `Cubical/Normalization.lean`).
+The Künneth map of the cubical chain complexes,
+$`\bigoplus_{p + q = n} H_p(X; k) \otimes H_q(Y; k) \to H_n(X \times Y; k)` with the cubical
+homology modules, is the algebraic Künneth map followed by the map induced by the cross product
+({forward}`TauCeti.cubicalHomologyKunneth`). The Künneth theorem for it is the algebraic Künneth
+theorem for the chain complexes $`N(X; k)` and $`N(Y; k)`, transported along the cross product: when
+the cycles split off and the homology splits off the cycles, for instance over a semisimple ring, it
+is an isomorphism, and over a principal ideal domain the Künneth sequence is exact. The normalized
+cubical chains are projective, being a retract of the free module on the cubes (an instance in
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.Normalization`).
 
 ## Main definitions and results
 
-* `TauCeti.quasiIso_cubicalCrossProduct`: the cubical cross product is a quasi-isomorphism.
-* `TauCeti.cubicalHomologyKunneth`: the Künneth map of cubical homology.
-* `TauCeti.isIso_cubicalHomologyKunneth`: the Künneth theorem for cubical homology.
-* `TauCeti.cubicalHomologyKunnethShortComplex_shortExact`: the Künneth sequence over a principal
-  ideal domain.
-* `TauCeti.tensorHom_comp_singularHomologyKunneth`: the cubical Künneth map corresponds to the
-  singular Künneth map (`TopCat.singularHomologyKunneth`) under the comparison isomorphism.
-* `TauCeti.singularCubicalHomologyIso_inv_homologyMap_cubicalCrossProduct_homologyCross`: on
-  classes, the comparison isomorphism carries the cubical cross product to the singular one
-  (`TopCat.singularHomologyCrossBilinear`).
+* {forward}`TauCeti.quasiIso_cubicalCrossProduct`: the cubical cross product is a quasi-isomorphism.
+* {forward}`TauCeti.cubicalHomologyKunneth`: the Künneth map of cubical homology.
+* {forward}`TauCeti.isIso_cubicalHomologyKunneth`: the Künneth theorem for cubical homology.
+* {forward}`TauCeti.cubicalHomologyKunnethShortComplex_shortExact`: the Künneth sequence over a
+  principal ideal domain.
+* {forward}`TauCeti.tensorHom_comp_singularHomologyKunneth`: the cubical Künneth map corresponds to
+  the singular Künneth map ({name}`TopCat.singularHomologyKunneth`) under the comparison
+  isomorphism.
+* {forward}`TauCeti.singularCubicalHomologyIso_inv_homologyMap_cubicalCrossProduct_homologyCross`:
+  on classes, the comparison isomorphism carries the cubical cross product to the singular one
+  ({name}`TopCat.singularHomologyCrossBilinear`).
 -/
 
 public section
@@ -90,8 +96,8 @@ instance quasiIso_cubicalCrossProductToSingularApp (X Y : TopCat.{u}) :
     ← quasiIsoAt_iff_isIso_homologyMap]
   infer_instance
 
-/-- **The cubical Eilenberg–Zilber theorem**: the cross product of normalized cubical chains
-`N(X; k) ⊗ N(Y; k) ⟶ N(X × Y; k)` is a quasi-isomorphism. -/
+/-- *The cubical Eilenberg–Zilber theorem*: the cross product of normalized cubical chains
+$`N(X; k) \otimes N(Y; k) \to N(X \times Y; k)` is a quasi-isomorphism. -/
 instance quasiIso_cubicalCrossProduct (X Y : TopCat.{u}) :
     QuasiIso (cubicalCrossProduct k X Y) :=
   have : QuasiIso (cubicalCrossProduct k X Y ≫ (cubicalToSingular k).app (X ⊗ Y)) := by
@@ -101,10 +107,10 @@ instance quasiIso_cubicalCrossProduct (X Y : TopCat.{u}) :
 
 variable (X Y : TopCat.{u})
 
-/-- **The Künneth map of cubical homology**,
-`⨁_{p + q = n} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₙ(X × Y; k)`, with the homology of the normalized cubical
-chains: the algebraic Künneth map of the chain complexes `N(X; k)` and `N(Y; k)` followed by the
-map induced by the cubical cross product. -/
+/-- *The Künneth map of cubical homology*,
+$`\bigoplus_{p + q = n} H_p(X; k) \otimes H_q(Y; k) \to H_n(X \times Y; k)`, with the homology of
+the normalized cubical chains: the algebraic Künneth map of the chain complexes $`N(X; k)` and
+$`N(Y; k)` followed by the map induced by the cubical cross product. -/
 def cubicalHomologyKunneth (n : ℕ) :
     GradedObject.Monoidal.tensorObj
         (fun p ↦ ((normalizedCubicalChainComplex k).obj X).homology p)
@@ -136,7 +142,7 @@ theorem ι_cubicalHomologyKunneth (p q n : ℕ) (h : p + q = n) :
         homologyMap (cubicalCrossProduct k X Y) n := by
   rw [cubicalHomologyKunneth_def, ← Category.assoc, ι_homologyKunneth]
 
-/-- **Naturality of the cubical Künneth map** in both spaces. -/
+/-- *Naturality of the cubical Künneth map* in both spaces. -/
 @[reassoc]
 theorem cubicalHomologyKunneth_naturality {X X' Y Y' : TopCat.{u}} (f : X ⟶ X') (g : Y ⟶ Y')
     (n : ℕ) :
@@ -156,11 +162,11 @@ instance isIso_homologyMap_cubicalCrossProduct (n : ℕ) :
     IsIso (homologyMap (cubicalCrossProduct k X Y) n) :=
   (quasiIsoAt_iff_isIso_homologyMap _ _).1 inferInstance
 
-/-- **The Künneth theorem for cubical homology**: if the cycles of the normalized cubical chain
+/-- *The Künneth theorem for cubical homology*: if the cycles of the normalized cubical chain
 complexes split off their terms and their homology splits off the cycles, the Künneth map
-`⨁_{p + q = n} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₙ(X × Y; k)` is an isomorphism.  This is the Künneth
-theorem for the chain complexes `N(X; k)` and `N(Y; k)`, transported along the cubical
-Eilenberg–Zilber quasi-isomorphism. -/
+$`\bigoplus_{p + q = n} H_p(X; k) \otimes H_q(Y; k) \to H_n(X \times Y; k)` is an isomorphism. This
+is the Künneth theorem for the chain complexes $`N(X; k)` and $`N(Y; k)`, transported along the
+cubical Eilenberg–Zilber quasi-isomorphism. -/
 theorem isIso_cubicalHomologyKunneth
     [∀ p, IsSplitMono (((normalizedCubicalChainComplex k).obj X).iCycles p)]
     [∀ p, IsSplitEpi (((normalizedCubicalChainComplex k).obj X).homologyπ p)]
@@ -172,24 +178,24 @@ theorem isIso_cubicalHomologyKunneth
   rw [cubicalHomologyKunneth_def]
   infer_instance
 
-/-- **The Künneth theorem for cubical homology over a semisimple ring**, for instance a field:
-`⨁_{p + q = n} Hₚ(X; k) ⊗ H_q(Y; k) ≅ Hₙ(X × Y; k)` for the homology of the normalized cubical
-chains. -/
+/-- *The Künneth theorem for cubical homology over a semisimple ring*, for instance a field:
+$`\bigoplus_{p + q = n} H_p(X; k) \otimes H_q(Y; k) \cong H_n(X \times Y; k)` for the homology of
+the normalized cubical chains. -/
 instance isIso_cubicalHomologyKunneth_of_isSemisimpleRing [IsSemisimpleRing k] (n : ℕ) :
     IsIso (cubicalHomologyKunneth k X Y n) :=
   isIso_cubicalHomologyKunneth k X Y n
 
-/-- **The Künneth theorem for cubical homology with projective homology**: over a principal ideal
-domain `k`, if the cubical homology modules of `X` and `Y` are projective, for instance free, the
-Künneth map is an isomorphism.  The cycles split off the normalized cubical chains, since these
-are projective. -/
+/-- *The Künneth theorem for cubical homology with projective homology*: over a principal ideal
+domain {lean}`k`, if the cubical homology modules of {name}`X` and {lean}`Y` are projective, for
+instance free, the Künneth map is an isomorphism. The cycles split off the normalized cubical
+chains, since these are projective. -/
 theorem isIso_cubicalHomologyKunneth_of_projective [NoZeroDivisors k] [IsPrincipalIdealRing k]
     [∀ p, CategoryTheory.Projective (((normalizedCubicalChainComplex k).obj X).homology p)]
     [∀ q, CategoryTheory.Projective (((normalizedCubicalChainComplex k).obj Y).homology q)]
     (n : ℕ) : IsIso (cubicalHomologyKunneth k X Y n) :=
   isIso_cubicalHomologyKunneth k X Y n
 
-/-- **The cubical Künneth map is the simplicial one under the comparison**: the tensor product of
+/-- *The cubical Künneth map is the simplicial one under the comparison*: the tensor product of
 the comparison isomorphisms on homology, followed by the algebraic Künneth map of the singular
 chain complexes and the map induced by the simplicial cross product, is the cubical Künneth map
 followed by the comparison isomorphism of the product.  Equivalently, the cubical cross product
@@ -207,7 +213,7 @@ theorem tensorHom_comp_homologyKunneth_comp_homologyMap_singularCrossProduct (n 
     singularCrossProductOfCubicalApp_def, HomologicalComplex.tensorHom_eq_mapBifunctorMap]
 
 /-- The same statement for the Künneth map of singular homology with coefficients in the ring
-(`TopCat.singularHomologyKunneth`, followed by the unitor `k ⊗ k ≅ k`). -/
+({name}`TopCat.singularHomologyKunneth`, followed by the unitor $`k \otimes k \cong k`). -/
 theorem tensorHom_comp_singularHomologyKunneth (n : ℕ) :
     GradedObject.Monoidal.tensorHom (fun p ↦ homologyMap ((cubicalToSingular k).app X) p)
         (fun q ↦ homologyMap ((cubicalToSingular k).app Y) q) n ≫
@@ -229,11 +235,12 @@ theorem tensorHom_comp_singularHomologyKunneth (n : ℕ) :
   rw [TopCat.singularHomologyKunneth_def]
   exact (congrArg (_ ≫ ·) (Category.assoc _ _ _)).trans h
 
-/-- **The comparison carries the cubical cross product to the singular cross product**: for
-classes `a` of `X` and `b` of `Y` in normalized cubical homology, the class of the cubical cross
-product `a × b` is sent by the comparison isomorphism to the singular cross product, with the
-coefficients `k ⊗ k` identified with `k`, of the classes of `a` and `b`. This is the restriction of
-`TauCeti.tensorHom_comp_singularHomologyKunneth` to the summand of bidegree `(p, q)`. -/
+/-- *The comparison carries the cubical cross product to the singular cross product*: for classes
+{lean}`a` of {name}`X` and {lean}`b` of {lean}`Y` in normalized cubical homology, the class of the
+cubical cross product $`a \times b` is sent by the comparison isomorphism to the singular cross
+product, with the coefficients $`k \otimes k` identified with {lean}`k`, of the classes of {lean}`a`
+and {lean}`b`. This is the restriction of {name}`TauCeti.tensorHom_comp_singularHomologyKunneth` to
+the summand of bidegree $`(p, q)`. -/
 theorem singularCubicalHomologyIso_inv_homologyMap_cubicalCrossProduct_homologyCross
     (p q n : ℕ) (h : p + q = n)
     (a : ((normalizedCubicalChainComplex k).obj X).homology p)
@@ -269,9 +276,10 @@ theorem singularCubicalHomologyIso_inv_homologyMap_cubicalCrossProduct_homologyC
 
 variable [NoZeroDivisors k] [IsPrincipalIdealRing k]
 
-/-- The map `Hₘ₊₁(X × Y; k) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; k), H_q(Y; k))` of the cubical Künneth
-sequence: the inverse of the isomorphism induced by the cross product followed by the map to `Tor₁`
-of the algebraic Künneth sequence. -/
+/-- The map
+$`H_{m+1}(X \times Y; k) \to \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; k), H_q(Y; k))` of
+the cubical Künneth sequence: the inverse of the isomorphism induced by the cross product followed
+by the map to $`\operatorname{Tor}_1` of the algebraic Künneth sequence. -/
 def cubicalHomologyToTor (m : ℕ) :
     ((normalizedCubicalChainComplex k).obj (X ⊗ Y)).homology (m + 1) ⟶
       homologyTor ((normalizedCubicalChainComplex k).obj X)
@@ -280,8 +288,8 @@ def cubicalHomologyToTor (m : ℕ) :
     homologyToTor ((normalizedCubicalChainComplex k).obj X)
       ((normalizedCubicalChainComplex k).obj Y) m
 
-/-- The map `cubicalHomologyToTor` is the inverse of the isomorphism induced by the cross product
-followed by the map to `Tor₁` of the algebraic Künneth sequence. -/
+/-- The map {name}`cubicalHomologyToTor` is the inverse of the isomorphism induced by the cross
+product followed by the map to $`\operatorname{Tor}_1` of the algebraic Künneth sequence. -/
 theorem cubicalHomologyToTor_def (m : ℕ) :
     cubicalHomologyToTor k X Y m =
       inv (homologyMap (cubicalCrossProduct k X Y) (m + 1)) ≫
@@ -289,8 +297,8 @@ theorem cubicalHomologyToTor_def (m : ℕ) :
           ((normalizedCubicalChainComplex k).obj Y) m :=
   (rfl)
 
-/-- The map induced by the cross product followed by the cubical map to `Tor₁` is the map to
-`Tor₁` of the algebraic Künneth sequence. -/
+/-- The map induced by the cross product followed by the cubical map to $`\operatorname{Tor}_1` is
+the map to $`\operatorname{Tor}_1` of the algebraic Künneth sequence. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_cubicalCrossProduct_comp_cubicalHomologyToTor (m : ℕ) :
     homologyMap (cubicalCrossProduct k X Y) (m + 1) ≫ cubicalHomologyToTor k X Y m =
@@ -298,7 +306,7 @@ theorem homologyMap_cubicalCrossProduct_comp_cubicalHomologyToTor (m : ℕ) :
         ((normalizedCubicalChainComplex k).obj Y) m := by
   rw [cubicalHomologyToTor_def, IsIso.hom_inv_id_assoc]
 
-/-- The cubical Künneth map followed by the map to `Tor₁` vanishes. -/
+/-- The cubical Künneth map followed by the map to $`\operatorname{Tor}_1` vanishes. -/
 @[reassoc (attr := simp)]
 theorem cubicalHomologyKunneth_comp_cubicalHomologyToTor (m : ℕ) :
     cubicalHomologyKunneth k X Y (m + 1) ≫ cubicalHomologyToTor k X Y m = 0 := by
@@ -308,17 +316,17 @@ theorem cubicalHomologyKunneth_comp_cubicalHomologyToTor (m : ℕ) :
     ((normalizedCubicalChainComplex k).obj Y) m
 
 /-- The Künneth short complex of cubical homology,
-`⨁_{p + q = m + 1} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₘ₊₁(X × Y; k) ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; k), H_q(Y; k))`,
-formed by the cubical Künneth map and the map to `Tor₁` of the algebraic Künneth sequence, through
-the isomorphism induced on homology by the cross product. -/
+$`\bigoplus_{p + q = m + 1} H_p(X; k) \otimes H_q(Y; k) \to H_{m+1}(X \times Y; k) \to \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; k), H_q(Y; k))`,
+formed by the cubical Künneth map and the map to $`\operatorname{Tor}_1` of the algebraic Künneth
+sequence, through the isomorphism induced on homology by the cross product. -/
 abbrev cubicalHomologyKunnethShortComplex (m : ℕ) : ShortComplex (ModuleCat.{u} k) :=
   ShortComplex.mk (cubicalHomologyKunneth k X Y (m + 1)) (cubicalHomologyToTor k X Y m)
     (cubicalHomologyKunneth_comp_cubicalHomologyToTor k X Y m)
 
-/-- **The Künneth short exact sequence for cubical homology over a principal ideal domain**:
+/-- *The Künneth short exact sequence for cubical homology over a principal ideal domain*:
 
-`0 ⟶ ⨁_{p + q = m + 1} Hₚ(X; k) ⊗ H_q(Y; k) ⟶ Hₘ₊₁(X × Y; k)`
-`  ⟶ ⨁_{p + q = m} Tor₁(Hₚ(X; k), H_q(Y; k)) ⟶ 0`
+$`0 \to \bigoplus_{p + q = m + 1} H_p(X; k) \otimes H_q(Y; k) \to H_{m+1}(X \times Y; k)`
+$`\to \bigoplus_{p + q = m} \operatorname{Tor}_1(H_p(X; k), H_q(Y; k)) \to 0`
 
 is exact, for the homology of the normalized cubical chains. -/
 theorem cubicalHomologyKunnethShortComplex_shortExact (m : ℕ) :

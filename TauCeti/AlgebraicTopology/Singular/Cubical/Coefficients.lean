@@ -7,40 +7,47 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Augment
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for cubical chains
 
-A ring homomorphism `φ : R →+* S` applies coefficientwise to unnormalized cubical chains, giving a
-`φ`-semilinear map `TauCeti.CubicalChain.mapRingHom` that preserves degenerate chains and commutes
-with boundaries, continuous push-forwards, and dimension casts. Passing to quotients modulo
-degenerate chains yields the induced `φ`-semilinear map `TauCeti.NormalizedCubicalChain.mapRingHom`
-on normalized cubical chains, and a ring isomorphism `e : R ≃+* S` induces a semilinear equivalence
-`TauCeti.NormalizedCubicalChain.ringEquiv` in any universe of spaces and rings. On `0`-chains, read
-as formal combinations of points, change of coefficients applies `φ` to the coefficient of each
-point (`TauCeti.NormalizedCubicalChain.zeroEquiv_mapRingHom`), so it applies `φ` to the
-augmentation (`TauCeti.NormalizedCubicalChain.augment_mapRingHom`).
+A ring homomorphism $`\varphi`, from $`R` to $`S` applies coefficientwise to unnormalized cubical
+chains, giving a $`\varphi`-semilinear map {forward}`TauCeti.CubicalChain.mapRingHom` that preserves
+degenerate chains and commutes with boundaries, continuous push-forwards, and dimension casts.
+Passing to quotients modulo degenerate chains yields the induced $`\varphi`-semilinear map
+{forward}`TauCeti.NormalizedCubicalChain.mapRingHom` on normalized cubical chains, and a ring
+isomorphism $`e : R \simeq_{+*} S` induces a semilinear equivalence
+{forward}`TauCeti.NormalizedCubicalChain.ringEquiv` in any universe of spaces and rings. On
+$`0`-chains, read as formal combinations of points, change of coefficients applies $`\varphi` to the
+coefficient of each point ({forward}`TauCeti.NormalizedCubicalChain.zeroEquiv_mapRingHom`), so it
+applies $`\varphi` to the augmentation
+({forward}`TauCeti.NormalizedCubicalChain.augment_mapRingHom`).
 
-Because `TauCeti.NormalizedCubicalChain X R n` decouples the universe of the space `X` from the
-universe of the coefficient ring `R`, applying `NormalizedCubicalChain.ringEquiv` to
-`ULift.ringEquiv : ULift.{u} R ≃+* R` relates normalized cubical chains of `X : Type u` over
-`ULift.{u} R` (the carrier of `TauCeti.normalizedCubicalChainComplex (ULift.{u} R)`) to normalized
-cubical chains of `X` over `R`.
+Because {forward}`TauCeti.NormalizedCubicalChain` applied to $`X`, $`R` and $`n` decouples the
+universe of the space $`X` from the universe of the coefficient ring $`R`, applying
+{forward (full := TauCeti.NormalizedCubicalChain.ringEquiv)}`NormalizedCubicalChain.ringEquiv` to
+{name}`ULift.ringEquiv` : $`\operatorname{ULift}_{u}(R) \simeq_{+*} R` relates normalized cubical
+chains of $`X : \operatorname{Type} u` over {forward_lean}`ULift.{u} R` (the carrier of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex")}`TauCeti.normalizedCubicalChainComplex`
+over {forward_lean}`ULift.{u} R`) to normalized cubical chains of $`X` over $`R`.
 
 ## Main definitions
 
-* `TauCeti.CubicalChain.mapRingHom`: change of coefficients on unnormalized cubical chains along a
-  semiring homomorphism.
-* `TauCeti.CubicalChain.ringEquiv`: semilinear equivalence of unnormalized cubical chains induced by
-  a semiring isomorphism.
-* `TauCeti.NormalizedCubicalChain.mapRingHom`: change of coefficients on normalized cubical chains
-  along a ring homomorphism.
-* `TauCeti.NormalizedCubicalChain.ringEquiv`: semilinear equivalence of normalized cubical chains
-  induced by a ring isomorphism.
+* {forward}`TauCeti.CubicalChain.mapRingHom`: change of coefficients on unnormalized cubical chains
+  along a semiring homomorphism.
+* {forward}`TauCeti.CubicalChain.ringEquiv`: semilinear equivalence of unnormalized cubical chains
+  induced by a semiring isomorphism.
+* {forward}`TauCeti.NormalizedCubicalChain.mapRingHom`: change of coefficients on normalized cubical
+  chains along a ring homomorphism.
+* {forward}`TauCeti.NormalizedCubicalChain.ringEquiv`: semilinear equivalence of normalized cubical
+  chains induced by a ring isomorphism.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -61,18 +68,20 @@ variable {R S T : Type*} [Semiring R] [Semiring S] [Semiring T]
 
 variable (X) in
 /-- Change of coefficients on unnormalized cubical chains along a semiring homomorphism
-`φ : R →+* S`. -/
+{lean}`φ : R →+* S`. -/
 def mapRingHom (φ : R →+* S) (n : ℕ) :
     CubicalChain X R n →ₛₗ[φ] CubicalChain X S n :=
   Finsupp.mapRange.linearMap φ.toSemilinearMap
 
-/-- `CubicalChain.mapRingHom` acts by applying `φ` to the coefficient of each singular cube. -/
+/-- {name}`CubicalChain.mapRingHom` acts by applying {lean}`φ` to the coefficient of each singular
+cube. -/
 @[simp]
 theorem mapRingHom_apply (φ : R →+* S) {n : ℕ} (g : CubicalChain X R n) (c : SingularCube X n) :
     mapRingHom X φ n g c = φ (g c) := by
   simp [mapRingHom]
 
-/-- `CubicalChain.mapRingHom` sends a single cube with coefficient `a` to one with `φ a`. -/
+/-- {name}`CubicalChain.mapRingHom` sends a single cube with coefficient {lean}`a` to one with
+{lean}`φ a`. -/
 @[simp]
 theorem mapRingHom_single (φ : R →+* S) {n : ℕ} (c : SingularCube X n) (a : R) :
     mapRingHom X φ n (single c a) = single c (φ a) := by
@@ -133,13 +142,14 @@ def ringEquiv (e : R ≃+* S) (n : ℕ) :
   haveI := RingHomInvPair.symm (↑e : R →+* S) (e.symm : S →+* R)
   Finsupp.mapRange.linearEquiv e.toSemilinearEquiv
 
-/-- Forward evaluation of `CubicalChain.ringEquiv` applies `CubicalChain.mapRingHom`. -/
+/-- Forward evaluation of {name}`CubicalChain.ringEquiv` applies {name}`CubicalChain.mapRingHom`. -/
 @[simp]
 theorem ringEquiv_apply (e : R ≃+* S) {n : ℕ} (g : CubicalChain X R n) :
     ringEquiv X e n g = mapRingHom X (↑e : R →+* S) n g :=
   (rfl)
 
-/-- Inverse evaluation of `CubicalChain.ringEquiv` applies `CubicalChain.mapRingHom` to `e.symm`. -/
+/-- Inverse evaluation of {name}`CubicalChain.ringEquiv` applies {name}`CubicalChain.mapRingHom` to
+{lean}`e.symm`. -/
 @[simp]
 theorem ringEquiv_symm_apply (e : R ≃+* S) {n : ℕ} (g : CubicalChain X S n) :
     haveI := RingHomInvPair.of_ringEquiv e
@@ -171,20 +181,23 @@ namespace NormalizedCubicalChain
 variable {R S T : Type*} [Ring R] [Ring S] [Ring T]
 
 variable (X) in
-/-- Change of coefficients on normalized cubical chains along a ring homomorphism `φ : R →+* S`. -/
+/-- Change of coefficients on normalized cubical chains along a ring homomorphism
+{lean}`φ : R →+* S`. -/
 def mapRingHom (φ : R →+* S) (n : ℕ) :
     NormalizedCubicalChain X R n →ₛₗ[φ] NormalizedCubicalChain X S n :=
   Submodule.mapQ _ _ (CubicalChain.mapRingHom X φ n)
     fun _ hg ↦ CubicalChain.mapRingHom_mem_degenerate φ hg
 
-/-- `NormalizedCubicalChain.mapRingHom` lifts `CubicalChain.mapRingHom` on quotient classes. -/
+/-- {name}`NormalizedCubicalChain.mapRingHom` lifts {name}`CubicalChain.mapRingHom` on quotient
+classes. -/
 @[simp]
 theorem mapRingHom_mk (φ : R →+* S) {n : ℕ} (g : CubicalChain X R n) :
     mapRingHom X φ n (Submodule.Quotient.mk g) =
       Submodule.Quotient.mk (CubicalChain.mapRingHom X φ n g) :=
   Submodule.mapQ_apply _ _ _ g
 
-/-- Change of coefficients sends the fundamental chain of a singular cube to itself over `S`. -/
+/-- Change of coefficients sends the fundamental chain of a singular cube to itself over {lean}`S`.
+-/
 @[simp]
 theorem mapRingHom_ofCube (φ : R →+* S) {n : ℕ} (c : SingularCube X n) :
     mapRingHom X φ n (ofCube X R c) = ofCube X S c := by
@@ -226,7 +239,7 @@ theorem mapRingHom_cast (φ : R →+* S) {n m : ℕ} (h : n = m) (g : Normalized
   subst h
   simp
 
-/-- Change of coefficients carries the `R`-span of a set of cubes into its `S`-span. -/
+/-- Change of coefficients carries the {lean}`R`-span of a set of cubes into its {lean}`S`-span. -/
 theorem mapRingHom_mem_span_ofCube (φ : R →+* S) {n : ℕ} {A : Set (SingularCube X n)}
     {g : NormalizedCubicalChain X R n} (hg : g ∈ Submodule.span R (ofCube X R '' A)) :
     mapRingHom X φ n g ∈ Submodule.span S (ofCube X S '' A) :=
@@ -236,8 +249,8 @@ theorem mapRingHom_mem_span_ofCube (φ : R →+* S) {n : ℕ} {A : Set (Singular
       rw [mapRingHom_ofCube]
       exact Submodule.subset_span ⟨c, hc, rfl⟩) ⟨g, hg, rfl⟩
 
-/-- **Change of coefficients on `0`-chains**: read as formal combinations of points, the `0`-chain
-`φ a` has at each point the image under `φ` of the coefficient of `a`. -/
+/-- *Change of coefficients on $`0`-chains*: read as formal combinations of points, the $`0`-chain
+$`\varphi a` has at each point the image under {lean}`φ` of the coefficient of {lean}`a`. -/
 @[simp]
 theorem zeroEquiv_mapRingHom (φ : R →+* S) (a : NormalizedCubicalChain X R 0) :
     zeroEquiv X S (mapRingHom X φ 0 a) = Finsupp.mapRange φ (map_zero φ) (zeroEquiv X R a) := by
@@ -248,8 +261,8 @@ theorem zeroEquiv_mapRingHom (φ : R →+* S) (a : NormalizedCubicalChain X R 0)
   | add g g' hg hg' => rw [map_add, map_add, map_add, hg, hg', Finsupp.mapRange_add (map_add φ)]
   | single x r => simp [zeroEquiv_symm_single]
 
-/-- **Change of coefficients commutes with the augmentation**: the augmentation of the `0`-chain
-`φ a` is the image under `φ` of the augmentation of `a`. -/
+/-- *Change of coefficients commutes with the augmentation*: the augmentation of the $`0`-chain
+$`\varphi a` is the image under {lean}`φ` of the augmentation of {lean}`a`. -/
 @[simp]
 theorem augment_mapRingHom (φ : R →+* S) (a : NormalizedCubicalChain X R 0) :
     augment X S (mapRingHom X φ 0 a) = φ (augment X R a) := by
@@ -258,7 +271,7 @@ theorem augment_mapRingHom (φ : R →+* S) (a : NormalizedCubicalChain X R 0) :
 
 variable (X) in
 /-- Semilinear equivalence of normalized cubical chains induced by a ring isomorphism
-`e : R ≃+* S`. -/
+{lean}`e : R ≃+* S`. -/
 def ringEquiv (e : R ≃+* S) (n : ℕ) :
     haveI := RingHomInvPair.of_ringEquiv e
     haveI := RingHomInvPair.symm (↑e : R →+* S) (e.symm : S →+* R)
@@ -270,14 +283,15 @@ def ringEquiv (e : R ≃+* S) (n : ℕ) :
     rw [Submodule.mem_map_equiv, CubicalChain.ringEquiv_symm_apply]
     exact CubicalChain.mapRingHom_mem_degenerate_iff (e.symm : S →+* R) e.symm.injective g
 
-/-- Forward evaluation of `NormalizedCubicalChain.ringEquiv` applies `mapRingHom`. -/
+/-- Forward evaluation of {name}`NormalizedCubicalChain.ringEquiv` applies {name}`mapRingHom`. -/
 @[simp]
 theorem ringEquiv_apply (e : R ≃+* S) {n : ℕ} (g : NormalizedCubicalChain X R n) :
     ringEquiv X e n g = mapRingHom X (↑e : R →+* S) n g := by
   induction g using Submodule.Quotient.induction_on with
   | H g => rfl
 
-/-- Inverse evaluation of `NormalizedCubicalChain.ringEquiv` applies `mapRingHom` to `e.symm`. -/
+/-- Inverse evaluation of {name}`NormalizedCubicalChain.ringEquiv` applies {name}`mapRingHom` to
+{lean}`e.symm`. -/
 @[simp]
 theorem ringEquiv_symm_apply (e : R ≃+* S) {n : ℕ} (g : NormalizedCubicalChain X S n) :
     haveI := RingHomInvPair.of_ringEquiv e
@@ -286,12 +300,13 @@ theorem ringEquiv_symm_apply (e : R ≃+* S) {n : ℕ} (g : NormalizedCubicalCha
   induction g using Submodule.Quotient.induction_on with
   | H g => rfl
 
-/-- `NormalizedCubicalChain.ringEquiv` sends the class of a singular cube to itself over `S`. -/
+/-- {name}`NormalizedCubicalChain.ringEquiv` sends the class of a singular cube to itself over
+{lean}`S`. -/
 theorem ringEquiv_ofCube (e : R ≃+* S) {n : ℕ} (c : SingularCube X n) :
     ringEquiv X e n (ofCube X R c) = ofCube X S c := by
   rw [ringEquiv_apply, mapRingHom_ofCube]
 
-/-- `NormalizedCubicalChain.ringEquiv` commutes with the normalized boundary operator. -/
+/-- {name}`NormalizedCubicalChain.ringEquiv` commutes with the normalized boundary operator. -/
 theorem ringEquiv_boundary (e : R ≃+* S) {n : ℕ} (g : NormalizedCubicalChain X R (n + 1)) :
     ringEquiv X e n (boundary X R n g) = boundary X S n (ringEquiv X e (n + 1) g) := by
   rw [ringEquiv_apply, ringEquiv_apply, mapRingHom_boundary]

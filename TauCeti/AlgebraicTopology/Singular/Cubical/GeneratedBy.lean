@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex
 public import TauCeti.Topology.Convenient.Category
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical chains and generated topologies
@@ -16,19 +19,19 @@ Refining a space by a family of generators that generates every finite cube does
 its normalized cubical chain complex. Every cube lifts uniquely through the counit, and the
 counit reflects degeneracy. The resulting chain isomorphism is natural in the space.
 
-`TauCeti.normalizedCubicalChainComplexGeneratedByIso` uses Mathlib's actual generated-topology
-counit, rather than an independently chosen homology comparison. The compact Hausdorff family
-satisfies the hypotheses, so the result applies to compact generation of arbitrary spaces,
-including compact-open mapping spaces and stopped Moore path spaces. No separation or
+{forward}`TauCeti.normalizedCubicalChainComplexGeneratedByIso` uses Mathlib's actual
+generated-topology counit, rather than an independently chosen homology comparison. The compact
+Hausdorff family satisfies the hypotheses, so the result applies to compact generation of arbitrary
+spaces, including compact-open mapping spaces and stopped Moore path spaces. No separation or
 compact-generation condition on the original space is needed.
 
 ## References
 
-* R. M. Vogt, *Convenient categories of topological spaces for homotopy theory* (1971).
-* W. S. Massey, *Singular Homology Theory*, Chapter II (normalized cubical chains).
+* R. M. Vogt, _Convenient categories of topological spaces for homotopy theory_ (1971).
+* W. S. Massey, _Singular Homology Theory_, Chapter II (normalized cubical chains).
 
-The generated-space functor and counit are Mathlib's `TopCat.toGeneratedByTopCat` and
-`GeneratedByTopCat.adjCounit`.
+The generated-space functor and counit are Mathlib's {name}`TopCat.toGeneratedByTopCat` and
+{name}`GeneratedByTopCat.adjCounit`.
 -/
 
 public section

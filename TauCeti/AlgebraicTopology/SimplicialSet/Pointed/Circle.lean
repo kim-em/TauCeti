@@ -8,21 +8,27 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The simplicial circle as `Δ[1]/∂Δ[1]`
+# The simplicial circle as $`\Delta[1]/\partial\Delta[1]`
 
-Mathlib defines the simplicial circle `SSet.S1` as the coequalizer of the two vertex inclusions
-`Δ[0] ⟶ Δ[1]`. This file names its quotient map `TauCeti.SSet.S1.quotient`, its descent
-`TauCeti.SSet.S1.desc` and its basepoint `TauCeti.SSet.S1.basepoint`, shows that both vertices
-of the interval are sent to the basepoint, and proves `TauCeti.SSet.S1.isPushout`: the circle is
-the pushout of the boundary inclusion `∂Δ[1] ⟶ Δ[1]` along the collapse `∂Δ[1] ⟶ Δ[0]`, i.e. the
-interval with its boundary collapsed to the basepoint.
+Mathlib defines the simplicial circle {name}`SSet.S1` as the coequalizer of the two vertex
+inclusions $`\Delta[0] \longrightarrow \Delta[1]`. This file names its quotient map
+{forward}`TauCeti.SSet.S1.quotient`, its descent {forward}`TauCeti.SSet.S1.desc` and its basepoint
+{forward}`TauCeti.SSet.S1.basepoint`, shows that both vertices of the interval are sent to the
+basepoint, and proves {forward}`TauCeti.SSet.S1.isPushout`: the circle is the pushout of the
+boundary inclusion $`\partial\Delta[1] \longrightarrow \Delta[1]` along the collapse
+$`\partial\Delta[1] \longrightarrow \Delta[0]`, i.e. the interval with its boundary collapsed to the
+basepoint.
 
-Like Mathlib's `SSet.S1`, everything in this file lives in universe `0`.
+Like Mathlib's {name}`SSet.S1`, everything in this file lives in universe $`0`.
 
-The final section equips the interval and circle with their distinguished vertices.  It gives
-the quotient as a based map and packages its universal property directly in `PointedSSet`.
+The final section equips the interval and circle with their distinguished vertices. It gives the
+quotient as a based map and packages its universal property directly in
+{forward_lean (ns := TauCeti.SSet.S1)}`PointedSSet`.
 -/
 
 public section
@@ -34,7 +40,7 @@ namespace TauCeti
 
 namespace SSet.S1
 
-/-- The map which collapses the boundary of the simplicial interval to `Δ[0]`. -/
+/-- The map which collapses the boundary of the simplicial interval to $`\Delta[0]`. -/
 def boundaryCollapse : (SSet.boundary 1 : SSet.{0}) ⟶ Δ[0] :=
   SSet.stdSimplex.isTerminalObj₀.from _
 
@@ -51,7 +57,7 @@ noncomputable def desc {X : SSet} (f : Δ[1] ⟶ X)
     (h : SSet.stdSimplex.δ 0 ≫ f = SSet.stdSimplex.δ 1 ≫ f) : SSet.S1 ⟶ X :=
   coequalizer.desc f h
 
-/-- The descent of `f` to the circle restricts back to `f` along the quotient map. -/
+/-- The descent of {lean}`f` to the circle restricts back to {lean}`f` along the quotient map. -/
 @[reassoc (attr := simp)]
 lemma quotient_desc {X : SSet} (f : Δ[1] ⟶ X)
     (h : SSet.stdSimplex.δ 0 ≫ f = SSet.stdSimplex.δ 1 ≫ f) : quotient ≫ desc f h = f :=
@@ -91,8 +97,8 @@ private lemma δ_inl (s : PushoutCocone (SSet.boundary 1).ι boundaryCollapse) (
     SSet.stdSimplex.δ i ≫ s.inl = s.inr := by
   simpa [boundary_ι_boundaryCollapse_assoc] using SSet.boundary.ι i ≫= s.condition
 
-/-- The simplicial circle is `Δ[1]/∂Δ[1]`: the pushout of the boundary inclusion along the
-collapse of the boundary to the basepoint. -/
+/-- The simplicial circle is $`\Delta[1]/\partial\Delta[1]`: the pushout of the boundary inclusion
+along the collapse of the boundary to the basepoint. -/
 lemma isPushout : IsPushout (SSet.boundary 1).ι boundaryCollapse quotient basepoint where
   w := boundary_ι_quotient
   isColimit' := ⟨PushoutCocone.IsColimit.mk _
@@ -105,13 +111,13 @@ end SSet.S1
 
 namespace PointedSSet
 
-/-- The simplicial interval pointed at vertex `1`, the image of `δ 0`. Its underlying
-simplicial set is definitionally `Δ[1]`. -/
+/-- The simplicial interval pointed at vertex $`1`, the image of $`\delta 0`. Its underlying
+simplicial set is definitionally $`\Delta[1]`. -/
 noncomputable abbrev interval : PointedSSet.{0} :=
   Under.mk (SSet.stdSimplex.δ 0)
 
 /-- The simplicial circle pointed at the image of either endpoint of the interval. Its underlying
-simplicial set is definitionally Mathlib's `SSet.S1`. -/
+simplicial set is definitionally Mathlib's {name}`SSet.S1`. -/
 noncomputable abbrev circle : PointedSSet.{0} :=
   Under.mk SSet.S1.basepoint
 
@@ -122,7 +128,7 @@ noncomputable def circleQuotient : interval ⟶ circle :=
 @[simp]
 lemma circleQuotient_right : circleQuotient.right = SSet.S1.quotient := (rfl)
 
-/-- A based map from the interval which also sends vertex `0`, the image of `δ 1`, to the
+/-- A based map from the interval which also sends vertex $`0`, the image of $`\delta 1`, to the
 basepoint descends to a based map from the simplicial circle. -/
 noncomputable def circleDesc {X : PointedSSet.{0}} (f : interval ⟶ X)
     (h : SSet.stdSimplex.δ 1 ≫ f.right = X.hom) : circle ⟶ X :=
@@ -157,7 +163,7 @@ lemma circleHom_ext {X : PointedSSet.{0}} {f g : circle ⟶ X}
   simpa only [Under.comp_right, circleQuotient_right] using congrArg Under.Hom.right h
 
 /-- Based maps from the simplicial circle are equivalent to based maps from the interval which
-send vertex `0`, the image of `δ 1`, to the basepoint. -/
+send vertex $`0`, the image of $`\delta 1`, to the basepoint. -/
 noncomputable def circleHomEquiv (X : PointedSSet.{0}) :
     (circle ⟶ X) ≃
       {f : interval ⟶ X // SSet.stdSimplex.δ 1 ≫ f.right = X.hom} where

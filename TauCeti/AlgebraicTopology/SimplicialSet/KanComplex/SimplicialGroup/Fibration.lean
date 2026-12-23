@@ -13,6 +13,8 @@ public import Mathlib.CategoryTheory.Adjunction.Evaluation
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.SimplicialGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Surjective morphisms of simplicial groups are Kan fibrations
 
@@ -21,14 +23,14 @@ simplicial sets. The same result holds for simplicial additive groups and simpli
 In particular, it applies to the quotient maps in short exact sequences of simplicial modules,
 providing the lifting input for comparing their kernels with homotopy fibres.
 
-The proof uses Moore's theorem `SSet.kanComplex_of_group`: choose a preimage of the target
+The proof uses Moore's theorem {name}`SSet.kanComplex_of_group`: choose a preimage of the target
 simplex, fill the discrepancy on its horn in the simplicial kernel, and multiply the chosen
 simplex by that correction. It does not require either a model structure on simplicial groups
 or any geometric-realization comparison.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter III, Section 2.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter III, Section 2.
 -/
 
 public section

@@ -8,47 +8,55 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Normalized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized cubical chain complex with local coefficients
 
-The normalized cubical chains with coefficients in a local system `L`, with their boundary, form
-a chain complex of modules `L.normalizedTwistedCubicalChainComplex`. Morphisms of local systems
-and continuous maps (from the complex of the pulled back system) induce chain maps. This packages
-`TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Normalized` in the form in which it
-is compared with the singular chains with local coefficients `twistedChainComplex`, as
-`TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex` does for constant coefficients.
+The normalized cubical chains with coefficients in a local system $`L`, with their boundary, form a
+chain complex of modules
+{forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplex` of $`L`. Morphisms of
+local systems and continuous maps (from the complex of the pulled back system) induce chain maps.
+This packages {module}`TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Normalized` in
+the form in which it is compared with the singular chain complex with local coefficients of
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Basic`, as
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex` does for constant
+coefficients.
 
 The chain maps induced by continuous maps compare two complexes in one category of modules, so
 here the spaces live in a common universe; the underlying linear maps of
-`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map` have no such restriction.
+{name}`TauCeti.LocalCoefficientSystem.NormalizedTwistedCubicalChain.map` have no such restriction.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplex L`: the normalized cubical
-  chain complex with coefficients in `L`.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexCoefficientMap η`,
-  `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexMap f L`: the induced chain
-  maps.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexCoefficientIso e`: the
-  isomorphism induced by an isomorphism of local systems.
-* `TauCeti.LocalCoefficientSystem.subsetNormalizedTwistedCubicalChainComplexMap L h`: the chain
-  map induced by an inclusion `A ⊆ B` of subsets, with `L` restricted to `A` and to `B`.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplex` of $`L`: the
+  normalized cubical chain complex with coefficients in $`L`.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexCoefficientMap` of
+  $`η`,
+  {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexMap` of $`f` and
+  $`L`: the induced chain maps.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexCoefficientIso` of
+  $`e`: the isomorphism induced by an isomorphism of local systems.
+* {forward}`TauCeti.LocalCoefficientSystem.subsetNormalizedTwistedCubicalChainComplexMap` of $`L`
+  and $`h`: the chain map induced by an inclusion $`A \subseteq B` of subsets, with $`L` restricted
+  to $`A` and to $`B`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexMap_id`,
-  `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexMap_comp`,
-  `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexMap_naturality`:
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexMap_id`,
+  {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexMap_comp`,
+  {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexMap_naturality`:
   functoriality.
-* `TauCeti.LocalCoefficientSystem.mono_normalizedTwistedCubicalChainComplexMap`: an injective
-  continuous map induces a monomorphism of chain complexes.
+* {forward}`TauCeti.LocalCoefficientSystem.mono_normalizedTwistedCubicalChainComplexMap`: an
+  injective continuous map induces a monomorphism of chain complexes.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and XIV.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and XIV.
 -/
 
 public section
@@ -70,7 +78,7 @@ open NormalizedTwistedCubicalChain
 -- Exposed, like `TauCeti.normalizedCubicalChainComplex`, so that the term `X n` is definitionally
 -- `ModuleCat.of R (L.NormalizedTwistedCubicalChain n)`: the chain maps to and from
 -- `twistedChainComplex` in the comparison are built from linear maps on the normalized chains.
-/-- The **normalized cubical chain complex with coefficients in a local system** `L`. -/
+/-- The *normalized cubical chain complex with coefficients in a local system* {lean}`L`. -/
 @[expose] def normalizedTwistedCubicalChainComplex (L : LocalCoefficientSystem.{u, v, w} R X) :
     ChainComplex (ModuleCat.{max v w} R) ℕ :=
   ChainComplex.of (fun n ↦ ModuleCat.of R (L.NormalizedTwistedCubicalChain n))
@@ -117,8 +125,9 @@ theorem normalizedTwistedCubicalChainComplexCoefficientMap_f
   unfold normalizedTwistedCubicalChainComplexCoefficientMap
   rfl
 
-/-- The chain map of normalized cubical chain complexes induced by a continuous map `f`, from the
-complex with coefficients in `f⁎L` to the complex with coefficients in `L`. -/
+/-- The chain map of normalized cubical chain complexes induced by a continuous map {lean}`f`, from
+the complex with coefficients in {lean}`(pullback f).obj L` to the complex with coefficients in
+{lean}`L`. -/
 def normalizedTwistedCubicalChainComplexMap (f : C(X, Y))
     (L : LocalCoefficientSystem.{u, v, w} R Y) :
     ((pullback f).obj L).normalizedTwistedCubicalChainComplex ⟶
@@ -180,7 +189,7 @@ def normalizedTwistedCubicalChainComplexCoefficientIso
       normalizedTwistedCubicalChainComplexCoefficientMap_id]
 
 /-- The forward map of the induced isomorphism of normalized cubical chain complexes is the map
-induced by `e.hom`. -/
+induced by {lean}`e.hom`. -/
 @[simp]
 theorem normalizedTwistedCubicalChainComplexCoefficientIso_hom
     {L K : LocalCoefficientSystem.{u, v, w} R X} (e : L ≅ K) :
@@ -189,7 +198,7 @@ theorem normalizedTwistedCubicalChainComplexCoefficientIso_hom
   (rfl)
 
 /-- The inverse of the induced isomorphism of normalized cubical chain complexes is the map
-induced by `e.inv`. -/
+induced by {lean}`e.inv`. -/
 @[simp]
 theorem normalizedTwistedCubicalChainComplexCoefficientIso_inv
     {L K : LocalCoefficientSystem.{u, v, w} R X} (e : L ≅ K) :
@@ -248,8 +257,8 @@ instance mono_normalizedTwistedCubicalChainComplexMap_subtypeVal (A : Set X) :
       (ContinuousMap.subtypeVal A) L) :=
   mono_normalizedTwistedCubicalChainComplexMap Subtype.val_injective L
 
-/-- The map of normalized cubical chains induced by an inclusion `A ⊆ B` of subsets of `X`, with
-`L` restricted to `A` and to `B`. -/
+/-- The map of normalized cubical chains induced by an inclusion $`A \subseteq B` of subsets of
+{lean}`X`, with {lean}`L` restricted to {lean}`A` and to {lean}`B`. -/
 -- The source of the coefficient comparison is the pullback along
 -- `(subtypeVal B).comp (inclusion h)`, which is `subtypeVal A` by definition
 -- (`ContinuousMap.subtypeVal_comp_inclusion` is proved by `rfl`).
@@ -265,8 +274,9 @@ def subsetNormalizedTwistedCubicalChainComplexMap (h : A ⊆ B) :
       (ContinuousMap.inclusion h)
       ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L)
 
-/-- The map induced by `A ⊆ B` is the change of coefficients identifying the two restrictions of
-`L` to `A`, followed by the map induced by the inclusion of `A` into `B`. -/
+/-- The map induced by $`A \subseteq B` is the change of coefficients identifying the two
+restrictions of {lean}`L` to {lean}`A`, followed by the map induced by the inclusion of {lean}`A`
+into {lean}`B`. -/
 lemma subsetNormalizedTwistedCubicalChainComplexMap_def (h : A ⊆ B) :
     subsetNormalizedTwistedCubicalChainComplexMap L h =
       normalizedTwistedCubicalChainComplexCoefficientMap
@@ -277,8 +287,8 @@ lemma subsetNormalizedTwistedCubicalChainComplexMap_def (h : A ⊆ B) :
           ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L) :=
   (rfl)
 
-/-- The map induced by `A ⊆ B` followed by the map induced by `B ⊆ X` is the map induced by
-`A ⊆ X`. -/
+/-- The map induced by $`A \subseteq B` followed by the map induced by $`B \subseteq X` is the map
+induced by $`A \subseteq X`. -/
 @[reassoc (attr := simp)]
 lemma subsetNormalizedTwistedCubicalChainComplexMap_normalizedTwistedCubicalChainComplexMap
     (h : A ⊆ B) :
@@ -298,7 +308,7 @@ instance mono_subsetNormalizedTwistedCubicalChainComplexMap (h : A ⊆ B) :
   mono_of_mono_fac
     (subsetNormalizedTwistedCubicalChainComplexMap_normalizedTwistedCubicalChainComplexMap L h)
 
-/-- The map of normalized cubical chains induced by the identity inclusion `A ⊆ A` is the
+/-- The map of normalized cubical chains induced by the identity inclusion $`A \subseteq A` is the
 identity. -/
 @[simp]
 lemma subsetNormalizedTwistedCubicalChainComplexMap_self (A : Set X) :
@@ -308,8 +318,8 @@ lemma subsetNormalizedTwistedCubicalChainComplexMap_self (A : Set X) :
     subsetNormalizedTwistedCubicalChainComplexMap_normalizedTwistedCubicalChainComplexMap,
     Category.id_comp]
 
-/-- The maps of normalized cubical chains induced by `A ⊆ B` and `B ⊆ C` compose to the map
-induced by `A ⊆ C`. -/
+/-- The maps of normalized cubical chains induced by $`A \subseteq B` and $`B \subseteq C` compose
+to the map induced by $`A \subseteq C`. -/
 @[reassoc (attr := simp)]
 lemma
     subsetNormalizedTwistedCubicalChainComplexMap_comp_subsetNormalizedTwistedCubicalChainComplexMap

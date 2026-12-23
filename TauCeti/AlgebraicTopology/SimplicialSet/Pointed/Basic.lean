@@ -11,13 +11,15 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 
 import Mathlib.CategoryTheory.Whiskering
 
+set_option doc.verso true
+
 /-!
 # Pointed simplicial sets
 
 A pointed simplicial set is an object of the native undercategory of the standard
 zero-simplex. Evaluating its pointing gives a point in every degree, preserved by
 all simplicial operators. Conversely, the points of a simplicial object in
-`Pointed` define a map from the zero-simplex. These constructions give an explicit
+{name}`Pointed` define a map from the zero-simplex. These constructions give an explicit
 equivalence, allowing based simplicial constructions to use either presentation.
 -/
 
@@ -60,25 +62,25 @@ lemma app_point {X Y : PointedSSet.{u}} (f : X ⟶ Y) (n : SimplexCategoryᵒᵖ
   simpa only [NatTrans.comp_app, types_comp_apply, hom_app] using
     congr_hom (congr_app (Under.w f) n) (SSet.stdSimplex.const 0 0 n)
 
-/-- A composite of based maps acts on simplices as the composite of the two functions. This is not
-a `simp` lemma, since `simp` unfolds the composite through `Under.comp_right` and
-`NatTrans.comp_app`; it gives that unfolding in one rewrite. -/
+/-- A composite of based maps acts on simplices as the composite of the two functions. This is not a
+{tactic}`simp` lemma, since {tactic}`simp` unfolds the composite through {name}`Under.comp_right`
+and {name}`NatTrans.comp_app`; it gives that unfolding in one rewrite. -/
 lemma comp_right_app_apply {X Y Z : PointedSSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (n : SimplexCategoryᵒᵖ) (x : X.right.obj n) :
     (f ≫ g).right.app n x = g.right.app n (f.right.app n x) := (rfl)
 
-/-- The pointing map `Δ[0] ⟶ X.right` of any pointed simplicial set is a monomorphism. -/
+/-- The pointing map {lean}`Δ[0] ⟶ X.right` of any pointed simplicial set is a monomorphism. -/
 instance mono_hom (X : PointedSSet.{u}) : Mono X.hom :=
   ⟨fun _ _ _ ↦ by ext; exact SSet.stdSimplex.objEquiv.injective (Subsingleton.elim _ _)⟩
 
-/-- The canonical map from `Under.mk (𝟙 Δ[0])` to any pointed simplicial set is a monomorphism on
-underlying simplicial sets. -/
+/-- The canonical map from {lean}`Under.mk (𝟙 Δ[0])` to any pointed simplicial set is a monomorphism
+on underlying simplicial sets. -/
 instance mono_mkIdInitial_to_right (X : PointedSSet.{u}) :
     Mono (Under.mkIdInitial.to X).right := by
   rw [Under.mkIdInitial_to_right]
   infer_instance
 
-/-- The unique based map from an initial pointed simplicial set to `X` is a monomorphism on
+/-- The unique based map from an initial pointed simplicial set to {lean}`X` is a monomorphism on
 underlying simplicial sets. -/
 instance mono_initial_to_right [Limits.HasInitial PointedSSet.{u}] (X : PointedSSet.{u}) :
     Mono (Limits.initial.to X).right := by

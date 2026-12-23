@@ -8,18 +8,21 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Finite
 public import Mathlib.AlgebraicTopology.SimplicialSet.NerveNondegenerate
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness and dimension of nerves of partial orders
 
 The nerve of a finite partial order is a finite simplicial set: nondegenerate
 simplices are strictly increasing chains, so their dimensions are bounded by
-the number of elements. A strictly increasing rank with values in `Fin d`
-gives the sharper dimension bound `< d`. These bounds apply in particular to
+the number of elements. A strictly increasing rank with values in {forward_lean}`Fin d`
+gives the sharper dimension bound $`< d`. These bounds apply in particular to
 the face orders defining subdivision of standard simplices.
 
 The proofs use Mathlib's characterization of nondegenerate nerve simplices in
-`PartialOrder.mem_nerve_nonDegenerate_iff_injective` and its strict monotonicity
+{name}`PartialOrder.mem_nerve_nonDegenerate_iff_injective` and its strict monotonicity
 version.
 -/
 
@@ -34,8 +37,8 @@ namespace PartialOrder
 
 variable (P : Type u) [PartialOrder P]
 
-/-- A rank in `Fin d` which strictly increases along the order bounds the
-dimension of the nerve by `< d`. -/
+/-- A rank in {lean}`Fin d` which strictly increases along the order bounds the
+dimension of the nerve by $`< d`. -/
 lemma hasDimensionLT_nerve_of_strictMono {d : ℕ} (r : P → Fin d) (hr : StrictMono r) :
     (nerve P).HasDimensionLT d where
   degenerate_eq_top n hn := by

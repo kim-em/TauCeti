@@ -13,57 +13,70 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Chains
 public import TauCeti.Topology.Homotopy.Cube.Basic
 import Mathlib.Data.Fin.Parity
 import TauCeti.Data.Fin.FaceSwap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unnormalized cubical chains with local coefficients
 
-Let `L` be a local coefficient system on a space `X`.  The **cubical `n`-chains of `X` with
-coefficients in `L`** are the direct sum, over the singular `n`-cubes `c` of `X`, of the fibre of
-`L` at the origin `c 0` of the cube.  The boundary of a cube `c` carrying a coefficient `a` is the
-alternating sum of its faces,
+Let $`L` be a local coefficient system on a space $`X`. The *cubical $`n`-chains of $`X` with
+coefficients in $`L`* are the direct sum, over the singular $`n`-cubes $`c` of $`X`, of the fibre of
+$`L` at the origin $`c(0)` of the cube. The boundary of a cube $`c` carrying a coefficient $`a` is
+the alternating sum of its faces,
 
-`∂ (c, a) = Σᵢ (-1) ^ i ((face i 0 c, a) - (face i 1 c, τᵢ a))`,
+$`\partial(c, a) = \sum_i (-1)^i \left((\operatorname{face}(i, 0, c), a) - (\operatorname{face}(i, 1, c), \tau_i a)\right)`,
 
-where `τᵢ` transports `a` from the origin of `c` to the origin of its face `face i 1 c` along the
-image under `c` of a path in the cube.  The cube is simply connected, so the path class it
-transports along is determined by its endpoints (`ContinuousMap.pathClass`); this is what
-makes the boundary square to zero, exactly as for constant coefficients.  This is the cubical
-version of the singular chains with local coefficients of
-`TauCeti.AlgebraicTopology.Singular.Twisted.Basic`, and the complex on which Serre's spectral
-sequence of a fibre space is built.
+where $`\tau_i` transports $`a` from the origin of $`c` to the origin of its face
+$`\operatorname{face}(i, 1, c)` along the image under $`c` of a path in the cube. The cube is simply
+connected, so the path class it transports along is determined by its endpoints
+({name}`ContinuousMap.pathClass`); this is what makes the boundary square to zero, exactly as for
+constant coefficients. This is the cubical version of the singular chains with local coefficients of
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Basic`, and the complex on which
+Serre's spectral sequence of a fibre space is built.
 
-Chains are functorial in the coefficient system (`coefficientMap`) and in the space: a continuous
-map `f : X → Y` sends the chains of `X` with coefficients in the pulled back system `f⁎L` to the
-chains of `Y` with coefficients in `L` (`map`).  In degree zero, a cocone `s` over `L`, for
-instance the colimit of `L` or the module `M` of a constant system, gives an augmentation
-`C^□_0(X; L) → s.pt` which vanishes on boundaries.
+Chains are functorial in the coefficient system
+({forward (full := TauCeti.LocalCoefficientSystem.TwistedCubicalChain.coefficientMap)}`coefficientMap`)
+and in the space: a continuous map $`f : X \to Y` sends the chains of $`X` with coefficients in the
+pulled back system $`f^{*}L` to the chains of $`Y` with coefficients in $`L`
+({forward (full := TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map)}`map`). In degree zero, a
+cocone $`s` over $`L`, for instance the colimit of $`L` or the module $`M` of a constant system,
+gives an augmentation $`C^{\square}_0(X; L) \to` the cocone point of $`s` which vanishes on
+boundaries.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain L n`: the cubical `n`-chains with
-  coefficients in `L`, with `ofCube L c`, the inclusion of the summand of a cube.
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.boundary L n`: the boundary.
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.coefficientMap η n`,
-  `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map f L n`: functoriality in the
-  coefficient system and in the space.
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.augment s`: the augmentation into a cocone.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain` of $`L` and $`n`: the cubical
+  $`n`-chains with coefficients in $`L`, with
+  {forward (full := TauCeti.LocalCoefficientSystem.TwistedCubicalChain.ofCube)}`ofCube` of $`L` and
+  $`c`, the inclusion of the summand of a cube.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.boundary` of $`L` and $`n`: the
+  boundary.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.coefficientMap` of $`η` and
+  $`n`,
+  {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map` of $`f`, $`L` and $`n`:
+  functoriality in the coefficient system and in the space.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.augment` of $`s`: the augmentation
+  into a cocone.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.boundary_boundary`: `∂ ∘ ∂ = 0`.
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map_boundary`,
-  `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.coefficientMap_boundary`: the boundary is
-  natural.
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map_id`,
-  `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map_comp`,
-  `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.coefficientMap_map`: functoriality.
-* `TauCeti.LocalCoefficientSystem.TwistedCubicalChain.augment_boundary`: `ε ∘ ∂ = 0`.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.boundary_boundary`:
+  $`\partial \circ \partial = 0`.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map_boundary`,
+  {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.coefficientMap_boundary`: the
+  boundary is natural.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map_id`,
+  {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.map_comp`,
+  {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.coefficientMap_map`: functoriality.
+* {forward}`TauCeti.LocalCoefficientSystem.TwistedCubicalChain.augment_boundary`:
+  $`\varepsilon \circ \partial = 0`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and XIV.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and XIV.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §7.2.
 -/
@@ -85,8 +98,8 @@ open ContinuousMap (pathClass pathClass_self pathClass_comp_pathClass pathClass_
 
 variable {R : Type u} [Ring R] {X : TopCat.{v₁}} {Y : TopCat.{v₂}} {Z : TopCat.{v₃}}
 
-/-- The **cubical `n`-chains with coefficients in a local system** `L`: the direct sum, over the
-singular `n`-cubes `c`, of the fibre of `L` at the origin of `c`. -/
+/-- The *cubical {lean}`n`-chains with coefficients in a local system* {lean}`L`: the direct sum,
+over the singular {lean}`n`-cubes $`c`, of the fibre of {lean}`L` at the origin of $`c`. -/
 abbrev TwistedCubicalChain (L : LocalCoefficientSystem.{u, v₁, w} R X) (n : ℕ) : Type (max v₁ w) :=
   DirectSum (SingularCube X n) fun c ↦ L.obj (FundamentalGroupoid.mk (c 0))
 
@@ -126,8 +139,8 @@ theorem ofCube_apply_self {n : ℕ} (c : SingularCube X n)
   rw [ofCube_eq_lof, DirectSum.lof_eq_of]
   exact DirectSum.of_eq_same _ _
 
-/-- Equal cubes carrying corresponding coefficients, in the fibres of `L` at their equal origins,
-are equal chains. -/
+/-- Equal cubes carrying corresponding coefficients, in the fibres of {lean}`L` at their equal
+origins, are equal chains. -/
 theorem ofCube_congr {n : ℕ} {c c' : SingularCube X n} (h : c = c')
     {a : L.obj (FundamentalGroupoid.mk (c 0))} {a' : L.obj (FundamentalGroupoid.mk (c' 0))}
     (ha : a ≍ a') : ofCube L c a = ofCube L c' a' := by
@@ -165,7 +178,7 @@ theorem hom_ext {n : ℕ} {N : Type*} [AddCommGroup N] [Module R N]
   rwa [ofCube] at hc
 
 open scoped Classical in
-/-- **Induction on cubical chains**: a property of chains which holds for `0`, for each cube with
+/-- *Induction on cubical chains*: a property of chains which holds for $`0`, for each cube with
 a coefficient, and is stable under sums, holds for every chain. -/
 @[elab_as_elim]
 theorem induction_on {n : ℕ} {P : L.TwistedCubicalChain n → Prop} (x : L.TwistedCubicalChain n)
@@ -176,8 +189,9 @@ theorem induction_on {n : ℕ} {P : L.TwistedCubicalChain n → Prop} (x : L.Twi
   rwa [TwistedCubicalChain.ofCube] at hc
 
 variable (L) in
-/-- The summand of the subcube `c ∘ ι` of a cube `c`, with the coefficient transported from the
-origin of `c` to the origin of the subcube along the path class inside `c`. -/
+/-- The summand of the subcube $`c \circ \iota` of a cube {lean}`c`, with the coefficient
+transported from the origin of {lean}`c` to the origin of the subcube along the path class inside
+{lean}`c`. -/
 def ofSubcube {m n : ℕ} (c : SingularCube X n) (ι : C(Fin m → I, Fin n → I)) :
     L.obj (FundamentalGroupoid.mk (c 0)) →ₗ[R] L.TwistedCubicalChain m :=
   ofCube L (c.comp ι) ∘ₗ (L.map (pathClass c 0 (ι 0))).hom
@@ -216,23 +230,23 @@ section Boundary
 
 variable (L : LocalCoefficientSystem.{u, v₁, w} R X)
 
-/-- The boundary of a single `(n+1)`-cube with a coefficient:
-`∂ (c, a) = Σᵢ (-1) ^ i ((face i 0 c, τ a) - (face i 1 c, τ' a))`, the coefficient being
-transported to the origins of the faces. -/
+/-- The boundary of a single $`(n+1)`-cube with a coefficient:
+$`\partial(c, a) = \sum_i (-1)^i \left((\operatorname{face}(i, 0, c), \tau a) - (\operatorname{face}(i, 1, c), \tau' a)\right)`,
+the coefficient being transported to the origins of the faces. -/
 private def boundaryCube {n : ℕ} (c : SingularCube X (n + 1)) :
     L.obj (FundamentalGroupoid.mk (c 0)) →ₗ[R] L.TwistedCubicalChain n :=
   ∑ i : Fin (n + 1), ((-1 : ℤ) ^ (i : ℕ)) •
     (ofSubcube L c (face i 0 (ContinuousMap.id _)) - ofSubcube L c (face i 1 (ContinuousMap.id _)))
 
-/-- The **boundary** of cubical chains with local coefficients. -/
+/-- The *boundary* of cubical chains with local coefficients. -/
 def boundary (n : ℕ) : L.TwistedCubicalChain (n + 1) →ₗ[R] L.TwistedCubicalChain n :=
   desc L (boundaryCube L)
 
 variable {L}
 
 /-- The boundary of a cube is the alternating sum of its faces, the subcubes
-`c ∘ face i t id`, with the coefficient transported along the path classes inside the cube to the
-origins of the faces. -/
+$`c \circ \operatorname{face}(i, t, \operatorname{id})`, with the coefficient transported along the
+path classes inside the cube to the origins of the faces. -/
 @[simp]
 theorem boundary_ofCube {n : ℕ} (c : SingularCube X (n + 1))
     (a : L.obj (FundamentalGroupoid.mk (c 0))) :
@@ -316,8 +330,8 @@ section Map
 
 variable (f : C(X, Y)) (L : LocalCoefficientSystem.{u, v₂, w} R Y)
 
-/-- The map of cubical chains induced by a continuous map `f`, from the chains with coefficients
-in the pulled back system `f⁎L` to the chains with coefficients in `L`. -/
+/-- The map of cubical chains induced by a continuous map {lean}`f`, from the chains with
+coefficients in the pulled back system $`f^{*}L` to the chains with coefficients in {lean}`L`. -/
 -- The summand of a cube `c` in the source, `L.obj ⟨f (c 0)⟩`, is definitionally the summand of
 -- the cube `f.comp c` in the target.
 def map (n : ℕ) : ((pullback f).obj L).TwistedCubicalChain n →ₗ[R] L.TwistedCubicalChain n :=
@@ -409,14 +423,14 @@ section Augment
 
 variable {L : LocalCoefficientSystem.{u, v₁, w} R X}
 
-/-- The **augmentation** of the cubical `0`-chains into a cocone `s` over the local system: a
-point `x` with a coefficient `a` goes to the image of `a` under the leg of `s` at `x`.  For the
-colimit cocone it takes values in `colimit L`; for a constant system with fibre `M` and the cocone
-of identities it is the sum of the coefficients. -/
+/-- The *augmentation* of the cubical $`0`-chains into a cocone {lean}`s` over the local system: a
+point $`x` with a coefficient $`a` goes to the image of $`a` under the leg of {lean}`s` at $`x`. For
+the colimit cocone it takes values in $`\operatorname{colimit}(L)`; for a constant system with fibre
+$`M` and the cocone of identities it is the sum of the coefficients. -/
 def augment (s : Cocone L) : L.TwistedCubicalChain 0 →ₗ[R] s.pt :=
   desc L fun c ↦ (s.ι.app (FundamentalGroupoid.mk (c 0))).hom
 
-/-- The augmentation sends a `0`-cube, a point, with a coefficient to the image of the coefficient
+/-- The augmentation sends a $`0`-cube, a point, with a coefficient to the image of the coefficient
 under the leg of the cocone at that point. -/
 @[simp]
 theorem augment_ofCube (s : Cocone L) (c : SingularCube X 0)

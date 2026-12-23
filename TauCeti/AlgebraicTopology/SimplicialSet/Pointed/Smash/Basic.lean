@@ -14,39 +14,53 @@ public import TauCeti.CategoryTheory.Category.Pointed.Smash.Basic
 -- pointed smash and the pointed-simplicial equivalence, whose bodies are not exposed.
 import all TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Basic
 import all TauCeti.CategoryTheory.Category.Pointed.Smash.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smash product of pointed simplicial sets
 
-The smash product `X ∧ Y` of pointed simplicial sets is the degreewise smash product of pointed
-types: its `n`-simplices are the classes of pairs of `n`-simplices of `X` and `Y`, with every
+The smash product $`X \land Y` of pointed simplicial sets is the degreewise smash product of pointed
+types: its $`n`-simplices are the classes of pairs of $`n`-simplices of $`X` and $`Y`, with every
 pair having a coordinate at the basepoint collapsed to the basepoint. Equivalently it is the
-degreewise quotient of the cartesian product `X × Y` by the wedge `X ∨ Y`. With unit
-`S⁰ = Δ[0]₊`, the smash product makes `PointedSSet` a symmetric monoidal category, whose
+degreewise quotient of the cartesian product $`X \times Y` by the wedge $`X \lor Y`. With unit
+$`S^0 = \Delta[0]_+`, the smash product makes
+{forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet` a symmetric monoidal category, whose
 braiding swaps the two factors.
 
 The monoidal structure is transported from the pointwise smash product of simplicial objects in
-`Pointed` along `PointedSSet.simplicialPointedEquivalence`, so all coherence equations come from
-those of `Pointed`. This file supplies the simplex-level description of the structure.
+{name}`Pointed` along
+{name (full := TauCeti.PointedSSet.simplicialPointedEquivalence)}`PointedSSet.simplicialPointedEquivalence`,
+so all coherence equations come from those of {name}`Pointed`. This file supplies the simplex-level
+description of the structure.
 
 ## Main definitions
 
-* `PointedSSet.smashMk x y`: the class in `X ⊗ Y` of a pair of simplices of the same degree.
-* `PointedSSet.tensorUnitSimplex n`: the non-basepoint `n`-simplex of the unit `S⁰`.
-* `PointedSSet.smashLift`: the based map out of `X ⊗ Y` induced by a simplicial map out of
-  the cartesian product sending the wedge to the basepoint.
-* `PointedSSet.wedge X Y`: the wedge `X ∨ Y`, as a subcomplex of the cartesian product.
-* `PointedSSet.smashProj X Y`: the quotient map from the cartesian product onto `X ⊗ Y`.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.smashMk x y`: the class in $`X \otimes Y`
+  of a pair of simplices of the same degree.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.tensorUnitSimplex n`: the non-basepoint
+  $`n`-simplex of the unit $`S^0`.
+* {forward (full := TauCeti.PointedSSet.smashLift)}`PointedSSet.smashLift`: the based map out of
+  $`X \otimes Y` induced by a simplicial map out of the cartesian product sending the wedge to the
+  basepoint.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.wedge X Y`: the wedge $`X \lor Y`, as a
+  subcomplex of the cartesian product.
+* {forward_lean (ns := TauCeti.PointedSSet)}`PointedSSet.smashProj X Y`: the quotient map from the
+  cartesian product onto $`X \otimes Y`.
 
 ## Main statements
 
-* The instances `MonoidalCategory PointedSSet` and `SymmetricCategory PointedSSet`.
-* `PointedSSet.tensor_ext`: based maps out of `X ⊗ Y` are determined on classes of pairs.
-* `PointedSSet.isPushout_smashProj`: `X ⊗ Y` is the pushout of `X × Y ← X ∨ Y → Δ[0]`.
+* The instances {forward_lean (ns := TauCeti)}`CategoryTheory.MonoidalCategory PointedSSet` and
+  {forward_lean (ns := TauCeti)}`CategoryTheory.SymmetricCategory PointedSSet`.
+* {forward (full := TauCeti.PointedSSet.tensor_ext)}`PointedSSet.tensor_ext`: based maps out of
+  $`X \otimes Y` are determined on classes of pairs.
+* {forward (full := TauCeti.PointedSSet.isPushout_smashProj)}`PointedSSet.isPushout_smashProj`:
+  $`X \otimes Y` is the pushout of $`X \times Y \leftarrow X \lor Y \to \Delta[0]`.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 1.
 -/
 
@@ -61,7 +75,7 @@ namespace TauCeti
 namespace PointedSSet
 
 /-- The degreewise smash product makes pointed simplicial sets a monoidal category, with unit
-`S⁰ = Δ[0]₊`. -/
+$`S^0 = \Delta[0]_+`. -/
 instance monoidalCategory : MonoidalCategory PointedSSet.{u} :=
   inferInstanceAs (MonoidalCategory (Transported simplicialPointedEquivalence.{u}.symm))
 
@@ -105,7 +119,7 @@ lemma simplicialPointedEquivalence_η :
 
 variable {X Y Z X' Y' : PointedSSet.{u}} {n m : SimplexCategoryᵒᵖ}
 
-/-- The class in the smash product `X ⊗ Y` of a pair of simplices of the same degree. -/
+/-- The class in the smash product $`X \otimes Y` of a pair of simplices of the same degree. -/
 def smashMk (x : X.right.obj n) (y : Y.right.obj n) : (X ⊗ Y).right.obj n :=
   Pointed.smash.mk (X := Pointed.of (X.point n)) (Y := Pointed.of (Y.point n)) x y
 
@@ -185,9 +199,9 @@ lemma braiding_hom_app_smashMk (x : X.right.obj n) (y : Y.right.obj n) :
 lemma braiding_inv_app_smashMk (x : X.right.obj n) (y : Y.right.obj n) :
     (β_ X Y).inv.right.app n (smashMk y x) = smashMk x y := (rfl)
 
-/-! ### The unit `S⁰` -/
+/-! ### The unit $`S^0` -/
 
-/-- The non-basepoint `n`-simplex of the unit `S⁰ = Δ[0]₊`. -/
+/-- The non-basepoint {lean}`n`-simplex of the unit $`S^0 = \Delta[0]_+`. -/
 -- The code generator cannot see through the unexposed equivalence giving the carrier.
 noncomputable def tensorUnitSimplex (n : SimplexCategoryᵒᵖ) : (𝟙_ PointedSSet.{u}).right.obj n :=
   (some PUnit.unit : Option PUnit.{u + 1})
@@ -197,7 +211,7 @@ lemma tensorUnitSimplex_ne_point (n : SimplexCategoryᵒᵖ) :
     tensorUnitSimplex.{u} n ≠ (𝟙_ PointedSSet.{u}).point n :=
   Option.some_ne_none _
 
-/-- Every simplex of the unit `S⁰` is the basepoint or the non-basepoint simplex. -/
+/-- Every simplex of the unit $`S^0` is the basepoint or the non-basepoint simplex. -/
 lemma eq_point_or_eq_tensorUnitSimplex (s : (𝟙_ PointedSSet.{u}).right.obj n) :
     s = (𝟙_ PointedSSet.{u}).point n ∨ s = tensorUnitSimplex n := by
   rcases (s : Option PUnit.{u + 1}) with _ | ⟨⟨⟩⟩
@@ -225,8 +239,8 @@ lemma rightUnitor_inv_app_apply (x : X.right.obj n) :
 
 /-! ### The smash product as a quotient of the cartesian product -/
 
-/-- The based map out of the smash product `X ⊗ Y` induced by a simplicial map out of the
-cartesian product sending the wedge `X ∨ Y` to the basepoint. -/
+/-- The based map out of the smash product $`X \otimes Y` induced by a simplicial map out of the
+cartesian product sending the wedge $`X \lor Y` to the basepoint. -/
 def smashLift (f : X.right ⊗ Y.right ⟶ Z.right)
     (hl : ∀ n y, f.app n (X.point n, y) = Z.point n)
     (hr : ∀ n x, f.app n (x, Y.point n) = Z.point n) : X ⊗ Y ⟶ Z :=
@@ -249,8 +263,8 @@ lemma smashLift_app_smashMk (f : X.right ⊗ Y.right ⟶ Z.right)
     (hr : ∀ n x, f.app n (x, Y.point n) = Z.point n) (x : X.right.obj n) (y : Y.right.obj n) :
     (smashLift f hl hr).right.app n (smashMk x y) = f.app n (x, y) := (rfl)
 
-/-- The wedge `X ∨ Y`, as the subcomplex of the cartesian product `X × Y` of the pairs having a
-coordinate at the basepoint. -/
+/-- The wedge $`X \lor Y`, as the subcomplex of the cartesian product $`X \times Y` of the pairs
+having a coordinate at the basepoint. -/
 def wedge (X Y : PointedSSet.{u}) : (X.right ⊗ Y.right).Subcomplex :=
   SSet.Subcomplex.unionProd (SSet.Subcomplex.range X.hom) (SSet.Subcomplex.range Y.hom)
 
@@ -264,7 +278,8 @@ lemma mem_wedge_iff (z : (X.right ⊗ Y.right).obj n) :
     ⟨fun ⟨a, ha⟩ ↦ ha ▸ W.hom_app n a, fun hw ↦ ⟨SSet.stdSimplex.const 0 0 n, hw.symm⟩⟩
   exact (SSet.Subcomplex.mem_unionProd_iff _ _ z).trans (by rw [h, h, or_comm])
 
-/-- The quotient map from the cartesian product `X × Y` onto the smash product `X ⊗ Y`. -/
+/-- The quotient map from the cartesian product $`X \times Y` onto the smash product $`X \otimes Y`.
+-/
 def smashProj (X Y : PointedSSet.{u}) : X.right ⊗ Y.right ⟶ (X ⊗ Y).right where
   app n := ↾fun z ↦ smashMk z.1 z.2
 
@@ -282,8 +297,8 @@ lemma smashProj_comp_smashLift (f : X.right ⊗ Y.right ⟶ Z.right)
     (hr : ∀ n x, f.app n (x, Y.point n) = Z.point n) :
     smashProj X Y ≫ (smashLift f hl hr).right = f := (rfl)
 
-/-- The smash product `X ⊗ Y` is the quotient of the cartesian product `X × Y` collapsing the
-wedge `X ∨ Y` to the basepoint. -/
+/-- The smash product $`X \otimes Y` is the quotient of the cartesian product $`X \times Y`
+collapsing the wedge $`X \lor Y` to the basepoint. -/
 lemma isPushout_smashProj :
     IsPushout (wedge X Y).ι (SSet.stdSimplex.isTerminalObj₀.from _) (smashProj X Y)
       (X ⊗ Y).hom := by

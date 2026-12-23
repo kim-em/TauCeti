@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Circle
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suspension and loops of pointed simplicial sets
@@ -18,13 +21,16 @@ used by spectra and reduced cohomology.
 
 ## Main definitions
 
-* `PointedSSet.suspension`: the functor `X ↦ S¹ ∧ X`.
-* `PointedSSet.loops`: the functor `Y ↦ Map_*(S¹, Y)`.
-* `PointedSSet.suspensionLoopAdjunction`: the adjunction `S¹ ∧ - ⊣ Map_*(S¹, -)`.
+* {forward (full := TauCeti.PointedSSet.suspension)}`PointedSSet.suspension`: the functor
+  $`X \mapsto S^1 \land X`.
+* {forward (full := TauCeti.PointedSSet.loops)}`PointedSSet.loops`: the functor
+  $`Y \mapsto \operatorname{Map}_*(S^1, Y)`.
+* {forward (full := TauCeti.PointedSSet.suspensionLoopAdjunction)}`PointedSSet.suspensionLoopAdjunction`:
+  the adjunction $`S^1 \land - \dashv \operatorname{Map}_*(S^1, -)`.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 1.
 -/
 
@@ -38,7 +44,7 @@ namespace TauCeti.PointedSSet
 noncomputable abbrev suspension : PointedSSet.{0} ⥤ PointedSSet.{0} :=
   tensorLeft circle
 
-/-- The pointed simplicial loop-space functor `Map_*(S¹, -)`. -/
+/-- The pointed simplicial loop-space functor $`\operatorname{Map}_*(S^1, -)`. -/
 noncomputable abbrev loops : PointedSSet.{0} ⥤ PointedSSet.{0} :=
   PointedSSet.ihom circle
 

@@ -10,48 +10,60 @@ public import TauCeti.Algebra.Category.ModuleCat.ULift
 public import TauCeti.AlgebraicTopology.Singular.Coefficients.MapCoefficients
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 public import TauCeti.AlgebraicTopology.Singular.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular homology with universe-lifted ring coefficients
 
-For a ring `R : Type v` and a topological space `X : TopCat.{max v u}`, the singular homology of `X`
-with coefficients in `R` can be formed in two ways:
+For a ring {forward_lean}`(R : Type v)` and a topological space
+{forward_lean}`(X : TopCat.{max v u})`, the singular homology of $`X` with coefficients in $`R` can
+be formed in two ways:
 
-* inside `ModuleCat.{max v u} R`, with coefficient object `ModuleCat.of R (ULift.{u} R)`, which is
-  the form used by coefficient exact sequences and the Hurewicz homomorphism over `R`;
-* inside `ModuleCat.{max v u} (ULift.{u} R)`, with coefficient ring `ULift.{u} R`, which is the
-  homology of `TauCeti.singularChains (ULift.{u} R)` and compares directly with normalized cubical
-  chains over `ULift.{u} R`.
+* inside $`\operatorname{ModuleCat}_{\max(v, u)}(R)`, with coefficient object
+  $`\operatorname{ULift}_u(R)` (made an object by {name}`ModuleCat.of`), which is the form used by
+  coefficient exact sequences and the Hurewicz homomorphism over $`R`;
+* inside $`\operatorname{ModuleCat}_{\max(v, u)}(\operatorname{ULift}_u(R))`, with coefficient ring
+  {forward_lean}`ULift.{u} R`, which is the homology of
+  $`\operatorname{singularChains}(\operatorname{ULift}_u(R))` and compares directly with normalized
+  cubical chains over {forward_lean}`ULift.{u} R`.
 
-Since restriction of scalars along `(ULift.ringEquiv : ULift.{u} R ≃+* R).symm : R →+* ULift.{u} R`
-is exact and preserves all coproducts, the two agree: the `R`-module homology is the
-`ULift.{u} R`-ring homology with its scalars restricted to `R` (`TopCat.singularHomologyUliftIso`).
-On underlying abelian groups this furnishes a natural additive equivalence
-`TopCat.singularHomologyUliftAddEquiv` intertwined with `ULift.up : R → ULift.{u} R`, and one
-homology group vanishes if and only if the other does (`TopCat.isZero_singularHomology_ulift_iff`).
+Since restriction of scalars along the inverse ({name}`RingEquiv.symm`) of {name}`ULift.ringEquiv`,
+a ring homomorphism from $`R` to {forward_lean}`ULift.{u} R` is exact and preserves all coproducts,
+the two agree: the $`R`-module homology is the {forward_lean}`ULift.{u} R`-ring homology with its
+scalars restricted to $`R` ({forward}`TopCat.singularHomologyUliftIso`). On underlying abelian
+groups this furnishes a natural additive equivalence {forward}`TopCat.singularHomologyUliftAddEquiv`
+intertwined with {forward_lean}`(ULift.up : R → ULift.{u} R)`, and one homology group vanishes if
+and only if the other does ({forward}`TopCat.isZero_singularHomology_ulift_iff`).
 
-When `R = ℤ : Type 0`, `max 0 u` is definitionally `u`, so these declarations apply directly to
-`X : TopCat.{u}` with coefficients in `ModuleCat.of ℤ (ULift.{u} ℤ)`.
+When $`R = \mathbb{Z} : \operatorname{Type} 0`, {forward_lean}`max 0 u` is definitionally $`u`, so
+these declarations apply directly to {forward_lean}`(X : TopCat.{u})` with coefficients in
+{forward_lean}`ModuleCat.of ℤ (ULift.{u} ℤ)`.
 
-In the lowest universe the `ℤ`-module `ULift ℤ`, the coefficients of fundamental classes, is
-isomorphic to `ℤ` itself (`TauCeti.uliftIntIso`), so singular homology with either coefficients is
-the same, naturally in the space (`TauCeti.uliftIntHomologyIso`).
+In the lowest universe the $`\mathbb{Z}`-module {lean}`ULift ℤ`, the coefficients of fundamental
+classes, is isomorphic to $`\mathbb{Z}` itself ({forward}`TauCeti.uliftIntIso`), so singular
+homology with either coefficients is the same, naturally in the space
+({forward}`TauCeti.uliftIntHomologyIso`).
 
 ## Main declarations
 
-* `TopCat.singularHomologyUliftIso`: `Hₙ(X; ModuleCat.of R (ULift.{u} R))` is isomorphic to the
-  restriction of scalars of `Hₙ(X; ModuleCat.of (ULift.{u} R) (ULift.{u} R))`.
-* `TopCat.singularHomologyUliftAddEquiv`: the induced natural additive equivalence with the
-  homology of `TauCeti.singularChains (ULift.{u} R)`.
-* `TopCat.isZero_singularHomology_ulift_iff`: vanishing equivalence between the two models.
-* `TauCeti.uliftIntHomologyIso`: singular homology with coefficients in `ULift ℤ` is singular
-  homology with coefficients in `ℤ`.
-* `TauCeti.uliftIntHomologyIso_hom_singularHomology₀Section`: reading coefficients `ULift ℤ` as
-  `ℤ` sends the weighted class of a point to the weighted class of the point.
+* {forward}`TopCat.singularHomologyUliftIso`: $`H_n(X; \operatorname{ULift}_u(R))` computed in
+  $`\operatorname{ModuleCat}(R)` is isomorphic to the restriction of scalars of
+  $`H_n(X; \operatorname{ULift}_u(R))` computed in
+  $`\operatorname{ModuleCat}(\operatorname{ULift}_u(R))`.
+* {forward}`TopCat.singularHomologyUliftAddEquiv`: the induced natural additive equivalence with the
+  homology of $`\operatorname{singularChains}(\operatorname{ULift}_u(R))`.
+* {forward}`TopCat.isZero_singularHomology_ulift_iff`: vanishing equivalence between the two models.
+* {forward}`TauCeti.uliftIntHomologyIso`: singular homology with coefficients in {lean}`ULift ℤ` is
+  singular homology with coefficients in $`\mathbb{Z}`.
+* {forward}`TauCeti.uliftIntHomologyIso_hom_singularHomology₀Section`: reading coefficients
+  {lean}`ULift ℤ` as $`\mathbb{Z}` sends the weighted class of a point to the weighted class of the
+  point.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.A.
 -/
 
@@ -65,9 +77,9 @@ universe u v
 
 namespace TopCat
 
-/-- **Singular homology with `ULift.{u} R` as an `R`-module agrees with singular homology over the
-ring `ULift.{u} R`**: the former is isomorphic in `ModuleCat.{max v u} R` to the restriction of
-scalars of the latter along `ULift.up : R →+* ULift.{u} R`. -/
+/-- *Singular homology with {lean}`ULift.{u} R` as an {lean}`R`-module agrees with singular homology
+over the ring {lean}`ULift.{u} R`*: the former is isomorphic in {lean}`ModuleCat.{max v u} R` to the
+restriction of scalars of the latter along {lean}`ULift.up : R →+* ULift.{u} R`. -/
 def singularHomologyUliftIso (R : Type v) [Ring R] (X : TopCat.{max v u}) (n : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{max v u} R) n).obj
         (ModuleCat.of R (ULift.{u} R))).obj X ≅
@@ -82,7 +94,7 @@ def singularHomologyUliftIso (R : Type v) [Ring R] (X : TopCat.{max v u}) (n : �
         ((ULift.ringEquiv : ULift.{u} R ≃+* R).symm : R →+* ULift.{u} R))
         (ModuleCat.of (ULift.{u} R) (ULift.{u} R)) n).app X).symm
 
-/-- Explicit formula for the forward morphism of `TopCat.singularHomologyUliftIso`. -/
+/-- Explicit formula for the forward morphism of {name}`TopCat.singularHomologyUliftIso`. -/
 theorem singularHomologyUliftIso_hom (R : Type v) [Ring R] (X : TopCat.{max v u}) (n : ℕ) :
     (X.singularHomologyUliftIso R n).hom =
       ((singularHomologyFunctor (ModuleCat.{max v u} R) n).map
@@ -93,7 +105,7 @@ theorem singularHomologyUliftIso_hom (R : Type v) [Ring R] (X : TopCat.{max v u}
             (ModuleCat.of (ULift.{u} R) (ULift.{u} R)) n).inv.app X :=
   (rfl)
 
-/-- `TopCat.singularHomologyUliftIso` is natural in the space `X`. -/
+/-- {name}`TopCat.singularHomologyUliftIso` is natural in the space {lean}`X`. -/
 @[reassoc]
 theorem singularHomologyUliftIso_hom_naturality (R : Type v) [Ring R] {X Y : TopCat.{max v u}}
     (f : X ⟶ Y) (n : ℕ) :
@@ -107,7 +119,7 @@ theorem singularHomologyUliftIso_hom_naturality (R : Type v) [Ring R] {X Y : Top
   rw [singularHomologyUliftIso_hom, singularHomologyUliftIso_hom, NatTrans.naturality_assoc]
   exact congrArg _ ((Functor.singularHomologyFunctorObjCompIso _ _ n).inv.naturality f)
 
-/-- Naturality of the inverse of `TopCat.singularHomologyUliftIso`. -/
+/-- Naturality of the inverse of {name}`TopCat.singularHomologyUliftIso`. -/
 @[reassoc]
 theorem singularHomologyUliftIso_inv_naturality (R : Type v) [Ring R] {X Y : TopCat.{max v u}}
     (f : X ⟶ Y) (n : ℕ) :
@@ -122,8 +134,8 @@ theorem singularHomologyUliftIso_inv_naturality (R : Type v) [Ring R] {X Y : Top
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp]
   exact (singularHomologyUliftIso_hom_naturality R f n).symm
 
-/-- Singular homology with coefficients in `ModuleCat.of R (ULift.{u} R)` vanishes if and only if
-singular homology over the lifted ring `ULift.{u} R` vanishes. -/
+/-- Singular homology with coefficients in {lean}`ModuleCat.of R (ULift.{u} R)` vanishes if and only
+if singular homology over the lifted ring {lean}`ULift.{u} R` vanishes. -/
 theorem isZero_singularHomology_ulift_iff (R : Type v) [Ring R] (X : TopCat.{max v u}) (n : ℕ) :
     IsZero (((singularHomologyFunctor (ModuleCat.{max v u} R) n).obj
         (ModuleCat.of R (ULift.{u} R))).obj X) ↔
@@ -134,9 +146,9 @@ theorem isZero_singularHomology_ulift_iff (R : Type v) [Ring R] (X : TopCat.{max
   -- Restriction of scalars leaves the underlying carrier unchanged.
   rfl
 
-/-- **Additive equivalence between `R`-module homology with `ULift.{u} R` coefficients and
-singular chain homology over `ULift.{u} R`**, obtained by passing to underlying abelian groups in
-`TopCat.singularHomologyUliftIso`. -/
+/-- *Additive equivalence between {lean}`R`-module homology with {lean}`ULift.{u} R` coefficients
+and singular chain homology over {lean}`ULift.{u} R`*, obtained by passing to underlying abelian
+groups in {name}`TopCat.singularHomologyUliftIso`. -/
 def singularHomologyUliftAddEquiv (R : Type v) [Ring R] (X : TopCat.{max v u}) (n : ℕ) :
     (((singularHomologyFunctor (ModuleCat.{max v u} R) n).obj
         (ModuleCat.of R (ULift.{u} R))).obj X) ≃+
@@ -145,23 +157,23 @@ def singularHomologyUliftAddEquiv (R : Type v) [Ring R] (X : TopCat.{max v u}) (
   -- `singularHomologyFunctor` applied to `ModuleCat.of k k` is the homology of `singularChains k`.
   (X.singularHomologyUliftIso R n).toLinearEquiv.toAddEquiv
 
-/-- Evaluating `TopCat.singularHomologyUliftAddEquiv` applies the forward morphism of
-`TopCat.singularHomologyUliftIso`. -/
+/-- Evaluating {name}`TopCat.singularHomologyUliftAddEquiv` applies the forward morphism of
+{name}`TopCat.singularHomologyUliftIso`. -/
 theorem singularHomologyUliftAddEquiv_apply (R : Type v) [Ring R] (X : TopCat.{max v u}) (n : ℕ)
     (c : ((singularHomologyFunctor (ModuleCat.{max v u} R) n).obj
       (ModuleCat.of R (ULift.{u} R))).obj X) :
     X.singularHomologyUliftAddEquiv R n c = (X.singularHomologyUliftIso R n).hom c :=
   (rfl)
 
-/-- Evaluating the inverse of `TopCat.singularHomologyUliftAddEquiv` applies the inverse morphism
-of `TopCat.singularHomologyUliftIso`. -/
+/-- Evaluating the inverse of {name}`TopCat.singularHomologyUliftAddEquiv` applies the inverse
+morphism of {name}`TopCat.singularHomologyUliftIso`. -/
 theorem singularHomologyUliftAddEquiv_symm_apply (R : Type v) [Ring R] (X : TopCat.{max v u})
     (n : ℕ) (c : ((TauCeti.singularChains (ULift.{u} R)).obj X).homology n) :
     (X.singularHomologyUliftAddEquiv R n).symm c = (X.singularHomologyUliftIso R n).inv c :=
   (rfl)
 
-/-- `TopCat.singularHomologyUliftAddEquiv` intertwines the `R`-action with the lifted
-`ULift.{u} R`-action. -/
+/-- {name}`TopCat.singularHomologyUliftAddEquiv` intertwines the {lean}`R`-action with the lifted
+{lean}`ULift.{u} R`-action. -/
 @[simp]
 theorem singularHomologyUliftAddEquiv_smul (R : Type v) [Ring R] (X : TopCat.{max v u}) (n : ℕ)
     (r : R)
@@ -171,8 +183,8 @@ theorem singularHomologyUliftAddEquiv_smul (R : Type v) [Ring R] (X : TopCat.{ma
       (ULift.up r : ULift.{u} R) • X.singularHomologyUliftAddEquiv R n c :=
   (X.singularHomologyUliftIso R n).hom.hom.map_smul r c
 
-/-- The inverse of `TopCat.singularHomologyUliftAddEquiv` intertwines the `ULift.{u} R`-action with
-the `R`-action. -/
+/-- The inverse of {name}`TopCat.singularHomologyUliftAddEquiv` intertwines the
+{lean}`ULift.{u} R`-action with the {lean}`R`-action. -/
 @[simp]
 theorem singularHomologyUliftAddEquiv_symm_smul (R : Type v) [Ring R] (X : TopCat.{max v u})
     (n : ℕ) (r : R) (c : ((TauCeti.singularChains (ULift.{u} R)).obj X).homology n) :
@@ -180,7 +192,7 @@ theorem singularHomologyUliftAddEquiv_symm_smul (R : Type v) [Ring R] (X : TopCa
       r • (X.singularHomologyUliftAddEquiv R n).symm c :=
   (X.singularHomologyUliftIso R n).inv.hom.map_smul r c
 
-/-- `TopCat.singularHomologyUliftAddEquiv` is natural in `X`. -/
+/-- {name}`TopCat.singularHomologyUliftAddEquiv` is natural in {lean}`X`. -/
 theorem singularHomologyUliftAddEquiv_naturality (R : Type v) [Ring R] {X Y : TopCat.{max v u}}
     (f : X ⟶ Y) (n : ℕ)
     (c : ((singularHomologyFunctor (ModuleCat.{max v u} R) n).obj
@@ -192,7 +204,7 @@ theorem singularHomologyUliftAddEquiv_naturality (R : Type v) [Ring R] {X Y : To
         (X.singularHomologyUliftAddEquiv R n c) :=
   ConcreteCategory.congr_hom (singularHomologyUliftIso_hom_naturality R f n) c
 
-/-- The inverse of `TopCat.singularHomologyUliftAddEquiv` is natural in `X`. -/
+/-- The inverse of {name}`TopCat.singularHomologyUliftAddEquiv` is natural in {lean}`X`. -/
 theorem singularHomologyUliftAddEquiv_symm_naturality (R : Type v) [Ring R]
     {X Y : TopCat.{max v u}} (f : X ⟶ Y) (n : ℕ)
     (c : ((TauCeti.singularChains (ULift.{u} R)).obj X).homology n) :
@@ -209,41 +221,41 @@ namespace TauCeti
 
 /-! ### Integer coefficients
 
-Fundamental classes have coefficients in the `ℤ`-module `ULift ℤ`. Constructions with coefficients
-in a ring `R` regarded as an `R`-module, such as homology twisted by a local system of
-`R`-modules, take `R = ℤ` itself; the two coefficient modules give naturally isomorphic singular
-homology. -/
+Fundamental classes have coefficients in the $`\mathbb{Z}`-module {lean}`ULift ℤ`. Constructions
+with coefficients in a ring $`R` regarded as an $`R`-module, such as homology twisted by a local
+system of $`R`-modules, take $`R = \mathbb{Z}` itself; the two coefficient modules give naturally
+isomorphic singular homology. -/
 
-/-- The integers and their lift to a universe, as isomorphic `ℤ`-modules. -/
+/-- The integers and their lift to a universe, as isomorphic $`\mathbb{Z}`-modules. -/
 def uliftIntIso : ModuleCat.of ℤ (ULift.{0} ℤ) ≅ ModuleCat.of ℤ ℤ :=
   ULift.moduleEquiv.toModuleIso
 
-/-- The isomorphism `ULift ℤ ≅ ℤ` forgets the lift. -/
+/-- The isomorphism {lean}`ULift ℤ ≅ ℤ` forgets the lift. -/
 @[simp]
 theorem uliftIntIso_hom_apply (x : ULift.{0} ℤ) : uliftIntIso.hom.hom x = x.down :=
   (rfl)
 
-/-- The inverse of the isomorphism `ULift ℤ ≅ ℤ` lifts an integer. -/
+/-- The inverse of the isomorphism {lean}`ULift ℤ ≅ ℤ` lifts an integer. -/
 @[simp]
 theorem uliftIntIso_inv_apply (x : ℤ) : uliftIntIso.inv.hom x = ULift.up x :=
   (rfl)
 
-/-- Singular homology with coefficients in `ULift ℤ` is singular homology with coefficients in
-`ℤ`, naturally in the space. -/
+/-- Singular homology with coefficients in {lean}`ULift ℤ` is singular homology with coefficients in
+$`\mathbb{Z}`, naturally in the space. -/
 def uliftIntHomologyIso (X : TopCat.{0}) (k : ℕ) :
     (TopCat.toSSet.obj X).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) k ≅
       (TopCat.toSSet.obj X).homology (ModuleCat.of ℤ ℤ) k :=
   ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) k).mapIso uliftIntIso).app X
 
-/-- The identification of singular homology with coefficients in `ULift ℤ` and in `ℤ` is the map
-induced on homology by the coefficient isomorphism `uliftIntIso`. -/
+/-- The identification of singular homology with coefficients in {lean}`ULift ℤ` and in
+$`\mathbb{Z}` is the map induced on homology by the coefficient isomorphism {name}`uliftIntIso`. -/
 theorem uliftIntHomologyIso_hom (X : TopCat.{0}) (k : ℕ) :
     (uliftIntHomologyIso X k).hom =
       ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) k).map uliftIntIso.hom).app X :=
   (rfl)
 
-/-- Changing coefficients from `ULift ℤ` to `ℤ` commutes with the maps induced by continuous
-maps. -/
+/-- Changing coefficients from {lean}`ULift ℤ` to $`\mathbb{Z}` commutes with the maps induced by
+continuous maps. -/
 @[reassoc]
 theorem homologyMap_comp_uliftIntHomologyIso_hom {X Y : TopCat.{0}} (f : X ⟶ Y) (k : ℕ) :
     SSet.homologyMap (TopCat.toSSet.map f) (ModuleCat.of ℤ (ULift.{0} ℤ)) k ≫
@@ -251,8 +263,8 @@ theorem homologyMap_comp_uliftIntHomologyIso_hom {X Y : TopCat.{0}} (f : X ⟶ Y
       (uliftIntHomologyIso X k).hom ≫ SSet.homologyMap (TopCat.toSSet.map f) (ModuleCat.of ℤ ℤ) k :=
   ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) k).map uliftIntIso.hom).naturality f
 
-/-- A continuous map kills a class with coefficients `ULift ℤ` if and only if it kills the
-corresponding class with coefficients `ℤ`. -/
+/-- A continuous map kills a class with coefficients {lean}`ULift ℤ` if and only if it kills the
+corresponding class with coefficients $`\mathbb{Z}`. -/
 theorem homologyMap_apply_eq_zero_iff_uliftIntHomologyIso_hom {X Y : TopCat.{0}} (f : X ⟶ Y)
     (k : ℕ) (x : (TopCat.toSSet.obj X).homology (C := ModuleCat.{0} ℤ)
       (ModuleCat.of ℤ (ULift.{0} ℤ)) k) :
@@ -262,9 +274,10 @@ theorem homologyMap_apply_eq_zero_iff_uliftIntHomologyIso_hom {X Y : TopCat.{0}}
   rw [← (uliftIntHomologyIso Y k).toLinearEquiv.map_eq_zero_iff, Iso.toLinearEquiv_apply,
     ← ModuleCat.comp_apply, homologyMap_comp_uliftIntHomologyIso_hom, ModuleCat.comp_apply]
 
-/-- **Changing coefficients from `ULift ℤ` to `ℤ` keeps the class of a point.** The identification
-`H₀(X; ULift ℤ) ≅ H₀(X; ℤ)` sends the class of `z` weighted by `r` to the class of `z` weighted by
-the integer `r.down`. -/
+/-- *Changing coefficients from {lean}`ULift ℤ` to $`\mathbb{Z}` keeps the class of a point.* The
+identification $`H_0(X; \operatorname{ULift} \mathbb{Z}) \cong H_0(X; \mathbb{Z})` sends the class
+of {lean}`z` weighted by {lean}`r` to the class of {lean}`z` weighted by the integer {lean}`r.down`.
+-/
 @[simp]
 theorem uliftIntHomologyIso_hom_singularHomology₀Section (X : TopCat.{0}) (z : X)
     (r : ULift.{0} ℤ) :

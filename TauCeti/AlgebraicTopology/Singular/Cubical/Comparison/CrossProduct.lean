@@ -9,40 +9,43 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.TensorModels
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Complex
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical cross product and the simplicial cross product
 
-For a commutative ring `k` and spaces `X` and `Y`, there are two natural chain maps
-`N(X; k) ⊗ N(Y; k) ⟶ C(X × Y; k)` from the tensor product of the normalized cubical chains to
-the simplicial singular chains of the product:
+For a commutative ring $`k` and spaces $`X` and $`Y`, there are two natural chain maps
+$`N(X; k) \otimes N(Y; k) \longrightarrow C(X \times Y; k)` from the tensor product of the
+normalized cubical chains to the simplicial singular chains of the product:
 
-* the cubical cross product `TauCeti.cubicalCrossProduct` followed by the comparison map
-  `TauCeti.cubicalToSingular`;
+* the cubical cross product {name}`TauCeti.cubicalCrossProduct` followed by the comparison map
+  {name}`TauCeti.cubicalToSingular`;
 * the tensor product of two comparison maps followed by the simplicial cross product, the shuffle
-  map of Eilenberg and Mac Lane (`TopCat.shuffle`) with the coefficients `k ⊗ k` identified with
-  `k` by the unitor (`TauCeti.singularCrossProduct`).
+  map of Eilenberg and Mac Lane ({name}`TopCat.shuffle`) with the coefficients $`k \otimes k`
+  identified with $`k` by the unitor ({name}`TauCeti.singularCrossProduct`).
 
 They agree on the augmentation in degree zero, and the singular chains of the product are acyclic on
-the models of the tensor product (`TauCeti.cubicalTensorModelPresentation`), so by the method of
-acyclic models they are naturally chain homotopic
-(`TauCeti.cubicalSingularCrossProductHomotopy`), and equal on homology.
+the models of the tensor product ({name}`TauCeti.cubicalTensorModelPresentation`), so by the method
+of acyclic models they are naturally chain homotopic
+({forward}`TauCeti.cubicalSingularCrossProductHomotopy`), and equal on homology.
 
 ## Main definitions and results
 
-* `TauCeti.cubicalCrossProductToSingular`, `TauCeti.singularCrossProductOfCubical`: the two
-  natural chain maps, on pairs of spaces.
-* `TauCeti.cubicalSingularCrossProductHomotopy`: the chain homotopy between them, natural in both
-  spaces (`TauCeti.cubicalSingularCrossProductHomotopy_hom_naturality`).
-* `TauCeti.homologyMap_cubicalCrossProductToSingularApp_eq_singularCrossProductOfCubicalApp`:
+* {forward}`TauCeti.cubicalCrossProductToSingular`,
+  {forward}`TauCeti.singularCrossProductOfCubical`: the two natural chain maps, on pairs of spaces.
+* {forward}`TauCeti.cubicalSingularCrossProductHomotopy`: the chain homotopy between them, natural
+  in both spaces ({forward}`TauCeti.cubicalSingularCrossProductHomotopy_hom_naturality`).
+* {forward}`TauCeti.homologyMap_cubicalCrossProductToSingularApp_eq_singularCrossProductOfCubicalApp`:
   they have the same map on homology.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII, for the cubical
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII, for the cubical
   cross product and the comparison of the cubical and simplicial chains by acyclic models.
-* S. Eilenberg and S. Mac Lane, *Acyclic models*, Amer. J. Math. 75 (1953).
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953), for the
+* S. Eilenberg and S. Mac Lane, _Acyclic models_, Amer. J. Math. 75 (1953).
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953), for the
   shuffle map.
 -/
 
@@ -95,7 +98,7 @@ def cubicalCrossProductToSingular : cubicalTensor k ⟶ singularChainsProduct k 
       ((congrArg (_ ≫ ·) ((cubicalToSingular k).naturality (f.1 ⊗ₘ f.2))).trans
         (Category.assoc _ _ _).symm)
 
-/-- The component of `cubicalCrossProductToSingular` at a pair of spaces. -/
+/-- The component of {name}`cubicalCrossProductToSingular` at a pair of spaces. -/
 @[simp]
 theorem cubicalCrossProductToSingular_app (X Y : TopCat.{u}) :
     (cubicalCrossProductToSingular k).app (X, Y) = cubicalCrossProductToSingularApp k X Y :=
@@ -114,14 +117,14 @@ def singularCrossProductOfCubical : cubicalTensor k ⟶ singularChainsProduct k 
       ← tensorHom_comp_tensorHom_assoc, singularCrossProduct_naturality, Category.assoc]
     rfl
 
-/-- The component of `singularCrossProductOfCubical` at a pair of spaces. -/
+/-- The component of {name}`singularCrossProductOfCubical` at a pair of spaces. -/
 @[simp]
 theorem singularCrossProductOfCubical_app (X Y : TopCat.{u}) :
     (singularCrossProductOfCubical k).app (X, Y) = singularCrossProductOfCubicalApp k X Y :=
   (rfl)
 
 /-- The augmentation of the image of the generators of degree zero under the cubical cross product
-followed by the comparison is `1`. -/
+followed by the comparison is $`1`. -/
 private theorem singularAugment_cubicalCrossProductToSingular_gen (i : BidegreeIndex 0) :
     singularAugment k ((cubicalBidegreeModel.{u} 0 i).1 ⊗ (cubicalBidegreeModel.{u} 0 i).2)
       (((cubicalCrossProductToSingular k).app (cubicalBidegreeModel.{u} 0 i)).f 0
@@ -143,7 +146,7 @@ private theorem singularAugment_cubicalCrossProductToSingular_gen (i : BidegreeI
     (NormalizedCubicalChain.augment_ofCube k _)
 
 /-- The augmentation of the tensor product of the comparison maps followed by the simplicial
-cross product, on the tensor product of two identity `0`-cubes, is `1`. -/
+cross product, on the tensor product of two identity $`0`-cubes, is $`1`. -/
 private theorem singularAugment_singularCrossProduct_zeroCube :
     singularAugment k (cubeModel.{u} 0 ⊗ cubeModel.{u} 0)
       ((singularCrossProduct k (cubeModel.{u} 0) (cubeModel.{u} 0)).f 0
@@ -163,7 +166,7 @@ private theorem singularAugment_singularCrossProduct_zeroCube :
     ((singularAugment_singularCrossProduct k _ _ _ _ 1 1).trans (one_mul 1))
 
 /-- The augmentation of the image of the generators of degree zero under the tensor product of the
-comparison maps followed by the simplicial cross product is `1`. -/
+comparison maps followed by the simplicial cross product is $`1`. -/
 private theorem singularAugment_singularCrossProductOfCubical_gen (i : BidegreeIndex 0) :
     singularAugment k ((cubicalBidegreeModel.{u} 0 i).1 ⊗ (cubicalBidegreeModel.{u} 0 i).2)
       (((singularCrossProductOfCubical k).app (cubicalBidegreeModel.{u} 0 i)).f 0
@@ -186,10 +189,10 @@ theorem singularAugment_cubicalCrossProductToSingular_eq_singularCrossProductOfC
     (fun i ↦ (singularAugment_cubicalCrossProductToSingular_gen k i).trans
       (singularAugment_singularCrossProductOfCubical_gen k i).symm) X x
 
-/-- **The cubical and the simplicial cross product are naturally chain homotopic**: the cubical
-cross product followed by the comparison map and the tensor product of the two comparison maps
-followed by the simplicial cross product, `N(X; k) ⊗ N(Y; k) ⟶ C(X × Y; k)`, are chain homotopic.
-The homotopy is natural in both spaces. -/
+/-- *The cubical and the simplicial cross product are naturally chain homotopic*: the cubical cross
+product followed by the comparison map and the tensor product of the two comparison maps followed by
+the simplicial cross product, $`N(X; k) \otimes N(Y; k) \longrightarrow C(X \times Y; k)`, are chain
+homotopic. The homotopy is natural in both spaces. -/
 def cubicalSingularCrossProductHomotopy (X Y : TopCat.{u}) :
     Homotopy (cubicalCrossProductToSingularApp k X Y) (singularCrossProductOfCubicalApp k X Y) :=
   (cubicalTensorModelPresentation.{u} k).homotopy
@@ -210,7 +213,7 @@ theorem cubicalSingularCrossProductHomotopy_hom_naturality {X X' Y Y' : TopCat.{
     (singularAugment_cubicalCrossProductToSingular_eq_singularCrossProductOfCubical k)
     ((f, g) : (X, Y) ⟶ (X', Y')) i j
 
-/-- **The cubical cross product is the simplicial cross product on homology**: the cubical cross
+/-- *The cubical cross product is the simplicial cross product on homology*: the cubical cross
 product followed by the comparison map and the tensor product of the two comparison maps followed by
 the simplicial cross product induce the same map on homology. -/
 theorem homologyMap_cubicalCrossProductToSingularApp_eq_singularCrossProductOfCubicalApp

@@ -6,40 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative classes with local coefficients, computed on chains of the ambient space
 
-Let `(X, A)` be a topological pair and `L` a local coefficient system on `X`. A class of the
-relative cubical homology `Hₙ(X, A; L)` (`TopPair.twistedCubicalHomology`) is represented by a
-normalized cubical chain `c` of `X` with coefficients in `L` whose image in the relative chains is a
-relative cycle. This file computes the operations of relative homology on such representatives, so
-that chain-level identities in `X`, typically congruences modulo the chains of `A`, can be read in
-relative homology.
+Let $`(X, A)` be a topological pair and $`L` a local coefficient system on $`X`. A class of the
+relative cubical homology $`H_n(X, A; L)` ({name}`TopPair.twistedCubicalHomology`) is represented by
+a normalized cubical chain $`c` of $`X` with coefficients in $`L` whose image in the relative chains
+is a relative cycle. This file computes the operations of relative homology on such representatives,
+so that chain-level identities in $`X`, typically congruences modulo the chains of $`A`, can be read
+in relative homology.
 
-* The chains of `A` vanish in the relative chains
-  (`TopPair.twistedCubicalChainComplexπ_f_map_eq_zero`), so two chains of `X` whose difference is a
-  chain of `A` have the same image there
-  (`TopPair.twistedCubicalChainComplexπ_f_eq_of_sub_mem_range`).
-* **The connecting morphism on a representative.** If `c` represents a relative class and its
-  boundary is the image of a cycle `z` of `A`, the connecting morphism
-  `Hₙ₊₁(X, A; L) ⟶ Hₙ(A; L|_A)` sends the class of `c` to the class of `z`
-  (`TopPair.twistedCubicalHomologyδ_homologyπ`).
-* **The map to relative homology and a change of coefficients on a representative.** For a cycle
-  `z` of `X` and a morphism of local systems `η : L ⟶ K`, the image of the class of `z` in
-  `Hₙ(X, A; K)` is the class of any relative cycle lifted by the chain `η z`
-  (`TopPair.homologyMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalHomologyπ`).
+* The chains of $`A` vanish in the relative chains
+  ({forward}`TopPair.twistedCubicalChainComplexπ_f_map_eq_zero`), so two chains of $`X` whose
+  difference is a chain of $`A` have the same image there
+  ({forward}`TopPair.twistedCubicalChainComplexπ_f_eq_of_sub_mem_range`).
+* *The connecting morphism on a representative.* If $`c` represents a relative class and its
+  boundary is the image of a cycle $`z` of $`A`, the connecting morphism
+  $`H_{n+1}(X, A; L) \longrightarrow H_n(A; L|_A)` sends the class of $`c` to the class of $`z`
+  ({forward}`TopPair.twistedCubicalHomologyδ_homologyπ`).
+* *The map to relative homology and a change of coefficients on a representative.* For a cycle $`z`
+  of $`X` and a morphism of local systems $`\eta : L \longrightarrow K`, the image of the class of
+  $`z` in $`H_n(X, A; K)` is the class of any relative cycle lifted by the chain $`\eta z`
+  ({forward}`TopPair.homologyMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalHomologyπ`).
 
-These are the local-coefficient forms of `TopPair.IsCubicalRepresentative.cubicalHomologyδ_eq` and
-`TopPair.homologyMap_homologyπ_eq_of_isCubicalRepresentative` for constant coefficients.
+These are the local-coefficient forms of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision")}`TopPair.IsCubicalRepresentative.cubicalHomologyδ_eq`
+and {name}`TopPair.homologyMap_homologyπ_eq_of_isCubicalRepresentative` for constant coefficients.
 
 ## Main results
 
-* `TopPair.twistedCubicalChainComplexπ_f_eq_of_sub_mem_range`: chains of `X` congruent modulo the
-  chains of `A` have the same relative chain.
-* `TopPair.twistedCubicalHomologyδ_homologyπ`: the connecting morphism on a representative.
-* `TopPair.homologyMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalHomologyπ`: the map
-  to relative homology followed by a change of coefficients, on a representative.
+* {forward}`TopPair.twistedCubicalChainComplexπ_f_eq_of_sub_mem_range`: chains of $`X` congruent
+  modulo the chains of $`A` have the same relative chain.
+* {forward}`TopPair.twistedCubicalHomologyδ_homologyπ`: the connecting morphism on a representative.
+* {forward}`TopPair.homologyMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalHomologyπ`:
+  the map to relative homology followed by a change of coefficients, on a representative.
 -/
 
 public section
@@ -55,8 +59,8 @@ namespace TopPair
 variable {R : Type u} [Ring R] {P : TopPair.{v}}
   {L : LocalCoefficientSystem.{u, v, max v w} R P.fst}
 
-/-- A chain of the subspace of a pair, with coefficients in the restriction of `L`, vanishes in the
-relative chains with coefficients in `L`. -/
+/-- A chain of the subspace of a pair, with coefficients in the restriction of {lean}`L`, vanishes
+in the relative chains with coefficients in {lean}`L`. -/
 @[simp]
 theorem twistedCubicalChainComplexπ_f_map_eq_zero {n : ℕ}
     (y : (P.subspaceSystem L).NormalizedTwistedCubicalChain n) :
@@ -79,10 +83,11 @@ theorem twistedCubicalChainComplexπ_f_eq_of_sub_mem_range {n : ℕ}
   rw [hy] at h₀
   exact sub_eq_zero.1 ((map_sub ((P.twistedCubicalChainComplexπ L).f n).hom c c').symm.trans h₀)
 
-/-- **The connecting morphism on a representative.** Let `r` be a relative cycle of the pair
-`(X, A)` with coefficients in `L`, lifted by an `(n + 1)`-chain `c` of `X`, and `z` an `n`-cycle of
-`A` whose image in `X` is the boundary of `c`. Then the connecting morphism
-`Hₙ₊₁(X, A; L) ⟶ Hₙ(A; L|_A)` sends the class of `r` to the class of `z`. -/
+/-- *The connecting morphism on a representative.* Let {lean}`r` be a relative cycle of the pair
+$`(X, A)` with coefficients in {lean}`L`, lifted by an $`(n + 1)`-chain {lean}`c` of $`X`, and
+{lean}`z` an {lean}`n`-cycle of $`A` whose image in $`X` is the boundary of {lean}`c`. Then the
+connecting morphism $`H_{n+1}(X, A; L) \longrightarrow H_n(A; L|_A)` sends the class of {lean}`r` to
+the class of {lean}`z`. -/
 theorem twistedCubicalHomologyδ_homologyπ {n : ℕ}
     (r : (P.twistedCubicalChainComplex L).cycles (n + 1))
     (c : L.NormalizedTwistedCubicalChain (n + 1))
@@ -100,11 +105,12 @@ theorem twistedCubicalHomologyδ_homologyπ {n : ℕ}
       simp only [normalizedTwistedCubicalChainComplexMap_f, normalizedTwistedCubicalChainComplex_d]
       exact hz)
 
-/-- **The map to relative homology and a change of coefficients, on a representative.** Let `z` be
-an `n`-cycle of the ambient space of a pair with coefficients in `L`, and `η : L ⟶ K` a morphism of
-local systems. Then the image of the class of `z` in `Hₙ(X, A; L)`, followed by the change of
-coefficients `Hₙ(X, A; L) ⟶ Hₙ(X, A; K)`, is the class of any relative cycle with coefficients in
-`K` lifted by the chain `η z`. -/
+/-- *The map to relative homology and a change of coefficients, on a representative.* Let {lean}`z`
+be an {lean}`n`-cycle of the ambient space of a pair with coefficients in {lean}`L`, and
+$`\eta : L \longrightarrow K` a morphism of local systems. Then the image of the class of {lean}`z`
+in $`H_n(X, A; L)`, followed by the change of coefficients
+$`H_n(X, A; L) \longrightarrow H_n(X, A; K)`, is the class of any relative cycle with coefficients
+in {lean}`K` lifted by the chain $`\eta z`. -/
 theorem homologyMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalHomologyπ
     {K : LocalCoefficientSystem.{u, v, max v w} R P.fst} (η : L ⟶ K) {n : ℕ}
     (z : L.normalizedTwistedCubicalChainComplex.cycles n)

@@ -14,33 +14,38 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.ULift
 public import TauCeti.AlgebraicTopology.TopologicalSimplex
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 import TauCeti.CategoryTheory.Functor.KanExtension.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open cells, faithfulness, and universe lift of geometric realization
 
-Every point of the geometric realization `|X|` of `X : SSet` has the form `SSet.toTopObjMk x w`
-(`SSet.exists_toTopObjMk`). Comparing `|X|` with the thin geometric realization of
-`X ⋙ TopCat.discrete` (`SSet.toTopIsoGeometricRealization`) gives Milnor's open-cell bijection
-onto nondegenerate simplices and interior coordinates (`SSet.toTopCellEquiv`).
-Evaluating at any interior point (`SSet.toTopObjMk_injective_of_weights_ne_zero`,
-`SSet.toTopObjMk_barycenter_injective`) shows that `sSetTopAdj.unit.app X` is a monomorphism,
-`SSet.toTop` is faithful, and `SSet.toTopPoint` is injective. We also identify realizations of
-constant maps (`SSet.toTop_map_const`) and universe lifts (`SSet.toTopUliftNatIso`,
-`SSet.toTopUliftIso`, `SSet.toTopUliftHomeomorph`).
+Every point of the geometric realization $`|X|` of {forward_lean}`(X : SSet)` has the form
+{forward_lean}`SSet.toTopObjMk x w` ({forward}`SSet.exists_toTopObjMk`). Comparing $`|X|` with the
+thin geometric realization of $`X` composed with {name}`TopCat.discrete`
+({forward}`SSet.toTopIsoGeometricRealization`) gives Milnor's open-cell bijection onto nondegenerate
+simplices and interior coordinates ({forward}`SSet.toTopCellEquiv`). Evaluating at any interior
+point ({forward}`SSet.toTopObjMk_injective_of_weights_ne_zero`,
+{forward}`SSet.toTopObjMk_barycenter_injective`) shows that {forward_lean}`sSetTopAdj.unit.app X` is
+a monomorphism, {name}`SSet.toTop` is faithful, and {name}`SSet.toTopPoint` is injective. We also
+identify realizations of constant maps ({forward}`SSet.toTop_map_const`) and universe lifts
+({forward}`SSet.toTopUliftNatIso`, {forward}`SSet.toTopUliftIso`,
+{forward}`SSet.toTopUliftHomeomorph`).
 
 Two representatives of a point with all coordinates nonzero are degeneracies of a common
 nondegenerate simplex, along epimorphisms carrying their coordinates to the same point
-(`SSet.exists_map_eq_of_toTopObjMk_eq`). The realization `|X|` carries the quotient topology of the
-disjoint union of the topological simplices of its simplices
-(`SSet.isQuotientMap_sigma_toTopObjMk`), and of those of its nondegenerate simplices
-(`SSet.isQuotientMap_sigma_nonDegenerate_toTopObjMk`). So it is compact when `X` has finitely many
-nondegenerate simplices (`SSet.compactSpace_toTop_of_finite`).
+({forward}`SSet.exists_map_eq_of_toTopObjMk_eq`). The realization $`|X|` carries the quotient
+topology of the disjoint union of the topological simplices of its simplices
+({forward}`SSet.isQuotientMap_sigma_toTopObjMk`), and of those of its nondegenerate simplices
+({forward}`SSet.isQuotientMap_sigma_nonDegenerate_toTopObjMk`). So it is compact when $`X` has
+finitely many nondegenerate simplices ({forward}`SSet.compactSpace_toTop_of_finite`).
 
 ## References
 
-* J. Milnor, *The geometric realization of a semi-simplicial complex*, Ann. of Math. (2) 65
+* J. Milnor, _The geometric realization of a semi-simplicial complex_, Ann. of Math. (2) 65
   (1957), 357–362, Lemma 1.
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Section I.2.
 -/
 
@@ -56,11 +61,13 @@ section Points
 
 variable {X : SSet.{u}}
 
-/-- On a `0`-simplex, `toTopObjMk` is independent of the coordinates and equals `toTopPoint`. -/
+/-- On a $`0`-simplex, {name}`toTopObjMk` is independent of the coordinates and equals
+{name}`toTopPoint`. -/
 @[simp] lemma toTopObjMk_zero (x : X _⦋0⦌) (w : StdSimplex ℝ (Fin 1)) :
     toTopObjMk x w = toTopPoint x := (toTopPoint_eq_toTopObjMk x w).symm
 
-/-- At `StdSimplex.single i`, `toTopObjMk x` gives the realized `i`-th vertex of `x`. -/
+/-- At {lean}`(StdSimplex.single i : StdSimplex ℝ (Fin (n + 1)))`, {lean}`toTopObjMk x` gives the
+realized {lean}`i`-th vertex of {lean}`x`. -/
 @[simp] lemma toTopObjMk_single {n : ℕ} (x : X _⦋n⦌) (i : Fin (n + 1)) :
     toTopObjMk x (StdSimplex.single i) =
       toTopPoint (X.map (SimplexCategory.const ⦋0⦌ ⦋n⦌ i).op x) := by
@@ -69,8 +76,8 @@ variable {X : SSet.{u}}
     rw [StdSimplex.map_single]; rfl
   rw [hs, ← toTopObjMk_map, toTopObjMk_zero]
 
-/-- Evaluating `⦋n⦌.toTopHomeo` on a realized simplex `x` of `Δ[n]` pushes forward barycentric
-coordinates along `stdSimplex.objEquiv x`. -/
+/-- Evaluating {lean}`⦋n⦌.toTopHomeo` on a realized simplex {lean}`x` of $`\Delta[n]` pushes forward
+barycentric coordinates along {lean}`stdSimplex.objEquiv x`. -/
 @[simp] lemma stdSimplex.toTopHomeo_toTopObjMk {m n : ℕ} (x : (Δ[n] : SSet.{u}) _⦋m⦌)
     (w : StdSimplex ℝ (Fin (m + 1))) :
     ⦋n⦌.toTopHomeo.{u} (toTopObjMk x w) = w.map (stdSimplex.objEquiv.{u} x) := by
@@ -79,8 +86,9 @@ coordinates along `stdSimplex.objEquiv x`. -/
     Equiv.symm_apply_apply, SimplexCategory.toTopHomeo_naturality_apply,
     Homeomorph.apply_symm_apply]
 
-/-- Two points of `|Δ[k]|`, given by simplices `θ` and `θ'` and coordinates `v` and `v'`, are equal
-exactly when `θ` and `θ'` push `v` and `v'` forward to the same coordinates. -/
+/-- Two points of $`|\Delta[k]|`, given by simplices {lean}`θ` and {lean}`θ'` and coordinates
+{lean}`v` and {lean}`v'`, are equal exactly when {lean}`θ` and {lean}`θ'` push {lean}`v` and
+{lean}`v'` forward to the same coordinates. -/
 lemma stdSimplex.toTopObjMk_objEquiv_symm_eq_iff {k m m' : ℕ} {θ : ⦋m⦌ ⟶ ⦋k⦌}
     {θ' : ⦋m'⦌ ⟶ ⦋k⦌} {v : StdSimplex ℝ (Fin (m + 1))} {v' : StdSimplex ℝ (Fin (m' + 1))} :
     toTopObjMk (stdSimplex.objEquiv.symm θ : (Δ[k] : SSet.{u}) _⦋m⦌) v =
@@ -88,7 +96,8 @@ lemma stdSimplex.toTopObjMk_objEquiv_symm_eq_iff {k m m' : ℕ} {θ : ⦋m⦌ �
   rw [← ⦋k⦌.toTopHomeo.{u}.injective.eq_iff, stdSimplex.toTopHomeo_toTopObjMk,
     stdSimplex.toTopHomeo_toTopObjMk, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- `SSet.const y` realizes to `TopCat.const (toTopPoint y)` (dual to `TopCat.toSSet_map_const`). -/
+/-- {lean}`SSet.const y` realizes to {lean}`TopCat.const (toTopPoint y)` (dual to
+{name}`TopCat.toSSet_map_const`). -/
 @[simp] lemma toTop_map_const (X : SSet.{u}) {Y : SSet.{u}} (y : Y _⦋0⦌) :
     toTop.map (SSet.const (X := X) y) = TopCat.const (X := |X|) (toTopPoint y) :=
   toTop_hom_ext fun _ _ _ ↦ by
@@ -161,8 +170,8 @@ private lemma toTopFromGeometricRealizationHom_ι {X : SSet.{u}} {n : ℕ}
       toTopObjMk x t.down :=
   SimplicialObject.geometricRealization.desc_ι _ _ n (x, t)
 
-/-- The geometric realization `|X|` is isomorphic in `TopCat` to the thin geometric realization of
-`X` viewed as a discrete simplicial space `X ⋙ TopCat.discrete`. -/
+/-- The geometric realization $`|X|` is isomorphic in {name}`TopCat` to the thin geometric
+realization of {lean}`X` viewed as a discrete simplicial space {lean}`X ⋙ TopCat.discrete`. -/
 noncomputable def toTopIsoGeometricRealization (X : SSet.{u}) :
     |X| ≅ SimplicialObject.geometricRealization (X ⋙ TopCat.discrete) where
   hom := toTopToGeometricRealizationHom X
@@ -189,7 +198,7 @@ lemma toTopIsoGeometricRealization_inv_ι {X : SSet.{u}} {n : ℕ}
       toTopObjMk x t.down :=
   toTopFromGeometricRealizationHom_ι x t
 
-/-- Every point of `|X|` lies in the image of `toTopObjMk` for some simplex of `X`. -/
+/-- Every point of $`|X|` lies in the image of {name}`toTopObjMk` for some simplex of {lean}`X`. -/
 lemma exists_toTopObjMk {X : SSet.{u}} (p : |X|) :
     ∃ (n : ℕ) (x : X _⦋n⦌) (w : StdSimplex ℝ (Fin (n + 1))), p = toTopObjMk x w := by
   obtain ⟨n, x, t, ht⟩ := SimplicialObject.geometricRealization.ι_jointly_surjective
@@ -198,19 +207,19 @@ lemma exists_toTopObjMk {X : SSet.{u}} (p : |X|) :
   rw [← toTopIsoGeometricRealization_inv_ι x t, ht, ← ConcreteCategory.comp_apply,
     Iso.hom_inv_id, TopCat.id_app]
 
-/-- The geometric realization `|X|` is nonempty if and only if `X` has a `0`-simplex. -/
+/-- The geometric realization $`|X|` is nonempty if and only if {lean}`X` has a $`0`-simplex. -/
 @[simp] lemma nonempty_toTop_iff (X : SSet.{u}) : Nonempty |X| ↔ X.Nonempty :=
   ⟨fun ⟨p⟩ ↦ let ⟨_, x, _, _⟩ := exists_toTopObjMk p; .mk x, fun ⟨x⟩ ↦ ⟨toTopPoint x⟩⟩
 
-/-- The geometric realization `|X|` is empty if and only if `X` has no `0`-simplices. -/
+/-- The geometric realization $`|X|` is empty if and only if {lean}`X` has no $`0`-simplices. -/
 @[simp] lemma isEmpty_toTop_iff (X : SSet.{u}) : IsEmpty |X| ↔ IsEmpty (X _⦋0⦌) := by
   rw [← not_nonempty_iff, nonempty_toTop_iff, SSet.Nonempty, not_nonempty_iff]
 
 /-- Milnor's open-cell bijection
-`|X| ≃ SimplicialObject.geometricRealization.NormalForm (X ⋙ TopCat.discrete)` onto pairs of a
-nondegenerate simplex of `X` and an interior point of the standard simplex, obtained by
-transporting `SimplicialObject.geometricRealization.NormalForm.realizationEquiv` along
-`toTopIsoGeometricRealization X`. -/
+{lean}`|X| ≃ SimplicialObject.geometricRealization.NormalForm (X ⋙ TopCat.discrete)` onto pairs of a
+nondegenerate simplex of {lean}`X` and an interior point of the standard simplex, obtained by
+transporting {name}`SimplicialObject.geometricRealization.NormalForm.realizationEquiv` along
+{lean}`toTopIsoGeometricRealization X`. -/
 noncomputable def toTopCellEquiv (X : SSet.{u}) :
     |X| ≃ SimplicialObject.geometricRealization.NormalForm (X ⋙ TopCat.discrete) :=
   (TopCat.homeoOfIso (toTopIsoGeometricRealization X)).toEquiv.trans
@@ -241,10 +250,11 @@ noncomputable def toTopCellEquiv (X : SSet.{u}) :
     (X ⋙ TopCat.discrete) hx (SimplexCategory.mem_toTopInterior_iff.2 hw)
   rwa [← SimplicialObject.geometricRealization.NormalForm.realizationEquiv_symm_apply] at hnf
 
-/-- If `toTopObjMk x w = toTopObjMk x' w'` with all coordinates of `w` and `w'` nonzero, then `x`
-and `x'` are degeneracies of a common nondegenerate simplex `x₀`: there are epimorphisms `π` and
-`π'` with `X.map π.op x₀ = x` and `X.map π'.op x₀ = x'`, and they carry `w` and `w'` to the same
-coordinates. Both representatives lie in the open cell of `x₀` (`SSet.toTopCellEquiv`). -/
+/-- If {lean}`toTopObjMk x w = toTopObjMk x' w'` with all coordinates of {lean}`w` and {lean}`w'`
+nonzero, then {lean}`x` and {lean}`x'` are degeneracies of a common nondegenerate simplex $`x_0`:
+there are epimorphisms $`\pi` and $`\pi'` with $`X(\pi^{\mathrm{op}})(x_0) = x` and
+$`X(\pi'^{\mathrm{op}})(x_0) = x'`, and they carry {lean}`w` and {lean}`w'` to the same coordinates.
+Both representatives lie in the open cell of $`x_0` ({name}`SSet.toTopCellEquiv`). -/
 lemma exists_map_eq_of_toTopObjMk_eq {X : SSet.{u}} {n n' : ℕ} {x : X _⦋n⦌} {x' : X _⦋n'⦌}
     {w : StdSimplex ℝ (Fin (n + 1))} {w' : StdSimplex ℝ (Fin (n' + 1))}
     (hw : ∀ j, w.weights j ≠ 0) (hw' : ∀ j, w'.weights j ≠ 0)
@@ -266,46 +276,48 @@ lemma exists_map_eq_of_toTopObjMk_eq {X : SSet.{u}} {n n' : ℕ} {x : X _⦋n⦌
   obtain rfl : x₀ = x₀' := Subtype.ext (congrArg Subtype.val hsimp)
   exact ⟨k, x₀, π, π', hπ, hπ', rfl, rfl, congrArg (fun t ↦ t.val.down) hp⟩
 
-/-- Evaluating `toTopObjMk · w` at any interior point `w` of `StdSimplex ℝ (Fin (n + 1))` is
-injective on `n`-simplices. -/
+/-- Evaluating {lean}`fun x : X _⦋n⦌ ↦ toTopObjMk x w` at any interior point {lean}`w` of
+{lean}`StdSimplex ℝ (Fin (n + 1))` is injective on {lean}`n`-simplices. -/
 theorem toTopObjMk_injective_of_weights_ne_zero (X : SSet.{u}) {n : ℕ}
     {w : StdSimplex ℝ (Fin (n + 1))} (hw : ∀ j, w.weights j ≠ 0) :
     Function.Injective fun x : X _⦋n⦌ ↦ toTopObjMk x w := fun x₁ x₂ h ↦ by
   obtain ⟨k, x₀, π₁, π₂, -, -, rfl, rfl, hπ⟩ := exists_map_eq_of_toTopObjMk_eq hw hw h
   rw [SimplexCategory.eq_of_stdSimplex_map_eq_of_weights_ne_zero hw hπ]
 
-/-- Evaluating `toTopObjMk · StdSimplex.barycenter` on `n`-simplices is injective. -/
+/-- Evaluating
+{lean}`fun x : X _⦋n⦌ ↦ toTopObjMk x (StdSimplex.barycenter (K := ℝ) (M := Fin (n + 1)))` on
+{lean}`n`-simplices is injective. -/
 theorem toTopObjMk_barycenter_injective (X : SSet.{u}) (n : ℕ) :
     Function.Injective fun x : X _⦋n⦌ ↦
       toTopObjMk x (StdSimplex.barycenter (K := ℝ) (M := Fin (n + 1))) :=
   toTopObjMk_injective_of_weights_ne_zero X fun _ ↦ by
     rw [StdSimplex.weights_barycenter_apply, Fintype.card_fin]; positivity
 
-/-- The unit `X ⟶ Sing |X|` of `sSetTopAdj` is componentwise injective. -/
+/-- The unit $`X \to \operatorname{Sing}|X|` of {name}`sSetTopAdj` is componentwise injective. -/
 theorem sSetTopAdj_unit_app_app_injective (X : SSet.{u}) (m : SimplexCategoryᵒᵖ) :
     Function.Injective ((sSetTopAdj.unit.app X).app m) := by
   rcases m with ⟨⟨n⟩⟩
   exact fun _ _ h ↦ toTopObjMk_barycenter_injective X n (by simp only [toTopObjMk_def, h])
 
-/-- The unit `X ⟶ Sing |X|` of `sSetTopAdj` is a monomorphism. -/
+/-- The unit $`X \to \operatorname{Sing}|X|` of {name}`sSetTopAdj` is a monomorphism. -/
 instance mono_sSetTopAdj_unit_app (X : SSet.{u}) : Mono (sSetTopAdj.unit.app X) := by
   rw [NatTrans.mono_iff_mono_app]
   exact fun m ↦ (mono_iff_injective _).2 (sSetTopAdj_unit_app_app_injective X m)
 
-/-- The geometric realization functor `SSet.toTop` is faithful. -/
+/-- The geometric realization functor {name}`SSet.toTop` is faithful. -/
 instance : toTop.{u}.Faithful := sSetTopAdj.faithful_L_of_mono_unit_app
 
-/-- Distinct `0`-simplices of `X` map to distinct points of `|X|`. -/
+/-- Distinct $`0`-simplices of {lean}`X` map to distinct points of $`|X|`. -/
 theorem toTopPoint_injective (X : SSet.{u}) : Function.Injective (toTopPoint (X := X)) :=
   fun _ _ h ↦ toTopObjMk_barycenter_injective X 0 (by simpa using h)
 
 @[simp] lemma toTopPoint_inj {X : SSet.{u}} {x₁ x₂ : X _⦋0⦌} :
     toTopPoint x₁ = toTopPoint x₂ ↔ x₁ = x₂ := (toTopPoint_injective X).eq_iff
 
-/-- `|X|` carries the quotient topology of the disjoint union, over the simplices `s` of `X`, of
-the topological simplices that `SSet.toTopObjMk s.simplex` maps into it. This is
-`SimplicialObject.geometricRealization.isQuotientMap_sigma` for `X ⋙ TopCat.discrete`, transported
-along `SSet.toTopIsoGeometricRealization`. -/
+/-- $`|X|` carries the quotient topology of the disjoint union, over the simplices $`s` of
+{lean}`X`, of the topological simplices that {name}`SSet.toTopObjMk` of the simplex of $`s` maps
+into it. This is {name}`SimplicialObject.geometricRealization.isQuotientMap_sigma` for
+{lean}`X ⋙ TopCat.discrete`, transported along {name}`SSet.toTopIsoGeometricRealization`. -/
 theorem isQuotientMap_sigma_toTopObjMk (X : SSet.{u}) :
     Topology.IsQuotientMap fun p : Σ s : X.S, StdSimplex ℝ (Fin (s.dim + 1)) ↦
       toTopObjMk p.1.simplex p.2 := by
@@ -323,10 +335,11 @@ theorem isQuotientMap_sigma_toTopObjMk (X : SSet.{u}) :
   funext p
   exact (toTopIsoGeometricRealization_inv_ι p.2.1 p.2.2).symm
 
-/-- `|X|` carries the quotient topology of the disjoint union, over the nondegenerate simplices `s`
-of `X`, of the topological simplices that `SSet.toTopObjMk s.simplex` maps into it. Every simplex
-is a degeneracy `X.map π.op y` of a nondegenerate simplex `y`, so its chart in
-`SSet.isQuotientMap_sigma_toTopObjMk` is the chart of `y` after `StdSimplex.map π`. -/
+/-- $`|X|` carries the quotient topology of the disjoint union, over the nondegenerate simplices
+$`s` of {lean}`X`, of the topological simplices that {name}`SSet.toTopObjMk` of the simplex of $`s`
+maps into it. Every simplex is a degeneracy $`X(\pi^{\mathrm{op}})(y)` of a nondegenerate simplex
+$`y`, so its chart in {name}`SSet.isQuotientMap_sigma_toTopObjMk` is the chart of $`y` after the map
+induced by $`\pi` ({name}`StdSimplex.map`). -/
 theorem isQuotientMap_sigma_nonDegenerate_toTopObjMk (X : SSet.{u}) :
     Topology.IsQuotientMap fun p : Σ s : X.N, StdSimplex ℝ (Fin (s.dim + 1)) ↦
       toTopObjMk p.1.simplex p.2 := by
@@ -345,14 +358,15 @@ theorem isQuotientMap_sigma_nonDegenerate_toTopObjMk (X : SSet.{u}) :
 
 /-- The realization of a simplicial set with finitely many nondegenerate simplices is compact: it
 is the image of the disjoint union of their finitely many topological simplices
-(`SSet.isQuotientMap_sigma_nonDegenerate_toTopObjMk`). -/
+({name}`SSet.isQuotientMap_sigma_nonDegenerate_toTopObjMk`). -/
 instance compactSpace_toTop_of_finite (X : SSet.{u}) [X.Finite] : CompactSpace |X| :=
   have : Finite X.N := ‹X.Finite›.finite
   (isQuotientMap_sigma_nonDegenerate_toTopObjMk X).surjective.compactSpace
     (isQuotientMap_sigma_nonDegenerate_toTopObjMk X).continuous
 
-/-- Every point of `|X|` is `toTopObjMk x w` for a nondegenerate simplex `x` and coordinates `w`
-that are all nonzero, given by the open cell of the point (`SSet.toTopCellEquiv`). -/
+/-- Every point of $`|X|` is {forward_lean}`toTopObjMk x w` for a nondegenerate simplex $`x` and
+coordinates $`w` that are all nonzero, given by the open cell of the point
+({name}`SSet.toTopCellEquiv`). -/
 lemma exists_toTopObjMk_weights_ne_zero {X : SSet.{u}} (p : |X|) :
     ∃ (n : ℕ) (x : X _⦋n⦌) (w : StdSimplex ℝ (Fin (n + 1))),
       x ∈ X.nonDegenerate n ∧ (∀ j, w.weights j ≠ 0) ∧ p = toTopObjMk x w := by
@@ -385,7 +399,8 @@ private local instance :
       (𝟙 (stdSimplex.{u} ⋙ toTop.{u} ⋙ TopCat.uliftFunctor.{v, u})) :=
   Functor.IsDense.isLeftKanExtension_id stdSimplex.{u} (toTop.{u} ⋙ TopCat.uliftFunctor.{v, u})
 
-/-- Natural isomorphism `|uliftFunctor.obj ·| ≅ uliftFunctor.obj |·|`. -/
+/-- Natural isomorphism
+$`|\operatorname{uliftFunctor}(\cdot)| \cong \operatorname{uliftFunctor}(|\cdot|)`. -/
 noncomputable def toTopUliftNatIso :
     uliftFunctor.{v, u} ⋙ toTop.{max u v} ≅ toTop.{u} ⋙ TopCat.uliftFunctor.{v, u} :=
   Functor.leftKanExtensionUniqueOfIso
@@ -393,8 +408,9 @@ noncomputable def toTopUliftNatIso :
     toTopUliftRestrictIso.{v, u}
     (toTop.{u} ⋙ TopCat.uliftFunctor.{v, u}) (𝟙 _)
 
-/-- Geometric realization of a universe-lifted simplicial set is isomorphic in `TopCat` to the
-universe lift of its geometric realization (see `SSet.toTopUliftNatIso` for naturality in `X`). -/
+/-- Geometric realization of a universe-lifted simplicial set is isomorphic in {name}`TopCat` to the
+universe lift of its geometric realization (see {name}`SSet.toTopUliftNatIso` for naturality in
+{lean}`X`). -/
 noncomputable def toTopUliftIso (X : SSet.{u}) :
     |uliftFunctor.{v, u}.obj X| ≅ TopCat.uliftFunctor.{v, u}.obj |X| :=
   toTopUliftNatIso.{v, u}.app X
@@ -478,8 +494,8 @@ lemma toTopUliftIso_inv_uliftFunctorObjHomeo_toTopPoint {X : SSet.{u}} (x : X _�
   rw [toTopPoint_eq_toTopObjMk x default, toTopUliftIso_inv_uliftFunctorObjHomeo_toTopObjMk,
     toTopObjMk_zero]
 
-/-- Homeomorphism `|X| ≃ₜ |uliftFunctor.obj X|` between the geometric realization of `X` and the
-geometric realization of its universe lift, matching `TopCat.uliftFunctorObjHomeo`. -/
+/-- Homeomorphism {lean}`|X| ≃ₜ |uliftFunctor.obj X|` between the geometric realization of {lean}`X`
+and the geometric realization of its universe lift, matching {name}`TopCat.uliftFunctorObjHomeo`. -/
 noncomputable def toTopUliftHomeomorph (X : SSet.{u}) :
     |X| ≃ₜ |uliftFunctor.{v, u}.obj X| :=
   |X|.uliftFunctorObjHomeo.trans (TopCat.homeoOfIso (toTopUliftIso.{v, u} X)).symm

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.Subdivision.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 
+set_option doc.verso true
+
 /-!
 # Realization of subdivided simplex boundaries
 

@@ -13,30 +13,33 @@ import all TauCeti.AlgebraicTopology.Singular.Relative
 public import TauCeti.AlgebraicTopology.Singular.Relative
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonempty
 public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative singular homology of a space modulo the empty subspace
 
-This file identifies the relative singular chains of `(X, ∅)` with the ordinary singular
-chains of `X`.  The quotient map supplies the comparison, naturally in `X`, and applying homology
+This file identifies the relative singular chains of $`(X, \emptyset)` with the ordinary singular
+chains of $`X`.  The quotient map supplies the comparison, naturally in $`X`, and applying homology
 gives the corresponding natural isomorphism between ordinary and relative singular homology.
 
 This is the quotient-chain comparison for the empty subspace, following the relative singular
-chain construction in Eilenberg--Steenrod, *Foundations of Algebraic Topology*, Chapters I--III.
+chain construction in Eilenberg--Steenrod, _Foundations of Algebraic Topology_, Chapters I--III.
 The formal infrastructure is Mathlib's relative simplicial chains: the comparison is the
-quotient natural transformation `SSetPair.chainComplexFunctorπ`, and its invertibility for a
-pair whose subcomplex is empty is Mathlib's `SSetPair.isIso_chainComplexπ`.
+quotient natural transformation {name}`SSetPair.chainComplexFunctorπ`, and its invertibility for a
+pair whose subcomplex is empty is Mathlib's {name}`SSetPair.isIso_chainComplexπ`.
 
 The singular simplicial set of an empty space has no simplices
-(`TopCat.hasDimensionLT_toSSet_of_isEmpty`), so its singular chain modules vanish and are flat,
-yielding degreewise flatness of `C(X; M)` whenever `M` is flat on nonempty `X`
-(`TopCat.flat_singularChainComplex_X`). Likewise the singular simplicial set of the subspace of a
-pair whose subspace is empty has no simplices (`TopPair.hasDimensionLT_toSSetPair_left_of_isEmpty`).
-By Mathlib's `SSetPair.isIso_chainComplexπ` the quotient map `TopPair.singularHomologyπ` from
-ambient to relative singular homology of such a pair is therefore an isomorphism, found by instance
-resolution. Hence a map of pairs with empty subspaces is an isomorphism on ambient homology when
-it is one on relative homology
-(`TopPair.isIso_homologyMap_fst_of_isEmpty`).
+({forward}`TopCat.hasDimensionLT_toSSet_of_isEmpty`), so its singular chain modules vanish and are
+flat, yielding degreewise flatness of $`C(X; M)` whenever $`M` is flat on nonempty $`X`
+({forward}`TopCat.flat_singularChainComplex_X`). Likewise the singular simplicial set of the
+subspace of a pair whose subspace is empty has no simplices
+({forward}`TopPair.hasDimensionLT_toSSetPair_left_of_isEmpty`). By Mathlib's
+{name}`SSetPair.isIso_chainComplexπ` the quotient map {name}`TopPair.singularHomologyπ` from ambient
+to relative singular homology of such a pair is therefore an isomorphism, found by instance
+resolution. Hence a map of pairs with empty subspaces is an isomorphism on ambient homology when it
+is one on relative homology ({forward}`TopPair.isIso_homologyMap_fst_of_isEmpty`).
 -/
 
 public section
@@ -54,8 +57,8 @@ instance TopCat.hasDimensionLT_toSSet_of_isEmpty (X : TopCat.{w}) [IsEmpty X] :
   (SSet.notNonempty_iff_hasDimensionLT_zero _).mp fun ⟨σ⟩ ↦
     isEmptyElim (TopCat.toSSetObj₀Equiv σ)
 
-/-- The singular chain module `C_q(X; M)` is flat whenever `M` is flat on nonempty `X` (for empty
-`X` the chain module is zero, hence flat). -/
+/-- The singular chain module $`C_q(X; M)` is flat whenever {lean}`M` is flat on nonempty {lean}`X`
+(for empty {lean}`X` the chain module is zero, hence flat). -/
 theorem TopCat.flat_singularChainComplex_X {k : Type u} [CommRing k]
     (X : TopCat.{w}) (M : ModuleCat.{max w v} k) (h : Nonempty X → Module.Flat k M) (q : ℕ) :
     Module.Flat k (((TopCat.toSSet.obj X).chainComplex M).X q) := by
@@ -72,7 +75,7 @@ namespace TopPair
 
 variable (C : Type u) [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] (R : C)
 
-/-- The subspace of the pair `(X, ∅)` is empty. -/
+/-- The subspace of the pair $`(X, \emptyset)` is empty. -/
 instance isEmpty_incl_obj_snd (X : TopCat.{w}) : IsEmpty (incl.obj X).snd :=
   inferInstanceAs (IsEmpty PEmpty)
 
@@ -81,13 +84,14 @@ instance hasDimensionLT_toSSetPair_left_of_isEmpty (P : TopPair.{w}) [IsEmpty P.
     (toSSetPair.obj P).left.HasDimensionLT 0 :=
   inferInstanceAs ((TopCat.toSSet.obj P.snd).HasDimensionLT 0)
 
-/-- Ordinary singular chains are the ambient chains of the singular pair associated to `(X, ∅)`. -/
+/-- Ordinary singular chains are the ambient chains of the singular pair associated to
+$`(X, \emptyset)`. -/
 lemma singularChainComplexFunctor_eq_incl_chainComplexFunctorRight :
     (AlgebraicTopology.singularChainComplexFunctor C).obj R =
       (incl ⋙ toSSetPair) ⋙ (SSetPair.chainComplexFunctorRight C).obj R := by
   rfl
 
-/-- Restricting relative singular chains along `TopPair.incl` agrees with restricting relative
+/-- Restricting relative singular chains along {name}`TopPair.incl` agrees with restricting relative
 simplicial chains along the singular-pair functor. -/
 lemma incl_comp_singularChainComplexFunctor_eq :
     incl ⋙ (singularChainComplexFunctor C).obj R =
@@ -96,8 +100,8 @@ lemma incl_comp_singularChainComplexFunctor_eq :
   · exact fun X Y f ↦ singularChainComplexFunctor_obj_map (C := C)
       (incl.obj X) (incl.obj Y) (incl.map f) R
 
-/-- The quotient map from ordinary singular chains to the relative singular chains of `(X, ∅)`,
-as a natural transformation in `X`. -/
+/-- The quotient map from ordinary singular chains to the relative singular chains of
+$`(X, \emptyset)`, as a natural transformation in $`X`. -/
 noncomputable def singularChainComplexInclComparison :
     (AlgebraicTopology.singularChainComplexFunctor C).obj R ⟶
       incl ⋙ (singularChainComplexFunctor C).obj R :=
@@ -153,8 +157,8 @@ section Homology
 
 variable [CategoryWithHomology C]
 
-/-- Restricting relative singular homology to pairs `(X, ∅)` agrees with taking homology after
-restricting the relative singular chain complex functor. -/
+/-- Restricting relative singular homology to pairs $`(X, \emptyset)` agrees with taking homology
+after restricting the relative singular chain complex functor. -/
 lemma incl_comp_singularHomologyFunctor_eq (n : ℕ) :
     incl ⋙ singularHomologyFunctor R n =
       (incl ⋙ (singularChainComplexFunctor C).obj R) ⋙
@@ -184,8 +188,9 @@ lemma singularHomologyInclIso_hom (n : ℕ) :
   rw [singularChainComplexInclIso_hom]
   rfl
 
-/-- The component at `X` of the comparison from ordinary singular homology to relative singular
-homology of `(X, ∅)` is the map induced by the quotient from ambient to relative chains. -/
+/-- The component at {lean}`X` of the comparison from ordinary singular homology to relative
+singular homology of $`(X, \emptyset)` is the map induced by the quotient from ambient to relative
+chains. -/
 lemma singularHomologyInclIso_hom_app (n : ℕ) (X : TopCat.{w}) :
     (singularHomologyInclIso C R n).hom.app X =
       (incl.obj X).singularHomologyπ R n ≫
@@ -200,9 +205,10 @@ lemma singularHomologyInclIso_hom_app (n : ℕ) (X : TopCat.{w}) :
   erw [eqToHom_refl, Category.id_comp, eqToHom_trans]
   rfl
 
-/-- A map of pairs `f : (X, ∅) ⟶ (X', ∅)` whose subspaces are empty induces an isomorphism
-`Hₙ(X) ≅ Hₙ(X')` if it induces one on `Hₙ(X, ∅) ≅ Hₙ(X', ∅)`. Only the target subspace needs to
-be assumed empty, since `f` maps the source subspace into it. -/
+/-- A map of pairs $`f : (X, \emptyset) \longrightarrow (X', \emptyset)` whose subspaces are empty
+induces an isomorphism $`H_n(X) \cong H_n(X')` if it induces one on
+$`H_n(X, \emptyset) \cong H_n(X', \emptyset)`. Only the target subspace needs to be assumed empty,
+since {lean}`f` maps the source subspace into it. -/
 lemma isIso_homologyMap_fst_of_isEmpty {P P' : TopPair.{w}} [IsEmpty P'.snd] (f : P ⟶ P')
     (n : ℕ) (hrel : IsIso (TopPair.singularHomologyMap f R n)) :
     IsIso (SSet.homologyMap (TopCat.toSSet.map (Hom.fst f)) R n) := by

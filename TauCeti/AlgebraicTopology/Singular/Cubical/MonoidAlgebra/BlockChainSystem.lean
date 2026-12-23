@@ -8,41 +8,54 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem
 public import TauCeti.Algebra.Homology.DG.Twisted.Block
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block-triangular twisting chain systems are continuation chain systems
 
-Let `(P, ind)` and `(Q, indQ)` be finite graded sets, and grade `P ⊕ Q` by `ind x + 1` on `P` and
-`indQ y` on `Q`. Let `S` be a twisting chain system (`TauCeti.TwistingChainSystem`) on spaces
-`M a b` indexed by `P ⊕ Q`, with composition maps `ι`, whose chains from `Q` to `P` vanish,
-`S.chain (inr y) (inl x) = 0`. This is the situation of the spaces of trajectories of a field on
-`M × ℝ` realizing a homotopy from a Morse function `f₀` to a Morse function `f₁`: the critical
-points are the `(p, 0)`, of index `ind p + 1`, and the `(q, 1)`, of index `ind q`, and no trajectory
-goes from the level `1` back to the level `0`, so the spaces `M (inr y) (inl x)` are empty.
+Let $`(P, \operatorname{ind})` and $`(Q, \operatorname{indQ})` be finite graded sets, and grade
+$`P \oplus Q` by $`\operatorname{ind}(x) + 1` on $`P` and $`\operatorname{indQ}(y)` on $`Q`. Let
+$`S` be a twisting chain system ({name}`TauCeti.TwistingChainSystem`) on spaces $`M(a, b)` indexed
+by $`P \oplus Q`, with composition maps $`\iota`, whose chains from $`Q` to $`P` vanish,
+{name}`TauCeti.TwistingChainSystem.chain` of $`S` at
+$`(\operatorname{inr}(y), \operatorname{inl}(x))` is $`0`. This is the situation of the spaces of
+trajectories of a field on $`M \times \mathbb{R}` realizing a homotopy from a Morse function $`f_0`
+to a Morse function $`f_1`: the critical points are the $`(p, 0)`, of index
+$`\operatorname{ind}(p) + 1`, and the $`(q, 1)`, of index $`\operatorname{ind}(q)`, and no
+trajectory goes from the level $`1` back to the level $`0`, so the spaces
+$`M(\operatorname{inr}(y), \operatorname{inl}(x))` are empty.
 
-* The chains between generators of `P`, respectively of `Q`, form twisting chain systems
-  `TauCeti.TwistingChainSystem.blockLeft` on the spaces `M (inl x) (inl y)` and
-  `TauCeti.TwistingChainSystem.blockRight` on the spaces `M (inr x) (inr y)`.
-* The chains from `P` to `Q`, with the sign `(-1) ^ ind x` of their row, form a continuation chain
-  system (`TauCeti.ContinuationChainSystem`) from the first to the second, on the spaces
-  `N x y = M (inl x) (inr y)`, whose broken trajectories through `P` and through `Q` are included by
-  the composition maps `ι (inl x) (inl z) (inr y)` and `ι (inl x) (inr z) (inr y)`
-  (`TauCeti.TwistingChainSystem.blockContinuation`).
+* The chains between generators of $`P`, respectively of $`Q`, form twisting chain systems
+  {forward}`TauCeti.TwistingChainSystem.blockLeft` on the spaces
+  $`M(\operatorname{inl}(x), \operatorname{inl}(y))` and
+  {forward}`TauCeti.TwistingChainSystem.blockRight` on the spaces
+  $`M(\operatorname{inr}(x), \operatorname{inr}(y))`.
+* The chains from $`P` to $`Q`, with the sign $`(-1)^{\operatorname{ind}(x)}` of their row, form a
+  continuation chain system ({name}`TauCeti.ContinuationChainSystem`) from the first to the second,
+  on the spaces $`N(x, y) = M(\operatorname{inl}(x), \operatorname{inr}(y))`, whose broken
+  trajectories through $`P` and through $`Q` are included by the composition maps
+  $`\iota(\operatorname{inl}(x), \operatorname{inl}(z), \operatorname{inr}(y))` and
+  $`\iota(\operatorname{inl}(x), \operatorname{inr}(z), \operatorname{inr}(y))`
+  ({forward}`TauCeti.TwistingChainSystem.blockContinuation`).
 
-The construction commutes with the evaluation into a topological monoid: for evaluation maps `q`
-which are multiplicative for `ι`, the twisting cocycles of the diagonal blocks are the diagonal
-blocks of the twisting cocycle of `S` (`TauCeti.TwistingChainSystem.twistingCocycle_blockLeft`,
-`TauCeti.TwistingChainSystem.twistingCocycle_blockRight`), and the continuation cocycle of the
-off-diagonal block is its off-diagonal block
-(`TauCeti.TwistingChainSystem.continuationCocycle_blockContinuation_ν`), the algebraic construction
-`TauCeti.TwistingCocycle.blockContinuation`.
+The construction commutes with the evaluation into a topological monoid: for evaluation maps $`q`
+which are multiplicative for $`\iota`, the twisting cocycles of the diagonal blocks are the diagonal
+blocks of the twisting cocycle of $`S`
+({forward}`TauCeti.TwistingChainSystem.twistingCocycle_blockLeft`,
+{forward}`TauCeti.TwistingChainSystem.twistingCocycle_blockRight`), and the continuation cocycle of
+the off-diagonal block is its off-diagonal block
+({forward}`TauCeti.TwistingChainSystem.continuationCocycle_blockContinuation_ν`), the algebraic
+construction {name}`TauCeti.TwistingCocycle.blockContinuation`.
 
 ## Main definitions
 
-* `TauCeti.TwistingChainSystem.blockLeft`, `TauCeti.TwistingChainSystem.blockRight`: the diagonal
-  blocks of a block-triangular twisting chain system.
-* `TauCeti.TwistingChainSystem.blockContinuation`: its off-diagonal block, a continuation chain
-  system between the diagonal blocks.
+* {forward}`TauCeti.TwistingChainSystem.blockLeft`,
+  {forward}`TauCeti.TwistingChainSystem.blockRight`: the diagonal blocks of a block-triangular
+  twisting chain system.
+* {forward}`TauCeti.TwistingChainSystem.blockContinuation`: its off-diagonal block, a continuation
+  chain system between the diagonal blocks.
 
 ## References
 
@@ -62,8 +75,8 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {Q : Type*} [Fintype Q] {indQ
   {M : P ⊕ Q → P ⊕ Q → Type*} [∀ a b, TopologicalSpace (M a b)]
   {ι : ∀ a b c, C(M a b × M b c, M a c)} {R : Type*} [CommRing R]
 
-/-- The sign of a term of the twisting sum on `P ⊕ Q` through a generator of `P`, multiplied by
-the sign of the row, is the sign of the column of its second factor. -/
+/-- The sign of a term of the twisting sum on $`P \oplus Q` through a generator of $`P`, multiplied
+by the sign of the row, is the sign of the column of its second factor. -/
 private theorem negOnePow_smul_negOnePow_smul_pairing_left {X Y Z : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace Z] (f : C(X × Y, Z)) (i j : ℤ)
     (a : normalizedCubicalChainAlgebra X R) (b : normalizedCubicalChainAlgebra Y R) :
@@ -71,8 +84,9 @@ private theorem negOnePow_smul_negOnePow_smul_pairing_left {X Y Z : Type*} [Topo
       cubicalChainSumPairing R f a (j.negOnePow • b) := by
   rw [map_zsmul_unit, smul_smul, add_sub_add_right_eq_sub, Int.negOnePow_mul_negOnePow_sub]
 
-/-- The sign of a term of the twisting sum on `P ⊕ Q` through a generator of `Q`, multiplied by
-the sign `(-1) ^ i` of the row, is the sign of the continuation sum applied to `(-1) ^ i • a`. -/
+/-- The sign of a term of the twisting sum on $`P \oplus Q` through a generator of $`Q`, multiplied
+by the sign $`(-1)^i` of the row, is the sign of the continuation sum applied to $`(-1)^i \cdot a`.
+-/
 private theorem negOnePow_smul_negOnePow_smul_pairing_right {X Y Z : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace Z] (f : C(X × Y, Z)) (i j : ℤ)
     (a : normalizedCubicalChainAlgebra X R) (b : normalizedCubicalChainAlgebra Y R) :
@@ -85,8 +99,9 @@ namespace TwistingChainSystem
 variable (S : TwistingChainSystem (Sum.elim (fun x ↦ ind x + 1) indQ) ι R)
   (h : ∀ x y, S.chain (.inr y) (.inl x) = 0)
 
-/-- The **upper-left block** of a twisting chain system on `P ⊕ Q` whose chains from `Q` to `P`
-vanish: its chains between generators of `P`, a twisting chain system on `(P, ind)`. -/
+/-- The *upper-left block* of a twisting chain system on $`P \oplus Q` whose chains from {lean}`Q`
+to {lean}`P` vanish: its chains between generators of {lean}`P`, a twisting chain system on
+{lean}`(P, ind)`. -/
 def blockLeft : TwistingChainSystem ind (fun x y z ↦ ι (.inl x) (.inl y) (.inl z)) R where
   chain x y := S.chain (.inl x) (.inl y)
   mem_graded x y := by simpa using S.mem_graded (.inl x) (.inl y)
@@ -98,8 +113,9 @@ def blockLeft : TwistingChainSystem ind (fun x y z ↦ ι (.inl x) (.inl y) (.in
 theorem blockLeft_chain (x y : P) : (S.blockLeft h).chain x y = S.chain (.inl x) (.inl y) :=
   (rfl)
 
-/-- The **lower-right block** of a twisting chain system on `P ⊕ Q` whose chains from `Q` to `P`
-vanish: its chains between generators of `Q`, a twisting chain system on `(Q, indQ)`. -/
+/-- The *lower-right block* of a twisting chain system on $`P \oplus Q` whose chains from {lean}`Q`
+to {lean}`P` vanish: its chains between generators of {lean}`Q`, a twisting chain system on
+{lean}`(Q, indQ)`. -/
 def blockRight : TwistingChainSystem indQ (fun x y z ↦ ι (.inr x) (.inr y) (.inr z)) R where
   chain x y := S.chain (.inr x) (.inr y)
   mem_graded x y := by simpa using S.mem_graded (.inr x) (.inr y)
@@ -111,10 +127,11 @@ def blockRight : TwistingChainSystem indQ (fun x y z ↦ ι (.inr x) (.inr y) (.
 theorem blockRight_chain (x y : Q) : (S.blockRight h).chain x y = S.chain (.inr x) (.inr y) :=
   (rfl)
 
-/-- The **off-diagonal block** of a twisting chain system on `P ⊕ Q` whose chains from `Q` to `P`
-vanish, with the sign `(-1) ^ ind x` of its row: the chains `(-1) ^ ind x • s (inl x) (inr y)` form
-a continuation chain system from the upper-left block to the lower-right block, on the spaces
-`M (inl x) (inr y)`. -/
+/-- The *off-diagonal block* of a twisting chain system on $`P \oplus Q` whose chains from {lean}`Q`
+to {lean}`P` vanish, with the sign $`(-1)^{\operatorname{ind}(x)}` of its row: the chains
+$`(-1)^{\operatorname{ind}(x)} \cdot s(\operatorname{inl}(x), \operatorname{inr}(y))` form a
+continuation chain system from the upper-left block to the lower-right block, on the spaces
+$`M(\operatorname{inl}(x), \operatorname{inr}(y))`. -/
 def blockContinuation :
     ContinuationChainSystem (fun x z y ↦ ι (.inl x) (.inl z) (.inr y))
       (fun x z y ↦ ι (.inl x) (.inr z) (.inr y)) (S.blockLeft h) (S.blockRight h) where
@@ -141,7 +158,7 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] {q : ∀ 
   (hq : ∀ a c b (u : M a c) (v : M c b), q a b (ι a c b (u, v)) = q a c u * q c b v)
 
 include h in
-/-- The twisting cocycle of push-forwards of `S` never goes from `Q` to `P`. -/
+/-- The twisting cocycle of push-forwards of {lean}`S` never goes from {lean}`Q` to {lean}`P`. -/
 theorem twistingCocycle_m_inr_inl (x : P) (y : Q) :
     (S.twistingCocycle q hq).m (.inr y) (.inl x) = 0 := by
   rw [twistingCocycle_m, h, map_zero]

@@ -9,60 +9,65 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.ChainComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Pushforward
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From cubical to simplicial chains with local coefficients
 
-The comparison `TauCeti.cubicalToSingular` of the normalized cubical chains with the simplicial
-singular chains is natural, and the model `Iⁿ` is contractible.  A local system is trivialized on
-a contractible space, so the comparison extends to chains with local coefficients by transporting
-the coefficient inside the model.  For a singular `n`-cube `c` of `X` and a coefficient
-`a ∈ L(c 0)`, the image is the twisted pushforward
-(`TauCeti.LocalCoefficientSystem.twistedPushforward`) along `c`, regarded as a map from the model,
-of the image `y_n` of the identity cube of the model (`TauCeti.cubicalToSingularGen`), with the
-coefficient `a` at the origin of the model.
+The comparison {name}`TauCeti.cubicalToSingular` of the normalized cubical chains with the
+simplicial singular chains is natural, and the model $`I^n` is contractible. A local system is
+trivialized on a contractible space, so the comparison extends to chains with local coefficients by
+transporting the coefficient inside the model. For a singular $`n`-cube $`c` of $`X` and a
+coefficient $`a \in L(c 0)`, the image is the twisted pushforward
+({name}`TauCeti.LocalCoefficientSystem.twistedPushforward`) along $`c`, regarded as a map from the
+model, of the image $`y_n` of the identity cube of the model ({name}`TauCeti.cubicalToSingularGen`),
+with the coefficient $`a` at the origin of the model.
 
-The key formula (`TauCeti.LocalCoefficientSystem.twistedCubicalToSingular_ofSubcube`) gives the
-image of a subcube `c ∘ ι` of `c`, with its transported coefficient, as the pushforward along `c`
-of the image of the subcube `upCube ∘ ι` of the model.  It shows that degenerate cubes go to zero,
-because the comparison is defined on normalized chains, and that the boundary is respected, because
-the comparison is a chain map and the boundary of a cube is an alternating sum of subcubes.
+The key formula ({forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingular_ofSubcube`) gives
+the image of a subcube $`c \circ \iota` of $`c`, with its transported coefficient, as the
+pushforward along $`c` of the image of the subcube $`\operatorname{upCube} \circ \iota` of the
+model. It shows that degenerate cubes go to zero, because the comparison is defined on normalized
+chains, and that the boundary is respected, because the comparison is a chain map and the boundary
+of a cube is an alternating sum of subcubes.
 
-The resulting chain map `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap L` from the
-normalized cubical chain complex with coefficients in `L` to
-`TauCeti.LocalCoefficientSystem.twistedChainComplex L` is natural in the space and in the local
-system.
+The resulting chain map {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap` of
+$`L` from the normalized cubical chain complex with coefficients in $`L` to
+{name}`TauCeti.LocalCoefficientSystem.twistedChainComplex` of $`L` is natural in the space and in
+the local system.
 
 ## Main definitions
 
-* `TauCeti.cubicalToSingularGen k n`: the image of the identity cube of the model under the
-  comparison.
-* `TauCeti.LocalCoefficientSystem.twistedCubicalToSingular L n`: the linear map from the cubical
-  chains with coefficients in `L` to the simplicial ones.
-* `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap L`: the induced chain map on the
-  normalized chain complex.
-* `TauCeti.LocalCoefficientSystem.simplexPushforward`,
-  `TauCeti.LocalCoefficientSystem.simplexCubicalPushforward`,
-  `TauCeti.LocalCoefficientSystem.cubeCubicalPushforward`: the pushforwards along a simplex or a
-  cube, from the model, of simplicial or cubical chains, with their additivity, boundary and
+* {forward}`TauCeti.cubicalToSingularGen` with $`k` and $`n`: the image of the identity cube of the
+  model under the comparison.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingular` with $`L` and $`n`: the linear
+  map from the cubical chains with coefficients in $`L` to the simplicial ones.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap` of $`L`: the induced chain
+  map on the normalized chain complex.
+* {forward}`TauCeti.LocalCoefficientSystem.simplexPushforward`,
+  {forward}`TauCeti.LocalCoefficientSystem.simplexCubicalPushforward`,
+  {forward}`TauCeti.LocalCoefficientSystem.cubeCubicalPushforward`: the pushforwards along a simplex
+  or a cube, from the model, of simplicial or cubical chains, with their additivity, boundary and
   differential lemmas and their compatibility with the comparison to simplicial chains.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalToSingular_ofCube_const`: on a point
-  cube the comparison is the inclusion of the point simplex.
-* `TauCeti.LocalCoefficientSystem.twistedCubicalToSingular_ofSubcube`: the image of a subcube.
-* `TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalToSingular_pushforward`: compatibility
-  with the pushforwards from simply connected spaces.
-* `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap_naturality`,
-  `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap_coefficientMap_naturality`:
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalToSingular_ofCube_const`: on a
+  point cube the comparison is the inclusion of the point simplex.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingular_ofSubcube`: the image of a
+  subcube.
+* {forward}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalToSingular_pushforward`:
+  compatibility with the pushforwards from simply connected spaces.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap_naturality`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap_coefficientMap_naturality`:
   naturality in the space and in the local system.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter XIV.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter XIV.
 -/
 
 public section
@@ -84,17 +89,17 @@ open ContinuousMap (pathClass pathClass_comp pathClass_self)
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, v} R X)
 
-/-- The **pushforward along a cube**: a simplicial chain of the model `Iⁿ` goes to the simplicial
-chains of `X` with coefficients in `L` by the twisted pushforward along `c`, regarded as a map
-from the model, from the origin of the model. -/
+/-- The *pushforward along a cube*: a simplicial chain of the model $`I^n` goes to the simplicial
+chains of {lean}`X` with coefficients in {lean}`L` by the twisted pushforward along {lean}`c`,
+regarded as a map from the model, from the origin of the model. -/
 def twistedCubePushforward {n : ℕ} (c : SingularCube X n) (m : ℕ) :
     ((singularChains (ULift.{v} ℤ)).obj (cubeModel.{v} n)).X m →ₗ[ULift.{v} ℤ]
       (L.obj (FundamentalGroupoid.mk (c 0)) →ₗ[R] (twistedChainComplex L).X m) :=
   twistedPushforward L (cubeToHom c) (cubeModelOrigin n) m
 
-/-- The comparison from the unnormalized cubical chains with coefficients in `L` to the simplicial
-chains with coefficients in `L`: a cube `c` with a coefficient goes to the pushforward along `c` of
-the image of the identity cube of the model. -/
+/-- The comparison from the unnormalized cubical chains with coefficients in {lean}`L` to the
+simplicial chains with coefficients in {lean}`L`: a cube $`c` with a coefficient goes to the
+pushforward along $`c` of the image of the identity cube of the model. -/
 def twistedCubicalToSingular (n : ℕ) :
     L.TwistedCubicalChain n →ₗ[R] (twistedChainComplex L).X n :=
   TwistedCubicalChain.desc L fun c ↦
@@ -102,10 +107,11 @@ def twistedCubicalToSingular (n : ℕ) :
 
 variable {L}
 
-/-- The evaluation formula of the pushforward along a cube on a simplex `t` of the model with an
-integral coefficient: the simplex pushed forward along `c`, with the coefficient transported along
-the path class inside the image of `c`.  The definition of `twistedCubePushforward` is not
-unfolded outside this file, so this is the way to evaluate it on generators. -/
+/-- The evaluation formula of the pushforward along a cube on a simplex {lean}`t` of the model with
+an integral coefficient: the simplex pushed forward along {lean}`c`, with the coefficient
+transported along the path class inside the image of {lean}`c`. The definition of
+{name}`twistedCubePushforward` is not unfolded outside this file, so this is the way to evaluate it
+on generators. -/
 @[simp]
 theorem twistedCubePushforward_simplexChain {n m : ℕ} (c : SingularCube X n)
     (t : (TopCat.toSSet.obj (cubeModel.{v} n)) _⦋m⦌) (r : ULift.{v} ℤ)
@@ -118,7 +124,7 @@ theorem twistedCubePushforward_simplexChain {n m : ℕ} (c : SingularCube X n)
 
 /-- The pushforward along a cube is the twisted pushforward along the cube regarded as a map from
 the model, from the origin of the model.  This is the defining equation of
-`twistedCubePushforward`. -/
+{name}`twistedCubePushforward`. -/
 theorem twistedCubePushforward_apply {n : ℕ} (c : SingularCube X n) (m : ℕ)
     (y : ((singularChains (ULift.{v} ℤ)).obj (cubeModel.{v} n)).X m)
     (a : L.obj (FundamentalGroupoid.mk (c 0))) :
@@ -143,9 +149,9 @@ theorem twistedCubicalToSingular_ofCube {n : ℕ} (c : SingularCube X n)
       twistedCubePushforward L c n (cubicalToSingularGen (ULift.{v} ℤ) n) a :=
   TwistedCubicalChain.desc_ofCube _ c a
 
-/-- **The comparison on a subcube.** The image of a subcube `c ∘ ι` of `c`, with the coefficient
-transported inside `c`, is the pushforward along `c` of the image of the subcube `upCube ∘ ι` of
-the model. -/
+/-- *The comparison on a subcube.* The image of a subcube $`c \circ \iota` of {lean}`c`, with the
+coefficient transported inside {lean}`c`, is the pushforward along {lean}`c` of the image of the
+subcube $`\operatorname{upCube} \circ \iota` of the model. -/
 theorem twistedCubicalToSingular_ofSubcube {n m : ℕ} (c : SingularCube X n)
     (ι : C(Fin m → I, Fin n → I)) (a : L.obj (FundamentalGroupoid.mk (c 0))) :
     twistedCubicalToSingular L m (TwistedCubicalChain.ofSubcube L c ι a) =
@@ -173,7 +179,7 @@ theorem twistedCubicalToSingular_ofSubcube {n m : ℕ} (c : SingularCube X n)
       (cubicalToSingularGen (ULift.{v} ℤ) m)
       (L.map p a)) hp).trans key.symm
 
-/-- The image of a cube which is a degeneracy `s ∘ π` is zero. -/
+/-- The image of a cube which is a degeneracy $`s \circ \pi` is zero. -/
 private theorem twistedCubePushforward_gen_eq_zero_of_eq_comp {m : ℕ} (s : SingularCube X m)
     (i : Fin (m + 1)) {c : SingularCube X (m + 1)} (hc : c = s.comp (forgetCoordinate i))
     (a : L.obj (FundamentalGroupoid.mk (c 0))) :
@@ -199,8 +205,8 @@ private theorem twistedCubePushforward_gen_eq_zero_of_eq_comp {m : ℕ} (s : Sin
   -- the zero linear map vanishes; the types of `a` agree by definition
   rfl
 
-/-- A degenerate cube goes to zero: it is a degeneracy `s ∘ π` of a cube of lower dimension, and the
-corresponding subcube `upCube ∘ π` of the model is degenerate. -/
+/-- A degenerate cube goes to zero: it is a degeneracy $`s \circ \pi` of a cube of lower dimension,
+and the corresponding subcube $`\operatorname{upCube} \circ \pi` of the model is degenerate. -/
 theorem twistedCubePushforward_gen_eq_zero_of_isDegenerate {n : ℕ} {c : SingularCube X n}
     (hc : IsDegenerate c) (a : L.obj (FundamentalGroupoid.mk (c 0))) :
     twistedCubePushforward L c n (cubicalToSingularGen (ULift.{v} ℤ) n) a = 0 := by
@@ -226,8 +232,8 @@ theorem twistedCubicalToSingular_boundary (n : ℕ) (x : L.TwistedCubicalChain (
       LinearMap.sub_apply, LinearMap.smul_apply]
 
 variable (L) in
-/-- The comparison from the normalized cubical chains with coefficients in `L` to the simplicial
-chains with coefficients in `L`: degenerate cubes go to zero. -/
+/-- The comparison from the normalized cubical chains with coefficients in {lean}`L` to the
+simplicial chains with coefficients in {lean}`L`: degenerate cubes go to zero. -/
 def normalizedTwistedCubicalToSingular (n : ℕ) :
     L.NormalizedTwistedCubicalChain n →ₗ[R] (twistedChainComplex L).X n :=
   Submodule.liftQ _ (twistedCubicalToSingular L n)
@@ -267,8 +273,8 @@ theorem normalizedTwistedCubicalToSingular_ofCube_const (x : X)
       (z := cubeModelOrigin 0) (Subsingleton.elim _ _) a)
 
 variable (L) in
-/-- The **comparison chain map** from the normalized cubical chain complex with coefficients in `L`
-to the simplicial chain complex with coefficients in `L`. -/
+/-- The *comparison chain map* from the normalized cubical chain complex with coefficients in
+{lean}`L` to the simplicial chain complex with coefficients in {lean}`L`. -/
 def twistedCubicalToSingularMap :
     L.normalizedTwistedCubicalChainComplex ⟶ twistedChainComplex L :=
   ChainComplex.ofHom (fun n ↦ ModuleCat.ofHom (normalizedTwistedCubicalToSingular L n)) fun n ↦ by
@@ -305,7 +311,7 @@ theorem twistedCubicalToSingularMap_f (n : ℕ) :
   unfold twistedCubicalToSingularMap
   rfl
 
-/-- **Naturality in the space** of the comparison chain map. -/
+/-- *Naturality in the space* of the comparison chain map. -/
 theorem twistedCubicalToSingularMap_naturality
     {Y : TopCat.{v}} (f : X ⟶ Y) (L : LocalCoefficientSystem.{u, v, v} R Y) :
     normalizedTwistedCubicalChainComplexMap f.hom L ≫ twistedCubicalToSingularMap L =
@@ -327,7 +333,7 @@ theorem twistedCubicalToSingularMap_naturality
     (twistedChainComplexMap_twistedPushforward (f := cubeToHom c) (z₀ := cubeModelOrigin n) L f
       (cubicalToSingularGen (ULift.{v} ℤ) n) a).symm
 
-/-- **Naturality in the local system** of the comparison chain map. -/
+/-- *Naturality in the local system* of the comparison chain map. -/
 theorem twistedCubicalToSingularMap_coefficientMap_naturality
     {K : LocalCoefficientSystem.{u, v, v} R X} (η : L ⟶ K) :
     normalizedTwistedCubicalChainComplexCoefficientMap η ≫ twistedCubicalToSingularMap K =
@@ -347,8 +353,8 @@ theorem twistedCubicalToSingularMap_coefficientMap_naturality
   exact (twistedChainComplexCoefficientMap_twistedPushforward (f := cubeToHom c)
     (z₀ := cubeModelOrigin n) η (cubicalToSingularGen (ULift.{v} ℤ) n) a).symm
 
-/-- **Compatibility with pushforwards.** The comparison carries the cubical pushforward of a
-chain of a simply connected space `Z` to the simplicial pushforward of the image of the chain. -/
+/-- *Compatibility with pushforwards.* The comparison carries the cubical pushforward of a chain of
+a simply connected space {lean}`Z` to the simplicial pushforward of the image of the chain. -/
 theorem normalizedTwistedCubicalToSingular_pushforward {Z : TopCat.{v}} [SimplyConnectedSpace Z]
     (f : Z ⟶ X) (z₀ : Z) {n : ℕ} (y : NormalizedCubicalChain Z (ULift.{v} ℤ) n)
     (a : L.obj (FundamentalGroupoid.mk (f z₀))) :
@@ -385,16 +391,16 @@ section PushforwardsAlongModels
 
 variable (L)
 
-/-- The simplicial pushforward along a simplex `ρ` from the initial vertex of the model, with the
-coefficient at the initial vertex of `ρ`. -/
+/-- The simplicial pushforward along a simplex {lean}`ρ` from the initial vertex of the model, with
+the coefficient at the initial vertex of {lean}`ρ`. -/
 def simplexPushforward {n : ℕ} (ρ : (TopCat.toSSet.obj X) _⦋n⦌) (m : ℕ)
     (y : ((singularChains (ULift.{v} ℤ)).obj (simplexModel.{v} n)).X m)
     (a : L.obj (initialVertex ρ)) : (twistedChainComplex L).X m :=
   twistedPushforward (Z := simplexModel.{v} n) L (simplexToHom ρ)
     (SimplexCategory.toTopInitialVertex ⦋n⦌) m y a
 
-/-- The cubical pushforward along a simplex `ρ` from the initial vertex of the model, with the
-coefficient at the initial vertex of `ρ`. -/
+/-- The cubical pushforward along a simplex {lean}`ρ` from the initial vertex of the model, with the
+coefficient at the initial vertex of {lean}`ρ`. -/
 def simplexCubicalPushforward {n : ℕ} (ρ : (TopCat.toSSet.obj X) _⦋n⦌) (m : ℕ)
     (y : ((normalizedCubicalChainComplex (ULift.{v} ℤ)).obj (simplexModel.{v} n)).X m)
     (a : L.obj (initialVertex ρ)) : L.NormalizedTwistedCubicalChain m :=
@@ -477,8 +483,9 @@ lemma boundary_simplexCubicalPushforward {n m : ℕ} (ρ : (TopCat.toSSet.obj X)
     (congrArg (fun z ↦ simplexCubicalPushforward L ρ m z a)
       (normalizedCubicalChainComplex_obj_d_apply _ m y).symm)
 
-/-- The cubical pushforward along a cube `c` from the origin of the model, with the coefficient at
-the origin of `c`: the cubical counterpart of `twistedCubePushforward`. -/
+/-- The cubical pushforward along a cube {lean}`c` from the origin of the model, with the
+coefficient at the origin of {lean}`c`: the cubical counterpart of {name}`twistedCubePushforward`.
+-/
 def cubeCubicalPushforward {n : ℕ} (c : SingularCube X n) (m : ℕ)
     (y : ((normalizedCubicalChainComplex (ULift.{v} ℤ)).obj (cubeModel.{v} n)).X m)
     (a : L.obj (FundamentalGroupoid.mk (c 0))) : L.NormalizedTwistedCubicalChain m :=

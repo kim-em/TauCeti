@@ -7,46 +7,54 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Basic
 public import TauCeti.Topology.Homotopy.Cube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent homotopies of singular cubes
 
-Deformations of all singular cubes of a space, such as `TauCeti.BasedCubeDeformation` and
-`TauCeti.SubspaceCubeDeformation`, are built by induction on the dimension of the cubes. This file
-holds the part of that induction that does not depend on where the cubes are deformed to.
+Deformations of all singular cubes of a space, such as
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Based.Deformation")}`TauCeti.BasedCubeDeformation`
+and
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Compression.Deformation")}`TauCeti.SubspaceCubeDeformation`,
+are built by induction on the dimension of the cubes. This file holds the part of that induction
+that does not depend on where the cubes are deformed to.
 
-A `TauCeti.CoherentCubeHomotopies X m` is a homotopy of every singular `m`-cube `c` of `X`,
-starting at `c`, such that
+A {forward}`TauCeti.CoherentCubeHomotopies` of $`X` and $`m` is a homotopy of every singular
+$`m`-cube $`c` of $`X`, starting at $`c`, such that
 
 * the homotopy of a cube not depending on a coordinate does not depend on it either;
-* for every `(m + 1)`-cube, the homotopies of its faces agree where two faces meet.
+* for every $`(m + 1)`-cube, the homotopies of its faces agree where two faces meet.
 
-The second property is what lets the homotopies of the faces of an `(m + 1)`-cube `c` glue to a
-homotopy of the restriction of `c` to the boundary of the cube
-(`TauCeti.CoherentCubeHomotopies.boundaryHomotopy`), to be extended over the whole cube. If `c`
-does not depend on its coordinate `k`, its homotopy is instead read off its face in that coordinate
-(`TauCeti.CoherentCubeHomotopies.degenerateHomotopy`). Homotopies of the `(m + 1)`-cubes that
-restrict on every face to the homotopy of that face are again coherent
-(`TauCeti.CoherentCubeHomotopies.coherent_of_homotopy_insertNth`).
+The second property is what lets the homotopies of the faces of an $`(m + 1)`-cube $`c` glue to a
+homotopy of the restriction of $`c` to the boundary of the cube
+({forward}`TauCeti.CoherentCubeHomotopies.boundaryHomotopy`), to be extended over the whole cube. If
+$`c` does not depend on its coordinate $`k`, its homotopy is instead read off its face in that
+coordinate ({forward}`TauCeti.CoherentCubeHomotopies.degenerateHomotopy`). Homotopies of the
+$`(m + 1)`-cubes that restrict on every face to the homotopy of that face are again coherent
+({forward}`TauCeti.CoherentCubeHomotopies.coherent_of_homotopy_insertNth`).
 
 The inductive constructions also leave a time window for each dimension in which the homotopies of
-lower-dimensional cubes are stationary: those of cubes of dimension `k` are stationary from the time
-`TauCeti.CoherentCubeHomotopies.threshold (k + 1) = (k + 1) / (k + 2)` on.
+lower-dimensional cubes are stationary: those of cubes of dimension $`k` are stationary from the
+time {forward}`TauCeti.CoherentCubeHomotopies.threshold` at $`k + 1`, equal to
+$`\frac{k + 1}{k + 2}`, on.
 
 ## Main definitions and results
 
-* `TauCeti.CoherentCubeHomotopies`: coherent homotopies of all singular `m`-cubes.
-* `TauCeti.CoherentCubeHomotopies.boundaryHomotopy`: the homotopy of the boundary of an
-  `(m + 1)`-cube glued from the homotopies of its faces.
-* `TauCeti.CoherentCubeHomotopies.degenerateHomotopy`: the homotopy of an `(m + 1)`-cube read off
-  its face in one coordinate.
-* `TauCeti.CoherentCubeHomotopies.coherent_of_homotopy_insertNth`: homotopies of the
-  `(m + 1)`-cubes compatible with faces are coherent.
-* `TauCeti.CoherentCubeHomotopies.threshold`: the times `k / (k + 1)` staggering the dimensions.
+* {forward}`TauCeti.CoherentCubeHomotopies`: coherent homotopies of all singular $`m`-cubes.
+* {forward}`TauCeti.CoherentCubeHomotopies.boundaryHomotopy`: the homotopy of the boundary of an
+  $`(m + 1)`-cube glued from the homotopies of its faces.
+* {forward}`TauCeti.CoherentCubeHomotopies.degenerateHomotopy`: the homotopy of an $`(m + 1)`-cube
+  read off its face in one coordinate.
+* {forward}`TauCeti.CoherentCubeHomotopies.coherent_of_homotopy_insertNth`: homotopies of the
+  $`(m + 1)`-cubes compatible with faces are coherent.
+* {forward}`TauCeti.CoherentCubeHomotopies.threshold`: the times $`k / (k + 1)` staggering the
+  dimensions.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II, for singular cubes
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II, for singular cubes
   and their degeneracies.
 -/
 
@@ -60,24 +68,24 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Deleting the coordinate `i` of the cube, as a continuous map `Iᵐ⁺¹ → Iᵐ`. -/
+/-- Deleting the coordinate {lean}`i` of the cube, as a continuous map $`I^{m+1} \to I^m`. -/
 private def removeNthCM {m : ℕ} (i : Fin (m + 1)) : C(Fin (m + 1) → I, Fin m → I) :=
   ⟨i.removeNth, continuous_pi fun _ ↦ continuous_apply _⟩
 
 variable (X) in
-/-- **Coherent homotopies of the singular `m`-cubes of `X`**: a homotopy of every singular `m`-cube
-`c`, with time as the first coordinate, starting at `c`, such that the homotopy of a cube not
-depending on a coordinate does not depend on it either, and such that for every `(m + 1)`-cube the
-homotopies of its faces agree where two faces meet. -/
+/-- *Coherent homotopies of the singular {lean}`m`-cubes of {lean}`X`*: a homotopy of every singular
+{lean}`m`-cube $`c`, with time as the first coordinate, starting at $`c`, such that the homotopy of
+a cube not depending on a coordinate does not depend on it either, and such that for every
+$`(m + 1)`-cube the homotopies of its faces agree where two faces meet. -/
 structure CoherentCubeHomotopies (m : ℕ) where
-  /-- The homotopy of the singular cube `c`. -/
+  /-- The homotopy of the singular cube $`c`. -/
   homotopy : SingularCube X m → C(I × (Fin m → I), X)
-  /-- The homotopy of `c` starts at `c`. -/
+  /-- The homotopy of {lean}`c` starts at {lean}`c`. -/
   homotopy_zero : ∀ c y, homotopy c (0, y) = c y
-  /-- If `c` does not depend on a coordinate, then neither does its homotopy at any time. -/
+  /-- If {lean}`c` does not depend on a coordinate, then neither does its homotopy at any time. -/
   isDegenerateAt_curry : ∀ c i, c.IsDegenerateAt i → ∀ s,
     SingularCube.IsDegenerateAt ((homotopy c).curry s) i
-  /-- The homotopies of the faces of an `(m + 1)`-cube agree where two faces meet. -/
+  /-- The homotopies of the faces of an $`(m + 1)`-cube agree where two faces meet. -/
   coherent : ∀ (c : SingularCube X (m + 1)) (i j : Fin (m + 1)) (t u : I), (t = 0 ∨ t = 1) →
     (u = 0 ∨ u = 1) → ∀ z z' : Fin m → I, (i.insertNth t z : Fin (m + 1) → I) = j.insertNth u z' →
       ∀ s, homotopy (SingularCube.face i t c) (s, z) = homotopy (SingularCube.face j u c) (s, z')
@@ -86,9 +94,9 @@ namespace CoherentCubeHomotopies
 
 attribute [simp] homotopy_zero
 
-/-- The time `k / (k + 1)`. The inductive deformations of singular cubes make the homotopies of the
-cubes of dimension `k` stationary from time `threshold (k + 1)` on, strictly before those of the
-cubes of dimension `k + 1`, which leaves room for a further deformation in between. -/
+/-- The time $`k / (k + 1)`. The inductive deformations of singular cubes make the homotopies of the
+cubes of dimension {lean}`k` stationary from time {lean}`threshold (k + 1)` on, strictly before
+those of the cubes of dimension $`k + 1`, which leaves room for a further deformation in between. -/
 def threshold (k : ℕ) : I :=
   ⟨k / (k + 1), div_nonneg k.cast_nonneg (by positivity),
     div_le_one_of_le₀ (by linarith) (by positivity)⟩
@@ -107,7 +115,7 @@ theorem threshold_lt_one (k : ℕ) : threshold k < 1 := by
 
 variable {m : ℕ} (L : CoherentCubeHomotopies X m)
 
-/-- The homotopy of the boundary of an `(m + 1)`-cube glued from the homotopies of its faces. -/
+/-- The homotopy of the boundary of an $`(m + 1)`-cube glued from the homotopies of its faces. -/
 def boundaryHomotopy (c : SingularCube X (m + 1)) : C(I × Cube.boundary (Fin (m + 1)), X) where
   toFun q := L.homotopy (SingularCube.face q.2.property.choose (q.2.val q.2.property.choose) c)
     (q.1, q.2.property.choose.removeNth q.2.val)
@@ -143,7 +151,8 @@ theorem boundaryHomotopy_apply (c : SingularCube X (m + 1)) (s : I)
   L.coherent c _ j _ _ y.property.choose_spec hj _ _
     (by rw [Fin.insertNth_self_removeNth, Fin.insertNth_self_removeNth]) s
 
-/-- The glued boundary homotopy of `c` starts at the restriction of `c` to the boundary. -/
+/-- The glued boundary homotopy of {lean}`c` starts at the restriction of {lean}`c` to the boundary.
+-/
 @[simp]
 theorem boundaryHomotopy_zero (c : SingularCube X (m + 1)) (y : Cube.boundary (Fin (m + 1))) :
     L.boundaryHomotopy c (0, y) = c y := by
@@ -151,21 +160,22 @@ theorem boundaryHomotopy_zero (c : SingularCube X (m + 1)) (y : Cube.boundary (F
   rw [L.boundaryHomotopy_apply c 0 y j hj, L.homotopy_zero, SingularCube.face_apply,
     Fin.insertNth_self_removeNth]
 
-/-- The homotopy of an `(m + 1)`-cube `c` read off its face in the coordinate `k`, forgetting that
-coordinate. When `c` does not depend on its coordinate `k`, this is a homotopy of `c`. -/
+/-- The homotopy of an $`(m + 1)`-cube {lean}`c` read off its face in the coordinate {lean}`k`,
+forgetting that coordinate. When {lean}`c` does not depend on its coordinate {lean}`k`, this is a
+homotopy of {lean}`c`. -/
 def degenerateHomotopy (c : SingularCube X (m + 1)) (k : Fin (m + 1)) :
     C(I × (Fin (m + 1) → I), X) :=
   (L.homotopy (SingularCube.face k 0 c)).comp ((ContinuousMap.id I).prodMap (removeNthCM k))
 
-/-- Unfolding of `TauCeti.CoherentCubeHomotopies.degenerateHomotopy`. -/
+/-- Unfolding of {name}`TauCeti.CoherentCubeHomotopies.degenerateHomotopy`. -/
 @[simp]
 theorem degenerateHomotopy_apply (c : SingularCube X (m + 1)) (k : Fin (m + 1)) (s : I)
     (y : Fin (m + 1) → I) :
     L.degenerateHomotopy c k (s, y) = L.homotopy (SingularCube.face k 0 c) (s, k.removeNth y) :=
   (rfl)
 
-/-- If `c` does not depend on its coordinate `k`, the homotopy read off its face in that coordinate
-restricts on each face of `c` to the homotopy of that face. -/
+/-- If {lean}`c` does not depend on its coordinate {lean}`k`, the homotopy read off its face in that
+coordinate restricts on each face of {lean}`c` to the homotopy of that face. -/
 theorem degenerateHomotopy_insertNth {c : SingularCube X (m + 1)} {k : Fin (m + 1)}
     (hk : c.IsDegenerateAt k) (i : Fin (m + 1)) {t : I} (ht : t = 0 ∨ t = 1) (s : I)
     (z : Fin m → I) :
@@ -197,9 +207,9 @@ theorem isDegenerateAt_curry_degenerateHomotopy {c : SingularCube X (m + 1)}
   exact SingularCube.isDegenerateAt_iff.1
     (L.isDegenerateAt_curry _ j' (hj.face_succAbove 0) s) _ r
 
-/-- **Coherence in the next dimension.** Homotopies `G` of the `(m + 1)`-cubes that restrict on
-every face of a cube to the homotopy of that face are coherent: for every `(m + 2)`-cube, the
-homotopies `G` of its faces agree where two faces meet. -/
+/-- *Coherence in the next dimension.* Homotopies {lean}`G` of the $`(m + 1)`-cubes that restrict on
+every face of a cube to the homotopy of that face are coherent: for every $`(m + 2)`-cube, the
+homotopies {lean}`G` of its faces agree where two faces meet. -/
 theorem coherent_of_homotopy_insertNth (G : SingularCube X (m + 1) → C(I × (Fin (m + 1) → I), X))
     (hG : ∀ (c : SingularCube X (m + 1)) (i : Fin (m + 1)) {t : I}, (t = 0 ∨ t = 1) → ∀ s z,
       G c (s, i.insertNth t z) = L.homotopy (SingularCube.face i t c) (s, z))

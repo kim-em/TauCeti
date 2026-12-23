@@ -9,34 +9,40 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.HomotopyInvariance
 public import TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of the DG modules of chains on spaces with a monoid action
 
-An equivariant map of spaces with a right action of a topological monoid `G` which is a homotopy
+An equivariant map of spaces with a right action of a topological monoid $`G` which is a homotopy
 equivalence induces a quasi-isomorphism of the DG right modules of normalized cubical chains of
-`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`
-(`TauCeti.isQuasiIso_cubicalChainModuleMap`).  The homotopy inverse and the homotopies come from
-the chain homotopy equivalence of normalized cubical chains induced by a homotopy equivalence
-(`ContinuousMap.HomotopyEquiv.normalizedCubicalChainComplexHomotopyEquiv`), read on the direct
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`
+({forward}`TauCeti.isQuasiIso_cubicalChainModuleMap`). The homotopy inverse and the homotopies come
+from the chain homotopy equivalence of normalized cubical chains induced by a homotopy equivalence
+({name}`ContinuousMap.HomotopyEquiv.normalizedCubicalChainComplexHomotopyEquiv`), read on the direct
 sum; they are linear over the ground ring and need not be equivariant.
 
 ## Main definitions
 
-* `TauCeti.homotopyEquivChainHomotopy R e n`: the components of the chain homotopy `g ∘ f ≃ 1`.
-* `TauCeti.cubicalChainModuleHomotopy R e`: the same homotopy on the module of chains.
+* {forward}`TauCeti.homotopyEquivChainHomotopy` applied to $`R`, $`e`, $`n`: the components of the
+  chain homotopy $`g \circ f \simeq 1`.
+* {forward}`TauCeti.cubicalChainModuleHomotopy` applied to $`R` and $`e`: the same homotopy on the
+  module of chains.
 
 ## Main results
 
-* `TauCeti.cubicalChainModuleHomotopy_spec`: `g (f x) = x + d (K x) + K (d x)`.
-* `TauCeti.isQuasiIso_cubicalChainModuleMap`: an equivariant homotopy equivalence induces a
+* {forward}`TauCeti.cubicalChainModuleHomotopy_spec`: $`g(f(x)) = x + d(K(x)) + K(d(x))`.
+* {forward}`TauCeti.isQuasiIso_cubicalChainModuleMap`: an equivariant homotopy equivalence induces a
   quasi-isomorphism.
-* `TauCeti.isQuasiIso_restrictScalars_of_apply_eq`: the same for a morphism into a restriction of
-  scalars, such as a map intertwining the actions through a map of the acting monoids.
+* {forward}`TauCeti.isQuasiIso_restrictScalars_of_apply_eq`: the same for a morphism into a
+  restriction of scalars, such as a map intertwining the actions through a map of the acting
+  monoids.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -56,8 +62,8 @@ variable {Y Y' : Type u} {G : Type*} [TopologicalSpace Y] [TopologicalSpace Y']
   [MulAction Gᵐᵒᵖ Y] [ContinuousSMul Gᵐᵒᵖ Y] [MulAction Gᵐᵒᵖ Y'] [ContinuousSMul Gᵐᵒᵖ Y']
   (R : Type u) [CommRing R]
 
-/-- The component in dimension `n` of the homotopy `g ∘ f ≃ 1` of normalized cubical chains
-induced by a homotopy equivalence `e`. -/
+/-- The component in dimension {lean}`n` of the homotopy $`g \circ f \simeq 1` of normalized cubical
+chains induced by a homotopy equivalence {lean}`e`. -/
 def homotopyEquivChainHomotopy (e : Y ≃ₕ Y') (n : ℕ) :
     NormalizedCubicalChain Y R n →ₗ[R] NormalizedCubicalChain Y R (n + 1) :=
   ((HomotopyEquiv.normalizedCubicalChainComplexHomotopyEquiv R e).homotopyHomInvId.hom n
@@ -65,7 +71,7 @@ def homotopyEquivChainHomotopy (e : Y ≃ₕ Y') (n : ℕ) :
 
 omit [Monoid G] [TopologicalSpace G] [ContinuousMul G] [MulAction Gᵐᵒᵖ Y]
   [ContinuousSMul Gᵐᵒᵖ Y] [MulAction Gᵐᵒᵖ Y'] [ContinuousSMul Gᵐᵒᵖ Y'] in
-/-- The chain homotopy `g ∘ f ≃ 1` in dimension `0`. -/
+/-- The chain homotopy $`g \circ f \simeq 1` in dimension $`0`. -/
 theorem homotopyEquivChainHomotopy_spec_zero (e : Y ≃ₕ Y') (c : NormalizedCubicalChain Y R 0) :
     NormalizedCubicalChain.map R e.invFun 0 (NormalizedCubicalChain.map R e.toFun 0 c) =
       NormalizedCubicalChain.boundary Y R 0 (homotopyEquivChainHomotopy R e 0 c) + c := by
@@ -82,7 +88,7 @@ theorem homotopyEquivChainHomotopy_spec_zero (e : Y ≃ₕ Y') (c : NormalizedCu
 
 omit [Monoid G] [TopologicalSpace G] [ContinuousMul G] [MulAction Gᵐᵒᵖ Y]
   [ContinuousSMul Gᵐᵒᵖ Y] [MulAction Gᵐᵒᵖ Y'] [ContinuousSMul Gᵐᵒᵖ Y'] in
-/-- The chain homotopy `g ∘ f ≃ 1` in dimension `k + 1`. -/
+/-- The chain homotopy $`g \circ f \simeq 1` in dimension $`k + 1`. -/
 theorem homotopyEquivChainHomotopy_spec_succ (e : Y ≃ₕ Y') (k : ℕ)
     (c : NormalizedCubicalChain Y R (k + 1)) :
     NormalizedCubicalChain.map R e.invFun (k + 1) (NormalizedCubicalChain.map R e.toFun (k + 1) c) =
@@ -106,8 +112,8 @@ theorem homotopyEquivChainHomotopy_spec_succ (e : Y ≃ₕ Y') (k : ℕ)
     normalizedCubicalChainComplex_obj_d_apply]
   rfl
 
-/-- The degree-raising operator `K` on the module of chains of `Y` given by the chain homotopy
-`g ∘ f ≃ 1` of a homotopy equivalence `e`. -/
+/-- The degree-raising operator $`K` on the module of chains of {lean}`Y` given by the chain
+homotopy $`g \circ f \simeq 1` of a homotopy equivalence {lean}`e`. -/
 def cubicalChainModuleHomotopy (e : Y ≃ₕ Y') :
     cubicalChainModule Y G R →ₗ[R] cubicalChainModule Y G R :=
   cubicalChainModuleDesc fun n ↦
@@ -115,7 +121,7 @@ def cubicalChainModuleHomotopy (e : Y ≃ₕ Y') :
 
 omit [Monoid G] [TopologicalSpace G] [ContinuousMul G] [MulAction Gᵐᵒᵖ Y]
   [ContinuousSMul Gᵐᵒᵖ Y] [MulAction Gᵐᵒᵖ Y'] [ContinuousSMul Gᵐᵒᵖ Y'] in
-/-- The operator `K` on a homogeneous chain. -/
+/-- The operator $`K` on a homogeneous chain. -/
 theorem cubicalChainModuleHomotopy_lof (e : Y ≃ₕ Y') {n : ℕ} (c : NormalizedCubicalChain Y R n) :
     cubicalChainModuleHomotopy (G := G) R e (cubicalChainModuleLof Y G R n c) =
       cubicalChainModuleLof Y G R (n + 1) (homotopyEquivChainHomotopy R e n c) := by
@@ -123,7 +129,7 @@ theorem cubicalChainModuleHomotopy_lof (e : Y ≃ₕ Y') {n : ℕ} (c : Normaliz
 
 omit [Monoid G] [TopologicalSpace G] [ContinuousMul G] [MulAction Gᵐᵒᵖ Y]
   [ContinuousSMul Gᵐᵒᵖ Y] [MulAction Gᵐᵒᵖ Y'] [ContinuousSMul Gᵐᵒᵖ Y'] in
-/-- The chain homotopy `g ∘ f ≃ 1` on the module: `g (f x) = x + d (K x) + K (d x)`. -/
+/-- The chain homotopy $`g \circ f \simeq 1` on the module: $`g(f(x)) = x + d(K(x)) + K(d(x))`. -/
 theorem cubicalChainModuleHomotopy_spec (e : Y ≃ₕ Y') (x : cubicalChainModule Y G R) :
     cubicalChainModuleLinearMap (G' := G) R e.invFun
         (cubicalChainModuleLinearMap (G' := G) R e.toFun x) =
@@ -143,8 +149,8 @@ theorem cubicalChainModuleHomotopy_spec (e : Y ≃ₕ Y') (x : cubicalChainModul
         homotopyEquivChainHomotopy_spec_succ, map_add, map_add]
       abel
 
-/-- **A morphism of DG modules of chains which pushes chains forward along a homotopy equivalence
-is a quasi-isomorphism.**  The homotopy inverse and the homotopies need not be equivariant. -/
+/-- *A morphism of DG modules of chains which pushes chains forward along a homotopy equivalence
+is a quasi-isomorphism.*  The homotopy inverse and the homotopies need not be equivariant. -/
 theorem isQuasiIso_of_apply_eq {G' : Type*} [Monoid G'] [TopologicalSpace G'] [ContinuousMul G']
     [MulAction G'ᵐᵒᵖ Y] [ContinuousSMul G'ᵐᵒᵖ Y] [MulAction G'ᵐᵒᵖ Y']
     [ContinuousSMul G'ᵐᵒᵖ Y']
@@ -160,7 +166,7 @@ theorem isQuasiIso_of_apply_eq {G' : Type*} [Monoid G'] [TopologicalSpace G'] [C
   · rw [hφ]
     exact cubicalChainModuleHomotopy_spec R e.symm y
 
-/-- **An equivariant homotopy equivalence induces a quasi-isomorphism** of the DG right modules
+/-- *An equivariant homotopy equivalence induces a quasi-isomorphism* of the DG right modules
 of cubical chains.  The homotopy inverse and the homotopies need not be equivariant. -/
 theorem isQuasiIso_cubicalChainModuleMap (f : C(Y, Y'))
     (hf : ∀ (g : G) (y : Y), f (op g • y) = op g • f y) (e : Y ≃ₕ Y') (he : e.toFun = f) :
@@ -177,9 +183,9 @@ variable {Y Y' : Type u} {G G' : Type*} [TopologicalSpace Y] [TopologicalSpace Y
   [ContinuousMul G'] [MulAction Gᵐᵒᵖ Y] [ContinuousSMul Gᵐᵒᵖ Y] [MulAction G'ᵐᵒᵖ Y']
   [ContinuousSMul G'ᵐᵒᵖ Y'] (R : Type u) [CommRing R]
 
-/-- **A morphism into a restriction of scalars which pushes chains forward along a homotopy
-equivalence is a quasi-isomorphism.**  Restriction of scalars along a morphism
-`f : C_*(G) → C_*(G')` does not change the underlying complex of `C_*(Y')`, and the homotopy
+/-- *A morphism into a restriction of scalars which pushes chains forward along a homotopy
+equivalence is a quasi-isomorphism.*  Restriction of scalars along a morphism
+$`f : C_*(G) \to C_*(G')` does not change the underlying complex of $`C_*(Y')`, and the homotopy
 inverse and the homotopies need not be equivariant. -/
 theorem isQuasiIso_restrictScalars_of_apply_eq
     (f : DGAlgHom (cubicalChain_isDGAlgebra G R) (cubicalChain_isDGAlgebra G' R))

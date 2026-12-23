@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Prism
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Bimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant cubical prisms
@@ -16,22 +19,25 @@ not just a homotopy of complexes over the coefficient ring. The prism uses time 
 coordinate, before both the space and acting-monoid coordinates. Consequently it commutes
 with the right chain action without a sign.
 
-`cubicalChainModulePrism` is the degree-minus-one operator in cohomological grading. Its
-boundary is the difference of the endpoint maps. `cubicalChainModulePrismLinearMap` bundles
-its linearity over the acting chain algebra when every time slice is equivariant. Read on the
-direct sums of chains, it fills the difference of the two ends of a homotopy on every cycle, by a
-chain that every map forgetting the time of the homotopy pushes to zero
-(`TauCeti.exists_cubicalChainDifferential_eq_sub_of_homotopy`).
+{forward (full := TauCeti.cubicalChainModulePrism)}`cubicalChainModulePrism` is the degree-minus-one
+operator in cohomological grading. Its boundary is the difference of the endpoint maps.
+{forward (full := TauCeti.cubicalChainModulePrismLinearMap)}`cubicalChainModulePrismLinearMap`
+bundles its linearity over the acting chain algebra when every time slice is equivariant. Read on
+the direct sums of chains, it fills the difference of the two ends of a homotopy on every cycle, by
+a chain that every map forgetting the time of the homotopy pushes to zero
+({forward}`TauCeti.exists_cubicalChainDifferential_eq_sub_of_homotopy`).
 
-For a monoid acting on the **left**, the prism with time as its last coordinate is the one that
-commutes with the action, `cubicalChainModulePrismLast`. Moving a chain of degree `i` of the
-monoid past this odd operator costs the Koszul sign `(-1) ^ i`
-(`cubicalChainModulePrismLast_smul`). This is the form in which a homotopy of left modules
-over the cubical chain algebra enters a tensor product over that algebra.
+For a monoid acting on the *left*, the prism with time as its last coordinate is the one that
+commutes with the action,
+{forward (full := TauCeti.cubicalChainModulePrismLast)}`cubicalChainModulePrismLast`. Moving a chain
+of degree $`i` of the monoid past this odd operator costs the Koszul sign $`(-1)^i`
+({forward (full := TauCeti.cubicalChainModulePrismLast_smul)}`cubicalChainModulePrismLast_smul`).
+This is the form in which a homotopy of left modules over the cubical chain algebra enters a tensor
+product over that algebra.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII.
 -/
 
 public noncomputable section
@@ -93,11 +99,12 @@ theorem cubicalChainModuleDifferential_prism_add_prism_differential (H : f.Homot
       rw [cubicalChainModuleDifferential_lof_succ, cubicalChainModulePrism_lof, ← map_add,
         NormalizedCubicalChain.boundary_prism_add_prism_boundary, map_sub]
 
-/-- **A homotopy fills the difference of its ends on cycles.** Let `H` be a homotopy from `f` to
-`g` and `z` a cycle of cohomological degree `i` in `⨁ n, C^□_n(X; R)`. Some chain `c` of
-cohomological degree `i - 1` has `∂ c = g_* z - f_* z`, and it is pushed to zero by any map `φ`
-for which `φ ∘ H` does not depend on time: `c` is the prism of `z`, whose cubes become degenerate
-in their time coordinate (`TauCeti.NormalizedCubicalChain.map_prism_eq_zero`). -/
+/-- *A homotopy fills the difference of its ends on cycles.* Let {lean}`H` be a homotopy from
+{lean}`f` to {lean}`g` and {lean}`z` a cycle of cohomological degree {lean}`i` in
+$`\bigoplus_n C^{\square}_n(X; R)`. Some chain $`c` of cohomological degree $`i - 1` has
+$`\partial c = g_* z - f_* z`, and it is pushed to zero by any map {lean}`φ` for which
+$`\varphi \circ H` does not depend on time: $`c` is the prism of {lean}`z`, whose cubes become
+degenerate in their time coordinate ({name}`TauCeti.NormalizedCubicalChain.map_prism_eq_zero`). -/
 theorem exists_cubicalChainDifferential_eq_sub_of_homotopy {Z : Type*} [TopologicalSpace Z]
     (H : f.Homotopy g) {φ : C(Y, Z)} (hφ : ∀ t x, φ (H (t, x)) = φ (H (0, x))) {i : ℤ}
     {z : normalizedCubicalChainAlgebra X R} (hz : z ∈ cubicalChainGrading X R i)
@@ -220,7 +227,7 @@ variable {L : Type*} [TopologicalSpace L] [SMul L X] [ContinuousSMul L X] [SMul 
   [ContinuousSMul L Y]
 
 /-- The prism with time last of an equivariant homotopy commutes with the left action, up to the
-Koszul sign `(-1) ^ p` of a `p`-chain passing the operator. The cast only identifies the two
+Koszul sign $`(-1)^p` of a {lean}`p`-chain passing the operator. The cast only identifies the two
 parenthesizations of the number of coordinates. -/
 theorem NormalizedCubicalChain.prismLast_leftAct (H : f.Homotopy g)
     (hH : ∀ (t : unitInterval) (a : L) (x : X), H (t, a • x) = a • H (t, x)) {p q : ℕ}
@@ -320,8 +327,8 @@ section LeftMonoidAction
 variable {L : Type*} [Monoid L] [TopologicalSpace L] [ContinuousMul L] [MulAction L X]
   [ContinuousSMul L X] [MulAction L Y] [ContinuousSMul L Y]
 
-/-- **The prism with time last of an equivariant homotopy is graded linear for the left
-action**: a chain of cohomological degree `i` passes it with the Koszul sign `(-1) ^ i`, since
+/-- *The prism with time last of an equivariant homotopy is graded linear for the left
+action*: a chain of cohomological degree {lean}`i` passes it with the Koszul sign $`(-1)^i`, since
 the operator has odd degree. -/
 theorem cubicalChainModulePrismLast_smul (H : f.Homotopy g)
     (hH : ∀ (t : unitInterval) (a : L) (x : X), H (t, a • x) = a • H (t, x)) {i : ℤ}

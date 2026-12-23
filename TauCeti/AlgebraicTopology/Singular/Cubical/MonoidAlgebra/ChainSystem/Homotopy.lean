@@ -10,105 +10,112 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Represent
 import TauCeti.Algebra.Homology.DG.Twisted.Invertible
 import TauCeti.Algebra.Ring.NegOnePow
 import TauCeti.Topology.ContinuousMap.CodRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of twisting and continuation chain systems
 
-Let `S` and `S'` be twisting chain systems (`TauCeti.TwistingChainSystem`) on the same spaces
-`M x y` with the same composition maps `ι`, for instance two representing chain systems of the
-compactified trajectory spaces of one Morse function. A **homotopy** from `S` to `S'`
-(`TauCeti.TwistingChainSystem.Homotopy`) is a family of normalized cubical chains `h x y` of
-`M x y`, of dimension `ind x - ind y` (cohomological degree `ind y - ind x`), satisfying
+Let $`S` and $`S'` be twisting chain systems ({name}`TauCeti.TwistingChainSystem`) on the same
+spaces $`M(x, y)` with the same composition maps $`\iota`, for instance two representing chain
+systems of the compactified trajectory spaces of one Morse function. A *homotopy* from $`S` to $`S'`
+({forward}`TauCeti.TwistingChainSystem.Homotopy`) is a family of normalized cubical chains
+$`h(x, y)` of $`M(x, y)`, of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y)`
+(cohomological degree $`\operatorname{ind}(y) - \operatorname{ind}(x)`), satisfying
 
-`∂ h x y = s x y - s' x y + Σ_z ι_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - ind z - 1) • ι_* (h x z × s' z y)`.
+$`\partial h(x, y) = s(x, y) - s'(x, y) + \sum_z \iota_*(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z) - 1} \cdot \iota_*(h(x, z) \times s'(z, y))`.
 
-The last two terms form the continuation sum `TauCeti.continuationChainSum` of `h`. This is the
-continuation equation for the constant homotopy of Morse functions, whose continuation
-trajectories from `x` to `y ≠ x` are the trajectories of `M x y` together with a time parameter;
-the identity matrix accounts for the stationary trajectories from `x` to itself.
+The last two terms form the continuation sum {name}`TauCeti.continuationChainSum` of $`h`. This is
+the continuation equation for the constant homotopy of Morse functions, whose continuation
+trajectories from $`x` to $`y \ne x` are the trajectories of $`M(x, y)` together with a time
+parameter; the identity matrix accounts for the stationary trajectories from $`x` to itself.
 
-For evaluation maps `q` into a topological monoid `G` which are multiplicative along `ι`, the
-matrix `1 + q_* h` is then a continuation cocycle from the twisting cocycle of `S` to that of
-`S'` (`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle`), with values in the
-differential graded algebra `C^□_*(G; R)`. For the Moore loops of the base, this compares the
-Barraud–Cornea cocycles of the two representing chain systems.
+For evaluation maps $`q` into a topological monoid $`G` which are multiplicative along $`\iota`, the
+matrix {forward_lean}`1 + q_* h` is then a continuation cocycle from the twisting cocycle of $`S` to
+that of $`S'` ({forward}`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle`), with values in
+the differential graded algebra $`C^{\square}_*(G; R)`. For the Moore loops of the base, this
+compares the Barraud–Cornea cocycles of the two representing chain systems.
 
-For associative composition maps, homotopies compose: a homotopy `h` from `S` to `S'` and a
-homotopy `h'` from `S'` to `S''` give the homotopy `h x y + h' x y + Σ_z ι_* (h x z × h' z y)`
-from `S` to `S''` (`TauCeti.TwistingChainSystem.Homotopy.trans`). This composite is associative
-with the zero homotopy as unit, and its continuation cocycle is the matrix product
-`(1 + q_* h) (1 + q_* h')` of the two continuation cocycles
-(`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle_trans`), so the continuation maps of
-twisted complexes induced by homotopies compose.
+For associative composition maps, homotopies compose: a homotopy $`h` from $`S` to $`S'` and a
+homotopy $`h'` from $`S'` to $`S''` give the homotopy
+$`h(x, y) + h'(x, y) + \sum_z \iota_*(h(x, z) \times h'(z, y))` from $`S` to $`S''`
+({forward}`TauCeti.TwistingChainSystem.Homotopy.trans`). This composite is associative with the zero
+homotopy as unit, and its continuation cocycle is the matrix product $`(1 + q_* h)(1 + q_* h')` of
+the two continuation cocycles
+({forward}`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle_trans`), so the continuation
+maps of twisted complexes induced by homotopies compose.
 
 Any two representing chain systems of the same classes are joined by a homotopy
-(`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy`), provided that the composition
-maps are associative and take values in the subspaces `A x y`, and that the maps
-`H_{ind x - ind y - 1}(M x y) → H_{ind x - ind y - 1}(M x y, A x y)` are injective. For a compact
-manifold `M x y` of dimension `ind x - ind y - 1` with boundary `A x y` the last condition holds
-because the boundary has no homology in that degree. The chains are constructed by induction on
-`ind x - ind y`: the right-hand side of the homotopy equation is a cycle once the equation holds
-at the pairs of smaller index difference
-(`TauCeti.TwistingChainSystem.cubicalChainDifferential_sub_add_continuationChainSum`), and its
-relative class is `μ x y - μ x y = 0`, since the continuation sum lies in `A x y`; injectivity
-makes it a boundary (`TauCeti.exists_forall_cubicalChainDifferential_eq_of_injective`).
+({forward}`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy`), provided that the
+composition maps are associative and take values in the subspaces $`A(x, y)`, and that the maps
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y)) \to H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y), A(x, y))`
+are injective. For a compact manifold $`M(x, y)` of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` with boundary $`A(x, y)` the last condition
+holds because the boundary has no homology in that degree. The chains are constructed by induction
+on $`\operatorname{ind}(x) - \operatorname{ind}(y)`: the right-hand side of the homotopy equation is
+a cycle once the equation holds at the pairs of smaller index difference
+({forward}`TauCeti.TwistingChainSystem.cubicalChainDifferential_sub_add_continuationChainSum`), and
+its relative class is $`\mu x y - \mu x y = 0`, since the continuation sum lies in $`A(x, y)`;
+injectivity makes it a boundary
+({name}`TauCeti.exists_forall_cubicalChainDifferential_eq_of_injective`).
 
-The same argument compares two continuation chain systems `T₀` and `T₁` from `S` to `S'`
-(`TauCeti.ContinuationChainSystem`) on the spaces `N x y` of continuation trajectories. Let `s`,
-`s'`, `t₀` and `t₁` denote the chains of `S`, `S'`, `T₀` and `T₁`. If `T₀` and `T₁` both
-represent the same classes `ν x y ∈ H_{ind x - indQ y}(N x y, B x y)`, they are joined by a
-parametrized chain system (`TauCeti.ParametrizedChainSystem`) on the spaces `N x y` themselves,
-included by the identities
-(`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem`): chains
-`h x y` of dimension `ind x - indQ y + 1` with
+The same argument compares two continuation chain systems $`T_0` and $`T_1` from $`S` to $`S'`
+({name}`TauCeti.ContinuationChainSystem`) on the spaces $`N(x, y)` of continuation trajectories. Let
+$`s`, $`s'`, $`t_0` and $`t_1` denote the chains of $`S`, $`S'`, $`T_0` and $`T_1`. If $`T_0` and
+$`T_1` both represent the same classes
+$`\nu(x, y) \in H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N(x, y), B(x, y))`, they are
+joined by a parametrized chain system ({name}`TauCeti.ParametrizedChainSystem`) on the spaces
+$`N(x, y)` themselves, included by the identities
+({forward}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem`): chains
+$`h(x, y)` of dimension $`\operatorname{ind}(x) - \operatorname{indQ}(y) + 1` with
 
-`∂ h x y = t₁ x y - t₀ x y + Σ_z (-1) ^ (ind x - ind z) • κ_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - indQ z) • κ'_* (h x z × s' z y)`.
+$`\partial h(x, y) = t_1(x, y) - t_0(x, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \cdot \kappa_*(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z)} \cdot \kappa'_*(h(x, z) \times s'(z, y))`.
 
 The right-hand side is a cycle once the equation holds at the pairs of smaller index difference
-(`TauCeti.cubicalChainDifferential_parametrizedChainSum`), its relative class is
-`ν x y - ν x y = 0`, and injectivity of
-`H_{ind x - indQ y}(N x y) → H_{ind x - indQ y}(N x y, B x y)` makes it a boundary. Pushed
-forward along multiplicative evaluation maps, this is a parametrized cocycle between the
-continuation cocycles of `T₀` and `T₁`
-(`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedCocycle`), so the
+({name}`TauCeti.cubicalChainDifferential_parametrizedChainSum`), its relative class is
+$`\nu x y - \nu x y = 0`, and injectivity of
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N(x, y)) \to H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N(x, y), B(x, y))`
+makes it a boundary. Pushed forward along multiplicative evaluation maps, this is a parametrized
+cocycle between the continuation cocycles of $`T_0` and $`T_1`
+({forward}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedCocycle`), so the
 continuation maps of twisted complexes that the two systems induce are chain homotopic
-(`TauCeti.ParametrizedCocycle.homotopy`): for a homotopy of Morse functions whose continuation
+({name}`TauCeti.ParametrizedCocycle.homotopy`): for a homotopy of Morse functions whose continuation
 trajectory spaces satisfy these hypotheses, the continuation morphism does not depend on the
 representing chain system of its continuation trajectories.
 
 ## Main definitions
 
-* `TauCeti.TwistingChainSystem.Homotopy`: a homotopy of twisting chain systems.
-* `TauCeti.TwistingChainSystem.Homotopy.refl`: the zero homotopy from a chain system to itself.
-* `TauCeti.TwistingChainSystem.Homotopy.trans`: the composite of two homotopies.
-* `TauCeti.TwistingChainSystem.Homotopy.continuationCocycle`: the continuation cocycle `1 + q_* h`
-  of push-forwards.
+* {forward}`TauCeti.TwistingChainSystem.Homotopy`: a homotopy of twisting chain systems.
+* {forward}`TauCeti.TwistingChainSystem.Homotopy.refl`: the zero homotopy from a chain system to
+  itself.
+* {forward}`TauCeti.TwistingChainSystem.Homotopy.trans`: the composite of two homotopies.
+* {forward}`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle`: the continuation cocycle
+  {forward_lean}`1 + q_* h` of push-forwards.
 
 ## Main results
 
-* `TauCeti.TwistingChainSystem.cubicalChainDifferential_sub_add_continuationChainSum`: the
+* {forward}`TauCeti.TwistingChainSystem.cubicalChainDifferential_sub_add_continuationChainSum`: the
   right-hand side of the homotopy equation is a cycle.
-* `TauCeti.TwistingChainSystem.Homotopy.refl_trans`,
-  `TauCeti.TwistingChainSystem.Homotopy.trans_refl`,
-  `TauCeti.TwistingChainSystem.Homotopy.trans_assoc`: the composite of homotopies is unital and
-  associative.
-* `TauCeti.TwistingChainSystem.Homotopy.continuationCocycle_trans`: the continuation cocycle of a
-  composite of homotopies is the product of their continuation cocycles.
-* `TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy`: two representing chain systems of
-  the same classes are joined by a homotopy.
-* `TauCeti.TwistingChainSystem.Homotopy.isUnit_continuationCocycle`: the continuation cocycle of a
-  homotopy whose chains vanish on the pairs of equal index is invertible.
-* `TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem`: two
+* {forward}`TauCeti.TwistingChainSystem.Homotopy.refl_trans`,
+  {forward}`TauCeti.TwistingChainSystem.Homotopy.trans_refl`,
+  {forward}`TauCeti.TwistingChainSystem.Homotopy.trans_assoc`: the composite of homotopies is unital
+  and associative.
+* {forward}`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle_trans`: the continuation
+  cocycle of a composite of homotopies is the product of their continuation cocycles.
+* {forward}`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy`: two representing chain
+  systems of the same classes are joined by a homotopy.
+* {forward}`TauCeti.TwistingChainSystem.Homotopy.isUnit_continuationCocycle`: the continuation
+  cocycle of a homotopy whose chains vanish on the pairs of equal index is invertible.
+* {forward}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem`: two
   representing continuation chain systems of the same classes are joined by a parametrized chain
   system.
-* `TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedCocycle`: so their
+* {forward}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedCocycle`: so their
   continuation cocycles are joined by a parametrized cocycle.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 6.
@@ -136,15 +143,15 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type*}
 
 namespace TwistingChainSystem
 
-/-- A **homotopy** from the twisting chain system `S` to the twisting chain system `S'` on the
-same spaces: chains `h x y` of `M x y`, of cohomological degree `ind y - ind x`, satisfying
-`∂ h x y = s x y - s' x y + Σ_z ι_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - ind z - 1) • ι_* (h x z × s' z y)`,
+/-- A *homotopy* from the twisting chain system {lean}`S` to the twisting chain system {lean}`S'` on
+the same spaces: chains $`h(x, y)` of $`M(x, y)`, of cohomological degree
+$`\operatorname{ind}(y) - \operatorname{ind}(x)`, satisfying
+$`\partial h(x, y) = s(x, y) - s'(x, y) + \sum_z \iota_*(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z) - 1} \cdot \iota_*(h(x, z) \times s'(z, y))`,
 the continuation equation for the constant homotopy. -/
 structure Homotopy (S S' : TwistingChainSystem ind ι R) where
-  /-- The chain of the space `M x y`. -/
+  /-- The chain of the space {lean}`M x y`. -/
   chain : ∀ x y, normalizedCubicalChainAlgebra (M x y) R
-  /-- Each chain is homogeneous, of cohomological degree `ind y - ind x`. -/
+  /-- Each chain is homogeneous, of cohomological degree {lean}`ind y - ind x`. -/
   mem_graded : ∀ x y, chain x y ∈ cubicalChainGrading (M x y) R (ind y - ind x)
   /-- The homotopy equation. -/
   homotopy : ∀ x y, cubicalChainDifferential (M x y) R (chain x y) =
@@ -161,13 +168,13 @@ theorem ext {T₁ T₂ : S.Homotopy S'} (h : ∀ x y, T₁.chain x y = T₂.chai
   funext x y
   exact h x y
 
-/-- The chain of `(x, y)` vanishes when `ind x < ind y`. -/
+/-- The chain of $`(x, y)` vanishes when {lean}`ind x < ind y`. -/
 theorem chain_eq_zero_of_lt (T : S.Homotopy S') {x y : P} (hxy : ind x < ind y) :
     T.chain x y = 0 :=
   eq_zero_of_mem_cubicalChainGrading_of_pos _ _ (by omega) (T.mem_graded x y)
 
 variable (S) in
-/-- The **zero homotopy** from a twisting chain system to itself. -/
+/-- The *zero homotopy* from a twisting chain system to itself. -/
 def refl : S.Homotopy S where
   chain _ _ := 0
   mem_graded _ _ := zero_mem _
@@ -179,8 +186,8 @@ theorem refl_chain (x y : P) : (refl S).chain x y = 0 :=
 
 variable {S'' : TwistingChainSystem ind ι R}
 
-/-- The boundary of the sum `Σ_z ι_* (h x z × h' z y)` of the chains of two composable homotopies,
-in terms of the right-hand sides of their homotopy equations. -/
+/-- The boundary of the sum $`\sum_z \iota_*(h(x, z) \times h'(z, y))` of the chains of two
+composable homotopies, in terms of the right-hand sides of their homotopy equations. -/
 private theorem cubicalChainDifferential_sum_cubicalChainSumPairing (T : S.Homotopy S')
     (T' : S'.Homotopy S'') (x y : P) :
     cubicalChainDifferential (M x y) R
@@ -193,11 +200,11 @@ private theorem cubicalChainDifferential_sum_cubicalChainSumPairing (T : S.Homot
   simp only [map_sum, cubicalChainDifferential_cubicalChainSumPairing _ (T.mem_graded _ _),
     T.homotopy, T'.homotopy, Finset.sum_add_distrib]
 
-/-- **The composite of two homotopies** of twisting chain systems, for associative composition maps
-`ι`: if `h` is a homotopy from `S` to `S'` and `h'` one from `S'` to `S''`, then
-`h x y + h' x y + Σ_z ι_* (h x z × h' z y)` is a homotopy from `S` to `S''`. Its continuation
-cocycle is the product of the two continuation cocycles
-(`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle_trans`). -/
+/-- *The composite of two homotopies* of twisting chain systems, for associative composition maps
+{lean}`ι`: if $`h` is a homotopy from {lean}`S` to {lean}`S'` and $`h'` one from {lean}`S'` to
+{lean}`S''`, then $`h(x, y) + h'(x, y) + \sum_z \iota_*(h(x, z) \times h'(z, y))` is a homotopy from
+{lean}`S` to {lean}`S''`. Its continuation cocycle is the product of the two continuation cocycles
+({forward}`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle_trans`). -/
 def trans (T : S.Homotopy S') (T' : S'.Homotopy S'')
     (hι : ∀ x w z y (a : M x w) (b : M w z) (c : M z y),
       ι x z y (ι x w z (a, b), c) = ι x w y (a, ι w z y (b, c))) : S.Homotopy S'' where
@@ -275,11 +282,12 @@ theorem trans_assoc {S''' : TwistingChainSystem ind ι R} (T : S.Homotopy S')
 
 end Homotopy
 
-/-- **The right-hand side of the homotopy equation is a cycle.** Let the composition maps be
-associative, `ι (ι (a, b), c) = ι (a, ι (b, c))`, and let `h` be a family of chains of
-cohomological degrees `ind y - ind x` satisfying the homotopy equation from `S` to `S'` at the
-pairs `(z, y)` and `(x, z)` for every `z` whose index lies strictly between those of `y` and `x`.
-Then `s x y - s' x y` plus the continuation sum of `h` at `(x, y)` is a cycle. -/
+/-- *The right-hand side of the homotopy equation is a cycle.* Let the composition maps be
+associative, $`\iota (\iota (a, b), c) = \iota (a, \iota (b, c))`, and let {lean}`h` be a family of
+chains of cohomological degrees {lean}`ind y - ind x` satisfying the homotopy equation from
+{lean}`S` to {lean}`S'` at the pairs $`(z, y)` and $`(x, z)` for every $`z` whose index lies
+strictly between those of {lean}`y` and {lean}`x`. Then $`s(x, y) - s'(x, y)` plus the continuation
+sum of {lean}`h` at $`(x, y)` is a cycle. -/
 theorem cubicalChainDifferential_sub_add_continuationChainSum (S S' : TwistingChainSystem ind ι R)
     {h : ∀ x y, normalizedCubicalChainAlgebra (M x y) R}
     (hh : ∀ x y, h x y ∈ cubicalChainGrading (M x y) R (ind y - ind x)) {x y : P}
@@ -317,10 +325,11 @@ namespace Homotopy
 variable [DecidableEq P]
 
 variable (q) in
-/-- **The continuation cocycle of a homotopy** of twisting chain systems: for evaluation maps
-`q x y : M x y → G` into a topological monoid that are multiplicative,
-`q x y (ι x z y (u, v)) = q x z u * q z y v`, the matrix `1 + q_* h` is a continuation cocycle from
-the twisting cocycle of push-forwards of `S` to that of `S'`. -/
+/-- *The continuation cocycle of a homotopy* of twisting chain systems: for evaluation maps
+$`q x y : M x y \to G` into a topological monoid that are multiplicative,
+$`q(x, y, \iota(x, z, y, (u, v))) = q(x, z, u) \cdot q(z, y, v)`, the matrix
+{forward_lean}`1 + q_* h` is a continuation cocycle from the twisting cocycle of push-forwards of
+{lean}`S` to that of {lean}`S'`. -/
 def continuationCocycle (T : S.Homotopy S')
     (hq : ∀ x z y (u : M x z) (v : M z y), q x y (ι x z y (u, v)) = q x z u * q z y v) :
     ContinuationCocycle (S.twistingCocycle q hq) (S'.twistingCocycle q hq) where
@@ -358,7 +367,7 @@ def continuationCocycle (T : S.Homotopy S')
     simp only [twistingCocycle_m, mul_add, add_mul, smul_add, Finset.sum_add_distrib, hl, hr]
     abel
 
-/-- The entries of the continuation cocycle of a homotopy are `1 + q_* h`. -/
+/-- The entries of the continuation cocycle of a homotopy are {forward_lean}`1 + q_* h`. -/
 @[simp]
 theorem continuationCocycle_ν (T : S.Homotopy S')
     (hq : ∀ x z y (u : M x z) (v : M z y), q x y (ι x z y (u, v)) = q x z u * q z y v)
@@ -378,9 +387,10 @@ theorem continuationCocycle_refl
   ext x y
   simp
 
-/-- **The continuation cocycle of a composite of homotopies is the product** of their continuation
-cocycles: `1 + q_* (h + h' + Σ_z ι_* (h x z × h' z y)) = (1 + q_* h) (1 + q_* h')`, since the
-evaluation maps are multiplicative along `ι`. -/
+/-- *The continuation cocycle of a composite of homotopies is the product* of their continuation
+cocycles:
+$`1 + q_*\left(h + h' + \sum_z \iota_*(h(x, z) \times h'(z, y))\right) = (1 + q_* h)(1 + q_* h')`,
+since the evaluation maps are multiplicative along {lean}`ι`. -/
 @[simp]
 theorem continuationCocycle_trans {S'' : TwistingChainSystem ind ι R} (T : S.Homotopy S')
     (T' : S'.Homotopy S'')
@@ -394,11 +404,12 @@ theorem continuationCocycle_trans {S'' : TwistingChainSystem ind ι R} (T : S.Ho
   simp [trans_chain, Matrix.mul_apply, Matrix.one_apply, add_mul, mul_add,
     Finset.sum_add_distrib, cubicalChainSumMap_cubicalChainSumPairing_of_mul (hq x _ y), add_assoc]
 
-/-- **The continuation cocycle of a homotopy is invertible** when the chains of the homotopy
-vanish on the pairs of equal index, for instance when the spaces `M x y` with `ind x = ind y` are
-empty: the matrix `1 + q_* h` is then unitriangular for the ranking by `ind`. Through
-`TauCeti.ContinuationCocycle.continuationIsoOfIsUnit`, the twisting cocycles of push-forwards of
-`S` and `S'` then have isomorphic twisted complexes. -/
+/-- *The continuation cocycle of a homotopy is invertible* when the chains of the homotopy vanish on
+the pairs of equal index, for instance when the spaces $`M(x, y)` with
+$`\operatorname{ind}(x) = \operatorname{ind}(y)` are empty: the matrix {forward_lean}`1 + q_* h` is
+then unitriangular for the ranking by {lean}`ind`. Through
+{name}`TauCeti.ContinuationCocycle.continuationIsoOfIsUnit`, the twisting cocycles of push-forwards
+of {lean}`S` and {lean}`S'` then have isomorphic twisted complexes. -/
 theorem isUnit_continuationCocycle (T : S.Homotopy S')
     (hq : ∀ x z y (u : M x z) (v : M z y), q x y (ι x z y (u, v)) = q x z u * q z y v)
     (hT : ∀ x y, ind x = ind y → T.chain x y = 0) :
@@ -429,7 +440,7 @@ namespace TwistingChainSystem
 variable {S S' : TwistingChainSystem ind ι k}
 
 /-- The continuation sum of a family of chains, for composition maps with values in the subspaces
-`A x y`, is the push-forward of a chain of `A x y` of the same cohomological degree. -/
+{lean}`A x y`, is the push-forward of a chain of {lean}`A x y` of the same cohomological degree. -/
 theorem exists_continuationChainSum_eq_cubicalChainSumMap
     (hA : ∀ x z y p, ι x z y p ∈ A x y) {h : ∀ x y, normalizedCubicalChainAlgebra (M x y) k}
     (hh : ∀ x y, h x y ∈ cubicalChainGrading (M x y) k (ind y - ind x)) (x y : P) :
@@ -452,20 +463,24 @@ theorem exists_continuationChainSum_eq_cubicalChainSumMap
   · simp only [map_add, map_sum, map_zsmul_unit, cubicalChainSumMap_cubicalChainSumPairing, hιA,
       continuationChainSum_def]
 
-/-- **Any two representing chain systems are homotopic.** Let `S` and `S'` be twisting chain
-systems representing the same classes `μ x y` of `H_{ind x - ind y - 1}(M x y, A x y)`, for
-associative composition maps `ι` with values in the subspaces `A x y`. If the maps
-`H_{ind x - ind y - 1}(M x y) → H_{ind x - ind y - 1}(M x y, A x y)` are injective whenever
-`ind y < ind x`, then there is a homotopy from `S` to `S'`.
+/-- *Any two representing chain systems are homotopic.* Let {lean}`S` and {lean}`S'` be twisting
+chain systems representing the same classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y), A(x, y))`, for associative
+composition maps {lean}`ι` with values in the subspaces $`A(x, y)`. If the maps
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y)) \to H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y), A(x, y))`
+are injective whenever $`\operatorname{ind}(y) < \operatorname{ind}(x)`, then there is a homotopy
+from {lean}`S` to {lean}`S'`.
 
-For the compactified trajectory spaces of a Morse function, `M x y` is a compact manifold with
-corners of dimension `ind x - ind y - 1` with collared boundary `A x y`, so the injectivity
-holds by `TauCeti.injective_homologyMap_cokernel_π_of_isCollared`; the resulting specialization is
-`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy_of_isCollared`. When `A x y` has no
-homology in that degree, the injectivity also follows from
-`TopPair.injective_homologyMap_cokernel_π_of_isZero`. The push-forwards of the homotopy then
-relate the Barraud–Cornea cocycles of `S` and `S'` by a continuation cocycle
-(`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle`). -/
+For the compactified trajectory spaces of a Morse function, $`M(x, y)` is a compact manifold with
+corners of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1` with collared boundary
+$`A(x, y)`, so the injectivity holds by
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical")}`TauCeti.injective_homologyMap_cokernel_π_of_isCollared`;
+the resulting specialization is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CollaredHomotopy")}`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy_of_isCollared`.
+When $`A(x, y)` has no homology in that degree, the injectivity also follows from
+{name}`TopPair.injective_homologyMap_cokernel_π_of_isZero`. The push-forwards of the homotopy then
+relate the Barraud–Cornea cocycles of {lean}`S` and {lean}`S'` by a continuation cocycle
+({name}`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle`). -/
 theorem IsRepresenting.nonempty_homotopy (hS : S.IsRepresenting A μ)
     (hS' : S'.IsRepresenting A μ)
     (hι : ∀ x w z y (a : M x w) (b : M w z) (c : M z y),
@@ -519,10 +534,10 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type*}
 
 namespace ContinuationChainSystem
 
-/-- The parametrized sum of a family of chains of the spaces `N x y` themselves, included by the
-identities, for composition maps with values in the subspaces `B x y`: the difference of the
-chains of `T₁` and `T₀` plus the push-forward of a chain of `B x y` of the same cohomological
-degree. -/
+/-- The parametrized sum of a family of chains of the spaces {lean}`N x y` themselves, included by
+the identities, for composition maps with values in the subspaces {lean}`B x y`: the difference of
+the chains of {lean}`T₁` and {lean}`T₀` plus the push-forward of a chain of {lean}`B x y` of the
+same cohomological degree. -/
 private theorem exists_parametrizedChainSum_eq_sub_add (hB : ∀ x z y p, κ x z y p ∈ B x y)
     (hB' : ∀ x z y p, κ' x z y p ∈ B x y) {h : ∀ x y, normalizedCubicalChainAlgebra (N x y) k}
     (hh : ∀ x y, h x y ∈ cubicalChainGrading (N x y) k (indQ y - ind x - 1)) (x : P) (y : Q) :
@@ -551,22 +566,26 @@ private theorem exists_parametrizedChainSum_eq_sub_add (hB : ∀ x z y p, κ x z
   · simp only [parametrizedChainSum_def, cubicalChainSumMap_id, LinearMap.id_apply, map_add,
       map_sum, map_zsmul_unit, cubicalChainSumMap_cubicalChainSumPairing, hκB, hκB', add_assoc]
 
-/-- **Any two representing continuation chain systems are joined by a parametrized chain
-system.** Let `T₀` and `T₁` be continuation chain systems from `S` to `S'` representing the same
-classes `ν x y` of `H_{ind x - indQ y}(N x y, B x y)`, for associative composition maps `κ` and
-`κ'` with values in the subspaces `B x y`. If the maps
-`H_{ind x - indQ y}(N x y) → H_{ind x - indQ y}(N x y, B x y)` are injective whenever
-`indQ y ≤ ind x`, then there is a parametrized chain system from `T₀` to `T₁` on the spaces
-`N x y` themselves, included by the identities.
+/-- *Any two representing continuation chain systems are joined by a parametrized chain system.* Let
+{lean}`T₀` and {lean}`T₁` be continuation chain systems from {lean}`S` to {lean}`S'` representing
+the same classes $`\nu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N(x, y), B(x, y))`, for associative composition
+maps {lean}`κ` and {lean}`κ'` with values in the subspaces $`B(x, y)`. If the maps
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N(x, y)) \to H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N(x, y), B(x, y))`
+are injective whenever $`\operatorname{indQ}(y) \le \operatorname{ind}(x)`, then there is a
+parametrized chain system from {lean}`T₀` to {lean}`T₁` on the spaces $`N(x, y)` themselves,
+included by the identities.
 
 For the compactified spaces of continuation trajectories of a homotopy of Morse functions,
-`N x y` is a compact manifold with corners of dimension `ind x - indQ y` with collared boundary
-`B x y`, so the injectivity holds by `TauCeti.injective_homologyMap_cokernel_π_of_isCollared`; the
-resulting specialization is
-`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem_of_isCollared`.
-The push-forwards of the parametrized chain system then relate the continuation cocycles of `T₀`
-and `T₁` by a parametrized cocycle
-(`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedCocycle`), so the
+$`N(x, y)` is a compact manifold with corners of dimension
+$`\operatorname{ind}(x) - \operatorname{indQ}(y)` with collared boundary $`B(x, y)`, so the
+injectivity holds by
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical")}`TauCeti.injective_homologyMap_cokernel_π_of_isCollared`;
+the resulting specialization is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CollaredHomotopy")}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem_of_isCollared`.
+The push-forwards of the parametrized chain system then relate the continuation cocycles of
+{lean}`T₀` and {lean}`T₁` by a parametrized cocycle
+({forward}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedCocycle`), so the
 continuation maps of the two systems are chain homotopic: for continuation trajectory spaces
 satisfying these hypotheses, the induced continuation map does not depend on the choice of
 representing continuation chain system. -/
@@ -613,14 +632,16 @@ section Evaluation
 variable {G : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] {q : ∀ x y, C(M x y, G)}
   {q' : ∀ x y, C(M' x y, G)} {r : ∀ x y, C(N x y, G)}
 
-/-- **The continuation cocycles of two representing continuation chain systems are related by a
-parametrized cocycle.** Under the hypotheses of
-`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem`, for evaluation
-maps `q`, `q'` and `r` into a topological monoid that are multiplicative for all the composition
-maps, the continuation cocycles of push-forwards of `T₀` and `T₁` are joined by a parametrized
-cocycle. Through `TauCeti.ParametrizedCocycle.homotopy`, the continuation maps of the twisted
-complexes they induce are therefore chain homotopic, for every differential graded right module
-over `C^□_*(G; k)`. -/
+/-- *The continuation cocycles of two representing continuation chain systems are related by a
+parametrized cocycle.* Under the hypotheses of
+{name}`TauCeti.ContinuationChainSystem.IsRepresenting.nonempty_parametrizedChainSystem`, for
+evaluation maps {lean}`q`, {lean}`q'` and {lean}`r` into a topological monoid that are
+multiplicative for all the composition maps, the continuation cocycles of push-forwards of
+{lean}`T₀` and {lean}`T₁` are joined by a parametrized cocycle. Through
+{name}`TauCeti.ParametrizedCocycle.homotopy`, the continuation maps of the twisted complexes they
+induce are therefore chain homotopic, for every differential graded right module over
+$`C^{\square}_*(G; k)`.
+-/
 theorem IsRepresenting.nonempty_parametrizedCocycle (hT₀ : T₀.IsRepresenting B ν)
     (hT₁ : T₁.IsRepresenting B ν)
     (hκ : ∀ x w z y (a : M x w) (b : M w z) (c : N z y),

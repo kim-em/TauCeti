@@ -13,75 +13,84 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Derived.Restriction
 public import TauCeti.Algebra.Homology.DG.Module.Right.QuasiIso
 public import TauCeti.Algebra.Homology.DG.Module.TensorProduct.Differential
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopic monoid homomorphisms induce isomorphic derived restrictions
 
-Let `f₀, f₁ : G →ₜ* G'` be continuous homomorphisms of topological monoids, joined by a homotopy
-`H` through monoid homomorphisms (`TauCeti.MonoidHomotopy`). They induce morphisms of DG algebras
-of cubical chains `C^□_*(G; R) → C^□_*(G'; R)`, and so two restrictions of scalars from right DG
-modules over `C^□_*(G'; R)` to right DG modules over `C^□_*(G; R)`. These restrictions are
-different functors, but they become isomorphic on derived categories
-(`TauCeti.MonoidHomotopy.derivedRestrictScalarsIso`).
+Let $`f_0, f_1` from $`G` to $`G'` be continuous homomorphisms of topological monoids, joined by a
+homotopy $`H` through monoid homomorphisms ({name}`TauCeti.MonoidHomotopy`). They induce morphisms
+of DG algebras of cubical chains $`C^\square_*(G; R) \to C^\square_*(G'; R)`, and so two
+restrictions of scalars from right DG modules over $`C^\square_*(G'; R)` to right DG modules over
+$`C^\square_*(G; R)`. These restrictions are different functors, but they become isomorphic on
+derived categories ({forward}`TauCeti.MonoidHomotopy.derivedRestrictScalarsIso`).
 
-The comparison goes through the chains of the **cylinder** `G' × I` of `H`
-(`TauCeti.MonoidHomotopy.Cylinder`), on which `G'` acts on the left on the first factor and `G`
-acts on the right through the slice of `H` at the second coordinate,
-`(x, s) · g = (x H(s, g), s)`. Its chains form a DG `(C^□_*(G'), C^□_*(G))`-bimodule `B`. For a
-right DG module `M` over `C^□_*(G')` and an end `t ∈ {0, 1}` of the homotopy, tensoring with the
-point chain `[(1, t)]` is a morphism of right DG modules over `C^□_*(G)`
+The comparison goes through the chains of the *cylinder* $`G' \times I` of $`H`
+({name}`TauCeti.MonoidHomotopy.Cylinder`), on which $`G'` acts on the left on the first factor and
+$`G` acts on the right through the slice of $`H` at the second coordinate,
+$`(x, s) \cdot g = (x H(s, g), s)`. Its chains form a DG
+$`(C^\square_*(G'), C^\square_*(G))`-bimodule $`B`. For a right DG module $`M` over
+$`C^\square_*(G')` and an end $`t \in \{0, 1\}` of the homotopy, tensoring with the point chain
+$`[(1, t)]` is a morphism of right DG modules over $`C^\square_*(G)`
 
-`M|_{f_t} → M ⊗ B`,  `m ↦ m ⊗ [(1, t)]`
+$`M|_{f_t} \to M \otimes B`,  $`m \mapsto m \otimes [(1, t)]`
 
-(`TauCeti.MonoidHomotopy.tensorCylinderPoint`), natural in `M`, from the restriction of `M` along
-`f_t`. It is a quasi-isomorphism (`TauCeti.MonoidHomotopy.isQuasiIso_tensorCylinderPoint`): the
-projection `G' × I → G'` commutes with the left actions, so `m ⊗ c ↦ m · pr_*(c)` is a map back,
-over the ground ring, whose composite with `m ↦ m ⊗ [(1, t)]` is the identity of `M`; the other
-composite is the push-forward along `(x, s) ↦ (x, t)`, which the equivariant homotopy
-`(τ, (x, s)) ↦ (x, (1 - τ) s + τ t)` joins to the identity through a homotopy that is graded
-linear for the left action. So the two restrictions are joined by the zigzag of quasi-isomorphisms
-`M|_{f₀} → M ⊗ B ← M|_{f₁}`, naturally in `M`.
+({forward}`TauCeti.MonoidHomotopy.tensorCylinderPoint`), natural in $`M`, from the restriction of
+$`M` along $`f_t`. It is a quasi-isomorphism
+({forward}`TauCeti.MonoidHomotopy.isQuasiIso_tensorCylinderPoint`): the projection
+$`G' \times I \to G'` commutes with the left actions, so
+$`m \otimes c \mapsto m \cdot \operatorname{pr}_*(c)` is a map back, over the ground ring, whose
+composite with $`m \mapsto m \otimes [(1, t)]` is the identity of $`M`; the other composite is the
+push-forward along $`(x, s) \mapsto (x, t)`, which the equivariant homotopy
+$`(\tau, (x, s)) \mapsto (x, (1 - \tau) s + \tau t)` joins to the identity through a homotopy that
+is graded linear for the left action. So the two restrictions are joined by the zigzag of
+quasi-isomorphisms $`M|_{f_0} \to M \otimes B \leftarrow M|_{f_1}`, naturally in $`M`.
 
-When `f₀` is trivial and `f₁` the identity, `H` is a contraction of `G` through monoid
-endomorphisms, such as the scaling `(t, L) ↦ t L` of the half-line `[0, ∞)` under addition. The
-restriction along the trivial homomorphism is the restriction along the augmentation
-`ε : C^□_*(G; R) → R` followed by the unit `R → C^□_*(G; R)`
-(`TauCeti.cubicalChainDGAlgHom_one`). So derived restriction along the augmentation is an
-equivalence between the derived category of DG modules over `R`, the chain complexes, and that of
-right DG modules over `C^□_*(G; R)`, with inverse the derived restriction along the unit
-(`TauCeti.MonoidHomotopy.augmentationDerivedEquivalence`). For a contractible monoid the
+When $`f_0` is trivial and $`f_1` the identity, $`H` is a contraction of $`G` through monoid
+endomorphisms, such as the scaling $`(t, L) \mapsto t L` of the half-line $`[0, \infty)` under
+addition. The restriction along the trivial homomorphism is the restriction along the augmentation
+$`\varepsilon : C^\square_*(G; R) \to R` followed by the unit $`R \to C^\square_*(G; R)`
+({name}`TauCeti.cubicalChainDGAlgHom_one`). So derived restriction along the augmentation is an
+equivalence between the derived category of DG modules over $`R`, the chain complexes, and that of
+right DG modules over $`C^\square_*(G; R)`, with inverse the derived restriction along the unit
+({forward}`TauCeti.MonoidHomotopy.augmentationDerivedEquivalence`). For a contractible monoid the
 augmentation is already a quasi-isomorphism of DG algebras, and restriction along any
 quasi-isomorphism of DG algebras is an equivalence of derived categories, but the general proof
 resolves modules by semi-free ones. The homotopy through monoid homomorphisms instead gives the
 explicit natural zigzag above, with no resolution.
 
-The proof of `TauCeti.MonoidHomotopy.isQuasiIso_tensorCylinderPoint` adapts to the cylinder the
-homotopy-retract argument of `TauCeti.isQuasiIso_tensorBimoduleMap_pathChainBimodule`
-(`TauCeti/AlgebraicTopology/DGLocalSystem/Path/BasepointChange.lean`), and shares with it the
-push-forward `TauCeti.cubicalChainModuleToAlgebra` into the chain algebra, the retraction
-`TauCeti.DGRightModuleCat.tensorBimoduleAct` and its homotopy
-`TauCeti.DGRightModuleCat.tmul_tensorBimoduleAct`.
+The proof of {forward}`TauCeti.MonoidHomotopy.isQuasiIso_tensorCylinderPoint` adapts to the cylinder
+the homotopy-retract argument of
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange")}`TauCeti.isQuasiIso_tensorBimoduleMap_pathChainBimodule`
+({module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange`), and shares with
+it the push-forward {name}`TauCeti.cubicalChainModuleToAlgebra` into the chain algebra, the
+retraction {name}`TauCeti.DGRightModuleCat.tensorBimoduleAct` and its homotopy
+{name}`TauCeti.DGRightModuleCat.tmul_tensorBimoduleAct`.
 
 ## Main definitions
 
-* `TauCeti.MonoidHomotopy.cylinderBimodule H R`: the chains of the cylinder, a DG bimodule.
-* `TauCeti.MonoidHomotopy.tensorCylinderPoint H M hf`: the morphism `M|_{f_t} → M ⊗ B`,
-  `m ↦ m ⊗ [(1, t)]`, at an end `t` where `H` is `f`, and
-  `TauCeti.MonoidHomotopy.tensorCylinderPointNatTrans H R hf` the same as a natural
-  transformation.
-* `TauCeti.MonoidHomotopy.derivedRestrictScalarsIso H R`: the isomorphism of derived restrictions.
-* `TauCeti.MonoidHomotopy.augmentationDerivedEquivalence R H`: for a contraction, derived
-  restriction along the augmentation is an equivalence.
+* {forward}`TauCeti.MonoidHomotopy.cylinderBimodule` $`H` $`R`: the chains of the cylinder, a DG
+  bimodule.
+* {forward}`TauCeti.MonoidHomotopy.tensorCylinderPoint` $`H` $`M` hf: the morphism
+  $`M|_{f_t} \to M \otimes B`, $`m \mapsto m \otimes [(1, t)]`, at an end $`t` where $`H` is $`f`,
+  and {forward}`TauCeti.MonoidHomotopy.tensorCylinderPointNatTrans` $`H` $`R` hf the same as a
+  natural transformation.
+* {forward}`TauCeti.MonoidHomotopy.derivedRestrictScalarsIso` $`H` $`R`: the isomorphism of derived
+  restrictions.
+* {forward}`TauCeti.MonoidHomotopy.augmentationDerivedEquivalence` $`R` $`H`: for a contraction,
+  derived restriction along the augmentation is an equivalence.
 
 ## Main results
 
-* `TauCeti.MonoidHomotopy.isQuasiIso_tensorCylinderPoint`: tensoring with `[(1, t)]` is a
+* {forward}`TauCeti.MonoidHomotopy.isQuasiIso_tensorCylinderPoint`: tensoring with $`[(1, t)]` is a
   quasi-isomorphism.
-* `TauCeti.MonoidHomotopy.tensorCylinderPoint_naturality`: it is natural in the module.
+* {forward}`TauCeti.MonoidHomotopy.tensorCylinderPoint_naturality`: it is natural in the module.
 
 ## References
 
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) 27 (1994), Section 6.
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. (4) 27 (1994), Section 6.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 2.
 -/
@@ -103,22 +112,23 @@ variable {f₀ f₁ : G →ₜ* G'} (H : MonoidHomotopy f₀ f₁)
 
 namespace Cylinder
 
-/-- The inclusion `x ↦ (x, t)` of the slice at time `t`, which commutes with the left actions. -/
+/-- The inclusion $`x \mapsto (x, t)` of the slice at time {lean}`t`, which commutes with the left
+actions. -/
 private def inclusion (t : I) : C(G', H.Cylinder) :=
   ⟨fun x ↦ ⟨x, t⟩, continuous_mk continuous_id continuous_const⟩
 
 @[simp]
 private theorem inclusion_apply (t : I) (x : G') : inclusion H t x = ⟨x, t⟩ := (rfl)
 
-/-- The projection `(x, s) ↦ x` onto `G'`, which commutes with the left actions. -/
+/-- The projection $`(x, s) \mapsto x` onto {lean}`G'`, which commutes with the left actions. -/
 private def projection : C(H.Cylinder, G') := ⟨fst, continuous_fst⟩
 
 @[simp]
 private theorem projection_apply (p : H.Cylinder) : projection H p = p.fst := (rfl)
 
-/-- The homotopy `(τ, (x, s)) ↦ (x, (1 - τ) s + τ t)` from the identity of the cylinder to the
-push-forward `(x, s) ↦ (x, t)` onto the slice at time `t`. Each of its time slices commutes with
-the left action of `G'`. -/
+/-- The homotopy $`(\tau, (x, s)) \mapsto (x, (1 - \tau) s + \tau t)` from the identity of the
+cylinder to the push-forward $`(x, s) \mapsto (x, t)` onto the slice at time {lean}`t`. Each of its
+time slices commutes with the left action of {lean}`G'`. -/
 private def sliceHomotopy (t : I) :
     (ContinuousMap.id H.Cylinder).Homotopy ((inclusion H t).comp (projection H)) where
   toFun q := ⟨q.2.fst, Set.projIcc 0 1 zero_le_one ((1 - (q.1 : ℝ)) * q.2.snd + q.1 * t)⟩
@@ -141,7 +151,7 @@ section Chains
 variable {R : Type w} [CommRing R]
 
 variable (R) in
-/-- The point chain `[(1, t)]` of the cylinder. -/
+/-- The point chain $`[(1, t)]` of the cylinder. -/
 def cylinderPoint (t : I) : cubicalChainModule H.Cylinder G R :=
   cubicalChainModuleLof _ _ R 0
     (NormalizedCubicalChain.ofCube _ R (SingularCube.point (⟨1, t⟩ : H.Cylinder)))
@@ -152,7 +162,7 @@ theorem cylinderPoint_def (t : I) :
       (NormalizedCubicalChain.ofCube _ R (SingularCube.point (⟨1, t⟩ : H.Cylinder))) :=
   (rfl)
 
-/-- The point chain has degree `0`. -/
+/-- The point chain has degree $`0`. -/
 theorem cylinderPoint_mem (t : I) :
     cylinderPoint H R t ∈ cubicalChainModuleGrading H.Cylinder G R 0 :=
   mem_cubicalChainModuleGrading_iff.2 (Or.inr ⟨0, _, by simp, rfl⟩)
@@ -165,12 +175,13 @@ theorem cubicalChainModuleDifferential_cylinderPoint (t : I) :
 
 variable (R) in
 /-- The chain homotopy on the chains of the cylinder from the identity to the push-forward onto the
-slice at time `t`: the prism with time last of `TauCeti.MonoidHomotopy.Cylinder.sliceHomotopy`. -/
+slice at time {lean}`t`: the prism with time last of
+{name}`TauCeti.MonoidHomotopy.Cylinder.sliceHomotopy`. -/
 private def sliceChainHomotopy (t : I) :
     cubicalChainModule H.Cylinder G R →ₗ[R] cubicalChainModule H.Cylinder G R :=
   cubicalChainModulePrismLast R (Cylinder.sliceHomotopy H t)
 
-/-- **The push-forward onto a slice is homotopic to the identity.** -/
+/-- *The push-forward onto a slice is homotopic to the identity.* -/
 private theorem sliceChainHomotopy_spec (t : I) (x : cubicalChainModule H.Cylinder G R) :
     cubicalChainModuleLinearMap R ((Cylinder.inclusion H t).comp (Cylinder.projection H)) x - x =
       cubicalChainModuleDifferential _ _ R (sliceChainHomotopy H R t x) +
@@ -178,7 +189,7 @@ private theorem sliceChainHomotopy_spec (t : I) (x : cubicalChainModule H.Cylind
   rw [sliceChainHomotopy, cubicalChainModuleDifferential_prismLast_add_prismLast_differential,
     cubicalChainModuleLinearMap_id, LinearMap.id_apply]
 
-/-- The projection sends the point chain `[(1, t)]` to the unit. -/
+/-- The projection sends the point chain $`[(1, t)]` to the unit. -/
 @[simp]
 private theorem cubicalChainModuleToAlgebra_projection_cylinderPoint (t : I) :
     cubicalChainModuleToAlgebra R (Cylinder.projection H) (cylinderPoint H R t) = 1 := by
@@ -188,14 +199,16 @@ private theorem cubicalChainModuleToAlgebra_projection_cylinderPoint (t : I) :
 
 variable [ContinuousMul G']
 
-/-- The projection of the cylinder onto `G'` is linear for the chains of `G'` acting in front. -/
+/-- The projection of the cylinder onto {lean}`G'` is linear for the chains of {lean}`G'` acting in
+front. -/
 private theorem cubicalChainModuleToAlgebra_projection_smul (α : normalizedCubicalChainAlgebra G' R)
     (x : cubicalChainModule H.Cylinder G R) :
     cubicalChainModuleToAlgebra R (Cylinder.projection H) (α • x) =
       α * cubicalChainModuleToAlgebra R (Cylinder.projection H) x :=
   cubicalChainModuleToAlgebra_smul _ (fun _ _ ↦ rfl) α x
 
-/-- Acting on `[(1, t)]` after the projection is the push-forward onto the slice at time `t`. -/
+/-- Acting on $`[(1, t)]` after the projection is the push-forward onto the slice at time {lean}`t`.
+-/
 private theorem cubicalChainModuleToAlgebra_projection_smul_cylinderPoint (t : I)
     (x : cubicalChainModule H.Cylinder G R) :
     cubicalChainModuleToAlgebra R (Cylinder.projection H) x • cylinderPoint H R t =
@@ -211,7 +224,7 @@ private theorem cubicalChainModuleToAlgebra_projection_smul_cylinderPoint (t : I
     -- `q` by the definition of addition on `ℕ`.
     rfl
 
-/-- The slice homotopy is graded linear for the chains of `G'` acting in front. -/
+/-- The slice homotopy is graded linear for the chains of {lean}`G'` acting in front. -/
 private theorem sliceChainHomotopy_smul (t : I) {i : ℤ} {α : normalizedCubicalChainAlgebra G' R}
     (hα : α ∈ cubicalChainGrading G' R i) (x : cubicalChainModule H.Cylinder G R) :
     sliceChainHomotopy H R t (α • x) = i.negOnePow • (α • sliceChainHomotopy H R t x) :=
@@ -220,12 +233,13 @@ private theorem sliceChainHomotopy_smul (t : I) {i : ℤ} {α : normalizedCubica
 variable [ContinuousMul G]
 
 variable (R) in
-/-- The **chains of the cylinder**, a DG `(C^□_*(G'; R), C^□_*(G; R))`-bimodule. -/
+/-- The *chains of the cylinder*, a DG $`(C^\square_*(G'; R), C^\square_*(G; R))`-bimodule. -/
 abbrev cylinderBimodule :=
   cubicalChainBimoduleDG G' H.Cylinder G R
 
-/-- **At an end `t` where `H` is the homomorphism `f`, the two actions agree on `[(1, t)]`**:
-a chain `a` of `G` acting on the right is the image of `a` under `f` acting on the left. -/
+/-- *At an end {lean}`t` where {lean}`H` is the homomorphism {lean}`f`, the two actions agree on
+$`[(1, t)]`*: a chain {lean}`a` of {lean}`G` acting on the right is the image of {lean}`a` under
+{lean}`f` acting on the left. -/
 private theorem cubicalChainDGAlgHom_smul_cylinderPoint {t : I} {f : G →ₜ* G'}
     (hf : ∀ g, H (t, g) = f g) (a : normalizedCubicalChainAlgebra G R) :
     cubicalChainDGAlgHom R f a • cylinderPoint H R t = op a • cylinderPoint H R t := by
@@ -274,8 +288,9 @@ local instance (N : DGRightModuleCat.{w, max v w, uM} (cubicalChain_isDGAlgebra 
       (tensorBimoduleObj N (cylinderBimodule H R)).grading :=
   (tensorBimoduleObj N (cylinderBimodule H R)).gradedSMul
 
-/-- The map `M ⊗ C_*(G' × I) → M`, `m ⊗ c ↦ m · pr_*(c)`, for the projection `pr` of the cylinder
-onto `G'`. It is linear over the ground ring only. -/
+/-- The map $`M \otimes C_*(G' \times I) \to M`,
+$`m \otimes c \mapsto m \cdot \operatorname{pr}_*(c)`, for the projection $`\operatorname{pr}` of
+the cylinder onto {lean}`G'`. It is linear over the ground ring only. -/
 private abbrev tensorCylinderAct : tensorBimoduleObj M (cylinderBimodule H R) →ₗ[R] M :=
   tensorBimoduleAct M (cylinderBimodule H R) (cubicalChainModuleToAlgebra R (Cylinder.projection H))
     (cubicalChainModuleToAlgebra_projection_smul H)
@@ -283,16 +298,18 @@ private abbrev tensorCylinderAct : tensorBimoduleObj M (cylinderBimodule H R) �
 variable {M}
 
 variable (M) in
-/-- The chain homotopy `m ⊗ c ↦ (-1) ^ |m| m ⊗ K c` on `M ⊗ C_*(G' × I)`, for the homotopy `K`
-from the identity of the chains of the cylinder to the push-forward onto the slice at time `t`. -/
+/-- The chain homotopy $`m \otimes c \mapsto (-1)^{|m|} m \otimes K(c)` on
+$`M \otimes C_*(G' \times I)`, for the homotopy $`K` from the identity of the chains of the cylinder
+to the push-forward onto the slice at time {lean}`t`. -/
 private def tensorCylinderHomotopy (t : I) :
     tensorBimoduleObj M (cylinderBimodule H R) →ₗ[R] tensorBimoduleObj M (cylinderBimodule H R) :=
   koszulMapRight M.grading (fun hα x ↦ sliceChainHomotopy_smul H t hα x)
 
-/-- **Tensoring with the point chain `[(1, t)]`** at an end `t` where `H` is the homomorphism `f`:
-the morphism of right DG modules over `C^□_*(G; R)` from the restriction of `M` along `f` to
-`M ⊗ C_*(G' × I)`, `m ↦ m ⊗ [(1, t)]`. It is a quasi-isomorphism
-(`TauCeti.MonoidHomotopy.isQuasiIso_tensorCylinderPoint`). -/
+/-- *Tensoring with the point chain $`[(1, t)]`* at an end {lean}`t` where {lean}`H` is the
+homomorphism {lean}`f`: the morphism of right DG modules over $`C^\square_*(G; R)` from the
+restriction of {lean}`M` along {lean}`f` to $`M \otimes C_*(G' \times I)`,
+$`m \mapsto m \otimes [(1, t)]`. It is a quasi-isomorphism
+({forward}`TauCeti.MonoidHomotopy.isQuasiIso_tensorCylinderPoint`). -/
 def tensorCylinderPoint
     (M : DGRightModuleCat.{w, max v w, max v w uM} (cubicalChain_isDGAlgebra G' R)) {t : I}
     {f : G →ₜ* G'} (hf : ∀ g, H (t, g) = f g) :
@@ -315,7 +332,7 @@ def tensorCylinderPoint
     rw [restrictScalarsEquiv_differential, BalancedTensorProduct.differential_tmul,
       cubicalChainModuleDifferential_cylinderPoint, tmul_zero, add_zero]
 
-/-- The morphism `m ↦ m ⊗ [(1, t)]` on underlying elements. -/
+/-- The morphism $`m \mapsto m \otimes [(1, t)]` on underlying elements. -/
 @[simp]
 theorem tensorCylinderPoint_apply
     {M : DGRightModuleCat.{w, max v w, max v w uM} (cubicalChain_isDGAlgebra G' R)} {t : I}
@@ -326,10 +343,11 @@ theorem tensorCylinderPoint_apply
         (restrictScalarsEquiv (cubicalChainDGAlgHom R f) M x) (cylinderPoint H R t) :=
   (rfl)
 
-/-- **Tensoring with `[(1, t)]` is a quasi-isomorphism.** The map `m ⊗ c ↦ m · pr_*(c)` is a
-homotopy inverse over the ground ring: its composite with `m ↦ m ⊗ [(1, t)]` is the identity of
-`M`, and the other composite is the push-forward onto the slice at time `t`, homotopic to the
-identity through the prism of an equivariant homotopy. -/
+/-- *Tensoring with $`[(1, t)]` is a quasi-isomorphism.* The map
+$`m \otimes c \mapsto m \cdot \operatorname{pr}_*(c)` is a homotopy inverse over the ground ring:
+its composite with $`m \mapsto m \otimes [(1, t)]` is the identity of {lean}`M`, and the other
+composite is the push-forward onto the slice at time {lean}`t`, homotopic to the identity through
+the prism of an equivariant homotopy. -/
 theorem isQuasiIso_tensorCylinderPoint
     {M : DGRightModuleCat.{w, max v w, max v w uM} (cubicalChain_isDGAlgebra G' R)} {t : I}
     {f : G →ₜ* G'} (hf : ∀ g, H (t, g) = f g) :
@@ -351,7 +369,7 @@ theorem isQuasiIso_tensorCylinderPoint
       (sliceChainHomotopy_spec H t)
       (cubicalChainModuleToAlgebra_projection_smul_cylinderPoint H t) y
 
-/-- **Tensoring with `[(1, t)]` is natural** in the module. -/
+/-- *Tensoring with $`[(1, t)]` is natural* in the module. -/
 theorem tensorCylinderPoint_naturality
     {M : DGRightModuleCat.{w, max v w, max v w uM} (cubicalChain_isDGAlgebra G' R)} {t : I}
     {f : G →ₜ* G'} (hf : ∀ g, H (t, g) = f g)
@@ -375,8 +393,9 @@ open DGRightModuleCat DGRightModuleCat.DerivedCategory
 
 variable [ContinuousMul G] [ContinuousMul G'] (R : Type w) [CommRing R]
 
-/-- **Tensoring with `[(1, t)]` as a natural transformation** from restriction of scalars along the
-homomorphism `f` at an end `t` of `H` to tensoring with the chains of the cylinder. -/
+/-- *Tensoring with $`[(1, t)]` as a natural transformation* from restriction of scalars along the
+homomorphism {lean}`f` at an end {lean}`t` of {lean}`H` to tensoring with the chains of the
+cylinder. -/
 def tensorCylinderPointNatTrans {t : I} {f : G →ₜ* G'} (hf : ∀ g, H (t, g) = f g) :
     DGRightModuleCat.restrictScalars.{w, max u w, max v w, max v w uM}
         (cubicalChainDGAlgHom R f) ⟶
@@ -385,8 +404,8 @@ def tensorCylinderPointNatTrans {t : I} {f : G →ₜ* G'} (hf : ∀ g, H (t, g)
   app M := tensorCylinderPoint.{u, v, w, uM} H M hf
   naturality _ _ φ := tensorCylinderPoint_naturality H hf φ
 
-/-- The components of `TauCeti.MonoidHomotopy.tensorCylinderPointNatTrans` are
-`TauCeti.MonoidHomotopy.tensorCylinderPoint`. -/
+/-- The components of {name}`TauCeti.MonoidHomotopy.tensorCylinderPointNatTrans` are
+{name}`TauCeti.MonoidHomotopy.tensorCylinderPoint`. -/
 @[simp]
 theorem tensorCylinderPointNatTrans_app {t : I} {f : G →ₜ* G'} (hf : ∀ g, H (t, g) = f g)
     (M : DGRightModuleCat.{w, max v w, max v w uM} (cubicalChain_isDGAlgebra G' R)) :
@@ -394,8 +413,8 @@ theorem tensorCylinderPointNatTrans_app {t : I} {f : G →ₜ* G'} (hf : ∀ g, 
       tensorCylinderPoint.{u, v, w, uM} H M hf :=
   (rfl)
 
-/-- On derived categories, restriction along the homomorphism at an end of `H` is isomorphic to
-tensoring with the chains of the cylinder, through `m ↦ m ⊗ [(1, t)]`. -/
+/-- On derived categories, restriction along the homomorphism at an end of {lean}`H` is isomorphic
+to tensoring with the chains of the cylinder, through $`m \mapsto m \otimes [(1, t)]`. -/
 private def restrictScalarsQIsoTensorCylinder {t : I} {f : G →ₜ* G'} (hf : ∀ g, H (t, g) = f g) :
     DGRightModuleCat.restrictScalars.{w, max u w, max v w, max v w uM}
           (cubicalChainDGAlgHom R f) ⋙ Q (cubicalChain_isDGAlgebra G R) ≅
@@ -410,10 +429,11 @@ private def restrictScalarsQIsoTensorCylinder {t : I} {f : G →ₜ* G'} (hf : �
   asIso (Functor.whiskerRight (tensorCylinderPointNatTrans.{u, v, w, uM} H R hf)
     (Q (cubicalChain_isDGAlgebra G R)))
 
-/-- **Homotopic monoid homomorphisms induce isomorphic derived restrictions**: for a homotopy `H`
-from `f₀` to `f₁ : G →ₜ* G'` through monoid homomorphisms, derived restriction of scalars along the
-induced morphisms of DG algebras `C^□_*(G; R) → C^□_*(G'; R)` are naturally isomorphic, through
-the zigzag `M|_{f₀} → M ⊗ C_*(G' × I) ← M|_{f₁}` of quasi-isomorphisms. -/
+/-- *Homotopic monoid homomorphisms induce isomorphic derived restrictions*: for a homotopy
+{lean}`H` from {lean}`f₀` to {lean}`f₁ : G →ₜ* G'` through monoid homomorphisms, derived restriction
+of scalars along the induced morphisms of DG algebras $`C^\square_*(G; R) \to C^\square_*(G'; R)`
+are naturally isomorphic, through the zigzag
+$`M|_{f_0} \to M \otimes C_*(G' \times I) \leftarrow M|_{f_1}` of quasi-isomorphisms. -/
 def derivedRestrictScalarsIso :
     DerivedCategory.restrictScalars.{w, max u w, max v w, max v w uM}
         (cubicalChainDGAlgHom R f₀) ≅
@@ -423,14 +443,15 @@ def derivedRestrictScalarsIso :
     (restrictScalarsQIsoTensorCylinder.{u, v, w, uM} H R (fun g ↦ H.apply_zero g) ≪≫
       (restrictScalarsQIsoTensorCylinder.{u, v, w, uM} H R (fun g ↦ H.apply_one g)).symm)
 
-/-- **A contraction through monoid endomorphisms makes the cubical chains a model of the ground
-ring**: if the identity of `G` is joined to the trivial homomorphism by a homotopy through monoid
-homomorphisms, then derived restriction along the augmentation `C^□_*(G; R) → R` is an equivalence
-from the derived category of DG modules over `R`, the chain complexes, to the derived category of
-right DG modules over `C^□_*(G; R)`. Its inverse is derived restriction along the unit
-`R → C^□_*(G; R)`: the augmentation retracts the unit, and the unit followed by the augmentation
-is induced by the trivial homomorphism (`TauCeti.cubicalChainDGAlgHom_one`), whose derived
-restriction is that of the identity (`TauCeti.MonoidHomotopy.derivedRestrictScalarsIso`). -/
+/-- *A contraction through monoid endomorphisms makes the cubical chains a model of the ground
+ring*: if the identity of {lean}`G` is joined to the trivial homomorphism by a homotopy through
+monoid homomorphisms, then derived restriction along the augmentation $`C^\square_*(G; R) \to R` is
+an equivalence from the derived category of DG modules over {lean}`R`, the chain complexes, to the
+derived category of right DG modules over $`C^\square_*(G; R)`. Its inverse is derived restriction
+along the unit $`R \to C^\square_*(G; R)`: the augmentation retracts the unit, and the unit followed
+by the augmentation is induced by the trivial homomorphism
+({name}`TauCeti.cubicalChainDGAlgHom_one`), whose derived restriction is that of the identity
+({name}`TauCeti.MonoidHomotopy.derivedRestrictScalarsIso`). -/
 def augmentationDerivedEquivalence
     (H : MonoidHomotopy (1 : G →ₜ* G) (ContinuousMonoidHom.id G)) :
     DerivedCategory.{w, w, max u w uM} (isDGAlgebra_trivialGrading R) ≌
@@ -447,8 +468,8 @@ def augmentationDerivedEquivalence
       eqToIso (congrArg DerivedCategory.restrictScalars cubicalChainDGAlgHom_id) ≪≫
       DerivedCategory.restrictScalarsId)
 
-/-- The functor of `TauCeti.MonoidHomotopy.augmentationDerivedEquivalence` is derived restriction
-along the augmentation. -/
+/-- The functor of {name}`TauCeti.MonoidHomotopy.augmentationDerivedEquivalence` is derived
+restriction along the augmentation. -/
 @[simp]
 theorem augmentationDerivedEquivalence_functor
     (H : MonoidHomotopy (1 : G →ₜ* G) (ContinuousMonoidHom.id G)) :
@@ -456,8 +477,8 @@ theorem augmentationDerivedEquivalence_functor
       DerivedCategory.restrictScalars (cubicalChainAugmentation G R) :=
   (rfl)
 
-/-- The inverse of `TauCeti.MonoidHomotopy.augmentationDerivedEquivalence` is derived restriction
-along the unit. -/
+/-- The inverse of {name}`TauCeti.MonoidHomotopy.augmentationDerivedEquivalence` is derived
+restriction along the unit. -/
 @[simp]
 theorem augmentationDerivedEquivalence_inverse
     (H : MonoidHomotopy (1 : G →ₜ* G) (ContinuousMonoidHom.id G)) :

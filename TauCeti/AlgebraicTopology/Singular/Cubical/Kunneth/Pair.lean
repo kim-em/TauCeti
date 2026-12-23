@@ -9,87 +9,99 @@ public import TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.Projective
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Excisive
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Prod
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical Eilenberg–Zilber theorem for a product of pairs
 
-For topological pairs `P = (X, A)` and `Q = (Y, B)`, the relative cubical chains of the product
-pair `P × Q = (X × Y, A × Y ∪ X × B)` are the complex
-`N(P × Q) = N(X × Y) ⧸ (N(A × Y) + N(X × B))` (`TopPair.cubicalChainComplexProd`, in
-`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Prod`), which fits into the short
-exact sequence
+For topological pairs $`P = (X, A)` and $`Q = (Y, B)`, the relative cubical chains of the product
+pair $`P \times Q = (X \times Y, A \times Y \cup X \times B)` are the complex
+$`N(P \times Q) = N(X \times Y) / (N(A \times Y) + N(X \times B))`
+({name}`TopPair.cubicalChainComplexProd`, in
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Prod`), which fits into the
+short exact sequence
 
-`0 ⟶ N(A × Y, A × B) ⟶ N(X × Y, X × B) ⟶ N(P × Q) ⟶ 0`
+$`0 \longrightarrow N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B) \longrightarrow N(P \times Q) \longrightarrow 0`
 
-(`TopPair.shortExact_cubicalChainComplexProdShortComplex`).
+({name}`TopPair.shortExact_cubicalChainComplexProdShortComplex`).
 
-The cubical cross product descends to the **cross product of pairs**
-(`TauCeti.cubicalCrossProductPair`)
+The cubical cross product descends to the *cross product of pairs*
+({forward}`TauCeti.cubicalCrossProductPair`)
 
-`N(X, A) ⊗ N(Y, B) ⟶ N(P × Q)`, `[a] ⊗ [b] ↦ [a × b]`.
+$`N(X, A) \otimes N(Y, B) \longrightarrow N(P \times Q)`, $`[a] \otimes [b] \mapsto [a \times b]`.
 
 It is the map on cokernels of a morphism from the short exact sequence obtained by tensoring
-`N(A) ⟶ N(X) ⟶ N(X, A)` on the right with `N(Y, B)` to the sequence above, whose first two
-components are the relative cross products of `A` and of `X` with `Q`. These are
-quasi-isomorphisms by the relative Eilenberg–Zilber theorem for a space and a pair
-(`TauCeti.quasiIso_cubicalCrossProductRel`), so by the five lemma the cross product of pairs is a
-quasi-isomorphism (`TauCeti.quasiIso_cubicalCrossProductPair`): the **Eilenberg–Zilber theorem for
-a product of pairs**. Consequently the Künneth map
-`⨁_{p + q = n} Hₚ(X, A; k) ⊗ H_q(Y, B; k) ⟶ Hₙ(N(P × Q))` is an isomorphism over a field
-(`TauCeti.isIso_cubicalHomologyKunnethPair_of_isSemisimpleRing`), and over any commutative ring
-when the relative homology of `P` is projective
-(`TauCeti.isIso_cubicalHomologyKunnethPair_of_projective`). Everything is natural in both pairs.
+$`N(A) \longrightarrow N(X) \longrightarrow N(X, A)` on the right with $`N(Y, B)` to the sequence
+above, whose first two components are the relative cross products of $`A` and of $`X` with $`Q`.
+These are quasi-isomorphisms by the relative Eilenberg–Zilber theorem for a space and a pair
+({name}`TauCeti.quasiIso_cubicalCrossProductRel`), so by the five lemma the cross product of pairs
+is a quasi-isomorphism ({forward}`TauCeti.quasiIso_cubicalCrossProductPair`): the *Eilenberg–Zilber
+theorem for a product of pairs*. Consequently the Künneth map
+$`\bigoplus_{p + q = n} H_p(X, A; k) \otimes H_q(Y, B; k) \longrightarrow H_n(N(P \times Q))` is an
+isomorphism over a field ({forward}`TauCeti.isIso_cubicalHomologyKunnethPair_of_isSemisimpleRing`),
+and over any commutative ring when the relative homology of $`P` is projective
+({forward}`TauCeti.isIso_cubicalHomologyKunnethPair_of_projective`). Everything is natural in both
+pairs.
 
-No hypothesis is placed on the subspaces. When `A × Y` and `X × B` form an excisive couple, for
-instance when `A` and `B` are open, the homology of `N(P × Q)` is the relative homology of
-`(X × Y, A × Y ∪ X × B)`
-(`TopPair.quasiIso_cubicalChainComplexProdComparison_of_isIso`, in
-`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Excisive`). When `A` and `B` are
-open, it is the relative singular homology of `(X × Y, A × Y ∪ X × B)`, and the Künneth map in
-relative singular homology (`TauCeti.singularHomologyKunnethPair`, in
-`TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive`) is an isomorphism over a field
-(`TauCeti.isIso_singularHomologyKunnethPair_of_isSemisimpleRing`) or when the relative homology
-of `(X, A)` is projective (`TauCeti.isIso_singularHomologyKunnethPair_of_projective`). For compact
-manifolds `M` and `N` with boundary, `(M, ∂M) × (N, ∂N)` is the pair `(M × N, ∂M × N ∪ M × ∂N)`,
-and `N(P × Q)` is the complex in which cross products of fundamental chains rel boundary are
-relative cycles.
+No hypothesis is placed on the subspaces. When $`A \times Y` and $`X \times B` form an excisive
+couple, for instance when $`A` and $`B` are open, the homology of $`N(P \times Q)` is the relative
+homology of $`(X \times Y, A \times Y \cup X \times B)`
+({name}`TopPair.quasiIso_cubicalChainComplexProdComparison_of_isIso`, in
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Excisive`). When $`A` and
+$`B` are open, it is the relative singular homology of $`(X \times Y, A \times Y \cup X \times B)`,
+and the Künneth map in relative singular homology
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive")}`TauCeti.singularHomologyKunnethPair`,
+in {module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive`) is an isomorphism
+over a field
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive")}`TauCeti.isIso_singularHomologyKunnethPair_of_isSemisimpleRing`)
+or when the relative homology of $`(X, A)` is projective
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive")}`TauCeti.isIso_singularHomologyKunnethPair_of_projective`).
+For compact manifolds $`M` and $`N` with boundary, $`(M, \partial M) \times (N, \partial N)` is the
+pair $`(M \times N, \partial M \times N \cup M \times \partial N)`, and $`N(P \times Q)` is the
+complex in which cross products of fundamental chains rel boundary are relative cycles.
 
-On representatives the Künneth class is the class of the cross product: if the chains `a` and
-`b` are relative cycles of `(X, A)` and `(Y, B)` representing `μ` and `ν`, then `a × b` is a
-relative cycle of `(X × Y, A × Y ∪ X × B)` representing the Künneth class of `μ ⊗ ν`, read in the
-relative homology of that pair through the comparison
-`TopPair.cubicalChainComplexProdComparison` (`TopPair.IsCubicalRepresentative.crossProduct`).
-This is how fundamental chains of products of manifolds with boundary are recognized as relative
-cycles of the expected class.
+On representatives the Künneth class is the class of the cross product: if the chains $`a` and $`b`
+are relative cycles of $`(X, A)` and $`(Y, B)` representing $`\mu` and $`\nu`, then $`a \times b` is
+a relative cycle of $`(X \times Y, A \times Y \cup X \times B)` representing the Künneth class of
+$`\mu \otimes \nu`, read in the relative homology of that pair through the comparison
+{name}`TopPair.cubicalChainComplexProdComparison`
+({forward}`TopPair.IsCubicalRepresentative.crossProduct`). This is how fundamental chains of
+products of manifolds with boundary are recognized as relative cycles of the expected class.
 
 ## Main definitions
 
-* `TauCeti.cubicalCrossProductPair k P Q`: the cross product `N(X, A) ⊗ N(Y, B) ⟶ N(P × Q)`.
-* `TauCeti.cubicalCrossProductPairShortComplexMap k P Q`: the morphism of short exact sequences
-  given by the relative cross products and the cross product of pairs.
-* `TauCeti.cubicalHomologyKunnethPair k P Q n`: the Künneth map of a product of pairs.
+* {forward}`TauCeti.cubicalCrossProductPair` applied to $`k`, $`P` and $`Q`: the cross product
+  $`N(X, A) \otimes N(Y, B) \longrightarrow N(P \times Q)`.
+* {forward}`TauCeti.cubicalCrossProductPairShortComplexMap` applied to $`k`, $`P` and $`Q`: the
+  morphism of short exact sequences given by the relative cross products and the cross product of
+  pairs.
+* {forward}`TauCeti.cubicalHomologyKunnethPair` applied to $`k`, $`P`, $`Q` and $`n`: the Künneth
+  map of a product of pairs.
 
 ## Main results
 
-* `TauCeti.cubicalCrossProductPair_f_ιTensorObj_tmul`: the cross product of pairs sends
-  `[a] ⊗ [b]` to `[a × b]`.
-* `TauCeti.quasiIso_cubicalCrossProductPair`: the Eilenberg–Zilber theorem for a product of pairs.
-* `TauCeti.cubicalCrossProductPair_naturality`, `TauCeti.cubicalHomologyKunnethPair_naturality`:
-  naturality in both pairs.
-* `TauCeti.isIso_cubicalHomologyKunnethPair`,
-  `TauCeti.isIso_cubicalHomologyKunnethPair_of_isSemisimpleRing`,
-  `TauCeti.isIso_cubicalHomologyKunnethPair_of_projective`: the Künneth theorem for a product of
+* {forward}`TauCeti.cubicalCrossProductPair_f_ιTensorObj_tmul`: the cross product of pairs sends
+  $`[a] \otimes [b]` to $`[a \times b]`.
+* {forward}`TauCeti.quasiIso_cubicalCrossProductPair`: the Eilenberg–Zilber theorem for a product of
   pairs.
-* `TopPair.IsCubicalRepresentative.crossProduct`: the cross product of relative cycles
-  representing `μ` and `ν` is a relative cycle of `(X × Y, A × Y ∪ X × B)` representing the
-  Künneth class of `μ ⊗ ν`.
+* {forward}`TauCeti.cubicalCrossProductPair_naturality`,
+  {forward}`TauCeti.cubicalHomologyKunnethPair_naturality`: naturality in both pairs.
+* {forward}`TauCeti.isIso_cubicalHomologyKunnethPair`,
+  {forward}`TauCeti.isIso_cubicalHomologyKunnethPair_of_isSemisimpleRing`,
+  {forward}`TauCeti.isIso_cubicalHomologyKunnethPair_of_projective`: the Künneth theorem for a
+  product of pairs.
+* {forward}`TopPair.IsCubicalRepresentative.crossProduct`: the cross product of relative cycles
+  representing $`\mu` and $`\nu` is a relative cycle of $`(X \times Y, A \times Y \cup X \times B)`
+  representing the Künneth class of $`\mu \otimes \nu`.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
-* A. Hatcher, *Algebraic Topology*, Section 3.B, the relative cross product
-  `Hₚ(X, A) ⊗ H_q(Y, B) ⟶ Hₙ(X × Y, A × Y ∪ X × B)`.
-* E. H. Spanier, *Algebraic Topology*, Chapter 5, Section 3.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
+* A. Hatcher, _Algebraic Topology_, Section 3.B, the relative cross product
+  $`H_p(X, A) \otimes H_q(Y, B) \longrightarrow H_n(X \times Y, A \times Y \cup X \times B)`.
+* E. H. Spanier, _Algebraic Topology_, Chapter 5, Section 3.
 -/
 
 public section
@@ -104,9 +116,9 @@ namespace TauCeti
 
 variable (k : Type u) [CommRing k] (P Q : TopPair.{u})
 
-/-- Tensoring on the right with `N(Y, B)` preserves the short exact sequence
-`N(A) ⟶ N(X) ⟶ N(X, A)` of normalized cubical chains of a pair `(X, A)`, which splits in each
-degree. -/
+/-- Tensoring on the right with $`N(Y, B)` preserves the short exact sequence
+$`N(A) \longrightarrow N(X) \longrightarrow N(X, A)` of normalized cubical chains of a pair
+$`(X, A)`, which splits in each degree. -/
 theorem shortExact_tensorRightShortComplex_cubicalChainComplexShortComplex :
     (tensorRightShortComplex (Q.cubicalChainComplex k)
       (P.cubicalChainComplexShortComplex k)).ShortExact := by
@@ -115,8 +127,9 @@ theorem shortExact_tensorRightShortComplex_cubicalChainComplexShortComplex :
     exact .mk' ⟨ModuleCat.ofHom r, ModuleCat.hom_ext hr⟩
   exact shortExact_tensorRightShortComplex _ _ (P.shortExact_cubicalChainComplexShortComplex k)
 
-/-- The relative cross product of `X` with `Q` carries `N(A) ⊗ N(Y, B)` into the chains of
-`X × Y` supported in `A × Y`, which vanish in the chains of the product pair. -/
+/-- The relative cross product of {name}`X` with {lean}`Q` carries $`N(A) \otimes N(Y, B)` into the
+chains of $`X \times Y` supported in $`A \times Y`, which vanish in the chains of the product pair.
+-/
 private theorem cubicalCrossProductRel_cokernel_condition :
     (normalizedCubicalChainComplex k).map P.map ▷ Q.cubicalChainComplex k ≫
         cubicalCrossProductRel k P.fst Q ≫
@@ -126,9 +139,10 @@ private theorem cubicalCrossProductRel_cokernel_condition :
   rw [TopPair.cubicalChainComplexMap_id, tensorHom_id] at h
   rw [reassoc_of% h, cokernel.condition, Limits.comp_zero]
 
-/-- **The cubical cross product of pairs** `N(X, A) ⊗ N(Y, B) ⟶ N(P × Q)` of `P = (X, A)` and
-`Q = (Y, B)`, induced by the relative cross product `N(X) ⊗ N(Y, B) ⟶ N(X × Y, X × B)` on the
-cokernels; it is characterized by `TauCeti.whiskerRight_π_cubicalCrossProductPair`. -/
+/-- *The cubical cross product of pairs* $`N(X, A) \otimes N(Y, B) \longrightarrow N(P \times Q)` of
+$`P = (X, A)` and $`Q = (Y, B)`, induced by the relative cross product
+$`N(X) \otimes N(Y, B) \longrightarrow N(X \times Y, X \times B)` on the cokernels; it is
+characterized by {forward}`TauCeti.whiskerRight_π_cubicalCrossProductPair`. -/
 def cubicalCrossProductPair :
     P.cubicalChainComplex k ⊗ Q.cubicalChainComplex k ⟶ P.cubicalChainComplexProd k Q :=
   have hS := shortExact_tensorRightShortComplex_cubicalChainComplexShortComplex k P Q
@@ -136,8 +150,8 @@ def cubicalCrossProductPair :
   hS.exact.gIsCokernel.desc
     (CokernelCofork.ofπ _ (cubicalCrossProductRel_cokernel_condition k P Q))
 
-/-- The cross product of pairs is induced by the relative cross product: on `N(X) ⊗ N(Y, B)` it is
-the relative cross product followed by the projection to the chains of the product pair. -/
+/-- The cross product of pairs is induced by the relative cross product: on $`N(X) \otimes N(Y, B)`
+it is the relative cross product followed by the projection to the chains of the product pair. -/
 @[reassoc (attr := simp)]
 theorem whiskerRight_π_cubicalCrossProductPair :
     cokernel.π ((normalizedCubicalChainComplex k).map P.map) ▷ Q.cubicalChainComplex k ≫
@@ -148,8 +162,8 @@ theorem whiskerRight_π_cubicalCrossProductPair :
   have := hS.epi_g
   hS.exact.gIsCokernel.fac _ WalkingParallelPair.one
 
-/-- The cross product of pairs sends `[a] ⊗ [b]` to `[a × b]`, reindexed along `p + q = n`, for
-normalized chains `a` of `X` and `b` of `Y`. -/
+/-- The cross product of pairs sends $`[a] \otimes [b]` to $`[a \times b]`, reindexed along
+$`p + q = n`, for normalized chains {lean}`a` of {name}`X` and {lean}`b` of $`Y`. -/
 theorem cubicalCrossProductPair_f_ιTensorObj_tmul {p q n : ℕ} (h : p + q = n)
     (a : NormalizedCubicalChain P.fst k p) (b : NormalizedCubicalChain Q.fst k q) :
     (cubicalCrossProductPair k P Q).f n
@@ -179,9 +193,11 @@ theorem cubicalCrossProductPair_f_ιTensorObj_tmul {p q n : ℕ} (h : p + q = n)
     cubicalCrossProductRel_f_ιTensorObj_tmul, hι] at hw
   exact hw
 
-/-- The morphism of short exact sequences from `(N(A) ⟶ N(X) ⟶ N(X, A)) ⊗ N(Y, B)` to
-`N(A × Y, A × B) ⟶ N(X × Y, X × B) ⟶ N(P × Q)` given by the relative cross products of `A` and of
-`X` with `Q` and the cross product of pairs. -/
+/-- The morphism of short exact sequences from
+$`(N(A) \longrightarrow N(X) \longrightarrow N(X, A)) \otimes N(Y, B)` to
+$`N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B) \longrightarrow N(P \times Q)`
+given by the relative cross products of $`A` and of {name}`X` with {lean}`Q` and the cross product
+of pairs. -/
 def cubicalCrossProductPairShortComplexMap :
     tensorRightShortComplex (Q.cubicalChainComplex k) (P.cubicalChainComplexShortComplex k) ⟶
       P.cubicalChainComplexProdShortComplex k Q where
@@ -209,9 +225,10 @@ theorem cubicalCrossProductPairShortComplexMap_τ₃ :
     (cubicalCrossProductPairShortComplexMap k P Q).τ₃ = cubicalCrossProductPair k P Q :=
   (rfl)
 
-/-- **The cubical Eilenberg–Zilber theorem for a product of pairs**: the cross product
-`N(X, A) ⊗ N(Y, B) ⟶ N(P × Q)` is a quasi-isomorphism. By the five lemma, this follows from the
-relative Eilenberg–Zilber theorem for `A` and for `X` with the pair `Q`. -/
+/-- *The cubical Eilenberg–Zilber theorem for a product of pairs*: the cross product
+$`N(X, A) \otimes N(Y, B) \longrightarrow N(P \times Q)` is a quasi-isomorphism. By the five lemma,
+this follows from the relative Eilenberg–Zilber theorem for $`A` and for {name}`X` with the pair
+{lean}`Q`. -/
 instance quasiIso_cubicalCrossProductPair : QuasiIso (cubicalCrossProductPair k P Q) :=
   HomologySequence.quasiIso_τ₃ (cubicalCrossProductPairShortComplexMap k P Q)
     (shortExact_tensorRightShortComplex_cubicalChainComplexShortComplex k P Q)
@@ -219,7 +236,7 @@ instance quasiIso_cubicalCrossProductPair : QuasiIso (cubicalCrossProductPair k 
     (inferInstanceAs (QuasiIso (cubicalCrossProductRel k P.snd Q)))
     (inferInstanceAs (QuasiIso (cubicalCrossProductRel k P.fst Q)))
 
-/-- **Naturality of the cross product of pairs** in both pairs. -/
+/-- *Naturality of the cross product of pairs* in both pairs. -/
 @[reassoc]
 theorem cubicalCrossProductPair_naturality {P' Q' : TopPair.{u}} (f : P ⟶ P') (g : Q ⟶ Q') :
     (TopPair.cubicalChainComplexMap k f ⊗ₘ TopPair.cubicalChainComplexMap k g) ≫
@@ -252,10 +269,10 @@ theorem cubicalCrossProductPair_naturality {P' Q' : TopPair.{u}} (f : P ⟶ P') 
           (TopPair.π_cubicalChainComplexProdMap k P Q f g).symm
     _ = _ := (whiskerRight_π_cubicalCrossProductPair_assoc k P Q _).symm
 
-/-- **The Künneth map of a product of pairs**,
-`⨁_{p + q = n} Hₚ(X, A; k) ⊗ H_q(Y, B; k) ⟶ Hₙ(N(P × Q))`: the algebraic Künneth map of the
-chain complexes `N(X, A)` and `N(Y, B)` followed by the map induced by the cross product of
-pairs. -/
+/-- *The Künneth map of a product of pairs*,
+$`\bigoplus_{p + q = n} H_p(X, A; k) \otimes H_q(Y, B; k) \longrightarrow H_n(N(P \times Q))`: the
+algebraic Künneth map of the chain complexes $`N(X, A)` and $`N(Y, B)` followed by the map induced
+by the cross product of pairs. -/
 def cubicalHomologyKunnethPair (n : ℕ) :
     GradedObject.Monoidal.tensorObj (fun p ↦ (P.cubicalChainComplex k).homology p)
         (fun q ↦ (Q.cubicalChainComplex k).homology q) n ⟶
@@ -282,7 +299,7 @@ theorem ι_cubicalHomologyKunnethPair (p q n : ℕ) (h : p + q = n) :
         homologyMap (cubicalCrossProductPair k P Q) n := by
   rw [cubicalHomologyKunnethPair_def, ← Category.assoc, ι_homologyKunneth]
 
-/-- **Naturality of the Künneth map of a product of pairs** in both pairs. -/
+/-- *Naturality of the Künneth map of a product of pairs* in both pairs. -/
 @[reassoc]
 theorem cubicalHomologyKunnethPair_naturality {P' Q' : TopPair.{u}} (f : P ⟶ P') (g : Q ⟶ Q')
     (n : ℕ) :
@@ -297,9 +314,10 @@ theorem cubicalHomologyKunnethPair_naturality {P' Q' : TopPair.{u}} (f : P ⟶ P
   simp only [cubicalHomologyKunnethPair_def, homologyKunneth_naturality_assoc, Category.assoc]
   exact congrArg (homologyKunneth _ _ n ≫ ·) h
 
-/-- **The Künneth theorem for a product of pairs**: if the cycles of `N(X, A)` and `N(Y, B)` split
+/-- *The Künneth theorem for a product of pairs*: if the cycles of $`N(X, A)` and $`N(Y, B)` split
 off their terms and their homology splits off the cycles, the Künneth map
-`⨁_{p + q = n} Hₚ(X, A; k) ⊗ H_q(Y, B; k) ⟶ Hₙ(N(P × Q))` is an isomorphism. -/
+$`\bigoplus_{p + q = n} H_p(X, A; k) \otimes H_q(Y, B; k) \longrightarrow H_n(N(P \times Q))` is an
+isomorphism. -/
 theorem isIso_cubicalHomologyKunnethPair
     [∀ p, IsSplitMono ((P.cubicalChainComplex k).iCycles p)]
     [∀ p, IsSplitEpi ((P.cubicalChainComplex k).homologyπ p)]
@@ -309,16 +327,16 @@ theorem isIso_cubicalHomologyKunnethPair
   rw [cubicalHomologyKunnethPair_def]
   infer_instance
 
-/-- **The Künneth theorem for a product of pairs over a semisimple ring**, for instance a field:
-`⨁_{p + q = n} Hₚ(X, A; k) ⊗ H_q(Y, B; k) ≅ Hₙ(N(P × Q))`. -/
+/-- *The Künneth theorem for a product of pairs over a semisimple ring*, for instance a field:
+$`\bigoplus_{p + q = n} H_p(X, A; k) \otimes H_q(Y, B; k) \cong H_n(N(P \times Q))`. -/
 instance isIso_cubicalHomologyKunnethPair_of_isSemisimpleRing [IsSemisimpleRing k] (n : ℕ) :
     IsIso (cubicalHomologyKunnethPair k P Q n) :=
   isIso_cubicalHomologyKunnethPair k P Q n
 
-/-- **The Künneth theorem for a product of pairs with projective homology**: if the relative
-cubical homology modules `Hₚ(X, A; k)` are all projective, then
-`⨁_{p + q = n} Hₚ(X, A; k) ⊗ H_q(Y, B; k) ≅ Hₙ(N(P × Q))`. No condition is placed on the pair
-`Q`. -/
+/-- *The Künneth theorem for a product of pairs with projective homology*: if the relative cubical
+homology modules $`H_p(X, A; k)` are all projective, then
+$`\bigoplus_{p + q = n} H_p(X, A; k) \otimes H_q(Y, B; k) \cong H_n(N(P \times Q))`. No condition is
+placed on the pair {lean}`Q`. -/
 theorem isIso_cubicalHomologyKunnethPair_of_projective
     [∀ p, Projective ((P.cubicalChainComplex k).homology p)] (n : ℕ) :
     IsIso (cubicalHomologyKunnethPair k P Q n) := by
@@ -334,12 +352,12 @@ open TauCeti
 
 variable {k : Type u} [CommRing k] {P Q : TopPair.{u}}
 
-/-- **The cross product of representatives represents the Künneth class.** If the chain `a` is a
-relative cycle of `P = (X, A)` representing `μ ∈ Hₚ(X, A)` and `b` is one of `Q = (Y, B)`
-representing `ν ∈ H_q(Y, B)`, then the cross product `a × b`, reindexed along `p + q = n`, is a
-relative cycle of `(X × Y, A × Y ∪ X × B)`. Its class is the Künneth class of `μ ⊗ ν` in the
-homology of `N(P × Q)`, read in the relative homology of `(X × Y, A × Y ∪ X × B)` through the
-comparison map. -/
+/-- *The cross product of representatives represents the Künneth class.* If the chain {lean}`a` is a
+relative cycle of $`P = (X, A)` representing $`\mu \in H_p(X, A)` and {lean}`b` is one of
+$`Q = (Y, B)` representing $`\nu \in H_q(Y, B)`, then the cross product $`a \times b`, reindexed
+along $`p + q = n`, is a relative cycle of $`(X \times Y, A \times Y \cup X \times B)`. Its class is
+the Künneth class of $`\mu \otimes \nu` in the homology of $`N(P \times Q)`, read in the relative
+homology of $`(X \times Y, A \times Y \cup X \times B)` through the comparison map. -/
 theorem IsCubicalRepresentative.crossProduct {p q n : ℕ} (h : p + q = n)
     {a : NormalizedCubicalChain P.fst k p} {μ : (P.cubicalChainComplex k).homology p}
     (ha : P.IsCubicalRepresentative k a μ)

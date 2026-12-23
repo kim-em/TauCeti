@@ -10,36 +10,45 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Join.StdSimplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Preorder
 public import TauCeti.CategoryTheory.ComposableArrows.Under
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coslices of ordinary nerves
 
-The simplicial coslice of the nerve of a category under an object x is the nerve of
-its ordinary under category, through `CategoryTheory.nerve.cosliceIso`. Projection compatibility
-is given simplexwise by `CategoryTheory.nerve.yonedaEquiv_inr_comp_objEquiv_cosliceIso_hom_app_coe`:
-restricting the comparison along `join.inr` sends a string `s` to `s ⋙ Under.forget x`
-(`CategoryTheory.nerve.cosliceIso_inv_app_comp_forget` is the inverse form). When the objects of
-the category live in a universe containing its morphisms, so that `Under x` and the category have
-the same object universe as `CategoryTheory.nerveMap` requires, the comparison takes the coslice
-projection to `nerveMap (Under.forget x)` (`CategoryTheory.nerve.cosliceIso_hom_comp_π`).
-The comparison identifies the join description of a coslice simplex with a string of arrows
-under x, retaining the structure arrows and all simplicial operators.
+The simplicial coslice of the nerve of a category under an object x is the nerve of its ordinary
+under category, through {forward}`CategoryTheory.nerve.cosliceIso`. Projection compatibility is
+given simplexwise by
+{forward}`CategoryTheory.nerve.yonedaEquiv_inr_comp_objEquiv_cosliceIso_hom_app_coe`: restricting
+the comparison along {name (full := SSet.join.inr)}`join.inr` sends a string $`s` to its
+composite with {name}`CategoryTheory.Under.forget`
+({forward}`CategoryTheory.nerve.cosliceIso_inv_app_comp_forget` is the inverse form). When
+the objects of the category live in a universe containing its morphisms, so that
+$`\operatorname{Under}(x)` and the category have the same object universe as
+{name}`CategoryTheory.nerveMap` requires, the comparison takes the coslice projection to the
+{name}`CategoryTheory.nerveMap` of {name}`CategoryTheory.Under.forget`
+({forward}`CategoryTheory.nerve.cosliceIso_hom_comp_π`). The comparison
+identifies the join description of a coslice simplex with a string of arrows under x, retaining the
+structure arrows and all simplicial operators.
 
 This is the ordinary-category model of the coslices used in comma-category criteria
 for finality of maps of simplicial sets.
 
-For the nerve of a preorder `P` the coslice under an arbitrary diagram `p : K ⟶ nerve P` is
-described as well: a map `K ⋆ X ⟶ nerve P` extending `p` sends the vertices of `X` to upper bounds
-of the vertices of `p`, monotonically along the edges of `X`, so the coslice under `p` is the nerve
-of the set of these upper bounds (`CategoryTheory.nerve.upperBoundsCosliceIso`), a cocone
-corresponding to its cone point. Hence colimit cocones in the nerve of a preorder are least upper
-bounds (`SSet.coslice.isColimit_iff_isLUB`). Maps from a join to the nerve of a preorder are
-determined by their restrictions to the two factors
-(`CategoryTheory.nerve.join_hom_ext_of_preorder`).
+For the nerve of a preorder $`P` the coslice under an arbitrary diagram
+$`p : K \longrightarrow \operatorname{nerve}(P)` is described as well: a map
+$`K \star X \longrightarrow \operatorname{nerve}(P)` extending $`p` sends the vertices of $`X` to
+upper bounds of the vertices of $`p`, monotonically along the edges of $`X`, so the coslice under
+$`p` is the nerve of the set of these upper bounds
+({forward}`CategoryTheory.nerve.upperBoundsCosliceIso`), a cocone corresponding to its cone point.
+Hence colimit cocones in the nerve of a preorder are least upper bounds
+({name (scope := "TauCeti.AlgebraicTopology.Quasicategory.Limit.Basic")}`SSet.coslice.isColimit_iff_isLUB`).
+Maps from a join to the nerve of a preorder are determined by their restrictions to the two factors
+({forward}`CategoryTheory.nerve.join_hom_ext_of_preorder`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.9 and Theorem 4.1.3.1.
+* J. Lurie, _Higher Topos Theory_, §1.2.9 and Theorem 4.1.3.1.
 -/
 
 public section
@@ -53,8 +62,9 @@ namespace CategoryTheory.nerve
 
 variable {C : Type u} [Category.{v} C] (x : C)
 
-/-- Reindexing a string of arrows under x along `f` reindexes its string of arrows starting at x
-along the extension `SimplexCategory.vertexJoin.map f` of `f` fixing the initial vertex. -/
+/-- Reindexing a string of arrows under x along {lean}`f` reindexes its string of arrows starting at
+x along the extension {lean}`SimplexCategory.vertexJoin.map f` of {lean}`f` fixing the initial
+vertex. -/
 lemma underEquiv_symm_map_coe {m n : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (s : ComposableArrows (Under x) n) :
     ((ComposableArrows.underEquiv x m).symm ((nerve (Under x)).map f.op s)).val =
       (nerve C).map (SimplexCategory.vertexJoin.map f).op
@@ -97,8 +107,9 @@ lemma underEquiv_symm_map_coe {m n : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (s : Composa
     (nerve.map_obj f s 0)).symm.trans
       (ComposableArrows.totalArrow_underEquiv_symm_apply_coe_zero_succ x _ 0).symm
 
-/-- The cone `Δ[0] ⋆ Δ[n] ⟶ nerve C` on a string of arrows under x: the string of n + 1 arrows
-prepending the structure arrow of its first object, read through `Δ[0] ⋆ Δ[n] ≅ Δ[n + 1]`. -/
+/-- The cone $`\Delta[0] \star \Delta[n] \longrightarrow \operatorname{nerve}(C)` on a string of
+arrows under x: the string of n + 1 arrows prepending the structure arrow of its first object, read
+through $`\Delta[0] \star \Delta[n] \cong \Delta[n + 1]`. -/
 private noncomputable def cone (n : ℕ) (s : ComposableArrows (Under x) n) :
     join Δ[0] Δ[n] ⟶ nerve C :=
   (join.coneIso.{max u v} n).hom ≫
@@ -133,8 +144,9 @@ private lemma cone_naturality {m n : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌)
   exact congrArg ((join.coneIso m).hom ≫ ·) ((SSet.yonedaEquiv_symm_naturality_left _ _).trans
     (congrArg _ (underEquiv_symm_map_coe x f s).symm))
 
-/-- The string of n + 1 arrows starting at x read off from a cone `Δ[0] ⋆ Δ[n] ⟶ nerve C`
-with cone point x, through `Δ[0] ⋆ Δ[n] ≅ Δ[n + 1]`. -/
+/-- The string of n + 1 arrows starting at x read off from a cone
+$`\Delta[0] \star \Delta[n] \longrightarrow \operatorname{nerve}(C)` with cone point x, through
+$`\Delta[0] \star \Delta[n] \cong \Delta[n + 1]`. -/
 private noncomputable def coneSimplex {n : ℕ}
     (τ : {τ : join Δ[0] Δ[n] ⟶ nerve C // join.inl _ _ ≫ τ = const (nerveEquiv.symm x)}) :
     {t : ComposableArrows C (n + 1) // t.obj 0 = x} :=
@@ -183,7 +195,7 @@ noncomputable def cosliceIso :
             (coslice.objEquiv_map_coe _ _).symm)
 
 /-- The coslice simplex of a string of n arrows under x is the string of n + 1 arrows prepending
-its first structure arrow, read through `Δ[0] ⋆ Δ[n] ≅ Δ[n + 1]`. -/
+its first structure arrow, read through $`\Delta[0] \star \Delta[n] \cong \Delta[n + 1]`. -/
 lemma objEquiv_cosliceIso_hom_app_coe {n : ℕ} (s : ComposableArrows (Under x) n) :
     (coslice.objEquiv ((cosliceIso x).hom.app (op ⦋n⦌) s)).val =
       (join.coneIso n).hom ≫
@@ -191,15 +203,17 @@ lemma objEquiv_cosliceIso_hom_app_coe {n : ℕ} (s : ComposableArrows (Under x) 
   congrArg Subtype.val (coslice.objEquiv.apply_symm_apply _)
 
 /-- The string of n + 1 arrows starting at x underlying the inverse image of a coslice simplex
-`τ : Δ[0] ⋆ Δ[n] ⟶ nerve C` is τ read through `Δ[n + 1] ≅ Δ[0] ⋆ Δ[n]`. -/
+$`\tau : \Delta[0] \star \Delta[n] \longrightarrow \operatorname{nerve}(C)` is τ read through
+$`\Delta[n + 1] \cong \Delta[0] \star \Delta[n]`. -/
 lemma underEquiv_symm_cosliceIso_inv_app_coe {n : ℕ}
     (τ : (coslice (const (nerveEquiv.symm x) : Δ[0] ⟶ nerve C)).obj (op ⦋n⦌)) :
     ((ComposableArrows.underEquiv x n).symm ((cosliceIso x).inv.app (op ⦋n⦌) τ)).val =
       SSet.yonedaEquiv ((join.coneIso n).inv ≫ (coslice.objEquiv τ).val) :=
   congrArg Subtype.val ((ComposableArrows.underEquiv x n).symm_apply_apply _)
 
-/-- Restricting `(cosliceIso x).hom.app n s` to the base simplex along `join.inr` forgets the
-structure arrows of `s`. This is the `SSet.coslice.π_app` normal form of its projection. -/
+/-- Restricting {lean}`(cosliceIso x).hom.app n s` to the base simplex along {name}`join.inr`
+forgets the structure arrows of {lean}`s`. This is the {name}`SSet.coslice.π_app` normal form of its
+projection. -/
 @[simp]
 lemma yonedaEquiv_inr_comp_objEquiv_cosliceIso_hom_app_coe (n : SimplexCategoryᵒᵖ)
     (s : (nerve (Under x)).obj n) :
@@ -209,8 +223,9 @@ lemma yonedaEquiv_inr_comp_objEquiv_cosliceIso_hom_app_coe (n : SimplexCategory�
     (coslice.objEquiv.apply_symm_apply ⟨cone x n.unop.len s, cone_inl x _ s⟩)).trans
     ((congrArg SSet.yonedaEquiv (cone_inr x _ s)).trans (Equiv.apply_symm_apply _ _))
 
-/-- Restricting the comparison along `join.inr` forgets the structure arrows of `s`. This is the
-`SSet.coslice.comp_π` normal form of the projection of `(cosliceIso x).hom`. -/
+/-- Restricting the comparison along {name}`join.inr` forgets the structure arrows of {lean}`s`.
+This is the {name}`SSet.coslice.comp_π` normal form of the projection of {lean}`(cosliceIso x).hom`.
+-/
 @[simp]
 lemma homEquiv_cosliceIso_hom_coe_app_inr_app (n : SimplexCategoryᵒᵖ)
     (s : (nerve (Under x)).obj n) :
@@ -219,8 +234,9 @@ lemma homEquiv_cosliceIso_hom_coe_app_inr_app (n : SimplexCategoryᵒᵖ)
   (congrArg (fun φ ↦ φ.app n s) (coslice.comp_π (cosliceIso x).hom)).symm.trans
     ((coslice.π_app _).trans (yonedaEquiv_inr_comp_objEquiv_cosliceIso_hom_app_coe x n s))
 
-/-- Forgetting the structure arrows of the inverse image of a coslice simplex `τ` restricts `τ` to
-the base simplex along `join.inr`, the `SSet.coslice.π_app` normal form of the projection of `τ`. -/
+/-- Forgetting the structure arrows of the inverse image of a coslice simplex {lean}`τ` restricts
+{lean}`τ` to the base simplex along {name}`join.inr`, the {name}`SSet.coslice.π_app` normal form of
+the projection of {lean}`τ`. -/
 @[simp]
 lemma cosliceIso_inv_app_comp_forget (n : SimplexCategoryᵒᵖ)
     (τ : (coslice (const (nerveEquiv.symm x) : Δ[0] ⟶ nerve C)).obj n) :
@@ -232,7 +248,7 @@ lemma cosliceIso_inv_app_comp_forget (n : SimplexCategoryᵒᵖ)
     (congrArg (fun σ : (coslice (const (nerveEquiv.symm x) : Δ[0] ⟶ nerve C)).obj n ↦
       SSet.yonedaEquiv (join.inr Δ[0] (stdSimplex.obj n.unop) ≫ (coslice.objEquiv σ).val)) e)
 
-/-- The vertex given by an object `a : Under x` retains its structure arrow in the coslice. -/
+/-- The vertex given by an object {lean}`a : Under x` retains its structure arrow in the coslice. -/
 lemma objEquiv_cosliceIso_hom_app_nerveEquiv_symm_coe (a : Under x) :
     (coslice.objEquiv ((cosliceIso x).hom.app (op ⦋0⦌)
       (nerveEquiv.symm a))).val =
@@ -245,21 +261,21 @@ end CategoryTheory.nerve
 
 namespace CategoryTheory.nerve
 
-/-! When the objects of `C` live in a universe containing its morphisms, `Under x` and `C` have the
-same object universe, as required to write the induced map of nerves as
-`CategoryTheory.nerveMap (Under.forget x)`. -/
+/-! When the objects of $`C` live in a universe containing its morphisms, $`\operatorname{Under}(x)`
+and $`C` have the same object universe, as required to write the induced map of nerves as
+{name}`CategoryTheory.nerveMap` applied to {name}`CategoryTheory.Under.forget`. -/
 
 variable {C : Type (max u v)} [Category.{v} C] (x : C)
 
-/-- The comparison commutes with the projections to `nerve C`: the projection of the coslice
-corresponds to the nerve of the forgetful functor `Under x ⥤ C`. -/
+/-- The comparison commutes with the projections to {lean}`nerve C`: the projection of the coslice
+corresponds to the nerve of the forgetful functor {lean}`Under x ⥤ C`. -/
 lemma cosliceIso_hom_comp_π :
     (cosliceIso x).hom ≫ coslice.π (const (nerveEquiv.symm x) : Δ[0] ⟶ nerve C) =
       nerveMap (Under.forget x) := by
   ext n s
   exact (coslice.π_app _).trans (yonedaEquiv_inr_comp_objEquiv_cosliceIso_hom_app_coe x n s)
 
-/-- The inverse comparison turns the nerve of the forgetful functor `Under x ⥤ C` into the
+/-- The inverse comparison turns the nerve of the forgetful functor {lean}`Under x ⥤ C` into the
 projection of the coslice. -/
 -- Not `@[simp]`: the simpNF linter finds that its left side does not match itself at reducible
 -- transparency, so it would never fire.
@@ -275,9 +291,10 @@ namespace CategoryTheory.nerve
 
 /-! ### Coslices of the nerve of a preorder
 
-For a diagram `p : K ⟶ nerve P` in the nerve of a preorder, a map `K ⋆ X ⟶ nerve P` extending `p`
-is a map on the vertices of `X` with values in the upper bounds of the vertices of `p`, monotone
-along the edges of `X`. Thus the coslice under `p` is the nerve of the set of these upper bounds. -/
+For a diagram $`p : K \longrightarrow \operatorname{nerve}(P)` in the nerve of a preorder, a map
+$`K \star X \longrightarrow \operatorname{nerve}(P)` extending $`p` is a map on the vertices of $`X`
+with values in the upper bounds of the vertices of $`p`, monotone along the edges of $`X`. Thus the
+coslice under $`p` is the nerve of the set of these upper bounds. -/
 
 section Preorder
 
@@ -298,8 +315,8 @@ lemma join_hom_ext_of_preorder {L : SSet.{u}} {f f' : join K L ⟶ nerve P}
 
 variable (p : K ⟶ nerve P)
 
-/-- The cone point of a cocone under a diagram `p` in the nerve of a preorder is an upper bound of
-the vertices of `p`. -/
+/-- The cone point of a cocone under a diagram {lean}`p` in the nerve of a preorder is an upper
+bound of the vertices of {lean}`p`. -/
 lemma nerveEquiv_π_app_mem_upperBounds (c : (coslice p) _⦋0⦌) :
     nerveEquiv ((coslice.π p).app _ c) ∈
       upperBounds (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (p.app _ k)) := by
@@ -312,16 +329,17 @@ lemma nerveEquiv_π_app_mem_upperBounds (c : (coslice p) _⦋0⦌) :
   rw [comp_app, ConcreteCategory.comp_apply] at hk hc
   exact hk.symm.trans_le ((le_of_edge _ (join.edgeMk k c)).trans_eq hc.symm)
 
-/-- The map from the coslice under `p` to the nerve of the upper bounds of the vertices of `p`,
-sending a cocone to its cone point. -/
+/-- The map from the coslice under {lean}`p` to the nerve of the upper bounds of the vertices of
+{lean}`p`, sending a cocone to its cone point. -/
 private noncomputable def cosliceToUpperBounds :
     coslice p ⟶ nerve (upperBounds (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (p.app _ k))) :=
   homOfVertex (fun c ↦ ⟨_, nerveEquiv_π_app_mem_upperBounds p c⟩)
     fun _ _ e ↦ le_of_edge (coslice.π p) e
 
 open Classical in
-/-- The vertex map of the cocone under `p` with base the nerve of the upper bounds of the vertices
-of `p`: it is `p` on the vertices of `K` and the inclusion on the upper bounds. -/
+/-- The vertex map of the cocone under {lean}`p` with base the nerve of the upper bounds of the
+vertices of {lean}`p`: it is {lean}`p` on the vertices of {lean}`K` and the inclusion on the upper
+bounds. -/
 private noncomputable def joinVertex
     (v : (join K (nerve (upperBounds (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (p.app _ k)))))
       _⦋0⦌) : P :=
@@ -342,7 +360,7 @@ private lemma joinVertex_of_mem_one
     joinVertex p v = (nerveEquiv ((join.univ _ _).right.app _ ⟨v, hv⟩)).val := by
   simp only [joinVertex, (notMem_joinFiber_zero_iff_mem_one _).2 hv, ↓reduceDIte]
 
-/-- The vertex map `joinVertex p` is monotone along the edges of the join. -/
+/-- The vertex map {lean}`joinVertex p` is monotone along the edges of the join. -/
 private lemma joinVertex_le
     {v w : (join K (nerve (upperBounds (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (p.app _ k)))))
       _⦋0⦌} (e : SSet.Edge v w) : joinVertex p v ≤ joinVertex p w := by
@@ -366,8 +384,8 @@ private lemma joinVertex_le
       exact le_of_edge (𝟙 _)
         ((e.toSubcomplex _ (join.edge_mem_joinFiber_one e hv')).map (join.univ _ _).right)
 
-/-- The map from the nerve of the upper bounds of the vertices of `p` to the coslice under `p`,
-sending an upper bound to the cocone with this cone point. -/
+/-- The map from the nerve of the upper bounds of the vertices of {lean}`p` to the coslice under
+{lean}`p`, sending an upper bound to the cocone with this cone point. -/
 private noncomputable def upperBoundsToCoslice :
     nerve (upperBounds (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (p.app _ k))) ⟶ coslice p :=
   coslice.homEquiv.symm ⟨homOfVertex (joinVertex p) fun _ _ e ↦ joinVertex_le p e,
@@ -388,9 +406,10 @@ private lemma nerveEquiv_π_app_upperBoundsToCoslice_app
     joinVertex_of_mem_one p (join.range_inr_le_joinFiber _ _ _ ⟨b, rfl⟩),
     join.univ_right_app_inr_app]
 
-/-- **The coslice of the nerve of a preorder**: for a diagram `p : K ⟶ nerve P`, the coslice under
-`p` is the nerve of the set of upper bounds of the vertices of `p`. A cocone corresponds to its
-cone point (`CategoryTheory.nerve.nerveEquiv_upperBoundsCosliceIso_inv_app_coe`). -/
+/-- *The coslice of the nerve of a preorder*: for a diagram {lean}`p : K ⟶ nerve P`, the coslice
+under {lean}`p` is the nerve of the set of upper bounds of the vertices of {lean}`p`. A cocone
+corresponds to its cone point
+({forward}`CategoryTheory.nerve.nerveEquiv_upperBoundsCosliceIso_inv_app_coe`). -/
 noncomputable def upperBoundsCosliceIso :
     nerve (upperBounds (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (p.app _ k))) ≅ coslice p where
   hom := upperBoundsToCoslice p
@@ -408,8 +427,8 @@ noncomputable def upperBoundsCosliceIso :
       rw [nerveEquiv_π_app_upperBoundsToCoslice_app, cosliceToUpperBounds,
         nerveEquiv_homOfVertex_app])
 
-/-- The cone point of the cocone under `p` corresponding to an upper bound is this upper bound.
-This is the `SSet.coslice.π_app` normal form of the cone point. -/
+/-- The cone point of the cocone under {lean}`p` corresponding to an upper bound is this upper
+bound. This is the {name}`SSet.coslice.π_app` normal form of the cone point. -/
 @[simp]
 lemma nerveEquiv_yonedaEquiv_inr_comp_objEquiv_upperBoundsCosliceIso_hom_app_coe
     (b : (nerve (upperBounds (Set.range fun k : K _⦋0⦌ ↦ nerveEquiv (p.app _ k)))) _⦋0⦌) :
@@ -418,7 +437,7 @@ lemma nerveEquiv_yonedaEquiv_inr_comp_objEquiv_upperBoundsCosliceIso_hom_app_coe
   rw [← coslice.π_app]
   exact nerveEquiv_π_app_upperBoundsToCoslice_app p b
 
-/-- The upper bound corresponding to a cocone under `p` is its cone point. -/
+/-- The upper bound corresponding to a cocone under {lean}`p` is its cone point. -/
 @[simp]
 lemma nerveEquiv_upperBoundsCosliceIso_inv_app_coe (c : (coslice p) _⦋0⦌) :
     (nerveEquiv ((upperBoundsCosliceIso p).inv.app _ c)).val =

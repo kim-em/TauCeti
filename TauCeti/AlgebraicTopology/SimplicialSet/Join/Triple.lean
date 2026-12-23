@@ -6,39 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps to the two bracketings of a triple join
 
-The simplices of a triple join of simplicial sets `K`, `L` and `M` split their vertices into three
-consecutive segments, so both bracketings `(K ⋆ L) ⋆ M` and `K ⋆ (L ⋆ M)` project to `Δ[2]`, and
-`K`, `L` and `M` are their parts over the three vertices. A map from `X` to either bracketing is
-described by the same *triple join data* (`SSet.TripleJoinData X K L M`): a map `p : X ⟶ Δ[2]`
-together with maps to `K`, `L` and `M` from the parts of `X` over the vertices `0`, `1` and `2`.
+The simplices of a triple join of simplicial sets $`K`, $`L` and $`M` split their vertices into
+three consecutive segments, so both bracketings $`(K \star L) \star M` and $`K \star (L \star M)`
+project to $`\Delta[2]`, and $`K`, $`L` and $`M` are their parts over the three vertices. A map from
+$`X` to either bracketing is described by the same _triple join data_
+({forward_lean}`SSet.TripleJoinData X K L M`): a map $`p : X \longrightarrow \Delta[2]` together
+with maps to $`K`, $`L` and $`M` from the parts of $`X` over the vertices $`0`, $`1` and $`2`.
 Comparing the two descriptions gives the associator of the join.
 
 ## Main definitions
 
-* `SSet.TripleJoinData X K L M`: triple join data, with their restriction
-  `SSet.TripleJoinData.precomp` along maps `Y ⟶ X` and their composition
-  `SSet.TripleJoinData.postcomp` with maps of the three factors.
-* `SSet.join.leftTripleπ`, `SSet.join.rightTripleπ`: the projections of `(K ⋆ L) ⋆ M` and
-  `K ⋆ (L ⋆ M)` to `Δ[2]`, obtained from `Δ[1] ⋆ Δ[0] ≅ Δ[2]` and `Δ[0] ⋆ Δ[1] ≅ Δ[2]`.
-* `SSet.join.leftTripleHomEquiv`, `SSet.join.rightTripleHomEquiv`: maps from `X` to `(K ⋆ L) ⋆ M`
-  and to `K ⋆ (L ⋆ M)` correspond to triple join data on `X`.
+* {forward_lean}`SSet.TripleJoinData X K L M`: triple join data, with their restriction
+  {forward}`SSet.TripleJoinData.precomp` along maps $`Y \longrightarrow X` and their composition
+  {forward}`SSet.TripleJoinData.postcomp` with maps of the three factors.
+* {forward}`SSet.join.leftTripleπ`, {forward}`SSet.join.rightTripleπ`: the projections of
+  $`(K \star L) \star M` and $`K \star (L \star M)` to $`\Delta[2]`, obtained from
+  $`\Delta[1] \star \Delta[0] \cong \Delta[2]` and $`\Delta[0] \star \Delta[1] \cong \Delta[2]`.
+* {forward}`SSet.join.leftTripleHomEquiv`, {forward}`SSet.join.rightTripleHomEquiv`: maps from $`X`
+  to $`(K \star L) \star M` and to $`K \star (L \star M)` correspond to triple join data on $`X`.
 
 ## Main results
 
-* `SSet.join.leftTripleHomEquiv_comp`, `SSet.join.rightTripleHomEquiv_comp`: the correspondences
-  are natural in `X`.
-* `SSet.join.leftTripleHomEquiv_comp_map`, `SSet.join.rightTripleHomEquiv_comp_map`: they are
-  natural in `K`, `L` and `M`.
-* `SSet.join.leftTriple_hom_ext`, `SSet.join.rightTriple_hom_ext`: maps to a triple join are equal
-  when they agree on the parts over the three vertices of `Δ[2]`.
+* {forward}`SSet.join.leftTripleHomEquiv_comp`, {forward}`SSet.join.rightTripleHomEquiv_comp`: the
+  correspondences are natural in $`X`.
+* {forward}`SSet.join.leftTripleHomEquiv_comp_map`,
+  {forward}`SSet.join.rightTripleHomEquiv_comp_map`: they are natural in $`K`, $`L` and $`M`.
+* {forward}`SSet.join.leftTriple_hom_ext`, {forward}`SSet.join.rightTriple_hom_ext`: maps to a
+  triple join are equal when they agree on the parts over the three vertices of $`\Delta[2]`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.8 (the simplicial join).
+* J. Lurie, _Higher Topos Theory_, §1.2.8 (the simplicial join).
 -/
 
 public section
@@ -51,22 +56,23 @@ namespace SSet
 
 variable {X Y Z K L M K' L' M' K'' L'' M'' : SSet.{u}}
 
-/-- The data of a map from `X` to a triple join of `K`, `L` and `M`: a map `p : X ⟶ Δ[2]` and maps
-to `K`, `L` and `M` from the parts of `X` over the vertices `0`, `1` and `2`. -/
+/-- The data of a map from {lean}`X` to a triple join of {lean}`K`, {lean}`L` and {lean}`M`: a map
+$`p : X \longrightarrow \Delta[2]` and maps to {lean}`K`, {lean}`L` and {lean}`M` from the parts of
+{lean}`X` over the vertices $`0`, $`1` and $`2`. -/
 structure TripleJoinData (X K L M : SSet.{u}) where
-  /-- The map to `Δ[2]`. -/
+  /-- The map to $`\Delta[2]`. -/
   p : X ⟶ Δ[2]
-  /-- The map to `K` from the part over the vertex `0`. -/
+  /-- The map to {lean}`K` from the part over the vertex $`0`. -/
   left : (joinFiber p 0 : SSet) ⟶ K
-  /-- The map to `L` from the part over the vertex `1`. -/
+  /-- The map to {lean}`L` from the part over the vertex $`1`. -/
   middle : (joinFiber p 1 : SSet) ⟶ L
-  /-- The map to `M` from the part over the vertex `2`. -/
+  /-- The map to {lean}`M` from the part over the vertex $`2`. -/
   right : (joinFiber p 2 : SSet) ⟶ M
 
 namespace TripleJoinData
 
-/-- Triple join data are equal when their maps to `Δ[2]` agree and their maps to `K`, `L` and `M`
-agree on every simplex. -/
+/-- Triple join data are equal when their maps to $`\Delta[2]` agree and their maps to {lean}`K`,
+{lean}`L` and {lean}`M` agree on every simplex. -/
 @[ext]
 lemma ext {d d' : TripleJoinData X K L M} (hp : d.p = d'.p)
     (hl : ∀ (n : SimplexCategoryᵒᵖ) (x : X.obj n) (hx : x ∈ (joinFiber d.p 0).obj n)
@@ -87,7 +93,7 @@ lemma ext {d d' : TripleJoinData X K L M} (hp : d.p = d'.p)
   · ext n ⟨x, hx⟩
     exact hr n x hx hx
 
-/-- The restriction of triple join data on `X` along a map `g : Y ⟶ X`. -/
+/-- The restriction of triple join data on {lean}`X` along a map $`g : Y \longrightarrow X`. -/
 @[expose, simps p]
 def precomp (d : TripleJoinData X K L M) (g : Y ⟶ X) : TripleJoinData Y K L M where
   p := g ≫ d.p
@@ -95,21 +101,24 @@ def precomp (d : TripleJoinData X K L M) (g : Y ⟶ X) : TripleJoinData Y K L M 
   middle := (joinFiber d.p 1).fromPreimage g ≫ d.middle
   right := (joinFiber d.p 2).fromPreimage g ≫ d.right
 
-/-- The map to `K` of restricted triple join data is the restriction of the map to `K`. -/
+/-- The map to {lean}`K` of restricted triple join data is the restriction of the map to {lean}`K`.
+-/
 @[simp]
 lemma precomp_left_app (d : TripleJoinData X K L M) (g : Y ⟶ X) {n : SimplexCategoryᵒᵖ}
     (y : Y.obj n) (hy : y ∈ (joinFiber (d.precomp g).p 0).obj n) :
     dsimp% (d.precomp g).left.app n ⟨y, hy⟩ = d.left.app n ⟨g.app n y, hy⟩ :=
   (rfl)
 
-/-- The map to `L` of restricted triple join data is the restriction of the map to `L`. -/
+/-- The map to {lean}`L` of restricted triple join data is the restriction of the map to {lean}`L`.
+-/
 @[simp]
 lemma precomp_middle_app (d : TripleJoinData X K L M) (g : Y ⟶ X) {n : SimplexCategoryᵒᵖ}
     (y : Y.obj n) (hy : y ∈ (joinFiber (d.precomp g).p 1).obj n) :
     dsimp% (d.precomp g).middle.app n ⟨y, hy⟩ = d.middle.app n ⟨g.app n y, hy⟩ :=
   (rfl)
 
-/-- The map to `M` of restricted triple join data is the restriction of the map to `M`. -/
+/-- The map to {lean}`M` of restricted triple join data is the restriction of the map to {lean}`M`.
+-/
 @[simp]
 lemma precomp_right_app (d : TripleJoinData X K L M) (g : Y ⟶ X) {n : SimplexCategoryᵒᵖ}
     (y : Y.obj n) (hy : y ∈ (joinFiber (d.precomp g).p 2).obj n) :
@@ -125,7 +134,8 @@ lemma precomp_precomp (d : TripleJoinData X K L M) (g : Y ⟶ X) (h : Z ⟶ Y) :
     (d.precomp g).precomp h = d.precomp (h ≫ g) :=
   ext (by simp) (fun _ _ _ _ ↦ rfl) (fun _ _ _ _ ↦ rfl) (fun _ _ _ _ ↦ rfl)
 
-/-- Composition of triple join data with maps `f : K ⟶ K'`, `g : L ⟶ L'` and `h : M ⟶ M'`. -/
+/-- Composition of triple join data with maps $`f : K \longrightarrow K'`,
+$`g : L \longrightarrow L'` and $`h : M \longrightarrow M'`. -/
 def postcomp (d : TripleJoinData X K L M) (f : K ⟶ K') (g : L ⟶ L') (h : M ⟶ M') :
     TripleJoinData X K' L' M' where
   p := d.p
@@ -141,13 +151,14 @@ lemma postcomp_mk (p : X ⟶ Δ[2]) (l : (joinFiber p 0 : SSet) ⟶ K)
     (mk p l m r).postcomp f g h = mk p (l ≫ f) (m ≫ g) (r ≫ h) :=
   (rfl)
 
-/-- Composition with maps of the three factors does not change the map to `Δ[2]`. -/
+/-- Composition with maps of the three factors does not change the map to $`\Delta[2]`. -/
 @[simp]
 lemma postcomp_p (d : TripleJoinData X K L M) (f : K ⟶ K') (g : L ⟶ L') (h : M ⟶ M') :
     (d.postcomp f g h).p = d.p :=
   (rfl)
 
-/-- The map to `K'` of the composite triple join data is the map to `K` followed by `f`. -/
+/-- The map to {lean}`K'` of the composite triple join data is the map to {lean}`K` followed by
+{lean}`f`. -/
 @[simp]
 lemma postcomp_left_app (d : TripleJoinData X K L M) (f : K ⟶ K') (g : L ⟶ L') (h : M ⟶ M')
     {n : SimplexCategoryᵒᵖ} (x : X.obj n) (hx : x ∈ (joinFiber (d.postcomp f g h).p 0).obj n) :
@@ -155,7 +166,8 @@ lemma postcomp_left_app (d : TripleJoinData X K L M) (f : K ⟶ K') (g : L ⟶ L
       f.app n (d.left.app n ⟨x, by rwa [postcomp_p] at hx⟩) :=
   (rfl)
 
-/-- The map to `L'` of the composite triple join data is the map to `L` followed by `g`. -/
+/-- The map to {lean}`L'` of the composite triple join data is the map to {lean}`L` followed by
+{lean}`g`. -/
 @[simp]
 lemma postcomp_middle_app (d : TripleJoinData X K L M) (f : K ⟶ K') (g : L ⟶ L') (h : M ⟶ M')
     {n : SimplexCategoryᵒᵖ} (x : X.obj n) (hx : x ∈ (joinFiber (d.postcomp f g h).p 1).obj n) :
@@ -163,7 +175,8 @@ lemma postcomp_middle_app (d : TripleJoinData X K L M) (f : K ⟶ K') (g : L ⟶
       g.app n (d.middle.app n ⟨x, by rwa [postcomp_p] at hx⟩) :=
   (rfl)
 
-/-- The map to `M'` of the composite triple join data is the map to `M` followed by `h`. -/
+/-- The map to {lean}`M'` of the composite triple join data is the map to {lean}`M` followed by
+{lean}`h`. -/
 @[simp]
 lemma postcomp_right_app (d : TripleJoinData X K L M) (f : K ⟶ K') (g : L ⟶ L') (h : M ⟶ M')
     {n : SimplexCategoryᵒᵖ} (x : X.obj n) (hx : x ∈ (joinFiber (d.postcomp f g h).p 2).obj n) :
@@ -187,8 +200,8 @@ lemma precomp_postcomp (d : TripleJoinData X K L M) (a : Y ⟶ X) (f : K ⟶ K')
 
 end TripleJoinData
 
-/-- The part of `X` over the vertex `0` of `Δ[2]` is its part over the vertex `0` of `Δ[1]` along
-the degeneracy identifying the vertices `1` and `2`. -/
+/-- The part of {lean}`X` over the vertex $`0` of $`\Delta[2]` is its part over the vertex $`0` of
+$`\Delta[1]` along the degeneracy identifying the vertices $`1` and $`2`. -/
 private lemma joinFiber_σ_one_zero (p : X ⟶ Δ[2]) :
     joinFiber (p ≫ (stdSimplex.σ 1 : Δ[2] ⟶ Δ[1])) 0 = joinFiber p 0 := by
   ext ⟨n⟩ x
@@ -197,8 +210,8 @@ private lemma joinFiber_σ_one_zero (p : X ⟶ Δ[2]) :
   simp only [mem_joinFiber_iff, NatTrans.comp_app, ConcreteCategory.comp_apply,
     stdSimplex.σ_app_apply, key]
 
-/-- The part of `X` over the vertex `2` of `Δ[2]` is its part over the vertex `1` of `Δ[1]` along
-the degeneracy identifying the vertices `0` and `1`. -/
+/-- The part of {lean}`X` over the vertex $`2` of $`\Delta[2]` is its part over the vertex $`1` of
+$`\Delta[1]` along the degeneracy identifying the vertices $`0` and $`1`. -/
 private lemma joinFiber_σ_zero_one (p : X ⟶ Δ[2]) :
     joinFiber (p ≫ (stdSimplex.σ 0 : Δ[2] ⟶ Δ[1])) 1 = joinFiber p 2 := by
   ext ⟨n⟩ x
@@ -207,9 +220,10 @@ private lemma joinFiber_σ_zero_one (p : X ⟶ Δ[2]) :
   simp only [mem_joinFiber_iff, NatTrans.comp_app, ConcreteCategory.comp_apply,
     stdSimplex.σ_app_apply, key]
 
-/-- Let `i` be a degeneracy `Δ[2] ⟶ Δ[1]` and `i'` the other one. The part of `X` whose images
-under them are the vertices `a` and `b` of `Δ[1]`, as an iterated part, lies over the vertex `e` of
-`Δ[2]` with these images. -/
+/-- Let {lean}`i` be a degeneracy $`\Delta[2] \longrightarrow \Delta[1]` and {lean}`i'` the other
+one. The part of {lean}`X` whose images under them are the vertices {lean}`a` and {lean}`b` of
+$`\Delta[1]`, as an iterated part, lies over the vertex {lean}`e` of $`\Delta[2]` with these images.
+-/
 private lemma range_ι_comp_ι_le (p : X ⟶ Δ[2]) {i i' : Fin 2} (hi : i ≠ i') {a b : Fin 2}
     {e : Fin 3} (ha : i.predAbove e = a) (hb : i'.predAbove e = b) :
     Subcomplex.range ((joinFiber ((joinFiber (p ≫ (stdSimplex.σ i : Δ[2] ⟶ Δ[1])) a).ι ≫
@@ -233,20 +247,22 @@ private lemma range_ι_comp_ι_le (p : X ⟶ Δ[2]) {i i' : Fin 2} (hi : i ≠ i
 namespace join
 
 variable (K L M) in
-/-- The projection of `(K ⋆ L) ⋆ M` to `Δ[2]`: the join of the projection of `K ⋆ L` to `Δ[1]` and
-the map `M ⟶ Δ[0]`, followed by `Δ[1] ⋆ Δ[0] ≅ Δ[2]`. -/
+/-- The projection of $`(K \star L) \star M` to $`\Delta[2]`: the join of the projection of
+$`K \star L` to $`\Delta[1]` and the map $`M \longrightarrow \Delta[0]`, followed by
+$`\Delta[1] \star \Delta[0] \cong \Delta[2]`. -/
 noncomputable def leftTripleπ : join (join K L) M ⟶ Δ[2] :=
   map (π K L) (stdSimplex.isTerminalObj₀.from M) ≫ (stdSimplexIso 1 0).hom
 
 variable (K L M) in
-/-- The projection of `K ⋆ (L ⋆ M)` to `Δ[2]`: the join of the map `K ⟶ Δ[0]` and the projection of
-`L ⋆ M` to `Δ[1]`, followed by `Δ[0] ⋆ Δ[1] ≅ Δ[2]`. -/
+/-- The projection of $`K \star (L \star M)` to $`\Delta[2]`: the join of the map
+$`K \longrightarrow \Delta[0]` and the projection of $`L \star M` to $`\Delta[1]`, followed by
+$`\Delta[0] \star \Delta[1] \cong \Delta[2]`. -/
 noncomputable def rightTripleπ : join K (join L M) ⟶ Δ[2] :=
   map (stdSimplex.isTerminalObj₀.from K) (π L M) ≫ (stdSimplexIso 0 1).hom
 
 variable (K L M) in
-/-- Over `K ⋆ L`, the projection of `(K ⋆ L) ⋆ M` is the projection to `Δ[1]`, as the face of `Δ[2]`
-with vertices `0` and `1`. -/
+/-- Over $`K \star L`, the projection of $`(K \star L) \star M` is the projection to $`\Delta[1]`,
+as the face of $`\Delta[2]` with vertices $`0` and $`1`. -/
 @[reassoc]
 lemma inl_leftTripleπ : inl (join K L) M ≫ leftTripleπ K L M = π K L ≫ stdSimplex.δ 2 := by
   rw [leftTripleπ, inl_map_assoc]
@@ -255,7 +271,7 @@ lemma inl_leftTripleπ : inl (join K L) M ≫ leftTripleπ K L M = π K L ≫ st
   exact (yonedaEquiv_inl_comp_stdSimplexIso_hom (n := 1) (m := 0) j).trans (by fin_cases j <;> rfl)
 
 variable (K L M) in
-/-- The projection of `(K ⋆ L) ⋆ M` sends `M` to the vertex `2`. -/
+/-- The projection of $`(K \star L) \star M` sends {lean}`M` to the vertex $`2`. -/
 @[reassoc (attr := simp)]
 lemma inr_leftTripleπ :
     inr (join K L) M ≫ leftTripleπ K L M = const (stdSimplex.const 2 2 _) := by
@@ -265,7 +281,7 @@ lemma inr_leftTripleπ :
   exact (yonedaEquiv_inr_comp_stdSimplexIso_hom (n := 1) (m := 0) j).trans (by fin_cases j; rfl)
 
 variable (K L M) in
-/-- The projection of `K ⋆ (L ⋆ M)` sends `K` to the vertex `0`. -/
+/-- The projection of $`K \star (L \star M)` sends {lean}`K` to the vertex $`0`. -/
 @[reassoc (attr := simp)]
 lemma inl_rightTripleπ :
     inl K (join L M) ≫ rightTripleπ K L M = const (stdSimplex.const 2 0 _) := by
@@ -275,8 +291,8 @@ lemma inl_rightTripleπ :
   exact (yonedaEquiv_inl_comp_stdSimplexIso_hom (n := 0) (m := 1) j).trans (by fin_cases j; rfl)
 
 variable (K L M) in
-/-- Over `L ⋆ M`, the projection of `K ⋆ (L ⋆ M)` is the projection to `Δ[1]`, as the face of `Δ[2]`
-with vertices `1` and `2`. -/
+/-- Over $`L \star M`, the projection of $`K \star (L \star M)` is the projection to $`\Delta[1]`,
+as the face of $`\Delta[2]` with vertices $`1` and $`2`. -/
 @[reassoc]
 lemma inr_rightTripleπ : inr K (join L M) ≫ rightTripleπ K L M = π L M ≫ stdSimplex.δ 0 := by
   rw [rightTripleπ, inr_map_assoc]
@@ -285,8 +301,8 @@ lemma inr_rightTripleπ : inr K (join L M) ≫ rightTripleπ K L M = π L M ≫ 
   exact (yonedaEquiv_inr_comp_stdSimplexIso_hom (n := 0) (m := 1) j).trans (by fin_cases j <;> rfl)
 
 variable (K L M) in
-/-- The degeneracy identifying the vertices `0` and `1` of `Δ[2]` carries the projection of
-`(K ⋆ L) ⋆ M` to `Δ[2]` to its projection to `Δ[1]`. -/
+/-- The degeneracy identifying the vertices $`0` and $`1` of $`\Delta[2]` carries the projection of
+$`(K \star L) \star M` to $`\Delta[2]` to its projection to $`\Delta[1]`. -/
 @[reassoc (attr := simp)]
 lemma leftTripleπ_σ_zero : leftTripleπ K L M ≫ stdSimplex.σ 0 = π (join K L) M := by
   refine hom_ext_stdSimplex ?_ ?_
@@ -298,8 +314,8 @@ lemma leftTripleπ_σ_zero : leftTripleπ K L M ≫ stdSimplex.σ 0 = π (join K
     rfl
 
 variable (K L M) in
-/-- The degeneracy identifying the vertices `1` and `2` of `Δ[2]` carries the projection of
-`K ⋆ (L ⋆ M)` to `Δ[2]` to its projection to `Δ[1]`. -/
+/-- The degeneracy identifying the vertices $`1` and $`2` of $`\Delta[2]` carries the projection of
+$`K \star (L \star M)` to $`\Delta[2]` to its projection to $`\Delta[1]`. -/
 @[reassoc (attr := simp)]
 lemma rightTripleπ_σ_one : rightTripleπ K L M ≫ stdSimplex.σ 1 = π K (join L M) := by
   refine hom_ext_stdSimplex ?_ ?_
@@ -311,7 +327,8 @@ lemma rightTripleπ_σ_one : rightTripleπ K L M ≫ stdSimplex.σ 1 = π K (joi
     fin_cases j <;> rfl
 
 variable (K L M) in
-/-- The degeneracy `σ 1` is a retraction of the face of `Δ[2]` with vertices `0` and `1`. -/
+/-- The degeneracy $`\sigma 1` is a retraction of the face of $`\Delta[2]` with vertices $`0` and
+$`1`. -/
 private lemma inl_leftTripleπ_σ_one :
     inl (join K L) M ≫ leftTripleπ K L M ≫ stdSimplex.σ 1 = π K L := by
   rw [inl_leftTripleπ_assoc]
@@ -319,41 +336,46 @@ private lemma inl_leftTripleπ_σ_one :
     (Category.comp_id _)
 
 variable (K L M) in
-/-- The degeneracy `σ 0` is a retraction of the face of `Δ[2]` with vertices `1` and `2`. -/
+/-- The degeneracy $`\sigma 0` is a retraction of the face of $`\Delta[2]` with vertices $`1` and
+$`2`. -/
 private lemma inr_rightTripleπ_σ_zero :
     inr K (join L M) ≫ rightTripleπ K L M ≫ stdSimplex.σ 0 = π L M := by
   rw [inr_rightTripleπ_assoc]
   exact (congrArg (π L M ≫ ·) (stdSimplex.{u}.δ_comp_σ_self (i := (0 : Fin 2)))).trans
     (Category.comp_id _)
 
-/-- The projection of `(K ⋆ L) ⋆ M` to `Δ[2]` is natural in `K`, `L` and `M`. -/
+/-- The projection of $`(K \star L) \star M` to $`\Delta[2]` is natural in {lean}`K`, {lean}`L` and
+{lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma map_leftTripleπ (f : K ⟶ K') (g : L ⟶ L') (h : M ⟶ M') :
     map (map f g) h ≫ leftTripleπ K' L' M' = leftTripleπ K L M := by
   rw [leftTripleπ, leftTripleπ, ← map_comp_assoc, map_π, stdSimplex.isTerminalObj₀.comp_from]
 
-/-- The projection of `K ⋆ (L ⋆ M)` to `Δ[2]` is natural in `K`, `L` and `M`. -/
+/-- The projection of $`K \star (L \star M)` to $`\Delta[2]` is natural in {lean}`K`, {lean}`L` and
+{lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma map_rightTripleπ (f : K ⟶ K') (g : L ⟶ L') (h : M ⟶ M') :
     map f (map g h) ≫ rightTripleπ K' L' M' = rightTripleπ K L M := by
   rw [rightTripleπ, rightTripleπ, ← map_comp_assoc, map_π, stdSimplex.isTerminalObj₀.comp_from]
 
-/-- For three points, the projection of `(Δ[0] ⋆ Δ[0]) ⋆ Δ[0]` to `Δ[2]` is the isomorphism obtained
-from `Δ[0] ⋆ Δ[0] ≅ Δ[1]` and `Δ[1] ⋆ Δ[0] ≅ Δ[2]`. -/
+/-- For three points, the projection of $`(\Delta[0] \star \Delta[0]) \star \Delta[0]` to
+$`\Delta[2]` is the isomorphism obtained from $`\Delta[0] \star \Delta[0] \cong \Delta[1]` and
+$`\Delta[1] \star \Delta[0] \cong \Delta[2]`. -/
 lemma leftTripleπ_stdSimplex_zero : leftTripleπ (Δ[0] : SSet.{u}) Δ[0] Δ[0] =
     map (stdSimplexIso 0 0).hom (𝟙 _) ≫ (stdSimplexIso 1 0).hom := by
   rw [leftTripleπ, stdSimplexIso_zero_zero_hom,
     stdSimplex.isTerminalObj₀.hom_ext (stdSimplex.isTerminalObj₀.from _) (𝟙 _)]
 
-/-- For three points, the projection of `Δ[0] ⋆ (Δ[0] ⋆ Δ[0])` to `Δ[2]` is the isomorphism obtained
-from `Δ[0] ⋆ Δ[0] ≅ Δ[1]` and `Δ[0] ⋆ Δ[1] ≅ Δ[2]`. -/
+/-- For three points, the projection of $`\Delta[0] \star (\Delta[0] \star \Delta[0])` to
+$`\Delta[2]` is the isomorphism obtained from $`\Delta[0] \star \Delta[0] \cong \Delta[1]` and
+$`\Delta[0] \star \Delta[1] \cong \Delta[2]`. -/
 lemma rightTripleπ_stdSimplex_zero : rightTripleπ (Δ[0] : SSet.{u}) Δ[0] Δ[0] =
     map (𝟙 _) (stdSimplexIso 0 0).hom ≫ (stdSimplexIso 0 1).hom := by
   rw [rightTripleπ, stdSimplexIso_zero_zero_hom,
     stdSimplex.isTerminalObj₀.hom_ext (stdSimplex.isTerminalObj₀.from _) (𝟙 _)]
 
-/-- Maps `F` and `G` to `(K ⋆ L) ⋆ M` are equal when they agree on the parts over the three vertices
-of `Δ[2]` along the projection of `F`. -/
+/-- Maps {lean}`F` and {lean}`G` to $`(K \star L) \star M` are equal when they agree on the parts
+over the three vertices of $`\Delta[2]` along the projection of {lean}`F`. -/
 theorem leftTriple_hom_ext {F G : X ⟶ join (join K L) M}
     (h : ∀ e, (joinFiber (F ≫ leftTripleπ K L M) e).ι ≫ F =
       (joinFiber (F ≫ leftTripleπ K L M) e).ι ≫ G) : F = G := by
@@ -380,8 +402,8 @@ theorem leftTriple_hom_ext {F G : X ⟶ join (join K L) M}
     rw [← joinFiber_σ_zero_one, Category.assoc, leftTripleπ_σ_zero]
     exact (Subfunctor.range_ι _).le
 
-/-- Maps `F` and `G` to `K ⋆ (L ⋆ M)` are equal when they agree on the parts over the three vertices
-of `Δ[2]` along the projection of `F`. -/
+/-- Maps {lean}`F` and {lean}`G` to $`K \star (L \star M)` are equal when they agree on the parts
+over the three vertices of $`\Delta[2]` along the projection of {lean}`F`. -/
 theorem rightTriple_hom_ext {F G : X ⟶ join K (join L M)}
     (h : ∀ e, (joinFiber (F ≫ rightTripleπ K L M) e).ι ≫ F =
       (joinFiber (F ≫ rightTripleπ K L M) e).ι ≫ G) : F = G := by
@@ -407,61 +429,64 @@ theorem rightTriple_hom_ext {F G : X ⟶ join K (join L M)}
     rw [Category.assoc, ← reassoc_of% ha, inr_rightTripleπ, ← Category.assoc a,
       joinFiber_ι_comp_assoc, stdSimplex.const_comp_δ, Fin.zero_succAbove]
 
-/-- The splitting of the part of `X` over the vertices `0` and `1` of `Δ[2]` given by triple join
-data on `X`. -/
+/-- The splitting of the part of {lean}`X` over the vertices $`0` and $`1` of $`\Delta[2]` given by
+triple join data on {lean}`X`. -/
 private noncomputable def leftInnerData (d : TripleJoinData X K L M) :
     JoinData (joinFiber (d.p ≫ (stdSimplex.σ 0 : Δ[2] ⟶ Δ[1])) 0) K L where
   p := (joinFiber (d.p ≫ (stdSimplex.σ 0 : Δ[2] ⟶ Δ[1])) 0).ι ≫ d.p ≫ stdSimplex.σ 1
   left := Subcomplex.lift _ (range_ι_comp_ι_le d.p (by decide) (by decide) (by decide)) ≫ d.left
   right := Subcomplex.lift _ (range_ι_comp_ι_le d.p (by decide) (by decide) (by decide)) ≫ d.middle
 
-/-- The splitting of `X` into its part over the vertices `0` and `1` of `Δ[2]`, mapped to `K ⋆ L`,
-and its part over `2`, mapped to `M`, given by triple join data on `X`. -/
+/-- The splitting of {lean}`X` into its part over the vertices $`0` and $`1` of $`\Delta[2]`, mapped
+to $`K \star L`, and its part over $`2`, mapped to {lean}`M`, given by triple join data on
+{lean}`X`. -/
 private noncomputable def leftOuterData (d : TripleJoinData X K L M) : JoinData X (join K L) M where
   p := d.p ≫ stdSimplex.σ 0
   left := homEquiv.symm (leftInnerData d)
   right := (Subcomplex.eqToIso (joinFiber_σ_zero_one d.p)).hom ≫ d.right
 
-/-- The map to `(K ⋆ L) ⋆ M` given by triple join data on `X`. -/
+/-- The map to $`(K \star L) \star M` given by triple join data on {lean}`X`. -/
 private noncomputable def leftTripleOfData (d : TripleJoinData X K L M) : X ⟶ join (join K L) M :=
   homEquiv.symm (leftOuterData d)
 
-/-- The splitting of the part of `X` over the vertices `1` and `2` of `Δ[2]` given by triple join
-data on `X`. -/
+/-- The splitting of the part of {lean}`X` over the vertices $`1` and $`2` of $`\Delta[2]` given by
+triple join data on {lean}`X`. -/
 private noncomputable def rightInnerData (d : TripleJoinData X K L M) :
     JoinData (joinFiber (d.p ≫ (stdSimplex.σ 1 : Δ[2] ⟶ Δ[1])) 1) L M where
   p := (joinFiber (d.p ≫ (stdSimplex.σ 1 : Δ[2] ⟶ Δ[1])) 1).ι ≫ d.p ≫ stdSimplex.σ 0
   left := Subcomplex.lift _ (range_ι_comp_ι_le d.p (by decide) (by decide) (by decide)) ≫ d.middle
   right := Subcomplex.lift _ (range_ι_comp_ι_le d.p (by decide) (by decide) (by decide)) ≫ d.right
 
-/-- The splitting of `X` into its part over the vertex `0` of `Δ[2]`, mapped to `K`, and its part
-over the vertices `1` and `2`, mapped to `L ⋆ M`, given by triple join data on `X`. -/
+/-- The splitting of {lean}`X` into its part over the vertex $`0` of $`\Delta[2]`, mapped to
+{lean}`K`, and its part over the vertices $`1` and $`2`, mapped to $`L \star M`, given by triple
+join data on {lean}`X`. -/
 private noncomputable def rightOuterData (d : TripleJoinData X K L M) :
     JoinData X K (join L M) where
   p := d.p ≫ stdSimplex.σ 1
   left := (Subcomplex.eqToIso (joinFiber_σ_one_zero d.p)).hom ≫ d.left
   right := homEquiv.symm (rightInnerData d)
 
-/-- The map to `K ⋆ (L ⋆ M)` given by triple join data on `X`. -/
+/-- The map to $`K \star (L \star M)` given by triple join data on {lean}`X`. -/
 private noncomputable def rightTripleOfData (d : TripleJoinData X K L M) : X ⟶ join K (join L M) :=
   homEquiv.symm (rightOuterData d)
 
 end join
 
-/-- A statement about the three vertices of `Δ[2]` is one about each of them. -/
+/-- A statement about the three vertices of $`\Delta[2]` is one about each of them. -/
 private lemma forall_vertex {P : Fin 3 → Prop} (h₀ : P 0) (h₁ : P 1) (h₂ : P 2) (e : Fin 3) :
     P e := by
   fin_cases e
   exacts [h₀, h₁, h₂]
 
-/-- The part of `X` over a vertex of `Δ[2]` lies in the part over its image under a degeneracy. -/
+/-- The part of {lean}`X` over a vertex of $`\Delta[2]` lies in the part over its image under a
+degeneracy. -/
 private lemma range_ι_le_joinFiber_σ (p : X ⟶ Δ[2]) {i : Fin 2} {e : Fin 3} {a : Fin 2}
     (h : i.predAbove e = a) :
     Subcomplex.range (joinFiber p e).ι ≤ joinFiber (p ≫ (stdSimplex.σ i : Δ[2] ⟶ Δ[1])) a := by
   rw [range_le_joinFiber_iff, joinFiber_ι_comp_assoc, stdSimplex.const_comp_σ, h]
 
-/-- The part of `X` over a vertex of `Δ[2]` lies in the iterated part over its images under two
-degeneracies. -/
+/-- The part of {lean}`X` over a vertex of $`\Delta[2]` lies in the iterated part over its images
+under two degeneracies. -/
 private lemma range_lift_ι_le_joinFiber_σ (p : X ⟶ Δ[2]) {i i' : Fin 2} {e : Fin 3} {a b : Fin 2}
     (ha : i.predAbove e = a) (hb : i'.predAbove e = b) :
     Subcomplex.range (Subcomplex.lift _ (range_ι_le_joinFiber_σ p ha)) ≤
@@ -470,9 +495,9 @@ private lemma range_lift_ι_le_joinFiber_σ (p : X ⟶ Δ[2]) {i i' : Fin 2} {e 
   rw [range_le_joinFiber_iff, Subcomplex.lift_ι_assoc, joinFiber_ι_comp_assoc,
     stdSimplex.const_comp_σ, hb]
 
-/-- Two sets of triple join data on `X` with the same map to `Δ[2]` are equal when, for some
-monomorphisms `i`, `j` and `k` from the factors to a common target, the components of both are the
-restrictions of one map `F` out of `X`. -/
+/-- Two sets of triple join data on {lean}`X` with the same map to $`\Delta[2]` are equal when, for
+some monomorphisms {lean}`i`, {lean}`j` and {lean}`k` from the factors to a common target, the
+components of both are the restrictions of one map {lean}`F` out of {lean}`X`. -/
 private lemma TripleJoinData.eq_of_comp_eq {T : SSet.{u}} (F : X ⟶ T) (i : K ⟶ T) (j : L ⟶ T)
     (k : M ⟶ T) [Mono i] [Mono j] [Mono k] {d d' : TripleJoinData X K L M} (hp : d.p = d'.p)
     (hl : d.left ≫ i = (joinFiber d.p 0).ι ≫ F) (hl' : d'.left ≫ i = (joinFiber d'.p 0).ι ≫ F)
@@ -490,7 +515,7 @@ private lemma TripleJoinData.eq_of_comp_eq {T : SSet.{u}} (F : X ⟶ T) (i : K �
 namespace join
 
 variable (K L M) in
-/-- The projection of `(K ⋆ L) ⋆ M` to `Δ[2]` sends `K` to the vertex `0`. -/
+/-- The projection of $`(K \star L) \star M` to $`\Delta[2]` sends {lean}`K` to the vertex $`0`. -/
 @[reassoc (attr := simp)]
 lemma inl_inl_leftTripleπ :
     inl K L ≫ inl (join K L) M ≫ leftTripleπ K L M = const (stdSimplex.const 2 0 _) := by
@@ -498,7 +523,7 @@ lemma inl_inl_leftTripleπ :
     show (2 : Fin 3).succAbove (0 : Fin 2) = 0 by decide]
 
 variable (K L M) in
-/-- The projection of `(K ⋆ L) ⋆ M` to `Δ[2]` sends `L` to the vertex `1`. -/
+/-- The projection of $`(K \star L) \star M` to $`\Delta[2]` sends {lean}`L` to the vertex $`1`. -/
 @[reassoc (attr := simp)]
 lemma inr_inl_leftTripleπ :
     inr K L ≫ inl (join K L) M ≫ leftTripleπ K L M = const (stdSimplex.const 2 1 _) := by
@@ -537,8 +562,8 @@ private lemma leftTripleOfData_comp_leftTripleπ (d : TripleJoinData X K L M) :
   · rw [joinFiber_ι_comp, reassoc_of% ι_comp_leftTripleOfData_right d,
       inr_leftTripleπ, comp_const]
 
-/-- A map to `(K ⋆ L) ⋆ M` over a vertex of `Δ[2]` other than `2` factors through `K ⋆ L`, over the
-corresponding vertex of `Δ[1]`. -/
+/-- A map to $`(K \star L) \star M` over a vertex of $`\Delta[2]` other than $`2` factors through
+$`K \star L`, over the corresponding vertex of $`\Delta[1]`. -/
 private lemma exists_comp_inl_eq_of_leftTripleπ (F : X ⟶ join (join K L) M) {e : Fin 3} (he : e ≠ 2)
     (h : F ≫ leftTripleπ K L M = const (stdSimplex.const 2 e _)) :
     ∃ a : X ⟶ join K L, a ≫ inl (join K L) M = F ∧
@@ -574,8 +599,9 @@ private lemma exists_leftTriple_right : ∃ a : (joinFiber (leftTripleπ K L M) 
   rfl
 
 variable (K L M) in
-/-- The tautological triple join data on `(K ⋆ L) ⋆ M`: its projection to `Δ[2]` and the inverses of
-the inclusions of `K`, `L` and `M` on the parts over the three vertices. -/
+/-- The tautological triple join data on $`(K \star L) \star M`: its projection to $`\Delta[2]` and
+the inverses of the inclusions of {lean}`K`, {lean}`L` and {lean}`M` on the parts over the three
+vertices. -/
 private noncomputable def leftTripleUniv : TripleJoinData (join (join K L) M) K L M where
   p := leftTripleπ K L M
   left := (exists_leftTriple_left K L M).choose
@@ -603,9 +629,10 @@ private lemma precomp_leftTripleUniv_right (F : X ⟶ join (join K L) M) :
     (congrArg ((joinFiber (leftTripleπ K L M) 2).fromPreimage F ≫ ·)
       (exists_leftTriple_right K L M).choose_spec)
 
-/-- **Maps to `(K ⋆ L) ⋆ M`** correspond to triple join data: a map to `Δ[2]` and maps to `K`,
-`L` and `M` from the parts over its three vertices. The triple join data of a map are its projection
-to `Δ[2]` (`leftTripleHomEquiv_p`) and its restrictions to these parts. -/
+/-- *Maps to $`(K \star L) \star M`* correspond to triple join data: a map to $`\Delta[2]` and maps
+to {lean}`K`, {lean}`L` and {lean}`M` from the parts over its three vertices. The triple join data
+of a map are its projection to $`\Delta[2]` ({forward}`leftTripleHomEquiv_p`) and its restrictions
+to these parts. -/
 noncomputable def leftTripleHomEquiv : (X ⟶ join (join K L) M) ≃ TripleJoinData X K L M where
   toFun F := (leftTripleUniv K L M).precomp F
   invFun d := leftTripleOfData d
@@ -623,64 +650,72 @@ noncomputable def leftTripleHomEquiv : (X ⟶ join (join K L) M) ≃ TripleJoinD
     (precomp_leftTripleUniv_middle _) (ι_comp_leftTripleOfData_middle d).symm
     (precomp_leftTripleUniv_right _) (ι_comp_leftTripleOfData_right d).symm
 
-/-- The map to `Δ[2]` of the triple join data of `F` is the projection of `F`. -/
+/-- The map to $`\Delta[2]` of the triple join data of {lean}`F` is the projection of {lean}`F`. -/
 @[simp]
 lemma leftTripleHomEquiv_p (F : X ⟶ join (join K L) M) :
     (leftTripleHomEquiv F).p = F ≫ leftTripleπ K L M :=
   (rfl)
 
-/-- The component over the vertex `0` of the triple join data of `F` is the restriction of `F`. -/
+/-- The component over the vertex $`0` of the triple join data of {lean}`F` is the restriction of
+{lean}`F`. -/
 @[reassoc]
 lemma leftTripleHomEquiv_left_comp (F : X ⟶ join (join K L) M) :
     (leftTripleHomEquiv F).left ≫ inl K L ≫ inl (join K L) M =
       (joinFiber (leftTripleHomEquiv F).p 0).ι ≫ F :=
   precomp_leftTripleUniv_left F
 
-/-- The component over the vertex `1` of the triple join data of `F` is the restriction of `F`. -/
+/-- The component over the vertex $`1` of the triple join data of {lean}`F` is the restriction of
+{lean}`F`. -/
 @[reassoc]
 lemma leftTripleHomEquiv_middle_comp (F : X ⟶ join (join K L) M) :
     (leftTripleHomEquiv F).middle ≫ inr K L ≫ inl (join K L) M =
       (joinFiber (leftTripleHomEquiv F).p 1).ι ≫ F :=
   precomp_leftTripleUniv_middle F
 
-/-- The component over the vertex `2` of the triple join data of `F` is the restriction of `F`. -/
+/-- The component over the vertex $`2` of the triple join data of {lean}`F` is the restriction of
+{lean}`F`. -/
 @[reassoc]
 lemma leftTripleHomEquiv_right_comp (F : X ⟶ join (join K L) M) :
     (leftTripleHomEquiv F).right ≫ inr (join K L) M =
       (joinFiber (leftTripleHomEquiv F).p 2).ι ≫ F :=
   precomp_leftTripleUniv_right F
 
-/-- The map to `(K ⋆ L) ⋆ M` given by triple join data lies over their map to `Δ[2]`. -/
+/-- The map to $`(K \star L) \star M` given by triple join data lies over their map to $`\Delta[2]`.
+-/
 @[reassoc (attr := simp)]
 lemma leftTripleHomEquiv_symm_comp_leftTripleπ (d : TripleJoinData X K L M) :
     leftTripleHomEquiv.symm d ≫ leftTripleπ K L M = d.p :=
   leftTripleOfData_comp_leftTripleπ d
 
-/-- Over the vertex `0`, the map to `(K ⋆ L) ⋆ M` given by triple join data is their map to `K`. -/
+/-- Over the vertex $`0`, the map to $`(K \star L) \star M` given by triple join data is their map
+to {lean}`K`. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_leftTripleHomEquiv_symm_left (d : TripleJoinData X K L M) :
     (joinFiber d.p 0).ι ≫ leftTripleHomEquiv.symm d = d.left ≫ inl K L ≫ inl (join K L) M :=
   ι_comp_leftTripleOfData_left d
 
-/-- Over the vertex `1`, the map to `(K ⋆ L) ⋆ M` given by triple join data is their map to `L`. -/
+/-- Over the vertex $`1`, the map to $`(K \star L) \star M` given by triple join data is their map
+to {lean}`L`. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_leftTripleHomEquiv_symm_middle (d : TripleJoinData X K L M) :
     (joinFiber d.p 1).ι ≫ leftTripleHomEquiv.symm d = d.middle ≫ inr K L ≫ inl (join K L) M :=
   ι_comp_leftTripleOfData_middle d
 
-/-- Over the vertex `2`, the map to `(K ⋆ L) ⋆ M` given by triple join data is their map to `M`. -/
+/-- Over the vertex $`2`, the map to $`(K \star L) \star M` given by triple join data is their map
+to {lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_leftTripleHomEquiv_symm_right (d : TripleJoinData X K L M) :
     (joinFiber d.p 2).ι ≫ leftTripleHomEquiv.symm d = d.right ≫ inr (join K L) M :=
   ι_comp_leftTripleOfData_right d
 
-/-- The correspondence for `(K ⋆ L) ⋆ M` is natural in `X`. -/
+/-- The correspondence for $`(K \star L) \star M` is natural in {lean}`X`. -/
 @[simp]
 lemma leftTripleHomEquiv_comp (a : Y ⟶ X) (F : X ⟶ join (join K L) M) :
     leftTripleHomEquiv (a ≫ F) = (leftTripleHomEquiv F).precomp a :=
   ((leftTripleUniv K L M).precomp_precomp F a).symm
 
-/-- The correspondence for `(K ⋆ L) ⋆ M` is natural in `K`, `L` and `M`. -/
+/-- The correspondence for $`(K \star L) \star M` is natural in {lean}`K`, {lean}`L` and {lean}`M`.
+-/
 @[simp high]
 lemma leftTripleHomEquiv_comp_map (F : X ⟶ join (join K L) M) (f : K ⟶ K') (g : L ⟶ L')
     (h : M ⟶ M') :
@@ -704,7 +739,7 @@ lemma leftTripleHomEquiv_comp_map (F : X ⟶ join (join K L) M) (f : K ⟶ K') (
     exact hd.trans (ι_comp_leftTripleHomEquiv_symm_right (d.postcomp f g h)).symm
 
 variable (K L M) in
-/-- The projection of `K ⋆ (L ⋆ M)` to `Δ[2]` sends `L` to the vertex `1`. -/
+/-- The projection of $`K \star (L \star M)` to $`\Delta[2]` sends {lean}`L` to the vertex $`1`. -/
 @[reassoc (attr := simp)]
 lemma inl_inr_rightTripleπ :
     inl L M ≫ inr K (join L M) ≫ rightTripleπ K L M = const (stdSimplex.const 2 1 _) := by
@@ -712,7 +747,7 @@ lemma inl_inr_rightTripleπ :
     show (0 : Fin 3).succAbove (0 : Fin 2) = 1 by decide]
 
 variable (K L M) in
-/-- The projection of `K ⋆ (L ⋆ M)` to `Δ[2]` sends `M` to the vertex `2`. -/
+/-- The projection of $`K \star (L \star M)` to $`\Delta[2]` sends {lean}`M` to the vertex $`2`. -/
 @[reassoc (attr := simp)]
 lemma inr_inr_rightTripleπ :
     inr L M ≫ inr K (join L M) ≫ rightTripleπ K L M = const (stdSimplex.const 2 2 _) := by
@@ -751,8 +786,8 @@ private lemma rightTripleOfData_comp_rightTripleπ (d : TripleJoinData X K L M) 
   · rw [joinFiber_ι_comp, reassoc_of% ι_comp_rightTripleOfData_right d,
       inr_inr_rightTripleπ, comp_const]
 
-/-- A map to `K ⋆ (L ⋆ M)` over a vertex of `Δ[2]` other than `0` factors through `L ⋆ M`, over the
-corresponding vertex of `Δ[1]`. -/
+/-- A map to $`K \star (L \star M)` over a vertex of $`\Delta[2]` other than $`0` factors through
+$`L \star M`, over the corresponding vertex of $`\Delta[1]`. -/
 private lemma exists_comp_inr_eq_of_rightTripleπ (F : X ⟶ join K (join L M)) {e : Fin 3}
     (he : e ≠ 0)
     (h : F ≫ rightTripleπ K L M = const (stdSimplex.const 2 e _)) :
@@ -789,8 +824,9 @@ private lemma exists_rightTriple_right : ∃ a : (joinFiber (rightTripleπ K L M
   exact ⟨b, (Category.assoc _ _ _).symm.trans ha⟩
 
 variable (K L M) in
-/-- The tautological triple join data on `K ⋆ (L ⋆ M)`: its projection to `Δ[2]` and the inverses of
-the inclusions of `K`, `L` and `M` on the parts over the three vertices. -/
+/-- The tautological triple join data on $`K \star (L \star M)`: its projection to $`\Delta[2]` and
+the inverses of the inclusions of {lean}`K`, {lean}`L` and {lean}`M` on the parts over the three
+vertices. -/
 private noncomputable def rightTripleUniv : TripleJoinData (join K (join L M)) K L M where
   p := rightTripleπ K L M
   left := (exists_rightTriple_left K L M).choose
@@ -818,9 +854,10 @@ private lemma precomp_rightTripleUniv_right (F : X ⟶ join K (join L M)) :
     (congrArg ((joinFiber (rightTripleπ K L M) 2).fromPreimage F ≫ ·)
       (exists_rightTriple_right K L M).choose_spec)
 
-/-- **Maps to `K ⋆ (L ⋆ M)`** correspond to triple join data: a map to `Δ[2]` and maps to `K`,
-`L` and `M` from the parts over its three vertices. The triple join data of a map are its projection
-to `Δ[2]` (`rightTripleHomEquiv_p`) and its restrictions to these parts. -/
+/-- *Maps to $`K \star (L \star M)`* correspond to triple join data: a map to $`\Delta[2]` and maps
+to {lean}`K`, {lean}`L` and {lean}`M` from the parts over its three vertices. The triple join data
+of a map are its projection to $`\Delta[2]` ({forward}`rightTripleHomEquiv_p`) and its restrictions
+to these parts. -/
 noncomputable def rightTripleHomEquiv : (X ⟶ join K (join L M)) ≃ TripleJoinData X K L M where
   toFun F := (rightTripleUniv K L M).precomp F
   invFun d := rightTripleOfData d
@@ -838,64 +875,72 @@ noncomputable def rightTripleHomEquiv : (X ⟶ join K (join L M)) ≃ TripleJoin
     (precomp_rightTripleUniv_middle _) (ι_comp_rightTripleOfData_middle d).symm
     (precomp_rightTripleUniv_right _) (ι_comp_rightTripleOfData_right d).symm
 
-/-- The map to `Δ[2]` of the triple join data of `F` is the projection of `F`. -/
+/-- The map to $`\Delta[2]` of the triple join data of {lean}`F` is the projection of {lean}`F`. -/
 @[simp]
 lemma rightTripleHomEquiv_p (F : X ⟶ join K (join L M)) :
     (rightTripleHomEquiv F).p = F ≫ rightTripleπ K L M :=
   (rfl)
 
-/-- The component over the vertex `0` of the triple join data of `F` is the restriction of `F`. -/
+/-- The component over the vertex $`0` of the triple join data of {lean}`F` is the restriction of
+{lean}`F`. -/
 @[reassoc]
 lemma rightTripleHomEquiv_left_comp (F : X ⟶ join K (join L M)) :
     (rightTripleHomEquiv F).left ≫ inl K (join L M) =
       (joinFiber (rightTripleHomEquiv F).p 0).ι ≫ F :=
   precomp_rightTripleUniv_left F
 
-/-- The component over the vertex `1` of the triple join data of `F` is the restriction of `F`. -/
+/-- The component over the vertex $`1` of the triple join data of {lean}`F` is the restriction of
+{lean}`F`. -/
 @[reassoc]
 lemma rightTripleHomEquiv_middle_comp (F : X ⟶ join K (join L M)) :
     (rightTripleHomEquiv F).middle ≫ inl L M ≫ inr K (join L M) =
       (joinFiber (rightTripleHomEquiv F).p 1).ι ≫ F :=
   precomp_rightTripleUniv_middle F
 
-/-- The component over the vertex `2` of the triple join data of `F` is the restriction of `F`. -/
+/-- The component over the vertex $`2` of the triple join data of {lean}`F` is the restriction of
+{lean}`F`. -/
 @[reassoc]
 lemma rightTripleHomEquiv_right_comp (F : X ⟶ join K (join L M)) :
     (rightTripleHomEquiv F).right ≫ inr L M ≫ inr K (join L M) =
       (joinFiber (rightTripleHomEquiv F).p 2).ι ≫ F :=
   precomp_rightTripleUniv_right F
 
-/-- The map to `K ⋆ (L ⋆ M)` given by triple join data lies over their map to `Δ[2]`. -/
+/-- The map to $`K \star (L \star M)` given by triple join data lies over their map to $`\Delta[2]`.
+-/
 @[reassoc (attr := simp)]
 lemma rightTripleHomEquiv_symm_comp_rightTripleπ (d : TripleJoinData X K L M) :
     rightTripleHomEquiv.symm d ≫ rightTripleπ K L M = d.p :=
   rightTripleOfData_comp_rightTripleπ d
 
-/-- Over the vertex `0`, the map to `K ⋆ (L ⋆ M)` given by triple join data is their map to `K`. -/
+/-- Over the vertex $`0`, the map to $`K \star (L \star M)` given by triple join data is their map
+to {lean}`K`. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_rightTripleHomEquiv_symm_left (d : TripleJoinData X K L M) :
     (joinFiber d.p 0).ι ≫ rightTripleHomEquiv.symm d = d.left ≫ inl K (join L M) :=
   ι_comp_rightTripleOfData_left d
 
-/-- Over the vertex `1`, the map to `K ⋆ (L ⋆ M)` given by triple join data is their map to `L`. -/
+/-- Over the vertex $`1`, the map to $`K \star (L \star M)` given by triple join data is their map
+to {lean}`L`. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_rightTripleHomEquiv_symm_middle (d : TripleJoinData X K L M) :
     (joinFiber d.p 1).ι ≫ rightTripleHomEquiv.symm d = d.middle ≫ inl L M ≫ inr K (join L M) :=
   ι_comp_rightTripleOfData_middle d
 
-/-- Over the vertex `2`, the map to `K ⋆ (L ⋆ M)` given by triple join data is their map to `M`. -/
+/-- Over the vertex $`2`, the map to $`K \star (L \star M)` given by triple join data is their map
+to {lean}`M`. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_rightTripleHomEquiv_symm_right (d : TripleJoinData X K L M) :
     (joinFiber d.p 2).ι ≫ rightTripleHomEquiv.symm d = d.right ≫ inr L M ≫ inr K (join L M) :=
   ι_comp_rightTripleOfData_right d
 
-/-- The correspondence for `K ⋆ (L ⋆ M)` is natural in `X`. -/
+/-- The correspondence for $`K \star (L \star M)` is natural in {lean}`X`. -/
 @[simp]
 lemma rightTripleHomEquiv_comp (a : Y ⟶ X) (F : X ⟶ join K (join L M)) :
     rightTripleHomEquiv (a ≫ F) = (rightTripleHomEquiv F).precomp a :=
   ((rightTripleUniv K L M).precomp_precomp F a).symm
 
-/-- The correspondence for `K ⋆ (L ⋆ M)` is natural in `K`, `L` and `M`. -/
+/-- The correspondence for $`K \star (L \star M)` is natural in {lean}`K`, {lean}`L` and {lean}`M`.
+-/
 @[simp high]
 lemma rightTripleHomEquiv_comp_map (F : X ⟶ join K (join L M)) (f : K ⟶ K') (g : L ⟶ L')
     (h : M ⟶ M') :

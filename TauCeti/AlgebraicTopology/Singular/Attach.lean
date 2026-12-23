@@ -9,50 +9,55 @@ public import TauCeti.AlgebraicTopology.Singular.Excision
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.Topology.Homotopy.Attach
 public import TauCeti.Topology.Maps.IsClosedEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology of an attachment
 
-Let `P = (A, S)` be a topological pair and let `Z` be obtained from a closed subset `X` by attaching
-`A` along `S` through a map of pairs `f : (A, S) ⟶ (Z, X)`: the map `φ : A → Z` underlying `f` is a
-closed embedding, it sends a point into `X` only if the point lies in `S`, and `X` together with the
-image of `φ` is all of `Z`. Suppose that `S` has an open neighbourhood `O` in `A` and that there is
-a deformation `H` of `A`, starting at the identity, which fixes `S` pointwise, keeps `O` inside
-`O` and pushes `O` into `S` at time one. Then `f` induces isomorphisms `Hₙ(A, S) ≅ Hₙ(Z, X)` on
-relative singular homology, with coefficients in any abelian category with coproducts, in every
-degree (`TopPair.isIso_singularHomologyMap_of_attach`).
+Let $`P = (A, S)` be a topological pair and let $`Z` be obtained from a closed subset $`X` by
+attaching $`A` along $`S` through a map of pairs $`f : (A, S) \longrightarrow (Z, X)`: the map
+$`\varphi : A \to Z` underlying $`f` is a closed embedding, it sends a point into $`X` only if the
+point lies in $`S`, and $`X` together with the image of $`\varphi` is all of $`Z`. Suppose that $`S`
+has an open neighbourhood $`O` in $`A` and that there is a deformation $`H` of $`A`, starting at the
+identity, which fixes $`S` pointwise, keeps $`O` inside $`O` and pushes $`O` into $`S` at time one.
+Then $`f` induces isomorphisms $`H_n(A, S) \cong H_n(Z, X)` on relative singular homology, with
+coefficients in any abelian category with coproducts, in every degree
+({forward}`TopPair.isIso_singularHomologyMap_of_attach`).
 
 This is the homology of a relative homeomorphism out of a good pair. Typical instances are the
-attachment of a closed disc along its boundary sphere, where `O` is the outer half of the disc and
-`H` the radial push onto the sphere, and of the disc bundle of a vector bundle along its sphere
+attachment of a closed disc along its boundary sphere, where $`O` is the outer half of the disc and
+$`H` the radial push onto the sphere, and of the disc bundle of a vector bundle along its sphere
 bundle, where the same push runs in every fibre.
 
-The proof thickens `X` to the open set `N = X ∪ φ(O)`
-(`Topology.IsClosedEmbedding.isOpen_union_image`). The deformation `H` shows that
-`(A, S) ⟶ (A, O)` induces isomorphisms, and its extension by the identity of `X`
-(`Topology.IsClosedEmbedding.attachDeformation`) that `(Z, X) ⟶ (Z, N)` does
-(`ContinuousMap.exists_homotopy_id_of_deformation`,
-`Topology.IsClosedEmbedding.exists_homotopy_id_attach` and
-`TopPair.isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy`). Finally the complement of `X`
-lies in the image of `φ`, so excision for the open cover of `Z` by `N` and the complement of `X`
-(`TopPair.isIso_singularHomologyMap_of_open_cover`) makes `(A, O) ⟶ (Z, N)` an isomorphism.
+The proof thickens $`X` to the open set $`N = X \cup \varphi(O)`
+({name}`Topology.IsClosedEmbedding.isOpen_union_image`). The deformation $`H` shows that
+$`(A, S) \longrightarrow (A, O)` induces isomorphisms, and its extension by the identity of $`X`
+({name}`Topology.IsClosedEmbedding.attachDeformation`) that $`(Z, X) \longrightarrow (Z, N)` does
+({name}`ContinuousMap.exists_homotopy_id_of_deformation`,
+{name}`Topology.IsClosedEmbedding.exists_homotopy_id_attach` and
+{name}`TopPair.isIso_singularHomologyMap_ofSubsetMap_id_of_homotopy`). Finally the complement of
+$`X` lies in the image of $`\varphi`, so excision for the open cover of $`Z` by $`N` and the
+complement of $`X` ({name}`TopPair.isIso_singularHomologyMap_of_open_cover`) makes
+$`(A, O) \longrightarrow (Z, N)` an isomorphism.
 
 ## Main results
 
-* `TopPair.isOpen_cond_union_image_compl`, `TopPair.iUnion_cond_union_image_compl` and
-  `TopPair.cond_union_image_compl_subset_range_or_subset_range_fst`: the open cover of `Z` by
-  `X ∪ φ(O)` and the complement of `X` to which excision is applied, in homology and in
-  cohomology.
-* `TopPair.comp_ofSubsetMap_id_eq`: the comparison square of maps of pairs relating `f` to the map
-  of the enlarged pairs, in homology and in cohomology.
-* `TopPair.isIso_singularHomologyMap_ofSubsetMap_union_image`: excision of the complement of the
-  attached space from the thickened pair `(Z, X ∪ φ(O))`.
-* `TopPair.isIso_singularHomologyMap_of_attach`: attaching along a subspace with a deformation
-  neighbourhood induces isomorphisms on relative singular homology.
+* {forward}`TopPair.isOpen_cond_union_image_compl`, {forward}`TopPair.iUnion_cond_union_image_compl`
+  and {forward}`TopPair.cond_union_image_compl_subset_range_or_subset_range_fst`: the open cover of
+  $`Z` by $`X \cup \varphi(O)` and the complement of $`X` to which excision is applied, in homology
+  and in cohomology.
+* {forward}`TopPair.comp_ofSubsetMap_id_eq`: the comparison square of maps of pairs relating $`f` to
+  the map of the enlarged pairs, in homology and in cohomology.
+* {forward}`TopPair.isIso_singularHomologyMap_ofSubsetMap_union_image`: excision of the complement
+  of the attached space from the thickened pair $`(Z, X \cup \varphi(O))`.
+* {forward}`TopPair.isIso_singularHomologyMap_of_attach`: attaching along a subspace with a
+  deformation neighbourhood induces isomorphisms on relative singular homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.1,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.1,
   Proposition 2.22 and its proof (good pairs and excision).
 -/
 
@@ -71,8 +76,9 @@ section Cover
 
 variable {A Z : TopCat.{w}} {O : Set A} {X : Set Z} (φ : A ⟶ Z)
 
-/-- If an injective map `φ : A → Z` sends a point into `X` only if it lies in `O`, the subspace `O`
-of `(A, O)` is the full preimage of the subspace of `(Z, X ∪ φ(O))`. -/
+/-- If an injective map $`\varphi : A \to Z` sends a point into {lean}`X` only if it lies in
+{lean}`O`, the subspace {lean}`O` of $`(A, O)` is the full preimage of the subspace of
+$`(Z, X \cup \varphi(O))`. -/
 lemma mem_range_map_of_fst_ofSubsetMap_union_image_mem (hφ : Function.Injective φ)
     (hφX : ∀ a, φ a ∈ X → a ∈ O) (hφO : MapsTo φ O (X ∪ φ '' O)) (a : (ofSubset O).fst)
     (ha : Hom.fst (ofSubsetMap φ hφO) a ∈ range (ofSubset (X ∪ φ '' O)).map) :
@@ -82,22 +88,23 @@ lemma mem_range_map_of_fst_ofSubsetMap_union_image_mem (hφ : Function.Injective
   obtain hX' | ⟨b, hb, hba⟩ := ha
   exacts [hφX a hX', hφ hba ▸ hb]
 
-/-- Under the hypotheses of `Topology.IsClosedEmbedding.isOpen_union_image`, with `X` closed, the
-thickening `X ∪ φ(O)` and the complement of `X` are open. -/
+/-- Under the hypotheses of {name}`Topology.IsClosedEmbedding.isOpen_union_image`, with {lean}`X`
+closed, the thickening $`X \cup \varphi(O)` and the complement of {lean}`X` are open. -/
 lemma isOpen_cond_union_image_compl (hX : IsClosed X) (hφ : IsClosedEmbedding φ) (hO : IsOpen O)
     (hφX : ∀ a, φ a ∈ X → a ∈ O) (hcover : X ∪ range φ = univ) (b : Bool) :
     IsOpen (bif b then X ∪ φ '' O else Xᶜ) := by
   cases b
   exacts [hX.isOpen_compl, hφ.isOpen_union_image hO hφX hcover]
 
-/-- The thickening `X ∪ φ(O)` and the complement of `X` cover `Z`. -/
+/-- The thickening $`X \cup \varphi(O)` and the complement of {lean}`X` cover {lean}`Z`. -/
 lemma iUnion_cond_union_image_compl :
     ⋃ b : Bool, (bif b then X ∪ φ '' O else Xᶜ) = univ :=
   union_eq_iUnion.symm.trans (eq_univ_of_forall fun z ↦ (em (z ∈ X)).imp Or.inl id)
 
-/-- If `X` together with the image of `φ` is all of `Z`, the thickening `X ∪ φ(O)` is the subspace
-of `(Z, X ∪ φ(O))` and the complement of `X` lies in the image of `φ`: this is the cover to which
-the excision theorems for maps of pairs are applied. -/
+/-- If {lean}`X` together with the image of {lean}`φ` is all of {lean}`Z`, the thickening
+$`X \cup \varphi(O)` is the subspace of $`(Z, X \cup \varphi(O))` and the complement of {lean}`X`
+lies in the image of {lean}`φ`: this is the cover to which the excision theorems for maps of pairs
+are applied. -/
 lemma cond_union_image_compl_subset_range_or_subset_range_fst (hcover : X ∪ range φ = univ)
     (hφO : MapsTo φ O (X ∪ φ '' O)) (b : Bool) :
     (bif b then X ∪ φ '' O else Xᶜ) ⊆ range (ofSubset (X ∪ φ '' O)).map ∨
@@ -111,10 +118,11 @@ end Cover
 
 variable {P : TopPair.{w}} {Z : TopCat.{w}} {X : Set Z} {O : Set P.fst}
 
-/-- **The comparison square of an attachment.** A map of pairs `f : (A, S) ⟶ (Z, X)` followed by an
-enlargement `(Z, X) ⟶ (Z, N)` is the isomorphism of `(A, S)` with the pair of `A` and the range of
-the embedding of `S`, followed by an enlargement `(A, S) ⟶ (A, O)` and the map `(A, O) ⟶ (Z, N)`
-induced by the map `φ` underlying `f`: on the ambient spaces both composites are `φ`. -/
+/-- *The comparison square of an attachment.* A map of pairs $`f : (A, S) \longrightarrow (Z, X)`
+followed by an enlargement $`(Z, X) \longrightarrow (Z, N)` is the isomorphism of $`(A, S)` with the
+pair of $`A` and the range of the embedding of $`S`, followed by an enlargement
+$`(A, S) \longrightarrow (A, O)` and the map $`(A, O) \longrightarrow (Z, N)` induced by the map
+$`\varphi` underlying {lean}`f`: on the ambient spaces both composites are $`\varphi`. -/
 lemma comp_ofSubsetMap_id_eq {N : Set Z} (f : P ⟶ ofSubset X) (hXN : MapsTo (𝟙 Z) X N)
     (hSO : MapsTo (𝟙 P.fst) (range P.map) O) (hφO : MapsTo (Hom.fst f) O N) :
     f ≫ ofSubsetMap (𝟙 Z) hXN =
@@ -126,11 +134,12 @@ lemma comp_ofSubsetMap_id_eq {N : Set Z} (f : P ⟶ ofSubset X) (hXN : MapsTo (�
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
 
-/-- **Excision for the thickening of an attachment.** Let `φ : A → Z` be a closed embedding with `X`
-closed in `Z` and `X` together with the image of `φ` all of `Z`, and let `O` be an open subset of
-`A` containing every point which `φ` sends into `X`. Then the map of pairs
-`(A, O) ⟶ (Z, X ∪ φ(O))` induced by `φ` induces isomorphisms on relative singular homology: the
-open sets `X ∪ φ(O)` and `Z ∖ X` cover `Z`, and the second lies in the image of `φ`. -/
+/-- *Excision for the thickening of an attachment.* Let $`\varphi : A \to Z` be a closed embedding
+with {lean}`X` closed in {lean}`Z` and {lean}`X` together with the image of {lean}`φ` all of
+{lean}`Z`, and let {lean}`O` be an open subset of {lean}`A` containing every point which {lean}`φ`
+sends into {lean}`X`. Then the map of pairs $`(A, O) \longrightarrow (Z, X \cup \varphi(O))` induced
+by {lean}`φ` induces isomorphisms on relative singular homology: the open sets $`X \cup \varphi(O)`
+and $`Z \setminus X` cover {lean}`Z`, and the second lies in the image of {lean}`φ`. -/
 theorem isIso_singularHomologyMap_ofSubsetMap_union_image {A : TopCat.{w}} {O : Set A}
     (φ : A ⟶ Z) (hX : IsClosed X) (hφ : IsClosedEmbedding φ) (hO : IsOpen O)
     (hφX : ∀ a, φ a ∈ X → a ∈ O) (hcover : X ∪ range φ = univ)
@@ -142,14 +151,15 @@ theorem isIso_singularHomologyMap_ofSubsetMap_union_image {A : TopCat.{w}} {O : 
     (isOpen_cond_union_image_compl φ hX hφ hO hφX hcover) (iUnion_cond_union_image_compl φ)
     (cond_union_image_compl_subset_range_or_subset_range_fst φ hcover hφO) n
 
-/-- **Attaching along a subspace with a deformation neighbourhood induces isomorphisms on relative
-homology.** Let `f : (A, S) ⟶ (Z, X)` be a map of pairs with `X` closed in `Z`, whose map
-`φ : A → Z` is a closed embedding sending a point into `X` only if it lies in `S`, and such that
-`X` together with the image of `φ` is all of `Z`. Let `O` be an open neighbourhood of `S` in `A`,
-and `H : I × A → A` a deformation starting at the identity, fixing `S` pointwise, keeping `O`
-inside `O`, and pushing `O` into `S` at time one. Then `f` induces isomorphisms
-`Hₙ(A, S) ≅ Hₙ(Z, X)` on relative singular homology, with coefficients in any abelian category with
-coproducts, in every degree. -/
+/-- *Attaching along a subspace with a deformation neighbourhood induces isomorphisms on relative
+homology.* Let $`f : (A, S) \longrightarrow (Z, X)` be a map of pairs with {lean}`X` closed in
+{lean}`Z`, whose map $`\varphi : A \to Z` is a closed embedding sending a point into {lean}`X` only
+if it lies in $`S`, and such that {lean}`X` together with the image of $`\varphi` is all of
+{lean}`Z`. Let {lean}`O` be an open neighbourhood of $`S` in $`A`, and $`H : I \times A \to A` a
+deformation starting at the identity, fixing $`S` pointwise, keeping {lean}`O` inside {lean}`O`, and
+pushing {lean}`O` into $`S` at time one. Then {lean}`f` induces isomorphisms
+$`H_n(A, S) \cong H_n(Z, X)` on relative singular homology, with coefficients in any abelian
+category with coproducts, in every degree. -/
 theorem isIso_singularHomologyMap_of_attach (f : P ⟶ ofSubset X) (hX : IsClosed X)
     (hf : IsClosedEmbedding (Hom.fst f)) (hfX : ∀ a, Hom.fst f a ∈ X → a ∈ range P.map)
     (hcover : X ∪ range (Hom.fst f) = univ) (hO : IsOpen O) (hSO : range P.map ⊆ O)

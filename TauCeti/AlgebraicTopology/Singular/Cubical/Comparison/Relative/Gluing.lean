@@ -7,59 +7,65 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.TopHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical cycles glued from relative cycles of faces
 
-Let `Y` be a compact topological `n`-manifold, the boundary of a compact manifold with corners in
-the intended application, and suppose that `Y` is covered by faces: continuous maps
-`fᵢ : Xᵢ → Y` with subsets `Aᵢ ⊆ Xᵢ`, the boundaries of the faces. A normalized cubical `n`-cycle
-`z` of `Y` that is a sum `z = ∑ᵢ (fᵢ)_♯ cᵢ` of push-forwards of relative cycles `cᵢ` of the pairs
-`(Xᵢ, Aᵢ)`, with relative classes `aᵢ`, is *glued* from the faces. This file shows that the class
-of such a cycle is determined by local data at the interior points of the faces.
+Let $`Y` be a compact topological $`n`-manifold, the boundary of a compact manifold with corners in
+the intended application, and suppose that $`Y` is covered by faces: continuous maps
+$`f_i : X_i \to Y` with subsets $`A_i \subseteq X_i`, the boundaries of the faces. A normalized
+cubical $`n`-cycle $`z` of $`Y` that is a sum $`z = \sum_i (f_i)_\sharp c_i` of push-forwards of
+relative cycles $`c_i` of the pairs $`(X_i, A_i)`, with relative classes $`a_i`, is _glued_ from the
+faces. This file shows that the class of such a cycle is determined by local data at the interior
+points of the faces.
 
-* At a point `x` of `Y` which no other face reaches and which is not the image of a point of `Aᵢ`,
-  the image of `[z]` in the local cubical homology `Hₙ(Y, Y ∖ {x})` is the image of `aᵢ` under the
-  map of pairs `fᵢ : (Xᵢ, Aᵢ) ⟶ (Y, Y ∖ {x})`
-  (`TauCeti.homologyMap_cokernel_π_homologyπ_of_iCycles_eq_sum`). Indeed in the relative chains of
-  `(Y, Y ∖ {x})` every other summand vanishes, since it is the push-forward of a chain of
-  `Y ∖ {x}`, and the `i`-th summand is the push-forward of the relative cycle `cᵢ`.
-* A class of `Hₙ(Y)` is determined by its images in the local cubical homology at the points of a
-  set meeting every path component (`TauCeti.cubicalHomology_ext_of_localHomology`). This is the
-  statement for singular homology
-  (`TauCeti.singularHomology_ext_of_singularHomologyToLocalHomology`), transported through the
+* At a point $`x` of $`Y` which no other face reaches and which is not the image of a point of
+  $`A_i`, the image of $`[z]` in the local cubical homology $`H_n(Y, Y \setminus \{x\})` is the
+  image of $`a_i` under the map of pairs $`f_i : (X_i, A_i) \longrightarrow (Y, Y \setminus \{x\})`
+  ({forward}`TauCeti.homologyMap_cokernel_π_homologyπ_of_iCycles_eq_sum`). Indeed in the relative
+  chains of $`(Y, Y \setminus \{x\})` every other summand vanishes, since it is the push-forward of
+  a chain of $`Y \setminus \{x\}`, and the $`i`-th summand is the push-forward of the relative cycle
+  $`c_i`.
+* A class of $`H_n(Y)` is determined by its images in the local cubical homology at the points of a
+  set meeting every path component ({forward}`TauCeti.cubicalHomology_ext_of_localHomology`). This
+  is the statement for singular homology
+  ({name}`TauCeti.singularHomology_ext_of_singularHomologyToLocalHomology`), transported through the
   absolute and relative cubical–singular comparisons
-  (`TopPair.homologyMap_π_comp_singularCubicalHomologyIso_inv`).
+  ({name}`TopPair.homologyMap_π_comp_singularCubicalHomologyIso_inv`).
 
-Together: if `μ ∈ Hₙ(Y)` has, at one interior point of a face in each path component of `Y`, the
-local image of the face class there, then `z` is a cycle representing `μ`
-(`TauCeti.homologyπ_eq_of_iCycles_eq_sum`).
+Together: if $`\mu \in H_n(Y)` has, at one interior point of a face in each path component of $`Y`,
+the local image of the face class there, then $`z` is a cycle representing $`\mu`
+({forward}`TauCeti.homologyπ_eq_of_iCycles_eq_sum`).
 
-This is the **gluing condition** of the representing chain systems of Barraud and Cornea
-(`TauCeti.TwistingChainSystem.exists_isRepresenting`), reduced to points. There `Y` is the boundary
-of a compactified trajectory space `M x y`, the faces are the products `M x z × M z y` of
-lower-dimensional trajectory spaces, the `cᵢ` are the cross products of their fundamental chains
-relative to the boundary, and `μ` is the image of the fundamental class `[M x y, ∂M x y]` under the
-connecting morphism. The gluing condition then follows by comparing, at an interior point of each
-face, the local image of this class with the image of the product of the fundamental classes of
-the factors, taken with the sign of the boundary orientation.
+This is the *gluing condition* of the representing chain systems of Barraud and Cornea
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.RepresentingChainSystem")}`TauCeti.TwistingChainSystem.exists_isRepresenting`),
+reduced to points. There $`Y` is the boundary of a compactified trajectory space $`M x y`, the faces
+are the products $`M x z \times M z y` of lower-dimensional trajectory spaces, the $`c_i` are the
+cross products of their fundamental chains relative to the boundary, and $`\mu` is the image of the
+fundamental class $`[M x y, \partial M x y]` under the connecting morphism. The gluing condition
+then follows by comparing, at an interior point of each face, the local image of this class with the
+image of the product of the fundamental classes of the factors, taken with the sign of the boundary
+orientation.
 
 ## Main results
 
-* `TauCeti.homologyMap_cokernel_π_homologyπ_of_iCycles_eq_sum`: the local image of a glued cycle at
-  an interior point of a single face.
-* `TauCeti.cubicalHomology_ext_of_localHomology`: on a compact manifold, top-dimensional cubical
-  classes are detected in local cubical homology on any set meeting every path component.
-* `TauCeti.homologyπ_eq_of_iCycles_eq_sum`: a glued cycle represents every class with the local
-  images of the faces at one interior point of each path component.
+* {forward}`TauCeti.homologyMap_cokernel_π_homologyπ_of_iCycles_eq_sum`: the local image of a glued
+  cycle at an interior point of a single face.
+* {forward}`TauCeti.cubicalHomology_ext_of_localHomology`: on a compact manifold, top-dimensional
+  cubical classes are detected in local cubical homology on any set meeting every path component.
+* {forward}`TauCeti.homologyπ_eq_of_iCycles_eq_sum`: a glued cycle represents every class with the
+  local images of the faces at one interior point of each path component.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 5 and the Appendix.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, Lemma 3.27.
 -/
 
 public section
@@ -80,12 +86,13 @@ variable {k : Type u} [Ring k] {Y : Type u} [TopologicalSpace Y] {n : ℕ}
 
 section Glue
 
-/-- **The local image of a glued cycle at an interior point of one face.** Let `z` be a normalized
-cubical `n`-cycle of `Y` which is the sum of the push-forwards along maps `fⱼ : Xⱼ ⟶ Y` of chains
-`cⱼ` representing classes `aⱼ` of the relative cubical homology `Hₙ(Xⱼ, Aⱼ)`. Let `x` be a point
-of `Y` outside the images of the other faces `fⱼ`, `j ≠ i`, and outside the image of `Aᵢ`. Then the
-image of the class of `z` in the local cubical homology `Hₙ(Y, Y ∖ {x})` is the image of `aᵢ` under
-the map of pairs `fᵢ : (Xᵢ, Aᵢ) ⟶ (Y, Y ∖ {x})`. -/
+/-- *The local image of a glued cycle at an interior point of one face.* Let {lean}`z` be a
+normalized cubical {lean}`n`-cycle of {lean}`Y` which is the sum of the push-forwards along maps
+$`f_j : X_j \longrightarrow Y` of chains $`c_j` representing classes $`a_j` of the relative cubical
+homology $`H_n(X_j, A_j)`. Let {lean}`x` be a point of {lean}`Y` outside the images of the other
+faces $`f_j`, $`j \ne i`, and outside the image of $`A_i`. Then the image of the class of {lean}`z`
+in the local cubical homology $`H_n(Y, Y \setminus \{x\})` is the image of $`a_i` under the map of
+pairs $`f_i : (X_i, A_i) \longrightarrow (Y, Y \setminus \{x\})`. -/
 theorem homologyMap_cokernel_π_homologyπ_of_iCycles_eq_sum
     (hc : ∀ i ∈ s, (TopPair.ofSubset (A i)).IsCubicalRepresentative k (c i) (a i))
     (hz : (((normalizedCubicalChainComplex k).obj (TopCat.of Y)).iCycles n).hom z =
@@ -135,11 +142,11 @@ section Detect
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [T2Space Y] [ChartedSpace E Y] [CompactSpace Y]
 
-/-- **Top-dimensional cubical classes of a compact manifold are detected locally.** On a compact
-Hausdorff space `Y` modelled on a real normed space of finite dimension `n`, two classes of the
-normalized cubical homology `Hₙ(Y)` are equal as soon as their images in the local cubical
-homology `Hₙ(Y, Y ∖ {x})` agree at every point `x` of a set `D` from which every point of `Y` can
-be reached by a path. -/
+/-- *Top-dimensional cubical classes of a compact manifold are detected locally.* On a compact
+Hausdorff space {lean}`Y` modelled on a real normed space of finite dimension {lean}`n`, two classes
+of the normalized cubical homology $`H_n(Y)` are equal as soon as their images in the local cubical
+homology $`H_n(Y, Y \setminus \{x\})` agree at every point $`x` of a set {lean}`D` from which every
+point of {lean}`Y` can be reached by a path. -/
 theorem cubicalHomology_ext_of_localHomology (hn : finrank ℝ E = n) {D : Set Y}
     (hD : ∀ y, ∃ x ∈ D, Joined x y)
     {μ μ' : ((normalizedCubicalChainComplex k).obj (TopCat.of Y)).homology n}
@@ -166,13 +173,14 @@ theorem cubicalHomology_ext_of_localHomology (hn : finrank ℝ E = n) {D : Set Y
       (TopPair.homologyMap_π_comp_singularCubicalHomologyIso_inv k Q n) ν).symm
   rw [hloc, hloc, h x hx]
 
-/-- **A cycle glued from the faces represents the class with their local images.** Let `Y` be a
-compact Hausdorff space modelled on a real normed space of finite dimension `n`, covered by faces
-`fᵢ : Xᵢ ⟶ Y` with boundaries `Aᵢ ⊆ Xᵢ`, and let `z` be a normalized cubical `n`-cycle of `Y`
-which is the sum of the push-forwards of chains `cᵢ` representing classes `aᵢ` of `Hₙ(Xᵢ, Aᵢ)`.
-Suppose that every path component of `Y` contains a point `x` interior to a single face `i`: outside
-the images of the other faces and of `Aᵢ`, at which `μ` has the local image of `aᵢ`. Then `z`
-represents `μ`. -/
+/-- *A cycle glued from the faces represents the class with their local images.* Let {lean}`Y` be a
+compact Hausdorff space modelled on a real normed space of finite dimension {lean}`n`, covered by
+faces $`f_i : X_i \longrightarrow Y` with boundaries $`A_i \subseteq X_i`, and let {lean}`z` be a
+normalized cubical {lean}`n`-cycle of {lean}`Y` which is the sum of the push-forwards of chains
+$`c_i` representing classes $`a_i` of $`H_n(X_i, A_i)`. Suppose that every path component of
+{lean}`Y` contains a point $`x` interior to a single face $`i`: outside the images of the other
+faces and of $`A_i`, at which {lean}`μ` has the local image of $`a_i`. Then {lean}`z` represents
+{lean}`μ`. -/
 theorem homologyπ_eq_of_iCycles_eq_sum (hn : finrank ℝ E = n)
     (hc : ∀ i ∈ s, (TopPair.ofSubset (A i)).IsCubicalRepresentative k (c i) (a i))
     (hz : (((normalizedCubicalChainComplex k).obj (TopCat.of Y)).iCycles n).hom z =

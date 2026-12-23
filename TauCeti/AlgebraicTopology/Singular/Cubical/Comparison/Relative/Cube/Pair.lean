@@ -12,101 +12,118 @@ public import TauCeti.AlgebraicTopology.Singular.IntervalGenerator
 import TauCeti.Algebra.Homology.Kronecker
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
 import TauCeti.Algebra.Homology.PrincipalIdealRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental cycles of the cube pair and of the boundary of the cube
 
-The identity cube `upCube (m + 1)` of `Iᵐ⁺¹` sends the boundary of the cube into `∂Iᵐ⁺¹`, so it is
-a relative cycle of the normalized cubical chains of the cube pair `(Iᵐ⁺¹, ∂Iᵐ⁺¹)`
-(`TauCeti.cubeBoundaryPairCycle`). A singular cube `c` of a pair `P` sending the boundary of the
-cube into the subspace is a map of pairs `c : (Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ P` (`TauCeti.cubeBoundaryPairHom`),
-and it sends the class of this fundamental cycle to the class of `c` in relative cubical homology
-(`TauCeti.homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle`). For a generalized loop
-`p : Ω^ (Fin (m + 1)) X x`, read in relative singular homology through the cubical–simplicial
-comparison, this says that `p_*[Iᵐ⁺¹]` is the image of the cubical Hurewicz class of `p` in
-`Hₘ₊₁(X, {x})` (`GenLoop.singularHomologyMap_toCubeBoundaryPairHom_cubeBoundaryPairCycle`).
+The identity cube {forward_lean (ns := TauCeti)}`upCube (m + 1)` of $`I^{m+1}` sends the boundary of
+the cube into $`\partial I^{m+1}`, so it is a relative cycle of the normalized cubical chains of the
+cube pair $`(I^{m+1}, \partial I^{m+1})` ({forward}`TauCeti.cubeBoundaryPairCycle`). A singular cube
+$`c` of a pair $`P` sending the boundary of the cube into the subspace is a map of pairs
+$`c : (I^{m+1}, \partial I^{m+1}) \longrightarrow P` ({name}`TauCeti.cubeBoundaryPairHom`), and it
+sends the class of this fundamental cycle to the class of $`c` in relative cubical homology
+({forward}`TauCeti.homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle`). For a generalized loop
+$`p : \Omega^{\operatorname{Fin}(m + 1)}(X, x)`, read in relative singular homology through the
+cubical–simplicial comparison, this says that $`p_*[I^{m+1}]` is the image of the cubical Hurewicz
+class of $`p` in $`H_{m+1}(X, \{x\})`
+({forward}`GenLoop.singularHomologyMap_toCubeBoundaryPairHom_cubeBoundaryPairCycle`).
 
-The class of the fundamental cycle is a generator in every dimension `m + 1 ≥ 1` and over every
-commutative ring `k`: `a ↦ a • [Iᵐ⁺¹]` is an isomorphism from `k` onto the relative cubical
-homology `Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹; k)` of the cube pair (`TauCeti.cubicalHomologyCubeBoundaryPairEquiv`),
-for instance over `𝔽₂` as well as over `ℤ`. With integer coefficients, read in relative singular
-homology, it is `±` the generator `TauCeti.singularHomologyCubeBoundaryPairIso` of
-`Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹; ℤ) ≅ ℤ`
-(`TauCeti.exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_eq_units_smul`).
+The class of the fundamental cycle is a generator in every dimension $`m + 1 \ge 1` and over every
+commutative ring $`k`: $`a \mapsto a \cdot [I^{m+1}]` is an isomorphism from $`k` onto the relative
+cubical homology $`H_{m+1}(I^{m+1}, \partial I^{m+1}; k)` of the cube pair
+({forward}`TauCeti.cubicalHomologyCubeBoundaryPairEquiv`), for instance over $`\mathbb{F}_2` as well
+as over $`\mathbb{Z}`. With integer coefficients, read in relative singular homology, it is $`\pm`
+the generator {name}`TauCeti.singularHomologyCubeBoundaryPairIso` of
+$`H_{m+1}(I^{m+1}, \partial I^{m+1}; \mathbb{Z}) \cong \mathbb{Z}`
+({forward}`TauCeti.exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_eq_units_smul`).
 The exact sign, over every ring and universe, is determined in
-`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Generator`.
-In dimension one, over every ring `k`, it is exactly the singular generator of `H₁(I¹, ∂I¹; k)`
-(`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_zero`), so `a ↦ a • [I¹]`
-is an isomorphism from `k` onto the relative cubical homology of `(I¹, ∂I¹)` even when `k` is not
-commutative (`TauCeti.cubicalHomologyCubeBoundaryPairOneEquiv`). This is what makes the identity
-cube a fundamental chain of the cube relative to its boundary, for every choice of coefficients.
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cube.Generator`. In
+dimension one, over every ring $`k`, it is exactly the singular generator of
+$`H_1(I^1, \partial I^1; k)`
+({forward}`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_zero`), so
+$`a \mapsto a \cdot [I^1]` is an isomorphism from $`k` onto the relative cubical homology of
+$`(I^1, \partial I^1)` even when $`k` is not commutative
+({forward}`TauCeti.cubicalHomologyCubeBoundaryPairOneEquiv`). This is what makes the identity cube a
+fundamental chain of the cube relative to its boundary, for every choice of coefficients.
 
-The boundary of the identity cube, the signed sum of the faces of `Iᵐ⁺¹`, is a cycle of `∂Iᵐ⁺¹`
-(`TauCeti.cubeBoundaryCycle`), and the connecting morphism of the pair sends `[Iᵐ⁺¹]` to its class
-(`TauCeti.cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle`). Since the cube is contractible, the
-connecting morphism `Hₙ₊₂(Iⁿ⁺², ∂Iⁿ⁺²) ⟶ Hₙ₊₁(∂Iⁿ⁺²)` is an isomorphism, so over every
-commutative ring `k` the class of this cycle generates `Hₙ₊₁(∂Iⁿ⁺²; k) ≅ k`
-(`TauCeti.cubicalHomologyCubeBoundaryEquiv`): the boundary of the fundamental chain of the cube is
-a fundamental cycle of its boundary, the sphere `∂Iⁿ⁺²`.
+The boundary of the identity cube, the signed sum of the faces of $`I^{m+1}`, is a cycle of
+$`\partial I^{m+1}` ({forward}`TauCeti.cubeBoundaryCycle`), and the connecting morphism of the pair
+sends $`[I^{m+1}]` to its class
+({forward}`TauCeti.cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle`). Since the cube is
+contractible, the connecting morphism
+$`H_{n+2}(I^{n+2}, \partial I^{n+2}) \longrightarrow H_{n+1}(\partial I^{n+2})` is an isomorphism,
+so over every commutative ring $`k` the class of this cycle generates
+$`H_{n+1}(\partial I^{n+2}; k) \cong k` ({forward}`TauCeti.cubicalHomologyCubeBoundaryEquiv`): the
+boundary of the fundamental chain of the cube is a fundamental cycle of its boundary, the sphere
+$`\partial I^{n+2}`.
 
-In dimension `n + 2 ≥ 2` the proof compares both classes in the homology of the sphere
-`Sⁿ⁺² = Iⁿ⁺²/∂Iⁿ⁺²`. The collapse
-`TauCeti.sphereGenLoop (n + 2) : (Iⁿ⁺², ∂Iⁿ⁺²) → (Sⁿ⁺², N)` sends the singular generator to the
-Hurewicz class of the tautological loop, which generates `Hₙ₊₂(Sⁿ⁺²; ℤ)`
-(`TauCeti.isIso_hurewicz_sphereGenLoop`), so it induces an isomorphism on relative singular
-homology. It sends the fundamental cycle to the relative class of the tautological loop, which is
-the cubical Hurewicz class of that loop (`GenLoop.homologyMap_π_cubicalHurewicz`). The two
-Hurewicz maps differ by a universal sign
-(`HomotopyGroup.exists_hurewicz_eq_units_smul_cubicalHurewicz`), and the comparison isomorphisms
-of absolute and relative homology are compatible
-(`TopPair.homologyMap_π_comp_singularCubicalHomologyIso_inv`).
+In dimension $`n + 2 \ge 2` the proof compares both classes in the homology of the sphere
+$`S^{n+2} = I^{n+2}/\partial I^{n+2}`. The collapse
+$`\operatorname{sphereGenLoop}(n + 2) : (I^{n+2}, \partial I^{n+2}) \to (S^{n+2}, N)` sends the
+singular generator to the Hurewicz class of the tautological loop, which generates
+$`H_{n+2}(S^{n+2}; \mathbb{Z})` ({name}`TauCeti.isIso_hurewicz_sphereGenLoop`), so it induces an
+isomorphism on relative singular homology. It sends the fundamental cycle to the relative class of
+the tautological loop, which is the cubical Hurewicz class of that loop
+({name}`GenLoop.homologyMap_π_cubicalHurewicz`). The two Hurewicz maps differ by a universal sign
+({name}`HomotopyGroup.exists_hurewicz_eq_units_smul_cubicalHurewicz`), and the comparison
+isomorphisms of absolute and relative homology are compatible
+({name}`TopPair.homologyMap_π_comp_singularCubicalHomologyIso_inv`).
 
-In dimension `n + 2` and for a commutative ring `k`, the integral result produces an integral
-cocycle `φ` on the relative chains with `φ [Iⁿ⁺²] = 1`: the relative chains are projective, so over
-the principal ideal domain `ℤ` the relative cycles split off them. Reading the values of `φ` on
-cubes in `k` gives a `k`-valued cocycle taking the value `1` on `[Iⁿ⁺²]`, because the boundary of a
-cube has integer coefficients. Since `Hₙ₊₂(Iⁿ⁺², ∂Iⁿ⁺²; k) ≅ k`, a functional to `k` with value `1`
-on `[Iⁿ⁺²]` forces `[Iⁿ⁺²]` to correspond to a unit of `k`.
+In dimension $`n + 2` and for a commutative ring $`k`, the integral result produces an integral
+cocycle $`\varphi` on the relative chains with $`\varphi [I^{n+2}] = 1`: the relative chains are
+projective, so over the principal ideal domain $`\mathbb{Z}` the relative cycles split off them.
+Reading the values of $`\varphi` on cubes in $`k` gives a $`k`-valued cocycle taking the value $`1`
+on $`[I^{n+2}]`, because the boundary of a cube has integer coefficients. Since
+$`H_{n+2}(I^{n+2}, \partial I^{n+2}; k) \cong k`, a functional to $`k` with value $`1` on
+$`[I^{n+2}]` forces $`[I^{n+2}]` to correspond to a unit of $`k`.
 
 ## Main declarations
 
-* `TauCeti.mapsTo_upCube_boundary`: the identity cube sends the boundary of the cube into the
-  subspace of the cube pair.
-* `TauCeti.cubeBoundaryPairHom_fst_comp_upCube`: a cube is the image of the identity cube under the
-  map of pairs it defines.
-* `TauCeti.cubeBoundaryPairCycle`: the fundamental relative cycle of the cube pair.
-* `TauCeti.homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle`: `c_*[Iᵐ⁺¹] = [c]` in relative
-  cubical homology.
-* `GenLoop.singularHomologyMap_toCubeBoundaryPairHom_cubeBoundaryPairCycle`: a generalized loop
-  `p` carries `[Iᵐ⁺¹]`, read in relative singular homology, to its cubical Hurewicz class.
-* `TauCeti.exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_eq_units_smul`:
-  the fundamental cycle is `±` the singular generator of `Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹; ℤ)`.
-* `TauCeti.bijective_smul_homologyπ_cubeBoundaryPairCycle`,
-  `TauCeti.cubicalHomologyCubeBoundaryPairEquiv`: the isomorphism
-  `k ≃ₗ[k] Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹; k)`, `a ↦ a • [Iᵐ⁺¹]`, of relative cubical homology over a commutative
-  ring `k`.
-* `TauCeti.cubeBoundaryCycle`: the fundamental cycle of `∂Iᵐ⁺¹`, the boundary of the identity cube.
-* `TauCeti.cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle`: `δ[Iᵐ⁺¹] = [∂Iᵐ⁺¹]`.
-* `TauCeti.injective_cubicalHomologyδ_cubeBoundaryPair`: the connecting morphism
-  `Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ Hₘ(∂Iᵐ⁺¹)` is injective.
-* `TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_zero`,
-  `TauCeti.bijective_smul_homologyπ_cubeBoundaryPairCycle_zero`: in dimension one, `[I¹]` is the
-  singular generator of `H₁(I¹, ∂I¹; k)` over every ring `k`.
-* `TauCeti.cubicalHomologyCubeBoundaryPairOneEquiv`: the isomorphism `k ≃ₗ[k] H₁(I¹, ∂I¹; k)`,
-  `a ↦ a • [I¹]`, of relative cubical homology, over every ring `k`.
-* `TauCeti.isZero_cubicalHomology_cubeBoundaryPair_of_ne`: `Hⱼ(Iⁿ, ∂Iⁿ; k) = 0` for `j ≠ n`, so
-  the relative cubical homology of the cube pair is projective in every degree
-  (`TauCeti.projective_cubicalHomology_cubeBoundaryPair`).
-* `TauCeti.bijective_smul_homologyπ_cubeBoundaryCycle`,
-  `TauCeti.cubicalHomologyCubeBoundaryEquiv`: the isomorphism `k ≃ₗ[k] Hₙ₊₁(∂Iⁿ⁺²; k)`,
-  `a ↦ a • [∂Iⁿ⁺²]`, of cubical homology, for every commutative ring `k`.
+* {forward}`TauCeti.mapsTo_upCube_boundary`: the identity cube sends the boundary of the cube into
+  the subspace of the cube pair.
+* {forward}`TauCeti.cubeBoundaryPairHom_fst_comp_upCube`: a cube is the image of the identity cube
+  under the map of pairs it defines.
+* {forward}`TauCeti.cubeBoundaryPairCycle`: the fundamental relative cycle of the cube pair.
+* {forward}`TauCeti.homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle`: $`c_*[I^{m+1}] = [c]` in
+  relative cubical homology.
+* {forward}`GenLoop.singularHomologyMap_toCubeBoundaryPairHom_cubeBoundaryPairCycle`: a generalized
+  loop $`p` carries $`[I^{m+1}]`, read in relative singular homology, to its cubical Hurewicz class.
+* {forward}`TauCeti.exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_eq_units_smul`:
+  the fundamental cycle is $`\pm` the singular generator of
+  $`H_{m+1}(I^{m+1}, \partial I^{m+1}; \mathbb{Z})`.
+* {forward}`TauCeti.bijective_smul_homologyπ_cubeBoundaryPairCycle`,
+  {forward}`TauCeti.cubicalHomologyCubeBoundaryPairEquiv`: the isomorphism
+  $`k \simeq_{k} H_{m+1}(I^{m+1}, \partial I^{m+1}; k)`, $`a \mapsto a \cdot [I^{m+1}]`, of relative
+  cubical homology over a commutative ring $`k`.
+* {forward}`TauCeti.cubeBoundaryCycle`: the fundamental cycle of $`\partial I^{m+1}`, the boundary
+  of the identity cube.
+* {forward}`TauCeti.cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle`:
+  $`\delta[I^{m+1}] = [\partial I^{m+1}]`.
+* {forward}`TauCeti.injective_cubicalHomologyδ_cubeBoundaryPair`: the connecting morphism
+  $`H_{m+1}(I^{m+1}, \partial I^{m+1}) \longrightarrow H_m(\partial I^{m+1})` is injective.
+* {forward}`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_zero`,
+  {forward}`TauCeti.bijective_smul_homologyπ_cubeBoundaryPairCycle_zero`: in dimension one, $`[I^1]`
+  is the singular generator of $`H_1(I^1, \partial I^1; k)` over every ring $`k`.
+* {forward}`TauCeti.cubicalHomologyCubeBoundaryPairOneEquiv`: the isomorphism
+  $`k \simeq_{k} H_1(I^1, \partial I^1; k)`, $`a \mapsto a \cdot [I^1]`, of relative cubical
+  homology, over every ring $`k`.
+* {forward}`TauCeti.isZero_cubicalHomology_cubeBoundaryPair_of_ne`: $`H_j(I^n, \partial I^n; k) = 0`
+  for $`j \ne n`, so the relative cubical homology of the cube pair is projective in every degree
+  ({forward}`TauCeti.projective_cubicalHomology_cubeBoundaryPair`).
+* {forward}`TauCeti.bijective_smul_homologyπ_cubeBoundaryCycle`,
+  {forward}`TauCeti.cubicalHomologyCubeBoundaryEquiv`: the isomorphism
+  $`k \simeq_{k} H_{n+1}(\partial I^{n+2}; k)`, $`a \mapsto a \cdot [\partial I^{n+2}]`, of cubical
+  homology, for every commutative ring $`k`.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.2, the Hurewicz map defined by a generator of `Hₙ(Dⁿ, ∂Dⁿ)`, and Section 3.1, the
-  universal coefficient argument behind the transfer of the integral cocycle to `k`.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.2,
+  the Hurewicz map defined by a generator of $`H_n(D^n, \partial D^n)`, and Section 3.1, the
+  universal coefficient argument behind the transfer of the integral cocycle to $`k`.
 -/
 
 public section
@@ -122,23 +139,24 @@ namespace TauCeti
 
 variable (k : Type u) [Ring k]
 
-/-- The identity cube `upCube m` sends the boundary of `Iᵐ` into the subspace `∂Iᵐ` of the cube
-pair. -/
+/-- The identity cube {lean}`upCube m` sends the boundary of $`I^m` into the subspace
+$`\partial I^m` of the cube pair. -/
 lemma mapsTo_upCube_boundary (m : ℕ) :
     MapsTo (upCube.{u} m : SingularCube (cubeBoundaryPair.{u} m).fst m) (Cube.boundary (Fin m))
       (range (cubeBoundaryPair.{u} m).map) :=
   fun y hy ↦ ⟨⟨ULift.up y, hy⟩, rfl⟩
 
-/-- A cube `c` of the ambient space of a pair is the image of the identity cube `upCube m` under the
-map of pairs `TauCeti.cubeBoundaryPairHom c hc` that it defines. -/
+/-- A cube {lean}`c` of the ambient space of a pair is the image of the identity cube
+{lean}`upCube m` under the map of pairs {lean}`TauCeti.cubeBoundaryPairHom c hc` that it defines. -/
 lemma cubeBoundaryPairHom_fst_comp_upCube {P : TopPair.{u}} {m : ℕ} (c : SingularCube P.fst m)
     (hc : MapsTo c (Cube.boundary (Fin m)) (range P.map)) :
     (TopPair.Hom.fst (cubeBoundaryPairHom c hc)).hom.comp
       (upCube.{u} m : SingularCube (cubeBoundaryPair.{u} m).fst m) = c :=
   ContinuousMap.ext fun _ ↦ cubeBoundaryPairHom_fst_apply c hc _
 
-/-- The fundamental relative cycle of the cube pair `(Iᵐ⁺¹, ∂Iᵐ⁺¹)`: the identity cube `upCube`,
-as a relative cycle of the normalized cubical chains with coefficients in `k`. -/
+/-- The fundamental relative cycle of the cube pair $`(I^{m+1}, \partial I^{m+1})`: the identity
+cube {name}`upCube`, as a relative cycle of the normalized cubical chains with coefficients in
+{lean}`k`. -/
 def cubeBoundaryPairCycle (m : ℕ) :
     ((cubeBoundaryPair.{u} (m + 1)).cubicalChainComplex k).cycles (m + 1) :=
   TopPair.cubicalCycleOfCube k _ (mapsTo_upCube_boundary (m + 1))
@@ -161,8 +179,9 @@ theorem isCubicalRepresentative_ofCube_upCube (m : ℕ) :
   (TopPair.isCubicalRepresentative_iff _ _).2 ⟨_, by
     rw [iCycles_cubeBoundaryPairCycle]; exact TopPair.cokernel_π_f_ofCube k _, rfl⟩
 
-/-- The map of pairs `c : (Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ P` given by a cube `c` sends the class of the fundamental
-cycle of the cube pair to the class of `c` in relative cubical homology. -/
+/-- The map of pairs $`c : (I^{m+1}, \partial I^{m+1}) \longrightarrow P` given by a cube {lean}`c`
+sends the class of the fundamental cycle of the cube pair to the class of {lean}`c` in relative
+cubical homology. -/
 theorem homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle {P : TopPair.{u}} {m : ℕ}
     (c : SingularCube P.fst (m + 1)) (hc : MapsTo c (Cube.boundary (Fin (m + 1))) (range P.map)) :
     HomologicalComplex.homologyMap
@@ -176,10 +195,11 @@ theorem homologyMap_cubeBoundaryPairHom_cubeBoundaryPairCycle {P : TopPair.{u}} 
   exact congrArg _ ((TopPair.cyclesMap_cubicalCycleOfCube k _ _ _ (by rw [hcid]; exact hc)).trans
     (by simp only [hcid]))
 
-/-- **A generalized loop carries the fundamental cycle to its cubical Hurewicz class**: over every
-ring `k`, the map of pairs `p : (Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ (X, {x})` of a generalized loop carries the class of
-the fundamental cycle, read in relative singular homology, to the cubical Hurewicz class of `p`,
-read in singular homology and then in the relative homology of `(X, {x})`. -/
+/-- *A generalized loop carries the fundamental cycle to its cubical Hurewicz class*: over every
+ring {lean}`k`, the map of pairs $`p : (I^{m+1}, \partial I^{m+1}) \longrightarrow (X, \{x\})` of a
+generalized loop carries the class of the fundamental cycle, read in relative singular homology, to
+the cubical Hurewicz class of {lean}`p`, read in singular homology and then in the relative homology
+of $`(X, \{x\})`. -/
 theorem _root_.GenLoop.singularHomologyMap_toCubeBoundaryPairHom_cubeBoundaryPairCycle
     {X : Type u} [TopologicalSpace X] {x : X} {m : ℕ} (p : Ω^ (Fin (m + 1)) X x) :
     TopPair.singularHomologyMap (GenLoop.toCubeBoundaryPairHom p) (ModuleCat.of k k) (m + 1)
@@ -216,9 +236,9 @@ theorem _root_.GenLoop.singularHomologyMap_toCubeBoundaryPairHom_cubeBoundaryPai
 
 /-! ### The fundamental cycle in dimension at least two -/
 
-/-- The case `n + 2 ≥ 2` of
-`TauCeti.exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_eq_units_smul`,
-through the sphere `Sⁿ⁺² = Iⁿ⁺²/∂Iⁿ⁺²`. -/
+/-- The case $`n + 2 \ge 2` of
+{forward}`TauCeti.exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_eq_units_smul`,
+through the sphere $`S^{n+2} = I^{n+2}/\partial I^{n+2}`. -/
 private lemma exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_add_two
     (n : ℕ) :
     ∃ ε : ℤˣ, (TopPair.singularCubicalHomologyIso ℤ (cubeBoundaryPair.{0} (n + 2)) (n + 2)).inv
@@ -257,13 +277,13 @@ private lemma exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairC
   -- it closes the goal, stated in degree `n + 2` and with the abbreviation `Q`, by `exact`.
   exact GenLoop.singularHomologyMap_toCubeBoundaryPairHom_cubeBoundaryPairCycle ℤ γ
 
-/-! ### Dimension `n + 2` over every commutative ring -/
+/-! ### Dimension $`n + 2` over every commutative ring -/
 
 section CommRing
 
 /-- An integral cocycle detecting the fundamental class of the cube pair: a morphism from the
-relative integral `(n + 2)`-chains to `ℤ` that vanishes on boundaries and takes the value `1` on the
-identity cube. -/
+relative integral $`(n + 2)`-chains to $`\mathbb{Z}` that vanishes on boundaries and takes the value
+$`1` on the identity cube. -/
 private lemma exists_intCocycle (n : ℕ) :
     ∃ φ : ((cubeBoundaryPair.{0} (n + 2)).cubicalChainComplex ℤ).X (n + 2) ⟶ ModuleCat.of ℤ ℤ,
       ((cubeBoundaryPair.{0} (n + 2)).cubicalChainComplex ℤ).d (n + 3) (n + 2) ≫ φ = 0 ∧
@@ -289,10 +309,10 @@ private lemma exists_intCocycle (n : ℕ) :
 
 variable (k : Type) [CommRing k]
 
-/-- A `k`-valued cocycle detecting the fundamental class of the cube pair: a morphism from the
-relative `(n + 2)`-chains with coefficients in `k` to `k` that vanishes on boundaries and takes the
-value `1` on the identity cube. On a cube it takes the value in `k` of the integral cocycle of
-`exists_intCocycle`. -/
+/-- A {lean}`k`-valued cocycle detecting the fundamental class of the cube pair: a morphism from the
+relative $`(n + 2)`-chains with coefficients in {lean}`k` to {lean}`k` that vanishes on boundaries
+and takes the value $`1` on the identity cube. On a cube it takes the value in {lean}`k` of the
+integral cocycle of {name}`exists_intCocycle`. -/
 private lemma exists_cocycle (n : ℕ) :
     ∃ ψ : ((cubeBoundaryPair.{0} (n + 2)).cubicalChainComplex k).X (n + 2) ⟶ ModuleCat.of k k,
       ((cubeBoundaryPair.{0} (n + 2)).cubicalChainComplex k).d (n + 3) (n + 2) ≫ ψ = 0 ∧
@@ -334,9 +354,9 @@ private lemma exists_cocycle (n : ℕ) :
     rw [ModuleCat.ofHom_apply]
     exact (hψ _).trans ((congrArg (fun z : ℤ ↦ (z : k)) hφ).trans Int.cast_one)
 
-/-- Over a commutative ring `k` and in dimension `n + 2 ≥ 2`, `a ↦ a • [Iⁿ⁺²]` is bijective onto
-`Hₙ₊₂(Iⁿ⁺², ∂Iⁿ⁺²; k)`; `TauCeti.bijective_smul_homologyπ_cubeBoundaryPairCycle` adds dimension
-one. -/
+/-- Over a commutative ring {lean}`k` and in dimension $`n + 2 \ge 2`,
+$`a \mapsto a \cdot [I^{n+2}]` is bijective onto $`H_{n+2}(I^{n+2}, \partial I^{n+2}; k)`;
+{forward}`TauCeti.bijective_smul_homologyπ_cubeBoundaryPairCycle` adds dimension one. -/
 private lemma bijective_smul_homologyπ_cubeBoundaryPairCycle_add_two (n : ℕ) :
     Function.Bijective fun a : k ↦ a • ((cubeBoundaryPair.{0} (n + 2)).cubicalChainComplex
       k).homologyπ (n + 2) (cubeBoundaryPairCycle k (n + 1)) := by
@@ -366,23 +386,25 @@ end CommRing
 
 /-! ### The boundary of the fundamental cycle -/
 
-/-- The **fundamental cycle of the boundary of the cube** `∂Iᵐ⁺¹`: the boundary of the identity
-cube, the signed sum `∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ¹)` of the faces of `Iᵐ⁺¹`, as a normalized cubical
-`m`-cycle of `∂Iᵐ⁺¹` with coefficients in `k`. -/
+/-- The *fundamental cycle of the boundary of the cube* $`\partial I^{m+1}`: the boundary of the
+identity cube, the signed sum $`\sum_i (-1)^i (\partial_i^0 - \partial_i^1)` of the faces of
+$`I^{m+1}`, as a normalized cubical {lean}`m`-cycle of $`\partial I^{m+1}` with coefficients in
+{lean}`k`. -/
 def cubeBoundaryCycle (m : ℕ) :
     ((normalizedCubicalChainComplex k).obj (cubeBoundaryPair.{u} (m + 1)).snd).cycles m :=
   TopPair.cubicalBoundaryCycleOfCube k _ (mapsTo_upCube_boundary (m + 1))
 
-/-- The underlying chain of the fundamental cycle of `∂Iᵐ⁺¹` is the boundary of the identity
-cube, read in `∂Iᵐ⁺¹`. -/
+/-- The underlying chain of the fundamental cycle of $`\partial I^{m+1}` is the boundary of the
+identity cube, read in $`\partial I^{m+1}`. -/
 theorem iCycles_cubeBoundaryCycle (m : ℕ) :
     (((normalizedCubicalChainComplex k).obj (cubeBoundaryPair.{u} (m + 1)).snd).iCycles m).hom
         (cubeBoundaryCycle k m) =
       TopPair.cubicalBoundaryChainOfCube k _ (mapsTo_upCube_boundary.{u} (m + 1)) :=
   TopPair.iCycles_cubicalBoundaryCycleOfCube ..
 
-/-- The connecting morphism `Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ Hₘ(∂Iᵐ⁺¹)` sends the class of the fundamental
-cycle of the cube pair to the class of the fundamental cycle of the boundary. -/
+/-- The connecting morphism
+$`H_{m+1}(I^{m+1}, \partial I^{m+1}) \longrightarrow H_m(\partial I^{m+1})` sends the class of the
+fundamental cycle of the cube pair to the class of the fundamental cycle of the boundary. -/
 theorem cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle (m : ℕ) :
     ((cubeBoundaryPair.{u} (m + 1)).cubicalHomologyδ k (m + 1) m).hom
         (((cubeBoundaryPair.{u} (m + 1)).cubicalChainComplex k).homologyπ (m + 1)
@@ -391,7 +413,7 @@ theorem cubicalHomologyδ_homologyπ_cubeBoundaryPairCycle (m : ℕ) :
         (cubeBoundaryCycle k m) :=
   TopPair.cubicalHomologyδ_homologyπ_cubicalCycleOfCube k _ _
 
-/-- The normalized cubical homology of the cube `Iᵐ⁺¹` vanishes in positive degrees, since the
+/-- The normalized cubical homology of the cube $`I^{m+1}` vanishes in positive degrees, since the
 cube is contractible. -/
 private lemma isZero_homology_cubeBoundaryPair_fst (m : ℕ) {n : ℕ} (hn : n ≠ 0) :
     IsZero (((normalizedCubicalChainComplex k).obj (cubeBoundaryPair.{u} (m + 1)).fst).homology
@@ -399,8 +421,9 @@ private lemma isZero_homology_cubeBoundaryPair_fst (m : ℕ) {n : ℕ} (hn : n �
   (isZero_singularHomologyFunctor_of_contractibleSpace (ModuleCat.of k k) _ hn).of_iso
     (singularCubicalHomologyIso k _ n).symm
 
-/-- The connecting morphism `Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹) ⟶ Hₘ(∂Iᵐ⁺¹)` of relative cubical homology is
-injective, since the cube is contractible. -/
+/-- The connecting morphism
+$`H_{m+1}(I^{m+1}, \partial I^{m+1}) \longrightarrow H_m(\partial I^{m+1})` of relative cubical
+homology is injective, since the cube is contractible. -/
 theorem injective_cubicalHomologyδ_cubeBoundaryPair (m : ℕ) :
     Function.Injective ((cubeBoundaryPair.{u} (m + 1)).cubicalHomologyδ k (m + 1) m).hom :=
   (ModuleCat.mono_iff_injective _).1
@@ -409,8 +432,9 @@ theorem injective_cubicalHomologyδ_cubeBoundaryPair (m : ℕ) :
 
 /-! ### Dimension one -/
 
-/-- In dimension one, the face `SingularCube.face 0 t` of the identity cube of `I¹`, for
-`t ∈ {0, 1}` and read in `∂I¹`, is the point cube at the endpoint `TauCeti.cubeEnd t ht`. -/
+/-- In dimension one, the face {name}`SingularCube.face` with index $`0` and parameter $`t` of the
+identity cube of $`I^1`, for {lean}`t ∈ ({0, 1} : Set I)` and read in $`\partial I^1`, is the point
+cube at the endpoint {lean}`TauCeti.cubeEnd t ht`. -/
 private lemma liftSnd_face_upCube_zero {t : I} (ht : t = 0 ∨ t = 1)
     (h : ∀ x, SingularCube.face 0 t
       (upCube.{u} 1 : SingularCube (cubeBoundaryPair.{u} 1).fst 1) x ∈
@@ -424,10 +448,11 @@ private lemma liftSnd_face_upCube_zero {t : I} (ht : t = 0 ∨ t = 1)
   obtain rfl : i = 0 := Fin.fin_one_eq_zero i
   simp [cubePoint_down, upCube]
 
-/-- **In dimension one the fundamental cycle of the cube pair is the singular generator**, over
-every ring `k`: the class of `TauCeti.cubeBoundaryPairCycle k 0` in `H₁(I¹, ∂I¹; k)`, read in
-relative singular homology, is the generator `TauCeti.singularHomologyCubeBoundaryPairIso` of
-`H₁(I¹, ∂I¹; k) ≅ k`, with no sign. Both classes have boundary `[0] - [1]` in `H₀(∂I¹; k)`. -/
+/-- *In dimension one the fundamental cycle of the cube pair is the singular generator*, over every
+ring {lean}`k`: the class of {lean}`TauCeti.cubeBoundaryPairCycle k 0` in
+$`H_1(I^1, \partial I^1; k)`, read in relative singular homology, is the generator
+{name}`TauCeti.singularHomologyCubeBoundaryPairIso` of $`H_1(I^1, \partial I^1; k) \cong k`, with no
+sign. Both classes have boundary $`[0] - [1]` in $`H_0(\partial I^1; k)`. -/
 theorem singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_zero :
     (TopPair.singularCubicalHomologyIso k (cubeBoundaryPair.{u} 1) 1).inv
         (((cubeBoundaryPair.{u} 1).cubicalChainComplex k).homologyπ 1 (cubeBoundaryPairCycle k 0)) =
@@ -467,8 +492,9 @@ theorem singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_zero :
     (congrArg (NormalizedCubicalChain.ofCube _ k) (liftSnd_face_upCube_zero (Or.inl rfl) _))
     (congrArg (NormalizedCubicalChain.ofCube _ k) (liftSnd_face_upCube_zero (Or.inr rfl) _))
 
-/-- **The fundamental cycle of `I¹` generates `H₁(I¹, ∂I¹; k)`**, over every ring `k`:
-`a ↦ a • [I¹]` is bijective, where `[I¹]` is the class of `TauCeti.cubeBoundaryPairCycle k 0`. -/
+/-- *The fundamental cycle of $`I^1` generates $`H_1(I^1, \partial I^1; k)`*, over every ring
+{lean}`k`: $`a \mapsto a \cdot [I^1]` is bijective, where $`[I^1]` is the class of
+{lean}`TauCeti.cubeBoundaryPairCycle k 0`. -/
 theorem bijective_smul_homologyπ_cubeBoundaryPairCycle_zero :
     Function.Bijective fun a : k ↦
       a • ((cubeBoundaryPair.{u} 1).cubicalChainComplex k).homologyπ 1
@@ -486,9 +512,10 @@ theorem bijective_smul_homologyπ_cubeBoundaryPairCycle_zero :
   exact (ConcreteCategory.bijective_of_isIso e.hom).comp
     (ConcreteCategory.bijective_of_isIso g.inv)
 
-/-- **The relative cubical homology of the interval is free on the fundamental cycle**: over any
-ring `k`, the isomorphism `k ≃ₗ[k] H₁(I¹, ∂I¹; k)` of relative normalized cubical homology sending
-`a` to `a • [I¹]` (`TauCeti.cubicalHomologyCubeBoundaryPairOneEquiv_apply`). -/
+/-- *The relative cubical homology of the interval is free on the fundamental cycle*: over any ring
+{lean}`k`, the isomorphism $`k \simeq_{k} H_1(I^1, \partial I^1; k)` of relative normalized cubical
+homology sending $`a` to $`a \cdot [I^1]`
+({forward}`TauCeti.cubicalHomologyCubeBoundaryPairOneEquiv_apply`). -/
 def cubicalHomologyCubeBoundaryPairOneEquiv :
     k ≃ₗ[k] ((cubeBoundaryPair.{u} 1).cubicalChainComplex k).homology 1 :=
   LinearEquiv.ofBijective (LinearMap.toSpanSingleton k
@@ -505,12 +532,13 @@ theorem cubicalHomologyCubeBoundaryPairOneEquiv_apply (a : k) :
 
 /-! ### The fundamental cycle in singular homology over the integers -/
 
-/-- **The fundamental cycle of the cube pair is a generator, in singular homology.** There is a
-sign `ε` such that the class of the fundamental cycle `TauCeti.cubeBoundaryPairCycle` of
-`(Iᵐ⁺¹, ∂Iᵐ⁺¹)`, read in relative singular homology, is `ε` times the generator
-`TauCeti.singularHomologyCubeBoundaryPairIso` of `Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹; ℤ) ≅ ℤ`. In dimension one
-the sign is `1`, over any ring
-(`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_zero`). -/
+/-- *The fundamental cycle of the cube pair is a generator, in singular homology.* There is a sign
+$`\varepsilon` such that the class of the fundamental cycle {name}`TauCeti.cubeBoundaryPairCycle` of
+$`(I^{m+1}, \partial I^{m+1})`, read in relative singular homology, is $`\varepsilon` times the
+generator {name}`TauCeti.singularHomologyCubeBoundaryPairIso` of
+$`H_{m+1}(I^{m+1}, \partial I^{m+1}; \mathbb{Z}) \cong \mathbb{Z}`. In dimension one the sign is
+$`1`, over any ring
+({name}`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_zero`). -/
 theorem exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_eq_units_smul
     (m : ℕ) :
     ∃ ε : ℤˣ, (TopPair.singularCubicalHomologyIso ℤ (cubeBoundaryPair.{0} (m + 1)) (m + 1)).inv
@@ -525,8 +553,8 @@ theorem exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_e
   | succ n =>
     exact exists_singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle_add_two n
 
-/-- **The relative cubical homology of the cube pair vanishes outside its dimension**:
-`Hⱼ(Iⁿ, ∂Iⁿ; k) = 0` for `j ≠ n`, over every ring `k`. -/
+/-- *The relative cubical homology of the cube pair vanishes outside its dimension*:
+$`H_j(I^n, \partial I^n; k) = 0` for $`j \ne n`, over every ring {lean}`k`. -/
 theorem isZero_cubicalHomology_cubeBoundaryPair_of_ne {n j : ℕ} (hj : j ≠ n) :
     IsZero (((cubeBoundaryPair.{u} n).cubicalChainComplex k).homology j) :=
   (isZero_singularHomology_cubeBoundaryPair_of_ne (ModuleCat.of k k) n hj).of_iso
@@ -538,10 +566,10 @@ section CommRing
 
 variable (k : Type) [CommRing k]
 
-/-- **The fundamental cycle generates the relative cubical homology of the cube pair**, over every
-commutative ring `k` and in every dimension `m + 1 ≥ 1`: `a ↦ a • [Iᵐ⁺¹]` is bijective onto
-`Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹; k)`, where `[Iᵐ⁺¹]` is the class of the fundamental cycle
-`TauCeti.cubeBoundaryPairCycle`. -/
+/-- *The fundamental cycle generates the relative cubical homology of the cube pair*, over every
+commutative ring {lean}`k` and in every dimension $`m + 1 \ge 1`: $`a \mapsto a \cdot [I^{m+1}]` is
+bijective onto $`H_{m+1}(I^{m+1}, \partial I^{m+1}; k)`, where $`[I^{m+1}]` is the class of the
+fundamental cycle {name}`TauCeti.cubeBoundaryPairCycle`. -/
 theorem bijective_smul_homologyπ_cubeBoundaryPairCycle (m : ℕ) :
     Function.Bijective fun a : k ↦ a • ((cubeBoundaryPair.{0} (m + 1)).cubicalChainComplex
       k).homologyπ (m + 1) (cubeBoundaryPairCycle k m) := by
@@ -549,10 +577,11 @@ theorem bijective_smul_homologyπ_cubeBoundaryPairCycle (m : ℕ) :
   | zero => exact bijective_smul_homologyπ_cubeBoundaryPairCycle_zero k
   | succ n => exact bijective_smul_homologyπ_cubeBoundaryPairCycle_add_two k n
 
-/-- **The relative cubical homology of the cube pair is free on the fundamental cycle**: the
-isomorphism `k ≃ₗ[k] Hₘ₊₁(Iᵐ⁺¹, ∂Iᵐ⁺¹; k)` of relative normalized cubical homology sending `a` to
-`a • [Iᵐ⁺¹]` (`TauCeti.cubicalHomologyCubeBoundaryPairEquiv_apply`), for every commutative ring
-`k`. -/
+/-- *The relative cubical homology of the cube pair is free on the fundamental cycle*: the
+isomorphism $`k \simeq_{k} H_{m+1}(I^{m+1}, \partial I^{m+1}; k)` of relative normalized cubical
+homology sending $`a` to $`a \cdot [I^{m+1}]`
+({forward}`TauCeti.cubicalHomologyCubeBoundaryPairEquiv_apply`), for every commutative ring
+{lean}`k`. -/
 def cubicalHomologyCubeBoundaryPairEquiv (m : ℕ) :
     k ≃ₗ[k] ((cubeBoundaryPair.{0} (m + 1)).cubicalChainComplex k).homology (m + 1) :=
   LinearEquiv.ofBijective (LinearMap.toSpanSingleton k
@@ -574,9 +603,10 @@ theorem cubicalHomologyCubeBoundaryPairEquiv_apply (m : ℕ) (a : k) :
 
 /-! ### The fundamental cycle of the boundary generates -/
 
-/-- **The fundamental cycle of the boundary of the cube generates its homology.** Over every
-commutative ring `k`, `a ↦ a • [∂Iⁿ⁺²]` is bijective onto `Hₙ₊₁(∂Iⁿ⁺²; k)`, where `[∂Iⁿ⁺²]` is the
-class of `TauCeti.cubeBoundaryCycle`. -/
+/-- *The fundamental cycle of the boundary of the cube generates its homology.* Over every
+commutative ring {lean}`k`, $`a \mapsto a \cdot [\partial I^{n+2}]` is bijective onto
+$`H_{n+1}(\partial I^{n+2}; k)`, where $`[\partial I^{n+2}]` is the class of
+{name}`TauCeti.cubeBoundaryCycle`. -/
 theorem bijective_smul_homologyπ_cubeBoundaryCycle (n : ℕ) :
     Function.Bijective fun a : k ↦ a • ((normalizedCubicalChainComplex k).obj
       (cubeBoundaryPair.{0} (n + 2)).snd).homologyπ (n + 1) (cubeBoundaryCycle k (n + 1)) := by
@@ -592,9 +622,10 @@ theorem bijective_smul_homologyπ_cubeBoundaryCycle (n : ℕ) :
   exact (ConcreteCategory.bijective_of_isIso δ).comp
     (bijective_smul_homologyπ_cubeBoundaryPairCycle k (n + 1))
 
-/-- **The homology of the boundary of the cube is free on its fundamental cycle**: the isomorphism
-`k ≃ₗ[k] Hₙ₊₁(∂Iⁿ⁺²; k)` of normalized cubical homology sending `a` to `a • [∂Iⁿ⁺²]`
-(`TauCeti.cubicalHomologyCubeBoundaryEquiv_apply`), for every commutative ring `k`. -/
+/-- *The homology of the boundary of the cube is free on its fundamental cycle*: the isomorphism
+$`k \simeq_{k} H_{n+1}(\partial I^{n+2}; k)` of normalized cubical homology sending $`a` to
+$`a \cdot [\partial I^{n+2}]` ({forward}`TauCeti.cubicalHomologyCubeBoundaryEquiv_apply`), for every
+commutative ring {lean}`k`. -/
 def cubicalHomologyCubeBoundaryEquiv (n : ℕ) :
     k ≃ₗ[k] ((normalizedCubicalChainComplex k).obj (cubeBoundaryPair.{0} (n + 2)).snd).homology
       (n + 1) :=
@@ -614,8 +645,8 @@ theorem cubicalHomologyCubeBoundaryEquiv_apply (n : ℕ) (a : k) :
     LinearMap.toSpanSingleton_apply]
 
 /-- The relative cubical homology modules of the cube pair are projective in every degree: free of
-rank one in the dimension of the cube (`TauCeti.cubicalHomologyCubeBoundaryPairEquiv`), and zero in
-every other degree (`TauCeti.isZero_cubicalHomology_cubeBoundaryPair_of_ne`). -/
+rank one in the dimension of the cube ({name}`TauCeti.cubicalHomologyCubeBoundaryPairEquiv`), and
+zero in every other degree ({name}`TauCeti.isZero_cubicalHomology_cubeBoundaryPair_of_ne`). -/
 instance projective_cubicalHomology_cubeBoundaryPair (m j : ℕ) :
     Module.Projective k (((cubeBoundaryPair.{0} (m + 1)).cubicalChainComplex k).homology j) := by
   by_cases hj : j = m + 1

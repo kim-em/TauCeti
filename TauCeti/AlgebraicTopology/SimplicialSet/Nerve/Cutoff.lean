@@ -15,64 +15,73 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 public import TauCeti.CategoryTheory.Category.QuiverTotal
 import Mathlib.Algebra.FiniteSupport.Basic
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cutoff contraction of the cochains of a groupoid nerve
 
-Let `C` be a groupoid, `k` a commutative ring and `M` a `k`-module. The cochain complex
-`TauCeti.nerveCochainComplex C k M` of the nerve of `C` with coefficients in `M` is, in degree
-`n`, the module of `M`-valued functions on strings `x₀ ⟶ x₁ ⟶ ⋯ ⟶ xₙ` of `n` composable arrows
-(`TauCeti.cochainValuesEquiv`), with the alternating sum of faces as differential.
+Let $`C` be a groupoid, $`k` a commutative ring and $`M` a $`k`-module. The cochain complex
+$`\operatorname{nerveCochainComplex}(C, k, M)` of the nerve of $`C` with coefficients in $`M` is, in
+degree $`n`, the module of $`M`-valued functions on strings
+$`x_0 \longrightarrow x_1 \longrightarrow \cdots \longrightarrow x_n` of $`n` composable arrows
+({name}`TauCeti.cochainValuesEquiv`), with the alternating sum of faces as differential.
 
-A function `c : C → k` on the objects is a *cutoff* if for every object `x` its values at the
-sources of the arrows with target `x` sum to one, `∑ᶠ b : Quiver.Costar x, c b.1 = 1`. Inverting
-arrows, this is the normalization `∑ᶠ a ∈ Quiver.Total.left ⁻¹' {x}, c a.right = 1` of the cutoff
-functions `TauCeti.Quiver.IsCutoff` of proper étale groupoids
-(`Quiver.Total.finsum_costar_eq_finsum_mem_preimage_left_singleton`). The groupoid need not be
-finite, and no topology enters here.
+A function $`c : C \to k` on the objects is a _cutoff_ if for every object $`x` its values at the
+sources of the arrows with target $`x` sum to one, $`\sum_{b : y \longrightarrow x} c(y) = 1`.
+Inverting arrows, this is the normalization
+$`\sum_{a \in \operatorname{left}^{-1}(\{x\})} c(\operatorname{right}(a)) = 1` of the cutoff
+functions {name (scope := "TauCeti.Topology.CategoryTheory.Cutoff")}`TauCeti.Quiver.IsCutoff` of
+proper étale groupoids ({name}`Quiver.Total.finsum_costar_eq_finsum_mem_preimage_left_singleton`).
+The groupoid need not be finite, and no topology enters here.
 
-Prepending an arrow weighted by `c` defines operators lowering the degree,
-$$(h\varphi)(x_0 \to \cdots \to x_n) = \sum_{b : y \to x_0} c(y)\,
-  \varphi(y \xrightarrow{b} x_0 \to \cdots \to x_n)$$
-(`TauCeti.nerveCochainComplex.cutoffPrepend`). For each string only finitely many terms are nonzero
-(otherwise `k` is the zero ring). With
-`P φ (x) = ∑_{b : y ⟶ x} c(y) φ(y)` (`TauCeti.nerveCochainComplex.cutoffAverage`), they satisfy
-$$h \circ d + d \circ h = 1 \text{ in positive degrees}, \qquad h \circ d = 1 - P
-  \text{ in degree } 0.$$
-So the identity of the cochain complex is homotopic to the cochain map that is `P` in degree `0`
-and zero in positive degrees (`TauCeti.nerveCochainComplex.cutoffHomotopy`). In particular every
-positive-degree cocycle `φ` is the coboundary of `h φ`, the positive-degree cohomology vanishes,
-the values of `P` are constant along arrows, and every degree-`0` cocycle, that is every function
-constant along arrows, is fixed by `P`. The homotopy and the primitives are assembled from the two
-identities by `CochainComplex.homotopyOfDCompEq` and `CochainComplex.d_hom_apply_of_d_comp_eq`.
-No sign is needed: prepending an arrow commutes with the faces deleting later vertices, and the
-face deleting the second vertex composes the prepended arrow with the first arrow of the string
-(`CategoryTheory.nerve.δ_succ_precomp`), which reindexes the sum since `C` is a groupoid. Every
-arrow is counted, including every isotropy arrow.
+Prepending an arrow weighted by $`c` defines operators lowering the degree,
+$$`(h\varphi)(x_0 \to \cdots \to x_n) = \sum_{b : y \to x_0} c(y)\, \varphi(y \xrightarrow{b} x_0 \to \cdots \to x_n)`
+({forward}`TauCeti.nerveCochainComplex.cutoffPrepend`). For each string only finitely many terms are
+nonzero (otherwise $`k` is the zero ring). With
+$`P \varphi (x) = \sum_{b : y \longrightarrow x} c(y) \varphi(y)`
+({forward}`TauCeti.nerveCochainComplex.cutoffAverage`), they satisfy
+$$`h \circ d + d \circ h = 1 \text{ in positive degrees}, \qquad h \circ d = 1 - P \text{ in degree } 0.`
+So the identity of the cochain complex is homotopic to the cochain map that is $`P` in degree $`0`
+and zero in positive degrees ({forward}`TauCeti.nerveCochainComplex.cutoffHomotopy`). In particular
+every positive-degree cocycle $`\varphi` is the coboundary of $`h \varphi`, the positive-degree
+cohomology vanishes, the values of $`P` are constant along arrows, and every degree-$`0` cocycle,
+that is every function constant along arrows, is fixed by $`P`. The homotopy and the primitives are
+assembled from the two identities by {name}`CochainComplex.homotopyOfDCompEq` and
+{name}`CochainComplex.d_hom_apply_of_d_comp_eq`. No sign is needed: prepending an arrow commutes
+with the faces deleting later vertices, and the face deleting the second vertex composes the
+prepended arrow with the first arrow of the string ({name}`CategoryTheory.nerve.δ_succ_precomp`),
+which reindexes the sum since $`C` is a groupoid. Every arrow is counted, including every isotropy
+arrow.
 
-The operators are natural for functors `Φ : D ⥤ C` that are bijective on arrows with a given
-target, such as the restriction to a full subgroupoid on a saturated set of objects, with the
-cutoff pulled back along `Φ`
-(`TauCeti.nerveCochainComplex.cochainComplexMap_f_comp_cutoffPrependHom`).
+The operators are natural for functors $`\Phi` from $`D` to $`C` that are bijective on arrows with a
+given target, such as the restriction to a full subgroupoid on a saturated set of objects, with the
+cutoff pulled back along $`\Phi`
+({forward}`TauCeti.nerveCochainComplex.cochainComplexMap_f_comp_cutoffPrependHom`).
 
 This is the groupoid form of the contraction of the cochains of an action presentation
-`TauCeti.groupCohomology.cutoffHomotopy`, which inserts a last label instead of a first arrow.
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Cutoff")}`TauCeti.groupCohomology.cutoffHomotopy`,
+which inserts a last label instead of a first arrow.
 
 ## Main declarations
 
-* `TauCeti.nerveCochainComplex`: the cochain complex of the nerve with coefficients in `M`.
-* `TauCeti.nerveCochainComplex.cutoffPrependHom`: the operator `h` lowering the degree.
-* `TauCeti.nerveCochainComplex.cutoffCochainMap`: the cutoff average `P`, placed in degree `0`.
-* `TauCeti.nerveCochainComplex.cutoffHomotopy`: the homotopy from the identity to
-  `TauCeti.nerveCochainComplex.cutoffCochainMap`.
-* `TauCeti.nerveCochainComplex.isZero_homology_succ`: the positive-degree cohomology vanishes.
+* {forward}`TauCeti.nerveCochainComplex`: the cochain complex of the nerve with coefficients in
+  $`M`.
+* {forward}`TauCeti.nerveCochainComplex.cutoffPrependHom`: the operator $`h` lowering the degree.
+* {forward}`TauCeti.nerveCochainComplex.cutoffCochainMap`: the cutoff average $`P`, placed in degree
+  $`0`.
+* {forward}`TauCeti.nerveCochainComplex.cutoffHomotopy`: the homotopy from the identity to
+  {forward}`TauCeti.nerveCochainComplex.cutoffCochainMap`.
+* {forward}`TauCeti.nerveCochainComplex.isZero_homology_succ`: the positive-degree cohomology
+  vanishes.
 
 ## References
 
 * M. Crainic, *Differentiable and algebroid cohomology, van Est isomorphisms, and characteristic
-  classes*, Comment. Math. Helv. **78** (2003), Section 2, for cutoff functions and the vanishing
+  classes*, Comment. Math. Helv. *78* (2003), Section 2, for cutoff functions and the vanishing
   of the cohomology of proper groupoids.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 4.
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 4.
 -/
 
 public section
@@ -87,9 +96,10 @@ namespace TauCeti
 
 variable (C : Type w) [Category.{w} C] (k : Type w) [CommRing k] (M : ModuleCat.{w} k)
 
-/-- The cochain complex of the nerve of `C` with coefficients in `M`: in degree `n`, the
-`k`-linear maps from the `n`-chains of the nerve to `M`. These are the `M`-valued functions on
-strings of `n` composable arrows (`TauCeti.cochainValuesEquiv`). -/
+/-- The cochain complex of the nerve of {lean}`C` with coefficients in {lean}`M`: in degree $`n`,
+the {lean}`k`-linear maps from the $`n`-chains of the nerve to {lean}`M`. These are the
+{lean}`M`-valued functions on strings of $`n` composable arrows
+({name}`TauCeti.cochainValuesEquiv`). -/
 abbrev nerveCochainComplex : CochainComplex (ModuleCat.{w} k) ℕ :=
   ((nerve C).chainComplex (ModuleCat.of k k)).linearYonedaObj k M
 
@@ -97,13 +107,13 @@ namespace nerveCochainComplex
 
 variable {C k M}
 
-/-- The value coordinates `TauCeti.cochainValuesLinearEquiv` on the cochains of degree `n` of the
-nerve: they identify these cochains `k`-linearly with the functions on strings of `n` composable
-arrows. -/
+/-- The value coordinates {name}`TauCeti.cochainValuesLinearEquiv` on the cochains of degree
+{lean}`n` of the nerve: they identify these cochains {lean}`k`-linearly with the functions on
+strings of {lean}`n` composable arrows. -/
 def valuesEquiv (n : ℕ) : (nerveCochainComplex C k M).X n ≃ₗ[k] (ComposableArrows C n → M) :=
   cochainValuesLinearEquiv k M (nerve C) n
 
-/-- The value coordinates of the nerve cochains are those of `TauCeti.cochainValuesEquiv`. -/
+/-- The value coordinates of the nerve cochains are those of {name}`TauCeti.cochainValuesEquiv`. -/
 theorem valuesEquiv_apply (n : ℕ) (φ : (nerveCochainComplex C k M).X n) :
     valuesEquiv n φ = cochainValuesEquiv k M (nerve C) n φ :=
   congrFun (coe_cochainValuesLinearEquiv k M (nerve C) n) φ
@@ -118,27 +128,31 @@ theorem valuesEquiv_d (n : ℕ) (φ : (nerveCochainComplex C k M).X n)
 
 variable (c : C → k)
 
-/-- Prepending an arrow weighted by `c`: the value at a string `x₀ ⟶ ⋯ ⟶ xₙ` is the sum, over the
-arrows `b : y ⟶ x₀`, of `c y` times the value at the string `y ⟶ x₀ ⟶ ⋯ ⟶ xₙ`. -/
+/-- Prepending an arrow weighted by {lean}`c`: the value at a string
+$`x_0 \longrightarrow \cdots \longrightarrow x_n` is the sum, over the arrows
+$`b : y \longrightarrow x_0`, of $`c(y)` times the value at the string
+$`y \longrightarrow x_0 \longrightarrow \cdots \longrightarrow x_n`. -/
 def cutoffPrepend (n : ℕ) (φ : ComposableArrows C (n + 1) → M) (σ : ComposableArrows C n) : M :=
   ∑ᶠ b : Quiver.Costar σ.left, c b.1 • φ (σ.precomp b.2)
 
-/-- The cutoff average of a function on objects, viewed as strings of no arrows: the value at `x`
-is the sum, over the arrows `b : y ⟶ x`, of `c y` times the value at `y`. It prepends an arrow
-weighted by `c` to the function on single arrows given by the value at their source. -/
+/-- The cutoff average of a function on objects, viewed as strings of no arrows: the value at $`x`
+is the sum, over the arrows $`b : y \longrightarrow x`, of $`c(y)` times the value at $`y`. It
+prepends an arrow weighted by {lean}`c` to the function on single arrows given by the value at their
+source. -/
 def cutoffAverage (φ : ComposableArrows C 0 → M) : ComposableArrows C 0 → M :=
   cutoffPrepend c 0 (φ ∘ fun τ ↦ ComposableArrows.mk₀ τ.left)
 
-/-- The value of `TauCeti.nerveCochainComplex.cutoffPrepend` at a string `σ` is the sum, over the
-arrows `b` into its first vertex, of `c` at the source of `b` times the value at `σ` with `b`
-prepended. -/
+/-- The value of {name}`TauCeti.nerveCochainComplex.cutoffPrepend` at a string {lean}`σ` is the sum,
+over the arrows $`b` into its first vertex, of {lean}`c` at the source of $`b` times the value at
+{lean}`σ` with $`b` prepended. -/
 theorem cutoffPrepend_apply (n : ℕ) (φ : ComposableArrows C (n + 1) → M)
     (σ : ComposableArrows C n) :
     cutoffPrepend c n φ σ = ∑ᶠ b : Quiver.Costar σ.left, c b.1 • φ (σ.precomp b.2) := by
   rfl
 
-/-- The value of `TauCeti.nerveCochainComplex.cutoffAverage` at an object `σ.left` is the sum,
-over the arrows `b` into it, of `c` at the source of `b` times the value at that source. -/
+/-- The value of {name}`TauCeti.nerveCochainComplex.cutoffAverage` at an object {lean}`σ.left` is
+the sum, over the arrows $`b` into it, of {lean}`c` at the source of $`b` times the value at that
+source. -/
 theorem cutoffAverage_apply (φ : ComposableArrows C 0 → M) (σ : ComposableArrows C 0) :
     cutoffAverage c φ σ = ∑ᶠ b : Quiver.Costar σ.left, c b.1 • φ (ComposableArrows.mk₀ b.1) := by
   rfl
@@ -165,8 +179,8 @@ theorem cutoffPrepend_smul (n : ℕ) (a : k) (φ : ComposableArrows C (n + 1) �
   exact (smul_finsum' a (hfin.fun_smul_left _)).symm
 
 variable (M) in
-/-- The operator `TauCeti.nerveCochainComplex.cutoffPrepend` from cochains of degree `n + 1` to
-cochains of degree `n`. -/
+/-- The operator {name}`TauCeti.nerveCochainComplex.cutoffPrepend` from cochains of degree $`n + 1`
+to cochains of degree {lean}`n`. -/
 def cutoffPrependHom (n : ℕ) :
     (nerveCochainComplex C k M).X (n + 1) ⟶ (nerveCochainComplex C k M).X n :=
   ModuleCat.ofHom <| (valuesEquiv n).symm.toLinearMap ∘ₗ
@@ -174,29 +188,30 @@ def cutoffPrependHom (n : ℕ) :
       map_add' := cutoffPrepend_add hc n
       map_smul' := cutoffPrepend_smul hc n } ∘ₗ (valuesEquiv (n + 1)).toLinearMap
 
-/-- In values, `TauCeti.nerveCochainComplex.cutoffPrependHom` is
-`TauCeti.nerveCochainComplex.cutoffPrepend`. -/
+/-- In values, {name}`TauCeti.nerveCochainComplex.cutoffPrependHom` is
+{name}`TauCeti.nerveCochainComplex.cutoffPrepend`. -/
 theorem valuesEquiv_cutoffPrependHom (n : ℕ) (φ : (nerveCochainComplex C k M).X (n + 1)) :
     valuesEquiv n (cutoffPrependHom M hc n φ) = cutoffPrepend c n (valuesEquiv (n + 1) φ) :=
   -- By definition, `cutoffPrependHom` conjugates `cutoffPrepend` by the value coordinates.
   (valuesEquiv n).apply_symm_apply _
 
 variable (M) in
-/-- The cutoff average `TauCeti.nerveCochainComplex.cutoffAverage` on cochains of degree `0`. -/
+/-- The cutoff average {name}`TauCeti.nerveCochainComplex.cutoffAverage` on cochains of degree $`0`.
+-/
 def cutoffAverageHom : (nerveCochainComplex C k M).X 0 ⟶ (nerveCochainComplex C k M).X 0 :=
   ModuleCat.ofHom <| (valuesEquiv 0).symm.toLinearMap ∘ₗ
     { toFun := cutoffAverage c
       map_add' _ _ := cutoffPrepend_add hc 0 _ _
       map_smul' a _ := cutoffPrepend_smul hc 0 a _ } ∘ₗ (valuesEquiv 0).toLinearMap
 
-/-- In values, `TauCeti.nerveCochainComplex.cutoffAverageHom` is
-`TauCeti.nerveCochainComplex.cutoffAverage`. -/
+/-- In values, {name}`TauCeti.nerveCochainComplex.cutoffAverageHom` is
+{name}`TauCeti.nerveCochainComplex.cutoffAverage`. -/
 theorem valuesEquiv_cutoffAverageHom (φ : (nerveCochainComplex C k M).X 0) :
     valuesEquiv 0 (cutoffAverageHom M hc φ) = cutoffAverage c (valuesEquiv 0 φ) :=
   -- By definition, `cutoffAverageHom` conjugates `cutoffAverage` by the value coordinates.
   (valuesEquiv 0).apply_symm_apply _
 
-/-- **Contraction in degree `0`.** Prepending to the coboundary of a function on objects
+/-- *Contraction in degree $`0`.* Prepending to the coboundary of a function on objects
 gives the function minus its cutoff average. -/
 theorem cutoffPrepend_d_zero (φ : (nerveCochainComplex C k M).X 0) (σ : ComposableArrows C 0) :
     cutoffPrepend c 0 (valuesEquiv 1 ((nerveCochainComplex C k M).d 0 1 φ)) σ =
@@ -216,8 +231,8 @@ theorem cutoffPrepend_d_zero (φ : (nerveCochainComplex C k M).X 0) (σ : Compos
 
 variable [IsGroupoid C]
 
-/-- **Contraction in positive degrees.** For a cochain `φ` of degree `n + 1`, prepending to its
-coboundary plus the coboundary of the prepended cochain is `φ`. -/
+/-- *Contraction in positive degrees.* For a cochain {lean}`φ` of degree $`n + 1`, prepending to its
+coboundary plus the coboundary of the prepended cochain is {lean}`φ`. -/
 theorem cutoffPrepend_d_add_d_cutoffPrepend (n : ℕ) (φ : (nerveCochainComplex C k M).X (n + 1))
     (σ : ComposableArrows C (n + 1)) :
     cutoffPrepend c (n + 1) (valuesEquiv (n + 2) ((nerveCochainComplex C k M).d (n + 1) (n + 2) φ))
@@ -255,7 +270,7 @@ theorem cutoffPrepend_d_add_d_cutoffPrepend (n : ℕ) (φ : (nerveCochainComplex
     one_smul]
   abel
 
-/-- **Contraction in positive degrees**, as an identity of maps of cochains. -/
+/-- *Contraction in positive degrees*, as an identity of maps of cochains. -/
 theorem d_comp_cutoffPrependHom_add (n : ℕ) :
     (nerveCochainComplex C k M).d (n + 1) (n + 2) ≫ cutoffPrependHom M hc (n + 1) +
       cutoffPrependHom M hc n ≫ (nerveCochainComplex C k M).d n (n + 1) = 𝟙 _ := by
@@ -270,7 +285,7 @@ theorem d_comp_cutoffPrependHom_add (n : ℕ) :
   exact cutoffPrepend_d_add_d_cutoffPrepend hc n φ σ
 
 omit [IsGroupoid C] in
-/-- **Contraction in degree `0`**, as an identity of maps of cochains. -/
+/-- *Contraction in degree $`0`*, as an identity of maps of cochains. -/
 theorem d_comp_cutoffPrependHom_zero :
     (nerveCochainComplex C k M).d 0 1 ≫ cutoffPrependHom M hc 0 = 𝟙 _ - cutoffAverageHom M hc := by
   ext φ : 2
@@ -288,40 +303,40 @@ theorem cutoffAverageHom_comp_d :
   CochainComplex.comp_d_zero_eq_zero_of_d_comp_eq (d_comp_cutoffPrependHom_add hc)
     (d_comp_cutoffPrependHom_zero hc)
 
-/-- The cutoff average, placed in degree `0`, as an endomorphism of the cochain complex: it is
-`TauCeti.nerveCochainComplex.cutoffAverageHom` on cochains of degree `0` and zero in positive
+/-- The cutoff average, placed in degree $`0`, as an endomorphism of the cochain complex: it is
+{name}`TauCeti.nerveCochainComplex.cutoffAverageHom` on cochains of degree $`0` and zero in positive
 degrees. -/
 def cutoffCochainMap : nerveCochainComplex C k M ⟶ nerveCochainComplex C k M :=
   (nerveCochainComplex C k M).ofDegreeZero (cutoffAverageHom M hc) (cutoffAverageHom_comp_d hc)
 
-/-- In degree `0`, `TauCeti.nerveCochainComplex.cutoffCochainMap` is the cutoff average. -/
+/-- In degree $`0`, {name}`TauCeti.nerveCochainComplex.cutoffCochainMap` is the cutoff average. -/
 @[simp]
 theorem cutoffCochainMap_f_zero : (cutoffCochainMap (M := M) hc).f 0 = cutoffAverageHom M hc :=
   CochainComplex.ofDegreeZero_f_zero _
 
-/-- In positive degrees, `TauCeti.nerveCochainComplex.cutoffCochainMap` is zero. -/
+/-- In positive degrees, {name}`TauCeti.nerveCochainComplex.cutoffCochainMap` is zero. -/
 @[simp]
 theorem cutoffCochainMap_f_succ (n : ℕ) : (cutoffCochainMap (M := M) hc).f (n + 1) = 0 :=
   CochainComplex.ofDegreeZero_f_succ _ n
 
-/-- **The cutoff contraction.** The identity of the cochain complex of the nerve is homotopic to
-the cutoff average placed in degree `0`, through the homotopy whose component from degree `n + 1`
-to degree `n` prepends an arrow weighted by `c`
-(`TauCeti.nerveCochainComplex.cutoffHomotopy_hom_succ`). -/
+/-- *The cutoff contraction.* The identity of the cochain complex of the nerve is homotopic to
+the cutoff average placed in degree $`0`, through the homotopy whose component from degree $`n + 1`
+to degree $`n` prepends an arrow weighted by {lean}`c`
+({forward}`TauCeti.nerveCochainComplex.cutoffHomotopy_hom_succ`). -/
 def cutoffHomotopy : Homotopy (𝟙 (nerveCochainComplex C k M)) (cutoffCochainMap hc) :=
   CochainComplex.homotopyOfDCompEq (d_comp_cutoffPrependHom_add hc)
     (d_comp_cutoffPrependHom_zero hc)
 
-/-- The component of `TauCeti.nerveCochainComplex.cutoffHomotopy` from degree `n + 1` to degree
-`n` is `TauCeti.nerveCochainComplex.cutoffPrependHom`. -/
+/-- The component of {name}`TauCeti.nerveCochainComplex.cutoffHomotopy` from degree $`n + 1` to
+degree {lean}`n` is {name}`TauCeti.nerveCochainComplex.cutoffPrependHom`. -/
 @[simp]
 theorem cutoffHomotopy_hom_succ (n : ℕ) :
     (cutoffHomotopy (M := M) hc).hom (n + 1) n = cutoffPrependHom M hc n :=
   CochainComplex.homotopyOfDCompEq_hom_succ (d_comp_cutoffPrependHom_add hc)
     (d_comp_cutoffPrependHom_zero hc) n
 
-/-- **The explicit primitive of a positive-degree cocycle**: prepending an arrow weighted by `c`
-to a cocycle of degree `n + 1` gives a cochain whose coboundary is the cocycle. -/
+/-- *The explicit primitive of a positive-degree cocycle*: prepending an arrow weighted by {lean}`c`
+to a cocycle of degree $`n + 1` gives a cochain whose coboundary is the cocycle. -/
 theorem d_cutoffPrependHom_of_d_eq_zero {n : ℕ} {φ : (nerveCochainComplex C k M).X (n + 1)}
     (hφ : (nerveCochainComplex C k M).d (n + 1) (n + 2) φ = 0) :
     (nerveCochainComplex C k M).d n (n + 1) (cutoffPrependHom M hc n φ) = φ :=
@@ -333,13 +348,13 @@ theorem exactAt_succ (n : ℕ) : (nerveCochainComplex C k M).ExactAt (n + 1) := 
     ShortComplex.moduleCat_exact_iff]
   exact fun φ hφ ↦ ⟨_, d_cutoffPrependHom_of_d_eq_zero hc hφ⟩
 
-/-- The positive-degree cohomology of the nerve with coefficients in `M` vanishes. -/
+/-- The positive-degree cohomology of the nerve with coefficients in {lean}`M` vanishes. -/
 theorem isZero_homology_succ (n : ℕ) :
     Limits.IsZero ((nerveCochainComplex C k M).homology (n + 1)) :=
   (exactAt_succ hc n).isZero_homology
 
 omit [IsGroupoid C] in
-/-- A function on objects constant along arrows, that is a cocycle of degree `0`, is its own
+/-- A function on objects constant along arrows, that is a cocycle of degree $`0`, is its own
 cutoff average. -/
 theorem cutoffAverageHom_apply_of_d_eq_zero {φ : (nerveCochainComplex C k M).X 0}
     (hφ : (nerveCochainComplex C k M).d 0 1 φ = 0) : cutoffAverageHom M hc φ = φ := by
@@ -364,7 +379,7 @@ theorem finsum_costar_comp_eq_one (y : D) : ∑ᶠ b : Quiver.Costar y, (c ∘ �
   (finsum_comp (g := fun b : Quiver.Costar (Φ.obj y) ↦ c b.1) _ (hΦ y)).trans (hc _)
 
 omit hc hΦ in
-/-- Pulling back cochains along the functor `Φ` evaluates them on the images of strings. -/
+/-- Pulling back cochains along the functor {lean}`Φ` evaluates them on the images of strings. -/
 theorem valuesEquiv_cochainComplexMap (n : ℕ) (φ : (nerveCochainComplex C k M).X n)
     (σ : ComposableArrows D n) :
     valuesEquiv n ((SSet.cochainComplexMap (R := ModuleCat.of k k) (k := k) (M := M)
@@ -374,7 +389,7 @@ theorem valuesEquiv_cochainComplexMap (n : ℕ) (φ : (nerveCochainComplex C k M
 
 omit hc in
 /-- Prepending arrows weighted by the pulled-back cutoff commutes with evaluating on images of
-strings under `Φ`. -/
+strings under {lean}`Φ`. -/
 theorem cutoffPrepend_comp_mapComposableArrows (n : ℕ) (φ : ComposableArrows C (n + 1) → M)
     (σ : ComposableArrows D n) :
     cutoffPrepend (c ∘ Φ.obj) n (φ ∘ (Φ.mapComposableArrows (n + 1)).obj) σ =
@@ -387,7 +402,7 @@ theorem cutoffPrepend_comp_mapComposableArrows (n : ℕ) (φ : ComposableArrows 
   -- `Φ.toPrefunctor.costar` sends `⟨y, b⟩` to `⟨Φ.obj y, Φ.map b⟩` by definition.
   rfl
 
-/-- **Restriction law.** Pulling back cochains along a functor bijective on the arrows with a
+/-- *Restriction law.* Pulling back cochains along a functor bijective on the arrows with a
 given target commutes with prepending arrows, weighted by the cutoff and by its pullback. -/
 theorem cochainComplexMap_f_comp_cutoffPrependHom (n : ℕ) :
     (SSet.cochainComplexMap (R := ModuleCat.of k k) (k := k) (M := M) (nerveMap Φ)).f (n + 1) ≫

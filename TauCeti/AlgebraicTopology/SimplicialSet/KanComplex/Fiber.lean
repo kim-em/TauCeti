@@ -8,11 +8,13 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopySequence
 import TauCeti.AlgebraicTopology.Quasicategory.RightFibration.Basic
 
+set_option doc.verso true
+
 /-!
 # Homotopy groups of fibres of Kan fibrations
 
-For a Kan fibration over a Kan complex, injectivity on homotopy groups in degree `n` and
-surjectivity in degree `n + 1` force the fibre's degree-`n` homotopy set to be a singleton.
+For a Kan fibration over a Kan complex, injectivity on homotopy groups in degree $`n` and
+surjectivity in degree $`n + 1` force the fibre's degree-$`n` homotopy set to be a singleton.
 This includes pointed degree zero. Consequently, injectivity on connected components and
 surjectivity on fundamental groups make every nonempty fibre connected. Surjectivity on
 connected components ensures that the fibres are nonempty, by lifting an edge in the base.
@@ -23,7 +25,7 @@ fibrewise inputs to the homotopy-group criterion for trivial fibrations.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter I, §7,
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter I, §7,
   the long exact sequence of a Kan fibration.
 -/
 
@@ -56,8 +58,8 @@ namespace KanComplex.HomotopySequence
 variable {p : X ⟶ Y} [Fibration p] [KanComplex Y]
     {x : X _⦋0⦌} {y : Y _⦋0⦌} (hx : p.app _ x = y)
 
-/-- If a Kan fibration is injective on the degree-`n` homotopy set and surjective in degree
-`n + 1` at a chosen vertex, its fibre's degree-`n` homotopy set is a singleton. The statement
+/-- If a Kan fibration is injective on the degree-{lean}`n` homotopy set and surjective in degree
+$`n + 1` at a chosen vertex, its fibre's degree-{lean}`n` homotopy set is a singleton. The statement
 includes degree zero, where exactness is exactness of pointed sets. -/
 lemma subsingleton_π_fiber {n : ℕ}
     (hi : Function.Injective (π.map (n := n) p hx))

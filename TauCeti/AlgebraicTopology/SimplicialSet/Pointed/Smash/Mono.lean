@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Basic
 public import TauCeti.CategoryTheory.Category.Pointed.Smash.Mono
 public import TauCeti.CategoryTheory.Category.Pointed.Limits
 
+set_option doc.verso true
+
 /-!
 # Smash products preserve monomorphisms of pointed simplicial sets
 

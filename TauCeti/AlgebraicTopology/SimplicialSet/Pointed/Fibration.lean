@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.PullbackHom
 
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 
+set_option doc.verso true
+
 /-!
 # Kan fibrations of based mapping simplicial sets
 
@@ -22,7 +24,7 @@ the basepoint; its fibre retains the prescribed basepoint.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter I.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter I.
 -/
 
 public section

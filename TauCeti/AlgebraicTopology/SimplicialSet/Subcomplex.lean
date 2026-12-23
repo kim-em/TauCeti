@@ -8,23 +8,27 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonempty
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexEvaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subcomplexes transported along isomorphisms, and the empty subcomplex
 
-An isomorphism `e : X ≅ Y` of simplicial sets carries a subcomplex `A` of `X` to the subcomplex
-`A.preimage e.inv` of `Y`, and the inclusions of the two subcomplexes are isomorphic arrows. Hence
-any class of morphisms that respects isomorphisms, such as the (inner) anodyne extensions, contains
-one inclusion exactly when it contains the other. Likewise, two monomorphisms into the same
-simplicial set with the same range have isomorphic sources, compatibly with the monomorphisms, and
-for monomorphisms `i : A ⟶ B` and `f : B ⟶ Z` the inclusion of the range of `i ≫ f` into the
-range of `f` is isomorphic, as an arrow, to `i`.
+An isomorphism $`e : X \cong Y` of simplicial sets carries a subcomplex $`A` of $`X` to the
+subcomplex {forward_lean}`(A : SSet.Subcomplex X).preimage (e : X ≅ Y).inv` of $`Y`, and the
+inclusions of the two subcomplexes are isomorphic arrows. Hence any class of morphisms that respects
+isomorphisms, such as the (inner) anodyne extensions, contains one inclusion exactly when it
+contains the other. Likewise, two monomorphisms into the same simplicial set with the same range
+have isomorphic sources, compatibly with the monomorphisms, and for monomorphisms
+$`i : A \longrightarrow B` and $`f : B \longrightarrow Z` the inclusion of the range of $`i \gg f`
+into the range of $`f` is isomorphic, as an arrow, to $`i`.
 
 The preimage of a subcomplex along a morphism of simplicial sets is its preimage as a subfunctor,
 so results about subfunctors of type-valued functors apply to subcomplexes.
 
-The empty subcomplex `⊥` has no simplices, so it is not `Nonempty`; for instance, slices and
-coslices over a diagram restricted to `⊥` are the whole simplicial set.
+The empty subcomplex $`\bot` has no simplices, so it is not {name}`Nonempty`; for instance, slices
+and coslices over a diagram restricted to $`\bot` are the whole simplicial set.
 
 A simplicial set covered by a family of subcomplexes is their union, so maps out of it are
 determined by their restrictions to the members of the family; when the family is an increasing
@@ -32,27 +36,33 @@ sequence, compatible maps out of its members glue to a map out of the simplicial
 
 ## Main results
 
-* `SSet.Subcomplex.isoOfPreimageEq`: for `A.preimage e.inv = B`, the restriction of `e` to an
-  isomorphism `(A : SSet) ≅ B`, compatible with the inclusions.
-* `SSet.Subcomplex.morphismProperty_ι_iff_of_preimage_eq`: for `A.preimage e.inv = B` and a class
-  `W` of morphisms respecting isomorphisms, `W A.ι ↔ W B.ι`.
-* `SSet.Subcomplex.isoOfRangeEq`: for monomorphisms `f : X ⟶ Z` and `g : Y ⟶ Z` with the same
-  range, the isomorphism `X ≅ Y` through which `f` factors as `g`.
-* `SSet.Subcomplex.exists_comp_eq_iff_range_le`: a map factors through a monomorphism `g` exactly
-  when its range is contained in that of `g`.
-* `SSet.Subcomplex.lift_lift_ι_comp_lift`, `SSet.Subcomplex.lift_ι_comp_homOfLE`: the inclusions
-  between subcomplexes contained in each other compose to the identity, also when one of them is an
-  iterated subcomplex.
-* `SSet.Subcomplex.morphismProperty_iff_homOfLE_of_range_eq`: for monomorphisms `i : A ⟶ B` and
-  `f : B ⟶ Z` and a class `W` of morphisms respecting isomorphisms, `W i` holds exactly when `W`
-  holds for the inclusion of the range of `i ≫ f` into the range of `f`.
-* `SSet.Subcomplex.preimage_eq_subfunctor_preimage`: the preimage of a subcomplex is its preimage
-  as a subfunctor.
+* {forward}`SSet.Subcomplex.isoOfPreimageEq`: for
+  {forward_lean}`(A : SSet.Subcomplex X).preimage (e : X ≅ Y).inv = (B : SSet.Subcomplex Y)`, the
+  restriction of $`e` to an isomorphism {forward_lean}`(A : SSet) ≅ B`, compatible with the
+  inclusions.
+* {forward}`SSet.Subcomplex.morphismProperty_ι_iff_of_preimage_eq`: for $`B` the preimage of $`A`
+  under $`e^{-1}` and a class $`W` of morphisms respecting isomorphisms,
+  {forward_lean (ns := SSet.Subcomplex)}`(W : CategoryTheory.MorphismProperty SSet) (A : SSet.Subcomplex X).ι ↔ W (B : SSet.Subcomplex Y).ι`.
+* {forward}`SSet.Subcomplex.isoOfRangeEq`: for monomorphisms $`f : X \longrightarrow Z` and
+  $`g : Y \longrightarrow Z` with the same range, the isomorphism $`X \cong Y` through which $`f`
+  factors as $`g`.
+* {forward}`SSet.Subcomplex.exists_comp_eq_iff_range_le`: a map factors through a monomorphism $`g`
+  exactly when its range is contained in that of $`g`.
+* {forward}`SSet.Subcomplex.lift_lift_ι_comp_lift`, {forward}`SSet.Subcomplex.lift_ι_comp_homOfLE`:
+  the inclusions between subcomplexes contained in each other compose to the identity, also when one
+  of them is an iterated subcomplex.
+* {forward}`SSet.Subcomplex.morphismProperty_iff_homOfLE_of_range_eq`: for monomorphisms
+  $`i : A \longrightarrow B` and $`f : B \longrightarrow Z` and a class $`W` of morphisms respecting
+  isomorphisms, $`W(i)` holds exactly when $`W` holds for the inclusion of the range of $`i \gg f`
+  into the range of $`f`.
+* {forward}`SSet.Subcomplex.preimage_eq_subfunctor_preimage`: the preimage of a subcomplex is its
+  preimage as a subfunctor.
 
-* `SSet.Subcomplex.not_nonempty_bot`: the empty subcomplex `⊥` is not nonempty.
-* `SSet.Subcomplex.hom_ext_of_iSup_eq_top`, `SSet.Subcomplex.exists_ι_comp_eq_of_iSup_eq_top`:
-  maps out of a simplicial set covered by subcomplexes, respectively by an increasing sequence of
-  subcomplexes, are determined by, respectively glued from, their restrictions.
+* {forward}`SSet.Subcomplex.not_nonempty_bot`: the empty subcomplex $`\bot` is not nonempty.
+* {forward}`SSet.Subcomplex.hom_ext_of_iSup_eq_top`,
+  {forward}`SSet.Subcomplex.exists_ι_comp_eq_of_iSup_eq_top`: maps out of a simplicial set covered
+  by subcomplexes, respectively by an increasing sequence of subcomplexes, are determined by,
+  respectively glued from, their restrictions.
 -/
 
 public section
@@ -65,8 +75,8 @@ namespace SSet.Subcomplex
 
 variable {X Y Z : SSet.{u}}
 
-/-- If an isomorphism `e : X ≅ Y` carries a subcomplex `A` of `X` to a subcomplex `B` of `Y`, it
-restricts to an isomorphism between `A` and `B`. -/
+/-- If an isomorphism $`e : X \cong Y` carries a subcomplex {lean}`A` of {lean}`X` to a subcomplex
+{lean}`B` of {lean}`Y`, it restricts to an isomorphism between {lean}`A` and {lean}`B`. -/
 def isoOfPreimageEq (e : X ≅ Y) {A : X.Subcomplex} {B : Y.Subcomplex} (h : A.preimage e.inv = B) :
     (A : SSet) ≅ B where
   hom := homOfLE (by rw [← h, ← preimage_comp, e.hom_inv_id, preimage_id]) ≫ fromPreimage _ e.hom
@@ -82,21 +92,21 @@ section
 
 variable (e : X ≅ Y) {A : X.Subcomplex} {B : Y.Subcomplex} (h : A.preimage e.inv = B)
 
-/-- The restriction of `e` to `A ≅ B` commutes with the inclusions and `e.hom`. -/
+/-- The restriction of {lean}`e` to $`A \cong B` commutes with the inclusions and {lean}`e.hom`. -/
 @[reassoc (attr := simp)]
 lemma isoOfPreimageEq_hom_ι : (isoOfPreimageEq e h).hom ≫ B.ι = A.ι ≫ e.hom := by
   simp [isoOfPreimageEq]
 
-/-- The restriction of `e` to `A ≅ B` commutes with the inclusions and `e.inv`. -/
+/-- The restriction of {lean}`e` to $`A \cong B` commutes with the inclusions and {lean}`e.inv`. -/
 @[reassoc (attr := simp)]
 lemma isoOfPreimageEq_inv_ι : (isoOfPreimageEq e h).inv ≫ A.ι = B.ι ≫ e.inv := by
   simp [isoOfPreimageEq]
 
 end
 
-/-- If an isomorphism `e : X ≅ Y` carries a subcomplex `A` of `X` to a subcomplex `B` of `Y`, then a
-class of morphisms respecting isomorphisms contains the inclusion of `A` exactly when it contains
-the inclusion of `B`. -/
+/-- If an isomorphism $`e : X \cong Y` carries a subcomplex {lean}`A` of {lean}`X` to a subcomplex
+{lean}`B` of {lean}`Y`, then a class of morphisms respecting isomorphisms contains the inclusion of
+{lean}`A` exactly when it contains the inclusion of {lean}`B`. -/
 lemma morphismProperty_ι_iff_of_preimage_eq (W : MorphismProperty SSet.{u}) [W.RespectsIso]
     (e : X ≅ Y) {A : X.Subcomplex} {B : Y.Subcomplex} (h : A.preimage e.inv = B) :
     W A.ι ↔ W B.ι :=
@@ -128,8 +138,8 @@ lemma isoOfRangeEq_inv_comp : (isoOfRangeEq f g h).inv ≫ f = g := by
 
 end range
 
-/-- A map `f` factors through a monomorphism `g` exactly when the range of `f` is contained in that
-of `g`. -/
+/-- A map {lean}`f` factors through a monomorphism {lean}`g` exactly when the range of {lean}`f` is
+contained in that of {lean}`g`. -/
 lemma exists_comp_eq_iff_range_le (f : X ⟶ Z) (g : Y ⟶ Z) [Mono g] :
     (∃ a : X ⟶ Y, a ≫ g = f) ↔ range f ≤ range g := by
   refine ⟨?_, fun h ↦ ⟨lift f h ≫ inv (toRange g), ?_⟩⟩
@@ -139,8 +149,9 @@ lemma exists_comp_eq_iff_range_le (f : X ⟶ Z) (g : Y ⟶ Z) [Mono g] :
       rw [IsIso.inv_comp_eq, toRange_ι]
     rw [Category.assoc, hg, lift_ι]
 
-/-- If `A` lies in a subcomplex `C` of `B`, and `C` lies in `A`, then the inclusions of `A` into `C`
-and of `C` into `A` compose to the identity. -/
+/-- If {lean}`A` lies in a subcomplex {lean}`C` of {lean}`B`, and {lean}`C` lies in {lean}`A`, then
+the inclusions of {lean}`A` into {lean}`C` and of {lean}`C` into {lean}`A` compose to the identity.
+-/
 @[reassoc]
 lemma lift_lift_ι_comp_lift {A B : X.Subcomplex} {C : (B : SSet).Subcomplex}
     (h : range A.ι ≤ B) (h' : range (lift A.ι h) ≤ C)
@@ -154,10 +165,10 @@ lemma lift_ι_comp_homOfLE {A B : X.Subcomplex} (h : range A.ι ≤ B) (h' : B �
     lift A.ι h ≫ homOfLE h' = 𝟙 (A : SSet) := by
   rw [← cancel_mono A.ι, Category.assoc, homOfLE_ι, lift_ι, Category.id_comp]
 
-/-- Let `i : A ⟶ B` and `f : B ⟶ Z` be monomorphisms of simplicial sets, and let `S ≤ T` be the
-ranges of `i ≫ f` and of `f`. Then a class of morphisms respecting isomorphisms contains `i`
-exactly when it contains the inclusion of `S` into `T`: the two are isomorphic arrows, through
-`toRange (i ≫ f)` and `toRange f`. -/
+/-- Let $`i : A \longrightarrow B` and $`f : B \longrightarrow Z` be monomorphisms of simplicial
+sets, and let $`S \le T` be the ranges of $`i \gg f` and of {lean}`f`. Then a class of morphisms
+respecting isomorphisms contains {lean}`i` exactly when it contains the inclusion of {name}`S` into
+{lean}`T`: the two are isomorphic arrows, through {lean}`toRange (i ≫ f)` and {lean}`toRange f`. -/
 lemma morphismProperty_iff_homOfLE_of_range_eq (W : MorphismProperty SSet.{u}) [W.RespectsIso]
     {A B : SSet.{u}} (i : A ⟶ B) (f : B ⟶ Z) [Mono i] [Mono f] {S T : Z.Subcomplex} (hST : S ≤ T)
     (hS : range (i ≫ f) = S) (hT : range f = T) :
@@ -173,14 +184,15 @@ lemma preimage_eq_subfunctor_preimage (A : X.Subcomplex) (p : Y ⟶ X) :
     A.preimage p = Subfunctor.preimage A p :=
   Subfunctor.ext (funext fun n ↦ by rw [preimage_obj, Subfunctor.preimage_obj])
 
-/-- `Subfunctor.fromPreimage A p` factors through `A.fromPreimage p` via `homOfLE`. -/
+/-- {lean}`Subfunctor.fromPreimage A p` factors through {lean}`A.fromPreimage p` via
+{name}`homOfLE`. -/
 @[simp]
 lemma homOfLE_fromPreimage (A : X.Subcomplex) (p : Y ⟶ X)
     (h : Subfunctor.preimage A p ≤ A.preimage p) :
     homOfLE h ≫ A.fromPreimage p = Subfunctor.fromPreimage A p :=
   hom_ext (by simp [Subfunctor.fromPreimage_ι])
 
-/-- The empty subcomplex has no simplices: it has dimension `< 0`. -/
+/-- The empty subcomplex has no simplices: it has dimension $`< 0`. -/
 @[simp]
 lemma not_nonempty_bot : ¬ ((⊥ : X.Subcomplex) : SSet.{u}).Nonempty :=
   (notNonempty_iff_hasDimensionLT_zero _).2 inferInstance

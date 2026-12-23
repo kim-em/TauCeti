@@ -10,48 +10,57 @@ public import TauCeti.AlgebraicTopology.Singular.Additivity
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Products
 import TauCeti.Algebra.Homology.ComplexShape.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of relative cubical chains
 
-Let maps `f i : Pᵢ ⟶ X` exhibit a topological pair `X` as the coproduct in `TopPair` of a family
-of pairs `Pᵢ = (Xᵢ, Aᵢ)`, as for the disjoint union `∐ᵢ (Xᵢ, Aᵢ)`. Relative normalized cubical
-homology carries this cofan to a coproduct cofan in every degree
-(`TopPair.isColimitCofanCubicalHomologyOfIsColimit`): the maps `Hₙ(Pᵢ) ⟶ Hₙ(X)` induced by the
-`f i` exhibit `Hₙ(X)` as the direct sum of the `Hₙ(Pᵢ)`. This is transported from the additivity
-of relative singular homology (`TopPair.isColimitCofanSingularHomologyOfIsColimit`) along the
-natural comparison of relative cubical and singular homology (`TopPair.singularCubicalHomologyIso`).
+Let maps $`f i : P_i \longrightarrow X` exhibit a topological pair $`X` as the coproduct in
+{name}`TopPair` of a family of pairs $`P_i = (X_i, A_i)`, as for the disjoint union
+$`\coprod_i (X_i, A_i)`. Relative normalized cubical homology carries this cofan to a coproduct
+cofan in every degree ({forward}`TopPair.isColimitCofanCubicalHomologyOfIsColimit`): the maps
+$`H_n(P_i) \longrightarrow H_n(X)` induced by the $`f(i)` exhibit $`H_n(X)` as the direct sum of the
+$`H_n(P_i)`. This is transported from the additivity of relative singular homology
+({name}`TopPair.isColimitCofanSingularHomologyOfIsColimit`) along the natural comparison of relative
+cubical and singular homology ({name}`TopPair.singularCubicalHomologyIso`).
 
-On chains this says that the map `⨁ᵢ N(Pᵢ) ⟶ N(X)` out of the coproduct of the relative cubical
-chain complexes, given on the summand of `i` by `f i`, is a quasi-isomorphism
-(`TopPair.quasiIso_sigmaDesc_cubicalChainComplexMap`). Chain-level comparisons over the cells of a
-CW complex, such as those of Brown's twisted tensor products, assemble the cells in this form.
+On chains this says that the map $`\bigoplus_i N(P_i) \longrightarrow N(X)` out of the coproduct of
+the relative cubical chain complexes, given on the summand of $`i` by $`f(i)`, is a
+quasi-isomorphism ({forward}`TopPair.quasiIso_sigmaDesc_cubicalChainComplexMap`). Chain-level
+comparisons over the cells of a CW complex, such as those of Brown's twisted tensor products,
+assemble the cells in this form.
 
-Given identifications `Mᵢ ≃ₗ[k] Hₙ(Pᵢ; k)`, additivity assembles them into an identification
-`⨁ᵢ Mᵢ ≃ₗ[k] Hₙ(X; k)` (`TopPair.cubicalHomologyDirectSumEquiv`), given on the summand of `i` by the
-map induced by `f i` (`TopPair.cubicalHomologyDirectSumEquiv_lof`). This is how a computation of
-the relative homology over one cell, such as the homology of a fibre over the cell, becomes the
-computation over all cells of a given dimension. In particular `Hₙ(X; k)` vanishes when every
-`Hₙ(Pᵢ; k)` does (`TopPair.isZero_cubicalHomology_of_isColimit`).
+Given identifications $`M_i \simeq_{k} H_n(P_i; k)`, additivity assembles them into an
+identification $`\bigoplus_i M_i \simeq_{k} H_n(X; k)`
+({forward}`TopPair.cubicalHomologyDirectSumEquiv`), given on the summand of $`i` by the map induced
+by $`f(i)` ({forward}`TopPair.cubicalHomologyDirectSumEquiv_lof`). This is how a computation of the
+relative homology over one cell, such as the homology of a fibre over the cell, becomes the
+computation over all cells of a given dimension. In particular $`H_n(X; k)` vanishes when every
+$`H_n(P_i; k)` does ({forward}`TopPair.isZero_cubicalHomology_of_isColimit`).
 
 ## Main results
 
-* `TopPair.isColimitCofanCubicalHomologyOfIsColimit`: additivity of relative cubical homology.
-* `TopPair.cubicalHomologyDirectSumEquiv`: the identification `⨁ᵢ Mᵢ ≃ₗ[k] Hₙ(X; k)` assembled
-  from identifications `Mᵢ ≃ₗ[k] Hₙ(Pᵢ; k)`.
-* `TopPair.isZero_cubicalHomology_of_isColimit`: the relative homology of a coproduct of pairs
-  vanishes in every degree in which that of each summand does.
-* `TopPair.quasiIso_sigmaDesc_cubicalChainComplexMap`: additivity of relative cubical chains, up to
-  quasi-isomorphism.
-* `TopPair.exists_d_eq_of_sum_sub_d_mem_range`, `TopPair.exists_sub_sum_sub_d_mem_range`: an
-  identification `⨁ᵢ H_q(K) ≃ₗ[k] Hₙ(X; k)` whose values are represented by given chains is
+* {forward}`TopPair.isColimitCofanCubicalHomologyOfIsColimit`: additivity of relative cubical
+  homology.
+* {forward}`TopPair.cubicalHomologyDirectSumEquiv`: the identification
+  $`\bigoplus_i M_i \simeq_{k} H_n(X; k)` assembled from identifications
+  $`M_i \simeq_{k} H_n(P_i; k)`.
+* {forward}`TopPair.isZero_cubicalHomology_of_isColimit`: the relative homology of a coproduct of
+  pairs vanishes in every degree in which that of each summand does.
+* {forward}`TopPair.quasiIso_sigmaDesc_cubicalChainComplexMap`: additivity of relative cubical
+  chains, up to quasi-isomorphism.
+* {forward}`TopPair.exists_d_eq_of_sum_sub_d_mem_range`,
+  {forward}`TopPair.exists_sub_sum_sub_d_mem_range`: an identification
+  $`\bigoplus_i H_q(K) \simeq_{k} H_n(X; k)` whose values are represented by given chains is
   injective and surjective on chains.
 
 ## References
 
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Princeton, 1952,
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Princeton, 1952,
   Chapters I–III, the additivity axiom.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -66,10 +75,12 @@ variable (k : Type u) [Ring k]
 
 variable {ι : Type u} {P : ι → TopPair.{u}} {X : TopPair.{u}} {f : ∀ i, P i ⟶ X}
 
-/-- **Additivity of relative cubical homology.** Relative normalized cubical homology carries every
+/-- *Additivity of relative cubical homology.* Relative normalized cubical homology carries every
 coproduct cofan of topological pairs to a coproduct cofan in every degree: if the maps
-`f i : Pᵢ ⟶ X` exhibit `X` as the coproduct of the `Pᵢ` in `TopPair`, the maps
-`Hₙ(Pᵢ; k) ⟶ Hₙ(X; k)` they induce exhibit `Hₙ(X; k)` as the coproduct of the `Hₙ(Pᵢ; k)`. -/
+$`f i : P_i \longrightarrow X` exhibit {lean}`X` as the coproduct of the $`P_i` in {name}`TopPair`,
+the maps $`H_n(P_i; k) \longrightarrow H_n(X; k)` they induce exhibit $`H_n(X; k)` as the coproduct
+of the $`H_n(P_i; k)`.
+-/
 noncomputable def isColimitCofanCubicalHomologyOfIsColimit (hc : IsColimit (Cofan.mk X f))
     (n : ℕ) :
     IsColimit (Cofan.mk ((X.cubicalChainComplex k).homology n)
@@ -90,10 +101,10 @@ noncomputable def isColimitCofanCubicalHomologyOfIsColimit (hc : IsColimit (Cofa
     infer_instance
   Cofan.isColimitOfIsIsoSigmaDesc (hc := this) _
 
-/-- **Additivity of relative cubical chains.** If the maps `f i : Pᵢ ⟶ X` exhibit `X` as the
-coproduct of the topological pairs `Pᵢ`, the map `⨁ᵢ N(Pᵢ) ⟶ N(X)` out of the coproduct of the
-relative normalized cubical chain complexes, given on the summand of `i` by `f i`, is a
-quasi-isomorphism. -/
+/-- *Additivity of relative cubical chains.* If the maps $`f i : P_i \longrightarrow X` exhibit
+{lean}`X` as the coproduct of the topological pairs $`P_i`, the map
+$`\bigoplus_i N(P_i) \longrightarrow N(X)` out of the coproduct of the relative normalized cubical
+chain complexes, given on the summand of $`i` by $`f(i)`, is a quasi-isomorphism. -/
 theorem quasiIso_sigmaDesc_cubicalChainComplexMap (hc : IsColimit (Cofan.mk X f)) :
     QuasiIso (Sigma.desc fun i ↦ cubicalChainComplexMap k (f i)) :=
   (quasiIso_iff _).2 fun n ↦
@@ -115,13 +126,13 @@ open scoped DirectSum
 variable [DecidableEq ι] {M : ι → ModuleCat.{u} k} (hc : IsColimit (Cofan.mk X f)) (n : ℕ)
   (e : ∀ i, M i ≃ₗ[k] ((P i).cubicalChainComplex k).homology n)
 
-/-- The map `Mᵢ ⟶ Hₙ(X; k)`: the identification of `Mᵢ` with `Hₙ(Pᵢ; k)`, followed by the map
-induced by `f i`. -/
+/-- The map $`M_i \longrightarrow H_n(X; k)`: the identification of $`M_i` with $`H_n(P_i; k)`,
+followed by the map induced by {lean}`f i`. -/
 private noncomputable def cubicalHomologyLeg (i : ι) : M i ⟶ (X.cubicalChainComplex k).homology n :=
   (e i).toModuleIso.hom ≫ HomologicalComplex.homologyMap (cubicalChainComplexMap k (f i)) n
 
 include hc in
-/-- The maps `Mᵢ ⟶ Hₙ(X; k)` exhibit `Hₙ(X; k)` as a coproduct of the `Mᵢ`. -/
+/-- The maps $`M_i \longrightarrow H_n(X; k)` exhibit $`H_n(X; k)` as a coproduct of the $`M_i`. -/
 private noncomputable def isColimitCofanCubicalHomologyLeg :
     IsColimit (Cofan.mk ((X.cubicalChainComplex k).homology n)
       (cubicalHomologyLeg (f := f) k n e)) :=
@@ -138,17 +149,18 @@ private noncomputable def isColimitCofanCubicalHomologyLeg :
     infer_instance
   Cofan.isColimitOfIsIsoSigmaDesc (hc := this) _
 
-/-- **The relative cubical homology of a coproduct of pairs as a direct sum.** If the maps
-`f i : Pᵢ ⟶ X` exhibit `X` as the coproduct of the topological pairs `Pᵢ`, identifications
-`Mᵢ ≃ₗ[k] Hₙ(Pᵢ; k)` assemble to an identification `⨁ᵢ Mᵢ ≃ₗ[k] Hₙ(X; k)`, given on the summand
-of `i` by the map induced by `f i` (`TopPair.cubicalHomologyDirectSumEquiv_lof`). -/
+/-- *The relative cubical homology of a coproduct of pairs as a direct sum.* If the maps
+$`f i : P_i \longrightarrow X` exhibit {lean}`X` as the coproduct of the topological pairs $`P_i`,
+identifications $`M_i \simeq_{k} H_n(P_i; k)` assemble to an identification
+$`\bigoplus_i M_i \simeq_{k} H_n(X; k)`, given on the summand of $`i` by the map induced by $`f(i)`
+({forward}`TopPair.cubicalHomologyDirectSumEquiv_lof`). -/
 noncomputable def cubicalHomologyDirectSumEquiv :
     (⨁ i, M i) ≃ₗ[k] (X.cubicalChainComplex k).homology n :=
   ((ModuleCat.coproductCoconeIsColimit M).coconePointUniqueUpToIso
     (isColimitCofanCubicalHomologyLeg k hc n e)).toLinearEquiv
 
-/-- On the summand of `i`, `TopPair.cubicalHomologyDirectSumEquiv` is the identification of `Mᵢ`
-with `Hₙ(Pᵢ; k)` followed by the map induced by `f i`. -/
+/-- On the summand of {lean}`i`, {name}`TopPair.cubicalHomologyDirectSumEquiv` is the identification
+of $`M_i` with $`H_n(P_i; k)` followed by the map induced by {lean}`f i`. -/
 @[simp]
 theorem cubicalHomologyDirectSumEquiv_lof (i : ι) (x : M i) :
     cubicalHomologyDirectSumEquiv k hc n e (DirectSum.lof k ι (fun i ↦ M i) i x) =
@@ -168,10 +180,10 @@ variable {k} {Y : TopPair.{u}} {κ : Type*} [DecidableEq κ] {K : ChainComplex (
   {q n : ℕ} (e : (⨁ _ : κ, K.homology q) ≃ₗ[k] (Y.cubicalChainComplex k).homology n)
   (c : κ → K.X q → ((normalizedCubicalChainComplex k).obj Y.fst).X n)
 
-/-- **Injectivity of a direct-sum description of relative homology, on chains.** Let
-`e : ⨁ᵢ H_q(K) ≃ Hₙ(X, A)` send the class of a `q`-cycle `z` of `K` in the summand of `i` to the
-class represented by the chain `c i z`. If `∑ᵢ c i aᵢ` is a relative boundary, for `q`-cycles `aᵢ`
-of `K`, then every `aᵢ` is a boundary. -/
+/-- *Injectivity of a direct-sum description of relative homology, on chains.* Let
+$`e : \bigoplus_i H_q(K) \simeq H_n(X, A)` send the class of a {lean}`q`-cycle $`z` of {lean}`K` in
+the summand of {lean}`i` to the class represented by the chain $`c(i, z)`. If $`\sum_i c(i, a_i)` is
+a relative boundary, for {lean}`q`-cycles $`a_i` of {lean}`K`, then every $`a_i` is a boundary. -/
 theorem exists_d_eq_of_sum_sub_d_mem_range
     (hc : ∀ i (z : K.cycles q), Y.IsCubicalRepresentative k (c i (K.iCycles q z))
       (e (DirectSum.lof k κ _ i (K.homologyπ q z))))
@@ -196,10 +208,11 @@ theorem exists_d_eq_of_sum_sub_d_mem_range
   have := congrArg (K.iCycles q) ha'
   rwa [HomologicalComplex.moduleCat_iCycles_toCycles_apply, hz] at this
 
-/-- **Surjectivity of a direct-sum description of relative homology, on chains.** Let
-`e : ⨁ᵢ H_q(K) ≃ Hₙ(X, A)` send the class of a `q`-cycle `z` of `K` in the summand of `i` to the
-class represented by the chain `c i z`. Every relative `n`-cycle is, up to a relative boundary,
-`∑ᵢ c i aᵢ` for finitely many `q`-cycles `aᵢ` of `K`. -/
+/-- *Surjectivity of a direct-sum description of relative homology, on chains.* Let
+$`e : \bigoplus_i H_q(K) \simeq H_n(X, A)` send the class of a {lean}`q`-cycle $`z` of {lean}`K` in
+the summand of $`i` to the class represented by the chain $`c(i, z)`. Every relative {lean}`n`-cycle
+is, up to a relative boundary, $`\sum_i c(i, a_i)` for finitely many {lean}`q`-cycles $`a_i` of
+{lean}`K`. -/
 theorem exists_sub_sum_sub_d_mem_range
     (hc : ∀ i (z : K.cycles q), Y.IsCubicalRepresentative k (c i (K.iCycles q z))
       (e (DirectSum.lof k κ _ i (K.homologyπ q z))))

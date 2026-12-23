@@ -8,64 +8,74 @@ module
 public import Mathlib.Algebra.Homology.QuasiIso
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Models
 public import TauCeti.AlgebraicTopology.Singular.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison of cubical and simplicial singular chains
 
 The normalized cubical chains and the simplicial singular chains of a topological space are
-naturally chain homotopy equivalent (`TauCeti.cubicalSingularHomotopyEquiv`).  Both comparison
-maps and both homotopies come from the method of acyclic models
-(`TauCeti.Algebra.Homology.AcyclicModels`): each functor is free on
-models, the topological simplices for the simplicial chains and the cubes for the cubical ones,
-and each is acyclic on every contractible space
-(`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Models`).  In degree zero the comparison
-maps send a point to the same point, so they are compatible with the augmentations.
+naturally chain homotopy equivalent ({forward}`TauCeti.cubicalSingularHomotopyEquiv`). Both
+comparison maps and both homotopies come from the method of acyclic models
+({module}`TauCeti.Algebra.Homology.AcyclicModels`): each functor is free on models, the topological
+simplices for the simplicial chains and the cubes for the cubical ones, and each is acyclic on every
+contractible space ({module}`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Models`). In
+degree zero the comparison maps send a point to the same point, so they are compatible with the
+augmentations.
 
 This is the comparison through which the consequences of the simplicial theory (homotopy
 invariance, the long exact sequence of a pair, excision) are transported to cubical chains.
 
 ## Main definitions
 
-* `TauCeti.singularToCubical k`: the natural chain map from simplicial to normalized cubical
-  singular chains.
-* `TauCeti.cubicalToSingular k`: the natural chain map back.
-* `TauCeti.cubicalSingularHomotopyEquiv k X`: the chain homotopy equivalence they form.
-* `TauCeti.cubicalToSingularGen k n`, `TauCeti.singularToCubicalGen k n`: the images of the
-  identity cube of the model `Iⁿ` and of the identity simplex of the model `Δⁿ` under the
-  comparison maps.
-* `TauCeti.singularCubicalHomologyIso k X n`, `TauCeti.singularCubicalHomologyNatIso k n`: cubical
-  singular homology is naturally isomorphic to singular homology.
-* `TauCeti.cubicalCycleOfPoint k x`: the point cube at `x`, as a cubical cycle of degree zero.
+* {forward}`TauCeti.singularToCubical` applied to $`k`: the natural chain map from simplicial to
+  normalized cubical singular chains.
+* {forward}`TauCeti.cubicalToSingular` applied to $`k`: the natural chain map back.
+* {forward}`TauCeti.cubicalSingularHomotopyEquiv` applied to $`k` and $`X`: the chain homotopy
+  equivalence they form.
+* {forward}`TauCeti.cubicalToSingularGen` applied to $`k` and $`n`,
+  {forward}`TauCeti.singularToCubicalGen` applied to $`k` and $`n`: the images of the identity cube
+  of the model $`I^n` and of the identity simplex of the model $`\Delta^n` under the comparison
+  maps.
+* {forward}`TauCeti.singularCubicalHomologyIso` applied to $`k`, $`X` and $`n`,
+  {forward}`TauCeti.singularCubicalHomologyNatIso` applied to $`k` and $`n`: cubical singular
+  homology is naturally isomorphic to singular homology.
+* {forward}`TauCeti.cubicalCycleOfPoint` applied to $`k` and $`x`: the point cube at $`x`, as a
+  cubical cycle of degree zero.
 
 ## Main results
 
-* `TauCeti.cubicalToSingular_app_f_map` and `TauCeti.singularChains_d_cubicalToSingular`:
-  naturality on normalized chains and compatibility with the boundary.
+* {forward}`TauCeti.cubicalToSingular_app_f_map` and
+  {forward}`TauCeti.singularChains_d_cubicalToSingular`: naturality on normalized chains and
+  compatibility with the boundary.
 
-* `TauCeti.singularToCubical_app_f_simplexChain` and `TauCeti.cubicalToSingular_app_f_ofCube`: the
-  comparison maps send a simplex, respectively a cube, to the image of the model generator under
-  it, regarded as a map from the model.
-* `TauCeti.singularToCubicalCompHomotopy_hom_simplexChain` and
-  `TauCeti.cubicalToSingularCompHomotopy_hom_ofCube`: the natural homotopies, on a simplex or a
-  cube, are the images of their values on the model generators.
-* `TauCeti.cubicalAugment_singularToCubical` and `TauCeti.singularAugment_cubicalToSingular`: the
-  comparison maps are compatible with the augmentations.
-* `TauCeti.singularToCubical_app_f_zero_simplexChain` and
-  `TauCeti.cubicalToSingular_app_f_zero_ofCube`: in degree zero the comparison maps send a point
-  to the same point.
-* `TauCeti.cubicalToSingularGen_zero` and `TauCeti.singularToCubicalGen_zero`: in degree zero the
-  model generators are the point simplex and the point cube.
-* `TauCeti.singularCubicalHomologyIso_hom_singularHomology₀Section`: on homology in degree zero the
-  comparison sends the class of a point to the class of the point cube.
-* `TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubicalCycleOfPoint`: conversely, the inverse
-  comparison sends the class of the point cube to the class of the point.
-* `TauCeti.TopCat.isIso_singularHomologyMap_of_quasiIso`: a map inducing a quasi-isomorphism of
-  normalized cubical chains induces isomorphisms on singular homology.
+* {forward}`TauCeti.singularToCubical_app_f_simplexChain` and
+  {forward}`TauCeti.cubicalToSingular_app_f_ofCube`: the comparison maps send a simplex,
+  respectively a cube, to the image of the model generator under it, regarded as a map from the
+  model.
+* {forward}`TauCeti.singularToCubicalCompHomotopy_hom_simplexChain` and
+  {forward}`TauCeti.cubicalToSingularCompHomotopy_hom_ofCube`: the natural homotopies, on a simplex
+  or a cube, are the images of their values on the model generators.
+* {forward}`TauCeti.cubicalAugment_singularToCubical` and
+  {forward}`TauCeti.singularAugment_cubicalToSingular`: the comparison maps are compatible with the
+  augmentations.
+* {forward}`TauCeti.singularToCubical_app_f_zero_simplexChain` and
+  {forward}`TauCeti.cubicalToSingular_app_f_zero_ofCube`: in degree zero the comparison maps send a
+  point to the same point.
+* {forward}`TauCeti.cubicalToSingularGen_zero` and {forward}`TauCeti.singularToCubicalGen_zero`: in
+  degree zero the model generators are the point simplex and the point cube.
+* {forward}`TauCeti.singularCubicalHomologyIso_hom_singularHomology₀Section`: on homology in degree
+  zero the comparison sends the class of a point to the class of the point cube.
+* {forward}`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubicalCycleOfPoint`: conversely, the
+  inverse comparison sends the class of the point cube to the class of the point.
+* {forward}`TauCeti.TopCat.isIso_singularHomologyMap_of_quasiIso`: a map inducing a
+  quasi-isomorphism of normalized cubical chains induces isomorphisms on singular homology.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
-* S. Eilenberg and S. Mac Lane, *Acyclic models*, Amer. J. Math. 75 (1953).
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
+* S. Eilenberg and S. Mac Lane, _Acyclic models_, Amer. J. Math. 75 (1953).
 -/
 
 public section
@@ -84,14 +94,14 @@ variable {k : Type u} [Ring k]
 
 variable (k)
 
-/-- **The comparison map from normalized cubical to simplicial singular chains**: the natural
+/-- *The comparison map from normalized cubical to simplicial singular chains*: the natural
 chain map sending a point to the same point, built by acyclic models. -/
 def cubicalToSingular : normalizedCubicalChainComplex.{u} k ⟶ singularChains k :=
   (cubicalModelPresentation k).chainMap (isAcyclicOn_singularChains_cubicalModelPresentation k)
     (fun X x ↦ cubicalAugment_d X x) (cubicalToSingularGen₀ k)
     (singularAugment_extend_cubicalToSingularGen₀ k)
 
-/-- **The comparison map from simplicial singular to normalized cubical chains**: the natural
+/-- *The comparison map from simplicial singular to normalized cubical chains*: the natural
 chain map sending a point to the same point, built by acyclic models. -/
 def singularToCubical : singularChains k ⟶ normalizedCubicalChainComplex.{u} k :=
   (singularModelPresentation k).chainMap
@@ -135,20 +145,20 @@ def cubicalToSingularCompHomotopy (X : TopCat.{u}) :
         NatTrans.id_app, HomologicalComplex.id_f, ModuleCat.id_apply]
       rw [cubicalAugment_singularToCubical, singularAugment_cubicalToSingular]) X
 
-/-- The homotopy `singularToCubicalCompHomotopy` is natural. -/
+/-- The homotopy {name}`singularToCubicalCompHomotopy` is natural. -/
 theorem singularToCubicalCompHomotopy_hom_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (i j : ℕ) :
     ((singularChains k).map f).f i ≫ (singularToCubicalCompHomotopy k Y).hom i j =
       (singularToCubicalCompHomotopy k X).hom i j ≫ ((singularChains k).map f).f j :=
   AcyclicModels.ModelPresentation.homotopy_hom_naturality _ _ _ _ _ f i j
 
-/-- The homotopy `cubicalToSingularCompHomotopy` is natural. -/
+/-- The homotopy {name}`cubicalToSingularCompHomotopy` is natural. -/
 theorem cubicalToSingularCompHomotopy_hom_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (i j : ℕ) :
     ((normalizedCubicalChainComplex k).map f).f i ≫ (cubicalToSingularCompHomotopy k Y).hom i j =
       (cubicalToSingularCompHomotopy k X).hom i j ≫
         ((normalizedCubicalChainComplex k).map f).f j :=
   AcyclicModels.ModelPresentation.homotopy_hom_naturality _ _ _ _ _ f i j
 
-/-- **Cubical and simplicial singular chains are naturally chain homotopy equivalent.** -/
+/-- *Cubical and simplicial singular chains are naturally chain homotopy equivalent.* -/
 def cubicalSingularHomotopyEquiv (X : TopCat.{u}) :
     HomotopyEquiv ((singularChains k).obj X) ((normalizedCubicalChainComplex k).obj X) where
   hom := (singularToCubical k).app X
@@ -170,7 +180,7 @@ variable {k}
 
 /-! ### The comparison maps in degree zero -/
 
-/-- **The comparison map to cubical chains sends a point to the point cube.** -/
+/-- *The comparison map to cubical chains sends a point to the point cube.* -/
 theorem singularToCubical_app_f_zero_simplexChain {X : TopCat.{u}}
     (σ : (TopCat.toSSet.obj X) _⦋0⦌) :
     ((singularToCubical k).app X).f 0 (simplexChain σ 1) =
@@ -186,7 +196,7 @@ theorem singularToCubical_app_f_zero_simplexChain {X : TopCat.{u}}
     exact (congrArg σ.down.hom
       (Subsingleton.elim (α := SimplexCategory.toTop.{u}.obj ⦋0⦌) _ default)).trans rfl)
 
-/-- **The comparison map to simplicial chains sends a point cube to the point.** -/
+/-- *The comparison map to simplicial chains sends a point cube to the point.* -/
 theorem cubicalToSingular_app_f_zero_ofCube {X : TopCat.{u}} (x : X) :
     ((cubicalToSingular k).app X).f 0
         (NormalizedCubicalChain.ofCube X k (SingularCube.point x)) =
@@ -200,7 +210,7 @@ theorem cubicalToSingular_app_f_zero_ofCube {X : TopCat.{u}} (x : X) :
     (cubeToHom (SingularCube.point x)) (cubeModelPoint.{u})).trans ?_)
   exact congrArg _ ((cubeToHom_apply _ _).trans (SingularCube.point_apply _ _))
 
-/-- The comparison map to simplicial chains sends any `0`-cube to the chain of its point. -/
+/-- The comparison map to simplicial chains sends any $`0`-cube to the chain of its point. -/
 theorem cubicalToSingular_app_f_zero_ofZeroCube {X : TopCat.{u}} (c : SingularCube X 0) :
     ((cubicalToSingular k).app X).f 0 (NormalizedCubicalChain.ofCube X k c) =
       simplexChain (TopCat.toSSetObj₀Equiv.symm (c fun i ↦ i.elim0)) (1 : k) := by
@@ -240,13 +250,13 @@ section ModelChains
 variable (k)
 
 /-- The image, under the comparison with simplicial chains, of the identity cube of the model
-`Iⁿ`. -/
+$`I^n`. -/
 def cubicalToSingularGen (n : ℕ) : ((singularChains k).obj (cubeModel.{u} n)).X n :=
   ((cubicalToSingular k).app (cubeModel.{u} n)).f n
     (NormalizedCubicalChain.ofCube (cubeModel.{u} n) k (upCube n))
 
-/-- The image, under the comparison with simplicial chains, of the subcube `upCube n ∘ ι` of the
-model `Iⁿ`. -/
+/-- The image, under the comparison with simplicial chains, of the subcube {lean}`upCube n ∘ ι` of
+the model $`I^n`. -/
 def cubicalToSingularSubcube (n : ℕ) {m : ℕ} (ι : C(Fin m → unitInterval, Fin n → unitInterval)) :
     ((singularChains k).obj (cubeModel.{u} n)).X m :=
   ((cubicalToSingular k).app (cubeModel.{u} n)).f m
@@ -261,8 +271,8 @@ theorem cubicalToSingular_app_f_ofCube {X : TopCat.{u}} {n : ℕ} (c : SingularC
   rw [cubeToHom_hom_comp_upCube] at h
   exact h.symm
 
-/-- In degree zero, the model generator of the comparison to simplicial chains is the `0`-simplex
-at the unique point of the `0`-cube. -/
+/-- In degree zero, the model generator of the comparison to simplicial chains is the $`0`-simplex
+at the unique point of the $`0`-cube. -/
 @[simp]
 theorem cubicalToSingularGen_zero :
     cubicalToSingularGen k 0 =
@@ -296,7 +306,7 @@ theorem singularChains_map_cubicalToSingularSubcube {n m p : ℕ}
   rw [singularChains_map_cubicalToSingular, ← ContinuousMap.comp_assoc,
     cubeToHom_hom_comp_upCube, ContinuousMap.comp_assoc]
 
-/-- The boundary of the image of the identity cube of the model `Iⁿ⁺¹` is the alternating sum of
+/-- The boundary of the image of the identity cube of the model $`I^{n+1}` is the alternating sum of
 the images of its faces. -/
 theorem singularChains_d_cubicalToSingularGen (n : ℕ) :
     ((singularChains k).obj (cubeModel.{u} (n + 1))).d (n + 1) n
@@ -313,7 +323,7 @@ theorem singularChains_d_cubicalToSingularGen (n : ℕ) :
     (Finset.sum_congr rfl fun i _ ↦ (map_smul _ _ _).trans (congrArg _ (map_sub _ _ _)))
 
 /-- The image, under the comparison with cubical chains, of the identity simplex of the model
-`Δⁿ`. -/
+$`\Delta^n`. -/
 def singularToCubicalGen (n : ℕ) :
     ((normalizedCubicalChainComplex k).obj (simplexModel.{u} n)).X n :=
   ((singularToCubical k).app (simplexModel.{u} n)).f n (simplexChain (idSimplex n) 1)
@@ -335,8 +345,9 @@ theorem singularToCubical_app_f_simplexChain {X : TopCat.{u}} {n : ℕ}
   -- Composites of `ModuleCat` morphisms are composites of linear maps by definition.
   exact h
 
-/-- The chain homotopy `singularToCubicalCompHomotopy` evaluated on a simplex is the image of its
-value on the identity simplex of the model under the simplex, regarded as a map from the model. -/
+/-- The chain homotopy {name}`singularToCubicalCompHomotopy` evaluated on a simplex is the image of
+its value on the identity simplex of the model under the simplex, regarded as a map from the model.
+-/
 theorem singularToCubicalCompHomotopy_hom_simplexChain {X : TopCat.{u}} {n : ℕ}
     (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
     ((singularToCubicalCompHomotopy k X).hom n (n + 1)) (simplexChain σ 1) =
@@ -351,7 +362,7 @@ theorem singularToCubicalCompHomotopy_hom_simplexChain {X : TopCat.{u}} {n : ℕ
     rw [singularChains_map_f_simplexChain, toSSet_map_down_idSimplex]
   exact (congrArg ((singularToCubicalCompHomotopy k X).hom n (n + 1)).hom e.symm).trans h
 
-/-- The chain homotopy `cubicalToSingularCompHomotopy` evaluated on a cube is the image of its
+/-- The chain homotopy {name}`cubicalToSingularCompHomotopy` evaluated on a cube is the image of its
 value on the identity cube of the model under the cube, regarded as a map from the model. -/
 theorem cubicalToSingularCompHomotopy_hom_ofCube {X : TopCat.{u}} {n : ℕ} (c : SingularCube X n) :
     ((cubicalToSingularCompHomotopy k X).hom n (n + 1)) (NormalizedCubicalChain.ofCube X k c) =
@@ -370,7 +381,7 @@ theorem cubicalToSingularCompHomotopy_hom_ofCube {X : TopCat.{u}} {n : ℕ} (c :
   exact (congrArg ((cubicalToSingularCompHomotopy k X).hom n (n + 1)).hom e.symm).trans h
 
 /-- In degree zero, the model generator of the comparison to cubical chains is the point cube at the
-vertex of the `0`-simplex. -/
+vertex of the $`0`-simplex. -/
 @[simp]
 theorem singularToCubicalGen_zero :
     singularToCubicalGen k 0 = NormalizedCubicalChain.ofCube (simplexModel.{u} 0) k
@@ -392,7 +403,7 @@ instance (X : TopCat.{u}) : QuasiIso ((cubicalToSingular k).app X) := by
   infer_instance
 
 variable (k) in
-/-- **Cubical singular homology is singular homology**: the isomorphism induced by the comparison
+/-- *Cubical singular homology is singular homology*: the isomorphism induced by the comparison
 of cubical and simplicial chains. -/
 def singularCubicalHomologyIso (X : TopCat.{u}) (n : ℕ) :
     ((singularChains k).obj X).homology n ≅ ((normalizedCubicalChainComplex k).obj X).homology n :=
@@ -413,8 +424,8 @@ theorem singularCubicalHomologyIso_inv (X : TopCat.{u}) (n : ℕ) :
   rfl
 
 variable (k) in
-/-- On a coproduct, the sum of the comparisons `TauCeti.singularCubicalHomologyIso` is the sum of
-the maps induced on homology by `TauCeti.singularToCubical`. -/
+/-- On a coproduct, the sum of the comparisons {name}`TauCeti.singularCubicalHomologyIso` is the sum
+of the maps induced on homology by {name}`TauCeti.singularToCubical`. -/
 theorem sigmaMapIso_singularCubicalHomologyIso_hom {J : Type u} (Z : J → TopCat.{u}) (n : ℕ) :
     (Sigma.mapIso fun j ↦ singularCubicalHomologyIso k (Z j) n).hom =
       Limits.Sigma.map fun j ↦ HomologicalComplex.homologyMap ((singularToCubical k).app (Z j)) n :=
@@ -422,15 +433,16 @@ theorem sigmaMapIso_singularCubicalHomologyIso_hom {J : Type u} (Z : J → TopCa
 
 variable (k) in
 /-- On a coproduct, the sum of the inverses of the comparisons
-`TauCeti.singularCubicalHomologyIso` is the sum of the maps induced on homology by
-`TauCeti.cubicalToSingular`. -/
+{name}`TauCeti.singularCubicalHomologyIso` is the sum of the maps induced on homology by
+{name}`TauCeti.cubicalToSingular`. -/
 theorem sigmaMapIso_singularCubicalHomologyIso_inv {J : Type u} (Z : J → TopCat.{u}) (n : ℕ) :
     (Sigma.mapIso fun j ↦ singularCubicalHomologyIso k (Z j) n).inv =
       Limits.Sigma.map fun j ↦ HomologicalComplex.homologyMap ((cubicalToSingular k).app (Z j)) n :=
   Sigma.hom_ext _ _ fun j ↦ by simp
 
 variable (k) in
-/-- The point cube at `x`, as a cycle of degree zero of the normalized cubical chains of `X`. -/
+/-- The point cube at {lean}`x`, as a cycle of degree zero of the normalized cubical chains of
+{lean}`X`. -/
 def cubicalCycleOfPoint {X : TopCat.{u}} (x : X) :
     ((normalizedCubicalChainComplex k).obj X).cycles 0 :=
   HomologicalComplex.moduleCatCyclesMk _
@@ -448,8 +460,8 @@ theorem iCycles_cubicalCycleOfPoint {X : TopCat.{u}} (x : X) :
         (NormalizedCubicalChain.ofCube X k (SingularCube.point x)) :=
   HomologicalComplex.iCycles_moduleCatCyclesMk ..
 
-/-- The comparison of singular with normalized cubical homology sends the class of a point `x` in
-degree zero to the class of the point cube at `x`. -/
+/-- The comparison of singular with normalized cubical homology sends the class of a point {lean}`x`
+in degree zero to the class of the point cube at {lean}`x`. -/
 theorem singularCubicalHomologyIso_hom_singularHomology₀Section {X : TopCat.{u}} (x : X) :
     (singularCubicalHomologyIso k X 0).hom
         ((singularHomology₀Section (ModuleCat.of k k) x).hom 1) =
@@ -477,7 +489,7 @@ theorem singularCubicalHomologyIso_hom_singularHomology₀Section {X : TopCat.{u
     normalizedCubicalChainComplexXEquiv_symm_apply]
 
 /-- The comparison of normalized cubical with singular homology sends the class of the point cube
-at `x` in degree zero to the class of the point `x`. -/
+at {lean}`x` in degree zero to the class of the point {lean}`x`. -/
 theorem singularCubicalHomologyIso_inv_homologyπ_cubicalCycleOfPoint {X : TopCat.{u}} (x : X) :
     (singularCubicalHomologyIso k X 0).inv
         (((normalizedCubicalChainComplex k).obj X).homologyπ 0 (cubicalCycleOfPoint k x)) =
@@ -497,7 +509,7 @@ theorem singularCubicalHomologyIso_hom_naturality {X Y : TopCat.{u}} (f : X ⟶ 
     (singularToCubical k).naturality]
 
 variable (k) in
-/-- **Cubical singular homology is naturally isomorphic to singular homology**, as functors on
+/-- *Cubical singular homology is naturally isomorphic to singular homology*, as functors on
 topological spaces. -/
 def singularCubicalHomologyNatIso (n : ℕ) :
     singularChains k ⋙ HomologicalComplex.homologyFunctor _ _ n ≅

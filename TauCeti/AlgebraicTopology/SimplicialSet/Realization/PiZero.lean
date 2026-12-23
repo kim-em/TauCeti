@@ -10,34 +10,37 @@ public import Mathlib.Topology.Homotopy.TopCat.ZerothHomotopy
 public import TauCeti.AlgebraicTopology.SimplicialSet.Discrete
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.AlgebraicTopology.SimplicialSet.WeakEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of geometric realizations
 
-The connected components of a simplicial set `X` are the path components of its geometric
-realization `|X|` (`SSet.π₀EquivZerothHomotopy`): the unit `X ⟶ Sing |X|` of the
-realization–singular adjunction induces a bijection on connected components
-(`SSet.bijective_mapπ₀_unit`), and Mathlib identifies the connected components of `Sing |X|` with
-the path components of `|X|` (`TopCat.zerothHomotopyEquiv`). Injectivity comes from the
-continuous map from `|X|` to the discrete space `π₀ X` adjoint to `X ⟶ π₀ X`; surjectivity from
-writing `|X|` as the colimit of the realizations of the simplices of `X`, each of which is path
-connected.
+The connected components of a simplicial set $`X` are the path components of its geometric
+realization $`|X|` ({forward}`SSet.π₀EquivZerothHomotopy`): the unit
+$`X \longrightarrow \operatorname{Sing}|X|` of the realization–singular adjunction induces a
+bijection on connected components ({forward}`SSet.bijective_mapπ₀_unit`), and Mathlib identifies the
+connected components of $`\operatorname{Sing}|X|` with the path components of $`|X|`
+({name}`TopCat.zerothHomotopyEquiv`). Injectivity comes from the continuous map from $`|X|` to the
+discrete space $`\pi_0 X` adjoint to $`X \longrightarrow \pi_0 X`; surjectivity from writing $`|X|`
+as the colimit of the realizations of the simplices of $`X`, each of which is path connected.
 
-In particular every point of `|X|` is joined by a path to the point of a vertex
-(`SSet.exists_joined_toTopPoint`). So `|X|` is empty exactly when `X` has no vertices
-(`SSet.isEmpty_toTop`, `SSet.nonempty_toTop`), and has at most one point when `X` has at most
-one simplex in each dimension (`SSet.subsingleton_toTop`).
+In particular every point of $`|X|` is joined by a path to the point of a vertex
+({forward}`SSet.exists_joined_toTopPoint`). So $`|X|` is empty exactly when $`X` has no vertices
+({forward}`SSet.isEmpty_toTop`, {forward}`SSet.nonempty_toTop`), and has at most one point when $`X`
+has at most one simplex in each dimension ({forward}`SSet.subsingleton_toTop`).
 
 Consequently a weak equivalence of simplicial sets, a map whose realization is a weak homotopy
 equivalence, induces a bijection on connected components
-(`SSet.bijective_mapπ₀_of_weakEquivalence`). This is what makes a functor of simplicially
+({forward}`SSet.bijective_mapπ₀_of_weakEquivalence`). This is what makes a functor of simplicially
 enriched categories that is a weak equivalence on mapping simplicial sets fully faithful on
 homotopy categories. We also identify the realization of a constant simplicial set with the
-discrete topological space (`SSet.toTopConstIso`).
+discrete topological space ({forward}`SSet.toTopConstIso`).
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Section I.11.
 -/
 
@@ -59,13 +62,13 @@ end TauCeti.TopCat
 
 namespace SSet
 
-/-- The point of the geometric realization `|X|` given by a vertex `x` of `X`: the singular vertex
-`(sSetTopAdj.unit.app X).app _ x` of `|X|`. -/
+/-- The point of the geometric realization $`|X|` given by a vertex {lean}`x` of {lean}`X`: the
+singular vertex {lean}`(sSetTopAdj.unit.app X).app _ x` of $`|X|`. -/
 noncomputable def toTopPoint {X : SSet.{u}} (x : X _⦋0⦌) : |X| :=
   TopCat.toSSetObj₀Equiv ((sSetTopAdj.unit.app X).app _ x)
 
-/-- The point of a vertex is the point of that `0`-simplex at the unique barycentric coordinate
-on `Δ⁰`. -/
+/-- The point of a vertex is the point of that $`0`-simplex at the unique barycentric coordinate
+on $`\Delta^0`. -/
 lemma toTopPoint_eq_toTopObjMk {X : SSet.{u}} (x : X _⦋0⦌)
     (w : Convexity.StdSimplex ℝ (Fin 1)) : toTopPoint x = toTopObjMk x w := by
   rw [Subsingleton.elim w default, toTopPoint, toTopObjMk_def, TopCat.toSSetObj₀Equiv_apply]
@@ -107,14 +110,15 @@ variable (X : SSet.{u})
 
 section Discrete
 
-/-- The continuous map from the realization of the constant simplicial set on `S` to the discrete
-space `TopCat.discrete.obj S`, adjoint to the identification on `0`-simplices. -/
+/-- The continuous map from the realization of the constant simplicial set on {name}`S` to the
+discrete space {lean}`TopCat.discrete.obj S`, adjoint to the identification on $`0`-simplices. -/
 private noncomputable def toTopConstHom (S : Type u) :
     |(Functor.const SimplexCategoryᵒᵖ).obj S| ⟶ TopCat.discrete.obj S :=
   (sSetTopAdj.homEquiv _ (TopCat.discrete.obj S)).symm
     ((constHomEquiv S).symm fun s ↦ TopCat.toSSetObj₀Equiv (X := TopCat.discrete.obj S).symm s)
 
-/-- `toTopConstHom S` maps the realized vertex `toTopPoint s` back to `s`. -/
+/-- {lean}`toTopConstHom S` maps the realized vertex {forward_lean}`toTopPoint s` back to {lean}`s`.
+-/
 private lemma toTopConstHom_toTopPoint (S : Type u) (s : S) :
     toTopConstHom S (toTopPoint (X := (Functor.const SimplexCategoryᵒᵖ).obj S) s) = s := by
   have h := ConcreteCategory.congr_hom
@@ -133,8 +137,8 @@ private noncomputable def toTopConstInv (S : Type u) :
 private lemma toTopConstInv_apply (S : Type u) (s : S) :
     toTopConstInv S s = toTopPoint (X := (Functor.const SimplexCategoryᵒᵖ).obj S) s := (rfl)
 
-/-- Every point `toTopObjMk s w` in the realization of the constant simplicial set on `S` collapses
-to the vertex `toTopPoint s`. -/
+/-- Every point {forward_lean}`toTopObjMk s w` in the realization of the constant simplicial set on
+{name}`S` collapses to the vertex {forward_lean}`toTopPoint s`. -/
 @[simp] lemma toTopObjMk_const (S : Type u) {n : ℕ} (s : S)
     (w : Convexity.StdSimplex ℝ (Fin (n + 1))) :
     toTopObjMk (X := (Functor.const SimplexCategoryᵒᵖ).obj S) s w =
@@ -144,8 +148,8 @@ to the vertex `toTopPoint s`. -/
   conv_lhs => rw [hs]
   rw [toTopObjMk_map, ← toTopPoint_eq_toTopObjMk]
 
-/-- The geometric realization of the constant simplicial set on `S` is isomorphic in `TopCat` to
-the discrete topological space on `S`. -/
+/-- The geometric realization of the constant simplicial set on {name}`S` is isomorphic in
+{name}`TopCat` to the discrete topological space on {name}`S`. -/
 noncomputable def toTopConstIso (S : Type u) :
     |(Functor.const SimplexCategoryᵒᵖ).obj S| ≅ TopCat.discrete.obj S where
   hom := toTopConstHom S
@@ -165,8 +169,8 @@ noncomputable def toTopConstIso (S : Type u) :
 
 end Discrete
 
-/-- The continuous map from `|X|` to the discrete space `π₀ X` adjoint to the map from `X` to the
-discrete simplicial set on `π₀ X`. -/
+/-- The continuous map from $`|X|` to the discrete space {lean}`π₀ X` adjoint to the map from
+{lean}`X` to the discrete simplicial set on {lean}`π₀ X`. -/
 private noncomputable def toTopToπ₀ : |X| ⟶ TopCat.discrete.obj (π₀ X) :=
   toTop.map X.toπ₀ ≫ toTopConstHom (π₀ X)
 
@@ -174,8 +178,8 @@ private lemma toTopToπ₀_toTopPoint (x : X _⦋0⦌) : toTopToπ₀ X (toTopPo
   rw [toTopToπ₀, ConcreteCategory.comp_apply, toTop_map_toTopPoint, toπ₀_app_zero,
     toTopConstHom_toTopPoint]
 
-/-- The unit `X ⟶ Sing |X|` is injective on connected components: a path in `|X|` between the
-points of two vertices stays in one connected component of `X`. -/
+/-- The unit $`X \longrightarrow \operatorname{Sing}|X|` is injective on connected components: a
+path in $`|X|` between the points of two vertices stays in one connected component of {lean}`X`. -/
 lemma injective_mapπ₀_unit : Function.Injective (mapπ₀ (sSetTopAdj.unit.app X)) := by
   -- A left inverse sends a component of `Sing |X|` to the value of `toTopToπ₀ X` on it, which
   -- is constant along paths since its target is discrete.
@@ -191,8 +195,8 @@ lemma injective_mapπ₀_unit : Function.Injective (mapπ₀ (sSetTopAdj.unit.ap
   simp only [r, mapπ₀_mk, TopCat.zerothHomotopyEquiv_symm_mk]
   exact toTopToπ₀_toTopPoint X x
 
-/-- The unit `X ⟶ Sing |X|` is surjective on connected components: every point of `|X|` lies in
-the realization of a simplex of `X`, which is path connected. -/
+/-- The unit $`X \longrightarrow \operatorname{Sing}|X|` is surjective on connected components:
+every point of $`|X|` lies in the realization of a simplex of {lean}`X`, which is path connected. -/
 lemma surjective_mapπ₀_unit : Function.Surjective (mapπ₀ (sSetTopAdj.unit.app X)) := by
   intro z
   induction z using π₀.rec with | mk p => ?_
@@ -214,8 +218,8 @@ lemma surjective_mapπ₀_unit : Function.Surjective (mapπ₀ (sSetTopAdj.unit.
   exact congrArg _ (ZerothHomotopy.sound (((PathConnectedSpace.joined (toTopPoint v) y).map
     (toTop.map j.hom).hom.continuous).somePath))
 
-/-- The unit `X ⟶ Sing |X|` of the realization–singular adjunction is bijective on connected
-components. -/
+/-- The unit $`X \longrightarrow \operatorname{Sing}|X|` of the realization–singular adjunction is
+bijective on connected components. -/
 lemma bijective_mapπ₀_unit : Function.Bijective (mapπ₀ (sSetTopAdj.unit.app X)) :=
   ⟨X.injective_mapπ₀_unit, X.surjective_mapπ₀_unit⟩
 
@@ -234,8 +238,8 @@ section
 
 variable {X}
 
-/-- Every point of the geometric realization `|X|` is joined by a path to the point of a vertex
-of `X`. -/
+/-- Every point of the geometric realization $`|X|` is joined by a path to the point of a vertex
+of {lean}`X`. -/
 lemma exists_joined_toTopPoint (p : |X|) : ∃ x : X _⦋0⦌, Joined (toTopPoint x) p := by
   obtain ⟨c, hc⟩ := X.π₀EquivZerothHomotopy.surjective (.mk p)
   induction c using π₀.rec with | mk x => ?_

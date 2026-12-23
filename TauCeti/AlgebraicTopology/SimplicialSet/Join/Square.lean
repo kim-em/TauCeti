@@ -10,54 +10,65 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Associator
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Pushout
 public import TauCeti.AlgebraicTopology.SimplicialSet.Subcomplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square as a cone and as a cocone
 
-The square `Δ[1] ⊗ Δ[1]` is the cone `Δ[0] ⋆ Λ[2, 2]` on the cospan `Λ[2, 2]`, with cone point the
-initial vertex `(0, 0)`, and it is the cocone `Λ[2, 0] ⋆ Δ[0]` on the span `Λ[2, 0]`, with cone
-point the final vertex `(1, 1)`. These identifications are how a square in a quasicategory is read
-as a cone over a cospan, to ask whether it is a pullback square, and as a cocone under a span, to
-ask whether it is a pushout square.
+The square $`\Delta[1] \otimes \Delta[1]` is the cone $`\Delta[0] \star \Lambda[2, 2]` on the cospan
+$`\Lambda[2, 2]`, with cone point the initial vertex $`(0, 0)`, and it is the cocone
+$`\Lambda[2, 0] \star \Delta[0]` on the span $`\Lambda[2, 0]`, with cone point the final vertex
+$`(1, 1)`. These identifications are how a square in a quasicategory is read as a cone over a
+cospan, to ask whether it is a pullback square, and as a cocone under a span, to ask whether it is a
+pushout square.
 
-All three simplicial sets embed into `Δ[3]` as the union of the faces opposite to the vertices
-`1` and `2`: the square through `(a, b) ↦ a + 2 b`, the cone through `Δ[0] ⋆ Δ[2] ≅ Δ[3]` and
-the cocone through `Δ[2] ⋆ Δ[0] ≅ Δ[3]`.
+All three simplicial sets embed into $`\Delta[3]` as the union of the faces opposite to the vertices
+$`1` and $`2`: the square through $`(a, b) \mapsto a + 2 b`, the cone through
+$`\Delta[0] \star \Delta[2] \cong \Delta[3]` and the cocone through
+$`\Delta[2] \star \Delta[0] \cong \Delta[3]`.
 
 ## Main definitions
 
-* `SSet.square.coneIso`: the isomorphism `Δ[0] ⋆ Λ[2, 2] ≅ Δ[1] ⊗ Δ[1]`.
-* `SSet.square.coconeIso`: the isomorphism `Λ[2, 0] ⋆ Δ[0] ≅ Δ[1] ⊗ Δ[1]`.
-* `SSet.square.spanIso`, `SSet.square.cospanIso`: the isomorphisms `Δ[0] ⋆ ∂Δ[1] ≅ Λ[2, 0]` and
-  `∂Δ[1] ⋆ Δ[0] ≅ Λ[2, 2]`.
+* {forward}`SSet.square.coneIso`: the isomorphism
+  $`\Delta[0] \star \Lambda[2, 2] \cong \Delta[1] \otimes \Delta[1]`.
+* {forward}`SSet.square.coconeIso`: the isomorphism
+  $`\Lambda[2, 0] \star \Delta[0] \cong \Delta[1] \otimes \Delta[1]`.
+* {forward}`SSet.square.spanIso`, {forward}`SSet.square.cospanIso`: the isomorphisms
+  $`\Delta[0] \star \partial\Delta[1] \cong \Lambda[2, 0]` and
+  $`\partial\Delta[1] \star \Delta[0] \cong \Lambda[2, 2]`.
 
 ## Main results
 
-* `SSet.square.inl_comp_coneIso_hom`, `SSet.square.ι_zero_comp_inr_comp_coneIso_hom`,
-  `SSet.square.ι_one_comp_inr_comp_coneIso_hom`: the cone point is the vertex `(0, 0)`, and the
-  edges of the cospan from `1` and from `0` to `2` are the edges of the square from `(0, 1)` and
-  from `(1, 0)` to `(1, 1)`.
-* `SSet.square.inr_comp_coconeIso_hom`, `SSet.square.ι_two_comp_inl_comp_coconeIso_hom`,
-  `SSet.square.ι_one_comp_inl_comp_coconeIso_hom`: the cone point is the vertex `(1, 1)`, and the
-  edges of the span from `0` to `1` and to `2` are the edges of the square from `(0, 0)` to
-  `(1, 0)` and to `(0, 1)`.
-* `SSet.square.map_spanIso_hom_comp_coconeIso_hom`: the two descriptions of the square, as the
-  cocone `(Δ[0] ⋆ ∂Δ[1]) ⋆ Δ[0]` and as the cone `Δ[0] ⋆ (∂Δ[1] ⋆ Δ[0])`, correspond under the
-  associator of the join.
-* `SSet.square.inr_comp_spanIso_hom_comp_inl_comp_coconeIso_hom`: under these descriptions, `∂Δ[1]`
-  consists of the vertices `(1, 0)` and `(0, 1)`.
+* {forward}`SSet.square.inl_comp_coneIso_hom`,
+  {forward}`SSet.square.ι_zero_comp_inr_comp_coneIso_hom`,
+  {forward}`SSet.square.ι_one_comp_inr_comp_coneIso_hom`: the cone point is the vertex $`(0, 0)`,
+  and the edges of the cospan from $`1` and from $`0` to $`2` are the edges of the square from
+  $`(0, 1)` and from $`(1, 0)` to $`(1, 1)`.
+* {forward}`SSet.square.inr_comp_coconeIso_hom`,
+  {forward}`SSet.square.ι_two_comp_inl_comp_coconeIso_hom`,
+  {forward}`SSet.square.ι_one_comp_inl_comp_coconeIso_hom`: the cone point is the vertex $`(1, 1)`,
+  and the edges of the span from $`0` to $`1` and to $`2` are the edges of the square from $`(0, 0)`
+  to $`(1, 0)` and to $`(0, 1)`.
+* {forward}`SSet.square.map_spanIso_hom_comp_coconeIso_hom`: the two descriptions of the square, as
+  the cocone $`(\Delta[0] \star \partial\Delta[1]) \star \Delta[0]` and as the cone
+  $`\Delta[0] \star (\partial\Delta[1] \star \Delta[0])`, correspond under the associator of the
+  join.
+* {forward}`SSet.square.inr_comp_spanIso_hom_comp_inl_comp_coconeIso_hom`: under these descriptions,
+  $`\partial\Delta[1]` consists of the vertices $`(1, 0)` and $`(0, 1)`.
 
 ## Implementation notes
 
-The three embeddings into `Δ[3]` are monomorphisms with the same image, which gives the
-isomorphisms (`SSet.Subcomplex.isoOfRangeEq`). The image of the cone contains the two faces
-because the cone on a face of `Λ[2, 2]` is a face of `Δ[3]`; it contains nothing else because a
-simplex of the cone meeting both `1` and `2` would contain an edge of `Λ[2, 2]` from `0` to `1`,
-and dually for the cocone.
+The three embeddings into $`\Delta[3]` are monomorphisms with the same image, which gives the
+isomorphisms ({name}`SSet.Subcomplex.isoOfRangeEq`). The image of the cone contains the two faces
+because the cone on a face of $`\Lambda[2, 2]` is a face of $`\Delta[3]`; it contains nothing else
+because a simplex of the cone meeting both $`1` and $`2` would contain an edge of $`\Lambda[2, 2]`
+from $`0` to $`1`, and dually for the cocone.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.8 and §4.4.2.
+* J. Lurie, _Higher Topos Theory_, §1.2.8 and §4.4.2.
 -/
 
 public section
@@ -70,9 +81,9 @@ namespace SSet
 
 namespace square
 
-/-! ### The square inside `Δ[3]` -/
+/-! ### The square inside $`\Delta[3]` -/
 
-/-- The vertex `(a, b)` of the square is the vertex `a + 2 b` of `Δ[3]`. -/
+/-- The vertex $`(a, b)` of the square is the vertex $`a + 2 b` of $`\Delta[3]`. -/
 private def vertexMap : Fin 2 × Fin 2 →o Fin 4 where
   toFun x := ⟨x.1 + 2 * x.2, by omega⟩
   monotone' x y h := by
@@ -89,7 +100,7 @@ private lemma vertexMap_injective : Function.Injective vertexMap := by
   rw [val_vertexMap, val_vertexMap] at h'
   ext <;> simp only at h' ⊢ <;> omega
 
-/-- The embedding of the square into `Δ[3]`, sending `(a, b)` to `a + 2 b`. -/
+/-- The embedding of the square into $`\Delta[3]`, sending $`(a, b)` to $`a + 2 b`. -/
 private noncomputable def toStdSimplex : (Δ[1] ⊗ Δ[1] : SSet.{u}) ⟶ Δ[3] :=
   (prodStdSimplex.isoNerve 1 1).hom ≫
     nerveMap (Monotone.functor
@@ -116,7 +127,7 @@ private instance : Mono (toStdSimplex.{u}) := by
   have h' := congrArg (fun z : (Δ[3] : SSet.{u}) _⦋n⦌ ↦ z i) h
   simpa only [toStdSimplex_app_apply] using h'
 
-/-- The union of the faces of `Δ[3]` opposite to the vertices `1` and `2`. -/
+/-- The union of the faces of $`\Delta[3]` opposite to the vertices $`1` and $`2`. -/
 private def image : (Δ[3] : SSet.{u}).Subcomplex :=
   stdSimplex.face {1}ᶜ ⊔ stdSimplex.face {2}ᶜ
 
@@ -124,8 +135,9 @@ private lemma mem_image_iff {n : ℕ} (x : (Δ[3] : SSet.{u}) _⦋n⦌) :
     x ∈ image.obj _ ↔ (∀ i, x i ≠ 1) ∨ ∀ i, x i ≠ 2 := by
   simp [image]
 
-/-- A map to `Δ[3]` taking no edge to the edge from `1` to `2` has its range in the union of the
-faces opposite to `1` and to `2`: a simplex meeting both `1` and `2` would contain that edge. -/
+/-- A map to $`\Delta[3]` taking no edge to the edge from $`1` to $`2` has its range in the union of
+the faces opposite to $`1` and to $`2`: a simplex meeting both $`1` and $`2` would contain that
+edge. -/
 private lemma range_le_image {Y : SSet.{u}} (f : Y ⟶ Δ[3])
     (hf : ∀ s : Y _⦋1⦌, f.app _ s ≠ stdSimplex.edge 3 1 2 (by decide)) :
     Subcomplex.range f ≤ image := by
@@ -181,9 +193,10 @@ private lemma range_toStdSimplex : Subcomplex.range toStdSimplex.{u} = image := 
     rw [val_vertexMap]
     exact Nat.mod_add_div _ _
 
-/-! ### The cone `Δ[0] ⋆ Λ[2, 2]` inside `Δ[3]` -/
+/-! ### The cone $`\Delta[0] \star \Lambda[2, 2]` inside $`\Delta[3]` -/
 
-/-- The embedding of the cone `Δ[0] ⋆ Λ[2, 2]` into `Δ[0] ⋆ Δ[2] ≅ Δ[3]`. -/
+/-- The embedding of the cone $`\Delta[0] \star \Lambda[2, 2]` into
+$`\Delta[0] \star \Delta[2] \cong \Delta[3]`. -/
 private noncomputable def coneMap : join Δ[0] (Λ[2, 2] : SSet.{u}) ⟶ Δ[3] :=
   join.map (𝟙 _) Λ[2, 2].ι ≫ (join.stdSimplexIso 0 2).hom
 
@@ -191,8 +204,8 @@ private instance : Mono (coneMap.{u}) := by
   unfold coneMap
   infer_instance
 
-/-- A simplex of the cone all of whose vertices go to vertices other than `0` of `Δ[3]` lies in
-the cospan `Λ[2, 2]`. -/
+/-- A simplex of the cone all of whose vertices go to vertices other than $`0` of $`\Delta[3]` lies
+in the cospan $`\Lambda[2, 2]`. -/
 private lemma mem_joinFiber_one_of_coneMap {n : ℕ} (s : (join Δ[0] (Λ[2, 2] : SSet.{u})) _⦋n⦌)
     (h : ∀ t, coneMap.app _ s t ≠ 0) : s ∈ (joinFiber (join.univ _ _).p 1).obj _ := by
   rw [mem_joinFiber_iff, join.univ_p]
@@ -224,7 +237,8 @@ private lemma coneMap_inr_app_apply {n : ℕ} (s : (Λ[2, 2] : SSet.{u}) _⦋n�
   exact (congrArg Fin.val (join.yonedaEquiv_inr_comp_stdSimplexIso_hom (n := 0) (m := 2) _)).trans
     (by simp)
 
-/-- No simplex of the cone `Δ[0] ⋆ Λ[2, 2]` goes to the edge of `Δ[3]` from `1` to `2`. -/
+/-- No simplex of the cone $`\Delta[0] \star \Lambda[2, 2]` goes to the edge of $`\Delta[3]` from
+$`1` to $`2`. -/
 private lemma coneMap_app_ne {s : (join Δ[0] (Λ[2, 2] : SSet.{u})) _⦋1⦌}
     (hs : coneMap.app _ s = stdSimplex.edge 3 1 2 (by decide)) : False := by
   have hs' : s ∈ (joinFiber (join.univ _ _).p 1).obj _ :=
@@ -244,8 +258,8 @@ private lemma coneMap_app_ne {s : (join Δ[0] (Λ[2, 2] : SSet.{u})) _⦋1⦌}
 private lemma range_coneMap_le : Subcomplex.range coneMap.{u} ≤ image :=
   range_le_image _ fun _ ↦ coneMap_app_ne
 
-/-- The cone on the face of `Λ[2, 2]` opposite to the vertex `j` is the face of `Δ[3]` opposite to
-the vertex `j + 1`. -/
+/-- The cone on the face of $`\Lambda[2, 2]` opposite to the vertex {lean}`j` is the face of
+$`\Delta[3]` opposite to the vertex $`j + 1`. -/
 private lemma coneIso_inv_comp_map_ι_comp_coneMap (j : Fin 3) (hj : j ≠ 2) :
     (join.coneIso 1).inv ≫ join.map (𝟙 _) (horn.ι 2 j hj) ≫ coneMap.{u} =
       stdSimplex.map (SimplexCategory.δ j.succ) := by
@@ -264,9 +278,10 @@ private lemma image_le_range_coneMap : image ≤ Subcomplex.range coneMap.{u} :=
         CosimplicialObject.δ]⟩
   exact sup_le (h 0 (by decide)) (h 1 (by decide))
 
-/-! ### The cocone `Λ[2, 0] ⋆ Δ[0]` inside `Δ[3]` -/
+/-! ### The cocone $`\Lambda[2, 0] \star \Delta[0]` inside $`\Delta[3]` -/
 
-/-- The embedding of the cocone `Λ[2, 0] ⋆ Δ[0]` into `Δ[2] ⋆ Δ[0] ≅ Δ[3]`. -/
+/-- The embedding of the cocone $`\Lambda[2, 0] \star \Delta[0]` into
+$`\Delta[2] \star \Delta[0] \cong \Delta[3]`. -/
 private noncomputable def coconeMap : join (Λ[2, 0] : SSet.{u}) Δ[0] ⟶ Δ[3] :=
   join.map Λ[2, 0].ι (𝟙 _) ≫ (join.stdSimplexIso 2 0).hom
 
@@ -274,8 +289,8 @@ private instance : Mono (coconeMap.{u}) := by
   unfold coconeMap
   infer_instance
 
-/-- A simplex of the cocone all of whose vertices go to vertices other than `3` of `Δ[3]` lies in
-the span `Λ[2, 0]`. -/
+/-- A simplex of the cocone all of whose vertices go to vertices other than $`3` of $`\Delta[3]`
+lies in the span $`\Lambda[2, 0]`. -/
 private lemma mem_joinFiber_zero_of_coconeMap {n : ℕ}
     (s : (join (Λ[2, 0] : SSet.{u}) Δ[0]) _⦋n⦌) (h : ∀ t, coconeMap.app _ s t ≠ 3) :
     s ∈ (joinFiber (join.univ _ _).p 0).obj _ := by
@@ -312,7 +327,8 @@ private lemma coconeMap_inl_app_apply {n : ℕ} (s : (Λ[2, 0] : SSet.{u}) _⦋n
   exact (congrArg Fin.val (join.yonedaEquiv_inl_comp_stdSimplexIso_hom (n := 2) (m := 0) _)).trans
     (by simp)
 
-/-- No simplex of the cocone `Λ[2, 0] ⋆ Δ[0]` goes to the edge of `Δ[3]` from `1` to `2`. -/
+/-- No simplex of the cocone $`\Lambda[2, 0] \star \Delta[0]` goes to the edge of $`\Delta[3]` from
+$`1` to $`2`. -/
 private lemma coconeMap_app_ne {s : (join (Λ[2, 0] : SSet.{u}) Δ[0]) _⦋1⦌}
     (hs : coconeMap.app _ s = stdSimplex.edge 3 1 2 (by decide)) : False := by
   have hs' : s ∈ (joinFiber (join.univ _ _).p 0).obj _ :=
@@ -332,8 +348,8 @@ private lemma coconeMap_app_ne {s : (join (Λ[2, 0] : SSet.{u}) Δ[0]) _⦋1⦌}
 private lemma range_coconeMap_le : Subcomplex.range coconeMap.{u} ≤ image :=
   range_le_image _ fun _ ↦ coconeMap_app_ne
 
-/-- The cocone on the face of `Λ[2, 0]` opposite to the vertex `j` is the face of `Δ[3]` opposite
-to the vertex `j`. -/
+/-- The cocone on the face of $`\Lambda[2, 0]` opposite to the vertex {lean}`j` is the face of
+$`\Delta[3]` opposite to the vertex {lean}`j`. -/
 private lemma map_ι_comp_coconeMap (j : Fin 3) (hj : j ≠ 0) :
     join.map (horn.ι 0 j hj) (𝟙 _) ≫ coconeMap.{u} =
       (join.stdSimplexIso 1 0).hom ≫ stdSimplex.map (SimplexCategory.δ j.castSucc) := by
@@ -373,18 +389,22 @@ private lemma image_le_range_coconeMap : image ≤ Subcomplex.range coconeMap.{u
 
 /-! ### The isomorphisms -/
 
-/-- **The square is a cone on a cospan**: `Δ[1] ⊗ Δ[1]` is the cone `Δ[0] ⋆ Λ[2, 2]`, with cone
-point the vertex `(0, 0)` (`SSet.square.inl_comp_coneIso_hom`) and with the cospan
-`(1, 0) ⟶ (1, 1) ⟵ (0, 1)` as its base (`SSet.square.ι_one_comp_inr_comp_coneIso_hom`,
-`SSet.square.ι_zero_comp_inr_comp_coneIso_hom`). -/
+/-- *The square is a cone on a cospan*: $`\Delta[1] \otimes \Delta[1]` is the cone
+$`\Delta[0] \star \Lambda[2, 2]`, with cone point the vertex $`(0, 0)`
+({forward}`SSet.square.inl_comp_coneIso_hom`) and with the cospan
+$`(1, 0) \to (1, 1) \leftarrow (0, 1)` as its base
+({forward}`SSet.square.ι_one_comp_inr_comp_coneIso_hom`,
+{forward}`SSet.square.ι_zero_comp_inr_comp_coneIso_hom`). -/
 noncomputable def coneIso : join Δ[0] (Λ[2, 2] : SSet.{u}) ≅ Δ[1] ⊗ Δ[1] :=
   Subcomplex.isoOfRangeEq coneMap toStdSimplex
     ((le_antisymm range_coneMap_le image_le_range_coneMap).trans range_toStdSimplex.symm)
 
-/-- **The square is a cocone on a span**: `Δ[1] ⊗ Δ[1]` is the cocone `Λ[2, 0] ⋆ Δ[0]`, with cone
-point the vertex `(1, 1)` (`SSet.square.inr_comp_coconeIso_hom`) and with the span
-`(1, 0) ⟵ (0, 0) ⟶ (0, 1)` as its base (`SSet.square.ι_two_comp_inl_comp_coconeIso_hom`,
-`SSet.square.ι_one_comp_inl_comp_coconeIso_hom`). -/
+/-- *The square is a cocone on a span*: $`\Delta[1] \otimes \Delta[1]` is the cocone
+$`\Lambda[2, 0] \star \Delta[0]`, with cone point the vertex $`(1, 1)`
+({forward}`SSet.square.inr_comp_coconeIso_hom`) and with the span
+$`(1, 0) \leftarrow (0, 0) \to (0, 1)` as its base
+({forward}`SSet.square.ι_two_comp_inl_comp_coconeIso_hom`,
+{forward}`SSet.square.ι_one_comp_inl_comp_coconeIso_hom`). -/
 noncomputable def coconeIso : join (Λ[2, 0] : SSet.{u}) Δ[0] ≅ Δ[1] ⊗ Δ[1] :=
   Subcomplex.isoOfRangeEq coconeMap toStdSimplex
     ((le_antisymm range_coconeMap_le image_le_range_coconeMap).trans range_toStdSimplex.symm)
@@ -417,7 +437,7 @@ private lemma inr_comp_coconeMap : join.inr _ _ ≫ coconeMap.{u} =
     join.inr _ _ ≫ (join.stdSimplexIso 2 0).hom := by
   rw [coconeMap, join.inr_map_assoc, Category.id_comp]
 
-/-- The cone point of `Δ[0] ⋆ Λ[2, 2]` is the vertex `(0, 0)` of the square. -/
+/-- The cone point of $`\Delta[0] \star \Lambda[2, 2]` is the vertex $`(0, 0)` of the square. -/
 @[reassoc (attr := simp)]
 lemma inl_comp_coneIso_hom : join.inl _ _ ≫ coneIso.{u}.hom =
     CartesianMonoidalCategory.lift (stdSimplex.δ 1) (stdSimplex.δ 1) := by
@@ -428,8 +448,8 @@ lemma inl_comp_coneIso_hom : join.inl _ _ ≫ coneIso.{u}.hom =
   fin_cases t
   rfl
 
-/-- The edge of the cospan `Λ[2, 2]` from `1` to `2` is the edge of the square from `(0, 1)` to
-`(1, 1)`. -/
+/-- The edge of the cospan $`\Lambda[2, 2]` from $`1` to $`2` is the edge of the square from
+$`(0, 1)` to $`(1, 1)`. -/
 @[reassoc (attr := simp)]
 lemma ι_zero_comp_inr_comp_coneIso_hom :
     horn.ι 2 0 (by decide) ≫ join.inr _ _ ≫ coneIso.{u}.hom =
@@ -441,8 +461,8 @@ lemma ι_zero_comp_inr_comp_coneIso_hom :
   rw [yonedaEquiv_lift_comp_toStdSimplex_apply, stdSimplex.yonedaEquiv_comp_apply]
   fin_cases t <;> rfl
 
-/-- The edge of the cospan `Λ[2, 2]` from `0` to `2` is the edge of the square from `(1, 0)` to
-`(1, 1)`. -/
+/-- The edge of the cospan $`\Lambda[2, 2]` from $`0` to $`2` is the edge of the square from
+$`(1, 0)` to $`(1, 1)`. -/
 @[reassoc (attr := simp)]
 lemma ι_one_comp_inr_comp_coneIso_hom :
     horn.ι 2 1 (by decide) ≫ join.inr _ _ ≫ coneIso.{u}.hom =
@@ -454,7 +474,7 @@ lemma ι_one_comp_inr_comp_coneIso_hom :
   rw [yonedaEquiv_lift_comp_toStdSimplex_apply, stdSimplex.yonedaEquiv_comp_apply]
   fin_cases t <;> rfl
 
-/-- The cone point of `Λ[2, 0] ⋆ Δ[0]` is the vertex `(1, 1)` of the square. -/
+/-- The cone point of $`\Lambda[2, 0] \star \Delta[0]` is the vertex $`(1, 1)` of the square. -/
 @[reassoc (attr := simp)]
 lemma inr_comp_coconeIso_hom : join.inr _ _ ≫ coconeIso.{u}.hom =
     CartesianMonoidalCategory.lift (stdSimplex.δ 0) (stdSimplex.δ 0) := by
@@ -469,8 +489,8 @@ lemma inr_comp_coconeIso_hom : join.inr _ _ ≫ coconeIso.{u}.hom =
   fin_cases t
   rfl
 
-/-- The edge of the span `Λ[2, 0]` from `0` to `1` is the edge of the square from `(0, 0)` to
-`(1, 0)`. -/
+/-- The edge of the span $`\Lambda[2, 0]` from $`0` to $`1` is the edge of the square from $`(0, 0)`
+to $`(1, 0)`. -/
 @[reassoc (attr := simp)]
 lemma ι_two_comp_inl_comp_coconeIso_hom :
     horn.ι 0 2 (by decide) ≫ join.inl _ _ ≫ coconeIso.{u}.hom =
@@ -484,8 +504,8 @@ lemma ι_two_comp_inl_comp_coconeIso_hom :
   refine (join.yonedaEquiv_inl_comp_stdSimplexIso_hom (n := 2) (m := 0) _).trans ?_
   fin_cases t <;> rfl
 
-/-- The edge of the span `Λ[2, 0]` from `0` to `2` is the edge of the square from `(0, 0)` to
-`(0, 1)`. -/
+/-- The edge of the span $`\Lambda[2, 0]` from $`0` to $`2` is the edge of the square from $`(0, 0)`
+to $`(0, 1)`. -/
 @[reassoc (attr := simp)]
 lemma ι_one_comp_inl_comp_coconeIso_hom :
     horn.ι 0 1 (by decide) ≫ join.inl _ _ ≫ coconeIso.{u}.hom =
@@ -500,20 +520,23 @@ lemma ι_one_comp_inl_comp_coconeIso_hom :
 
 /-! ### The square as a cocone under a cone on two points
 
-The span `Λ[2, 0]` is the cone `Δ[0] ⋆ ∂Δ[1]` on its two outer vertices, and the cospan `Λ[2, 2]` is
-the cocone `∂Δ[1] ⋆ Δ[0]` under them. The square is therefore the double join
-`(Δ[0] ⋆ ∂Δ[1]) ⋆ Δ[0]`, read as a cocone under a span, and `Δ[0] ⋆ (∂Δ[1] ⋆ Δ[0])`, read as a cone
-over a cospan; the associator of the join compares the two readings. -/
+The span $`\Lambda[2, 0]` is the cone $`\Delta[0] \star \partial\Delta[1]` on its two outer
+vertices, and the cospan $`\Lambda[2, 2]` is the cocone $`\partial\Delta[1] \star \Delta[0]` under
+them. The square is therefore the double join
+$`(\Delta[0] \star \partial\Delta[1]) \star \Delta[0]`, read as a cocone under a span, and
+$`\Delta[0] \star (\partial\Delta[1] \star \Delta[0])`, read as a cone over a cospan; the associator
+of the join compares the two readings. -/
 
-/-- The cone `Δ[0] ⋆ ∂Δ[1]` is glued from its two legs along the cone point. -/
+/-- The cone $`\Delta[0] \star \partial\Delta[1]` is glued from its two legs along the cone point.
+-/
 private lemma isPushout_map_id_ι :
     IsPushout (join.map (𝟙 Δ[0]) (⊥ : (Δ[0] : SSet.{u}).Subcomplex).ι)
       (join.map (𝟙 Δ[0]) (⊥ : (Δ[0] : SSet.{u}).Subcomplex).ι)
       (join.map (𝟙 Δ[0]) (boundary.ι (n := 0) 1)) (join.map (𝟙 Δ[0]) (boundary.ι 0)) :=
   join.isPushout_map_id_left _ boundary.isPushout_ι_one_ι_zero
 
-/-- The span `Λ[2, 0]` is glued from its two edges along the vertex `0`, where the edges are written
-as joins of points. -/
+/-- The span $`\Lambda[2, 0]` is glued from its two edges along the vertex $`0`, where the edges are
+written as joins of points. -/
 private lemma isPushout_stdSimplexIso_hom_comp_ι :
     IsPushout (join.map (𝟙 Δ[0]) (⊥ : (Δ[0] : SSet.{u}).Subcomplex).ι)
       (join.map (𝟙 Δ[0]) (⊥ : (Δ[0] : SSet.{u}).Subcomplex).ι)
@@ -525,18 +548,19 @@ private lemma isPushout_stdSimplexIso_hom_comp_ι :
   exact horn₂₀.isPushout.of_iso (asIso (join.inl _ _)) (join.stdSimplexIso 0 0).symm
     (join.stdSimplexIso 0 0).symm (Iso.refl _) h h (by simp) (by simp)
 
-/-- **The span is a cone on two points**: `Λ[2, 0]` is the cone `Δ[0] ⋆ ∂Δ[1]`, with cone point the
-vertex `0`. -/
+/-- *The span is a cone on two points*: $`\Lambda[2, 0]` is the cone
+$`\Delta[0] \star \partial\Delta[1]`, with cone point the vertex $`0`. -/
 noncomputable def spanIso : join Δ[0] (∂Δ[1] : SSet.{u}) ≅ Λ[2, 0] :=
   isPushout_map_id_ι.isoIsPushout _ _ isPushout_stdSimplexIso_hom_comp_ι
 
-/-- **The cospan is a cocone under two points**: `Λ[2, 2]` is the cocone `∂Δ[1] ⋆ Δ[0]`, with cone
-point the vertex `2`. -/
+/-- *The cospan is a cocone under two points*: $`\Lambda[2, 2]` is the cocone
+$`\partial\Delta[1] \star \Delta[0]`, with cone point the vertex $`2`. -/
 noncomputable def cospanIso : join (∂Δ[1] : SSet.{u}) Δ[0] ≅ Λ[2, 2] :=
   asIso (Subcomplex.toRange (join.map ∂Δ[1].ι (𝟙 Δ[0]))) ≪≫
     Subcomplex.isoOfPreimageEq (join.stdSimplexIso 1 0) (join.preimage_range_map_boundary_ι_id 1)
 
-/-- Read in `Δ[2]`, the isomorphism `SSet.square.cospanIso` is `SSet.join.stdSimplexIso`. -/
+/-- Read in $`\Delta[2]`, the isomorphism {name}`SSet.square.cospanIso` is
+{name}`SSet.join.stdSimplexIso`. -/
 @[reassoc]
 lemma cospanIso_hom_ι : cospanIso.{u}.hom ≫ Λ[2, 2].ι =
     join.map ∂Δ[1].ι (𝟙 Δ[0]) ≫ (join.stdSimplexIso 1 0).hom := by
@@ -545,8 +569,8 @@ lemma cospanIso_hom_ι : cospanIso.{u}.hom ≫ Λ[2, 2].ι =
   exact (congrArg _ (Subcomplex.isoOfPreimageEq_hom_ι _ _)).trans
     (Subcomplex.toRange_ι_assoc _ _)
 
-/-- The leg of the span through the vertex of `∂Δ[1]` opposite to `i` is the edge of `Λ[2, 0]`
-opposite to `i + 1`. -/
+/-- The leg of the span through the vertex of $`\partial\Delta[1]` opposite to {lean}`i` is the edge
+of $`\Lambda[2, 0]` opposite to $`i + 1`. -/
 @[reassoc]
 lemma stdSimplexIso_inv_comp_map_ι_comp_spanIso_hom (i : Fin 2) :
     (join.stdSimplexIso 0 0).inv ≫ join.map (𝟙 Δ[0]) (boundary.ι i) ≫ spanIso.{u}.hom =
@@ -556,7 +580,8 @@ lemma stdSimplexIso_inv_comp_map_ι_comp_spanIso_hom (i : Fin 2) :
   · exact isPushout_map_id_ι.inr_isoIsPushout_hom _ _ _
   · exact isPushout_map_id_ι.inl_isoIsPushout_hom _ _ _
 
-/-- Read in `Δ[2]`, the isomorphism `SSet.square.spanIso` is `SSet.join.stdSimplexIso`. -/
+/-- Read in $`\Delta[2]`, the isomorphism {name}`SSet.square.spanIso` is
+{name}`SSet.join.stdSimplexIso`. -/
 @[reassoc]
 lemma spanIso_hom_ι : spanIso.{u}.hom ≫ Λ[2, 0].ι =
     join.map (𝟙 Δ[0]) ∂Δ[1].ι ≫ (join.stdSimplexIso 0 1).hom := by
@@ -571,8 +596,8 @@ lemma spanIso_hom_ι : spanIso.{u}.hom ≫ Λ[2, 0].ι =
       ← join.δ_succ_comp_coneIso_inv_assoc, Iso.inv_hom_id, Category.comp_id]
   exact isPushout_map_id_ι.hom_ext (key 1) (key 0)
 
-/-- The leg of the cospan through the vertex of `∂Δ[1]` opposite to `i` is the edge of `Λ[2, 2]`
-opposite to `i`. -/
+/-- The leg of the cospan through the vertex of $`\partial\Delta[1]` opposite to {lean}`i` is the
+edge of $`\Lambda[2, 2]` opposite to {lean}`i`. -/
 @[reassoc]
 lemma stdSimplexIso_inv_comp_map_ι_comp_cospanIso_hom (i : Fin 2) :
     (join.stdSimplexIso 0 0).inv ≫ join.map (boundary.ι i) (𝟙 Δ[0]) ≫ cospanIso.{u}.hom =
@@ -618,8 +643,10 @@ private lemma inr_comp_stdSimplexIso_hom :
   rw [Category.assoc] at h₃
   exact h₁.trans ((h₃.trans (congrArg (0 + 1 + ·) h₄)).trans (by omega)).symm
 
-/-- The two readings of the square, as the cocone `(Δ[0] ⋆ ∂Δ[1]) ⋆ Δ[0]` under a span and as the
-cone `Δ[0] ⋆ (∂Δ[1] ⋆ Δ[0])` over a cospan, correspond under the associator of the join. -/
+/-- The two readings of the square, as the cocone
+$`(\Delta[0] \star \partial\Delta[1]) \star \Delta[0]` under a span and as the cone
+$`\Delta[0] \star (\partial\Delta[1] \star \Delta[0])` over a cospan, correspond under the
+associator of the join. -/
 @[reassoc]
 lemma map_spanIso_hom_comp_coconeIso_hom :
     join.map spanIso.hom (𝟙 _) ≫ coconeIso.{u}.hom =
@@ -642,8 +669,9 @@ lemma map_spanIso_hom_comp_coconeIso_hom :
   rw [join.map_associator_hom_assoc, ← join.map_comp_assoc, ← join.map_comp_assoc] at key'
   exact key'
 
-/-- The base `∂Δ[1]` of the cone `Δ[0] ⋆ ∂Δ[1] ≅ Λ[2, 0]` consists of the corners `(1, 0)` and
-`(0, 1)` of the square. -/
+/-- The base $`\partial\Delta[1]` of the cone
+$`\Delta[0] \star \partial\Delta[1] \cong \Lambda[2, 0]` consists of the corners $`(1, 0)` and
+$`(0, 1)` of the square. -/
 @[reassoc]
 lemma inr_comp_spanIso_hom_comp_inl_comp_coconeIso_hom :
     join.inr _ _ ≫ spanIso.hom ≫ join.inl _ _ ≫ coconeIso.{u}.hom =
@@ -677,16 +705,17 @@ variable {C : SSet.{u}}
 
 /-! ### Vertices and edges of a square -/
 
-/-- The vertex `(a, b)` of a square. The face `δ i` of `Δ[1]` is the vertex opposite to `i`. -/
+/-- The vertex $`(a, b)` of a square. The face $`\delta i` of $`\Delta[1]` is the vertex opposite to
+$`i`. -/
 noncomputable def vertex (τ : Δ[1] ⊗ Δ[1] ⟶ C) (a b : Fin 2) : C _⦋0⦌ :=
   yonedaEquiv (CartesianMonoidalCategory.lift (stdSimplex.δ a.rev) (stdSimplex.δ b.rev) ≫ τ)
 
-/-- The vertex `(a, b)` of a square, as the restriction of the square to a point. -/
+/-- The vertex $`(a, b)` of a square, as the restriction of the square to a point. -/
 lemma vertex_def (τ : Δ[1] ⊗ Δ[1] ⟶ C) (a b : Fin 2) : vertex τ a b =
     yonedaEquiv (CartesianMonoidalCategory.lift (stdSimplex.δ a.rev) (stdSimplex.δ b.rev) ≫ τ) :=
   (rfl)
 
-/-- The edge of a square from the vertex `(0, b)` to the vertex `(1, b)`. -/
+/-- The edge of a square from the vertex $`(0, b)` to the vertex $`(1, b)`. -/
 noncomputable def edgeFst (τ : Δ[1] ⊗ Δ[1] ⟶ C) (b : Fin 2) :
     C.Edge (vertex τ 0 b) (vertex τ 1 b) :=
   Edge.mk (yonedaEquiv
@@ -704,12 +733,12 @@ noncomputable def edgeFst (τ : Δ[1] ⊗ Δ[1] ⟶ C) (b : Fin 2) :
       -- Fin.rev exchanges the two vertices of Δ[1] by definition.
       rfl)
 
-/-- The simplex underlying `SSet.square.edgeFst`. -/
+/-- The simplex underlying {name}`SSet.square.edgeFst`. -/
 lemma edgeFst_edge (τ : Δ[1] ⊗ Δ[1] ⟶ C) (b : Fin 2) : (edgeFst τ b).edge = yonedaEquiv
     (CartesianMonoidalCategory.lift (𝟙 Δ[1]) (const (stdSimplex.const 1 b _)) ≫ τ) :=
   (rfl)
 
-/-- The edge of a square from the vertex `(a, 0)` to the vertex `(a, 1)`. -/
+/-- The edge of a square from the vertex $`(a, 0)` to the vertex $`(a, 1)`. -/
 noncomputable def edgeSnd (τ : Δ[1] ⊗ Δ[1] ⟶ C) (a : Fin 2) :
     C.Edge (vertex τ a 0) (vertex τ a 1) :=
   Edge.mk (yonedaEquiv
@@ -727,18 +756,18 @@ noncomputable def edgeSnd (τ : Δ[1] ⊗ Δ[1] ⟶ C) (a : Fin 2) :
       -- Fin.rev exchanges the two vertices of Δ[1] by definition.
       rfl)
 
-/-- The simplex underlying `SSet.square.edgeSnd`. -/
+/-- The simplex underlying {name}`SSet.square.edgeSnd`. -/
 lemma edgeSnd_edge (τ : Δ[1] ⊗ Δ[1] ⟶ C) (a : Fin 2) : (edgeSnd τ a).edge = yonedaEquiv
     (CartesianMonoidalCategory.lift (const (stdSimplex.const 1 a _)) (𝟙 Δ[1]) ≫ τ) :=
   (rfl)
 
 /-! ### Squares with given corners -/
 
-/-- The corners `(1, 0)` and `(0, 1)` of a square. -/
+/-- The corners $`(1, 0)` and $`(0, 1)` of a square. -/
 noncomputable def corners (τ : Δ[1] ⊗ Δ[1] ⟶ C) : (∂Δ[1] : SSet.{u}) ⟶ C :=
   boundary.descOne (vertex τ 1 0) (vertex τ 0 1)
 
-/-- The corners of a square are its vertices `(1, 0)` and `(0, 1)`. -/
+/-- The corners of a square are its vertices $`(1, 0)` and $`(0, 1)`. -/
 lemma corners_def (τ : Δ[1] ⊗ Δ[1] ⟶ C) :
     corners τ = boundary.descOne (vertex τ 1 0) (vertex τ 0 1) :=
   (rfl)

@@ -11,6 +11,8 @@ public import TauCeti.Topology.Category.TopCat.Cech.Nerve
 public import TauCeti.AlgebraicTopology.Singular.Basic
 public import TauCeti.CategoryTheory.Preadditive.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # The Čech double complex of a family of open sets
 
@@ -20,15 +22,17 @@ index. Applying singular chains to each degree and then taking the alternating-f
 commuting Čech and singular differentials. The total complex uses the usual sign on the vertical
 differential. This is the unnormalized complex, whose degrees include tuples with repeated indices.
 
-The construction uses Mathlib's `SimplicialObject.cechNerve`,
-`alternatingFaceMapComplex`, and `HomologicalComplex₂.total`. Maps of covered spaces induce
-chain maps. Its normalization to strictly increasing tuples and the comparison with
-singular chains of the ambient space require a separate descent argument.
+The construction uses Mathlib's
+{name (full := CategoryTheory.SimplicialObject.cechNerve)}`SimplicialObject.cechNerve`,
+{name (full := AlgebraicTopology.alternatingFaceMapComplex)}`alternatingFaceMapComplex`, and
+{name}`HomologicalComplex₂.total`. Maps of covered spaces induce chain maps. Its normalization to
+strictly increasing tuples and the comparison with singular chains of the ambient space require a
+separate descent argument.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, for Čech--singular chains of an open cover.
-* J. McCleary, *A User's Guide to Spectral Sequences*, Chapters 1--2, for the total complex.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, for Čech--singular chains of an open cover.
+* J. McCleary, _A User's Guide to Spectral Sequences_, Chapters 1--2, for the total complex.
 -/
 
 public section
@@ -67,7 +71,7 @@ abbrev openCoverSingularBicomplex : HomologicalComplex₂ C (ComplexShape.down �
     (ComplexShape.down ℕ) :=
   (alternatingFaceMapComplex (ChainComplex C ℕ)).obj (openCoverSingularNerve U R)
 
-/-- The column in Čech degree `p` is the singular chain complex of the `p`-th term of
+/-- The column in Čech degree {lean}`p` is the singular chain complex of the {lean}`p`-th term of
 the cover's Čech nerve. -/
 theorem openCoverSingularBicomplex_X (p : ℕ) :
     (openCoverSingularBicomplex U R).X p =
@@ -171,14 +175,14 @@ variable [HasCoproducts.{0} C] (R : C)
 @[expose] def openCoverSingularTotal : ChainComplex C ℕ :=
   (openCoverSingularBicomplex U R).total (ComplexShape.down ℕ)
 
-/-- The total-complex construction used by `openCoverSingularTotal`. -/
+/-- The total-complex construction used by {name}`openCoverSingularTotal`. -/
 theorem openCoverSingularTotal_def :
     openCoverSingularTotal U R =
       (openCoverSingularBicomplex U R).total (ComplexShape.down ℕ) :=
   (rfl)
 
-/-- The graded object in total degree `n` is the coproduct of the bidegrees summing to `n`.
-This is the summand inclusion into that coproduct. -/
+/-- The graded object in total degree {lean}`n` is the coproduct of the bidegrees summing to
+{lean}`n`. This is the summand inclusion into that coproduct. -/
 def openCoverSingularTotalInclusion (p q n : ℕ)
     (h : ComplexShape.π (ComplexShape.down ℕ) (ComplexShape.down ℕ)
       (ComplexShape.down ℕ) (p, q) = n) :

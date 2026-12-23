@@ -14,17 +14,21 @@ set_option doc.verso true
 /-!
 # Contractions of simplicial sets shifted by a joined vertex
 
-The simplicial sets {lean}`joinVertex.op ⋙ X` and {lean}`vertexJoin.op ⋙ X` contract towards their
-last and initial vertices respectively. The cylinder maps restrict simplices along the
-ordinal collapse maps and commute with every simplicial restriction.
+The simplicial sets $`\operatorname{joinVertex}^{\mathrm{op}} \ggg X` and
+$`\operatorname{vertexJoin}^{\mathrm{op}} \ggg X` contract towards their last and initial vertices
+respectively. The cylinder maps restrict simplices along the ordinal collapse maps and commute with
+every simplicial restriction.
 
 * {forward}`SSet.joinVertexContraction` is the identity at time zero.
 * {forward}`SSet.vertexJoinContraction` is the identity at time one.
 * Their other endpoints evaluate the distinguished vertex and take its total degeneracy, through
-  {forward (full := SSet.joinVertexEvaluation)}`joinVertexEvaluation`/{forward (full := SSet.vertexJoinEvaluation)}`vertexJoinEvaluation`
-  and
-  {forward (full := SSet.joinVertexDegeneracy)}`joinVertexDegeneracy`/{forward (full := SSet.vertexJoinDegeneracy)}`vertexJoinDegeneracy`.
-* Their `*_app_apply` lemmas evaluate them without unfolding their definitions.
+  the evaluations
+  {forward (full := SSet.joinVertexEvaluation)}`joinVertexEvaluation` and
+  {forward (full := SSet.vertexJoinEvaluation)}`vertexJoinEvaluation` and the degeneracies
+  {forward (full := SSet.joinVertexDegeneracy)}`joinVertexDegeneracy` and
+  {forward (full := SSet.vertexJoinDegeneracy)}`vertexJoinDegeneracy`.
+* The lemmas {forward}`SSet.joinVertexContraction_app_apply` and
+  {forward}`SSet.vertexJoinContraction_app_apply` evaluate them without unfolding their definitions.
 -/
 
 public section

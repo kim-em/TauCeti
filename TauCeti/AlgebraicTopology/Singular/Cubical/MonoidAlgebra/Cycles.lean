@@ -8,30 +8,35 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Bimodule
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and actions of cubical cycles
 
-Let `G` be a topological monoid acting continuously on a space `Y` from the left. The left action of
-the normalized cubical chains of `G` on those of `Y` satisfies the Leibniz rule with the Koszul sign
-`(-1) ^ p` (`TauCeti.NormalizedCubicalChain.boundary_leftAct`). This file reads it on the normalized
-cubical chain complexes, where it needs no reindexing: for a cycle `z` of degree `q` and a chain `c`
-of degree `m + 1`, the differential of `z · c` is `(-1) ^ q • z · ∂ c`
-(`TauCeti.NormalizedCubicalChain.d_leftAct_of_d_eq_zero`). In particular the Pontryagin product of
-two cycles of `G` is a cycle (`TauCeti.NormalizedCubicalChain.d_mul_eq_zero`), so it is defined on
-the cycles of the normalized cubical chain complex of `G`
-(`TauCeti.NormalizedCubicalChain.mulCycles`).
+Let $`G` be a topological monoid acting continuously on a space $`Y` from the left. The left action
+of the normalized cubical chains of $`G` on those of $`Y` satisfies the Leibniz rule with the Koszul
+sign $`(-1)^p` ({name}`TauCeti.NormalizedCubicalChain.boundary_leftAct`). This file reads it on the
+normalized cubical chain complexes, where it needs no reindexing: for a cycle $`z` of degree $`q`
+and a chain $`c` of degree $`m + 1`, the differential of $`z \cdot c` is
+$`(-1)^q \cdot z \cdot \partial c`
+({forward}`TauCeti.NormalizedCubicalChain.d_leftAct_of_d_eq_zero`). In particular the Pontryagin
+product of two cycles of $`G` is a cycle ({forward}`TauCeti.NormalizedCubicalChain.d_mul_eq_zero`),
+so it is defined on the cycles of the normalized cubical chain complex of $`G`
+({forward}`TauCeti.NormalizedCubicalChain.mulCycles`).
 
 ## Main definitions and results
 
-* `TauCeti.NormalizedCubicalChain.d_leftAct_of_d_eq_zero`: the differential of the action of a
+* {forward}`TauCeti.NormalizedCubicalChain.d_leftAct_of_d_eq_zero`: the differential of the action
+  of a cycle.
+* {forward}`TauCeti.NormalizedCubicalChain.d_mul_eq_zero`: the Pontryagin product of cycles is a
   cycle.
-* `TauCeti.NormalizedCubicalChain.d_mul_eq_zero`: the Pontryagin product of cycles is a cycle.
-* `TauCeti.NormalizedCubicalChain.mulCycles`: the Pontryagin product of cycles, as a cycle.
+* {forward}`TauCeti.NormalizedCubicalChain.mulCycles`: the Pontryagin product of cycles, as a cycle.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public noncomputable section
@@ -47,8 +52,8 @@ section LeftAct
 variable {G Y : Type u} [TopologicalSpace G] [TopologicalSpace Y] [SMul G Y] [ContinuousSMul G Y]
   {R : Type u} [CommRing R]
 
-/-- **The boundary of the action of a cycle**: for a cycle `z` of degree `q` and a chain `c` of
-degree `m + 1`, `∂ (z · c) = (-1) ^ q • z · ∂ c`. -/
+/-- *The boundary of the action of a cycle*: for a cycle {lean}`z` of degree {lean}`q` and a chain
+{lean}`c` of degree $`m + 1`, $`\partial (z \cdot c) = (-1)^q \cdot z \cdot \partial c`. -/
 theorem d_leftAct_of_d_eq_zero {q m : ℕ} (z : NormalizedCubicalChain G R q)
     (hz : ∀ j, ((normalizedCubicalChainComplex R).obj (TopCat.of G)).d q j
       ((normalizedCubicalChainComplexXEquiv (TopCat.of G) q).symm z) = 0)
@@ -84,7 +89,7 @@ section Mul
 
 variable {G : Type u} [TopologicalSpace G] [Monoid G] [ContinuousMul G] {R : Type u} [CommRing R]
 
-/-- **The Pontryagin product of cycles is a cycle.** -/
+/-- *The Pontryagin product of cycles is a cycle.* -/
 theorem d_mul_eq_zero {p q : ℕ} (a : NormalizedCubicalChain G R p)
     (ha : ∀ j, ((normalizedCubicalChainComplex R).obj (TopCat.of G)).d p j
       ((normalizedCubicalChainComplexXEquiv (TopCat.of G) p).symm a) = 0)
@@ -117,7 +122,7 @@ theorem d_mul_eq_zero {p q : ℕ} (a : NormalizedCubicalChain G R p)
       simp
 
 variable (R) in
-/-- The **Pontryagin product of cycles**, as a cycle. -/
+/-- The *Pontryagin product of cycles*, as a cycle. -/
 def mulCycles {p q : ℕ} (a : ((normalizedCubicalChainComplex R).obj (TopCat.of G)).cycles p)
     (b : ((normalizedCubicalChainComplex R).obj (TopCat.of G)).cycles q) :
     ((normalizedCubicalChainComplex R).obj (TopCat.of G)).cycles (p + q) :=

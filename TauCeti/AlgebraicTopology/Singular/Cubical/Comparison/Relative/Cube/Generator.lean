@@ -9,32 +9,37 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Cub
 public import TauCeti.AlgebraicTopology.Disk.CubeBoundary
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.MayerVietoris
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calibrating the identity cube against the selected relative generator
 
-The normalized cubical identity class of the `(n + 1)`-cube, read in singular homology,
-has coordinate `(-1)^(n(n+1)/2)` under `singularHomologyCubeBoundaryPairIso`. This determines
-the sign left undetermined by the integral unit-generator theorem. Coefficients may be any
-ring, including a noncommutative or trivial ring, and the cube and coefficients lie in any
+The normalized cubical identity class of the $`(n + 1)`-cube, read in singular homology, has
+coordinate $`(-1)^{n(n+1)/2}` under
+{name (full := TauCeti.singularHomologyCubeBoundaryPairIso)}`singularHomologyCubeBoundaryPairIso`.
+This determines the sign left undetermined by the integral unit-generator theorem. Coefficients may
+be any ring, including a noncommutative or trivial ring, and the cube and coefficients lie in any
 common universe.
 
 The boundary is split into faces in the ordered antipodal cover. The native Mayer–Vietoris
-map takes its class to `(-1)^(n+1)` times the lower cube boundary class, transported by the
+map takes its class to $`(-1)^{n+1}` times the lower cube boundary class, transported by the
 positive equator comparison. Naturality for the ordered coordinate bases gives the same
 scalar recurrence. The native dimension-one result supplies the initial value.
 
 ## Main declarations
 
-* `TauCeti.singularHomologyCubeBoundaryPairIso_hom_cubeBoundaryPairCycle`: the literal coefficient.
-* `TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle`: the equivalent class
-  formula, with the native selected generator.
-* `TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_of_isCubicalRepresentative_upCube`:
+* {forward}`TauCeti.singularHomologyCubeBoundaryPairIso_hom_cubeBoundaryPairCycle`: the literal
+  coefficient.
+* {forward}`TauCeti.singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle`: the equivalent
+  class formula, with the native selected generator.
+* {forward}`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_of_isCubicalRepresentative_upCube`:
   the same formula for any class represented by the identity cube, in every dimension.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2, Mayer–Vietoris and sphere generators.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, Mayer–Vietoris and sphere generators.
 -/
 
 public section
@@ -803,7 +808,7 @@ end TriangularSign
 
 end CubeBoundary
 
-/-- The identity `(n + 1)`-cube has coordinate `(-1)^(n(n+1)/2)` under the fixed native
+/-- The identity $`(n + 1)`-cube has coordinate $`(-1)^{n(n+1)/2}` under the fixed native
 relative singular homology isomorphism, over every ring. -/
 theorem singularHomologyCubeBoundaryPairIso_hom_cubeBoundaryPairCycle
     (k : Type u) [Ring k] (n : ℕ) :
@@ -827,10 +832,10 @@ theorem singularCubicalHomologyIso_inv_homologyπ_cubeBoundaryPairCycle
   rw [map_smul, ModuleCat.hom_inv_apply, smul_eq_mul, mul_one]
   exact singularHomologyCubeBoundaryPairIso_hom_cubeBoundaryPairCycle k n
 
-/-- **The identity cube is a signed generator**, in every dimension: read in relative singular
-homology, the class of the identity cube of `(Iⁿ, ∂Iⁿ)` is `(-1) ^ (n choose 2)` times the
-generator `TauCeti.singularHomologyCubeBoundaryPairIso`. In dimension `0` both are the class of the
-point. -/
+/-- *The identity cube is a signed generator*, in every dimension: read in relative singular
+homology, the class of the identity cube of $`(I^n, \partial I^n)` is {lean}`(-1 : k) ^ n.choose 2`
+times the generator {name}`TauCeti.singularHomologyCubeBoundaryPairIso`. In dimension $`0` both are
+the class of the point. -/
 theorem singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_of_isCubicalRepresentative_upCube
     (k : Type u) [Ring k] {n : ℕ} {κ : ((cubeBoundaryPair.{u} n).cubicalChainComplex k).homology n}
     (hκ : (cubeBoundaryPair.{u} n).IsCubicalRepresentative k

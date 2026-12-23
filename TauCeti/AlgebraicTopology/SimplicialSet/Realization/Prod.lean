@@ -14,51 +14,60 @@ import TauCeti.Data.Finsupp.OrderedCoupling.Existence
 import TauCeti.Data.Finsupp.OrderedCoupling.Uniqueness
 import TauCeti.Topology.Category.TopCat.Monoidal
 import TauCeti.Topology.Homeomorph.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric realization of a product of simplicial sets
 
-The two projections of `X ⊗ Y` realize to the comparison map
-`prodComparison toTop X Y : |X ⊗ Y| ⟶ |X| ⊗ |Y|` into the product space. It is a continuous
-bijection for all simplicial sets `X` and `Y`, and a homeomorphism as soon as `|X|` or `|Y|` is
-locally compact, for instance when `X` or `Y` has finitely many nondegenerate simplices.
+The two projections of $`X \otimes Y` realize to the comparison map
+$`\operatorname{prodComparison}(\operatorname{toTop}, X, Y) : |X \otimes Y| \to |X| \otimes |Y|`
+into the product space. It is a continuous bijection for all simplicial sets $`X` and $`Y`, and a
+homeomorphism as soon as $`|X|` or $`|Y|` is locally compact, for instance when $`X` or $`Y` has
+finitely many nondegenerate simplices.
 
 ## Main results
 
-* `SSet.prodComparison_toTop_toTopObjMk`: the comparison map sends the point with coordinates `w`
-  in a simplex `(x, y)` of `X ⊗ Y` to the points with coordinates `w` in `x` and in `y`.
-* `SSet.isHomeomorph_prodComparison_toTop_stdSimplex`: the comparison map is a homeomorphism for
-  two standard simplices.
-* `SSet.prodComparison_toTop_bijective`: the comparison map is bijective.
-* `SSet.continuous_toTopObjMk_prod`: an inverse of the comparison map is continuous on each product
-  of two topological simplices of `X` and `Y`.
-* `SSet.isHomeomorph_prodComparison_toTop`: the comparison map is a homeomorphism when `|X|` or
-  `|Y|` is locally compact. The realization of a simplicial set with finitely many nondegenerate
-  simplices is compact (`SSet.compactSpace_toTop_of_finite`) and Hausdorff (`SSet.t2Space_toTop`,
-  from `TauCeti.AlgebraicTopology.SimplicialSet.Realization.CWComplex`), hence locally compact.
+* {forward}`SSet.prodComparison_toTop_toTopObjMk`: the comparison map sends the point with
+  coordinates $`w` in a simplex $`(x, y)` of $`X \otimes Y` to the points with coordinates $`w` in
+  $`x` and in $`y`.
+* {forward}`SSet.isHomeomorph_prodComparison_toTop_stdSimplex`: the comparison map is a
+  homeomorphism for two standard simplices.
+* {forward}`SSet.prodComparison_toTop_bijective`: the comparison map is bijective.
+* {forward}`SSet.continuous_toTopObjMk_prod`: an inverse of the comparison map is continuous on each
+  product of two topological simplices of $`X` and $`Y`.
+* {forward}`SSet.isHomeomorph_prodComparison_toTop`: the comparison map is a homeomorphism when
+  $`|X|` or $`|Y|` is locally compact. The realization of a simplicial set with finitely many
+  nondegenerate simplices is compact ({name}`SSet.compactSpace_toTop_of_finite`) and Hausdorff
+  ({name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.Realization.CWComplex")}`SSet.t2Space_toTop`,
+  from {module -checked}`TauCeti.AlgebraicTopology.SimplicialSet.Realization.CWComplex`), hence
+  locally compact.
 
 ## Implementation notes
 
-The `n`-simplices of `Δ[p] ⊗ Δ[q]` are the monotone maps from `Fin (n + 1)` to the grid
-`Fin (p + 1) × Fin (q + 1)` (Mathlib's `SSet.prodStdSimplex.objEquiv`), and a point of
-`|Δ[p] ⊗ Δ[q]|` is determined by its distribution on the grid
-(`SSet.prodStdSimplex.toTopObjMk_eq_of_map_eq`). This distribution is supported on a chain, and the
-comparison map records its two marginals. Two nonnegative marginals of the same total mass have
-a nonnegative coupling supported on a chain (`Finsupp.exists_nonneg_isChain_mapDomain`), and only
-one (`Finsupp.eq_of_mapDomain_eq_of_isChain_support`), so the comparison map is bijective for
+The $`n`-simplices of $`\Delta[p] \otimes \Delta[q]` are the monotone maps from
+{forward_lean}`Fin (n + 1)` to the grid {forward_lean}`Fin (p + 1) × Fin (q + 1)` (Mathlib's
+{name}`SSet.prodStdSimplex.objEquiv`), and a point of $`|\Delta[p] \otimes \Delta[q]|` is determined
+by its distribution on the grid ({name}`SSet.prodStdSimplex.toTopObjMk_eq_of_map_eq`). This
+distribution is supported on a chain, and the comparison map records its two marginals. Two
+nonnegative marginals of the same total mass have a nonnegative coupling supported on a chain
+({name}`Finsupp.exists_nonneg_isChain_mapDomain`), and only one
+({name}`Finsupp.eq_of_mapDomain_eq_of_isChain_support`), so the comparison map is bijective for
 standard simplices, and a homeomorphism by compactness.
 
-The general case reduces to this one along the maps `Δ[k] ⊗ Δ[l] ⟶ X ⊗ Y` given by pairs of
-simplices. Injectivity follows from the cell decomposition of `|X|` and `|Y|`
-(`SSet.exists_map_eq_of_toTopObjMk_eq`). Continuity of the inverse follows from the quotient
-topologies of `|X|` and `|Y|` (`SSet.isQuotientMap_sigma_toTopObjMk`): the product of a quotient
-map with a locally compact space is a quotient map (Mathlib's
-`Topology.IsQuotientMap.continuous_lift_prod_left` and
-`Topology.IsQuotientMap.continuous_lift_prod_right`).
+The general case reduces to this one along the maps
+$`\Delta[k] \otimes \Delta[l] \longrightarrow X \otimes Y` given by pairs of simplices. Injectivity
+follows from the cell decomposition of $`|X|` and $`|Y|`
+({name}`SSet.exists_map_eq_of_toTopObjMk_eq`). Continuity of the inverse follows from the quotient
+topologies of $`|X|` and $`|Y|` ({name}`SSet.isQuotientMap_sigma_toTopObjMk`): the product of a
+quotient map with a locally compact space is a quotient map (Mathlib's
+{name}`Topology.IsQuotientMap.continuous_lift_prod_left` and
+{name}`Topology.IsQuotientMap.continuous_lift_prod_right`).
 
 ## References
 
-* J. Milnor, *The geometric realization of a semi-simplicial complex*, Ann. of Math. 65 (1957).
+* J. Milnor, _The geometric realization of a semi-simplicial complex_, Ann. of Math. 65 (1957).
 -/
 
 public section
@@ -71,8 +80,9 @@ namespace SSet
 
 variable {X Y : SSet.{u}}
 
-/-- The comparison map `|X ⊗ Y| → |X| × |Y|` sends the point of an `n`-simplex `(x, y)` of
-`X ⊗ Y` with coordinates `w` to the points of `x` and of `y` with the same coordinates. -/
+/-- The comparison map $`|X \otimes Y| \to |X| \times |Y|` sends the point of an {lean}`n`-simplex
+$`(x, y)` of $`X \otimes Y` with coordinates {lean}`w` to the points of $`x` and of $`y` with the
+same coordinates. -/
 @[simp↓]
 lemma prodComparison_toTop_toTopObjMk {n : ℕ} (z : (X ⊗ Y) _⦋n⦌)
     (w : StdSimplex ℝ (Fin (n + 1))) :
@@ -160,8 +170,8 @@ private lemma prodComparison_toTop_stdSimplex_surjective :
       prodStdSimplex.objEquiv_apply_symm_apply, hu]
     exact StdSimplex.ext h₂
 
-/-- The comparison map `|Δ[p] ⊗ Δ[q]| → |Δ[p]| × |Δ[q]|` is a homeomorphism: it is a continuous
-bijection from a compact space to a Hausdorff space. -/
+/-- The comparison map $`|\Delta[p] \otimes \Delta[q]| \to |\Delta[p]| \times |\Delta[q]|` is a
+homeomorphism: it is a continuous bijection from a compact space to a Hausdorff space. -/
 theorem isHomeomorph_prodComparison_toTop_stdSimplex :
     IsHomeomorph (prodComparison toTop (Δ[p] : SSet.{u}) Δ[q]) := by
   have : T2Space ↑(|(Δ[p] : SSet.{u})| ⊗ |(Δ[q] : SSet.{u})|) :=
@@ -173,7 +183,7 @@ end StdSimplex
 
 variable (X Y)
 
-/-- The comparison map `|X ⊗ Y| ⟶ |X| ⊗ |Y|` is injective. -/
+/-- The comparison map $`|X \otimes Y| \longrightarrow |X| \otimes |Y|` is injective. -/
 theorem prodComparison_toTop_injective : Function.Injective (prodComparison toTop X Y) := by
   intro a b hab
   obtain ⟨n, z, w, -, hw, rfl⟩ := exists_toTopObjMk_weights_ne_zero a
@@ -196,7 +206,7 @@ theorem prodComparison_toTop_injective : Function.Injective (prodComparison toTo
   exact Prod.ext (stdSimplex.toTopObjMk_objEquiv_symm_eq_iff.2 hπ)
     (stdSimplex.toTopObjMk_objEquiv_symm_eq_iff.2 hρ)
 
-/-- The comparison map `|X ⊗ Y| ⟶ |X| ⊗ |Y|` is surjective. -/
+/-- The comparison map $`|X \otimes Y| \longrightarrow |X| \otimes |Y|` is surjective. -/
 theorem prodComparison_toTop_surjective : Function.Surjective (prodComparison toTop X Y) := by
   rintro ⟨a, b⟩
   obtain ⟨n, x, w, rfl⟩ := exists_toTopObjMk a
@@ -206,7 +216,7 @@ theorem prodComparison_toTop_surjective : Function.Surjective (prodComparison to
   refine ⟨toTop.map (yonedaEquiv.symm x ⊗ₘ yonedaEquiv.symm y) c, Prod.ext ?_ ?_⟩ <;>
     simp only [prodComparison_toTop_map_tensorHom, hc, toTop_map_yonedaEquiv_symm_toTopHomeo_symm]
 
-/-- The comparison map `|X ⊗ Y| ⟶ |X| ⊗ |Y|` is bijective. -/
+/-- The comparison map $`|X \otimes Y| \longrightarrow |X| \otimes |Y|` is bijective. -/
 theorem prodComparison_toTop_bijective : Function.Bijective (prodComparison toTop X Y) :=
   ⟨prodComparison_toTop_injective X Y, prodComparison_toTop_surjective X Y⟩
 
@@ -214,10 +224,11 @@ section Homeomorph
 
 variable {X Y}
 
-/-- A left inverse `g` of the comparison map `|X ⊗ Y| → |X| × |Y|` is continuous on each product of
-two topological simplices of `X` and `Y`: there it is the realization of the map
-`Δ[k] ⊗ Δ[l] ⟶ X ⊗ Y` given by the two simplices, composed with the inverse of the comparison
-homeomorphism for standard simplices (`SSet.isHomeomorph_prodComparison_toTop_stdSimplex`). -/
+/-- A left inverse {lean}`g` of the comparison map $`|X \otimes Y| \to |X| \times |Y|` is continuous
+on each product of two topological simplices of {lean}`X` and {lean}`Y`: there it is the realization
+of the map $`\Delta[k] \otimes \Delta[l] \longrightarrow X \otimes Y` given by the two simplices,
+composed with the inverse of the comparison homeomorphism for standard simplices
+({name}`SSet.isHomeomorph_prodComparison_toTop_stdSimplex`). -/
 theorem continuous_toTopObjMk_prod {g : |X| × |Y| → |X ⊗ Y|}
     (hg : ∀ c, g (prodComparison toTop X Y c) = c) {k l : ℕ} (x : X _⦋k⦌) (y : Y _⦋l⦌) :
     Continuous fun v : StdSimplex ℝ (Fin (k + 1)) × StdSimplex ℝ (Fin (l + 1)) ↦
@@ -240,8 +251,8 @@ theorem continuous_toTopObjMk_prod {g : |X| × |Y| → |X ⊗ Y|}
 
 variable (X Y)
 
-/-- The comparison map `|X ⊗ Y| ⟶ |X| ⊗ |Y|` is a homeomorphism when `|X|` or `|Y|` is locally
-compact. -/
+/-- The comparison map $`|X \otimes Y| \longrightarrow |X| \otimes |Y|` is a homeomorphism when
+$`|X|` or $`|Y|` is locally compact. -/
 theorem isHomeomorph_prodComparison_toTop
     (h : LocallyCompactSpace |X| ∨ LocallyCompactSpace |Y|) :
     IsHomeomorph (prodComparison toTop X Y) := by

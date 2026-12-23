@@ -9,35 +9,41 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Hom
 import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Assoc
 import TauCeti.AlgebraicTopology.Singular.Cubical.TotallyDisconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical chains on a space acted on trivially
 
-Let a topological monoid `G` act on a space `Y` from the right, and suppose that the action is
-trivial: `y · g = y` for all `g` and `y`. The chains `C^□_*(G; R)` then act on the chains
-`C^□_*(Y; R)` through the augmentation `ε : C^□_*(G; R) → R`:
+Let a topological monoid $`G` act on a space $`Y` from the right, and suppose that the action is
+trivial: $`y \cdot g = y` for all $`g` and $`y`. The chains $`C^{\square}_*(G; R)` then act on the
+chains $`C^{\square}_*(Y; R)` through the augmentation $`\varepsilon : C^{\square}_*(G; R) \to R`:
 
-`c · a = ε(a) c`
+$`c \cdot a = \varepsilon(a) c`
 
-(`TauCeti.op_smul_cubicalChainModule_of_forall_op_smul_eq`). A chain `a` of positive dimension
-acts by zero (`TauCeti.NormalizedCubicalChain.act_eq_zero_of_forall_op_smul_eq`): the action map
-`Y × G → Y` is the first projection, which factors through `Y × pt`, and a point has no
-nondegenerate cubes of positive dimension. A `0`-chain acts by multiplication by its
-augmentation (`TauCeti.NormalizedCubicalChain.act_eq_augment_smul_of_forall_op_smul_eq`), since each
-point of `G` acts as the identity.
+({forward}`TauCeti.op_smul_cubicalChainModule_of_forall_op_smul_eq`). A chain $`a` of positive
+dimension acts by zero ({forward}`TauCeti.NormalizedCubicalChain.act_eq_zero_of_forall_op_smul_eq`):
+the action map $`Y \times G \to Y` is the first projection, which factors through $`Y \times pt`,
+and a point has no nondegenerate cubes of positive dimension. A $`0`-chain acts by multiplication by
+its augmentation
+({forward}`TauCeti.NormalizedCubicalChain.act_eq_augment_smul_of_forall_op_smul_eq`), since each
+point of $`G` acts as the identity.
 
-So the DG right module `C^□_*(Y; R)` over `C^□_*(G; R)` is the restriction of the chains of `Y`
-along the trivial action `C^□_*(G; R) → R → C^□_*(G; R)` of the augmentation. For the Moore loops
-of a space `B` acting on the fibre of a product projection `B × F → B`, this is the DG local
-system of the trivial fibration, the chains on `F` acted on trivially.
+So the DG right module $`C^{\square}_*(Y; R)` over $`C^{\square}_*(G; R)` is the restriction of the
+chains of $`Y` along the trivial action $`C^{\square}_*(G; R) \to R \to C^{\square}_*(G; R)` of the
+augmentation. For the Moore loops of a space $`B` acting on the fibre of a product projection
+$`B \times F \to B`, this is the DG local system of the trivial fibration, the chains on $`F` acted
+on trivially.
 
 ## Main results
 
-* `TauCeti.NormalizedCubicalChain.act_eq_zero_of_forall_op_smul_eq`: chains of positive dimension
-  act by zero.
-* `TauCeti.NormalizedCubicalChain.act_eq_augment_smul_of_forall_op_smul_eq`: a `0`-chain acts by its
+* {forward}`TauCeti.NormalizedCubicalChain.act_eq_zero_of_forall_op_smul_eq`: chains of positive
+  dimension act by zero.
+* {forward}`TauCeti.NormalizedCubicalChain.act_eq_augment_smul_of_forall_op_smul_eq`: a $`0`-chain
+  acts by its augmentation.
+* {forward}`TauCeti.op_smul_cubicalChainModule_of_forall_op_smul_eq`: every chain acts by its
   augmentation.
-* `TauCeti.op_smul_cubicalChainModule_of_forall_op_smul_eq`: every chain acts by its augmentation.
 
 ## References
 
@@ -58,12 +64,12 @@ namespace NormalizedCubicalChain
 variable {Y G : Type*} [TopologicalSpace Y] [TopologicalSpace G] [SMul Gᵐᵒᵖ Y]
   [ContinuousSMul Gᵐᵒᵖ Y] {R : Type*} [CommRing R]
 
-/-- For a trivial action, the action map `Y × G → Y` is the first projection. -/
+/-- For a trivial action, the action map $`Y \times G \to Y` is the first projection. -/
 theorem actMap_eq_fst_of_forall_op_smul_eq (h : ∀ (g : G) (y : Y), op g • y = y) :
     actMap Y G = ContinuousMap.fst :=
   ContinuousMap.ext fun x ↦ by rw [actMap_apply, h, ContinuousMap.fst_apply]
 
-/-- **Chains of positive dimension act by zero on the chains of a space acted on trivially.** -/
+/-- *Chains of positive dimension act by zero on the chains of a space acted on trivially.* -/
 theorem act_eq_zero_of_forall_op_smul_eq (h : ∀ (g : G) (y : Y), op g • y = y) {p q : ℕ}
     (c : NormalizedCubicalChain Y R p) (a : NormalizedCubicalChain G R (q + 1)) :
     act Y G R p (q + 1) c a = 0 := by
@@ -75,7 +81,7 @@ theorem act_eq_zero_of_forall_op_smul_eq (h : ∀ (g : G) (y : Y), op g • y = 
   rw [act_def, hfst, map_comp, LinearMap.comp_apply, map_crossProduct,
     Subsingleton.elim (map R (ContinuousMap.const G ()) (q + 1) a) 0, map_zero, map_zero]
 
-/-- **A `0`-chain acts by its augmentation on the chains of a space acted on trivially.** -/
+/-- *A $`0`-chain acts by its augmentation on the chains of a space acted on trivially.* -/
 theorem act_eq_augment_smul_of_forall_op_smul_eq (h : ∀ (g : G) (y : Y), op g • y = y) {p : ℕ}
     (c : NormalizedCubicalChain Y R p) (a : NormalizedCubicalChain G R 0) :
     act Y G R p 0 c a = augment G R a • c := by
@@ -105,9 +111,9 @@ open NormalizedCubicalChain
 variable {Y G : Type*} [TopologicalSpace Y] [Monoid G] [TopologicalSpace G] [ContinuousMul G]
   [MulAction Gᵐᵒᵖ Y] [ContinuousSMul Gᵐᵒᵖ Y] {R : Type*} [CommRing R]
 
-/-- **The chains of a space acted on trivially are acted on through the augmentation**: if
-`y · g = y` for all `g` and `y`, a chain `a` of `G` acts on the chains of `Y` as multiplication by
-its augmentation `ε(a)`. -/
+/-- *The chains of a space acted on trivially are acted on through the augmentation*: if
+$`y \cdot g = y` for all $`g` and $`y`, a chain {lean}`a` of {lean}`G` acts on the chains of
+{lean}`Y` as multiplication by its augmentation $`\varepsilon(a)`. -/
 theorem op_smul_cubicalChainModule_of_forall_op_smul_eq (h : ∀ (g : G) (y : Y), op g • y = y)
     (a : normalizedCubicalChainAlgebra G R) (m : cubicalChainModule Y G R) :
     op a • m = cubicalChainAugmentation G R a • m := by

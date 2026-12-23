@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cech.QuasiIso
 public import TauCeti.AlgebraicTopology.SimplicialObject.RestrictAugmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech augmentation over a singular subcomplex
@@ -15,8 +18,10 @@ The Čech--singular augmentation over small chains restricts over any subcomplex
 small singular simplices. Its degreewise extra degeneracies are preserved by restriction,
 so the restricted total complex computes the homology of the chosen subcomplex.
 
-The row equivalence and its map formula adapt `openCoverSmallSingularAugmentationRowHomotopyEquiv`
-and `openCoverSmallSingularAugmentationRowHomotopyEquiv_hom` from `SmallChains.lean`.
+The row equivalence and its map formula adapt
+{forward_lean (ns := TauCeti.TopCat)}`openCoverSmallSingularAugmentationRowHomotopyEquiv` and
+{name (full := TauCeti.TopCat.openCoverSmallSingularAugmentationRowHomotopyEquiv_hom)}`openCoverSmallSingularAugmentationRowHomotopyEquiv_hom`
+from {module}`TauCeti.AlgebraicTopology.Singular.Cech.SmallChains`.
 -/
 
 public section

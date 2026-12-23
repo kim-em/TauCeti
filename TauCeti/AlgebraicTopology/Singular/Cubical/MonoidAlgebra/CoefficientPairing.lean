@@ -7,58 +7,65 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Continuation
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairing twisted complexes of cubical chains with solutions of the cocycle equation
 
-Let `G` be a topological monoid and `m` a row-finite twisting cocycle over the normalized cubical
-chains `C_*(G; R)`, on generators `P`. Let `Y` be a space with a left action of `G`, and
-`c : P → C_*(Y; R)` a family of chains solving the cocycle equation `∑_y m_{x,y} · c_y = ∂ c_x`:
-the generator `x` goes to `c_x`, and the free module `K_m` maps to `C_*(Y; R)`, linearly over the
-chains of `G` and compatibly with the differentials. A Brown model of the chains on a based path
-space is of this kind (`TauCeti.BrownModel`).
+Let $`G` be a topological monoid and $`m` a row-finite twisting cocycle over the normalized cubical
+chains $`C_*(G; R)`, on generators $`P`. Let $`Y` be a space with a left action of $`G`, and
+$`c : P \to C_*(Y; R)` a family of chains solving the cocycle equation
+$`\sum_y m_{x,y} \cdot c_y = \partial c_x`: the generator $`x` goes to $`c_x`, and the free module
+$`K_m` maps to $`C_*(Y; R)`, linearly over the chains of $`G` and compatibly with the differentials.
+A Brown model of the chains on a based path space is of this kind
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Basic")}`TauCeti.BrownModel`).
 
-Let `X` be a space with a right action of `G` and `f : X × Y → Z` a continuous map balanced over
-`G`, `f (x · g, y) = f (x, g · y)`. The twisted complex of `m` with coefficients in the right DG
-module `C_*(X; R)` is the module `P →₀ C_*(X; R)` of finitely supported coefficient vectors, with
-differential `D (σ e_x) = ∂σ e_x + (-1)^{|σ|} ∑_y (σ · m_{x,y}) e_y`. Pairing the coefficient at
-`x` with `c_x` (`TauCeti.coefficientPairing`),
+Let $`X` be a space with a right action of $`G` and $`f : X \times Y \to Z` a continuous map
+balanced over $`G`, $`f (x \cdot g, y) = f (x, g \cdot y)`. The twisted complex of $`m` with
+coefficients in the right DG module $`C_*(X; R)` is the module $`P \to_0 C_*(X; R)` of finitely
+supported coefficient vectors, with differential
+$`D(\sigma e_x) = \partial\sigma\, e_x + (-1)^{|\sigma|} \sum_y (\sigma \cdot m_{x,y})\, e_y`.
+Pairing the coefficient at $`x` with $`c_x` ({forward}`TauCeti.coefficientPairing`),
 
-`P →₀ C_*(X; R) → C_*(Z; R)`,  `σ e_x ↦ f_*(σ × c_x)`,
+$`P \to_0 C_*(X; R) \to C_*(Z; R)`,  $`\sigma e_x \mapsto f_*(\sigma \times c_x)`,
 
-commutes with the differentials (`TauCeti.coefficientPairing_coefficientDifferential`): the
-boundary is a derivation for the pairing, the pairing is balanced over the chains of `G`, and the
-cocycle equation turns the twisting part of `D` into the boundary of `c_x`. Pushing the
-coefficients forward along an equivariant map of right `G`-spaces also commutes with the twisted
+commutes with the differentials ({forward}`TauCeti.coefficientPairing_coefficientDifferential`): the
+boundary is a derivation for the pairing, the pairing is balanced over the chains of $`G`, and the
+cocycle equation turns the twisting part of $`D` into the boundary of $`c_x`. Pushing the
+coefficients forward along an equivariant map of right $`G`-spaces also commutes with the twisted
 differentials
-(`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_mapRange_cubicalChainModuleLinearMap`).
+({forward}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_mapRange_cubicalChainModuleLinearMap`).
 
 The pairing is compatible with the maps between twisted complexes. Pairing the image of a vector
-under a continuation cocycle `ν` with a family `c'` is pairing the vector with the family
-`x ↦ ∑_y ν_{x,y} · c'_y` (`TauCeti.coefficientPairing_coefficientMap`). A homotopy between two
-solutions of the cocycle equation, a family `k` of chains with
-`∂ k_x + ∑_y (-1)^{|m_{x,y}|} m_{x,y} · k_y = c_x - c'_x`, gives a chain homotopy between the two
-pairings: pairing with `k`, after the Koszul sign on the coefficients
-(`TauCeti.coefficientPairing_sub_coefficientPairing`).
+under a continuation cocycle $`\nu` with a family $`c'` is pairing the vector with the family
+$`x \mapsto \sum_y \nu_{x,y} \cdot c'_y` ({forward}`TauCeti.coefficientPairing_coefficientMap`). A
+homotopy between two solutions of the cocycle equation, a family $`k` of chains with
+$`\partial k_x + \sum_y (-1)^{|m_{x,y}|} m_{x,y} \cdot k_y = c_x - c'_x`, gives a chain homotopy
+between the two pairings: pairing with $`k`, after the Koszul sign on the coefficients
+({forward}`TauCeti.coefficientPairing_sub_coefficientPairing`).
 
 Concatenating paths gives the instances of interest: the change of basepoint of a Brown model
-(`TauCeti.BrownModel.basepointChangeComparison`), and its comparison with the total space of a
-map (`TauCeti.BrownModel.fibrationComparison`).
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.BasepointChange")}`TauCeti.BrownModel.basepointChangeComparison`),
+and its comparison with the total space of a map
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Fibration")}`TauCeti.BrownModel.fibrationComparison`).
 
 ## Main definitions
 
-* `TauCeti.coefficientPairing c f`: the map `σ e_x ↦ f_*(σ × c_x)` on coefficient vectors.
+* {forward}`TauCeti.coefficientPairing` of $`c` and $`f`: the map
+  $`\sigma e_x \mapsto f_*(\sigma \times c_x)` on coefficient vectors.
 
 ## Main results
 
-* `TauCeti.coefficientPairing_coefficientDifferential`: it commutes with the differentials.
-* `TauCeti.coefficientPairing_coefficientMap`: pairing after a continuation map.
-* `TauCeti.coefficientPairing_sub_coefficientPairing`: homotopic solutions of the cocycle equation
-  have chain homotopic pairings.
+* {forward}`TauCeti.coefficientPairing_coefficientDifferential`: it commutes with the differentials.
+* {forward}`TauCeti.coefficientPairing_coefficientMap`: pairing after a continuation map.
+* {forward}`TauCeti.coefficientPairing_sub_coefficientPairing`: homotopic solutions of the cocycle
+  equation have chain homotopic pairings.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 2 and §7.1.
 -/
@@ -78,21 +85,23 @@ section CoefficientPairing
 variable {G K : Type*} {X : Type uX} {Y : Type uY} {Z : Type uZ} [TopologicalSpace X]
   [TopologicalSpace Y] [TopologicalSpace Z] {R : Type*} [CommRing R] {P : Type*}
 
-/-- The **pairing of coefficient vectors with a family of chains** `c : P → C_*(Y; R)` along a
-map `f : X × Y → Z`: the map `P →₀ C_*(X; R) → C_*(Z; R)`, `σ e_x ↦ f_*(σ × c_x)`, which pairs
-the coefficient at each generator `x` with the chain `c_x`. -/
+/-- The *pairing of coefficient vectors with a family of chains* $`c : P \to C_*(Y; R)` along a map
+$`f : X \times Y \to Z`: the map $`P \to_0 C_*(X; R) \to C_*(Z; R)`,
+$`\sigma e_x \mapsto f_*(\sigma \times c_x)`, which pairs the coefficient at each generator $`x`
+with the chain $`c_x`. -/
 def coefficientPairing (c : P → cubicalChainModule Y K R) (f : C(X × Y, Z)) :
     (P →₀ cubicalChainModule X G R) →ₗ[R] cubicalChainModule Z K R :=
   Finsupp.lsum R fun x ↦ (cubicalChainPairing G K R f).flip (c x)
 
-/-- The pairing of a coefficient `σ` at a single generator `x` is `f_*(σ × c_x)`. -/
+/-- The pairing of a coefficient {lean}`σ` at a single generator {lean}`x` is
+$`f_*(\sigma \times c_x)`. -/
 @[simp]
 theorem coefficientPairing_single (c : P → cubicalChainModule Y K R) (f : C(X × Y, Z)) (x : P)
     (σ : cubicalChainModule X G R) :
     coefficientPairing c f (Finsupp.single x σ) = cubicalChainPairing G K R f σ (c x) := by
   simp [coefficientPairing]
 
-/-- **Pushing the pairing forward** along `g : Z → Z'` is the pairing along `g ∘ f`. -/
+/-- *Pushing the pairing forward* along $`g : Z \to Z'` is the pairing along $`g \circ f`. -/
 theorem cubicalChainModuleLinearMap_coefficientPairing {Z' : Type uZ} [TopologicalSpace Z']
     (c : P → cubicalChainModule Y K R) (f : C(X × Y, Z)) (g : C(Z, Z'))
     (u : P →₀ cubicalChainModule X G R) :
@@ -105,8 +114,8 @@ theorem cubicalChainModuleLinearMap_coefficientPairing {Z' : Type uZ} [Topologic
     rw [coefficientPairing_single, coefficientPairing_single,
       cubicalChainModuleLinearMap_cubicalChainPairing]
 
-/-- **Pairing push-forwards of the coefficients** along `h : X' → X` is the pairing along
-`f ∘ (h × 1)`. -/
+/-- *Pairing push-forwards of the coefficients* along $`h : X' \to X` is the pairing along
+$`f \circ (h \times 1)`. -/
 theorem coefficientPairing_mapRange_cubicalChainModuleLinearMap {X' : Type uX}
     [TopologicalSpace X'] {G' : Type*} (c : P → cubicalChainModule Y K R) (f : C(X × Y, Z))
     (h : C(X', X)) (u : P →₀ cubicalChainModule X' G' R) :
@@ -120,8 +129,8 @@ theorem coefficientPairing_mapRange_cubicalChainModuleLinearMap {X' : Type uX}
     rw [Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_single, coefficientPairing_single,
       coefficientPairing_single, cubicalChainPairing_cubicalChainModuleLinearMap_left]
 
-/-- **Pairing with push-forwards of the family** along `k : Y' → Y` is the pairing along
-`f ∘ (1 × k)`. -/
+/-- *Pairing with push-forwards of the family* along $`k : Y' \to Y` is the pairing along
+$`f \circ (1 \times k)`. -/
 theorem coefficientPairing_cubicalChainModuleLinearMap_comp {Y' : Type uY} [TopologicalSpace Y']
     (c : P → cubicalChainModule Y' K R) (k : C(Y', Y)) (f : C(X × Y, Z))
     (u : P →₀ cubicalChainModule X G R) :
@@ -134,9 +143,9 @@ theorem coefficientPairing_cubicalChainModuleLinearMap_comp {Y' : Type uY} [Topo
     rw [coefficientPairing_single, coefficientPairing_single, Function.comp_apply,
       cubicalChainPairing_cubicalChainModuleLinearMap_right]
 
-/-- **The pairing preserves support**: if `f : X × Y → Z` sends `X × T` into `S` and `c x` is
-supported in `T` for every generator `x` in the support of the coefficient vector `u`, then
-`coefficientPairing c f u` is supported in `S`. -/
+/-- *The pairing preserves support*: if $`f : X \times Y \to Z` sends $`X \times T` into {lean}`S`
+and $`c(x)` is supported in {lean}`T` for every generator $`x` in the support of the coefficient
+vector {lean}`u`, then {lean}`coefficientPairing c f u` is supported in {lean}`S`. -/
 theorem coefficientPairing_mem_cubicalChainModuleSupportedIn {c : P → cubicalChainModule Y K R}
     {f : C(X × Y, Z)} {T : Set Y} {S : Set Z} (hf : ∀ x, ∀ y ∈ T, f (x, y) ∈ S)
     {u : P →₀ cubicalChainModule X G R}
@@ -150,10 +159,11 @@ theorem coefficientPairing_mem_cubicalChainModuleSupportedIn {c : P → cubicalC
 variable [Monoid G] [TopologicalSpace G] [ContinuousMul G] [MulAction Gᵐᵒᵖ X]
   [ContinuousSMul Gᵐᵒᵖ X] [MulAction G Y] [ContinuousSMul G Y] {ind : P → ℤ}
 
-/-- **The coefficient pairing commutes with the differentials.** Let `m` be a row-finite twisting
-cocycle over `C_*(G; R)`, `c : P → C_*(Y; R)` a solution of its cocycle equation
-`∑_y m_{x,y} · c_y = ∂ c_x`, and `f : X × Y → Z` balanced over `G`. Then pairing with `c` sends
-the twisted differential, with coefficients in `C_*(X; R)`, to the boundary of chains of `Z`. -/
+/-- *The coefficient pairing commutes with the differentials.* Let {lean}`m` be a row-finite
+twisting cocycle over $`C_*(G; R)`, $`c : P \to C_*(Y; R)` a solution of its cocycle equation
+$`\sum_y m_{x,y} \cdot c_y = \partial c_x`, and $`f : X \times Y \to Z` balanced over {lean}`G`.
+Then pairing with {lean}`c` sends the twisted differential, with coefficients in $`C_*(X; R)`, to
+the boundary of chains of {lean}`Z`. -/
 theorem coefficientPairing_coefficientDifferential
     (m : RowFiniteTwistingCocycle (R := R) (A := normalizedCubicalChainAlgebra G R)
       (cubicalChainGrading G R) (cubicalChainDifferential G R) P ind)
@@ -184,10 +194,10 @@ theorem coefficientPairing_coefficientDifferential
       refine Finsupp.sum_congr fun y _ ↦ ?_
       rw [coefficientPairing_single, cubicalChainPairing_op_smul_left _ hf]
 
-/-- **Pairing after a continuation map.** For a row-finite continuation cocycle `ν` from `mP` to
-`mQ` over `C_*(G; R)` and `f : X × Y → Z` balanced over `G`, pairing the image under `ν` of a
-coefficient vector with a family `c : Q → C_*(Y; R)` is pairing the vector itself with the family
-`x ↦ ∑_y ν_{x,y} · c_y`. -/
+/-- *Pairing after a continuation map.* For a row-finite continuation cocycle {lean}`ν` from
+{lean}`mP` to {lean}`mQ` over $`C_*(G; R)` and $`f : X \times Y \to Z` balanced over {lean}`G`,
+pairing the image under {lean}`ν` of a coefficient vector with a family $`c : Q \to C_*(Y; R)` is
+pairing the vector itself with the family $`x \mapsto \sum_y \nu_{x,y} \cdot c_y`. -/
 theorem coefficientPairing_coefficientMap {Q : Type*} {indQ : Q → ℤ}
     {mP : RowFiniteTwistingCocycle (R := R) (A := normalizedCubicalChainAlgebra G R)
       (cubicalChainGrading G R) (cubicalChainDifferential G R) P ind}
@@ -208,12 +218,13 @@ theorem coefficientPairing_coefficientMap {Q : Type*} {indQ : Q → ℤ}
     refine Finsupp.sum_congr fun y _ ↦ ?_
     rw [coefficientPairing_single, cubicalChainPairing_op_smul_left _ hf]
 
-/-- **A homotopy between two solutions of the cocycle equation gives a homotopy between their
-pairings.** Let `m` be a row-finite twisting cocycle over `C_*(G; R)`, `f : X × Y → Z` balanced
-over `G`, and `c, c', k : P → C_*(Y; R)` with `∂ k_x + ∑_y (-1)^{|m_{x,y}|} m_{x,y} · k_y =
-c_x - c'_x`. Then pairing with `k` after the Koszul sign `σ ↦ (-1)^{|σ|} σ` on the coefficients
-is a chain homotopy from the pairing with `c'` to the pairing with `c`:
-`f_*(σ × c_x) - f_*(σ × c'_x) = ∂ K (σ e_x) + K (D (σ e_x))`. -/
+/-- *A homotopy between two solutions of the cocycle equation gives a homotopy between their
+pairings.* Let {lean}`m` be a row-finite twisting cocycle over $`C_*(G; R)`, $`f : X \times Y \to Z`
+balanced over {lean}`G`, and $`c, c', k : P \to C_*(Y; R)` with
+$`\partial k_x + \sum_y (-1)^{|m_{x,y}|} m_{x,y} \cdot k_y = c_x - c'_x`. Then pairing with
+{lean}`k` after the Koszul sign $`\sigma \mapsto (-1)^{|\sigma|} \sigma` on the coefficients is a
+chain homotopy from the pairing with {lean}`c'` to the pairing with {lean}`c`:
+$`f_*(\sigma \times c_x) - f_*(\sigma \times c'_x) = \partial K(\sigma e_x) + K(D(\sigma e_x))`. -/
 theorem coefficientPairing_sub_coefficientPairing
     (m : RowFiniteTwistingCocycle (R := R) (A := normalizedCubicalChainAlgebra G R)
       (cubicalChainGrading G R) (cubicalChainDifferential G R) P ind)
@@ -281,8 +292,8 @@ theorem coefficientPairing_sub_coefficientPairing
         Units.val_neg, neg_smul]
       abel
 
-/-- **Pushing the coefficients forward** along a `G`-equivariant map `h : X → X'` commutes with
-the twisted differentials, with coefficients in `C_*(X; R)` and in `C_*(X'; R)`. -/
+/-- *Pushing the coefficients forward* along a {lean}`G`-equivariant map $`h : X \to X'` commutes
+with the twisted differentials, with coefficients in $`C_*(X; R)` and in $`C_*(X'; R)`. -/
 theorem RowFiniteTwistingCocycle.coefficientDifferential_mapRange_cubicalChainModuleLinearMap
     (m : RowFiniteTwistingCocycle (R := R) (A := normalizedCubicalChainAlgebra G R)
       (cubicalChainGrading G R) (cubicalChainDifferential G R) P ind)

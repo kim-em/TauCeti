@@ -8,49 +8,58 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.Horn
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact homotopy sequence of a Kan fibration
 
-Let `p : E ⟶ B` be a Kan fibration whose base `B` is a Kan complex, `e` a vertex of `E` over the
-vertex `b` of `B`, and `F = SSet.fiber p b` the fiber of `p` over `b`, a Kan complex with base point
-`e` (`SSet.fiber.basePoint`). Then `E` is a Kan complex too, and the homotopy groups of the three
-form the long exact sequence
+Let $`p : E \longrightarrow B` be a Kan fibration whose base $`B` is a Kan complex, $`e` a vertex of
+$`E` over the vertex $`b` of $`B`, and {forward_lean}`F = SSet.fiber p b` the fiber of $`p` over
+$`b`, a Kan complex with base point $`e` ({name}`SSet.fiber.basePoint`). Then $`E` is a Kan complex
+too, and the homotopy groups of the three form the long exact sequence
 
-`⋯ → π (n + 1) B b → π n F e → π n E e → π n B b → ⋯ → π 0 E e → π 0 B b`
+$`\cdots \to \pi (n + 1) B b \to \pi n F e \to \pi n E e \to \pi n B b \to \cdots \to \pi 0 E e \to \pi 0 B b`
 
-of groups in positive degrees and of pointed sets in degree `0`.
+of groups in positive degrees and of pointed sets in degree $`0`.
 
-The connecting map `SSet.KanComplex.HomotopySequence.δ p he n : π (n + 1) B b → π n F e` is defined
-by lifting. A pointed `(n + 1)`-simplex `s` of `B` lifts to a simplex of `E` whose faces other than
-the `0`th are constant at `e`, by filling a horn `Λ[n + 1, 0]` along `p`; the `0`th face of the lift
-lies in `F`, and `δ` sends the class of `s` to its class. Such a lift with prescribed `0`th face `t`
-is a `SSet.KanComplex.HomotopySequence.DeltaStruct s t`, and `δ (mk s) = mk t` exactly when one
-exists (`SSet.KanComplex.HomotopySequence.δ_mk_eq_mk_iff`). All proofs fill a single horn along `p`
-and read off one face, using the combinatorial homotopy relation `SSet.PtSimplex.RelStruct₀`, which
-characterizes equality in `π n` of a Kan complex in every degree (`SSet.KanComplex.π.mk_eq_mk_iff`).
+The connecting map $`\delta(p, \mathit{he}, n) : \pi(n + 1, B, b) \to \pi(n, F, e)` is defined by
+lifting. A pointed $`(n + 1)`-simplex $`s` of $`B` lifts to a simplex of $`E` whose faces other than
+the $`0`th are constant at $`e`, by filling a horn $`\Lambda[n + 1, 0]` along $`p`; the $`0`th face
+of the lift lies in $`F`, and {forward (full := SSet.KanComplex.HomotopySequence.δ)}`δ` sends the
+class of $`s` to its class. Such a lift with prescribed $`0`th face $`t` is a
+{forward_lean}`SSet.KanComplex.HomotopySequence.DeltaStruct s t`, and
+$`\delta(\operatorname{mk}(s)) = \operatorname{mk}(t)` exactly when one exists
+({forward}`SSet.KanComplex.HomotopySequence.δ_mk_eq_mk_iff`). All proofs fill a single horn along
+$`p` and read off one face, using the combinatorial homotopy relation
+{name}`SSet.PtSimplex.RelStruct₀`, which characterizes equality in $`\pi n` of a Kan complex in
+every degree ({name}`SSet.KanComplex.π.mk_eq_mk_iff`).
 
 ## Main results
 
-* `SSet.KanComplex.HomotopySequence.δ_eq_one_iff`: exactness at `π (n + 1) B b`.
-* `SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`: exactness at `π n F e`.
-* `SSet.KanComplex.HomotopySequence.map_eq_one_iff`: exactness at `π n E e`.
-* `SSet.KanComplex.HomotopySequence.δHom`: in positive degrees the connecting map is a group
-  homomorphism, for the group structures of `SSet.KanComplex.π.group`.
+* {forward}`SSet.KanComplex.HomotopySequence.δ_eq_one_iff`: exactness at $`\pi (n + 1) B b`.
+* {forward}`SSet.KanComplex.HomotopySequence.map_fiber_ι_eq_one_iff`: exactness at $`\pi n F e`.
+* {forward}`SSet.KanComplex.HomotopySequence.map_eq_one_iff`: exactness at $`\pi n E e`.
+* {forward}`SSet.KanComplex.HomotopySequence.δHom`: in positive degrees the connecting map is a
+  group homomorphism, for the group structures of {name}`SSet.KanComplex.π.group`.
 
 Exactness is stated as the kernel of each map, the preimage of the class of the constant simplex,
-being the image of the previous one; in degree `0` this is exactness of pointed sets.
+being the image of the previous one; in degree $`0` this is exactness of pointed sets.
 
 ## References
 
 The construction of the connecting map through lifts whose other faces are constant, and the
-statements of exactness, follow the file `TopCatModelCategory/SSet/HomotopySequence.lean` of Joël
-Riou's formalization [topcat-model-category](https://github.com/joelriou/topcat-model-category) of
-the Kan–Quillen model structure. The proofs here are different: they use horn fillers and
-`SSet.PtSimplex.RelStruct₀` throughout, instead of lifting homotopies `Δ[n] ⊗ Δ[1] ⟶ E`, and the
-connecting map is only built from the `0`th face.
+statements of exactness, follow the file
+[TopCatModelCategory/SSet/HomotopySequence.lean](https://github.com/joelriou/topcat-model-category/blob/HEAD/TopCatModelCategory/SSet/HomotopySequence.lean)
+of Joël Riou's formalization
+[topcat-model-category](https://github.com/joelriou/topcat-model-category) of the Kan–Quillen model
+structure. The proofs here are different: they use horn fillers and
+{name}`SSet.PtSimplex.RelStruct₀` throughout, instead of lifting homotopies
+$`\Delta[n] \otimes \Delta[1] \longrightarrow E`, and the connecting map is only built from the
+$`0`th face.
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Lemma I.7.3.
 -/
 
@@ -70,12 +79,13 @@ namespace HomotopySequence
 
 variable {E B : SSet.{u}} {p : E ⟶ B} {b : B _⦋0⦌} {e : E _⦋0⦌} {he : p.app _ e = b}
 
-/-- For a pointed `(n + 1)`-simplex `s` of `B` and a pointed `n`-simplex `t` of the fiber of `p`
-over `b`, a `DeltaStruct s t` is a lift of `s` to `E` whose `0`th face is `t` and whose other
-faces are constant at `e`. The connecting map sends the class of `s` to the class of `t`. -/
+/-- For a pointed $`(n + 1)`-simplex {lean}`s` of {lean}`B` and a pointed {lean}`n`-simplex
+{lean}`t` of the fiber of {lean}`p` over {lean}`b`, a {lean}`DeltaStruct s t` is a lift of {lean}`s`
+to {lean}`E` whose $`0`th face is {lean}`t` and whose other faces are constant at {lean}`e`. The
+connecting map sends the class of {lean}`s` to the class of {lean}`t`. -/
 structure DeltaStruct {n : ℕ} (s : B.PtSimplex (n + 1) b)
     (t : (fiber p b : SSet).PtSimplex n (fiber.basePoint p he)) where
-  /-- The lift of `s`. -/
+  /-- The lift of {lean}`s`. -/
   map : Δ[n + 1] ⟶ E
   map_comp : map ≫ p = s.map := by cat_disch
   δ_zero_map : stdSimplex.δ 0 ≫ map = t.map ≫ (fiber p b).ι := by cat_disch
@@ -104,28 +114,33 @@ private lemma two_lt {n : ℕ} {j : Fin (n + 3)} (h₀ : j ≠ 0) (h₁ : j ≠ 
   rw [Fin.lt_def, Fin.val_two]
   omega
 
-/-- The instance `δ 0 ≫ δ 2 = δ 1 ≫ δ 0` of `stdSimplex.δ_comp_δ_zero`. -/
+/-- The instance $`\delta 0 \gg \delta 2 = \delta 1 \gg \delta 0` of
+{name}`stdSimplex.δ_comp_δ_zero`. -/
 @[reassoc]
 private lemma δ_zero_comp_δ_two {n : ℕ} :
     stdSimplex.{u}.δ (0 : Fin (n + 2)) ≫ stdSimplex.δ (2 : Fin (n + 3)) =
       stdSimplex.δ 1 ≫ stdSimplex.δ 0 := by
   simpa using (stdSimplex.δ_comp_δ_zero.{u} (1 : Fin (n + 2))).symm
 
-/-- The instance `δ 1 ≫ δ 2 = δ 1 ≫ δ 1` of `stdSimplex.δ_comp_δ_self`. -/
+/-- The instance $`\delta 1 \gg \delta 2 = \delta 1 \gg \delta 1` of
+{lean}`stdSimplex.δ_comp_δ_self`. -/
 @[reassoc]
 private lemma δ_one_comp_δ_two {n : ℕ} :
     stdSimplex.{u}.δ (1 : Fin (n + 2)) ≫ stdSimplex.δ (2 : Fin (n + 3)) =
       stdSimplex.δ 1 ≫ stdSimplex.δ 1 := by
   simpa using (stdSimplex.{u}.δ_comp_δ_self (i := (1 : Fin (n + 2)))).symm
 
-/-- The instance `δ 0 ≫ δ 1 = δ 0 ≫ δ 0` of `stdSimplex.δ_comp_δ_self`. -/
+/-- The instance $`\delta 0 \gg \delta 1 = \delta 0 \gg \delta 0` of
+{lean}`stdSimplex.δ_comp_δ_self`. -/
 @[reassoc]
 private lemma δ_zero_comp_δ_one {n : ℕ} :
     stdSimplex.{u}.δ (0 : Fin (n + 2)) ≫ stdSimplex.δ (1 : Fin (n + 3)) =
       stdSimplex.δ 0 ≫ stdSimplex.δ 0 := by
   simpa using (stdSimplex.{u}.δ_comp_δ_self (i := (0 : Fin (n + 2)))).symm
 
-/-- The instance `δ j.succ ≫ δ 1 = δ 1 ≫ δ j.succ.succ` of `stdSimplex.δ_comp_δ`. -/
+/-- The instance
+{lean}`stdSimplex.δ j.succ ≫ stdSimplex.δ (1 : Fin (n + 3)) = stdSimplex.δ 1 ≫ stdSimplex.δ j.succ.succ`
+of {lean}`stdSimplex.δ_comp_δ`. -/
 @[reassoc]
 private lemma δ_succ_comp_δ_one {n : ℕ} (j : Fin (n + 1)) :
     stdSimplex.{u}.δ j.succ ≫ stdSimplex.δ (1 : Fin (n + 3)) =
@@ -133,15 +148,17 @@ private lemma δ_succ_comp_δ_one {n : ℕ} (j : Fin (n + 1)) :
   simpa using (stdSimplex.{u}.δ_comp_δ (i := (1 : Fin (n + 2))) (j := j.succ)
     (by simp [Fin.le_def])).symm
 
-/-- The faces of the fiber component of the `0`th face of a simplex `Φ` lying over `b` in that
-face: `δ j ≫ lift (δ 0 ≫ Φ) ≫ ι = δ 0 ≫ δ j.succ ≫ Φ`. -/
+/-- The faces of the fiber component of the $`0`th face of a simplex {lean}`Φ` lying over {lean}`b`
+in that face:
+{lean}`stdSimplex.δ j ≫ fiber.lift (stdSimplex.δ 0 ≫ Φ) p b hΦ ≫ (fiber p b).ι = stdSimplex.δ 0 ≫ stdSimplex.δ j.succ ≫ Φ`.
+-/
 private lemma δ_comp_lift_δ_zero_comp_ι {n : ℕ} (Φ : Δ[n + 2] ⟶ E)
     (hΦ : (stdSimplex.δ 0 ≫ Φ) ≫ p = const b) (j : Fin (n + 2)) :
     stdSimplex.δ j ≫ fiber.lift (stdSimplex.δ 0 ≫ Φ) p b hΦ ≫ (fiber p b).ι =
       stdSimplex.δ 0 ≫ stdSimplex.δ j.succ ≫ Φ := by
   rw [fiber.lift_ι, stdSimplex.δ_comp_δ_zero_assoc]
 
-/-- The composite of the maps induced by the fiber inclusion and by `p` is trivial. -/
+/-- The composite of the maps induced by the fiber inclusion and by {lean}`p` is trivial. -/
 @[simp]
 lemma map_map_fiber_ι {n : ℕ} (x : π n (fiber p b : SSet) (fiber.basePoint p he)) :
     π.map p he (π.map (fiber p b).ι (fiber.ι_app_basePoint p he) x) = 1 := by
@@ -154,8 +171,8 @@ lemma map_map_fiber_ι {n : ℕ} (x : π n (fiber p b : SSet) (fiber.basePoint p
 variable [Fibration p]
 
 variable (he) in
-/-- Every pointed `(n + 1)`-simplex of `B` has a `DeltaStruct`: a lift to `E` whose faces other
-than the `0`th are constant at `e`. -/
+/-- Every pointed $`(n + 1)`-simplex of {lean}`B` has a {name}`DeltaStruct`: a lift to {lean}`E`
+whose faces other than the $`0`th are constant at {lean}`e`. -/
 lemma exists_deltaStruct {n : ℕ} (s : B.PtSimplex (n + 1) b) :
     ∃ t : (fiber p b : SSet).PtSimplex n (fiber.basePoint p he), Nonempty (DeltaStruct s t) := by
   have hf : horn.IsCompatible (i := (0 : Fin (n + 2))) fun _ _ ↦ (const e : Δ[n] ⟶ E) := by
@@ -173,9 +190,11 @@ lemma exists_deltaStruct {n : ℕ} (s : B.PtSimplex (n + 1) b) :
   · refine boundary.hom_ext fun j ↦ ?_
     simp [stdSimplex.δ_comp_δ_zero_assoc, hτ _ (Fin.succ_ne_zero j)]
 
-/-- Two `DeltaStruct`s for pointed simplices related by `RelStruct · · 1` have fiber components
-related by `RelStruct₀`: lift the `RelStruct` from the horn `Λ[n + 2, 0]` whose faces `1` and `2`
-are the two lifts and whose other faces are constant, and take the `0`th face. -/
+/-- Two {name}`DeltaStruct`s for pointed simplices related by
+{name (full := SSet.PtSimplex.RelStruct)}`RelStruct` at index $`1` have fiber components related by
+{name (full := SSet.PtSimplex.RelStruct₀)}`RelStruct₀`: lift the
+{name (full := SSet.PtSimplex.RelStruct)}`RelStruct` from the horn $`\Lambda[n + 2, 0]` whose faces
+$`1` and $`2` are the two lifts and whose other faces are constant, and take the $`0`th face. -/
 private lemma nonempty_relStruct₀ {n : ℕ} {s s' : B.PtSimplex (n + 1) b}
     {t t' : (fiber p b : SSet).PtSimplex n (fiber.basePoint p he)} (h : DeltaStruct s t)
     (h' : DeltaStruct s' t') (r : s.RelStruct s' 1) : Nonempty (t.RelStruct₀ t') := by
@@ -215,8 +234,8 @@ private lemma nonempty_relStruct₀ {n : ℕ} {s s' : B.PtSimplex (n + 1) b}
       simp only [Fin.lt_def, Fin.val_succ, Fin.val_zero, Fin.val_two, Fin.val_one] at hj ⊢
       omega)
 
-/-- A lift along `p` of the reflexive `RelStruct s s 1` whose faces `0` and `1` are a
-`RelStruct₀ t t'` and a `DeltaStruct s t`, and whose faces after `2` are constant. -/
+/-- A lift along {lean}`p` of the reflexive {lean}`s.RelStruct s 1` whose faces $`0` and $`1` are a
+{lean}`t.RelStruct₀ t'` and a {lean}`DeltaStruct s t`, and whose faces after $`2` are constant. -/
 private lemma exists_lift_of_relStruct₀ {n : ℕ} {s : B.PtSimplex (n + 1) b}
     {t t' : (fiber p b : SSet).PtSimplex n (fiber.basePoint p he)} (h : DeltaStruct s t)
     (r : t.RelStruct₀ t') :
@@ -267,8 +286,8 @@ private lemma exists_lift_of_relStruct₀ {n : ℕ} {s : B.PtSimplex (n + 1) b}
   rw [hΦ j hj.ne', hf j hj.ne' (Fin.ne_zero_of_lt hj) (Fin.ne_of_gt (lt_trans (by
     rw [Fin.lt_def, Fin.val_two]; simp) hj))]
 
-/-- A `DeltaStruct s t` and a `RelStruct₀ t t'` give a `DeltaStruct s t'`, the face `2` of the
-lift of `exists_lift_of_relStruct₀`. -/
+/-- A {lean}`DeltaStruct s t` and a {lean}`t.RelStruct₀ t'` give a {lean}`DeltaStruct s t'`, the
+face $`2` of the lift of {name}`exists_lift_of_relStruct₀`. -/
 private lemma nonempty_deltaStruct_of_relStruct₀ {n : ℕ} {s : B.PtSimplex (n + 1) b}
     {t t' : (fiber p b : SSet).PtSimplex n (fiber.basePoint p he)} (h : DeltaStruct s t)
     (r : t.RelStruct₀ t') : Nonempty (DeltaStruct s t') := by
@@ -290,17 +309,18 @@ private lemma nonempty_deltaStruct_of_relStruct₀ {n : ℕ} {s : B.PtSimplex (n
 variable [KanComplex B]
 
 variable (p he) in
-/-- The connecting map `π (n + 1) B b → π n F e` of the Kan fibration `p`, where `F` is the fiber
-of `p` over `b`: the class of a pointed `(n + 1)`-simplex `s` of `B` is sent to the class of the
-`0`th face of a lift of `s` to `E` whose other faces are constant at `e` (a `DeltaStruct`). -/
+/-- The connecting map $`\pi (n + 1) B b \to \pi n F e` of the Kan fibration {lean}`p`, where $`F`
+is the fiber of {lean}`p` over {lean}`b`: the class of a pointed $`(n + 1)`-simplex $`s` of
+{lean}`B` is sent to the class of the $`0`th face of a lift of $`s` to {lean}`E` whose other faces
+are constant at {lean}`e` (a {name}`DeltaStruct`). -/
 noncomputable def δ (n : ℕ) : π (n + 1) B b → π n (fiber p b : SSet) (fiber.basePoint p he) :=
   π.lift (fun s ↦ π.mk (exists_deltaStruct he s).choose) fun s s' h ↦ by
     obtain ⟨r⟩ := nonempty_relStruct₀ (exists_deltaStruct he s).choose_spec.some
       (exists_deltaStruct he s').choose_spec.some (h.relStruct₀.relStruct 1)
     exact (π.mk_eq_mk_of_homotopy r.homotopy).symm
 
-/-- The connecting map sends the class of `s` to the class of `t` when there is a
-`DeltaStruct s t`. -/
+/-- The connecting map sends the class of {lean}`s` to the class of {lean}`t` when there is a
+{lean}`DeltaStruct s t`. -/
 lemma δ_mk_eq_of_deltaStruct {n : ℕ} {s : B.PtSimplex (n + 1) b}
     {t : (fiber p b : SSet).PtSimplex n (fiber.basePoint p he)} (h : DeltaStruct s t) :
     δ p he n (π.mk s) = π.mk t := by
@@ -308,8 +328,8 @@ lemma δ_mk_eq_of_deltaStruct {n : ℕ} {s : B.PtSimplex (n + 1) b}
   simp only [δ, π.lift_mk]
   exact π.mk_eq_mk_of_homotopy r.homotopy
 
-/-- The connecting map sends the class of `s` to the class of `t` exactly when there is a
-`DeltaStruct s t`. -/
+/-- The connecting map sends the class of {lean}`s` to the class of {lean}`t` exactly when there is
+a {lean}`DeltaStruct s t`. -/
 lemma δ_mk_eq_mk_iff {n : ℕ} (s : B.PtSimplex (n + 1) b)
     (t : (fiber p b : SSet).PtSimplex n (fiber.basePoint p he)) :
     δ p he n (π.mk s) = π.mk t ↔ Nonempty (DeltaStruct s t) := by
@@ -324,7 +344,7 @@ simplex. -/
 lemma δ_one (n : ℕ) : δ p he n 1 = 1 :=
   δ_mk_eq_of_deltaStruct (t := .const) { map := const e }
 
-/-- The connecting map vanishes on the classes coming from `E`. -/
+/-- The connecting map vanishes on the classes coming from {lean}`E`. -/
 @[simp]
 lemma δ_map {n : ℕ} (x : π (n + 1) E e) : δ p he n (π.map p he x) = 1 := by
   induction x with | mk σ
@@ -347,8 +367,8 @@ lemma map_fiber_ι_δ {n : ℕ} (x : π (n + 1) B b) :
         obtain ⟨j, rfl⟩ := Fin.eq_succ_of_ne_zero (Fin.ne_zero_of_lt hj)
         exact h.δ_succ_map j })).symm
 
-/-- Exactness at `π (n + 1) B b`: the kernel of the connecting map is the image of
-`π (n + 1) E e`. -/
+/-- Exactness at {lean}`π (n + 1) B b`: the kernel of the connecting map is the image of
+{lean}`π (n + 1) E e`. -/
 lemma δ_eq_one_iff {n : ℕ} (x : π (n + 1) B b) :
     δ p he n x = 1 ↔ ∃ y, π.map p he y = x := by
   refine ⟨fun hx ↦ ?_, by rintro ⟨y, rfl⟩; exact δ_map y⟩
@@ -364,8 +384,8 @@ lemma δ_eq_one_iff {n : ℕ} (x : π (n + 1) B b) :
     ext : 1
     simp
 
-/-- Exactness at `π n F e`, where `F` is the fiber of `p` over `b`: the kernel of the map induced by
-the fiber inclusion is the image of the connecting map. -/
+/-- Exactness at $`\pi n F e`, where $`F` is the fiber of {lean}`p` over {lean}`b`: the kernel of
+the map induced by the fiber inclusion is the image of the connecting map. -/
 lemma map_fiber_ι_eq_one_iff {n : ℕ} (x : π n (fiber p b : SSet) (fiber.basePoint p he)) :
     π.map (fiber p b).ι (fiber.ι_app_basePoint p he) x = 1 ↔ ∃ y, δ p he n y = x := by
   refine ⟨fun hx ↦ ?_, by rintro ⟨y, rfl⟩; exact map_fiber_ι_δ y⟩
@@ -389,8 +409,9 @@ lemma map_fiber_ι_eq_one_iff {n : ℕ} (x : π n (fiber p b : SSet) (fiber.base
 omit [KanComplex B] in
 variable (he) in
 include he in
-/-- A lift along `p` of an `(n + 1)`-simplex `H` of `B` whose face `0` is `σ ≫ p` and whose faces
-after `1` are constant at `b`, with face `0` equal to `σ` and faces after `1` constant at `e`. -/
+/-- A lift along {lean}`p` of an $`(n + 1)`-simplex {lean}`H` of {lean}`B` whose face $`0` is
+$`\sigma \gg p` and whose faces after $`1` are constant at {lean}`b`, with face $`0` equal to
+{lean}`σ` and faces after $`1` constant at {lean}`e`. -/
 private lemma exists_lift_of_δ_zero {n : ℕ} (σ : E.PtSimplex n e) (H : Δ[n + 1] ⟶ B)
     (H₀ : stdSimplex.δ 0 ≫ H = σ.map ≫ p)
     (H₁ : ∀ j : Fin (n + 2), 1 < j → stdSimplex.δ j ≫ H = const b) :
@@ -417,8 +438,9 @@ private lemma exists_lift_of_δ_zero {n : ℕ} (σ : E.PtSimplex n e) (H : Δ[n 
   exact ⟨Φ, hΦp, by rw [hΦ 0 (by simp), hf₀], fun j hj ↦ by
     rw [hΦ j hj.ne', hf j hj.ne' (Fin.ne_zero_of_lt hj)]⟩
 
-/-- Exactness at `π n E e`: the kernel of the map induced by `p` is the image of `π n F e` under the
-map induced by the fiber inclusion, where `F` is the fiber of `p` over `b`. -/
+/-- Exactness at {lean}`π n E e`: the kernel of the map induced by {lean}`p` is the image of
+$`\pi n F e` under the map induced by the fiber inclusion, where $`F` is the fiber of {lean}`p` over
+{lean}`b`. -/
 lemma map_eq_one_iff {n : ℕ} (x : π n E e) :
     π.map p he x = 1 ↔ ∃ y, π.map (fiber p b).ι (fiber.ι_app_basePoint p he) y = x := by
   refine ⟨fun hx ↦ ?_, by rintro ⟨y, rfl⟩; exact map_map_fiber_ι y⟩
@@ -454,8 +476,9 @@ lemma map_eq_one_iff {n : ℕ} (x : π n E e) :
     δ_map_of_gt := fun j hj ↦ hΦ j (by simpa using hj) }⟩
 
 omit [KanComplex B] in
-/-- A lift along `p` of a `MulStruct s₀₁ s₁₂ s₀₂` whose faces `n + 1`, `n + 2` and `n + 3` are
-`DeltaStruct`s for `s₁₂`, `s₀₂` and `s₀₁`, and whose other nonzero faces are constant. -/
+/-- A lift along {lean}`p` of a {lean}`s₀₁.MulStruct s₁₂ s₀₂ (Fin.last (n + 1))` whose faces
+$`n + 1`, $`n + 2` and $`n + 3` are {name}`DeltaStruct`s for {lean}`s₁₂`, {lean}`s₀₂` and
+{lean}`s₀₁`, and whose other nonzero faces are constant. -/
 private lemma exists_lift_of_mulStruct {n : ℕ} {s₀₁ s₁₂ s₀₂ : B.PtSimplex (n + 2) b}
     {t₀₁ t₁₂ t₀₂ : (fiber p b : SSet).PtSimplex (n + 1) (fiber.basePoint p he)}
     (hs : s₀₁.MulStruct s₁₂ s₀₂ (Fin.last (n + 1))) (h₀₁ : DeltaStruct s₀₁ t₀₁)
@@ -496,7 +519,7 @@ private lemma exists_lift_of_mulStruct {n : ℕ} {s₀₁ s₁₂ s₀₂ : B.Pt
     fun j h ↦ by rw [hΦ j (hj₀ (m := 1) h), hf₀₂ j (hj₀ (m := 1) h) h],
     fun j h ↦ by rw [hΦ j (hj₀ (m := 2) h), hf₀₁ j (hj₀ (m := 2) h) h]⟩
 
-/-- The connecting map `π (n + 2) B b → π (n + 1) F e` is multiplicative. -/
+/-- The connecting map $`\pi (n + 2) B b \to \pi (n + 1) F e` is multiplicative. -/
 lemma δ_mul {n : ℕ} (x y : π (n + 2) B b) :
     δ p he (n + 1) (x * y) = δ p he (n + 1) x * δ p he (n + 1) y := by
   induction x with | mk s₀₁
@@ -529,7 +552,7 @@ lemma δ_mul {n : ℕ} (x y : π (n + 2) B b) :
     δ_map_of_gt := fun j hj ↦ absurd hj (not_lt.2 (by simpa using Fin.le_last j)) }⟩
 
 variable (p he) in
-/-- The connecting map `π (n + 2) B b →* π (n + 1) F e`, as a group homomorphism. -/
+/-- The connecting map from $`\pi(n + 2, B, b)` to $`\pi(n + 1, F, e)`, as a group homomorphism. -/
 noncomputable def δHom (n : ℕ) :
     π (n + 2) B b →* π (n + 1) (fiber p b : SSet) (fiber.basePoint p he) :=
   MonoidHom.mk' (δ p he (n + 1)) δ_mul

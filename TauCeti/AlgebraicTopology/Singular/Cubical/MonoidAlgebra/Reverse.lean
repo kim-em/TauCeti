@@ -10,72 +10,83 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Hom
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.InternalGrading
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Opposite
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anti-homomorphisms of monoids and the graded opposite of their chain algebras
 
-Let `φ : G → G'` be a continuous anti-homomorphism of topological monoids, `φ (g * h) = φ h * φ g`,
-bundled as a continuous monoid homomorphism `G →ₜ* G'ᵐᵒᵖ`. Pushing chains forward along `φ` does
-not reverse the Pontryagin product of cubical chains: `φ ∘ (c · d)` is `φ ∘ d · φ ∘ c` only up to
-the permutation of the coordinates of the cube that exchanges the two blocks. Composing with the
-signed reversal of the coordinates (`TauCeti.NormalizedCubicalChain.reverse`), which reverses cross
-products with the Koszul sign `(-1) ^ (p * q)`, repairs this exactly
-(`TauCeti.NormalizedCubicalChain.map_reverse_mul`):
+Let $`\varphi : G \to G'` be a continuous anti-homomorphism of topological monoids,
+$`\varphi(g \cdot h) = \varphi(h) \cdot \varphi(g)`, bundled as a continuous monoid homomorphism
+from $`G` to the multiplicative opposite $`G'^{\mathrm{mop}}`. Pushing chains forward along
+$`\varphi` does not reverse the Pontryagin product of cubical chains: $`\varphi \circ (c \cdot d)`
+is $`\varphi \circ d \cdot \varphi \circ c` only up to the permutation of the coordinates of the
+cube that exchanges the two blocks. Composing with the signed reversal of the coordinates
+({name}`TauCeti.NormalizedCubicalChain.reverse`), which reverses cross products with the Koszul sign
+$`(-1)^{p \cdot q}`, repairs this exactly
+({forward}`TauCeti.NormalizedCubicalChain.map_reverse_mul`):
 
-`φ_* (reverse (a · b)) = (-1) ^ (p * q) • φ_* (reverse b) · φ_* (reverse a)`.
+$`\varphi_*(\operatorname{reverse}(a \cdot b)) = (-1)^{p \cdot q} \, \varphi_*(\operatorname{reverse}(b)) \cdot \varphi_*(\operatorname{reverse}(a))`.
 
-This is the multiplication of the Koszul-signed graded opposite of `C^□_*(G'; R)`
-(`TauCeti.GradedOpposite`). So `a ↦ op (φ_* (reverse a))` is a morphism of differential graded
-algebras
+This is the multiplication of the Koszul-signed graded opposite of $`C^{\square}_*(G'; R)`
+({name}`TauCeti.GradedOpposite`). So
+$`a \mapsto \operatorname{op}(\varphi_*(\operatorname{reverse}(a)))` is a morphism of differential
+graded algebras
 
-`C^□_*(G; R) → C^□_*(G'; R)ᵒᵖ`
+$`C^{\square}_*(G; R) \to C^{\square}_*(G'; R)^{\mathrm{op}}`
 
-(`TauCeti.cubicalChainReverseDGAlgHom`), the signed reversal being a chain map. Read out of the
-graded opposite, `op a ↦ φ_* (reverse a)` is likewise a morphism of differential graded algebras
-`C^□_*(G; R)ᵒᵖ → C^□_*(G'; R)` (`TauCeti.cubicalChainOpReverseDGAlgHom`, an instance of
-`TauCeti.DGAlgHom.unopGradedOpposite`): the Koszul signs of the two graded opposite products
-cancel. It carries twisting cocycles with values in `C^□_*(G; R)ᵒᵖ`
-to twisting cocycles with values in `C^□_*(G'; R)`. The graded opposite is taken for the
-cohomological grading of the cubical chains, read as an internal grading
-(`TauCeti.cubicalChainInternalGrading`).
+({forward}`TauCeti.cubicalChainReverseDGAlgHom`), the signed reversal being a chain map. Read out of
+the graded opposite, $`\operatorname{op}(a) \mapsto \varphi_*(\operatorname{reverse}(a))` is
+likewise a morphism of differential graded algebras
+$`C^{\square}_*(G; R)^{\mathrm{op}} \to C^{\square}_*(G'; R)`
+({forward}`TauCeti.cubicalChainOpReverseDGAlgHom`, an instance of
+{name}`TauCeti.DGAlgHom.unopGradedOpposite`): the Koszul signs of the two graded opposite products
+cancel. It carries twisting cocycles with values in $`C^{\square}_*(G; R)^{\mathrm{op}}` to twisting
+cocycles with values in $`C^{\square}_*(G'; R)`. The graded opposite is taken for the cohomological
+grading of the cubical chains, read as an internal grading
+({name}`TauCeti.cubicalChainInternalGrading`).
 
-For a monoid with an involutive anti-automorphism `φ`, such as the Moore loops with their
+For a monoid with an involutive anti-automorphism $`\varphi`, such as the Moore loops with their
 reversal, the two morphisms are mutually inverse
-(`TauCeti.cubicalChainOpReverseDGAlgHom_cubicalChainReverseDGAlgHom`,
-`TauCeti.cubicalChainReverseDGAlgHom_cubicalChainOpReverseDGAlgHom`): `φ` identifies `C^□_*(G; R)`
-with its graded opposite.
+({forward}`TauCeti.cubicalChainOpReverseDGAlgHom_cubicalChainReverseDGAlgHom`,
+{forward}`TauCeti.cubicalChainReverseDGAlgHom_cubicalChainOpReverseDGAlgHom`): $`\varphi` identifies
+$`C^{\square}_*(G; R)` with its graded opposite.
 
 ## Main definitions
 
-* `TauCeti.cubicalChainReverseDGAlgHom R φ`: the morphism of DG algebras
-  `C^□_*(G; R) → C^□_*(G'; R)ᵒᵖ` induced by a continuous anti-homomorphism `φ`.
-* `TauCeti.cubicalChainOpReverseDGAlgHom R φ`: the morphism of DG algebras
-  `C^□_*(G; R)ᵒᵖ → C^□_*(G'; R)` induced by `φ`.
-* `TauCeti.cubicalChainSumReverse X R`: the signed reversal of the coordinates on the direct sum
-  `⨁ n, C^□_n(X; R)` of the chains of a space.
+* {forward}`TauCeti.cubicalChainReverseDGAlgHom` applied to $`R` and φ: the morphism of DG algebras
+  $`C^{\square}_*(G; R) \to C^{\square}_*(G'; R)^{\mathrm{op}}` induced by a continuous
+  anti-homomorphism $`\varphi`.
+* {forward}`TauCeti.cubicalChainOpReverseDGAlgHom` applied to $`R` and φ: the morphism of DG
+  algebras $`C^{\square}_*(G; R)^{\mathrm{op}} \to C^{\square}_*(G'; R)` induced by $`\varphi`.
+* {forward}`TauCeti.cubicalChainSumReverse` applied to $`X` and $`R`: the signed reversal of the
+  coordinates on the direct sum $`\bigoplus_n C^{\square}_n(X; R)` of the chains of a space.
 
 ## Main results
 
-* `TauCeti.NormalizedCubicalChain.map_reverse_mul`: the pushed-forward signed reversal reverses
-  the Pontryagin product with the Koszul sign.
-* `TauCeti.cubicalChainDifferential_cubicalChainSumReverse`,
-  `TauCeti.cubicalChainSumMap_cubicalChainSumReverse`: the signed reversal of the direct sum is a
-  chain map, natural in the space.
-* `TauCeti.cubicalChainReverseDGAlgHom_lof`: the morphism on a chain of dimension `n`.
-* `TauCeti.unop_cubicalChainReverseDGAlgHom`: read out of the graded opposite, it is the
-  push-forward along `φ` of the signed reversal.
-* `TauCeti.cubicalChainReverseDGAlgHom_cubicalChainPoint`: it sends `[g]` to `op [φ g]`.
-* `TauCeti.cubicalChainReverseDGAlgHom_cubicalChainDGAlgHom`: it is natural in continuous monoid
-  homomorphisms intertwining the anti-homomorphisms.
-* `TauCeti.cubicalChainOpReverseDGAlgHom_op`: the morphism out of the graded opposite on `op a`.
-* `TauCeti.cubicalChainOpReverseDGAlgHom_cubicalChainReverseDGAlgHom`,
-  `TauCeti.cubicalChainReverseDGAlgHom_cubicalChainOpReverseDGAlgHom`: for an involutive
+* {forward}`TauCeti.NormalizedCubicalChain.map_reverse_mul`: the pushed-forward signed reversal
+  reverses the Pontryagin product with the Koszul sign.
+* {forward}`TauCeti.cubicalChainDifferential_cubicalChainSumReverse`,
+  {forward}`TauCeti.cubicalChainSumMap_cubicalChainSumReverse`: the signed reversal of the direct
+  sum is a chain map, natural in the space.
+* {forward}`TauCeti.cubicalChainReverseDGAlgHom_lof`: the morphism on a chain of dimension $`n`.
+* {forward}`TauCeti.unop_cubicalChainReverseDGAlgHom`: read out of the graded opposite, it is the
+  push-forward along $`\varphi` of the signed reversal.
+* {forward}`TauCeti.cubicalChainReverseDGAlgHom_cubicalChainPoint`: it sends $`[g]` to
+  $`op [\varphi g]`.
+* {forward}`TauCeti.cubicalChainReverseDGAlgHom_cubicalChainDGAlgHom`: it is natural in continuous
+  monoid homomorphisms intertwining the anti-homomorphisms.
+* {forward}`TauCeti.cubicalChainOpReverseDGAlgHom_op`: the morphism out of the graded opposite on
+  $`\operatorname{op} a`.
+* {forward}`TauCeti.cubicalChainOpReverseDGAlgHom_cubicalChainReverseDGAlgHom`,
+  {forward}`TauCeti.cubicalChainReverseDGAlgHom_cubicalChainOpReverseDGAlgHom`: for an involutive
   anti-automorphism the two morphisms are mutually inverse.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1, for the graded
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1, for the graded
   opposite.
 -/
 
@@ -94,10 +105,11 @@ variable [ContinuousMul G] [ContinuousMul G']
 
 namespace NormalizedCubicalChain
 
-/-- **Pushing the signed reversal forward along an anti-homomorphism reverses products**: for a
-`p`-chain `a` and a `q`-chain `b` of `G` and a continuous anti-homomorphism `φ : G → G'`,
-`φ_* (reverse (a · b)) = (-1) ^ (p * q) • φ_* (reverse b) · φ_* (reverse a)`, after the
-reindexing `q + p = p + q`. -/
+/-- *Pushing the signed reversal forward along an anti-homomorphism reverses products*: for a
+{lean}`p`-chain {lean}`a` and a {lean}`q`-chain {lean}`b` of {lean}`G` and a continuous
+anti-homomorphism $`\varphi : G \to G'`,
+$`\varphi_*(\operatorname{reverse}(a \cdot b)) = (-1)^{p \cdot q} \, \varphi_*(\operatorname{reverse}(b)) \cdot \varphi_*(\operatorname{reverse}(a))`,
+after the reindexing $`q + p = p + q`. -/
 theorem map_reverse_mul (φ : G →ₜ* G'ᵐᵒᵖ) {p q : ℕ} (a : NormalizedCubicalChain G R p)
     (b : NormalizedCubicalChain G R q) :
     map R φ.unopContinuousMap (p + q) (reverse G R (p + q) (mul G R p q a b)) =
@@ -122,22 +134,23 @@ open NormalizedCubicalChain
 
 section SumReverse
 
-/-- The **signed reversal** of the coordinates on the direct sum `⨁ n, C^□_n(X; R)`, dimension by
-dimension: a cube `c` of dimension `n` goes to `(-1) ^ (n choose 2) • reverse c`. -/
+/-- The *signed reversal* of the coordinates on the direct sum $`\bigoplus_n C^{\square}_n(X; R)`,
+dimension by dimension: a cube $`c` of dimension $`n` goes to
+$`(-1)^{\binom{n}{2}} \cdot \operatorname{reverse}(c)`. -/
 def cubicalChainSumReverse (X : Type*) [TopologicalSpace X] (R : Type*) [CommRing R] :
     normalizedCubicalChainAlgebra X R →ₗ[R] normalizedCubicalChainAlgebra X R :=
   DirectSum.lmap fun n ↦ reverse X R n
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- The signed reversal on a chain of dimension `n`. -/
+/-- The signed reversal on a chain of dimension {lean}`n`. -/
 @[simp]
 theorem cubicalChainSumReverse_lof {n : ℕ} (c : NormalizedCubicalChain X R n) :
     cubicalChainSumReverse X R (cubicalChainLof X R n c) =
       cubicalChainLof X R n (reverse X R n c) :=
   DirectSum.lmap_lof _ n c
 
-/-- **The signed reversal is an involution** on the direct sum. -/
+/-- *The signed reversal is an involution* on the direct sum. -/
 @[simp]
 theorem cubicalChainSumReverse_cubicalChainSumReverse (a : normalizedCubicalChainAlgebra X R) :
     cubicalChainSumReverse X R (cubicalChainSumReverse X R a) = a := by
@@ -157,7 +170,7 @@ theorem cubicalChainSumReverse_mem {i : ℤ} {a : normalizedCubicalChainAlgebra 
   · exact (mem_cubicalChainGrading_iff X R).2
       (Or.inr ⟨n, _, hn, (cubicalChainSumReverse_lof c).symm⟩)
 
-/-- **The signed reversal is natural** in the space. -/
+/-- *The signed reversal is natural* in the space. -/
 theorem cubicalChainSumMap_cubicalChainSumReverse (f : C(X, Y))
     (a : normalizedCubicalChainAlgebra X R) :
     cubicalChainSumMap R f (cubicalChainSumReverse X R a) =
@@ -168,7 +181,7 @@ theorem cubicalChainSumMap_cubicalChainSumReverse (f : C(X, Y))
       cubicalChainSumMap_lof, cubicalChainSumReverse_lof, map_reverse]
   | add a b ha hb => rw [map_add, map_add, ha, hb, map_add, map_add]
 
-/-- **The signed reversal is a chain map** on the direct sum. -/
+/-- *The signed reversal is a chain map* on the direct sum. -/
 theorem cubicalChainDifferential_cubicalChainSumReverse (a : normalizedCubicalChainAlgebra X R) :
     cubicalChainDifferential X R (cubicalChainSumReverse X R a) =
       cubicalChainSumReverse X R (cubicalChainDifferential X R a) := by
@@ -187,8 +200,9 @@ end SumReverse
 section AlgHom
 
 variable (R) in
-/-- The algebra homomorphism `C^□_*(G; R) → C^□_*(G'; R)ᵒᵖ` induced by a continuous
-anti-homomorphism `φ`: a chain `a` of dimension `n` goes to `op (φ_* (reverse a))`. -/
+/-- The algebra homomorphism $`C^{\square}_*(G; R) \to C^{\square}_*(G'; R)^{\mathrm{op}}` induced
+by a continuous anti-homomorphism {lean}`φ`: a chain $`a` of dimension $`n` goes to
+$`\operatorname{op}(\varphi_*(\operatorname{reverse}(a)))`. -/
 def cubicalChainReverseAlgHom (φ : G →ₜ* G'ᵐᵒᵖ) :
     normalizedCubicalChainAlgebra G R →ₐ[R] GradedOpposite (cubicalChainInternalGrading G' R) :=
   DirectSum.toAlgebra R _
@@ -210,7 +224,7 @@ def cubicalChainReverseAlgHom (φ : G →ₜ* G'ᵐᵒᵖ) :
       rw [neg_mul_neg, ← Nat.cast_mul, Units.smul_def, ← Int.cast_smul_eq_zsmul R,
         Int.cast_negOnePow_natCast])
 
-/-- The induced algebra homomorphism on a chain of dimension `n`. -/
+/-- The induced algebra homomorphism on a chain of dimension {lean}`n`. -/
 @[simp]
 theorem cubicalChainReverseAlgHom_lof (φ : G →ₜ* G'ᵐᵒᵖ) (n : ℕ)
     (y : NormalizedCubicalChain G R n) :
@@ -256,9 +270,10 @@ theorem differential_cubicalChainReverseAlgHom (φ : G →ₜ* G'ᵐᵒᵖ)
   | add a b ha hb => rw [map_add, map_add, map_add, ha, hb, map_add]
 
 variable (R) in
-/-- **The morphism of DG algebras** `C^□_*(G; R) → C^□_*(G'; R)ᵒᵖ` induced by a continuous
-anti-homomorphism `φ : G → G'`: a chain `a` of dimension `n` goes to `op (φ_* (reverse a))`, where
-`reverse` is the signed reversal of the coordinates of the cubes. -/
+/-- *The morphism of DG algebras* $`C^{\square}_*(G; R) \to C^{\square}_*(G'; R)^{\mathrm{op}}`
+induced by a continuous anti-homomorphism $`\varphi : G \to G'`: a chain $`a` of dimension $`n` goes
+to $`\operatorname{op}(\varphi_*(\operatorname{reverse}(a)))`, where {name}`reverse` is the signed
+reversal of the coordinates of the cubes. -/
 def cubicalChainReverseDGAlgHom (φ : G →ₜ* G'ᵐᵒᵖ) :
     DGAlgHom (cubicalChain_isDGAlgebra G R)
       (cubicalChainInternalGrading_isDGAlgebra G' R).gradedOpposite where
@@ -266,7 +281,7 @@ def cubicalChainReverseDGAlgHom (φ : G →ₜ* G'ᵐᵒᵖ) :
   map_mem := cubicalChainReverseAlgHom_mem φ
   map_d' := differential_cubicalChainReverseAlgHom φ
 
-/-- The induced DG algebra morphism on a chain of dimension `n`. -/
+/-- The induced DG algebra morphism on a chain of dimension {lean}`n`. -/
 @[simp]
 theorem cubicalChainReverseDGAlgHom_lof (φ : G →ₜ* G'ᵐᵒᵖ) (n : ℕ)
     (y : NormalizedCubicalChain G R n) :
@@ -275,7 +290,7 @@ theorem cubicalChainReverseDGAlgHom_lof (φ : G →ₜ* G'ᵐᵒᵖ) (n : ℕ)
         (cubicalChainLof G' R n (map R φ.unopContinuousMap n (reverse G R n y))) :=
   cubicalChainReverseAlgHom_lof φ n y
 
-/-- The induced DG algebra morphism sends the point chain `[g]` to `op [φ g]`. -/
+/-- The induced DG algebra morphism sends the point chain $`[g]` to $`op [\varphi g]`. -/
 @[simp]
 theorem cubicalChainReverseDGAlgHom_cubicalChainPoint (φ : G →ₜ* G'ᵐᵒᵖ) (g : G) :
     cubicalChainReverseDGAlgHom R φ (cubicalChainPoint G R g) =
@@ -285,10 +300,10 @@ theorem cubicalChainReverseDGAlgHom_cubicalChainPoint (φ : G →ₜ* G'ᵐᵒ�
     map_ofCube, SingularCube.comp_point, ContinuousMonoidHom.unopContinuousMap_apply,
     cubicalChainPoint_def]
 
-/-- **The induced DG algebra morphism is natural**: if continuous monoid homomorphisms
-`ψ : G → H` and `ψ' : G' → H'` intertwine the anti-homomorphisms `φ : G → G'` and
-`φ' : H → H'`, then `C^□_*(φ')` after `C^□_*(ψ)` is `C^□_*(ψ')` after `C^□_*(φ)`, read through the
-graded opposites. -/
+/-- *The induced DG algebra morphism is natural*: if continuous monoid homomorphisms
+$`\psi : G \to H` and $`\psi' : G' \to H'` intertwine the anti-homomorphisms $`\varphi : G \to G'`
+and $`\varphi' : H \to H'`, then $`C^{\square}_*(\varphi')` after $`C^{\square}_*(\psi)` is
+$`C^{\square}_*(\psi')` after $`C^{\square}_*(\varphi)`, read through the graded opposites. -/
 theorem cubicalChainReverseDGAlgHom_cubicalChainDGAlgHom {H H' : Type*} [Monoid H]
     [TopologicalSpace H] [ContinuousMul H] [Monoid H'] [TopologicalSpace H'] [ContinuousMul H']
     {φ : G →ₜ* G'ᵐᵒᵖ} {φ' : H →ₜ* H'ᵐᵒᵖ} {ψ : G →ₜ* H} {ψ' : G' →ₜ* H'}
@@ -308,16 +323,17 @@ theorem cubicalChainReverseDGAlgHom_cubicalChainDGAlgHom {H H' : Type*} [Monoid 
     rw [map_add, map_add, ha, hc, map_add, GradedOpposite.unop_add, map_add, GradedOpposite.op_add]
 
 variable (R) in
-/-- **The morphism of DG algebras** `C^□_*(G; R)ᵒᵖ → C^□_*(G'; R)` induced by a continuous
-anti-homomorphism `φ : G → G'`: `op a` goes to `φ_* (reverse a)`. It carries twisting cocycles with
-values in `C^□_*(G; R)ᵒᵖ` to twisting cocycles with values in `C^□_*(G'; R)`. -/
+/-- *The morphism of DG algebras* $`C^{\square}_*(G; R)^{\mathrm{op}} \to C^{\square}_*(G'; R)`
+induced by a continuous anti-homomorphism $`\varphi : G \to G'`: $`\operatorname{op} a` goes to
+$`\varphi_*(\operatorname{reverse}(a))`. It carries twisting cocycles with values in
+$`C^{\square}_*(G; R)^{\mathrm{op}}` to twisting cocycles with values in $`C^{\square}_*(G'; R)`. -/
 def cubicalChainOpReverseDGAlgHom (φ : G →ₜ* G'ᵐᵒᵖ) :
     DGAlgHom (cubicalChainInternalGrading_isDGAlgebra G R).gradedOpposite
       (cubicalChain_isDGAlgebra G' R) :=
   DGAlgHom.unopGradedOpposite (hA := cubicalChainInternalGrading_isDGAlgebra G R)
     (cubicalChainInternalGrading_isDGAlgebra G' R) (cubicalChainReverseDGAlgHom R φ)
 
-/-- The induced DG algebra morphism out of the graded opposite on `op a`. -/
+/-- The induced DG algebra morphism out of the graded opposite on $`\operatorname{op} a`. -/
 @[simp]
 theorem cubicalChainOpReverseDGAlgHom_op (φ : G →ₜ* G'ᵐᵒᵖ)
     (a : normalizedCubicalChainAlgebra G R) :
@@ -325,9 +341,10 @@ theorem cubicalChainOpReverseDGAlgHom_op (φ : G →ₜ* G'ᵐᵒᵖ)
       GradedOpposite.unop (cubicalChainInternalGrading G' R) (cubicalChainReverseDGAlgHom R φ a) :=
   DGAlgHom.unopGradedOpposite_op (hA := cubicalChainInternalGrading_isDGAlgebra G R) _ a
 
-/-- **An involutive anti-automorphism induces an involution.** If `φ : G → G` is a continuous
-anti-homomorphism with `φ (φ g) = g`, then applying `unop ∘ φ_* ∘ reverse` twice is the identity
-of `C^□_*(G; R)`. -/
+/-- *An involutive anti-automorphism induces an involution.* If $`\varphi : G \to G` is a continuous
+anti-homomorphism with $`\varphi(\varphi(g)) = g`, then applying
+$`\operatorname{unop} \circ \varphi_* \circ \operatorname{reverse}` twice is the identity of
+$`C^{\square}_*(G; R)`. -/
 theorem unop_cubicalChainReverseDGAlgHom_unop_cubicalChainReverseDGAlgHom
     (φ : G →ₜ* Gᵐᵒᵖ) (hφ : ∀ g, (φ (φ g).unop).unop = g) (a : normalizedCubicalChainAlgebra G R) :
     GradedOpposite.unop (cubicalChainInternalGrading G R) (cubicalChainReverseDGAlgHom R φ
@@ -345,7 +362,7 @@ theorem unop_cubicalChainReverseDGAlgHom_unop_cubicalChainReverseDGAlgHom
       reverse_reverse]
   | add a b ha hb => rw [map_add, GradedOpposite.unop_add, map_add, GradedOpposite.unop_add, ha, hb]
 
-/-- For an involutive anti-automorphism `φ`, the morphism out of the graded opposite is a left
+/-- For an involutive anti-automorphism {lean}`φ`, the morphism out of the graded opposite is a left
 inverse of the morphism into it. -/
 @[simp]
 theorem cubicalChainOpReverseDGAlgHom_cubicalChainReverseDGAlgHom (φ : G →ₜ* Gᵐᵒᵖ)
@@ -355,8 +372,8 @@ theorem cubicalChainOpReverseDGAlgHom_cubicalChainReverseDGAlgHom (φ : G →ₜ
     cubicalChainOpReverseDGAlgHom_op,
     unop_cubicalChainReverseDGAlgHom_unop_cubicalChainReverseDGAlgHom φ hφ]
 
-/-- For an involutive anti-automorphism `φ`, the morphism out of the graded opposite is a right
-inverse of the morphism into it. -/
+/-- For an involutive anti-automorphism {lean}`φ`, the morphism out of the graded opposite is a
+right inverse of the morphism into it. -/
 @[simp]
 theorem cubicalChainReverseDGAlgHom_cubicalChainOpReverseDGAlgHom (φ : G →ₜ* Gᵐᵒᵖ)
     (hφ : ∀ g, (φ (φ g).unop).unop = g) (x : GradedOpposite (cubicalChainInternalGrading G R)) :
@@ -365,8 +382,9 @@ theorem cubicalChainReverseDGAlgHom_cubicalChainOpReverseDGAlgHom (φ : G →ₜ
     ← GradedOpposite.op_unop _ (cubicalChainReverseDGAlgHom R φ _),
     unop_cubicalChainReverseDGAlgHom_unop_cubicalChainReverseDGAlgHom φ hφ]
 
-/-- The morphism `C^□_*(G; R) → C^□_*(G'; R)ᵒᵖ` induced by a continuous anti-homomorphism `φ`,
-read out of the graded opposite, is the push-forward along `φ` of the signed reversal. -/
+/-- The morphism $`C^{\square}_*(G; R) \to C^{\square}_*(G'; R)^{\mathrm{op}}` induced by a
+continuous anti-homomorphism {lean}`φ`, read out of the graded opposite, is the push-forward along
+{lean}`φ` of the signed reversal. -/
 theorem unop_cubicalChainReverseDGAlgHom (φ : G →ₜ* G'ᵐᵒᵖ)
     (a : normalizedCubicalChainAlgebra G R) :
     GradedOpposite.unop (cubicalChainInternalGrading G' R) (cubicalChainReverseDGAlgHom R φ a) =

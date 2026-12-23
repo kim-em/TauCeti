@@ -9,34 +9,43 @@ public import TauCeti.AlgebraicTopology.Singular.ReducedRelative
 public import Mathlib.Topology.Homotopy.Contractible
 public import TauCeti.Topology.Category.TopPair
 public import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular homology of contractible spaces
 
 A contractible space has the singular homology of a point: its homology vanishes in every positive
 degree, and its reduced homology vanishes in every degree; so a constant map, which factors through
-a point, induces zero in positive degrees (`TauCeti.singularHomologyFunctor_map_const_eq_zero`).
-Every map between contractible spaces therefore induces an isomorphism on singular homology
-(`TauCeti.isIso_singularHomologyFunctor_map_of_contractibleSpace`). More generally, when `Z` has
-the homology of a point, a map `Y ⟶ Z` is a homology isomorphism exactly when `Y` has the homology
-of a point (`TauCeti.isIso_singularHomologyMap_isTerminalPUnit_from_iff`). Likewise, the reduced
+a point, induces zero in positive degrees
+({forward}`TauCeti.singularHomologyFunctor_map_const_eq_zero`). Every map between contractible
+spaces therefore induces an isomorphism on singular homology
+({forward}`TauCeti.isIso_singularHomologyFunctor_map_of_contractibleSpace`). More generally, when
+$`Z` has the homology of a point, a map $`Y \longrightarrow Z` is a homology isomorphism exactly
+when $`Y` has the homology of a point
+({forward}`TauCeti.isIso_singularHomologyMap_isTerminalPUnit_from_iff`). Likewise, the reduced
 connecting morphism of a pair is an isomorphism whenever its ambient space is contractible. For
-`TauCeti.diskBoundaryPair n`, this identifies the relative homology of a disk modulo its boundary
-with the reduced homology of the boundary sphere.  Dually, the quotient map
-`Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)` is an isomorphism whenever the subspace is contractible
-(`TopPair.singularHomologyIsoOfContractibleSpace`); for a point this is
-`TauCeti.singularHomologyIsoOfSubsetSingleton : Hₖ₊₁(X) ≅ Hₖ₊₁(X, {x})`. The connecting morphism
-`Hₖ₊₁(X, A) ⟶ Hₖ(A)` then vanishes (`TopPair.singularHomologyδ_eq_zero_of_contractibleSpace`).
+the pair {name (scope := "TauCeti.AlgebraicTopology.Disk")}`TauCeti.diskBoundaryPair` in dimension
+$`n`, this identifies the relative homology of a disk modulo its boundary with the reduced homology
+of the boundary sphere. Dually, the quotient map
+$`H_{k+1}(X) \longrightarrow H_{k+1}(X, A)` is an isomorphism whenever the subspace is contractible
+({forward}`TopPair.singularHomologyIsoOfContractibleSpace`); for a point this is
+{forward}`TauCeti.singularHomologyIsoOfSubsetSingleton`, an isomorphism
+$`H_{k+1}(X) \cong H_{k+1}(X, \{x\})`. The connecting morphism
+$`H_{k+1}(X, A) \longrightarrow H_k(A)` then vanishes
+({forward}`TopPair.singularHomologyδ_eq_zero_of_contractibleSpace`).
 
-Coefficients are an object `R` of an abelian category with coproducts, as everywhere in relative
+Coefficients are an object $`R` of an abelian category with coproducts, as everywhere in relative
 singular homology.
 
-With coefficients in a module `M`, the singular homology of a contractible space is free or
-finitely generated when `M` is, it is trivial in positive degrees
-(`ModuleCat.subsingleton_singularHomology_of_contractibleSpace`), and over a nontrivial ring it has
-the rank of `M` in degree zero (`ModuleCat.finrank_singularHomology_of_contractibleSpace`).
+With coefficients in a module $`M`, the singular homology of a contractible space is free or
+finitely generated when $`M` is, it is trivial in positive degrees
+({forward}`ModuleCat.subsingleton_singularHomology_of_contractibleSpace`), and over a nontrivial
+ring it has the rank of $`M` in degree zero
+({forward}`ModuleCat.finrank_singularHomology_of_contractibleSpace`).
 
-The results follow Hatcher, *Algebraic Topology*, Section 2.1: the vanishing of reduced homology
+The results follow Hatcher, _Algebraic Topology_, Section 2.1: the vanishing of reduced homology
 for contractible spaces after Corollary 2.11 and Example 2.23 for the disk and its boundary sphere.
 -/
 
@@ -55,7 +64,7 @@ section Contractible
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C]
   [CategoryWithHomology C] (R : C)
 
-/-- **The positive-degree singular homology of a contractible space vanishes.**  The identity of
+/-- *The positive-degree singular homology of a contractible space vanishes.*  The identity of
 a contractible space is homotopic to a map factoring through a point, whose positive-degree
 homology vanishes. -/
 theorem isZero_singularHomologyFunctor_of_contractibleSpace (X : TopCat.{w})
@@ -76,7 +85,7 @@ theorem isZero_singularHomologyFunctor_of_contractibleSpace (X : TopCat.{w})
   rw [IsZero.iff_id_eq_zero, ← hid, CategoryTheory.Functor.map_comp, hpt.eq_of_src
     (((singularHomologyFunctor C n).obj R).map s) 0, comp_zero]
 
-/-- **A constant map induces zero on positive-degree singular homology**, since it factors through
+/-- *A constant map induces zero on positive-degree singular homology*, since it factors through
 a point, whose homology vanishes in positive degrees. -/
 theorem singularHomologyFunctor_map_const_eq_zero {Y Z : Type w} [TopologicalSpace Y]
     [TopologicalSpace Z] (z : Z) {n : ℕ} (hn : n ≠ 0) :
@@ -90,7 +99,7 @@ theorem singularHomologyFunctor_map_const_eq_zero {Y Z : Type w} [TopologicalSpa
       (((singularHomologyFunctor C n).obj R).map (TopCat.ofHom (ContinuousMap.const Y PUnit.unit)))
       0, zero_comp]
 
-/-- **A map between contractible spaces induces an isomorphism on singular homology.** In degree
+/-- *A map between contractible spaces induces an isomorphism on singular homology.* In degree
 zero it intertwines the augmentations, which are isomorphisms; in positive degrees both groups
 vanish. -/
 instance isIso_singularHomologyFunctor_map_of_contractibleSpace {X Y : TopCat.{w}}
@@ -101,9 +110,10 @@ instance isIso_singularHomologyFunctor_map_of_contractibleSpace {X Y : TopCat.{w
   · exact (isZero_singularHomologyFunctor_of_contractibleSpace R X n.succ_ne_zero).isIso
       (isZero_singularHomologyFunctor_of_contractibleSpace R Y n.succ_ne_zero) _
 
-/-- **Having the homology of a point along a homology isomorphism.** If the map from `Z` to a
-point induces an isomorphism on `Hₙ(-; R)`, then the map from `Y` to a point does if and only if
-`f : Y ⟶ Z` does: the map from `Y` to a point factors through `f`. -/
+/-- *Having the homology of a point along a homology isomorphism.* If the map from {lean}`Z` to a
+point induces an isomorphism on $`H_n(-; R)`, then the map from {lean}`Y` to a point does if and
+only if $`f : Y \longrightarrow Z` does: the map from {lean}`Y` to a point factors through
+{lean}`f`. -/
 theorem isIso_singularHomologyMap_isTerminalPUnit_from_iff {Y Z : TopCat.{w}} (f : Y ⟶ Z)
     (n : ℕ)
     (hZ : IsIso (((singularHomologyFunctor C n).obj R).map (TopCat.isTerminalPUnit.from Z))) :
@@ -115,7 +125,7 @@ theorem isIso_singularHomologyMap_isTerminalPUnit_from_iff {Y Z : TopCat.{w}} (f
 
 variable [HasKernels C]
 
-/-- **The reduced singular homology of a contractible space vanishes in every degree.** -/
+/-- *The reduced singular homology of a contractible space vanishes in every degree.* -/
 theorem isZero_reducedSingularHomologyFunctor_of_contractibleSpace (X : TopCat.{w})
     [ContractibleSpace X] (n : ℕ) :
     IsZero ((reducedSingularHomologyFunctor R n).obj X) := by
@@ -134,10 +144,12 @@ theorem reducedSingularHomologyι_app_comp_map_eq_zero_of_contractibleSpace {X Y
     (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R Y n).eq_of_tgt
       ((reducedSingularHomologyFunctor R n).map f) 0, zero_comp]
 
-/-- **The kernel of a map into a contractible space is reduced homology.** For a map `f : X ⟶ Y`
-with `Y` contractible, the inclusion `H~ₙ(X) ⟶ Hₙ(X)` is a kernel of `f_* : Hₙ(X) ⟶ Hₙ(Y)`, in
-every degree: in degree zero `f_*` followed by the augmentation of `Y`, an isomorphism, is the
-augmentation of `X`, and in positive degrees `f_*` is zero. -/
+/-- *The kernel of a map into a contractible space is reduced homology.* For a map
+$`f : X \longrightarrow Y` with {lean}`Y` contractible, the inclusion
+$`\tilde{H}_n(X) \longrightarrow H_n(X)` is a kernel of $`f_* : H_n(X) \longrightarrow H_n(Y)`, in
+every degree: in degree zero $`f_*` followed by the augmentation of {lean}`Y`, an isomorphism, is
+the augmentation of {lean}`X`, and in positive degrees $`f_*` is zero.
+-/
 def isLimitReducedSingularHomologyιOfContractibleSpace {X Y : TopCat.{w}} [ContractibleSpace Y]
     (f : X ⟶ Y) (n : ℕ) :
     IsLimit (KernelFork.ofι ((reducedSingularHomologyι R n).app X)
@@ -180,17 +192,18 @@ instance isIso_reducedSingularHomologyδ_of_contractibleSpace [ContractibleSpace
     (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.fst (k + 1))
     (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.fst k)
 
-/-- If the subspace of a pair is contractible, the quotient map `Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)` is an
-isomorphism. -/
+/-- If the subspace of a pair is contractible, the quotient map
+$`H_{k+1}(X) \longrightarrow H_{k+1}(X, A)` is an isomorphism. -/
 instance isIso_singularHomologyπ_of_contractibleSpace [ContractibleSpace P.snd] (k : ℕ) :
     IsIso (P.singularHomologyπ R (k + 1)) :=
   P.isIso_singularHomologyπ R
     (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.snd (k + 1))
     (isZero_reducedSingularHomologyFunctor_of_contractibleSpace R P.snd k)
 
-/-- If the subspace of a pair is contractible, the quotient map `Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)`
-(`TopPair.isIso_singularHomologyπ_of_contractibleSpace`), as an isomorphism from the singular
-homology of `X`. -/
+/-- If the subspace of a pair is contractible, the quotient map
+$`H_{k+1}(X) \longrightarrow H_{k+1}(X, A)`
+({name}`TopPair.isIso_singularHomologyπ_of_contractibleSpace`), as an isomorphism from the singular
+homology of $`X`. -/
 def singularHomologyIsoOfContractibleSpace [ContractibleSpace P.snd] (k : ℕ) :
     ((AlgebraicTopology.singularHomologyFunctor A (k + 1)).obj R).obj P.fst ≅
       P.singularHomology R (k + 1) :=
@@ -200,18 +213,19 @@ def singularHomologyIsoOfContractibleSpace [ContractibleSpace P.snd] (k : ℕ) :
   @asIso _ _ _ _ (P.singularHomologyπ R (k + 1))
     (P.isIso_singularHomologyπ_of_contractibleSpace R k)
 
-/-- The forward map of `TopPair.singularHomologyIsoOfContractibleSpace` is the quotient map
-`Hₖ₊₁(X) ⟶ Hₖ₊₁(X, A)`. Clients use it to replace the isomorphism by `singularHomologyπ` and apply
-the long exact sequence API of the pair.
+/-- The forward map of {name}`TopPair.singularHomologyIsoOfContractibleSpace` is the quotient map
+$`H_{k+1}(X) \longrightarrow H_{k+1}(X, A)`. Clients use it to replace the isomorphism by
+{name}`singularHomologyπ` and apply the long exact sequence API of the pair.
 
-Not `@[simp]`: the source of the quotient map agrees with the source of this isomorphism only up
-to unfolding, so rewriting with this lemma inside composites leaves ill-typed motives. -/
+Not {attr}`@[simp]`: the source of the quotient map agrees with the source of this isomorphism only
+up to unfolding, so rewriting with this lemma inside composites leaves ill-typed motives. -/
 lemma singularHomologyIsoOfContractibleSpace_hom [ContractibleSpace P.snd] (k : ℕ) :
     (P.singularHomologyIsoOfContractibleSpace R k).hom = P.singularHomologyπ R (k + 1) :=
   (rfl)
 
 variable {P} in
-/-- **Naturality of `Hₖ₊₁(X) ≅ Hₖ₊₁(X, A)`** for contractible subspaces, in maps of pairs. -/
+/-- *Naturality of $`H_{k+1}(X) \cong H_{k+1}(X, A)`* for contractible subspaces, in maps of pairs.
+-/
 @[reassoc]
 lemma singularHomologyIsoOfContractibleSpace_hom_naturality {P' : TopPair.{w}} (f : P ⟶ P')
     [ContractibleSpace P.snd] [ContractibleSpace P'.snd] (k : ℕ) :
@@ -224,8 +238,8 @@ lemma singularHomologyIsoOfContractibleSpace_hom_naturality {P' : TopPair.{w}} (
   -- that unfolding.
   singularHomologyπ_naturality f R (k + 1)
 
-/-- If the subspace of a pair is contractible, the connecting morphism `Hₖ₊₁(X, A) ⟶ Hₖ(A)`
-vanishes. -/
+/-- If the subspace of a pair is contractible, the connecting morphism
+$`H_{k+1}(X, A) \longrightarrow H_k(A)` vanishes. -/
 @[simp]
 theorem singularHomologyδ_eq_zero_of_contractibleSpace [ContractibleSpace P.snd] (k : ℕ) :
     P.singularHomologyδ R (k + 1) k = 0 := by
@@ -239,9 +253,9 @@ namespace TauCeti
 variable {X : Type w} [TopologicalSpace X]
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
 
-/-- **Relative homology modulo a point**: since a point is contractible, the quotient map
-`Hₙ₊₁(X; R) ⟶ Hₙ₊₁(X, {x}; R)` is an isomorphism
-(`TopPair.isIso_singularHomologyπ_of_contractibleSpace`). -/
+/-- *Relative homology modulo a point*: since a point is contractible, the quotient map
+$`H_{n+1}(X; R) \longrightarrow H_{n+1}(X, \{x\}; R)` is an isomorphism
+({name}`TopPair.isIso_singularHomologyπ_of_contractibleSpace`). -/
 def singularHomologyIsoOfSubsetSingleton (x : X) :
     ((singularHomologyFunctor C (n + 1)).obj R).obj (TopCat.of X) ≅
       (TopPair.ofSubset ({x} : Set (TopCat.of X))).singularHomology R (n + 1) :=
@@ -259,7 +273,8 @@ lemma singularHomologyIsoOfSubsetSingleton_hom (x : X) :
       (TopPair.ofSubset ({x} : Set (TopCat.of X))).singularHomologyπ R (n + 1) :=
   (rfl)
 
-/-- **Naturality of `Hₙ₊₁(X; R) ≅ Hₙ₊₁(X, {x}; R)`** in based maps `f : (X, x) → (Y, y)`. -/
+/-- *Naturality of $`H_{n+1}(X; R) \cong H_{n+1}(X, \{x\}; R)`* in based maps
+$`f : (X, x) \to (Y, y)`. -/
 @[reassoc]
 lemma singularHomologyIsoOfSubsetSingleton_hom_naturality {Y : Type w} [TopologicalSpace Y]
     (f : C(X, Y)) {x : X} {y : Y} (hf : f x = y) :
@@ -309,7 +324,7 @@ instance finite_singularHomology_of_contractibleSpace [Module.Finite k M] (q : �
     Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) q).obj M).obj X) :=
   finite_singularHomology_of_finite_reducedSingularHomology M q
 
-/-- **The homology of a contractible space** with coefficients in a module over a nontrivial ring
+/-- *The homology of a contractible space* with coefficients in a module over a nontrivial ring
 has the rank of the coefficients in degree zero and vanishes in positive degrees. -/
 @[simp]
 theorem finrank_singularHomology_of_contractibleSpace [Nontrivial k] (q : ℕ) :

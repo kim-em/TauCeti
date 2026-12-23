@@ -13,25 +13,28 @@ public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Chains
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Literal triangulation on native singular chains
 
 The positive staircase sum reverses the native cubical boundary sign. Multiplication by
-`(-1)^n` in degree `n` gives a chain map on the original raw cubical chains. Coefficient
+$`(-1)^n` in degree $`n` gives a chain map on the original raw cubical chains. Coefficient
 naturality uses the native coproduct inclusions and applies to arbitrary modules over a ring.
 The ring universe is independent of the space and coefficient-module universe.
 
 ## Main definitions and results
 
-* `TauCeti.SingularCube.orderedChain`: the signed permutation sum with arbitrary categorical
-  coefficients; it has the positive interval orientation `[1] - [0]`.
-* `TauCeti.SingularCube.orderedChain_boundary`: the all-degree face-cancellation identity.
-* `TauCeti.CubicalChain.orderedTriangulation`: the R-linear map on the original raw cubes.
-* `TauCeti.CubicalChain.nativeOrderedTriangulation`: the correction by `(-1)^n` for the
-  native cubical convention `[0] - [1]`.
-* `TauCeti.CubicalChain.orderedTriangulationChainMap`: the actual bundled native chain map.
-* `TauCeti.singularAugment_orderedTriangulation`: the native augmentation square.
+* {forward}`TauCeti.SingularCube.orderedChain`: the signed permutation sum with arbitrary
+  categorical coefficients; it has the positive interval orientation $`[1] - [0]`.
+* {forward}`TauCeti.SingularCube.orderedChain_boundary`: the all-degree face-cancellation identity.
+* {forward}`TauCeti.CubicalChain.orderedTriangulation`: the R-linear map on the original raw cubes.
+* {forward}`TauCeti.CubicalChain.nativeOrderedTriangulation`: the correction by $`(-1)^n` for the
+  native cubical convention $`[0] - [1]`.
+* {forward}`TauCeti.CubicalChain.orderedTriangulationChainMap`: the actual bundled native chain map.
+* {forward}`TauCeti.singularAugment_orderedTriangulation`: the native augmentation square.
 
 These maps are raw, absolute chain constructions. No normalized descent or relative homology
 comparison is asserted.

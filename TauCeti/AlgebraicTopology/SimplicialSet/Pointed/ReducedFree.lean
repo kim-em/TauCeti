@@ -9,69 +9,101 @@ public import Mathlib.CategoryTheory.Monoidal.ExternalProduct.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Basic
 public import TauCeti.LinearAlgebra.Finsupp.ReducedFree.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced free module on a pointed simplicial set
 
-For a ring `R` and a pointed simplicial set `X`, the reduced free module `R~[X]` has as
-`n`-simplices the reduced free `R`-module on the pointed set `X_n`: the free module on `X_n`
-modulo the generator of the basepoint. Simplicial operators act on generators, and the basepoint
-is zero. This is the functor `PointedSSet.reducedFree R`, and the generators give the based map
-`PointedSSet.reducedFreeι R X : X ⟶ R~[X]`, natural in `X` (`PointedSSet.toReducedFree R`). A ring
-homomorphism `φ : R →+* S` induces `PointedSSet.reducedFreeRingMap φ : R~[X] ⟶ S~[X]`.
+For a ring $`R` and a pointed simplicial set $`X`, the reduced free module $`\tilde{R}[X]` has as
+$`n`-simplices the reduced free $`R`-module on the pointed set $`X_n`: the free module on $`X_n`
+modulo the generator of the basepoint. Simplicial operators act on generators, and the basepoint is
+zero. This is the functor
+{forward (full := TauCeti.PointedSSet.reducedFree)}`PointedSSet.reducedFree` applied to $`R`, and
+the generators give the based map
+{forward (full := TauCeti.PointedSSet.reducedFreeι)}`PointedSSet.reducedFreeι` applied to $`R` and
+$`X`, of type $`X \to \tilde{R}[X]`, natural in $`X`
+({forward (full := TauCeti.PointedSSet.toReducedFree)}`PointedSSet.toReducedFree` applied to $`R`).
+A ring homomorphism $`\varphi` from $`R` to $`S` induces
+{forward (full := TauCeti.PointedSSet.reducedFreeRingMap)}`PointedSSet.reducedFreeRingMap`
+applied to $`\varphi`, of type $`\tilde{R}[X] \to \tilde{S}[X]`.
 
-For a commutative ring `R`, the external product of generators `[x] ∧ [y] ↦ [x ∧ y]` extends
-bilinearly to based maps `R~[X] ∧ R~[Y] ⟶ R~[X ∧ Y]`. With the unit `S⁰ ⟶ R~[S⁰]` given by the
-generators, they make `R~[-]` a lax braided functor on pointed simplicial sets with the smash
-product, and `X ⟶ R~[X]` and `R~[X] ⟶ S~[X]` monoidal natural transformations. Applied to the
-spheres `Sⁿ = (S¹)^∧n`, this gives the commutative ring structure of the Eilenberg–MacLane
-symmetric spectrum `HR`, with levels `R~[Sⁿ]`, its unit map from the sphere spectrum, and the
-ring maps `HR ⟶ HS`.
+For a commutative ring $`R`, the external product of generators $`[x] \land [y] \mapsto [x \land y]`
+extends bilinearly to based maps $`\tilde{R}[X] \wedge \tilde{R}[Y] \to \tilde{R}[X \wedge Y]`. With
+the unit $`S^0 \to \tilde{R}[S^0]` given by the generators, they make $`\tilde{R}[-]` a lax braided
+functor on pointed simplicial sets with the smash product, and $`X \to \tilde{R}[X]` and
+$`\tilde{R}[X] \to \tilde{S}[X]` monoidal natural transformations. Applied to the spheres
+$`S^n = (S^1)^{\wedge n}`, this gives the commutative ring structure of the Eilenberg–MacLane
+symmetric spectrum $`HR`, with levels $`\tilde{R}[S^n]`, its unit map from the sphere spectrum, and
+the ring maps $`HR \to HS`.
 
-For an `R`-module `M`, the reduced free module with coefficients in `M` is
-`M~[X] = R~[X] ⊗_R M`, whose `n`-simplices are the finite formal sums `Σ xᵢ ⊗ mᵢ` of `n`-simplices
-of `X` with coefficients in `M`, modulo the basepoint (`PointedSSet.reducedFreeTensor R M`). For
-`M = R`, right tensoring with `R` identifies `R~[X] ⊗_R R` with `R~[X]` compatibly with the
-external product (`PointedSSet.reducedFreeTensorSelfIso R`). The bilinear extension of
-`[x] ∧ ([y] ⊗ m) ↦ [x ∧ y] ⊗ m` is an action `R~[X] ∧ M~[Y] ⟶ M~[X ∧ Y]` of the lax monoidal
-functor `R~[-]` on `M~[-]`, natural, unital and associative. Along a lax monoidal functor `K` to
-pointed simplicial sets, followed by the tensorator of `K`, it gives structure maps
-`R~[K p] ∧ M~[K q] ⟶ M~[K (p ⊗ q)]` satisfying the module laws over `K ⋙ R~[-]`. Applied to the
-spheres, these are the levels and structure maps of the Eilenberg–MacLane spectrum `HM` as a
-module over `HR`. Linear and semilinear maps `M →ₛₗ[φ] N` change the coefficients compatibly with
-the action.
+For an $`R`-module $`M`, the reduced free module with coefficients in $`M` is
+$`\tilde{M}[X] = \tilde{R}[X] \otimes_R M`, whose $`n`-simplices are the finite formal sums
+$`\Sigma x_i \otimes m_i` of $`n`-simplices of $`X` with coefficients in $`M`, modulo the basepoint
+({forward (full := TauCeti.PointedSSet.reducedFreeTensor)}`PointedSSet.reducedFreeTensor` applied to
+$`R` and $`M`). For $`M = R`, right tensoring with $`R` identifies $`\tilde{R}[X] \otimes_R R` with
+$`\tilde{R}[X]` compatibly with the external product
+({forward (full := TauCeti.PointedSSet.reducedFreeTensorSelfIso)}`PointedSSet.reducedFreeTensorSelfIso`
+applied to $`R`). The bilinear extension of
+$`[x] \land ([y] \otimes m) \mapsto [x \land y] \otimes m` is an action
+$`\tilde{R}[X] \wedge \tilde{M}[Y] \to \tilde{M}[X \wedge Y]` of the lax monoidal functor
+$`\tilde{R}[-]` on $`\tilde{M}[-]`, natural, unital and associative. Along a lax monoidal functor
+$`K` to pointed simplicial sets, followed by the tensorator of $`K`, it gives structure maps
+$`\tilde{R}[K(p)] \wedge \tilde{M}[K(q)] \to \tilde{M}[K(p \otimes q)]` satisfying the module laws
+over $`K \ggg \tilde{R}[-]`. Applied to the spheres, these are the levels and structure maps of the
+Eilenberg–MacLane spectrum $`HM` as a module over $`HR`. Linear and semilinear maps from $`M` to
+$`N` over $`\varphi` change the coefficients compatibly with the action.
 
 ## Main definitions
 
-* `PointedSSet.reducedFree R`: the reduced free `R`-module functor `X ↦ R~[X]`.
-* `PointedSSet.reducedFreeι R X`: the based map `X ⟶ R~[X]` sending a simplex to its generator,
-  and `PointedSSet.toReducedFree R`: the corresponding natural transformation.
-* `PointedSSet.reducedFreeRingMap φ`: the change of rings `R~[X] ⟶ S~[X]` along `φ : R →+* S`.
-* `PointedSSet.reducedFreeμ R X Y`: the external product `R~[X] ∧ R~[Y] ⟶ R~[X ∧ Y]`.
-* `PointedSSet.reducedFreeTensor R M`: the reduced free module functor `X ↦ M~[X]` with
-  coefficients in an `R`-module `M`.
-* `PointedSSet.reducedFreeTensorSelfIso R`: the natural isomorphism `R~[X] ⊗_R R ≅ R~[X]`.
-* `PointedSSet.reducedFreeTensorAct R M X Y`: the action `R~[X] ∧ M~[Y] ⟶ M~[X ∧ Y]`.
-* `PointedSSet.reducedFreeTensorMap g`: change of rings and coefficients along a `φ`-semilinear
-  map `g : M →ₛₗ[φ] N` (specializing to `R`-linear maps `M →ₗ[R] N`).
-* `PointedSSet.reducedFreeTensorCompAct R M K`: the action along a lax monoidal functor `K`,
-  `R~[K p] ∧ M~[K q] ⟶ M~[K (p ⊗ q)]`.
+* {forward (full := TauCeti.PointedSSet.reducedFree)}`PointedSSet.reducedFree` applied to $`R`: the
+  reduced free $`R`-module functor $`X \mapsto \tilde{R}[X]`.
+* {forward (full := TauCeti.PointedSSet.reducedFreeι)}`PointedSSet.reducedFreeι` applied to $`R` and
+  $`X`: the based map $`X \to \tilde{R}[X]` sending a simplex to its generator, and
+  {forward (full := TauCeti.PointedSSet.toReducedFree)}`PointedSSet.toReducedFree` applied to $`R`:
+  the corresponding natural transformation.
+* {forward (full := TauCeti.PointedSSet.reducedFreeRingMap)}`PointedSSet.reducedFreeRingMap`
+  applied to $`\varphi`: the change of rings $`\tilde{R}[X] \to \tilde{S}[X]` along
+  $`\varphi` from $`R` to $`S`.
+* {forward (full := TauCeti.PointedSSet.reducedFreeμ)}`PointedSSet.reducedFreeμ` applied to $`R`,
+  $`X` and $`Y`: the external product $`\tilde{R}[X] \wedge \tilde{R}[Y] \to \tilde{R}[X \wedge Y]`.
+* {forward (full := TauCeti.PointedSSet.reducedFreeTensor)}`PointedSSet.reducedFreeTensor` applied
+  to $`R` and $`M`: the reduced free module functor $`X \mapsto \tilde{M}[X]` with coefficients in
+  an $`R`-module $`M`.
+* {forward (full := TauCeti.PointedSSet.reducedFreeTensorSelfIso)}`PointedSSet.reducedFreeTensorSelfIso`
+  applied to $`R`: the natural isomorphism $`\tilde{R}[X] \otimes_R R \cong \tilde{R}[X]`.
+* {forward (full := TauCeti.PointedSSet.reducedFreeTensorAct)}`PointedSSet.reducedFreeTensorAct`
+  applied to $`R`, $`M`, $`X` and $`Y`: the action
+  $`\tilde{R}[X] \wedge \tilde{M}[Y] \to \tilde{M}[X \wedge Y]`.
+* {forward (full := TauCeti.PointedSSet.reducedFreeTensorMap)}`PointedSSet.reducedFreeTensorMap`
+  applied to $`g`: change of rings and coefficients along a $`\varphi`-semilinear map $`g` from $`M`
+  to $`N` (specializing to $`R`-linear maps from $`M` to $`N`).
+* {forward (full := TauCeti.PointedSSet.reducedFreeTensorCompAct)}`PointedSSet.reducedFreeTensorCompAct`
+  applied to $`R`, $`M` and $`K`: the action along a lax monoidal functor $`K`,
+  $`\tilde{R}[K(p)] \wedge \tilde{M}[K(q)] \to \tilde{M}[K(p \otimes q)]`.
 
 ## Main statements
 
-* The instance `(PointedSSet.reducedFree R).LaxBraided`, and the instances stating that
-  `PointedSSet.toReducedFree R` and `PointedSSet.reducedFreeRingMap φ` are monoidal natural
-  transformations.
-* `PointedSSet.reducedFreeTensorAct_unit`, `PointedSSet.reducedFreeTensorAct_assoc`: the action
-  of `R~[-]` on `M~[-]` is unital and associative.
-* `PointedSSet.reducedFreeTensorCompAct_unit`, `PointedSSet.reducedFreeTensorCompAct_assoc`: the
-  unit and iteration laws of the action along a lax monoidal functor.
+* The instance {name (full := CategoryTheory.Functor.LaxBraided)}`LaxBraided` on
+  {forward (full := TauCeti.PointedSSet.reducedFree)}`PointedSSet.reducedFree` applied to $`R`, and
+  the instances stating that
+  {forward (full := TauCeti.PointedSSet.toReducedFree)}`PointedSSet.toReducedFree` applied to $`R`
+  and
+  {forward (full := TauCeti.PointedSSet.reducedFreeRingMap)}`PointedSSet.reducedFreeRingMap`
+  applied to $`\varphi` are monoidal natural transformations.
+* {forward (full := TauCeti.PointedSSet.reducedFreeTensorAct_unit)}`PointedSSet.reducedFreeTensorAct_unit`,
+  {forward (full := TauCeti.PointedSSet.reducedFreeTensorAct_assoc)}`PointedSSet.reducedFreeTensorAct_assoc`:
+  the action of $`\tilde{R}[-]` on $`\tilde{M}[-]` is unital and associative.
+* {forward (full := TauCeti.PointedSSet.reducedFreeTensorCompAct_unit)}`PointedSSet.reducedFreeTensorCompAct_unit`,
+  {forward (full := TauCeti.PointedSSet.reducedFreeTensorCompAct_assoc)}`PointedSSet.reducedFreeTensorCompAct_assoc`:
+  the unit and iteration laws of the action along a lax monoidal functor.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Progress in Mathematics 174,
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Progress in Mathematics 174,
   Birkhäuser, 1999, Chapter III.
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 1.
 -/
 
@@ -89,9 +121,9 @@ section Ring
 
 variable (R : Type u) [Ring R]
 
-/-- The reduced free `R`-module `R~[X]` on a pointed simplicial set `X`: its `n`-simplices form the
-reduced free module on the `n`-simplices of `X` pointed at the basepoint, simplicial operators act
-on generators, and the basepoint is zero. -/
+/-- The reduced free {lean}`R`-module $`\tilde{R}[X]` on a pointed simplicial set $`X`: its
+$`n`-simplices form the reduced free module on the $`n`-simplices of $`X` pointed at the basepoint,
+simplicial operators act on generators, and the basepoint is zero. -/
 -- The `n`-simplices of `R~[X]` unfold at implicit transparency to the module
 -- `ReducedFreeModule R (X.point n)`, so that the module API applies to them.
 @[expose, implicit_reducible]
@@ -135,20 +167,20 @@ lemma reducedFree_obj_point (X : PointedSSet.{u}) (n : SimplexCategoryᵒᵖ) :
   -- of `hom_app` is `0` up to unfolding `reducedFree`.
   (hom_app ((reducedFree R).obj X) n (SSet.stdSimplex.const 0 0 n)).symm
 
-/-- Simplicial operators act on `R~[X]` through their action on generators. -/
+/-- Simplicial operators act on $`\tilde{R}[X]` through their action on generators. -/
 @[simp]
 lemma reducedFree_obj_map (f : n ⟶ m) (v : ((reducedFree R).obj X).right.obj n) :
     ((reducedFree R).obj X).right.map f v =
       ReducedFreeModule.map R (X.right.map f ·) (X.map_point f) v := (rfl)
 
-/-- A based map `f` acts on `R~[X]` through its action on generators. -/
+/-- A based map {lean}`f` acts on $`\tilde{R}[X]` through its action on generators. -/
 @[simp]
 lemma reducedFree_map_app (f : X ⟶ Y) (v : ((reducedFree R).obj X).right.obj n) :
     ((reducedFree R).map f).right.app n v =
       ReducedFreeModule.map R (f.right.app n ·) (app_point f n) v := (rfl)
 
 variable (R) in
-/-- The based map `X ⟶ R~[X]` sending each simplex to its generator; the basepoint goes to
+/-- The based map $`X \to \tilde{R}[X]` sending each simplex to its generator; the basepoint goes to
 zero. -/
 def reducedFreeι (X : PointedSSet.{u}) : X ⟶ (reducedFree R).obj X :=
   Under.homMk
@@ -167,7 +199,7 @@ lemma reducedFreeι_right_app (x : X.right.obj n) :
     (reducedFreeι R X).right.app n x = ReducedFreeModule.mk R x := (rfl)
 
 variable (R) in
-/-- The natural based map `X ⟶ R~[X]` sending each simplex to its generator. -/
+/-- The natural based map $`X \to \tilde{R}[X]` sending each simplex to its generator. -/
 def toReducedFree : 𝟭 PointedSSet.{u} ⟶ reducedFree R where
   app X := reducedFreeι R X
   naturality X Y f := by
@@ -178,8 +210,8 @@ def toReducedFree : 𝟭 PointedSSet.{u} ⟶ reducedFree R where
 lemma toReducedFree_app (X : PointedSSet.{u}) : (toReducedFree R).app X = reducedFreeι R X :=
   (rfl)
 
-/-- The natural transformation `R~[X] ⟶ S~[X]` induced by a ring homomorphism `φ : R →+* S`,
-changing coefficients on generators. -/
+/-- The natural transformation $`\tilde{R}[X] \to \tilde{S}[X]` induced by a ring homomorphism
+{lean}`φ : R →+* S`, changing coefficients on generators. -/
 def reducedFreeRingMap {S : Type u} [Ring S] (φ : R →+* S) :
     reducedFree R ⟶ reducedFree S where
   app X := Under.homMk
@@ -240,8 +272,8 @@ private lemma map₂_smashMk_map {X Y : PointedSSet.{u}} {n m : SimplexCategory�
   simp [ReducedFreeModule.map_map₂, ReducedFreeModule.map₂_map_left,
     ReducedFreeModule.map₂_map_right]
 
-/-- The external product `R~[X] ∧ R~[Y] ⟶ R~[X ∧ Y]`, the bilinear extension of
-`[x] ∧ [y] ↦ [x ∧ y]` on generators. -/
+/-- The external product $`\tilde{R}[X] \wedge \tilde{R}[Y] \to \tilde{R}[X \wedge Y]`, the bilinear
+extension of $`[x] \land [y] \mapsto [x \land y]` on generators. -/
 def reducedFreeμ (X Y : PointedSSet.{u}) :
     (reducedFree R).obj X ⊗ (reducedFree R).obj Y ⟶ (reducedFree R).obj (X ⊗ Y) :=
   smashLift
@@ -263,7 +295,7 @@ def reducedFreeμ (X Y : PointedSSet.{u}) :
 variable {R} {X Y Z X' Y' : PointedSSet.{u}} {n : SimplexCategoryᵒᵖ}
 
 /-- The external product sends a pair of elements to the bilinear extension of
-`[x] ∧ [y] ↦ [x ∧ y]`. -/
+$`[x] \land [y] \mapsto [x \land y]`. -/
 @[simp]
 lemma reducedFreeμ_app_smashMk (v : ((reducedFree R).obj X).right.obj n)
     (w : ((reducedFree R).obj Y).right.obj n) :
@@ -273,7 +305,7 @@ lemma reducedFreeμ_app_smashMk (v : ((reducedFree R).obj X).right.obj n)
   smashLift_app_smashMk _ _ _ v w
 
 /-- The reduced free module functor is lax monoidal for the smash product: the unit is the
-generator map `S⁰ ⟶ R~[S⁰]` and the tensorator is the external product. -/
+generator map $`S^0 \to \tilde{R}[S^0]` and the tensorator is the external product. -/
 instance : (reducedFree R).LaxMonoidal where
   ε := reducedFreeι R (𝟙_ PointedSSet)
   μ := reducedFreeμ R
@@ -319,14 +351,16 @@ instance : (reducedFree R).LaxBraided where
       reducedFreeμ_app_smashMk, reducedFree_map_app, ReducedFreeModule.map_map₂]
     exact (ReducedFreeModule.map₂_swap R _ _ _ w v).symm
 
-/-- Sending simplices to their generators is a monoidal natural transformation `X ⟶ R~[X]`. -/
+/-- Sending simplices to their generators is a monoidal natural transformation
+$`X \to \tilde{R}[X]`. -/
 instance : NatTrans.IsMonoidal (toReducedFree R) where
   unit := by simp
   tensor X Y := by
     ext n x y
     simp
 
-/-- Changing coefficients along `φ : R →+* S` commutes with the external product `reducedFreeμ`. -/
+/-- Changing coefficients along {lean}`φ : R →+* S` commutes with the external product
+{name}`reducedFreeμ`. -/
 @[reassoc (attr := simp)]
 lemma reducedFreeμ_comp_reducedFreeRingMap_app {S : Type u} [CommRing S] (φ : R →+* S)
     (X Y : PointedSSet.{u}) :
@@ -335,8 +369,8 @@ lemma reducedFreeμ_comp_reducedFreeRingMap_app {S : Type u} [CommRing S] (φ : 
   ext n v w
   simp [ReducedFreeModule.mapRing_map₂]
 
-/-- Changing coefficients along `φ : R →+* S` is a monoidal natural transformation
-`R~[X] ⟶ S~[X]`. -/
+/-- Changing coefficients along {lean}`φ : R →+* S` is a monoidal natural transformation
+$`\tilde{R}[X] \to \tilde{S}[X]`. -/
 instance {S : Type u} [CommRing S] (φ : R →+* S) :
     NatTrans.IsMonoidal (reducedFreeRingMap φ) where
   unit := by simp
@@ -350,10 +384,10 @@ open TensorProduct
 
 variable (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M]
 
-/-- The reduced free module `M~[X] = R~[X] ⊗_R M` with coefficients in an `R`-module `M` on a
-pointed simplicial set `X`: its `n`-simplices are the finite formal sums `Σ xᵢ ⊗ mᵢ` of
-`n`-simplices of `X` with coefficients in `M`, modulo the basepoint. Simplicial operators act on
-generators, and the basepoint is zero. -/
+/-- The reduced free module $`\tilde{M}[X] = \tilde{R}[X] \otimes_R M` with coefficients in an
+{lean}`R`-module {lean}`M` on a pointed simplicial set $`X`: its $`n`-simplices are the finite
+formal sums $`\Sigma x_i \otimes m_i` of $`n`-simplices of $`X` with coefficients in {lean}`M`,
+modulo the basepoint. Simplicial operators act on generators, and the basepoint is zero. -/
 -- The `n`-simplices of `M~[X]` unfold at implicit transparency to the module
 -- `ReducedFreeModule R (X.point n) ⊗[R] M`, so that the module API applies to them.
 @[expose, implicit_reducible]
@@ -396,21 +430,21 @@ lemma reducedFreeTensor_obj_point (X : PointedSSet.{u}) (n : SimplexCategoryᵒ�
   -- of `hom_app` is `0` up to unfolding `reducedFreeTensor`.
   (hom_app ((reducedFreeTensor R M).obj X) n (SSet.stdSimplex.const 0 0 n)).symm
 
-/-- Simplicial operators act on `M~[X]` through their action on generators. -/
+/-- Simplicial operators act on $`\tilde{M}[X]` through their action on generators. -/
 @[simp]
 lemma reducedFreeTensor_obj_map (f : n ⟶ m)
     (t : ((reducedFreeTensor R M).obj X).right.obj n) :
     ((reducedFreeTensor R M).obj X).right.map f t =
       LinearMap.rTensor M (ReducedFreeModule.map R (X.right.map f ·) (X.map_point f)) t := (rfl)
 
-/-- A based map `f` acts on `M~[X]` through its action on generators. -/
+/-- A based map {lean}`f` acts on $`\tilde{M}[X]` through its action on generators. -/
 @[simp]
 lemma reducedFreeTensor_map_app (f : X ⟶ Y) (t : ((reducedFreeTensor R M).obj X).right.obj n) :
     ((reducedFreeTensor R M).map f).right.app n t =
       LinearMap.rTensor M (ReducedFreeModule.map R (f.right.app n ·) (app_point f n)) t := (rfl)
 
-/-- The action of reduced free `R`-modules on reduced free modules with coefficients in `M` along
-the smash product commutes with simplicial operators. -/
+/-- The action of reduced free {lean}`R`-modules on reduced free modules with coefficients in
+{lean}`M` along the smash product commutes with simplicial operators. -/
 private lemma rTensor_map₂_smashMk_map {X Y : PointedSSet.{u}} {n m : SimplexCategoryᵒᵖ}
     (f : n ⟶ m) (v : ReducedFreeModule R (X.point n))
     (t : ReducedFreeModule R (Y.point n) ⊗[R] M) :
@@ -426,8 +460,9 @@ private lemma rTensor_map₂_smashMk_map {X Y : PointedSSet.{u}} {n m : SimplexC
   | tmul w x => simpa using congrArg (· ⊗ₜ[R] x) (map₂_smashMk_map R f v w)
 
 variable (R M) in
-/-- The action `R~[X] ∧ M~[Y] ⟶ M~[X ∧ Y]` of reduced free `R`-modules on reduced free modules with
-coefficients in `M`: the bilinear extension of `[x] ∧ ([y] ⊗ m) ↦ [x ∧ y] ⊗ m`. -/
+/-- The action $`\tilde{R}[X] \wedge \tilde{M}[Y] \to \tilde{M}[X \wedge Y]` of reduced free
+{lean}`R`-modules on reduced free modules with coefficients in {lean}`M`: the bilinear extension of
+$`[x] \land ([y] \otimes m) \mapsto [x \land y] \otimes m`. -/
 def reducedFreeTensorAct (X Y : PointedSSet.{u}) :
     (reducedFree R).obj X ⊗ (reducedFreeTensor R M).obj Y ⟶
       (reducedFreeTensor R M).obj (X ⊗ Y) :=
@@ -451,7 +486,8 @@ def reducedFreeTensorAct (X Y : PointedSSet.{u}) :
         (smashMk (X := X) (Y := Y) (n := n)) (fun _ ↦ smashMk_point_left _)
         (fun _ ↦ smashMk_point_right _) v)))
 
-/-- The action sends `v ∧ t` to the bilinear extension of `[x] ∧ ([y] ⊗ m) ↦ [x ∧ y] ⊗ m`. -/
+/-- The action sends $`v \land t` to the bilinear extension of
+$`[x] \land ([y] \otimes m) \mapsto [x \land y] \otimes m`. -/
 @[simp]
 lemma reducedFreeTensorAct_app_smashMk (v : ((reducedFree R).obj X).right.obj n)
     (t : ((reducedFreeTensor R M).obj Y).right.obj n) :
@@ -460,7 +496,8 @@ lemma reducedFreeTensorAct_app_smashMk (v : ((reducedFree R).obj X).right.obj n)
         (fun _ ↦ smashMk_point_left _) (fun _ ↦ smashMk_point_right _) v) t :=
   smashLift_app_smashMk _ _ _ v t
 
-/-- The action `R~[X] ∧ M~[Y] ⟶ M~[X ∧ Y]` is natural in `X`. -/
+/-- The action $`\tilde{R}[X] \wedge \tilde{M}[Y] \to \tilde{M}[X \wedge Y]` is natural in
+{lean}`X`. -/
 @[reassoc]
 lemma reducedFreeTensorAct_naturality_left {X X' : PointedSSet.{u}} (f : X ⟶ X')
     (Y : PointedSSet.{u}) :
@@ -471,7 +508,8 @@ lemma reducedFreeTensorAct_naturality_left {X X' : PointedSSet.{u}} (f : X ⟶ X
   | add t t' ht ht' => simp_all
   | tmul w m => simp [ReducedFreeModule.map_map₂, ReducedFreeModule.map₂_map_left]
 
-/-- The action `R~[X] ∧ M~[Y] ⟶ M~[X ∧ Y]` is natural in `Y`. -/
+/-- The action $`\tilde{R}[X] \wedge \tilde{M}[Y] \to \tilde{M}[X \wedge Y]` is natural in
+{lean}`Y`. -/
 @[reassoc]
 lemma reducedFreeTensorAct_naturality_right (X : PointedSSet.{u}) {Y Y' : PointedSSet.{u}}
     (g : Y ⟶ Y') :
@@ -482,7 +520,7 @@ lemma reducedFreeTensorAct_naturality_right (X : PointedSSet.{u}) {Y Y' : Pointe
   | add t t' ht ht' => simp_all
   | tmul w m => simp [ReducedFreeModule.map_map₂, ReducedFreeModule.map₂_map_right]
 
-/-- Unitality of the action: the generator of `S⁰` acts as the identity. -/
+/-- Unitality of the action: the generator of $`S^0` acts as the identity. -/
 @[reassoc]
 lemma reducedFreeTensorAct_unit (Y : PointedSSet.{u}) :
     reducedFreeι R (𝟙_ _) ▷ _ ≫ reducedFreeTensorAct R M (𝟙_ _) Y =
@@ -492,7 +530,7 @@ lemma reducedFreeTensorAct_unit (Y : PointedSSet.{u}) :
   · simp
   · induction t using TensorProduct.inductionOn <;> simp_all
 
-/-- Associativity of the action, over the external product of reduced free `R`-modules. -/
+/-- Associativity of the action, over the external product of reduced free {lean}`R`-modules. -/
 @[reassoc]
 lemma reducedFreeTensorAct_assoc (X Y Z : PointedSSet.{u}) :
     reducedFreeμ R X Y ▷ _ ≫ reducedFreeTensorAct R M (X ⊗ Y) Z =
@@ -517,9 +555,11 @@ variable {S T : Type u} [CommRing S] [CommRing T]
   {N : Type u} [AddCommGroup N] [Module S N]
   {P : Type u} [AddCommGroup P] [Module T P]
 
-/-- The change of rings and coefficients `M~[X] ⟶ N~[X]` along a ring homomorphism `φ : R →+* S`
-and a `φ`-semilinear map `g : M →ₛₗ[φ] N`, sending `Σ xᵢ ⊗ mᵢ ↦ Σ xᵢ ⊗ g mᵢ`. For `φ = RingHom.id R`
-this is the change of coefficients along an `R`-linear map `M →ₗ[R] N`. -/
+/-- The change of rings and coefficients $`\tilde{M}[X] \to \tilde{N}[X]` along a ring homomorphism
+{lean}`φ : R →+* S` and a {lean}`φ`-semilinear map {lean}`g : M →ₛₗ[φ] N`, sending
+$`\Sigma x_i \otimes m_i \mapsto \Sigma x_i \otimes g m_i`. For $`\varphi` equal to
+{name}`RingHom.id` of $`R` this is the change of coefficients along an {lean}`R`-linear map from
+$`M` to $`N`. -/
 def reducedFreeTensorMap {φ : R →+* S} (g : M →ₛₗ[φ] N) :
     reducedFreeTensor R M ⟶ reducedFreeTensor S N where
   app X := Under.homMk
@@ -550,8 +590,8 @@ lemma reducedFreeTensorMap_comp {φ : R →+* S} {ψ : S →+* T} {χ : R →+* 
   ext X n t
   induction t using TensorProduct.inductionOn <;> simp_all
 
-/-- Semilinear change of coefficients is compatible with `reducedFreeRingMap φ` and the action of
-reduced free modules. -/
+/-- Semilinear change of coefficients is compatible with {lean}`reducedFreeRingMap φ` and the action
+of reduced free modules. -/
 @[reassoc (attr := simp)]
 lemma reducedFreeTensorAct_comp_reducedFreeTensorMap_app {φ : R →+* S} (g : M →ₛₗ[φ] N)
     (X Y : PointedSSet.{u}) :
@@ -566,8 +606,9 @@ end Map
 section SelfIso
 
 variable (R) in
-/-- For a commutative ring `R`, right tensoring with `R` identifies `R~[X] ⊗_R R` naturally with
-`R~[X]`, sending `v ⊗ r ↦ r • v` and `v ↦ v ⊗ 1`. -/
+/-- For a commutative ring {lean}`R`, right tensoring with {lean}`R` identifies
+$`\tilde{R}[X] \otimes_R R` naturally with $`\tilde{R}[X]`, sending $`v \otimes r \mapsto r \cdot v`
+and $`v \mapsto v \otimes 1`. -/
 def reducedFreeTensorSelfIso : reducedFreeTensor R R ≅ reducedFree R :=
   NatIso.ofComponents
     (fun X ↦ Under.isoMk
@@ -599,8 +640,9 @@ lemma reducedFreeTensorSelfIso_inv_app_right_app
       (TensorProduct.rid R (ReducedFreeModule R (X.point n))).symm v := by
   simp [reducedFreeTensorSelfIso]
 
-/-- Under `reducedFreeTensorSelfIso R`, the action `R~[X] ∧ (R~[Y] ⊗_R R) ⟶ R~[X ∧ Y] ⊗_R R`
-corresponds to the external product `reducedFreeμ R X Y`. -/
+/-- Under {lean}`reducedFreeTensorSelfIso R`, the action
+$`\tilde{R}[X] \wedge (\tilde{R}[Y] \otimes_R R) \to \tilde{R}[X \wedge Y] \otimes_R R` corresponds
+to the external product {lean}`reducedFreeμ R X Y`. -/
 @[reassoc (attr := simp)]
 lemma reducedFreeTensorAct_comp_reducedFreeTensorSelfIso_hom_app (X Y : PointedSSet.{u}) :
     reducedFreeTensorAct R R X Y ≫ (reducedFreeTensorSelfIso R).hom.app (X ⊗ Y) =
@@ -608,8 +650,8 @@ lemma reducedFreeTensorAct_comp_reducedFreeTensorSelfIso_hom_app (X Y : PointedS
   ext n v t
   induction t using TensorProduct.inductionOn <;> simp_all
 
-/-- Under `reducedFreeTensorSelfIso`, the semilinear map induced by `φ : R →+* S` agrees with
-`reducedFreeRingMap φ`. -/
+/-- Under {name}`reducedFreeTensorSelfIso`, the semilinear map induced by {lean}`φ : R →+* S` agrees
+with {lean}`reducedFreeRingMap φ`. -/
 @[reassoc (attr := simp)]
 lemma reducedFreeTensorMap_toSemilinearMap_comp_reducedFreeTensorSelfIso_hom
     {S : Type u} [CommRing S] (φ : R →+* S) :
@@ -635,11 +677,11 @@ open scoped ExternalProduct
 variable {C : Type*} [Category* C] [MonoidalCategory C] (K : C ⥤ PointedSSet.{u}) [K.LaxMonoidal]
 
 variable (R M) in
-/-- The action `R~[K p] ∧ M~[K q] ⟶ M~[K (p ⊗ q)]` along a lax monoidal functor `K` to pointed
-simplicial sets: the action of reduced free `R`-modules followed by the tensorator of `K`. With
-the unit and associativity laws `reducedFreeTensorCompAct_unit` and
-`reducedFreeTensorCompAct_assoc`, these are the structure maps of a module over the lax monoidal
-functor `K ⋙ reducedFree R`. -/
+/-- The action $`\tilde{R}[K(p)] \wedge \tilde{M}[K(q)] \to \tilde{M}[K(p \otimes q)]` along a lax
+monoidal functor {lean}`K` to pointed simplicial sets: the action of reduced free {lean}`R`-modules
+followed by the tensorator of {lean}`K`. With the unit and associativity laws
+{forward}`reducedFreeTensorCompAct_unit` and {forward}`reducedFreeTensorCompAct_assoc`, these are
+the structure maps of a module over the lax monoidal functor {lean}`K ⋙ reducedFree R`. -/
 def reducedFreeTensorCompAct :
     (K ⋙ reducedFree R) ⊠ (K ⋙ reducedFreeTensor R M) ⟶ tensor C ⋙ K ⋙ reducedFreeTensor R M where
   app pq := reducedFreeTensorAct R M _ _ ≫ (reducedFreeTensor R M).map
@@ -657,7 +699,7 @@ lemma reducedFreeTensorCompAct_app (p q : C) :
       reducedFreeTensorAct R M (K.obj p) (K.obj q) ≫
         (reducedFreeTensor R M).map (Functor.LaxMonoidal.μ K p q) := (rfl)
 
-/-- Unitality of the action along a lax monoidal functor `K`. -/
+/-- Unitality of the action along a lax monoidal functor {lean}`K`. -/
 lemma reducedFreeTensorCompAct_unit (q : C) :
     Functor.LaxMonoidal.ε (K ⋙ reducedFree R) ▷ (K ⋙ reducedFreeTensor R M).obj q ≫
         (reducedFreeTensorCompAct R M K).app (𝟙_ C, q) =
@@ -668,7 +710,7 @@ lemma reducedFreeTensorCompAct_unit (q : C) :
     ← Functor.map_comp]
   rw [Functor.LaxMonoidal.left_unitality_inv]
 
-/-- Associativity of the action along a lax monoidal functor `K`. -/
+/-- Associativity of the action along a lax monoidal functor {lean}`K`. -/
 lemma reducedFreeTensorCompAct_assoc (p q r : C) :
     Functor.LaxMonoidal.μ (K ⋙ reducedFree R) p q ▷ (K ⋙ reducedFreeTensor R M).obj r ≫
         (reducedFreeTensorCompAct R M K).app (p ⊗ q, r) =
@@ -681,8 +723,10 @@ lemma reducedFreeTensorCompAct_assoc (p q r : C) :
     whiskerLeft_comp, reducedFreeTensorAct_naturality_right_assoc, ← Functor.map_comp]
   rw [Functor.LaxMonoidal.associativity_inv]
 
-/-- The action along a lax monoidal functor `K` sends `v ∧ Σ yᵢ ⊗ mᵢ` to `Σ μ(v ∧ yᵢ) ⊗ mᵢ`, the
-bilinear extension of `[x] ∧ ([y] ⊗ m) ↦ [μ (x ∧ y)] ⊗ m` for the tensorator `μ` of `K`. -/
+/-- The action along a lax monoidal functor {lean}`K` sends $`v \land \Sigma y_i \otimes m_i` to
+$`\Sigma \mu(v \land y_i) \otimes m_i`, the bilinear extension of
+$`[x] \land ([y] \otimes m) \mapsto [\mu (x \land y)] \otimes m` for the tensorator $`\mu` of
+{lean}`K`. -/
 lemma reducedFreeTensorCompAct_app_app_smashMk (p q : C)
     (v : ((reducedFree R).obj (K.obj p)).right.obj n)
     (t : ((reducedFreeTensor R M).obj (K.obj q)).right.obj n) :
@@ -695,8 +739,8 @@ lemma reducedFreeTensorCompAct_app_app_smashMk (p q : C)
   congr 2
   exact LinearMap.ext fun w ↦ ReducedFreeModule.map_map₂ R _ _ _ _ _ v w
 
-/-- Composing the action along `K` with the generators `K p ⟶ R~[K p]` sends `x ∧ Σ yᵢ ⊗ mᵢ` to
-`Σ μ(x ∧ yᵢ) ⊗ mᵢ`. -/
+/-- Composing the action along {lean}`K` with the generators $`K(p) \to \tilde{R}[K(p)]` sends
+$`x \land \Sigma y_i \otimes m_i` to $`\Sigma \mu(x \land y_i) \otimes m_i`. -/
 lemma reducedFreeι_whiskerRight_comp_reducedFreeTensorCompAct_app_app_smashMk (p q : C)
     (x : (K.obj p).right.obj n) (t : ((reducedFreeTensor R M).obj (K.obj q)).right.obj n) :
     (reducedFreeι R (K.obj p) ▷ (reducedFreeTensor R M).obj (K.obj q) ≫

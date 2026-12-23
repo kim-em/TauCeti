@@ -7,25 +7,33 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.MappingSpace.Basic
 import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor adjunctions for marked mapping simplicial sets
 
-The mapping spaces `Map♭(X, Y)` and `Map♯(X, Y)` represent maps into `Y` from tensors
-`K♭ ⊗ X` and `K♯ ⊗ X`, respectively. The adjunctions follow from the restricted Yoneda construction
-using the colimit preservation results in `Marked.Limits`.
+The mapping spaces $`\operatorname{Map}^\flat(X, Y)` and $`\operatorname{Map}^\sharp(X, Y)`
+represent maps into $`Y` from tensors $`K^\flat \otimes X` and $`K^\sharp \otimes X`, respectively.
+The adjunctions follow from the restricted Yoneda construction using the colimit preservation
+results in {module}`TauCeti.AlgebraicTopology.SimplicialSet.Marked.Limits`.
 
 ## Main results
 
-* `mapFlat.adjunction` and `mapSharp.adjunction` provide the two tensor adjunctions.
-* `mapFlat.objEquiv_homEquiv` and `mapSharp.objEquiv_homEquiv` compute the transposes
-  at an arbitrary simplex.
-* `mapSharp.homEquiv_mapSharpToMapFlat` identifies the inclusion of sharp into flat
-  mapping spaces with restriction along the marking change `K♭ ⟶ K♯`.
+* {forward (full := TauCeti.MarkedSSet.mapFlat.adjunction)}`mapFlat.adjunction` and
+  {forward (full := TauCeti.MarkedSSet.mapSharp.adjunction)}`mapSharp.adjunction` provide the two
+  tensor adjunctions.
+* {forward (full := TauCeti.MarkedSSet.mapFlat.objEquiv_homEquiv)}`mapFlat.objEquiv_homEquiv` and
+  {forward (full := TauCeti.MarkedSSet.mapSharp.objEquiv_homEquiv)}`mapSharp.objEquiv_homEquiv`
+  compute the transposes at an arbitrary simplex.
+* {forward (full := TauCeti.MarkedSSet.mapSharp.homEquiv_mapSharpToMapFlat)}`mapSharp.homEquiv_mapSharpToMapFlat`
+  identifies the inclusion of sharp into flat mapping spaces with restriction along the marking
+  change $`K^\flat \to K^\sharp`.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §3.1.3.
+* J. Lurie, _Higher Topos Theory_, §3.1.3.
 -/
 
 public section
@@ -38,12 +46,14 @@ namespace TauCeti.MarkedSSet
 
 variable (X : MarkedSSet.{u})
 
-/-- Tensoring with `X` after flat marking is left adjoint to `Map♭(X, -)`. -/
+/-- Tensoring with {lean}`X` after flat marking is left adjoint to
+$`\operatorname{Map}^\flat(X, -)`. -/
 noncomputable def mapFlat.adjunction : flat ⋙ tensorRight X ⊣ mapFlat X :=
   Presheaf.restrictedULiftYonedaAdjunction.{0} (L := flat ⋙ tensorRight X)
     (A := uliftYoneda.{u} ⋙ flat ⋙ tensorRight X) (𝟙 _)
 
-/-- Tensoring with `X` after sharp marking is left adjoint to `Map♯(X, -)`. -/
+/-- Tensoring with {lean}`X` after sharp marking is left adjoint to
+$`\operatorname{Map}^\sharp(X, -)`. -/
 noncomputable def mapSharp.adjunction : sharp ⋙ tensorRight X ⊣ mapSharp X :=
   Presheaf.restrictedULiftYonedaAdjunction.{0} (L := sharp ⋙ tensorRight X)
     (A := uliftYoneda.{u} ⋙ sharp ⋙ tensorRight X) (𝟙 _)
@@ -81,7 +91,7 @@ lemma mapSharp.objEquiv_homEquiv {n : ℕ} (f : sharp.obj K ⊗ X ⟶ Y) (z : K 
   exact transpose_app (sharp ⋙ tensorRight X) f z
 
 /-- The inclusion from the sharp to the flat mapping space is adjoint to restriction
-along `K♭ ⟶ K♯`. -/
+along $`K^\flat \to K^\sharp`. -/
 @[reassoc]
 lemma mapSharp.homEquiv_mapSharpToMapFlat (f : sharp.obj K ⊗ X ⟶ Y) :
     (adjunction X).homEquiv K Y f ≫ (mapSharpToMapFlat X).app Y =

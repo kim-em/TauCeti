@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Empty
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
 
+set_option doc.verso true
+
 /-!
 # Relative singular homology of totally disconnected pairs
 

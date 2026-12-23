@@ -11,18 +11,25 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.Data.ZMod.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Homology.SingleObj
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Degree-`2` category homology of `SingleObj (Multiplicative (ZMod 2))`
+# Degree-$`2` category homology of
+$`\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2)))`
 
-Using the `(g, g)`-coordinate `TauCeti.categoryChainComplexπ₂SingleObjZModTwo`
-(`g = Multiplicative.ofAdd 1`) and `2`-chain `TauCeti.categoryChainComplexSingleObjZModTwoFundChain`
-(`[g | g] + [1 | 1]`), `TauCeti.categoryHomologyTwoSingleObjZModTwoIsoKernel` gives
-`H₂(SingleObj (Multiplicative (ZMod 2)), X) ≅ kernel ((2 : ℤ) • 𝟙 X)`, yielding
-`TauCeti.isZero_categoryHomology_two_singleObj_zmod_two_of_mono` /
-`TauCeti.isZero_categoryHomology_two_singleObj_zmod_two_int` (`H₂ = 0` on `ℤ`, vs. `H² ≅ ℤ/2ℤ`) and
-`TauCeti.categoryHomologyTwoSingleObjZModTwoIsoOfTwoSMulEqZero` /
-`TauCeti.categoryHomologyTwoSingleObjZModTwoModTwoIso` (`H₂ ≅ ℤ/2ℤ` on `ℤ/2ℤ`).
+Using the $`(g, g)`-coordinate {forward}`TauCeti.categoryChainComplexπ₂SingleObjZModTwo`
+({forward_lean}`g = Multiplicative.ofAdd 1`) and $`2`-chain
+{forward}`TauCeti.categoryChainComplexSingleObjZModTwoFundChain` ($`[g \mid g] + [1 \mid 1]`),
+{forward}`TauCeti.categoryHomologyTwoSingleObjZModTwoIsoKernel` gives
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), X) \cong \operatorname{kernel}((2 : \mathbb{Z}) \cdot \mathbb{1}_X)`,
+yielding {forward}`TauCeti.isZero_categoryHomology_two_singleObj_zmod_two_of_mono` /
+{forward}`TauCeti.isZero_categoryHomology_two_singleObj_zmod_two_int` ($`H_2 = 0` on $`\mathbb{Z}`,
+vs. $`H^2 \cong \mathbb{Z}/2\mathbb{Z}`) and
+{forward}`TauCeti.categoryHomologyTwoSingleObjZModTwoIsoOfTwoSMulEqZero` /
+{forward}`TauCeti.categoryHomologyTwoSingleObjZModTwoModTwoIso` ($`H_2 \cong \mathbb{Z}/2\mathbb{Z}`
+on $`\mathbb{Z}/2\mathbb{Z}`).
 -/
 
 public section
@@ -74,8 +81,8 @@ private def π₁ZModTwo (X : A) (a : Multiplicative (ZMod 2)) :
     ι₁ZModTwo X a ≫ π₁ZModTwo X b = if a = b then 𝟙 X else 0 := by
   simp [π₁ZModTwo]
 
-/-- Coordinate projection onto the `(a, b)`-summand of `2`-chains on
-`SingleObj (Multiplicative (ZMod 2))` with constant coefficients `X`. -/
+/-- Coordinate projection onto the $`(a, b)`-summand of $`2`-chains on
+{lean}`SingleObj (Multiplicative (ZMod 2))` with constant coefficients {lean}`X`. -/
 def categoryChainComplexπ₂SingleObjZModTwo (X : A) (a b : Multiplicative (ZMod 2)) :
     (categoryChainComplex ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj X)).X 2 ⟶ X :=
   descCategoryChainComplex (zmodTwoConst X) fun σ ↦
@@ -110,12 +117,13 @@ lemma ιCategoryChainComplex₂_π₂SingleObjZModTwo (X : A) (a b c d : Multipl
       ι₂ZModTwo X b c - ι₂ZModTwo X (b * a) c + ι₂ZModTwo X a (c * b) - ι₂ZModTwo X a b :=
   (ιCategoryChainComplex₃_d_singleObj (zmodTwoConst X) a b c).trans (by simp [ι₂ZModTwo])
 
-/-- Fundamental `2`-chain `[g | g] + [1 | 1]` (`g = Multiplicative.ofAdd 1`) at `X : A`. -/
+/-- Fundamental $`2`-chain $`[g \mid g] + [1 \mid 1]` ({forward_lean}`g = Multiplicative.ofAdd 1`)
+at $`X : A`. -/
 def categoryChainComplexSingleObjZModTwoFundChain (X : A) :
     X ⟶ (categoryChainComplex ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj X)).X 2 :=
   ι₂ZModTwo X (.ofAdd 1) (.ofAdd 1) + ι₂ZModTwo X 1 1
 
-/-- The boundary of `categoryChainComplexSingleObjZModTwoFundChain X` is `2 • [g]`. -/
+/-- The boundary of {lean}`categoryChainComplexSingleObjZModTwoFundChain X` is $`2 \cdot [g]`. -/
 @[reassoc] lemma categoryChainComplexSingleObjZModTwoFundChain_d (X : A) :
     categoryChainComplexSingleObjZModTwoFundChain X ≫
       (categoryChainComplex ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj X)).d 2 1 =
@@ -183,7 +191,9 @@ section Homology
 
 variable [CategoryWithHomology A]
 
-/-- Morphism `H₂(SingleObj (Multiplicative (ZMod 2)), X) ⟶ X` from the `(g, g)`-coordinate. -/
+/-- Morphism
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), X) \to X`
+from the $`(g, g)`-coordinate. -/
 def categoryHomologyTwoSingleObjZModTwoToCoeff (X : A) :
     categoryHomology ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj X) 2 ⟶ X :=
   (categoryChainComplex (zmodTwoConst X)).homologyι 2 ≫
@@ -230,7 +240,9 @@ private lemma zmodTwo_cycles_id_sub_eq (X : A) [HasKernel ((2 : ℤ) • 𝟙 X)
   simpa [zmodTwoKernelToCycles, zmodTwoHomologyTwoToKernel] using
     zmodTwo_cycle_sub_boundary _ ((categoryChainComplex (zmodTwoConst X)).iCycles_d 2 1)
 
-/-- Canonical isomorphism `H₂(SingleObj (Multiplicative (ZMod 2)), X) ≅ kernel ((2 : ℤ) • 𝟙 X)`. -/
+/-- Canonical isomorphism
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), X) \cong \operatorname{kernel}((2 : \mathbb{Z}) \cdot \mathbb{1}_X)`.
+-/
 def categoryHomologyTwoSingleObjZModTwoIsoKernel (X : A) [HasKernel ((2 : ℤ) • 𝟙 X)] :
     categoryHomology ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj X) 2 ≅
       kernel ((2 : ℤ) • 𝟙 X) where
@@ -274,7 +286,8 @@ lemma categoryHomologyTwoSingleObjZModTwoIsoKernel_inv (X : A) [HasKernel ((2 : 
   rw [← cancel_mono (kernel.ι ((2 : ℤ) • 𝟙 Y))]
   simp [categoryHomologyMap_const_categoryHomologyTwoSingleObjZModTwoToCoeff]
 
-/-- Whenever `(2 : ℤ) • 𝟙 X` is monic in `A`, `H₂(SingleObj (Multiplicative (ZMod 2)), X) = 0`. -/
+/-- Whenever $`(2 : \mathbb{Z}) \cdot 𝟙 X` is monic in {lean}`A`,
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), X) = 0`. -/
 lemma isZero_categoryHomology_two_singleObj_zmod_two_of_mono (X : A) [Mono ((2 : ℤ) • 𝟙 X)] :
     IsZero (categoryHomology ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj X) 2) := by
   have : HasZeroObject A := Preadditive.hasZeroObject_of_hasCoproduct.{0} A
@@ -282,7 +295,9 @@ lemma isZero_categoryHomology_two_singleObj_zmod_two_of_mono (X : A) [Mono ((2 :
   exact (isZero_kernel_of_mono ((2 : ℤ) • 𝟙 X)).of_iso
     (categoryHomologyTwoSingleObjZModTwoIsoKernel X)
 
-/-- When `(2 : ℤ) • 𝟙 X = 0`, `H₂(SingleObj (Multiplicative (ZMod 2)), X) ≅ X` via `[g|g]+[1|1]`. -/
+/-- When $`(2 : \mathbb{Z}) \cdot 𝟙 X = 0`,
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), X) \cong X`
+via $`[g|g]+[1|1]`. -/
 def categoryHomologyTwoSingleObjZModTwoIsoOfTwoSMulEqZero (X : A) (hX : (2 : ℤ) • 𝟙 X = 0) :
     categoryHomology ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj X) 2 ≅ X :=
   have : HasKernel ((2 : ℤ) • 𝟙 X) := hX ▸ inferInstance
@@ -314,8 +329,9 @@ lemma categoryHomologyMap_const_categoryHomologyTwoSingleObjZModTwoIsoOfTwoSMulE
 
 end Homology
 
-/-- For an `R`-module `V` with `∀ v : V, v + v = 0 → v = 0`,
-`H₂(SingleObj (Multiplicative (ZMod 2)), ModuleCat.of R V) = 0`. -/
+/-- For an {lean}`R`-module {lean}`V` with {lean}`∀ v : V, v + v = 0 → v = 0`,
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), \operatorname{ModuleCat.of}(R, V)) = 0`.
+-/
 lemma isZero_categoryHomology_two_singleObj_zmod_two_moduleCat_of_add_self_eq_zero {R : Type u}
     [Ring R] {V : Type w} [AddCommGroup V] [Module R V] (hV : ∀ v : V, v + v = 0 → v = 0) :
     IsZero (categoryHomology
@@ -326,8 +342,10 @@ lemma isZero_categoryHomology_two_singleObj_zmod_two_moduleCat_of_add_self_eq_ze
     rw [two_zsmul] at h0; exact sub_eq_zero.mp (hV (x - y) h0)
   exact isZero_categoryHomology_two_singleObj_zmod_two_of_mono (ModuleCat.of R V)
 
-/-- With integral coefficients `ℤ`, `H₂(SingleObj (Multiplicative (ZMod 2)), ℤ) = 0`, in contrast
-with group cohomology `H²(ℤ/2ℤ; ℤ) ≅ ℤ/2ℤ`. -/
+/-- With integral coefficients $`\mathbb{Z}`,
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), \mathbb{Z}) = 0`,
+in contrast with group cohomology
+$`H^2(\mathbb{Z}/2\mathbb{Z}; \mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}`. -/
 lemma isZero_categoryHomology_two_singleObj_zmod_two_int : IsZero (categoryHomology
     ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj (ModuleCat.of ℤ ℤ)) 2) :=
   isZero_categoryHomology_two_singleObj_zmod_two_moduleCat_of_add_self_eq_zero fun _ hv ↦ by omega
@@ -335,7 +353,9 @@ lemma isZero_categoryHomology_two_singleObj_zmod_two_int : IsZero (categoryHomol
 private lemma two_zsmul_id_modTwo : (2 : ℤ) • 𝟙 (ModuleCat.of ℤ (ZMod 2)) = 0 := by
   rw [two_zsmul]; ext x; simpa using (by decide : ∀ y : ZMod 2, y + y = 0) x
 
-/-- Canonical isomorphism `H₂(SingleObj (Multiplicative (ZMod 2)), ℤ/2ℤ) ≅ ℤ/2ℤ`. -/
+/-- Canonical isomorphism
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), \mathbb{Z}/2\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}`.
+-/
 def categoryHomologyTwoSingleObjZModTwoModTwoIso : categoryHomology
     ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj (ModuleCat.of ℤ (ZMod 2))) 2 ≅
       ModuleCat.of ℤ (ZMod 2) :=
@@ -353,7 +373,9 @@ lemma categoryHomologyTwoSingleObjZModTwoModTwoIso_inv :
         (categoryChainComplex _).homologyπ 2 :=
   categoryHomologyTwoSingleObjZModTwoIsoOfTwoSMulEqZero_inv _ two_zsmul_id_modTwo
 
-/-- `H₂(SingleObj (Multiplicative (ZMod 2)), ℤ/2ℤ)` is nontrivial. -/
+/--
+$`H_2(\operatorname{SingleObj}(\operatorname{Multiplicative}(\operatorname{ZMod}(2))), \mathbb{Z}/2\mathbb{Z})`
+is nontrivial. -/
 lemma not_isZero_categoryHomology_two_singleObj_zmod_two_mod_two : ¬ IsZero (categoryHomology
     ((Functor.const (SingleObj (Multiplicative (ZMod 2)))).obj (ModuleCat.of ℤ (ZMod 2))) 2) :=
   fun h ↦ absurd (ConcreteCategory.congr_hom

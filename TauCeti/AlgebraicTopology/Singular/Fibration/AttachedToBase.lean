@@ -9,66 +9,74 @@ public import Mathlib.CategoryTheory.Limits.Shapes.CombinedProducts
 public import TauCeti.AlgebraicTopology.Singular.Fibration.CellFiber
 public import TauCeti.CategoryTheory.Limits.Shapes.Products
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre fibrations over relative CW complexes with all cells attached along the base
 
-Let `p : E ⟶ B` be a Serre fibration and `(C, D)` a relative CW complex in `B` each of whose
-cells is attached directly along the base, `∂eⱼ ⊆ D`. Such a complex is `D` with a family of
-discs glued on independently, as happens across a critical level of a Morse function. Over it,
-the relative homology of `E` splits as a sum over the cells of the homology of the fibres over
-their centres, each shifted by the dimension of its cell:
+Let $`p : E \longrightarrow B` be a Serre fibration and $`(C, D)` a relative CW complex in $`B` each
+of whose cells is attached directly along the base, $`\partial e_j \subseteq D`. Such a complex is
+$`D` with a family of discs glued on independently, as happens across a critical level of a Morse
+function. Over it, the relative homology of $`E` splits as a sum over the cells of the homology of
+the fibres over their centres, each shifted by the dimension of its cell:
 
-`Hₖ(p⁻¹(C), p⁻¹(D); R) ≅ ⨁_{dim j ≤ k} Hₖ₋dim j(p⁻¹(χⱼ(0)); R)`
+$`H_k(p^{-1}(C), p^{-1}(D); R) \cong \bigoplus_{\dim j \le k} H_{k - \dim j}(p^{-1}(\chi_j(0)); R)`
 
-(`TauCeti.TopCat.preimageComplexBasePairSingularHomologyIsoSigma`). For the identity fibration
-this is `TauCeti.nonempty_singularHomology_complexBasePair_iso_sigma`; for a general fibration the
-fibres may have homology in many degrees, so the summands of one cell spread over all degrees from
-its dimension upwards.
+({forward}`TauCeti.TopCat.preimageComplexBasePairSingularHomologyIsoSigma`). For the identity
+fibration this is
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.AttachedToBase")}`TauCeti.nonempty_singularHomology_complexBasePair_iso_sigma`;
+for a general fibration the fibres may have homology in many degrees, so the summands of one cell
+spread over all degrees from its dimension upwards.
 
-The summands are induced by maps. Pulling `p` back along the characteristic map of a cell `j`
-gives a Serre fibration `Pⱼ` over the disc, whose part over the boundary sphere lies over `D`, so
-the projection is a map of pairs `(Pⱼ, ∂Pⱼ) ⟶ (p⁻¹(C), p⁻¹(D))`
-(`TauCeti.TopCat.cellDiskPullbackComplexBasePairMap`). For a finite-dimensional complex these maps
-exhibit `Hₖ(p⁻¹(C), p⁻¹(D))` as the coproduct of the `Hₖ(Pⱼ, ∂Pⱼ)` over all cells
-(`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageComplexBasePair`), and
-`Hₖ(Pⱼ, ∂Pⱼ)` is `Hₖ₋dim j` of the fibre over the centre of `j`, and zero below the dimension.
+The summands are induced by maps. Pulling $`p` back along the characteristic map of a cell $`j`
+gives a Serre fibration $`P_j` over the disc, whose part over the boundary sphere lies over $`D`, so
+the projection is a map of pairs $`(P_j, \partial P_j) \longrightarrow (p^{-1}(C), p^{-1}(D))`
+({forward}`TauCeti.TopCat.cellDiskPullbackComplexBasePairMap`). For a finite-dimensional complex
+these maps exhibit $`H_k(p^{-1}(C), p^{-1}(D))` as the coproduct of the $`H_k(P_j, \partial P_j)`
+over all cells ({forward}`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageComplexBasePair`),
+and $`H_k(P_j, \partial P_j)` is $`H_{k-}\dim j` of the fibre over the centre of $`j`, and zero
+below the dimension.
 
-The proof runs up the skeleta `Xⁿ⁻¹ = skeletonLT C n`, whose cells are those of dimension below
-`n`. In the triple `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹), p⁻¹(D))`, the maps from the pullbacks over the `n`-cells
-into `(p⁻¹(Xⁿ), p⁻¹(D))`, followed by the projection onto `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`, give the
-coproduct decomposition of the first page of the Serre spectral sequence
-(`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonPair`). So they split the homology
-sequence of the triple in every degree (`TauCeti.TopTriple.isIso_biprod_desc_singularHomology`):
-`Hₖ(p⁻¹(Xⁿ), p⁻¹(D)) ≅ ⨁_{n-cells} Hₖ(Pⱼ, ∂Pⱼ) ⊞ Hₖ(p⁻¹(Xⁿ⁻¹), p⁻¹(D))`. Combined with the
-decomposition of `Hₖ(p⁻¹(Xⁿ⁻¹), p⁻¹(D))` over the cells of dimension below `n`, this gives that of
-`Hₖ(p⁻¹(Xⁿ), p⁻¹(D))` over the cells of dimension at most `n`
-(`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonBasePair`). This is where the
-attachment along the base enters: for a general complex the boundary of an `n`-cell only lies in
-`Xⁿ⁻¹`, and the higher differentials of the Serre spectral sequence obstruct the splitting.
+The proof runs up the skeleta $`X^{n-1} = \operatorname{skeletonLT}(C, n)`, whose cells are those of
+dimension below $`n`. In the triple $`(p^{-1}(X^n), p^{-1}(X^{n-1}), p^{-1}(D))`, the maps from the
+pullbacks over the $`n`-cells into $`(p^{-1}(X^n), p^{-1}(D))`, followed by the projection onto
+$`(p^{-1}(X^n), p^{-1}(X^{n-1}))`, give the coproduct decomposition of the first page of the Serre
+spectral sequence ({name}`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonPair`). So
+they split the homology sequence of the triple in every degree
+({name}`TauCeti.TopTriple.isIso_biprod_desc_singularHomology`):
+$`H_k(p^{-1}(X^n), p^{-1}(D)) \cong \bigoplus_{n\text{-cells}} H_k(P_j, \partial P_j) \oplus H_k(p^{-1}(X^{n-1}), p^{-1}(D))`.
+Combined with the decomposition of $`H_k(p^{-1}(X^{n-1}), p^{-1}(D))` over the cells of dimension
+below $`n`, this gives that of $`H_k(p^{-1}(X^n), p^{-1}(D))` over the cells of dimension at most
+$`n` ({forward}`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonBasePair`). This is
+where the attachment along the base enters: for a general complex the boundary of an $`n`-cell only
+lies in $`X^{n-1}`, and the higher differentials of the Serre spectral sequence obstruct the
+splitting.
 
 ## Main definitions
 
-* `TauCeti.TopCat.preimageSkeletonBasePair`: the pair `(p⁻¹(Xⁿ⁻¹), p⁻¹(D))`.
-* `TauCeti.TopCat.preimageComplexBasePair`: the pair `(p⁻¹(C), p⁻¹(D))`.
-* `TauCeti.TopCat.cellDiskPullbackBasePairMap`,
-  `TauCeti.TopCat.cellDiskPullbackComplexBasePairMap`: the projections from the pullback over a
-  cell attached along the base into these pairs.
+* {forward}`TauCeti.TopCat.preimageSkeletonBasePair`: the pair $`(p^{-1}(X^{n-1}), p^{-1}(D))`.
+* {forward}`TauCeti.TopCat.preimageComplexBasePair`: the pair $`(p^{-1}(C), p^{-1}(D))`.
+* {forward}`TauCeti.TopCat.cellDiskPullbackBasePairMap`,
+  {forward}`TauCeti.TopCat.cellDiskPullbackComplexBasePairMap`: the projections from the pullback
+  over a cell attached along the base into these pairs.
 
 ## Main results
 
-* `TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonBasePair`: the pullbacks over the
-  cells of dimension below `n` give the relative homology of `(p⁻¹(Xⁿ⁻¹), p⁻¹(D))`.
-* `TauCeti.TopCat.isColimitCofanSingularHomologyPreimageComplexBasePair`: for a
-  finite-dimensional complex, the pullbacks over all cells give that of `(p⁻¹(C), p⁻¹(D))`.
-* `TauCeti.TopCat.preimageComplexBasePairSingularHomologyIsoSigma`:
-  `Hₖ(p⁻¹(C), p⁻¹(D)) ≅ ⨁_{dim j ≤ k} Hₖ₋dim j(p⁻¹(χⱼ(0)))`.
+* {forward}`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageSkeletonBasePair`: the pullbacks
+  over the cells of dimension below $`n` give the relative homology of
+  $`(p^{-1}(X^{n-1}), p^{-1}(D))`.
+* {forward}`TauCeti.TopCat.isColimitCofanSingularHomologyPreimageComplexBasePair`: for a
+  finite-dimensional complex, the pullbacks over all cells give that of $`(p^{-1}(C), p^{-1}(D))`.
+* {forward}`TauCeti.TopCat.preimageComplexBasePairSingularHomologyIsoSigma`:
+  $`H_k(p^{-1}(C), p^{-1}(D)) \cong \bigoplus_{\dim j \le k} H_{k - \dim j}(p^{-1}(\chi_j(0)))`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 3, for a space with cells attached along a subspace.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (the fibration theorem).
@@ -91,21 +99,23 @@ variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} [T2Space B] {C D : Set B} [RelC
 /-! ### The pairs over the base -/
 
 variable (p C) in
-/-- The pair `(p⁻¹(Xⁿ⁻¹), p⁻¹(D))` of the preimage of the skeleton `Xⁿ⁻¹ = skeletonLT C n`, of the
-cells of dimension below `n`, relative to the preimage of the base `D`. -/
+/-- The pair $`(p^{-1}(X^{n-1}), p^{-1}(D))` of the preimage of the skeleton
+$`X^{n-1} = \operatorname{skeletonLT}(C, n)`, of the cells of dimension below {lean}`n`, relative to
+the preimage of the base {lean}`D`. -/
 abbrev preimageSkeletonBasePair (n : ℕ) : TopPair.{u} :=
   TopPair.ofInclusion (X := E) (preimage_mono (f := p) (skeletonLT C (n : ℕ∞)).base_subset)
 
 variable (p C) in
-/-- The triple `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹), p⁻¹(D))`. Its inner and total pairs are
-`TauCeti.TopCat.preimageSkeletonBasePair p C n` and `preimageSkeletonBasePair p C (n + 1)`, and its
-outer pair is the pair `TauCeti.TopCat.preimageSkeletonPair p C n` of consecutive skeleta. -/
+/-- The triple $`(p^{-1}(X^n), p^{-1}(X^{n-1}), p^{-1}(D))`. Its inner and total pairs are
+{lean}`TauCeti.TopCat.preimageSkeletonBasePair p C n` and
+{lean}`preimageSkeletonBasePair p C (n + 1)`, and its outer pair is the pair
+{lean}`TauCeti.TopCat.preimageSkeletonPair p C n` of consecutive skeleta. -/
 abbrev preimageSkeletonBaseTriple (n : ℕ) : TopTriple.{u} :=
   TopTriple.ofInclusions (X := E) (preimage_mono (f := p) (skeletonLT C (n : ℕ∞)).base_subset)
     (preimage_mono (f := p) (skeletonLT_subset_skeletonLT_succ C n))
 
 variable (p C) in
-/-- The pair `(p⁻¹(C), p⁻¹(D))` of the preimages of a relative CW complex and of its base. -/
+/-- The pair $`(p^{-1}(C), p^{-1}(D))` of the preimages of a relative CW complex and of its base. -/
 abbrev preimageComplexBasePair : TopPair.{u} :=
   TopPair.ofInclusion (X := E) (preimage_mono (f := p) (base_subset_complex (C := C)))
 
@@ -118,9 +128,10 @@ lemma cellDiskPullback_mem_preimage_base {m : ℕ} {j : cell C m} (hj : cellFron
   exact hj (cellULiftMap_mem_cellFrontier j ((mem_cellDiskPullbackPair_snd_iff m j _).1 x.property))
 
 variable (p C) in
-/-- **The projection from the pullback over a cell attached along the base.** For an `m`-cell `j`
-with `∂eⱼ ⊆ D` and `m < n`, the projection `(q, e) ↦ e` from the pullback `Pⱼ` of `p` along the
-characteristic map of `j`, as a map of pairs `(Pⱼ, ∂Pⱼ) ⟶ (p⁻¹(Xⁿ⁻¹), p⁻¹(D))`. -/
+/-- *The projection from the pullback over a cell attached along the base.* For an {lean}`m`-cell
+{lean}`j` with $`\partial e_j \subseteq D` and $`m < n`, the projection $`(q, e) \mapsto e` from the
+pullback $`P_j` of {lean}`p` along the characteristic map of {lean}`j`, as a map of pairs
+$`(P_j, \partial P_j) \longrightarrow (p^{-1}(X^{n-1}), p^{-1}(D))`. -/
 def cellDiskPullbackBasePairMap {m : ℕ} (j : cell C m) (hj : cellFrontier m j ⊆ D) {n : ℕ}
     (hmn : m < n) : cellDiskPullbackPair p C m j ⟶ preimageSkeletonBasePair p C n :=
   TopPair.ofHom
@@ -138,8 +149,8 @@ lemma coe_cellDiskPullbackBasePairMap_fst_apply {m : ℕ} (j : cell C m) (hj : c
   (rfl)
 
 variable (p C) in
-/-- **The projection from the pullback over a cell attached along the base**, as a map of pairs
-`(Pⱼ, ∂Pⱼ) ⟶ (p⁻¹(C), p⁻¹(D))`. -/
+/-- *The projection from the pullback over a cell attached along the base*, as a map of pairs
+$`(P_j, \partial P_j) \longrightarrow (p^{-1}(C), p^{-1}(D))`. -/
 def cellDiskPullbackComplexBasePairMap {m : ℕ} (j : cell C m) (hj : cellFrontier m j ⊆ D) :
     cellDiskPullbackPair p C m j ⟶ preimageComplexBasePair p C :=
   TopPair.ofHom
@@ -160,7 +171,7 @@ lemma coe_cellDiskPullbackComplexBasePairMap_fst_apply {m : ℕ} (j : cell C m)
 /-! ### Compatibilities with the triples of skeleta -/
 
 variable (p C) in
-/-- The inclusion `(p⁻¹(Xⁿ⁻¹), p⁻¹(D)) ⟶ (p⁻¹(C), p⁻¹(D))`. -/
+/-- The inclusion $`(p^{-1}(X^{n-1}), p^{-1}(D)) \longrightarrow (p^{-1}(C), p^{-1}(D))`. -/
 abbrev preimageSkeletonBasePairToComplex (n : ℕ) :
     preimageSkeletonBasePair p C n ⟶ preimageComplexBasePair p C :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.inclusion
@@ -201,9 +212,9 @@ include hp
 
 variable (hD : ∀ m (j : cell C m), cellFrontier m j ⊆ D)
 
-/-- The pullbacks over the `n`-cells, mapped into `(p⁻¹(Xⁿ), p⁻¹(D))` and then projected onto
-`(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`, give the coproduct decomposition of the first page of the Serre spectral
-sequence. -/
+/-- The pullbacks over the {lean}`n`-cells, mapped into $`(p^{-1}(X^n), p^{-1}(D))` and then
+projected onto $`(p^{-1}(X^n), p^{-1}(X^{n-1}))`, give the coproduct decomposition of the first page
+of the Serre spectral sequence. -/
 private theorem isIso_sigmaDesc_singularHomologyMap_comp_totalToOuter (n k : ℕ) :
     IsIso ((Sigma.desc fun j : cell C n ↦ (cellDiskPullbackPair p C n j).singularHomologyMap
         (cellDiskPullbackBasePairMap p C j (hD _ _) (Nat.lt_succ_self n)) (ModuleCat.of R R) k) ≫
@@ -227,11 +238,11 @@ private theorem isIso_sigmaDesc_singularHomologyMap_comp_totalToOuter (n k : ℕ
   rw [heq]
   exact h
 
-/-- **Up the skeleta of a complex with all cells attached along the base.** Let `p` be a Serre
-fibration and `(C, D)` a relative CW complex each of whose cells is attached along the base. The
-projections `(Pⱼ, ∂Pⱼ) ⟶ (p⁻¹(Xⁿ⁻¹), p⁻¹(D))` from the pullbacks of `p` over the cells `j` of
-dimension below `n` exhibit `Hₖ(p⁻¹(Xⁿ⁻¹), p⁻¹(D); R)` as the coproduct of the
-`Hₖ(Pⱼ, ∂Pⱼ; R)`. -/
+/-- *Up the skeleta of a complex with all cells attached along the base.* Let {lean}`p` be a Serre
+fibration and $`(C, D)` a relative CW complex each of whose cells is attached along the base. The
+projections $`(P_j, \partial P_j) \longrightarrow (p^{-1}(X^{n-1}), p^{-1}(D))` from the pullbacks
+of {lean}`p` over the cells $`j` of dimension below {lean}`n` exhibit
+$`H_k(p^{-1}(X^{n-1}), p^{-1}(D); R)` as the coproduct of the $`H_k(P_j, \partial P_j; R)`. -/
 def isColimitCofanSingularHomologyPreimageSkeletonBasePair (n k : ℕ) :
     IsColimit (Cofan.mk ((preimageSkeletonBasePair p C n).singularHomology (ModuleCat.of R R) k)
       fun c : {c : Σ m, cell C m // c.fst < n} ↦
@@ -287,9 +298,10 @@ def isColimitCofanSingularHomologyPreimageSkeletonBasePair (n k : ℕ) :
           (TopPair.singularHomologyMap · (ModuleCat.of R R) k)
           (cellDiskPullbackBasePairMap_comp_innerToTotal c.val.snd (hD _ _) c.property))))
 
-/-- **Over a finite-dimensional complex with all cells attached along the base.** The projections
-`(Pⱼ, ∂Pⱼ) ⟶ (p⁻¹(C), p⁻¹(D))` from the pullbacks of `p` over all cells `j` exhibit
-`Hₖ(p⁻¹(C), p⁻¹(D); R)` as the coproduct of the `Hₖ(Pⱼ, ∂Pⱼ; R)`. -/
+/-- *Over a finite-dimensional complex with all cells attached along the base.* The projections
+$`(P_j, \partial P_j) \longrightarrow (p^{-1}(C), p^{-1}(D))` from the pullbacks of {lean}`p` over
+all cells $`j` exhibit $`H_k(p^{-1}(C), p^{-1}(D); R)` as the coproduct of the
+$`H_k(P_j, \partial P_j; R)`. -/
 def isColimitCofanSingularHomologyPreimageComplexBasePair [RelCWComplex.FiniteDimensional C]
     (k : ℕ) :
     IsColimit (Cofan.mk ((preimageComplexBasePair p C).singularHomology (ModuleCat.of R R) k)
@@ -324,16 +336,16 @@ def isColimitCofanSingularHomologyPreimageComplexBasePair [RelCWComplex.FiniteDi
   -- cell-dependent family.
   rfl
 
-/-- **The relative homology of a Serre fibration over a finite-dimensional complex with all cells
-attached along the base.** For a Serre fibration `p : E ⟶ B` and a finite-dimensional relative CW
-complex `(C, D)` in `B` with `∂eⱼ ⊆ D` for every cell `j`,
+/-- *The relative homology of a Serre fibration over a finite-dimensional complex with all cells
+attached along the base.* For a Serre fibration $`p : E \longrightarrow B` and a finite-dimensional
+relative CW complex $`(C, D)` in {lean}`B` with $`\partial e_j \subseteq D` for every cell $`j`,
 
-`Hₖ(p⁻¹(C), p⁻¹(D); R) ≅ ⨁_{dim j ≤ k} Hₖ₋dim j(p⁻¹(χⱼ(0)); R)`,
+$`H_k(p^{-1}(C), p^{-1}(D); R) \cong \bigoplus_{\dim j \le k} H_{k - \dim j}(p^{-1}(\chi_j(0)); R)`,
 
-the sum running over the cells `j` of dimension at most `k`, and `χⱼ(0)` being the centre of `j`.
-On the summand of `j` the inverse is
-`Hₖ₋dim j(p⁻¹(χⱼ(0))) ≅ Hₖ(Pⱼ, ∂Pⱼ) ⟶ Hₖ(p⁻¹(C), p⁻¹(D))`
-(`TauCeti.TopCat.ι_preimageComplexBasePairSingularHomologyIsoSigma_inv`). -/
+the sum running over the cells $`j` of dimension at most {lean}`k`, and $`\chi_j(0)` being the
+centre of $`j`. On the summand of $`j` the inverse is
+$`H_{k-}\dim j(p^{-1}(\chi_j(0))) \cong H_k(P_j, \partial P_j) \longrightarrow H_k(p^{-1}(C), p^{-1}(D))`
+({forward}`TauCeti.TopCat.ι_preimageComplexBasePairSingularHomologyIsoSigma_inv`). -/
 def preimageComplexBasePairSingularHomologyIsoSigma [RelCWComplex.FiniteDimensional C] (k : ℕ) :
     (preimageComplexBasePair p C).singularHomology (ModuleCat.of R R) k ≅
       ∐ fun c : {c : Σ m, cell C m // c.fst ≤ k} ↦

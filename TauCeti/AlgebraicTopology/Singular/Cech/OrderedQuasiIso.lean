@@ -12,44 +12,48 @@ public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
 
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
 import TauCeti.AlgebraicTopology.Singular.Subspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered Čech--singular total complex computes singular homology
 
-Let `U : ι → Opens X` be a family of open sets indexed by a linearly ordered type, and let
-`TauCeti.cechDoubleComplex U R` be its ordered Čech double complex of singular chains, whose column
-`p` is the sum of the singular chains of the intersections `U_{i₀} ∩ ⋯ ∩ U_{iₚ}` over
-`i₀ < ⋯ < iₚ`. Its augmentation `TauCeti.cechTotalAugmentation U R` from the total complex to the
-singular chains of `X` is a quasi-isomorphism when the `U i` cover `X` and the coefficients lie in
-an abelian category (`TauCeti.quasiIso_cechTotalAugmentation`). For finitely many open sets the
-double complex has finitely many nonzero columns, so its filtration by columns is finite.
+Let $`U \colon \iota \to \operatorname{Opens}(X)` be a family of open sets indexed by a linearly
+ordered type, and let {name}`TauCeti.cechDoubleComplex` of $`U` and $`R` be its ordered Čech double
+complex of singular chains, whose column $`p` is the sum of the singular chains of the intersections
+$`U_{i_0} \cap \cdots \cap U_{i_p}` over $`i_0 < \cdots < i_p`. Its augmentation
+{name}`TauCeti.cechTotalAugmentation` of $`U` and $`R` from the total complex to the singular chains
+of $`X` is a quasi-isomorphism when the $`U_i` cover $`X` and the coefficients lie in an abelian
+category ({forward}`TauCeti.quasiIso_cechTotalAugmentation`). For finitely many open sets the double
+complex has finitely many nonzero columns, so its filtration by columns is finite.
 
-The augmentation of column `0` factors through the singular chains which are small for `U`
-(`TauCeti.cechSmallAugmentation`). In each singular degree `q`, the `q`-th row of the double
-complex is the ordered Čech complex of the cover of the small `q`-simplices by the sets of
-`q`-simplices lying in each `U i`, so by `TauCeti.freeCechHomotopyEquiv` its augmentation onto
-the small `q`-chains is a chain homotopy equivalence
-(`TauCeti.cechSmallAugmentationRowHomotopyEquiv`). Exact augmented rows make the total complex
-quasi-isomorphic to the small chains, by `HomologicalComplex₂.quasiIso_totalAugmentation_of_rows`,
-and the small-chain theorem `TauCeti.smallSingularChainHomotopyEquiv` identifies these with all
-singular chains.
+The augmentation of column $`0` factors through the singular chains which are small for $`U`
+({forward}`TauCeti.cechSmallAugmentation`). In each singular degree $`q`, the $`q`-th row of the
+double complex is the ordered Čech complex of the cover of the small $`q`-simplices by the sets of
+$`q`-simplices lying in each $`U_i`, so by {name}`TauCeti.freeCechHomotopyEquiv` its augmentation
+onto the small $`q`-chains is a chain homotopy equivalence
+({forward}`TauCeti.cechSmallAugmentationRowHomotopyEquiv`). Exact augmented rows make the total
+complex quasi-isomorphic to the small chains, by
+{name}`HomologicalComplex₂.quasiIso_totalAugmentation_of_rows`, and the small-chain theorem
+{name}`TauCeti.smallSingularChainHomotopyEquiv` identifies these with all singular chains.
 
 ## Main definitions and results
 
-* `TauCeti.cechSmallAugmentation U R`: the augmentation of the ordered Čech double complex onto the
-  singular chains small for `U`, refining `TauCeti.cechAugmentation`
-  (`TauCeti.cechSmallAugmentation_f_zero_comp_chainComplexMap_ι`).
-* `TauCeti.cechSmallAugmentationRowHomotopyEquiv U R q`: in each singular degree `q`, the row of
-  this augmentation is a chain homotopy equivalence.
-* `TauCeti.quasiIso_cechTotalAugmentation`: the augmentation of the total complex onto the singular
-  chains of `X` is a quasi-isomorphism for an open cover.
+* {forward}`TauCeti.cechSmallAugmentation` of $`U` and $`R`: the augmentation of the ordered Čech
+  double complex onto the singular chains small for $`U`, refining {name}`TauCeti.cechAugmentation`
+  ({forward}`TauCeti.cechSmallAugmentation_f_zero_comp_chainComplexMap_ι`).
+* {forward}`TauCeti.cechSmallAugmentationRowHomotopyEquiv` of $`U`, $`R` and $`q`: in each singular
+  degree $`q`, the row of this augmentation is a chain homotopy equivalence.
+* {forward}`TauCeti.quasiIso_cechTotalAugmentation`: the augmentation of the total complex onto the
+  singular chains of $`X` is a quasi-isomorphism for an open cover.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982: §8 for the exactness of the rows of the Čech complex, and §15 for the
   Čech--singular double complex of an open cover.
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.21, for the small-chain theorem.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.21, for the small-chain theorem.
 -/
 
 public section
@@ -70,8 +74,8 @@ section Preadditive
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
   {X : TopCat.{w}} {ι : Type w} (U : ι → Opens X) (R : C)
 
-/-- `TopCat.toSmallSingularSubcomplex` for an open subset `V` of a member of the family, with its
-source stated through `Opens.toTopCat`, as in `TauCeti.cechSingularChains`. -/
+/-- {name}`TopCat.toSmallSingularSubcomplex` for an open subset {lean}`V` of a member of the family,
+with its source stated through {name}`Opens.toTopCat`, as in {name}`TauCeti.cechSingularChains`. -/
 private def smallLift {V : Opens X} {i : ι} (h : V ≤ U i) :
     TopCat.toSSet.obj ((Opens.toTopCat X).obj V) ⟶
       (X.smallSingularSubcomplex (fun i ↦ (U i : Set X)) : SSet) :=
@@ -82,7 +86,7 @@ private lemma smallLift_ι {V : Opens X} {i : ι} (h : V ≤ U i) :
       TopCat.toSSet.map (Opens.inclusion' V) :=
   TopCat.toSmallSingularSubcomplex_ι (fun i ↦ (U i : Set X)) (S := (V : Set X)) (i := i) h
 
-/-- `smallLift` does not depend on the chosen member of the family. -/
+/-- {name}`smallLift` does not depend on the chosen member of the family. -/
 private lemma smallLift_congr {V : Opens X} {i j : ι} (hi : V ≤ U i) (hj : V ≤ U j) :
     smallLift U hi = smallLift U hj :=
   (cancel_mono (X.smallSingularSubcomplex (fun i ↦ (U i : Set X))).ι).1
@@ -100,9 +104,9 @@ private lemma smallLift_app_toSSetObjCodRestrict {V : Opens X} {i : ι} (hV : V 
   Subtype.ext ((smallLift_app_coe U hV _).trans
     (TopCat.toSSet_map_inclusion'_toSSetObjCodRestrict σ.val h))
 
-/-- The chain map from the singular chains of `U_s` to the small chains, for a nonempty set `s`
-of indices. Its type is stated in terms of `TauCeti.cechSingularChains`, so that it composes
-syntactically with the summand inclusions of the double complex. -/
+/-- The chain map from the singular chains of $`U_s` to the small chains, for a nonempty set
+{lean}`s` of indices. Its type is stated in terms of {name}`TauCeti.cechSingularChains`, so that it
+composes syntactically with the summand inclusions of the double complex. -/
 private def smallLiftChains {s : Finset ι} {i : ι} (hi : i ∈ s) :
     (cechSingularChains U R).obj (op s) ⟶
       (X.smallSingularSubcomplex (fun i ↦ (U i : Set X)) : SSet).chainComplex R :=
@@ -118,7 +122,7 @@ section
 
 variable [LinearOrder ι]
 
-/-- The augmentation of column `0` onto the small chains, on summands. -/
+/-- The augmentation of column $`0` onto the small chains, on summands. -/
 private def cechSmallAugmentationX :
     (cechDoubleComplex U R).X 0 ⟶
       (X.smallSingularSubcomplex (fun i ↦ (U i : Set X)) : SSet).chainComplex R :=
@@ -142,8 +146,8 @@ private lemma cechSmallAugmentationX_comp_ι :
 variable [HasZeroObject C]
 
 /-- The augmentation of the ordered Čech double complex of a family of open sets onto the singular
-chains small for the family, placed in Čech degree zero: on the summand `C(U i; R)` it is the map
-induced by the inclusion of the singular simplices of `U i` among the small ones. -/
+chains small for the family, placed in Čech degree zero: on the summand $`C(U_i; R)` it is the map
+induced by the inclusion of the singular simplices of $`U_i` among the small ones. -/
 def cechSmallAugmentation :
     cechDoubleComplex U R ⟶
       (ChainComplex.single₀ (ChainComplex C ℕ)).obj
@@ -179,8 +183,8 @@ end
 
 /-! ### The rows of the double complex -/
 
-/-- The summand inclusion of a singular `q`-simplex of `U_s` into `C_q(U_s; R)`, with its target
-stated in terms of `TauCeti.cechSingularChains`. -/
+/-- The summand inclusion of a singular {lean}`q`-simplex of $`U_s` into $`C_q(U_s; R)`, with its
+target stated in terms of {name}`TauCeti.cechSingularChains`. -/
 private def simplexι {s : Finset ι} {q : ℕ}
     (τ : (TopCat.toSSet.obj ((Opens.toTopCat X).obj (s.inf U))) _⦋q⦌) :
     R ⟶ ((cechSingularChains U R).obj (op s)).X q :=
@@ -198,7 +202,7 @@ private lemma simplexι_hom_ext {s : Finset ι} {q : ℕ} {Y : C}
     (h : ∀ τ, simplexι U R τ ≫ f = simplexι U R τ ≫ g) : f = g :=
   SSet.chainComplex_hom_ext h
 
-/-- The morphism out of `C_q(U_s; R)` given on each singular simplex. -/
+/-- The morphism out of $`C_q(U_s; R)` given on each singular simplex. -/
 private def simplexDesc {s : Finset ι} {q : ℕ} {Y : C}
     (f : (TopCat.toSSet.obj ((Opens.toTopCat X).obj (s.inf U))) _⦋q⦌ → (R ⟶ Y)) :
     ((cechSingularChains U R).obj (op s)).X q ⟶ Y :=
@@ -216,8 +220,8 @@ private lemma simplexι_smallLiftChains {s : Finset ι} {i : ι} (hi : i ∈ s) 
         ((smallLift U (Finset.inf_le hi : s.inf U ≤ U i)).app _ τ) :=
   SSet.ι_chainComplexMap_f _ _ _ R τ
 
-/-- The cover of the small singular `q`-simplices by the sets of `q`-simplices lying in each
-`U i`. -/
+/-- The cover of the small singular {lean}`q`-simplices by the sets of {lean}`q`-simplices lying in
+each $`U_i`. -/
 private def simplexCover (q : ℕ) :
     ι → Set ((X.smallSingularSubcomplex (fun i ↦ (U i : Set X)) : SSet) _⦋q⦌) :=
   fun i ↦ {σ | Set.range (X.toSSetObjEquiv _ σ.val) ⊆ U i}
@@ -235,8 +239,8 @@ private lemma range_subset_finset_inf {q : ℕ} {s : Finset ι}
 
 variable [LinearOrder ι]
 
-/-- A singular simplex of `U_s`, for a nonempty set `s`, as a small simplex lying in `U i` for
-every `i ∈ s`. -/
+/-- A singular simplex of $`U_s`, for a nonempty set {lean}`s`, as a small simplex lying in $`U_i`
+for every $`i \in s`. -/
 private def smallSimplex {s : Finset ι} (hs : s.Nonempty) {q : ℕ}
     (τ : (TopCat.toSSet.obj ((Opens.toTopCat X).obj (s.inf U))) _⦋q⦌) :
     (X.smallSingularSubcomplex (fun i ↦ (U i : Set X)) : SSet) _⦋q⦌ :=
@@ -261,8 +265,9 @@ private lemma toSSetObjCodRestrict_smallSimplex {s : Finset ι} (hs : s.Nonempty
     TopCat.toSSetObjCodRestrict (smallSimplex U hs τ).val h = τ :=
   TopCat.toSSetObjCodRestrict_eq h (smallLift_app_coe U _ τ).symm
 
-/-- The comparison of the ordered Čech complex of `simplexCover U q` with the `q`-th row of the
-ordered Čech double complex: the summand of `(s, σ)` goes to the singular simplex `σ` of `U_s`. -/
+/-- The comparison of the ordered Čech complex of {lean}`simplexCover U q` with the {lean}`q`-th row
+of the ordered Čech double complex: the summand of $`(s, \sigma)` goes to the singular simplex
+$`\sigma` of $`U_s`. -/
 private def rowHom (q : ℕ) :
     (freeCechFunctor R (simplexCover U q)).orderedCechComplex ⟶
       ((HomologicalComplex.eval C (ComplexShape.down ℕ) q).mapHomologicalComplex _).obj
@@ -290,8 +295,8 @@ private lemma ι_rowHom_f {q p : ℕ} (s : {s : Finset ι // #s = p + 1}) {σ} (
         (cechDoubleComplexι U R s).f q := by
   rw [rowHom, Functor.ι_orderedCechComplexDesc, ι_freeCechDesc]
 
-/-- The inverse of `rowHom` in degree `p` on the summand of `s`: a singular simplex of `U_s` goes to
-the summand of the corresponding small simplex. -/
+/-- The inverse of {name}`rowHom` in degree {lean}`p` on the summand of {lean}`s`: a singular
+simplex of $`U_s` goes to the summand of the corresponding small simplex. -/
 private def rowInvSummand (q p : ℕ) (s : {s : Finset ι // #s = p + 1}) :
     ((cechSingularChains U R).obj (op s.val)).X q ⟶
       (freeCechFunctor R (simplexCover U q)).orderedCechComplex.X p :=
@@ -300,7 +305,7 @@ private def rowInvSummand (q p : ℕ) (s : {s : Finset ι // #s = p + 1}) :
         (smallSimplex_mem U _ τ) ≫
       (freeCechFunctor R (simplexCover U q)).orderedCechComplexι s
 
-/-- The inverse of `rowHom` in degree `p`. -/
+/-- The inverse of {name}`rowHom` in degree {lean}`p`. -/
 private def rowInvX (q p : ℕ) :
     ((cechDoubleComplex U R).X p).X q ⟶
       (freeCechFunctor R (simplexCover U q)).orderedCechComplex.X p :=
@@ -332,8 +337,8 @@ private instance isIso_rowHom (q : ℕ) : IsIso (rowHom U R q) := by
 
 variable [HasZeroObject C]
 
-/-- The identification of the ordered Čech complex of `simplexCover U q`, augmented, with the
-`q`-th row of the double complex augmented to small chains. -/
+/-- The identification of the ordered Čech complex of {lean}`simplexCover U q`, augmented, with the
+{lean}`q`-th row of the double complex augmented to small chains. -/
 private def rowTargetIso (q : ℕ) :
     (ChainComplex.single₀ C).obj
         (∐ fun _ : (X.smallSingularSubcomplex (fun i ↦ (U i : Set X)) : SSet) _⦋q⦌ ↦ R) ≅
@@ -369,9 +374,9 @@ private lemma rowHom_comp_map_cechSmallAugmentation (q : ℕ) :
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.down ℕ) 0 _ (p + 1)
         (by simp))).eq_of_tgt _ _
 
-/-- **The rows of the ordered Čech--singular double complex resolve the small singular chains.**
-In each singular degree `q`, the augmentation of the `q`-th row of the double complex of `U`
-onto the singular `q`-chains small for `U` is a chain homotopy equivalence. -/
+/-- *The rows of the ordered Čech--singular double complex resolve the small singular chains.* In
+each singular degree {lean}`q`, the augmentation of the {lean}`q`-th row of the double complex of
+{lean}`U` onto the singular {lean}`q`-chains small for {lean}`U` is a chain homotopy equivalence. -/
 def cechSmallAugmentationRowHomotopyEquiv (q : ℕ) :
     HomotopyEquiv
       (((HomologicalComplex.eval C (ComplexShape.down ℕ) q).mapHomologicalComplex _).obj
@@ -402,10 +407,10 @@ section Abelian
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C]
   {X : TopCat.{w}} {ι : Type w} [LinearOrder ι] (U : ι → Opens X) (R : C)
 
-/-- **The ordered Čech--singular total complex of an open cover computes singular homology.** For
-an open cover `U` of `X`, indexed by a linearly ordered type, and coefficients in an abelian
-category, the augmentation of the total complex of the ordered Čech double complex onto the
-singular chains of `X` is a quasi-isomorphism. -/
+/-- *The ordered Čech--singular total complex of an open cover computes singular homology.* For an
+open cover {lean}`U` of {lean}`X`, indexed by a linearly ordered type, and coefficients in an
+abelian category, the augmentation of the total complex of the ordered Čech double complex onto the
+singular chains of {lean}`X` is a quasi-isomorphism. -/
 theorem quasiIso_cechTotalAugmentation (hU : ⋃ i, (U i : Set X) = Set.univ) :
     QuasiIso (cechTotalAugmentation U R) := by
   -- The small chains include into all singular chains by a chain homotopy equivalence.

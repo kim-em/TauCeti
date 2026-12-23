@@ -17,40 +17,42 @@ set_option doc.verso true
 # The join cylinder of a map of simplicial sets
 
 Let $`i : A \longrightarrow B` be a map of simplicial sets. The _join cylinder_ of $`i` is the
-relative join `B ⋆_B A`: its $`n`-simplices are the $`n`-simplices of $`B` together with a
-decomposition of the vertices `{0, …, n}` into an initial and a final segment, and a lift to $`A`
-along $`i` of the face on the final segment. It projects to $`\Delta[1]`, with fibres $`B` and $`A`
-over the vertices $`0` and $`1`, and a map from a join `K ⋆ Y` to it over $`\Delta[1]` consists of a
-map `K ⋆ Y ⟶ B` and a lift to $`A` of its restriction to $`Y`.
+relative join $`B \star_B A`: its $`n`-simplices are the $`n`-simplices of $`B` together with a
+decomposition of the vertices $`\{0, \dots, n\}` into an initial and a final segment, and a lift to
+$`A` along $`i` of the face on the final segment. It projects to $`\Delta[1]`, with fibres $`B` and
+$`A` over the vertices $`0` and $`1`, and a map from a join $`K \star Y` to it over $`\Delta[1]`
+consists of a map $`K \star Y \longrightarrow B` and a lift to $`A` of its restriction to $`Y`.
 
 A map from the join cylinder to $`C` restricts to maps $`G : B \longrightarrow C` and
 $`F : A \longrightarrow C`, and to a homotopy from $`i \gg G` to $`F` through the cylinder
 $`A \otimes \Delta[1]` of $`A`. For every vertex $`b` of $`B`, the tautological cone with apex $`b`
-over the comma simplicial set `A ×_B B_{b/}` lies in the join cylinder in two ways, with base in
-$`B` or in $`A`. Both are ends of a cone over the cylinder of the comma simplicial set. Thus the
+over the comma simplicial set $`A \times_B B_{b/}` lies in the join cylinder in two ways, with base
+in $`B` or in $`A`. Both are ends of a cone over the cylinder of the comma simplicial set. Thus the
 maps out of the join cylinder carry the cones appearing in the pointwise formula for right Kan
 extensions.
 
-Since a simplex of $`B` is determined by its image in `Δ[0] ⋆ B` away from the cone point, the join
-cylinder is constructed as the pullback of `Δ[0] ⋆ A ⟶ Δ[0] ⋆ B` along the map
-`B ⊗ Δ[1] ⟶ Δ[0] ⋆ B` collapsing the initial end of the cylinder.
+Since a simplex of $`B` is determined by its image in $`\Delta[0] \star B` away from the cone point,
+the join cylinder is constructed as the pullback of
+$`\Delta[0] \star A \longrightarrow \Delta[0] \star B` along the map
+$`B \otimes \Delta[1] \longrightarrow \Delta[0] \star B` collapsing the initial end of the cylinder.
 
 ## Main definitions
 
-* {forward_lean}`SSet.join.ofCylinder Y`: the map `Y ⊗ Δ[1] ⟶ Δ[0] ⋆ Y` collapsing the initial end
-  of the cylinder to the cone point.
+* {forward_lean}`SSet.join.ofCylinder Y`: the map
+  $`Y \otimes \Delta[1] \longrightarrow \Delta[0] \star Y` collapsing the initial end of the
+  cylinder to the cone point.
 * {forward_lean}`SSet.joinCylinder i`: the join cylinder of $`i : A \longrightarrow B`, with the
   projections {forward}`SSet.joinCylinder.toBase` to $`B` and {forward}`SSet.joinCylinder.π` to
   $`\Delta[1]`.
 * {forward}`SSet.joinCylinder.inl`, {forward}`SSet.joinCylinder.inr`,
   {forward}`SSet.joinCylinder.cyl`: the inclusions of $`B` and $`A`, and the map from the cylinder
-  $`A \otimes \Delta[1]` restricting to `i ≫ inl i` and
+  $`A \otimes \Delta[1]` restricting to $`i \gg \operatorname{inl}(i)` and
   {forward_lean (ns := SSet.joinCylinder)}`inr i`.
 * {forward}`SSet.joinCylinder.ofJoin`: the maps from joins to the join cylinder.
 * {forward_lean}`SSet.joinCylinder.commaCone i b`: the cone with apex $`b` over the diagram
-  `A ×_B B_{b/} ⟶ A`.
+  $`A \times_B B_{b/} \longrightarrow A`.
 * {forward_lean}`SSet.joinCylinder.commaCylinder i b`: the cone with apex $`b` over the cylinder of
-  `A ×_B B_{b/}`.
+  $`A \times_B B_{b/}`.
 
 ## Main results
 
@@ -79,25 +81,27 @@ variable {A B K X Y : SSet.{u}}
 namespace join
 
 variable (Y) in
-/-- The collapse `Y ⊗ Δ[1] ⟶ Δ[0] ⋆ Y` of the initial end of the cylinder of {lean}`Y` to the cone
-point. -/
+/-- The collapse $`Y \otimes \Delta[1] \longrightarrow \Delta[0] \star Y` of the initial end of the
+cylinder of {lean}`Y` to the cone point. -/
 noncomputable def ofCylinder : Y ⊗ Δ[1] ⟶ join Δ[0] Y :=
   homEquiv.symm ⟨snd _ _, stdSimplex.isTerminalObj₀.from _, (joinFiber _ _).ι ≫ fst _ _⟩
 
 variable (Y) in
-/-- The collapse `Y ⊗ Δ[1] ⟶ Δ[0] ⋆ Y` lies over $`\Delta[1]`. -/
+/-- The collapse $`Y \otimes \Delta[1] \longrightarrow \Delta[0] \star Y` lies over $`\Delta[1]`. -/
 @[reassoc (attr := simp)]
 lemma ofCylinder_π : ofCylinder Y ≫ π _ _ = snd _ _ := by
   simp [ofCylinder]
 
-/-- The collapse `Y ⊗ Δ[1] ⟶ Δ[0] ⋆ Y` is constant at the cone point over the vertex $`0`. -/
+/-- The collapse $`Y \otimes \Delta[1] \longrightarrow \Delta[0] \star Y` is constant at the cone
+point over the vertex $`0`. -/
 @[reassoc]
 lemma lift_const_zero_ofCylinder (g : X ⟶ Y) :
     lift g (const (stdSimplex.const 1 0 _)) ≫ ofCylinder Y =
       stdSimplex.isTerminalObj₀.from X ≫ inl _ _ :=
   eq_from_comp_inl (by simp)
 
-/-- The collapse `Y ⊗ Δ[1] ⟶ Δ[0] ⋆ Y` is the inclusion of {lean}`Y` over the vertex $`1`. -/
+/-- The collapse $`Y \otimes \Delta[1] \longrightarrow \Delta[0] \star Y` is the inclusion of
+{lean}`Y` over the vertex $`1`. -/
 @[reassoc]
 lemma lift_const_one_ofCylinder (g : X ⟶ Y) :
     lift g (const (stdSimplex.const 1 1 _)) ≫ ofCylinder Y = g ≫ inr _ _ := by
@@ -105,21 +109,24 @@ lemma lift_const_one_ofCylinder (g : X ⟶ Y) :
     ← Category.assoc, Subcomplex.lift_ι_assoc, lift_fst]
 
 variable (Y) in
-/-- The collapse `Y ⊗ Δ[1] ⟶ Δ[0] ⋆ Y` sends the initial end to the cone point. -/
+/-- The collapse $`Y \otimes \Delta[1] \longrightarrow \Delta[0] \star Y` sends the initial end to
+the cone point. -/
 @[reassoc (attr := simp)]
 lemma ι₀_ofCylinder :
     ι₀ ≫ ofCylinder Y = stdSimplex.isTerminalObj₀.from Y ≫ inl _ _ :=
   eq_from_comp_inl (by simp)
 
 variable (Y) in
-/-- The collapse `Y ⊗ Δ[1] ⟶ Δ[0] ⋆ Y` restricts to the inclusion of {lean}`Y` on the final end. -/
+/-- The collapse $`Y \otimes \Delta[1] \longrightarrow \Delta[0] \star Y` restricts to the inclusion
+of {lean}`Y` on the final end. -/
 @[reassoc (attr := simp)]
 lemma ι₁_ofCylinder : ι₁ ≫ ofCylinder Y = inr _ _ := by
   have h : (ι₁ : Y ⟶ _) = lift (𝟙 Y) (const (stdSimplex.const 1 1 _)) := by
     ext : 1 <;> simp
   rw [h, lift_const_one_ofCylinder, Category.id_comp]
 
-/-- The collapse `Y ⊗ Δ[1] ⟶ Δ[0] ⋆ Y` is natural in {lean}`Y`. -/
+/-- The collapse $`Y \otimes \Delta[1] \longrightarrow \Delta[0] \star Y` is natural in {lean}`Y`.
+-/
 @[reassoc]
 lemma ofCylinder_naturality (g : X ⟶ Y) :
     g ▷ Δ[1] ≫ ofCylinder Y = ofCylinder X ≫ map (𝟙 _) g := by
@@ -134,9 +141,9 @@ lemma ofCylinder_naturality (g : X ⟶ Y) :
   rw [← Category.assoc, hg, lift_const_one_ofCylinder, ha, lift_const_one_ofCylinder_assoc]
   simp
 
-/-- The map `K ⋆ Y ⟶ B ⊗ Δ[1]` with components a map {lean}`T` and the projection, followed by the
-collapse, is the join of $`K \longrightarrow \Delta[0]` with the restriction of {lean}`T` to
-{lean}`Y`. -/
+/-- The map $`K \star Y \longrightarrow B \otimes \Delta[1]` with components a map {lean}`T` and the
+projection, followed by the collapse, is the join of $`K \longrightarrow \Delta[0]` with the
+restriction of {lean}`T` to {lean}`Y`. -/
 @[reassoc]
 lemma lift_π_ofCylinder (T : join K Y ⟶ B) :
     lift T (π K Y) ≫ ofCylinder B = map (stdSimplex.isTerminalObj₀.from K) (inr _ _ ≫ T) := by
@@ -148,9 +155,9 @@ end join
 
 open join
 
-/-- The join cylinder of $`i : A \longrightarrow B`, that is the relative join `B ⋆_B A`. A simplex
-of it is a simplex of {lean}`B` together with a lift to {lean}`A` of its face on a final segment of
-vertices, which may be empty or everything. -/
+/-- The join cylinder of $`i : A \longrightarrow B`, that is the relative join $`B \star_B A`. A
+simplex of it is a simplex of {lean}`B` together with a lift to {lean}`A` of its face on a final
+segment of vertices, which may be empty or everything. -/
 noncomputable def joinCylinder (i : A ⟶ B) : SSet.{u} :=
   pullback (join.map (𝟙 Δ[0]) i) (ofCylinder B)
 
@@ -158,7 +165,7 @@ namespace joinCylinder
 
 variable (i : A ⟶ B)
 
-/-- The map to `Δ[0] ⋆ A` collapsing {lean}`B` to the cone point. -/
+/-- The map to $`\Delta[0] \star A` collapsing {lean}`B` to the cone point. -/
 noncomputable def toCone : joinCylinder i ⟶ join Δ[0] A := pullback.fst _ _
 
 /-- The map to the cylinder of {lean}`B`, whose components are the projections to {lean}`B` and to
@@ -182,7 +189,8 @@ lemma toCone_π : toCone i ≫ join.π _ _ = π i := by
 
 variable {i}
 
-/-- The map to the join cylinder given by compatible maps to `Δ[0] ⋆ A` and to {lean}`B`. -/
+/-- The map to the join cylinder given by compatible maps to $`\Delta[0] \star A` and to {lean}`B`.
+-/
 noncomputable def homMk (F : X ⟶ join Δ[0] A) (T : X ⟶ B)
     (h : F ≫ join.map (𝟙 _) i = lift T (F ≫ join.π _ _) ≫ ofCylinder B) : X ⟶ joinCylinder i :=
   (isPullback i).lift F (lift T (F ≫ join.π _ _)) h
@@ -200,7 +208,8 @@ lemma homMk_π (F : X ⟶ join Δ[0] A) (T : X ⟶ B) (h) :
     homMk (i := i) F T h ≫ π i = F ≫ join.π _ _ := by
   rw [← toCone_π, homMk_toCone_assoc]
 
-/-- Maps to the join cylinder are determined by their components in `Δ[0] ⋆ A` and in {lean}`B`. -/
+/-- Maps to the join cylinder are determined by their components in $`\Delta[0] \star A` and in
+{lean}`B`. -/
 lemma hom_ext {F G : X ⟶ joinCylinder i} (hA : F ≫ toCone i = G ≫ toCone i)
     (hB : F ≫ toBase i = G ≫ toBase i) : F = G := by
   refine (isPullback i).hom_ext hA (CartesianMonoidalCategory.hom_ext _ _ ?_ ?_)
@@ -289,8 +298,9 @@ lemma exists_comp_inr_eq {F : X ⟶ joinCylinder i}
     ← comp_toCone_map, ← Category.assoc F, ← ha]
   simp
 
-/-- The map from a join `K ⋆ Y` to the join cylinder, over $`\Delta[1]`, given by a map
-`T : K ⋆ Y ⟶ B` and a lift $`a : Y \longrightarrow A` of its restriction to {lean}`Y`. -/
+/-- The map from a join $`K \star Y` to the join cylinder, over $`\Delta[1]`, given by a map
+$`T : K \star Y \longrightarrow B` and a lift $`a : Y \longrightarrow A` of its restriction to
+{lean}`Y`. -/
 noncomputable def ofJoin (T : join K Y ⟶ B) (a : Y ⟶ A) (h : join.inr _ _ ≫ T = a ≫ i) :
     join K Y ⟶ joinCylinder i :=
   homMk (join.map (stdSimplex.isTerminalObj₀.from K) a) T (by
@@ -312,7 +322,7 @@ lemma inr_ofJoin : join.inr _ _ ≫ ofJoin T a h = a ≫ inr i :=
 
 end
 
-/-- Maps over $`\Delta[1]` from a join `K ⋆ Y` to the join cylinder are determined by their
+/-- Maps over $`\Delta[1]` from a join $`K \star Y` to the join cylinder are determined by their
 component in {lean}`B` and their restriction to {lean}`Y`. -/
 lemma hom_ext_of_comp_π {F G : join K Y ⟶ joinCylinder i} (hF : F ≫ π i = join.π K Y)
     (hG : G ≫ π i = join.π K Y) (hB : F ≫ toBase i = G ≫ toBase i)
@@ -321,9 +331,11 @@ lemma hom_ext_of_comp_π {F G : join K Y ⟶ joinCylinder i} (hF : F ≫ π i = 
   rw [eq_from_comp_inl (F := join.inl _ _ ≫ F ≫ toCone i) (by simp [hF]),
     eq_from_comp_inl (F := join.inl _ _ ≫ G ≫ toCone i) (by simp [hG])]
 
-/-- For the map `Δ[0] ⋆ (K ⊗ Δ[1]) ⟶ Δ[0] ⋆ (Δ[0] ⋆ K) ≅ (Δ[0] ⋆ Δ[0]) ⋆ K` collapsing the initial
-end of the cylinder, the part over {lean}`K` lifts the projection `Δ[0] ⋆ (K ⊗ Δ[1]) ⟶ Δ[0] ⋆ K`.
-This is the universal case of the compatibility needed for {forward}`commaCylinder`. -/
+/-- For the map
+$`\Delta[0] \star (K \otimes \Delta[1]) \longrightarrow \Delta[0] \star (\Delta[0] \star K) \cong (\Delta[0] \star \Delta[0]) \star K`
+collapsing the initial end of the cylinder, the part over {lean}`K` lifts the projection
+$`\Delta[0] \star (K \otimes \Delta[1]) \longrightarrow \Delta[0] \star K`. This is the universal
+case of the compatibility needed for {forward}`commaCylinder`. -/
 private lemma map_ofCylinder_associator (K : SSet.{u}) :
     (join.map (𝟙 Δ[0]) (ofCylinder K) ≫ (join.associator Δ[0] Δ[0] K).inv) ≫
         join.map (stdSimplex.isTerminalObj₀.from _) (join.inr Δ[0] K) =
@@ -353,7 +365,7 @@ private lemma map_ofCylinder_associator (K : SSet.{u}) :
 variable (i) (b : B _⦋0⦌)
 
 /-- The cone with apex {lean}`b` in the join cylinder of $`i : A \longrightarrow B`, over the
-diagram `A ×_B B_{b/} ⟶ A`. -/
+diagram $`A \times_B B_{b/} \longrightarrow A`. -/
 noncomputable def commaCone : join Δ[0] (comma i b) ⟶ joinCylinder i :=
   ofJoin (comma.coneMap i b) (comma.π i b) (comma.inr_coneMap i b)
 
@@ -377,8 +389,8 @@ lemma map_comp_commaCone_injective {f g : X ⟶ comma i b}
   · simpa using congr($h ≫ toBase i)
 
 /-- The cone with apex {lean}`b` in the join cylinder of $`i : A \longrightarrow B` over the
-cylinder of the diagram `A ×_B B_{b/} ⟶ A`. It joins the tautological cone in {lean}`B` to the cone
-{lean}`commaCone i b` with base in {lean}`A`. -/
+cylinder of the diagram $`A \times_B B_{b/} \longrightarrow A`. It joins the tautological cone in
+{lean}`B` to the cone {lean}`commaCone i b` with base in {lean}`A`. -/
 noncomputable def commaCylinder : join Δ[0] (comma i b ⊗ Δ[1]) ⟶ joinCylinder i :=
   homMk ((join.map (𝟙 _) (ofCylinder _) ≫ (join.associator Δ[0] Δ[0] _).inv) ≫
       join.map (stdSimplex.isTerminalObj₀.from _) (comma.π i b))

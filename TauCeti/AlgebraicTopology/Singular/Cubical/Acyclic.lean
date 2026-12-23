@@ -9,18 +9,22 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.Prism
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Augment
 public import TauCeti.Topology.Homotopy.Cube.Basic
 
+set_option doc.verso true
+
 /-!
 # Acyclicity of cubical chains on cubes
 
-The coordinatewise straight-line contraction of `N → I` to its zero vertex gives explicit fillings
-in normalized cubical chains. In positive degrees, `∂ fill + fill ∂ = id`; in degree zero,
-`∂ fill = id - ε • [0]`. Thus every positive-degree cycle and every augmentation-zero
-0-chain bounds, over any ring. These are the augmented acyclicity statements on the cube
-models used in the acyclic-models comparison with simplicial singular chains, taking `N := Fin k`.
+The coordinatewise straight-line contraction of $`N \to I` to its zero vertex gives explicit
+fillings in normalized cubical chains. In positive degrees,
+$`\partial \circ \operatorname{fill} + \operatorname{fill} \circ \partial = \operatorname{id}`; in
+degree zero, $`\partial \circ \operatorname{fill} = \operatorname{id} - \varepsilon \cdot [0]`. Thus
+every positive-degree cycle and every augmentation-zero 0-chain bounds, over any ring. These are the
+augmented acyclicity statements on the cube models used in the acyclic-models comparison with
+simplicial singular chains, taking $`N := \operatorname{Fin}(k)`.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -35,7 +39,7 @@ namespace NormalizedCubicalChain
 
 variable (R : Type*) [Ring R]
 
-/-- A degree-one filling operator on the normalized chains of the cube `N → I`. -/
+/-- A degree-one filling operator on the normalized chains of the cube $`N \to I`. -/
 def fill (N : Type*) (n : ℕ) :
     NormalizedCubicalChain (N → I) R n →ₗ[R]
       NormalizedCubicalChain (N → I) R (n + 1) :=
@@ -62,7 +66,7 @@ theorem boundary_fill_zero (N : Type*) (c : NormalizedCubicalChain (N → I) R 0
   simpa [fill, map_const_zero] using
     boundary_prism_zero R (cubeContraction N) c
 
-/-- The normalized cubical chains of the cube `N → I` are exact in every positive degree. -/
+/-- The normalized cubical chains of the cube $`N \to I` are exact in every positive degree. -/
 theorem range_boundary_eq_ker_boundary (N : Type*) (n : ℕ) :
     LinearMap.range (boundary (N → I) R (n + 1)) =
       LinearMap.ker (boundary (N → I) R n) := by
@@ -71,7 +75,7 @@ theorem range_boundary_eq_ker_boundary (N : Type*) (n : ℕ) :
   rw [LinearMap.mem_ker] at hc
   exact ⟨fill R N (n + 1) c, by simpa [hc] using boundary_fill_add_fill_boundary R N n c⟩
 
-/-- The augmented normalized cubical chains of the cube `N → I` are exact in degree zero. -/
+/-- The augmented normalized cubical chains of the cube $`N \to I` are exact in degree zero. -/
 theorem range_boundary_eq_ker_augment (N : Type*) :
     LinearMap.range (boundary (N → I) R 0) = LinearMap.ker (augment (N → I) R) := by
   refine le_antisymm (LinearMap.range_le_ker_iff.2 (augment_boundary R)) ?_

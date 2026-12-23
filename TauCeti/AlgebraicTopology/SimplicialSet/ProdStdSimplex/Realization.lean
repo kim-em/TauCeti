@@ -7,23 +7,27 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of the geometric realization of `Δ[p] ⊗ Δ[q]`
+# Points of the geometric realization of $`\Delta[p] \otimes \Delta[q]`
 
-A point `SSet.toTopObjMk x w` of `|Δ[p] ⊗ Δ[q]|`, with barycentric coordinates `w` in a simplex `x`,
-is determined by the distribution of `w` on the vertices `Fin (p + 1) × Fin (q + 1)`
-(`SSet.prodStdSimplex.toTopObjMk_eq_of_map_eq`). Indeed every point lies in the interior of the
-realization of a nondegenerate simplex, a chain of vertices which the distribution determines.
+A point {forward_lean}`SSet.toTopObjMk x w` of $`|\Delta[p] \otimes \Delta[q]|`, with barycentric
+coordinates $`w` in a simplex $`x`, is determined by the distribution of $`w` on the vertices
+{forward_lean}`Fin (p + 1) × Fin (q + 1)` ({forward}`SSet.prodStdSimplex.toTopObjMk_eq_of_map_eq`).
+Indeed every point lies in the interior of the realization of a nondegenerate simplex, a chain of
+vertices which the distribution determines.
 
 ## Main results
 
-* `SSet.prodStdSimplex.toTopObjMk_eq_of_map_eq`: points of `|Δ[p] ⊗ Δ[q]|` are determined by their
-  coordinates on the vertices.
+* {forward}`SSet.prodStdSimplex.toTopObjMk_eq_of_map_eq`: points of $`|\Delta[p] \otimes \Delta[q]|`
+  are determined by their coordinates on the vertices.
 
 ## References
 
-* J. Milnor, *The geometric realization of a semi-simplicial complex*, Ann. of Math. 65 (1957),
+* J. Milnor, _The geometric realization of a semi-simplicial complex_, Ann. of Math. 65 (1957),
   357–362.
 -/
 
@@ -39,8 +43,8 @@ namespace prodStdSimplex
 
 variable {p q : ℕ}
 
-/-- Every point of the realization of a simplex of `Δ[p] ⊗ Δ[q]` is the point, with nowhere
-vanishing coordinates, of a simplex with injective vertex map, with the same distribution of
+/-- Every point of the realization of a simplex of $`\Delta[p] \otimes \Delta[q]` is the point, with
+nowhere vanishing coordinates, of a simplex with injective vertex map, with the same distribution of
 coordinates on the vertices. -/
 private lemma exists_injective_toTopObjMk_eq {n : ℕ} (x : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋n⦌)
     (w : StdSimplex ℝ (Fin (n + 1))) :
@@ -69,9 +73,9 @@ private lemma exists_injective_toTopObjMk_eq {n : ℕ} (x : (Δ[p] ⊗ Δ[q] : S
     dsimp only [Function.comp_apply, ConcreteCategory.hom]
     rw [← h1, hxy, h2]
 
-/-- Two points of the realizations of simplices of `Δ[p] ⊗ Δ[q]` with injective vertex maps and
-nowhere vanishing coordinates agree if their coordinates have the same distribution on the
-vertices. -/
+/-- Two points of the realizations of simplices of $`\Delta[p] \otimes \Delta[q]` with injective
+vertex maps and nowhere vanishing coordinates agree if their coordinates have the same distribution
+on the vertices. -/
 private lemma toTopObjMk_eq_of_injective {r r' : ℕ} {y : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋r⦌}
     {y' : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋r'⦌} {w : StdSimplex ℝ (Fin (r + 1))}
     {w' : StdSimplex ℝ (Fin (r' + 1))} (hy : Function.Injective (objEquiv y))
@@ -91,9 +95,10 @@ private lemma toTopObjMk_eq_of_injective {r r' : ℕ} {y : (Δ[p] ⊗ Δ[q] : SS
     OrderHom.ext _ _ (funext fun k ↦ toLex.injective (congrFun hfn k))
   rfl
 
-/-- A point of the geometric realization of `Δ[p] ⊗ Δ[q]` is determined by the distribution of its
-barycentric coordinates on the vertices `Fin (p + 1) × Fin (q + 1)`: the points of two simplices
-agree when their coordinates push forward to the same coordinates on the vertices. -/
+/-- A point of the geometric realization of $`\Delta[p] \otimes \Delta[q]` is determined by the
+distribution of its barycentric coordinates on the vertices {lean}`Fin (p + 1) × Fin (q + 1)`: the
+points of two simplices agree when their coordinates push forward to the same coordinates on the
+vertices. -/
 theorem toTopObjMk_eq_of_map_eq {n n' : ℕ} {x : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋n⦌}
     {x' : (Δ[p] ⊗ Δ[q] : SSet.{u}) _⦋n'⦌} {w : StdSimplex ℝ (Fin (n + 1))}
     {w' : StdSimplex ℝ (Fin (n' + 1))}

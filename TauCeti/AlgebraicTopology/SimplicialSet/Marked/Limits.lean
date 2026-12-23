@@ -10,41 +10,48 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 import Mathlib.CategoryTheory.Adjunction.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits and colimits of marked simplicial sets
 
 Limits and colimits of marked simplicial sets are computed on the underlying simplicial sets. In
 a limit, an edge is marked when each of its projections is marked; in a colimit, the marked edges
-are the images of the marked edges of the diagram. Thus the category `TauCeti.MarkedSSet` has
+are the images of the marked edges of the diagram. Thus the category {name}`TauCeti.MarkedSSet` has
 all small limits and colimits, and the forgetful functor to simplicial sets preserves them.
 
-In particular the product `X ⊗ Y` of marked simplicial sets is the product of the underlying
+In particular the product $`X \otimes Y` of marked simplicial sets is the product of the underlying
 simplicial sets, in which an edge is marked exactly when both of its components are, and the
 terminal object is the point with its unique edge marked. We record this as the cartesian monoidal
 structure on marked simplicial sets.
 
 ## Main definitions
 
-* `TauCeti.MarkedSSet.limitCone`, `TauCeti.MarkedSSet.colimitCocone`: the limit and colimit
-  markings on a limit cone and a colimit cocone of the underlying diagram of simplicial sets.
-* `TauCeti.MarkedSSet.instCartesianMonoidalCategory`: the cartesian monoidal structure.
+* {forward}`TauCeti.MarkedSSet.limitCone`, {forward}`TauCeti.MarkedSSet.colimitCocone`: the limit
+  and colimit markings on a limit cone and a colimit cocone of the underlying diagram of simplicial
+  sets.
+* {forward}`TauCeti.MarkedSSet.instCartesianMonoidalCategory`: the cartesian monoidal structure.
 
 ## Main results
 
-* `TauCeti.MarkedSSet.mem_marked_iff_of_isLimit`: the edges of a limit which are marked are the
-  ones all of whose projections are marked.
-* `TauCeti.MarkedSSet.mem_marked_iff_of_isColimit`: the marked edges of a colimit are the images
-  of marked edges.
-* `exists_marked_of_isColimit` and `isColimitOfForget` characterize colimits by the
-  underlying colimit and coverage of marked edges.
-* The functors `flat`, `sharp` and `tensorRight X` preserve colimits.
-* `TauCeti.MarkedSSet.mem_tensorObj_marked_iff`: an edge of `X ⊗ Y` is marked exactly when both
-  of its components are.
+* {forward}`TauCeti.MarkedSSet.mem_marked_iff_of_isLimit`: the edges of a limit which are marked are
+  the ones all of whose projections are marked.
+* {forward}`TauCeti.MarkedSSet.mem_marked_iff_of_isColimit`: the marked edges of a colimit are the
+  images of marked edges.
+* {forward (full := TauCeti.MarkedSSet.exists_marked_of_isColimit)}`exists_marked_of_isColimit` and
+  {forward (full := TauCeti.MarkedSSet.isColimitOfForget)}`isColimitOfForget` characterize colimits
+  by the underlying colimit and coverage of marked edges.
+* The functors {forward_lean (ns := TauCeti.MarkedSSet)}`flat`,
+  {forward_lean (ns := TauCeti.MarkedSSet)}`sharp` and $`\operatorname{tensorRight}(X)` preserve
+  colimits.
+* {forward}`TauCeti.MarkedSSet.mem_tensorObj_marked_iff`: an edge of $`X \otimes Y` is marked
+  exactly when both of its components are.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §3.1.
+* J. Lurie, _Higher Topos Theory_, §3.1.
 -/
 
 public section
@@ -61,9 +68,9 @@ variable {J : Type w} [Category.{w'} J] (F : J ⥤ MarkedSSet.{u})
 
 section limits
 
-/-- The cone over a diagram of marked simplicial sets given by a cone `c` over the underlying
-diagram of simplicial sets, in which an edge of `c.pt` is marked when each of its projections is
-marked. -/
+/-- The cone over a diagram of marked simplicial sets given by a cone {lean}`c` over the underlying
+diagram of simplicial sets, in which an edge of {lean}`c.pt` is marked when each of its projections
+is marked. -/
 @[expose, simps pt_toSSet]
 def limitCone (c : Cone (F ⋙ forget)) : Cone F where
   pt :=
@@ -121,8 +128,8 @@ end limits
 
 section colimits
 
-/-- The cocone under a diagram of marked simplicial sets given by a cocone `c` under the
-underlying diagram of simplicial sets, in which the marked edges of `c.pt` are the degenerate
+/-- The cocone under a diagram of marked simplicial sets given by a cocone {lean}`c` under the
+underlying diagram of simplicial sets, in which the marked edges of {lean}`c.pt` are the degenerate
 edges and the images of the marked edges of the diagram. -/
 @[expose, simps pt_toSSet]
 def colimitCocone (c : Cocone (F ⋙ forget)) : Cocone F where
@@ -254,7 +261,8 @@ def isLimitProdFan (X Y : MarkedSSet.{u}) : IsLimit (prodFan X Y) :=
     (fun _ _ _ h₁ h₂ ↦ hom_ext (CartesianMonoidalCategory.hom_ext _ _
       (congrArg Hom.hom h₁) (congrArg Hom.hom h₂)))
 
-/-- If `T` is a terminal simplicial set, then `T♯` is a terminal marked simplicial set. -/
+/-- If {lean}`T` is a terminal simplicial set, then {lean}`sharp.obj T` is a terminal marked
+simplicial set. -/
 def isTerminalSharpObj {T : SSet.{u}} (hT : IsTerminal T) : IsTerminal (sharp.obj T) :=
   IsTerminal.ofUniqueHom (fun X ↦ toSharp (hT.from X.toSSet)) (fun _ _ ↦ hom_ext (hT.hom_ext _ _))
 

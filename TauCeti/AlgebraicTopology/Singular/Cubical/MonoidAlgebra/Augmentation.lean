@@ -8,80 +8,97 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Cone
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Bimodule
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation of the module of cubical chains of a space
 
-The module `⨁ n, C^□_n(Y; R)` of normalized cubical chains of a space `Y`
-(`TauCeti.cubicalChainModule`) has the **augmentation** `ε : ⨁ n, C^□_n(Y; R) → R`: the augmentation
-of `0`-chains, extended by zero to the chains of positive dimension. It vanishes on boundaries, so
-it is a chain map to `R` placed in degree zero with zero differential.
+The module $`\bigoplus_n C^{\square}_n(Y; R)` of normalized cubical chains of a space $`Y`
+({name}`TauCeti.cubicalChainModule`) has the *augmentation*
+$`\varepsilon : \bigoplus_n C^{\square}_n(Y; R) \to R`: the augmentation of $`0`-chains, extended by
+zero to the chains of positive dimension. It vanishes on boundaries, so it is a chain map to $`R`
+placed in degree zero with zero differential.
 
-When a topological monoid `G` acts on `Y` from the left, the augmentation is linear over the
-augmentation of the DG algebra `C^□_*(G; R)` (`TauCeti.cubicalChainModuleAugmentation_smul`):
-`ε (a · m) = ε(a) ε(m)`. In other words, `ε` is linear for the action of `C^□_*(G; R)` on `R`
-through its augmentation. More generally, pushing chains forward along a map `f : Y → Y'` that is
-constant on the orbits is linear over the augmentation
-(`TauCeti.cubicalChainModuleLinearMap_smul_of_apply_smul`): `f_* (a · m) = ε(a) f_* m`, since a
-chain of positive dimension of `G` acts by families of translates, which `f` collapses to degenerate
-cubes. For `Y'` a point this is the multiplicativity of `ε`.
+When a topological monoid $`G` acts on $`Y` from the left, the augmentation is linear over the
+augmentation of the DG algebra $`C^{\square}_*(G; R)`
+({forward}`TauCeti.cubicalChainModuleAugmentation_smul`):
+$`\varepsilon (a \cdot m) = \varepsilon(a) \varepsilon(m)`. In other words, $`\varepsilon` is linear
+for the action of $`C^{\square}_*(G; R)` on $`R` through its augmentation. More generally, pushing
+chains forward along a map $`f : Y \to Y'` that is constant on the orbits is linear over the
+augmentation ({forward}`TauCeti.cubicalChainModuleLinearMap_smul_of_apply_smul`):
+$`f_*(a \cdot m) = \varepsilon(a) f_*(m)`, since a chain of positive dimension of $`G` acts by
+families of translates, which $`f` collapses to degenerate cubes. For $`Y'` a point this is the
+multiplicativity of $`\varepsilon`.
 
-The point chain `[y]` of a point `y` (`TauCeti.cubicalChainModulePoint`) is a cycle of augmentation
-`1` in degree `0`, and for a left action the point chain of `g` takes it to `[g • y]`
-(`TauCeti.cubicalChainPoint_smul_cubicalChainModulePoint`); for a right action it takes it to
-`[y · g]` (`TauCeti.op_cubicalChainPoint_smul_cubicalChainModulePoint`).
+The point chain $`[y]` of a point $`y` ({forward}`TauCeti.cubicalChainModulePoint`) is a cycle of
+augmentation $`1` in degree $`0`, and for a left action the point chain of $`g` takes it to
+$`[g \cdot y]` ({forward}`TauCeti.cubicalChainPoint_smul_cubicalChainModulePoint`); for a right
+action it takes it to $`[y \cdot g]`
+({forward}`TauCeti.op_cubicalChainPoint_smul_cubicalChainModulePoint`).
 
-A homotopy `H` from a constant map at `v` to the identity of `Y` gives, through the cone on cubical
-chains (`TauCeti.NormalizedCubicalChain.cone`), an `R`-linear contracting homotopy `K` of the
-augmented module (`TauCeti.cubicalChainModuleCone`):
+A homotopy $`H` from a constant map at $`v` to the identity of $`Y` gives, through the cone on
+cubical chains ({name}`TauCeti.NormalizedCubicalChain.cone`), an $`R`-linear contracting homotopy
+$`K` of the augmented module ({forward}`TauCeti.cubicalChainModuleCone`):
 
-`d (K m) + K (d m) = ε(m) • [v] - m`.
+$`d(K(m)) + K(d(m)) = \varepsilon(m) \cdot [v] - m`.
 
-The homotopy `K` is only `R`-linear: a contraction of `Y` need not commute with the action of `G`.
-It still shows that for a contractible space `Y` a cycle of augmentation zero is a boundary
-(`TauCeti.exists_cubicalChainModuleDifferential_eq_of_augmentation_eq_zero`). Together with the
-vanishing on boundaries and the surjectivity of `ε`, this says that the augmentation induces an
-isomorphism from the cohomology of `⨁ n, C^□_n(Y; R)` onto `R` in degree zero: it is a
-quasi-isomorphism.
+The homotopy $`K` is only $`R`-linear: a contraction of $`Y` need not commute with the action of
+$`G`. It still shows that for a contractible space $`Y` a cycle of augmentation zero is a boundary
+({forward}`TauCeti.exists_cubicalChainModuleDifferential_eq_of_augmentation_eq_zero`). Together with
+the vanishing on boundaries and the surjectivity of $`\varepsilon`, this says that the augmentation
+induces an isomorphism from the cohomology of $`\bigoplus_n C^{\square}_n(Y; R)` onto $`R` in degree
+zero: it is a quasi-isomorphism.
 
-The chain homotopy of a homotopy equivalence (`TauCeti.cubicalChainModuleHomotopy`) is stated for
-spaces with a right monoid action and in a single universe. The cone is explicit and needs neither,
-so it also applies to the chains of a space with a left action alone.
+The chain homotopy of a homotopy equivalence
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.HomotopyInvariance")}`TauCeti.cubicalChainModuleHomotopy`)
+is stated for spaces with a right monoid action and in a single universe. The cone is explicit and
+needs neither, so it also applies to the chains of a space with a left action alone.
 
 ## Main definitions
 
-* `TauCeti.cubicalChainModuleAugmentation Y G R`: the augmentation `⨁ n, C^□_n(Y; R) → R`.
-* `TauCeti.cubicalChainModulePoint Y G R y`: the point chain `[y]`, a cycle of augmentation `1`.
-* `TauCeti.cubicalChainModuleCone R H`: the contracting homotopy of the module given by a homotopy
-  `H` from a constant map to the identity.
+* {forward}`TauCeti.cubicalChainModuleAugmentation` applied to $`Y`, $`G` and $`R`: the augmentation
+  $`\bigoplus_n C^{\square}_n(Y; R) \to R`.
+* {forward}`TauCeti.cubicalChainModulePoint` applied to $`Y`, $`G`, $`R` and $`y`: the point chain
+  $`[y]`, a cycle of augmentation $`1`.
+* {forward}`TauCeti.cubicalChainModuleCone` applied to $`R` and $`H`: the contracting homotopy of
+  the module given by a homotopy $`H` from a constant map to the identity.
 
 ## Main results
 
-* `TauCeti.cubicalChainModuleAugmentation_differential`: `ε ∘ d = 0`.
-* `TauCeti.cubicalChainModuleAugmentation_mem`: `ε` preserves degrees, so it vanishes on the
-  chains of positive dimension (`TauCeti.cubicalChainModuleAugmentation_eq_zero_of_mem`).
-* `TauCeti.cubicalChainModuleLinearMap_smul_of_apply_smul`: pushing forward along a map constant on
-  the orbits is linear over the augmentation.
-* `TauCeti.cubicalChainModuleAugmentation_smul`: `ε (a · m) = ε(a) ε(m)` for a left action.
-* `TauCeti.cubicalChainModuleAugmentation_surjective`: `ε` is onto when `Y` has a point.
-* `TauCeti.cubicalChainModuleAugmentation_linearMap`: `ε` is natural for push-forwards of chains.
-* `TauCeti.cubicalChainModuleAugmentation_symm_cubicalChainModuleEquiv_eq_augment`: on the direct
-  sum of the chains of all dimensions, `ε` is the augmentation of the component of dimension `0`.
-* `TauCeti.cubicalChainPoint_smul_cubicalChainModulePoint`: for a left action,
-  `[g] · [y] = [g • y]`.
-* `TauCeti.op_cubicalChainPoint_smul_cubicalChainModulePoint`: for a right action,
-  `[y] · [g] = [y · g]`.
-* `TauCeti.cubicalChainModuleDifferential_cone_add_cone_differential`:
-  `d (K m) + K (d m) = ε(m) • [v] - m`.
-* `TauCeti.cubicalChainModuleDifferential_cone_cubicalChainModulePoint`: `d (K [y]) = [v] - [y]`.
-* `TauCeti.exists_cubicalChainModuleDifferential_eq_of_augmentation_eq_zero`: for a contractible
-  space, a cycle of augmentation zero is a boundary.
-* `TauCeti.bijective_cohomologyMap_cubicalChainAugmentation`: for a contractible topological
-  monoid `G`, the augmentation of the DG algebra `C^□_*(G; R)` is a quasi-isomorphism.
+* {forward}`TauCeti.cubicalChainModuleAugmentation_differential`: $`\varepsilon \circ d = 0`.
+* {forward}`TauCeti.cubicalChainModuleAugmentation_mem`: $`\varepsilon` preserves degrees, so it
+  vanishes on the chains of positive dimension
+  ({forward}`TauCeti.cubicalChainModuleAugmentation_eq_zero_of_mem`).
+* {forward}`TauCeti.cubicalChainModuleLinearMap_smul_of_apply_smul`: pushing forward along a map
+  constant on the orbits is linear over the augmentation.
+* {forward}`TauCeti.cubicalChainModuleAugmentation_smul`:
+  $`\varepsilon (a \cdot m) = \varepsilon(a) \varepsilon(m)` for a left action.
+* {forward}`TauCeti.cubicalChainModuleAugmentation_surjective`: $`\varepsilon` is onto when $`Y` has
+  a point.
+* {forward}`TauCeti.cubicalChainModuleAugmentation_linearMap`: $`\varepsilon` is natural for
+  push-forwards of chains.
+* {forward}`TauCeti.cubicalChainModuleAugmentation_symm_cubicalChainModuleEquiv_eq_augment`: on the
+  direct sum of the chains of all dimensions, $`\varepsilon` is the augmentation of the component of
+  dimension $`0`.
+* {forward}`TauCeti.cubicalChainPoint_smul_cubicalChainModulePoint`: for a left action,
+  $`[g] \cdot [y] = [g \cdot y]`.
+* {forward}`TauCeti.op_cubicalChainPoint_smul_cubicalChainModulePoint`: for a right action,
+  $`[y] \cdot [g] = [y \cdot g]`.
+* {forward}`TauCeti.cubicalChainModuleDifferential_cone_add_cone_differential`:
+  $`d(K(m)) + K(d(m)) = \varepsilon(m) \cdot [v] - m`.
+* {forward}`TauCeti.cubicalChainModuleDifferential_cone_cubicalChainModulePoint`:
+  $`d(K([y])) = [v] - [y]`.
+* {forward}`TauCeti.exists_cubicalChainModuleDifferential_eq_of_augmentation_eq_zero`: for a
+  contractible space, a cycle of augmentation zero is a boundary.
+* {forward}`TauCeti.bijective_cohomologyMap_cubicalChainAugmentation`: for a contractible
+  topological monoid $`G`, the augmentation of the DG algebra $`C^{\square}_*(G; R)` is a
+  quasi-isomorphism.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII.
 -/
 
 public section
@@ -96,20 +113,20 @@ section Augmentation
 
 variable (Y G : Type*) [TopologicalSpace Y] (R : Type*) [CommRing R]
 
-/-- The **augmentation of the module of cubical chains**: the augmentation of `0`-chains, and zero
+/-- The *augmentation of the module of cubical chains*: the augmentation of $`0`-chains, and zero
 on the chains of positive dimension. -/
 def cubicalChainModuleAugmentation : cubicalChainModule Y G R →ₗ[R] R :=
   cubicalChainModuleDesc (cubicalChainAugmentLof Y R)
 
 variable {Y G R}
 
-/-- The augmentation on the chains of dimension `n`. -/
+/-- The augmentation on the chains of dimension {lean}`n`. -/
 theorem cubicalChainModuleAugmentation_lof (n : ℕ) (c : NormalizedCubicalChain Y R n) :
     cubicalChainModuleAugmentation Y G R (cubicalChainModuleLof Y G R n c) =
       cubicalChainAugmentLof Y R n c :=
   cubicalChainModuleDesc_lof _ c
 
-/-- The augmentation of a `0`-chain. -/
+/-- The augmentation of a $`0`-chain. -/
 @[simp]
 theorem cubicalChainModuleAugmentation_lof_zero (c : NormalizedCubicalChain Y R 0) :
     cubicalChainModuleAugmentation Y G R (cubicalChainModuleLof Y G R 0 c) = augment Y R c := by
@@ -121,7 +138,7 @@ theorem cubicalChainModuleAugmentation_lof_succ (k : ℕ) (c : NormalizedCubical
     cubicalChainModuleAugmentation Y G R (cubicalChainModuleLof Y G R (k + 1) c) = 0 := by
   rw [cubicalChainModuleAugmentation_lof, cubicalChainAugmentLof_of_ne_zero (Nat.succ_ne_zero k)]
 
-/-- **The augmentation vanishes on boundaries.** -/
+/-- *The augmentation vanishes on boundaries.* -/
 @[simp]
 theorem cubicalChainModuleAugmentation_differential (m : cubicalChainModule Y G R) :
     cubicalChainModuleAugmentation Y G R (cubicalChainModuleDifferential Y G R m) = 0 := by
@@ -136,8 +153,9 @@ theorem cubicalChainModuleAugmentation_differential (m : cubicalChainModule Y G 
           LinearMap.zero_apply]
       · rw [cubicalChainModuleAugmentation_lof_succ]
 
-/-- **The augmentation preserves degrees**: it sends the chains of cohomological degree `i` to the
-degree-`i` part of the trivially graded ground ring, so it vanishes outside degree zero. -/
+/-- *The augmentation preserves degrees*: it sends the chains of cohomological degree {lean}`i` to
+the degree-{lean}`i` part of the trivially graded ground ring, so it vanishes outside degree zero.
+-/
 theorem cubicalChainModuleAugmentation_mem {i : ℤ} {m : cubicalChainModule Y G R}
     (hm : m ∈ cubicalChainModuleGrading Y G R i) :
     cubicalChainModuleAugmentation Y G R m ∈ trivialGrading R R i := by
@@ -149,7 +167,7 @@ theorem cubicalChainModuleAugmentation_mem {i : ℤ} {m : cubicalChainModule Y G
     · exact Or.inl (by omega)
     · exact Or.inr (cubicalChainAugmentLof_of_ne_zero (by omega) c)
 
-/-- **The augmentation vanishes outside degree zero**: it is zero on the chains of nonzero
+/-- *The augmentation vanishes outside degree zero*: it is zero on the chains of nonzero
 cohomological degree. -/
 theorem cubicalChainModuleAugmentation_eq_zero_of_mem {i : ℤ} (hi : i ≠ 0)
     {m : cubicalChainModule Y G R} (hm : m ∈ cubicalChainModuleGrading Y G R i) :
@@ -163,7 +181,8 @@ theorem cubicalChainModuleAugmentation_surjective (y : Y) :
     rw [cubicalChainModuleAugmentation_lof_zero, map_smul, augment_ofCube, smul_eq_mul,
       _root_.mul_one]⟩
 
-/-- **Pushing chains forward preserves their augmentation**: `ε (f_* m) = ε m`. -/
+/-- *Pushing chains forward preserves their augmentation*: $`\varepsilon(f_*(m)) = \varepsilon(m)`.
+-/
 @[simp]
 theorem cubicalChainModuleAugmentation_linearMap {Y' G' : Type*} [TopologicalSpace Y']
     (f : C(Y, Y')) (m : cubicalChainModule Y G R) :
@@ -179,7 +198,7 @@ theorem cubicalChainModuleAugmentation_linearMap {Y' G' : Type*} [TopologicalSpa
     · simp
 
 /-- The augmentation of a chain of the direct sum, read in the module of cubical chains, is the
-augmentation of its component of dimension `0`. -/
+augmentation of its component of dimension $`0`. -/
 theorem cubicalChainModuleAugmentation_symm_cubicalChainModuleEquiv_eq_augment
     (a : normalizedCubicalChainAlgebra Y R) :
     cubicalChainModuleAugmentation Y G R ((cubicalChainModuleEquiv Y G R).symm a) =
@@ -201,31 +220,31 @@ section PointChain
 
 variable (Y G : Type*) [TopologicalSpace Y] (R : Type*) [CommRing R]
 
-/-- The **point chain** `[y]` of a point `y`: the `0`-chain of the singular point at `y`, in the
-module of cubical chains of `Y`. -/
+/-- The *point chain* $`[y]` of a point {lean}`y`: the $`0`-chain of the singular point at
+{lean}`y`, in the module of cubical chains of {lean}`Y`. -/
 def cubicalChainModulePoint (y : Y) : cubicalChainModule Y G R :=
   cubicalChainModuleLof Y G R 0 (ofCube Y R (SingularCube.point y))
 
 variable {Y G R}
 
-/-- Unfold `TauCeti.cubicalChainModulePoint`. -/
+/-- Unfold {name}`TauCeti.cubicalChainModulePoint`. -/
 theorem cubicalChainModulePoint_def (y : Y) :
     cubicalChainModulePoint Y G R y =
       cubicalChainModuleLof Y G R 0 (ofCube Y R (SingularCube.point y)) :=
   (rfl)
 
-/-- The point chain `[y]` lies in degree `0`. -/
+/-- The point chain $`[y]` lies in degree $`0`. -/
 theorem cubicalChainModulePoint_mem (y : Y) :
     cubicalChainModulePoint Y G R y ∈ cubicalChainModuleGrading Y G R 0 :=
   mem_cubicalChainModuleGrading_iff.2 (Or.inr ⟨0, _, by simp, rfl⟩)
 
-/-- The point chain `[y]` is a cycle. -/
+/-- The point chain $`[y]` is a cycle. -/
 @[simp]
 theorem cubicalChainModuleDifferential_cubicalChainModulePoint (y : Y) :
     cubicalChainModuleDifferential Y G R (cubicalChainModulePoint Y G R y) = 0 :=
   cubicalChainModuleDifferential_lof_zero _
 
-/-- The augmentation of the point chain `[y]` is `1`. -/
+/-- The augmentation of the point chain $`[y]` is $`1`. -/
 @[simp]
 theorem cubicalChainModuleAugmentation_cubicalChainModulePoint (y : Y) :
     cubicalChainModuleAugmentation Y G R (cubicalChainModulePoint Y G R y) = 1 := by
@@ -238,8 +257,8 @@ section LeftAction
 variable {G Y H : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] [TopologicalSpace Y]
   [MulAction G Y] [ContinuousSMul G Y] {R : Type*} [CommRing R]
 
-/-- **The augmentation is linear over the augmentation of the chain algebra**: for the left action
-of the chains of `G`, `ε (a · m) = ε(a) ε(m)`. -/
+/-- *The augmentation is linear over the augmentation of the chain algebra*: for the left action
+of the chains of {lean}`G`, $`\varepsilon (a \cdot m) = \varepsilon(a) \varepsilon(m)`. -/
 theorem cubicalChainModuleAugmentation_smul (a : normalizedCubicalChainAlgebra G R)
     (m : cubicalChainModule Y H R) :
     cubicalChainModuleAugmentation Y H R (a • m) =
@@ -263,8 +282,8 @@ theorem cubicalChainModuleAugmentation_smul (a : normalizedCubicalChainAlgebra G
       · rw [cubicalChainAugmentLof_of_ne_zero (Nat.succ_ne_zero p),
           cubicalChainAugmentLof_of_ne_zero (by omega), zero_mul]
 
-/-- **Points act on point chains through the action**: the point chain of `g` takes the point chain
-`[y]` to `[g • y]`. -/
+/-- *Points act on point chains through the action*: the point chain of {lean}`g` takes the point
+chain $`[y]` to $`[g \cdot y]`. -/
 @[simp]
 theorem cubicalChainPoint_smul_cubicalChainModulePoint (g : G) (y : Y) :
     cubicalChainPoint G R g • cubicalChainModulePoint Y H R y =
@@ -274,8 +293,8 @@ theorem cubicalChainPoint_smul_cubicalChainModulePoint (g : G) (y : Y) :
 
 omit [ContinuousMul G] in
 /-- Pushing the left action forward along a map that is constant on the orbits only sees the chain
-of `G` through its push-forward to the unit: if `f (g • y) = f y`, then
-`f_* (a · c) = f_* ((1)_* a · c)`. -/
+of {lean}`G` through its push-forward to the unit: if $`f (g \cdot y) = f y`, then
+$`f_*(a \cdot c) = f_*((1)_* a \cdot c)`. -/
 theorem map_leftAct_eq_map_leftAct_map_const_one {Y' : Type*} [TopologicalSpace Y']
     (f : C(Y, Y')) (hf : ∀ (g : G) (y : Y), f (g • y) = f y) {p q : ℕ}
     (a : NormalizedCubicalChain G R p)
@@ -291,9 +310,9 @@ theorem map_leftAct_eq_map_leftAct_map_const_one {Y' : Type*} [TopologicalSpace 
     LinearMap.comp_apply]
 
 omit [ContinuousMul G] in
-/-- A `0`-chain of `G` acts through its augmentation after pushing forward along a map that is
-constant on the orbits: if `f (g • y) = f y`, then `f_* (a · c) = ε(a) f_* c` for `a` of
-dimension `0`, up to reindexing along `0 + q = q`. -/
+/-- A $`0`-chain of {lean}`G` acts through its augmentation after pushing forward along a map that
+is constant on the orbits: if $`f (g \cdot y) = f y`, then $`f_*(a \cdot c) = \varepsilon(a) f_*(c)`
+for {lean}`a` of dimension $`0`, up to reindexing along $`0 + q = q`. -/
 theorem map_leftAct_zero_of_apply_smul {Y' : Type*} [TopologicalSpace Y']
     (f : C(Y, Y')) (hf : ∀ (g : G) (y : Y), f (g • y) = f y) {q : ℕ}
     (a : NormalizedCubicalChain G R 0) (c : NormalizedCubicalChain Y R q) :
@@ -305,10 +324,10 @@ theorem map_leftAct_zero_of_apply_smul {Y' : Type*} [TopologicalSpace Y']
   conv_rhs => rw [← one_leftAct (G := G) c]
   rw [NormalizedCubicalChain.cast_cast, NormalizedCubicalChain.cast_rfl]
 
-/-- **Pushing forward along a map constant on the orbits is linear over the augmentation**: if
-`f (g • y) = f y` for all `g` and `y`, then `f_* (a · m) = ε(a) f_* m`. A chain of positive
-dimension of `G` acts by families of translates, which `f` collapses to degenerate cubes, and a
-`0`-chain acts through the sum of its coefficients. -/
+/-- *Pushing forward along a map constant on the orbits is linear over the augmentation*: if
+$`f (g \cdot y) = f y` for all $`g` and $`y`, then $`f_*(a \cdot m) = \varepsilon(a) f_*(m)`. A
+chain of positive dimension of {lean}`G` acts by families of translates, which {lean}`f` collapses
+to degenerate cubes, and a $`0`-chain acts through the sum of its coefficients. -/
 theorem cubicalChainModuleLinearMap_smul_of_apply_smul {Y' H' : Type*} [TopologicalSpace Y']
     (f : C(Y, Y')) (hf : ∀ (g : G) (y : Y), f (g • y) = f y)
     (a : normalizedCubicalChainAlgebra G R) (m : cubicalChainModule Y H R) :
@@ -340,8 +359,8 @@ open MulOpposite
 variable {G Y : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] [TopologicalSpace Y]
   [MulAction Gᵐᵒᵖ Y] [ContinuousSMul Gᵐᵒᵖ Y] {R : Type*} [CommRing R]
 
-/-- **Points act on point chains through the action, on the right**: the point chain of `g` takes
-the point chain `[y]` to `[y · g]`. -/
+/-- *Points act on point chains through the action, on the right*: the point chain of {lean}`g`
+takes the point chain $`[y]` to $`[y \cdot g]`. -/
 @[simp]
 theorem op_cubicalChainPoint_smul_cubicalChainModulePoint (g : G) (y : Y) :
     op (cubicalChainPoint G R g) • cubicalChainModulePoint Y G R y =
@@ -355,16 +374,18 @@ section Cone
 
 variable {Y G : Type*} [TopologicalSpace Y] (R : Type*) [CommRing R] {v : Y}
 
-/-- The **contracting homotopy of the module of chains** given by a homotopy `H` from the constant
-map at `v` to the identity of `Y`: the cone on chains of each dimension along `H`, raising the
-dimension by one. It is `R`-linear but need not be linear over any monoid acting on `Y`. -/
+/-- The *contracting homotopy of the module of chains* given by a homotopy {lean}`H` from the
+constant map at {lean}`v` to the identity of {lean}`Y`: the cone on chains of each dimension along
+{lean}`H`, raising the dimension by one. It is {lean}`R`-linear but need not be linear over any
+monoid acting on {lean}`Y`. -/
 def cubicalChainModuleCone (H : (ContinuousMap.const Y v).Homotopy (ContinuousMap.id Y)) :
     cubicalChainModule Y G R →ₗ[R] cubicalChainModule Y G R :=
   cubicalChainModuleDesc fun n ↦ cubicalChainModuleLof Y G R (n + 1) ∘ₗ cone R H n
 
 variable {R}
 
-/-- The contracting homotopy on a chain of dimension `n` is its cone, of dimension `n + 1`. -/
+/-- The contracting homotopy on a chain of dimension {lean}`n` is its cone, of dimension $`n + 1`.
+-/
 @[simp]
 theorem cubicalChainModuleCone_lof (H : (ContinuousMap.const Y v).Homotopy (ContinuousMap.id Y))
     (n : ℕ) (c : NormalizedCubicalChain Y R n) :
@@ -372,8 +393,9 @@ theorem cubicalChainModuleCone_lof (H : (ContinuousMap.const Y v).Homotopy (Cont
       cubicalChainModuleLof Y G R (n + 1) (cone R H n c) :=
   cubicalChainModuleDesc_lof _ c
 
-/-- **The cone is a contracting homotopy of the augmented module**:
-`d (K m) + K (d m) = ε(m) • [v] - m`, where `[v]` is the `0`-chain of the point `v`. -/
+/-- *The cone is a contracting homotopy of the augmented module*:
+$`d(K(m)) + K(d(m)) = \varepsilon(m) \cdot [v] - m`, where $`[v]` is the $`0`-chain of the point
+{lean}`v`. -/
 theorem cubicalChainModuleDifferential_cone_add_cone_differential
     (H : (ContinuousMap.const Y v).Homotopy (ContinuousMap.id Y)) (m : cubicalChainModule Y G R) :
     cubicalChainModuleDifferential Y G R (cubicalChainModuleCone R H m) +
@@ -394,7 +416,7 @@ theorem cubicalChainModuleDifferential_cone_add_cone_differential
         boundary_cone_add_cone_boundary, map_neg, cubicalChainModuleAugmentation_lof_succ,
         zero_smul, zero_sub]
 
-/-- **The cone on a point chain bounds it to the cone point**: `d (K [y]) = [v] - [y]`. -/
+/-- *The cone on a point chain bounds it to the cone point*: $`d(K([y])) = [v] - [y]`. -/
 @[simp]
 theorem cubicalChainModuleDifferential_cone_cubicalChainModulePoint
     (H : (ContinuousMap.const Y v).Homotopy (ContinuousMap.id Y)) (y : Y) :
@@ -404,7 +426,7 @@ theorem cubicalChainModuleDifferential_cone_cubicalChainModulePoint
   simpa using
     cubicalChainModuleDifferential_cone_add_cone_differential H (cubicalChainModulePoint Y G R y)
 
-/-- **Acyclicity of the augmented chains of a contractible space**: a cycle of augmentation zero in
+/-- *Acyclicity of the augmented chains of a contractible space*: a cycle of augmentation zero in
 the module of cubical chains of a contractible space is a boundary. -/
 theorem exists_cubicalChainModuleDifferential_eq_of_augmentation_eq_zero [ContractibleSpace Y]
     {m : cubicalChainModule Y G R} (hd : cubicalChainModuleDifferential Y G R m = 0)
@@ -432,8 +454,8 @@ theorem cubicalChainModuleAugmentation_symm_cubicalChainModuleEquiv
   rw [cubicalChainModuleAugmentation_symm_cubicalChainModuleEquiv_eq_augment,
     cubicalChainAugmentation_eq_augment]
 
-/-- **The chains of a contractible topological monoid are quasi-isomorphic to the ground ring**:
-the augmentation `C^□_*(G; R) → R` of the DG algebra of cubical chains induces a bijection on
+/-- *The chains of a contractible topological monoid are quasi-isomorphic to the ground ring*: the
+augmentation $`C^{\square}_*(G; R) \to R` of the DG algebra of cubical chains induces a bijection on
 cohomology. -/
 theorem bijective_cohomologyMap_cubicalChainAugmentation [ContractibleSpace G] :
     Function.Bijective (cubicalChainAugmentation G R).cohomologyMap := by

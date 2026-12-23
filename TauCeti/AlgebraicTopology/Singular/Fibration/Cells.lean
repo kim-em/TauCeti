@@ -7,59 +7,65 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.CharacteristicMap
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Skeleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skeletal filtration of a Serre fibration over the cells
 
-Let `p : E ⟶ B` be a Serre fibration and `C ⊆ B` a relative CW complex with skeleta
-`Xⁿ = skeletonLT C (n + 1)`. The terms `Hₖ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` of the first page of the spectral
-sequence of the filtration `Eₙ = p⁻¹(Xⁿ)` are computed over the `n`-cells. Pull `p` back along the
-characteristic maps of the `n`-cells, assembled into one map `χ : ∐ⱼ Dⁿ ⟶ B`
-(`TauCeti.sigmaCellMap`), to get a Serre fibration `P ⟶ ∐ⱼ Dⁿ`; let `∂P` be its part over
-the boundary spheres. The projection of `P` to `E` is a map of pairs
-`(P, ∂P) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` (`TauCeti.TopCat.cellPullbackPairMap`), and it induces
-isomorphisms on relative singular homology in every degree
-(`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`). For the identity fibration this
-recovers the computation `TauCeti.isIso_singularHomologyMap_characteristicPairMap` of the cellular
-chain groups, and the proof follows that one.
+Let $`p : E \longrightarrow B` be a Serre fibration and $`C \subseteq B` a relative CW complex with
+skeleta $`X^n = \operatorname{skeletonLT}(C, n + 1)`. The terms $`H_k(p^{-1}(X^n), p^{-1}(X^{n-1}))`
+of the first page of the spectral sequence of the filtration $`E_n = p^{-1}(X^n)` are computed over
+the $`n`-cells. Pull $`p` back along the characteristic maps of the $`n`-cells, assembled into one
+map $`\chi : \coprod_j D^n \longrightarrow B` ({name}`TauCeti.sigmaCellMap`), to get a Serre fibration $`P \longrightarrow \coprod_j D^n`; let
+$`\partial P` be its part over the boundary spheres. The projection of $`P` to $`E` is a map of
+pairs $`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))`
+({forward}`TauCeti.TopCat.cellPullbackPairMap`), and it induces isomorphisms on relative singular
+homology in every degree ({forward}`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`).
+For the identity fibration this recovers the computation
+{name}`TauCeti.isIso_singularHomologyMap_characteristicPairMap` of the cellular chain groups, and
+the proof follows that one.
 
-Both pairs are first thickened. In the base, `Xⁿ⁻¹` is replaced by its neighbourhood
-`TauCeti.skeletonNeighborhood C n` in `Xⁿ`, and the boundary spheres by the shells
-`2⁻¹ ≤ ‖y‖ ≤ 1`. The deformations retracting the thickened subspaces back do not lift to `E`, but
-they do not have to: a Serre fibration pulls back a pair which deforms into its subspace, relative
-to that subspace, to a pair with vanishing relative homology
-(`TauCeti.TopCat.isZero_singularHomology_preimage_of_homotopyRel`), so by the long exact sequence
-of a triple the thickening does not change relative homology. After thickening, the part of `P`
-over the boundary spheres and the part of `E` over `Xⁿ⁻¹` can be excised; what remains on both
-sides is the part over the open cells relative to the part over their outer halves, and the
-projection identifies these, because the characteristic maps are a homeomorphism from the open
-balls onto the open cells (`TauCeti.iUnionOpenCellHomeomorph`).
+Both pairs are first thickened. In the base, $`X^{n-1}` is replaced by its neighbourhood
+{name}`TauCeti.skeletonNeighborhood` of $`C` and $`n` in $`X^n`, and the boundary spheres by the shells
+$`2^{-1} \le \|y\| \le 1`. The deformations retracting the thickened subspaces back do not lift to
+$`E`, but they do not have to: a Serre fibration pulls back a pair which deforms into its subspace,
+relative to that subspace, to a pair with vanishing relative homology
+({name}`TauCeti.TopCat.isZero_singularHomology_preimage_of_homotopyRel`), so by the long exact
+sequence of a triple the thickening does not change relative homology. After thickening, the part of
+$`P` over the boundary spheres and the part of $`E` over $`X^{n-1}` can be excised; what remains on
+both sides is the part over the open cells relative to the part over their outer halves, and the
+projection identifies these, because the characteristic maps are a homeomorphism from the open balls
+onto the open cells ({name}`TauCeti.iUnionOpenCellHomeomorph`).
 
 ## Main definitions and results
 
-* `TauCeti.TopCat.cellPullbackPair`: the pair `(P, ∂P)` of the pullback of `p` to the disks of the
-  `n`-cells, relative to the part over their boundary spheres.
-* `TauCeti.TopCat.preimageSkeletonPair`: the pair `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`, which is the pair of
-  consecutive stages of the filtration by `TauCeti.preimageSkeleton`
-  (`TauCeti.TopCat.ofInclusion_preimageSkeleton_eq_preimageSkeletonPair`).
-* `TauCeti.TopCat.preimageSkeletonTriple`: the triple `(p⁻¹(Xⁿ⁺¹), p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`, whose
-  connecting morphism is the first differential, and
-  `TauCeti.TopCat.preimageSkeletonTripleProj`, `TauCeti.TopCat.preimageSkeletonPairProj`: the
-  projections onto the triple and the pair of consecutive skeleta induced by `p`, and
-  `TauCeti.TopCat.preimageSkeletonBaseMap`: the map `p⁻¹(Xⁿ) ⟶ B` through the skeleton.
-* `TauCeti.TopCat.cellPullbackPairMap`: the projection `(P, ∂P) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`.
-* `TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`: the projection induces
+* {forward}`TauCeti.TopCat.cellPullbackPair`: the pair $`(P, \partial P)` of the pullback of $`p` to
+  the disks of the $`n`-cells, relative to the part over their boundary spheres.
+* {forward}`TauCeti.TopCat.preimageSkeletonPair`: the pair $`(p^{-1}(X^n), p^{-1}(X^{n-1}))`, which
+  is the pair of consecutive stages of the filtration by {name}`TauCeti.preimageSkeleton`
+  ({forward}`TauCeti.TopCat.ofInclusion_preimageSkeleton_eq_preimageSkeletonPair`).
+* {forward}`TauCeti.TopCat.preimageSkeletonTriple`: the triple
+  $`(p^{-1}(X^{n+1}), p^{-1}(X^n), p^{-1}(X^{n-1}))`, whose connecting morphism is the first
+  differential, and {forward}`TauCeti.TopCat.preimageSkeletonTripleProj`,
+  {forward}`TauCeti.TopCat.preimageSkeletonPairProj`: the projections onto the triple and the pair
+  of consecutive skeleta induced by $`p`, and {forward}`TauCeti.TopCat.preimageSkeletonBaseMap`: the
+  map $`p^{-1}(X^n) \longrightarrow B` through the skeleton.
+* {forward}`TauCeti.TopCat.cellPullbackPairMap`: the projection
+  $`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))`.
+* {forward}`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`: the projection induces
   isomorphisms on relative singular homology, and
-  `TauCeti.TopCat.preimageSkeletonPairSingularHomologyIso` is the resulting isomorphism
-  `Hₖ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹)) ≅ Hₖ(P, ∂P)`.
+  {forward}`TauCeti.TopCat.preimageSkeletonPairSingularHomologyIso` is the resulting isomorphism
+  $`H_k(p^{-1}(X^n), p^{-1}(X^{n-1})) \cong H_k(P, \partial P)`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Lemma 2.34 and its proof.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Section 5.1.
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Section 5.1.
 -/
 
 public section
@@ -81,28 +87,29 @@ section Cells
 variable [T2Space B] {C D : Set B} [RelCWComplex C D]
 
 variable (p C) in
-/-- The total space `P` of the pullback of `p` along `TauCeti.sigmaCellMap C n`: the pairs `(q, e)`
-of a point `q` of the disk of an `n`-cell and a point `e` of `E` over its image. Its projection to
-the disks is the Serre fibration `TopCat.pullbackFst (TopCat.ofHom (sigmaCellMap C n)) p` when `p`
-is one. -/
+/-- The total space $`P` of the pullback of {lean}`p` along {lean}`TauCeti.sigmaCellMap C n`: the
+pairs $`(q, e)` of a point $`q` of the disk of an {lean}`n`-cell and a point $`e` of {lean}`E` over
+its image. Its projection to the disks is the Serre fibration
+{lean}`TopCat.pullbackFst (TopCat.ofHom (sigmaCellMap C n)) p` when {lean}`p` is one. -/
 abbrev cellPullback (n : ℕ) : _root_.TopCat.{u} :=
   _root_.TopCat.of
     {x : (Σ _ : cell C n, closedBall (0 : Fin n → ℝ) 1) × E // sigmaCellMap C n x.1 = p x.2}
 
 variable (p C) in
-/-- The pair `(P, ∂P)`: the pullback `TauCeti.TopCat.cellPullback p C n` of `p` to the disks of the
-`n`-cells, relative to its part over their boundary spheres. -/
+/-- The pair $`(P, \partial P)`: the pullback {lean}`TauCeti.TopCat.cellPullback p C n` of {lean}`p`
+to the disks of the {lean}`n`-cells, relative to its part over their boundary spheres. -/
 abbrev cellPullbackPair (n : ℕ) : TopPair.{u} :=
   TopPair.ofSubset (X := cellPullback p C n) {x | ‖(x.val.1.2 : Fin n → ℝ)‖ = 1}
 
 variable (p C) in
-/-- The pair `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` of consecutive stages of the filtration of `E` by the
-preimages of the skeleta `Xⁿ = skeletonLT C (n + 1)`. -/
+/-- The pair $`(p^{-1}(X^n), p^{-1}(X^{n-1}))` of consecutive stages of the filtration of {lean}`E`
+by the preimages of the skeleta $`X^n = \operatorname{skeletonLT}(C, n + 1)`. -/
 abbrev preimageSkeletonPair (n : ℕ) : TopPair.{u} :=
   TopPair.ofInclusion (X := E) (preimage_mono (f := p) (skeletonLT_subset_skeletonLT_succ C n))
 
-/-- The pair of stages `b ≤ b + 1` of the filtration of `E` by the preimages of the skeleta is the
-pair `(p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹))` of consecutive preimages of skeleta, for `b = k - 1`. -/
+/-- The pair of stages $`b \le b + 1` of the filtration of {lean}`E` by the preimages of the skeleta
+is the pair $`(p^{-1}(X^k), p^{-1}(X^{k-1}))` of consecutive preimages of skeleta, for $`b = k - 1`.
+-/
 lemma ofInclusion_preimageSkeleton_eq_preimageSkeletonPair (k : ℕ) (b : ℤ) (hb : b = k - 1) :
     TopPair.ofInclusion (monotone_preimageSkeleton (C := C) p (Int.le_add_one le_rfl) :
         preimageSkeleton C p b ⊆ preimageSkeleton C p (b + 1)) =
@@ -111,17 +118,19 @@ lemma ofInclusion_preimageSkeleton_eq_preimageSkeletonPair (k : ℕ) (b : ℤ) (
     (preimageSkeleton_add_one_eq_preimage_skeletonLT p k b hb)
 
 variable (p C) in
-/-- The triple `(p⁻¹(Xⁿ⁺¹), p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` of three consecutive preimages of skeleta. Its
-outer pair is `TauCeti.TopCat.preimageSkeletonPair p C (n + 1)` and its inner pair is
-`TauCeti.TopCat.preimageSkeletonPair p C n`; its connecting morphism is the first differential of
-the Serre spectral sequence. -/
+/-- The triple $`(p^{-1}(X^{n+1}), p^{-1}(X^n), p^{-1}(X^{n-1}))` of three consecutive preimages of
+skeleta. Its outer pair is {lean}`TauCeti.TopCat.preimageSkeletonPair p C (n + 1)` and its inner
+pair is {lean}`TauCeti.TopCat.preimageSkeletonPair p C n`; its connecting morphism is the first
+differential of the Serre spectral sequence. -/
 abbrev preimageSkeletonTriple (n : ℕ) : TopTriple.{u} :=
   TopTriple.ofInclusions (X := E) (preimage_mono (f := p) (skeletonLT_subset_skeletonLT_succ C n))
     (preimage_mono (f := p) (skeletonLT_subset_skeletonLT_succ C (n + 1)))
 
 variable (p C) in
-/-- The projection `(p⁻¹(Xⁿ⁺¹), p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹)) ⟶ (Xⁿ⁺¹, Xⁿ, Xⁿ⁻¹)` of the triple of
-consecutive preimages of skeleta onto the triple of consecutive skeleta, induced by `p`. -/
+/-- The projection
+$`(p^{-1}(X^{n+1}), p^{-1}(X^n), p^{-1}(X^{n-1})) \longrightarrow (X^{n+1}, X^n, X^{n-1})` of the
+triple of consecutive preimages of skeleta onto the triple of consecutive skeleta, induced by
+{lean}`p`. -/
 @[expose] def preimageSkeletonTripleProj (n : ℕ) :
     preimageSkeletonTriple p C n ⟶ skeletonTriple C n :=
   TopTriple.homMk
@@ -130,36 +139,38 @@ consecutive preimages of skeleta onto the triple of consecutive skeleta, induced
     (_root_.TopCat.ofHom (p.hom.restrictPreimage (skeletonLT C ((n + 1 + 1 : ℕ) : ℕ∞)))) rfl rfl
 
 variable (p C) in
-/-- The projection `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹)) ⟶ (Xⁿ, Xⁿ⁻¹)` of the pair of consecutive preimages of
-skeleta onto the pair of consecutive skeleta, induced by `p`: the inner pair of
-`TauCeti.TopCat.preimageSkeletonTripleProj`. -/
+/-- The projection $`(p^{-1}(X^n), p^{-1}(X^{n-1})) \longrightarrow (X^n, X^{n-1})` of the pair of
+consecutive preimages of skeleta onto the pair of consecutive skeleta, induced by {lean}`p`: the
+inner pair of {name}`TauCeti.TopCat.preimageSkeletonTripleProj`. -/
 abbrev preimageSkeletonPairProj (n : ℕ) : preimageSkeletonPair p C n ⟶ skeletonPair C n :=
   TopTriple.innerPair.map (preimageSkeletonTripleProj p C n)
 
 variable (p C) in
-/-- The map `p⁻¹(Xⁿ) ⟶ B` through the skeleton: the projection `p⁻¹(Xⁿ) ⟶ Xⁿ` of
-`TauCeti.TopCat.preimageSkeletonPairProj` followed by the inclusions `Xⁿ ⊆ C ⊆ B`. Local systems on
-`C` restricted to the skeleta are pulled back to `p⁻¹(Xⁿ)` along it. -/
+/-- The map $`p^{-1}(X^n) \longrightarrow B` through the skeleton: the projection
+$`p^{-1}(X^n) \longrightarrow X^n` of {name}`TauCeti.TopCat.preimageSkeletonPairProj` followed by
+the inclusions $`X^n \subseteq C \subseteq B`. Local systems on {lean}`C` restricted to the skeleta
+are pulled back to $`p^{-1}(X^n)` along it. -/
 abbrev preimageSkeletonBaseMap (n : ℕ) : (preimageSkeletonPair p C n).fst ⟶ B :=
   _root_.TopCat.ofHom (((ContinuousMap.subtypeVal C).comp
     (ContinuousMap.inclusion (skeletonLT C ((n + 1 : ℕ) : ℕ∞)).subset_complex)).comp
       (TopPair.Hom.fst (preimageSkeletonPairProj p C n)).hom)
 
-/-- A point of the pullback lies over the `n`-skeleton. -/
+/-- A point of the pullback lies over the {lean}`n`-skeleton. -/
 lemma cellPullback_mem_preimage_skeletonLT {n : ℕ} (x : cellPullback p C n) :
     x.val.2 ∈ p ⁻¹' (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set B) := by
   rw [mem_preimage, ← x.property, sigmaCellMap_apply]
   exact map_mem_skeletonLT_succ _ (mem_closedBall_zero_iff.1 x.val.1.2.property)
 
-/-- A point of the pullback over a boundary sphere lies over the `(n - 1)`-skeleton. -/
+/-- A point of the pullback over a boundary sphere lies over the $`(n - 1)`-skeleton. -/
 lemma cellPullback_mem_preimage_skeletonLT_of_norm_eq_one {n : ℕ} {x : cellPullback p C n}
     (hx : ‖(x.val.1.2 : Fin n → ℝ)‖ = 1) : x.val.2 ∈ p ⁻¹' (skeletonLT C n : Set B) := by
   rw [mem_preimage, ← x.property, sigmaCellMap_apply]
   exact map_mem_skeletonLT_of_norm_eq_one _ hx
 
 variable (p C) in
-/-- **The projection to `E`** `(q, e) ↦ e` from the pullback `P` of `p` to the disks of the
-`n`-cells, as a map of pairs `(P, ∂P) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))`. -/
+/-- *The projection to {lean}`E`* $`(q, e) \mapsto e` from the pullback $`P` of {lean}`p` to the
+disks of the {lean}`n`-cells, as a map of pairs
+$`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))`. -/
 def cellPullbackPairMap (n : ℕ) : cellPullbackPair p C n ⟶ preimageSkeletonPair p C n :=
   TopPair.ofHom (_root_.TopCat.ofHom ⟨fun x ↦ ⟨x.val.2, cellPullback_mem_preimage_skeletonLT x⟩,
       by fun_prop⟩)
@@ -181,16 +192,17 @@ lemma coe_cellPullbackPairMap_snd_apply (n : ℕ) (x : (cellPullbackPair p C n).
   (rfl)
 
 variable (p) in
-/-- The inclusion `(p⁻¹(Sᵏ), p⁻¹(Sᵏ⁻¹)) ⟶ (p⁻¹(Xᵏ), p⁻¹(Xᵏ⁻¹))` of the pair of consecutive preimages
-of skeleta of a subcomplex `S` of `C` into that of `C`. -/
+/-- The inclusion $`(p^{-1}(S^k), p^{-1}(S^{k-1})) \longrightarrow (p^{-1}(X^k), p^{-1}(X^{k-1}))`
+of the pair of consecutive preimages of skeleta of a subcomplex {lean}`S` of {lean}`C` into that of
+{lean}`C`. -/
 def preimageSkeletonPairSubcomplexMap (S : Subcomplex C) (k : ℕ) :
     preimageSkeletonPair p (S : Set B) k ⟶ preimageSkeletonPair p C k :=
   TopPair.ofInclusionMap _ _
     ⟨Set.inclusion (preimage_mono (skeletonLT_subcomplex_subset S _)), continuous_inclusion _⟩
     fun _ hx ↦ skeletonLT_subcomplex_subset S _ hx
 
-/-- The inclusion of the preimages of the skeleta of `S` into those of `C` is the identity on
-points. -/
+/-- The inclusion of the preimages of the skeleta of {lean}`S` into those of {lean}`C` is the
+identity on points. -/
 @[simp]
 lemma coe_preimageSkeletonPairSubcomplexMap_fst_apply (S : Subcomplex C) (k : ℕ)
     (y : (preimageSkeletonPair p (S : Set B) k).fst) :
@@ -202,13 +214,13 @@ lemma coe_preimageSkeletonPairSubcomplexMap_fst_apply (S : Subcomplex C) (k : �
 /-! ### Thickening the subspaces -/
 
 variable (p C) in
-/-- The pullback relative to its part over the shells `2⁻¹ ≤ ‖y‖ ≤ 1`. -/
+/-- The pullback relative to its part over the shells $`2^{-1} \le \|y\| \le 1`. -/
 private abbrev cellPullbackShellPair (n : ℕ) : TopPair.{u} :=
   TopPair.ofSubset (X := cellPullback p C n) {x | 2⁻¹ ≤ ‖(x.val.1.2 : Fin n → ℝ)‖}
 
 variable (p C) in
-/-- The pair `(p⁻¹(Xⁿ), p⁻¹(N))` for the neighbourhood `N = TauCeti.skeletonNeighborhood C n` of
-`Xⁿ⁻¹` in `Xⁿ`. -/
+/-- The pair $`(p^{-1}(X^n), p^{-1}(N))` for the neighbourhood
+$`N =` {lean}`TauCeti.skeletonNeighborhood C n` of $`X^{n-1}` in $`X^n`. -/
 private abbrev preimageNeighborhoodPair (n : ℕ) : TopPair.{u} :=
   TopPair.ofInclusion (X := E)
     (preimage_mono (f := p) (skeletonNeighborhood_subset_skeletonLT_succ C n))
@@ -237,13 +249,13 @@ private lemma cellPullbackSphere_subset_shell (n : ℕ) :
   fun _ hx ↦ sigma_sphere_subset_shell _ n hx
 
 variable (p C) in
-/-- The inclusion `(P, ∂P) ⟶ (P, P over the shells)`. -/
+/-- The inclusion $`(P, \partial P) \longrightarrow (P, P \text{ over the shells})`. -/
 private def cellPullbackPairToShellPair (n : ℕ) :
     cellPullbackPair p C n ⟶ cellPullbackShellPair p C n :=
   TopPair.ofSubsetMap (𝟙 _) fun _ hx ↦ cellPullbackSphere_subset_shell p C n hx
 
 variable (p C) in
-/-- The inclusion `(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹)) ⟶ (p⁻¹(Xⁿ), p⁻¹(N))`. -/
+/-- The inclusion $`(p^{-1}(X^n), p^{-1}(X^{n-1})) \longrightarrow (p^{-1}(X^n), p^{-1}(N))`. -/
 private def preimageSkeletonPairToNeighborhood (n : ℕ) :
     preimageSkeletonPair p C n ⟶ preimageNeighborhoodPair p C n :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.id _) fun _ hx ↦
@@ -252,7 +264,8 @@ private def preimageSkeletonPairToNeighborhood (n : ℕ) :
 variable (hp : serreFibrations p) (R : Type u) [Ring R]
 
 variable (p C) in
-/-- The projection `(q, e) ↦ e`, as a map of pairs `(P, P over the shells) ⟶ (p⁻¹(Xⁿ), p⁻¹(N))`. -/
+/-- The projection $`(q, e) \mapsto e`, as a map of pairs
+$`(P, P \text{ over the shells}) \longrightarrow (p^{-1}(X^n), p^{-1}(N))`. -/
 private def cellPullbackShellPairMap (n : ℕ) :
     cellPullbackShellPair p C n ⟶ preimageNeighborhoodPair p C n :=
   TopPair.ofHom (_root_.TopCat.ofHom ⟨fun x ↦ ⟨x.val.2, cellPullback_mem_preimage_skeletonLT x⟩,
@@ -265,7 +278,7 @@ private def cellPullbackShellPairMap (n : ℕ) :
 
 variable (p C) in
 /-- The part of the pullback over the open balls, relative to its part over the open shells
-`2⁻¹ ≤ ‖y‖ < 1`. -/
+$`2^{-1} \le \|y\| < 1`. -/
 private abbrev cellPullbackOpenShellPair (n : ℕ) : TopPair.{u} :=
   TopPair.ofSubset (X := _root_.TopCat.of {x : cellPullback p C n // ‖(x.val.1.2 : Fin n → ℝ)‖ < 1})
     {x | 2⁻¹ ≤ ‖(x.val.val.1.2 : Fin n → ℝ)‖}
@@ -286,7 +299,7 @@ private lemma continuous_norm_cellPullback (n : ℕ) :
 
 variable (p C) in
 omit [T2Space B] in
-/-- **Excision of the part over the boundary spheres** from `(P, P over the shells)`. -/
+/-- *Excision of the part over the boundary spheres* from $`(P, P \text{ over the shells})`. -/
 private lemma isIso_singularHomologyMap_cellPullbackOpenShellPairToShellPair (n k : ℕ) :
     IsIso ((cellPullbackOpenShellPair p C n).singularHomologyMap
       (cellPullbackOpenShellPairToShellPair p C n) (ModuleCat.of R R) k) := by
@@ -312,15 +325,15 @@ private lemma isIso_singularHomologyMap_cellPullbackOpenShellPairToShellPair (n 
         rfl⟩
 
 omit [T2Space B] in
-/-- A point of the pullback over an open ball lies over an open `n`-cell. -/
+/-- A point of the pullback over an open ball lies over an open {lean}`n`-cell. -/
 private lemma cellPullback_mem_preimage_iUnion_openCell {n : ℕ}
     (x : {x : cellPullback p C n // ‖(x.val.1.2 : Fin n → ℝ)‖ < 1}) :
     x.val.val.2 ∈ p ⁻¹' ⋃ j : cell C n, openCell (C := C) n j := by
   rw [mem_preimage, ← x.val.property, sigmaCellMap_apply]
   exact mem_iUnion.2 ⟨x.val.val.1.1, x.val.val.1.2, mem_ball_zero_iff.2 x.property, rfl⟩
 
-/-- Through `TauCeti.iUnionOpenCellHomeomorph`, a point of `E` over an open `n`-cell lies over the
-image of a point of the open balls. -/
+/-- Through {name}`TauCeti.iUnionOpenCellHomeomorph`, a point of {lean}`E` over an open
+{lean}`n`-cell lies over the image of a point of the open balls. -/
 private lemma sigmaCellMap_iUnionOpenCellHomeomorph_symm {n : ℕ}
     (e : (p ⁻¹' ⋃ j : cell C n, openCell (C := C) n j : Set E)) :
     sigmaCellMap C n (Sigma.map id (fun _ ↦ inclusion ball_subset_closedBall)
@@ -331,9 +344,9 @@ private lemma sigmaCellMap_iUnionOpenCellHomeomorph_symm {n : ℕ}
   rwa [iUnionOpenCellHomeomorph_apply] at this
 
 variable (p C) in
-/-- The projection `(q, e) ↦ e` is a homeomorphism from the part of the pullback over the open balls
-onto the part of `E` over the open `n`-cells, with inverse read through
-`TauCeti.iUnionOpenCellHomeomorph`. -/
+/-- The projection $`(q, e) \mapsto e` is a homeomorphism from the part of the pullback over the
+open balls onto the part of {lean}`E` over the open {lean}`n`-cells, with inverse read through
+{name}`TauCeti.iUnionOpenCellHomeomorph`. -/
 private def cellPullbackOpenHomeomorph (n : ℕ) :
     {x : cellPullback p C n // ‖(x.val.1.2 : Fin n → ℝ)‖ < 1} ≃ₜ
       (p ⁻¹' ⋃ j : cell C n, openCell (C := C) n j : Set E) where
@@ -380,8 +393,8 @@ private lemma coe_cellPullbackOpenShellPairMap_fst_apply (n : ℕ)
   (rfl)
 
 variable (p C) in
-/-- On the part of the pullback over the open balls, the projection to `E` is an embedding, through
-`cellPullbackOpenHomeomorph`. -/
+/-- On the part of the pullback over the open balls, the projection to {lean}`E` is an embedding,
+through {name}`cellPullbackOpenHomeomorph`. -/
 private lemma isEmbedding_cellPullbackOpenShellPairMap (n : ℕ) :
     IsEmbedding (TopPair.Hom.fst
       (cellPullbackOpenShellPairToShellPair p C n ≫ cellPullbackShellPairMap p C n)) := by
@@ -396,8 +409,8 @@ private lemma isEmbedding_cellPullbackOpenShellPairMap (n : ℕ) :
   exact IsEmbedding.subtypeVal.comp (cellPullbackOpenHomeomorph p C n).isEmbedding
 
 variable (p C) in
-/-- **Excision of the part over `Xⁿ⁻¹`** from `(p⁻¹(Xⁿ), p⁻¹(N))`, read through the projection of
-the part of the pullback over the open balls. -/
+/-- *Excision of the part over $`X^{n-1}`* from $`(p^{-1}(X^n), p^{-1}(N))`, read through the
+projection of the part of the pullback over the open balls. -/
 private lemma isIso_singularHomologyMap_cellPullbackOpenShellPairMap (n k : ℕ) :
     IsIso ((cellPullbackOpenShellPair p C n).singularHomologyMap
       (cellPullbackOpenShellPairToShellPair p C n ≫ cellPullbackShellPairMap p C n)
@@ -478,11 +491,11 @@ private lemma isIso_singularHomologyMap_preimageSkeletonPairToNeighborhood (n k 
   rwa [TopTriple.totalToOuter_app_ofInclusions] at this
 
 variable (C) in
-/-- **The skeletal filtration of a Serre fibration over the cells.** For a Serre fibration
-`p : E ⟶ B` and a relative CW complex `C ⊆ B` with skeleta `Xⁿ`, the projection
-`(P, ∂P) ⟶ (p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` from the pullback of `p` to the disks of the `n`-cells, relative to
-its part over their boundary spheres, induces isomorphisms on relative singular homology in every
-degree `k`. -/
+/-- *The skeletal filtration of a Serre fibration over the cells.* For a Serre fibration
+$`p : E \longrightarrow B` and a relative CW complex $`C \subseteq B` with skeleta $`X^n`, the
+projection $`(P, \partial P) \longrightarrow (p^{-1}(X^n), p^{-1}(X^{n-1}))` from the pullback of
+{lean}`p` to the disks of the {lean}`n`-cells, relative to its part over their boundary spheres,
+induces isomorphisms on relative singular homology in every degree {lean}`k`. -/
 theorem isIso_singularHomologyMap_cellPullbackPairMap (n k : ℕ) :
     IsIso ((cellPullbackPair p C n).singularHomologyMap (cellPullbackPairMap p C n)
       (ModuleCat.of R R) k) := by
@@ -516,9 +529,10 @@ theorem isIso_singularHomologyMap_cellPullbackPairMap (n k : ℕ) :
       (ModuleCat.of R R) k)
 
 variable (C) in
-/-- The relative homology `Hₖ(p⁻¹(Xⁿ), p⁻¹(Xⁿ⁻¹))` of consecutive stages of the skeletal filtration
-of a Serre fibration is the relative homology of the pullback `(P, ∂P)` of `p` to the disks of the
-`n`-cells; the inverse is induced by the projection `TauCeti.TopCat.cellPullbackPairMap`. -/
+/-- The relative homology $`H_k(p^{-1}(X^n), p^{-1}(X^{n-1}))` of consecutive stages of the skeletal
+filtration of a Serre fibration is the relative homology of the pullback $`(P, \partial P)` of
+{lean}`p` to the disks of the {lean}`n`-cells; the inverse is induced by the projection
+{name}`TauCeti.TopCat.cellPullbackPairMap`. -/
 def preimageSkeletonPairSingularHomologyIso (n k : ℕ) :
     (preimageSkeletonPair p C n).singularHomology (ModuleCat.of R R) k ≅
       (cellPullbackPair p C n).singularHomology (ModuleCat.of R R) k :=

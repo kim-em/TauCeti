@@ -7,40 +7,46 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Triangulation.Chains
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordered triangulation and the cubical–simplicial comparison
 
 The sign-corrected ordered triangulation of raw cubical chains,
-`CubicalChain.orderedTriangulationChainMap`, and the normalization followed by the acyclic-models
-comparison `TauCeti.cubicalToSingular` are two natural chain maps from the raw cubical chains
-`TauCeti.rawCubicalChainComplex k` to the singular chains, agreeing on points. The raw cubical
-chains are free on the cubes (`TauCeti.rawCubicalModelPresentation`), so the method of acyclic
-models makes the two maps naturally homotopic (`TauCeti.orderedTriangulationHomotopy`), and they
-agree on homology. By naturality the homotopy carries cubes of a subspace to chains of the subspace,
-so for a pair `P` and a cube `c` sending the boundary of the cube into the subspace, the relative
-triangulation cycle `TopPair.orderedCycleOfCube k c hc` represents `(-1) ^ (m + 1)` times the image
-of the cubical class of `c` (`TopPair.singularCubicalHomologyIso_inv_homologyπ_cubicalCycleOfCube`).
+{name (full := TauCeti.CubicalChain.orderedTriangulationChainMap)}`CubicalChain.orderedTriangulationChainMap`,
+and the normalization followed by the acyclic-models comparison {name}`TauCeti.cubicalToSingular`
+are two natural chain maps from the raw cubical chains {name}`TauCeti.rawCubicalChainComplex` over
+$`k` to the singular chains, agreeing on points. The raw cubical chains are free on the cubes
+({name}`TauCeti.rawCubicalModelPresentation`), so the method of acyclic models makes the two maps
+naturally homotopic ({forward}`TauCeti.orderedTriangulationHomotopy`), and they agree on homology.
+By naturality the homotopy carries cubes of a subspace to chains of the subspace, so for a pair $`P`
+and a cube $`c` sending the boundary of the cube into the subspace, the relative triangulation cycle
+{forward}`TopPair.orderedCycleOfCube` of $`k`, $`c` and $`hc` represents $`(-1)^{m + 1}` times the
+image of the cubical class of $`c`
+({forward}`TopPair.singularCubicalHomologyIso_inv_homologyπ_cubicalCycleOfCube`).
 
 ## Main definitions
 
-* `TauCeti.orderedTriangulationNatTrans k`: the ordered triangulation as a natural chain map.
-* `TauCeti.orderedTriangulationHomotopy k X`: the natural homotopy from the triangulation to the
-  normalization followed by `TauCeti.cubicalToSingular`.
-* `TopPair.orderedCycleOfCube k c hc`: the triangulation of a cube sending the boundary of the cube
-  into the subspace, as a relative singular cycle.
+* {forward}`TauCeti.orderedTriangulationNatTrans` over $`k`: the ordered triangulation as a natural
+  chain map.
+* {forward}`TauCeti.orderedTriangulationHomotopy` over $`k` at $`X`: the natural homotopy from the
+  triangulation to the normalization followed by {name}`TauCeti.cubicalToSingular`.
+* {forward}`TopPair.orderedCycleOfCube` of $`k`, $`c` and $`hc`: the triangulation of a cube sending
+  the boundary of the cube into the subspace, as a relative singular cycle.
 
 ## Main results
 
-* `TauCeti.homologyMap_orderedTriangulationNatTrans_app`: on homology the triangulation is the
-  normalization followed by the inverse of `TauCeti.singularCubicalHomologyIso`.
-* `TopPair.singularCubicalHomologyIso_inv_homologyπ_cubicalCycleOfCube`: the relative form.
+* {forward}`TauCeti.homologyMap_orderedTriangulationNatTrans_app`: on homology the triangulation is
+  the normalization followed by the inverse of {name}`TauCeti.singularCubicalHomologyIso`.
+* {forward}`TopPair.singularCubicalHomologyIso_inv_homologyπ_cubicalCycleOfCube`: the relative form.
 
 ## References
 
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
-* S. Eilenberg and S. Mac Lane, *Acyclic models*, Amer. J. Math. 75 (1953).
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
+* S. Eilenberg and S. Mac Lane, _Acyclic models_, Amer. J. Math. 75 (1953).
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -56,7 +62,7 @@ namespace TauCeti
 
 variable (k : Type u) [Ring k]
 
-/-- The sign-corrected ordered triangulation `CubicalChain.orderedTriangulationChainMap`, as a
+/-- The sign-corrected ordered triangulation {name}`CubicalChain.orderedTriangulationChainMap`, as a
 natural chain map from the raw cubical chains to the simplicial singular chains. -/
 def orderedTriangulationNatTrans : rawCubicalChainComplex k ⟶ singularChains k where
   app X := CubicalChain.orderedTriangulationChainMap X (ModuleCat.of k k)
@@ -72,8 +78,8 @@ def orderedTriangulationNatTrans : rawCubicalChainComplex k ⟶ singularChains k
 
 variable {k}
 
-/-- The triangulation sends the raw chain of an `n`-cube to `(-1) ^ n` times its positive ordered
-triangulation. -/
+/-- The triangulation sends the raw chain of an {lean}`n`-cube to $`(-1)^n` times its positive
+ordered triangulation. -/
 @[simp]
 theorem orderedTriangulationNatTrans_app_f_rawCubicalChainOfCube {X : TopCat.{u}} {n : ℕ}
     (c : SingularCube X n) :
@@ -90,8 +96,8 @@ theorem orderedTriangulationNatTrans_app_f_rawCubicalChainOfCube {X : TopCat.{u}
 variable (k)
 
 /-- The ordered triangulation and the normalization followed by the acyclic-models comparison
-`TauCeti.cubicalToSingular` agree after augmentation in degree zero: both send a point cube to the
-point. -/
+{name}`TauCeti.cubicalToSingular` agree after augmentation in degree zero: both send a point cube to
+the point. -/
 theorem singularAugment_orderedTriangulationNatTrans (X : TopCat.{u})
     (x : ((rawCubicalChainComplex k).obj X).X 0) :
     singularAugment k X (((orderedTriangulationNatTrans k).app X).f 0 x) =
@@ -105,10 +111,10 @@ theorem singularAugment_orderedTriangulationNatTrans (X : TopCat.{u})
     singularAugment_cubicalToSingular]
   exact (NormalizedCubicalChain.augment_mk _ x).symm
 
-/-- **The ordered triangulation is naturally homotopic to the acyclic-models comparison**: on raw
-cubical chains, `CubicalChain.orderedTriangulationChainMap` is homotopic to the normalization
-followed by `TauCeti.cubicalToSingular`, by a homotopy natural in the space
-(`TauCeti.orderedTriangulationHomotopy_hom_naturality`). -/
+/-- *The ordered triangulation is naturally homotopic to the acyclic-models comparison*: on raw
+cubical chains, {name}`CubicalChain.orderedTriangulationChainMap` is homotopic to the normalization
+followed by {name}`TauCeti.cubicalToSingular`, by a homotopy natural in the space
+({forward}`TauCeti.orderedTriangulationHomotopy_hom_naturality`). -/
 def orderedTriangulationHomotopy (X : TopCat.{u}) :
     Homotopy ((orderedTriangulationNatTrans k).app X)
       ((rawCubicalChainComplexπ k ≫ cubicalToSingular k).app X) :=
@@ -117,16 +123,16 @@ def orderedTriangulationHomotopy (X : TopCat.{u}) :
 
 variable {k}
 
-/-- The homotopy `TauCeti.orderedTriangulationHomotopy` is natural. -/
+/-- The homotopy {name}`TauCeti.orderedTriangulationHomotopy` is natural. -/
 theorem orderedTriangulationHomotopy_hom_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (i j : ℕ) :
     ((rawCubicalChainComplex k).map f).f i ≫ (orderedTriangulationHomotopy k Y).hom i j =
       (orderedTriangulationHomotopy k X).hom i j ≫ ((singularChains k).map f).f j :=
   AcyclicModels.ModelPresentation.homotopy_hom_naturality _ _ _ _ _ f i j
 
 variable (k) in
-/-- **On homology the ordered triangulation is the cubical–simplicial comparison**: the map
+/-- *On homology the ordered triangulation is the cubical–simplicial comparison*: the map
 induced by the triangulation of raw cubes is the normalization followed by the inverse of
-`TauCeti.singularCubicalHomologyIso`. -/
+{name}`TauCeti.singularCubicalHomologyIso`. -/
 theorem homologyMap_orderedTriangulationNatTrans_app (X : TopCat.{u}) (n : ℕ) :
     HomologicalComplex.homologyMap ((orderedTriangulationNatTrans k).app X) n =
       HomologicalComplex.homologyMap ((rawCubicalChainComplexπ k).app X) n ≫
@@ -144,8 +150,8 @@ variable (k : Type u) [Ring k] {P : TopPair.{u}}
 
 /-! ### The relative triangulation cycle of a cube -/
 
-/-- The positive ordered triangulation of a singular cube of the ambient space of `P`, as a relative
-singular chain. -/
+/-- The positive ordered triangulation of a singular cube of the ambient space of {lean}`P`, as a
+relative singular chain. -/
 def orderedChainOfCube {m : ℕ} (c : SingularCube P.fst m) :
     (P.singularChainComplex (ModuleCat.of k k)).X m :=
   (singularRelπ k P).f m ((SingularCube.orderedChain c (ModuleCat.of k k)).hom 1)
@@ -199,7 +205,7 @@ theorem d_orderedChainOfCube {m : ℕ} {c : SingularCube P.fst (m + 1)}
 
 variable (k) in
 /-- The positive ordered triangulation of a cube sending the boundary of the cube into the
-subspace, as a relative singular cycle of `P`. -/
+subspace, as a relative singular cycle of {lean}`P`. -/
 def orderedCycleOfCube {m : ℕ} (c : SingularCube P.fst (m + 1))
     (hc : MapsTo c (Cube.boundary (Fin (m + 1))) (range P.map)) :
     (P.singularChainComplex (ModuleCat.of k k)).cycles (m + 1) :=
@@ -213,8 +219,8 @@ theorem iCycles_orderedCycleOfCube {m : ℕ} (c : SingularCube P.fst (m + 1))
       orderedChainOfCube k c :=
   HomologicalComplex.iCycles_moduleCatCyclesMk ..
 
-/-- The natural homotopy `TauCeti.orderedTriangulationHomotopy` carries a cube with values in the
-subspace to a chain vanishing in relative chains. -/
+/-- The natural homotopy {name}`TauCeti.orderedTriangulationHomotopy` carries a cube with values in
+the subspace to a chain vanishing in relative chains. -/
 private theorem singularRelπ_orderedTriangulationHomotopy_eq_zero {m : ℕ}
     {c : SingularCube P.fst m} (hc : range c ⊆ range P.map) :
     (singularRelπ k P).f (m + 1)
@@ -238,10 +244,10 @@ private theorem singularRelπ_orderedTriangulationHomotopy_eq_zero {m : ℕ}
   rw [hlift, hnat]
   exact ConcreteCategory.congr_hom h0 _
 
-/-- **The relative triangulation cycle represents the cubical class**: for a cube `c` of the
-ambient space of `P` sending the boundary of `Iᵐ⁺¹` into the subspace, the class of `c` in relative
-cubical homology, read in relative singular homology, is `(-1) ^ (m + 1)` times the class of its
-positive ordered triangulation. -/
+/-- *The relative triangulation cycle represents the cubical class*: for a cube {lean}`c` of the
+ambient space of {lean}`P` sending the boundary of $`I^{m+1}` into the subspace, the class of
+{lean}`c` in relative cubical homology, read in relative singular homology, is $`(-1)^{m + 1}` times
+the class of its positive ordered triangulation. -/
 theorem singularCubicalHomologyIso_inv_homologyπ_cubicalCycleOfCube {m : ℕ}
     (c : SingularCube P.fst (m + 1))
     (hc : MapsTo c (Cube.boundary (Fin (m + 1))) (range P.map)) :

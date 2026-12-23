@@ -9,53 +9,61 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Square
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 public import TauCeti.CategoryTheory.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cartesian nerve of a category with two classes of morphisms
 
-Let `C` be a category and `E₁`, `E₂` two classes of morphisms of `C`. A *cartesian grid* is a
-functor `F : ι × κ ⥤ C` out of a product of two preorders that sends the morphisms
-`(i, j) ⟶ (i', j)` into `E₁`, the morphisms `(i, j) ⟶ (i, j')` into `E₂`, and every rectangle
-with corners `(i, j)`, `(i, j')`, `(i', j)`, `(i', j')` to a pullback square
-`F (i, j) = F (i, j') ×_{F (i', j')} F (i', j)`.
+Let $`C` be a category and $`E_1`, $`E_2` two classes of morphisms of $`C`. A _cartesian grid_ is a
+functor $`F : \iota \times \kappa \to C` out of a product of two preorders that sends the morphisms
+$`(i, j) \longrightarrow (i', j)` into $`E_1`, the morphisms $`(i, j) \longrightarrow (i, j')` into
+$`E_2`, and every rectangle with corners $`(i, j)`, $`(i, j')`, $`(i', j)`, $`(i', j')` to a
+pullback square $`F(i, j) = F(i, j') \times_{F(i', j')} F(i', j)`.
 
-The *cartesian nerve* `δ*₂N(C)^cart_{E₁,E₂}` of Liu and Zheng is the simplicial set whose
-`n`-simplices are the cartesian grids `[n] × [n] ⥤ C`, a monotone map `θ : [m] → [n]` acting by
-precomposition with `θ × θ`. Restricting a grid to the diagonal `i ↦ (i, i)` is a map of
-simplicial sets `cartesianNerveToNerve` to the nerve of `C`. Liu and Zheng prove that it is a
-categorical equivalence when `C` has pullbacks, `E₁` and `E₂` are admissible (they contain the
-identities, are stable under base change, and for `p ∈ Eᵢ` one has `q ≫ p ∈ Eᵢ` if and only if
-`q ∈ Eᵢ`), and every morphism factors as a morphism of `E₂` followed by one of `E₁` (for instance
-proper maps and open immersions of schemes, by Nagata compactification). A functor out of the
-nerve of `C` can then be built from data on the grids, where the two classes of morphisms are
-handled separately; this is how six-functor formalisms are assembled from an exceptional
-pushforward defined separately on open immersions and on proper maps.
+The _cartesian nerve_ $`\delta^*_2 N(C)^{\mathrm{cart}}_{E_1, E_2}` of Liu and Zheng is the
+simplicial set whose $`n`-simplices are the cartesian grids $`[n] \times [n] \to C`, a monotone map
+$`\theta : [m] \to [n]` acting by precomposition with $`\theta \times \theta`. Restricting a grid to
+the diagonal $`i \mapsto (i, i)` is a map of simplicial sets
+{forward (full := TauCeti.cartesianNerveToNerve)}`cartesianNerveToNerve` to the nerve of $`C`. Liu
+and Zheng prove that it is a categorical equivalence when $`C` has pullbacks, $`E_1` and $`E_2` are
+admissible (they contain the identities, are stable under base change, and for $`p \in E_i` one has
+$`q \gg p \in E_i` if and only if $`q \in E_i`), and every morphism factors as a morphism of $`E_2`
+followed by one of $`E_1` (for instance proper maps and open immersions of schemes, by Nagata
+compactification). A functor out of the nerve of $`C` can then be built from data on the grids,
+where the two classes of morphisms are handled separately; this is how six-functor formalisms are
+assembled from an exceptional pushforward defined separately on open immersions and on proper maps.
 
 This file defines these objects and describes their low-dimensional simplices and their
-functoriality. When `E₁` and `E₂` contain the identities, the vertices of the cartesian nerve are
-the objects of `C`, and the map to the nerve is a bijection on vertices. An edge is a pullback
-square whose horizontal sides lie in `E₂` and whose vertical sides lie in `E₁`, and the map to the
-nerve sends it to the composite of its top and right sides. A functor that preserves pullbacks and
-carries `E₁` and `E₂` into classes `E₁'` and `E₂'` induces a map of cartesian nerves, compatibly
-with the map to the nerve.
+functoriality. When $`E_1` and $`E_2` contain the identities, the vertices of the cartesian nerve
+are the objects of $`C`, and the map to the nerve is a bijection on vertices. An edge is a pullback
+square whose horizontal sides lie in $`E_2` and whose vertical sides lie in $`E_1`, and the map to
+the nerve sends it to the composite of its top and right sides. A functor that preserves pullbacks
+and carries $`E_1` and $`E_2` into classes $`E_1'` and $`E_2'` induces a map of cartesian nerves,
+compatibly with the map to the nerve.
 
 ## Main declarations
 
-* `TauCeti.IsCartesianGrid E₁ E₂ F`: the functor `F : ι × κ ⥤ C` is a cartesian grid.
-* `TauCeti.cartesianNerve C E₁ E₂`: the cartesian nerve.
-* `TauCeti.cartesianNerveToNerve C E₁ E₂`: restriction to the diagonal, a map to `nerve C`.
-* `TauCeti.cartesianNerve.vertexEquiv`, `TauCeti.cartesianNerveToNerve_app_zero_bijective`: the
-  vertices are the objects of `C`.
-* `TauCeti.cartesianNerve.square`, `TauCeti.cartesianNerve.square_injective`: an edge is
-  determined by its square.
-* `TauCeti.cartesianNerve.edgeEquiv`, `TauCeti.cartesianNerveToNerve_app_one`: the edges are the
-  pullback squares with sides in `E₁` and `E₂`, sent to the composite of two sides.
-* `TauCeti.cartesianNerveMap`: the map of cartesian nerves induced by a functor, with
-  `TauCeti.cartesianNerveMap_comp_cartesianNerveToNerve` its compatibility with `nerveMap`.
+* {forward}`TauCeti.IsCartesianGrid` E₁ E₂ F: the functor $`F : \iota \times \kappa \to C` is a
+  cartesian grid.
+* {forward}`TauCeti.cartesianNerve` C E₁ E₂: the cartesian nerve.
+* {forward}`TauCeti.cartesianNerveToNerve` C E₁ E₂: restriction to the diagonal, a map to
+  $`\operatorname{nerve}(C)`.
+* {forward}`TauCeti.cartesianNerve.vertexEquiv`,
+  {forward}`TauCeti.cartesianNerveToNerve_app_zero_bijective`: the vertices are the objects of $`C`.
+* {forward}`TauCeti.cartesianNerve.square`, {forward}`TauCeti.cartesianNerve.square_injective`: an
+  edge is determined by its square.
+* {forward}`TauCeti.cartesianNerve.edgeEquiv`, {forward}`TauCeti.cartesianNerveToNerve_app_one`: the
+  edges are the pullback squares with sides in $`E_1` and $`E_2`, sent to the composite of two
+  sides.
+* {forward}`TauCeti.cartesianNerveMap`: the map of cartesian nerves induced by a functor, with
+  {forward}`TauCeti.cartesianNerveMap_comp_cartesianNerveToNerve` its compatibility with
+  {name (full := CategoryTheory.nerveMap)}`nerveMap`.
 
 ## References
 
-* Y. Liu, W. Zheng, *Gluing restricted nerves of ∞-categories*, arXiv:1211.5294, the simplicial
+* Y. Liu, W. Zheng, _Gluing restricted nerves of ∞-categories_, arXiv:1211.5294, the simplicial
   set before (0.1), the map (0.2) and Corollary 0.2.
 -/
 
@@ -71,16 +79,17 @@ section IsCartesianGrid
 
 variable {C : Type u} [Category.{v} C] (E₁ E₂ : MorphismProperty C)
 
-/-- A functor `F : ι × κ ⥤ C` out of a product of two preorders is an `(E₁, E₂)`-cartesian grid if
-it sends every morphism `(i, j) ⟶ (i', j)` into `E₁`, every morphism `(i, j) ⟶ (i, j')` into `E₂`,
-and every rectangle with corners `(i, j)`, `(i, j')`, `(i', j)` and `(i', j')`, for `i ≤ i'` and
-`j ≤ j'`, to a pullback square `F (i, j) = F (i, j') ×_{F (i', j')} F (i', j)`. -/
+/-- A functor {lean}`F : ι × κ ⥤ C` out of a product of two preorders is an $`(E_1, E_2)`-cartesian
+grid if it sends every morphism $`(i, j) \longrightarrow (i', j)` into {lean}`E₁`, every morphism
+$`(i, j) \longrightarrow (i, j')` into {lean}`E₂`, and every rectangle with corners $`(i, j)`,
+$`(i, j')`, $`(i', j)` and $`(i', j')`, for $`i \le i'` and $`j \le j'`, to a pullback square
+$`F(i, j) = F(i, j') \times_{F(i', j')} F(i', j)`. -/
 structure IsCartesianGrid {ι : Type w} {κ : Type w'} [Preorder ι] [Preorder κ] (F : ι × κ ⥤ C) :
     Prop where
-  /-- The morphisms in the first direction lie in `E₁`. -/
+  /-- The morphisms in the first direction lie in {lean}`E₁`. -/
   fst_mem : ∀ ⦃i i' : ι⦄ (hi : i ≤ i') (j : κ),
     E₁ (F.map ((homOfLE hi, 𝟙 j) : ((i, j) : ι × κ) ⟶ (i', j)))
-  /-- The morphisms in the second direction lie in `E₂`. -/
+  /-- The morphisms in the second direction lie in {lean}`E₂`. -/
   snd_mem : ∀ (i : ι) ⦃j j' : κ⦄ (hj : j ≤ j'),
     E₂ (F.map ((𝟙 i, homOfLE hj) : ((i, j) : ι × κ) ⟶ (i, j')))
   /-- Every rectangle is a pullback square. -/
@@ -110,8 +119,8 @@ lemma prod_comp {ι' : Type*} {κ' : Type*} [Preorder ι'] [Preorder κ'] {F : �
   snd_mem i _ _ hj := hF.snd_mem (f i) (hg hj)
   isPullback _ _ _ _ hi hj := hF.isPullback (hf hi) (hg hj)
 
-/-- A functor that preserves pullbacks and carries `E₁` and `E₂` into `E₁'` and `E₂'` sends
-`(E₁, E₂)`-cartesian grids to `(E₁', E₂')`-cartesian grids. -/
+/-- A functor that preserves pullbacks and carries {lean}`E₁` and {lean}`E₂` into {lean}`E₁'` and
+{lean}`E₂'` sends $`(E_1, E_2)`-cartesian grids to $`(E_1', E_2')`-cartesian grids. -/
 lemma map {D : Type*} [Category* D] {E₁' E₂' : MorphismProperty D} {F : ι × κ ⥤ C}
     (hF : IsCartesianGrid E₁ E₂ F) (G : C ⥤ D) [PreservesLimitsOfShape WalkingCospan G]
     (h₁ : E₁ ≤ E₁'.inverseImage G) (h₂ : E₂ ≤ E₂'.inverseImage G) :
@@ -120,8 +129,8 @@ lemma map {D : Type*} [Category* D] {E₁' E₂' : MorphismProperty D} {F : ι �
   snd_mem i _ _ hj := h₂ _ (hF.snd_mem i hj)
   isPullback _ _ _ _ hi hj := (hF.isPullback hi hj).map G
 
-/-- When `E₁` and `E₂` contain the identities, it suffices to check the conditions of a cartesian
-grid for strict inequalities: the degenerate morphisms are identities and the degenerate
+/-- When {lean}`E₁` and {lean}`E₂` contain the identities, it suffices to check the conditions of a
+cartesian grid for strict inequalities: the degenerate morphisms are identities and the degenerate
 rectangles have two identity sides. -/
 lemma of_lt {ι : Type w} {κ : Type w'} [PartialOrder ι] [PartialOrder κ]
     [E₁.ContainsIdentities] [E₂.ContainsIdentities] {F : ι × κ ⥤ C}
@@ -156,8 +165,8 @@ lemma of_lt {ι : Type w} {κ : Type w'} [PartialOrder ι] [PartialOrder κ]
 
 end IsCartesianGrid
 
-/-- A constant functor is a cartesian grid when `E₁` and `E₂` contain the identities: all its
-morphisms are identities, and a square of identities is a pullback square. -/
+/-- A constant functor is a cartesian grid when {lean}`E₁` and {lean}`E₂` contain the identities:
+all its morphisms are identities, and a square of identities is a pullback square. -/
 lemma isCartesianGrid_const [E₁.ContainsIdentities] [E₂.ContainsIdentities] (X : C) :
     IsCartesianGrid E₁ E₂ ((Functor.const (ι × κ)).obj X) where
   fst_mem _ _ _ _ := E₁.id_mem X
@@ -168,9 +177,10 @@ end IsCartesianGrid
 
 variable (C : Type u) [Category.{v} C] (E₁ E₂ : MorphismProperty C)
 
-/-- The cartesian nerve `δ*₂N(C)^cart_{E₁,E₂}` of a category `C` with classes of morphisms `E₁` and
-`E₂`: its `n`-simplices are the `(E₁, E₂)`-cartesian grids `F : [n] × [n] ⥤ C`, and a monotone
-map `θ : [m] → [n]` acts by precomposition with `θ × θ`. -/
+/-- The cartesian nerve $`\delta^*_2 N(C)^{\mathrm{cart}}_{E_1, E_2}` of a category {lean}`C` with
+classes of morphisms {lean}`E₁` and {lean}`E₂`: its $`n`-simplices are the $`(E_1, E_2)`-cartesian
+grids $`F : [n] \times [n] \to C`, and a monotone map $`\theta : [m] \to [n]` acts by precomposition
+with $`\theta \times \theta`. -/
 @[expose]
 def cartesianNerve : SSet.{max u v} where
   obj n := {F : Fin (n.unop.len + 1) × Fin (n.unop.len + 1) ⥤ C // IsCartesianGrid E₁ E₂ F}
@@ -180,8 +190,8 @@ def cartesianNerve : SSet.{max u v} where
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-- The map from the cartesian nerve to the nerve of `C`, restricting a grid `[n] × [n] ⥤ C` along
-the diagonal `i ↦ (i, i)`. -/
+/-- The map from the cartesian nerve to the nerve of {lean}`C`, restricting a grid
+$`[n] \times [n] \to C` along the diagonal $`i \mapsto (i, i)`. -/
 def cartesianNerveToNerve : cartesianNerve C E₁ E₂ ⟶ nerve C where
   app _ := TypeCat.ofHom fun F => Functor.diag _ ⋙ F.val
   naturality _ _ _ := rfl
@@ -207,8 +217,9 @@ section Vertex
 
 variable [E₁.ContainsIdentities] [E₂.ContainsIdentities]
 
-/-- When `E₁` and `E₂` contain the identities, the vertices of the cartesian nerve are the objects
-of `C`: a grid `[0] × [0] ⥤ C` is the constant grid at its unique value. -/
+/-- When {lean}`E₁` and {lean}`E₂` contain the identities, the vertices of the cartesian nerve are
+the objects of {lean}`C`: a grid $`[0] \times [0] \to C` is the constant grid at its unique value.
+-/
 def vertexEquiv : (cartesianNerve C E₁ E₂) _⦋0⦌ ≃ C where
   toFun F := F.val.obj (0, 0)
   invFun X := ⟨(Functor.const _).obj X, isCartesianGrid_const X⟩
@@ -238,16 +249,16 @@ end Vertex
 
 section Edge
 
-/-- The commutative square of `C` underlying an edge `F : [1] × [1] ⥤ C` of the cartesian nerve,
-with corners `F (0, 0)`, `F (0, 1)`, `F (1, 0)` and `F (1, 1)`: its top and bottom sides are the
-morphisms `(i, 0) ⟶ (i, 1)`, which lie in `E₂`, and its left and right sides the morphisms
-`(0, j) ⟶ (1, j)`, which lie in `E₁`. -/
+/-- The commutative square of {lean}`C` underlying an edge $`F : [1] \times [1] \to C` of the
+cartesian nerve, with corners $`F(0, 0)`, $`F(0, 1)`, $`F(1, 0)` and $`F(1, 1)`: its top and bottom
+sides are the morphisms $`(i, 0) \longrightarrow (i, 1)`, which lie in {lean}`E₂`, and its left and
+right sides the morphisms $`(0, j) \longrightarrow (1, j)`, which lie in {lean}`E₁`. -/
 @[expose, simps!]
 def square (F : (cartesianNerve C E₁ E₂) _⦋1⦌) : Square C :=
   Square.ofFunctor F.val
 
 /-- The square of an edge of the cartesian nerve is a pullback square whose top and bottom sides lie
-in `E₂` and whose left and right sides lie in `E₁`. -/
+in {lean}`E₂` and whose left and right sides lie in {lean}`E₁`. -/
 lemma square_spec (F : (cartesianNerve C E₁ E₂) _⦋1⦌) :
     E₂ (square F).f₁₂ ∧ E₁ (square F).f₁₃ ∧ E₁ (square F).f₂₄ ∧ E₂ (square F).f₃₄ ∧
       (square F).IsPullback :=
@@ -280,8 +291,9 @@ private lemma isCartesianGrid_toFunctor [E₁.ContainsIdentities] [E₂.Contains
 
 variable [E₁.ContainsIdentities] [E₂.ContainsIdentities]
 
-/-- When `E₁` and `E₂` contain the identities, the edges of the cartesian nerve are the pullback
-squares whose top and bottom sides lie in `E₂` and whose left and right sides lie in `E₁`. -/
+/-- When {lean}`E₁` and {lean}`E₂` contain the identities, the edges of the cartesian nerve are the
+pullback squares whose top and bottom sides lie in {lean}`E₂` and whose left and right sides lie in
+{lean}`E₁`. -/
 def edgeEquiv : (cartesianNerve C E₁ E₂) _⦋1⦌ ≃
     {sq : Square C // E₂ sq.f₁₂ ∧ E₁ sq.f₁₃ ∧ E₁ sq.f₂₄ ∧ E₂ sq.f₃₄ ∧ sq.IsPullback} where
   toFun F := ⟨square F, square_spec F⟩
@@ -313,20 +325,20 @@ end Edge
 
 end cartesianNerve
 
-/-- The vertex of the nerve given by a vertex of the cartesian nerve is its value at `(0, 0)`. -/
+/-- The vertex of the nerve given by a vertex of the cartesian nerve is its value at $`(0, 0)`. -/
 lemma nerveEquiv_cartesianNerveToNerve_app_zero (F : (cartesianNerve C E₁ E₂) _⦋0⦌) :
     nerveEquiv ((cartesianNerveToNerve C E₁ E₂).app (op ⦋0⦌) F) = F.val.obj (0, 0) :=
   (rfl)
 
-/-- When `E₁` and `E₂` contain the identities, the map from the cartesian nerve to the nerve is a
-bijection on vertices, both sides having the objects of `C` as vertices. -/
+/-- When {lean}`E₁` and {lean}`E₂` contain the identities, the map from the cartesian nerve to the
+nerve is a bijection on vertices, both sides having the objects of {lean}`C` as vertices. -/
 lemma cartesianNerveToNerve_app_zero_bijective [E₁.ContainsIdentities] [E₂.ContainsIdentities] :
     Function.Bijective ((cartesianNerveToNerve C E₁ E₂).app (op ⦋0⦌)) := by
   refine (Function.Bijective.of_comp_iff' nerveEquiv.bijective _).1 ?_
   exact cartesianNerve.vertexEquiv.bijective
 
 /-- The map to the nerve sends an edge of the cartesian nerve to the composite of the top and right
-sides of its square, a morphism of `E₂` followed by a morphism of `E₁`. -/
+sides of its square, a morphism of {lean}`E₂` followed by a morphism of {lean}`E₁`. -/
 lemma cartesianNerveToNerve_app_one (F : (cartesianNerve C E₁ E₂) _⦋1⦌) :
     (cartesianNerveToNerve C E₁ E₂).app (op ⦋1⦌) F =
       ComposableArrows.mk₁ ((cartesianNerve.square F).f₁₂ ≫ (cartesianNerve.square F).f₂₄) := by
@@ -338,8 +350,8 @@ section Functoriality
 variable {D D' : Type u} [Category.{v} D] [Category.{v} D'] {E₁' E₂' : MorphismProperty D}
   {E₁'' E₂'' : MorphismProperty D'}
 
-/-- A functor `G : C ⥤ D` that preserves pullbacks and carries `E₁` and `E₂` into `E₁'` and `E₂'`
-induces a map of cartesian nerves, composing grids with `G`. -/
+/-- A functor {lean}`G : C ⥤ D` that preserves pullbacks and carries {lean}`E₁` and {lean}`E₂` into
+{lean}`E₁'` and {lean}`E₂'` induces a map of cartesian nerves, composing grids with {lean}`G`. -/
 def cartesianNerveMap (G : C ⥤ D) [PreservesLimitsOfShape WalkingCospan G]
     (h₁ : E₁ ≤ E₁'.inverseImage G) (h₂ : E₂ ≤ E₂'.inverseImage G) :
     cartesianNerve C E₁ E₂ ⟶ cartesianNerve D E₁' E₂' where

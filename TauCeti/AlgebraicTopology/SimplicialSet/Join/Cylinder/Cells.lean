@@ -16,17 +16,22 @@ set_option doc.verso true
 # The cells of the join cylinder
 
 Let $`i : A \longrightarrow B` be a map of simplicial sets. For a map
-$`\sigma : K \longrightarrow B`, the _link_ of $`\sigma` is `A ×_B B_{σ/}`, the simplicial set of
-extensions of $`\sigma` to a join `K ⋆ Y ⟶ B` with a lift to $`A` of the restriction to $`Y`. It
-comes with a universal map `K ⋆ link σ ⟶ joinCylinder i` over $`\Delta[1]`, the _cell_ of $`\sigma`.
+$`\sigma : K \longrightarrow B`, the _link_ of $`\sigma` is $`A \times_B B_{\sigma/}`, the
+simplicial set of extensions of $`\sigma` to a join $`K \star Y \longrightarrow B` with a lift to
+$`A` of the restriction to $`Y`. It comes with a universal map
+$`K \star \operatorname{link}(\sigma) \longrightarrow \operatorname{joinCylinder}(i)` over
+$`\Delta[1]`, the _cell_ of $`\sigma`.
 
 The cells of the simplices of $`B` of dimension less than $`k`, together with $`A`, form the part
 {forward_lean (ns := SSet.joinCylinder.link)}`skel i k` of the join cylinder. These parts exhaust
 the join cylinder, and {forward_lean (ns := SSet.joinCylinder.link)}`skel i (k + 1)` is obtained
-from {forward_lean (ns := SSet.joinCylinder.link)}`skel i k` by gluing the cells `Δ[k] ⋆ link σ` for
-all the $`k`-simplices $`\sigma` of $`B`, degenerate ones included. The part of `Δ[k] ⋆ link σ`
-which is glued is `∂Δ[k] ⋆ link σ` if no operator {forward_lean}`SimplexCategory.bump j` fixes
-$`\sigma`. Otherwise it is the union of `∂Δ[k] ⋆ link σ` and `Δ[k] ⋆ degeneratePart σ`, where
+from {forward_lean (ns := SSet.joinCylinder.link)}`skel i k` by gluing the cells
+$`\Delta[k] \star \operatorname{link}(\sigma)` for all the $`k`-simplices $`\sigma` of $`B`,
+degenerate ones included. The part of $`\Delta[k] \star \operatorname{link}(\sigma)` which is glued
+is $`\partial\Delta[k] \star \operatorname{link}(\sigma)` if no operator
+{forward_lean}`SimplexCategory.bump j` fixes $`\sigma`. Otherwise it is the union of
+$`\partial\Delta[k] \star \operatorname{link}(\sigma)` and
+$`\Delta[k] \star \operatorname{degeneratePart}(\sigma)`, where
 {forward_lean (ns := SSet.joinCylinder.link)}`degeneratePart σ` is the union of the images of the
 idempotent endomorphisms of {forward_lean (ns := SSet.joinCylinder.link)}`link σ` induced by the
 operators $`\operatorname{bump}(j)` fixing $`\sigma`.
@@ -34,8 +39,8 @@ operators $`\operatorname{bump}(j)` fixing $`\sigma`.
 ## Main definitions
 
 * {forward_lean}`SSet.joinCylinder.link i σ`: the link of $`\sigma : K \longrightarrow B`.
-* {forward_lean}`SSet.joinCylinder.cell i σ`: the universal map from `K ⋆ link i σ` to the join
-  cylinder.
+* {forward_lean}`SSet.joinCylinder.cell i σ`: the universal map from
+  $`K \star \operatorname{link}(i, \sigma)` to the join cylinder.
 * {forward}`SSet.joinCylinder.link.toComma`: the restriction of the link of $`\sigma` to the comma
   simplicial set of a vertex of $`\sigma`.
 * {forward_lean}`SSet.joinCylinder.skel i k`: the union of $`A` and the cells of dimension less than
@@ -74,7 +79,7 @@ namespace SSet.joinCylinder
 
 variable {A B K K' K'' L Y : SSet.{u}} (i : A ⟶ B)
 
-/-- The link `A ×_B B_{σ/}` of a map $`\sigma : K \longrightarrow B`, with respect to
+/-- The link $`A \times_B B_{\sigma/}` of a map $`\sigma : K \longrightarrow B`, with respect to
 $`i : A \longrightarrow B`. For the constant map $`\Delta[0] \longrightarrow B` at a vertex $`b`,
 this is the comma simplicial set {forward_lean}`comma i b`. -/
 noncomputable def link (σ : K ⟶ B) : SSet.{u} := pullback i (coslice.π σ)
@@ -98,12 +103,13 @@ link of {lean}`σ`. -/
 noncomputable def coneMap : join K (link i σ) ⟶ B :=
   (coslice.homEquiv (toCoslice i σ)).val
 
-/-- The tautological map `K ⋆ link i σ ⟶ B` extends {lean}`σ`. -/
+/-- The tautological map {lean}`join K (link i σ) ⟶ B` extends {lean}`σ`. -/
 @[reassoc (attr := simp)]
 lemma inl_coneMap : join.inl _ _ ≫ coneMap i σ = σ :=
   (coslice.homEquiv (toCoslice i σ)).property
 
-/-- The restriction of the tautological map `K ⋆ link i σ ⟶ B` to the link lifts to {lean}`A`. -/
+/-- The restriction of the tautological map {lean}`join K (link i σ) ⟶ B` to the link lifts to
+{lean}`A`. -/
 @[reassoc (attr := simp)]
 lemma inr_coneMap : join.inr _ _ ≫ coneMap i σ = π i σ ≫ i := by
   rw [coneMap, ← coslice.comp_π, (isPullback i σ).w]
@@ -127,8 +133,8 @@ lemma inr_cell (σ : K ⟶ B) : join.inr _ _ ≫ cell i σ = link.π i σ ≫ in
 
 variable {i} {σ : K ⟶ B}
 
-/-- A map `K ⋆ Y ⟶ joinCylinder i` over $`\Delta[1]` restricting to {lean}`σ` on {lean}`K` factors
-through the cell of {lean}`σ`, by a map from {lean}`Y` to the link of {lean}`σ`. -/
+/-- A map {lean}`join K Y ⟶ joinCylinder i` over $`\Delta[1]` restricting to {lean}`σ` on {lean}`K`
+factors through the cell of {lean}`σ`, by a map from {lean}`Y` to the link of {lean}`σ`. -/
 lemma exists_map_comp_cell_eq {F : join K Y ⟶ joinCylinder i} (hF : F ≫ π i = join.π K Y)
     (hσ : join.inl _ _ ≫ F ≫ toBase i = σ) :
     ∃ ρ : Y ⟶ link i σ, join.map (𝟙 K) ρ ≫ cell i σ = F := by
@@ -301,8 +307,8 @@ lemma range_map_comp_cell_le_skel {k a : ℕ} (σ : Δ[k] ⟶ B) (u : ⦋a⦌ �
   exact (Subfunctor.range_comp_le _ _).trans (range_cell_le_skel k.lt_succ_self _)
 
 /-- For a simplex {lean}`x` of the join cylinder, either {lean}`x` lies in {lean}`A`, or the domain
-of {lean}`x` is identified over $`\Delta[1]` with a join `Δ[a] ⋆ Y`, where $`Y` is empty or a
-standard simplex. -/
+of {lean}`x` is identified over $`\Delta[1]` with a join $`\Delta[a] \star Y`, where $`Y` is empty
+or a standard simplex. -/
 lemma exists_presentation {n : ℕ} (x : Δ[n] ⟶ joinCylinder i) :
     (∃ a, a ≫ inr i = x) ∨ ∃ (a : ℕ) (Y : SSet.{u}) (e : Δ[n] ≅ join Δ[a] Y),
       e.hom ≫ join.π _ _ = x ≫ π i ∧ (¬ Y.Nonempty ∨ ∃ b, Y = Δ[b]) := by
@@ -333,8 +339,8 @@ private lemma comp_eq_of_map_comp_cell {k m : ℕ} {σ : Δ[k] ⟶ B} {σ' : Δ[
     (h : join.map (𝟙 _) ρ ≫ cell i σ = join.map v ρ' ≫ cell i σ') : v ≫ σ' = σ := by
   simpa using congr(join.inl _ _ ≫ $h ≫ toBase i).symm
 
-/-- The part `∂Δ[k] ⋆ link σ` of the cell of a {lean}`k`-simplex {lean}`σ` lies in
-{forward_lean}`skel i k`. -/
+/-- The part $`\partial\Delta[k] \star \operatorname{link}(\sigma)` of the cell of a
+{lean}`k`-simplex {lean}`σ` lies in {forward_lean}`skel i k`. -/
 lemma range_map_boundary_comp_cell_le_skel {k : ℕ} (σ : Δ[k] ⟶ B) :
     Subcomplex.range (join.map ∂Δ[k].ι (𝟙 _) ≫ cell i σ) ≤ skel i k := by
   rintro ⟨n⟩ _ ⟨z, rfl⟩
@@ -355,9 +361,9 @@ lemma range_map_boundary_comp_cell_le_skel {k : ℕ} (σ : Δ[k] ⟶ B) :
       ⟨yonedaEquiv e.hom, (yonedaEquiv_comp _ _).symm⟩
 
 /-- If a {lean}`k`-simplex {lean}`σ` is fixed by some operator $`\operatorname{bump}(j_0)`, then the
-part `Δ[k] ⋆ degeneratePart σ` of its cell lies in {forward_lean}`skel i k`. The assumption is
-needed when the degenerate part is empty, since the left factor $`\Delta[k]` of the cell need not
-lie in {forward_lean}`skel i k`. -/
+part $`\Delta[k] \star \operatorname{degeneratePart}(\sigma)` of its cell lies in
+{forward_lean}`skel i k`. The assumption is needed when the degenerate part is empty, since the left
+factor $`\Delta[k]` of the cell need not lie in {forward_lean}`skel i k`. -/
 lemma range_map_degeneratePart_comp_cell_le_skel {k : ℕ} {σ : Δ[k] ⟶ B} {j₀ : Fin k}
     (hj₀ : stdSimplex.map (SimplexCategory.bump j₀) ≫ σ = σ) :
     Subcomplex.range (join.map (𝟙 _) (degeneratePart (i := i) σ).ι ≫ cell i σ) ≤ skel i k := by
@@ -389,8 +395,8 @@ lemma range_map_degeneratePart_comp_cell_le_skel {k : ℕ} {σ : Δ[k] ⟶ B} {j
     ⟨yonedaEquiv e.hom, (yonedaEquiv_comp _ _).symm⟩
 
 /-- A simplex of the cell of a {lean}`k`-simplex {lean}`σ` which lies in {lean}`skel i k` is in
-`∂Δ[k] ⋆ link σ`, or some operator $`\operatorname{bump}(j)` fixes {lean}`σ` and the simplex is in
-`Δ[k] ⋆ degeneratePart σ`. -/
+$`\partial\Delta[k] \star \operatorname{link}(\sigma)`, or some operator $`\operatorname{bump}(j)`
+fixes {lean}`σ` and the simplex is in $`\Delta[k] \star \operatorname{degeneratePart}(\sigma)`. -/
 lemma mem_range_or_of_cell_app_mem_skel {k : ℕ} {σ : Δ[k] ⟶ B} {n : SimplexCategoryᵒᵖ}
     {z : (join Δ[k] (link i σ)).obj n} (hz : (cell i σ).app n z ∈ (skel i k).obj n) :
     z ∈ (Subcomplex.range (join.map ∂Δ[k].ι (𝟙 (link i σ)))).obj n ∨

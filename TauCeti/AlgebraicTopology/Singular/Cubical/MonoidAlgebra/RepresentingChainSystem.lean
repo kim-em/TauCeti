@@ -8,79 +8,85 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CellChainSystem
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of representing chain systems
 
-Let `P` be a finite set graded by `ind : P → ℤ`, with spaces `M x y`, subspaces `A x y ⊆ M x y`
-and composition maps `ι x z y : M x z × M z y → M x y`, as for `TauCeti.TwistingChainSystem`.
-In Morse theory `M x y` is the compactified space of trajectories from `x` to `y`, a manifold
-with corners of dimension `ind x - ind y - 1`, `A x y` is its boundary, and `μ x y` is its
-fundamental class relative to the boundary, a class of the relative homology
-`H_{ind x - ind y - 1}(M x y, A x y)`.
+Let $`P` be a finite set graded by $`\operatorname{ind} : P \to \mathbb{Z}`, with spaces $`M x y`,
+subspaces $`A x y \subseteq M x y` and composition maps
+$`\iota x z y : M x z \times M z y \to M x y`, as for {name}`TauCeti.TwistingChainSystem`. In Morse
+theory $`M x y` is the compactified space of trajectories from $`x` to $`y`, a manifold with corners
+of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`, $`A x y` is its boundary, and
+$`\mu x y` is its fundamental class relative to the boundary, a class of the relative homology
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M x y, A x y)`.
 
-A twisting chain system **represents** the classes `μ` when each chain `s x y` with
-`ind y < ind x` is a relative cycle of `(M x y, A x y)` whose class is `μ x y`
-(`TauCeti.TwistingChainSystem.IsRepresenting`). For fundamental classes these are the
-representing chain systems of Barraud and Cornea, whose push-forwards into the Moore loops of
-the base are the Barraud–Cornea twisting cocycle. In the same way, continuation chain systems
-(`TauCeti.ContinuationChainSystem.IsRepresenting`) and parametrized chain systems
-(`TauCeti.ParametrizedChainSystem.IsRepresenting`) represent classes of the spaces of
-continuation trajectories of a homotopy of Morse functions, of dimension `ind x - indQ y`, and of
-the spaces of trajectories of a one-parameter family of such homotopies, of dimension
-`ind x - indQ y + 1`. Their push-forwards are the continuation cocycles relating the
-Barraud–Cornea cocycles of two choices of data, and the parametrized cocycles showing that the
-resulting continuation maps do not depend on the homotopy, up to chain homotopy. Finally, cell
-chain systems (`TauCeti.CellChainSystem.IsRepresenting`) represent classes of the compactified
-unstable manifolds `U x` of the critical points, of dimension `ind x`, relative to their
-boundaries; their push-forwards into the Moore paths of the base solve the cocycle equation of the
-Barraud–Cornea cocycle, which is how the DG Morse complex with coefficients in the chains on a
-fibre is compared with the chains on the total space.
+A twisting chain system *represents* the classes $`\mu` when each chain $`s x y` with
+$`\operatorname{ind}(y) < \operatorname{ind}(x)` is a relative cycle of $`(M x y, A x y)` whose
+class is $`\mu x y` ({forward}`TauCeti.TwistingChainSystem.IsRepresenting`). For fundamental classes
+these are the representing chain systems of Barraud and Cornea, whose push-forwards into the Moore
+loops of the base are the Barraud–Cornea twisting cocycle. In the same way, continuation chain
+systems ({forward}`TauCeti.ContinuationChainSystem.IsRepresenting`) and parametrized chain systems
+({forward}`TauCeti.ParametrizedChainSystem.IsRepresenting`) represent classes of the spaces of
+continuation trajectories of a homotopy of Morse functions, of dimension
+$`\operatorname{ind}(x) - \operatorname{indQ}(y)`, and of the spaces of trajectories of a
+one-parameter family of such homotopies, of dimension
+$`\operatorname{ind}(x) - \operatorname{indQ}(y) + 1`. Their push-forwards are the continuation
+cocycles relating the Barraud–Cornea cocycles of two choices of data, and the parametrized cocycles
+showing that the resulting continuation maps do not depend on the homotopy, up to chain homotopy.
+Finally, cell chain systems ({forward}`TauCeti.CellChainSystem.IsRepresenting`) represent classes of
+the compactified unstable manifolds $`U x` of the critical points, of dimension
+$`\operatorname{ind}(x)`, relative to their boundaries; their push-forwards into the Moore paths of
+the base solve the cocycle equation of the Barraud–Cornea cocycle, which is how the DG Morse complex
+with coefficients in the chains on a fibre is compared with the chains on the total space.
 
 All four are constructed by the same induction on the dimension
-(`TauCeti.exists_forall_cubicalChainDifferential_eq_and_isRepresentingChain`): the boundary of
-each chain is prescribed by a sum `F s x y` of products of chains of smaller dimension. Once the
-chains of the pairs of smaller dimension are chosen, suppose that `F s x y` is a cycle of
-`A x y` whose class there is the image of `μ x y` under the connecting morphism
-`H_{m+1}(M x y, A x y) → H_m(A x y)`. Then the relative class lifts to a chain whose boundary is
-exactly `F s x y` (`TopPair.exists_boundary_eq_of_cubicalHomologyδ_eq`). When the composition
+({name}`TauCeti.exists_forall_cubicalChainDifferential_eq_and_isRepresentingChain`): the boundary of
+each chain is prescribed by a sum $`F s x y` of products of chains of smaller dimension. Once the
+chains of the pairs of smaller dimension are chosen, suppose that $`F s x y` is a cycle of
+$`A x y` whose class there is the image of $`\mu x y` under the connecting morphism
+$`H_{m+1}(M x y, A x y) \to H_m(A x y)`. Then the relative class lifts to a chain whose boundary is
+exactly $`F s x y` ({name}`TopPair.exists_boundary_eq_of_cubicalHomologyδ_eq`). When the composition
 maps are associative, the twisting, continuation, parametrized and cell sums are cycles of the
-ambient space (`TauCeti.cubicalChainDifferential_twistingChainSum`,
-`TauCeti.cubicalChainDifferential_continuationChainSum`,
-`TauCeti.cubicalChainDifferential_parametrizedChainSum`,
-`TauCeti.cubicalChainDifferential_cellChainSum`), so what has to be checked is that they
-are supported in the boundary and have the right class there. This **gluing condition** is the
+ambient space ({name}`TauCeti.cubicalChainDifferential_twistingChainSum`,
+{name}`TauCeti.cubicalChainDifferential_continuationChainSum`,
+{name}`TauCeti.cubicalChainDifferential_parametrizedChainSum`,
+{name}`TauCeti.cubicalChainDifferential_cellChainSum`), so what has to be checked is that they
+are supported in the boundary and have the right class there. This *gluing condition* is the
 only input: for fundamental classes of manifolds with corners whose boundary is glued from the
 products of the lower-dimensional spaces, it says that the signed sum of the products of
 fundamental chains of the faces is a fundamental cycle of the boundary, since the connecting
 morphism sends the fundamental class rel boundary to the fundamental class of the boundary. In
-dimension zero there is no condition: every class of `H₀` is represented by a `0`-chain, and the
+dimension zero there is no condition: every class of $`H_0` is represented by a $`0`-chain, and the
 prescribed boundary vanishes for degree reasons. A cell chain system is a family indexed by the
-cells alone, which the induction treats as the pairs `(x, ())`.
+cells alone, which the induction treats as the pairs $`(x, ())`.
 
 ## Main definitions
 
-* `TauCeti.TwistingChainSystem.IsRepresenting`,
-  `TauCeti.ContinuationChainSystem.IsRepresenting`,
-  `TauCeti.ParametrizedChainSystem.IsRepresenting`, `TauCeti.CellChainSystem.IsRepresenting`: a
-  twisting, continuation, parametrized or cell chain system whose chains represent prescribed
-  relative classes, in the sense of `TauCeti.IsRepresentingChain`.
+* {forward}`TauCeti.TwistingChainSystem.IsRepresenting`,
+  {forward}`TauCeti.ContinuationChainSystem.IsRepresenting`,
+  {forward}`TauCeti.ParametrizedChainSystem.IsRepresenting`,
+  {forward}`TauCeti.CellChainSystem.IsRepresenting`: a twisting, continuation, parametrized or cell
+  chain system whose chains represent prescribed relative classes, in the sense of
+  {name}`TauCeti.IsRepresentingChain`.
 
 ## Main results
 
-* `TauCeti.TwistingChainSystem.exists_isRepresenting`,
-  `TauCeti.ContinuationChainSystem.exists_isRepresenting`,
-  `TauCeti.ParametrizedChainSystem.exists_isRepresenting`,
-  `TauCeti.CellChainSystem.exists_isRepresenting`: under the gluing condition, a twisting,
+* {forward}`TauCeti.TwistingChainSystem.exists_isRepresenting`,
+  {forward}`TauCeti.ContinuationChainSystem.exists_isRepresenting`,
+  {forward}`TauCeti.ParametrizedChainSystem.exists_isRepresenting`,
+  {forward}`TauCeti.CellChainSystem.exists_isRepresenting`: under the gluing condition, a twisting,
   continuation, parametrized or cell chain system representing the prescribed classes exists.
-* `TauCeti.TwistingChainSystem.exists_isRepresenting_of_sub_le_one`: when all index differences
-  are at most one, every family of classes is represented.
-* `TauCeti.TwistingChainSystem.IsRepresenting.map`: the push-forward of a representing chain
-  system along maps of pairs represents the images of the classes.
+* {forward}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_sub_le_one`: when all index
+  differences are at most one, every family of classes is represented.
+* {forward}`TauCeti.TwistingChainSystem.IsRepresenting.map`: the push-forward of a representing
+  chain system along maps of pairs represents the images of the classes.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5–7.
@@ -110,11 +116,11 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → TopCat.{u}}
 namespace TwistingChainSystem
 
 variable (A) in
-/-- A twisting chain system **represents** the classes `μ x y` of the relative cubical homology
-`H_{ind x - ind y - 1}(M x y, A x y)` when the chain of every pair `(x, y)` with `ind y < ind x`
-represents `μ x y`. When `A x y` is the boundary of a manifold with corners `M x y` and
-`μ x y` is its fundamental class rel boundary, this is a representing chain system of
-Barraud and Cornea. -/
+/-- A twisting chain system *represents* the classes $`\mu x y` of the relative cubical homology
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M x y, A x y)` when the chain of every pair
+$`(x, y)` with $`\operatorname{ind}(y) < \operatorname{ind}(x)` represents $`\mu x y`. When $`A x y`
+is the boundary of a manifold with corners $`M x y` and $`\mu x y` is its fundamental class rel
+boundary, this is a representing chain system of Barraud and Cornea. -/
 def IsRepresenting (S : TwistingChainSystem ind ι k)
     (μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homology
       (ind x - ind y - 1).toNat) : Prop :=
@@ -131,20 +137,21 @@ end TwistingChainSystem
 variable {μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homology
   (ind x - ind y - 1).toNat}
 
-/-- **Existence of representing chain systems.** Let `μ x y` be classes of the relative cubical
-homology `H_{ind x - ind y - 1}(M x y, A x y)` satisfying the **gluing condition**: whenever a
-family of chains `s` of the cohomological degrees `ind y - ind x + 1` satisfies the twisting
-equation and represents the classes `μ` on the pairs of index difference less than that of
-`(x, y)`, where `ind x - ind y = m + 2`, its twisting sum at `(x, y)` is the image of an
-`m`-cycle of `A x y` whose class is the image of `μ x y` under the connecting morphism
-`H_{m+1}(M x y, A x y) → H_m(A x y)`. Then some twisting chain system represents the classes
-`μ`.
+/-- *Existence of representing chain systems.* Let $`\mu x y` be classes of the relative cubical
+homology $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M x y, A x y)` satisfying the
+*gluing condition*: whenever a family of chains $`s` of the cohomological degrees
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1` satisfies the twisting equation and represents
+the classes {lean}`μ` on the pairs of index difference less than that of $`(x, y)`, where
+$`\operatorname{ind}(x) - \operatorname{ind}(y) = m + 2`, its twisting sum at $`(x, y)` is the image
+of an $`m`-cycle of $`A x y` whose class is the image of $`\mu x y` under the connecting morphism
+$`H_{m+1}(M x y, A x y) \to H_m(A x y)`. Then some twisting chain system represents the classes
+{lean}`μ`.
 
-In index difference one no condition is needed. For associative composition maps the twisting
-sum is a cycle of `M x y` (`TauCeti.cubicalChainDifferential_twistingChainSum`), and for
-fundamental classes rel boundary of manifolds with corners, the gluing condition says that the
-signed sum of the products of the fundamental chains of the boundary faces `M x z × M z y` is a
-fundamental cycle of the boundary `A x y`. -/
+In index difference one no condition is needed. For associative composition maps the twisting sum is
+a cycle of $`M x y` ({name}`TauCeti.cubicalChainDifferential_twistingChainSum`), and for fundamental
+classes rel boundary of manifolds with corners, the gluing condition says that the signed sum of the
+products of the fundamental chains of the boundary faces $`M x z \times M z y` is a fundamental
+cycle of the boundary $`A x y`. -/
 theorem TwistingChainSystem.exists_isRepresenting
     (hglue : ∀ (s : ∀ x y, normalizedCubicalChainAlgebra (M x y) k) (x y : P) (m : ℕ)
       (hm : ind x - ind y = m + 2),
@@ -170,7 +177,7 @@ theorem TwistingChainSystem.exists_isRepresenting
   exact ⟨⟨s, hs, fun x y ↦ (h x y).1⟩, fun x y hxy ↦ (h x y).2 (by omega)⟩
 
 /-- When all index differences are at most one, every family of classes of
-`H₀(M x y, A x y)` is represented by a twisting chain system: the gluing condition is vacuous. -/
+$`H_0(M x y, A x y)` is represented by a twisting chain system: the gluing condition is vacuous. -/
 theorem TwistingChainSystem.exists_isRepresenting_of_sub_le_one
     (hind : ∀ x y, ind x - ind y ≤ 1) :
     ∃ S : TwistingChainSystem ind ι k, S.IsRepresenting A μ :=
@@ -178,11 +185,11 @@ theorem TwistingChainSystem.exists_isRepresenting_of_sub_le_one
     have := hind x y
     omega
 
-/-- **Push-forward of a representing chain system.** If `S` represents the classes `μ` of the
-pairs `(M x y, A x y)`, and the maps `g x y : M x y → M' x y`, compatible with the composition
-maps, carry `A x y` into `A' x y`, then the push-forward of `S` along `g`
-(`TauCeti.TwistingChainSystem.map`) represents the images of the classes `μ` in the relative
-homology of the pairs `(M' x y, A' x y)`. -/
+/-- *Push-forward of a representing chain system.* If {lean}`S` represents the classes {lean}`μ` of
+the pairs {lean}`(M x y, A x y)`, and the maps {lean}`g x y : M x y → M' x y`, compatible with the
+composition maps, carry {lean}`A x y` into {lean}`A' x y`, then the push-forward of {lean}`S` along
+{lean}`g` ({name}`TauCeti.TwistingChainSystem.map`) represents the images of the classes {lean}`μ`
+in the relative homology of the pairs {lean}`(M' x y, A' x y)`. -/
 theorem TwistingChainSystem.IsRepresenting.map {M' : P → P → TopCat.{u}}
     {ι' : ∀ x y z, C(M' x y × M' y z, M' x z)} {A' : ∀ x y, Set (M' x y)}
     {g : ∀ x y, C(M x y, M' x y)}
@@ -213,12 +220,12 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type*}
 namespace ContinuationChainSystem
 
 variable (A) in
-/-- A continuation chain system **represents** the classes `μ x y` of the relative cubical
-homology `H_{ind x - indQ y}(N x y, A x y)` when the chain of every pair `(x, y)` with
-`indQ y ≤ ind x` represents `μ x y`. When `A x y` is the boundary of a manifold with corners
-`N x y` of continuation trajectories and `μ x y` is its fundamental class rel boundary, the
-push-forwards of these chains form the continuation cocycle between the Barraud–Cornea cocycles
-of the two ends of the homotopy. -/
+/-- A continuation chain system *represents* the classes $`\mu x y` of the relative cubical homology
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N x y, A x y)` when the chain of every pair
+$`(x, y)` with $`\operatorname{indQ}(y) \le \operatorname{ind}(x)` represents $`\mu x y`. When
+$`A x y` is the boundary of a manifold with corners $`N x y` of continuation trajectories and
+$`\mu x y` is its fundamental class rel boundary, the push-forwards of these chains form the
+continuation cocycle between the Barraud–Cornea cocycles of the two ends of the homotopy. -/
 def IsRepresenting (T : ContinuationChainSystem κ κ' S S')
     (μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homology
       (ind x - indQ y).toNat) : Prop :=
@@ -236,21 +243,22 @@ variable {μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homol
   (ind x - indQ y).toNat}
 
 variable (κ κ' S S') in
-/-- **Existence of representing continuation chain systems.** Let `S` and `S'` be twisting chain
-systems and let `μ x y` be classes of the relative cubical homology
-`H_{ind x - indQ y}(N x y, A x y)` satisfying the **gluing condition**: whenever a family of
-chains `ν` of the cohomological degrees `indQ y - ind x` satisfies the continuation equation and
-represents the classes `μ` on the pairs of index difference less than that of `(x, y)`, where
-`ind x - indQ y = m + 1`, its continuation sum at `(x, y)` is the image of an `m`-cycle of
-`A x y` whose class is the image of `μ x y` under the connecting morphism
-`H_{m+1}(N x y, A x y) → H_m(A x y)`. Then some continuation chain system from `S` to `S'`
-represents the classes `μ`.
+/-- *Existence of representing continuation chain systems.* Let {lean}`S` and {lean}`S'` be twisting
+chain systems and let $`\mu x y` be classes of the relative cubical homology
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y)}(N x y, A x y)` satisfying the *gluing
+condition*: whenever a family of chains $`\nu` of the cohomological degrees
+$`\operatorname{indQ}(y) - \operatorname{ind}(x)` satisfies the continuation equation and represents
+the classes {lean}`μ` on the pairs of index difference less than that of $`(x, y)`, where
+$`\operatorname{ind}(x) - \operatorname{indQ}(y) = m + 1`, its continuation sum at $`(x, y)` is the
+image of an $`m`-cycle of $`A x y` whose class is the image of $`\mu x y` under the connecting
+morphism $`H_{m+1}(N x y, A x y) \to H_m(A x y)`. Then some continuation chain system from {lean}`S`
+to {lean}`S'` represents the classes {lean}`μ`.
 
-In index difference zero no condition is needed. For associative composition maps the
-continuation sum is a cycle of `N x y` (`TauCeti.cubicalChainDifferential_continuationChainSum`),
-and for fundamental classes rel boundary of manifolds with corners, the gluing condition says that
-the signed sum of the products of the chains of the boundary faces `M x z × N z y` and
-`N x z × M' z y` is a fundamental cycle of the boundary `A x y`. -/
+In index difference zero no condition is needed. For associative composition maps the continuation
+sum is a cycle of $`N x y` ({name}`TauCeti.cubicalChainDifferential_continuationChainSum`), and for
+fundamental classes rel boundary of manifolds with corners, the gluing condition says that the
+signed sum of the products of the chains of the boundary faces $`M x z \times N z y` and
+$`N x z \times M' z y` is a fundamental cycle of the boundary $`A x y`. -/
 theorem ContinuationChainSystem.exists_isRepresenting
     (hglue : ∀ (ν : ∀ x y, normalizedCubicalChainAlgebra (N x y) k) (x : P) (y : Q) (m : ℕ)
       (hm : ind x - indQ y = m + 1),
@@ -297,12 +305,13 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type*}
 namespace ParametrizedChainSystem
 
 variable (A) in
-/-- A parametrized chain system **represents** the classes `μ x y` of the relative cubical
-homology `H_{ind x - indQ y + 1}(H x y, A x y)` when the chain of every pair `(x, y)` with
-`indQ y ≤ ind x + 1` represents `μ x y`. When `A x y` is the boundary of a manifold with corners
-`H x y` of trajectories of a one-parameter family of homotopies and `μ x y` is its fundamental
-class rel boundary, the push-forwards of these chains form the parametrized cocycle between the
-continuation cocycles of the two ends of the family. -/
+/-- A parametrized chain system *represents* the classes $`\mu x y` of the relative cubical homology
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y) + 1}(H x y, A x y)` when the chain of every pair
+$`(x, y)` with $`\operatorname{indQ}(y) \le \operatorname{ind}(x) + 1` represents $`\mu x y`. When
+$`A x y` is the boundary of a manifold with corners $`H x y` of trajectories of a one-parameter
+family of homotopies and $`\mu x y` is its fundamental class rel boundary, the push-forwards of
+these chains form the parametrized cocycle between the continuation cocycles of the two ends of the
+family. -/
 def IsRepresenting (η : ParametrizedChainSystem κH κH' j₀ j₁ T₀ T₁)
     (μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homology
       (ind x - indQ y + 1).toNat) : Prop :=
@@ -321,23 +330,24 @@ variable {μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homol
   (ind x - indQ y + 1).toNat}
 
 variable (κH κH' j₀ j₁ T₀ T₁) in
-/-- **Existence of representing parametrized chain systems.** Let `T₀` and `T₁` be continuation
-chain systems and let `μ x y` be classes of the relative cubical homology
-`H_{ind x - indQ y + 1}(H x y, A x y)` satisfying the **gluing condition**: whenever a family of
-chains `h` of the cohomological degrees `indQ y - ind x - 1` satisfies the parametrized equation
-and represents the classes `μ` on the pairs of index difference less than that of `(x, y)`, where
-`ind x - indQ y = m`, its parametrized sum at `(x, y)` is the image of an `m`-cycle of `A x y`
-whose class is the image of `μ x y` under the connecting morphism
-`H_{m+1}(H x y, A x y) → H_m(A x y)`. Then some parametrized chain system between `T₀` and `T₁`
-represents the classes `μ`.
+/-- *Existence of representing parametrized chain systems.* Let {lean}`T₀` and {lean}`T₁` be
+continuation chain systems and let $`\mu x y` be classes of the relative cubical homology
+$`H_{\operatorname{ind}(x) - \operatorname{indQ}(y) + 1}(H x y, A x y)` satisfying the *gluing
+condition*: whenever a family of chains $`h` of the cohomological degrees
+$`\operatorname{indQ}(y) - \operatorname{ind}(x) - 1` satisfies the parametrized equation and
+represents the classes {lean}`μ` on the pairs of index difference less than that of $`(x, y)`, where
+$`\operatorname{ind}(x) - \operatorname{indQ}(y) = m`, its parametrized sum at $`(x, y)` is the
+image of an $`m`-cycle of $`A x y` whose class is the image of $`\mu x y` under the connecting
+morphism $`H_{m+1}(H x y, A x y) \to H_m(A x y)`. Then some parametrized chain system between
+{lean}`T₀` and {lean}`T₁` represents the classes {lean}`μ`.
 
-In index difference `-1` no condition is needed. For associative composition maps compatible with
-the inclusions `j₀` and `j₁`, the parametrized sum is a cycle of `H x y`
-(`TauCeti.cubicalChainDifferential_parametrizedChainSum`), and for fundamental classes rel
-boundary of manifolds with corners, the gluing condition says that the images of the
-continuation chains of the two ends, together with the signed sum of the products of the chains of
-the boundary faces `M x z × H z y` and `H x z × M' z y`, form a fundamental cycle of the boundary
-`A x y`. -/
+In index difference $`-1` no condition is needed. For associative composition maps compatible with
+the inclusions {lean}`j₀` and {lean}`j₁`, the parametrized sum is a cycle of $`H x y`
+({name}`TauCeti.cubicalChainDifferential_parametrizedChainSum`), and for fundamental classes rel
+boundary of manifolds with corners, the gluing condition says that the images of the continuation
+chains of the two ends, together with the signed sum of the products of the chains of the boundary
+faces $`M x z \times H z y` and $`H x z \times M' z y`, form a fundamental cycle of the boundary
+$`A x y`. -/
 theorem ParametrizedChainSystem.exists_isRepresenting
     (hglue : ∀ (h : ∀ x y, normalizedCubicalChainAlgebra (H x y) k) (x : P) (y : Q) (m : ℕ)
       (hm : ind x - indQ y = m),
@@ -378,11 +388,12 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type*}
 namespace CellChainSystem
 
 variable (B) in
-/-- A cell chain system **represents** the classes `ν x` of the relative cubical homology
-`H_{ind x}(U x, B x)` when the chain of every cell `x` with `0 ≤ ind x` represents `ν x`. When
-`U x` is the compactified unstable manifold of a critical point `x` of a Morse function, `B x` its
-boundary and `ν x` its fundamental class rel boundary, the push-forwards of these chains to the
-Moore paths of the manifold solve the cocycle equation of the Barraud–Cornea cocycle. -/
+/-- A cell chain system *represents* the classes $`\nu x` of the relative cubical homology
+$`H_{\operatorname{ind}(x)}(U x, B x)` when the chain of every cell $`x` with
+$`0 \le \operatorname{ind}(x)` represents $`\nu x`. When $`U x` is the compactified unstable
+manifold of a critical point $`x` of a Morse function, $`B x` its boundary and $`\nu x` its
+fundamental class rel boundary, the push-forwards of these chains to the Moore paths of the manifold
+solve the cocycle equation of the Barraud–Cornea cocycle. -/
 def IsRepresenting (C : CellChainSystem κ S)
     (ν : ∀ x, ((TopPair.ofSubset (B x)).cubicalChainComplex k).homology (ind x).toNat) : Prop :=
   ∀ x, 0 ≤ ind x → IsRepresentingChain (C.chain x) (ν x)
@@ -397,18 +408,20 @@ end CellChainSystem
 variable {ν : ∀ x, ((TopPair.ofSubset (B x)).cubicalChainComplex k).homology (ind x).toNat}
 
 variable (κ S) in
-/-- **Existence of representing cell chain systems.** Let `S` be a twisting chain system and let
-`ν x` be classes of the relative cubical homology `H_{ind x}(U x, B x)` satisfying the **gluing
-condition**: whenever a family of chains `σ` of the cohomological degrees `-ind x` satisfies the
-equation `∂ σ y = Σ_z κ_* (s y z × σ z)` of a cell chain system and represents the classes `ν` at
-the cells `y` of smaller index than `x`, where `ind x = m + 1`, its cell sum at `x` is the image of
-an `m`-cycle of `B x` whose class is the image of `ν x` under the connecting morphism
-`H_{m+1}(U x, B x) → H_m(B x)`. Then some cell chain system over `S` represents the classes `ν`.
+/-- *Existence of representing cell chain systems.* Let {lean}`S` be a twisting chain system and let
+$`\nu x` be classes of the relative cubical homology $`H_{\operatorname{ind}(x)}(U x, B x)`
+satisfying the *gluing condition*: whenever a family of chains $`\sigma` of the cohomological
+degrees $`-\operatorname{ind}(x)` satisfies the equation
+$`\partial \sigma y = \sum_z \kappa_*(s y z \times \sigma z)` of a cell chain system and represents
+the classes {lean}`ν` at the cells $`y` of smaller index than $`x`, where
+$`\operatorname{ind}(x) = m + 1`, its cell sum at $`x` is the image of an $`m`-cycle of $`B x` whose
+class is the image of $`\nu x` under the connecting morphism $`H_{m+1}(U x, B x) \to H_m(B x)`. Then
+some cell chain system over {lean}`S` represents the classes {lean}`ν`.
 
 In index zero no condition is needed. For associative composition maps the cell sum is a cycle of
-`U x` (`TauCeti.cubicalChainDifferential_cellChainSum`), and for fundamental classes rel boundary
-of manifolds with corners, the gluing condition says that the sum of the products of the chains of
-the boundary faces `M x y × U y` is a fundamental cycle of the boundary `B x`. -/
+$`U x` ({name}`TauCeti.cubicalChainDifferential_cellChainSum`), and for fundamental classes rel
+boundary of manifolds with corners, the gluing condition says that the sum of the products of the
+chains of the boundary faces $`M x y \times U y` is a fundamental cycle of the boundary $`B x`. -/
 theorem CellChainSystem.exists_isRepresenting
     (hglue : ∀ (σ : ∀ x, normalizedCubicalChainAlgebra (U x) k) (x : P) (m : ℕ)
       (hm : ind x = m + 1),

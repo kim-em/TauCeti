@@ -10,21 +10,24 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Fibration
 public import TauCeti.CategoryTheory.Adhesive.PullbackHom
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 
+set_option doc.verso true
+
 /-!
 # Trivial fibrations of based mapping simplicial sets
 
 The based pullback-hom corner
-`Map_*(X,E) ⟶ Map_*(A,E) ×[Map_*(A,B)] Map_*(X,B)` lifts against every
-simplicial monomorphism in either of the following cases:
+$`\operatorname{Map}_*(X,E) \to \operatorname{Map}_*(A,E) \times_{\operatorname{Map}_*(A,B)} \operatorname{Map}_*(X,B)`
+lifts against every simplicial monomorphism in either of the following cases:
 
-* `A ⟶ X` is anodyne and `E ⟶ B` is a Kan fibration;
-* `A ⟶ X` is a monomorphism and `E ⟶ B` lifts against all monomorphisms.
+* $`A \longrightarrow X` is anodyne and $`E \longrightarrow B` is a Kan fibration;
+* $`A \longrightarrow X` is a monomorphism and $`E \longrightarrow B` lifts against all
+  monomorphisms.
 
-These are the two trivial-fibration lifting statements of the simplicial
-mapping-space axiom. The conditions refer to the underlying simplicial sets;
-no model-category instance or identification of arbitrary weak equivalences
-with anodyne extensions is assumed. The corners are native
-`Functor.PullbackObjObj` objects for the based internal hom.
+These are the two trivial-fibration lifting statements of the simplicial mapping-space axiom. The
+conditions refer to the underlying simplicial sets; no model-category instance or identification of
+arbitrary weak equivalences with anodyne extensions is assumed. The corners are native
+{name (full := CategoryTheory.Functor.PullbackObjObj)}`Functor.PullbackObjObj` objects for the based
+internal hom.
 
 In particular, restriction along an anodyne based map into a Kan complex is a
 trivial fibration, and based mapping objects preserve trivial fibrations in
@@ -32,15 +35,15 @@ the target. All assertions hold for arbitrary simplicial parameter objects,
 not just vertices or horns.
 
 The proof uses the unpointed corner results and
-`PointedSSet.hasLiftingProperty_pullbackObjObjπ`: the prescribed restriction
-to the based source forces an unpointed lift to preserve the basepoint.
-The unpointed results reuse Mathlib's parametrized adjunction and Jack McKoen's
-adhesive pushout-product theorem, together with the anodyne pushout-product
-theorem of Joël Riou and Jack McKoen.
+{name (full := TauCeti.PointedSSet.hasLiftingProperty_pullbackObjObjπ)}`PointedSSet.hasLiftingProperty_pullbackObjObjπ`:
+the prescribed restriction to the based source forces an unpointed lift to preserve the basepoint.
+The unpointed results reuse Mathlib's parametrized adjunction and Jack McKoen's adhesive
+pushout-product theorem, together with the anodyne pushout-product theorem of Joël Riou and Jack
+McKoen.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter I.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter I.
 -/
 
 public section

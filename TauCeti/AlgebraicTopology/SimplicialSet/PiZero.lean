@@ -9,31 +9,37 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Homoto
 public import Mathlib.AlgebraicTopology.SimplicialSet.PiZero
 public import TauCeti.AlgebraicTopology.Quasicategory.Core
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of simplicial sets
 
-Complements to Mathlib's connected components `SSet.π₀` of a simplicial set. Homotopic maps
-induce the same map on connected components (`SSet.Homotopy.mapπ₀_eq`), so the comparison maps
-of a simplicial homotopy equivalence induce mutually inverse bijections on them. The connected
-components of a discrete simplicial set are its vertices (`SSet.constπ₀Equiv`), lifting a simplicial
-set to a larger universe does not change its connected components (`SSet.π₀UliftEquiv`), and a
-simplicial set whose vertices form a `w`-small type has `w`-small connected components.
+Complements to Mathlib's connected components {name}`SSet.π₀` of a simplicial set. Homotopic maps
+induce the same map on connected components ({forward}`SSet.Homotopy.mapπ₀_eq`), so the comparison
+maps of a simplicial homotopy equivalence induce mutually inverse bijections on them. The connected
+components of a discrete simplicial set are its vertices ({forward}`SSet.constπ₀Equiv`), lifting a
+simplicial set to a larger universe does not change its connected components
+({forward}`SSet.π₀UliftEquiv`), and a simplicial set whose vertices form a $`w`-small type has
+$`w`-small connected components.
 
-Homotopic maps `X ⟶ Z` lie in the same connected component of the simplicial set
-`Fun(X, Z)` of maps, and when `Z` is a Kan complex the converse holds
-(`SSet.π₀_mk_ihomObj₀Equiv_symm_eq_iff`), so that homotopy of maps into a Kan complex is
-symmetric and transitive (`SSet.Homotopy.nonempty_symm`, `SSet.Homotopy.nonempty_trans`).
+Homotopic maps $`X \longrightarrow Z` lie in the same connected component of the simplicial set
+$`\operatorname{Fun}(X, Z)` of maps, and when $`Z` is a Kan complex the converse holds
+({forward}`SSet.π₀_mk_ihomObj₀Equiv_symm_eq_iff`), so that homotopy of maps into a Kan complex is
+symmetric and transitive ({forward}`SSet.Homotopy.nonempty_symm`,
+{forward}`SSet.Homotopy.nonempty_trans`).
 
-Connected components commute with finite products: two vertices of `X ⊗ Y` lie in the same
-component exactly when both of their coordinates do (`SSet.π₀ProdEquiv`). Hence the functor
-`SSet.π₀Functor` preserves finite products and is monoidal for the Cartesian monoidal structures,
-with `μ` sending a pair of components to the component of the pair (`SSet.μ_π₀Functor_mk`). This is
-what makes `π₀` of the mapping simplicial sets of a simplicially enriched category into a category.
+Connected components commute with finite products: two vertices of $`X \otimes Y` lie in the same
+component exactly when both of their coordinates do ({forward}`SSet.π₀ProdEquiv`). Hence the functor
+{name}`SSet.π₀Functor` preserves finite products and is monoidal for the Cartesian monoidal
+structures, with $`\mu` sending a pair of components to the component of the pair
+({forward}`SSet.μ_π₀Functor_mk`). This is what makes $`\pi_0` of the mapping simplicial sets of a
+simplicially enriched category into a category.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Chapter I, §§6–7.
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Chapter I, §§6–7.
 -/
 
 public section
@@ -54,14 +60,14 @@ lemma Homotopy.mapπ₀_eq {f g : X ⟶ Y} (H : Homotopy f g) : mapπ₀ f = map
   obtain ⟨x, rfl⟩ := π₀.mk_surjective c
   exact π₀.sound (Edge.ofSimplicialObjectHomotopy H.toSimplicialObjectHomotopy x)
 
-/-- A simplicial set whose vertices form a `w`-small type has `w`-small connected components. -/
+/-- A simplicial set whose vertices form a $`w`-small type has $`w`-small connected components. -/
 instance small_π₀ [Small.{w} (X _⦋0⦌)] : Small.{w} (π₀ X) :=
   small_of_surjective π₀.mk_surjective
 
 variable (ι : Type u)
 
-/-- The connected components of the discrete simplicial set on `ι` are the elements of `ι`: its
-faces are identities, so an edge joins a vertex only to itself. -/
+/-- The connected components of the discrete simplicial set on {lean}`ι` are the elements of
+{lean}`ι`: its faces are identities, so an edge joins a vertex only to itself. -/
 def constπ₀Equiv : π₀ ((Functor.const SimplexCategoryᵒᵖ).obj ι) ≃ ι where
   toFun := π₀.lift id fun _ _ e ↦ e.src_eq.symm.trans e.tgt_eq
   invFun := π₀.mk (X := (Functor.const SimplexCategoryᵒᵖ).obj ι)
@@ -76,7 +82,7 @@ lemma constπ₀Equiv_mk (i : ι) :
     constπ₀Equiv ι (π₀.mk (X := (Functor.const SimplexCategoryᵒᵖ).obj ι) i) = i :=
   (rfl)
 
-/-- An element of `ι` is the component of the corresponding vertex. -/
+/-- An element of {lean}`ι` is the component of the corresponding vertex. -/
 @[simp]
 lemma constπ₀Equiv_symm_apply (i : ι) :
     (constπ₀Equiv ι).symm i = π₀.mk (X := (Functor.const SimplexCategoryᵒᵖ).obj ι) i :=
@@ -117,13 +123,14 @@ open CategoryTheory.MonoidalClosed
 variable {Z : SSet.{u}} (f g : X ⟶ Z)
 
 variable {f g} in
-/-- Homotopic maps `X ⟶ Z` lie in the same connected component of `Fun(X, Z)`. -/
+/-- Homotopic maps $`X \longrightarrow Z` lie in the same connected component of
+$`\operatorname{Fun}(X, Z)`. -/
 lemma Homotopy.π₀_mk_ihomObj₀Equiv_symm_eq (H : Homotopy f g) :
     π₀.mk ((ihomObj₀Equiv X Z).symm f) = π₀.mk ((ihomObj₀Equiv X Z).symm g) :=
   π₀.sound ((ihomEdgeEquiv f g).symm H)
 
-/-- For a Kan complex `Z`, two maps `X ⟶ Z` lie in the same connected component of `Fun(X, Z)`
-exactly when they are homotopic. -/
+/-- For a Kan complex {lean}`Z`, two maps $`X \longrightarrow Z` lie in the same connected component
+of $`\operatorname{Fun}(X, Z)` exactly when they are homotopic. -/
 lemma π₀_mk_ihomObj₀Equiv_symm_eq_iff [KanComplex Z] :
     π₀.mk ((ihomObj₀Equiv X Z).symm f) = π₀.mk ((ihomObj₀Equiv X Z).symm g) ↔
       Nonempty (Homotopy f g) := by
@@ -142,13 +149,14 @@ lemma Homotopy.nonempty_trans [KanComplex Z] {h : X ⟶ Z} (H : Homotopy f g)
     (H.π₀_mk_ihomObj₀Equiv_symm_eq.trans H'.π₀_mk_ihomObj₀Equiv_symm_eq)
 
 variable (X Z) in
-/-- Every connected component of `Fun(X, Z)` is the component of a map `X ⟶ Z`. -/
+/-- Every connected component of $`\operatorname{Fun}(X, Z)` is the component of a map
+$`X \longrightarrow Z`. -/
 lemma π₀_mk_ihomObj₀Equiv_symm_surjective :
     Function.Surjective fun f : X ⟶ Z ↦ π₀.mk ((ihomObj₀Equiv X Z).symm f) :=
   π₀.mk_surjective.comp (ihomObj₀Equiv X Z).symm.surjective
 
-/-- Precomposition with `f : X ⟶ Y` sends the component of `g : Y ⟶ Z` in `Fun(Y, Z)` to the
-component of `f ≫ g` in `Fun(X, Z)`. -/
+/-- Precomposition with $`f : X \longrightarrow Y` sends the component of $`g : Y \longrightarrow Z`
+in $`\operatorname{Fun}(Y, Z)` to the component of $`f \gg g` in $`\operatorname{Fun}(X, Z)`. -/
 lemma mapπ₀_pre_app_π₀_mk_ihomObj₀Equiv_symm (f : X ⟶ Y) (g : Y ⟶ Z) :
     mapπ₀ ((pre f).app Z) (π₀.mk ((ihomObj₀Equiv Y Z).symm g)) =
       π₀.mk ((ihomObj₀Equiv X Z).symm (f ≫ g)) := by
@@ -199,7 +207,7 @@ lemma π₀ProdEquiv_symm_mk (x : X _⦋0⦌) (y : Y _⦋0⦌) :
     (π₀ProdEquiv X Y).symm (π₀.mk x, π₀.mk y) = π₀.mk (X := X ⊗ Y) (x, y) :=
   (rfl)
 
-/-- The comparison map `π₀ (X ⊗ Y) ⟶ π₀ X ⊗ π₀ Y` is an isomorphism. -/
+/-- The comparison map {lean}`π₀ (X ⊗ Y) ⟶ π₀ X ⊗ π₀ Y` is an isomorphism. -/
 instance isIso_prodComparison_π₀Functor :
     IsIso (CartesianMonoidalCategory.prodComparison π₀Functor X Y) := by
   rw [isIso_iff_bijective]
@@ -236,13 +244,13 @@ instance : Subsingleton (π₀ (𝟙_ SSet.{u})) where
     induction b using π₀.rec
     rfl
 
-/-- The unit of `π₀Functor` is the unique component of the terminal simplicial set. -/
+/-- The unit of {name}`π₀Functor` is the unique component of the terminal simplicial set. -/
 @[simp]
 lemma ε_π₀Functor_apply (x : 𝟙_ (Type u)) :
     Functor.LaxMonoidal.ε π₀Functor.{u} x = π₀.mk (X := 𝟙_ SSet.{u}) PUnit.unit :=
   Subsingleton.elim (α := π₀ (𝟙_ SSet.{u})) _ _
 
-/-- The tensorator of `π₀Functor` sends a pair of components to the component of the pair. -/
+/-- The tensorator of {name}`π₀Functor` sends a pair of components to the component of the pair. -/
 @[simp]
 lemma μ_π₀Functor_mk (x : X _⦋0⦌) (y : Y _⦋0⦌) :
     Functor.LaxMonoidal.μ π₀Functor X Y (π₀.mk x, π₀.mk y) = π₀.mk (X := X ⊗ Y) (x, y) := by

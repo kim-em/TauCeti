@@ -7,12 +7,15 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 public import Mathlib.Algebra.Category.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial groups are Kan complexes
 
 A simplicial set whose sets of simplices are groups, with all simplicial operators group
-homomorphisms, is a Kan complex (`SSet.kanComplex_of_group`, Moore's theorem). Hence the
+homomorphisms, is a Kan complex ({forward}`SSet.kanComplex_of_group`, Moore's theorem). Hence the
 underlying simplicial set of a simplicial group, of a simplicial abelian group and of a
 simplicial module is a Kan complex.
 
@@ -22,28 +25,29 @@ groups, such as the Dold–Kan images of connective chain complexes.
 
 ## Proof
 
-By `SSet.KanComplex.iff`, a horn `Λ[n + 1, i] ⟶ X` is a compatible family of `n`-simplices
-`y j`, one for each face `j ≠ i`. The filler is built by correcting faces one at a time. Below
-`i`, from the bottom up: if `w` already has the faces `y j` for `j < r`, then
-`w * σ r ((d r w)⁻¹ * y r)` also has the face `y r`, since the correction is the degeneracy of a
-simplex whose faces below `r` are trivial by compatibility. Above `i`, from the top down: if
-`w` has the faces `y j` for `j < i` and `j > r`, then `w * σ (r - 1) ((d r w)⁻¹ * y r)` also has
-the face `y r`, by the same argument.
+By {name}`SSet.KanComplex.iff`, a horn $`\Lambda[n + 1, i] \longrightarrow X` is a compatible family
+of $`n`-simplices $`y(j)`, one for each face $`j \ne i`. The filler is built by correcting faces one
+at a time. Below $`i`, from the bottom up: if $`w` already has the faces $`y(j)` for $`j < r`, then
+$`w \cdot \sigma(r, d(r, w)^{-1} \cdot y(r))` also has the face $`y(r)`, since the correction is the
+degeneracy of a simplex whose faces below $`r` are trivial by compatibility. Above $`i`, from the
+top down: if $`w` has the faces $`y(j)` for $`j < i` and $`j > r`, then
+$`w \cdot \sigma(r - 1, d(r, w)^{-1} \cdot y(r))` also has the face $`y(r)`, by the same argument.
 
 ## Main results
 
-* `SSet.kanComplex_of_group`, `SSet.kanComplex_of_addGroup`: Moore's theorem for simplicial
-  sets with group and with additive group structures.
-* `CategoryTheory.SimplicialObject.kanComplex_comp_forget_grpCat`,
-  `CategoryTheory.SimplicialObject.kanComplex_comp_forget_addCommGrpCat` and
-  `CategoryTheory.SimplicialObject.kanComplex_comp_forget_moduleCat`: the underlying simplicial
-  sets of simplicial groups, simplicial abelian groups and simplicial modules are Kan complexes.
+* {forward}`SSet.kanComplex_of_group`, {forward}`SSet.kanComplex_of_addGroup`: Moore's theorem for
+  simplicial sets with group and with additive group structures.
+* {forward}`CategoryTheory.SimplicialObject.kanComplex_comp_forget_grpCat`,
+  {forward}`CategoryTheory.SimplicialObject.kanComplex_comp_forget_addCommGrpCat` and
+  {forward}`CategoryTheory.SimplicialObject.kanComplex_comp_forget_moduleCat`: the underlying
+  simplicial sets of simplicial groups, simplicial abelian groups and simplicial modules are Kan
+  complexes.
 
 ## References
 
-* J. C. Moore, *Homotopie des complexes monoïdaux, I*, Séminaire Henri Cartan 7 (1954–1955).
-* J. P. May, *Simplicial Objects in Algebraic Topology*, Theorem 17.1.
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Lemma I.3.4.
+* J. C. Moore, _Homotopie des complexes monoïdaux, I_, Séminaire Henri Cartan 7 (1954–1955).
+* J. P. May, _Simplicial Objects in Algebraic Topology_, Theorem 17.1.
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Lemma I.3.4.
 -/
 
 public section
@@ -72,9 +76,9 @@ private lemma δ_inv {n : ℕ} (j : Fin (n + 2)) (x : X _⦋n + 1⦌) : X.δ j x
 private lemma σ_one {n : ℕ} (j : Fin (n + 1)) : X.σ j (1 : X _⦋n⦌) = 1 :=
   map_one (MonoidHom.mk' (fun x => X.σ j x) (hX _))
 
-/-- Multiplying `w` by the degeneracy `σ b ((δ k w)⁻¹ * v)` does not change its `a`-th face,
-when `δ a` turns `σ b` into `σ b'` after the face `δ a'`, and `δ k w` and `v` have the same
-`a'`-th face. -/
+/-- Multiplying {lean}`w` by the degeneracy {lean}`X.σ b ((X.δ k w)⁻¹ * v)` does not change its
+{lean}`a`-th face, when $`\delta a` turns $`\sigma b` into $`\sigma b'` after the face $`\delta a'`,
+and $`\delta k w` and {lean}`v` have the same {lean}`a'`-th face. -/
 private lemma δ_mul_σ_inv_mul {n : ℕ} {a k : Fin (n + 3)} {b a' : Fin (n + 2)} {b' : Fin (n + 1)}
     (hσ : ∀ x : X _⦋n + 1⦌, X.δ a (X.σ b x) = X.σ b' (X.δ a' x)) {w : X _⦋n + 2⦌}
     {v : X _⦋n + 1⦌} (hv : X.δ a' (X.δ k w) = X.δ a' v) :
@@ -88,8 +92,8 @@ variable {m : ℕ} {i : Fin (m + 3)} {y : ∀ j : Fin (m + 3), j ≠ i → X _�
 
 include hy
 
-/-- Correcting the face `b.castSucc < i` by multiplying with a degenerate simplex keeps the faces
-below it. -/
+/-- Correcting the face {lean}`b.castSucc < i` by multiplying with a degenerate simplex keeps the
+faces below it. -/
 private lemma exists_lower_step (b : Fin (m + 2)) (hbi : b.castSucc ≠ i)
     (w : X _⦋m + 2⦌) (hw : ∀ (j : Fin (m + 3)) (hj : j ≠ i), j.val < b.val → X.δ j w = y j hj) :
     ∃ w' : X _⦋m + 2⦌, ∀ (j : Fin (m + 3)) (hj : j ≠ i), j.val ≤ b.val → X.δ j w' = y j hj := by
@@ -107,8 +111,8 @@ private lemma exists_lower_step (b : Fin (m + 2)) (hbi : b.castSucc ≠ i)
   · obtain rfl : j = b.castSucc := Fin.ext hjb
     rw [δ_mul hX, δ_comp_σ_self_apply, mul_inv_cancel_left]
 
-/-- Correcting the face `b.succ > i` by multiplying with a degenerate simplex keeps the faces
-below `i` and above `b.succ`. -/
+/-- Correcting the face {lean}`b.succ > i` by multiplying with a degenerate simplex keeps the faces
+below {lean}`i` and above {lean}`b.succ`. -/
 private lemma exists_upper_step (b : Fin (m + 2)) (hbi : b.succ ≠ i) (hb : i.val ≤ b.val)
     (w : X _⦋m + 2⦌) (hlow : ∀ (j : Fin (m + 3)) (hj : j ≠ i), j.val < i.val → X.δ j w = y j hj)
     (hup : ∀ (j : Fin (m + 3)) (hj : j ≠ i), b.val + 1 < j.val → X.δ j w = y j hj) :
@@ -141,8 +145,8 @@ private lemma exists_upper_step (b : Fin (m + 2)) (hbi : b.succ ≠ i) (hb : i.v
     · obtain rfl : j = b.succ := Fin.ext (by simpa using hbj.symm)
       rw [δ_mul hX, δ_comp_σ_succ_apply, mul_inv_cancel_left]
 
-/-- Correcting the faces below `i` from the bottom up: for `r ≤ i` there is an `(m + 2)`-simplex
-whose faces `j < r` are the `y j`. -/
+/-- Correcting the faces below {lean}`i` from the bottom up: for $`r \le i` there is an
+$`(m + 2)`-simplex whose faces $`j < r` are the $`y(j)`. -/
 private lemma exists_δ_eq_of_lt (r : ℕ) (hr : r ≤ i.val) :
     ∃ w : X _⦋m + 2⦌, ∀ (j : Fin (m + 3)) (hj : j ≠ i), j.val < r → X.δ j w = y j hj := by
   induction r with
@@ -153,9 +157,9 @@ private lemma exists_δ_eq_of_lt (r : ℕ) (hr : r ≤ i.val) :
       (Fin.ne_of_val_ne (by simp; omega)) w hw
     exact ⟨w', fun j hj hjr => hw' j hj (by simp; omega)⟩
 
-/-- Correcting the faces above `i` from the top down, keeping those below `i`: for
-`t ≤ m + 2 - i` there is an `(m + 2)`-simplex whose faces `j < i` and `j > m + 2 - t` are the
-`y j`. -/
+/-- Correcting the faces above {lean}`i` from the top down, keeping those below {lean}`i`: for
+$`t \le m + 2 - i` there is an $`(m + 2)`-simplex whose faces $`j < i` and $`j > m + 2 - t` are the
+$`y(j)`. -/
 private lemma exists_δ_eq_of_lt_or_gt (t : ℕ) (ht : t ≤ m + 2 - i.val) :
     ∃ w : X _⦋m + 2⦌,
       (∀ (j : Fin (m + 3)) (hj : j ≠ i), j.val < i.val → X.δ j w = y j hj) ∧
@@ -171,8 +175,8 @@ private lemma exists_δ_eq_of_lt_or_gt (t : ℕ) (ht : t ≤ m + 2 - i.val) :
       (fun j hj hjt => hw' j hj (by simp at hjt; omega))
     exact ⟨w', hw₁, fun j hj hjt => hw₂ j hj (by simp; omega)⟩
 
-/-- **Horn filling in a simplicial group**: a compatible family of `m + 1`-simplices on the faces
-`j ≠ i` of an `(m + 2)`-simplex is the family of faces of an `(m + 2)`-simplex. -/
+/-- *Horn filling in a simplicial group*: a compatible family of $`m + 1`-simplices on the faces
+$`j \ne i` of an $`(m + 2)`-simplex is the family of faces of an $`(m + 2)`-simplex. -/
 private lemma exists_δ_eq_of_group : ∃ w : X _⦋m + 2⦌, ∀ (j : Fin (m + 3)) (hj : j ≠ i),
     X.δ j w = y j hj := by
   obtain ⟨w, hw, hw'⟩ := exists_δ_eq_of_lt_or_gt hX hy (m + 2 - i.val) le_rfl
@@ -182,7 +186,7 @@ private lemma exists_δ_eq_of_group : ∃ w : X _⦋m + 2⦌, ∀ (j : Fin (m + 
   · exact hw' j hj (by omega)
 
 omit hy in
-/-- **Moore's theorem**: a simplicial set whose sets of simplices are groups, with simplicial
+/-- *Moore's theorem*: a simplicial set whose sets of simplices are groups, with simplicial
 operators group homomorphisms, is a Kan complex. -/
 theorem kanComplex_of_group : X.KanComplex := by
   rw [KanComplex.iff]
@@ -210,7 +214,7 @@ theorem kanComplex_of_group : X.KanComplex := by
 
 end Group
 
-/-- **Moore's theorem** for additive groups: a simplicial set whose sets of simplices are additive
+/-- *Moore's theorem* for additive groups: a simplicial set whose sets of simplices are additive
 groups, with simplicial operators additive, is a Kan complex. -/
 theorem kanComplex_of_addGroup {X : SSet.{u}} [∀ n, AddGroup (X.obj n)]
     (hX : ∀ ⦃m n : SimplexCategoryᵒᵖ⦄ (f : m ⟶ n) (x y : X.obj m),

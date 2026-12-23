@@ -12,50 +12,58 @@ public import TauCeti.AlgebraicTopology.Singular.Coefficients.MapCoefficients
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import Mathlib.RingTheory.TensorProduct.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change of singular homology
 
-Let `S` be a flat `R`-algebra. Extension of scalars `M ↦ S ⊗[R] M` is then an exact functor
-`ModuleCat R ⥤ ModuleCat S` which preserves coproducts, so it commutes with singular homology
-(`CategoryTheory.Functor.singularHomologyFunctorObjCompIso`). Since it sends the coefficient
-module `R` to `S ⊗[R] R ≅ S` (the unit isomorphism of the monoidal functor
-`ModuleCat.extendScalars`), this gives the universal coefficient isomorphism for flat
+Let $`S` be a flat $`R`-algebra. Extension of scalars $`M \mapsto S \otimes_{R} M` is then an exact
+functor $`\operatorname{ModuleCat}(R) \to \operatorname{ModuleCat}(S)` which preserves coproducts,
+so it commutes with singular homology
+({name}`CategoryTheory.Functor.singularHomologyFunctorObjCompIso`). Since it sends the coefficient
+module $`R` to $`S \otimes_{R} R \cong S` (the unit isomorphism of the monoidal functor
+{name}`ModuleCat.extendScalars`), this gives the universal coefficient isomorphism for flat
 coefficients,
 
-`S ⊗[R] Hₙ(X; R) ≃ₗ[S] Hₙ(X; S)`
+$`S \otimes_{R} H_n(X; R) \simeq_{S} H_n(X; S)`
 
-(`TopCat.singularHomologyBaseChangeEquiv`), natural in the space `X`: it intertwines the base
-change of `f_* : Hₙ(X; R) → Hₙ(Y; R)` with `f_* : Hₙ(X; S) → Hₙ(Y; S)`
-(`TopCat.singularHomologyBaseChangeEquiv_baseChange`). The simplicial version with coefficient
-object `ULift R`, without the naturality, is `SSet.homologyExtendScalarsIso`.
+({forward}`TopCat.singularHomologyBaseChangeEquiv`), natural in the space $`X`: it intertwines the
+base change of $`f_* : H_n(X; R) \to H_n(Y; R)` with $`f_* : H_n(X; S) \to H_n(Y; S)`
+({forward}`TopCat.singularHomologyBaseChangeEquiv_baseChange`). The simplicial version with
+coefficient object {forward_lean}`ULift R`, without the naturality, is
+{name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coefficients")}`SSet.homologyExtendScalarsIso`.
 
-The main example is `ℤ → k` for a field `k` of characteristic zero, which is flat because `k`
-is torsion-free. If `Hₙ(X; ℤ)` is free of finite rank, then `Hₙ(X; k)` is finite-dimensional, and
-the determinant over `k` of `𝟙 - f_*` for a self-map `f` of `X` is the image of the integral
-determinant (`TopCat.det_id_sub_singularHomologyMap_eq_algebraMap`). Since `ℤ → k` is
-injective, the two determinants vanish together. This is how an integral determinant condition
-on the monodromy of a mapping torus is compared with its rational or real first Betti number.
+The main example is $`\mathbb{Z} \to k` for a field $`k` of characteristic zero, which is flat
+because $`k` is torsion-free. If $`H_n(X; \mathbb{Z})` is free of finite rank, then $`H_n(X; k)` is
+finite-dimensional, and the determinant over $`k` of $`\mathbb{1} - f_*` for a self-map $`f` of $`X`
+is the image of the integral determinant
+({forward}`TopCat.det_id_sub_singularHomologyMap_eq_algebraMap`). Since $`\mathbb{Z} \to k` is
+injective, the two determinants vanish together. This is how an integral determinant condition on
+the monodromy of a mapping torus is compared with its rational or real first Betti number.
 
-When moreover `R → S` is injective and `Hₙ(Y; R)` is flat, for instance free, base change to `S`
-loses nothing about maps into `Y`: two continuous maps `f g : X ⟶ Y` induce the same map on
-`Hₙ(-; S)` exactly when they induce the same map on `Hₙ(-; R)`
-(`TopCat.singularHomologyMap_eq_iff_of_flat`). For `ℤ → ℝ` this compares the actions of
-self-maps on integral and on real homology when the integral homology is torsion-free.
+When moreover $`R \to S` is injective and $`H_n(Y; R)` is flat, for instance free, base change to
+$`S` loses nothing about maps into $`Y`: two continuous maps $`f g : X \longrightarrow Y` induce the
+same map on $`H_n(-; S)` exactly when they induce the same map on $`H_n(-; R)`
+({forward}`TopCat.singularHomologyMap_eq_iff_of_flat`). For $`\mathbb{Z} \to \mathbb{R}` this
+compares the actions of self-maps on integral and on real homology when the integral homology is
+torsion-free.
 
 ## Main declarations
 
-* `TopCat.singularHomologyBaseChangeEquiv`: `S ⊗[R] Hₙ(X; R) ≃ₗ[S] Hₙ(X; S)` for a flat
-  `R`-algebra `S`.
-* `TopCat.singularHomologyBaseChangeEquiv_baseChange`: its naturality in `X`.
-* `TopCat.det_id_sub_singularHomologyMap_eq_algebraMap`: for a self-map `f` and `Hₙ(X; R)` free,
-  `det (𝟙 - f_*)` over `S` is the image of `det (𝟙 - f_*)` over `R`.
-* `TopCat.singularHomologyMap_eq_iff_of_flat`: for `R → S` injective and `Hₙ(Y; R)` flat, two
-  maps into `Y` agree on `Hₙ(-; S)` exactly when they agree on `Hₙ(-; R)`.
+* {forward}`TopCat.singularHomologyBaseChangeEquiv`: $`S \otimes_{R} H_n(X; R) \simeq_{S} H_n(X; S)`
+  for a flat $`R`-algebra $`S`.
+* {forward}`TopCat.singularHomologyBaseChangeEquiv_baseChange`: its naturality in $`X`.
+* {forward}`TopCat.det_id_sub_singularHomologyMap_eq_algebraMap`: for a self-map $`f` and
+  $`H_n(X; R)` free, $`\det(\mathbb{1} - f_*)` over $`S` is the image of $`\det(\mathbb{1} - f_*)`
+  over $`R`.
+* {forward}`TopCat.singularHomologyMap_eq_iff_of_flat`: for $`R \to S` injective and $`H_n(Y; R)`
+  flat, two maps into $`Y` agree on $`H_n(-; S)` exactly when they agree on $`H_n(-; R)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.A, the universal coefficient theorem for homology.
 -/
 
@@ -72,7 +80,8 @@ namespace TopCat
 
 variable {R S : Type w} [CommRing R] [CommRing S] [Algebra R S] [Module.Flat R S]
 
-/-- The isomorphism `S ⊗[R] Hₙ(X; R) ≅ Hₙ(X; S)` in `ModuleCat S`, natural in `X`. -/
+/-- The isomorphism $`S \otimes_{R} H_n(X; R) \cong H_n(X; S)` in {lean}`ModuleCat S`, natural in
+$`X`. -/
 private def singularHomologyBaseChangeIso (n : ℕ) :
     (singularHomologyFunctor (ModuleCat.{w} R) n).obj (ModuleCat.of R R) ⋙
         ModuleCat.extendScalars.{w, w, w} (algebraMap R S) ≅
@@ -85,17 +94,18 @@ private def singularHomologyBaseChangeIso (n : ℕ) :
       (Functor.Monoidal.εIso (ModuleCat.extendScalars.{w, w, w} (algebraMap R S))).symm
 
 variable (R S) in
-/-- **Flat base change of singular homology**: for a flat `R`-algebra `S`, the universal
-coefficient isomorphism `S ⊗[R] Hₙ(X; R) ≃ₗ[S] Hₙ(X; S)`. It is natural in `X`
-(`TopCat.singularHomologyBaseChangeEquiv_baseChange`). -/
+/-- *Flat base change of singular homology*: for a flat {lean}`R`-algebra {lean}`S`, the universal
+coefficient isomorphism $`S \otimes_{R} H_n(X; R) \simeq_{S} H_n(X; S)`. It is natural in {lean}`X`
+({forward}`TopCat.singularHomologyBaseChangeEquiv_baseChange`). -/
 def singularHomologyBaseChangeEquiv (X : TopCat.{w}) (n : ℕ) :
     S ⊗[R] (((singularHomologyFunctor (ModuleCat.{w} R) n).obj (ModuleCat.of R R)).obj X) ≃ₗ[S]
       ((singularHomologyFunctor (ModuleCat.{w} S) n).obj (ModuleCat.of S S)).obj X :=
   ((ModuleCat.extendScalarsAlgebraMapIso _).symm ≪≫
     (singularHomologyBaseChangeIso n).app X).toLinearEquiv
 
-/-- **Naturality of flat base change**: for a continuous map `f : X ⟶ Y`, the isomorphism
-`S ⊗[R] Hₙ(-; R) ≃ Hₙ(-; S)` carries the base change of `f_*` over `R` to `f_*` over `S`. -/
+/-- *Naturality of flat base change*: for a continuous map $`f : X \longrightarrow Y`, the
+isomorphism $`S \otimes_{R} H_n(-; R) \simeq H_n(-; S)` carries the base change of $`f_*` over
+{lean}`R` to $`f_*` over {lean}`S`. -/
 @[simp]
 theorem singularHomologyBaseChangeEquiv_baseChange {X Y : TopCat.{w}} (f : X ⟶ Y) (n : ℕ)
     (x : S ⊗[R] (((singularHomologyFunctor (ModuleCat.{w} R) n).obj (ModuleCat.of R R)).obj X)) :
@@ -124,9 +134,10 @@ theorem singularHomologyBaseChangeEquiv_baseChange {X Y : TopCat.{w}} (f : X ⟶
   rw [h₁]
   exact h₂
 
-/-- **Determinants under flat base change**: for a self-map `f` of `X` and `Hₙ(X; R)` free, the
-determinant of `𝟙 - f_*` on `Hₙ(X; S)` is the image in `S` of the determinant of `𝟙 - f_*` on
-`Hₙ(X; R)`. (When `Hₙ(X; R)` has infinite rank, both determinants are `1` by convention.) -/
+/-- *Determinants under flat base change*: for a self-map {lean}`f` of {lean}`X` and $`H_n(X; R)`
+free, the determinant of $`\mathbb{1} - f_*` on $`H_n(X; S)` is the image in {lean}`S` of the
+determinant of $`\mathbb{1} - f_*` on $`H_n(X; R)`. (When $`H_n(X; R)` has infinite rank, both
+determinants are $`1` by convention.) -/
 theorem det_id_sub_singularHomologyMap_eq_algebraMap {X : TopCat.{w}} (f : X ⟶ X) (n : ℕ)
     [Module.Free R (((singularHomologyFunctor (ModuleCat.{w} R) n).obj (ModuleCat.of R R)).obj X)] :
     (LinearMap.id -
@@ -154,10 +165,11 @@ theorem det_id_sub_singularHomologyMap_eq_algebraMap {X : TopCat.{w}} (f : X ⟶
     have := Module.Finite.finite_basis (Algebra.TensorProduct.basis S b)
     exact Module.Finite.of_basis b
 
-/-- **Flat base change detects equality of induced maps.** Let `S` be a flat `R`-algebra with
-`R → S` injective, such as `ℝ` over `ℤ`, and suppose `Hₙ(Y; R)` is a flat `R`-module, for
-instance a free one. Then two continuous maps `f g : X ⟶ Y` induce the same map
-`Hₙ(X; S) → Hₙ(Y; S)` exactly when they induce the same map `Hₙ(X; R) → Hₙ(Y; R)`. -/
+/-- *Flat base change detects equality of induced maps.* Let {lean}`S` be a flat {lean}`R`-algebra
+with $`R \to S` injective, such as $`\mathbb{R}` over $`\mathbb{Z}`, and suppose $`H_n(Y; R)` is a
+flat {lean}`R`-module, for instance a free one. Then two continuous maps
+$`f g : X \longrightarrow Y` induce the same map $`H_n(X; S) \to H_n(Y; S)` exactly when they induce
+the same map $`H_n(X; R) \to H_n(Y; R)`. -/
 theorem singularHomologyMap_eq_iff_of_flat [FaithfulSMul R S] {X Y : TopCat.{w}} (f g : X ⟶ Y)
     (n : ℕ)
     [Module.Flat R (((singularHomologyFunctor (ModuleCat.{w} R) n).obj (ModuleCat.of R R)).obj Y)] :

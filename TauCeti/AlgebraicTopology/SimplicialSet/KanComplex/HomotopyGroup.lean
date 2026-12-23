@@ -8,40 +8,47 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.PiZero
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.PtSimplex
 import TauCeti.AlgebraicTopology.Quasicategory.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of Kan complexes
 
-For a simplicial set `X` with a vertex `x`, `SSet.KanComplex.π n X x` is the set of homotopy
-classes, relative to `∂Δ[n]`, of morphisms `Δ[n] ⟶ X` sending `∂Δ[n]` to `x`. When `X` is a Kan
-complex, two such morphisms have the same class exactly when they are related by
-`SSet.PtSimplex.RelStruct₀` (`SSet.KanComplex.π.mk_eq_mk_iff`); for `n = 0` this means that the two
-vertices are joined by an edge. Moreover `π (n + 1) X x` is a group
-(`SSet.KanComplex.π.group`): `mk p * mk q = mk pq` exactly when `p`, `pq` and `q` are faces of an
-`(n + 2)`-simplex as in `SSet.PtSimplex.MulStruct` (`SSet.KanComplex.π.mul_mk_eq_iff`).
+For a simplicial set $`X` with a vertex $`x`, {forward_lean}`SSet.KanComplex.π n X x` is the set of
+homotopy classes, relative to $`\partial\Delta[n]`, of morphisms $`\Delta[n] \longrightarrow X`
+sending $`\partial\Delta[n]` to $`x`. When $`X` is a Kan complex, two such morphisms have the same
+class exactly when they are related by {name}`SSet.PtSimplex.RelStruct₀`
+({forward}`SSet.KanComplex.π.mk_eq_mk_iff`); for $`n = 0` this means that the two vertices are
+joined by an edge. Moreover $`\pi (n + 1) X x` is a group ({forward}`SSet.KanComplex.π.group`):
+$`\operatorname{mk}(p) \cdot \operatorname{mk}(q) = \operatorname{mk}(pq)` exactly when $`p`, $`pq`
+and $`q` are faces of an $`(n + 2)`-simplex as in {name}`SSet.PtSimplex.MulStruct`
+({forward}`SSet.KanComplex.π.mul_mk_eq_iff`).
 
-Functions on `π n X x` are defined by `SSet.KanComplex.π.lift` from functions on pointed simplices
-which agree on homotopic ones.
-A morphism `f : X ⟶ Y` sending `x` to `y` induces `SSet.KanComplex.π.map f : π n X x → π n Y y`,
-functorially, and a group homomorphism `SSet.KanComplex.π.mapHom f` between Kan complexes.
-In degree zero, `SSet.KanComplex.π.zeroEquiv` identifies these pointed homotopy classes with
-the connected components `SSet.π₀ X`, naturally in simplicial maps, without a Kan assumption.
+Functions on $`\pi n X x` are defined by {forward}`SSet.KanComplex.π.lift` from functions on pointed
+simplices which agree on homotopic ones. A morphism $`f : X \longrightarrow Y` sending $`x` to $`y`
+induces {forward}`SSet.KanComplex.π.map` $`f : \pi n X x \to \pi n Y y`, functorially, and a group
+homomorphism {forward}`SSet.KanComplex.π.mapHom` $`f` between Kan complexes. In degree zero,
+{forward}`SSet.KanComplex.π.zeroEquiv` identifies these pointed homotopy classes with the connected
+components {forward_lean}`SSet.π₀ X`, naturally in simplicial maps, without a Kan assumption.
 
 These combinatorial homotopy groups are the ones to compare with the homotopy groups of a
-topological space `T` through the Kan complex `TopCat.toSSet.obj T`.
+topological space $`T` through its singular simplicial set, the Kan complex
+$`\operatorname{Sing}(T)`.
 
 ## References
 
-The definition of `π`, of its group structure and of their characterizations follows Joël Riou's
-Mathlib pull request [mathlib4#42435](https://github.com/leanprover-community/mathlib4/pull/42435)
-(file `Mathlib/AlgebraicTopology/SimplicialSet/KanComplex/HomotopyGroup.lean`), whose names and
-shapes are kept for the declarations the two share. There the group structures in the other
-directions `i : Fin (n + 1)` are also constructed. The degree `0` case of
-`SSet.KanComplex.π.mk_eq_mk_iff` is deduced here from the fact that edges of a Kan complex compose
-and invert (`SSet.π₀.mk_eq_mk_iff_nonempty_edge`). The induced maps are not part of that pull
-request.
+The definition of {forward (full := SSet.KanComplex.π)}`π`, of its group structure and of their
+characterizations follows Joël Riou's Mathlib pull request
+[mathlib4#42435](https://github.com/leanprover-community/mathlib4/pull/42435) (file
+[Mathlib/AlgebraicTopology/SimplicialSet/KanComplex/HomotopyGroup.lean](https://github.com/leanprover-community/mathlib4/pull/42435/files)),
+whose names and shapes are kept for the declarations the two share. There the group structures in
+the other directions $`i` of type {forward_lean}`Fin (n + 1)` are also constructed. The degree $`0`
+case of {forward}`SSet.KanComplex.π.mk_eq_mk_iff` is deduced here from the fact that edges of a Kan
+complex compose and invert ({name}`SSet.π₀.mk_eq_mk_iff_nonempty_edge`). The induced maps are not
+part of that pull request.
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, University of Chicago Press, 1967,
+* J. P. May, _Simplicial Objects in Algebraic Topology_, University of Chicago Press, 1967,
   Chapter I, §3–§4.
 -/
 
@@ -55,9 +62,10 @@ namespace SSet
 
 namespace KanComplex
 
-/-- The `n`th homotopy group of a simplicial set `X` at a vertex `x`: the homotopy classes,
-relative to the boundary `∂Δ[n]`, of morphisms `Δ[n] ⟶ X` sending `∂Δ[n]` to `x`. It is a group
-for `n ≥ 1` when `X` is a Kan complex (`SSet.KanComplex.π.group`). -/
+/-- The {lean}`n`th homotopy group of a simplicial set {lean}`X` at a vertex {lean}`x`: the homotopy
+classes, relative to the boundary $`\partial\Delta[n]`, of morphisms $`\Delta[n] \longrightarrow X`
+sending $`\partial\Delta[n]` to {lean}`x`. It is a group for $`n \ge 1` when {lean}`X` is a Kan
+complex ({forward}`SSet.KanComplex.π.group`). -/
 def π (n : ℕ) (X : SSet.{u}) (x : X _⦋0⦌) : Type u :=
   RelativeMorphism.HomotopyClass ∂Δ[n] (Subcomplex.ofSimplex x)
     (const ⟨x, Subcomplex.mem_ofSimplex_obj x⟩)
@@ -66,7 +74,7 @@ namespace π
 
 variable {n : ℕ} {X : SSet.{u}} {x : X _⦋0⦌}
 
-/-- The class in `π n X x` of a pointed simplex. -/
+/-- The class in {lean}`π n X x` of a pointed simplex. -/
 def mk (p : X.PtSimplex n x) : π n X x := p.homotopyClass
 
 lemma mk_surjective : Function.Surjective (mk : X.PtSimplex n x → π n X x) :=
@@ -88,7 +96,7 @@ lemma mk_eq_mk_of_homotopy {p q : X.PtSimplex n x} (h : p.Homotopy q) : mk p = m
   h.eq
 
 /-- A function on pointed simplices which takes the same value on homotopic pointed simplices
-descends to `π n X x`. -/
+descends to {lean}`π n X x`. -/
 def lift {α : Sort*} (f : X.PtSimplex n x → α)
     (hf : ∀ p q : X.PtSimplex n x, p.Homotopy q → f p = f q) : π n X x → α :=
   Quot.lift f fun p q ⟨h⟩ => hf p q h
@@ -103,7 +111,8 @@ section map
 
 variable {Y Z : SSet.{u}} {y : Y _⦋0⦌} {z : Z _⦋0⦌} (f : X ⟶ Y) (hy : f.app _ x = y)
 
-/-- The map `π n X x → π n Y y` induced by a morphism `f : X ⟶ Y` sending `x` to `y`. -/
+/-- The map {lean}`π n X x → π n Y y` induced by a morphism $`f : X \longrightarrow Y` sending
+{lean}`x` to {lean}`y`. -/
 def map (a : π n X x) : π n Y y :=
   RelativeMorphism.HomotopyClass.postcomp a (.ofSimplex₀ f x y hy) (by simp)
 
@@ -168,7 +177,8 @@ lemma zeroEquiv_map {Y : SSet.{u}} {y : Y _⦋0⦌} (f : X ⟶ Y) (hy : f.app _ 
 variable [KanComplex X]
 
 /-- In a Kan complex, two pointed simplices have the same class exactly when they are related by
-`RelStruct₀`. In dimension `0`, a `RelStruct₀` is an edge between the two vertices. -/
+{name (full := SSet.PtSimplex.RelStruct₀)}`RelStruct₀`. In dimension $`0`, a
+{name (full := SSet.PtSimplex.RelStruct₀)}`RelStruct₀` is an edge between the two vertices. -/
 lemma mk_eq_mk_iff {p q : X.PtSimplex n x} :
     mk p = mk q ↔ Nonempty (p.RelStruct₀ q) := by
   obtain _ | n := n
@@ -194,7 +204,7 @@ lemma mk_eq_one_iff (p : X.PtSimplex n x) :
 
 namespace group
 
-/-- A product of `p` and `q`, chosen using the Kan condition. -/
+/-- A product of {lean}`p` and {lean}`q`, chosen using the Kan condition. -/
 private noncomputable def mul' (p q : X.PtSimplex (n + 1) x) : X.PtSimplex (n + 1) x :=
   (PtSimplex.MulStruct.nonempty p q (Fin.last n)).choose
 
@@ -202,7 +212,7 @@ private noncomputable def mulStruct (p q : X.PtSimplex (n + 1) x) :
     PtSimplex.MulStruct p q (mul' p q) (Fin.last n) :=
   (PtSimplex.MulStruct.nonempty p q (Fin.last n)).choose_spec.some
 
-/-- The multiplication on `π (n + 1) X x`. -/
+/-- The multiplication on {lean}`π (n + 1) X x`. -/
 private noncomputable def mul (a b : π (n + 1) X x) : π (n + 1) X x := by
   refine Quot.lift₂ (fun p q ↦ mk (mul' p q)) ?_ ?_ a b
   · rintro p q q' ⟨h : q.Homotopy q'⟩
@@ -234,9 +244,11 @@ private lemma exists_left_inverse (a : π (n + 1) X x) : ∃ b, mul b a = 1 := b
 
 end group
 
-/-- The group structure on `π (n + 1) X x`, whose multiplication is given by `MulStruct` in the
-last direction: `mk p * mk q = mk pq` exactly when there is a `MulStruct p q pq (Fin.last n)`
-(`SSet.KanComplex.π.mul_mk_eq_iff`). -/
+/-- The group structure on {lean}`π (n + 1) X x`, whose multiplication is given by
+{name (full := SSet.PtSimplex.MulStruct)}`MulStruct` in the last direction:
+$`\operatorname{mk}(p) \cdot \operatorname{mk}(q) = \operatorname{mk}(pq)` exactly when there is a
+{name (full := SSet.PtSimplex.MulStruct)}`MulStruct` for $`p`, $`q` and $`pq` in the direction
+{lean}`Fin.last n` ({forward}`SSet.KanComplex.π.mul_mk_eq_iff`). -/
 @[no_expose]
 noncomputable instance group : Group (π (n + 1) X x) where
   mul := group.mul
@@ -246,15 +258,16 @@ noncomputable instance group : Group (π (n + 1) X x) where
   inv a := (group.exists_left_inverse a).choose
   inv_mul_cancel a := (group.exists_left_inverse a).choose_spec
 
-/-- The product `mk p * mk q` is `mk pq` exactly when `q`, `pq` and `p` are the faces `n`,
-`n + 1` and `n + 2` of an `(n + 2)`-simplex whose other faces are constant. -/
+/-- The product {lean}`mk p * mk q` is {lean}`mk pq` exactly when {lean}`q`, {lean}`pq` and
+{lean}`p` are the faces {lean}`n`, $`n + 1` and $`n + 2` of an $`(n + 2)`-simplex whose other faces
+are constant. -/
 lemma mul_mk_eq_iff {p q pq : X.PtSimplex (n + 1) x} :
     mk p * mk q = mk pq ↔ Nonempty (PtSimplex.MulStruct p q pq (Fin.last n)) :=
   ⟨fun h ↦ ⟨(group.mulStruct p q).unique' (mk_eq_mk_iff.1 h).some⟩,
     fun ⟨h⟩ ↦ group.mul_eq_of_mulStruct h⟩
 
-/-- The inverse of `mk p` is `mk q` exactly when `mk p * mk q = 1` is witnessed by a
-`MulStruct`. -/
+/-- The inverse of {lean}`mk p` is {lean}`mk q` exactly when {lean}`mk p * mk q = 1` is witnessed by
+a {name (full := SSet.PtSimplex.MulStruct)}`MulStruct`. -/
 lemma inv_mk_eq_iff {p q : X.PtSimplex (n + 1) x} :
     (mk p)⁻¹ = mk q ↔ Nonempty (PtSimplex.MulStruct p q .const (Fin.last n)) := by
   rw [inv_eq_iff_mul_eq_one, one_def, mul_mk_eq_iff]
@@ -271,8 +284,8 @@ lemma map_mul (a b : π (n + 1) X x) : map f hy (a * b) = map f hy a * map f hy 
   rw [mul_mk_eq_iff.2 ⟨h⟩, map_mk, map_mk, map_mk, eq_comm, mul_mk_eq_iff]
   exact ⟨h.postcomp f hy⟩
 
-/-- The group homomorphism `π (n + 1) X x →* π (n + 1) Y y` induced by a morphism of Kan
-complexes sending `x` to `y`. -/
+/-- The group homomorphism {lean}`π (n + 1) X x →* π (n + 1) Y y` induced by a morphism of Kan
+complexes sending {lean}`x` to {lean}`y`. -/
 noncomputable def mapHom : π (n + 1) X x →* π (n + 1) Y y where
   toFun := map f hy
   map_one' := map_one f hy
@@ -328,7 +341,8 @@ end π
 end KanComplex
 
 open KanComplex in
-/-- A `MulStruct` in the last direction computes a product in the homotopy group. -/
+/-- A {name (full := SSet.PtSimplex.MulStruct)}`MulStruct` in the last direction computes a product
+in the homotopy group. -/
 lemma PtSimplex.MulStruct.mul_eq {X : SSet.{u}} [KanComplex X] {n : ℕ} {x : X _⦋0⦌}
     {p q pq : X.PtSimplex (n + 1) x} (h : PtSimplex.MulStruct p q pq (Fin.last n)) :
     π.mk p * π.mk q = π.mk pq :=

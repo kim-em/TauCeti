@@ -8,18 +8,21 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Reverse
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Relative.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed reversal of chains representing relative classes
 
 The signed reversal of the coordinates on the algebra of normalized cubical chains
-(`TauCeti.cubicalChainSumReverse`) does not change the relative class represented by a chain: this
-is `TopPair.IsCubicalRepresentative.reverse`, read in the algebra of cubical chains through
-`TauCeti.IsRepresentingChain`.
+({name}`TauCeti.cubicalChainSumReverse`) does not change the relative class represented by a chain:
+this is {name}`TopPair.IsCubicalRepresentative.reverse`, read in the algebra of cubical chains
+through {name}`TauCeti.IsRepresentingChain`.
 
 ## Main results
 
-* `TauCeti.IsRepresentingChain.cubicalChainSumReverse`: the signed reversal of a chain
+* {forward}`TauCeti.IsRepresentingChain.cubicalChainSumReverse`: the signed reversal of a chain
   representing a relative class represents the same class.
 -/
 
@@ -31,9 +34,9 @@ namespace TauCeti
 
 variable {R : Type u} [CommRing R]
 
-/-- **The signed reversal of a representing chain represents the same class.** If an element `a`
-of the algebra of normalized cubical chains of `X` represents the class `μ` of the relative
-homology `Hₙ(X, A)`, so does its signed reversal. -/
+/-- *The signed reversal of a representing chain represents the same class.* If an element {lean}`a`
+of the algebra of normalized cubical chains of {lean}`X` represents the class {lean}`μ` of the
+relative homology $`H_n(X, A)`, so does its signed reversal. -/
 theorem IsRepresentingChain.cubicalChainSumReverse {X : TopCat.{u}} {A : Set X} {n : ℕ}
     {a : normalizedCubicalChainAlgebra X R}
     {μ : ((TopPair.ofSubset A).cubicalChainComplex R).homology n} (ha : IsRepresentingChain a μ) :

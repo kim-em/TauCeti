@@ -8,55 +8,66 @@ module
 public import Mathlib.CategoryTheory.Products.Basic
 public import Mathlib.CategoryTheory.SingleObj
 public import TauCeti.AlgebraicTopology.Singular.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariant relative chains of a pair of `G`-spaces with coefficients in a `G`-object
+# Invariant relative chains of a pair of $`G`-spaces with coefficients in a $`G`-object
 
-Let a monoid `G` act on a topological pair `(X, A)`, as a functor `P : SingleObj G ⥤ TopPair`
-(for instance `TopPair.ofSubsetActionFunctor`), and on a coefficient object `L` of a preadditive
-category `C` with coproducts, as a functor `L : SingleObj G ⥤ C`. The relative singular chains
-`C(X, A; L)` then carry the *diagonal* action of `G`: an element `g` acts on a chain `σ ⊗ ℓ`, a
-singular simplex `σ` of `X` with coefficient `ℓ ∈ L`, by `(g ∘ σ) ⊗ (g ℓ)`. This is the functor
-`TopPair.diagonalChainAction L P : SingleObj G ⥤ ChainComplex C ℕ`, the relative singular chain
-bifunctor `TopPair.singularChainComplexFunctor C` evaluated on the pairing `L.prod' P` of the two
-actions. The two actions commute because
-the chain bifunctor is natural in both variables.
+Let a monoid $`G` act on a topological pair $`(X, A)`, as a functor `P : SingleObj G ⥤ TopPair` (for
+instance
+{name (scope := "TauCeti.Topology.Category.TopPair.Action")}`TopPair.ofSubsetActionFunctor`), and on
+a coefficient object $`L` of a preadditive category $`C` with coproducts, as a functor
+`L : SingleObj G ⥤ C`. The relative singular chains $`C(X, A; L)` then carry the _diagonal_ action
+of $`G`: an element $`g` acts on a chain $`\sigma \otimes \mathcal{l}`, a singular simplex $`\sigma`
+of $`X` with coefficient $`\mathcal{l} \in L`, by $`(g \circ \sigma) \otimes (g \mathcal{l})`. This
+is the functor `TopPair.diagonalChainAction L P : SingleObj G ⥤ ChainComplex C ℕ`, the relative
+singular chain bifunctor {name}`TopPair.singularChainComplexFunctor` applied to $`C` evaluated on
+the pairing `L.prod' P` of the two actions. The two actions commute because the chain bifunctor is
+natural in both variables.
 
-Its limit is the complex of `G`-invariant relative chains `C(X, A; L)^G`, and an equivariant map
-of pairs, a natural transformation `τ : P ⟶ P'`, induces an equivariant chain map
-(`TopPair.diagonalChainActionMap L τ`), functorially (`TopPair.diagonalChainActionFunctor L`),
-hence a chain map of invariants `lim.map (TopPair.diagonalChainActionMap L τ)`.
+Its limit is the complex of $`G`-invariant relative chains $`C(X, A; L)^G`, and an equivariant map
+of pairs, a natural transformation $`\tau : P \longrightarrow P'`, induces an equivariant chain map
+(`TopPair.diagonalChainActionMap L τ`), functorially ({forward}`TopPair.diagonalChainActionFunctor`
+applied to $`L`), hence a chain map of invariants the image under
+{name (full := CategoryTheory.Limits.lim)}`lim` (via {name}`CategoryTheory.Functor.map`) of
+{forward}`TopPair.diagonalChainActionMap` applied to $`L` and $`\tau`.
 
-With `L` the dual orientation line of an obstruction representation, these invariant chains on the
+With $`L` the dual orientation line of an obstruction representation, these invariant chains on the
 deformation spaces of an implicit atlas are the partial virtual complexes of Pardon's construction
-of virtual fundamental classes (`TauCeti.Topology.ImplicitAtlas.PartialComplex.Basic`).
+of virtual fundamental classes
+({module -checked}`TauCeti.Topology.ImplicitAtlas.PartialComplex.Basic`).
 
-The relative chains are additive in the coefficient object (the `Functor.Additive` instances on
-`SSetPair.chainComplexFunctor` and `TopPair.singularChainComplexFunctor`). So if `g` acts on the
-coefficients by an integer `n`, it acts on the chains by `n` times the chain map of its action on
-the pair (`TopPair.diagonalChainAction_map_comp_eqToHom_of_map_eq_zsmul`); for the dual orientation
-line of a representation, `n` is the sign of a determinant.
+The relative chains are additive in the coefficient object (the
+{name (full := CategoryTheory.Functor.Additive)}`Functor.Additive` instances on
+{name}`SSetPair.chainComplexFunctor` and {name}`TopPair.singularChainComplexFunctor`). So if $`g`
+acts on the coefficients by an integer $`n`, it acts on the chains by $`n` times the chain map of
+its action on the pair ({forward}`TopPair.diagonalChainAction_map_comp_eqToHom_of_map_eq_zsmul`);
+for the dual orientation line of a representation, $`n` is the sign of a determinant.
 
 ## Main definitions
 
-* `TopPair.diagonalChainAction L P`: the diagonal action of `G` on the relative singular chains of
-  `P` with coefficients in `L`.
+* {forward}`TopPair.diagonalChainAction` applied to $`L` and $`P`: the diagonal action of $`G` on
+  the relative singular chains of $`P` with coefficients in $`L`.
 * `TopPair.diagonalChainActionMap L τ`: the equivariant chain map induced by an equivariant map
-  `τ : P ⟶ P'` of pairs.
-* `TopPair.diagonalChainActionFunctor L`: the two together, as a functor of the action on the pair.
+  $`\tau : P \longrightarrow P'` of pairs.
+* {forward}`TopPair.diagonalChainActionFunctor` applied to $`L`: the two together, as a functor of
+  the action on the pair.
 
 ## Main results
 
-* `TopPair.diagonalChainActionMap_app_comp_eqToHom`: on the underlying relative chain complexes,
-  the induced chain map is the chain map of the map of pairs.
-* `TopPair.limMap_diagonalChainActionMap_π_comp_eqToHom`: the same for the chain map of invariant
-  chains.
-* `TopPair.diagonalChainAction_map_comp_eqToHom`: on the underlying relative chain complex, an
-  element acts by the coefficient map of its action on coefficients followed by the chain map of
+* {forward}`TopPair.diagonalChainActionMap_app_comp_eqToHom`: on the underlying relative chain
+  complexes, the induced chain map is the chain map of the map of pairs.
+* {forward}`TopPair.limMap_diagonalChainActionMap_π_comp_eqToHom`: the same for the chain map of
+  invariant chains.
+* {forward}`TopPair.diagonalChainAction_map_comp_eqToHom`: on the underlying relative chain complex,
+  an element acts by the coefficient map of its action on coefficients followed by the chain map of
   its action on the pair.
-* `TopPair.eqToHom_comp_diagonalChainAction_map`: the same, read back in the values of the action.
-* `TopPair.limit_π_comp_eqToHom_comp_diagonalChainAction`: invariant chains are fixed by that
+* {forward}`TopPair.eqToHom_comp_diagonalChainAction_map`: the same, read back in the values of the
   action.
+* {forward}`TopPair.limit_π_comp_eqToHom_comp_diagonalChainAction`: invariant chains are fixed by
+  that action.
 
 ## References
 
@@ -82,10 +93,10 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Preadditive C] {G 
 -- chain complexes and the chain maps of the bifunctor: the statements of
 -- `diagonalChainAction_map` and `diagonalChainActionMap_app`, maps between values, typecheck only
 -- then.
-/-- **The diagonal action on relative chains.** For an action `P` of a monoid `G` on a topological
-pair `(X, A)` and an action `L` of `G` on a coefficient object, `g` acts on the relative singular
-chains `C(X, A; L)` by the map induced by `g` on the pair together with the action of `g` on the
-coefficients. -/
+/-- *The diagonal action on relative chains.* For an action {lean}`P` of a monoid {lean}`G` on a
+topological pair $`(X, A)` and an action {lean}`L` of {lean}`G` on a coefficient object, $`g` acts
+on the relative singular chains $`C(X, A; L)` by the map induced by $`g` on the pair together with
+the action of $`g` on the coefficients. -/
 @[expose]
 def diagonalChainAction (P : SingleObj G ⥤ TopPair.{w}) : SingleObj G ⥤ ChainComplex C ℕ :=
   L.prod' P ⋙ Functor.uncurry.obj (singularChainComplexFunctor C)
@@ -93,15 +104,15 @@ def diagonalChainAction (P : SingleObj G ⥤ TopPair.{w}) : SingleObj G ⥤ Chai
 variable (P : SingleObj G ⥤ TopPair.{w})
 
 /-- The underlying complex of the diagonal action is the relative singular chain complex of the
-pair with coefficients in `L`. -/
+pair with coefficients in {lean}`L`. -/
 @[simp]
 lemma diagonalChainAction_obj (Y : SingleObj G) :
     (diagonalChainAction L P).obj Y =
       ((singularChainComplexFunctor C).obj (L.obj Y)).obj (P.obj Y) :=
   (rfl)
 
-/-- An element of `G` acts on relative chains by its action on the coefficients, followed by the
-map induced by its action on the pair. -/
+/-- An element of {lean}`G` acts on relative chains by its action on the coefficients, followed by
+the map induced by its action on the pair. -/
 lemma diagonalChainAction_map {Y Y' : SingleObj G} (g : Y ⟶ Y') :
     (diagonalChainAction L P).map g =
       ((singularChainComplexFunctor C).map (L.map g)).app (P.obj Y) ≫
@@ -110,9 +121,10 @@ lemma diagonalChainAction_map {Y Y' : SingleObj G} (g : Y ⟶ Y') :
 
 variable {P} {P' P'' : SingleObj G ⥤ TopPair.{w}}
 
-/-- **Equivariant maps of pairs induce equivariant chain maps.** A natural transformation
-`τ : P ⟶ P'`, a map of pairs commuting with the two actions of `G`, induces a map of the diagonal
-actions on relative chains, by the chain map of `τ` with the identity on coefficients. -/
+/-- *Equivariant maps of pairs induce equivariant chain maps.* A natural transformation
+$`\tau : P \longrightarrow P'`, a map of pairs commuting with the two actions of {lean}`G`, induces
+a map of the diagonal actions on relative chains, by the chain map of {lean}`τ` with the identity on
+coefficients. -/
 def diagonalChainActionMap (τ : P ⟶ P') : diagonalChainAction L P ⟶ diagonalChainAction L P' :=
   Functor.whiskerRight (NatTrans.prod' (𝟙 L) τ)
     (Functor.uncurry.obj (singularChainComplexFunctor C))
@@ -129,7 +141,8 @@ lemma diagonalChainActionMap_app (τ : P ⟶ P') (Y : SingleObj G) :
   rw [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
 
 /-- Read in the relative singular chain complexes, the component of the chain map induced by an
-equivariant map of pairs is the chain map `TopPair.singularChainComplexMap` of the map of pairs. -/
+equivariant map of pairs is the chain map {name}`TopPair.singularChainComplexMap` of the map of
+pairs. -/
 @[reassoc]
 lemma diagonalChainActionMap_app_comp_eqToHom (τ : P ⟶ P') (Y : SingleObj G) :
     (diagonalChainActionMap L τ).app Y ≫
@@ -153,9 +166,11 @@ lemma diagonalChainActionMap_comp (τ : P ⟶ P') (τ' : P' ⟶ P'') :
   simp only [NatTrans.comp_app, diagonalChainActionMap_app]
   exact Functor.map_comp _ _ _
 
-/-- **The diagonal action on relative chains, as a functor of the action on the pair**: an action
-`P` of `G` on a pair goes to the diagonal action `diagonalChainAction L P` on its relative chains,
-and an equivariant map `τ` of pairs to the equivariant chain map `diagonalChainActionMap L τ`. -/
+/-- *The diagonal action on relative chains, as a functor of the action on the pair*: an action $`P`
+of {lean}`G` on a pair goes to the diagonal action {name}`diagonalChainAction` applied to {lean}`L`
+and $`P` on its relative chains, and an equivariant map $`\tau` of pairs to the equivariant chain
+map `diagonalChainActionMap L τ`.
+-/
 -- The body is exposed so that its values and maps are definitionally the diagonal actions and the
 -- equivariant chain maps (`diagonalChainActionFunctor_obj`, `diagonalChainActionFunctor_map`).
 @[expose, simps]
@@ -165,14 +180,14 @@ def diagonalChainActionFunctor :
   map := diagonalChainActionMap L
 
 /-- The underlying complex of the diagonal action is the relative singular chain complex
-`TopPair.singularChainComplex` of the pair with coefficients in `L`. -/
+{name}`TopPair.singularChainComplex` of the pair with coefficients in {lean}`L`. -/
 lemma diagonalChainAction_obj_eq (Y : SingleObj G) :
     (diagonalChainAction L P).obj Y = (P.obj Y).singularChainComplex (L.obj Y) :=
   singularChainComplexFunctor_obj_obj _ _
 
 /-- Read in the relative singular chain complexes, the chain map of invariant chains induced by an
 equivariant map of pairs is the inclusion of the invariant chains followed by the chain map
-`TopPair.singularChainComplexMap` of the map of pairs. -/
+{name}`TopPair.singularChainComplexMap` of the map of pairs. -/
 @[reassoc]
 lemma limMap_diagonalChainActionMap_π_comp_eqToHom [HasLimit (diagonalChainAction L P)]
     [HasLimit (diagonalChainAction L P')] (τ : P ⟶ P') (Y : SingleObj G) :
@@ -183,8 +198,9 @@ lemma limMap_diagonalChainActionMap_π_comp_eqToHom [HasLimit (diagonalChainActi
   rw [limMap_π_assoc, Category.assoc]
   exact congrArg (limit.π _ Y ≫ ·) (diagonalChainActionMap_app_comp_eqToHom L τ Y)
 
-/-- `TopPair.diagonalChainAction_map`, with the values of the action and of the bifunctor identified
-by `eqToHom`, so that the composites on both sides are taken in the same objects. -/
+/-- {name}`TopPair.diagonalChainAction_map`, with the values of the action and of the bifunctor
+identified by {name}`eqToHom`, so that the composites on both sides are taken in the same objects.
+-/
 lemma diagonalChainAction_map_eq_eqToHom {Y Y' : SingleObj G} (g : Y ⟶ Y') :
     (diagonalChainAction L P).map g = eqToHom (diagonalChainAction_obj L P Y) ≫
       (((singularChainComplexFunctor C).map (L.map g)).app (P.obj Y) ≫
@@ -193,9 +209,9 @@ lemma diagonalChainAction_map_eq_eqToHom {Y Y' : SingleObj G} (g : Y ⟶ Y') :
   (conj_eqToHom_iff_heq _ _ _ (diagonalChainAction_obj L P Y')).2
     (heq_of_eq (diagonalChainAction_map L P g))
 
-/-- **The diagonal action, read in the relative chain complex**: an element `g` acts on the
-relative singular chains `C(P; L)` by the coefficient map of its action on `L`, followed by the
-chain map of its action on the pair. -/
+/-- *The diagonal action, read in the relative chain complex*: an element {lean}`g` acts on the
+relative singular chains $`C(P; L)` by the coefficient map of its action on {lean}`L`, followed by
+the chain map of its action on the pair. -/
 @[reassoc]
 lemma diagonalChainAction_map_comp_eqToHom (g : G) :
     (diagonalChainAction L P).map (X := SingleObj.star G) (Y := SingleObj.star G) g ≫
@@ -209,10 +225,10 @@ lemma diagonalChainAction_map_comp_eqToHom (g : G) :
   rw [diagonalChainAction_map_eq_eqToHom]
   simp [singularChainComplexFunctor_obj_map]
 
-/-- `TopPair.diagonalChainAction_map_comp_eqToHom`, read back in the values of the action: the
-action of `g` after the identification of the relative chain complex with the value of the action
-is the coefficient map of `g` followed by the chain map of `g` on the pair, then that
-identification. -/
+/-- {name}`TopPair.diagonalChainAction_map_comp_eqToHom`, read back in the values of the action: the
+action of {lean}`g` after the identification of the relative chain complex with the value of the
+action is the coefficient map of {lean}`g` followed by the chain map of {lean}`g` on the pair, then
+that identification. -/
 @[reassoc]
 lemma eqToHom_comp_diagonalChainAction_map (g : G) :
     eqToHom (diagonalChainAction_obj_eq L (P := P) (SingleObj.star G)).symm ≫
@@ -227,8 +243,8 @@ lemma eqToHom_comp_diagonalChainAction_map (g : G) :
   simp
 
 /-- An invariant chain, read in the relative chain complex, is fixed by the action of every
-element: the inclusion of the invariant chains followed by the coefficient map of `g` and the
-chain map of `g` on the pair is the inclusion itself. -/
+element: the inclusion of the invariant chains followed by the coefficient map of {lean}`g` and the
+chain map of {lean}`g` on the pair is the inclusion itself. -/
 @[reassoc]
 lemma limit_π_comp_eqToHom_comp_diagonalChainAction [HasLimit (diagonalChainAction L P)]
     (g : G) :
@@ -244,9 +260,9 @@ lemma limit_π_comp_eqToHom_comp_diagonalChainAction [HasLimit (diagonalChainAct
   rw [← diagonalChainAction_map_comp_eqToHom, ← Category.assoc,
     limit.w (diagonalChainAction L P) (j := SingleObj.star G) (j' := SingleObj.star G) g]
 
-/-- **The diagonal action of a coefficient acting by an integer.** If `g` acts on the coefficient
-object by multiplication by an integer `n`, then it acts on the relative chains of the pair by `n`
-times the chain map of its action on the pair. -/
+/-- *The diagonal action of a coefficient acting by an integer.* If {lean}`g` acts on the
+coefficient object by multiplication by an integer {lean}`n`, then it acts on the relative chains of
+the pair by {lean}`n` times the chain map of its action on the pair. -/
 @[reassoc]
 lemma diagonalChainAction_map_comp_eqToHom_of_map_eq_zsmul (g : G) (n : ℤ)
     (hg : L.map (X := SingleObj.star G) (Y := SingleObj.star G) g = n • 𝟙 _) :

@@ -8,73 +8,80 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Fibration.ArbitraryBase
 public import TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.SecondPage
 public import TauCeti.AlgebraicTopology.Singular.Fibration.ZeroColumn.LocalCoefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of the Serre spectral sequence over an arbitrary base
 
-Let `p : E ⟶ B` be a Serre fibration over an arbitrary space `B`. Its Serre spectral sequence
-(`TopCat.Hom.arbitraryBaseSerreSpectralSequence`) is that of the base change `p' : E' ⟶ ΓB` of `p`
-along the CW approximation `f : ΓB ⟶ B` (`TauCeti.sigmaCWApproximationMap`). Over the CW complex
-`ΓB`, the second page of `p'` is homology of `ΓB` with coefficients in the local system of fibre
-homology of `p'`. This file transfers these identifications to `B` itself, so that the second page
-of the Serre spectral sequence of `p` is the homology of `B` with coefficients in the local system
-`H_q(F) : b ↦ H_q(p⁻¹(b); R)` of `p`, with path transport as its monodromy
-(`TauCeti.TopCat.serreFiberLocalSystem`). No CW structure, connectedness or finiteness is asked of
-`B`.
+Let $`p : E \longrightarrow B` be a Serre fibration over an arbitrary space $`B`. Its Serre spectral
+sequence ({name}`TopCat.Hom.arbitraryBaseSerreSpectralSequence`) is that of the base change
+$`p' : E' \longrightarrow \Gamma B` of $`p` along the CW approximation
+$`f : \Gamma B \longrightarrow B` ({name}`TauCeti.sigmaCWApproximationMap`). Over the CW complex
+$`\Gamma B`, the second page of $`p'` is homology of $`\Gamma B` with coefficients in the local
+system of fibre homology of $`p'`. This file transfers these identifications to $`B` itself, so that
+the second page of the Serre spectral sequence of $`p` is the homology of $`B` with coefficients in
+the local system $`H_q(F) : b \mapsto H_q(p^{-1}(b); R)` of $`p`, with path transport as its
+monodromy ({name}`TauCeti.TopCat.serreFiberLocalSystem`). No CW structure, connectedness or
+finiteness is asked of $`B`.
 
 The transfer has two steps.
 
-* **The fibres of a base change.** The fibre of a base change `B' ×_B E ⟶ B'` of `p` along any map
-  `g : B' ⟶ B` over `b'` is the fibre of `p` over `g b'`, so the local system of fibre homology of
-  the base change is the pullback along `g` of that of `p`
-  (`TauCeti.TopCat.serreFiberLocalSystemPullbackFstIso`, and
-  `TauCeti.TopCat.serreFiberLocalSystemOnPullbackFstIso` on a subspace of `B'`).
-* **Weak equivalence invariance.** A weak homotopy equivalence induces isomorphisms on homology with
-  local coefficients (`ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedHomologyMap`). So for a
-  weak homotopy equivalence `g : B' ⟶ B` from a CW complex, the homology of `B'` with coefficients
-  in the fibre homology of the base change is the homology of `B` with coefficients in the fibre
-  homology of `p` (`TauCeti.TopCat.pullbackFstTwistedHomologyIso`). This is natural in maps `f`
-  over `B`, which act on both sides by the changes of coefficients they induce
-  (`TauCeti.TopCat.pullbackFstTwistedHomologyIso_hom_naturality`).
+* *The fibres of a base change.* The fibre of a base change $`B' \times_B E \longrightarrow B'` of
+  $`p` along any map $`g : B' \longrightarrow B` over $`b'` is the fibre of $`p` over $`g(b')`, so
+  the local system of fibre homology of the base change is the pullback along $`g` of that of $`p`
+  ({name}`TauCeti.TopCat.serreFiberLocalSystemPullbackFstIso`, and
+  {name}`TauCeti.TopCat.serreFiberLocalSystemOnPullbackFstIso` on a subspace of $`B'`).
+* *Weak equivalence invariance.* A weak homotopy equivalence induces isomorphisms on homology with
+  local coefficients ({name}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedHomologyMap`). So
+  for a weak homotopy equivalence $`g : B' \longrightarrow B` from a CW complex, the homology of
+  $`B'` with coefficients in the fibre homology of the base change is the homology of $`B` with
+  coefficients in the fibre homology of $`p`
+  ({forward}`TauCeti.TopCat.pullbackFstTwistedHomologyIso`). This is natural in maps $`f` over $`B`,
+  which act on both sides by the changes of coefficients they induce
+  ({forward}`TauCeti.TopCat.pullbackFstTwistedHomologyIso_hom_naturality`).
 
-For the CW approximation, the identifications of the row `q = 0`
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`) and of the column `0`
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXZeroIsoTwistedHomology`) over a CW base, which hold
-for every Serre fibration, then give
+For the CW approximation, the identifications of the row $`q = 0`
+({name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`) and of the column
+$`0` ({name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXZeroIsoTwistedHomology`) over a CW base,
+which hold for every Serre fibration, then give
 
-* `E²_{n,0} ≅ H_n(B; H_0(F))`
-  (`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`);
-* `E²_{0,q} ≅ H_0(B; H_q(F))`
-  (`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology`).
+* $`E^2_{n,0} \cong H_n(B; H_0(F))`
+  ({forward}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`);
+* $`E^2_{0,q} \cong H_0(B; H_q(F))`
+  ({forward}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology`).
 
-These two hold in every universe and need no connectedness of `B`. For a Serre fibration over
-any base in the lowest universe, path connected or not, every column and every row satisfies
-`E²_{n,q} ≅ H_n(B; H_q(F))`
-(`TauCeti.TopCat.nonempty_arbitraryBaseSerreSpectralSequenceSecondPageX_iso_twistedHomology` in
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence.ArbitraryBase`, which
-goes through Brown's model). Over a path-connected base, the same file gives this isomorphism
+These two hold in every universe and need no connectedness of $`B`. For a Serre fibration over any
+base in the lowest universe, path connected or not, every column and every row satisfies
+$`E^2_{n,q} \cong H_n(B; H_q(F))`
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence.ArbitraryBase")}`TauCeti.TopCat.nonempty_arbitraryBaseSerreSpectralSequenceSecondPageX_iso_twistedHomology`
+in
+{module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence.ArbitraryBase`,
+which goes through Brown's model). Over a path-connected base, the same file gives this isomorphism
 explicitly, through Moore paths
-(`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXIsoTwistedHomology`).
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence.ArbitraryBase")}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXIsoTwistedHomology`).
 
 ## Main definitions
 
-* `TauCeti.TopCat.pullbackFstTwistedHomologyIso`: `H_n(B'; H_q(F')) ≅ H_n(B; H_q(F))` for the base
-  change of `p` along a weak homotopy equivalence `g : B' ⟶ B` from a CW complex.
-* `TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`:
-  `E²_{n,0} ≅ H_n(B; H_0(F))` over an arbitrary base.
-* `TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology`:
-  `E²_{0,q} ≅ H_0(B; H_q(F))` over an arbitrary base.
+* {forward}`TauCeti.TopCat.pullbackFstTwistedHomologyIso`: $`H_n(B'; H_q(F')) \cong H_n(B; H_q(F))`
+  for the base change of $`p` along a weak homotopy equivalence $`g : B' \longrightarrow B` from a
+  CW complex.
+* {forward}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`:
+  $`E^2_{n,0} \cong H_n(B; H_0(F))` over an arbitrary base.
+* {forward}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology`:
+  $`E^2_{0,q} \cong H_0(B; H_q(F))` over an arbitrary base.
 
 ## Main results
 
-* `TauCeti.TopCat.pullbackFstTwistedHomologyIso_hom_naturality`: the transfer
-  `H_n(B'; H_q(F')) ≅ H_n(B; H_q(F))` is natural in maps over `B`.
+* {forward}`TauCeti.TopCat.pullbackFstTwistedHomologyIso_hom_naturality`: the transfer
+  $`H_n(B'; H_q(F')) \cong H_n(B; H_q(F))` is natural in maps over $`B`.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* A. Hatcher, *Spectral Sequences*, Chapter 1, Theorem 1.3 with its form with local coefficients,
+* A. Hatcher, _Spectral Sequences_, Chapter 1, Theorem 1.3 with its form with local coefficients,
   and its reduction to CW bases through CW approximation.
 -/
 
@@ -96,24 +103,25 @@ variable (R : Type u) [Ring R] {B' : _root_.TopCat.{u}} [T2Space B'] {D : Set B'
   [RelCWComplex (univ : Set B') D] [IsEmpty D] {g : B' ⟶ B}
 
 omit [T2Space B'] in
-/-- A weak homotopy equivalence `g : B' ⟶ B`, read on `univ ⊆ B'`, is a weak homotopy equivalence
-`univ → B`. -/
+/-- A weak homotopy equivalence $`g : B' \longrightarrow B`, read on {forward_lean}`univ ⊆ B'`, is a
+weak homotopy equivalence {lean}`univ → B`. -/
 private lemma isWeakHomotopyEquivalence_comp_subtypeVal_univ
     (hg : g.hom.IsWeakHomotopyEquivalence) :
     (g.hom.comp (⟨Subtype.val, continuous_subtypeVal⟩ :
       C((univ : Set B'), B'))).IsWeakHomotopyEquivalence :=
   hg.comp (Homeomorph.Set.univ B').isWeakHomotopyEquivalence
 
-/-- **Homology with fibre coefficients across a weak equivalence of bases.** Let `p : E ⟶ B` be a
-Serre fibration and `g : B' ⟶ B` a weak homotopy equivalence from a CW complex `B'`, for instance a
-CW approximation of `B`. Then the homology of `B'` with coefficients in the local system of fibre
-homology of the base change of `p` along `g` is the homology of `B` with coefficients in the local
-system of fibre homology of `p`:
+/-- *Homology with fibre coefficients across a weak equivalence of bases.* Let
+$`p : E \longrightarrow B` be a Serre fibration and $`g : B' \longrightarrow B` a weak homotopy
+equivalence from a CW complex {lean}`B'`, for instance a CW approximation of {lean}`B`. Then the
+homology of {lean}`B'` with coefficients in the local system of fibre homology of the base change of
+{lean}`p` along {lean}`g` is the homology of {lean}`B` with coefficients in the local system of
+fibre homology of {lean}`p`:
 
-`H_n(B'; H_q(F')) ≅ H_n(B; H_q(F))`.
+$`H_n(B'; H_q(F')) \cong H_n(B; H_q(F))`.
 
-The left side is read on the CW complex `univ ⊆ B'` relative to its empty base, as in the
-identifications of the second page of the Serre spectral sequence over a CW base. -/
+The left side is read on the CW complex {forward_lean}`univ ⊆ B'` relative to its empty base, as in
+the identifications of the second page of the Serre spectral sequence over a CW base. -/
 def pullbackFstTwistedHomologyIso (hg : g.hom.IsWeakHomotopyEquivalence) (q n : ℕ) :
     (complexBasePair (univ : Set B')).twistedHomology
         (serreFiberLocalSystemOn (univ : Set B') R (mem_serreFibrations_pullbackFst hp g) q) n ≅
@@ -129,9 +137,10 @@ def pullbackFstTwistedHomologyIso (hg : g.hom.IsWeakHomotopyEquivalence) (q n : 
       (serreFiberLocalSystem hp (ModuleCat.of R R) q) n)
       ((isWeakHomotopyEquivalence_comp_subtypeVal_univ hg).isIso_twistedHomologyMap (Y := B) _ n)
 
-/-- `TauCeti.TopCat.pullbackFstTwistedHomologyIso` changes the coefficients along
-`TauCeti.TopCat.serreFiberLocalSystemOnPullbackFstIso`, reads the homology of `univ` relative to its
-empty base as its absolute homology, and maps it to `B` along `univ → B' → B`. -/
+/-- {name}`TauCeti.TopCat.pullbackFstTwistedHomologyIso` changes the coefficients along
+{name}`TauCeti.TopCat.serreFiberLocalSystemOnPullbackFstIso`, reads the homology of {name}`univ`
+relative to its empty base as its absolute homology, and maps it to {lean}`B` along
+{lean}`univ → B' → B`. -/
 theorem pullbackFstTwistedHomologyIso_hom (hg : g.hom.IsWeakHomotopyEquivalence) (q n : ℕ) :
     (pullbackFstTwistedHomologyIso hp R hg q n).hom =
       (complexBasePair (univ : Set B')).twistedHomologyCoefficientMap
@@ -149,13 +158,13 @@ theorem pullbackFstTwistedHomologyIso_hom (hg : g.hom.IsWeakHomotopyEquivalence)
   -- unfolding, so the characteristic lemma of the change of coefficients is applied as a term.
   exact congrArg₂ (· ≫ ·) (TopPair.twistedHomologyCoefficientIso_hom _ n) rfl
 
-/-- **The transfer of homology with fibre coefficients across a weak equivalence of bases is
-natural in maps over the base.** Let `f` be a map over `B` between Serre fibrations `p` and `p'`,
-and `g : B' ⟶ B` a weak homotopy equivalence from a CW complex. The identifications
-`H_n(B'; H_q(F')) ≅ H_n(B; H_q(F))` of `TauCeti.TopCat.pullbackFstTwistedHomologyIso` carry the
-change of coefficients along the morphism of local systems induced by the base change of `f` to the
-change of coefficients along the morphism `TauCeti.TopCat.serreFiberLocalSystemMapOver` induced by
-`f`. -/
+/-- *The transfer of homology with fibre coefficients across a weak equivalence of bases is natural
+in maps over the base.* Let {lean}`f` be a map over {lean}`B` between Serre fibrations {lean}`p` and
+{lean}`p'`, and $`g : B' \longrightarrow B` a weak homotopy equivalence from a CW complex. The
+identifications $`H_n(B'; H_q(F')) \cong H_n(B; H_q(F))` of
+{name}`TauCeti.TopCat.pullbackFstTwistedHomologyIso` carry the change of coefficients along the
+morphism of local systems induced by the base change of {lean}`f` to the change of coefficients
+along the morphism {name}`TauCeti.TopCat.serreFiberLocalSystemMapOver` induced by {lean}`f`. -/
 @[reassoc]
 theorem pullbackFstTwistedHomologyIso_hom_naturality {E' : _root_.TopCat.{u}} {p' : E' ⟶ B}
     {f : E ⟶ E'} (hp' : serreFibrations p') (hf : f ≫ p' = p)
@@ -185,11 +194,12 @@ section ArbitraryBase
 
 variable (R : Type u) [Ring R]
 
-/-- **The row `q = 0` of the second page of the Serre spectral sequence over an arbitrary base.**
-For a Serre fibration `p : E ⟶ B` over any space `B`, the object `E²_{n,0}` of the second page
-(numbered `3`) of the Serre spectral sequence over the CW approximation of `B`, at `pq = (a, b)`
-with `b = n - 1` and `a + b = -n`, is the homology `H_n(B; H_0(F))` of `B` with coefficients in the
-local system `H_0(F) : b ↦ H_0(p⁻¹(b); R)` of the path components of the fibres of `p`. -/
+/-- *The row $`q = 0` of the second page of the Serre spectral sequence over an arbitrary base.* For
+a Serre fibration $`p : E \longrightarrow B` over any space {lean}`B`, the object $`E^2_{n,0}` of
+the second page (numbered $`3`) of the Serre spectral sequence over the CW approximation of
+{lean}`B`, at {lean}`pq` $`= (a, b)` with $`b = n - 1` and $`a + b = -n`, is the homology
+$`H_n(B; H_0(F))` of {lean}`B` with coefficients in the local system
+$`H_0(F) : b \mapsto H_0(p^{-1}(b); R)` of the path components of the fibres of {lean}`p`. -/
 def arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology (n : ℕ)
     (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -n) :
     ((p.arbitraryBaseSerreSpectralSequence R).page 3).X pq ≅
@@ -198,9 +208,9 @@ def arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology (n : 
       (mem_serreFibrations_pullbackFst hp (sigmaCWApproximationMap B)) R n pq hb ha ≪≫
     pullbackFstTwistedHomologyIso hp R (isWeakHomotopyEquivalence_sigmaCWApproximationMap B) 0 n
 
-/-- `TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology` is
-the identification of the row `q = 0` over the CW approximation, followed by the transfer
-`TauCeti.TopCat.pullbackFstTwistedHomologyIso` to `B`. -/
+/-- {name}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology` is
+the identification of the row $`q = 0` over the CW approximation, followed by the transfer
+{name}`TauCeti.TopCat.pullbackFstTwistedHomologyIso` to {lean}`B`. -/
 theorem arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_eq (n : ℕ)
     (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -n) :
     arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology hp R n pq hb ha =
@@ -210,11 +220,13 @@ theorem arbitraryBaseSerreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_e
           0 n :=
   (rfl)
 
-/-- **The column `0` of the second page of the Serre spectral sequence over an arbitrary base.**
-For a Serre fibration `p : E ⟶ B` over any space `B`, the object `E²_{0,q}` of the second page
-(numbered `3`) of the Serre spectral sequence over the CW approximation of `B`, at `pq = (a, b)`
-with `b = -1` and `a + b = -q`, is the homology `H_0(B; H_q(F))` of `B` with coefficients in the
-local system of fibre homology `b ↦ H_q(p⁻¹(b); R)` of `p`. -/
+/-- *The column $`0` of the second page of the Serre spectral sequence over an arbitrary base.* For
+a Serre fibration $`p : E \longrightarrow B` over any space {lean}`B`, the object $`E^2_{0,q}` of
+the second page (numbered $`3`) of the Serre spectral sequence over the CW approximation of
+{lean}`B`, at {lean}`pq` $`= (a, b)` with $`b = -1` and $`a + b = -q`, is the homology
+$`H_0(B; H_q(F))` of {lean}`B` with coefficients in the local system of fibre homology
+$`b \mapsto H_q(p^{-1}(b); R)` of {lean}`p`.
+-/
 def arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology (q : ℕ) (pq : ℤ × ℤ)
     (hb : pq.2 = -1) (ha : pq.1 + pq.2 = -q) :
     ((p.arbitraryBaseSerreSpectralSequence R).page 3).X pq ≅
@@ -223,9 +235,9 @@ def arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology (q : ℕ
       (mem_serreFibrations_pullbackFst hp (sigmaCWApproximationMap B)) q pq hb ha ≪≫
     pullbackFstTwistedHomologyIso hp R (isWeakHomotopyEquivalence_sigmaCWApproximationMap B) q 0
 
-/-- `TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology` is the
-identification of the column `0` over the CW approximation, followed by the transfer
-`TauCeti.TopCat.pullbackFstTwistedHomologyIso` to `B`. -/
+/-- {name}`TauCeti.TopCat.arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology` is
+the identification of the column $`0` over the CW approximation, followed by the transfer
+{name}`TauCeti.TopCat.pullbackFstTwistedHomologyIso` to {lean}`B`. -/
 theorem arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology_eq (q : ℕ)
     (pq : ℤ × ℤ) (hb : pq.2 = -1) (ha : pq.1 + pq.2 = -q) :
     arbitraryBaseSerreSpectralSequenceSecondPageXZeroIsoTwistedHomology hp R q pq hb ha =

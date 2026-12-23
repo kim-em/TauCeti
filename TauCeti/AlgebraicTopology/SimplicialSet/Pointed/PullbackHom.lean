@@ -9,24 +9,26 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.PushoutP
 public import Mathlib.CategoryTheory.Limits.Over
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
 
+set_option doc.verso true
+
 /-!
 # Kan lifting for based pullback–hom maps
 
-For a based monomorphism `i : A ⟶ X` and a based map `p : E ⟶ B` whose underlying
-map is a Kan fibration, the corner map
-`Map_*(X,E) ⟶ Map_*(A,E) ×[Map_*(A,B)] Map_*(X,B)` is a Kan fibration.
-In particular restriction along `i` is a fibration when the target is Kan.
+For a based monomorphism $`i : A \longrightarrow X` and a based map $`p : E \longrightarrow B` whose
+underlying map is a Kan fibration, the corner map
+$`\operatorname{Map}_*(X,E) \longrightarrow \operatorname{Map}_*(A,E) \times_{\operatorname{Map}_*(A,B)} \operatorname{Map}_*(X,B)`
+is a Kan fibration. In particular restriction along $`i` is a fibration when the target is Kan.
 
-The corner is Mathlib's native `Functor.PullbackObjObj` for the pointed internal
-hom, not a new mapping-space carrier. The proof transfers unpointed corner lifts:
-the prescribed restriction to `A` forces the lift to preserve the basepoint.
-This is the relative mapping-space lifting statement used in simplicial model
-structures.
+The corner is Mathlib's native
+{name (full := CategoryTheory.Functor.PullbackObjObj)}`Functor.PullbackObjObj` for the pointed
+internal hom, not a new mapping-space carrier. The proof transfers unpointed corner lifts: the
+prescribed restriction to $`A` forces the lift to preserve the basepoint. This is the relative
+mapping-space lifting statement used in simplicial model structures.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter I.
-* The unpointed lifting theorem is `SSet.fibration_pullbackObjObjπ`.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter I.
+* The unpointed lifting theorem is {name}`SSet.fibration_pullbackObjObjπ`.
 -/
 
 public section
@@ -45,7 +47,7 @@ open SSet.modelCategoryQuillen
 variable {A X E B : PointedSSet.{u}} (i : A ⟶ X) (p : E ⟶ B)
 
 /-- An unpointed lift of the corner square, whose two components are the prescribed based
-families, corestricts to a based lift: restriction to `A` fixes the basepoint. -/
+families, corestricts to a based lift: restriction to {lean}`A` fixes the basepoint. -/
 private lemma hasLift_of_unpointedLift
     (P : MonoidalClosed.internalHom.PullbackObjObj i p) {K L : SSet.{u}} (j : K ⟶ L)
     {a : K ⟶ (basedMaps X E).toSSet} {b : L ⟶ P.pt.right}

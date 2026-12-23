@@ -8,56 +8,64 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Chains
 import TauCeti.Data.Fin.Rev
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing the coordinates of singular cubes
 
-The **reversal** of a singular `n`-cube `c : Iⁿ → X` is the cube `x ↦ c (x ∘ Fin.rev)`, which reads
-the coordinates of `Iⁿ` in the opposite order (`TauCeti.SingularCube.reverse`). It is an involution,
-natural in `X`, it carries the faces in the coordinate `i` to the faces in the coordinate
-`Fin.rev i`, and it preserves degenerate cubes.
+The *reversal* of a singular $`n`-cube $`c : I^n \to X` is the cube
+$`x \mapsto c(x \circ \operatorname{Fin.rev})`, which reads the coordinates of $`I^n` in the
+opposite order ({forward}`TauCeti.SingularCube.reverse`). It is an involution, natural in $`X`, it
+carries the faces in the coordinate $`i` to the faces in the coordinate {forward_lean}`Fin.rev i`,
+and it preserves degenerate cubes.
 
-On the cubical boundary `∂ c = Σᵢ (-1) ^ i (face i 0 c - face i 1 c)` the reindexing `i ↦ Fin.rev i`
-of the coordinates of an `(n + 1)`-cube changes the sign `(-1) ^ i` into `(-1) ^ (n - i)`, so the
-reversal commutes with the boundary up to the sign `(-1) ^ n`. The sign `(-1) ^ (n choose 2)` of the
-reversal permutation of `n` letters absorbs it, since `(n + 1 choose 2) = (n choose 2) + n`. So the
-**signed reversal** `c ↦ (-1) ^ (n choose 2) • reverse c` descends to a chain map of normalized
-cubical chains (`TauCeti.NormalizedCubicalChain.reverse`,
-`TauCeti.NormalizedCubicalChain.boundary_reverse`), which is an involution and natural in `X`.
+On the cubical boundary
+$`\partial c = \sum_i (-1)^i (\operatorname{face}(i, 0, c) - \operatorname{face}(i, 1, c))` the
+reindexing {lean}`fun i ↦ Fin.rev i` of the coordinates of an $`(n + 1)`-cube changes the sign
+$`(-1)^i` into $`(-1)^{n - i}`, so the reversal commutes with the boundary up to the sign
+$`(-1)^n`. The sign $`(-1)^{\binom{n}{2}}` of the reversal permutation of $`n` letters absorbs
+it, since $`\binom{n + 1}{2} = \binom{n}{2} + n`. So the *signed reversal*
+$`c \mapsto (-1)^{\binom{n}{2}} \cdot \operatorname{reverse}(c)` descends to a chain map of
+normalized cubical chains ({forward}`TauCeti.NormalizedCubicalChain.reverse`,
+{forward}`TauCeti.NormalizedCubicalChain.boundary_reverse`), which is an involution and natural in
+$`X`.
 
-Reversing the coordinates of a cross product `c × d` of a `p`-cube and a `q`-cube gives the cross
-product `reverse d × reverse c`, read in `X × Y` through the exchange of the factors
-(`TauCeti.SingularCube.reverse_crossProduct`): the last `q` coordinates of `I^(p + q)` reversed
-are the first `q` coordinates of the reversed cube. Since
-`(p + q choose 2) = (p choose 2) + (q choose 2) + p * q`, the signed reversal turns the cross
-product of chains into the reversed cross product with the Koszul sign `(-1) ^ (p * q)`
-(`TauCeti.NormalizedCubicalChain.reverse_crossProduct`). This is the strict, sign-exact form of the
-anti-multiplicativity used for the chains on a topological monoid with an anti-homomorphism, such
-as the reversal of Moore loops
-(`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Reverse`). Without reversing the
-coordinates, `c × d` and `d × c` differ by a permutation of the coordinates of the cube, which is
-not a sign times the identity on cubical chains.
+Reversing the coordinates of a cross product $`c \times d` of a $`p`-cube and a $`q`-cube gives the
+cross product $`\operatorname{reverse}(d) \times \operatorname{reverse}(c)`, read in $`X \times Y`
+through the exchange of the factors ({forward}`TauCeti.SingularCube.reverse_crossProduct`): the last
+$`q` coordinates of $`I^{p + q}` reversed are the first $`q` coordinates of the reversed cube. Since
+$`\binom{p + q}{2} = \binom{p}{2} + \binom{q}{2} + p \cdot q`, the signed reversal turns the cross
+product of chains into the reversed cross product with the Koszul sign $`(-1)^{p \cdot q}`
+({forward}`TauCeti.NormalizedCubicalChain.reverse_crossProduct`). This is the strict, sign-exact
+form of the anti-multiplicativity used for the chains on a topological monoid with an
+anti-homomorphism, such as the reversal of Moore loops
+({module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Reverse`). Without
+reversing the coordinates, $`c \times d` and $`d \times c` differ by a permutation of the
+coordinates of the cube, which is not a sign times the identity on cubical chains.
 
 ## Main definitions
 
-* `TauCeti.SingularCube.reverse`: the cube with its coordinates read in the opposite order.
-* `TauCeti.NormalizedCubicalChain.reverse`: the signed reversal of normalized cubical chains.
+* {forward}`TauCeti.SingularCube.reverse`: the cube with its coordinates read in the opposite order.
+* {forward}`TauCeti.NormalizedCubicalChain.reverse`: the signed reversal of normalized cubical
+  chains.
 
 ## Main results
 
-* `TauCeti.SingularCube.face_reverse`: the faces of a reversed cube are the reversed faces in the
-  reversed coordinate.
-* `TauCeti.SingularCube.reverse_crossProduct`: the reversal of `c × d` is `reverse d × reverse c`
-  with the factors exchanged.
-* `TauCeti.NormalizedCubicalChain.boundary_reverse`: the signed reversal is a chain map.
-* `TauCeti.NormalizedCubicalChain.reverse_reverse`: it is an involution.
-* `TauCeti.NormalizedCubicalChain.map_reverse`: it is natural in the space.
-* `TauCeti.NormalizedCubicalChain.reverse_crossProduct`: it reverses cross products with the
-  Koszul sign.
+* {forward}`TauCeti.SingularCube.face_reverse`: the faces of a reversed cube are the reversed faces
+  in the reversed coordinate.
+* {forward}`TauCeti.SingularCube.reverse_crossProduct`: the reversal of $`c \times d` is
+  $`\operatorname{reverse}(d) \times \operatorname{reverse}(c)` with the factors exchanged.
+* {forward}`TauCeti.NormalizedCubicalChain.boundary_reverse`: the signed reversal is a chain map.
+* {forward}`TauCeti.NormalizedCubicalChain.reverse_reverse`: it is an involution.
+* {forward}`TauCeti.NormalizedCubicalChain.map_reverse`: it is natural in the space.
+* {forward}`TauCeti.NormalizedCubicalChain.reverse_crossProduct`: it reverses cross products with
+  the Koszul sign.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII.
 -/
 
 public section
@@ -72,8 +80,8 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace SingularCube
 
-/-- The **reversal** of a singular `n`-cube: the cube `x ↦ c (x ∘ Fin.rev)`, reading the
-coordinates of `Iⁿ` in the opposite order. -/
+/-- The *reversal* of a singular {lean}`n`-cube: the cube {lean}`fun x ↦ c (x ∘ Fin.rev)`,
+reading the coordinates of $`I^n` in the opposite order. -/
 def reverse {n : ℕ} (c : SingularCube X n) : SingularCube X n :=
   c.comp ⟨fun x ↦ x ∘ Fin.rev, by fun_prop⟩
 
@@ -94,21 +102,21 @@ theorem reverse_comp {n : ℕ} (f : C(X, Y)) (c : SingularCube X n) :
     reverse (f.comp c) = f.comp (reverse c) :=
   (rfl)
 
-/-- A `0`-cube is its own reversal. -/
+/-- A $`0`-cube is its own reversal. -/
 @[simp]
 theorem reverse_zero (c : SingularCube X 0) : reverse c = c := by
   ext x
   exact congrArg c (Subsingleton.elim _ _)
 
-/-- **The faces of a reversed cube** in the coordinate `i` are the reversed faces of the cube in
-the coordinate `Fin.rev i`. -/
+/-- *The faces of a reversed cube* in the coordinate {lean}`i` are the reversed faces of the cube in
+the coordinate {lean}`Fin.rev i`. -/
 theorem face_reverse {n : ℕ} (i : Fin (n + 1)) (t : I) (c : SingularCube X (n + 1)) :
     face i t (reverse c) = reverse (face i.rev t c) := by
   ext x
   simp [Fin.insertNth_comp_rev]
 
-/-- A reversed cube does not depend on its coordinate `i` exactly when the cube does not depend on
-its coordinate `Fin.rev i`. -/
+/-- A reversed cube does not depend on its coordinate {lean}`i` exactly when the cube does not
+depend on its coordinate {lean}`Fin.rev i`. -/
 @[simp]
 theorem isDegenerateAt_reverse_iff {n : ℕ} (c : SingularCube X n) (i : Fin n) :
     IsDegenerateAt (reverse c) i ↔ IsDegenerateAt c i.rev := by
@@ -127,9 +135,9 @@ theorem isDegenerate_reverse_iff {n : ℕ} (c : SingularCube X n) :
   simp only [isDegenerate_iff, isDegenerateAt_reverse_iff]
   exact Fin.revPerm.exists_congr_left.trans (by simp)
 
-/-- **The reversal of a cross product** `c × d` of a `p`-cube and a `q`-cube is the cross product
-`reverse d × reverse c`, read in `X × Y` through the exchange of the factors and in `I^(p + q)`
-through the reindexing `q + p = p + q`. -/
+/-- *The reversal of a cross product* $`c \times d` of a {lean}`p`-cube and a {lean}`q`-cube is the
+cross product $`\operatorname{reverse}(d) \times \operatorname{reverse}(c)`, read in $`X \times Y`
+through the exchange of the factors and in $`I^{p + q}` through the reindexing $`q + p = p + q`. -/
 theorem reverse_crossProduct {p q : ℕ} (c : SingularCube X p) (d : SingularCube Y q) :
     reverse (crossProduct c d) =
       (Homeomorph.prodComm Y X).toContinuousMap.comp
@@ -148,8 +156,9 @@ open SingularCube
 variable (R : Type*) [Ring R]
 
 variable (X) in
-/-- The **signed reversal** of normalized cubical `n`-chains: a cube `c` goes to
-`(-1) ^ (n choose 2) • reverse c`, the sign of the reversal of the `n` coordinates. -/
+/-- The *signed reversal* of normalized cubical {lean}`n`-chains: a cube $`c` goes to
+$`(-1)^{\binom{n}{2}} \cdot \operatorname{reverse}(c)`, the sign of the reversal of the {lean}`n`
+coordinates. -/
 def reverse (n : ℕ) : NormalizedCubicalChain X R n →ₗ[R] NormalizedCubicalChain X R n :=
   desc (fun c ↦ (-1 : R) ^ n.choose 2 • ofCube X R (SingularCube.reverse c)) fun c hc ↦ by
     rw [ofCube_eq_zero R ((isDegenerate_reverse_iff c).2 hc), smul_zero]
@@ -160,12 +169,12 @@ theorem reverse_ofCube {n : ℕ} (c : SingularCube X n) :
     reverse X R n (ofCube X R c) = (-1 : R) ^ n.choose 2 • ofCube X R (SingularCube.reverse c) :=
   desc_ofCube _ _ c
 
-/-- The signed reversal is the identity on `0`-chains. -/
+/-- The signed reversal is the identity on $`0`-chains. -/
 @[simp]
 theorem reverse_zero : reverse X R 0 = LinearMap.id :=
   linearMap_ext fun c ↦ by simp
 
-/-- **The signed reversal is an involution.** -/
+/-- *The signed reversal is an involution.* -/
 @[simp]
 theorem reverse_reverse {n : ℕ} (a : NormalizedCubicalChain X R n) :
     reverse X R n (reverse X R n a) = a := by
@@ -177,7 +186,7 @@ theorem reverse_reverse {n : ℕ} (a : NormalizedCubicalChain X R n) :
     rw [reverse_ofCube, map_smul, reverse_ofCube, SingularCube.reverse_reverse, smul_smul,
       ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, one_smul]
 
-/-- **The signed reversal is natural** in the space. -/
+/-- *The signed reversal is natural* in the space. -/
 theorem map_reverse (f : C(X, Y)) {n : ℕ} (a : NormalizedCubicalChain X R n) :
     map R f n (reverse X R n a) = reverse Y R n (map R f n a) := by
   induction a using induction_on with
@@ -186,7 +195,7 @@ theorem map_reverse (f : C(X, Y)) {n : ℕ} (a : NormalizedCubicalChain X R n) :
   | smul r a ha => rw [map_smul, map_smul, map_smul, map_smul, ha]
   | ofCube c => simp
 
-/-- **The signed reversal is a chain map**: it commutes with the boundary. -/
+/-- *The signed reversal is a chain map*: it commutes with the boundary. -/
 theorem boundary_reverse {n : ℕ} (a : NormalizedCubicalChain X R (n + 1)) :
     boundary X R n (reverse X R (n + 1) a) = reverse X R n (boundary X R n a) := by
   induction a using induction_on with
@@ -201,9 +210,10 @@ theorem boundary_reverse {n : ℕ} (a : NormalizedCubicalChain X R (n + 1)) :
     rw [Fin.revPerm_apply, face_reverse, face_reverse, map_smul, map_sub, reverse_ofCube,
       reverse_ofCube, ← smul_sub, smul_smul, smul_smul, Fin.neg_one_pow_val_rev_mul]
 
-/-- **The signed reversal reverses cross products** with the Koszul sign: for a `p`-chain `a` and a
-`q`-chain `b`, the reversal of `a × b` is `(-1) ^ (p * q)` times the cross product
-`reverse b × reverse a`, read in `X × Y` through the exchange of the factors. -/
+/-- *The signed reversal reverses cross products* with the Koszul sign: for a {lean}`p`-chain
+{lean}`a` and a {lean}`q`-chain {lean}`b`, the reversal of $`a \times b` is $`(-1)^{p \cdot q}`
+times the cross product $`\operatorname{reverse}(b) \times \operatorname{reverse}(a)`, read in
+$`X \times Y` through the exchange of the factors. -/
 theorem reverse_crossProduct {R : Type*} [CommRing R] {p q : ℕ}
     (a : NormalizedCubicalChain X R p) (b : NormalizedCubicalChain Y R q) :
     reverse (X × Y) R (p + q) (crossProduct X Y R p q a b) =

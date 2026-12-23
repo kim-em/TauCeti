@@ -8,31 +8,34 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Realization.Subdivision.Homotopy
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
 public import Mathlib.AlgebraicTopology.SimplicialSet.NonsingularColimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barycentric realization of the subdivision of a nonsingular simplicial set
 
-A simplicial set `X` is nonsingular when each of its nondegenerate simplices is embedded,
-and it is then the colimit of the standard simplices of its nondegenerate simplices along
-their face inclusions (`SSet.isColimitCoconeN'`). Subdivision and realization preserve
-this colimit, and the barycentric homeomorphisms of subdivided standard simplices commute
-with injective simplex operators. They therefore glue to a homeomorphism
-`SSet.sdRealizationHomeomorph X : |sd X| ≃ₜ |X|`, and the straight-line homotopies from
-them to the realized last-vertex maps glue to a homotopy `SSet.sdRealizationHomotopy X`
-from that homeomorphism to the realization of the last-vertex map `sd X ⟶ X`. Both are
-compatible with monomorphisms of nonsingular simplicial sets, in particular with
-subcomplex inclusions.
+A simplicial set $`X` is nonsingular when each of its nondegenerate simplices is embedded, and it is
+then the colimit of the standard simplices of its nondegenerate simplices along their face
+inclusions ({name}`SSet.isColimitCoconeN'`). Subdivision and realization preserve this colimit, and
+the barycentric homeomorphisms of subdivided standard simplices commute with injective simplex
+operators. They therefore glue to a homeomorphism {forward}`SSet.sdRealizationHomeomorph` $`X` of
+$`|sd X|` onto $`|X|`, and the straight-line homotopies from them to the realized last-vertex maps
+glue to a homotopy
+{forward}`SSet.sdRealizationHomotopy` $`X` from that homeomorphism to the realization of the
+last-vertex map $`sd X \longrightarrow X`. Both are compatible with monomorphisms of nonsingular
+simplicial sets, in particular with subcomplex inclusions.
 
-For a subcomplex `A` of `X`, precomposition with the realized last-vertex map is then a
-bijection between homotopy classes of maps `|X| → T` that are constant on `|A|`, relative to
-`|A|`, and homotopy classes of maps `|sd X| → T` that are constant on `|sd A|`, relative to
-`|sd A|` (`SSet.Subcomplex.lastVertexRelativeHomotopyClassEquiv`). This extends the pointed
-case (the same value on every facet) of the comparison for a single standard simplex and its
-boundary in `TauCeti.AlgebraicTopology.SimplicialSet.Realization.Subdivision.Relative` to an
+For a subcomplex $`A` of $`X`, precomposition with the realized last-vertex map is then a bijection
+between homotopy classes of maps $`|X| \to T` that are constant on $`|A|`, relative to $`|A|`, and
+homotopy classes of maps $`|sd X| \to T` that are constant on $`|sd A|`, relative to $`|sd A|`
+({forward}`SSet.Subcomplex.lastVertexRelativeHomotopyClassEquiv`). This extends the pointed case
+(the same value on every facet) of the comparison for a single standard simplex and its boundary in
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialSet.Realization.Subdivision.Relative` to an
 arbitrary nonsingular simplicial set and subcomplex.
 
 The gluing follows the treatment of nonsingular (polyhedral) simplicial sets in
-J. F. Jardine, *Simplicial approximation*, Theory Appl. Categ. 12 (2004), and the
+J. F. Jardine, _Simplicial approximation_, Theory Appl. Categ. 12 (2004), and the
 barycentre/last-vertex comparison there.
 -/
 

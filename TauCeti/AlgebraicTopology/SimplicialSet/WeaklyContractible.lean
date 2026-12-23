@@ -16,60 +16,72 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.PiZero
 public import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
 public import TauCeti.CategoryTheory.Monoidal.Closed.Cartesian
 public import TauCeti.CategoryTheory.Monoidal.Closed.Swap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly contractible simplicial sets
 
-A simplicial set `K` is *weakly contractible* (`SSet.IsWeaklyContractible`) when, for every Kan
-complex `Z`, the inclusion `SSet.constMaps K Z : Z ⟶ Fun(K, Z)` of the constant maps into the
-internal hom is a simplicial homotopy equivalence. It appears in Joyal's Theorem A (HTT Theorem
-4.1.3.1, Kerodon Theorem 7.2.3.1): a map `K ⟶ L` to a quasicategory is right cofinal exactly when
-its fibre products with the coslices of `L` are weakly contractible.
+A simplicial set $`K` is _weakly contractible_ ({forward}`SSet.IsWeaklyContractible`) when, for
+every Kan complex $`Z`, the inclusion
+{forward_lean (ns := SSet)}`(SSet.constMaps K Z : Z ⟶ (ihom K).obj Z)`, written
+$`Z \longrightarrow \operatorname{Fun}(K, Z)`, of the constant maps into the internal hom is a
+simplicial homotopy equivalence. It appears in Joyal's Theorem A (HTT Theorem 4.1.3.1, Kerodon
+Theorem 7.2.3.1): a map $`K \longrightarrow L` to a quasicategory is right cofinal exactly when its
+fibre products with the coslices of $`L` are weakly contractible.
 
 A simplicial set with a homotopy from a constant map to its identity, such as a standard simplex
-(`SSet.stdSimplex.contraction`), is weakly contractible: evaluation at the vertex is a homotopy
-inverse. Conversely, a weakly contractible simplicial set is nonempty, since `Fun(K, Z)` has a
-vertex when `K` is empty, while the empty simplicial set is a Kan complex without vertices. Every
-map from it to a Kan complex is homotopic to a constant map, and testing this against its map to
-the discrete simplicial set on its connected components shows that it is connected.
+({name}`SSet.stdSimplex.contraction`), is weakly contractible: evaluation at the vertex is a
+homotopy inverse. Conversely, a weakly contractible simplicial set is nonempty, since
+$`\operatorname{Fun}(K, Z)` has a vertex when $`K` is empty, while the empty simplicial set is a Kan
+complex without vertices. Every map from it to a Kan complex is homotopic to a constant map, and
+testing this against its map to the discrete simplicial set on its connected components shows that
+it is connected.
 
-Connectedness does not suffice: the boundary `∂Δ[2]` is connected, but the map from it to the
-nerve of the group `ℤ`, viewed as a category with one object, which sends the edges `0 → 1` and
-`1 → 2` to `0` and the edge `0 → 2` to `1` is not homotopic to a constant map. Indeed, a homotopy
-from a constant map to a map `φ` into the nerve of a group assigns to each vertex `k` an element
-`w k` with `w b = φ (a → b) * w a` for every edge, forcing `φ (0 → 2) = φ (1 → 2) * φ (0 → 1)`.
+Connectedness does not suffice: the boundary $`\partial\Delta[2]` is connected, but the map from it
+to the nerve of the group $`\mathbb{Z}`, viewed as a category with one object, which sends the edges
+$`0 \to 1` and $`1 \to 2` to $`0` and the edge $`0 \to 2` to $`1` is not homotopic to a constant
+map. Indeed, a homotopy from a constant map to a map $`\varphi` into the nerve of a group assigns to
+each vertex $`k` an element $`w(k)` with $`w(b) = \varphi(a \to b) \cdot w(a)` for every edge,
+forcing $`\varphi(0 \to 2) = \varphi(1 \to 2) \cdot \varphi(0 \to 1)`.
 
-Weak contractibility is equivalent to `K ⟶ Δ[0]` being a weak homotopy equivalence in the
-mapping-space sense of Kerodon (`SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence` in
-`TauCeti/AlgebraicTopology/SimplicialSet/WeakHomotopyEquivalence.lean`). The comparison with the
-realization-based weak equivalences of
-`TauCeti/AlgebraicTopology/SimplicialSet/WeakEquivalence.lean` needs the homotopy theory of the
-Kan–Quillen model structure and is not proved here.
+Weak contractibility is equivalent to $`K \longrightarrow \Delta[0]` being a weak homotopy
+equivalence in the mapping-space sense of Kerodon
+({name (scope := "TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence")}`SSet.isWeaklyContractible_iff_isWeakHomotopyEquivalence`
+in {module -checked}`TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence`). The
+comparison with the realization-based weak equivalences of
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialSet.WeakEquivalence` needs the homotopy theory
+of the Kan–Quillen model structure and is not proved here.
 
 ## Main declarations
 
-* `SSet.constMaps K Z`: the constant maps `Z ⟶ Fun(K, Z)`, and `SSet.evalAt x Z`, evaluation at a
-  vertex `x`, which is a retraction of it (`SSet.constMaps_evalAt`). Evaluation commutes with
-  postcomposition (`SSet.ihom_map_evalAt`). The lemma `SSet.curry_evalAt`
-  evaluates curried maps, `SSet.evalAt_app_ihomObj₀Equiv_symm` evaluates the vertex given by a
-  map, `SSet.ihomEdgeEquiv_symm_map_evalAt_edge` evaluates the edge defined by
-  a homotopy, and `SSet.ihomObj₀Equiv_constMaps_app` identifies the vertices of the constant maps.
-* `SSet.IsWeaklyContractible`: weakly contractible simplicial sets.
-* `SSet.IsWeaklyContractible.of_homotopy`: contractible simplicial sets are weakly contractible;
-  in particular every standard simplex `Δ[n]` is.
-* `SSet.IsWeaklyContractible.of_iso`: invariance under isomorphism.
-* `SSet.IsWeaklyContractible.nonempty`: the empty simplicial set is not weakly contractible.
-* `SSet.IsWeaklyContractible.exists_homotopy_const`: maps to Kan complexes are homotopic to
+* {forward_lean}`SSet.constMaps K Z`: the constant maps
+  $`Z \longrightarrow \operatorname{Fun}(K, Z)`, and {forward_lean}`SSet.evalAt x Z`, evaluation at
+  a vertex $`x`, which is a retraction of it ({forward}`SSet.constMaps_evalAt`). Evaluation commutes
+  with postcomposition ({forward}`SSet.ihom_map_evalAt`). The lemma {forward}`SSet.curry_evalAt`
+  evaluates curried maps, {forward}`SSet.evalAt_app_ihomObj₀Equiv_symm` evaluates the vertex given
+  by a map, {forward}`SSet.ihomEdgeEquiv_symm_map_evalAt_edge` evaluates the edge defined by a
+  homotopy, and {forward}`SSet.ihomObj₀Equiv_constMaps_app` identifies the vertices of the constant
+  maps.
+* {forward}`SSet.IsWeaklyContractible`: weakly contractible simplicial sets.
+* {forward}`SSet.IsWeaklyContractible.of_homotopy`: contractible simplicial sets are weakly
+  contractible; in particular every standard simplex $`\Delta[n]` is.
+* {forward}`SSet.IsWeaklyContractible.of_iso`: invariance under isomorphism.
+* {forward}`SSet.IsWeaklyContractible.nonempty`: the empty simplicial set is not weakly
+  contractible.
+* {forward}`SSet.IsWeaklyContractible.exists_homotopy_const`: maps to Kan complexes are homotopic to
   constant maps.
-* `SSet.IsWeaklyContractible.isConnected`: weakly contractible simplicial sets are connected.
-* `SSet.isWeaklyContractible_const_iff`: the discrete simplicial set on `ι` is weakly
-  contractible exactly when `ι` has a unique element.
-* `SSet.not_isWeaklyContractible_boundary_two`: the connected simplicial set `∂Δ[2]` is not
-  weakly contractible.
+* {forward}`SSet.IsWeaklyContractible.isConnected`: weakly contractible simplicial sets are
+  connected.
+* {forward}`SSet.isWeaklyContractible_const_iff`: the discrete simplicial set on $`\iota` is weakly
+  contractible exactly when $`\iota` has a unique element.
+* {forward}`SSet.not_isWeaklyContractible_boundary_two`: the connected simplicial set
+  $`\partial\Delta[2]` is not weakly contractible.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Definition 4.1.1.1 and Proposition 4.1.1.3.
+* J. Lurie, _Higher Topos Theory_, Definition 4.1.1.1 and Proposition 4.1.1.3.
 -/
 
 public section
@@ -84,18 +96,19 @@ namespace SSet
 
 variable (K : SSet.{u})
 
-/-- The inclusion `Z ⟶ Fun(K, Z)` of the constant maps, adjoint to the projection
-`K ⊗ Z ⟶ Z`. -/
+/-- The inclusion $`Z \longrightarrow \operatorname{Fun}(K, Z)` of the constant maps, adjoint to the
+projection $`K \otimes Z \longrightarrow Z`. -/
 noncomputable def constMaps (Z : SSet.{u}) : Z ⟶ (ihom K).obj Z :=
   curry (snd K Z)
 
 variable {K} in
-/-- Evaluation `Fun(K, Z) ⟶ Z` at a vertex `x` of `K`. -/
+/-- Evaluation $`\operatorname{Fun}(K, Z) \longrightarrow Z` at a vertex {lean}`x` of {lean}`K`. -/
 noncomputable def evalAt (x : K _⦋0⦌) (Z : SSet.{u}) : (ihom K).obj Z ⟶ Z :=
   lift (const x) (𝟙 _) ≫ (ihom.ev K).app Z
 
 variable {K} in
-/-- Evaluation at `x` evaluates `Fun(K, Z)` on the constant map at `x`. -/
+/-- Evaluation at {lean}`x` evaluates $`\operatorname{Fun}(K, Z)` on the constant map at {lean}`x`.
+-/
 lemma evalAt_eq (x : K _⦋0⦌) (Z : SSet.{u}) :
     evalAt x Z = lift (const x) (𝟙 _) ≫ (ihom.ev K).app Z :=
   (rfl)
@@ -110,16 +123,17 @@ lemma ihom_map_evalAt {X Y : SSet.{u}} (x : K _⦋0⦌) (f : X ⟶ Y) :
   simp
 
 variable {K} in
-/-- Evaluating a curried map at a vertex `x` of `K` restricts it to `x` on the first factor. -/
+/-- Evaluating a curried map at a vertex {lean}`x` of {lean}`K` restricts it to {lean}`x` on the
+first factor. -/
 @[reassoc (attr := simp)]
 lemma curry_evalAt {Y Z : SSet.{u}} (x : K _⦋0⦌) (f : K ⊗ Y ⟶ Z) :
     curry f ≫ evalAt x Z = lift (const x) (𝟙 Y) ≫ f := by
   simpa [evalAt, comp_lift_assoc] using lift_curry_ihom_ev_app (const x) (𝟙 Y) f
 
 variable {K} in
-/-- Evaluating the curried form of `f : K ⊗ Y ⟶ Z` at a vertex `x` of `K` sends a simplex `y` of
-`Y` to the image under `f` of the simplex `(x, y)` of `K ⊗ Y`, with `x` degenerated to the
-dimension of `y`. -/
+/-- Evaluating the curried form of $`f : K \otimes Y \longrightarrow Z` at a vertex {lean}`x` of
+{lean}`K` sends a simplex {lean}`y` of {lean}`Y` to the image under {lean}`f` of the simplex
+$`(x, y)` of $`K \otimes Y`, with {lean}`x` degenerated to the dimension of {lean}`y`. -/
 @[simp]
 lemma evalAt_app_curry_app {Y Z : SSet.{u}} (x : K _⦋0⦌) (f : K ⊗ Y ⟶ Z) {n : SimplexCategoryᵒᵖ}
     (y : Y.obj n) :
@@ -128,8 +142,8 @@ lemma evalAt_app_curry_app {Y Z : SSet.{u}} (x : K _⦋0⦌) (f : K ⊗ Y ⟶ Z)
   congr_arg (fun φ ↦ φ.app n y) (curry_evalAt x f)
 
 variable {K} in
-/-- Evaluating the vertex of `Fun(K, Z)` given by a map `φ : K ⟶ Z` at a vertex `x` of `K` gives
-`φ x`. -/
+/-- Evaluating the vertex of $`\operatorname{Fun}(K, Z)` given by a map
+$`\varphi : K \longrightarrow Z` at a vertex {lean}`x` of {lean}`K` gives $`\varphi x`. -/
 @[simp]
 lemma evalAt_app_ihomObj₀Equiv_symm {Z : SSet.{u}} (x : K _⦋0⦌) (φ : K ⟶ Z) :
     (evalAt x Z).app _ ((ihomObj₀Equiv K Z).symm φ) = φ.app _ x := by
@@ -137,8 +151,8 @@ lemma evalAt_app_ihomObj₀Equiv_symm {Z : SSet.{u}} (x : K _⦋0⦌) (φ : K �
     yonedaEquiv_symm_ihomObj₀Equiv_symm]
   simp [yonedaEquiv_const]
 
-/-- Evaluating the edge of `Fun(K, Z)` defined by a homotopy at a vertex `x` of `K` gives the
-restriction of the homotopy to `{x} × Δ[1]`. -/
+/-- Evaluating the edge of $`\operatorname{Fun}(K, Z)` defined by a homotopy at a vertex {lean}`x`
+of {lean}`K` gives the restriction of the homotopy to $`\{x\} \times \Delta[1]`. -/
 lemma ihomEdgeEquiv_symm_map_evalAt_edge {Z : SSet.{u}} {f g : K ⟶ Z} (H : Homotopy f g)
     (x : K _⦋0⦌) :
     (((ihomEdgeEquiv f g).symm H).map (evalAt x Z)).edge =
@@ -146,8 +160,9 @@ lemma ihomEdgeEquiv_symm_map_evalAt_edge {Z : SSet.{u}} {f g : K ⟶ Z} (H : Hom
   rw [Edge.map_edge, ihomEdgeEquiv_symm_apply_edge, ← yonedaEquiv_comp, curry_evalAt]
 
 variable {K} in
-/-- Restricting the uncurried form `K ⊗ Y ⟶ Z` of `f : Y ⟶ Fun(K, Z)` to a vertex `v` of `K` is
-evaluation of `f` at `v`. -/
+/-- Restricting the uncurried form $`K \otimes Y \longrightarrow Z` of
+$`f : Y \longrightarrow \operatorname{Fun}(K, Z)` to a vertex {lean}`v` of {lean}`K` is evaluation
+of {lean}`f` at {lean}`v`. -/
 @[reassoc]
 lemma yonedaEquiv_symm_whiskerRight_uncurry {Y Z : SSet.{u}} (v : K _⦋0⦌)
     (f : Y ⟶ (ihom K).obj Z) :
@@ -161,8 +176,10 @@ lemma yonedaEquiv_symm_whiskerRight_uncurry {Y Z : SSet.{u}} (v : K _⦋0⦌)
   · simp
 
 variable {K} in
-/-- Exchanging the exponent and the source of a map `g : Y ⟶ Fun(K, Z)` gives the map
-`K ⟶ Fun(Y, Z)` sending a vertex `x` of `K` to `g` followed by evaluation at `x`. -/
+/-- Exchanging the exponent and the source of a map
+$`g : Y \longrightarrow \operatorname{Fun}(K, Z)` gives the map
+$`K \longrightarrow \operatorname{Fun}(Y, Z)` sending a vertex {lean}`x` of {lean}`K` to {lean}`g`
+followed by evaluation at {lean}`x`. -/
 @[simp]
 lemma ihomObj₀Equiv_ihomSwapEquiv_app {Y Z : SSet.{u}} (g : Y ⟶ (ihom K).obj Z) (x : K _⦋0⦌) :
     ihomObj₀Equiv Y Z ((ihomSwapEquiv K Y Z g).app _ x) = g ≫ evalAt x Z := by
@@ -170,8 +187,9 @@ lemma ihomObj₀Equiv_ihomSwapEquiv_app {Y Z : SSet.{u}} (g : Y ⟶ (ihom K).obj
     ← curry_evalAt, curry_uncurry]
 
 variable {K} in
-/-- Evaluating the exchanged map `K ⟶ Fun(Y, Z)` at a vertex `y` of `Y` gives the map
-`K ⟶ Z` represented by the vertex `g y` of `Fun(K, Z)`. -/
+/-- Evaluating the exchanged map $`K \longrightarrow \operatorname{Fun}(Y, Z)` at a vertex {lean}`y`
+of {lean}`Y` gives the map $`K \longrightarrow Z` represented by the vertex {lean}`g.app _ y` of
+$`\operatorname{Fun}(K, Z)`. -/
 @[reassoc (attr := simp)]
 lemma ihomSwapEquiv_evalAt {Y Z : SSet.{u}} (g : Y ⟶ (ihom K).obj Z) (y : Y _⦋0⦌) :
     ihomSwapEquiv K Y Z g ≫ evalAt y Z = ihomObj₀Equiv K Z (g.app _ y) := by
@@ -182,22 +200,23 @@ lemma ihomSwapEquiv_evalAt {Y Z : SSet.{u}} (g : Y ⟶ (ihom K).obj Z) (y : Y _�
 lemma constMaps_evalAt (x : K _⦋0⦌) (Z : SSet.{u}) : constMaps K Z ≫ evalAt x Z = 𝟙 Z := by
   simp [constMaps]
 
-/-- The vertex of `Fun(K, Z)` given by the constant maps at a vertex `z` of `Z` corresponds to
-the constant map `K ⟶ Z` at `z`. -/
+/-- The vertex of $`\operatorname{Fun}(K, Z)` given by the constant maps at a vertex {lean}`z` of
+{lean}`Z` corresponds to the constant map $`K \longrightarrow Z` at {lean}`z`. -/
 @[simp]
 lemma ihomObj₀Equiv_constMaps_app {Z : SSet.{u}} (z : Z _⦋0⦌) :
     ihomObj₀Equiv K Z ((constMaps K Z).app _ z) = const z := by
   rw [ihomObj₀Equiv_apply, ← const_comp, constMaps, lift_curry_ihom_ev_app, lift_snd]
 
-/-- Precomposition with a map `f : K ⟶ L` sends constant maps out of `L` to constant maps out
-of `K`. -/
+/-- Precomposition with a map $`f : K \longrightarrow L` sends constant maps out of {lean}`L` to
+constant maps out of {lean}`K`. -/
 @[reassoc (attr := simp)]
 lemma constMaps_pre {L : SSet.{u}} (f : K ⟶ L) (Z : SSet.{u}) :
     constMaps L Z ≫ (pre f).app Z = constMaps K Z := by
   rw [constMaps, constMaps, curry_pre_app, whiskerRight_snd]
 
-/-- A simplicial set `K` is *weakly contractible* when, for every Kan complex `Z`, the inclusion
-of the constant maps `Z ⟶ Fun(K, Z)` is a simplicial homotopy equivalence. -/
+/-- A simplicial set {lean}`K` is _weakly contractible_ when, for every Kan complex $`Z`, the
+inclusion of the constant maps $`Z \longrightarrow \operatorname{Fun}(K, Z)` is a simplicial
+homotopy equivalence. -/
 class IsWeaklyContractible : Prop where
   exists_homotopyInverse (Z : SSet.{u}) [KanComplex Z] :
     ∃ g : (ihom K).obj Z ⟶ Z, Nonempty (Homotopy (constMaps K Z ≫ g) (𝟙 Z)) ∧
@@ -205,8 +224,8 @@ class IsWeaklyContractible : Prop where
 
 variable {K}
 
-/-- Evaluating at `x` and then taking the constant map is adjoint to evaluation at `x` on the
-second factor of `K ⊗ Fun(K, Z)`. -/
+/-- Evaluating at {lean}`x` and then taking the constant map is adjoint to evaluation at {lean}`x`
+on the second factor of $`K \otimes \operatorname{Fun}(K, Z)`. -/
 lemma evalAt_constMaps (x : K _⦋0⦌) (Z : SSet.{u}) :
     evalAt x Z ≫ constMaps K Z = curry (snd K _ ≫ evalAt x Z) := by
   rw [constMaps, ← curry_natural_left, whiskerLeft_snd]
@@ -215,12 +234,13 @@ section
 
 variable (h : K ⊗ Δ[1] ⟶ K) (Z : SSet.{u})
 
-/-- The map `Fun(K, Z) ⊗ Δ[1] ⟶ Fun(K, Z)` precomposing with a map `h : K ⊗ Δ[1] ⟶ K`. -/
+/-- The map $`\operatorname{Fun}(K, Z) \otimes \Delta[1] \longrightarrow \operatorname{Fun}(K, Z)`
+precomposing with a map $`h : K \otimes \Delta[1] \longrightarrow K`. -/
 private noncomputable def contractingMap : (ihom K).obj Z ⊗ Δ[1] ⟶ (ihom K).obj Z :=
   curry (lift (lift (fst _ _) (snd _ _ ≫ snd _ _) ≫ h) (snd _ _ ≫ fst _ _) ≫ (ihom.ev K).app Z)
 
-/-- Over a vertex `i` of `Δ[1]`, `contractingMap h Z` precomposes with the restriction of `h`
-to `i`. -/
+/-- Over a vertex {lean}`i` of $`\Delta[1]`, {lean}`contractingMap h Z` precomposes with the
+restriction of {lean}`h` to {lean}`i`. -/
 private lemma lift_const_contractingMap (i : Δ[1] _⦋0⦌) :
     lift (𝟙 _) (const i) ≫ contractingMap h Z =
       curry (lift (fst _ _ ≫ lift (𝟙 K) (const i) ≫ h) (snd _ _) ≫ (ihom.ev K).app Z) := by
@@ -241,8 +261,8 @@ private lemma ι₁_contractingMap (h₁ : ι₁ ≫ h = 𝟙 K) : ι₁ ≫ con
 
 end
 
-/-- A homotopy from a constant map to the identity of `K` contracts the mapping spaces out of `K`
-onto their values at the vertex. -/
+/-- A homotopy from a constant map to the identity of {lean}`K` contracts the mapping spaces out of
+{lean}`K` onto their values at the vertex. -/
 noncomputable def homotopyEvalAtConstMaps {x : K _⦋0⦌} (H : Homotopy (const x) (𝟙 K))
     (Z : SSet.{u}) : Homotopy (evalAt x Z ≫ constMaps K Z) (𝟙 _) where
   h := contractingMap H.h Z
@@ -273,8 +293,8 @@ lemma of_iso {L : SSet.{u}} (e : K ≅ L) [IsWeaklyContractible K] : IsWeaklyCon
 
 variable [IsWeaklyContractible K]
 
-/-- A weakly contractible simplicial set is nonempty: otherwise `Fun(K, ∅)` would be a point
-admitting no map to the empty Kan complex. -/
+/-- A weakly contractible simplicial set is nonempty: otherwise $`\operatorname{Fun}(K, \emptyset)`
+would be a point admitting no map to the empty Kan complex. -/
 lemma nonempty : K.Nonempty := by
   by_contra hK
   let E : SSet.{u} := (⊥ : (Δ[0] : SSet.{u}).Subcomplex)
@@ -312,8 +332,8 @@ instance isConnected : K.IsConnected where
 
 end IsWeaklyContractible
 
-/-- The discrete simplicial set on a type `ι` is weakly contractible exactly when `ι` has a unique
-element: its connected components are the elements of `ι`. -/
+/-- The discrete simplicial set on a type {lean}`ι` is weakly contractible exactly when {lean}`ι`
+has a unique element: its connected components are the elements of {lean}`ι`. -/
 theorem isWeaklyContractible_const_iff (ι : Type u) :
     IsWeaklyContractible ((Functor.const SimplexCategoryᵒᵖ).obj ι) ↔ Nonempty (Unique ι) := by
   rw [unique_iff_subsingleton_and_nonempty]
@@ -326,12 +346,13 @@ theorem isWeaklyContractible_const_iff (ι : Type u) :
 
 section Boundary
 
-/-! ### The boundary of the `2`-simplex is not weakly contractible -/
+/-! ### The boundary of the $`2`-simplex is not weakly contractible -/
 
 variable {G : Type u} [Group G]
 
-/-- The element of `G` assigned to the edge from `a` to `b` of `∂Δ[2]` by the map `boundaryLoop g`:
-`g` on the edge from `0` to `2`, and `1` on all other edges. -/
+/-- The element of {lean}`G` assigned to the edge from {lean}`a` to {lean}`b` of
+$`\partial\Delta[2]` by the map {lean}`boundaryLoop g`: {lean}`g` on the edge from $`0` to $`2`, and
+$`1` on all other edges. -/
 private def loopCocycle (g : G) (a b : Fin 3) : G := if a = 0 ∧ b = 2 then g else 1
 
 private lemma loopCocycle_comp (g : G) {a b c : Fin 3} (hab : a ≤ b) (hbc : b ≤ c)
@@ -340,9 +361,9 @@ private lemma loopCocycle_comp (g : G) {a b c : Fin 3} (hab : a ≤ b) (hbc : b 
   unfold loopCocycle
   fin_cases a <;> fin_cases b <;> fin_cases c <;> simp_all
 
-/-- The map from `∂Δ[2]` to the nerve of `G`, viewed as a category with one object, sending the
-edge from `0` to `2` to `g` and the other edges to `1`. A simplex of `∂Δ[2]` misses a vertex, so
-it never contains all three edges at once. -/
+/-- The map from $`\partial\Delta[2]` to the nerve of {lean}`G`, viewed as a category with one
+object, sending the edge from $`0` to $`2` to {lean}`g` and the other edges to $`1`. A simplex of
+$`\partial\Delta[2]` misses a vertex, so it never contains all three edges at once. -/
 private noncomputable def boundaryLoop (g : G) : (∂Δ[2] : SSet.{u}) ⟶ nerve (SingleObj G) where
   app n := ↾fun s ↦
     { obj _ := SingleObj.star G
@@ -366,9 +387,9 @@ private noncomputable def boundaryLoop (g : G) : (∂Δ[2] : SSet.{u}) ⟶ nerve
     exact CategoryTheory.Functor.ext (fun _ ↦ rfl)
       (fun _ _ _ ↦ by simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; rfl)
 
-/-- The boundary `∂Δ[2]` is connected (`SSet.boundary.isConnected`) but not weakly contractible:
-its map to the nerve of `ℤ` sending the edge from `0` to `2` to `1` and the other edges to `0` is
-not homotopic to a constant map. -/
+/-- The boundary $`\partial\Delta[2]` is connected ({name}`SSet.boundary.isConnected`) but not
+weakly contractible: its map to the nerve of $`\mathbb{Z}` sending the edge from $`0` to $`2` to
+$`1` and the other edges to $`0` is not homotopic to a constant map. -/
 theorem not_isWeaklyContractible_boundary_two : ¬ IsWeaklyContractible (∂Δ[2] : SSet.{u}) := by
   intro hK
   let g : Multiplicative (ULift.{u} ℤ) := Multiplicative.ofAdd (ULift.up 1)

@@ -11,21 +11,24 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Comma
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Coslice
 public import TauCeti.CategoryTheory.Comma.StructuredArrow.Pullback
 
+set_option doc.verso true
+
 /-!
 # Nerves of comma categories
 
-The nerve of the ordinary comma category `StructuredArrow b F` is the comma
-simplicial set of `nerveMap F` under `b`. The comparison is over the nerve of the
-source category and the coslice under `b`, so it identifies the comma diagrams
-used in pointwise Kan extension formulas and finality criteria.
+The nerve of the ordinary comma category {name}`CategoryTheory.StructuredArrow` $`b` $`F` is the
+comma simplicial set of $`\operatorname{nerveMap}(F)` under $`b`. The comparison is over the nerve
+of the source category and the coslice under $`b`, so it identifies the comma diagrams used in
+pointwise Kan extension formulas and finality criteria.
 
-The pullback square is obtained from `StructuredArrow.isPullback_proj_pre` by
-Mathlib's nerve adjunction, using `CategoryTheory.nerve.cosliceIso` to identify
-the nerve of the undercategory with the simplicial coslice.
+The pullback square is obtained from
+{name (full := CategoryTheory.StructuredArrow.isPullback_proj_pre)}`StructuredArrow.isPullback_proj_pre`
+by Mathlib's nerve adjunction, using {name}`CategoryTheory.nerve.cosliceIso` to identify the nerve
+of the undercategory with the simplicial coslice.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §§1.2.9, 4.3.2–4.3.3 and Theorem 4.1.3.1.
+* J. Lurie, _Higher Topos Theory_, §§1.2.9, 4.3.2–4.3.3 and Theorem 4.1.3.1.
 -/
 
 public section
@@ -40,8 +43,8 @@ open nerve
 
 variable {C D : Type u} [Category.{u} C] [Category.{u} D]
 
-/-- The nerve of the structured arrow category over `x` is the pullback of the nerve
-map of `F` along the simplicial coslice projection at `x`. -/
+/-- The nerve of the structured arrow category over {lean}`x` is the pullback of the nerve
+map of {lean}`F` along the simplicial coslice projection at {lean}`x`. -/
 theorem isPullback_nerveMap_structuredArrow_coslice (F : C ⥤ D) (x : D) :
     IsPullback (nerveMap (StructuredArrow.proj x F))
       (nerveMap (StructuredArrow.pre x F (𝟭 D)) ≫ (cosliceIso x).hom)

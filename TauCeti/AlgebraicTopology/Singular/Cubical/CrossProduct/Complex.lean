@@ -13,26 +13,29 @@ public import TauCeti.Algebra.Homology.Monoidal.Summand
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Differential
 public import TauCeti.AlgebraicTopology.Singular.Cubical.ChainComplex
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Chains
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cubical cross product as a chain map
 
-The cross product of normalized cubical chains
-(`TauCeti.NormalizedCubicalChain.crossProduct`) is bilinear and satisfies the Leibniz rule, so it
-assembles into a chain map out of the tensor product of the normalized cubical chain complexes,
-`N(X) ⊗ N(Y) ⟶ N(X × Y)`, natural in both spaces.
+The cross product of normalized cubical chains ({name}`TauCeti.NormalizedCubicalChain.crossProduct`)
+is bilinear and satisfies the Leibniz rule, so it assembles into a chain map out of the tensor
+product of the normalized cubical chain complexes,
+$`N(X) \otimes N(Y) \longrightarrow N(X \times Y)`, natural in both spaces.
 
 The tensor product of chain complexes is Mathlib's, with the differential
-`d (a ⊗ b) = d a ⊗ b + (-1) ^ p • (a ⊗ d b)` on a summand of bidegree `(p, q)`.  The cross product
-is a map on each summand, followed by the reindexing `p + q = n`.
+$`d (a \otimes b) = d a \otimes b + (-1)^p \cdot (a \otimes d b)` on a summand of bidegree
+$`(p, q)`. The cross product is a map on each summand, followed by the reindexing $`p + q = n`.
 
 ## Main definitions and results
 
-* `TauCeti.cubicalCrossProduct R X Y`: the cross product as a chain map
-  `N(X) ⊗ N(Y) ⟶ N(X ⊗ Y)`.
-* `TauCeti.cubicalCrossProduct_naturality`: naturality in both spaces.
-* `TauCeti.homologyMap_cubicalCrossProduct_homologyCross_homologyπ`: the cubical cross product of
-  the classes of two cubes that are cycles is the class of their cross product cube.
+* {forward}`TauCeti.cubicalCrossProduct` applied to $`R`, $`X` and $`Y`: the cross product as a
+  chain map $`N(X) \otimes N(Y) \longrightarrow N(X \otimes Y)`.
+* {forward}`TauCeti.cubicalCrossProduct_naturality`: naturality in both spaces.
+* {forward}`TauCeti.homologyMap_cubicalCrossProduct_homologyCross_homologyπ`: the cubical cross
+  product of the classes of two cubes that are cycles is the class of their cross product cube.
 -/
 
 public section
@@ -47,8 +50,8 @@ namespace TauCeti
 
 variable (R : Type u) [CommRing R] (X Y : TopCat.{u})
 
-/-- The cross product of normalized chains of degrees `p` and `q`, as a map out of the tensor
-product of modules to the chains of degree `n = p + q` of the product space. -/
+/-- The cross product of normalized chains of degrees {lean}`p` and {lean}`q`, as a map out of the
+tensor product of modules to the chains of degree $`n = p + q` of the product space. -/
 def cubicalCrossProductSummand (p q n : ℕ) (h : p + q = n) :
     ModuleCat.of R (NormalizedCubicalChain X R p) ⊗ ModuleCat.of R (NormalizedCubicalChain Y R q) ⟶
       ModuleCat.of R (NormalizedCubicalChain (X × Y) R n) :=
@@ -56,8 +59,8 @@ def cubicalCrossProductSummand (p q n : ℕ) (h : p + q = n) :
     (LinearMap.compr₂ (NormalizedCubicalChain.crossProduct X Y R p q)
       (NormalizedCubicalChain.cast R h)))
 
-/-- The cross product map of a summand, evaluated on a pure tensor `a ⊗ b` of normalized chains of
-degrees `p` and `q`, is their cross product reindexed along `p + q = n`. -/
+/-- The cross product map of a summand, evaluated on a pure tensor $`a \otimes b` of normalized
+chains of degrees {lean}`p` and {lean}`q`, is their cross product reindexed along $`p + q = n`. -/
 @[simp]
 theorem cubicalCrossProductSummand_apply (p q n : ℕ) (h : p + q = n)
     (a : NormalizedCubicalChain X R p) (b : NormalizedCubicalChain Y R q) :
@@ -68,8 +71,8 @@ theorem cubicalCrossProductSummand_apply (p q n : ℕ) (h : p + q = n)
 
 variable {R X Y}
 
-/-- The degree-`n` component of the cross product chain map: the cross product on each summand
-of bidegree `(p, q)` with `p + q = n`. -/
+/-- The degree-{lean}`n` component of the cross product chain map: the cross product on each summand
+of bidegree $`(p, q)` with $`p + q = n`. -/
 private def cubicalCrossProductX (n : ℕ) :
     ((normalizedCubicalChainComplex R).obj X ⊗ (normalizedCubicalChainComplex R).obj Y).X n ⟶
       ((normalizedCubicalChainComplex R).obj (X ⊗ Y)).X n :=
@@ -142,12 +145,14 @@ private theorem whiskerLeft_summand_apply (r s n : ℕ) (h : r + s = n)
   (congrArg (cubicalCrossProductSummand R X Y r s n h).hom (whiskerLeft_d_apply r s a b)).trans
     (cubicalCrossProductSummand_apply R X Y r s n h a _)
 
-/-- The cross product is compatible with the differentials on every summand.  The differential of
-the tensor product is `D₁ + D₂`, the differential of the first factor and the signed differential
-of the second, each vanishing when the factor it differentiates has degree `0`.  The four cases of
-bidegree `(p, q)` are then the Leibniz rules `boundary_crossProduct_zero_left`,
-`boundary_crossProduct_zero_right` and `boundary_crossProduct`; the case `(0, 0)` is impossible in
-positive total degree. -/
+/-- The cross product is compatible with the differentials on every summand. The differential of the
+tensor product is $`D_1 + D_2`, the differential of the first factor and the signed differential of
+the second, each vanishing when the factor it differentiates has degree $`0`. The four cases of
+bidegree $`(p, q)` are then the Leibniz rules
+{name (full := TauCeti.NormalizedCubicalChain.boundary_crossProduct_zero_left)}`boundary_crossProduct_zero_left`,
+{name (full := TauCeti.NormalizedCubicalChain.boundary_crossProduct_zero_right)}`boundary_crossProduct_zero_right`
+and {name (full := TauCeti.NormalizedCubicalChain.boundary_crossProduct)}`boundary_crossProduct`;
+the case $`(0, 0)` is impossible in positive total degree. -/
 private theorem comm_summand (n p q : ℕ) (h : p + q = n + 1) :
     ιTensorObj ((normalizedCubicalChainComplex R).obj X)
         ((normalizedCubicalChainComplex R).obj Y) p q (n + 1) h ≫ cubicalCrossProductX (n + 1) ≫
@@ -204,10 +209,11 @@ private theorem comm_summand (n p q : ℕ) (h : p + q = n + 1) :
     norm_cast
 
 variable (R X Y) in
-/-- **The cross product of normalized cubical chains as a chain map**
-`N(X) ⊗ N(Y) ⟶ N(X ⊗ Y)`, with the Koszul sign on the tensor product of complexes: it sends
-`a ⊗ b` of bidegree `(p, q)` to `a × b`, and the Leibniz rule says it commutes with the
-differentials.  It is the cubical counterpart of the shuffle map `TopCat.shuffle`. -/
+/-- *The cross product of normalized cubical chains as a chain map*
+$`N(X) \otimes N(Y) \longrightarrow N(X \otimes Y)`, with the Koszul sign on the tensor product of
+complexes: it sends $`a \otimes b` of bidegree $`(p, q)` to $`a \times b`, and the Leibniz rule says
+it commutes with the differentials. It is the cubical counterpart of the shuffle map
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Shuffle")}`TopCat.shuffle`. -/
 def cubicalCrossProduct :
     (normalizedCubicalChainComplex R).obj X ⊗ (normalizedCubicalChainComplex R).obj Y ⟶
       (normalizedCubicalChainComplex R).obj (X ⊗ Y) where
@@ -217,8 +223,8 @@ def cubicalCrossProduct :
     exact mapBifunctor.hom_ext fun p q h ↦ by
       simpa only [Category.assoc] using comm_summand n p q h
 
-/-- On a summand of bidegree `(p, q)`, the cross product chain map is the cross product of
-normalized chains followed by the reindexing `p + q = n`. -/
+/-- On a summand of bidegree $`(p, q)`, the cross product chain map is the cross product of
+normalized chains followed by the reindexing $`p + q = n`. -/
 @[reassoc (attr := simp)]
 theorem ι_cubicalCrossProduct_f {p q n : ℕ} (h : p + q = n) :
     ιTensorObj ((normalizedCubicalChainComplex R).obj X)
@@ -226,7 +232,7 @@ theorem ι_cubicalCrossProduct_f {p q n : ℕ} (h : p + q = n) :
       cubicalCrossProductSummand R X Y p q n h :=
   ι_cubicalCrossProductX h
 
-/-- **Naturality** of the cross product chain map in both spaces. -/
+/-- *Naturality* of the cross product chain map in both spaces. -/
 @[reassoc]
 theorem cubicalCrossProduct_naturality {X X' Y Y' : TopCat.{u}} (f : X ⟶ X') (g : Y ⟶ Y') :
     ((normalizedCubicalChainComplex R).map f ⊗ₘ (normalizedCubicalChainComplex R).map g) ≫
@@ -261,9 +267,10 @@ theorem cubicalCrossProduct_naturality {X X' Y Y' : TopCat.{u}} (f : X ⟶ X') (
         (cubicalCrossProductSummand_apply R X Y p q n h a b)).symm.trans h₂.symm)))
 
 variable (R) in
-/-- **The cross product of the classes of two cubes.** If cycles `z₁` of `X` and `z₂` of `Y` have
-the cubes `c` and `d` as underlying chains, then the cubical cross product of their classes is the
-class of any cycle of `X × Y` whose underlying chain is the cross product cube `c × d`. -/
+/-- *The cross product of the classes of two cubes.* If cycles {lean}`z₁` of {name}`X` and
+{lean}`z₂` of {lean}`Y` have the cubes {lean}`c` and {name}`d` as underlying chains, then the
+cubical cross product of their classes is the class of any cycle of $`X \times Y` whose underlying
+chain is the cross product cube $`c \times d`. -/
 theorem homologyMap_cubicalCrossProduct_homologyCross_homologyπ {p q : ℕ}
     {c : SingularCube X p} {d : SingularCube Y q}
     (z₁ : ((normalizedCubicalChainComplex R).obj X).cycles p)

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.TrivialFibration.Fiber
 import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 
+set_option doc.verso true
+
 /-!
 # The homotopy-group criterion for trivial Kan fibrations
 
@@ -18,13 +20,13 @@ components and on all positive homotopy groups therefore lifts against every mon
 
 The absolute boundary-filling argument contracts a horn using a simplex extending it. Endpoint
 cylinder lifting extends that contraction to the boundary. The remaining face is a pointed
-simplex, and its null class supplies a filler through `SSet.KanComplex.π.mk_eq_mk_iff`.
+simplex, and its null class supplies a filler through {name}`SSet.KanComplex.π.mk_eq_mk_iff`.
 The relative criterion then uses the long exact sequence and the fibre criterion for trivial
 fibrations. All spaces and homotopy groups here are native simplicial sets.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial homotopy theory*, Chapter I, §§7–8.
+* P. G. Goerss and J. F. Jardine, _Simplicial homotopy theory_, Chapter I, §§7–8.
 -/
 
 public section

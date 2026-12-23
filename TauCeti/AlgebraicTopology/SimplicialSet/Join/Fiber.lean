@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of maps of simplicial joins
 
-A lift of `p : X ⟶ K' ⋆ L'` through `join.map f g` amounts to independent lifts of the two
-components of its join data through `f` and `g` (`SSet.join.liftEquiv`). In both directions,
-the two component lifts are the components of the join data of the lift
-(`SSet.join.liftEquiv_fst_app`, `SSet.join.liftEquiv_snd_app`, `SSet.join.liftEquiv_symm_coe`).
-The corresponding bijection on join data commutes with restriction and postcomposition
-(`SSet.JoinData.postcompEquiv_precomp`, `SSet.JoinData.postcompEquiv_postcomp`).
+A lift of $`p : X \to K' \star L'` through {forward_lean (ns := SSet.join)}`join.map f g` amounts to
+independent lifts of the two components of its join data through $`f` and $`g`
+({forward}`SSet.join.liftEquiv`). In both directions, the two component lifts are the components of
+the join data of the lift ({forward}`SSet.join.liftEquiv_fst_app`,
+{forward}`SSet.join.liftEquiv_snd_app`, {forward}`SSet.join.liftEquiv_symm_coe`). The corresponding
+bijection on join data commutes with restriction and postcomposition
+({forward}`SSet.JoinData.postcompEquiv_precomp`, {forward}`SSet.JoinData.postcompEquiv_postcomp`).
 
 The inverse images of the two factors under a map of joins are the corresponding factors.
 These results allow one to recover the factors of an iterated join from its projection to a
@@ -23,7 +27,7 @@ join of standard simplices, handling the lift problems on each vertex fibre inde
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.8 (the simplicial join).
+* J. Lurie, _Higher Topos Theory_, §1.2.8 (the simplicial join).
 -/
 
 public section
@@ -69,7 +73,8 @@ lemma postcompEquiv_symm_coe (f : K ⟶ K') (g : L ⟶ L') (d : JoinData X K' L'
   cases d
   rfl
 
-/-- The first component of `postcompEquiv f g d e` evaluates as the map to `K` of `e`. -/
+/-- The first component of {lean}`postcompEquiv f g d e` evaluates as the map to {lean}`K` of
+{lean}`e`. -/
 @[simp]
 lemma postcompEquiv_fst_app (f : K ⟶ K') (g : L ⟶ L') (d : JoinData X K' L')
     (e : {e : JoinData X K L // e.postcomp f g = d}) {n : SimplexCategoryᵒᵖ}
@@ -80,7 +85,8 @@ lemma postcompEquiv_fst_app (f : K ⟶ K') (g : L ⟶ L') (d : JoinData X K' L')
   rw [Equiv.apply_symm_apply]
   exact (congr_left_app (postcompEquiv_symm_coe f g d ab) x.val _ x.property).symm
 
-/-- The second component of `postcompEquiv f g d e` evaluates as the map to `L` of `e`. -/
+/-- The second component of {lean}`postcompEquiv f g d e` evaluates as the map to {lean}`L` of
+{lean}`e`. -/
 @[simp]
 lemma postcompEquiv_snd_app (f : K ⟶ K') (g : L ⟶ L') (d : JoinData X K' L')
     (e : {e : JoinData X K L // e.postcomp f g = d}) {n : SimplexCategoryᵒᵖ}
@@ -132,7 +138,7 @@ end JoinData
 namespace join
 
 /-- Lifts of a map into a join correspond to independent lifts on its two vertex fibres.
-The inverse assembles the two lifts with the original map to `Δ[1]`. -/
+The inverse assembles the two lifts with the original map to $`\Delta[1]`. -/
 noncomputable def liftEquiv (f : K ⟶ K') (g : L ⟶ L') (p : X ⟶ join K' L') :
     {F : X ⟶ join K L // F ≫ map f g = p} ≃
       ({a : (joinFiber (homEquiv p).p 0 : SSet) ⟶ K // a ≫ f = (homEquiv p).left} ×
@@ -150,8 +156,8 @@ lemma liftEquiv_symm_coe (f : K ⟶ K') (g : L ⟶ L') (p : X ⟶ join K' L')
     ((liftEquiv f g p).symm ab).val = homEquiv.symm ⟨(homEquiv p).p, ab.1.val, ab.2.val⟩ := by
   simp [liftEquiv]
 
-/-- The first component of `liftEquiv f g p F` evaluates as the map to `K` of the join data of
-`F`. -/
+/-- The first component of {lean}`liftEquiv f g p F` evaluates as the map to {lean}`K` of the join
+data of {lean}`F`. -/
 @[simp]
 lemma liftEquiv_fst_app (f : K ⟶ K') (g : L ⟶ L') (p : X ⟶ join K' L')
     (F : {F : X ⟶ join K L // F ≫ map f g = p}) {n : SimplexCategoryᵒᵖ}
@@ -163,8 +169,8 @@ lemma liftEquiv_fst_app (f : K ⟶ K') (g : L ⟶ L') (p : X ⟶ join K' L')
     JoinData.postcompEquiv_fst_app f g (homEquiv p)
       ⟨homEquiv F.val, by rw [← homEquiv_comp_map, F.property]⟩ x
 
-/-- The second component of `liftEquiv f g p F` evaluates as the map to `L` of the join data of
-`F`. -/
+/-- The second component of {lean}`liftEquiv f g p F` evaluates as the map to {lean}`L` of the join
+data of {lean}`F`. -/
 @[simp]
 lemma liftEquiv_snd_app (f : K ⟶ K') (g : L ⟶ L') (p : X ⟶ join K' L')
     (F : {F : X ⟶ join K L // F ≫ map f g = p}) {n : SimplexCategoryᵒᵖ}

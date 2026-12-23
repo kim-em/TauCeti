@@ -8,41 +8,45 @@ module
 public import TauCeti.AlgebraicTopology.CechNerve
 public import TauCeti.AlgebraicTopology.Singular.Cech.DoubleComplex
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rows of the Čech--singular bicomplex resolve small chains
 
-Let `U` be a family of open subsets of `X`. A singular simplex of a term of the Čech nerve of `U`
-projects to a singular simplex of `X` lying in one member of `U`, because a standard simplex is
+Let $`U` be a family of open subsets of $`X`. A singular simplex of a term of the Čech nerve of $`U`
+projects to a singular simplex of $`X` lying in one member of $`U`, because a standard simplex is
 connected. So the singular simplicial sets of the Čech nerve are augmented over the subcomplex of
-small singular simplices, not merely over the singular simplicial set of `X`.
+small singular simplices, not merely over the singular simplicial set of $`X`.
 
-Fix a singular degree `q`. Over a small `q`-simplex `σ`, the `q`-simplices of the Čech nerve form
-the Čech nerve of the nonempty set of members of `U` containing the image of `σ`. Choosing one of
-them gives an extra degeneracy. Applying chains with coefficients in `R`, the `q`-th row of the
-Čech--singular bicomplex is chain homotopy equivalent to the small singular `q`-chains, through the
-augmentation. The augmentation onto small chains refines the augmentation of the bicomplex onto
-all singular chains. These rows are the input for comparing the total complex with singular chains
-via the small-chain theorem.
+Fix a singular degree $`q`. Over a small $`q`-simplex $`\sigma`, the $`q`-simplices of the Čech
+nerve form the Čech nerve of the nonempty set of members of $`U` containing the image of $`\sigma`.
+Choosing one of them gives an extra degeneracy. Applying chains with coefficients in $`R`, the
+$`q`-th row of the Čech--singular bicomplex is chain homotopy equivalent to the small singular
+$`q`-chains, through the augmentation. The augmentation onto small chains refines the augmentation
+of the bicomplex onto all singular chains. These rows are the input for comparing the total complex
+with singular chains via the small-chain theorem.
 
 No covering hypothesis is needed: the small simplices are those subordinate to the family, whether
-or not it covers `X`.
+or not it covers $`X`.
 
 ## Main definitions and results
 
-* `TauCeti.TopCat.openCoverSmallAugmentedSingularNerve`: the singular simplicial sets of the Čech
-  nerve, augmented over the small singular simplices.
-* `TauCeti.TopCat.openCoverSmallAugmentedSingularNerveExtraDegeneracy`: its extra degeneracy in each
-  simplicial degree.
-* `TauCeti.TopCat.openCoverSmallSingularAugmentation`: the augmentation of the Čech--singular
-  bicomplex onto the small singular chains, refining `TauCeti.TopCat.openCoverSingularAugmentation`
-  (`TauCeti.TopCat.openCoverSmallSingularAugmentation_comp_single₀_map`).
-* `TauCeti.TopCat.openCoverSmallSingularAugmentationRowHomotopyEquiv`: in each singular degree, the
-  row of the augmentation is a chain homotopy equivalence.
+* {forward}`TauCeti.TopCat.openCoverSmallAugmentedSingularNerve`: the singular simplicial sets of
+  the Čech nerve, augmented over the small singular simplices.
+* {forward}`TauCeti.TopCat.openCoverSmallAugmentedSingularNerveExtraDegeneracy`: its extra
+  degeneracy in each simplicial degree.
+* {forward}`TauCeti.TopCat.openCoverSmallSingularAugmentation`: the augmentation of the
+  Čech--singular bicomplex onto the small singular chains, refining
+  {name}`TauCeti.TopCat.openCoverSingularAugmentation`
+  ({forward}`TauCeti.TopCat.openCoverSmallSingularAugmentation_comp_single₀_map`).
+* {forward}`TauCeti.TopCat.openCoverSmallSingularAugmentationRowHomotopyEquiv`: in each singular
+  degree, the row of the augmentation is a chain homotopy equivalence.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982: §8 for the exactness of the rows of the Čech--de Rham complex, and §15 for
   the Čech--singular double complex of an open cover.
 -/
@@ -152,9 +156,9 @@ theorem mem_smallSingularSubcomplex_iff_exists_comp_openCoverMap {q : ℕ}
   exact ⟨fun ⟨l, hl⟩ ↦ ⟨TopCat.ofHom l, TopCat.hom_ext hl⟩,
     fun ⟨l, hl⟩ ↦ ⟨l.hom, by rw [← TopCat.hom_comp, hl]⟩⟩
 
-/-- In each simplicial degree `q`, the small augmented singular nerve is the augmented object of
-maps from the topological `q`-simplex into the Čech nerve, over the maps that lift to the disjoint
-union of the family. -/
+/-- In each simplicial degree {lean}`q`, the small augmented singular nerve is the augmented object
+of maps from the topological {lean}`q`-simplex into the Čech nerve, over the maps that lift to the
+disjoint union of the family. -/
 def openCoverSmallAugmentedSingularNerveEvaluationIso (q : ℕ) :
     (openCoverArrow U).augmentedCechNerveMapsFrom (SimplexCategory.toTop.obj ⦋q⦌) ≅
       ((SimplicialObject.Augmented.whiskering SSet.{u} (Type u)).obj
@@ -179,10 +183,10 @@ def openCoverSmallAugmentedSingularNerveEvaluationIso (q : ℕ) :
       ext n σ
       rfl)
 
-/-- **The singular `q`-simplices of the Čech nerve over the small `q`-simplices have an extra
-degeneracy.** In each simplicial degree `q`, the small augmented singular nerve of a family of open
-sets, as an augmented simplicial set in the Čech direction, has an extra degeneracy. It inserts a
-chosen lift of the underlying small simplex to the disjoint union of the family. -/
+/-- *The singular {lean}`q`-simplices of the Čech nerve over the small {lean}`q`-simplices have an
+extra degeneracy.* In each simplicial degree {lean}`q`, the small augmented singular nerve of a
+family of open sets, as an augmented simplicial set in the Čech direction, has an extra degeneracy.
+It inserts a chosen lift of the underlying small simplex to the disjoint union of the family. -/
 noncomputable def openCoverSmallAugmentedSingularNerveExtraDegeneracy (q : ℕ) :
     SimplicialObject.Augmented.ExtraDegeneracy
       (((SimplicialObject.Augmented.whiskering SSet.{u} (Type u)).obj
@@ -238,9 +242,9 @@ theorem openCoverSmallSingularAugmentation_comp_single₀_map :
   exact (((SSet.chainComplexFunctor C).obj R).map_comp _ _).symm.trans
     (congrArg _ (openCoverSmallAugmentedSingularNerve_hom_app_ι U _))
 
-/-- **The rows of the Čech--singular bicomplex resolve the small singular chains.** In each
-singular degree `q`, the augmentation of the `q`-th row of the bicomplex onto the small singular
-`q`-chains is a chain homotopy equivalence. -/
+/-- *The rows of the Čech--singular bicomplex resolve the small singular chains.* In each singular
+degree {lean}`q`, the augmentation of the {lean}`q`-th row of the bicomplex onto the small singular
+{lean}`q`-chains is a chain homotopy equivalence. -/
 noncomputable def openCoverSmallSingularAugmentationRowHomotopyEquiv (q : ℕ) :
     HomotopyEquiv
       (((HomologicalComplex.eval C (ComplexShape.down ℕ) q).mapHomologicalComplex _).obj

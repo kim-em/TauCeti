@@ -11,33 +11,37 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Codiscrete
 public import TauCeti.AlgebraicTopology.SimplicialSet.PiZero
 public import TauCeti.AlgebraicTopology.SimplicialSet.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small models of simplicial homotopy types
 
 A simplicial set can have a small homotopy type without having small sets of simplices.
-`TauCeti.SmallSpaceModel` records a Kan complex in an independently specified universe `u`,
-comparison maps after lifting both the model and the ambient simplicial set in universe `v`
-to the common universe `max u v`, and simplicial homotopies from both composites to the identities.
-`TauCeti.HasSmallSpaceModel` asserts the existence of such data. These models provide the
-universe control needed when representing mapping spaces by small Kan complexes.
+{forward}`TauCeti.SmallSpaceModel` records a Kan complex in an independently specified universe
+$`u`, comparison maps after lifting both the model and the ambient simplicial set in universe $`v`
+to the common universe $`\max(u, v)`, and simplicial homotopies from both composites to the
+identities. {forward}`TauCeti.HasSmallSpaceModel` asserts the existence of such data. These models
+provide the universe control needed when representing mapping spaces by small Kan complexes.
 
-The nerve of the codiscrete category on any nonempty type admits the point as a small model,
-even when its vertices do not form a small type. Since homotopic maps induce the same map on
-connected components, a simplicial set with a small model has a small set of connected
-components (`TauCeti.HasSmallSpaceModel.small_π₀`). For a discrete simplicial set this is the only
+The nerve of the codiscrete category on any nonempty type admits the point as a small model, even
+when its vertices do not form a small type. Since homotopic maps induce the same map on connected
+components, a simplicial set with a small model has a small set of connected components
+({forward}`TauCeti.HasSmallSpaceModel.small_π₀`). For a discrete simplicial set this is the only
 obstruction: the discrete simplicial set on a type has a small model exactly when the type is small
-(`TauCeti.hasSmallSpaceModel_const_iff`), the model being the singular simplicial set of the
-discrete space on a small copy of the type.
+({forward}`TauCeti.hasSmallSpaceModel_const_iff`), the model being the singular simplicial set of
+the discrete space on a small copy of the type.
 
 The universe lift of a small Kan complex retains that complex as a small model
-(`SSet.smallSpaceModelUlift`). More generally, lifting the ambient simplicial set along
-`SSet.uliftFunctor` preserves and reflects small Kan models (`TauCeti.SmallSpaceModel.ulift`,
-`TauCeti.SmallSpaceModel.ofUlift`, `TauCeti.hasSmallSpaceModel_uliftFunctor_obj_iff`).
+({forward}`SSet.smallSpaceModelUlift`). More generally, lifting the ambient simplicial set along
+{name}`SSet.uliftFunctor` preserves and reflects small Kan models
+({forward}`TauCeti.SmallSpaceModel.ulift`, {forward}`TauCeti.SmallSpaceModel.ofUlift`,
+{forward}`TauCeti.hasSmallSpaceModel_uliftFunctor_obj_iff`).
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Corollary 5.4.1.5 and Proposition 5.4.1.7.
+* J. Lurie, _Higher Topos Theory_, Corollary 5.4.1.5 and Proposition 5.4.1.7.
 -/
 
 public section
@@ -51,7 +55,7 @@ universe u v w
 namespace TauCeti
 
 /-- A small Kan model of a simplicial set, with comparison maps inverse up to simplicial
-homotopy. Only the model's simplices are required to lie in universe `u`. -/
+homotopy. Only the model's simplices are required to lie in universe $`u`. -/
 structure SmallSpaceModel (X : SSet.{v}) where
   /-- The small simplicial set representing the homotopy type. -/
   model : SSet.{u}
@@ -68,9 +72,9 @@ structure SmallSpaceModel (X : SSet.{v}) where
 
 attribute [instance] SmallSpaceModel.kanComplex
 
-/-- The homotopy type of `X` admits a Kan model in an independently specified universe `u`,
+/-- The homotopy type of {lean}`X` admits a Kan model in an independently specified universe $`u`,
 with explicit comparison maps inverse up to simplicial homotopy after lifting both the model
-and `X` to the common universe `max u v`. -/
+and {lean}`X` to the common universe $`\max(u, v)`. -/
 def HasSmallSpaceModel (X : SSet.{v}) : Prop := Nonempty (SmallSpaceModel.{u, v} X)
 
 /-- Introduce or extract the data of a small Kan model. -/
@@ -80,7 +84,7 @@ lemma hasSmallSpaceModel_iff_nonempty (X : SSet.{v}) :
 namespace SmallSpaceModel
 
 /-- An isomorphism from a lifted small Kan complex supplies a small space model.
-This constructor is transparent so the source of its dependent comparison maps is `Y`. -/
+This constructor is transparent so the source of its dependent comparison maps is {lean}`Y`. -/
 noncomputable abbrev ofIso (Y : SSet.{u}) [SSet.KanComplex Y]
     {X : SSet.{v}}
     (e : SSet.uliftFunctor.{v, u}.obj Y ≅ SSet.uliftFunctor.{u, v}.obj X) :
@@ -175,8 +179,8 @@ parameter while preserving the underlying small Kan complex. -/
 lemma ulift_model {X : SSet.{v}} (M : SmallSpaceModel.{u, v} X) :
     (M.ulift.{u, v, w}).model = M.model := (rfl)
 
-/-- The forward comparison map of `M.ulift` is `SSet.uliftFunctor.map M.hom`, conjugated by the
-universe-lift reindexing isomorphisms and transported across `ulift_model`. -/
+/-- The forward comparison map of {lean}`M.ulift` is {lean}`SSet.uliftFunctor.map M.hom`, conjugated
+by the universe-lift reindexing isomorphisms and transported across {name}`ulift_model`. -/
 @[simp]
 lemma ulift_hom {X : SSet.{v}} (M : SmallSpaceModel.{u, v} X) :
     (M.ulift.{u, v, w}).hom =
@@ -187,8 +191,9 @@ lemma ulift_hom {X : SSet.{v}} (M : SmallSpaceModel.{u, v} X) :
   unfold ulift
   simp only [eqToHom_refl, Category.id_comp]
 
-/-- The backward comparison map of `M.ulift` is `SSet.uliftFunctor.map M.inv`, conjugated by the
-universe-lift reindexing isomorphisms and transported across `ulift_model`. -/
+/-- The backward comparison map of {lean}`M.ulift` is {lean}`SSet.uliftFunctor.map M.inv`,
+conjugated by the universe-lift reindexing isomorphisms and transported across {name}`ulift_model`.
+-/
 @[simp]
 lemma ulift_inv {X : SSet.{v}} (M : SmallSpaceModel.{u, v} X) :
     (M.ulift.{u, v, w}).inv =
@@ -200,8 +205,8 @@ lemma ulift_inv {X : SSet.{v}} (M : SmallSpaceModel.{u, v} X) :
   unfold ulift
   simp only [eqToHom_refl, Category.comp_id]
 
-/-- Lowering a small space model from a universe lift `uliftFunctor.obj X` back to `X`, keeping the
-same small Kan complex as model. -/
+/-- Lowering a small space model from a universe lift {forward_lean}`uliftFunctor.obj X` back to
+{lean}`X`, keeping the same small Kan complex as model. -/
 noncomputable def ofUlift {X : SSet.{v}}
     (M : SmallSpaceModel.{u, max v w} (SSet.uliftFunctor.{w, v}.obj X)) :
     SmallSpaceModel.{u, v} X where
@@ -222,15 +227,16 @@ noncomputable def ofUlift {X : SSet.{v}}
       M.homotopyInvHomId.h ≫ SSet.uliftFunctorCompCommIso.{v, u, w}.inv.app X)
     (by simp) (by simp)
 
-/-- Lowering a small space model from `uliftFunctor.obj X` preserves the underlying small Kan
-complex. -/
+/-- Lowering a small space model from {forward_lean}`uliftFunctor.obj X` preserves the underlying
+small Kan complex. -/
 @[simp]
 lemma ofUlift_model {X : SSet.{v}}
     (M : SmallSpaceModel.{u, max v w} (SSet.uliftFunctor.{w, v}.obj X)) :
     M.ofUlift.model = M.model := (rfl)
 
-/-- The forward comparison map of `M.ofUlift` is the `SSet.uliftFunctor`-preimage of `M.hom`
-conjugated by the universe-lift reindexing isomorphisms, transported across `ofUlift_model`. -/
+/-- The forward comparison map of {lean}`M.ofUlift` is the {name}`SSet.uliftFunctor`-preimage of
+{lean}`M.hom` conjugated by the universe-lift reindexing isomorphisms, transported across
+{name}`ofUlift_model`. -/
 @[simp]
 lemma ofUlift_hom {X : SSet.{v}}
     (M : SmallSpaceModel.{u, max v w} (SSet.uliftFunctor.{w, v}.obj X)) :
@@ -242,8 +248,9 @@ lemma ofUlift_hom {X : SSet.{v}}
   unfold ofUlift
   simp only [eqToHom_refl, Category.id_comp]
 
-/-- The backward comparison map of `M.ofUlift` is the `SSet.uliftFunctor`-preimage of `M.inv`
-conjugated by the universe-lift reindexing isomorphisms, transported across `ofUlift_model`. -/
+/-- The backward comparison map of {lean}`M.ofUlift` is the {name}`SSet.uliftFunctor`-preimage of
+{lean}`M.inv` conjugated by the universe-lift reindexing isomorphisms, transported across
+{name}`ofUlift_model`. -/
 @[simp]
 lemma ofUlift_inv {X : SSet.{v}}
     (M : SmallSpaceModel.{u, max v w} (SSet.uliftFunctor.{w, v}.obj X)) :
@@ -310,8 +317,8 @@ lemma HasSmallSpaceModel.small_π₀ {X : SSet.{v}} (h : HasSmallSpaceModel.{u, 
   have : Small.{u} (SSet.π₀ (SSet.uliftFunctor.{u, v}.obj X)) := small_of_injective hinj
   exact small_of_injective (SSet.π₀UliftEquiv X).symm.injective
 
-/-- The discrete simplicial set on a type has a Kan model in universe `u` exactly when the type
-is `u`-small. A model is the singular simplicial set of the discrete space on a `u`-small copy of
+/-- The discrete simplicial set on a type has a Kan model in universe $`u` exactly when the type
+is $`u`-small. A model is the singular simplicial set of the discrete space on a $`u`-small copy of
 the type, which is a Kan complex isomorphic to the discrete simplicial set. -/
 lemma hasSmallSpaceModel_const_iff (ι : Type v) :
     HasSmallSpaceModel.{u, v} ((Functor.const SimplexCategoryᵒᵖ).obj ι) ↔ Small.{u} ι := by
@@ -333,7 +340,7 @@ end TauCeti
 namespace SSet
 
 /-- A universe lift of a small Kan complex has the original complex as a small space model.
-The comparison merely inserts or removes the extra `ULift` wrapper; it does not enlarge
+The comparison merely inserts or removes the extra {name}`ULift` wrapper; it does not enlarge
 or replace the chosen model. This constructor is transparent so that the comparison maps
 have the original complex as their small-model endpoint. -/
 noncomputable abbrev smallSpaceModelUlift (X : SSet.{u}) [KanComplex X] :

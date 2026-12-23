@@ -14,14 +14,15 @@ set_option doc.verso true
 /-!
 # Cylinders, cones and joins
 
-For a simplicial set $`Z`, the map `SSet.join.cylinderToCone Z : Z ⊗ Δ[1] ⟶ Δ[0] ⋆ Z` lies over
-$`\Delta[1]`, collapses the start `Z ⊗ {0}` of the cylinder to the cone point and is the inclusion
-of $`Z` on the end `Z ⊗ {1}`. It turns a cone `Δ[0] ⋆ Z ⟶ X` with cone point $`x` into a homotopy
-from the constant map at $`x` to its restriction to $`Z`.
+For a simplicial set $`Z`, the map
+{forward}`SSet.join.cylinderToCone` $`Z : Z \otimes \Delta[1] \to \Delta[0] \star Z` lies over
+$`\Delta[1]`, collapses the start $`Z \otimes \{0\}` of the cylinder to the cone point and is the
+inclusion of $`Z` on the end $`Z \otimes \{1\}`. It turns a cone $`\Delta[0] \star Z \to X` with
+cone point $`x` into a homotopy from the constant map at $`x` to its restriction to $`Z`.
 
-The cylinder on `X ⋆ Y` is the pushout of `(X ⊗ Δ[1]) ⋆ Y` and `X ⋆ (Y ⊗ Δ[1])`. Their common copy
-of `X ⋆ Y` maps to the cylinder by the graph of the join projection
-({forward}`SSet.join.isPushout_cylinder`). The gluing lemma
+The cylinder on $`X \star Y` is the pushout of $`(X \otimes \Delta[1]) \star Y` and
+$`X \star (Y \otimes \Delta[1])`. Their common copy of $`X \star Y` maps to the cylinder by the
+graph of the join projection ({forward}`SSet.join.isPushout_cylinder`). The gluing lemma
 {forward}`SSet.join.exists_homotopy_of_cylinders` combines compatible maps on these pieces into a
 homotopy. This gives the cone lifting construction in
 {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.Limit.NaturalTransformation`.
@@ -40,8 +41,9 @@ open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory Simplicial
 
 namespace SSet.join
 
-/-- The map from the cylinder $`Z \otimes \Delta[1]` to the cone `Δ[0] ⋆ Z` over $`\Delta[1]` which
-collapses `Z ⊗ {0}` to the cone point and is the identity of {lean}`Z` on `Z ⊗ {1}`. -/
+/-- The map from the cylinder $`Z \otimes \Delta[1]` to the cone $`\Delta[0] \star Z` over
+$`\Delta[1]` which collapses $`Z \otimes \{0\}` to the cone point and is the identity of {lean}`Z`
+on $`Z \otimes \{1\}`. -/
 noncomputable def cylinderToCone (Z : SSet.{u}) : Z ⊗ Δ[1] ⟶ join Δ[0] Z :=
   homEquiv.symm
     { p := snd _ _

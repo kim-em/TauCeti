@@ -8,62 +8,71 @@ module
 public import TauCeti.AlgebraicTopology.Singular.EquivariantChains
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Pair
 public import TauCeti.Topology.Category.TopPair.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle product of invariant relative chains
 
-Let monoids `G₁` and `G₂` act continuously on spaces `X₁` and `X₂`, preserving subsets `S₁` and
-`S₂`, and on coefficient objects `L₁` and `L₂` of an abelian monoidal category `C`. Then `Gᵢ` acts
-diagonally on the relative singular chains `C(Xᵢ, Sᵢ; Lᵢ)` (`TopPair.diagonalChainAction`), and
-the `Gᵢ`-invariant chains `C(Xᵢ, Sᵢ; Lᵢ)^(Gᵢ)` are the limit of that action. The shuffle map of the
-product of the pairs (`TopCat.shufflePair`)
+Let monoids $`G_1` and $`G_2` act continuously on spaces $`X_1` and $`X_2`, preserving subsets
+$`S_1` and $`S_2`, and on coefficient objects $`L_1` and $`L_2` of an abelian monoidal category
+$`C`. Then $`G_i` acts diagonally on the relative singular chains $`C(X_i, S_i; L_i)`
+({name}`TopPair.diagonalChainAction`), and the $`G_i`-invariant chains $`C(X_i, S_i; L_i)^{G_i}` are
+the limit of that action. The shuffle map of the product of the pairs ({name}`TopCat.shufflePair`)
 
-`C(X₁, S₁; L₁) ⊗ C(X₂, S₂; L₂) ⟶ C(X₁ × X₂, S₁ × X₂ ∪ X₁ × S₂; L₁ ⊗ L₂)`
+$`C(X_1, S_1; L_1) \otimes C(X_2, S_2; L_2) \longrightarrow C(X_1 \times X_2, S_1 \times X_2 \cup X_1 \times S_2; L_1 \otimes L_2)`
 
 is natural in maps of both pairs and in both coefficient objects, so it intertwines the actions of
-`g₁` and `g₂` on the two factors with the action of `(g₁, g₂)` on the product.
+$`g_1` and $`g_2` on the two factors with the action of $`(g_1, g_2)` on the product.
 
-This file turns it into a chain map of invariant chains. Let a third monoid `G` act on a pair `P`
-and on a coefficient object `L`, and let `φ₁ : G →* G₁` and `φ₂ : G →* G₂`. For a coefficient map
-`c : L₁ ⊗ L₂ ⟶ L` and a map of pairs `m : (X₁ × X₂, S₁ × X₂ ∪ X₁ × S₂) ⟶ P`, write
+This file turns it into a chain map of invariant chains. Let a third monoid $`G` act on a pair $`P`
+and on a coefficient object $`L`, and let $`\varphi_1` be a monoid homomorphism from $`G` to $`G_1`
+and $`\varphi_2` a monoid homomorphism from $`G` to $`G_2`. For a coefficient map
+$`c : L_1 \otimes L_2 \longrightarrow L` and a map of pairs
+$`m : (X_1 \times X_2, S_1 \times X_2 \cup X_1 \times S_2) \longrightarrow P`, write
 `TopPair.shufflePairMap S₁ S₂ c m` for the composite
 
-`C(X₁, S₁; L₁) ⊗ C(X₂, S₂; L₂) ⟶ C(X₁ × X₂, S₁ × X₂ ∪ X₁ × S₂; L₁ ⊗ L₂) ⟶ C(P; L)`
+$`C(X_1, S_1; L_1) \otimes C(X_2, S_2; L_2) \longrightarrow C(X_1 \times X_2, S_1 \times X_2 \cup X_1 \times S_2; L_1 \otimes L_2) \longrightarrow C(P; L)`
 
-of the shuffle map, the coefficient map of `c` and the chain map of `m`. It is natural in maps of
-the two pairs and of `P` compatible with `m` (`TopPair.shufflePairMap_naturality`). If `c` and
-`m` are equivariant for `g ↦ (φ₁ g, φ₂ g)`, so is this composite
-(`TopPair.shufflePairMap_diagonalChainAction_map`). An invariant chain is invariant under the image
-of `G` (`TopPair.limit_π_comp_eqToHom_comp_diagonalChainAction`), so the composite is invariant on
-invariant chains (`TopPair.limit_π_tensor_shufflePairMap_comp_diagonalChainAction`) and induces the
-**shuffle product of invariant chains** (`TopPair.invariantShufflePair`)
+of the shuffle map, the coefficient map of $`c` and the chain map of $`m`. It is natural in maps of
+the two pairs and of $`P` compatible with $`m` ({forward}`TopPair.shufflePairMap_naturality`). If
+$`c` and $`m` are equivariant for $`g \mapsto (\varphi_1 g, \varphi_2 g)`, so is this composite
+({forward}`TopPair.shufflePairMap_diagonalChainAction_map`). An invariant chain is invariant under
+the image of $`G` ({name}`TopPair.limit_π_comp_eqToHom_comp_diagonalChainAction`), so the composite
+is invariant on invariant chains
+({forward}`TopPair.limit_π_tensor_shufflePairMap_comp_diagonalChainAction`) and induces the *shuffle
+product of invariant chains* ({forward}`TopPair.invariantShufflePair`)
 
-`C(X₁, S₁; L₁)^(G₁) ⊗ C(X₂, S₂; L₂)^(G₂) ⟶ C(P; L)^G`,
+$`C(X_1, S_1; L_1)^{G_1} \otimes C(X_2, S_2; L_2)^{G_2} \longrightarrow C(P; L)^{G}`,
 
 characterized by its composite with the inclusion of the invariant chains
-(`TopPair.invariantShufflePair_π`). Only the existence of the three limits is assumed: the limit
-functor need not be lax monoidal, and the tensor product of chain complexes need not be part of a
-monoidal category.
+({forward}`TopPair.invariantShufflePair_π`). Only the existence of the three limits is assumed: the
+limit functor need not be lax monoidal, and the tensor product of chain complexes need not be part
+of a monoidal category.
 
-For the deformation spaces of a product of implicit atlases, `G` is the isotropy group of a finite
-set of charts of the product, `φ₁` and `φ₂` are its projections to the isotropy groups of the two
-parts, and `m` identifies the deformation pair of the product with the product of the deformation
-pairs of the factors (`TauCeti.Topology.ImplicitAtlas.PartialComplex.Prod`).
+For the deformation spaces of a product of implicit atlases, $`G` is the isotropy group of a finite
+set of charts of the product, $`\varphi_1` and $`\varphi_2` are its projections to the isotropy
+groups of the two parts, and $`m` identifies the deformation pair of the product with the product of
+the deformation pairs of the factors
+({module -checked}`TauCeti.Topology.ImplicitAtlas.PartialComplex.Prod`).
 
 ## Main definitions
 
-* `TopPair.shufflePairMap`: the shuffle map of a product of pairs followed by a coefficient map and
-  a map of pairs.
-* `TopPair.invariantShufflePair`: the induced chain map of invariant chains.
+* {forward}`TopPair.shufflePairMap`: the shuffle map of a product of pairs followed by a coefficient
+  map and a map of pairs.
+* {forward}`TopPair.invariantShufflePair`: the induced chain map of invariant chains.
 
 ## Main results
 
-* `TopPair.shufflePairMap_naturality`: naturality of `TopPair.shufflePairMap` in maps of pairs.
-* `TopPair.shufflePairMap_diagonalChainAction_map`: equivariance of `TopPair.shufflePairMap`.
-* `TopPair.limit_π_tensor_shufflePairMap_comp_diagonalChainAction`: on invariant chains,
-  `TopPair.shufflePairMap` lands in the invariant chains.
-* `TopPair.invariantShufflePair_π`: the characterization of the shuffle product of invariant
-  chains.
+* {forward}`TopPair.shufflePairMap_naturality`: naturality of {forward}`TopPair.shufflePairMap` in
+  maps of pairs.
+* {forward}`TopPair.shufflePairMap_diagonalChainAction_map`: equivariance of
+  {forward}`TopPair.shufflePairMap`.
+* {forward}`TopPair.limit_π_tensor_shufflePairMap_comp_diagonalChainAction`: on invariant chains,
+  {forward}`TopPair.shufflePairMap` lands in the invariant chains.
+* {forward}`TopPair.invariantShufflePair_π`: the characterization of the shuffle product of
+  invariant chains.
 
 ## References
 
@@ -71,7 +80,7 @@ pairs of the factors (`TauCeti.Topology.ImplicitAtlas.PartialComplex.Prod`).
   pseudo-holomorphic curves*, Geom. Topol. 20 (2016), 779–1034, Definition 6.3.2 (the product of
   the virtual cochain complexes of implicit atlases, by the relative shuffle map on invariant
   chains).
-* S. Eilenberg and J. A. Zilber, *On products of complexes*, Amer. J. Math. 75 (1953).
+* S. Eilenberg and J. A. Zilber, _On products of complexes_, Amer. J. Math. 75 (1953).
 -/
 
 public section
@@ -94,7 +103,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C] [Monoida
   (hS₁ : ∀ g : G₁, Set.MapsTo (g • ·) S₁ S₁) (hS₂ : ∀ g : G₂, Set.MapsTo (g • ·) S₂ S₂)
 
 include hS₁ hS₂ in
-/-- The product of the actions `g₁ • ·` and `g₂ • ·` carries `S₁ × X₂ ∪ X₁ × S₂` into itself. -/
+/-- The product of the actions $`g_1 \cdot \cdot` and $`g_2 \cdot \cdot` carries
+$`S_1 \times X_2 \cup X_1 \times S_2` into itself. -/
 private lemma mapsTo_smul_tensorHom_smul_preimage_union (g₁ : G₁) (g₂ : G₂) :
     Set.MapsTo (TopCat.ofHom ⟨(g₁ • · : X₁ → X₁), continuous_const_smul g₁⟩ ⊗ₘ
         TopCat.ofHom ⟨(g₂ • · : X₂ → X₂), continuous_const_smul g₂⟩)
@@ -104,10 +114,11 @@ private lemma mapsTo_smul_tensorHom_smul_preimage_union (g₁ : G₁) (g₂ : G�
 
 variable (L₁ : SingleObj G₁ ⥤ C) (L₂ : SingleObj G₂ ⥤ C)
 
-/-- **The shuffle map is equivariant.** The shuffle map of the product of the pairs `(X₁, S₁)` and
-`(X₂, S₂)` intertwines the actions of `g₁` and `g₂` on the relative chains with coefficients in
-`L₁` and `L₂`, each its action on coefficients followed by the map of pairs `gᵢ • ·`, with the
-action of `(g₁, g₂)` on the relative chains of the product with coefficients in `L₁ ⊗ L₂`. -/
+/-- *The shuffle map is equivariant.* The shuffle map of the product of the pairs $`(X_1, S_1)` and
+$`(X_2, S_2)` intertwines the actions of {lean}`g₁` and {lean}`g₂` on the relative chains with
+coefficients in {lean}`L₁` and {lean}`L₂`, each its action on coefficients followed by the map of
+pairs $`g_i \cdot \cdot`, with the action of $`(g_1, g_2)` on the relative chains of the product
+with coefficients in $`L_1 \otimes L_2`. -/
 @[reassoc]
 private theorem shufflePair_diagonalChainAction_map (g₁ : G₁) (g₂ : G₂) :
     ((((SSetPair.chainComplexFunctor C).map
@@ -143,10 +154,13 @@ section Map
 variable {R₁ R₂ R : C} {P : TopPair.{w}}
 
 variable (S₁ S₂) in
-/-- **The shuffle map of a product of pairs, followed by a coefficient map and a map of pairs**:
-for `c : R₁ ⊗ R₂ ⟶ R` and a map of pairs `m : (X₁ × X₂, S₁ × X₂ ∪ X₁ × S₂) ⟶ P`, the composite
-`C(X₁, S₁; R₁) ⊗ C(X₂, S₂; R₂) ⟶ C(X₁ × X₂, S₁ × X₂ ∪ X₁ × S₂; R₁ ⊗ R₂) ⟶ C(P; R)` of the shuffle
-map (`TopCat.shufflePair`), the coefficient map of `c` and the chain map of `m`. -/
+/-- *The shuffle map of a product of pairs, followed by a coefficient map and a map of pairs*: for
+$`c : R_1 \otimes R_2 \longrightarrow R` and a map of pairs
+$`m : (X_1 \times X_2, S_1 \times X_2 \cup X_1 \times S_2) \longrightarrow P`, the composite
+$`C(X_1, S_1; R_1) \otimes C(X_2, S_2; R_2) \longrightarrow C(X_1 \times X_2, S_1 \times X_2 \cup X_1 \times S_2; R_1 \otimes R_2) \longrightarrow C(P; R)`
+of the shuffle map ({name}`TopCat.shufflePair`), the coefficient map of {lean}`c` and the chain map
+of {lean}`m`.
+-/
 def shufflePairMap (c : R₁ ⊗ R₂ ⟶ R)
     (m : ofSubset (CartesianMonoidalCategory.fst X₁ X₂ ⁻¹' S₁ ∪
       CartesianMonoidalCategory.snd X₁ X₂ ⁻¹' S₂) ⟶ P) :
@@ -169,10 +183,11 @@ theorem shufflePairMap_def (c : R₁ ⊗ R₂ ⟶ R)
       singularChainComplexMap m R :=
   (rfl)
 
-/-- **Naturality of `TopPair.shufflePairMap` in maps of pairs**: maps of pairs
-`f₁ : (X₁, S₁) ⟶ (X₁', S₁')` and `f₂ : (X₂, S₂) ⟶ (X₂', S₂')` and `τ : P ⟶ P'` with
-`m ≫ τ = (f₁ × f₂) ≫ m'` intertwine `TopPair.shufflePairMap S₁ S₂ c m` with
-`TopPair.shufflePairMap S₁' S₂' c m'`. -/
+/-- *Naturality of {name}`TopPair.shufflePairMap` in maps of pairs*: maps of pairs
+$`f_1 : (X_1, S_1) \longrightarrow (X_1', S_1')` and
+$`f_2 : (X_2, S_2) \longrightarrow (X_2', S_2')` and $`\tau : P \longrightarrow P'` with
+$`m \gg \tau = (f_1 \times f_2) \gg m'` intertwine {lean}`TopPair.shufflePairMap S₁ S₂ c m` with
+{lean}`TopPair.shufflePairMap S₁' S₂' c m'`. -/
 @[reassoc]
 theorem shufflePairMap_naturality {X₁' X₂' : TopCat.{w}} {S₁' : Set X₁'} {S₂' : Set X₂'}
     {P' : TopPair.{w}} (f₁ : X₁ ⟶ X₁') (hf₁ : Set.MapsTo f₁ S₁ S₁') (f₂ : X₂ ⟶ X₂')
@@ -203,12 +218,14 @@ section Equivariance
 variable {L₁ L₂} (L : SingleObj G ⥤ C) (P : SingleObj G ⥤ TopPair.{w}) (φ₁ : G →* G₁)
   (φ₂ : G →* G₂)
 
-/-- **The shuffle map followed by equivariant maps is equivariant.** Let `G` act on a pair `P` and
-on a coefficient object `L`, and let `φ₁ : G →* G₁` and `φ₂ : G →* G₂`. If the coefficient map
-`c : L₁ ⊗ L₂ ⟶ L` and the map of pairs `m : (X₁ × X₂, S₁ × X₂ ∪ X₁ × S₂) ⟶ P` intertwine the
-actions of `(φ₁ g, φ₂ g)` with that of `g`, then so does `TopPair.shufflePairMap S₁ S₂ c m`, for
-the actions on relative chains by the coefficient map of the action on coefficients followed by
-the chain map of the action on the pair (on `(Xᵢ, Sᵢ)`, the map of pairs `φᵢ g • ·`). -/
+/-- *The shuffle map followed by equivariant maps is equivariant.* Let {lean}`G` act on a pair
+{lean}`P` and on a coefficient object {lean}`L`, and let {lean}`φ₁ : G →* G₁` and
+{lean}`φ₂ : G →* G₂`. If the coefficient map $`c : L_1 \otimes L_2 \longrightarrow L` and the map of
+pairs $`m : (X_1 \times X_2, S_1 \times X_2 \cup X_1 \times S_2) \longrightarrow P` intertwine the
+actions of {lean}`(φ₁ g, φ₂ g)` with that of {lean}`g`, then so does
+{lean}`TopPair.shufflePairMap S₁ S₂ c m`, for the actions on relative chains by the coefficient map
+of the action on coefficients followed by the chain map of the action on the pair (on $`(X_i, S_i)`,
+the map of pairs $`\varphi_i g \cdot \cdot`). -/
 @[reassoc]
 theorem shufflePairMap_diagonalChainAction_map
     (c : L₁.obj (SingleObj.star G₁) ⊗ L₂.obj (SingleObj.star G₂) ⟶ L.obj (SingleObj.star G))
@@ -274,15 +291,17 @@ omit [MonoidalCategory C] [MonoidalPreadditive C]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorLeft T)]
   [∀ (T : C) (J : Type w), PreservesColimitsOfShape (Discrete J) (tensorRight T)]
 
-/-- The relative chains on which `G₁` acts diagonally through `TopPair.ofSubsetActionFunctor` are
-the relative chains `C(X₁, S₁; L₁)` of the pair `(X₁, S₁)`. -/
+/-- The relative chains on which {lean}`G₁` acts diagonally through
+{name}`TopPair.ofSubsetActionFunctor` are the relative chains $`C(X_1, S_1; L_1)` of the pair
+$`(X_1, S_1)`. -/
 lemma diagonalChainAction_ofSubsetActionFunctor_obj (Y : SingleObj G₁) :
     (diagonalChainAction L₁ (ofSubsetActionFunctor X₁ G₁ S₁ hS₁)).obj Y =
       (ofSubset S₁).singularChainComplex (L₁.obj Y) :=
   diagonalChainAction_obj_eq L₁ Y
 
-/-- `TopPair.limit_π_comp_eqToHom_comp_diagonalChainAction` for the action on `(X₁, S₁)`, read in
-the relative chains of `(X₁, S₁)`, where `g` acts by the map of pairs `g • ·`. -/
+/-- {name}`TopPair.limit_π_comp_eqToHom_comp_diagonalChainAction` for the action on $`(X_1, S_1)`,
+read in the relative chains of $`(X_1, S_1)`, where {lean}`g` acts by the map of pairs
+$`g \cdot \cdot`. -/
 private lemma limit_π_comp_eqToHom_comp_ofSubsetMap
     [HasLimit (diagonalChainAction L₁ (ofSubsetActionFunctor X₁ G₁ S₁ hS₁))] (g : G₁) :
     (limit.π (diagonalChainAction L₁ (ofSubsetActionFunctor X₁ G₁ S₁ hS₁)) (SingleObj.star G₁) ≫
@@ -319,10 +338,10 @@ variable {L₁ L₂} (L : SingleObj G ⥤ C) (P : SingleObj G ⥤ TopPair.{w}) {
 
 omit [HasLimit (diagonalChainAction L P)] in
 include hc hm in
-/-- **The shuffle map of invariant chains is invariant**: read in the relative chain complexes, the
-tensor product of the inclusions of the `G₁`- and `G₂`-invariant chains followed by
-`TopPair.shufflePairMap S₁ S₂ c m` is fixed by the action of every `g : G`, by the coefficient map
-of its action on `L` followed by the chain map of its action on `P`. -/
+/-- *The shuffle map of invariant chains is invariant*: read in the relative chain complexes, the
+tensor product of the inclusions of the {lean}`G₁`- and {lean}`G₂`-invariant chains followed by
+{lean}`TopPair.shufflePairMap S₁ S₂ c m` is fixed by the action of every $`g : G`, by the
+coefficient map of its action on {lean}`L` followed by the chain map of its action on {lean}`P`. -/
 @[reassoc]
 theorem limit_π_tensor_shufflePairMap_comp_diagonalChainAction (g : G) :
     ((limit.π _ (SingleObj.star G₁) ≫ eqToHom
@@ -347,11 +366,12 @@ theorem limit_π_tensor_shufflePairMap_comp_diagonalChainAction (g : G) :
     limit_π_comp_eqToHom_comp_ofSubsetMap]
 
 include hc hm in
-/-- **The shuffle product of invariant chains**,
-`C(X₁, S₁; L₁)^(G₁) ⊗ C(X₂, S₂; L₂)^(G₂) ⟶ C(P; L)^G`: the composite of the inclusions of the
-invariant chains with `TopPair.shufflePairMap S₁ S₂ c m`, which lands in the `G`-invariant chains
-because `c` and `m` are equivariant for `g ↦ (φ₁ g, φ₂ g)`
-(`TopPair.limit_π_tensor_shufflePairMap_comp_diagonalChainAction`). -/
+/-- *The shuffle product of invariant chains*,
+$`C(X_1, S_1; L_1)^{G_1} \otimes C(X_2, S_2; L_2)^{G_2} \longrightarrow C(P; L)^{G}`: the composite
+of the inclusions of the invariant chains with {lean}`TopPair.shufflePairMap S₁ S₂ c m`, which lands
+in the {lean}`G`-invariant chains because {lean}`c` and {lean}`m` are equivariant for
+$`g \mapsto (\varphi_1 g, \varphi_2 g)`
+({name}`TopPair.limit_π_tensor_shufflePairMap_comp_diagonalChainAction`). -/
 def invariantShufflePair :
     limit (diagonalChainAction L₁ (ofSubsetActionFunctor X₁ G₁ S₁ hS₁)) ⊗
         limit (diagonalChainAction L₂ (ofSubsetActionFunctor X₂ G₂ S₂ hS₂)) ⟶
@@ -371,10 +391,10 @@ def invariantShufflePair :
               limit_π_tensor_shufflePairMap_comp_diagonalChainAction_assoc hS₁ hS₂ L P hc hm]
             exact Category.id_comp _ } }
 
-/-- **The shuffle product of invariant chains is the shuffle map on the invariant chains**: read
-in the relative chain complexes, the inclusion of the `G`-invariant chains after
-`TopPair.invariantShufflePair` is the tensor product of the inclusions of the `G₁`- and
-`G₂`-invariant chains followed by `TopPair.shufflePairMap S₁ S₂ c m`. -/
+/-- *The shuffle product of invariant chains is the shuffle map on the invariant chains*: read
+in the relative chain complexes, the inclusion of the {lean}`G`-invariant chains after
+{name}`TopPair.invariantShufflePair` is the tensor product of the inclusions of the {lean}`G₁`- and
+{lean}`G₂`-invariant chains followed by {lean}`TopPair.shufflePairMap S₁ S₂ c m`. -/
 @[reassoc]
 theorem invariantShufflePair_π :
     invariantShufflePair hS₁ hS₂ L P hc hm ≫ limit.π (diagonalChainAction L P) (SingleObj.star G) ≫

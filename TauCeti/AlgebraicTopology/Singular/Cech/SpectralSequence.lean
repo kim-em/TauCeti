@@ -8,29 +8,33 @@ module
 public import TauCeti.Algebra.Homology.SpectralSequence.Bicomplex.Basic
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
 public import TauCeti.AlgebraicTopology.Singular.Cech.OrderedQuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Čech--singular spectral sequence
 
 The ordered Čech--singular double complex of a linearly ordered open cover has a spectral
 sequence obtained by filtering its total complex by Čech degree. In the indexing used by
-Mathlib's cohomological spectral objects, the usual term `E¹_{p,q}` occurs at
-`(-q - 2p, p)` on the first page (which Mathlib numbers `2`). It is isomorphic to
+Mathlib's cohomological spectral objects, the usual term $`E^1_{p,q}` occurs at
+$`(-q - 2p, p)` on the first page (which Mathlib numbers $`2`). It is isomorphic to
 
-`⨁_{|s| = p + 1} H_q(⋂ i ∈ s, U_i; R)`.
+$`\bigoplus_{|s| = p + 1} H_q(\bigcap_{i \in s} U_i; R)`.
 
-For a finite cover the first page vanishes in Čech degrees at least the cardinality of the
-indexing type. The row-filtration convergence theorem therefore gives a bounded spectral
-sequence: since `cechSpectralSequence` is an abbreviation, the stabilization of its pages is
-`(cechDoubleComplex U R).flip.rowFiltrationSpectralSequencePageXIsoEInfty`. When the family
-covers the ambient space, its abutment is singular homology, through the augmentation of the
-total Čech--singular complex.
+For a finite cover the first page vanishes in Čech degrees at least the cardinality of the indexing
+type. The row-filtration convergence theorem therefore gives a bounded spectral sequence: since
+{forward (full := TauCeti.cechSpectralSequence)}`cechSpectralSequence` is an abbreviation, the
+stabilization of its pages is
+{name}`HomologicalComplex₂.rowFiltrationSpectralSequencePageXIsoEInfty` applied to the flip of
+{forward}`TauCeti.cechDoubleComplex` for $`U` and $`R`. When the family covers the ambient space,
+its abutment is singular homology, through the augmentation of the total Čech--singular complex.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §15.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Chapters 1--2.
 -/
 
@@ -51,7 +55,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{w} C]
   {X : TopCat.{w}} {ι : Type w} [LinearOrder ι] (U : ι → Opens X) (R : C)
 
 /-- The Čech--singular spectral sequence, obtained by filtering the ordered double complex by
-Čech degree. Mathlib numbers its first page `2`. -/
+Čech degree. Mathlib numbers its first page $`2`. -/
 abbrev cechSpectralSequence :=
   (cechDoubleComplex U R).flip.rowFiltrationSpectralSequence
 
@@ -107,8 +111,8 @@ lemma ι_cechColumnHomologyIso_inv (p q : ℕ)
       (isColimitCechDoubleComplexCofan U R p))
     (coproductIsCoproduct _) ⟨s⟩
 
-/-- **The first page of the Čech--singular spectral sequence.** In conventional homological
-coordinates, `E¹_{p,q}` is the coproduct of `H_q` of the `(p + 1)`-fold intersections. -/
+/-- *The first page of the Čech--singular spectral sequence.* In conventional homological
+coordinates, $`E^1_{p,q}` is the coproduct of $`H_q` of the $`(p + 1)`-fold intersections. -/
 def cechSpectralSequenceFirstPageXIso (p q : ℕ)
     [HasExactColimitsOfShape (Discrete {s : Finset ι // #s = p + 1}) C] :
     ((cechSpectralSequence U R).page 2).X (-(q : ℤ) - 2 * p, p) ≅

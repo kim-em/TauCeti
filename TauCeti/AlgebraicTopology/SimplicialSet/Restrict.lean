@@ -6,26 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.SSetPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a pair of simplicial sets to a subcomplex
 
-For a pair of simplicial sets `P`, given by a monomorphism `P.hom : P.left ⟶ P.right`, and a
-subcomplex `S` of the ambient simplicial set `P.right`, the restriction `P.restrict S` is the pair
-`(S, S ∩ P.left)`, whose subcomplex is the preimage of `S` under `P.hom`.  The inclusions of `S`
-and of its preimage assemble into a morphism of pairs `P.restrictι S : P.restrict S ⟶ P`, and a
-morphism of pairs `f : P ⟶ P'` carrying `S` into `S'` restricts to a morphism
-`SSetPair.restrictMap f h : P.restrict S ⟶ P'.restrict S'`.  Restriction of morphisms is compatible
-with the inclusions (`SSetPair.restrictMap_comp_restrictι`), with identities
-(`SSetPair.restrictMap_id`) and with composition (`SSetPair.restrictMap_comp`).
+For a pair of simplicial sets $`P`, given by a monomorphism
+{forward_lean}`(P.hom : (P : SSetPair).left ⟶ P.right)`, and a subcomplex $`S` of the ambient
+simplicial set {forward_lean}`(P : SSetPair).right`, the restriction {forward}`SSetPair.restrict`
+of $`P` to $`S` is the pair $`(S, S \cap P_{\mathrm{left}})`, whose subcomplex is the preimage of
+$`S` under {forward_lean}`(P : SSetPair).hom`. The inclusions of $`S` and of its preimage
+assemble into a morphism of pairs the inclusion from the restriction of $`P` to $`S` into $`P`, and
+a morphism of pairs $`f : P \longrightarrow P'` carrying $`S` into $`S'` restricts to a morphism
+{forward_lean}`(SSetPair.restrictMap f h : SSetPair.restrict P S ⟶ SSetPair.restrict P' S')`.
+Restriction of morphisms is compatible with the inclusions
+({forward}`SSetPair.restrictMap_comp_restrictι`), with identities
+({forward}`SSetPair.restrictMap_id`) and with composition ({forward}`SSetPair.restrictMap_comp`).
 
-Restriction is the combinatorial step of excision for singular homology, where the singular pair
-of a topological pair is restricted to the simplices subordinate to an open cover; the comparison
-of relative homology is in `TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict`.
+Restriction is the combinatorial step of excision for singular homology, where the singular pair of
+a topological pair is restricted to the simplices subordinate to an open cover; the comparison of
+relative homology is in
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Theorem 2.20.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Theorem 2.20.
 -/
 
 public section
@@ -40,8 +47,8 @@ variable {X Y : SSet.{w}} (S : X.Subcomplex) (p : Y ⟶ X)
 
 instance [Mono p] : Mono (S.fromPreimage p) := mono_of_mono_fac (S.fromPreimage_ι p)
 
-/-- A simplex of `S` lies in the image of the preimage of `S` under `p` exactly when it lies in
-the image of `p`. -/
+/-- A simplex of {lean}`S` lies in the image of the preimage of {lean}`S` under {lean}`p` exactly
+when it lies in the image of {lean}`p`. -/
 lemma mem_range_fromPreimage_app_iff {n : SimplexCategoryᵒᵖ} (x : (S : SSet).obj n) :
     x ∈ Set.range ((S.fromPreimage p).app n) ↔ x.val ∈ Set.range (p.app n) :=
   ⟨fun ⟨a, ha⟩ ↦ ⟨a.val, congr_arg Subtype.val ha⟩,
@@ -53,8 +60,9 @@ namespace SSetPair
 
 variable (P : SSetPair.{w}) (S : P.right.Subcomplex)
 
-/-- The restriction of a pair of simplicial sets `P` to a subcomplex `S` of its ambient simplicial
-set: the pair `(S, S ∩ P.left)`, whose subcomplex is the preimage of `S` under `P.hom`. -/
+/-- The restriction of a pair of simplicial sets {lean}`P` to a subcomplex {lean}`S` of its ambient
+simplicial set: the pair $`(S, S \cap P_{\mathrm{left}})`, whose subcomplex is the preimage of
+{lean}`S` under {lean}`P.hom`. -/
 abbrev restrict : SSetPair.{w} := SSetPair.of (S.fromPreimage P.hom)
 
 /-- The inclusion of the restriction of a pair to a subcomplex into the pair. -/
@@ -68,7 +76,7 @@ lemma restrictι_left : (P.restrictι S).left = (S.preimage P.hom).ι := (rfl)
 lemma restrictι_right : (P.restrictι S).right = S.ι := (rfl)
 
 /-- A simplex of the restricted pair comes from its subcomplex exactly when the underlying simplex
-of `P` comes from the subcomplex of `P`. -/
+of {lean}`P` comes from the subcomplex of {lean}`P`. -/
 lemma mem_range_restrict_hom_app_iff {n : SimplexCategoryᵒᵖ} (x : (P.restrict S).right.obj n) :
     x ∈ Set.range ((P.restrict S).hom.app n) ↔ x.val ∈ Set.range (P.hom.app n) :=
   S.mem_range_fromPreimage_app_iff P.hom x
@@ -76,8 +84,9 @@ lemma mem_range_restrict_hom_app_iff {n : SimplexCategoryᵒᵖ} (x : (P.restric
 variable {P S} {P' : SSetPair.{w}} {S' : P'.right.Subcomplex} (f : P ⟶ P')
   (h : S ≤ S'.preimage f.right)
 
-/-- A morphism of pairs `f : P ⟶ P'` carrying a subcomplex `S` of `P.right` into a subcomplex `S'`
-of `P'.right` restricts to a morphism of the restricted pairs. -/
+/-- A morphism of pairs $`f : P \longrightarrow P'` carrying a subcomplex {lean}`S` of
+{lean}`P.right` into a subcomplex {lean}`S'` of {lean}`P'.right` restricts to a morphism of the
+restricted pairs. -/
 def restrictMap : P.restrict S ⟶ P'.restrict S' :=
   SSetPair.homMk
     (SSet.Subcomplex.lift ((S.preimage P.hom).ι ≫ f.left) (by

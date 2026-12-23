@@ -7,31 +7,35 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action
 public import TauCeti.AlgebraicTopology.Singular.Cubical.TotallyDisconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain module of a totally disconnected space
 
-Let `Y` be a totally disconnected space with a continuous right action of a topological monoid
-`G`, for instance the discrete fibre of a covering map with the action of the Moore loops. The
-normalized cubical chains of `Y` of positive dimension vanish
-(`TauCeti.NormalizedCubicalChain.instSubsingletonSuccOfTotallyDisconnectedSpace`), so the DG right
-module `C^□_*(Y; R)` over the chains of `G` is concentrated in degree zero
-(`TauCeti.isConcentratedInDegreeZero_cubicalChainModuleDG`), and as a module it is the free module
-on the points of `Y` (`TauCeti.cubicalChainModuleFinsuppEquiv`). Under this identification the
-`0`-chain of `g ∈ G` acts by the permutation of the basis that `g` induces on `Y`
-(`TauCeti.cubicalChainModuleFinsuppEquiv_op_smul`): the chain module is the permutation module of
-the action.
+Let $`Y` be a totally disconnected space with a continuous right action of a topological monoid
+$`G`, for instance the discrete fibre of a covering map with the action of the Moore loops. The
+normalized cubical chains of $`Y` of positive dimension vanish
+({name}`TauCeti.NormalizedCubicalChain.instSubsingletonSuccOfTotallyDisconnectedSpace`), so the DG
+right module $`C^{\square}_*(Y; R)` over the chains of $`G` is concentrated in degree zero
+({forward}`TauCeti.isConcentratedInDegreeZero_cubicalChainModuleDG`), and as a module it is the free
+module on the points of $`Y` ({forward}`TauCeti.cubicalChainModuleFinsuppEquiv`). Under this
+identification the $`0`-chain of $`g \in G` acts by the permutation of the basis that $`g` induces
+on $`Y` ({forward}`TauCeti.cubicalChainModuleFinsuppEquiv_op_smul`): the chain module is the
+permutation module of the action.
 
 ## Main definitions
 
-* `TauCeti.cubicalChainModuleFinsuppEquiv`: the chain module of a totally disconnected space is
-  the free module on its points.
+* {forward}`TauCeti.cubicalChainModuleFinsuppEquiv`: the chain module of a totally disconnected
+  space is the free module on its points.
 
 ## Main results
 
-* `TauCeti.isConcentratedInDegreeZero_cubicalChainModuleDG`: the chain module is concentrated in
-  degree zero.
-* `TauCeti.cubicalChainModuleFinsuppEquiv_op_smul`: a point of `G` acts by permuting the basis.
+* {forward}`TauCeti.isConcentratedInDegreeZero_cubicalChainModuleDG`: the chain module is
+  concentrated in degree zero.
+* {forward}`TauCeti.cubicalChainModuleFinsuppEquiv_op_smul`: a point of $`G` acts by permuting the
+  basis.
 -/
 
 public section
@@ -47,8 +51,8 @@ variable {Y G : Type*} [TopologicalSpace Y] [TotallyDisconnectedSpace Y] {R : Ty
 section Carrier
 
 variable (Y G R) in
-/-- **The chain module of a totally disconnected space is the free module on its points**: it
-consists of its `0`-chains, the formal combinations of points. -/
+/-- *The chain module of a totally disconnected space is the free module on its points*: it
+consists of its $`0`-chains, the formal combinations of points. -/
 def cubicalChainModuleFinsuppEquiv : cubicalChainModule Y G R ≃ₗ[R] (Y →₀ R) :=
   LinearEquiv.ofLinearMap
     (cubicalChainModuleDesc fun
@@ -61,20 +65,20 @@ def cubicalChainModuleFinsuppEquiv : cubicalChainModule Y G R ≃ₗ[R] (Y →�
       | zero => simp
       | succ n => simp [Subsingleton.elim c 0])
 
-/-- On `0`-chains the identification with the free module on the points is `zeroEquiv`. -/
+/-- On $`0`-chains the identification with the free module on the points is {name}`zeroEquiv`. -/
 @[simp]
 theorem cubicalChainModuleFinsuppEquiv_lof_zero (c : NormalizedCubicalChain Y R 0) :
     cubicalChainModuleFinsuppEquiv Y G R (cubicalChainModuleLof Y G R 0 c) = zeroEquiv Y R c :=
   cubicalChainModuleDesc_lof _ c
 
-/-- The `0`-chain of a point is the indicator of that point. -/
+/-- The $`0`-chain of a point is the indicator of that point. -/
 theorem cubicalChainModuleFinsuppEquiv_lof_ofCube_point (y : Y) :
     cubicalChainModuleFinsuppEquiv Y G R
         (cubicalChainModuleLof Y G R 0 (ofCube Y R (SingularCube.point y))) =
       Finsupp.single y 1 := by
   simp
 
-/-- The indicator of a point is the `0`-chain of that point. -/
+/-- The indicator of a point is the $`0`-chain of that point. -/
 @[simp]
 theorem cubicalChainModuleFinsuppEquiv_symm_single (y : Y) (r : R) :
     (cubicalChainModuleFinsuppEquiv Y G R).symm (Finsupp.single y r) =
@@ -90,7 +94,7 @@ variable [Monoid G] [TopologicalSpace G] [ContinuousMul G] [MulAction Gᵐᵒᵖ
   [ContinuousSMul Gᵐᵒᵖ Y]
 
 variable (Y G R) in
-/-- **The chain module of a totally disconnected space is concentrated in degree zero.** -/
+/-- *The chain module of a totally disconnected space is concentrated in degree zero.* -/
 theorem isConcentratedInDegreeZero_cubicalChainModuleDG :
     (cubicalChainModuleDG Y G R).IsConcentratedInDegreeZero :=
   DGRightModuleCat.isConcentratedInDegreeZero_iff.2 fun q hq ↦
@@ -101,8 +105,9 @@ theorem isConcentratedInDegreeZero_cubicalChainModuleDG :
         | zero => omega
         | succ n => rw [Subsingleton.elim c 0, map_zero]
 
-/-- **A point of `G` permutes the basis**: under the identification of the chain module with the
-free module on the points of `Y`, the `0`-chain of `g` acts by the map induced by `y ↦ y · g`. -/
+/-- *A point of {lean}`G` permutes the basis*: under the identification of the chain module with the
+free module on the points of {lean}`Y`, the $`0`-chain of {lean}`g` acts by the map induced by
+$`y \mapsto y \cdot g`. -/
 @[simp]
 theorem cubicalChainModuleFinsuppEquiv_op_smul (g : G) (m : cubicalChainModule Y G R) :
     cubicalChainModuleFinsuppEquiv Y G R

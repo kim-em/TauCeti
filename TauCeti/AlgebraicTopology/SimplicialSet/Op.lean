@@ -6,44 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements on the opposite of a simplicial set
 
-Mathlib's covariant involution `SSet.opFunctor : SSet ⥤ SSet` reverses the order of the vertices
-of every simplex, and `SSet.stdSimplex.opIso n : Δ[n]ᵒᵖ ≅ Δ[n]` identifies the opposite of a
-standard simplex with itself. This file records that `SSet.opFunctor` is an equivalence of
-categories, and the compatibilities of `SSet.stdSimplex.opIso` with maps of standard simplices,
-with the involution, and with the Yoneda bijection. Reversal also restricts to isomorphisms
-on simplex boundaries (`SSet.boundary.opIso`) and horns (`SSet.horn.opIso`). They are what one
-needs to transport constructions on simplicial sets, such as joins, slices and outer horn
+Mathlib's covariant involution {name}`SSet.opFunctor`, an endofunctor of {name}`SSet` reverses the
+order of the vertices of every simplex, and {name}`SSet.stdSimplex.opIso`, an isomorphism
+$`\Delta[n]^{\mathrm{op}} \cong \Delta[n]`, identifies the opposite of a standard simplex with
+itself. This file records that {name}`SSet.opFunctor` is an equivalence of categories, and the
+compatibilities of {name}`SSet.stdSimplex.opIso` with maps of standard simplices, with the
+involution, and with the Yoneda bijection. Reversal also restricts to isomorphisms on simplex
+boundaries ({forward}`SSet.boundary.opIso`) and horns ({forward}`SSet.horn.opIso`). They are what
+one needs to transport constructions on simplicial sets, such as joins, slices and outer horn
 fillings, along the opposite.
 
 ## Main results
 
-* `SSet.stdSimplex.map_comp_opIso_inv`: the isomorphism `Δ[n]ᵒᵖ ≅ Δ[n]` is natural in `n`.
-* `SSet.stdSimplex.opFunctor_map_opIso_hom_comp_opIso_hom`,
-  `SSet.stdSimplex.opIso_inv_comp_opFunctor_map_opIso_inv`: it is involutive.
-* `SSet.opFunctor_map_const`: taking opposites preserves constant maps.
-* `SSet.stdSimplex.opFunctor_map_const_comp_opIso_hom`: the opposite of a constant map to `Δ[n]` is
-  the constant map at the reversed vertex.
-* `SSet.stdSimplex.opIso_inv_comp_opFunctor_map_yonedaEquiv_symm`: the map `Δ[n] ⟶ Xᵒᵖ` given by
-  an `n`-simplex of `Xᵒᵖ` is the opposite of the map `Δ[n] ⟶ X` given by the same simplex of `X`.
-  Dually, `SSet.stdSimplex.yonedaEquiv_opIso_inv_comp_opFunctor_map` computes the simplex of `Xᵒᵖ`
-  classified by the opposite of a map `Δ[n] ⟶ X`.
-* `SSet.Subcomplex.opIso`: the opposite of `(A : SSet)` is the opposite subcomplex `A.op`.
-* `SSet.boundary.opIso`, `SSet.boundary.exists_extension_iff_op`: boundary reversal and
-  invariance of boundary extension under reversal.
-* `SSet.horn.opIso`, `SSet.horn.exists_extension_iff_op`: horn reversal `(Λ[n, i])ᵒᵖ ≅ Λ[n, i.rev]`,
-  compatible with horn inclusions, edges and simplices of faces (`SSet.horn.map_ι_comp_opIso_inv`),
-  and invariance of horn extension under reversal.
-* `SSet.Edge.opEquiv`: the edges of `Xᵒᵖ` are the edges of `X` with source and target exchanged,
-  compatibly with images along maps (`SSet.Edge.opEquiv_map_edge`).
-* `SSet.Edge.CompStruct.opEquiv`: a `2`-simplex of `X` exhibiting `e₀₂` as a composite of `e₀₁`
-  and `e₁₂` is a `2`-simplex of `Xᵒᵖ` exhibiting the opposite of `e₀₂` as a composite of the
-  opposites of `e₁₂` and `e₀₁`.
-* `SSet.Edge.InvStruct.opEquiv`: inverse structures of an edge correspond to inverse structures of
-  its opposite edge.
+* {forward}`SSet.stdSimplex.map_comp_opIso_inv`: the isomorphism
+  $`\Delta[n]^{\mathrm{op}} \cong \Delta[n]` is natural in $`n`.
+* {forward}`SSet.stdSimplex.opFunctor_map_opIso_hom_comp_opIso_hom`,
+  {forward}`SSet.stdSimplex.opIso_inv_comp_opFunctor_map_opIso_inv`: it is involutive.
+* {forward}`SSet.opFunctor_map_const`: taking opposites preserves constant maps.
+* {forward}`SSet.stdSimplex.opFunctor_map_const_comp_opIso_hom`: the opposite of a constant map to
+  $`\Delta[n]` is the constant map at the reversed vertex.
+* {forward}`SSet.stdSimplex.opIso_inv_comp_opFunctor_map_yonedaEquiv_symm`: the map
+  $`\Delta[n] \longrightarrow X^{\mathrm{op}}` given by an $`n`-simplex of $`X^{\mathrm{op}}` is the
+  opposite of the map $`\Delta[n] \longrightarrow X` given by the same simplex of $`X`. Dually,
+  {forward}`SSet.stdSimplex.yonedaEquiv_opIso_inv_comp_opFunctor_map` computes the simplex of
+  $`X^{\mathrm{op}}` classified by the opposite of a map $`\Delta[n] \longrightarrow X`.
+* {forward}`SSet.Subcomplex.opIso`: the opposite of {forward_lean}`(A : SSet)` is the opposite
+  subcomplex {name}`SSet.Subcomplex.op` of $`A`.
+* {forward}`SSet.boundary.opIso`, {forward}`SSet.boundary.exists_extension_iff_op`: boundary
+  reversal and invariance of boundary extension under reversal.
+* {forward}`SSet.horn.opIso`, {forward}`SSet.horn.exists_extension_iff_op`: horn reversal
+  $`(\Lambda[n, i])^{\mathrm{op}} \cong \Lambda[n, \operatorname{rev}(i)]`, compatible with horn
+  inclusions, edges and simplices of faces ({forward}`SSet.horn.map_ι_comp_opIso_inv`), and
+  invariance of horn extension under reversal.
+* {forward}`SSet.Edge.opEquiv`: the edges of $`X^{\mathrm{op}}` are the edges of $`X` with source
+  and target exchanged, compatibly with images along maps ({forward}`SSet.Edge.opEquiv_map_edge`).
+* {forward}`SSet.Edge.CompStruct.opEquiv`: a $`2`-simplex of $`X` exhibiting $`e_{02}` as a
+  composite of $`e_{01}` and $`e_{12}` is a $`2`-simplex of $`X^{\mathrm{op}}` exhibiting the
+  opposite of $`e_{02}` as a composite of the opposites of $`e_{12}` and $`e_{01}`.
+* {forward}`SSet.Edge.InvStruct.opEquiv`: inverse structures of an edge correspond to inverse
+  structures of its opposite edge.
 -/
 
 public section
@@ -58,15 +66,16 @@ namespace SSet
 instance instFiniteOp (X : SSet.{u}) [X.Finite] : X.op.Finite :=
   ⟨Finite.of_equiv X.N N.opEquiv.symm.toEquiv⟩
 
-/-- The involution `SSet.opFunctor` is an equivalence of categories, so that it is full and
+/-- The involution {name}`SSet.opFunctor` is an equivalence of categories, so that it is full and
 faithful. -/
 instance : opFunctor.{u}.IsEquivalence :=
   opEquivalence.isEquivalence_functor
 
-/-- The hom-equivalence of the self-adjunction `SSet.opEquivalence.toAdjunction` of
-`SSet.opFunctor` sends a map `f : Xᵒᵖ ⟶ Y` to the map `X ⟶ Yᵒᵖ` acting on simplices as `f`,
-through the identifications `SSet.opObjEquiv` of the simplices of an opposite. This holds by
-definition: the unit of `SSet.opEquivalence` is the identity on simplices. -/
+/-- The hom-equivalence of the self-adjunction {lean}`SSet.opEquivalence.toAdjunction` of
+{name}`SSet.opFunctor` sends a map $`f : X^{\mathrm{op}} \longrightarrow Y` to the map
+$`X \longrightarrow Y^{\mathrm{op}}` acting on simplices as {lean}`f`, through the identifications
+{name}`SSet.opObjEquiv` of the simplices of an opposite. This holds by definition: the unit of
+{name}`SSet.opEquivalence` is the identity on simplices. -/
 lemma opEquivalence_toAdjunction_homEquiv_app {X Y : SSet.{u}} (f : X.op ⟶ Y)
     {n : SimplexCategoryᵒᵖ} (x : X.obj n) :
     (Adjunction.homEquiv (F := opFunctor) (G := opFunctor) opEquivalence.toAdjunction X Y
@@ -84,9 +93,9 @@ lemma opFunctor_map_const {E S : SSet.{u}} (s : S _⦋0⦌) :
 
 namespace stdSimplex
 
-/-- The isomorphism `Δ[n]ᵒᵖ ≅ Δ[n]` reversing the order of the vertices is natural in `n`, where a
-map `f` of the simplex category acts on the opposite through its reverse
-`SimplexCategory.rev.map f`. -/
+/-- The isomorphism $`\Delta[n]^{\mathrm{op}} \cong \Delta[n]` reversing the order of the vertices
+is natural in {lean}`n`, where a map {lean}`f` of the simplex category acts on the opposite through
+its reverse {lean}`SimplexCategory.rev.map f`. -/
 @[reassoc]
 lemma map_comp_opIso_inv {m n : SimplexCategory} (f : m ⟶ n) :
     stdSimplex.{u}.map f ≫ (opIso n).inv =
@@ -102,8 +111,9 @@ lemma map_comp_opIso_inv {m n : SimplexCategory} (f : m ⟶ n) :
     SimplexCategory.rev_obj, hom_app_apply, yonedaEquiv_map]
   rw [objEquiv_symm_apply, objEquiv_symm_apply, SimplexCategory.rev_map_apply, Fin.rev_rev]
 
-/-- Reversing the order of the vertices twice is the identity: the isomorphism `Δ[n]ᵒᵖ ≅ Δ[n]`
-is compatible with the involution `opFunctorCompOpFunctorIso : Xᵒᵖᵒᵖ ≅ X`. -/
+/-- Reversing the order of the vertices twice is the identity: the isomorphism
+$`\Delta[n]^{\mathrm{op}} \cong \Delta[n]` is compatible with the involution
+{name}`opFunctorCompOpFunctorIso`, $`X^{\mathrm{op}\,\mathrm{op}} \cong X`. -/
 @[reassoc (attr := simp)]
 lemma opFunctor_map_opIso_hom_comp_opIso_hom (n : SimplexCategory) :
     opFunctor.map (opIso.{u} n).hom ≫ (opIso n).hom = opFunctorCompOpFunctorIso.hom.app _ := by
@@ -113,8 +123,8 @@ lemma opFunctor_map_opIso_hom_comp_opIso_hom (n : SimplexCategory) :
   ext j
   simp [opFunctor_map, stdSimplex.opObjEquiv_apply]
 
-/-- Reversing the order of the vertices of `Δ[n]` twice is the identity, in the form of the inverse
-of `SSet.stdSimplex.opFunctor_map_opIso_hom_comp_opIso_hom`. -/
+/-- Reversing the order of the vertices of $`\Delta[n]` twice is the identity, in the form of the
+inverse of {name}`SSet.stdSimplex.opFunctor_map_opIso_hom_comp_opIso_hom`. -/
 @[reassoc (attr := simp)]
 lemma opIso_inv_comp_opFunctor_map_opIso_inv (n : SimplexCategory) :
     (opIso.{u} n).inv ≫ opFunctor.map (opIso n).inv =
@@ -123,8 +133,9 @@ lemma opIso_inv_comp_opFunctor_map_opIso_inv (n : SimplexCategory) :
     Iso.inv_hom_id_app, ← opFunctor_map_opIso_hom_comp_opIso_hom, ← Functor.map_comp_assoc]
   simp
 
-/-- The opposite of the constant map at the vertex `e` of `Δ[n]` is, through the isomorphism
-`Δ[n]ᵒᵖ ≅ Δ[n]` reversing the vertices, the constant map at the reversed vertex `e.rev`. -/
+/-- The opposite of the constant map at the vertex {lean}`e` of $`\Delta[n]` is, through the
+isomorphism $`\Delta[n]^{\mathrm{op}} \cong \Delta[n]` reversing the vertices, the constant map at
+the reversed vertex {lean}`e.rev`. -/
 -- Normalize the whole composite before `opFunctor_map_const` rewrites its first factor.
 @[simp↓]
 lemma opFunctor_map_const_comp_opIso_hom {X : SSet.{u}} {n : ℕ} (e : Fin (n + 1)) :
@@ -137,8 +148,9 @@ lemma opFunctor_map_const_comp_opIso_hom {X : SSet.{u}} {n : ℕ} (e : Fin (n + 
     opFunctor_map, opIso_hom_app_hom_apply, stdSimplex.opObjEquiv_apply, Equiv.apply_symm_apply,
     const_app_apply]
 
-/-- The map `Δ[n] ⟶ Xᵒᵖ` given by an `n`-simplex `x` of `Xᵒᵖ` is, through the isomorphism
-`Δ[n] ≅ Δ[n]ᵒᵖ` reversing the vertices, the opposite of the map `Δ[n] ⟶ X` given by `x`. -/
+/-- The map $`\Delta[n] \longrightarrow X^{\mathrm{op}}` given by an {lean}`n`-simplex {lean}`x` of
+$`X^{\mathrm{op}}` is, through the isomorphism $`\Delta[n] \cong \Delta[n]^{\mathrm{op}}` reversing
+the vertices, the opposite of the map $`\Delta[n] \longrightarrow X` given by {lean}`x`. -/
 lemma opIso_inv_comp_opFunctor_map_yonedaEquiv_symm {X : SSet.{u}} {n : SimplexCategory}
     (x : X.obj (op n)) :
     (opIso n).inv ≫ opFunctor.map (yonedaEquiv.symm x) = yonedaEquiv.symm (opObjEquiv.symm x) := by
@@ -155,8 +167,10 @@ lemma opIso_inv_comp_opFunctor_map_yonedaEquiv_symm {X : SSet.{u}} {n : SimplexC
   rw [opFunctor_map, h]
   simp
 
-/-- The `n`-simplex of `Xᵒᵖ` classified by the opposite of a map `f : Δ[n] ⟶ X`, through the
-isomorphism `Δ[n] ≅ Δ[n]ᵒᵖ` reversing the vertices, is the `n`-simplex of `X` classified by `f`. -/
+/-- The {lean}`n`-simplex of $`X^{\mathrm{op}}` classified by the opposite of a map
+$`f : \Delta[n] \longrightarrow X`, through the isomorphism
+$`\Delta[n] \cong \Delta[n]^{\mathrm{op}}` reversing the vertices, is the {lean}`n`-simplex of
+{lean}`X` classified by {lean}`f`. -/
 lemma yonedaEquiv_opIso_inv_comp_opFunctor_map {X : SSet.{u}} {n : SimplexCategory}
     (f : stdSimplex.obj n ⟶ X) :
     yonedaEquiv ((opIso n).inv ≫ opFunctor.map f) = opObjEquiv.symm (yonedaEquiv f) := by
@@ -164,7 +178,7 @@ lemma yonedaEquiv_opIso_inv_comp_opFunctor_map {X : SSet.{u}} {n : SimplexCatego
   rw [opIso_inv_comp_opFunctor_map_yonedaEquiv_symm, Equiv.apply_symm_apply,
     Equiv.apply_symm_apply]
 
-/-- The opposite of the standard `0`-simplex is a terminal simplicial set. -/
+/-- The opposite of the standard $`0`-simplex is a terminal simplicial set. -/
 def isTerminalOpObj₀ : IsTerminal (Δ[0] : SSet.{u}).op :=
   IsTerminal.ofIso isTerminalObj₀ (opIso ⦋0⦌).symm
 
@@ -237,7 +251,7 @@ namespace Subcomplex
 
 variable {X : SSet.{u}}
 
-/-- Restriction of the simplex-wise opposite equivalence to a subcomplex `A` of `X`. -/
+/-- Restriction of the simplex-wise opposite equivalence to a subcomplex {lean}`A` of {lean}`X`. -/
 private def opObjEquiv' (A : X.Subcomplex) (d : SimplexCategoryᵒᵖ) :
     ((A : SSet.{u}).op).obj d ≃ (A.op : SSet.{u}).obj d where
   toFun x := ⟨X.opObjEquiv.symm (opObjEquiv x).val, (opObjEquiv x).property⟩
@@ -245,18 +259,20 @@ private def opObjEquiv' (A : X.Subcomplex) (d : SimplexCategoryᵒᵖ) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The opposite of a subcomplex `A`, viewed as a simplicial set, is isomorphic to the opposite
-subcomplex `A.op` of `Xᵒᵖ`. -/
+/-- The opposite of a subcomplex {lean}`A`, viewed as a simplicial set, is isomorphic to the
+opposite subcomplex {lean}`A.op` of $`X^{\mathrm{op}}`. -/
 def opIso (A : X.Subcomplex) : (A : SSet.{u}).op ≅ (A.op : SSet.{u}) :=
   NatIso.ofComponents (fun d ↦ (opObjEquiv' A d).toIso) (fun _ ↦ rfl)
 
-/-- Under `Subcomplex.opIso`, the inclusion of `A.op` corresponds to the opposite of `A.ι`. -/
+/-- Under {name}`Subcomplex.opIso`, the inclusion of {lean}`A.op` corresponds to the opposite of
+{lean}`A.ι`. -/
 @[reassoc (attr := simp)]
 lemma opIso_hom_ι (A : X.Subcomplex) :
     (opIso A).hom ≫ A.op.ι = opFunctor.map A.ι :=
   (rfl)
 
-/-- Under `Subcomplex.opIso`, the inverse commutes with the inclusions into `Xᵒᵖ`. -/
+/-- Under {name}`Subcomplex.opIso`, the inverse commutes with the inclusions into
+$`X^{\mathrm{op}}`. -/
 @[reassoc (attr := simp)]
 lemma opIso_inv_opFunctor_map_ι (A : X.Subcomplex) :
     (opIso A).inv ≫ opFunctor.map A.ι = A.op.ι :=
@@ -277,8 +293,8 @@ private def opObjEquiv' (n : ℕ) (i : Fin (n + 1)) (d : SimplexCategoryᵒᵖ) 
         Iso.hom_inv_id_app_apply, Equiv.apply_symm_apply, Equiv.trans_apply,
         Iso.toEquiv_fun, Iso.app_hom] using h))
 
-/-- Reversing the vertices identifies the opposite of the horn `Λ[n, i]` with the reversed horn
-`Λ[n, i.rev]`. -/
+/-- Reversing the vertices identifies the opposite of the horn $`\Lambda[n, i]` with the reversed
+horn {lean}`Λ[n, i.rev]`. -/
 def opIso (n : ℕ) (i : Fin (n + 1)) :
     opFunctor.obj (Λ[n, i] : SSet.{u}) ≅ (Λ[n, i.rev] : SSet.{u}) :=
   NatIso.ofComponents (fun d ↦ (opObjEquiv' n i d).toIso) (by
@@ -302,9 +318,10 @@ lemma opIso_inv_opFunctor_map_ι (n : ℕ) (i : Fin (n + 1)) :
       Λ[n, i.rev].ι ≫ (stdSimplex.opIso ⦋n⦌).inv :=
   (rfl)
 
-/-- Inverse horn reversal sends the simplex `f'` of the face `j'` of `Λ[n + 1, i.rev]` to the
-reversal of the simplex `f` of the face `j` of `Λ[n + 1, i]`, provided that the two simplices of
-`Δ[n + 1]` that they span are reverses of each other. -/
+/-- Inverse horn reversal sends the simplex {lean}`f'` of the face {lean}`j'` of
+{lean}`Λ[n + 1, i.rev]` to the reversal of the simplex {lean}`f` of the face {lean}`j` of
+$`\Lambda[n + 1, i]`, provided that the two simplices of $`\Delta[n + 1]` that they span are
+reverses of each other. -/
 @[reassoc]
 lemma map_ι_comp_opIso_inv {m n : ℕ} {i : Fin (n + 2)} (f f' : ⦋m⦌ ⟶ ⦋n⦌)
     (j : Fin (n + 2)) (hj : j ≠ i) (j' : Fin (n + 2)) (hj' : j' ≠ i.rev)
@@ -316,8 +333,8 @@ lemma map_ι_comp_opIso_inv {m n : ℕ} {i : Fin (n + 2)} (f f' : ⦋m⦌ ⟶ �
     horn.ι_ι_assoc, CosimplicialObject.δ]
   rw [← Category.assoc, ← Functor.map_comp, stdSimplex.map_comp_opIso_inv, h]
 
-/-- Inverse horn reversal sends the edge of `Λ[n, i.rev]` from `b.rev` to `a.rev` to the edge of
-`Λ[n, i]` from `a` to `b`, read in the opposite simplicial set. -/
+/-- Inverse horn reversal sends the edge of {lean}`Λ[n, i.rev]` from {lean}`b.rev` to {lean}`a.rev`
+to the edge of $`\Lambda[n, i]` from {lean}`a` to {lean}`b`, read in the opposite simplicial set. -/
 lemma opIso_inv_app_edge (n : ℕ) (i a b : Fin (n + 1)) (hab : a ≤ b)
     (H : Finset.card {i, a, b} ≤ n) (H' : Finset.card {i.rev, b.rev, a.rev} ≤ n) :
     (opIso.{u} n i).inv.app _ (edge n i.rev b.rev a.rev (Fin.rev_anti hab) H') =
@@ -344,28 +361,29 @@ lemma exists_extension_iff_op {X : SSet.{u}} {n : ℕ} {i : Fin (n + 1)}
       ← opIso_hom_ι, Category.assoc, ← hτ]
     simp
 
-/-- Reversing the vertices identifies the opposite of the outer horn `Λ[n, Fin.last n]` with the
-outer horn `Λ[n, 0]`. -/
+/-- Reversing the vertices identifies the opposite of the outer horn {lean}`Λ[n, Fin.last n]` with
+the outer horn $`\Lambda[n, 0]`. -/
 def opIsoLast (n : ℕ) :
     opFunctor.obj (Λ[n, Fin.last n] : SSet.{u}) ≅ (Λ[n, 0] : SSet.{u}) :=
   opIso n (Fin.last n) ≪≫ Subcomplex.eqToIso (by rw [Fin.rev_last])
 
-/-- Reversal of `Λ[n, Fin.last n]` is the restriction of standard-simplex reversal. -/
+/-- Reversal of {lean}`Λ[n, Fin.last n]` is the restriction of standard-simplex reversal. -/
 @[reassoc (attr := simp)]
 lemma opIsoLast_hom_ι (n : ℕ) :
     (opIsoLast.{u} n).hom ≫ Λ[n, 0].ι =
       opFunctor.map Λ[n, Fin.last n].ι ≫ (stdSimplex.opIso ⦋n⦌).hom :=
   (rfl)
 
-/-- Inverse reversal of `Λ[n, Fin.last n]` is the restriction of inverse simplex reversal. -/
+/-- Inverse reversal of {lean}`Λ[n, Fin.last n]` is the restriction of inverse simplex reversal. -/
 @[reassoc (attr := simp)]
 lemma opIsoLast_inv_opFunctor_map_ι (n : ℕ) :
     (opIsoLast.{u} n).inv ≫ opFunctor.map Λ[n, Fin.last n].ι =
       Λ[n, 0].ι ≫ (stdSimplex.opIso ⦋n⦌).inv :=
   (rfl)
 
-/-- Inverse reversal of `Λ[n, Fin.last n]` sends the edge of `Λ[n, 0]` from `b.rev` to `a.rev` to
-the edge of `Λ[n, Fin.last n]` from `a` to `b`, read in the opposite simplicial set. -/
+/-- Inverse reversal of {lean}`Λ[n, Fin.last n]` sends the edge of $`\Lambda[n, 0]` from
+{lean}`b.rev` to {lean}`a.rev` to the edge of {lean}`Λ[n, Fin.last n]` from {lean}`a` to {lean}`b`,
+read in the opposite simplicial set. -/
 lemma opIsoLast_inv_app_edge (n : ℕ) (a b : Fin (n + 1)) (hab : a ≤ b)
     (H : Finset.card {Fin.last n, a, b} ≤ n) (H' : Finset.card {0, b.rev, a.rev} ≤ n) :
     (opIsoLast.{u} n).inv.app _ (edge n 0 b.rev a.rev (Fin.rev_anti hab) H') =
@@ -378,8 +396,9 @@ lemma opIsoLast_inv_app_edge (n : ℕ) (a b : Fin (n + 1)) (hab : a ≤ b)
     Subtype.ext rfl
   rw [opIsoLast, Iso.trans_inv, NatTrans.comp_app_apply, h, opIso_inv_app_edge]
 
-/-- Inverse reversal of `Λ[n + 2, Fin.last (n + 2)]` sends the initial edge `0 ⟶ 1` of
-`Λ[n + 2, 0]` to the final edge `(n + 1) ⟶ (n + 2)` of `Λ[n + 2, Fin.last (n + 2)]`. -/
+/-- Inverse reversal of {lean}`Λ[n + 2, Fin.last (n + 2)]` sends the initial edge
+$`0 \longrightarrow 1` of $`\Lambda[n + 2, 0]` to the final edge $`(n + 1) \longrightarrow (n + 2)`
+of {lean}`Λ[n + 2, Fin.last (n + 2)]`. -/
 lemma opIsoLast_inv_app_edge_zero_one (n : ℕ) :
     (opIsoLast.{u} (n + 2)).inv.app _ (edge (n + 2) 0 0 1 (Fin.zero_le _) (by simp)) =
       opObjEquiv.symm (edge (n + 2) (Fin.last (n + 2)) (Fin.last (n + 1)).castSucc
@@ -389,8 +408,8 @@ lemma opIsoLast_inv_app_edge_zero_one (n : ℕ) :
   refine Subtype.ext (stdSimplex.ext _ _ fun j ↦ ?_)
   fin_cases j <;> simp [Fin.rev_castSucc]
 
-/-- A map out of the last outer horn `Λ[n, Fin.last n]` extends to `Δ[n]` if and only if its
-reversal out of `Λ[n, 0]` extends to `Δ[n]` in `Xᵒᵖ`. -/
+/-- A map out of the last outer horn {lean}`Λ[n, Fin.last n]` extends to $`\Delta[n]` if and only if
+its reversal out of $`\Lambda[n, 0]` extends to $`\Delta[n]` in $`X^{\mathrm{op}}`. -/
 lemma exists_extension_last_iff_op {X : SSet.{u}} {n : ℕ}
     (σ₀ : (Λ[n, Fin.last n] : SSet) ⟶ X) :
     (∃ σ : Δ[n] ⟶ X, σ₀ = Λ[n, Fin.last n].ι ≫ σ) ↔
@@ -408,8 +427,8 @@ namespace Edge
 
 variable {X : SSet.{u}} {x₀ x₁ x₂ : X _⦋0⦌}
 
-/-- The edges of `Xᵒᵖ` are the edges of `X` with source and target exchanged: the same
-`1`-simplex, read with its vertices in the reverse order. -/
+/-- The edges of $`X^{\mathrm{op}}` are the edges of {lean}`X` with source and target exchanged: the
+same $`1`-simplex, read with its vertices in the reverse order. -/
 def opEquiv : X.Edge x₀ x₁ ≃ X.op.Edge (X.opObjEquiv.symm x₁) (X.opObjEquiv.symm x₀) where
   toFun e := mk (X.opObjEquiv.symm e.edge) (by simp) (by simp)
   invFun e := mk (X.opObjEquiv e.edge) (by simp [δ_opObjEquiv]) (by simp [δ_opObjEquiv])
@@ -420,14 +439,14 @@ def opEquiv : X.Edge x₀ x₁ ≃ X.op.Edge (X.opObjEquiv.symm x₁) (X.opObjEq
 lemma opEquiv_edge (e : X.Edge x₀ x₁) : (opEquiv e).edge = X.opObjEquiv.symm e.edge :=
   (rfl)
 
-/-- The simplex of the reversal of an edge with arbitrary endpoints in `Xᵒᵖ`. -/
+/-- The simplex of the reversal of an edge with arbitrary endpoints in $`X^{\mathrm{op}}`. -/
 @[simp]
 lemma opEquiv_symm_edge {x y : X.op _⦋0⦌} (e : X.op.Edge x y) :
     (opEquiv.symm e : X.Edge (X.opObjEquiv y) (X.opObjEquiv x)).edge =
       X.opObjEquiv e.edge :=
   (rfl)
 
-/-- Reading the reversed simplex back in `Xᵒᵖ` recovers the original edge. -/
+/-- Reading the reversed simplex back in $`X^{\mathrm{op}}` recovers the original edge. -/
 lemma opObjEquiv_symm_opEquiv_symm_edge {x y : X.op _⦋0⦌} (e : X.op.Edge x y) :
     X.opObjEquiv.symm (opEquiv.symm e : X.Edge (X.opObjEquiv y) (X.opObjEquiv x)).edge =
       e.edge :=
@@ -448,8 +467,9 @@ namespace CompStruct
 
 variable {e₀₁ : X.Edge x₀ x₁} {e₁₂ : X.Edge x₁ x₂} {e₀₂ : X.Edge x₀ x₂}
 
-/-- A `2`-simplex of `X` exhibiting `e₀₂` as a composite of `e₀₁` and `e₁₂` is a `2`-simplex of
-`Xᵒᵖ` exhibiting the opposite of `e₀₂` as a composite of the opposites of `e₁₂` and `e₀₁`. -/
+/-- A $`2`-simplex of {lean}`X` exhibiting {lean}`e₀₂` as a composite of {lean}`e₀₁` and {lean}`e₁₂`
+is a $`2`-simplex of $`X^{\mathrm{op}}` exhibiting the opposite of {lean}`e₀₂` as a composite of the
+opposites of {lean}`e₁₂` and {lean}`e₀₁`. -/
 def opEquiv : CompStruct e₀₁ e₁₂ e₀₂ ≃
     CompStruct (Edge.opEquiv e₁₂) (Edge.opEquiv e₀₁) (Edge.opEquiv e₀₂) where
   toFun h := mk (X.opObjEquiv.symm h.simplex) (by simp) (by simp) (by simp)
@@ -475,8 +495,9 @@ namespace InvStruct
 
 variable {e : X.Edge x₀ x₁}
 
-/-- An inverse structure on an edge `e` of `X` corresponds to an inverse structure on the opposite
-edge `Edge.opEquiv e` of `Xᵒᵖ`, with left and right inverse `2`-simplices exchanged. -/
+/-- An inverse structure on an edge {lean}`e` of {lean}`X` corresponds to an inverse structure on
+the opposite edge {lean}`Edge.opEquiv e` of $`X^{\mathrm{op}}`, with left and right inverse
+$`2`-simplices exchanged. -/
 def opEquiv : e.InvStruct ≃ (Edge.opEquiv e).InvStruct where
   toFun I :=
     { inv := Edge.opEquiv I.inv

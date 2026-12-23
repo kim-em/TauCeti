@@ -7,54 +7,62 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cubical chains of a product of pairs
 
-For topological pairs `P = (X, A)` and `Q = (Y, B)`, the relative cubical chains of the product
-pair `P × Q = (X × Y, A × Y ∪ X × B)` are the chains of `X × Y` modulo the chains supported in
-`A × Y` or in `X × B`:
+For topological pairs $`P = (X, A)` and $`Q = (Y, B)`, the relative cubical chains of the product
+pair $`P \times Q = (X \times Y, A \times Y \cup X \times B)` are the chains of $`X \times Y` modulo
+the chains supported in $`A \times Y` or in $`X \times B`:
 
-`N(P × Q) = N(X × Y) ⧸ (N(A × Y) + N(X × B))`.
+$`N(P \times Q) = N(X \times Y) / (N(A \times Y) + N(X \times B))`.
 
-We realize this complex (`TopPair.cubicalChainComplexProd`) as the cokernel of the map
-`N(A × Y, A × B) ⟶ N(X × Y, X × B)` of relative chains induced by the inclusion of pairs. This map
-is a monomorphism (`TopPair.mono_cubicalChainComplexMap_prodLeftMap`): a normalized chain of
-`X × Y` supported both in `A × Y` and in `X × B` is supported in their intersection `A × B`
-(`TauCeti.NormalizedCubicalChain.supportedIn_inter`). So the sequence
+We realize this complex ({forward}`TopPair.cubicalChainComplexProd`) as the cokernel of the map
+$`N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B)` of relative chains induced by
+the inclusion of pairs. This map is a monomorphism
+({forward}`TopPair.mono_cubicalChainComplexMap_prodLeftMap`): a normalized chain of $`X \times Y`
+supported both in $`A \times Y` and in $`X \times B` is supported in their intersection
+$`A \times B` ({name}`TauCeti.NormalizedCubicalChain.supportedIn_inter`). So the sequence
 
-`0 ⟶ N(A × Y, A × B) ⟶ N(X × Y, X × B) ⟶ N(P × Q) ⟶ 0`
+$`0 \longrightarrow N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B) \longrightarrow N(P \times Q) \longrightarrow 0`
 
-is short exact (`TopPair.shortExact_cubicalChainComplexProdShortComplex`). The complex is
-functorial in both pairs (`TopPair.cubicalChainComplexProdMap`).
+is short exact ({forward}`TopPair.shortExact_cubicalChainComplexProdShortComplex`). The complex is
+functorial in both pairs ({forward}`TopPair.cubicalChainComplexProdMap`).
 
-No hypothesis is placed on the subspaces. When `A × Y` and `X × B` form an excisive couple, for
-instance when `A` and `B` are open, the homology of `N(P × Q)` is the relative homology of
-`(X × Y, A × Y ∪ X × B)`
-(`TopPair.quasiIso_cubicalChainComplexProdComparison_of_isIso`, in
-`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Excisive`). When `A` and `B` are
-open, this is the relative singular homology of `(X × Y, A × Y ∪ X × B)`
-(`TauCeti.quasiIso_cubicalChainComplexProdToSingular`, in
-`TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive`).
+No hypothesis is placed on the subspaces. When $`A \times Y` and $`X \times B` form an excisive
+couple, for instance when $`A` and $`B` are open, the homology of $`N(P \times Q)` is the relative
+homology of $`(X \times Y, A \times Y \cup X \times B)`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Excisive")}`TopPair.quasiIso_cubicalChainComplexProdComparison_of_isIso`,
+in {module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Excisive`). When
+$`A` and $`B` are open, this is the relative singular homology of
+$`(X \times Y, A \times Y \cup X \times B)`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive")}`TauCeti.quasiIso_cubicalChainComplexProdToSingular`,
+in {module -checked}`TauCeti.AlgebraicTopology.Singular.Cubical.Kunneth.Excisive`).
 
 ## Main definitions
 
-* `TopPair.cubicalChainComplexProd k P Q`: the relative cubical chains `N(P × Q)` of a product of
-  pairs.
-* `TopPair.cubicalChainComplexProdShortComplex k P Q`: the sequence
-  `N(A × Y, A × B) ⟶ N(X × Y, X × B) ⟶ N(P × Q)`.
-* `TopPair.cubicalChainComplexProdMap k P Q f g`: the map induced by maps of pairs `f` and `g`.
+* {forward}`TauCeti.TopPair.cubicalChainComplexProd` applied to $`k`, $`P` and $`Q`: the relative
+  cubical chains $`N(P \times Q)` of a product of pairs.
+* {forward}`TauCeti.TopPair.cubicalChainComplexProdShortComplex` applied to $`k`, $`P` and $`Q`: the
+  sequence
+  $`N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B) \longrightarrow N(P \times Q)`.
+* {forward}`TauCeti.TopPair.cubicalChainComplexProdMap` applied to $`k`, $`P`, $`Q`, $`f` and $`g`:
+  the map induced by maps of pairs $`f` and $`g`.
 
 ## Main results
 
-* `TopPair.mono_cubicalChainComplexMap_prodLeftMap`: `N(A × Y, A × B) ⟶ N(X × Y, X × B)` is a
-  monomorphism.
-* `TopPair.shortExact_cubicalChainComplexProdShortComplex`: the sequence above is short exact.
+* {forward}`TopPair.mono_cubicalChainComplexMap_prodLeftMap`:
+  $`N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B)` is a monomorphism.
+* {forward}`TopPair.shortExact_cubicalChainComplexProdShortComplex`: the sequence above is short
+  exact.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
-* A. Hatcher, *Algebraic Topology*, Section 3.B.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
+* A. Hatcher, _Algebraic Topology_, Section 3.B.
 -/
 
 public section
@@ -71,8 +79,8 @@ open TauCeti
 
 variable (k : Type u) [Ring k] (P Q : TopPair.{u})
 
-/-- A point of `X × Y` lies in the images of both `A × Y` and `X × B` exactly when it lies in
-the image of `A × B`. -/
+/-- A point of $`X \times Y` lies in the images of both $`A \times Y` and $`X \times B` exactly when
+it lies in the image of $`A \times B`. -/
 private theorem range_inter_range :
     Set.range (Hom.fst (prodLeftMap (𝟙 Q) P.map)) ∩ Set.range (Q.prodLeft P.fst).map =
       Set.range (Hom.fst (prodLeftMap (𝟙 Q) P.map) ∘ (Q.prodLeft P.snd).map) := by
@@ -86,9 +94,9 @@ private theorem range_inter_range :
     Set.range (Prod.map P.map Q.map)
   simp only [Set.range_prodMap, Set.range_id, Set.prod_inter_prod, Set.inter_univ, Set.univ_inter]
 
-/-- The inclusion of pairs `(A × Y, A × B) ⟶ (X × Y, X × B)` induces a monomorphism of relative
-cubical chains: a chain of `A × Y` whose image in `X × Y` is supported in `X × B` is supported in
-`A × B`. -/
+/-- The inclusion of pairs $`(A \times Y, A \times B) \longrightarrow (X \times Y, X \times B)`
+induces a monomorphism of relative cubical chains: a chain of $`A \times Y` whose image in
+$`X \times Y` is supported in $`X \times B` is supported in $`A \times B`. -/
 instance mono_cubicalChainComplexMap_prodLeftMap :
     Mono (cubicalChainComplexMap k (prodLeftMap (𝟙 Q) P.map)) := by
   refine HomologicalComplex.mono_of_mono_f _ fun n ↦ (ModuleCat.mono_iff_injective _).2 ?_
@@ -122,24 +130,30 @@ instance mono_cubicalChainComplexMap_prodLeftMap :
   obtain rfl := NormalizedCubicalChain.map_injective k _ hf.injective n hu
   exact ConcreteCategory.congr_hom (cubicalChainComplex_condition_f k (Q.prodLeft P.snd) n) u
 
-/-- The **relative cubical chains of a product of pairs** `P × Q = (X × Y, A × Y ∪ X × B)`, for
-`P = (X, A)` and `Q = (Y, B)`: the chains of `X × Y` modulo those supported in `A × Y` or in
-`X × B`, realized as the cokernel of `N(A × Y, A × B) ⟶ N(X × Y, X × B)`. -/
+/-- The *relative cubical chains of a product of pairs*
+$`P \times Q = (X \times Y, A \times Y \cup X \times B)`, for $`P = (X, A)` and $`Q = (Y, B)`: the
+chains of $`X \times Y` modulo those supported in $`A \times Y` or in $`X \times B`, realized as the
+cokernel of $`N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B)`. -/
 abbrev cubicalChainComplexProd : ChainComplex (ModuleCat.{u} k) ℕ :=
   cokernel (cubicalChainComplexMap k (prodLeftMap (𝟙 Q) P.map))
 
-/-- The sequence `N(A × Y, A × B) ⟶ N(X × Y, X × B) ⟶ N(P × Q)` of relative cubical chains. -/
+/-- The sequence
+$`N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B) \longrightarrow N(P \times Q)`
+of relative cubical chains. -/
 abbrev cubicalChainComplexProdShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
   ShortComplex.mk _ _ (cokernel.condition (cubicalChainComplexMap k (prodLeftMap (𝟙 Q) P.map)))
 
-/-- The sequence `0 ⟶ N(A × Y, A × B) ⟶ N(X × Y, X × B) ⟶ N(P × Q) ⟶ 0` is short exact. -/
+/-- The sequence
+$`0 \longrightarrow N(A \times Y, A \times B) \longrightarrow N(X \times Y, X \times B) \longrightarrow N(P \times Q) \longrightarrow 0`
+is short exact. -/
 theorem shortExact_cubicalChainComplexProdShortComplex :
     (P.cubicalChainComplexProdShortComplex k Q).ShortExact :=
   ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _))
     (mono_cubicalChainComplexMap_prodLeftMap k P Q) (by dsimp; infer_instance)
 
-/-- A map of pairs `(A × Y, A × B) ⟶ (X × Y, X × B)` followed by a product of maps of pairs is the
-product of maps of pairs followed by the inclusion `(A' × Y', A' × B') ⟶ (X' × Y', X' × B')`. -/
+/-- A map of pairs $`(A \times Y, A \times B) \longrightarrow (X \times Y, X \times B)` followed by
+a product of maps of pairs is the product of maps of pairs followed by the inclusion
+$`(A' \times Y', A' \times B') \longrightarrow (X' \times Y', X' \times B')`. -/
 private theorem cubicalChainComplexMap_prodLeftMap_comm {P' Q' : TopPair.{u}} (f : P ⟶ P')
     (g : Q ⟶ Q') :
     cubicalChainComplexMap k (prodLeftMap (𝟙 Q) P.map) ≫
@@ -149,8 +163,9 @@ private theorem cubicalChainComplexMap_prodLeftMap_comm {P' Q' : TopPair.{u}} (f
   rw [← cubicalChainComplexMap_comp, ← cubicalChainComplexMap_comp, ← prodLeftMap_comp,
     ← prodLeftMap_comp, Category.id_comp, Category.comp_id, Hom.w]
 
-/-- The map of relative cubical chains of products of pairs `N(P × Q) ⟶ N(P' × Q')` induced by
-maps of pairs `f : P ⟶ P'` and `g : Q ⟶ Q'`. -/
+/-- The map of relative cubical chains of products of pairs
+$`N(P \times Q) \longrightarrow N(P' \times Q')` induced by maps of pairs
+$`f : P \longrightarrow P'` and $`g : Q \longrightarrow Q'`. -/
 def cubicalChainComplexProdMap {P' Q' : TopPair.{u}} (f : P ⟶ P') (g : Q ⟶ Q') :
     P.cubicalChainComplexProd k Q ⟶ P'.cubicalChainComplexProd k Q' :=
   cokernel.map _ _ (cubicalChainComplexMap k (prodLeftMap g (Hom.snd f)))
@@ -158,7 +173,7 @@ def cubicalChainComplexProdMap {P' Q' : TopPair.{u}} (f : P ⟶ P') (g : Q ⟶ Q
     (cubicalChainComplexMap_prodLeftMap_comm k P Q f g).symm
 
 /-- The map of chains of products of pairs is induced by the map of relative chains
-`N(X × Y, X × B) ⟶ N(X' × Y', X' × B')`. -/
+$`N(X \times Y, X \times B) \longrightarrow N(X' \times Y', X' \times B')`. -/
 @[reassoc (attr := simp)]
 theorem π_cubicalChainComplexProdMap {P' Q' : TopPair.{u}} (f : P ⟶ P') (g : Q ⟶ Q') :
     cokernel.π _ ≫ cubicalChainComplexProdMap k P Q f g =

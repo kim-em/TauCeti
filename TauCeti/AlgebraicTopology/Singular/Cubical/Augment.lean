@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Normalized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation of cubical chains
 
-The **augmentation** `ε : C^□_0(X; R) → R` sends every singular `0`-cube, a point of `X`, to `1`.
-It vanishes on boundaries: the boundary of a `1`-cube, a path, is its end point minus its starting
-point.  No `0`-cube is degenerate, so the augmentation of the unnormalized chains descends to the
-normalized ones without any condition.
+The *augmentation* $`\varepsilon : C^{\square}_0(X; R) \to R` sends every singular $`0`-cube, a
+point of $`X`, to $`1`. It vanishes on boundaries: the boundary of a $`1`-cube, a path, is its end
+point minus its starting point. No $`0`-cube is degenerate, so the augmentation of the unnormalized
+chains descends to the normalized ones without any condition.
 
 ## Main definitions
 
-* `TauCeti.CubicalChain.augment X R`, `TauCeti.NormalizedCubicalChain.augment X R`: the
-  augmentations.
+* {forward}`TauCeti.CubicalChain.augment` applied to $`X` and $`R`,
+  {forward}`TauCeti.NormalizedCubicalChain.augment` applied to $`X` and $`R`: the augmentations.
 
 ## Main results
 
-* `TauCeti.NormalizedCubicalChain.augment_boundary`: `ε ∘ ∂ = 0`.
-* `TauCeti.NormalizedCubicalChain.augment_map`: the augmentation is natural.
-* `TauCeti.NormalizedCubicalChain.augment_eq_sum_zeroEquiv`: the augmentation of a `0`-chain is
-  the sum of its coefficients as a formal combination of points.
+* {forward}`TauCeti.NormalizedCubicalChain.augment_boundary`: $`\varepsilon \circ \partial = 0`.
+* {forward}`TauCeti.NormalizedCubicalChain.augment_map`: the augmentation is natural.
+* {forward}`TauCeti.NormalizedCubicalChain.augment_eq_sum_zeroEquiv`: the augmentation of a
+  $`0`-chain is the sum of its coefficients as a formal combination of points.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II.
 -/
 
 public section
@@ -49,7 +52,7 @@ section Semiring
 variable (R : Type*) [Semiring R]
 
 variable (X) in
-/-- The augmentation of the unnormalized `0`-chains: the sum of the coefficients. -/
+/-- The augmentation of the unnormalized $`0`-chains: the sum of the coefficients. -/
 def augment : CubicalChain X R 0 →ₗ[R] R :=
   linearCombination R fun _ ↦ 1
 
@@ -84,7 +87,7 @@ open CubicalChain
 variable (R : Type*) [Ring R]
 
 variable (X) in
-/-- The augmentation of the normalized `0`-chains. -/
+/-- The augmentation of the normalized $`0`-chains. -/
 def augment : NormalizedCubicalChain X R 0 →ₗ[R] R :=
   Submodule.liftQ _ (CubicalChain.augment X R) (degenerate_le_ker_augment R)
 
@@ -137,8 +140,8 @@ theorem augment_zeroEquiv_symm (f : X →₀ R) :
     rw [map_add, map_add, hf, hg, Finsupp.sum_add_index' (fun _ ↦ rfl) fun _ _ _ ↦ rfl]
   | single x r => simp
 
-/-- The augmentation of a `0`-chain is the sum of its coefficients, read as a formal combination
-of points through `TauCeti.NormalizedCubicalChain.zeroEquiv`. -/
+/-- The augmentation of a $`0`-chain is the sum of its coefficients, read as a formal combination
+of points through {name}`TauCeti.NormalizedCubicalChain.zeroEquiv`. -/
 theorem augment_eq_sum_zeroEquiv (c : NormalizedCubicalChain X R 0) :
     augment X R c = (zeroEquiv X R c).sum fun _ r ↦ r := by
   rw [← augment_zeroEquiv_symm, LinearEquiv.symm_apply_apply]

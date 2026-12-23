@@ -7,39 +7,44 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Coefficients.Sphere
 public import TauCeti.AlgebraicTopology.Singular.DiskSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of disk and cube pairs is natural in the coefficients
 
-The relative homology of the disk pair `(Dⁿ, Sⁿ⁻¹)` in its dimension is identified with the
-coefficient object `R` (`TauCeti.singularHomologyDiskBoundaryPairIso`): for `n = 0` by the
-augmentation of the point `D⁰`, and in positive dimension by the reduced connecting morphism onto
+The relative homology of the disk pair $`(D^n, S^{n-1})` in its dimension is identified with the
+coefficient object $`R` ({name}`TauCeti.singularHomologyDiskBoundaryPairIso`): for $`n = 0` by the
+augmentation of the point $`D^0`, and in positive dimension by the reduced connecting morphism onto
 the boundary sphere followed by the standard generator of the sphere. This file shows that this
-identification is natural in the coefficients: for a morphism `φ : R ⟶ R'`, the map
-`Hₙ(Dⁿ, Sⁿ⁻¹; R) ⟶ Hₙ(Dⁿ, Sⁿ⁻¹; R')` it induces corresponds to `φ` itself
-(`TauCeti.singularHomologyDiskBoundaryPairIso_hom_coefficient_naturality`). The same holds for the
-cube pair `(Iⁿ, ∂Iⁿ)`, whose identification is transported from the disk
-(`TauCeti.singularHomologyCubeBoundaryPairIso_hom_coefficient_naturality`). So for module
-coefficients the class corresponding to `r : R` goes to the class corresponding to `φ r`.
+identification is natural in the coefficients: for a morphism $`\varphi : R \longrightarrow R'`, the
+map $`H_n(D^n, S^{n-1}; R) \longrightarrow H_n(D^n, S^{n-1}; R')` it induces corresponds to
+$`\varphi` itself
+({forward}`TauCeti.singularHomologyDiskBoundaryPairIso_hom_coefficient_naturality`). The same holds
+for the cube pair $`(I^n, \partial I^n)`, whose identification is transported from the disk
+({forward}`TauCeti.singularHomologyCubeBoundaryPairIso_hom_coefficient_naturality`). So for module
+coefficients the class corresponding to $`r : R` goes to the class corresponding to $`\varphi r`.
 
 Each step of the identification is natural in the coefficients: the quotient map from absolute to
 relative homology, the augmentation, the reduced connecting morphism
-(`TopPair.reducedSingularHomologyδ_coefficient_naturality`) and the generator of the homology of a
-sphere selected by an orthonormal basis
-(`TauCeti.reducedSingularHomologySphereIso_hom_coefficient_naturality`).
+({name}`TopPair.reducedSingularHomologyδ_coefficient_naturality`) and the generator of the homology
+of a sphere selected by an orthonormal basis
+({name}`TauCeti.reducedSingularHomologySphereIso_hom_coefficient_naturality`).
 
 ## Main results
 
-* `TauCeti.reducedSingularHomologyTopCatSphereIso_hom_coefficient_naturality`: the standard
-  generator of the homology of the sphere `TopCat.sphere n` is natural in the coefficients.
-* `TauCeti.singularHomologyDiskBoundaryPairIso_hom_coefficient_naturality`: the identification
-  `Hₙ(Dⁿ, Sⁿ⁻¹; R) ≅ R` is natural in the coefficients.
-* `TauCeti.singularHomologyCubeBoundaryPairIso_hom_coefficient_naturality`: the identification
-  `Hₙ(Iⁿ, ∂Iⁿ; R) ≅ R` is natural in the coefficients.
+* {forward}`TauCeti.reducedSingularHomologyTopCatSphereIso_hom_coefficient_naturality`: the standard
+  generator of the homology of the sphere {forward_lean}`TopCat.sphere n` is natural in the
+  coefficients.
+* {forward}`TauCeti.singularHomologyDiskBoundaryPairIso_hom_coefficient_naturality`: the
+  identification $`H_n(D^n, S^{n-1}; R) \cong R` is natural in the coefficients.
+* {forward}`TauCeti.singularHomologyCubeBoundaryPairIso_hom_coefficient_naturality`: the
+  identification $`H_n(I^n, \partial I^n; R) \cong R` is natural in the coefficients.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1 (Example 2.23 and Corollary 2.24) and Section 2.2
+* A. Hatcher, _Algebraic Topology_, Section 2.1 (Example 2.23 and Corollary 2.24) and Section 2.2
   (homology with coefficients).
 -/
 
@@ -56,10 +61,10 @@ namespace TauCeti
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] {R R' : C}
   (φ : R ⟶ R')
 
-/-- **The standard generator of the homology of `TopCat.sphere n` is natural in the
-coefficients.** The identification `H~ₙ(Sⁿ; R) ≅ R` of
-`TauCeti.reducedSingularHomologyTopCatSphereIso` carries the coefficient map of `φ : R ⟶ R'` to
-`φ`. -/
+/-- *The standard generator of the homology of {lean}`TopCat.sphere n` is natural in the
+coefficients.* The identification $`\tilde{H}_n(S^n; R) \cong R` of
+{name}`TauCeti.reducedSingularHomologyTopCatSphereIso` carries the coefficient map of
+$`\varphi : R \longrightarrow R'` to {lean}`φ`. -/
 @[reassoc]
 theorem reducedSingularHomologyTopCatSphereIso_hom_coefficient_naturality (n : ℕ) :
     (reducedSingularHomologyCoefficientMap φ n).app (TopCat.sphere.{w} n) ≫
@@ -74,9 +79,10 @@ theorem reducedSingularHomologyTopCatSphereIso_hom_coefficient_naturality (n : �
     (reducedSingularHomologySphereIso_hom_coefficient_naturality φ _)).trans
       (Category.assoc _ _ _).symm)
 
-/-- **The identification of the relative homology of a disk is natural in the coefficients.** The
-identification `Hₙ(Dⁿ, Sⁿ⁻¹; R) ≅ R` of `TauCeti.singularHomologyDiskBoundaryPairIso` carries the
-coefficient map of `φ : R ⟶ R'` to `φ`. -/
+/-- *The identification of the relative homology of a disk is natural in the coefficients.* The
+identification $`H_n(D^n, S^{n-1}; R) \cong R` of
+{name}`TauCeti.singularHomologyDiskBoundaryPairIso` carries the coefficient map of
+$`\varphi : R \longrightarrow R'` to {lean}`φ`. -/
 @[reassoc]
 theorem singularHomologyDiskBoundaryPairIso_hom_coefficient_naturality (n : ℕ) :
     (diskBoundaryPair.{w} n).singularHomologyCoefficientMap φ n ≫
@@ -112,9 +118,10 @@ theorem singularHomologyDiskBoundaryPairIso_hom_coefficient_naturality (n : ℕ)
       reducedSingularHomologyTopCatSphereIso_hom_coefficient_naturality]
     exact (Category.assoc _ _ _).symm
 
-/-- **The identification of the relative homology of a cube is natural in the coefficients.** The
-identification `Hₙ(Iⁿ, ∂Iⁿ; R) ≅ R` of `TauCeti.singularHomologyCubeBoundaryPairIso` carries the
-coefficient map of `φ : R ⟶ R'` to `φ`. -/
+/-- *The identification of the relative homology of a cube is natural in the coefficients.* The
+identification $`H_n(I^n, \partial I^n; R) \cong R` of
+{name}`TauCeti.singularHomologyCubeBoundaryPairIso` carries the coefficient map of
+$`\varphi : R \longrightarrow R'` to {lean}`φ`. -/
 @[reassoc]
 theorem singularHomologyCubeBoundaryPairIso_hom_coefficient_naturality (n : ℕ) :
     (cubeBoundaryPair.{w} n).singularHomologyCoefficientMap φ n ≫

@@ -10,46 +10,56 @@ public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Mathlib.Topology.Category.TopCat.Monoidal
 public import TauCeti.Algebra.Homology.Monoidal.Tensor.Cochain
 public import TauCeti.AlgebraicTopology.SimplicialSet.AlexanderWhitney
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander–Whitney map on singular chains
 
-For topological spaces `X` and `Y`, `TopCat.alexanderWhitney X Y R S` is the Alexander–Whitney
-chain map from the singular chains of `X × Y` with coefficients in `R ⊗ S` to the tensor product of
-the singular chains of `X` and of `Y`.  A singular simplex `σ` of `X × Y` is sent to
-`∑_{p + q = n} (pr₁ ∘ σ)|[0, …, p] ⊗ (pr₂ ∘ σ)|[p, …, n]`: it is the simplicial Alexander–Whitney
-map `SSet.alexanderWhitney` precomposed with the map `Sing(X × Y) ⟶ Sing X × Sing Y` induced by the
-two projections (`CartesianMonoidalCategory.prodComparison`).  It is natural in both spaces and
-coassociative (`TopCat.alexanderWhitney_coassoc`).
+For topological spaces $`X` and $`Y`, {forward_lean}`TopCat.alexanderWhitney X Y R S` is the
+Alexander–Whitney chain map from the singular chains of $`X \times Y` with coefficients in
+$`R \otimes S` to the tensor product of the singular chains of $`X` and of $`Y`. A singular
+simplex $`\sigma` of $`X \times Y` is sent to
+$`\sum_{p + q = n} (pr_1 \circ \sigma)|[0, \ldots, p] \otimes (pr_2 \circ \sigma)|[p, \ldots, n]`:
+it is the simplicial Alexander–Whitney map {name}`SSet.alexanderWhitney` precomposed with the map
+$`\operatorname{Sing}(X \times Y) \longrightarrow \operatorname{Sing} X \times \operatorname{Sing} Y`
+induced by the two projections
+({name (full := CategoryTheory.CartesianMonoidalCategory.prodComparison)}`CartesianMonoidalCategory.prodComparison`).
+It is natural in both spaces and coassociative ({forward}`TopCat.alexanderWhitney_coassoc`).
 
-For a single space `X` and a coefficient morphism `u : T ⟶ R ⊗ S`, the Alexander–Whitney diagonal
-`X.alexanderWhitneyDiagonal u : C(X; T) ⟶ C(X; R) ⊗ C(X; S)` is `u`, followed by the chain map
-induced by the diagonal `X ⟶ X × X` and by `TopCat.alexanderWhitney X X R S`.  It sends a singular
-simplex `σ` to `∑_{p + q = n} σ|[0, …, p] ⊗ σ|[p, …, n]`, and is natural in `X`.  Cup products
-of singular cochains and cap products of singular chains with singular cochains are taken along it.
+For a single space $`X` and a coefficient morphism $`u : T \longrightarrow R \otimes S`, the
+Alexander–Whitney diagonal {forward}`TopCat.alexanderWhitneyDiagonal` of $`X` and $`u`, of type
+$`C(X; T) \longrightarrow C(X; R) \otimes C(X; S)` is $`u`, followed by the chain map induced by the
+diagonal $`X \longrightarrow X \times X` and by {forward}`TopCat.alexanderWhitney` applied to $`X`,
+$`X`, $`R` and $`S`. It sends a singular simplex $`\sigma` to
+$`\sum_{p + q = n} \sigma|[0, \ldots, p] \otimes \sigma|[p, \ldots, n]`, and is natural in $`X`. Cup
+products of singular cochains and cap products of singular chains with singular cochains are taken
+along it.
 
 ## Main definitions and results
 
-* `TopCat.alexanderWhitney`: the Alexander–Whitney map on singular chains.
-* `TopCat.alexanderWhitney_def`: its factorization through the product of singular simplicial
-  sets.
-* `TopCat.ιChainComplex_alexanderWhitney_f`: its value on a singular simplex.
-* `TopCat.alexanderWhitney_naturality`: it is natural in both spaces.
-* `TopCat.alexanderWhitney_coefficient_naturality`: it is natural in both coefficient objects.
-* `TopCat.alexanderWhitney_coassoc`: it is coassociative.
-* `TopCat.alexanderWhitneyDiagonal`: the Alexander–Whitney diagonal of a space, with
-  `TopCat.ιChainComplex_alexanderWhitneyDiagonal_f` its value on a singular simplex and
-  `TopCat.alexanderWhitneyDiagonal_naturality` its naturality in the space and
-  `TopCat.alexanderWhitneyDiagonal_comp_tensorHom` its naturality in the coefficients.
-* `TopCat.ιChainComplex_alexanderWhitneyDiagonal_f_tensorCochain`: the tensor product of two
-  cochains, precomposed with the Alexander–Whitney diagonal, on a singular simplex.
+* {forward}`TopCat.alexanderWhitney`: the Alexander–Whitney map on singular chains.
+* {forward}`TopCat.alexanderWhitney_def`: its factorization through the product of singular
+  simplicial sets.
+* {forward}`TopCat.ιChainComplex_alexanderWhitney_f`: its value on a singular simplex.
+* {forward}`TopCat.alexanderWhitney_naturality`: it is natural in both spaces.
+* {forward}`TopCat.alexanderWhitney_coefficient_naturality`: it is natural in both coefficient
+  objects.
+* {forward}`TopCat.alexanderWhitney_coassoc`: it is coassociative.
+* {forward}`TopCat.alexanderWhitneyDiagonal`: the Alexander–Whitney diagonal of a space, with
+  {forward}`TopCat.ιChainComplex_alexanderWhitneyDiagonal_f` its value on a singular simplex and
+  {forward}`TopCat.alexanderWhitneyDiagonal_naturality` its naturality in the space and
+  {forward}`TopCat.alexanderWhitneyDiagonal_comp_tensorHom` its naturality in the coefficients.
+* {forward}`TopCat.ιChainComplex_alexanderWhitneyDiagonal_f_tensorCochain`: the tensor product of
+  two cochains, precomposed with the Alexander–Whitney diagonal, on a singular simplex.
 
-* `TopCat.alexanderWhitneyDiagonal_coefficient_naturality`: compatible maps between coefficient
-  diagonals give the corresponding square of native singular chain maps.
+* {forward}`TopCat.alexanderWhitneyDiagonal_coefficient_naturality`: compatible maps between
+  coefficient diagonals give the corresponding square of native singular chain maps.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.2, for the front and back faces of a singular simplex.
 -/
 
@@ -69,9 +79,11 @@ attribute [local instance] HasFiniteBiproducts.of_hasFiniteCoproducts
 variable {C : Type u} [Category.{v} C] [Preadditive C]
   [MonoidalCategory C] [MonoidalPreadditive C] [HasCoproducts.{w} C]
 
-/-- The Alexander–Whitney map `C(X × Y; R ⊗ S) ⟶ C(X; R) ⊗ C(Y; S)` on singular chains: the
-simplicial Alexander–Whitney map of `Sing X` and `Sing Y`, precomposed with the comparison map
-`Sing(X × Y) ⟶ Sing X × Sing Y` induced by the two projections of `X × Y`. -/
+/-- The Alexander–Whitney map $`C(X \times Y; R \otimes S) \longrightarrow C(X; R) \otimes C(Y; S)`
+on singular chains: the simplicial Alexander–Whitney map of $`\operatorname{Sing} X` and
+$`\operatorname{Sing} Y`, precomposed with the comparison map
+$`\operatorname{Sing}(X \times Y) \longrightarrow \operatorname{Sing} X \times \operatorname{Sing} Y`
+induced by the two projections of $`X \times Y`. -/
 def alexanderWhitney (X Y : TopCat.{w}) (R S : C) :
     (toSSet.obj (X ⊗ Y)).chainComplex (R ⊗ S) ⟶
       (toSSet.obj X).chainComplex R ⊗ (toSSet.obj Y).chainComplex S :=
@@ -86,8 +98,8 @@ lemma alexanderWhitney_def (X Y : TopCat.{w}) (R S : C) :
         SSet.alexanderWhitney (toSSet.obj X) (toSSet.obj Y) R S :=
   (rfl)
 
-/-- The Alexander–Whitney map on the summand of a singular simplex `σ` of `X × Y` is the
-simplicial Alexander–Whitney map on the pair of its projections to `X` and `Y`. -/
+/-- The Alexander–Whitney map on the summand of a singular simplex {lean}`σ` of $`X \times Y` is the
+simplicial Alexander–Whitney map on the pair of its projections to {lean}`X` and {lean}`Y`. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_alexanderWhitney_f {X Y : TopCat.{w}} (R S : C) {n : ℕ}
     (σ : (toSSet.obj (X ⊗ Y)) _⦋n⦌) :
@@ -125,10 +137,10 @@ lemma alexanderWhitney_coefficient_naturality (X Y : TopCat.{w}) {R S R' S' : C}
       (CartesianMonoidalCategory.prodComparison toSSet X Y),
     Category.assoc, SSet.alexanderWhitney_coefficient_naturality, Category.assoc]
 
-/-- **Coassociativity of the Alexander–Whitney map** on singular chains: splitting a singular
-simplex of `X × Y × Z` into a front face in `X`, a middle face in `Y` and a back face in `Z` gives
-the same chain in either order, up to the associators of the spaces, of the coefficients and of
-the chain complexes. -/
+/-- *Coassociativity of the Alexander–Whitney map* on singular chains: splitting a singular simplex
+of $`X \times Y \times Z` into a front face in {lean}`X`, a middle face in {lean}`Y` and a back face
+in {lean}`Z` gives the same chain in either order, up to the associators of the spaces, of the
+coefficients and of the chain complexes. -/
 @[reassoc]
 lemma alexanderWhitney_coassoc (X Y Z : TopCat.{w}) (R S T : C) :
     alexanderWhitney (X ⊗ Y) Z (R ⊗ S) T ≫
@@ -161,16 +173,18 @@ open HomologicalComplex
 
 variable {R S T : C}
 
-/-- **The Alexander–Whitney diagonal** `C(X; T) ⟶ C(X; R) ⊗ C(X; S)` of a space `X`: the
-coefficient morphism `u : T ⟶ R ⊗ S`, followed by the chain map induced by the diagonal
-`X ⟶ X × X` and by the Alexander–Whitney map `TopCat.alexanderWhitney X X R S`. -/
+/-- *The Alexander–Whitney diagonal* $`C(X; T) \longrightarrow C(X; R) \otimes C(X; S)` of a space
+{name}`X`: the coefficient morphism $`u : T \longrightarrow R \otimes S`, followed by the chain map
+induced by the diagonal $`X \longrightarrow X \times X` and by the Alexander–Whitney map
+{lean}`TopCat.alexanderWhitney X X R S`. -/
 def alexanderWhitneyDiagonal (X : TopCat.{w}) (u : T ⟶ R ⊗ S) :
     (toSSet.obj X).chainComplex T ⟶ (toSSet.obj X).chainComplex R ⊗ (toSSet.obj X).chainComplex S :=
   ((SSet.chainComplexFunctor C).map u).app _ ≫
     SSet.chainComplexMap (toSSet.map (lift (𝟙 X) (𝟙 X))) (R ⊗ S) ≫ alexanderWhitney X X R S
 
-/-- The Alexander–Whitney diagonal sends a singular `n`-simplex `σ` to
-`∑_{p + q = n} σ|[0, …, p] ⊗ σ|[p, …, n]`, after the coefficient morphism `u`. -/
+/-- The Alexander–Whitney diagonal sends a singular {lean}`n`-simplex {lean}`σ` to
+$`\sum_{p + q = n} \sigma|[0, \ldots, p] \otimes \sigma|[p, \ldots, n]`, after the coefficient
+morphism {lean}`u`. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_alexanderWhitneyDiagonal_f (X : TopCat.{w}) (u : T ⟶ R ⊗ S) {n : ℕ}
     (σ : (toSSet.obj X) _⦋n⦌) :
@@ -196,11 +210,12 @@ lemma ιChainComplex_alexanderWhitneyDiagonal_f (X : TopCat.{w}) (u : T ⟶ R �
   exact congrArg (u ≫ ·) (SSet.ιChainComplex_alexanderWhitney_f (toSSet.obj X) (toSSet.obj X) R S
     (n := n) (σ, σ))
 
-/-- The tensor product of cochains `φ` of degree `p` and `ψ` of degree `q`
-(`TauCeti.ChainComplex.tensorCochain`), precomposed with the Alexander–Whitney diagonal, sends a
-singular `(p + q)`-simplex `σ` to `φ` of the front `p`-face of `σ` tensored with `ψ` of its back
-`q`-face, followed by `μ`, after the coefficient morphism `u`.  This evaluates both the cup and the
-cap product of singular cochains on a simplex. -/
+/-- The tensor product of cochains {lean}`φ` of degree {lean}`p` and {lean}`ψ` of degree {lean}`q`
+({name}`TauCeti.ChainComplex.tensorCochain`), precomposed with the Alexander–Whitney diagonal, sends
+a singular $`(p + q)`-simplex {lean}`σ` to {lean}`φ` of the front {lean}`p`-face of {lean}`σ`
+tensored with {lean}`ψ` of its back {lean}`q`-face, followed by {lean}`μ`, after the coefficient
+morphism {lean}`u`. This evaluates both the cup and the cap product of singular cochains on a
+simplex. -/
 lemma ιChainComplex_alexanderWhitneyDiagonal_f_tensorCochain (X : TopCat.{w}) (u : T ⟶ R ⊗ S)
     {M N P : C} (μ : M ⊗ N ⟶ P) (p q n : ℕ) (h : p + q = n)
     (φ : ((toSSet.obj X).chainComplex R).X p ⟶ M) (ψ : ((toSSet.obj X).chainComplex S).X q ⟶ N)
@@ -250,8 +265,8 @@ lemma alexanderWhitneyDiagonal_naturality {X Y : TopCat.{w}} (f : X ⟶ Y)
     CategoryTheory.Functor.map_comp_assoc, alexanderWhitney_naturality]
 
 /-- The Alexander–Whitney diagonal is natural in the coefficients of its two factors: the diagonal
-along `u ≫ (f ⊗ g)` is the diagonal along `u` followed by the changes of coefficients along `f`
-and `g`. -/
+along $`u \gg (f \otimes g)` is the diagonal along {lean}`u` followed by the changes of coefficients
+along {lean}`f` and {lean}`g`. -/
 @[reassoc]
 lemma alexanderWhitneyDiagonal_comp_tensorHom (X : TopCat.{w}) (u : T ⟶ R ⊗ S) {R' S' : C}
     (f : R ⟶ R') (g : S ⟶ S') :
@@ -267,8 +282,8 @@ section Coefficients
 
 variable {R' S' T' : C}
 
-/-- If `c ≫ u = u' ≫ (a ⊗ b)`, the singular Alexander–Whitney diagonals commute with
-the chain maps induced by `a`, `b` and `c`. -/
+/-- If $`c \gg u = u' \gg (a \otimes b)`, the singular Alexander–Whitney diagonals commute with
+the chain maps induced by {lean}`a`, {lean}`b` and {lean}`c`. -/
 theorem alexanderWhitneyDiagonal_coefficient_naturality (X : TopCat.{w})
     (u : T ⟶ R ⊗ S) (u' : T' ⟶ R' ⊗ S')
     (a : R' ⟶ R) (b : S' ⟶ S) (c : T' ⟶ T)

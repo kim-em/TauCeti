@@ -7,23 +7,31 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplexCategory.Subinterval
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.StdSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial prisms on joins
 
 Filter the product of a join and a standard simplex by the maximum time on the left
-of the join. The piece at time `i` is the join of the left factor over the initial
-segment and the right factor over the final segment. The two time segments meet at `i`.
+of the join. The piece at time $`i` is the join of the left factor over the initial
+segment and the right factor over the final segment. The two time segments meet at $`i`.
 
-Relative to `(A ⋆ Y) × Δ[m] ∪ (X ⋆ Y) × ∂Δ[m]`, each piece with `j > 0` meets
-the preceding stage in the pushout-join of `A × Δ[i] ∪ X × ∂Δ[i]` with `Y × Λ[j, 0]`.
-For the last piece the intersection is `(A × Δ[m] ∪ X × ∂Δ[m]) ⋆ (Y × Δ[0])`.
+Relative to $`(A \star Y) \times \Delta[m] \cup (X \star Y) \times \partial\Delta[m]`, each piece
+with $`j > 0` meets the preceding stage in the pushout-join of
+$`A \times \Delta[i] \cup X \times \partial\Delta[i]` with $`Y \times \Lambda[j, 0]`. For the last
+piece the intersection is
+$`(A \times \Delta[m] \cup X \times \partial\Delta[m]) \star (Y \times \Delta[0])`.
 
-* `stage_succ` adjoins the image of the next piece.
-* `preimage_stage_piece` identifies its attaching subcomplex as a pushout-join with
-  `Y × Λ[j, 0]` when `j > 0`.
-* `preimage_stage_piece_last` computes the attaching subcomplex for `j = 0`.
-* `inr_piece_last` and `map_last_piece_last` identify the restrictions at the last corner.
+* {forward (full := SSet.join.prism.stage_succ)}`stage_succ` adjoins the image of the next piece.
+* {forward (full := SSet.join.prism.preimage_stage_piece)}`preimage_stage_piece` identifies its
+  attaching subcomplex as a pushout-join with $`Y \times \Lambda[j, 0]` when $`j > 0`.
+* {forward (full := SSet.join.prism.preimage_stage_piece_last)}`preimage_stage_piece_last` computes
+  the attaching subcomplex for $`j = 0`.
+* {forward (full := SSet.join.prism.inr_piece_last)}`inr_piece_last` and
+  {forward (full := SSet.join.prism.map_last_piece_last)}`map_last_piece_last` identify the
+  restrictions at the last corner.
 -/
 
 public section
@@ -67,8 +75,8 @@ private lemma inr_clock (i j : ℕ) :
   change i + 1 + k.val - 1 = k.val + i
   omega
 
-/-- At time `i` of the prism on `X ⋆ Y`, the left side ranges over the first `i + 1`
-times and the right side over the last `j + 1`. -/
+/-- At time {lean}`i` of the prism on {lean}`join X Y`, the left side ranges over the first $`i + 1`
+times and the right side over the last $`j + 1`. -/
 noncomputable def piece (X Y : SSet.{u}) (i j : ℕ) :
     join (X ⊗ Δ[i]) (Y ⊗ Δ[j]) ⟶ join X Y ⊗ Δ[i + j] :=
   lift (map (fst _ _) (fst _ _)) (map (snd _ _) (snd _ _) ≫ clock i j)
@@ -127,7 +135,7 @@ instance mono_piece : Mono (piece X Y i j) where
 open Subcomplex
 variable {i j}
 
-/-- The subcomplex of simplices whose left vertices all occur before time `i`. -/
+/-- The subcomplex of simplices whose left vertices all occur before time {lean}`i`. -/
 def before (X Y : SSet.{u}) (m i : ℕ) : (join X Y ⊗ Δ[m]).Subcomplex where
   obj n := { x | ∀ k, ((π X Y).app n x.1).down.toOrderHom k = 0 → (x.2.down.toOrderHom k).val < i }
   map {n n'} f x hx k hk := by
@@ -143,9 +151,9 @@ lemma mem_before_iff (x : (join X Y ⊗ Δ[m]) _⦋d⦌) :
     x ∈ (before X Y m i).obj _ ↔ ∀ k, ((π X Y).app _ x.1) k = 0 → (x.2 k).val < i :=
   Iff.rfl
 
-/-- Adjoin to `(A ⋆ Y) × Δ[m] ∪ (X ⋆ Y) × ∂Δ[m]` every simplex whose left vertices
-have time strictly below `i`. Stage zero is the relative boundary, stage `m + 1`
-is the whole prism. -/
+/-- Adjoin to $`(A \star Y) \times \Delta[m] \cup (X \star Y) \times \partial\Delta[m]` every
+simplex whose left vertices have time strictly below {lean}`i`. Stage zero is the relative boundary,
+stage $`m + 1` is the whole prism. -/
 def stage (A : X.Subcomplex) (Y : SSet.{u}) (m i : ℕ) :
     (join X Y ⊗ Δ[m]).Subcomplex :=
   unionProd (range (map A.ι (𝟙 Y))) ∂Δ[m] ⊔ before X Y m i
@@ -495,7 +503,7 @@ theorem preimage_stage_piece_last (A : X.Subcomplex) (Y : SSet.{u}) (i : ℕ) :
   · rintro ⟨⟨d⟩⟩ x h
     exact mem_left_early x A h
 
-/-- The right inclusion of the last piece lies at the final time `Fin.last m`. -/
+/-- The right inclusion of the last piece lies at the final time {lean}`Fin.last m`. -/
 @[reassoc (attr := simp)]
 lemma inr_piece_last (X Y : SSet.{u}) (m : ℕ) :
     inr _ _ ≫ piece X Y m 0 = fst _ _ ≫ inr X Y ≫
@@ -511,8 +519,8 @@ lemma inr_piece_last (X Y : SSet.{u}) (m : ℕ) :
     rw [Category.assoc, inr_piece_snd X Y m 0, h, stdSimplex.map_const_zero]
     simp
 
-/-- Placing the left factor at `Fin.last m` in the last piece restricts the whole
-join to the corner at time `m`. -/
+/-- Placing the left factor at {lean}`Fin.last m` in the last piece restricts the whole
+join to the corner at time {lean}`m`. -/
 @[reassoc]
 lemma map_last_piece_last (X Y : SSet.{u}) (m : ℕ) :
     map (lift (𝟙 X) (const (stdSimplex.obj₀Equiv.symm (Fin.last m))))

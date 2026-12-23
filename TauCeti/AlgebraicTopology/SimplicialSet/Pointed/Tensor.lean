@@ -7,15 +7,18 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.AddBasepoint
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial tensors and cotensors of pointed simplicial sets
 
-An unpointed simplicial set acts on pointed simplicial sets after adjoining a disjoint
-basepoint `K₊` (see `PointedSSet.addBasepoint`).  The tensor of `K` and `X` is `K₊ ∧ X`,
-while the cotensor is the pointed mapping simplicial set `Map_*(K₊, X)`.  Their characteristic
-hom-set equivalences identify both with maps from `K` to the underlying pointed mapping
-simplicial set.
+An unpointed simplicial set acts on pointed simplicial sets after adjoining a disjoint basepoint
+$`K_+` (see {name (full := TauCeti.PointedSSet.addBasepoint)}`PointedSSet.addBasepoint`). The tensor
+of $`K` and $`X` is $`K_+ \land X`, while the cotensor is the pointed mapping simplicial set
+$`\operatorname{Map}_*(K_+, X)`. Their characteristic hom-set equivalences identify both with maps
+from $`K` to the underlying pointed mapping simplicial set.
 
 This supplies the tensors and cotensors for the simplicial enrichment of pointed simplicial
 sets.  In particular, the construction uses the disjoint-basepoint functor and is distinct from
@@ -23,16 +26,20 @@ one-point compactification.
 
 ## Main definitions
 
-* `PointedSSet.simplicialTensor`: the bifunctor `(K, X) ↦ K₊ ∧ X`.
-* `PointedSSet.simplicialCotensor`: the bifunctor `(K, X) ↦ Map_*(K₊, X)`.
-* `PointedSSet.simplicialTensorHomEquiv`: the tensor hom-set equivalence.
-* `PointedSSet.homSimplicialCotensorEquiv`: the cotensor hom-set equivalence.
+* {forward (full := TauCeti.PointedSSet.simplicialTensor)}`PointedSSet.simplicialTensor`: the
+  bifunctor $`(K, X) \mapsto K_+ \land X`.
+* {forward (full := TauCeti.PointedSSet.simplicialCotensor)}`PointedSSet.simplicialCotensor`: the
+  bifunctor $`(K, X) \mapsto \operatorname{Map}_*(K_+, X)`.
+* {forward (full := TauCeti.PointedSSet.simplicialTensorHomEquiv)}`PointedSSet.simplicialTensorHomEquiv`:
+  the tensor hom-set equivalence.
+* {forward (full := TauCeti.PointedSSet.homSimplicialCotensorEquiv)}`PointedSSet.homSimplicialCotensorEquiv`:
+  the cotensor hom-set equivalence.
 
 Both hom-set equivalences come with naturality lemmas in all three arguments.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 1.
 -/
 
@@ -45,13 +52,13 @@ open CategoryTheory CategoryTheory.ConcreteCategory MonoidalCategory
 namespace TauCeti.PointedSSet
 
 /-- Tensoring a pointed simplicial set by an unpointed simplicial set:
-`K ⊗ X = K₊ ∧ X`. -/
+$`K \otimes X = K_+ \land X`. -/
 @[expose]
 noncomputable def simplicialTensor : SSet.{u} ⥤ PointedSSet.{u} ⥤ PointedSSet.{u} :=
   addBasepoint ⋙ tensoringLeft PointedSSet.{u}
 
 /-- Cotensoring a pointed simplicial set by an unpointed simplicial set:
-`X^K = Map_*(K₊, X)`. -/
+$`X^K = \operatorname{Map}_*(K_+, X)`. -/
 @[expose]
 noncomputable def simplicialCotensor : SSet.{u}ᵒᵖ ⥤ PointedSSet.{u} ⥤ PointedSSet.{u} :=
   addBasepoint.op ⋙ MonoidalClosed.internalHom
@@ -66,25 +73,25 @@ lemma simplicialCotensor_obj_obj (K : SSet.{u}ᵒᵖ) (X : PointedSSet.{u}) :
     (simplicialCotensor.obj K).obj X = (PointedSSet.ihom (addBasepoint.obj K.unop)).obj X :=
   (rfl)
 
-/-- The tensor acts on a map of simplicial sets `g` by whiskering with `g₊`. -/
+/-- The tensor acts on a map of simplicial sets {lean}`g` by whiskering with $`g_+`. -/
 @[simp]
 lemma simplicialTensor_map_app {K' K : SSet.{u}} (g : K' ⟶ K) (X : PointedSSet.{u}) :
     (simplicialTensor.map g).app X = addBasepoint.map g ▷ X :=
   (rfl)
 
-/-- The tensor by `K` acts on based maps by whiskering with `K₊`. -/
+/-- The tensor by {lean}`K` acts on based maps by whiskering with $`K_+`. -/
 @[simp]
 lemma simplicialTensor_obj_map (K : SSet.{u}) {X' X : PointedSSet.{u}} (h : X' ⟶ X) :
     (simplicialTensor.obj K).map h = addBasepoint.obj K ◁ h :=
   (rfl)
 
-/-- The cotensor acts on a map of simplicial sets `g` by precomposition with `g₊`. -/
+/-- The cotensor acts on a map of simplicial sets {lean}`g` by precomposition with $`g_+`. -/
 @[simp]
 lemma simplicialCotensor_map_app {K' K : SSet.{u}} (g : K' ⟶ K) (Y : PointedSSet.{u}) :
     (simplicialCotensor.map g.op).app Y = (MonoidalClosed.pre (addBasepoint.map g)).app Y :=
   (rfl)
 
-/-- The cotensor by `K` acts on based maps by postcomposition. -/
+/-- The cotensor by {lean}`K` acts on based maps by postcomposition. -/
 @[simp]
 lemma simplicialCotensor_obj_map (K : SSet.{u}ᵒᵖ) {Y Y' : PointedSSet.{u}} (g : Y ⟶ Y') :
     (simplicialCotensor.obj K).map g = (ihom (addBasepoint.obj K.unop)).map g :=
@@ -105,7 +112,7 @@ noncomputable def homSimplicialCotensorEquiv (K : SSet.{u}) (X Y : PointedSSet.{
   (PointedSSet.tensorHomEquiv (addBasepoint.obj K) X Y).symm.trans
     (simplicialTensorHomEquiv K X Y)
 
-/-- The tensor hom-set equivalence curries after braiding `K₊ ∧ X` to `X ∧ K₊`. -/
+/-- The tensor hom-set equivalence curries after braiding $`K_+ \land X` to $`X \land K_+`. -/
 lemma simplicialTensorHomEquiv_apply {K : SSet.{u}} {X Y : PointedSSet.{u}}
     (f : addBasepoint.obj K ⊗ X ⟶ Y) :
     simplicialTensorHomEquiv K X Y f =
@@ -124,8 +131,9 @@ lemma homSimplicialCotensorEquiv_apply {K : SSet.{u}} {X Y : PointedSSet.{u}}
   rfl
 
 /-!
-The naturality lemmas below are stated in `simp`-normal form, with `K₊ ∧ X` in place of
-`(simplicialTensor.obj K).obj X` and `Map_*(K₊, Y)` in place of the cotensor.
+The naturality lemmas below are stated in {tactic}`simp`-normal form, with $`K_+ \land X` in place
+of {forward_lean}`(simplicialTensor.obj K).obj X` and $`\operatorname{Map}_*(K_+, Y)` in place of
+the cotensor.
 -/
 
 /- Their sources differ from the stated domains of the equivalences only definitionally, which
@@ -134,7 +142,7 @@ The naturality lemmas below are stated in `simp`-normal form, with `K₊ ∧ X` 
 presentations. Only the lemmas whose left-hand side is an arbitrary composite are `simp`: the
 `simpNF` linter rejects the others, whose left-hand sides those two lemmas already rewrite. -/
 
-/-- The tensor hom-set equivalence is natural in the simplicial set `K`. -/
+/-- The tensor hom-set equivalence is natural in the simplicial set {lean}`K`. -/
 lemma simplicialTensorHomEquiv_whiskerRight_comp {K' K : SSet.{u}} (g : K' ⟶ K)
     {X Y : PointedSSet.{u}} (f : addBasepoint.obj K ⊗ X ⟶ Y) :
     simplicialTensorHomEquiv K' X Y (addBasepoint.map g ▷ X ≫ f) =
@@ -144,7 +152,7 @@ lemma simplicialTensorHomEquiv_whiskerRight_comp {K' K : SSet.{u}} (g : K' ⟶ K
       addBasepointHomEquiv_map_comp, simplicialTensorHomEquiv_apply]
     rfl
 
-/-- The tensor hom-set equivalence is natural in the pointed simplicial set `X`. -/
+/-- The tensor hom-set equivalence is natural in the pointed simplicial set {lean}`X`. -/
 lemma simplicialTensorHomEquiv_whiskerLeft_comp {K : SSet.{u}} {X' X Y : PointedSSet.{u}}
     (h : X' ⟶ X) (f : addBasepoint.obj K ⊗ X ⟶ Y) :
     simplicialTensorHomEquiv K X' Y (addBasepoint.obj K ◁ h ≫ f) =
@@ -154,7 +162,7 @@ lemma simplicialTensorHomEquiv_whiskerLeft_comp {K : SSet.{u}} {X' X Y : Pointed
       addBasepointHomEquiv_comp, simplicialTensorHomEquiv_apply]
     rfl
 
-/-- The tensor hom-set equivalence is natural in the target `Y`. -/
+/-- The tensor hom-set equivalence is natural in the target {lean}`Y`. -/
 @[simp]
 lemma simplicialTensorHomEquiv_comp {K : SSet.{u}} {X Y Y' : PointedSSet.{u}}
     (f : addBasepoint.obj K ⊗ X ⟶ Y) (g : Y ⟶ Y') :
@@ -165,7 +173,7 @@ lemma simplicialTensorHomEquiv_comp {K : SSet.{u}} {X Y Y' : PointedSSet.{u}}
       simplicialTensorHomEquiv_apply]
     rfl
 
-/-- The cotensor hom-set equivalence is natural in the simplicial set `K`. -/
+/-- The cotensor hom-set equivalence is natural in the simplicial set {lean}`K`. -/
 lemma homSimplicialCotensorEquiv_comp_pre {K' K : SSet.{u}} (g : K' ⟶ K)
     {X Y : PointedSSet.{u}} (f : X ⟶ (ihom (addBasepoint.obj K)).obj Y) :
     homSimplicialCotensorEquiv K' X Y (f ≫ (MonoidalClosed.pre (addBasepoint.map g)).app Y) =
@@ -176,7 +184,7 @@ lemma homSimplicialCotensorEquiv_comp_pre {K' K : SSet.{u}} (g : K' ⟶ K)
     exact (simplicialTensorHomEquiv_whiskerRight_comp g (MonoidalClosed.uncurry f)).trans
       (congrArg (g ≫ ·) (homSimplicialCotensorEquiv_apply f).symm)
 
-/-- The cotensor hom-set equivalence is natural in the source `X`. -/
+/-- The cotensor hom-set equivalence is natural in the source {lean}`X`. -/
 @[simp]
 lemma homSimplicialCotensorEquiv_comp {K : SSet.{u}} {X' X Y : PointedSSet.{u}}
     (h : X' ⟶ X) (f : X ⟶ (ihom (addBasepoint.obj K)).obj Y) :
@@ -187,7 +195,7 @@ lemma homSimplicialCotensorEquiv_comp {K : SSet.{u}} {X' X Y : PointedSSet.{u}}
     exact (simplicialTensorHomEquiv_whiskerLeft_comp h (MonoidalClosed.uncurry f)).trans
       (congrArg (· ≫ _) (homSimplicialCotensorEquiv_apply f).symm)
 
-/-- The cotensor hom-set equivalence is natural in the pointed simplicial set `Y`. -/
+/-- The cotensor hom-set equivalence is natural in the pointed simplicial set {lean}`Y`. -/
 lemma homSimplicialCotensorEquiv_comp_ihom_map {K : SSet.{u}} {X Y Y' : PointedSSet.{u}}
     (f : X ⟶ (ihom (addBasepoint.obj K)).obj Y) (g : Y ⟶ Y') :
     homSimplicialCotensorEquiv K X Y' (f ≫ (ihom (addBasepoint.obj K)).map g) =
@@ -198,7 +206,8 @@ lemma homSimplicialCotensorEquiv_comp_ihom_map {K : SSet.{u}} {X Y Y' : PointedS
     exact (simplicialTensorHomEquiv_comp (MonoidalClosed.uncurry f) g).trans
       (congrArg (· ≫ _) (homSimplicialCotensorEquiv_apply f).symm)
 
-/-- For each simplicial set `K`, tensor by `K` is left adjoint to cotensor by `K`. -/
+/-- For each simplicial set {lean}`K`, tensor by {lean}`K` is left adjoint to cotensor by {lean}`K`.
+-/
 noncomputable def simplicialTensorCotensorAdjunction (K : SSet.{u}) :
     simplicialTensor.obj K ⊣ simplicialCotensor.obj (Opposite.op K) :=
   ihom.adjunction (addBasepoint.obj K)

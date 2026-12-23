@@ -12,6 +12,8 @@ public import TauCeti.Algebra.Category.ModuleCat.ZModCoefficientSequence
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 import TauCeti.AlgebraicTopology.Singular.Coefficients.PrimeField
 
+set_option doc.verso true
+
 /-!
 # Mod-two vanishing and integral homology
 
@@ -19,18 +21,18 @@ If the mod-two homology of a space vanishes in degrees n and n + 1, multiplicati
 its integral homology in degree n is bijective. This is the algebraic step used with the Hurewicz
 isomorphism to deduce unique two-divisibility of a first nonzero homotopy group.
 
-This is the case m = 2 of two consequences of the long exact sequence of the coefficient
-sequence ℤ → ℤ → ℤ/m: vanishing of mod-m homology in degree n + 1 makes multiplication by m
-injective in degree n (`TopCat.injective_lsmul_singularHomology_of_isZero_zmod`), and vanishing
-in degree n makes it onto (`TopCat.surjective_lsmul_singularHomology_of_isZero_zmod`). It
-requires no connectivity or finite-generation assumptions. The coefficients are universe-lifted
-so that the space can live in any universe. The reusable coefficient sequence and its exactness are
-`TauCeti.zmodCoefficientSequence 2` and `TauCeti.zmodCoefficientSequence_shortExact`.
+This is the case m = 2 of two consequences of the long exact sequence of the coefficient sequence ℤ
+→ ℤ → ℤ/m: vanishing of mod-m homology in degree n + 1 makes multiplication by m injective in degree
+n ({name}`TopCat.injective_lsmul_singularHomology_of_isZero_zmod`), and vanishing in degree n makes
+it onto ({name}`TopCat.surjective_lsmul_singularHomology_of_isZero_zmod`). It requires no
+connectivity or finite-generation assumptions. The coefficients are universe-lifted so that the
+space can live in any universe. The reusable coefficient sequence and its exactness are
+{lean}`TauCeti.zmodCoefficientSequence 2` and {name}`TauCeti.zmodCoefficientSequence_shortExact`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.A, change of coefficients.
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953).
+* A. Hatcher, _Algebraic Topology_, Section 3.A, change of coefficients.
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953).
 -/
 
 public noncomputable section

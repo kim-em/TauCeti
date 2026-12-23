@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import TauCeti.AlgebraicTopology.SimplicialSet.Fiber
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict fibers of ordinary nerves
@@ -15,11 +18,11 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 The nerve of the ordinary fiber of a functor is isomorphic to the strict simplicial fiber
 of its nerve. A string in the ordinary fiber is sent to its underlying string. Conversely,
 a string whose image is constant lifts to the ordinary fiber by
-`CategoryTheory.Functor.Fiber.inducedFunctor`.
+{name}`CategoryTheory.Functor.Fiber.inducedFunctor`.
 
-The comparison retains the natural universe `max u v` of the nerve of a category with
-objects in `Type u` and morphisms in `Type v`. It is useful for computing the fibers of
-operator nerves, where the ordinary fibers are categories of finite families.
+The comparison retains the natural universe $`\max(u, v)` of the nerve of a category with objects in
+{forward_lean}`Type u` and morphisms in {forward_lean}`Type v`. It is useful for computing the
+fibers of operator nerves, where the ordinary fibers are categories of finite families.
 -/
 
 public section
@@ -117,14 +120,14 @@ lemma fiberIso_inv_app_comp (n : SimplexCategoryᵒᵖ)
       (fiberIso F b).inv.app n s ⋙ Functor.Fiber.fiberInclusion) = s.val :=
   fiberSimplexEquiv_symm_apply_comp F b n s
 
-/-- The comparison intertwines the two inclusions into the nerve of `C`. -/
+/-- The comparison intertwines the two inclusions into the nerve of {lean}`C`. -/
 @[reassoc (attr := simp)]
 lemma fiberIso_hom_ι :
     (fiberIso F b).hom ≫ (fiber (nerveMap F) (nerveEquiv.symm b)).ι =
       nerveMap (Functor.Fiber.fiberInclusion : F.Fiber b ⥤ C) :=
   (rfl)
 
-/-- The inverse comparison intertwines the two inclusions into the nerve of `C`. -/
+/-- The inverse comparison intertwines the two inclusions into the nerve of {lean}`C`. -/
 @[reassoc (attr := simp)]
 lemma fiberIso_inv_nerveMap_fiberInclusion :
     (fiberIso F b).inv ≫ nerveMap (Functor.Fiber.fiberInclusion : F.Fiber b ⥤ C) =
@@ -132,7 +135,7 @@ lemma fiberIso_inv_nerveMap_fiberInclusion :
   rw [← fiberIso_hom_ι, Iso.inv_hom_id_assoc]
 
 /-- The comparison identifies the ordinary and simplicial factorizations of any functor
-whose composite with `F` is constant at `b`. -/
+whose composite with {lean}`F` is constant at {lean}`b`. -/
 lemma nerveMap_inducedFunctor_comp_fiberIso_hom {E : Type u} [Category.{v} E]
     (G : E ⥤ C) (h : G ⋙ F = (Functor.const _).obj b) :
     nerveMap (Functor.Fiber.inducedFunctor h) ≫ (fiberIso F b).hom =

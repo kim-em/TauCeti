@@ -6,82 +6,86 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ChainSystem.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of twisting chain systems along families of chains
 
-Let `S` be a twisting chain system (`TauCeti.TwistingChainSystem`) on spaces `M x y` with
-associative composition maps `ι`, and let `h x y` be chains of `M x y` of cohomological degree
-`ind y - ind x`, vanishing between generators of equal index. A homotopy from `S` to a twisting
-chain system `S'` with chains `h` (`TauCeti.TwistingChainSystem.Homotopy`) is the equation
+Let $`S` be a twisting chain system ({name}`TauCeti.TwistingChainSystem`) on spaces $`M(x, y)` with
+associative composition maps $`\iota`, and let $`h(x, y)` be chains of $`M(x, y)` of cohomological
+degree $`\operatorname{ind}(y) - \operatorname{ind}(x)`, vanishing between generators of equal
+index. A homotopy from $`S` to a twisting chain system $`S'` with chains $`h`
+({name}`TauCeti.TwistingChainSystem.Homotopy`) is the equation
 
-`∂ h x y = s x y - s' x y + Σ_z ι_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - ind z - 1) • ι_* (h x z × s' z y)`.
+$`\partial h(x, y) = s(x, y) - s'(x, y) + \sum_z \iota_*(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z) - 1} \cdot \iota_*(h(x, z) \times s'(z, y))`.
 
-Read as a formula for `s' x y`, its right-hand side only involves the chains `s' z y` with
-`ind z < ind x`. So it defines `s'` by induction on the index, and the resulting family satisfies
-the twisting equation again: the **transport** of `S` along `h`
-(`TauCeti.TwistingChainSystem.transport`), with chains
+Read as a formula for $`s'(x, y)`, its right-hand side only involves the chains $`s'(z, y)` with
+$`\operatorname{ind}(z) < \operatorname{ind}(x)`. So it defines $`s'` by induction on the index, and
+the resulting family satisfies the twisting equation again: the *transport* of $`S` along $`h`
+({forward}`TauCeti.TwistingChainSystem.transport`), with chains
 
-`s' x y = s x y - ∂ h x y + Σ_z ι_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - ind z - 1) • ι_* (h x z × s' z y)`
+$`s'(x, y) = s(x, y) - \partial h(x, y) + \sum_z \iota_*(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z) - 1} \cdot \iota_*(h(x, z) \times s'(z, y))`
 
-(`TauCeti.TwistingChainSystem.transport_chain`). By construction `h` is a homotopy from `S` to its
-transport (`TauCeti.TwistingChainSystem.homotopyTransport`), and the transport is the only twisting
-chain system to which `h` is a homotopy from `S`
-(`TauCeti.TwistingChainSystem.Homotopy.eq_transport`). The twisting equation is proved by
-induction on the index of the source: on the generators of smaller index the transport is already
-a twisting chain system, so the boundary of the continuation sum can be computed by
-`TauCeti.cubicalChainDifferential_continuationChainSum_of_eq_add`, read on those generators.
+({forward}`TauCeti.TwistingChainSystem.transport_chain`). By construction $`h` is a homotopy from
+$`S` to its transport ({forward}`TauCeti.TwistingChainSystem.homotopyTransport`), and the transport
+is the only twisting chain system to which $`h` is a homotopy from $`S`
+({forward}`TauCeti.TwistingChainSystem.Homotopy.eq_transport`). The twisting equation is proved by
+induction on the index of the source: on the generators of smaller index the transport is already a
+twisting chain system, so the boundary of the continuation sum can be computed by
+{name}`TauCeti.cubicalChainDifferential_continuationChainSum_of_eq_add`, read on those generators.
 
 The transport changes each chain by a boundary and by images of the composition maps. So when the
-composition maps take values in subspaces `A x y` and `S` represents classes `μ x y` of
-`H_{ind x - ind y - 1}(M x y, A x y)`, its transport represents the same classes
-(`TauCeti.TwistingChainSystem.IsRepresenting.transport`). For the compactified trajectory spaces
-of a Morse function, or the moduli spaces of Floer trajectories, these are the representing chain
-systems of Barraud and Cornea. Pushed forward along multiplicative evaluation maps into the Moore
-loops of a space, the homotopy gives a continuation cocycle between the two Barraud–Cornea cocycles
-(`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle`), which is invertible since `h`
-vanishes between generators of equal index
-(`TauCeti.TwistingChainSystem.Homotopy.isUnit_continuationCocycle`). So the twisted complexes of
-`S` and of its transport are isomorphic through a continuation isomorphism, which need not be the
-identity.
+composition maps take values in subspaces $`A(x, y)` and $`S` represents classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(M(x, y), A(x, y))`, its transport represents
+the same classes ({forward}`TauCeti.TwistingChainSystem.IsRepresenting.transport`). For the
+compactified trajectory spaces of a Morse function, or the moduli spaces of Floer trajectories,
+these are the representing chain systems of Barraud and Cornea. Pushed forward along multiplicative
+evaluation maps into the Moore loops of a space, the homotopy gives a continuation cocycle between
+the two Barraud–Cornea cocycles ({name}`TauCeti.TwistingChainSystem.Homotopy.continuationCocycle`),
+which is invertible since $`h` vanishes between generators of equal index
+({name}`TauCeti.TwistingChainSystem.Homotopy.isUnit_continuationCocycle`). So the twisted complexes
+of $`S` and of its transport are isomorphic through a continuation isomorphism, which need not be
+the identity.
 
-The basic instance replaces one chain by a homologous one. For a chain `c` of `M x₀ y₀` of
-dimension `ind x₀ - ind y₀`, the transport along the family supported at `(x₀, y₀)` with value `c`
-(`TauCeti.TwistingChainSystem.transportSingle`) has chain `s x₀ y₀ - ∂ c` at `(x₀, y₀)`
-(`TauCeti.TwistingChainSystem.transportSingle_chain_self`). The other chains change only at the
-pairs `(x, y)` with `ind x₀ ≤ ind x` and `ind y ≤ ind y₀`
-(`TauCeti.TwistingChainSystem.transportSingle_chain_of_lt`), through which a broken trajectory can
-pass `(x₀, y₀)`. Without these corrections the replaced family is in general no longer a twisting
-chain system: the twisting equation of a pair `(x, y₀)` contains the product of `s x x₀` with the
-replaced chain.
+The basic instance replaces one chain by a homologous one. For a chain $`c` of $`M x_0 y_0` of
+dimension $`\operatorname{ind}(x_0) - \operatorname{ind}(y_0)`, the transport along the family
+supported at $`(x_0, y_0)` with value $`c` ({forward}`TauCeti.TwistingChainSystem.transportSingle`)
+has chain $`s x_0 y_0 - \partial c` at $`(x_0, y_0)`
+({forward}`TauCeti.TwistingChainSystem.transportSingle_chain_self`). The other chains change only at
+the pairs $`(x, y)` with $`\operatorname{ind}(x_0) \le \operatorname{ind}(x)` and
+$`\operatorname{ind}(y) \le \operatorname{ind}(y_0)`
+({forward}`TauCeti.TwistingChainSystem.transportSingle_chain_of_lt`), through which a broken
+trajectory can pass $`(x_0, y_0)`. Without these corrections the replaced family is in general no
+longer a twisting chain system: the twisting equation of a pair $`(x, y_0)` contains the product of
+$`s x x_0` with the replaced chain.
 
 ## Main definitions
 
-* `TauCeti.TwistingChainSystem.transport`: the transport of a twisting chain system along a family
-  of chains.
-* `TauCeti.TwistingChainSystem.homotopyTransport`: the homotopy from a twisting chain system to its
-  transport.
-* `TauCeti.TwistingChainSystem.transportSingle`: the transport along a family supported at one
-  pair, and `TauCeti.TwistingChainSystem.homotopyTransportSingle`, the homotopy to it.
+* {forward}`TauCeti.TwistingChainSystem.transport`: the transport of a twisting chain system along a
+  family of chains.
+* {forward}`TauCeti.TwistingChainSystem.homotopyTransport`: the homotopy from a twisting chain
+  system to its transport.
+* {forward}`TauCeti.TwistingChainSystem.transportSingle`: the transport along a family supported at
+  one pair, and {forward}`TauCeti.TwistingChainSystem.homotopyTransportSingle`, the homotopy to it.
 
 ## Main results
 
-* `TauCeti.TwistingChainSystem.transport_chain`: the defining equation of the transport.
-* `TauCeti.TwistingChainSystem.Homotopy.eq_transport`: a homotopy vanishing between generators of
-  equal index determines its target, which is the transport along its chains.
-* `TauCeti.TwistingChainSystem.IsRepresenting.transport`,
-  `TauCeti.TwistingChainSystem.IsRepresenting.transportSingle`: the transport of a representing
-  chain system represents the same classes.
-* `TauCeti.TwistingChainSystem.transportSingle_chain`,
-  `TauCeti.TwistingChainSystem.transportSingle_chain_self`,
-  `TauCeti.TwistingChainSystem.transportSingle_chain_of_lt`: replacing one chain by a homologous
-  one, its chain at `(x₀, y₀)`, and the pairs whose chains are unchanged.
+* {forward}`TauCeti.TwistingChainSystem.transport_chain`: the defining equation of the transport.
+* {forward}`TauCeti.TwistingChainSystem.Homotopy.eq_transport`: a homotopy vanishing between
+  generators of equal index determines its target, which is the transport along its chains.
+* {forward}`TauCeti.TwistingChainSystem.IsRepresenting.transport`,
+  {forward}`TauCeti.TwistingChainSystem.IsRepresenting.transportSingle`: the transport of a
+  representing chain system represents the same classes.
+* {forward}`TauCeti.TwistingChainSystem.transportSingle_chain`,
+  {forward}`TauCeti.TwistingChainSystem.transportSingle_chain_self`,
+  {forward}`TauCeti.TwistingChainSystem.transportSingle_chain_of_lt`: replacing one chain by a
+  homologous one, its chain at $`(x_0, y_0)`, and the pairs whose chains are unchanged.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 5.
@@ -108,7 +112,7 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → Type*}
   [CommRing R]
 
 /-- A graded family of chains satisfying the twisting equation at the pairs whose source has index
-less than `t`, as a twisting chain system on the generators of index less than `t`. -/
+less than {lean}`t`, as a twisting chain system on the generators of index less than {lean}`t`. -/
 private def TwistingChainSystem.restrictLt (s : ∀ x y, normalizedCubicalChainAlgebra (M x y) R)
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) R (ind y - ind x + 1)) (t : ℤ)
     (hst : ∀ x, ind x < t → ∀ y,
@@ -128,8 +132,8 @@ namespace TwistingChainSystem
 
 variable (S : TwistingChainSystem ind ι R) {h : ∀ x y, normalizedCubicalChainAlgebra (M x y) R}
 
-/-- The chains of the transport of `S` along `h`, by well-founded recursion on the index of the
-source. -/
+/-- The chains of the transport of {lean}`S` along {lean}`h`, by well-founded recursion on the index
+of the source. -/
 private def transportChain (h : ∀ x y, normalizedCubicalChainAlgebra (M x y) R) :
     ∀ x y, normalizedCubicalChainAlgebra (M x y) R :=
   (Finite.wellFounded_of_trans_of_irrefl (InvImage (· < ·) ind)).fix
@@ -153,14 +157,14 @@ variable (hh : ∀ x y, h x y ∈ cubicalChainGrading (M x y) R (ind y - ind x))
 
 omit [Fintype P] in
 include hh hh₀ in
-/-- The chain `h x z` vanishes unless `ind z < ind x`. -/
+/-- The chain {lean}`h x z` vanishes unless {lean}`ind z < ind x`. -/
 private theorem eq_zero_of_le {x z : P} (hxz : ind x ≤ ind z) : h x z = 0 :=
   hxz.lt_or_eq.elim (fun hlt ↦ eq_zero_of_mem_cubicalChainGrading_of_pos _ _ (by omega) (hh x z))
     (hh₀ x z)
 
 include hh hh₀ in
-/-- The continuation sum with `h` in the middle only depends on the chains `s' z y` with
-`ind z < ind x`. -/
+/-- The continuation sum with {lean}`h` in the middle only depends on the chains $`s'(z, y)` with
+$`\operatorname{ind}(z) < \operatorname{ind}(x)`. -/
 private theorem continuationChainSum_congr_right
     {s'₁ s'₂ : ∀ x y, normalizedCubicalChainAlgebra (M x y) R} {x y : P}
     (hs : ∀ z, ind z < ind x → s'₁ z y = s'₂ z y) :
@@ -201,8 +205,9 @@ private theorem transportChain_mem :
     exact add_mem (sub_mem (S.mem_graded x y) (cubicalChainDifferential_mem _ _ (hh x y))) hsum
 
 include hh hh₀ in
-/-- The continuation sum of `S`, a family `s'` and `h` at `(a, b)`, with the second sum restricted
-to the generators of index less than `t ≥ ind a`, is the continuation sum over all generators. -/
+/-- The continuation sum of {lean}`S`, a family {lean}`s'` and {lean}`h` at $`(a, b)`, with the
+second sum restricted to the generators of index less than {lean}`t ≥ ind a`, is the continuation
+sum over all generators. -/
 private theorem continuationChainSum_subtype (s' : ∀ x y, normalizedCubicalChainAlgebra (M x y) R)
     {t : ℤ} {a : P} (ha : ind a ≤ t) (b : {z // ind z < t}) :
     continuationChainSum ind (fun z : {z // ind z < t} ↦ ind z.val) (fun x z y ↦ ι x z y.val)
@@ -214,10 +219,11 @@ private theorem continuationChainSum_subtype (s' : ∀ x y, normalizedCubicalCha
   simp [eq_zero_of_le hh hh₀ (ha.trans (not_lt.1 hz))]
 
 include hh hh₀ in
-/-- **The transport satisfies the twisting equation**, by induction on the index of the source. On
-the generators of index less than `ind x` the transport is a twisting chain system, so the boundary
-of the continuation sum of `(x, y)` is given by
-`TauCeti.cubicalChainDifferential_continuationChainSum_of_eq_add`, with the error terms `s - s'`. -/
+/-- *The transport satisfies the twisting equation*, by induction on the index of the source. On the
+generators of index less than {lean}`ind x` the transport is a twisting chain system, so the
+boundary of the continuation sum of $`(x, y)` is given by
+{name}`TauCeti.cubicalChainDifferential_continuationChainSum_of_eq_add`, with the error terms
+$`s - s'`. -/
 private theorem cubicalChainDifferential_transportChain
     (hι : ∀ x w z y (a : M x w) (b : M w z) (c : M z y),
       ι x z y (ι x w z (a, b), c) = ι x w y (a, ι w z y (b, c))) :
@@ -270,14 +276,15 @@ private theorem cubicalChainDifferential_transportChain
 
 variable (h)
 
-/-- **The transport of a twisting chain system along a family of chains.** Let the composition
-maps be associative and let `h x y` be chains of `M x y` of cohomological degree `ind y - ind x`,
-vanishing when `ind x = ind y`. The transport of `S` along `h` is the twisting chain system `S'`
-with chains
-`s' x y = s x y - ∂ h x y + Σ_z ι_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - ind z - 1) • ι_* (h x z × s' z y)`,
-defined by induction on `ind x` (`TauCeti.TwistingChainSystem.transport_chain`): the twisting
-chain system to which `h` is a homotopy from `S`. -/
+/-- *The transport of a twisting chain system along a family of chains.* Let the composition maps be
+associative and let $`h(x, y)` be chains of $`M(x, y)` of cohomological degree
+$`\operatorname{ind}(y) - \operatorname{ind}(x)`, vanishing when
+$`\operatorname{ind}(x) = \operatorname{ind}(y)`. The transport of {lean}`S` along {lean}`h` is the
+twisting chain system $`S'` with chains
+$`s'(x, y) = s(x, y) - \partial h(x, y) + \sum_z \iota_*(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z) - 1} \cdot \iota_*(h(x, z) \times s'(z, y))`,
+defined by induction on $`\operatorname{ind}(x)`
+({forward}`TauCeti.TwistingChainSystem.transport_chain`): the twisting chain system to which
+{lean}`h` is a homotopy from {lean}`S`. -/
 def transport (hι : ∀ x w z y (a : M x w) (b : M w z) (c : M z y),
       ι x z y (ι x w z (a, b), c) = ι x w y (a, ι w z y (b, c))) :
     TwistingChainSystem ind ι R where
@@ -295,7 +302,8 @@ theorem transport_chain (x y : P) :
         continuationChainSum ind ind ι ι R S.chain (S.transport h hh hh₀ hι).chain h x y :=
   transportChain_eq S hh hh₀ x y
 
-/-- **The homotopy from a twisting chain system to its transport** along `h`, with chains `h`. -/
+/-- *The homotopy from a twisting chain system to its transport* along {lean}`h`, with chains
+{lean}`h`. -/
 def homotopyTransport : S.Homotopy (S.transport h hh hh₀ hι) where
   chain := h
   mem_graded := hh
@@ -308,8 +316,9 @@ theorem homotopyTransport_chain : (S.homotopyTransport h hh hh₀ hι).chain = h
   (rfl)
 
 variable {S} in
-/-- **A homotopy determines its target.** If the chains of a homotopy from `S` to `S'` vanish
-between generators of equal index, then `S'` is the transport of `S` along these chains. -/
+/-- *A homotopy determines its target.* If the chains of a homotopy from {lean}`S` to {lean}`S'`
+vanish between generators of equal index, then {lean}`S'` is the transport of {lean}`S` along these
+chains. -/
 theorem Homotopy.eq_transport {S' : TwistingChainSystem ind ι R} (T : S.Homotopy S')
     (hT : ∀ x y, ind x = ind y → T.chain x y = 0) :
     S' = S.transport T.chain T.mem_graded hT hι := by
@@ -344,7 +353,7 @@ variable (S : TwistingChainSystem ind ι R) {x₀ y₀ : P}
   (hι : ∀ x w z y (a : M x w) (b : M w z) (c : M z y),
     ι x z y (ι x w z (a, b), c) = ι x w y (a, ι w z y (b, c)))
 
-/-- The family of chains with value `c` at `(x₀, y₀)` and `0` elsewhere. -/
+/-- The family of chains with value {lean}`c` at $`(x_0, y_0)` and $`0` elsewhere. -/
 private abbrev single : ∀ x y, normalizedCubicalChainAlgebra (M x y) R :=
   Pi.single (M := fun x ↦ ∀ y, normalizedCubicalChainAlgebra (M x y) R) x₀ (Pi.single y₀ c)
 
@@ -369,17 +378,17 @@ include hxy₀ in
 private theorem single_eq_zero_of_ind_eq (x y : P) (hxy : ind x = ind y) : single c x y = 0 :=
   single_eq_zero c (not_and_or.1 fun ⟨hx, hy⟩ ↦ by rw [hx, hy] at hxy; omega)
 
-/-- **Replacing one chain by a homologous chain**: the transport of `S` along the family of chains
-with value `c` at `(x₀, y₀)` and `0` elsewhere, for a chain `c` of `M x₀ y₀` of cohomological
-degree `ind y₀ - ind x₀ < 0`. Its chain at `(x₀, y₀)` is `s x₀ y₀ - ∂ c`
-(`TauCeti.TwistingChainSystem.transportSingle_chain_self`), and its chains at the pairs through
-which no broken trajectory passes `(x₀, y₀)` are those of `S`
-(`TauCeti.TwistingChainSystem.transportSingle_chain_of_lt`). -/
+/-- *Replacing one chain by a homologous chain*: the transport of {lean}`S` along the family of
+chains with value {lean}`c` at $`(x_0, y_0)` and $`0` elsewhere, for a chain {lean}`c` of
+{lean}`M x₀ y₀` of cohomological degree {lean}`ind y₀ - ind x₀ < 0`. Its chain at $`(x_0, y_0)` is
+$`s x_0 y_0 - \partial c` ({forward}`TauCeti.TwistingChainSystem.transportSingle_chain_self`), and
+its chains at the pairs through which no broken trajectory passes $`(x_0, y_0)` are those of
+{lean}`S` ({forward}`TauCeti.TwistingChainSystem.transportSingle_chain_of_lt`). -/
 def transportSingle : TwistingChainSystem ind ι R :=
   S.transport (single c) (single_mem c hc) (single_eq_zero_of_ind_eq c hxy₀) hι
 
-/-- The homotopy from `S` to the replacement of the chain of `(x₀, y₀)`, supported at
-`(x₀, y₀)` with value `c`. -/
+/-- The homotopy from {lean}`S` to the replacement of the chain of $`(x_0, y_0)`, supported at
+$`(x_0, y_0)` with value {lean}`c`. -/
 def homotopyTransportSingle : S.Homotopy (S.transportSingle c hc hxy₀ hι) :=
   S.homotopyTransport _ _ _ hι
 
@@ -390,8 +399,8 @@ theorem homotopyTransportSingle_chain :
   (rfl)
 
 /-- The chains of the replacement: the defining equation of the transport
-(`TauCeti.TwistingChainSystem.transport_chain`) along the family supported at `(x₀, y₀)` with value
-`c`. -/
+({name}`TauCeti.TwistingChainSystem.transport_chain`) along the family supported at $`(x_0, y_0)`
+with value {lean}`c`. -/
 theorem transportSingle_chain (x y : P) :
     (S.transportSingle c hc hxy₀ hι).chain x y =
       S.chain x y - cubicalChainDifferential (M x y) R
@@ -402,7 +411,7 @@ theorem transportSingle_chain (x y : P) :
             (Pi.single y₀ c)) x y :=
   S.transport_chain _ _ _ hι x y
 
-/-- The chain of the replacement at `(x₀, y₀)` is `s x₀ y₀ - ∂ c`. -/
+/-- The chain of the replacement at $`(x_0, y_0)` is $`s x_0 y_0 - \partial c`. -/
 @[simp]
 theorem transportSingle_chain_self :
     (S.transportSingle c hc hxy₀ hι).chain x₀ y₀ =
@@ -423,8 +432,8 @@ theorem transportSingle_chain_self :
     Finset.sum_eq_zero fun z _ ↦ h₂ z]
   simp
 
-/-- The chains of the replacement at the pairs `(x, y)` with `ind x < ind x₀` or `ind y₀ < ind y`
-are those of `S`. -/
+/-- The chains of the replacement at the pairs $`(x, y)` with {lean}`ind x < ind x₀` or
+{lean}`ind y₀ < ind y` are those of {lean}`S`. -/
 theorem transportSingle_chain_of_lt {x y : P} (hxy : ind x < ind x₀ ∨ ind y₀ < ind y) :
     (S.transportSingle c hc hxy₀ hι).chain x y = S.chain x y := by
   -- Every term of the transport formula involves the family at a pair `(z, y)` with
@@ -463,9 +472,9 @@ variable {P : Type*} [Fintype P] {ind : P → ℤ} {M : P → P → TopCat.{u}}
 
 namespace TwistingChainSystem
 
-/-- **The transport of a representing chain system represents the same classes**, when the
-composition maps take values in the subspaces `A x y`: each chain changes by a boundary and by a
-chain of `A x y`. -/
+/-- *The transport of a representing chain system represents the same classes*, when the composition
+maps take values in the subspaces {lean}`A x y`: each chain changes by a boundary and by a chain of
+{lean}`A x y`. -/
 theorem IsRepresenting.transport {S : TwistingChainSystem ind ι k} (hS : S.IsRepresenting A μ)
     (hA : ∀ x z y p, ι x z y p ∈ A x y) (h : ∀ x y, normalizedCubicalChainAlgebra (M x y) k)
     (hh : ∀ x y, h x y ∈ cubicalChainGrading (M x y) k (ind y - ind x))
@@ -482,8 +491,8 @@ theorem IsRepresenting.transport {S : TwistingChainSystem ind ι k} (hS : S.IsRe
   exact ((S.isRepresenting_iff μ).1 hS x y hxy).sub_cubicalChainDifferential_add
     (hdeg' ▸ hh x y) (hdeg ▸ hb)
 
-/-- **Replacing one chain of a representing chain system by a homologous chain** gives a
-representing chain system, when the composition maps take values in the subspaces `A x y`. -/
+/-- *Replacing one chain of a representing chain system by a homologous chain* gives a
+representing chain system, when the composition maps take values in the subspaces {lean}`A x y`. -/
 theorem IsRepresenting.transportSingle [DecidableEq P] {S : TwistingChainSystem ind ι k}
     (hS : S.IsRepresenting A μ) (hA : ∀ x z y p, ι x z y p ∈ A x y) {x₀ y₀ : P}
     (c : normalizedCubicalChainAlgebra (M x₀ y₀) k)

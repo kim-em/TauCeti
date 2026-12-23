@@ -9,53 +9,58 @@ public import TauCeti.Algebra.Homology.SpectralSequence.Filtered.Naturality
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Comparison.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.Twisted.FilteredSpace
 import TauCeti.Algebra.Homology.Embedding.ExtendSubobject
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral sequence of a filtered space with local coefficients on cubical chains
 
-Let `L` be a local coefficient system on a space `Y` and `X : ℤ → Set Y` an increasing family of
-subsets. The normalized cubical chains of the `X q` with coefficients in the restrictions of `L`
-form an increasing filtration of the normalized cubical chains of `Y` with coefficients in `L`
-(`TauCeti.LocalCoefficientSystem.twistedCubicalChainFiltration`): the inclusion of a subspace
-induces a monomorphism of normalized cubical chains with local coefficients
-(`TauCeti.LocalCoefficientSystem.mono_normalizedTwistedCubicalChainComplexMap`). This is the
+Let $`L` be a local coefficient system on a space $`Y` and
+$`X \colon \mathbb{Z} \to \operatorname{Set}(Y)` an increasing family of subsets. The normalized
+cubical chains of the $`X(q)` with coefficients in the restrictions of $`L` form an increasing
+filtration of the normalized cubical chains of $`Y` with coefficients in $`L`
+({forward}`TauCeti.LocalCoefficientSystem.twistedCubicalChainFiltration`): the inclusion of a
+subspace induces a monomorphism of normalized cubical chains with local coefficients
+({name}`TauCeti.LocalCoefficientSystem.mono_normalizedTwistedCubicalChainComplexMap`). This is the
 cubical counterpart of the filtration of simplicial singular chains with local coefficients,
-`TauCeti.LocalCoefficientSystem.twistedChainFiltration`. Over the skeletal filtration of the base
-of a fibration, its spectral sequence is the Serre spectral sequence with local coefficients.
+{name}`TauCeti.LocalCoefficientSystem.twistedChainFiltration`. Over the skeletal filtration of the
+base of a fibration, its spectral sequence is the Serre spectral sequence with local coefficients.
 
-The comparison map `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap` from cubical to
-simplicial chains with local coefficients is natural in the space
-(`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap_naturality`), so it carries the
-cubical chains of each `X q` into the simplicial chains of `X q`: it is a morphism of filtered
-complexes (`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularFiltrationMap`). On every stage
-it is the comparison map of `X q` with the restricted system, a quasi-isomorphism
-(`TauCeti.LocalCoefficientSystem.quasiIso_twistedCubicalToSingularFiltrationMap_app`). So it
-induces an isomorphism of the spectral objects of the two filtrations
-(`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralObjectIso`), and hence of their
-spectral sequences on every page, from the first page on
-(`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralSequenceIso`), with no boundedness
-or exhaustiveness assumption on the filtration. On the abutments it is the map in homology of the
-comparison map of `Y`
-(`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralObjectIso_hom_abutment_comp`).
+The comparison map {name}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap` from cubical
+to simplicial chains with local coefficients is natural in the space
+({name}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap_naturality`), so it carries the
+cubical chains of each $`X(q)` into the simplicial chains of $`X(q)`: it is a morphism of filtered
+complexes ({forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularFiltrationMap`). On
+every stage it is the comparison map of $`X(q)` with the restricted system, a quasi-isomorphism
+({forward}`TauCeti.LocalCoefficientSystem.quasiIso_twistedCubicalToSingularFiltrationMap_app`). So
+it induces an isomorphism of the spectral objects of the two filtrations
+({forward}`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralObjectIso`), and hence of
+their spectral sequences on every page, from the first page on
+({forward}`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralSequenceIso`), with no
+boundedness or exhaustiveness assumption on the filtration. On the abutments it is the map in
+homology of the comparison map of $`Y`
+({forward}`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralObjectIso_hom_abutment_comp`).
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.twistedCubicalChainFiltration L X`: the filtration of the
-  normalized cubical chains of `Y` with coefficients in `L` by those of the `X q`.
-* `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularFiltrationMap`: the comparison map as a
-  morphism of filtered complexes.
-* `TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralObjectIso`,
-  `TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralSequenceIso`: the isomorphisms of
-  spectral objects and of spectral sequences it induces.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalChainFiltration` applied to $`L` and $`X`:
+  the filtration of the normalized cubical chains of $`Y` with coefficients in $`L` by those of the
+  $`X(q)`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularFiltrationMap`: the comparison
+  map as a morphism of filtered complexes.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralObjectIso`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralSequenceIso`: the
+  isomorphisms of spectral objects and of spectral sequences it induces.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II (cubical chains with local coefficients and the spectral sequence of a
   fibration).
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII (the
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII (the
   comparison of cubical and simplicial chains).
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   Section 2.2 and Theorem 3.5 (the comparison theorem).
 -/
 
@@ -79,9 +84,9 @@ section Filtration
 
 variable (L : LocalCoefficientSystem.{u, v, w} R Y) (X : ℤ → Set Y)
 
-/-- The inclusion of the normalized cubical chains of `X q`, with coefficients in the restriction
-of `L`, into those of `Y`, with both chain complexes reindexed as cochain complexes in nonpositive
-degrees along `n ↦ -n`. -/
+/-- The inclusion of the normalized cubical chains of {lean}`X q`, with coefficients in the
+restriction of {lean}`L`, into those of {lean}`Y`, with both chain complexes reindexed as cochain
+complexes in nonpositive degrees along $`n \mapsto -n`. -/
 def twistedCubicalChainFiltrationι (q : ℤ) :
     ((pullback (X := TopCat.of ↥(X q)) (ContinuousMap.subtypeVal (X q))).obj
         L).normalizedTwistedCubicalChainComplex.extend ComplexShape.embeddingDownNat ⟶
@@ -89,37 +94,38 @@ def twistedCubicalChainFiltrationι (q : ℤ) :
   extendMap (normalizedTwistedCubicalChainComplexMap (X := TopCat.of ↥(X q))
     (ContinuousMap.subtypeVal (X q)) L) _
 
-/-- The inclusion of the cubical chains of `X q` is induced by the inclusion of the subspace
-`X q`. -/
+/-- The inclusion of the cubical chains of {lean}`X q` is induced by the inclusion of the subspace
+{lean}`X q`. -/
 lemma twistedCubicalChainFiltrationι_def (q : ℤ) :
     twistedCubicalChainFiltrationι L X q =
       extendMap (normalizedTwistedCubicalChainComplexMap (X := TopCat.of ↥(X q))
         (ContinuousMap.subtypeVal (X q)) L) ComplexShape.embeddingDownNat :=
   (rfl)
 
-/-- The cubical chains of `X q` form a subcomplex of those of `Y`, also after reindexing. -/
+/-- The cubical chains of {lean}`X q` form a subcomplex of those of {lean}`Y`, also after
+reindexing. -/
 instance (q : ℤ) : Mono (twistedCubicalChainFiltrationι L X q) := by
   rw [twistedCubicalChainFiltrationι]
   exact mono_extendMap _ _
 
-/-- **The filtration of cubical chains with local coefficients by subspaces.** The normalized
-cubical chains of `Y` with coefficients in `L` are filtered by those of the subsets `X q`, with the
-coefficients restricted, and with the chain complexes reindexed as cochain complexes in
-nonpositive degrees along `n ↦ -n`. -/
+/-- *The filtration of cubical chains with local coefficients by subspaces.* The normalized cubical
+chains of {lean}`Y` with coefficients in {lean}`L` are filtered by those of the subsets {lean}`X q`,
+with the coefficients restricted, and with the chain complexes reindexed as cochain complexes in
+nonpositive degrees along $`n \mapsto -n`. -/
 def twistedCubicalChainFiltration (q : ℤ) :
     Subobject (L.normalizedTwistedCubicalChainComplex.extend ComplexShape.embeddingDownNat) :=
   Subobject.mk (twistedCubicalChainFiltrationι L X q)
 
-/-- The `q`-th stage of the cubical filtration is the subobject given by the inclusion of the
-cubical chains of `X q`. -/
+/-- The {lean}`q`-th stage of the cubical filtration is the subobject given by the inclusion of the
+cubical chains of {lean}`X q`. -/
 lemma twistedCubicalChainFiltration_def (q : ℤ) :
     twistedCubicalChainFiltration L X q = Subobject.mk (twistedCubicalChainFiltrationι L X q) :=
   (rfl)
 
 variable {X}
 
-/-- For `X a ⊆ X b`, the inclusion of the cubical chains of `X a` into those of `Y` factors
-through the cubical chains of `X b`. -/
+/-- For {lean}`X a ⊆ X b`, the inclusion of the cubical chains of {lean}`X a` into those of
+{lean}`Y` factors through the cubical chains of {lean}`X b`. -/
 @[reassoc (attr := simp)]
 lemma extendMap_subsetNormalizedTwistedCubicalChainComplexMap_comp_twistedCubicalChainFiltrationι
     {a b : ℤ} (hab : X a ⊆ X b) :
@@ -191,7 +197,7 @@ lemma twistedCubicalChainFiltration_eq_top {b : ℤ} (hb : X b = Set.univ) :
   exact Subobject.mk_eq_top_of_isIso _
 
 /-- The abutment of the cubical spectral sequence of a filtered space with local coefficients in
-degree `-n` is the normalized cubical homology `Hₙ(Y; L)`. -/
+degree $`-n` is the normalized cubical homology $`H_n(Y; L)`. -/
 def twistedCubicalChainFiltrationAbutmentIso (hX : Monotone X) (n : ℕ) :
     (CochainComplex.spectralObject
         (CochainComplex.filtrationFunctor _ (monotone_twistedCubicalChainFiltration L hX))).abutment
@@ -201,8 +207,8 @@ def twistedCubicalChainFiltrationAbutmentIso (hX : Monotone X) (n : ℕ) :
     extendHomologyIso _ ComplexShape.embeddingDownNat rfl
 
 /-- The identification of the abutment is the identification
-`CochainComplex.filtrationAbutmentIso` of the abutment of a filtered complex with its cohomology,
-followed by the identification of the cohomology of the reindexed complex. -/
+{name}`CochainComplex.filtrationAbutmentIso` of the abutment of a filtered complex with its
+cohomology, followed by the identification of the cohomology of the reindexed complex. -/
 lemma twistedCubicalChainFiltrationAbutmentIso_eq (hX : Monotone X) (n : ℕ) :
     twistedCubicalChainFiltrationAbutmentIso L hX n =
       CochainComplex.filtrationAbutmentIso _ _ _ ≪≫
@@ -217,8 +223,9 @@ section Comparison
 
 variable (L : LocalCoefficientSystem.{u, v, v} R Y) {X : ℤ → Set Y}
 
-/-- On the cubical chains of `X q`, the comparison map of `Y` is the comparison map of `X q` with
-the restricted system, followed by the inclusion of the simplicial chains of `X q`. -/
+/-- On the cubical chains of {lean}`X q`, the comparison map of {lean}`Y` is the comparison map of
+{lean}`X q` with the restricted system, followed by the inclusion of the simplicial chains of
+{lean}`X q`. -/
 @[reassoc]
 lemma twistedCubicalChainFiltrationι_comp_extendMap (q : ℤ) :
     twistedCubicalChainFiltrationι L X q ≫
@@ -245,26 +252,27 @@ lemma factors_twistedChainFiltration_twistedCubicalToSingularMap (q : ℤ) :
         (Category.assoc _ _ _).symm.trans
           (congrArg (· ≫ _) (Subobject.underlyingIso_hom_comp_eq_mk _))⟩
 
-/-- **The comparison of cubical and simplicial chains with local coefficients as a morphism of
-filtered complexes.** The comparison map `twistedCubicalToSingularMap L` carries the cubical chains
-of each `X q` into the simplicial chains of `X q`, so it is a morphism from the filtration of the
-cubical chains of `Y` by those of the `X q` to the filtration of the simplicial chains. -/
+/-- *The comparison of cubical and simplicial chains with local coefficients as a morphism of
+filtered complexes.* The comparison map {lean}`twistedCubicalToSingularMap L` carries the cubical
+chains of each $`X(q)` into the simplicial chains of $`X(q)`, so it is a morphism from the
+filtration of the cubical chains of {lean}`Y` by those of the $`X(q)` to the filtration of the
+simplicial chains. -/
 def twistedCubicalToSingularFiltrationMap (hX : Monotone X) :
     CochainComplex.filtrationFunctor _ (monotone_twistedCubicalChainFiltration L hX) ⟶
       CochainComplex.filtrationFunctor _ (monotone_twistedChainFiltration.{u, v, v} L hX) :=
   CochainComplex.filtrationFunctorMap _ _ _
     (factors_twistedChainFiltration_twistedCubicalToSingularMap L)
 
-/-- `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularFiltrationMap` is the morphism of
-filtration functors given by the comparison map of `Y`. -/
+/-- {name}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularFiltrationMap` is the morphism of
+filtration functors given by the comparison map of {lean}`Y`. -/
 lemma twistedCubicalToSingularFiltrationMap_def (hX : Monotone X) :
     twistedCubicalToSingularFiltrationMap L hX =
       CochainComplex.filtrationFunctorMap _ _ _
         (factors_twistedChainFiltration_twistedCubicalToSingularMap L) :=
   (rfl)
 
-/-- On the stage `F_q`, identified with the cubical chains of `X q`, the morphism of filtrations is
-the comparison map of `X q` with the restricted system. -/
+/-- On the stage $`F_q`, identified with the cubical chains of {lean}`X q`, the morphism of
+filtrations is the comparison map of {lean}`X q` with the restricted system. -/
 @[reassoc]
 lemma twistedCubicalToSingularFiltrationMap_app_comp_filtrationFunctorObjIsoOfEqMk_hom
     (hX : Monotone X) (q : ℤ) :
@@ -281,8 +289,8 @@ lemma twistedCubicalToSingularFiltrationMap_app_comp_filtrationFunctorObjIsoOfEq
     CochainComplex.filtrationFunctorObjIsoOfEqMk_hom_comp_assoc]
   exact (CochainComplex.filtrationFunctorMap_app_comp _ _ q).trans (Category.assoc _ _ _).symm
 
-/-- On every stage, including those at `⊥` and `⊤`, the morphism of filtrations given by the
-comparison map is a quasi-isomorphism. -/
+/-- On every stage, including those at {lean}`(⊥ : EInt)` and {lean}`(⊤ : EInt)`, the morphism of
+filtrations given by the comparison map is a quasi-isomorphism. -/
 instance quasiIso_twistedCubicalToSingularFiltrationMap_app (hX : Monotone X) (a : EInt) :
     QuasiIso ((twistedCubicalToSingularFiltrationMap L hX).app a) := by
   rw [twistedCubicalToSingularFiltrationMap_def]
@@ -294,10 +302,10 @@ instance quasiIso_twistedCubicalToSingularFiltrationMap_app (hX : Monotone X) (a
   rw [← twistedCubicalToSingularFiltrationMap_def L hX, h]
   infer_instance
 
-/-- **Cubical and simplicial chains with local coefficients give the same spectral sequence of a
-filtered space.** The spectral objects of the filtrations of the cubical and of the simplicial
-chains of `Y` with coefficients in `L` by those of the `X q` are isomorphic through the comparison
-map. -/
+/-- *Cubical and simplicial chains with local coefficients give the same spectral sequence of a
+filtered space.* The spectral objects of the filtrations of the cubical and of the simplicial chains
+of {lean}`Y` with coefficients in {lean}`L` by those of the $`X(q)` are isomorphic through the
+comparison map. -/
 def twistedCubicalSingularSpectralObjectIso (hX : Monotone X) :
     CochainComplex.spectralObject
         (CochainComplex.filtrationFunctor _ (monotone_twistedCubicalChainFiltration L hX)) ≅
@@ -305,16 +313,16 @@ def twistedCubicalSingularSpectralObjectIso (hX : Monotone X) :
         (CochainComplex.filtrationFunctor _ (monotone_twistedChainFiltration.{u, v, v} L hX)) :=
   asIso (CochainComplex.spectralObjectMap (twistedCubicalToSingularFiltrationMap L hX))
 
-/-- The isomorphism `TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralObjectIso` is
-the morphism of spectral objects induced by the comparison map. -/
+/-- The isomorphism {name}`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralObjectIso`
+is the morphism of spectral objects induced by the comparison map. -/
 @[simp]
 lemma twistedCubicalSingularSpectralObjectIso_hom (hX : Monotone X) :
     (twistedCubicalSingularSpectralObjectIso L hX).hom =
       CochainComplex.spectralObjectMap (twistedCubicalToSingularFiltrationMap L hX) :=
   (rfl)
 
-/-- **The cubical and simplicial spectral sequences of a filtered space with local coefficients
-are isomorphic** on every page, from the first page on, through the comparison map. -/
+/-- *The cubical and simplicial spectral sequences of a filtered space with local coefficients
+are isomorphic* on every page, from the first page on, through the comparison map. -/
 def twistedCubicalSingularSpectralSequenceIso (hX : Monotone X) :
     CochainComplex.spectralSequence
         (CochainComplex.filtrationFunctor _ (monotone_twistedCubicalChainFiltration L hX)) ≅
@@ -323,8 +331,8 @@ def twistedCubicalSingularSpectralSequenceIso (hX : Monotone X) :
   asIso (Abelian.SpectralObject.spectralSequenceMap Abelian.SpectralObject.coreE₂Cohomological
     (twistedCubicalSingularSpectralObjectIso L hX).hom)
 
-/-- The isomorphism `TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralSequenceIso` is
-the morphism of spectral sequences induced by the comparison map. -/
+/-- The isomorphism {name}`TauCeti.LocalCoefficientSystem.twistedCubicalSingularSpectralSequenceIso`
+is the morphism of spectral sequences induced by the comparison map. -/
 @[simp]
 lemma twistedCubicalSingularSpectralSequenceIso_hom (hX : Monotone X) :
     (twistedCubicalSingularSpectralSequenceIso L hX).hom =
@@ -332,10 +340,10 @@ lemma twistedCubicalSingularSpectralSequenceIso_hom (hX : Monotone X) :
         (CochainComplex.spectralObjectMap (twistedCubicalToSingularFiltrationMap L hX)) :=
   (rfl)
 
-/-- **The comparison of the cubical and simplicial abutments with local coefficients.** Under the
-identifications of the abutments in degree `-n` with the cubical and the simplicial twisted
-homology `Hₙ(Y; L)`, the isomorphism of spectral objects is the map in homology of the comparison
-map of `Y`. -/
+/-- *The comparison of the cubical and simplicial abutments with local coefficients.* Under the
+identifications of the abutments in degree $`-n` with the cubical and the simplicial twisted
+homology $`H_n(Y; L)`, the isomorphism of spectral objects is the map in homology of the comparison
+map of {lean}`Y`. -/
 @[reassoc]
 lemma twistedCubicalSingularSpectralObjectIso_hom_abutment_comp (hX : Monotone X) (n : ℕ) :
     ((twistedCubicalSingularSpectralObjectIso L hX).hom.hom (-n)).app

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.Singular.Cech
 import all TauCeti.AlgebraicTopology.Singular.Cech
 import TauCeti.CategoryTheory.ConcreteCategory.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality of the ordered Čech--singular comparison
 
@@ -26,7 +28,7 @@ abelian assumption is needed for the chain maps or their augmentation square.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §15, for the Čech--singular comparison and its naturality.
 -/
 
@@ -51,7 +53,7 @@ section Preadditive
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C)
 
-/-- A map carrying `U i` into `V i` induces a natural transformation on the singular chains of
+/-- A map carrying $`U(i)` into $`V(i)` induces a natural transformation on the singular chains of
 all finite intersections, including the empty intersection. -/
 def cechSingularChainsMap : cechSingularChains U R ⟶ cechSingularChains V R where
   app s := by
@@ -68,7 +70,7 @@ def cechSingularChainsMap : cechSingularChains U R ⟶ cechSingularChains V R wh
     exact (Functor.map_comp_eq_of_apply_eq ((singularChainComplexFunctor C).obj R)
       _ _ _ (fun _ ↦ rfl)).trans (((singularChainComplexFunctor C).obj R).map_comp _ _)
 
-/-- The map on an intersection is induced by any restriction of `f` to that intersection.
+/-- The map on an intersection is induced by any restriction of {lean}`f` to that intersection.
 The equation with the ambient inclusions specifies the restriction without choosing a
 presentation of its subtype-valued continuous map. -/
 lemma cechSingularChainsMap_app_eq (s : Finset ι)
@@ -183,7 +185,7 @@ lemma cechTotalMap_comp :
       cechTotalMap U V f hf R ≫ cechTotalMap V W g hg R := by
   simp only [cechTotalMap, cechDoubleComplexMap_comp, HomologicalComplex₂.total.map_comp]
 
-/-- **Naturality of the ordered Čech--singular comparison.** The augmentation from the total
+/-- *Naturality of the ordered Čech--singular comparison.* The augmentation from the total
 complex commutes with the chain map induced by the original continuous map of spaces. For open
 covers these augmentations are the quasi-isomorphisms computing singular homology. -/
 @[reassoc (attr := simp)]

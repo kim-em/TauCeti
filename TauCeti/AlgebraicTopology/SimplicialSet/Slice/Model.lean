@@ -11,50 +11,66 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Contraction
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.StdSimplex
 public import TauCeti.AlgebraicTopology.SimplicialSet.Slice.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.Vertex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cone models of slices and coslices over a vertex
 
-For a vertex `y` of a simplicial set `X`, the slice `X_{/y}` has as `n`-simplices the maps
-`Δ[n] ⋆ Δ[0] ⟶ X` ending at `y`. Through `Δ[n] ⋆ Δ[0] ≅ Δ[n + 1]` these are the
-`(n + 1)`-simplices of `X` with last vertex `y`, so `X_{/y}` is isomorphic to the subcomplex
-`SSet.sliceModel X y` of `SimplexCategory.joinVertex.op ⋙ X` of such simplices. Dually, the
-coslice `X_{x/}` is isomorphic to the subcomplex `SSet.cosliceModel X x` of
-`SimplexCategory.vertexJoin.op ⋙ X` of the simplices with initial vertex `x`. In these models the
-contractions `SSet.joinVertexContraction` and `SSet.vertexJoinContraction` restrict to
-contractions of the slice and coslice onto the identity edge of the cone point.
+For a vertex $`y` of a simplicial set $`X`, the slice $`X_{/y}` has as $`n`-simplices the maps
+$`\Delta[n] \star \Delta[0] \longrightarrow X` ending at $`y`. Through
+$`\Delta[n] \star \Delta[0] \cong \Delta[n + 1]` these are the $`(n + 1)`-simplices of $`X` with
+last vertex $`y`, so $`X_{/y}` is isomorphic to the subcomplex {forward_lean}`SSet.sliceModel X y`
+of $`\operatorname{joinVertex}^{\mathrm{op}} ⋙ X` of such simplices. Dually, the coslice $`X_{x/}`
+is isomorphic to the subcomplex {forward_lean}`SSet.cosliceModel X x` of
+$`\operatorname{vertexJoin}^{\mathrm{op}} ⋙ X` of the simplices with initial vertex $`x`. In these
+models the contractions {name}`SSet.joinVertexContraction` and {name}`SSet.vertexJoinContraction`
+restrict to contractions of the slice and coslice onto the identity edge of the cone point.
 
 The right and left mapping spaces of
-`TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace` and
-`TauCeti.AlgebraicTopology.Quasicategory.LeftMappingSpace` are fibres of the projections of these
-models to `X`. For a quasicategory `X` the projections are right and left fibrations
-(`SSet.rightFibration_sliceModelπ` and `SSet.leftFibration_cosliceModelπ`, in
-`TauCeti.AlgebraicTopology.Quasicategory.Slice`).
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace` and
+{module -checked}`TauCeti.AlgebraicTopology.Quasicategory.LeftMappingSpace` are fibres of the
+projections of these models to $`X`. For a quasicategory $`X` the projections are right and left
+fibrations
+({name (scope := "TauCeti.AlgebraicTopology.Quasicategory.Slice")}`SSet.rightFibration_sliceModelπ`
+and
+{name (scope := "TauCeti.AlgebraicTopology.Quasicategory.Slice")}`SSet.leftFibration_cosliceModelπ`,
+in {module -checked}`TauCeti.AlgebraicTopology.Quasicategory.Slice`).
 
 ## Main definitions
 
-* `SSet.sliceModel X y`: the slice cone model, the subcomplex of `joinVertex.op ⋙ X` of the
-  simplices with last vertex `y`.
-* `SSet.sliceModelπ X y`: its projection to `X`, restricting to the face opposite to the last
-  vertex.
-* `SSet.sliceModelIso y`: the isomorphism of the slice `X_{/y}` with `SSet.sliceModel X y`.
-* `SSet.sliceModelVertex y`: the vertex of `SSet.sliceModel X y` given by the identity edge of `y`.
-* `SSet.sliceModelContraction y`: the contraction of `SSet.sliceModel X y` onto that vertex.
-* `SSet.sliceModelMap y f`: the map `X_{/y} ⟶ Y_{/f y}` of slice models induced by `f : X ⟶ Y`.
-* `SSet.cosliceModel X x`, `SSet.cosliceModelπ X x`, `SSet.cosliceModelIso x`,
-  `SSet.cosliceModelVertex x` and `SSet.cosliceModelContraction x`: the duals for the coslice
-  `X_{x/}`, with `vertexJoin` in place of `joinVertex`.
+* {forward_lean}`SSet.sliceModel X y`: the slice cone model, the subcomplex of
+  $`\operatorname{joinVertex}^{\mathrm{op}} ⋙ X` of the simplices with last vertex $`y`.
+* {forward_lean}`SSet.sliceModelπ X y`: its projection to $`X`, restricting to the face opposite to
+  the last vertex.
+* {forward_lean}`SSet.sliceModelIso y`: the isomorphism of the slice $`X_{/y}` with
+  {forward_lean}`SSet.sliceModel X y`.
+* {forward_lean}`SSet.sliceModelVertex y`: the vertex of {forward_lean}`SSet.sliceModel X y` given
+  by the identity edge of $`y`.
+* {forward_lean}`SSet.sliceModelContraction y`: the contraction of
+  {forward_lean}`SSet.sliceModel X y` onto that vertex.
+* {forward_lean}`SSet.sliceModelMap y f`: the map $`X_{/y} \longrightarrow Y_{/f y}` of slice models
+  induced by $`f : X \longrightarrow Y`.
+* {forward_lean}`SSet.cosliceModel X x`, {forward_lean}`SSet.cosliceModelπ X x`,
+  {forward_lean}`SSet.cosliceModelIso x`, {forward_lean}`SSet.cosliceModelVertex x` and
+  {forward_lean}`SSet.cosliceModelContraction x`: the duals for the coslice $`X_{x/}`, with
+  {name (full := SimplexCategory.vertexJoin)}`vertexJoin` in place of
+  {name (full := SimplexCategory.joinVertex)}`joinVertex`.
 
 ## Main results
 
-* `SSet.sliceModelIso_hom_sliceModelπ`: the slice isomorphism lies over `X`; dually
-  `SSet.cosliceModelIso_hom_cosliceModelπ`.
-* `SSet.ι₀_sliceModelContraction`, `SSet.ι₁_sliceModelContraction`: the slice model contraction
-  starts at the identity and ends at the constant map at `SSet.sliceModelVertex y`.
-* `SSet.ι₀_cosliceModelContraction`, `SSet.ι₁_cosliceModelContraction`: the coslice model
-  contraction starts at the constant map at `SSet.cosliceModelVertex x` and ends at the identity.
-* `SSet.lift_snd_sliceModelContraction`, `SSet.lift_snd_cosliceModelContraction`: contracting a
-  family along a path depends only on the family at the start (respectively the end) of the path.
+* {forward}`SSet.sliceModelIso_hom_sliceModelπ`: the slice isomorphism lies over $`X`; dually
+  {forward}`SSet.cosliceModelIso_hom_cosliceModelπ`.
+* {forward}`SSet.ι₀_sliceModelContraction`, {forward}`SSet.ι₁_sliceModelContraction`: the slice
+  model contraction starts at the identity and ends at the constant map at
+  {forward_lean}`SSet.sliceModelVertex y`.
+* {forward}`SSet.ι₀_cosliceModelContraction`, {forward}`SSet.ι₁_cosliceModelContraction`: the
+  coslice model contraction starts at the constant map at {forward_lean}`SSet.cosliceModelVertex x`
+  and ends at the identity.
+* {forward}`SSet.lift_snd_sliceModelContraction`, {forward}`SSet.lift_snd_cosliceModelContraction`:
+  contracting a family along a path depends only on the family at the start (respectively the end)
+  of the path.
 -/
 
 public section
@@ -78,12 +94,12 @@ open MonoidalCategory CartesianMonoidalCategory
 variable (y)
 
 variable (X) in
-/-- The slice cone model: the simplices of `joinVertex.op ⋙ X` with last vertex `y`. It is
-isomorphic to the slice `X_{/y}` (`SSet.sliceModelIso`). -/
+/-- The slice cone model: the simplices of {lean}`joinVertex.op ⋙ X` with last vertex {lean}`y`. It
+is isomorphic to the slice $`X_{/y}` ({forward}`SSet.sliceModelIso`). -/
 def sliceModel (y : X _⦋0⦌) : Subcomplex (joinVertex.op ⋙ X) :=
   fiber (joinVertexEvaluation X) y
 
-/-- Membership in the slice model says that its distinguished vertex is `y`. -/
+/-- Membership in the slice model says that its distinguished vertex is {lean}`y`. -/
 @[simp]
 lemma mem_sliceModel_obj_iff {m : SimplexCategoryᵒᵖ} (σ : (joinVertex.op ⋙ X).obj m) :
     σ ∈ (sliceModel X y).obj m ↔ X.map (joinVertexInr m.unop).op σ = y :=
@@ -93,8 +109,8 @@ by
   exact (congrArg (· = y) (joinVertexEvaluation_app_apply (X := X) (n := n) σ)).to_iff
 
 variable (X) in
-/-- The projection `(sliceModel X y) ⟶ X`: the restriction to the face opposite to the last
-vertex. -/
+/-- The projection $`(\operatorname{sliceModel}(X, y)) \longrightarrow X`: the restriction to the
+face opposite to the last vertex. -/
 noncomputable def sliceModelπ : (sliceModel X y : SSet.{u}) ⟶ X :=
   (sliceModel X y).ι ≫ joinVertexProjection X
 
@@ -106,8 +122,8 @@ by
   obtain ⟨⟨n⟩⟩ := m
   exact joinVertexProjection_app_apply (n := n) s.val
 
-/-- The `m`-simplices of the slice `X_{/y}` are those of `sliceModel X y`, through
-`Δ[m] ⋆ Δ[0] ≅ Δ[m + 1]`. -/
+/-- The {lean}`m`-simplices of the slice $`X_{/y}` are those of {lean}`sliceModel X y`, through
+$`\Delta[m] \star \Delta[0] \cong \Delta[m + 1]`. -/
 private noncomputable def sliceModelEquiv (m : SimplexCategory) :
     (slice (yonedaEquiv.symm y)).obj (op m) ≃ (sliceModel X y : SSet.{u}).obj (op m) where
   toFun s := ⟨(yonedaEquiv ((join.joinVertexIso m).inv ≫ (slice.objEquiv s).val) :
@@ -124,7 +140,7 @@ private noncomputable def sliceModelEquiv (m : SimplexCategory) :
   right_inv t := Subtype.ext (by
     simp only [Equiv.apply_symm_apply, Iso.inv_hom_id_assoc])
 
-/-- The slice `X_{/y}` is isomorphic to `sliceModel X y`. -/
+/-- The slice $`X_{/y}` is isomorphic to {lean}`sliceModel X y`. -/
 noncomputable def sliceModelIso : slice (yonedaEquiv.symm y) ≅ (sliceModel X y : SSet.{u}) :=
   NatIso.ofComponents (fun m ↦ (sliceModelEquiv y m.unop).toIso) (fun {m m'} f ↦ by
     ext s : 3
@@ -138,7 +154,8 @@ noncomputable def sliceModelIso : slice (yonedaEquiv.symm y) ≅ (sliceModel X y
         join.joinVertex_map_comp_joinVertexIso_inv_assoc]
     exact key)
 
-/-- The slice isomorphism transports a simplex along `Δ[n + 1] ≅ Δ[n] ⋆ Δ[0]`. -/
+/-- The slice isomorphism transports a simplex along
+$`\Delta[n + 1] \cong \Delta[n] \star \Delta[0]`. -/
 @[simp]
 lemma sliceModelIso_hom_app_val {m : SimplexCategory}
     (s : (slice (yonedaEquiv.symm y)).obj (op m)) :
@@ -147,14 +164,15 @@ lemma sliceModelIso_hom_app_val {m : SimplexCategory}
         X.obj (op (joinVertex.obj m))) :=
   (rfl)
 
-/-- The inverse slice isomorphism transports a cone simplex along `Δ[n] ⋆ Δ[0] ≅ Δ[n + 1]`. -/
+/-- The inverse slice isomorphism transports a cone simplex along
+$`\Delta[n] \star \Delta[0] \cong \Delta[n + 1]`. -/
 @[simp]
 lemma sliceModelIso_inv_app_val {m : SimplexCategory} (s : (sliceModel X y : SSet.{u}).obj (op m)) :
     dsimp% (slice.objEquiv ((sliceModelIso y).inv.app (op m) s)).val =
       (join.joinVertexIso m).hom ≫ yonedaEquiv.symm s.val :=
   congrArg Subtype.val (slice.objEquiv.apply_symm_apply _)
 
-/-- The slice isomorphism commutes with the projections to `X`. -/
+/-- The slice isomorphism commutes with the projections to {lean}`X`. -/
 @[reassoc (attr := simp)]
 lemma sliceModelIso_hom_sliceModelπ : (sliceModelIso y).hom ≫ sliceModelπ X y = slice.π _ := by
   ext ⟨⟨n⟩⟩ s
@@ -163,7 +181,8 @@ lemma sliceModelIso_hom_sliceModelπ : (sliceModelIso y).hom ≫ sliceModelπ X 
   rw [sliceModelπ_app, sliceModelIso_hom_app_val, slice.π_app, yonedaEquiv_naturality,
     join.joinVertexInl_comp_joinVertexIso_inv_assoc]
 
-/-- The contraction maps the simplices with last vertex `y` to simplices with last vertex `y`. -/
+/-- The contraction maps the simplices with last vertex {lean}`y` to simplices with last vertex
+{lean}`y`. -/
 noncomputable def sliceModelContraction :
     (sliceModel X y : SSet.{u}) ⊗ Δ[1] ⟶ (sliceModel X y : SSet.{u}) :=
   Subcomplex.lift ((sliceModel X y).ι ▷ Δ[1] ≫ joinVertexContraction X) (by
@@ -201,7 +220,8 @@ lemma ι₀_sliceModelContraction : ι₀ ≫ sliceModelContraction y = 𝟙 _ :
   rw [← cancel_mono (sliceModel X y).ι, Category.assoc, sliceModelContraction_ι, ι₀_comp_assoc,
     ι₀_joinVertexContraction, Category.comp_id, Category.id_comp]
 
-/-- The last vertex `y`, as the vertex of `joinVertex.op ⋙ X` given by the identity edge of `y`. -/
+/-- The last vertex {lean}`y`, as the vertex of {lean}`joinVertex.op ⋙ X` given by the identity edge
+of {lean}`y`. -/
 noncomputable def sliceModelVertex : (sliceModel X y : SSet.{u}) _⦋0⦌ :=
   ⟨X.map (SimplexCategory.const (joinVertex.obj ⦋0⦌) ⦋0⦌ 0).op y, by
     rw [mem_sliceModel_obj_iff, map_map_const_zero, SimplexCategory.const_eq_id,
@@ -234,7 +254,7 @@ lemma ι₁_sliceModelContraction :
   exact (joinVertexDegeneracy_app_apply (X := X) (n := n) y).trans
     (const_sliceModelVertex_app_val y s).symm
 
-/-- Contracting the constant family at the identity of `y` gives the constant family. -/
+/-- Contracting the constant family at the identity of {lean}`y` gives the constant family. -/
 @[reassoc (attr := simp)]
 lemma lift_const_sliceModelVertex_sliceModelContraction {Z : SSet.{u}} (f : Z ⟶ Δ[1]) :
     lift (SSet.const (sliceModelVertex y)) f ≫ sliceModelContraction y =
@@ -248,9 +268,9 @@ lemma lift_const_sliceModelVertex_sliceModelContraction {Z : SSet.{u}} (f : Z �
     ((SSet.const (sliceModelVertex y)).app _ z, f.app _ z)).trans ?_
   rw [const_sliceModelVertex_app_val, map_map_const_zero]
 
-/-- **The contraction forgets the part of a family which is collapsed.** For a family `G` of
-simplices of `sliceModel X y` parametrized by `Z ⊗ Δ[1]`, contracting `G (z, e)` along `e`, or the
-value `G (z, 0)` at the start of the path, gives the same result. -/
+/-- *The contraction forgets the part of a family which is collapsed.* For a family {lean}`G` of
+simplices of {lean}`sliceModel X y` parametrized by $`Z \otimes \Delta[1]`, contracting $`G(z, e)`
+along $`e`, or the value $`G(z, 0)` at the start of the path, gives the same result. -/
 @[reassoc]
 lemma lift_snd_sliceModelContraction {Z : SSet.{u}} (G : Z ⊗ Δ[1] ⟶ (sliceModel X y : SSet.{u})) :
     lift G (snd _ _) ≫ sliceModelContraction y =
@@ -309,7 +329,7 @@ lemma const_sliceModelVertex_sliceModelπ {Z : SSet.{u}} :
     SimplexCategory.const_eq_id, op_id, CategoryTheory.Functor.map_id, types_id_apply]
 
 variable (y) in
-/-- The distinguished cone vertex lies over `y`. -/
+/-- The distinguished cone vertex lies over {lean}`y`. -/
 lemma sliceModelπ_app_sliceModelVertex : (sliceModelπ X y).app _ (sliceModelVertex y) = y := by
   rw [sliceModelπ_app, sliceModelVertex_val, map_map_const_zero, SimplexCategory.const_eq_id,
     op_id, CategoryTheory.Functor.map_id, types_id_apply]
@@ -319,8 +339,10 @@ section map
 variable {Y : SSet.{u}} (f : X ⟶ Y)
 
 variable (y) in
-/-- The map of slice cone models `sliceModel X y ⟶ sliceModel Y (f y)` induced by a map
-`f : X ⟶ Y`: it sends a simplex of `X` with last vertex `y` to its image under `f`. -/
+/-- The map of slice cone models
+$`\operatorname{sliceModel}(X, y) \longrightarrow \operatorname{sliceModel}(Y, f(y))` induced by a
+map $`f : X \longrightarrow Y`: it sends a simplex of {lean}`X` with last vertex {lean}`y` to its
+image under {lean}`f`. -/
 noncomputable def sliceModelMap :
     (sliceModel X y : SSet.{u}) ⟶ (sliceModel Y (f.app _ y) : SSet.{u}) :=
   Subcomplex.lift ((sliceModel X y).ι ≫ Functor.whiskerLeft joinVertex.op f) (by
@@ -331,22 +353,22 @@ noncomputable def sliceModelMap :
       (congrArg (f.app _) ((mem_sliceModel_obj_iff y _).1 s.property)))
 
 variable (y) in
-/-- The map of slice cone models is the restriction of the map induced by `f` on
-`joinVertex.op ⋙ X`. -/
+/-- The map of slice cone models is the restriction of the map induced by {lean}`f` on
+{lean}`joinVertex.op ⋙ X`. -/
 @[reassoc (attr := simp)]
 lemma sliceModelMap_ι :
     sliceModelMap y f ≫ (sliceModel Y (f.app _ y)).ι =
       (sliceModel X y).ι ≫ Functor.whiskerLeft joinVertex.op f :=
   (rfl)
 
-/-- The map of slice cone models sends a simplex of `X` to its image under `f`. -/
+/-- The map of slice cone models sends a simplex of {lean}`X` to its image under {lean}`f`. -/
 @[simp]
 lemma sliceModelMap_app_val {m : SimplexCategoryᵒᵖ} (s : (sliceModel X y : SSet.{u}).obj m) :
     dsimp% ((sliceModelMap y f).app m s).val = f.app (op (joinVertex.obj m.unop)) s.val :=
   (rfl)
 
 variable (y) in
-/-- The map of slice cone models lies over `f`. -/
+/-- The map of slice cone models lies over {lean}`f`. -/
 @[reassoc (attr := simp)]
 lemma sliceModelMap_sliceModelπ :
     sliceModelMap y f ≫ sliceModelπ Y (f.app _ y) = sliceModelπ X y ≫ f := by
@@ -357,7 +379,7 @@ lemma sliceModelMap_sliceModelπ :
   exact (NatTrans.naturality_apply f _ s.val).symm
 
 variable (y) in
-/-- The map of slice cone models sends the identity of `y` to the identity of `f y`. -/
+/-- The map of slice cone models sends the identity of {lean}`y` to the identity of $`f(y)`. -/
 lemma sliceModelMap_app_sliceModelVertex :
     (sliceModelMap y f).app _ (sliceModelVertex y) = sliceModelVertex (f.app _ y) :=
   Subtype.ext ((sliceModelMap_app_val f (sliceModelVertex y)).trans
@@ -387,12 +409,12 @@ section cosliceModel
 variable (x)
 
 variable (X) in
-/-- The coslice cone model: the simplices of `vertexJoin.op ⋙ X` with initial vertex `x`. It is
-isomorphic to the coslice `X_{x/}` (`SSet.cosliceModelIso`). -/
+/-- The coslice cone model: the simplices of {lean}`vertexJoin.op ⋙ X` with initial vertex
+{lean}`x`. It is isomorphic to the coslice $`X_{x/}` ({forward}`SSet.cosliceModelIso`). -/
 def cosliceModel (x : X _⦋0⦌) : Subcomplex (vertexJoin.op ⋙ X) :=
   fiber (vertexJoinEvaluation X) x
 
-/-- Membership in the coslice model says that its distinguished vertex is `x`. -/
+/-- Membership in the coslice model says that its distinguished vertex is {lean}`x`. -/
 @[simp]
 lemma mem_cosliceModel_obj_iff {m : SimplexCategoryᵒᵖ} (σ : (vertexJoin.op ⋙ X).obj m) :
     σ ∈ (cosliceModel X x).obj m ↔
@@ -403,8 +425,8 @@ by
   exact (congrArg (· = x) (vertexJoinEvaluation_app_apply (X := X) (n := n) σ)).to_iff
 
 variable (X) in
-/-- The projection `(cosliceModel X x) ⟶ X`: the restriction to the face opposite to the initial
-vertex. -/
+/-- The projection $`(\operatorname{cosliceModel}(X, x)) \longrightarrow X`: the restriction to the
+face opposite to the initial vertex. -/
 noncomputable def cosliceModelπ : (cosliceModel X x : SSet.{u}) ⟶ X :=
   (cosliceModel X x).ι ≫ vertexJoinProjection X
 
@@ -416,8 +438,8 @@ by
   obtain ⟨⟨n⟩⟩ := m
   exact vertexJoinProjection_app_apply (n := n) s.val
 
-/-- The `n`-simplices of the coslice `X_{x/}` are those of `cosliceModel X x`, through
-`Δ[0] ⋆ Δ[n] ≅ Δ[n + 1]`. -/
+/-- The {lean}`n`-simplices of the coslice $`X_{x/}` are those of {lean}`cosliceModel X x`, through
+$`\Delta[0] \star \Delta[n] \cong \Delta[n + 1]`. -/
 private noncomputable def cosliceModelEquiv (n : ℕ) :
     (coslice (yonedaEquiv.symm x)) _⦋n⦌ ≃ (cosliceModel X x : SSet.{u}) _⦋n⦌ where
   toFun s := ⟨(yonedaEquiv ((join.coneIso n).inv ≫ (coslice.objEquiv s).val) : X _⦋n + 1⦌), by
@@ -439,7 +461,7 @@ private noncomputable def cosliceModelEquiv (n : ℕ) :
     simp only [Equiv.apply_symm_apply, Iso.inv_hom_id_assoc]
     exact yonedaEquiv.apply_symm_apply _)
 
-/-- The coslice `X_{x/}` is isomorphic to `cosliceModel X x`. -/
+/-- The coslice $`X_{x/}` is isomorphic to {lean}`cosliceModel X x`. -/
 noncomputable def cosliceModelIso : coslice (yonedaEquiv.symm x) ≅ (cosliceModel X x : SSet.{u}) :=
   NatIso.ofComponents (fun m ↦ (cosliceModelEquiv x m.unop.len).toIso) (fun {m m'} f ↦ by
     obtain ⟨⟨a⟩⟩ := m
@@ -455,21 +477,23 @@ noncomputable def cosliceModelIso : coslice (yonedaEquiv.symm x) ≅ (cosliceMod
     -- The subcomplex map acts by the ambient restriction map.
     exact key)
 
-/-- The coslice isomorphism transports a simplex along `Δ[n + 1] ≅ Δ[0] ⋆ Δ[n]`. -/
+/-- The coslice isomorphism transports a simplex along
+$`\Delta[n + 1] \cong \Delta[0] \star \Delta[n]`. -/
 @[simp]
 lemma cosliceModelIso_hom_app_val {n : ℕ} (s : (coslice (yonedaEquiv.symm x)) _⦋n⦌) :
     dsimp% ((cosliceModelIso x).hom.app _ s).val =
       (yonedaEquiv ((join.coneIso n).inv ≫ (coslice.objEquiv s).val) : X _⦋n + 1⦌) :=
   (rfl)
 
-/-- The inverse coslice isomorphism transports a cone simplex along `Δ[0] ⋆ Δ[n] ≅ Δ[n + 1]`. -/
+/-- The inverse coslice isomorphism transports a cone simplex along
+$`\Delta[0] \star \Delta[n] \cong \Delta[n + 1]`. -/
 @[simp]
 lemma cosliceModelIso_inv_app_val {n : ℕ} (s : (cosliceModel X x : SSet.{u}) _⦋n⦌) :
     dsimp% (coslice.objEquiv ((cosliceModelIso x).inv.app _ s)).val =
       (join.coneIso n).hom ≫ yonedaEquiv.symm (s.val : X _⦋n + 1⦌) :=
   congrArg Subtype.val (coslice.objEquiv.apply_symm_apply _)
 
-/-- The coslice isomorphism commutes with the projections to `X`. -/
+/-- The coslice isomorphism commutes with the projections to {lean}`X`. -/
 @[reassoc (attr := simp)]
 lemma cosliceModelIso_hom_cosliceModelπ :
     (cosliceModelIso x).hom ≫ cosliceModelπ X x = coslice.π _ := by
@@ -479,8 +503,8 @@ lemma cosliceModelIso_hom_cosliceModelπ :
   rw [cosliceModelπ_app, cosliceModelIso_hom_app_val, coslice.π_app, yonedaEquiv_naturality]
   exact congrArg yonedaEquiv (join.δ_zero_comp_coneIso_inv_assoc _)
 
-/-- The contraction maps the simplices with initial vertex `x` to simplices with initial
-vertex `x`. -/
+/-- The contraction maps the simplices with initial vertex {lean}`x` to simplices with initial
+vertex {lean}`x`. -/
 noncomputable def cosliceModelContraction :
     (cosliceModel X x : SSet.{u}) ⊗ Δ[1] ⟶ (cosliceModel X x : SSet.{u}) :=
   Subcomplex.lift ((cosliceModel X x).ι ▷ Δ[1] ≫ vertexJoinContraction X) (by
@@ -521,8 +545,8 @@ lemma ι₁_cosliceModelContraction : ι₁ ≫ cosliceModelContraction x = 𝟙
   rw [← cancel_mono (cosliceModel X x).ι, Category.assoc, cosliceModelContraction_ι, ι₁_comp_assoc,
     ι₁_vertexJoinContraction, Category.comp_id, Category.id_comp]
 
-/-- The initial vertex `x`, as the vertex of `vertexJoin.op ⋙ X` given by the identity edge of
-`x`. -/
+/-- The initial vertex {lean}`x`, as the vertex of {lean}`vertexJoin.op ⋙ X` given by the identity
+edge of {lean}`x`. -/
 noncomputable def cosliceModelVertex : (cosliceModel X x : SSet.{u}) _⦋0⦌ :=
   ⟨X.map (SimplexCategory.const (vertexJoin.obj ⦋0⦌) ⦋0⦌ 0).op x, by
     rw [mem_cosliceModel_obj_iff, map_map_const_zero, SimplexCategory.const_eq_id,
@@ -555,7 +579,7 @@ lemma ι₀_cosliceModelContraction :
   exact (vertexJoinDegeneracy_app_apply (X := X) (n := n) x).trans
     (const_cosliceModelVertex_app_val x s).symm
 
-/-- Contracting the constant family at the identity of `x` gives the constant family. -/
+/-- Contracting the constant family at the identity of {lean}`x` gives the constant family. -/
 @[reassoc (attr := simp)]
 lemma lift_const_cosliceModelVertex_cosliceModelContraction {Z : SSet.{u}} (f : Z ⟶ Δ[1]) :
     lift (SSet.const (cosliceModelVertex x)) f ≫ cosliceModelContraction x =
@@ -569,9 +593,9 @@ lemma lift_const_cosliceModelVertex_cosliceModelContraction {Z : SSet.{u}} (f : 
     ((SSet.const (cosliceModelVertex x)).app _ z, f.app _ z)).trans ?_
   rw [const_cosliceModelVertex_app_val, map_map_const_zero]
 
-/-- **The contraction forgets the part of a family which is collapsed.** For a family `G` of
-simplices of `cosliceModel X x` parametrized by `Z ⊗ Δ[1]`, contracting `G (z, e)` along `e`, or the
-value `G (z, 1)` at the end of the path, gives the same result. -/
+/-- *The contraction forgets the part of a family which is collapsed.* For a family {lean}`G` of
+simplices of {lean}`cosliceModel X x` parametrized by $`Z \otimes \Delta[1]`, contracting $`G(z, e)`
+along $`e`, or the value $`G(z, 1)` at the end of the path, gives the same result. -/
 @[reassoc]
 lemma lift_snd_cosliceModelContraction {Z : SSet.{u}}
     (G : Z ⊗ Δ[1] ⟶ (cosliceModel X x : SSet.{u})) :

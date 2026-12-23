@@ -8,44 +8,48 @@ module
 public import TauCeti.AlgebraicTopology.Singular.DirectedUnion
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complement of an embedded cube is acyclic
 
-If `h : Iᵏ → Sⁿ` is an embedding of a cube into a sphere, then the complement `Sⁿ ∖ h(Iᵏ)` has
-the reduced singular homology of a point. This is the first half of Hatcher's Proposition 2B.1;
-the second half, that the complement of an embedded `k`-sphere has the reduced homology of an
-`(n - k - 1)`-sphere, follows from it by the same Mayer–Vietoris argument, and with it the
-Jordan–Brouwer separation theorem: an embedded `(n - 1)`-sphere separates `Sⁿ` into exactly two
-path components.
+If $`h : I^k \to S^n` is an embedding of a cube into a sphere, then the complement
+$`S^n \setminus h(I^k)` has the reduced singular homology of a point. This is the first half of
+Hatcher's Proposition 2B.1; the second half, that the complement of an embedded $`k`-sphere has the
+reduced homology of an $`(n - k - 1)`-sphere, follows from it by the same Mayer–Vietoris argument,
+and with it the Jordan–Brouwer separation theorem: an embedded $`(n - 1)`-sphere separates $`S^n`
+into exactly two path components.
 
-The proof works in any Hausdorff space `Y` in which the complement of every point has vanishing
-reduced homology, by induction on `k`. Write `Iᵏ⁺¹ = I × Iᵏ` and, for `s ⊆ I`, let `W s` be the
-complement of the image of the slab `s × Iᵏ`. By induction, `W {t}` is acyclic for every `t`. A
-class `α` of `W I` therefore vanishes in `W J` for every short enough interval `J` around a point,
-since a singular cycle has compact support (`TauCeti.exists_singularHomologyMap_inclusion_eq_zero`),
-and if it vanishes in `W [a, b]` and `W [b, c]` then it vanishes in `W [a, c]`, by the
-Mayer–Vietoris sequence of `W [a, c] = W [a, b] ∩ W [b, c]` inside `W {b}`
-(`TopCat.eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion`). Hatcher concludes by
-repeated bisection; here the set of `s` with `α` vanishing in `W [0, s]` is shown to be open and
-closed in `I`, hence all of it.
+The proof works in any Hausdorff space $`Y` in which the complement of every point has vanishing
+reduced homology, by induction on $`k`. Write $`I^{k+1} = I \times I^k` and, for $`s \subseteq I`,
+let $`W(s)` be the complement of the image of the slab $`s \times I^k`. By induction, $`W(\{t\})` is
+acyclic for every $`t`. A class $`\alpha` of $`W(I)` therefore vanishes in $`W(J)` for every short
+enough interval $`J` around a point, since a singular cycle has compact support
+({name}`TauCeti.exists_singularHomologyMap_inclusion_eq_zero`), and if it vanishes in $`W([a, b])`
+and $`W([b, c])` then it vanishes in $`W([a, c])`, by the Mayer–Vietoris sequence of
+$`W [a, c] = W [a, b] \cap W [b, c]` inside $`W(\{b\})`
+({name}`TopCat.eq_zero_of_comp_reducedSingularHomologyFunctor_map_inclusion`). Hatcher concludes by
+repeated bisection; here the set of $`s` with $`\alpha` vanishing in $`W([0, s])` is shown to be
+open and closed in $`I`, hence all of it.
 
 Coefficients are a module over a ring, since the compactness step is an argument about elements.
 
 ## Main results
 
-* `TauCeti.isZero_reducedSingularHomologyFunctor_compl_range_cube`: in a Hausdorff space whose
-  point complements are acyclic, the complement of an embedded cube is acyclic.
-* `TauCeti.isZero_reducedSingularHomologyFunctor_sphere_compl_range_cube`: the complement of a cube
-  embedded in the unit sphere of a real normed space is acyclic.
-* `TauCeti.isZero_reducedSingularHomologyFunctor_compl_range_closedBall`: the same for an embedded
-  closed disc, which is homeomorphic to a cube.
-* `TauCeti.isPathConnected_sphere_compl_range_closedBall`: the complement of a disc embedded in a
-  sphere is path connected.
+* {forward}`TauCeti.isZero_reducedSingularHomologyFunctor_compl_range_cube`: in a Hausdorff space
+  whose point complements are acyclic, the complement of an embedded cube is acyclic.
+* {forward}`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_compl_range_cube`: the complement
+  of a cube embedded in the unit sphere of a real normed space is acyclic.
+* {forward}`TauCeti.isZero_reducedSingularHomologyFunctor_compl_range_closedBall`: the same for an
+  embedded closed disc, which is homeomorphic to a cube.
+* {forward}`TauCeti.isPathConnected_sphere_compl_range_closedBall`: the complement of a disc
+  embedded in a sphere is path connected.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.B, Proposition 2B.1(a).
+* A. Hatcher, _Algebraic Topology_, Section 2.B, Proposition 2B.1(a).
 -/
 
 public section
@@ -66,8 +70,8 @@ variable {A : Type w} [Ring A] (M : ModuleCat.{w} A)
 
 variable {Y : Type w} {k : ℕ} (h : (Fin (k + 1) → I) → Y)
 
-/-- The complement of the image of the slab of the cube `Iᵏ⁺¹` whose first coordinate lies in
-`s`. -/
+/-- The complement of the image of the slab of the cube $`I^{k+1}` whose first coordinate lies in
+{lean}`s`. -/
 private def slabCompl (s : Set I) : Set Y := (h '' ((fun c ↦ c 0) ⁻¹' s))ᶜ
 
 variable {h}
@@ -121,7 +125,7 @@ variable [TopologicalSpace Y]
 
 variable (h) in
 /-- The map on reduced homology induced by the inclusion of the complement of the whole cube into
-the complement of the slab over `s`. -/
+the complement of the slab over {lean}`s`. -/
 private abbrev slabRestrict (n : ℕ) (s : Set I) :
     (reducedSingularHomologyFunctor M n).obj (of ↥(slabCompl h univ)) ⟶
       (reducedSingularHomologyFunctor M n).obj (of ↥(slabCompl h s)) :=
@@ -140,10 +144,10 @@ private lemma slabRestrict_apply_of_subset {n : ℕ} {s s' : Set I} (hss' : s �
 
 variable [T2Space Y]
 
-/-- **Gluing along a slice.** If a class of the complement of the cube vanishes in the
-complements of the slabs over `[0, a]` and over `[a, b]`, it vanishes in the complement of the slab
-over `[0, b]`: these two complements intersect in the third, and their union, the complement of the
-slice over `a`, is acyclic, so this is exactness of the Mayer–Vietoris sequence. -/
+/-- *Gluing along a slice.* If a class of the complement of the cube vanishes in the complements of
+the slabs over $`[0, a]` and over $`[a, b]`, it vanishes in the complement of the slab over
+$`[0, b]`: these two complements intersect in the third, and their union, the complement of the
+slice over {lean}`a`, is acyclic, so this is exactness of the Mayer–Vietoris sequence. -/
 private lemma slabRestrict_Icc_eq_zero (hc : Continuous h) (hi : Function.Injective h) {n : ℕ}
     {a b : I} (hab : a ≤ b)
     (hslice : IsZero ((reducedSingularHomologyFunctor M (n + 1)).obj (of ↥(slabCompl h {a}))))
@@ -167,9 +171,9 @@ private lemma slabRestrict_Icc_eq_zero (hc : Continuous h) (hi : Function.Inject
   · rw [← slabRestrict_apply_of_subset M (Icc_subset_Icc_right hab), ha]
   · rw [← slabRestrict_apply_of_subset M (Icc_subset_Icc_left h0a), hb]
 
-/-- **Compactness.** If the complement of the slice over `t` is acyclic, then a class of the
-complement of the cube vanishes in the complement of the slab over some interval around `t`: it
-vanishes in the complement of the slice, which is the increasing union of these complements. -/
+/-- *Compactness.* If the complement of the slice over {lean}`t` is acyclic, then a class of the
+complement of the cube vanishes in the complement of the slab over some interval around {lean}`t`:
+it vanishes in the complement of the slice, which is the increasing union of these complements. -/
 private lemma exists_slabRestrict_closedBall_eq_zero (hc : Continuous h)
     (hi : Function.Injective h) {n : ℕ} {t : I}
     (hslice : IsZero ((reducedSingularHomologyFunctor M n).obj (of ↥(slabCompl h {t}))))
@@ -192,13 +196,13 @@ private lemma exists_slabRestrict_closedBall_eq_zero (hc : Continuous h)
     (((singularHomologyFunctor _ n).obj M).map _), ← ι.naturality, ConcreteCategory.comp_apply,
     ← slabRestrict_apply_of_subset M (closedBall_subset_closedBall (Nat.one_div_le_one_div hm0))]
 
-/-- **The inductive step.** If the complement of the image of every slice `{t} × Iᵏ` of an
-embedded cube `Iᵏ⁺¹` has vanishing reduced homology, so does the complement of the whole cube.
+/-- *The inductive step.* If the complement of the image of every slice $`\{t\} \times I^k` of an
+embedded cube $`I^{k+1}` has vanishing reduced homology, so does the complement of the whole cube.
 
-By compactness, a class `α` of the complement of the cube vanishes in the complement of the slab
-over a short enough interval around any point, and by the Mayer–Vietoris sequence its vanishing
-over two adjacent intervals implies its vanishing over their union. So the set of `s` for which `α`
-vanishes over `[0, s]` is open and closed, hence all of `I`. -/
+By compactness, a class $`\alpha` of the complement of the cube vanishes in the complement of the
+slab over a short enough interval around any point, and by the Mayer–Vietoris sequence its vanishing
+over two adjacent intervals implies its vanishing over their union. So the set of $`s` for which
+$`\alpha` vanishes over $`[0, s]` is open and closed, hence all of {name}`I`. -/
 private lemma isZero_reducedSingularHomologyFunctor_slabCompl_univ (hc : Continuous h)
     (hi : Function.Injective h)
     (hslice : ∀ (t : I) (n : ℕ),
@@ -251,13 +255,14 @@ open unitInterval Metric
 
 variable {A : Type w} [Ring A] (M : ModuleCat.{w} A)
 
-/-- **The complement of an embedded cube is acyclic.** Let `Y` be a Hausdorff space in which the
+/-- *The complement of an embedded cube is acyclic.* Let {lean}`Y` be a Hausdorff space in which the
 complement of every point has vanishing reduced homology. Then the complement of the image of any
-embedding of a cube `Iᵏ` into `Y` has vanishing reduced homology, with coefficients in any module.
-Since the cube is compact and `Y` is Hausdorff, a continuous injection of it is an embedding.
+embedding of a cube $`I^k` into {lean}`Y` has vanishing reduced homology, with coefficients in any
+module. Since the cube is compact and {lean}`Y` is Hausdorff, a continuous injection of it is an
+embedding.
 
-This is Hatcher, *Algebraic Topology*, Proposition 2B.1(a), for `Y` a sphere; the proof is by
-induction on `k`, cutting the cube into slabs along its first coordinate. -/
+This is Hatcher, _Algebraic Topology_, Proposition 2B.1(a), for {lean}`Y` a sphere; the proof is by
+induction on {lean}`k`, cutting the cube into slabs along its first coordinate. -/
 theorem isZero_reducedSingularHomologyFunctor_compl_range_cube {Y : Type w} [TopologicalSpace Y]
     [T2Space Y]
     (hY : ∀ (y : Y) (n : ℕ), IsZero ((reducedSingularHomologyFunctor M n).obj (of ↥({y}ᶜ : Set Y))))
@@ -272,9 +277,10 @@ theorem isZero_reducedSingularHomologyFunctor_compl_range_cube {Y : Type w} [Top
     exact ih (hc.comp (continuous_const.finCons continuous_id))
       (hi.comp (Fin.cons_right_injective (α := fun _ ↦ I) t)) m
 
-/-- **The complement of a cube embedded in a sphere is acyclic** (Hatcher, *Algebraic Topology*,
-Proposition 2B.1(a)): for every embedding `h` of a cube `Iᵏ` into the unit sphere of a real normed
-space, the reduced singular homology of the complement of its image vanishes in every degree. -/
+/-- *The complement of a cube embedded in a sphere is acyclic* (Hatcher, _Algebraic Topology_,
+Proposition 2B.1(a)): for every embedding {lean}`h` of a cube $`I^k` into the unit sphere of a real
+normed space, the reduced singular homology of the complement of its image vanishes in every degree.
+-/
 theorem isZero_reducedSingularHomologyFunctor_sphere_compl_range_cube {E : Type w}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ} {h : (Fin k → I) → sphere (0 : E) 1}
     (hc : Continuous h) (hi : Function.Injective h) (n : ℕ) :
@@ -282,10 +288,10 @@ theorem isZero_reducedSingularHomologyFunctor_sphere_compl_range_cube {E : Type 
   isZero_reducedSingularHomologyFunctor_compl_range_cube M
     (isZero_reducedSingularHomologyFunctor_sphere_compl_singleton M) hc hi n
 
-/-- **The complement of an embedded disc is acyclic.** Let `Y` be a Hausdorff space in which the
+/-- *The complement of an embedded disc is acyclic.* Let {lean}`Y` be a Hausdorff space in which the
 complement of every point has vanishing reduced homology. Then the complement of the image of any
-continuous injection of the closed unit ball of a finite-dimensional real normed space into `Y`
-has vanishing reduced homology, with coefficients in any module. -/
+continuous injection of the closed unit ball of a finite-dimensional real normed space into
+{lean}`Y` has vanishing reduced homology, with coefficients in any module. -/
 theorem isZero_reducedSingularHomologyFunctor_compl_range_closedBall {Y : Type w}
     [TopologicalSpace Y] [T2Space Y]
     (hY : ∀ (y : Y) (n : ℕ), IsZero ((reducedSingularHomologyFunctor M n).obj (of ↥({y}ᶜ : Set Y))))
@@ -298,11 +304,11 @@ theorem isZero_reducedSingularHomologyFunctor_compl_range_closedBall {Y : Type w
   exact isZero_reducedSingularHomologyFunctor_compl_range_cube M hY (hc.comp g.continuous)
     (hi.comp g.injective) n
 
-/-- **The complement of a disc embedded in a sphere is path connected.** For every continuous
-injection `h` of the closed unit ball of a finite-dimensional real normed space into the unit
-sphere of a real normed space, the complement of the image of `h`, when nonempty, is path
+/-- *The complement of a disc embedded in a sphere is path connected.* For every continuous
+injection {lean}`h` of the closed unit ball of a finite-dimensional real normed space into the unit
+sphere of a real normed space, the complement of the image of {lean}`h`, when nonempty, is path
 connected. Its reduced zeroth homology, which counts its path components but one, vanishes by
-`TauCeti.isZero_reducedSingularHomologyFunctor_compl_range_closedBall`. -/
+{name}`TauCeti.isZero_reducedSingularHomologyFunctor_compl_range_closedBall`. -/
 theorem isPathConnected_sphere_compl_range_closedBall {F : Type w} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {h : closedBall (0 : E) 1 → sphere (0 : F) 1} (hc : Continuous h) (hi : Function.Injective h)

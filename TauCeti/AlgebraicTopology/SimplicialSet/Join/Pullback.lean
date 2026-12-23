@@ -7,14 +7,17 @@ module
 
 public import TauCeti.CategoryTheory.Subfunctor.Pullback
 public import TauCeti.AlgebraicTopology.SimplicialSet.Join.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of simplicial joins
 
-Joining two pullback squares produces a pullback square (`SSet.join.isPullback_map`). The
+Joining two pullback squares produces a pullback square ({forward}`SSet.join.isPullback_map`). The
 square formed by a map of joins and either factor inclusion is also a pullback
-(`SSet.join.isPullback_inl_map`, `SSet.join.isPullback_inr_map`). These identify the factors
-of a join as pullbacks of the factors in its base, including when the base is a join of
+({forward}`SSet.join.isPullback_inl_map`, {forward}`SSet.join.isPullback_inr_map`). These identify
+the factors of a join as pullbacks of the factors in its base, including when the base is a join of
 standard simplices.
 
 There is no monomorphism or quasicategory hypothesis on the component maps. The construction
@@ -23,7 +26,7 @@ lift problems on vertex fibres.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, §1.2.8 (the simplicial join).
+* J. Lurie, _Higher Topos Theory_, §1.2.8 (the simplicial join).
 -/
 
 public section

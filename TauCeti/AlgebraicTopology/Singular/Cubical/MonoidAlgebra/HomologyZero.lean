@@ -14,6 +14,9 @@ public import TauCeti.Topology.PathSpace.Moore.Comparison.FundamentalGroup
 public import Mathlib.Algebra.Ring.TransferInstance
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeroth homology of the Moore loop algebra
@@ -25,23 +28,28 @@ second classification of boundaries.
 
 The point chain of a Moore loop is sent to the basis element indexed by the inverse of its
 fixed-interval homotopy class. This is the multiplicative convention forced by Mathlib's
-`FundamentalGroup.mul_def`: categorical multiplication traverses the right factor first.
+{name}`FundamentalGroup.mul_def`: categorical multiplication traverses the right factor first.
 The Pontryagin product still concatenates loops in traversal order.
 
-The unital Pontryagin algebra structure on `loopHomologyZero` preserves its original module
-structure. `loopHomologyZeroAlgEquiv` identifies it with the group algebra, and
-`loopHomologyZeroπ_mul` and `loopHomologyZeroπ_one` identify the actual chain product and unit
-with the homology operations. The projection `loopZeroChainToGroupAlgebra` of zero chains is
-surjective, and its kernel is exactly the boundaries (`loopZeroChainToGroupAlgebra_eq_zero_iff`).
+The unital Pontryagin algebra structure on
+{forward (full := TauCeti.loopHomologyZero)}`loopHomologyZero` preserves its original module
+structure. {forward (full := TauCeti.loopHomologyZeroAlgEquiv)}`loopHomologyZeroAlgEquiv` identifies
+it with the group algebra, and
+{forward (full := TauCeti.loopHomologyZeroπ_mul)}`loopHomologyZeroπ_mul` and
+{forward (full := TauCeti.loopHomologyZeroπ_one)}`loopHomologyZeroπ_one` identify the actual chain
+product and unit with the homology operations. The projection
+{forward (full := TauCeti.loopZeroChainToGroupAlgebra)}`loopZeroChainToGroupAlgebra` of zero chains
+is surjective, and its kernel is exactly the boundaries
+({forward (full := TauCeti.loopZeroChainToGroupAlgebra_eq_zero_iff)}`loopZeroChainToGroupAlgebra_eq_zero_iff`).
 When the fundamental group is trivial, every zero chain of augmentation zero is a boundary
-(`loopZeroChain_mem_range_boundary_of_augment_eq_zero`), and the zeroth homology is free of rank
-one on the unit (`bijective_smul_one_loopHomologyZero`).
-This supplies the algebraic bridge from loop chains to classical
-local coefficients. References: W. S. Massey, *Singular Homology Theory*,
-Chapter VII; Barraud--Damian--Humilière--Oancea, *Floer homology with DG coefficients*, §2.2,
-https://arxiv.org/html/2404.07953v3#S2.SS2.
-The formal construction reuses `TopCat.singularHomology₀Iso` and
-`ModuleCat.finsuppCoconeIsColimit`.
+({forward (full := TauCeti.loopZeroChain_mem_range_boundary_of_augment_eq_zero)}`loopZeroChain_mem_range_boundary_of_augment_eq_zero`),
+and the zeroth homology is free of rank one on the unit
+({forward (full := TauCeti.bijective_smul_one_loopHomologyZero)}`bijective_smul_one_loopHomologyZero`).
+This supplies the algebraic bridge from loop chains to classical local coefficients. References: W.
+S. Massey, _Singular Homology Theory_, Chapter VII; Barraud--Damian--Humilière--Oancea, _Floer
+homology with DG coefficients_, §2.2, https://arxiv.org/html/2404.07953v3#S2.SS2. The formal
+construction reuses {name}`TopCat.singularHomology₀Iso` and
+{name}`ModuleCat.finsuppCoconeIsColimit`.
 -/
 
 public section
@@ -56,12 +64,12 @@ namespace TauCeti
 
 variable (X : Type u) [TopologicalSpace X] (x : X) (R : Type u) [CommRing R]
 
-/-- Cubical homology of the Moore loop space in degree zero, with coefficients in `R`. -/
+/-- Cubical homology of the Moore loop space in degree zero, with coefficients in {lean}`R`. -/
 abbrev loopHomologyZero : ModuleCat R :=
   ((normalizedCubicalChainComplex R).obj (TopCat.of (MooreLoopSpace X x))).homology 0
 
-/-- The identification of cubical `H₀(ΩX; R)` with `R[π₁(X, x)]`. Its convention on generators
-is the inverse path class, so it preserves traversal-order Pontryagin multiplication. -/
+/-- The identification of cubical $`H_0(\Omega X; R)` with $`R[\pi_1(X, x)]`. Its convention on
+generators is the inverse path class, so it preserves traversal-order Pontryagin multiplication. -/
 def loopHomologyZeroIso :
     loopHomologyZero X x R ≅ ModuleCat.of R (MonoidAlgebra R (FundamentalGroup X x)) :=
   (singularCubicalHomologyIso R (TopCat.of (MooreLoopSpace X x)) 0).symm ≪≫
@@ -87,8 +95,9 @@ def loopZeroChainToGroupAlgebra :
 
 variable {X x R}
 
-/-- The class of a zero chain is its class in the homology of the normalized cubical chain
-complex, through the identification `cycles₀Iso` of the zero cycles with the zero chains. -/
+/-- The class of a zero chain is its class in the homology of the normalized cubical chain complex,
+through the identification {name}`ChainComplex.cycles₀Iso` of the zero cycles with the zero chains.
+-/
 theorem loopHomologyZeroπ_apply (a : NormalizedCubicalChain (MooreLoopSpace X x) R 0) :
     loopHomologyZeroπ X x R a =
       (((normalizedCubicalChainComplex R).obj (TopCat.of (MooreLoopSpace X x))).homologyπ 0).hom
@@ -218,7 +227,7 @@ theorem loopZeroChainToGroupAlgebra_boundary
       (NormalizedCubicalChain.boundary (MooreLoopSpace X x) R 0 a) = 0 := by
   simp [loopZeroChainToGroupAlgebra, loopHomologyZeroπ_boundary]
 
-/-- **A zero chain of Moore loops has zero homology class exactly when it is a boundary.** -/
+/-- *A zero chain of Moore loops has zero homology class exactly when it is a boundary.* -/
 theorem loopHomologyZeroπ_eq_zero_iff (a : NormalizedCubicalChain (MooreLoopSpace X x) R 0) :
     loopHomologyZeroπ X x R a = 0 ↔
       a ∈ LinearMap.range (NormalizedCubicalChain.boundary (MooreLoopSpace X x) R 0) := by
@@ -235,8 +244,8 @@ theorem loopHomologyZeroπ_eq_zero_iff (a : NormalizedCubicalChain (MooreLoopSpa
   rw [HomologicalComplex.toCycles_i, HomologicalComplex.iCyclesIso_inv_hom_id] at h
   exact h
 
-/-- **A zero chain of Moore loops lies in the kernel of the projection to the group algebra exactly
-when it is a boundary.** -/
+/-- *A zero chain of Moore loops lies in the kernel of the projection to the group algebra exactly
+when it is a boundary.* -/
 theorem loopZeroChainToGroupAlgebra_eq_zero_iff
     (a : NormalizedCubicalChain (MooreLoopSpace X x) R 0) :
     loopZeroChainToGroupAlgebra X x R a = 0 ↔
@@ -244,8 +253,8 @@ theorem loopZeroChainToGroupAlgebra_eq_zero_iff
   rw [← loopHomologyZeroπ_eq_zero_iff, ← loopHomologyZeroIso_hom_π]
   exact (loopHomologyZeroIso X x R).toLinearEquiv.map_eq_zero_iff
 
-/-- **A zero chain of Moore loops of augmentation zero is a boundary when the fundamental group is
-trivial**, for instance over a simply connected space: the Moore loops then form a path connected
+/-- *A zero chain of Moore loops of augmentation zero is a boundary when the fundamental group is
+trivial*, for instance over a simply connected space: the Moore loops then form a path connected
 space. -/
 theorem loopZeroChain_mem_range_boundary_of_augment_eq_zero [Subsingleton (FundamentalGroup X x)]
     {a : NormalizedCubicalChain (MooreLoopSpace X x) R 0}
@@ -303,11 +312,11 @@ theorem loopZeroChainToGroupAlgebra_one :
 
 variable (X x R)
 
-/-- The unital Pontryagin ring on actual cubical zeroth homology. Only multiplication, the unit,
-and their powers and casts are transported through the linear comparison; the existing
-homology addition, negation and scalar action are preserved. The equations
-`loopHomologyZeroπ_mul` and `loopHomologyZeroπ_one` identify this structure with the product
-and unit induced by Moore-loop chains, rather than an independently chosen ring structure. -/
+/-- The unital Pontryagin ring on actual cubical zeroth homology. Only multiplication, the unit, and
+their powers and casts are transported through the linear comparison; the existing homology
+addition, negation and scalar action are preserved. The equations {forward}`loopHomologyZeroπ_mul`
+and {forward}`loopHomologyZeroπ_one` identify this structure with the product and unit induced by
+Moore-loop chains, rather than an independently chosen ring structure. -/
 instance loopHomologyZeroRing : Ring (loopHomologyZero X x R) := by
   let e := (loopHomologyZeroIso X x R).toLinearEquiv
   letI : Mul (loopHomologyZero X x R) := e.toEquiv.mul
@@ -330,9 +339,9 @@ instance loopHomologyZeroAlgebra : Algebra R (loopHomologyZero X x R) := by
     (fun r a b ↦ e.injective (by rw [hmul, e.map_smul, e.map_smul, hmul, smul_mul_assoc]))
     (fun r a b ↦ e.injective (by rw [hmul, e.map_smul, e.map_smul, hmul, mul_smul_comm]))
 
-/-- The unital algebra identification `H₀(ΩX; R) ≃ₐ[R] R[π₁(X, x)]`, using inverse path
-classes to reconcile traversal-order Pontryagin multiplication with Mathlib's group convention.
-Its underlying linear equivalence is exactly `loopHomologyZeroIso`. -/
+/-- The unital algebra identification $`H_0(\Omega X; R) \simeq_{R\text{-alg}} R[\pi_1(X, x)]`,
+using inverse path classes to reconcile traversal-order Pontryagin multiplication with Mathlib's
+group convention. Its underlying linear equivalence is exactly {name}`loopHomologyZeroIso`. -/
 def loopHomologyZeroAlgEquiv :
     loopHomologyZero X x R ≃ₐ[R] MonoidAlgebra R (FundamentalGroup X x) :=
   AlgEquiv.ofLinearEquiv (loopHomologyZeroIso X x R).toLinearEquiv
@@ -355,7 +364,7 @@ theorem loopHomologyZeroAlgEquiv_π
   rfl
 
 /-- The product on homology is represented by the actual Pontryagin product on zero chains.
-Surjectivity of `loopHomologyZeroπ` makes this equation characterize the homology product. -/
+Surjectivity of {name}`loopHomologyZeroπ` makes this equation characterize the homology product. -/
 @[simp]
 theorem loopHomologyZeroπ_mul
     (a b : NormalizedCubicalChain (MooreLoopSpace X x) R 0) :
@@ -373,9 +382,9 @@ theorem loopHomologyZeroπ_one :
   apply (loopHomologyZeroAlgEquiv X x R).injective
   rw [map_one, loopHomologyZeroAlgEquiv_π, loopZeroChainToGroupAlgebra_one]
 
-/-- **`H₀` of the Moore loops is free of rank one on the unit when the fundamental group is
-trivial**: if `π₁(X, x)` is trivial, for instance if `X` is simply connected, `r ↦ r • 1` is a
-bijection `R ≃ H₀(Ω_x X; R)`. -/
+/-- *$`H_0` of the Moore loops is free of rank one on the unit when the fundamental group is
+trivial*: if $`\pi_1(X, x)` is trivial, for instance if {lean}`X` is simply connected,
+$`r \mapsto r \cdot 1` is a bijection $`R \simeq H_0(\Omega_x X; R)`. -/
 theorem bijective_smul_one_loopHomologyZero [Subsingleton (FundamentalGroup X x)] :
     Function.Bijective fun r : R ↦ r • (1 : loopHomologyZero X x R) := by
   -- `H₀(ΩX; R) ≃ R[π₁(X, x)] ≃ R`, sending the unit to `1`.

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.PrismRealization
 
+set_option doc.verso true
+
 /-!
 # Relative homotopies and the realization–singular adjunction
 
@@ -15,14 +17,14 @@ fixed on the image of that subcomplex's realization. Conversely, for maps into a
 singular simplicial set the realization–singular adjunction detects relative
 homotopies. The prescribed subcomplex map need not be constant.
 
-These comparisons use Mathlib's `SSet.RelativeMorphism.Homotopy` and
-`ContinuousMap.HomotopyRel`, with the actual realization of the inclusion as the
+These comparisons use Mathlib's {name}`SSet.RelativeMorphism.Homotopy` and
+{name}`ContinuousMap.HomotopyRel`, with the actual realization of the inclusion as the
 relative locus. They allow simplicial and continuous representatives with fixed
 boundary data to be compared before passing to homotopy classes.
 
 The construction extends the prism comparison of
-`TauCeti.AlgebraicTopology.SimplicialSet.PrismRealization` and Mathlib's
-`TopCat.Homotopy.toSSet` to prescribed subcomplex maps.
+{module}`TauCeti.AlgebraicTopology.SimplicialSet.PrismRealization` and Mathlib's
+{name}`TopCat.Homotopy.toSSet` to prescribed subcomplex maps.
 -/
 
 public noncomputable section
@@ -102,7 +104,7 @@ lemma toTopHomEquiv_symm_apply_map
 
 /-- A continuous homotopy of adjoint maps fixed on the realization of the source subcomplex
 determines a relative simplicial homotopy into the singular complex. Its underlying cylinder map
-is that of `SSet.Homotopy.ofTop`. -/
+is that of {name}`SSet.Homotopy.ofTop`. -/
 def Homotopy.ofTop {f g : RelativeMorphism A B φ}
     (H : ((sSetTopAdj.homEquiv _ _).symm f.map).hom.HomotopyRel
       ((sSetTopAdj.homEquiv _ _).symm g.map).hom (Set.range (SSet.toTop.map A.ι))) :

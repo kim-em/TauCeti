@@ -8,30 +8,34 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.Geometry.Convex.ConvexSpace.SimplexHorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular simplicial set of a space is a Kan complex
 
-For a topological space `X`, every horn in the singular simplicial set `TopCat.toSSet.obj X` has a
-filler, so `TopCat.toSSet.obj X` is a Kan complex (`TopCat.kanComplex_toSSet_obj`).
+For a topological space $`X`, every horn in the singular simplicial set
+{forward_lean}`TopCat.toSSet.obj X` has a filler, so {forward_lean}`TopCat.toSSet.obj X` is a Kan
+complex ({forward}`TopCat.kanComplex_toSSet_obj`).
 
-By Mathlib's criterion `SSet.KanComplex.iff`, a horn `Λ[n + 1, i] ⟶ TopCat.toSSet.obj X` is a
-family of singular `n`-simplices of `X`, one for each face `j ≠ i`, whose faces agree as the
-simplicial identities require.  Their underlying continuous maps are then defined on the facets of
-the topological horn opposite the vertex `i`, and they agree wherever two of those facets meet,
-since two facets meet in a codimension-two face
-(`Convexity.StdSimplex.exists_map_succAbove_of_map_succAbove_eq`).  They therefore glue to a
-continuous map on the topological horn, and composing with a retraction of the topological
-simplex onto its horn extends it to the whole simplex
-(`Convexity.StdSimplex.exists_continuousMap_comp_faceInclusion`).  This extension is a singular
-`(n + 1)`-simplex filling the horn.
+By Mathlib's criterion {name}`SSet.KanComplex.iff`, a horn
+$`\Lambda[n + 1, i] \to \operatorname{Sing}(X)` is a family of singular $`n`-simplices of $`X`, one
+for each face $`j \ne i`, whose faces agree as the simplicial identities require. Their underlying
+continuous maps are then defined on the facets of the topological horn opposite the vertex $`i`, and
+they agree wherever two of those facets meet, since two facets meet in a codimension-two face
+({name}`Convexity.StdSimplex.exists_map_succAbove_of_map_succAbove_eq`). They therefore glue to a
+continuous map on the topological horn, and composing with a retraction of the topological simplex
+onto its horn extends it to the whole simplex
+({name}`Convexity.StdSimplex.exists_continuousMap_comp_faceInclusion`). This extension is a singular
+$`(n + 1)`-simplex filling the horn.
 
 The Kan condition is what makes the combinatorial homotopy groups of the simplicial set
-`TopCat.toSSet.obj X` available, to be compared with the homotopy groups of `X`.
+{forward_lean}`TopCat.toSSet.obj X` available, to be compared with the homotopy groups of $`X`.
 
 ## References
 
-* J. P. May, *Simplicial Objects in Algebraic Topology*, University of Chicago Press, 1967,
+* J. P. May, _Simplicial Objects in Algebraic Topology_, University of Chicago Press, 1967,
   Chapter I, for Kan complexes and the singular complex of a space as the basic example.
 -/
 

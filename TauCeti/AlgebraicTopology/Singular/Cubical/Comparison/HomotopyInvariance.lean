@@ -7,39 +7,42 @@ module
 
 public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of cubical singular chains
 
 Homotopic maps induce chain homotopic maps of normalized cubical chains
-(`TopCat.Homotopy.normalizedCubicalChainComplexMap`), so a homotopy equivalence of spaces induces a
-chain homotopy equivalence of normalized cubical chain complexes
-(`ContinuousMap.HomotopyEquiv.normalizedCubicalChainComplexHomotopyEquiv`), in particular a
+({forward}`TopCat.Homotopy.normalizedCubicalChainComplexMap`), so a homotopy equivalence of spaces
+induces a chain homotopy equivalence of normalized cubical chain complexes
+({forward}`ContinuousMap.HomotopyEquiv.normalizedCubicalChainComplexHomotopyEquiv`), in particular a
 quasi-isomorphism.
 
 As the design of the comparison prescribes, this is not proved again on cubes: it is transported
 from the homotopy invariance of simplicial singular chains through the natural chain homotopy
-equivalence `TauCeti.cubicalSingularHomotopyEquiv`.  If `f` and `g` are homotopic, then, writing
-`φ` and `ψ` for the comparison maps,
-`N(f) ≃ φ ψ N(f) = φ S(f) ψ ≃ φ S(g) ψ = φ ψ N(g) ≃ N(g)`.
+equivalence {name}`TauCeti.cubicalSingularHomotopyEquiv`. If $`f` and $`g` are homotopic, then,
+writing $`\varphi` and $`\psi` for the comparison maps,
+$`N(f) \simeq \varphi \psi N(f) = \varphi S(f) \psi \simeq \varphi S(g) \psi = \varphi \psi N(g) \simeq N(g)`.
 
 ## Main definitions
 
-* `TopCat.Homotopy.normalizedCubicalChainComplexMap`: the chain homotopy between the maps of
-  normalized cubical chains induced by homotopic maps.
-* `ContinuousMap.HomotopyEquiv.normalizedCubicalChainComplexHomotopyEquiv`: the chain homotopy
-  equivalence induced by a homotopy equivalence.
+* {forward}`TopCat.Homotopy.normalizedCubicalChainComplexMap`: the chain homotopy between the maps
+  of normalized cubical chains induced by homotopic maps.
+* {forward}`ContinuousMap.HomotopyEquiv.normalizedCubicalChainComplexHomotopyEquiv`: the chain
+  homotopy equivalence induced by a homotopy equivalence.
 
 ## Main results
 
-* `TopCat.Homotopy.congr_homologyMap_normalizedCubicalChainComplex`: homotopic maps induce the same
-  map on cubical homology.
-* `ContinuousMap.HomotopyEquiv.quasiIso_normalizedCubicalChainComplex_map`: a homotopy
+* {forward}`TopCat.Homotopy.congr_homologyMap_normalizedCubicalChainComplex`: homotopic maps induce
+  the same map on cubical homology.
+* {forward}`ContinuousMap.HomotopyEquiv.quasiIso_normalizedCubicalChainComplex_map`: a homotopy
   equivalence induces a quasi-isomorphism of normalized cubical chains.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -64,7 +67,7 @@ private theorem comp_normalizedCubicalChainComplex_map (f : X ⟶ Y) :
       (cubicalToSingular k).app X ≫ (singularChains k).map f ≫ (singularToCubical k).app Y := by
   rw [Category.assoc, ← (singularToCubical k).naturality]
 
-/-- **Homotopic maps induce chain homotopic maps of normalized cubical chains.** -/
+/-- *Homotopic maps induce chain homotopic maps of normalized cubical chains.* -/
 def normalizedCubicalChainComplexMap (H : TopCat.Homotopy f g) (k : Type u) [Ring k] :
     _root_.Homotopy ((normalizedCubicalChainComplex k).map f)
       ((normalizedCubicalChainComplex k).map g) :=
@@ -88,8 +91,8 @@ namespace ContinuousMap.HomotopyEquiv
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
 variable (k) in
-/-- **A homotopy equivalence induces a chain homotopy equivalence of normalized cubical
-chains.** -/
+/-- *A homotopy equivalence induces a chain homotopy equivalence of normalized cubical
+chains.* -/
 def normalizedCubicalChainComplexHomotopyEquiv (e : X ≃ₕ Y) :
     _root_.HomotopyEquiv ((normalizedCubicalChainComplex k).obj (TopCat.of X))
       ((normalizedCubicalChainComplex k).obj (TopCat.of Y)) where
@@ -118,7 +121,7 @@ theorem normalizedCubicalChainComplexHomotopyEquiv_inv (e : X ≃ₕ Y) :
       (normalizedCubicalChainComplex k).map (TopCat.ofHom e.invFun) :=
   (rfl)
 
-/-- **A homotopy equivalence induces a quasi-isomorphism of normalized cubical chains.** -/
+/-- *A homotopy equivalence induces a quasi-isomorphism of normalized cubical chains.* -/
 theorem quasiIso_normalizedCubicalChainComplex_map (e : X ≃ₕ Y) :
     QuasiIso ((normalizedCubicalChainComplex k).map (TopCat.ofHom e.toFun)) :=
   inferInstanceAs (QuasiIso (normalizedCubicalChainComplexHomotopyEquiv k e).hom)

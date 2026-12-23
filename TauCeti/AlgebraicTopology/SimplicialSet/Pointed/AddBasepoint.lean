@@ -12,24 +12,31 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Basic
 import Mathlib.AlgebraicTopology.SimplicialSet.Monomorphisms
 -- The degreewise formulas below compute through the native undercategory presentation.
 import all TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoining a disjoint basepoint to a simplicial set
 
-The functor `K ↦ K₊` adjoins a disjoint basepoint degreewise to a simplicial set. It is left
-adjoint to forgetting the basepoint of a pointed simplicial set: based maps `K₊ ⟶ X` are the
-same as unpointed maps `K ⟶ X`.
+The functor $`K \mapsto K_+` adjoins a disjoint basepoint degreewise to a simplicial set. It is left
+adjoint to forgetting the basepoint of a pointed simplicial set: based maps $`K_+ \longrightarrow X`
+are the same as unpointed maps $`K \longrightarrow X`.
 
-On underlying simplicial sets, the naturality square of the adjunction unit `K ⟶ K₊` is a
-pushout square (`PointedSSet.isPushout_addBasepointForgetAdjunction_unit`). Consequently,
-adjoining a disjoint basepoint preserves every morphism property of simplicial sets that is
-stable under cobase change, such as monomorphisms and anodyne extensions.
+On underlying simplicial sets, the naturality square of the adjunction unit $`K \longrightarrow K_+`
+is a pushout square
+({forward (full := TauCeti.PointedSSet.isPushout_addBasepointForgetAdjunction_unit)}`PointedSSet.isPushout_addBasepointForgetAdjunction_unit`).
+Consequently, adjoining a disjoint basepoint preserves every morphism property of simplicial sets
+that is stable under cobase change, such as monomorphisms and anodyne extensions.
 
 ## Main definitions
 
-* `PointedSSet.addBasepoint`: adjoin a disjoint basepoint to a simplicial set.
-* `PointedSSet.addBasepointHomEquiv`: based maps from `K₊` are unpointed maps from `K`.
-* `PointedSSet.addBasepointForgetAdjunction`: the adjunction `(-)₊ ⊣ forget`.
+* {forward (full := TauCeti.PointedSSet.addBasepoint)}`PointedSSet.addBasepoint`: adjoin a disjoint
+  basepoint to a simplicial set.
+* {forward (full := TauCeti.PointedSSet.addBasepointHomEquiv)}`PointedSSet.addBasepointHomEquiv`:
+  based maps from $`K_+` are unpointed maps from $`K`.
+* {forward (full := TauCeti.PointedSSet.addBasepointForgetAdjunction)}`PointedSSet.addBasepointForgetAdjunction`:
+  the adjunction $`(-)_+ \dashv \operatorname{forget}`.
 -/
 
 public section
@@ -94,7 +101,7 @@ lemma addBasepoint_map_right_app_some {K L : SSet.{u}} (f : K ⟶ L)
     (addBasepoint.map f).right.app n (some x) = some (f.app n x) :=
   (rfl)
 
-/-- Based maps from `K₊` are the same as unpointed maps from `K`. -/
+/-- Based maps from $`K_+` are the same as unpointed maps from {lean}`K`. -/
 def addBasepointHomEquiv (K : SSet.{u}) (X : PointedSSet.{u}) :
     (addBasepoint.obj K ⟶ X) ≃ (K ⟶ X.right) where
   toFun f :=
@@ -138,15 +145,15 @@ lemma addBasepointHomEquiv_symm_app_some {K : SSet.{u}} {X : PointedSSet.{u}}
     ((addBasepointHomEquiv K X).symm f).right.app n (some x) = f.app n x :=
   (rfl)
 
-/-- `addBasepointHomEquiv` is natural in the source: precomposition with `g` corresponds to
-precomposition with `g₊`. -/
+/-- {name}`addBasepointHomEquiv` is natural in the source: precomposition with {lean}`g` corresponds
+to precomposition with $`g_+`. -/
 lemma addBasepointHomEquiv_map_comp {K' K : SSet.{u}} {X : PointedSSet.{u}} (g : K' ⟶ K)
     (f : addBasepoint.obj K ⟶ X) :
     addBasepointHomEquiv K' X (addBasepoint.map g ≫ f) = g ≫ addBasepointHomEquiv K X f :=
   (rfl)
 
-/-- `addBasepointHomEquiv` is natural in the target: postcomposition with `g` corresponds to
-postcomposition with its underlying map. -/
+/-- {name}`addBasepointHomEquiv` is natural in the target: postcomposition with {lean}`g`
+corresponds to postcomposition with its underlying map. -/
 lemma addBasepointHomEquiv_comp {K : SSet.{u}} {X Y : PointedSSet.{u}}
     (f : addBasepoint.obj K ⟶ X) (g : X ⟶ Y) :
     addBasepointHomEquiv K Y (f ≫ g) = addBasepointHomEquiv K X f ≫ g.right :=
@@ -166,7 +173,8 @@ def addBasepointForgetAdjunction :
         ext n x
         cases x <;> rfl }
 
-/-- The hom-set bijection of `(-)₊ ⊣ forget` is `addBasepointHomEquiv`. -/
+/-- The hom-set bijection of $`(-)_+ \dashv \operatorname{forget}` is {name}`addBasepointHomEquiv`.
+-/
 lemma addBasepointForgetAdjunction_homEquiv (K : SSet.{u}) (X : PointedSSet.{u}) :
     addBasepointForgetAdjunction.homEquiv K X = addBasepointHomEquiv K X := by
   rw [addBasepointForgetAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
@@ -180,7 +188,8 @@ of all sizes. -/
 instance : forgetBasepoint.{u}.IsRightAdjoint :=
   addBasepointForgetAdjunction.isRightAdjoint
 
-/-- The unit `K ⟶ K₊` of `(-)₊ ⊣ forget` sends every simplex `x` to `some x`. -/
+/-- The unit $`K \longrightarrow K_+` of $`(-)_+ \dashv \operatorname{forget}` sends every simplex
+{lean}`x` to {lean}`some x`. -/
 @[simp]
 lemma addBasepointForgetAdjunction_unit_app_app (K : SSet.{u}) (n : SimplexCategoryᵒᵖ)
     (x : K.obj n) :
@@ -188,9 +197,9 @@ lemma addBasepointForgetAdjunction_unit_app_app (K : SSet.{u}) (n : SimplexCateg
   rw [addBasepointForgetAdjunction, Adjunction.mkOfHomEquiv_unit_app]
   rfl
 
-/-- For any map `f : K ⟶ L` of simplicial sets, the naturality square of the unit `K ⟶ K₊`
-is a pushout square on underlying simplicial sets: `L₊` is obtained from `L` and `K₊` by
-attaching the disjoint basepoint along `K`. -/
+/-- For any map $`f : K \longrightarrow L` of simplicial sets, the naturality square of the unit
+$`K \longrightarrow K_+` is a pushout square on underlying simplicial sets: $`L_+` is obtained from
+{lean}`L` and $`K_+` by attaching the disjoint basepoint along {lean}`K`. -/
 lemma isPushout_addBasepointForgetAdjunction_unit {K L : SSet.{u}} (f : K ⟶ L) :
     IsPushout f (addBasepointForgetAdjunction.unit.app K)
       (addBasepointForgetAdjunction.unit.app L) (addBasepoint.map f).right where

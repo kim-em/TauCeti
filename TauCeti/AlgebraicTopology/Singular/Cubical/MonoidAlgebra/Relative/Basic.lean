@@ -7,50 +7,53 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.DGAlgebra
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative classes in the algebra of cubical chains
 
-For a subspace `A` of a space `X`, this file expresses in the algebra of normalized cubical chains
-`TauCeti.normalizedCubicalChainAlgebra X k` that an element represents a class of the relative
-cubical homology `Hₙ(X, A)`, or a class of the cubical homology `Hₘ(A)` of the subspace. The
-prescribed-boundary lift `TopPair.exists_boundary_eq_of_cubicalHomologyδ_eq` becomes
-`TauCeti.IsRepresentingCycle.exists_isRepresentingChain`: if `b` is a cycle of `A` representing
-the image of `μ ∈ Hₘ₊₁(X, A)` under the connecting morphism, some chain representing `μ` has
-differential `b`.
+For a subspace $`A` of a space $`X`, this file expresses in the algebra of normalized cubical chains
+{name}`TauCeti.normalizedCubicalChainAlgebra` of $`X` and $`k` that an element represents a class of
+the relative cubical homology $`H_n(X, A)`, or a class of the cubical homology $`H_m(A)` of the
+subspace. The prescribed-boundary lift {name}`TopPair.exists_boundary_eq_of_cubicalHomologyδ_eq`
+becomes {forward}`TauCeti.IsRepresentingCycle.exists_isRepresentingChain`: if $`b` is a cycle of
+$`A` representing the image of $`\mu \in H_{m+1}(X, A)` under the connecting morphism, some chain
+representing $`\mu` has differential $`b`.
 
 ## Main definitions
 
-* `TauCeti.IsRepresentingChain`: an element of the algebra of normalized cubical chains is a
-  chain of dimension `n` which is a relative cycle with a given class of `Hₙ(X, A)`.
-* `TauCeti.IsRepresentingCycle`: an element is the image of an `m`-cycle of `A` with a given
-  class of `Hₘ(A)`.
+* {forward}`TauCeti.IsRepresentingChain`: an element of the algebra of normalized cubical chains is
+  a chain of dimension $`n` which is a relative cycle with a given class of $`H_n(X, A)`.
+* {forward}`TauCeti.IsRepresentingCycle`: an element is the image of an $`m`-cycle of $`A` with a
+  given class of $`H_m(A)`.
 
 ## Main results
 
-* `TauCeti.cubicalChainDifferential_lof_iCycles`,
-  `TauCeti.exists_iCycles_eq_of_cubicalChainDifferential_lof_eq_zero`,
-  `TauCeti.exists_iCycles_eq_of_mem_cubicalChainGrading`: the cycles of the normalized cubical
-  chain complex of a space are the homogeneous elements of the algebra of cubical chains with
-  differential zero.
-* `TauCeti.exists_isRepresentingChain`: every relative class is represented.
-* `TauCeti.IsRepresentingChain.map`: the push-forward of a representing chain along a map of
-  pairs represents the image of the class.
-* `TauCeti.IsRepresentingChain.sub_cubicalChainDifferential_add`: a representing chain changed by
-  a boundary and by a chain of `A` represents the same class.
-* `TauCeti.IsRepresentingCycle.exists_isRepresentingChain`: a relative class is represented by a
-  chain with a prescribed boundary.
-* `TauCeti.IsRepresentingChain.exists_cubicalChainDifferential_eq_sub_add`: when
-  `Hₙ(X) → Hₙ(X, A)` is injective, a cycle `a - a' + b` with `a`, `a'` representing the same
-  relative class and `b` a chain of `A` is a boundary.
-* `TauCeti.exists_forall_cubicalChainDifferential_eq_and_isRepresentingChain`: under the gluing
-  condition, a family of chains with prescribed boundaries representing prescribed relative
-  classes exists, when the prescribed boundary of each chain only depends on the chains of
-  smaller dimension.
-* `TauCeti.exists_forall_cubicalChainDifferential_eq_of_injective`: when the prescribed
-  boundaries are cycles `a - a' + b` with `a`, `a'` representing the same relative class and `b`
-  a chain of the subspace, and the maps `Hₙ(X) → Hₙ(X, A)` are injective, a family of chains with
-  these boundaries exists.
+* {forward}`TauCeti.cubicalChainDifferential_lof_iCycles`,
+  {forward}`TauCeti.exists_iCycles_eq_of_cubicalChainDifferential_lof_eq_zero`,
+  {forward}`TauCeti.exists_iCycles_eq_of_mem_cubicalChainGrading`: the cycles of the normalized
+  cubical chain complex of a space are the homogeneous elements of the algebra of cubical chains
+  with differential zero.
+* {forward}`TauCeti.exists_isRepresentingChain`: every relative class is represented.
+* {forward}`TauCeti.IsRepresentingChain.map`: the push-forward of a representing chain along a map
+  of pairs represents the image of the class.
+* {forward}`TauCeti.IsRepresentingChain.sub_cubicalChainDifferential_add`: a representing chain
+  changed by a boundary and by a chain of $`A` represents the same class.
+* {forward}`TauCeti.IsRepresentingCycle.exists_isRepresentingChain`: a relative class is represented
+  by a chain with a prescribed boundary.
+* {forward}`TauCeti.IsRepresentingChain.exists_cubicalChainDifferential_eq_sub_add`: when
+  $`H_n(X) \to H_n(X, A)` is injective, a cycle $`a - a' + b` with $`a`, $`a'` representing the same
+  relative class and $`b` a chain of $`A` is a boundary.
+* {forward}`TauCeti.exists_forall_cubicalChainDifferential_eq_and_isRepresentingChain`: under the
+  gluing condition, a family of chains with prescribed boundaries representing prescribed relative
+  classes exists, when the prescribed boundary of each chain only depends on the chains of smaller
+  dimension.
+* {forward}`TauCeti.exists_forall_cubicalChainDifferential_eq_of_injective`: when the prescribed
+  boundaries are cycles $`a - a' + b` with $`a`, $`a'` representing the same relative class and $`b`
+  a chain of the subspace, and the maps $`H_n(X) \to H_n(X, A)` are injective, a family of chains
+  with these boundaries exists.
 -/
 
 public section
@@ -111,7 +114,7 @@ theorem exists_iCycles_eq_of_cubicalChainDifferential_lof_eq_zero (q : ℕ)
       ((normalizedCubicalChainComplex k).obj (TopCat.of Y)) (q + 1) a q (by simp)
       ((normalizedCubicalChainComplexXEquiv_d_apply (R := k) (TopCat.of Y) q a).trans hd)⟩
 
-/-- A homogeneous element of cohomological degree `-q` with differential zero in the algebra of
+/-- A homogeneous element of cohomological degree $`-q` with differential zero in the algebra of
 cubical chains is a cycle of the normalized cubical chain complex. -/
 theorem exists_iCycles_eq_of_mem_cubicalChainGrading (q : ℕ)
     {a : normalizedCubicalChainAlgebra Y k} (ha : a ∈ cubicalChainGrading Y k (-(q : ℤ)))
@@ -125,9 +128,9 @@ theorem exists_iCycles_eq_of_mem_cubicalChainGrading (q : ℕ)
 
 end Cycles
 
-/-- An element `a` of the algebra of normalized cubical chains of `X` **represents** the class `μ`
-of the relative cubical homology `Hₙ(X, A)` when it is a chain of dimension `n` whose image in
-the relative chains is a relative cycle with class `μ`. -/
+/-- An element {lean}`a` of the algebra of normalized cubical chains of {lean}`X` *represents* the
+class {lean}`μ` of the relative cubical homology $`H_n(X, A)` when it is a chain of dimension
+{lean}`n` whose image in the relative chains is a relative cycle with class {lean}`μ`. -/
 def IsRepresentingChain {n : ℕ} (a : normalizedCubicalChainAlgebra X k)
     (μ : ((TopPair.ofSubset A).cubicalChainComplex k).homology n) : Prop :=
   ∃ c : NormalizedCubicalChain X k n, cubicalChainLof X k n c = a ∧
@@ -139,7 +142,7 @@ theorem isRepresentingChain_iff {n : ℕ} (a : normalizedCubicalChainAlgebra X k
       (TopPair.ofSubset A).IsCubicalRepresentative k c μ :=
   Iff.rfl
 
-/-- A chain representing a class of `Hₙ(X, A)` has cohomological degree `-n`. -/
+/-- A chain representing a class of $`H_n(X, A)` has cohomological degree $`-n`. -/
 theorem IsRepresentingChain.mem_cubicalChainGrading {n : ℕ} {a : normalizedCubicalChainAlgebra X k}
     {μ : ((TopPair.ofSubset A).cubicalChainComplex k).homology n} (ha : IsRepresentingChain a μ) :
     a ∈ cubicalChainGrading X k (-(n : ℤ)) := by
@@ -155,16 +158,16 @@ theorem IsRepresentingChain.smul {n : ℕ} {a : normalizedCubicalChainAlgebra X 
   exact ⟨r • c, map_smul _ _ _, hc.smul r⟩
 
 variable (A) in
-/-- Every class of the relative cubical homology `Hₙ(X, A)` is represented by a chain. -/
+/-- Every class of the relative cubical homology $`H_n(X, A)` is represented by a chain. -/
 theorem exists_isRepresentingChain {n : ℕ}
     (μ : ((TopPair.ofSubset A).cubicalChainComplex k).homology n) :
     ∃ a : normalizedCubicalChainAlgebra X k, IsRepresentingChain a μ := by
   obtain ⟨c, hc⟩ := (TopPair.ofSubset A).exists_isCubicalRepresentative k μ
   exact ⟨_, c, rfl, hc⟩
 
-/-- **Push-forward of a representing chain.** If `a` represents the class `μ` of `Hₙ(X, A)` and
-the continuous map `g : X → Y` carries `A` into `B`, then the push-forward of `a` along `g`
-represents the image of `μ` in `Hₙ(Y, B)`. -/
+/-- *Push-forward of a representing chain.* If {lean}`a` represents the class {lean}`μ` of
+$`H_n(X, A)` and the continuous map $`g : X \to Y` carries {lean}`A` into {lean}`B`, then the
+push-forward of {lean}`a` along {lean}`g` represents the image of {lean}`μ` in $`H_n(Y, B)`. -/
 theorem IsRepresentingChain.map {Y : TopCat.{u}} {B : Set Y} (g : X ⟶ Y) (hg : Set.MapsTo g A B)
     {n : ℕ} {μ : ((TopPair.ofSubset A).cubicalChainComplex k).homology n}
     {a : normalizedCubicalChainAlgebra X k} (ha : IsRepresentingChain a μ) :
@@ -175,9 +178,9 @@ theorem IsRepresentingChain.map {Y : TopCat.{u}} {B : Set Y} (g : X ⟶ Y) (hg :
   refine ⟨_, ?_, hc.map (TopPair.ofSubsetMap g hg)⟩
   rw [cubicalChainSumMap_lof, TopPair.ofSubsetMap_fst]
 
-/-- **Representing chains up to boundaries and chains of the subspace.** If `a` represents the
-class `μ` of `Hₙ(X, A)`, then so does `a - ∂ e + b`, for an `(n + 1)`-chain `e` of `X` and an
-`n`-chain `b` of `A` pushed forward to `X`. -/
+/-- *Representing chains up to boundaries and chains of the subspace.* If {lean}`a` represents the
+class {lean}`μ` of $`H_n(X, A)`, then so does $`a - \partial e + b`, for an $`(n + 1)`-chain
+{lean}`e` of {lean}`X` and an {lean}`n`-chain {lean}`b` of {lean}`A` pushed forward to {lean}`X`. -/
 theorem IsRepresentingChain.sub_cubicalChainDifferential_add {n : ℕ}
     {μ : ((TopPair.ofSubset A).cubicalChainComplex k).homology n}
     {a : normalizedCubicalChainAlgebra X k} (ha : IsRepresentingChain a μ)
@@ -200,9 +203,9 @@ theorem IsRepresentingChain.sub_cubicalChainDifferential_add {n : ℕ}
       ⟨b, (add_sub_cancel_left _ _).symm⟩⟩
   rw [cubicalChainDifferential_lof_succ, cubicalChainSumMap_lof, map_add, map_sub]
 
-/-- An element `a` of the algebra of normalized cubical chains of `X` is a **cycle of `A`
-representing** the class `ν` of the cubical homology `Hₘ(A)` when it is the image of an
-`m`-cycle of `A` whose class is `ν`. -/
+/-- An element {lean}`a` of the algebra of normalized cubical chains of {lean}`X` is a *cycle of
+{lean}`A` representing* the class {lean}`ν` of the cubical homology $`H_m(A)` when it is the image
+of an {lean}`m`-cycle of {lean}`A` whose class is {lean}`ν`. -/
 def IsRepresentingCycle {m : ℕ} (a : normalizedCubicalChainAlgebra X k)
     (ν : ((normalizedCubicalChainComplex k).obj (TopPair.ofSubset A).snd).homology m) : Prop :=
   ∃ z : ((normalizedCubicalChainComplex k).obj (TopPair.ofSubset A).snd).cycles m,
@@ -222,7 +225,7 @@ theorem isRepresentingCycle_iff {m : ℕ} (a : normalizedCubicalChainAlgebra X k
           ν :=
   Iff.rfl
 
-/-- A cycle of `A` representing a class of `Hₘ(A)` has cohomological degree `-m`. -/
+/-- A cycle of {lean}`A` representing a class of $`H_m(A)` has cohomological degree $`-m`. -/
 theorem IsRepresentingCycle.mem_cubicalChainGrading {m : ℕ}
     {a : normalizedCubicalChainAlgebra X k}
     {ν : ((normalizedCubicalChainComplex k).obj (TopPair.ofSubset A).snd).homology m}
@@ -230,7 +233,7 @@ theorem IsRepresentingCycle.mem_cubicalChainGrading {m : ℕ}
   obtain ⟨z, rfl, -⟩ := ha
   exact cubicalChainLof_mem X k _
 
-/-- A cycle of `A` representing a class of `Hₘ(A)` has differential zero. -/
+/-- A cycle of {lean}`A` representing a class of $`H_m(A)` has differential zero. -/
 theorem IsRepresentingCycle.cubicalChainDifferential_eq_zero {m : ℕ}
     {a : normalizedCubicalChainAlgebra X k}
     {ν : ((normalizedCubicalChainComplex k).obj (TopPair.ofSubset A).snd).homology m}
@@ -250,10 +253,10 @@ theorem IsRepresentingCycle.cubicalChainDifferential_eq_zero {m : ℕ}
     exact (LinearMap.congr_fun (map_boundary k (TopPair.ofSubset A).map.hom j) _).symm.trans
       ((congrArg (map k (TopPair.ofSubset A).map.hom j) hz).trans (map_zero _))
 
-/-- **A relative class is represented by a chain with a prescribed boundary**, in the algebra of
-cubical chains: if `b` is a cycle of `A` representing the image of `μ ∈ Hₙ(X, A)` under the
-connecting morphism `Hₙ(X, A) → Hₘ(A)`, `n = m + 1`, some chain representing `μ` has
-differential `b`. -/
+/-- *A relative class is represented by a chain with a prescribed boundary*, in the algebra of
+cubical chains: if {lean}`b` is a cycle of {lean}`A` representing the image of $`\mu \in H_n(X, A)`
+under the connecting morphism $`H_n(X, A) \to H_m(A)`, $`n = m + 1`, some chain representing
+{lean}`μ` has differential {lean}`b`. -/
 theorem IsRepresentingCycle.exists_isRepresentingChain {n m : ℕ} (h : m + 1 = n)
     {μ : ((TopPair.ofSubset A).cubicalChainComplex k).homology n}
     {b : normalizedCubicalChainAlgebra X k}
@@ -267,12 +270,13 @@ theorem IsRepresentingCycle.exists_isRepresentingChain {n m : ℕ} (h : m + 1 = 
   exact ⟨_, ⟨c, rfl, (TopPair.isCubicalRepresentative_iff c μ).2 ⟨r, hr, hrμ⟩⟩,
     (cubicalChainDifferential_lof_succ X k m c).trans (congrArg _ hbd)⟩
 
-/-- **A cycle with vanishing relative class is a boundary** when the relative class determines
-the absolute one. Let `a` and `a'` represent the same class of `Hₙ(X, A)` and let `b` be an
-`n`-chain of `A`, pushed forward to `X`. If `a - a' + b` is a cycle of `X` and the map
-`Hₙ(X) → Hₙ(X, A)` is injective, then `a - a' + b` is the boundary of an `(n + 1)`-chain of `X`.
-The relative class of the cycle is that of `a - a'`, which vanishes. The injectivity holds for
-instance when `Hₙ(A) = 0`, as for a compact `n`-manifold `X` with boundary `A`. -/
+/-- *A cycle with vanishing relative class is a boundary* when the relative class determines the
+absolute one. Let {lean}`a` and {lean}`a'` represent the same class of $`H_n(X, A)` and let
+{lean}`b` be an {lean}`n`-chain of {lean}`A`, pushed forward to {lean}`X`. If $`a - a' + b` is a
+cycle of {lean}`X` and the map $`H_n(X) \to H_n(X, A)` is injective, then $`a - a' + b` is the
+boundary of an $`(n + 1)`-chain of {lean}`X`. The relative class of the cycle is that of $`a - a'`,
+which vanishes. The injectivity holds for instance when $`H_n(A) = 0`, as for a compact
+{lean}`n`-manifold {lean}`X` with boundary {lean}`A`. -/
 theorem IsRepresentingChain.exists_cubicalChainDifferential_eq_sub_add {n : ℕ}
     {μ : ((TopPair.ofSubset A).cubicalChainComplex k).homology n}
     {a a' : normalizedCubicalChainAlgebra X k} (ha : IsRepresentingChain a μ)
@@ -322,17 +326,19 @@ variable {P Q : Type*} [Finite P] [Finite Q] {N : P → Q → TopCat.{u}} {k : T
     ∀ x y, normalizedCubicalChainAlgebra (N x y) k}
   {μ : ∀ x y, ((TopPair.ofSubset (A x y)).cubicalChainComplex k).homology (n x y)}
 
-/-- **Families of chains with prescribed boundaries representing prescribed classes.** Let
-`deg x y` be the cohomological degree of the chain of the pair `(x, y)`, so that it is a chain of
-dimension `-deg x y`, and let `μ x y` be a class of the relative cubical homology
-`H_{n x y}(N x y, A x y)`, where `n x y = -deg x y` whenever `deg x y ≤ 0`. Let `F s x y` be the
-prescribed boundary of the chain of `(x, y)` for a family `s` of chains of these degrees,
-depending only on the chains of the pairs of smaller dimension and vanishing in dimension at most
-zero. Suppose the **gluing condition**: whenever `s` has the prescribed boundaries and represents
-the classes `μ` at the pairs of smaller dimension, and `n x y = m + 1`, `F s x y` is the image of
-an `m`-cycle of `A x y` whose class is the image of `μ x y` under the connecting morphism
-`H_{m+1}(N x y, A x y) → H_m(A x y)`. Then some family of chains of these degrees has the
-prescribed boundaries and represents the classes `μ` at all pairs of dimension at least zero. -/
+/-- *Families of chains with prescribed boundaries representing prescribed classes.* Let
+$`\deg(x, y)` be the cohomological degree of the chain of the pair $`(x, y)`, so that it is a chain
+of dimension $`-\deg(x, y)`, and let $`\mu x y` be a class of the relative cubical homology
+$`H_{n x y}(N x y, A x y)`, where $`n(x, y) = -\deg(x, y)` whenever $`\deg x y \le 0`. Let
+$`F(s, x, y)` be the prescribed boundary of the chain of $`(x, y)` for a family $`s` of chains of
+these degrees, depending only on the chains of the pairs of smaller dimension and vanishing in
+dimension at most zero. Suppose the *gluing condition*: whenever $`s` has the prescribed boundaries
+and represents the classes {lean}`μ` at the pairs of smaller dimension, and $`n(x, y) = m + 1`,
+$`F(s, x, y)` is the image of an $`m`-cycle of $`A(x, y)` whose class is the image of $`\mu x y`
+under the connecting morphism $`H_{m+1}(N x y, A x y) \to H_m(A x y)`. Then some family of chains of
+these degrees has the prescribed boundaries and represents the classes {lean}`μ` at all pairs of
+dimension at least zero.
+-/
 theorem exists_forall_cubicalChainDifferential_eq_and_isRepresentingChain
     (hn : ∀ x y, deg x y ≤ 0 → deg x y = -(n x y : ℤ))
     (hF : ∀ (s s' : ∀ x y, normalizedCubicalChainAlgebra (N x y) k) x y,
@@ -374,17 +380,18 @@ theorem exists_forall_cubicalChainDifferential_eq_and_isRepresentingChain
       (hglue s x y m hm (by omega) hs hd)
     exact ⟨c, hdeg ▸ hc.mem_cubicalChainGrading, hdc, fun _ ↦ hc⟩
 
-/-- **Families of chains bounding cycles with vanishing relative classes.** Let `deg x y` be the
-cohomological degree of the chain of the pair `(x, y)`, and let `μ x y` be a class of the relative
-cubical homology `H_{n x y}(N x y, A x y)`, where `n x y + 1 = -deg x y` whenever `deg x y < 0`.
-Let `F s x y` be the prescribed boundary of the chain of `(x, y)` for a family `s` of chains of
-these degrees, depending only on the chains of the pairs of smaller dimension and vanishing in
-dimension at most zero. Suppose that, whenever `s` has the prescribed boundaries at the pairs of
-smaller dimension and `deg x y < 0`, `F s x y` is a cycle of the form `a - a' + b` with `a` and
-`a'` representing `μ x y` and `b` an `n x y`-chain of `A x y`, and that the maps
-`H_{n x y}(N x y) → H_{n x y}(N x y, A x y)` are injective. Then some family of chains of these
-degrees has the prescribed boundaries: each cycle `F s x y` has vanishing relative class, so it
-is a boundary by `TauCeti.IsRepresentingChain.exists_cubicalChainDifferential_eq_sub_add`. -/
+/-- *Families of chains bounding cycles with vanishing relative classes.* Let $`\deg(x, y)` be the
+cohomological degree of the chain of the pair $`(x, y)`, and let $`\mu x y` be a class of the
+relative cubical homology $`H_{n x y}(N x y, A x y)`, where $`n(x, y) + 1 = -\deg(x, y)` whenever
+$`\deg(x, y) < 0`. Let $`F(s, x, y)` be the prescribed boundary of the chain of $`(x, y)` for a
+family $`s` of chains of these degrees, depending only on the chains of the pairs of smaller
+dimension and vanishing in dimension at most zero. Suppose that, whenever $`s` has the prescribed
+boundaries at the pairs of smaller dimension and $`\deg(x, y) < 0`, $`F(s, x, y)` is a cycle of the
+form $`a - a' + b` with $`a` and $`a'` representing $`\mu x y` and $`b` an $`n(x, y)`-chain of
+$`A(x, y)`, and that the maps $`H_{n x y}(N x y) \to H_{n x y}(N x y, A x y)` are injective. Then
+some family of chains of these degrees has the prescribed boundaries: each cycle $`F(s, x, y)` has
+vanishing relative class, so it is a boundary by
+{name}`TauCeti.IsRepresentingChain.exists_cubicalChainDifferential_eq_sub_add`. -/
 theorem exists_forall_cubicalChainDifferential_eq_of_injective
     (hn : ∀ x y, deg x y < 0 → deg x y = -((n x y + 1 : ℕ) : ℤ))
     (hF : ∀ (s s' : ∀ x y, normalizedCubicalChainAlgebra (N x y) k) x y,

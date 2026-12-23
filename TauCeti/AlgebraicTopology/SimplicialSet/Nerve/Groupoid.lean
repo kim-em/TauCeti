@@ -13,37 +13,40 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Coskeletal
 public import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
 import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
 import TauCeti.CategoryTheory.ComposableArrows.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nerve of a groupoid is a Kan complex
 
-The nerve of a category `C` is a Kan complex exactly when `C` is a groupoid
-(`CategoryTheory.nerve.kanComplex_iff`). This is the `1`-categorical case of Joyal's theorem that
-a quasicategory is a Kan complex exactly when its homotopy category is a groupoid. Nerves of
-groupoids, such as the nerve of a group viewed as a category with one object, are the simplest Kan
-complexes with nontrivial fundamental groups.
+The nerve of a category $`C` is a Kan complex exactly when $`C` is a groupoid
+({forward}`CategoryTheory.nerve.kanComplex_iff`). This is the $`1`-categorical case of Joyal's
+theorem that a quasicategory is a Kan complex exactly when its homotopy category is a groupoid.
+Nerves of groupoids, such as the nerve of a group viewed as a category with one object, are the
+simplest Kan complexes with nontrivial fundamental groups.
 
 One direction holds in any Kan complex: every edge is an equivalence
-(`SSet.Edge.isEquivalence_of_kanComplex`), and an edge of a nerve is an equivalence exactly when
-the morphism it represents is an isomorphism.
+({name}`SSet.Edge.isEquivalence_of_kanComplex`), and an edge of a nerve is an equivalence exactly
+when the morphism it represents is an isomorphism.
 
-For the converse, nerves are `2`-coskeletal, so horns of dimension at least `4` have fillers in
-any nerve (`SSet.existsUnique_horn_extension_of_isCoskeletal`), and inner horns have fillers since
-nerves are quasicategories. The remaining horns are the outer horns of dimensions `2` and `3`. For
-`Λ[2, 0]`, given `f : x₀ ⟶ x₁` and `h : x₀ ⟶ x₂`, the filler is the composable pair
-`f, inv f ≫ h`. For `Λ[3, 0]`, the three given triangles determine every edge, and the missing
-face `δ 0` commutes after cancelling the isomorphism on the edge from `0` to `1`. The horns
-`Λ[2, 2]` and `Λ[3, 3]` are dual.
+For the converse, nerves are $`2`-coskeletal, so horns of dimension at least $`4` have fillers in
+any nerve ({name}`SSet.existsUnique_horn_extension_of_isCoskeletal`), and inner horns have fillers
+since nerves are quasicategories. The remaining horns are the outer horns of dimensions $`2` and
+$`3`. For $`\Lambda[2, 0]`, given $`f : x_0 \longrightarrow x_1` and $`h : x_0 \longrightarrow x_2`,
+the filler is the composable pair $`f, \operatorname{inv}(f) \gg h`. For $`\Lambda[3, 0]`, the three
+given triangles determine every edge, and the missing face $`\delta 0` commutes after cancelling the
+isomorphism on the edge from $`0` to $`1`. The horns $`\Lambda[2, 2]` and $`\Lambda[3, 3]` are dual.
 
 ## Main results
 
-* `CategoryTheory.nerve.kanComplex`: the nerve of a groupoid is a Kan complex.
-* `CategoryTheory.nerve.kanComplex_iff`: the nerve of a category is a Kan complex exactly when
-  the category is a groupoid.
+* {forward}`CategoryTheory.nerve.kanComplex`: the nerve of a groupoid is a Kan complex.
+* {forward}`CategoryTheory.nerve.kanComplex_iff`: the nerve of a category is a Kan complex exactly
+  when the category is a groupoid.
 
 ## References
 
-* J. Lurie, *Higher Topos Theory*, Proposition 1.2.4.3 and Proposition 1.2.5.1.
+* J. Lurie, _Higher Topos Theory_, Proposition 1.2.4.3 and Proposition 1.2.5.1.
 -/
 
 public section
@@ -60,8 +63,8 @@ section
 
 variable [IsGroupoid C]
 
-/-- The outer horn `Λ[2, 0]` in the nerve of a groupoid, given by its faces `δ 1` and `δ 2`, has
-a filler. -/
+/-- The outer horn $`\Lambda[2, 0]` in the nerve of a groupoid, given by its faces $`\delta 1` and
+$`\delta 2`, has a filler. -/
 private lemma exists_horn₂₀ (y₁ y₂ : (nerve C) _⦋1⦌)
     (h₁₂ : (nerve C).δ 1 y₁ = (nerve C).δ 1 y₂) :
     ∃ x : (nerve C) _⦋2⦌, (nerve C).δ 1 x = y₁ ∧ (nerve C).δ 2 x = y₂ := by
@@ -72,8 +75,8 @@ private lemma exists_horn₂₀ (y₁ y₂ : (nerve C) _⦋1⦌)
   exact ⟨ComposableArrows.mk₂ f (inv f ≫ p), by rw [δ₁_mk₂_eq, IsIso.hom_inv_id_assoc],
     δ₂_mk₂_eq _ _⟩
 
-/-- The outer horn `Λ[2, 2]` in the nerve of a groupoid, given by its faces `δ 0` and `δ 1`, has
-a filler. -/
+/-- The outer horn $`\Lambda[2, 2]` in the nerve of a groupoid, given by its faces $`\delta 0` and
+$`\delta 1`, has a filler. -/
 private lemma exists_horn₂₂ (y₀ y₁ : (nerve C) _⦋1⦌)
     (h₀₁ : (nerve C).δ 0 y₀ = (nerve C).δ 0 y₁) :
     ∃ x : (nerve C) _⦋2⦌, (nerve C).δ 0 x = y₀ ∧ (nerve C).δ 1 x = y₁ := by
@@ -84,8 +87,8 @@ private lemma exists_horn₂₂ (y₀ y₁ : (nerve C) _⦋1⦌)
   exact ⟨ComposableArrows.mk₂ (p ≫ inv g) g, δ₀_mk₂_eq _ _,
     by rw [δ₁_mk₂_eq, Category.assoc, IsIso.inv_hom_id, Category.comp_id]⟩
 
-/-- The outer horn `Λ[3, 0]` in the nerve of a groupoid, given by its faces `δ 1`, `δ 2` and
-`δ 3`, has a filler. -/
+/-- The outer horn $`\Lambda[3, 0]` in the nerve of a groupoid, given by its faces $`\delta 1`,
+$`\delta 2` and $`\delta 3`, has a filler. -/
 private lemma exists_horn₃₀ (y₁ y₂ y₃ : (nerve C) _⦋2⦌)
     (h₁₂ : (nerve C).δ 1 y₁ = (nerve C).δ 1 y₂) (h₁₃ : (nerve C).δ 2 y₁ = (nerve C).δ 1 y₃)
     (h₂₃ : (nerve C).δ 2 y₂ = (nerve C).δ 2 y₃) :
@@ -97,8 +100,8 @@ private lemma exists_horn₃₀ (y₁ y₂ y₃ : (nerve C) _⦋2⦌)
   obtain rfl : k = g ≫ h := (cancel_epi f).1 hk
   exact ⟨ComposableArrows.mk₃ f g h, δ₁_mk₃_eq _ _ _, δ₂_mk₃_eq _ _ _, δ₃_mk₃_eq _ _ _⟩
 
-/-- The outer horn `Λ[3, 3]` in the nerve of a groupoid, given by its faces `δ 0`, `δ 1` and
-`δ 2`, has a filler. -/
+/-- The outer horn $`\Lambda[3, 3]` in the nerve of a groupoid, given by its faces $`\delta 0`,
+$`\delta 1` and $`\delta 2`, has a filler. -/
 private lemma exists_horn₃₃ (y₀ y₁ y₂ : (nerve C) _⦋2⦌)
     (h₀₁ : (nerve C).δ 0 y₀ = (nerve C).δ 0 y₁) (h₀₂ : (nerve C).δ 1 y₀ = (nerve C).δ 0 y₂)
     (h₁₂ : (nerve C).δ 1 y₁ = (nerve C).δ 1 y₂) :

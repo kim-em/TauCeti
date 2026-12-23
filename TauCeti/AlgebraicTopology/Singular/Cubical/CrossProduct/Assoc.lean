@@ -7,38 +7,48 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Chains
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Augment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity and units of the cubical cross product
 
 The cross product of cubical chains of
-`TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Chains` is **strictly associative** and
-**strictly unital**: no shuffle or Eilenberg–Zilber correction is needed.
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Chains` is *strictly associative*
+and *strictly unital*: no shuffle or Eilenberg–Zilber correction is needed.
 
-* Associativity is an equality of chains in `X × Y × Z` of dimension `(p + q) + r`, after pushing
-  `(a × b) × c` forward along the associator `(X × Y) × Z ≃ₜ X × Y × Z` and reindexing
-  `p + (q + r) = (p + q) + r` (`CubicalChain.crossProduct_assoc`).
-* A `0`-cube `point x` at a point `x` is a unit up to the maps `y ↦ (x, y)` and `y ↦ (y, x)`
-  (`CubicalChain.crossProduct_point_left`, `CubicalChain.crossProduct_point_right`), in particular
-  `PUnit × X ≅ X ≅ X × PUnit` (`CubicalChain.crossProduct_punit_left`).
-* The augmentation is multiplicative (`CubicalChain.augment_crossProduct`).
+* Associativity is an equality of chains in $`X \times Y \times Z` of dimension $`(p + q) + r`,
+  after pushing $`(a \times b) \times c` forward along the associator
+  $`(X \times Y) \times Z \simeq_t X \times Y \times Z` (a homeomorphism) and reindexing
+  $`p + (q + r) = (p + q) + r`
+  ({forward (full := TauCeti.CubicalChain.crossProduct_assoc)}`CubicalChain.crossProduct_assoc`).
+* A $`0`-cube $`\operatorname{point}(x)` at a point $`x` is a unit up to the maps
+  $`y \mapsto (x, y)` and $`y \mapsto (y, x)`
+  ({forward (full := TauCeti.CubicalChain.crossProduct_point_left)}`CubicalChain.crossProduct_point_left`,
+  {forward (full := TauCeti.CubicalChain.crossProduct_point_right)}`CubicalChain.crossProduct_point_right`),
+  in particular $`\operatorname{PUnit} \times X \cong X \cong X \times \operatorname{PUnit}`
+  ({forward (full := TauCeti.CubicalChain.crossProduct_punit_left)}`CubicalChain.crossProduct_punit_left`).
+* The augmentation is multiplicative
+  ({forward (full := TauCeti.CubicalChain.augment_crossProduct)}`CubicalChain.augment_crossProduct`).
 
 All three statements hold on normalized chains as well.
 
 ## Main results
 
-* `TauCeti.CubicalChain.crossProduct_assoc`, `TauCeti.NormalizedCubicalChain.crossProduct_assoc`.
-* `TauCeti.CubicalChain.crossProduct_point_left`, `TauCeti.CubicalChain.crossProduct_point_right`
-  and their normalized versions.
-* `TauCeti.CubicalChain.augment_crossProduct`,
-  `TauCeti.NormalizedCubicalChain.augment_crossProduct`.
-* `TauCeti.NormalizedCubicalChain.map_crossProduct_map_assoc`: associativity of push-forwards of
-  iterated cross products, the common form of the associativity of products and actions built
-  from the cross product.
+* {forward}`TauCeti.CubicalChain.crossProduct_assoc`,
+  {forward}`TauCeti.NormalizedCubicalChain.crossProduct_assoc`.
+* {forward}`TauCeti.CubicalChain.crossProduct_point_left`,
+  {forward}`TauCeti.CubicalChain.crossProduct_point_right` and their normalized versions.
+* {forward}`TauCeti.CubicalChain.augment_crossProduct`,
+  {forward}`TauCeti.NormalizedCubicalChain.augment_crossProduct`.
+* {forward}`TauCeti.NormalizedCubicalChain.map_crossProduct_map_assoc`: associativity of
+  push-forwards of iterated cross products, the common form of the associativity of products and
+  actions built from the cross product.
 
 ## References
 
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter VII.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter VII.
 -/
 
 public section
@@ -55,8 +65,8 @@ namespace CubicalChain
 
 variable {p q r : ℕ} (R : Type*) [CommSemiring R]
 
-/-- **Strict associativity of the cross product**: `(a × b) × c = a × (b × c)`, after the
-associator of the spaces and the reindexing `p + (q + r) = (p + q) + r`. -/
+/-- *Strict associativity of the cross product*: $`(a \times b) \times c = a \times (b \times c)`,
+after the associator of the spaces and the reindexing $`p + (q + r) = (p + q) + r`. -/
 theorem crossProduct_assoc (a : CubicalChain X R p) (b : CubicalChain Y R q)
     (c : CubicalChain Z R r) :
     map R (Homeomorph.prodAssoc X Y Z).toContinuousMap (p + q + r)
@@ -79,7 +89,8 @@ theorem crossProduct_assoc (a : CubicalChain X R p) (b : CubicalChain Y R q)
         rw [← SingularCube.crossProduct_assoc]
 
 /-- A point on the left is a unit for the cross product of chains: the cross product with the
-`0`-cube at `x` is the push-forward along `y ↦ (x, y)`, up to reindexing `0 + q = q`. -/
+$`0`-cube at {lean}`x` is the push-forward along $`y \mapsto (x, y)`, up to reindexing $`0 + q = q`.
+-/
 theorem crossProduct_point_left (x : X) (b : CubicalChain Y R q) :
     cast R (Nat.zero_add q)
         (crossProduct X Y R 0 q (single (SingularCube.point x) 1) b) =
@@ -92,7 +103,8 @@ theorem crossProduct_point_left (x : X) (b : CubicalChain Y R q) :
       SingularCube.cast_crossProduct_point_left]
 
 /-- A point on the right is a unit for the cross product of chains: the cross product with the
-`0`-cube at `y` is the push-forward along `x ↦ (x, y)`, up to reindexing `p + 0 = p`. -/
+$`0`-cube at {lean}`y` is the push-forward along $`x \mapsto (x, y)`, up to reindexing $`p + 0 = p`.
+-/
 theorem crossProduct_point_right (a : CubicalChain X R p) (y : Y) :
     cast R (Nat.add_zero p)
         (crossProduct X Y R p 0 a (single (SingularCube.point y) 1)) =
@@ -104,8 +116,8 @@ theorem crossProduct_point_right (a : CubicalChain X R p) (y : Y) :
     simp only [crossProduct_single, cast_single, map_single, mul_one,
       SingularCube.cast_crossProduct_point_right]
 
-/-- The cross product with the `0`-cube of the point `PUnit` is the identity, up to the
-identification `PUnit × Y ≅ Y` and the reindexing `0 + q = q`. -/
+/-- The cross product with the $`0`-cube of the point {name}`PUnit` is the identity, up to the
+identification $`\operatorname{PUnit} \times Y \cong Y` and the reindexing $`0 + q = q`. -/
 theorem crossProduct_punit_left (b : CubicalChain Y R q) :
     map R (ContinuousMap.snd : C(PUnit × Y, Y)) q
         (cast R (Nat.zero_add q)
@@ -117,8 +129,8 @@ theorem crossProduct_punit_left (b : CubicalChain Y R q) :
   rw [crossProduct_point_left, ← LinearMap.comp_apply, ← map_comp R _ _ q, h, map_id,
     LinearMap.id_apply]
 
-/-- The cross product with the `0`-cube of the point `PUnit` is the identity, up to the
-identification `X × PUnit ≅ X` and the reindexing `p + 0 = p`. -/
+/-- The cross product with the $`0`-cube of the point {name}`PUnit` is the identity, up to the
+identification $`X \times \operatorname{PUnit} \cong X` and the reindexing $`p + 0 = p`. -/
 theorem crossProduct_punit_right (a : CubicalChain X R p) :
     map R (ContinuousMap.fst : C(X × PUnit, X)) p
         (cast R (Nat.add_zero p)
@@ -130,7 +142,7 @@ theorem crossProduct_punit_right (a : CubicalChain X R p) :
   rw [crossProduct_point_right, ← LinearMap.comp_apply, ← map_comp R _ _ p, h, map_id,
     LinearMap.id_apply]
 
-/-- **The augmentation is multiplicative** on the cross product of `0`-chains. -/
+/-- *The augmentation is multiplicative* on the cross product of $`0`-chains. -/
 theorem augment_crossProduct (a : CubicalChain X R 0) (b : CubicalChain Y R 0) :
     augment (X × Y) R (crossProduct X Y R 0 0 a b) = augment X R a * augment Y R b := by
   induction a using Finsupp.induction_linear with
@@ -151,8 +163,8 @@ open CubicalChain
 
 variable {p q r : ℕ} (R : Type*) [CommRing R]
 
-/-- **Strict associativity of the cross product** of normalized chains, after the associator of
-the spaces and the reindexing `p + (q + r) = (p + q) + r`. -/
+/-- *Strict associativity of the cross product* of normalized chains, after the associator of
+the spaces and the reindexing $`p + (q + r) = (p + q) + r`. -/
 theorem crossProduct_assoc (a : NormalizedCubicalChain X R p) (b : NormalizedCubicalChain Y R q)
     (c : NormalizedCubicalChain Z R r) :
     map R (Homeomorph.prodAssoc X Y Z).toContinuousMap (p + q + r)
@@ -168,9 +180,10 @@ theorem crossProduct_assoc (a : NormalizedCubicalChain X R p) (b : NormalizedCub
         rw [crossProduct_mk, crossProduct_mk, crossProduct_mk, crossProduct_mk, map_mk, cast_mk,
           CubicalChain.crossProduct_assoc]
 
-/-- **Associativity of push-forwards of iterated cross products.**  Two ways of combining three
-factors, `g ∘ (f × id)` on `(X × Y) × Z` and `g' ∘ (id × f')` on `X × (Y × Z)`, which agree
-through the associator give the same chains, after the reindexing `(p + q) + r = p + (q + r)`. -/
+/-- *Associativity of push-forwards of iterated cross products.* Two ways of combining three
+factors, $`g \circ (f \times id)` on $`(X \times Y) \times Z` and $`g' \circ (id \times f')` on
+$`X \times (Y \times Z)`, which agree through the associator give the same chains, after the
+reindexing $`(p + q) + r = p + (q + r)`. -/
 theorem map_crossProduct_map_assoc {U W V : Type*} [TopologicalSpace U] [TopologicalSpace W]
     [TopologicalSpace V] {f : C(X × Y, U)} {g : C(U × Z, V)} {f' : C(Y × Z, W)}
     {g' : C(X × W, V)}
@@ -219,7 +232,7 @@ theorem crossProduct_point_right (a : NormalizedCubicalChain X R p) (y : Y) :
   | H a =>
     rw [ofCube_def, crossProduct_mk, cast_mk, map_mk, CubicalChain.crossProduct_point_right]
 
-/-- **The augmentation is multiplicative** on the cross product of normalized `0`-chains. -/
+/-- *The augmentation is multiplicative* on the cross product of normalized $`0`-chains. -/
 theorem augment_crossProduct (a : NormalizedCubicalChain X R 0)
     (b : NormalizedCubicalChain Y R 0) :
     augment (X × Y) R (crossProduct X Y R 0 0 a b) = augment X R a * augment Y R b := by

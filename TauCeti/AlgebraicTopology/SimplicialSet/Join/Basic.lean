@@ -15,14 +15,14 @@ set_option doc.verso true
 /-!
 # The join of simplicial sets
 
-The join `K ⋆ L` of simplicial sets $`K` and $`L` is the simplicial set whose $`n`-simplices are the
-decompositions of the vertices `{0, …, n}` into an initial segment $`I` and a final segment $`J`,
-together with a simplex of $`K` with vertices $`I` and a simplex of $`L` with vertices $`J`, where a
-simplex on the empty set of vertices is a single point. Thus $`K` and $`L` are the parts of `K ⋆ L`
-over the two vertices of $`\Delta[1]`, and every simplex of $`K` is joined to every simplex of $`L`.
-The join is the operation through which cone and slice quasicategories, and hence limits and
-colimits in quasicategories, are defined: a cocone on a diagram $`Y \longrightarrow C` is a map
-`Y ⋆ Δ[0] ⟶ C` extending it.
+The join $`K \star L` of simplicial sets $`K` and $`L` is the simplicial set whose $`n`-simplices
+are the decompositions of the vertices $`\{0, \ldots, n\}` into an initial segment $`I` and a final
+segment $`J`, together with a simplex of $`K` with vertices $`I` and a simplex of $`L` with vertices
+$`J`, where a simplex on the empty set of vertices is a single point. Thus $`K` and $`L` are the
+parts of $`K \star L` over the two vertices of $`\Delta[1]`, and every simplex of $`K` is joined to
+every simplex of $`L`. The join is the operation through which cone and slice quasicategories, and
+hence limits and colimits in quasicategories, are defined: a cocone on a diagram
+$`Y \longrightarrow C` is a map $`Y \star \Delta[0] \longrightarrow C` extending it.
 
 The decomposition of the vertices of a simplex is a map to $`\Delta[1]`, and the simplices of $`K`
 and $`L` are maps from the parts over the vertices $`0` and $`1` of $`\Delta[1]`. Accordingly, a map
@@ -35,17 +35,19 @@ $`X` with the join data on $`X`.
 
 ## Main definitions
 
-* {forward_lean}`SSet.join K L`: the join `K ⋆ L`, whose simplices are the join data on standard
-  simplices ({forward}`SSet.join.objEquiv`).
-* {forward}`SSet.join.π`: the projection `K ⋆ L ⟶ Δ[1]`.
+* {forward_lean}`SSet.join K L`: the join $`K \star L`, whose simplices are the join data on
+  standard simplices ({forward}`SSet.join.objEquiv`).
+* {forward}`SSet.join.π`: the projection $`K \star L \longrightarrow \Delta[1]`.
 * {forward}`SSet.join.inl`, {forward}`SSet.join.inr`: the inclusions of $`K` and $`L` as the parts
   over $`0` and $`1`.
-* {forward}`SSet.join.joinFiberZeroIso`, {forward}`SSet.join.joinFiberOneIso`: the parts of `K ⋆ L`
-  over the vertices $`0` and $`1` are $`K` and $`L`, through the inverses of the inclusions.
+* {forward}`SSet.join.joinFiberZeroIso`, {forward}`SSet.join.joinFiberOneIso`: the parts of
+  $`K \star L` over the vertices $`0` and $`1` are $`K` and $`L`, through the inverses of the
+  inclusions.
 * {forward}`SSet.join.map`: the functoriality of the join in both variables.
-* {forward}`SSet.join.edgeMk`: the edge of `K ⋆ L` from a vertex of $`K` to a vertex of $`L`.
+* {forward}`SSet.join.edgeMk`: the edge of $`K \star L` from a vertex of $`K` to a vertex of $`L`.
 * {forward_lean}`SSet.Subcomplex.unionJoin A B`: for subcomplexes $`A` of $`K` and $`B` of $`L`, the
-  subcomplex `(A ⋆ L) ∪ (K ⋆ B)` of `K ⋆ L`, the domain of the pushout-join of their inclusions.
+  subcomplex $`(A \star L) \cup (K \star B)` of $`K \star L`, the domain of the pushout-join of
+  their inclusions.
 
 ## Main results
 
@@ -55,23 +57,24 @@ $`X` with the join data on $`X`.
   the two vertices of $`\Delta[1]`; {forward}`SSet.join.hom_ext_of_comp_π`: maps of joins over
   $`\Delta[1]` are determined by their restrictions to the two factors.
 * {forward}`SSet.join.exists_eq_map`: every map of joins over $`\Delta[1]` is the join of two maps.
-* {forward}`SSet.join.homEquiv`: maps `X ⟶ K ⋆ L` correspond to join data on $`X`, naturally in $`X`
-  ({forward}`SSet.join.homEquiv_comp`); this is the representability
+* {forward}`SSet.join.homEquiv`: maps $`X \longrightarrow K \star L` correspond to join data on
+  $`X`, naturally in $`X` ({forward}`SSet.join.homEquiv_comp`); this is the representability
   {forward}`SSet.join.representableBy`.
 * {forward}`SSet.join.edge_mem_joinFiber_zero`, {forward}`SSet.join.edge_mem_joinFiber_one`: an edge
-  of `K ⋆ L` ending over the vertex $`0` lies over $`0`, and one starting over the vertex $`1` lies
-  over $`1`.
-* {forward}`SSet.join.exists_eq_comp_inr_or_exists_eq_comp_map`: every simplex of `K ⋆ L` comes from
-  $`L` or is the image of a simplex of `Δ[m] ⋆ L` under `g ⋆ L` for a simplex
+  of $`K \star L` ending over the vertex $`0` lies over $`0`, and one starting over the vertex $`1`
+  lies over $`1`.
+* {forward}`SSet.join.exists_eq_comp_inr_or_exists_eq_comp_map`: every simplex of $`K \star L` comes
+  from $`L` or is the image of a simplex of $`\Delta[m] \star L` under $`g \star L` for a simplex
   $`g : \Delta[m] \longrightarrow K`.
-* {forward}`SSet.Subcomplex.mem_unionJoin_iff`: a simplex of `K ⋆ L` lies in `(A ⋆ L) ∪ (K ⋆ B)`
-  exactly when its part in $`K` lies in $`A` or its part in $`L` lies in $`B`.
-* {forward}`SSet.Subcomplex.unionJoin_le_iff`: `(A ⋆ L) ∪ (K ⋆ B)` lies in a subcomplex exactly when
-  the images of `A ⋆ L` and `K ⋆ B` do.
-* {forward}`SSet.Subcomplex.unionJoin.isPushout`: `(A ⋆ L) ∪ (K ⋆ B)` is the pushout of `A ⋆ L` and
-  `K ⋆ B` along `A ⋆ B`.
+* {forward}`SSet.Subcomplex.mem_unionJoin_iff`: a simplex of $`K \star L` lies in
+  $`(A \star L) \cup (K \star B)` exactly when its part in $`K` lies in $`A` or its part in $`L`
+  lies in $`B`.
+* {forward}`SSet.Subcomplex.unionJoin_le_iff`: $`(A \star L) \cup (K \star B)` lies in a subcomplex
+  exactly when the images of $`A \star L` and $`K \star B` do.
+* {forward}`SSet.Subcomplex.unionJoin.isPushout`: $`(A \star L) \cup (K \star B)` is the pushout of
+  $`A \star L` and $`K \star B` along $`A \star B`.
 * {forward}`SSet.join.isoOfIsTerminal`: the join of two terminal simplicial sets, such as
-  `Δ[0] ⋆ Δ[0]`, is $`\Delta[1]`.
+  $`\Delta[0] \star \Delta[0]`, is $`\Delta[1]`.
 * {forward}`SSet.join.isIso_inl`, {forward}`SSet.join.isIso_inr`: the join with an empty simplicial
   set is the other factor.
 * {forward}`SSet.join.quasicategory`: the join of two quasicategories is a quasicategory (Joyal).
@@ -84,7 +87,8 @@ entirely over one vertex, or so that its parts over both vertices are faces cont
 
 The pushout square {forward}`SSet.Subcomplex.unionJoin.isPushout` is obtained, as Mathlib's
 {name}`SSet.Subcomplex.unionProd.isPushout` (Joël Riou and Jack McKoen) is for products, from the
-bicartesian square of subcomplexes formed by `A ⋆ B`, `A ⋆ L`, `K ⋆ B` and their union.
+bicartesian square of subcomplexes formed by $`A \star B`, $`A \star L`, $`K \star B` and their
+union.
 
 ## References
 
@@ -102,8 +106,8 @@ namespace SSet
 
 variable {X Y Z K L K' L' K'' L'' : SSet.{u}}
 
-/-- The join `K ⋆ L` of simplicial sets {lean}`K` and {lean}`L`. Its $`n`-simplices are the join
-data on $`\Delta[n]`: a splitting of the vertices of $`\Delta[n]` into an initial segment and a
+/-- The join $`K \star L` of simplicial sets {lean}`K` and {lean}`L`. Its $`n`-simplices are the
+join data on $`\Delta[n]`: a splitting of the vertices of $`\Delta[n]` into an initial segment and a
 final segment, with a simplex of {lean}`K` on the first and a simplex of {lean}`L` on the second,
 either of which is omitted when its segment is empty. -/
 @[expose]
@@ -112,7 +116,7 @@ def join (K L : SSet.{u}) : SSet.{u} :=
 
 namespace join
 
-/-- The {lean}`n`-simplices of the join `K ⋆ L` are the join data on $`\Delta[n]`. -/
+/-- The {lean}`n`-simplices of the join $`K \star L` are the join data on $`\Delta[n]`. -/
 def objEquiv {n : SimplexCategoryᵒᵖ} : (join K L).obj n ≃ JoinData (stdSimplex.obj n.unop) K L :=
   Equiv.refl _
 
@@ -122,7 +126,7 @@ lemma objEquiv_map {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m) (x : (join K L).o
   (rfl)
 
 variable (K L) in
-/-- The projection of the join `K ⋆ L` to $`\Delta[1]`. -/
+/-- The projection of the join $`K \star L` to $`\Delta[1]`. -/
 def π : join K L ⟶ Δ[1] where
   app n := ↾fun x ↦ yonedaEquiv (objEquiv x).p
   naturality n m f := by
@@ -173,7 +177,7 @@ private def ofFiber (e : Fin 2) {T : SSet.{u}}
       (congrArg _ (Category.id_comp _))
 
 variable (K L) in
-/-- The tautological join data on the join `K ⋆ L`, corresponding to its identity map. -/
+/-- The tautological join data on the join $`K \star L`, corresponding to its identity map. -/
 def univ : JoinData (join K L) K L where
   p := π K L
   left := ofFiber K L 0 (fun d ↦ d.left) (fun _ _ ↦ rfl)
@@ -216,8 +220,8 @@ lemma univ_precomp_yonedaEquiv_symm {n : SimplexCategory} (x : (join K L).obj (o
     -- As for the maps to `K`.
     exact (univ_right_app _ _).trans ((objEquiv x).precomp_yonedaEquiv_symm_right_app y hy' _)
 
-/-- The map to the join `K ⋆ L` given by join data on {lean}`X`: a simplex $`x` of {lean}`X` goes to
-the restriction of the join data along $`x`. -/
+/-- The map to the join $`K \star L` given by join data on {lean}`X`: a simplex $`x` of {lean}`X`
+goes to the restriction of the join data along $`x`. -/
 private def ofJoinData (d : JoinData X K L) : X ⟶ join K L where
   app n := ↾fun x ↦ objEquiv.symm (d.precomp (yonedaEquiv.symm x))
   naturality n m f := by
@@ -231,10 +235,10 @@ private def ofJoinData (d : JoinData X K L) : X ⟶ join K L where
     -- the join on simplices.
     exact congrArg objEquiv.symm h
 
-/-- *The universal property of the join*: maps of simplicial sets `X ⟶ K ⋆ L` correspond to join
-data on {lean}`X`, that is, to a map $`p : X \longrightarrow \Delta[1]` together with maps to
-{lean}`K` and {lean}`L` from the parts of {lean}`X` over the vertices $`0` and $`1`. The join data
-of a map $`F` is the restriction of the tautological join data along $`F`. -/
+/-- *The universal property of the join*: maps of simplicial sets $`X \longrightarrow K \star L`
+correspond to join data on {lean}`X`, that is, to a map $`p : X \longrightarrow \Delta[1]` together
+with maps to {lean}`K` and {lean}`L` from the parts of {lean}`X` over the vertices $`0` and $`1`.
+The join data of a map $`F` is the restriction of the tautological join data along $`F`. -/
 def homEquiv : (X ⟶ join K L) ≃ JoinData X K L where
   toFun F := (univ K L).precomp F
   invFun d := ofJoinData d
@@ -282,13 +286,13 @@ lemma homEquiv_symm_app {n : SimplexCategory} (d : JoinData X K L) (x : X.obj (o
   (rfl)
 
 variable (K L) in
-/-- The join `K ⋆ L` represents join data. -/
+/-- The join $`K \star L` represents join data. -/
 def representableBy : (JoinData.functor K L).RepresentableBy (join K L) where
   homEquiv := homEquiv
   homEquiv_comp f g := homEquiv_comp f g
 
-/-- The map of joins `K ⋆ L ⟶ K' ⋆ L'` induced by maps $`f : K \longrightarrow K'` and
-$`g : L \longrightarrow L'`. -/
+/-- The map of joins $`K \star L \longrightarrow K' \star L'` induced by maps
+$`f : K \longrightarrow K'` and $`g : L \longrightarrow L'`. -/
 def map (f : K ⟶ K') (g : L ⟶ L') : join K L ⟶ join K' L' :=
   homEquiv.symm ((univ K L).postcomp f g)
 
@@ -325,7 +329,7 @@ lemma map_id_comp_id_map (f : K ⟶ K') (g : L ⟶ L') :
   simp only [← map_comp, Category.id_comp, Category.comp_id]
 
 variable (K L) in
-/-- The inclusion of {lean}`K` into the join `K ⋆ L`, as the part over the vertex $`0`. -/
+/-- The inclusion of {lean}`K` into the join $`K \star L`, as the part over the vertex $`0`. -/
 def inl : K ⟶ join K L :=
   homEquiv.symm
     { p := const (stdSimplex.const 1 0 _)
@@ -334,7 +338,7 @@ def inl : K ⟶ join K L :=
         Subcomplex.isInitialBot.to L }
 
 variable (K L) in
-/-- The inclusion of {lean}`L` into the join `K ⋆ L`, as the part over the vertex $`1`. -/
+/-- The inclusion of {lean}`L` into the join $`K \star L`, as the part over the vertex $`1`. -/
 def inr : L ⟶ join K L :=
   homEquiv.symm
     { p := const (stdSimplex.const 1 1 _)
@@ -366,16 +370,16 @@ lemma univ_right_app_inr_app {n : SimplexCategoryᵒᵖ} (x : L.obj n)
     (univ K L).right.app n ⟨(inr K L).app n x, hx⟩ = x :=
   JoinData.congr_right_app (homEquiv.apply_symm_apply _) x hx (by simp)
 
-/-- The join data of the inclusion of {lean}`K` into `K ⋆ L` restrict to the identity of {lean}`K`
-over the vertex $`0`. -/
+/-- The join data of the inclusion of {lean}`K` into $`K \star L` restrict to the identity of
+{lean}`K` over the vertex $`0`. -/
 lemma homEquiv_inl_left_app {n : SimplexCategoryᵒᵖ} (x : K.obj n)
     (hx : x ∈ (joinFiber (homEquiv (inl K L)).p 0).obj n) :
     (homEquiv (inl K L)).left.app n ⟨x, hx⟩ = x :=
   (JoinData.congr_left_app (homEquiv_apply _) x hx
     (by rwa [homEquiv_apply] at hx)).trans (univ_left_app_inl_app x _)
 
-/-- The join data of the inclusion of {lean}`L` into `K ⋆ L` restrict to the identity of {lean}`L`
-over the vertex $`1`. -/
+/-- The join data of the inclusion of {lean}`L` into $`K \star L` restrict to the identity of
+{lean}`L` over the vertex $`1`. -/
 lemma homEquiv_inr_right_app {n : SimplexCategoryᵒᵖ} (x : L.obj n)
     (hx : x ∈ (joinFiber (homEquiv (inr K L)).p 1).obj n) :
     (homEquiv (inr K L)).right.app n ⟨x, hx⟩ = x :=
@@ -470,8 +474,8 @@ lemma range_inr : Subcomplex.range (inr K L) = joinFiber (π K L) 1 := by
   exact ⟨(univ K L).right.app n ⟨x, hx⟩, inr_app_univ_right_app x hx⟩
 
 variable (K L) in
-/-- The part of the join `K ⋆ L` over the vertex $`0` is {lean}`K`, through the map to {lean}`K` of
-the tautological join data and the inclusion of {lean}`K`. -/
+/-- The part of the join $`K \star L` over the vertex $`0` is {lean}`K`, through the map to
+{lean}`K` of the tautological join data and the inclusion of {lean}`K`. -/
 def joinFiberZeroIso : (joinFiber (univ K L).p 0 : SSet) ≅ K where
   hom := (univ K L).left
   inv := Subcomplex.lift (inl K L) (range_inl_le_joinFiber K L)
@@ -483,8 +487,8 @@ def joinFiberZeroIso : (joinFiber (univ K L).p 0 : SSet) ≅ K where
     exact univ_left_app_inl_app x _
 
 variable (K L) in
-/-- The part of the join `K ⋆ L` over the vertex $`1` is {lean}`L`, through the map to {lean}`L` of
-the tautological join data and the inclusion of {lean}`L`. -/
+/-- The part of the join $`K \star L` over the vertex $`1` is {lean}`L`, through the map to
+{lean}`L` of the tautological join data and the inclusion of {lean}`L`. -/
 def joinFiberOneIso : (joinFiber (univ K L).p 1 : SSet) ≅ L where
   hom := (univ K L).right
   inv := Subcomplex.lift (inr K L) (range_inr_le_joinFiber K L)
@@ -535,7 +539,7 @@ instance mono_inr : Mono (inr K L) := by
   rw [← joinFiberOneIso_inv_ι]
   infer_instance
 
-/-- Over the vertex $`0`, the map to `K ⋆ L` given by join data is its map to {lean}`K`. -/
+/-- Over the vertex $`0`, the map to $`K \star L` given by join data is its map to {lean}`K`. -/
 @[reassoc (attr := simp)]
 lemma joinFiber_zero_ι_comp_homEquiv_symm (d : JoinData X K L) :
     (joinFiber d.p 0).ι ≫ homEquiv.symm d = d.left ≫ inl K L := by
@@ -545,14 +549,14 @@ lemma joinFiber_zero_ι_comp_homEquiv_symm (d : JoinData X K L) :
   exact ((Category.assoc _ _ _).trans (congrArg ((joinFiber (univ K L).p 0).fromPreimage F ≫ ·)
     (univ_left_comp_inl K L))).symm
 
-/-- A map {lean}`a` landing in the part over the vertex $`0`, followed by the map to `K ⋆ L` given
-by join data, is {lean}`a` followed by the map to {lean}`K` of the join data. -/
+/-- A map {lean}`a` landing in the part over the vertex $`0`, followed by the map to $`K \star L`
+given by join data, is {lean}`a` followed by the map to {lean}`K` of the join data. -/
 lemma comp_homEquiv_symm_left (d : JoinData X K L) {a : Y ⟶ X}
     (ha : Subcomplex.range a ≤ joinFiber d.p 0) :
     a ≫ homEquiv.symm d = Subcomplex.lift a ha ≫ d.left ≫ inl K L := by
   rw [← joinFiber_zero_ι_comp_homEquiv_symm, Subcomplex.lift_ι_assoc]
 
-/-- Over the vertex $`1`, the map to `K ⋆ L` given by join data is its map to {lean}`L`. -/
+/-- Over the vertex $`1`, the map to $`K \star L` given by join data is its map to {lean}`L`. -/
 @[reassoc (attr := simp)]
 lemma joinFiber_one_ι_comp_homEquiv_symm (d : JoinData X K L) :
     (joinFiber d.p 1).ι ≫ homEquiv.symm d = d.right ≫ inr K L := by
@@ -562,8 +566,8 @@ lemma joinFiber_one_ι_comp_homEquiv_symm (d : JoinData X K L) :
   exact ((Category.assoc _ _ _).trans (congrArg ((joinFiber (univ K L).p 1).fromPreimage F ≫ ·)
     (univ_right_comp_inr K L))).symm
 
-/-- A map {lean}`a` landing in the part over the vertex $`1`, followed by the map to `K ⋆ L` given
-by join data, is {lean}`a` followed by the map to {lean}`L` of the join data. -/
+/-- A map {lean}`a` landing in the part over the vertex $`1`, followed by the map to $`K \star L`
+given by join data, is {lean}`a` followed by the map to {lean}`L` of the join data. -/
 lemma comp_homEquiv_symm_right (d : JoinData X K L) {a : Y ⟶ X}
     (ha : Subcomplex.range a ≤ joinFiber d.p 1) :
     a ≫ homEquiv.symm d = Subcomplex.lift a ha ≫ d.right ≫ inr K L := by
@@ -581,7 +585,8 @@ lemma homEquiv_symm_comp_eq_of_joinFiber {m : ℕ} (e : JoinData Z K L) (g : joi
   · exact (joinFiber_zero_ι_comp_homEquiv_symm_assoc e g).trans hl
   · exact (joinFiber_one_ι_comp_homEquiv_symm_assoc e g).trans hr
 
-/-- The map to `K ⋆ L` given by join data lies over the map to $`\Delta[1]` of the join data. -/
+/-- The map to $`K \star L` given by join data lies over the map to $`\Delta[1]` of the join data.
+-/
 @[reassoc (attr := simp)]
 lemma homEquiv_symm_comp_π (d : JoinData X K L) : homEquiv.symm d ≫ π K L = d.p := by
   rw [← homEquiv_p, Equiv.apply_symm_apply]
@@ -604,14 +609,14 @@ lemma hom_ext_joinFiber {F G : X ⟶ join K L}
     exact (joinFiber_one_ι_comp_homEquiv_symm ⟨p, l, r⟩).symm.trans
       ((h 1).trans (joinFiber_one_ι_comp_homEquiv_symm ⟨p, l', r'⟩))
 
-/-- A map to `K ⋆ L` factors through the inclusion of {lean}`K` exactly when it lies over the vertex
-$`0`. -/
+/-- A map to $`K \star L` factors through the inclusion of {lean}`K` exactly when it lies over the
+vertex $`0`. -/
 lemma exists_comp_inl_eq_iff {F : X ⟶ join K L} :
     (∃ a : X ⟶ K, a ≫ inl K L = F) ↔ F ≫ π K L = const (stdSimplex.const 1 0 _) := by
   rw [← range_le_joinFiber_iff, ← range_inl, Subcomplex.exists_comp_eq_iff_range_le]
 
-/-- A map to `K ⋆ L` factors through the inclusion of {lean}`L` exactly when it lies over the vertex
-$`1`. -/
+/-- A map to $`K \star L` factors through the inclusion of {lean}`L` exactly when it lies over the
+vertex $`1`. -/
 lemma exists_comp_inr_eq_iff {F : X ⟶ join K L} :
     (∃ a : X ⟶ L, a ≫ inr K L = F) ↔ F ≫ π K L = const (stdSimplex.const 1 1 _) := by
   rw [← range_le_joinFiber_iff, ← range_inr, Subcomplex.exists_comp_eq_iff_range_le]
@@ -636,14 +641,14 @@ lemma mono_of_mono_inl_of_mono_inr (a : join X Y ⟶ Z) (p : Z ⟶ Δ[1])
         (exists_comp_inl_eq_iff.2 (by simp [← e]))
     · exact cancel _ (inr X Y) (exists_comp_inr_eq_iff.2 (by simp))
         (exists_comp_inr_eq_iff.2 (by simp [← e]))
-/-- A map to `Δ[0] ⋆ L` over the vertex $`0` is constant at the cone point. -/
+/-- A map to $`\Delta[0] \star L` over the vertex $`0` is constant at the cone point. -/
 lemma eq_from_comp_inl {F : X ⟶ join Δ[0] L} (hF : F ≫ π _ _ = const (stdSimplex.const 1 0 _)) :
     F = stdSimplex.isTerminalObj₀.from X ≫ inl _ _ := by
   obtain ⟨a, rfl⟩ := exists_comp_inl_eq_iff.2 hF
   rw [stdSimplex.isTerminalObj₀.hom_ext a]
 
-/-- Maps to `Δ[0] ⋆ L` are equal when they have the same projection to $`\Delta[1]` and agree on the
-part over the vertex $`1`. -/
+/-- Maps to $`\Delta[0] \star L` are equal when they have the same projection to $`\Delta[1]` and
+agree on the part over the vertex $`1`. -/
 lemma hom_ext_joinFiber_one {F G : X ⟶ join Δ[0] L} (h : F ≫ π _ _ = G ≫ π _ _)
     (h₁ : (joinFiber (F ≫ π _ _) 1).ι ≫ F = (joinFiber (F ≫ π _ _) 1).ι ≫ G) : F = G := by
   refine hom_ext_joinFiber (Fin.forall_fin_two.2 ⟨?_, h₁⟩)
@@ -691,8 +696,8 @@ lemma exists_eq_map {F : join K L ⟶ join K' L'} (hF : F ≫ π K' L' = π K L)
   obtain ⟨v, hv⟩ := exists_comp_inr_eq_iff.2 (by simp [hF] : (inr K L ≫ F) ≫ π K' L' = _)
   exact ⟨u, v, hom_ext_of_comp_π hF (by simp [hu]) (by simp [hv])⟩
 
-/-- The join of two terminal simplicial sets, such as `Δ[0] ⋆ Δ[0]`, is $`\Delta[1]`, through the
-projection {lean}`π K L`. -/
+/-- The join of two terminal simplicial sets, such as $`\Delta[0] \star \Delta[0]`, is $`\Delta[1]`,
+through the projection {lean}`π K L`. -/
 def isoOfIsTerminal (hK : Limits.IsTerminal K) (hL : Limits.IsTerminal L) : join K L ≅ Δ[1] where
   hom := π K L
   inv := homEquiv.symm ⟨𝟙 _, hK.from _, hL.from _⟩
@@ -708,7 +713,7 @@ lemma isoOfIsTerminal_hom (hK : Limits.IsTerminal K) (hL : Limits.IsTerminal L) 
     (isoOfIsTerminal hK hL).hom = π K L :=
   (rfl)
 
-/-- If a vertex {lean}`j` of a simplex {lean}`x` of `K ⋆ L` lies over the vertex {lean}`e` of
+/-- If a vertex {lean}`j` of a simplex {lean}`x` of $`K \star L` lies over the vertex {lean}`e` of
 $`\Delta[1]`, then the vertex {lean}`j` of {lean}`x` lies in the part of the join over {lean}`e`. -/
 private lemma vertex_mem_joinFiber {n : ℕ} (x : (join K L) _⦋n⦌) (j : Fin (n + 1)) (e : Fin 2)
     (h : (π K L).app _ x j = e) :
@@ -716,8 +721,8 @@ private lemma vertex_mem_joinFiber {n : ℕ} (x : (join K L) _⦋n⦌) (j : Fin 
   rw [mem_joinFiber_iff, univ_p, NatTrans.naturality_apply]
   exact fun _ ↦ h
 
-/-- When {lean}`L` is empty, the whole join `K ⋆ L` lies over the vertex $`0`: a vertex over $`1`
-would be a vertex of {lean}`L`. -/
+/-- When {lean}`L` is empty, the whole join $`K \star L` lies over the vertex $`0`: a vertex over
+$`1` would be a vertex of {lean}`L`. -/
 lemma joinFiber_univ_p_zero_eq_top (hL : ¬ L.Nonempty) : joinFiber (univ K L).p 0 = ⊤ := by
   ext ⟨n⟩ x
   induction n using SimplexCategory.rec with | _ n
@@ -727,8 +732,8 @@ lemma joinFiber_univ_p_zero_eq_top (hL : ¬ L.Nonempty) : joinFiber (univ K L).p
   exact hL ⟨(univ K L).right.app _
     ⟨_, vertex_mem_joinFiber x j 1 (Fin.eq_one_of_ne_zero _ h)⟩⟩
 
-/-- When {lean}`K` is empty, the whole join `K ⋆ L` lies over the vertex $`1`: a vertex over $`0`
-would be a vertex of {lean}`K`. -/
+/-- When {lean}`K` is empty, the whole join $`K \star L` lies over the vertex $`1`: a vertex over
+$`0` would be a vertex of {lean}`K`. -/
 lemma joinFiber_univ_p_one_eq_top (hK : ¬ K.Nonempty) : joinFiber (univ K L).p 1 = ⊤ := by
   ext ⟨n⟩ x
   induction n using SimplexCategory.rec with | _ n
@@ -738,7 +743,7 @@ lemma joinFiber_univ_p_one_eq_top (hK : ¬ K.Nonempty) : joinFiber (univ K L).p 
   exact hK ⟨(univ K L).left.app _
     ⟨_, vertex_mem_joinFiber x j 0 (by_contra fun h' ↦ h (Fin.eq_one_of_ne_zero _ h'))⟩⟩
 
-/-- When {lean}`L` is empty, the inclusion `K ⟶ K ⋆ L` is an isomorphism. -/
+/-- When {lean}`L` is empty, the inclusion $`K \longrightarrow K \star L` is an isomorphism. -/
 lemma isIso_inl (hL : ¬ L.Nonempty) : IsIso (inl K L) := by
   rw [← joinFiberZeroIso_inv_ι]
   have : IsIso (joinFiber (univ K L).p 0).ι := by
@@ -746,7 +751,7 @@ lemma isIso_inl (hL : ¬ L.Nonempty) : IsIso (inl K L) := by
     infer_instance
   infer_instance
 
-/-- When {lean}`K` is empty, the inclusion `L ⟶ K ⋆ L` is an isomorphism. -/
+/-- When {lean}`K` is empty, the inclusion $`L \longrightarrow K \star L` is an isomorphism. -/
 lemma isIso_inr (hK : ¬ K.Nonempty) : IsIso (inr K L) := by
   rw [← joinFiberOneIso_inv_ι]
   have : IsIso (joinFiber (univ K L).p 1).ι := by
@@ -754,8 +759,8 @@ lemma isIso_inr (hK : ¬ K.Nonempty) : IsIso (inr K L) := by
     infer_instance
   infer_instance
 
-/-- The edge of the join `K ⋆ L` from a vertex {lean}`x` of {lean}`K` to a vertex {lean}`y` of
-{lean}`L`: the join data on $`\Delta[1]` splitting its vertices as `{0}` and `{1}`, with the
+/-- The edge of the join $`K \star L` from a vertex {lean}`x` of {lean}`K` to a vertex {lean}`y` of
+{lean}`L`: the join data on $`\Delta[1]` splitting its vertices as $`\{0\}` and $`\{1\}`, with the
 constant maps at {lean}`x` and {lean}`y`. -/
 def edgeMk (x : K _⦋0⦌) (y : L _⦋0⦌) : (join K L).Edge ((inl K L).app _ x) ((inr K L).app _ y) :=
   Edge.mk (objEquiv.symm ⟨𝟙 Δ[1], const x, const y⟩)
@@ -786,8 +791,8 @@ lemma objEquiv_edgeMk_edge (x : K _⦋0⦌) (y : L _⦋0⦌) :
     objEquiv (edgeMk x y).edge = ⟨𝟙 Δ[1], const x, const y⟩ :=
   (rfl)
 
-/-- An edge of the join `K ⋆ L` whose target lies over the vertex $`0` lies over $`0`, since the
-projection to $`\Delta[1]` is monotone along the edge. -/
+/-- An edge of the join $`K \star L` whose target lies over the vertex $`0` lies over $`0`, since
+the projection to $`\Delta[1]` is monotone along the edge. -/
 lemma edge_mem_joinFiber_zero {v w : (join K L) _⦋0⦌} (e : (join K L).Edge v w)
     (hw : w ∈ (joinFiber (univ K L).p 0).obj _) :
     e.edge ∈ (joinFiber (univ K L).p 0).obj _ := by
@@ -800,8 +805,8 @@ lemma edge_mem_joinFiber_zero {v w : (join K L) _⦋0⦌} (e : (join K L).Edge v
     exact h
   exact fun j ↦ le_antisymm (h1 ▸ stdSimplex.monotone_apply _ (Fin.le_last j)) (Fin.zero_le _)
 
-/-- An edge of the join `K ⋆ L` whose source lies over the vertex $`1` lies over $`1`, since the
-projection to $`\Delta[1]` is monotone along the edge. -/
+/-- An edge of the join $`K \star L` whose source lies over the vertex $`1` lies over $`1`, since
+the projection to $`\Delta[1]` is monotone along the edge. -/
 lemma edge_mem_joinFiber_one {v w : (join K L) _⦋0⦌} (e : (join K L).Edge v w)
     (hv : v ∈ (joinFiber (univ K L).p 1).obj _) :
     e.edge ∈ (joinFiber (univ K L).p 1).obj _ := by
@@ -822,7 +827,8 @@ lemma homEquiv_symm_objEquiv {n : SimplexCategory} (s : (join K L).obj (op n)) :
   (Equiv.symm_apply_eq _).2
     ((univ_precomp_yonedaEquiv_symm s).symm.trans (homEquiv_apply _).symm)
 
-/-- A simplex {lean}`t` of `K ⋆ L` none of whose vertices lies over $`0` comes from {lean}`L`. -/
+/-- A simplex {lean}`t` of $`K \star L` none of whose vertices lies over $`0` comes from {lean}`L`.
+-/
 lemma exists_eq_comp_inr {m : ℕ} (t : Δ[m] ⟶ join K L) (h : yonedaEquiv (homEquiv t).p 0 ≠ 0) :
     ∃ l : Δ[m] ⟶ L, t = l ≫ inr K L := by
   obtain ⟨l, hl⟩ := exists_comp_inr_eq_iff.2 (by
@@ -830,10 +836,10 @@ lemma exists_eq_comp_inr {m : ℕ} (t : Δ[m] ⟶ join K L) (h : yonedaEquiv (ho
     exact stdSimplex.eq_const_of_yonedaEquiv_zero_eq_last (Fin.eq_one_of_ne_zero _ h))
   exact ⟨l, hl.symm⟩
 
-/-- A simplex of `K ⋆ L` with join data {lean}`e` whose vertex $`0` lies over $`0` is the image,
-under `g ⋆ L`, of the simplex of `Δ[m] ⋆ L` with the same splitting and the same part in {lean}`L`,
-where $`g : \Delta[m] \longrightarrow K` extends the part of {lean}`e` in {lean}`K` along the
-retraction {name}`joinFiberZeroRetraction`. -/
+/-- A simplex of $`K \star L` with join data {lean}`e` whose vertex $`0` lies over $`0` is the
+image, under $`g \star L`, of the simplex of $`\Delta[m] \star L` with the same splitting and the
+same part in {lean}`L`, where $`g : \Delta[m] \longrightarrow K` extends the part of {lean}`e` in
+{lean}`K` along the retraction {name}`joinFiberZeroRetraction`. -/
 lemma homEquiv_symm_eq_comp_map {m : ℕ} (e : JoinData Δ[m] K L) (h : yonedaEquiv e.p 0 = 0) :
     homEquiv.symm e = homEquiv.symm ⟨e.p, (joinFiber e.p 0).ι, e.right⟩ ≫
       map (joinFiberZeroRetraction e.p h ≫ e.left) (𝟙 L) := by
@@ -846,8 +852,8 @@ lemma homEquiv_symm_eq_comp_map {m : ℕ} (e : JoinData Δ[m] K L) (h : yonedaEq
     simp [joinFiberZeroRetraction_app_of_mem _ _ x hx]
   · simp
 
-/-- Every simplex of `K ⋆ L` either comes from {lean}`L`, or is the image of a simplex of `Δ[m] ⋆ L`
-under `g ⋆ L` for a simplex $`g : \Delta[m] \longrightarrow K`. -/
+/-- Every simplex of $`K \star L` either comes from {lean}`L`, or is the image of a simplex of
+$`\Delta[m] \star L` under $`g \star L` for a simplex $`g : \Delta[m] \longrightarrow K`. -/
 lemma exists_eq_comp_inr_or_exists_eq_comp_map {m : ℕ} (s : Δ[m] ⟶ join K L) :
     (∃ l : Δ[m] ⟶ L, s = l ≫ inr K L) ∨
       ∃ (t : Δ[m] ⟶ join Δ[m] L) (g : Δ[m] ⟶ K), s = t ≫ map g (𝟙 L) := by
@@ -857,8 +863,8 @@ lemma exists_eq_comp_inr_or_exists_eq_comp_map {m : ℕ} (s : Δ[m] ⟶ join K L
     rw [← homEquiv_symm_eq_comp_map _ h, Equiv.symm_apply_apply]
   · exact Or.inl (exists_eq_comp_inr s h)
 
-/-- The join data of the image of a simplex {lean}`s` under `f ⋆ g` is the composition of the join
-data of {lean}`s` with {lean}`f` and {lean}`g`. -/
+/-- The join data of the image of a simplex {lean}`s` under $`f \star g` is the composition of the
+join data of {lean}`s` with {lean}`f` and {lean}`g`. -/
 @[simp]
 lemma objEquiv_map_app (f : K ⟶ K') (g : L ⟶ L') {n : SimplexCategory}
     (s : (join K L).obj (op n)) :
@@ -866,8 +872,8 @@ lemma objEquiv_map_app (f : K ⟶ K') (g : L ⟶ L') {n : SimplexCategory}
   rw [map, homEquiv_symm_app, Equiv.apply_symm_apply, JoinData.precomp_postcomp,
     univ_precomp_yonedaEquiv_symm]
 
-/-- A simplex of `K ⋆ L` lies in the image of `A ⋆ L` for a subcomplex {lean}`A` of {lean}`K`
-exactly when its part in {lean}`K` lies in {lean}`A`. -/
+/-- A simplex of $`K \star L` lies in the image of $`A \star L` for a subcomplex {lean}`A` of
+{lean}`K` exactly when its part in {lean}`K` lies in {lean}`A`. -/
 lemma mem_range_map_ι_id_iff (A : K.Subcomplex) {n : SimplexCategory} (s : (join K L).obj (op n)) :
     s ∈ (Subcomplex.range (map A.ι (𝟙 L))).obj _ ↔
       ∀ (k : SimplexCategoryᵒᵖ) (x : (stdSimplex.obj n).obj k)
@@ -888,8 +894,8 @@ lemma mem_range_map_ι_id_iff (A : K.Subcomplex) {n : SimplexCategory} (s : (joi
     -- `Subcomplex.lift` only restricts the codomain.
     exact JoinData.ext rfl (fun _ _ _ _ ↦ rfl) (fun _ _ _ _ ↦ rfl)
 
-/-- A simplex of `K ⋆ L` lies in the image of `K ⋆ B` for a subcomplex {lean}`B` of {lean}`L`
-exactly when its part in {lean}`L` lies in {lean}`B`. -/
+/-- A simplex of $`K \star L` lies in the image of $`K \star B` for a subcomplex {lean}`B` of
+{lean}`L` exactly when its part in {lean}`L` lies in {lean}`B`. -/
 lemma mem_range_map_id_ι_iff (B : L.Subcomplex) {n : SimplexCategory} (s : (join K L).obj (op n)) :
     s ∈ (Subcomplex.range (map (𝟙 K) B.ι)).obj _ ↔
       ∀ (k : SimplexCategoryᵒᵖ) (x : (stdSimplex.obj n).obj k)
@@ -917,31 +923,32 @@ namespace Subcomplex
 variable (A : K.Subcomplex) (B : L.Subcomplex)
 
 /-- For subcomplexes {lean}`A` of {lean}`K` and {lean}`B` of {lean}`L`, the subcomplex
-`(A ⋆ L) ∪ (K ⋆ B)` of `K ⋆ L`: the domain of the pushout-join of the inclusions of {lean}`A` and
-{lean}`B`. -/
+$`(A \star L) \cup (K \star B)` of $`K \star L`: the domain of the pushout-join of the inclusions of
+{lean}`A` and {lean}`B`. -/
 def unionJoin : (join K L).Subcomplex :=
   range (join.map A.ι (𝟙 L)) ⊔ range (join.map (𝟙 K) B.ι)
 
-/-- `(A ⋆ L) ∪ (K ⋆ B)` is the union of the images of `A ⋆ L` and `K ⋆ B` in `K ⋆ L`. -/
+/-- $`(A \star L) \cup (K \star B)` is the union of the images of $`A \star L` and $`K \star B` in
+$`K \star L`. -/
 lemma unionJoin_def :
     A.unionJoin B = range (join.map A.ι (𝟙 L)) ⊔ range (join.map (𝟙 K) B.ι) := (rfl)
 
-/-- The image of `A ⋆ L` in `K ⋆ L` is contained in `(A ⋆ L) ∪ (K ⋆ B)`. -/
+/-- The image of $`A \star L` in $`K \star L` is contained in $`(A \star L) \cup (K \star B)`. -/
 lemma range_join_map_ι_id_le_unionJoin : range (join.map A.ι (𝟙 L)) ≤ A.unionJoin B :=
   le_sup_left
 
-/-- The image of `K ⋆ B` in `K ⋆ L` is contained in `(A ⋆ L) ∪ (K ⋆ B)`. -/
+/-- The image of $`K \star B` in $`K \star L` is contained in $`(A \star L) \cup (K \star B)`. -/
 lemma range_join_map_id_ι_le_unionJoin : range (join.map (𝟙 K) B.ι) ≤ A.unionJoin B :=
   le_sup_right
 
-/-- `(A ⋆ L) ∪ (K ⋆ B)` is contained in a subcomplex {lean}`Z` of `K ⋆ L` exactly when the images of
-`A ⋆ L` and `K ⋆ B` are. -/
+/-- $`(A \star L) \cup (K \star B)` is contained in a subcomplex {lean}`Z` of $`K \star L` exactly
+when the images of $`A \star L` and $`K \star B` are. -/
 lemma unionJoin_le_iff {Z : (join K L).Subcomplex} :
     A.unionJoin B ≤ Z ↔ range (join.map A.ι (𝟙 L)) ≤ Z ∧ range (join.map (𝟙 K) B.ι) ≤ Z :=
   sup_le_iff
 
-/-- A simplex of `K ⋆ L` lies in `(A ⋆ L) ∪ (K ⋆ B)` exactly when its part in {lean}`K` lies in
-{lean}`A` or its part in {lean}`L` lies in {lean}`B`. -/
+/-- A simplex of $`K \star L` lies in $`(A \star L) \cup (K \star B)` exactly when its part in
+{lean}`K` lies in {lean}`A` or its part in {lean}`L` lies in {lean}`B`. -/
 lemma mem_unionJoin_iff {n : SimplexCategory} (s : (join K L).obj (op n)) :
     s ∈ (A.unionJoin B).obj _ ↔
       (∀ (k : SimplexCategoryᵒᵖ) (x : (stdSimplex.obj n).obj k)
@@ -953,7 +960,8 @@ lemma mem_unionJoin_iff {n : SimplexCategory} (s : (join K L).obj (op n)) :
   rw [unionJoin, Subfunctor.max_obj, Set.mem_union, join.mem_range_map_ι_id_iff,
     join.mem_range_map_id_ι_iff]
 
-/-- The images of `A ⋆ L` and `K ⋆ B` in `K ⋆ L` meet in the image of `A ⋆ B`. -/
+/-- The images of $`A \star L` and $`K \star B` in $`K \star L` meet in the image of $`A \star B`.
+-/
 lemma range_join_map_ι_ι :
     range (join.map A.ι B.ι) = range (join.map A.ι (𝟙 L)) ⊓ range (join.map (𝟙 K) B.ι) := by
   refine le_antisymm (le_inf ?_ ?_) ?_
@@ -981,11 +989,11 @@ lemma range_join_map_ι_ι :
 
 namespace unionJoin
 
-/-- The inclusion `A ⋆ L ⟶ (A ⋆ L) ∪ (K ⋆ B)`. -/
+/-- The inclusion $`A \star L \longrightarrow (A \star L) \cup (K \star B)`. -/
 noncomputable def ι₁ : join A L ⟶ A.unionJoin B :=
   lift (join.map A.ι (𝟙 L)) (range_join_map_ι_id_le_unionJoin A B)
 
-/-- The inclusion `K ⋆ B ⟶ (A ⋆ L) ∪ (K ⋆ B)`. -/
+/-- The inclusion $`K \star B \longrightarrow (A \star L) \cup (K \star B)`. -/
 noncomputable def ι₂ : join K B ⟶ A.unionJoin B :=
   lift (join.map (𝟙 K) B.ι) (range_join_map_id_ι_le_unionJoin A B)
 
@@ -995,16 +1003,16 @@ lemma ι₁_ι : ι₁ A B ≫ (A.unionJoin B).ι = join.map A.ι (𝟙 L) := li
 @[reassoc (attr := simp)]
 lemma ι₂_ι : ι₂ A B ≫ (A.unionJoin B).ι = join.map (𝟙 K) B.ι := lift_ι _ _
 
-/-- In the lattice of subcomplexes of `K ⋆ L`, the square formed by the images of `A ⋆ B`,
-`A ⋆ L`, `K ⋆ B` and their union `(A ⋆ L) ∪ (K ⋆ B)` is bicartesian. -/
+/-- In the lattice of subcomplexes of $`K \star L`, the square formed by the images of $`A \star B`,
+$`A \star L`, $`K \star B` and their union $`(A \star L) \cup (K \star B)` is bicartesian. -/
 lemma bicartSq : BicartSq (range (join.map A.ι B.ι)) (range (join.map A.ι (𝟙 L)))
     (range (join.map (𝟙 K) B.ι)) (A.unionJoin B) where
   sup_eq := rfl
   inf_eq := (range_join_map_ι_ι A B).symm
 
-/-- *`(A ⋆ L) ∪ (K ⋆ B)` is the pushout of `A ⋆ L` and `K ⋆ B` along `A ⋆ B`.* Hence maps out of the
-domain of the pushout-join of the inclusions of {lean}`A` and {lean}`B` are glued from compatible
-maps out of `A ⋆ L` and `K ⋆ B`. -/
+/-- *$`(A \star L) \cup (K \star B)` is the pushout of $`A \star L` and $`K \star B` along
+$`A \star B`.* Hence maps out of the domain of the pushout-join of the inclusions of {lean}`A` and
+{lean}`B` are glued from compatible maps out of $`A \star L` and $`K \star B`. -/
 lemma isPushout : IsPushout (join.map (𝟙 (A : SSet)) B.ι) (join.map A.ι (𝟙 (B : SSet)))
     (ι₁ A B) (ι₂ A B) := by
   refine (bicartSq A B).isPushout.of_iso' (asIso (toRange _)) (asIso (toRange _))

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Marked.Basic
 public import TauCeti.AlgebraicTopology.Quasicategory.Core
 
+set_option doc.verso true
+
 /-!
 # Marking precisely the equivalences
 -/

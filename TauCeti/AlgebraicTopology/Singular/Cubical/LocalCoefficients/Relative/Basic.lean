@@ -10,102 +10,114 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Compa
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Constant
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 import TauCeti.CategoryTheory.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cubical chains with local coefficients and their comparison with simplicial chains
 
-Let `(X, A)` be a topological pair and `L` a local coefficient system on `X`. The normalized
-cubical chains of `A` with coefficients in the restriction of `L` push forward injectively to those
-of `X` (`TauCeti.LocalCoefficientSystem.mono_normalizedTwistedCubicalChainComplexMap`), and the
-**relative normalized cubical chain complex with local coefficients**
-`P.twistedCubicalChainComplex L` is the cokernel. It sits in the short exact sequence
-`C^□_*(A; L|_A) → C^□_*(X; L) → C^□_*(X, A; L)`
-(`TopPair.shortExact_twistedCubicalChainComplexShortComplex`), whose connecting morphism is
-`TopPair.twistedCubicalHomologyδ`. This is the relative form of the cubical chains with local
-coefficients on which Serre built the spectral sequence of a fibration, and the local-coefficient
-form of the relative cubical chains `TopPair.cubicalChainComplex`.
+Let $`(X, A)` be a topological pair and $`L` a local coefficient system on $`X`. The normalized
+cubical chains of $`A` with coefficients in the restriction of $`L` push forward injectively to
+those of $`X` ({name}`TauCeti.LocalCoefficientSystem.mono_normalizedTwistedCubicalChainComplexMap`),
+and the *relative normalized cubical chain complex with local coefficients*
+{forward}`TopPair.twistedCubicalChainComplex` of $`P` and $`L` is the cokernel. It sits in the short
+exact sequence $`C^{\square}_*(A; L|_A) \to C^{\square}_*(X; L) \to C^{\square}_*(X, A; L)`
+({forward}`TopPair.shortExact_twistedCubicalChainComplexShortComplex`), whose connecting morphism is
+{forward}`TopPair.twistedCubicalHomologyδ`. This is the relative form of the cubical chains with
+local coefficients on which Serre built the spectral sequence of a fibration, and the
+local-coefficient form of the relative cubical chains {name}`TopPair.cubicalChainComplex`.
 
-The comparison `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap` of cubical with
-simplicial chains with local coefficients is natural in the space, so it carries the chains of `A`
-into those of `A` and descends to a map of relative chain complexes
-(`TopPair.twistedCubicalToSingularRel`) into the relative twisted singular chains
-`TopPair.twistedChainComplex`. It is a quasi-isomorphism on the chains of `A` and of `X`, so by the
-five lemma, applied to the long exact homology sequences of the two short exact sequences, it is a
-quasi-isomorphism on relative chains (`TopPair.quasiIso_twistedCubicalToSingularRel`): relative
-cubical homology with local coefficients is relative singular homology with local coefficients
-(`TopPair.twistedCubicalSingularHomologyIso`). The identification is compatible with the maps from
-absolute to relative homology
-(`TopPair.twistedCubicalHomologyπ_comp_twistedCubicalSingularHomologyIso_hom`), with the connecting
-morphisms (`TopPair.twistedCubicalHomologyδ_comp_homologyMap_twistedCubicalToSingularMap`), with
-morphisms of local systems (`TopPair.twistedCubicalSingularHomologyIso_hom_naturality`) and with
-maps of pairs (`TopPair.twistedCubicalSingularHomologyIso_hom_naturality_map`). The construction
-follows the untwisted relative comparison `TopPair.cubicalToSingularRel`, with
-`TopPair.cubicalToSingularShortComplex` and `TopPair.quasiIso_cubicalToSingularRel`, in
-`TauCeti/AlgebraicTopology/Singular/Cubical/Comparison/Relative/Basic.lean`. A map of pairs
-`f : (X, A) → (Y, B)` induces a chain map `TopPair.twistedCubicalChainComplexMap f L` of relative
-cubical chains, from the coefficients `f⁎L` to `L`, because the maps it induces on the cubical
-chains of the subspaces and of the ambient spaces form a commutative square
-(`TopPair.normalizedTwistedCubicalChainComplexMap_naturality_pair`).
+The comparison {name}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap` of cubical with
+simplicial chains with local coefficients is natural in the space, so it carries the chains of $`A`
+into those of $`A` and descends to a map of relative chain complexes
+({forward}`TopPair.twistedCubicalToSingularRel`) into the relative twisted singular chains
+{name}`TopPair.twistedChainComplex`. It is a quasi-isomorphism on the chains of $`A` and of $`X`, so
+by the five lemma, applied to the long exact homology sequences of the two short exact sequences, it
+is a quasi-isomorphism on relative chains ({forward}`TopPair.quasiIso_twistedCubicalToSingularRel`):
+relative cubical homology with local coefficients is relative singular homology with local
+coefficients ({forward}`TopPair.twistedCubicalSingularHomologyIso`). The identification is
+compatible with the maps from absolute to relative homology
+({forward}`TopPair.twistedCubicalHomologyπ_comp_twistedCubicalSingularHomologyIso_hom`), with the
+connecting morphisms
+({forward}`TopPair.twistedCubicalHomologyδ_comp_homologyMap_twistedCubicalToSingularMap`), with
+morphisms of local systems ({forward}`TopPair.twistedCubicalSingularHomologyIso_hom_naturality`) and
+with maps of pairs ({forward}`TopPair.twistedCubicalSingularHomologyIso_hom_naturality_map`). The
+construction follows the untwisted relative comparison {name}`TopPair.cubicalToSingularRel`, with
+{name}`TopPair.cubicalToSingularShortComplex` and {name}`TopPair.quasiIso_cubicalToSingularRel`, in
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic`. A map of pairs
+$`f : (X, A) \to (Y, B)` induces a chain map
+{forward_lean}`TopPair.twistedCubicalChainComplexMap f L` of relative cubical chains, from the
+coefficients $`f^{*}L` to $`L`, because the maps it induces on the cubical chains of the
+subspaces and of the ambient spaces form a commutative square
+({forward}`TopPair.normalizedTwistedCubicalChainComplexMap_naturality_pair`).
 
-So a cubical chain of `X` with coefficients in `L` whose boundary lies over `A`, such as a singular
-cube sending the boundary of the cube into `A` with a coefficient at its origin, has a class in
-relative singular homology with local coefficients, the homology in which the cellular chains with
-local coefficients `TauCeti.twistedCellularChainGroup` are defined, and pushing such a cube forward
-along a map of pairs, for instance along the characteristic map of a cell, pushes its class forward.
-A singular cube sending the boundary of the cube into `A`, with a coefficient at its origin, is the
-relative cycle `TopPair.twistedCubicalCycleOfCube`; the chain maps induced by morphisms of local
-systems and by maps of pairs act on it through the coefficient and the cube
-(`TopPair.cyclesMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalCycleOfCube`,
-`TopPair.cyclesMap_twistedCubicalChainComplexMap_twistedCubicalCycleOfCube`).
+So a cubical chain of $`X` with coefficients in $`L` whose boundary lies over $`A`, such as a
+singular cube sending the boundary of the cube into $`A` with a coefficient at its origin, has a
+class in relative singular homology with local coefficients, the homology in which the cellular
+chains with local coefficients
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Chains")}`TauCeti.twistedCellularChainGroup`
+are defined, and pushing such a cube forward along a map of pairs, for instance along the
+characteristic map of a cell, pushes its class forward. A singular cube sending the boundary of the
+cube into $`A`, with a coefficient at its origin, is the relative cycle
+{forward}`TopPair.twistedCubicalCycleOfCube`; the chain maps induced by morphisms of local systems
+and by maps of pairs act on it through the coefficient and the cube
+({forward}`TopPair.cyclesMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalCycleOfCube`,
+{forward}`TopPair.cyclesMap_twistedCubicalChainComplexMap_twistedCubicalCycleOfCube`).
 
-With coefficients in the constant system with fibre a ring `k`, the relative cubical chains are the
-ordinary relative cubical chains `TopPair.cubicalChainComplex` over `k`
-(`TopPair.twistedCubicalChainComplexConstantIso`): both are the cokernel of the inclusion of the
-chains of the subspace, identified by
-`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexConstantIso`. This
-identification sends the relative cycle of a cube with coefficient `1` to the ordinary relative
+With coefficients in the constant system with fibre a ring $`k`, the relative cubical chains are the
+ordinary relative cubical chains {name}`TopPair.cubicalChainComplex` over $`k`
+({forward}`TopPair.twistedCubicalChainComplexConstantIso`): both are the cokernel of the inclusion
+of the chains of the subspace, identified by
+{name}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexConstantIso`. This
+identification sends the relative cycle of a cube with coefficient $`1` to the ordinary relative
 cycle of the cube
-(`TopPair.cyclesMap_twistedCubicalChainComplexConstantIso_hom_twistedCubicalCycleOfCube`).
+({forward}`TopPair.cyclesMap_twistedCubicalChainComplexConstantIso_hom_twistedCubicalCycleOfCube`).
 
 ## Main definitions
 
-* `TopPair.twistedCubicalChainComplex P L`: the relative normalized cubical chain complex with
-  coefficients in `L`, with the quotient map `TopPair.twistedCubicalChainComplexπ`.
-* `TopPair.twistedCubicalChainComplexCoefficientMap`: the chain map induced by a morphism of local
-  systems.
-* `TopPair.twistedCubicalChainComplexMap f L`: the chain map induced by a map of pairs.
-* `TopPair.twistedCubicalChainOfCube L c a`, `TopPair.twistedCubicalCycleOfCube c hc a`: the
-  relative chain of a singular cube `c` with a coefficient `a` at its origin, and its relative cycle
-  when `c` sends the boundary of the cube into the subspace.
-* `TopPair.twistedCubicalHomology P L n`, `TopPair.twistedCubicalHomologyπ` and
-  `TopPair.twistedCubicalHomologyδ`: relative cubical homology with local coefficients, the map
-  from absolute homology and the connecting morphism.
-* `TopPair.twistedCubicalToSingularRel P L`: the relative comparison map to the relative twisted
-  singular chains.
-* `TopPair.twistedCubicalSingularHomologyIso P L n`: relative cubical homology with local
-  coefficients is relative singular homology with local coefficients.
-* `TopPair.twistedCubicalChainComplexConstantIso k P`: relative cubical chains with coefficients
-  in the constant system with fibre `k` are the ordinary relative cubical chains.
+* {forward}`TopPair.twistedCubicalChainComplex` of $`P` and $`L`: the relative normalized cubical
+  chain complex with coefficients in $`L`, with the quotient map
+  {forward}`TopPair.twistedCubicalChainComplexπ`.
+* {forward}`TopPair.twistedCubicalChainComplexCoefficientMap`: the chain map induced by a morphism
+  of local systems.
+* {forward}`TopPair.twistedCubicalChainComplexMap` of $`f` and $`L`: the chain map induced by a map
+  of pairs.
+* {forward}`TopPair.twistedCubicalChainOfCube` of $`L`, $`c` and $`a`,
+  {forward}`TopPair.twistedCubicalCycleOfCube` of $`c`, $`hc` and $`a`: the relative chain of a
+  singular cube $`c` with a coefficient $`a` at its origin, and its relative cycle when $`c` sends
+  the boundary of the cube into the subspace.
+* {forward_lean}`TopPair.twistedCubicalHomology P L n`,
+  {forward}`TopPair.twistedCubicalHomologyπ` and
+  {forward}`TopPair.twistedCubicalHomologyδ`: relative cubical homology with local coefficients, the
+  map from absolute homology and the connecting morphism.
+* {forward}`TopPair.twistedCubicalToSingularRel` of $`P` and $`L`: the relative comparison map to
+  the relative twisted singular chains.
+* {forward}`TopPair.twistedCubicalSingularHomologyIso` of $`P`, $`L` and $`n`: relative cubical
+  homology with local coefficients is relative singular homology with local coefficients.
+* {forward}`TopPair.twistedCubicalChainComplexConstantIso` of $`k` and $`P`: relative cubical chains
+  with coefficients in the constant system with fibre $`k` are the ordinary relative cubical chains.
 
 ## Main results
 
-* `TopPair.shortExact_twistedCubicalChainComplexShortComplex`: the chains of the subspace, of the
-  ambient space and of the pair form a short exact sequence.
-* `TopPair.twistedCubicalChainComplexCoefficientMap_comp`,
-  `TopPair.twistedCubicalChainComplexMap_id`, `TopPair.twistedCubicalChainComplexMap_comp`,
-  `TopPair.twistedCubicalChainComplexMap_naturality`: functoriality of relative cubical chains in
-  the local system and in maps of pairs, and their compatibility.
-* `TopPair.quasiIso_twistedCubicalToSingularRel`: the relative comparison map is a
+* {forward}`TopPair.shortExact_twistedCubicalChainComplexShortComplex`: the chains of the subspace,
+  of the ambient space and of the pair form a short exact sequence.
+* {forward}`TopPair.twistedCubicalChainComplexCoefficientMap_comp`,
+  {forward}`TopPair.twistedCubicalChainComplexMap_id`,
+  {forward}`TopPair.twistedCubicalChainComplexMap_comp`,
+  {forward}`TopPair.twistedCubicalChainComplexMap_naturality`: functoriality of relative cubical
+  chains in the local system and in maps of pairs, and their compatibility.
+* {forward}`TopPair.quasiIso_twistedCubicalToSingularRel`: the relative comparison map is a
   quasi-isomorphism.
-* `TopPair.twistedCubicalToSingularRel_naturality`,
-  `TopPair.twistedCubicalToSingularRel_naturality_map`: it is natural in the local system and in
-  maps of pairs.
+* {forward}`TopPair.twistedCubicalToSingularRel_naturality`,
+  {forward}`TopPair.twistedCubicalToSingularRel_naturality_map`: it is natural in the local system
+  and in maps of pairs.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II (cubical chains with local coefficients).
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapters II and VII (the
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapters II and VII (the
   comparison of cubical and simplicial chains).
 -/
 
@@ -124,15 +136,15 @@ variable {R : Type u} [Ring R] (P : TopPair.{v})
 
 /-! ### Relative cubical chains with local coefficients -/
 
-/-- The cubical chains of the subspace of a pair, with coefficients in the restriction of `L`, form
-a subcomplex of those of the ambient space. -/
+/-- The cubical chains of the subspace of a pair, with coefficients in the restriction of {lean}`L`,
+form a subcomplex of those of the ambient space. -/
 instance mono_normalizedTwistedCubicalChainComplexMap_map :
     Mono (normalizedTwistedCubicalChainComplexMap P.map.hom L) :=
   mono_normalizedTwistedCubicalChainComplexMap P.isEmbedding_map.injective L
 
-/-- The **relative normalized cubical chain complex with local coefficients** of a pair `(X, A)`:
-the quotient of the normalized cubical chains of `X` with coefficients in `L` by those of `A` with
-coefficients in the restriction of `L`. -/
+/-- The *relative normalized cubical chain complex with local coefficients* of a pair $`(X, A)`: the
+quotient of the normalized cubical chains of $`X` with coefficients in {lean}`L` by those of $`A`
+with coefficients in the restriction of {lean}`L`. -/
 def twistedCubicalChainComplex : ChainComplex (ModuleCat.{max v w} R) ℕ :=
   cokernel (normalizedTwistedCubicalChainComplexMap P.map.hom L)
 
@@ -172,7 +184,7 @@ abbrev twistedCubicalChainComplexShortComplex :
     ShortComplex (ChainComplex (ModuleCat.{max v w} R) ℕ) :=
   ShortComplex.mk _ _ (P.normalizedTwistedCubicalChainComplexMap_comp_twistedCubicalChainComplexπ L)
 
-/-- **The cubical chain sequence of a pair with local coefficients is short exact.** -/
+/-- *The cubical chain sequence of a pair with local coefficients is short exact.* -/
 lemma shortExact_twistedCubicalChainComplexShortComplex :
     (P.twistedCubicalChainComplexShortComplex L).ShortExact where
   exact := ShortComplex.exact_of_g_is_cokernel _
@@ -222,7 +234,7 @@ end Coefficients
 
 section Homology
 
-/-- **Relative cubical homology with local coefficients** of a pair. -/
+/-- *Relative cubical homology with local coefficients* of a pair. -/
 abbrev twistedCubicalHomology (n : ℕ) : ModuleCat.{max v w} R :=
   (P.twistedCubicalChainComplex L).homology n
 
@@ -232,7 +244,7 @@ abbrev twistedCubicalHomologyπ (n : ℕ) :
   HomologicalComplex.homologyMap (P.twistedCubicalChainComplexπ L) n
 
 /-- The connecting morphism from relative cubical homology with local coefficients to the cubical
-homology of the subspace, with coefficients in the restriction of `L`. -/
+homology of the subspace, with coefficients in the restriction of {lean}`L`. -/
 abbrev twistedCubicalHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
     P.twistedCubicalHomology L n ⟶
       (P.subspaceSystem L).normalizedTwistedCubicalChainComplex.homology m :=
@@ -255,8 +267,8 @@ private lemma normalizedTwistedCubicalChainComplexMap_comp_twistedCubicalToSingu
         P.twistedChainComplexπ.{u, v, v} L = 0 := by
   simp [reassoc_of% twistedCubicalToSingularMap_naturality P.map L]
 
-/-- The **relative comparison map** from relative cubical to relative simplicial chains with local
-coefficients, induced by `TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap`. -/
+/-- The *relative comparison map* from relative cubical to relative simplicial chains with local
+coefficients, induced by {name}`TauCeti.LocalCoefficientSystem.twistedCubicalToSingularMap`. -/
 def twistedCubicalToSingularRel :
     P.twistedCubicalChainComplex L ⟶ P.twistedChainComplex.{u, v, v} L :=
   cokernel.desc _ (twistedCubicalToSingularMap L ≫ P.twistedChainComplexπ.{u, v, v} L)
@@ -296,7 +308,7 @@ lemma twistedCubicalToSingularShortComplex_τ₃ :
     (P.twistedCubicalToSingularShortComplex L).τ₃ = P.twistedCubicalToSingularRel L :=
   (rfl)
 
-/-- **The relative comparison map with local coefficients is a quasi-isomorphism.** -/
+/-- *The relative comparison map with local coefficients is a quasi-isomorphism.* -/
 instance quasiIso_twistedCubicalToSingularRel : QuasiIso (P.twistedCubicalToSingularRel L) :=
   HomologicalComplex.HomologySequence.quasiIso_τ₃ (P.twistedCubicalToSingularShortComplex L)
     (P.shortExact_twistedCubicalChainComplexShortComplex L)
@@ -304,8 +316,8 @@ instance quasiIso_twistedCubicalToSingularRel : QuasiIso (P.twistedCubicalToSing
     (inferInstanceAs (QuasiIso (twistedCubicalToSingularMap (P.subspaceSystem L))))
     (inferInstanceAs (QuasiIso (twistedCubicalToSingularMap L)))
 
-/-- **Relative cubical homology with local coefficients is relative singular homology with local
-coefficients**, through the relative comparison map. -/
+/-- *Relative cubical homology with local coefficients is relative singular homology with local
+coefficients*, through the relative comparison map. -/
 def twistedCubicalSingularHomologyIso (n : ℕ) :
     P.twistedCubicalHomology L n ≅ P.twistedHomology.{u, v, v} L n :=
   asIso (HomologicalComplex.homologyMap (P.twistedCubicalToSingularRel L) n)
@@ -373,7 +385,7 @@ variable (L : LocalCoefficientSystem.{u, v, max v w} R Q.fst)
 
 /-- The map on cubical chains of the subspaces induced by a map of pairs. Its source is first
 identified with the pullback of the target subspace system
-(`TopPair.subspaceSystemPullbackIso`). -/
+({name}`TopPair.subspaceSystemPullbackIso`). -/
 def twistedSubspaceCubicalChainComplexMap :
     (P.subspaceSystem ((LocalCoefficientSystem.pullback (Hom.fst f).hom).obj
         L)).normalizedTwistedCubicalChainComplex ⟶
@@ -429,8 +441,8 @@ lemma normalizedTwistedCubicalChainComplexMap_naturality_pair :
     ContinuousMap.ext fun t ↦ (Hom.w_apply f (c t)).symm
   exact NormalizedTwistedCubicalChain.ofCube_congr hc (eqToHom_apply_heq _ a).symm
 
-/-- The **chain map of relative cubical chains with local coefficients** induced by a map of
-pairs `f : (X, A) → (Y, B)`, from the coefficients `f⁎L` to the coefficients `L`. -/
+/-- The *chain map of relative cubical chains with local coefficients* induced by a map of
+pairs $`f : (X, A) \to (Y, B)`, from the coefficients $`f^{*}L` to the coefficients {lean}`L`. -/
 def twistedCubicalChainComplexMap :
     P.twistedCubicalChainComplex ((LocalCoefficientSystem.pullback (Hom.fst f).hom).obj L) ⟶
       Q.twistedCubicalChainComplex L :=
@@ -561,9 +573,9 @@ section Cube
 
 variable {P}
 
-/-- The **relative chain of a singular cube with a coefficient** `a` in the fibre of `L` at the
-origin of the cube: the image of the cube with coefficient `a` in the relative cubical chains with
-coefficients in `L`. -/
+/-- The *relative chain of a singular cube with a coefficient* {lean}`a` in the fibre of {lean}`L`
+at the origin of the cube: the image of the cube with coefficient {lean}`a` in the relative cubical
+chains with coefficients in {lean}`L`. -/
 def twistedCubicalChainOfCube {m : ℕ} (c : SingularCube P.fst m)
     (a : L.obj (FundamentalGroupoid.mk (c 0))) : (P.twistedCubicalChainComplex L).X m :=
   (P.twistedCubicalChainComplexπ L).f m (NormalizedTwistedCubicalChain.ofCube L c a)
@@ -625,7 +637,7 @@ theorem d_twistedCubicalChainOfCube {m : ℕ} {c : SingularCube P.fst (m + 1)}
     (twistedCubicalChainOfCube_eq_zero (hface 1 (.inr rfl)) _)).trans (by simp)
 
 /-- A singular cube sending the boundary of the cube into the subspace, with a coefficient at its
-origin, as a relative cycle of the cubical chains with coefficients in `L`. -/
+origin, as a relative cycle of the cubical chains with coefficients in {lean}`L`. -/
 def twistedCubicalCycleOfCube {m : ℕ} (c : SingularCube P.fst (m + 1))
     (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map))
     (a : L.obj (FundamentalGroupoid.mk (c 0))) : (P.twistedCubicalChainComplex L).cycles (m + 1) :=
@@ -652,8 +664,8 @@ theorem twistedCubicalCycleOfCube_congr {m : ℕ} {c c' : SingularCube P.fst (m 
 
 variable {K : LocalCoefficientSystem.{u, v, max v w} R P.fst} (η : L ⟶ K)
 
-/-- A morphism of local systems sends the relative chain of a cube with coefficient `a` to that of
-the same cube with coefficient `η a`. -/
+/-- A morphism of local systems sends the relative chain of a cube with coefficient {lean}`a` to
+that of the same cube with coefficient $`\eta a`. -/
 @[simp]
 theorem twistedCubicalChainComplexCoefficientMap_f_twistedCubicalChainOfCube {m : ℕ}
     (c : SingularCube P.fst m) (a : L.obj (FundamentalGroupoid.mk (c 0))) :
@@ -665,8 +677,8 @@ theorem twistedCubicalChainComplexCoefficientMap_f_twistedCubicalChainOfCube {m 
   exact (h _).trans (congrArg (fun x ↦ (P.twistedCubicalChainComplexπ K).f m x)
     (NormalizedTwistedCubicalChain.coefficientMap_ofCube η c a))
 
-/-- A morphism of local systems sends the relative cycle of a cube with coefficient `a` to that of
-the same cube with coefficient `η a`. -/
+/-- A morphism of local systems sends the relative cycle of a cube with coefficient {lean}`a` to
+that of the same cube with coefficient $`\eta a`. -/
 @[simp]
 theorem cyclesMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalCycleOfCube {m : ℕ}
     (c : SingularCube P.fst (m + 1))
@@ -682,8 +694,8 @@ theorem cyclesMap_twistedCubicalChainComplexCoefficientMap_twistedCubicalCycleOf
 
 variable {Q : TopPair.{v}} (f : P ⟶ Q) (L' : LocalCoefficientSystem.{u, v, max v w} R Q.fst)
 
-/-- The chain map induced by a map of pairs `f` sends the relative chain of a cube `c` with
-coefficient `a` to that of `f ∘ c` with the same coefficient. -/
+/-- The chain map induced by a map of pairs {lean}`f` sends the relative chain of a cube {lean}`c`
+with coefficient {lean}`a` to that of $`f \circ c` with the same coefficient. -/
 @[simp]
 theorem twistedCubicalChainComplexMap_f_twistedCubicalChainOfCube {m : ℕ}
     (c : SingularCube P.fst m)
@@ -697,8 +709,8 @@ theorem twistedCubicalChainComplexMap_f_twistedCubicalChainOfCube {m : ℕ}
   exact (h _).trans (congrArg (fun x ↦ (Q.twistedCubicalChainComplexπ L').f m x)
     (NormalizedTwistedCubicalChain.map_ofCube c a))
 
-/-- The map on cycles induced by a map of pairs `f` sends the relative cycle of a cube `c` with
-coefficient `a` to that of `f ∘ c` with the same coefficient. -/
+/-- The map on cycles induced by a map of pairs {lean}`f` sends the relative cycle of a cube
+{lean}`c` with coefficient {lean}`a` to that of $`f \circ c` with the same coefficient. -/
 theorem cyclesMap_twistedCubicalChainComplexMap_twistedCubicalCycleOfCube {m : ℕ}
     (c : SingularCube P.fst (m + 1))
     (hc : Set.MapsTo c (Cube.boundary (Fin (m + 1))) (Set.range P.map))
@@ -737,11 +749,11 @@ private def subspaceConstantCubicalChainComplexIso :
       (pullbackConstantIso P.map.hom (ModuleCat.of k k)) ≪≫
     normalizedTwistedCubicalChainComplexConstantIso k P.snd
 
-/-- **Relative cubical chains with constant coefficients are ordinary relative cubical chains**:
-the relative cubical chain complex of a pair with coefficients in the constant system with fibre
-`k` is the relative normalized cubical chain complex over `k`. Both are the cokernel of the
-inclusion of the chains of the subspace, identified by
-`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexConstantIso`. -/
+/-- *Relative cubical chains with constant coefficients are ordinary relative cubical chains*: the
+relative cubical chain complex of a pair with coefficients in the constant system with fibre
+{lean}`k` is the relative normalized cubical chain complex over {lean}`k`. Both are the cokernel of
+the inclusion of the chains of the subspace, identified by
+{name}`TauCeti.LocalCoefficientSystem.normalizedTwistedCubicalChainComplexConstantIso`. -/
 def twistedCubicalChainComplexConstantIso :
     P.twistedCubicalChainComplex ((constantFunctor P.fst).obj (ModuleCat.of k k)) ≅
       P.cubicalChainComplex k :=
@@ -783,7 +795,7 @@ theorem cokernel_π_comp_twistedCubicalChainComplexConstantIso_inv :
     twistedCubicalChainComplexπ_comp_twistedCubicalChainComplexConstantIso_hom,
     Iso.inv_hom_id_assoc]
 
-/-- On the constant system, the relative chain of a cube with coefficient `1` is the ordinary
+/-- On the constant system, the relative chain of a cube with coefficient $`1` is the ordinary
 relative chain of the cube. -/
 theorem twistedCubicalChainComplexConstantIso_hom_f_twistedCubicalChainOfCube {m : ℕ}
     (c : SingularCube P.fst m) :
@@ -802,7 +814,7 @@ theorem twistedCubicalChainComplexConstantIso_hom_f_twistedCubicalChainOfCube {m
   rw [Iso.inv_hom_id_apply, NormalizedCubicalChain.ofCube_def,
     normalizedCubicalChainComplexXEquiv_symm_apply]
 
-/-- On the constant system, the relative cycle of a cube with coefficient `1` is the ordinary
+/-- On the constant system, the relative cycle of a cube with coefficient $`1` is the ordinary
 relative cycle of the cube. -/
 theorem cyclesMap_twistedCubicalChainComplexConstantIso_hom_twistedCubicalCycleOfCube {m : ℕ}
     (c : SingularCube P.fst (m + 1))

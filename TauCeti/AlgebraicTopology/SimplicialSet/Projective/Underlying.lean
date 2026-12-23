@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Factorization
 public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Lifting
 import TauCeti.CategoryTheory.MorphismProperty.LiftingProperty
 
+set_option doc.verso true
+
 /-!
 # Underlying maps of projective simplicial actions
 

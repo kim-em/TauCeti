@@ -8,82 +8,92 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.TwistingChainSystem
 public import TauCeti.Algebra.Homology.DG.Twisted.Homotopy
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation and parametrized chain systems
 
-Let `S` and `S'` be twisting chain systems (`TauCeti.TwistingChainSystem`) on graded finite sets
-`(P, ind)` and `(Q, indQ)`, for spaces `M x y` and `M' x y` with composition maps `ι` and `ι'`.
-In Morse theory these are the representing chain systems of the compactified trajectory spaces of
-two Morse functions. A homotopy between the two functions has compactified spaces `N x y` of
-continuation trajectories from `x ∈ P` to `y ∈ Q`, whose boundary contains the broken trajectories
-`M x z × N z y` and `N x z × M' z y`, included by maps `κ` and `κ'`.
+Let $`S` and $`S'` be twisting chain systems ({name}`TauCeti.TwistingChainSystem`) on graded finite
+sets $`(P, \operatorname{ind})` and $`(Q, \operatorname{indQ})`, for spaces $`M(x, y)` and
+$`M'(x, y)` with composition maps $`\iota` and $`\iota'`. In Morse theory these are the representing
+chain systems of the compactified trajectory spaces of two Morse functions. A homotopy between the
+two functions has compactified spaces $`N(x, y)` of continuation trajectories from $`x \in P` to
+$`y \in Q`, whose boundary contains the broken trajectories $`M x z \times N z y` and
+$`N x z \times M' z y`, included by maps $`\kappa` and $`\kappa'`.
 
-A **continuation chain system** is a family of normalized cubical chains `ν x y` of `N x y`, of
-dimension `ind x - indQ y` (cohomological degree `indQ y - ind x`), satisfying
+A *continuation chain system* is a family of normalized cubical chains $`\nu x y` of $`N(x, y)`, of
+dimension $`\operatorname{ind}(x) - \operatorname{indQ}(y)` (cohomological degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x)`), satisfying
 
-`∂ ν x y = Σ_z κ_* (s x z × ν z y) + Σ_z (-1) ^ (ind x - indQ z - 1) • κ'_* (ν x z × s' z y)`
+$`\partial \nu(x, y) = \sum_z \kappa_*(s(x, z) \times \nu(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot \kappa'_*(\nu(x, z) \times s'(z, y))`
 
-(`TauCeti.ContinuationChainSystem`). Two such systems, on spaces `N₀ x y` and `N₁ x y`, are joined
-by a **parametrized chain system** on spaces `H x y` containing both, through maps `j₀` and `j₁`:
-chains `h x y` of dimension `ind x - indQ y + 1` with
+({forward}`TauCeti.ContinuationChainSystem`). Two such systems, on spaces $`N_0 x y` and $`N_1 x y`,
+are joined by a *parametrized chain system* on spaces $`H(x, y)` containing both, through maps
+$`j_0` and $`j_1`: chains $`h(x, y)` of dimension
+$`\operatorname{ind}(x) - \operatorname{indQ}(y) + 1` with
 
-`∂ h x y = j₁_* ν₁ x y - j₀_* ν₀ x y + Σ_z (-1) ^ (ind x - ind z) • κH_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - indQ z) • κH'_* (h x z × s' z y)`,
+$`\partial h(x, y) = j_{1*} \nu_1(x, y) - j_{0*} \nu_0(x, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \cdot \kappa_{H*}(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z)} \cdot \kappa'_{H*}(h(x, z) \times s'(z, y))`,
 
-where `κH` and `κH'` are the composition maps of the spaces `H x y`
-(`TauCeti.ParametrizedChainSystem`). In Morse theory `H x y` is the compactified space of
-trajectories of a one-parameter family of homotopies.
+where $`\kappa_H` and $`\kappa_H'` are the composition maps of the spaces $`H(x, y)`
+({forward}`TauCeti.ParametrizedChainSystem`). In Morse theory $`H(x, y)` is the compactified space
+of trajectories of a one-parameter family of homotopies.
 
-The right-hand side of the continuation equation, the **continuation sum**
-`TauCeti.continuationChainSum`, is a cycle as soon as the continuation equation holds at the pairs
-of smaller index difference and the composition maps are associative
-(`TauCeti.cubicalChainDifferential_continuationChainSum`). This is the condition for the inductive
-step of the construction of a continuation chain system.
+The right-hand side of the continuation equation, the *continuation sum*
+{forward}`TauCeti.continuationChainSum`, is a cycle as soon as the continuation equation holds at
+the pairs of smaller index difference and the composition maps are associative
+({forward}`TauCeti.cubicalChainDifferential_continuationChainSum`). This is the condition for the
+inductive step of the construction of a continuation chain system.
 
-Evaluation maps into a topological monoid `G` which are multiplicative for all the composition maps
+Evaluation maps into a topological monoid $`G` which are multiplicative for all the composition maps
 carry these systems to the algebra: the push-forwards of a continuation chain system form a
-continuation cocycle between the twisting cocycles of `S` and `S'`
-(`TauCeti.ContinuationChainSystem.continuationCocycle`), and those of a parametrized chain system
-form a parametrized cocycle between the two continuation cocycles
-(`TauCeti.ParametrizedChainSystem.parametrizedCocycle`). So the continuation maps of the twisted
-complexes induced by `ν₀` and `ν₁` are chain homotopic, through
-`TauCeti.ParametrizedCocycle.homotopy`. When moreover `S` and `S'` are representing chain systems,
-`ν` and `h` are fundamental chains of the continuation and parametrized trajectory spaces and the
-evaluation maps send trajectories to Moore loops of a space, these are the continuation cocycles
-relating the Barraud–Cornea cocycles of two choices of data.
+continuation cocycle between the twisting cocycles of $`S` and $`S'`
+({forward}`TauCeti.ContinuationChainSystem.continuationCocycle`), and those of a parametrized chain
+system form a parametrized cocycle between the two continuation cocycles
+({forward}`TauCeti.ParametrizedChainSystem.parametrizedCocycle`). So the continuation maps of the
+twisted complexes induced by $`\nu_0` and $`\nu_1` are chain homotopic, through
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.Equivalence")}`TauCeti.ParametrizedCocycle.homotopy`.
+When moreover $`S` and $`S'` are representing chain systems, $`\nu` and $`h` are fundamental chains
+of the continuation and parametrized trajectory spaces and the evaluation maps send trajectories to
+Moore loops of a space, these are the continuation cocycles relating the Barraud–Cornea cocycles of
+two choices of data.
 
 ## Main definitions
 
-* `TauCeti.continuationChainSum`: the right-hand side of the continuation equation.
-* `TauCeti.ContinuationChainSystem`: chains satisfying the continuation equation.
-* `TauCeti.ContinuationChainSystem.continuationCocycle`: the continuation cocycle of push-forwards.
-* `TauCeti.parametrizedChainSum`: the right-hand side of the parametrized equation.
-* `TauCeti.ParametrizedChainSystem`: chains satisfying the parametrized equation.
-* `TauCeti.ParametrizedChainSystem.parametrizedCocycle`: the parametrized cocycle of
+* {forward}`TauCeti.continuationChainSum`: the right-hand side of the continuation equation.
+* {forward}`TauCeti.ContinuationChainSystem`: chains satisfying the continuation equation.
+* {forward}`TauCeti.ContinuationChainSystem.continuationCocycle`: the continuation cocycle of
+  push-forwards.
+* {forward}`TauCeti.parametrizedChainSum`: the right-hand side of the parametrized equation.
+* {forward}`TauCeti.ParametrizedChainSystem`: chains satisfying the parametrized equation.
+* {forward}`TauCeti.ParametrizedChainSystem.parametrizedCocycle`: the parametrized cocycle of
   push-forwards.
 
 ## Main results
 
-* `TauCeti.continuationChainSum_mem`: the continuation sum of graded families is homogeneous.
-* `TauCeti.continuationChainSum_eq_zero_of_le` and `TauCeti.parametrizedChainSum_eq_zero_of_lt`:
-  the continuation and parametrized sums of graded families vanish for degree reasons.
-* `TauCeti.continuationChainSum_eq_sum_subtype` and `TauCeti.parametrizedChainSum_eq_sum_subtype`:
-  only the `z` in the index ranges of the faces of `N x y`, respectively `H x y`, contribute to the
-  continuation, respectively parametrized, sum.
-* `TauCeti.continuationChainSum_congr` and `TauCeti.parametrizedChainSum_congr`: the continuation
-  and parametrized sums of `(x, y)` only depend on the continuation, respectively parametrized,
-  chains of the pairs of smaller dimension.
-* `TauCeti.cubicalChainDifferential_continuationChainSum` and
-  `TauCeti.cubicalChainDifferential_parametrizedChainSum`: the continuation and parametrized sums
-  are cycles.
-* `TauCeti.cubicalChainDifferential_continuationChainSum_of_eq_add`: the boundary of the
+* {forward}`TauCeti.continuationChainSum_mem`: the continuation sum of graded families is
+  homogeneous.
+* {forward}`TauCeti.continuationChainSum_eq_zero_of_le` and
+  {forward}`TauCeti.parametrizedChainSum_eq_zero_of_lt`: the continuation and parametrized sums of
+  graded families vanish for degree reasons.
+* {forward}`TauCeti.continuationChainSum_eq_sum_subtype` and
+  {forward}`TauCeti.parametrizedChainSum_eq_sum_subtype`: only the $`z` in the index ranges of the
+  faces of $`N(x, y)`, respectively $`H(x, y)`, contribute to the continuation, respectively
+  parametrized, sum.
+* {forward}`TauCeti.continuationChainSum_congr` and {forward}`TauCeti.parametrizedChainSum_congr`:
+  the continuation and parametrized sums of $`(x, y)` only depend on the continuation, respectively
+  parametrized, chains of the pairs of smaller dimension.
+* {forward}`TauCeti.cubicalChainDifferential_continuationChainSum` and
+  {forward}`TauCeti.cubicalChainDifferential_parametrizedChainSum`: the continuation and
+  parametrized sums are cycles.
+* {forward}`TauCeti.cubicalChainDifferential_continuationChainSum_of_eq_add`: the boundary of the
   continuation sum when the continuation equation only holds up to error terms.
-* `TauCeti.cubicalChainSumMap_continuationChainSum` and
-  `TauCeti.cubicalChainSumMap_parametrizedChainSum`: push-forward along multiplicative evaluation
-  maps.
-* `TauCeti.cubicalChainSumMap_continuationChainSum_of_comp`: push-forward of the continuation sum
-  along maps compatible with the composition maps.
+* {forward}`TauCeti.cubicalChainSumMap_continuationChainSum` and
+  {forward}`TauCeti.cubicalChainSumMap_parametrizedChainSum`: push-forward along multiplicative
+  evaluation maps.
+* {forward}`TauCeti.cubicalChainSumMap_continuationChainSum_of_comp`: push-forward of the
+  continuation sum along maps compatible with the composition maps.
 
 ## References
 
@@ -109,10 +119,10 @@ variable {P : Type*} [Fintype P] (ind : P → ℤ) {M : P → P → Type*}
   [∀ x y, TopologicalSpace (N x y)] (κ : ∀ x y z, C(M x y × N y z, N x z))
   (κ' : ∀ x y z, C(N x y × M' y z, N x z)) (R : Type*) [CommRing R]
 
-/-- The **continuation sum** of families of chains `s x y` of `M x y`, `s' x y` of `M' x y` and
-`ν x y` of `N x y`:
-`Σ_z κ_* (s x z × ν z y) + Σ_z (-1) ^ (ind x - indQ z - 1) • κ'_* (ν x z × s' z y)`, the right-hand
-side of the continuation equation. -/
+/-- The *continuation sum* of families of chains $`s(x, y)` of $`M(x, y)`, $`s'(x, y)` of
+$`M'(x, y)` and {lean}`ν x y` of {lean}`N x y`:
+$`\sum_z \kappa_*(s(x, z) \times \nu(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot \kappa'_*(\nu(x, z) \times s'(z, y))`,
+the right-hand side of the continuation equation. -/
 def continuationChainSum (s : ∀ x y, normalizedCubicalChainAlgebra (M x y) R)
     (s' : ∀ x y, normalizedCubicalChainAlgebra (M' x y) R)
     (ν : ∀ x y, normalizedCubicalChainAlgebra (N x y) R) (x : P) (y : Q) :
@@ -139,8 +149,10 @@ variable {κ κ'} {s : ∀ x y, normalizedCubicalChainAlgebra (M x y) R}
   {s' : ∀ x y, normalizedCubicalChainAlgebra (M' x y) R}
   {ν : ∀ x y, normalizedCubicalChainAlgebra (N x y) R}
 
-/-- The continuation sum of families of chains of cohomological degrees `ind y - ind x + 1`,
-`indQ y - indQ x + 1` and `indQ y - ind x` vanishes when `ind x ≤ indQ y`. -/
+/-- The continuation sum of families of chains of cohomological degrees
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1`,
+$`\operatorname{indQ}(y) - \operatorname{indQ}(x) + 1` and {lean}`indQ y - ind x` vanishes when
+{lean}`ind x ≤ indQ y`. -/
 theorem continuationChainSum_eq_zero_of_le
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) R (ind y - ind x + 1))
     (hs' : ∀ x y, s' x y ∈ cubicalChainGrading (M' x y) R (indQ y - indQ x + 1))
@@ -156,8 +168,10 @@ theorem continuationChainSum_eq_zero_of_le
   simp [continuationChainSum_def, h₁, h₂]
 
 variable (s s' ν) in
-/-- The continuation sum of families of chains of cohomological degrees `ind y - ind x + 1`,
-`indQ y - indQ x + 1` and `indQ y - ind x` has cohomological degree `indQ y - ind x + 1`. -/
+/-- The continuation sum of families of chains of cohomological degrees
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1`,
+$`\operatorname{indQ}(y) - \operatorname{indQ}(x) + 1` and {lean}`indQ y - ind x` has cohomological
+degree {lean}`indQ y - ind x + 1`. -/
 theorem continuationChainSum_mem
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) R (ind y - ind x + 1))
     (hs' : ∀ x y, s' x y ∈ cubicalChainGrading (M' x y) R (indQ y - indQ x + 1))
@@ -171,9 +185,12 @@ theorem continuationChainSum_mem
     rw [Units.smul_def]
     exact zsmul_mem (hdeg ▸ cubicalChainSumPairing_mem _ (hν x z) (hs' z y)) _
 
-/-- Only the `z ∈ P` with `indQ y ≤ ind z < ind x` and the `z ∈ Q` with `indQ y < indQ z ≤ ind x`
-contribute to the continuation sum of families of chains of cohomological degrees
-`ind y - ind x + 1`, `indQ y - indQ x + 1` and `indQ y - ind x`. -/
+/-- Only the $`z \in P` with
+$`\operatorname{indQ}(y) \le \operatorname{ind}(z) < \operatorname{ind}(x)` and the $`z \in Q` with
+$`\operatorname{indQ}(y) < \operatorname{indQ}(z) \le \operatorname{ind}(x)` contribute to the
+continuation sum of families of chains of cohomological degrees
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1`,
+$`\operatorname{indQ}(y) - \operatorname{indQ}(x) + 1` and {lean}`indQ y - ind x`. -/
 theorem continuationChainSum_eq_sum_subtype
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) R (ind y - ind x + 1))
     (hs' : ∀ x y, s' x y ∈ cubicalChainGrading (M' x y) R (indQ y - indQ x + 1))
@@ -205,8 +222,9 @@ theorem continuationChainSum_eq_sum_subtype
     · rw [eq_zero_of_mem_cubicalChainGrading_of_pos _ _ (by omega) (hν z y), map_zero] at hz
       exact hz rfl
 
-/-- The continuation sum of `(x, y)` only depends on the chains `ν z y` with `ind z < ind x` and
-`ν x z` with `indQ y < indQ z`. -/
+/-- The continuation sum of $`(x, y)` only depends on the chains $`\nu z y` with
+$`\operatorname{ind}(z) < \operatorname{ind}(x)` and $`\nu x z` with
+$`\operatorname{indQ}(y) < \operatorname{indQ}(z)`. -/
 theorem continuationChainSum_congr {ν' : ∀ x y, normalizedCubicalChainAlgebra (N x y) R}
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) R (ind y - ind x + 1))
     (hs' : ∀ x y, s' x y ∈ cubicalChainGrading (M' x y) R (indQ y - indQ x + 1)) {x : P} {y : Q}
@@ -226,15 +244,17 @@ theorem continuationChainSum_congr {ν' : ∀ x y, normalizedCubicalChainAlgebra
 
 end Graded
 
-/-- A **continuation chain system** from the twisting chain system `S` to the twisting chain
-system `S'`, for the composition maps `κ` and `κ'`: chains `ν x y` of `N x y`, of cohomological
-degree `indQ y - ind x`, satisfying the continuation equation
-`∂ ν x y = Σ_z κ_* (s x z × ν z y) + Σ_z (-1) ^ (ind x - indQ z - 1) • κ'_* (ν x z × s' z y)`. -/
+/-- A *continuation chain system* from the twisting chain system {lean}`S` to the twisting chain
+system {lean}`S'`, for the composition maps {lean}`κ` and {lean}`κ'`: chains $`\nu x y` of
+$`N(x, y)`, of cohomological degree $`\operatorname{indQ}(y) - \operatorname{ind}(x)`, satisfying
+the continuation equation
+$`\partial \nu(x, y) = \sum_z \kappa_*(s(x, z) \times \nu(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot \kappa'_*(\nu(x, z) \times s'(z, y))`.
+-/
 structure ContinuationChainSystem (S : TwistingChainSystem ind ι R)
     (S' : TwistingChainSystem indQ ι' R) where
-  /-- The chain of the space `N x y`. -/
+  /-- The chain of the space {lean}`N x y`. -/
   chain : ∀ x y, normalizedCubicalChainAlgebra (N x y) R
-  /-- Each chain is homogeneous, of cohomological degree `indQ y - ind x`. -/
+  /-- Each chain is homogeneous, of cohomological degree {lean}`indQ y - ind x`. -/
   mem_graded : ∀ x y, chain x y ∈ cubicalChainGrading (N x y) R (indQ y - ind x)
   /-- The continuation equation. -/
   continuation : ∀ x y, cubicalChainDifferential (N x y) R (chain x y) =
@@ -252,7 +272,7 @@ theorem ext {T₁ T₂ : ContinuationChainSystem κ κ' S S'} (h : ∀ x y, T₁
   funext x y
   exact h x y
 
-/-- The chain of `(x, y)` vanishes when `ind x < indQ y`. -/
+/-- The chain of $`(x, y)` vanishes when {lean}`ind x < indQ y`. -/
 theorem chain_eq_zero_of_lt (T : ContinuationChainSystem κ κ' S S') {x : P} {y : Q}
     (hxy : ind x < indQ y) : T.chain x y = 0 :=
   eq_zero_of_mem_cubicalChainGrading_of_pos _ _ (by omega) (T.mem_graded x y)
@@ -266,8 +286,8 @@ section Cycle
 variable {κ κ'} (S : TwistingChainSystem ind ι R) (S' : TwistingChainSystem indQ ι' R)
   {ν : ∀ x y, normalizedCubicalChainAlgebra (N x y) R}
 
-/-- The continuation equation with error terms `e` holds automatically at the pairs `(x, y)` with
-`ind x ≤ indQ y`, where all its terms vanish for degree reasons. -/
+/-- The continuation equation with error terms {lean}`e` holds automatically at the pairs $`(x, y)`
+with {lean}`ind x ≤ indQ y`, where all its terms vanish for degree reasons. -/
 private theorem continuation_of_le {e : ∀ x y, normalizedCubicalChainAlgebra (N x y) R}
     (hν : ∀ x y, ν x y ∈ cubicalChainGrading (N x y) R (indQ y - ind x))
     (he : ∀ x y, e x y ∈ cubicalChainGrading (N x y) R (indQ y - ind x + 1)) {x : P} {y : Q}
@@ -279,7 +299,7 @@ private theorem continuation_of_le {e : ∀ x y, normalizedCubicalChainAlgebra (
     continuationChainSum_eq_zero_of_le S.mem_graded S'.mem_graded hν hxy, add_zero]
 
 /-- The Leibniz rule on a term of the first sum of the continuation sum, with the boundaries of
-the factors replaced by their sums, up to the error terms `e`. -/
+the factors replaced by their sums, up to the error terms {lean}`e`. -/
 private theorem cubicalChainDifferential_continuation_left
     {e : ∀ x y, normalizedCubicalChainAlgebra (N x y) R}
     (hν : ∀ x y, ν x y ∈ cubicalChainGrading (N x y) R (indQ y - ind x))
@@ -300,7 +320,7 @@ private theorem cubicalChainDifferential_continuation_left
       LinearMap.zero_apply]
 
 /-- The Leibniz rule on a term of the second sum of the continuation sum, with the boundaries of
-the factors replaced by their sums, up to the error terms `e`. -/
+the factors replaced by their sums, up to the error terms {lean}`e`. -/
 private theorem cubicalChainDifferential_continuation_right
     {e : ∀ x y, normalizedCubicalChainAlgebra (N x y) R}
     (hν : ∀ x y, ν x y ∈ cubicalChainGrading (N x y) R (indQ y - ind x))
@@ -321,8 +341,8 @@ private theorem cubicalChainDifferential_continuation_right
   · rw [S'.chain_eq_zero_of_le (show indQ z ≤ indQ y by omega), map_zero, map_zero]
 
 omit [Fintype Q] in
-/-- The double sums through `M x w × M w z × N z y` in the boundary of the continuation sum
-cancel, by associativity of `κ` with `ι`. -/
+/-- The double sums through $`M x w \times M w z \times N z y` in the boundary of the continuation
+sum cancel, by associativity of {lean}`κ` with {lean}`ι`. -/
 private theorem continuation_cancel_left {x : P} {y : Q}
     (hκ : ∀ w z (a : M x w) (b : M w z) (c : N z y),
       κ x z y (ι x w z (a, b), c) = κ x w y (a, κ w z y (b, c))) :
@@ -340,8 +360,8 @@ private theorem continuation_cancel_left {x : P} {y : Q}
     Int.negOnePow_eq_neg_of_odd_sub (a := ind w - ind x + 1) (b := ind x - ind w)
       ⟨ind w - ind x, by ring⟩, Units.neg_smul, add_neg_cancel]
 
-/-- The double sums through `M x w × N w z × M' z y` in the boundary of the continuation sum
-cancel, by associativity of `κ` with `κ'`. -/
+/-- The double sums through $`M x w \times N w z \times M' z y` in the boundary of the continuation
+sum cancel, by associativity of {lean}`κ` with {lean}`κ'`. -/
 private theorem continuation_cancel_middle {x : P} {y : Q}
     (hκκ' : ∀ w z (a : M x w) (b : N w z) (c : M' z y),
       κ' x z y (κ x w z (a, b), c) = κ x w y (a, κ' w z y (b, c))) :
@@ -360,8 +380,8 @@ private theorem continuation_cancel_middle {x : P} {y : Q}
       (b := ind x - indQ z - 1) ⟨ind w - ind x, by ring⟩, Units.neg_smul, neg_add_cancel]
 
 omit [Fintype P] in
-/-- The double sums through `N x w × M' w z × M' z y` in the boundary of the continuation sum
-cancel, by associativity of `κ'` with `ι'`. -/
+/-- The double sums through $`N x w \times M' w z \times M' z y` in the boundary of the continuation
+sum cancel, by associativity of {lean}`κ'` with {lean}`ι'`. -/
 private theorem continuation_cancel_right {x : P} {y : Q}
     (hκ' : ∀ w z (a : N x w) (b : M' w z) (c : M' z y),
       κ' x z y (κ' x w z (a, b), c) = κ' x w y (a, ι' w z y (b, c))) :
@@ -382,19 +402,21 @@ private theorem continuation_cancel_right {x : P} {y : Q}
       (b := ind x - indQ w - 1 + (indQ w - ind x) + (indQ w - indQ z))
       ⟨ind x - indQ w - 1, by ring⟩, Units.neg_smul, neg_add_cancel]
 
-/-- **The boundary of the continuation sum, up to error terms.** Let the composition maps be
-associative, `κ (ι (a, b), c) = κ (a, κ (b, c))`, `κ' (κ (a, b), c) = κ (a, κ' (b, c))` and
-`κ' (κ' (a, b), c) = κ' (a, ι' (b, c))`, and let `ν` be a family of chains of cohomological degrees
-`indQ y - ind x` satisfying the continuation equation up to a family `e` of chains of cohomological
-degrees `indQ y - ind x + 1`, that is, `∂ ν z y = e z y + c z y` for the continuation sum `c`,
-at the pairs `(z, y)` with `indQ y < ind z < ind x` and `(x, z)` with `indQ y < indQ z < ind x`.
-Then the boundary of the continuation sum of `(x, y)` is
+/-- *The boundary of the continuation sum, up to error terms.* Let the composition maps be
+associative, $`\kappa (\iota (a, b), c) = \kappa (a, \kappa (b, c))`,
+$`\kappa' (\kappa (a, b), c) = \kappa (a, \kappa' (b, c))` and
+$`\kappa' (\kappa' (a, b), c) = \kappa' (a, \iota' (b, c))`, and let {lean}`ν` be a family of chains
+of cohomological degrees {lean}`indQ y - ind x` satisfying the continuation equation up to a family
+{lean}`e` of chains of cohomological degrees {lean}`indQ y - ind x + 1`, that is,
+$`\partial \nu z y = e z y + c z y` for the continuation sum $`c`, at the pairs $`(z, y)` with
+$`\operatorname{indQ}(y) < \operatorname{ind}(z) < \operatorname{ind}(x)` and $`(x, z)` with
+$`\operatorname{indQ}(y) < \operatorname{indQ}(z) < \operatorname{ind}(x)`. Then the boundary of the
+continuation sum of $`(x, y)` is
 
-`Σ_z (-1) ^ (ind z - ind x + 1) • κ_* (s x z × e z y)
-  + Σ_z (-1) ^ (ind x - indQ z - 1) • κ'_* (e x z × s' z y)`.
+$`\sum_z (-1)^{\operatorname{ind}(z) - \operatorname{ind}(x) + 1} \cdot \kappa_*(s(x, z) \times e(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z) - 1} \cdot \kappa'_*(e(x, z) \times s'(z, y))`.
 
-For `e = 0` this says that the continuation sum is a cycle
-(`TauCeti.cubicalChainDifferential_continuationChainSum`). -/
+For $`e = 0` this says that the continuation sum is a cycle
+({forward}`TauCeti.cubicalChainDifferential_continuationChainSum`). -/
 theorem cubicalChainDifferential_continuationChainSum_of_eq_add
     {e : ∀ x y, normalizedCubicalChainAlgebra (N x y) R}
     (hν : ∀ x y, ν x y ∈ cubicalChainGrading (N x y) R (indQ y - ind x))
@@ -426,12 +448,14 @@ theorem cubicalChainDifferential_continuationChainSum_of_eq_add
     eq_neg_of_add_eq_zero_left (continuation_cancel_right S' (ν := ν) hκ')]
   abel
 
-/-- **The continuation sum is a cycle.** Let the composition maps be associative,
-`κ (ι (a, b), c) = κ (a, κ (b, c))`, `κ' (κ (a, b), c) = κ (a, κ' (b, c))` and
-`κ' (κ' (a, b), c) = κ' (a, ι' (b, c))`, and let `ν` be a family of chains of cohomological degrees
-`indQ y - ind x` satisfying the continuation equation at the pairs `(z, y)` with
-`indQ y < ind z < ind x` and `(x, z)` with `indQ y < indQ z < ind x` (elsewhere it holds
-automatically for degree reasons). Then the continuation sum of `(x, y)` is a cycle. -/
+/-- *The continuation sum is a cycle.* Let the composition maps be associative,
+$`\kappa (\iota (a, b), c) = \kappa (a, \kappa (b, c))`,
+$`\kappa' (\kappa (a, b), c) = \kappa (a, \kappa' (b, c))` and
+$`\kappa' (\kappa' (a, b), c) = \kappa' (a, \iota' (b, c))`, and let {lean}`ν` be a family of chains
+of cohomological degrees {lean}`indQ y - ind x` satisfying the continuation equation at the pairs
+$`(z, y)` with $`\operatorname{indQ}(y) < \operatorname{ind}(z) < \operatorname{ind}(x)` and
+$`(x, z)` with $`\operatorname{indQ}(y) < \operatorname{indQ}(z) < \operatorname{ind}(x)` (elsewhere
+it holds automatically for degree reasons). Then the continuation sum of $`(x, y)` is a cycle. -/
 theorem cubicalChainDifferential_continuationChainSum
     (hν : ∀ x y, ν x y ∈ cubicalChainGrading (N x y) R (indQ y - ind x)) {x : P} {y : Q}
     (hκ : ∀ w z (a : M x w) (b : M w z) (c : N z y),
@@ -454,10 +478,10 @@ theorem cubicalChainDifferential_continuationChainSum
 end Cycle
 
 variable {κ κ'} in
-/-- **Push-forward of the continuation sum along compatible maps**: if
-`j (κ (u, v)) = κ₂ (u, j v)` and `j (κ' (u, v)) = κ₂' (j u, v)`, the push-forward along `j` of the
-continuation sum for `κ` and `κ'` is the continuation sum for `κ₂` and `κ₂'` of the
-push-forwards. -/
+/-- *Push-forward of the continuation sum along compatible maps*: if
+$`j(\kappa(u, v)) = \kappa_2(u, j(v))` and $`j(\kappa'(u, v)) = \kappa_2'(j(u), v)`, the
+push-forward along {lean}`j` of the continuation sum for {lean}`κ` and {lean}`κ'` is the
+continuation sum for {lean}`κ₂` and {lean}`κ₂'` of the push-forwards. -/
 theorem cubicalChainSumMap_continuationChainSum_of_comp {N' : P → Q → Type*}
     [∀ x y, TopologicalSpace (N' x y)] {κ₂ : ∀ x y z, C(M x y × N' y z, N' x z)}
     {κ₂' : ∀ x y z, C(N' x y × M' y z, N' x z)} (j : ∀ x y, C(N x y, N' x y)) {x : P} {y : Q}
@@ -484,9 +508,9 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] {q : ∀ 
   {q' : ∀ x y, C(M' x y, G)} {r : ∀ x y, C(N x y, G)}
 
 variable {κ κ'} in
-/-- **Push-forward of the continuation sum along multiplicative evaluation maps**: if
-`r (κ (u, v)) = q u * r v` and `r (κ' (u, v)) = r u * q' v`, the push-forward of the continuation
-sum is the continuation sum of the Pontryagin products of the push-forwards. -/
+/-- *Push-forward of the continuation sum along multiplicative evaluation maps*: if
+$`r(\kappa(u, v)) = q(u) \cdot r(v)` and $`r(\kappa'(u, v)) = r(u) \cdot q'(v)`, the push-forward of
+the continuation sum is the continuation sum of the Pontryagin products of the push-forwards. -/
 theorem cubicalChainSumMap_continuationChainSum {x : P} {y : Q}
     (hκ : ∀ z (u : M x z) (v : N z y), r x y (κ x z y (u, v)) = q x z u * r z y v)
     (hκ' : ∀ z (u : N x z) (v : M' z y), r x y (κ' x z y (u, v)) = r x z u * q' z y v)
@@ -502,10 +526,11 @@ theorem cubicalChainSumMap_continuationChainSum {x : P} {y : Q}
     fun z ↦ cubicalChainSumMap_cubicalChainSumPairing_of_mul (R := R) (hκ' z)]
 
 variable {κ κ'} in
-/-- **Push-forward of the continuation sum into a chain module along equivariant evaluation
-maps**: if a space `Y` carries a left action of `G` and a right action of `G'`, and
-`r (κ (u, v)) = q u • r v` and `r (κ' (u, v)) = r u • q' v`, the push-forward of the continuation
-sum into the chains of `Y` is the continuation sum of the actions of the push-forwards. -/
+/-- *Push-forward of the continuation sum into a chain module along equivariant evaluation maps*: if
+a space {lean}`Y` carries a left action of {lean}`G` and a right action of {lean}`G'`, and
+$`r (\kappa (u, v)) = q u \cdot r v` and $`r (\kappa' (u, v)) = r u \cdot q' v`, the push-forward of
+the continuation sum into the chains of {lean}`Y` is the continuation sum of the actions of the
+push-forwards. -/
 theorem cubicalChainModuleEquiv_symm_cubicalChainSumMap_continuationChainSum
     {G' Y : Type*} [Monoid G'] [TopologicalSpace G'] [ContinuousMul G'] [TopologicalSpace Y]
     [MulAction G Y] [ContinuousSMul G Y] [MulAction G'ᵐᵒᵖ Y] [ContinuousSMul G'ᵐᵒᵖ Y]
@@ -534,11 +559,12 @@ namespace ContinuationChainSystem
 variable {κ κ'} {S : TwistingChainSystem ind ι R} {S' : TwistingChainSystem indQ ι' R}
 
 variable (r) in
-/-- **The continuation cocycle of push-forwards** of a continuation chain system: for evaluation
-maps `q`, `q'` and `r` into a topological monoid that are multiplicative for all the composition
-maps, `q (ι (u, v)) = q u * q v`, `q' (ι' (u, v)) = q' u * q' v`, `r (κ (u, v)) = q u * r v` and
-`r (κ' (u, v)) = r u * q' v`, the push-forwards `r_* (ν x y)` form a continuation cocycle from the
-twisting cocycle of push-forwards of `S` to that of `S'`. -/
+/-- *The continuation cocycle of push-forwards* of a continuation chain system: for evaluation maps
+{lean}`q`, {lean}`q'` and {lean}`r` into a topological monoid that are multiplicative for all the
+composition maps, $`q(\iota(u, v)) = q(u) \cdot q(v)`, $`q'(\iota'(u, v)) = q'(u) \cdot q'(v)`,
+$`r(\kappa(u, v)) = q(u) \cdot r(v)` and $`r(\kappa'(u, v)) = r(u) \cdot q'(v)`, the push-forwards
+$`r_*(\nu(x, y))` form a continuation cocycle from the twisting cocycle of push-forwards of
+{lean}`S` to that of {lean}`S'`. -/
 def continuationCocycle (T : ContinuationChainSystem κ κ' S S')
     (hq : ∀ x z y (u : M x z) (v : M z y), q x y (ι x z y (u, v)) = q x z u * q z y v)
     (hq' : ∀ x z y (u : M' x z) (v : M' z y), q' x y (ι' x z y (u, v)) = q' x z u * q' z y v)
@@ -582,10 +608,10 @@ variable {P : Type*} [Fintype P] (ind : P → ℤ) {M : P → P → Type*}
   (κH' : ∀ x y z, C(H x y × M' y z, H x z)) (j₀ : ∀ x y, C(N₀ x y, H x y))
   (j₁ : ∀ x y, C(N₁ x y, H x y)) (R : Type*) [CommRing R]
 
-/-- The **parametrized sum** of families of chains `s x y` of `M x y`, `s' x y` of `M' x y`,
-`ν₀ x y` of `N₀ x y`, `ν₁ x y` of `N₁ x y` and `h x y` of `H x y`:
-`j₁_* ν₁ x y - j₀_* ν₀ x y + Σ_z (-1) ^ (ind x - ind z) • κH_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - indQ z) • κH'_* (h x z × s' z y)`,
+/-- The *parametrized sum* of families of chains $`s(x, y)` of $`M(x, y)`, $`s'(x, y)` of
+$`M'(x, y)`, {lean}`ν₀ x y` of {lean}`N₀ x y`, {lean}`ν₁ x y` of {lean}`N₁ x y` and {lean}`h x y` of
+{lean}`H x y`:
+$`j_{1*} \nu_1(x, y) - j_{0*} \nu_0(x, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \cdot \kappa_{H*}(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z)} \cdot \kappa'_{H*}(h(x, z) \times s'(z, y))`,
 the right-hand side of the parametrized equation. -/
 def parametrizedChainSum (s : ∀ x y, normalizedCubicalChainAlgebra (M x y) R)
     (s' : ∀ x y, normalizedCubicalChainAlgebra (M' x y) R)
@@ -624,9 +650,10 @@ variable {κH κH' j₀ j₁} {s : ∀ x y, normalizedCubicalChainAlgebra (M x y
   {ν₁ : ∀ x y, normalizedCubicalChainAlgebra (N₁ x y) R}
   {h : ∀ x y, normalizedCubicalChainAlgebra (H x y) R}
 
-/-- The parametrized sum of families of chains of cohomological degrees `ind y - ind x + 1`,
-`indQ y - indQ x + 1`, `indQ y - ind x` and `indQ y - ind x - 1` vanishes when
-`ind x < indQ y`. -/
+/-- The parametrized sum of families of chains of cohomological degrees
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1`,
+$`\operatorname{indQ}(y) - \operatorname{indQ}(x) + 1`, {lean}`indQ y - ind x` and
+{lean}`indQ y - ind x - 1` vanishes when {lean}`ind x < indQ y`. -/
 theorem parametrizedChainSum_eq_zero_of_lt
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) R (ind y - ind x + 1))
     (hs' : ∀ x y, s' x y ∈ cubicalChainGrading (M' x y) R (indQ y - indQ x + 1))
@@ -646,10 +673,12 @@ theorem parametrizedChainSum_eq_zero_of_lt
     eq_zero_of_mem_cubicalChainGrading_of_pos _ _ (by omega) (hν₀ x y),
     eq_zero_of_mem_cubicalChainGrading_of_pos _ _ (by omega) (hν₁ x y)]
 
-/-- Only the `z ∈ P` with `indQ y ≤ ind z + 1` and `ind z < ind x` and the `z ∈ Q` with
-`indQ y < indQ z ≤ ind x + 1` contribute to the two sums of the parametrized sum of families of
-chains of cohomological degrees `ind y - ind x + 1`, `indQ y - indQ x + 1` and
-`indQ y - ind x - 1`. -/
+/-- Only the $`z \in P` with $`\operatorname{indQ}(y) \le \operatorname{ind}(z) + 1` and
+$`\operatorname{ind}(z) < \operatorname{ind}(x)` and the $`z \in Q` with
+$`\operatorname{indQ}(y) < \operatorname{indQ}(z) \le \operatorname{ind}(x) + 1` contribute to the
+two sums of the parametrized sum of families of chains of cohomological degrees
+$`\operatorname{ind}(y) - \operatorname{ind}(x) + 1`,
+$`\operatorname{indQ}(y) - \operatorname{indQ}(x) + 1` and {lean}`indQ y - ind x - 1`. -/
 theorem parametrizedChainSum_eq_sum_subtype
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) R (ind y - ind x + 1))
     (hs' : ∀ x y, s' x y ∈ cubicalChainGrading (M' x y) R (indQ y - indQ x + 1))
@@ -683,8 +712,9 @@ theorem parametrizedChainSum_eq_sum_subtype
         smul_zero] at hz
       exact hz rfl
 
-/-- The parametrized sum of `(x, y)` only depends on the chains `ν₀ x y` and `ν₁ x y`, and on the
-chains `h z y` with `ind z < ind x` and `h x z` with `indQ y < indQ z`. -/
+/-- The parametrized sum of $`(x, y)` only depends on the chains {lean}`ν₀ x y` and {lean}`ν₁ x y`,
+and on the chains $`h(z, y)` with $`\operatorname{ind}(z) < \operatorname{ind}(x)` and $`h(x, z)`
+with $`\operatorname{indQ}(y) < \operatorname{indQ}(z)`. -/
 theorem parametrizedChainSum_congr {h' : ∀ x y, normalizedCubicalChainAlgebra (H x y) R}
     (hs : ∀ x y, s x y ∈ cubicalChainGrading (M x y) R (ind y - ind x + 1))
     (hs' : ∀ x y, s' x y ∈ cubicalChainGrading (M' x y) R (indQ y - indQ x + 1)) {x : P} {y : Q}
@@ -705,16 +735,17 @@ theorem parametrizedChainSum_congr {h' : ∀ x y, normalizedCubicalChainAlgebra 
 
 end Graded
 
-/-- A **parametrized chain system** between the continuation chain systems `T₀` and `T₁`, for the
-composition maps `κH` and `κH'` and the inclusions `j₀` and `j₁`: chains `h x y` of `H x y`, of
-cohomological degree `indQ y - ind x - 1`, satisfying the parametrized equation
-`∂ h x y = j₁_* ν₁ x y - j₀_* ν₀ x y + Σ_z (-1) ^ (ind x - ind z) • κH_* (s x z × h z y)
-  + Σ_z (-1) ^ (ind x - indQ z) • κH'_* (h x z × s' z y)`. -/
+/-- A *parametrized chain system* between the continuation chain systems {lean}`T₀` and {lean}`T₁`,
+for the composition maps {lean}`κH` and {lean}`κH'` and the inclusions {lean}`j₀` and {lean}`j₁`:
+chains $`h(x, y)` of $`H(x, y)`, of cohomological degree
+$`\operatorname{indQ}(y) - \operatorname{ind}(x) - 1`, satisfying the parametrized equation
+$`\partial h(x, y) = j_{1*} \nu_1(x, y) - j_{0*} \nu_0(x, y) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z)} \cdot \kappa_{H*}(s(x, z) \times h(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{indQ}(z)} \cdot \kappa'_{H*}(h(x, z) \times s'(z, y))`.
+-/
 structure ParametrizedChainSystem (T₀ : ContinuationChainSystem κ₀ κ₀' S S')
     (T₁ : ContinuationChainSystem κ₁ κ₁' S S') where
-  /-- The chain of the space `H x y`. -/
+  /-- The chain of the space {lean}`H x y`. -/
   chain : ∀ x y, normalizedCubicalChainAlgebra (H x y) R
-  /-- Each chain is homogeneous, of cohomological degree `indQ y - ind x - 1`. -/
+  /-- Each chain is homogeneous, of cohomological degree {lean}`indQ y - ind x - 1`. -/
   mem_graded : ∀ x y, chain x y ∈ cubicalChainGrading (H x y) R (indQ y - ind x - 1)
   /-- The parametrized equation. -/
   parametrized : ∀ x y, cubicalChainDifferential (H x y) R (chain x y) =
@@ -733,7 +764,7 @@ theorem ext {η₁ η₂ : ParametrizedChainSystem κH κH' j₀ j₁ T₀ T₁}
   funext x y
   exact h x y
 
-/-- The chain of `(x, y)` vanishes when `ind x + 1 < indQ y`. -/
+/-- The chain of $`(x, y)` vanishes when {lean}`ind x + 1 < indQ y`. -/
 theorem chain_eq_zero_of_lt (η : ParametrizedChainSystem κH κH' j₀ j₁ T₀ T₁) {x : P} {y : Q}
     (hxy : ind x + 1 < indQ y) : η.chain x y = 0 :=
   eq_zero_of_mem_cubicalChainGrading_of_pos _ _ (by omega) (η.mem_graded x y)
@@ -749,8 +780,8 @@ variable {κH κH'}
 variable (T₀ : ContinuationChainSystem κ₀ κ₀' S S') (T₁ : ContinuationChainSystem κ₁ κ₁' S S')
   {h : ∀ x y, normalizedCubicalChainAlgebra (H x y) R}
 
-/-- The boundary of the difference `j₁_* ν₁ - j₀_* ν₀` of the pushed-forward continuation chains
-is its continuation sum, when the inclusions are compatible with the composition maps. -/
+/-- The boundary of the difference $`j_{1*} \nu_1 - j_{0*} \nu_0` of the pushed-forward continuation
+chains is its continuation sum, when the inclusions are compatible with the composition maps. -/
 private theorem cubicalChainDifferential_sub_cubicalChainSumMap {x : P} {y : Q}
     (hj₀κ : ∀ z (u : M x z) (v : N₀ z y), j₀ x y (κ₀ x z y (u, v)) = κH x z y (u, j₀ z y v))
     (hj₀κ' : ∀ z (u : N₀ x z) (v : M' z y), j₀ x y (κ₀' x z y (u, v)) = κH' x z y (j₀ x z u, v))
@@ -769,8 +800,8 @@ private theorem cubicalChainDifferential_sub_cubicalChainSumMap {x : P} {y : Q}
     Finset.sum_sub_distrib]
   abel
 
-/-- The parametrized equation holds automatically at the pairs `(x, y)` with `ind x < indQ y`,
-where both sides vanish for degree reasons. -/
+/-- The parametrized equation holds automatically at the pairs $`(x, y)` with
+{lean}`ind x < indQ y`, where both sides vanish for degree reasons. -/
 private theorem parametrized_of_lt
     (hh : ∀ x y, h x y ∈ cubicalChainGrading (H x y) R (indQ y - ind x - 1)) {x : P} {y : Q}
     (hxy : ind x < indQ y) :
@@ -830,8 +861,8 @@ private theorem cubicalChainDifferential_parametrized_right
   · rw [S'.chain_eq_zero_of_le (show indQ z ≤ indQ y by omega), map_zero, map_zero]
 
 omit [Fintype Q] in
-/-- The double sums through `M x w × M w z × H z y` in the boundary of the parametrized sum agree,
-by associativity of `κH` with `ι`. -/
+/-- The double sums through $`M x w \times M w z \times H z y` in the boundary of the parametrized
+sum agree, by associativity of {lean}`κH` with {lean}`ι`. -/
 private theorem parametrized_cancel_left {x : P} {y : Q}
     (hκH : ∀ w z (a : M x w) (b : M w z) (c : H z y),
       κH x z y (ι x w z (a, b), c) = κH x w y (a, κH w z y (b, c))) :
@@ -846,8 +877,8 @@ private theorem parametrized_cancel_left {x : P} {y : Q}
   rw [cubicalChainSumPairing_assoc (hκH w z), smul_smul, ← Int.negOnePow_add]
   exact congrArg (· • _) ((Int.negOnePow_eq_iff _ _).2 ⟨ind x - ind w, by ring⟩)
 
-/-- The double sums through `M x w × H w z × M' z y` in the boundary of the parametrized sum
-agree, by associativity of `κH` with `κH'`. -/
+/-- The double sums through $`M x w \times H w z \times M' z y` in the boundary of the parametrized
+sum agree, by associativity of {lean}`κH` with {lean}`κH'`. -/
 private theorem parametrized_cancel_middle {x : P} {y : Q}
     (hκHκH' : ∀ w z (a : M x w) (b : H w z) (c : M' z y),
       κH' x z y (κH x w z (a, b), c) = κH x w y (a, κH' w z y (b, c))) :
@@ -863,8 +894,8 @@ private theorem parametrized_cancel_middle {x : P} {y : Q}
   exact congrArg (· • _) ((Int.negOnePow_eq_iff _ _).2 ⟨ind x - ind w, by ring⟩)
 
 omit [Fintype P] in
-/-- The double sums through `H x w × M' w z × M' z y` in the boundary of the parametrized sum
-agree, by associativity of `κH'` with `ι'`. -/
+/-- The double sums through $`H x w \times M' w z \times M' z y` in the boundary of the parametrized
+sum agree, by associativity of {lean}`κH'` with {lean}`ι'`. -/
 private theorem parametrized_cancel_right {x : P} {y : Q}
     (hκH' : ∀ w z (a : H x w) (b : M' w z) (c : M' z y),
       κH' x z y (κH' x w z (a, b), c) = κH' x w y (a, ι' w z y (b, c))) :
@@ -879,14 +910,17 @@ private theorem parametrized_cancel_right {x : P} {y : Q}
   rw [cubicalChainSumPairing_assoc (hκH' w z), smul_smul, ← Int.negOnePow_add]
   exact congrArg (· • _) ((Int.negOnePow_eq_iff _ _).2 ⟨ind x - indQ w, by ring⟩)
 
-/-- **The parametrized sum is a cycle.** Let `T₀` and `T₁` be continuation chain systems whose
-inclusions into `H` are compatible with the composition maps, `j (κ (u, v)) = κH (u, j v)` and
-`j (κ' (u, v)) = κH' (j u, v)`, let the composition maps be associative,
-`κH (ι (a, b), c) = κH (a, κH (b, c))`, `κH' (κH (a, b), c) = κH (a, κH' (b, c))` and
-`κH' (κH' (a, b), c) = κH' (a, ι' (b, c))`, and let `h` be a family of chains of cohomological
-degrees `indQ y - ind x - 1` satisfying the parametrized equation at the pairs `(z, y)` with
-`indQ y ≤ ind z < ind x` and `(x, z)` with `indQ y < indQ z ≤ ind x` (elsewhere it holds
-automatically for degree reasons). Then the parametrized sum of `(x, y)` is a cycle. -/
+/-- *The parametrized sum is a cycle.* Let {lean}`T₀` and {lean}`T₁` be continuation chain systems
+whose inclusions into {lean}`H` are compatible with the composition maps,
+$`j(\kappa(u, v)) = \kappa_H(u, j(v))` and $`j(\kappa'(u, v)) = \kappa_H'(j(u), v)`, let the
+composition maps be associative, $`\kappa_H(\iota(a, b), c) = \kappa_H(a, \kappa_H(b, c))`,
+$`\kappa_H'(\kappa_H(a, b), c) = \kappa_H(a, \kappa_H'(b, c))` and
+$`\kappa_H'(\kappa_H'(a, b), c) = \kappa_H'(a, \iota'(b, c))`, and let {lean}`h` be a family of
+chains of cohomological degrees {lean}`indQ y - ind x - 1` satisfying the parametrized equation at
+the pairs $`(z, y)` with $`\operatorname{indQ}(y) \le \operatorname{ind}(z) < \operatorname{ind}(x)`
+and $`(x, z)` with $`\operatorname{indQ}(y) < \operatorname{indQ}(z) \le \operatorname{ind}(x)`
+(elsewhere it holds automatically for degree reasons). Then the parametrized sum of $`(x, y)` is a
+cycle. -/
 theorem cubicalChainDifferential_parametrizedChainSum
     (hh : ∀ x y, h x y ∈ cubicalChainGrading (H x y) R (indQ y - ind x - 1)) {x : P} {y : Q}
     (hκH : ∀ w z (a : M x w) (b : M w z) (c : H z y),
@@ -943,10 +977,10 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] {q : ∀ 
   {rH : ∀ x y, C(H x y, G)}
 
 variable {κH κH' j₀ j₁} in
-/-- **Push-forward of the parametrized sum along multiplicative evaluation maps**: if
-`rH ∘ j₀ = r₀`, `rH ∘ j₁ = r₁`, `rH (κH (u, v)) = q u * rH v` and
-`rH (κH' (u, v)) = rH u * q' v`, the push-forward of the parametrized sum is the parametrized sum
-of the push-forwards. -/
+/-- *Push-forward of the parametrized sum along multiplicative evaluation maps*: if
+$`r_H \circ j_0 = r_0`, $`r_H \circ j_1 = r_1`, $`r_H(\kappa_H(u, v)) = q(u) \cdot r_H(v)` and
+$`r_H(\kappa_H'(u, v)) = r_H(u) \cdot q'(v)`, the push-forward of the parametrized sum is the
+parametrized sum of the push-forwards. -/
 theorem cubicalChainSumMap_parametrizedChainSum {x : P} {y : Q}
     (hj₀ : (rH x y).comp (j₀ x y) = r₀ x y) (hj₁ : (rH x y).comp (j₁ x y) = r₁ x y)
     (hκH : ∀ z (u : M x z) (v : H z y), rH x y (κH x z y (u, v)) = q x z u * rH z y v)
@@ -974,10 +1008,11 @@ variable {κH κH' j₀ j₁} {T₀ : ContinuationChainSystem κ₀ κ₀' S S'}
   {T₁ : ContinuationChainSystem κ₁ κ₁' S S'}
 
 variable (rH) in
-/-- **The parametrized cocycle of push-forwards** of a parametrized chain system: for evaluation
-maps into a topological monoid that are multiplicative for all the composition maps and compatible
-with the inclusions, `rH ∘ j₀ = r₀` and `rH ∘ j₁ = r₁`, the push-forwards `rH_* (h x y)` form a
-parametrized cocycle between the continuation cocycles of push-forwards of `T₀` and `T₁`. -/
+/-- *The parametrized cocycle of push-forwards* of a parametrized chain system: for evaluation maps
+into a topological monoid that are multiplicative for all the composition maps and compatible with
+the inclusions, $`r_H \circ j_0 = r_0` and $`r_H \circ j_1 = r_1`, the push-forwards
+$`r_{H*}(h(x, y))` form a parametrized cocycle between the continuation cocycles of push-forwards of
+{lean}`T₀` and {lean}`T₁`. -/
 def parametrizedCocycle (η : ParametrizedChainSystem κH κH' j₀ j₁ T₀ T₁)
     (hq : ∀ x z y (u : M x z) (v : M z y), q x y (ι x z y (u, v)) = q x z u * q z y v)
     (hq' : ∀ x z y (u : M' x z) (v : M' z y), q' x y (ι' x z y (u, v)) = q' x z u * q' z y v)

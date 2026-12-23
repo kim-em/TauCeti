@@ -7,42 +7,47 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.TotallyDisconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative classes of degree zero at a point of a totally disconnected space
 
-Let `r` be a point of a totally disconnected space `X`, such as a discrete one. A normalized
-`0`-chain of `X` is a formal combination of points
-(`TauCeti.NormalizedCubicalChain.zeroEquiv`), and `X` has no normalized chains of positive
-dimension (`TauCeti.NormalizedCubicalChain.instSubsingletonSuccOfTotallyDisconnectedSpace`), so a
-relative `0`-chain of the pair `(X, X ∖ {r})` bounds only when it is a chain of `X ∖ {r}`, and its
-coefficient at `r` is then zero. The point `r` represents a multiple `s • μ` of any generator `μ`
-of `H₀(X, X ∖ {r})`. Two `0`-chains representing the same class have the same coefficient at
-`r` (`TopPair.zeroEquiv_apply_eq_of_isCubicalRepresentative`), so if a `0`-chain `a` represents
-`μ`, comparing the coefficients at `r` of the point and of `s • a` gives `s * a(r) = 1`: the
-coefficient of the chain at `r` is a unit
-(`TopPair.isUnit_zeroEquiv_apply_of_span_eq_top`). The same holds for the local homology
-`H₀(X, X ∖ {r})` in singular homology, the form in which fundamental classes relative to the
-boundary are defined, through the relative comparison of cubical and simplicial singular homology
-(`TopPair.isUnit_zeroEquiv_apply_of_span_singularHomologyMap_eq_top`). On a space with at most one
-point a `0`-chain is that coefficient times the point, so its augmentation is then a unit
-(`TopPair.isUnit_augment_of_span_singularHomologyMap_eq_top`).
+Let $`r` be a point of a totally disconnected space $`X`, such as a discrete one. A normalized
+$`0`-chain of $`X` is a formal combination of points
+({name}`TauCeti.NormalizedCubicalChain.zeroEquiv`), and $`X` has no normalized chains of positive
+dimension ({name}`TauCeti.NormalizedCubicalChain.instSubsingletonSuccOfTotallyDisconnectedSpace`),
+so a relative $`0`-chain of the pair $`(X, X \setminus \{r\})` bounds only when it is a chain of
+$`X \setminus \{r\}`, and its coefficient at $`r` is then zero. The point $`r` represents a multiple
+$`s \cdot \mu` of any generator $`\mu` of $`H_0(X, X \setminus \{r\})`. Two $`0`-chains representing
+the same class have the same coefficient at $`r`
+({forward}`TopPair.zeroEquiv_apply_eq_of_isCubicalRepresentative`), so if a $`0`-chain $`a`
+represents $`\mu`, comparing the coefficients at $`r` of the point and of $`s \cdot a` gives
+$`s \cdot a(r) = 1`: the coefficient of the chain at $`r` is a unit
+({forward}`TopPair.isUnit_zeroEquiv_apply_of_span_eq_top`). The same holds for the local homology
+$`H_0(X, X \setminus \{r\})` in singular homology, the form in which fundamental classes relative to
+the boundary are defined, through the relative comparison of cubical and simplicial singular
+homology ({forward}`TopPair.isUnit_zeroEquiv_apply_of_span_singularHomologyMap_eq_top`). On a space
+with at most one point a $`0`-chain is that coefficient times the point, so its augmentation is then
+a unit ({forward}`TopPair.isUnit_augment_of_span_singularHomologyMap_eq_top`).
 
 For the compactified spaces of Morse trajectories between critical points whose indices differ by
 one, which are finite and discrete, this says that a chain representing the fundamental class
-gives every trajectory a unit coefficient, the coefficient `1` modulo two.
+gives every trajectory a unit coefficient, the coefficient $`1` modulo two.
 
 ## Main results
 
-* `TopPair.zeroEquiv_apply_eq_of_isCubicalRepresentative`: two `0`-chains representing the same
-  class of the relative cubical homology `H₀(X, X ∖ {r})` have the same coefficient at `r`.
-* `TopPair.isUnit_zeroEquiv_apply_of_span_eq_top`: a `0`-chain representing a generator of the
-  relative cubical homology `H₀(X, X ∖ {r})` has a unit coefficient at `r`.
-* `TopPair.isUnit_zeroEquiv_apply_of_span_singularHomologyMap_eq_top`: a `0`-chain representing a
-  class of `H₀(X, A)` whose image generates the local singular homology `H₀(X, X ∖ {r})` at a point
-  `r ∉ A` has a unit coefficient at `r`.
-* `TopPair.isUnit_augment_of_span_singularHomologyMap_eq_top`: on a space with at most one point,
-  such a chain has unit augmentation.
+* {forward}`TopPair.zeroEquiv_apply_eq_of_isCubicalRepresentative`: two $`0`-chains representing the
+  same class of the relative cubical homology $`H_0(X, X \setminus \{r\})` have the same coefficient
+  at $`r`.
+* {forward}`TopPair.isUnit_zeroEquiv_apply_of_span_eq_top`: a $`0`-chain representing a generator of
+  the relative cubical homology $`H_0(X, X \setminus \{r\})` has a unit coefficient at $`r`.
+* {forward}`TopPair.isUnit_zeroEquiv_apply_of_span_singularHomologyMap_eq_top`: a $`0`-chain
+  representing a class of $`H_0(X, A)` whose image generates the local singular homology
+  $`H_0(X, X \setminus \{r\})` at a point $`r \notin A` has a unit coefficient at $`r`.
+* {forward}`TopPair.isUnit_augment_of_span_singularHomologyMap_eq_top`: on a space with at most one
+  point, such a chain has unit augmentation.
 
 ## References
 
@@ -66,10 +71,11 @@ section Ring
 
 variable [Ring k]
 
-/-- **Representatives of a class of `H₀(X, X ∖ {r})` agree at `r`.** Let `r` be a point of a
-totally disconnected space `X`. Two `0`-chains of `X` representing the same class of the relative
-cubical homology `H₀(X, X ∖ {r})` have the same coefficient at `r`: their difference is a relative
-boundary, and `X` has no normalized `1`-chains, so it is a chain of `X ∖ {r}`. -/
+/-- *Representatives of a class of $`H_0(X, X \setminus \{r\})` agree at {lean}`r`.* Let {lean}`r`
+be a point of a totally disconnected space {lean}`X`. Two $`0`-chains of {lean}`X` representing the
+same class of the relative cubical homology $`H_0(X, X \setminus \{r\})` have the same coefficient
+at {lean}`r`: their difference is a relative boundary, and {lean}`X` has no normalized $`1`-chains,
+so it is a chain of $`X \setminus \{r\}`. -/
 theorem zeroEquiv_apply_eq_of_isCubicalRepresentative {r : X} {a b : NormalizedCubicalChain X k 0}
     {μ : ((ofSubset ({r}ᶜ : Set X)).cubicalChainComplex k).homology 0}
     (ha : (ofSubset ({r}ᶜ : Set X)).IsCubicalRepresentative k a μ)
@@ -92,9 +98,10 @@ end Ring
 
 variable [CommRing k]
 
-/-- **A generator of `H₀(X, X ∖ {r})` has a unit coefficient at `r`.** Let `r` be a point of a
-totally disconnected space `X`. If a `0`-chain `a` of `X` represents a class generating the
-relative cubical homology `H₀(X, X ∖ {r})`, then the coefficient of `a` at `r` is a unit. -/
+/-- *A generator of $`H_0(X, X \setminus \{r\})` has a unit coefficient at {lean}`r`.* Let {lean}`r`
+be a point of a totally disconnected space {lean}`X`. If a $`0`-chain {lean}`a` of {lean}`X`
+represents a class generating the relative cubical homology $`H_0(X, X \setminus \{r\})`, then the
+coefficient of {lean}`a` at {lean}`r` is a unit. -/
 theorem isUnit_zeroEquiv_apply_of_span_eq_top {r : X} {a : NormalizedCubicalChain X k 0}
     {μ : ((ofSubset ({r}ᶜ : Set X)).cubicalChainComplex k).homology 0}
     (ha : (ofSubset ({r}ᶜ : Set X)).IsCubicalRepresentative k a μ) (hμ : k ∙ μ = ⊤) :
@@ -109,10 +116,11 @@ theorem isUnit_zeroEquiv_apply_of_span_eq_top {r : X} {a : NormalizedCubicalChai
   rw [zeroEquiv_ofCube_point, Finsupp.single_eq_same] at h
   exact IsUnit.of_mul_eq_one_right s (h.trans hsa).symm
 
-/-- **A chain representing a local generator at `r` has a unit coefficient at `r`.** Let `r` be a
-point of a totally disconnected space `X`, outside a subset `A`. If a `0`-chain `a` of `X`
-represents a class of `H₀(X, A)` whose image generates the local singular homology
-`H₀(X, X ∖ {r})`, then the coefficient of `a` at `r` is a unit. -/
+/-- *A chain representing a local generator at {lean}`r` has a unit coefficient at {lean}`r`.* Let
+{lean}`r` be a point of a totally disconnected space {lean}`X`, outside a subset {lean}`A`. If a
+$`0`-chain {lean}`a` of {lean}`X` represents a class of $`H_0(X, A)` whose image generates the local
+singular homology $`H_0(X, X \setminus \{r\})`, then the coefficient of {lean}`a` at {lean}`r` is a
+unit. -/
 theorem isUnit_zeroEquiv_apply_of_span_singularHomologyMap_eq_top {A : Set X} {r : X} (hr : r ∉ A)
     {a : NormalizedCubicalChain X k 0} {μ : ((ofSubset A).cubicalChainComplex k).homology 0}
     (ha : (ofSubset A).IsCubicalRepresentative k a μ)
@@ -135,10 +143,10 @@ theorem isUnit_zeroEquiv_apply_of_span_singularHomologyMap_eq_top {A : Set X} {r
   simpa [Submodule.map_span] using hμ
 
 omit [TotallyDisconnectedSpace X] in
-/-- **A local generator of a one-point space has unit augmentation.** Let `r` be a point outside a
-subset `A` of a space `X` with at most one point. If a `0`-chain `a` of `X` represents a class of
-`H₀(X, A)` whose image generates the local singular homology `H₀(X, X ∖ {r})`, then the
-augmentation of `a` is a unit. -/
+/-- *A local generator of a one-point space has unit augmentation.* Let {lean}`r` be a point outside
+a subset {lean}`A` of a space {lean}`X` with at most one point. If a $`0`-chain {lean}`a` of
+{lean}`X` represents a class of $`H_0(X, A)` whose image generates the local singular homology
+$`H_0(X, X \setminus \{r\})`, then the augmentation of {lean}`a` is a unit. -/
 theorem isUnit_augment_of_span_singularHomologyMap_eq_top [Subsingleton X] {A : Set X} {r : X}
     (hr : r ∉ A) {a : NormalizedCubicalChain X k 0}
     {μ : ((ofSubset A).cubicalChainComplex k).homology 0}

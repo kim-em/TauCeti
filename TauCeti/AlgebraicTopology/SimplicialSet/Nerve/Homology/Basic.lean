@@ -19,26 +19,33 @@ import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import TauCeti.Algebra.Homology.ShortComplex.FunctorCategory
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.Nerve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of a category with coefficients in a functor
 
-For `M : C ⥤ A` in `A` with coproducts of size `max u v`, `TauCeti.categorySimplicialObject M` has
-`n`-simplices `∐ (σ : ComposableArrows C n), M.obj (σ.obj 0)` over `CategoryTheory.nerve C`;
-`θ : ⦋m⦌ ⟶ ⦋n⦌` sends the `σ`-summand by `M(c₀ ⟶ c_{θ(0)})` to `(nerve C).map θ.op σ`. For
-preadditive `A`, `TauCeti.categoryChainComplex M` has homology `TauCeti.categoryHomology M n`,
-functorial in `M` and along `F : C ⥤ D`. For abelian `A`, `TauCeti.normalizedCategoryChainComplex M`
-gives `TauCeti.normalizedCategoryHomologyIso`; under `AB4OfSize.{max u v} A`,
-`TauCeti.categoryChainComplexFunctor` is exact
-(`CategoryTheory.ShortComplex.ShortExact.categoryHomologyδ`); constant coefficients recover
-`(nerve C).chainComplex X` and `(nerve C).homology X n` via `TauCeti.categoryChainComplexConstIso`
-and `TauCeti.categoryHomologyConstIso`.
+For $`M : C \to A` in $`A` with coproducts of size $`\max(u, v)`,
+{forward}`TauCeti.categorySimplicialObject` $`M` has $`n`-simplices
+$`\coprod_{\sigma : \operatorname{ComposableArrows}(C, n)} M(\sigma(0))` over
+{name}`CategoryTheory.nerve` $`C`; $`\theta : [m] \to [n]` sends the $`\sigma`-summand by
+$`M(c_0 \longrightarrow c_{\theta(0)})` to $`\operatorname{nerve}(C)(\theta^{\mathrm{op}})(\sigma)`.
+For preadditive $`A`, {forward}`TauCeti.categoryChainComplex` $`M` has homology
+{forward}`TauCeti.categoryHomology` $`M` $`n`, functorial in $`M` and along $`F : C \to D`. For
+abelian $`A`, {forward}`TauCeti.normalizedCategoryChainComplex` $`M` gives
+{forward}`TauCeti.normalizedCategoryHomologyIso`; under {name}`CategoryTheory.AB4OfSize` at universe
+$`\max(u, v)` for $`A`, {forward}`TauCeti.categoryChainComplexFunctor` is exact
+({forward}`CategoryTheory.ShortComplex.ShortExact.categoryHomologyδ`); constant coefficients recover
+{name}`SSet.chainComplex` of $`\operatorname{nerve}(C)` with coefficients $`X` and
+{name}`SSet.homology` of $`\operatorname{nerve}(C)` with coefficients $`X` in degree $`n` via
+{forward}`TauCeti.categoryChainComplexConstIso` and {forward}`TauCeti.categoryHomologyConstIso`.
 
 ## References
 
-* D. Quillen, *Higher algebraic K-theory: I*, Lecture Notes in Math. 341 (1973), §1, pp. 89–91.
-* C. A. Weibel, *The K-book*, Grad. Stud. Math. 145 (2013), Chapter IV, §3.5.
-* P. Gabriel and M. Zisman, *Calculus of Fractions and Homotopy Theory* (1967), Appendix II, §3.
+* D. Quillen, _Higher algebraic K-theory: I_, Lecture Notes in Math. 341 (1973), §1, pp. 89–91.
+* C. A. Weibel, _The K-book_, Grad. Stud. Math. 145 (2013), Chapter IV, §3.5.
+* P. Gabriel and M. Zisman, _Calculus of Fractions and Homotopy Theory_ (1967), Appendix II, §3.
 -/
 
 public section
@@ -62,7 +69,8 @@ variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A]
 variable [HasCoproducts.{max u v} A]
 
 variable (C A) in
-/-- Functor `(C ⥤ A) ⥤ SimplicialObject A` sending `M` to `n ↦ ∐_σ M.obj (σ.obj 0)`. -/
+/-- Functor {lean}`(C ⥤ A) ⥤ SimplicialObject A` sending $`M` to
+$`n \mapsto \coprod_\sigma M(\sigma(0))`. -/
 def categorySimplicialObjectFunctor : (C ⥤ A) ⥤ SimplicialObject A where
   obj M := {
     obj Δ := ∐ fun (σ : ComposableArrows C Δ.unop.len) ↦ M.obj (σ.obj 0)
@@ -99,17 +107,20 @@ def categorySimplicialObjectFunctor : (C ⥤ A) ⥤ SimplicialObject A where
   map_id _ := by ext; simp
   map_comp _ _ := by ext; simp
 
-/-- Simplicial object of `(C, M)` with `n`-simplices `∐_{σ : ComposableArrows C n} M.obj (σ.obj 0)`;
-`θ : ⦋m⦌ ⟶ ⦋n⦌` maps the `σ`-summand by `M(σ(0 ≤ θ(0)))` into `(nerve C).map θ.op σ`. -/
+/-- Simplicial object of $`(C, M)` with $`n`-simplices
+$`\coprod_{\sigma : \operatorname{ComposableArrows}(C, n)} M(\sigma(0))`; $`\theta : [m] \to [n]`
+maps the $`\sigma`-summand by $`M(\sigma(0 \le \theta(0)))` into
+$`\operatorname{nerve}(C)(\theta^{\mathrm{op}})(\sigma)`. -/
 abbrev categorySimplicialObject (M : C ⥤ A) : SimplicialObject A :=
   (categorySimplicialObjectFunctor C A).obj M
 
-/-- Simplicial morphism induced by a natural transformation `α : M ⟶ N` of coefficient diagrams. -/
+/-- Simplicial morphism induced by a natural transformation $`\alpha : M \longrightarrow N` of
+coefficient diagrams. -/
 abbrev categorySimplicialObjectMap {M N : C ⥤ A} (α : M ⟶ N) :
     categorySimplicialObject M ⟶ categorySimplicialObject N :=
   (categorySimplicialObjectFunctor C A).map α
 
-/-- Summand inclusion `M.obj (σ.obj 0) ⟶ (categorySimplicialObject M) _⦋n⦌` at `σ`. -/
+/-- Summand inclusion {lean}`M.obj (σ.obj 0) ⟶ (categorySimplicialObject M) _⦋n⦌` at {lean}`σ`. -/
 def ιCategorySimplicial (M : C ⥤ A) {n : ℕ} (σ : ComposableArrows C n) :
     M.obj (σ.obj 0) ⟶ (categorySimplicialObject M) _⦋n⦌ :=
   Limits.Sigma.ι (fun (τ : ComposableArrows C n) ↦ M.obj (τ.obj 0)) σ
@@ -119,16 +130,19 @@ lemma ιCategorySimplicial_congr (M : C ⥤ A) {n : ℕ} {σ₁ σ₂ : Composab
     ιCategorySimplicial M σ₁ = eqToHom (congrArg M.obj h0) ≫ ιCategorySimplicial M σ₂ := by
   subst h; simp
 
-/-- The cofan presenting `(categorySimplicialObject M) _⦋n⦌` as a coproduct over `n`-simplices. -/
+/-- The cofan presenting {lean}`(categorySimplicialObject M) _⦋n⦌` as a coproduct over
+{lean}`n`-simplices. -/
 @[expose] def categorySimplicialObjectXCofan (M : C ⥤ A) (n : ℕ) :
     Cofan (fun (σ : ComposableArrows C n) ↦ M.obj (σ.obj 0)) :=
   Cofan.mk ((categorySimplicialObject M) _⦋n⦌) (ιCategorySimplicial M)
 
-/-- `(categorySimplicialObject M) _⦋n⦌` is the coproduct of `M.obj (σ.obj 0)` over `n`-simplices. -/
+/-- {lean}`(categorySimplicialObject M) _⦋n⦌` is the coproduct of $`M(\sigma(0))` over
+{lean}`n`-simplices. -/
 def isColimitCategorySimplicialObjectXCofan (M : C ⥤ A) (n : ℕ) :
     IsColimit (categorySimplicialObjectXCofan M n) := coproductIsCoproduct _
 
-/-- Universal morphism out of `(categorySimplicialObject M) _⦋n⦌` specified on each summand. -/
+/-- Universal morphism out of {lean}`(categorySimplicialObject M) _⦋n⦌` specified on each summand.
+-/
 def descCategorySimplicial (M : C ⥤ A) {n : ℕ} {T : A}
     (f : ∀ σ : ComposableArrows C n, M.obj (σ.obj 0) ⟶ T) : (categorySimplicialObject M) _⦋n⦌ ⟶ T :=
   Cofan.IsColimit.desc (isColimitCategorySimplicialObjectXCofan M n) f
@@ -148,8 +162,8 @@ def descCategorySimplicial (M : C ⥤ A) {n : ℕ} {T : A}
       M.map (σ.map (homOfLE (Fin.zero_le (θ.toOrderHom 0)))) ≫
         ιCategorySimplicial M ((nerve C).map θ.op σ) := Limits.Sigma.ι_comp_map' _ _ σ
 
-/-- An epimorphism `θ : ⦋n⦌ ⟶ ⦋m⦌` fixes vertex `0`, so it sends the `σ`-summand to the
-`(nerve C).map θ.op σ`-summand by an identity transported along `eqToHom`. -/
+/-- An epimorphism {lean}`θ : ⦋n⦌ ⟶ ⦋m⦌` fixes vertex $`0`, so it sends the {lean}`σ`-summand to the
+{lean}`(nerve C).map θ.op σ`-summand by an identity transported along {name}`eqToHom`. -/
 @[reassoc] lemma ιCategorySimplicial_map_of_epi (M : C ⥤ A) {m n : ℕ} (θ : ⦋n⦌ ⟶ ⦋m⦌) [Epi θ]
     (σ : ComposableArrows C m) :
     ιCategorySimplicial M σ ≫ (categorySimplicialObject M).map θ.op =
@@ -159,14 +173,16 @@ def descCategorySimplicial (M : C ⥤ A) {n : ℕ} {T : A}
   rw [Subsingleton.elim (homOfLE (Fin.zero_le _))
     (eqToHom (SimplexCategory.toOrderHom_zero_of_epi θ).symm), eqToHom_map, eqToHom_map]
 
-/-- Face `δ 0` transports along `σ.obj 0 ⟶ σ.obj (Fin.succ 0)` and drops vertex `0`. -/
+/-- Face $`\delta 0` transports along {lean}`σ.obj 0 ⟶ σ.obj (Fin.succ 0)` and drops vertex $`0`. -/
 @[reassoc (attr := simp)] lemma ιCategorySimplicial_δ_zero (M : C ⥤ A) {n : ℕ}
     (σ : ComposableArrows C (n + 1)) : ιCategorySimplicial M σ ≫ (categorySimplicialObject M).δ 0 =
       M.map (σ.map (homOfLE (Fin.zero_le (Fin.succ 0)))) ≫
         ιCategorySimplicial M ((nerve C).δ 0 σ) :=
   ιCategorySimplicial_map M (SimplexCategory.δ (0 : Fin (n + 2))) σ
 
-/-- Positive faces `δ (j.succ)` fix vertex `0` and act as the identity on `M.obj (σ.obj 0)`. -/
+/-- Positive faces $`\delta(j + 1)` fix vertex $`0` and act as the identity on
+{lean}`M.obj (σ.obj 0)`.
+-/
 @[reassoc (attr := simp)] lemma ιCategorySimplicial_δ_succ (M : C ⥤ A) {n : ℕ} (j : Fin (n + 1))
     (σ : ComposableArrows C (n + 1)) :
     ιCategorySimplicial M σ ≫ (categorySimplicialObject M).δ j.succ =
@@ -183,7 +199,7 @@ def descCategorySimplicial (M : C ⥤ A) {n : ℕ} {T : A}
       ιCategorySimplicial M ((nerve C).δ (Fin.last (n + 1)) σ) :=
   ιCategorySimplicial_δ_succ M (Fin.last n) σ
 
-/-- Degeneracies `σ i` fix vertex `0` and act as the identity on `M.obj (σ.obj 0)`. -/
+/-- Degeneracies $`\sigma i` fix vertex $`0` and act as the identity on {lean}`M.obj (σ.obj 0)`. -/
 @[reassoc (attr := simp)] lemma ιCategorySimplicial_σ (M : C ⥤ A) {n : ℕ} (i : Fin (n + 1))
     (σ : ComposableArrows C n) : ιCategorySimplicial M σ ≫ (categorySimplicialObject M).σ i =
       ιCategorySimplicial M ((nerve C).σ i σ) := by
@@ -204,7 +220,7 @@ section Pushforward
 
 variable {D : Type u₂} [Category.{v₂} D] [HasCoproducts.{max u₂ v₂} A]
 
-/-- Covariant pushforward of category simplicial objects along a functor `F : C ⥤ D`. -/
+/-- Covariant pushforward of category simplicial objects along a functor {lean}`F : C ⥤ D`. -/
 def categorySimplicialObjectPushforward (F : C ⥤ D) (M : D ⥤ A) :
     categorySimplicialObject (F ⋙ M) ⟶ categorySimplicialObject M where
   app Δ := Limits.Sigma.map' (F.mapComposableArrows Δ.unop.len).obj fun _ ↦ 𝟙 _
@@ -255,23 +271,24 @@ instance : (categorySimplicialObjectFunctor C A).Additive where
   map_add {_ _} _ _ := by ext ⟨⟨n⟩⟩ σ; simp [NatTrans.app_add]
 
 variable (C A) in
-/-- The functor `(C ⥤ A) ⥤ ChainComplex A ℕ` sending `M` to its category chain complex. -/
+/-- The functor {lean}`(C ⥤ A) ⥤ ChainComplex A ℕ` sending $`M` to its category chain complex. -/
 @[expose] def categoryChainComplexFunctor : (C ⥤ A) ⥤ ChainComplex A ℕ :=
   categorySimplicialObjectFunctor C A ⋙ alternatingFaceMapComplex A
 
 instance : (categoryChainComplexFunctor C A).Additive := by
   unfold categoryChainComplexFunctor; infer_instance
 
-/-- Alternating-face chain complex of `(C, M)` with degree `n` equal to
-`∐_{σ : ComposableArrows C n} M.obj (σ.obj 0)`. -/
+/-- Alternating-face chain complex of $`(C, M)` with degree $`n` equal to
+$`\coprod_{\sigma : \operatorname{ComposableArrows}(C, n)} M(\sigma(0))`. -/
 abbrev categoryChainComplex (M : C ⥤ A) : ChainComplex A ℕ :=
   (categoryChainComplexFunctor C A).obj M
 
-/-- The chain map `categoryChainComplex M ⟶ categoryChainComplex N` induced by `α : M ⟶ N`. -/
+/-- The chain map {lean}`categoryChainComplex M ⟶ categoryChainComplex N` induced by
+$`\alpha : M \longrightarrow N`. -/
 abbrev categoryChainComplexMap {M N : C ⥤ A} (α : M ⟶ N) :
     categoryChainComplex M ⟶ categoryChainComplex N := (categoryChainComplexFunctor C A).map α
 
-/-- The summand inclusion `M.obj (σ.obj 0) ⟶ (categoryChainComplex M).X n` at `σ`. -/
+/-- The summand inclusion {lean}`M.obj (σ.obj 0) ⟶ (categoryChainComplex M).X n` at {lean}`σ`. -/
 def ιCategoryChainComplex (M : C ⥤ A) {n : ℕ} (σ : ComposableArrows C n) :
     M.obj (σ.obj 0) ⟶ (categoryChainComplex M).X n := ιCategorySimplicial M σ
 
@@ -283,15 +300,18 @@ lemma ιCategoryChainComplex_congr (M : C ⥤ A) {n : ℕ} {σ₁ σ₂ : Compos
     ιCategoryChainComplex M σ₁ = eqToHom (congrArg M.obj h0) ≫ ιCategoryChainComplex M σ₂ :=
   ιCategorySimplicial_congr M h h0
 
-/-- The cofan presenting `(categoryChainComplex M).X n` as a coproduct over `n`-simplices. -/
+/-- The cofan presenting the degree-{lean}`n` object of {name}`categoryChainComplex` {lean}`M` as a
+coproduct over {lean}`n`-simplices. -/
 def categoryChainComplexXCofan (M : C ⥤ A) (n : ℕ) :
     Cofan (fun (σ : ComposableArrows C n) ↦ M.obj (σ.obj 0)) := categorySimplicialObjectXCofan M n
 
-/-- `(categoryChainComplex M).X n` is the coproduct of `M.obj (σ.obj 0)` over `n`-simplices `σ`. -/
+/-- The degree-{lean}`n` object of {name}`categoryChainComplex` {lean}`M` is the coproduct of
+$`M(\sigma(0))` over {lean}`n`-simplices $`\sigma`. -/
 def isColimitCategoryChainComplexXCofan (M : C ⥤ A) (n : ℕ) :
     IsColimit (categoryChainComplexXCofan M n) := isColimitCategorySimplicialObjectXCofan M n
 
-/-- Universal morphism out of `(categoryChainComplex M).X n` specified on each simplex summand. -/
+/-- Universal morphism out of {lean}`(categoryChainComplex M).X n` specified on each simplex
+summand. -/
 def descCategoryChainComplex (M : C ⥤ A) {n : ℕ} {T : A}
     (f : ∀ σ : ComposableArrows C n, M.obj (σ.obj 0) ⟶ T) : (categoryChainComplex M).X n ⟶ T :=
   descCategorySimplicial M f
@@ -306,8 +326,8 @@ def descCategoryChainComplex (M : C ⥤ A) {n : ℕ} {T : A}
       ιCategoryChainComplex M σ ≫ f = ιCategoryChainComplex M σ ≫ g) : f = g :=
   categorySimplicialObject_hom_ext h
 
-/-- Alternating-face differential on `σ : ComposableArrows C (n + 1)`: `δ 0` acts via
-`M(σ(0 ≤ 1))` and `δ (j.succ)` acts with sign `(-1) ^ (j + 1)`. -/
+/-- Alternating-face differential on {lean}`σ : ComposableArrows C (n + 1)`: $`\delta 0` acts via
+$`M(\sigma(0 \le 1))` and $`\delta(j + 1)` acts with sign $`(-1)^{j + 1}`. -/
 @[reassoc] lemma ιCategoryChainComplex_d (M : C ⥤ A) {n : ℕ} (σ : ComposableArrows C (n + 1)) :
     ιCategoryChainComplex M σ ≫ (categoryChainComplex M).d (n + 1) n =
       M.map (σ.map (homOfLE (Fin.zero_le (Fin.succ 0)))) ≫
@@ -319,23 +339,26 @@ def descCategoryChainComplex (M : C ⥤ A) {n : ℕ} {T : A}
     (alternatingFaceMapComplex_obj_d (categorySimplicialObject M) n)).trans <|
     (Preadditive.comp_sum _ _ _).trans <| (Fin.sum_univ_succ _).trans (by simp; rfl)
 
-/-- Degree-`0` chain summand inclusion `M.obj X ⟶ (categoryChainComplex M).X 0` at `X : C`. -/
+/-- Degree-$`0` chain summand inclusion {lean}`M.obj X ⟶ (categoryChainComplex M).X 0` at $`X : C`.
+-/
 abbrev ιCategoryChainComplex₀ (M : C ⥤ A) (X : C) : M.obj X ⟶ (categoryChainComplex M).X 0 :=
   ιCategoryChainComplex M (ComposableArrows.mk₀ X)
 
-/-- Degree-`1` chain summand inclusion `M.obj X ⟶ (categoryChainComplex M).X 1` at `f : X ⟶ Y`. -/
+/-- Degree-$`1` chain summand inclusion {lean}`M.obj X ⟶ (categoryChainComplex M).X 1` at
+$`f : X \longrightarrow Y`. -/
 abbrev ιCategoryChainComplex₁ (M : C ⥤ A) {X Y : C} (f : X ⟶ Y) :
     M.obj X ⟶ (categoryChainComplex M).X 1 := ιCategoryChainComplex M (ComposableArrows.mk₁ f)
 
-/-- Degree-`2` chain summand inclusion at a composable pair `f : X ⟶ Y`, `g : Y ⟶ Z`. -/
+/-- Degree-$`2` chain summand inclusion at a composable pair $`f : X \longrightarrow Y`,
+$`g : Y \longrightarrow Z`. -/
 abbrev ιCategoryChainComplex₂ (M : C ⥤ A) {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) :
     M.obj X ⟶ (categoryChainComplex M).X 2 := ιCategoryChainComplex M (ComposableArrows.mk₂ f g)
 
-/-- Degree-`3` chain summand inclusion at composable arrows `f`, `g`, `h`. -/
+/-- Degree-$`3` chain summand inclusion at composable arrows {lean}`f`, {lean}`g`, {lean}`h`. -/
 abbrev ιCategoryChainComplex₃ (M : C ⥤ A) {W X Y Z : C} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
     M.obj W ⟶ (categoryChainComplex M).X 3 := ιCategoryChainComplex M (ComposableArrows.mk₃ f g h)
 
-/-- Universal morphism out of `(categoryChainComplex M).X 0` from components `M.obj X ⟶ T`. -/
+/-- Universal morphism out of {lean}`(categoryChainComplex M).X 0` from components $`M(X) \to T`. -/
 def descCategoryChainComplex₀ (M : C ⥤ A) {T : A} (f : ∀ X : C, M.obj X ⟶ T) :
     (categoryChainComplex M).X 0 ⟶ T := descCategoryChainComplex M fun σ ↦ f (σ.obj 0)
 
@@ -348,7 +371,8 @@ lemma categoryChainComplex₀_hom_ext {M : C ⥤ A} {T : A} {f g : (categoryChai
     (h : ∀ X : C, ιCategoryChainComplex₀ M X ≫ f = ιCategoryChainComplex₀ M X ≫ g) : f = g := by
   ext σ; obtain ⟨X, rfl⟩ := ComposableArrows.mk₀_surjective σ; exact h X
 
-/-- On `ComposableArrows.mk₁ f` (`f : X ⟶ Y`), `d 1 0` sends `m ∈ M(X)` to `M(f)(m) - m`. -/
+/-- On {lean}`ComposableArrows.mk₁ f` ($`f : X \longrightarrow Y`), $`d(1, 0)` sends $`m \in M(X)`
+to $`M(f)(m) - m`. -/
 @[reassoc (attr := simp)] lemma ιCategoryChainComplex₁_d (M : C ⥤ A) {X Y : C} (f : X ⟶ Y) :
     ιCategoryChainComplex₁ M f ≫ (categoryChainComplex M).d 1 0 =
       M.map f ≫ ιCategoryChainComplex₀ M Y - ιCategoryChainComplex₀ M X := by
@@ -362,7 +386,8 @@ lemma categoryChainComplex₀_hom_ext {M : C ⥤ A} {T : A} {f g : (categoryChai
     ((Fin.sum_univ_one _).trans ((neg_one_zsmul _).trans (congrArg (- ·) h1)))).trans
       (sub_eq_add_neg _ _).symm
 
-/-- On `ComposableArrows.mk₂ f g`, `d 2 1` is `M(f)` on `g`, minus `f ≫ g`, plus `f`. -/
+/-- On {lean}`ComposableArrows.mk₂ f g`, $`d(2, 1)` is $`M(f)` on {lean}`g`, minus $`f \gg g`, plus
+{lean}`f`. -/
 @[reassoc (attr := simp)] lemma ιCategoryChainComplex₂_d (M : C ⥤ A) {X Y Z : C} (f : X ⟶ Y)
     (g : Y ⟶ Z) : ιCategoryChainComplex₂ M f g ≫ (categoryChainComplex M).d 2 1 =
       M.map f ≫ ιCategoryChainComplex₁ M g -
@@ -376,8 +401,8 @@ lemma categoryChainComplex₀_hom_ext {M : C ⥤ A} {T : A} {f g : (categoryChai
       congrArg₂ (· + ·) ((neg_one_zsmul _).trans (congrArg (- ·) h1))
         ((one_zsmul _).trans h2))).trans (by abel)
 
-/-- On `ComposableArrows.mk₃ f g h`, `d 3 2` is `M(f)` on `(g, h)`, minus `(f ≫ g, h)`, plus
-`(f, g ≫ h)`, minus `(f, g)`. -/
+/-- On {lean}`ComposableArrows.mk₃ f g h`, $`d(3, 2)` is $`M(f)` on $`(g, h)`, minus
+$`(f \gg g, h)`, plus $`(f, g \gg h)`, minus $`(f, g)`. -/
 @[reassoc (attr := simp)] lemma ιCategoryChainComplex₃_d (M : C ⥤ A) {W X Y Z : C} (f : W ⟶ X)
     (g : X ⟶ Y) (h : Y ⟶ Z) : ιCategoryChainComplex₃ M f g h ≫ (categoryChainComplex M).d 3 2 =
       M.map f ≫ ιCategoryChainComplex₂ M g h - ιCategoryChainComplex₂ M (f ≫ g) h +
@@ -408,7 +433,7 @@ instance {M N : C ⥤ A} (α : M ⟶ N) [∀ X, Epi (α.app X)] (n : ℕ) :
 instance {M N : C ⥤ A} (α : M ⟶ N) [∀ X, Epi (α.app X)] : Epi (categoryChainComplexMap α) :=
   HomologicalComplex.epi_of_epi_f _ fun _ ↦ inferInstance
 
-/-- For an empty category `C`, `categoryChainComplex M` is a zero chain complex. -/
+/-- For an empty category {lean}`C`, {lean}`categoryChainComplex M` is a zero chain complex. -/
 lemma isZero_categoryChainComplex_of_isEmpty [IsEmpty C] (M : C ⥤ A) :
     IsZero (categoryChainComplex M) := by
   rw [IsZero.iff_id_eq_zero]
@@ -447,7 +472,8 @@ section Pushforward
 
 variable {D : Type u₂} [Category.{v₂} D] [HasCoproducts.{max u₂ v₂} A]
 
-/-- Covariant chain map `categoryChainComplex (F ⋙ M) ⟶ categoryChainComplex M` along `F`. -/
+/-- Covariant chain map {lean}`categoryChainComplex (F ⋙ M) ⟶ categoryChainComplex M` along
+{lean}`F`. -/
 def categoryChainComplexPushforward (F : C ⥤ D) (M : D ⥤ A) :
     categoryChainComplex (F ⋙ M) ⟶ categoryChainComplex M :=
   (alternatingFaceMapComplex A).map (categorySimplicialObjectPushforward F M)
@@ -497,14 +523,15 @@ variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A]
   [HasCoproducts.{max u v} A] [Preadditive A] [CategoryWithHomology A]
 
 variable (C A) in
-/-- The degree-`n` category homology functor `(C ⥤ A) ⥤ A`. -/
+/-- The degree-{lean}`n` category homology functor {lean}`(C ⥤ A) ⥤ A`. -/
 abbrev categoryHomologyFunctor (n : ℕ) : (C ⥤ A) ⥤ A :=
   categoryChainComplexFunctor C A ⋙ HomologicalComplex.homologyFunctor A _ n
 
-/-- The degree-`n` homology of `C` with coefficients in `M : C ⥤ A`. -/
+/-- The degree-{lean}`n` homology of {lean}`C` with coefficients in {lean}`M : C ⥤ A`. -/
 abbrev categoryHomology (M : C ⥤ A) (n : ℕ) : A := (categoryChainComplex M).homology n
 
-/-- The morphism on degree-`n` category homology induced by `α : M ⟶ N`. -/
+/-- The morphism on degree-{lean}`n` category homology induced by $`\alpha : M \longrightarrow N`.
+-/
 abbrev categoryHomologyMap {M N : C ⥤ A} (α : M ⟶ N) (n : ℕ) :
     categoryHomology M n ⟶ categoryHomology N n :=
   HomologicalComplex.homologyMap (categoryChainComplexMap α) n
@@ -520,7 +547,8 @@ section Pushforward
 
 variable {D : Type u₂} [Category.{v₂} D] [HasCoproducts.{max u₂ v₂} A]
 
-/-- Covariant map `categoryHomology (F ⋙ M) n ⟶ categoryHomology M n` induced by `F : C ⥤ D`. -/
+/-- Covariant map {lean}`categoryHomology (F ⋙ M) n ⟶ categoryHomology M n` induced by
+{lean}`F : C ⥤ D`. -/
 abbrev categoryHomologyPushforward (F : C ⥤ D) (M : D ⥤ A) (n : ℕ) :
     categoryHomology (F ⋙ M) n ⟶ categoryHomology M n :=
   HomologicalComplex.homologyMap (categoryChainComplexPushforward F M) n
@@ -545,7 +573,8 @@ end Pushforward
   (congrArg (fun φ ↦ HomologicalComplex.homologyMap φ n)
     (categoryChainComplexPushforward_id M)).trans (HomologicalComplex.homologyMap_id _ n)
 
-/-- For an empty category `C`, `categoryHomology M n` is zero in every degree `n`. -/
+/-- For an empty category {lean}`C`, {lean}`categoryHomology M n` is zero in every degree {lean}`n`.
+-/
 lemma isZero_categoryHomology_of_isEmpty [IsEmpty C] (M : C ⥤ A) (n : ℕ) :
     IsZero (categoryHomology M n) := by
   rw [IsZero.iff_id_eq_zero, ← HomologicalComplex.homologyMap_id,
@@ -568,21 +597,22 @@ variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A]
   [HasCoproducts.{max u v} A] [Abelian A]
 
 variable (C A) in
-/-- Normalized Moore complex functor `(C ⥤ A) ⥤ ChainComplex A ℕ` on `categorySimplicialObject`. -/
+/-- Normalized Moore complex functor {lean}`(C ⥤ A) ⥤ ChainComplex A ℕ` on
+{name}`categorySimplicialObject`. -/
 @[expose] def normalizedCategoryChainComplexFunctor : (C ⥤ A) ⥤ ChainComplex A ℕ :=
   categorySimplicialObjectFunctor C A ⋙ normalizedMooreComplex A
 
-/-- The normalized category chain complex of `(C, M)`. -/
+/-- The normalized category chain complex of $`(C, M)`. -/
 abbrev normalizedCategoryChainComplex (M : C ⥤ A) : ChainComplex A ℕ :=
   (normalizedCategoryChainComplexFunctor C A).obj M
 
-/-- Chain map on normalized category chain complexes induced by `α : M ⟶ N`. -/
+/-- Chain map on normalized category chain complexes induced by $`\alpha : M \longrightarrow N`. -/
 abbrev normalizedCategoryChainComplexMap {M N : C ⥤ A} (α : M ⟶ N) :
     normalizedCategoryChainComplex M ⟶ normalizedCategoryChainComplex N :=
   (normalizedCategoryChainComplexFunctor C A).map α
 
 variable (C A) in
-/-- Natural inclusion of normalized category chains into `categoryChainComplexFunctor`. -/
+/-- Natural inclusion of normalized category chains into {name}`categoryChainComplexFunctor`. -/
 def normalizedCategoryChainComplexInclusion :
     normalizedCategoryChainComplexFunctor C A ⟶ categoryChainComplexFunctor C A :=
   Functor.whiskerLeft (categorySimplicialObjectFunctor C A) (inclusionOfMooreComplex A)
@@ -591,7 +621,8 @@ def normalizedCategoryChainComplexInclusion :
     (normalizedCategoryChainComplexInclusion C A).app M =
       (inclusionOfMooreComplex A).app (categorySimplicialObject M) := (rfl)
 
-/-- Dold–Kan homotopy equivalence `normalizedCategoryChainComplex M ≃ categoryChainComplex M`. -/
+/-- Dold–Kan homotopy equivalence
+{lean}`HomotopyEquiv (normalizedCategoryChainComplex M) (categoryChainComplex M)`. -/
 def normalizedCategoryChainComplexHomotopyEquiv (M : C ⥤ A) :
     HomotopyEquiv (normalizedCategoryChainComplex M) (categoryChainComplex M) :=
   DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex
@@ -608,7 +639,8 @@ instance quasiIso_normalizedCategoryChainComplexInclusion (M : C ⥤ A) :
     QuasiIso ((normalizedCategoryChainComplexInclusion C A).app M) :=
   HomotopyEquiv.quasiIso_hom (normalizedCategoryChainComplexHomotopyEquiv M)
 
-/-- Normalization isomorphism `(normalizedCategoryChainComplex M).homology n ≅ H_n(C, M)`. -/
+/-- Normalization isomorphism {lean}`(normalizedCategoryChainComplex M).homology n`
+$`\cong H_n(C, M)`. -/
 def normalizedCategoryHomologyIso (M : C ⥤ A) (n : ℕ) :
     (normalizedCategoryChainComplex M).homology n ≅ categoryHomology M n :=
   (normalizedCategoryChainComplexHomotopyEquiv M).toHomologyIso n
@@ -631,7 +663,7 @@ def normalizedCategoryHomologyIso (M : C ⥤ A) (n : ℕ) :
       (HomologicalComplex.homologyMap_comp _ _ n))
 
 variable (C A) in
-/-- Natural isomorphism between normalized homology and `categoryHomologyFunctor C A n`. -/
+/-- Natural isomorphism between normalized homology and {lean}`categoryHomologyFunctor C A n`. -/
 def normalizedCategoryHomologyNatIso (n : ℕ) :
     normalizedCategoryChainComplexFunctor C A ⋙ HomologicalComplex.homologyFunctor A _ n ≅
       categoryHomologyFunctor C A n :=
@@ -650,7 +682,7 @@ section Pushforward
 
 variable {D : Type u₂} [Category.{v₂} D] [HasCoproducts.{max u₂ v₂} A]
 
-/-- Covariant chain map on normalized category chain complexes along `F : C ⥤ D`. -/
+/-- Covariant chain map on normalized category chain complexes along {lean}`F : C ⥤ D`. -/
 def normalizedCategoryChainComplexPushforward (F : C ⥤ D) (M : D ⥤ A) :
     normalizedCategoryChainComplex (F ⋙ M) ⟶ normalizedCategoryChainComplex M :=
   (normalizedMooreComplex A).map (categorySimplicialObjectPushforward F M)
@@ -707,14 +739,16 @@ open TauCeti
 variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A]
   [HasCoproducts.{max u v} A] [Abelian A]
 
-/-- In degree `0`, `categoryHomologyMap S.g 0 : H_0(C, M₂) ⟶ H_0(C, M₃)` is an epimorphism. -/
+/-- In degree $`0`, the map {lean}`categoryHomologyMap S.g 0` from $`H_0(C, M_2)` to $`H_0(C, M_3)`
+is an epimorphism. -/
 lemma epi_categoryHomologyMap_zero {S : ShortComplex (C ⥤ A)} (hS : S.ShortExact) :
     Epi (categoryHomologyMap S.g 0) := by
   have := hS.epi_g; exact (categoryHomologyFunctor C A 0).map_epi S.g
 
 variable [AB4OfSize.{max u v} A]
 
-/-- Under `AB4OfSize.{max u v} A`, `categoryChainComplexFunctor C A` preserves short exactness. -/
+/-- Under {lean}`AB4OfSize.{max u v} A`, {lean}`categoryChainComplexFunctor C A` preserves short
+exactness. -/
 theorem map_categoryChainComplexFunctor {S : ShortComplex (C ⥤ A)} (hS : S.ShortExact) :
     (S.map (categoryChainComplexFunctor C A)).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n ↦ ShortComplex.shortExact_of_iso
@@ -722,7 +756,8 @@ theorem map_categoryChainComplexFunctor {S : ShortComplex (C ⥤ A)} (hS : S.Sho
     (hS.map_of_exact ((Functor.whiskeringLeft (Discrete (ComposableArrows C n)) C A).obj
       (Discrete.functor fun σ ↦ σ.obj 0) ⋙ colim))
 
-/-- Connecting morphism `categoryHomology S.X₃ (n + 1) ⟶ categoryHomology S.X₁ n` of `S`. -/
+/-- Connecting morphism {lean}`categoryHomology S.X₃ (n + 1) ⟶ categoryHomology S.X₁ n` of
+{lean}`S`. -/
 def categoryHomologyδ {S : ShortComplex (C ⥤ A)} (hS : S.ShortExact) (n : ℕ) :
     categoryHomology S.X₃ (n + 1) ⟶ categoryHomology S.X₁ n :=
   hS.map_categoryChainComplexFunctor.δ (n + 1) n rfl
@@ -738,19 +773,22 @@ lemma categoryHomologyδ_def {S : ShortComplex (C ⥤ A)} (hS : S.ShortExact) (n
     (hS : S.ShortExact) (n : ℕ) : categoryHomologyMap S.g (n + 1) ≫ hS.categoryHomologyδ n = 0 :=
   hS.map_categoryChainComplexFunctor.comp_δ (n + 1) n rfl
 
-/-- Exactness of `H_{n+1}(C, M₃) ⟶ H_n(C, M₁) ⟶ H_n(C, M₂)` in category homology. -/
+/-- Exactness of $`H_{n+1}(C, M_3) \longrightarrow H_n(C, M_1) \longrightarrow H_n(C, M_2)` in
+category homology. -/
 lemma categoryHomology_exact₁ {S : ShortComplex (C ⥤ A)} (hS : S.ShortExact) (n : ℕ) :
     (ShortComplex.mk (hS.categoryHomologyδ n) (categoryHomologyMap S.f n)
       (hS.categoryHomologyδ_comp n)).Exact :=
   hS.map_categoryChainComplexFunctor.homology_exact₁ (n + 1) n rfl
 
-/-- Exactness of `H_n(C, M₁) ⟶ H_n(C, M₂) ⟶ H_n(C, M₃)` in category homology (for all `n ≥ 0`). -/
+/-- Exactness of $`H_n(C, M_1) \longrightarrow H_n(C, M_2) \longrightarrow H_n(C, M_3)` in category
+homology (for all $`n \ge 0`). -/
 lemma categoryHomology_exact₂ {S : ShortComplex (C ⥤ A)} (hS : S.ShortExact) (n : ℕ) :
     (ShortComplex.mk (categoryHomologyMap S.f n) (categoryHomologyMap S.g n)
       (by rw [← categoryHomologyMap_comp, S.zero]; simp [categoryHomologyMap])).Exact :=
   hS.map_categoryChainComplexFunctor.homology_exact₂ n
 
-/-- Exactness of `H_{n+1}(C, M₂) ⟶ H_{n+1}(C, M₃) ⟶ H_n(C, M₁)` in category homology. -/
+/-- Exactness of $`H_{n+1}(C, M_2) \longrightarrow H_{n+1}(C, M_3) \longrightarrow H_n(C, M_1)` in
+category homology. -/
 lemma categoryHomology_exact₃ {S : ShortComplex (C ⥤ A)} (hS : S.ShortExact) (n : ℕ) :
     (ShortComplex.mk (categoryHomologyMap S.g (n + 1)) (hS.categoryHomologyδ n)
       (hS.comp_categoryHomologyδ n)).Exact :=
@@ -798,8 +836,8 @@ section ConstantCoefficients
 variable {C : Type u} [Category.{v} C] {A : Type u'} [Category.{v'} A] [HasCoproducts.{max u v} A]
 
 variable (C) in
-/-- Identification of `categorySimplicialObject ((Functor.const C).obj X)` with
-`((SimplicialObject.whiskering _ _).obj (sigmaConst.obj X)).obj (nerve C)`. -/
+/-- Identification of {lean}`categorySimplicialObject ((Functor.const C).obj X)` with
+{lean}`((SimplicialObject.whiskering _ _).obj (sigmaConst.obj X)).obj (nerve C)`. -/
 def categorySimplicialObjectConstIso (X : A) :
     categorySimplicialObject ((Functor.const C).obj X) ≅
       ((SimplicialObject.whiskering _ _).obj (sigmaConst.obj X)).obj (nerve C) :=
@@ -840,7 +878,8 @@ section Preadditive
 variable [Preadditive A]
 
 variable (C) in
-/-- Isomorphism `categoryChainComplex ((Functor.const C).obj X) ≅ (nerve C).chainComplex X`. -/
+/-- Isomorphism {lean}`categoryChainComplex ((Functor.const C).obj X) ≅ (nerve C).chainComplex X`.
+-/
 def categoryChainComplexConstIso (X : A) :
     categoryChainComplex ((Functor.const C).obj X) ≅ (nerve C).chainComplex X :=
   (alternatingFaceMapComplex A).mapIso (categorySimplicialObjectConstIso C X)
@@ -891,7 +930,7 @@ section CategoryWithHomology
 variable [CategoryWithHomology A]
 
 variable (C) in
-/-- Isomorphism `categoryHomology ((Functor.const C).obj X) n ≅ (nerve C).homology X n`. -/
+/-- Isomorphism {lean}`categoryHomology ((Functor.const C).obj X) n ≅ (nerve C).homology X n`. -/
 def categoryHomologyConstIso (X : A) (n : ℕ) :
     categoryHomology ((Functor.const C).obj X) n ≅ (nerve C).homology X n :=
   (HomologicalComplex.homologyFunctor A _ n).mapIso (categoryChainComplexConstIso C X)
